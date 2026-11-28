@@ -319,12 +319,14 @@ JS_DIRECTE = r"""(territory) => {
   for(const el of root.querySelectorAll('.sidgad-partido-fila')){
     const groupHeader=el.closest('.sidgad-liga-grupo')?.querySelector('.sidgad-liga-header-separador');
     if(groupHeader)headers.add(T(groupHeader));
-    // The full header includes the official territorial badge; the competition
-    // name below intentionally excludes that badge for matching to Agenda.
+    // The full header may include a territorial badge. Its absence is
+    // not evidence that the official sidebar row is from another region.
     if(territory){
       const label=' '+N(T(groupHeader))+' ';
-      if(!regionWords.some(word=>label.includes(' '+word+' ')))continue;
-      territoryMatched++;
+      // The selected territory can contain groups without its name in
+      // their heading (e.g. PREBENJAMÍ PLATA-BRONZE F1). Keep every official
+      // sidebar row; use the heading only as diagnostic evidence.
+      if(regionWords.some(word=>label.includes(' '+word+' ')))territoryMatched++;
     }
     examined++;
     const h=el.querySelector('.sidgad-local'),a=el.querySelector('.sidgad-visitante');
@@ -938,7 +940,25 @@ async def territorial_navigation_control(page, pattern):
             candidates.append(item)
     return candidates[0] if len(candidates)==1 else None
 
-async def territorial_category_captures(page, territory):
+def sidebar_fixture_signature(probe):
+    """Use fixture identities, not changing scores, to detect navigation."""
+    return frozenset((r.get('iso'),r.get('time'),norm(r.get('competition')),
+                      norm(r.get('home')),norm(r.get('away')))
+                     for r in probe.get('rows',[]) if validate_row(r,'directe'))
+
+def sidebar_capture(probe, previous=frozenset()):
+    """All season-verified rows are official; coverage is a separate question."""
+    if probe.get('errors') or not probe.get('seasonText') or not probe.get('counts'):
+        return [],'unverified_or_empty'
+    rows=probe.get('rows',[])
+    if not rows:return [],'unverified_or_empty'
+    if probe['counts'].get('territoryMatched'):
+        return rows,'verified'
+    if previous and sidebar_fixture_signature(probe)!=previous:
+        return rows,'changed_without_territorial_header'
+    return rows,'unchanged_without_territorial_header'
+
+async def territorial_category_captures(page, territory, previous=frozenset()):
     """Read each real category filter; reject stale rows from another region."""
     rows=[]; reports={}
     for label,pattern in TERRITORIAL_CATEGORY_FILTERS:
@@ -950,13 +970,10 @@ async def territorial_category_captures(page, territory):
             await control.click(timeout=2000)
             await page.wait_for_timeout(1200)
             probe=await page.evaluate(JS_DIRECTE,territory)
-            if probe.get('errors') or not probe.get('counts',{}).get('territoryMatched'):
-                reports[label]={'status':'unverified_or_empty','exported':0,
-                    'observedHeaders':probe.get('headers',[]),'scoreFormats':probe.get('scoreFormats',[])}
-                continue
-            batch=probe.get('rows',[])
+            batch,status=sidebar_capture(probe,previous)
             rows.extend(batch)
-            reports[label]={'status':'verified','exported':len(batch),
+            if batch:previous=sidebar_fixture_signature(probe)
+            reports[label]={'status':status,'exported':len(batch),
                 'withScores':sum(score_tuple(r) for r in batch),
                 'observedHeaders':probe.get('headers',[]),'scoreFormats':probe.get('scoreFormats',[])}
         except Exception as exc:
@@ -1021,34 +1038,39 @@ async def collect_directe(ctx,args,diagnostic):
                         tabs.append(candidate)
                 if len(tabs)!=1:
                     raise ValueError(f'Pestanya no identificada de manera única: {len(tabs)}')
+                before=await page.evaluate(JS_DIRECTE)
+                previous=sidebar_fixture_signature(before)
                 await tabs[0].click(timeout=5000)
-                # Wait until the actual match list contains the selected region,
-                # never treat a stale general/previous list as a regional capture.
-                regional=None;probe={}
+                # FECAPA exposes the lateral scoreboard beside LLIGUES.
+                # Select that real view so all category controls are available.
+                leagues=await territorial_navigation_control(page,r'^(LLIGUES|LIGAS)$')
+                if leagues is not None:
+                    try:await leagues.click(timeout=2000)
+                    except Exception:pass
+                probe={};initial=[];initial_status='unverified_or_empty'
                 for attempt in range(8):
                     await page.wait_for_timeout(1200)
                     probe=await page.evaluate(JS_DIRECTE,territory)
-                    if probe.get('errors'):continue
-                    if probe.get('counts',{}).get('territoryMatched'):
-                        regional=probe
-                        break
-                # Some territorial sidebars show only a subset of the
-                # categories. Visit the visible category controls as well,
-                # rather than treating one marker list as full coverage.
-                initial=list(regional.get('rows',[])) if regional is not None else []
-                extra,filters=await territorial_category_captures(page,territory)
+                    initial,initial_status=sidebar_capture(probe,previous)
+                    if initial_status in ('verified','changed_without_territorial_header'):break
+                # Read every category in the official side panel. A missing
+                # territorial badge never suppresses a valid score.
+                extra,filters=await territorial_category_captures(page,territory,
+                    sidebar_fixture_signature(probe) if initial else previous)
                 regional_rows=unique_rows(initial+extra,'directe')
                 territorial_headers=sorted(set(h for report in filters.values()
                     for h in report.get('observedHeaders',[])))
-                territories[territory]={'status':'verified' if regional_rows else 'unverified_or_empty',
+                verified=(initial_status=='verified' or any(report.get('status')=='verified' for report in filters.values()))
+                changed=(initial_status=='changed_without_territorial_header' or any(report.get('status')=='changed_without_territorial_header' for report in filters.values()))
+                status='verified' if verified else 'changed_without_territorial_header' if changed else 'unverified_or_empty'
+                territories[territory]={'status':status,'initialStatus':initial_status,
                     'exported':len(regional_rows),'initialRows':len(initial),
                     'withScores':sum(score_tuple(r) for r in regional_rows),
                     'categoryFilters':filters,
                     'observedHeaders':sorted(set(probe.get('headers',[])+territorial_headers)),
                     'scoreFormats':probe.get('scoreFormats',[])}
-                if not regional_rows:
-                    diagnostic['warnings'].append(f'{territory}: llista territorial buida o no verificada')
-                    continue
+                if status!='verified':
+                    diagnostic['warnings'].append(f'{territory}: cobertura territorial pendent de verificar ({status})')
                 all_rows.extend(regional_rows)
             except Exception as exc:
                 territories[territory]={'status':'error','exported':0}

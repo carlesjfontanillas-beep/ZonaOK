@@ -195,14 +195,27 @@ class TestTerritorialCategoryNavigation(unittest.IsolatedAsyncioTestCase):
         page=MagicMock();page.wait_for_timeout=AsyncMock()
         official={**row(),'homeScore':2,'awayScore':1,'competition':'BENJAMÍ LLEIDA'}
         page.evaluate=AsyncMock(side_effect=[
-            {'counts':{'territoryMatched':0},'rows':[official]},
-            {'counts':{'territoryMatched':1},'rows':[official]},
+            {'seasonText':'2026/2027','counts':{'territoryMatched':0},'rows':[official]},
+            {'seasonText':'2026/2027','counts':{'territoryMatched':1},'rows':[official]},
         ])
         with patch.object(m,'territorial_navigation_control',new=AsyncMock(side_effect=[good,good,None,None])):
             rows,reports=await m.territorial_category_captures(page,'LLEIDA')
-        self.assertEqual(rows,[official])
-        self.assertEqual(reports['TOTES']['status'],'unverified_or_empty')
+        self.assertEqual(rows,[official,official])
+        self.assertEqual(reports['TOTES']['status'],'unchanged_without_territorial_header')
         self.assertEqual(reports['BENJAMI']['withScores'],1)
         self.assertEqual(reports['PREBENJAMI']['status'],'control_unavailable')
+
+
+    def test_sidebar_keeps_official_rows_without_region_badge(self):
+        official={**row(),'homeScore':2,'awayScore':1,'competition':'PREBENJAMÍ PLATA-BRONZE F1'}
+        prior={**official,'competition':'BCN BENJAMÍ OR 2'}
+        before={'seasonText':'2026/2027','counts':{'territoryMatched':0},'rows':[prior]}
+        after={**before,'rows':[official]}
+        batch,status=m.sidebar_capture(after,m.sidebar_fixture_signature(before))
+        self.assertEqual(batch,[official])
+        self.assertEqual(status,'changed_without_territorial_header')
+        self.assertEqual(m.sidebar_capture(after,m.sidebar_fixture_signature(after))[1],
+                         'unchanged_without_territorial_header')
+        self.assertEqual(m.sidebar_capture({**after,'errors':['Temporada no verificada']}),([], 'unverified_or_empty'))
 
 if __name__=='__main__':unittest.main()
