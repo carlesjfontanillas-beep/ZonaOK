@@ -10,6 +10,7 @@ from zoneinfo import ZoneInfo
 BASE = "https://www.hoqueipatins.fecapa.cat/"
 MADRID = ZoneInfo("Europe/Madrid")
 LIVE = {"EN JOC", "EN DIRECTE", "EN DIRECTO", "LIVE", "PLAYING", "IN PROGRESS", "PRIMERA PART", "SEGONA PART", "DESCANS", "PRIMERA PARTE", "SEGUNDA PARTE", "DESCANSO"}
+FINISHED = {"FINAL", "FINALITZAT", "FINALIZADO", "ACABAT", "ACABADO", "FINISHED", "FULL TIME"}
 COMPETITIONS = {"NACIONAL CATALANA MASCULINA", "NACIONAL CATALANA FEMENINA"}
 TIME = re.compile(r"^P([12])\s+(\d{1,2}:\d{2})$", re.I)
 
@@ -71,7 +72,7 @@ def candidates(catalog, *, now=None):
         elif ident: seen_internal[ident] += 1
     for row in rows:
         status = norm(row.get("status"))
-        if norm(row.get("competition")) not in COMPETITIONS or status in {"FINAL", "FINALITZAT", "FINALIZADO", "ACABAT", "ACABADO", "FINISHED", "FULL TIME"} or re.search(r"AJORN|APLAZ|SUSP[EÈ]|SUSPEND|CANCEL|ANUL", status): continue
+        if norm(row.get("competition")) not in COMPETITIONS or re.search(r"AJORN|APLAZ|SUSP[EÈ]|SUSPEND|CANCEL|ANUL", status): continue
         fixture = {k: row.get(k, "") for k in ("iso", "time", "competition", "home", "away", "leagueId", "matchId", "homeLogo", "awayLogo", "round")}
         ident = internal_match_id(catalog.get("season", ""), fixture)
         pair = (str(row.get("leagueId") or ""), str(row.get("matchId") or ""))
@@ -133,7 +134,7 @@ async def capture_one(browser, match, *, season, started_ids):
         await page.wait_for_selector(".sidgad-match-modal .sidgad-roster-table", timeout=18000)
         modal = page.locator(".sidgad-match-modal:visible")
         labels = await modal.locator(".sidgad-modal-status:visible").all_inner_texts()
-        if not any(norm(label) in LIVE for label in labels): return None
+        if not any(norm(label) in LIVE | FINISHED for label in labels): return None
         tabs = modal.locator(".sidgad-modal-tab-btn:visible")
         names = await tabs.all_inner_texts()
         indices = [i for i, name in enumerate(names) if norm(name) == "INCIDENCIES"]
