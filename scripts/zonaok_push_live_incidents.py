@@ -259,7 +259,7 @@ async def capture_selected(selected, *, season, started_ids):
     if not selected: return []
     from playwright.async_api import async_playwright
     async with async_playwright() as p:
-        browser = await p.chromium.launch(headless=True)
+        browser = await p.chromium.launch(headless=False, args=["--no-sandbox"])
         try:
             sem=asyncio.Semaphore(3)
             async def one(match):
