@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-11-28T20:33:31Z",
+  "publishedAt": "2026-11-28T20:37:12Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "agenda",
   "rows": [
@@ -146558,9 +146558,9 @@
       "venue": "POLIESPORTIU MUNICIPAL CAMP DEL FERRO",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "150881",
+      "leagueId": "4783",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4783&vista=calendar&partido=150881",
       "status": "FINAL",
       "round": "",
       "homeScore": 5,
@@ -146571,7 +146571,9 @@
       "directeUpdatedAt": "2026-11-28T20:33:26Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-11-28T20:33:26Z",
-      "finalDetectedAt": "2026-11-28T20:17:06Z"
+      "finalDetectedAt": "2026-11-28T20:17:06Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-11-28T20:34:56.714056+00:00"
     },
     {
       "iso": "2026-11-28",
@@ -146778,7 +146780,8 @@
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-11-28T20:33:26Z",
       "finalDetectedAt": "2026-11-28T19:43:34Z",
-      "actaState": "pending"
+      "actaState": "available",
+      "actaCheckedAt": "2026-11-28T20:35:09.165639+00:00"
     },
     {
       "iso": "2026-11-28",
@@ -146889,9 +146892,9 @@
       "venue": "PAVELLÓ MUNICIPAL D ESPORTS LLORET",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "153196",
+      "leagueId": "4781",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153196",
       "status": "FINAL",
       "round": "",
       "homeScore": 5,
@@ -146902,7 +146905,9 @@
       "directeUpdatedAt": "2026-11-28T20:33:26Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-11-28T20:33:26Z",
-      "finalDetectedAt": "2026-11-28T20:11:27Z"
+      "finalDetectedAt": "2026-11-28T20:11:27Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-11-28T20:34:50.342245+00:00"
     },
     {
       "iso": "2026-11-28",
@@ -146913,9 +146918,9 @@
       "venue": "PAVELLO MUNICIPAL ONZE DE SETEMBRE",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "151447",
+      "leagueId": "4784",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151447",
       "status": "FINAL",
       "round": "",
       "homeScore": 3,
@@ -146926,7 +146931,9 @@
       "directeUpdatedAt": "2026-11-28T20:33:26Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-11-28T20:33:26Z",
-      "finalDetectedAt": "2026-11-28T20:17:06Z"
+      "finalDetectedAt": "2026-11-28T20:17:06Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-11-28T20:35:03.083170+00:00"
     },
     {
       "iso": "2026-11-28",
@@ -280330,7 +280337,7 @@
       "lastAgendaAt": "2026-11-27T05:36:54Z"
     }
   ],
-  "capturedAt": "2026-11-28T20:33:31Z",
+  "capturedAt": "2026-11-28T20:37:12Z",
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
     "BARÇA": "https://sidgad.cloud/fecapa/images/logos_clubes/234.png",
