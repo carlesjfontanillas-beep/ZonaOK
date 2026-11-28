@@ -473,11 +473,19 @@ JS_CALENDAR = r"""(league) => {
     const leagueId=linkedLeagues.size===1&&teamLinks.length>=2?[...linkedLeagues][0]
       :(matchIds.length===1?scopedLeague:'');
     const matchId=matchIds.length===1?matchIds[0]:'';
+    const actaUrls=new Set();
+    if(leagueId&&matchId)for(const a of node.querySelectorAll('a[href]')){
+      try{const u=new URL(a.getAttribute('href'),document.baseURI);
+        if(u.protocol==='https:'&&/^(?:www\\.)?hoqueipatins\\.fecapa\\.cat$/i.test(u.hostname)&&
+           u.searchParams.get('liga')===leagueId&&u.searchParams.get('partido')===matchId)actaUrls.add(u.href);
+      }catch(_){}
+    }
+    const actaUrl=actaUrls.size===1?[...actaUrls][0]:'';
     if(leagueId)leaguesFound.add(leagueId);
     const sc=score(T(node.querySelector('.sidgad-col-resultado')));
     const competition=phase||T(document.querySelector('.sidgad-calendario-fase'))||'';
     rows.push({iso:date,time,home,away,competition,leagueId,matchId,
-      homeScore:sc[0],awayScore:sc[1],actaUrl:'',status:'',
+      homeScore:sc[0],awayScore:sc[1],actaUrl,status:'',
       homeLogo,awayLogo,venue:T(node.querySelector('.sidgad-col-pista'))});
   }
   // Compatibilitat amb calendaris de format antic, només quan no hi ha
