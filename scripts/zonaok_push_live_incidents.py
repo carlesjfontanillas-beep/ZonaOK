@@ -180,12 +180,12 @@ async def capture_one(browser, match, *, season, started_ids):
                     control = row.locator('[data-match-id="' + match_id + '"]')
                     if await control.count() != 1: raise RuntimeError("fecapa_match_details_control_missing")
                     await control.click(timeout=10000)
-            await page.wait_for_selector(".sidgad-match-modal .sidgad-roster-table", timeout=18000)
+            await page.wait_for_selector(".sidgad-match-modal:visible", timeout=18000)
         else:
             match_url = await resolve_match_url(browser, fixture)
             response = await page.goto(match_url, wait_until="domcontentloaded", timeout=30000)
             if response and response.status in (403, 429, 503): raise RuntimeError("fecapa_http_" + str(response.status))
-            await page.wait_for_selector(".sidgad-match-modal .sidgad-roster-table", timeout=18000)
+            await page.wait_for_selector(".sidgad-match-modal:visible", timeout=18000)
         modal = page.locator(".sidgad-match-modal:visible")
         labels = await modal.locator(".sidgad-modal-status:visible").all_inner_texts()
         if not any(norm(label) in LIVE | FINISHED for label in labels): return None
