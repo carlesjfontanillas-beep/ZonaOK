@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-11-28T18:36:16Z",
+  "updatedAt": "2026-11-28T18:38:39Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-11-28T17:24:29Z",
@@ -145474,9 +145474,9 @@
       "venue": "PAVELLÓ POLIESPORTIU DE BELL-LLOC",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "154208",
+      "leagueId": "4781",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=154208",
       "status": "FINAL",
       "round": "",
       "homeScore": 0,
@@ -145487,7 +145487,9 @@
       "directeUpdatedAt": "2026-11-28T18:36:11Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-11-28T18:36:11Z",
-      "finalDetectedAt": "2026-11-28T17:57:07Z"
+      "finalDetectedAt": "2026-11-28T17:57:07Z",
+      "actaCheckedAt": "2026-11-28T18:36:38.965881+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-11-28",
@@ -146204,9 +146206,9 @@
       "venue": "PAVELLÓ CAN BADELL",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "146642",
+      "leagueId": "4775",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4775&vista=calendar&partido=146642",
       "status": "FINAL",
       "round": "",
       "homeScore": 2,
@@ -280542,8 +280544,8 @@
   "stats": {
     "total": 12186,
     "withScores": 5987,
-    "withActaLinks": 5945,
-    "verifiedActes": 5859
+    "withActaLinks": 5947,
+    "verifiedActes": 5860
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
