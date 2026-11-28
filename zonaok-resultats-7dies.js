@@ -309,6 +309,35 @@
     });
   }
 
+  // IDP recuperats pel flux d'incidències. No modifiquen l'estat ni el marcador.
+  function mergeLiveIds(rows, packet) {
+    if(packet?.schema!=='zonaok-live-idp-v1'||packet?.season!=='2026/2027'||!Array.isArray(packet.rows))return rows;
+    const entries=new Map(), conflicts=new Set(), byId=new Map();
+    for(const f of packet.rows){
+      const league=norm(f?.competition)==='NACIONAL CATALANA MASCULINA'?'4774':norm(f?.competition)==='NACIONAL CATALANA FEMENINA'?'4775':'';
+      const mid=String(f?.matchId||'');
+      if(!league||String(f.leagueId)!==league||!/^\d{4,10}$/.test(mid)||f.actaUrl!=='https://www.hoqueipatins.fecapa.cat/?partido='+mid)continue;
+      const k=key(f), pair=league+'|'+mid;
+      if(entries.has(k)&&entries.get(k).matchId!==mid)conflicts.add(k);
+      if(byId.has(pair)&&byId.get(pair)!==k){conflicts.add(k);conflicts.add(byId.get(pair));}
+      entries.set(k,{leagueId:league,matchId:mid});byId.set(pair,k);
+    }
+    const counts=new Map();
+    for(const row of rows){const k=key(row);if(entries.has(k))counts.set(k,(counts.get(k)||0)+1);}
+    return rows.map(row=>{
+      const k=key(row), f=entries.get(k);
+      if(!f||conflicts.has(k)||counts.get(k)!==1||(row.matchId&&String(row.matchId)!==f.matchId)||(row.leagueId&&String(row.leagueId)!==f.leagueId))return row;
+      return {...row,...f,actaUrl:row.actaUrl||'https://www.hoqueipatins.fecapa.cat/?liga='+f.leagueId+'&vista=calendar&partido='+f.matchId};
+    });
+  }
+  async function enrichLiveIds(rows){
+    try{
+      const response=await fetch('zonaok-live-idp.json',{cache:'no-cache'});
+      if(!response.ok)return rows;
+      return mergeLiveIds(rows,await response.json());
+    }catch(_){return rows;}
+  }
+
   function buildTeam(name, importedLogo, row, side) {
     const team = make('div', 'side');
     const crest = make('div', 'crest');
@@ -460,7 +489,7 @@
       try {
         const data = await loadData();
         // Conservem totes les files per poder canviar de període a l'hora exacta.
-        const combined=await enrichActes(data.rows);
+        const combined=await enrichLiveIds(await enrichActes(data.rows));
         loadedRows=combined;
         const now=new Date();
         setTeamAliases([...rowsInPeriod(combined,'past',now),...rowsInPeriod(combined,'live',now),...rowsInPeriod(combined,'upcoming',now)], data.agendaRows || []);
@@ -661,7 +690,7 @@
     competitionFilter.addEventListener('input', () => { updateCategoryOptions(); renderCards(); });
   }
 
-  if(typeof module!=='undefined'&&module.exports){module.exports={rowsInPeriod};return}
+  if(typeof module!=='undefined'&&module.exports){module.exports={rowsInPeriod,mergeLiveIds};return}
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', install, {once: true});
   else install();
 })();
