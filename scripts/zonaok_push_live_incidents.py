@@ -183,29 +183,34 @@ async def capture_one(browser, match, *, season, started_ids):
                 })""", match_id)
                 print("::warning::FECAPA detail buttons diagnostic " + json.dumps(diagnostic, ensure_ascii=False)[:5000])
                 raise RuntimeError("fecapa_match_details_control_missing")
+            detail_meta = await detail.evaluate("""b => {
+              const r=b.closest('tr'), s=getComputedStyle(b), box=b.getBoundingClientRect();
+              return {matchId:b.getAttribute('data-match-id'), buttonClass:b.className,
+                rowClass:String(r?.className||''), row:(r?.innerText||'').trim().slice(0,300),
+                display:s.display, visibility:s.visibility, width:box.width, height:box.height};
+            }""")
+            print("FECAPA selected official row " + json.dumps(detail_meta, ensure_ascii=False))
             try:
                 async with page.expect_popup(timeout=1800) as popup_info:
-                    await detail.click(timeout=10000)
+                    await detail.evaluate("(b) => b.click()")
                 page = await popup_info.value
             except PlaywrightTimeoutError:
-                pass
+                await detail.evaluate("(b) => b.click()")
+                await page.wait_for_timeout(500)
             try:
                 await page.wait_for_selector(".sidgad-match-modal:visible", timeout=18000)
             except PlaywrightTimeoutError:
-                diagnostic = await page.evaluate("""() => ({
+                diagnostic = await page.evaluate("""id => ({
                   url: location.href,
                   title: document.title,
-                  rows: [...document.querySelectorAll('tr.sidgad-calendario-partido')].filter(r =>
-                    r.innerText.includes('INCIDENCIES') || r.querySelector('[data-match-id]'))
-                    .slice(0,3).map(r => ({text:(r.innerText||'').slice(0,300),html:r.outerHTML.slice(0,1800)})),
+                  target: (() => { const b=document.querySelector('button.sidgad-calendario-action-details[data-match-id="'+id+'"]');
+                    const r=b?.closest('tr'); return {button:b?.outerHTML,rowClass:String(r?.className||''),
+                      row:(r?.innerText||'').trim().slice(0,400)}; })(),
                   dialogs: [...document.querySelectorAll('[role=dialog],.modal,[class*=modal]')].slice(0,8).map(x => ({
                     cls:String(x.className||''),text:(x.innerText||'').slice(0,250),visible:!!(x.offsetWidth||x.offsetHeight)
                   })),
-                  buttons: [...document.querySelectorAll('button,[role=button]')].slice(0,20).map(x => ({
-                    text:(x.innerText||'').trim().slice(0,70),cls:String(x.className||''),action:x.getAttribute('data-calendar-action')
-                  })),
                   body:(document.body?.innerText||'').slice(0,1000)
-                })""")
+                })""", match_id)
                 print("::warning::FECAPA details diagnostic " + json.dumps(diagnostic, ensure_ascii=False)[:5000])
                 raise RuntimeError("fecapa_match_details_not_open")
         else:
