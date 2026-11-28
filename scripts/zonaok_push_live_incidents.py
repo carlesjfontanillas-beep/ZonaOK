@@ -14,7 +14,7 @@ FINISHED = {"FINAL", "FINALITZAT", "FINALIZADO", "ACABAT", "ACABADO", "FINISHED"
 COMPETITIONS = {"NACIONAL CATALANA MASCULINA", "NACIONAL CATALANA FEMENINA"}
 # Filters confirmed from the official FECAPA competition calendar URLs.
 LEAGUE_FILTERS = {"4774": "12477", "4775": "11291"}
-TIME = re.compile(r"^P([12])\s+(\d{1,2}:\d{2})$", re.I)
+TIME = re.compile(r"^P([12])\s*(\d{1,2}:\d{2})$", re.I)
 
 def norm(value):
     return " ".join("".join(c for c in unicodedata.normalize("NFD", str(value or "")) if unicodedata.category(c) != "Mn").upper().split())
