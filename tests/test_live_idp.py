@@ -13,7 +13,7 @@ class LiveIDPTests(unittest.TestCase):
     def test_exact_match(self):
         result = resolve(self.fixture, [self.calendar])
         self.assertEqual(result["matchId"], "146639")
-        self.assertEqual(result["actaUrl"], "https://www.hoqueipatins.fecapa.cat/?partido=146639")
+        self.assertEqual(result["actaUrl"], "https://www.hoqueipatins.fecapa.cat/?liga=4775&vista=calendar&partido=146639")
 
     def test_aliases_and_schedule_time_drift(self):
         fixture = dict(self.fixture, home="UEHB", away="HCA", competition="NACIONAL CATALANA MASCULINA")
