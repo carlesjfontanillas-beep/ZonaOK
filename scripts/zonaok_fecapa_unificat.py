@@ -429,11 +429,12 @@ JS_CALENDAR = r"""(league) => {
   const leaguesFound=new Set();
   // El calendari REAL es troba a sidgad-calendario-table. En directe és
   // un mòdul global amb sidgad-partido-fila que sovint és ocult.
-  const calendarRows=[...document.querySelectorAll('tr.sidgad-calendario-partido')];
+  const calendarRows=[...document.querySelectorAll('table.sidgad-calendario-table tr')]
+    .filter(r=>r.querySelector('button.sidgad-calendario-action-details[data-match-id]'));
   let phase='';
-  for(const node of document.querySelectorAll('.sidgad-calendario-fase,tr.sidgad-calendario-partido')){
+  const phases=[...document.querySelectorAll('.sidgad-calendario-fase')];
+  for(const node of [...phases,...calendarRows]){
     if(node.matches('.sidgad-calendario-fase')){phase=T(node);continue;}
-    if(!node.matches('tr.sidgad-calendario-partido'))continue;
     examined++;
     const homeSide=node.querySelector('.sidgad-col-equipo-home');
     const awaySide=node.querySelector('.sidgad-col-equipo-away');
