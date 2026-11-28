@@ -1,7 +1,7 @@
 {
   "new": 0,
-  "updated": 239,
-  "unmatched": 6,
+  "updated": 242,
+  "unmatched": 9,
   "ambiguousOrInvalid": 0,
   "unchanged": 0,
   "unmatchedDetails": [
@@ -558,8 +558,173 @@
           "matchId": "151838"
         }
       ]
+    },
+    {
+      "reason": "no_unique_fixture",
+      "fecapa": {
+        "iso": "2026-11-28",
+        "time": "19:30",
+        "competition": "OK LIGA PLATA NORTE",
+        "home": "CPT",
+        "away": "LUB",
+        "homeScore": 3,
+        "awayScore": 1,
+        "homeLogo": "",
+        "awayLogo": "",
+        "leagueId": "",
+        "matchId": "",
+        "status": ""
+      },
+      "sameTimeCandidates": [
+        {
+          "iso": "2026-11-28",
+          "time": "19:30",
+          "competition": "1ª CATALANA FEMENINA GRUP B",
+          "home": "INNOAESTHETICS HC SANT JUST",
+          "away": "ROTOTANK BIGUES I RIELLS",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "19:30",
+          "competition": "3ª CATALANA GRUP A",
+          "home": "CH LLORET CAFÈS CORNELLÀ",
+          "away": "CH RIPOLLET",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "19:30",
+          "competition": "JUVENIL OR 3",
+          "home": "PONS LLEIDA B",
+          "away": "CLUB D'ESPORTS VENDRELL A",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "19:30",
+          "competition": "NACIONAL CATALANA MASCULINA",
+          "home": "CH JUNEDA",
+          "away": "CE ARENYS DE MUNT SOLARTRADEX",
+          "leagueId": "",
+          "matchId": ""
+        }
+      ]
+    },
+    {
+      "reason": "no_unique_fixture",
+      "fecapa": {
+        "iso": "2026-11-28",
+        "time": "19:30",
+        "competition": "OK LIGA PLATA SUR",
+        "home": "CEV",
+        "away": "HCSJ",
+        "homeScore": 1,
+        "awayScore": 2,
+        "homeLogo": "",
+        "awayLogo": "",
+        "leagueId": "",
+        "matchId": "",
+        "status": ""
+      },
+      "sameTimeCandidates": [
+        {
+          "iso": "2026-11-28",
+          "time": "19:30",
+          "competition": "1ª CATALANA FEMENINA GRUP B",
+          "home": "INNOAESTHETICS HC SANT JUST",
+          "away": "ROTOTANK BIGUES I RIELLS",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "19:30",
+          "competition": "3ª CATALANA GRUP A",
+          "home": "CH LLORET CAFÈS CORNELLÀ",
+          "away": "CH RIPOLLET",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "19:30",
+          "competition": "JUVENIL OR 3",
+          "home": "PONS LLEIDA B",
+          "away": "CLUB D'ESPORTS VENDRELL A",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "19:30",
+          "competition": "NACIONAL CATALANA MASCULINA",
+          "home": "CH JUNEDA",
+          "away": "CE ARENYS DE MUNT SOLARTRADEX",
+          "leagueId": "",
+          "matchId": ""
+        }
+      ]
+    },
+    {
+      "reason": "no_unique_fixture",
+      "fecapa": {
+        "iso": "2026-11-28",
+        "time": "19:30",
+        "competition": "OK LIGA PLATA SUR",
+        "home": "CHM",
+        "away": "ESP",
+        "homeScore": 2,
+        "awayScore": 1,
+        "homeLogo": "",
+        "awayLogo": "",
+        "leagueId": "",
+        "matchId": "",
+        "status": ""
+      },
+      "sameTimeCandidates": [
+        {
+          "iso": "2026-11-28",
+          "time": "19:30",
+          "competition": "1ª CATALANA FEMENINA GRUP B",
+          "home": "INNOAESTHETICS HC SANT JUST",
+          "away": "ROTOTANK BIGUES I RIELLS",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "19:30",
+          "competition": "3ª CATALANA GRUP A",
+          "home": "CH LLORET CAFÈS CORNELLÀ",
+          "away": "CH RIPOLLET",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "19:30",
+          "competition": "JUVENIL OR 3",
+          "home": "PONS LLEIDA B",
+          "away": "CLUB D'ESPORTS VENDRELL A",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "19:30",
+          "competition": "NACIONAL CATALANA MASCULINA",
+          "home": "CH JUNEDA",
+          "away": "CE ARENYS DE MUNT SOLARTRADEX",
+          "leagueId": "",
+          "matchId": ""
+        }
+      ]
     }
   ],
-  "legacyActes": 5959,
-  "resultsLast7Days": 908
+  "legacyActes": 5964,
+  "resultsLast7Days": 911
 }
