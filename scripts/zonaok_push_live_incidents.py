@@ -195,8 +195,7 @@ async def capture_one(browser, match, *, season, started_ids):
                     await detail.evaluate("(b) => b.click()")
                 page = await popup_info.value
             except PlaywrightTimeoutError:
-                await detail.evaluate("(b) => b.click()")
-                await page.wait_for_timeout(500)
+                pass
             try:
                 await page.wait_for_selector(".sidgad-match-modal:visible", timeout=18000)
             except PlaywrightTimeoutError:
