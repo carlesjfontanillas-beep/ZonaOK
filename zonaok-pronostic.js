@@ -71,50 +71,45 @@ function allocateGoals(players,total){
 }
 function scorers(row,p,master,catalog){
  const empty=()=>({home:[],away:[],homeOther:0,awayOther:0});
- if(master?.schema!=='zonaok-jugadors-v1'||master.source!=='FECAPA'||!master.players||!master.matchAppearances||!Array.isArray(catalog?.matches))return empty();
- const leagueId=r=>String(r.leagueId||r.league||r.liga||'');
- const matchId=r=>String(r.matchId||r.id||'');
- const key=r=>leagueId(r)+'|'+matchId(r);
+ if(master?.schema!=='zonaok-jugadors-v1'||master.source!=='FECAPA'||!master.players||!master.memberships||!Array.isArray(catalog?.matches))return empty();
+ const leagueId=r=>String(r?.leagueId||r?.league||r?.liga||'');
  const g=group(row),h=norm(row.home),a=norm(row.away);
  const target=catalog.matches.filter(f=>f.iso===row.iso&&norm(f.home)===h&&norm(f.away)===a&&(group(f)===g||!group(f))&&(!row.time||!f.time||row.time===f.time));
- const explicit=leagueId(row),inferred=target.length===1?leagueId(target[0]):'', league=explicit||inferred;
+ const explicit=leagueId(row),inferred=target.length===1?leagueId(target[0]):'';
  if(explicit&&inferred&&explicit!==inferred)return empty();
- const fixtures=new Map();
- for(const f of catalog.matches){
-  if(!leagueId(f)||!matchId(f)||!f.iso||f.iso>=p.cutoff||!scored(f)||invalid(f)||/EN JOC|EN DIRECTE|LIVE|PLAYING|IN PROGRESS/.test(norm(f.status)))continue;
-  if(league?leagueId(f)!==league:(group(f)!==g||!g))continue;
-  const k=key(f);if(fixtures.has(k)){fixtures.set(k,null);continue}fixtures.set(k,f);
- }
- const entries=new Map();
- for(const x of Object.values(master.matchAppearances)){
-  if(x.seasonId!==master.seasonId||!['home','away'].includes(x.side)||!['played','listed'].includes(x.participation)||!master.players[x.playerId])continue;
-  const f=fixtures.get(key(x));if(!f)continue;
-  const team=norm(f[x.side]);if((team!==h&&team!==a)||(x.teamName&&norm(x.teamName)!==team))continue;
-  const k=key(x)+'|'+x.side;if(!entries.has(k))entries.set(k,new Map());
-  const m=entries.get(k);if(m.has(x.playerId)){m.set(x.playerId,null);continue}m.set(x.playerId,x);
+ const memberships=Object.values(master.memberships);
+ const groupRoster=team=>memberships.filter(x=>x.seasonId===master.seasonId&&norm(x.teamName)===team&&norm(x.groupName||x.leagueName||'')===g);
+ let league=explicit||inferred;
+ if(!league){
+  const leagues=new Set([h,a].flatMap(team=>groupRoster(team).map(leagueId)).filter(Boolean));
+  if(leagues.size!==1)return empty();
+  league=[...leagues][0];
  }
  function side(team,expected,modal){
-  const games=[];
-  for(const [k,f] of fixtures){if(!f)continue;const side=norm(f.home)===team?'home':norm(f.away)===team?'away':'';if(!side)continue;
-   const m=entries.get(k+'|'+side);if(!m||m.size<4||[...m.values()].some(x=>!x))continue;
-   const xs=[...m.values()],known=xs.filter(x=>Number.isInteger(x.stats?.goals)&&x.stats.goals>=0);
-   const goals=Number(f[side+'Score']);
-   if(known.length<3||known.length<xs.length*.7||known.reduce((sum,x)=>sum+x.stats.goals,0)!==goals)continue;
-   games.push({f,xs:known,goals})
+  const roster=new Map();
+  for(const x of memberships){
+   if(x.seasonId!==master.seasonId||leagueId(x)!==league||norm(x.teamName)!==team)continue;
+   if(g&&x.groupName&&norm(x.groupName)!==g)continue;
+   const id=String(x.playerId||''),player=master.players[id],sports=x.sports||{};
+   const goals=sports.goals,played=sports.played;
+   if(!id||!player||!Number.isInteger(goals)||goals<0||!Number.isInteger(played)||played<1||typeof player.name!=='string'||!player.name.trim())continue;
+   const entry={id,name:player.name.trim(),goals,played};
+   if(roster.has(id)){
+    const prior=roster.get(id);
+    if(prior&&(prior.goals!==goals||prior.played!==played))roster.set(id,null);
+   }else roster.set(id,entry);
   }
-  games.sort((x,y)=>(x.f.iso+(x.f.time||'')).localeCompare(y.f.iso+(y.f.time||'')));
-  if(games.length<3)return {players:[],otherGoals:0};
-  const recent=new Set(games.slice(-3).flatMap(x=>x.xs.map(a=>a.playerId)));
-  const all=new Map();let total=0;
-  games.forEach((game,i)=>{const w=i>=games.length-5?1.5:1;total+=game.goals*w;
-   for(const x of game.xs){const old=all.get(x.playerId)||{id:x.playerId,goals:0,weighted:0};old.goals+=x.stats.goals;old.weighted+=w*x.stats.goals;all.set(x.playerId,old)}
-  });
-  if(total<=0)return {players:[],otherGoals:0};
-  const candidates=[...all.values()].filter(x=>x.goals>0&&recent.has(x.id)&&typeof master.players[x.id]?.name==='string'&&master.players[x.id].name.trim()).map(x=>({id:x.id,name:master.players[x.id].name,share:x.weighted/(total+2),prob:1-Math.exp(-expected*x.weighted/(total+2)),goals:x.goals})).sort((x,y)=>y.prob-x.prob||x.name.localeCompare(y.name,'ca'));
-  if(!candidates.length)return {players:[],otherGoals:0};
+  const candidates=[...roster.values()].filter(Boolean).filter(x=>x.goals>0);
+  const total=candidates.reduce((sum,x)=>sum+x.goals,0);
+  if(!total)return {players:[],otherGoals:0};
+  for(const x of candidates){
+   x.share=x.goals/(total+2);
+   x.prob=1-Math.exp(-expected*x.share);
+  }
+  candidates.sort((x,y)=>y.goals-x.goals||y.goals/y.played-x.goals/x.played||x.name.localeCompare(y.name,'ca'));
   const allocated=allocateGoals(candidates,modal);
   const players=allocated.players.sort((x,y)=>y.predictedGoals-x.predictedGoals||y.prob-x.prob||x.name.localeCompare(y.name,'ca')).slice(0,8);
-  return {players,otherGoals:Math.max(0,modal-players.reduce((s,x)=>s+x.predictedGoals,0))};
+  return {players,otherGoals:Math.max(0,modal-players.reduce((sum,x)=>sum+x.predictedGoals,0))};
  }
  const H=side(h,p.lh,p.top[0].h),A=side(a,p.la,p.top[0].a);
  return {home:H.players,away:A.players,homeOther:H.otherGoals,awayOther:A.otherGoals};
