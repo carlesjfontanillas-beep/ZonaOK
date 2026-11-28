@@ -55,8 +55,11 @@ def resolve(fixture, calendar):
     mid = str(matches[0]["matchId"])
     if fixture.get("matchId") and str(fixture["matchId"]) != mid:
         return None
+    official_url = str(matches[0].get("actaUrl") or "")
+    if not (official_url.startswith(ROOT) and ("liga=" + league) in official_url and ("partido=" + mid) in official_url):
+        official_url = ROOT + "?liga=" + league + "&vista=calendar&partido=" + mid
     return {**{k: fixture[k] for k in FIELDS}, "leagueId": league, "matchId": mid,
-            "actaUrl": ROOT + "?partido=" + mid}
+            "actaUrl": official_url}
 
 def document(rows):
     return {"schema": SCHEMA, "season": SEASON, "rows": rows}
