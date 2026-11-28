@@ -895,15 +895,23 @@ async def collect_base_calendar_fallback(ctx,diagnostic):
             response=await page.goto(ROOT+f'?liga={lid}&vista=calendar',wait_until='domcontentloaded',timeout=12000)
             if response and response.status>=400:
                 reports[lid]={'status':'http_'+str(response.status),'pending':len(targets[lid])};return []
-            await page.wait_for_selector('table.sidgad-calendario-table tr.sidgad-calendario-partido:visible',timeout=10000)
+            await page.wait_for_selector('table.sidgad-calendario-table tr.sidgad-calendario-partido:visible, table.sidgad-calendario-table button.sidgad-calendario-action-details:visible',timeout=10000)
             data=await page.evaluate(JS_CALENDAR,lid)
             accepted,meta=verified_league_rows(lid,data['rows'],[])
             recovered=base_calendar_scores(targets[lid],accepted,rows)
             reports[lid]={'status':meta['status'],'pending':len(targets[lid]),'officialRows':len(accepted),
                 'rawRows':len(data['rows']),'recovered':len(recovered),'explicitFinals':sum(r['status']=='FINAL' for r in recovered)}
+            if not recovered:
+                info=await page.evaluate(JS_DOM_DIAGNOSTIC)
+                reports[lid]['dom']={k:info.get(k) for k in ('url','headings','tables','firstTables','anchors')}
             return recovered
         except Exception as exc:
-            reports[lid]={'status':type(exc).__name__,'pending':len(targets[lid])};return []
+            reports[lid]={'status':type(exc).__name__,'pending':len(targets[lid])}
+            try:
+                info=await page.evaluate(JS_DOM_DIAGNOSTIC)
+                reports[lid]['dom']={k:info.get(k) for k in ('url','headings','tables','firstTables','anchors')}
+            except Exception:pass
+            return []
         finally:await page.close()
     found=await asyncio.gather(*(read_one(lid) for lid in selected),return_exceptions=True)
     recovered=[r for batch in found if isinstance(batch,list) for r in batch]
@@ -911,6 +919,49 @@ async def collect_base_calendar_fallback(ctx,diagnostic):
         'selected':selected,'checks':reports,'recovered':len(recovered)}
     return recovered
 
+
+# The official territorial navigation has an explicit all-categories
+# button and separate category buttons (as on the FECAPA competition page).
+# Only the unique visible navigation control is clicked, never a marker badge.
+TERRITORIAL_CATEGORY_FILTERS = (
+    ('TOTES', r'^(?:TOTES LES CATEGORIES|TODAS LAS CATEGOR[IÍ]AS)$'),
+    ('BENJAMI', r'^BENJAM[IÍ]$'),
+    ('PREBENJAMI', r'^PRE\s?BENJAM[IÍ]$'),
+    ('INICIACIO', r'^(?:INICIACI[OÓ]N?|PB[- ]?INICIACI[OÓ]N?)$'),
+)
+
+async def territorial_navigation_control(page, pattern):
+    candidates=[]
+    for item in await page.get_by_text(re.compile(pattern,re.I)).all():
+        if await item.is_visible() and await item.evaluate(
+                "e=>!e.closest('#sidgad-seccion-partidos,.sidgad-liga-grupo')"):
+            candidates.append(item)
+    return candidates[0] if len(candidates)==1 else None
+
+async def territorial_category_captures(page, territory):
+    """Read each real category filter; reject stale rows from another region."""
+    rows=[]; reports={}
+    for label,pattern in TERRITORIAL_CATEGORY_FILTERS:
+        control=await territorial_navigation_control(page,pattern)
+        if control is None:
+            reports[label]={'status':'control_unavailable','exported':0}
+            continue
+        try:
+            await control.click(timeout=2000)
+            await page.wait_for_timeout(1200)
+            probe=await page.evaluate(JS_DIRECTE,territory)
+            if probe.get('errors') or not probe.get('counts',{}).get('territoryMatched'):
+                reports[label]={'status':'unverified_or_empty','exported':0,
+                    'observedHeaders':probe.get('headers',[]),'scoreFormats':probe.get('scoreFormats',[])}
+                continue
+            batch=probe.get('rows',[])
+            rows.extend(batch)
+            reports[label]={'status':'verified','exported':len(batch),
+                'withScores':sum(score_tuple(r) for r in batch),
+                'observedHeaders':probe.get('headers',[]),'scoreFormats':probe.get('scoreFormats',[])}
+        except Exception as exc:
+            reports[label]={'status':type(exc).__name__,'exported':0}
+    return rows,reports
 
 async def collect_directe(ctx,args,diagnostic):
     page=await ctx.new_page()
@@ -981,12 +1032,24 @@ async def collect_directe(ctx,args,diagnostic):
                     if probe.get('counts',{}).get('territoryMatched'):
                         regional=probe
                         break
-                if regional is None:
-                    territories[territory]={'status':'unverified_or_empty','exported':0,'observedHeaders':probe.get('headers',[]),'scoreFormats':probe.get('scoreFormats',[])}
+                # Some territorial sidebars show only a subset of the
+                # categories. Visit the visible category controls as well,
+                # rather than treating one marker list as full coverage.
+                initial=list(regional.get('rows',[])) if regional is not None else []
+                extra,filters=await territorial_category_captures(page,territory)
+                regional_rows=unique_rows(initial+extra,'directe')
+                territorial_headers=sorted(set(h for report in filters.values()
+                    for h in report.get('observedHeaders',[])))
+                territories[territory]={'status':'verified' if regional_rows else 'unverified_or_empty',
+                    'exported':len(regional_rows),'initialRows':len(initial),
+                    'withScores':sum(score_tuple(r) for r in regional_rows),
+                    'categoryFilters':filters,
+                    'observedHeaders':sorted(set(probe.get('headers',[])+territorial_headers)),
+                    'scoreFormats':probe.get('scoreFormats',[])}
+                if not regional_rows:
                     diagnostic['warnings'].append(f'{territory}: llista territorial buida o no verificada')
                     continue
-                territories[territory]={'status':'verified',**regional['counts'],'observedHeaders':regional.get('headers',[]),'scoreFormats':regional.get('scoreFormats',[])}
-                all_rows.extend(regional.get('rows',[]))
+                all_rows.extend(regional_rows)
             except Exception as exc:
                 territories[territory]={'status':'error','exported':0}
                 diagnostic['warnings'].append(f'{territory}: {type(exc).__name__}: {str(exc)[:160]}')

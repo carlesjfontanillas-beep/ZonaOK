@@ -173,4 +173,36 @@ class TestBaseCalendarFallback(unittest.TestCase):
         got,_=m.merge_unified(packet('directe',[{**self.official,'calendarFallback':True}],at='2026-11-28T20:30:00Z'),prev,'directe')
         self.assertEqual((got['matches'][0]['homeScore'],got['matches'][0]['awayScore']),(3,2))
 
+
+class TestTerritorialCategoryNavigation(unittest.IsolatedAsyncioTestCase):
+    async def test_only_unique_visible_navigation_control(self):
+        from unittest.mock import AsyncMock, MagicMock
+        def node(visible,nav):
+            n=MagicMock()
+            n.is_visible=AsyncMock(return_value=visible)
+            n.evaluate=AsyncMock(return_value=nav)
+            return n
+        good,badge,hidden=node(True,True),node(True,False),node(False,True)
+        page=MagicMock()
+        page.get_by_text.return_value.all=AsyncMock(return_value=[good,badge,hidden])
+        self.assertIs(await m.territorial_navigation_control(page,r'^BENJAM[IÍ]$'),good)
+        page.get_by_text.return_value.all=AsyncMock(return_value=[good,node(True,True)])
+        self.assertIsNone(await m.territorial_navigation_control(page,r'^BENJAM[IÍ]$'))
+
+    async def test_category_filters_reject_other_territory_and_capture_verified(self):
+        from unittest.mock import AsyncMock, MagicMock, patch
+        good=MagicMock();good.click=AsyncMock()
+        page=MagicMock();page.wait_for_timeout=AsyncMock()
+        official={**row(),'homeScore':2,'awayScore':1,'competition':'BENJAMÍ LLEIDA'}
+        page.evaluate=AsyncMock(side_effect=[
+            {'counts':{'territoryMatched':0},'rows':[official]},
+            {'counts':{'territoryMatched':1},'rows':[official]},
+        ])
+        with patch.object(m,'territorial_navigation_control',new=AsyncMock(side_effect=[good,good,None,None])):
+            rows,reports=await m.territorial_category_captures(page,'LLEIDA')
+        self.assertEqual(rows,[official])
+        self.assertEqual(reports['TOTES']['status'],'unverified_or_empty')
+        self.assertEqual(reports['BENJAMI']['withScores'],1)
+        self.assertEqual(reports['PREBENJAMI']['status'],'control_unavailable')
+
 if __name__=='__main__':unittest.main()
