@@ -52,15 +52,16 @@
     "4834": "2026-11-28T20:09:49Z",
     "4856": "2026-11-28T20:09:51Z",
     "4860": "2026-11-28T20:09:54Z",
-    "5014": "2026-11-28T05:41:45Z",
-    "5015": "2026-11-28T05:50:48Z",
-    "5027": "2026-11-28T05:50:52Z",
-    "5045": "2026-11-28T05:50:56Z",
-    "5046": "2026-11-28T05:51:00Z",
-    "5070": "2026-11-28T05:51:03Z",
-    "5073": "2026-11-28T05:51:06Z",
+    "5014": "2026-11-28T20:49:23Z",
+    "5015": "2026-11-28T20:49:26Z",
+    "5027": "2026-11-28T20:49:30Z",
+    "5045": "2026-11-28T20:49:34Z",
+    "5046": "2026-11-28T20:49:37Z",
+    "5070": "2026-11-28T20:49:40Z",
+    "5073": "2026-11-28T20:49:43Z",
     "5076": "2026-11-28T05:51:10Z",
-    "5082": "2026-11-28T05:51:13Z"
+    "5082": "2026-11-28T05:51:13Z",
+    "4817": "2026-11-28T20:49:20Z"
   },
   "lastIds": {
     "phase": "ids",
@@ -108,55 +109,70 @@
     "calendarIDs": 0,
     "checks": [
       {
-        "league": "4821",
+        "league": "4817",
         "ids": 0,
-        "status": "partial-identifiers",
-        "accepted": 43
+        "status": "unverified",
+        "accepted": 0
       },
       {
-        "league": "4822",
-        "ids": 0,
-        "status": "partial-identifiers",
-        "accepted": 36
-      },
-      {
-        "league": "4823",
-        "ids": 0,
-        "status": "partial-identifiers",
-        "accepted": 81
-      },
-      {
-        "league": "4824",
-        "ids": 0,
-        "status": "partial-identifiers",
-        "accepted": 23
-      },
-      {
-        "league": "4833",
-        "ids": 0,
-        "status": "partial-identifiers",
-        "accepted": 21
-      },
-      {
-        "league": "4834",
-        "ids": 0,
-        "status": "partial-identifiers",
-        "accepted": 27
-      },
-      {
-        "league": "4856",
+        "league": "5014",
         "ids": 0,
         "status": "verified",
-        "accepted": 24
+        "accepted": 1
       },
       {
-        "league": "4860",
+        "league": "5015",
         "ids": 0,
         "status": "verified",
-        "accepted": 15
+        "accepted": 1
+      },
+      {
+        "league": "5027",
+        "ids": 0,
+        "status": "partial-identifiers",
+        "accepted": 53
+      },
+      {
+        "league": "5045",
+        "ids": 0,
+        "status": "partial-identifiers",
+        "accepted": 63
+      },
+      {
+        "league": "5046",
+        "ids": 0,
+        "status": "partial-identifiers",
+        "accepted": 35
+      },
+      {
+        "league": "5070",
+        "ids": 0,
+        "status": "verified",
+        "accepted": 10
+      },
+      {
+        "league": "5073",
+        "ids": 0,
+        "status": "verified",
+        "accepted": 10
       }
     ],
-    "untriedLeagues": 0
+    "untriedLeagues": 0,
+    "territorialDiscovery": {
+      "TARRAGONA": {
+        "status": "control_unavailable"
+      },
+      "LLEIDA": {
+        "status": "control_unavailable"
+      },
+      "BARCELONA": {
+        "status": "control_unavailable"
+      },
+      "GIRONA": {
+        "status": "control_unavailable"
+      }
+    },
+    "territorialCandidates": 1
   },
   "windowFieldAudits": {},
   "windowActAttempts": {
@@ -20878,5 +20894,9 @@
     "players": 9976,
     "appearances": 85022
   },
-  "lastActsFinishedAt": "2026-11-28T06:18:55Z"
+  "lastActsFinishedAt": "2026-11-28T06:18:55Z",
+  "territorialDiscoveryAt": "2026-11-28T20:49:18Z",
+  "territorialCalendarIds": [
+    "4817"
+  ]
 }
