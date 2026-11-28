@@ -72,23 +72,31 @@ jobs:
                               rec['domCandidates']=sorted(discovery.ids,key=int)
                               rec['status']='captured'
                               rec['newCandidates']=sorted(set(rec['after'])-set(rec['before']),key=int)
-                              # Probe only candidates actually observed, plus the user-provided 4817 reference once.
-                              candidates=rec['newCandidates'][:3]
-                              if region=='BARCELONA' and '4817' not in candidates:candidates.append('4817')
+                              # The catalogue is made of interactive cards, not anchors.
+                              cards=page.locator('button.sidgad-liga-card:visible')
+                              rec['cards']=await cards.all_inner_texts()
                               rec['samples']=[]
-                              for lid in candidates:
-                                  sample={'leagueId':lid};rec['samples'].append(sample)
+                              if await cards.count():
+                                  card=cards.first
+                                  sample={'card':await card.inner_text()}
+                                  rec['samples'].append(sample)
                                   try:
-                                      await page.goto(ROOT+f'?liga={lid}&vista=calendar',wait_until='domcontentloaded',timeout=25000)
-                                      await page.wait_for_selector('table.sidgad-calendario-table tr.sidgad-calendario-partido:visible, table.sidgad-calendario-table button[data-match-id]:visible',timeout=15000)
-                                      data=await page.evaluate(JS_CALENDAR,lid)
-                                      accepted,meta=verified_league_rows(lid,data['rows'],[])
-                                      sample['calendar']={**meta,'rows':len(data['rows']),'accepted':len(accepted)}
-                                  except Exception as e:sample['calendarError']=type(e).__name__
-                                  try:
-                                      groups,warnings,errors=await read_league(ctx,lid,0,max_tries=1)
-                                      sample['standings']={'groups':len(groups),'warnings':str(warnings)[:300],'errors':str(errors)[:300]}
-                                  except Exception as e:sample['standingsError']=type(e).__name__
+                                      await card.click(timeout=5000)
+                                      await page.wait_for_timeout(2500)
+                                      sample['urlAfterClick']=page.url
+                                      sample['linksAfterClick']=await page.evaluate(JS_LEAGUES)
+                                      sample['navigation']=await page.evaluate("""() => [...document.querySelectorAll('button,a,[role=tab]')].filter(e=>e.getClientRects().length&&/calendari|clasif|classif|resultat|resultado/i.test(e.innerText||e.textContent||'')).slice(0,30).map(e=>({text:(e.innerText||e.textContent||'').trim().slice(0,120),href:e.getAttribute('href'),cls:String(e.className).slice(0,100)}))""")
+                                      await discovery.gather_network()
+                                      sample['networkAndDomCandidates']=sorted(discovery.ids,key=int)
+                                      for label,pattern in [('calendar',r'^(?:CALENDARI|CALENDARIO)$'),('standings',r'^(?:CLASSIFICACI[OÓ]NS?|CLASIFICACI[OÓ]N(?:ES)?)$')]:
+                                          try:
+                                              tab=await territorial_navigation_control(page,pattern)
+                                              if tab:await tab.click(timeout=5000)
+                                              await page.wait_for_timeout(1800)
+                                              sample[label]=await page.evaluate("""() => ({url:location.href,calendarRows:document.querySelectorAll('table.sidgad-calendario-table tr.sidgad-calendario-partido').length,matchIds:[...new Set([...document.querySelectorAll('table.sidgad-calendario-table [data-match-id]')].map(e=>e.getAttribute('data-match-id')))].slice(0,10),standingsTables:document.querySelectorAll('table.sidgad-clasif-tabla').length,standingsRows:document.querySelectorAll('table.sidgad-clasif-tabla tbody tr').length,headings:[...document.querySelectorAll('h1,h2,h3,h4')].map(e=>e.innerText.trim()).filter(Boolean).slice(0,12)})""")
+                                              sample[label]['controlFound']=tab is not None
+                                          except Exception as e:sample[label+'Error']=type(e).__name__
+                                  except Exception as e:sample['error']=type(e).__name__+': '+str(e)[:160]
                           except Exception as e:rec['error']=type(e).__name__+': '+str(e)[:200]
                           finally:
                               await page.close()
