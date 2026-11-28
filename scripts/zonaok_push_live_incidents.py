@@ -246,8 +246,28 @@ async def capture_one(browser, match, *, season, started_ids):
             await page.wait_for_timeout(650)
         if stable < 3: raise RuntimeError("fecapa_incidents_not_stable")
         captured = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+        incidents = parse_incidents(text, fixture, season=season, observed_at=captured)
+        if not incidents:
+            panel = modal.locator("#sidgad-ficha-incidencias")
+            panel_text = await panel.inner_text() if await panel.count() else ""
+            if panel_text:
+                incidents = parse_incidents("INCIDENCIES\\n" + panel_text, fixture, season=season, observed_at=captured)
+            diag = await modal.evaluate("""m => {
+              const p=m.querySelector('#sidgad-ficha-incidencias');
+              const b=m.querySelector('[aria-controls="sidgad-ficha-incidencias"]');
+              const s=(p?.innerText||'').split(/\\n+/).map(x=>x.trim()).filter(Boolean);
+              return {modalTextLength:(m.innerText||'').length, panelFound:!!p,
+                panelClass:String(p?.className||''), panelHidden:p?!!p.hidden:null,
+                panelDisplay:p?getComputedStyle(p).display:null, panelTextLength:(p?.innerText||'').length,
+                panelLineCount:s.length, tabText:(b?.innerText||'').trim(),
+                selected:b?.getAttribute('aria-selected'),
+                timeLineCount:s.filter(x=>/^P[12]\\s+\\d{1,2}:\\d{2}$/i.test(x)).length,
+                eventLineCount:s.filter(x=>/^(GOL|GOAL|TARGETA|TARJETA|FALTA DIRECTA|DIRECT FOUL|DIRECT FREE HIT|CARD|BLUE CARD|YELLOW CARD|RED CARD)\\b/i.test(x)).length,
+                sample:s.filter(x=>/^P[12]\\s+\\d{1,2}:\\d{2}$/i.test(x)||/^(GOL|GOAL|TARGETA|TARJETA|FALTA DIRECTA|DIRECT FOUL|DIRECT FREE HIT|CARD|BLUE CARD|YELLOW CARD|RED CARD)\\b/i.test(x)).slice(0,20)};
+            }""")
+            print("FECAPA incident parser diagnostic:", json.dumps(diag, ensure_ascii=False))
         key = fixture.get("internalId") or (str(fixture.get("leagueId") or "") + "|" + str(fixture.get("matchId") or ""))
-        return {"fixture": fixture, "observedAt": captured, "startedNow": key in started_ids, "incidents": parse_incidents(text, fixture, season=season, observed_at=captured)}
+        return {"fixture": fixture, "observedAt": captured, "startedNow": key in started_ids, "incidents": incidents}
     finally:
         if page is not original_page:
             await page.close()
