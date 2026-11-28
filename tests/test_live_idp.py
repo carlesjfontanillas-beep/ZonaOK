@@ -15,8 +15,14 @@ class LiveIDPTests(unittest.TestCase):
         self.assertEqual(result["matchId"], "146639")
         self.assertEqual(result["actaUrl"], "https://www.hoqueipatins.fecapa.cat/?partido=146639")
 
+    def test_aliases_and_schedule_time_drift(self):
+        fixture = dict(self.fixture, home="UEHB", away="HCA", competition="NACIONAL CATALANA MASCULINA")
+        official = dict(fixture, leagueId="4774", matchId="146642", time="19:00",
+                        home="UEH BARBERÀ LLEIDANET", away="HOQUEI CLUB ALPICAT")
+        self.assertEqual(resolve(fixture, [official])["matchId"], "146642")
+
     def test_wrong_and_ambiguous_match(self):
-        for wrong in (dict(self.calendar, leagueId="4774"), dict(self.calendar, time="18:15"), dict(self.calendar, home="Vilanova", away="Olesa")):
+        for wrong in (dict(self.calendar, leagueId="4774"), dict(self.calendar, home="Vilanova", away="Olesa")):
             self.assertIsNone(resolve(self.fixture, [wrong]))
         self.assertIsNone(resolve(self.fixture, [self.calendar, dict(self.calendar, matchId="146640")]))
 
