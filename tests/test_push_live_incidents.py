@@ -37,6 +37,16 @@ FALTA UEH BARBERÀ
         self.assertTrue(all(len(x["eventId"]) == 64 for x in got))
         self.assertEqual(got, parse_incidents(text, FIXTURE, observed_at="2026-11-21T20:00:00Z"))
 
+    def test_candidates_enrich_only_from_verified_idp_document(self):
+        now = datetime(2026, 11, 21, 19, 55, tzinfo=timezone.utc)
+        fixture = dict(FIXTURE, matchId="", leagueId="", status="EN JOC")
+        catalog = {"schema":"zonaok-partits-total-v1","season":"2026/2027","matches":[fixture]}
+        saved = {"schema":"zonaok-live-idp-v1","season":"2026/2027","rows":[dict(FIXTURE,matchId="146394",leagueId="4774")]}
+        got = candidates(catalog, now=now, verified_idp=saved)
+        self.assertEqual(got[0]["fixture"]["matchId"], "146394")
+        self.assertEqual(got[0]["fixture"]["leagueId"], "4774")
+        self.assertEqual(candidates(catalog, now=now)[0]["fixture"]["matchId"], "")
+
     def test_recent_nacional_matches_include_lagging_and_final_catalog_status(self):
         now = datetime(2026, 11, 21, 19, 55, tzinfo=timezone.utc)
         missing_id = dict(FIXTURE, iso="2026-11-21", home="CLUB PATÍ SENSE ID", away="VISITANT", leagueId="", matchId="", status="EN JOC")
