@@ -43,7 +43,11 @@ function totals(selected,allRows,allActs){
    if(whole&&num(official)){val=official;exact=true}
    else if(field==='played'){
     if(complete){val=selectedActs.length;exact=true}
-    else {const confirmed=selectedActs.filter(a=>a.participation==='played').length;if(confirmed)val=confirmed}
+    else if(selectedActs.length){
+     // Les alineacions de FECAPA es desen com a 'listed'. Sense PJ oficial
+     // atribuïble, cada acta única és una aparició provisional, no minuts jugats.
+     val=selectedActs.length;
+    }
    }else{
     const selectedValues=selectedActs.map(a=>a.stats?.[field]).filter(num);
     const catValues=catActs.map(a=>a.stats?.[field]).filter(num);
