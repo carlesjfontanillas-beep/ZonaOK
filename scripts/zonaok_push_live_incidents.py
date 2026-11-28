@@ -261,7 +261,7 @@ async def capture_selected(selected, *, season, started_ids):
     async with async_playwright() as p:
         browser = await p.chromium.launch(headless=False, args=["--no-sandbox"])
         try:
-            sem=asyncio.Semaphore(3)
+            sem=asyncio.Semaphore(1)  # FECAPA actas are captured sequentially to avoid shared-site load races.
             async def one(match):
                 async with sem:
                     try:return await capture_one(browser,match,season=season,started_ids=started_ids)
