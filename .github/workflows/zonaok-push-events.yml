@@ -1,7 +1,11 @@
 name: ZonaOK - avisos FECAPA
-run-name: ${{ github.event_name == 'schedule' && 'ZonaOK Push scheduled' || format('ZonaOK Push {0} {1} {2} {3}', inputs.test_scenario, inputs.event_source, inputs.before_sha, inputs.after_sha) }}
+run-name: ${{ (github.event_name == 'schedule' || github.event_name == 'push') && 'ZonaOK Push scheduled' || format('ZonaOK Push {0} {1} {2} {3}', inputs.test_scenario, inputs.event_source, inputs.before_sha, inputs.after_sha) }}
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - scripts/zonaok_live_idp.py
   workflow_dispatch:
     inputs:
       test_scenario:
@@ -77,7 +81,7 @@ jobs:
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.test_scenario == 'empty' }}
         run: printf '%s\n' '{"schema":"zonaok-push-event-batch-v1","season":"2026/2027","events":[]}' > push-batch.json
       - name: Detectar canvis de la captura exacta o inicis d'Agenda
-        if: ${{ github.event_name == 'schedule' || inputs.test_scenario == 'production' || inputs.test_scenario == 'scheduled_now' }}
+        if: ${{ (github.event_name == 'schedule' || github.event_name == 'push') || inputs.test_scenario == 'production' || inputs.test_scenario == 'scheduled_now' }}
         env:
           BEFORE_SHA: ${{ inputs.before_sha }}
           AFTER_SHA: ${{ inputs.after_sha }}
@@ -86,7 +90,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [ "$GITHUB_EVENT_NAME" = schedule ] || [ "$REQUEST_SCENARIO" = scheduled_now ]; then
+          if [ "$GITHUB_EVENT_NAME" = schedule ] || [ "$GITHUB_EVENT_NAME" = push ] || [ "$REQUEST_SCENARIO" = scheduled_now ]; then
             git fetch origin main
             after_sha="$(git rev-list -n 1 origin/main -- zonaok-tots-partits.json)"
             before_sha="$(git rev-list -n 2 origin/main -- zonaok-tots-partits.json | sed -n '2p')"
@@ -114,7 +118,7 @@ jobs:
           PY
       - name: Enviar esdeveniments detectats pel canal habitual
         id: send_sports_events
-        if: ${{ github.event_name == 'schedule' || inputs.test_scenario == 'production' || inputs.test_scenario == 'barca_nc' || inputs.test_scenario == 'scheduled_now' }}
+        if: ${{ (github.event_name == 'schedule' || github.event_name == 'push') || inputs.test_scenario == 'production' || inputs.test_scenario == 'barca_nc' || inputs.test_scenario == 'scheduled_now' }}
         shell: bash
         run: |
           set -euo pipefail
@@ -163,7 +167,7 @@ jobs:
           print('Incidències preparades:',len(incidents))
           PY
       - name: Seleccionar partits amb preferències d’incidències actives
-        if: ${{ (success() || steps.send_sports_events.outcome == 'failure') && (github.event_name == 'schedule' || inputs.test_scenario == 'barca_nc' || (inputs.test_scenario == 'production' && inputs.event_source == 'directe')) }}
+        if: ${{ (success() || steps.send_sports_events.outcome == 'failure') && ((github.event_name == 'schedule' || github.event_name == 'push') || inputs.test_scenario == 'barca_nc' || (inputs.test_scenario == 'production' && inputs.event_source == 'directe')) }}
         shell: bash
         run: |
           set -euo pipefail
@@ -211,7 +215,7 @@ jobs:
           print('Incidències fictícies parsejades:', len(matches[0]['incidents']) if matches else 0)
           PY
       - name: Capturar incidències FECAPA dels partits seleccionats
-        if: ${{ (success() || steps.send_sports_events.outcome == 'failure') && (github.event_name == 'schedule' || (inputs.test_scenario == 'production' && inputs.event_source == 'directe')) }}
+        if: ${{ (success() || steps.send_sports_events.outcome == 'failure') && ((github.event_name == 'schedule' || github.event_name == 'push') || (inputs.test_scenario == 'production' && inputs.event_source == 'directe')) }}
         shell: bash
         run: |
           set -euo pipefail
@@ -224,7 +228,7 @@ jobs:
             python scripts/zonaok_push_live_incidents.py capture --input push-live-selection.json --started push-detection.json --output push-live-incidents.json
           fi
       - name: Enviar incidències detectades pel canal habitual
-        if: ${{ (success() || steps.send_sports_events.outcome == 'failure') && (github.event_name == 'schedule' || inputs.test_scenario == 'barca_nc' || inputs.test_scenario == 'semireal_barca_voltrega' || (inputs.test_scenario == 'production' && inputs.event_source == 'directe')) }}
+        if: ${{ (success() || steps.send_sports_events.outcome == 'failure') && ((github.event_name == 'schedule' || github.event_name == 'push') || inputs.test_scenario == 'barca_nc' || inputs.test_scenario == 'semireal_barca_voltrega' || (inputs.test_scenario == 'production' && inputs.event_source == 'directe')) }}
         shell: bash
         run: |
           set -euo pipefail
@@ -248,7 +252,7 @@ jobs:
 
   idp-nacional:
     # Independent dels avisos: sense dependències ni cancel·lació d'altres jobs.
-    if: ${{ github.event_name == 'schedule' || inputs.test_scenario == 'scheduled_now' || (inputs.test_scenario == 'production' && inputs.event_source == 'directe') }}
+    if: ${{ (github.event_name == 'schedule' || github.event_name == 'push') || inputs.test_scenario == 'scheduled_now' || (inputs.test_scenario == 'production' && inputs.event_source == 'directe') }}
     runs-on: ubuntu-latest
     timeout-minutes: 18
     permissions:
