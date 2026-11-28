@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-11-28T20:53:12.034562+00:00",
+  "capturedAt": "2026-11-28T20:57:24.691984+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -2568,8 +2568,8 @@
       "category": "2ª CATALANA",
       "competition": "2ª CATALANA",
       "leagueId": "4779",
-      "capturedAt": "2026-11-28T20:25:08.857467+00:00",
-      "standingsAt": "2026-11-28T20:25:08.857467+00:00",
+      "capturedAt": "2026-11-28T20:57:24.691984+00:00",
+      "standingsAt": "2026-11-28T20:57:24.691984+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=clasificaciones",
       "standings": [
         {
@@ -2623,20 +2623,20 @@
           "team": "CH CALDES RECAM LÀSER",
           "teamId": "11976",
           "teamLogo": "/fecapa/images/logos_clubes/237.png",
-          "played": "8",
+          "played": "9",
           "points": "17",
-          "gf": "35",
-          "ga": "23",
-          "difference": "12",
+          "gf": "37",
+          "ga": "26",
+          "difference": "11",
           "stats": {
             "PTS": "17",
-            "PJ": "8",
+            "PJ": "9",
             "PG": "5",
             "PE": "2",
-            "PP": "1",
-            "GF": "35",
-            "GC": "23",
-            "DIF": "12"
+            "PP": "2",
+            "GF": "37",
+            "GC": "26",
+            "DIF": "11"
           },
           "shortTeam": "CHC",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -2781,6 +2781,29 @@
         },
         {
           "pos": "10",
+          "team": "ELECTRO AD CP MASQUEFA",
+          "teamId": "11256",
+          "teamLogo": "/fecapa/images/logos_clubes/262_2.png",
+          "played": "9",
+          "points": "7",
+          "gf": "20",
+          "ga": "33",
+          "difference": "-13",
+          "stats": {
+            "PTS": "7",
+            "PJ": "9",
+            "PG": "2",
+            "PE": "1",
+            "PP": "6",
+            "GF": "20",
+            "GC": "33",
+            "DIF": "-13"
+          },
+          "shortTeam": "CPM",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "11",
           "team": "CHP MARTORELL",
           "teamId": "11937",
           "teamLogo": "/fecapa/images/logos_clubes/520.png",
@@ -2800,29 +2823,6 @@
             "DIF": "-14"
           },
           "shortTeam": "CHPM",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "11",
-          "team": "ELECTRO AD CP MASQUEFA",
-          "teamId": "11256",
-          "teamLogo": "/fecapa/images/logos_clubes/262_2.png",
-          "played": "8",
-          "points": "4",
-          "gf": "17",
-          "ga": "31",
-          "difference": "-14",
-          "stats": {
-            "PTS": "4",
-            "PJ": "8",
-            "PG": "1",
-            "PE": "1",
-            "PP": "6",
-            "GF": "17",
-            "GC": "31",
-            "DIF": "-14"
-          },
-          "shortTeam": "CPM",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -38551,14 +38551,14 @@
     {
       "leagueId": "4779",
       "group": "2ª CATALANA GRUP B",
-      "team": "CHP MARTORELL",
-      "shortTeam": "CHPM"
+      "team": "ELECTRO AD CP MASQUEFA",
+      "shortTeam": "CPM"
     },
     {
       "leagueId": "4779",
       "group": "2ª CATALANA GRUP B",
-      "team": "ELECTRO AD CP MASQUEFA",
-      "shortTeam": "CPM"
+      "team": "CHP MARTORELL",
+      "shortTeam": "CHPM"
     },
     {
       "leagueId": "4779",
