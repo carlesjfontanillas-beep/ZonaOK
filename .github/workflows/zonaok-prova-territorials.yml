@@ -79,17 +79,32 @@ jobs:
                               for index,card_name in enumerate(rec['cards']):
                                   try:
                                       if index:
+                                          # A fresh context prevents league navigation state leaking into the catalogue.
+                                          await page.close()
+                                          await ctx.close()
+                                          ctx=await browser.new_context(locale='ca-ES',timezone_id='Europe/Madrid',viewport={'width':1360,'height':980})
+                                          page=await ctx.new_page()
                                           await page.goto(ROOT,wait_until='domcontentloaded',timeout=40000)
-                                          await page.wait_for_timeout(2000)
                                           season=page.locator('#sidgad-season-selector')
-                                          if await season.input_value()!=v:await season.select_option(value=v)
-                                          tab=await territorial_navigation_control(page,r'^'+region+r'$')
-                                          if not tab:raise ValueError('territory unavailable')
+                                          await season.wait_for(state='attached',timeout=20000)
+                                          await page.wait_for_function("() => [...(document.querySelector('#sidgad-season-selector')?.options||[])].some(o=>/2026\\s*[/-]\\s*2027/.test(o.textContent||''))",timeout=20000)
+                                          for o in await season.locator('option').all():
+                                              if re.search(r'2026\s*[/-]\s*2027',await o.inner_text()):
+                                                  v=await o.get_attribute('value')
+                                                  if await season.input_value()!=v:await season.select_option(value=v)
+                                                  break
+                                          tab=None
+                                          for _ in range(15):
+                                              tab=await territorial_navigation_control(page,r'^'+region+r'$')
+                                              if tab:break
+                                              await page.wait_for_timeout(1200)
+                                          if not tab:raise ValueError('territory unavailable after fresh context')
                                           await tab.click(timeout=5000)
-                                          await page.wait_for_timeout(1500)
+                                          await page.wait_for_timeout(2000)
                                           leagues=await territorial_navigation_control(page,r'^(LLIGUES|LIGAS)$')
                                           if leagues:await leagues.click(timeout=5000)
-                                          await page.wait_for_timeout(1800)
+                                          await page.locator('button.sidgad-liga-card:visible').first.wait_for(timeout=15000)
+                                          await page.wait_for_timeout(2500)
                                       cards=page.locator('button.sidgad-liga-card:visible')
                                       if await cards.all_inner_texts()!=rec['cards']:raise ValueError('catalogue changed')
                                       sample={'card':card_name}
@@ -108,7 +123,7 @@ jobs:
                                           if label=='calendar' and lid:
                                               data=await page.evaluate(JS_CALENDAR,lid)
                                               accepted,meta=verified_league_rows(lid,data['rows'],[])
-                                              sample[label]={'raw':len(data['rows']),'verified':len(accepted),'scored':sum(isinstance(x.get('homeScore'),int) and isinstance(x.get('awayScore'),int) for x in accepted),'evidence':meta,'dates':sorted({x['iso'] for x in accepted})}
+                                              sample[label]={'raw':len(data['rows']),'verified':len(accepted),'scored':sum(isinstance(x.get('homeScore'),int) and isinstance(x.get('awayScore'),int) for x in accepted),'evidence':meta,'dates':sorted({x['iso'] for x in accepted}),'pastScoredWithoutPair':sum(x.get('iso','')<='2026-11-28' and isinstance(x.get('homeScore'),int) and isinstance(x.get('awayScore'),int) and not (x.get('leagueId') and x.get('matchId')) for x in data['rows'])}
                                           else:
                                               sample[label]=await page.evaluate("""() => ({tables:document.querySelectorAll('table.sidgad-clasif-tabla').length,rows:document.querySelectorAll('table.sidgad-clasif-tabla tbody tr').length})""")
                                   except Exception as e:rec['samples'].append({'card':card_name,'error':type(e).__name__+': '+str(e)[:160]})
