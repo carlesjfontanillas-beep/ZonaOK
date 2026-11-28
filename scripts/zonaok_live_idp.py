@@ -20,13 +20,34 @@ LEAGUES = {"NACIONAL CATALANA MASCULINA": "4774", "NACIONAL CATALANA FEMENINA": 
 def identity(row):
     return tuple(norm(row.get(k)) for k in FIELDS)
 
+CLUB_ALIASES = {
+    "UEHB": "UEH BARBERA", "UEH BARBERA": "UEH BARBERA",
+    "HCA": "HOQUEI CLUB ALPICAT", "HC ALPICAT": "HOQUEI CLUB ALPICAT",
+    "CHJA": "CH JUNEDA", "CH JUNEDA": "CH JUNEDA",
+    "ADM": "CE ARENYS DE MUNT", "CE ARENYS DE MUNT": "CE ARENYS DE MUNT",
+    "CHO": "CH OLOT", "CH OLOT": "CH OLOT",
+    "PAL": "GENERALI HC PALAU", "HC PALAU": "GENERALI HC PALAU",
+    "CPT": "CLUB PATI TORRELLES", "CLUB PATI TORRELLES": "CLUB PATI TORRELLES",
+    "CPV": "CLUB PATI VOLTREGA", "CLUB PATI VOLTREGA": "CLUB PATI VOLTREGA",
+}
+
+def club_key(value):
+    key = norm(value)
+    for suffix in (" LLEIDANET", " SOLARTRADEX", " GENERALI"):
+        key = key.replace(suffix, "")
+    return CLUB_ALIASES.get(key, key)
+
 def resolve(fixture, calendar):
     league = LEAGUES.get(norm(fixture.get("competition")))
     if not league or (fixture.get("leagueId") and str(fixture["leagueId"]) != league):
         return None
+    # Date and ordered home/away pair identify the fixture. Time may differ
+    # between the agenda and the official live calendar. IDs only come from FECAPA.
     matches = [r for r in calendar if str(r.get("leagueId")) == league
                and re.fullmatch(r"\d{4,10}", str(r.get("matchId") or ""))
-               and all(norm(r.get(k)) == norm(fixture.get(k)) for k in ("iso", "time", "home", "away"))]
+               and norm(r.get("iso")) == norm(fixture.get("iso"))
+               and club_key(r.get("home")) == club_key(fixture.get("home"))
+               and club_key(r.get("away")) == club_key(fixture.get("away"))]
     if len(matches) != 1:
         return None
     mid = str(matches[0]["matchId"])
