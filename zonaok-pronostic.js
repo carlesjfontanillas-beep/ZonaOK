@@ -133,17 +133,18 @@ function resultsChart(p){
  chart.append(el('p','zok-pred-result-note','Altres marcadors: '+pct(clamp(1-p.top.reduce((s,x)=>s+x.p,0),0,1))));
  return chart;
 }
-let scorerCache=null;
 function scorerData(){
- if(!scorerCache){
-  const opts={cache:'no-cache',credentials:'same-origin'};
-  scorerCache=Promise.all([
-   fetch('imports/jugadors-master.json.gz',opts).then(r=>{if(!r.ok||typeof DecompressionStream==='undefined')throw Error('Jugadors');return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).json()}),
-   fetch('zonaok-tots-partits.json',opts).then(r=>{if(!r.ok)throw Error('Partits');return r.json()})
-  ]).catch(e=>{scorerCache=null;throw e});
-  setTimeout(()=>{scorerCache=null},60000);
- }
- return scorerCache;
+ const refresh=String(Date.now());
+ const publishedURL=path=>{
+  const url=new URL(path,document.baseURI);
+  url.searchParams.set('_zonaok_refresh',refresh);
+  return url.href;
+ };
+ const opts={cache:'no-store',credentials:'same-origin'};
+ return Promise.all([
+  fetch(publishedURL('imports/jugadors-master.json.gz'),opts).then(r=>{if(!r.ok||typeof DecompressionStream==='undefined')throw Error('Jugadors');return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).json()}),
+  fetch(publishedURL('zonaok-tots-partits.json'),opts).then(r=>{if(!r.ok)throw Error('Partits');return r.json()})
+ ]);
 }
 // Ajustem l'alçada de les gràfiques a l'espai real del diàleg.
 // En pantalles molt petites o amb text ampliat es conserva el scroll accessible.
