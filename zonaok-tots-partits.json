@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-11-28T19:49:12Z",
+  "updatedAt": "2026-11-28T19:50:41Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-11-28T17:24:29Z",
@@ -146865,9 +146865,9 @@
       "venue": "PAVELLÓ RIPOLLET",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "149942",
+      "leagueId": "4787",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4787&vista=calendar&partido=149942",
       "status": "FINAL",
       "round": "",
       "homeScore": 5,
@@ -146878,7 +146878,9 @@
       "directeUpdatedAt": "2026-11-28T19:49:06Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-11-28T19:49:06Z",
-      "finalDetectedAt": "2026-11-28T19:09:47Z"
+      "finalDetectedAt": "2026-11-28T19:09:47Z",
+      "actaCheckedAt": "2026-11-28T19:47:40.240483+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-11-28",
@@ -146962,9 +146964,9 @@
       "venue": "CEM JAUME TUBAU SANT CUGAT",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "164859",
+      "leagueId": "4808",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4808&vista=calendar&partido=164859",
       "status": "FINAL",
       "round": "",
       "homeScore": 2,
@@ -146975,7 +146977,9 @@
       "directeUpdatedAt": "2026-11-28T19:49:06Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-11-28T19:49:06Z",
-      "finalDetectedAt": "2026-11-28T19:15:26Z"
+      "finalDetectedAt": "2026-11-28T19:15:26Z",
+      "actaCheckedAt": "2026-11-28T19:47:46.918000+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-11-28",
@@ -280637,8 +280641,8 @@
   "stats": {
     "total": 12186,
     "withScores": 6016,
-    "withActaLinks": 5974,
-    "verifiedActes": 5887
+    "withActaLinks": 5976,
+    "verifiedActes": 5889
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
