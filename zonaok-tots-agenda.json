@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-11-28T20:39:41Z",
+  "publishedAt": "2026-11-28T20:42:05Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "agenda",
   "rows": [
@@ -147086,9 +147086,9 @@
       "venue": "PAVELLÓ FRANCESC CASSART",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "147202",
+      "leagueId": "4776",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4776&vista=calendar&partido=147202",
       "status": "FINAL",
       "round": "",
       "homeScore": 1,
@@ -147136,9 +147136,9 @@
       "venue": "PAVELLÓ FOLGUEROLES LES ALZINES",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "150678",
+      "leagueId": "4785",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar&partido=150678",
       "status": "FINAL",
       "round": "",
       "homeScore": 6,
@@ -147149,7 +147149,9 @@
       "directeUpdatedAt": "2026-11-28T20:39:36Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-11-28T20:39:36Z",
-      "finalDetectedAt": "2026-11-28T20:22:32Z"
+      "finalDetectedAt": "2026-11-28T20:22:32Z",
+      "actaCheckedAt": "2026-11-28T20:39:35.162548+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-11-28",
@@ -147184,9 +147186,9 @@
       "venue": "CH MATARO",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "147655",
+      "leagueId": "4778",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4778&vista=calendar&partido=147655",
       "status": "FINAL",
       "round": "",
       "homeScore": 3,
@@ -147197,7 +147199,9 @@
       "directeUpdatedAt": "2026-11-28T20:39:36Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-11-28T20:39:36Z",
-      "finalDetectedAt": "2026-11-28T20:33:26Z"
+      "finalDetectedAt": "2026-11-28T20:33:26Z",
+      "actaCheckedAt": "2026-11-28T20:39:28.545831+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-11-28",
@@ -280406,7 +280410,7 @@
       "lastAgendaAt": "2026-11-27T05:36:54Z"
     }
   ],
-  "capturedAt": "2026-11-28T20:39:41Z",
+  "capturedAt": "2026-11-28T20:42:05Z",
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
     "BARÇA": "https://sidgad.cloud/fecapa/images/logos_clubes/234.png",
