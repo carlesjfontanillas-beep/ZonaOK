@@ -355,7 +355,16 @@
     const score = activePeriod !== 'upcoming' && validResult(row) ? `${Number(row.homeScore)} : ${Number(row.awayScore)}` : '– : –';
     center.append(make('strong', 'score', score));
     if(activePeriod==='live'){
-      const label=make('small','zok-recent-live',liveStatus.test(norm(row.status))?'En joc':isNacional(row)&&validResult(row)?'Provisional':'En joc aprox.');
+      const liveScore=validResult(row);
+      const confirmed=liveStatus.test(norm(row.status)) || (isNacional(row)&&liveScore);
+      card.classList.add('zok-live-card');
+      if(liveScore)card.classList.add('zok-live-score');
+      const label=make('small','zok-recent-live'+(confirmed?' is-live':' is-estimated'));
+      const dot=make('span','zok-live-dot');
+      dot.setAttribute('aria-hidden','true');
+      label.append(dot,make('span','',confirmed?'LIVE':'En joc'));
+      label.title=confirmed?(liveScore?'Marcador provisional de FECAPA':'Partit en directe'):'Hora d’inici prevista · pendent de confirmar';
+      label.setAttribute('aria-label',label.title);
       center.append(label);
     }
     teams.append(buildTeam(row.home, row.homeLogo, row, 'home'), center, buildTeam(row.away, row.awayLogo, row, 'away'));
@@ -541,7 +550,12 @@
       #${ID} .zok-recent-card .crest img{width:23px;height:23px;object-fit:contain}
       #${ID} .zok-recent-card .middle{min-width:0;max-width:52px;width:52px;align-self:center;justify-items:center;gap:0}
       #${ID} .zok-recent-card .score{font-size:19px;line-height:1.1;white-space:nowrap}
-      #${ID} .zok-recent-card .zok-recent-live{font-size:8px;font-weight:800;line-height:1.1;color:#207b48;text-align:center;white-space:nowrap}
+      body main.app #${ID} .zok-recent-card.zok-live-score .middle .score{color:#087b3b!important;font-variant-numeric:tabular-nums}
+      #${ID} .zok-recent-card .zok-recent-live{display:inline-flex;align-items:center;justify-content:center;gap:3px;max-width:100%;font-size:9px;font-weight:850;line-height:1.2;color:#087b3b;text-align:center;white-space:nowrap}
+      #${ID} .zok-recent-card .zok-recent-live.is-live{background:#e2f5e8;border-radius:4px;padding:2px 3px;letter-spacing:.3px}
+      #${ID} .zok-recent-card .zok-live-dot{display:inline-block;flex:0 0 6px;width:6px;height:6px;border-radius:50%;background:#159447}
+      #${ID} .zok-recent-card .zok-recent-live.is-estimated{font-size:8px;color:#526d85}
+      #${ID} .zok-recent-card .is-estimated .zok-live-dot{background:#7790a3}
       #${ID} .zok-recent-stamp{font-size:11px;color:#b6d2e5;margin:0 0 10px;line-height:1.35}
       @media(max-width:370px){
         #${ID} .zok-recent-card{padding:4px 6px}
