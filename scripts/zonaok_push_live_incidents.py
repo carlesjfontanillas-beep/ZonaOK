@@ -59,11 +59,28 @@ def internal_match_id(season, fixture):
     digest = hashlib.sha256("|".join(identity).encode()).hexdigest()
     return "zonaok:" + digest
 
-def candidates(catalog, *, now=None):
+def candidates(catalog, *, now=None, verified_idp=None):
     now = now or datetime.now(timezone.utc)
     if catalog.get("schema") != "zonaok-partits-total-v1" or not isinstance(catalog.get("matches"), list): raise ValueError("catalog_invalid")
+    # Enriquir només amb IDP verificats publicats pel lector del calendari FECAPA.
+    # No es deriva ni s'inventa cap identificador a partir del catàleg.
+    idp_by_fixture = {}
+    for saved in (verified_idp or {}).get("rows", []):
+        if not isinstance(saved, dict) or not re.fullmatch(r"\d{4,10}", str(saved.get("matchId") or "")):
+            continue
+        key = tuple(norm(saved.get(k)) for k in ("iso", "time", "competition", "home", "away"))
+        if all(key):
+            idp_by_fixture.setdefault(key, []).append(saved)
     output, seen_internal, official = [], Counter(), Counter()
-    rows = [r for r in catalog["matches"] if isinstance(r, dict)]
+    rows = []
+    for original in catalog["matches"]:
+        if not isinstance(original, dict): continue
+        row = dict(original)
+        key = tuple(norm(row.get(k)) for k in ("iso", "time", "competition", "home", "away"))
+        saved = idp_by_fixture.get(key, [])
+        if len(saved) == 1 and not row.get("matchId"):
+            row["leagueId"], row["matchId"] = str(saved[0].get("leagueId") or ""), str(saved[0]["matchId"])
+        rows.append(row)
     for row in rows:
         fixture = {k: row.get(k, "") for k in ("iso", "time", "competition", "home", "away", "leagueId", "matchId", "homeLogo", "awayLogo", "round")}
         ident = internal_match_id(catalog.get("season", ""), fixture)
