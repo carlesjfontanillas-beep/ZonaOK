@@ -1,7 +1,7 @@
 {
   "new": 0,
   "updated": 254,
-  "unmatched": 14,
+  "unmatched": 15,
   "ambiguousOrInvalid": 0,
   "unchanged": 0,
   "unmatchedDetails": [
@@ -733,7 +733,7 @@
         "home": "PHSC",
         "away": "RCJ",
         "homeScore": 2,
-        "awayScore": 3,
+        "awayScore": 4,
         "homeLogo": "",
         "awayLogo": "",
         "leagueId": "",
@@ -797,7 +797,7 @@
         "home": "SHUM",
         "away": "PAS",
         "homeScore": 1,
-        "awayScore": 4,
+        "awayScore": 7,
         "homeLogo": "",
         "awayLogo": "",
         "leagueId": "",
@@ -878,7 +878,7 @@
         "competition": "OK LIGA PLATA NORTE",
         "home": "GEG",
         "away": "CON",
-        "homeScore": 4,
+        "homeScore": 5,
         "awayScore": 0,
         "homeLogo": "",
         "awayLogo": "",
@@ -1043,7 +1043,7 @@
         "home": "CHP",
         "away": "CPV",
         "homeScore": 2,
-        "awayScore": 0,
+        "awayScore": 1,
         "homeLogo": "",
         "awayLogo": "",
         "leagueId": "",
@@ -1115,8 +1115,26 @@
           "matchId": ""
         }
       ]
+    },
+    {
+      "reason": "no_unique_fixture",
+      "fecapa": {
+        "iso": "2026-11-28",
+        "time": "20:30",
+        "competition": "OK LIGA PLATA SUR",
+        "home": "IHC",
+        "away": "CPM",
+        "homeScore": 0,
+        "awayScore": 1,
+        "homeLogo": "",
+        "awayLogo": "",
+        "leagueId": "",
+        "matchId": "",
+        "status": ""
+      },
+      "sameTimeCandidates": []
     }
   ],
   "legacyActes": 5980,
-  "resultsLast7Days": 914
+  "resultsLast7Days": 915
 }
