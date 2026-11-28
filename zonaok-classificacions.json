@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-11-28T18:15:13.424254+00:00",
+  "capturedAt": "2026-11-28T18:31:58.874349+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -386,8 +386,8 @@
       "category": "NACIONAL CATALANA FEMENINA",
       "competition": "NACIONAL CATALANA FEMENINA",
       "leagueId": "4775",
-      "capturedAt": "2026-11-28T17:58:41.647640+00:00",
-      "standingsAt": "2026-11-28T17:58:41.647640+00:00",
+      "capturedAt": "2026-11-28T18:31:58.874349+00:00",
+      "standingsAt": "2026-11-28T18:31:58.874349+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4775&vista=clasificaciones",
       "standings": [
         {
@@ -599,6 +599,29 @@
         },
         {
           "pos": "10",
+          "team": "CLUB PATÍ VILA-SANA",
+          "teamId": "11605",
+          "teamLogo": "/fecapa/images/logos_clubes/341_1.png",
+          "played": "10",
+          "points": "13",
+          "gf": "36",
+          "ga": "40",
+          "difference": "-4",
+          "stats": {
+            "PTS": "13",
+            "PJ": "10",
+            "PG": "4",
+            "PE": "1",
+            "PP": "5",
+            "GF": "36",
+            "GC": "40",
+            "DIF": "-4"
+          },
+          "shortTeam": "CPV",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "11",
           "team": "IGUALADA FEMENÍ GRUPO GUZMÁN",
           "teamId": "11709",
           "teamLogo": "/fecapa/images/logos_clubes/474.png",
@@ -621,30 +644,30 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "11",
-          "team": "CLUB PATÍ VILA-SANA",
-          "teamId": "11605",
-          "teamLogo": "/fecapa/images/logos_clubes/341_1.png",
-          "played": "9",
+          "pos": "12",
+          "team": "CP VILANOVA LA DAURADA",
+          "teamId": "11485",
+          "teamLogo": "/fecapa/images/logos_clubes/302.png",
+          "played": "10",
           "points": "10",
-          "gf": "33",
-          "ga": "38",
-          "difference": "-5",
+          "gf": "25",
+          "ga": "37",
+          "difference": "-12",
           "stats": {
             "PTS": "10",
-            "PJ": "9",
+            "PJ": "10",
             "PG": "3",
             "PE": "1",
-            "PP": "5",
-            "GF": "33",
-            "GC": "38",
-            "DIF": "-5"
+            "PP": "6",
+            "GF": "25",
+            "GC": "37",
+            "DIF": "-12"
           },
           "shortTeam": "CPV",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "12",
+          "pos": "13",
           "team": "VICIO PHC SANT CUGAT",
           "teamId": "12571",
           "teamLogo": "/fecapa/images/logos_clubes/282.png",
@@ -667,7 +690,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "13",
+          "pos": "14",
           "team": "CLUB PATI TORRELLES",
           "teamId": "12249",
           "teamLogo": "/fecapa/images/logos_clubes/392_1.png",
@@ -690,47 +713,24 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "14",
-          "team": "CP VILANOVA LA DAURADA",
-          "teamId": "11485",
-          "teamLogo": "/fecapa/images/logos_clubes/302.png",
-          "played": "9",
-          "points": "7",
-          "gf": "21",
-          "ga": "35",
-          "difference": "-14",
-          "stats": {
-            "PTS": "7",
-            "PJ": "9",
-            "PG": "2",
-            "PE": "1",
-            "PP": "6",
-            "GF": "21",
-            "GC": "35",
-            "DIF": "-14"
-          },
-          "shortTeam": "CPV",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
           "pos": "15",
           "team": "ROTOTANK BIGUES I RIELLS",
           "teamId": "11488",
           "teamLogo": "/fecapa/images/logos_clubes/236.gif",
-          "played": "9",
+          "played": "10",
           "points": "6",
-          "gf": "16",
-          "ga": "26",
-          "difference": "-10",
+          "gf": "18",
+          "ga": "29",
+          "difference": "-11",
           "stats": {
             "PTS": "6",
-            "PJ": "9",
+            "PJ": "10",
             "PG": "2",
             "PE": "0",
-            "PP": "7",
-            "GF": "16",
-            "GC": "26",
-            "DIF": "-10"
+            "PP": "8",
+            "GF": "18",
+            "GC": "29",
+            "DIF": "-11"
           },
           "shortTeam": "BIR",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -740,20 +740,20 @@
           "team": "CLUB ESPORTIU OLESA PATÍ",
           "teamId": "11534",
           "teamLogo": "/fecapa/images/logos_clubes/270.png",
-          "played": "9",
+          "played": "10",
           "points": "4",
-          "gf": "11",
-          "ga": "39",
-          "difference": "-28",
+          "gf": "13",
+          "ga": "43",
+          "difference": "-30",
           "stats": {
             "PTS": "4",
-            "PJ": "9",
+            "PJ": "10",
             "PG": "1",
             "PE": "1",
-            "PP": "7",
-            "GF": "11",
-            "GC": "39",
-            "DIF": "-28"
+            "PP": "8",
+            "GF": "13",
+            "GC": "43",
+            "DIF": "-30"
           },
           "shortTeam": "COP",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -1190,8 +1190,8 @@
       "category": "1ª CATALANA",
       "competition": "1ª CATALANA",
       "leagueId": "4776",
-      "capturedAt": "2026-11-28T09:17:57.286253+00:00",
-      "standingsAt": "2026-11-28T09:17:57.286253+00:00",
+      "capturedAt": "2026-11-28T18:31:58.874349+00:00",
+      "standingsAt": "2026-11-28T18:31:58.874349+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4776&vista=clasificaciones",
       "standings": [
         {
@@ -1314,19 +1314,19 @@
           "team": "CH LLORET FITEL NETWORK",
           "teamId": "11192",
           "teamLogo": "/fecapa/images/logos_clubes/313_1.png",
-          "played": "9",
-          "points": "16",
-          "gf": "37",
-          "ga": "21",
+          "played": "10",
+          "points": "17",
+          "gf": "40",
+          "ga": "24",
           "difference": "16",
           "stats": {
-            "PTS": "16",
-            "PJ": "9",
+            "PTS": "17",
+            "PJ": "10",
             "PG": "5",
-            "PE": "1",
+            "PE": "2",
             "PP": "3",
-            "GF": "37",
-            "GC": "21",
+            "GF": "40",
+            "GC": "24",
             "DIF": "16"
           },
           "shortTeam": "LLO",
@@ -1337,19 +1337,19 @@
           "team": "CH PALAFRUGELL",
           "teamId": "11219",
           "teamLogo": "/fecapa/images/logos_clubes/316.png",
-          "played": "9",
-          "points": "16",
-          "gf": "28",
-          "ga": "21",
+          "played": "10",
+          "points": "17",
+          "gf": "31",
+          "ga": "24",
           "difference": "7",
           "stats": {
-            "PTS": "16",
-            "PJ": "9",
+            "PTS": "17",
+            "PJ": "10",
             "PG": "5",
-            "PE": "1",
+            "PE": "2",
             "PP": "3",
-            "GF": "28",
-            "GC": "21",
+            "GF": "31",
+            "GC": "24",
             "DIF": "7"
           },
           "shortTeam": "CHP",
@@ -18611,8 +18611,8 @@
       "competition": "ALEVÍ PLATA",
       "leagueId": "4790",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=clasificaciones",
-      "capturedAt": "2026-11-28T15:23:25.696351+00:00",
-      "standingsAt": "2026-11-28T15:23:25.696351+00:00",
+      "capturedAt": "2026-11-28T18:31:58.874349+00:00",
+      "standingsAt": "2026-11-28T18:31:58.874349+00:00",
       "standings": [
         {
           "pos": "1",
@@ -18662,6 +18662,29 @@
         },
         {
           "pos": "3",
+          "team": "FENIE ENERGIA CERDANYOLA CCH C",
+          "teamId": "11953",
+          "teamLogo": "/fecapa/images/logos_clubes/244.png",
+          "played": "9",
+          "points": "22",
+          "gf": "64",
+          "ga": "17",
+          "difference": "47",
+          "stats": {
+            "PTS": "22",
+            "PJ": "9",
+            "PG": "7",
+            "PE": "1",
+            "PP": "1",
+            "GF": "64",
+            "GC": "17",
+            "DIF": "47"
+          },
+          "shortTeam": "CCHC",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "4",
           "team": "CLUB ESPORTIU OLESA PATI",
           "teamId": "11544",
           "teamLogo": "/fecapa/images/logos_clubes/270.png",
@@ -18681,29 +18704,6 @@
             "DIF": "21"
           },
           "shortTeam": "COP",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "4",
-          "team": "FENIE ENERGIA CERDANYOLA CCH C",
-          "teamId": "11953",
-          "teamLogo": "/fecapa/images/logos_clubes/244.png",
-          "played": "8",
-          "points": "19",
-          "gf": "59",
-          "ga": "14",
-          "difference": "45",
-          "stats": {
-            "PTS": "19",
-            "PJ": "8",
-            "PG": "6",
-            "PE": "1",
-            "PP": "1",
-            "GF": "59",
-            "GC": "14",
-            "DIF": "45"
-          },
-          "shortTeam": "CCHC",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -18757,20 +18757,20 @@
           "team": "INNOAESTHETICS HC SANT JUST C",
           "teamId": "12172",
           "teamLogo": "/fecapa/images/logos_clubes/288_1.png",
-          "played": "8",
+          "played": "9",
           "points": "15",
-          "gf": "42",
-          "ga": "31",
-          "difference": "11",
+          "gf": "45",
+          "ga": "36",
+          "difference": "9",
           "stats": {
             "PTS": "15",
-            "PJ": "8",
+            "PJ": "9",
             "PG": "5",
             "PE": "0",
-            "PP": "3",
-            "GF": "42",
-            "GC": "31",
-            "DIF": "11"
+            "PP": "4",
+            "GF": "45",
+            "GC": "36",
+            "DIF": "9"
           },
           "shortTeam": "CSJC",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -20046,11 +20046,34 @@
       "competition": "FEM 19",
       "leagueId": "4792",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4792&vista=clasificaciones",
-      "capturedAt": "2026-11-28T09:17:57.286253+00:00",
-      "standingsAt": "2026-11-28T09:17:57.286253+00:00",
+      "capturedAt": "2026-11-28T18:31:58.874349+00:00",
+      "standingsAt": "2026-11-28T18:31:58.874349+00:00",
       "standings": [
         {
           "pos": "1",
+          "team": "CLUB PATI VILAFRANCA AKO",
+          "teamId": "12316",
+          "teamLogo": "/fecapa/images/logos_clubes/301.png",
+          "played": "9",
+          "points": "24",
+          "gf": "41",
+          "ga": "20",
+          "difference": "21",
+          "stats": {
+            "PTS": "24",
+            "PJ": "9",
+            "PG": "8",
+            "PE": "0",
+            "PP": "1",
+            "GF": "41",
+            "GC": "20",
+            "DIF": "21"
+          },
+          "shortTeam": "CPV",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "2",
           "team": "GENERALI HC PALAU B",
           "teamId": "11209",
           "teamLogo": "/fecapa/images/logos_clubes/271_1.png",
@@ -20070,29 +20093,6 @@
             "DIF": "14"
           },
           "shortTeam": "PALB",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "2",
-          "team": "CLUB PATI VILAFRANCA AKO",
-          "teamId": "12316",
-          "teamLogo": "/fecapa/images/logos_clubes/301.png",
-          "played": "8",
-          "points": "21",
-          "gf": "33",
-          "ga": "19",
-          "difference": "14",
-          "stats": {
-            "PTS": "21",
-            "PJ": "8",
-            "PG": "7",
-            "PE": "0",
-            "PP": "1",
-            "GF": "33",
-            "GC": "19",
-            "DIF": "14"
-          },
-          "shortTeam": "CPV",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -20307,20 +20307,20 @@
           "team": "CLUB PATÍ RODA",
           "teamId": "11655",
           "teamLogo": "/fecapa/images/logos_clubes/280.png",
-          "played": "8",
+          "played": "9",
           "points": "1",
-          "gf": "11",
-          "ga": "37",
-          "difference": "-26",
+          "gf": "12",
+          "ga": "45",
+          "difference": "-33",
           "stats": {
             "PTS": "1",
-            "PJ": "8",
+            "PJ": "9",
             "PG": "0",
             "PE": "1",
-            "PP": "7",
-            "GF": "11",
-            "GC": "37",
-            "DIF": "-26"
+            "PP": "8",
+            "GF": "12",
+            "GC": "45",
+            "DIF": "-33"
           },
           "shortTeam": "CPR",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -36899,13 +36899,19 @@
     {
       "leagueId": "4775",
       "group": "NACIONAL CATALANA FEMENINA",
+      "team": "CLUB PATÍ VILA-SANA",
+      "shortTeam": "CPV"
+    },
+    {
+      "leagueId": "4775",
+      "group": "NACIONAL CATALANA FEMENINA",
       "team": "IGUALADA FEMENÍ GRUPO GUZMÁN",
       "shortTeam": "IGDF"
     },
     {
       "leagueId": "4775",
       "group": "NACIONAL CATALANA FEMENINA",
-      "team": "CLUB PATÍ VILA-SANA",
+      "team": "CP VILANOVA LA DAURADA",
       "shortTeam": "CPV"
     },
     {
@@ -36919,12 +36925,6 @@
       "group": "NACIONAL CATALANA FEMENINA",
       "team": "CLUB PATI TORRELLES",
       "shortTeam": "CPT"
-    },
-    {
-      "leagueId": "4775",
-      "group": "NACIONAL CATALANA FEMENINA",
-      "team": "CP VILANOVA LA DAURADA",
-      "shortTeam": "CPV"
     },
     {
       "leagueId": "4775",
@@ -41075,14 +41075,14 @@
     {
       "leagueId": "4790",
       "group": "ALEVÍ PLATA 5",
-      "team": "CLUB ESPORTIU OLESA PATI",
-      "shortTeam": "COP"
+      "team": "FENIE ENERGIA CERDANYOLA CCH C",
+      "shortTeam": "CCHC"
     },
     {
       "leagueId": "4790",
       "group": "ALEVÍ PLATA 5",
-      "team": "FENIE ENERGIA CERDANYOLA CCH C",
-      "shortTeam": "CCHC"
+      "team": "CLUB ESPORTIU OLESA PATI",
+      "shortTeam": "COP"
     },
     {
       "leagueId": "4790",
@@ -41423,14 +41423,14 @@
     {
       "leagueId": "4792",
       "group": "FEM 19",
-      "team": "GENERALI HC PALAU B",
-      "shortTeam": "PALB"
+      "team": "CLUB PATI VILAFRANCA AKO",
+      "shortTeam": "CPV"
     },
     {
       "leagueId": "4792",
       "group": "FEM 19",
-      "team": "CLUB PATI VILAFRANCA AKO",
-      "shortTeam": "CPV"
+      "team": "GENERALI HC PALAU B",
+      "shortTeam": "PALB"
     },
     {
       "leagueId": "4792",
