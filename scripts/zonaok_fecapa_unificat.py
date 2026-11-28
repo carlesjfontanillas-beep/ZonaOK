@@ -453,10 +453,25 @@ JS_CALENDAR = r"""(league) => {
             /^\d{4,6}$/.test(u.searchParams.get('liga')||''))linkedLeagues.add(u.searchParams.get('liga'));
       }catch(_){}
     }
-    const matchIds=[...new Set([...node.querySelectorAll('[data-calendar-action="details"][data-match-id]')]
-      .map(x=>x.getAttribute('data-match-id')).filter(x=>/^\d{4,10}$/.test(x||'')))];
+    // SIDGAD can expose the official match ID on different row controls
+    // (details button, data-idp, or an official per-row URL).
+    const rowIds=[];
+    for(const x of [node,...node.querySelectorAll('[data-match-id],[data-idp],[data-partido-id],[data-partido],[data-id-partido],a[href],[onclick]')]){
+      const d=x.dataset||{};
+      for(const v of [d.matchId,d.idp,d.partidoId,d.partido,d.idPartido]){
+        if(/^\d{4,10}$/.test(v||''))rowIds.push(v);
+      }
+    }
+    const meta=idsFromFixture(node);
+    if(meta.matchId)rowIds.push(meta.matchId);
+    const matchIds=[...new Set(rowIds)];
     if(linkedLeagues.size>1||matchIds.length>1)ambiguousIds++;
-    const leagueId=linkedLeagues.size===1&&teamLinks.length>=2?[...linkedLeagues][0]:'';
+    // This packet is collected from the official FECAPA calendar URL scoped
+    // to the requested National league; a row-local official ID can therefore
+    // safely inherit that league when team links omit ?liga=.
+    const scopedLeague=/^477[45]$/.test(String(league))?String(league):'';
+    const leagueId=linkedLeagues.size===1&&teamLinks.length>=2?[...linkedLeagues][0]
+      :(matchIds.length===1?scopedLeague:'');
     const matchId=matchIds.length===1?matchIds[0]:'';
     if(leagueId)leaguesFound.add(leagueId);
     const sc=score(T(node.querySelector('.sidgad-col-resultado')));
