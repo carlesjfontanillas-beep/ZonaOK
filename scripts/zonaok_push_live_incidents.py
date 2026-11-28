@@ -156,10 +156,31 @@ async def capture_one(browser, match, *, season, started_ids):
     fixture = match["fixture"]
     page = await browser.new_page()
     try:
-        match_url = await resolve_match_url(browser, fixture)
-        response = await page.goto(match_url, wait_until="domcontentloaded", timeout=30000)
-        if response and response.status in (403, 429, 503): raise RuntimeError("fecapa_http_" + str(response.status))
-        await page.wait_for_selector(".sidgad-match-modal .sidgad-roster-table", timeout=18000)
+        league = official_league_id(fixture)
+        match_id = str(fixture.get("matchId") or "")
+        if league and re.fullmatch(r"\d{4,10}", match_id):
+            # The official calendar often opens actas from a row button rather
+            # than an href. Match the exact row IDP and click its details control.
+            calendar_url = BASE + "?" + urlencode({"liga": league, "vista": "calendar"})
+            response = await page.goto(calendar_url, wait_until="domcontentloaded", timeout=30000)
+            if response and response.status in (403, 429, 503): raise RuntimeError("fecapa_http_" + str(response.status))
+            await page.wait_for_selector("tr.sidgad-calendario-partido", timeout=20000)
+            row = page.locator("tr.sidgad-calendario-partido").filter(
+                has=page.locator('[data-match-id="' + match_id + '"]'))
+            if await row.count() != 1: raise RuntimeError("fecapa_official_id_row_missing")
+            detail = row.locator('[data-calendar-action="details"][data-match-id="' + match_id + '"]')
+            if await detail.count() == 1:
+                await detail.click(timeout=10000)
+            else:
+                control = row.locator('[data-match-id="' + match_id + '"]')
+                if await control.count() != 1: raise RuntimeError("fecapa_match_details_control_missing")
+                await control.click(timeout=10000)
+            await page.wait_for_selector(".sidgad-match-modal .sidgad-roster-table", timeout=18000)
+        else:
+            match_url = await resolve_match_url(browser, fixture)
+            response = await page.goto(match_url, wait_until="domcontentloaded", timeout=30000)
+            if response and response.status in (403, 429, 503): raise RuntimeError("fecapa_http_" + str(response.status))
+            await page.wait_for_selector(".sidgad-match-modal .sidgad-roster-table", timeout=18000)
         modal = page.locator(".sidgad-match-modal:visible")
         labels = await modal.locator(".sidgad-modal-status:visible").all_inner_texts()
         if not any(norm(label) in LIVE | FINISHED for label in labels): return None
