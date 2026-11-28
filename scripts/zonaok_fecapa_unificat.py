@@ -313,11 +313,12 @@ JS_DIRECTE = r"""(territory) => {
   if(!root)return {rows:[],errors:['No apareix la secció En directe'],seasonText};
   if(!m||m[1]!=='2026'||m[2]!=='2027')return {rows:[],errors:['Temporada no verificada: '+seasonText],seasonText};
   const logo=side=>{const src=side?.querySelector('img[src]')?.getAttribute('src')||'';try{const u=new URL(src,location.href);return u.protocol==='https:'&&u.hostname==='sidgad.cloud'&&/^\/fecapa\/images\/logos_clubes\/\d+\.png$/i.test(u.pathname)?u.href:'';}catch(_){return '';}};
-  const rows=[],errors=[];let examined=0,invalid=0,territoryMatched=0;
+  const rows=[],errors=[],headers=new Set(),scoreFormats=new Set();let examined=0,invalid=0,territoryMatched=0;
   const aliases={BARCELONA:['BARCELONA','BCN'],LLEIDA:['LLEIDA','LERIDA'],TARRAGONA:['TARRAGONA'],GIRONA:['GIRONA','GERONA']};
   const regionWords=aliases[territory]||[];
   for(const el of root.querySelectorAll('.sidgad-partido-fila')){
     const groupHeader=el.closest('.sidgad-liga-grupo')?.querySelector('.sidgad-liga-header-separador');
+    if(groupHeader)headers.add(T(groupHeader));
     // The full header includes the official territorial badge; the competition
     // name below intentionally excludes that badge for matching to Agenda.
     if(territory){
@@ -334,6 +335,7 @@ JS_DIRECTE = r"""(territory) => {
     const d=new Date(iso+'T12:00:00Z');if(Number.isNaN(+d)||d.toISOString().slice(0,10)!==iso){invalid++;continue;}
     const raw=T(el.querySelector('.sidgad-resultado-texto'));
     const sm=raw.match(/^(\d{1,3})\s*[-–:]\s*(\d{1,3})$/);
+    if(raw&&!sm&&scoreFormats.size<20)scoreFormats.add(raw.slice(0,80));
     const header=el.closest('.sidgad-liga-grupo')?.querySelector('.sidgad-liga-header-separador');
     const competition=C([...header?.childNodes||[]].filter(n=>n.nodeType===3).map(n=>n.textContent).join(' '))||T(header);
     let matchId='',leagueId='',actaUrl='';
@@ -352,7 +354,7 @@ JS_DIRECTE = r"""(territory) => {
       homeLogo:logo(h),awayLogo:logo(a),matchId,leagueId,actaUrl,venue:'',
       round:T(a?.querySelector('.sidgad-equipo-sub')),status:T(el.querySelector('.sidgad-status-tag'))});
   }
-  return {rows,counts:{examined,invalid,exported:rows.length,territoryMatched},errors,seasonText};
+  return {rows,counts:{examined,invalid,exported:rows.length,territoryMatched},errors,seasonText,headers:[...headers].slice(0,40),scoreFormats:[...scoreFormats]};
 }"""
 
 # A calendari recuperem ÚNICAMENT URLs reals que el DOM de FECAPA enllaça;
@@ -485,8 +487,9 @@ JS_CALENDAR = r"""(league) => {
     if(leagueId)leaguesFound.add(leagueId);
     const sc=score(T(node.querySelector('.sidgad-col-resultado')));
     const competition=phase||T(document.querySelector('.sidgad-calendario-fase'))||'';
+    const status=T(node.querySelector('.sidgad-status-tag'));
     rows.push({iso:date,time,home,away,competition,leagueId,matchId,
-      homeScore:sc[0],awayScore:sc[1],actaUrl,status:'',
+      homeScore:sc[0],awayScore:sc[1],actaUrl,status,
       homeLogo,awayLogo,venue:T(node.querySelector('.sidgad-col-pista'))});
   }
   // Compatibilitat amb calendaris de format antic, només quan no hi ha
@@ -814,6 +817,101 @@ async def collect_agenda(ctx,args,diagnostic):
         return rows
     finally:await page.close()
 
+def base_category(value):
+    return bool(re.search(r'\b(?:PREBENJAMI|BENJAMI|PB INICIACIO|PRE BENJAMI)\b',norm(value)))
+
+
+def base_fixture_key(row):
+    return (row.get('iso'),row.get('time'),norm(row.get('home')),norm(row.get('away')))
+
+
+def base_calendar_targets(rows,now):
+    """Only existing, overdue fixtures; infer a league solely from an exact,
+    unique competition-to-official-ID relation in the published catalog."""
+    local=now.astimezone(ZoneInfo('Europe/Madrid'))
+    by_comp={}
+    for r in rows:
+        lid=clean(r.get('leagueId'));mid=clean(r.get('matchId'))
+        if lid and mid and base_category(r.get('competition')):
+            by_comp.setdefault(norm(r.get('competition')),set()).add(lid)
+    pending={}
+    for r in rows:
+        if not base_category(r.get('competition')) or score_tuple(r):continue
+        if re.search(r'AJORN|APLAZ|SUSP|CANCEL|ANUL|EN JOC|EN DIRECT|LIVE|PLAYING',norm(r.get('status'))):continue
+        try:kickoff=datetime.strptime(r['iso']+' '+r['time'],'%Y-%m-%d %H:%M').replace(tzinfo=ZoneInfo('Europe/Madrid'))
+        except (KeyError,ValueError,TypeError):continue
+        if kickoff.date() not in (local.date(),local.date()-timedelta(days=1)) or local-kickoff<timedelta(minutes=150):continue
+        lids=by_comp.get(norm(r.get('competition')),set())
+        lid=clean(r.get('leagueId'))
+        if lid and lids and lid not in lids:continue
+        if not lid:
+            if len(lids)!=1:continue
+            lid=next(iter(lids))
+        if not re.fullmatch(r'\d{4,6}',lid):continue
+        pending.setdefault(lid,[]).append(r)
+    return pending
+
+
+def base_calendar_scores(targets,accepted,all_fixtures):
+    """Require the official pair, exact date/time/teams and no ambiguity.
+    Keep the catalog competition label, which may be more precise than the
+    calendar phase. No final status is fabricated from a numeric score."""
+    out=[]
+    for old in targets:
+        key=base_fixture_key(old)
+        if sum(base_fixture_key(r)==key for r in all_fixtures)!=1:continue
+        found=[r for r in accepted if base_fixture_key(r)==key and score_tuple(r)
+               and (not old.get('leagueId') or clean(old['leagueId'])==clean(r.get('leagueId')))
+               and (not old.get('matchId') or clean(old['matchId'])==clean(r.get('matchId')))]
+        if len(found)!=1:continue
+        r=found[0]
+        if not r.get('leagueId') or not r.get('matchId'):continue
+        if any(base_fixture_key(x)!=key and clean(x.get('leagueId'))==clean(r['leagueId'])
+               and clean(x.get('matchId'))==clean(r['matchId']) for x in all_fixtures):continue
+        status=norm(r.get('status'))
+        if re.search(r'AJORN|APLAZ|SUSP|CANCEL|ANUL|EN JOC|EN DIRECT|LIVE|PLAYING|PREVIA',status):continue
+        final=bool(re.search(r'\b(FINAL|FINALITZAT|FINALIZADO|ACABAT|ACABADO|FINISHED|FULL TIME|ACTA TANCADA|ACTA CERRADA)\b',status))
+        out.append({**r,'competition':old['competition'],'home':old['home'],'away':old['away'],
+                    'status':'FINAL' if final else '', 'calendarFallback':True})
+    return out
+
+
+async def collect_base_calendar_fallback(ctx,diagnostic):
+    """Bounded rotating calendar scan in the existing En directe cycle.
+    Never block a valid general/territorial capture on a calendar error."""
+    rows=load_unified(CANONICAL)['matches']
+    now=datetime.now(ZoneInfo('Europe/Madrid'))
+    targets=base_calendar_targets(rows,now)
+    ids=sorted(targets,key=lambda k:(-len(targets[k]),int(k)))
+    if not ids:return []
+    # Rotate through all candidate leagues, with at most four requests per
+    # cycle. A persistent failure cannot monopolise the calendar scan.
+    offset=(int(now.timestamp())//300*4)%len(ids)
+    selected=(ids+ids)[offset:offset+min(4,len(ids))]
+    reports={}
+    async def read_one(lid):
+        page=await ctx.new_page()
+        try:
+            response=await page.goto(ROOT+f'?liga={lid}&vista=calendar',wait_until='domcontentloaded',timeout=12000)
+            if response and response.status>=400:
+                reports[lid]={'status':'http_'+str(response.status),'pending':len(targets[lid])};return []
+            await page.wait_for_selector('table.sidgad-calendario-table tr.sidgad-calendario-partido:visible',timeout=10000)
+            data=await page.evaluate(JS_CALENDAR,lid)
+            accepted,meta=verified_league_rows(lid,data['rows'],[])
+            recovered=base_calendar_scores(targets[lid],accepted,rows)
+            reports[lid]={'status':meta['status'],'pending':len(targets[lid]),'officialRows':len(accepted),
+                'rawRows':len(data['rows']),'recovered':len(recovered),'explicitFinals':sum(r['status']=='FINAL' for r in recovered)}
+            return recovered
+        except Exception as exc:
+            reports[lid]={'status':type(exc).__name__,'pending':len(targets[lid])};return []
+        finally:await page.close()
+    found=await asyncio.gather(*(read_one(lid) for lid in selected),return_exceptions=True)
+    recovered=[r for batch in found if isinstance(batch,list) for r in batch]
+    diagnostic['baseCalendarFallback']={'pendingLeagues':len(ids),'pendingFixtures':sum(map(len,targets.values())),
+        'selected':selected,'checks':reports,'recovered':len(recovered)}
+    return recovered
+
+
 async def collect_directe(ctx,args,diagnostic):
     page=await ctx.new_page()
     try:
@@ -875,7 +973,7 @@ async def collect_directe(ctx,args,diagnostic):
                 await tabs[0].click(timeout=5000)
                 # Wait until the actual match list contains the selected region,
                 # never treat a stale general/previous list as a regional capture.
-                regional=None
+                regional=None;probe={}
                 for attempt in range(8):
                     await page.wait_for_timeout(1200)
                     probe=await page.evaluate(JS_DIRECTE,territory)
@@ -884,16 +982,22 @@ async def collect_directe(ctx,args,diagnostic):
                         regional=probe
                         break
                 if regional is None:
-                    territories[territory]={'status':'unverified_or_empty','exported':0}
+                    territories[territory]={'status':'unverified_or_empty','exported':0,'observedHeaders':probe.get('headers',[]),'scoreFormats':probe.get('scoreFormats',[])}
                     diagnostic['warnings'].append(f'{territory}: llista territorial buida o no verificada')
                     continue
-                territories[territory]={'status':'verified',**regional['counts']}
+                territories[territory]={'status':'verified',**regional['counts'],'observedHeaders':regional.get('headers',[]),'scoreFormats':regional.get('scoreFormats',[])}
                 all_rows.extend(regional.get('rows',[]))
             except Exception as exc:
                 territories[territory]={'status':'error','exported':0}
                 diagnostic['warnings'].append(f'{territory}: {type(exc).__name__}: {str(exc)[:160]}')
         rows=unique_rows(all_rows,'directe')
         rows=[r for r in rows if direct_live_window(r)]
+        try:
+            # Keep the primary capture intact; calendar fallback only fills
+            # unresolved exact fixtures and is never allowed to replace a score.
+            rows.extend(await asyncio.wait_for(collect_base_calendar_fallback(ctx,diagnostic),timeout=35))
+        except Exception as exc:
+            diagnostic['warnings'].append('Calendaris base: '+type(exc).__name__)
         diagnostic['territories']=territories
         diagnostic['counts']['territoriesVerified']=sum(x['status']=='verified' for x in territories.values())
         diagnostic['counts']['territorialRows']=sum(x.get('exported',0) for k,x in territories.items() if k!='GENERAL')
@@ -1395,6 +1499,9 @@ def merge_unified(packet,previous,mode):
                 continue
             rows.append(canonicalize(r));counts['new']+=1;continue
         old=rows[idx]
+        if mode=='directe' and r.get('calendarFallback'):
+            if score_tuple(old) or base_fixture_key(old)!=base_fixture_key(r) or not base_category(old.get('competition')) or not score_tuple(r) or any(clean(old.get(k)) and clean(old.get(k))!=clean(r.get(k)) for k in ('leagueId','matchId')):
+                counts['unchanged']+=1;continue
         if archived_complete(old):
             counts['unchanged']+=1
             continue
@@ -1428,7 +1535,7 @@ def merge_unified(packet,previous,mode):
                 if re.search(final_rx,clean(r.get('status')),re.I) and (not old.get('finalDetectedAt') or score_tuple(old)!=score_tuple(r) or not re.search(final_rx,clean(old.get('status')),re.I)):
                     old['finalDetectedAt']=packet['capturedAt']
                 old['homeScore']=r['homeScore'];old['awayScore']=r['awayScore']
-                old['scoreSource']='En directe';old['scoreUpdatedAt']=packet['capturedAt']
+                old['scoreSource']='FECAPA:calendari' if r.get('calendarFallback') else 'En directe';old['scoreUpdatedAt']=packet['capturedAt']
             if r.get('status') and not re.search(r'AJORN|APLAZ|SUSP[EÈ]|SUSPEND|CANCEL|ANUL',clean(r['status']),re.I):old['status']=r['status']
             old['directeUpdatedAt']=packet['capturedAt']
         old[prop]=packet['capturedAt']

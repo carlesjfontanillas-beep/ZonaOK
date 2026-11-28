@@ -137,4 +137,40 @@ class TestUnified(unittest.TestCase):
             self.assertIsNone(m.match_index([a,{**a,'away':'RIVAL B'}],incoming,'directe',standing_aliases=pairs))
             self.assertIsNone(m.match_index([a],{**incoming,'competition':'INFANTIL OR'},'directe',standing_aliases=pairs))
 
+
+
+class TestBaseCalendarFallback(unittest.TestCase):
+    def setUp(self):
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+        self.now=datetime(2026,11,28,21,30,tzinfo=ZoneInfo('Europe/Madrid'))
+        self.old={**row(mid='',league='',home='CP A',away='CP B'),'iso':'2026-11-28','time':'10:00','competition':'BCN BENJAMÍ OR 2'}
+        self.known={**self.old,'iso':'2026-11-21','leagueId':'4810','matchId':'152345'}
+        self.official={**self.old,'leagueId':'4810','matchId':'152346','homeScore':2,'awayScore':1,'status':'FINAL'}
+
+    def test_exact_league_and_overdue_only(self):
+        late={**self.old,'time':'21:00'}
+        self.assertEqual(m.base_calendar_targets([self.old,self.known,late],self.now),{'4810':[self.old]})
+        ambiguous={**self.known,'leagueId':'4811'}
+        self.assertEqual(m.base_calendar_targets([self.old,self.known,ambiguous],self.now),{})
+
+    def test_calendar_requires_unique_fixture_and_official_ids(self):
+        got=m.base_calendar_scores([self.old],[self.official],[self.old,self.known])
+        self.assertEqual(len(got),1)
+        self.assertEqual(got[0]['status'],'FINAL')
+        self.assertTrue(got[0]['calendarFallback'])
+        self.assertEqual(m.base_calendar_scores([self.old],[self.official,self.official],[self.old,self.known]),[])
+        self.assertEqual(m.base_calendar_scores([self.old],[{**self.official,'matchId':''}],[self.old]),[])
+        self.assertEqual(m.base_calendar_scores([self.old],[self.official],[self.old,self.old]),[])
+
+    def test_no_invented_final_or_live_result(self):
+        self.assertEqual(m.base_calendar_scores([self.old],[{**self.official,'status':''}],[self.old])[0]['status'],'')
+        self.assertEqual(m.base_calendar_scores([self.old],[{**self.official,'status':'EN JOC'}],[self.old]),[])
+
+    def test_fallback_does_not_replace_concurrent_result(self):
+        old={**self.old,'homeScore':3,'awayScore':2,'status':'FINAL'}
+        prev={'schema':'zonaok-partits-total-v1','season':'2026/2027','matches':[old],'sources':{}}
+        got,_=m.merge_unified(packet('directe',[{**self.official,'calendarFallback':True}],at='2026-11-28T20:30:00Z'),prev,'directe')
+        self.assertEqual((got['matches'][0]['homeScore'],got['matches'][0]['awayScore']),(3,2))
+
 if __name__=='__main__':unittest.main()
