@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Publicar IDP de Nacional Catalana verificats al calendari oficial.
 Fitxer independent: mai altera marcadors, actes ni enviament de push.
+A source update also kicks the normal real-notification recovery workflow.
 """
 import argparse
 import asyncio
