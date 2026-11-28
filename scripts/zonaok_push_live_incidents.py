@@ -251,7 +251,7 @@ async def capture_one(browser, match, *, season, started_ids):
             panel = modal.locator("#sidgad-ficha-incidencias")
             panel_text = await panel.inner_text() if await panel.count() else ""
             if panel_text:
-                incidents = parse_incidents("INCIDENCIES\\n" + panel_text, fixture, season=season, observed_at=captured)
+                incidents = parse_incidents("INCIDENCIES\n" + panel_text, fixture, season=season, observed_at=captured)
             diag = await modal.evaluate("""m => {
               const p=m.querySelector('#sidgad-ficha-incidencias');
               const b=m.querySelector('[aria-controls="sidgad-ficha-incidencias"]');
