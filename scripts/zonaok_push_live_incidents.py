@@ -282,6 +282,11 @@ def main():
         detection = json.loads(args.started.read_text(encoding="utf-8")) if args.started and args.started.exists() else {"events": []}
         started = {internal_match_id(args.season, e.get("fixture", {})) or (str(e.get("fixture", {}).get("leagueId") or "") + "|" + str(e.get("fixture", {}).get("matchId") or "")) for e in detection.get("events", []) if e.get("event") == "start"}
         matches = asyncio.run(capture_selected(data.get("matches", []), season=args.season, started_ids=started))
+        counts = [{"matchId": m["fixture"].get("matchId") or m["fixture"].get("internalId"),
+                   "incidents": len(m.get("incidents", [])),
+                   "types": sorted({x.get("event", "") for x in m.get("incidents", [])})}
+                  for m in matches]
+        print("FECAPA incidents captured:", json.dumps(counts, ensure_ascii=False))
         result = {"schema": "zonaok-push-live-incidents-v1", "season": args.season, "matches": matches}
     args.output.write_text(json.dumps(result, ensure_ascii=False) + "\n", encoding="utf-8")
 
