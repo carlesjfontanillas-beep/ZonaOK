@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-11-28T20:25:08.857467+00:00",
+  "capturedAt": "2026-11-28T20:29:27.095702+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -1190,8 +1190,8 @@
       "category": "1ª CATALANA",
       "competition": "1ª CATALANA",
       "leagueId": "4776",
-      "capturedAt": "2026-11-28T20:25:08.857467+00:00",
-      "standingsAt": "2026-11-28T20:25:08.857467+00:00",
+      "capturedAt": "2026-11-28T20:29:27.095702+00:00",
+      "standingsAt": "2026-11-28T20:29:27.095702+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4776&vista=clasificaciones",
       "standings": [
         {
@@ -1219,6 +1219,29 @@
         },
         {
           "pos": "2",
+          "team": "CLUB PATI CALAFELL",
+          "teamId": "12493",
+          "teamLogo": "/fecapa/images/logos_clubes/322.png",
+          "played": "10",
+          "points": "21",
+          "gf": "38",
+          "ga": "28",
+          "difference": "10",
+          "stats": {
+            "PTS": "21",
+            "PJ": "10",
+            "PG": "7",
+            "PE": "0",
+            "PP": "3",
+            "GF": "38",
+            "GC": "28",
+            "DIF": "10"
+          },
+          "shortTeam": "CPC",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "3",
           "team": "HCSENTMENAT",
           "teamId": "11587",
           "teamLogo": "/fecapa/images/logos_clubes/292_1.png",
@@ -1241,7 +1264,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "3",
+          "pos": "4",
           "team": "HOQUEI PATINS TONA",
           "teamId": "12384",
           "teamLogo": "/fecapa/images/logos_clubes/296.png",
@@ -1261,29 +1284,6 @@
             "DIF": "14"
           },
           "shortTeam": "HPT",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "4",
-          "team": "CLUB PATI CALAFELL",
-          "teamId": "12493",
-          "teamLogo": "/fecapa/images/logos_clubes/322.png",
-          "played": "9",
-          "points": "18",
-          "gf": "33",
-          "ga": "27",
-          "difference": "6",
-          "stats": {
-            "PTS": "18",
-            "PJ": "9",
-            "PG": "6",
-            "PE": "0",
-            "PP": "3",
-            "GF": "33",
-            "GC": "27",
-            "DIF": "6"
-          },
-          "shortTeam": "CPC",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -1521,20 +1521,20 @@
           "team": "CHP SANT FELIU",
           "teamId": "11904",
           "teamLogo": "/fecapa/images/logos_clubes/283.png",
-          "played": "9",
+          "played": "10",
           "points": "7",
-          "gf": "18",
-          "ga": "39",
-          "difference": "-21",
+          "gf": "19",
+          "ga": "44",
+          "difference": "-25",
           "stats": {
             "PTS": "7",
-            "PJ": "9",
+            "PJ": "10",
             "PG": "2",
             "PE": "1",
-            "PP": "6",
-            "GF": "18",
-            "GC": "39",
-            "DIF": "-21"
+            "PP": "7",
+            "GF": "19",
+            "GC": "44",
+            "DIF": "-25"
           },
           "shortTeam": "SAF",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -37227,6 +37227,12 @@
     {
       "leagueId": "4776",
       "group": "1ª CATALANA GRUP B",
+      "team": "CLUB PATI CALAFELL",
+      "shortTeam": "CPC"
+    },
+    {
+      "leagueId": "4776",
+      "group": "1ª CATALANA GRUP B",
       "team": "HCSENTMENAT",
       "shortTeam": "HCS"
     },
@@ -37235,12 +37241,6 @@
       "group": "1ª CATALANA GRUP B",
       "team": "HOQUEI PATINS TONA",
       "shortTeam": "HPT"
-    },
-    {
-      "leagueId": "4776",
-      "group": "1ª CATALANA GRUP B",
-      "team": "CLUB PATI CALAFELL",
-      "shortTeam": "CPC"
     },
     {
       "leagueId": "4776",
