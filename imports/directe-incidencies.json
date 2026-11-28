@@ -1,7 +1,7 @@
 {
   "new": 0,
-  "updated": 242,
-  "unmatched": 9,
+  "updated": 247,
+  "unmatched": 10,
   "ambiguousOrInvalid": 0,
   "unchanged": 0,
   "unmatchedDetails": [
@@ -723,8 +723,72 @@
           "matchId": ""
         }
       ]
+    },
+    {
+      "reason": "no_unique_fixture",
+      "fecapa": {
+        "iso": "2026-11-28",
+        "time": "19:45",
+        "competition": "OK LIGA PLATA NORTE",
+        "home": "PHSC",
+        "away": "RCJ",
+        "homeScore": 2,
+        "awayScore": 0,
+        "homeLogo": "",
+        "awayLogo": "",
+        "leagueId": "",
+        "matchId": "",
+        "status": ""
+      },
+      "sameTimeCandidates": [
+        {
+          "iso": "2026-11-28",
+          "time": "19:45",
+          "competition": "1ª CATALANA FEMENINA GRUP A",
+          "home": "MOLLET HC",
+          "away": "PONS LLEIDA BELL-LLOC",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "19:45",
+          "competition": "1ª CATALANA GRUP A",
+          "home": "GENERALI HC PALAU",
+          "away": "CLUB HOQUEI VILASSAR",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "19:45",
+          "competition": "1ª CATALANA GRUP B",
+          "home": "CHP SANT FELIU",
+          "away": "CLUB PATI CALAFELL",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "19:45",
+          "competition": "1ª CATALANA GRUP B",
+          "home": "CP RIUDEBITLLES",
+          "away": "HOQUEI PATINS TONA",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "19:45",
+          "competition": "JUVENIL PLATA 4",
+          "home": "CP FOLGUEROLES A",
+          "away": "CLUB PATÍ RODA B",
+          "leagueId": "",
+          "matchId": ""
+        }
+      ]
     }
   ],
-  "legacyActes": 5964,
+  "legacyActes": 5969,
   "resultsLast7Days": 912
 }
