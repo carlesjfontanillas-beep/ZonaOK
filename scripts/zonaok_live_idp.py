@@ -17,6 +17,7 @@ SCHEMA = "zonaok-live-idp-v1"
 SEASON = "2026/2027"
 FIELDS = ("iso", "time", "competition", "home", "away")
 LEAGUES = {"NACIONAL CATALANA MASCULINA": "4774", "NACIONAL CATALANA FEMENINA": "4775"}
+LEAGUE_FILTERS = {"4774": "12477", "4775": "11291"}
 
 def identity(row):
     return tuple(norm(row.get(k)) for k in FIELDS)
@@ -57,7 +58,7 @@ def resolve(fixture, calendar):
         return None
     official_url = str(matches[0].get("actaUrl") or "")
     if not (official_url.startswith(ROOT) and ("liga=" + league) in official_url and ("partido=" + mid) in official_url):
-        official_url = ROOT + "?liga=" + league + "&vista=calendar&partido=" + mid
+        official_url = ROOT + "?filtro=" + LEAGUE_FILTERS[league] + "&liga=" + league + "&vista=calendar&partido=" + mid
     return {**{k: fixture[k] for k in FIELDS}, "leagueId": league, "matchId": mid,
             "actaUrl": official_url}
 
@@ -123,7 +124,7 @@ async def collect(selected):
                     continue
                 page = await browser.new_page()
                 try:
-                    response = await page.goto(ROOT + "?liga=" + league + "&vista=calendar", wait_until="domcontentloaded", timeout=30000)
+                    response = await page.goto(ROOT + "?filtro=" + LEAGUE_FILTERS[league] + "&liga=" + league + "&vista=calendar", wait_until="domcontentloaded", timeout=30000)
                     if response and response.status >= 400:
                         raise RuntimeError("HTTP " + str(response.status))
                     await page_ready(page, "tr.sidgad-calendario-partido", 20000)
