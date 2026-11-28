@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-11-28T20:28:21Z",
+  "updatedAt": "2026-11-28T20:32:45Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-11-28T17:24:29Z",
@@ -147099,9 +147099,9 @@
       "venue": "ZONA ESPORTIVA MUNICIPAL MARIA REVERTER",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "146402",
+      "leagueId": "4774",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4774&vista=calendar&partido=146402",
       "status": "FINAL",
       "round": "",
       "homeScore": 4,
@@ -147197,9 +147197,9 @@
       "venue": "PAVELLO SANT JUST",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "147658",
+      "leagueId": "4778",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4778&vista=calendar&partido=147658",
       "status": "FINAL",
       "round": "",
       "homeScore": 2,
@@ -147210,7 +147210,9 @@
       "directeUpdatedAt": "2026-11-28T20:28:15Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-11-28T20:28:15Z",
-      "finalDetectedAt": "2026-11-28T20:17:06Z"
+      "finalDetectedAt": "2026-11-28T20:17:06Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-11-28T20:29:00.469200+00:00"
     },
     {
       "iso": "2026-11-28",
@@ -147269,9 +147271,9 @@
       "venue": "POLIESPORTIU MUNICIPAL DE JUNEDA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "146404",
+      "leagueId": "4774",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4774&vista=calendar&partido=146404",
       "status": "FINAL",
       "round": "",
       "homeScore": 2,
@@ -147282,7 +147284,9 @@
       "directeUpdatedAt": "2026-11-28T20:28:15Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-11-28T20:28:15Z",
-      "finalDetectedAt": "2026-11-28T20:22:32Z"
+      "finalDetectedAt": "2026-11-28T20:22:32Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-11-28T20:28:40.632483+00:00"
     },
     {
       "iso": "2026-11-28",
@@ -147316,9 +147320,9 @@
       "venue": "PAVELLO PALAU PLEGAMANS",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "146902",
+      "leagueId": "4776",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4776&vista=calendar&partido=146902",
       "status": "FINAL",
       "round": "",
       "homeScore": 3,
@@ -147329,7 +147333,9 @@
       "directeUpdatedAt": "2026-11-28T20:28:15Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-11-28T20:28:15Z",
-      "finalDetectedAt": "2026-11-28T20:22:32Z"
+      "finalDetectedAt": "2026-11-28T20:22:32Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-11-28T20:28:47.115250+00:00"
     },
     {
       "iso": "2026-11-28",
@@ -147364,9 +147370,9 @@
       "venue": "PAVELLO RIUDEBITLLES",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "147209",
+      "leagueId": "4776",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4776&vista=calendar&partido=147209",
       "status": "FINAL",
       "round": "",
       "homeScore": 6,
@@ -147377,7 +147383,9 @@
       "directeUpdatedAt": "2026-11-28T20:28:15Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-11-28T20:28:15Z",
-      "finalDetectedAt": "2026-11-28T20:22:32Z"
+      "finalDetectedAt": "2026-11-28T20:22:32Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-11-28T20:28:53.816354+00:00"
     },
     {
       "iso": "2026-11-28",
@@ -280658,8 +280666,8 @@
   "stats": {
     "total": 12186,
     "withScores": 6024,
-    "withActaLinks": 5980,
-    "verifiedActes": 5893
+    "withActaLinks": 5985,
+    "verifiedActes": 5897
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
