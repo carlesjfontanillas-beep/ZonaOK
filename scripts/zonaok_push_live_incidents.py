@@ -165,16 +165,21 @@ async def capture_one(browser, match, *, season, started_ids):
             response = await page.goto(calendar_url, wait_until="domcontentloaded", timeout=30000)
             if response and response.status in (403, 429, 503): raise RuntimeError("fecapa_http_" + str(response.status))
             await page.wait_for_selector("tr.sidgad-calendario-partido", timeout=20000)
-            row = page.locator("tr.sidgad-calendario-partido").filter(
-                has=page.locator('[data-match-id="' + match_id + '"]'))
+            row = page.locator('tr.sidgad-calendario-partido[data-match-id="' + match_id + '"]')
+            if await row.count() == 0:
+                row = page.locator("tr.sidgad-calendario-partido").filter(
+                    has=page.locator('[data-match-id="' + match_id + '"]'))
             if await row.count() != 1: raise RuntimeError("fecapa_official_id_row_missing")
-            detail = row.locator('[data-calendar-action="details"][data-match-id="' + match_id + '"]')
-            if await detail.count() == 1:
-                await detail.click(timeout=10000)
+            if await row.get_attribute("data-calendar-action") == "details":
+                await row.click(timeout=10000)
             else:
-                control = row.locator('[data-match-id="' + match_id + '"]')
-                if await control.count() != 1: raise RuntimeError("fecapa_match_details_control_missing")
-                await control.click(timeout=10000)
+                detail = row.locator('[data-calendar-action="details"][data-match-id="' + match_id + '"]')
+                if await detail.count() == 1:
+                    await detail.click(timeout=10000)
+                else:
+                    control = row.locator('[data-match-id="' + match_id + '"]')
+                    if await control.count() != 1: raise RuntimeError("fecapa_match_details_control_missing")
+                    await control.click(timeout=10000)
             await page.wait_for_selector(".sidgad-match-modal .sidgad-roster-table", timeout=18000)
         else:
             match_url = await resolve_match_url(browser, fixture)
