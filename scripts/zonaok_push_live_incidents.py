@@ -80,6 +80,7 @@ def candidates(catalog, *, now=None, verified_idp=None):
         saved = idp_by_fixture.get(key, [])
         if len(saved) == 1 and not row.get("matchId"):
             row["leagueId"], row["matchId"] = str(saved[0].get("leagueId") or ""), str(saved[0]["matchId"])
+            row["actaUrl"] = str(saved[0].get("actaUrl") or "")
         rows.append(row)
     for row in rows:
         fixture = {k: row.get(k, "") for k in ("iso", "time", "competition", "home", "away", "leagueId", "matchId", "homeLogo", "awayLogo", "round", "actaUrl")}
@@ -90,7 +91,7 @@ def candidates(catalog, *, now=None, verified_idp=None):
     for row in rows:
         status = norm(row.get("status"))
         if norm(row.get("competition")) not in COMPETITIONS or re.search(r"AJORN|APLAZ|SUSP[EÈ]|SUSPEND|CANCEL|ANUL", status): continue
-        fixture = {k: row.get(k, "") for k in ("iso", "time", "competition", "home", "away", "leagueId", "matchId", "homeLogo", "awayLogo", "round")}
+        fixture = {k: row.get(k, "") for k in ("iso", "time", "competition", "home", "away", "leagueId", "matchId", "homeLogo", "awayLogo", "round", "actaUrl")}
         ident = internal_match_id(catalog.get("season", ""), fixture)
         pair = (str(row.get("leagueId") or ""), str(row.get("matchId") or ""))
         if not ident or (all(pair) and official[pair] != 1) or (not all(pair) and seen_internal[ident] != 1): continue
