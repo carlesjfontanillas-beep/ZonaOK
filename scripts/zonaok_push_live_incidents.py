@@ -26,7 +26,7 @@ def incident_id(season, fixture, item):
 
 def parse_incidents(text, fixture, *, season="2026/2027", observed_at=None):
     lines = [re.sub(r"\s+", " ", line).strip() for line in str(text or "").splitlines()]
-    incidence_markers = {"INCIDENCIES", "INCIDENTS", "INCIDENCIAS"}
+    incidence_markers = {"INCIDENCIES", "INCIDENTS", "INCIDENCIAS", "PLAY BY PLAY", "JUGADA A JUGADA"}
     start = next((i for i, line in enumerate(lines) if norm(line) in incidence_markers), None)
     if start is None: return []
     blocks, current = [], None
@@ -224,31 +224,22 @@ async def capture_one(browser, match, *, season, started_ids):
         modal = page.locator(".sidgad-match-modal:visible")
         labels = await modal.locator(".sidgad-modal-status:visible").all_inner_texts()
         if not any(norm(label) in LIVE | FINISHED for label in labels): return None
-        tabs = modal.locator(".sidgad-modal-tab-btn:visible")
-        names = await tabs.all_inner_texts()
-        indices = [i for i, name in enumerate(names) if norm(name) in {"INCIDENCIES", "INCIDENTS", "INCIDENCIAS"}]
-        if len(indices) == 1:
-            await tabs.nth(indices[0]).click(timeout=10000)
+        incident_tab = modal.locator('[aria-controls="sidgad-ficha-incidencias"]')
+        if await incident_tab.count() == 1:
+            await incident_tab.evaluate("(b) => b.click()")
         else:
-            candidates = modal.locator("button, [role='tab'], a").filter(
-                has_text=re.compile(r"^(INCIDENCIES|INCIDENTS|INCIDENCIAS)$", re.I))
-            if await candidates.count() != 1:
-                diagnostic = await modal.evaluate("""m => ({
-                  text:(m.innerText||'').slice(0,1200),
-                  buttons:[...m.querySelectorAll('button,[role=tab],a')].map(b=>({
-                    text:(b.innerText||'').trim(),cls:String(b.className||''),
-                    role:b.getAttribute('role'),aria:b.getAttribute('aria-label'),
-                    html:b.outerHTML.slice(0,500)
-                  })).slice(0,30),
-                  html:m.outerHTML.slice(0,5000)
-                })""")
-                print("::warning::FECAPA incident tabs diagnostic " + json.dumps(diagnostic, ensure_ascii=False)[:6000])
+            tabs = modal.locator(".sidgad-modal-tab-btn:visible")
+            names = await tabs.all_inner_texts()
+            indices = [i for i, name in enumerate(names)
+                       if norm(name) in {"INCIDENCIES", "INCIDENTS", "INCIDENCIAS", "PLAY BY PLAY", "JUGADA A JUGADA"}]
+            if len(indices) != 1:
                 raise RuntimeError("fecapa_incidents_tab_unavailable")
-            await candidates.click(timeout=10000)
+            await tabs.nth(indices[0]).evaluate("(b) => b.click()")
         previous, stable, text = None, 0, ""
         for _ in range(12):
             text = await modal.inner_text()
-            signature = text if any(marker in norm(text) for marker in ("INCIDENCIES", "INCIDENTS", "INCIDENCIAS")) else None
+            signature = text if any(marker in norm(text) for marker in
+                                     ("INCIDENCIES", "INCIDENTS", "INCIDENCIAS", "PLAY BY PLAY", "JUGADA A JUGADA")) else None
             stable = stable + 1 if signature and signature == previous else 1 if signature else 0
             previous = signature
             if stable >= 3: break
