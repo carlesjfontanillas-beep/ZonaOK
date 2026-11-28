@@ -46,7 +46,7 @@ class LiveIDPTests(unittest.TestCase):
         self.assertEqual(len(selected("2026-11-28T17:02:00+00:00")), 1)
         self.assertEqual(selected("2026-11-28T17:04:00+00:00", document([resolve(self.fixture,[self.calendar])])), [])
         self.assertEqual(selected("2026-11-28T17:04:00+00:00", rows=[dict(self.calendar,status="PREVIA")]), [])
-        self.assertEqual(selected("2026-11-28T17:04:00+00:00", rows=[dict(self.fixture,status="FINAL")]), [])
+        self.assertEqual(len(selected("2026-11-28T17:04:00+00:00", rows=[dict(self.fixture,status="FINAL")])), 1)
 
 if __name__ == "__main__":
     unittest.main()
