@@ -433152,7 +433152,7 @@
     "4779|148201": {
       "status": "pending",
       "fingerprint": "[4,5,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148201\"]",
-      "checkedAt": "2026-11-28T18:47:27.036529+00:00",
+      "checkedAt": "2026-11-28T18:52:02.396531+00:00",
       "statsAttemptRevision": 4
     },
     "4779|148202": {
@@ -433311,7 +433311,7 @@
     "4779|148204": {
       "status": "pending",
       "fingerprint": "[1,10,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148204\"]",
-      "checkedAt": "2026-11-28T18:47:47.292221+00:00",
+      "checkedAt": "2026-11-28T18:52:09.002706+00:00",
       "statsAttemptRevision": 4
     },
     "4779|148383": {
@@ -447784,7 +447784,7 @@
     "4784|151838": {
       "status": "pending",
       "fingerprint": "[2,6,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151838\"]",
-      "checkedAt": "2026-11-28T18:47:06.725148+00:00",
+      "checkedAt": "2026-11-28T18:51:58.690125+00:00",
       "statsAttemptRevision": 4
     },
     "4786|152005": {
@@ -448613,7 +448613,7 @@
     "4786|152228": {
       "status": "pending",
       "fingerprint": "[1,0,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152228\"]",
-      "checkedAt": "2026-11-28T18:46:46.418495+00:00",
+      "checkedAt": "2026-11-28T18:51:55.234558+00:00",
       "statsAttemptRevision": 4
     },
     "4789|152956": {
@@ -449068,9 +449068,346 @@
       "statsRevision": 4
     },
     "4775|146642": {
+      "status": "verified",
+      "fingerprint": "[2,3,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4775&vista=calendar&partido=146642\"]",
+      "checkedAt": "2026-11-28T18:51:48.783847+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "2",
+            "away": "3"
+          },
+          "FALTES": {
+            "home": "9",
+            "away": "8"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 9,
+          "away": 8
+        },
+        "header": {
+          "competition": "NACIONAL CATALANA FEMENINA",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ CAN BADELL",
+          "dateTime": "28/11/2026 - 18:00",
+          "round": "JORNADA 10",
+          "referee1": "BONADA MOIX, JORDI",
+          "referee2": "VILAMAÑÀ MATEO, ARNAU",
+          "timekeeper": "PEREZ PEREZ, FELICIANA",
+          "rinkDelegate": "PEREZ LORENTE, JOSEP MANEL"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "BORREGAN RODRIGUEZ, JOSE EMILIO"
+            },
+            {
+              "role": "Delegat",
+              "name": "GRALLA SERRA, ANTONI"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "LLANES GALITO, ARNAU"
+            },
+            {
+              "role": "Delegat",
+              "name": "ORTEGA LUQUE, DANI"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "1",
+            "score": "0-2",
+            "fouls": "5-6"
+          },
+          {
+            "period": "2",
+            "score": "2-1",
+            "fouls": "4-2"
+          },
+          {
+            "period": "TOTAL",
+            "score": "2-3",
+            "fouls": "9-8"
+          }
+        ],
+        "officialFouls": {
+          "home": 9,
+          "away": 8
+        }
+      },
+      "statsRevision": 4
+    },
+    "4783|150787": {
       "status": "pending",
-      "fingerprint": "[2,3,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4775&vista=calendar&partido=146642\"]",
-      "checkedAt": "2026-11-28T18:46:26.127721+00:00",
+      "fingerprint": "[1,6,\"final\",null,\"https://www.hoqueipatins.fecapa.cat/?liga=4783&vista=calendar&partido=150787\"]",
+      "checkedAt": "2026-11-28T18:51:35.992228+00:00",
+      "statsAttemptRevision": 4
+    },
+    "4781|153664": {
+      "status": "pending",
+      "fingerprint": "[3,2,\"final\",null,\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153664\"]",
+      "checkedAt": "2026-11-28T18:51:25.297218+00:00",
+      "statsAttemptRevision": 4
+    },
+    "4781|153843": {
+      "status": "verified",
+      "fingerprint": "[6,1,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153843\"]",
+      "checkedAt": "2026-11-28T18:51:32.508156+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "6",
+            "away": "1"
+          },
+          "FALTES": {
+            "home": "6",
+            "away": "8"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "1"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 6,
+          "away": 8
+        },
+        "header": {
+          "competition": "3ª CATALANA GRUP D",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ MUNICIPAL AL TORRENT D EN TERRA",
+          "dateTime": "28/11/2026 - 18:15",
+          "round": "JORNADA 9",
+          "referee1": "PIQUÉ MONTAGUT, MIQUEL",
+          "timekeeper": "TORRES LAMBOY, BERNARDETA",
+          "rinkDelegate": "TORRES LAMBOY, BERNARDETA"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "ALBERT ROIG, EDMON"
+            },
+            {
+              "role": "Delegat",
+              "name": "SERRAT LOZANO, DAVID"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "RUIZ SOBREVIELA, LORENZO"
+            },
+            {
+              "role": "Delegat",
+              "name": "BIGORRA ALEMANY, SALVADOR"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "6-1",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4775|146639": {
+      "status": "verified",
+      "fingerprint": "[2,4,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4775&vista=calendar&partido=146639\"]",
+      "checkedAt": "2026-11-28T18:51:01.722921+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "2",
+            "away": "4"
+          },
+          "FALTES": {
+            "home": "11",
+            "away": "9"
+          },
+          "TARGETES BLAVES": {
+            "home": "1",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "1"
+          }
+        },
+        "fouls": {
+          "home": 11,
+          "away": 9
+        },
+        "header": {
+          "competition": "NACIONAL CATALANA FEMENINA",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ MUNICIPAL SALVADOR BOADA",
+          "dateTime": "28/11/2026 - 18:00",
+          "round": "JORNADA 10",
+          "referee1": "CATARINEU BERTRAN, ANIOL",
+          "referee2": "BELLÉS MANRIQUE, SERGI",
+          "rinkDelegate": "CUESTA, ROSER"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "CASTELLS NOGAREDA, EUDALD"
+            },
+            {
+              "role": "2n entrenador",
+              "name": "MESTRES VILA, JOSEP"
+            },
+            {
+              "role": "Delegat",
+              "name": "NOGAREDA CAMPOS, JOSEP ARIMATEA"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "ORTIZ CODINA, FRANCESC"
+            },
+            {
+              "role": "Delegat",
+              "name": "RAMIREZ GARCIA, ANTONIO"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "1",
+            "score": "2-1",
+            "fouls": "8-7"
+          },
+          {
+            "period": "2",
+            "score": "0-3",
+            "fouls": "3-2"
+          },
+          {
+            "period": "TOTAL",
+            "score": "2-4",
+            "fouls": "11-9"
+          }
+        ],
+        "officialFouls": {
+          "home": 11,
+          "away": 9
+        }
+      },
+      "statsRevision": 4
+    },
+    "4783|150789": {
+      "status": "verified",
+      "fingerprint": "[4,7,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4783&vista=calendar&partido=150789\"]",
+      "checkedAt": "2026-11-28T18:51:42.370706+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "4",
+            "away": "7"
+          },
+          "FALTES": {
+            "home": "7",
+            "away": "8"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 7,
+          "away": 8
+        },
+        "header": {
+          "competition": "JÚNIOR PLATA 1",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ CAN PASSANALS",
+          "dateTime": "28/11/2026 - 18:15",
+          "round": "JORNADA 10",
+          "referee1": "BARNILS CAMARILLAS, JOEL",
+          "timekeeper": "VENTURA,GONZALO",
+          "rinkDelegate": "VENTURA,GONZALO"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "RIPOLL PEREZ, SERGI"
+            },
+            {
+              "role": "Delegat",
+              "name": "BERNADÍ MURCIA, JORDI"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "GABERNET SANAHUJA, JORDI"
+            },
+            {
+              "role": "Delegat",
+              "name": "CIVIT BIOSCA, JORDI"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "4-7",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4775|146644": {
+      "status": "pending",
+      "fingerprint": "[2,3,\"final\",null,\"https://www.hoqueipatins.fecapa.cat/?liga=4775&vista=calendar&partido=146644\"]",
+      "checkedAt": "2026-11-28T18:51:05.253013+00:00",
       "statsAttemptRevision": 4
     }
   }
