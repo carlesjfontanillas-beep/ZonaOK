@@ -185,7 +185,25 @@ async def capture_one(browser, match, *, season, started_ids):
                 page = await popup_info.value
             except PlaywrightTimeoutError:
                 pass
-            await page.wait_for_selector(".sidgad-match-modal:visible", timeout=18000)
+            try:
+                await page.wait_for_selector(".sidgad-match-modal:visible", timeout=18000)
+            except PlaywrightTimeoutError:
+                diagnostic = await page.evaluate("""() => ({
+                  url: location.href,
+                  title: document.title,
+                  rows: [...document.querySelectorAll('tr.sidgad-calendario-partido')].filter(r =>
+                    r.innerText.includes('INCIDENCIES') || r.querySelector('[data-match-id]'))
+                    .slice(0,3).map(r => ({text:(r.innerText||'').slice(0,300),html:r.outerHTML.slice(0,1800)})),
+                  dialogs: [...document.querySelectorAll('[role=dialog],.modal,[class*=modal]')].slice(0,8).map(x => ({
+                    cls:String(x.className||''),text:(x.innerText||'').slice(0,250),visible:!!(x.offsetWidth||x.offsetHeight)
+                  })),
+                  buttons: [...document.querySelectorAll('button,[role=button]')].slice(0,20).map(x => ({
+                    text:(x.innerText||'').trim().slice(0,70),cls:String(x.className||''),action:x.getAttribute('data-calendar-action')
+                  })),
+                  body:(document.body?.innerText||'').slice(0,1000)
+                })""")
+                print("::warning::FECAPA details diagnostic " + json.dumps(diagnostic, ensure_ascii=False)[:5000])
+                raise RuntimeError("fecapa_match_details_not_open")
         else:
             match_url = await resolve_match_url(browser, fixture)
             response = await page.goto(match_url, wait_until="domcontentloaded", timeout=30000)
