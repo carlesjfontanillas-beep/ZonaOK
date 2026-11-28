@@ -317,7 +317,7 @@ jobs:
             count="$(python -c 'import json,sys; print(len(json.load(open(sys.argv[1]))["matches"]))' "$RUNNER_TEMP/nc-idp-candidates.json")"
             if [ "$count" -gt 0 ]; then
               echo "IDP pendents: $count"
-              if python scripts/zonaok_live_idp.py collect --input "$RUNNER_TEMP/nc-idp-candidates.json" --output "$RUNNER_TEMP/nc-idp-new.json"; then
+              if xvfb-run -a python scripts/zonaok_live_idp.py collect --input "$RUNNER_TEMP/nc-idp-candidates.json" --output "$RUNNER_TEMP/nc-idp-new.json"; then
                 found="$(python -c 'import json,sys; print(len(json.load(open(sys.argv[1]))["rows"]))' "$RUNNER_TEMP/nc-idp-new.json")"
                 if [ "$found" -gt 0 ]; then publish_ids || true; fi
               else
