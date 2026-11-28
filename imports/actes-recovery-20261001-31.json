@@ -20,14 +20,14 @@
     "4782": "2026-11-28T06:11:09Z",
     "4783": "2026-11-28T06:11:14Z",
     "4784": "2026-11-28T06:11:19Z",
-    "4785": "2026-11-28T05:12:30Z",
-    "4786": "2026-11-28T05:19:40Z",
-    "4787": "2026-11-28T05:19:45Z",
-    "4788": "2026-11-28T05:19:48Z",
-    "4789": "2026-11-28T05:19:53Z",
-    "4790": "2026-11-28T05:19:58Z",
-    "4791": "2026-11-28T05:20:01Z",
-    "4792": "2026-11-28T05:20:05Z",
+    "4785": "2026-11-28T18:28:42Z",
+    "4786": "2026-11-28T18:28:47Z",
+    "4787": "2026-11-28T18:28:52Z",
+    "4788": "2026-11-28T18:28:54Z",
+    "4789": "2026-11-28T18:28:59Z",
+    "4790": "2026-11-28T18:29:04Z",
+    "4791": "2026-11-28T18:29:07Z",
+    "4792": "2026-11-28T18:29:10Z",
     "4793": "2026-11-28T05:20:08Z",
     "4794": "2026-11-28T05:27:17Z",
     "4802": "2026-11-28T05:27:21Z",
@@ -69,19 +69,19 @@
         "from": "2026-10-01",
         "to": "2026-10-31"
       },
-      "total": 2779,
-      "catalogTotal": 12397,
+      "total": 2778,
+      "catalogTotal": 12186,
       "identified": 2772,
-      "actaRequired": 2779,
+      "actaRequired": 2778,
       "nationalScoreOnly": 0,
       "nationalWithScore": 0,
       "nationalMissingScore": 0,
-      "allWindowMissingScores": 7,
-      "missingHistoricalIDs": 7,
-      "missingHistoricalScores": 7,
-      "historical": 2779,
+      "allWindowMissingScores": 6,
+      "missingHistoricalIDs": 6,
+      "missingHistoricalScores": 6,
+      "historical": 2778,
       "verified": 2730,
-      "historicalUnverified": 49,
+      "historicalUnverified": 48,
       "pendingWithID": 42
     },
     "after": {
@@ -89,71 +89,71 @@
         "from": "2026-10-01",
         "to": "2026-10-31"
       },
-      "total": 2779,
-      "catalogTotal": 12397,
+      "total": 2778,
+      "catalogTotal": 12186,
       "identified": 2772,
-      "actaRequired": 2779,
+      "actaRequired": 2778,
       "nationalScoreOnly": 0,
       "nationalWithScore": 0,
       "nationalMissingScore": 0,
-      "allWindowMissingScores": 7,
-      "missingHistoricalIDs": 7,
-      "missingHistoricalScores": 7,
-      "historical": 2779,
+      "allWindowMissingScores": 6,
+      "missingHistoricalIDs": 6,
+      "missingHistoricalScores": 6,
+      "historical": 2778,
       "verified": 2730,
-      "historicalUnverified": 49,
+      "historicalUnverified": 48,
       "pendingWithID": 42
     },
     "legacyIDs": 0,
     "calendarIDs": 0,
     "checks": [
       {
-        "league": "4776",
+        "league": "4785",
         "ids": 0,
         "status": "partial-identifiers",
-        "accepted": 172
+        "accepted": 243
       },
       {
-        "league": "4778",
+        "league": "4786",
         "ids": 0,
         "status": "partial-identifiers",
-        "accepted": 96
+        "accepted": 344
       },
       {
-        "league": "4779",
+        "league": "4787",
         "ids": 0,
         "status": "partial-identifiers",
-        "accepted": 219
+        "accepted": 429
       },
       {
-        "league": "4780",
+        "league": "4788",
         "ids": 0,
         "status": "partial-identifiers",
-        "accepted": 88
+        "accepted": 14
       },
       {
-        "league": "4781",
+        "league": "4789",
         "ids": 0,
         "status": "partial-identifiers",
-        "accepted": 334
+        "accepted": 355
       },
       {
-        "league": "4782",
+        "league": "4790",
         "ids": 0,
         "status": "partial-identifiers",
-        "accepted": 191
+        "accepted": 458
       },
       {
-        "league": "4783",
+        "league": "4791",
         "ids": 0,
         "status": "partial-identifiers",
-        "accepted": 109
+        "accepted": 38
       },
       {
-        "league": "4784",
+        "league": "4792",
         "ids": 0,
         "status": "partial-identifiers",
-        "accepted": 297
+        "accepted": 50
       }
     ],
     "untriedLeagues": 0
