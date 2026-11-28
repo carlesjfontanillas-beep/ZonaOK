@@ -14,7 +14,8 @@ FINISHED = {"FINAL", "FINALITZAT", "FINALIZADO", "ACABAT", "ACABADO", "FINISHED"
 COMPETITIONS = {"NACIONAL CATALANA MASCULINA", "NACIONAL CATALANA FEMENINA"}
 # Filters confirmed from the official FECAPA competition calendar URLs.
 LEAGUE_FILTERS = {"4774": "12477", "4775": "11291"}
-TIME = re.compile(r"^P([12])\s*(\d{1,2}:\d{2})$", re.I)
+TIME = re.compile(r"^(?:P([12])\s*)?(\d{1,2}:\d{2})$", re.I)
+PERIOD_HEADER = re.compile(r"^PERIODE\s*([12])$", re.I)
 
 def norm(value):
     return " ".join("".join(c for c in unicodedata.normalize("NFD", str(value or "")) if unicodedata.category(c) != "Mn").upper().split())
@@ -30,11 +31,20 @@ def parse_incidents(text, fixture, *, season="2026/2027", observed_at=None):
     start = next((i for i, line in enumerate(lines) if norm(line) in incidence_markers), None)
     if start is None: return []
     blocks, current = [], None
+    current_period = ""
     for line in lines[start + 1:]:
-        stamp = TIME.match(norm(line))
+        normalized = norm(line)
+        period_header = PERIOD_HEADER.match(normalized)
+        if period_header:
+            current_period = period_header.group(1)
+        stamp = TIME.match(normalized)
         if stamp:
             if current: blocks.append(current)
-            current = {"period": "P" + stamp.group(1), "matchClock": stamp.group(2), "lines": []}
+            period = stamp.group(1) or current_period
+            if not period:
+                current = None
+                continue
+            current = {"period": "P" + period, "matchClock": stamp.group(2), "lines": []}
         elif current: current["lines"].append(line)
     if current: blocks.append(current)
     output, counts = [], Counter()
