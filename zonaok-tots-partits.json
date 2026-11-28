@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-11-28T18:02:50Z",
+  "updatedAt": "2026-11-28T18:07:37Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-11-28T17:24:29Z",
@@ -145292,9 +145292,9 @@
       "venue": "CEM SAGNIER",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "156532",
+      "leagueId": "4814",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4814&vista=calendar&partido=156532",
       "status": "FINAL",
       "round": "",
       "homeScore": 4,
@@ -145305,7 +145305,9 @@
       "directeUpdatedAt": "2026-11-28T18:02:44Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-11-28T18:02:44Z",
-      "finalDetectedAt": "2026-11-28T17:29:58Z"
+      "finalDetectedAt": "2026-11-28T17:29:58Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-11-28T18:03:27.297766+00:00"
     },
     {
       "iso": "2026-11-28",
@@ -145540,9 +145542,9 @@
       "venue": "LA SALLE",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "149127",
+      "leagueId": "4790",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=calendar&partido=149127",
       "status": "FINAL",
       "round": "",
       "homeScore": 9,
@@ -145553,7 +145555,9 @@
       "directeUpdatedAt": "2026-11-28T18:02:44Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-11-28T18:02:44Z",
-      "finalDetectedAt": "2026-11-28T17:57:07Z"
+      "finalDetectedAt": "2026-11-28T17:57:07Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-11-28T18:03:20.760928+00:00"
     },
     {
       "iso": "2026-11-28",
@@ -145798,9 +145802,9 @@
       "venue": "PAVELLÓ ESPORTIU MUNICIPAL ST CUGAT",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "146638",
+      "leagueId": "4775",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4775&vista=calendar&partido=146638",
       "status": "FINAL",
       "round": "",
       "homeScore": 2,
@@ -280494,8 +280498,8 @@
   "stats": {
     "total": 12186,
     "withScores": 5976,
-    "withActaLinks": 5930,
-    "verifiedActes": 5845
+    "withActaLinks": 5933,
+    "verifiedActes": 5847
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",

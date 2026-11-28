@@ -433152,7 +433152,7 @@
     "4779|148201": {
       "status": "pending",
       "fingerprint": "[4,5,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148201\"]",
-      "checkedAt": "2026-11-28T17:57:21.474899+00:00",
+      "checkedAt": "2026-11-28T18:03:53.757836+00:00",
       "statsAttemptRevision": 4
     },
     "4779|148202": {
@@ -433311,7 +433311,7 @@
     "4779|148204": {
       "status": "pending",
       "fingerprint": "[1,10,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148204\"]",
-      "checkedAt": "2026-11-28T17:57:28.931443+00:00",
+      "checkedAt": "2026-11-28T18:04:00.952764+00:00",
       "statsAttemptRevision": 4
     },
     "4779|148383": {
@@ -447784,7 +447784,7 @@
     "4784|151838": {
       "status": "pending",
       "fingerprint": "[2,6,\"final\",null,\"https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151838\"]",
-      "checkedAt": "2026-11-28T17:56:46.782714+00:00",
+      "checkedAt": "2026-11-28T18:03:33.889002+00:00",
       "statsAttemptRevision": 4
     },
     "4786|152005": {
@@ -447930,6 +447930,160 @@
         }
       },
       "statsRevision": 4
+    },
+    "4814|156532": {
+      "status": "verified",
+      "fingerprint": "[4,0,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4814&vista=calendar&partido=156532\"]",
+      "checkedAt": "2026-11-28T18:03:27.297766+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "4",
+            "away": "0"
+          },
+          "FALTES": {
+            "home": "3",
+            "away": "1"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 3,
+          "away": 1
+        },
+        "header": {
+          "competition": "BCN PREBENJAMI PLATA 4",
+          "season": "2026/2027",
+          "venue": "CEM SAGNIER",
+          "dateTime": "28/11/2026 - 17:15",
+          "round": "JORNADA 10",
+          "referee1": "BEAL PEREZ, PAU",
+          "rinkDelegate": "CIPRIAN TEJERO, BORJA"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "GONZALES DE JESUS, ALEJANDRO"
+            },
+            {
+              "role": "Delegat",
+              "name": "ORÓ PINTADO, GERARD"
+            }
+          ],
+          "away": [
+            {
+              "role": "Delegat",
+              "name": "VIZCAINO GASCON, XAVIER"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "MORENO CASTELLANA, PAU"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "4-0",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4790|149127": {
+      "status": "verified",
+      "fingerprint": "[9,4,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=calendar&partido=149127\"]",
+      "checkedAt": "2026-11-28T18:03:20.760928+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "9",
+            "away": "4"
+          },
+          "FALTES": {
+            "home": "5",
+            "away": "2"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 5,
+          "away": 2
+        },
+        "header": {
+          "competition": "ALEVÍ PLATA 4",
+          "season": "2026/2027",
+          "venue": "LA SALLE",
+          "dateTime": "28/11/2026 - 17:30",
+          "round": "JORNADA 10",
+          "referee1": "LOPEZ ACOSTA, SERGIO MAURICIO",
+          "timekeeper": "Carles Sáenz"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "BLAJOT BOSCH, ALEX"
+            },
+            {
+              "role": "Delegat",
+              "name": "MENDEZ CANO, MANUEL"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "VAN DEN CAMP CORS, ALEX"
+            },
+            {
+              "role": "Delegat",
+              "name": "DEL RIO NAVARRO, LORENZO"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "9-4",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4775|146638": {
+      "status": "pending",
+      "fingerprint": "[2,3,\"final\",null,\"https://www.hoqueipatins.fecapa.cat/?liga=4775&vista=calendar&partido=146638\"]",
+      "checkedAt": "2026-11-28T18:03:14.213819+00:00",
+      "statsAttemptRevision": 4
     }
   }
 }
