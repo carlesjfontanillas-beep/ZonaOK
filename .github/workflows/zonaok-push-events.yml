@@ -247,11 +247,10 @@ jobs:
           path: push-transport-report.json
 
   idp-nacional:
-    # Independent dels avisos: la lectura d'IDP no depèn de subscriptors
-    # i una fallada aquí no bloqueja ni cancel·la el job avisos.
+    # Independent dels avisos: sense dependències ni cancel·lació d'altres jobs.
     if: ${{ github.event_name == 'schedule' || inputs.test_scenario == 'scheduled_now' || (inputs.test_scenario == 'production' && inputs.event_source == 'directe') }}
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 18
     permissions:
       contents: write
     concurrency:
@@ -264,39 +263,68 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Validar i seleccionar tots els partits Nacional Catalana
+      - name: Validar i preparar inicis de Nacional Catalana
         id: candidates
         shell: bash
         run: |
           set -euo pipefail
           python -m unittest discover -s tests -p 'test_live_idp.py' -v
-          python scripts/zonaok_push_live_incidents.py candidates --input zonaok-tots-partits.json --output "$RUNNER_TEMP/nc-idp-candidates.json"
+          python scripts/zonaok_live_idp.py select --input zonaok-tots-partits.json --output "$RUNNER_TEMP/nc-idp-candidates.json" --lookahead 10
           count="$(python -c 'import json,sys; print(len(json.load(open(sys.argv[1]))["matches"]))' "$RUNNER_TEMP/nc-idp-candidates.json")"
           echo "count=$count" >> "$GITHUB_OUTPUT"
-      - name: Llegir IDP oficials de FECAPA
+      - name: Preparar navegador per als inicis propers
         if: steps.candidates.outputs.count != '0'
         shell: bash
         run: |
           set -euo pipefail
           python -m pip install 'playwright>=1.55,<2'
           python -m playwright install --with-deps chromium
-          python scripts/zonaok_live_idp.py collect --input "$RUNNER_TEMP/nc-idp-candidates.json" --output "$RUNNER_TEMP/nc-idp-new.json"
-      - name: Publicar IDP sense modificar els altres JSON
+      - name: Cercar IDP a l'inici i reintentar cada 120 segons
         if: steps.candidates.outputs.count != '0'
         shell: bash
         run: |
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          for attempt in 1 2 3 4 5; do
+          publish_ids() {
+            for attempt in 1 2 3 4 5; do
+              git fetch origin main
+              git reset --hard origin/main
+              python scripts/zonaok_live_idp.py merge --input "$RUNNER_TEMP/nc-idp-new.json" --output zonaok-live-idp.json
+              git add zonaok-live-idp.json
+              if git diff --cached --quiet; then return 0; fi
+              git commit -m 'ZonaOK AUTO: IDP verificats de Nacional Catalana'
+              if git push origin HEAD:main; then return 0; fi
+              sleep "$((attempt * 3))"
+            done
+            echo "::warning::Publicació IDP pendent; nou intent al cicle següent."
+            return 1
+          }
+          # El cron de 5 minuts activa aquest cicle acotat. No esperar al cron
+          # següent si FECAPA encara no ha publicat l'identificador.
+          deadline=$(($(date +%s) + 600))
+          while [ "$(date +%s)" -lt "$deadline" ]; do
+            cycle_start=$(date +%s)
             git fetch origin main
             git reset --hard origin/main
-            python scripts/zonaok_live_idp.py merge --input "$RUNNER_TEMP/nc-idp-new.json" --output zonaok-live-idp.json
-            git add zonaok-live-idp.json
-            if git diff --cached --quiet; then exit 0; fi
-            git commit -m 'ZonaOK AUTO: IDP verificats de Nacional Catalana'
-            if git push origin HEAD:main; then exit 0; fi
-            sleep "$((attempt * 3))"
+            python scripts/zonaok_live_idp.py select --input zonaok-tots-partits.json --output "$RUNNER_TEMP/nc-idp-candidates.json"
+            count="$(python -c 'import json,sys; print(len(json.load(open(sys.argv[1]))["matches"]))' "$RUNNER_TEMP/nc-idp-candidates.json")"
+            if [ "$count" -gt 0 ]; then
+              echo "IDP pendents: $count"
+              if python scripts/zonaok_live_idp.py collect --input "$RUNNER_TEMP/nc-idp-candidates.json" --output "$RUNNER_TEMP/nc-idp-new.json"; then
+                found="$(python -c 'import json,sys; print(len(json.load(open(sys.argv[1]))["rows"]))' "$RUNNER_TEMP/nc-idp-new.json")"
+                if [ "$found" -gt 0 ]; then publish_ids || true; fi
+              else
+                echo "::warning::Lectura IDP fallida; reintent al següent cicle."
+              fi
+              delay=$((120 - ($(date +%s) - cycle_start)))
+            else
+              # Sense IDP pendent, comprovar nous inicis cada 30 segons;
+              # sortir si no hi ha cap inici proper.
+              python scripts/zonaok_live_idp.py select --input zonaok-tots-partits.json --output "$RUNNER_TEMP/nc-idp-candidates.json" --lookahead 10
+              upcoming="$(python -c 'import json,sys; print(len(json.load(open(sys.argv[1]))["matches"]))' "$RUNNER_TEMP/nc-idp-candidates.json")"
+              if [ "$upcoming" -eq 0 ]; then break; fi
+              delay=30
+            fi
+            if [ "$delay" -gt 0 ]; then sleep "$delay"; fi
           done
-          echo "::error::No s'han pogut publicar els IDP; es reintentarà a la propera execució."
-          exit 1
