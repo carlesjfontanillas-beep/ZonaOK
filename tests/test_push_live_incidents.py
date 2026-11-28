@@ -57,7 +57,7 @@ FALTA UEH BARBERÀ
         stale_status = dict(FIXTURE, matchId="146396", status="PRÈVIA")
         stale_doc = {"schema":"zonaok-partits-total-v1", "season":"2026/2027", "matches":[stale_status]}
         self.assertEqual([m["fixture"]["matchId"] for m in candidates(stale_doc, now=now)], ["146396"])
-        too_old = dict(stale_status, iso="2026-11-21", time="16:00")
+        too_old = dict(stale_status, iso="2026-11-21", time="13:00")
         self.assertEqual(candidates({"schema":"zonaok-partits-total-v1", "season":"2026/2027", "matches":[too_old]}, now=now), [])
         self.assertTrue(selected[-1]["fixture"]["internalId"].startswith("zonaok:"))
         with self.assertRaises(ValueError): candidates({"matches":[]}, now=now)
