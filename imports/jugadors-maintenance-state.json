@@ -433152,7 +433152,7 @@
     "4779|148201": {
       "status": "pending",
       "fingerprint": "[4,5,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148201\"]",
-      "checkedAt": "2026-11-28T18:03:53.757836+00:00",
+      "checkedAt": "2026-11-28T18:11:29.111834+00:00",
       "statsAttemptRevision": 4
     },
     "4779|148202": {
@@ -433311,7 +433311,7 @@
     "4779|148204": {
       "status": "pending",
       "fingerprint": "[1,10,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148204\"]",
-      "checkedAt": "2026-11-28T18:04:00.952764+00:00",
+      "checkedAt": "2026-11-28T18:11:36.639961+00:00",
       "statsAttemptRevision": 4
     },
     "4779|148383": {
@@ -447783,8 +447783,8 @@
     },
     "4784|151838": {
       "status": "pending",
-      "fingerprint": "[2,6,\"final\",null,\"https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151838\"]",
-      "checkedAt": "2026-11-28T18:03:33.889002+00:00",
+      "fingerprint": "[2,6,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151838\"]",
+      "checkedAt": "2026-11-28T18:11:09.013638+00:00",
       "statsAttemptRevision": 4
     },
     "4786|152005": {
@@ -448080,10 +448080,387 @@
       "statsRevision": 4
     },
     "4775|146638": {
-      "status": "pending",
-      "fingerprint": "[2,3,\"final\",null,\"https://www.hoqueipatins.fecapa.cat/?liga=4775&vista=calendar&partido=146638\"]",
-      "checkedAt": "2026-11-28T18:03:14.213819+00:00",
-      "statsAttemptRevision": 4
+      "status": "verified",
+      "fingerprint": "[2,3,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4775&vista=calendar&partido=146638\"]",
+      "checkedAt": "2026-11-28T18:11:02.060659+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "2",
+            "away": "3"
+          },
+          "FALTES": {
+            "home": "6",
+            "away": "8"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 6,
+          "away": 8
+        },
+        "header": {
+          "competition": "NACIONAL CATALANA FEMENINA",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ ESPORTIU MUNICIPAL ST CUGAT",
+          "dateTime": "28/11/2026 - 17:30",
+          "round": "JORNADA 10",
+          "referee1": "CLOFENT CARRIQUE, EDUARD",
+          "referee2": "CORSELLAS GORGOJO, ALEJANDRO",
+          "timekeeper": "Daniel Bohe",
+          "rinkDelegate": "Daniel Bohe"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "RUE ROMERO, GUILLEM"
+            },
+            {
+              "role": "Delegat",
+              "name": "EXPOSITO MOLINA, EVA"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "CARRERAS BORRAS, MARCEL"
+            },
+            {
+              "role": "Delegat",
+              "name": "BASERBA VIÑAS, SILVIA"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "1",
+            "score": "1-1",
+            "fouls": "3-3"
+          },
+          {
+            "period": "2",
+            "score": "1-2",
+            "fouls": "3-5"
+          },
+          {
+            "period": "TOTAL",
+            "score": "2-3",
+            "fouls": "6-8"
+          }
+        ],
+        "officialFouls": {
+          "home": 6,
+          "away": 8
+        }
+      },
+      "statsRevision": 4
+    },
+    "4779|148389": {
+      "status": "verified",
+      "fingerprint": "[2,6,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148389\"]",
+      "checkedAt": "2026-11-28T18:10:33.644707+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "2",
+            "away": "6"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "header": {
+          "competition": "2ª CATALANA GRUP D",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ D ESPORTS DE CENTELLES",
+          "dateTime": "28/11/2026 - 17:30",
+          "round": "JORNADA 9",
+          "referee1": "LAPEDRIZA FERRAGUT, MIQUEL",
+          "rinkDelegate": "Manel Lara"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "JIMENEZ TARRAZON, CRISTINA"
+            },
+            {
+              "role": "Delegat",
+              "name": "FORCADA EXPOSITO, RAMON"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "FERNÁNDEZ GARCÍA, FRANCISCO"
+            },
+            {
+              "role": "Delegat",
+              "name": "SERRA GIL, JORDI"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "VILAR PONT, PERE"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "2-6",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        },
+        "fouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4785|150677": {
+      "status": "verified",
+      "fingerprint": "[1,0,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar&partido=150677\"]",
+      "checkedAt": "2026-11-28T18:10:55.088238+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "1",
+            "away": "0"
+          },
+          "FALTES": {
+            "home": "7",
+            "away": "9"
+          },
+          "TARGETES BLAVES": {
+            "home": "1",
+            "away": "2"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 7,
+          "away": 9
+        },
+        "header": {
+          "competition": "JUVENIL PLATA 4",
+          "season": "2026/2027",
+          "venue": "PISTA MANLLEU",
+          "dateTime": "28/11/2026 - 17:45",
+          "round": "JORNADA 10",
+          "referee1": "DE LA FUENTE NOVA, ADRIÀ",
+          "timekeeper": "GAY ESTEVEZ, MIQUEL",
+          "rinkDelegate": "GAY ESTEVEZ, MIQUEL"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "MAYDÉU TARABAL, JOSEP"
+            },
+            {
+              "role": "Delegat",
+              "name": "RIERA VILALTA, JORDI"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "GRANÉ CIUDAD, MARTI"
+            },
+            {
+              "role": "Delegat",
+              "name": "ADMETLLA VIDAL, ENRIC"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "1-0",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4784|151668": {
+      "status": "verified",
+      "fingerprint": "[1,4,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151668\"]",
+      "checkedAt": "2026-11-28T18:10:40.640041+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "1",
+            "away": "4"
+          },
+          "FALTES": {
+            "home": "5",
+            "away": "6"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "1"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 5,
+          "away": 6
+        },
+        "header": {
+          "competition": "JUVENIL OR 7",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ DE MASQUEFA",
+          "dateTime": "28/11/2026 - 17:45",
+          "round": "JORNADA 10",
+          "referee1": "CARMONA DE ANDRES, HUGO",
+          "rinkDelegate": "Mireia Castells"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Delegat",
+              "name": "GURILLO ALONSO, DAVID"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "CALIX ESTUCH, FERRAN"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "PUJOL MORERA, JOAN"
+            },
+            {
+              "role": "Delegat",
+              "name": "RODRIGUEZ SANTIAGO, GABRIEL"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "1-4",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4784|151669": {
+      "status": "verified",
+      "fingerprint": "[4,0,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151669\"]",
+      "checkedAt": "2026-11-28T18:10:47.909385+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "4",
+            "away": "0"
+          },
+          "FALTES": {
+            "home": "9",
+            "away": "10"
+          },
+          "TARGETES BLAVES": {
+            "home": "1",
+            "away": "1"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 9,
+          "away": 10
+        },
+        "header": {
+          "competition": "JUVENIL OR 7",
+          "season": "2026/2027",
+          "venue": "PAVELLO REUS DEPORTIU",
+          "dateTime": "28/11/2026 - 17:30",
+          "round": "JORNADA 10",
+          "referee1": "LECHA EXPOSITO, DANIEL",
+          "rinkDelegate": "LOZANO BELTRAN, IGNACIO"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "CHAVALÉS FERNÁNDEZ, ROGER"
+            },
+            {
+              "role": "Delegat",
+              "name": "FERRAN GUAL, JUAN PEDRO"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "PEREIRA GOMES, LUIS MIGUEL"
+            },
+            {
+              "role": "Delegat",
+              "name": "DELGADO CARRION, LUIS"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "4-0",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
     }
   }
 }
