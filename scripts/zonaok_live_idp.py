@@ -125,6 +125,8 @@ async def collect(selected):
                         raise RuntimeError("HTTP " + str(response.status))
                     await page_ready(page, "tr.sidgad-calendario-partido", 20000)
                     packet = await page.evaluate(JS_CALENDAR, league)
+                    print("IDP calendari", league, "rows", len(packet.get("rows", [])),
+                          "sample", json.dumps([{k:r.get(k) for k in ("iso","time","home","away","leagueId","matchId")} for r in packet.get("rows", [])[:6]], ensure_ascii=False))
                     for f in fixtures:
                         row = resolve(f, packet["rows"])
                         if row:
