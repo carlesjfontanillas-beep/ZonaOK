@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-11-28T18:09:58.277705+00:00",
+  "capturedAt": "2026-11-28T18:15:13.424254+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -1925,8 +1925,8 @@
       "category": "1ª CATALANA FEMENINA",
       "competition": "1ª CATALANA FEMENINA",
       "leagueId": "4778",
-      "capturedAt": "2026-11-28T17:31:34.879489+00:00",
-      "standingsAt": "2026-11-28T17:31:34.879489+00:00",
+      "capturedAt": "2026-11-28T18:15:13.424254+00:00",
+      "standingsAt": "2026-11-28T18:15:13.424254+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4778&vista=clasificaciones",
       "standings": [
         {
@@ -2161,48 +2161,48 @@
         },
         {
           "pos": "11",
-          "team": "SFERIC",
-          "teamId": "11349",
-          "teamLogo": "/fecapa/images/logos_clubes/551.png",
-          "played": "7",
-          "points": "7",
-          "gf": "17",
-          "ga": "29",
-          "difference": "-12",
+          "team": "GENERALI HC PALAU",
+          "teamId": "11207",
+          "teamLogo": "/fecapa/images/logos_clubes/271_1.png",
+          "played": "8",
+          "points": "8",
+          "gf": "25",
+          "ga": "26",
+          "difference": "-1",
           "stats": {
-            "PTS": "7",
-            "PJ": "7",
+            "PTS": "8",
+            "PJ": "8",
             "PG": "2",
-            "PE": "1",
+            "PE": "2",
             "PP": "4",
-            "GF": "17",
-            "GC": "29",
-            "DIF": "-12"
+            "GF": "25",
+            "GC": "26",
+            "DIF": "-1"
           },
-          "shortTeam": "SFC",
+          "shortTeam": "PAL",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
           "pos": "12",
-          "team": "GENERALI HC PALAU",
-          "teamId": "11207",
-          "teamLogo": "/fecapa/images/logos_clubes/271_1.png",
-          "played": "7",
-          "points": "5",
-          "gf": "18",
-          "ga": "23",
-          "difference": "-5",
+          "team": "SFERIC",
+          "teamId": "11349",
+          "teamLogo": "/fecapa/images/logos_clubes/551.png",
+          "played": "8",
+          "points": "7",
+          "gf": "20",
+          "ga": "36",
+          "difference": "-16",
           "stats": {
-            "PTS": "5",
-            "PJ": "7",
-            "PG": "1",
-            "PE": "2",
-            "PP": "4",
-            "GF": "18",
-            "GC": "23",
-            "DIF": "-5"
+            "PTS": "7",
+            "PJ": "8",
+            "PG": "2",
+            "PE": "1",
+            "PP": "5",
+            "GF": "20",
+            "GC": "36",
+            "DIF": "-16"
           },
-          "shortTeam": "PAL",
+          "shortTeam": "SFC",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -12515,8 +12515,8 @@
       "category": "INFANTIL",
       "competition": "INFANTIL OR",
       "leagueId": "4786",
-      "capturedAt": "2026-11-28T12:03:53.757457+00:00",
-      "standingsAt": "2026-11-28T12:03:53.757457+00:00",
+      "capturedAt": "2026-11-28T18:15:13.424254+00:00",
+      "standingsAt": "2026-11-28T18:15:13.424254+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=clasificaciones",
       "standings": [
         {
@@ -12590,6 +12590,29 @@
         },
         {
           "pos": "4",
+          "team": "CLUB PATI CALAFELL A",
+          "teamId": "12517",
+          "teamLogo": "/fecapa/images/logos_clubes/322.png",
+          "played": "10",
+          "points": "13",
+          "gf": "23",
+          "ga": "33",
+          "difference": "-10",
+          "stats": {
+            "PTS": "13",
+            "PJ": "10",
+            "PG": "4",
+            "PE": "1",
+            "PP": "5",
+            "GF": "23",
+            "GC": "33",
+            "DIF": "-10"
+          },
+          "shortTeam": "CPCA",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "5",
           "team": "CH RIPOLLET A",
           "teamId": "12435",
           "teamLogo": "/fecapa/images/logos_clubes/278.gif",
@@ -12609,29 +12632,6 @@
             "DIF": "-9"
           },
           "shortTeam": "CHRA",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "5",
-          "team": "CLUB PATI CALAFELL A",
-          "teamId": "12517",
-          "teamLogo": "/fecapa/images/logos_clubes/322.png",
-          "played": "9",
-          "points": "10",
-          "gf": "22",
-          "ga": "33",
-          "difference": "-11",
-          "stats": {
-            "PTS": "10",
-            "PJ": "9",
-            "PG": "3",
-            "PE": "1",
-            "PP": "5",
-            "GF": "22",
-            "GC": "33",
-            "DIF": "-11"
-          },
-          "shortTeam": "CPCA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -12662,20 +12662,20 @@
           "team": "CE NOIA FREIXENET E",
           "teamId": "11799",
           "teamLogo": "/fecapa/images/logos_clubes/269.png",
-          "played": "9",
+          "played": "10",
           "points": "6",
           "gf": "16",
-          "ga": "53",
-          "difference": "-37",
+          "ga": "54",
+          "difference": "-38",
           "stats": {
             "PTS": "6",
-            "PJ": "9",
+            "PJ": "10",
             "PG": "2",
             "PE": "0",
-            "PP": "7",
+            "PP": "8",
             "GF": "16",
-            "GC": "53",
-            "DIF": "-37"
+            "GC": "54",
+            "DIF": "-38"
           },
           "shortTeam": "OIAE",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -37295,14 +37295,14 @@
     {
       "leagueId": "4778",
       "group": "1ª CATALANA FEMENINA GRUP B",
-      "team": "SFERIC",
-      "shortTeam": "SFC"
+      "team": "GENERALI HC PALAU",
+      "shortTeam": "PAL"
     },
     {
       "leagueId": "4778",
       "group": "1ª CATALANA FEMENINA GRUP B",
-      "team": "GENERALI HC PALAU",
-      "shortTeam": "PAL"
+      "team": "SFERIC",
+      "shortTeam": "SFC"
     },
     {
       "leagueId": "4778",
@@ -39623,14 +39623,14 @@
     {
       "leagueId": "4786",
       "group": "INFANTIL OR 7",
-      "team": "CH RIPOLLET A",
-      "shortTeam": "CHRA"
+      "team": "CLUB PATI CALAFELL A",
+      "shortTeam": "CPCA"
     },
     {
       "leagueId": "4786",
       "group": "INFANTIL OR 7",
-      "team": "CLUB PATI CALAFELL A",
-      "shortTeam": "CPCA"
+      "team": "CH RIPOLLET A",
+      "shortTeam": "CHRA"
     },
     {
       "leagueId": "4786",
