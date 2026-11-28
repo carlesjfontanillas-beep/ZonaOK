@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-11-28T18:18:51Z",
+  "updatedAt": "2026-11-28T18:23:33Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-11-28T17:24:29Z",
@@ -145422,9 +145422,9 @@
       "venue": "POLIESPORTIU MUNICIPAL LA MAURINA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "147657",
+      "leagueId": "4778",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4778&vista=calendar&partido=147657",
       "status": "FINAL",
       "round": "",
       "homeScore": 3,
@@ -145435,7 +145435,9 @@
       "directeUpdatedAt": "2026-11-28T18:13:50Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-11-28T18:13:50Z",
-      "finalDetectedAt": "2026-11-28T18:13:50Z"
+      "finalDetectedAt": "2026-11-28T18:13:50Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-11-28T18:21:17.882021+00:00"
     },
     {
       "iso": "2026-11-28",
@@ -145522,9 +145524,9 @@
       "venue": "PAVELLÓ MUNICIPAL D HOQUEI TORRE ROJA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "152956",
+      "leagueId": "4789",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=152956",
       "status": "FINAL",
       "round": "",
       "homeScore": 1,
@@ -145535,7 +145537,9 @@
       "directeUpdatedAt": "2026-11-28T18:13:50Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-11-28T18:13:50Z",
-      "finalDetectedAt": "2026-11-28T17:57:07Z"
+      "finalDetectedAt": "2026-11-28T17:57:07Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-11-28T18:21:37.386801+00:00"
     },
     {
       "iso": "2026-11-28",
@@ -145904,9 +145908,9 @@
       "venue": "PAVELLO RIUDEBITLLES",
       "homeLogo": "",
       "awayLogo": "",
-      "leagueId": "",
-      "matchId": "",
-      "actaUrl": "",
+      "leagueId": "4786",
+      "matchId": "151948",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=151948",
       "status": "FINAL",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "directeUpdatedAt": "2026-11-28T18:13:50Z",
@@ -145914,7 +145918,9 @@
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
       "finalDetectedAt": "2026-11-28T18:02:44Z",
       "scoreSource": "En directe",
-      "scoreUpdatedAt": "2026-11-28T18:13:50Z"
+      "scoreUpdatedAt": "2026-11-28T18:13:50Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-11-28T18:21:24.403245+00:00"
     },
     {
       "iso": "2026-11-28",
@@ -146117,9 +146123,9 @@
       "venue": "POLIESPORTIU MUNICIPAL DE CALAFELL",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "152228",
+      "leagueId": "4786",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152228",
       "status": "FINAL",
       "round": "",
       "homeScore": 1,
@@ -280517,8 +280523,8 @@
   "stats": {
     "total": 12186,
     "withScores": 5981,
-    "withActaLinks": 5937,
-    "verifiedActes": 5852
+    "withActaLinks": 5941,
+    "verifiedActes": 5855
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
