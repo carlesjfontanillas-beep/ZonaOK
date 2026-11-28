@@ -7,6 +7,7 @@ on:
     paths:
       - scripts/zonaok_live_idp.py
       - scripts/zonaok_fecapa_unificat.py
+      - scripts/zonaok_push_live_incidents.py
   workflow_dispatch:
     inputs:
       test_scenario:
