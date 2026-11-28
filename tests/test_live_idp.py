@@ -1,8 +1,9 @@
 import sys
 import unittest
 from pathlib import Path
+from datetime import datetime, timezone
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from zonaok_live_idp import resolve, merge, document
+from zonaok_live_idp import resolve, merge, document, pending_candidates
 
 class LiveIDPTests(unittest.TestCase):
     def setUp(self):
@@ -24,6 +25,22 @@ class LiveIDPTests(unittest.TestCase):
         self.assertEqual(merge(document([row]), document([]))["rows"], [row])
         self.assertEqual(merge(document([row]), document([dict(row, matchId="146640")]))["rows"], [row])
         self.assertEqual(merge(document([row]), document([dict(row, home="Other")]))["rows"], [row])
+
+
+    def test_kickoff_and_retry_only_missing_idp(self):
+        def catalog(*rows):
+            return {"schema":"zonaok-partits-total-v1", "season":"2026/2027", "matches":list(rows)}
+        def selected(now, saved=None, lookahead=0, rows=None):
+            return pending_candidates(catalog(*(rows if rows is not None else [dict(self.fixture, status="PREVIA")])),
+                                      saved if saved is not None else document([]),
+                                      now=datetime.fromisoformat(now), lookahead=lookahead)["matches"]
+        self.assertEqual(selected("2026-11-28T16:59:00+00:00"), [])
+        self.assertEqual(len(selected("2026-11-28T16:59:00+00:00", lookahead=8)), 1)
+        self.assertEqual(len(selected("2026-11-28T17:00:00+00:00")), 1)
+        self.assertEqual(len(selected("2026-11-28T17:02:00+00:00")), 1)
+        self.assertEqual(selected("2026-11-28T17:04:00+00:00", document([resolve(self.fixture,[self.calendar])])), [])
+        self.assertEqual(selected("2026-11-28T17:04:00+00:00", rows=[dict(self.calendar,status="PREVIA")]), [])
+        self.assertEqual(selected("2026-11-28T17:04:00+00:00", rows=[dict(self.fixture,status="FINAL")]), [])
 
 if __name__ == "__main__":
     unittest.main()
