@@ -7,7 +7,7 @@ import asyncio
 import json
 import re
 from collections import Counter
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from zonaok_push_live_incidents import candidates, official_league_id
 from zonaok_fecapa_unificat import JS_CALENDAR, page_ready, norm, ROOT
@@ -57,6 +57,29 @@ def merge(old, new):
         ids[pair] = key
     return document(sorted(by_key.values(), key=identity))
 
+def pending_candidates(catalog, saved, *, now=None, lookahead=0):
+    """Select due NC matches lacking a verified ID; lookahead is only for warming the runner."""
+    now = now or datetime.now(timezone.utc)
+    if saved.get("schema") != SCHEMA or saved.get("season") != SEASON:
+        raise ValueError("IDP schema/season mismatch")
+    known = {identity(r) for r in saved["rows"]
+             if LEAGUES.get(norm(r.get("competition"))) == str(r.get("leagueId"))
+             and re.fullmatch(r"\d{4,10}", str(r.get("matchId") or ""))
+             and r.get("actaUrl") == ROOT + "?partido=" + str(r["matchId"])}
+    selected = candidates(catalog, now=now)
+    if lookahead:
+        selected += candidates(catalog, now=now + timedelta(minutes=lookahead))
+    unique = {}
+    for match in selected:
+        f = match["fixture"]
+        k = identity(f)
+        if k in known:
+            continue
+        if LEAGUES.get(norm(f.get("competition"))) == str(f.get("leagueId")) and re.fullmatch(r"\d{4,10}", str(f.get("matchId") or "")):
+            continue
+        unique[k] = match
+    return {"schema": "zonaok-push-live-candidates-v1", "season": SEASON, "matches": list(unique.values())}
+
 async def collect(selected):
     if not selected:
         return []
@@ -92,12 +115,17 @@ async def collect(selected):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("mode", choices=("collect", "merge"))
+    parser.add_argument("mode", choices=("collect", "merge", "select"))
     parser.add_argument("--input", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--saved", type=Path, default=Path("zonaok-live-idp.json"))
+    parser.add_argument("--lookahead", type=int, default=0)
     args = parser.parse_args()
     incoming = json.loads(args.input.read_text(encoding="utf-8"))
-    if args.mode == "collect":
+    if args.mode == "select":
+        saved = json.loads(args.saved.read_text(encoding="utf-8")) if args.saved.exists() else document([])
+        result = pending_candidates(incoming, saved, lookahead=args.lookahead)
+    elif args.mode == "collect":
         selected = incoming.get("matches", [])
         if incoming.get("schema") != "zonaok-push-live-candidates-v1" or incoming.get("season") != SEASON:
             raise ValueError("invalid candidates")
@@ -106,7 +134,7 @@ def main():
         previous = json.loads(args.output.read_text(encoding="utf-8")) if args.output.exists() else document([])
         result = merge(previous, incoming)
     args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print("IDP:", len(result["rows"]))
+    print("IDP:", len(result.get("rows", result.get("matches", []))))
 
 if __name__ == "__main__":
     main()
