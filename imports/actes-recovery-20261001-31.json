@@ -4,11 +4,11 @@
     "to": "2026-10-31"
   },
   "windowLeagueChecks": {
-    "4825": "2026-11-28T05:59:33Z",
-    "4807": "2026-11-28T05:59:37Z",
-    "4808": "2026-11-28T05:59:40Z",
-    "4814": "2026-11-28T05:59:44Z",
-    "4858": "2026-11-28T05:59:47Z",
+    "4825": "2026-11-28T22:15:08Z",
+    "4807": "2026-11-28T22:15:12Z",
+    "4808": "2026-11-28T22:15:15Z",
+    "4814": "2026-11-28T22:15:19Z",
+    "4858": "2026-11-28T22:15:22Z",
     "5062": "2026-11-28T05:59:50Z",
     "4774": "2026-11-28T05:59:54Z",
     "4775": "2026-11-28T05:59:57Z",
@@ -59,9 +59,9 @@
     "5046": "2026-11-28T20:49:37Z",
     "5070": "2026-11-28T20:49:40Z",
     "5073": "2026-11-28T20:49:43Z",
-    "5076": "2026-11-28T05:51:10Z",
-    "5082": "2026-11-28T05:51:13Z",
-    "4817": "2026-11-28T20:49:20Z"
+    "5076": "2026-11-28T22:15:02Z",
+    "5082": "2026-11-28T22:15:05Z",
+    "4817": "2026-11-28T22:15:25Z"
   },
   "lastIds": {
     "phase": "ids",
@@ -109,52 +109,52 @@
     "calendarIDs": 0,
     "checks": [
       {
-        "league": "4817",
-        "ids": 0,
-        "status": "unverified",
-        "accepted": 0
-      },
-      {
-        "league": "5014",
+        "league": "5076",
         "ids": 0,
         "status": "verified",
-        "accepted": 1
+        "accepted": 16
       },
       {
-        "league": "5015",
+        "league": "5082",
         "ids": 0,
-        "status": "verified",
-        "accepted": 1
+        "status": "partial-identifiers",
+        "accepted": 18
       },
       {
-        "league": "5027",
+        "league": "4825",
         "ids": 0,
         "status": "partial-identifiers",
         "accepted": 53
       },
       {
-        "league": "5045",
+        "league": "4807",
         "ids": 0,
         "status": "partial-identifiers",
-        "accepted": 63
+        "accepted": 108
       },
       {
-        "league": "5046",
+        "league": "4808",
         "ids": 0,
         "status": "partial-identifiers",
-        "accepted": 35
+        "accepted": 28
       },
       {
-        "league": "5070",
+        "league": "4814",
         "ids": 0,
-        "status": "verified",
-        "accepted": 10
+        "status": "partial-identifiers",
+        "accepted": 221
       },
       {
-        "league": "5073",
+        "league": "4858",
         "ids": 0,
-        "status": "verified",
-        "accepted": 10
+        "status": "partial-identifiers",
+        "accepted": 20
+      },
+      {
+        "league": "4817",
+        "ids": 0,
+        "status": "unverified",
+        "accepted": 0
       }
     ],
     "untriedLeagues": 0,
@@ -20895,7 +20895,7 @@
     "appearances": 85022
   },
   "lastActsFinishedAt": "2026-11-28T06:18:55Z",
-  "territorialDiscoveryAt": "2026-11-28T20:49:18Z",
+  "territorialDiscoveryAt": "2026-11-28T22:14:59Z",
   "territorialCalendarIds": [
     "4817"
   ]
