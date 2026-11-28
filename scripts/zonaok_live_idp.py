@@ -91,7 +91,10 @@ def pending_candidates(catalog, saved, *, now=None, lookahead=0):
     known = {identity(r) for r in saved["rows"]
              if LEAGUES.get(norm(r.get("competition"))) == str(r.get("leagueId"))
              and re.fullmatch(r"\d{4,10}", str(r.get("matchId") or ""))
-             and r.get("actaUrl") == ROOT + "?partido=" + str(r["matchId"])}
+             and isinstance(r.get("actaUrl"), str)
+             and r["actaUrl"].startswith(ROOT)
+             and ("liga=" + str(r.get("leagueId"))) in r["actaUrl"]
+             and ("partido=" + str(r["matchId"])) in r["actaUrl"]}
     selected = candidates(catalog, now=now)
     if lookahead:
         selected += candidates(catalog, now=now + timedelta(minutes=lookahead))
