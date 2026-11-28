@@ -166,7 +166,26 @@ async def capture_one(browser, match, *, season, started_ids):
             calendar_url = BASE + "?" + urlencode({"liga": league, "vista": "calendar"})
             response = await page.goto(calendar_url, wait_until="domcontentloaded", timeout=30000)
             if response and response.status in (403, 429, 503): raise RuntimeError("fecapa_http_" + str(response.status))
-            await page.wait_for_selector("tr.sidgad-calendario-partido", timeout=20000)
+            try:
+                await page.wait_for_selector("tr.sidgad-calendario-partido, [data-match-id]", timeout=12000)
+            except PlaywrightTimeoutError:
+                diagnostic = await page.evaluate("""() => ({
+                  url: location.href,
+                  title: document.title,
+                  body: (document.body?.innerText || '').slice(0,1800),
+                  tables: [...document.querySelectorAll('table')].slice(0,8).map(t => ({
+                    cls: String(t.className || ''),
+                    id: t.id || '',
+                    rows: t.querySelectorAll('tr').length,
+                    text: (t.innerText || '').slice(0,250)
+                  })),
+                  matchNodes: [...document.querySelectorAll('[data-match-id]')].slice(0,10).map(n => ({
+                    tag: n.tagName, id: n.getAttribute('data-match-id'),
+                    cls: String(n.className || ''), text: (n.innerText || '').slice(0,180)
+                  }))
+                })""")
+                print("::warning::FECAPA calendar diagnostic " + json.dumps(diagnostic, ensure_ascii=False)[:5000])
+                raise RuntimeError("fecapa_calendar_rows_not_loaded")
             row = page.locator('tr.sidgad-calendario-partido[data-match-id="' + match_id + '"]')
             if await row.count() == 0:
                 row = page.locator("tr.sidgad-calendario-partido").filter(
