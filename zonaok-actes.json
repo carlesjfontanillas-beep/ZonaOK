@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-28T19:54:41Z",
+  "generatedAt": "2026-11-28T19:56:26Z",
   "source": "FECAPA-PLAYWRIGHT",
   "fixtures": [
     {
@@ -53437,6 +53437,15 @@
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4775&vista=calendar&partido=146638"
     },
     {
+      "league": "4776",
+      "id": "147206",
+      "iso": "2026-11-28",
+      "time": "17:45",
+      "home": "CLUB PATÍ MONJOS PANSALUD",
+      "away": "CH MATARÓ",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4776&vista=calendar&partido=147206"
+    },
+    {
       "league": "4781",
       "id": "153664",
       "iso": "2026-11-28",
@@ -53743,6 +53752,15 @@
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151333"
     },
     {
+      "league": "4785",
+      "id": "150675",
+      "iso": "2026-11-28",
+      "time": "18:45",
+      "home": "CP JONQUERENC",
+      "away": "OXFORD HC SALT",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar&partido=150675"
+    },
+    {
       "league": "4808",
       "id": "164859",
       "iso": "2026-11-28",
@@ -53786,6 +53804,24 @@
       "home": "HOQUEI BANYOLES",
       "away": "FENIE ENERGIA CERDANYOLA CCH B",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151446"
+    },
+    {
+      "league": "4775",
+      "id": "146637",
+      "iso": "2026-11-28",
+      "time": "19:15",
+      "home": "CH OLOT",
+      "away": "GENERALI HC PALAU",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4775&vista=calendar&partido=146637"
+    },
+    {
+      "league": "4775",
+      "id": "146643",
+      "iso": "2026-11-28",
+      "time": "19:15",
+      "home": "CLUB PATI TORRELLES",
+      "away": "CLUB PATÍ VOLTREGÀ",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4775&vista=calendar&partido=146643"
     }
   ]
 }
