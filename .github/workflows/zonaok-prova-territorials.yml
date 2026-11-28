@@ -12,7 +12,7 @@ concurrency:
 jobs:
   comprovar:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -76,8 +76,131 @@ jobs:
                               cards=page.locator('button.sidgad-liga-card:visible')
                               rec['cards']=await cards.all_inner_texts()
                               rec['samples']=[]
-                              if await cards.count():
-                                  card=cards.first
+                              for index,card_name in enumerate(rec['cards']):
+                                  if index:
+                                      await page.goto(ROOT,wait_until='domcontentloaded',timeout=40000)
+                                      await page.wait_for_timeout(1800)
+                                      season=page.locator('#sidgad-season-selector')
+                                      if await season.input_value()!=v:await season.select_option(value=v)
+                                      tab=await territorial_navigation_control(page,r'^'+region+r'
+                                  sample={'card':await card.inner_text()}
+                                  rec['samples'].append(sample)
+                                  try:
+                                      await card.click(timeout=5000)
+                                      await page.wait_for_timeout(2500)
+                                      sample['urlAfterClick']=page.url
+                                      sample['linksAfterClick']=await page.evaluate(JS_LEAGUES)
+                                      sample['navigation']=await page.evaluate("""() => [...document.querySelectorAll('button,a,[role=tab]')].filter(e=>e.getClientRects().length&&/calendari|clasif|classif|resultat|resultado/i.test(e.innerText||e.textContent||'')).slice(0,30).map(e=>({text:(e.innerText||e.textContent||'').trim().slice(0,120),href:e.getAttribute('href'),cls:String(e.className).slice(0,100)}))""")
+                                      await discovery.gather_network()
+                                      sample['networkAndDomCandidates']=sorted(discovery.ids,key=int)
+                                      for label,pattern in [('calendar',r'^(?:CALENDARI I RESULTATS|CALENDARIO Y RESULTADOS|CALENDARI|CALENDARIO)),('standings',r'^(?:CLASSIFICACI[OÓ]NS?|CLASIFICACI[OÓ]N(?:ES)?)$')]:
+                                          try:
+                                              tab=await territorial_navigation_control(page,pattern)
+                                              if tab:await tab.click(timeout=5000)
+                                              await page.wait_for_timeout(1800)
+                                              sample[label]=await page.evaluate("""() => ({url:location.href,calendarRows:document.querySelectorAll('table.sidgad-calendario-table tr.sidgad-calendario-partido').length,matchIds:[...new Set([...document.querySelectorAll('table.sidgad-calendario-table [data-match-id]')].map(e=>e.getAttribute('data-match-id')))].slice(0,10),standingsTables:document.querySelectorAll('table.sidgad-clasif-tabla').length,standingsRows:document.querySelectorAll('table.sidgad-clasif-tabla tbody tr').length,headings:[...document.querySelectorAll('h1,h2,h3,h4')].map(e=>e.innerText.trim()).filter(Boolean).slice(0,12)})""")
+                                              sample[label]['controlFound']=tab is not None
+                                              if label=='calendar' and tab:
+                                                  from urllib.parse import urlparse,parse_qs
+                                                  lid=parse_qs(urlparse(page.url).query).get('liga',[''])[0]
+                                                  if lid:
+                                                      data=await page.evaluate(JS_CALENDAR,lid)
+                                                      accepted,meta=verified_league_rows(lid,data['rows'],[])
+                                                      sample[label]['verified']=len(accepted)
+                                                      sample[label]['raw']=len(data['rows'])
+                                                      sample[label]['scored']=sum(isinstance(x.get('homeScore'),int) and isinstance(x.get('awayScore'),int) for x in accepted)
+                                                      sample[label]['evidence']=meta
+                                                      sample[label]['dates']=sorted({x['iso'] for x in accepted})[::10]
+                                          except Exception as e:sample[label+'Error']=type(e).__name__
+                                  except Exception as e:sample['error']=type(e).__name__+': '+str(e)[:160]
+)
+                                      if not tab:raise ValueError('territory unavailable on revisit')
+                                      await tab.click(timeout=5000)
+                                      await page.wait_for_timeout(1200)
+                                      leagues=await territorial_navigation_control(page,r'^(LLIGUES|LIGAS)
+                                  sample={'card':await card.inner_text()}
+                                  rec['samples'].append(sample)
+                                  try:
+                                      await card.click(timeout=5000)
+                                      await page.wait_for_timeout(2500)
+                                      sample['urlAfterClick']=page.url
+                                      sample['linksAfterClick']=await page.evaluate(JS_LEAGUES)
+                                      sample['navigation']=await page.evaluate("""() => [...document.querySelectorAll('button,a,[role=tab]')].filter(e=>e.getClientRects().length&&/calendari|clasif|classif|resultat|resultado/i.test(e.innerText||e.textContent||'')).slice(0,30).map(e=>({text:(e.innerText||e.textContent||'').trim().slice(0,120),href:e.getAttribute('href'),cls:String(e.className).slice(0,100)}))""")
+                                      await discovery.gather_network()
+                                      sample['networkAndDomCandidates']=sorted(discovery.ids,key=int)
+                                      for label,pattern in [('calendar',r'^(?:CALENDARI|CALENDARIO)$'),('standings',r'^(?:CLASSIFICACI[OÓ]NS?|CLASIFICACI[OÓ]N(?:ES)?)$')]:
+                                          try:
+                                              tab=await territorial_navigation_control(page,pattern)
+                                              if tab:await tab.click(timeout=5000)
+                                              await page.wait_for_timeout(1800)
+                                              sample[label]=await page.evaluate("""() => ({url:location.href,calendarRows:document.querySelectorAll('table.sidgad-calendario-table tr.sidgad-calendario-partido').length,matchIds:[...new Set([...document.querySelectorAll('table.sidgad-calendario-table [data-match-id]')].map(e=>e.getAttribute('data-match-id')))].slice(0,10),standingsTables:document.querySelectorAll('table.sidgad-clasif-tabla').length,standingsRows:document.querySelectorAll('table.sidgad-clasif-tabla tbody tr').length,headings:[...document.querySelectorAll('h1,h2,h3,h4')].map(e=>e.innerText.trim()).filter(Boolean).slice(0,12)})""")
+                                              sample[label]['controlFound']=tab is not None
+                                          except Exception as e:sample[label+'Error']=type(e).__name__
+                                  except Exception as e:sample['error']=type(e).__name__+': '+str(e)[:160]
+)
+                                      if leagues:await leagues.click(timeout=5000)
+                                      await page.wait_for_timeout(1800)
+                                  card=page.locator('button.sidgad-liga-card:visible').filter(has_text=card_name.split('\n')[-1])
+                                  if await card.count()!=1:
+                                      rec['samples'].append({'card':card_name,'error':'nonunique card'});continue
+                                  sample={'card':await card.inner_text()}
+                                  rec['samples'].append(sample)
+                                  try:
+                                      await card.click(timeout=5000)
+                                      await page.wait_for_timeout(2500)
+                                      sample['urlAfterClick']=page.url
+                                      sample['linksAfterClick']=await page.evaluate(JS_LEAGUES)
+                                      sample['navigation']=await page.evaluate("""() => [...document.querySelectorAll('button,a,[role=tab]')].filter(e=>e.getClientRects().length&&/calendari|clasif|classif|resultat|resultado/i.test(e.innerText||e.textContent||'')).slice(0,30).map(e=>({text:(e.innerText||e.textContent||'').trim().slice(0,120),href:e.getAttribute('href'),cls:String(e.className).slice(0,100)}))""")
+                                      await discovery.gather_network()
+                                      sample['networkAndDomCandidates']=sorted(discovery.ids,key=int)
+                                      for label,pattern in [('calendar',r'^(?:CALENDARI|CALENDARIO)$'),('standings',r'^(?:CLASSIFICACI[OÓ]NS?|CLASIFICACI[OÓ]N(?:ES)?)$')]:
+                                          try:
+                                              tab=await territorial_navigation_control(page,pattern)
+                                              if tab:await tab.click(timeout=5000)
+                                              await page.wait_for_timeout(1800)
+                                              sample[label]=await page.evaluate("""() => ({url:location.href,calendarRows:document.querySelectorAll('table.sidgad-calendario-table tr.sidgad-calendario-partido').length,matchIds:[...new Set([...document.querySelectorAll('table.sidgad-calendario-table [data-match-id]')].map(e=>e.getAttribute('data-match-id')))].slice(0,10),standingsTables:document.querySelectorAll('table.sidgad-clasif-tabla').length,standingsRows:document.querySelectorAll('table.sidgad-clasif-tabla tbody tr').length,headings:[...document.querySelectorAll('h1,h2,h3,h4')].map(e=>e.innerText.trim()).filter(Boolean).slice(0,12)})""")
+                                              sample[label]['controlFound']=tab is not None
+                                          except Exception as e:sample[label+'Error']=type(e).__name__
+                                  except Exception as e:sample['error']=type(e).__name__+': '+str(e)[:160]
+),('standings',r'^(?:CLASSIFICACI[OÓ]NS?|CLASIFICACI[OÓ]N(?:ES)?)$')]:
+                                          try:
+                                              tab=await territorial_navigation_control(page,pattern)
+                                              if tab:await tab.click(timeout=5000)
+                                              await page.wait_for_timeout(1800)
+                                              sample[label]=await page.evaluate("""() => ({url:location.href,calendarRows:document.querySelectorAll('table.sidgad-calendario-table tr.sidgad-calendario-partido').length,matchIds:[...new Set([...document.querySelectorAll('table.sidgad-calendario-table [data-match-id]')].map(e=>e.getAttribute('data-match-id')))].slice(0,10),standingsTables:document.querySelectorAll('table.sidgad-clasif-tabla').length,standingsRows:document.querySelectorAll('table.sidgad-clasif-tabla tbody tr').length,headings:[...document.querySelectorAll('h1,h2,h3,h4')].map(e=>e.innerText.trim()).filter(Boolean).slice(0,12)})""")
+                                              sample[label]['controlFound']=tab is not None
+                                          except Exception as e:sample[label+'Error']=type(e).__name__
+                                  except Exception as e:sample['error']=type(e).__name__+': '+str(e)[:160]
+)
+                                      if not tab:raise ValueError('territory unavailable on revisit')
+                                      await tab.click(timeout=5000)
+                                      await page.wait_for_timeout(1200)
+                                      leagues=await territorial_navigation_control(page,r'^(LLIGUES|LIGAS)
+                                  sample={'card':await card.inner_text()}
+                                  rec['samples'].append(sample)
+                                  try:
+                                      await card.click(timeout=5000)
+                                      await page.wait_for_timeout(2500)
+                                      sample['urlAfterClick']=page.url
+                                      sample['linksAfterClick']=await page.evaluate(JS_LEAGUES)
+                                      sample['navigation']=await page.evaluate("""() => [...document.querySelectorAll('button,a,[role=tab]')].filter(e=>e.getClientRects().length&&/calendari|clasif|classif|resultat|resultado/i.test(e.innerText||e.textContent||'')).slice(0,30).map(e=>({text:(e.innerText||e.textContent||'').trim().slice(0,120),href:e.getAttribute('href'),cls:String(e.className).slice(0,100)}))""")
+                                      await discovery.gather_network()
+                                      sample['networkAndDomCandidates']=sorted(discovery.ids,key=int)
+                                      for label,pattern in [('calendar',r'^(?:CALENDARI|CALENDARIO)$'),('standings',r'^(?:CLASSIFICACI[OÓ]NS?|CLASIFICACI[OÓ]N(?:ES)?)$')]:
+                                          try:
+                                              tab=await territorial_navigation_control(page,pattern)
+                                              if tab:await tab.click(timeout=5000)
+                                              await page.wait_for_timeout(1800)
+                                              sample[label]=await page.evaluate("""() => ({url:location.href,calendarRows:document.querySelectorAll('table.sidgad-calendario-table tr.sidgad-calendario-partido').length,matchIds:[...new Set([...document.querySelectorAll('table.sidgad-calendario-table [data-match-id]')].map(e=>e.getAttribute('data-match-id')))].slice(0,10),standingsTables:document.querySelectorAll('table.sidgad-clasif-tabla').length,standingsRows:document.querySelectorAll('table.sidgad-clasif-tabla tbody tr').length,headings:[...document.querySelectorAll('h1,h2,h3,h4')].map(e=>e.innerText.trim()).filter(Boolean).slice(0,12)})""")
+                                              sample[label]['controlFound']=tab is not None
+                                          except Exception as e:sample[label+'Error']=type(e).__name__
+                                  except Exception as e:sample['error']=type(e).__name__+': '+str(e)[:160]
+)
+                                      if leagues:await leagues.click(timeout=5000)
+                                      await page.wait_for_timeout(1800)
+                                  card=page.locator('button.sidgad-liga-card:visible').filter(has_text=card_name.split('\n')[-1])
+                                  if await card.count()!=1:
+                                      rec['samples'].append({'card':card_name,'error':'nonunique card'});continue
                                   sample={'card':await card.inner_text()}
                                   rec['samples'].append(sample)
                                   try:
