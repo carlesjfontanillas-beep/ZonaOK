@@ -168,38 +168,21 @@ async def capture_one(browser, match, *, season, started_ids):
             calendar_url = BASE + "?" + urlencode({"filtro": LEAGUE_FILTERS[league], "liga": league, "vista": "calendar"})
             response = await page.goto(calendar_url, wait_until="domcontentloaded", timeout=30000)
             if response and response.status in (403, 429, 503): raise RuntimeError("fecapa_http_" + str(response.status))
-            try:
-                await page.wait_for_selector("tr.sidgad-calendario-partido, [data-match-id]", timeout=12000)
-            except PlaywrightTimeoutError:
-                diagnostic = await page.evaluate("""() => ({
+            await page.wait_for_selector("table.sidgad-calendario-table", timeout=20000)
+            # FECAPA currently exposes the official IDP as the details button's
+            # HTML id (not data-match-id on the <tr> as in the older markup).
+            detail = page.locator('button.sidgad-calendario-action-details[id="' + match_id + '"]')
+            if await detail.count() != 1:
+                diagnostic = await page.evaluate("""id => ({
                   url: location.href,
                   title: document.title,
-                  body: (document.body?.innerText || '').slice(0,1800),
-                  tables: [...document.querySelectorAll('table')].slice(0,8).map(t => ({
-                    cls: String(t.className || ''),
-                    id: t.id || '',
-                    rows: t.querySelectorAll('tr').length,
-                    text: (t.innerText || '').slice(0,250)
-                  })),
-                  matchNodes: [...document.querySelectorAll('[data-match-id]')].slice(0,10).map(n => ({
-                    tag: n.tagName, id: n.getAttribute('data-match-id'),
-                    cls: String(n.className || ''), text: (n.innerText || '').slice(0,180)
-                  }))
-                })""")
-                print("::warning::FECAPA calendar diagnostic " + json.dumps(diagnostic, ensure_ascii=False)[:5000])
-                raise RuntimeError("fecapa_calendar_rows_not_loaded")
-            row = page.locator('tr.sidgad-calendario-partido[data-match-id="' + match_id + '"]')
-            if await row.count() == 0:
-                row = page.locator("tr.sidgad-calendario-partido").filter(
-                    has=page.locator('[data-match-id="' + match_id + '"]'))
-            if await row.count() != 1: raise RuntimeError("fecapa_official_id_row_missing")
-            if await row.get_attribute("data-calendar-action") == "details":
-                detail = row
-            else:
-                detail = row.locator('[data-calendar-action="details"][data-match-id="' + match_id + '"]')
-                if await detail.count() != 1:
-                    detail = row.locator('[data-match-id="' + match_id + '"]')
-                if await detail.count() != 1: raise RuntimeError("fecapa_match_details_control_missing")
+                  buttons: [...document.querySelectorAll('button.sidgad-calendario-action-details')].slice(0,12)
+                    .map(b => ({id:b.id, cls:String(b.className||''), row:(b.closest('tr')?.innerText||'').slice(0,180)})),
+                  matchingRows: [...document.querySelectorAll('tr')].filter(r => r.innerText.includes(id))
+                    .slice(0,3).map(r => r.outerHTML.slice(0,1800))
+                })""", match_id)
+                print("::warning::FECAPA detail buttons diagnostic " + json.dumps(diagnostic, ensure_ascii=False)[:5000])
+                raise RuntimeError("fecapa_match_details_control_missing")
             try:
                 async with page.expect_popup(timeout=1800) as popup_info:
                     await detail.click(timeout=10000)
