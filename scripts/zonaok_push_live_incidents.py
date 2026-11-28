@@ -26,7 +26,8 @@ def incident_id(season, fixture, item):
 
 def parse_incidents(text, fixture, *, season="2026/2027", observed_at=None):
     lines = [re.sub(r"\s+", " ", line).strip() for line in str(text or "").splitlines()]
-    start = next((i for i, line in enumerate(lines) if norm(line) == "INCIDENCIES"), None)
+    incidence_markers = {"INCIDENCIES", "INCIDENTS", "INCIDENCIAS"}
+    start = next((i for i, line in enumerate(lines) if norm(line) in incidence_markers), None)
     if start is None: return []
     blocks, current = [], None
     for line in lines[start + 1:]:
@@ -38,13 +39,14 @@ def parse_incidents(text, fixture, *, season="2026/2027", observed_at=None):
     if current: blocks.append(current)
     output, counts = [], Counter()
     for block in blocks:
-        desc = next((line for line in block["lines"] if re.match(r"^(GOL|TARGETA|TARJETA|FALTA DIRECTA)\b", norm(line))), "")
+        event_prefix = r"^(GOL|GOAL|TARGETA|TARJETA|YELLOW CARD|BLUE CARD|RED CARD|CARD|FALTA DIRECTA|DIRECT FOUL|DIRECT FREE HIT)\b"
+        desc = next((line for line in block["lines"] if re.match(event_prefix, norm(line))), "")
         label = norm(desc)
-        if label.startswith("FALTA DIRECTA"): event = "directFoul"
-        elif label.startswith(("TARGETA", "TARJETA")): event = "card"
-        elif label.startswith("GOL") and not any(x in label for x in ("ANUL", "ANUL·LAT", "NO VALID")): event = "goal"
+        if label.startswith(("FALTA DIRECTA", "DIRECT FOUL", "DIRECT FREE HIT")): event = "directFoul"
+        elif label.startswith(("TARGETA", "TARJETA", "YELLOW CARD", "BLUE CARD", "RED CARD", "CARD")): event = "card"
+        elif label.startswith(("GOL", "GOAL")) and not any(x in label for x in ("ANUL", "ANUL·LAT", "NO VALID", "VOID")): event = "goal"
         else: continue
-        team = re.sub(r"^(?:FALTA DIRECTA(?: PER A| PARA)?|TARGETA(?: GROGA| BLAVA| VERMELLA)?|TARJETA(?: AMARILLA| AZUL| ROJA)?|GOL)\s*", "", desc, flags=re.I).strip()
+        team = re.sub(r"^(?:FALTA DIRECTA(?: PER A| PARA)?|DIRECT FOUL|DIRECT FREE HIT|TARGETA(?: GROGA| BLAVA| VERMELLA)?|TARJETA(?: AMARILLA| AZUL| ROJA)?|YELLOW CARD|BLUE CARD|RED CARD|CARD|GOL|GOAL)\s*", "", desc, flags=re.I).strip()
         player = next((line.strip() for line in block["lines"] if re.match(r"^#\s*\d+\b", line)), "")
         score = next((re.sub(r"\s+", "", line) for line in block["lines"] if re.fullmatch(r"\s*\d{1,2}\s*[-–:]\s*\d{1,2}\s*", line)), "")
         signature = (event, block["period"], block["matchClock"], norm(team), norm(player), score)
@@ -158,7 +160,7 @@ async def resolve_match_url(browser, fixture):
 
 async def capture_one(browser, match, *, season, started_ids):
     fixture = match["fixture"]
-    page = await browser.new_page()
+    page = await browser.new_page(locale="ca-ES", timezone_id="Europe/Madrid")
     original_page = page
     try:
         from playwright.async_api import TimeoutError as PlaywrightTimeoutError
@@ -224,13 +226,29 @@ async def capture_one(browser, match, *, season, started_ids):
         if not any(norm(label) in LIVE | FINISHED for label in labels): return None
         tabs = modal.locator(".sidgad-modal-tab-btn:visible")
         names = await tabs.all_inner_texts()
-        indices = [i for i, name in enumerate(names) if norm(name) == "INCIDENCIES"]
-        if len(indices) != 1: raise RuntimeError("fecapa_incidents_tab_unavailable")
-        await tabs.nth(indices[0]).click(timeout=10000)
+        indices = [i for i, name in enumerate(names) if norm(name) in {"INCIDENCIES", "INCIDENTS", "INCIDENCIAS"}]
+        if len(indices) == 1:
+            await tabs.nth(indices[0]).click(timeout=10000)
+        else:
+            candidates = modal.locator("button, [role='tab'], a").filter(
+                has_text=re.compile(r"^(INCIDENCIES|INCIDENTS|INCIDENCIAS)$", re.I))
+            if await candidates.count() != 1:
+                diagnostic = await modal.evaluate("""m => ({
+                  text:(m.innerText||'').slice(0,1200),
+                  buttons:[...m.querySelectorAll('button,[role=tab],a')].map(b=>({
+                    text:(b.innerText||'').trim(),cls:String(b.className||''),
+                    role:b.getAttribute('role'),aria:b.getAttribute('aria-label'),
+                    html:b.outerHTML.slice(0,500)
+                  })).slice(0,30),
+                  html:m.outerHTML.slice(0,5000)
+                })""")
+                print("::warning::FECAPA incident tabs diagnostic " + json.dumps(diagnostic, ensure_ascii=False)[:6000])
+                raise RuntimeError("fecapa_incidents_tab_unavailable")
+            await candidates.click(timeout=10000)
         previous, stable, text = None, 0, ""
         for _ in range(12):
             text = await modal.inner_text()
-            signature = text if "INCIDENCIES" in norm(text) else None
+            signature = text if any(marker in norm(text) for marker in ("INCIDENCIES", "INCIDENTS", "INCIDENCIAS")) else None
             stable = stable + 1 if signature and signature == previous else 1 if signature else 0
             previous = signature
             if stable >= 3: break
