@@ -1,0 +1,190 @@
+name: ZonaOK - Repas extraordinari 28 novembre
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/zonaok-repas-20261128.yml']
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: zonaok-repas-20261128
+  cancel-in-progress: false
+jobs:
+  recuperar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install 'playwright>=1.55,<2' 'jsonschema>=4.23,<5'
+          python -m playwright install --with-deps chromium
+      - name: Proves de regressio
+        run: python -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Captura oficial de calendaris i classificacions del dia
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/repas28.py" <<'PY'
+          import asyncio,json,re,sys
+          from datetime import datetime,timezone
+          from pathlib import Path
+          from collections import Counter,defaultdict
+          from urllib.parse import urlencode
+          sys.path.insert(0,str(Path.cwd()/'scripts'))
+          import zonaok_fecapa_unificat as f
+          import zonaok_classificacions_auto as c
+          from playwright.async_api import async_playwright
+          DAY='2026-11-28'
+          def key(r):
+              return (r.get('iso'),r.get('time'),f.norm(r.get('home')),f.norm(r.get('away')))
+          def group(r):return c.norm(r.get('competition'))
+          def pair(r):return (str(r.get('leagueId') or ''),str(r.get('matchId') or ''))
+          def pending(r):return r.get('iso')==DAY and (not f.score_tuple(r) or not all(pair(r)))
+          def safe_candidate(old,official,allrows,lid):
+              return (key(old)==key(official) and sum(key(x)==key(old) for x in allrows)==1
+                  and pair(official)[0]==lid and all(pair(official))
+                  and all(not a or a==b for a,b in zip(pair(old),pair(official)))
+                  and not any(key(x)!=key(old) and pair(x)==pair(official) for x in allrows)
+                  and (not f.score_tuple(old) or not f.score_tuple(official) or
+                       (old['homeScore'],old['awayScore'])==(official['homeScore'],official['awayScore'])))
+          async def main():
+              doc=json.load(open('zonaok-tots-partits.json')); rows=doc['matches']
+              old=json.load(open('zonaok-classificacions.json'))['competitions']
+              today=[r for r in rows if r.get('iso')==DAY]
+              bygroup=defaultdict(set)
+              for v in old.values():
+                  bygroup[c.norm(v.get('name'))].add(str(v['leagueId']))
+              for r in rows:
+                  if all(pair(r)):bygroup[group(r)].add(pair(r)[0])
+              # Lliga 5027 observed in the real FECAPA card and classification test.
+              bygroup[c.norm('BENJAMÍ LLEIDA F1')].add('5027')
+              targets=defaultdict(list)
+              allids=set()
+              for r in today:
+                  ids=bygroup[group(r)]|({pair(r)[0]} if pair(r)[0] else set())
+                  if len(ids)==1:
+                      lid=next(iter(ids));allids.add(lid)
+                      if pending(r):targets[lid].append(r)
+              report={'day':DAY,'calendar':{},'standings':{},'unmapped':[r.get('competition') for r in today if not bygroup[group(r)] and not pair(r)[0]]}
+              proposals=[];groups={}
+              async with async_playwright() as pw:
+                  browser,ctx=await f.chromium_context(pw)
+                  try:
+                      for lid,need in sorted(targets.items(),key=lambda x:-len(x[1])):
+                          page=await ctx.new_page()
+                          try:
+                              await page.goto(f.ROOT+'?'+urlencode({'liga':lid,'vista':'calendar'}),wait_until='domcontentloaded',timeout=30000)
+                              await page.wait_for_selector('table.sidgad-calendario-table tr.sidgad-calendario-partido:visible, table.sidgad-calendario-table button[data-match-id]:visible',timeout=15000)
+                              await page.wait_for_timeout(1200)
+                              data=await page.evaluate(f.JS_CALENDAR,lid)
+                              accepted,meta=f.verified_league_rows(lid,data['rows'],[])
+                              count=0
+                              for r in need:
+                                  matches=[v for v in accepted if safe_candidate(r,v,rows,lid)]
+                                  if len(matches)==1:
+                                      proposals.append({'old':r,'official':matches[0],'leagueId':lid});count+=1
+                              report['calendar'][lid]={'targets':len(need),'candidates':count,'status':meta['status'],'accepted':len(accepted)}
+                          except Exception as e:report['calendar'][lid]={'targets':len(need),'error':type(e).__name__}
+                          finally:await page.close()
+                          print('CALENDARI',lid,report['calendar'][lid],flush=True)
+                      # Refresh every uniquely identified league that has fixtures today.
+                      # Preserve previous groups when a league cannot be read.
+                      for lid in sorted(allids,key=lambda x:(x!='5027',int(x))):
+                          expected=sum(str(v.get('leagueId'))==lid for v in old.values())
+                          try:
+                              gs,errors,warnings=await c.read_league(ctx,lid,expected,max_tries=1)
+                              n=0
+                              for g in gs:
+                                  name=c.clean(g['name']);rows_g=g['rows']
+                                  if not 2<=len(rows_g)<=50:continue
+                                  try:
+                                      for rr in rows_g:c.check_row(rr)
+                                      if len({c.norm(rr['team']) for rr in rows_g})!=len(rows_g):continue
+                                  except ValueError:continue
+                                  groups[lid+':'+c.slug(name)]={'name':name,'category':c.category_name(name),'competition':c.competition_name(name),'leagueId':lid,'url':c.ROOT+'?'+urlencode({'liga':lid,'vista':'clasificaciones'}),'rows':rows_g};n+=1
+                              report['standings'][lid]={'groups':n,'errors':errors,'warnings':warnings}
+                          except Exception as e:report['standings'][lid]={'error':type(e).__name__}
+                          print('CLASSIFICACIONS',lid,report['standings'][lid],flush=True)
+                  finally:await ctx.close();await browser.close()
+              now=datetime.now(timezone.utc).isoformat()
+              Path(sys.argv[1]).write_text(json.dumps({'proposals':proposals,'standings':{'source':'FECAPA-SAFARI','version':3,'kind':'classificacions-total','capturedAt':now,'competitions':groups},'report':report},ensure_ascii=False))
+          if __name__=='__main__':asyncio.run(main())
+          PY
+          xvfb-run -a python "$RUNNER_TEMP/repas28.py" "$RUNNER_TEMP/repas28-capture.json"
+      - name: Fusionar exclusivament dades verificades i publicar
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          cat > "$RUNNER_TEMP/repas28-merge.py" <<'PY'
+          import json,sys,re
+          from pathlib import Path
+          sys.path.insert(0,str(Path.cwd()/'scripts'))
+          import zonaok_fecapa_unificat as f
+          import zonaok_classificacions_auto as c
+          from repas28 import safe_candidate,key,pair,pending,DAY
+          payload=json.load(open(sys.argv[1]))
+          path=Path('zonaok-tots-partits.json');doc=json.loads(path.read_text());rows=doc['matches']
+          ids=scores=0
+          for p in payload['proposals']:
+              old=p['old'];v=p['official'];lid=p['leagueId']
+              found=[x for x in rows if key(x)==key(old)]
+              if len(found)!=1:continue
+              r=found[0]
+              if r.get('iso')!=DAY or r.get('competition')!=old.get('competition') or not pending(r) or not safe_candidate(r,v,rows,lid):continue
+              if re.search(r'AJORN|APLAZ|SUSP|CANCEL|ANUL',f.norm(r.get('status'))):continue
+              if not all(pair(r)):
+                  r.update(leagueId=lid,matchId=pair(v)[1],actaUrl=f.make_match_url(lid,pair(v)[1]))
+                  if r.get('actaState')!='available':r['actaState']='pending'
+                  ids+=1
+              # No overwrite of an existing score, or a live/unfinished fixture.
+              if not f.score_tuple(r) and f.score_tuple(v) and re.search(r'\b(FINAL|FINALITZAT|FINALIZADO|ACABAT|ACABADO|FINISHED|FULL TIME)\b',f.norm(v.get('status'))):
+                  r.update(homeScore=v['homeScore'],awayScore=v['awayScore'],status='FINAL',scoreSource='FECAPA:calendari',scoreUpdatedAt=payload['standings']['capturedAt'],finalDetectedAt=payload['standings']['capturedAt'])
+                  scores+=1
+          if ids or scores:
+              doc['updatedAt']=f.utc_now()
+              doc['stats']={**doc.get('stats',{}),'total':len(rows),'withScores':sum(f.score_tuple(x) for x in rows),'withActaLinks':sum(bool(x.get('actaUrl')) for x in rows),'verifiedActes':sum(x.get('actaState')=='available' for x in rows)}
+              path.write_text(json.dumps(doc,ensure_ascii=False,indent=2)+'\n')
+              f.write_compatibility(doc)
+          n=0
+          if payload['standings']['competitions']:
+              p=Path('zonaok-classificacions.json')
+              merged,report=c.merge_packet(payload['standings'],json.loads(p.read_text()))
+              p.write_text(json.dumps(merged,ensure_ascii=False,indent=2)+'\n')
+              n=report.get('updatedGroups',0)
+          print(json.dumps({'recoveredIDs':ids,'recoveredScores':scores,'updatedStandings':n},ensure_ascii=False))
+          PY
+          for attempt in 1 2 3 4 5 6 7 8; do
+            git fetch origin main
+            git reset --hard origin/main
+            python "$RUNNER_TEMP/repas28-merge.py" "$RUNNER_TEMP/repas28-capture.json"
+            python scripts/zonaok_fecapa_unificat.py validate
+            python scripts/zonaok_equivalencies.py --standings zonaok-classificacions.json
+            git add -- zonaok-tots-partits.json zonaok-tots-agenda.json zonaok-tots-resultats-7dies.json zonaok-actes.json zonaok-classificacions.json zonaok-equivalencies-equips.json
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m 'ZonaOK: repàs extraordinari de dades verificades 28 novembre'
+            if git push origin HEAD:main; then
+              gh workflow run zonaok-push-events.yml --ref main -f test_scenario=production -f before_sha="$(git rev-parse HEAD^)" -f after_sha="$(git rev-parse HEAD)" -f event_source=directe || true
+              exit 0
+            fi
+            sleep 3
+          done
+          exit 1
+      - name: Activar recuperacio d'actes i jugadors per la cua habitual
+        if: always() && !cancelled()
+        run: |
+          gh workflow run zonaok-actes-live.yml --ref main
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: repas-28-novembre
+          path: ${{ runner.temp }}/repas28-capture.json
+          if-no-files-found: warn
