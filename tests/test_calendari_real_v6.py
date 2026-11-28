@@ -33,7 +33,7 @@ class TestRealCalendarV6(unittest.TestCase):
         page.close()
         return out
     def test_match_id_is_on_details_button_not_agenda(self):
-        data=self.parse('<h2 class="sidgad-calendario-fase">ALEVÍ OR 3</h2><table>'+fixture()+'</table>')
+        data=self.parse('<h2 class="sidgad-calendario-fase">ALEVÍ OR 3</h2><table class="sidgad-calendario-table">'+fixture()+'</table>')
         self.assertEqual(len(data['rows']),1)
         r=data['rows'][0]
         self.assertEqual((r['leagueId'],r['matchId']),('4789','153067'))
@@ -43,26 +43,40 @@ class TestRealCalendarV6(unittest.TestCase):
         self.assertTrue(status['verified'])
         self.assertIn('partido=153067',accepted[0]['actaUrl'])
     def test_foreign_league_rejected(self):
-        data=self.parse('<table>'+fixture('4774','146327')+'</table>')
+        data=self.parse('<table class="sidgad-calendario-table">'+fixture('4774','146327')+'</table>')
         accepted,status=m.verified_league_rows('4789',data['rows'],[])
         self.assertFalse(accepted)
         self.assertEqual(status['foreignRows'],1)
     def test_no_ids_are_invented(self):
-        data=self.parse('<table>'+fixture().replace('data-match-id="153067"','')+'</table>')
+        data=self.parse('<table class="sidgad-calendario-table">'+fixture().replace('data-match-id="153067"','')+'</table>')
         self.assertEqual(data['rows'][0]['matchId'],'')
         accepted,status=m.verified_league_rows('4789',data['rows'],[])
         self.assertFalse(accepted)
         self.assertFalse(status['verified'])
     def test_hidden_live_module_ignored(self):
         html='<div style="display:none"><div class="sidgad-partido-fila">NOT THE CALENDAR</div></div>'
-        data=self.parse(html+'<table>'+fixture()+'</table>')
+        data=self.parse(html+'<table class="sidgad-calendario-table">'+fixture()+'</table>')
         self.assertEqual(data['count'],1)
         self.assertEqual(data['rows'][0]['matchId'],'153067')
     def test_league_not_inferred_from_location(self):
-        data=self.parse('<table>'+fixture().replace('liga=4789','lliga=4789')+'</table>')
+        data=self.parse('<table class="sidgad-calendario-table">'+fixture().replace('liga=4789','lliga=4789')+'</table>')
         self.assertEqual(data['rows'][0]['leagueId'],'')
         accepted,status=m.verified_league_rows('4789',data['rows'],[])
         self.assertFalse(accepted)
         self.assertFalse(status['verified'])
+
+
+    def test_explicit_territorial_pair_without_team_league_links(self):
+        html=fixture('4817','153067').replace('liga=4817','lliga=4817')
+        html=html.replace('</tr>','<td><a href="/?liga=4817&amp;vista=calendar&amp;partido=153067">Acta</a></td></tr>')
+        data=self.parse('<table class="sidgad-calendario-table">'+html+'</table>', '4817')
+        accepted,status=m.verified_league_rows('4817',data['rows'],[])
+        self.assertTrue(status['verified'])
+        self.assertEqual(accepted[0]['matchId'],'153067')
+
+    def test_contradictory_territorial_pair_rejected(self):
+        html=fixture('4817','153067').replace('</tr>','<td><a href="/?liga=4818&amp;partido=153067">Acta</a></td></tr>')
+        data=self.parse('<table class="sidgad-calendario-table">'+html+'</table>', '4817')
+        self.assertEqual(m.verified_league_rows('4817',data['rows'],[])[0],[])
 
 if __name__=='__main__':unittest.main()

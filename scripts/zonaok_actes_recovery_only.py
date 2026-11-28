@@ -8,7 +8,8 @@ from types import SimpleNamespace
 from playwright.async_api import async_playwright
 from zonaok_fecapa_unificat import (CANONICAL, ROOT, JS_CALENDAR, league_ids_from_files,
     verified_league_rows, make_match_url, match_index, clean, write_compatibility, local_today,
-    score_tuple, utc_now, chromium_context)
+    score_tuple, utc_now, chromium_context, JS_LEAGUES, territorial_navigation_control,
+    base_category)
 from zonaok_jugadors_incremental import candidates, norm
 from zonaok_jugadors_blocks import run_matches, STATS_REVISION
 from zonaok_jugadors_auto import load, save, verify_master, enrich_names
@@ -118,34 +119,75 @@ async def discover(doc,state):
                 if len(parts)==5:raw.update(zip(("iso","time","competition","home","away"),parts))
             if requires_acta(raw):added+=attach(rows,raw)
     pending=[r for r in rows if requires_acta(r) and not valid(r)]
-    league_ids=league_ids_from_files()
-    # Every unresolved fixture remains eligible on every run. No time-based
-    # exclusion. Use known competition-to-league links to prioritise, and
-    # oldest-attempt-first rotation so a failing league cannot starve others.
-    by_comp={}
-    for r in rows:
-        l=ids(r)[0]
-        if valid(r) and l in league_ids:
-            by_comp.setdefault(norm(r.get("competition")),set()).add(l)
-    priority={}
-    for r in pending:
-        related=set(by_comp.get(norm(r.get("competition")),set()))
-        if ids(r)[0] in league_ids:related.add(ids(r)[0])
-        for l in related:priority[l]=priority.get(l,0)+1
+    league_ids=set(league_ids_from_files())
+    # Calendar supplied by the user is a discovery seed, NOT an assignment
+    # of a fixture to that league. Every individual ID still needs DOM proof.
+    seeds={'4817'}
+    saved=state.get("territorialCalendarIds",[])
+    territorial={str(x) for x in saved if re.fullmatch(r'\d{4,6}',str(x))}|seeds
+    base_pending=any(base_category(r.get("competition")) for r in pending)
     checks=state.setdefault("windowLeagueChecks",{})
-    selected=sorted(league_ids,key=lambda l:(-priority.get(l,0),checks.get(l,""),int(l)) if WINDOW_NAME=="live" else (checks.get(l,""),-priority.get(l,0),int(l)))[:(3 if WINDOW_NAME=="live" else 8)] if pending else []
-    report={"legacyIDs":added,"calendarIDs":0,"checks":[],"untriedLeagues":sum(l not in checks for l in league_ids) if pending else 0}
-    if not selected:return report
+    report={"legacyIDs":added,"calendarIDs":0,"checks":[],"untriedLeagues":0}
+    if not pending:return report
     async with async_playwright() as pw:
         browser,ctx=await chromium_context(pw)
         try:
             page=await ctx.new_page()
+            # Enumerate links exposed by each territorial LLIGUES tab.
+            # Refresh no more often than hourly; on a failure retain the
+            # already known candidates, and do not interrupt acta recovery.
+            last=str(state.get("territorialDiscoveryAt",""))
+            try:age=datetime.now(timezone.utc)-datetime.fromisoformat(last.replace("Z","+00:00"))
+            except (ValueError,TypeError):age=timedelta(days=1)
+            if base_pending and age>=timedelta(hours=1):
+                evidence={}
+                async def discover_territories():
+                    await page.goto(ROOT,wait_until="domcontentloaded",timeout=12000)
+                    for region in ("TARRAGONA","LLEIDA","BARCELONA","GIRONA"):
+                        try:
+                            tab=await territorial_navigation_control(page,r"^"+region+r"$")
+                            if tab is None:
+                                evidence[region]={"status":"control_unavailable"};continue
+                            await tab.click(timeout=2000)
+                            leagues=await territorial_navigation_control(page,r"^(LLIGUES|LIGAS)$")
+                            if leagues is not None:await leagues.click(timeout=2000)
+                            await page.wait_for_timeout(900)
+                            found={str(x) for x in await page.evaluate(JS_LEAGUES) if re.fullmatch(r'\d{4,6}',str(x))}
+                            territorial.update(found)
+                            evidence[region]={"status":"candidates" if found else "empty","ids":len(found)}
+                        except Exception as exc:evidence[region]={"status":type(exc).__name__}
+                try:await asyncio.wait_for(discover_territories(),timeout=30)
+                except Exception as exc:evidence["error"]=type(exc).__name__
+                state["territorialDiscoveryAt"]=utc_now()
+                state["territorialCalendarIds"]=sorted(territorial,key=int)
+                report["territorialDiscovery"]=evidence
+            league_ids.update(territorial)
+            by_comp={}
+            for r in rows:
+                l=ids(r)[0]
+                if valid(r) and l in league_ids:
+                    by_comp.setdefault(norm(r.get("competition")),set()).add(l)
+            priority={}
+            for r in pending:
+                related=set(by_comp.get(norm(r.get("competition")),set()))
+                if ids(r)[0] in league_ids:related.add(ids(r)[0])
+                for l in related:priority[l]=priority.get(l,0)+1
+            order=lambda l:(-priority.get(l,0),checks.get(l,""),int(l)) if WINDOW_NAME=="live" else (checks.get(l,""),-priority.get(l,0),int(l))
+            selected=sorted(league_ids,key=order)[:(3 if WINDOW_NAME=="live" else 8)]
+            # Reserve one slot for untried territorial calendars while base
+            # fixtures have no ID. Otherwise the most frequent general league
+            # could permanently starve them. Never invent a match identity.
+            if base_pending and territorial:
+                candidate=min(territorial,key=lambda l:(checks.get(l,""),l not in seeds,int(l)))
+                if candidate not in selected and selected:selected[-1]=candidate
+            report["untriedLeagues"]=sum(l not in checks for l in league_ids)
+            report["territorialCandidates"]=len(territorial)
             for l in selected:
                 try:
                     res=await page.goto(ROOT+f"?liga={l}&vista=calendar",wait_until="domcontentloaded",timeout=35000)
                     if res and res.status in (403,429,503):
                         report["blocked"]=res.status;break
-                    await page.wait_for_selector("tr.sidgad-calendario-partido:visible",timeout=22000)
+                    await page.wait_for_selector("tr.sidgad-calendario-partido:visible, table.sidgad-calendario-table button[data-match-id]:visible",timeout=22000)
                     data=await page.evaluate(JS_CALENDAR,l)
                     accepted,meta=verified_league_rows(l,data["rows"],[])
                     n=sum(attach(rows,r) for r in accepted if WINDOW_NAME=='live' or requires_acta(r))

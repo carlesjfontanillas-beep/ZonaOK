@@ -434,7 +434,7 @@ JS_CALENDAR = r"""(league) => {
   // El calendari REAL es troba a sidgad-calendario-table. En directe és
   // un mòdul global amb sidgad-partido-fila que sovint és ocult.
   const calendarRows=[...document.querySelectorAll('table.sidgad-calendario-table tr')]
-    .filter(r=>r.querySelector('button.sidgad-calendario-action-details[data-match-id]'));
+    .filter(r=>r.matches('.sidgad-calendario-partido')||r.querySelector('button.sidgad-calendario-action-details[data-match-id],button[data-calendar-action="details"][data-match-id]'));
   let phase='';
   const phases=[...document.querySelectorAll('.sidgad-calendario-fase')];
   for(const node of [...phases,...calendarRows]){
@@ -475,9 +475,13 @@ JS_CALENDAR = r"""(league) => {
     // to the requested National league; a row-local official ID can therefore
     // safely inherit that league when team links omit ?liga=.
     const scopedLeague=/^477[45]$/.test(String(league))?String(league):'';
-    const leagueId=linkedLeagues.size===1&&teamLinks.length>=2?[...linkedLeagues][0]
-      :(matchIds.length===1?scopedLeague:'');
-    const matchId=matchIds.length===1?matchIds[0]:'';
+    // A row-local explicit official liga+IDP is valid even when team
+    // links are missing. Contradictory or ambiguous row evidence is not.
+    const linked=linkedLeagues.size===1&&teamLinks.length>=2?[...linkedLeagues][0]:'';
+    const conflict=meta.ambiguous||linkedLeagues.size>1||matchIds.length>1||
+      (meta.leagueId&&linkedLeagues.size===1&&!linkedLeagues.has(meta.leagueId));
+    const leagueId=conflict?'':(meta.leagueId||linked||(matchIds.length===1?scopedLeague:''));
+    const matchId=!conflict&&matchIds.length===1?matchIds[0]:'';
     const actaUrls=new Set();
     if(leagueId&&matchId)for(const a of node.querySelectorAll('a[href]')){
       try{const u=new URL(a.getAttribute('href'),document.baseURI);
