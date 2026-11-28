@@ -155,7 +155,9 @@ async def resolve_match_url(browser, fixture):
 async def capture_one(browser, match, *, season, started_ids):
     fixture = match["fixture"]
     page = await browser.new_page()
+    original_page = page
     try:
+        from playwright.async_api import TimeoutError as PlaywrightTimeoutError
         league = official_league_id(fixture)
         match_id = str(fixture.get("matchId") or "")
         if league and re.fullmatch(r"\d{4,10}", match_id):
@@ -171,15 +173,18 @@ async def capture_one(browser, match, *, season, started_ids):
                     has=page.locator('[data-match-id="' + match_id + '"]'))
             if await row.count() != 1: raise RuntimeError("fecapa_official_id_row_missing")
             if await row.get_attribute("data-calendar-action") == "details":
-                await row.click(timeout=10000)
+                detail = row
             else:
                 detail = row.locator('[data-calendar-action="details"][data-match-id="' + match_id + '"]')
-                if await detail.count() == 1:
+                if await detail.count() != 1:
+                    detail = row.locator('[data-match-id="' + match_id + '"]')
+                if await detail.count() != 1: raise RuntimeError("fecapa_match_details_control_missing")
+            try:
+                async with page.expect_popup(timeout=1800) as popup_info:
                     await detail.click(timeout=10000)
-                else:
-                    control = row.locator('[data-match-id="' + match_id + '"]')
-                    if await control.count() != 1: raise RuntimeError("fecapa_match_details_control_missing")
-                    await control.click(timeout=10000)
+                page = await popup_info.value
+            except PlaywrightTimeoutError:
+                pass
             await page.wait_for_selector(".sidgad-match-modal:visible", timeout=18000)
         else:
             match_url = await resolve_match_url(browser, fixture)
@@ -206,7 +211,10 @@ async def capture_one(browser, match, *, season, started_ids):
         captured = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
         key = fixture.get("internalId") or (str(fixture.get("leagueId") or "") + "|" + str(fixture.get("matchId") or ""))
         return {"fixture": fixture, "observedAt": captured, "startedNow": key in started_ids, "incidents": parse_incidents(text, fixture, season=season, observed_at=captured)}
-    finally: await page.close()
+    finally:
+        if page is not original_page:
+            await page.close()
+        await original_page.close()
 
 async def capture_selected(selected, *, season, started_ids):
     if not selected: return []
