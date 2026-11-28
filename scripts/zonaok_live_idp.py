@@ -116,7 +116,7 @@ async def collect(selected):
     from playwright.async_api import async_playwright
     out = []
     async with async_playwright() as p:
-        browser = await p.chromium.launch(headless=True)
+        browser = await p.chromium.launch(headless=False, args=["--no-sandbox"])
         try:
             for league in ("4774", "4775"):
                 fixtures = [m["fixture"] for m in selected if official_league_id(m["fixture"]) == league]
