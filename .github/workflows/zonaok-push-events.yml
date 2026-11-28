@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - scripts/zonaok_live_idp.py
+      - scripts/zonaok_fecapa_unificat.py
   workflow_dispatch:
     inputs:
       test_scenario:
