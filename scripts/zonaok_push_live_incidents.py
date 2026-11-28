@@ -82,7 +82,7 @@ def candidates(catalog, *, now=None, verified_idp=None):
             row["leagueId"], row["matchId"] = str(saved[0].get("leagueId") or ""), str(saved[0]["matchId"])
         rows.append(row)
     for row in rows:
-        fixture = {k: row.get(k, "") for k in ("iso", "time", "competition", "home", "away", "leagueId", "matchId", "homeLogo", "awayLogo", "round")}
+        fixture = {k: row.get(k, "") for k in ("iso", "time", "competition", "home", "away", "leagueId", "matchId", "homeLogo", "awayLogo", "round", "actaUrl")}
         ident = internal_match_id(catalog.get("season", ""), fixture)
         pair = (str(row.get("leagueId") or ""), str(row.get("matchId") or ""))
         if all(pair): official[pair] += 1
@@ -111,34 +111,44 @@ def official_league_id(fixture):
 async def resolve_match_url(browser, fixture):
     league = official_league_id(fixture)
     if not league: raise RuntimeError("fecapa_league_unresolved")
-    if fixture.get("matchId"):
-        return BASE + "?" + urlencode({"liga": league, "vista": "calendar", "partido": fixture["matchId"]})
+    known_id = str(fixture.get("matchId") or "")
+    if known_id and not re.fullmatch(r"\d{4,10}", known_id):
+        raise RuntimeError("fecapa_match_id_invalid")
+    # Always look up the exact official row, even when its ID is already known.
+    # FECAPA links can carry a required filtro parameter; constructing a bare
+    # ?partido= URL may load the calendar without opening the match modal.
     page = await browser.new_page()
     try:
         await page.goto(BASE + "?" + urlencode({"liga": league, "vista": "calendar"}), wait_until="domcontentloaded", timeout=30000)
         await page.wait_for_timeout(1800)
         home, away = norm(fixture.get("home")), norm(fixture.get("away"))
         date = datetime.strptime(fixture["iso"], "%Y-%m-%d")
-        matches = await page.locator("a[href*='partido=']").evaluate_all("""(anchors, wanted) => {
+        urls = await page.locator("a[href*='partido=']").evaluate_all("""(anchors, wanted) => {
           const norm = s => (s || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toUpperCase().replace(/\\s+/g,' ').trim();
-          const dates = [wanted.dateLong, wanted.dateShort].map(norm);\n          const out = new Set();
+          const dates = [wanted.dateLong, wanted.dateShort].map(norm);
+          const out = new Set();
           for (const a of anchors) {
-            let n=a;
+            let u;
+            try { u = new URL(a.getAttribute('href') || '', location.href); } catch (_) { continue; }
+            if (u.protocol !== 'https:' || !/^(www\\.)?hoqueipatins\\.fecapa\\.cat$/i.test(u.hostname) ||
+                u.searchParams.get('liga') !== wanted.league || !/^\\d{4,10}$/.test(u.searchParams.get('partido') || '')) continue;
+            if (wanted.matchId && u.searchParams.get('partido') !== wanted.matchId) continue;
+            let n=a, rowText='';
             for (let i=0; i<8 && n; i++, n=n.parentElement) {
               const t=norm(n.innerText);
-              if (dates.some(d => t.includes(d)) && t.includes(norm(wanted.home)) && t.includes(norm(wanted.away))) {
-                const u=new URL(a.href, location.href), id=u.searchParams.get('partido'), lg=u.searchParams.get('liga');
-                if (id && lg===wanted.league) out.add(lg+'|'+id);
-                break;
+              if (dates.some(d => d && t.includes(d)) && t.includes(norm(wanted.home)) && t.includes(norm(wanted.away))) {
+                rowText=t; break;
               }
             }
+            if (rowText || wanted.matchId) out.add(u.href);
           }
           return [...out];
-        }""", {"dateLong":date.strftime("%d/%m/%Y"),"dateShort":date.strftime("%d/%m"),"home":home,"away":away,"league":league})
-        if len(matches) != 1: raise RuntimeError("fecapa_fixture_lookup_" + ("missing" if not matches else "ambiguous"))
-        lg, mid = matches[0].split("|", 1)
-        fixture["leagueId"], fixture["matchId"] = lg, mid
-        return BASE + "?" + urlencode({"liga": lg, "vista": "calendar", "partido": mid})
+        }""", {"dateLong":date.strftime("%d/%m/%Y"),"dateShort":date.strftime("%d/%m"),"home":home,"away":away,"league":league,"matchId":known_id})
+        if len(urls) != 1: raise RuntimeError("fecapa_fixture_lookup_" + ("missing" if not urls else "ambiguous"))
+        u = urls[0]
+        fixture["leagueId"], fixture["matchId"] = league, known_id or __import__("urllib.parse", fromlist=["parse_qs"]).parse_qs(__import__("urllib.parse", fromlist=["urlparse"]).urlparse(u).query).get("partido", [""])[0]
+        fixture["actaUrl"] = u
+        return u
     finally: await page.close()
 
 async def capture_one(browser, match, *, season, started_ids):
