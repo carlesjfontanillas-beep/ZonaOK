@@ -171,7 +171,7 @@ async def capture_one(browser, match, *, season, started_ids):
             await page.wait_for_selector("table.sidgad-calendario-table", timeout=20000)
             # FECAPA currently exposes the official IDP as the details button's
             # HTML id (not data-match-id on the <tr> as in the older markup).
-            detail = page.locator('button.sidgad-calendario-action-details[id="' + match_id + '"]')
+            detail = page.locator('button.sidgad-calendario-action-details[data-match-id="' + match_id + '"]')
             if await detail.count() != 1:
                 diagnostic = await page.evaluate("""id => ({
                   url: location.href,
