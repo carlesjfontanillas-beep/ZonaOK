@@ -245,3 +245,58 @@ jobs:
           name: zonaok-push-diagnostic
           if-no-files-found: ignore
           path: push-transport-report.json
+
+  idp-nacional:
+    # Independent dels avisos: la lectura d'IDP no depèn de subscriptors
+    # i una fallada aquí no bloqueja ni cancel·la el job avisos.
+    if: ${{ github.event_name == 'schedule' || inputs.test_scenario == 'scheduled_now' || (inputs.test_scenario == 'production' && inputs.event_source == 'directe') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    concurrency:
+      group: zonaok-live-idp
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validar i seleccionar tots els partits Nacional Catalana
+        id: candidates
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests -p 'test_live_idp.py' -v
+          python scripts/zonaok_push_live_incidents.py candidates --input zonaok-tots-partits.json --output "$RUNNER_TEMP/nc-idp-candidates.json"
+          count="$(python -c 'import json,sys; print(len(json.load(open(sys.argv[1]))["matches"]))' "$RUNNER_TEMP/nc-idp-candidates.json")"
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+      - name: Llegir IDP oficials de FECAPA
+        if: steps.candidates.outputs.count != '0'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install 'playwright>=1.55,<2'
+          python -m playwright install --with-deps chromium
+          python scripts/zonaok_live_idp.py collect --input "$RUNNER_TEMP/nc-idp-candidates.json" --output "$RUNNER_TEMP/nc-idp-new.json"
+      - name: Publicar IDP sense modificar els altres JSON
+        if: steps.candidates.outputs.count != '0'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            python scripts/zonaok_live_idp.py merge --input "$RUNNER_TEMP/nc-idp-new.json" --output zonaok-live-idp.json
+            git add zonaok-live-idp.json
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m 'ZonaOK AUTO: IDP verificats de Nacional Catalana'
+            if git push origin HEAD:main; then exit 0; fi
+            sleep "$((attempt * 3))"
+          done
+          echo "::error::No s'han pogut publicar els IDP; es reintentarà a la propera execució."
+          exit 1
