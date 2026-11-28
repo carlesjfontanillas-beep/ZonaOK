@@ -1,0 +1,105 @@
+name: ZonaOK - Prova territorial integral (nomes lectura)
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/zonaok-prova-territorials.yml'
+permissions:
+  contents: read
+concurrency:
+  group: zonaok-prova-territorials
+  cancel-in-progress: false
+jobs:
+  comprovar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install 'playwright>=1.55,<2' 'jsonschema>=4.23,<5'
+          python -m playwright install --with-deps chromium
+      - name: Provar cataleg territorial, classificacions i calendaris
+        run: |
+          xvfb-run -a python - <<'PY'
+          import asyncio,json,re,sys
+          from pathlib import Path
+          sys.path.insert(0,'scripts')
+          from playwright.async_api import async_playwright
+          from zonaok_fecapa_unificat import ROOT, chromium_context, territorial_navigation_control, JS_CALENDAR, verified_league_rows, JS_LEAGUES
+          from zonaok_classificacions_auto import Discovery, read_league
+          async def main():
+              report={}
+              async with async_playwright() as pw:
+                  browser,ctx=await chromium_context(pw)
+                  try:
+                      for region in ('BARCELONA','GIRONA','LLEIDA','TARRAGONA'):
+                          page=await ctx.new_page()
+                          discovery=Discovery()
+                          discovery.attach(page)
+                          rec={}
+                          report[region]=rec
+                          try:
+                              await page.goto(ROOT,wait_until='domcontentloaded',timeout=40000)
+                              season=page.locator('#sidgad-season-selector')
+                              await season.wait_for(state='attached',timeout=20000)
+                              await page.wait_for_function("() => [...(document.querySelector('#sidgad-season-selector')?.options||[])].some(o=>/2026\\s*[/-]\\s*2027/.test(o.textContent||''))",timeout=20000)
+                              for o in await season.locator('option').all():
+                                  if re.search(r'2026\s*[/-]\s*2027',await o.inner_text()):
+                                      v=await o.get_attribute('value')
+                                      if await season.input_value()!=v:await season.select_option(value=v)
+                                      break
+                              tab=None
+                              for _ in range(10):
+                                  tab=await territorial_navigation_control(page,r'^'+region+r'$')
+                                  if tab:break
+                                  await page.wait_for_timeout(1200)
+                              rec['before']=await page.evaluate(JS_LEAGUES)
+                              if not tab:
+                                  rec['status']='control_unavailable'
+                                  continue
+                              await tab.click(timeout=5000)
+                              await page.wait_for_timeout(2000)
+                              leagues=await territorial_navigation_control(page,r'^(LLIGUES|LIGAS)$')
+                              if leagues:
+                                  await leagues.click(timeout=5000)
+                              await page.wait_for_timeout(2500)
+                              rec['after']=await page.evaluate(JS_LEAGUES)
+                              rec['visibleControls']=await page.evaluate("""() => [...document.querySelectorAll('button,a,[role=button],select')].filter(e=>e.getClientRects().length&&/llig|liga|benjam|iniciaci|classif|clasif/i.test(e.innerText||e.textContent||'')).slice(0,40).map(e=>({tag:e.tagName,text:(e.innerText||e.textContent||'').trim().slice(0,120),id:e.id,cls:String(e.className).slice(0,100),href:e.getAttribute('href'),data:[...e.attributes].filter(a=>/^(data-.*(liga|league|competi))/.test(a.name)).map(a=>[a.name,a.value])}))""")
+                              await discovery.gather_page(page,'territory:'+region)
+                              rec['domCandidates']=sorted(discovery.ids,key=int)
+                              rec['status']='captured'
+                              rec['newCandidates']=sorted(set(rec['after'])-set(rec['before']),key=int)
+                              # Probe only candidates actually observed, plus the user-provided 4817 reference once.
+                              candidates=rec['newCandidates'][:3]
+                              if region=='BARCELONA' and '4817' not in candidates:candidates.append('4817')
+                              rec['samples']=[]
+                              for lid in candidates:
+                                  sample={'leagueId':lid};rec['samples'].append(sample)
+                                  try:
+                                      await page.goto(ROOT+f'?liga={lid}&vista=calendar',wait_until='domcontentloaded',timeout=25000)
+                                      await page.wait_for_selector('table.sidgad-calendario-table tr.sidgad-calendario-partido:visible, table.sidgad-calendario-table button[data-match-id]:visible',timeout=15000)
+                                      data=await page.evaluate(JS_CALENDAR,lid)
+                                      accepted,meta=verified_league_rows(lid,data['rows'],[])
+                                      sample['calendar']={**meta,'rows':len(data['rows']),'accepted':len(accepted)}
+                                  except Exception as e:sample['calendarError']=type(e).__name__
+                                  try:
+                                      groups,warnings,errors=await read_league(ctx,lid,0,max_tries=1)
+                                      sample['standings']={'groups':len(groups),'warnings':str(warnings)[:300],'errors':str(errors)[:300]}
+                                  except Exception as e:sample['standingsError']=type(e).__name__
+                          except Exception as e:rec['error']=type(e).__name__+': '+str(e)[:200]
+                          finally:
+                              await page.close()
+                              print(region,json.dumps(rec,ensure_ascii=False),flush=True)
+                  finally:await ctx.close();await browser.close()
+              Path('diagnostic-territorials.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          asyncio.run(main())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: diagnostic-territorials
+          path: diagnostic-territorials.json
+          if-no-files-found: warn
