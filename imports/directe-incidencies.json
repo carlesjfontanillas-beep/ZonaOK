@@ -1,10 +1,110 @@
 {
   "new": 0,
-  "updated": 286,
-  "unmatched": 15,
+  "updated": 326,
+  "unmatched": 19,
   "ambiguousOrInvalid": 0,
-  "unchanged": 0,
+  "unchanged": 11,
   "unmatchedDetails": [
+    {
+      "reason": "no_unique_fixture",
+      "fecapa": {
+        "iso": "2026-11-28",
+        "time": "11:30",
+        "competition": "BENJAMÍ LLEIDA",
+        "home": "HCAA",
+        "away": "CPF",
+        "homeScore": 9,
+        "awayScore": 1,
+        "homeLogo": "https://sidgad.cloud/fecapa/images/logos_clubes/333.png",
+        "awayLogo": "https://sidgad.cloud/fecapa/images/logos_clubes/665.png",
+        "leagueId": "",
+        "matchId": "",
+        "status": "FINAL"
+      },
+      "sameTimeCandidates": [
+        {
+          "iso": "2026-11-28",
+          "time": "11:30",
+          "competition": "ALEVÍ OR 8",
+          "home": "CLUB D'ESPORTS VENDRELL",
+          "away": "IGUALADA HC A",
+          "leagueId": "4789",
+          "matchId": "152845"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "11:30",
+          "competition": "ALEVÍ PLATA 2",
+          "home": "CLUB PATI CALAFELL D",
+          "away": "CLUB PATI CUBELLES B B",
+          "leagueId": "4790",
+          "matchId": "148945"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "11:30",
+          "competition": "ALEVÍ PLATA 7",
+          "home": "CLUB PATÍ VILA-SANA",
+          "away": "CLUB HOQUEI MOLLERUSSA D",
+          "leagueId": "4790",
+          "matchId": "159227"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "11:30",
+          "competition": "BCN BENJAMÍ PLATA 4",
+          "home": "CP MONTESQUIU",
+          "away": "CP TARADELL",
+          "leagueId": "4811",
+          "matchId": "155466"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "11:30",
+          "competition": "BCN PREBENJAMI BRONZE 1",
+          "home": "MARISTES SANT JOAN",
+          "away": "ROTOTANK CHP BIGUES I RIELLS B",
+          "leagueId": "4815",
+          "matchId": "156617"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "11:30",
+          "competition": "BCN PREBENJAMI BRONZE 3",
+          "home": "CP VILANOVA B",
+          "away": "CLUB PATÍ MONJOS",
+          "leagueId": "4815",
+          "matchId": "156727"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "11:30",
+          "competition": "BENJAMÍ LLEIDA F1",
+          "home": "HOQUEI CLUB ALPICAT A",
+          "away": "CP ESNECA FRAGA",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "11:30",
+          "competition": "FEM 17 PLATA",
+          "home": "CLUB HOQUEI CASTELLET",
+          "away": "OXFORD HC SALT B",
+          "leagueId": "4794",
+          "matchId": "157030"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "11:30",
+          "competition": "TARRAGONA BENJAMÍ",
+          "home": "HOQUEI CLUB EL PLA",
+          "away": "CP RIUDOMS D",
+          "leagueId": "",
+          "matchId": ""
+        }
+      ]
+    },
     {
       "reason": "no_unique_fixture",
       "fecapa": {
@@ -37,8 +137,8 @@
           "competition": "BCN BENJAMÍ OR 2",
           "home": "AUTO VIGATANA PATÍ VIC A",
           "away": "CE ARENYS DE MUNT B",
-          "leagueId": "",
-          "matchId": ""
+          "leagueId": "4810",
+          "matchId": "154424"
         },
         {
           "iso": "2026-11-28",
@@ -201,8 +301,8 @@
           "competition": "BCN BENJAMÍ OR 4",
           "home": "CH CALDES RECAM LÀSER C",
           "away": "CPI SANT IGNASI A",
-          "leagueId": "",
-          "matchId": ""
+          "leagueId": "4810",
+          "matchId": "154535"
         },
         {
           "iso": "2026-11-28",
@@ -210,8 +310,8 @@
           "competition": "BCN BENJAMÍ PLATA 3",
           "home": "CH MATARÓ B",
           "away": "CLUB PATÍ MALGRAT GRUP ESCOBAR",
-          "leagueId": "",
-          "matchId": ""
+          "leagueId": "4811",
+          "matchId": "155347"
         },
         {
           "iso": "2026-11-28",
@@ -219,8 +319,8 @@
           "competition": "BCN BENJAMÍ PLATA 4",
           "home": "CP FOLGUEROLES A",
           "away": "CPI LA SAGRERA E",
-          "leagueId": "",
-          "matchId": ""
+          "leagueId": "4811",
+          "matchId": "155468"
         },
         {
           "iso": "2026-11-28",
@@ -363,6 +463,70 @@
       "reason": "no_unique_fixture",
       "fecapa": {
         "iso": "2026-11-28",
+        "time": "16:45",
+        "competition": "BENJAMÍ LLEIDA",
+        "home": "HJBB",
+        "away": "CPV",
+        "homeScore": 4,
+        "awayScore": 3,
+        "homeLogo": "https://sidgad.cloud/fecapa/images/logos_clubes/338.png",
+        "awayLogo": "",
+        "leagueId": "",
+        "matchId": "",
+        "status": "FINAL"
+      },
+      "sameTimeCandidates": [
+        {
+          "iso": "2026-11-28",
+          "time": "16:45",
+          "competition": "ALEVÍ PLATA 1",
+          "home": "HOQUEI PATINS TONA",
+          "away": "AUTO VIGATANA PATÍ VIC C",
+          "leagueId": "4790",
+          "matchId": "148850"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "16:45",
+          "competition": "ALEVÍ PLATA 2",
+          "home": "HC VALLS FM LOGISTIC B",
+          "away": "CP SUBUR SITGES",
+          "leagueId": "4790",
+          "matchId": "148941"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "16:45",
+          "competition": "BCN PREBENJAMI PLATA 3",
+          "home": "CLUB PATÍ MALGRAT GRUP ESCOBAR",
+          "away": "HOQUEI PATINS TONA A",
+          "leagueId": "4814",
+          "matchId": "156416"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "16:45",
+          "competition": "BENJAMÍ LLEIDA F1",
+          "home": "CH JUNEDA B",
+          "away": "CLUB PATÍ VILA-SANA",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "16:45",
+          "competition": "INFANTIL PLATA 2",
+          "home": "CH MATARÓ B",
+          "away": "CE ARENYS DE MUNT B",
+          "leagueId": "4787",
+          "matchId": "149765"
+        }
+      ]
+    },
+    {
+      "reason": "no_unique_fixture",
+      "fecapa": {
+        "iso": "2026-11-28",
         "time": "17:00",
         "competition": "OK LIGA MASCULINA",
         "home": "RIV",
@@ -418,8 +582,8 @@
           "competition": "BCN BENJAMÍ PLATA 3",
           "home": "CH LES FRANQUESES",
           "away": "UNIÓ ESPORTIVA D'HORTA B",
-          "leagueId": "",
-          "matchId": ""
+          "leagueId": "4811",
+          "matchId": "155344"
         },
         {
           "iso": "2026-11-28",
@@ -427,8 +591,8 @@
           "competition": "BCN BENJAMÍ PLATA 5",
           "home": "HC MONTBUI",
           "away": "CLUB PATI TORRELLES",
-          "leagueId": "",
-          "matchId": ""
+          "leagueId": "4811",
+          "matchId": "155590"
         },
         {
           "iso": "2026-11-28",
@@ -518,8 +682,8 @@
           "competition": "BCN BENJAMÍ PLATA 3",
           "home": "CH LES FRANQUESES",
           "away": "UNIÓ ESPORTIVA D'HORTA B",
-          "leagueId": "",
-          "matchId": ""
+          "leagueId": "4811",
+          "matchId": "155344"
         },
         {
           "iso": "2026-11-28",
@@ -527,8 +691,8 @@
           "competition": "BCN BENJAMÍ PLATA 5",
           "home": "HC MONTBUI",
           "away": "CLUB PATI TORRELLES",
-          "leagueId": "",
-          "matchId": ""
+          "leagueId": "4811",
+          "matchId": "155590"
         },
         {
           "iso": "2026-11-28",
@@ -556,6 +720,106 @@
           "away": "CLUB PATI CALAFELL B",
           "leagueId": "4784",
           "matchId": "151838"
+        }
+      ]
+    },
+    {
+      "reason": "no_unique_fixture",
+      "fecapa": {
+        "iso": "2026-11-28",
+        "time": "18:00",
+        "competition": "BENJAMÍ LLEIDA",
+        "home": "HJAA",
+        "away": "CHM",
+        "homeScore": 11,
+        "awayScore": 1,
+        "homeLogo": "https://sidgad.cloud/fecapa/images/logos_clubes/338.png",
+        "awayLogo": "",
+        "leagueId": "",
+        "matchId": "",
+        "status": "FINAL"
+      },
+      "sameTimeCandidates": [
+        {
+          "iso": "2026-11-28",
+          "time": "18:00",
+          "competition": "1ª CATALANA GRUP B",
+          "home": "CH LLORET FITEL NETWORK",
+          "away": "CH PALAFRUGELL",
+          "leagueId": "4776",
+          "matchId": "147203"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "18:00",
+          "competition": "3ª CATALANA GRUP B",
+          "home": "CLUB PATI CUBELLES",
+          "away": "CP RIUDOMS",
+          "leagueId": "4781",
+          "matchId": "153556"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "18:00",
+          "competition": "ALEVÍ PLATA 1",
+          "home": "AHC ANDORRA B",
+          "away": "MARTINELIA MANLLEU C",
+          "leagueId": "4790",
+          "matchId": "148855"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "18:00",
+          "competition": "BENJAMÍ LLEIDA F1",
+          "home": "CH JUNEDA A",
+          "away": "CLUB HOQUEI MOLLERUSSA",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "18:00",
+          "competition": "INFANTIL OR 7",
+          "home": "CLUB PATI CALAFELL A",
+          "away": "CE NOIA FREIXENET E",
+          "leagueId": "4786",
+          "matchId": "152228"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "18:00",
+          "competition": "JÚNIOR PLATA 1",
+          "home": "PONS LLEIDA",
+          "away": "JOIERIA MONER SANT RAMON",
+          "leagueId": "4783",
+          "matchId": "150787"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "18:00",
+          "competition": "NACIONAL CATALANA FEMENINA",
+          "home": "CLUB ESPORTIU OLESA PATÍ",
+          "away": "CP VILANOVA LA DAURADA",
+          "leagueId": "4775",
+          "matchId": "146639"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "18:00",
+          "competition": "NACIONAL CATALANA FEMENINA",
+          "home": "ROTOTANK BIGUES I RIELLS",
+          "away": "CLUB PATÍ VILA-SANA",
+          "leagueId": "4775",
+          "matchId": "146642"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "18:00",
+          "competition": "TARRAGONA PREBENJAMI OR",
+          "home": "HC VALLS FM LOGISTIC A",
+          "away": "CLUB PATI CALAFELL A",
+          "leagueId": "",
+          "matchId": ""
         }
       ]
     },
@@ -765,8 +1029,8 @@
           "competition": "1ª CATALANA GRUP B",
           "home": "CHP SANT FELIU",
           "away": "CLUB PATI CALAFELL",
-          "leagueId": "",
-          "matchId": ""
+          "leagueId": "4776",
+          "matchId": "147202"
         },
         {
           "iso": "2026-11-28",
@@ -783,8 +1047,8 @@
           "competition": "JUVENIL PLATA 4",
           "home": "CP FOLGUEROLES A",
           "away": "CLUB PATÍ RODA B",
-          "leagueId": "",
-          "matchId": ""
+          "leagueId": "4785",
+          "matchId": "150678"
         }
       ]
     },
@@ -820,8 +1084,8 @@
           "competition": "1ª CATALANA FEMENINA GRUP B",
           "home": "CH MATARÓ",
           "away": "CLUB PATI CUBELLES",
-          "leagueId": "",
-          "matchId": ""
+          "leagueId": "4778",
+          "matchId": "147655"
         },
         {
           "iso": "2026-11-28",
@@ -902,8 +1166,8 @@
           "competition": "1ª CATALANA FEMENINA GRUP B",
           "home": "CH MATARÓ",
           "away": "CLUB PATI CUBELLES",
-          "leagueId": "",
-          "matchId": ""
+          "leagueId": "4778",
+          "matchId": "147655"
         },
         {
           "iso": "2026-11-28",
@@ -966,7 +1230,7 @@
         "awayLogo": "",
         "leagueId": "",
         "matchId": "",
-        "status": ""
+        "status": "FINAL"
       },
       "sameTimeCandidates": [
         {
@@ -984,8 +1248,8 @@
           "competition": "1ª CATALANA FEMENINA GRUP B",
           "home": "CH MATARÓ",
           "away": "CLUB PATI CUBELLES",
-          "leagueId": "",
-          "matchId": ""
+          "leagueId": "4778",
+          "matchId": "147655"
         },
         {
           "iso": "2026-11-28",
@@ -1066,8 +1330,8 @@
           "competition": "1ª CATALANA FEMENINA GRUP B",
           "home": "CH MATARÓ",
           "away": "CLUB PATI CUBELLES",
-          "leagueId": "",
-          "matchId": ""
+          "leagueId": "4778",
+          "matchId": "147655"
         },
         {
           "iso": "2026-11-28",
@@ -1133,8 +1397,26 @@
         "status": ""
       },
       "sameTimeCandidates": []
+    },
+    {
+      "reason": "no_unique_fixture",
+      "fecapa": {
+        "iso": "2026-11-28",
+        "time": "21:00",
+        "competition": "OK LIGA MASCULINA",
+        "home": "REUS",
+        "away": "CPV",
+        "homeScore": 2,
+        "awayScore": 1,
+        "homeLogo": "",
+        "awayLogo": "",
+        "leagueId": "",
+        "matchId": "",
+        "status": ""
+      },
+      "sameTimeCandidates": []
     }
   ],
-  "legacyActes": 6020,
-  "resultsLast7Days": 957
+  "legacyActes": 6023,
+  "resultsLast7Days": 998
 }
