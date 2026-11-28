@@ -227,7 +227,7 @@ jobs:
           else
             python -m pip install 'playwright>=1.55,<2'
             python -m playwright install --with-deps chromium
-            python scripts/zonaok_push_live_incidents.py capture --input push-live-selection.json --started push-detection.json --output push-live-incidents.json
+            xvfb-run -a python scripts/zonaok_push_live_incidents.py capture --input push-live-selection.json --started push-detection.json --output push-live-incidents.json
           fi
       - name: Enviar incidències detectades pel canal habitual
         if: ${{ (success() || steps.send_sports_events.outcome == 'failure') && ((github.event_name == 'schedule' || github.event_name == 'push') || inputs.test_scenario == 'barca_nc' || inputs.test_scenario == 'semireal_barca_voltrega' || (inputs.test_scenario == 'production' && inputs.event_source == 'directe')) }}
