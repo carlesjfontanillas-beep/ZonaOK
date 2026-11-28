@@ -340,12 +340,14 @@
     const time = make('strong', 'zok-recent-time', row.time);
     const date = make('small', 'zok-recent-day', prettyDate(row.iso));
     top.append(category, time, date);
-    const actaUrl=recentActaUrl(row);
-    if(actaUrl){
-      const acta=make('button','zok-recent-acta','Acta');
+    const liveActa=activePeriod==='live' && isNacional(row);
+    const nacionalLeague=norm(row.competition)==='NACIONAL CATALANA MASCULINA'?'4774':norm(row.competition)==='NACIONAL CATALANA FEMENINA'?'4775':'';
+    const actaUrl=recentActaUrl(row)||(liveActa&&nacionalLeague?window.ZonaOKActes?.url(row,nacionalLeague)||'':'');
+    if(actaUrl || (liveActa&&nacionalLeague)){
+      const acta=make('button','zok-recent-acta'+(liveActa?' zok-recent-acta-live':''),liveActa?'ACTA':'Acta');
       acta.type='button';
-      acta.setAttribute('aria-label','Veure la fitxa i l’acta del partit');
-      acta.onclick=()=>window.ZonaOKActaFitxa.open(row,actaUrl);
+      acta.setAttribute('aria-label',liveActa?'Obrir les incidències del partit a FECAPA':'Veure la fitxa i l’acta del partit');
+      acta.onclick=()=>{if(liveActa)window.ZonaOKOpenLiveIncidents?.(row,actaUrl,nacionalLeague);else window.ZonaOKActaFitxa.open(row,actaUrl);};
       top.append(acta);
     }
 
@@ -541,6 +543,7 @@
       #${ID} .zok-recent-card .zok-recent-time{font-size:12px;line-height:1.1;white-space:nowrap;color:#17324a}
       #${ID} .zok-recent-card .zok-recent-day{font-size:10px;line-height:1.1;white-space:nowrap;color:#526d85}
       #${ID} .zok-recent-card .zok-recent-acta{display:inline-flex;align-items:center;justify-content:center;min-width:0;min-height:24px;width:auto;height:24px;max-width:none;margin:0;padding:3px 8px;flex:0 0 auto;font-size:10px;line-height:1;border-radius:7px;background:#163e5d;color:#fff;white-space:nowrap}
+      body main.app #${ID} .zok-recent-card .zok-recent-acta-live{background:#087b3b!important;border-color:#087b3b!important;color:#fff!important;font-weight:850}
       #${ID} .zok-recent-card .teams{display:grid;grid-template-columns:minmax(0,1fr) 52px minmax(0,1fr);align-items:center;gap:4px;min-width:0;min-height:32px;height:auto;margin:0;padding:0}
       #${ID} .zok-recent-card .side{width:auto;min-width:0;max-width:100%;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:4px;text-align:left}
       #${ID} .zok-recent-card .side:last-child{flex-direction:row-reverse;text-align:right}
