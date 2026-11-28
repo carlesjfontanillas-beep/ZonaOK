@@ -102,7 +102,9 @@ def candidates(catalog, *, now=None, verified_idp=None):
         elapsed = now.astimezone(MADRID) - kickoff
         # Poll from the scheduled kickoff even if the catalog's status is stale;
         # capture_one independently verifies that FECAPA itself is live.
-        if not timedelta(0) <= elapsed <= timedelta(minutes=165): continue
+        # Recover real incidents for recently finished NC matches too.
+        # The Worker deduplicates stable event IDs, so a 6-hour replay cannot resend delivered events.
+        if not timedelta(0) <= elapsed <= timedelta(hours=6): continue
         fixture["internalId"] = ident
         output.append({"fixture": fixture, "status": row["status"]})
     return output
