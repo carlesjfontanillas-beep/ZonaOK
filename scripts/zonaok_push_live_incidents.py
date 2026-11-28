@@ -192,7 +192,10 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("mode", choices=("candidates", "capture")); parser.add_argument("--input", type=Path, required=True); parser.add_argument("--output", type=Path, required=True); parser.add_argument("--started", type=Path); parser.add_argument("--season", default="2026/2027")
     args = parser.parse_args(); data = json.loads(args.input.read_text(encoding="utf-8"))
-    if args.mode == "candidates": result = {"schema": "zonaok-push-live-candidates-v1", "season": args.season, "matches": candidates(data)}
+    if args.mode == "candidates":
+        idp_path = Path("zonaok-live-idp.json")
+        verified_idp = json.loads(idp_path.read_text(encoding="utf-8")) if idp_path.exists() else None
+        result = {"schema": "zonaok-push-live-candidates-v1", "season": args.season, "matches": candidates(data, verified_idp=verified_idp)}
     else:
         detection = json.loads(args.started.read_text(encoding="utf-8")) if args.started and args.started.exists() else {"events": []}
         started = {internal_match_id(args.season, e.get("fixture", {})) or (str(e.get("fixture", {}).get("leagueId") or "") + "|" + str(e.get("fixture", {}).get("matchId") or "")) for e in detection.get("events", []) if e.get("event") == "start"}
