@@ -127,7 +127,7 @@ async def collect(selected):
                     response = await page.goto(ROOT + "?filtro=" + LEAGUE_FILTERS[league] + "&liga=" + league + "&vista=calendar", wait_until="domcontentloaded", timeout=30000)
                     if response and response.status >= 400:
                         raise RuntimeError("HTTP " + str(response.status))
-                    await page_ready(page, "tr.sidgad-calendario-partido", 20000)
+                    await page_ready(page, "table.sidgad-calendario-table", 20000)
                     packet = await page.evaluate(JS_CALENDAR, league)
                     print("IDP calendari", league, "rows", len(packet.get("rows", [])),
                           "sample", json.dumps([{k:r.get(k) for k in ("iso","time","home","away","leagueId","matchId")} for r in packet.get("rows", [])[:6]], ensure_ascii=False))
