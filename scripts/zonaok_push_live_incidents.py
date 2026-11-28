@@ -12,6 +12,8 @@ MADRID = ZoneInfo("Europe/Madrid")
 LIVE = {"EN JOC", "EN DIRECTE", "EN DIRECTO", "LIVE", "PLAYING", "IN PROGRESS", "PRIMERA PART", "SEGONA PART", "DESCANS", "PRIMERA PARTE", "SEGUNDA PARTE", "DESCANSO"}
 FINISHED = {"FINAL", "FINALITZAT", "FINALIZADO", "ACABAT", "ACABADO", "FINISHED", "FULL TIME"}
 COMPETITIONS = {"NACIONAL CATALANA MASCULINA", "NACIONAL CATALANA FEMENINA"}
+# Filters confirmed from the official FECAPA competition calendar URLs.
+LEAGUE_FILTERS = {"4774": "12477", "4775": "11291"}
 TIME = re.compile(r"^P([12])\s+(\d{1,2}:\d{2})$", re.I)
 
 def norm(value):
@@ -120,7 +122,7 @@ async def resolve_match_url(browser, fixture):
     # ?partido= URL may load the calendar without opening the match modal.
     page = await browser.new_page()
     try:
-        await page.goto(BASE + "?" + urlencode({"liga": league, "vista": "calendar"}), wait_until="domcontentloaded", timeout=30000)
+        await page.goto(BASE + "?" + urlencode({"filtro": LEAGUE_FILTERS[league], "liga": league, "vista": "calendar"}), wait_until="domcontentloaded", timeout=30000)
         await page.wait_for_timeout(1800)
         home, away = norm(fixture.get("home")), norm(fixture.get("away"))
         date = datetime.strptime(fixture["iso"], "%Y-%m-%d")
@@ -163,7 +165,7 @@ async def capture_one(browser, match, *, season, started_ids):
         if league and re.fullmatch(r"\d{4,10}", match_id):
             # The official calendar often opens actas from a row button rather
             # than an href. Match the exact row IDP and click its details control.
-            calendar_url = BASE + "?" + urlencode({"liga": league, "vista": "calendar"})
+            calendar_url = BASE + "?" + urlencode({"filtro": LEAGUE_FILTERS[league], "liga": league, "vista": "calendar"})
             response = await page.goto(calendar_url, wait_until="domcontentloaded", timeout=30000)
             if response and response.status in (403, 429, 503): raise RuntimeError("fecapa_http_" + str(response.status))
             try:
