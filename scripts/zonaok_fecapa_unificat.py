@@ -351,10 +351,14 @@ JS_DIRECTE = r"""(territory) => {
         if(/^\d{4,10}$/.test(u.searchParams.get('partido')||'')&&/^\d{4,6}$/.test(u.searchParams.get('liga')||''))actaUrl=u.href;
       }catch(_){}
     }
+    // Real NC live cards use sidgad-estado-directo, not the preview/final tag.
+    // Only explicit official period/interval states are treated as live.
+    const liveState=T(el.querySelector('.sidgad-estado-directo'));
+    const status=/^(PERIODE [12]|PERIODO [12]|DESCANS|DESCANSO)$/.test(N(liveState))?'EN JOC':(T(el.querySelector('.sidgad-status-tag'))||liveState);
     rows.push({iso,time:dt[3].padStart(2,'0')+':'+dt[4],competition,home,away,
       homeScore:sm?+sm[1]:null,awayScore:sm?+sm[2]:null,
       homeLogo:logo(h),awayLogo:logo(a),matchId,leagueId,actaUrl,venue:'',
-      round:T(a?.querySelector('.sidgad-equipo-sub')),status:T(el.querySelector('.sidgad-status-tag'))});
+      round:T(a?.querySelector('.sidgad-equipo-sub')),status:status});
   }
   return {rows,counts:{examined,invalid,exported:rows.length,territoryMatched},errors,seasonText,headers:[...headers].slice(0,40),scoreFormats:[...scoreFormats]};
 }"""

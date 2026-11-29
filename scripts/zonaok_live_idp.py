@@ -10,7 +10,7 @@ import re
 from collections import Counter
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
-from zonaok_push_live_incidents import candidates, official_league_id
+from zonaok_push_live_incidents import candidates, official_league_id, open_live_card
 from zonaok_fecapa_unificat import JS_CALENDAR, page_ready, norm, ROOT
 
 SCHEMA = "zonaok-live-idp-v1"
@@ -84,6 +84,19 @@ def merge(old, new):
         ids[pair] = key
     return document(sorted(by_key.values(), key=identity))
 
+def verified_saved_url(row):
+    # The official live button can expose a direct ?partido= URL without
+    # liga. Accept it only for a saved, verified fixture and exact match ID.
+    from urllib.parse import urlparse, parse_qs
+    try:
+        u=urlparse(row.get("actaUrl") or "")
+        q=parse_qs(u.query)
+        return (u.scheme=="https" and u.hostname in ("www.hoqueipatins.fecapa.cat","hoqueipatins.fecapa.cat")
+                and q.get("partido")==[str(row.get("matchId"))]
+                and ("liga" not in q or q["liga"]==[str(row.get("leagueId"))]))
+    except (ValueError,TypeError):
+        return False
+
 def pending_candidates(catalog, saved, *, now=None, lookahead=0):
     """Select due NC matches lacking a verified ID; lookahead is only for warming the runner."""
     now = now or datetime.now(timezone.utc)
@@ -92,10 +105,7 @@ def pending_candidates(catalog, saved, *, now=None, lookahead=0):
     known = {identity(r) for r in saved["rows"]
              if LEAGUES.get(norm(r.get("competition"))) == str(r.get("leagueId"))
              and re.fullmatch(r"\d{4,10}", str(r.get("matchId") or ""))
-             and isinstance(r.get("actaUrl"), str)
-             and r["actaUrl"].startswith(ROOT)
-             and ("liga=" + str(r.get("leagueId"))) in r["actaUrl"]
-             and ("partido=" + str(r["matchId"])) in r["actaUrl"]}
+             and verified_saved_url(r)}
     selected = candidates(catalog, now=now)
     if lookahead:
         selected += candidates(catalog, now=now + timedelta(minutes=lookahead))
@@ -133,10 +143,18 @@ async def collect(selected):
                           "sample", json.dumps([{k:r.get(k) for k in ("iso","time","home","away","leagueId","matchId")} for r in packet.get("rows", [])[:6]], ensure_ascii=False))
                     for f in fixtures:
                         row = resolve(f, packet["rows"])
+                        if row is None:
+                            # Some official calendar rows have no details/IDP
+                            # until later; the live button can already expose it.
+                            verified=dict(f)
+                            try:
+                                await open_live_card(page,verified)
+                                row={**{k:f[k] for k in FIELDS},"leagueId":verified["leagueId"],
+                                     "matchId":verified["matchId"],"actaUrl":verified["actaUrl"]}
+                            except Exception as exc:
+                                print("::warning::IDP not uniquely resolved:", f["iso"], f["time"], f["home"], f["away"], str(exc)[:160])
                         if row:
                             out.append(row)
-                        else:
-                            print("::warning::IDP not uniquely resolved:", f["iso"], f["time"], f["home"], f["away"])
                 except Exception as exc:
                     print("::warning::IDP league", league, str(exc)[:180])
                 finally:

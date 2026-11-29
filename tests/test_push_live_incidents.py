@@ -3,7 +3,7 @@ import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from zonaok_push_live_incidents import candidates, parse_incidents
+from zonaok_push_live_incidents import candidates, parse_incidents, modal_identity, incident_id, LIVE
 
 FIXTURE = {"iso":"2026-11-21","time":"19:45","competition":"NACIONAL CATALANA MASCULINA","home":"HOQUEI CLUB CASTELLAR","away":"UEH BARBERÀ","leagueId":"4774","matchId":"146394"}
 
@@ -63,5 +63,20 @@ FALTA UEH BARBERÀ
         with self.assertRaises(ValueError): candidates({"matches":[]}, now=now)
         duplicate = dict(missing_id)
         self.assertEqual(candidates({"schema":"zonaok-partits-total-v1", "season":"2026/2027", "matches":[missing_id, duplicate]}, now=now), [])
+
+
+    def test_modal_exact_identity_and_live_period(self):
+        fixture=dict(FIXTURE, iso="2026-11-29", time="12:00", home="VICIO PHC SANT CUGAT", away="CLUB HOQUEI CADÍ", matchId="")
+        body="FITXA DEL PARTIT\nNACIONAL CATALANA MASCULINA - JORNADA 10\n29/11/2026 - 12:00\nVICIO PHC SANT CUGAT\n3 - 2\nPERIODE 2\nCLUB HOQUEI CADÍ"
+        self.assertTrue(modal_identity(body,fixture))
+        self.assertFalse(modal_identity(body,dict(fixture,iso="2026-11-28")))
+        self.assertFalse(modal_identity(body,dict(fixture,away="BARÇA")))
+        self.assertFalse(modal_identity(body,dict(fixture,competition="NACIONAL CATALANA FEMENINA")))
+        self.assertIn("PERIODE 2",LIVE)
+
+    def test_incident_identity_stable_when_official_id_discovered(self):
+        f=dict(FIXTURE, internalId="zonaok:verified-fixture", matchId="", leagueId="")
+        item={"event":"goal","period":"P2","matchClock":"09:10","team":"HOQUEI CLUB CASTELLAR","player":"#9 TEST","score":"3-2","ordinal":1}
+        self.assertEqual(incident_id("2026/2027",f,item),incident_id("2026/2027",dict(f,leagueId="4774",matchId="146394"),item))
 
 if __name__ == "__main__": unittest.main()

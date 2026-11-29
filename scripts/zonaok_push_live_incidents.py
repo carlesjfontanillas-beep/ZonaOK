@@ -9,7 +9,7 @@ from zoneinfo import ZoneInfo
 
 BASE = "https://www.hoqueipatins.fecapa.cat/"
 MADRID = ZoneInfo("Europe/Madrid")
-LIVE = {"EN JOC", "EN DIRECTE", "EN DIRECTO", "LIVE", "PLAYING", "IN PROGRESS", "PRIMERA PART", "SEGONA PART", "DESCANS", "PRIMERA PARTE", "SEGUNDA PARTE", "DESCANSO"}
+LIVE = {"EN JOC", "EN DIRECTE", "EN DIRECTO", "LIVE", "PLAYING", "IN PROGRESS", "PRIMERA PART", "SEGONA PART", "DESCANS", "PRIMERA PARTE", "SEGUNDA PARTE", "DESCANSO", "PERIODE 1", "PERIODE 2", "PERIODO 1", "PERIODO 2"}
 FINISHED = {"FINAL", "FINALITZAT", "FINALIZADO", "ACABAT", "ACABADO", "FINISHED", "FULL TIME"}
 COMPETITIONS = {"NACIONAL CATALANA MASCULINA", "NACIONAL CATALANA FEMENINA"}
 # Filters confirmed from the official FECAPA competition calendar URLs.
@@ -168,6 +168,101 @@ async def resolve_match_url(browser, fixture):
         return u
     finally: await page.close()
 
+# Verified on the official FECAPA calendar and live scoreboard:
+# calendar rows may have no IDP or details button while the live button opens the match.
+# Bind the button to a unique calendar row using the date, exact kickoff,
+# competition, ordered team names and ordered official logo paths.
+JS_NC_CALENDAR_PAIR = r"""wanted => {
+  const N=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]+/g,' ').trim();
+  const logo=img=>{try {const u=new URL(img?.getAttribute('src')||'',location.href);
+    const p=u.pathname.replace(/\/+/g,'/');return u.protocol==='https:'&&u.hostname==='sidgad.cloud'&&/^\/fecapa\/images\/logos_clubes\/\d+(?:_\d+)?\.(?:png|gif)$/i.test(p)?p.toLowerCase():'';}catch(_){return '';}};
+  const team=(r,side)=>{const a=r.querySelector('.sidgad-col-equipo-'+side+' a[href]');
+    try {const u=new URL(a?.getAttribute('href')||'',document.baseURI);
+      return u.protocol==='https:'&&/^(www\.)?hoqueipatins\.fecapa\.cat$/i.test(u.hostname)&&u.searchParams.get('liga')===wanted.league&&/^\d+$/.test(u.searchParams.get('equipo')||'')?N(a.textContent):'';}catch(_){return '';}};
+  const rows=[...document.querySelectorAll('table.sidgad-calendario-table tr.sidgad-calendario-partido')].filter(r=>
+    (r.querySelector('.sidgad-col-dia')?.textContent||'').trim()===wanted.date&&
+    (r.querySelector('.sidgad-col-hora')?.textContent||'').trim()===wanted.time);
+  const hits=rows.filter(r=>team(r,'home')===N(wanted.home)&&team(r,'away')===N(wanted.away));
+  if(hits.length!==1)return {ok:false,reason:'calendar_identity_'+hits.length};
+  const pair=r=>[logo(r.querySelector('.sidgad-col-logo-home img[src]')),logo(r.querySelector('.sidgad-col-logo-away img[src]'))];
+  const [home,away]=pair(hits[0]);
+  if(!home||!away||home===away||rows.filter(r=>{const p=pair(r);return p[0]===home&&p[1]===away}).length!==1)return {ok:false,reason:'calendar_logo_ambiguous'};
+  return {ok:true,home,away};
+}"""
+JS_NC_OPEN_LIVE = r"""wanted => {
+  const N=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]+/g,' ').trim();
+  const logo=img=>{try {const u=new URL(img?.getAttribute('src')||'',location.href);
+    const p=u.pathname.replace(/\/+/g,'/');return u.protocol==='https:'&&u.hostname==='sidgad.cloud'&&/^\/fecapa\/images\/logos_clubes\/\d+(?:_\d+)?\.(?:png|gif)$/i.test(p)?p.toLowerCase():'';}catch(_){return '';}};
+  const season=document.querySelector('#sidgad-season-selector')?.selectedOptions?.[0]?.textContent||'';
+  if(!/2026\s*[/-]\s*2027/.test(season))return {ok:false,reason:'season_unverified'};
+  const matches=[...document.querySelectorAll('#sidgad-seccion-partidos button.sidgad-partido-fila')].filter(b=>{
+    const h=b.closest('.sidgad-liga-grupo')?.querySelector('.sidgad-liga-header-separador');
+    const header=N([...h?.childNodes||[]].filter(n=>n.nodeType===3).map(n=>n.textContent).join(' '))||N(h?.textContent).replace(/FEDERACION CATALANA DE PATINAJE$/,'').trim();
+    if(header!==N(wanted.competition))return false;
+    const sub=(b.querySelector('.sidgad-local .sidgad-equipo-sub')?.textContent||'').trim().match(/^(\d{1,2})\/(\d{1,2})\s+(\d{1,2}):(\d{2})$/);
+    if(!sub||(+sub[1])!==wanted.day||(+sub[2])!==wanted.month||sub[3].padStart(2,'0')+':'+sub[4]!==wanted.time)return false;
+    return logo(b.querySelector('.sidgad-local img[src]'))===wanted.homeLogo&&logo(b.querySelector('.sidgad-visitante img[src]'))===wanted.awayLogo;
+  });
+  if(matches.length!==1)return {ok:false,reason:'live_identity_'+matches.length};
+  const b=matches[0],status=N(b.querySelector('.sidgad-estado-directo,.sidgad-status-tag')?.textContent);
+  const final=/^(FINAL|FINALITZAT|FINALIZADO|ACABAT|ACABADO|FINISHED|FULL TIME)$/.test(status);
+  if(!b.classList.contains('sidgad-partido-directo')&&!final)return {ok:false,reason:'live_not_started'};
+  const box=b.getBoundingClientRect();
+  if(!box.width||!box.height||getComputedStyle(b).visibility==='hidden')return {ok:false,reason:'live_button_hidden'};
+  b.click();return {ok:true,status};
+}"""
+
+def modal_identity(text, fixture):
+    lines={norm(x) for x in str(text or '').splitlines() if x.strip()}
+    try:
+        when=datetime.strptime(fixture['iso']+' '+fixture['time'],'%Y-%m-%d %H:%M')
+        kickoff=when.strftime('%d/%m/%Y - %H:%M')
+    except (ValueError,TypeError,KeyError):
+        return False
+    competition=norm(fixture.get('competition'))
+    return (bool(competition) and any(x==competition or x.startswith(competition+' - ') for x in lines)
+            and norm(kickoff) in lines and bool(norm(fixture.get('home'))) and bool(norm(fixture.get('away')))
+            and norm(fixture.get('home')) in lines and norm(fixture.get('away')) in lines)
+
+async def open_live_card(page, fixture):
+    from urllib.parse import urlparse, parse_qs
+    league=official_league_id(fixture)
+    if league not in LEAGUE_FILTERS or COMPETITIONS.isdisjoint({norm(fixture.get('competition'))}):
+        raise RuntimeError('fecapa_league_unresolved')
+    expected={'NACIONAL CATALANA MASCULINA':'4774','NACIONAL CATALANA FEMENINA':'4775'}[norm(fixture['competition'])]
+    if league!=expected:raise RuntimeError('fecapa_league_conflict')
+    when=datetime.strptime(fixture['iso']+' '+fixture['time'],'%Y-%m-%d %H:%M')
+    response=await page.goto(BASE+'?'+urlencode({'filtro':LEAGUE_FILTERS[league],'liga':league,'vista':'calendar'}),wait_until='domcontentloaded',timeout=30000)
+    if response and response.status>=400:raise RuntimeError('fecapa_http_'+str(response.status))
+    await page.wait_for_selector('table.sidgad-calendario-table',state='attached',timeout=25000)
+    pair=await page.evaluate(JS_NC_CALENDAR_PAIR,{'league':league,'date':when.strftime('%d/%m/%Y'),'time':fixture['time'],'home':fixture['home'],'away':fixture['away']})
+    if not pair.get('ok'):raise RuntimeError('fecapa_'+pair.get('reason','calendar_identity'))
+    response=await page.goto(BASE,wait_until='domcontentloaded',timeout=30000)
+    if response and response.status>=400:raise RuntimeError('fecapa_http_'+str(response.status))
+    await page.wait_for_selector('#sidgad-seccion-partidos button.sidgad-partido-fila',state='attached',timeout=25000)
+    await page.wait_for_timeout(1200)
+    opened=await page.evaluate(JS_NC_OPEN_LIVE,{'competition':fixture['competition'],'day':when.day,'month':when.month,'time':fixture['time'],'homeLogo':pair['home'],'awayLogo':pair['away']})
+    if not opened.get('ok'):raise RuntimeError('fecapa_'+opened.get('reason','live_identity'))
+    await page.wait_for_selector('.sidgad-match-modal:visible',timeout=18000)
+    modal=page.locator('.sidgad-match-modal:visible')
+    # FECAPA opens the modal shell before asynchronously filling its identity.
+    # Wait for the complete matching identity, never accept a wrong or partial modal.
+    for _ in range(15):
+        if modal_identity(await modal.inner_text(),fixture):
+            break
+        await page.wait_for_timeout(600)
+    else:
+        lines=(await modal.inner_text()).splitlines()
+        print('::warning::FECAPA modal identity not verified:',json.dumps(lines[:5],ensure_ascii=False))
+        raise RuntimeError('fecapa_modal_identity_conflict')
+    u=urlparse(page.url);mid=parse_qs(u.query).get('partido',[''])[0]
+    if u.scheme!='https' or u.hostname not in ('www.hoqueipatins.fecapa.cat','hoqueipatins.fecapa.cat') or not re.fullmatch(r'\d{4,10}',mid):
+        raise RuntimeError('fecapa_modal_id_missing')
+    if fixture.get('matchId') and str(fixture['matchId'])!=mid:raise RuntimeError('fecapa_modal_id_conflict')
+    fixture.update(leagueId=league,matchId=mid,actaUrl=page.url)
+    print('FECAPA verified live button:',league,mid,opened.get('status',''),flush=True)
+
+
 async def capture_one(browser, match, *, season, started_ids):
     fixture = match["fixture"]
     page = await browser.new_page(locale="ca-ES", timezone_id="Europe/Madrid")
@@ -187,50 +282,39 @@ async def capture_one(browser, match, *, season, started_ids):
             # HTML id (not data-match-id on the <tr> as in the older markup).
             detail = page.locator('button.sidgad-calendario-action-details[data-match-id="' + match_id + '"]')
             if await detail.count() != 1:
-                diagnostic = await page.evaluate("""id => ({
-                  url: location.href,
-                  title: document.title,
-                  buttons: [...document.querySelectorAll('button.sidgad-calendario-action-details')].slice(0,12)
-                    .map(b => ({id:b.id, cls:String(b.className||''), row:(b.closest('tr')?.innerText||'').slice(0,180)})),
-                  matchingRows: [...document.querySelectorAll('tr')].filter(r => r.innerText.includes(id))
-                    .slice(0,3).map(r => r.outerHTML.slice(0,1800))
-                })""", match_id)
-                print("::warning::FECAPA detail buttons diagnostic " + json.dumps(diagnostic, ensure_ascii=False)[:5000])
-                raise RuntimeError("fecapa_match_details_control_missing")
-            detail_meta = await detail.evaluate("""b => {
-              const r=b.closest('tr'), s=getComputedStyle(b), box=b.getBoundingClientRect();
-              return {matchId:b.getAttribute('data-match-id'), buttonClass:b.className,
-                rowClass:String(r?.className||''), row:(r?.innerText||'').trim().slice(0,300),
-                display:s.display, visibility:s.visibility, width:box.width, height:box.height};
-            }""")
-            print("FECAPA selected official row " + json.dumps(detail_meta, ensure_ascii=False))
-            try:
-                async with page.expect_popup(timeout=1800) as popup_info:
-                    await detail.evaluate("(b) => b.click()")
-                page = await popup_info.value
-            except PlaywrightTimeoutError:
-                pass
-            try:
-                await page.wait_for_selector(".sidgad-match-modal:visible", timeout=18000)
-            except PlaywrightTimeoutError:
-                diagnostic = await page.evaluate("""id => ({
-                  url: location.href,
-                  title: document.title,
-                  target: (() => { const b=document.querySelector('button.sidgad-calendario-action-details[data-match-id="'+id+'"]');
-                    const r=b?.closest('tr'); return {button:b?.outerHTML,rowClass:String(r?.className||''),
-                      row:(r?.innerText||'').trim().slice(0,400)}; })(),
-                  dialogs: [...document.querySelectorAll('[role=dialog],.modal,[class*=modal]')].slice(0,8).map(x => ({
-                    cls:String(x.className||''),text:(x.innerText||'').slice(0,250),visible:!!(x.offsetWidth||x.offsetHeight)
-                  })),
-                  body:(document.body?.innerText||'').slice(0,1000)
-                })""", match_id)
-                print("::warning::FECAPA details diagnostic " + json.dumps(diagnostic, ensure_ascii=False)[:5000])
-                raise RuntimeError("fecapa_match_details_not_open")
+                await open_live_card(page, fixture)
+            else:
+                detail_meta = await detail.evaluate("""b => {
+                  const r=b.closest('tr'), s=getComputedStyle(b), box=b.getBoundingClientRect();
+                  return {matchId:b.getAttribute('data-match-id'), buttonClass:b.className,
+                    rowClass:String(r?.className||''), row:(r?.innerText||'').trim().slice(0,300),
+                    display:s.display, visibility:s.visibility, width:box.width, height:box.height};
+                }""")
+                print("FECAPA selected official row " + json.dumps(detail_meta, ensure_ascii=False))
+                try:
+                    async with page.expect_popup(timeout=1800) as popup_info:
+                        await detail.evaluate("(b) => b.click()")
+                    page = await popup_info.value
+                except PlaywrightTimeoutError:
+                    pass
+                try:
+                    await page.wait_for_selector(".sidgad-match-modal:visible", timeout=18000)
+                except PlaywrightTimeoutError:
+                    diagnostic = await page.evaluate("""id => ({
+                      url: location.href,
+                      title: document.title,
+                      target: (() => { const b=document.querySelector('button.sidgad-calendario-action-details[data-match-id="'+id+'"]');
+                        const r=b?.closest('tr'); return {button:b?.outerHTML,rowClass:String(r?.className||''),
+                          row:(r?.innerText||'').trim().slice(0,400)}; })(),
+                      dialogs: [...document.querySelectorAll('[role=dialog],.modal,[class*=modal]')].slice(0,8).map(x => ({
+                        cls:String(x.className||''),text:(x.innerText||'').slice(0,250),visible:!!(x.offsetWidth||x.offsetHeight)
+                      })),
+                      body:(document.body?.innerText||'').slice(0,1000)
+                    })""", match_id)
+                    print("::warning::FECAPA details diagnostic " + json.dumps(diagnostic, ensure_ascii=False)[:5000])
+                    raise RuntimeError("fecapa_match_details_not_open")
         else:
-            match_url = await resolve_match_url(browser, fixture)
-            response = await page.goto(match_url, wait_until="domcontentloaded", timeout=30000)
-            if response and response.status in (403, 429, 503): raise RuntimeError("fecapa_http_" + str(response.status))
-            await page.wait_for_selector(".sidgad-match-modal:visible", timeout=18000)
+            await open_live_card(page, fixture)
         modal = page.locator(".sidgad-match-modal:visible")
         labels = await modal.locator(".sidgad-modal-status:visible").all_inner_texts()
         if not any(norm(label) in LIVE | FINISHED for label in labels): return None
