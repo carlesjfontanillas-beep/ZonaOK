@@ -433152,7 +433152,7 @@
     "4779|148201": {
       "status": "pending",
       "fingerprint": "[4,5,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148201\"]",
-      "checkedAt": "2026-11-29T12:09:39.877955+00:00",
+      "checkedAt": "2026-11-29T12:14:35.345091+00:00",
       "statsAttemptRevision": 4
     },
     "4779|148202": {
@@ -433311,7 +433311,7 @@
     "4779|148204": {
       "status": "pending",
       "fingerprint": "[1,10,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148204\"]",
-      "checkedAt": "2026-11-29T12:09:46.753616+00:00",
+      "checkedAt": "2026-11-29T12:14:42.249302+00:00",
       "statsAttemptRevision": 4
     },
     "4779|148383": {
@@ -447784,7 +447784,7 @@
     "4784|151838": {
       "status": "pending",
       "fingerprint": "[2,6,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151838\"]",
-      "checkedAt": "2026-11-29T12:09:20.059641+00:00",
+      "checkedAt": "2026-11-29T12:14:31.630770+00:00",
       "statsAttemptRevision": 4
     },
     "4786|152005": {
@@ -448613,7 +448613,7 @@
     "4786|152228": {
       "status": "pending",
       "fingerprint": "[1,0,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152228\"]",
-      "checkedAt": "2026-11-29T12:09:13.643677+00:00",
+      "checkedAt": "2026-11-29T12:14:24.815556+00:00",
       "statsAttemptRevision": 4
     },
     "4789|152956": {
@@ -449230,7 +449230,7 @@
     "4781|153664": {
       "status": "pending",
       "fingerprint": "[3,2,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153664\"]",
-      "checkedAt": "2026-11-29T12:09:07.221527+00:00",
+      "checkedAt": "2026-11-29T12:14:18.029378+00:00",
       "statsAttemptRevision": 4
     },
     "4781|153843": {
@@ -461841,6 +461841,560 @@
           {
             "period": "TOTAL",
             "score": "2-0",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4818|161377": {
+      "status": "verified",
+      "fingerprint": "[11,1,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4818&vista=calendar&partido=161377\"]",
+      "checkedAt": "2026-11-29T12:14:14.454545+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "11",
+            "away": "1"
+          },
+          "FALTES": {
+            "home": "6",
+            "away": "10"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "1"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 6,
+          "away": 10
+        },
+        "header": {
+          "competition": "TARRAGONA BENJAMÍ",
+          "season": "2026/2027",
+          "venue": "PAVELLO MUNICIPAL RIUDOMS",
+          "dateTime": "29/11/2026 - 11:00",
+          "round": "JORNADA 9",
+          "referee1": "SALVAT SABATÉ, JORDI",
+          "rinkDelegate": "Veronica Segura"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "DUCH TORRES, FRANCESC"
+            },
+            {
+              "role": "Delegat",
+              "name": "LLUCH RODRIGUEZ, MARIA DOLORS"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "JOUNOU TOMAS, FRANCESC XAVIER"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "RAMBAUDI ROSSO, LLUC"
+            },
+            {
+              "role": "Delegat",
+              "name": "CORDERO, MARCOS"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "11-1",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4818|161375": {
+      "status": "verified",
+      "fingerprint": "[0,8,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4818&vista=calendar&partido=161375\"]",
+      "checkedAt": "2026-11-29T12:14:01.803552+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "0",
+            "away": "8"
+          },
+          "FALTES": {
+            "home": "4",
+            "away": "5"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 4,
+          "away": 5
+        },
+        "header": {
+          "competition": "TARRAGONA BENJAMÍ",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ MUNICIPAL D ESPORTS DE VILA-SECA",
+          "dateTime": "29/11/2026 - 11:15",
+          "round": "JORNADA 9",
+          "referee1": "BESORA DEL FRESNO, SALVADOR"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "GARCIA BULDO, GENIS"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "BONILLO ROVIRA, OSCAR"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "PINOS CAÑIBANO, OSCAR"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "ROJAS RAMIREZ, DIEGO"
+            },
+            {
+              "role": "Delegat",
+              "name": "PÉREZ MILAN, DAVID"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "ROZAS ALBACETE, ANTONIO"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "0-8",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4812|155725": {
+      "status": "verified",
+      "fingerprint": "[4,4,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4812&vista=calendar&partido=155725\"]",
+      "checkedAt": "2026-11-29T12:13:35.751201+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "4",
+            "away": "4"
+          },
+          "FALTES": {
+            "home": "5",
+            "away": "3"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 5,
+          "away": 3
+        },
+        "header": {
+          "competition": "BCN BENJAMÍ BRONZE 2",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ DE LES CASERNES",
+          "dateTime": "29/11/2026 - 10:00",
+          "round": "JORNADA 10",
+          "referee1": "LACAMBRA BROSSA, CARLES",
+          "rinkDelegate": "Fernando García"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Delegat",
+              "name": "RODRIGUEZ ARTIGAS, CRISTINA"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "VALDEZ MURO, YARA ANGELES"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "CREHUET RATERA, BERNAT"
+            },
+            {
+              "role": "Delegat",
+              "name": "LAGOS VEGA, RODRIGO ALEJANDRO"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "CEJUDO VICENTE, MARCOS"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "4-4",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4818|161374": {
+      "status": "verified",
+      "fingerprint": "[5,7,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4818&vista=calendar&partido=161374\"]",
+      "checkedAt": "2026-11-29T12:13:55.224171+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "5",
+            "away": "7"
+          },
+          "FALTES": {
+            "home": "0",
+            "away": "0"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 0,
+          "away": 0
+        },
+        "header": {
+          "competition": "TARRAGONA BENJAMÍ",
+          "season": "2026/2027",
+          "venue": "PAVELLO REUS DEPORTIU",
+          "dateTime": "29/11/2026 - 11:00",
+          "round": "JORNADA 9",
+          "referee1": "SATORRA PADILLA, FRANCESC",
+          "timekeeper": "Osed, Roma",
+          "rinkDelegate": "Osed, Roma"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "PAMIES VALLVE, CORI"
+            },
+            {
+              "role": "Delegat",
+              "name": "FRANQUET DEL REY, GERARD"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "PONS SANCHO, FERRAN"
+            },
+            {
+              "role": "Delegat",
+              "name": "VAN SCHOOR ORTIGA, NORBERT"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "ESQUERRE RIUS, JOAN"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "5-7",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4812|155780": {
+      "status": "verified",
+      "fingerprint": "[5,11,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4812&vista=calendar&partido=155780\"]",
+      "checkedAt": "2026-11-29T12:13:42.135471+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "5",
+            "away": "11"
+          },
+          "FALTES": {
+            "home": "2",
+            "away": "2"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 2,
+          "away": 2
+        },
+        "header": {
+          "competition": "BCN BENJAMÍ BRONZE 3",
+          "season": "2026/2027",
+          "venue": "COMPLEX ESPORTIU MUNICIPAL ESPRONCEDA",
+          "dateTime": "29/11/2026 - 11:00",
+          "round": "JORNADA 10",
+          "referee1": "CASTAÑO RUBIO, NIL",
+          "timekeeper": "Aina Peris Murillo",
+          "rinkDelegate": "Aina Peris Murillo APM625101"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "NOLLA MURO, POL"
+            },
+            {
+              "role": "Delegat",
+              "name": "PEYLOUBET, PRISCILA"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "SANCHEZ CASTELLANO, PAU"
+            },
+            {
+              "role": "Delegat",
+              "name": "TRUJILLO CASTILLO, MARTA"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "CALVO MOLINA, OSCAR"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "5-11",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4812|155667": {
+      "status": "pending",
+      "fingerprint": "[6,2,\"final\",null,\"https://www.hoqueipatins.fecapa.cat/?liga=4812&vista=calendar&partido=155667\"]",
+      "checkedAt": "2026-11-29T12:13:29.297559+00:00",
+      "statsAttemptRevision": 4
+    },
+    "4812|155781": {
+      "status": "verified",
+      "fingerprint": "[10,0,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4812&vista=calendar&partido=155781\"]",
+      "checkedAt": "2026-11-29T12:13:48.583423+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "10",
+            "away": "0"
+          },
+          "FALTES": {
+            "home": "2",
+            "away": "2"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 2,
+          "away": 2
+        },
+        "header": {
+          "competition": "BCN BENJAMÍ BRONZE 3",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ MUNICIPAL PUJOLET",
+          "dateTime": "29/11/2026 - 11:15",
+          "round": "JORNADA 10",
+          "referee1": "VENTURA SERNA, ENRIC",
+          "rinkDelegate": "Ana Herrero Gomez 616720"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "PANDAVENES BERNARDO, SUSANA"
+            },
+            {
+              "role": "Delegat",
+              "name": "VILANOVA SOLER, ANNA"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "RODRIGUEZ VARGAS, SARA"
+            },
+            {
+              "role": "Delegat",
+              "name": "LUNA RODRIGUEZ, RAUL"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "10-0",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4818|161376": {
+      "status": "verified",
+      "fingerprint": "[1,4,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4818&vista=calendar&partido=161376\"]",
+      "checkedAt": "2026-11-29T12:14:08.054694+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "1",
+            "away": "4"
+          },
+          "FALTES": {
+            "home": "6",
+            "away": "6"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 6,
+          "away": 6
+        },
+        "header": {
+          "competition": "TARRAGONA BENJAMÍ",
+          "season": "2026/2027",
+          "venue": "POLIESPORTIU MUNICIPAL DE CALAFELL",
+          "dateTime": "29/11/2026 - 11:30",
+          "round": "JORNADA 9",
+          "referee1": "ROVIRA I PENA, ORIOL",
+          "timekeeper": "CABRÉ BELTRI, GENIS",
+          "rinkDelegate": "GONZALEZ-RUIZ SOLANAS, PABLO JUAN"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "SANZ MAYO, DANIEL"
+            },
+            {
+              "role": "Delegat",
+              "name": "DE TORO SANZ, BEGOÑA"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "JANSÀ PUJOL, POL"
+            },
+            {
+              "role": "Delegat",
+              "name": "NOGUÉS MORAGAS, LLUÍS"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "PRIETO FERNÁNDEZ, MARIO"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "1-4",
             "fouls": "0-0"
           }
         ],
