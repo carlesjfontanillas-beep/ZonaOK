@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-29T17:00:36Z",
+  "generatedAt": "2026-11-29T17:01:38Z",
   "source": "FECAPA-PLAYWRIGHT",
   "fixtures": [
     {
@@ -56173,6 +56173,15 @@
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151500"
     },
     {
+      "league": "4789",
+      "id": "152733",
+      "iso": "2026-11-29",
+      "time": "16:00",
+      "home": "VICIO PHC SANT CUGAT B",
+      "away": "OXFORD HC SALT A",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=152733"
+    },
+    {
       "league": "4790",
       "id": "148944",
       "iso": "2026-11-29",
@@ -56254,6 +56263,15 @@
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151444"
     },
     {
+      "league": "4789",
+      "id": "152623",
+      "iso": "2026-11-29",
+      "time": "16:30",
+      "home": "CLUB PATÍ BREDA",
+      "away": "HCSENTMENAT A",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=152623"
+    },
+    {
       "league": "4790",
       "id": "148851",
       "iso": "2026-11-29",
@@ -56261,6 +56279,24 @@
       "home": "CH PALAFRUGELL C",
       "away": "CLUB PATÍ RODA B",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=calendar&partido=148851"
+    },
+    {
+      "league": "4786",
+      "id": "152061",
+      "iso": "2026-11-29",
+      "time": "16:30",
+      "home": "MARTINELIA MANLLEU A",
+      "away": "CH CALDES RECAM LÀSER A",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152061"
+    },
+    {
+      "league": "4786",
+      "id": "152175",
+      "iso": "2026-11-29",
+      "time": "16:30",
+      "home": "FUTBOL CLUB MARTINENC A",
+      "away": "JOIERIA MONER SANT RAMON B",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152175"
     }
   ]
 }

@@ -433152,7 +433152,7 @@
     "4779|148201": {
       "status": "pending",
       "fingerprint": "[4,5,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148201\"]",
-      "checkedAt": "2026-11-29T16:50:55.361165+00:00",
+      "checkedAt": "2026-11-29T16:59:32.005199+00:00",
       "statsAttemptRevision": 4
     },
     "4779|148202": {
@@ -433311,7 +433311,7 @@
     "4779|148204": {
       "status": "pending",
       "fingerprint": "[1,10,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148204\"]",
-      "checkedAt": "2026-11-29T16:51:03.111241+00:00",
+      "checkedAt": "2026-11-29T16:59:39.404713+00:00",
       "statsAttemptRevision": 4
     },
     "4779|148383": {
@@ -447784,7 +447784,7 @@
     "4784|151838": {
       "status": "pending",
       "fingerprint": "[2,6,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151838\"]",
-      "checkedAt": "2026-11-29T16:50:35.402598+00:00",
+      "checkedAt": "2026-11-29T16:59:12.171696+00:00",
       "statsAttemptRevision": 4
     },
     "4786|152005": {
@@ -448613,7 +448613,7 @@
     "4786|152228": {
       "status": "pending",
       "fingerprint": "[1,0,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152228\"]",
-      "checkedAt": "2026-11-29T16:50:28.657533+00:00",
+      "checkedAt": "2026-11-29T16:59:05.431729+00:00",
       "statsAttemptRevision": 4
     },
     "4789|152956": {
@@ -449230,7 +449230,7 @@
     "4781|153664": {
       "status": "pending",
       "fingerprint": "[3,2,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153664\"]",
-      "checkedAt": "2026-11-29T16:50:21.095659+00:00",
+      "checkedAt": "2026-11-29T16:58:58.350664+00:00",
       "statsAttemptRevision": 4
     },
     "4781|153843": {
@@ -470044,7 +470044,7 @@
     "4782|150940": {
       "status": "pending",
       "fingerprint": "[14,1,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=calendar&partido=150940\"]",
-      "checkedAt": "2026-11-29T16:50:01.161305+00:00",
+      "checkedAt": "2026-11-29T16:58:38.529169+00:00",
       "statsAttemptRevision": 4
     },
     "4782|150998": {
@@ -472321,6 +472321,317 @@
             {
               "role": "Delegat",
               "name": "VIZCAINO GASCON, XAVIER"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "2-3",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4786|152175": {
+      "status": "verified",
+      "fingerprint": "[6,2,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152175\"]",
+      "checkedAt": "2026-11-29T16:58:18.275800+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "6",
+            "away": "2"
+          },
+          "FALTES": {
+            "home": "8",
+            "away": "8"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 8,
+          "away": 8
+        },
+        "header": {
+          "competition": "INFANTIL OR 6",
+          "season": "2026/2027",
+          "venue": "CENTRO DEPORTIVO MUNICIPAL DEL GUINARDÓ",
+          "dateTime": "29/11/2026 - 16:30",
+          "round": "JORNADA 10",
+          "referee1": "RAMON SOTIL, OT",
+          "timekeeper": "Marti Josep Maria",
+          "rinkDelegate": "Guillamon Octavio"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "SALVATIERRA HERRERO, JORDI"
+            },
+            {
+              "role": "Delegat",
+              "name": "GUILLAMON RAMOS, OCTAVIO"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "GUAL ROSELL, MARC"
+            },
+            {
+              "role": "Delegat",
+              "name": "ACEDO MATEO-APARICIO, MERCÈ"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "VENTURA ISART, JOAN ANTON"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "6-2",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4789|152623": {
+      "status": "verified",
+      "fingerprint": "[6,10,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=152623\"]",
+      "checkedAt": "2026-11-29T16:58:25.124654+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "6",
+            "away": "10"
+          },
+          "FALTES": {
+            "home": "12",
+            "away": "9"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "1"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 12,
+          "away": 9
+        },
+        "header": {
+          "competition": "ALEVÍ OR 4",
+          "season": "2026/2027",
+          "venue": "POLIESPORTIU MUNICIPAL BREDA",
+          "dateTime": "29/11/2026 - 16:30",
+          "round": "JORNADA 10",
+          "referee1": "MODEBADZE HERRERO, NOEL",
+          "timekeeper": "Orlando Do Nascimento",
+          "rinkDelegate": "Eduard Salomo"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "SALA VILAMALA, ROGER"
+            },
+            {
+              "role": "Delegat",
+              "name": "SALOMO SAFONT, EDUARD"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "PEREZ RAMOS, JUAN CARLOS"
+            },
+            {
+              "role": "Delegat",
+              "name": "RODRIGUEZ SOLA, OSCAR JOSE"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "ALVAREZ GOMEZ, RAQUEL"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "6-10",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4786|152061": {
+      "status": "verified",
+      "fingerprint": "[1,5,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152061\"]",
+      "checkedAt": "2026-11-29T16:58:11.478482+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "1",
+            "away": "5"
+          },
+          "FALTES": {
+            "home": "7",
+            "away": "5"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 7,
+          "away": 5
+        },
+        "header": {
+          "competition": "INFANTIL OR 4",
+          "season": "2026/2027",
+          "venue": "PISTA MANLLEU",
+          "dateTime": "29/11/2026 - 16:30",
+          "round": "JORNADA 10",
+          "referee1": "FONT PARÉS, ERNEST",
+          "rinkDelegate": "GUILLAUMES ISERN, RICARD"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "DOBLAS JODAR, MARIO"
+            },
+            {
+              "role": "Delegat",
+              "name": "ROSQUELLES GAROLERA, SANTI"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "VAL GANGONELLS, ORIOL"
+            },
+            {
+              "role": "Delegat",
+              "name": "FORNÉ I PUIG, MONTSERRAT"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "MATESANZ GONZÁLEZ, JORDI"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "1-5",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4789|152733": {
+      "status": "verified",
+      "fingerprint": "[2,3,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=152733\"]",
+      "checkedAt": "2026-11-29T16:58:31.911029+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "2",
+            "away": "3"
+          },
+          "FALTES": {
+            "home": "8",
+            "away": "3"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 8,
+          "away": 3
+        },
+        "header": {
+          "competition": "ALEVÍ OR 6",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ ESPORTIU MUNICIPAL ST CUGAT",
+          "dateTime": "29/11/2026 - 16:00",
+          "round": "JORNADA 10",
+          "referee1": "AGULLÓ MONTELLS, MARC",
+          "timekeeper": "RODRIGUEZ DIEZ, TATIANA",
+          "rinkDelegate": "RODRIGUEZ DIEZ, TATIANA"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "GARCES QUERALT, GERARD"
+            },
+            {
+              "role": "Delegat",
+              "name": "ARIÑO TARRAGÓ, JAVIER"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "GONZÁLEZ GONZÁLEZ, XAVIER"
+            },
+            {
+              "role": "Delegat",
+              "name": "FRUCTOS MARTINEZ, MARIA DE LA CINTA"
             }
           ]
         },
