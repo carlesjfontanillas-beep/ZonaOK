@@ -262,6 +262,7 @@ jobs:
     concurrency:
       group: zonaok-live-idp
       cancel-in-progress: false
+      queue: max
     steps:
       - uses: actions/checkout@v4
         with:
@@ -308,7 +309,7 @@ jobs:
           }
           # El cron de 5 minuts activa aquest cicle acotat. No esperar al cron
           # següent si FECAPA encara no ha publicat l'identificador.
-          deadline=$(($(date +%s) + 600))
+          deadline=$(($(date +%s) + 240))
           while [ "$(date +%s)" -lt "$deadline" ]; do
             cycle_start=$(date +%s)
             git fetch origin main

@@ -92,9 +92,9 @@ jobs:
           done
           if [ "$published" != true ]; then exit 1; fi
           # Si s'acaba de recuperar l'IDP, Classificacions ja pot resoldre el grup.
-          # One active run plus at most one waiting refresh; pending work is coalesced.
-          if waiting=$(gh run list --workflow zonaok-classificacions-auto.yml --repo "$GITHUB_REPOSITORY" --branch main --limit 30 --json status --jq '[.[] | select(.status != "completed" and .status != "in_progress")] | length') && [ "$waiting" = 0 ]; then
+          # Skip redundant refreshes: no active/queued run and at least 8 min since the last dispatch.
+          if waiting=$(gh run list --workflow zonaok-classificacions-auto.yml --repo "$GITHUB_REPOSITORY" --branch main --limit 30 --json status,createdAt --jq '[.[] | select(.status != "completed" or ((.createdAt | fromdateiso8601) > (now - 480)))] | length') && [ "$waiting" = 0 ]; then
             gh workflow run zonaok-classificacions-auto.yml --ref main -f scope=live -f publish=true || echo '::warning::Classificacions es recuperarà al cron.'
           else
-            echo "::notice::zonaok-classificacions-auto.yml: ja hi ha una execució pendent o no es pot verificar la cua; es conserva el cron."
+            echo "::notice::zonaok-classificacions-auto.yml: execució activa, en cua o recent; el cron i el supervisor recuperen els pendents."
           fi

@@ -2,7 +2,10 @@ name: ZonaOK - Supervisor de recuperacio i reintents
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/zonaok-watchdog-importacions.yml']
+    paths:
+      - '.github/workflows/zonaok-watchdog-importacions.yml'
+      - 'scripts/zonaok_watchdog.py'
+      - 'tests/test_watchdog.py'
   workflow_dispatch:
   schedule:
     - cron: '1,6,11,16,21,26,31,36,41,46,51,56 * * * *'

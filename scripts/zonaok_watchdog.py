@@ -3,17 +3,18 @@
 import json,re,subprocess,sys
 from datetime import datetime,timezone
 from pathlib import Path
-from zonaok_schedule_gate import directe_followup_count,MADRID
+from zonaok_schedule_gate import directe_followup_count,read_matches,MADRID
+from zonaok_live_finals import recent_acta_final,read_targets
 
 WORKFLOWS={
+ 'zonaok-push-events.yml':['test_scenario=scheduled_now'],
  'zonaok-auto-directe.yml':['scope=fast','publish=true'],
- 'zonaok-auto-agenda.yml':['scope=daily','publish=true'],
  'zonaok-actes-live.yml':[],
- 'zonaok-auto-actes.yml':['scope=full','publish=true'],
  'zonaok-classificacions-auto.yml':['scope=live','publish=true'],
+ 'zonaok-auto-agenda.yml':['scope=daily','publish=true'],
+ 'zonaok-auto-actes.yml':['scope=full','publish=true'],
  'jugadors-public.yml':['mode=retry'],
  'zonaok-equivalencies-fecapa.yml':[],
- 'zonaok-push-events.yml':['test_scenario=scheduled_now'],
  'zonaok-push-plan-inicial.yml':[],
 }
 FAIL={'failure','cancelled','timed_out','startup_failure','action_required','stale'}
@@ -48,7 +49,8 @@ def decide(workflow,runs,now,due=False):
         delay=(120,300,600,900)[min(consecutive-1,3)]
         if age_seconds(latest,now)<delay:return None,f'pausa de reintent {delay}s'
         return retry_args(workflow,latest),f'error {latest["databaseId"]}, nou cicle després de {delay}s'
-    if due and (not latest or age_seconds(latest,now)>=300):
+    interval=1800 if workflow=='zonaok-auto-actes.yml' else 600 if workflow in ('zonaok-actes-live.yml','zonaok-classificacions-auto.yml') else 300
+    if due and (not latest or age_seconds(latest,now)>=interval):
         return WORKFLOWS[workflow],'cicle previst no activat'
     return None,'sense error pendent'
 
@@ -59,6 +61,19 @@ def main():
     now=datetime.now(timezone.utc)
     catalog=Path('zonaok-tots-partits.json')
     due_directe=bool(directe_followup_count(catalog,now))
+    due_actes=any(recent_acta_final(r,now) and r.get('actaState')!='available' for r in read_matches(catalog))
+    try:due_classificacions=bool(read_targets())
+    except (OSError,ValueError,TypeError,KeyError) as exc:
+        print(f'::warning::Classificacions: no es pot verificar si toca actualitzar: {type(exc).__name__}',flush=True)
+        due_classificacions=False
+    due_historic=False
+    if not due_directe:
+        for p in (Path('imports/actes-recovery-state.json'),Path('imports/actes-recovery-20261101-12.json'),Path('imports/actes-recovery-20261001-31.json'),Path('imports/actes-recovery-20260901-30.json')):
+            try:
+                after=json.loads(p.read_text()).get('lastActs',{}).get('after',{})
+                due_historic |= bool(after.get('historicalUnverified',0))
+            except (OSError,ValueError,TypeError):
+                pass
     # Do not rely on an arbitrary scheduled success to prove the 10 h import ran.
     try:
         cap=json.loads(Path('imports/agenda-daily-report.json').read_text()).get('capturedAt')
@@ -67,10 +82,14 @@ def main():
         agenda_due=local.hour>=10 and (last.date()!=local.date() or last.hour<10)
     except (OSError,ValueError,TypeError,AttributeError):agenda_due=now.astimezone(MADRID).hour>=10
     errors=0
+    due_map={'zonaok-auto-directe.yml':due_directe,PUSH:due_directe,'zonaok-actes-live.yml':due_actes,'zonaok-classificacions-auto.yml':due_classificacions,'zonaok-auto-agenda.yml':agenda_due,'zonaok-auto-actes.yml':due_historic}
     for workflow in WORKFLOWS:
+        if workflow=='jugadors-public.yml' and due_directe:
+            print(f'{workflow}: repàs històric ajornat fins que acabi la finestra de partits',flush=True)
+            continue
         try:
             runs=json.loads(gh('run','list','--workflow',workflow,'--branch','main','--limit','30','--json','databaseId,status,conclusion,updatedAt,displayTitle'))
-            args,reason=decide(workflow,runs,now,due=(workflow=='zonaok-auto-directe.yml' and due_directe) or (workflow=='zonaok-auto-agenda.yml' and agenda_due))
+            args,reason=decide(workflow,runs,now,due=due_map.get(workflow,False))
             print(f'{workflow}: {reason}',flush=True)
             if args is None:continue
             # Recheck just before dispatch. Existing workflow concurrency groups

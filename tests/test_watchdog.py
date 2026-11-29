@@ -16,6 +16,15 @@ class WatchdogTest(unittest.TestCase):
         self.assertIsNone(decide('zonaok-actes-live.yml',[run(age=60)],NOW)[0])
         self.assertIsNone(decide('jugadors-public.yml',[run(conclusion='success')],NOW)[0])
         self.assertIsNotNone(decide('zonaok-auto-directe.yml',[run(conclusion='success')],NOW,True)[0])
+    def test_priority_refresh_cadence(self):
+        for workflow in ('zonaok-actes-live.yml','zonaok-classificacions-auto.yml'):
+            self.assertIsNone(decide(workflow,[run(conclusion='success',age=599)],NOW,True)[0])
+            self.assertIsNotNone(decide(workflow,[run(conclusion='success',age=600)],NOW,True)[0])
+            self.assertIsNone(decide(workflow,[run(status='pending')],NOW,True)[0])
+        self.assertIsNone(decide(PUSH,[run(conclusion='success',age=299)],NOW,True)[0])
+        self.assertIsNotNone(decide(PUSH,[run(conclusion='success',age=300)],NOW,True)[0])
+        self.assertIsNone(decide('zonaok-auto-actes.yml',[run(conclusion='success',age=1799)],NOW,True)[0])
+        self.assertIsNotNone(decide('zonaok-auto-actes.yml',[run(conclusion='success',age=1800)],NOW,True)[0])
     def test_push_production_and_no_test(self):
         title='ZonaOK Push production directe '+'a'*40+' '+'b'*40
         self.assertEqual(retry_args(PUSH,run(title=title)),['test_scenario=production','event_source=directe','before_sha='+'a'*40,'after_sha='+'b'*40])
