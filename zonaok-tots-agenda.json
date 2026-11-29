@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-11-29T15:37:43Z",
+  "publishedAt": "2026-11-29T15:41:35Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "agenda",
   "rows": [
@@ -150967,9 +150967,9 @@
       "venue": "ZONA ESPORTIVA MUNICIPAL MARIA REVERTER",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "148387",
+      "leagueId": "4779",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148387",
       "status": "FINAL",
       "round": "",
       "homeScore": 4,
@@ -151473,9 +151473,9 @@
       "venue": "PAVELLÓ DE LES CASERNES",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "150998",
+      "leagueId": "4782",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=calendar&partido=150998",
       "status": "FINAL",
       "round": "",
       "homeScore": 6,
@@ -151486,7 +151486,9 @@
       "directeUpdatedAt": "2026-11-29T15:37:38Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-11-29T15:37:38Z",
-      "finalDetectedAt": "2026-11-29T14:24:08Z"
+      "finalDetectedAt": "2026-11-29T14:24:08Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-11-29T15:37:10.868859+00:00"
     },
     {
       "iso": "2026-11-29",
@@ -151845,9 +151847,9 @@
       "venue": "POLIESPORTIU MUNICIPAL DE CALAFELL",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "150940",
+      "leagueId": "4782",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=calendar&partido=150940",
       "status": "FINAL",
       "round": "",
       "homeScore": 14,
@@ -281308,7 +281310,7 @@
       "lastAgendaAt": "2026-11-27T05:36:54Z"
     }
   ],
-  "capturedAt": "2026-11-29T15:37:43Z",
+  "capturedAt": "2026-11-29T15:41:35Z",
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
     "BARÇA": "https://sidgad.cloud/fecapa/images/logos_clubes/234.png",
