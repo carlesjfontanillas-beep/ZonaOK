@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-11-29T14:08:55.852881+00:00",
+  "capturedAt": "2026-11-29T14:25:50.674994+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -3890,8 +3890,8 @@
       "category": "2ª CATALANA FEMENINA",
       "competition": "2ª CATALANA FEMENINA",
       "leagueId": "4780",
-      "capturedAt": "2026-11-28T21:59:19.602981+00:00",
-      "standingsAt": "2026-11-28T21:59:19.602981+00:00",
+      "capturedAt": "2026-11-29T14:25:50.674994+00:00",
+      "standingsAt": "2026-11-29T14:25:50.674994+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4780&vista=clasificaciones",
       "standings": [
         {
@@ -3968,6 +3968,30 @@
         },
         {
           "pos": "4",
+          "team": "UEH BARBERÀ",
+          "teamId": "11563",
+          "teamLogo": "/fecapa/images/logos_clubes/233.png",
+          "played": "7",
+          "points": "16",
+          "gf": "33",
+          "ga": "14",
+          "difference": "19",
+          "stats": {
+            "PTS": "16",
+            "PJ": "7",
+            "PG": "5",
+            "PE": "1",
+            "PP": "1",
+            "GF": "33",
+            "GC": "14",
+            "DIF": "19",
+            "SAN": "0"
+          },
+          "shortTeam": "UEHB",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "5",
           "team": "BADIA IGUALADA FEMENÍ HCP",
           "teamId": "11711",
           "teamLogo": "/fecapa/images/logos_clubes/474.png",
@@ -3988,30 +4012,6 @@
             "SAN": "0"
           },
           "shortTeam": "IGDF",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "5",
-          "team": "UEH BARBERÀ",
-          "teamId": "11563",
-          "teamLogo": "/fecapa/images/logos_clubes/233.png",
-          "played": "6",
-          "points": "13",
-          "gf": "23",
-          "ga": "13",
-          "difference": "10",
-          "stats": {
-            "PTS": "13",
-            "PJ": "6",
-            "PG": "4",
-            "PE": "1",
-            "PP": "1",
-            "GF": "23",
-            "GC": "13",
-            "DIF": "10",
-            "SAN": "0"
-          },
-          "shortTeam": "UEHB",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -4139,20 +4139,20 @@
           "team": "FUTBOL CLUB MARTINENC",
           "teamId": "11268",
           "teamLogo": "/fecapa/images/logos_clubes/261_1.png",
-          "played": "7",
+          "played": "8",
           "points": "1",
-          "gf": "14",
-          "ga": "43",
-          "difference": "-29",
+          "gf": "15",
+          "ga": "53",
+          "difference": "-38",
           "stats": {
             "PTS": "1",
-            "PJ": "7",
+            "PJ": "8",
             "PG": "0",
             "PE": "1",
-            "PP": "6",
-            "GF": "14",
-            "GC": "43",
-            "DIF": "-29",
+            "PP": "7",
+            "GF": "15",
+            "GC": "53",
+            "DIF": "-38",
             "SAN": "0"
           },
           "shortTeam": "FCM",
@@ -6443,8 +6443,8 @@
       "category": "JÚNIOR",
       "competition": "JÚNIOR OR",
       "leagueId": "4782",
-      "capturedAt": "2026-11-28T21:59:19.602981+00:00",
-      "standingsAt": "2026-11-28T21:59:19.602981+00:00",
+      "capturedAt": "2026-11-29T14:25:50.674994+00:00",
+      "standingsAt": "2026-11-29T14:25:50.674994+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=clasificaciones",
       "standings": [
         {
@@ -6541,29 +6541,52 @@
         },
         {
           "pos": "5",
+          "team": "CP VILANOVA B",
+          "teamId": "11479",
+          "teamLogo": "/fecapa/images/logos_clubes/302.png",
+          "played": "8",
+          "points": "6",
+          "gf": "19",
+          "ga": "48",
+          "difference": "-29",
+          "stats": {
+            "PTS": "6",
+            "PJ": "8",
+            "PG": "2",
+            "PE": "0",
+            "PP": "6",
+            "GF": "19",
+            "GC": "48",
+            "DIF": "-29"
+          },
+          "shortTeam": "PVBB",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "6",
           "team": "HOQUEI BANYOLES",
           "teamId": "11583",
           "teamLogo": "/fecapa/images/logos_clubes/464.png",
-          "played": "8",
+          "played": "9",
           "points": "4",
-          "gf": "24",
-          "ga": "58",
-          "difference": "-34",
+          "gf": "29",
+          "ga": "64",
+          "difference": "-35",
           "stats": {
             "PTS": "4",
-            "PJ": "8",
+            "PJ": "9",
             "PG": "1",
             "PE": "1",
-            "PP": "6",
-            "GF": "24",
-            "GC": "58",
-            "DIF": "-34"
+            "PP": "7",
+            "GF": "29",
+            "GC": "64",
+            "DIF": "-35"
           },
           "shortTeam": "HB",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "6",
+          "pos": "7",
           "team": "GIRONA CLUB HOQUEI",
           "teamId": "11614",
           "teamLogo": "/fecapa/images/logos_clubes/312_1.png",
@@ -6583,29 +6606,6 @@
             "DIF": "-39"
           },
           "shortTeam": "GCH",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "7",
-          "team": "CP VILANOVA B",
-          "teamId": "11479",
-          "teamLogo": "/fecapa/images/logos_clubes/302.png",
-          "played": "7",
-          "points": "3",
-          "gf": "13",
-          "ga": "43",
-          "difference": "-30",
-          "stats": {
-            "PTS": "3",
-            "PJ": "7",
-            "PG": "1",
-            "PE": "0",
-            "PP": "6",
-            "GF": "13",
-            "GC": "43",
-            "DIF": "-30"
-          },
-          "shortTeam": "PVBB",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         }
       ]
@@ -28858,8 +28858,8 @@
       "competition": "BCN PREBENJAMI PLATA",
       "leagueId": "4814",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4814&vista=clasificaciones",
-      "capturedAt": "2026-11-29T12:33:09.430716+00:00",
-      "standingsAt": "2026-11-29T12:33:09.430716+00:00",
+      "capturedAt": "2026-11-29T14:25:50.674994+00:00",
+      "standingsAt": "2026-11-29T14:25:50.674994+00:00",
       "standings": [
         {
           "pos": "1",
@@ -29050,20 +29050,20 @@
           "team": "HF SANT JOSEP SANT SADURNÍ C",
           "teamId": "11807",
           "teamLogo": "/fecapa/images/logos_clubes/287.png",
-          "played": "8",
-          "points": "7",
-          "gf": "15",
-          "ga": "20",
-          "difference": "-5",
+          "played": "9",
+          "points": "10",
+          "gf": "18",
+          "ga": "22",
+          "difference": "-4",
           "stats": {
-            "PTS": "7",
-            "PJ": "8",
-            "PG": "2",
+            "PTS": "10",
+            "PJ": "9",
+            "PG": "3",
             "PE": "1",
             "PP": "5",
-            "GF": "15",
-            "GC": "20",
-            "DIF": "-5"
+            "GF": "18",
+            "GC": "22",
+            "DIF": "-4"
           },
           "shortTeam": "HFSJ",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -29073,20 +29073,20 @@
           "team": "MOLLET HC A",
           "teamId": "12196",
           "teamLogo": "/fecapa/images/logos_clubes/266_1.png",
-          "played": "7",
+          "played": "8",
           "points": "7",
-          "gf": "13",
-          "ga": "21",
-          "difference": "-8",
+          "gf": "15",
+          "ga": "24",
+          "difference": "-9",
           "stats": {
             "PTS": "7",
-            "PJ": "7",
+            "PJ": "8",
             "PG": "2",
             "PE": "1",
-            "PP": "4",
-            "GF": "13",
-            "GC": "21",
-            "DIF": "-8"
+            "PP": "5",
+            "GF": "15",
+            "GC": "24",
+            "DIF": "-9"
           },
           "shortTeam": "MHC",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -35374,8 +35374,8 @@
       "competition": "PREBENJAMÍ OR LLEIDA F1",
       "leagueId": "4833",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4833&vista=clasificaciones",
-      "capturedAt": "2026-11-29T11:36:08.730944+00:00",
-      "standingsAt": "2026-11-29T11:36:08.730944+00:00",
+      "capturedAt": "2026-11-29T14:25:50.674994+00:00",
+      "standingsAt": "2026-11-29T14:25:50.674994+00:00",
       "standings": [
         {
           "pos": "1",
@@ -35451,20 +35451,20 @@
           "team": "ANDORRA HC",
           "teamId": "12823",
           "teamLogo": "/fecapa/images/logos_clubes/428_1.png",
-          "played": "5",
-          "points": "9",
-          "gf": "9",
+          "played": "6",
+          "points": "12",
+          "gf": "13",
           "ga": "14",
-          "difference": "-5",
+          "difference": "-1",
           "stats": {
-            "PTS": "9",
-            "PJ": "5",
-            "PG": "3",
+            "PTS": "12",
+            "PJ": "6",
+            "PG": "4",
             "PE": "0",
             "PP": "2",
-            "GF": "9",
+            "GF": "13",
             "GC": "14",
-            "DIF": "-5"
+            "DIF": "-1"
           },
           "shortTeam": "HCA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -35543,20 +35543,20 @@
           "team": "PONS LLEIDA B",
           "teamId": "12229",
           "teamLogo": "/fecapa/images/logos_clubes/339.png",
-          "played": "5",
+          "played": "6",
           "points": "0",
           "gf": "2",
-          "ga": "20",
-          "difference": "-18",
+          "ga": "24",
+          "difference": "-22",
           "stats": {
             "PTS": "0",
-            "PJ": "5",
+            "PJ": "6",
             "PG": "0",
             "PE": "0",
-            "PP": "5",
+            "PP": "6",
             "GF": "2",
-            "GC": "20",
-            "DIF": "-18"
+            "GC": "24",
+            "DIF": "-22"
           },
           "shortTeam": "LEBB",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -39537,14 +39537,14 @@
     {
       "leagueId": "4780",
       "group": "2ª CATALANA FEMENINA GRUP B",
-      "team": "BADIA IGUALADA FEMENÍ HCP",
-      "shortTeam": "IGDF"
+      "team": "UEH BARBERÀ",
+      "shortTeam": "UEHB"
     },
     {
       "leagueId": "4780",
       "group": "2ª CATALANA FEMENINA GRUP B",
-      "team": "UEH BARBERÀ",
-      "shortTeam": "UEHB"
+      "team": "BADIA IGUALADA FEMENÍ HCP",
+      "shortTeam": "IGDF"
     },
     {
       "leagueId": "4780",
@@ -40161,6 +40161,12 @@
     {
       "leagueId": "4782",
       "group": "JÚNIOR OR 2",
+      "team": "CP VILANOVA B",
+      "shortTeam": "PVBB"
+    },
+    {
+      "leagueId": "4782",
+      "group": "JÚNIOR OR 2",
       "team": "HOQUEI BANYOLES",
       "shortTeam": "HB"
     },
@@ -40169,12 +40175,6 @@
       "group": "JÚNIOR OR 2",
       "team": "GIRONA CLUB HOQUEI",
       "shortTeam": "GCH"
-    },
-    {
-      "leagueId": "4782",
-      "group": "JÚNIOR OR 2",
-      "team": "CP VILANOVA B",
-      "shortTeam": "PVBB"
     },
     {
       "leagueId": "4782",
