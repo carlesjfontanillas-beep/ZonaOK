@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-11-29T12:27:24.878392+00:00",
+  "capturedAt": "2026-11-29T12:33:09.430716+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -4189,8 +4189,8 @@
       "category": "3ª CATALANA",
       "competition": "3ª CATALANA",
       "leagueId": "4781",
-      "capturedAt": "2026-11-28T21:59:19.602981+00:00",
-      "standingsAt": "2026-11-28T21:59:19.602981+00:00",
+      "capturedAt": "2026-11-29T12:33:09.430716+00:00",
+      "standingsAt": "2026-11-29T12:33:09.430716+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=clasificaciones",
       "standings": [
         {
@@ -4438,19 +4438,19 @@
           "team": "CLUB HOQUEI VILASSAR",
           "teamId": "11921",
           "teamLogo": "/fecapa/images/logos_clubes/303_1.png",
-          "played": "9",
-          "points": "9",
-          "gf": "42",
-          "ga": "39",
+          "played": "10",
+          "points": "10",
+          "gf": "47",
+          "ga": "44",
           "difference": "3",
           "stats": {
-            "PTS": "9",
-            "PJ": "9",
+            "PTS": "10",
+            "PJ": "10",
             "PG": "3",
-            "PE": "0",
+            "PE": "1",
             "PP": "6",
-            "GF": "42",
-            "GC": "39",
+            "GF": "47",
+            "GC": "44",
             "DIF": "3",
             "SAN": "0"
           },
@@ -4486,19 +4486,19 @@
           "team": "SANT JOSEP DE BADALONA",
           "teamId": "11391",
           "teamLogo": "/fecapa/images/logos_clubes/286_1.png",
-          "played": "9",
-          "points": "8",
-          "gf": "36",
-          "ga": "44",
+          "played": "10",
+          "points": "9",
+          "gf": "41",
+          "ga": "49",
           "difference": "-8",
           "stats": {
-            "PTS": "8",
-            "PJ": "9",
+            "PTS": "9",
+            "PJ": "10",
             "PG": "2",
-            "PE": "2",
+            "PE": "3",
             "PP": "5",
-            "GF": "36",
-            "GC": "44",
+            "GF": "41",
+            "GC": "49",
             "DIF": "-8",
             "SAN": "0"
           },
@@ -24261,8 +24261,8 @@
       "category": "MINIFEM 2ª FASE",
       "competition": "MINIFEM 2ª FASE",
       "leagueId": "4808",
-      "capturedAt": "2026-11-28T21:59:19.602981+00:00",
-      "standingsAt": "2026-11-28T21:59:19.602981+00:00",
+      "capturedAt": "2026-11-29T12:33:09.430716+00:00",
+      "standingsAt": "2026-11-29T12:33:09.430716+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4808&vista=clasificaciones",
       "standings": [
         {
@@ -24291,30 +24291,6 @@
         },
         {
           "pos": "2",
-          "team": "FISIOCLUB IGUALADA FEMENÍ HCP",
-          "teamId": "11723",
-          "teamLogo": "/fecapa/images/logos_clubes/474.png",
-          "played": "2",
-          "points": "6",
-          "gf": "7",
-          "ga": "1",
-          "difference": "6",
-          "stats": {
-            "PTS": "6",
-            "PJ": "2",
-            "PG": "2",
-            "PE": "0",
-            "PP": "0",
-            "GF": "7",
-            "GC": "1",
-            "DIF": "6",
-            "SAN": "0"
-          },
-          "shortTeam": "IGDF",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "3",
           "team": "CLUB HOQUEI MOLLERUSSA",
           "teamId": "11671",
           "teamLogo": "/fecapa/images/logos_clubes/340_1.png",
@@ -24335,6 +24311,30 @@
             "SAN": "0"
           },
           "shortTeam": "CHM",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "3",
+          "team": "FISIOCLUB IGUALADA FEMENÍ HCP",
+          "teamId": "11723",
+          "teamLogo": "/fecapa/images/logos_clubes/474.png",
+          "played": "2",
+          "points": "6",
+          "gf": "7",
+          "ga": "1",
+          "difference": "6",
+          "stats": {
+            "PTS": "6",
+            "PJ": "2",
+            "PG": "2",
+            "PE": "0",
+            "PP": "0",
+            "GF": "7",
+            "GC": "1",
+            "DIF": "6",
+            "SAN": "0"
+          },
+          "shortTeam": "IGDF",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -24387,26 +24387,26 @@
         },
         {
           "pos": "6",
-          "team": "CPI LA SAGRERA",
-          "teamId": "11908",
-          "teamLogo": "/fecapa/images/logos_clubes/398.png",
+          "team": "ROTOTANK BIGUES I RIELLS",
+          "teamId": "11501",
+          "teamLogo": "/fecapa/images/logos_clubes/236.gif",
           "played": "3",
           "points": "3",
-          "gf": "6",
+          "gf": "5",
           "ga": "8",
-          "difference": "-2",
+          "difference": "-3",
           "stats": {
             "PTS": "3",
             "PJ": "3",
             "PG": "1",
             "PE": "0",
             "PP": "2",
-            "GF": "6",
+            "GF": "5",
             "GC": "8",
-            "DIF": "-2",
+            "DIF": "-3",
             "SAN": "0"
           },
-          "shortTeam": "CPI",
+          "shortTeam": "BIR",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -24435,26 +24435,26 @@
         },
         {
           "pos": "8",
-          "team": "ROTOTANK BIGUES I RIELLS",
-          "teamId": "11501",
-          "teamLogo": "/fecapa/images/logos_clubes/236.gif",
-          "played": "2",
-          "points": "0",
-          "gf": "2",
-          "ga": "7",
-          "difference": "-5",
+          "team": "CPI LA SAGRERA",
+          "teamId": "11908",
+          "teamLogo": "/fecapa/images/logos_clubes/398.png",
+          "played": "4",
+          "points": "3",
+          "gf": "7",
+          "ga": "11",
+          "difference": "-4",
           "stats": {
-            "PTS": "0",
-            "PJ": "2",
-            "PG": "0",
+            "PTS": "3",
+            "PJ": "4",
+            "PG": "1",
             "PE": "0",
-            "PP": "2",
-            "GF": "2",
-            "GC": "7",
-            "DIF": "-5",
+            "PP": "3",
+            "GF": "7",
+            "GC": "11",
+            "DIF": "-4",
             "SAN": "0"
           },
-          "shortTeam": "BIR",
+          "shortTeam": "CPI",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -28858,28 +28858,28 @@
       "competition": "BCN PREBENJAMI PLATA",
       "leagueId": "4814",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4814&vista=clasificaciones",
-      "capturedAt": "2026-11-28T21:59:19.602981+00:00",
-      "standingsAt": "2026-11-28T21:59:19.602981+00:00",
+      "capturedAt": "2026-11-29T12:33:09.430716+00:00",
+      "standingsAt": "2026-11-29T12:33:09.430716+00:00",
       "standings": [
         {
           "pos": "1",
           "team": "RIBES CP A",
           "teamId": "12006",
           "teamLogo": "/fecapa/images/logos_clubes/277_2.png",
-          "played": "9",
-          "points": "25",
-          "gf": "34",
+          "played": "10",
+          "points": "28",
+          "gf": "38",
           "ga": "8",
-          "difference": "26",
+          "difference": "30",
           "stats": {
-            "PTS": "25",
-            "PJ": "9",
-            "PG": "8",
+            "PTS": "28",
+            "PJ": "10",
+            "PG": "9",
             "PE": "1",
             "PP": "0",
-            "GF": "34",
+            "GF": "38",
             "GC": "8",
-            "DIF": "26"
+            "DIF": "30"
           },
           "shortTeam": "RCP",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -29096,20 +29096,20 @@
           "team": "CH RIPOLLET B",
           "teamId": "12444",
           "teamLogo": "/fecapa/images/logos_clubes/278.gif",
-          "played": "8",
+          "played": "9",
           "points": "6",
           "gf": "11",
-          "ga": "25",
-          "difference": "-14",
+          "ga": "29",
+          "difference": "-18",
           "stats": {
             "PTS": "6",
-            "PJ": "8",
+            "PJ": "9",
             "PG": "2",
             "PE": "0",
-            "PP": "6",
+            "PP": "7",
             "GF": "11",
-            "GC": "25",
-            "DIF": "-14"
+            "GC": "29",
+            "DIF": "-18"
           },
           "shortTeam": "CHR",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -35017,8 +35017,8 @@
       "category": "PREBENJAMÍ PLATA GIRONA",
       "competition": "PREBENJAMÍ PLATA GIRONA",
       "leagueId": "4825",
-      "capturedAt": "2026-11-29T11:32:25.295081+00:00",
-      "standingsAt": "2026-11-29T11:32:25.295081+00:00",
+      "capturedAt": "2026-11-29T12:33:09.430716+00:00",
+      "standingsAt": "2026-11-29T12:33:09.430716+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4825&vista=clasificaciones",
       "standings": [
         {
@@ -35046,6 +35046,29 @@
         },
         {
           "pos": "2",
+          "team": "HOQUEI CLUB RIPOLL",
+          "teamId": "11593",
+          "teamLogo": "/fecapa/images/logos_clubes/319_4.png",
+          "played": "9",
+          "points": "21",
+          "gf": "30",
+          "ga": "11",
+          "difference": "19",
+          "stats": {
+            "PTS": "21",
+            "PJ": "9",
+            "PG": "7",
+            "PE": "0",
+            "PP": "2",
+            "GF": "30",
+            "GC": "11",
+            "DIF": "19"
+          },
+          "shortTeam": "HCR",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "3",
           "team": "GIRONA CLUB HOQUEI B",
           "teamId": "11620",
           "teamLogo": "/fecapa/images/logos_clubes/312_1.png",
@@ -35065,29 +35088,6 @@
             "DIF": "18"
           },
           "shortTeam": "GCHB",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "3",
-          "team": "HOQUEI CLUB RIPOLL",
-          "teamId": "11593",
-          "teamLogo": "/fecapa/images/logos_clubes/319_4.png",
-          "played": "8",
-          "points": "18",
-          "gf": "26",
-          "ga": "11",
-          "difference": "15",
-          "stats": {
-            "PTS": "18",
-            "PJ": "8",
-            "PG": "6",
-            "PE": "0",
-            "PP": "2",
-            "GF": "26",
-            "GC": "11",
-            "DIF": "15"
-          },
-          "shortTeam": "HCR",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -35348,20 +35348,20 @@
           "team": "CP CALDES C",
           "teamId": "11738",
           "teamLogo": "/fecapa/images/logos_clubes/308.png",
-          "played": "6",
+          "played": "7",
           "points": "0",
           "gf": "3",
-          "ga": "23",
-          "difference": "-20",
+          "ga": "27",
+          "difference": "-24",
           "stats": {
             "PTS": "0",
-            "PJ": "6",
+            "PJ": "7",
             "PG": "0",
             "PE": "0",
-            "PP": "6",
+            "PP": "7",
             "GF": "3",
-            "GC": "23",
-            "DIF": "-20"
+            "GC": "27",
+            "DIF": "-24"
           },
           "shortTeam": "CPCC",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -44559,14 +44559,14 @@
     {
       "leagueId": "4808",
       "group": "MINIFEM 2ª FASE",
-      "team": "FISIOCLUB IGUALADA FEMENÍ HCP",
-      "shortTeam": "IGDF"
+      "team": "CLUB HOQUEI MOLLERUSSA",
+      "shortTeam": "CHM"
     },
     {
       "leagueId": "4808",
       "group": "MINIFEM 2ª FASE",
-      "team": "CLUB HOQUEI MOLLERUSSA",
-      "shortTeam": "CHM"
+      "team": "FISIOCLUB IGUALADA FEMENÍ HCP",
+      "shortTeam": "IGDF"
     },
     {
       "leagueId": "4808",
@@ -44583,8 +44583,8 @@
     {
       "leagueId": "4808",
       "group": "MINIFEM 2ª FASE",
-      "team": "CPI LA SAGRERA",
-      "shortTeam": "CPI"
+      "team": "ROTOTANK BIGUES I RIELLS",
+      "shortTeam": "BIR"
     },
     {
       "leagueId": "4808",
@@ -44595,8 +44595,8 @@
     {
       "leagueId": "4808",
       "group": "MINIFEM 2ª FASE",
-      "team": "ROTOTANK BIGUES I RIELLS",
-      "shortTeam": "BIR"
+      "team": "CPI LA SAGRERA",
+      "shortTeam": "CPI"
     },
     {
       "leagueId": "4808",
@@ -47175,14 +47175,14 @@
     {
       "leagueId": "4825",
       "group": "PREBENJAMÍ PLATA GIRONA",
-      "team": "GIRONA CLUB HOQUEI B",
-      "shortTeam": "GCHB"
+      "team": "HOQUEI CLUB RIPOLL",
+      "shortTeam": "HCR"
     },
     {
       "leagueId": "4825",
       "group": "PREBENJAMÍ PLATA GIRONA",
-      "team": "HOQUEI CLUB RIPOLL",
-      "shortTeam": "HCR"
+      "team": "GIRONA CLUB HOQUEI B",
+      "shortTeam": "GCHB"
     },
     {
       "leagueId": "4825",
