@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-11-29T15:55:37Z",
+  "publishedAt": "2026-11-29T15:59:57Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "agenda",
   "rows": [
@@ -150363,7 +150363,9 @@
       "directeUpdatedAt": "2026-11-29T15:54:45Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-11-29T15:54:45Z",
-      "finalDetectedAt": "2026-11-29T13:10:36Z"
+      "finalDetectedAt": "2026-11-29T13:10:36Z",
+      "actaCheckedAt": "2026-11-29T15:57:59.876871+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-11-29",
@@ -150582,9 +150584,9 @@
       "venue": "ANNEX POLIESPORTIU VILAFRANCA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "155587",
+      "leagueId": "4811",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4811&vista=calendar&partido=155587",
       "status": "FINAL",
       "round": "",
       "homeScore": 4,
@@ -150595,7 +150597,9 @@
       "directeUpdatedAt": "2026-11-29T15:54:45Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-11-29T15:54:45Z",
-      "finalDetectedAt": "2026-11-29T12:48:16Z"
+      "finalDetectedAt": "2026-11-29T12:48:16Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-11-29T15:57:53.189228+00:00"
     },
     {
       "iso": "2026-11-29",
@@ -151429,9 +151433,9 @@
       "venue": "CLUB ESPORTIU NOIA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "159747",
+      "leagueId": "4807",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4807&vista=calendar&partido=159747",
       "status": "FINAL",
       "round": "",
       "homeScore": 4,
@@ -151442,7 +151446,9 @@
       "directeUpdatedAt": "2026-11-29T15:54:45Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-11-29T15:54:45Z",
-      "finalDetectedAt": "2026-11-29T13:56:11Z"
+      "finalDetectedAt": "2026-11-29T13:56:11Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-11-29T15:57:46.999786+00:00"
     },
     {
       "iso": "2026-11-29",
@@ -281326,7 +281332,7 @@
       "lastAgendaAt": "2026-11-27T05:36:54Z"
     }
   ],
-  "capturedAt": "2026-11-29T15:55:37Z",
+  "capturedAt": "2026-11-29T15:59:57Z",
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
     "BARÇA": "https://sidgad.cloud/fecapa/images/logos_clubes/234.png",
