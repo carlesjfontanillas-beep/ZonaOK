@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-11-29T14:42:29.038795+00:00",
+  "capturedAt": "2026-11-29T15:04:54.942336+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -1615,8 +1615,8 @@
       "category": "1ª CATALANA FEMENINA",
       "competition": "1ª CATALANA FEMENINA",
       "leagueId": "4778",
-      "capturedAt": "2026-11-29T13:01:12.926978+00:00",
-      "standingsAt": "2026-11-29T13:01:12.926978+00:00",
+      "capturedAt": "2026-11-29T15:04:54.942336+00:00",
+      "standingsAt": "2026-11-29T15:04:54.942336+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4778&vista=clasificaciones",
       "standings": [
         {
@@ -1782,6 +1782,29 @@
         },
         {
           "pos": "8",
+          "team": "FENIE ENERGIA CERDANYOLA CCH",
+          "teamId": "11939",
+          "teamLogo": "/fecapa/images/logos_clubes/244.png",
+          "played": "8",
+          "points": "11",
+          "gf": "24",
+          "ga": "17",
+          "difference": "7",
+          "stats": {
+            "PTS": "11",
+            "PJ": "8",
+            "PG": "3",
+            "PE": "2",
+            "PP": "3",
+            "GF": "24",
+            "GC": "17",
+            "DIF": "7"
+          },
+          "shortTeam": "CCH",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "9",
           "team": "REUS DEPORTIU",
           "teamId": "12338",
           "teamLogo": "/fecapa/images/logos_clubes/328_2.png",
@@ -1804,7 +1827,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "9",
+          "pos": "10",
           "team": "VICIO PHC SANT CUGAT",
           "teamId": "12293",
           "teamLogo": "/fecapa/images/logos_clubes/282.png",
@@ -1824,29 +1847,6 @@
             "DIF": "-8"
           },
           "shortTeam": "PHSC",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "10",
-          "team": "FENIE ENERGIA CERDANYOLA CCH",
-          "teamId": "11939",
-          "teamLogo": "/fecapa/images/logos_clubes/244.png",
-          "played": "7",
-          "points": "8",
-          "gf": "19",
-          "ga": "17",
-          "difference": "2",
-          "stats": {
-            "PTS": "8",
-            "PJ": "7",
-            "PG": "2",
-            "PE": "2",
-            "PP": "3",
-            "GF": "19",
-            "GC": "17",
-            "DIF": "2"
-          },
-          "shortTeam": "CCH",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -1900,20 +1900,20 @@
           "team": "FUTBOL CLUB MARTINENC",
           "teamId": "11269",
           "teamLogo": "/fecapa/images/logos_clubes/261_1.png",
-          "played": "7",
+          "played": "8",
           "points": "3",
           "gf": "8",
-          "ga": "33",
-          "difference": "-25",
+          "ga": "38",
+          "difference": "-30",
           "stats": {
             "PTS": "3",
-            "PJ": "7",
+            "PJ": "8",
             "PG": "1",
             "PE": "0",
-            "PP": "6",
+            "PP": "7",
             "GF": "8",
-            "GC": "33",
-            "DIF": "-25"
+            "GC": "38",
+            "DIF": "-30"
           },
           "shortTeam": "FCM",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -38991,6 +38991,12 @@
     {
       "leagueId": "4778",
       "group": "1ª CATALANA FEMENINA GRUP A",
+      "team": "FENIE ENERGIA CERDANYOLA CCH",
+      "shortTeam": "CCH"
+    },
+    {
+      "leagueId": "4778",
+      "group": "1ª CATALANA FEMENINA GRUP A",
       "team": "REUS DEPORTIU",
       "shortTeam": "RD"
     },
@@ -38999,12 +39005,6 @@
       "group": "1ª CATALANA FEMENINA GRUP A",
       "team": "VICIO PHC SANT CUGAT",
       "shortTeam": "PHSC"
-    },
-    {
-      "leagueId": "4778",
-      "group": "1ª CATALANA FEMENINA GRUP A",
-      "team": "FENIE ENERGIA CERDANYOLA CCH",
-      "shortTeam": "CCH"
     },
     {
       "leagueId": "4778",
