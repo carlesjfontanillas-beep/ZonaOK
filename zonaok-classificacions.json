@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-11-29T18:46:55.363310+00:00",
+  "capturedAt": "2026-11-29T18:55:17.653710+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -4979,8 +4979,8 @@
       "category": "3ª CATALANA",
       "competition": "3ª CATALANA",
       "leagueId": "4781",
-      "capturedAt": "2026-11-29T17:22:35.408492+00:00",
-      "standingsAt": "2026-11-29T17:22:35.408492+00:00",
+      "capturedAt": "2026-11-29T18:55:17.653710+00:00",
+      "standingsAt": "2026-11-29T18:55:17.653710+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=clasificaciones",
       "standings": [
         {
@@ -5249,50 +5249,50 @@
         },
         {
           "pos": "12",
-          "team": "CLUB HOQUEI PRAT",
-          "teamId": "12144",
-          "teamLogo": "/fecapa/images/logos_clubes/275.png",
-          "played": "7",
+          "team": "CH MATARÓ",
+          "teamId": "11870",
+          "teamLogo": "/fecapa/images/logos_clubes/263.PNG",
+          "played": "8",
           "points": "6",
-          "gf": "28",
-          "ga": "37",
-          "difference": "-9",
+          "gf": "29",
+          "ga": "55",
+          "difference": "-26",
           "stats": {
             "PTS": "6",
-            "PJ": "7",
+            "PJ": "8",
             "PG": "2",
             "PE": "0",
-            "PP": "5",
-            "GF": "28",
-            "GC": "37",
-            "DIF": "-9",
+            "PP": "6",
+            "GF": "29",
+            "GC": "55",
+            "DIF": "-26",
             "SAN": "0"
           },
-          "shortTeam": "CHP",
+          "shortTeam": "CHM",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
           "pos": "13",
-          "team": "CH MATARÓ",
-          "teamId": "11870",
-          "teamLogo": "/fecapa/images/logos_clubes/263.PNG",
-          "played": "7",
-          "points": "3",
-          "gf": "21",
-          "ga": "50",
-          "difference": "-29",
+          "team": "CLUB HOQUEI PRAT",
+          "teamId": "12144",
+          "teamLogo": "/fecapa/images/logos_clubes/275.png",
+          "played": "8",
+          "points": "6",
+          "gf": "33",
+          "ga": "45",
+          "difference": "-12",
           "stats": {
-            "PTS": "3",
-            "PJ": "7",
-            "PG": "1",
+            "PTS": "6",
+            "PJ": "8",
+            "PG": "2",
             "PE": "0",
             "PP": "6",
-            "GF": "21",
-            "GC": "50",
-            "DIF": "-29",
+            "GF": "33",
+            "GC": "45",
+            "DIF": "-12",
             "SAN": "0"
           },
-          "shortTeam": "CHM",
+          "shortTeam": "CHP",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         }
       ]
@@ -7821,8 +7821,8 @@
       "category": "JÚNIOR",
       "competition": "JÚNIOR PLATA",
       "leagueId": "4783",
-      "capturedAt": "2026-11-29T13:57:44.814733+00:00",
-      "standingsAt": "2026-11-29T13:57:44.814733+00:00",
+      "capturedAt": "2026-11-29T18:55:17.653710+00:00",
+      "standingsAt": "2026-11-29T18:55:17.653710+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4783&vista=clasificaciones",
       "standings": [
         {
@@ -8019,6 +8019,30 @@
         },
         {
           "pos": "9",
+          "team": "CH LLORET CAFÈS CORNELLÀ",
+          "teamId": "11194",
+          "teamLogo": "/fecapa/images/logos_clubes/313_1.png",
+          "played": "10",
+          "points": "12",
+          "gf": "38",
+          "ga": "47",
+          "difference": "-9",
+          "stats": {
+            "PTS": "12",
+            "PJ": "10",
+            "PG": "4",
+            "PE": "0",
+            "PP": "6",
+            "GF": "38",
+            "GC": "47",
+            "DIF": "-9",
+            "SAN": "0"
+          },
+          "shortTeam": "LLO",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "10",
           "team": "SE LA SALLE BONANOVA",
           "teamId": "11830",
           "teamLogo": "/fecapa/images/logos_clubes/727.png",
@@ -8039,30 +8063,6 @@
             "SAN": "0"
           },
           "shortTeam": "LSB",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "10",
-          "team": "CH LLORET CAFÈS CORNELLÀ",
-          "teamId": "11194",
-          "teamLogo": "/fecapa/images/logos_clubes/313_1.png",
-          "played": "9",
-          "points": "9",
-          "gf": "31",
-          "ga": "46",
-          "difference": "-15",
-          "stats": {
-            "PTS": "9",
-            "PJ": "9",
-            "PG": "3",
-            "PE": "0",
-            "PP": "6",
-            "GF": "31",
-            "GC": "46",
-            "DIF": "-15",
-            "SAN": "0"
-          },
-          "shortTeam": "LLO",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -8118,20 +8118,20 @@
           "team": "SANT JOSEP DE BADALONA",
           "teamId": "11389",
           "teamLogo": "/fecapa/images/logos_clubes/286_1.png",
-          "played": "8",
+          "played": "9",
           "points": "0",
-          "gf": "19",
-          "ga": "52",
-          "difference": "-33",
+          "gf": "20",
+          "ga": "59",
+          "difference": "-39",
           "stats": {
             "PTS": "0",
-            "PJ": "8",
+            "PJ": "9",
             "PG": "0",
             "PE": "0",
-            "PP": "8",
-            "GF": "19",
-            "GC": "52",
-            "DIF": "-33",
+            "PP": "9",
+            "GF": "20",
+            "GC": "59",
+            "DIF": "-39",
             "SAN": "0"
           },
           "shortTeam": "SJB",
@@ -39849,14 +39849,14 @@
     {
       "leagueId": "4781",
       "group": "3ª CATALANA GRUP C",
-      "team": "CLUB HOQUEI PRAT",
-      "shortTeam": "CHP"
+      "team": "CH MATARÓ",
+      "shortTeam": "CHM"
     },
     {
       "leagueId": "4781",
       "group": "3ª CATALANA GRUP C",
-      "team": "CH MATARÓ",
-      "shortTeam": "CHM"
+      "team": "CLUB HOQUEI PRAT",
+      "shortTeam": "CHP"
     },
     {
       "leagueId": "4781",
@@ -40521,14 +40521,14 @@
     {
       "leagueId": "4783",
       "group": "JÚNIOR PLATA 2",
-      "team": "SE LA SALLE BONANOVA",
-      "shortTeam": "LSB"
+      "team": "CH LLORET CAFÈS CORNELLÀ",
+      "shortTeam": "LLO"
     },
     {
       "leagueId": "4783",
       "group": "JÚNIOR PLATA 2",
-      "team": "CH LLORET CAFÈS CORNELLÀ",
-      "shortTeam": "LLO"
+      "team": "SE LA SALLE BONANOVA",
+      "shortTeam": "LSB"
     },
     {
       "leagueId": "4783",
