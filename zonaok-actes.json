@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-29T17:08:50Z",
+  "generatedAt": "2026-11-29T17:10:53Z",
   "source": "FECAPA-PLAYWRIGHT",
   "fixtures": [
     {
@@ -56218,6 +56218,15 @@
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4805&vista=calendar&partido=157559"
     },
     {
+      "league": "4787",
+      "id": "158013",
+      "iso": "2026-11-29",
+      "time": "16:00",
+      "home": "TRANSLOP ALCAÑIZ CLUB PATIN",
+      "away": "CLUB HOQUEI CADÍ",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4787&vista=calendar&partido=158013"
+    },
+    {
       "league": "4810",
       "id": "154591",
       "iso": "2026-11-29",
@@ -56252,6 +56261,15 @@
       "home": "CLUB HOQUEI VILA-SECA C",
       "away": "IGUALADA HC B",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=151892"
+    },
+    {
+      "league": "4787",
+      "id": "158018",
+      "iso": "2026-11-29",
+      "time": "16:15",
+      "home": "CP RIUDOMS C",
+      "away": "HOQUEI MOLLERUSSA-TÀRREGA B",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4787&vista=calendar&partido=158018"
     },
     {
       "league": "4784",
@@ -56297,6 +56315,24 @@
       "home": "FUTBOL CLUB MARTINENC A",
       "away": "JOIERIA MONER SANT RAMON B",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152175"
+    },
+    {
+      "league": "4785",
+      "id": "150560",
+      "iso": "2026-11-29",
+      "time": "16:30",
+      "home": "ROTOTANK BIGUES I RIELLS",
+      "away": "CP BLANES A",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar&partido=150560"
+    },
+    {
+      "league": "4785",
+      "id": "150441",
+      "iso": "2026-11-29",
+      "time": "16:45",
+      "home": "CLUB HOQUEI PRAT B",
+      "away": "HOQUEI CLARET",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar&partido=150441"
     }
   ]
 }
