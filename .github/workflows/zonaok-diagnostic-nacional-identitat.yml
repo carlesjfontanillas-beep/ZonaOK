@@ -57,6 +57,21 @@ jobs:
                       await page.wait_for_timeout(2000)
                       cards=await page.evaluate("""() => [...document.querySelectorAll('#sidgad-seccion-partidos .sidgad-partido-fila')].filter(e=>/NACIONAL CATALANA/i.test(e.closest('.sidgad-liga-grupo')?.querySelector('.sidgad-liga-header-separador')?.innerText||'')&&/29\\/11/.test(e.innerText||e.textContent)).map(e=>({header:e.closest('.sidgad-liga-grupo')?.querySelector('.sidgad-liga-header-separador')?.innerText,html:e.outerHTML.slice(0,8000)})).slice(0,10)""")
                       print('DIRECTE_AVUI',json.dumps(cards,ensure_ascii=False))
+                      # Identity proved by official calendar logo pair, ordered home/away, exact NC league and kickoff.
+                      target=page.locator('#sidgad-seccion-partidos button.sidgad-partido-fila').filter(has=page.locator('.sidgad-local img[alt="PHSC"]')).filter(has=page.locator('.sidgad-visitante img[alt="CADÍ"]')).filter(has=page.locator('.sidgad-local .sidgad-equipo-sub',has_text='29/11 12:00'))
+                      print('BOTONS_SANT_CUGAT_CADI',await target.count())
+                      if await target.count()==1:
+                          row=await target.evaluate("""b=>({home:b.querySelector('.sidgad-local img')?.src,away:b.querySelector('.sidgad-visitante img')?.src,header:b.closest('.sidgad-liga-grupo')?.querySelector('.sidgad-liga-header-separador')?.innerText,status:b.querySelector('.sidgad-estado-directo,.sidgad-status-tag')?.innerText})""")
+                          print('IDENTITAT_BOTO',json.dumps(row,ensure_ascii=False))
+                          if row['home'].endswith('/282.png') and row['away'].endswith('/337_2.png') and row['header'].startswith('NACIONAL CATALANA MASCULINA'):
+                              await target.evaluate('(b)=>b.click()')
+                              await page.wait_for_timeout(1800)
+                              print('MODAL_BOTO',json.dumps(await page.evaluate("""() => ({url:location.href,dialogs:[...document.querySelectorAll('.sidgad-match-modal,[role=dialog],.modal')].filter(e=>e.getBoundingClientRect().width>0).map(e=>({class:e.className,title:e.querySelector('h2,h3,.sidgad-modal-title')?.innerText,status:[...e.querySelectorAll('.sidgad-modal-status')].map(x=>x.innerText),buttons:[...e.querySelectorAll('button')].map(b=>({label:b.innerText,controls:b.getAttribute('aria-controls')})).slice(0,20),text:(e.innerText||'').slice(0,400)}))})"""),ensure_ascii=False))
+                              panel=page.locator('.sidgad-match-modal:visible [aria-controls="sidgad-ficha-incidencias"]')
+                              if await panel.count()==1:
+                                  await panel.evaluate('(b)=>b.click()')
+                                  await page.wait_for_timeout(1800)
+                                  print('INCIDENCIES_BOTO',json.dumps(await page.evaluate("""() => {let p=document.querySelector('#sidgad-ficha-incidencias');let t=p?.innerText||'';return {panel:!!p,length:t.length,goals:(t.match(/\\bGOL\\b/g)||[]).length,cards:(t.match(/TARGETA|TARJETA/g)||[]).length}}""")))
                       await page.close()
                   finally:await browser.close()
           asyncio.run(main())
