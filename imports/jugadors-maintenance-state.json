@@ -433152,7 +433152,7 @@
     "4779|148201": {
       "status": "pending",
       "fingerprint": "[4,5,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148201\"]",
-      "checkedAt": "2026-11-29T18:01:51.317096+00:00",
+      "checkedAt": "2026-11-29T18:11:03.871708+00:00",
       "statsAttemptRevision": 4
     },
     "4779|148202": {
@@ -433311,7 +433311,7 @@
     "4779|148204": {
       "status": "pending",
       "fingerprint": "[1,10,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148204\"]",
-      "checkedAt": "2026-11-29T18:01:58.090620+00:00",
+      "checkedAt": "2026-11-29T18:11:11.018116+00:00",
       "statsAttemptRevision": 4
     },
     "4779|148383": {
@@ -447784,7 +447784,7 @@
     "4784|151838": {
       "status": "pending",
       "fingerprint": "[2,6,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151838\"]",
-      "checkedAt": "2026-11-29T18:01:31.521655+00:00",
+      "checkedAt": "2026-11-29T18:10:44.014678+00:00",
       "statsAttemptRevision": 4
     },
     "4786|152005": {
@@ -448613,7 +448613,7 @@
     "4786|152228": {
       "status": "pending",
       "fingerprint": "[1,0,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152228\"]",
-      "checkedAt": "2026-11-29T18:01:25.199929+00:00",
+      "checkedAt": "2026-11-29T18:10:37.181733+00:00",
       "statsAttemptRevision": 4
     },
     "4789|152956": {
@@ -449230,7 +449230,7 @@
     "4781|153664": {
       "status": "pending",
       "fingerprint": "[3,2,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153664\"]",
-      "checkedAt": "2026-11-29T18:01:19.581768+00:00",
+      "checkedAt": "2026-11-29T18:10:30.516718+00:00",
       "statsAttemptRevision": 4
     },
     "4781|153843": {
@@ -470044,7 +470044,7 @@
     "4782|150940": {
       "status": "pending",
       "fingerprint": "[14,1,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=calendar&partido=150940\"]",
-      "checkedAt": "2026-11-29T18:01:16.661525+00:00",
+      "checkedAt": "2026-11-29T18:10:10.642333+00:00",
       "statsAttemptRevision": 4
     },
     "4782|150998": {
@@ -474482,6 +474482,236 @@
           {
             "period": "TOTAL",
             "score": "4-1",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4802|159436": {
+      "status": "verified",
+      "fingerprint": "[4,1,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4802&vista=calendar&partido=159436\"]",
+      "checkedAt": "2026-11-29T18:09:57.554338+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "4",
+            "away": "1"
+          },
+          "FALTES": {
+            "home": "5",
+            "away": "5"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 5,
+          "away": 5
+        },
+        "header": {
+          "competition": "FEM 15 OR",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ ST.HIPÒLIT DE VOLTREGÀ",
+          "dateTime": "29/11/2026 - 17:45",
+          "round": "JORNADA 10",
+          "referee1": "AMENÓS DOMÉNECH, SERGI",
+          "rinkDelegate": "Meritxell Casellas"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "BOSCH MAS, ANNA"
+            },
+            {
+              "role": "2n entrenador",
+              "name": "BOSCH MAS, ALEXIA"
+            },
+            {
+              "role": "Delegat",
+              "name": "MOTOS COSTA, ANNA"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "SANCHEZ MONTESINOS, ALBERT"
+            },
+            {
+              "role": "Delegat",
+              "name": "MALLA PUIGDOMENECH, ESTHER"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "4-1",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4802|159428": {
+      "status": "verified",
+      "fingerprint": "[0,7,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4802&vista=calendar&partido=159428\"]",
+      "checkedAt": "2026-11-29T18:09:50.925104+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "0",
+            "away": "7"
+          },
+          "FALTES": {
+            "home": "7",
+            "away": "5"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 7,
+          "away": 5
+        },
+        "header": {
+          "competition": "FEM 15 OR",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ ST.HIPÒLIT DE VOLTREGÀ",
+          "dateTime": "29/11/2026 - 16:30",
+          "round": "JORNADA 10",
+          "referee1": "MONTOYA ROCA, IVETTE",
+          "rinkDelegate": "RIBAS VENTURA, ELISENDA"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "BOSCH MAS, ALEXIA"
+            },
+            {
+              "role": "Delegat",
+              "name": "YEBRA ROYO, MARTA TERESA"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "BOSCH MAS, ANNA"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "XICOTA HERNANDEZ, CONRAD"
+            },
+            {
+              "role": "Delegat",
+              "name": "MATA CUSINE, MERITXELL"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "0-7",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4833|163426": {
+      "status": "verified",
+      "fingerprint": "[0,4,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4833&vista=calendar&partido=163426\"]",
+      "checkedAt": "2026-11-29T18:10:04.178867+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "0",
+            "away": "4"
+          },
+          "FALTES": {
+            "home": "5",
+            "away": "5"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 5,
+          "away": 5
+        },
+        "header": {
+          "competition": "PREBENJAMÍ OR LLEIDA F1",
+          "season": "2026/2027",
+          "venue": "PAVELLO MUNICIPAL ONZE DE SETEMBRE",
+          "dateTime": "29/11/2026 - 14:00",
+          "round": "JORNADA 6",
+          "referee1": "SANS BONVEHÍ, ALBERT",
+          "rinkDelegate": "CASAS FALGUERA, JORDI"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "CANO ATENCIA, HUGO"
+            },
+            {
+              "role": "Delegat",
+              "name": "CERVERA PROS, GERARD"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "ROCA TANYA, JAN"
+            },
+            {
+              "role": "Delegat",
+              "name": "CERQUEDA SANTACREU, CAROLINA"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "0-4",
             "fouls": "0-0"
           }
         ],
