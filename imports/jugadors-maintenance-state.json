@@ -433152,7 +433152,7 @@
     "4779|148201": {
       "status": "pending",
       "fingerprint": "[4,5,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148201\"]",
-      "checkedAt": "2026-11-29T15:58:43.486587+00:00",
+      "checkedAt": "2026-11-29T16:03:10.513021+00:00",
       "statsAttemptRevision": 4
     },
     "4779|148202": {
@@ -433311,7 +433311,7 @@
     "4779|148204": {
       "status": "pending",
       "fingerprint": "[1,10,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148204\"]",
-      "checkedAt": "2026-11-29T15:58:50.088147+00:00",
+      "checkedAt": "2026-11-29T16:03:18.258809+00:00",
       "statsAttemptRevision": 4
     },
     "4779|148383": {
@@ -447784,7 +447784,7 @@
     "4784|151838": {
       "status": "pending",
       "fingerprint": "[2,6,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151838\"]",
-      "checkedAt": "2026-11-29T15:58:39.959319+00:00",
+      "checkedAt": "2026-11-29T16:02:50.597461+00:00",
       "statsAttemptRevision": 4
     },
     "4786|152005": {
@@ -448613,7 +448613,7 @@
     "4786|152228": {
       "status": "pending",
       "fingerprint": "[1,0,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152228\"]",
-      "checkedAt": "2026-11-29T15:58:33.505708+00:00",
+      "checkedAt": "2026-11-29T16:02:43.989250+00:00",
       "statsAttemptRevision": 4
     },
     "4789|152956": {
@@ -449230,7 +449230,7 @@
     "4781|153664": {
       "status": "pending",
       "fingerprint": "[3,2,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153664\"]",
-      "checkedAt": "2026-11-29T15:58:26.185895+00:00",
+      "checkedAt": "2026-11-29T16:02:36.393548+00:00",
       "statsAttemptRevision": 4
     },
     "4781|153843": {
@@ -470044,7 +470044,7 @@
     "4782|150940": {
       "status": "pending",
       "fingerprint": "[14,1,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=calendar&partido=150940\"]",
-      "checkedAt": "2026-11-29T15:58:06.278770+00:00",
+      "checkedAt": "2026-11-29T16:02:16.460519+00:00",
       "statsAttemptRevision": 4
     },
     "4782|150998": {
@@ -470648,6 +470648,160 @@
           {
             "period": "TOTAL",
             "score": "4-0",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4825|161878": {
+      "status": "verified",
+      "fingerprint": "[0,4,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4825&vista=calendar&partido=161878\"]",
+      "checkedAt": "2026-11-29T16:02:09.651401+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "0",
+            "away": "4"
+          },
+          "FALTES": {
+            "home": "1",
+            "away": "0"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 1,
+          "away": 0
+        },
+        "header": {
+          "competition": "PREBENJAMÍ PLATA GIRONA",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ MUNICIPAL CALDES DE MALAVELLA",
+          "dateTime": "29/11/2026 - 12:00",
+          "round": "JORNADA 9",
+          "referee1": "JIMENEZ DE BALDOMERO, MARC",
+          "timekeeper": "Julia Canal",
+          "rinkDelegate": "Daniel Nuevo"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Delegat",
+              "name": "BELMONTE GALVEZ, MARINA"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "NUEVO RUIZ, ARNAU"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "MARIN MORERA, SERGI"
+            },
+            {
+              "role": "Delegat",
+              "name": "BOSCH ESCALERA, VERÓNICA"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "0-4",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4804|158507": {
+      "status": "verified",
+      "fingerprint": "[6,0,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4804&vista=calendar&partido=158507\"]",
+      "checkedAt": "2026-11-29T16:02:02.929650+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "6",
+            "away": "0"
+          },
+          "FALTES": {
+            "home": "1",
+            "away": "3"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 1,
+          "away": 3
+        },
+        "header": {
+          "competition": "FEM 13 OR",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ ESPORTIU MUNICIPAL ST CUGAT",
+          "dateTime": "29/11/2026 - 14:45",
+          "round": "JORNADA 9",
+          "referee1": "AGULLÓ MONTELLS, MARC",
+          "timekeeper": "MOLERO LOBATO, JORGE",
+          "rinkDelegate": "MOLERO LOBATO, JORGE"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "CARULLA SOLA, POL"
+            },
+            {
+              "role": "Delegat",
+              "name": "RODRIGUEZ DIEZ, TATIANA"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "ESPINOSA REYES, BORJA"
+            },
+            {
+              "role": "Delegat",
+              "name": "VALLS BAUTISTA, CRISTINA"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "APARICIO VIVES, SUSANA"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "6-0",
             "fouls": "0-0"
           }
         ],
