@@ -433152,7 +433152,7 @@
     "4779|148201": {
       "status": "pending",
       "fingerprint": "[4,5,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148201\"]",
-      "checkedAt": "2026-11-29T15:27:11.435296+00:00",
+      "checkedAt": "2026-11-29T15:33:08.278105+00:00",
       "statsAttemptRevision": 4
     },
     "4779|148202": {
@@ -433311,7 +433311,7 @@
     "4779|148204": {
       "status": "pending",
       "fingerprint": "[1,10,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148204\"]",
-      "checkedAt": "2026-11-29T15:27:18.355636+00:00",
+      "checkedAt": "2026-11-29T15:33:14.996823+00:00",
       "statsAttemptRevision": 4
     },
     "4779|148383": {
@@ -447784,7 +447784,7 @@
     "4784|151838": {
       "status": "pending",
       "fingerprint": "[2,6,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151838\"]",
-      "checkedAt": "2026-11-29T15:26:51.591069+00:00",
+      "checkedAt": "2026-11-29T15:32:48.500233+00:00",
       "statsAttemptRevision": 4
     },
     "4786|152005": {
@@ -448613,7 +448613,7 @@
     "4786|152228": {
       "status": "pending",
       "fingerprint": "[1,0,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152228\"]",
-      "checkedAt": "2026-11-29T15:26:44.738797+00:00",
+      "checkedAt": "2026-11-29T15:32:42.390243+00:00",
       "statsAttemptRevision": 4
     },
     "4789|152956": {
@@ -449230,7 +449230,7 @@
     "4781|153664": {
       "status": "pending",
       "fingerprint": "[3,2,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153664\"]",
-      "checkedAt": "2026-11-29T15:26:37.443070+00:00",
+      "checkedAt": "2026-11-29T15:32:35.769869+00:00",
       "statsAttemptRevision": 4
     },
     "4781|153843": {
@@ -469725,6 +469725,312 @@
           {
             "period": "TOTAL",
             "score": "2-4",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4806|158703": {
+      "status": "verified",
+      "fingerprint": "[5,6,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4806&vista=calendar&partido=158703\"]",
+      "checkedAt": "2026-11-29T15:32:09.834448+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "5",
+            "away": "6"
+          },
+          "FALTES": {
+            "home": "12",
+            "away": "3"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 12,
+          "away": 3
+        },
+        "header": {
+          "competition": "FEM 11 OR",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ ST.HIPÒLIT DE VOLTREGÀ",
+          "dateTime": "29/11/2026 - 15:15",
+          "round": "JORNADA 10",
+          "referee1": "MONTOYA ROCA, IVETTE",
+          "rinkDelegate": "COROMINAS CAPDEVILA, ANTONIO"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Delegat",
+              "name": "RUIZ ALVAREZ, JOSE"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "GRAU SALA, ALBERT"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "SALA BUSQUETS, FERRAN"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "GALAN BRUGAROLA, JORDI"
+            },
+            {
+              "role": "Delegat",
+              "name": "BERTRÀN GRÍFOLS, NÚRIA"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "5-6",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4790|159224": {
+      "status": "verified",
+      "fingerprint": "[10,0,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=calendar&partido=159224\"]",
+      "checkedAt": "2026-11-29T15:32:03.815067+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "10",
+            "away": "0"
+          },
+          "FALTES": {
+            "home": "7",
+            "away": "2"
+          },
+          "TARGETES BLAVES": {
+            "home": "1",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 7,
+          "away": 2
+        },
+        "header": {
+          "competition": "ALEVÍ PLATA 7",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ MUNICIPAL D ESPORTS D AMPOSTA",
+          "dateTime": "29/11/2026 - 15:00",
+          "round": "JORNADA 10",
+          "referee1": "SATORRA PADILLA, FRANCESC",
+          "timekeeper": "FABRA ARQUES, CARLOS",
+          "rinkDelegate": "FABRA ARQUES, CARLOS"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "LABERNIA CORDOBA, ADRIA"
+            },
+            {
+              "role": "Delegat",
+              "name": "TORRES BERTOMEU, JOSEP"
+            }
+          ],
+          "away": [
+            {
+              "role": "Delegat",
+              "name": "FONTANALS CLOP, GERARD"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "PINILLA PEREZ, XAVIER"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "10-0",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4806|158704": {
+      "status": "verified",
+      "fingerprint": "[2,2,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4806&vista=calendar&partido=158704\"]",
+      "checkedAt": "2026-11-29T15:32:15.997234+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "2",
+            "away": "2"
+          },
+          "FALTES": {
+            "home": "5",
+            "away": "8"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 5,
+          "away": 8
+        },
+        "header": {
+          "competition": "FEM 11 OR",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ MUNICIPAL AL TORRENT D EN TERRA",
+          "dateTime": "29/11/2026 - 15:00",
+          "round": "JORNADA 10",
+          "referee1": "COSTA QUINTANA, ORIOL",
+          "rinkDelegate": "Noemí Dulsat Ortiz"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Delegat",
+              "name": "SORO SOLANES, JUDIT"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "NARANJO LEON, CARLA"
+            }
+          ],
+          "away": [
+            {
+              "role": "Delegat",
+              "name": "MONTAVEZ COSTELA, MONICA"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "CUEVAS MARTIN, ANA"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "BENAIGES CARPINTERO, DAVID"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "2-2",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4790|149310": {
+      "status": "verified",
+      "fingerprint": "[6,0,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=calendar&partido=149310\"]",
+      "checkedAt": "2026-11-29T15:31:57.637706+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "6",
+            "away": "0"
+          },
+          "FALTES": {
+            "home": "9",
+            "away": "6"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 9,
+          "away": 6
+        },
+        "header": {
+          "competition": "ALEVÍ PLATA 6",
+          "season": "2026/2027",
+          "venue": "PAVELLO SHUM",
+          "dateTime": "29/11/2026 - 15:00",
+          "round": "JORNADA 10",
+          "referee1": "MARTI CARBONELL, MARC",
+          "timekeeper": "Guitart, Jordi",
+          "rinkDelegate": "Guitart, Jordi"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "PONS MENDIETA, JORDI"
+            },
+            {
+              "role": "Delegat",
+              "name": "GARCIA CAMARA, JOSE"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "CASTRO COROMINA, LAIA"
+            },
+            {
+              "role": "Delegat",
+              "name": "BASOMBA GIMBERT, CARLA"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "6-0",
             "fouls": "0-0"
           }
         ],

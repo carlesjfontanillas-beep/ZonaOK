@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-11-29T15:31:57Z",
+  "updatedAt": "2026-11-29T15:34:26Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-11-29T11:28:24Z",
@@ -152029,9 +152029,9 @@
       "venue": "PAVELLO SHUM",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "149310",
+      "leagueId": "4790",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=calendar&partido=149310",
       "status": "FINAL",
       "round": "",
       "homeScore": 6,
@@ -152042,7 +152042,9 @@
       "directeUpdatedAt": "2026-11-29T15:31:53Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-11-29T15:31:53Z",
-      "finalDetectedAt": "2026-11-29T15:26:17Z"
+      "finalDetectedAt": "2026-11-29T15:26:17Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-11-29T15:31:57.637706+00:00"
     },
     {
       "iso": "2026-11-29",
@@ -152053,9 +152055,9 @@
       "venue": "PAVELLÓ MUNICIPAL D ESPORTS D AMPOSTA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "159224",
+      "leagueId": "4790",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=calendar&partido=159224",
       "status": "FINAL",
       "round": "",
       "homeScore": 10,
@@ -152066,7 +152068,9 @@
       "directeUpdatedAt": "2026-11-29T15:31:53Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-11-29T15:31:53Z",
-      "finalDetectedAt": "2026-11-29T15:15:12Z"
+      "finalDetectedAt": "2026-11-29T15:15:12Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-11-29T15:32:03.815067+00:00"
     },
     {
       "iso": "2026-11-29",
@@ -152077,9 +152081,9 @@
       "venue": "PAVELLÓ MUNICIPAL AL TORRENT D EN TERRA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "158704",
+      "leagueId": "4806",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4806&vista=calendar&partido=158704",
       "status": "FINAL",
       "round": "",
       "homeScore": 2,
@@ -152090,7 +152094,9 @@
       "directeUpdatedAt": "2026-11-29T15:31:53Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-11-29T15:31:53Z",
-      "finalDetectedAt": "2026-11-29T15:15:12Z"
+      "finalDetectedAt": "2026-11-29T15:15:12Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-11-29T15:32:15.997234+00:00"
     },
     {
       "iso": "2026-11-29",
@@ -152272,9 +152278,9 @@
       "venue": "PAVELLÓ ST.HIPÒLIT DE VOLTREGÀ",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "158703",
+      "leagueId": "4806",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4806&vista=calendar&partido=158703",
       "status": "FINAL",
       "round": "",
       "homeScore": 5,
@@ -152285,7 +152291,9 @@
       "directeUpdatedAt": "2026-11-29T15:31:53Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-11-29T15:31:53Z",
-      "finalDetectedAt": "2026-11-29T15:26:17Z"
+      "finalDetectedAt": "2026-11-29T15:26:17Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-11-29T15:32:09.834448+00:00"
     },
     {
       "iso": "2026-11-29",
@@ -281636,8 +281644,8 @@
   "stats": {
     "total": 12186,
     "withScores": 6277,
-    "withActaLinks": 6216,
-    "verifiedActes": 6129
+    "withActaLinks": 6220,
+    "verifiedActes": 6133
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
