@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-29T17:46:58Z",
+  "generatedAt": "2026-11-29T17:47:45Z",
   "source": "FECAPA-PLAYWRIGHT",
   "fixtures": [
     {
@@ -56407,6 +56407,15 @@
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar&partido=150441"
     },
     {
+      "league": "4812",
+      "id": "155669",
+      "iso": "2026-11-29",
+      "time": "17:00",
+      "home": "CLUB PATÍ RODA B",
+      "away": "AUTO VIGATANA PATÍ VIC C",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4812&vista=calendar&partido=155669"
+    },
+    {
       "league": "4787",
       "id": "149672",
       "iso": "2026-11-29",
@@ -56441,6 +56450,24 @@
       "home": "CAPELLADES",
       "away": "GEIEG A",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151612"
+    },
+    {
+      "league": "4785",
+      "id": "150315",
+      "iso": "2026-11-29",
+      "time": "17:00",
+      "home": "CLUB ESPORTIU OLESA PATI A",
+      "away": "IGUALADA HC E",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar&partido=150315"
+    },
+    {
+      "league": "4785",
+      "id": "150556",
+      "iso": "2026-11-29",
+      "time": "17:15",
+      "home": "CP CALDES B",
+      "away": "MOLLET HC B",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar&partido=150556"
     }
   ]
 }
