@@ -245,7 +245,16 @@ async def open_live_card(page, fixture):
     if not opened.get('ok'):raise RuntimeError('fecapa_'+opened.get('reason','live_identity'))
     await page.wait_for_selector('.sidgad-match-modal:visible',timeout=18000)
     modal=page.locator('.sidgad-match-modal:visible')
-    if not modal_identity(await modal.inner_text(),fixture):raise RuntimeError('fecapa_modal_identity_conflict')
+    # FECAPA opens the modal shell before asynchronously filling its identity.
+    # Wait for the complete matching identity, never accept a wrong or partial modal.
+    for _ in range(15):
+        if modal_identity(await modal.inner_text(),fixture):
+            break
+        await page.wait_for_timeout(600)
+    else:
+        lines=(await modal.inner_text()).splitlines()
+        print('::warning::FECAPA modal identity not verified:',json.dumps(lines[:5],ensure_ascii=False))
+        raise RuntimeError('fecapa_modal_identity_conflict')
     u=urlparse(page.url);mid=parse_qs(u.query).get('partido',[''])[0]
     if u.scheme!='https' or u.hostname not in ('www.hoqueipatins.fecapa.cat','hoqueipatins.fecapa.cat') or not re.fullmatch(r'\d{4,10}',mid):
         raise RuntimeError('fecapa_modal_id_missing')
