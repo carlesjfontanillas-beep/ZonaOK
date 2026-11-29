@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-11-29T14:13:10Z",
+  "updatedAt": "2026-11-29T14:14:00Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-11-29T11:28:24Z",
@@ -150399,9 +150399,9 @@
       "venue": "PAVELLÓ FOMENT DEPORTIU CASSANENC",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "163011",
+      "leagueId": "4822",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4822&vista=calendar&partido=163011",
       "status": "FINAL",
       "round": "",
       "homeScore": 9,
@@ -150412,7 +150412,9 @@
       "directeUpdatedAt": "2026-11-29T14:13:06Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-11-29T14:13:06Z",
-      "finalDetectedAt": "2026-11-29T12:25:47Z"
+      "finalDetectedAt": "2026-11-29T12:25:47Z",
+      "actaCheckedAt": "2026-11-29T14:09:45.599158+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-11-29",
@@ -151051,9 +151053,9 @@
       "venue": "TORDERA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "149669",
+      "leagueId": "4787",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4787&vista=calendar&partido=149669",
       "status": "FINAL",
       "round": "",
       "homeScore": 10,
@@ -151391,7 +151393,8 @@
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-11-29T14:13:06Z",
       "finalDetectedAt": "2026-11-29T13:16:19Z",
-      "actaState": "pending"
+      "actaState": "available",
+      "actaCheckedAt": "2026-11-29T14:09:52.224541+00:00"
     },
     {
       "iso": "2026-11-29",
@@ -151599,9 +151602,9 @@
       "venue": "COMPLEX ESPORTIU MUNICIPAL ESPRONCEDA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "149944",
+      "leagueId": "4787",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4787&vista=calendar&partido=149944",
       "status": "FINAL",
       "round": "",
       "homeScore": 10,
@@ -151612,7 +151615,9 @@
       "directeUpdatedAt": "2026-11-29T14:13:06Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-11-29T14:13:06Z",
-      "finalDetectedAt": "2026-11-29T14:01:46Z"
+      "finalDetectedAt": "2026-11-29T14:01:46Z",
+      "actaCheckedAt": "2026-11-29T14:09:31.843741+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-11-29",
@@ -151883,9 +151888,9 @@
       "venue": "PAVELLO SHUM",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "162967",
+      "leagueId": "4822",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4822&vista=calendar&partido=162967",
       "status": "FINAL",
       "round": "",
       "homeScore": 5,
@@ -151896,7 +151901,9 @@
       "directeUpdatedAt": "2026-11-29T14:13:06Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-11-29T14:13:06Z",
-      "finalDetectedAt": "2026-11-29T14:07:13Z"
+      "finalDetectedAt": "2026-11-29T14:07:13Z",
+      "actaCheckedAt": "2026-11-29T14:09:38.709907+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-11-29",
@@ -281554,8 +281561,8 @@
   "stats": {
     "total": 12186,
     "withScores": 6254,
-    "withActaLinks": 6193,
-    "verifiedActes": 6105
+    "withActaLinks": 6197,
+    "verifiedActes": 6109
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
