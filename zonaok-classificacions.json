@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-11-29T14:31:36.839641+00:00",
+  "capturedAt": "2026-11-29T14:36:46.693304+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -21914,8 +21914,8 @@
       "competition": "FEM 15 PLATA",
       "leagueId": "4803",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4803&vista=clasificaciones",
-      "capturedAt": "2026-11-28T21:59:19.602981+00:00",
-      "standingsAt": "2026-11-28T21:59:19.602981+00:00",
+      "capturedAt": "2026-11-29T14:36:46.693304+00:00",
+      "standingsAt": "2026-11-29T14:36:46.693304+00:00",
       "standings": [
         {
           "pos": "1",
@@ -21943,6 +21943,30 @@
         },
         {
           "pos": "2",
+          "team": "UNIÓ ESPORTIVA D'HORTA",
+          "teamId": "11393",
+          "teamLogo": "/fecapa/images/logos_clubes/251_1.png",
+          "played": "9",
+          "points": "23",
+          "gf": "62",
+          "ga": "15",
+          "difference": "47",
+          "stats": {
+            "PTS": "23",
+            "PJ": "9",
+            "PG": "7",
+            "PE": "2",
+            "PP": "0",
+            "GF": "62",
+            "GC": "15",
+            "DIF": "47",
+            "SAN": "0"
+          },
+          "shortTeam": "UEH",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "3",
           "team": "CLUB PATÍ VILA-SANA B",
           "teamId": "11600",
           "teamLogo": "/fecapa/images/logos_clubes/341_1.png",
@@ -21963,30 +21987,6 @@
             "SAN": "0"
           },
           "shortTeam": "CPVB",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "3",
-          "team": "UNIÓ ESPORTIVA D'HORTA",
-          "teamId": "11393",
-          "teamLogo": "/fecapa/images/logos_clubes/251_1.png",
-          "played": "8",
-          "points": "20",
-          "gf": "53",
-          "ga": "13",
-          "difference": "40",
-          "stats": {
-            "PTS": "20",
-            "PJ": "8",
-            "PG": "6",
-            "PE": "2",
-            "PP": "0",
-            "GF": "53",
-            "GC": "13",
-            "DIF": "40",
-            "SAN": "0"
-          },
-          "shortTeam": "UEH",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -22258,20 +22258,20 @@
           "team": "CLUB HOQUEI SANTA PERPÈTUA",
           "teamId": "12370",
           "teamLogo": "/fecapa/images/logos_clubes/291_3.png",
-          "played": "8",
+          "played": "9",
           "points": "6",
-          "gf": "18",
-          "ga": "25",
-          "difference": "-7",
+          "gf": "20",
+          "ga": "34",
+          "difference": "-14",
           "stats": {
             "PTS": "6",
-            "PJ": "8",
+            "PJ": "9",
             "PG": "2",
             "PE": "0",
-            "PP": "6",
-            "GF": "18",
-            "GC": "25",
-            "DIF": "-7",
+            "PP": "7",
+            "GF": "20",
+            "GC": "34",
+            "DIF": "-14",
             "SAN": "0"
           },
           "shortTeam": "CHSP",
@@ -43971,14 +43971,14 @@
     {
       "leagueId": "4803",
       "group": "FEM 15 PLATA",
-      "team": "CLUB PATÍ VILA-SANA B",
-      "shortTeam": "CPVB"
+      "team": "UNIÓ ESPORTIVA D'HORTA",
+      "shortTeam": "UEH"
     },
     {
       "leagueId": "4803",
       "group": "FEM 15 PLATA",
-      "team": "UNIÓ ESPORTIVA D'HORTA",
-      "shortTeam": "UEH"
+      "team": "CLUB PATÍ VILA-SANA B",
+      "shortTeam": "CPVB"
     },
     {
       "leagueId": "4803",
