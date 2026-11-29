@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-29T16:22:35Z",
+  "generatedAt": "2026-11-29T16:25:19Z",
   "source": "FECAPA-PLAYWRIGHT",
   "fixtures": [
     {
@@ -56029,6 +56029,15 @@
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4806&vista=calendar&partido=158704"
     },
     {
+      "league": "4805",
+      "id": "157567",
+      "iso": "2026-11-29",
+      "time": "15:00",
+      "home": "CP RIUDOMS",
+      "away": "FUTBOL CLUB MARTINENC",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4805&vista=calendar&partido=157567"
+    },
+    {
       "league": "4793",
       "id": "158296",
       "iso": "2026-11-29",
@@ -56081,6 +56090,51 @@
       "home": "PONS LLEIDA D",
       "away": "CEH OLÍMPIC REUS D",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4787&vista=calendar&partido=158015"
+    },
+    {
+      "league": "4790",
+      "id": "149217",
+      "iso": "2026-11-29",
+      "time": "15:30",
+      "home": "CLUB HOQUEI PRAT A",
+      "away": "VICIO PHC SANT CUGAT - D",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=calendar&partido=149217"
+    },
+    {
+      "league": "4790",
+      "id": "149308",
+      "iso": "2026-11-29",
+      "time": "15:45",
+      "home": "COSTA BRAVA CASSANENC",
+      "away": "HOQUEI BANYOLES",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=calendar&partido=149308"
+    },
+    {
+      "league": "4790",
+      "id": "148943",
+      "iso": "2026-11-29",
+      "time": "16:00",
+      "home": "RIBES CP",
+      "away": "CLUB PATÍ VILAFRANCA AKO B B",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=calendar&partido=148943"
+    },
+    {
+      "league": "4790",
+      "id": "149484",
+      "iso": "2026-11-29",
+      "time": "16:00",
+      "home": "CH LES FRANQUESES A",
+      "away": "CP CALDES A",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=calendar&partido=149484"
+    },
+    {
+      "league": "4805",
+      "id": "157559",
+      "iso": "2026-11-29",
+      "time": "16:00",
+      "home": "CP MASQUEFA",
+      "away": "CP CONGRES",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4805&vista=calendar&partido=157559"
     }
   ]
 }
