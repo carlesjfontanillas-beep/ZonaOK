@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-11-29T17:14:21.515513+00:00",
+  "capturedAt": "2026-11-29T17:22:35.408492+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -4979,8 +4979,8 @@
       "category": "3ª CATALANA",
       "competition": "3ª CATALANA",
       "leagueId": "4781",
-      "capturedAt": "2026-11-29T13:12:16.358487+00:00",
-      "standingsAt": "2026-11-29T13:12:16.358487+00:00",
+      "capturedAt": "2026-11-29T17:22:35.408492+00:00",
+      "standingsAt": "2026-11-29T17:22:35.408492+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=clasificaciones",
       "standings": [
         {
@@ -5084,20 +5084,20 @@
           "team": "HOQUEI CLARET",
           "teamId": "11639",
           "teamLogo": "/fecapa/images/logos_clubes/443.png",
-          "played": "8",
+          "played": "9",
           "points": "13",
           "gf": "43",
-          "ga": "34",
-          "difference": "9",
+          "ga": "39",
+          "difference": "4",
           "stats": {
             "PTS": "13",
-            "PJ": "8",
+            "PJ": "9",
             "PG": "4",
             "PE": "1",
-            "PP": "3",
+            "PP": "4",
             "GF": "43",
-            "GC": "34",
-            "DIF": "9",
+            "GC": "39",
+            "DIF": "4",
             "SAN": "0"
           },
           "shortTeam": "HCL",
@@ -5129,6 +5129,30 @@
         },
         {
           "pos": "7",
+          "team": "CLUB PATI TORRELLES B",
+          "teamId": "12254",
+          "teamLogo": "/fecapa/images/logos_clubes/392_1.png",
+          "played": "8",
+          "points": "10",
+          "gf": "30",
+          "ga": "28",
+          "difference": "2",
+          "stats": {
+            "PTS": "10",
+            "PJ": "8",
+            "PG": "3",
+            "PE": "1",
+            "PP": "4",
+            "GF": "30",
+            "GC": "28",
+            "DIF": "2",
+            "SAN": "0"
+          },
+          "shortTeam": "CPTB",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "8",
           "team": "FENIE ENERGIA CERDANYOLA CCH",
           "teamId": "11942",
           "teamLogo": "/fecapa/images/logos_clubes/244.png",
@@ -5152,7 +5176,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "8",
+          "pos": "9",
           "team": "SE LA SALLE BONANOVA B",
           "teamId": "11829",
           "teamLogo": "/fecapa/images/logos_clubes/727.png",
@@ -5176,7 +5200,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "9",
+          "pos": "10",
           "team": "CHP MARTORELL",
           "teamId": "11936",
           "teamLogo": "/fecapa/images/logos_clubes/520.png",
@@ -5200,7 +5224,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "10",
+          "pos": "11",
           "team": "CPI LA SAGRERA",
           "teamId": "11532",
           "teamLogo": "/fecapa/images/logos_clubes/398.png",
@@ -5221,30 +5245,6 @@
             "SAN": "0"
           },
           "shortTeam": "CPI",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "11",
-          "team": "CLUB PATI TORRELLES B",
-          "teamId": "12254",
-          "teamLogo": "/fecapa/images/logos_clubes/392_1.png",
-          "played": "7",
-          "points": "7",
-          "gf": "25",
-          "ga": "28",
-          "difference": "-3",
-          "stats": {
-            "PTS": "7",
-            "PJ": "7",
-            "PG": "2",
-            "PE": "1",
-            "PP": "4",
-            "GF": "25",
-            "GC": "28",
-            "DIF": "-3",
-            "SAN": "0"
-          },
-          "shortTeam": "CPTB",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -9933,8 +9933,8 @@
       "category": "JUVENIL",
       "competition": "JUVENIL PLATA",
       "leagueId": "4785",
-      "capturedAt": "2026-11-29T15:22:03.440261+00:00",
-      "standingsAt": "2026-11-29T15:22:03.440261+00:00",
+      "capturedAt": "2026-11-29T17:22:35.408492+00:00",
+      "standingsAt": "2026-11-29T17:22:35.408492+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=clasificaciones",
       "standings": [
         {
@@ -9942,20 +9942,20 @@
           "team": "CLUB ESPORTIU OLESA PATI A",
           "teamId": "11539",
           "teamLogo": "/fecapa/images/logos_clubes/270.png",
-          "played": "9",
-          "points": "25",
-          "gf": "96",
-          "ga": "9",
-          "difference": "87",
+          "played": "10",
+          "points": "28",
+          "gf": "100",
+          "ga": "11",
+          "difference": "89",
           "stats": {
-            "PTS": "25",
-            "PJ": "9",
-            "PG": "8",
+            "PTS": "28",
+            "PJ": "10",
+            "PG": "9",
             "PE": "1",
             "PP": "0",
-            "GF": "96",
-            "GC": "9",
-            "DIF": "87"
+            "GF": "100",
+            "GC": "11",
+            "DIF": "89"
           },
           "shortTeam": "COPA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -9988,20 +9988,20 @@
           "team": "IGUALADA HC E",
           "teamId": "12409",
           "teamLogo": "/fecapa/images/logos_clubes/252_1.png",
-          "played": "8",
+          "played": "9",
           "points": "17",
-          "gf": "46",
-          "ga": "14",
-          "difference": "32",
+          "gf": "48",
+          "ga": "18",
+          "difference": "30",
           "stats": {
             "PTS": "17",
-            "PJ": "8",
+            "PJ": "9",
             "PG": "5",
             "PE": "2",
-            "PP": "1",
-            "GF": "46",
-            "GC": "14",
-            "DIF": "32"
+            "PP": "2",
+            "GF": "48",
+            "GC": "18",
+            "DIF": "30"
           },
           "shortTeam": "IHCE",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -23653,8 +23653,8 @@
       "competition": "FEM 11 PLATA",
       "leagueId": "4807",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4807&vista=clasificaciones",
-      "capturedAt": "2026-11-29T13:57:44.814733+00:00",
-      "standingsAt": "2026-11-29T13:57:44.814733+00:00",
+      "capturedAt": "2026-11-29T17:22:35.408492+00:00",
+      "standingsAt": "2026-11-29T17:22:35.408492+00:00",
       "standings": [
         {
           "pos": "1",
@@ -23750,6 +23750,29 @@
         },
         {
           "pos": "5",
+          "team": "CLUB PATI CUBELLES",
+          "teamId": "11134",
+          "teamLogo": "/fecapa/images/logos_clubes/360_1.png",
+          "played": "9",
+          "points": "21",
+          "gf": "39",
+          "ga": "15",
+          "difference": "24",
+          "stats": {
+            "PTS": "21",
+            "PJ": "9",
+            "PG": "7",
+            "PE": "0",
+            "PP": "2",
+            "GF": "39",
+            "GC": "15",
+            "DIF": "24"
+          },
+          "shortTeam": "CPC",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "6",
           "team": "IGUALADA FEMENÍ HCP",
           "teamId": "11721",
           "teamLogo": "/fecapa/images/logos_clubes/474.png",
@@ -23769,29 +23792,6 @@
             "DIF": "27"
           },
           "shortTeam": "IGDF",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "6",
-          "team": "ROTOTANK BIGUES I RIELLS",
-          "teamId": "11500",
-          "teamLogo": "/fecapa/images/logos_clubes/236.gif",
-          "played": "9",
-          "points": "18",
-          "gf": "42",
-          "ga": "18",
-          "difference": "24",
-          "stats": {
-            "PTS": "18",
-            "PJ": "9",
-            "PG": "6",
-            "PE": "0",
-            "PP": "3",
-            "GF": "42",
-            "GC": "18",
-            "DIF": "24"
-          },
-          "shortTeam": "BIR",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -23842,25 +23842,25 @@
         },
         {
           "pos": "9",
-          "team": "CLUB PATI CUBELLES",
-          "teamId": "11134",
-          "teamLogo": "/fecapa/images/logos_clubes/360_1.png",
-          "played": "8",
+          "team": "ROTOTANK BIGUES I RIELLS",
+          "teamId": "11500",
+          "teamLogo": "/fecapa/images/logos_clubes/236.gif",
+          "played": "9",
           "points": "18",
-          "gf": "35",
-          "ga": "13",
-          "difference": "22",
+          "gf": "42",
+          "ga": "18",
+          "difference": "24",
           "stats": {
             "PTS": "18",
-            "PJ": "8",
+            "PJ": "9",
             "PG": "6",
             "PE": "0",
-            "PP": "2",
-            "GF": "35",
-            "GC": "13",
-            "DIF": "22"
+            "PP": "3",
+            "GF": "42",
+            "GC": "18",
+            "DIF": "24"
           },
-          "shortTeam": "CPC",
+          "shortTeam": "BIR",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -24003,29 +24003,6 @@
         },
         {
           "pos": "16",
-          "team": "CLUB HOQUEI MOLLERUSSA",
-          "teamId": "11673",
-          "teamLogo": "/fecapa/images/logos_clubes/340_1.png",
-          "played": "8",
-          "points": "12",
-          "gf": "30",
-          "ga": "28",
-          "difference": "2",
-          "stats": {
-            "PTS": "12",
-            "PJ": "8",
-            "PG": "4",
-            "PE": "0",
-            "PP": "4",
-            "GF": "30",
-            "GC": "28",
-            "DIF": "2"
-          },
-          "shortTeam": "CHM",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "17",
           "team": "CP CONGRES",
           "teamId": "12029",
           "teamLogo": "/fecapa/images/logos_clubes/246_1.png",
@@ -24045,6 +24022,29 @@
             "DIF": "1"
           },
           "shortTeam": "CPC",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "17",
+          "team": "CLUB HOQUEI MOLLERUSSA",
+          "teamId": "11673",
+          "teamLogo": "/fecapa/images/logos_clubes/340_1.png",
+          "played": "9",
+          "points": "12",
+          "gf": "32",
+          "ga": "32",
+          "difference": "0",
+          "stats": {
+            "PTS": "12",
+            "PJ": "9",
+            "PG": "4",
+            "PE": "0",
+            "PP": "5",
+            "GF": "32",
+            "GC": "32",
+            "DIF": "0"
+          },
+          "shortTeam": "CHM",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -24095,29 +24095,6 @@
         },
         {
           "pos": "20",
-          "team": "HOQUEI PATINS TONA",
-          "teamId": "12389",
-          "teamLogo": "/fecapa/images/logos_clubes/296.png",
-          "played": "9",
-          "points": "6",
-          "gf": "32",
-          "ga": "59",
-          "difference": "-27",
-          "stats": {
-            "PTS": "6",
-            "PJ": "9",
-            "PG": "2",
-            "PE": "0",
-            "PP": "7",
-            "GF": "32",
-            "GC": "59",
-            "DIF": "-27"
-          },
-          "shortTeam": "HPT",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "21",
           "team": "CE SAGRERENC",
           "teamId": "12608",
           "teamLogo": "/fecapa/images/logos_clubes/724.png",
@@ -24137,6 +24114,29 @@
             "DIF": "-27"
           },
           "shortTeam": "CES",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "21",
+          "team": "HOQUEI PATINS TONA",
+          "teamId": "12389",
+          "teamLogo": "/fecapa/images/logos_clubes/296.png",
+          "played": "9",
+          "points": "6",
+          "gf": "32",
+          "ga": "59",
+          "difference": "-27",
+          "stats": {
+            "PTS": "6",
+            "PJ": "9",
+            "PG": "2",
+            "PE": "0",
+            "PP": "7",
+            "GF": "32",
+            "GC": "59",
+            "DIF": "-27"
+          },
+          "shortTeam": "HPT",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -39819,6 +39819,12 @@
     {
       "leagueId": "4781",
       "group": "3ª CATALANA GRUP C",
+      "team": "CLUB PATI TORRELLES B",
+      "shortTeam": "CPTB"
+    },
+    {
+      "leagueId": "4781",
+      "group": "3ª CATALANA GRUP C",
       "team": "FENIE ENERGIA CERDANYOLA CCH",
       "shortTeam": "CCH"
     },
@@ -39839,12 +39845,6 @@
       "group": "3ª CATALANA GRUP C",
       "team": "CPI LA SAGRERA",
       "shortTeam": "CPI"
-    },
-    {
-      "leagueId": "4781",
-      "group": "3ª CATALANA GRUP C",
-      "team": "CLUB PATI TORRELLES B",
-      "shortTeam": "CPTB"
     },
     {
       "leagueId": "4781",
@@ -44421,14 +44421,14 @@
     {
       "leagueId": "4807",
       "group": "FEM 11 PLATA",
-      "team": "IGUALADA FEMENÍ HCP",
-      "shortTeam": "IGDF"
+      "team": "CLUB PATI CUBELLES",
+      "shortTeam": "CPC"
     },
     {
       "leagueId": "4807",
       "group": "FEM 11 PLATA",
-      "team": "ROTOTANK BIGUES I RIELLS",
-      "shortTeam": "BIR"
+      "team": "IGUALADA FEMENÍ HCP",
+      "shortTeam": "IGDF"
     },
     {
       "leagueId": "4807",
@@ -44445,8 +44445,8 @@
     {
       "leagueId": "4807",
       "group": "FEM 11 PLATA",
-      "team": "CLUB PATI CUBELLES",
-      "shortTeam": "CPC"
+      "team": "ROTOTANK BIGUES I RIELLS",
+      "shortTeam": "BIR"
     },
     {
       "leagueId": "4807",
@@ -44487,14 +44487,14 @@
     {
       "leagueId": "4807",
       "group": "FEM 11 PLATA",
-      "team": "CLUB HOQUEI MOLLERUSSA",
-      "shortTeam": "CHM"
+      "team": "CP CONGRES",
+      "shortTeam": "CPC"
     },
     {
       "leagueId": "4807",
       "group": "FEM 11 PLATA",
-      "team": "CP CONGRES",
-      "shortTeam": "CPC"
+      "team": "CLUB HOQUEI MOLLERUSSA",
+      "shortTeam": "CHM"
     },
     {
       "leagueId": "4807",
@@ -44511,14 +44511,14 @@
     {
       "leagueId": "4807",
       "group": "FEM 11 PLATA",
-      "team": "HOQUEI PATINS TONA",
-      "shortTeam": "HPT"
+      "team": "CE SAGRERENC",
+      "shortTeam": "CES"
     },
     {
       "leagueId": "4807",
       "group": "FEM 11 PLATA",
-      "team": "CE SAGRERENC",
-      "shortTeam": "CES"
+      "team": "HOQUEI PATINS TONA",
+      "shortTeam": "HPT"
     },
     {
       "leagueId": "4807",
