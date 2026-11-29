@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-11-29T19:49:59.959544+00:00",
+  "capturedAt": "2026-11-29T20:15:09.551166+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -3567,8 +3567,8 @@
       "category": "2ª CATALANA FEMENINA",
       "competition": "2ª CATALANA FEMENINA",
       "leagueId": "4780",
-      "capturedAt": "2026-11-29T13:28:56.652195+00:00",
-      "standingsAt": "2026-11-29T13:28:56.652195+00:00",
+      "capturedAt": "2026-11-29T20:15:09.551166+00:00",
+      "standingsAt": "2026-11-29T20:15:09.551166+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4780&vista=clasificaciones",
       "standings": [
         {
@@ -3717,6 +3717,30 @@
         },
         {
           "pos": "7",
+          "team": "MOLLET HC",
+          "teamId": "12214",
+          "teamLogo": "/fecapa/images/logos_clubes/266_1.png",
+          "played": "8",
+          "points": "11",
+          "gf": "21",
+          "ga": "16",
+          "difference": "5",
+          "stats": {
+            "PTS": "11",
+            "PJ": "8",
+            "PG": "3",
+            "PE": "2",
+            "PP": "3",
+            "GF": "21",
+            "GC": "16",
+            "DIF": "5",
+            "SAN": "0"
+          },
+          "shortTeam": "MHC",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "8",
           "team": "INNOAESTHETICS HC SANT JUST",
           "teamId": "12161",
           "teamLogo": "/fecapa/images/logos_clubes/288_1.png",
@@ -3740,31 +3764,31 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "8",
+          "pos": "9",
           "team": "CH FIGUERES",
           "teamId": "12581",
           "teamLogo": "/fecapa/images/logos_clubes/518_1.png",
-          "played": "8",
+          "played": "9",
           "points": "10",
-          "gf": "28",
-          "ga": "27",
-          "difference": "1",
+          "gf": "29",
+          "ga": "32",
+          "difference": "-3",
           "stats": {
             "PTS": "10",
-            "PJ": "8",
+            "PJ": "9",
             "PG": "3",
             "PE": "1",
-            "PP": "4",
-            "GF": "28",
-            "GC": "27",
-            "DIF": "1",
+            "PP": "5",
+            "GF": "29",
+            "GC": "32",
+            "DIF": "-3",
             "SAN": "0"
           },
           "shortTeam": "2CAA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "9",
+          "pos": "10",
           "team": "CLUB PATÍ RODA",
           "teamId": "11656",
           "teamLogo": "/fecapa/images/logos_clubes/280.png",
@@ -3788,7 +3812,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "10",
+          "pos": "11",
           "team": "SHUM SELVAFIL",
           "teamId": "12278",
           "teamLogo": "/fecapa/images/logos_clubes/320_1.gif",
@@ -3809,30 +3833,6 @@
             "SAN": "0"
           },
           "shortTeam": "SHUM",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "11",
-          "team": "MOLLET HC",
-          "teamId": "12214",
-          "teamLogo": "/fecapa/images/logos_clubes/266_1.png",
-          "played": "7",
-          "points": "8",
-          "gf": "16",
-          "ga": "15",
-          "difference": "1",
-          "stats": {
-            "PTS": "8",
-            "PJ": "7",
-            "PG": "2",
-            "PE": "2",
-            "PP": "3",
-            "GF": "16",
-            "GC": "15",
-            "DIF": "1",
-            "SAN": "0"
-          },
-          "shortTeam": "MHC",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -4584,8 +4584,8 @@
       "category": "3ª CATALANA",
       "competition": "3ª CATALANA",
       "leagueId": "4781",
-      "capturedAt": "2026-11-29T19:07:41.279996+00:00",
-      "standingsAt": "2026-11-29T19:07:41.279996+00:00",
+      "capturedAt": "2026-11-29T20:15:09.551166+00:00",
+      "standingsAt": "2026-11-29T20:15:09.551166+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=clasificaciones",
       "standings": [
         {
@@ -4617,19 +4617,19 @@
           "team": "CH JUNEDA A",
           "teamId": "12481",
           "teamLogo": "/fecapa/images/logos_clubes/338.png",
-          "played": "9",
-          "points": "24",
-          "gf": "57",
-          "ga": "22",
+          "played": "10",
+          "points": "25",
+          "gf": "61",
+          "ga": "26",
           "difference": "35",
           "stats": {
-            "PTS": "24",
-            "PJ": "9",
+            "PTS": "25",
+            "PJ": "10",
             "PG": "8",
-            "PE": "0",
+            "PE": "1",
             "PP": "1",
-            "GF": "57",
-            "GC": "22",
+            "GF": "61",
+            "GC": "26",
             "DIF": "35",
             "SAN": "0"
           },
@@ -4641,19 +4641,19 @@
           "team": "HOQUEI CASAL ESPLUGA",
           "teamId": "11768",
           "teamLogo": "/fecapa/images/logos_clubes/324.gif",
-          "played": "9",
-          "points": "24",
-          "gf": "56",
-          "ga": "26",
+          "played": "10",
+          "points": "25",
+          "gf": "60",
+          "ga": "30",
           "difference": "30",
           "stats": {
-            "PTS": "24",
-            "PJ": "9",
+            "PTS": "25",
+            "PJ": "10",
             "PG": "8",
-            "PE": "0",
+            "PE": "1",
             "PP": "1",
-            "GF": "56",
-            "GC": "26",
+            "GF": "60",
+            "GC": "30",
             "DIF": "30",
             "SAN": "0"
           },
@@ -4662,30 +4662,6 @@
         },
         {
           "pos": "4",
-          "team": "TRANSLOP ALCAÑIZ CLUB PATIN",
-          "teamId": "12645",
-          "teamLogo": "/fecapa/images/logos_clubes/393.png",
-          "played": "10",
-          "points": "18",
-          "gf": "50",
-          "ga": "39",
-          "difference": "11",
-          "stats": {
-            "PTS": "18",
-            "PJ": "10",
-            "PG": "6",
-            "PE": "0",
-            "PP": "4",
-            "GF": "50",
-            "GC": "39",
-            "DIF": "11",
-            "SAN": "0"
-          },
-          "shortTeam": "ACP",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "5",
           "team": "CLUB PATÍ MONJOS A",
           "teamId": "11362",
           "teamLogo": "/fecapa/images/logos_clubes/267_3.png",
@@ -4706,6 +4682,30 @@
             "SAN": "0"
           },
           "shortTeam": "CPMA",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "5",
+          "team": "TRANSLOP ALCAÑIZ CLUB PATIN",
+          "teamId": "12645",
+          "teamLogo": "/fecapa/images/logos_clubes/393.png",
+          "played": "10",
+          "points": "18",
+          "gf": "50",
+          "ga": "39",
+          "difference": "11",
+          "stats": {
+            "PTS": "18",
+            "PJ": "10",
+            "PG": "6",
+            "PE": "0",
+            "PP": "4",
+            "GF": "50",
+            "GC": "39",
+            "DIF": "11",
+            "SAN": "0"
+          },
+          "shortTeam": "ACP",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -39477,6 +39477,12 @@
     {
       "leagueId": "4780",
       "group": "2ª CATALANA FEMENINA GRUP A",
+      "team": "MOLLET HC",
+      "shortTeam": "MHC"
+    },
+    {
+      "leagueId": "4780",
+      "group": "2ª CATALANA FEMENINA GRUP A",
       "team": "INNOAESTHETICS HC SANT JUST",
       "shortTeam": "HCSJ"
     },
@@ -39497,12 +39503,6 @@
       "group": "2ª CATALANA FEMENINA GRUP A",
       "team": "SHUM SELVAFIL",
       "shortTeam": "SHUM"
-    },
-    {
-      "leagueId": "4780",
-      "group": "2ª CATALANA FEMENINA GRUP A",
-      "team": "MOLLET HC",
-      "shortTeam": "MHC"
     },
     {
       "leagueId": "4780",
@@ -39705,14 +39705,14 @@
     {
       "leagueId": "4781",
       "group": "3ª CATALANA GRUP B",
-      "team": "TRANSLOP ALCAÑIZ CLUB PATIN",
-      "shortTeam": "ACP"
+      "team": "CLUB PATÍ MONJOS A",
+      "shortTeam": "CPMA"
     },
     {
       "leagueId": "4781",
       "group": "3ª CATALANA GRUP B",
-      "team": "CLUB PATÍ MONJOS A",
-      "shortTeam": "CPMA"
+      "team": "TRANSLOP ALCAÑIZ CLUB PATIN",
+      "shortTeam": "ACP"
     },
     {
       "leagueId": "4781",
