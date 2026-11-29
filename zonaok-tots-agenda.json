@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-11-29T14:41:07Z",
+  "publishedAt": "2026-11-29T14:43:37Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "agenda",
   "rows": [
@@ -150292,9 +150292,9 @@
       "venue": "CIUTAT ESPORTIVA BLANES BLAVA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "147473",
+      "leagueId": "4778",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4778&vista=calendar&partido=147473",
       "status": "FINAL",
       "round": "",
       "homeScore": 1,
@@ -150305,7 +150305,9 @@
       "directeUpdatedAt": "2026-11-29T14:41:03Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-11-29T14:41:03Z",
-      "finalDetectedAt": "2026-11-29T12:59:28Z"
+      "finalDetectedAt": "2026-11-29T12:59:28Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-11-29T14:40:18.198837+00:00"
     },
     {
       "iso": "2026-11-29",
@@ -150316,9 +150318,9 @@
       "venue": "POLIESPORTIU DE VILAFRANCA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "147659",
+      "leagueId": "4778",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4778&vista=calendar&partido=147659",
       "status": "FINAL",
       "round": "",
       "homeScore": 2,
@@ -150329,7 +150331,9 @@
       "directeUpdatedAt": "2026-11-29T14:41:03Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-11-29T14:41:03Z",
-      "finalDetectedAt": "2026-11-29T13:10:36Z"
+      "finalDetectedAt": "2026-11-29T13:10:36Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-11-29T14:40:25.273017+00:00"
     },
     {
       "iso": "2026-11-29",
@@ -151080,9 +151084,9 @@
       "venue": "PAVELLÓ CELIA ARTIGA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "150788",
+      "leagueId": "4783",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4783&vista=calendar&partido=150788",
       "status": "FINAL",
       "round": "",
       "homeScore": 4,
@@ -151093,7 +151097,9 @@
       "directeUpdatedAt": "2026-11-29T14:41:03Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-11-29T14:41:03Z",
-      "finalDetectedAt": "2026-11-29T13:27:42Z"
+      "finalDetectedAt": "2026-11-29T13:27:42Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-11-29T14:40:32.086678+00:00"
     },
     {
       "iso": "2026-11-29",
@@ -151204,9 +151210,9 @@
       "venue": "PAVELLÓ ESPORTIU RAFEL MORA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "150877",
+      "leagueId": "4783",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4783&vista=calendar&partido=150877",
       "status": "FINAL",
       "round": "",
       "homeScore": 7,
@@ -151217,7 +151223,9 @@
       "directeUpdatedAt": "2026-11-29T14:41:03Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-11-29T14:41:03Z",
-      "finalDetectedAt": "2026-11-29T13:56:11Z"
+      "finalDetectedAt": "2026-11-29T13:56:11Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-11-29T14:40:38.895117+00:00"
     },
     {
       "iso": "2026-11-29",
@@ -281250,7 +281258,7 @@
       "lastAgendaAt": "2026-11-27T05:36:54Z"
     }
   ],
-  "capturedAt": "2026-11-29T14:41:07Z",
+  "capturedAt": "2026-11-29T14:43:37Z",
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
     "BARÇA": "https://sidgad.cloud/fecapa/images/logos_clubes/234.png",
