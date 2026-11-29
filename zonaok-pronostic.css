@@ -38,7 +38,7 @@
 
 
 /* Pronòstic en una sola pantalla: no afecta la fitxa de l'acta. */
-.zok-af-dialog.zok-prediction-dialog{--zok-pred-plot-height:clamp(48px,8.5dvh,72px);--zok-pred-top:max(78px,calc(env(safe-area-inset-top,0px) + 28px));--zok-pred-bottom:max(24px,calc(env(safe-area-inset-bottom,0px) + 10px));position:fixed;inset:var(--zok-pred-top) 0 var(--zok-pred-bottom);height:auto;max-height:min(850px,calc(100vh - var(--zok-pred-top) - var(--zok-pred-bottom)));max-height:min(850px,calc(100dvh - var(--zok-pred-top) - var(--zok-pred-bottom)));margin:auto;box-sizing:border-box}
+.zok-af-dialog.zok-prediction-dialog{--zok-pred-plot-height:clamp(48px,8.5dvh,72px);--zok-pred-top:max(60px,calc(env(safe-area-inset-top,0px) + 14px));--zok-pred-bottom:max(24px,calc(env(safe-area-inset-bottom,0px) + 10px));position:fixed;inset:var(--zok-pred-top) 0 var(--zok-pred-bottom);height:min(950px,calc(100vh - var(--zok-pred-top) - var(--zok-pred-bottom)));height:min(950px,calc(100dvh - var(--zok-pred-top) - var(--zok-pred-bottom)));max-height:calc(100vh - var(--zok-pred-top) - var(--zok-pred-bottom));max-height:calc(100dvh - var(--zok-pred-top) - var(--zok-pred-bottom));margin:auto;box-sizing:border-box}
 .zok-af-dialog.zok-prediction-dialog .zok-af-header{flex:0 0 auto;position:relative;opacity:1;filter:none;background:#12344d;backdrop-filter:none;-webkit-backdrop-filter:none}
 @media (max-height:500px) and (orientation:landscape){.zok-af-dialog.zok-prediction-dialog{--zok-pred-top:max(18px,calc(env(safe-area-inset-top,0px) + 10px));--zok-pred-bottom:max(12px,env(safe-area-inset-bottom,0px))}}
 .zok-prediction-dialog .zok-af-body{flex:0 1 auto;min-height:0}

@@ -27,7 +27,7 @@
 
 /* Acta: capçalera fora de l'àrea borrosa de la barra d'estat d'iOS. */
 .zok-af-dialog:not(.zok-prediction-dialog){
-  --zok-acta-safe-top:max(78px,calc(env(safe-area-inset-top,0px) + 28px));
+  --zok-acta-safe-top:max(60px,calc(env(safe-area-inset-top,0px) + 14px));
   --zok-acta-safe-bottom:max(24px,calc(env(safe-area-inset-bottom,0px) + 10px));
   inset:var(--zok-acta-safe-top) 0 var(--zok-acta-safe-bottom);
   height:min(950px,calc(100vh - var(--zok-acta-safe-top) - var(--zok-acta-safe-bottom)));
