@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-11-29T14:25:50.674994+00:00",
+  "capturedAt": "2026-11-29T14:31:36.839641+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -4584,8 +4584,8 @@
       "category": "3ª CATALANA",
       "competition": "3ª CATALANA",
       "leagueId": "4781",
-      "capturedAt": "2026-11-28T21:59:19.602981+00:00",
-      "standingsAt": "2026-11-28T21:59:19.602981+00:00",
+      "capturedAt": "2026-11-29T14:31:36.839641+00:00",
+      "standingsAt": "2026-11-29T14:31:36.839641+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=clasificaciones",
       "standings": [
         {
@@ -4710,6 +4710,30 @@
         },
         {
           "pos": "6",
+          "team": "VICIO PHC SANT CUGAT",
+          "teamId": "12291",
+          "teamLogo": "/fecapa/images/logos_clubes/282.png",
+          "played": "10",
+          "points": "16",
+          "gf": "32",
+          "ga": "43",
+          "difference": "-11",
+          "stats": {
+            "PTS": "16",
+            "PJ": "10",
+            "PG": "5",
+            "PE": "1",
+            "PP": "4",
+            "GF": "32",
+            "GC": "43",
+            "DIF": "-11",
+            "SAN": "0"
+          },
+          "shortTeam": "PHSC",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "7",
           "team": "TRANSLOP ALCAÑIZ CLUB PATIN",
           "teamId": "12645",
           "teamLogo": "/fecapa/images/logos_clubes/393.png",
@@ -4733,7 +4757,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "7",
+          "pos": "8",
           "team": "CLUB PATÍ MONJOS A",
           "teamId": "11362",
           "teamLogo": "/fecapa/images/logos_clubes/267_3.png",
@@ -4757,51 +4781,27 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "8",
+          "pos": "9",
           "team": "CLUB HOQUEI CADÍ",
           "teamId": "11631",
           "teamLogo": "/fecapa/images/logos_clubes/337_2.png",
-          "played": "9",
+          "played": "10",
           "points": "15",
-          "gf": "49",
-          "ga": "46",
-          "difference": "3",
+          "gf": "55",
+          "ga": "54",
+          "difference": "1",
           "stats": {
             "PTS": "15",
-            "PJ": "9",
+            "PJ": "10",
             "PG": "5",
             "PE": "0",
-            "PP": "4",
-            "GF": "49",
-            "GC": "46",
-            "DIF": "3",
+            "PP": "5",
+            "GF": "55",
+            "GC": "54",
+            "DIF": "1",
             "SAN": "0"
           },
           "shortTeam": "CADÍ",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "9",
-          "team": "VICIO PHC SANT CUGAT",
-          "teamId": "12291",
-          "teamLogo": "/fecapa/images/logos_clubes/282.png",
-          "played": "9",
-          "points": "13",
-          "gf": "24",
-          "ga": "37",
-          "difference": "-13",
-          "stats": {
-            "PTS": "13",
-            "PJ": "9",
-            "PG": "4",
-            "PE": "1",
-            "PP": "4",
-            "GF": "24",
-            "GC": "37",
-            "DIF": "-13",
-            "SAN": "0"
-          },
-          "shortTeam": "PHSC",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -16345,8 +16345,8 @@
       "category": "ALEVÍ",
       "competition": "ALEVÍ OR",
       "leagueId": "4789",
-      "capturedAt": "2026-11-29T12:49:02.322635+00:00",
-      "standingsAt": "2026-11-29T12:49:02.322635+00:00",
+      "capturedAt": "2026-11-29T14:31:36.839641+00:00",
+      "standingsAt": "2026-11-29T14:31:36.839641+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=clasificaciones",
       "standings": [
         {
@@ -16450,20 +16450,20 @@
           "team": "CLUB PATÍ RODA A",
           "teamId": "11649",
           "teamLogo": "/fecapa/images/logos_clubes/280.png",
-          "played": "10",
-          "points": "12",
-          "gf": "33",
-          "ga": "60",
-          "difference": "-27",
+          "played": "11",
+          "points": "15",
+          "gf": "41",
+          "ga": "63",
+          "difference": "-22",
           "stats": {
-            "PTS": "12",
-            "PJ": "10",
-            "PG": "4",
+            "PTS": "15",
+            "PJ": "11",
+            "PG": "5",
             "PE": "0",
             "PP": "6",
-            "GF": "33",
-            "GC": "60",
-            "DIF": "-27",
+            "GF": "41",
+            "GC": "63",
+            "DIF": "-22",
             "SAN": "0"
           },
           "shortTeam": "PRAA",
@@ -16522,20 +16522,20 @@
           "team": "HOQUEI CLARET B",
           "teamId": "11276",
           "teamLogo": "/fecapa/images/logos_clubes/443.png",
-          "played": "10",
+          "played": "11",
           "points": "1",
-          "gf": "15",
-          "ga": "124",
-          "difference": "-109",
+          "gf": "18",
+          "ga": "132",
+          "difference": "-114",
           "stats": {
             "PTS": "1",
-            "PJ": "10",
+            "PJ": "11",
             "PG": "0",
             "PE": "1",
-            "PP": "9",
-            "GF": "15",
-            "GC": "124",
-            "DIF": "-109",
+            "PP": "10",
+            "GF": "18",
+            "GC": "132",
+            "DIF": "-114",
             "SAN": "0"
           },
           "shortTeam": "CLBB",
@@ -16751,12 +16751,36 @@
       "category": "ALEVÍ",
       "competition": "ALEVÍ OR",
       "leagueId": "4789",
-      "capturedAt": "2026-11-29T11:32:25.295081+00:00",
-      "standingsAt": "2026-11-29T11:32:25.295081+00:00",
+      "capturedAt": "2026-11-29T14:31:36.839641+00:00",
+      "standingsAt": "2026-11-29T14:31:36.839641+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=clasificaciones",
       "standings": [
         {
           "pos": "1",
+          "team": "CP RIUDOMS B",
+          "teamId": "12560",
+          "teamLogo": "/fecapa/images/logos_clubes/330_4.png",
+          "played": "10",
+          "points": "25",
+          "gf": "48",
+          "ga": "19",
+          "difference": "29",
+          "stats": {
+            "PTS": "25",
+            "PJ": "10",
+            "PG": "8",
+            "PE": "1",
+            "PP": "1",
+            "GF": "48",
+            "GC": "19",
+            "DIF": "29",
+            "SAN": "0"
+          },
+          "shortTeam": "PR B",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "2",
           "team": "HOQUEI CLUB ALPICAT A",
           "teamId": "12054",
           "teamLogo": "/fecapa/images/logos_clubes/333.png",
@@ -16777,30 +16801,6 @@
             "SAN": "0"
           },
           "shortTeam": "HCAA",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "2",
-          "team": "CP RIUDOMS B",
-          "teamId": "12560",
-          "teamLogo": "/fecapa/images/logos_clubes/330_4.png",
-          "played": "9",
-          "points": "22",
-          "gf": "36",
-          "ga": "19",
-          "difference": "17",
-          "stats": {
-            "PTS": "22",
-            "PJ": "9",
-            "PG": "7",
-            "PE": "1",
-            "PP": "1",
-            "GF": "36",
-            "GC": "19",
-            "DIF": "17",
-            "SAN": "0"
-          },
-          "shortTeam": "PR B",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -16904,20 +16904,20 @@
           "team": "CLUB HOQUEI SANTA PERPÈTUA A",
           "teamId": "12378",
           "teamLogo": "/fecapa/images/logos_clubes/291_3.png",
-          "played": "9",
+          "played": "10",
           "points": "4",
           "gf": "29",
-          "ga": "56",
-          "difference": "-27",
+          "ga": "68",
+          "difference": "-39",
           "stats": {
             "PTS": "4",
-            "PJ": "9",
+            "PJ": "10",
             "PG": "1",
             "PE": "1",
-            "PP": "7",
+            "PP": "8",
             "GF": "29",
-            "GC": "56",
-            "DIF": "-27",
+            "GC": "68",
+            "DIF": "-39",
             "SAN": "0"
           },
           "shortTeam": "HSPA",
@@ -39717,6 +39717,12 @@
     {
       "leagueId": "4781",
       "group": "3ª CATALANA GRUP B",
+      "team": "VICIO PHC SANT CUGAT",
+      "shortTeam": "PHSC"
+    },
+    {
+      "leagueId": "4781",
+      "group": "3ª CATALANA GRUP B",
       "team": "TRANSLOP ALCAÑIZ CLUB PATIN",
       "shortTeam": "ACP"
     },
@@ -39731,12 +39737,6 @@
       "group": "3ª CATALANA GRUP B",
       "team": "CLUB HOQUEI CADÍ",
       "shortTeam": "CADÍ"
-    },
-    {
-      "leagueId": "4781",
-      "group": "3ª CATALANA GRUP B",
-      "team": "VICIO PHC SANT CUGAT",
-      "shortTeam": "PHSC"
     },
     {
       "leagueId": "4781",
@@ -42675,14 +42675,14 @@
     {
       "leagueId": "4789",
       "group": "ALEVÍ OR 6",
-      "team": "HOQUEI CLUB ALPICAT A",
-      "shortTeam": "HCAA"
+      "team": "CP RIUDOMS B",
+      "shortTeam": "PR B"
     },
     {
       "leagueId": "4789",
       "group": "ALEVÍ OR 6",
-      "team": "CP RIUDOMS B",
-      "shortTeam": "PR B"
+      "team": "HOQUEI CLUB ALPICAT A",
+      "shortTeam": "HCAA"
     },
     {
       "leagueId": "4789",
