@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-29T17:34:13Z",
+  "generatedAt": "2026-11-29T17:39:23Z",
   "source": "FECAPA-PLAYWRIGHT",
   "fixtures": [
     {
@@ -56353,6 +56353,15 @@
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152175"
     },
     {
+      "league": "4787",
+      "id": "157923",
+      "iso": "2026-11-29",
+      "time": "16:30",
+      "home": "PONS LLEIDA C",
+      "away": "HOQUEI CASAL ESPLUGA",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4787&vista=calendar&partido=157923"
+    },
+    {
       "league": "4785",
       "id": "150560",
       "iso": "2026-11-29",
@@ -56396,6 +56405,42 @@
       "home": "CLUB HOQUEI PRAT B",
       "away": "HOQUEI CLARET",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar&partido=150441"
+    },
+    {
+      "league": "4787",
+      "id": "149672",
+      "iso": "2026-11-29",
+      "time": "17:00",
+      "home": "TECMON CASSANENC A",
+      "away": "CLUB HOQUEI SANT JORDI",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4787&vista=calendar&partido=149672"
+    },
+    {
+      "league": "4784",
+      "id": "151334",
+      "iso": "2026-11-29",
+      "time": "17:00",
+      "home": "HOQUEI CLUB CASTELLAR",
+      "away": "HC VALLS FM LOGISTIC",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151334"
+    },
+    {
+      "league": "4784",
+      "id": "151558",
+      "iso": "2026-11-29",
+      "time": "17:00",
+      "home": "CH JUNEDA",
+      "away": "CLUB PATI CALAFELL A",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151558"
+    },
+    {
+      "league": "4784",
+      "id": "151612",
+      "iso": "2026-11-29",
+      "time": "17:00",
+      "home": "CAPELLADES",
+      "away": "GEIEG A",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151612"
     }
   ]
 }
