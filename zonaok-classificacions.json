@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-11-29T19:07:41.279996+00:00",
+  "capturedAt": "2026-11-29T19:16:15.456327+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -1190,8 +1190,8 @@
       "category": "1ª CATALANA",
       "competition": "1ª CATALANA",
       "leagueId": "4776",
-      "capturedAt": "2026-11-28T21:59:19.602981+00:00",
-      "standingsAt": "2026-11-28T21:59:19.602981+00:00",
+      "capturedAt": "2026-11-29T19:16:15.456327+00:00",
+      "standingsAt": "2026-11-29T19:16:15.456327+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4776&vista=clasificaciones",
       "standings": [
         {
@@ -1199,19 +1199,19 @@
           "team": "CLUB PATÍ RODA",
           "teamId": "11658",
           "teamLogo": "/fecapa/images/logos_clubes/280.png",
-          "played": "10",
-          "points": "24",
-          "gf": "47",
-          "ga": "39",
+          "played": "11",
+          "points": "25",
+          "gf": "50",
+          "ga": "42",
           "difference": "8",
           "stats": {
-            "PTS": "24",
-            "PJ": "10",
+            "PTS": "25",
+            "PJ": "11",
             "PG": "8",
-            "PE": "0",
+            "PE": "1",
             "PP": "2",
-            "GF": "47",
-            "GC": "39",
+            "GF": "50",
+            "GC": "42",
             "DIF": "8"
           },
           "shortTeam": "CPR",
@@ -1380,6 +1380,29 @@
         },
         {
           "pos": "9",
+          "team": "CLUB PATI VILAFRANCA AKO",
+          "teamId": "12313",
+          "teamLogo": "/fecapa/images/logos_clubes/301.png",
+          "played": "10",
+          "points": "16",
+          "gf": "42",
+          "ga": "38",
+          "difference": "4",
+          "stats": {
+            "PTS": "16",
+            "PJ": "10",
+            "PG": "5",
+            "PE": "1",
+            "PP": "4",
+            "GF": "42",
+            "GC": "38",
+            "DIF": "4"
+          },
+          "shortTeam": "CPV",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "10",
           "team": "CH CALDES RECAM LÀSER",
           "teamId": "11975",
           "teamLogo": "/fecapa/images/logos_clubes/237.png",
@@ -1399,29 +1422,6 @@
             "DIF": "-2"
           },
           "shortTeam": "CHC",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "10",
-          "team": "CLUB PATI VILAFRANCA AKO",
-          "teamId": "12313",
-          "teamLogo": "/fecapa/images/logos_clubes/301.png",
-          "played": "9",
-          "points": "15",
-          "gf": "39",
-          "ga": "35",
-          "difference": "4",
-          "stats": {
-            "PTS": "15",
-            "PJ": "9",
-            "PG": "5",
-            "PE": "0",
-            "PP": "4",
-            "GF": "39",
-            "GC": "35",
-            "DIF": "4"
-          },
-          "shortTeam": "CPV",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -3890,8 +3890,8 @@
       "category": "2ª CATALANA FEMENINA",
       "competition": "2ª CATALANA FEMENINA",
       "leagueId": "4780",
-      "capturedAt": "2026-11-29T19:07:41.279996+00:00",
-      "standingsAt": "2026-11-29T19:07:41.279996+00:00",
+      "capturedAt": "2026-11-29T19:16:15.456327+00:00",
+      "standingsAt": "2026-11-29T19:16:15.456327+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4780&vista=clasificaciones",
       "standings": [
         {
@@ -5625,8 +5625,8 @@
       "category": "3ª CATALANA",
       "competition": "3ª CATALANA",
       "leagueId": "4781",
-      "capturedAt": "2026-11-29T18:46:55.363310+00:00",
-      "standingsAt": "2026-11-29T18:46:55.363310+00:00",
+      "capturedAt": "2026-11-29T19:16:15.456327+00:00",
+      "standingsAt": "2026-11-29T19:16:15.456327+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=clasificaciones",
       "standings": [
         {
@@ -5727,6 +5727,30 @@
         },
         {
           "pos": "5",
+          "team": "IGUALADA HC B",
+          "teamId": "12080",
+          "teamLogo": "/fecapa/images/logos_clubes/252_1.png",
+          "played": "8",
+          "points": "14",
+          "gf": "36",
+          "ga": "31",
+          "difference": "5",
+          "stats": {
+            "PTS": "14",
+            "PJ": "8",
+            "PG": "4",
+            "PE": "2",
+            "PP": "2",
+            "GF": "36",
+            "GC": "31",
+            "DIF": "5",
+            "SAN": "0"
+          },
+          "shortTeam": "IHCB",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "6",
           "team": "HC VILA-SANA ALPICAT",
           "teamId": "12062",
           "teamLogo": "/fecapa/images/logos_clubes/333.png",
@@ -5750,7 +5774,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "6",
+          "pos": "7",
           "team": "CE NOIA FREIXENET",
           "teamId": "11779",
           "teamLogo": "/fecapa/images/logos_clubes/269.png",
@@ -5774,7 +5798,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "7",
+          "pos": "8",
           "team": "PONS LLEIDA A",
           "teamId": "12300",
           "teamLogo": "/fecapa/images/logos_clubes/339.png",
@@ -5795,30 +5819,6 @@
             "SAN": "0"
           },
           "shortTeam": "LEAA",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "8",
-          "team": "IGUALADA HC B",
-          "teamId": "12080",
-          "teamLogo": "/fecapa/images/logos_clubes/252_1.png",
-          "played": "7",
-          "points": "11",
-          "gf": "29",
-          "ga": "28",
-          "difference": "1",
-          "stats": {
-            "PTS": "11",
-            "PJ": "7",
-            "PG": "3",
-            "PE": "2",
-            "PP": "2",
-            "GF": "29",
-            "GC": "28",
-            "DIF": "1",
-            "SAN": "0"
-          },
-          "shortTeam": "IHCB",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -5898,20 +5898,20 @@
           "team": "CH JUNEDA B",
           "teamId": "12482",
           "teamLogo": "/fecapa/images/logos_clubes/338.png",
-          "played": "7",
+          "played": "8",
           "points": "6",
-          "gf": "21",
-          "ga": "32",
-          "difference": "-11",
+          "gf": "24",
+          "ga": "39",
+          "difference": "-15",
           "stats": {
             "PTS": "6",
-            "PJ": "7",
+            "PJ": "8",
             "PG": "2",
             "PE": "0",
-            "PP": "5",
-            "GF": "21",
-            "GC": "32",
-            "DIF": "-11",
+            "PP": "6",
+            "GF": "24",
+            "GC": "39",
+            "DIF": "-15",
             "SAN": "0"
           },
           "shortTeam": "HJBB",
@@ -38889,14 +38889,14 @@
     {
       "leagueId": "4776",
       "group": "1ª CATALANA GRUP B",
-      "team": "CH CALDES RECAM LÀSER",
-      "shortTeam": "CHC"
+      "team": "CLUB PATI VILAFRANCA AKO",
+      "shortTeam": "CPV"
     },
     {
       "leagueId": "4776",
       "group": "1ª CATALANA GRUP B",
-      "team": "CLUB PATI VILAFRANCA AKO",
-      "shortTeam": "CPV"
+      "team": "CH CALDES RECAM LÀSER",
+      "shortTeam": "CHC"
     },
     {
       "leagueId": "4776",
@@ -39963,6 +39963,12 @@
     {
       "leagueId": "4781",
       "group": "3ª CATALANA GRUP E",
+      "team": "IGUALADA HC B",
+      "shortTeam": "IHCB"
+    },
+    {
+      "leagueId": "4781",
+      "group": "3ª CATALANA GRUP E",
       "team": "HC VILA-SANA ALPICAT",
       "shortTeam": "HCA"
     },
@@ -39977,12 +39983,6 @@
       "group": "3ª CATALANA GRUP E",
       "team": "PONS LLEIDA A",
       "shortTeam": "LEAA"
-    },
-    {
-      "leagueId": "4781",
-      "group": "3ª CATALANA GRUP E",
-      "team": "IGUALADA HC B",
-      "shortTeam": "IHCB"
     },
     {
       "leagueId": "4781",
