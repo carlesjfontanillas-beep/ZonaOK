@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-11-29T17:17:21Z",
+  "updatedAt": "2026-11-29T17:18:14Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-11-29T11:28:24Z",
@@ -151796,9 +151796,9 @@
       "venue": "PISTA UE HORTA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "157241",
+      "leagueId": "4803",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4803&vista=calendar&partido=157241",
       "status": "FINAL",
       "round": "",
       "homeScore": 9,
@@ -151809,7 +151809,9 @@
       "directeUpdatedAt": "2026-11-29T17:17:15Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-11-29T17:17:15Z",
-      "finalDetectedAt": "2026-11-29T14:35:33Z"
+      "finalDetectedAt": "2026-11-29T14:35:33Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-11-29T17:15:09.038220+00:00"
     },
     {
       "iso": "2026-11-29",
@@ -152433,9 +152435,9 @@
       "venue": "COMPLEX ESPORTIU DE LES COMES",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "151054",
+      "leagueId": "4782",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=calendar&partido=151054",
       "status": "FINAL",
       "round": "",
       "homeScore": 8,
@@ -152446,7 +152448,9 @@
       "directeUpdatedAt": "2026-11-29T17:17:15Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-11-29T17:17:15Z",
-      "finalDetectedAt": "2026-11-29T16:05:39Z"
+      "finalDetectedAt": "2026-11-29T16:05:39Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-11-29T17:14:48.907473+00:00"
     },
     {
       "iso": "2026-11-29",
@@ -153222,9 +153226,9 @@
       "venue": "COMPLEX ESPORTIU DE LES COMES",
       "homeLogo": "",
       "awayLogo": "",
-      "leagueId": "",
-      "matchId": "",
-      "actaUrl": "",
+      "leagueId": "4803",
+      "matchId": "157234",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4803&vista=calendar&partido=157234",
       "status": "FINAL",
       "lastAgendaAt": "2026-11-28T09:35:02Z",
       "directeUpdatedAt": "2026-11-29T17:17:15Z",
@@ -153232,7 +153236,9 @@
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
       "finalDetectedAt": "2026-11-29T17:13:01Z",
       "scoreSource": "En directe",
-      "scoreUpdatedAt": "2026-11-29T17:17:15Z"
+      "scoreUpdatedAt": "2026-11-29T17:17:15Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-11-29T17:15:02.302864+00:00"
     },
     {
       "iso": "2026-11-29",
@@ -153243,9 +153249,9 @@
       "venue": "PAVELLÓ MUNICIPAL D HOQUEI TORRE ROJA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "151109",
+      "leagueId": "4782",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=calendar&partido=151109",
       "status": "FINAL",
       "round": "",
       "homeScore": 8,
@@ -153256,7 +153262,9 @@
       "directeUpdatedAt": "2026-11-29T17:17:15Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-11-29T17:17:15Z",
-      "finalDetectedAt": "2026-11-29T17:08:46Z"
+      "finalDetectedAt": "2026-11-29T17:08:46Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-11-29T17:14:55.689161+00:00"
     },
     {
       "iso": "2026-11-29",
@@ -281796,8 +281804,8 @@
   "stats": {
     "total": 12186,
     "withScores": 6319,
-    "withActaLinks": 6259,
-    "verifiedActes": 6171
+    "withActaLinks": 6263,
+    "verifiedActes": 6175
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
