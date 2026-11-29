@@ -433152,7 +433152,7 @@
     "4779|148201": {
       "status": "pending",
       "fingerprint": "[4,5,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148201\"]",
-      "checkedAt": "2026-11-29T14:28:55.406982+00:00",
+      "checkedAt": "2026-11-29T14:36:01.218993+00:00",
       "statsAttemptRevision": 4
     },
     "4779|148202": {
@@ -433311,7 +433311,7 @@
     "4779|148204": {
       "status": "pending",
       "fingerprint": "[1,10,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148204\"]",
-      "checkedAt": "2026-11-29T14:29:15.698137+00:00",
+      "checkedAt": "2026-11-29T14:36:08.876872+00:00",
       "statsAttemptRevision": 4
     },
     "4779|148383": {
@@ -447784,7 +447784,7 @@
     "4784|151838": {
       "status": "pending",
       "fingerprint": "[2,6,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151838\"]",
-      "checkedAt": "2026-11-29T14:28:34.971745+00:00",
+      "checkedAt": "2026-11-29T14:35:41.264122+00:00",
       "statsAttemptRevision": 4
     },
     "4786|152005": {
@@ -448613,7 +448613,7 @@
     "4786|152228": {
       "status": "pending",
       "fingerprint": "[1,0,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152228\"]",
-      "checkedAt": "2026-11-29T14:28:14.408115+00:00",
+      "checkedAt": "2026-11-29T14:35:34.716692+00:00",
       "statsAttemptRevision": 4
     },
     "4789|152956": {
@@ -449230,7 +449230,7 @@
     "4781|153664": {
       "status": "pending",
       "fingerprint": "[3,2,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153664\"]",
-      "checkedAt": "2026-11-29T14:27:53.784479+00:00",
+      "checkedAt": "2026-11-29T14:35:27.281702+00:00",
       "statsAttemptRevision": 4
     },
     "4781|153843": {
@@ -468222,10 +468222,454 @@
       "statsRevision": 4
     },
     "4787|149669": {
-      "status": "pending",
-      "fingerprint": "[10,7,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4787&vista=calendar&partido=149669\"]",
-      "checkedAt": "2026-11-29T14:27:33.050849+00:00",
-      "statsAttemptRevision": 4
+      "status": "verified",
+      "fingerprint": "[10,7,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4787&vista=calendar&partido=149669\"]",
+      "checkedAt": "2026-11-29T14:35:07.345134+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "10",
+            "away": "7"
+          },
+          "FALTES": {
+            "home": "4",
+            "away": "4"
+          },
+          "TARGETES BLAVES": {
+            "home": "1",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 4,
+          "away": 4
+        },
+        "header": {
+          "competition": "INFANTIL PLATA 1",
+          "season": "2026/2027",
+          "venue": "TORDERA",
+          "dateTime": "29/11/2026 - 12:30",
+          "round": "JORNADA 10",
+          "referee1": "CATALAN RIUS, ARNAU",
+          "rinkDelegate": "VILA PUIG, JOSEP"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "MUÑOZ PALA, ARNAU"
+            },
+            {
+              "role": "Delegat",
+              "name": "POGO VASQUEZ, CRISTIAN MARCELO"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "ZARAGOZA MURGA, ARNAU"
+            },
+            {
+              "role": "Delegat",
+              "name": "ESTRADA CARRERA, ALEIX"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "10-7",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4781|153437": {
+      "status": "verified",
+      "fingerprint": "[8,6,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153437\"]",
+      "checkedAt": "2026-11-29T14:34:34.700523+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "8",
+            "away": "6"
+          },
+          "FALTES": {
+            "home": "15",
+            "away": "14"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 15,
+          "away": 14
+        },
+        "header": {
+          "competition": "3ª CATALANA GRUP B",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ ESPORTIU MUNICIPAL ST CUGAT",
+          "dateTime": "29/11/2026 - 13:30",
+          "round": "JORNADA 10",
+          "referee1": "BASART DE DIEGO, PAU",
+          "timekeeper": "Macina , Thomas",
+          "rinkDelegate": "Rodríguez Díez Tatiana"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "MUÑOZ PEREZ, ENRIQUE"
+            },
+            {
+              "role": "Delegat",
+              "name": "ADELL ADELL, JAVIER"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "ALFANI ICART, JUAN LUIS"
+            },
+            {
+              "role": "Delegat",
+              "name": "ZARRAGA MAGAÑA, IKER"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "8-6",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4790|159228": {
+      "status": "verified",
+      "fingerprint": "[6,4,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=calendar&partido=159228\"]",
+      "checkedAt": "2026-11-29T14:35:00.598245+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "6",
+            "away": "4"
+          },
+          "FALTES": {
+            "home": "9",
+            "away": "2"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 9,
+          "away": 2
+        },
+        "header": {
+          "competition": "ALEVÍ PLATA 7",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ POLIVALENT ALPICAT",
+          "dateTime": "29/11/2026 - 12:30",
+          "round": "JORNADA 10",
+          "referee1": "CASTELLS VILA, NIL",
+          "rinkDelegate": "Ramirez,Gustavo"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "GÓMEZ VILA, ARNAU"
+            },
+            {
+              "role": "Delegat",
+              "name": "COMES ROVIRA, RAMON"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "MARTINEZ ATERO, SUSANA"
+            },
+            {
+              "role": "Delegat",
+              "name": "PETIT LLOP, MERCE"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "GARCIA FIGUEROLA, FERRAN"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "6-4",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4781|154206": {
+      "status": "verified",
+      "fingerprint": "[6,4,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=154206\"]",
+      "checkedAt": "2026-11-29T14:34:47.733192+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "6",
+            "away": "4"
+          },
+          "FALTES": {
+            "home": "7",
+            "away": "5"
+          },
+          "TARGETES BLAVES": {
+            "home": "1",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 7,
+          "away": 5
+        },
+        "header": {
+          "competition": "3ª CATALANA GRUP F",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ MUNICIPAL RODA DE TER",
+          "dateTime": "29/11/2026 - 12:45",
+          "round": "JORNADA 9",
+          "referee1": "VILAMAÑÀ MATEO, ARNAU",
+          "rinkDelegate": "COROMINAS MARSAL, SANTI"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Delegat",
+              "name": "QUILEZ GARCIA, EMILIO JOSE"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "BURGAYA CORNET, MARC"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "ARNEDO CARRASCO, ENRIC"
+            },
+            {
+              "role": "Delegat",
+              "name": "PUIG MARTI, JORDI"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "6-4",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4790|149214": {
+      "status": "verified",
+      "fingerprint": "[5,2,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=calendar&partido=149214\"]",
+      "checkedAt": "2026-11-29T14:34:54.512261+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "5",
+            "away": "2"
+          },
+          "FALTES": {
+            "home": "5",
+            "away": "3"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 5,
+          "away": 3
+        },
+        "header": {
+          "competition": "ALEVÍ PLATA 5",
+          "season": "2026/2027",
+          "venue": "PISTA TORRELLES",
+          "dateTime": "29/11/2026 - 12:45",
+          "round": "JORNADA 10",
+          "referee1": "CASALS FERRES, JOAN",
+          "timekeeper": "Salvador , Mònica",
+          "rinkDelegate": "Salvador , Mònica"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "FERNANDEZ GUZMAN, XAVIER"
+            },
+            {
+              "role": "Delegat",
+              "name": "RIBERA JULIA, MIREIA"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "GRAMUNT PALMERO, ALBERT"
+            },
+            {
+              "role": "Delegat",
+              "name": "SANTIAGO CABALLERO, CARLOS"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "5-2",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4781|153754": {
+      "status": "verified",
+      "fingerprint": "[2,8,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153754\"]",
+      "checkedAt": "2026-11-29T14:34:41.265674+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "2",
+            "away": "8"
+          },
+          "FALTES": {
+            "home": "18",
+            "away": "14"
+          },
+          "TARGETES BLAVES": {
+            "home": "1",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 18,
+          "away": 14
+        },
+        "header": {
+          "competition": "3ª CATALANA GRUP C",
+          "season": "2026/2027",
+          "venue": "POLIESPORTIU MUNICIPAL STA PERPETUA",
+          "dateTime": "29/11/2026 - 12:30",
+          "round": "JORNADA 9",
+          "referee1": "MORISIO, ARIEL OSCAR",
+          "rinkDelegate": "VALBUENA PATIÑO, GEMMA"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "CALVACHE EGEA, MARC"
+            },
+            {
+              "role": "Delegat",
+              "name": "GALAN MARTIN, JOSE MANUEL"
+            }
+          ],
+          "away": [
+            {
+              "role": "Delegat",
+              "name": "GUIMERA DEHESA, RUBEN"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "MAINER INSA, ÀLEX"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "2-8",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
     }
   }
 }
