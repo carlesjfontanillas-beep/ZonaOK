@@ -1,0 +1,56 @@
+name: ZonaOK - Prova rendiment sense publicacions
+on:
+  push:
+    branches: [codex/optimitzar-importacions-20261129]
+    paths: ['.github/workflows/zonaok-prova-rendiment.yml']
+permissions:
+  contents: read
+jobs:
+  regressio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Cronometrar checkout superficial
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'playwright>=1.55,<2' 'jsonschema>=4.23,<5' pyyaml
+      - name: Validar configuració, cues i reintents
+        run: |
+          python - <<'PY'
+          import yaml
+          from pathlib import Path
+          for name in ('zonaok-auto-directe.yml','zonaok-actes-live.yml','zonaok-classificacions-auto.yml'):
+              p=Path('.github/workflows')/name
+              d=yaml.safe_load(p.read_text())
+              assert d['concurrency']['cancel-in-progress'] is False
+              assert d['concurrency']['queue']=='max'
+              assert 'fetch-depth: 1' in p.read_text()
+              assert 'git fetch --depth=1 origin main' in p.read_text()
+          s=Path('.github/workflows/zonaok-auto-directe.yml').read_text()
+          assert 'remaining=$((240 -' in s
+          assert 'git rev-parse HEAD^' in s
+          push=Path('.github/workflows/zonaok-push-events.yml').read_text()
+          assert '0,5,10,15,20,25,30,35,40,45,50,55 * * * *' in push
+          assert 'fetch-depth: 0' in push
+          print('CONFIGURACIO_OK')
+          PY
+      - name: Proves completes
+        run: python -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Simular fusió i commit sobre main actual sense publicar
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 origin main
+          git reset --hard origin/main
+          test -s zonaok-tots-partits.json
+          test -s imports/jugadors-master.json.gz
+          git show HEAD:zonaok-tots-partits.json > "$RUNNER_TEMP/catalog.json"
+          base=$(git rev-parse HEAD)
+          git -c user.name=diagnostic -c user.email=diagnostic@example.invalid commit --allow-empty -m 'Local only'
+          test "$(git rev-parse HEAD^)" = "$base"
+          git merge-base --is-ancestor "$base" HEAD
+          echo CHECKOUT_SHALLOW_OK

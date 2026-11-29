@@ -24,7 +24,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-          fetch-depth: 0
+          # Only the current snapshot is required; no history-dependent merge.
+          fetch-depth: 1
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -57,7 +58,7 @@ jobs:
           work="$RUNNER_TEMP/actes-live-publish"
           mkdir -p "$work/base/imports" "$work/captured/imports"
           trap 'rm -rf data "$work"' EXIT
-          git fetch origin main
+          git fetch --depth=1 origin main
           git reset --hard origin/main
           for p in zonaok-tots-partits.json imports/jugadors-master.json.gz imports/jugadors-maintenance-state.json imports/actes-live-state.json; do
             if [ -f "$p" ]; then cp "$p" "$work/base/$p"; fi
@@ -77,7 +78,7 @@ jobs:
           done
           published=false
           for attempt in 1 2 3 4 5 6 7 8; do
-            git fetch origin main
+            git fetch --depth=1 origin main
             git reset --hard origin/main
             python scripts/zonaok_actes_live_publish.py "$work/base" "$work/captured" "$PWD"
             gzip -dc imports/jugadors-master.json.gz > data/jugadors-master.json
