@@ -1,0 +1,51 @@
+name: ZonaOK - Rendiment actes i directe v2 (només lectura)
+on:
+  push:
+    branches: [codex/optimitzar-directe-actes-20261129-v2]
+    paths: ['.github/workflows/zonaok-prova-rendiment-v2.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install 'playwright>=1.55,<2' 'jsonschema>=4.23,<5'
+          python -m playwright install --with-deps chromium
+      - name: Regressions
+        run: python -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Comparar dues actes verificades en sèrie i en paral·lel
+        run: |
+          xvfb-run -a python - <<'PY'
+          import asyncio,time,sys,json
+          sys.path.insert(0,'scripts')
+          from zonaok_jugadors_blocks import capture_match_batches
+          from zonaok_fecapa_players import chromium_context
+          from playwright.async_api import async_playwright
+          async def main():
+              plan=[(l+'|'+m,{'leagueId':l,'matchId':m}) for l,m in [('4779','147838'),('4781','153201')]]
+              def signature(result):
+                  return json.dumps([result[2],result[3]],sort_keys=True,ensure_ascii=False)
+              async with async_playwright() as pw:
+                  browser,ctx=await chromium_context(pw)
+                  try:
+                      metrics=[]
+                      for n in (1,2):
+                          start=time.monotonic()
+                          results=[r for b in [b async for b in capture_match_batches(ctx,plan,time.monotonic()+100,n)] for r in b]
+                          assert len(results)==2
+                          assert all(r[4] is None and r[2] and r[3] for r in results),[(r[0],r[4]) for r in results]
+                          metrics.append((round(time.monotonic()-start,2),[signature(r) for r in results]))
+                      assert metrics[0][1]==metrics[1][1],'official data differs'
+                      print('BENCHMARK_ACTES',json.dumps({'serialSeconds':metrics[0][0],'parallelSeconds':metrics[1][0],'sameOfficialData':True}))
+                  finally:
+                      await ctx.close();await browser.close()
+          asyncio.run(main())
+          PY
