@@ -1,10 +1,211 @@
 {
   "new": 0,
-  "updated": 94,
-  "unmatched": 0,
+  "updated": 102,
+  "unmatched": 2,
   "ambiguousOrInvalid": 0,
   "unchanged": 0,
-  "unmatchedDetails": [],
-  "legacyActes": 6085,
-  "resultsLast7Days": 765
+  "unmatchedDetails": [
+    {
+      "reason": "no_unique_fixture",
+      "fecapa": {
+        "iso": "2026-11-29",
+        "time": "12:00",
+        "competition": "OK LIGA MASCULINA",
+        "home": "BAR",
+        "away": "LLO",
+        "homeScore": 2,
+        "awayScore": 0,
+        "homeLogo": "",
+        "awayLogo": "",
+        "leagueId": "",
+        "matchId": "",
+        "status": ""
+      },
+      "sameTimeCandidates": [
+        {
+          "iso": "2026-11-29",
+          "time": "12:00",
+          "competition": "3ª CATALANA GRUP A",
+          "home": "CH LES FRANQUESES",
+          "away": "CP FOLGUEROLES",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "12:00",
+          "competition": "3ª CATALANA GRUP A",
+          "home": "SANT JOSEP DE BADALONA",
+          "away": "CLUB HOQUEI VILASSAR",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "12:00",
+          "competition": "BCN BENJAMÍ OR 4",
+          "home": "AUTO VIGATANA PATÍ VIC B",
+          "away": "CLUB PATÍ MONJOS A",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "12:00",
+          "competition": "BENJAMÍ OR GIRONA",
+          "home": "FD CASSANENC A",
+          "away": "CH FIGUERES",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "12:00",
+          "competition": "FEM 17 OR",
+          "home": "REUS DEPORTIU",
+          "away": "CLUB PATÍ VOLTREGÀ",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "12:00",
+          "competition": "INFANTIL PLATA 1",
+          "home": "CH FIGUERES",
+          "away": "CP CALDES A",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "12:00",
+          "competition": "JUVENIL OR 10",
+          "home": "CLUB D'ESPORTS VENDRELL B",
+          "away": "REUS DEPORTIU C C",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "12:00",
+          "competition": "NACIONAL CATALANA MASCULINA",
+          "home": "VICIO PHC SANT CUGAT",
+          "away": "CLUB HOQUEI CADÍ",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "12:00",
+          "competition": "PREBENJAMÍ PLATA GIRONA",
+          "home": "CP CALDES C",
+          "away": "HOQUEI CLUB RIPOLL",
+          "leagueId": "",
+          "matchId": ""
+        }
+      ]
+    },
+    {
+      "reason": "no_unique_fixture",
+      "fecapa": {
+        "iso": "2026-11-29",
+        "time": "12:00",
+        "competition": "OK LIGA MASCULINA",
+        "home": "CHC",
+        "away": "CPC",
+        "homeScore": 0,
+        "awayScore": 2,
+        "homeLogo": "",
+        "awayLogo": "",
+        "leagueId": "",
+        "matchId": "",
+        "status": ""
+      },
+      "sameTimeCandidates": [
+        {
+          "iso": "2026-11-29",
+          "time": "12:00",
+          "competition": "3ª CATALANA GRUP A",
+          "home": "CH LES FRANQUESES",
+          "away": "CP FOLGUEROLES",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "12:00",
+          "competition": "3ª CATALANA GRUP A",
+          "home": "SANT JOSEP DE BADALONA",
+          "away": "CLUB HOQUEI VILASSAR",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "12:00",
+          "competition": "BCN BENJAMÍ OR 4",
+          "home": "AUTO VIGATANA PATÍ VIC B",
+          "away": "CLUB PATÍ MONJOS A",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "12:00",
+          "competition": "BENJAMÍ OR GIRONA",
+          "home": "FD CASSANENC A",
+          "away": "CH FIGUERES",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "12:00",
+          "competition": "FEM 17 OR",
+          "home": "REUS DEPORTIU",
+          "away": "CLUB PATÍ VOLTREGÀ",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "12:00",
+          "competition": "INFANTIL PLATA 1",
+          "home": "CH FIGUERES",
+          "away": "CP CALDES A",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "12:00",
+          "competition": "JUVENIL OR 10",
+          "home": "CLUB D'ESPORTS VENDRELL B",
+          "away": "REUS DEPORTIU C C",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "12:00",
+          "competition": "NACIONAL CATALANA MASCULINA",
+          "home": "VICIO PHC SANT CUGAT",
+          "away": "CLUB HOQUEI CADÍ",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "12:00",
+          "competition": "PREBENJAMÍ PLATA GIRONA",
+          "home": "CP CALDES C",
+          "away": "HOQUEI CLUB RIPOLL",
+          "leagueId": "",
+          "matchId": ""
+        }
+      ]
+    }
+  ],
+  "legacyActes": 6095,
+  "resultsLast7Days": 768
 }
