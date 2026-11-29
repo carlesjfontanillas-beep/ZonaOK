@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-29T18:41:40Z",
+  "generatedAt": "2026-11-29T18:42:34Z",
   "source": "FECAPA-PLAYWRIGHT",
   "fixtures": [
     {
@@ -56452,6 +56452,15 @@
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar&partido=150441"
     },
     {
+      "league": "4779",
+      "id": "148021",
+      "iso": "2026-11-29",
+      "time": "17:00",
+      "home": "OXFORD HC SALT",
+      "away": "GENERALI HC PALAU",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148021"
+    },
+    {
       "league": "4781",
       "id": "153442",
       "iso": "2026-11-29",
@@ -56551,6 +56560,15 @@
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4802&vista=calendar&partido=159436"
     },
     {
+      "league": "4803",
+      "id": "157239",
+      "iso": "2026-11-29",
+      "time": "17:45",
+      "home": "CH PALAFRUGELL",
+      "away": "CLUB PATI VILAFRANCA AKO",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4803&vista=calendar&partido=157239"
+    },
+    {
       "league": "4818",
       "id": "161373",
       "iso": "2026-11-29",
@@ -56558,6 +56576,24 @@
       "home": "HOQUEI CASAL ESPLUGA",
       "away": "CEH OLÍMPIC REUS C",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4818&vista=calendar&partido=161373"
+    },
+    {
+      "league": "4779",
+      "id": "148298",
+      "iso": "2026-11-29",
+      "time": "18:00",
+      "home": "CN REUS PLOMS A",
+      "away": "CLUB PATÍ MALGRAT GRUP ESCOBAR",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148298"
+    },
+    {
+      "league": "4803",
+      "id": "157240",
+      "iso": "2026-11-29",
+      "time": "18:30",
+      "home": "CH LLORET CAFÈS CORNELLÀ",
+      "away": "CH OLOT",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4803&vista=calendar&partido=157240"
     }
   ]
 }
