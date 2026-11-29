@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-11-29T17:21:32Z",
+  "publishedAt": "2026-11-29T17:25:07Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "agenda",
   "rows": [
@@ -152280,9 +152280,9 @@
       "venue": "CLUB D ESPORTS VENDRELL",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "148388",
+      "leagueId": "4779",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148388",
       "status": "FINAL",
       "round": "",
       "homeScore": 1,
@@ -152293,7 +152293,9 @@
       "directeUpdatedAt": "2026-11-29T17:21:27Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-11-29T17:21:27Z",
-      "finalDetectedAt": "2026-11-29T16:39:15Z"
+      "finalDetectedAt": "2026-11-29T16:39:15Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-11-29T17:22:50.217590+00:00"
     },
     {
       "iso": "2026-11-29",
@@ -152616,9 +152618,9 @@
       "venue": "CLUB ESPORTIU NOIA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "147840",
+      "leagueId": "4779",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=147840",
       "status": "FINAL",
       "round": "",
       "homeScore": 3,
@@ -152842,9 +152844,9 @@
       "venue": "PAVELLÓ POLIESPORTIU DE BELL-LLOC",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "163343",
+      "leagueId": "5027",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=5027&vista=calendar&partido=163343",
       "status": "FINAL",
       "round": "",
       "homeScore": 0,
@@ -152855,7 +152857,9 @@
       "directeUpdatedAt": "2026-11-29T17:21:27Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-11-29T17:21:27Z",
-      "finalDetectedAt": "2026-11-29T16:51:54Z"
+      "finalDetectedAt": "2026-11-29T16:51:54Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-11-29T17:22:55.914144+00:00"
     },
     {
       "iso": "2026-11-29",
@@ -281469,7 +281473,7 @@
       "lastAgendaAt": "2026-11-27T05:36:54Z"
     }
   ],
-  "capturedAt": "2026-11-29T17:21:32Z",
+  "capturedAt": "2026-11-29T17:25:07Z",
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
     "BARÇA": "https://sidgad.cloud/fecapa/images/logos_clubes/234.png",
