@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-11-29T13:10:41Z",
+  "updatedAt": "2026-11-29T13:13:16Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-11-29T11:28:24Z",
@@ -149436,9 +149436,9 @@
       "venue": "POLIESPORTIU MUNICIPAL DE MOLINS DE REI",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "149034",
+      "leagueId": "4790",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=calendar&partido=149034",
       "status": "FINAL",
       "round": "",
       "homeScore": 5,
@@ -149449,7 +149449,9 @@
       "directeUpdatedAt": "2026-11-29T13:10:36Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-11-29T13:10:36Z",
-      "finalDetectedAt": "2026-11-29T11:34:16Z"
+      "finalDetectedAt": "2026-11-29T11:34:16Z",
+      "actaCheckedAt": "2026-11-29T13:09:28.347977+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-11-29",
@@ -149823,9 +149825,9 @@
       "venue": "PISTA MANLLEU",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "159431",
+      "leagueId": "4802",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4802&vista=calendar&partido=159431",
       "status": "FINAL",
       "round": "",
       "homeScore": 2,
@@ -149836,7 +149838,9 @@
       "directeUpdatedAt": "2026-11-29T13:10:36Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-11-29T13:10:36Z",
-      "finalDetectedAt": "2026-11-29T11:34:16Z"
+      "finalDetectedAt": "2026-11-29T11:34:16Z",
+      "actaCheckedAt": "2026-11-29T13:09:41.055313+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-11-29",
@@ -149847,9 +149851,9 @@
       "venue": "PAVELLO MOLLET",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "159435",
+      "leagueId": "4802",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4802&vista=calendar&partido=159435",
       "status": "FINAL",
       "round": "",
       "homeScore": 1,
@@ -149860,7 +149864,9 @@
       "directeUpdatedAt": "2026-11-29T13:10:36Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-11-29T13:10:36Z",
-      "finalDetectedAt": "2026-11-29T11:45:33Z"
+      "finalDetectedAt": "2026-11-29T11:45:33Z",
+      "actaCheckedAt": "2026-11-29T13:09:47.388343+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-11-29",
@@ -150131,9 +150137,9 @@
       "venue": "PISTA TORRELLES",
       "homeLogo": "",
       "awayLogo": "",
-      "leagueId": "",
-      "matchId": "",
-      "actaUrl": "",
+      "leagueId": "4790",
+      "matchId": "149123",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=calendar&partido=149123",
       "status": "FINAL",
       "lastAgendaAt": "2026-11-28T09:35:02Z",
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
@@ -150141,7 +150147,9 @@
       "lastDirecteAt": "2026-11-29T13:10:36Z",
       "finalDetectedAt": "2026-11-29T11:51:13Z",
       "scoreSource": "En directe",
-      "scoreUpdatedAt": "2026-11-29T13:10:36Z"
+      "scoreUpdatedAt": "2026-11-29T13:10:36Z",
+      "actaCheckedAt": "2026-11-29T13:09:34.705486+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-11-29",
@@ -150820,9 +150828,9 @@
       "venue": "PISTA LA CLOTA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "149031",
+      "leagueId": "4790",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=calendar&partido=149031",
       "status": "FINAL",
       "round": "",
       "homeScore": 8,
@@ -150833,7 +150841,9 @@
       "directeUpdatedAt": "2026-11-29T13:10:36Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-11-29T13:10:36Z",
-      "finalDetectedAt": "2026-11-29T13:04:53Z"
+      "finalDetectedAt": "2026-11-29T13:04:53Z",
+      "actaCheckedAt": "2026-11-29T13:09:21.767751+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-11-29",
@@ -281471,8 +281481,8 @@
   "stats": {
     "total": 12186,
     "withScores": 6236,
-    "withActaLinks": 6165,
-    "verifiedActes": 6078
+    "withActaLinks": 6170,
+    "verifiedActes": 6083
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
