@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-11-29T15:48:53Z",
+  "updatedAt": "2026-11-29T15:50:32Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-11-29T11:28:24Z",
@@ -151316,7 +151316,8 @@
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-11-29T15:48:50Z",
       "finalDetectedAt": "2026-11-29T13:22:04Z",
-      "actaState": "pending"
+      "actaState": "available",
+      "actaCheckedAt": "2026-11-29T15:47:57.475776+00:00"
     },
     {
       "iso": "2026-11-29",
@@ -152161,9 +152162,9 @@
       "venue": "PAVELLÓ MUNICIPAL D ESPORTS DE VILA-SECA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "157928",
+      "leagueId": "4787",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4787&vista=calendar&partido=157928",
       "status": "FINAL",
       "round": "",
       "homeScore": 1,
@@ -152174,7 +152175,9 @@
       "directeUpdatedAt": "2026-11-29T15:48:50Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-11-29T15:48:50Z",
-      "finalDetectedAt": "2026-11-29T15:15:12Z"
+      "finalDetectedAt": "2026-11-29T15:15:12Z",
+      "actaCheckedAt": "2026-11-29T15:47:44.484190+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-11-29",
@@ -152382,9 +152385,9 @@
       "venue": "PAVELLO MUNICIPAL ONZE DE SETEMBRE",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "158015",
+      "leagueId": "4787",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4787&vista=calendar&partido=158015",
       "status": "FINAL",
       "round": "",
       "homeScore": 2,
@@ -152395,7 +152398,9 @@
       "directeUpdatedAt": "2026-11-29T15:48:50Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-11-29T15:48:50Z",
-      "finalDetectedAt": "2026-11-29T15:43:26Z"
+      "finalDetectedAt": "2026-11-29T15:43:26Z",
+      "actaCheckedAt": "2026-11-29T15:47:50.849522+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-11-29",
@@ -281657,8 +281662,8 @@
   "stats": {
     "total": 12186,
     "withScores": 6282,
-    "withActaLinks": 6223,
-    "verifiedActes": 6134
+    "withActaLinks": 6225,
+    "verifiedActes": 6137
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
