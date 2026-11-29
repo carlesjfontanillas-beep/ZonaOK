@@ -28,13 +28,16 @@ concurrency:
   queue: max
 jobs:
   supervisor:
-    if: ${{ github.event_name != 'workflow_run' || contains(fromJSON('["failure","cancelled","timed_out","startup_failure","action_required","stale"]'), github.event.workflow_run.conclusion) }}
+    # Successful independent jobs also wake the watchdog when GitHub delays cron.
+    # The existing due/age/queue checks decide whether En directe actually needs a run.
+    if: ${{ github.event_name != 'workflow_run' || contains(fromJSON('["failure","cancelled","timed_out","startup_failure","action_required","stale"]'), github.event.workflow_run.conclusion) || (github.event.workflow_run.conclusion == 'success' && contains(fromJSON('["ZonaOK - avisos FECAPA","Importació automàtica de jugadors"]'), github.event.workflow_run.name)) }}
     runs-on: ubuntu-latest
     timeout-minutes: 12
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
       EVENT_NAME: ${{ github.event_name }}
+      EVENT_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -44,5 +47,5 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_watchdog.py' -v
       - name: Supervisar i reactivar errors
         run: |
-          if [ "$EVENT_NAME" = workflow_run ]; then sleep 120; fi
+          if [ "$EVENT_NAME" = workflow_run ] && [ "$EVENT_CONCLUSION" != success ]; then sleep 120; fi
           python scripts/zonaok_watchdog.py
