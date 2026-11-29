@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-11-29T13:18:01.157617+00:00",
+  "capturedAt": "2026-11-29T13:23:32.649628+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -3234,8 +3234,8 @@
       "category": "2ª CATALANA",
       "competition": "2ª CATALANA",
       "leagueId": "4779",
-      "capturedAt": "2026-11-28T21:59:19.602981+00:00",
-      "standingsAt": "2026-11-28T21:59:19.602981+00:00",
+      "capturedAt": "2026-11-29T13:23:32.649628+00:00",
+      "standingsAt": "2026-11-29T13:23:32.649628+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=clasificaciones",
       "standings": [
         {
@@ -3309,6 +3309,29 @@
         },
         {
           "pos": "4",
+          "team": "CP CONGRÉS",
+          "teamId": "12014",
+          "teamLogo": "/fecapa/images/logos_clubes/246_1.png",
+          "played": "9",
+          "points": "13",
+          "gf": "28",
+          "ga": "22",
+          "difference": "6",
+          "stats": {
+            "PTS": "13",
+            "PJ": "9",
+            "PG": "3",
+            "PE": "4",
+            "PP": "2",
+            "GF": "28",
+            "GC": "22",
+            "DIF": "6"
+          },
+          "shortTeam": "CPC",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "5",
           "team": "CP SANT CELONI",
           "teamId": "12584",
           "teamLogo": "/fecapa/images/logos_clubes/281.png",
@@ -3331,7 +3354,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "5",
+          "pos": "6",
           "team": "CLUB PATÍ RIBES FRESER",
           "teamId": "11413",
           "teamLogo": "/fecapa/images/logos_clubes/317.gif",
@@ -3354,30 +3377,30 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "6",
+          "pos": "7",
           "team": "UEH BARBERÀ",
           "teamId": "11562",
           "teamLogo": "/fecapa/images/logos_clubes/233.png",
-          "played": "7",
+          "played": "8",
           "points": "12",
-          "gf": "35",
-          "ga": "27",
-          "difference": "8",
+          "gf": "39",
+          "ga": "33",
+          "difference": "6",
           "stats": {
             "PTS": "12",
-            "PJ": "7",
+            "PJ": "8",
             "PG": "4",
             "PE": "0",
-            "PP": "3",
-            "GF": "35",
-            "GC": "27",
-            "DIF": "8"
+            "PP": "4",
+            "GF": "39",
+            "GC": "33",
+            "DIF": "6"
           },
           "shortTeam": "UEHB",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "7",
+          "pos": "8",
           "team": "CLUB ESPORTIU OLESA PATÍ",
           "teamId": "11536",
           "teamLogo": "/fecapa/images/logos_clubes/270.png",
@@ -3397,29 +3420,6 @@
             "DIF": "5"
           },
           "shortTeam": "COP",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "8",
-          "team": "CP CONGRÉS",
-          "teamId": "12014",
-          "teamLogo": "/fecapa/images/logos_clubes/246_1.png",
-          "played": "8",
-          "points": "10",
-          "gf": "22",
-          "ga": "18",
-          "difference": "4",
-          "stats": {
-            "PTS": "10",
-            "PJ": "8",
-            "PG": "2",
-            "PE": "4",
-            "PP": "2",
-            "GF": "22",
-            "GC": "18",
-            "DIF": "4"
-          },
-          "shortTeam": "CPC",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -8901,8 +8901,8 @@
       "category": "JUVENIL",
       "competition": "JUVENIL OR",
       "leagueId": "4784",
-      "capturedAt": "2026-11-28T21:59:19.602981+00:00",
-      "standingsAt": "2026-11-28T21:59:19.602981+00:00",
+      "capturedAt": "2026-11-29T13:23:32.649628+00:00",
+      "standingsAt": "2026-11-29T13:23:32.649628+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=clasificaciones",
       "standings": [
         {
@@ -8910,20 +8910,20 @@
           "team": "CH CALDES RECAM LÀSER A",
           "teamId": "11981",
           "teamLogo": "/fecapa/images/logos_clubes/237.png",
-          "played": "8",
+          "played": "9",
           "points": "24",
-          "gf": "80",
-          "ga": "14",
-          "difference": "66",
+          "gf": "82",
+          "ga": "17",
+          "difference": "65",
           "stats": {
             "PTS": "24",
-            "PJ": "8",
+            "PJ": "9",
             "PG": "8",
             "PE": "0",
-            "PP": "0",
-            "GF": "80",
-            "GC": "14",
-            "DIF": "66"
+            "PP": "1",
+            "GF": "82",
+            "GC": "17",
+            "DIF": "65"
           },
           "shortTeam": "CHCA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -8933,20 +8933,20 @@
           "team": "UNIÓ ESPORTIVA D'HORTA A",
           "teamId": "11148",
           "teamLogo": "/fecapa/images/logos_clubes/251_1.png",
-          "played": "8",
-          "points": "21",
-          "gf": "43",
-          "ga": "7",
-          "difference": "36",
+          "played": "9",
+          "points": "24",
+          "gf": "46",
+          "ga": "9",
+          "difference": "37",
           "stats": {
-            "PTS": "21",
-            "PJ": "8",
-            "PG": "7",
+            "PTS": "24",
+            "PJ": "9",
+            "PG": "8",
             "PE": "0",
             "PP": "1",
-            "GF": "43",
-            "GC": "7",
-            "DIF": "36"
+            "GF": "46",
+            "GC": "9",
+            "DIF": "37"
           },
           "shortTeam": "EHAA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -39375,6 +39375,12 @@
     {
       "leagueId": "4779",
       "group": "2ª CATALANA GRUP D",
+      "team": "CP CONGRÉS",
+      "shortTeam": "CPC"
+    },
+    {
+      "leagueId": "4779",
+      "group": "2ª CATALANA GRUP D",
       "team": "CP SANT CELONI",
       "shortTeam": "CPSC"
     },
@@ -39395,12 +39401,6 @@
       "group": "2ª CATALANA GRUP D",
       "team": "CLUB ESPORTIU OLESA PATÍ",
       "shortTeam": "COP"
-    },
-    {
-      "leagueId": "4779",
-      "group": "2ª CATALANA GRUP D",
-      "team": "CP CONGRÉS",
-      "shortTeam": "CPC"
     },
     {
       "leagueId": "4779",
