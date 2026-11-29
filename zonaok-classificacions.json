@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-11-29T11:36:08.730944+00:00",
+  "capturedAt": "2026-11-29T11:41:14.669003+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -11506,8 +11506,8 @@
       "category": "INFANTIL",
       "competition": "INFANTIL OR",
       "leagueId": "4786",
-      "capturedAt": "2026-11-28T21:59:19.602981+00:00",
-      "standingsAt": "2026-11-28T21:59:19.602981+00:00",
+      "capturedAt": "2026-11-29T11:41:14.669003+00:00",
+      "standingsAt": "2026-11-29T11:41:14.669003+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=clasificaciones",
       "standings": [
         {
@@ -11515,20 +11515,20 @@
           "team": "CP SANT CELONI B",
           "teamId": "12597",
           "teamLogo": "/fecapa/images/logos_clubes/281.png",
-          "played": "8",
-          "points": "24",
-          "gf": "61",
-          "ga": "6",
-          "difference": "55",
+          "played": "9",
+          "points": "27",
+          "gf": "68",
+          "ga": "8",
+          "difference": "60",
           "stats": {
-            "PTS": "24",
-            "PJ": "8",
-            "PG": "8",
+            "PTS": "27",
+            "PJ": "9",
+            "PG": "9",
             "PE": "0",
             "PP": "0",
-            "GF": "61",
-            "GC": "6",
-            "DIF": "55"
+            "GF": "68",
+            "GC": "8",
+            "DIF": "60"
           },
           "shortTeam": "CPSC",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -11584,20 +11584,20 @@
           "team": "HOQUEI CLARET A",
           "teamId": "11438",
           "teamLogo": "/fecapa/images/logos_clubes/443.png",
-          "played": "7",
+          "played": "8",
           "points": "8",
-          "gf": "19",
-          "ga": "29",
-          "difference": "-10",
+          "gf": "21",
+          "ga": "36",
+          "difference": "-15",
           "stats": {
             "PTS": "8",
-            "PJ": "7",
+            "PJ": "8",
             "PG": "2",
             "PE": "2",
-            "PP": "3",
-            "GF": "19",
-            "GC": "29",
-            "DIF": "-10"
+            "PP": "4",
+            "GF": "21",
+            "GC": "36",
+            "DIF": "-15"
           },
           "shortTeam": "CLAA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -13193,8 +13193,8 @@
       "competition": "INFANTIL PLATA",
       "leagueId": "4787",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4787&vista=clasificaciones",
-      "capturedAt": "2026-11-28T21:59:19.602981+00:00",
-      "standingsAt": "2026-11-28T21:59:19.602981+00:00",
+      "capturedAt": "2026-11-29T11:41:14.669003+00:00",
+      "standingsAt": "2026-11-29T11:41:14.669003+00:00",
       "standings": [
         {
           "pos": "1",
@@ -13221,6 +13221,29 @@
         },
         {
           "pos": "2",
+          "team": "OXFORD HC SALT B",
+          "teamId": "11515",
+          "teamLogo": "/fecapa/images/logos_clubes/318_1.png",
+          "played": "9",
+          "points": "21",
+          "gf": "41",
+          "ga": "15",
+          "difference": "26",
+          "stats": {
+            "PTS": "21",
+            "PJ": "9",
+            "PG": "7",
+            "PE": "0",
+            "PP": "2",
+            "GF": "41",
+            "GC": "15",
+            "DIF": "26"
+          },
+          "shortTeam": "HCSB",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "3",
           "team": "CH OLOT B",
           "teamId": "11853",
           "teamLogo": "/fecapa/images/logos_clubes/315.png",
@@ -13240,29 +13263,6 @@
             "DIF": "15"
           },
           "shortTeam": "HOBB",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "3",
-          "team": "OXFORD HC SALT B",
-          "teamId": "11515",
-          "teamLogo": "/fecapa/images/logos_clubes/318_1.png",
-          "played": "8",
-          "points": "18",
-          "gf": "38",
-          "ga": "13",
-          "difference": "25",
-          "stats": {
-            "PTS": "18",
-            "PJ": "8",
-            "PG": "6",
-            "PE": "0",
-            "PP": "2",
-            "GF": "38",
-            "GC": "13",
-            "DIF": "25"
-          },
-          "shortTeam": "HCSB",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -13385,20 +13385,20 @@
           "team": "CH PALAFRUGELL B",
           "teamId": "11225",
           "teamLogo": "/fecapa/images/logos_clubes/316.png",
-          "played": "8",
+          "played": "9",
           "points": "10",
-          "gf": "26",
-          "ga": "29",
-          "difference": "-3",
+          "gf": "28",
+          "ga": "32",
+          "difference": "-4",
           "stats": {
             "PTS": "10",
-            "PJ": "8",
+            "PJ": "9",
             "PG": "3",
             "PE": "1",
-            "PP": "4",
-            "GF": "26",
-            "GC": "29",
-            "DIF": "-3"
+            "PP": "5",
+            "GF": "28",
+            "GC": "32",
+            "DIF": "-4"
           },
           "shortTeam": "CHPB",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -23297,8 +23297,8 @@
       "competition": "FEM 11 OR",
       "leagueId": "4806",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4806&vista=clasificaciones",
-      "capturedAt": "2026-11-29T11:32:25.295081+00:00",
-      "standingsAt": "2026-11-29T11:32:25.295081+00:00",
+      "capturedAt": "2026-11-29T11:41:14.669003+00:00",
+      "standingsAt": "2026-11-29T11:41:14.669003+00:00",
       "standings": [
         {
           "pos": "1",
@@ -23463,6 +23463,29 @@
         },
         {
           "pos": "8",
+          "team": "OXFORD HC SALT",
+          "teamId": "11526",
+          "teamLogo": "/fecapa/images/logos_clubes/318_1.png",
+          "played": "9",
+          "points": "11",
+          "gf": "19",
+          "ga": "18",
+          "difference": "1",
+          "stats": {
+            "PTS": "11",
+            "PJ": "9",
+            "PG": "3",
+            "PE": "2",
+            "PP": "4",
+            "GF": "19",
+            "GC": "18",
+            "DIF": "1"
+          },
+          "shortTeam": "HCS",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "9",
           "team": "CLUB PATÍ VOLTREGÀ",
           "teamId": "12538",
           "teamLogo": "/fecapa/images/logos_clubes/304.png",
@@ -23482,29 +23505,6 @@
             "DIF": "-4"
           },
           "shortTeam": "CPV",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "9",
-          "team": "OXFORD HC SALT",
-          "teamId": "11526",
-          "teamLogo": "/fecapa/images/logos_clubes/318_1.png",
-          "played": "8",
-          "points": "8",
-          "gf": "14",
-          "ga": "18",
-          "difference": "-4",
-          "stats": {
-            "PTS": "8",
-            "PJ": "8",
-            "PG": "2",
-            "PE": "2",
-            "PP": "4",
-            "GF": "14",
-            "GC": "18",
-            "DIF": "-4"
-          },
-          "shortTeam": "HCS",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -23604,20 +23604,20 @@
           "team": "MARTINELIA MANLLEU",
           "teamId": "11309",
           "teamLogo": "/fecapa/images/logos_clubes/259.png",
-          "played": "7",
+          "played": "8",
           "points": "0",
           "gf": "17",
-          "ga": "68",
-          "difference": "-51",
+          "ga": "73",
+          "difference": "-56",
           "stats": {
             "PTS": "0",
-            "PJ": "7",
+            "PJ": "8",
             "PG": "0",
             "PE": "0",
-            "PP": "7",
+            "PP": "8",
             "GF": "17",
-            "GC": "68",
-            "DIF": "-51"
+            "GC": "73",
+            "DIF": "-56"
           },
           "shortTeam": "CPM",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -41805,14 +41805,14 @@
     {
       "leagueId": "4787",
       "group": "INFANTIL PLATA 1",
-      "team": "CH OLOT B",
-      "shortTeam": "HOBB"
+      "team": "OXFORD HC SALT B",
+      "shortTeam": "HCSB"
     },
     {
       "leagueId": "4787",
       "group": "INFANTIL PLATA 1",
-      "team": "OXFORD HC SALT B",
-      "shortTeam": "HCSB"
+      "team": "CH OLOT B",
+      "shortTeam": "HOBB"
     },
     {
       "leagueId": "4787",
@@ -44349,14 +44349,14 @@
     {
       "leagueId": "4806",
       "group": "FEM 11 OR",
-      "team": "CLUB PATÍ VOLTREGÀ",
-      "shortTeam": "CPV"
+      "team": "OXFORD HC SALT",
+      "shortTeam": "HCS"
     },
     {
       "leagueId": "4806",
       "group": "FEM 11 OR",
-      "team": "OXFORD HC SALT",
-      "shortTeam": "HCS"
+      "team": "CLUB PATÍ VOLTREGÀ",
+      "shortTeam": "CPV"
     },
     {
       "leagueId": "4806",
