@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-11-29T19:41:19.002965+00:00",
+  "capturedAt": "2026-11-29T19:49:59.959544+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -1925,8 +1925,8 @@
       "category": "1ª CATALANA FEMENINA",
       "competition": "1ª CATALANA FEMENINA",
       "leagueId": "4778",
-      "capturedAt": "2026-11-29T13:12:16.358487+00:00",
-      "standingsAt": "2026-11-29T13:12:16.358487+00:00",
+      "capturedAt": "2026-11-29T19:49:59.959544+00:00",
+      "standingsAt": "2026-11-29T19:49:59.959544+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4778&vista=clasificaciones",
       "standings": [
         {
@@ -1954,6 +1954,29 @@
         },
         {
           "pos": "2",
+          "team": "HOQUEI CLUB ALPICAT",
+          "teamId": "12040",
+          "teamLogo": "/fecapa/images/logos_clubes/333.png",
+          "played": "8",
+          "points": "18",
+          "gf": "30",
+          "ga": "13",
+          "difference": "17",
+          "stats": {
+            "PTS": "18",
+            "PJ": "8",
+            "PG": "6",
+            "PE": "0",
+            "PP": "2",
+            "GF": "30",
+            "GC": "13",
+            "DIF": "17"
+          },
+          "shortTeam": "HCA",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "3",
           "team": "CLUB PATI VILAFRANCA AKO",
           "teamId": "12604",
           "teamLogo": "/fecapa/images/logos_clubes/301.png",
@@ -1976,7 +1999,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "3",
+          "pos": "4",
           "team": "CH MATARÓ",
           "teamId": "11868",
           "teamLogo": "/fecapa/images/logos_clubes/263.PNG",
@@ -1999,47 +2022,24 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "4",
-          "team": "HOQUEI CLUB ALPICAT",
-          "teamId": "12040",
-          "teamLogo": "/fecapa/images/logos_clubes/333.png",
-          "played": "7",
-          "points": "15",
-          "gf": "27",
-          "ga": "11",
-          "difference": "16",
-          "stats": {
-            "PTS": "15",
-            "PJ": "7",
-            "PG": "5",
-            "PE": "0",
-            "PP": "2",
-            "GF": "27",
-            "GC": "11",
-            "DIF": "16"
-          },
-          "shortTeam": "HCA",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
           "pos": "5",
           "team": "CLUB PATÍ VOLTREGÀ",
           "teamId": "12470",
           "teamLogo": "/fecapa/images/logos_clubes/304.png",
-          "played": "8",
+          "played": "9",
           "points": "14",
-          "gf": "34",
-          "ga": "20",
-          "difference": "14",
+          "gf": "36",
+          "ga": "23",
+          "difference": "13",
           "stats": {
             "PTS": "14",
-            "PJ": "8",
+            "PJ": "9",
             "PG": "4",
             "PE": "2",
-            "PP": "2",
-            "GF": "34",
-            "GC": "20",
-            "DIF": "14"
+            "PP": "3",
+            "GF": "36",
+            "GC": "23",
+            "DIF": "13"
           },
           "shortTeam": "CPV",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -39033,6 +39033,12 @@
     {
       "leagueId": "4778",
       "group": "1ª CATALANA FEMENINA GRUP B",
+      "team": "HOQUEI CLUB ALPICAT",
+      "shortTeam": "HCA"
+    },
+    {
+      "leagueId": "4778",
+      "group": "1ª CATALANA FEMENINA GRUP B",
       "team": "CLUB PATI VILAFRANCA AKO",
       "shortTeam": "CPV"
     },
@@ -39041,12 +39047,6 @@
       "group": "1ª CATALANA FEMENINA GRUP B",
       "team": "CH MATARÓ",
       "shortTeam": "CHM"
-    },
-    {
-      "leagueId": "4778",
-      "group": "1ª CATALANA FEMENINA GRUP B",
-      "team": "HOQUEI CLUB ALPICAT",
-      "shortTeam": "HCA"
     },
     {
       "leagueId": "4778",
