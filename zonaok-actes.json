@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-29T15:26:21Z",
+  "generatedAt": "2026-11-29T15:29:20Z",
   "source": "FECAPA-PLAYWRIGHT",
   "fixtures": [
     {
@@ -55669,6 +55669,15 @@
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4814&vista=calendar&partido=156292"
     },
     {
+      "league": "4792",
+      "id": "156136",
+      "iso": "2026-11-29",
+      "time": "12:30",
+      "home": "MOLLET HC",
+      "away": "VICIO PHC SANT CUGAT",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4792&vista=calendar&partido=156136"
+    },
+    {
       "league": "4786",
       "id": "152117",
       "iso": "2026-11-29",
@@ -55748,6 +55757,15 @@
       "home": "CE ARENYS DE MUNT B",
       "away": "CLUB PATI TORDERA B",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151724"
+    },
+    {
+      "league": "4785",
+      "id": "150559",
+      "iso": "2026-11-29",
+      "time": "12:30",
+      "home": "GENERALI HC PALAU C",
+      "away": "CEH SABADELL",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar&partido=150559"
     },
     {
       "league": "4834",
@@ -55919,6 +55937,15 @@
       "home": "GENERALI HC PALAU A",
       "away": "CH OLOT",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4793&vista=calendar&partido=158296"
+    },
+    {
+      "league": "4785",
+      "id": "150321",
+      "iso": "2026-11-29",
+      "time": "15:00",
+      "home": "CLUB PATÍ MONJOS B",
+      "away": "CP SUBUR SITGES",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar&partido=150321"
     }
   ]
 }

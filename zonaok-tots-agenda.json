@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-11-29T15:26:21Z",
+  "publishedAt": "2026-11-29T15:29:20Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "agenda",
   "rows": [
@@ -150656,9 +150656,9 @@
       "venue": "PAVELLO MOLLET",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "156136",
+      "leagueId": "4792",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4792&vista=calendar&partido=156136",
       "status": "FINAL",
       "round": "",
       "homeScore": 2,
@@ -150669,7 +150669,9 @@
       "directeUpdatedAt": "2026-11-29T15:26:17Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-11-29T15:26:17Z",
-      "finalDetectedAt": "2026-11-29T13:27:42Z"
+      "finalDetectedAt": "2026-11-29T13:27:42Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-11-29T15:26:17.598356+00:00"
     },
     {
       "iso": "2026-11-29",
@@ -150916,9 +150918,9 @@
       "venue": "PISTA PALAU 2",
       "homeLogo": "",
       "awayLogo": "",
-      "leagueId": "",
-      "matchId": "",
-      "actaUrl": "",
+      "leagueId": "4785",
+      "matchId": "150559",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar&partido=150559",
       "status": "FINAL",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "directeUpdatedAt": "2026-11-29T15:26:17Z",
@@ -150926,7 +150928,9 @@
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
       "finalDetectedAt": "2026-11-29T12:48:16Z",
       "scoreSource": "En directe",
-      "scoreUpdatedAt": "2026-11-29T15:26:17Z"
+      "scoreUpdatedAt": "2026-11-29T15:26:17Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-11-29T15:26:10.985835+00:00"
     },
     {
       "iso": "2026-11-29",
@@ -151858,9 +151862,9 @@
       "venue": "PAVELLO CP MONJOS",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "150321",
+      "leagueId": "4785",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar&partido=150321",
       "status": "FINAL",
       "round": "",
       "homeScore": 5,
@@ -151871,7 +151875,9 @@
       "directeUpdatedAt": "2026-11-29T15:26:17Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-11-29T15:26:17Z",
-      "finalDetectedAt": "2026-11-29T15:20:32Z"
+      "finalDetectedAt": "2026-11-29T15:20:32Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-11-29T15:26:04.369346+00:00"
     },
     {
       "iso": "2026-11-29",
@@ -281289,7 +281295,7 @@
       "lastAgendaAt": "2026-11-27T05:36:54Z"
     }
   ],
-  "capturedAt": "2026-11-29T15:26:21Z",
+  "capturedAt": "2026-11-29T15:29:20Z",
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
     "BARÇA": "https://sidgad.cloud/fecapa/images/logos_clubes/234.png",
