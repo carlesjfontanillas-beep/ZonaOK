@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-11-29T13:28:56.652195+00:00",
+  "capturedAt": "2026-11-29T13:57:44.814733+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -7821,8 +7821,8 @@
       "category": "JÚNIOR",
       "competition": "JÚNIOR PLATA",
       "leagueId": "4783",
-      "capturedAt": "2026-11-29T13:12:16.358487+00:00",
-      "standingsAt": "2026-11-29T13:12:16.358487+00:00",
+      "capturedAt": "2026-11-29T13:57:44.814733+00:00",
+      "standingsAt": "2026-11-29T13:57:44.814733+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4783&vista=clasificaciones",
       "standings": [
         {
@@ -7875,6 +7875,30 @@
         },
         {
           "pos": "3",
+          "team": "CH FIGUERES",
+          "teamId": "12578",
+          "teamLogo": "/fecapa/images/logos_clubes/518_1.png",
+          "played": "10",
+          "points": "19",
+          "gf": "45",
+          "ga": "39",
+          "difference": "6",
+          "stats": {
+            "PTS": "19",
+            "PJ": "10",
+            "PG": "6",
+            "PE": "2",
+            "PP": "2",
+            "GF": "45",
+            "GC": "39",
+            "DIF": "6",
+            "SAN": "1"
+          },
+          "shortTeam": "JUN",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "4",
           "team": "CH RIPOLLET",
           "teamId": "12429",
           "teamLogo": "/fecapa/images/logos_clubes/278.gif",
@@ -7898,7 +7922,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "4",
+          "pos": "5",
           "team": "CP MANRESA",
           "teamId": "11748",
           "teamLogo": "/fecapa/images/logos_clubes/260.png",
@@ -7922,48 +7946,24 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "5",
-          "team": "CH FIGUERES",
-          "teamId": "12578",
-          "teamLogo": "/fecapa/images/logos_clubes/518_1.png",
-          "played": "9",
-          "points": "16",
-          "gf": "38",
-          "ga": "37",
-          "difference": "1",
-          "stats": {
-            "PTS": "16",
-            "PJ": "9",
-            "PG": "5",
-            "PE": "2",
-            "PP": "2",
-            "GF": "38",
-            "GC": "37",
-            "DIF": "1",
-            "SAN": "1"
-          },
-          "shortTeam": "JUN",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
           "pos": "6",
           "team": "CLUB PATÍ CENTELLES",
           "teamId": "11666",
           "teamLogo": "/fecapa/images/logos_clubes/243.png",
-          "played": "8",
+          "played": "9",
           "points": "15",
-          "gf": "34",
-          "ga": "23",
-          "difference": "11",
+          "gf": "36",
+          "ga": "30",
+          "difference": "6",
           "stats": {
             "PTS": "15",
-            "PJ": "8",
+            "PJ": "9",
             "PG": "5",
             "PE": "0",
-            "PP": "3",
-            "GF": "34",
-            "GC": "23",
-            "DIF": "11",
+            "PP": "4",
+            "GF": "36",
+            "GC": "30",
+            "DIF": "6",
             "SAN": "0"
           },
           "shortTeam": "CPC",
@@ -11873,8 +11873,8 @@
       "category": "INFANTIL",
       "competition": "INFANTIL OR",
       "leagueId": "4786",
-      "capturedAt": "2026-11-29T11:58:14.717971+00:00",
-      "standingsAt": "2026-11-29T11:58:14.717971+00:00",
+      "capturedAt": "2026-11-29T13:57:44.814733+00:00",
+      "standingsAt": "2026-11-29T13:57:44.814733+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=clasificaciones",
       "standings": [
         {
@@ -11902,6 +11902,29 @@
         },
         {
           "pos": "2",
+          "team": "AUTO VIGATANA PATÍ VIC A",
+          "teamId": "12228",
+          "teamLogo": "/fecapa/images/logos_clubes/692_2.png",
+          "played": "10",
+          "points": "25",
+          "gf": "54",
+          "ga": "12",
+          "difference": "42",
+          "stats": {
+            "PTS": "25",
+            "PJ": "10",
+            "PG": "8",
+            "PE": "1",
+            "PP": "1",
+            "GF": "54",
+            "GC": "12",
+            "DIF": "42"
+          },
+          "shortTeam": "VICA",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "3",
           "team": "CLUB PATÍ VILAFRANCA AKO A A",
           "teamId": "12094",
           "teamLogo": "/fecapa/images/logos_clubes/301.png",
@@ -11924,47 +11947,24 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "3",
-          "team": "AUTO VIGATANA PATÍ VIC A",
-          "teamId": "12228",
-          "teamLogo": "/fecapa/images/logos_clubes/692_2.png",
-          "played": "9",
-          "points": "22",
-          "gf": "47",
-          "ga": "9",
-          "difference": "38",
-          "stats": {
-            "PTS": "22",
-            "PJ": "9",
-            "PG": "7",
-            "PE": "1",
-            "PP": "1",
-            "GF": "47",
-            "GC": "9",
-            "DIF": "38"
-          },
-          "shortTeam": "VICA",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
           "pos": "4",
           "team": "CLUB HOQUEI SANTA PERPÈTUA A",
           "teamId": "12376",
           "teamLogo": "/fecapa/images/logos_clubes/291_3.png",
-          "played": "9",
+          "played": "10",
           "points": "13",
-          "gf": "30",
-          "ga": "27",
-          "difference": "3",
+          "gf": "33",
+          "ga": "34",
+          "difference": "-1",
           "stats": {
             "PTS": "13",
-            "PJ": "9",
+            "PJ": "10",
             "PG": "4",
             "PE": "1",
-            "PP": "4",
-            "GF": "30",
-            "GC": "27",
-            "DIF": "3"
+            "PP": "5",
+            "GF": "33",
+            "GC": "34",
+            "DIF": "-1"
           },
           "shortTeam": "HSPA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -23653,8 +23653,8 @@
       "competition": "FEM 11 PLATA",
       "leagueId": "4807",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4807&vista=clasificaciones",
-      "capturedAt": "2026-11-29T11:36:08.730944+00:00",
-      "standingsAt": "2026-11-29T11:36:08.730944+00:00",
+      "capturedAt": "2026-11-29T13:57:44.814733+00:00",
+      "standingsAt": "2026-11-29T13:57:44.814733+00:00",
       "standings": [
         {
           "pos": "1",
@@ -23681,6 +23681,29 @@
         },
         {
           "pos": "2",
+          "team": "CE NOIA FREIXENET",
+          "teamId": "12186",
+          "teamLogo": "/fecapa/images/logos_clubes/269.png",
+          "played": "9",
+          "points": "24",
+          "gf": "81",
+          "ga": "20",
+          "difference": "61",
+          "stats": {
+            "PTS": "24",
+            "PJ": "9",
+            "PG": "8",
+            "PE": "0",
+            "PP": "1",
+            "GF": "81",
+            "GC": "20",
+            "DIF": "61"
+          },
+          "shortTeam": "NOIA",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "3",
           "team": "CLUB PATÍ RODA",
           "teamId": "11647",
           "teamLogo": "/fecapa/images/logos_clubes/280.png",
@@ -23703,7 +23726,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "3",
+          "pos": "4",
           "team": "AUTO VIGATANA PATÍ VIC",
           "teamId": "12235",
           "teamLogo": "/fecapa/images/logos_clubes/692_2.png",
@@ -23723,29 +23746,6 @@
             "DIF": "45"
           },
           "shortTeam": "VIC",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "4",
-          "team": "CE NOIA FREIXENET",
-          "teamId": "12186",
-          "teamLogo": "/fecapa/images/logos_clubes/269.png",
-          "played": "8",
-          "points": "21",
-          "gf": "77",
-          "ga": "19",
-          "difference": "58",
-          "stats": {
-            "PTS": "21",
-            "PJ": "8",
-            "PG": "7",
-            "PE": "0",
-            "PP": "1",
-            "GF": "77",
-            "GC": "19",
-            "DIF": "58"
-          },
-          "shortTeam": "NOIA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -23822,20 +23822,20 @@
           "team": "VICIO PHC SANT CUGAT B",
           "teamId": "12285",
           "teamLogo": "/fecapa/images/logos_clubes/282.png",
-          "played": "8",
+          "played": "9",
           "points": "18",
-          "gf": "34",
-          "ga": "14",
-          "difference": "20",
+          "gf": "35",
+          "ga": "18",
+          "difference": "17",
           "stats": {
             "PTS": "18",
-            "PJ": "8",
+            "PJ": "9",
             "PG": "6",
             "PE": "0",
-            "PP": "2",
-            "GF": "34",
-            "GC": "14",
-            "DIF": "20"
+            "PP": "3",
+            "GF": "35",
+            "GC": "18",
+            "DIF": "17"
           },
           "shortTeam": "HSCB",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -25165,8 +25165,8 @@
       "competition": "BCN BENJAMÍ OR",
       "leagueId": "4810",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4810&vista=clasificaciones",
-      "capturedAt": "2026-11-29T11:32:25.295081+00:00",
-      "standingsAt": "2026-11-29T11:32:25.295081+00:00",
+      "capturedAt": "2026-11-29T13:57:44.814733+00:00",
+      "standingsAt": "2026-11-29T13:57:44.814733+00:00",
       "standings": [
         {
           "pos": "1",
@@ -25242,20 +25242,20 @@
           "team": "MARTINELIA MANLLEU A",
           "teamId": "11310",
           "teamLogo": "/fecapa/images/logos_clubes/259.png",
-          "played": "9",
-          "points": "16",
-          "gf": "70",
-          "ga": "34",
-          "difference": "36",
+          "played": "10",
+          "points": "19",
+          "gf": "80",
+          "ga": "36",
+          "difference": "44",
           "stats": {
-            "PTS": "16",
-            "PJ": "9",
-            "PG": "5",
+            "PTS": "19",
+            "PJ": "10",
+            "PG": "6",
             "PE": "1",
             "PP": "3",
-            "GF": "70",
-            "GC": "34",
-            "DIF": "36"
+            "GF": "80",
+            "GC": "36",
+            "DIF": "44"
           },
           "shortTeam": "CPMA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -25288,20 +25288,20 @@
           "team": "VICIO PHC SANT CUGAT B",
           "teamId": "12125",
           "teamLogo": "/fecapa/images/logos_clubes/282.png",
-          "played": "9",
+          "played": "10",
           "points": "9",
-          "gf": "27",
-          "ga": "45",
-          "difference": "-18",
+          "gf": "29",
+          "ga": "55",
+          "difference": "-26",
           "stats": {
             "PTS": "9",
-            "PJ": "9",
+            "PJ": "10",
             "PG": "3",
             "PE": "0",
-            "PP": "6",
-            "GF": "27",
-            "GC": "45",
-            "DIF": "-18"
+            "PP": "7",
+            "GF": "29",
+            "GC": "55",
+            "DIF": "-26"
           },
           "shortTeam": "HSCB",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -40485,6 +40485,12 @@
     {
       "leagueId": "4783",
       "group": "JÚNIOR PLATA 2",
+      "team": "CH FIGUERES",
+      "shortTeam": "JUN"
+    },
+    {
+      "leagueId": "4783",
+      "group": "JÚNIOR PLATA 2",
       "team": "CH RIPOLLET",
       "shortTeam": "CHR"
     },
@@ -40493,12 +40499,6 @@
       "group": "JÚNIOR PLATA 2",
       "team": "CP MANRESA",
       "shortTeam": "CPM"
-    },
-    {
-      "leagueId": "4783",
-      "group": "JÚNIOR PLATA 2",
-      "team": "CH FIGUERES",
-      "shortTeam": "JUN"
     },
     {
       "leagueId": "4783",
@@ -41481,14 +41481,14 @@
     {
       "leagueId": "4786",
       "group": "INFANTIL OR 3",
-      "team": "CLUB PATÍ VILAFRANCA AKO A A",
-      "shortTeam": "CPVA"
+      "team": "AUTO VIGATANA PATÍ VIC A",
+      "shortTeam": "VICA"
     },
     {
       "leagueId": "4786",
       "group": "INFANTIL OR 3",
-      "team": "AUTO VIGATANA PATÍ VIC A",
-      "shortTeam": "VICA"
+      "team": "CLUB PATÍ VILAFRANCA AKO A A",
+      "shortTeam": "CPVA"
     },
     {
       "leagueId": "4786",
@@ -44403,6 +44403,12 @@
     {
       "leagueId": "4807",
       "group": "FEM 11 PLATA",
+      "team": "CE NOIA FREIXENET",
+      "shortTeam": "NOIA"
+    },
+    {
+      "leagueId": "4807",
+      "group": "FEM 11 PLATA",
       "team": "CLUB PATÍ RODA",
       "shortTeam": "CPR"
     },
@@ -44411,12 +44417,6 @@
       "group": "FEM 11 PLATA",
       "team": "AUTO VIGATANA PATÍ VIC",
       "shortTeam": "VIC"
-    },
-    {
-      "leagueId": "4807",
-      "group": "FEM 11 PLATA",
-      "team": "CE NOIA FREIXENET",
-      "shortTeam": "NOIA"
     },
     {
       "leagueId": "4807",
