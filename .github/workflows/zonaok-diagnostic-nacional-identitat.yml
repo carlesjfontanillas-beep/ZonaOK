@@ -1,0 +1,56 @@
+name: ZonaOK - Diagnostic lectura Nacional (sense enviaments)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/zonaok-diagnostic-nacional-identitat.yml']
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install 'playwright>=1.55,<2'
+          python -m playwright install --with-deps chromium
+      - name: Comprovar calendari i identificadors oficials sense escriure ni enviar
+        run: |
+          python - <<'PY'
+          import asyncio,json,sys
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+          sys.path.insert(0,'scripts')
+          from zonaok_live_idp import resolve,LEAGUE_FILTERS
+          from zonaok_fecapa_unificat import JS_CALENDAR,ROOT
+          from playwright.async_api import async_playwright
+          async def main():
+              today=datetime.now(ZoneInfo('Europe/Madrid')).date().isoformat()
+              fixtures=[r for r in json.load(open('zonaok-tots-partits.json'))['matches'] if r['iso']==today and r['competition'] in ('NACIONAL CATALANA MASCULINA','NACIONAL CATALANA FEMENINA')]
+              async with async_playwright() as p:
+                  browser=await p.chromium.launch(headless=True,args=['--no-sandbox'])
+                  try:
+                      for league in ('4774','4775'):
+                          page=await browser.new_page(locale='ca-ES',timezone_id='Europe/Madrid')
+                          await page.goto(ROOT+'?filtro='+LEAGUE_FILTERS[league]+'&liga='+league+'&vista=calendar',wait_until='domcontentloaded',timeout=30000)
+                          await page.wait_for_selector('table.sidgad-calendario-table',timeout=25000)
+                          await page.wait_for_timeout(1500)
+                          packet=await page.evaluate(JS_CALENDAR,league)
+                          print('CALENDARI',league,'total',len(packet['rows']))
+                          print('FILES_AVUI',json.dumps([r for r in packet['rows'] if r['iso']==today],ensure_ascii=False))
+                          for f in fixtures:
+                              if (league=='4774') != ('MASCULINA' in f['competition']):continue
+                              print('RESOLVE',json.dumps({k:f.get(k) for k in ('iso','time','home','away')},ensure_ascii=False),json.dumps(resolve(f,packet['rows']),ensure_ascii=False))
+                          info=await page.evaluate("""date=>Array.from(document.querySelectorAll('table.sidgad-calendario-table tr')).filter(r=>(r.querySelector('.sidgad-col-dia')?.innerText||'').includes(date)).map(r=>({text:(r.innerText||'').slice(0,350),home:r.querySelector('.sidgad-col-equipo-home')?.outerHTML.slice(0,650),away:r.querySelector('.sidgad-col-equipo-away')?.outerHTML.slice(0,650),buttons:[...r.querySelectorAll('button')].map(b=>b.outerHTML.slice(0,500)),links:[...r.querySelectorAll('a[href]')].map(a=>a.getAttribute('href'))})).slice(0,12)""",datetime.fromisoformat(today).strftime('%d/%m/%Y'))
+                          print('DOM_AVUI',json.dumps(info,ensure_ascii=False))
+                          await page.close()
+                  finally:await browser.close()
+          asyncio.run(main())
+          PY
