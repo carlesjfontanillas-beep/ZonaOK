@@ -169,7 +169,7 @@ jobs:
           print('Incidències preparades:',len(incidents))
           PY
       - name: Seleccionar partits amb preferències d’incidències actives
-        if: ${{ (success() || steps.send_sports_events.outcome == 'failure') && ((github.event_name == 'schedule' || github.event_name == 'push') || inputs.test_scenario == 'barca_nc' || (inputs.test_scenario == 'production' && inputs.event_source == 'directe')) }}
+        if: ${{ (success() || steps.send_sports_events.outcome == 'failure') && ((github.event_name == 'schedule' || github.event_name == 'push') || inputs.test_scenario == 'scheduled_now' || inputs.test_scenario == 'barca_nc' || (inputs.test_scenario == 'production' && inputs.event_source == 'directe')) }}
         shell: bash
         run: |
           set -euo pipefail
@@ -217,7 +217,7 @@ jobs:
           print('Incidències fictícies parsejades:', len(matches[0]['incidents']) if matches else 0)
           PY
       - name: Capturar incidències FECAPA dels partits seleccionats
-        if: ${{ (success() || steps.send_sports_events.outcome == 'failure') && ((github.event_name == 'schedule' || github.event_name == 'push') || (inputs.test_scenario == 'production' && inputs.event_source == 'directe')) }}
+        if: ${{ (success() || steps.send_sports_events.outcome == 'failure') && ((github.event_name == 'schedule' || github.event_name == 'push') || inputs.test_scenario == 'scheduled_now' || (inputs.test_scenario == 'production' && inputs.event_source == 'directe')) }}
         shell: bash
         run: |
           set -euo pipefail
@@ -230,7 +230,7 @@ jobs:
             xvfb-run -a python scripts/zonaok_push_live_incidents.py capture --input push-live-selection.json --started push-detection.json --output push-live-incidents.json
           fi
       - name: Enviar incidències detectades pel canal habitual
-        if: ${{ (success() || steps.send_sports_events.outcome == 'failure') && ((github.event_name == 'schedule' || github.event_name == 'push') || inputs.test_scenario == 'barca_nc' || inputs.test_scenario == 'semireal_barca_voltrega' || (inputs.test_scenario == 'production' && inputs.event_source == 'directe')) }}
+        if: ${{ (success() || steps.send_sports_events.outcome == 'failure') && ((github.event_name == 'schedule' || github.event_name == 'push') || inputs.test_scenario == 'scheduled_now' || inputs.test_scenario == 'barca_nc' || inputs.test_scenario == 'semireal_barca_voltrega' || (inputs.test_scenario == 'production' && inputs.event_source == 'directe')) }}
         shell: bash
         run: |
           set -euo pipefail
