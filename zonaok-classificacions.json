@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-11-29T20:49:49.601123+00:00",
+  "capturedAt": "2026-11-29T22:41:27.662171+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -1190,8 +1190,8 @@
       "category": "1ª CATALANA",
       "competition": "1ª CATALANA",
       "leagueId": "4776",
-      "capturedAt": "2026-11-29T19:33:22.233240+00:00",
-      "standingsAt": "2026-11-29T19:33:22.233240+00:00",
+      "capturedAt": "2026-11-29T22:41:27.662171+00:00",
+      "standingsAt": "2026-11-29T22:41:27.662171+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4776&vista=clasificaciones",
       "standings": [
         {
@@ -1357,6 +1357,29 @@
         },
         {
           "pos": "8",
+          "team": "CH CALDES RECAM LÀSER",
+          "teamId": "11975",
+          "teamLogo": "/fecapa/images/logos_clubes/237.png",
+          "played": "11",
+          "points": "16",
+          "gf": "26",
+          "ga": "28",
+          "difference": "-2",
+          "stats": {
+            "PTS": "16",
+            "PJ": "11",
+            "PG": "5",
+            "PE": "1",
+            "PP": "5",
+            "GF": "26",
+            "GC": "28",
+            "DIF": "-2"
+          },
+          "shortTeam": "CHC",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "9",
           "team": "CLUB PATÍ MONJOS PANSALUD",
           "teamId": "11360",
           "teamLogo": "/fecapa/images/logos_clubes/267_3.png",
@@ -1379,7 +1402,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "9",
+          "pos": "10",
           "team": "CLUB PATI VILAFRANCA AKO",
           "teamId": "12313",
           "teamLogo": "/fecapa/images/logos_clubes/301.png",
@@ -1402,7 +1425,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "10",
+          "pos": "11",
           "team": "CH VILA-SECA-CEH OLIMPIC",
           "teamId": "12403",
           "teamLogo": "/fecapa/images/logos_clubes/334.png",
@@ -1422,29 +1445,6 @@
             "DIF": "9"
           },
           "shortTeam": "V-OL",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "11",
-          "team": "CH CALDES RECAM LÀSER",
-          "teamId": "11975",
-          "teamLogo": "/fecapa/images/logos_clubes/237.png",
-          "played": "10",
-          "points": "15",
-          "gf": "23",
-          "ga": "25",
-          "difference": "-2",
-          "stats": {
-            "PTS": "15",
-            "PJ": "10",
-            "PG": "5",
-            "PE": "0",
-            "PP": "5",
-            "GF": "23",
-            "GC": "25",
-            "DIF": "-2"
-          },
-          "shortTeam": "CHC",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -1541,6 +1541,29 @@
         },
         {
           "pos": "16",
+          "team": "VICIO PHC SANT CUGAT",
+          "teamId": "12292",
+          "teamLogo": "/fecapa/images/logos_clubes/282.png",
+          "played": "11",
+          "points": "4",
+          "gf": "34",
+          "ga": "64",
+          "difference": "-30",
+          "stats": {
+            "PTS": "4",
+            "PJ": "11",
+            "PG": "1",
+            "PE": "1",
+            "PP": "9",
+            "GF": "34",
+            "GC": "64",
+            "DIF": "-30"
+          },
+          "shortTeam": "PHSC",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "17",
           "team": "CAPELLADES",
           "teamId": "12327",
           "teamLogo": "/fecapa/images/logos_clubes/239.png",
@@ -1560,29 +1583,6 @@
             "DIF": "-33"
           },
           "shortTeam": "PRIM",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "17",
-          "team": "VICIO PHC SANT CUGAT",
-          "teamId": "12292",
-          "teamLogo": "/fecapa/images/logos_clubes/282.png",
-          "played": "10",
-          "points": "3",
-          "gf": "31",
-          "ga": "61",
-          "difference": "-30",
-          "stats": {
-            "PTS": "3",
-            "PJ": "10",
-            "PG": "1",
-            "PE": "0",
-            "PP": "9",
-            "GF": "31",
-            "GC": "61",
-            "DIF": "-30"
-          },
-          "shortTeam": "PHSC",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -38883,6 +38883,12 @@
     {
       "leagueId": "4776",
       "group": "1ª CATALANA GRUP B",
+      "team": "CH CALDES RECAM LÀSER",
+      "shortTeam": "CHC"
+    },
+    {
+      "leagueId": "4776",
+      "group": "1ª CATALANA GRUP B",
       "team": "CLUB PATÍ MONJOS PANSALUD",
       "shortTeam": "CPM"
     },
@@ -38897,12 +38903,6 @@
       "group": "1ª CATALANA GRUP B",
       "team": "CH VILA-SECA-CEH OLIMPIC",
       "shortTeam": "V-OL"
-    },
-    {
-      "leagueId": "4776",
-      "group": "1ª CATALANA GRUP B",
-      "team": "CH CALDES RECAM LÀSER",
-      "shortTeam": "CHC"
     },
     {
       "leagueId": "4776",
@@ -38931,14 +38931,14 @@
     {
       "leagueId": "4776",
       "group": "1ª CATALANA GRUP B",
-      "team": "CAPELLADES",
-      "shortTeam": "PRIM"
+      "team": "VICIO PHC SANT CUGAT",
+      "shortTeam": "PHSC"
     },
     {
       "leagueId": "4776",
       "group": "1ª CATALANA GRUP B",
-      "team": "VICIO PHC SANT CUGAT",
-      "shortTeam": "PHSC"
+      "team": "CAPELLADES",
+      "shortTeam": "PRIM"
     },
     {
       "leagueId": "4776",
