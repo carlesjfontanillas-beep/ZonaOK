@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-11-29T16:23:47.770840+00:00",
+  "capturedAt": "2026-11-29T16:32:01.398162+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -8706,8 +8706,8 @@
       "category": "JUVENIL",
       "competition": "JUVENIL OR",
       "leagueId": "4784",
-      "capturedAt": "2026-11-28T21:59:19.602981+00:00",
-      "standingsAt": "2026-11-28T21:59:19.602981+00:00",
+      "capturedAt": "2026-11-29T16:32:01.398162+00:00",
+      "standingsAt": "2026-11-29T16:32:01.398162+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=clasificaciones",
       "standings": [
         {
@@ -8807,20 +8807,20 @@
           "team": "CE ARENYS DE MUNT A",
           "teamId": "11249",
           "teamLogo": "/fecapa/images/logos_clubes/232_1.png",
-          "played": "9",
-          "points": "9",
-          "gf": "25",
-          "ga": "38",
-          "difference": "-13",
+          "played": "10",
+          "points": "12",
+          "gf": "30",
+          "ga": "40",
+          "difference": "-10",
           "stats": {
-            "PTS": "9",
-            "PJ": "9",
-            "PG": "3",
+            "PTS": "12",
+            "PJ": "10",
+            "PG": "4",
             "PE": "0",
             "PP": "6",
-            "GF": "25",
-            "GC": "38",
-            "DIF": "-13"
+            "GF": "30",
+            "GC": "40",
+            "DIF": "-10"
           },
           "shortTeam": "DMAA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -8853,20 +8853,20 @@
           "team": "IGUALADA HC C",
           "teamId": "12407",
           "teamLogo": "/fecapa/images/logos_clubes/252_1.png",
-          "played": "9",
+          "played": "10",
           "points": "3",
-          "gf": "13",
-          "ga": "50",
-          "difference": "-37",
+          "gf": "15",
+          "ga": "55",
+          "difference": "-40",
           "stats": {
             "PTS": "3",
-            "PJ": "9",
+            "PJ": "10",
             "PG": "1",
             "PE": "0",
-            "PP": "8",
-            "GF": "13",
-            "GC": "50",
-            "DIF": "-37"
+            "PP": "9",
+            "GF": "15",
+            "GC": "55",
+            "DIF": "-40"
           },
           "shortTeam": "IHCC",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -21328,8 +21328,8 @@
       "competition": "FEM 15 OR",
       "leagueId": "4802",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4802&vista=clasificaciones",
-      "capturedAt": "2026-11-29T15:39:30.110180+00:00",
-      "standingsAt": "2026-11-29T15:39:30.110180+00:00",
+      "capturedAt": "2026-11-29T16:32:01.398162+00:00",
+      "standingsAt": "2026-11-29T16:32:01.398162+00:00",
       "standings": [
         {
           "pos": "1",
@@ -21632,6 +21632,29 @@
         },
         {
           "pos": "14",
+          "team": "GENERALI HC PALAU B",
+          "teamId": "11213",
+          "teamLogo": "/fecapa/images/logos_clubes/271_1.png",
+          "played": "10",
+          "points": "13",
+          "gf": "31",
+          "ga": "33",
+          "difference": "-2",
+          "stats": {
+            "PTS": "13",
+            "PJ": "10",
+            "PG": "4",
+            "PE": "1",
+            "PP": "5",
+            "GF": "31",
+            "GC": "33",
+            "DIF": "-2"
+          },
+          "shortTeam": "PALB",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "15",
           "team": "HOQUEI CLUB ALPICAT",
           "teamId": "12056",
           "teamLogo": "/fecapa/images/logos_clubes/333.png",
@@ -21654,30 +21677,30 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "15",
-          "team": "GENERALI HC PALAU B",
-          "teamId": "11213",
-          "teamLogo": "/fecapa/images/logos_clubes/271_1.png",
+          "pos": "16",
+          "team": "INNOAESTHETICS HC SANT JUST",
+          "teamId": "12174",
+          "teamLogo": "/fecapa/images/logos_clubes/288_1.png",
           "played": "9",
-          "points": "12",
-          "gf": "29",
-          "ga": "31",
-          "difference": "-2",
+          "points": "11",
+          "gf": "18",
+          "ga": "22",
+          "difference": "-4",
           "stats": {
-            "PTS": "12",
+            "PTS": "11",
             "PJ": "9",
-            "PG": "4",
-            "PE": "0",
-            "PP": "5",
-            "GF": "29",
-            "GC": "31",
-            "DIF": "-2"
+            "PG": "3",
+            "PE": "2",
+            "PP": "4",
+            "GF": "18",
+            "GC": "22",
+            "DIF": "-4"
           },
-          "shortTeam": "PALB",
+          "shortTeam": "HCSJ",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "16",
+          "pos": "17",
           "team": "SANT CELONI",
           "teamId": "12594",
           "teamLogo": "/fecapa/images/logos_clubes/281.png",
@@ -21700,7 +21723,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "17",
+          "pos": "18",
           "team": "MOLLET HC A",
           "teamId": "12209",
           "teamLogo": "/fecapa/images/logos_clubes/266_1.png",
@@ -21720,29 +21743,6 @@
             "DIF": "1"
           },
           "shortTeam": "MHCA",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "18",
-          "team": "INNOAESTHETICS HC SANT JUST",
-          "teamId": "12174",
-          "teamLogo": "/fecapa/images/logos_clubes/288_1.png",
-          "played": "8",
-          "points": "10",
-          "gf": "16",
-          "ga": "20",
-          "difference": "-4",
-          "stats": {
-            "PTS": "10",
-            "PJ": "8",
-            "PG": "3",
-            "PE": "1",
-            "PP": "4",
-            "GF": "16",
-            "GC": "20",
-            "DIF": "-4"
-          },
-          "shortTeam": "HCSJ",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -43893,14 +43893,20 @@
     {
       "leagueId": "4802",
       "group": "FEM 15 OR",
+      "team": "GENERALI HC PALAU B",
+      "shortTeam": "PALB"
+    },
+    {
+      "leagueId": "4802",
+      "group": "FEM 15 OR",
       "team": "HOQUEI CLUB ALPICAT",
       "shortTeam": "HCA"
     },
     {
       "leagueId": "4802",
       "group": "FEM 15 OR",
-      "team": "GENERALI HC PALAU B",
-      "shortTeam": "PALB"
+      "team": "INNOAESTHETICS HC SANT JUST",
+      "shortTeam": "HCSJ"
     },
     {
       "leagueId": "4802",
@@ -43913,12 +43919,6 @@
       "group": "FEM 15 OR",
       "team": "MOLLET HC A",
       "shortTeam": "MHCA"
-    },
-    {
-      "leagueId": "4802",
-      "group": "FEM 15 OR",
-      "team": "INNOAESTHETICS HC SANT JUST",
-      "shortTeam": "HCSJ"
     },
     {
       "leagueId": "4802",
