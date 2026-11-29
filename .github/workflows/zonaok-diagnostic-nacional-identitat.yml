@@ -13,66 +13,67 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: codex/nacional-live-card-20261129
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: |
-          python -m pip install 'playwright>=1.55,<2'
+          python -m pip install 'playwright>=1.55,<2' 'jsonschema>=4.23,<5'
           python -m playwright install --with-deps chromium
-      - name: Comprovar calendari i identificadors oficials sense escriure ni enviar
+      - name: Proves de regressió, sense enviaments
+        run: |
+          python -m unittest discover -s tests -p 'test_push_*.py' -v
+          python -m unittest discover -s tests -p 'test_live_idp.py' -v
+          python -m unittest discover -s tests -p 'test_fecapa_unificat.py' -v
+      - name: Verificar selecció exacta i captura real del Sant Cugat Cadí
         run: |
           xvfb-run -a python - <<'PY'
           import asyncio,json,sys
-          from datetime import datetime
-          from zoneinfo import ZoneInfo
           sys.path.insert(0,'scripts')
-          from zonaok_live_idp import resolve,LEAGUE_FILTERS
-          from zonaok_fecapa_unificat import JS_CALENDAR,ROOT
+          from zonaok_push_live_incidents import JS_NC_CALENDAR_PAIR,JS_NC_OPEN_LIVE,capture_one,internal_match_id
+          from zonaok_fecapa_unificat import JS_DIRECTE
           from playwright.async_api import async_playwright
           async def main():
-              today=datetime.now(ZoneInfo('Europe/Madrid')).date().isoformat()
-              fixtures=[r for r in json.load(open('zonaok-tots-partits.json'))['matches'] if r['iso']==today and r['competition'] in ('NACIONAL CATALANA MASCULINA','NACIONAL CATALANA FEMENINA')]
               async with async_playwright() as p:
                   browser=await p.chromium.launch(headless=False,args=['--no-sandbox'])
                   try:
-                      for league in ('4774','4775'):
-                          page=await browser.new_page(locale='ca-ES',timezone_id='Europe/Madrid',viewport={'width':1420,'height':960})
-                          await page.goto(ROOT+'?filtro='+LEAGUE_FILTERS[league]+'&liga='+league+'&vista=calendar',wait_until='domcontentloaded',timeout=30000)
-                          await page.wait_for_selector('table.sidgad-calendario-table',state='attached',timeout=25000)
-                          await page.wait_for_timeout(1500)
-                          packet=await page.evaluate(JS_CALENDAR,league)
-                          print('CALENDARI',league,'total',len(packet['rows']))
-                          print('FILES_AVUI',json.dumps([r for r in packet['rows'] if r['iso']==today],ensure_ascii=False))
-                          for f in fixtures:
-                              if (league=='4774') != ('MASCULINA' in f['competition']):continue
-                              print('RESOLVE',json.dumps({k:f.get(k) for k in ('iso','time','home','away')},ensure_ascii=False),json.dumps(resolve(f,packet['rows']),ensure_ascii=False))
-                          info=await page.evaluate("""date=>Array.from(document.querySelectorAll('table.sidgad-calendario-table tr')).filter(r=>(r.querySelector('.sidgad-col-dia')?.innerText||'').includes(date)).map(r=>({text:(r.innerText||'').slice(0,350),html:r.outerHTML.slice(0,5000),home:r.querySelector('.sidgad-col-equipo-home')?.outerHTML.slice(0,650),away:r.querySelector('.sidgad-col-equipo-away')?.outerHTML.slice(0,650),buttons:[...r.querySelectorAll('button')].map(b=>b.outerHTML.slice(0,500)),links:[...r.querySelectorAll('a[href]')].map(a=>a.getAttribute('href'))})).slice(0,12)""",datetime.fromisoformat(today).strftime('%d/%m/%Y'))
-                          print('DOM_AVUI',json.dumps(info,ensure_ascii=False))
-                          await page.close()
-                      page=await browser.new_page(locale='ca-ES',timezone_id='Europe/Madrid',viewport={'width':1420,'height':960})
-                      await page.goto(ROOT,wait_until='domcontentloaded',timeout=30000)
-                      await page.wait_for_selector('#sidgad-seccion-partidos .sidgad-partido-fila',state='attached',timeout=25000)
-                      await page.wait_for_timeout(2000)
-                      cards=await page.evaluate("""() => [...document.querySelectorAll('#sidgad-seccion-partidos .sidgad-partido-fila')].filter(e=>/NACIONAL CATALANA/i.test(e.closest('.sidgad-liga-grupo')?.querySelector('.sidgad-liga-header-separador')?.innerText||'')&&/29\\/11/.test(e.innerText||e.textContent)).map(e=>({header:e.closest('.sidgad-liga-grupo')?.querySelector('.sidgad-liga-header-separador')?.innerText,html:e.outerHTML.slice(0,8000)})).slice(0,10)""")
-                      print('DIRECTE_AVUI',json.dumps(cards,ensure_ascii=False))
-                      # Identity proved by official calendar logo pair, ordered home/away, exact NC league and kickoff.
-                      target=page.locator('#sidgad-seccion-partidos button.sidgad-partido-fila').filter(has=page.locator('.sidgad-local img[alt="PHSC"]')).filter(has=page.locator('.sidgad-visitante img[alt="CADÍ"]')).filter(has=page.locator('.sidgad-local .sidgad-equipo-sub',has_text='29/11 12:00'))
-                      print('BOTONS_SANT_CUGAT_CADI',await target.count())
-                      if await target.count()==1:
-                          row=await target.evaluate("""b=>({home:b.querySelector('.sidgad-local img')?.src,away:b.querySelector('.sidgad-visitante img')?.src,header:b.closest('.sidgad-liga-grupo')?.querySelector('.sidgad-liga-header-separador')?.innerText,status:b.querySelector('.sidgad-estado-directo,.sidgad-status-tag')?.innerText})""")
-                          print('IDENTITAT_BOTO',json.dumps(row,ensure_ascii=False))
-                          if row['home'].endswith('/282.png') and row['away'].endswith('/337_2.png') and row['header'].startswith('NACIONAL CATALANA MASCULINA'):
-                              await target.evaluate('(b)=>b.click()')
-                              await page.wait_for_timeout(1800)
-                              print('MODAL_BOTO',json.dumps(await page.evaluate("""() => ({url:location.href,dialogs:[...document.querySelectorAll('.sidgad-match-modal,[role=dialog],.modal')].filter(e=>e.getBoundingClientRect().width>0).map(e=>({class:e.className,title:e.querySelector('h2,h3,.sidgad-modal-title')?.innerText,status:[...e.querySelectorAll('.sidgad-modal-status')].map(x=>x.innerText),buttons:[...e.querySelectorAll('button')].map(b=>({label:b.innerText,controls:b.getAttribute('aria-controls')})).slice(0,20),text:(e.innerText||'').slice(0,400)}))})"""),ensure_ascii=False))
-                              panel=page.locator('.sidgad-match-modal:visible [aria-controls="sidgad-ficha-incidencias"]')
-                              if await panel.count()==1:
-                                  await panel.evaluate('(b)=>b.click()')
-                                  await page.wait_for_timeout(1800)
-                                  print('INCIDENCIES_BOTO',json.dumps(await page.evaluate("""() => {let p=document.querySelector('#sidgad-ficha-incidencias');let t=p?.innerText||'';return {panel:!!p,length:t.length,goals:(t.match(/\\bGOL\\b/g)||[]).length,cards:(t.match(/TARGETA|TARJETA/g)||[]).length}}""")))
+                      page=await browser.new_page()
+                      row='''<tr class="sidgad-calendario-partido"><td class="sidgad-col-dia">29/11/2026</td><td class="sidgad-col-hora">12:00</td><td class="sidgad-col-logo-home"><img src="https://sidgad.cloud/fecapa/images//logos_clubes/282.png"></td><td class="sidgad-col-equipo-home"><a href="/?liga=4774&amp;equipo=12570">VICIO PHC SANT CUGAT</a></td><td class="sidgad-col-logo-away"><img src="https://sidgad.cloud/fecapa/images//logos_clubes/337_2.png"></td><td class="sidgad-col-equipo-away"><a href="/?liga=4774&amp;equipo=11630">CLUB HOQUEI CADÍ</a></td></tr>'''
+                      wanted={'date':'29/11/2026','time':'12:00','home':'VICIO PHC SANT CUGAT','away':'CLUB HOQUEI CADÍ','league':'4774'}
+                      base='<base href="https://www.hoqueipatins.fecapa.cat/">'
+                      await page.set_content(base+'<table class="sidgad-calendario-table">'+row+'</table>')
+                      pair=await page.evaluate(JS_NC_CALENDAR_PAIR,wanted)
+                      assert pair['ok'],pair
+                      assert not (await page.evaluate(JS_NC_CALENDAR_PAIR,dict(wanted,league='4775')))['ok']
+                      await page.set_content(base+'<table class="sidgad-calendario-table">'+row+row+'</table>')
+                      assert not (await page.evaluate(JS_NC_CALENDAR_PAIR,wanted))['ok']
+                      card='''<button class="sidgad-partido-fila sidgad-partido-directo" onclick="this.dataset.clicked='yes'"><div class="sidgad-local"><img src="https://sidgad.cloud/fecapa/images/logos_clubes/282.png"><span class="sidgad-equipo-nombre">PHSC</span><span class="sidgad-equipo-sub">29/11 12:00</span></div><span class="sidgad-resultado-texto">3 - 2</span><span class="sidgad-estado-directo">PERIODE 2</span><div class="sidgad-visitante"><img src="https://sidgad.cloud/fecapa/images/logos_clubes/337_2.png"><span class="sidgad-equipo-nombre">CADÍ</span><span class="sidgad-equipo-sub">JORNADA 10</span></div></button>'''
+                      def html(cards):
+                          return base+'<select id="sidgad-season-selector"><option selected>2026/2027</option></select><div id="sidgad-seccion-partidos"><div class="sidgad-liga-grupo"><div class="sidgad-liga-header-separador">NACIONAL CATALANA MASCULINA<span>FEDERACIÓN CATALANA DE PATINAJE</span></div>'+cards+'</div></div>'
+                      await page.set_content(html(card))
+                      args={'competition':'NACIONAL CATALANA MASCULINA','day':29,'month':11,'time':'12:00','homeLogo':pair['home'],'awayLogo':pair['away']}
+                      assert not (await page.evaluate(JS_NC_OPEN_LIVE,dict(args,day=28)))['ok']
+                      direct=await page.evaluate(JS_DIRECTE)
+                      assert direct['rows'][0]['status']=='EN JOC',direct
+                      assert direct['rows'][0]['homeScore']==3 and direct['rows'][0]['awayScore']==2
+                      assert (await page.evaluate(JS_NC_OPEN_LIVE,args))['ok']
+                      assert await page.locator('button[data-clicked="yes"]').count()==1
+                      await page.set_content(html(card+card))
+                      assert not (await page.evaluate(JS_NC_OPEN_LIVE,args))['ok']
+                      print('PROVES_DOM: identitat exacta, duplicats rebutjats, PERIODE 2 -> EN JOC',flush=True)
                       await page.close()
+                      catalog=json.load(open('zonaok-tots-partits.json'))
+                      rows=[r for r in catalog['matches'] if r['iso']=='2026-11-29' and r['time']=='12:00' and r['competition']=='NACIONAL CATALANA MASCULINA' and r['home']=='VICIO PHC SANT CUGAT' and r['away']=='CLUB HOQUEI CADÍ']
+                      assert len(rows)==1
+                      f={k:rows[0].get(k,'') for k in ('iso','time','competition','home','away','leagueId','matchId','homeLogo','awayLogo','round','actaUrl')}
+                      f.update(leagueId='',matchId='',actaUrl='')
+                      f['internalId']=internal_match_id('2026/2027',f)
+                      result=await capture_one(browser,{'fixture':f},season='2026/2027',started_ids=set())
+                      assert result and result['fixture']['matchId']=='146400',result
+                      incidents=result['incidents']
+                      assert any(x['event']=='goal' for x in incidents),'No goal parsed'
+                      print('CAPTURA_REAL_VERIFICADA',json.dumps({'leagueId':result['fixture']['leagueId'],'matchId':result['fixture']['matchId'],'incidents':len(incidents),'goals':sum(x['event']=='goal' for x in incidents),'cards':sum(x['event']=='card' for x in incidents)}),flush=True)
                   finally:await browser.close()
           asyncio.run(main())
           PY
