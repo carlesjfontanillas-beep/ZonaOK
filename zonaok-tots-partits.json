@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-11-29T16:51:59Z",
+  "updatedAt": "2026-11-29T16:52:59Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-11-29T11:28:24Z",
@@ -152279,9 +152279,9 @@
       "venue": "PISTA POLIVALENT IGUALADA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "154480",
+      "leagueId": "4810",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4810&vista=calendar&partido=154480",
       "status": "FINAL",
       "round": "",
       "homeScore": 2,
@@ -152292,7 +152292,9 @@
       "directeUpdatedAt": "2026-11-29T16:51:54Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-11-29T16:51:54Z",
-      "finalDetectedAt": "2026-11-29T15:26:17Z"
+      "finalDetectedAt": "2026-11-29T15:26:17Z",
+      "actaCheckedAt": "2026-11-29T16:49:41.121062+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-11-29",
@@ -152656,9 +152658,9 @@
       "venue": "PAVELLÓ MUNICIPAL D ESPORTS D AMPOSTA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "148944",
+      "leagueId": "4790",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=calendar&partido=148944",
       "status": "FINAL",
       "round": "",
       "homeScore": 1,
@@ -152669,7 +152671,9 @@
       "directeUpdatedAt": "2026-11-29T16:51:54Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-11-29T16:51:54Z",
-      "finalDetectedAt": "2026-11-29T16:22:31Z"
+      "finalDetectedAt": "2026-11-29T16:22:31Z",
+      "actaCheckedAt": "2026-11-29T16:49:34.365320+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-11-29",
@@ -152782,9 +152786,9 @@
       "venue": "PISTA POLIVALENT IGUALADA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "154591",
+      "leagueId": "4810",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4810&vista=calendar&partido=154591",
       "status": "FINAL",
       "round": "",
       "homeScore": 2,
@@ -152795,7 +152799,9 @@
       "directeUpdatedAt": "2026-11-29T16:51:54Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-11-29T16:51:54Z",
-      "finalDetectedAt": "2026-11-29T16:47:38Z"
+      "finalDetectedAt": "2026-11-29T16:47:38Z",
+      "actaCheckedAt": "2026-11-29T16:49:47.429552+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-11-29",
@@ -152872,7 +152878,8 @@
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-11-29T16:51:54Z",
       "finalDetectedAt": "2026-11-29T16:35:02Z",
-      "actaState": "pending"
+      "actaState": "available",
+      "actaCheckedAt": "2026-11-29T16:49:54.423505+00:00"
     },
     {
       "iso": "2026-11-29",
@@ -153002,9 +153009,9 @@
       "venue": "PAVELLÓ DE PATINATGE PALAFRUGELL",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "148851",
+      "leagueId": "4790",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=calendar&partido=148851",
       "status": "FINAL",
       "round": "",
       "homeScore": 4,
@@ -153015,7 +153022,9 @@
       "directeUpdatedAt": "2026-11-29T16:51:54Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-11-29T16:51:54Z",
-      "finalDetectedAt": "2026-11-29T16:39:15Z"
+      "finalDetectedAt": "2026-11-29T16:39:15Z",
+      "actaCheckedAt": "2026-11-29T16:49:27.336319+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-11-29",
@@ -281747,8 +281756,8 @@
   "stats": {
     "total": 12186,
     "withScores": 6304,
-    "withActaLinks": 6247,
-    "verifiedActes": 6158
+    "withActaLinks": 6251,
+    "verifiedActes": 6163
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
