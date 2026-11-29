@@ -2134,12 +2134,14 @@ async function zonaokOpenStandingTeamMatches(entry,row,display){
   if(!document.getElementById('zok-standing-history-style')){
     const style=mk('style');style.id='zok-standing-history-style';
     style.textContent=`
-    .zok-standing-history{position:fixed;inset:max(54px,env(safe-area-inset-top)) 0 max(20px,env(safe-area-inset-bottom));margin:auto;width:min(96vw,680px);height:auto;max-height:calc(100dvh - max(54px,env(safe-area-inset-top)) - max(20px,env(safe-area-inset-bottom)));box-sizing:border-box;border:1px solid #52738a;border-radius:16px;padding:0;background:#0c263c;color:#ecf5ff;overflow:hidden;box-shadow:0 20px 70px #000a}
+    .zok-standing-history{--zok-stand-safe-top:max(60px,calc(env(safe-area-inset-top,0px) + 14px));--zok-stand-safe-bottom:max(24px,calc(env(safe-area-inset-bottom,0px) + 10px));position:fixed;inset:var(--zok-stand-safe-top) 0 var(--zok-stand-safe-bottom);margin:auto;width:min(96vw,700px);max-width:96vw;height:min(950px,calc(100vh - var(--zok-stand-safe-top) - var(--zok-stand-safe-bottom)));height:min(950px,calc(100dvh - var(--zok-stand-safe-top) - var(--zok-stand-safe-bottom)));max-height:calc(100vh - var(--zok-stand-safe-top) - var(--zok-stand-safe-bottom));max-height:calc(100dvh - var(--zok-stand-safe-top) - var(--zok-stand-safe-bottom));box-sizing:border-box;border:1px solid #52738a;border-radius:16px;padding:0;background:#0c263c;color:#ecf5ff;overflow:hidden;box-shadow:0 20px 70px #000a}
+    @media(min-width:701px) and (min-height:501px){.zok-standing-history{--zok-stand-safe-top:max(24px,calc(env(safe-area-inset-top,0px) + 12px));--zok-stand-safe-bottom:max(24px,env(safe-area-inset-bottom,0px))}}
+    @media(max-height:500px) and (orientation:landscape){.zok-standing-history{--zok-stand-safe-top:max(18px,calc(env(safe-area-inset-top,0px) + 10px));--zok-stand-safe-bottom:max(12px,env(safe-area-inset-bottom,0px))}}
     .zok-standing-history[open]{display:flex;flex-direction:column}.zok-standing-history::backdrop{background:#03172bd9}
-    .zok-standing-history header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none;padding:10px 12px;background:#12344d;border-bottom:1px solid #52738a}
+    .zok-standing-history header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:0 0 auto;position:relative;padding:10px 12px;background:#12344d;opacity:1;filter:none;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:1px solid #52738a}
     .zok-standing-history header strong{display:block;color:#fbc252;font-size:15px;line-height:1.2}.zok-standing-history header small{display:block;color:#b9cddd;font-size:11px;margin-top:3px}
     .zok-standing-history header button{flex:none;width:36px;height:36px;border:1px solid #7597b0;border-radius:9px;background:#183d5b;color:white;font-size:24px;padding:0;cursor:pointer}
-    .zok-standing-history-body{overflow:auto;min-height:0;padding:10px;overscroll-behavior:contain}.zok-standing-history-summary{margin:0 0 8px;color:#b9cddd;font-size:12px}
+    .zok-standing-history-body{overflow:auto;flex:1;min-height:0;padding:10px;overscroll-behavior:contain}.zok-standing-history-summary{margin:0 0 8px;color:#b9cddd;font-size:12px}
     .zok-standing-history-cards{display:grid;gap:8px;min-width:0}
     .zok-standing-history .match{margin:0;min-width:0;width:100%;box-sizing:border-box}
 .zok-standing-history .match.zok-compact {
