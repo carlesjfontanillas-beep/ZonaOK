@@ -433152,7 +433152,7 @@
     "4779|148201": {
       "status": "pending",
       "fingerprint": "[4,5,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148201\"]",
-      "checkedAt": "2026-11-29T18:11:03.871708+00:00",
+      "checkedAt": "2026-11-29T18:18:21.920276+00:00",
       "statsAttemptRevision": 4
     },
     "4779|148202": {
@@ -433311,7 +433311,7 @@
     "4779|148204": {
       "status": "pending",
       "fingerprint": "[1,10,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148204\"]",
-      "checkedAt": "2026-11-29T18:11:11.018116+00:00",
+      "checkedAt": "2026-11-29T18:18:28.337345+00:00",
       "statsAttemptRevision": 4
     },
     "4779|148383": {
@@ -447784,7 +447784,7 @@
     "4784|151838": {
       "status": "pending",
       "fingerprint": "[2,6,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151838\"]",
-      "checkedAt": "2026-11-29T18:10:44.014678+00:00",
+      "checkedAt": "2026-11-29T18:18:18.549762+00:00",
       "statsAttemptRevision": 4
     },
     "4786|152005": {
@@ -448613,7 +448613,7 @@
     "4786|152228": {
       "status": "pending",
       "fingerprint": "[1,0,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152228\"]",
-      "checkedAt": "2026-11-29T18:10:37.181733+00:00",
+      "checkedAt": "2026-11-29T18:18:11.739240+00:00",
       "statsAttemptRevision": 4
     },
     "4789|152956": {
@@ -449230,7 +449230,7 @@
     "4781|153664": {
       "status": "pending",
       "fingerprint": "[3,2,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153664\"]",
-      "checkedAt": "2026-11-29T18:10:30.516718+00:00",
+      "checkedAt": "2026-11-29T18:18:04.936014+00:00",
       "statsAttemptRevision": 4
     },
     "4781|153843": {
@@ -470044,7 +470044,7 @@
     "4782|150940": {
       "status": "pending",
       "fingerprint": "[14,1,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=calendar&partido=150940\"]",
-      "checkedAt": "2026-11-29T18:10:10.642333+00:00",
+      "checkedAt": "2026-11-29T18:18:01.373367+00:00",
       "statsAttemptRevision": 4
     },
     "4782|150998": {
@@ -474712,6 +474712,159 @@
           {
             "period": "TOTAL",
             "score": "0-4",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4794|157033": {
+      "status": "verified",
+      "fingerprint": "[0,7,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4794&vista=calendar&partido=157033\"]",
+      "checkedAt": "2026-11-29T18:17:48.889989+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "0",
+            "away": "7"
+          },
+          "FALTES": {
+            "home": "5",
+            "away": "4"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 5,
+          "away": 4
+        },
+        "header": {
+          "competition": "FEM 17 PLATA",
+          "season": "2026/2027",
+          "venue": "POLIESPORTIU MUNICIPAL DE CALAFELL",
+          "dateTime": "29/11/2026 - 13:00",
+          "round": "JORNADA 9",
+          "referee1": "ROVIRA I PENA, ORIOL",
+          "timekeeper": "NOYA MORCILLO, FRANCESC",
+          "rinkDelegate": "DE TORO SANZ, BEGOÑA"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "SANZ MAYO, DANIEL"
+            },
+            {
+              "role": "Delegat",
+              "name": "SERRANO GARCIA, RAMON"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "PLA PRADES, MARTI"
+            },
+            {
+              "role": "Delegat",
+              "name": "GUZMAN GARCÍA, MARIA DOLORES"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "GIMENEZ ROCH, GABRIEL"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "0-7",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4808|164860": {
+      "status": "verified",
+      "fingerprint": "[1,4,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4808&vista=calendar&partido=164860\"]",
+      "checkedAt": "2026-11-29T18:17:55.505773+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "1",
+            "away": "4"
+          },
+          "FALTES": {
+            "home": "6",
+            "away": "3"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 6,
+          "away": 3
+        },
+        "header": {
+          "competition": "MINIFEM 2ª FASE",
+          "season": "2026/2027",
+          "venue": "PAVELLO ESPORTIU CP VIC",
+          "dateTime": "29/11/2026 - 15:00",
+          "round": "JORNADA 4",
+          "referee1": "GARCIA VALLE, ELOI",
+          "rinkDelegate": "MARIA ÀNGELS, DE LA FUENTE MARTINEZ"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "CARMONA PIELLA, FRANCESC"
+            },
+            {
+              "role": "Delegat",
+              "name": "FERRER FERRER, JOSEP MARIA"
+            }
+          ],
+          "away": [
+            {
+              "role": "Delegat",
+              "name": "ROCA REGUEIRO, ESTEVE"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "PEREZ GARCÍA, MARÍA"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "1-4",
             "fouls": "0-0"
           }
         ],

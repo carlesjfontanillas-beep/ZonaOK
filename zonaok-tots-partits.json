@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-11-29T18:16:24Z",
+  "updatedAt": "2026-11-29T18:19:56Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-11-29T17:27:28Z",
@@ -151491,9 +151491,9 @@
       "venue": "POLIESPORTIU MUNICIPAL DE CALAFELL",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "157033",
+      "leagueId": "4794",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4794&vista=calendar&partido=157033",
       "status": "FINAL",
       "round": "",
       "homeScore": 0,
@@ -151504,7 +151504,9 @@
       "directeUpdatedAt": "2026-11-29T18:16:21Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-11-29T18:16:21Z",
-      "finalDetectedAt": "2026-11-29T13:10:36Z"
+      "finalDetectedAt": "2026-11-29T13:10:36Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-11-29T18:17:48.889989+00:00"
     },
     {
       "iso": "2026-11-29",
@@ -152261,9 +152263,9 @@
       "venue": "PAVELLO ESPORTIU CP VIC",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "164860",
+      "leagueId": "4808",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4808&vista=calendar&partido=164860",
       "status": "FINAL",
       "round": "",
       "homeScore": 1,
@@ -152274,7 +152276,9 @@
       "directeUpdatedAt": "2026-11-29T18:16:21Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-11-29T18:16:21Z",
-      "finalDetectedAt": "2026-11-29T15:15:12Z"
+      "finalDetectedAt": "2026-11-29T15:15:12Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-11-29T18:17:55.505773+00:00"
     },
     {
       "iso": "2026-11-29",
@@ -281881,8 +281885,8 @@
   "stats": {
     "total": 12186,
     "withScores": 6343,
-    "withActaLinks": 6282,
-    "verifiedActes": 6194
+    "withActaLinks": 6284,
+    "verifiedActes": 6196
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
