@@ -193,7 +193,7 @@ jobs:
           test -d .git || exit 0
           test -n "${DIRECTE_STARTED:-}" || exit 0
           # Never cancel another run. Stop chaining outside the active match window.
-          remaining=$((240 - $(date +%s) + DIRECTE_STARTED))
+          remaining=$((180 - $(date +%s) + DIRECTE_STARTED))
           if [ "$remaining" -gt 0 ]; then sleep "$remaining"; fi
           git fetch --depth=1 origin main
           git show origin/main:zonaok-tots-partits.json > "$RUNNER_TEMP/directe-followup.json"
