@@ -1,331 +1,84 @@
 {
   "schema": "zonaok-agenda-daily-report-v1",
-  "capturedAt": "2026-11-28T17:24:29Z",
-  "windowFrom": "2026-11-21",
+  "capturedAt": "2026-11-29T11:28:24Z",
+  "windowFrom": "2026-11-22",
   "sourceRows": 12147,
   "catalogBefore": 12186,
   "catalogAfter": 12186,
   "duplicateRepairs": [],
   "duplicateReviews": [],
   "duplicatesRemoved": 0,
-  "scheduleChanges": [],
+  "scheduleChanges": [
+    {
+      "competition": "JUVENIL OR 2",
+      "home": "CLUB PATÍ VOLTREGÀ C",
+      "away": "MARTINELIA MANLLEU A",
+      "previousIso": "2026-12-06",
+      "previousTime": "11:15",
+      "iso": "2026-12-04",
+      "time": "21:30",
+      "leagueId": "",
+      "matchId": "",
+      "proof": "unique-season-pair"
+    },
+    {
+      "competition": "NACIONAL CATALANA MASCULINA",
+      "home": "CLUB PATÍ VOLTREGÀ - MASIES",
+      "away": "VICIO PHC SANT CUGAT",
+      "previousIso": "2026-12-06",
+      "previousTime": "12:45",
+      "iso": "2026-12-04",
+      "time": "20:15",
+      "leagueId": "",
+      "matchId": "",
+      "proof": "unique-season-pair"
+    },
+    {
+      "competition": "ALEVÍ OR 9",
+      "home": "CLUB PATÍ VOLTREGÀ C",
+      "away": "SE LA SALLE BONANOVA A",
+      "previousIso": "2026-12-06",
+      "previousTime": "15:15",
+      "iso": "2026-12-04",
+      "time": "20:15",
+      "leagueId": "",
+      "matchId": "",
+      "proof": "unique-season-pair"
+    },
+    {
+      "competition": "FEM 15 OR",
+      "home": "FENIE ENERGIA CERDANYOLA CCH A",
+      "away": "CLUB PATÍ RODA",
+      "previousIso": "2026-12-12",
+      "previousTime": "18:55",
+      "iso": "2026-12-12",
+      "time": "18:30",
+      "leagueId": "",
+      "matchId": "",
+      "proof": "unique-season-pair"
+    },
+    {
+      "competition": "3ª CATALANA GRUP D",
+      "home": "CP BLANES",
+      "away": "GEIEG",
+      "previousIso": "2026-12-13",
+      "previousTime": "12:30",
+      "iso": "2026-12-17",
+      "time": "20:00",
+      "leagueId": "",
+      "matchId": "",
+      "proof": "unique-season-pair"
+    }
+  ],
   "recoveredResults": [],
   "newFixtures": [],
   "conflicts": [],
-  "scheduleChangeCount": 0,
+  "scheduleChangeCount": 5,
   "recoveredResultCount": 0,
   "newFixtureCount": 0,
   "unresolvedCount": 0,
-  "stateAcceptedCount": 34,
+  "stateAcceptedCount": 12,
   "stateAccepted": [
-    {
-      "fixture": [
-        "OK LIGA IBERDROLA",
-        "ORKLA BIGUES I RIELLS",
-        "MARINEDA HOCKEY",
-        "2026-11-21",
-        "13:00"
-      ],
-      "home": "BIR",
-      "away": "MH",
-      "homeScore": 4,
-      "awayScore": 2,
-      "status": "FINAL"
-    },
-    {
-      "fixture": [
-        "OK LIGA PLATA NORTE",
-        "B SENSIBLE CH OLOT",
-        "ACORDES",
-        "2026-11-21",
-        "13:00"
-      ],
-      "home": "CHO",
-      "away": "ACO",
-      "homeScore": 4,
-      "awayScore": 3,
-      "status": "FINAL"
-    },
-    {
-      "fixture": [
-        "OK LIGA IBERDROLA",
-        "GENERALI HC PALAU",
-        "CP VILA SANA COOP D IVARS",
-        "2026-11-21",
-        "16:00"
-      ],
-      "home": "PAL",
-      "away": "CPVS",
-      "homeScore": 2,
-      "awayScore": 1,
-      "status": "FINAL"
-    },
-    {
-      "fixture": [
-        "OK LIGA PLATA SUR",
-        "CHM",
-        "SPORTING HOQUEI ALCOI ERUM",
-        "2026-11-21",
-        "17:00"
-      ],
-      "home": "CHM",
-      "away": "SHA",
-      "homeScore": 3,
-      "awayScore": 6,
-      "status": "FINAL"
-    },
-    {
-      "fixture": [
-        "OK LIGA IBERDROLA",
-        "MARTINELIA MANLLEU",
-        "ESNECA FRAGA",
-        "2026-11-21",
-        "17:30"
-      ],
-      "home": "CPM",
-      "away": "CPF",
-      "homeScore": 0,
-      "awayScore": 2,
-      "status": "FINAL"
-    },
-    {
-      "fixture": [
-        "OK LIGA IBERDROLA",
-        "CATA CP VOLTREGA",
-        "BEMBIBRE HOCKEY CLUB",
-        "2026-11-21",
-        "17:30"
-      ],
-      "home": "CPV",
-      "away": "BHC",
-      "homeScore": 4,
-      "awayScore": 2,
-      "status": "FINAL"
-    },
-    {
-      "fixture": [
-        "OK LIGA IBERDROLA",
-        "VICIO PHC SANT CUGAT",
-        "LLEIDANET HC ALPICAT",
-        "2026-11-21",
-        "17:30"
-      ],
-      "home": "PHSC",
-      "away": "HCA",
-      "homeScore": 3,
-      "awayScore": 2,
-      "status": "FINAL"
-    },
-    {
-      "fixture": [
-        "OK LIGA PLATA NORTE",
-        "DOMINICOS ALLIANZ",
-        "VICIO PHC SANT CUGAT",
-        "2026-11-21",
-        "18:30"
-      ],
-      "home": "DOM",
-      "away": "PHSC",
-      "homeScore": 1,
-      "awayScore": 3,
-      "status": "FINAL"
-    },
-    {
-      "fixture": [
-        "OK LIGA MASCULINA",
-        "CALAFELL LA MENORQUINA",
-        "PONS LLEIDA",
-        "2026-11-21",
-        "19:30"
-      ],
-      "home": "CPC",
-      "away": "LLEI",
-      "homeScore": 2,
-      "awayScore": 1,
-      "status": "FINAL"
-    },
-    {
-      "fixture": [
-        "OK LIGA MASCULINA",
-        "CE NOIA FREIXENET",
-        "CPV",
-        "2026-11-21",
-        "19:30"
-      ],
-      "home": "NOIA",
-      "away": "CPV",
-      "homeScore": 4,
-      "awayScore": 1,
-      "status": "FINAL"
-    },
-    {
-      "fixture": [
-        "OK LIGA MASCULINA",
-        "AITEX PAS ALCOI",
-        "BARCA",
-        "2026-11-21",
-        "19:30"
-      ],
-      "home": "PAS",
-      "away": "BAR",
-      "homeScore": 6,
-      "awayScore": 3,
-      "status": "FINAL"
-    },
-    {
-      "fixture": [
-        "OK LIGA PLATA NORTE",
-        "CLUB PATI TORDERA",
-        "BARCA ATLETIC",
-        "2026-11-21",
-        "19:30"
-      ],
-      "home": "CPT",
-      "away": "BAR",
-      "homeScore": 3,
-      "awayScore": 5,
-      "status": "FINAL"
-    },
-    {
-      "fixture": [
-        "OK LIGA PLATA SUR",
-        "CHM",
-        "CORREDOR MATO PALAFRUGELL",
-        "2026-11-21",
-        "19:30"
-      ],
-      "home": "CHM",
-      "away": "CHP",
-      "homeScore": 5,
-      "awayScore": 2,
-      "status": "FINAL"
-    },
-    {
-      "fixture": [
-        "OK LIGA PLATA SUR",
-        "AUTO VIGATANA PATI VIC",
-        "FENIE ENERGIA CERDANYOLA CCH",
-        "2026-11-21",
-        "19:30"
-      ],
-      "home": "VIC",
-      "away": "CCH",
-      "homeScore": 3,
-      "awayScore": 2,
-      "status": "FINAL"
-    },
-    {
-      "fixture": [
-        "OK LIGA MASCULINA",
-        "CPV",
-        "SHUM FRIT RAVICH",
-        "2026-11-21",
-        "20:00"
-      ],
-      "home": "CPV",
-      "away": "SHUM",
-      "homeScore": 0,
-      "awayScore": 3,
-      "status": "FINAL"
-    },
-    {
-      "fixture": [
-        "OK LIGA PLATA NORTE",
-        "CP CONGRES LA SAGRERA ES MOU",
-        "REUS DEPORTIU BRASILIA",
-        "2026-11-21",
-        "20:00"
-      ],
-      "home": "CON",
-      "away": "REUS",
-      "homeScore": 1,
-      "awayScore": 4,
-      "status": "FINAL"
-    },
-    {
-      "fixture": [
-        "OK LIGA PLATA NORTE",
-        "RC JOLASETA",
-        "CLUB HOQUEI VILA SECA",
-        "2026-11-21",
-        "20:00"
-      ],
-      "home": "RCJ",
-      "away": "CHVS",
-      "homeScore": 2,
-      "awayScore": 2,
-      "status": "FINAL"
-    },
-    {
-      "fixture": [
-        "OK LIGA PLATA SUR",
-        "MARTINELIA MANLLEU",
-        "AREA JURIDICA GLOBAL CP VILANO",
-        "2026-11-21",
-        "20:00"
-      ],
-      "home": "CPM",
-      "away": "CPV",
-      "homeScore": 3,
-      "awayScore": 2,
-      "status": "FINAL"
-    },
-    {
-      "fixture": [
-        "OK LIGA PLATA SUR",
-        "INNOAESTHETICS HC SANT JUST",
-        "SIMAR IGUALADA HC",
-        "2026-11-21",
-        "20:00"
-      ],
-      "home": "HCSJ",
-      "away": "IHC",
-      "homeScore": 1,
-      "awayScore": 2,
-      "status": "FINAL"
-    },
-    {
-      "fixture": [
-        "OK LIGA IBERDROLA",
-        "CH MATARO",
-        "FENIE ENERGIA CERDANYOLA CCH",
-        "2026-11-21",
-        "20:30"
-      ],
-      "home": "CHM",
-      "away": "CCH",
-      "homeScore": 3,
-      "awayScore": 5,
-      "status": "FINAL"
-    },
-    {
-      "fixture": [
-        "OK LIGA MASCULINA",
-        "CH LLORET VILA ESPORTIVA",
-        "CH CALDES RECAM LASER",
-        "2026-11-21",
-        "20:30"
-      ],
-      "home": "LLO",
-      "away": "CHC",
-      "homeScore": 4,
-      "awayScore": 2,
-      "status": "FINAL"
-    },
-    {
-      "fixture": [
-        "OK LIGA PLATA NORTE",
-        "CDM HOCKEY PATINES",
-        "GEIEG",
-        "2026-11-21",
-        "20:30"
-      ],
-      "home": "CDM",
-      "away": "GEG",
-      "homeScore": 3,
-      "awayScore": 4,
-      "status": "FINAL"
-    },
     {
       "fixture": [
         "OK LIGA MASCULINA",
@@ -542,5 +295,27 @@
       "reason": "logo_not_uniquely_identified"
     }
   ],
-  "yesterdayMissingResults": []
+  "yesterdayMissingResults": [
+    [
+      "FEM 13 OR",
+      "UNIO ESPORTIVA D HORTA A",
+      "MARTINELIA MANLLEU",
+      "2026-11-28",
+      "17:30"
+    ],
+    [
+      "3 CATALANA GRUP D",
+      "CLUB PATI MALGRAT GRUP ESCOBAR",
+      "CP JONQUERENC",
+      "2026-11-28",
+      "18:15"
+    ],
+    [
+      "2 CATALANA GRUP C",
+      "HOQUEI BANYOLES",
+      "CH FIGUERES",
+      "2026-11-28",
+      "20:00"
+    ]
+  ]
 }
