@@ -51,7 +51,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-          fetch-depth: 0
+          # Only the current snapshot is required; no history-dependent merge.
+          fetch-depth: 1
           persist-credentials: true
       - uses: actions/setup-python@v5
         with:
@@ -110,7 +111,7 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           # Captura ja feta, pero es refa la fusio amb el main mes recent.
           for attempt in 1 2 3 4 5 6 7 8; do
-            git fetch origin main
+            git fetch --depth=1 origin main
             git reset --hard origin/main
             python scripts/zonaok_fecapa_unificat.py merge \
               --mode directe --capture captura-directe-auto.json \
@@ -192,9 +193,9 @@ jobs:
           test -d .git || exit 0
           test -n "${DIRECTE_STARTED:-}" || exit 0
           # Never cancel another run. Stop chaining outside the active match window.
-          remaining=$((300 - $(date +%s) + DIRECTE_STARTED))
+          remaining=$((240 - $(date +%s) + DIRECTE_STARTED))
           if [ "$remaining" -gt 0 ]; then sleep "$remaining"; fi
-          git fetch origin main
+          git fetch --depth=1 origin main
           git show origin/main:zonaok-tots-partits.json > "$RUNNER_TEMP/directe-followup.json"
           if ! python - "$RUNNER_TEMP/directe-followup.json" <<'PY'
           import sys
