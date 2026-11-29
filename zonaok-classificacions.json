@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-11-29T13:01:12.926978+00:00",
+  "capturedAt": "2026-11-29T13:05:58.160213+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -18136,8 +18136,8 @@
       "competition": "ALEVÍ PLATA",
       "leagueId": "4790",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=clasificaciones",
-      "capturedAt": "2026-11-29T11:36:08.730944+00:00",
-      "standingsAt": "2026-11-29T11:36:08.730944+00:00",
+      "capturedAt": "2026-11-29T13:05:58.160213+00:00",
+      "standingsAt": "2026-11-29T13:05:58.160213+00:00",
       "standings": [
         {
           "pos": "1",
@@ -18164,6 +18164,29 @@
         },
         {
           "pos": "2",
+          "team": "HOQUEI CLARET A",
+          "teamId": "11275",
+          "teamLogo": "/fecapa/images/logos_clubes/443.png",
+          "played": "10",
+          "points": "24",
+          "gf": "57",
+          "ga": "29",
+          "difference": "28",
+          "stats": {
+            "PTS": "24",
+            "PJ": "10",
+            "PG": "8",
+            "PE": "0",
+            "PP": "2",
+            "GF": "57",
+            "GC": "29",
+            "DIF": "28"
+          },
+          "shortTeam": "CLAA",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "3",
           "team": "GENERALI HC PALAU C C",
           "teamId": "11330",
           "teamLogo": "/fecapa/images/logos_clubes/271_1.png",
@@ -18186,7 +18209,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "3",
+          "pos": "4",
           "team": "FENIE ENERGIA CERDANYOLA CCH B",
           "teamId": "11952",
           "teamLogo": "/fecapa/images/logos_clubes/244.png",
@@ -18209,7 +18232,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "4",
+          "pos": "5",
           "team": "CH MATARÓ B",
           "teamId": "11878",
           "teamLogo": "/fecapa/images/logos_clubes/263.PNG",
@@ -18229,29 +18252,6 @@
             "DIF": "35"
           },
           "shortTeam": "CHMB",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "5",
-          "team": "HOQUEI CLARET A",
-          "teamId": "11275",
-          "teamLogo": "/fecapa/images/logos_clubes/443.png",
-          "played": "9",
-          "points": "21",
-          "gf": "49",
-          "ga": "24",
-          "difference": "25",
-          "stats": {
-            "PTS": "21",
-            "PJ": "9",
-            "PG": "7",
-            "PE": "0",
-            "PP": "2",
-            "GF": "49",
-            "GC": "24",
-            "DIF": "25"
-          },
-          "shortTeam": "CLAA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -18305,20 +18305,20 @@
           "team": "VICIO PHC SANT CUGAT - C",
           "teamId": "12141",
           "teamLogo": "/fecapa/images/logos_clubes/282.png",
-          "played": "9",
+          "played": "10",
           "points": "15",
-          "gf": "51",
-          "ga": "29",
-          "difference": "22",
+          "gf": "56",
+          "ga": "37",
+          "difference": "19",
           "stats": {
             "PTS": "15",
-            "PJ": "9",
+            "PJ": "10",
             "PG": "5",
             "PE": "0",
-            "PP": "4",
-            "GF": "51",
-            "GC": "29",
-            "DIF": "22"
+            "PP": "5",
+            "GF": "56",
+            "GC": "37",
+            "DIF": "19"
           },
           "shortTeam": "HSCC",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -43017,6 +43017,12 @@
     {
       "leagueId": "4790",
       "group": "ALEVÍ PLATA 3",
+      "team": "HOQUEI CLARET A",
+      "shortTeam": "CLAA"
+    },
+    {
+      "leagueId": "4790",
+      "group": "ALEVÍ PLATA 3",
       "team": "GENERALI HC PALAU C C",
       "shortTeam": "PALC"
     },
@@ -43031,12 +43037,6 @@
       "group": "ALEVÍ PLATA 3",
       "team": "CH MATARÓ B",
       "shortTeam": "CHMB"
-    },
-    {
-      "leagueId": "4790",
-      "group": "ALEVÍ PLATA 3",
-      "team": "HOQUEI CLARET A",
-      "shortTeam": "CLAA"
     },
     {
       "leagueId": "4790",
