@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-11-29T16:06:55.420653+00:00",
+  "capturedAt": "2026-11-29T16:15:02.413530+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -17826,8 +17826,8 @@
       "competition": "ALEVÍ PLATA",
       "leagueId": "4790",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=clasificaciones",
-      "capturedAt": "2026-11-28T21:59:19.602981+00:00",
-      "standingsAt": "2026-11-28T21:59:19.602981+00:00",
+      "capturedAt": "2026-11-29T16:15:02.413530+00:00",
+      "standingsAt": "2026-11-29T16:15:02.413530+00:00",
       "standings": [
         {
           "pos": "1",
@@ -17900,6 +17900,29 @@
         },
         {
           "pos": "4",
+          "team": "CLUB PATÍ VILAFRANCA AKO B B",
+          "teamId": "12091",
+          "teamLogo": "/fecapa/images/logos_clubes/301.png",
+          "played": "9",
+          "points": "18",
+          "gf": "51",
+          "ga": "35",
+          "difference": "16",
+          "stats": {
+            "PTS": "18",
+            "PJ": "9",
+            "PG": "6",
+            "PE": "0",
+            "PP": "3",
+            "GF": "51",
+            "GC": "35",
+            "DIF": "16"
+          },
+          "shortTeam": "CPVB",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "5",
           "team": "CP SUBUR SITGES",
           "teamId": "12356",
           "teamLogo": "/fecapa/images/logos_clubes/521.png",
@@ -17922,7 +17945,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "5",
+          "pos": "6",
           "team": "CLUB HOQUEI CASTELLET",
           "teamId": "11340",
           "teamLogo": "/fecapa/images/logos_clubes/242.gif",
@@ -17942,29 +17965,6 @@
             "DIF": "18"
           },
           "shortTeam": "CHC",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "6",
-          "team": "CLUB PATÍ VILAFRANCA AKO B B",
-          "teamId": "12091",
-          "teamLogo": "/fecapa/images/logos_clubes/301.png",
-          "played": "8",
-          "points": "15",
-          "gf": "43",
-          "ga": "30",
-          "difference": "13",
-          "stats": {
-            "PTS": "15",
-            "PJ": "8",
-            "PG": "5",
-            "PE": "0",
-            "PP": "3",
-            "GF": "43",
-            "GC": "30",
-            "DIF": "13"
-          },
-          "shortTeam": "CPVB",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -17995,20 +17995,20 @@
           "team": "RIBES CP",
           "teamId": "12010",
           "teamLogo": "/fecapa/images/logos_clubes/277_2.png",
-          "played": "8",
+          "played": "9",
           "points": "12",
-          "gf": "56",
-          "ga": "60",
-          "difference": "-4",
+          "gf": "61",
+          "ga": "68",
+          "difference": "-7",
           "stats": {
             "PTS": "12",
-            "PJ": "8",
+            "PJ": "9",
             "PG": "4",
             "PE": "0",
-            "PP": "4",
-            "GF": "56",
-            "GC": "60",
-            "DIF": "-4"
+            "PP": "5",
+            "GF": "61",
+            "GC": "68",
+            "DIF": "-7"
           },
           "shortTeam": "RCP",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -19709,8 +19709,8 @@
       "competition": "ALEVÍ PLATA",
       "leagueId": "4790",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=clasificaciones",
-      "capturedAt": "2026-11-29T11:32:25.295081+00:00",
-      "standingsAt": "2026-11-29T11:32:25.295081+00:00",
+      "capturedAt": "2026-11-29T16:15:02.413530+00:00",
+      "standingsAt": "2026-11-29T16:15:02.413530+00:00",
       "standings": [
         {
           "pos": "1",
@@ -19763,26 +19763,49 @@
           "team": "CH LES FRANQUESES A",
           "teamId": "11626",
           "teamLogo": "/fecapa/images/logos_clubes/477.png",
-          "played": "9",
+          "played": "10",
           "points": "24",
-          "gf": "78",
-          "ga": "20",
-          "difference": "58",
+          "gf": "80",
+          "ga": "27",
+          "difference": "53",
           "stats": {
             "PTS": "24",
-            "PJ": "9",
+            "PJ": "10",
             "PG": "8",
             "PE": "0",
-            "PP": "1",
-            "GF": "78",
-            "GC": "20",
-            "DIF": "58"
+            "PP": "2",
+            "GF": "80",
+            "GC": "27",
+            "DIF": "53"
           },
           "shortTeam": "LFAA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
           "pos": "4",
+          "team": "CP CALDES A",
+          "teamId": "11728",
+          "teamLogo": "/fecapa/images/logos_clubes/308.png",
+          "played": "9",
+          "points": "21",
+          "gf": "44",
+          "ga": "28",
+          "difference": "16",
+          "stats": {
+            "PTS": "21",
+            "PJ": "9",
+            "PG": "7",
+            "PE": "0",
+            "PP": "2",
+            "GF": "44",
+            "GC": "28",
+            "DIF": "16"
+          },
+          "shortTeam": "CPCA",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "5",
           "team": "CH MATARÓ C",
           "teamId": "11879",
           "teamLogo": "/fecapa/images/logos_clubes/263.PNG",
@@ -19802,29 +19825,6 @@
             "DIF": "25"
           },
           "shortTeam": "CHMC",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "5",
-          "team": "CP CALDES A",
-          "teamId": "11728",
-          "teamLogo": "/fecapa/images/logos_clubes/308.png",
-          "played": "8",
-          "points": "18",
-          "gf": "37",
-          "ga": "26",
-          "difference": "11",
-          "stats": {
-            "PTS": "18",
-            "PJ": "8",
-            "PG": "6",
-            "PE": "0",
-            "PP": "2",
-            "GF": "37",
-            "GC": "26",
-            "DIF": "11"
-          },
-          "shortTeam": "CPCA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -22872,11 +22872,34 @@
       "competition": "FEM 13 PLATA",
       "leagueId": "4805",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4805&vista=clasificaciones",
-      "capturedAt": "2026-11-29T15:45:02.427248+00:00",
-      "standingsAt": "2026-11-29T15:45:02.427248+00:00",
+      "capturedAt": "2026-11-29T16:15:02.413530+00:00",
+      "standingsAt": "2026-11-29T16:15:02.413530+00:00",
       "standings": [
         {
           "pos": "1",
+          "team": "CP CONGRES",
+          "teamId": "12028",
+          "teamLogo": "/fecapa/images/logos_clubes/246_1.png",
+          "played": "10",
+          "points": "27",
+          "gf": "50",
+          "ga": "16",
+          "difference": "34",
+          "stats": {
+            "PTS": "27",
+            "PJ": "10",
+            "PG": "9",
+            "PE": "0",
+            "PP": "1",
+            "GF": "50",
+            "GC": "16",
+            "DIF": "34"
+          },
+          "shortTeam": "CPC",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "2",
           "team": "CLUB HOQUEI SANTA PERPÈTUA",
           "teamId": "12372",
           "teamLogo": "/fecapa/images/logos_clubes/291_3.png",
@@ -22896,29 +22919,6 @@
             "DIF": "59"
           },
           "shortTeam": "CHSP",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "2",
-          "team": "CP CONGRES",
-          "teamId": "12028",
-          "teamLogo": "/fecapa/images/logos_clubes/246_1.png",
-          "played": "9",
-          "points": "24",
-          "gf": "47",
-          "ga": "15",
-          "difference": "32",
-          "stats": {
-            "PTS": "24",
-            "PJ": "9",
-            "PG": "8",
-            "PE": "0",
-            "PP": "1",
-            "GF": "47",
-            "GC": "15",
-            "DIF": "32"
-          },
-          "shortTeam": "CPC",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -23202,20 +23202,20 @@
           "team": "CP MASQUEFA",
           "teamId": "11263",
           "teamLogo": "/fecapa/images/logos_clubes/262_2.png",
-          "played": "7",
+          "played": "8",
           "points": "4",
-          "gf": "16",
-          "ga": "30",
-          "difference": "-14",
+          "gf": "17",
+          "ga": "33",
+          "difference": "-16",
           "stats": {
             "PTS": "4",
-            "PJ": "7",
+            "PJ": "8",
             "PG": "1",
             "PE": "1",
-            "PP": "5",
-            "GF": "16",
-            "GC": "30",
-            "DIF": "-14"
+            "PP": "6",
+            "GF": "17",
+            "GC": "33",
+            "DIF": "-16"
           },
           "shortTeam": "CPM",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -42951,6 +42951,12 @@
     {
       "leagueId": "4790",
       "group": "ALEVÍ PLATA 2",
+      "team": "CLUB PATÍ VILAFRANCA AKO B B",
+      "shortTeam": "CPVB"
+    },
+    {
+      "leagueId": "4790",
+      "group": "ALEVÍ PLATA 2",
       "team": "CP SUBUR SITGES",
       "shortTeam": "CPSS"
     },
@@ -42959,12 +42965,6 @@
       "group": "ALEVÍ PLATA 2",
       "team": "CLUB HOQUEI CASTELLET",
       "shortTeam": "CHC"
-    },
-    {
-      "leagueId": "4790",
-      "group": "ALEVÍ PLATA 2",
-      "team": "CLUB PATÍ VILAFRANCA AKO B B",
-      "shortTeam": "CPVB"
     },
     {
       "leagueId": "4790",
@@ -43425,14 +43425,14 @@
     {
       "leagueId": "4790",
       "group": "ALEVÍ PLATA 8",
-      "team": "CH MATARÓ C",
-      "shortTeam": "CHMC"
+      "team": "CP CALDES A",
+      "shortTeam": "CPCA"
     },
     {
       "leagueId": "4790",
       "group": "ALEVÍ PLATA 8",
-      "team": "CP CALDES A",
-      "shortTeam": "CPCA"
+      "team": "CH MATARÓ C",
+      "shortTeam": "CHMC"
     },
     {
       "leagueId": "4790",
@@ -44199,14 +44199,14 @@
     {
       "leagueId": "4805",
       "group": "FEM 13 PLATA",
-      "team": "CLUB HOQUEI SANTA PERPÈTUA",
-      "shortTeam": "CHSP"
+      "team": "CP CONGRES",
+      "shortTeam": "CPC"
     },
     {
       "leagueId": "4805",
       "group": "FEM 13 PLATA",
-      "team": "CP CONGRES",
-      "shortTeam": "CPC"
+      "team": "CLUB HOQUEI SANTA PERPÈTUA",
+      "shortTeam": "CHSP"
     },
     {
       "leagueId": "4805",
