@@ -1,14 +1,14 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-11-29T12:33:09.430716+00:00",
+  "capturedAt": "2026-11-29T12:37:58.094975+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
       "category": "NACIONAL CATALANA MASCULINA",
       "competition": "NACIONAL CATALANA MASCULINA",
       "leagueId": "4774",
-      "capturedAt": "2026-11-28T21:59:19.602981+00:00",
-      "standingsAt": "2026-11-28T21:59:19.602981+00:00",
+      "capturedAt": "2026-11-29T12:37:58.094975+00:00",
+      "standingsAt": "2026-11-29T12:37:58.094975+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4774&vista=clasificaciones",
       "standings": [
         {
@@ -243,6 +243,52 @@
         },
         {
           "pos": "11",
+          "team": "CLUB HOQUEI CADÍ",
+          "teamId": "11630",
+          "teamLogo": "/fecapa/images/logos_clubes/337_2.png",
+          "played": "10",
+          "points": "11",
+          "gf": "28",
+          "ga": "44",
+          "difference": "-16",
+          "stats": {
+            "PTS": "11",
+            "PJ": "10",
+            "PG": "3",
+            "PE": "2",
+            "PP": "5",
+            "GF": "28",
+            "GC": "44",
+            "DIF": "-16"
+          },
+          "shortTeam": "CADÍ",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "12",
+          "team": "VICIO PHC SANT CUGAT",
+          "teamId": "12570",
+          "teamLogo": "/fecapa/images/logos_clubes/282.png",
+          "played": "10",
+          "points": "11",
+          "gf": "28",
+          "ga": "36",
+          "difference": "-8",
+          "stats": {
+            "PTS": "11",
+            "PJ": "10",
+            "PG": "3",
+            "PE": "2",
+            "PP": "5",
+            "GF": "28",
+            "GC": "36",
+            "DIF": "-8"
+          },
+          "shortTeam": "PHSC",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "13",
           "team": "LLEIDANET ALPICAT",
           "teamId": "11966",
           "teamLogo": "/fecapa/images/logos_clubes/333.png",
@@ -265,30 +311,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "12",
-          "team": "VICIO PHC SANT CUGAT",
-          "teamId": "12570",
-          "teamLogo": "/fecapa/images/logos_clubes/282.png",
-          "played": "9",
-          "points": "10",
-          "gf": "24",
-          "ga": "32",
-          "difference": "-8",
-          "stats": {
-            "PTS": "10",
-            "PJ": "9",
-            "PG": "3",
-            "PE": "1",
-            "PP": "5",
-            "GF": "24",
-            "GC": "32",
-            "DIF": "-8"
-          },
-          "shortTeam": "PHSC",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "13",
+          "pos": "14",
           "team": "CH JUNEDA",
           "teamId": "12476",
           "teamLogo": "/fecapa/images/logos_clubes/338.png",
@@ -308,29 +331,6 @@
             "DIF": "-11"
           },
           "shortTeam": "CHJA",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "14",
-          "team": "CLUB HOQUEI CADÍ",
-          "teamId": "11630",
-          "teamLogo": "/fecapa/images/logos_clubes/337_2.png",
-          "played": "9",
-          "points": "10",
-          "gf": "24",
-          "ga": "40",
-          "difference": "-16",
-          "stats": {
-            "PTS": "10",
-            "PJ": "9",
-            "PG": "3",
-            "PE": "1",
-            "PP": "5",
-            "GF": "24",
-            "GC": "40",
-            "DIF": "-16"
-          },
-          "shortTeam": "CADÍ",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -28181,8 +28181,8 @@
       "competition": "BCN PREBENJAMI OR",
       "leagueId": "4813",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4813&vista=clasificaciones",
-      "capturedAt": "2026-11-28T21:59:19.602981+00:00",
-      "standingsAt": "2026-11-28T21:59:19.602981+00:00",
+      "capturedAt": "2026-11-29T12:37:58.094975+00:00",
+      "standingsAt": "2026-11-29T12:37:58.094975+00:00",
       "standings": [
         {
           "pos": "1",
@@ -28232,6 +28232,29 @@
         },
         {
           "pos": "3",
+          "team": "CLUB PATÍ VOLTREGÀ A",
+          "teamId": "12548",
+          "teamLogo": "/fecapa/images/logos_clubes/304.png",
+          "played": "8",
+          "points": "12",
+          "gf": "20",
+          "ga": "19",
+          "difference": "1",
+          "stats": {
+            "PTS": "12",
+            "PJ": "8",
+            "PG": "4",
+            "PE": "0",
+            "PP": "4",
+            "GF": "20",
+            "GC": "19",
+            "DIF": "1"
+          },
+          "shortTeam": "CPVA",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "4",
           "team": "MARTINELIA MANLLEU A",
           "teamId": "11314",
           "teamLogo": "/fecapa/images/logos_clubes/259.png",
@@ -28254,49 +28277,26 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "4",
+          "pos": "5",
           "team": "HOQUEI CLARET A",
           "teamId": "11442",
           "teamLogo": "/fecapa/images/logos_clubes/443.png",
-          "played": "8",
+          "played": "9",
           "points": "10",
-          "gf": "19",
-          "ga": "24",
-          "difference": "-5",
+          "gf": "21",
+          "ga": "28",
+          "difference": "-7",
           "stats": {
             "PTS": "10",
-            "PJ": "8",
+            "PJ": "9",
             "PG": "3",
             "PE": "1",
-            "PP": "4",
-            "GF": "19",
-            "GC": "24",
-            "DIF": "-5"
+            "PP": "5",
+            "GF": "21",
+            "GC": "28",
+            "DIF": "-7"
           },
           "shortTeam": "CLAA",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "5",
-          "team": "CLUB PATÍ VOLTREGÀ A",
-          "teamId": "12548",
-          "teamLogo": "/fecapa/images/logos_clubes/304.png",
-          "played": "7",
-          "points": "9",
-          "gf": "16",
-          "ga": "17",
-          "difference": "-1",
-          "stats": {
-            "PTS": "9",
-            "PJ": "7",
-            "PG": "3",
-            "PE": "0",
-            "PP": "4",
-            "GF": "16",
-            "GC": "17",
-            "DIF": "-1"
-          },
-          "shortTeam": "CPVA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -38601,8 +38601,8 @@
     {
       "leagueId": "4774",
       "group": "NACIONAL CATALANA MASCULINA",
-      "team": "LLEIDANET ALPICAT",
-      "shortTeam": "HCA"
+      "team": "CLUB HOQUEI CADÍ",
+      "shortTeam": "CADÍ"
     },
     {
       "leagueId": "4774",
@@ -38613,14 +38613,14 @@
     {
       "leagueId": "4774",
       "group": "NACIONAL CATALANA MASCULINA",
-      "team": "CH JUNEDA",
-      "shortTeam": "CHJA"
+      "team": "LLEIDANET ALPICAT",
+      "shortTeam": "HCA"
     },
     {
       "leagueId": "4774",
       "group": "NACIONAL CATALANA MASCULINA",
-      "team": "CLUB HOQUEI CADÍ",
-      "shortTeam": "CADÍ"
+      "team": "CH JUNEDA",
+      "shortTeam": "CHJA"
     },
     {
       "leagueId": "4774",
@@ -45525,6 +45525,12 @@
     {
       "leagueId": "4813",
       "group": "BCN PREBENJAMI OR 2",
+      "team": "CLUB PATÍ VOLTREGÀ A",
+      "shortTeam": "CPVA"
+    },
+    {
+      "leagueId": "4813",
+      "group": "BCN PREBENJAMI OR 2",
       "team": "MARTINELIA MANLLEU A",
       "shortTeam": "CPMA"
     },
@@ -45533,12 +45539,6 @@
       "group": "BCN PREBENJAMI OR 2",
       "team": "HOQUEI CLARET A",
       "shortTeam": "CLAA"
-    },
-    {
-      "leagueId": "4813",
-      "group": "BCN PREBENJAMI OR 2",
-      "team": "CLUB PATÍ VOLTREGÀ A",
-      "shortTeam": "CPVA"
     },
     {
       "leagueId": "4813",
