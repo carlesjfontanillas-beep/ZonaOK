@@ -24,3 +24,25 @@
 .zok-af-table .zok-af-player-cell .zok-af-player{white-space:nowrap;overflow-wrap:normal}
 .zok-af-player-flags{display:inline;margin-left:4px;color:#b9cddd;font-size:9px;font-weight:650;white-space:nowrap}
 @media(max-width:480px){.zok-af-table{font-size:10px}.zok-af-table td,.zok-af-table th{padding:5px 2px}.zok-af-table .zok-af-category{font-size:9px}.zok-af-player-flags{font-size:8px;margin-left:3px}}
+
+/* Acta: capçalera fora de l'àrea borrosa de la barra d'estat d'iOS. */
+.zok-af-dialog:not(.zok-prediction-dialog){
+  --zok-acta-safe-top:max(78px,calc(env(safe-area-inset-top,0px) + 28px));
+  --zok-acta-safe-bottom:max(24px,calc(env(safe-area-inset-bottom,0px) + 10px));
+  inset:var(--zok-acta-safe-top) 0 var(--zok-acta-safe-bottom);
+  height:min(950px,calc(100vh - var(--zok-acta-safe-top) - var(--zok-acta-safe-bottom)));
+  height:min(950px,calc(100dvh - var(--zok-acta-safe-top) - var(--zok-acta-safe-bottom)));
+  max-height:calc(100vh - var(--zok-acta-safe-top) - var(--zok-acta-safe-bottom));
+  max-height:calc(100dvh - var(--zok-acta-safe-top) - var(--zok-acta-safe-bottom));
+  margin:auto;
+}
+.zok-af-dialog:not(.zok-prediction-dialog) .zok-af-header{
+  flex:0 0 auto;position:relative;background:#12344d;opacity:1;
+  filter:none;backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+@media(min-width:701px) and (min-height:501px){
+  .zok-af-dialog:not(.zok-prediction-dialog){--zok-acta-safe-top:max(24px,calc(env(safe-area-inset-top,0px) + 12px));--zok-acta-safe-bottom:max(24px,env(safe-area-inset-bottom,0px))}
+}
+@media(max-height:500px) and (orientation:landscape){
+  .zok-af-dialog:not(.zok-prediction-dialog){--zok-acta-safe-top:max(18px,calc(env(safe-area-inset-top,0px) + 10px));--zok-acta-safe-bottom:max(12px,env(safe-area-inset-bottom,0px))}
+}
