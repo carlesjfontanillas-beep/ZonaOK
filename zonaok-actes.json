@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-29T16:35:13Z",
+  "generatedAt": "2026-11-29T16:36:39Z",
   "source": "FECAPA-PLAYWRIGHT",
   "fixtures": [
     {
@@ -56083,6 +56083,15 @@
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4806&vista=calendar&partido=158703"
     },
     {
+      "league": "4802",
+      "id": "159432",
+      "iso": "2026-11-29",
+      "time": "15:15",
+      "home": "FUTBOL CLUB MARTINENC",
+      "away": "CLUB PATÍ RODA",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4802&vista=calendar&partido=159432"
+    },
+    {
       "league": "4787",
       "id": "158015",
       "iso": "2026-11-29",
@@ -56090,6 +56099,15 @@
       "home": "PONS LLEIDA D",
       "away": "CEH OLÍMPIC REUS D",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4787&vista=calendar&partido=158015"
+    },
+    {
+      "league": "4784",
+      "id": "151781",
+      "iso": "2026-11-29",
+      "time": "15:15",
+      "home": "CLUB PATI TORDERA C",
+      "away": "CE NOIA FREIXENET D",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151781"
     },
     {
       "league": "4790",
@@ -56108,6 +56126,15 @@
       "home": "COSTA BRAVA CASSANENC",
       "away": "HOQUEI BANYOLES",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=calendar&partido=149308"
+    },
+    {
+      "league": "4784",
+      "id": "151500",
+      "iso": "2026-11-29",
+      "time": "15:45",
+      "home": "CLUB PATI CUBELLES",
+      "away": "HOQUEI CLUB ALPICAT",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151500"
     },
     {
       "league": "4790",
@@ -56135,6 +56162,24 @@
       "home": "CP MASQUEFA",
       "away": "CP CONGRES",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4805&vista=calendar&partido=157559"
+    },
+    {
+      "league": "4802",
+      "id": "159427",
+      "iso": "2026-11-29",
+      "time": "16:15",
+      "home": "GENERALI HC PALAU B",
+      "away": "INNOAESTHETICS HC SANT JUST",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4802&vista=calendar&partido=159427"
+    },
+    {
+      "league": "4784",
+      "id": "151444",
+      "iso": "2026-11-29",
+      "time": "16:15",
+      "home": "CE ARENYS DE MUNT A",
+      "away": "IGUALADA HC C",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151444"
     }
   ]
 }
