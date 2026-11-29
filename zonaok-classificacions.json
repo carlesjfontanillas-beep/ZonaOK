@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-11-29T15:33:34.277667+00:00",
+  "capturedAt": "2026-11-29T15:39:30.110180+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -18779,8 +18779,8 @@
       "competition": "ALEVÍ PLATA",
       "leagueId": "4790",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=clasificaciones",
-      "capturedAt": "2026-11-29T13:18:01.157617+00:00",
-      "standingsAt": "2026-11-29T13:18:01.157617+00:00",
+      "capturedAt": "2026-11-29T15:39:30.110180+00:00",
+      "standingsAt": "2026-11-29T15:39:30.110180+00:00",
       "standings": [
         {
           "pos": "1",
@@ -18922,6 +18922,29 @@
         },
         {
           "pos": "7",
+          "team": "CLUB HOQUEI PRAT A",
+          "teamId": "12151",
+          "teamLogo": "/fecapa/images/logos_clubes/275.png",
+          "played": "9",
+          "points": "15",
+          "gf": "61",
+          "ga": "37",
+          "difference": "24",
+          "stats": {
+            "PTS": "15",
+            "PJ": "9",
+            "PG": "5",
+            "PE": "0",
+            "PP": "4",
+            "GF": "61",
+            "GC": "37",
+            "DIF": "24"
+          },
+          "shortTeam": "CHPA",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "8",
           "team": "INNOAESTHETICS HC SANT JUST C",
           "teamId": "12172",
           "teamLogo": "/fecapa/images/logos_clubes/288_1.png",
@@ -18941,29 +18964,6 @@
             "DIF": "9"
           },
           "shortTeam": "CSJC",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "8",
-          "team": "CLUB HOQUEI PRAT A",
-          "teamId": "12151",
-          "teamLogo": "/fecapa/images/logos_clubes/275.png",
-          "played": "8",
-          "points": "12",
-          "gf": "49",
-          "ga": "34",
-          "difference": "15",
-          "stats": {
-            "PTS": "12",
-            "PJ": "8",
-            "PG": "4",
-            "PE": "0",
-            "PP": "4",
-            "GF": "49",
-            "GC": "34",
-            "DIF": "15"
-          },
-          "shortTeam": "CHPA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -19040,20 +19040,20 @@
           "team": "VICIO PHC SANT CUGAT - D",
           "teamId": "12142",
           "teamLogo": "/fecapa/images/logos_clubes/282.png",
-          "played": "8",
+          "played": "9",
           "points": "1",
-          "gf": "13",
-          "ga": "55",
-          "difference": "-42",
+          "gf": "16",
+          "ga": "67",
+          "difference": "-51",
           "stats": {
             "PTS": "1",
-            "PJ": "8",
+            "PJ": "9",
             "PG": "0",
             "PE": "1",
-            "PP": "7",
-            "GF": "13",
-            "GC": "55",
-            "DIF": "-42"
+            "PP": "8",
+            "GF": "16",
+            "GC": "67",
+            "DIF": "-51"
           },
           "shortTeam": "HSCD",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -21328,8 +21328,8 @@
       "competition": "FEM 15 OR",
       "leagueId": "4802",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4802&vista=clasificaciones",
-      "capturedAt": "2026-11-29T11:47:09.372828+00:00",
-      "standingsAt": "2026-11-29T11:47:09.372828+00:00",
+      "capturedAt": "2026-11-29T15:39:30.110180+00:00",
+      "standingsAt": "2026-11-29T15:39:30.110180+00:00",
       "standings": [
         {
           "pos": "1",
@@ -21589,20 +21589,20 @@
           "team": "CLUB PATÍ RODA",
           "teamId": "11651",
           "teamLogo": "/fecapa/images/logos_clubes/280.png",
-          "played": "9",
+          "played": "10",
           "points": "14",
-          "gf": "11",
-          "ga": "13",
-          "difference": "-2",
+          "gf": "12",
+          "ga": "15",
+          "difference": "-3",
           "stats": {
             "PTS": "14",
-            "PJ": "9",
+            "PJ": "10",
             "PG": "4",
             "PE": "2",
-            "PP": "3",
-            "GF": "11",
-            "GC": "13",
-            "DIF": "-2"
+            "PP": "4",
+            "GF": "12",
+            "GC": "15",
+            "DIF": "-3"
           },
           "shortTeam": "CPR",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -21793,6 +21793,29 @@
         },
         {
           "pos": "21",
+          "team": "FUTBOL CLUB MARTINENC",
+          "teamId": "11273",
+          "teamLogo": "/fecapa/images/logos_clubes/261_1.png",
+          "played": "9",
+          "points": "3",
+          "gf": "9",
+          "ga": "45",
+          "difference": "-36",
+          "stats": {
+            "PTS": "3",
+            "PJ": "9",
+            "PG": "1",
+            "PE": "0",
+            "PP": "8",
+            "GF": "9",
+            "GC": "45",
+            "DIF": "-36"
+          },
+          "shortTeam": "FCM",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "22",
           "team": "CLUB PATÍ VOLTREGÀ B",
           "teamId": "12480",
           "teamLogo": "/fecapa/images/logos_clubes/304.png",
@@ -21815,7 +21838,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "22",
+          "pos": "23",
           "team": "MARTINELIA MANLLEU B",
           "teamId": "11301",
           "teamLogo": "/fecapa/images/logos_clubes/259.png",
@@ -21838,7 +21861,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "23",
+          "pos": "24",
           "team": "MOLLET HC B",
           "teamId": "12210",
           "teamLogo": "/fecapa/images/logos_clubes/266_1.png",
@@ -21858,29 +21881,6 @@
             "DIF": "-30"
           },
           "shortTeam": "MHCB",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "24",
-          "team": "FUTBOL CLUB MARTINENC",
-          "teamId": "11273",
-          "teamLogo": "/fecapa/images/logos_clubes/261_1.png",
-          "played": "8",
-          "points": "0",
-          "gf": "7",
-          "ga": "44",
-          "difference": "-37",
-          "stats": {
-            "PTS": "0",
-            "PJ": "8",
-            "PG": "0",
-            "PE": "0",
-            "PP": "8",
-            "GF": "7",
-            "GC": "44",
-            "DIF": "-37"
-          },
-          "shortTeam": "FCM",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -43209,14 +43209,14 @@
     {
       "leagueId": "4790",
       "group": "ALEVÍ PLATA 5",
-      "team": "INNOAESTHETICS HC SANT JUST C",
-      "shortTeam": "CSJC"
+      "team": "CLUB HOQUEI PRAT A",
+      "shortTeam": "CHPA"
     },
     {
       "leagueId": "4790",
       "group": "ALEVÍ PLATA 5",
-      "team": "CLUB HOQUEI PRAT A",
-      "shortTeam": "CHPA"
+      "team": "INNOAESTHETICS HC SANT JUST C",
+      "shortTeam": "CSJC"
     },
     {
       "leagueId": "4790",
@@ -43935,6 +43935,12 @@
     {
       "leagueId": "4802",
       "group": "FEM 15 OR",
+      "team": "FUTBOL CLUB MARTINENC",
+      "shortTeam": "FCM"
+    },
+    {
+      "leagueId": "4802",
+      "group": "FEM 15 OR",
       "team": "CLUB PATÍ VOLTREGÀ B",
       "shortTeam": "CPVB"
     },
@@ -43949,12 +43955,6 @@
       "group": "FEM 15 OR",
       "team": "MOLLET HC B",
       "shortTeam": "MHCB"
-    },
-    {
-      "leagueId": "4802",
-      "group": "FEM 15 OR",
-      "team": "FUTBOL CLUB MARTINENC",
-      "shortTeam": "FCM"
     },
     {
       "leagueId": "4802",
