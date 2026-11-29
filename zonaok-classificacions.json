@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-11-29T11:52:47.168537+00:00",
+  "capturedAt": "2026-11-29T11:58:14.717971+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -11873,8 +11873,8 @@
       "category": "INFANTIL",
       "competition": "INFANTIL OR",
       "leagueId": "4786",
-      "capturedAt": "2026-11-28T21:59:19.602981+00:00",
-      "standingsAt": "2026-11-28T21:59:19.602981+00:00",
+      "capturedAt": "2026-11-29T11:58:14.717971+00:00",
+      "standingsAt": "2026-11-29T11:58:14.717971+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=clasificaciones",
       "standings": [
         {
@@ -11971,6 +11971,29 @@
         },
         {
           "pos": "5",
+          "team": "FENIE ENERGIA CERDANYOLA CCH A",
+          "teamId": "11946",
+          "teamLogo": "/fecapa/images/logos_clubes/244.png",
+          "played": "10",
+          "points": "11",
+          "gf": "32",
+          "ga": "40",
+          "difference": "-8",
+          "stats": {
+            "PTS": "11",
+            "PJ": "10",
+            "PG": "3",
+            "PE": "2",
+            "PP": "5",
+            "GF": "32",
+            "GC": "40",
+            "DIF": "-8"
+          },
+          "shortTeam": "CCHA",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "6",
           "team": "HCSENTMENAT A",
           "teamId": "11703",
           "teamLogo": "/fecapa/images/logos_clubes/292_1.png",
@@ -11990,29 +12013,6 @@
             "DIF": "-24"
           },
           "shortTeam": "HCSA",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "6",
-          "team": "FENIE ENERGIA CERDANYOLA CCH A",
-          "teamId": "11946",
-          "teamLogo": "/fecapa/images/logos_clubes/244.png",
-          "played": "9",
-          "points": "8",
-          "gf": "26",
-          "ga": "38",
-          "difference": "-12",
-          "stats": {
-            "PTS": "8",
-            "PJ": "9",
-            "PG": "2",
-            "PE": "2",
-            "PP": "5",
-            "GF": "26",
-            "GC": "38",
-            "DIF": "-12"
-          },
-          "shortTeam": "CCHA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -12043,20 +12043,20 @@
           "team": "CP RIUDEBITLLES A",
           "teamId": "11423",
           "teamLogo": "/fecapa/images/logos_clubes/279.png",
-          "played": "9",
+          "played": "10",
           "points": "1",
-          "gf": "21",
-          "ga": "61",
-          "difference": "-40",
+          "gf": "23",
+          "ga": "67",
+          "difference": "-44",
           "stats": {
             "PTS": "1",
-            "PJ": "9",
+            "PJ": "10",
             "PG": "0",
             "PE": "1",
-            "PP": "8",
-            "GF": "21",
-            "GC": "61",
-            "DIF": "-40"
+            "PP": "9",
+            "GF": "23",
+            "GC": "67",
+            "DIF": "-44"
           },
           "shortTeam": "CPRA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -41499,14 +41499,14 @@
     {
       "leagueId": "4786",
       "group": "INFANTIL OR 3",
-      "team": "HCSENTMENAT A",
-      "shortTeam": "HCSA"
+      "team": "FENIE ENERGIA CERDANYOLA CCH A",
+      "shortTeam": "CCHA"
     },
     {
       "leagueId": "4786",
       "group": "INFANTIL OR 3",
-      "team": "FENIE ENERGIA CERDANYOLA CCH A",
-      "shortTeam": "CCHA"
+      "team": "HCSENTMENAT A",
+      "shortTeam": "HCSA"
     },
     {
       "leagueId": "4786",
