@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-11-29T11:47:09.372828+00:00",
+  "capturedAt": "2026-11-29T11:52:47.168537+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -18469,8 +18469,8 @@
       "competition": "ALEVÍ PLATA",
       "leagueId": "4790",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=clasificaciones",
-      "capturedAt": "2026-11-29T11:32:25.295081+00:00",
-      "standingsAt": "2026-11-29T11:32:25.295081+00:00",
+      "capturedAt": "2026-11-29T11:52:47.168537+00:00",
+      "standingsAt": "2026-11-29T11:52:47.168537+00:00",
       "standings": [
         {
           "pos": "1",
@@ -18543,6 +18543,29 @@
         },
         {
           "pos": "4",
+          "team": "CLUB PATI TORRELLES B",
+          "teamId": "12259",
+          "teamLogo": "/fecapa/images/logos_clubes/392_1.png",
+          "played": "10",
+          "points": "21",
+          "gf": "78",
+          "ga": "55",
+          "difference": "23",
+          "stats": {
+            "PTS": "21",
+            "PJ": "10",
+            "PG": "7",
+            "PE": "0",
+            "PP": "3",
+            "GF": "78",
+            "GC": "55",
+            "DIF": "23"
+          },
+          "shortTeam": "CPTB",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "5",
           "team": "SE LA SALLE BONANOVA B",
           "teamId": "11836",
           "teamLogo": "/fecapa/images/logos_clubes/727.png",
@@ -18562,29 +18585,6 @@
             "DIF": "28"
           },
           "shortTeam": "LSBB",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "5",
-          "team": "CLUB PATI TORRELLES B",
-          "teamId": "12259",
-          "teamLogo": "/fecapa/images/logos_clubes/392_1.png",
-          "played": "9",
-          "points": "18",
-          "gf": "66",
-          "ga": "53",
-          "difference": "13",
-          "stats": {
-            "PTS": "18",
-            "PJ": "9",
-            "PG": "6",
-            "PE": "0",
-            "PP": "3",
-            "GF": "66",
-            "GC": "53",
-            "DIF": "13"
-          },
-          "shortTeam": "CPTB",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -18684,20 +18684,20 @@
           "team": "CPI LA SAGRERA B",
           "teamId": "11916",
           "teamLogo": "/fecapa/images/logos_clubes/398.png",
-          "played": "8",
+          "played": "9",
           "points": "6",
-          "gf": "30",
-          "ga": "78",
-          "difference": "-48",
+          "gf": "32",
+          "ga": "90",
+          "difference": "-58",
           "stats": {
             "PTS": "6",
-            "PJ": "8",
+            "PJ": "9",
             "PG": "2",
             "PE": "0",
-            "PP": "6",
-            "GF": "30",
-            "GC": "78",
-            "DIF": "-48"
+            "PP": "7",
+            "GF": "32",
+            "GC": "90",
+            "DIF": "-58"
           },
           "shortTeam": "CPIB",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -32442,11 +32442,34 @@
       "competition": "TARRAGONA PREBENJAMI BRONZE",
       "leagueId": "4821",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4821&vista=clasificaciones",
-      "capturedAt": "2026-11-29T11:32:25.295081+00:00",
-      "standingsAt": "2026-11-29T11:32:25.295081+00:00",
+      "capturedAt": "2026-11-29T11:52:47.168537+00:00",
+      "standingsAt": "2026-11-29T11:52:47.168537+00:00",
       "standings": [
         {
           "pos": "1",
+          "team": "CLUB HOQUEI MONTBLANC",
+          "teamId": "11708",
+          "teamLogo": "/fecapa/images/logos_clubes/325_1.png",
+          "played": "8",
+          "points": "22",
+          "gf": "29",
+          "ga": "6",
+          "difference": "23",
+          "stats": {
+            "PTS": "22",
+            "PJ": "8",
+            "PG": "7",
+            "PE": "1",
+            "PP": "0",
+            "GF": "29",
+            "GC": "6",
+            "DIF": "23"
+          },
+          "shortTeam": "CHM",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "2",
           "team": "HC VALLS FM LOGISTIC B",
           "teamId": "12073",
           "teamLogo": "/fecapa/images/logos_clubes/493.png",
@@ -32466,29 +32489,6 @@
             "DIF": "23"
           },
           "shortTeam": "HCVB",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "2",
-          "team": "CLUB HOQUEI MONTBLANC",
-          "teamId": "11708",
-          "teamLogo": "/fecapa/images/logos_clubes/325_1.png",
-          "played": "7",
-          "points": "19",
-          "gf": "25",
-          "ga": "6",
-          "difference": "19",
-          "stats": {
-            "PTS": "19",
-            "PJ": "7",
-            "PG": "6",
-            "PE": "1",
-            "PP": "0",
-            "GF": "25",
-            "GC": "6",
-            "DIF": "19"
-          },
-          "shortTeam": "CHM",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -32680,20 +32680,20 @@
           "team": "CLUB PATI CALAFELL D",
           "teamId": "12552",
           "teamLogo": "/fecapa/images/logos_clubes/322.png",
-          "played": "7",
+          "played": "8",
           "points": "3",
           "gf": "7",
-          "ga": "25",
-          "difference": "-18",
+          "ga": "29",
+          "difference": "-22",
           "stats": {
             "PTS": "3",
-            "PJ": "7",
+            "PJ": "8",
             "PG": "1",
             "PE": "0",
-            "PP": "6",
+            "PP": "7",
             "GF": "7",
-            "GC": "25",
-            "DIF": "-18"
+            "GC": "29",
+            "DIF": "-22"
           },
           "shortTeam": "CPCD",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -43113,14 +43113,14 @@
     {
       "leagueId": "4790",
       "group": "ALEVÍ PLATA 4",
-      "team": "SE LA SALLE BONANOVA B",
-      "shortTeam": "LSBB"
+      "team": "CLUB PATI TORRELLES B",
+      "shortTeam": "CPTB"
     },
     {
       "leagueId": "4790",
       "group": "ALEVÍ PLATA 4",
-      "team": "CLUB PATI TORRELLES B",
-      "shortTeam": "CPTB"
+      "team": "SE LA SALLE BONANOVA B",
+      "shortTeam": "LSBB"
     },
     {
       "leagueId": "4790",
@@ -46563,14 +46563,14 @@
     {
       "leagueId": "4821",
       "group": "TARRAGONA PREBENJAMI BRONZE",
-      "team": "HC VALLS FM LOGISTIC B",
-      "shortTeam": "HCVB"
+      "team": "CLUB HOQUEI MONTBLANC",
+      "shortTeam": "CHM"
     },
     {
       "leagueId": "4821",
       "group": "TARRAGONA PREBENJAMI BRONZE",
-      "team": "CLUB HOQUEI MONTBLANC",
-      "shortTeam": "CHM"
+      "team": "HC VALLS FM LOGISTIC B",
+      "shortTeam": "HCVB"
     },
     {
       "leagueId": "4821",
