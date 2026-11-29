@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-11-29T20:39:23Z",
+  "publishedAt": "2026-11-29T20:40:36Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "agenda",
   "rows": [
@@ -152012,9 +152012,9 @@
       "venue": "PAVELLO MOLLET",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "158708",
+      "leagueId": "4806",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4806&vista=calendar&partido=158708",
       "status": "FINAL",
       "round": "",
       "homeScore": 0,
@@ -152025,7 +152025,9 @@
       "directeUpdatedAt": "2026-11-29T20:39:17Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-11-29T20:39:17Z",
-      "finalDetectedAt": "2026-11-29T15:31:53Z"
+      "finalDetectedAt": "2026-11-29T15:31:53Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-11-29T20:36:38.044519+00:00"
     },
     {
       "iso": "2026-11-29",
@@ -152658,9 +152660,9 @@
       "venue": "PAVELLO MOLLET",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "159260",
+      "leagueId": "4791",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4791&vista=calendar&partido=159260",
       "status": "FINAL",
       "round": "",
       "homeScore": 7,
@@ -152671,7 +152673,9 @@
       "directeUpdatedAt": "2026-11-29T20:39:17Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-11-29T20:39:17Z",
-      "finalDetectedAt": "2026-11-29T16:56:26Z"
+      "finalDetectedAt": "2026-11-29T16:56:26Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-11-29T20:36:38.034563+00:00"
     },
     {
       "iso": "2026-11-29",
@@ -281674,7 +281678,7 @@
       "lastAgendaAt": "2026-11-27T05:36:54Z"
     }
   ],
-  "capturedAt": "2026-11-29T20:39:23Z",
+  "capturedAt": "2026-11-29T20:40:36Z",
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
     "BARÇA": "https://sidgad.cloud/fecapa/images/logos_clubes/234.png",
