@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-11-29T13:57:44.814733+00:00",
+  "capturedAt": "2026-11-29T14:03:19.380412+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -14123,8 +14123,8 @@
       "competition": "INFANTIL PLATA",
       "leagueId": "4787",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4787&vista=clasificaciones",
-      "capturedAt": "2026-11-29T12:50:34.552912+00:00",
-      "standingsAt": "2026-11-29T12:50:34.552912+00:00",
+      "capturedAt": "2026-11-29T14:03:19.380412+00:00",
+      "standingsAt": "2026-11-29T14:03:19.380412+00:00",
       "standings": [
         {
           "pos": "1",
@@ -14220,6 +14220,29 @@
         },
         {
           "pos": "5",
+          "team": "CPI LA SAGRERA A",
+          "teamId": "11918",
+          "teamLogo": "/fecapa/images/logos_clubes/398.png",
+          "played": "10",
+          "points": "20",
+          "gf": "54",
+          "ga": "19",
+          "difference": "35",
+          "stats": {
+            "PTS": "20",
+            "PJ": "10",
+            "PG": "6",
+            "PE": "2",
+            "PP": "2",
+            "GF": "54",
+            "GC": "19",
+            "DIF": "35"
+          },
+          "shortTeam": "CPIA",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "6",
           "team": "INNOAESTHETICS HC SANT JUST C",
           "teamId": "12168",
           "teamLogo": "/fecapa/images/logos_clubes/288_1.png",
@@ -14242,7 +14265,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "6",
+          "pos": "7",
           "team": "VICIO PHC SANT CUGAT D",
           "teamId": "12133",
           "teamLogo": "/fecapa/images/logos_clubes/282.png",
@@ -14262,29 +14285,6 @@
             "DIF": "32"
           },
           "shortTeam": "HSCD",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "7",
-          "team": "CPI LA SAGRERA A",
-          "teamId": "11918",
-          "teamLogo": "/fecapa/images/logos_clubes/398.png",
-          "played": "9",
-          "points": "17",
-          "gf": "44",
-          "ga": "19",
-          "difference": "25",
-          "stats": {
-            "PTS": "17",
-            "PJ": "9",
-            "PG": "5",
-            "PE": "2",
-            "PP": "2",
-            "GF": "44",
-            "GC": "19",
-            "DIF": "25"
-          },
-          "shortTeam": "CPIA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -14315,20 +14315,20 @@
           "team": "CP CONGRES D",
           "teamId": "12024",
           "teamLogo": "/fecapa/images/logos_clubes/246_1.png",
-          "played": "9",
+          "played": "10",
           "points": "8",
           "gf": "25",
-          "ga": "30",
-          "difference": "-5",
+          "ga": "40",
+          "difference": "-15",
           "stats": {
             "PTS": "8",
-            "PJ": "9",
+            "PJ": "10",
             "PG": "2",
             "PE": "2",
-            "PP": "5",
+            "PP": "6",
             "GF": "25",
-            "GC": "30",
-            "DIF": "-5"
+            "GC": "40",
+            "DIF": "-15"
           },
           "shortTeam": "PCDD",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -30347,28 +30347,28 @@
       "competition": "BCN PREBENJAMI BRONZE",
       "leagueId": "4815",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4815&vista=clasificaciones",
-      "capturedAt": "2026-11-28T21:59:19.602981+00:00",
-      "standingsAt": "2026-11-28T21:59:19.602981+00:00",
+      "capturedAt": "2026-11-29T14:03:19.380412+00:00",
+      "standingsAt": "2026-11-29T14:03:19.380412+00:00",
       "standings": [
         {
           "pos": "1",
           "team": "CH CALDES RECAM LÀSER B",
           "teamId": "12322",
           "teamLogo": "/fecapa/images/logos_clubes/237.png",
-          "played": "8",
-          "points": "24",
-          "gf": "31",
-          "ga": "12",
-          "difference": "19",
+          "played": "9",
+          "points": "27",
+          "gf": "34",
+          "ga": "13",
+          "difference": "21",
           "stats": {
-            "PTS": "24",
-            "PJ": "8",
-            "PG": "8",
+            "PTS": "27",
+            "PJ": "9",
+            "PG": "9",
             "PE": "0",
             "PP": "0",
-            "GF": "31",
-            "GC": "12",
-            "DIF": "19",
+            "GF": "34",
+            "GC": "13",
+            "DIF": "21",
             "SAN": "0"
           },
           "shortTeam": "CHCB",
@@ -30448,30 +30448,6 @@
         },
         {
           "pos": "5",
-          "team": "CLUB PATI TORRELLES",
-          "teamId": "12272",
-          "teamLogo": "/fecapa/images/logos_clubes/392_1.png",
-          "played": "9",
-          "points": "6",
-          "gf": "23",
-          "ga": "27",
-          "difference": "-4",
-          "stats": {
-            "PTS": "6",
-            "PJ": "9",
-            "PG": "1",
-            "PE": "3",
-            "PP": "5",
-            "GF": "23",
-            "GC": "27",
-            "DIF": "-4",
-            "SAN": "0"
-          },
-          "shortTeam": "CPT",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "6",
           "team": "HOQUEI CLUB CASTELLAR B",
           "teamId": "12650",
           "teamLogo": "/fecapa/images/logos_clubes/241_2.png",
@@ -30495,24 +30471,48 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
+          "pos": "6",
+          "team": "CLUB PATI TORRELLES",
+          "teamId": "12272",
+          "teamLogo": "/fecapa/images/logos_clubes/392_1.png",
+          "played": "9",
+          "points": "6",
+          "gf": "23",
+          "ga": "27",
+          "difference": "-4",
+          "stats": {
+            "PTS": "6",
+            "PJ": "9",
+            "PG": "1",
+            "PE": "3",
+            "PP": "5",
+            "GF": "23",
+            "GC": "27",
+            "DIF": "-4",
+            "SAN": "0"
+          },
+          "shortTeam": "CPT",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
           "pos": "7",
           "team": "INNOAESTHETICS HC SANT JUST C",
           "teamId": "12184",
           "teamLogo": "/fecapa/images/logos_clubes/288_1.png",
-          "played": "8",
+          "played": "9",
           "points": "5",
-          "gf": "17",
-          "ga": "27",
-          "difference": "-10",
+          "gf": "18",
+          "ga": "30",
+          "difference": "-12",
           "stats": {
             "PTS": "5",
-            "PJ": "8",
+            "PJ": "9",
             "PG": "1",
             "PE": "2",
-            "PP": "5",
-            "GF": "17",
-            "GC": "27",
-            "DIF": "-10",
+            "PP": "6",
+            "GF": "18",
+            "GC": "30",
+            "DIF": "-12",
             "SAN": "0"
           },
           "shortTeam": "CSJC",
@@ -42057,6 +42057,12 @@
     {
       "leagueId": "4787",
       "group": "INFANTIL PLATA 4",
+      "team": "CPI LA SAGRERA A",
+      "shortTeam": "CPIA"
+    },
+    {
+      "leagueId": "4787",
+      "group": "INFANTIL PLATA 4",
       "team": "INNOAESTHETICS HC SANT JUST C",
       "shortTeam": "CSJC"
     },
@@ -42065,12 +42071,6 @@
       "group": "INFANTIL PLATA 4",
       "team": "VICIO PHC SANT CUGAT D",
       "shortTeam": "HSCD"
-    },
-    {
-      "leagueId": "4787",
-      "group": "INFANTIL PLATA 4",
-      "team": "CPI LA SAGRERA A",
-      "shortTeam": "CPIA"
     },
     {
       "leagueId": "4787",
@@ -46071,14 +46071,14 @@
     {
       "leagueId": "4815",
       "group": "BCN PREBENJAMI BRONZE 4",
-      "team": "CLUB PATI TORRELLES",
-      "shortTeam": "CPT"
+      "team": "HOQUEI CLUB CASTELLAR B",
+      "shortTeam": "HCCB"
     },
     {
       "leagueId": "4815",
       "group": "BCN PREBENJAMI BRONZE 4",
-      "team": "HOQUEI CLUB CASTELLAR B",
-      "shortTeam": "HCCB"
+      "team": "CLUB PATI TORRELLES",
+      "shortTeam": "CPT"
     },
     {
       "leagueId": "4815",
