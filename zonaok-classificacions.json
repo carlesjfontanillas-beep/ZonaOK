@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-11-29T15:16:58.364602+00:00",
+  "capturedAt": "2026-11-29T15:22:03.440261+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -9933,8 +9933,8 @@
       "category": "JUVENIL",
       "competition": "JUVENIL PLATA",
       "leagueId": "4785",
-      "capturedAt": "2026-11-29T11:32:25.295081+00:00",
-      "standingsAt": "2026-11-29T11:32:25.295081+00:00",
+      "capturedAt": "2026-11-29T15:22:03.440261+00:00",
+      "standingsAt": "2026-11-29T15:22:03.440261+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=clasificaciones",
       "standings": [
         {
@@ -10146,6 +10146,29 @@
         },
         {
           "pos": "10",
+          "team": "CLUB PATÍ MONJOS B",
+          "teamId": "11364",
+          "teamLogo": "/fecapa/images/logos_clubes/267_3.png",
+          "played": "8",
+          "points": "7",
+          "gf": "20",
+          "ga": "27",
+          "difference": "-7",
+          "stats": {
+            "PTS": "7",
+            "PJ": "8",
+            "PG": "2",
+            "PE": "1",
+            "PP": "5",
+            "GF": "20",
+            "GC": "27",
+            "DIF": "-7"
+          },
+          "shortTeam": "CPMB",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "11",
           "team": "HC MONTBUI",
           "teamId": "11429",
           "teamLogo": "/fecapa/images/logos_clubes/290_1.png",
@@ -10168,30 +10191,30 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "11",
+          "pos": "12",
           "team": "CP SUBUR SITGES",
           "teamId": "12360",
           "teamLogo": "/fecapa/images/logos_clubes/521.png",
-          "played": "8",
+          "played": "9",
           "points": "6",
-          "gf": "25",
-          "ga": "64",
-          "difference": "-39",
+          "gf": "29",
+          "ga": "69",
+          "difference": "-40",
           "stats": {
             "PTS": "6",
-            "PJ": "8",
+            "PJ": "9",
             "PG": "2",
             "PE": "0",
-            "PP": "6",
-            "GF": "25",
-            "GC": "64",
-            "DIF": "-39"
+            "PP": "7",
+            "GF": "29",
+            "GC": "69",
+            "DIF": "-40"
           },
           "shortTeam": "CPSS",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "12",
+          "pos": "13",
           "team": "CP RIUDOMS D",
           "teamId": "12558",
           "teamLogo": "/fecapa/images/logos_clubes/330_4.png",
@@ -10211,29 +10234,6 @@
             "DIF": "-16"
           },
           "shortTeam": "PR D",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "13",
-          "team": "CLUB PATÍ MONJOS B",
-          "teamId": "11364",
-          "teamLogo": "/fecapa/images/logos_clubes/267_3.png",
-          "played": "7",
-          "points": "4",
-          "gf": "15",
-          "ga": "23",
-          "difference": "-8",
-          "stats": {
-            "PTS": "4",
-            "PJ": "7",
-            "PG": "1",
-            "PE": "1",
-            "PP": "5",
-            "GF": "15",
-            "GC": "23",
-            "DIF": "-8"
-          },
-          "shortTeam": "CPMB",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -41043,6 +41043,12 @@
     {
       "leagueId": "4785",
       "group": "JUVENIL PLATA 1",
+      "team": "CLUB PATÍ MONJOS B",
+      "shortTeam": "CPMB"
+    },
+    {
+      "leagueId": "4785",
+      "group": "JUVENIL PLATA 1",
       "team": "HC MONTBUI",
       "shortTeam": "HCM"
     },
@@ -41057,12 +41063,6 @@
       "group": "JUVENIL PLATA 1",
       "team": "CP RIUDOMS D",
       "shortTeam": "PR D"
-    },
-    {
-      "leagueId": "4785",
-      "group": "JUVENIL PLATA 1",
-      "team": "CLUB PATÍ MONJOS B",
-      "shortTeam": "CPMB"
     },
     {
       "leagueId": "4785",
