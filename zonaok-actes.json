@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-29T19:44:39Z",
+  "generatedAt": "2026-11-29T19:46:35Z",
   "source": "FECAPA-PLAYWRIGHT",
   "fixtures": [
     {
@@ -55543,6 +55543,15 @@
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151837"
     },
     {
+      "league": "4774",
+      "id": "146400",
+      "iso": "2026-11-29",
+      "time": "12:00",
+      "home": "VICIO PHC SANT CUGAT",
+      "away": "CLUB HOQUEI CADÍ",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4774&vista=calendar&partido=146400"
+    },
+    {
       "league": "4825",
       "id": "161878",
       "iso": "2026-11-29",
@@ -56722,6 +56731,15 @@
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4803&vista=calendar&partido=157240"
     },
     {
+      "league": "4782",
+      "id": "151052",
+      "iso": "2026-11-29",
+      "time": "18:30",
+      "home": "VICIO PHC SANT CUGAT B",
+      "away": "GENERALI HC PALAU",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=calendar&partido=151052"
+    },
+    {
       "league": "4783",
       "id": "150882",
       "iso": "2026-11-29",
@@ -56774,6 +56792,42 @@
       "home": "OXFORD HC SALT",
       "away": "ROTOTANK BIGUES I RIELLS",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4792&vista=calendar&partido=156137"
+    },
+    {
+      "league": "4774",
+      "id": "146398",
+      "iso": "2026-11-29",
+      "time": "18:45",
+      "home": "CH CALDES RECAM LÀSER",
+      "away": "JOIERIA MONER SANT RAMON",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4774&vista=calendar&partido=146398"
+    },
+    {
+      "league": "4782",
+      "id": "150997",
+      "iso": "2026-11-29",
+      "time": "19:00",
+      "home": "IGUALADA HC D",
+      "away": "BARÇA",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=calendar&partido=150997"
+    },
+    {
+      "league": "4782",
+      "id": "151277",
+      "iso": "2026-11-29",
+      "time": "19:00",
+      "home": "CE NOIA FREIXENET B",
+      "away": "MARTINELIA MANLLEU A",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=calendar&partido=151277"
+    },
+    {
+      "league": "4774",
+      "id": "146397",
+      "iso": "2026-11-29",
+      "time": "19:00",
+      "home": "CLUB PATÍ BELL-LLOC",
+      "away": "IGUALADA HC",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4774&vista=calendar&partido=146397"
     }
   ]
 }
