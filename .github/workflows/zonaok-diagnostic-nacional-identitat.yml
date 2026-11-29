@@ -23,7 +23,7 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Comprovar calendari i identificadors oficials sense escriure ni enviar
         run: |
-          python - <<'PY'
+          xvfb-run -a python - <<'PY'
           import asyncio,json,sys
           from datetime import datetime
           from zoneinfo import ZoneInfo
@@ -35,12 +35,12 @@ jobs:
               today=datetime.now(ZoneInfo('Europe/Madrid')).date().isoformat()
               fixtures=[r for r in json.load(open('zonaok-tots-partits.json'))['matches'] if r['iso']==today and r['competition'] in ('NACIONAL CATALANA MASCULINA','NACIONAL CATALANA FEMENINA')]
               async with async_playwright() as p:
-                  browser=await p.chromium.launch(headless=True,args=['--no-sandbox'])
+                  browser=await p.chromium.launch(headless=False,args=['--no-sandbox'])
                   try:
                       for league in ('4774','4775'):
-                          page=await browser.new_page(locale='ca-ES',timezone_id='Europe/Madrid')
+                          page=await browser.new_page(locale='ca-ES',timezone_id='Europe/Madrid',viewport={'width':1420,'height':960})
                           await page.goto(ROOT+'?filtro='+LEAGUE_FILTERS[league]+'&liga='+league+'&vista=calendar',wait_until='domcontentloaded',timeout=30000)
-                          await page.wait_for_selector('table.sidgad-calendario-table',timeout=25000)
+                          await page.wait_for_selector('table.sidgad-calendario-table',state='attached',timeout=25000)
                           await page.wait_for_timeout(1500)
                           packet=await page.evaluate(JS_CALENDAR,league)
                           print('CALENDARI',league,'total',len(packet['rows']))
