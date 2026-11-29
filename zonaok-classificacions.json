@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-11-29T11:58:14.717971+00:00",
+  "capturedAt": "2026-11-29T12:04:08.824444+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -10266,12 +10266,35 @@
       "category": "JUVENIL",
       "competition": "JUVENIL PLATA",
       "leagueId": "4785",
-      "capturedAt": "2026-11-29T11:32:25.295081+00:00",
-      "standingsAt": "2026-11-29T11:32:25.295081+00:00",
+      "capturedAt": "2026-11-29T12:04:08.824444+00:00",
+      "standingsAt": "2026-11-29T12:04:08.824444+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=clasificaciones",
       "standings": [
         {
           "pos": "1",
+          "team": "CP CORBERA A",
+          "teamId": "11285",
+          "teamLogo": "/fecapa/images/logos_clubes/575_1.png",
+          "played": "9",
+          "points": "27",
+          "gf": "74",
+          "ga": "12",
+          "difference": "62",
+          "stats": {
+            "PTS": "27",
+            "PJ": "9",
+            "PG": "9",
+            "PE": "0",
+            "PP": "0",
+            "GF": "74",
+            "GC": "12",
+            "DIF": "62"
+          },
+          "shortTeam": "CHCA",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "2",
           "team": "CHP MARTORELL",
           "teamId": "11931",
           "teamLogo": "/fecapa/images/logos_clubes/520.png",
@@ -10291,29 +10314,6 @@
             "DIF": "54"
           },
           "shortTeam": "CHPM",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "2",
-          "team": "CP CORBERA A",
-          "teamId": "11285",
-          "teamLogo": "/fecapa/images/logos_clubes/575_1.png",
-          "played": "8",
-          "points": "24",
-          "gf": "64",
-          "ga": "12",
-          "difference": "52",
-          "stats": {
-            "PTS": "24",
-            "PJ": "8",
-            "PG": "8",
-            "PE": "0",
-            "PP": "0",
-            "GF": "64",
-            "GC": "12",
-            "DIF": "52"
-          },
-          "shortTeam": "CHCA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -10505,20 +10505,20 @@
           "team": "FUTBOL CLUB MARTINENC A A",
           "teamId": "11270",
           "teamLogo": "/fecapa/images/logos_clubes/261_1.png",
-          "played": "9",
+          "played": "10",
           "points": "7",
           "gf": "22",
-          "ga": "45",
-          "difference": "-23",
+          "ga": "55",
+          "difference": "-33",
           "stats": {
             "PTS": "7",
-            "PJ": "9",
+            "PJ": "10",
             "PG": "2",
             "PE": "1",
-            "PP": "6",
+            "PP": "7",
             "GF": "22",
-            "GC": "45",
-            "DIF": "-23"
+            "GC": "55",
+            "DIF": "-33"
           },
           "shortTeam": "FCMA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -41073,14 +41073,14 @@
     {
       "leagueId": "4785",
       "group": "JUVENIL PLATA 2",
-      "team": "CHP MARTORELL",
-      "shortTeam": "CHPM"
+      "team": "CP CORBERA A",
+      "shortTeam": "CHCA"
     },
     {
       "leagueId": "4785",
       "group": "JUVENIL PLATA 2",
-      "team": "CP CORBERA A",
-      "shortTeam": "CHCA"
+      "team": "CHP MARTORELL",
+      "shortTeam": "CHPM"
     },
     {
       "leagueId": "4785",
