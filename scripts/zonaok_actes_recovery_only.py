@@ -266,7 +266,7 @@ async def acts(doc,root,control):
     audit_keys={k for k,_ in audit_pending}
     report={"selected":len(plan),"attempted":0,"verified":0,"pending":0,"reasons":{},"reusedVerified":promoted,"matchDiagnostics":{}}
     previous_audits={k:copy.deepcopy(matches[k]) for k,_ in plan if k in audit_keys and k in matches}
-    await run_matches(master,matches,plan,time.monotonic()+(4 if WINDOW_NAME=="live" else 15)*60,report)
+    await run_matches(master,matches,plan,time.monotonic()+(4 if WINDOW_NAME=="live" else 15)*60,report,workers=2 if WINDOW_NAME=="live" else 1)
     control.setdefault("matchDiagnostics",{}).update(report["matchDiagnostics"])
     for k,r in plan:
         if k in matches and str(matches[k].get("checkedAt",""))>=clock.isoformat()[:19]:

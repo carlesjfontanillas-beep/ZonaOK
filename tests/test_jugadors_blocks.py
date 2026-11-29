@@ -50,4 +50,41 @@ class TestBlocks(unittest.TestCase):
         rows["1|1"]={"iso":"2026-11-25","fingerprint":"v1"}
         self.assertEqual([k for k,_ in plan_matches(rows,{},set(),"flash",self.clock)],["1|1"])
 
+class TestMatchBatches(unittest.IsolatedAsyncioTestCase):
+    async def test_parallel_reads_are_bounded_and_ordered(self):
+        import asyncio,time
+        from unittest.mock import patch
+        from zonaok_jugadors_blocks import capture_match_batches
+        active=peak=0
+        async def fake(ctx,league,match,details):
+            nonlocal active,peak
+            active+=1;peak=max(peak,active)
+            await asyncio.sleep(.01 if match=="1" else .001)
+            active-=1
+            details["match"]=match
+            return [match],[match],None
+        plan=[(str(i),{"leagueId":"4779","matchId":str(i)}) for i in range(1,5)]
+        with patch("zonaok_jugadors_blocks.closed_acta",side_effect=fake):
+            batches=[b async for b in capture_match_batches(None,plan,time.monotonic()+10,2)]
+        self.assertEqual(peak,2)
+        self.assertEqual([r[0] for b in batches for r in b],["1","2","3","4"])
+        self.assertEqual([r[5]["match"] for b in batches for r in b],["1","2","3","4"])
+    async def test_block_stops_new_batches(self):
+        import time
+        from unittest.mock import patch
+        from zonaok_jugadors_blocks import capture_match_batches
+        calls=[]
+        async def fake(ctx,league,match,details):
+            calls.append(match)
+            return [],[], "http_429" if match=="1" else "closure_unverified"
+        plan=[(str(i),{"leagueId":"4779","matchId":str(i)}) for i in range(1,5)]
+        with patch("zonaok_jugadors_blocks.closed_acta",side_effect=fake):
+            batches=[b async for b in capture_match_batches(None,plan,time.monotonic()+10,2)]
+        self.assertEqual(len(batches),1)
+        self.assertEqual(calls,["1","2"])
+    async def test_expired_budget_does_not_read(self):
+        import time
+        from zonaok_jugadors_blocks import capture_match_batches
+        self.assertEqual([b async for b in capture_match_batches(None,[("1",{})],time.monotonic()-1,2)],[])
+
 if __name__=="__main__":unittest.main()

@@ -70,7 +70,27 @@ def plan_rosters(leagues,state,represented,clock):
         pending.append(league)
     return sorted(pending,key=lambda l:(l in represented,state.get(l,{}).get("checkedAt",""),int(l)))[:LIMITS["rosters"]]
 
-async def run_matches(master,state,plan,deadline,report):
+# Read at most two independent actas at a time; never mutate the master here.
+# A blocked response stops further batches; ingestion stays sequential.
+async def capture_match_batches(ctx,plan,deadline,workers=1):
+    if workers not in (1,2):raise ValueError("invalid_match_workers")
+    async def read_one(key,r):
+        details={}
+        try:
+            summary,official,error=await asyncio.wait_for(
+                closed_acta(ctx,r["leagueId"],r["matchId"],details),
+                timeout=max(1,min(120,deadline-time.monotonic())))
+        except asyncio.TimeoutError:
+            summary,official,error=[],[],"timeout"
+        return key,r,summary,official,error,details
+    for start in range(0,len(plan),workers):
+        if time.monotonic()>=deadline:break
+        results=await asyncio.gather(*(read_one(k,r) for k,r in plan[start:start+workers]))
+        yield results
+        if any(result[4] in ("http_403","http_429","http_503") for result in results):break
+        if start+workers<len(plan) and time.monotonic()<deadline:await asyncio.sleep(1.2)
+
+async def run_matches(master,state,plan,deadline,report,workers=1):
     if not plan:return
     old_by_match={}
     for k,v in master["matchAppearances"].items():
@@ -78,47 +98,43 @@ async def run_matches(master,state,plan,deadline,report):
     async with async_playwright() as pw:
         browser,ctx=await chromium_context(pw)
         try:
-            for key,r in plan:
-                if time.monotonic()>=deadline:break
-                l,m=r["leagueId"],r["matchId"]
-                details={}
-                try:
-                    summary,official,error=await asyncio.wait_for(closed_acta(ctx,l,m,details),timeout=max(1,min(120,deadline-time.monotonic())))
-                except asyncio.TimeoutError:
-                    error="timeout"
-                if error in ("http_403","http_429","http_503"):
-                    report["blocked"]=True
-                    break
-                if not error:
-                    candidate=empty("41")
-                    result=ingest_appearances(candidate,l,m,summary,official,now())
-                    if not result["stored"] or result["stored"]!=len(summary) or result["officialMatched"]!=len(summary) or result["conflicts"] or not old_by_match.get(key,set())<=set(candidate["matchAppearances"]):
-                        error="incomplete_or_changed_roster"
-                    else:
-                        verify_master(candidate)
-                        merge_verified(master,candidate)
-                previous=state.get(key,{})
-                state[key]={"status":"pending" if error else "verified","fingerprint":r["fingerprint"],"checkedAt":now(),"statsAttemptRevision":STATS_REVISION}
-                if previous.get("details"):
-                    state[key]["details"]=previous["details"]
-                if not error and details.get("source")=="FECAPA":
-                    old=state[key].get("details",{})
-                    state[key]["details"]={**old,**details,"source":"FECAPA",
-                        "fouls":{**old.get("fouls",{}),**details.get("fouls",{})},
-                        "teamStats":{**old.get("teamStats",{}),**details.get("teamStats",{})},
-                        "header":{**old.get("header",{}),**details.get("header",{})},
-                        "staff":{side:details.get("staff",{}).get(side) or old.get("staff",{}).get(side,[]) for side in ("home","away")},
-                        "periods":details.get("periods") or old.get("periods",[])}
-                if not error:state[key]["statsRevision"]=STATS_REVISION
-                report["attempted"]+=1
-                report["pending" if error else "verified"]+=1
-                if error:report["reasons"][error]=report["reasons"].get(error,0)+1
-                if "matchDiagnostics" in report:
-                    report["matchDiagnostics"][key]={"status":"pending" if error else "verified",
-                        "reason":error or None,"checkedAt":state[key]["checkedAt"],
-                        "staffSides":{side:len(state[key].get("details",{}).get("staff",{}).get(side) or [])
-                                      for side in ("home","away")}}
-                await asyncio.sleep(1.2)
+            async for batch in capture_match_batches(ctx,plan,deadline,workers):
+                # Apply complete snapshots in original order, never concurrently.
+                for key,r,summary,official,error,details in batch:
+                    l,m=r["leagueId"],r["matchId"]
+                    if error in ("http_403","http_429","http_503"):
+                        report["blocked"]=True
+                        continue
+                    if not error:
+                        candidate=empty("41")
+                        result=ingest_appearances(candidate,l,m,summary,official,now())
+                        if not result["stored"] or result["stored"]!=len(summary) or result["officialMatched"]!=len(summary) or result["conflicts"] or not old_by_match.get(key,set())<=set(candidate["matchAppearances"]):
+                            error="incomplete_or_changed_roster"
+                        else:
+                            verify_master(candidate)
+                            merge_verified(master,candidate)
+                    previous=state.get(key,{})
+                    state[key]={"status":"pending" if error else "verified","fingerprint":r["fingerprint"],"checkedAt":now(),"statsAttemptRevision":STATS_REVISION}
+                    if previous.get("details"):
+                        state[key]["details"]=previous["details"]
+                    if not error and details.get("source")=="FECAPA":
+                        old=state[key].get("details",{})
+                        state[key]["details"]={**old,**details,"source":"FECAPA",
+                            "fouls":{**old.get("fouls",{}),**details.get("fouls",{})},
+                            "teamStats":{**old.get("teamStats",{}),**details.get("teamStats",{})},
+                            "header":{**old.get("header",{}),**details.get("header",{})},
+                            "staff":{side:details.get("staff",{}).get(side) or old.get("staff",{}).get(side,[]) for side in ("home","away")},
+                            "periods":details.get("periods") or old.get("periods",[])}
+                    if not error:state[key]["statsRevision"]=STATS_REVISION
+                    report["attempted"]+=1
+                    report["pending" if error else "verified"]+=1
+                    if error:report["reasons"][error]=report["reasons"].get(error,0)+1
+                    if "matchDiagnostics" in report:
+                        report["matchDiagnostics"][key]={"status":"pending" if error else "verified",
+                            "reason":error or None,"checkedAt":state[key]["checkedAt"],
+                            "staffSides":{side:len(state[key].get("details",{}).get("staff",{}).get(side) or [])
+                                          for side in ("home","away")}}
+
         finally:
             await ctx.close();await browser.close()
 
