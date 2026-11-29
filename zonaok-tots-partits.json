@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-11-29T15:54:50Z",
+  "updatedAt": "2026-11-29T15:55:34Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-11-29T11:28:24Z",
@@ -148463,9 +148463,9 @@
       "venue": "POLIESPORTIU MUNICIPAL CUBELLES",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "156840",
+      "leagueId": "4816",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4816&vista=calendar&partido=156840",
       "status": "FINAL",
       "round": "",
       "homeScore": 1,
@@ -148476,7 +148476,9 @@
       "directeUpdatedAt": "2026-11-29T15:54:45Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-11-29T11:28:40Z",
-      "lastDirecteAt": "2026-11-29T15:54:45Z"
+      "lastDirecteAt": "2026-11-29T15:54:45Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-11-29T15:52:59.022068+00:00"
     },
     {
       "iso": "2026-11-29",
@@ -150683,9 +150685,9 @@
       "venue": "MUNICIPAL D ESPORTS I LLEURE D OLOT",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "146895",
+      "leagueId": "4776",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4776&vista=calendar&partido=146895",
       "status": "FINAL",
       "round": "",
       "homeScore": 0,
@@ -281662,8 +281664,8 @@
   "stats": {
     "total": 12186,
     "withScores": 6282,
-    "withActaLinks": 6225,
-    "verifiedActes": 6137
+    "withActaLinks": 6227,
+    "verifiedActes": 6138
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",

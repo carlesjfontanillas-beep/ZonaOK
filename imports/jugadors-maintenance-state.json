@@ -433152,7 +433152,7 @@
     "4779|148201": {
       "status": "pending",
       "fingerprint": "[4,5,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148201\"]",
-      "checkedAt": "2026-11-29T15:48:57.088731+00:00",
+      "checkedAt": "2026-11-29T15:53:59.369388+00:00",
       "statsAttemptRevision": 4
     },
     "4779|148202": {
@@ -433311,7 +433311,7 @@
     "4779|148204": {
       "status": "pending",
       "fingerprint": "[1,10,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148204\"]",
-      "checkedAt": "2026-11-29T15:49:04.161781+00:00",
+      "checkedAt": "2026-11-29T15:54:07.059327+00:00",
       "statsAttemptRevision": 4
     },
     "4779|148383": {
@@ -447784,7 +447784,7 @@
     "4784|151838": {
       "status": "pending",
       "fingerprint": "[2,6,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151838\"]",
-      "checkedAt": "2026-11-29T15:48:37.265899+00:00",
+      "checkedAt": "2026-11-29T15:53:39.329541+00:00",
       "statsAttemptRevision": 4
     },
     "4786|152005": {
@@ -448613,7 +448613,7 @@
     "4786|152228": {
       "status": "pending",
       "fingerprint": "[1,0,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152228\"]",
-      "checkedAt": "2026-11-29T15:48:30.802340+00:00",
+      "checkedAt": "2026-11-29T15:53:32.875678+00:00",
       "statsAttemptRevision": 4
     },
     "4789|152956": {
@@ -449230,7 +449230,7 @@
     "4781|153664": {
       "status": "pending",
       "fingerprint": "[3,2,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153664\"]",
-      "checkedAt": "2026-11-29T15:48:23.692834+00:00",
+      "checkedAt": "2026-11-29T15:53:25.670895+00:00",
       "statsAttemptRevision": 4
     },
     "4781|153843": {
@@ -470044,7 +470044,7 @@
     "4782|150940": {
       "status": "pending",
       "fingerprint": "[14,1,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=calendar&partido=150940\"]",
-      "checkedAt": "2026-11-29T15:48:03.882554+00:00",
+      "checkedAt": "2026-11-29T15:53:05.633892+00:00",
       "statsAttemptRevision": 4
     },
     "4782|150998": {
@@ -470356,6 +470356,86 @@
         }
       },
       "statsRevision": 4
+    },
+    "4816|156840": {
+      "status": "verified",
+      "fingerprint": "[1,4,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4816&vista=calendar&partido=156840\"]",
+      "checkedAt": "2026-11-29T15:52:59.022068+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "1",
+            "away": "4"
+          },
+          "FALTES": {
+            "home": "2",
+            "away": "0"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 2,
+          "away": 0
+        },
+        "header": {
+          "competition": "BCN PB-INICIACIO 1",
+          "season": "2026/2027",
+          "venue": "POLIESPORTIU MUNICIPAL CUBELLES",
+          "dateTime": "29/11/2026 - 10:00",
+          "round": "JORNADA 10",
+          "referee1": "CASANOVAS SENSADA, OSCAR",
+          "rinkDelegate": "Pablo Ibañez Calabuig"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "ESTEVE CALVO, JUDIT"
+            },
+            {
+              "role": "Delegat",
+              "name": "ROMANO MEJIAS, SONIA"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "GRAU CID, XAVIER"
+            },
+            {
+              "role": "Delegat",
+              "name": "GUASCH MANICH, ALBERT"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "1-4",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4776|146895": {
+      "status": "pending",
+      "fingerprint": "[0,4,\"final\",null,\"https://www.hoqueipatins.fecapa.cat/?liga=4776&vista=calendar&partido=146895\"]",
+      "checkedAt": "2026-11-29T15:52:52.321747+00:00",
+      "statsAttemptRevision": 4
     }
   }
 }
