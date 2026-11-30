@@ -1895,7 +1895,7 @@ function zonaokColorMatchScore(card,row,home,away){
   if(!card||!row||Boolean(home)===Boolean(away)||![row.homeScore,row.awayScore].every(v=>v!==null&&v!==undefined&&v!==''&&Number.isInteger(Number(v))&&Number(v)>=0))return card;
   if(/EN JOC|EN DIRECTE|LIVE|PLAYING|IN PROGRESS|AJORN|APLAZ|CANCEL|SUSP/.test(normalize(row.status)))return card;
   const gf=Number(home?row.homeScore:row.awayScore),gc=Number(home?row.awayScore:row.homeScore),outcome=gf>gc?'win':gf<gc?'loss':'draw';
-  const score=card.querySelector('.score');if(score){const color={win:'#087b3e',loss:'#c32632',draw:'#987500'}[outcome],label={win:'Victòria',loss:'Derrota',draw:'Empat'}[outcome];score.classList.add(outcome);score.style.setProperty('color',color,'important');score.setAttribute('aria-label',label+': '+row.homeScore+' : '+row.awayScore);}
+  const score=card.querySelector('.score');if(score){const color={win:'#087b3e',loss:'#c32632',draw:'#b28a00'}[outcome],label={win:'Victòria',loss:'Derrota',draw:'Empat'}[outcome];score.classList.add(outcome);score.style.setProperty('color',color,'important');score.setAttribute('aria-label',label+': '+row.homeScore+' : '+row.awayScore);}
   return card;
 }
 window.ZonaOKColorMatchScore=zonaokColorMatchScore;
@@ -2234,7 +2234,7 @@ async function zonaokOpenStandingTeamMatches(entry,row,display){
     .zok-standing-history .match.zok-compact .score{font-size:clamp(17px,5.1vw,21px)!important;line-height:1.15;background:none!important}
     @media(max-width:380px){.zok-standing-history .match.zok-compact{padding:9px 8px}.zok-standing-history .match.zok-compact .teams{grid-template-columns:minmax(0,1fr) 50px minmax(0,1fr);gap:3px}.zok-standing-history .match.zok-compact .side{gap:4px}.zok-standing-history .match.zok-compact .side strong{font-size:10px}}
 
-    .zok-standing-history .score.win{color:#087b3e!important}.zok-standing-history .score.loss{color:#c32632!important}.zok-standing-history .score.draw{color:#987500!important}
+    .zok-standing-history .score.win{color:#087b3e!important}.zok-standing-history .score.loss{color:#c32632!important}.zok-standing-history .score.draw{color:#b28a00!important}
     `;document.head.append(style);
   }
   const d=mk('dialog','zok-standing-history'),header=mk('header'),title=mk('div'),close=mk('button','','×'),body=mk('div','zok-standing-history-body');
