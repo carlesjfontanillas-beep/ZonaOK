@@ -1,9 +1,10 @@
-name: Diagnòstic de les dues fitxes FECAPA
+name: Diagnòstic de les fitxes FECAPA
 on:
   push:
     branches: [main]
     paths:
       - '.github/workflows/jugadors-anys-diagnostic.yml'
+      - 'scripts/zonaok_jugadors_anys_diagnostic.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,5 +19,5 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install 'playwright>=1.55,<2'
       - run: python -m playwright install --with-deps chromium
-      - name: Provar exactament les dues URL
+      - name: Provar exactament les tres URL
         run: xvfb-run -a python scripts/zonaok_jugadors_anys_diagnostic.py

@@ -7,6 +7,7 @@ from zonaok_jugadors_anys import extract_year
 from zonaok_fecapa_players import chromium_context
 
 TARGETS=[
+ ("plantilla_11244","https://www.hoqueipatins.fecapa.cat/?liga=4774&vista=plantillas&filtro=11244&jugador=14801&s=41"),
  ("plantilla","https://www.hoqueipatins.fecapa.cat/?liga=4774&vista=plantillas&filtro=11169&jugador=39326&s=41"),
  ("calendari","https://www.hoqueipatins.fecapa.cat/?liga=4774&vista=calendar&filtro=11169&partido=146331&jugador=15405&s=41"),
 ]
