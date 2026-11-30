@@ -33,12 +33,19 @@ def recent_acta_final(r,now):
     if re.search(r'EN JOC|EN DIRECTE|EN DIRECTO|LIVE|PLAYING|PRIMERA PART|SEGONA PART|DESCANS',norm(r.get('status'))):return False
     return all(type(r.get(k)) is int and r[k]>=0 for k in ('homeScore','awayScore'))
 
-def targets(fixtures,standings,now=None):
+def targets(fixtures,standings,now=None,*,include_yesterday=False):
     now=now or datetime.now(timezone.utc)
     groups=standings.get('competitions',{})
     output={}
+    local=now.astimezone(MADRID)
+    yesterday=local.date()-timedelta(days=1)
+    yesterday_end=datetime.combine(yesterday,datetime.max.time(),tzinfo=MADRID)
     for r in fixtures.get('matches',[]):
-        if not isinstance(r,dict) or not current_final(r,now):continue
+        if not isinstance(r,dict):continue
+        eligible=current_final(r,now)
+        if not eligible and include_yesterday and r.get('iso')==yesterday.isoformat():
+            eligible=current_final(r,yesterday_end)
+        if not eligible:continue
         observed=stamp(r.get('finalDetectedAt') or r.get('actaCheckedAt') or r.get('lastDirecteAt') or r.get('scoreUpdatedAt'))
         if not observed or observed>now:continue
         lid=str(r.get('leagueId') or '')
@@ -57,8 +64,8 @@ def targets(fixtures,standings,now=None):
         elif output[lid] is not None:
             output[lid]=output[lid]|names if names else None
     return output
-def read_targets():
-    return targets(json.loads(Path('zonaok-tots-partits.json').read_text()),json.loads(Path('zonaok-classificacions.json').read_text()))
+def read_targets(*,include_yesterday=False):
+    return targets(json.loads(Path('zonaok-tots-partits.json').read_text()),json.loads(Path('zonaok-classificacions.json').read_text()),include_yesterday=include_yesterday)
 def main():
     result=read_targets()
     print(json.dumps({k:sorted(v) if v is not None else None for k,v in result.items()},ensure_ascii=False))
