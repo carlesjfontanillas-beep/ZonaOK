@@ -2,7 +2,7 @@
    No toca imports, estat de notificacions ni dades esportives. */
 (()=>{'use strict';
 const version='20261126-disseny1';
-function go(tab){if(tab==='players'){location.href='jugadors.html?v=20261130-jugadors-any1';return}const u=new URL('index.html',location.href);u.searchParams.set('v',version);if(tab!=='home')u.searchParams.set('tab',tab);location.href=u.href}
+function go(tab){if(tab==='players'){location.href='jugadors.html?v=20261130-categoria-propia1';return}const u=new URL('index.html',location.href);u.searchParams.set('v',version);if(tab!=='home')u.searchParams.set('tab',tab);location.href=u.href}
 function mount(){
  const mast=document.querySelector('main.app > .mast');
  if(!mast)return;
