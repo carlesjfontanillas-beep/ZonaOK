@@ -62,6 +62,12 @@ def parse_incidents(text, fixture, *, season="2026/2027", observed_at=None):
         signature = (event, block["period"], block["matchClock"], norm(team), norm(player), score)
         counts[signature] += 1
         item = {"event": event, "period": block["period"], "matchClock": block["matchClock"], "team": team[:100], "player": player[:100], "score": score[:10], "ordinal": counts[signature]}
+        # Conservar la descripció oficial i el color sense alterar l'ID del push.
+        item["description"] = desc[:180]
+        if event == "card":
+            item["cardType"] = ("blue" if any(v in label for v in ("BLAVA", "AZUL", "BLUE")) else
+                                "red" if any(v in label for v in ("VERMELLA", "ROJA", "RED")) else
+                                "yellow" if any(v in label for v in ("GROGA", "AMARILLA", "YELLOW")) else "")
         item["eventId"] = incident_id(season, fixture, item)
         item["observedAt"] = observed_at or datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
         output.append(item)
