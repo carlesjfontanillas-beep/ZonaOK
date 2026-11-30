@@ -44,27 +44,55 @@ function mount(){
  host.replaceChildren();host.hidden=true;
  const status=document.createElement('p');status.className='zok-jp-import-status zok-jp-note';status.setAttribute('role','status');status.hidden=true;
  host.closest('.zok-jp-search-line')?.after(status);
- let pending=null;
- async function loadPublished(){
+ const params=new URLSearchParams(location.search);
+ const fastCategory=params.get('fastScorers')==='1'?params.get('golejadors'):'';
+ let pending=null,fullLoaded=false,masterSnapshot=null;
+ function loadMaster(options){
+  if(masterSnapshot)return Promise.resolve(masterSnapshot);
+  try{if(fastCategory&&window.parent!==window&&typeof window.parent.ZonaOKGetScorersMaster==='function')return window.parent.ZonaOKGetScorersMaster()}catch{}
+  return fetch('imports/jugadors-master.json.gz',options).then(async response=>{
+   if(!response.ok)throw Error('HTTP '+response.status);
+   if(typeof DecompressionStream==='undefined')throw Error('Navegador sense suport gzip.');
+   return new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).json();
+  });
+ }
+ function categoryMaster(master){
+  const category=window.ZonaOKPlayerTotals.category;
+  const wanted=category({groupName:fastCategory}).key.split('|')[1];
+  const ids=new Set();
+  for(const m of Object.values(master.memberships))if(m&&m.seasonId===master.seasonId&&category(m).key.split('|')[1]===wanted)ids.add(m.playerId);
+  // Preserve all memberships and appearances for each selected player:
+  // the existing official/provisional totals must remain identical.
+  const only=(entries,player)=>Object.fromEntries(Object.entries(entries).filter(([k,v])=>ids.has(player(k,v))));
+  return {...master,players:only(master.players,k=>k),memberships:only(master.memberships,(_k,v)=>v?.playerId),matchAppearances:only(master.matchAppearances,(_k,v)=>v?.playerId)};
+ }
+ async function loadPublished(full=!fastCategory){
   status.hidden=false;status.classList.remove('zok-jp-error');status.textContent='Carregant dades reals de jugadors…';
   try{
    const options={cache:'no-cache',credentials:'same-origin'};
    // Les dues lectures independents comencen alhora. El navegador revalida
    // els fitxers i pot reutilitzar la resposta HTTP si no ha canviat.
-   const masterPromise=fetch('imports/jugadors-master.json.gz',options).then(async response=>{
-    if(!response.ok)throw Error('HTTP '+response.status);
-    if(typeof DecompressionStream==='undefined')throw Error('Navegador sense suport gzip.');
-    return new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).json();
-   });
+   const masterPromise=loadMaster(options);
+   if(!full){
+    const master=await masterPromise;masterSnapshot=master;
+    ingest(categoryMaster(master),null);
+    status.hidden=true;
+    return true;
+   }
    const catalogPromise=fetch('zonaok-tots-partits.json',options).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(c=>{if(!Array.isArray(c?.matches)||!c.matches.length)throw Error('Catàleg de partits no vàlid');return c});
    const yearsPromise=fetch('imports/jugadors-anys.json',options).then(r=>r.ok?r.json():null).then(y=>y?.schema==='zonaok-jugadors-anys-v1'&&y.source==='FECAPA'&&obj(y.years)?y.years:{}).catch(()=>({}));
    const [master,catalog,birthYears]=await Promise.all([masterPromise,catalogPromise,yearsPromise]);
-   const n=ingest(master,catalog,birthYears);
+   const n=ingest(master,catalog,birthYears);fullLoaded=true;masterSnapshot=null;
    status.textContent=n.players+' jugadors disponibles'+(n.coverageVerified?'':' · Cobertura parcial');
    return true;
   }catch(e){status.textContent=loaded?'Error de lectura · Dades anteriors conservades':'No s’han pogut carregar les dades reals. Comprova la connexió i torna a provar.';status.classList.add('zok-jp-error');return false}
  }
- window.ZonaOKRefreshPlayers=()=>{if(!pending)pending=loadPublished().finally(()=>{pending=null});return pending};
+ window.ZonaOKRefreshPlayers=()=>{if(!pending)pending=loadPublished(!fastCategory||fullLoaded).finally(()=>{pending=null});return pending};
+ window.ZonaOKEnsureFullPlayers=()=>{
+  if(fullLoaded)return Promise.resolve(true);
+  if(pending)return pending.then(ok=>ok?window.ZonaOKEnsureFullPlayers():false);
+  pending=loadPublished(true).finally(()=>{pending=null});return pending;
+ };
  window.ZonaOKRefreshPlayers();
 }
 if(document.readyState==='complete')mount();else document.addEventListener('DOMContentLoaded',mount,{once:true});
