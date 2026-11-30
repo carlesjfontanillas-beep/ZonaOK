@@ -120,9 +120,36 @@
     return raw;
   };
   const categoryCore = text => norm(text).replace(/\s+\d+$/, '').replace(/\s+(?:GRUP|GRUPO)\s+[A-Z0-9]+$/, '');
-  const competitionGroup = text => String(text || 'Categoria no informada').trim().replace(/\s+/g, ' ')
-    .replace(/\b(OR|PLATA|BRONZE)\s+\d+\b/gi, '$1')
-    .replace(/\s+(?:GRUP|GRUPO)\s+[A-Z0-9]+\b/gi, '').trim();
+  const categoryLabelOf = text => String(text || 'Categoria no informada').trim().replace(/\s+/g,' ');
+  const competitionGroup = text => categoryLabelOf(text)
+    .replace(/\s+(?:GRUP|GRUPO)\s+[A-Z0-9]+$/i,'')
+    .replace(/\b(OR|PLATA|BRONZE|BRONCE)\s+\d+$/i,'$1')
+    .replace(/\b(PB[- ]INICIACI[ÓO]|PREBENJAM[IÍ]|BENJAM[IÍ])\s+\d+$/i,'$1')
+    .replace(/\bFASE\s*(\d+)\b/gi,'FASE $1').trim();
+  const catKey = text => norm(categoryLabelOf(text)).replace(/\bFASE\s*(\d+)\b/g,'FASE $1');
+  const categorySort = (a,b) => a.localeCompare(b,'ca',{numeric:true,sensitivity:'base'});
+  function categoryChoices(rows){
+    const groups=new Map();
+    for(const row of rows){
+      const label=categoryLabelOf(row.competition),family=competitionGroup(label),key=catKey(family),groupKey=catKey(label);
+      if(!groups.has(key))groups.set(key,{label:family,key,children:new Map()});
+      if(groupKey!==key&&!groups.get(key).children.has(groupKey))groups.get(key).children.set(groupKey,label);
+    }
+    return [...groups.values()].sort((a,b)=>categorySort(a.label,b.label)).flatMap(g=>[
+      {label:g.label,key:g.key,family:g.key,kind:'family'},
+      ...[...g.children.entries()].sort((a,b)=>categorySort(a[1],b[1])).map(([key,label])=>({label,key,family:g.key,kind:'group'}))
+    ]);
+  }
+  function categoryMatches(row,query,choices,selected){
+    if(!String(query||'').trim())return true;
+    const q=catKey(query),group=catKey(row.competition),family=catKey(competitionGroup(row.competition));
+    const exact=selected&&selected.key===q?selected:choices.find(x=>x.key===q);
+    if(exact)return exact.kind==='group'?group===exact.key:family===exact.key;
+    // A typed complete name is exact, even if the group has no matches in this period.
+    if(group===q||family===q)return true;
+    if(/(?:\b(?:OR|PLATA|BRONZE|BRONCE)\s+\d+|\b(?:GRUP|GRUPO)\s+[A-Z0-9]+|\bPB INICIACIO\s+\d+)$/i.test(q))return false;
+    return group.includes(q)||family.includes(q);
+  }
   const key = r => [r.iso, r.time, norm(r.competition), norm(r.home), norm(r.away)].join('|');
   const pairsMatch = (agenda, score) => {
     if (agenda.iso !== score.iso || agenda.time !== score.time) return false;
@@ -154,7 +181,8 @@
 
   let matches = [], loadedRows = [], activePeriod = 'past', periodLoaded = false;
   let publishedAt = '', pendingLoad = null, periodTitle, periodNote, pastButton, liveButton, upcomingButton;
-  let panel, navButton, clubFilter, categoryFilter, competitionFilter, content, counter, status, missingActaButton;
+  let panel, navButton, clubFilter, categoryFilter, content, counter, status, missingActaButton;
+  let availableCategories=[], selectedCategory=null;
   let onlyMissingActa = false;
   const adminAllowed = () => window.ZonaOKAdminDevice?.allowed() === true;
   const recentActaUrl = row => window.ZonaOKActaLinks?.savedUrl(row)||window.ZonaOKActes?.url(row,row.leagueId||'live')||'';
@@ -263,7 +291,6 @@
     matches = rowsInPeriod(loadedRows, activePeriod);
     updateClubOptions();
     updateCategoryOptions();
-    updateCompetitionOptions();
     renderCards();
   }
 
@@ -424,39 +451,43 @@
   function setSuggestions(input, values) { input._zokOptions=[...new Set(values)]; input._zokDraw?.(); }
   const queryMatches = (value, query) => !query || norm(value).includes(norm(query));
 
-  function updateCategoryOptions() {
-    const chosen = categoryFilter.value;
-    const selectedClub = clubFilter.value;
-    const selectedCompetition = competitionFilter.value;
-    const categories = [...new Set(matches.filter(r => (!selectedClub ||
-      queryMatches(teamLabel(r.home,teamKey(r.home,r.homeLogo,r,'home'),r,'home'),selectedClub) ||
-      queryMatches(teamLabel(r.away,teamKey(r.away,r.awayLogo,r,'away'),r,'away'),selectedClub)) &&
-      queryMatches(competitionGroup(r.competition),selectedCompetition))
-      .map(r => String(r.competition || 'Categoria no informada')))]
-      .sort((a, b) => a.localeCompare(b, 'ca', {sensitivity: 'base'}));
-    setSuggestions(categoryFilter, categories);
-    categoryFilter.value = chosen;
+  function mountCategorySuggestions(input) {
+    const wrap=make('div','zok-suggest-wrap'),menu=make('div','zok-suggestions zok-category-suggestions');
+    menu.setAttribute('role','listbox');input.parentNode.insertBefore(wrap,input);wrap.append(input,menu);
+    let suppress=false;
+    const draw=()=>{
+      const q=String(input.value||'').trim()?catKey(input.value):'';
+      const families=new Set(availableCategories.filter(x=>!q||x.key.includes(q)).map(x=>x.family));
+      const options=availableCategories.filter(x=>!q||(families.has(x.family)&&(x.kind==='family'||x.key.includes(q)||x.family.includes(q))));
+      menu.replaceChildren(...options.map(option=>{
+        const button=make('button',option.kind==='family'?'zok-category-family':'zok-category-group',option.label);
+        button.type='button';button.setAttribute('role','option');button.setAttribute('aria-selected',String(selectedCategory?.key===option.key));
+        button.addEventListener('mousedown',e=>e.preventDefault());
+        button.addEventListener('click',()=>{selectedCategory=option;input.value=option.label;suppress=true;menu.classList.remove('open');renderCards();});
+        return button;
+      }));
+      menu.classList.toggle('open',!suppress&&document.activeElement===input&&options.length>0);
+    };
+    input.addEventListener('focus',()=>{suppress=false;draw()});
+    input.addEventListener('click',()=>{suppress=false;draw()});
+    input.addEventListener('input',()=>{suppress=false;selectedCategory=null;draw();renderCards()});
+    input.addEventListener('keydown',e=>{if(e.key==='Escape'){suppress=true;menu.classList.remove('open')}});
+    input.addEventListener('blur',()=>setTimeout(()=>menu.classList.remove('open'),130));input._zokDraw=draw;
   }
-
-  function updateCompetitionOptions() {
-    const selectedClub = clubFilter.value;
-    const competitions = [...new Map(matches.filter(r => (!selectedClub ||
-      queryMatches(teamLabel(r.home,teamKey(r.home,r.homeLogo),r,'home'),selectedClub) ||
-      queryMatches(teamLabel(r.away,teamKey(r.away,r.awayLogo),r,'away'),selectedClub)) &&
-      (queryMatches(r.competition,categoryFilter.value)))
-      .map(r => {const label=competitionGroup(r.competition);return [norm(label),label];})).values()]
-      .sort((a,b)=>a.localeCompare(b,'ca',{sensitivity:'base'}));
-    setSuggestions(competitionFilter, competitions);
+  function updateCategoryOptions(){
+    const club=clubFilter.value;
+    availableCategories=categoryChoices(matches.filter(r=>!club||
+      ['home','away'].some(side=>queryMatches(teamLabel(r[side],teamKey(r[side],r[side+'Logo'],r,side),r,side),club))));
+    categoryFilter._zokDraw?.();
   }
 
   function renderCards() {
-    const club = clubFilter.value, category = categoryFilter.value, competition=competitionFilter.value;
+    const club = clubFilter.value, category = categoryFilter.value;
     syncMissingActa();
     const selected = matches.filter(r =>
       (!onlyMissingActa || (!/^OK\s*LIGA(?:\s|$)/.test(norm(r.competition)) && !recentActaUrl(r) && !/^\d{3,10}$/.test(String(r.matchId||r.idp||'').trim()))) &&
       (!club || queryMatches(teamLabel(r.home,teamKey(r.home,r.homeLogo),r,'home'),club) || queryMatches(teamLabel(r.away,teamKey(r.away,r.awayLogo),r,'away'),club)) &&
-      queryMatches(r.competition, category) &&
-      queryMatches(competitionGroup(r.competition),competition));
+      categoryMatches(r,category,availableCategories,selectedCategory));
     counter.textContent = `${selected.length} ${selected.length === 1 ? 'partit' : 'partits'}`;
     content.replaceChildren();
     if (!selected.length) {
@@ -560,6 +591,10 @@
       #${ID} .zok-suggest-wrap{position:relative;min-width:0}
       #${ID} .zok-suggestions{display:none;position:absolute;z-index:30;top:calc(100% + 4px);left:0;right:0;max-height:220px;overflow:auto;padding:4px;border:1px solid #7597b0;border-radius:10px;background:#183d5b;box-shadow:0 8px 24px #001522aa}
       #${ID} .zok-suggestions.open{display:grid}
+      #${ID} .zok-category-suggestions{min-width:min(280px,86vw);left:auto;right:0;max-height:min(350px,48vh)}
+      #${ID} .zok-category-suggestions button.zok-category-family{font-weight:850;color:#fbc252}
+      #${ID} .zok-category-suggestions button.zok-category-group{font-weight:400;padding-left:22px}
+      #${ID} .zok-category-suggestions button[aria-selected=true]{background:#2869c7}
       #${ID} .zok-suggestions button{padding:9px 10px;border:0;border-radius:7px;background:transparent;color:#fff;text-align:left;font:inherit;font-size:12px;cursor:pointer}
       #${ID} .zok-suggestions button:hover,#${ID} .zok-suggestions button:focus{background:#2869c7;outline:0}
       #${ID} .zok-recent-period{font-size:12px;color:#b3cee1;margin:7px 0 14px}
@@ -635,22 +670,17 @@
     clubFilter.type = 'search'; clubFilter.placeholder = 'Tots els clubs'; clubFilter.setAttribute('list','zok-results-clubs');
     clubFilter.setAttribute('aria-label', 'Filtra els resultats per club');
     clubLabel.append(clubFilter); mountSuggestions(clubFilter);
-    const categoryLabel = make('label', '', 'Categoria');
+    const categoryLabel = make('label', '', 'Competició / Categories');
     categoryFilter = make('input');
-    categoryFilter.type='search'; categoryFilter.placeholder='Totes les categories'; categoryFilter.setAttribute('list','zok-results-categories');
-    categoryFilter.setAttribute('aria-label', 'Filtra els resultats per categoria');
-    categoryLabel.append(categoryFilter); mountSuggestions(categoryFilter);
-    const competitionLabel = make('label', '', 'Competició');
-    competitionFilter = make('input');
-    competitionFilter.type='search'; competitionFilter.placeholder='Totes les competicions'; competitionFilter.setAttribute('list','zok-results-competitions');
-    competitionFilter.setAttribute('aria-label', 'Filtra els resultats per competició');
-    competitionLabel.append(competitionFilter); mountSuggestions(competitionFilter);
+    categoryFilter.type='search'; categoryFilter.placeholder='Totes les competicions';
+    categoryFilter.setAttribute('aria-label','Filtra per competició o grup');
+    categoryLabel.append(categoryFilter); mountCategorySuggestions(categoryFilter);
     missingActaButton = make('button','zok-recent-admin-filter','⌕ Sense acta');
     missingActaButton.type='button';missingActaButton.hidden=true;
     missingActaButton.setAttribute('aria-label','Mostra només els partits sense acta');
     missingActaButton.setAttribute('aria-pressed','false');
     missingActaButton.onclick=()=>{if(!adminAllowed()||activePeriod!=='past')return;onlyMissingActa=!onlyMissingActa;renderCards();};
-    filterRow.append(clubLabel, categoryLabel, competitionLabel, missingActaButton);
+    filterRow.append(clubLabel, categoryLabel, missingActaButton);
     new MutationObserver(()=>{const was=onlyMissingActa;syncMissingActa();if(was!==onlyMissingActa&&periodLoaded)renderCards();}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
     content = make('div', 'cards');
     status = make('p', 'zok-recent-stamp', '');
@@ -691,12 +721,10 @@
         panel.hidden = true;
       }
     }, true);
-    clubFilter.addEventListener('input', () => { updateCompetitionOptions(); updateCategoryOptions(); renderCards(); });
-    categoryFilter.addEventListener('input', () => { updateCompetitionOptions(); renderCards(); });
-    competitionFilter.addEventListener('input', () => { updateCategoryOptions(); renderCards(); });
+    clubFilter.addEventListener('input', () => { updateCategoryOptions(); renderCards(); });
   }
 
-  if(typeof module!=='undefined'&&module.exports){module.exports={rowsInPeriod,mergeLiveIds};return}
+  if(typeof module!=='undefined'&&module.exports){module.exports={rowsInPeriod,mergeLiveIds,categoryChoices,categoryMatches};return}
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', install, {once: true});
   else install();
 })();
