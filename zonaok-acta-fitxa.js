@@ -37,8 +37,10 @@ function open(row,url){
  const official=el('a','zok-af-official','Acta FECAPA ↗');official.href=id.url;official.target='_blank';official.rel='noopener noreferrer';
  const close=button('×',()=>d.close(),'zok-af-close');close.setAttribute('aria-label','Tancar acta');head.append(label,official,close);
  const body=el('div','zok-af-body'),top=el('div','zok-af-top'),tabs=el('div','zok-af-tabs'),content=el('div','zok-af-content');body.append(top,tabs,content);d.append(head,body);document.body.append(d);
- let current='Resum',loading=true,model=matchData(id,row,null,null,null);
- const names=['Resum','Jugadors','Incidències','Arbitratge'];const controls=names.map(n=>button(n,()=>{current=n;render()},''));
+ let current='Resum',loading=true,model=matchData(id,row,null,null,null),archive=null,archiveState='idle';
+ const hasTimeline=['4774','4775'].includes(id.leagueId);
+ function loadTimeline(){if(!hasTimeline||archiveState==='loading'||!root.ZonaOKLiveIncidents?.readArchive)return;archiveState='loading';root.ZonaOKLiveIncidents.readArchive(model.fixture,id.leagueId,id.matchId).then(result=>{archive=result;archiveState='ready';}).catch(()=>{archiveState='error';}).finally(()=>{if(d.open&&current==='Incidències')render()});}
+ const names=['Resum','Jugadors','Incidències','Arbitratge'];const controls=names.map(n=>button(n,()=>{current=n;if(n==='Incidències')loadTimeline();render()},''));
  tabs.append(...controls);
  function render(){
   const {fixture:f,sides,details}=model,home=f.home||'Local',away=f.away||'Visitant';
@@ -72,10 +74,15 @@ function open(row,url){
     for(const a of sides[side]){const tr=el('tr'),name=el('td','zok-af-player-cell'),category=el('td','zok-af-category',a.playerCategory||'');name.append(playerLink(a));const tags=[[a.position==='goalkeeper','P','Porter'],[a.captain,'C','Capità'],[a.startingFive,'5i','Cinc inicial']].filter(x=>x[0]);if(tags.length){const flags=el('span','zok-af-player-flags',tags.map(x=>x[1]).join(' · '));flags.title=tags.map(x=>x[2]).join(' · ');flags.setAttribute('aria-label',flags.title);name.append(flags)}tr.append(el('td','',fmt(a.shirtNumber)),category,name,el('td','',fmt(a.stats?.goals)));for(const k of [...Object.keys(colors),...extra.map(x=>x[0])])tr.append(el('td','',fmt(a.stats?.[k])));tb.append(tr)}t.append(tb);const wrap=el('div','zok-af-table-scroll');wrap.append(t);content.append(wrap)
    }
   }else if(current==='Incidències'){
-   content.append(el('h3','','Gols, targetes i faltes'));
-   const list=[...sides.home,...sides.away].filter(a=>['goals',...Object.keys(colors)].some(k=>int(a.stats?.[k])&&a.stats[k]>0));
-   for(const a of list){const r=el('div','zok-af-event'),vals=el('div','');r.append(playerLink(a));if(a.stats.goals>0)vals.append(el('b','',a.stats.goals+' gols'));for(const k of Object.keys(colors))if(a.stats[k]>0){vals.append(icon(k),el('span','',fmt(a.stats[k])))}r.append(vals);content.append(r)}
-   if(!list.length)content.append(el('p','zok-af-muted','No hi ha incidències individuals importades.'));
+   if(hasTimeline){
+    const title=el('h3','','Cronologia del partit');content.append(title);
+    if(archive){const at=new Date(archive.observedAt);content.append(el('p','zok-af-muted','Última lectura FECAPA: '+(isNaN(at.getTime())?'—':at.toLocaleString('ca-ES',{timeZone:'Europe/Madrid',dateStyle:'short',timeStyle:'short'}))+' · '+(archive.incidents?.length||0)+' incidències registrades.'));const timeline=el('div','zok-li-list');content.append(timeline);root.ZonaOKLiveIncidents?.renderTimeline(timeline,archive,f);if(!archive.incidents?.length)content.append(el('p','zok-af-muted','No hi ha incidències detallades en la lectura conservada.'));}
+    else content.append(el('p','zok-af-muted',archiveState==='loading'?'Carregant l’historial del directe…':archiveState==='error'?'No s’ha pogut llegir l’historial del directe.':'No hi ha historial del directe guardat per a aquest partit.'));
+   }
+   content.append(el('h3','',hasTimeline?'Resum de l’acta oficial':'Gols, targetes i faltes'));
+   let count=0;
+   for(const side of ['home','away']){const list=sides[side].filter(a=>['goals',...Object.keys(colors)].some(k=>int(a.stats?.[k])&&a.stats[k]>0));if(!list.length)continue;count+=list.length;const section=el('div','zok-af-incident-team');section.dataset.side=side;section.append(el('h4','',(side==='home'?'LOCAL · ':'VISITANT · ')+(side==='home'?home:away)));for(const a of list){const r=el('div','zok-af-event'),vals=el('div','');r.append(playerLink(a));if(a.stats.goals>0)vals.append(el('b','',a.stats.goals+(a.stats.goals===1?' gol':' gols')));for(const k of Object.keys(colors))if(a.stats[k]>0){vals.append(icon(k),el('span','',fmt(a.stats[k])))}r.append(vals);section.append(r)}content.append(section)}
+   if(!count)content.append(el('p','zok-af-muted','No hi ha incidències individuals importades.'));
    if(int(details.fouls?.home)||int(details.fouls?.away))content.append(el('p','zok-af-muted','Recompte de faltes a la capçalera.'));
   }else{
    addFacts(content,'Equip arbitral',[['Àrbitre 1',h.referee1],['Àrbitre 2',h.referee2],['Àrbitre auxiliar',h.assistantReferee],['Cronometrador',h.timekeeper],['Delegat de pista',h.rinkDelegate],['Delegat FCP',h.federationDelegate],['Delegat d’acta',h.reportDelegate]]);
