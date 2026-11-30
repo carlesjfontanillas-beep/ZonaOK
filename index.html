@@ -1377,7 +1377,7 @@ window.ZonaOKStateTeamName=(function makeResolver(table,fixtures){
  const finish=()=>{txt('Daurat fosc: primers  |  Blau: segons  |  Granat: 4 millors tercers  |  Ordre: posició, PTS/PJ i GF/GC',margin,568,8);txt('Pàgina '+(pages.length+1),W-90,568,8);pages.push(cmds.join('\n')+'\n');};
  start();
  result.rows.forEach((r,i)=>{const team=wrap(r.team,34),group=wrap(r.group+(r.position==null?'':' · '+r.position+'è'),43),h=Math.max(24,team.length*10+group.length*9+5);if(y+h>550){finish();start();}
- const color=r.tier==='first'?'0.388 0.294 0.137':r.tier==='second'?'0.129 0.286 0.400':r.tier==='third'?'0.329 0.176 0.286':i%2?'0.93 0.96 0.98':'1 1 1',ink=r.tier==='first'?'1 0.882 0.631':r.tier==='second'?'0.925 0.961 1':r.tier==='third'?'0.973 0.894 0.933':'0.08 0.15 0.22';rect(margin,y,total,h,color);if(r.favorite)rect(margin,y,3,h,'0.80 0.55 0.10');
+ const color=r.tier==='first'?'0.235 0.220 0.180':r.tier==='second'?'0.125 0.224 0.294':r.tier==='third'?'0.220 0.188 0.263':i%2?'0.93 0.96 0.98':'1 1 1',ink=r.tier==='first'?'0.953 0.898 0.776':r.tier==='second'?'0.890 0.929 0.961':r.tier==='third'?'0.933 0.890 0.929':'0.08 0.15 0.22';rect(margin,y,total,h,color);if(r.favorite)rect(margin,y,3,h,'0.80 0.55 0.10');
  const vals=[r.rank==null?'-':String(r.rank),'',fmt(r.coef,3),fmt(r.goalCoef,3),fmt(r.pj),fmt(r.pg),fmt(r.pe),fmt(r.pp),fmt(r.pts),fmt(r.gf),fmt(r.gc),fmt(r.dg)];let x=margin;vals.forEach((v,j)=>{if(j===1){team.forEach((line,k)=>txt(line,x+4,y+10+k*10,8.5,!!r.tier||r.favorite,ink));group.forEach((line,k)=>txt(line,x+4,y+10+team.length*10+k*9,7,false,ink));}else txt(v,x+4,y+12,8,!!r.tier||r.favorite,ink);x+=widths[j]});y+=h;});
  finish();
  const objs=['','<< /Type /Catalog /Pages 2 0 R >>','', '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'];
@@ -1408,9 +1408,9 @@ window.ZonaOKStateTeamName=(function makeResolver(table,fixtures){
 .zok-ranking-table th:nth-child(2),.zok-ranking-table td:nth-child(2){text-align:left;min-width:124px;width:160px;max-width:180px;white-space:normal;overflow-wrap:anywhere;position:sticky;left:var(--rank-width);z-index:1;box-shadow:2px 0 0 #52738a55}
 .zok-ranking-table th:first-child,.zok-ranking-table th:nth-child(2){z-index:4;background:#214966}
 .zok-ranking-table td:nth-child(3){color:#fbc252;font-weight:750}
-.zok-ranking-table tbody tr.zok-ranking-first td{background:#634b23;color:#ffe1a1;border-bottom-color:#8c713d;font-weight:800}
-.zok-ranking-table tbody tr.zok-ranking-second td{background:#214966;color:#ecf5ff;border-bottom-color:#52738a;font-weight:800}
-.zok-ranking-table tbody tr.zok-ranking-third td{background:#542d49;color:#f8e4ee;border-bottom-color:#80536e;font-weight:800}
+.zok-ranking-table tbody tr.zok-ranking-first td{background:#3c382e;color:#f3e5c6;border-bottom-color:#555044;font-weight:800}
+.zok-ranking-table tbody tr.zok-ranking-second td{background:#20394b;color:#e3edf5;border-bottom-color:#3c5262;font-weight:800}
+.zok-ranking-table tbody tr.zok-ranking-third td{background:#383043;color:#eee3ed;border-bottom-color:#51465c;font-weight:800}
 .zok-ranking-table tr.zok-ranking-favorite td{font-weight:850}
 .zok-ranking-table tr.zok-ranking-favorite td:first-child{box-shadow:inset 4px 0 #fbc252}
 .zok-ranking-team-link{display:block;appearance:none;-webkit-appearance:none;width:100%;border:0;background:none;color:inherit;padding:0;margin:0;font:inherit;font-weight:inherit;text-align:left;text-decoration:underline;text-underline-offset:2px;white-space:normal;overflow-wrap:anywhere;cursor:pointer}.zok-ranking-team-link:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:3px}
