@@ -6,7 +6,7 @@ from urllib.parse import urlparse,parse_qs
 from playwright.async_api import async_playwright
 from zonaok_jugadors_anys import extract_year
 from zonaok_jugadors_auto import url, numeric
-from zonaok_fecapa_players import chromium_context
+from zonaok_fecapa_unificat import chromium_context, ROOT
 
 ROSTER_TARGET="https://www.hoqueipatins.fecapa.cat/?liga=4774&vista=plantillas&filtro=11244"
 TARGETS=[
@@ -79,11 +79,43 @@ async def probe(ctx,label,target,roster=False):
  except Exception as e:
     print(json.dumps({'probe':label,'error':type(e).__name__}),flush=True);return False
  finally:await page.close()
+async def check_portal(ctx):
+    """Normal landing page used by the existing Agenda/Directe collector."""
+    page=await ctx.new_page()
+    try:
+        r=await page.goto(ROOT,wait_until="domcontentloaded",timeout=30000)
+        if not r or not r.ok:
+            print(json.dumps({"portalReady":False,"http":r.status if r else None}),flush=True)
+            return False
+        for _ in range(20):
+            info=await page.evaluate("""()=>{
+                const normal=!!document.querySelector('#sidgad-seccion-partidos,#sidgad-season-selector,.sidgad-liga-team-selector,.sidgad-liga-grupo');
+                const challenge=!!document.querySelector('#challenge-form,#cf-challenge-running,script[src*="/cdn-cgi/challenge-platform/"]');
+                return {normal,challenge};
+            }""")
+            if info["normal"] and not info["challenge"]:
+                print(json.dumps({"portalReady":True,"http":r.status}),flush=True)
+                return True
+            if info["challenge"]:
+                print(json.dumps({"portalReady":False,"reason":"access_challenge","http":r.status}),flush=True)
+                return False
+            await asyncio.sleep(.5)
+        print(json.dumps({"portalReady":False,"reason":"no_official_content","http":r.status}),flush=True)
+        return False
+    except Exception as e:
+        print(json.dumps({"portalReady":False,"reason":type(e).__name__}),flush=True)
+        return False
+    finally:
+        await page.close()
+
 async def main():
  parser=argparse.ArgumentParser();parser.add_argument('--roster-only',action='store_true');args=parser.parse_args()
  async with async_playwright() as pw:
     browser,ctx=await chromium_context(pw)
     try:
+        if not await check_portal(ctx):
+            print(json.dumps({'examples':0,'readable':0,'reason':'portal_unavailable'}),flush=True)
+            return
         roster_ok=await probe(ctx,'plantilla_base',ROSTER_TARGET,roster=True)
         print(json.dumps({'rosterLinkFound':roster_ok}),flush=True)
         if args.roster_only:return

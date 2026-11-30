@@ -17,14 +17,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install 'playwright>=1.55,<2'
+      - run: python -m pip install 'playwright>=1.55,<2' 'jsonschema>=4.23,<5'
       - run: python -m playwright install --with-deps chromium
-      - name: Comprovar la plantilla i, manualment, fins a cinc fitxes
-        env:
-          EVENT: ${{ github.event_name }}
-        run: |
-          if [ "$EVENT" = push ]; then
-            xvfb-run -a python scripts/zonaok_jugadors_anys_diagnostic.py --roster-only
-          else
-            xvfb-run -a python scripts/zonaok_jugadors_anys_diagnostic.py
-          fi
+      - name: Provar el mateix lector d'Agenda i En directe amb un màxim de cinc fitxes
+        run: xvfb-run -a python scripts/zonaok_jugadors_anys_diagnostic.py
