@@ -64,3 +64,9 @@
   .zok-favorites-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));flex-direction:unset}
   .zok-favorites-scope-note{grid-column:1/-1}
 }
+
+/* Three persistent actions; only the selected scope is gold. */
+.zok-favorites-app .zok-favorites-three-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;align-items:stretch}
+.zok-favorites-app .zok-favorites-three-actions button{min-width:0;width:100%;min-height:42px;padding:8px 4px;line-height:1.2;font-size:clamp(10px,2.9vw,13px);white-space:normal}
+.zok-favorites-app .zok-favorites-three-actions button[aria-pressed="true"]{background:#ffc454!important;color:#102b43!important;border-color:#ffc454!important;box-shadow:none!important}
+.zok-favorites-app .zok-favorites-three-actions button:disabled{opacity:.55;cursor:default}

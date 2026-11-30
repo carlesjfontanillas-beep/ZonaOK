@@ -21,6 +21,7 @@
     search: document.getElementById('favorites-search'),
     clear: document.getElementById('favorites-clear'),
     scope: document.getElementById('favorites-scope-toggle'),
+    scopeAll: document.getElementById('favorites-scope-all'),
     scopeNote: document.getElementById('favorites-scope-note')
   };
   const catalogOnly = !nodes.groups && !!document.getElementById('zok-push-settings');
@@ -380,8 +381,10 @@
     const matchingClubs = new Set(query ? catalog.clubs.filter(club => norm(club).includes(query)).map(norm) : []);
     if (query) for (const [alias,club] of catalog.clubNameLookup) if (alias.includes(query)) matchingClubs.add(norm(club));
     const hasClubScope = selected.clubs.some(club => catalog.clubs.includes(club));
-    nodes.scope.hidden = !hasClubScope;
-    nodes.scope.textContent = showAllOptions ? 'Limita a clubs marcats' : 'Mostra totes les opcions';
+    const allActive = showAllOptions || !hasClubScope;
+    nodes.scope.disabled = !hasClubScope;
+    nodes.scope.setAttribute('aria-pressed',String(!allActive));
+    nodes.scopeAll.setAttribute('aria-pressed',String(allActive));
     nodes.scopeNote.textContent = hasClubScope && !showAllOptions
       ? 'Equips, categories i competicions filtrats pels clubs marcats. Les seleccions desades es conserven.'
       : hasClubScope ? 'Mostrant totes les opcions; les seleccions desades es conserven.'
@@ -562,7 +565,11 @@
   }
   nodes.search.addEventListener('input', render);
   nodes.scope.addEventListener('click', () => {
-    showAllOptions = !showAllOptions;
+    showAllOptions = false;
+    render();
+  });
+  nodes.scopeAll.addEventListener('click', () => {
+    showAllOptions = true;
     render();
   });
   nodes.clear.addEventListener('click', () => {
