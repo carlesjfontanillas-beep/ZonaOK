@@ -531,6 +531,9 @@ async def collect(args) -> dict:
                         live_priority.append(league)
                     elif pending_final:
                         pending_dates[league]=max(str(row.get("iso","")),pending_dates.get(league,""))
+            from zonaok_live_finals import read_targets
+            outstanding=[league for league in read_targets() if league in ids]
+            live_priority=list(dict.fromkeys(outstanding+live_priority))
             priority=live_priority+[
                 league for league,_ in sorted(pending_dates.items(),key=lambda item:item[1],reverse=True)
                 if league not in live_priority

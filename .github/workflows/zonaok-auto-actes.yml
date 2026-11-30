@@ -3,7 +3,6 @@ on:
   push:
     branches: [main]
     paths:
-      - '.github/workflows/zonaok-auto-actes.yml'
       - 'scripts/zonaok_actes_recovery_only.py'
       - 'scripts/zonaok_agenda_dates_review.py'
   workflow_dispatch:
@@ -25,7 +24,8 @@ on:
         type: boolean
         default: true
   schedule:
-    - cron: '13,43 * * * *'
+    - cron: '0 3 * * *'
+      timezone: Europe/Madrid
 permissions:
   contents: write
   actions: write
@@ -52,6 +52,7 @@ jobs:
         shell: bash
         env:
           REQUEST_SCOPE: ${{ inputs.scope || 'full' }}
+          REQUEST_EVENT: ${{ github.event_name }}
         run: |
           python - <<'PY'
           import hashlib,json,os
@@ -69,7 +70,9 @@ jobs:
           scoreless_review_pending=bool(agenda_report.get("unresolvedWithoutResultCount",0))
           script_sha=hashlib.sha256(Path("scripts/zonaok_agenda_dates_review.py").read_bytes()).hexdigest()
           agenda_code_current=agenda_report.get("reviewScriptSha")==script_sha
-          if os.environ["REQUEST_SCOPE"]=="agenda_dates" or not agenda_done or not agenda_code_current:
+          if os.environ["REQUEST_EVENT"]=="schedule":
+              window="recent"
+          elif os.environ["REQUEST_SCOPE"]=="agenda_dates" or not agenda_done or not agenda_code_current:
               window="agenda_dates"
               paths[window]=str(agenda)
           elif os.environ["REQUEST_SCOPE"] in ("october","september"):
@@ -237,6 +240,10 @@ jobs:
               exit 0
             fi
           else
+            if ! python -c 'from datetime import datetime; from zoneinfo import ZoneInfo; raise SystemExit(0 if 3 <= datetime.now(ZoneInfo("Europe/Madrid")).hour < 6 else 1)'; then
+              echo "Repàs fora de la finestra nocturna: no encadenar més lots ara."
+              exit 0
+            fi
             if [ ! -f "$RUNNER_TEMP/actes-contingut.log" ]; then exit 0; fi
             if ! python - <<'PY'
           import json,os,sys

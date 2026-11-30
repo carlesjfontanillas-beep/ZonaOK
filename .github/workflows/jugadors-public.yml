@@ -3,12 +3,11 @@ on:
   push:
     branches: [main]
     paths:
-      - '.github/workflows/jugadors-public.yml'
       - 'scripts/zonaok_jugadors_incremental.py'
       - 'scripts/zonaok_jugadors_blocks.py'
   schedule:
-    - cron: '17 2,6 * * *'
-    - cron: '17 0,1,4,5,7,22 * * *'
+    - cron: '0 2 * * *'
+      timezone: Europe/Madrid
   pull_request:
     branches: [main]
     paths:
@@ -43,6 +42,19 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install 'playwright>=1.55,<2' 'jsonschema>=4.23,<5'
       - run: python -m unittest discover -s tests -p 'test_jugadors*.py' -v
+  validate-scheduling:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'playwright>=1.55,<2' 'jsonschema>=4.23,<5'
+      - run: python -m unittest discover -s tests -p 'test_*.py' -v
   update:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: tests
@@ -55,7 +67,7 @@ jobs:
       cancel-in-progress: false
       queue: max
     env:
-      MODE: ${{ inputs.mode || (github.event_name == 'schedule' && github.event.schedule == '17 2,6 * * *' && 'auto' || 'stats') }}
+      MODE: ${{ inputs.mode || (github.event_name == 'schedule' && 'auto' || 'stats') }}
     steps:
       - uses: actions/checkout@v4
         with:

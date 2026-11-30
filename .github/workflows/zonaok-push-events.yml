@@ -32,14 +32,46 @@ on:
         options: [directe, agenda]
         default: directe
   schedule:
-    - cron: '0,5,10,15,20,25,30,35,40,45,50,55 * * * *'
+    - cron: '0 6 * * *'
+      timezone: Europe/Madrid
+    - cron: '0 0-5,7-23 * * *'
+      timezone: Europe/Madrid
+    - cron: '5,10,15,20,25,30,35,40,45,50,55 * * * *'
 
 permissions:
   contents: read
   id-token: write
 
 jobs:
+  schedule-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      run: ${{ steps.gate.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+        if: github.event_name == 'schedule'
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        if: github.event_name == 'schedule'
+        with:
+          python-version: '3.12'
+      - name: Comprovar finestra d'Agenda abans de preparar avisos
+        id: gate
+        env:
+          EVENT: ${{ github.event_name }}
+          GITHUB_EVENT_SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          if [ "$EVENT" != schedule ]; then
+            echo 'run=true' >> "$GITHUB_OUTPUT"
+          else
+            python scripts/zonaok_schedule_gate.py --mode push
+          fi
   avisos:
+    needs: schedule-gate
+    if: needs.schedule-gate.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -254,7 +286,8 @@ jobs:
 
   idp-nacional:
     # Independent dels avisos: sense dependències ni cancel·lació d'altres jobs.
-    if: ${{ (github.event_name == 'schedule' || github.event_name == 'push') || inputs.test_scenario == 'scheduled_now' || (inputs.test_scenario == 'production' && inputs.event_source == 'directe') }}
+    needs: schedule-gate
+    if: ${{ needs.schedule-gate.outputs.run == 'true' && ((github.event_name == 'schedule' || github.event_name == 'push') || inputs.test_scenario == 'scheduled_now' || (inputs.test_scenario == 'production' && inputs.event_source == 'directe')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 18
     permissions:

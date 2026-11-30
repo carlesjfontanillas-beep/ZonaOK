@@ -144,8 +144,45 @@ def directe_followup_count(path: Path, now: datetime) -> int:
     return count
 
 
+def push_window_count(path: Path, now: datetime) -> int:
+    """Inclou finals recents per no perdre els avisos de final de partit."""
+    local = now.astimezone(MADRID)
+    count = 0
+    for row in read_matches(path):
+        status = str(row.get("status") or "")
+        if re.search(r"AJORN|APLAZ|SUSP[EÈ]|SUSPEND|CANCEL|ANUL", status, re.I):
+            continue
+        try:
+            start = datetime.strptime(
+                f"{row.get('iso', '')} {row.get('time', '')}", "%Y-%m-%d %H:%M"
+            ).replace(tzinfo=MADRID)
+        except (ValueError, TypeError):
+            continue
+        elapsed = local - start
+        explicitly_live = bool(re.search(r"EN JOC|EN DIRECTE|EN JUEGO|LIVE|PLAYING", status, re.I))
+        if -DIRECTE_LEAD <= elapsed <= WINDOW or (
+            WINDOW < elapsed <= timedelta(hours=24)
+            and explicitly_live and not FINAL_STATUS.search(status)
+        ):
+            count += 1
+    return count
+
+
 def should_run(mode: str, cron: str, now: datetime, matches: Path) -> tuple[bool, str]:
     local = now.astimezone(MADRID)
+    if mode == "agenda" and cron == "0 5 * * *":
+        return True, "daily_agenda_05_madrid"
+    if mode == "push":
+        if cron == "0 6 * * *":
+            return True, "daily_push_06_madrid"
+        try:
+            doc = json.loads(matches.read_text(encoding="utf-8"))
+            if not isinstance(doc.get("matches"), list) or not doc["matches"]:
+                raise ValueError("catàleg buit o invàlid")
+        except (OSError, ValueError, AttributeError, TypeError):
+            return True, "catalogue_unavailable_fail_open"
+        count = push_window_count(matches, now)
+        return bool(count), f"push_window:{count}"
     if mode == "agenda":
         expected = expected_local_hours(cron, now)
         # Match the intended slot, not the actual minute: delayed jobs still run.
@@ -187,7 +224,7 @@ def should_run(mode: str, cron: str, now: datetime, matches: Path) -> tuple[bool
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--mode", choices=("agenda", "directe", "actes", "classificacions"), required=True)
+    parser.add_argument("--mode", choices=("agenda", "directe", "actes", "classificacions", "push"), required=True)
     parser.add_argument("--schedule", default=os.environ.get("GITHUB_EVENT_SCHEDULE", ""))
     parser.add_argument("--matches", type=Path, default=Path("zonaok-tots-partits.json"))
     args = parser.parse_args()
