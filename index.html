@@ -1447,12 +1447,23 @@ window.ZonaOKStateTeamName=(function makeResolver(table,fixtures){
     const actions=el('div','zok-team-quick-actions');
     const add=(label,icon,run)=>{const b=el('button','',icon+' '+label);b.type='button';b.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();run()});actions.append(b)};
     add('Classificació','🏆',()=>window.ZonaOKOpenFilteredStandings?.(fav.category,league));
-    add('Golejadors','⚽',()=>league?openFavoriteFecapaDialog('GOLEJADORS · '+fav.category,{liga:league,vista:'estadisticas'}):openFavoriteFecapaDialog('GOLEJADORS · '+fav.category,{}, {pending:'No s’ha pogut identificar la lliga FECAPA d’aquest equip.'}));
+    add('Golejadors','⚽',()=>window.ZonaOKOpenScorers?.(fav.category));
     add(playerName.split(/\s+/)[0],'👤',()=>league?openFavoriteFecapaDialog('PLANTILLA · '+fav.category,{liga:league,vista:'plantillas'}):openFavoriteFecapaDialog('PLANTILLA · '+fav.category,{}, {pending:'No s’ha pogut identificar la lliga FECAPA d’aquest equip.'}));
     add('Rànquing','📊',()=>openFavoriteRanking(league,fav));
     box.append(actions);
   }
   window.ZonaOKAppendFavoriteTeamActions=appendFavoriteTeamActions;
+  window.ZonaOKOpenScorers=category=>{
+    if(!category)return;
+    const previous=document.querySelector('dialog.zok-scorers-dialog');if(previous?.open)previous.close();
+    const d=el('dialog','zok-scorers-dialog'),head=el('header','zok-scorers-head'),title=el('strong','','⚽ GOLEJADORS'),close=el('button','','×'),frame=el('iframe');
+    d.setAttribute('aria-label','Golejadors de '+category);close.type='button';close.setAttribute('aria-label','Tancar golejadors');close.onclick=()=>d.close();
+    head.append(title,close);frame.title='Golejadors de '+category;const url=new URL('jugadors.html',document.baseURI);url.searchParams.set('v','20261130-golejadors1');url.searchParams.set('golejadors',category);frame.src=url.href;
+    d.append(head,frame);document.body.append(d);
+    if(!document.getElementById('zok-scorers-style')){const style=el('style');style.id='zok-scorers-style';style.textContent='.zok-scorers-dialog{box-sizing:border-box;width:min(96vw,640px);max-width:96vw;height:min(88dvh,780px);max-height:88dvh;padding:0;margin:auto;overflow:hidden;border:1px solid #52738a;border-radius:16px;background:#102e47;color:#edf5fc}.zok-scorers-dialog[open]{display:flex;flex-direction:column}.zok-scorers-dialog::backdrop{background:#031321bc}.zok-scorers-head{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px solid #35516b;color:#fbc252;flex:none}.zok-scorers-head button{width:36px;height:36px;border:1px solid #52738a;border-radius:10px;background:#214762;color:#fff;font-size:23px;padding:0}.zok-scorers-dialog iframe{display:block;width:100%;min-height:0;flex:1;border:0;background:#102e47}';document.head.append(style);}
+    d.addEventListener('close',()=>d.remove(),{once:true});d.showModal();close.focus();
+  };
+
   function teamSide(name,row,sideKey){
     const label=window.ZonaOKStateTeamName?.(name,row,sideKey)??name;
     const side=el('div','side'),crest=el('div','crest');
