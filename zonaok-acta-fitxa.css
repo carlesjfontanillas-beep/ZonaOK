@@ -46,3 +46,11 @@
 @media(max-height:500px) and (orientation:landscape){
   .zok-af-dialog:not(.zok-prediction-dialog){--zok-acta-safe-top:max(18px,calc(env(safe-area-inset-top,0px) + 10px));--zok-acta-safe-bottom:max(12px,env(safe-area-inset-bottom,0px))}
 }
+
+/* Incidències de l'acta: resum separat per equips, coherent amb el directe. */
+.zok-af-incident-team{margin:10px 0 15px;min-width:0}
+.zok-af-incident-team h4{font-size:12px;line-height:1.3;margin:0 0 5px;color:#a7d6fa;overflow-wrap:anywhere}
+.zok-af-incident-team[data-side=away] h4{color:#ffe1ad}
+.zok-af-incident-team[data-side=home] .zok-af-event{background:#173c57;border-left:3px solid #83bdea}
+.zok-af-incident-team[data-side=away] .zok-af-event{background:#38372f;border-right:3px solid #e8bb73}
+.zok-af-incident-team .zok-af-player{min-width:0}
