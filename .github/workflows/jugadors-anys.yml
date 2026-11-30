@@ -6,31 +6,57 @@ on:
       - '.github/workflows/jugadors-anys.yml'
       - 'scripts/zonaok_jugadors_anys.py'
   schedule:
-    - cron: '43 3 1 * *'
+    - cron: '43 * * * *'
   workflow_dispatch:
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: zonaok-jugadors-anys
   cancel-in-progress: false
 jobs:
   import:
     runs-on: ubuntu-latest
-    timeout-minutes: 285
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
           fetch-depth: 0
+      - name: Comprovar si hi ha una importació mensual o un bloc pendent
+        id: gate
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          from datetime import datetime,timezone
+          p=Path('imports/jugadors-anys.json')
+          d=json.loads(p.read_text()) if p.exists() else {}
+          clock=datetime.now(timezone.utc)
+          current=d.get('cycleMonth')==clock.strftime('%Y-%m')
+          next_at=d.get('nextRunAt')
+          due=not next_at or datetime.fromisoformat(next_at)<=clock
+          run=not current or (d.get('pending',0)>0 and due)
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f: print('run='+str(run).lower(),file=f)
+          print('Bloc necessari:',run)
+          PY
       - uses: actions/setup-python@v5
+        if: steps.gate.outputs.run == 'true'
         with:
           python-version: '3.12'
-      - run: python -m pip install 'playwright>=1.55,<2' 'jsonschema>=4.23,<5'
-      - run: python -m unittest discover -s tests -p test_jugadors_anys.py -v
-      - run: python -m playwright install --with-deps chromium
-      - name: Recuperar anys pendents de FECAPA
-        run: xvfb-run -a python scripts/zonaok_jugadors_anys.py --master imports/jugadors-master.json.gz --output imports/jugadors-anys.json --budget-minutes 240
-      - name: Publicar només el fitxer independent d'anys
+      - if: steps.gate.outputs.run == 'true'
+        run: python -m pip install 'playwright>=1.55,<2' 'jsonschema>=4.23,<5'
+      - if: steps.gate.outputs.run == 'true'
+        run: python -m unittest discover -s tests -p test_jugadors_anys.py -v
+      - if: steps.gate.outputs.run == 'true'
+        run: python -m playwright install --with-deps chromium
+      - name: Recuperar un bloc d'anys pendents de FECAPA
+        if: steps.gate.outputs.run == 'true'
+        run: xvfb-run -a python scripts/zonaok_jugadors_anys.py --master imports/jugadors-master.json.gz --output imports/jugadors-anys.json --budget-minutes 20 --block-size 100
+      - name: Publicar el bloc abans de continuar
+        if: steps.gate.outputs.run == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -38,7 +64,7 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -- imports/jugadors-anys.json
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m 'Actualitza anys de naixement verificats de FECAPA'
+          git commit -m 'Actualitza un bloc dels anys de naixement FECAPA'
           for attempt in 1 2 3 4 5; do
             git fetch origin main
             git rebase origin/main
@@ -46,3 +72,11 @@ jobs:
             sleep "$attempt"
           done
           exit 1
+      - name: Activar automàticament el bloc següent
+        if: steps.gate.outputs.run == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if python -c "import json,sys; d=json.load(open('imports/jugadors-anys.json')); sys.exit(0 if d.get('ready',0)>0 and not d.get('blocked') else 1)"; then
+            gh workflow run jugadors-anys.yml --ref main
+          fi

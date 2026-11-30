@@ -1,7 +1,8 @@
 import sys,unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
-from zonaok_jugadors_anys import plan, calendar_targets, valid_year, tokens
+from datetime import datetime, timedelta, timezone
+from zonaok_jugadors_anys import plan, calendar_targets, valid_year, tokens, extract_year, eligible_block, record_retry
 class BirthYearsTest(unittest.TestCase):
     def setUp(self):
         self.master={"seasonId":"41","players":{"1":{},"2":{"birthYear":2014},"3":{},"4":{},"5":{"birthYearConflict":True},"6":{}},"memberships":{},"matchAppearances":{}}
@@ -19,3 +20,23 @@ class BirthYearsTest(unittest.TestCase):
         self.assertFalse(valid_year("2014"))
         self.assertFalse(valid_year(0))
         self.assertEqual(tokens("Àlex Test"),tokens("TEST ALEX"))
+
+    def test_exact_birth_field(self):
+        self.assertEqual(extract_year("19/03/2001"),2001)
+        self.assertEqual(extract_year("2014-02-01"),2014)
+        self.assertIsNone(extract_year("25"))
+        self.assertIsNone(extract_year("—"))
+    def test_block_limit_resume_and_retry(self):
+        clock=datetime(2026,11,30,tzinfo=timezone.utc)
+        pending=[(str(i),{}) for i in range(1,206)]
+        retries={"1":{"count":3,"nextAt":clock.isoformat()}}
+        record_retry(retries,"2",clock)
+        batch,ready,delayed,deferred=eligible_block(pending,retries,clock)
+        self.assertEqual((len(batch),ready,deferred),(100,203,1))
+        self.assertEqual(batch[0][0],"3")
+        self.assertEqual(delayed,clock+timedelta(hours=1))
+        self.assertEqual(eligible_block(pending,retries,clock+timedelta(hours=1))[1],204)
+        record_retry(retries,"2",clock,blocked=True)
+        self.assertEqual(retries["2"]["count"],1)
+        done={pid:2014 for pid,_ in batch}
+        self.assertEqual(len([pid for pid,_ in pending if pid not in done]),105)

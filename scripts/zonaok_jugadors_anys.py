@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """Independent monthly FECAPA birth-year import; no full dates or inferred ages."""
 import argparse, asyncio, gzip, json, re, time, unicodedata
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlencode
-from zonaok_jugadors_auto import PROFILE_DIAG, BASE, numeric, url, open_page, save
+from zonaok_jugadors_auto import BASE, numeric, url, open_page, save
 
 SCHEMA="zonaok-jugadors-anys-v1"
+BLOCK_SIZE=100
+MAX_ATTEMPTS=3
+RETRY_HOURS=1
 
 def valid_year(value):
     return type(value) is int and 1900<=value<=datetime.now(timezone.utc).year
@@ -29,6 +32,35 @@ def plan(master,years,without):
         result.append((pid,choices[0]))
     return sorted(result,key=lambda x:int(x[0]))
 
+
+def extract_year(value):
+    text=str(value or "").strip()
+    match=re.fullmatch(r"(?:\d{1,2}[/.-]\d{1,2}[/.-])?((?:19|20)\d{2})",text)
+    if not match:
+        match=re.fullmatch(r"((?:19|20)\d{2})-\d{2}-\d{2}",text)
+    year=int(match.group(1)) if match else None
+    return year if valid_year(year) else None
+
+def eligible_block(pending,retries,clock,limit=BLOCK_SIZE):
+    ready=[]; delayed=[]; deferred=0
+    for pid,member in pending:
+        attempt=retries.get(pid,{})
+        if attempt.get("count",0)>=MAX_ATTEMPTS:
+            deferred+=1
+            continue
+        try: next_at=datetime.fromisoformat(attempt.get("nextAt",""))
+        except (ValueError,TypeError): next_at=clock
+        if next_at>clock:delayed.append(next_at);continue
+        ready.append((pid,member))
+    ready.sort(key=lambda item:(retries.get(item[0],{}).get("count",0),int(item[0])))
+    return ready[:limit],len(ready),min(delayed,default=None),deferred
+
+def record_retry(retries,pid,clock,blocked=False):
+    old=retries.get(pid,{})
+    # Portal-wide blocking is not a failed player lookup.
+    count=old.get("count",0)+(0 if blocked else 1)
+    retries[pid]={"count":count,"nextAt":(clock+timedelta(hours=RETRY_HOURS)).isoformat()}
+
 def calendar_targets(master):
     result={}
     for a in master.get("matchAppearances",{}).values():
@@ -48,18 +80,27 @@ async def read_page(ctx,target,master,pid,m):
         expected={tokens(n) for n in [p.get("name"),*p.get("nameVariants",[])] if n}
         last=None;stable=0
         for _ in range(10):
-            data=await page.evaluate(PROFILE_DIAG,{"league":league,"team":team,"season":season})
-            if data.get("ready"):
-                actual=await page.locator(".sidgad-player-hero-card .sidgad-player-name-compact").first.inner_text(timeout=3000)
-                if tokens(actual) not in expected:return "retry",None
-                year=data.get("fields",{}).get("birthYear")
-                signature=(year,data.get("labelCounts",{}).get("birthYear",0))
+            # Exact official fields shown by FECAPA's player overlay.
+            data=await page.evaluate("""()=>{
+              const active=document.querySelector('#sidgad-player-overlay.sidgad-activo');
+              if(!active)return null;
+              const name=active.querySelector('#sidgad-player-name');
+              const birth=active.querySelector('#sidgad-player-birth');
+              if(!name||!name.getClientRects().length)return null;
+              return {name:name.innerText.trim(),birth:birth&&birth.getClientRects().length?birth.innerText.trim():null};
+            }""")
+            if data and data.get("name"):
+                if tokens(data["name"]) not in expected:return "retry",None
+                raw=data.get("birth")
+                signature=(raw,data["name"])
                 stable=stable+1 if signature==last else 1
                 last=signature
                 if stable>=3:
-                    if valid_year(year):return "verified",year
-                    if data.get("labelCounts",{}).get("birthYear",0):return "retry",None
-                    return "not_available",None
+                    year=extract_year(raw)
+                    if year:return "verified",year
+                    # Only explicit unavailable values qualify; missing fields are retried.
+                    if raw is not None and re.fullmatch(r"[-–—]+|N/?D|N/?A|No disponible|No informat",raw,re.I):
+                        return "not_available",None
             await page.wait_for_timeout(650)
         return "retry",None
     except Exception as error:
@@ -78,10 +119,17 @@ async def read_one(ctx,master,pid,m,calendar):
         if other=="retry" or status=="retry":return "retry",None
     return status,year
 
-def checkpoint(path,master,years,without):
-    save(path,{"schema":SCHEMA,"source":"FECAPA","years":years,"checkedWithoutYear":sorted(without,key=int),
-               "checkedAt":datetime.now(timezone.utc).isoformat(),
-               "pending":len(plan(master,years,without))})
+def checkpoint(path,master,years,without,retries,cycle,blocked=False):
+    clock=datetime.now(timezone.utc)
+    pending=plan(master,years,without)
+    _,ready,delayed,deferred=eligible_block(pending,retries,clock)
+    next_at=(clock+timedelta(hours=RETRY_HOURS)) if blocked else (clock if ready else delayed)
+    state={"schema":SCHEMA,"source":"FECAPA","years":years,"checkedWithoutYear":sorted(without,key=int),
+           "checkedAt":clock.isoformat(),"cycleMonth":cycle,"retries":retries,
+           "pending":len(pending)-deferred,"deferred":deferred,"ready":0 if blocked else ready,
+           "nextRunAt":next_at.isoformat() if next_at else None,"blocked":blocked}
+    save(path,state)
+    return state
 
 async def run(a):
     with gzip.open(a.master,"rt",encoding="utf-8") as f:master=json.load(f)
@@ -90,11 +138,16 @@ async def run(a):
     if prior.get("schema")!=SCHEMA or prior.get("source")!="FECAPA":raise ValueError("invalid_previous")
     years=prior["years"];without=set(prior["checkedWithoutYear"])
     if not all(numeric(k) and valid_year(v) for k,v in years.items()) or not all(numeric(k) for k in without):raise ValueError("invalid_previous_values")
-    pending=plan(master,years,without);calendar=calendar_targets(master)
-    attempted=added=missing=retry=0;blocked=False;unconfirmed=set()
-    if pending:
+    clock=datetime.now(timezone.utc);cycle=clock.strftime("%Y-%m")
+    retries=prior.get("retries",{}) if prior.get("cycleMonth")==cycle else {}
+    if not isinstance(retries,dict):raise ValueError("invalid_retry_state")
+    pending=plan(master,years,without)
+    block,_,_,_=eligible_block(pending,retries,clock,a.block_size)
+    attempted=added=missing=retry=0;blocked=False
+    if block:
         from playwright.async_api import async_playwright
         from zonaok_fecapa_players import chromium_context
+        calendar=calendar_targets(master)
         async with async_playwright() as pw:
             browser,ctx=await chromium_context(pw)
             deadline=time.monotonic()+a.budget_minutes*60
@@ -102,35 +155,35 @@ async def run(a):
                 async def bounded(pid,m):
                     try:return await asyncio.wait_for(read_one(ctx,master,pid,m,calendar),timeout=min(110,max(1,deadline-time.monotonic())))
                     except asyncio.TimeoutError:return "retry",None
-                for i in range(0,len(pending),2):
+                for i in range(0,len(block),2):
                     if time.monotonic()+10>=deadline:break
-                    batch=pending[i:i+2]
+                    batch=block[i:i+2]
                     results=await asyncio.gather(*(bounded(pid,m) for pid,m in batch))
                     for (pid,_),(status,value) in zip(batch,results):
                         attempted+=1
                         if status=="verified" and valid_year(value):
-                            years.setdefault(pid,value);added+=1
+                            years.setdefault(pid,value);retries.pop(pid,None);added+=1
                         elif status=="not_available":
-                            unconfirmed.add(pid);missing+=1
+                            without.add(pid);retries.pop(pid,None);missing+=1
                         else:
                             retry+=1
                             if status=="blocked":blocked=True
-                    # Do not mark missing players as processed before the source has yielded real years.
-                    if years:without.update(unconfirmed)
-                    if attempted%20==0 or blocked:checkpoint(a.output,master,years,without)
-                    if blocked or (attempted>=40 and not years):break
+                            record_retry(retries,pid,datetime.now(timezone.utc),status=="blocked")
+                    if attempted%10==0 or blocked:checkpoint(a.output,master,years,without,retries,cycle,blocked)
+                    if blocked:break
             finally:
                 await ctx.close();await browser.close()
-    if attempted or not a.output.exists():checkpoint(a.output,master,years,without)
-    print(json.dumps({"eligible":len(pending),"attempted":attempted,"added":added,"withoutYear":missing,"retry":retry,"remaining":len(plan(master,years,without)),"blocked":blocked,"totalYears":len(years)}))
+    state=checkpoint(a.output,master,years,without,retries,cycle,blocked)
+    print(json.dumps({"eligible":len(pending),"attempted":attempted,"added":added,"withoutYear":missing,"retry":retry,"remaining":state["pending"],"deferred":state["deferred"],"ready":state["ready"],"blocked":blocked,"totalYears":len(years)}))
 
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--master",type=Path,required=True)
     parser.add_argument("--output",type=Path,required=True)
-    parser.add_argument("--budget-minutes",type=int,default=240)
+    parser.add_argument("--budget-minutes",type=int,default=20)
+    parser.add_argument("--block-size",type=int,default=BLOCK_SIZE)
     args=parser.parse_args()
-    if not 1<=args.budget_minutes<=270:parser.error("invalid budget")
+    if not 1<=args.budget_minutes<=30 or not 1<=args.block_size<=BLOCK_SIZE:parser.error("invalid block")
     asyncio.run(run(args))
 
 if __name__=="__main__":main()
