@@ -1,0 +1,65 @@
+#!/usr/bin/env python3
+"""Read-only diagnostic of the two user-provided official FECAPA profile URLs."""
+import asyncio,json,re
+from urllib.parse import urlparse,parse_qs
+from playwright.async_api import async_playwright
+from zonaok_jugadors_anys import extract_year
+from zonaok_fecapa_players import chromium_context
+
+TARGETS=[
+ ("plantilla","https://www.hoqueipatins.fecapa.cat/?liga=4774&vista=plantillas&filtro=11169&jugador=39326&s=41"),
+ ("calendari","https://www.hoqueipatins.fecapa.cat/?liga=4774&vista=calendar&filtro=11169&partido=146331&jugador=15405&s=41"),
+]
+SCAN=r"""()=>{
+ const fields=[...document.querySelectorAll('[id*="player-birth"],[id*="jugador-nacimiento"],[id*="player-name"]')];
+ const birth=document.querySelector('#sidgad-player-birth');
+ const overlay=document.querySelector('#sidgad-player-overlay');
+ const compact=document.querySelector('.sidgad-player-hero-card');
+ const exactLinks=[...document.querySelectorAll('a[href]')].filter(a=>{try{return new URL(a.href,location.href).searchParams.has('jugador')}catch{return false}});
+ return {birthValue:birth?.textContent?.trim()||'',overlay:!!overlay,
+   overlayClass:overlay?.className||'',compact:!!compact,fieldIds:[...new Set(fields.map(e=>e.id))].slice(0,20),
+   anchors:document.querySelectorAll('a[href]').length,playerLinks:exactLinks.length,
+   frames:document.querySelectorAll('iframe').length,tables:document.querySelectorAll('table').length,
+   bodyLength:document.body?.innerText?.length||0};
+}"""
+async def probe(ctx,label,target):
+ page=await ctx.new_page()
+ network={}
+ def response(r):
+    u=urlparse(r.url)
+    if u.hostname in ('www.hoqueipatins.fecapa.cat','hoqueipatins.fecapa.cat','sidgad.cloud','sidgad.es','www.sidgad.es'):
+        key=f'{u.hostname}:{r.request.resource_type}:{r.status}'
+        network[key]=network.get(key,0)+1
+ page.on('response',response)
+ try:
+    r=await page.goto(target,wait_until='domcontentloaded',timeout=25000)
+    print(json.dumps({'probe':label,'http':r.status if r else None,'queryMatches':parse_qs(urlparse(page.url).query)==parse_qs(urlparse(target).query)}),flush=True)
+    found=False
+    for wait in (3,7,10):
+        await asyncio.sleep(wait)
+        summaries=[]
+        for frame in page.frames:
+            u=urlparse(frame.url)
+            if u.hostname not in ('www.hoqueipatins.fecapa.cat','hoqueipatins.fecapa.cat','sidgad.cloud','sidgad.es','www.sidgad.es') and frame!=page.main_frame:continue
+            try:
+                data=await frame.evaluate(SCAN)
+                year=extract_year(data.pop('birthValue',''))
+                # Never print names, birth dates, or per-player personal values.
+                data.update(host=u.hostname,main=frame==page.main_frame,yearReadable=year is not None)
+                summaries.append(data)
+                found=found or year is not None
+            except Exception:continue
+        print(json.dumps({'probe':label,'frames':summaries,'yearReadable':found,'network':network}),flush=True)
+        if found:break
+    return found
+ except Exception as e:
+    print(json.dumps({'probe':label,'error':type(e).__name__}),flush=True);return False
+ finally:await page.close()
+async def main():
+ async with async_playwright() as pw:
+    browser,ctx=await chromium_context(pw)
+    try:
+        results=await asyncio.gather(*(probe(ctx,label,url) for label,url in TARGETS))
+        print(json.dumps({'examples':len(results),'readable':sum(results)}),flush=True)
+    finally:await ctx.close();await browser.close()
+if __name__=='__main__':asyncio.run(main())
