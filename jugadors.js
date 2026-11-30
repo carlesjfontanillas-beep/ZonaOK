@@ -34,25 +34,46 @@ const FILTERS=[
 ];
 const filterUI=new Map();
 const positionOptions=[{value:'field',label:'Pista'},{value:'goalkeeper',label:'Porter'}];
-// Nom de competició, no de grup: la fitxa conserva groupName intacte.
-function competitionLabel(m){
- const raw=String(m.groupName||m.leagueName||'').trim();
- const label=window.ZonaOKPlayerTotals.category(m).label;
- return label.replace(/(\bPB[- ]INICIACI[ÓO])\s+\d+$/i,'$1').replace(/\bFASE\s*(\d+)\b/gi,'FASE $1').trim()||raw;
+/* Filtre jeràrquic: família seleccionable i grup exacte. */
+function zokCategoryLabel(value){return String(value||'Categoria no informada').trim().replace(/\s+/g,' ');}
+function zokCategoryKey(value){return zokCategoryLabel(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,' ').trim().toUpperCase().replace(/\bFASE\s*(\d+)\b/g,'FASE $1');}
+function zokCategoryFamily(value){return zokCategoryLabel(value).replace(/\s+(?:GRUP|GRUPO)\s+[A-Z0-9]+$/i,'').replace(/\b(OR|PLATA|BRONZE|BRONCE)\s+\d+$/i,'$1').replace(/\b(PB[- ]INICIACI[ÓO]|PREBENJAM[IÍ]|BENJAM[IÍ])\s+\d+$/i,'$1').replace(/\bFASE\s*(\d+)\b/gi,'FASE $1').trim();}
+function zokCategoryChoices(values){
+ const families=new Map(),sort=(a,b)=>a.localeCompare(b,'ca',{numeric:true,sensitivity:'base'});
+ for(const raw of values){const label=zokCategoryLabel(raw),family=zokCategoryFamily(label),fk=zokCategoryKey(family),key=zokCategoryKey(label);
+  if(!families.has(fk))families.set(fk,{label:family,key:fk,children:new Map()});
+  if(key!==fk&&!families.get(fk).children.has(key))families.get(fk).children.set(key,label);
+ }
+ return [...families.values()].sort((a,b)=>sort(a.label,b.label)).flatMap(f=>[
+  {label:f.label,value:f.label,key:f.key,family:f.key,kind:'family'},
+  ...[...f.children.entries()].sort((a,b)=>sort(a[1],b[1])).map(([key,label])=>({label,value:label,key,family:f.key,kind:'group'}))
+ ]);
 }
+function zokCategoryMatches(value,query,choices){
+ if(!String(query||'').trim())return true;
+ const q=zokCategoryKey(query),group=zokCategoryKey(value),family=zokCategoryKey(zokCategoryFamily(value)),exact=choices.find(x=>x.key===q);
+ if(exact)return exact.kind==='group'?group===q:family===q;
+ if(group===q||family===q)return true;
+ if(/(?:\b(?:OR|PLATA|BRONZE|BRONCE)\s+\d+|\b(?:GRUP|GRUPO)\s+[A-Z0-9]+|\bPB INICIACIO\s+\d+)$/i.test(q))return false;
+ return group.includes(q)||family.includes(q);
+}
+function zokCategorySearch(choices,query){
+ if(!String(query||'').trim())return choices;
+ const q=zokCategoryKey(query),families=new Set(choices.filter(x=>x.key.includes(q)).map(x=>x.family));
+ return choices.filter(x=>families.has(x.family)&&(x.kind==='family'||x.key.includes(q)||x.family.includes(q)));
+}
+function competitionLabel(m){return zokCategoryLabel(m.groupName||m.leagueName||'Competició '+m.leagueId);}
 function filterValue(m,key){return key==='competition'?competitionLabel(m):m[key]}
-function competitionChoices(rows){
- const values=new Map();
- for(const m of rows){const label=competitionLabel(m),key=D.norm(label);if(key&&!values.has(key))values.set(key,label)}
- return choiceList([...values.values()]);
-}
+function competitionChoices(rows){return zokCategoryChoices(rows.map(competitionLabel));}
 function matchesFilter(id,value){
  const state=filterUI.get(id),q=D.norm(state.input.value||'');
  if(!q)return true;
- if(state.selected!==null)return id==='jp-category'?D.norm(value)===D.norm(state.selected):String(value??'')===state.selected;
+ if(id==='jp-category')return zokCategoryMatches(value,state.selected??state.input.value,allCategoryOptions);
+ if(state.selected!==null)return String(value??'')===state.selected;
  const label=id==='jp-position'?(positionOptions.find(x=>x.value===value)?.label||''):String(value??'');
  return q.split(/\s+/).every(w=>D.norm(label).includes(w));
 }
+let allCategoryOptions=[];
 function choiceList(values){
  return [...new Set(values.filter(v=>typeof v==='string'&&v.trim()))].sort((a,b)=>a.localeCompare(b,'ca',{sensitivity:'base'})).map(value=>({value,label:value}));
 }
@@ -62,12 +83,12 @@ function closeFilter(state){
 }
 function drawFilter(state,showAll=false){
  const q=showAll?'':D.norm(state.input.value||'');
- const matches=state.options.filter(o=>!q||q.split(/\s+/).every(w=>D.norm(o.label).includes(w)));
- const shown=matches.slice(0,40);
+ const matches=state.id==='jp-category'?zokCategorySearch(state.options,showAll?'':state.input.value):state.options.filter(o=>!q||q.split(/\s+/).every(w=>D.norm(o.label).includes(w)));
+ const shown=state.id==='jp-category'?matches:matches.slice(0,40);
  const choices=[{value:'',label:state.placeholder},...shown];
  state.menu.replaceChildren();state.index=-1;state.input.removeAttribute('aria-activedescendant');
  choices.forEach((o,i)=>{
-  const b=el('button','',o.label);b.type='button';b.id=state.id+'-option-'+i;b.setAttribute('role','option');
+  const b=el('button',o.kind?'zok-category-'+o.kind:'',o.label);b.type='button';b.id=state.id+'-option-'+i;b.setAttribute('role','option');
   b.setAttribute('aria-selected',String(state.selected===o.value||(!state.input.value&&!o.value)));
   b.addEventListener('pointerdown',e=>e.preventDefault());
   b.addEventListener('mousedown',e=>e.preventDefault());
@@ -75,7 +96,7 @@ function drawFilter(state,showAll=false){
   state.menu.append(b);
  });
  if(!matches.length&&q)state.menu.append(el('p','zok-jp-filter-hint','Cap opció coincideix.'));
- if(matches.length>40)state.menu.append(el('p','zok-jp-filter-hint','Escriu més lletres per afinar la cerca.'));
+ if(matches.length>40&&state.id!=='jp-category')state.menu.append(el('p','zok-jp-filter-hint','Escriu més lletres per afinar la cerca.'));
  const open=document.activeElement===state.input;
  state.menu.classList.toggle('open',open);state.input.setAttribute('aria-expanded',String(open));
 }
@@ -117,6 +138,7 @@ function filterOptions(resetInvalid=false){
  team.options=choiceList(clubRows.map(m=>m.teamName));
  if(resetInvalid&&team.input.value&&!clubRows.some(m=>matchesFilter(team.id,m.teamName)))clearFilter(team);
  const teamRows=clubRows.filter(m=>matchesFilter(team.id,m.teamName));
+ allCategoryOptions=competitionChoices(D.memberships);
  category.options=competitionChoices(teamRows);
  if(resetInvalid&&category.input.value&&!teamRows.some(m=>matchesFilter(category.id,competitionLabel(m))))clearFilter(category);
  position.options=positionOptions;

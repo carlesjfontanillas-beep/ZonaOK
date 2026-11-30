@@ -235,6 +235,9 @@ body.zok-ui-home .zok-ui-home-section .section-head{margin-bottom:6px!important}
 .zok-standing-filters .zok-suggest-wrap{position:relative;min-width:0}
 .zok-standing-filters .zok-suggestions{display:none;position:absolute;z-index:30;top:calc(100% + 4px);left:0;right:0;max-height:220px;overflow:auto;padding:4px;border:1px solid #7597b0;border-radius:10px;background:#183d5b;box-shadow:0 8px 24px #001522aa}
 .zok-standing-filters .zok-suggestions.open{display:grid}
+#standing-category-filter-suggestions{min-width:min(280px,86vw);left:auto;right:0;max-height:min(350px,48vh)}
+.zok-standing-filters .zok-suggestions button.zok-category-family{font-weight:850;color:#fbc252}
+.zok-standing-filters .zok-suggestions button.zok-category-group{font-weight:400;padding-left:22px}
 .zok-standing-filters .zok-suggestions button{padding:9px 10px;border:0;border-radius:7px;background:transparent;color:#fff;text-align:left;font:inherit;font-size:12px;cursor:pointer}
 .zok-standing-filters .zok-suggestions button:hover,.zok-standing-filters .zok-suggestions button[aria-selected="true"]{background:#2869c7}
 @media(max-width:350px){.zok-standing-filters{grid-template-columns:minmax(0,1fr)}}
@@ -503,8 +506,7 @@ body.zok-ui-home main.app > .keyline > #data-label{display:none}
     <div id="standings-filters" class="zok-standing-filters" hidden>
       <div class="zok-standing-scope zok-scope-switch" role="group" aria-label="Àmbit de les classificacions"><button type="button" id="standing-favorites" aria-pressed="true">★ Equips favorits</button><button type="button" id="standing-all" aria-pressed="false">Totes</button></div>
       <label for="standing-club-filter">Club<input type="search" id="standing-club-filter" placeholder="Tots els clubs" aria-label="Filtra la classificació per club" autocomplete="off" spellcheck="false"></label>
-      <label for="standing-category-filter">Categoria<input type="search" id="standing-category-filter" placeholder="Totes les categories" aria-label="Filtra la classificació per categoria" autocomplete="off" spellcheck="false"></label>
-      <label for="standing-competition-filter">Competició<input type="search" id="standing-competition-filter" placeholder="Totes les competicions" aria-label="Filtra la classificació per competició" autocomplete="off" spellcheck="false"></label>
+      <label for="standing-category-filter">Competició/Categoria<input type="search" id="standing-category-filter" placeholder="Totes les competicions" aria-label="Filtra la classificació per competició o grup" autocomplete="off" spellcheck="false"></label>
     </div>
     <p id="zonaok-classificacions-status" class="helper" hidden role="status" aria-live="polite"></p>
     <div id="results-list" class="cards"></div>
@@ -2090,7 +2092,36 @@ function zonaokStandingCategory(value){const name=String(value||'').trim();retur
 function zonaokStandingQueryMatches(value,query){
   const q=normalize(query);return !q||normalize(value).includes(q);
 }
+/* Filtre jeràrquic: família seleccionable i grup exacte. */
+function zokCategoryLabel(value){return String(value||'Categoria no informada').trim().replace(/\s+/g,' ');}
+function zokCategoryKey(value){return zokCategoryLabel(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,' ').trim().toUpperCase().replace(/\bFASE\s*(\d+)\b/g,'FASE $1');}
+function zokCategoryFamily(value){return zokCategoryLabel(value).replace(/\s+(?:GRUP|GRUPO)\s+[A-Z0-9]+$/i,'').replace(/\b(OR|PLATA|BRONZE|BRONCE)\s+\d+$/i,'$1').replace(/\b(PB[- ]INICIACI[ÓO]|PREBENJAM[IÍ]|BENJAM[IÍ])\s+\d+$/i,'$1').replace(/\bFASE\s*(\d+)\b/gi,'FASE $1').trim();}
+function zokCategoryChoices(values){
+ const families=new Map(),sort=(a,b)=>a.localeCompare(b,'ca',{numeric:true,sensitivity:'base'});
+ for(const raw of values){const label=zokCategoryLabel(raw),family=zokCategoryFamily(label),fk=zokCategoryKey(family),key=zokCategoryKey(label);
+  if(!families.has(fk))families.set(fk,{label:family,key:fk,children:new Map()});
+  if(key!==fk&&!families.get(fk).children.has(key))families.get(fk).children.set(key,label);
+ }
+ return [...families.values()].sort((a,b)=>sort(a.label,b.label)).flatMap(f=>[
+  {label:f.label,value:f.label,key:f.key,family:f.key,kind:'family'},
+  ...[...f.children.entries()].sort((a,b)=>sort(a[1],b[1])).map(([key,label])=>({label,value:label,key,family:f.key,kind:'group'}))
+ ]);
+}
+function zokCategoryMatches(value,query,choices){
+ if(!String(query||'').trim())return true;
+ const q=zokCategoryKey(query),group=zokCategoryKey(value),family=zokCategoryKey(zokCategoryFamily(value)),exact=choices.find(x=>x.key===q);
+ if(exact)return exact.kind==='group'?group===q:family===q;
+ if(group===q||family===q)return true;
+ if(/(?:\b(?:OR|PLATA|BRONZE|BRONCE)\s+\d+|\b(?:GRUP|GRUPO)\s+[A-Z0-9]+|\bPB INICIACIO\s+\d+)$/i.test(q))return false;
+ return group.includes(q)||family.includes(q);
+}
+function zokCategorySearch(choices,query){
+ if(!String(query||'').trim())return choices;
+ const q=zokCategoryKey(query),families=new Set(choices.filter(x=>x.key.includes(q)).map(x=>x.family));
+ return choices.filter(x=>families.has(x.family)&&(x.kind==='family'||x.key.includes(q)||x.family.includes(q)));
+}
 function zonaokStandingSuggestions(input,values){
+  const hierarchical=input.id==='standing-category-filter';
   if(!input._zokStandingSuggest){
     const wrap=mk('div','zok-suggest-wrap'),menu=mk('div','zok-suggestions');
     menu.id=input.id+'-suggestions';menu.setAttribute('role','listbox');
@@ -2101,15 +2132,17 @@ function zonaokStandingSuggestions(input,values){
     const choose=value=>{input.value=value;input.dispatchEvent(new Event('input',{bubbles:true}));suppressed=true;close();if(document.activeElement!==input)input.focus()};
     const draw=()=>{
       active=-1;input.removeAttribute('aria-activedescendant');
-      const filtered=items.filter(v=>zonaokStandingQueryMatches(v,input.value)).slice(0,40);
+      const filtered=hierarchical?zokCategorySearch(items,input.value):items.filter(v=>zonaokStandingQueryMatches(v,input.value)).slice(0,40);
       menu.replaceChildren(...filtered.map((value,i)=>{
-        const b=mk('button','',value);b.type='button';b.id=menu.id+'-'+i;b.tabIndex=-1;b.setAttribute('role','option');b.setAttribute('aria-selected','false');
-        b.addEventListener('mousedown',e=>e.preventDefault());b.addEventListener('click',()=>choose(value));return b;
+        const label=hierarchical?value.label:value;
+        const b=mk('button',hierarchical?'zok-category-'+value.kind:'',label);b.type='button';b.id=menu.id+'-'+i;b.tabIndex=-1;b.setAttribute('role','option');b.setAttribute('aria-selected','false');
+        b.addEventListener('mousedown',e=>e.preventDefault());b.addEventListener('click',()=>choose(label));return b;
       }));
       const open=!suppressed&&document.activeElement===input&&filtered.length>0;
       menu.classList.toggle('open',open);input.setAttribute('aria-expanded',String(open));
     };
     input.addEventListener('focus',()=>{if(!suppressed)draw()});
+    input.addEventListener('click',()=>{suppressed=false;draw()});
     input.addEventListener('input',()=>{suppressed=false;draw()});
     input.addEventListener('blur',()=>{setTimeout(()=>{if(document.activeElement!==input)close();suppressed=false},160)});
     input.addEventListener('keydown',e=>{
@@ -2124,14 +2157,14 @@ function zonaokStandingSuggestions(input,values){
     });
     input._zokStandingSuggest=next=>{items=next;draw()};
   }
-  input._zokStandingSuggest([...new Set(values)].filter(Boolean).sort((a,b)=>a.localeCompare(b,'ca',{sensitivity:'base'})));
+  input._zokStandingSuggest(hierarchical?values:[...new Set(values)].filter(Boolean).sort((a,b)=>a.localeCompare(b,'ca',{sensitivity:'base'})));
 }
 let standingScope='favorites';
 function setStandingScope(scope,clear=false){
   standingScope=scope==='all'?'all':'favorites';
   document.getElementById('standing-favorites')?.setAttribute('aria-pressed',String(standingScope==='favorites'));
   document.getElementById('standing-all')?.setAttribute('aria-pressed',String(standingScope==='all'));
-  if(clear)for(const id of ['standing-club-filter','standing-category-filter','standing-competition-filter'])document.getElementById(id).value='';
+  if(clear)for(const id of ['standing-club-filter','standing-category-filter'])document.getElementById(id).value='';
 }
 
 /* Classificacions: historial de partits de l'equip dins del grup seleccionat. */
@@ -2278,7 +2311,7 @@ async function zonaokOpenStandingTeamMatches(entry,row,display){
 window.ZonaOKOpenRankingTeamHistory=(entry,row)=>zonaokOpenStandingTeamMatches(entry,row,zonaokStandingDisplayName(entry.id,row.team));
 
 function renderClassificationSection(box){
-  const root=$$('#standings-filters'),club=$$('#standing-club-filter'),category=$$('#standing-category-filter'),competition=$$('#standing-competition-filter');
+  const root=$$('#standings-filters'),club=$$('#standing-club-filter'),category=$$('#standing-category-filter');
   root.hidden=false;
   let entries=Object.entries(store.classifications||{}).map(([id,item])=>({id,name:String(item.name||id),category:String(item.category||zonaokStandingCategory(item.name||id)),competition:String(item.competition||zonaokStandingCompetition(item.name||id)),rows:item.standings||[],standingsAt:item.standingsAt||item.capturedAt||''}));
   const loaded=entries.filter(e=>e.rows.length).length;
@@ -2301,22 +2334,21 @@ function renderClassificationSection(box){
   if(status&&loaded)status.textContent=standingScope==='favorites'?
     entries.length+' grups dels equips favorits'+(scopeResult.missing.length?' · '+scopeResult.missing.length+' grups o equips sense coincidència':''):
     loaded+' grups de classificació carregats del JSON de GitHub.';
-  const selectedClub=club.value,selectedCategory=category.value,selectedCompetition=competition.value;
+  const selectedClub=club.value,selectedCategory=category.value;
+  const categoryChoices=zokCategoryChoices(entries.map(e=>e.name));
   const matchClub=(entry,row,value)=>!normalize(value)||zonaokStandingQueryMatches(zonaokStandingDisplayName(entry.id,row.team),value)||zonaokStandingQueryMatches(row.team,value);
   const hasClub=(entry,value)=>!normalize(value)||entry.rows.some(row=>matchClub(entry,row,value));
-  const hasCategory=(entry,value)=>zonaokStandingQueryMatches(entry.name,value)||zonaokStandingQueryMatches(entry.category,value);
-  const hasCompetition=(entry,value)=>zonaokStandingQueryMatches(entry.competition,value);
+  const hasCategory=(entry,value)=>zokCategoryMatches(entry.name,value,categoryChoices);
   const clubOptions=new Map();
-  for(const entry of entries.filter(e=>hasCategory(e,selectedCategory)&&hasCompetition(e,selectedCompetition)))for(const row of entry.rows){
+  for(const entry of entries.filter(e=>hasCategory(e,selectedCategory)))for(const row of entry.rows){
     const display=zonaokStandingDisplayName(entry.id,row.team),key=zonaokStandingClubKey(display);
     if(key&&!clubOptions.has(key))clubOptions.set(key,String(display).replace(/\s+[A-D]$/i,''));
   }
   zonaokStandingSuggestions(club,[...clubOptions.values()]);
-  zonaokStandingSuggestions(category,entries.filter(e=>hasClub(e,selectedClub)&&hasCompetition(e,selectedCompetition)).map(e=>e.name));
-  zonaokStandingSuggestions(competition,entries.filter(e=>hasClub(e,selectedClub)&&hasCategory(e,selectedCategory)).map(e=>e.competition));
+  zonaokStandingSuggestions(category,zokCategoryChoices(entries.filter(e=>hasClub(e,selectedClub)).map(e=>e.name)));
   let any=false;
   for(const entry of entries){
-    if(!hasCategory(entry,selectedCategory)||!hasCompetition(entry,selectedCompetition)||!hasClub(entry,selectedClub))continue;
+    if(!hasCategory(entry,selectedCategory)||!hasClub(entry,selectedClub))continue;
     box.append(mk('h3','',entry.name));
     if(entry.standingsAt)box.append(mk('small','helper','Lectura: '+formatTimestamp(entry.standingsAt)));
     const rows=entry.rows;
@@ -2711,7 +2743,7 @@ $$('#publish-shared').onclick=()=>window.open('https://github.com/carlesjfontani
 $$('#reload-shared').onclick=()=>window.ZonaOKRefreshSources?.();
 $$('#guide-button').onclick=()=>$$('#guide').showModal();$$('#guide-close').onclick=()=>$$('#guide').close();$$('#clear-button').onclick=()=>window.ZonaOKRefreshSources?.();$$('#refresh-home').onclick=()=>selectSection('home');$$('#close-results').onclick=()=>selectSection('home');document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>selectSection(b.dataset.tab));
 for(const [id,scope] of [['standing-favorites','favorites'],['standing-all','all']])document.getElementById(id).onclick=()=>{setStandingScope(scope,true);if(section==='classificacions')renderSection('classificacions')};
-for(const id of ['standing-club-filter','standing-category-filter','standing-competition-filter'])document.getElementById(id)?.addEventListener('input',()=>{if(section==='classificacions')renderSection('classificacions')});
+for(const id of ['standing-club-filter','standing-category-filter'])document.getElementById(id)?.addEventListener('input',()=>{if(section==='classificacions')renderSection('classificacions')});
 $$('#week-prev').onclick=()=>changeWeek(-1);
 $$('#week-next').onclick=()=>changeWeek(1);
 $$('#week-today').onclick=resetWeek;
