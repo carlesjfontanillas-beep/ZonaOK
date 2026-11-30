@@ -30,7 +30,8 @@ const FILTERS=[
  ['jp-club','clubName','Tots els clubs'],
  ['jp-team','teamName','Tots els equips'],
  ['jp-category','competition','Totes les competicions'],
- ['jp-position','position','Totes']
+ ['jp-position','position','Totes'],
+ ['jp-year','birthYear','Tots']
 ];
 const filterUI=new Map();
 const positionOptions=[{value:'field',label:'Pista'},{value:'goalkeeper',label:'Porter'}];
@@ -63,12 +64,15 @@ function zokCategorySearch(choices,query){
  return choices.filter(x=>families.has(x.family)&&(x.kind==='family'||x.key.includes(q)||x.family.includes(q)));
 }
 function competitionLabel(m){return zokCategoryLabel(m.groupName||m.leagueName||'Competició '+m.leagueId);}
-function filterValue(m,key){return key==='competition'?competitionLabel(m):m[key]}
+let birthYearsByPlayer=new Map();
+function birthYearLabel(value){const year=String(value??'');return /^\d{4}$/.test(year)&&Number(year)>=1900&&Number(year)<=new Date().getFullYear()?year:'';}
+function filterValue(m,key){return key==='competition'?competitionLabel(m):key==='birthYear'?(birthYearsByPlayer.get(m.playerId)||''):m[key]}
 function competitionChoices(rows){return zokCategoryChoices(rows.map(competitionLabel));}
 function matchesFilter(id,value){
  const state=filterUI.get(id),q=D.norm(state.input.value||'');
  if(!q)return true;
  if(id==='jp-category')return zokCategoryMatches(value,state.selected??state.input.value,allCategoryOptions);
+ if(id==='jp-year'){const year=String(value??'');return !!year&&(state.selected!==null?year===state.selected:q.length===4?year===q:year.includes(q));}
  if(state.selected!==null)return String(value??'')===state.selected;
  const label=id==='jp-position'?(positionOptions.find(x=>x.value===value)?.label||''):String(value??'');
  return q.split(/\s+/).every(w=>D.norm(label).includes(w));
@@ -132,7 +136,8 @@ function mountFilters(){
  }
 }
 function filterOptions(resetInvalid=false){
- const [club,team,category,position]=FILTERS.map(([id])=>filterUI.get(id));
+ const [club,team,category,position,year]=FILTERS.map(([id])=>filterUI.get(id));
+ birthYearsByPlayer=new Map(D.players.map(p=>[p.playerId,birthYearLabel(p.birthYear)]));
  club.options=choiceList(D.memberships.map(m=>m.clubName));
  const clubRows=D.memberships.filter(m=>matchesFilter(club.id,m.clubName));
  team.options=choiceList(clubRows.map(m=>m.teamName));
@@ -142,6 +147,9 @@ function filterOptions(resetInvalid=false){
  category.options=competitionChoices(teamRows);
  if(resetInvalid&&category.input.value&&!teamRows.some(m=>matchesFilter(category.id,competitionLabel(m))))clearFilter(category);
  position.options=positionOptions;
+ const yearRows=teamRows.filter(m=>matchesFilter(category.id,competitionLabel(m))&&matchesFilter(position.id,m.position));
+ year.options=[...new Set(yearRows.map(m=>filterValue(m,'birthYear')).filter(Boolean))].sort((a,b)=>Number(b)-Number(a)).map(value=>({value,label:value}));
+ if(resetInvalid&&year.input.value&&!yearRows.some(m=>matchesFilter(year.id,filterValue(m,'birthYear'))))clearFilter(year);
  for(const state of filterUI.values())if(document.activeElement===state.input)drawFilter(state);
 }
 function filteredMemberships(id){return D.list(id).filter(m=>FILTERS.every(([f,k])=>matchesFilter(f,filterValue(m,k))))}
