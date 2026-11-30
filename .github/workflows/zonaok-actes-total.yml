@@ -40,6 +40,7 @@ jobs:
             python3 -m unittest discover -s tests -p 'test_actes_tots.py' -v
             python3 scripts/zonaok_merge_actes_tots.py
             git add -- zonaok-tots-agenda.json zonaok-data.json zonaok-tots-resultats-7dies.json zonaok-tots-actes.json zonaok-actes.json
+            python scripts/zonaok_skip_timestamp_only.py
             if git diff --cached --quiet; then
               echo 'Actes TOTAL: no hi ha nous enllaços. Dades intactes.'
               exit 0

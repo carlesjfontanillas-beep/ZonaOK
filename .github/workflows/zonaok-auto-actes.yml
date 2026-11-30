@@ -133,6 +133,7 @@ jobs:
           fi
           test -f "$ACTES_STATE"
           git add -- "$ACTES_STATE"
+          python scripts/zonaok_skip_timestamp_only.py
           if ! git diff --cached --quiet; then
             git commit -m 'ZonaOK Agenda puntual: revisió exclusiva de dates i hores novembre-desembre'
             git push origin HEAD:main
@@ -150,6 +151,7 @@ jobs:
           python scripts/zonaok_fecapa_unificat.py validate
           python scripts/zonaok_deduplicar_partits.py --report diagnostic-duplicats-actes.json
           git add -- zonaok-tots-partits.json zonaok-tots-agenda.json zonaok-tots-resultats-7dies.json zonaok-actes.json "$ACTES_STATE"
+          python scripts/zonaok_skip_timestamp_only.py
           if ! git diff --cached --quiet; then
             git commit -m 'ZonaOK Actes exclusiu: recuperar IDP oficials'
             git push origin HEAD:main
@@ -171,6 +173,7 @@ jobs:
           gzip -n -c data/jugadors-master.json > imports/jugadors-master.json.gz
           cp data/jugadors-maintenance-state.json imports/jugadors-maintenance-state.json
           git add -- zonaok-tots-partits.json zonaok-tots-agenda.json zonaok-tots-resultats-7dies.json zonaok-actes.json "$ACTES_STATE" imports/jugadors-master.json.gz imports/jugadors-maintenance-state.json
+          python scripts/zonaok_skip_timestamp_only.py
           if ! git diff --cached --quiet; then
             git commit -m 'ZonaOK Actes exclusiu: dades oficials verificades'
             git push origin HEAD:main
