@@ -3,11 +3,14 @@
 import argparse, asyncio, gzip, json, re, time, unicodedata
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import urlencode
-from zonaok_jugadors_auto import BASE, numeric, url, open_page, save
+from urllib.parse import urlencode, urlparse, parse_qs, urlunparse
+from zonaok_jugadors_auto import BASE, numeric, url, save
 
 SCHEMA="zonaok-jugadors-anys-v1"
 BLOCK_SIZE=100
+READER_REVISION=3
+PROBE_SIZE=8
+PROBE_IDS=('39326','15405')
 MAX_ATTEMPTS=3
 RETRY_HOURS=1
 
@@ -71,40 +74,109 @@ def calendar_targets(master):
         if key not in result:result[key]=BASE+"?"+urlencode({"liga":league,"vista":"calendar","filtro":team,"partido":match,"jugador":pid,"s":master["seasonId"]})
     return result
 
+# The field IDs are from the actual FECAPA inspector. Read textContent,
+# not innerText/getClientRects: the desktop header may be hidden in compact mode.
+READ_BIRTH=r"""()=>{
+ const overlay=document.querySelector('#sidgad-player-overlay');
+ if(!overlay)return {stage:'overlay_missing'};
+ const nameNodes=[overlay.querySelector('#sidgad-player-name'),overlay.querySelector('#sidgad-player-name-compact')];
+ const name=nameNodes.map(n=>n?.textContent?.replace(/\s+/g,' ').trim()||'').filter(Boolean);
+ const birth=overlay.querySelector('#sidgad-player-birth');
+ const active=overlay.classList.contains('sidgad-activo')||overlay.getAttribute('aria-hidden')==='false'||(overlay.getClientRects().length>0&&getComputedStyle(overlay).display!=='none'&&getComputedStyle(overlay).visibility!=='hidden');
+ return {stage:!active?'overlay_closed':!name.length?'name_empty':!birth?'birth_field_missing':'birth_field_found',
+         active,name,birth:birth?birth.textContent.trim():null};
+}"""
+
+def page_context(url_value,target,require_player=True):
+    actual=urlparse(url_value); wanted=urlparse(target)
+    if actual.scheme!="https" or actual.hostname not in {"www.hoqueipatins.fecapa.cat","hoqueipatins.fecapa.cat"}:return False
+    q=parse_qs(actual.query); w=parse_qs(wanted.query)
+    keys=["liga","vista","filtro"]+(["partido"] if "partido" in w else [])
+    if any(q.get(k)!=w.get(k) for k in keys):return False
+    if "s" in q and q["s"]!=w.get("s"):return False
+    if "jugador" in q and q["jugador"]!=w.get("jugador"):return False
+    return not require_player or q.get("jugador")==w.get("jugador")
+
+def base_target(target):
+    u=urlparse(target); pairs=parse_qs(u.query);pairs.pop("jugador",None)
+    return urlunparse(u._replace(query=urlencode(pairs,doseq=True)))
+
+def official_names(player):
+    return {tokens(n) for n in [player.get("name"),*player.get("nameVariants",[])] if n and tokens(n)}
+
+def validate_snapshot(data,expected):
+    stage=data.get("stage","overlay_missing")
+    if not data.get("active"):return stage,None
+    names=data.get("name",[])
+    if not names:return "name_empty",None
+    if not any(tokens(n) in expected for n in names):return "name_mismatch",None
+    raw=data.get("birth")
+    if raw is None:return "birth_field_missing",None
+    year=extract_year(raw)
+    if year:return "verified",year
+    if re.fullmatch(r"[-–—]+|N/?D|N/?A|No disponible|No informat",raw,re.I):return "not_available",None
+    return "birth_empty_or_invalid",None
+
+async def navigate(page,target):
+    response=await page.goto(target,wait_until="domcontentloaded",timeout=20000)
+    if not response or not response.ok:return "blocked" if response and response.status in (403,429,503) else "http_error"
+    return "ok"
+
+async def wait_snapshot(page,target,expected,clicked=False,seconds=12):
+    until=time.monotonic()+seconds
+    last=None;stable=0;reason="overlay_missing"
+    while time.monotonic()<until:
+        if page_context(page.url,target,require_player=not clicked):
+            data=await page.evaluate(READ_BIRTH)
+            reason,year=validate_snapshot(data,expected)
+            signature=(reason,year)
+            stable=stable+1 if signature==last else 1;last=signature
+            if reason=="verified" and stable>=2:return reason,year
+            # Give asynchronously loaded placeholders time to resolve.
+            if reason=="not_available" and stable>=5:return reason,None
+        else:reason="url_context"
+        await asyncio.sleep(.5)
+    return reason,None
+
+async def click_exact_player(page,target,pid):
+    # Click only a visible FECAPA link whose jugador parameter equals the ID.
+    links=page.locator('a.sidgad-player-link[href], a[href*="jugador="]')
+    until=time.monotonic()+10
+    while time.monotonic()<until:
+        for i in range(await links.count()):
+            link=links.nth(i)
+            try:
+                href=await link.get_attribute("href",timeout=1000)
+                if not href:continue
+                from urllib.parse import urljoin
+                dest=urljoin(page.url,href)
+                if parse_qs(urlparse(dest).query).get("jugador")!=[pid] or not page_context(dest,target):continue
+                if not await link.is_visible():continue
+                await link.click(timeout=4000)
+                return True
+            except Exception:continue
+        await asyncio.sleep(.5)
+    return False
+
 async def read_page(ctx,target,master,pid,m):
     page=await ctx.new_page()
     try:
-        league,team,season=m["leagueId"],m["teamFilterId"],master["seasonId"]
-        await open_page(page,target,".sidgad-player-name-compact")
-        p=master["players"][pid]
-        expected={tokens(n) for n in [p.get("name"),*p.get("nameVariants",[])] if n}
-        last=None;stable=0
-        for _ in range(10):
-            # Exact official fields shown by FECAPA's player overlay.
-            data=await page.evaluate("""()=>{
-              const active=document.querySelector('#sidgad-player-overlay.sidgad-activo');
-              if(!active)return null;
-              const name=active.querySelector('#sidgad-player-name');
-              const birth=active.querySelector('#sidgad-player-birth');
-              if(!name||!name.getClientRects().length)return null;
-              return {name:name.innerText.trim(),birth:birth&&birth.getClientRects().length?birth.innerText.trim():null};
-            }""")
-            if data and data.get("name"):
-                if tokens(data["name"]) not in expected:return "retry",None
-                raw=data.get("birth")
-                signature=(raw,data["name"])
-                stable=stable+1 if signature==last else 1
-                last=signature
-                if stable>=3:
-                    year=extract_year(raw)
-                    if year:return "verified",year
-                    # Only explicit unavailable values qualify; missing fields are retried.
-                    if raw is not None and re.fullmatch(r"[-–—]+|N/?D|N/?A|No disponible|No informat",raw,re.I):
-                        return "not_available",None
-            await page.wait_for_timeout(650)
-        return "retry",None
+        expected=official_names(master["players"][pid])
+        if not expected:return "name_missing",None
+        status=await navigate(page,target)
+        if status!="ok":return status,None
+        reason,year=await wait_snapshot(page,target,expected,seconds=10)
+        if reason in {"verified","not_available"}:return reason,year
+        # A direct URL can leave the overlay closed. Load the exact roster
+        # or acta and activate the verified player link like a normal click.
+        status=await navigate(page,base_target(target))
+        if status!="ok":return status,None
+        if not page_context(page.url,target,require_player=False):return "base_context",None
+        if not await click_exact_player(page,target,pid):return "link_missing_"+reason,None
+        reason2,year=await wait_snapshot(page,target,expected,clicked=True,seconds=12)
+        return reason2,year
     except Exception as error:
-        return ("blocked" if str(error) in {"HTTP_403","HTTP_429","HTTP_503"} else "retry"),None
+        return "error_"+type(error).__name__,None
     finally:
         await page.close()
 
@@ -116,7 +188,8 @@ async def read_one(ctx,master,pid,m,calendar):
     if alternative:
         other,value=await read_page(ctx,alternative,master,pid,m)
         if other in {"verified","blocked"}:return other,value
-        if other=="retry" or status=="retry":return "retry",None
+        if status=="not_available" and other=="not_available":return status,None
+        return "calendar_"+other,None
     return status,year
 
 def checkpoint(path,master,years,without,retries,cycle,blocked=False):
@@ -125,7 +198,7 @@ def checkpoint(path,master,years,without,retries,cycle,blocked=False):
     _,ready,delayed,deferred=eligible_block(pending,retries,clock)
     next_at=(clock+timedelta(hours=RETRY_HOURS)) if blocked else (clock if ready else delayed)
     state={"schema":SCHEMA,"source":"FECAPA","years":years,"checkedWithoutYear":sorted(without,key=int),
-           "checkedAt":clock.isoformat(),"cycleMonth":cycle,"retries":retries,
+           "checkedAt":clock.isoformat(),"cycleMonth":cycle,"readerRevision":READER_REVISION,"retries":retries,
            "pending":len(pending)-deferred,"deferred":deferred,"ready":0 if blocked else ready,
            "nextRunAt":next_at.isoformat() if next_at else None,"blocked":blocked}
     save(path,state)
@@ -139,11 +212,17 @@ async def run(a):
     years=prior["years"];without=set(prior["checkedWithoutYear"])
     if not all(numeric(k) and valid_year(v) for k,v in years.items()) or not all(numeric(k) for k in without):raise ValueError("invalid_previous_values")
     clock=datetime.now(timezone.utc);cycle=clock.strftime("%Y-%m")
-    retries=prior.get("retries",{}) if prior.get("cycleMonth")==cycle else {}
+    retries=prior.get("retries",{}) if prior.get("cycleMonth")==cycle and prior.get("readerRevision")==READER_REVISION else {}
     if not isinstance(retries,dict):raise ValueError("invalid_retry_state")
     pending=plan(master,years,without)
+    probe=not years
+    # The two known official examples are prioritized only if present in the master.
     block,_,_,_=eligible_block(pending,retries,clock,a.block_size)
+    if probe:
+        preferred=[item for item in pending if item[0] in PROBE_IDS and item[0] not in retries]
+        block=(preferred+[item for item in block if item[0] not in {p[0] for p in preferred}])[:PROBE_SIZE]
     attempted=added=missing=retry=0;blocked=False
+    reasons={}
     if block:
         from playwright.async_api import async_playwright
         from zonaok_fecapa_players import chromium_context
@@ -154,13 +233,15 @@ async def run(a):
             try:
                 async def bounded(pid,m):
                     try:return await asyncio.wait_for(read_one(ctx,master,pid,m,calendar),timeout=min(110,max(1,deadline-time.monotonic())))
-                    except asyncio.TimeoutError:return "retry",None
+                    except asyncio.TimeoutError:return "timeout",None
                 for i in range(0,len(block),2):
                     if time.monotonic()+10>=deadline:break
                     batch=block[i:i+2]
                     results=await asyncio.gather(*(bounded(pid,m) for pid,m in batch))
                     for (pid,_),(status,value) in zip(batch,results):
                         attempted+=1
+                        reasons[status]=reasons.get(status,0)+1
+                        print(json.dumps({"attempt":attempted,"stage":status,"recovered":added+(status=="verified" and valid_year(value))}),flush=True)
                         if status=="verified" and valid_year(value):
                             years.setdefault(pid,value);retries.pop(pid,None);added+=1
                         elif status=="not_available":
@@ -173,8 +254,10 @@ async def run(a):
                     if blocked:break
             finally:
                 await ctx.close();await browser.close()
-    state=checkpoint(a.output,master,years,without,retries,cycle,blocked)
-    print(json.dumps({"eligible":len(pending),"attempted":attempted,"added":added,"withoutYear":missing,"retry":retry,"remaining":state["pending"],"deferred":state["deferred"],"ready":state["ready"],"blocked":blocked,"totalYears":len(years)}))
+    # Prevent endless immediate runs until real data proves the reader works.
+    probe_failed=probe and attempted>0 and not added
+    state=checkpoint(a.output,master,years,without,retries,cycle,blocked or probe_failed)
+    print(json.dumps({"reasons":reasons,"probeFailed":probe_failed,"eligible":len(pending),"attempted":attempted,"added":added,"withoutYear":missing,"retry":retry,"remaining":state["pending"],"deferred":state["deferred"],"ready":state["ready"],"blocked":blocked,"totalYears":len(years)}))
 
 def main():
     parser=argparse.ArgumentParser()

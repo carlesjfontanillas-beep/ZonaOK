@@ -38,7 +38,7 @@ jobs:
           current=d.get('cycleMonth')==clock.strftime('%Y-%m')
           next_at=d.get('nextRunAt')
           due=not next_at or datetime.fromisoformat(next_at)<=clock
-          run=not current or (d.get('pending',0)>0 and due)
+          run=d.get('readerRevision')!=3 or not current or (d.get('pending',0)>0 and due)
           with open(os.environ['GITHUB_OUTPUT'],'a') as f: print('run='+str(run).lower(),file=f)
           print('Bloc necessari:',run)
           PY

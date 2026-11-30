@@ -2,7 +2,7 @@ import sys,unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
 from datetime import datetime, timedelta, timezone
-from zonaok_jugadors_anys import plan, calendar_targets, valid_year, tokens, extract_year, eligible_block, record_retry
+from zonaok_jugadors_anys import plan, calendar_targets, valid_year, tokens, extract_year, eligible_block, record_retry, validate_snapshot, page_context, base_target
 class BirthYearsTest(unittest.TestCase):
     def setUp(self):
         self.master={"seasonId":"41","players":{"1":{},"2":{"birthYear":2014},"3":{},"4":{},"5":{"birthYearConflict":True},"6":{}},"memberships":{},"matchAppearances":{}}
@@ -40,3 +40,18 @@ class BirthYearsTest(unittest.TestCase):
         self.assertEqual(retries["2"]["count"],1)
         done={pid:2014 for pid,_ in batch}
         self.assertEqual(len([pid for pid,_ in pending if pid not in done]),105)
+
+    def test_hidden_header_text_and_exact_birth(self):
+        expected={tokens("Jugador Exemple")}
+        data={"active":True,"stage":"birth_field_found","name":["Jugador Exemple"],"birth":"19/03/2001"}
+        self.assertEqual(validate_snapshot(data,expected),("verified",2001))
+        self.assertEqual(validate_snapshot({**data,"name":["Un Altre"]},expected),("name_mismatch",None))
+        self.assertEqual(validate_snapshot({**data,"birth":None},expected),("birth_field_missing",None))
+        self.assertEqual(validate_snapshot({**data,"active":False,"stage":"overlay_closed"},expected),("overlay_closed",None))
+    def test_context_for_roster_and_click(self):
+        target="https://www.hoqueipatins.fecapa.cat/?liga=4774&vista=plantillas&filtro=11169&jugador=39326&s=41"
+        base=base_target(target)
+        self.assertTrue(page_context(target,target))
+        self.assertFalse(page_context(base,target))
+        self.assertTrue(page_context(base,target,require_player=False))
+        self.assertFalse(page_context(target.replace("39326","15405"),target,require_player=False))
