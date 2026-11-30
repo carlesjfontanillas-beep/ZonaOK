@@ -4,7 +4,7 @@
   const root = document.getElementById('zok-push-settings');
   if (!root) return;
   const key = 'ZONAOK_PUSH_PREFS_V1';
-  const groups = [['clubs','Clubs'],['teams','Equips'],['categories','Categories'],['competitions','Competicions']];
+  const groups = [['clubs','Clubs'],['teams','Equips'],['categoryTree','Competició/Categories']];
   const events = ['start','goal','card','directFoul','finish','scheduleChange'];
   const status = root.querySelector('[data-push-status]');
   const host = root.querySelector('[data-push-targets]');
@@ -48,10 +48,43 @@
   const normalizeSearch = value => String(value ?? '').normalize('NFD')
     .replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('ca')
     .replace(/[^\p{L}\p{N}]+/gu,' ').trim();
-  const placeholders = {clubs:'Cerca un club…',teams:'Cerca un equip o categoria…',categories:'Cerca una categoria…',competitions:'Cerca una competició…'};
+  const placeholders = {clubs:'Cerca un club…',teams:'Cerca un equip o categoria…',categories:'Cerca una categoria…',competitions:'Cerca una competició…',categoryTree:'Cerca competicions o grups…'};
   function save() {
     try { localStorage.setItem(key, JSON.stringify(prefs)); status.textContent = 'Preferències desades en aquest dispositiu. Enviaments encara desactivats.'; }
     catch (_) { status.textContent = 'No s’han pogut desar les preferències.'; }
+  }
+  // Mateixa jerarquia que Favorits, sense modificar el format dels avisos desats.
+  const categoryKey = value => normalizeSearch(value).replace(/\bfase\s*(\d+)\b/g,'fase $1');
+  const categoryFamily = value => String(value || '').trim()
+    .replace(/\s+(?:GRUP|GRUPO)\s+[A-Z0-9]+$/i,'')
+    .replace(/\b(OR|PLATA|BRONZE|BRONCE)\s+\d+$/i,'$1')
+    .replace(/\b(PB[- ]INICIACI[ÓO]|PREBENJAM[IÍ]|BENJAM[IÍ])\s+\d+$/i,'$1')
+    .replace(/\bFASE\s*(\d+)\b/gi,'FASE $1').trim();
+  const categorySort=(a,b)=>a.localeCompare(b,'ca',{numeric:true,sensitivity:'base'});
+  function categoryOptions(fav,catalog) {
+    const families=new Map();
+    const add=(kind,id)=>{
+      if(typeof id!=='string'||!id.trim())return;
+      const label=id.trim(), family=categoryFamily(label), fk=categoryKey(family), k=categoryKey(label);
+      if(!families.has(fk))families.set(fk,{label:family,key:fk,targets:new Set(),children:new Map()});
+      const g=families.get(fk);
+      let item=g;
+      if(k!==fk){if(!g.children.has(k))g.children.set(k,{label,key:k,targets:new Set()});item=g.children.get(k);}
+      item.targets.add(JSON.stringify([kind,id]));
+    };
+    for(const kind of ['categories','competitions']){
+      for(const id of [...(Array.isArray(fav[kind])?fav[kind]:[]),...(catalog[kind]||[])])add(kind,typeof id==='string'?id:id?.id);
+    }
+    for(const raw of prefs.targets){try{const [kind,id]=JSON.parse(raw);if(['categories','competitions'].includes(kind))add(kind,id);}catch(_){}}
+    const preferred=(item,kind)=>[...item.targets].find(raw=>JSON.parse(raw)[0]===kind)||[...item.targets][0];
+    const checked=item=>item.targets.size?[...item.targets].some(t=>prefs.targets.includes(t)):
+      item.children.size>0&&[...item.children.values()].every(checked);
+    const marked=g=>checked(g)||[...g.children.values()].some(checked);
+    return [...families.values()].sort((a,b)=>Number(marked(b))-Number(marked(a))||categorySort(a.label,b.label)).map(g=>{
+      const children=[...g.children.values()].sort((a,b)=>Number(checked(b))-Number(checked(a))||categorySort(a.label,b.label));
+      const childDefaults=children.map(c=>preferred(c,'categories')).filter(Boolean);
+      return {family:{...g,checked:checked(g),defaults:g.targets.size?[preferred(g,'competitions')]:childDefaults,remove:g.targets.size?[...g.targets]:children.flatMap(c=>[...c.targets])},children:children.map(c=>({...c,checked:checked(c),defaults:[preferred(c,'categories')],remove:[...c.targets]}))};
+    });
   }
   function renderTargets() {
     const fav = read('ZONAOK_FAVORITS_V1');
@@ -85,6 +118,41 @@
       const list = document.createElement('div'); list.className = 'zok-favorite-list zok-push-list';
       const rows = [];
       card.append(list); host.append(card);
+      if(group==='categoryTree'){
+        const noMatches=document.createElement('p');noMatches.className='zok-favorite-empty';noMatches.textContent='No s’ha trobat cap coincidència.';
+        function draw(){
+          const tokens=normalizeSearch(search.value).split(' ').filter(Boolean);
+          const matches=item=>tokens.every(token=>normalizeSearch(item.label).includes(token));
+          const current=categoryOptions(fav,catalog);
+          let visible=0,total=0;
+          list.replaceChildren();
+          function append(item,isFamily){
+            const label=document.createElement('label');label.className='zok-favorite-option zok-push-choice '+(isFamily?'zok-push-category-family':'zok-push-category-child');
+            const input=document.createElement('input');input.type='checkbox';input.checked=item.checked;
+            const span=document.createElement('span');span.className='zok-favorite-option-label';span.textContent=item.label;
+            input.addEventListener('change',()=>{
+              prefs.targets=prefs.targets.filter(t=>!item.remove.includes(t));
+              if(input.checked)for(const t of item.defaults)if(t&&!prefs.targets.includes(t))prefs.targets.push(t);
+              save();
+              // El canvi ha de propagar-se fins al listener de sincronització push abans de redibuixar.
+              queueMicrotask(draw);
+            });
+            label.append(input,span);list.append(label);visible++;
+          }
+          for(const {family,children} of current){
+            total+=1+children.length;
+            const familyMatches=matches(family), shown=children.filter(c=>familyMatches||matches(c));
+            if(!familyMatches&&!shown.length)continue;
+            append(family,true);for(const child of shown)append(child,false);
+          }
+          counter.textContent=visible+' / '+total;noMatches.hidden=visible>0;list.append(noMatches);
+        }
+        search.addEventListener('input',()=>{queries[group]=search.value;draw();card.scrollTop=0;});
+        draw();
+        if(card.open)card.scrollTop=previousCards.get(group)?.scrollTop||0;
+        if(focusedGroup===group&&card.open){search.focus({preventScroll:true});try{search.setSelectionRange(cursor,cursor);}catch(_){}}
+        continue;
+      }
       if (!values.length) {
         const empty = document.createElement('p'); empty.className = 'zok-favorite-empty';
         empty.textContent = 'Encara no hi ha dades del catàleg disponibles.';
