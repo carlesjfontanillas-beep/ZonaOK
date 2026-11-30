@@ -1,65 +1,168 @@
 {
   "schema": "zonaok-agenda-daily-report-v1",
-  "capturedAt": "2026-11-29T17:27:28Z",
-  "windowFrom": "2026-11-22",
+  "capturedAt": "2026-11-30T11:03:21Z",
+  "windowFrom": "2026-11-23",
   "sourceRows": 12147,
   "catalogBefore": 12186,
   "catalogAfter": 12186,
   "duplicateRepairs": [],
   "duplicateReviews": [],
   "duplicatesRemoved": 0,
-  "scheduleChanges": [],
+  "scheduleChanges": [
+    {
+      "competition": "1ª CATALANA GRUP B",
+      "home": "CLUB PATI CALAFELL",
+      "away": "CAPELLADES",
+      "previousIso": "2026-12-04",
+      "previousTime": "21:30",
+      "iso": "2026-12-05",
+      "time": "16:30",
+      "leagueId": "",
+      "matchId": "",
+      "proof": "unique-season-pair"
+    },
+    {
+      "competition": "JUVENIL PLATA 1",
+      "home": "CLUB PATI CALAFELL C",
+      "away": "CHP MCDONALD'S AMPOSTA",
+      "previousIso": "2026-12-06",
+      "previousTime": "10:00",
+      "iso": "2026-12-04",
+      "time": "21:30",
+      "leagueId": "",
+      "matchId": "",
+      "proof": "unique-season-pair"
+    },
+    {
+      "competition": "3ª CATALANA GRUP B",
+      "home": "JOIERIA MONER SANT RAMON A",
+      "away": "CLUB PATÍ MONJOS A",
+      "previousIso": "2026-12-06",
+      "previousTime": "20:00",
+      "iso": "2027-04-17",
+      "time": "20:00",
+      "leagueId": "",
+      "matchId": "",
+      "proof": "unique-season-pair"
+    },
+    {
+      "competition": "FEM 17 PLATA",
+      "home": "HOQUEI CLUB CASTELLAR",
+      "away": "CLUB HOQUEI MOLINS DE REI",
+      "previousIso": "2026-12-12",
+      "previousTime": "12:45",
+      "iso": "2026-12-18",
+      "time": "20:40",
+      "leagueId": "",
+      "matchId": "",
+      "proof": "unique-season-pair"
+    },
+    {
+      "competition": "1ª CATALANA GRUP A",
+      "home": "GENERALI HC PALAU",
+      "away": "CLUB PATÍ VOLTREGÀ",
+      "previousIso": "2026-12-19",
+      "previousTime": "19:45",
+      "iso": "2026-12-20",
+      "time": "17:30",
+      "leagueId": "",
+      "matchId": "",
+      "proof": "unique-season-pair"
+    },
+    {
+      "competition": "ALEVÍ PLATA 1",
+      "home": "HOQUEI PATINS TONA",
+      "away": "CH PALAFRUGELL C",
+      "previousIso": "2027-01-09",
+      "previousTime": "15:30",
+      "iso": "2027-01-09",
+      "time": "17:45",
+      "leagueId": "",
+      "matchId": "",
+      "proof": "unique-season-pair"
+    },
+    {
+      "competition": "BCN PREBENJAMI PLATA 3",
+      "home": "HOQUEI PATINS TONA A",
+      "away": "CH LES FRANQUESES A",
+      "previousIso": "2027-01-09",
+      "previousTime": "15:30",
+      "iso": "2027-01-09",
+      "time": "15:15",
+      "leagueId": "",
+      "matchId": "",
+      "proof": "unique-season-pair"
+    },
+    {
+      "competition": "INFANTIL PLATA 2",
+      "home": "HOQUEI PATINS TONA",
+      "away": "MARTINELIA MANLLEU B",
+      "previousIso": "2027-01-09",
+      "previousTime": "16:45",
+      "iso": "2027-01-09",
+      "time": "19:00",
+      "leagueId": "",
+      "matchId": "",
+      "proof": "unique-season-pair"
+    },
+    {
+      "competition": "FEM 11 PLATA",
+      "home": "HOQUEI PATINS TONA",
+      "away": "AUTO VIGATANA PATÍ VIC",
+      "previousIso": "2027-01-09",
+      "previousTime": "17:00",
+      "iso": "2027-01-09",
+      "time": "16:30",
+      "leagueId": "",
+      "matchId": "",
+      "proof": "unique-season-pair"
+    },
+    {
+      "competition": "3ª CATALANA GRUP B",
+      "home": "RIBES CP A A",
+      "away": "CLUB PATI CUBELLES",
+      "previousIso": "2027-01-10",
+      "previousTime": "17:15",
+      "iso": "2027-01-10",
+      "time": "18:30",
+      "leagueId": "",
+      "matchId": "",
+      "proof": "unique-season-pair"
+    },
+    {
+      "competition": "3ª CATALANA GRUP E",
+      "home": "RIBES CP B B",
+      "away": "IGUALADA HC B",
+      "previousIso": "2027-01-17",
+      "previousTime": "18:45",
+      "iso": "2027-01-17",
+      "time": "17:30",
+      "leagueId": "",
+      "matchId": "",
+      "proof": "unique-season-pair"
+    },
+    {
+      "competition": "3ª CATALANA GRUP B",
+      "home": "CLUB PATÍ MONJOS A",
+      "away": "JOIERIA MONER SANT RAMON A",
+      "previousIso": "2027-04-17",
+      "previousTime": "18:30",
+      "iso": "2026-12-06",
+      "time": "18:30",
+      "leagueId": "",
+      "matchId": "",
+      "proof": "unique-season-pair"
+    }
+  ],
   "recoveredResults": [],
   "newFixtures": [],
   "conflicts": [],
-  "scheduleChangeCount": 0,
+  "scheduleChangeCount": 12,
   "recoveredResultCount": 0,
   "newFixtureCount": 0,
   "unresolvedCount": 0,
-  "stateAcceptedCount": 12,
+  "stateAcceptedCount": 9,
   "stateAccepted": [
-    {
-      "fixture": [
-        "OK LIGA MASCULINA",
-        "IGUALADA RIGAT HC",
-        "REUS DEPORTIU BRASILIA",
-        "2026-11-22",
-        "11:30"
-      ],
-      "home": "IHC",
-      "away": "REUS",
-      "homeScore": 1,
-      "awayScore": 4,
-      "status": "FINAL"
-    },
-    {
-      "fixture": [
-        "OK LIGA PLATA SUR",
-        "SDESPANYOL",
-        "CLUB PATIN ALCOBENDAS",
-        "2026-11-22",
-        "13:00"
-      ],
-      "home": "ESP",
-      "away": "CPA",
-      "homeScore": 11,
-      "awayScore": 1,
-      "status": "FINAL"
-    },
-    {
-      "fixture": [
-        "OK LIGA PLATA SUR",
-        "CE NOIA FREIXENET",
-        "CLUB D ESPORTS VENDRELL",
-        "2026-11-22",
-        "18:30"
-      ],
-      "home": "NOIA",
-      "away": "CEV",
-      "homeScore": 2,
-      "awayScore": 3,
-      "status": "FINAL"
-    },
     {
       "fixture": [
         "OK LIGA PLATA NORTE",
@@ -236,25 +339,11 @@
   ],
   "yesterdayMissingResults": [
     [
-      "FEM 13 OR",
-      "UNIO ESPORTIVA D HORTA A",
-      "MARTINELIA MANLLEU",
-      "2026-11-28",
-      "17:30"
-    ],
-    [
-      "3 CATALANA GRUP D",
-      "CLUB PATI MALGRAT GRUP ESCOBAR",
-      "CP JONQUERENC",
-      "2026-11-28",
-      "18:15"
-    ],
-    [
-      "2 CATALANA GRUP C",
-      "HOQUEI BANYOLES",
-      "CH FIGUERES",
-      "2026-11-28",
-      "20:00"
+      "1 CATALANA GRUP A",
+      "CLUB PATI TORDERA",
+      "CPI ESPANYOL",
+      "2026-11-29",
+      "13:45"
     ]
   ]
 }
