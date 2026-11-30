@@ -13,12 +13,12 @@ function assign(team,pid){const s=read();if(pid){s.teamPlayers[team]=pid;s.favor
 let membershipIndex=new Map(),appearanceIndex=new Map();const list=pid=>membershipIndex.get(pid)||[],matchesFor=pid=>appearanceIndex.get(pid)||[];
 function teamMatches(m,teamId){return demo.teamMatches(m,teamId)}
 function officialUrl(v,league,match){try{const u=new URL(v);return u.origin==='https://www.hoqueipatins.fecapa.cat'&&u.searchParams.get('liga')===league&&(!match||u.searchParams.get('partido')===match)?u.href:''}catch{return ''}}
-function ingest(master,catalog){
+function ingest(master,catalog,birthYears={}){
  if(!obj(master)||master.schema!=='zonaok-jugadors-v1'||master.source!=='FECAPA'||!id(master.seasonId)||!obj(master.players)||!obj(master.memberships)||!obj(master.matchAppearances))throw Error('El JSON no correspon al contracte de jugadors ZonaOK.');
  const pmap=new Map(),ms=new Map(),as=new Map(),fixtures=new Map(),fixtureMeta=new Map();
  const today=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Madrid'});
  for(const f of (Array.isArray(catalog?.rows)?catalog.rows:Array.isArray(catalog?.matches)?catalog.matches:[])){const l=String(f.leagueId||''),m=String(f.matchId||'');if(!id(l)||!id(m))continue;const k=l+'|'+m;if(fixtures.has(k)){fixtures.set(k,null);continue}fixtures.set(k,f)}
- for(const [k,p] of Object.entries(master.players)){if(!obj(p)||k!==p.playerId||!id(k)||!clean(p.name))continue;pmap.set(k,{playerId:k,name:clean(p.name),birthYear:num(p.birthYear)&&!p.birthYearConflict?p.birthYear:undefined})}
+ for(const [k,p] of Object.entries(master.players)){if(!obj(p)||k!==p.playerId||!id(k)||!clean(p.name))continue;pmap.set(k,{playerId:k,name:clean(p.name),birthYear:!p.birthYearConflict?(num(p.birthYear)&&p.birthYear>=1900&&p.birthYear<=new Date().getFullYear()?p.birthYear:num(birthYears[k])&&birthYears[k]>=1900&&birthYears[k]<=new Date().getFullYear()?birthYears[k]:undefined):undefined})}
  for(const m of Object.values(master.memberships)){if(!obj(m)||!pmap.has(m.playerId)||!id(m.leagueId)||!id(m.teamFilterId)||m.seasonId!==master.seasonId)continue;const k=m.playerId+'|'+m.leagueId+'|'+m.teamFilterId;if(ms.has(k))continue;ms.set(k,{playerId:m.playerId,leagueId:m.leagueId,teamFilterId:m.teamFilterId,seasonId:m.seasonId,teamName:clean(m.teamName)||'Equip desconegut',clubName:clean(m.clubName)||'Club desconegut',leagueName:clean(m.leagueName),groupName:clean(m.groupName)||clean(m.leagueName)||'Competició '+m.leagueId,seasonName:clean(m.seasonName)||'Temporada '+m.seasonId,position:['goalkeeper','field'].includes(m.position)?m.position:undefined,sports:{...stats(m.sports),...stats(m.profileStats)},profileUrl:officialUrl(m.profileUrl,m.leagueId),clubCrestId:/^\d+(?:_\d+)?$/.test(m.clubCrestId||'')?m.clubCrestId:undefined})}
  const byPlayerLeague=new Map();for(const m of ms.values()){const k=m.playerId+'|'+m.leagueId;if(!byPlayerLeague.has(k))byPlayerLeague.set(k,[]);byPlayerLeague.get(k).push(m)}
  const positionsByMember=new Map();
@@ -57,8 +57,9 @@ function mount(){
     return new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).json();
    });
    const catalogPromise=fetch('zonaok-tots-partits.json',options).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(c=>{if(!Array.isArray(c?.matches)||!c.matches.length)throw Error('Catàleg de partits no vàlid');return c});
-   const [master,catalog]=await Promise.all([masterPromise,catalogPromise]);
-   const n=ingest(master,catalog);
+   const yearsPromise=fetch('imports/jugadors-anys.json',options).then(r=>r.ok?r.json():null).then(y=>y?.schema==='zonaok-jugadors-anys-v1'&&y.source==='FECAPA'&&obj(y.years)?y.years:{}).catch(()=>({}));
+   const [master,catalog,birthYears]=await Promise.all([masterPromise,catalogPromise,yearsPromise]);
+   const n=ingest(master,catalog,birthYears);
    status.textContent=n.players+' jugadors disponibles'+(n.coverageVerified?'':' · Cobertura parcial');
    return true;
   }catch(e){status.textContent=loaded?'Error de lectura · Dades anteriors conservades':'No s’han pogut carregar les dades reals. Comprova la connexió i torna a provar.';status.classList.add('zok-jp-error');return false}
