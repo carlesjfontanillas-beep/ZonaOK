@@ -402,8 +402,8 @@
     if(actaUrl || (liveActa&&nacionalLeague)){
       const acta=make('button','zok-recent-acta'+(liveActa?' zok-recent-acta-live':''),liveActa?'ACTA':'Acta');
       acta.type='button';
-      acta.setAttribute('aria-label',liveActa?'Obrir les incidències del partit a FECAPA':'Veure la fitxa i l’acta del partit');
-      acta.onclick=()=>{if(liveActa)window.ZonaOKOpenLiveIncidents?.(row,actaUrl,nacionalLeague);else window.ZonaOKActaFitxa.open(row,actaUrl);};
+      acta.setAttribute('aria-label',liveActa?'Obrir les incidències del partit a ZonaOK':'Veure la fitxa i l’acta del partit');
+      acta.onclick=()=>{if(liveActa){if(!window.ZonaOKLiveIncidents?.open(row,actaUrl,nacionalLeague))window.ZonaOKOpenLiveIncidents?.(row,actaUrl,nacionalLeague);}else window.ZonaOKActaFitxa.open(row,actaUrl);};
       top.append(acta);
     }
 
