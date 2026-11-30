@@ -1,0 +1,32 @@
+name: Aturar la primera importació llarga d'anys
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/jugadors-anys-aturar-inicial.yml'
+  workflow_dispatch:
+permissions:
+  actions: write
+  contents: read
+jobs:
+  cancel-legacy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN_ID: '46400695984'
+    steps:
+      - name: Verificar i aturar només l'execució antiga
+        shell: bash
+        run: |
+          set -euo pipefail
+          run="$(gh api "repos/$GH_REPO/actions/runs/$RUN_ID")"
+          jq -e '.head_sha == "7da9297dce09e90ebd6dc38012056cde8e6a4bd7" and .name == "Importació mensual dels anys de naixement"' <<<"$run" >/dev/null
+          status="$(jq -r '.status' <<<"$run")"
+          if [[ "$status" == "completed" ]]; then
+            echo "L'execució antiga ja ha acabat."
+            exit 0
+          fi
+          gh run cancel "$RUN_ID" --repo "$GH_REPO"
+          echo "Cancel·lació sol·licitada només per a l'execució inicial."
