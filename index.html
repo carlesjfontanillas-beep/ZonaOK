@@ -1451,14 +1451,32 @@ window.ZonaOKStateTeamName=(function makeResolver(table,fixtures){
     add(playerName.split(/\s+/)[0],'👤',()=>league?openFavoriteFecapaDialog('PLANTILLA · '+fav.category,{liga:league,vista:'plantillas'}):openFavoriteFecapaDialog('PLANTILLA · '+fav.category,{}, {pending:'No s’ha pogut identificar la lliga FECAPA d’aquest equip.'}));
     add('Rànquing','📊',()=>openFavoriteRanking(league,fav));
     box.append(actions);
+    window.ZonaOKWarmScorers?.();
   }
   window.ZonaOKAppendFavoriteTeamActions=appendFavoriteTeamActions;
+  let scorerMaster=null,scorerWarmScheduled=false;
+  window.ZonaOKGetScorersMaster=()=>{
+    if(scorerMaster&&(scorerMaster.pending||Date.now()-scorerMaster.at<120000))return scorerMaster.promise;
+    const slot={pending:true,at:0,promise:null};scorerMaster=slot;
+    slot.promise=fetch(new URL('imports/jugadors-master.json.gz',document.baseURI),{cache:'no-cache',credentials:'same-origin'}).then(response=>{
+      if(!response.ok)throw Error('HTTP '+response.status);
+      if(typeof DecompressionStream==='undefined')throw Error('Navegador sense suport gzip.');
+      return new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).json();
+    }).then(master=>{slot.pending=false;slot.at=Date.now();return master},error=>{if(scorerMaster===slot)scorerMaster=null;throw error});
+    return slot.promise;
+  };
+  window.ZonaOKWarmScorers=()=>{
+    if(scorerWarmScheduled||scorerMaster&&(scorerMaster.pending||Date.now()-scorerMaster.at<120000)||navigator.connection?.saveData)return;
+    scorerWarmScheduled=true;
+    const warm=()=>{scorerWarmScheduled=false;window.ZonaOKGetScorersMaster().catch(()=>{});};
+    if(window.requestIdleCallback)window.requestIdleCallback(warm,{timeout:1500});else setTimeout(warm,500);
+  };
   window.ZonaOKOpenScorers=(category,playerId='',playerName='',teamId='')=>{
     if(!category)return;
     const previous=document.querySelector('dialog.zok-scorers-dialog');if(previous?.open)previous.close();
     const d=el('dialog','zok-scorers-dialog'),head=el('header','zok-scorers-head'),title=el('strong','','⚽ GOLEJADORS'),close=el('button','','×'),frame=el('iframe');
     d.setAttribute('aria-label','Golejadors de '+category);close.type='button';close.setAttribute('aria-label','Tancar golejadors');close.onclick=()=>d.close();
-    head.append(title,close);frame.title='Golejadors de '+category;const url=new URL('jugadors.html',document.baseURI);url.searchParams.set('v','20261130-golejadors2');url.searchParams.set('golejadors',category);if(playerId)url.searchParams.set('selectedPlayer',playerId);if(playerName)url.searchParams.set('selectedName',playerName);if(teamId)url.searchParams.set('favoriteTeam',teamId);frame.src=url.href;
+    head.append(title,close);frame.title='Golejadors de '+category;const url=new URL('jugadors.html',document.baseURI);url.searchParams.set('v','20261130-golejadors-rapid1');url.searchParams.set('golejadors',category);url.searchParams.set('fastScorers','1');if(playerId)url.searchParams.set('selectedPlayer',playerId);if(playerName)url.searchParams.set('selectedName',playerName);if(teamId)url.searchParams.set('favoriteTeam',teamId);frame.src=url.href;
     d.append(head,frame);document.body.append(d);
     if(!document.getElementById('zok-scorers-style')){const style=el('style');style.id='zok-scorers-style';style.textContent='.zok-scorers-dialog{box-sizing:border-box;width:min(96vw,640px);max-width:96vw;height:min(calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px),780px);max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px);padding:0;margin:auto;overflow:hidden;border:1px solid #52738a;border-radius:16px;background:#102e47;color:#edf5fc}.zok-scorers-dialog[open]{display:flex;flex-direction:column}.zok-scorers-dialog::backdrop{background:#031321bc}.zok-scorers-head{display:flex;align-items:center;justify-content:space-between;padding:6px 10px;border-bottom:1px solid #35516b;color:#fbc252;flex:none}.zok-scorers-head button{width:36px;height:36px;border:1px solid #52738a;border-radius:10px;background:#214762;color:#fff;font-size:23px;padding:0}.zok-scorers-dialog iframe{display:block;width:100%;min-height:0;flex:1;border:0;background:#102e47}';document.head.append(style);}
     d.addEventListener('close',()=>d.remove(),{once:true});d.showModal();close.blur();
