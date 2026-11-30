@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Read-only, strictly limited diagnostic of five official FECAPA profile URLs."""
-import asyncio,json,re,gzip
+import asyncio,json,re,gzip,argparse
 from pathlib import Path
 from urllib.parse import urlparse,parse_qs
 from playwright.async_api import async_playwright
@@ -8,6 +8,7 @@ from zonaok_jugadors_anys import extract_year
 from zonaok_jugadors_auto import url, numeric
 from zonaok_fecapa_players import chromium_context
 
+ROSTER_TARGET="https://www.hoqueipatins.fecapa.cat/?liga=4774&vista=plantillas&filtro=11244"
 TARGETS=[
  ("plantilla_11244","https://www.hoqueipatins.fecapa.cat/?liga=4774&vista=plantillas&filtro=11244&jugador=14801&s=41"),
  ("plantilla","https://www.hoqueipatins.fecapa.cat/?liga=4774&vista=plantillas&filtro=11169&jugador=39326&s=41"),
@@ -38,7 +39,7 @@ SCAN=r"""()=>{
    frames:document.querySelectorAll('iframe').length,tables:document.querySelectorAll('table').length,
    bodyLength:document.body?.innerText?.length||0};
 }"""
-async def probe(ctx,label,target):
+async def probe(ctx,label,target,roster=False):
  page=await ctx.new_page()
  network={}
  failures=set()
@@ -66,18 +67,26 @@ async def probe(ctx,label,target):
                 # Never print names, birth dates, or per-player personal values.
                 data.update(host=u.hostname,main=frame==page.main_frame,yearReadable=year is not None)
                 summaries.append(data)
-                found=found or year is not None
+                if roster:
+                    exact=await frame.evaluate("""()=>[...document.querySelectorAll('a[href]')].some(a=>{try{const u=new URL(a.href,location.href);return u.searchParams.get('jugador')==='14801'}catch{return false}})""")
+                    data["exactPlayerLink"]=exact
+                    found=found or exact
+                else:found=found or year is not None
             except Exception:continue
-        print(json.dumps({'probe':label,'frames':summaries,'yearReadable':found,'network':network,'failedScripts':sorted(failures)}),flush=True)
+        print(json.dumps({'probe':label,'frames':summaries,'rosterLinkFound' if roster else 'yearReadable':found,'network':network,'failedScripts':sorted(failures)}),flush=True)
         if found:break
     return found
  except Exception as e:
     print(json.dumps({'probe':label,'error':type(e).__name__}),flush=True);return False
  finally:await page.close()
 async def main():
+ parser=argparse.ArgumentParser();parser.add_argument('--roster-only',action='store_true');args=parser.parse_args()
  async with async_playwright() as pw:
     browser,ctx=await chromium_context(pw)
     try:
+        roster_ok=await probe(ctx,'plantilla_base',ROSTER_TARGET,roster=True)
+        print(json.dumps({'rosterLinkFound':roster_ok}),flush=True)
+        if args.roster_only:return
         targets=five_targets()
         results=[]
         for label,target in targets:
