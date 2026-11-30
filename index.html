@@ -2183,12 +2183,12 @@ function zonaokStandingSuggestions(input,values){
   }
   input._zokStandingSuggest(hierarchical?values:[...new Set(values)].filter(Boolean).sort((a,b)=>a.localeCompare(b,'ca',{sensitivity:'base'})));
 }
-let standingScope='favorites';
+let standingScope='favorites',standingDirectGroupId='';
 function setStandingScope(scope,clear=false){
   standingScope=scope==='all'?'all':'favorites';
   document.getElementById('standing-favorites')?.setAttribute('aria-pressed',String(standingScope==='favorites'));
   document.getElementById('standing-all')?.setAttribute('aria-pressed',String(standingScope==='all'));
-  if(clear)for(const id of ['standing-club-filter','standing-category-filter'])document.getElementById(id).value='';
+  if(clear){standingDirectGroupId='';for(const id of ['standing-club-filter','standing-category-filter'])document.getElementById(id).value='';}
 }
 
 /* Classificacions: historial de partits de l'equip dins del grup seleccionat. */
@@ -2312,7 +2312,7 @@ async function zonaokOpenStandingTeamMatches(entry,row,display){
     `;document.head.append(style);
   }
   const d=mk('dialog','zok-standing-history'),header=mk('header'),title=mk('div','zok-standing-history-title'),actions=mk('div','zok-standing-history-actions'),standings=mk('button','zok-standing-history-standings','🏆'),close=mk('button','','×'),body=mk('div','zok-standing-history-body');
-  title.append(mk('strong','',display),mk('small','',entry.name+' · Temporada '+temporadaActual().nom));close.type='button';close.setAttribute('aria-label','Tancar els partits');close.onclick=()=>d.close();standings.type='button';standings.title='Classificació · '+entry.name;standings.setAttribute('aria-label','Veure la classificació de '+entry.name);standings.onclick=()=>{d.close();if(window.ZonaOKRankingDialog?.open)window.ZonaOKRankingDialog.close();const nav=document.querySelector('.zok-bottom-nav [data-tab="classificacions"]');if(nav)nav.click();else selectSection('classificacions');setStandingScope('all',true);$('#standing-category-filter').value=entry.name;renderSection('classificacions');};actions.append(standings,close);header.append(title,actions);d.append(header,body);d.setAttribute('aria-label','Partits de '+display);body.append(mk('p','zok-standing-history-summary','Carregant partits…'));document.body.append(d);d.addEventListener('close',()=>d.remove(),{once:true});d.showModal();
+  title.append(mk('strong','',display),mk('small','',entry.name+' · Temporada '+temporadaActual().nom));close.type='button';close.setAttribute('aria-label','Tancar els partits');close.onclick=()=>d.close();standings.type='button';standings.title='Classificació · '+entry.name;standings.setAttribute('aria-label','Veure la classificació de '+entry.name);standings.onclick=()=>{d.close();if(window.ZonaOKRankingDialog?.open)window.ZonaOKRankingDialog.close();const nav=document.querySelector('.zok-bottom-nav [data-tab="classificacions"]');if(nav)nav.click();else selectSection('classificacions');setStandingScope('all',true);standingDirectGroupId=String(entry.id||'');document.getElementById('standing-category-filter').value=entry.name;renderSection('classificacions');};actions.append(standings,close);header.append(title,actions);d.append(header,body);d.setAttribute('aria-label','Partits de '+display);body.append(mk('p','zok-standing-history-summary','Carregant partits…'));document.body.append(d);d.addEventListener('close',()=>d.remove(),{once:true});d.showModal();
   try{
     let source=window.ZonaOKFullAgendaRows||[];
     if(!source.length){const res=await fetch('zonaok-tots-agenda.json',{cache:'no-cache'});if(!res.ok)throw Error('No s’ha pogut carregar l’Agenda.');const data=await res.json();if(!Array.isArray(data.rows))throw Error('Agenda no disponible.');source=data.rows;}
@@ -2362,7 +2362,7 @@ function renderClassificationSection(box){
   const categoryChoices=zokCategoryChoices(entries.map(e=>e.name));
   const matchClub=(entry,row,value)=>!normalize(value)||zonaokStandingQueryMatches(zonaokStandingDisplayName(entry.id,row.team),value)||zonaokStandingQueryMatches(row.team,value);
   const hasClub=(entry,value)=>!normalize(value)||entry.rows.some(row=>matchClub(entry,row,value));
-  const hasCategory=(entry,value)=>zokCategoryMatches(entry.name,value,categoryChoices);
+  const exactDirectGroup=standingDirectGroupId&&entries.some(e=>String(e.id)===standingDirectGroupId);const hasCategory=(entry,value)=>exactDirectGroup?String(entry.id)===standingDirectGroupId:zokCategoryMatches(entry.name,value,categoryChoices);
   const clubOptions=new Map();
   for(const entry of entries.filter(e=>hasCategory(e,selectedCategory)))for(const row of entry.rows){
     const display=zonaokStandingDisplayName(entry.id,row.team),key=zonaokStandingClubKey(display);
@@ -2767,7 +2767,7 @@ $$('#publish-shared').onclick=()=>window.open('https://github.com/carlesjfontani
 $$('#reload-shared').onclick=()=>window.ZonaOKRefreshSources?.();
 $$('#guide-button').onclick=()=>$$('#guide').showModal();$$('#guide-close').onclick=()=>$$('#guide').close();$$('#clear-button').onclick=()=>window.ZonaOKRefreshSources?.();$$('#refresh-home').onclick=()=>selectSection('home');$$('#close-results').onclick=()=>selectSection('home');document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>selectSection(b.dataset.tab));
 for(const [id,scope] of [['standing-favorites','favorites'],['standing-all','all']])document.getElementById(id).onclick=()=>{setStandingScope(scope,true);if(section==='classificacions')renderSection('classificacions')};
-for(const id of ['standing-club-filter','standing-category-filter'])document.getElementById(id)?.addEventListener('input',()=>{if(section==='classificacions')renderSection('classificacions')});
+for(const id of ['standing-club-filter','standing-category-filter'])document.getElementById(id)?.addEventListener('input',()=>{if(id==='standing-category-filter')standingDirectGroupId='';if(section==='classificacions')renderSection('classificacions')});
 $$('#week-prev').onclick=()=>changeWeek(-1);
 $$('#week-next').onclick=()=>changeWeek(1);
 $$('#week-today').onclick=resetWeek;
