@@ -256,7 +256,17 @@ function profileNumbers(rows,matches){
 function uniqueMatches(rows,id){const allowed=new Set(rows.map(key)),seen=new Map();for(const a of (D.matchesFor?.(id)||D.appearances)){if(a.playerId===id&&(allowed.has(key(a))||(rows.length===D.list(id).length&&rows.some(m=>m.leagueId===a.leagueId)&&!a.teamFilterId))){const k=a.seasonId+'|'+a.leagueId+'|'+a.matchId;if(!seen.has(k))seen.set(k,a)}}return [...seen.values()].sort((a,b)=>String(b.fixture.date).localeCompare(String(a.fixture.date)))}
 // Categoria sencera: conserva el nivell i l'edat, treu únicament el sufix de grup.
 const category=Totals.category;
-const embeddedCategory=new URLSearchParams(location.search).get('golejadors')||'';
+const embeddedParams=new URLSearchParams(location.search),embeddedCategory=embeddedParams.get('golejadors')||'';
+function embeddedSelectedPlayer(peers){
+ const ids=new Set(peers.map(m=>m.playerId)),requested=embeddedParams.get('selectedPlayer')||'';
+ if(requested&&ids.has(requested))return requested;
+ const teamId=embeddedParams.get('favoriteTeam')||'',assigned=read().teamPlayers?.[teamId];
+ if(assigned&&ids.has(assigned))return assigned;
+ const name=D.norm(embeddedParams.get('selectedName')||'');
+ if(!name)return null;
+ const matches=D.players.filter(p=>ids.has(p.playerId)&&D.norm(p.name)===name);
+ return matches.length===1?matches[0].playerId:null;
+}
 function goalRecords(peers){
   const ranked=rankGroups(peers.filter(m=>m.position==='field'||(!m.position&&Number.isInteger(m.sports?.goals))));
   ranked.sort((a,b)=>(b.goals??-1)-(a.goals??-1)||byId(a.playerId).name.localeCompare(byId(b.playerId).name,'ca'));
@@ -272,7 +282,12 @@ function renderEmbeddedScorers(){
  root.append(el('h2','zok-jp-gold',label),el('p','zok-jp-note','Tots els grups de la categoria'));
  if(!D.loaded){root.append(el('p','zok-jp-note','Carregant golejadors…'));return;}
  const records=goalRecords(peers);
- if(records.length)rankTable(['Pos.','Jugador','Club','Gols','PJ'],records,null);
+ const selected=embeddedSelectedPlayer(peers);
+ if(records.length){
+  const record=records.find(r=>r.playerId===selected);
+  if(record){const jump=btn('★ '+record.cells[1]+' · '+record.cells[0]+'è',()=>root.querySelector('.zok-jp-rank-current')?.scrollIntoView({block:'center',behavior:'smooth'}),'zok-jp-scorer-jump');root.append(jump)}
+  rankTable(['Pos.','Jugador','Club','Gols','PJ'],records,selected);
+ }
  else root.append(el('p','zok-jp-note','No hi ha golejadors disponibles per a aquesta categoria.'));
  root.append(el('p','zok-jp-note','* PJ provisional segons les actes úniques disponibles quan falta el total oficial.'));
  window.scrollTo(0,0);
