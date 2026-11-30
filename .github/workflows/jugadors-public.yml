@@ -17,6 +17,18 @@ on:
       - 'scripts/zonaok_fecapa_players.py'
       - 'schemas/jugadors-master.schema.json'
       - 'tests/test_jugadors*.py'
+      - 'scripts/zonaok_live_finals.py'
+      - 'scripts/zonaok_classificacions_auto.py'
+      - 'scripts/zonaok_schedule_gate.py'
+      - 'scripts/zonaok_watchdog.py'
+      - 'tests/test_live_finals.py'
+      - 'tests/test_schedule_gate_window.py'
+      - 'tests/test_watchdog.py'
+      - '.github/workflows/zonaok-auto-agenda.yml'
+      - '.github/workflows/zonaok-auto-actes.yml'
+      - '.github/workflows/zonaok-classificacions-auto.yml'
+      - '.github/workflows/zonaok-push-events.yml'
+      - '.github/workflows/zonaok-watchdog-importacions.yml'
   workflow_dispatch:
     inputs:
       mode:

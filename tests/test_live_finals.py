@@ -24,4 +24,14 @@ class LiveFinals(unittest.TestCase):
         self.assertFalse(recent_acta_final(dict(r,competition='OK LIGA PLATA SUR'),clock))
         self.assertFalse(recent_acta_final(dict(r,iso='2026-11-26'),clock))
         self.assertFalse(recent_acta_final(dict(r,homeScore=None),clock))
+    def test_nightly_includes_yesterday_even_if_acta_complete(self):
+        clock=datetime(2026,11,30,3,tzinfo=timezone.utc)
+        r={'iso':'2026-11-29','time':'11:00','status':'FINAL','homeScore':2,'awayScore':1,'leagueId':'4784','competition':'JUVENIL OR 6','home':'A','away':'B','actaState':'available','finalDetectedAt':'2026-11-29T12:00:00Z'}
+        groups={'competitions':{'4784:a':{'leagueId':'4784','name':'JUVENIL OR 6','standingsAt':'2026-11-29T11:00:00Z','standings':[{'team':'A'},{'team':'B'}]}}}
+        self.assertEqual(targets({'matches':[r]},groups,clock),{})
+        self.assertEqual(targets({'matches':[r]},groups,clock,include_yesterday=True),{'4784':{'JUVENIL OR 6'}})
+        self.assertEqual(targets({'matches':[dict(r,status='EN JOC')]},groups,clock,include_yesterday=True),{})
+        self.assertEqual(targets({'matches':[dict(r,iso='2026-11-28')]},groups,clock,include_yesterday=True),{})
+        groups['competitions']['4784:a']['standingsAt']='2026-11-29T12:10:00Z'
+        self.assertEqual(targets({'matches':[r]},groups,clock,include_yesterday=True),{})
 if __name__=='__main__':unittest.main()
