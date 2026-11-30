@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-11-30T11:03:32Z",
+  "publishedAt": "2026-11-30T11:05:45Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "resultats-7dies",
   "agendaCount": 12186,
@@ -16079,9 +16079,9 @@
       "venue": "PISTA MANLLEU",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "146641",
+      "leagueId": "4775",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4775&vista=calendar&partido=146641",
       "status": "FINAL",
       "round": "",
       "homeScore": 3,
@@ -16092,7 +16092,9 @@
       "directeUpdatedAt": "2026-11-29T22:37:19Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-11-29T22:37:19Z",
-      "finalDetectedAt": "2026-11-29T18:58:19Z"
+      "finalDetectedAt": "2026-11-29T18:58:19Z",
+      "actaCheckedAt": "2026-11-30T11:03:22.583530+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-11-29",

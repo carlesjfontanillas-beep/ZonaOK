@@ -433152,7 +433152,7 @@
     "4779|148201": {
       "status": "pending",
       "fingerprint": "[4,5,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148201\"]",
-      "checkedAt": "2026-11-30T08:41:40.819926+00:00",
+      "checkedAt": "2026-11-30T11:03:42.557061+00:00",
       "statsAttemptRevision": 4
     },
     "4779|148202": {
@@ -433311,7 +433311,7 @@
     "4779|148204": {
       "status": "pending",
       "fingerprint": "[1,10,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148204\"]",
-      "checkedAt": "2026-11-30T08:41:40.820350+00:00",
+      "checkedAt": "2026-11-30T11:03:42.557790+00:00",
       "statsAttemptRevision": 4
     },
     "4779|148383": {
@@ -470044,7 +470044,7 @@
     "4782|150940": {
       "status": "pending",
       "fingerprint": "[14,1,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=calendar&partido=150940\"]",
-      "checkedAt": "2026-11-30T08:41:12.724899+00:00",
+      "checkedAt": "2026-11-30T11:03:22.584179+00:00",
       "statsAttemptRevision": 4
     },
     "4782|150998": {
@@ -479537,6 +479537,96 @@
         "officialFouls": {
           "home": 0,
           "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4775|146641": {
+      "status": "verified",
+      "fingerprint": "[3,5,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4775&vista=calendar&partido=146641\"]",
+      "checkedAt": "2026-11-30T11:03:22.583530+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "3",
+            "away": "5"
+          },
+          "FALTES": {
+            "home": "13",
+            "away": "16"
+          },
+          "TARGETES BLAVES": {
+            "home": "1",
+            "away": "2"
+          },
+          "FALTES DIRECTES": {
+            "home": "2",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 13,
+          "away": 16
+        },
+        "header": {
+          "competition": "NACIONAL CATALANA FEMENINA",
+          "season": "2026/2027",
+          "venue": "PISTA MANLLEU",
+          "dateTime": "29/11/2026 - 18:15",
+          "round": "JORNADA 10",
+          "referee1": "FONT PARÉS, ERNEST",
+          "referee2": "VÍLCHEZ CACHO, OSCAR",
+          "timekeeper": "DOMENECH TUBALL, JOSEP",
+          "rinkDelegate": "DOMENECH TUBALL, JOSEP"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "BAUCELLS LÓPEZ, NIL"
+            },
+            {
+              "role": "Delegat",
+              "name": "COBO TRABAL, JORDI"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "BATLLE RODRIGUEZ, ALEX"
+            },
+            {
+              "role": "2n entrenador",
+              "name": "INSENSER MORGADES, FEDE"
+            },
+            {
+              "role": "Delegat",
+              "name": "VERA GALEA, ANTONIO"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "1",
+            "score": "1-2",
+            "fouls": "7-10"
+          },
+          {
+            "period": "2",
+            "score": "2-3",
+            "fouls": "6-6"
+          },
+          {
+            "period": "TOTAL",
+            "score": "3-5",
+            "fouls": "13-16"
+          }
+        ],
+        "officialFouls": {
+          "home": 13,
+          "away": 16
         }
       },
       "statsRevision": 4
