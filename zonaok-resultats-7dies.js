@@ -400,11 +400,6 @@
     }
     teams.append(buildTeam(row.home, row.homeLogo, row, 'home'), center, buildTeam(row.away, row.awayLogo, row, 'away'));
     card.append(top, teams);
-    const selectedClub=clubFilter?.value?.trim();
-    if(activePeriod==='past'&&selectedClub&&validResult(row)&&clubFilter._zokOptions?.some(v=>norm(v)===norm(selectedClub))){
-      const follows=side=>norm(teamLabel(row[side],teamKey(row[side],row[side+'Logo'],row,side),row,side))===norm(selectedClub);
-      window.ZonaOKColorMatchScore?.(card,row,follows('home'),follows('away'));
-    }
     return card;
   }
 
