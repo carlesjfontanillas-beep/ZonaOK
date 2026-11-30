@@ -36,7 +36,7 @@ on:
       timezone: Europe/Madrid
     - cron: '0 0-5,7-23 * * *'
       timezone: Europe/Madrid
-    - cron: '5,10,15,20,25,30,35,40,45,50,55 * * * *'
+    - cron: '*/5 * * * *'
 
 permissions:
   contents: read
