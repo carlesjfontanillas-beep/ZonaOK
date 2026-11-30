@@ -1,4 +1,5 @@
 name: ZonaOK - Classificacions AUTO (prova segura)
+run-name: ${{ github.event_name == 'schedule' && github.event.schedule == '0 4 * * *' && 'Classificacions repàs nocturn' || format('Classificacions {0}', inputs.scope || 'live') }}
 
 on:
   workflow_dispatch:
@@ -29,6 +30,8 @@ on:
         default: true
   schedule:
     - cron: '8,23,38,53 * * * *'
+    - cron: '0 4 * * *'
+      timezone: Europe/Madrid
 
 permissions:
   contents: write
@@ -59,7 +62,7 @@ jobs:
       - name: Decidir si hi ha classificacions de finals pendents
         id: schedule_gate
         env:
-          REQUEST_SCOPE: ${{ github.event_name == 'schedule' && 'live' || inputs.scope }}
+          REQUEST_SCOPE: ${{ github.event_name == 'schedule' && (github.event.schedule == '0 4 * * *' && 'fast' || 'live') || inputs.scope }}
         run: |
           python - <<'PY'
           import os,sys
@@ -85,8 +88,8 @@ jobs:
       - name: Navegar per FECAPA i capturar les classificacions (V2 rapida/completa)
         if: ${{ steps.schedule_gate.outputs.run == 'true' }}
         env:
-          LIMIT: ${{ github.event_name == 'schedule' && '20' || inputs.limit }}
-          SCOPE: ${{ github.event_name == 'schedule' && 'live' || inputs.scope }}
+          LIMIT: ${{ github.event_name == 'schedule' && (github.event.schedule == '0 4 * * *' && '50' || '20') || inputs.limit }}
+          SCOPE: ${{ github.event_name == 'schedule' && (github.event.schedule == '0 4 * * *' && 'fast' || 'live') || inputs.scope }}
           OFFSET: ${{ github.event_name == 'schedule' && '0' || inputs.offset }}
         shell: bash
         run: |

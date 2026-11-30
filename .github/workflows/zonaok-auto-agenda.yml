@@ -28,8 +28,8 @@ on:
         type: boolean
         default: true
   schedule:
-    - cron: '0 8 * * *'
-    - cron: '0 9 * * *'
+    - cron: '0 5 * * *'
+      timezone: Europe/Madrid
 
 permissions:
   contents: write

@@ -3,7 +3,7 @@
 import json,re,subprocess,sys
 from datetime import datetime,timezone
 from pathlib import Path
-from zonaok_schedule_gate import directe_followup_count,read_matches,MADRID
+from zonaok_schedule_gate import directe_followup_count,push_window_count,read_matches,MADRID
 from zonaok_live_finals import recent_acta_final,read_targets
 
 WORKFLOWS={
@@ -20,6 +20,8 @@ WORKFLOWS={
 FAIL={'failure','cancelled','timed_out','startup_failure','action_required','stale'}
 PUSH='zonaok-push-events.yml'
 def retry_args(workflow,run):
+    if workflow=='zonaok-classificacions-auto.yml' and run.get('displayTitle')=='Classificacions repàs nocturn':
+        return ['scope=fast','limit=50','publish=true']
     if workflow!=PUSH:return WORKFLOWS[workflow]
     title=run.get('displayTitle','')
     # Only genuine events may be retried. Never replay fictitious notifications.
@@ -61,29 +63,35 @@ def main():
     now=datetime.now(timezone.utc)
     catalog=Path('zonaok-tots-partits.json')
     due_directe=bool(directe_followup_count(catalog,now))
+    due_push=bool(push_window_count(catalog,now))
+    local=now.astimezone(MADRID)
+    historic_window=3 <= local.hour < 6
     due_actes=any(recent_acta_final(r,now) and r.get('actaState')!='available' for r in read_matches(catalog))
     try:due_classificacions=bool(read_targets())
     except (OSError,ValueError,TypeError,KeyError) as exc:
         print(f'::warning::Classificacions: no es pot verificar si toca actualitzar: {type(exc).__name__}',flush=True)
         due_classificacions=False
     due_historic=False
-    if not due_directe:
+    if historic_window and not due_directe:
         for p in (Path('imports/actes-recovery-state.json'),Path('imports/actes-recovery-20261101-12.json'),Path('imports/actes-recovery-20261001-31.json'),Path('imports/actes-recovery-20260901-30.json')):
             try:
                 after=json.loads(p.read_text()).get('lastActs',{}).get('after',{})
                 due_historic |= bool(after.get('historicalUnverified',0))
             except (OSError,ValueError,TypeError):
                 pass
-    # Do not rely on an arbitrary scheduled success to prove the 10 h import ran.
+    # Do not rely on an arbitrary scheduled success to prove the 05 h import ran.
     try:
         cap=json.loads(Path('imports/agenda-daily-report.json').read_text()).get('capturedAt')
         last=datetime.fromisoformat(cap.replace('Z','+00:00')).astimezone(MADRID)
         local=now.astimezone(MADRID)
-        agenda_due=local.hour>=10 and (last.date()!=local.date() or last.hour<10)
-    except (OSError,ValueError,TypeError,AttributeError):agenda_due=now.astimezone(MADRID).hour>=10
+        agenda_due=local.hour>=5 and (last.date()!=local.date() or last.hour<5)
+    except (OSError,ValueError,TypeError,AttributeError):agenda_due=local.hour>=5
     errors=0
-    due_map={'zonaok-auto-directe.yml':due_directe,PUSH:due_directe,'zonaok-actes-live.yml':due_actes,'zonaok-classificacions-auto.yml':due_classificacions,'zonaok-auto-agenda.yml':agenda_due,'zonaok-auto-actes.yml':due_historic}
+    due_map={'zonaok-auto-directe.yml':due_directe,PUSH:due_push,'zonaok-actes-live.yml':due_actes,'zonaok-classificacions-auto.yml':due_classificacions,'zonaok-auto-agenda.yml':agenda_due,'zonaok-auto-actes.yml':due_historic}
     for workflow in WORKFLOWS:
+        if workflow=='zonaok-auto-actes.yml' and not historic_window:
+            print(f'{workflow}: repàs històric reservat a la matinada',flush=True)
+            continue
         if workflow=='jugadors-public.yml' and due_directe:
             print(f'{workflow}: repàs històric ajornat fins que acabi la finestra de partits',flush=True)
             continue

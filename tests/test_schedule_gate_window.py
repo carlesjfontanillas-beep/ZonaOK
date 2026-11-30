@@ -51,5 +51,33 @@ class TestDirecteWindow(unittest.TestCase):
             row.update(status='FINAL',homeScore=3,awayScore=1)
             self.assertEqual(count(12,0),0)
 
+class TestNewSchedule(unittest.TestCase):
+    def test_agenda_daily_slot_and_push_daily_slot(self):
+        for month in (1, 7):
+            now=datetime(2026,month,25,5,37,tzinfo=ZoneInfo("Europe/Madrid"))
+            self.assertTrue(should_run("agenda","0 5 * * *",now,Path("nonexistent"))[0])
+            self.assertTrue(should_run("push","0 6 * * *",now,Path("nonexistent"))[0])
+
+    def test_push_windows_final_and_active(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp)/"matches.json"
+            row={"iso":"2026-11-25","time":"21:00","status":"SENSE COMENÇAR"}
+            def check(h,m,wanted,day=25):
+                p.write_text(json.dumps({"matches":[row]}))
+                now=datetime(2026,11,day,h,m,tzinfo=ZoneInfo("Europe/Madrid"))
+                self.assertEqual(should_run("push","5,10,15,20,25,30,35,40,45,50,55 * * * *",now,p)[0],wanted)
+            check(20,29,False)
+            check(20,30,True)
+            check(23,30,True)
+            check(23,31,False)
+            row["status"]="EN JOC"
+            check(23,45,True)
+            check(0,15,True,26)
+            row["status"]="FINAL"
+            check(23,20,True)
+            check(23,45,False)
+            row["status"]="AJORNAT"
+            check(21,0,False)
+
 if __name__=="__main__":
     unittest.main()
