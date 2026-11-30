@@ -304,8 +304,75 @@
       norm(record.competition) === norm(option) && clubMatches(record));
     return false;
   }
+  // A single visual group; retain the existing preference fields.
+  const categoryKey = value => norm(value).replace(/\bFASE\s*(\d+)\b/g,'FASE $1');
+  const categoryFamily = value => clean(value)
+    .replace(/\s+(?:GRUP|GRUPO)\s+[A-Z0-9]+$/i,'')
+    .replace(/\b(OR|PLATA|BRONZE|BRONCE)\s+\d+$/i,'$1')
+    .replace(/\b(PB[- ]INICIACI[ÓO]|PREBENJAM[IÍ]|BENJAM[IÍ])\s+\d+$/i,'$1')
+    .replace(/\bFASE\s*(\d+)\b/gi,'FASE $1').trim();
+  const categorySort=(a,b)=>a.localeCompare(b,'ca',{numeric:true,sensitivity:'base'});
+  function hierarchy(values, selection){
+    const marked=new Set([...selection.categories,...selection.competitions].map(categoryKey));
+    const groups=new Map();
+    for(const raw of values){
+      const label=clean(raw);if(!label)continue;
+      const family=categoryFamily(label),fk=categoryKey(family),key=categoryKey(label);
+      if(!groups.has(fk))groups.set(fk,{label:family,key:fk,children:new Map()});
+      if(key!==fk&&!groups.get(fk).children.has(key))groups.get(fk).children.set(key,label);
+    }
+    const selectedGroup=g=>marked.has(g.key)||[...g.children.keys()].some(k=>marked.has(k));
+    return [...groups.values()].sort((a,b)=>Number(selectedGroup(b))-Number(selectedGroup(a))||categorySort(a.label,b.label)).map(g=>({
+      label:g.label,key:g.key,checked:marked.has(g.key),
+      children:[...g.children.entries()].sort((a,b)=>Number(marked.has(b[0]))-Number(marked.has(a[0]))||categorySort(a[1],b[1])).map(([key,label])=>({key,label,checked:marked.has(key)}))
+    }));
+  }
+  function toggleCategory(selection,option,isFamily,checked){
+    const key=categoryKey(option.label);
+    for(const field of ['categories','competitions'])selection[field]=selection[field].filter(value=>categoryKey(value)!==key);
+    if(checked)selection[isFamily?'competitions':'categories'].push(option.label);
+  }
+  let categorySearch='';
+  function renderCategoryGroup(matchingClubs,globalQuery){
+    const section=document.createElement('section');section.className='zok-favorite-group';
+    const heading=document.createElement('h2');heading.textContent='Competició/Categories';
+    const amount=document.createElement('small');heading.append(amount);section.append(heading);
+    const input=document.createElement('input');input.type='search';input.className='zok-favorite-category-search';
+    input.placeholder='Cerca competicions o grups…';input.setAttribute('aria-label','Cerca competicions o grups');input.autocomplete='off';input.value=categorySearch;section.append(input);
+    const list=document.createElement('div');list.className='zok-favorite-list zok-favorite-category-list';section.append(list);
+    const scoped=scopedOptions('categories',matchingClubs);
+    const groups=hierarchy([...scoped,...selected.categories,...selected.competitions],selected);
+    const clubScopedKeys=new Set(scoped.map(categoryKey));
+    const shown=groups.filter(g=>!globalQuery||g.key.includes(globalQuery)||g.children.some(c=>c.key.includes(globalQuery))||matchingClubs.size&&
+      (clubScopedKeys.has(g.key)||g.children.some(c=>clubScopedKeys.has(c.key)))||g.checked||g.children.some(c=>c.checked));
+    const total=groups.reduce((sum,g)=>sum+1+g.children.length,0);
+    const selectedCount=groups.reduce((sum,g)=>sum+Number(g.checked)+g.children.filter(c=>c.checked).length,0);
+    amount.textContent=selectedCount+' / '+total;
+    function rowFor(option,isFamily){
+      const row=document.createElement('label');row.className='zok-favorite-option '+(isFamily?'zok-favorite-category-family':'zok-favorite-category-child');
+      const checkbox=document.createElement('input');checkbox.type='checkbox';checkbox.checked=option.checked;
+      checkbox.addEventListener('change',()=>{toggleCategory(selected,option,isFamily,checkbox.checked);save();render();});
+      const label=document.createElement('span');label.className='zok-favorite-option-label';label.textContent=option.label;
+      row.append(checkbox,label);return row;
+    }
+    function draw(){
+      const q=categoryKey(categorySearch);
+      const fragment=document.createDocumentFragment();
+      for(const family of shown){
+        const familyMatches=!q||family.key.includes(q);
+        const children=family.children.filter(c=>familyMatches||c.key.includes(q));
+        if(!familyMatches&&!children.length)continue;
+        fragment.append(rowFor(family,true));
+        for(const child of children)fragment.append(rowFor(child,false));
+      }
+      if(!fragment.childNodes.length){const empty=document.createElement('p');empty.className='zok-favorite-empty';empty.textContent='No hi ha competicions o grups que coincideixin.';fragment.append(empty);}
+      list.replaceChildren(fragment);
+    }
+    input.addEventListener('input',()=>{categorySearch=input.value;draw();});
+    draw();return section;
+  }
   function renderCount() {
-    const count = GROUPS.reduce((total, [key]) => total + selected[key].length, 0);
+    const count = selected.clubs.length+selected.teams.length+new Set([...selected.categories,...selected.competitions].map(categoryKey)).size;
     nodes.count.textContent = `${count} ${count === 1 ? 'seleccionat' : 'seleccionats'}`;
   }
   function render() {
@@ -322,6 +389,8 @@
     const playerSection = document.getElementById('jugadors-favorits');
     nodes.groups.replaceChildren();
     for (const [key, title] of GROUPS) {
+      if(key==='competitions')continue;
+      if(key==='categories'){nodes.groups.append(renderCategoryGroup(matchingClubs,query));continue;}
       const section = document.createElement('section');
       section.className = 'zok-favorite-group';
       const heading = document.createElement('h2');
