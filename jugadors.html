@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ca"><head><link rel="stylesheet" href="zonaok-pronostic.css?v=20261129-finestres-iguals2"><script src="zonaok-pronostic.js?v=20261126-pronostic-8jugadors1"></script><script src="zonaok-admin-device.js?v=20261126-admin-device1"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#061d33"><title>Jugadors · ZonaOK</title><link rel="stylesheet" href="style.css?v=20261118-season"><link rel="stylesheet" href="jugadors.css?v=20261126-porter-fons1"><script defer src="jugadors-dades-prova.js?v=20261125-cerca-nav2"></script><script defer src="jugadors-data.js?v=20261130-anys-fecapa1"></script><script src="zonaok-acta-links.js?v=20261125-acta1"></script><script defer src="zonaok-player-totals.js?v=20261128-pj-actes1"></script><script defer src="jugadors.js?v=20261130-golejadors1"></script><script src="zonaok-nav-shared.js?v=20261126-nav-order1"></script><script defer src="jugadors-nav.js?v=20261130-categoria-propia1"></script><script defer src="zonaok-gestos.js?v=20261125-relectura1"></script><link rel="stylesheet" href="zonaok-nav-shared.css?v=20261126-nav-fit5"><link rel="stylesheet" href="zonaok-push-header.css?v=20261125-push6-page">
+<html lang="ca"><head><script>if(new URLSearchParams(location.search).has('golejadors'))document.documentElement.classList.add('zok-scorers-frame');</script><link rel="stylesheet" href="zonaok-pronostic.css?v=20261129-finestres-iguals2"><script src="zonaok-pronostic.js?v=20261126-pronostic-8jugadors1"></script><script src="zonaok-admin-device.js?v=20261126-admin-device1"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#061d33"><title>Jugadors · ZonaOK</title><link rel="stylesheet" href="style.css?v=20261118-season"><link rel="stylesheet" href="jugadors.css?v=20261126-porter-fons1"><script defer src="jugadors-dades-prova.js?v=20261125-cerca-nav2"></script><script defer src="jugadors-data.js?v=20261130-anys-fecapa1"></script><script src="zonaok-acta-links.js?v=20261125-acta1"></script><script defer src="zonaok-player-totals.js?v=20261128-pj-actes1"></script><script defer src="jugadors.js?v=20261130-golejadors2"></script><script src="zonaok-nav-shared.js?v=20261126-nav-order1"></script><script defer src="jugadors-nav.js?v=20261130-categoria-propia1"></script><script defer src="zonaok-gestos.js?v=20261125-relectura1"></script><link rel="stylesheet" href="zonaok-nav-shared.css?v=20261126-nav-fit5"><link rel="stylesheet" href="zonaok-push-header.css?v=20261125-push6-page">
 <link rel="stylesheet" href="zonaok-disseny.css?v=20261126-nav-fit5-r2">
 <script defer src="zonaok-disseny.js?v=20261130-categoria-propia1"></script>
 <link rel="stylesheet" href="zonaok-acta-fitxa.css?v=20261129-finestres-iguals2"><script defer src="zonaok-acta-fitxa.js?v=20261128-acta-linia1"></script>
@@ -29,11 +29,15 @@ body main.app .zok-jp-filters .zok-suggestions button:hover,body main.app .zok-j
 body main.app .zok-jp-filters .zok-jp-filter-hint{margin:3px 6px;color:#b9dbec;font-size:11px;line-height:1.35}
 </style>
 <style>
-body.zok-jp-embedded-scorers{margin:0;padding:0!important;background:#102e47!important}
-body.zok-jp-embedded-scorers .mast,body.zok-jp-embedded-scorers .bottom,body.zok-jp-embedded-scorers .footer{display:none!important}
-body.zok-jp-embedded-scorers main.app{width:100%;max-width:none;margin:0;padding:0 10px 12px!important;box-sizing:border-box}
-body.zok-jp-embedded-scorers #jp-profile-panel{margin:0!important;padding:0!important;border:0;background:transparent;box-shadow:none}
-body.zok-jp-embedded-scorers .zok-jp-rank-wrap{box-sizing:border-box}
+html.zok-scorers-frame{scroll-padding:0!important;min-height:0}
+html.zok-scorers-frame body{margin:0!important;padding:0!important;background:#102e47!important;min-height:0}
+html.zok-scorers-frame body main.app > .mast,html.zok-scorers-frame body nav.bottom,html.zok-scorers-frame body .footer,html.zok-scorers-frame body #zok-pull-status{display:none!important}
+html.zok-scorers-frame body main.app.zok-jp-app{width:100%;max-width:none;margin:0!important;padding:8px 10px 12px!important;box-sizing:border-box;min-height:0}
+html.zok-scorers-frame body main.app #jp-profile-panel{margin:0!important;padding:0!important;border:0;background:transparent;box-shadow:none}
+html.zok-scorers-frame .zok-jp-rank-wrap{box-sizing:border-box;margin-top:8px}
+html.zok-scorers-frame .zok-jp-rank-current{background:#5b4b28!important;outline:2px solid #fbc252;outline-offset:-2px}
+html.zok-scorers-frame .zok-jp-rank-current td,html.zok-scorers-frame .zok-jp-rank-current button{color:#ffe0a0!important;font-weight:800}
+html.zok-scorers-frame .zok-jp-scorer-jump{display:block;width:100%;border:1px solid #fbc252;background:#493c24;color:#ffdc91;border-radius:9px;padding:8px;font:inherit;font-weight:750;text-align:left;overflow-wrap:anywhere}
 </style></head>
 <body><main class="app zok-jp-app"><header class="mast">
     <div>
