@@ -19,7 +19,7 @@ function render(){
  const list=el('div',q?'zok-jp-suggestions':'zok-jp-selected-list');list.setAttribute('aria-label',q?'Coincidències de jugadors':'Jugadors seleccionats');
  for(const p of (q?found.slice(0,limit):found)){
   const row=el('label','zok-jp-row'),c=el('input');c.type='checkbox';c.checked=selected.has(p.playerId);c.setAttribute('aria-label',p.name);
-  c.onchange=()=>{try{if(c.checked)input.value='';D.fav(p.playerId,c.checked);render()}catch{note.textContent='No s’ha pogut desar la selecció.';render()}};
+  c.onchange=()=>{try{D.fav(p.playerId,c.checked);if(c.checked){input.value='';input.blur();window.dispatchEvent(new Event('zonaok:favorites-selection-added'));}render()}catch{note.textContent='No s’ha pogut desar la selecció.';render()}};
   row.append(c,playerText(p));list.append(row)
  }
  if(q){list.prepend(el('p','zok-jp-note',found.length+' coincidències de tot el catàleg'));if(found.length>limit){const more=btn('Mostra més jugadors ('+(found.length-limit)+' restants)',()=>{const old=list.scrollTop;limit+=40;render();const next=results.querySelector('.zok-jp-suggestions');if(next)next.scrollTop=old});list.append(more)}}results.append(list);
@@ -39,7 +39,7 @@ function mount(){
    picked.hidden=!picked.childNodes.length;
    opts.replaceChildren();const query=D.norm(q.value);opts.hidden=!query;if(!query)return;
    const found=eligible.filter(p=>matches(p,query));
-   for(const p of found.slice(0,8)){const b=btn('',()=>{q.value='';D.assign(id,p.playerId);show();render()});b.append(playerText(p,id));opts.append(b)}
+   for(const p of found.slice(0,8)){const b=btn('',()=>{q.value='';q.blur();D.assign(id,p.playerId);window.dispatchEvent(new Event('zonaok:favorites-selection-added'));show();render()});b.append(playerText(p,id));opts.append(b)}
    if(!found.length)opts.append(el('p','zok-jp-note','Cap jugador coincideix.'));
    else if(found.length>8)opts.append(el('p','zok-jp-note','Escriu més lletres.'));
   }

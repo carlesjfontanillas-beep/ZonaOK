@@ -334,6 +334,12 @@
     if(checked)selection[isFamily?'competitions':'categories'].push(option.label);
   }
   let categorySearch='';
+  function clearSearchAfterSelection(){
+    nodes.search.value='';
+    categorySearch='';
+    if(document.activeElement===nodes.search)nodes.search.blur();
+  }
+  window.addEventListener('zonaok:favorites-selection-added',()=>{if(!nodes.groups)return;clearSearchAfterSelection();render();});
   function renderCategoryGroup(matchingClubs,globalQuery){
     const section=document.createElement('section');section.className='zok-favorite-group';
     const heading=document.createElement('h2');heading.textContent='Competició/Categories';
@@ -352,7 +358,7 @@
     function rowFor(option,isFamily){
       const row=document.createElement('label');row.className='zok-favorite-option '+(isFamily?'zok-favorite-category-family':'zok-favorite-category-child');
       const checkbox=document.createElement('input');checkbox.type='checkbox';checkbox.checked=option.checked;
-      checkbox.addEventListener('change',()=>{toggleCategory(selected,option,isFamily,checkbox.checked);save();render();});
+      checkbox.addEventListener('change',()=>{toggleCategory(selected,option,isFamily,checkbox.checked);if(checkbox.checked)clearSearchAfterSelection();save();render();});
       const label=document.createElement('span');label.className='zok-favorite-option-label';label.textContent=option.label;
       row.append(checkbox,label);return row;
     }
@@ -433,6 +439,7 @@
             ? [...selected[key], id]
             : selected[key].filter(value => value !== id);
           if (key === 'clubs' && !checkbox.checked) delete selected.clubLogoUrls[id];
+          if (checkbox.checked) clearSearchAfterSelection();
           save();
           render();
           if (key === 'clubs') void discoverClubLogos();
