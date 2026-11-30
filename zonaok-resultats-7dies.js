@@ -465,7 +465,13 @@
         (matches.length ? 'No hi ha partits en joc amb aquests filtres.' : 'No hi ha partits en joc ara mateix.') :
         (matches.length ? 'No hi ha partits amb aquests filtres durant '+period+'.' :
         'No hi ha partits '+(activePeriod === 'past' ? 'finalitzats' : 'programats')+' durant '+period+'.')));
-    } else for (const row of selected) content.append(buildCard(row));
+    } else for (const row of selected) {
+      content.append(buildCard(row));
+      if(activePeriod==='past'&&club)window.ZonaOKPaintResult?.(content.lastElementChild,row,()=>{
+        if(!clubFilter._zokOptions?.some(v=>norm(v)===norm(club)))return [false,false];
+        return ['home','away'].map(side=>norm(teamLabel(row[side],teamKey(row[side],row[side+'Logo'],row,side),row,side))===norm(club));
+      });
+    }
     if (publishedAt) {
       try {
         const stamp = new Intl.DateTimeFormat('ca-ES', {
