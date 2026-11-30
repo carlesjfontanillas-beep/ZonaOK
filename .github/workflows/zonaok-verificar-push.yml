@@ -20,3 +20,58 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -p 'test_push_events.py' -v
+
+  retired-history-cleanup:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'ZonaOK: netejar historial retirat 20261130')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Eliminar només execucions acabades de workflows retirats
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import collections, json, os, subprocess, sys
+          repo = os.environ["GH_REPO"]
+          assert repo == "carlesjfontanillas-beep/ZonaOK"
+          retired = [".github/workflows/zonaok-activar-supervisor.yml",".github/workflows/zonaok-agenda-baixes.yml",".github/workflows/zonaok-agenda-girona-figueres.yml",".github/workflows/zonaok-agenda-prebenjami-girona.yml",".github/workflows/zonaok-agenda-publicacio-reintent.yml",".github/workflows/zonaok-agenda-reparacio-confirmats.yml",".github/workflows/zonaok-agenda-reparacio-restants.yml",".github/workflows/zonaok-agenda-sitges-capellades.yml",".github/workflows/zonaok-calendari-v6-verificar.yml",".github/workflows/zonaok-v6-completar-calendaris.yml",".github/workflows/zonaok-v6-publicar-primer-lot.yml",".github/workflows/zonaok-diagnostic-nacional-identitat.yml",".github/workflows/zonaok-diagnostic-ton-lleida.yml",".github/workflows/zonaok-diagnostic-push-actual.yml",".github/workflows/zonaok-recuperacio-imports-20261125.yml",".github/workflows/zonaok-repas-20261128.yml",".github/workflows/zonaok-verificar-dependencies-20261125.yml",".github/workflows/zonaok-reactivar-operativa.yml",".github/workflows/zonaok-recuperacio-temporada.yml",".github/workflows/jugadors-anys-aturar-inicial.yml"]
+          allowed = set(retired)
+          def api(path, *args):
+              return json.loads(subprocess.check_output(["gh","api",path,*args], text=True))
+          present = {x["path"] for x in api(f"repos/{repo}/contents/.github/workflows?ref=main")}
+          if allowed & present:
+              raise SystemExit("Retired workflow still exists on main: "+str(allowed & present))
+          def scan():
+              pages=api(f"repos/{repo}/actions/runs?per_page=100","--paginate","--slurp")
+              rows=[r for p in pages for r in p.get("workflow_runs",[])]
+              return [r for r in rows if r.get("path","").split("@",1)[0] in allowed]
+          runs=scan()
+          busy={r["path"].split("@",1)[0] for r in runs if r["status"]!="completed"}
+          counts=collections.Counter()
+          errors=[]
+          for run in runs:
+              path=run["path"].split("@",1)[0]
+              if path in busy or run["status"]!="completed":
+                  continue
+              rid=int(run["id"])
+              current=api(f"repos/{repo}/actions/runs/{rid}")
+              if current["status"]!="completed" or current["path"].split("@",1)[0]!=path or path not in allowed:
+                  errors.append(rid)
+                  continue
+              p=subprocess.run(["gh","api","--method","DELETE",f"repos/{repo}/actions/runs/{rid}","--silent"])
+              if p.returncode:
+                  errors.append(rid)
+              else:
+                  counts[path]+=1
+          remaining=scan()
+          summary={"deleted":sum(counts.values()),"by_path":dict(counts),"active_paths_skipped":sorted(busy),"remaining":dict(collections.Counter(r["path"].split("@",1)[0] for r in remaining)),"errors":errors}
+          print(json.dumps(summary,ensure_ascii=False,indent=2))
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as out:
+              out.write("## Neteja d'historial de workflows retirats\n\n```json\n"+json.dumps(summary,ensure_ascii=False,indent=2)+"\n```\n")
+          sys.exit(1 if errors or remaining else 0)
+          PY
