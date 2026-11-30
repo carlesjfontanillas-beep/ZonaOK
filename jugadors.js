@@ -2,7 +2,7 @@
 'use strict';
 const D=window.ZonaOKJugadors,$=id=>document.getElementById(id),el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
 const search=$('jp-search-panel'),profile=$('jp-profile-panel'),root=$('jp-profile');let scope='favorites',active=null,tab='Resum',membershipKey='',rankingCategory='',photoDb,rankHistory=[];
-const read=D.read,byId=id=>D.players.find(p=>p.playerId===id);
+const read=D.read;let playerIndex=new Map(D.players.map(p=>[p.playerId,p]));const byId=id=>playerIndex.get(id);
 function db(){if(!photoDb)photoDb=new Promise((ok,no)=>{const r=indexedDB.open(D.preview?'zonaok-jugadors-preview-photos':'zonaok-jugadors-photos',1);r.onupgradeneeded=()=>r.result.createObjectStore('photos');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});return photoDb}
 async function photo(id,method='get',value){const d=await db();return new Promise((ok,no)=>{const t=d.transaction('photos',method==='get'?'readonly':'readwrite'),s=t.objectStore('photos');const r=method==='put'?s.put(value,id):method==='delete'?s.delete(id):s.get(id);t.oncomplete=()=>ok(r.result);t.onerror=()=>no(t.error);t.onabort=()=>no(t.error)})}
 function openPhoto(blob,name){
@@ -234,7 +234,17 @@ function stat(label,v){const n=el('div','zok-jp-stat'),shown=v===undefined||v===
 function cardCount(label,color,value,partial=false){const item=el('span','zok-jp-team-card-count'),shown=(value??'—')+(partial?'*':'');item.setAttribute('aria-label',label+': '+shown);item.title=label+': '+shown;item.append(cardSymbol(color),el('span','zok-jp-team-card-value',shown));return item}
 function card(...nodes){const n=el('article','zok-jp-card');n.append(...nodes);return n}
 function open(id,fromRanking=false){if(!byId(id))return;if(!fromRanking)rankHistory=[];active=id;tab='Resum';membershipKey=ALL;rankingCategory='';search.hidden=true;profile.hidden=false;renderProfile();window.scrollTo(0,0)}
-function openRankPlayer(id){if(!byId(id))return;if(id!==active&&active)rankHistory.push({id:active,tab,membershipKey,rankingCategory,scroll:window.scrollY});open(id,true)}
+let openingRankPlayer=false;
+async function openRankPlayer(id){
+ if(!byId(id)||openingRankPlayer)return;
+ if(embeddedCategory&&embeddedParams.get('fastScorers')==='1'&&window.ZonaOKEnsureFullPlayers){
+  openingRankPlayer=true;root.setAttribute('aria-busy','true');
+  const note=el('p','zok-jp-note','Carregant la fitxa del jugador…');note.setAttribute('role','status');root.prepend(note);
+  let ok=false;try{ok=await window.ZonaOKEnsureFullPlayers()}catch{}finally{openingRankPlayer=false;root.removeAttribute('aria-busy');note.remove()}
+  if(!ok){const error=el('p','zok-jp-note','No s’ha pogut carregar la fitxa. Torna a provar-ho.');error.setAttribute('role','status');root.prepend(error);return}
+ }
+ if(id!==active&&active)rankHistory.push({id:active,tab,membershipKey,rankingCategory,scroll:window.scrollY});open(id,true)
+}
 function backToRanking(){const prev=rankHistory.pop();if(!prev||!byId(prev.id))return;active=prev.id;tab=prev.tab;membershipKey=prev.membershipKey;rankingCategory=prev.rankingCategory;renderProfile();requestAnimationFrame(()=>window.scrollTo(0,prev.scroll))}
 function back(){if(embeddedCategory){renderEmbeddedScorers();return}rankHistory=[];active=null;profile.hidden=true;search.hidden=false;renderList();window.scrollTo(0,0)}
 const key=m=>m.leagueId+'|'+m.teamFilterId;
@@ -294,8 +304,8 @@ function renderEmbeddedScorers(){
 }
 function rankGroups(rows){
  const groups=new Map();for(const x of rows){if(!byId(x.playerId))continue;if(!groups.has(x.playerId))groups.set(x.playerId,[]);groups.get(x.playerId).push(x)}
- const acts=new Map();for(const a of D.appearances){if(!groups.has(a.playerId))continue;if(!acts.has(a.playerId))acts.set(a.playerId,[]);acts.get(a.playerId).push(a)}
- return [...groups].map(([playerId,ms])=>{const t=Totals.totals(ms,D.list(playerId),acts.get(playerId)||[]);return {playerId,ms,club:[...new Set(ms.map(m=>m.clubName).filter(Boolean))].join(' / ')||'—',...t.sp,partialPlayed:t.partial.includes('played')}});
+ const acts=new Map();if(!D.matchesFor)for(const a of D.appearances){if(!groups.has(a.playerId))continue;if(!acts.has(a.playerId))acts.set(a.playerId,[]);acts.get(a.playerId).push(a)}
+ return [...groups].map(([playerId,ms])=>{const t=Totals.totals(ms,D.list(playerId),D.matchesFor?.(playerId)||acts.get(playerId)||[]);return {playerId,ms,club:[...new Set(ms.map(m=>m.clubName).filter(Boolean))].join(' / ')||'—',...t.sp,partialPlayed:t.partial.includes('played')}});
 }
 function rankTable(headers,rows,id){
  const wrap=el('div','zok-jp-rank-wrap'),table=el('table','zok-jp-rank-table'),thead=el('thead'),hr=el('tr'),body=el('tbody');
@@ -394,10 +404,10 @@ else if(tab==='Equips'){
  }
 }
 else if(tab==='Rànquings')renderCategoryRanking(selected,id)}
-$('jp-favs').onclick=()=>{scope='favorites';searchInput.value='';renderList()};$('jp-all').onclick=()=>{scope='all';searchInput.value='';renderList()};searchInput.oninput=renderList;searchInput.addEventListener('keydown',e=>{if(e.key==='Escape'){searchInput.value='';renderList()}else if(e.key==='Enter'&&!suggestions.hidden){const first=suggestions.querySelector('.zok-jp-row-main');if(first){e.preventDefault();first.click()}}});mountFilters();filterOptions();renderList();
+$('jp-favs').onclick=()=>{scope='favorites';searchInput.value='';renderList()};$('jp-all').onclick=()=>{scope='all';searchInput.value='';renderList()};searchInput.oninput=renderList;searchInput.addEventListener('keydown',e=>{if(e.key==='Escape'){searchInput.value='';renderList()}else if(e.key==='Enter'&&!suggestions.hidden){const first=suggestions.querySelector('.zok-jp-row-main');if(first){e.preventDefault();first.click()}}});if(!embeddedCategory){mountFilters();filterOptions();renderList();}
 function openRequestedPlayer(){const id=new URLSearchParams(location.search).get('playerId');if(id&&byId(id)&&!active){open(id);return true}return false}
 window.ZonaOKOpenActaPlayer=id=>{if(!byId(id))return false;open(id);return true};
 if(embeddedCategory){document.body.classList.add('zok-jp-embedded-scorers');renderEmbeddedScorers();const check=()=>window.ZonaOKRefreshPlayers?.().then(ok=>{if(!ok&&!D.loaded&&!active)root.replaceChildren(el('p','zok-jp-note','No s’han pogut carregar els golejadors. Tanca la finestra i torna-ho a provar.'))});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',check,{once:true});else check()}else openRequestedPlayer();
-window.addEventListener('zonaok:jugadors-loaded',()=>{filterOptions();if(embeddedCategory&&!active){renderEmbeddedScorers();return}if(openRequestedPlayer())return;if(active&&byId(active)&&D.list(active).length){renderProfile();return}rankHistory=[];active=null;profile.hidden=true;search.hidden=false;renderList()});
+window.addEventListener('zonaok:jugadors-loaded',()=>{playerIndex=new Map(D.players.map(p=>[p.playerId,p]));if(!embeddedCategory)filterOptions();if(embeddedCategory&&!active){renderEmbeddedScorers();return}if(openRequestedPlayer())return;if(active&&byId(active)&&D.list(active).length){renderProfile();return}rankHistory=[];active=null;profile.hidden=true;search.hidden=false;renderList()});
 window.addEventListener('pageshow',e=>{if(e.persisted)active?renderProfile():embeddedCategory?renderEmbeddedScorers():renderList()});
 })();
