@@ -128,7 +128,44 @@ jobs:
                       finally:await ctx.close();await browser.close()
               a.persist(doc,before)
               snapshot=copy.deepcopy(doc)
-              detail=await a.acts(doc,Path('data'),control)
+              # A single targeted retry: the roster may render before the status.
+              # Keep the official final-status rule; capture the actual label for diagnosis.
+              import zonaok_jugadors_blocks as blocks
+              import zonaok_jugadors_incremental as inc
+              original_reader=blocks.closed_acta
+              closure_checks=[]
+              class StatusPage:
+                  def __init__(self,page):self.page=page
+                  def __getattr__(self,name):return getattr(self.page,name)
+                  async def wait_for_selector(self,selector,*args,**kwargs):
+                      result=await self.page.wait_for_selector(selector,*args,**kwargs)
+                      if selector=='.sidgad-match-modal .sidgad-roster-table':
+                          labels=[]
+                          for _ in range(12):
+                              labels=await self.page.locator('.sidgad-match-modal:visible .sidgad-modal-status:visible').all_inner_texts()
+                              if any(inc.norm(v) in inc.FINAL for v in labels) and not any(inc.LIVE.search(inc.norm(v)) for v in labels):break
+                              await self.page.wait_for_timeout(1000)
+                          closure_checks.append({'labels':labels,'modalCount':await self.page.locator('.sidgad-match-modal:visible').count()})
+                          print('147208 estat oficial:',json.dumps(closure_checks[-1],ensure_ascii=False),flush=True)
+                      return result
+              class StatusContext:
+                  def __init__(self,ctx):self.ctx=ctx
+                  def __getattr__(self,name):return getattr(self.ctx,name)
+                  async def new_page(self):return StatusPage(await self.ctx.new_page())
+              async def retry_reader(ctx,league,match,details=None):
+                  if (str(league),str(match))!=('4776','147208'):
+                      return await original_reader(ctx,league,match,details)
+                  for attempt in range(3):
+                      summary,official,error=await original_reader(StatusContext(ctx),league,match,details)
+                      if error not in ('closure_unverified','TimeoutError'):break
+                      if attempt<2:await asyncio.sleep(3)
+                  return summary,official,error
+              blocks.closed_acta=retry_reader
+              try:
+                  detail=await a.acts(doc,Path('data'),control)
+              finally:
+                  blocks.closed_acta=original_reader
+              control['closureChecks147208']=closure_checks
               a.persist(doc,snapshot)
               results=[{'date':DAY,'time':r['time'],'competition':r['competition'],'home':r['home'],'away':r['away'],'leagueId':r.get('leagueId'),'matchId':r.get('matchId'),'actaState':r.get('actaState'),'actaUrl':r.get('actaUrl'),'complete':complete(r)} for r in doc['matches'] if key(r) in KEYS]
               control.update({'requested':10,'initial':initial,'calendarChecks':report,'lastActs':detail,'results':results,'remaining':sum(not r['complete'] for r in results),'finishedAt':f.utc_now()})
