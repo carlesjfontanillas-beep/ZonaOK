@@ -47,6 +47,7 @@ jobs:
             python3 -m unittest discover -s tests -p 'test_merge_tots.py' -v
             python3 scripts/zonaok_merge_tots.py
             git add -- zonaok-tots-agenda.json zonaok-tots-resultats-7dies.json zonaok-data.json
+            python scripts/zonaok_skip_timestamp_only.py
             if git diff --cached --quiet; then
               echo 'Agenda i resultats ja actualitzats: cap canvi.'
               exit 0
