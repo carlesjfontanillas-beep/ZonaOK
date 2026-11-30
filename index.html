@@ -1446,7 +1446,7 @@ window.ZonaOKStateTeamName=(function makeResolver(table,fixtures){
     if(!document.getElementById('zok-team-quick-style')){const style=document.createElement('style');style.id='zok-team-quick-style';style.textContent='.zok-team-quick-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0 0 10px}.zok-team-quick-actions button{display:flex;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:42px;padding:8px 5px;border:1px solid #315875;border-radius:12px;background:#173a57;color:#f2f8ff;font:inherit;font-size:clamp(10px,2.8vw,12px);overflow-wrap:anywhere;font-weight:800;line-height:1.15}.zok-team-quick-actions button:focus-visible{outline:2px solid #ffb66f;outline-offset:2px}';document.head.append(style)}
     const actions=el('div','zok-team-quick-actions');
     const add=(label,icon,run)=>{const b=el('button','',icon+' '+label);b.type='button';b.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();run()});actions.append(b)};
-    add('Classificació','🏆',()=>league?openFavoriteFecapaDialog('CLASSIFICACIÓ · '+fav.category,{liga:league,vista:'clasificaciones'}):openFavoriteFecapaDialog('CLASSIFICACIÓ · '+fav.category,{}, {pending:'No s’ha pogut identificar la lliga FECAPA d’aquest equip.'}));
+    add('Classificació','🏆',()=>window.ZonaOKOpenFilteredStandings?.(fav.category,league));
     add('Golejadors','⚽',()=>league?openFavoriteFecapaDialog('GOLEJADORS · '+fav.category,{liga:league,vista:'estadisticas'}):openFavoriteFecapaDialog('GOLEJADORS · '+fav.category,{}, {pending:'No s’ha pogut identificar la lliga FECAPA d’aquest equip.'}));
     add(playerName.split(/\s+/)[0],'👤',()=>league?openFavoriteFecapaDialog('PLANTILLA · '+fav.category,{liga:league,vista:'plantillas'}):openFavoriteFecapaDialog('PLANTILLA · '+fav.category,{}, {pending:'No s’ha pogut identificar la lliga FECAPA d’aquest equip.'}));
     add('Rànquing','📊',()=>openFavoriteRanking(league,fav));
@@ -2490,6 +2490,20 @@ window.ZonaOKShowStanding= function(id){
 };
 function selectSection(key){zonaokConfigureFavoriteNav();if(key==='classificacions')setStandingScope('favorites',true);showSeason=isSeasonMenu(key);if(key==='home'){section='home';$$('#results-section').classList.add('hide');$$('#home-cards').scrollIntoView({behavior:'smooth',block:'start'});}else{section=key;$$('#results-section').classList.remove('hide');renderSection(key);$$('#results-section').scrollIntoView({behavior:'smooth',block:'start'});}document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.tab===key));}
 window.ZonaOKSelectSection=selectSection;
+/* Drecera d'equip favorit: obrir les classificacions internes amb el grup filtrat. */
+window.ZonaOKOpenFilteredStandings=(category,league='')=>{
+  const nav=document.querySelector('.zok-bottom-nav [data-tab="classificacions"]');
+  if(nav)nav.click();else selectSection('classificacions');
+  setStandingScope('all',true);
+  const filter=document.getElementById('standing-category-filter');
+  filter.value=String(category||'').trim();
+  const matches=Object.entries(store.classifications||{}).filter(([id,item])=>
+    zokCategoryKey(item.name||id)===zokCategoryKey(filter.value)&&
+    (!league||String(item.leagueId||id.split(':')[0])===String(league)));
+  if(matches.length===1)standingDirectGroupId=String(matches[0][0]);
+  renderSection('classificacions');
+};
+
 function escapeICS(v){return String(v||'').replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;')}
 function exportICS(r){if(!r.iso||!r.time)return toast('No hi ha data i hora confirmades');const local=(r.iso.replace(/-/g,'')+'T'+r.time.replace(':','')+'00');const h=+r.time.slice(0,2);const end=(h+2)%24;const next=end<h?plusDays(r.iso,1).replace(/-/g,''):r.iso.replace(/-/g,'');const finish=next+'T'+String(end).padStart(2,'0')+r.time.slice(3,5)+'00';const event=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ZonaOK//FECAPA//CA','BEGIN:VEVENT','UID:zonaok-'+(r.id||Date.now())+'@zonaok.local','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z$/,'Z'),'DTSTART;TZID=Europe/Madrid:'+local,'DTEND;TZID=Europe/Madrid:'+finish,'SUMMARY:'+escapeICS(r.home+' - '+r.away),'LOCATION:'+escapeICS(r.venue||''),'DESCRIPTION:'+escapeICS('Consulta la font FECAPA. Durada provisional de 2 hores.'),'END:VEVENT','END:VCALENDAR'].join('\r\n');const url=URL.createObjectURL(new Blob([event],{type:'text/calendar;charset=utf-8'}));const a=mk('a');a.href=url;a.download='ZonaOK-partit.ics';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);}
 function prompts(key){
