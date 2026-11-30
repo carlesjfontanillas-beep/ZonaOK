@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Read-only diagnostic of the two user-provided official FECAPA profile URLs."""
-import asyncio,json,re
+"""Read-only, strictly limited diagnostic of five official FECAPA profile URLs."""
+import asyncio,json,re,gzip
+from pathlib import Path
 from urllib.parse import urlparse,parse_qs
 from playwright.async_api import async_playwright
 from zonaok_jugadors_anys import extract_year
+from zonaok_jugadors_auto import url, numeric
 from zonaok_fecapa_players import chromium_context
 
 TARGETS=[
@@ -11,6 +13,19 @@ TARGETS=[
  ("plantilla","https://www.hoqueipatins.fecapa.cat/?liga=4774&vista=plantillas&filtro=11169&jugador=39326&s=41"),
  ("calendari","https://www.hoqueipatins.fecapa.cat/?liga=4774&vista=calendar&filtro=11169&partido=146331&jugador=15405&s=41"),
 ]
+def five_targets():
+    with gzip.open(Path("imports/jugadors-master.json.gz"),"rt",encoding="utf-8") as f:master=json.load(f)
+    targets=list(TARGETS)
+    seen={parse_qs(urlparse(target).query)["jugador"][0] for _,target in targets}
+    for m in sorted(master["memberships"].values(),key=lambda m:(str(m.get("leagueId","")),str(m.get("teamFilterId","")),str(m.get("playerId","")))):
+        pid,league,team,season=(m.get(k) for k in ("playerId","leagueId","teamFilterId","seasonId"))
+        if pid in seen or season!=master["seasonId"] or not all(numeric(v) for v in (pid,league,team,season)):continue
+        targets.append(("cataleg_"+str(len(targets)+1),url(league,season,team,pid)))
+        seen.add(pid)
+        if len(targets)==5:break
+    if len(targets)!=5 or len(seen)!=5:raise ValueError("five_distinct_profiles_required")
+    return targets
+
 SCAN=r"""()=>{
  const fields=[...document.querySelectorAll('[id*="player-birth"],[id*="jugador-nacimiento"],[id*="player-name"]')];
  const birth=document.querySelector('#sidgad-player-birth');
@@ -26,11 +41,14 @@ SCAN=r"""()=>{
 async def probe(ctx,label,target):
  page=await ctx.new_page()
  network={}
+ failures=set()
  def response(r):
     u=urlparse(r.url)
     if u.hostname in ('www.hoqueipatins.fecapa.cat','hoqueipatins.fecapa.cat','sidgad.cloud','sidgad.es','www.sidgad.es'):
         key=f'{u.hostname}:{r.request.resource_type}:{r.status}'
         network[key]=network.get(key,0)+1
+        if r.request.resource_type=='script' and r.status>=400:
+            failures.add((u.hostname,u.path,r.status))
  page.on('response',response)
  try:
     r=await page.goto(target,wait_until='domcontentloaded',timeout=25000)
@@ -50,7 +68,7 @@ async def probe(ctx,label,target):
                 summaries.append(data)
                 found=found or year is not None
             except Exception:continue
-        print(json.dumps({'probe':label,'frames':summaries,'yearReadable':found,'network':network}),flush=True)
+        print(json.dumps({'probe':label,'frames':summaries,'yearReadable':found,'network':network,'failedScripts':sorted(failures)}),flush=True)
         if found:break
     return found
  except Exception as e:
@@ -60,7 +78,10 @@ async def main():
  async with async_playwright() as pw:
     browser,ctx=await chromium_context(pw)
     try:
-        results=await asyncio.gather(*(probe(ctx,label,url) for label,url in TARGETS))
+        targets=five_targets()
+        results=[]
+        for label,target in targets:
+            results.append(await probe(ctx,label,target))
         print(json.dumps({'examples':len(results),'readable':sum(results)}),flush=True)
     finally:await ctx.close();await browser.close()
 if __name__=='__main__':asyncio.run(main())
