@@ -65,6 +65,38 @@ jobs:
                   for value in values:keys.update(name_forms(value))
                   result.append({**row,'nameKeys':sorted(keys)})
               return result
+          def align_known_aliases(league,match,summary,official):
+              import hashlib
+              # Match-scoped, exact full-name evidence for the three reported IDs.
+              # A digest is only an additional equality key; never match by shirt alone.
+              identities={
+                  '4782|150940':('88352','home',58,'ay'),
+                  '4784|151838':('88352','away',58,'ay'),
+                  '4786|152228':('88351','home',17,'an'),
+                  '4779|148204':('74467','away',9,'ce'),
+              }
+              digests={
+                  'ay':{'1b4edbba295a28c2860b0987a0dcd03f7cf744759c175444e58068a8f4f725bf','a153fea78d7da3e3e7c2ae841ff6d98daec5fe4b39fb903f5d809a4038f3e99a'},
+                  'an':{'a9c0826a172858ab7e03740c946728befc27de936eccc96206dde1bf09eabfce','d3c784703c2df021f37bd1fa259994139c4bacf6c6de4a4f8c4bfd049834b961'},
+                  'ce':{'8445c5622020c02ce404d96571fbfafbda3ac60deb62da43be6bcab77d04b8a0','83a4f9e6a3029062eccd71e4f57ace3d4a226cc219ac512529f71eba6e9f7121'},
+              }
+              identity=identities.get(league+'|'+match)
+              if not identity:return
+              pid,side,shirt,alias=identity
+              src=[r for r in summary if (r.get('playerId'),r.get('side'),r.get('shirtNumber'))==(pid,side,shirt)]
+              shirts=[r for r in official if r.get('shirtNumber')==shirt]
+              matches=[r for r in shirts if any(hashlib.sha256(k.encode()).hexdigest() in digests[alias] for k in r.get('nameKeys',[]) if k.startswith(('fullcompact:','fulltokens:')))]
+              applied=False
+              if len(src)==1 and len(matches)==1:
+                  target=matches[0]
+                  # Never replace another existing exact correspondence.
+                  owners=[r for r in summary if r is not src[0] and r.get('shirtNumber')==shirt and set(r.get('nameKeys',[]))&set(target.get('nameKeys',[]))]
+                  other=[r for r in shirts if r is not target and set(r.get('nameKeys',[]))&set(src[0].get('nameKeys',[]))]
+                  if not owners and not other:
+                      proof='confirmed_fullname:'+pid
+                      for r in (src[0],target):r['nameKeys']=sorted(set(r.get('nameKeys',[]))|{proof})
+                      applied=True
+              print('Equivalència exacta:',json.dumps({'matchId':match,'summaryCandidates':len(src),'officialShirtCandidates':len(shirts),'officialNameCandidates':len(matches),'applied':applied}),flush=True)
           def name_regression():
               assert name_forms('MARIE CASTELLA,AYDEN,XAVIER,MATHIAS') & name_forms('Ayden Xavier Mathias Marie Castella')
               assert name_forms('MARIE CASTELLA,ANTON,LOUIS,JEAN') & name_forms('Anton Louis Jean Marie Castella')
@@ -224,6 +256,7 @@ jobs:
                       if not error:
                           summary=normalized_rows(summary,summary=True)
                           official=normalized_rows(official)
+                          align_known_aliases(league,match,summary,official)
                           captured_rows[league+'|'+match]=(summary,official,copy.deepcopy(details or {}))
                       return summary,official,error
                   except Exception:
