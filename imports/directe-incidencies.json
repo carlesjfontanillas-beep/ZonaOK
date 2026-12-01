@@ -1,41 +1,25 @@
 {
   "new": 0,
-  "updated": 624,
-  "unmatched": 1,
+  "updated": 625,
+  "unmatched": 0,
   "ambiguousOrInvalid": 0,
   "unchanged": 0,
-  "unmatchedDetails": [
+  "unmatchedDetails": [],
+  "stateRegistered": 1,
+  "stateRegistrationDetails": [
     {
-      "reason": "no_unique_fixture",
-      "fecapa": {
-        "iso": "2026-12-01",
-        "time": "21:00",
-        "competition": "OK LIGA MASCULINA",
-        "home": "CPV",
-        "away": "LLEI",
-        "homeScore": 4,
-        "awayScore": 2,
-        "homeLogo": "",
-        "awayLogo": "",
-        "leagueId": "",
-        "matchId": "",
-        "status": "EN JOC"
-      },
-      "sameTimeCandidates": [
-        {
-          "iso": "2026-12-01",
-          "time": "21:00",
-          "competition": "LCV MÀSTER 50",
-          "home": "GEIEG",
-          "away": "CLUB PATI CALAFELL",
-          "leagueId": "",
-          "matchId": ""
-        }
+      "iso": "2026-12-01",
+      "time": "21:00",
+      "competition": "OK LIGA MASCULINA",
+      "home": "CPV",
+      "away": "LLEI",
+      "homeScore": 4,
+      "awayScore": 2,
+      "identityPending": [
+        "home"
       ]
     }
   ],
-  "stateRegistered": 0,
-  "stateRegistrationDetails": [],
   "legacyActes": 6350,
-  "resultsLast7Days": 677
+  "resultsLast7Days": 678
 }
