@@ -482,6 +482,12 @@ function playerStandingsMemberships(selected,universe,appearances){
  // Si manca el filtre d'equip, la lliga només identifica l'equip quan és únic.
  return selected.filter(m=>Totals.groupActs([m],appearances,universe).length>0);
 }
+function playedTeamEntries(selected,universe,appearances){
+ return selected.map(member=>({member,acts:Totals.groupActs([member],appearances,universe)})).filter(x=>x.acts.length>0).sort((a,b)=>{
+  const ar=playerStandingAge(a.member),br=playerStandingAge(b.member);
+  return (ar===br?0:ar-br)||String(a.member.groupName||'').localeCompare(String(b.member.groupName||''),'ca',{numeric:true,sensitivity:'base'})||String(a.member.teamName||'').localeCompare(String(b.member.teamName||''),'ca',{numeric:true,sensitivity:'base'});
+ });
+}
 function playerStandingAge(m){
  return (playerAgeCategory(m.groupName)||playerAgeCategory(m.leagueName))?.rank??Infinity;
 }
@@ -560,8 +566,9 @@ if(tab==='Partits'){
  }
 }
 else if(tab==='Equips'){
- for(const x of selected){
-  const acts=Totals.groupActs([x],allMatches,rows);
+ const teams=playedTeamEntries(selected,rows,allMatches);
+ if(!teams.length)root.append(el('p','zok-jp-note','No hi ha cap acta disponible del jugador en els equips seleccionats.'));
+ for(const {member:x,acts} of teams){
   const totals=profileTotals([x],acts,rows,allMatches),line=el('div','zok-jp-team-cards');
   const teamHead=el('div','zok-jp-team-head'),played=el('strong','zok-jp-team-pj',(totals.sp.played??'—')+' PJ'+(totals.partial.includes('played')&&Number.isInteger(totals.sp.played)?'*':''));
   teamHead.append(el('strong','zok-jp-team-name',x.teamName),played);
