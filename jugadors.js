@@ -457,6 +457,14 @@ function loadPlayerStandings(){
  }).catch(error=>{if(playerStandingsCache===slot)playerStandingsCache=null;throw error});
  return slot.promise;
 }
+function playerStandingsMemberships(selected,universe,appearances){
+ // Només vinculacions acreditades per una acta; una plantilla sola no compta.
+ // Si manca el filtre d'equip, la lliga només identifica l'equip quan és únic.
+ return selected.filter(m=>Totals.groupActs([m],appearances,universe).length>0);
+}
+function playerStandingAge(m){
+ return (playerAgeCategory(m.groupName)||playerAgeCategory(m.leagueName))?.rank??Infinity;
+}
 function playerStandingGroups(catalog,selected){
  const result=new Map();
  for(const m of selected){
@@ -466,7 +474,10 @@ function playerStandingGroups(catalog,selected){
   if(!result.has(id))result.set(id,{id,group:match?.[1],name:m.groupName||m.leagueName,members:[]});
   result.get(id).members.push(m);
  }
- return [...result.values()];
+ return [...result.values()].sort((a,b)=>{
+  const ar=Math.min(...a.members.map(playerStandingAge)),br=Math.min(...b.members.map(playerStandingAge));
+  return (ar===br?0:ar-br)||a.name.localeCompare(b.name,'ca',{numeric:true,sensitivity:'base'})||String(a.id).localeCompare(String(b.id),'ca',{numeric:true});
+ });
 }
 function playerStandingTeamMatches(r,group){
  const raw=String(r.team||''),display=zonaokStandingDisplayName(group.id,raw);
@@ -475,11 +486,15 @@ function playerStandingTeamMatches(r,group){
   return (id&&id===String(m.teamFilterId))||[raw,display].some(v=>zokCategoryKey(v)===zokCategoryKey(m.teamName));
  });
 }
-async function renderPlayerStandings(selected){
- const host=el('section','zok-jp-standings-panel');host.append(el('p','zok-jp-note','Carregant classificacions…'));root.append(host);
+async function renderPlayerStandings(selected,id){
+ const host=el('section','zok-jp-standings-panel');root.append(host);
+ const universe=D.list(id),appearances=D.matchesFor?.(id)||D.appearances.filter(a=>a.playerId===id);
+ const eligible=playerStandingsMemberships(selected,universe,appearances);
+ if(!eligible.length){host.append(el('p','zok-jp-note','No hi ha cap acta disponible del jugador en els equips seleccionats.'));return}
+ host.append(el('p','zok-jp-note','Carregant classificacions…'));
  try{
   const {catalog,capturedAt}=await loadPlayerStandings();if(!host.isConnected)return;host.replaceChildren();
-  for(const entry of playerStandingGroups(catalog,selected)){
+  for(const entry of playerStandingGroups(catalog,eligible)){
    const section=el('section','zok-jp-standing-group');section.append(el('h3','zok-jp-gold',entry.name));host.append(section);
    if(!entry.group){section.append(el('p','zok-jp-note','Classificació no disponible per a aquest grup.'));continue}
    const group=entry.group,stamp=new Date(group.standingsAt||group.capturedAt||capturedAt||'');
@@ -539,7 +554,7 @@ else if(tab==='Equips'){
   root.append(teamCard);
  }
 }
-else if(tab==='Classificacions')renderPlayerStandings(selected);
+else if(tab==='Classificacions')renderPlayerStandings(selected,id);
 else if(tab==='Rànquings')renderCategoryRanking(selected,id)}
 $('jp-favs').onclick=()=>{scope='favorites';searchInput.value='';renderList()};$('jp-all').onclick=()=>{scope='all';searchInput.value='';renderList()};searchInput.oninput=renderList;searchInput.addEventListener('keydown',e=>{if(e.key==='Escape'){searchInput.value='';renderList()}else if(e.key==='Enter'&&!suggestions.hidden){const first=suggestions.querySelector('.zok-jp-row-main');if(first){e.preventDefault();first.click()}}});if(!embeddedCategory){mountFilters();filterOptions();renderList();}
 function openRequestedPlayer(){const id=new URLSearchParams(location.search).get('playerId');if(id&&byId(id)&&!active){open(id);return true}return false}
