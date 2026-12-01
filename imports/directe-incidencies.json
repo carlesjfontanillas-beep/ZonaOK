@@ -1,8 +1,1766 @@
 {
   "new": 0,
-  "updated": 0,
-  "unmatched": 0,
-  "unchanged": 0,
+  "updated": 637,
+  "unmatched": 21,
   "ambiguousOrInvalid": 0,
-  "skipEmpty": true
+  "unchanged": 0,
+  "unmatchedDetails": [
+    {
+      "reason": "no_unique_fixture",
+      "fecapa": {
+        "iso": "2026-11-27",
+        "time": "20:00",
+        "competition": "OK LIGA PLATA SUR",
+        "home": "CPA",
+        "away": "VIC",
+        "homeScore": 1,
+        "awayScore": 2,
+        "homeLogo": "",
+        "awayLogo": "",
+        "leagueId": "",
+        "matchId": "",
+        "status": "FINAL"
+      },
+      "sameTimeCandidates": [
+        {
+          "iso": "2026-11-27",
+          "time": "20:00",
+          "competition": "3ª CATALANA GRUP A",
+          "home": "FARNERS",
+          "away": "CLUB PATI TORDERA",
+          "leagueId": "4781",
+          "matchId": "153195"
+        },
+        {
+          "iso": "2026-11-27",
+          "time": "20:00",
+          "competition": "FEM 15 OR",
+          "home": "FENIE ENERGIA CERDANYOLA CCH A",
+          "away": "OXFORD HC SALT",
+          "leagueId": "4802",
+          "matchId": "159434"
+        },
+        {
+          "iso": "2026-11-27",
+          "time": "20:00",
+          "competition": "JÚNIOR OR 5",
+          "home": "FARNERS",
+          "away": "CP RIUDEBITLLES",
+          "leagueId": "4782",
+          "matchId": "151166"
+        },
+        {
+          "iso": "2026-11-27",
+          "time": "20:00",
+          "competition": "JÚNIOR PLATA 2",
+          "home": "SE LA SALLE BONANOVA",
+          "away": "FENIE ENERGIA CERDANYOLA CCH",
+          "leagueId": "4783",
+          "matchId": "150879"
+        }
+      ]
+    },
+    {
+      "reason": "no_unique_fixture",
+      "fecapa": {
+        "iso": "2026-11-28",
+        "time": "13:00",
+        "competition": "OK LIGA IBERDROLA",
+        "home": "CHM",
+        "away": "MH",
+        "homeScore": 0,
+        "awayScore": 2,
+        "homeLogo": "",
+        "awayLogo": "",
+        "leagueId": "",
+        "matchId": "",
+        "status": "FINAL"
+      },
+      "sameTimeCandidates": [
+        {
+          "iso": "2026-11-28",
+          "time": "13:00",
+          "competition": "ALEVÍ OR 7",
+          "home": "CLUB PATI CALAFELL B",
+          "away": "CH LLORET CAFÈS CORNELLÀ",
+          "leagueId": "4789",
+          "matchId": "152791"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "13:00",
+          "competition": "BCN BENJAMÍ OR 2",
+          "home": "AUTO VIGATANA PATÍ VIC A",
+          "away": "CE ARENYS DE MUNT B",
+          "leagueId": "4810",
+          "matchId": "154424"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "13:00",
+          "competition": "FEM 11 PLATA",
+          "home": "CLUB HOQUEI VILASSAR",
+          "away": "CP RIUDOMS",
+          "leagueId": "4807",
+          "matchId": "159742"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "13:00",
+          "competition": "INFANTIL OR 3",
+          "home": "CLUB PATÍ VILAFRANCA AKO A A",
+          "away": "HOQUEI CLUB ALPICAT B",
+          "leagueId": "4786",
+          "matchId": "152004"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "13:00",
+          "competition": "JUVENIL OR 3",
+          "home": "CH OLOT A",
+          "away": "CLUB PATÍ VOLTREGÀ A",
+          "leagueId": "4784",
+          "matchId": "151445"
+        }
+      ]
+    },
+    {
+      "reason": "no_unique_fixture",
+      "fecapa": {
+        "iso": "2026-11-28",
+        "time": "13:30",
+        "competition": "OK LIGA PLATA NORTE",
+        "home": "BAR",
+        "away": "ACO",
+        "homeScore": 6,
+        "awayScore": 3,
+        "homeLogo": "",
+        "awayLogo": "",
+        "leagueId": "",
+        "matchId": "",
+        "status": "FINAL"
+      },
+      "sameTimeCandidates": [
+        {
+          "iso": "2026-11-28",
+          "time": "13:30",
+          "competition": "ALEVÍ OR 3",
+          "home": "VICIO PHC SANT CUGAT A",
+          "away": "UEH BARBERÀ A",
+          "leagueId": "4789",
+          "matchId": "152566"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "13:30",
+          "competition": "BCN PREBENJAMI BRONZE 2",
+          "home": "CLUB PATI TORDERA B",
+          "away": "VICIO PHC SANT CUGAT E",
+          "leagueId": "4815",
+          "matchId": "156673"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "13:30",
+          "competition": "INFANTIL PLATA 5",
+          "home": "SE LA SALLE BONANOVA C",
+          "away": "HOQUEI CLUB CASTELLAR C",
+          "leagueId": "4787",
+          "matchId": "150034"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "13:30",
+          "competition": "JÚNIOR OR 6",
+          "home": "CH CALDES RECAM LÀSER B",
+          "away": "CLUB PATI TORDERA",
+          "leagueId": "4782",
+          "matchId": "151221"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "13:30",
+          "competition": "JUVENIL OR 8",
+          "home": "UEH BARBERÀ A",
+          "away": "CLUB PATÍ RODA A",
+          "leagueId": "4784",
+          "matchId": "151725"
+        }
+      ]
+    },
+    {
+      "reason": "no_unique_fixture",
+      "fecapa": {
+        "iso": "2026-11-28",
+        "time": "15:00",
+        "competition": "OK LIGA PLATA NORTE",
+        "home": "CHVS",
+        "away": "CDM",
+        "homeScore": 3,
+        "awayScore": 0,
+        "homeLogo": "",
+        "awayLogo": "",
+        "leagueId": "",
+        "matchId": "",
+        "status": "FINAL"
+      },
+      "sameTimeCandidates": [
+        {
+          "iso": "2026-11-28",
+          "time": "15:00",
+          "competition": "1ª CATALANA FEMENINA GRUP A",
+          "home": "FARNERS",
+          "away": "CGM IGUALADA FEMENÍ HCP",
+          "leagueId": "4778",
+          "matchId": "147565"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "15:00",
+          "competition": "3ª CATALANA GRUP C",
+          "home": "FENIE ENERGIA CERDANYOLA CCH",
+          "away": "UNIÓ ESPORTIVA D'HORTA",
+          "leagueId": "4781",
+          "matchId": "153659"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "15:00",
+          "competition": "ALEVÍ OR 10",
+          "home": "REUS DEPORTIU C C",
+          "away": "CHP SANT FELIU",
+          "leagueId": "4789",
+          "matchId": "152958"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "15:00",
+          "competition": "ALEVÍ PLATA 5",
+          "home": "SE LA SALLE BONANOVA C",
+          "away": "CP CONGRES D",
+          "leagueId": "4790",
+          "matchId": "149216"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "15:00",
+          "competition": "ALEVÍ PLATA 8",
+          "home": "GENERALI HC PALAU D",
+          "away": "CP MANRESA B",
+          "leagueId": "4790",
+          "matchId": "149487"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "15:00",
+          "competition": "BCN BENJAMÍ OR 4",
+          "home": "CH CALDES RECAM LÀSER C",
+          "away": "CPI SANT IGNASI A",
+          "leagueId": "4810",
+          "matchId": "154535"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "15:00",
+          "competition": "BCN BENJAMÍ PLATA 3",
+          "home": "CH MATARÓ B",
+          "away": "CLUB PATÍ MALGRAT GRUP ESCOBAR",
+          "leagueId": "4811",
+          "matchId": "155347"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "15:00",
+          "competition": "BCN BENJAMÍ PLATA 4",
+          "home": "CP FOLGUEROLES A",
+          "away": "CPI LA SAGRERA E",
+          "leagueId": "4811",
+          "matchId": "155468"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "15:00",
+          "competition": "BCN PB-INICIACIO 3",
+          "home": "UEH BARBERÀ",
+          "away": "HF SANT JOSEP SANT SADURNÍ B",
+          "leagueId": "4816",
+          "matchId": "156952"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "15:00",
+          "competition": "BCN PREBENJAMI BRONZE 4",
+          "home": "CLUB PATI TORRELLES",
+          "away": "MOLLET HC B",
+          "leagueId": "4815",
+          "matchId": "156783"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "15:00",
+          "competition": "BENJAMÍ PLATA GIRONA FASE1 GRUP B",
+          "home": "CH PALAFRUGELL D",
+          "away": "CH OLOT D",
+          "leagueId": "4823",
+          "matchId": "161737"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "15:00",
+          "competition": "FEM 13 OR",
+          "home": "UNIÓ ESPORTIVA D'HORTA B",
+          "away": "FENIE ENERGIA CERDANYOLA CCH B",
+          "leagueId": "4804",
+          "matchId": "158501"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "15:00",
+          "competition": "FEM 17 OR",
+          "home": "FENIE ENERGIA CERDANYOLA CCH A",
+          "away": "MOLLET HC A",
+          "leagueId": "4793",
+          "matchId": "158298"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "15:00",
+          "competition": "INFANTIL OR 6",
+          "home": "CP CONGRÉS C",
+          "away": "REUS DEPORTIU A A",
+          "leagueId": "4786",
+          "matchId": "152174"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "15:00",
+          "competition": "INFANTIL PLATA 4",
+          "home": "VICIO PHC SANT CUGAT D",
+          "away": "UEH BARBERÀ A",
+          "leagueId": "4787",
+          "matchId": "149947"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "15:00",
+          "competition": "INFANTIL PLATA 7",
+          "home": "CLUB PATI CALAFELL C",
+          "away": "HOQUEI CLUB ALPICAT C",
+          "leagueId": "4787",
+          "matchId": "158019"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "15:00",
+          "competition": "JÚNIOR OR 3",
+          "home": "CPI ESPANYOL",
+          "away": "REUS DEPORTIU A A",
+          "leagueId": "4782",
+          "matchId": "151053"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "15:00",
+          "competition": "JÚNIOR PLATA 2",
+          "home": "CH NAVARCLES",
+          "away": "HOQUEI CLARET",
+          "leagueId": "4783",
+          "matchId": "150878"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "15:00",
+          "competition": "JUVENIL OR 1",
+          "home": "IGUALADA HC B",
+          "away": "HOQUEI CASAL ESPLUGA",
+          "leagueId": "4784",
+          "matchId": "151335"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "15:00",
+          "competition": "JUVENIL PLATA 4",
+          "home": "CP CALDES A",
+          "away": "CH LLORET CAFÈS CORNELLÀ",
+          "leagueId": "4785",
+          "matchId": "150681"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "15:00",
+          "competition": "PREBENJAMÍ PLATA-BRONZE F1",
+          "home": "CLUB HOQUEI CADÍ B",
+          "away": "PONS LLEIDA D",
+          "leagueId": "4834",
+          "matchId": "163490"
+        }
+      ]
+    },
+    {
+      "reason": "no_unique_fixture",
+      "fecapa": {
+        "iso": "2026-11-28",
+        "time": "16:10",
+        "competition": "OK LIGA MASCULINA",
+        "home": "LLEI",
+        "away": "NOIA",
+        "homeScore": 5,
+        "awayScore": 1,
+        "homeLogo": "",
+        "awayLogo": "",
+        "leagueId": "",
+        "matchId": "",
+        "status": "FINAL"
+      },
+      "sameTimeCandidates": []
+    },
+    {
+      "reason": "no_unique_fixture",
+      "fecapa": {
+        "iso": "2026-11-28",
+        "time": "17:00",
+        "competition": "OK LIGA MASCULINA",
+        "home": "RIV",
+        "away": "CPV",
+        "homeScore": 7,
+        "awayScore": 6,
+        "homeLogo": "",
+        "awayLogo": "",
+        "leagueId": "",
+        "matchId": "",
+        "status": "FINAL"
+      },
+      "sameTimeCandidates": [
+        {
+          "iso": "2026-11-28",
+          "time": "17:00",
+          "competition": "1ª CATALANA FEMENINA GRUP A",
+          "home": "CLUB HOQUEI ARENYS DE MAR",
+          "away": "SHUM SELVAFIL",
+          "leagueId": "4778",
+          "matchId": "147478"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "17:00",
+          "competition": "1ª CATALANA FEMENINA GRUP B",
+          "home": "CP SANT CELONI",
+          "away": "CP VILANOVA LA DAURADA",
+          "leagueId": "4778",
+          "matchId": "147656"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "17:00",
+          "competition": "3ª CATALANA GRUP F",
+          "home": "UEH BARBERÀ",
+          "away": "AUTO VIGATANA PATÍ VIC B",
+          "leagueId": "4781",
+          "matchId": "154210"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "17:00",
+          "competition": "ALEVÍ PLATA 4",
+          "home": "CPI SANT IGNASI C",
+          "away": "CLUB HOQUEI PRAT B",
+          "leagueId": "4790",
+          "matchId": "149124"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "17:00",
+          "competition": "BCN BENJAMÍ PLATA 3",
+          "home": "CH LES FRANQUESES",
+          "away": "UNIÓ ESPORTIVA D'HORTA B",
+          "leagueId": "4811",
+          "matchId": "155344"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "17:00",
+          "competition": "BCN BENJAMÍ PLATA 5",
+          "home": "HC MONTBUI",
+          "away": "CLUB PATI TORRELLES",
+          "leagueId": "4811",
+          "matchId": "155590"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "17:00",
+          "competition": "BCN PREBENJAMI OR 1",
+          "home": "CE ARENYS DE MUNT",
+          "away": "HF SANT JOSEP SANT SADURNÍ B",
+          "leagueId": "4813",
+          "matchId": "158077"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "17:00",
+          "competition": "INFANTIL PLATA 5",
+          "home": "CP CORBERA A",
+          "away": "FUTBOL CLUB MARTINENC C C",
+          "leagueId": "4787",
+          "matchId": "150037"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "17:00",
+          "competition": "JUVENIL OR 10",
+          "home": "GENERALI HC PALAU B",
+          "away": "CLUB PATI CALAFELL B",
+          "leagueId": "4784",
+          "matchId": "151838"
+        }
+      ]
+    },
+    {
+      "reason": "no_unique_fixture",
+      "fecapa": {
+        "iso": "2026-11-28",
+        "time": "17:00",
+        "competition": "OK LIGA PLATA SUR",
+        "home": "SHA",
+        "away": "NOIA",
+        "homeScore": 7,
+        "awayScore": 7,
+        "homeLogo": "",
+        "awayLogo": "",
+        "leagueId": "",
+        "matchId": "",
+        "status": "FINAL"
+      },
+      "sameTimeCandidates": [
+        {
+          "iso": "2026-11-28",
+          "time": "17:00",
+          "competition": "1ª CATALANA FEMENINA GRUP A",
+          "home": "CLUB HOQUEI ARENYS DE MAR",
+          "away": "SHUM SELVAFIL",
+          "leagueId": "4778",
+          "matchId": "147478"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "17:00",
+          "competition": "1ª CATALANA FEMENINA GRUP B",
+          "home": "CP SANT CELONI",
+          "away": "CP VILANOVA LA DAURADA",
+          "leagueId": "4778",
+          "matchId": "147656"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "17:00",
+          "competition": "3ª CATALANA GRUP F",
+          "home": "UEH BARBERÀ",
+          "away": "AUTO VIGATANA PATÍ VIC B",
+          "leagueId": "4781",
+          "matchId": "154210"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "17:00",
+          "competition": "ALEVÍ PLATA 4",
+          "home": "CPI SANT IGNASI C",
+          "away": "CLUB HOQUEI PRAT B",
+          "leagueId": "4790",
+          "matchId": "149124"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "17:00",
+          "competition": "BCN BENJAMÍ PLATA 3",
+          "home": "CH LES FRANQUESES",
+          "away": "UNIÓ ESPORTIVA D'HORTA B",
+          "leagueId": "4811",
+          "matchId": "155344"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "17:00",
+          "competition": "BCN BENJAMÍ PLATA 5",
+          "home": "HC MONTBUI",
+          "away": "CLUB PATI TORRELLES",
+          "leagueId": "4811",
+          "matchId": "155590"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "17:00",
+          "competition": "BCN PREBENJAMI OR 1",
+          "home": "CE ARENYS DE MUNT",
+          "away": "HF SANT JOSEP SANT SADURNÍ B",
+          "leagueId": "4813",
+          "matchId": "158077"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "17:00",
+          "competition": "INFANTIL PLATA 5",
+          "home": "CP CORBERA A",
+          "away": "FUTBOL CLUB MARTINENC C C",
+          "leagueId": "4787",
+          "matchId": "150037"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "17:00",
+          "competition": "JUVENIL OR 10",
+          "home": "GENERALI HC PALAU B",
+          "away": "CLUB PATI CALAFELL B",
+          "leagueId": "4784",
+          "matchId": "151838"
+        }
+      ]
+    },
+    {
+      "reason": "no_unique_fixture",
+      "fecapa": {
+        "iso": "2026-11-28",
+        "time": "19:30",
+        "competition": "OK LIGA PLATA NORTE",
+        "home": "CPT",
+        "away": "LUB",
+        "homeScore": 5,
+        "awayScore": 2,
+        "homeLogo": "",
+        "awayLogo": "",
+        "leagueId": "",
+        "matchId": "",
+        "status": "FINAL"
+      },
+      "sameTimeCandidates": [
+        {
+          "iso": "2026-11-28",
+          "time": "19:30",
+          "competition": "1ª CATALANA FEMENINA GRUP B",
+          "home": "INNOAESTHETICS HC SANT JUST",
+          "away": "ROTOTANK BIGUES I RIELLS",
+          "leagueId": "4778",
+          "matchId": "147658"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "19:30",
+          "competition": "3ª CATALANA GRUP A",
+          "home": "CH LLORET CAFÈS CORNELLÀ",
+          "away": "CH RIPOLLET",
+          "leagueId": "4781",
+          "matchId": "153196"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "19:30",
+          "competition": "JUVENIL OR 3",
+          "home": "PONS LLEIDA B",
+          "away": "CLUB D'ESPORTS VENDRELL A",
+          "leagueId": "4784",
+          "matchId": "151447"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "19:30",
+          "competition": "NACIONAL CATALANA MASCULINA",
+          "home": "CH JUNEDA",
+          "away": "CE ARENYS DE MUNT SOLARTRADEX",
+          "leagueId": "4774",
+          "matchId": "146404"
+        }
+      ]
+    },
+    {
+      "reason": "no_unique_fixture",
+      "fecapa": {
+        "iso": "2026-11-28",
+        "time": "19:30",
+        "competition": "OK LIGA PLATA SUR",
+        "home": "CEV",
+        "away": "HCSJ",
+        "homeScore": 4,
+        "awayScore": 6,
+        "homeLogo": "",
+        "awayLogo": "",
+        "leagueId": "",
+        "matchId": "",
+        "status": "FINAL"
+      },
+      "sameTimeCandidates": [
+        {
+          "iso": "2026-11-28",
+          "time": "19:30",
+          "competition": "1ª CATALANA FEMENINA GRUP B",
+          "home": "INNOAESTHETICS HC SANT JUST",
+          "away": "ROTOTANK BIGUES I RIELLS",
+          "leagueId": "4778",
+          "matchId": "147658"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "19:30",
+          "competition": "3ª CATALANA GRUP A",
+          "home": "CH LLORET CAFÈS CORNELLÀ",
+          "away": "CH RIPOLLET",
+          "leagueId": "4781",
+          "matchId": "153196"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "19:30",
+          "competition": "JUVENIL OR 3",
+          "home": "PONS LLEIDA B",
+          "away": "CLUB D'ESPORTS VENDRELL A",
+          "leagueId": "4784",
+          "matchId": "151447"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "19:30",
+          "competition": "NACIONAL CATALANA MASCULINA",
+          "home": "CH JUNEDA",
+          "away": "CE ARENYS DE MUNT SOLARTRADEX",
+          "leagueId": "4774",
+          "matchId": "146404"
+        }
+      ]
+    },
+    {
+      "reason": "no_unique_fixture",
+      "fecapa": {
+        "iso": "2026-11-28",
+        "time": "19:30",
+        "competition": "OK LIGA PLATA SUR",
+        "home": "CHM",
+        "away": "ESP",
+        "homeScore": 4,
+        "awayScore": 3,
+        "homeLogo": "",
+        "awayLogo": "",
+        "leagueId": "",
+        "matchId": "",
+        "status": "FINAL"
+      },
+      "sameTimeCandidates": [
+        {
+          "iso": "2026-11-28",
+          "time": "19:30",
+          "competition": "1ª CATALANA FEMENINA GRUP B",
+          "home": "INNOAESTHETICS HC SANT JUST",
+          "away": "ROTOTANK BIGUES I RIELLS",
+          "leagueId": "4778",
+          "matchId": "147658"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "19:30",
+          "competition": "3ª CATALANA GRUP A",
+          "home": "CH LLORET CAFÈS CORNELLÀ",
+          "away": "CH RIPOLLET",
+          "leagueId": "4781",
+          "matchId": "153196"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "19:30",
+          "competition": "JUVENIL OR 3",
+          "home": "PONS LLEIDA B",
+          "away": "CLUB D'ESPORTS VENDRELL A",
+          "leagueId": "4784",
+          "matchId": "151447"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "19:30",
+          "competition": "NACIONAL CATALANA MASCULINA",
+          "home": "CH JUNEDA",
+          "away": "CE ARENYS DE MUNT SOLARTRADEX",
+          "leagueId": "4774",
+          "matchId": "146404"
+        }
+      ]
+    },
+    {
+      "reason": "no_unique_fixture",
+      "fecapa": {
+        "iso": "2026-11-28",
+        "time": "19:45",
+        "competition": "OK LIGA PLATA NORTE",
+        "home": "PHSC",
+        "away": "RCJ",
+        "homeScore": 2,
+        "awayScore": 5,
+        "homeLogo": "",
+        "awayLogo": "",
+        "leagueId": "",
+        "matchId": "",
+        "status": "FINAL"
+      },
+      "sameTimeCandidates": [
+        {
+          "iso": "2026-11-28",
+          "time": "19:45",
+          "competition": "1ª CATALANA FEMENINA GRUP A",
+          "home": "MOLLET HC",
+          "away": "PONS LLEIDA BELL-LLOC",
+          "leagueId": "4778",
+          "matchId": "147475"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "19:45",
+          "competition": "1ª CATALANA GRUP A",
+          "home": "GENERALI HC PALAU",
+          "away": "CLUB HOQUEI VILASSAR",
+          "leagueId": "4776",
+          "matchId": "146902"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "19:45",
+          "competition": "1ª CATALANA GRUP B",
+          "home": "CHP SANT FELIU",
+          "away": "CLUB PATI CALAFELL",
+          "leagueId": "4776",
+          "matchId": "147202"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "19:45",
+          "competition": "1ª CATALANA GRUP B",
+          "home": "CP RIUDEBITLLES",
+          "away": "HOQUEI PATINS TONA",
+          "leagueId": "4776",
+          "matchId": "147209"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "19:45",
+          "competition": "JUVENIL PLATA 4",
+          "home": "CP FOLGUEROLES A",
+          "away": "CLUB PATÍ RODA B",
+          "leagueId": "4785",
+          "matchId": "150678"
+        }
+      ]
+    },
+    {
+      "reason": "no_unique_fixture",
+      "fecapa": {
+        "iso": "2026-11-28",
+        "time": "20:00",
+        "competition": "OK LIGA MASCULINA",
+        "home": "SHUM",
+        "away": "PAS",
+        "homeScore": 1,
+        "awayScore": 8,
+        "homeLogo": "",
+        "awayLogo": "",
+        "leagueId": "",
+        "matchId": "",
+        "status": "FINAL"
+      },
+      "sameTimeCandidates": [
+        {
+          "iso": "2026-11-28",
+          "time": "20:00",
+          "competition": "1ª CATALANA FEMENINA GRUP A",
+          "home": "CE ARENYS DE MUNT MUNTBIKES",
+          "away": "REUS DEPORTIU",
+          "leagueId": "4778",
+          "matchId": "147477"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "20:00",
+          "competition": "1ª CATALANA FEMENINA GRUP B",
+          "home": "CH MATARÓ",
+          "away": "CLUB PATI CUBELLES",
+          "leagueId": "4778",
+          "matchId": "147655"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "20:00",
+          "competition": "1ª CATALANA GRUP A",
+          "home": "CP SANT CELONI",
+          "away": "CLUB ESPORTS VENDRELL",
+          "leagueId": "4776",
+          "matchId": "146900"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "20:00",
+          "competition": "1ª CATALANA GRUP A",
+          "home": "UNIÓ ESPORTIVA D'HORTA",
+          "away": "HOQUEI CLUB CASTELLAR",
+          "leagueId": "4776",
+          "matchId": "146899"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "20:00",
+          "competition": "2ª CATALANA GRUP B",
+          "home": "CH CALDES RECAM LÀSER",
+          "away": "ELECTRO AD CP MASQUEFA",
+          "leagueId": "4779",
+          "matchId": "148024"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "20:00",
+          "competition": "2ª CATALANA GRUP C",
+          "home": "HOQUEI BANYOLES",
+          "away": "CH FIGUERES",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "20:00",
+          "competition": "2ª CATALANA GRUP D",
+          "home": "CLUB ESPORTIU OLESA PATÍ",
+          "away": "CP SANT CELONI",
+          "leagueId": "4779",
+          "matchId": "148386"
+        }
+      ]
+    },
+    {
+      "reason": "no_unique_fixture",
+      "fecapa": {
+        "iso": "2026-11-28",
+        "time": "20:00",
+        "competition": "OK LIGA PLATA NORTE",
+        "home": "GEG",
+        "away": "CON",
+        "homeScore": 6,
+        "awayScore": 0,
+        "homeLogo": "",
+        "awayLogo": "",
+        "leagueId": "",
+        "matchId": "",
+        "status": "FINAL"
+      },
+      "sameTimeCandidates": [
+        {
+          "iso": "2026-11-28",
+          "time": "20:00",
+          "competition": "1ª CATALANA FEMENINA GRUP A",
+          "home": "CE ARENYS DE MUNT MUNTBIKES",
+          "away": "REUS DEPORTIU",
+          "leagueId": "4778",
+          "matchId": "147477"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "20:00",
+          "competition": "1ª CATALANA FEMENINA GRUP B",
+          "home": "CH MATARÓ",
+          "away": "CLUB PATI CUBELLES",
+          "leagueId": "4778",
+          "matchId": "147655"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "20:00",
+          "competition": "1ª CATALANA GRUP A",
+          "home": "CP SANT CELONI",
+          "away": "CLUB ESPORTS VENDRELL",
+          "leagueId": "4776",
+          "matchId": "146900"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "20:00",
+          "competition": "1ª CATALANA GRUP A",
+          "home": "UNIÓ ESPORTIVA D'HORTA",
+          "away": "HOQUEI CLUB CASTELLAR",
+          "leagueId": "4776",
+          "matchId": "146899"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "20:00",
+          "competition": "2ª CATALANA GRUP B",
+          "home": "CH CALDES RECAM LÀSER",
+          "away": "ELECTRO AD CP MASQUEFA",
+          "leagueId": "4779",
+          "matchId": "148024"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "20:00",
+          "competition": "2ª CATALANA GRUP C",
+          "home": "HOQUEI BANYOLES",
+          "away": "CH FIGUERES",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "20:00",
+          "competition": "2ª CATALANA GRUP D",
+          "home": "CLUB ESPORTIU OLESA PATÍ",
+          "away": "CP SANT CELONI",
+          "leagueId": "4779",
+          "matchId": "148386"
+        }
+      ]
+    },
+    {
+      "reason": "no_unique_fixture",
+      "fecapa": {
+        "iso": "2026-11-28",
+        "time": "20:00",
+        "competition": "OK LIGA PLATA SUR",
+        "home": "CCH",
+        "away": "CHM",
+        "homeScore": 4,
+        "awayScore": 4,
+        "homeLogo": "",
+        "awayLogo": "",
+        "leagueId": "",
+        "matchId": "",
+        "status": "FINAL"
+      },
+      "sameTimeCandidates": [
+        {
+          "iso": "2026-11-28",
+          "time": "20:00",
+          "competition": "1ª CATALANA FEMENINA GRUP A",
+          "home": "CE ARENYS DE MUNT MUNTBIKES",
+          "away": "REUS DEPORTIU",
+          "leagueId": "4778",
+          "matchId": "147477"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "20:00",
+          "competition": "1ª CATALANA FEMENINA GRUP B",
+          "home": "CH MATARÓ",
+          "away": "CLUB PATI CUBELLES",
+          "leagueId": "4778",
+          "matchId": "147655"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "20:00",
+          "competition": "1ª CATALANA GRUP A",
+          "home": "CP SANT CELONI",
+          "away": "CLUB ESPORTS VENDRELL",
+          "leagueId": "4776",
+          "matchId": "146900"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "20:00",
+          "competition": "1ª CATALANA GRUP A",
+          "home": "UNIÓ ESPORTIVA D'HORTA",
+          "away": "HOQUEI CLUB CASTELLAR",
+          "leagueId": "4776",
+          "matchId": "146899"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "20:00",
+          "competition": "2ª CATALANA GRUP B",
+          "home": "CH CALDES RECAM LÀSER",
+          "away": "ELECTRO AD CP MASQUEFA",
+          "leagueId": "4779",
+          "matchId": "148024"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "20:00",
+          "competition": "2ª CATALANA GRUP C",
+          "home": "HOQUEI BANYOLES",
+          "away": "CH FIGUERES",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "20:00",
+          "competition": "2ª CATALANA GRUP D",
+          "home": "CLUB ESPORTIU OLESA PATÍ",
+          "away": "CP SANT CELONI",
+          "leagueId": "4779",
+          "matchId": "148386"
+        }
+      ]
+    },
+    {
+      "reason": "no_unique_fixture",
+      "fecapa": {
+        "iso": "2026-11-28",
+        "time": "20:00",
+        "competition": "OK LIGA PLATA SUR",
+        "home": "CHP",
+        "away": "CPV",
+        "homeScore": 4,
+        "awayScore": 1,
+        "homeLogo": "",
+        "awayLogo": "",
+        "leagueId": "",
+        "matchId": "",
+        "status": "FINAL"
+      },
+      "sameTimeCandidates": [
+        {
+          "iso": "2026-11-28",
+          "time": "20:00",
+          "competition": "1ª CATALANA FEMENINA GRUP A",
+          "home": "CE ARENYS DE MUNT MUNTBIKES",
+          "away": "REUS DEPORTIU",
+          "leagueId": "4778",
+          "matchId": "147477"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "20:00",
+          "competition": "1ª CATALANA FEMENINA GRUP B",
+          "home": "CH MATARÓ",
+          "away": "CLUB PATI CUBELLES",
+          "leagueId": "4778",
+          "matchId": "147655"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "20:00",
+          "competition": "1ª CATALANA GRUP A",
+          "home": "CP SANT CELONI",
+          "away": "CLUB ESPORTS VENDRELL",
+          "leagueId": "4776",
+          "matchId": "146900"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "20:00",
+          "competition": "1ª CATALANA GRUP A",
+          "home": "UNIÓ ESPORTIVA D'HORTA",
+          "away": "HOQUEI CLUB CASTELLAR",
+          "leagueId": "4776",
+          "matchId": "146899"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "20:00",
+          "competition": "2ª CATALANA GRUP B",
+          "home": "CH CALDES RECAM LÀSER",
+          "away": "ELECTRO AD CP MASQUEFA",
+          "leagueId": "4779",
+          "matchId": "148024"
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "20:00",
+          "competition": "2ª CATALANA GRUP C",
+          "home": "HOQUEI BANYOLES",
+          "away": "CH FIGUERES",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-11-28",
+          "time": "20:00",
+          "competition": "2ª CATALANA GRUP D",
+          "home": "CLUB ESPORTIU OLESA PATÍ",
+          "away": "CP SANT CELONI",
+          "leagueId": "4779",
+          "matchId": "148386"
+        }
+      ]
+    },
+    {
+      "reason": "no_unique_fixture",
+      "fecapa": {
+        "iso": "2026-11-28",
+        "time": "20:30",
+        "competition": "OK LIGA PLATA SUR",
+        "home": "IHC",
+        "away": "CPM",
+        "homeScore": 0,
+        "awayScore": 3,
+        "homeLogo": "",
+        "awayLogo": "",
+        "leagueId": "",
+        "matchId": "",
+        "status": "FINAL"
+      },
+      "sameTimeCandidates": []
+    },
+    {
+      "reason": "no_unique_fixture",
+      "fecapa": {
+        "iso": "2026-11-28",
+        "time": "21:00",
+        "competition": "OK LIGA MASCULINA",
+        "home": "REUS",
+        "away": "CPV",
+        "homeScore": 6,
+        "awayScore": 1,
+        "homeLogo": "",
+        "awayLogo": "",
+        "leagueId": "",
+        "matchId": "",
+        "status": "FINAL"
+      },
+      "sameTimeCandidates": []
+    },
+    {
+      "reason": "no_unique_fixture",
+      "fecapa": {
+        "iso": "2026-11-29",
+        "time": "12:00",
+        "competition": "OK LIGA MASCULINA",
+        "home": "BAR",
+        "away": "LLO",
+        "homeScore": 3,
+        "awayScore": 1,
+        "homeLogo": "",
+        "awayLogo": "",
+        "leagueId": "",
+        "matchId": "",
+        "status": "FINAL"
+      },
+      "sameTimeCandidates": [
+        {
+          "iso": "2026-11-29",
+          "time": "12:00",
+          "competition": "3ª CATALANA GRUP A",
+          "home": "CH LES FRANQUESES",
+          "away": "CP FOLGUEROLES",
+          "leagueId": "4781",
+          "matchId": "153198"
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "12:00",
+          "competition": "3ª CATALANA GRUP A",
+          "home": "SANT JOSEP DE BADALONA",
+          "away": "CLUB HOQUEI VILASSAR",
+          "leagueId": "4781",
+          "matchId": "153197"
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "12:00",
+          "competition": "BCN BENJAMÍ OR 4",
+          "home": "AUTO VIGATANA PATÍ VIC B",
+          "away": "CLUB PATÍ MONJOS A",
+          "leagueId": "4810",
+          "matchId": "154536"
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "12:00",
+          "competition": "BENJAMÍ OR GIRONA",
+          "home": "FD CASSANENC A",
+          "away": "CH FIGUERES",
+          "leagueId": "4822",
+          "matchId": "163011"
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "12:00",
+          "competition": "FEM 17 OR",
+          "home": "REUS DEPORTIU",
+          "away": "CLUB PATÍ VOLTREGÀ",
+          "leagueId": "4793",
+          "matchId": "158291"
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "12:00",
+          "competition": "INFANTIL PLATA 1",
+          "home": "CH FIGUERES",
+          "away": "CP CALDES A",
+          "leagueId": "4787",
+          "matchId": "149670"
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "12:00",
+          "competition": "JUVENIL OR 10",
+          "home": "CLUB D'ESPORTS VENDRELL B",
+          "away": "REUS DEPORTIU C C",
+          "leagueId": "4784",
+          "matchId": "151837"
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "12:00",
+          "competition": "NACIONAL CATALANA MASCULINA",
+          "home": "VICIO PHC SANT CUGAT",
+          "away": "CLUB HOQUEI CADÍ",
+          "leagueId": "4774",
+          "matchId": "146400"
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "12:00",
+          "competition": "PREBENJAMÍ PLATA GIRONA",
+          "home": "CP CALDES C",
+          "away": "HOQUEI CLUB RIPOLL",
+          "leagueId": "4825",
+          "matchId": "161878"
+        }
+      ]
+    },
+    {
+      "reason": "no_unique_fixture",
+      "fecapa": {
+        "iso": "2026-11-29",
+        "time": "12:00",
+        "competition": "OK LIGA MASCULINA",
+        "home": "CHC",
+        "away": "CPC",
+        "homeScore": 3,
+        "awayScore": 6,
+        "homeLogo": "",
+        "awayLogo": "",
+        "leagueId": "",
+        "matchId": "",
+        "status": "FINAL"
+      },
+      "sameTimeCandidates": [
+        {
+          "iso": "2026-11-29",
+          "time": "12:00",
+          "competition": "3ª CATALANA GRUP A",
+          "home": "CH LES FRANQUESES",
+          "away": "CP FOLGUEROLES",
+          "leagueId": "4781",
+          "matchId": "153198"
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "12:00",
+          "competition": "3ª CATALANA GRUP A",
+          "home": "SANT JOSEP DE BADALONA",
+          "away": "CLUB HOQUEI VILASSAR",
+          "leagueId": "4781",
+          "matchId": "153197"
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "12:00",
+          "competition": "BCN BENJAMÍ OR 4",
+          "home": "AUTO VIGATANA PATÍ VIC B",
+          "away": "CLUB PATÍ MONJOS A",
+          "leagueId": "4810",
+          "matchId": "154536"
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "12:00",
+          "competition": "BENJAMÍ OR GIRONA",
+          "home": "FD CASSANENC A",
+          "away": "CH FIGUERES",
+          "leagueId": "4822",
+          "matchId": "163011"
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "12:00",
+          "competition": "FEM 17 OR",
+          "home": "REUS DEPORTIU",
+          "away": "CLUB PATÍ VOLTREGÀ",
+          "leagueId": "4793",
+          "matchId": "158291"
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "12:00",
+          "competition": "INFANTIL PLATA 1",
+          "home": "CH FIGUERES",
+          "away": "CP CALDES A",
+          "leagueId": "4787",
+          "matchId": "149670"
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "12:00",
+          "competition": "JUVENIL OR 10",
+          "home": "CLUB D'ESPORTS VENDRELL B",
+          "away": "REUS DEPORTIU C C",
+          "leagueId": "4784",
+          "matchId": "151837"
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "12:00",
+          "competition": "NACIONAL CATALANA MASCULINA",
+          "home": "VICIO PHC SANT CUGAT",
+          "away": "CLUB HOQUEI CADÍ",
+          "leagueId": "4774",
+          "matchId": "146400"
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "12:00",
+          "competition": "PREBENJAMÍ PLATA GIRONA",
+          "home": "CP CALDES C",
+          "away": "HOQUEI CLUB RIPOLL",
+          "leagueId": "4825",
+          "matchId": "161878"
+        }
+      ]
+    },
+    {
+      "reason": "no_unique_fixture",
+      "fecapa": {
+        "iso": "2026-11-29",
+        "time": "12:30",
+        "competition": "OK LIGA MASCULINA",
+        "home": "IHC",
+        "away": "HCL",
+        "homeScore": 1,
+        "awayScore": 2,
+        "homeLogo": "",
+        "awayLogo": "",
+        "leagueId": "",
+        "matchId": "",
+        "status": "FINAL"
+      },
+      "sameTimeCandidates": [
+        {
+          "iso": "2026-11-29",
+          "time": "12:30",
+          "competition": "1ª CATALANA FEMENINA GRUP A",
+          "home": "CP BLANES",
+          "away": "CLUB PATÍ VILA-SANA",
+          "leagueId": "4778",
+          "matchId": "147473"
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "12:30",
+          "competition": "1ª CATALANA FEMENINA GRUP B",
+          "home": "CLUB PATI VILAFRANCA AKO",
+          "away": "UNIÓ ESPORTIVA D'HORTA",
+          "leagueId": "4778",
+          "matchId": "147659"
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "12:30",
+          "competition": "1ª CATALANA GRUP A",
+          "home": "CH OLOT A",
+          "away": "CP CONGRÉS",
+          "leagueId": "4776",
+          "matchId": "146895"
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "12:30",
+          "competition": "2ª CATALANA FEMENINA GRUP A",
+          "home": "FENIE ENERGIA CERDANYOLA CCH",
+          "away": "CLUB PATI TORRELLES",
+          "leagueId": "4780",
+          "matchId": "154963"
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "12:30",
+          "competition": "2ª CATALANA FEMENINA GRUP A",
+          "home": "ROTOTANK BIGUES I RIELLS",
+          "away": "CHP SANT FELIU",
+          "leagueId": "4780",
+          "matchId": "154967"
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "12:30",
+          "competition": "3ª CATALANA GRUP C",
+          "home": "CLUB HOQUEI SANTA PERPÈTUA",
+          "away": "CP CONGRÉS A",
+          "leagueId": "4781",
+          "matchId": "153754"
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "12:30",
+          "competition": "3ª CATALANA GRUP D",
+          "home": "GEIEG",
+          "away": "CLUB PATÍ BREDA B",
+          "leagueId": "4781",
+          "matchId": "153846"
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "12:30",
+          "competition": "ALEVÍ OR 4",
+          "home": "CP VILANOVA B",
+          "away": "CLUB PATÍ VILAFRANCA AKO A A",
+          "leagueId": "4789",
+          "matchId": "152622"
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "12:30",
+          "competition": "ALEVÍ OR 7",
+          "home": "CLUB PATI CUBELLES A A",
+          "away": "CP CONGRES A",
+          "leagueId": "4789",
+          "matchId": "152789"
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "12:30",
+          "competition": "ALEVÍ PLATA 3",
+          "home": "HOQUEI CLARET A",
+          "away": "VICIO PHC SANT CUGAT - C",
+          "leagueId": "4790",
+          "matchId": "149031"
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "12:30",
+          "competition": "ALEVÍ PLATA 7",
+          "home": "HOQUEI CLUB ALPICAT B",
+          "away": "CLUB HOQUEI MOLLERUSSA C",
+          "leagueId": "4790",
+          "matchId": "159228"
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "12:30",
+          "competition": "BCN BENJAMÍ PLATA 5",
+          "home": "CLUB PATÍ VILAFRANCA AKO B B",
+          "away": "RIBES CP B B",
+          "leagueId": "4811",
+          "matchId": "155587"
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "12:30",
+          "competition": "BCN PREBENJAMI OR 2",
+          "home": "CLUB PATÍ VOLTREGÀ A",
+          "away": "HOQUEI CLARET A",
+          "leagueId": "4813",
+          "matchId": "158135"
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "12:30",
+          "competition": "BCN PREBENJAMI PLATA 2",
+          "home": "RIBES CP A",
+          "away": "CH RIPOLLET B",
+          "leagueId": "4814",
+          "matchId": "156292"
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "12:30",
+          "competition": "FEM 19",
+          "home": "MOLLET HC",
+          "away": "VICIO PHC SANT CUGAT",
+          "leagueId": "4792",
+          "matchId": "156136"
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "12:30",
+          "competition": "INFANTIL OR 5",
+          "home": "CE NOIA FREIXENET D",
+          "away": "IGUALADA HC A",
+          "leagueId": "4786",
+          "matchId": "152117"
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "12:30",
+          "competition": "INFANTIL OR 9",
+          "home": "CLUB PATÍ BELL-LLOC B",
+          "away": "CP VILANOVA",
+          "leagueId": "4786",
+          "matchId": "152342"
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "12:30",
+          "competition": "INFANTIL PLATA 1",
+          "home": "CLUB PATI TORDERA B",
+          "away": "HOQUEI CLUB RIPOLL",
+          "leagueId": "4787",
+          "matchId": "149669"
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "12:30",
+          "competition": "INFANTIL PLATA 2",
+          "home": "MARTINELIA MANLLEU B",
+          "away": "CH OLOT C",
+          "leagueId": "4787",
+          "matchId": "149763"
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "12:30",
+          "competition": "INFANTIL PLATA 4",
+          "home": "INNOAESTHETICS HC SANT JUST C",
+          "away": "FUTBOL CLUB MARTINENC B B",
+          "leagueId": "4787",
+          "matchId": "149946"
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "12:30",
+          "competition": "JÚNIOR PLATA 2",
+          "home": "CH RIPOLLET",
+          "away": "UEH BARBERÀ B",
+          "leagueId": "4783",
+          "matchId": "150880"
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "12:30",
+          "competition": "JUVENIL OR 4",
+          "home": "UNIÓ ESPORTIVA D'HORTA A",
+          "away": "CH CALDES RECAM LÀSER A",
+          "leagueId": "4784",
+          "matchId": "151501"
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "12:30",
+          "competition": "JUVENIL OR 7",
+          "home": "CP RIUDEBITLLES",
+          "away": "CLUB PATÍ VOLTREGÀ B",
+          "leagueId": "4784",
+          "matchId": "151670"
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "12:30",
+          "competition": "JUVENIL OR 8",
+          "home": "CE ARENYS DE MUNT B",
+          "away": "CLUB PATI TORDERA B",
+          "leagueId": "4784",
+          "matchId": "151724"
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "12:30",
+          "competition": "JUVENIL PLATA 3",
+          "home": "GENERALI HC PALAU C",
+          "away": "CEH SABADELL",
+          "leagueId": "4785",
+          "matchId": "150559"
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "12:30",
+          "competition": "PREBENJAMÍ PLATA-BRONZE F1",
+          "home": "CLUB PATÍ VILA-SANA",
+          "away": "TÀRREGA HOQUEI PATINS CLUB B B",
+          "leagueId": "4834",
+          "matchId": "163487"
+        }
+      ]
+    },
+    {
+      "reason": "no_unique_fixture",
+      "fecapa": {
+        "iso": "2026-11-29",
+        "time": "18:30",
+        "competition": "OK LIGA PLATA NORTE",
+        "home": "REUS",
+        "away": "CHO",
+        "homeScore": 4,
+        "awayScore": 2,
+        "homeLogo": "",
+        "awayLogo": "",
+        "leagueId": "",
+        "matchId": "",
+        "status": "FINAL"
+      },
+      "sameTimeCandidates": [
+        {
+          "iso": "2026-11-29",
+          "time": "18:30",
+          "competition": "1ª CATALANA GRUP B",
+          "home": "CLUB PATÍ RODA",
+          "away": "CLUB PATI VILAFRANCA AKO",
+          "leagueId": "4776",
+          "matchId": "147205"
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "18:30",
+          "competition": "2ª CATALANA FEMENINA GRUP B",
+          "home": "CLUB ESPORTIU OLESA PATI",
+          "away": "SANT JOSEP DE BADALONA",
+          "leagueId": "4780",
+          "matchId": "155147"
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "18:30",
+          "competition": "2ª CATALANA FEMENINA GRUP B",
+          "home": "HOQUEI CLUB CASTELLAR",
+          "away": "CP MANRESA",
+          "leagueId": "4780",
+          "matchId": "155150"
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "18:30",
+          "competition": "3ª CATALANA GRUP E",
+          "home": "CH JUNEDA B",
+          "away": "IGUALADA HC B",
+          "leagueId": "4781",
+          "matchId": "154025"
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "18:30",
+          "competition": "FEM 15 PLATA",
+          "home": "CH LLORET CAFÈS CORNELLÀ",
+          "away": "CH OLOT",
+          "leagueId": "4803",
+          "matchId": "157240"
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "18:30",
+          "competition": "INFANTIL PLATA 6",
+          "home": "RIBES CP",
+          "away": "HC VALLS FM LOGISTIC",
+          "leagueId": "4787",
+          "matchId": "157924"
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "18:30",
+          "competition": "JÚNIOR OR 3",
+          "home": "VICIO PHC SANT CUGAT B",
+          "away": "GENERALI HC PALAU",
+          "leagueId": "4782",
+          "matchId": "151052"
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "18:30",
+          "competition": "JÚNIOR PLATA 2",
+          "home": "SANT JOSEP DE BADALONA",
+          "away": "CH LLORET CAFÈS CORNELLÀ",
+          "leagueId": "4783",
+          "matchId": "150882"
+        },
+        {
+          "iso": "2026-11-29",
+          "time": "18:30",
+          "competition": "JUVENIL PLATA 2",
+          "home": "CLUB HOQUEI MOLLERUSSA A",
+          "away": "CLUB ESPORTIU OLESA PATI B",
+          "leagueId": "4785",
+          "matchId": "150437"
+        }
+      ]
+    }
+  ],
+  "legacyActes": 6345,
+  "resultsLast7Days": 656
 }
