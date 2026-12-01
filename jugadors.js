@@ -337,9 +337,24 @@ function rankGroups(rows){
  return [...groups].map(([playerId,ms])=>{const t=Totals.totals(ms,D.list(playerId),D.matchesFor?.(playerId)||acts.get(playerId)||[]);return {playerId,ms,club:[...new Set(ms.map(m=>m.clubName).filter(Boolean))].join(' / ')||'—',...t.sp,partialPlayed:t.partial.includes('played')}});
 }
 function rankTable(headers,rows,id){
- const wrap=el('div','zok-jp-rank-wrap'),table=el('table','zok-jp-rank-table'),thead=el('thead'),hr=el('tr'),body=el('tbody');
- headers.forEach(text=>{const th=el('th','',text);th.scope='col';hr.append(th)});thead.append(hr);table.append(thead,body);
- for(const row of rows){const tr=el('tr',row.playerId===id?'zok-jp-rank-current':'');tr.dataset.playerId=row.playerId;row.cells.forEach((v,i)=>{const label=v===null||v===undefined?'—':String(v),td=el('td',i===1?'zok-jp-rank-name':'');if(i===1&&byId(row.playerId)){const link=btn(label,()=>openRankPlayer(row.playerId),'zok-jp-rank-player');link.setAttribute('aria-label','Obrir la fitxa de '+label);td.append(link)}else td.textContent=label;tr.append(td)});body.append(tr)}
+ const wrap=el('div','zok-jp-rank-wrap'),table=el('table','zok-jp-rank-table zok-jp-player-rank-table'),thead=el('thead'),hr=el('tr'),body=el('tbody');
+ const combined=headers[2]==='Club';
+ const columns=headers.map((label,i)=>({label,i})).filter(c=>!combined||c.i!==2);
+ columns.forEach(({label,i})=>{const th=el('th','',combined&&i===1?label+' / Club':label);th.scope='col';hr.append(th)});thead.append(hr);table.append(thead,body);
+ for(const row of rows){
+  const tr=el('tr',row.playerId===id?'zok-jp-rank-current':'');tr.dataset.playerId=row.playerId;
+  for(const {i} of columns){
+   const label=row.cells[i]==null?'—':String(row.cells[i]),td=el('td',i===1?'zok-jp-rank-name':'');
+   if(i===1){
+    const name=byId(row.playerId)?btn(label,()=>openRankPlayer(row.playerId),'zok-jp-rank-player'):el('span','zok-jp-rank-player-name',label);
+    if(byId(row.playerId))name.setAttribute('aria-label','Obrir la fitxa de '+label);
+    td.append(name);
+    if(combined)td.append(el('span','zok-jp-rank-club',String(row.cells[2]??'—')));
+   }else td.textContent=label;
+   tr.append(td);
+  }
+  body.append(tr);
+ }
  wrap.append(table);root.append(wrap);
 }
 function renderCategoryRanking(selected,id){
