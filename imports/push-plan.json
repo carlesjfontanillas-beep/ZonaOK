@@ -1,11 +1,48 @@
 {
   "schema": "zonaok-push-plan-v1",
   "season": "2026/2027",
-  "from": "2026-11-30T10:00:00+01:00",
-  "until": "2026-12-01T10:00:00+01:00",
-  "agendaCapturedAt": "2026-12-01T08:15:52Z",
-  "eventCount": 0,
-  "scheduledCount": 0,
+  "from": "2026-12-01T10:00:00+01:00",
+  "until": "2026-12-02T10:00:00+01:00",
+  "agendaCapturedAt": "2026-12-01T08:59:50Z",
+  "eventCount": 2,
+  "scheduledCount": 2,
   "liveConfirmationCount": 0,
-  "events": []
+  "events": [
+    {
+      "eventId": "c7538baad1dcee5899d338a99338ba76db5b8548295ef17e79c09ff1a0d9c2b3",
+      "event": "start",
+      "mode": "scheduled",
+      "scheduledAt": "2026-12-01T21:00:00+01:00",
+      "fixture": {
+        "iso": "2026-12-01",
+        "time": "21:00",
+        "competition": "LCV MÀSTER 50",
+        "home": "GEIEG",
+        "away": "CLUB PATI CALAFELL",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": ""
+      }
+    },
+    {
+      "eventId": "e7bf62e091a0e1514c58cd55a82de3f92db5661acf0a9ec930a9e3b98ffb8356",
+      "event": "start",
+      "mode": "scheduled",
+      "scheduledAt": "2026-12-01T22:15:00+01:00",
+      "fixture": {
+        "iso": "2026-12-01",
+        "time": "22:15",
+        "competition": "LCV GRUP C",
+        "home": "CH RIPOLLET",
+        "away": "CLUB PATI SANT CELONI",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": ""
+      }
+    }
+  ]
 }
