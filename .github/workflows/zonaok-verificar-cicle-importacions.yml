@@ -1,0 +1,71 @@
+name: ZonaOK - Verificació puntual del cicle d'importacions
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/zonaok-verificar-cicle-importacions.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: zonaok-verificacio-puntual
+  cancel-in-progress: false
+jobs:
+  comprovar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Executar un cicle de producció sense duplicar execucions
+        shell: bash
+        run: |
+          set -uo pipefail
+          failures=0
+          run_one() {
+            local workflow="$1"; shift
+            local active id started
+            echo "## $workflow" >> "$GITHUB_STEP_SUMMARY"
+            if ! active=$(gh run list --workflow "$workflow" --branch main --limit 20 --json databaseId,status --jq '[.[] | select(.status != "completed")] | .[0].databaseId // empty'); then
+              echo "No es pot comprovar la cua de $workflow" >> "$GITHUB_STEP_SUMMARY"
+              failures=$((failures+1)); return
+            fi
+            if [ -n "$active" ]; then
+              id="$active"
+              echo "Execució ja activa: $id; no duplicar."
+            else
+              started=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+              if ! gh workflow run "$workflow" --ref main "$@"; then
+                echo "No s'ha pogut activar $workflow" >> "$GITHUB_STEP_SUMMARY"
+                failures=$((failures+1)); return
+              fi
+              id=""
+              for attempt in $(seq 1 12); do
+                sleep 5
+                id=$(gh run list --workflow "$workflow" --branch main --event workflow_dispatch --limit 10 --json databaseId,createdAt --jq "[.[] | select(.createdAt >= \"$started\")] | .[0].databaseId // empty") || id=""
+                [ -z "$id" ] || break
+              done
+            fi
+            if [ -z "$id" ]; then
+              echo "Execució sol·licitada, ID encara no verificat" >> "$GITHUB_STEP_SUMMARY"
+              failures=$((failures+1)); return
+            fi
+            echo "[Execució $id](https://github.com/$GH_REPO/actions/runs/$id)" >> "$GITHUB_STEP_SUMMARY"
+            if ! timeout 70m gh run watch "$id" --exit-status --interval 20; then
+              echo "Execució amb error o pendent; no cancel·lada." >> "$GITHUB_STEP_SUMMARY"
+              failures=$((failures+1))
+            fi
+          }
+          run_one zonaok-auto-directe.yml -f scope=fast -f publish=true
+          run_one zonaok-auto-agenda.yml -f scope=daily -f publish=true
+          run_one zonaok-actes-live.yml
+          run_one zonaok-classificacions-auto.yml -f scope=fast -f publish=true
+          run_one jugadors-public.yml -f mode=retry
+          run_one zonaok-auto-actes.yml -f scope=full -f publish=true
+          run_one zonaok-actes-total.yml
+          run_one zonaok-tots-clubs.yml
+          run_one zonaok-push-plan-inicial.yml
+          # Push-plan dispatches real scheduled_now notifications itself.
+          echo "Errors o execucions no verificades: $failures" >> "$GITHUB_STEP_SUMMARY"
+          test "$failures" = 0

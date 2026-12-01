@@ -591,10 +591,8 @@ def unique_rows(rows, mode):
 
 
 async def chromium_context(p):
-    browser=await p.chromium.launch(headless=False,args=['--no-sandbox'])
-    ctx=await browser.new_context(locale='ca-ES',timezone_id='Europe/Madrid',viewport={'width':1420,'height':960})
-    ctx.set_default_timeout(12000)
-    return browser,ctx
+    from zonaok_fecapa_unificat import chromium_context as browser_context
+    return await browser_context(p)
 
 
 async def page_ready(page,selector,ms=18000):

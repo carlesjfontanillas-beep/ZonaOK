@@ -33,6 +33,9 @@ on:
     - cron: '0 4 * * *'
       timezone: Europe/Madrid
 
+env:
+  ZONAOK_BROWSER: webkit
+
 permissions:
   contents: write
 
@@ -78,7 +81,7 @@ jobs:
         run: |
           set -euo pipefail
           python -m pip install 'playwright>=1.55,<2' 'jsonschema>=4.23,<5'
-          python -m playwright install --with-deps chromium
+          python -m playwright install --with-deps webkit
 
       - name: Proves de regressio de classificacions i partits
         if: ${{ steps.schedule_gate.outputs.run == 'true' }}

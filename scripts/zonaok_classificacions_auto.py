@@ -472,7 +472,7 @@ async def collect(args) -> dict:
     if args.scope=='live':
         return await collect_live(args,existing_groups,diag)
     async with async_playwright() as p:
-        browser=await p.chromium.launch(headless=False,args=["--no-sandbox"])
+        browser=await p.webkit.launch(headless=True) if __import__('os').environ.get('ZONAOK_BROWSER')=='webkit' else await p.chromium.launch(headless=False,args=['--no-sandbox'])
         context=await browser.new_context(locale="ca-ES",timezone_id="Europe/Madrid",
                                           viewport={"width":1360,"height":980})
         discover_page=await context.new_page()
@@ -595,7 +595,7 @@ async def collect_live(args,existing_groups,diag):
     data={}
     if ids:
         async with async_playwright() as p:
-            browser=await p.chromium.launch(headless=False,args=['--no-sandbox'])
+            browser=await p.webkit.launch(headless=True) if __import__('os').environ.get('ZONAOK_BROWSER')=='webkit' else await p.chromium.launch(headless=False,args=['--no-sandbox'])
             context=await browser.new_context(locale='ca-ES',timezone_id='Europe/Madrid',viewport={'width':1360,'height':980})
             try:
                 for league in ids:
