@@ -12,12 +12,19 @@ on:
   workflow_run:
     workflows:
       - ZonaOK - Agenda TOTAL AUTO (Chromium Playwright)
+      - ZonaOK - Agenda TOTAL AUTO (Safari / WebKit)
       - ZonaOK - En directe TOTAL AUTO (Chromium Playwright)
+      - ZonaOK - En directe TOTAL AUTO (Safari / WebKit)
       - ZonaOK - Actes TOTAL AUTO (Chromium Playwright)
+      - ZonaOK - Actes TOTAL AUTO (Safari / WebKit)
       - ZonaOK - Actes i jugadors EN DIRECTE
+      - ZonaOK - Actes i jugadors EN DIRECTE (Safari / WebKit)
       - ZonaOK - Classificacions AUTO (prova segura)
+      - ZonaOK - Classificacions AUTO (Safari / WebKit)
       - Importació automàtica de jugadors
+      - Importació automàtica de jugadors (Safari / WebKit)
       - ZonaOK - Catàleg oficial equips FECAPA
+      - ZonaOK - Catàleg oficial equips FECAPA (Chromium)
       - ZonaOK - avisos FECAPA
       - ZonaOK - Preparar avisos de les 10 h
     types: [completed]
@@ -33,7 +40,7 @@ jobs:
   supervisor:
     # Successful independent jobs also wake the watchdog when GitHub delays cron.
     # The existing due/age/queue checks decide whether En directe actually needs a run.
-    if: ${{ github.event_name != 'workflow_run' || contains(fromJSON('["failure","cancelled","timed_out","startup_failure","action_required","stale"]'), github.event.workflow_run.conclusion) || (github.event.workflow_run.conclusion == 'success' && contains(fromJSON('["ZonaOK - avisos FECAPA","Importació automàtica de jugadors"]'), github.event.workflow_run.name)) }}
+    if: ${{ github.event_name != 'workflow_run' || contains(fromJSON('["failure","cancelled","timed_out","startup_failure","action_required","stale"]'), github.event.workflow_run.conclusion) || (github.event.workflow_run.conclusion == 'success' && contains(fromJSON('["ZonaOK - avisos FECAPA","Importació automàtica de jugadors","Importació automàtica de jugadors (Safari / WebKit)"]'), github.event.workflow_run.name)) }}
     runs-on: ubuntu-latest
     timeout-minutes: 12
     env:

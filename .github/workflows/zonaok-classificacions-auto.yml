@@ -1,4 +1,4 @@
-name: ZonaOK - Classificacions AUTO (prova segura)
+name: "ZonaOK - Classificacions AUTO (Safari / WebKit)"
 run-name: ${{ github.event_name == 'schedule' && github.event.schedule == '0 4 * * *' && 'Classificacions repàs nocturn' || format('Classificacions {0}', inputs.scope || 'live') }}
 
 on:
