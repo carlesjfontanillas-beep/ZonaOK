@@ -57,7 +57,7 @@ function sourceCards(s){
  }
  const row=el('div','zok-dashboard-source');
  const info=el('div','zok-dashboard-info');
- info.append(el('strong','','Notificacions push'),el('small','','Obre el flux per activar manualment els avisos dels partits i les incidències.'));
+ info.append(el('strong','','Notificacions push'),el('small','','A GitHub, tria «scheduled_now» i prem «Run workflow» per enviar els avisos disponibles ara.'));
  const link=el('a','zok-dashboard-flash','🔔 Push ↗');
  link.href=repo+'zonaok-push-events.yml?ref=main';link.target='_blank';link.rel='noopener noreferrer';
  link.setAttribute('aria-label','Activar notificacions push manualment');
