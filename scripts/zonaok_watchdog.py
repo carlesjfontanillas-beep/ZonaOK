@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Watchdog for the current operational workflows, no cancellations or forced writes."""
+"""Superviseix els fluxos i recupera execucions de push encallades."""
 import json,re,subprocess,sys
 from datetime import datetime,timezone
 from pathlib import Path
@@ -19,6 +19,7 @@ WORKFLOWS={
 }
 FAIL={'failure','cancelled','timed_out','startup_failure','action_required','stale'}
 PUSH='zonaok-push-events.yml'
+PUSH_STALL_SECONDS=20*60
 def retry_args(workflow,run):
     if workflow=='zonaok-classificacions-auto.yml' and run.get('displayTitle')=='Classificacions repàs nocturn':
         return ['scope=fast','limit=50','publish=true']
@@ -97,11 +98,20 @@ def main():
             continue
         try:
             runs=json.loads(gh('run','list','--workflow',workflow,'--branch','main','--limit','30','--json','databaseId,status,conclusion,updatedAt,displayTitle'))
+            if workflow==PUSH:
+                stalled=[r for r in runs if r.get('status')!='completed' and age_seconds(r,now)>=PUSH_STALL_SECONDS]
+                if stalled:
+                    for r in stalled:
+                        run_id=r.get('databaseId')
+                        if run_id is None:raise ValueError('Execució encallada sense identificador')
+                        gh('run','cancel',str(run_id))
+                        print(f'{workflow}: execució {run_id} encallada més de {PUSH_STALL_SECONDS}s; cancel·lada pel supervisor',flush=True)
+                    # La cancel·lació genera un nou cicle del supervisor; aquest farà el reintent quan GitHub la tanqui.
+                    continue
             args,reason=decide(workflow,runs,now,due=due_map.get(workflow,False))
             print(f'{workflow}: {reason}',flush=True)
             if args is None:continue
-            # Recheck just before dispatch. Existing workflow concurrency groups
-            # also serialize publications and never cancel existing jobs.
+            # Recheck just before dispatch; never start a second push while one is active.
             current=json.loads(gh('run','list','--workflow',workflow,'--branch','main','--limit','30','--json','status'))
             if any(r.get('status')!='completed' for r in current):continue
             cmd=['workflow','run',workflow,'--ref','main']
