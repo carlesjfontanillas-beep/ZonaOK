@@ -115,7 +115,7 @@ jobs:
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.test_scenario == 'empty' }}
         run: printf '%s\n' '{"schema":"zonaok-push-event-batch-v1","season":"2026/2027","events":[]}' > push-batch.json
       - name: Detectar canvis de la captura exacta o inicis d'Agenda
-        if: ${{ (github.event_name == 'schedule' || github.event_name == 'push') || inputs.test_scenario == 'production' || inputs.test_scenario == 'scheduled_now' }}
+        if: ${{ (github.event_name == 'schedule' || github.event_name == 'push') || inputs.test_scenario == 'production' || inputs.test_scenario == 'scheduled_now' || inputs.test_scenario == 'semireal_barca_voltrega' }}
         env:
           BEFORE_SHA: ${{ inputs.before_sha }}
           AFTER_SHA: ${{ inputs.after_sha }}
@@ -124,6 +124,43 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          if [ "$REQUEST_SCENARIO" = semireal_barca_voltrega ]; then
+            python - <<'PY'
+          import hashlib, json, unicodedata
+          from datetime import datetime, timedelta
+          from zoneinfo import ZoneInfo
+          season = "2026/2027"
+          now = datetime.now(ZoneInfo("Europe/Madrid"))
+          fixture = {
+              "iso": now.date().isoformat(),
+              "time": (now - timedelta(minutes=45)).strftime("%H:%M"),
+              "competition": "NACIONAL CATALANA MASCULINA",
+              "home": "FC BARCELONA",
+              "away": "CLUB PATÍ VOLTREGÀ - MASIES",
+              "leagueId": "", "matchId": ""
+          }
+          def norm(value):
+              raw = "".join(c for c in unicodedata.normalize("NFD", str(value or "")) if unicodedata.category(c) != "Mn")
+              return " ".join(raw.upper().split())
+          key = [norm(fixture[k]) for k in ("iso", "time", "competition", "home", "away")]
+          observed = now.astimezone().isoformat()
+          events = []
+          for name in ("start", "finish"):
+              event_id = hashlib.sha256(json.dumps([season, key, name], ensure_ascii=False).encode()).hexdigest()
+              item = {"eventId": event_id, "event": name, "source": "FECAPA", "observedAt": observed,
+                      "fixture": dict(fixture)}
+              item["fixture"]["startSource"] = "Agenda"
+              if name == "finish":
+                  item["fixture"].update(homeScore=4, awayScore=1)
+              else:
+                  item["startSource"] = "Agenda"
+              events.append(item)
+          payload = {"schema": "zonaok-push-event-batch-v1", "season": season, "events": events}
+          with open("push-detection.json", "w", encoding="utf-8") as f: json.dump({"dryRun": True, "events": events}, f, ensure_ascii=False)
+          with open("push-batch.json", "w", encoding="utf-8") as f: json.dump(payload, f, ensure_ascii=False)
+          print("S’han preparat inici i final del partit semireal.")
+          PY
+          else
           if [ "$GITHUB_EVENT_NAME" = schedule ] || [ "$GITHUB_EVENT_NAME" = push ] || [ "$REQUEST_SCENARIO" = scheduled_now ]; then
             git fetch origin main
             after_sha="$(git rev-list -n 1 origin/main -- zonaok-tots-partits.json)"
@@ -150,9 +187,10 @@ jobs:
           json.dump({'schema':'zonaok-push-event-batch-v1','season':'2026/2027','events':events},open('push-batch.json','w'),ensure_ascii=False)
           print('Avisos:',len(events))
           PY
+          fi
       - name: Enviar esdeveniments detectats pel canal habitual
         id: send_sports_events
-        if: ${{ (github.event_name == 'schedule' || github.event_name == 'push') || inputs.test_scenario == 'production' || inputs.test_scenario == 'barca_nc' || inputs.test_scenario == 'scheduled_now' }}
+        if: ${{ (github.event_name == 'schedule' || github.event_name == 'push') || inputs.test_scenario == 'production' || inputs.test_scenario == 'barca_nc' || inputs.test_scenario == 'scheduled_now' || inputs.test_scenario == 'semireal_barca_voltrega' }}
         shell: bash
         run: |
           set -euo pipefail
