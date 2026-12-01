@@ -18,7 +18,7 @@ function mount(){
  if(!document.getElementById('zok-nav-jugadors')){
  const b=el('button','navbtn');b.type='button';b.id='zok-nav-jugadors';b.setAttribute('aria-label','Jugadors');b.title='Jugadors';const icon=el('span','','👥');icon.setAttribute('aria-hidden','true');b.append(icon,el('strong','','Jugadors'));const results=document.getElementById('zok-nav-resultats-7dies');if(results)results.after(b);else fixed.append(b);
  if(isPlayers){b.classList.add('active');b.setAttribute('aria-current','page');b.onclick=()=>{const back=$('#jp-profile-panel:not([hidden]) .zok-jp-profile-title button');if(back)back.click();else window.scrollTo({top:0,behavior:'auto'})}}
- else b.onclick=()=>location.href='jugadors.html?v=20261130-categoria-propia1';
+ else b.onclick=()=>location.href='jugadors.html?v=20261201-classificacions-verificades2';
  }
  if(isPlayers){playerPageNav();$('.zok-home-top').onclick=()=>go('home');$('#refresh-home').onclick=()=>go('import');const demo=new URLSearchParams(location.search).get('demo');if(['1','2'].includes(demo))document.querySelectorAll('a[href^="favorits.html"]').forEach(link=>{const u=new URL(link.href);u.searchParams.set('demo',demo);link.href=u.href})}else{
  const tab=new URLSearchParams(location.search).get('tab');

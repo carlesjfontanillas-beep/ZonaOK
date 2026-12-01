@@ -502,7 +502,9 @@ async function renderPlayerStandings(selected,id){
  host.append(el('p','zok-jp-note','Carregant classificacions…'));
  try{
   const {catalog,capturedAt}=await loadPlayerStandings();if(!host.isConnected)return;host.replaceChildren();
-  for(const entry of playerStandingGroups(catalog,eligible)){
+  const groups=playerStandingGroups(catalog,eligible);
+  host.append(el('p','zok-jp-note','Només grups amb acta · De menor a major categoria · '+groups.length+' grups'));
+  for(const entry of groups){
    const section=el('section','zok-jp-standing-group');section.append(el('h3','zok-jp-gold',entry.name));host.append(section);
    if(!entry.group){section.append(el('p','zok-jp-note','Classificació no disponible per a aquest grup.'));continue}
    const group=entry.group,stamp=new Date(group.standingsAt||group.capturedAt||capturedAt||'');
