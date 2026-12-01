@@ -132,13 +132,27 @@ OFFICIAL_DETAILS_CAPTURE=r"""()=>{
 
 async def closed_acta(ctx,league,match,details=None):
     page=await ctx.new_page()
+    phase='navigation'
+    def failure(reason):
+        print(json.dumps({'actaPhase':phase,'leagueId':league,'matchId':match,'reason':reason}),flush=True)
+        return [],[],reason
     try:
-        res=await page.goto(BASE+"?"+urlencode({"liga":league,"vista":"calendar","partido":match}),wait_until="domcontentloaded",timeout=30000)
-        if res and res.status in (403,429,503):return [],[],f"http_{res.status}"
-        await page.wait_for_selector(".sidgad-match-modal .sidgad-roster-table",timeout=18000)
-        # Require a positive closed/finished label inside the match modal.
-        labels=await page.locator(".sidgad-match-modal:visible .sidgad-modal-status:visible").all_inner_texts()
-        if not any(norm(v) in FINAL for v in labels) or any(LIVE.search(norm(v)) for v in labels):return [],[],"closure_unverified"
+        res=await page.goto(BASE+"?"+urlencode({"liga":league,"vista":"calendar","partido":match}),wait_until="domcontentloaded",timeout=45000)
+        if res and res.status in (403,429,503):return failure(f"http_{res.status}")
+        phase='summary_selector'
+        await page.wait_for_selector(".sidgad-match-modal .sidgad-roster-table",timeout=30000)
+        phase='summary_stability'
+        summary=await stable_rows(page,league,"summary")
+        if not summary:return failure("summary_empty")
+        # A roster may load before its status. Wait for explicit positive
+        # closure, never infer it from a score or elapsed time.
+        phase='closure'
+        for attempt in range(5):
+            labels=await page.locator(".sidgad-match-modal:visible .sidgad-modal-status:visible").all_inner_texts()
+            if any(LIVE.search(norm(v)) for v in labels):return failure("closure_unverified")
+            if any(norm(v) in FINAL for v in labels):break
+            if attempt<4:await page.wait_for_timeout(1200)
+        else:return failure("closure_unverified")
         if details is not None:
             try:
                 fouls=await page.evaluate(FOULS_CAPTURE)
@@ -153,13 +167,20 @@ async def closed_acta(ctx,league,match,details=None):
                             details["fouls"]={**old,**found}
             except Exception:
                 pass
-        summary=await stable_rows(page,league,"summary")
-        if not summary:return [],[],"summary_empty"
+        phase='official_tab'
         modal=page.locator(".sidgad-match-modal:visible")
-        target=await official_tab(modal) if await modal.count()==1 else None
-        if target is None:return [],[],"official_unavailable"
+        target=None
+        for attempt in range(4):
+            target=await official_tab(modal) if await modal.count()==1 else None
+            if target is not None:break
+            if attempt<3:await page.wait_for_timeout(1500)
+        if target is None:return failure("official_unavailable")
         await target.click(timeout=10000)
-        await page.wait_for_selector(".sidgad-match-modal .sidgad-acta-hoja",timeout=12000)
+        phase='official_selector'
+        await page.wait_for_selector(".sidgad-match-modal .sidgad-acta-hoja",timeout=30000)
+        phase='official_stability'
+        official=await stable_rows(page,league,"official")
+        if not official:return failure("official_empty")
         if details is not None:
             try:
                 official_details=await page.evaluate(OFFICIAL_DETAILS_CAPTURE)
@@ -173,9 +194,8 @@ async def closed_acta(ctx,league,match,details=None):
                         details["fouls"]={**fallback,**details.get("fouls",{})}
             except Exception:
                 pass
-        official=await stable_rows(page,league,"official")
-        return summary,official,None if official else "official_empty"
-    except Exception as e:return [],[],type(e).__name__
+        return summary,official,None
+    except Exception as e:return failure(type(e).__name__)
     finally:await page.close()
 
 def merge_verified(master,candidate):
