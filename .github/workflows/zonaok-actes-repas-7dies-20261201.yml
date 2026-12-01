@@ -1,0 +1,260 @@
+name: "ZonaOK - Repàs puntual actes amb resultat (25/11–01/12)"
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/zonaok-actes-repas-7dies-20261201.yml']
+env:
+  ZONAOK_BROWSER: webkit
+
+permissions:
+  contents: write
+concurrency:
+  group: zonaok-import-actes
+  cancel-in-progress: false
+  queue: max
+jobs:
+  recuperar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Preparar selecció exclusiva
+        id: gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/repas-7dies-20261201.py" <<'PY'
+          import asyncio,copy,json,os,re,sys,time
+          from pathlib import Path
+          from collections import Counter,defaultdict
+          from datetime import datetime,timedelta
+          from zoneinfo import ZoneInfo
+          sys.path.insert(0,str(Path.cwd()/'scripts'))
+          today=datetime.now(ZoneInfo('Europe/Madrid')).date()
+          monday=today-timedelta(days=today.weekday())
+          START='2026-11-25'
+          END='2026-12-01'
+          SOURCE_ERRORS={('4779','148201'),('4781','153664')}
+          CONTROL='imports/actes-repas-7dies-20261201-state.json'
+          def key(r):return tuple(r.get(k) for k in ('iso','time','competition','home','away'))
+          def norm(s):
+              import unicodedata
+              return re.sub(r'[^A-Z0-9]+',' ',''.join(c for c in unicodedata.normalize('NFD',str(s or '')) if not unicodedata.combining(c)).upper()).strip()
+          def complete(r):
+              return r.get('actaState')=='available' and bool(r.get('leagueId') and r.get('matchId') and r.get('actaUrl'))
+          def eligible(r):
+              return START<=str(r.get('iso') or '')<=END and all(type(r.get(k)) is int and r[k]>=0 for k in ('homeScore','awayScore')) and (str(r.get('leagueId') or ''),str(r.get('matchId') or '')) not in SOURCE_ERRORS and not norm(r.get('competition')).startswith('OK LIGA') and not re.search(r'AJORN|APLAZ|SUSP|CANCEL|ANUL|EN JOC|EN DIRECTE|EN DIRECTO|LIVE|PLAYING|PRIMERA PART|SEGONA PART|DESCANS',norm(r.get('status')))
+          def select(doc):
+              rows=doc['matches']
+              counts=Counter(key(r) for r in rows)
+              return [r for r in rows if eligible(r) and not complete(r) and counts[key(r)]==1]
+          def gate():
+              doc=json.load(open('zonaok-tots-partits.json'))
+              pending=select(doc)
+              print('Finestra:',START,END,'Actes pendents únics:',len(pending))
+              with open(os.environ['GITHUB_OUTPUT'],'a') as f:print('run='+str(bool(pending)).lower(),file=f)
+          async def recover():
+              import zonaok_actes_recovery_only as a
+              import zonaok_fecapa_unificat as f
+              from playwright.async_api import async_playwright
+              doc=a.read(a.CANONICAL,{})
+              before=copy.deepcopy(doc)
+              pending=select(doc)
+              scope={key(r) for r in pending}
+              a.START,a.END=START,END
+              a.historical=lambda r: key(r) in scope and eligible(r)
+              initial=a.summarize(doc)
+              old=a.read(Path(CONTROL),{})
+              control=old if old.get('weekend')==[START,END] else {}
+              control['weekend']=[START,END]
+              checks={}
+              league_by_group=defaultdict(set)
+              for r in doc['matches']:
+                  if a.valid(r):league_by_group[norm(r.get('competition'))].add(a.ids(r)[0])
+              for g in a.read(Path('zonaok-classificacions.json'),{}).get('competitions',{}).values():
+                  lid=str(g.get('leagueId') or '')
+                  if re.fullmatch(r'\d{4,6}',lid):league_by_group[norm(g.get('name'))].add(lid)
+              for r in pending:
+                  if a.valid(r):
+                      if not r.get('actaUrl'):r['actaUrl']=a.make_match_url(*a.ids(r))
+                      continue
+                  pair=a.url_ids(r)
+                  if pair and all(not x or x==y for x,y in zip(a.ids(r),pair)) and not any(a.ids(x)==pair for x in doc['matches']):
+                      r.update(leagueId=pair[0],matchId=pair[1])
+              targets=defaultdict(list)
+              for r in pending:
+                  if a.valid(r):continue
+                  lid=a.ids(r)[0]
+                  lids={lid} if re.fullmatch(r'\d{4,6}',lid) else league_by_group[norm(r.get('competition'))]
+                  for lid in lids:targets[lid].append(r)
+              blocked=False
+              if targets:
+                  async with async_playwright() as pw:
+                      browser,ctx=await f.chromium_context(pw)
+                      try:
+                          page=await ctx.new_page()
+                          for lid,wanted in sorted(targets.items(),key=lambda x:-len(x[1])):
+                              wanted=[r for r in wanted if not a.valid(r)]
+                              if not wanted:continue
+                              try:
+                                  response=await page.goto(f.ROOT+f'?liga={lid}&vista=calendar',wait_until='domcontentloaded',timeout=30000)
+                                  if response and response.status in (403,429,503):
+                                      checks[lid]={'blocked':response.status}
+                                      blocked=True
+                                      break
+                                  await page.wait_for_selector('tr.sidgad-calendario-partido:visible, table.sidgad-calendario-table button[data-match-id]:visible',timeout=15000)
+                                  await page.wait_for_timeout(1000)
+                                  data=await page.evaluate(f.JS_CALENDAR,lid)
+                                  accepted,meta=f.verified_league_rows(lid,data['rows'],[])
+                                  found=defaultdict(dict)
+                                  wanted_keys={key(r) for r in wanted}
+                                  for v in accepted:
+                                      if not START<=str(v.get('iso') or '')<=END:continue
+                                      idx=f.match_index(doc['matches'],v,'agenda')
+                                      if idx is None:continue
+                                      r=doc['matches'][idx]
+                                      if key(r) not in wanted_keys:continue
+                                      if f.score_tuple(v) and f.score_tuple(r) and (v['homeScore'],v['awayScore'])!=(r['homeScore'],r['awayScore']):continue
+                                      pair=a.ids(v)
+                                      if pair[0]!=lid or any(x and x!=y for x,y in zip(a.ids(r),pair)):continue
+                                      if any(x is not r and a.ids(x)==pair for x in doc['matches']):continue
+                                      found[key(r)][pair]=v
+                                  n=0
+                                  for r in wanted:
+                                      choices=found.get(key(r),{})
+                                      if len(choices)==1:
+                                          l,m=next(iter(choices))
+                                          if any(x is not r and a.ids(x)==(l,m) for x in doc['matches']):continue
+                                          r.update(leagueId=l,matchId=m,actaUrl=f.make_match_url(l,m))
+                                          n+=1
+                                  checks[lid]={'recovered':n,'status':meta['status']}
+                              except Exception as exc:checks[lid]={'error':type(exc).__name__}
+                              print('Calendari',lid,checks[lid],flush=True)
+                              await asyncio.sleep(1)
+                      finally:await ctx.close();await browser.close()
+              # Existing official discovery handles territorial groups without a unique
+              # mapping. Bound the fallback so a failed source cannot monopolize Actions.
+              fallback=[]
+              if not blocked:
+                  for _ in range(3):
+                      if not any(not a.valid(r) for r in pending):break
+                      audit=await a.discover(doc,control)
+                      fallback.append(audit)
+                      if audit.get('blocked'):blocked=True;break
+                      if not audit.get('untriedLeagues'):break
+              a.persist(doc,before)
+              # Each batch contains at most forty distinct unfinished fixtures.
+              # Run every batch once, preserving prior verified matches and scores.
+              batches=[]
+              candidates=[r for r in pending if a.valid(r) and not complete(r)]
+              import zonaok_jugadors_blocks as blocks
+              original=a.run_matches
+              async def parallel(master,matches,plan,deadline,report,workers=1):
+                  await original(master,matches,plan,deadline,report,workers=1)
+              a.run_matches=parallel
+              try:
+                  for offset in range(0,len(candidates),40):
+                      if blocked:break
+                      batch_scope={key(r) for r in candidates[offset:offset+40]}
+                      a.historical=lambda r: key(r) in batch_scope and eligible(r)
+                      snapshot=copy.deepcopy(doc)
+                      detail=await a.acts(doc,Path('data'),control)
+                      a.persist(doc,snapshot)
+                      detail['browser']='webkit'
+                      batches.append(detail)
+                      if any(detail.get('reasons',{}).get('http_'+str(code),0) for code in (403,429,503)):blocked=True
+                      retry_ids={k for k,v in detail.get('matchDiagnostics',{}).items() if v.get('reason') in ('TimeoutError','timeout')}
+                      if retry_ids and not blocked:
+                          a.historical=lambda r: key(r) in batch_scope and '|'.join(a.ids(r)) in retry_ids and eligible(r) and not complete(r)
+                          snapshot=copy.deepcopy(doc)
+                          os.environ['ZONAOK_BROWSER']='chromium'
+                          try:
+                              retry=await a.acts(doc,Path('data'),control)
+                              a.persist(doc,snapshot)
+                              retry['browser']='chromium_timeout_fallback'
+                              batches.append(retry)
+                              if any(retry.get('reasons',{}).get('http_'+str(code),0) for code in (403,429,503)):blocked=True
+                          finally:os.environ['ZONAOK_BROWSER']='webkit'
+              finally:
+                  a.run_matches=original
+                  a.historical=lambda r:key(r) in scope and eligible(r)
+              # The report also includes ambiguous catalog rows, without modifying them.
+              results=[{'date':r.get('iso'),'time':r.get('time'),'competition':r.get('competition'),'home':r.get('home'),'away':r.get('away'),'leagueId':r.get('leagueId'),'matchId':r.get('matchId'),'actaState':r.get('actaState'),'actaUrl':r.get('actaUrl'),'complete':complete(r)} for r in doc['matches'] if eligible(r)]
+              remaining=[r for r in results if not r['complete']]
+              control.update({'requested':len(pending),'initial':initial,'calendarChecks':checks,'fallback':fallback,'batches':batches,'recovered':sum(complete(r) for r in pending),'remaining':len(remaining),'pending':remaining,'blocked':blocked,'finishedAt':f.utc_now()})
+              a.write(Path(CONTROL),control)
+              print(json.dumps({'weekend':[START,END],'requested':len(pending),'recovered':control['recovered'],'remaining':len(remaining),'pending':remaining},ensure_ascii=False,indent=2))
+          def publish():
+              import zonaok_actes_live_publish as p
+              p.CONTROL=CONTROL
+              p.main(*(Path(x) for x in sys.argv[2:]))
+          if __name__=='__main__':
+              if sys.argv[1]=='gate':gate()
+              elif sys.argv[1]=='recover':asyncio.run(recover())
+              elif sys.argv[1]=='publish':publish()
+              else:raise ValueError('unknown phase')
+          PY
+          python -m unittest discover -s tests -p test_actes_live_publish.py -v
+          python -m py_compile "$RUNNER_TEMP/repas-7dies-20261201.py"
+          python "$RUNNER_TEMP/repas-7dies-20261201.py" gate
+      - name: Instal·lar lector FECAPA
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          python -m pip install 'playwright>=1.55,<2' 'jsonschema>=4.23,<5'
+          python -m playwright install --with-deps webkit chromium
+      - name: Recuperar les actes pendents i fusionar sense perdre altres importacions
+        if: steps.gate.outputs.run == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          work="$RUNNER_TEMP/repas-7dies-20261201"
+          mkdir -p "$work/base/imports" "$work/captured/imports"
+          git fetch --depth=1 origin main
+          git reset --hard origin/main
+          for p in zonaok-tots-partits.json imports/jugadors-master.json.gz imports/jugadors-maintenance-state.json imports/actes-repas-7dies-20261201-state.json; do
+            if [ -f "$p" ]; then cp "$p" "$work/base/$p"; fi
+          done
+          mkdir -m 700 data
+          gzip -dc imports/jugadors-master.json.gz > data/jugadors-master.json
+          cp imports/jugadors-maintenance-state.json data/jugadors-maintenance-state.json
+          xvfb-run -a python "$RUNNER_TEMP/repas-7dies-20261201.py" recover | tee "$RUNNER_TEMP/repas-7dies-20261201.log"
+          python scripts/verify_public_master.py data/jugadors-master.json
+          python scripts/zonaok_fecapa_unificat.py validate
+          gzip -n -c data/jugadors-master.json > imports/jugadors-master.json.gz
+          cp data/jugadors-maintenance-state.json imports/jugadors-maintenance-state.json
+          for p in zonaok-tots-partits.json imports/jugadors-master.json.gz imports/jugadors-maintenance-state.json imports/actes-repas-7dies-20261201-state.json; do
+            cp "$p" "$work/captured/$p"
+          done
+          cp imports/actes-repas-7dies-20261201-state.json "$RUNNER_TEMP/repas-7dies-20261201-report.json"
+          for attempt in 1 2 3 4 5; do
+            git fetch --depth=1 origin main
+            git reset --hard origin/main
+            python "$RUNNER_TEMP/repas-7dies-20261201.py" publish "$work/base" "$work/captured" "$PWD"
+            gzip -dc imports/jugadors-master.json.gz > data/jugadors-master.json
+            python scripts/verify_public_master.py data/jugadors-master.json
+            python scripts/zonaok_fecapa_unificat.py validate
+            git add -- zonaok-tots-partits.json zonaok-tots-agenda.json zonaok-tots-resultats-7dies.json zonaok-actes.json imports/actes-repas-7dies-20261201-state.json imports/jugadors-master.json.gz imports/jugadors-maintenance-state.json
+            python scripts/zonaok_skip_timestamp_only.py
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m 'ZonaOK: recuperar actes amb resultat del 25 novembre a l’1 desembre'
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 3
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.gate.outputs.run == 'true'
+        with:
+          name: actes-repas-7dies-20261201-state
+          path: |
+            ${{ runner.temp }}/repas-7dies-20261201.log
+            ${{ runner.temp }}/repas-7dies-20261201-report.json
+          if-no-files-found: warn
