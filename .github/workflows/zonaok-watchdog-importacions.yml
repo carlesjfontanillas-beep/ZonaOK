@@ -41,7 +41,7 @@ jobs:
   supervisor:
     # Successful independent jobs also wake the watchdog when GitHub delays cron.
     # The existing due/age/queue checks decide whether En directe actually needs a run.
-    if: ${{ github.event_name != 'workflow_run' || contains(fromJSON('["failure","cancelled","timed_out","startup_failure","action_required","stale"]'), github.event.workflow_run.conclusion) || (github.event.workflow_run.conclusion == 'success' && contains(fromJSON('["ZonaOK - avisos FECAPA","Importació automàtica de jugadors","Importació automàtica de jugadors (Safari / WebKit)"]'), github.event.workflow_run.name)) }}
+    if: ${{ github.event_name != 'workflow_run' || contains(fromJSON('["failure","cancelled","timed_out","startup_failure","action_required","stale"]'), github.event.workflow_run.conclusion) || (github.event.workflow_run.conclusion == 'success' && contains(fromJSON('["ZonaOK - avisos FECAPA","Importació automàtica de jugadors","Importació automàtica de jugadors (Safari / WebKit)","ZonaOK - Actes i jugadors EN DIRECTE (Safari / WebKit)","ZonaOK - Classificacions AUTO (Safari / WebKit)","ZonaOK - Agenda TOTAL AUTO (Safari / WebKit)"]'), github.event.workflow_run.name)) }}
     runs-on: ubuntu-latest
     timeout-minutes: 12
     env:
