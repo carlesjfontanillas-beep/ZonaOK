@@ -198,6 +198,10 @@ function filteredMemberships(id){return D.list(id).filter(m=>FILTERS.every(([f,k
 const searchInput=$('jp-search'),suggestions=$('jp-suggestions');
 let renderToken=0,listLimit=100,listSignature='',listOrder='az';
 let listSummaryCache=new Map();
+function fieldGoalAverage(goals,played,partial){
+ const average=Number.isInteger(goals)&&goals>=0&&Number.isInteger(played)&&played>0?goals/played:null;
+ return {average,averagePartial:partial.includes('goals')||partial.includes('played')};
+}
 function listGoalSummary(id,visible){
  if(listSummaryCache.has(id))return listSummaryCache.get(id);
  const all=D.list(id),acts=D.matchesFor?.(id)||D.appearances.filter(a=>a.playerId===id);
@@ -206,7 +210,8 @@ function listGoalSummary(id,visible){
  if(field){
   const selected=all.filter(m=>m.position!=='goalkeeper');
   const t=window.ZonaOKPlayerTotals.totals(selected,all,acts),v=t.sp.goals,partial=t.partial.includes('goals');
-  out.push({kind:'field',value:Number.isInteger(v)?v:null,label:(v??'—')+' gols'+(Number.isInteger(v)&&partial?'*':''),description:'Gols marcats totals de la temporada'+(partial?' · dades parcials o no disponibles':'')});
+  const rate=fieldGoalAverage(v,t.sp.played,t.partial);
+  out.push({kind:'field',value:Number.isInteger(v)?v:null,...rate,label:(v??'—')+' gols'+(Number.isInteger(v)&&partial?'*':''),description:'Gols marcats totals de la temporada i mitjana de gols per partit del mateix conjunt de categories'+(rate.averagePartial?' · dades parcials o no disponibles':'')});
  }
  if(keeper){
   const k=keeperStats(acts);
@@ -253,9 +258,9 @@ function appendListPlayerInfo(row,b,p,ms){
  const position=el('span','zok-jp-list-position',keeper?'🥅 Porter':ms.some(x=>x.position==='field')?'Pista':'Posició no verificada');
  line.append(position);
  for(const item of listGoalSummary(p.playerId,ms)){
-  const label=listOrder==='stats'&&item.kind==='keeper'&&item.value!=null?item.label+' · '+decimal(item.value)+'/PJ':item.label;
+  const label=item.kind==='field'?item.label+' · '+(item.average==null?'—':decimal(item.average)+(item.averagePartial?'*':''))+'/PJ':listOrder==='stats'&&item.value!=null?item.label+' · '+decimal(item.value)+'/PJ':item.label;
   const badge=el('span','zok-jp-keeper zok-jp-goal-total',label);
-  badge.title=item.description;badge.setAttribute('aria-label',item.label+' · '+item.description);line.append(badge);
+  badge.title=item.description;badge.setAttribute('aria-label',label+' · '+item.description);line.append(badge);
  }
  b.append(name,subtitle,line);
 }
