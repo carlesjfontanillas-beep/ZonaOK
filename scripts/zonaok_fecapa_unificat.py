@@ -665,7 +665,15 @@ def unique_rows(rows, mode):
 
 
 async def chromium_context(p):
-    browser=await p.chromium.launch(headless=False,args=['--no-sandbox'])
+    import os
+    engine=os.environ.get('ZONAOK_BROWSER','chromium')
+    if engine=='webkit':
+        browser=await p.webkit.launch(headless=True)
+    elif engine=='chromium':
+        browser=await p.chromium.launch(headless=False,args=['--no-sandbox'])
+    else:
+        raise ValueError('Motor de navegador desconegut: '+engine)
+    print('Motor de navegador: '+engine,flush=True)
     ctx=await browser.new_context(locale='ca-ES',timezone_id='Europe/Madrid',viewport={'width':1420,'height':960})
     ctx.set_default_timeout(12000)
     return browser,ctx

@@ -72,7 +72,7 @@ jobs:
         run: |
           set -euo pipefail
           python -m pip install 'playwright>=1.55,<2' 'jsonschema>=4.23,<5'
-          python -m playwright install --with-deps chromium
+          python -m playwright install --with-deps webkit
       - name: Proves de fusió conservadora
         if: ${{ github.event_name != 'schedule' || steps.schedule_gate.outputs.run == 'true' }}
         shell: bash
@@ -84,6 +84,7 @@ jobs:
         if: ${{ github.event_name != 'schedule' || steps.schedule_gate.outputs.run == 'true' }}
         shell: bash
         env:
+          ZONAOK_BROWSER: webkit
           LIMIT: ${{ github.event_name == 'schedule' && '1' || inputs.limit }}
           SCOPE: ${{ github.event_name == 'schedule' && 'fast' || inputs.scope }}
           OFFSET: ${{ github.event_name == 'schedule' && 'auto' || inputs.offset }}
