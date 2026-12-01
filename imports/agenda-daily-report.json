@@ -1,10 +1,10 @@
 {
   "schema": "zonaok-agenda-daily-report-v1",
-  "capturedAt": "2026-12-01T08:59:50Z",
+  "capturedAt": "2026-12-01T22:11:04Z",
   "windowFrom": "2026-11-24",
   "sourceRows": 12147,
-  "catalogBefore": 12186,
-  "catalogAfter": 12186,
+  "catalogBefore": 12208,
+  "catalogAfter": 12208,
   "duplicateRepairs": [],
   "duplicateReviews": [],
   "duplicatesRemoved": 0,
@@ -16,7 +16,7 @@
   "recoveredResultCount": 0,
   "newFixtureCount": 0,
   "unresolvedCount": 0,
-  "stateAcceptedCount": 9,
+  "stateAcceptedCount": 31,
   "stateAccepted": [
     {
       "fixture": [
@@ -143,6 +143,314 @@
       "homeScore": 1,
       "awayScore": 2,
       "status": "FINAL"
+    },
+    {
+      "fixture": [
+        "OK LIGA PLATA SUR",
+        "CLUB PATIN ALCOBENDAS",
+        "AUTO VIGATANA PATI VIC",
+        "2026-11-27",
+        "20:00"
+      ],
+      "home": "CPA",
+      "away": "VIC",
+      "homeScore": 1,
+      "awayScore": 2,
+      "status": "FINAL"
+    },
+    {
+      "fixture": [
+        "OK LIGA IBERDROLA",
+        "CH MATARO",
+        "MARINEDA HOCKEY",
+        "2026-11-28",
+        "13:00"
+      ],
+      "home": "CHM",
+      "away": "MH",
+      "homeScore": 0,
+      "awayScore": 2,
+      "status": "FINAL"
+    },
+    {
+      "fixture": [
+        "OK LIGA PLATA NORTE",
+        "BARCA ATLETIC",
+        "ACORDES",
+        "2026-11-28",
+        "13:30"
+      ],
+      "home": "BAR",
+      "away": "ACO",
+      "homeScore": 6,
+      "awayScore": 3,
+      "status": "FINAL"
+    },
+    {
+      "fixture": [
+        "OK LIGA PLATA NORTE",
+        "CLUB HOQUEI VILA SECA",
+        "CDM HOCKEY PATINES",
+        "2026-11-28",
+        "15:00"
+      ],
+      "home": "CHVS",
+      "away": "CDM",
+      "homeScore": 3,
+      "awayScore": 0,
+      "status": "FINAL"
+    },
+    {
+      "fixture": [
+        "OK LIGA MASCULINA",
+        "PONS LLEIDA",
+        "CE NOIA FREIXENET",
+        "2026-11-28",
+        "16:10"
+      ],
+      "home": "LLEI",
+      "away": "NOIA",
+      "homeScore": 5,
+      "awayScore": 1,
+      "status": "FINAL"
+    },
+    {
+      "fixture": [
+        "OK LIGA MASCULINA",
+        "ADISS HOCKEY RIVAS",
+        "CPV",
+        "2026-11-28",
+        "17:00"
+      ],
+      "home": "RIV",
+      "away": "CPV",
+      "homeScore": 7,
+      "awayScore": 6,
+      "status": "FINAL"
+    },
+    {
+      "fixture": [
+        "OK LIGA PLATA SUR",
+        "SPORTING HOQUEI ALCOI ERUM",
+        "CE NOIA FREIXENET",
+        "2026-11-28",
+        "17:00"
+      ],
+      "home": "SHA",
+      "away": "NOIA",
+      "homeScore": 7,
+      "awayScore": 7,
+      "status": "FINAL"
+    },
+    {
+      "fixture": [
+        "OK LIGA PLATA NORTE",
+        "CLUB PATI TORDERA",
+        "CALVO ESCOLA LUBIANS",
+        "2026-11-28",
+        "19:30"
+      ],
+      "home": "CPT",
+      "away": "LUB",
+      "homeScore": 5,
+      "awayScore": 2,
+      "status": "FINAL"
+    },
+    {
+      "fixture": [
+        "OK LIGA PLATA SUR",
+        "CLUB D ESPORTS VENDRELL",
+        "INNOAESTHETICS HC SANT JUST",
+        "2026-11-28",
+        "19:30"
+      ],
+      "home": "CEV",
+      "away": "HCSJ",
+      "homeScore": 4,
+      "awayScore": 6,
+      "status": "FINAL"
+    },
+    {
+      "fixture": [
+        "OK LIGA PLATA SUR",
+        "CHM",
+        "SDESPANYOL",
+        "2026-11-28",
+        "19:30"
+      ],
+      "home": "CHM",
+      "away": "ESP",
+      "homeScore": 4,
+      "awayScore": 3,
+      "status": "FINAL"
+    },
+    {
+      "fixture": [
+        "OK LIGA PLATA NORTE",
+        "VICIO PHC SANT CUGAT",
+        "RC JOLASETA",
+        "2026-11-28",
+        "19:45"
+      ],
+      "home": "PHSC",
+      "away": "RCJ",
+      "homeScore": 2,
+      "awayScore": 5,
+      "status": "FINAL"
+    },
+    {
+      "fixture": [
+        "OK LIGA MASCULINA",
+        "SHUM FRIT RAVICH",
+        "AITEX PAS ALCOI",
+        "2026-11-28",
+        "20:00"
+      ],
+      "home": "SHUM",
+      "away": "PAS",
+      "homeScore": 1,
+      "awayScore": 8,
+      "status": "FINAL"
+    },
+    {
+      "fixture": [
+        "OK LIGA PLATA NORTE",
+        "GEIEG",
+        "CP CONGRES LA SAGRERA ES MOU",
+        "2026-11-28",
+        "20:00"
+      ],
+      "home": "GEG",
+      "away": "CON",
+      "homeScore": 6,
+      "awayScore": 0,
+      "status": "FINAL"
+    },
+    {
+      "fixture": [
+        "OK LIGA PLATA SUR",
+        "FENIE ENERGIA CERDANYOLA CCH",
+        "CHM",
+        "2026-11-28",
+        "20:00"
+      ],
+      "home": "CCH",
+      "away": "CHM",
+      "homeScore": 4,
+      "awayScore": 4,
+      "status": "FINAL"
+    },
+    {
+      "fixture": [
+        "OK LIGA PLATA SUR",
+        "CORREDOR MATO PALAFRUGELL",
+        "AREA JURIDICA GLOBAL CP VILANO",
+        "2026-11-28",
+        "20:00"
+      ],
+      "home": "CHP",
+      "away": "CPV",
+      "homeScore": 4,
+      "awayScore": 1,
+      "status": "FINAL"
+    },
+    {
+      "fixture": [
+        "OK LIGA PLATA SUR",
+        "SIMAR IGUALADA HC",
+        "MARTINELIA MANLLEU",
+        "2026-11-28",
+        "20:30"
+      ],
+      "home": "IHC",
+      "away": "CPM",
+      "homeScore": 0,
+      "awayScore": 3,
+      "status": "FINAL"
+    },
+    {
+      "fixture": [
+        "OK LIGA MASCULINA",
+        "REUS DEPORTIU BRASILIA",
+        "CPV",
+        "2026-11-28",
+        "21:00"
+      ],
+      "home": "REUS",
+      "away": "CPV",
+      "homeScore": 6,
+      "awayScore": 1,
+      "status": "FINAL"
+    },
+    {
+      "fixture": [
+        "OK LIGA MASCULINA",
+        "BARCA",
+        "CH LLORET VILA ESPORTIVA",
+        "2026-11-29",
+        "12:00"
+      ],
+      "home": "BAR",
+      "away": "LLO",
+      "homeScore": 3,
+      "awayScore": 1,
+      "status": "FINAL"
+    },
+    {
+      "fixture": [
+        "OK LIGA MASCULINA",
+        "CH CALDES RECAM LASER",
+        "CALAFELL LA MENORQUINA",
+        "2026-11-29",
+        "12:00"
+      ],
+      "home": "CHC",
+      "away": "CPC",
+      "homeScore": 3,
+      "awayScore": 6,
+      "status": "FINAL"
+    },
+    {
+      "fixture": [
+        "OK LIGA MASCULINA",
+        "IGUALADA RIGAT HC",
+        "HOCKEY CLUB LICEO",
+        "2026-11-29",
+        "12:30"
+      ],
+      "home": "IHC",
+      "away": "HCL",
+      "homeScore": 1,
+      "awayScore": 2,
+      "status": "FINAL"
+    },
+    {
+      "fixture": [
+        "OK LIGA PLATA NORTE",
+        "REUS DEPORTIU BRASILIA",
+        "B SENSIBLE CH OLOT",
+        "2026-11-29",
+        "18:30"
+      ],
+      "home": "REUS",
+      "away": "CHO",
+      "homeScore": 4,
+      "awayScore": 2,
+      "status": "FINAL"
+    },
+    {
+      "fixture": [
+        "OK LIGA MASCULINA",
+        "CPV",
+        "PONS LLEIDA",
+        "2026-12-01",
+        "21:00"
+      ],
+      "home": "CPV",
+      "away": "LLEI",
+      "homeScore": 4,
+      "awayScore": 2,
+      "status": "FINAL"
     }
   ],
   "stateLogoResolutions": [],
@@ -186,6 +494,61 @@
       "competition": "OK LIGA MASCULINA",
       "home": "CPV",
       "away": "SHUM",
+      "side": "home",
+      "shortTeam": "CPV",
+      "logo": "",
+      "reason": "logo_not_uniquely_identified"
+    },
+    {
+      "iso": "2026-11-28",
+      "time": "17:00",
+      "competition": "OK LIGA MASCULINA",
+      "home": "RIV",
+      "away": "CPV",
+      "side": "away",
+      "shortTeam": "CPV",
+      "logo": "",
+      "reason": "logo_not_uniquely_identified"
+    },
+    {
+      "iso": "2026-11-28",
+      "time": "19:30",
+      "competition": "OK LIGA PLATA SUR",
+      "home": "CHM",
+      "away": "ESP",
+      "side": "home",
+      "shortTeam": "CHM",
+      "logo": "",
+      "reason": "logo_not_uniquely_identified"
+    },
+    {
+      "iso": "2026-11-28",
+      "time": "20:00",
+      "competition": "OK LIGA PLATA SUR",
+      "home": "CCH",
+      "away": "CHM",
+      "side": "away",
+      "shortTeam": "CHM",
+      "logo": "",
+      "reason": "logo_not_uniquely_identified"
+    },
+    {
+      "iso": "2026-11-28",
+      "time": "21:00",
+      "competition": "OK LIGA MASCULINA",
+      "home": "REUS",
+      "away": "CPV",
+      "side": "away",
+      "shortTeam": "CPV",
+      "logo": "",
+      "reason": "logo_not_uniquely_identified"
+    },
+    {
+      "iso": "2026-12-01",
+      "time": "21:00",
+      "competition": "OK LIGA MASCULINA",
+      "home": "CPV",
+      "away": "LLEI",
       "side": "home",
       "shortTeam": "CPV",
       "logo": "",
