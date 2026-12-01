@@ -322,11 +322,11 @@ JS_DIRECTE = r"""(territory) => {
     // The full header may include a territorial badge. Its absence is
     // not evidence that the official sidebar row is from another region.
     if(territory){
-      const label=' '+N(T(groupHeader))+' ';
+      const label=' '+N([...(groupHeader?.childNodes||[])].map(n=>n.textContent).join(' ')||T(groupHeader))+' ';
       // The selected territory can contain groups without its name in
       // their heading (e.g. PREBENJAMÍ PLATA-BRONZE F1). Keep every official
       // sidebar row; use the heading only as diagnostic evidence.
-      if(regionWords.some(word=>label.includes(' '+word+' ')))territoryMatched++;
+      if(regionWords.some(word=>label.includes(' '+word+' ')||label.includes(' '+word+word+' ')))territoryMatched++;
     }
     examined++;
     const h=el.querySelector('.sidgad-local'),a=el.querySelector('.sidgad-visitante');
