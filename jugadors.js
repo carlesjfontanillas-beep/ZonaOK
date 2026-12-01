@@ -197,12 +197,34 @@ function filterOptions(resetInvalid=false){
 function filteredMemberships(id){return D.list(id).filter(m=>FILTERS.every(([f,k])=>matchesFilter(f,filterValue(m,k))))}
 const searchInput=$('jp-search'),suggestions=$('jp-suggestions');
 let renderToken=0,listLimit=100,listSignature='';
+function listGoalSummary(id,visible){
+ const all=D.list(id),acts=D.matchesFor?.(id)||D.appearances.filter(a=>a.playerId===id);
+ const keeper=visible.some(m=>m.position==='goalkeeper'),field=visible.some(m=>m.position==='field'||!m.position);
+ const out=[];
+ if(field){
+  const selected=all.filter(m=>m.position!=='goalkeeper');
+  const t=window.ZonaOKPlayerTotals.totals(selected,all,acts),v=t.sp.goals,partial=t.partial.includes('goals');
+  out.push({label:(v??'—')+' gols'+(Number.isInteger(v)&&partial?'*':''),description:'Gols marcats totals de la temporada'+(partial?' · dades parcials o no disponibles':'')});
+ }
+ if(keeper){
+  const k=keeperStats(acts);
+  out.push({label:(k.gc??'—')+' GC equip',description:'Gols encaixats per l’equip als partits on consta com a porter: '+k.n+' de '+k.acts+' actes amb resultat. No són gols individuals del porter.'});
+ }
+ return out;
+}
+function appendListGoalBadges(name,id,visible){
+ for(const item of listGoalSummary(id,visible)){
+  const badge=el('span','zok-jp-keeper zok-jp-goal-total',item.label);
+  badge.title=item.description;badge.setAttribute('aria-label',item.label+' · '+item.description);name.append(badge);
+ }
+}
 function renderSuggestions(rows){
  suggestions.replaceChildren();suggestions.hidden=false;
  suggestions.append(el('p','zok-jp-note',rows.length+' coincidències al catàleg'));
  for(const p of rows.slice(0,8)){
   const ms=filteredMemberships(p.playerId),row=el('div','zok-jp-search-choice'),b=btn('',()=>{searchInput.value='';suggestions.hidden=true;open(p.playerId)},'zok-jp-row-main'),name=el('strong','',p.name);
   if(ms.some(x=>x.position==='goalkeeper')){row.classList.add('zok-jp-row-keeper');name.append(el('span','zok-jp-keeper','🥅 Porter'));}
+  appendListGoalBadges(name,p.playerId,ms);
   b.append(name,el('small','',playerSubtitle(p.playerId,ms)));
   row.append(b,star(p.playerId,renderList));suggestions.append(row);
  }
@@ -222,7 +244,7 @@ async function renderList(){
  const rows=D.players.filter(p=>(scope==='all'||favs.has(p.playerId))&&filteredMemberships(p.playerId).length).sort((a,b)=>a.name.localeCompare(b.name,'ca',{sensitivity:'base'}));
  count.textContent=rows.length+' jugadors'+(rows.length>listLimit?' · mostrant '+listLimit+' de '+rows.length:'')+(scope==='favorites'?' favorits':D.preview?' de mostra':'');
  if(!rows.length){list.append(el('p','zok-jp-note',scope==='favorites'&&!favs.size?'Encara no tens jugadors favorits. Cerca un nom i marca una estrella.':'Cap jugador coincideix amb els filtres.'));return}
- for(const p of rows.slice(0,listLimit)){const row=el('article','zok-jp-row'),ms=filteredMemberships(p.playerId),b=btn('',()=>open(p.playerId),'zok-jp-row-main');const name=el('strong','',p.name);if(ms.some(x=>x.position==='goalkeeper')){row.classList.add('zok-jp-row-keeper');name.append(el('span','zok-jp-keeper','🥅 Porter'));}b.append(name,el('small','',playerSubtitle(p.playerId,ms,true)));const placeholder=el('div','zok-jp-avatar','♙');placeholder.setAttribute('aria-hidden','true');if(token!==renderToken)return;row.append(placeholder,b,star(p.playerId,renderList));list.append(row);avatar(p.playerId).then(a=>{if(token===renderToken&&placeholder.isConnected)placeholder.replaceWith(a)})}
+ for(const p of rows.slice(0,listLimit)){const row=el('article','zok-jp-row'),ms=filteredMemberships(p.playerId),b=btn('',()=>open(p.playerId),'zok-jp-row-main');const name=el('strong','',p.name);if(ms.some(x=>x.position==='goalkeeper')){row.classList.add('zok-jp-row-keeper');name.append(el('span','zok-jp-keeper','🥅 Porter'));}appendListGoalBadges(name,p.playerId,ms);b.append(name,el('small','',playerSubtitle(p.playerId,ms,true)));const placeholder=el('div','zok-jp-avatar','♙');placeholder.setAttribute('aria-hidden','true');if(token!==renderToken)return;row.append(placeholder,b,star(p.playerId,renderList));list.append(row);avatar(p.playerId).then(a=>{if(token===renderToken&&placeholder.isConnected)placeholder.replaceWith(a)})}
  if(rows.length>listLimit){const more=btn('Mostra '+Math.min(100,rows.length-listLimit)+' jugadors més',()=>{listLimit+=100;renderList()});more.style.cssText='display:block;width:100%;margin:12px 0';list.append(more)}
 }
 const CARD_COLORS={Grogues:'yellow',Blaves:'blue',Vermelles:'red'};
