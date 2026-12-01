@@ -10,7 +10,7 @@
     "4782|150940": "2026-12-01T17:02:21.190918+00:00",
     "4784|151838": "2026-12-01T17:02:43.518550+00:00",
     "4786|152228": "2026-12-01T17:03:06.366733+00:00",
-    "4779|148204": "2026-12-01T17:03:28.140230+00:00"
+    "4779|148204": "2026-12-01T17:39:54.589448+00:00"
   },
   "matchDiagnostics": {
     "5045|163702": {
@@ -60,178 +60,113 @@
     },
     "4779|148204": {
       "status": "pending",
-      "reason": "incomplete_or_changed_roster",
-      "checkedAt": "2026-12-01T17:03:28.140230+00:00",
+      "reason": "TimeoutError",
+      "checkedAt": "2026-12-01T17:39:54.589448+00:00",
       "staffSides": {
         "home": 2,
         "away": 1
-      },
-      "partial": {
-        "verifiedPlayers": 19,
-        "totalPlayers": 20,
-        "pendingPlayers": [
-          {
-            "playerId": "74467",
-            "side": "away",
-            "shirtNumber": 9
-          }
-        ],
-        "officialComplete": false
       }
     }
   },
-  "requested": 4,
+  "requested": 1,
   "initial": {
     "window": {
       "from": "2026-11-25",
       "to": "2026-12-01"
     },
-    "total": 4,
+    "total": 1,
     "catalogTotal": 12207,
-    "identified": 4,
-    "actaRequired": 4,
+    "identified": 1,
+    "actaRequired": 1,
     "nationalScoreOnly": 0,
     "nationalWithScore": 0,
     "nationalMissingScore": 0,
     "allWindowMissingScores": 0,
     "missingHistoricalIDs": 0,
     "missingHistoricalScores": 0,
-    "historical": 4,
+    "historical": 1,
     "verified": 0,
-    "historicalUnverified": 4,
-    "pendingWithID": 4
+    "historicalUnverified": 1,
+    "pendingWithID": 1
   },
   "calendarChecks": {},
   "fallback": [],
   "batches": [
     {
-      "selected": 4,
-      "attempted": 4,
-      "verified": 3,
+      "selected": 1,
+      "attempted": 1,
+      "verified": 0,
       "pending": 1,
       "reasons": {
-        "incomplete_or_changed_roster": 1
+        "TimeoutError": 1
       },
       "reusedVerified": 0,
       "matchDiagnostics": {
-        "4782|150940": {
-          "status": "verified",
-          "reason": null,
-          "checkedAt": "2026-12-01T17:02:21.190918+00:00",
-          "staffSides": {
-            "home": 2,
-            "away": 3
-          }
-        },
-        "4784|151838": {
-          "status": "verified",
-          "reason": null,
-          "checkedAt": "2026-12-01T17:02:43.518550+00:00",
-          "staffSides": {
-            "home": 2,
-            "away": 2
-          }
-        },
-        "4786|152228": {
-          "status": "verified",
-          "reason": null,
-          "checkedAt": "2026-12-01T17:03:06.366733+00:00",
-          "staffSides": {
-            "home": 2,
-            "away": 2
-          }
-        },
         "4779|148204": {
           "status": "pending",
-          "reason": "incomplete_or_changed_roster",
-          "checkedAt": "2026-12-01T17:03:28.140230+00:00",
+          "reason": "TimeoutError",
+          "checkedAt": "2026-12-01T17:38:32.365279+00:00",
           "staffSides": {
             "home": 2,
             "away": 1
-          },
-          "partial": {
-            "verifiedPlayers": 19,
-            "totalPlayers": 20,
-            "pendingPlayers": [
-              {
-                "playerId": "74467",
-                "side": "away",
-                "shirtNumber": 9
-              }
-            ],
-            "officialComplete": false
           }
-        }
-      },
-      "partialByMatch": {
-        "4779|148204": {
-          "verifiedPlayers": 19,
-          "totalPlayers": 20,
-          "pendingPlayers": [
-            {
-              "playerId": "74467",
-              "side": "away",
-              "shirtNumber": 9
-            }
-          ],
-          "officialComplete": false
         }
       },
       "remainingEligible": 1,
       "coverage": {
-        "verifiedWithAllTrackedFields": 3,
+        "verifiedWithAllTrackedFields": 0,
         "verifiedWithGaps": 0,
         "playerFields": {
           "Núm.": {
-            "present": 45,
+            "present": 0,
             "missing": 0
           },
           "P": {
-            "present": 45,
+            "present": 0,
             "missing": 0
           },
           "C": {
-            "present": 45,
+            "present": 0,
             "missing": 0
           },
           "5i": {
-            "present": 45,
+            "present": 0,
             "missing": 0
           },
           "G": {
-            "present": 45,
+            "present": 0,
             "missing": 0
           },
           "As": {
-            "present": 45,
+            "present": 0,
             "missing": 0
           },
           "PEN": {
-            "present": 45,
+            "present": 0,
             "missing": 0
           },
           "FD": {
-            "present": 45,
+            "present": 0,
             "missing": 0
           },
           "F→": {
-            "present": 45,
+            "present": 0,
             "missing": 0
           },
           "F←": {
-            "present": 45,
+            "present": 0,
             "missing": 0
           },
           "TA": {
-            "present": 45,
+            "present": 0,
             "missing": 0
           },
           "TB": {
-            "present": 45,
+            "present": 0,
             "missing": 0
           },
           "TR": {
-            "present": 45,
+            "present": 0,
             "missing": 0
           }
         },
@@ -257,34 +192,136 @@
           "missingFields": [],
           "lastAttempt": {
             "status": "pending",
-            "reason": "incomplete_or_changed_roster",
-            "checkedAt": "2026-12-01T17:03:28.140230+00:00",
+            "reason": "TimeoutError",
+            "checkedAt": "2026-12-01T17:38:32.365279+00:00",
             "staffSides": {
               "home": 2,
               "away": 1
-            },
-            "partial": {
-              "verifiedPlayers": 19,
-              "totalPlayers": 20,
-              "pendingPlayers": [
-                {
-                  "playerId": "74467",
-                  "side": "away",
-                  "shirtNumber": 9
-                }
-              ],
-              "officialComplete": false
             }
           }
         }
       },
-      "readyNext": 1,
+      "readyNext": 0,
       "players": 9992,
       "appearances": 94495,
       "browser": "webkit"
+    },
+    {
+      "selected": 1,
+      "attempted": 1,
+      "verified": 0,
+      "pending": 1,
+      "reasons": {
+        "TimeoutError": 1
+      },
+      "reusedVerified": 0,
+      "matchDiagnostics": {
+        "4779|148204": {
+          "status": "pending",
+          "reason": "TimeoutError",
+          "checkedAt": "2026-12-01T17:39:54.589448+00:00",
+          "staffSides": {
+            "home": 2,
+            "away": 1
+          }
+        }
+      },
+      "remainingEligible": 1,
+      "coverage": {
+        "verifiedWithAllTrackedFields": 0,
+        "verifiedWithGaps": 0,
+        "playerFields": {
+          "Núm.": {
+            "present": 0,
+            "missing": 0
+          },
+          "P": {
+            "present": 0,
+            "missing": 0
+          },
+          "C": {
+            "present": 0,
+            "missing": 0
+          },
+          "5i": {
+            "present": 0,
+            "missing": 0
+          },
+          "G": {
+            "present": 0,
+            "missing": 0
+          },
+          "As": {
+            "present": 0,
+            "missing": 0
+          },
+          "PEN": {
+            "present": 0,
+            "missing": 0
+          },
+          "FD": {
+            "present": 0,
+            "missing": 0
+          },
+          "F→": {
+            "present": 0,
+            "missing": 0
+          },
+          "F←": {
+            "present": 0,
+            "missing": 0
+          },
+          "TA": {
+            "present": 0,
+            "missing": 0
+          },
+          "TB": {
+            "present": 0,
+            "missing": 0
+          },
+          "TR": {
+            "present": 0,
+            "missing": 0
+          }
+        },
+        "optionalPlayerFields": [
+          "Cat"
+        ],
+        "optionalActaFields": [
+          "staff"
+        ],
+        "gapCounts": {},
+        "unconfirmedGapsByMatch": {}
+      },
+      "remainingAudit": 0,
+      "pendingCompleteActs": 1,
+      "pendingByMatch": {
+        "4779|148204": {
+          "iso": "2026-11-27",
+          "competition": "2ª CATALANA GRUP C",
+          "home": "CLUB PATÍ VILAFRANCA AKO",
+          "away": "CP SUBUR SITGES",
+          "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148204",
+          "verified": false,
+          "missingFields": [],
+          "lastAttempt": {
+            "status": "pending",
+            "reason": "TimeoutError",
+            "checkedAt": "2026-12-01T17:39:54.589448+00:00",
+            "staffSides": {
+              "home": 2,
+              "away": 1
+            }
+          }
+        }
+      },
+      "readyNext": 0,
+      "players": 9992,
+      "appearances": 94495,
+      "browser": "chromium_timeout_fallback"
     }
   ],
-  "recovered": 3,
+  "recovered": 0,
   "remaining": 1,
   "pending": [
     {
@@ -301,20 +338,7 @@
     }
   ],
   "blocked": false,
-  "finishedAt": "2026-12-01T17:04:00Z",
-  "partialByMatch": {
-    "4779|148204": {
-      "verifiedPlayers": 19,
-      "totalPlayers": 20,
-      "pendingPlayers": [
-        {
-          "playerId": "74467",
-          "side": "away",
-          "shirtNumber": 9
-        }
-      ],
-      "officialComplete": false
-    }
-  },
-  "partialPlayersPublished": 19
+  "finishedAt": "2026-12-01T17:40:20Z",
+  "partialByMatch": {},
+  "partialPlayersPublished": 0
 }
