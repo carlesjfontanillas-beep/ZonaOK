@@ -391,17 +391,109 @@ function keeperRanking(peers,id){
  if(records.length)rankTable(['Pos.','Porter','Club','GF','GC','PJ','GC/partit','Actes'],records,id);else root.append(el('p','zok-jp-note','No hi ha resultats verificats per comparar.'));
 }
 
+const ZONAOK_STANDINGS_DISPLAY_NAMES = Object.freeze({
+  '4789': Object.freeze({
+    'HSCA':'VICIO PHC SANT CUGAT A',
+    'BAR':'BARÇA',
+    'CPCA':'CLUB PATI CALAFELL A',
+    'OIAA':'CE NOIA FREIXENET A',
+    'CPVE':'CLUB PATÍ VOLTREGÀ E',
+    'CPCC':'CLUB PATI CALAFELL C',
+    'PSRB':'JOIERIA MONER SANT RAMON B',
+    'EHBA':'UEH BARBERÀ A'
+  }),
+  '4786': Object.freeze({
+    'CPSC':'CP SANT CELONI B',
+    'LEAA':'PONS LLEIDA A',
+    'BIRA':'ROTOTANK BIGUES I RIELLS A',
+    'CLAA':'HOQUEI CLARET A',
+    'PCAA':'CP CONGRÉS A',
+    'CCAA':'HOQUEI CLUB CASTELLAR A A',
+    'MHCA':'MOLLET HC A'
+  }),
+  '4784': Object.freeze({
+    'IHCA':'IGUALADA HC A',
+    'HVSA':'CLUB HOQUEI VILA-SECA A',
+    'GEGA':'GEIEG A',
+    'VICB':'AUTO VIGATANA PATÍ VIC B',
+    'AHC':'AHC ANDORRA',
+    'JUV':'CAPELLADES',
+    'CPSC':'CP SANT CELONI B'
+  })
+});
+function zonaokStandingCode(value){
+  return String(value==null?'':value).normalize('NFD')
+    .replace(/[\u0300-\u036f]/g,'')
+    .toUpperCase().replace(/[^A-Z0-9]/g,'');
+}
+function zonaokStandingDisplayName(league,value){
+  const raw=String(value==null?'':value).trim();
+  return ZONAOK_STANDINGS_DISPLAY_NAMES[String(league).split(':')[0]]?.[zonaokStandingCode(raw)]||raw;
+}
+
+// Classificacions del jugador: el mateix JSON de GitHub que la pantalla general.
+let playerStandingsCache=null;
+function loadPlayerStandings(){
+ if(playerStandingsCache&&(playerStandingsCache.pending||Date.now()-playerStandingsCache.at<60000))return playerStandingsCache.promise;
+ const slot={pending:true,at:0,promise:null};playerStandingsCache=slot;
+ slot.promise=fetch(new URL('zonaok-classificacions.json',document.baseURI),{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(data=>{
+  const catalog=data.competitions||data.leagues;if(!catalog||typeof catalog!=='object')throw Error('Catàleg no vàlid');
+  slot.pending=false;slot.at=Date.now();return {catalog,capturedAt:data.capturedAt};
+ }).catch(error=>{if(playerStandingsCache===slot)playerStandingsCache=null;throw error});
+ return slot.promise;
+}
+function playerStandingGroups(catalog,selected){
+ const result=new Map();
+ for(const m of selected){
+  const wanted=zokCategoryKey(m.groupName||m.leagueName),matches=Object.entries(catalog).filter(([id,g])=>String(g?.leagueId||id.split(':')[0])===String(m.leagueId)&&zokCategoryKey(g?.name)===wanted&&Array.isArray(g.standings)&&g.standings.length);
+  const match=matches.length===1?matches[0]:null;
+  const id=match?match[0]:m.leagueId+'|'+wanted;
+  if(!result.has(id))result.set(id,{id,group:match?.[1],name:m.groupName||m.leagueName,members:[]});
+  result.get(id).members.push(m);
+ }
+ return [...result.values()];
+}
+function playerStandingTeamMatches(r,group){
+ const raw=String(r.team||''),display=zonaokStandingDisplayName(group.id,raw);
+ return group.members.some(m=>{
+  const id=String(r.teamFilterId||r.filterId||r.filtro||'');
+  return (id&&id===String(m.teamFilterId))||[raw,display].some(v=>zokCategoryKey(v)===zokCategoryKey(m.teamName));
+ });
+}
+async function renderPlayerStandings(selected){
+ const host=el('section','zok-jp-standings-panel');host.append(el('p','zok-jp-note','Carregant classificacions…'));root.append(host);
+ try{
+  const {catalog,capturedAt}=await loadPlayerStandings();if(!host.isConnected)return;host.replaceChildren();
+  for(const entry of playerStandingGroups(catalog,selected)){
+   const section=el('section','zok-jp-standing-group');section.append(el('h3','zok-jp-gold',entry.name));host.append(section);
+   if(!entry.group){section.append(el('p','zok-jp-note','Classificació no disponible per a aquest grup.'));continue}
+   const group=entry.group,stamp=new Date(group.standingsAt||group.capturedAt||capturedAt||'');
+   if(!Number.isNaN(stamp.getTime()))section.append(el('p','zok-jp-note','Lectura: '+stamp.toLocaleString('ca-ES',{timeZone:'Europe/Madrid',dateStyle:'short',timeStyle:'short'})));
+   const rows=group.standings,labels={PTS:'Pts',PJ:'PJ',PG:'PG',PE:'PE',PP:'PP',GF:'GF',GC:'GC',DIF:'DIF',SAN:'SAN'};
+   const statKeys=[...new Set(rows.flatMap(r=>Object.keys(r.stats||{})))].filter(k=>rows.some(r=>r.stats?.[k]!==null&&r.stats?.[k]!==undefined&&r.stats?.[k]!==''));
+   const fields=statKeys.length?statKeys.map(k=>[labels[k]||k,r=>r.stats?.[k]]):[['Pts',r=>r.points],['PJ',r=>r.played],['GF',r=>r.gf],['GC',r=>r.ga],['DIF',r=>r.difference]];
+   const columns=[['Pos.',r=>r.pos??r.position],['Equip',r=>zonaokStandingDisplayName(entry.id,r.team)],...fields];
+   const wrap=el('div','zok-jp-rank-wrap'),table=el('table','zok-jp-rank-table zok-jp-standing-table'),thead=el('thead'),hr=el('tr'),body=el('tbody');
+   for(const [label] of columns){const th=el('th','',label);th.scope='col';hr.append(th)}thead.append(hr);
+   let highlighted=0;
+   for(const r of rows){const own=playerStandingTeamMatches(r,entry),tr=el('tr',own?'zok-jp-rank-current':'');if(own)highlighted++;for(const [,get] of columns)tr.append(el('td','',String(get(r)??'—')));body.append(tr)}
+   table.append(thead,body);wrap.append(table);section.append(wrap);
+   if(!highlighted)section.append(el('p','zok-jp-note','No s’ha pogut identificar exactament l’equip del jugador a la taula.'));
+  }
+ }catch(e){if(host.isConnected)host.replaceChildren(el('p','zok-jp-note','No s’han pogut carregar les classificacions. Torna a provar-ho.'))}
+}
+
 async function renderProfile(){const id=active,p=byId(id);if(!p)return;const rows=D.list(id);if(!rows.length)return;const exact=rows.find(x=>key(x)===membershipKey);const all=membershipKey===ALL||!exact;const m=exact||rows[0];membershipKey=all?ALL:key(m);const selected=all?rows:[m],match=uniqueMatches(selected,id),allMatches=uniqueMatches(rows,id),totals=profileTotals(selected,match,rows,allMatches),sp=totals.sp;const keeperRows=selected.filter(x=>x.position==='goalkeeper'),fieldRows=selected.filter(x=>x.position==='field'),keeper=keeperRows.length>0;const positions=[...new Set(selected.map(x=>x.position))];const position=positions.length!==1?'Diverses posicions':positions[0]==='goalkeeper'?'Porter':positions[0]==='field'?'Jugador de pista':'Posició no verificada';root.replaceChildren();const head=el('div','zok-jp-profile-title');const backButtons=el('div','zok-jp-profile-back');backButtons.append(btn(embeddedCategory?'← Golejadors':'← Cercador',back));if(rankHistory.length)backButtons.append(btn('← Golejadors',backToRanking));head.append(backButtons,star(id,renderProfile));root.append(head);
 const hero=el('div','zok-jp-hero'),avatarHost=el('div'),info=el('div');hero.append(avatarHost,info);info.append(el('h2','',p.name),el('p','zok-jp-gold','Dorsal '+profileNumbers(selected,match)+' · '+position),el('p','zok-jp-note',(p.birthYear??'—')+' · '+m.seasonName),el('p','zok-jp-note','Categoria: '+(ownCategory(id)||'No informada')),el('p','zok-jp-note',(all?'Tots els equips · '+rows.length+' vinculacions':m.clubName+' · '+m.groupName)));root.append(hero);avatar(id,true).then(a=>avatarHost.replaceChildren(a));
 const controls=el('div','zok-jp-photo-controls'),input=el('input');input.type='file';input.accept='image/*';input.hidden=true;const message=el('p','zok-jp-note','Foto privada en aquest dispositiu. No s’envia al servidor.');input.onchange=async()=>{try{await photo(id,'put',await imageBlob(input.files[0]));if(active===id)renderProfile()}catch(e){message.textContent=e.message||'No s’ha pogut desar la foto.'}finally{input.value=''}};const photoButton=btn('',()=>input.click(),'zok-jp-btn zok-jp-camera');photoButton.title='Pujar imatge';photoButton.setAttribute('aria-label','Pujar imatge');const camera=document.createElementNS('http://www.w3.org/2000/svg','svg');camera.setAttribute('viewBox','0 0 24 24');camera.setAttribute('fill','none');camera.setAttribute('stroke','currentColor');camera.setAttribute('stroke-width','1.8');camera.setAttribute('stroke-linejoin','round');camera.setAttribute('aria-hidden','true');const outline=document.createElementNS(camera.namespaceURI,'path');outline.setAttribute('d','M3 7h4l2-3h6l2 3h4v13H3z');const lens=document.createElementNS(camera.namespaceURI,'circle');lens.setAttribute('cx','12');lens.setAttribute('cy','13');lens.setAttribute('r','4');camera.append(outline,lens);photoButton.append(camera,el('span','','Pujar imatge'));controls.append(photoButton,btn('Eliminar foto',async()=>{try{await photo(id,'delete');if(active===id)renderProfile()}catch{message.textContent='No s’ha pogut eliminar la foto.'}}),input);const official=selected.filter(x=>x.profileUrl);if(!D.preview&&official.length){const links=[...new Map(official.map(x=>[x.profileUrl,x])).values()];if(links.length===1){const l=el('a','zok-jp-btn zok-jp-fecapa','Fitxa FECAPA');l.href=links[0].profileUrl;l.target='_blank';l.rel='noopener';controls.append(l)}else{const picker=el('details','zok-jp-fecapa-picker'),summary=el('summary','zok-jp-btn zok-jp-fecapa','Fitxa FECAPA'),menu=el('div','zok-jp-fecapa-menu');for(const x of links){const l=el('a','zok-jp-btn',x.teamName+' · '+x.groupName);l.href=x.profileUrl;l.target='_blank';l.rel='noopener';menu.append(l)}picker.append(summary,menu);controls.append(picker)}}root.append(controls,message);
 const label=el('label','','Equip i competició'),sel=el('select');sel.id='jp-membership';const totalOption=el('option','','Tots els equips');totalOption.value=ALL;sel.append(totalOption);rows.forEach(x=>{const o=el('option','',x.teamName+' · '+x.groupName);o.value=key(x);sel.append(o)});sel.value=membershipKey;sel.onchange=()=>{membershipKey=sel.value;rankingCategory='';renderProfile()};label.append(sel);root.append(label);
-const nav=el('div','zok-jp-segment zok-jp-profile-tabs');['Resum','Partits','Equips','Estadístiques','Rànquings'].forEach(t=>{const b=btn(t==='Rànquings'?'Golejadors':t,()=>{tab=t;renderProfile()});b.setAttribute('aria-pressed',String(t===tab));nav.append(b)});root.append(nav);
-if((tab==='Resum'||tab==='Estadístiques')&&keeper){
- keeperBlock(match,profileTotals(keeperRows,uniqueMatches(keeperRows,id)).sp,tab==='Estadístiques');
+const nav=el('div','zok-jp-segment zok-jp-profile-tabs');['Resum','Partits','Equips','Classificacions','Rànquings'].forEach(t=>{const b=btn(t==='Rànquings'?'Golejadors':t,()=>{tab=t;renderProfile()});b.setAttribute('aria-pressed',String(t===tab));nav.append(b)});root.append(nav);
+if(tab==='Resum'&&keeper){
+ keeperBlock(match,profileTotals(keeperRows,uniqueMatches(keeperRows,id)).sp,true);
  if(fieldRows.length){root.append(el('h3','','Jugador de pista'));const fs=profileTotals(fieldRows,uniqueMatches(fieldRows,id)).sp,g=el('div','zok-jp-grid');[['PJ',fs.played],['Gols',fs.goals],['Assist.',fs.assists]].forEach(x=>g.append(stat(...x)));root.append(g)}
 }
-else if(tab==='Resum'||tab==='Estadístiques'){const grid=el('div','zok-jp-grid');const ratio=sp.played>0&&Number.isInteger(sp.goals)?(sp.goals/sp.played).toLocaleString('ca',{minimumFractionDigits:2,maximumFractionDigits:2}):undefined;[[totals.partial.includes('played')&&Number.isInteger(sp.played)?'PJ*':'PJ',sp.played],['Gols',sp.goals],[(totals.partial.includes('played')||totals.partial.includes('goals'))&&ratio!==undefined?'Gols/PJ*':'Gols/PJ',ratio],['Assist.',sp.assists],['Grogues',sp.yellowCards],['Blaves',sp.blueCards],['Vermelles',sp.redCards],['Capità (actes)',match.filter(a=>a.captain).length],['Consta a l’acta',match.length]].forEach(x=>grid.append(stat(...x)));root.append(grid);if(tab==='Resum'&&match.some(a=>Number.isInteger(a.stats.goals))){root.append(el('h3','','Evolució golejadora · actes disponibles'));const spark=el('div','zok-jp-spark');for(const a of [...match].reverse().filter(a=>Number.isInteger(a.stats.goals))){const col=el('div','',String(a.stats.goals));col.style.height=Math.max(12,Math.min(100,a.stats.goals*24))+'%';spark.append(col)}root.append(spark)}if(tab==='Estadístiques')root.append(card(el('p','zok-jp-note','Penals, faltes directes, aturades i minuts: — (no verificats).')))}
-if((tab==='Resum'||tab==='Estadístiques')&&(totals.partial.length||totals.possibleOverlap)){const labels={played:'PJ',goals:'gols',assists:'assistències',yellowCards:'grogues',blueCards:'blaves',redCards:'vermelles'};root.append(el('p','zok-jp-note',(totals.partial.length?'Dades parcials: '+totals.partial.map(k=>labels[k]).join(', ')+'. Només dades atribuïbles a l’equip o categoria. * PJ provisional segons actes úniques disponibles si falta el total oficial; constar a l’acta no acredita minuts jugats. Gols/PJ provisional si les dades són parcials. — = sense dades. ':'')+(totals.possibleOverlap?'Hi ha diversos equips a la mateixa lliga; els totals federatius podrien solapar-se.':'')))}
+else if(tab==='Resum'){const grid=el('div','zok-jp-grid');const ratio=sp.played>0&&Number.isInteger(sp.goals)?(sp.goals/sp.played).toLocaleString('ca',{minimumFractionDigits:2,maximumFractionDigits:2}):undefined;[[totals.partial.includes('played')&&Number.isInteger(sp.played)?'PJ*':'PJ',sp.played],['Gols',sp.goals],[(totals.partial.includes('played')||totals.partial.includes('goals'))&&ratio!==undefined?'Gols/PJ*':'Gols/PJ',ratio],['Assist.',sp.assists],['Grogues',sp.yellowCards],['Blaves',sp.blueCards],['Vermelles',sp.redCards],['Capità (actes)',match.filter(a=>a.captain).length],['Consta a l’acta',match.length]].forEach(x=>grid.append(stat(...x)));root.append(grid);if(tab==='Resum'&&match.some(a=>Number.isInteger(a.stats.goals))){root.append(el('h3','','Evolució golejadora · actes disponibles'));const spark=el('div','zok-jp-spark');for(const a of [...match].reverse().filter(a=>Number.isInteger(a.stats.goals))){const col=el('div','',String(a.stats.goals));col.style.height=Math.max(12,Math.min(100,a.stats.goals*24))+'%';spark.append(col)}root.append(spark)}root.append(card(el('p','zok-jp-note','Penals, faltes directes, aturades i minuts: — (no verificats).')))}
+if(tab==='Resum'&&(totals.partial.length||totals.possibleOverlap)){const labels={played:'PJ',goals:'gols',assists:'assistències',yellowCards:'grogues',blueCards:'blaves',redCards:'vermelles'};root.append(el('p','zok-jp-note',(totals.partial.length?'Dades parcials: '+totals.partial.map(k=>labels[k]).join(', ')+'. Només dades atribuïbles a l’equip o categoria. * PJ provisional segons actes úniques disponibles si falta el total oficial; constar a l’acta no acredita minuts jugats. Gols/PJ provisional si les dades són parcials. — = sense dades. ':'')+(totals.possibleOverlap?'Hi ha diversos equips a la mateixa lliga; els totals federatius podrien solapar-se.':'')))}
 if(tab==='Partits'){
  if(!match.length)root.append(el('p','zok-jp-note','No hi ha partits disponibles per a aquesta vinculació.'));
  for(const a of match){
@@ -432,6 +524,7 @@ else if(tab==='Equips'){
   root.append(teamCard);
  }
 }
+else if(tab==='Classificacions')renderPlayerStandings(selected);
 else if(tab==='Rànquings')renderCategoryRanking(selected,id)}
 $('jp-favs').onclick=()=>{scope='favorites';searchInput.value='';renderList()};$('jp-all').onclick=()=>{scope='all';searchInput.value='';renderList()};searchInput.oninput=renderList;searchInput.addEventListener('keydown',e=>{if(e.key==='Escape'){searchInput.value='';renderList()}else if(e.key==='Enter'&&!suggestions.hidden){const first=suggestions.querySelector('.zok-jp-row-main');if(first){e.preventDefault();first.click()}}});if(!embeddedCategory){mountFilters();filterOptions();renderList();}
 function openRequestedPlayer(){const id=new URLSearchParams(location.search).get('playerId');if(id&&byId(id)&&!active){open(id);return true}return false}
