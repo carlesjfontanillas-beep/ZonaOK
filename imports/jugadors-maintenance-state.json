@@ -433152,7 +433152,7 @@
     "4779|148201": {
       "status": "pending",
       "fingerprint": "[4,5,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148201\"]",
-      "checkedAt": "2026-12-01T09:25:33.962101+00:00",
+      "checkedAt": "2026-12-01T09:44:16.517439+00:00",
       "statsAttemptRevision": 4
     },
     "4779|148202": {
@@ -433311,7 +433311,7 @@
     "4779|148204": {
       "status": "pending",
       "fingerprint": "[1,10,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148204\"]",
-      "checkedAt": "2026-12-01T09:25:33.962123+00:00",
+      "checkedAt": "2026-12-01T09:44:23.324190+00:00",
       "statsAttemptRevision": 4
     },
     "4779|148383": {
@@ -479634,20 +479634,89 @@
     "5046|163856": {
       "status": "pending",
       "fingerprint": "[7,2,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=5046&vista=calendar&partido=163856\"]",
-      "checkedAt": "2026-12-01T09:25:12.370572+00:00",
+      "checkedAt": "2026-12-01T09:44:16.517413+00:00",
       "statsAttemptRevision": 4
     },
     "5045|163702": {
       "status": "pending",
       "fingerprint": "[2,5,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=5045&vista=calendar&partido=163702\"]",
-      "checkedAt": "2026-12-01T09:25:02.809524+00:00",
+      "checkedAt": "2026-12-01T09:44:12.431174+00:00",
       "statsAttemptRevision": 4
     },
     "4782|151226": {
-      "status": "pending",
-      "fingerprint": "[3,4,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=calendar&partido=151226\"]",
-      "checkedAt": "2026-12-01T09:25:02.809493+00:00",
-      "statsAttemptRevision": 4
+      "status": "verified",
+      "fingerprint": "[3,4,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=calendar&partido=151226\"]",
+      "checkedAt": "2026-12-01T09:44:12.431152+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "3",
+            "away": "4"
+          },
+          "FALTES": {
+            "home": "6",
+            "away": "8"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "2"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 6,
+          "away": 8
+        },
+        "header": {
+          "competition": "JÚNIOR OR 6",
+          "season": "2026/2027",
+          "venue": "TORDERA",
+          "dateTime": "30/11/2026 - 20:45",
+          "round": "JORNADA 11",
+          "referee1": "BUIXEDA GALLART, XAVIER",
+          "timekeeper": "PORCEL ORTEGA,ANTONIO",
+          "rinkDelegate": "VILA, JOSEP"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "ALONSO GONZÀLEZ, SERGIO"
+            },
+            {
+              "role": "Delegat",
+              "name": "CORTADA ESTEVE, JUDIT"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "TORRAS ROSQUELLAS, MIQUEL"
+            },
+            {
+              "role": "Delegat",
+              "name": "BARTOMEU PONS, JAUME"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "3-4",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
     },
     "5046|163838": {
       "status": "verified",
