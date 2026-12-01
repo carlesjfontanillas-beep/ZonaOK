@@ -34,8 +34,9 @@ class TestDirecteWindow(unittest.TestCase):
             check(1,1,True,26)
             check(4,0,False,26)
             row.update(iso='2026-11-25',time='21:00',competition='INFANTIL OR',status='SENSE COMENÇAR')
-            check(21,39,False)
-            check(21,40,True)
+            check(20,29,False)
+            check(20,30,True)
+            check(21,0,True)
 
     def test_followup_bounded_and_no_final(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -44,8 +45,8 @@ class TestDirecteWindow(unittest.TestCase):
             def count(h,m):
                 p.write_text(json.dumps({'matches':[row]}))
                 return directe_followup_count(p,datetime(2026,11,28,h,m,tzinfo=ZoneInfo('Europe/Madrid')))
-            self.assertEqual(count(11,34),0)
-            self.assertEqual(count(11,35),1)
+            self.assertEqual(count(10,24),0)
+            self.assertEqual(count(10,25),1)
             self.assertEqual(count(13,45),1)
             self.assertEqual(count(13,46),0)
             row.update(status='FINAL',homeScore=3,awayScore=1)
