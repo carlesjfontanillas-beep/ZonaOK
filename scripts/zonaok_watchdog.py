@@ -38,6 +38,13 @@ def age_seconds(run,now):
     try:return (now-datetime.fromisoformat(run['updatedAt'].replace('Z','+00:00'))).total_seconds()
     except (ValueError,TypeError,KeyError):return 0
 
+def cadence_age_seconds(run,now):
+    # Comptem la cadència des de l'inici de l'execució, no des del final.
+    for field in ('startedAt','createdAt'):
+        try:return (now-datetime.fromisoformat(run[field].replace('Z','+00:00'))).total_seconds()
+        except (ValueError,TypeError,KeyError,AttributeError):pass
+    return age_seconds(run,now)
+
 def decide(workflow,runs,now,due=False):
     if any(r.get('status')!='completed' for r in runs):return None,'actiu o en cua'
     if workflow==PUSH:
@@ -53,7 +60,7 @@ def decide(workflow,runs,now,due=False):
         if age_seconds(latest,now)<delay:return None,f'pausa de reintent {delay}s'
         return retry_args(workflow,latest),f'error {latest["databaseId"]}, nou cicle després de {delay}s'
     interval=1800 if workflow=='zonaok-auto-actes.yml' else 600 if workflow in ('zonaok-actes-live.yml','zonaok-classificacions-auto.yml') else 300
-    if due and (not latest or age_seconds(latest,now)>=interval):
+    if due and (not latest or cadence_age_seconds(latest,now)>=interval):
         return WORKFLOWS[workflow],'cicle previst no activat'
     return None,'sense error pendent'
 
@@ -97,7 +104,7 @@ def main():
             print(f'{workflow}: repàs històric ajornat fins que acabi la finestra de partits',flush=True)
             continue
         try:
-            runs=json.loads(gh('run','list','--workflow',workflow,'--branch','main','--limit','30','--json','databaseId,status,conclusion,updatedAt,displayTitle'))
+            runs=json.loads(gh('run','list','--workflow',workflow,'--branch','main','--limit','30','--json','databaseId,status,conclusion,updatedAt,startedAt,createdAt,displayTitle'))
             if workflow==PUSH:
                 stalled=[r for r in runs if r.get('status')!='completed' and age_seconds(r,now)>=PUSH_STALL_SECONDS]
                 if stalled:
