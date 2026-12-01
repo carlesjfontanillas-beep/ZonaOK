@@ -160,6 +160,7 @@ jobs:
               original_reader=blocks.closed_acta
               original_ingest=blocks.ingest_appearances
               original_tab=inc.official_tab
+              captured_rows={}
               class PatientPage:
                   def __init__(self,page,evidence):self.page,self.evidence=page,evidence
                   def __getattr__(self,name):return getattr(self.page,name)
@@ -194,6 +195,8 @@ jobs:
                   try:
                       summary,official,error=await original_reader(PatientContext(ctx,evidence),league,match,details)
                       print('Acta diagnòstic DOM:',json.dumps({'leagueId':league,'matchId':match,'summaryRows':len(summary),'officialRows':len(official),'error':error,'capture':evidence},ensure_ascii=False),flush=True)
+                      if not error:
+                          captured_rows[league+'|'+match]=(summary,official,copy.deepcopy(details or {}))
                       return summary,official,error
                   except Exception:
                       print('Acta diagnòstic DOM:',json.dumps({'leagueId':league,'matchId':match,'capture':evidence},ensure_ascii=False),flush=True)
@@ -207,7 +210,50 @@ jobs:
               inc.official_tab=patient_tab
               original=a.run_matches
               async def parallel(master,matches,plan,deadline,report,workers=1):
+                  captured_rows.clear()
                   await original(master,matches,plan,deadline,report,workers=1)
+                  # Only publish the uniquely corroborated subset of a closed official acta.
+                  # Do not mark the fixture verified until every player is reconciled.
+                  for match_key,fixture in plan:
+                      diagnostic=report.get('matchDiagnostics',{}).get(match_key,{})
+                      if diagnostic.get('reason')!='incomplete_or_changed_roster' or match_key not in captured_rows:continue
+                      summary,official,details=captured_rows[match_key]
+                      if not summary or len(summary)!=len(official) or {r.get('side') for r in summary}!={'home','away'}:continue
+                      l,m=fixture['leagueId'],fixture['matchId']
+                      candidate=blocks.empty('41')
+                      result=original_ingest(candidate,l,m,summary,official,blocks.now())
+                      if result['conflicts'] or result['sideResolved']!=len(summary) or result['stored']!=len(summary):continue
+                      def agrees(s,o):
+                          return s['shirtNumber']==o['shirtNumber'] and bool(set(s['nameKeys'])&set(o['nameKeys']))
+                      matched=[];pending_players=[]
+                      for s in summary:
+                          choices=[o for o in official if agrees(s,o)]
+                          if len(choices)==1 and sum(agrees(x,choices[0]) for x in summary)==1:
+                              matched.append(s)
+                          else:
+                              pending_players.append({'playerId':s['playerId'],'side':s['side'],'shirtNumber':s['shirtNumber']})
+                      if len(matched)!=result['officialMatched'] or not matched or not pending_players:continue
+                      # Preserve previous records for unresolved players; never overwrite them.
+                      accepted={'|'.join(('41',l,m,s['side'],s['playerId'])) for s in matched}
+                      candidate['matchAppearances']={k:v for k,v in candidate['matchAppearances'].items() if k in accepted}
+                      candidate['players']={k:v for k,v in candidate['players'].items() if k in {s['playerId'] for s in matched}}
+                      if set(candidate['matchAppearances'])!=accepted:raise ValueError('partial_candidate_identity_mismatch')
+                      blocks.verify_master(candidate)
+                      blocks.merge_verified(master,candidate)
+                      entry=matches[match_key]
+                      if details.get('source')=='FECAPA':
+                          old=entry.get('details',{})
+                          entry['details']={**old,**details,'source':'FECAPA',
+                              'fouls':{**old.get('fouls',{}),**details.get('fouls',{})},
+                              'teamStats':{**old.get('teamStats',{}),**details.get('teamStats',{})},
+                              'header':{**old.get('header',{}),**details.get('header',{})},
+                              'staff':{side:details.get('staff',{}).get(side) or old.get('staff',{}).get(side,[]) for side in ('home','away')},
+                              'periods':details.get('periods') or old.get('periods',[])}
+                      partial={'verifiedPlayers':len(matched),'totalPlayers':len(summary),'pendingPlayers':pending_players,'officialComplete':False}
+                      entry['partial']=partial
+                      diagnostic['partial']=partial
+                      report.setdefault('partialByMatch',{})[match_key]=partial
+                      print('Acta parcial:',json.dumps({'matchId':m,'verifiedPlayers':len(matched),'pendingCount':len(pending_players)},ensure_ascii=False),flush=True)
               a.run_matches=parallel
               try:
                   for offset in range(0,len(candidates),40):
@@ -241,7 +287,8 @@ jobs:
               # The report also includes ambiguous catalog rows, without modifying them.
               results=[{'date':r.get('iso'),'time':r.get('time'),'competition':r.get('competition'),'home':r.get('home'),'away':r.get('away'),'leagueId':r.get('leagueId'),'matchId':r.get('matchId'),'actaState':r.get('actaState'),'actaUrl':r.get('actaUrl'),'complete':complete(r)} for r in doc['matches'] if eligible(r)]
               remaining=[r for r in results if not r['complete']]
-              control.update({'requested':len(pending),'initial':initial,'calendarChecks':checks,'fallback':fallback,'batches':batches,'recovered':sum(complete(r) for r in pending),'remaining':len(remaining),'pending':remaining,'blocked':blocked,'finishedAt':f.utc_now()})
+              partials={k:v for b in batches for k,v in b.get('partialByMatch',{}).items()}
+              control.update({'partialByMatch':partials,'partialPlayersPublished':sum(v['verifiedPlayers'] for v in partials.values()),'requested':len(pending),'initial':initial,'calendarChecks':checks,'fallback':fallback,'batches':batches,'recovered':sum(complete(r) for r in pending),'remaining':len(remaining),'pending':remaining,'blocked':blocked,'finishedAt':f.utc_now()})
               a.write(Path(CONTROL),control)
               print(json.dumps({'weekend':[START,END],'requested':len(pending),'recovered':control['recovered'],'remaining':len(remaining),'pending':remaining},ensure_ascii=False,indent=2))
           def publish():
@@ -298,7 +345,7 @@ jobs:
             git add -- zonaok-tots-partits.json zonaok-tots-agenda.json zonaok-tots-resultats-7dies.json zonaok-actes.json imports/actes-repas-7dies-20261201-state.json imports/jugadors-master.json.gz imports/jugadors-maintenance-state.json
             python scripts/zonaok_skip_timestamp_only.py
             if git diff --cached --quiet; then exit 0; fi
-            git commit -m 'ZonaOK: recuperar actes amb resultat del 25 novembre a l’1 desembre'
+            git commit -m 'ZonaOK: publicar jugadors contrastats i conservar pendents individuals'
             if git push origin HEAD:main; then exit 0; fi
             sleep 3
           done
