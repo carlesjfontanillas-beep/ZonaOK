@@ -63,8 +63,8 @@ jobs:
           run_one zonaok-classificacions-auto.yml -f scope=fast -f publish=true
           run_one jugadors-public.yml -f mode=retry
           run_one zonaok-auto-actes.yml -f scope=full -f publish=true
-          run_one zonaok-actes-total.yml
-          run_one zonaok-tots-clubs.yml
+          # Repassos antics desactivats: zonaok-actes-total.yml i zonaok-tots-clubs.yml.
+          # Les importacions principals ja cobreixen aquestes funcions.
           run_one zonaok-push-plan-inicial.yml
           # Push-plan dispatches real scheduled_now notifications itself.
           echo "Errors o execucions no verificades: $failures" >> "$GITHUB_STEP_SUMMARY"
