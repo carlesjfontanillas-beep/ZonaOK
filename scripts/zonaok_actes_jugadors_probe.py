@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Bounded acta diagnostic. No personal names, IDs, dates of birth or row values are persisted."""
-import asyncio,json,re,copy,tempfile
+import asyncio,json,re,copy,tempfile,unicodedata
 from pathlib import Path
 from urllib.parse import urlencode
 from playwright.async_api import async_playwright
@@ -105,7 +105,7 @@ CAPTURE=r"""({league,mode})=>{
  if(modal.length!==1)return {rows:[],shapes:{},sideEvidence:{}};
  const scope=modal[0],text=e=>String(e?.innerText||'').replace(/\s+/g,' ').trim();
  const teams={home:text(scope.querySelector('.sidgad-modal-team.sidgad-local .sidgad-modal-team-name')),away:text(scope.querySelector('.sidgad-modal-team.sidgad-visit .sidgad-modal-team-name'))};
- const fields={startingFive:/^5i$/,playerCategory:/^cat$/,penalties:/^pen$/,directFreeHits:/^fd$/,foulsCommitted:/^f\s*->$/,foulsReceived:/^f\s*<-$/,number:/^(num|numero|dorsal|nº)$/,goalkeeper:/^(p|porter|portero|portera)$/,captain:/^(c|capita|capitana|capitan)$/,goals:/^(g|gol|gols|goles)$/,assists:/^(a|as|assistencies|asistencias)$/,yellowCards:/^(ta|targetes grogues|tarjetas amarillas)$/,blueCards:/^(tb|targetes blaves|tarjetas azules)$/,redCards:/^(tr|targetes vermelles|tarjetas rojas)$/};
+ const fields={startingFive:/^5i$/,playerCategory:/^cat$/,penalties:/^(pen|pe)$/,directFreeHits:/^fd$/,foulsCommitted:/^f\s*->$/,foulsReceived:/^f\s*<-$/,number:/^(num|numero|dorsal|nº)$/,goalkeeper:/^(p|porter|portero|portera)$/,captain:/^(c|capita|capitana|capitan)$/,goals:/^(g|gol|gols|goles)$/,assists:/^(a|as|assistencies|asistencias)$/,yellowCards:/^(ta|targetes grogues|tarjetas amarillas)$/,blueCards:/^(tb|targetes blaves|tarjetas azules)$/,redCards:/^(tr|targetes vermelles|tarjetas rojas)$/};
  const field=c=>{
    const values=[text(c),c.title,c.getAttribute('aria-label'),...Array.from(c.querySelectorAll('[title],[aria-label],img[alt]')).flatMap(e=>[e.title,e.getAttribute('aria-label'),e.getAttribute('alt')])];
    const iconFields={yellowCards:'.acta-hp-card.card-yellow',blueCards:'.acta-hp-card.card-blue',redCards:'.acta-hp-card.card-red'};
@@ -167,20 +167,47 @@ CAPTURE=r"""({league,mode})=>{
        if(links.length!==1)continue;
        const {id,a}=links[0],last=text(a.querySelector('.sidgad-player-last')),first=text(a.querySelector('.sidgad-player-first'));
        r.playerId=id;r.name=first&&last?first+' '+last:text(a);
-       r.nameKeys=[...new Set([norm(r.name),norm(text(a)),norm(last+' '+first)].filter(Boolean))];
+       r.nameKeys=[...new Set([norm(r.name),norm(text(a)),norm(last+' '+first),norm(first+' '+last),norm(a.querySelector('.sidgad-player-first')?.textContent+' '+a.querySelector('.sidgad-player-last')?.textContent)].filter(x=>x&&!x.includes('undefined')))];
        r.side=binding.side;r.teamName=binding.side?teams[binding.side]:null;
        // Captain badge is structural evidence only until its P/C meaning is confirmed.
        r.captainBadge=!!row.querySelector('.sidgad-captain-badge');
        out.push(r);
      }else{
        // Official acta has no IDs. Only match exact name cell + shirt number.
-       r.nameKeys=[...new Set([...row.cells].map(x=>norm(text(x))).filter(x=>x&&/[a-z]/.test(x)))];
+       r.nameKeys=[...new Set([...row.cells].flatMap(x=>[norm(text(x)),norm(x.textContent),norm([...x.childNodes].map(n=>n.textContent).join(' '))]).filter(x=>x&&/[a-z]/.test(x)))];
        out.push(r);
      }
    }
  }
  return {rows:out,shapes:shape,sideEvidence};
 }"""
+def full_name_forms(value):
+    """Exact complete spellings, not fuzzy matching or assumed surname counts."""
+    raw="".join(c for c in unicodedata.normalize("NFKD",str(value or "").casefold()) if not unicodedata.combining(c))
+    if any(c.isdigit() for c in raw):return set()
+    words=re.findall(r"[^\W\d_]+",raw,flags=re.UNICODE)
+    if not words:return set()
+    forms=set()
+    if len("".join(words))>=6:forms.add(("compact","".join(words)))
+    if len(words)>=2:forms.add(("tokens",tuple(sorted(words))))
+    return forms
+
+def name_evidence(row,summary=False):
+    keys={str(k) for k in row.get("nameKeys",[]) if k}
+    values=set(keys)
+    if summary and row.get("name"):values.add(row["name"])
+    forms=set()
+    for value in values:
+        # Keep synthetic diagnostic keys literal rather than interpreting them
+        # as player names. Raw name comparison remains backwards compatible.
+        if ":" not in value:forms.update(full_name_forms(value))
+    return keys,forms
+
+def same_player_name(s,o):
+    if s.get("shirtNumber")!=o.get("shirtNumber"):return False
+    sk,sf=name_evidence(s,True);ok,of=name_evidence(o)
+    return bool(sk&ok or sf&of)
+
 def ingest_appearances(doc,league,match,summary,official,stamp):
     report={"summaryRows":len(summary),"officialRows":len(official),"sideResolved":0,"officialMatched":0,"captainsMarked":0,"conflicts":0,"stored":0}
     seen=set()
@@ -201,11 +228,11 @@ def ingest_appearances(doc,league,match,summary,official,stamp):
         if r.get("rawFields"):raw["summary"]=r["rawFields"]
         for k in ("startingFive","playerCategory"):
             if k in r:a[k]=r[k]
-        matches=[o for o in official if o["shirtNumber"]==r["shirtNumber"] and set(o["nameKeys"])&set(r["nameKeys"])]
+        matches=[o for o in official if same_player_name(r,o)]
         # Reject ambiguous matches in either direction.
         if len(matches)==1:
             o=matches[0]
-            reverse=[x for x in summary if x["shirtNumber"]==o["shirtNumber"] and set(x["nameKeys"])&set(o["nameKeys"])]
+            reverse=[x for x in summary if same_player_name(x,o)]
             if len(reverse)==1:
                 report["officialMatched"]+=1
                 if "captain" in o:a["captain"]=o["captain"];report["captainsMarked"]+=int(o["captain"])
