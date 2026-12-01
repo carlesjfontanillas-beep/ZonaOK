@@ -1,4 +1,4 @@
-name: "ZonaOK - Catàleg oficial equips FECAPA (Chromium)"
+name: "ZonaOK - Catàleg oficial equips FECAPA (Safari / WebKit)"
 on:
   push:
     branches: [main]
@@ -26,11 +26,11 @@ jobs:
           python-version: '3.12'
       - run: |
           python -m pip install 'playwright>=1.55,<2'
-          python -m playwright install --with-deps chromium
+          python -m playwright install --with-deps webkit
       - name: Proves i lectura de les lligues conegudes
         run: |
           python -m unittest discover -s tests -p test_equivalencies.py -v
-          xvfb-run -a python scripts/zonaok_capture_equivalencies.py
+          python scripts/zonaok_capture_equivalencies.py
       - name: Publicar exclusivament equivalències oficials
         run: |
           set -euo pipefail

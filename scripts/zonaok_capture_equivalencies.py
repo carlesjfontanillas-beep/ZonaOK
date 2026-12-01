@@ -16,7 +16,9 @@ async def run(args):
     diagnostic=[]
     sem=asyncio.Semaphore(3)
     async with async_playwright() as pw:
-        browser=await pw.chromium.launch(headless=False,args=['--no-sandbox'])
+        # Mateix motor WebKit que les classificacions que alimenten el catàleg.
+        browser=await pw.webkit.launch(headless=True)
+        print('Motor de navegador: webkit',flush=True)
         context=await browser.new_context(locale='ca-ES',timezone_id='Europe/Madrid',viewport={'width':1360,'height':980})
         async def one(lid):
             async with sem:
