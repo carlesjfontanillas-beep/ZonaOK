@@ -208,7 +208,7 @@ jobs:
           from zoneinfo import ZoneInfo
           now = datetime.now(ZoneInfo('Europe/Madrid'))
           fixture = {
-              'internalId': 'fecapa:2026-11-27:barcelona-voltrega-masies',
+              'internalId': 'fecapa:semireal:{now.strftime("%Y%m%dT%H%M%S")}:barcelona-voltrega-masies',
               'iso': now.date().isoformat(),
               'time': (now - timedelta(minutes=45)).strftime('%H:%M'),
               'competition': 'NACIONAL CATALANA MASCULINA',
@@ -234,7 +234,7 @@ jobs:
               material = '|'.join(norm(value).replace('|','/') for value in ('2026/2027',fixture['internalId'],e,p,t,team,player,score,'1'))
               item['eventId'] = hashlib.sha256(material.encode()).hexdigest()
               incidents.append(item)
-          payload = {'schema':'zonaok-push-live-incidents-v1','season':'2026/2027','matches':[{'fixture':fixture,'observedAt':observed,'startedNow':False,'incidents':incidents}]}
+          payload = {'schema':'zonaok-push-live-incidents-v1','season':'2026/2027','matches':[{'fixture':fixture,'observedAt':observed,'startedNow':True,'incidents':incidents}]}
           with open('push-live-incidents.json','w',encoding='utf-8') as f: json.dump(payload,f,ensure_ascii=False)
           print('Incidències preparades:',len(incidents))
           PY
