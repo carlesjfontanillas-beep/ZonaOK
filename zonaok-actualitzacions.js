@@ -55,6 +55,13 @@ function sourceCards(s){
   const link=el('a','zok-dashboard-flash','⚡ Flash ↗');link.href=repo+file+'?ref=main';link.target='_blank';link.rel='noopener noreferrer';link.setAttribute('aria-label','Importació ràpida: '+label);
   row.append(info,link);host.append(row);
  }
+ const row=el('div','zok-dashboard-source');
+ const info=el('div','zok-dashboard-info');
+ info.append(el('strong','','Notificacions push'),el('small','','Obre el flux per activar manualment els avisos dels partits i les incidències.'));
+ const link=el('a','zok-dashboard-flash','🔔 Push ↗');
+ link.href=repo+'zonaok-push-events.yml?ref=main';link.target='_blank';link.rel='noopener noreferrer';
+ link.setAttribute('aria-label','Activar notificacions push manualment');
+ row.append(info,link);host.append(row);
 }
 function table(cats){
  const t=el('table','zok-dashboard-table'),head=el('thead'),tr=el('tr');
