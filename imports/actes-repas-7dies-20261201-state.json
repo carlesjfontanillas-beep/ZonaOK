@@ -5,27 +5,27 @@
   ],
   "windowFieldAudits": {},
   "windowActAttempts": {
-    "5045|163702": "2026-12-01T14:58:45.734724+00:00",
-    "5046|163856": "2026-12-01T14:58:51.593291+00:00",
-    "4782|150940": "2026-12-01T14:58:59.656048+00:00",
-    "4784|151838": "2026-12-01T14:59:08.448364+00:00",
-    "4786|152228": "2026-12-01T14:59:15.482519+00:00",
-    "4779|148204": "2026-12-01T14:59:23.655658+00:00"
+    "5045|163702": "2026-12-01T15:23:46.357512+00:00",
+    "5046|163856": "2026-12-01T15:24:08.863868+00:00",
+    "4782|150940": "2026-12-01T15:24:30.460685+00:00",
+    "4784|151838": "2026-12-01T15:24:52.755643+00:00",
+    "4786|152228": "2026-12-01T15:25:14.231936+00:00",
+    "4779|148204": "2026-12-01T15:25:36.497318+00:00"
   },
   "matchDiagnostics": {
     "5045|163702": {
-      "status": "pending",
-      "reason": "official_unavailable",
-      "checkedAt": "2026-12-01T14:58:45.734724+00:00",
+      "status": "verified",
+      "reason": null,
+      "checkedAt": "2026-12-01T15:23:46.357512+00:00",
       "staffSides": {
         "home": 0,
         "away": 0
       }
     },
     "5046|163856": {
-      "status": "pending",
-      "reason": "official_unavailable",
-      "checkedAt": "2026-12-01T14:58:51.593291+00:00",
+      "status": "verified",
+      "reason": null,
+      "checkedAt": "2026-12-01T15:24:08.863868+00:00",
       "staffSides": {
         "home": 0,
         "away": 0
@@ -34,7 +34,7 @@
     "4782|150940": {
       "status": "pending",
       "reason": "incomplete_or_changed_roster",
-      "checkedAt": "2026-12-01T14:58:59.656048+00:00",
+      "checkedAt": "2026-12-01T15:24:30.460685+00:00",
       "staffSides": {
         "home": 0,
         "away": 0
@@ -43,7 +43,7 @@
     "4784|151838": {
       "status": "pending",
       "reason": "incomplete_or_changed_roster",
-      "checkedAt": "2026-12-01T14:59:08.448364+00:00",
+      "checkedAt": "2026-12-01T15:24:52.755643+00:00",
       "staffSides": {
         "home": 0,
         "away": 0
@@ -52,7 +52,7 @@
     "4786|152228": {
       "status": "pending",
       "reason": "incomplete_or_changed_roster",
-      "checkedAt": "2026-12-01T14:59:15.482519+00:00",
+      "checkedAt": "2026-12-01T15:25:14.231936+00:00",
       "staffSides": {
         "home": 0,
         "away": 0
@@ -61,7 +61,7 @@
     "4779|148204": {
       "status": "pending",
       "reason": "incomplete_or_changed_roster",
-      "checkedAt": "2026-12-01T14:59:23.655658+00:00",
+      "checkedAt": "2026-12-01T15:25:36.497318+00:00",
       "staffSides": {
         "home": 0,
         "away": 0
@@ -95,27 +95,26 @@
     {
       "selected": 6,
       "attempted": 6,
-      "verified": 0,
-      "pending": 6,
+      "verified": 2,
+      "pending": 4,
       "reasons": {
-        "official_unavailable": 2,
         "incomplete_or_changed_roster": 4
       },
       "reusedVerified": 0,
       "matchDiagnostics": {
         "5045|163702": {
-          "status": "pending",
-          "reason": "official_unavailable",
-          "checkedAt": "2026-12-01T14:58:45.734724+00:00",
+          "status": "verified",
+          "reason": null,
+          "checkedAt": "2026-12-01T15:23:46.357512+00:00",
           "staffSides": {
             "home": 0,
             "away": 0
           }
         },
         "5046|163856": {
-          "status": "pending",
-          "reason": "official_unavailable",
-          "checkedAt": "2026-12-01T14:58:51.593291+00:00",
+          "status": "verified",
+          "reason": null,
+          "checkedAt": "2026-12-01T15:24:08.863868+00:00",
           "staffSides": {
             "home": 0,
             "away": 0
@@ -124,7 +123,7 @@
         "4782|150940": {
           "status": "pending",
           "reason": "incomplete_or_changed_roster",
-          "checkedAt": "2026-12-01T14:58:59.656048+00:00",
+          "checkedAt": "2026-12-01T15:24:30.460685+00:00",
           "staffSides": {
             "home": 0,
             "away": 0
@@ -133,7 +132,7 @@
         "4784|151838": {
           "status": "pending",
           "reason": "incomplete_or_changed_roster",
-          "checkedAt": "2026-12-01T14:59:08.448364+00:00",
+          "checkedAt": "2026-12-01T15:24:52.755643+00:00",
           "staffSides": {
             "home": 0,
             "away": 0
@@ -142,7 +141,7 @@
         "4786|152228": {
           "status": "pending",
           "reason": "incomplete_or_changed_roster",
-          "checkedAt": "2026-12-01T14:59:15.482519+00:00",
+          "checkedAt": "2026-12-01T15:25:14.231936+00:00",
           "staffSides": {
             "home": 0,
             "away": 0
@@ -151,68 +150,68 @@
         "4779|148204": {
           "status": "pending",
           "reason": "incomplete_or_changed_roster",
-          "checkedAt": "2026-12-01T14:59:23.655658+00:00",
+          "checkedAt": "2026-12-01T15:25:36.497318+00:00",
           "staffSides": {
             "home": 0,
             "away": 0
           }
         }
       },
-      "remainingEligible": 6,
+      "remainingEligible": 4,
       "coverage": {
-        "verifiedWithAllTrackedFields": 0,
+        "verifiedWithAllTrackedFields": 2,
         "verifiedWithGaps": 0,
         "playerFields": {
           "Núm.": {
-            "present": 0,
+            "present": 33,
             "missing": 0
           },
           "P": {
-            "present": 0,
+            "present": 33,
             "missing": 0
           },
           "C": {
-            "present": 0,
+            "present": 33,
             "missing": 0
           },
           "5i": {
-            "present": 0,
+            "present": 33,
             "missing": 0
           },
           "G": {
-            "present": 0,
+            "present": 33,
             "missing": 0
           },
           "As": {
-            "present": 0,
+            "present": 33,
             "missing": 0
           },
           "PEN": {
-            "present": 0,
+            "present": 33,
             "missing": 0
           },
           "FD": {
-            "present": 0,
+            "present": 33,
             "missing": 0
           },
           "F→": {
-            "present": 0,
+            "present": 33,
             "missing": 0
           },
           "F←": {
-            "present": 0,
+            "present": 33,
             "missing": 0
           },
           "TA": {
-            "present": 0,
+            "present": 33,
             "missing": 0
           },
           "TB": {
-            "present": 0,
+            "present": 33,
             "missing": 0
           },
           "TR": {
-            "present": 0,
+            "present": 33,
             "missing": 0
           }
         },
@@ -226,7 +225,7 @@
         "unconfirmedGapsByMatch": {}
       },
       "remainingAudit": 0,
-      "pendingCompleteActs": 6,
+      "pendingCompleteActs": 4,
       "pendingByMatch": {
         "4779|148204": {
           "iso": "2026-11-27",
@@ -239,7 +238,7 @@
           "lastAttempt": {
             "status": "pending",
             "reason": "incomplete_or_changed_roster",
-            "checkedAt": "2026-12-01T14:59:23.655658+00:00",
+            "checkedAt": "2026-12-01T15:25:36.497318+00:00",
             "staffSides": {
               "home": 0,
               "away": 0
@@ -257,7 +256,7 @@
           "lastAttempt": {
             "status": "pending",
             "reason": "incomplete_or_changed_roster",
-            "checkedAt": "2026-12-01T14:58:59.656048+00:00",
+            "checkedAt": "2026-12-01T15:24:30.460685+00:00",
             "staffSides": {
               "home": 0,
               "away": 0
@@ -275,7 +274,7 @@
           "lastAttempt": {
             "status": "pending",
             "reason": "incomplete_or_changed_roster",
-            "checkedAt": "2026-12-01T14:59:08.448364+00:00",
+            "checkedAt": "2026-12-01T15:24:52.755643+00:00",
             "staffSides": {
               "home": 0,
               "away": 0
@@ -293,43 +292,7 @@
           "lastAttempt": {
             "status": "pending",
             "reason": "incomplete_or_changed_roster",
-            "checkedAt": "2026-12-01T14:59:15.482519+00:00",
-            "staffSides": {
-              "home": 0,
-              "away": 0
-            }
-          }
-        },
-        "5045|163702": {
-          "iso": "2026-11-30",
-          "competition": "LCV GRUP A",
-          "home": "SFERIC VETERANS",
-          "away": "FCBETERANS",
-          "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=5045&vista=calendar&partido=163702",
-          "verified": false,
-          "missingFields": [],
-          "lastAttempt": {
-            "status": "pending",
-            "reason": "official_unavailable",
-            "checkedAt": "2026-12-01T14:58:45.734724+00:00",
-            "staffSides": {
-              "home": 0,
-              "away": 0
-            }
-          }
-        },
-        "5046|163856": {
-          "iso": "2026-11-30",
-          "competition": "LCV MÀSTER 50",
-          "home": "CE CORNELLÀ",
-          "away": "CLUB PATI VILAFRANCA",
-          "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=5046&vista=calendar&partido=163856",
-          "verified": false,
-          "missingFields": [],
-          "lastAttempt": {
-            "status": "pending",
-            "reason": "official_unavailable",
-            "checkedAt": "2026-12-01T14:58:51.593291+00:00",
+            "checkedAt": "2026-12-01T15:25:14.231936+00:00",
             "staffSides": {
               "home": 0,
               "away": 0
@@ -337,14 +300,14 @@
           }
         }
       },
-      "readyNext": 0,
-      "players": 9991,
-      "appearances": 94398,
+      "readyNext": 4,
+      "players": 9992,
+      "appearances": 94431,
       "browser": "webkit"
     }
   ],
-  "recovered": 0,
-  "remaining": 6,
+  "recovered": 2,
+  "remaining": 4,
   "pending": [
     {
       "date": "2026-11-27",
@@ -393,32 +356,8 @@
       "actaState": "pending",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=calendar&partido=150940",
       "complete": false
-    },
-    {
-      "date": "2026-11-30",
-      "time": "21:30",
-      "competition": "LCV MÀSTER 50",
-      "home": "CE CORNELLÀ",
-      "away": "CLUB PATI VILAFRANCA",
-      "leagueId": "5046",
-      "matchId": "163856",
-      "actaState": "pending",
-      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=5046&vista=calendar&partido=163856",
-      "complete": false
-    },
-    {
-      "date": "2026-11-30",
-      "time": "22:15",
-      "competition": "LCV GRUP A",
-      "home": "SFERIC VETERANS",
-      "away": "FCBETERANS",
-      "leagueId": "5045",
-      "matchId": "163702",
-      "actaState": "pending",
-      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=5045&vista=calendar&partido=163702",
-      "complete": false
     }
   ],
   "blocked": false,
-  "finishedAt": "2026-12-01T15:00:04Z"
+  "finishedAt": "2026-12-01T15:26:00Z"
 }
