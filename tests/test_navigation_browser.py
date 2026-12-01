@@ -102,6 +102,17 @@ if __name__ == '__main__':
         assert geometry('#zok-resultats-7dies .zok-scope-switch button')==expected
         page.locator('#zok-resultats-7dies .zok-scope-switch button').nth(1).click()
         assert page.locator('#zok-resultats-7dies .zok-scope-switch button').nth(1).get_attribute('aria-pressed')=='true'
+        # El botó públic ha de recarregar Resultats sense sortir-ne ni perdre el filtre.
+        page.evaluate("localStorage.removeItem('ZONAOK_ADMIN_DEVICE_V1')")
+        page.wait_for_function("!document.querySelector('#refresh-home').disabled")
+        assert page.evaluate("document.body.classList.contains('zok-recent-mode')")
+        with page.expect_request(lambda request: '/zonaok-tots-agenda.json' in request.url, timeout=30000):
+            page.locator('#refresh-home').click()
+        page.wait_for_function("!document.querySelector('#refresh-home').disabled",timeout=60000)
+        assert page.evaluate("document.body.classList.contains('zok-recent-mode')")
+        assert page.locator('#zok-resultats-7dies').is_visible()
+        assert page.locator('#zok-resultats-7dies .zok-scope-switch button').nth(1).get_attribute('aria-pressed')=='true'
+        print('Actualitzar Resultats conserva la pantalla i el filtre')
         page.goto(url+'/jugadors.html',wait_until='domcontentloaded')
         page.wait_for_selector('#jp-search-panel .zok-scope-switch')
         assert geometry('#jp-favs, #jp-all')==expected

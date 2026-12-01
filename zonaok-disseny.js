@@ -9,6 +9,8 @@ function mount(){
  // En Resultats, els accessos de capçalera han de sortir del mode de resultats.
  if(document.getElementById('home-cards'))mast.addEventListener('click',e=>{
   if(!document.body.classList.contains('zok-recent-mode')||!e.target.closest('.zok-home-top,#refresh-home'))return;
+  // El refresc públic ha de mantenir Resultats i recarregar els seus JSON.
+  if(e.target.closest('#refresh-home')&&!window.ZonaOKAdminDevice?.allowed())return;
   document.body.classList.remove('zok-recent-mode');const panel=document.getElementById('zok-resultats-7dies');if(panel)panel.hidden=true;
  },true);
  if(!document.querySelector('main.zok-favorites-app')||document.querySelector('.zok-bottom-nav'))return;
