@@ -190,6 +190,7 @@ jobs:
               elif sys.argv[1]=='publish':publish()
               else:raise ValueError('unknown phase')
           PY
+          python -m unittest discover -s tests -p test_actes_live_publish.py -v
           python -m py_compile "$RUNNER_TEMP/repas-cap-setmana.py"
           python "$RUNNER_TEMP/repas-cap-setmana.py" gate
       - name: Instal·lar lector FECAPA
@@ -214,7 +215,7 @@ jobs:
           mkdir -m 700 data
           gzip -dc imports/jugadors-master.json.gz > data/jugadors-master.json
           cp imports/jugadors-maintenance-state.json data/jugadors-maintenance-state.json
-          xvfb-run -a python "$RUNNER_TEMP/repas-cap-setmana.py" recover | tee "$RUNNER_TEMP/repas-cap-setmana.log"
+          python "$RUNNER_TEMP/repas-cap-setmana.py" recover | tee "$RUNNER_TEMP/repas-cap-setmana.log"
           python scripts/verify_public_master.py data/jugadors-master.json
           python scripts/zonaok_fecapa_unificat.py validate
           gzip -n -c data/jugadors-master.json > imports/jugadors-master.json.gz

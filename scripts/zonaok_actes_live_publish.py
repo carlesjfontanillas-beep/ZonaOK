@@ -48,6 +48,26 @@ def merge(base, captured, current, *, master=False, key=""):
             return (min if key == "firstSeenAt" else max)((captured, current), key=lambda v: datetime.fromisoformat(v.replace("Z", "+00:00")))
     raise Conflict("overlapping edits in captured data")
 
+def merge_acta_snapshot(old, new, latest):
+    """Allow concurrent checks of identical evidence; never blend different statistics."""
+    if new == old:
+        return latest
+    if new is MISSING:
+        raise Conflict("concurrent change in same acta statistics")
+    if latest == old or latest == new:
+        return new
+    if isinstance(new, dict) and isinstance(latest, dict):
+        if {k:v for k,v in new.items() if k != "checkedAt"} == {k:v for k,v in latest.items() if k != "checkedAt"}:
+            from datetime import datetime
+            times = (new.get("checkedAt"), latest.get("checkedAt"))
+            if all(isinstance(v, str) and re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|\+00:00)", v) for v in times):
+                try:
+                    return max((new, latest), key=lambda v: datetime.fromisoformat(v["checkedAt"].replace("Z", "+00:00")))
+                except ValueError:
+                    pass
+    raise Conflict("concurrent change in same acta statistics")
+
+
 def fixture_key(row):
     return tuple(row.get(k) for k in IDENTITY)
 
@@ -134,9 +154,7 @@ def main(base, captured, current):
         old, new, latest = bm.get(k, MISSING), am.get(k, MISSING), cm.get(k, MISSING)
         if new == old:
             continue
-        if new is MISSING or (latest != old and latest != new):
-            raise Conflict("concurrent change in same acta statistics")
-        matches[k] = new
+        matches[k] = merge_acta_snapshot(old, new, latest)
     state["matches"] = matches
     control = merge(*(read(root, CONTROL) for root in (base, captured, current)))
     verify_master(master)

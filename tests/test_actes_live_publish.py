@@ -2,7 +2,7 @@ import sys
 import unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from zonaok_actes_live_publish import merge, merge_catalog, Conflict
+from zonaok_actes_live_publish import merge, merge_catalog, merge_acta_snapshot, Conflict
 
 def row(**kw):
     return {"iso":"2026-11-28","time":"10:00","competition":"INFANTIL OR",
@@ -44,3 +44,18 @@ class LivePublishTest(unittest.TestCase):
         a={**b,"leagueId":"4781","matchId":"123456"}
         with self.assertRaises(Conflict):
             merge_catalog({"matches":[b]},{"matches":[a]},{"matches":[b,row(home="C",leagueId="4781",matchId="123456")]})
+
+    def test_identical_concurrent_acta_checks_keep_latest(self):
+        old={"status":"pending","fingerprint":"official","checkedAt":"2026-11-28T10:00:00Z"}
+        captured={**old,"checkedAt":"2026-11-28T11:00:00Z"}
+        latest={**old,"checkedAt":"2026-11-28T12:00:00+00:00"}
+        self.assertEqual(merge_acta_snapshot(old,captured,latest),latest)
+        self.assertEqual(merge_acta_snapshot(old,latest,captured),latest)
+
+    def test_acta_snapshot_real_conflicts_remain_blocked(self):
+        old={"status":"pending","fingerprint":"official","checkedAt":"2026-11-28T10:00:00Z"}
+        captured={**old,"checkedAt":"2026-11-28T11:00:00Z"}
+        latest={**old,"checkedAt":"2026-11-28T12:00:00Z"}
+        for changed in ({"status":"verified"},{"fingerprint":"different"},{"statsRevision":4},{"details":{"goals":3}}):
+            with self.assertRaises(Conflict):
+                merge_acta_snapshot(old,captured,{**latest,**changed})
