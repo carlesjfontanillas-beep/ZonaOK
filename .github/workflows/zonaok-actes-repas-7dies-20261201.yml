@@ -155,6 +155,56 @@ jobs:
               batches=[]
               candidates=[r for r in pending if a.valid(r) and not complete(r)]
               import zonaok_jugadors_blocks as blocks
+              import zonaok_jugadors_incremental as inc
+              from zonaok_jugadors_total_master import CAPTURE
+              original_reader=blocks.closed_acta
+              original_ingest=blocks.ingest_appearances
+              original_tab=inc.official_tab
+              class PatientPage:
+                  def __init__(self,page,evidence):self.page,self.evidence=page,evidence
+                  def __getattr__(self,name):return getattr(self.page,name)
+                  async def goto(self,*args,**kwargs):
+                      kwargs['timeout']=max(kwargs.get('timeout',0),45000)
+                      return await self.page.goto(*args,**kwargs)
+                  async def wait_for_selector(self,selector,*args,**kwargs):
+                      if selector in ('.sidgad-match-modal .sidgad-roster-table','.sidgad-match-modal .sidgad-acta-hoja'):
+                          kwargs['timeout']=max(kwargs.get('timeout',0),30000)
+                          value=await self.page.wait_for_selector(selector,*args,**kwargs)
+                          await self.page.wait_for_timeout(7000)
+                          return value
+                      return await self.page.wait_for_selector(selector,*args,**kwargs)
+                  async def evaluate(self,script,*args):
+                      value=await self.page.evaluate(script,*args)
+                      if script==CAPTURE and isinstance(value,dict) and args:
+                          rows=value.get('rows',[])
+                          self.evidence[args[0].get('mode','unknown')]={'rows':len(rows),'sides':dict(Counter(str(row.get('side')) for row in rows)),'shapes':value.get('shapes',{}),'sideEvidence':value.get('sideEvidence',{})}
+                      return value
+              class PatientContext:
+                  def __init__(self,ctx,evidence):self.ctx,self.evidence=ctx,evidence
+                  def __getattr__(self,name):return getattr(self.ctx,name)
+                  async def new_page(self):return PatientPage(await self.ctx.new_page(),self.evidence)
+              async def patient_tab(modal):
+                  for attempt in range(4):
+                      target=await original_tab(modal)
+                      if target is not None:return target
+                      if attempt<3:await asyncio.sleep(2)
+                  return None
+              async def patient_reader(ctx,league,match,details=None):
+                  evidence={}
+                  try:
+                      summary,official,error=await original_reader(PatientContext(ctx,evidence),league,match,details)
+                      print('Acta diagnòstic DOM:',json.dumps({'leagueId':league,'matchId':match,'summaryRows':len(summary),'officialRows':len(official),'error':error,'capture':evidence},ensure_ascii=False),flush=True)
+                      return summary,official,error
+                  except Exception:
+                      print('Acta diagnòstic DOM:',json.dumps({'leagueId':league,'matchId':match,'capture':evidence},ensure_ascii=False),flush=True)
+                      raise
+              def diagnostic_ingest(doc,league,match,summary,official,stamp):
+                  result=original_ingest(doc,league,match,summary,official,stamp)
+                  print('Acta correspondències:',json.dumps({'leagueId':league,'matchId':match,**result},ensure_ascii=False),flush=True)
+                  return result
+              blocks.closed_acta=patient_reader
+              blocks.ingest_appearances=diagnostic_ingest
+              inc.official_tab=patient_tab
               original=a.run_matches
               async def parallel(master,matches,plan,deadline,report,workers=1):
                   await original(master,matches,plan,deadline,report,workers=1)
@@ -184,6 +234,9 @@ jobs:
                           finally:os.environ['ZONAOK_BROWSER']='webkit'
               finally:
                   a.run_matches=original
+                  blocks.closed_acta=original_reader
+                  blocks.ingest_appearances=original_ingest
+                  inc.official_tab=original_tab
                   a.historical=lambda r:key(r) in scope and eligible(r)
               # The report also includes ambiguous catalog rows, without modifying them.
               results=[{'date':r.get('iso'),'time':r.get('time'),'competition':r.get('competition'),'home':r.get('home'),'away':r.get('away'),'leagueId':r.get('leagueId'),'matchId':r.get('matchId'),'actaState':r.get('actaState'),'actaUrl':r.get('actaUrl'),'complete':complete(r)} for r in doc['matches'] if eligible(r)]
