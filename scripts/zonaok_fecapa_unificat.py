@@ -1096,7 +1096,13 @@ async def collect_directe(ctx,args,diagnostic):
                 territories[territory]={'status':'error','exported':0}
                 diagnostic['warnings'].append(f'{territory}: {type(exc).__name__}: {str(exc)[:160]}')
         rows=unique_rows(all_rows,'directe')
-        rows=[r for r in rows if direct_live_window(r)]
+        now=datetime.now(ZoneInfo('Europe/Madrid'))
+        diagnostic['selectionWindow']={'checkedAt':now.isoformat(),'uniqueRows':len(rows),
+            'dates':sorted(set(r['iso'] for r in rows)),
+            'withScores':sum(score_tuple(r) for r in rows)}
+        rows=[r for r in rows if direct_live_window(r,now)]
+        diagnostic['selectionWindow']['accepted']=len(rows)
+        diagnostic['selectionWindow']['acceptedWithScores']=sum(score_tuple(r) for r in rows)
         try:
             # Keep the primary capture intact; calendar fallback only fills
             # unresolved exact fixtures and is never allowed to replace a score.
@@ -1466,10 +1472,17 @@ def direct_live_window(r,now=None):
     try:
         start=datetime.strptime(f"{r.get('iso','')} {r.get('time','')}",'%Y-%m-%d %H:%M').replace(tzinfo=ZoneInfo('Europe/Madrid'))
     except (ValueError,TypeError):return False
-    if start.date()!=now.date() and not (start.date()==now.date()-timedelta(days=1) and start.hour>=20 and now.hour<4):return False
-    if re.search(r'AJORN|APLAZ|SUSP[EÈ]|SUSPEND|CANCEL|ANUL',clean(r.get('status')),re.I):return False
-    national=norm(r.get('competition')) in ('NACIONAL CATALANA MASCULINA','NACIONAL CATALANA FEMENINA')
-    return now-start>=(-timedelta(minutes=30) if national else timedelta(minutes=40))
+    status=clean(r.get('status'))
+    if re.search(r'AJORN|APLAZ|SUSP[EÈ]|SUSPEND|CANCEL|ANUL',status,re.I):return False
+    if start.date()==now.date():
+        return now-start>=-timedelta(minutes=30)
+    if start.date()==now.date()-timedelta(days=1) and start.hour>=20 and now.hour<4:
+        return True
+    # Recover missed official scores within the same seven-day window as
+    # Results. Never revive an old live state or accept future results.
+    return (now.date()-timedelta(days=LOOKBACK_DAYS)<=start.date()<now.date()
+            and score_tuple(r)
+            and not re.search(r'EN JOC|EN DIRECT|LIVE|PLAYING|PER[IÍ]OD|DESCANS',status,re.I))
 
 
 def match_index(rows,incoming,mode,alias_index=None,standing_aliases=None):

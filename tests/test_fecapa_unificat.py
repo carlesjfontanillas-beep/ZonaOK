@@ -15,6 +15,31 @@ def row(mid='151001', league='4789', home='BARÇA', away='CP SANT CELONI'):
             'status':'','venue':'Pista A'}
 
 
+class TestDirecteRecoveryWindow(unittest.TestCase):
+    def test_previous_day_scores_recovered_after_four_am(self):
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+        now=datetime(2026,12,1,8,45,tzinfo=ZoneInfo('Europe/Madrid'))
+        match={**row(),'iso':'2026-11-30','time':'21:00','homeScore':4,'awayScore':1,'status':'FINAL'}
+        self.assertTrue(m.direct_live_window(match,now))
+        self.assertTrue(m.direct_live_window({**match,'status':''},now))
+        self.assertFalse(m.direct_live_window({**match,'status':'EN JOC'},now))
+        self.assertFalse(m.direct_live_window({**match,'status':'AJORNAT'},now))
+        self.assertFalse(m.direct_live_window({**match,'homeScore':None,'awayScore':None},now))
+        self.assertFalse(m.direct_live_window({**match,'iso':'2026-11-23'},now))
+        self.assertFalse(m.direct_live_window({**match,'iso':'2026-12-02'},now))
+
+    def test_all_categories_start_thirty_minutes_before(self):
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+        zone=ZoneInfo('Europe/Madrid')
+        match={**row(),'iso':'2026-12-01','time':'21:00'}
+        for category in ('ALEVÍ OR 3','NACIONAL CATALANA MASCULINA'):
+            match['competition']=category
+            self.assertFalse(m.direct_live_window(match,datetime(2026,12,1,20,29,tzinfo=zone)))
+            self.assertTrue(m.direct_live_window(match,datetime(2026,12,1,20,30,tzinfo=zone)))
+
+
 class TestUnified(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory();self.old=os.getcwd();os.chdir(self.tmp.name)
