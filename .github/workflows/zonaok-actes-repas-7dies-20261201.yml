@@ -78,7 +78,7 @@ jobs:
               digests={
                   'ay':{'1b4edbba295a28c2860b0987a0dcd03f7cf744759c175444e58068a8f4f725bf','a153fea78d7da3e3e7c2ae841ff6d98daec5fe4b39fb903f5d809a4038f3e99a'},
                   'an':{'a9c0826a172858ab7e03740c946728befc27de936eccc96206dde1bf09eabfce','d3c784703c2df021f37bd1fa259994139c4bacf6c6de4a4f8c4bfd049834b961'},
-                  'ce':{'8445c5622020c02ce404d96571fbfafbda3ac60deb62da43be6bcab77d04b8a0','83a4f9e6a3029062eccd71e4f57ace3d4a226cc219ac512529f71eba6e9f7121'},
+                  'ce':{'8445c5622020c02ce404d96571fbfafbda3ac60deb62da43be6bcab77d04b8a0','83a4f9e6a3029062eccd71e4f57ace3d4a226cc219ac512529f71eba6e9f7121','10c742a77bdb0a9539c4ce1389691bde330510cf31744a3cc74b89c28d06076d'},
               }
               identity=identities.get(league+'|'+match)
               if not identity:return
@@ -87,7 +87,10 @@ jobs:
               shirts=[r for r in official if r.get('shirtNumber')==shirt]
               matches=[r for r in shirts if any(hashlib.sha256(k.encode()).hexdigest() in digests[alias] for k in r.get('nameKeys',[]) if k.startswith(('fullcompact:','fulltokens:')))]
               applied=False
-              if len(src)==1 and len(matches)==1:
+              # User-confirmed single surname: require full exact evidence from
+              # both views, including concatenated first-name-first rendering.
+              summary_name_ok=alias!='ce' or (len(src)==1 and any(hashlib.sha256(k.encode()).hexdigest() in digests[alias] for k in src[0].get('nameKeys',[]) if k.startswith(('fullcompact:','fulltokens:'))))
+              if len(src)==1 and len(matches)==1 and summary_name_ok:
                   target=matches[0]
                   # Never replace another existing exact correspondence.
                   owners=[r for r in summary if r is not src[0] and r.get('shirtNumber')==shirt and set(r.get('nameKeys',[]))&set(target.get('nameKeys',[]))]
