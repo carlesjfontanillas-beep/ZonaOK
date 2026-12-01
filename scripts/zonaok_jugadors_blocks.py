@@ -76,12 +76,20 @@ async def capture_match_batches(ctx,plan,deadline,workers=1):
     if workers not in (1,2):raise ValueError("invalid_match_workers")
     async def read_one(key,r):
         details={}
-        try:
-            summary,official,error=await asyncio.wait_for(
-                closed_acta(ctx,r["leagueId"],r["matchId"],details),
-                timeout=max(1,min(120,deadline-time.monotonic())))
-        except asyncio.TimeoutError:
-            summary,official,error=[],[],"timeout"
+        summary,official,error=[],[],"timeout"
+        for attempt in range(2):
+            details={}
+            try:
+                summary,official,error=await asyncio.wait_for(
+                    closed_acta(ctx,r["leagueId"],r["matchId"],details),
+                    timeout=max(1,min(165,deadline-time.monotonic())))
+            except asyncio.TimeoutError:
+                summary,official,error=[],[],"timeout"
+                print(json.dumps({"actaPhase":"external_budget","leagueId":r["leagueId"],"matchId":r["matchId"],"reason":error}),flush=True)
+            # Retry a transient navigation/load failure once, only when there
+            # is ample remaining budget. Never retry a blocked or unclosed acta.
+            if error not in ("TimeoutError","timeout","summary_empty","official_empty","official_unavailable") or attempt or deadline-time.monotonic()<45:break
+            await asyncio.sleep(2)
         return key,r,summary,official,error,details
     for start in range(0,len(plan),workers):
         if time.monotonic()>=deadline:break
@@ -117,6 +125,8 @@ async def run_matches(master,state,plan,deadline,report,workers=1):
                     state[key]={"status":"pending" if error else "verified","fingerprint":r["fingerprint"],"checkedAt":now(),"statsAttemptRevision":STATS_REVISION}
                     if previous.get("details"):
                         state[key]["details"]=previous["details"]
+                    if error and previous.get("partial"):
+                        state[key]["partial"]=previous["partial"]
                     if not error and details.get("source")=="FECAPA":
                         old=state[key].get("details",{})
                         state[key]["details"]={**old,**details,"source":"FECAPA",
