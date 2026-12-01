@@ -4,9 +4,15 @@ on:
     branches: [main]
     paths: ['.github/workflows/zonaok-push-plan-inicial.yml']
   workflow_dispatch:
+  schedule:
+    - cron: '0 * * * *'
 permissions:
   contents: write
   actions: write
+concurrency:
+  group: zonaok-push-plan
+  cancel-in-progress: false
+  queue: max
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -37,6 +43,8 @@ jobs:
           done
           exit 1
       - name: Activar comprovació dels avisos que ja toquen
+        # El cicle de cinc minuts ja controla els enviaments periòdics.
+        if: github.event_name != 'schedule'
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}

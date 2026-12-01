@@ -176,11 +176,33 @@
   test.addEventListener('click', () => run(test, () => testPush(config), 'Petició de prova acceptada. Comprova el centre de notificacions d’aquest dispositiu.'));
   disable.addEventListener('click', () => run(disable, () => disablePush(config), 'Notificacions desactivades en aquest dispositiu.'));
   let preferencesChangedBeforeRestore = false;
+  let preferencesDirty = false;
+  let preferenceSync = null;
+  function syncLatestPreferences() {
+    if (!pushStatus().configuredDevice) return Promise.resolve();
+    preferencesDirty = true;
+    if (preferenceSync) return preferenceSync;
+    preferenceSync = (async () => {
+      while (preferencesDirty && pushStatus().configuredDevice) {
+        preferencesDirty = false;
+        try {
+          await syncPushPreferences(config, preferences());
+          if (!preferencesDirty) render('Preferències sincronitzades amb el servidor.');
+        } catch (_) {
+          preferencesDirty = true;
+          render('No s’han pogut sincronitzar les preferències. Es reintentaran quan recuperis la connexió o tornis a obrir aquesta pantalla.');
+          break;
+        }
+      }
+    })().finally(() => { preferenceSync = null; });
+    return preferenceSync;
+  }
   root.addEventListener('change', () => {
     preferencesChangedBeforeRestore = true;
-    if (pushStatus().configuredDevice) syncPushPreferences(config, preferences()).catch(() => {
-      status.textContent = 'Les preferències no s’han pogut sincronitzar. La prova d’aquest dispositiu continua disponible.';
-    });
+    void syncLatestPreferences();
+  });
+  window.addEventListener('online', () => {
+    if (preferencesDirty) void syncLatestPreferences();
   });
   let restoringPreferences = false;
   async function restorePreferences() {
@@ -190,7 +212,7 @@
       const saved = await restorePushPreferences(config);
       if (!saved) { render(); return; }
       if (preferencesChangedBeforeRestore) {
-        await syncPushPreferences(config, preferences()).catch(() => {});
+        await syncLatestPreferences();
       } else {
         try { localStorage.setItem('ZONAOK_PUSH_PREFS_V1', JSON.stringify(saved)); } catch (_) {}
         window.dispatchEvent(new CustomEvent('zonaok:push-preferences-restored', {detail: saved}));
