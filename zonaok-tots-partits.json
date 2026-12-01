@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-01T15:26:43Z",
+  "updatedAt": "2026-12-01T17:04:56Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-01T08:59:50Z",
@@ -145611,7 +145611,8 @@
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-01T14:08:00Z",
       "finalDetectedAt": "2026-11-28T17:29:58Z",
-      "actaState": "pending"
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-01T17:02:43.518550+00:00"
     },
     {
       "iso": "2026-11-28",
@@ -146681,7 +146682,8 @@
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-01T14:08:00Z",
       "finalDetectedAt": "2026-11-28T18:13:50Z",
-      "actaState": "pending"
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-01T17:03:06.366733+00:00"
     },
     {
       "iso": "2026-11-28",
@@ -152889,7 +152891,8 @@
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-01T14:08:00Z",
       "finalDetectedAt": "2026-11-29T15:31:53Z",
-      "actaState": "pending"
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-01T17:02:21.190918+00:00"
     },
     {
       "iso": "2026-11-29",
@@ -283038,7 +283041,7 @@
     "total": 12207,
     "withScores": 6405,
     "withActaLinks": 6350,
-    "verifiedActes": 6262
+    "verifiedActes": 6265
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",

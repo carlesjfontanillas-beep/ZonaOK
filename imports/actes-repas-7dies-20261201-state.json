@@ -7,10 +7,10 @@
   "windowActAttempts": {
     "5045|163702": "2026-12-01T15:23:46.357512+00:00",
     "5046|163856": "2026-12-01T15:24:08.863868+00:00",
-    "4782|150940": "2026-12-01T16:56:08.161159+00:00",
-    "4784|151838": "2026-12-01T16:56:30.184326+00:00",
-    "4786|152228": "2026-12-01T16:56:51.271549+00:00",
-    "4779|148204": "2026-12-01T16:57:12.554157+00:00"
+    "4782|150940": "2026-12-01T17:02:21.190918+00:00",
+    "4784|151838": "2026-12-01T17:02:43.518550+00:00",
+    "4786|152228": "2026-12-01T17:03:06.366733+00:00",
+    "4779|148204": "2026-12-01T17:03:28.140230+00:00"
   },
   "matchDiagnostics": {
     "5045|163702": {
@@ -32,72 +32,36 @@
       }
     },
     "4782|150940": {
-      "status": "pending",
-      "reason": "incomplete_or_changed_roster",
-      "checkedAt": "2026-12-01T16:56:08.161159+00:00",
+      "status": "verified",
+      "reason": null,
+      "checkedAt": "2026-12-01T17:02:21.190918+00:00",
       "staffSides": {
         "home": 2,
         "away": 3
-      },
-      "partial": {
-        "verifiedPlayers": 15,
-        "totalPlayers": 16,
-        "pendingPlayers": [
-          {
-            "playerId": "88352",
-            "side": "home",
-            "shirtNumber": 58
-          }
-        ],
-        "officialComplete": false
       }
     },
     "4784|151838": {
-      "status": "pending",
-      "reason": "incomplete_or_changed_roster",
-      "checkedAt": "2026-12-01T16:56:30.184326+00:00",
+      "status": "verified",
+      "reason": null,
+      "checkedAt": "2026-12-01T17:02:43.518550+00:00",
       "staffSides": {
         "home": 2,
         "away": 2
-      },
-      "partial": {
-        "verifiedPlayers": 13,
-        "totalPlayers": 14,
-        "pendingPlayers": [
-          {
-            "playerId": "88352",
-            "side": "away",
-            "shirtNumber": 58
-          }
-        ],
-        "officialComplete": false
       }
     },
     "4786|152228": {
-      "status": "pending",
-      "reason": "incomplete_or_changed_roster",
-      "checkedAt": "2026-12-01T16:56:51.271549+00:00",
+      "status": "verified",
+      "reason": null,
+      "checkedAt": "2026-12-01T17:03:06.366733+00:00",
       "staffSides": {
         "home": 2,
         "away": 2
-      },
-      "partial": {
-        "verifiedPlayers": 14,
-        "totalPlayers": 15,
-        "pendingPlayers": [
-          {
-            "playerId": "88351",
-            "side": "home",
-            "shirtNumber": 17
-          }
-        ],
-        "officialComplete": false
       }
     },
     "4779|148204": {
       "status": "pending",
       "reason": "incomplete_or_changed_roster",
-      "checkedAt": "2026-12-01T16:57:12.554157+00:00",
+      "checkedAt": "2026-12-01T17:03:28.140230+00:00",
       "staffSides": {
         "home": 2,
         "away": 1
@@ -143,80 +107,44 @@
     {
       "selected": 4,
       "attempted": 4,
-      "verified": 0,
-      "pending": 4,
+      "verified": 3,
+      "pending": 1,
       "reasons": {
-        "incomplete_or_changed_roster": 4
+        "incomplete_or_changed_roster": 1
       },
       "reusedVerified": 0,
       "matchDiagnostics": {
         "4782|150940": {
-          "status": "pending",
-          "reason": "incomplete_or_changed_roster",
-          "checkedAt": "2026-12-01T16:56:08.161159+00:00",
+          "status": "verified",
+          "reason": null,
+          "checkedAt": "2026-12-01T17:02:21.190918+00:00",
           "staffSides": {
             "home": 2,
             "away": 3
-          },
-          "partial": {
-            "verifiedPlayers": 15,
-            "totalPlayers": 16,
-            "pendingPlayers": [
-              {
-                "playerId": "88352",
-                "side": "home",
-                "shirtNumber": 58
-              }
-            ],
-            "officialComplete": false
           }
         },
         "4784|151838": {
-          "status": "pending",
-          "reason": "incomplete_or_changed_roster",
-          "checkedAt": "2026-12-01T16:56:30.184326+00:00",
+          "status": "verified",
+          "reason": null,
+          "checkedAt": "2026-12-01T17:02:43.518550+00:00",
           "staffSides": {
             "home": 2,
             "away": 2
-          },
-          "partial": {
-            "verifiedPlayers": 13,
-            "totalPlayers": 14,
-            "pendingPlayers": [
-              {
-                "playerId": "88352",
-                "side": "away",
-                "shirtNumber": 58
-              }
-            ],
-            "officialComplete": false
           }
         },
         "4786|152228": {
-          "status": "pending",
-          "reason": "incomplete_or_changed_roster",
-          "checkedAt": "2026-12-01T16:56:51.271549+00:00",
+          "status": "verified",
+          "reason": null,
+          "checkedAt": "2026-12-01T17:03:06.366733+00:00",
           "staffSides": {
             "home": 2,
             "away": 2
-          },
-          "partial": {
-            "verifiedPlayers": 14,
-            "totalPlayers": 15,
-            "pendingPlayers": [
-              {
-                "playerId": "88351",
-                "side": "home",
-                "shirtNumber": 17
-              }
-            ],
-            "officialComplete": false
           }
         },
         "4779|148204": {
           "status": "pending",
           "reason": "incomplete_or_changed_roster",
-          "checkedAt": "2026-12-01T16:57:12.554157+00:00",
+          "checkedAt": "2026-12-01T17:03:28.140230+00:00",
           "staffSides": {
             "home": 2,
             "away": 1
@@ -236,42 +164,6 @@
         }
       },
       "partialByMatch": {
-        "4782|150940": {
-          "verifiedPlayers": 15,
-          "totalPlayers": 16,
-          "pendingPlayers": [
-            {
-              "playerId": "88352",
-              "side": "home",
-              "shirtNumber": 58
-            }
-          ],
-          "officialComplete": false
-        },
-        "4784|151838": {
-          "verifiedPlayers": 13,
-          "totalPlayers": 14,
-          "pendingPlayers": [
-            {
-              "playerId": "88352",
-              "side": "away",
-              "shirtNumber": 58
-            }
-          ],
-          "officialComplete": false
-        },
-        "4786|152228": {
-          "verifiedPlayers": 14,
-          "totalPlayers": 15,
-          "pendingPlayers": [
-            {
-              "playerId": "88351",
-              "side": "home",
-              "shirtNumber": 17
-            }
-          ],
-          "officialComplete": false
-        },
         "4779|148204": {
           "verifiedPlayers": 19,
           "totalPlayers": 20,
@@ -285,61 +177,61 @@
           "officialComplete": false
         }
       },
-      "remainingEligible": 4,
+      "remainingEligible": 1,
       "coverage": {
-        "verifiedWithAllTrackedFields": 0,
+        "verifiedWithAllTrackedFields": 3,
         "verifiedWithGaps": 0,
         "playerFields": {
           "Núm.": {
-            "present": 0,
+            "present": 45,
             "missing": 0
           },
           "P": {
-            "present": 0,
+            "present": 45,
             "missing": 0
           },
           "C": {
-            "present": 0,
+            "present": 45,
             "missing": 0
           },
           "5i": {
-            "present": 0,
+            "present": 45,
             "missing": 0
           },
           "G": {
-            "present": 0,
+            "present": 45,
             "missing": 0
           },
           "As": {
-            "present": 0,
+            "present": 45,
             "missing": 0
           },
           "PEN": {
-            "present": 0,
+            "present": 45,
             "missing": 0
           },
           "FD": {
-            "present": 0,
+            "present": 45,
             "missing": 0
           },
           "F→": {
-            "present": 0,
+            "present": 45,
             "missing": 0
           },
           "F←": {
-            "present": 0,
+            "present": 45,
             "missing": 0
           },
           "TA": {
-            "present": 0,
+            "present": 45,
             "missing": 0
           },
           "TB": {
-            "present": 0,
+            "present": 45,
             "missing": 0
           },
           "TR": {
-            "present": 0,
+            "present": 45,
             "missing": 0
           }
         },
@@ -353,7 +245,7 @@
         "unconfirmedGapsByMatch": {}
       },
       "remainingAudit": 0,
-      "pendingCompleteActs": 4,
+      "pendingCompleteActs": 1,
       "pendingByMatch": {
         "4779|148204": {
           "iso": "2026-11-27",
@@ -366,7 +258,7 @@
           "lastAttempt": {
             "status": "pending",
             "reason": "incomplete_or_changed_roster",
-            "checkedAt": "2026-12-01T16:57:12.554157+00:00",
+            "checkedAt": "2026-12-01T17:03:28.140230+00:00",
             "staffSides": {
               "home": 2,
               "away": 1
@@ -384,106 +276,16 @@
               "officialComplete": false
             }
           }
-        },
-        "4782|150940": {
-          "iso": "2026-11-29",
-          "competition": "JÚNIOR OR 1",
-          "home": "CLUB PATI CALAFELL",
-          "away": "IGUALADA HC C",
-          "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=calendar&partido=150940",
-          "verified": false,
-          "missingFields": [],
-          "lastAttempt": {
-            "status": "pending",
-            "reason": "incomplete_or_changed_roster",
-            "checkedAt": "2026-12-01T16:56:08.161159+00:00",
-            "staffSides": {
-              "home": 2,
-              "away": 3
-            },
-            "partial": {
-              "verifiedPlayers": 15,
-              "totalPlayers": 16,
-              "pendingPlayers": [
-                {
-                  "playerId": "88352",
-                  "side": "home",
-                  "shirtNumber": 58
-                }
-              ],
-              "officialComplete": false
-            }
-          }
-        },
-        "4784|151838": {
-          "iso": "2026-11-28",
-          "competition": "JUVENIL OR 10",
-          "home": "GENERALI HC PALAU B",
-          "away": "CLUB PATI CALAFELL B",
-          "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151838",
-          "verified": false,
-          "missingFields": [],
-          "lastAttempt": {
-            "status": "pending",
-            "reason": "incomplete_or_changed_roster",
-            "checkedAt": "2026-12-01T16:56:30.184326+00:00",
-            "staffSides": {
-              "home": 2,
-              "away": 2
-            },
-            "partial": {
-              "verifiedPlayers": 13,
-              "totalPlayers": 14,
-              "pendingPlayers": [
-                {
-                  "playerId": "88352",
-                  "side": "away",
-                  "shirtNumber": 58
-                }
-              ],
-              "officialComplete": false
-            }
-          }
-        },
-        "4786|152228": {
-          "iso": "2026-11-28",
-          "competition": "INFANTIL OR 7",
-          "home": "CLUB PATI CALAFELL A",
-          "away": "CE NOIA FREIXENET E",
-          "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152228",
-          "verified": false,
-          "missingFields": [],
-          "lastAttempt": {
-            "status": "pending",
-            "reason": "incomplete_or_changed_roster",
-            "checkedAt": "2026-12-01T16:56:51.271549+00:00",
-            "staffSides": {
-              "home": 2,
-              "away": 2
-            },
-            "partial": {
-              "verifiedPlayers": 14,
-              "totalPlayers": 15,
-              "pendingPlayers": [
-                {
-                  "playerId": "88351",
-                  "side": "home",
-                  "shirtNumber": 17
-                }
-              ],
-              "officialComplete": false
-            }
-          }
         }
       },
-      "readyNext": 0,
+      "readyNext": 1,
       "players": 9992,
-      "appearances": 94492,
+      "appearances": 94495,
       "browser": "webkit"
     }
   ],
-  "recovered": 0,
-  "remaining": 4,
+  "recovered": 3,
+  "remaining": 1,
   "pending": [
     {
       "date": "2026-11-27",
@@ -496,83 +298,11 @@
       "actaState": "pending",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148204",
       "complete": false
-    },
-    {
-      "date": "2026-11-28",
-      "time": "17:00",
-      "competition": "JUVENIL OR 10",
-      "home": "GENERALI HC PALAU B",
-      "away": "CLUB PATI CALAFELL B",
-      "leagueId": "4784",
-      "matchId": "151838",
-      "actaState": "pending",
-      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151838",
-      "complete": false
-    },
-    {
-      "date": "2026-11-28",
-      "time": "18:00",
-      "competition": "INFANTIL OR 7",
-      "home": "CLUB PATI CALAFELL A",
-      "away": "CE NOIA FREIXENET E",
-      "leagueId": "4786",
-      "matchId": "152228",
-      "actaState": "pending",
-      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152228",
-      "complete": false
-    },
-    {
-      "date": "2026-11-29",
-      "time": "15:00",
-      "competition": "JÚNIOR OR 1",
-      "home": "CLUB PATI CALAFELL",
-      "away": "IGUALADA HC C",
-      "leagueId": "4782",
-      "matchId": "150940",
-      "actaState": "pending",
-      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=calendar&partido=150940",
-      "complete": false
     }
   ],
   "blocked": false,
-  "finishedAt": "2026-12-01T16:57:35Z",
+  "finishedAt": "2026-12-01T17:04:00Z",
   "partialByMatch": {
-    "4782|150940": {
-      "verifiedPlayers": 15,
-      "totalPlayers": 16,
-      "pendingPlayers": [
-        {
-          "playerId": "88352",
-          "side": "home",
-          "shirtNumber": 58
-        }
-      ],
-      "officialComplete": false
-    },
-    "4784|151838": {
-      "verifiedPlayers": 13,
-      "totalPlayers": 14,
-      "pendingPlayers": [
-        {
-          "playerId": "88352",
-          "side": "away",
-          "shirtNumber": 58
-        }
-      ],
-      "officialComplete": false
-    },
-    "4786|152228": {
-      "verifiedPlayers": 14,
-      "totalPlayers": 15,
-      "pendingPlayers": [
-        {
-          "playerId": "88351",
-          "side": "home",
-          "shirtNumber": 17
-        }
-      ],
-      "officialComplete": false
-    },
     "4779|148204": {
       "verifiedPlayers": 19,
       "totalPlayers": 20,
@@ -586,5 +316,5 @@
       "officialComplete": false
     }
   },
-  "partialPlayersPublished": 61
+  "partialPlayersPublished": 19
 }
