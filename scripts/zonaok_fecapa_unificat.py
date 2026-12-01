@@ -1026,6 +1026,10 @@ async def collect_directe(ctx,args,diagnostic):
                 await page.reload(wait_until='domcontentloaded',timeout=35000)
                 await page.wait_for_timeout(1500)
         if not data:
+            try:
+                diagnostic['failureDOM']=await page.evaluate("""() => ({title:document.title,ready:document.readyState,season:!!document.querySelector('#sidgad-season-selector'),tables:document.querySelectorAll('table').length,body:(document.body?.innerText||'').slice(0,500)})""")
+            except Exception as exc:
+                diagnostic['warnings'].append('DOM: '+type(exc).__name__)
             data={'errors':['Temporada no verificada després de tres intents']}
         diagnostic['counts']=data.get('counts',{})
         diagnostic['warnings'].extend(data.get('errors',[]))
@@ -1191,10 +1195,26 @@ async def collect(args):
                 'season':SEASON,'warnings':[],'errors':[], 'version':6,'scope':args.scope}
     async with async_playwright() as p:
         browser,ctx=await chromium_context(p)
+        network=[]
+        diagnostic['networkEvidence']=network
+        def record(kind, url, **details):
+            # Never record query strings, cookies, headers or request bodies.
+            if len(network)<250:
+                network.append({'kind':kind,'url':url.split('?')[0].split('#')[0],**details})
+        def observe(page):
+            page.on('response',lambda res:record('http',res.url,status=res.status,resource=res.request.resource_type))
+            page.on('requestfailed',lambda req:record('requestfailed',req.url,resource=req.resource_type,error=str(req.failure)[:160]))
+            page.on('pageerror',lambda exc:record('javascript',page.url,error=type(exc).__name__))
+        ctx.on('page',observe)
         try:
             if args.mode=='agenda':rows=await collect_agenda(ctx,args,diagnostic)
             elif args.mode=='directe':rows=await collect_directe(ctx,args,diagnostic)
             else:rows=await collect_actes(ctx,args,diagnostic)
+        except Exception as exc:
+            diagnostic['errors'].append(str(exc)[:500])
+            Path(args.report).write_text(json.dumps(diagnostic,ensure_ascii=False,indent=2)+'\\n',encoding='utf-8')
+            print(json.dumps(diagnostic,ensure_ascii=False,indent=2),flush=True)
+            raise
         finally:
             await ctx.close();await browser.close()
     packet={'schema':'zonaok-captura-v1',
