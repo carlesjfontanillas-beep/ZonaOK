@@ -1,4 +1,4 @@
-name: ZonaOK V29 - En directe (nomes marcadors, Agenda intacta)
+name: 'ANTIC - V29 En directe (importació legacy)'
 on:
   push:
     branches: [main]
@@ -7,7 +7,6 @@ on:
       - 'scripts/zonaok_import_directe_v29.py'
       - 'scripts/zonaok_import_directe_v29_compat.py'
       - 'tests/test_v29_aliases.py'
-      - '.github/workflows/zonaok-v29-directe-automatic.yml'
   workflow_dispatch:
 permissions:
   contents: write
