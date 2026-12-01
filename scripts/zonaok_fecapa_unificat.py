@@ -1578,6 +1578,62 @@ def match_index(rows,incoming,mode,alias_index=None,standing_aliases=None):
     return None
 
 
+def register_state_final_fixtures(packet, previous):
+    """State leagues are missing from the general Agenda. Register only visible
+    official finals with known competition-scoped codes, then merge the score
+    through the normal direct reader. Never infer an ID or pick a colliding club.
+    No general fixture creation, no replacement of existing fixtures."""
+    if (packet.get('schema')!='zonaok-captura-v1' or packet.get('kind')!='directe'
+            or packet.get('season')!=SEASON or previous.get('schema')!='zonaok-partits-total-v1'
+            or previous.get('season')!=SEASON):
+        raise ValueError('Captura estatal incompatible')
+    timestamp=check_when(packet.get('capturedAt'))
+    local=timestamp.astimezone(ZoneInfo('Europe/Madrid'))
+    rows=list(previous['matches'])
+    catalog=state_alias_index()
+    def overlap(a,b):
+        comp=state_competition(a.get('competition'))
+        return bool(comp and comp==state_competition(b.get('competition')) and
+                    all(state_team_names(a.get(side),comp)&state_team_names(b.get(side),comp)
+                        for side in ('home','away')))
+    state_rows=[r for r in packet.get('rows',[]) if isinstance(r,dict)
+                and state_competition(r.get('competition')) in catalog]
+    existing=[r for r in rows if state_competition(r.get('competition'))]
+    registered=[]
+    for raw in state_rows:
+        r=dict(raw)
+        comp=state_competition(r.get('competition'))
+        if (not validate_row(r,'directe') or not score_tuple(r)
+                or norm(r.get('status'))!='FINAL' or r.get('calendarFallback')
+                or any(clean(r.get(k)) for k in ('leagueId','matchId','actaUrl'))
+                or norm(r['home'])==norm(r['away'])):
+            continue
+        if not (all(norm(r[side]) in catalog[comp] for side in ('home','away'))
+                and local.date()-timedelta(days=LOOKBACK_DAYS)<=datetime.fromisoformat(r['iso']).date()<=local.date()):
+            continue
+        kickoff=datetime.strptime(r['iso']+' '+r['time'],'%Y-%m-%d %H:%M').replace(tzinfo=ZoneInfo('Europe/Madrid'))
+        if kickoff>local:continue
+        # A possible matching fixture with a different time or unresolved date
+        # must not become a duplicate. Existing final rows on other days may
+        # legitimately belong to earlier rounds.
+        if any(overlap(r,x) and (r['iso']==x.get('iso') or not score_tuple(x)) for x in existing):
+            continue
+        # A second possibly identical source row is not independent evidence.
+        if sum(overlap(r,x) and r['iso']==x.get('iso') for x in state_rows)!=1:
+            continue
+        identities={side:sorted(catalog[comp][norm(r[side])]) for side in ('home','away')}
+        # Keep the actual FECAPA abbreviations (as existing state fixtures do).
+        # Candidate names are informational: a collision is never resolved by guess.
+        seed=canonicalize({k:r.get(k,'') for k in ('iso','time','competition','home','away','homeLogo','awayLogo','round','venue')})
+        seed.update(homeScore=None,awayScore=None,status='',actaUrl='',
+                    stateFixtureSource='FECAPA:En directe (competició estatal fora de l’Agenda)',
+                    stateIdentityCandidates=identities)
+        rows.append(seed);existing.append(seed)
+        registered.append({**{k:r[k] for k in ('iso','time','competition','home','away','homeScore','awayScore')},
+                           'identityPending':[side for side,names in identities.items() if len(names)!=1]})
+    return {**previous,'matches':rows},registered
+
+
 def merge_unified(packet,previous,mode):
     if packet.get('schema')!='zonaok-captura-v1' or packet.get('kind')!=mode or packet.get('season')!=SEASON:
         raise ValueError('Captura incompatible: no publicar')
@@ -1754,6 +1810,7 @@ def main():
     b=sub.add_parser('merge');b.add_argument('--mode',choices=['agenda','directe','actes'],required=True)
     b.add_argument('--capture',required=True);b.add_argument('--output',default=str(CANONICAL));b.add_argument('--report',required=True)
     b.add_argument('--compat',action='store_true',help='Generar miralls dels JSON que encara usa l’app')
+    b.add_argument('--register-state-finals',action='store_true',help='Alta separada de finals estatals que no consten a Agenda')
     args=parser.parse_args()
     if args.command=='validate':
         new=load_unified(Path(args.output))
@@ -1780,7 +1837,16 @@ def main():
         return 0
     packet=json.loads(Path(args.capture).read_text(encoding='utf-8'))
     previous=load_unified(Path(args.output))
+    registered=[]
+    if args.register_state_finals:
+        if args.mode!='directe':parser.error('Alta estatal només amb la captura En directe')
+        previous,registered=register_state_final_fixtures(packet,previous)
     doc,diagnostic=merge_unified(packet,previous,args.mode)
+    if args.register_state_finals:
+        diagnostic['stateRegistered']=len(registered)
+        diagnostic['stateRegistrationDetails']=registered
+        if not diagnostic.get('skipEmpty'):
+            doc['sources']['directe']['stateRegistered']=len(registered)
     if not diagnostic.get('skipEmpty'):
         Path(args.output).write_text(json.dumps(doc,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
         if args.compat:diagnostic.update(write_compatibility(doc))

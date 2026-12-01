@@ -99,7 +99,7 @@ jobs:
         run: |
           set -euo pipefail
           python scripts/zonaok_fecapa_unificat.py merge \
-            --mode directe --capture captura-directe-auto.json \
+            --mode directe --capture captura-directe-auto.json --register-state-finals \
             --output zonaok-tots-partits.json --compat --report fusio-directe-auto.json
       - name: Publicar només si l'usuari ho activa
         if: ${{ (inputs.publish == true || github.event_name == 'schedule' || github.event_name == 'push') && (github.event_name != 'schedule' || steps.schedule_gate.outputs.run == 'true') }}
@@ -115,7 +115,7 @@ jobs:
             git fetch --depth=1 origin main
             git reset --hard origin/main
             python scripts/zonaok_fecapa_unificat.py merge \
-              --mode directe --capture captura-directe-auto.json \
+              --mode directe --capture captura-directe-auto.json --register-state-finals \
               --output zonaok-tots-partits.json --compat --report fusio-directe-auto.json
             # Primer validar la fusió original, després la reducció justificada per duplicats.
             python scripts/zonaok_fecapa_unificat.py validate --output zonaok-tots-partits.json

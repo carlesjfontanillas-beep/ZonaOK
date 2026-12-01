@@ -60,6 +60,41 @@ class TestUnified(unittest.TestCase):
         self.assertEqual(len(b['matches']),2)
         self.assertEqual(next(x for x in b['matches'] if x['matchId']=='151001')['homeScore'],3)
         self.assertIsNone(next(x for x in b['matches'] if x['matchId']=='151002')['homeScore'])
+    def test_state_final_registration_and_idempotent_score_merge(self):
+        official={**row(mid='',league='',home='BAR',away='LLO'),
+                  'iso':'2026-11-29','time':'12:00','competition':'OK LIGA MASCULINA',
+                  'homeScore':3,'awayScore':1,'status':'FINAL'}
+        data=packet('directe',[official],at='2026-12-01T10:00:00Z')
+        seeded,added=m.register_state_final_fixtures(data,self.empty)
+        self.assertEqual(len(added),1)
+        self.assertIsNone(seeded['matches'][0]['homeScore'])
+        got,stats=m.merge_unified(data,seeded,'directe')
+        self.assertEqual((stats['updated'],stats['unmatched']),(1,0))
+        self.assertEqual((got['matches'][0]['homeScore'],got['matches'][0]['awayScore']),(3,1))
+        self.assertFalse(got['matches'][0]['matchId'])
+        self.assertFalse(got['matches'][0]['leagueId'])
+        self.assertFalse(got['matches'][0]['actaUrl'])
+        again,added=m.register_state_final_fixtures(data,got)
+        self.assertFalse(added)
+        self.assertEqual(again['matches'],got['matches'])
+
+    def test_state_registration_refuses_unknown_nonfinal_or_duplicate(self):
+        official={**row(mid='',league='',home='CPV',away='BAR'),
+                  'iso':'2026-11-29','time':'12:00','competition':'OK LIGA MASCULINA',
+                  'homeScore':3,'awayScore':1,'status':'FINAL'}
+        def run(rows,base=self.empty):
+            return m.register_state_final_fixtures(packet('directe',rows,at='2026-12-01T10:00:00Z'),base)
+        for changes in ({'status':'EN JOC'},{'status':''},{'home':'UNKNOWN'},
+                        {'iso':'2026-12-02'},{'competition':'ALEVI OR 3'},{'matchId':'151001'}):
+            self.assertFalse(run([{**official,**changes}])[1])
+        self.assertFalse(run([official,{**official,'time':'13:00'}])[1])
+        existing={**self.empty,'matches':[{**official,'home':'CP VOLTREGA MOVENTO STERN','time':'13:00'}]}
+        self.assertFalse(run([official],existing)[1])
+        got,added=run([official])
+        self.assertEqual(added[0]['identityPending'],['home'])
+        self.assertEqual(got['matches'][0]['home'],'CPV')
+        self.assertEqual(len(got['matches'][0]['stateIdentityCandidates']['home']),2)
+
     def test_directe_valls_castellar_aliases_and_final(self):
         old={**row(mid='',league='',home='HC VALLS',away='HOQUEI CLUB CASTELLAR'),
              'iso':'2026-11-26','time':'19:30','competition':'3ª CATALANA GRUP E'}
