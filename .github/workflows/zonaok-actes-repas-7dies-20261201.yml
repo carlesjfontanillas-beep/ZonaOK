@@ -47,6 +47,31 @@ jobs:
           def norm(s):
               import unicodedata
               return re.sub(r'[^A-Z0-9]+',' ',''.join(c for c in unicodedata.normalize('NFD',str(s or '')) if not unicodedata.combining(c)).upper()).strip()
+          def name_forms(value):
+              import unicodedata
+              raw=''.join(c for c in unicodedata.normalize('NFKD',str(value or '').casefold()) if not unicodedata.combining(c))
+              words=re.findall(r'[^\W\d_]+',raw,flags=re.UNICODE)
+              if not words or any(ch.isdigit() for ch in raw):return set()
+              out=set()
+              if len(''.join(words))>=6:out.add('fullcompact:'+''.join(words))
+              if len(words)>=2:out.add('fulltokens:'+' '.join(sorted(words)))
+              return out
+          def normalized_rows(rows,summary=False):
+              result=[]
+              for row in rows:
+                  keys=set(row.get('nameKeys',[]))
+                  values=set(keys)
+                  if summary and row.get('name'):values.add(row['name'])
+                  for value in values:keys.update(name_forms(value))
+                  result.append({**row,'nameKeys':sorted(keys)})
+              return result
+          def name_regression():
+              assert name_forms('MARIE CASTELLA,AYDEN,XAVIER,MATHIAS') & name_forms('Ayden Xavier Mathias Marie Castella')
+              assert name_forms('MARIE CASTELLA,ANTON,LOUIS,JEAN') & name_forms('Anton Louis Jean Marie Castella')
+              assert name_forms('ANTHONY,CÉDRIC') & name_forms('Cédric Anthony')
+              assert name_forms('ANTHONYCÉDRIC') & name_forms('ANTHONY,CÉDRIC')
+              assert not name_forms('MARIE CASTELLA,AYDEN,XAVIER,MATHIAS') & name_forms('Anton Louis Jean Marie Castella')
+              assert not name_forms('MARIE CASTELLA,AYDEN,XAVIER,MATHIAS') & name_forms('Ayden Marie Castella')
           def complete(r):
               return r.get('actaState')=='available' and bool(r.get('leagueId') and r.get('matchId') and r.get('actaUrl'))
           def eligible(r):
@@ -56,6 +81,7 @@ jobs:
               counts=Counter(key(r) for r in rows)
               return [r for r in rows if eligible(r) and not complete(r) and counts[key(r)]==1]
           def gate():
+              name_regression()
               doc=json.load(open('zonaok-tots-partits.json'))
               pending=select(doc)
               print('Finestra:',START,END,'Actes pendents únics:',len(pending))
@@ -196,6 +222,8 @@ jobs:
                       summary,official,error=await original_reader(PatientContext(ctx,evidence),league,match,details)
                       print('Acta diagnòstic DOM:',json.dumps({'leagueId':league,'matchId':match,'summaryRows':len(summary),'officialRows':len(official),'error':error,'capture':evidence},ensure_ascii=False),flush=True)
                       if not error:
+                          summary=normalized_rows(summary,summary=True)
+                          official=normalized_rows(official)
                           captured_rows[league+'|'+match]=(summary,official,copy.deepcopy(details or {}))
                       return summary,official,error
                   except Exception:
