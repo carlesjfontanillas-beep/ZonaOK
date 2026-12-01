@@ -1,231 +1,41 @@
 {
   "new": 0,
   "updated": 624,
-  "unmatched": 0,
+  "unmatched": 1,
   "ambiguousOrInvalid": 0,
   "unchanged": 0,
-  "unmatchedDetails": [],
-  "stateRegistered": 21,
-  "stateRegistrationDetails": [
+  "unmatchedDetails": [
     {
-      "iso": "2026-11-27",
-      "time": "20:00",
-      "competition": "OK LIGA PLATA SUR",
-      "home": "CPA",
-      "away": "VIC",
-      "homeScore": 1,
-      "awayScore": 2,
-      "identityPending": []
-    },
-    {
-      "iso": "2026-11-28",
-      "time": "13:00",
-      "competition": "OK LIGA IBERDROLA",
-      "home": "CHM",
-      "away": "MH",
-      "homeScore": 0,
-      "awayScore": 2,
-      "identityPending": []
-    },
-    {
-      "iso": "2026-11-28",
-      "time": "13:30",
-      "competition": "OK LIGA PLATA NORTE",
-      "home": "BAR",
-      "away": "ACO",
-      "homeScore": 6,
-      "awayScore": 3,
-      "identityPending": []
-    },
-    {
-      "iso": "2026-11-28",
-      "time": "15:00",
-      "competition": "OK LIGA PLATA NORTE",
-      "home": "CHVS",
-      "away": "CDM",
-      "homeScore": 3,
-      "awayScore": 0,
-      "identityPending": []
-    },
-    {
-      "iso": "2026-11-28",
-      "time": "16:10",
-      "competition": "OK LIGA MASCULINA",
-      "home": "LLEI",
-      "away": "NOIA",
-      "homeScore": 5,
-      "awayScore": 1,
-      "identityPending": []
-    },
-    {
-      "iso": "2026-11-28",
-      "time": "17:00",
-      "competition": "OK LIGA MASCULINA",
-      "home": "RIV",
-      "away": "CPV",
-      "homeScore": 7,
-      "awayScore": 6,
-      "identityPending": [
-        "away"
+      "reason": "no_unique_fixture",
+      "fecapa": {
+        "iso": "2026-12-01",
+        "time": "21:00",
+        "competition": "OK LIGA MASCULINA",
+        "home": "CPV",
+        "away": "LLEI",
+        "homeScore": null,
+        "awayScore": null,
+        "homeLogo": "",
+        "awayLogo": "",
+        "leagueId": "",
+        "matchId": "",
+        "status": "NOT STARTED"
+      },
+      "sameTimeCandidates": [
+        {
+          "iso": "2026-12-01",
+          "time": "21:00",
+          "competition": "LCV MÀSTER 50",
+          "home": "GEIEG",
+          "away": "CLUB PATI CALAFELL",
+          "leagueId": "",
+          "matchId": ""
+        }
       ]
-    },
-    {
-      "iso": "2026-11-28",
-      "time": "17:00",
-      "competition": "OK LIGA PLATA SUR",
-      "home": "SHA",
-      "away": "NOIA",
-      "homeScore": 7,
-      "awayScore": 7,
-      "identityPending": []
-    },
-    {
-      "iso": "2026-11-28",
-      "time": "19:30",
-      "competition": "OK LIGA PLATA NORTE",
-      "home": "CPT",
-      "away": "LUB",
-      "homeScore": 5,
-      "awayScore": 2,
-      "identityPending": []
-    },
-    {
-      "iso": "2026-11-28",
-      "time": "19:30",
-      "competition": "OK LIGA PLATA SUR",
-      "home": "CEV",
-      "away": "HCSJ",
-      "homeScore": 4,
-      "awayScore": 6,
-      "identityPending": []
-    },
-    {
-      "iso": "2026-11-28",
-      "time": "19:30",
-      "competition": "OK LIGA PLATA SUR",
-      "home": "CHM",
-      "away": "ESP",
-      "homeScore": 4,
-      "awayScore": 3,
-      "identityPending": [
-        "home"
-      ]
-    },
-    {
-      "iso": "2026-11-28",
-      "time": "19:45",
-      "competition": "OK LIGA PLATA NORTE",
-      "home": "PHSC",
-      "away": "RCJ",
-      "homeScore": 2,
-      "awayScore": 5,
-      "identityPending": []
-    },
-    {
-      "iso": "2026-11-28",
-      "time": "20:00",
-      "competition": "OK LIGA MASCULINA",
-      "home": "SHUM",
-      "away": "PAS",
-      "homeScore": 1,
-      "awayScore": 8,
-      "identityPending": []
-    },
-    {
-      "iso": "2026-11-28",
-      "time": "20:00",
-      "competition": "OK LIGA PLATA NORTE",
-      "home": "GEG",
-      "away": "CON",
-      "homeScore": 6,
-      "awayScore": 0,
-      "identityPending": []
-    },
-    {
-      "iso": "2026-11-28",
-      "time": "20:00",
-      "competition": "OK LIGA PLATA SUR",
-      "home": "CCH",
-      "away": "CHM",
-      "homeScore": 4,
-      "awayScore": 4,
-      "identityPending": [
-        "away"
-      ]
-    },
-    {
-      "iso": "2026-11-28",
-      "time": "20:00",
-      "competition": "OK LIGA PLATA SUR",
-      "home": "CHP",
-      "away": "CPV",
-      "homeScore": 4,
-      "awayScore": 1,
-      "identityPending": []
-    },
-    {
-      "iso": "2026-11-28",
-      "time": "20:30",
-      "competition": "OK LIGA PLATA SUR",
-      "home": "IHC",
-      "away": "CPM",
-      "homeScore": 0,
-      "awayScore": 3,
-      "identityPending": []
-    },
-    {
-      "iso": "2026-11-28",
-      "time": "21:00",
-      "competition": "OK LIGA MASCULINA",
-      "home": "REUS",
-      "away": "CPV",
-      "homeScore": 6,
-      "awayScore": 1,
-      "identityPending": [
-        "away"
-      ]
-    },
-    {
-      "iso": "2026-11-29",
-      "time": "12:00",
-      "competition": "OK LIGA MASCULINA",
-      "home": "BAR",
-      "away": "LLO",
-      "homeScore": 3,
-      "awayScore": 1,
-      "identityPending": []
-    },
-    {
-      "iso": "2026-11-29",
-      "time": "12:00",
-      "competition": "OK LIGA MASCULINA",
-      "home": "CHC",
-      "away": "CPC",
-      "homeScore": 3,
-      "awayScore": 6,
-      "identityPending": []
-    },
-    {
-      "iso": "2026-11-29",
-      "time": "12:30",
-      "competition": "OK LIGA MASCULINA",
-      "home": "IHC",
-      "away": "HCL",
-      "homeScore": 1,
-      "awayScore": 2,
-      "identityPending": []
-    },
-    {
-      "iso": "2026-11-29",
-      "time": "18:30",
-      "competition": "OK LIGA PLATA NORTE",
-      "home": "REUS",
-      "away": "CHO",
-      "homeScore": 4,
-      "awayScore": 2,
-      "identityPending": []
     }
   ],
+  "stateRegistered": 0,
+  "stateRegistrationDetails": [],
   "legacyActes": 6350,
   "resultsLast7Days": 677
 }
