@@ -142,3 +142,13 @@
 
 /* Porters: matís daurat discret sobre el blau original. */
 .zok-jp-row.zok-jp-row-keeper,.zok-jp-search-choice.zok-jp-row-keeper{background:linear-gradient(110deg,#343b3c 0%,#253b48 52%,#102e47 100%);border-color:#a88b506b;}
+
+/* Llistat de jugadors: tres línies, estadística a la dreta i nom sense xips. */
+.zok-jp-list-info{display:flex;flex-direction:column;align-items:stretch;gap:3px;text-align:left;min-width:0}
+.zok-jp-list-info .zok-jp-list-name{display:block;line-height:1.22;overflow-wrap:anywhere}
+.zok-jp-list-info .zok-jp-list-subtitle{display:block;margin:0;line-height:1.25;overflow-wrap:anywhere}
+.zok-jp-list-statline{display:flex;align-items:center;justify-content:space-between;gap:5px;width:100%;min-width:0}
+.zok-jp-list-position{color:#b5c7d7;font-size:12px;line-height:1.2;min-width:0;overflow-wrap:anywhere}
+.zok-jp-row-keeper .zok-jp-list-position{color:#fbc252;font-weight:700}
+.zok-jp-list-statline .zok-jp-goal-total{flex:none;margin:0 0 0 auto;padding:2px 6px;font-size:12px;line-height:1.25;text-align:right;font-variant-numeric:tabular-nums}
+.zok-jp-row:has(.zok-jp-list-info)>.zok-jp-star,.zok-jp-search-choice:has(.zok-jp-list-info)>.zok-jp-star{flex:0 0 auto}
