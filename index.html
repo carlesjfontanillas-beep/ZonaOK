@@ -290,7 +290,7 @@ body.zok-ui-detail[data-zok-ui-tab="classificacions"] #results-actions {
 </style>
 <style id="zok-standing-ranking-shortcut">
 #results-list h3.zok-standing-ranking-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
-#results-list .zok-standing-ranking-button{display:grid;place-items:center;flex:0 0 38px;width:38px;height:34px;min-height:0;margin:0;padding:0;border:1px solid currentColor;border-radius:8px;background:#ffffff15;color:inherit;cursor:pointer;line-height:1;box-shadow:none}
+#results-list .zok-standing-ranking-button{display:grid;place-items:center;flex:0 0 38px;width:38px;height:34px;min-height:0;margin:0;padding:0;border:1px solid currentColor;border-radius:8px;background:#ffffff15;color:#fbc252;cursor:pointer;line-height:1;box-shadow:none}
 #results-list .zok-standing-ranking-button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 </style>
 <style id="zonaok-favorite-title-gold">
@@ -440,7 +440,7 @@ body.zok-ui-home main.app > .keyline > #data-label{display:none}
 <script src="zonaok-acta-links.js?v=20261125-acta1"></script>
 <script src="zonaok-nav-shared.js?v=20261126-nav-order1"></script>
 <script src="zonaok-standing-scope.js?v=20261126-favorits2"></script>
-<script src="zonaok-ranking.js?v=20261202-ranking-jugadors1"></script>
+<script src="zonaok-ranking.js?v=20261202-icona-ranking-daurada1"></script>
 <link rel="stylesheet" href="zonaok-push-header.css?v=20261125-push6-page">
 <link rel="stylesheet" href="zonaok-disseny.css?v=20261126-nav-fit5-r2">
 <script defer src="zonaok-disseny.js?v=20261201-classificacions-verificades2"></script>
@@ -1893,11 +1893,11 @@ window.ZonaOKStateTeamName=(function makeResolver(table,preferred,fixtures){
     const playerId=String(state.playerIds?.[fav.id]||'').trim(),playerName=String(fav.name||'').trim()||'Jugador';
     if(!document.getElementById('zok-team-quick-style')){const style=document.createElement('style');style.id='zok-team-quick-style';style.textContent='.zok-team-quick-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0 0 10px}.zok-team-quick-actions button{display:flex;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:42px;padding:8px 5px;border:1px solid #315875;border-radius:12px;background:#173a57;color:#f2f8ff;font:inherit;font-size:clamp(10px,2.8vw,12px);overflow-wrap:anywhere;font-weight:800;line-height:1.15}.zok-team-quick-actions button:focus-visible{outline:2px solid #ffb66f;outline-offset:2px}';document.head.append(style)}
     const actions=el('div','zok-team-quick-actions');
-    const add=(label,icon,run)=>{const b=el('button','',icon+' '+label);b.type='button';b.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();run()});actions.append(b)};
+    const add=(label,icon,run)=>{const b=el('button','',icon+' '+label);if(label==='Rànquing')window.ZonaOKSetRankingLabel(b,label,15);b.type='button';b.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();run()});actions.append(b)};
     add('Classificació','🏆',()=>window.ZonaOKOpenFilteredStandings?.(fav.category,league));
     add('Golejadors','⚽',()=>window.ZonaOKOpenScorers?.(fav.category,playerId,fav.name,fav.id));
     add(playerName.split(/\s+/)[0],'👤',()=>league?openFavoriteFecapaDialog('PLANTILLA · '+fav.category,{liga:league,vista:'plantillas'}):openFavoriteFecapaDialog('PLANTILLA · '+fav.category,{}, {pending:'No s’ha pogut identificar la lliga FECAPA d’aquest equip.'}));
-    add('Rànquing','📊',()=>openFavoriteRanking(league,fav));
+    add('Rànquing','',()=>openFavoriteRanking(league,fav));
     box.append(actions);
     window.ZonaOKWarmScorers?.();
   }
@@ -2855,7 +2855,7 @@ function renderClassificationSection(box){
     rankButton.type='button';
     rankButton.title='Rànquing · '+entry.name;
     rankButton.setAttribute('aria-label','Obrir el rànquing de la competició de '+entry.name);
-    rankButton.innerHTML='<svg aria-hidden="true" focusable="false" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 17v-5m5 5V7m5 10V4"/></svg>';
+    window.ZonaOKSetRankingLabel(rankButton,'',21);
     rankButton.addEventListener('click',()=>window.ZonaOKOpenCompetitionRanking?.(entry));
     heading.append(rankButton);box.append(heading);
     if(entry.standingsAt)box.append(mk('small','helper','Lectura: '+formatTimestamp(entry.standingsAt)));

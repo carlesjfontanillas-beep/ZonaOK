@@ -462,7 +462,7 @@ function keeperBlock(matches,sp,detail){
  if(detail)root.append(card(el('p','zok-jp-note','Aturades, minuts, gols encaixats individuals i percentatge d’aturades: — (no verificats). No s’infereixen del marcador.')));
 }
 function keeperRanking(peers,id){
- root.append(el('h3','zok-jp-gold','🥅 Rànquing de porters'),el('p','zok-jp-note','Ordenat per GC de l’equip / partit amb resultat. No és un rànquing d’aturades ni de rendiment individual. Es mostra la cobertura.'));
+ root.append(window.ZonaOKSetRankingLabel(el('h3','zok-jp-gold'),'Rànquing de porters',20),el('p','zok-jp-note','Ordenat per GC de l’equip / partit amb resultat. No és un rànquing d’aturades ni de rendiment individual. Es mostra la cobertura.'));
  const ranked=rankGroups(peers.filter(m=>m.position==='goalkeeper')).map(x=>({...x,k:keeperStats(uniqueMatches(x.ms,x.playerId))}));
  ranked.sort((a,b)=>(a.k.avgGC??Infinity)-(b.k.avgGC??Infinity)||b.k.n-a.k.n||byId(a.playerId).name.localeCompare(byId(b.playerId).name,'ca'));
  let rank=0,last;const records=ranked.map((x,i)=>{if(x.k.avgGC!==last)rank=i+1;last=x.k.avgGC;return {playerId:x.playerId,cells:[x.k.n?rank:'—',byId(x.playerId).name,x.club,x.k.gf,x.k.gc,x.partialPlayed&&Number.isInteger(x.played)?x.played+'*':x.played,decimal(x.k.avgGC),x.k.n+'/'+x.k.acts]}});
@@ -572,7 +572,8 @@ async function renderPlayerStandings(selected,id){
    const reading=el('div','zok-jp-standing-reading');
    reading.append(el('p','zok-jp-note','Lectura: '+(Number.isNaN(stamp.getTime())?'—':stamp.toLocaleString('ca-ES',{timeZone:'Europe/Madrid',dateStyle:'short',timeStyle:'short'}))));
    const ownRows=group.standings.filter(r=>playerStandingTeamMatches(r,entry));
-   const rank=btn('📊 Rànquing',()=>window.ZonaOKOpenCompetitionRanking({id:entry.id,leagueId:group.leagueId,name:entry.name,team:ownRows.length===1?ownRows[0].team:''},{competitions:catalog,capturedAt}),'zok-jp-standing-rank-btn');
+   const rank=btn('Rànquing',()=>window.ZonaOKOpenCompetitionRanking({id:entry.id,leagueId:group.leagueId,name:entry.name,team:ownRows.length===1?ownRows[0].team:''},{competitions:catalog,capturedAt}),'zok-jp-standing-rank-btn');
+   window.ZonaOKSetRankingLabel(rank,'Rànquing',16);
    rank.title='Obrir el rànquing de la competició de '+entry.name;rank.setAttribute('aria-label',rank.title);
    reading.append(rank);section.append(reading);
    const rows=group.standings,labels={PTS:'Pts',PJ:'PJ',PG:'PG',PE:'PE',PP:'PP',GF:'GF',GC:'GC',DIF:'DIF',SAN:'SAN'};
