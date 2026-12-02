@@ -1,16 +1,16 @@
-/* Vista ESP experimental: lectura de captures esportives des dels JSON estàtics. */
+/* Vista HE experimental: lectura de captures esportives des dels JSON estàtics. */
 (()=>{
 'use strict';
 const allowed=()=>window.ZonaOKAdminDevice?.allowed()===true;
 const kinds=['agenda','resultats','directe','clubs','classificacions','jugadors-parcial','actes-parcials','diagnostic-reconciliacio'];
 const obj=x=>x&&typeof x==='object'&&!Array.isArray(x);
-const visibleText=x=>String(x).replace(/RFEP/gi,'ESP');
+const visibleText=x=>String(x).replace(/RFEP/gi,'HE');
 const text=x=>typeof x==='string'||typeof x==='number'?visibleText(x):'—';
 const arr=x=>Array.isArray(x)?x:[];
 const labels={agenda:'Agenda',resultats:'Resultats',directe:'En directe',clubs:'Clubs',classificacions:'Classificacions','jugadors-parcial':'Jugadors','actes-parcials':'Actes'};
 const headers={agenda:['Data / hora','Partit','Resultat'],resultats:['Data / hora','Partit','Resultat'],directe:['Data / hora','Partit','Resultat'],clubs:['Equip','Sigla'],classificacions:['Pos.','Equip','Pts','PJ'],'jugadors-parcial':['Jugador / equip','Gols','PJ'],'actes-parcials':['ID partit','Files del resum']};
 function validate(kind,p){
- if(!kinds.includes(kind)||!obj(p)||p.source!=='RFEP')throw Error('Fitxer no identificat com a ESP');
+ if(!kinds.includes(kind)||!obj(p)||p.source!=='RFEP')throw Error('Fitxer no identificat com a HE');
  if(kind==='diagnostic-reconciliacio'){if(!Number.isInteger(p.agendaRows)||!Number.isInteger(p.teams))throw Error('Diagnòstic no vàlid');return p}
  if(kind==='classificacions'){if(!obj(p.competitions)||p.schema!=='zonaok-classificacions-v2')throw Error('Classificacions no vàlides');return p}
  if(!Array.isArray(p.rows)||p.rows.length>30000||p.rows.some(r=>!obj(r)))throw Error('Files no vàlides');
@@ -46,12 +46,12 @@ function rowsFor(kind,p){
 function render(){
  if(!panel||!allowed()||mode!=='esp')return;
  panel.replaceChildren();
- panel.append(el('div','overline','ESP · PROVA ADMINISTRADOR'),el('h2','zok-rfep-title','Hoquei estatal'));
- panel.append(el('p','zok-rfep-note','Captures de proves, no dades en directe. Les dades CAT i els favorits habituals no es modifiquen.'));
+ panel.append(el('div','overline','HE · PROVA ADMINISTRADOR'),el('h2','zok-rfep-title','Hoquei estatal'));
+ panel.append(el('p','zok-rfep-note','Captures de proves, no dades en directe. Les dades HC i els favorits habituals no es modifiquen.'));
  const controls=el('div','zok-rfep-actions'),refresh=button('Actualitzar dades',()=>load(tab,true));refresh.disabled=pending.has(tab);controls.append(refresh);panel.append(controls);
  const nav=el('div','zok-rfep-tabs');for(const [k,l] of Object.entries(labels)){const b=button(l,()=>{tab=k;render();load(k)});b.setAttribute('aria-pressed',String(tab===k));nav.append(b)}panel.append(nav);
  const p=cache.get(tab);
- if(pending.has(tab))panel.append(el('p','zok-rfep-note','Carregant dades ESP…'));
+ if(pending.has(tab))panel.append(el('p','zok-rfep-note','Carregant dades HE…'));
  if(failures.has(tab))panel.append(el('p','zok-rfep-note',failures.get(tab)+(p?' Mostrant l’última lectura disponible.':' Torna a provar-ho amb Actualitzar dades.')));
  if(!p){if(!pending.has(tab)&&!failures.has(tab))panel.append(el('p','zok-rfep-note','Encara no s’ha carregat aquesta secció.'));return}
  const rows=rowsFor(tab,p),stamp=p.reconciledAt||p.capturedAt;

@@ -2,7 +2,7 @@
    No modifica imports, preferències esportives ni filtratge de dades FECAPA. */
 (()=>{
 'use strict';
-const KEY='ZONAOK_FEDERACIO_ADMIN_V1',choices=[['all','Totes','Totes les federacions'],['cat','CAT','CAT · Hoquei català'],['esp','ESP','ESP · Hoquei estatal (prova)']];
+const KEY='ZONAOK_FEDERACIO_ADMIN_V1',choices=[['all','Totes','Totes les federacions'],['cat','HC','HC · Hoquei català'],['esp','HE','HE · Hoquei estatal (prova)']];
 const valid=v=>choices.some(c=>c[0]===v);
 const allowed=()=>window.ZonaOKAdminDevice?.allowed()===true;
 function read(){try{const v=localStorage.getItem(KEY);return valid(v)?v:'all'}catch{return 'all'}}
@@ -32,7 +32,7 @@ function sync(){
    const b=document.createElement('button');b.type='button';b.dataset.federation=v;b.textContent=label;b.title=title;b.setAttribute('aria-label',title);b.addEventListener('click',()=>select(v));bar.append(b);
   }
   actions.prepend(bar);mast.classList.add('zok-fed-preview');
-  note=document.createElement('p');note.className='zok-fed-preview-note';note.setAttribute('role','status');note.textContent='Totes · De moment només dades CAT. La combinació amb ESP està en preparació.';
+  note=document.createElement('p');note.className='zok-fed-preview-note';note.setAttribute('role','status');note.textContent='Totes · De moment només dades HC. La combinació amb HE està en preparació.';
   mast.after(note);
  }
  update();
