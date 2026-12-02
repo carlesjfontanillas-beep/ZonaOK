@@ -82,13 +82,18 @@ def scheduled_starts(catalog, *, now, plan=None):
     Newly rescheduled fixtures can still be sent if absent from the morning plan.
     """
     local=now.astimezone(MADRID)
-    planned={x['eventId'] for x in (plan or {}).get('events',[]) if x.get('mode')=='scheduled'} if (plan or {}).get('season')==catalog.get('season') else set()
+    plan_events=(plan or {}).get('events',[]) if (plan or {}).get('season')==catalog.get('season') else []
+    planned={x['eventId'] for x in plan_events if x.get('eventId')}
     output=[]
     by_key={identity(r):r for r in catalog.get("matches",[]) if isinstance(r,dict)}
     for start,event_id,fixture,nc in scheduled_candidates(catalog):
         if start.date()!=local.date() or not timedelta(0)<=local-start<=timedelta(minutes=10):continue
-        # Agenda is the source of truth for kickoff time. Do not wait for a
-        # FECAPA live-state transition or a fresh direct-feed timestamp.
+        # A same-day agenda plan is sufficient to trigger at the scheduled
+        # time. Without a plan, require a fresh live observation as fallback.
+        planned_fixture=any(identity(x.get('fixture') or {})==identity(fixture) and
+                            str(x.get('scheduledAt') or '').startswith(start.strftime('%Y-%m-%dT%H:%M'))
+                            for x in plan_events)
+        if not planned_fixture and not confirmed_kickoff(by_key[identity(fixture)],start,now):continue
         if nc:
             # Nacional Catalana also gets a kickoff alert from the confirmed
             # schedule, even if FECAPA never exposes a reliable LIVE transition.
