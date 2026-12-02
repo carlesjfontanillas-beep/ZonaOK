@@ -13,7 +13,7 @@ def logo(v):
     if not v:return ''
     if v.startswith('/'):v='https://sidgad.cloud'+v
     u=urlparse(v)
-    return v if u.scheme=='https' and u.hostname=='sidgad.cloud' and re.fullmatch(r'/(?:rfep|fep)/images/logos_clubes/\d+(?:_\d+)?\.(?:png|gif)',u.path,re.I) else ''
+    return v if u.scheme=='https' and u.hostname=='sidgad.cloud' and re.fullmatch(r'/(?:rfep|fep)/images/logos_clubes/[a-z0-9][a-z0-9_-]*\.(?:png|gif)',u.path,re.I) else ''
 
 def reconcile(docs):
     clubs=copy.deepcopy(docs['clubs']['rows'])
