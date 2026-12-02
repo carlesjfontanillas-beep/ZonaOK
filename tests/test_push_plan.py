@@ -17,7 +17,7 @@ class PlanTest(unittest.TestCase):
         self.assertEqual(p['liveConfirmationCount'],1)
         self.assertEqual(p['from'],'2026-11-28T08:00:00+01:00')
         self.assertEqual(p['until'],'2026-11-29T08:00:00+01:00')
-        due=scheduled_starts(c,now=datetime(2026,11,28,7,5,tzinfo=timezone.utc),plan=p)
+        due=scheduled_starts(cat(*(dict(r,lastDirecteAt='2026-11-28T07:01:00Z') for r in c['matches'])),now=datetime(2026,11,28,7,5,tzinfo=timezone.utc),plan=p)
         self.assertEqual(len(due),2)
         self.assertEqual({e['fixture']['time'] for e in due},{'07:59','08:00'})
         self.assertEqual(due[0]['eventId'],p['events'][0]['eventId'])
