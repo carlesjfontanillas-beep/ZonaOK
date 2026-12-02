@@ -437,7 +437,7 @@ ROSTER_EXTRACT=r"""({league,team,season})=>{
  return {rows:[...out.values()].map(({conflicts,...r})=>({...r,conflictCount:conflicts.size})),links,missing,birthLabel,headerCounts};
 }"""
 
-PROFILE_DIAG=r"""({league,team,season,matchTab=false})=>{
+PROFILE_DIAG=r"""({league,team,season,competitionName='',matchTab=false})=>{
  const visible=e=>!!e&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden';
  const t=x=>String(x||'').replace(/\s+/g,' ').trim();
  const norm=x=>t(x).normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
@@ -457,10 +457,14 @@ PROFILE_DIAG=r"""({league,team,season,matchTab=false})=>{
  }catch{}
  const selected=[...(ficha?.querySelectorAll('select')||[])].filter(visible).map(e=>({value:t(e.value),label:t(e.selectedOptions?.[0]?.textContent)}));
  const competition=selected.length===1?selected[0]:null;
- const leagueConfirmed=competition?.value===String(league)||null;
+ const expected=norm(competitionName);
+ const exactSelect=selected.length===1?[...(ficha.querySelectorAll('select'))].filter(visible)[0]:null;
+ const matchingOptions=[...(exactSelect?.options||[])].filter(o=>expected&&norm(o.textContent)===expected);
+ // campo-0 is an index, not an official league ID. Require unique exact name.
+ const leagueConfirmed=!!competition&&(competition.value===String(league)||(expected&&matchingOptions.length===1&&/^campo-\d+$/.test(competition.value)&&norm(competition.label)===expected));
  const bag=new Map(), matches=new Map(), labelCounts={}, rawCards={};
  const offer=(key,v)=>{if(v===null||v===undefined)return; if(!bag.has(key))bag.set(key,new Set());bag.get(key).add(v)};
- const labels={number:/^(?:dorsal|numero de dorsal|numero de camiseta|numero de samarreta)$/,position:/^(?:posicio|posicion|rol|demarcacio|demarcacion|tipus de jugador|tipo de jugador)$/,birthYear:/^(?:any de naixement|ano de nacimiento|data de naixement|fecha de nacimiento|naixement|nacimiento)$/,played:/^(?:pj|partits jugats|partidos jugados)$/,goals:/^(?:g|gols?|goles?|goles marcados|gols marcats)$/,assists:/^(?:a|as|assistencies|asistencias)$/,directFreeHits:/^(?:fd|faltas directas|faltes directes)$/,penalties:/^(?:pe|pen|penaltis|penals)$/,foulsCommitted:/^(?:f\s*[-–]?>|f\s*→|faltas cometidas|faltes comeses)$/,foulsReceived:/^(?:f\s*<[-–]?|f\s*←|faltas recibidas|faltes rebudes)$/,goalsAgainst:/^(?:goles encajados|gols encaixats)$/,saves:/^(?:paradas|aturades)$/,yellowCards:/^(?:ta|tg|targetes grogues|tarjetas amarillas)$/,blueCards:/^(?:tb|targetes blaves|tarjetas azules)$/,redCards:/^(?:tr|tv|targetes vermelles|tarjetas rojas)$/};
+ const labels={number:/^(?:dorsal|numero de dorsal|numero de camiseta|numero de samarreta)$/,position:/^(?:posicio|posicion|rol|demarcacio|demarcacion|tipus de jugador|tipo de jugador)$/,birthYear:/^(?:any de naixement|ano de nacimiento|data de naixement|fecha de nacimiento|naixement|nacimiento)$/,played:/^(?:pj|partidos|partits|partits jugats|partidos jugados)$/,goals:/^(?:g|gols?|goles?|goles marcados|gols marcats)$/,assists:/^(?:a|as|assistencies|asistencias)$/,directFreeHits:/^(?:fd|faltas directas|faltes directes)$/,penalties:/^(?:pe|pen|penaltis|penals)$/,foulsCommitted:/^(?:f\s*[-–]?>|f\s*→|faltas cometidas|faltes comeses)$/,foulsReceived:/^(?:f\s*<[-–]?|f\s*←|faltas recibidas|faltes rebudes)$/,goalsAgainst:/^(?:goles encajados|gols encaixats)$/,saves:/^(?:paradas|aturades)$/,yellowCards:/^(?:ta|tg|amarillas|targetes grogues|tarjetas amarillas)$/,blueCards:/^(?:tb|az|azules|targetes blaves|tarjetas azules)$/,redCards:/^(?:tr|tv|rj|rojas|targetes vermelles|tarjetas rojas)$/};
  const identify=x=>Object.keys(labels).find(k=>labels[k].test(norm(x).replace(/[:.]+$/,'').trim()));
  const position=v=>/^(?:porter[ae]?|portero|portera|guarda ?metas?|goalkeeper)$/.test(norm(v))?'goalkeeper':/^(?:jugador[ae]?|jugador[ae]? de pista|jugador[ae]? de campo|pista|campo|field player)$/.test(norm(v))?'field':null;
  function read(key,value){
@@ -505,12 +509,14 @@ PROFILE_DIAG=r"""({league,team,season,matchTab=false})=>{
  // Preserve fractions such as FD 2/4 verbatim, without guessing their meaning.
  if(ficha&&visible(ficha)&&activeTab==='resumen'){
    const cardValues=new Map();
-   for(const e of ficha.querySelectorAll('div,article,li,section')){
+   for(const e of ficha.querySelectorAll('article.sidgad-ficha-card')){
      if(!visible(e)||e.closest('table,select,[role="tablist"]'))continue;
      const leaves=[...e.querySelectorAll('*')].filter(x=>visible(x)&&x.children.length===0&&t(x.innerText));
      if(leaves.length!==2)continue;
      const [label,value]=leaves.map(x=>t(x.innerText));
-     const k=identify(label);
+     const titleKey=identify(e.getAttribute('title')); const labelKey=identify(label);
+     if(titleKey&&labelKey&&titleKey!==labelKey)continue;
+     const k=titleKey||labelKey;
      if(!k||!['played','goals','assists','yellowCards','blueCards','redCards','directFreeHits','penalties','foulsCommitted','foulsReceived','goalsAgainst','saves'].includes(k)||! /^\d{1,5}(?:\s*\/\s*\d{1,5})?$/.test(value))continue;
      if(!cardValues.has(k))cardValues.set(k,new Set());
      cardValues.get(k).add(value);
