@@ -204,7 +204,8 @@ jobs:
           p='push-batch.json'
           batch=json.load(open(p))
           original=len(batch['events'])
-          batch['events']=revalidate_starts(batch['events'],json.load(open('push-current.json')),datetime.now(timezone.utc))
+          plan=json.load(open('imports/push-plan.json')) if Path('imports/push-plan.json').exists() else None
+          batch['events']=revalidate_starts(batch['events'],json.load(open('push-current.json')),datetime.now(timezone.utc),plan=plan)
           json.dump(batch,open(p,'w'),ensure_ascii=False)
           print('Avisos descartats per horari o estat no confirmat:',original-len(batch['events']))
           PY
