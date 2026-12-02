@@ -30,6 +30,7 @@ jobs:
           python rfep/test_escuts.py
           python rfep/test_calendari.py
           python rfep/test_actes.py
+          python rfep/test_fitxa_jugador.py
       - name: Descarregar només captures RFEP existents
         env:
           GH_TOKEN: ${{ github.token }}
