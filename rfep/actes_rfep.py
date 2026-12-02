@@ -72,10 +72,12 @@ def expand_table(rows):
         grid.append([cells.get(i,'') for i in range(max(cells,default=-1)+1)])
     return grid
 
-def official_tables(tables):
+def official_tables(tables, expected_teams=None):
     out={'rows':[],'teams':{},'staff':[],'periods':[],'metadata':{},'validated':False}
     if len(tables)!=1:return out
     grid=expand_table(tables[0])
+    expected_teams=expected_teams or {}
+    out['layoutDiagnostic']=[]
     side=None;cols=None;card_cols={};powerplay_cols=[];group_labels=[];header_at=-1;in_periods=False
     def cell(row,index):
         return row[index] if index is not None and 0<=index<len(row) else ''
@@ -85,16 +87,35 @@ def official_tables(tables):
         physical=[clean(c.get('text')) for c in tables[0][i]]
         first=next((x for x in physical if x),'')
         f=norm(first)
-        if f in ('LOCAL','VISITANTE'):
-            side='home' if f=='LOCAL' else 'away'
+        # RFEP may render a team heading as a single cell, or as separate
+        # physical cells. Do not require the exact synthetic three-cell layout.
+        heading=re.match(r'^(LOCAL|VISITANTE)\b\s*[:\-]?\s*(.*)$',first,re.I)
+        if heading:
+            side='home' if norm(heading[1])=='LOCAL' else 'away'
             cols=None;card_cols={};powerplay_cols=[];group_labels=[]
-            if len(physical)>=3:
-                out['teams'][side]={'name':physical[1],'score':number(physical[2])}
+            prefix=next(j for j,v in enumerate(physical) if v)
+            tail=[heading[2].strip(),*physical[prefix+1:]]
+            tail=[v for v in tail if v]
+            team_parts=[]
+            for v in tail:
+                if norm(v).startswith('TPOS MUERTOS'):break
+                team_parts.append(v)
+            joined=' '.join(team_parts)
+            match=re.fullmatch(r'(.+?)\s+(\d{1,3})',joined)
+            if match:
+                name=match[1].strip(' :-')
+                if not expected_teams.get(side) or norm(name)==norm(expected_teams[side]):
+                    out['teams'][side]={'name':name,'score':number(match[2])}
+            elif len(team_parts)>=2 and number(team_parts[-1]) is not None:
+                name=' '.join(team_parts[:-1])
+                if not expected_teams.get(side) or norm(name)==norm(expected_teams[side]):
+                    out['teams'][side]={'name':name,'score':number(team_parts[-1])}
+            out['layoutDiagnostic'].append({'row':i,'kind':'team-heading','side':side,'cellCount':len(physical),'parsed':side in out['teams']})
             for j,v in enumerate(physical[:-1]):
                 if re.fullmatch(r'TPOS MUERTOS PERIODO [12]',norm(v)):
                     out['teams'].setdefault(side,{})['timeoutsP'+norm(v)[-1]]=physical[j+1]
             continue
-        if f=='RESUMEN PARTIDO':
+        if f.rstrip(':')=='RESUMEN PARTIDO':
             in_periods=True;side=None;cols=None;continue
         if in_periods:
             if f in ('1','2','3','4','PENALTIS','TOTAL'):
@@ -104,12 +125,13 @@ def official_tables(tables):
             if norm(v) in ('COMPETICION','TEMPORADA','INSTALACION','LOCALIDAD','FECHA - HORA','JORNADA','ARBITRO 1','ARBITRO 2','ARBITRO AUXILIAR','CRONOMETRADOR','DELEGADO PISTA','DELEGADO RFEP','DELEGADO ACTA','HORA INICIO'):
                 out['metadata'][norm(v)]=physical[j+1]
         labels=[norm(v) for v in row]
-        if side and 'APELLIDOS, NOMBRE' in [norm(v) for v in physical] and 'G' in labels and 'A' in labels:
-            aliases={'number':('Nº','N°','NÚM.','NUM'), 'startingFive':('5',),'goalkeeper':('P',),'captain':('C',),'name':('APELLIDOS, NOMBRE',),'goals':('G',),'assists':('A',)}
+        if side and any(re.fullmatch(r'APELLIDOS\s*,?\s*NOMBRE',norm(v)) for v in physical) and 'G' in labels and 'A' in labels:
+            aliases={'number':('Nº','N°','NÚM.','NUM'), 'startingFive':('5',),'goalkeeper':('P',),'captain':('C',),'name':('APELLIDOS, NOMBRE','APELLIDOS NOMBRE','APELLIDOS,NOMBRE'),'goals':('G',),'assists':('A',)}
             cols={}
             for k,options in aliases.items():
                 indices=[j for j,v in enumerate(labels) if v in options]
                 if len(indices)==1:cols[k]=indices[0]
+            out['layoutDiagnostic'].append({'row':i,'kind':'player-header','side':side,'columns':list(cols)})
             card_cols={};powerplay_cols=[];group_labels=labels;header_at=i
             if 'number' not in cols or 'name' not in cols:cols=None
             continue
@@ -145,6 +167,8 @@ def official_tables(tables):
         if powerplay_cols:
             item['powerPlay']=[{'group':group,'start':cell(row,j),'end':cell(row,k)} for group,j,k in powerplay_cols]
         out['rows'].append(item)
+    if not out['layoutDiagnostic']:
+        out['layoutDiagnostic']=[{'row':i,'cells':len(row),'spans':[(c.get('colspan',1),c.get('rowspan',1)) for c in row]} for i,row in enumerate(tables[0])][:60]
     keys=[(r['side'],r['shirtNumber']) for r in out['rows']]
     out['validated']=bool(out['teams'].get('home',{}).get('name') and out['teams'].get('away',{}).get('name') and {r['side'] for r in out['rows']}=={'home','away'} and len(keys)==len(set(keys)))
     # A discrepancy is reported, not silently corrected (e.g. shootouts).
