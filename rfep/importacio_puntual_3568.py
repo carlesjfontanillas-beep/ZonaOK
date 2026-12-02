@@ -56,14 +56,27 @@ incidents={}
 failures=[]
 report={'source':'RFEP','leagueId':LEAGUE,'mode':'one-shot','startedAt':datetime.now(timezone.utc).isoformat(),'priorDeniedViewsExcluded':['individual player profile','general statistics'],'networkRetryCount':0}
 def save():
-    known={}
+    # Keep all independently observed match links when a full roster is added.
+    known={(key(r['teamId']),key(r['playerId'])):{**r,'matches':list(r.get('matches',[]))} for r in existing['rows']}
     for team,d in rosters.items():
         for r in d['rows']:
             k=(team,key(r['id']))
-            known[k]={'playerId':k[1],'teamId':team,'name':r['name'],'teamName':by_team[team]['team'],'sports':r.get('sports',{}),'profileValidated':False,'rosterCaptured':True}
-    for r in existing['rows']:
-        k=(key(r['teamId']),key(r['playerId']))
-        known.setdefault(k,r)
+            record=known.setdefault(k,{'playerId':k[1],'teamId':team,'matches':[]})
+            record.update({'name':r['name'],'teamName':by_team[team]['team'],'sports':r.get('sports',{}),'profileValidated':False,'rosterCaptured':True})
+    for mid,item in acts.items():
+        fixture=by_match.get(mid)
+        if not fixture:continue
+        for row in item.get('summary',{}).get('rows',[]):
+            side=row.get('side')
+            if side not in ('home','away') or norm(row.get('teamName'))!=norm(fixture[side]):continue
+            club=by_name[norm(fixture[side])]
+            team=key(club['teamId']);pid=key(row.get('playerId'))
+            if not pid.isdigit():continue
+            k=(team,pid)
+            record=known.setdefault(k,{'playerId':pid,'teamId':team,'name':row['name'],'teamName':club['team'],'sports':{},'profileValidated':False,'rosterCaptured':False,'matches':[]})
+            if sorted(norm(record.get('name')).split())!=sorted(norm(row.get('name')).split()):continue
+            entry={'matchId':mid,'side':side,'stats':row.get('stats',{}),'shirtNumber':row.get('shirtNumber'),'position':row.get('position'),'source':'RFEP-acta-resum'}
+            record['matches']=[m for m in record.get('matches',[]) if key(m.get('matchId'))!=mid]+[entry]
     write(OUT/'rfep-plantilles.json',packet([{'teamId':k,'team':by_team[k]['team'],'players':d['rows'],'capturedAt':d.get('capturedAt')} for k,d in rosters.items()],len(rosters)==14))
     write(OUT/'rfep-jugadors-observats.json',packet(list(known.values()),False,profileValidated=False))
     official=sum(a.get('official',{}).get('validated') is True for a in acts.values())
@@ -109,7 +122,7 @@ async def main():
                 if not pilot.blocked:await asyncio.sleep(2)
             for mid,f in by_match.items():
                 if pilot.blocked:break
-                if acts.get(mid,{}).get('official',{}).get('validated'):continue
+                if acts.get(mid,{}).get('official',{}).get('validated') and mid in incidents:continue
                 pilot.MATCH=mid
                 pilot.TEAM=key(by_name[norm(f['home'])]['teamId'])
                 result,path=await capture(ctx,'acta',mid,pilot.act,pilot.url(liga=LEAGUE,vista='calendar',partido=mid))
@@ -136,5 +149,7 @@ async def main():
         finally:await browser.close()
     report['finishedAt']=datetime.now(timezone.utc).isoformat()
     save()
+    # The report deliberately remains incomplete until all missing source views are validated.
+    if pilot.blocked:raise SystemExit(2)
 if __name__=='__main__':
     asyncio.run(main())
