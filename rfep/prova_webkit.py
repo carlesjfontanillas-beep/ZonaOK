@@ -6,11 +6,7 @@ from pathlib import Path
 from urllib.parse import urlparse, urlencode
 from playwright.async_api import async_playwright
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-import zonaok_fecapa_unificat as matches
-import zonaok_classificacions_auto as standings
-import zonaok_jugadors_auto as players
-import zonaok_actes_jugadors_probe as acta
+from lectors import matches, standings, players, acta, parse_incidents
 
 ROOT='https://www.hockeypatines.fep.es/'
 LEAGUE='3568'
@@ -22,17 +18,14 @@ STAMP=datetime.now(timezone.utc).isoformat()
 OUT=Path(os.environ.get('RFEP_OUTPUT','rfep-prova'))
 OUT.mkdir(parents=True,exist_ok=True)
 HOSTS={'www.hockeypatines.fep.es','hockeypatines.fep.es'}
-report={'source':'RFEP','browser':'webkit','capturedAt':STAMP,'results':{}}
+BLOCK=int(os.environ.get('RFEP_BLOCK','0'))
+RETRY=int(os.environ.get('RFEP_RETRY','0'))
+BUDGET=min(120,max(25,int(os.environ.get('RFEP_BUDGET_SECONDS','95'))))
+report={'source':'RFEP','browser':'webkit','capturedAt':STAMP,'block':BLOCK,'retry':RETRY,'budgetSeconds':BUDGET,'results':{}}
 blocked=[]
 
 def adapt(js):
-    # Keep FECAPA parsers intact; adapt only RFEP host and known match URL scope.
-    return (js.replace(r'hoqueipatins\.fecapa\.cat',r'hockeypatines\.fep\.es')
-              .replace('hoqueipatins.fecapa.cat','hockeypatines.fep.es')
-              .replace(r'\/fecapa\/images\/logos_clubes',r'\/(?:fep|rfep)\/images\/logos_clubes')
-              .replace('fecapa_gr_','(?:fep|rfep)_gr_')
-              .replace(r'/^477[45]$/',r'/^3568$/')
-              .replace('FECAPA:', 'RFEP:'))
+    return js  # Independent RFEP parsers already adapted in lectors.py.
 
 def url(**q):
     return ROOT+('?' + urlencode(q) if q else '')
@@ -74,6 +67,8 @@ async def open_page(ctx,target):
         # Never navigate FECAPA or any other federation.
         if urlparse(target).hostname not in HOSTS:raise RuntimeError('URL no RFEP')
         res=await p.goto(target,wait_until='domcontentloaded',timeout=30000)
+        if res and res.status in (401,403,429,503):
+            blocked.append({'host':urlparse(target).hostname,'status':res.status})
         if not res or res.status>=400:raise RuntimeError('HTTP '+str(res.status if res else 'unknown'))
         guard(p)
         return p
@@ -158,7 +153,7 @@ async def profile(p):
     r=await stable(p,adapt(players.PROFILE_DIAG),args,lambda x:x.get('ready'))
     r.get('fields',{}).pop('birthYear',None)
     packet('jugadors',[{'playerId':PLAYER,'teamId':TEAM,'leagueId':LEAGUE,'sports':r.get('fields',{}),'matches':r.get('matches',[])}])
-    return {'fields':sorted(r.get('fields',{})),'matchLinks':len(r.get('matches',[]))}
+    return {'fields':sorted(r.get('fields',{})),'matchLinks':len(r.get('matches',[])),'validated':bool(r.get('fields') or r.get('matches'))}
 
 async def act(p):
     args={'league':LEAGUE,'match':MATCH}
@@ -167,23 +162,27 @@ async def act(p):
     async def capture(mode):
         return await p.evaluate(adapt(acta.CAPTURE),{'league':LEAGUE,'mode':mode})
     summary=await capture('summary')
-    official={}; incidents={}
+    official={}; incidents={}; events=[]
     # Click only explicit visible tabs within the current match modal.
     scope=p.locator('.sidgad-match-modal:visible')
-    for label,mode in [(r'^(?:Acta|Acta oficial)$','official'),(r'^(?:Incidencias|Incidències|Cronología|Eventos)$','incidents')]:
-        options=[x for x in await scope.get_by_text(re.compile(label,re.I),exact=True).all() if await x.is_visible()]
+    for label,mode,selector in [(r'^(?:Acta|Acta oficial)
         if len(options)!=1:continue
         await options[0].click(timeout=5000)
         await p.wait_for_timeout(1800);guard(p)
         if mode=='official':official=await capture('official')
         else:
-            # Structural probe only until the specific event parser is validated.
+            panel=scope.locator('#sidgad-ficha-incidencias:visible')
+            if await panel.count()==1:
+                text=await panel.inner_text()
+                events=parse_incidents('INCIDENCIAS\n'+text,{'leagueId':LEAGUE,'matchId':MATCH,'internalId':'RFEP:'+LEAGUE+':'+MATCH},observed_at=STAMP)
+            # Keep structural evidence for the compatibility report.
             incidents=await p.evaluate("""() => {const s=document.querySelector('.sidgad-match-modal');return {visibleTables:[...s.querySelectorAll('table')].filter(e=>e.getClientRects().length).map(t=>({headers:[...t.querySelectorAll('thead th')].map(e=>e.innerText),rows:t.querySelectorAll('tbody tr').length})),eventClasses:[...new Set([...s.querySelectorAll('[class*="incid"],[class*="evento"],[class*="timeline"]')].flatMap(e=>[...e.classList]))]}}""")
     guard(p)
     # Capture sports data from the same acta parser used by FECAPA.
     packet('actes',[{'matchId':MATCH,'summary':summary,'official':official}])
     packet('incidencies-diagnostic',[{'matchId':MATCH,'structure':incidents}])
-    return {'summaryRows':len(summary.get('rows',[])),'officialRows':len(official.get('rows',[])),'incidentStructure':bool(incidents),'incidentsValidated':False,'tabs':probe.get('tabs')}
+    if events:packet('incidencies',[{'matchId':MATCH,'incidents':events}])
+    return {'summaryRows':len(summary.get('rows',[])),'officialRows':len(official.get('rows',[])),'incidentStructure':bool(incidents),'incidentsValidated':bool(events),'incidents':len(events),'tabs':probe.get('tabs')}
 
 async def statistics(p):
     # Separate diagnostic, no guessed column mapping. Keep only explicitly named numeric sports fields.
@@ -204,24 +203,58 @@ async def statistics(p):
     packet('estadistiques',r,teamId=TEAM)
     return {'tables':len(r),'playerRows':sum(len(x['rows']) for x in r),'validated':any(x['rows'] for x in r),'headers':[x['headers'] for x in r]}
 
+STAGES=[
+ ('classificacions-sigles-clubs',url(liga=LEAGUE,vista='clasificaciones'),classification),
+ ('agenda-resultats',url(liga=LEAGUE,vista='calendar'),calendar),
+ ('directe',ROOT,live),
+ ('plantilles',url(liga=LEAGUE,vista='plantillas',filtro=TEAM),roster),
+ ('jugador',url(liga=LEAGUE,vista='plantillas',filtro=TEAM,jugador=PLAYER,s=SEASON),profile),
+ ('actes-incidencies',url(liga=LEAGUE,vista='calendar',filtro=TEAM,partido=MATCH),act),
+ ('estadistiques',url(liga=LEAGUE,vista='estadisticas',filtro=TEAM),statistics),
+]
+
 async def main():
     async with async_playwright() as pw:
         browser=await pw.webkit.launch(headless=True)
         try:
             ctx=await browser.new_context(locale='es-ES',timezone_id='Europe/Madrid',viewport={'width':1360,'height':980})
-            await run(ctx,'classificacions-sigles-clubs',url(liga=LEAGUE,vista='clasificaciones'),classification)
-            await run(ctx,'agenda-resultats',url(liga=LEAGUE,vista='calendar'),calendar)
-            await run(ctx,'directe',ROOT,live)
-            await run(ctx,'plantilles',url(liga=LEAGUE,vista='plantillas',filtro=TEAM),roster)
-            await run(ctx,'jugador',url(liga=LEAGUE,vista='plantillas',filtro=TEAM,jugador=PLAYER,s=SEASON),profile)
-            await run(ctx,'actes-incidencies',url(liga=LEAGUE,vista='calendar',filtro=TEAM,partido=MATCH),act)
-            await run(ctx,'estadistiques',url(liga=LEAGUE,vista='estadisticas',filtro=TEAM),statistics)
+            selected=STAGES if BLOCK==0 else [STAGES[BLOCK-1]]
+            for name,target,fn in selected:
+                if blocked:break
+                await run(ctx,name,target,fn)
         finally:await browser.close()
 
+def incomplete():
+    return any(r['status']!='ok' or r.get('validated') is False or r.get('incidentsValidated') is False for r in report['results'].values())
+
+timed_out=False
+fatal=False
 try:
-    asyncio.run(main())
+    if not 0<=BLOCK<=len(STAGES) or RETRY not in (0,1):
+        raise ValueError('Bloc o reintent invàlid')
+    asyncio.run(asyncio.wait_for(main(),timeout=BUDGET if BLOCK else 420))
+except TimeoutError:
+    timed_out=True
+    report['timeout']=True
+except Exception as exc:
+    fatal=True
+    report['fatal']=str(exc)[:400]
 finally:
     report['deniedResponses']=blocked
+    report['complete']=bool(report['results']) and not (blocked or timed_out or fatal or incomplete())
     write('diagnostic',report)
     print(json.dumps(report,ensure_ascii=False,indent=2))
-sys.exit(1 if blocked or any(r['status']!='ok' for r in report['results'].values()) else 0)
+    next_block=0
+    next_retry=0
+    if BLOCK and not blocked and not fatal:
+        if timed_out and RETRY==0:
+            next_block=BLOCK
+            next_retry=1
+        elif BLOCK<len(STAGES):
+            next_block=BLOCK+1
+    if os.environ.get('GITHUB_OUTPUT'):
+        with open(os.environ['GITHUB_OUTPUT'],'a',encoding='utf-8') as f:
+            print('next_block='+str(next_block),file=f)
+            print('next_retry='+str(next_retry),file=f)
+            print('blocked='+str(bool(blocked)).lower(),file=f)
+sys.exit(0 if report['complete'] else 2)
