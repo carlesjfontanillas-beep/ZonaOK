@@ -47,7 +47,7 @@ JS_CALENDAR = r"""(league) => {
   const clubLogo=side=>{
     const src=side?.querySelector('img[src]')?.getAttribute('src')||'';
     try{const u=new URL(src,location.href);return u.protocol==='https:'&&u.hostname==='sidgad.cloud'&&
-      /^\/(?:fep|rfep)\/images\/logos_clubes\/\d+(?:_\d+)?\.(?:png|gif)$/i.test(u.pathname)?u.href:'';}catch(_){return '';}
+      /^\/(?:fep|rfep)\/images\/logos_clubes\/[a-z0-9][a-z0-9_-]*\.(?:png|gif)$/i.test(u.pathname)?u.href:'';}catch(_){return '';}
   };
   const rows=[];let examined=0,invalid=0,ambiguousIds=0;
   const leaguesFound=new Set();
@@ -150,7 +150,7 @@ JS_DIRECTE = r"""(territory) => {
   const m=seasonText.match(/(20\d{2})\s*[\/-]\s*(20\d{2})/);
   if(!root)return {rows:[],errors:['No apareix la secció En directe'],seasonText};
   if(!m||m[1]!=='2026'||m[2]!=='2027')return {rows:[],errors:['Temporada no verificada: '+seasonText],seasonText};
-  const logo=side=>{const src=side?.querySelector('img[src]')?.getAttribute('src')||'';try{const u=new URL(src,location.href);return u.protocol==='https:'&&u.hostname==='sidgad.cloud'&&/^\/(?:fep|rfep)\/images\/logos_clubes\/\d+\.png$/i.test(u.pathname)?u.href:'';}catch(_){return '';}};
+  const logo=side=>{const src=side?.querySelector('img[src]')?.getAttribute('src')||'';try{const u=new URL(src,location.href);return u.protocol==='https:'&&u.hostname==='sidgad.cloud'&&/^\/(?:fep|rfep)\/images\/logos_clubes\/[a-z0-9][a-z0-9_-]*\.(?:png|gif)$/i.test(u.pathname)?u.href:'';}catch(_){return '';}};
   const rows=[],errors=[],headers=new Set(),scoreFormats=new Set();let examined=0,invalid=0,territoryMatched=0;
   const aliases={BARCELONA:['BARCELONA','BCN'],LLEIDA:['LLEIDA','LERIDA'],TARRAGONA:['TARRAGONA'],GIRONA:['GIRONA','GERONA']};
   const regionWords=aliases[territory]||[];
@@ -225,7 +225,7 @@ JS_CLUB_LOGOS = r"""() => {
     try{
       const u=new URL(src,location.href);
       if(u.protocol==='https:'&&u.hostname==='sidgad.cloud'&&
-         /^\/(?:fep|rfep)\/images\/logos_clubes\/\d+(?:_\d+)?\.(?:png|gif)$/i.test(u.pathname))
+         /^\/(?:fep|rfep)\/images\/logos_clubes\/[a-z0-9][a-z0-9_-]*\.(?:png|gif)$/i.test(u.pathname))
         out[name]=u.href;
     }catch(_){}
   }
@@ -241,7 +241,7 @@ STANDINGS_EXTRACT = r"""(mobile=false) => {
   const logo = img => {
     try {
       const u=new URL(img?.getAttribute('src')||'',location.href);
-      return u.hostname==='sidgad.cloud' && /^\/(?:fep|rfep)\/images\/logos_clubes\/[1-9]\d*(?:_\d+)?\.(?:png|gif)$/i.test(u.pathname) ? u.pathname : '';
+      return u.protocol==='https:' && u.hostname==='sidgad.cloud' && /^\/(?:fep|rfep)\/images\/logos_clubes\/[a-z0-9][a-z0-9_-]*\.(?:png|gif)$/i.test(u.pathname) ? u.pathname : '';
     } catch(_) { return ''; }
   };
   const code = s => /^[A-ZÀ-Ü0-9][A-ZÀ-Ü0-9 .-]{0,14}$/.test(s) && norm(s).replace(/ /g,'').length>=2;
@@ -391,7 +391,7 @@ ROSTER_EXTRACT=r"""({league,team,season})=>{
   const sel=[...document.querySelectorAll('.sidgad-liga-team-selector .sidgad-team-selector-item[data-team-id]')].find(x=>x.getAttribute('data-team-id')===team);
   const teamName=t(sel?.getAttribute('data-team-name')||sel?.querySelector('.sidgad-team-selector-name')?.textContent);
   const logo=sel?.querySelector('img[src]');let clubId=null,clubCrestId=null;
-  if(logo){try{const u=new URL(logo.getAttribute('src'),document.baseURI),m=u.pathname.match(/^\/(?:fep|rfep)\/images\/logos_clubes\/(\d+(?:_\d+)?)\.(?:png|gif)$/i);if(u.protocol==='https:'&&u.hostname==='sidgad.cloud'&&m){clubCrestId=m[1];if(/^\d+$/.test(m[1]))clubId=m[1]}}catch{}}
+  if(logo){try{const u=new URL(logo.getAttribute('src'),document.baseURI),m=u.pathname.match(/^\/(?:fep|rfep)\/images\/logos_clubes\/([a-z0-9][a-z0-9_-]*)\.(?:png|gif)$/i);if(u.protocol==='https:'&&u.hostname==='sidgad.cloud'&&m){clubCrestId=m[1];if(/^\d+$/.test(m[1]))clubId=m[1]}}catch{}}
   const prior=out.get(id);
   if(prior){
     // Repeated links may represent different tables. Keep fields only if
