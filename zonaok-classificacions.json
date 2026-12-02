@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-02T21:54:19.447252+00:00",
+  "capturedAt": "2026-12-02T22:03:26.969273+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -37876,12 +37876,14 @@
       "competition": "VETERANS GIRONA",
       "leagueId": "5062",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=5062&vista=clasificaciones",
-      "capturedAt": "2026-11-27T06:21:00.106012+00:00",
-      "standingsAt": "2026-11-27T06:21:00.106012+00:00",
+      "capturedAt": "2026-12-02T22:03:26.969273+00:00",
+      "standingsAt": "2026-12-02T22:03:26.969273+00:00",
       "standings": [
         {
           "pos": "1",
           "team": "CH LLORET",
+          "teamId": "12786",
+          "teamLogo": "/fecapa/images/logos_clubes/313_1.png",
           "played": "3",
           "points": "9",
           "gf": "26",
@@ -37897,12 +37899,37 @@
             "GC": "10",
             "DIF": "16"
           },
-          "shortTeam": "CH LLORET",
+          "shortTeam": "LLO",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
           "pos": "2",
+          "team": "CLUB PATÍ MALGRAT GRUP ESCOBAR B",
+          "teamId": "12802",
+          "teamLogo": "/fecapa/images/logos_clubes/258_1.png",
+          "played": "4",
+          "points": "9",
+          "gf": "16",
+          "ga": "10",
+          "difference": "6",
+          "stats": {
+            "PTS": "9",
+            "PJ": "4",
+            "PG": "3",
+            "PE": "0",
+            "PP": "1",
+            "GF": "16",
+            "GC": "10",
+            "DIF": "6"
+          },
+          "shortTeam": "CPMB",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "3",
           "team": "CLUB PATÍ MALGRAT GRUP ESCOBAR A",
+          "teamId": "12803",
+          "teamLogo": "/fecapa/images/logos_clubes/258_1.png",
           "played": "2",
           "points": "6",
           "gf": "13",
@@ -37917,30 +37944,15 @@
             "GF": "13",
             "GC": "9",
             "DIF": "4"
-          }
-        },
-        {
-          "pos": "3",
-          "team": "CLUB PATÍ MALGRAT GRUP ESCOBAR B",
-          "played": "3",
-          "points": "6",
-          "gf": "11",
-          "ga": "7",
-          "difference": "4",
-          "stats": {
-            "PTS": "6",
-            "PJ": "3",
-            "PG": "2",
-            "PE": "0",
-            "PP": "1",
-            "GF": "11",
-            "GC": "7",
-            "DIF": "4"
-          }
+          },
+          "shortTeam": "CPA",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
           "pos": "4",
           "team": "METALL-LÒGIC FDCASSANENC",
+          "teamId": "12815",
+          "teamLogo": "/fecapa/images/logos_clubes/309.png",
           "played": "4",
           "points": "4",
           "gf": "14",
@@ -37955,30 +37967,38 @@
             "GF": "14",
             "GC": "13",
             "DIF": "1"
-          }
+          },
+          "shortTeam": "FDC",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
           "pos": "5",
           "team": "SHUM FRIT RAVICH",
-          "played": "1",
+          "teamId": "12841",
+          "teamLogo": "/fecapa/images/logos_clubes/320_1.gif",
+          "played": "2",
           "points": "3",
-          "gf": "2",
-          "ga": "1",
-          "difference": "1",
+          "gf": "5",
+          "ga": "6",
+          "difference": "-1",
           "stats": {
             "PTS": "3",
-            "PJ": "1",
+            "PJ": "2",
             "PG": "1",
             "PE": "0",
-            "PP": "0",
-            "GF": "2",
-            "GC": "1",
-            "DIF": "1"
-          }
+            "PP": "1",
+            "GF": "5",
+            "GC": "6",
+            "DIF": "-1"
+          },
+          "shortTeam": "SHUM",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
           "pos": "6",
           "team": "CH PALAFRUGELL",
+          "teamId": "12839",
+          "teamLogo": "/fecapa/images/logos_clubes/316.png",
           "played": "4",
           "points": "1",
           "gf": "9",
@@ -37994,12 +38014,14 @@
             "GC": "23",
             "DIF": "-14"
           },
-          "shortTeam": "CH PALAFRUGELL",
+          "shortTeam": "CHP",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
           "pos": "7",
           "team": "FARNERS",
+          "teamId": "12840",
+          "teamLogo": "/fecapa/images/logos_clubes/310_5.png",
           "played": "3",
           "points": "0",
           "gf": "9",
@@ -38015,7 +38037,7 @@
             "GC": "21",
             "DIF": "-12"
           },
-          "shortTeam": "FARNERS",
+          "shortTeam": "CLUB",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         }
       ]
@@ -47869,6 +47891,48 @@
       "group": "LCV MÀSTER 50",
       "team": "CLUB HOQUEI PREMIA B",
       "shortTeam": "HPBB"
+    },
+    {
+      "leagueId": "5062",
+      "group": "VETERANS GIRONA",
+      "team": "CH LLORET",
+      "shortTeam": "LLO"
+    },
+    {
+      "leagueId": "5062",
+      "group": "VETERANS GIRONA",
+      "team": "CLUB PATÍ MALGRAT GRUP ESCOBAR B",
+      "shortTeam": "CPMB"
+    },
+    {
+      "leagueId": "5062",
+      "group": "VETERANS GIRONA",
+      "team": "CLUB PATÍ MALGRAT GRUP ESCOBAR A",
+      "shortTeam": "CPA"
+    },
+    {
+      "leagueId": "5062",
+      "group": "VETERANS GIRONA",
+      "team": "METALL-LÒGIC FDCASSANENC",
+      "shortTeam": "FDC"
+    },
+    {
+      "leagueId": "5062",
+      "group": "VETERANS GIRONA",
+      "team": "SHUM FRIT RAVICH",
+      "shortTeam": "SHUM"
+    },
+    {
+      "leagueId": "5062",
+      "group": "VETERANS GIRONA",
+      "team": "CH PALAFRUGELL",
+      "shortTeam": "CHP"
+    },
+    {
+      "leagueId": "5062",
+      "group": "VETERANS GIRONA",
+      "team": "FARNERS",
+      "shortTeam": "CLUB"
     },
     {
       "leagueId": "5082",
