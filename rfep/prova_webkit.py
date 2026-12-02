@@ -141,11 +141,19 @@ async def calendar(p):
     rows=r['rows']
     for row in rows:
         if row.get('leagueId') and row['leagueId']!=LEAGUE:raise ValueError('Lliga fora de la prova')
+        # RFEP assigns the official match ID when the starting acta is created.
+        # Missing IDs on scheduled fixtures are normal, not rejected records.
+        scored=row.get('homeScore') is not None and row.get('awayScore') is not None
+        row['idpState']='available' if row.get('matchId') else ('review' if scored else 'pending_acta')
+        # Date/time can change. Preserve a separate fixture identity, never
+        # substitute this composite for the official RFEP matchId.
+        if row.get('leagueId') and row.get('round') and row.get('home') and row.get('away'):
+            row['fixtureKey']='RFEP:'+':'.join([str(row['leagueId']),standings.norm(row.get('competition','')),str(row['round']),standings.norm(row['home']),standings.norm(row['away'])])
     packet('agenda',rows)
     packet('calendari-descartats',r.get('discarded',[]))
-    packet('calendari-sense-id',[{k:x.get(k) for k in ('round','home','away','iso','time','officialDate','officialTime','scheduleConfirmed','leagueId')} for x in rows if not x.get('matchId')])
+    packet('calendari-sense-id',[{k:x.get(k) for k in ('round','home','away','iso','time','officialDate','officialTime','scheduleConfirmed','leagueId','idpState','fixtureKey')} for x in rows if not x.get('matchId')])
     packet('resultats',[x for x in rows if x.get('homeScore') is not None and x.get('awayScore') is not None])
-    return {'rows':len(rows),'withMatchId':sum(bool(x.get('matchId')) for x in rows),'scored':sum(x.get('homeScore') is not None and x.get('awayScore') is not None for x in rows),'invalid':r.get('invalid'),'provisional':r.get('provisional',0),'ambiguousIds':r.get('ambiguousIds')}
+    return {'rows':len(rows),'withMatchId':sum(bool(x.get('matchId')) for x in rows),'idpPendingActa':sum(x.get('idpState')=='pending_acta' for x in rows),'idpNeedsReview':sum(x.get('idpState')=='review' for x in rows),'scored':sum(x.get('homeScore') is not None and x.get('awayScore') is not None for x in rows),'invalid':r.get('invalid'),'provisional':r.get('provisional',0),'ambiguousIds':r.get('ambiguousIds')}
 
 async def live(p):
     r=await stable(p,adapt(matches.JS_DIRECTE),'',lambda x:bool(x.get('rows')) or (x.get('seasonText') and not x.get('errors')))
