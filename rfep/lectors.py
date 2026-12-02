@@ -75,11 +75,16 @@ JS_CALENDAR = r"""(league) => {
     const rawDate=T(node.querySelector('.sidgad-col-dia')),rawTime=T(node.querySelector('.sidgad-col-hora'));
     const officialDate=parsed(rawDate),officialTime=clock(rawTime);
     const empty=v=>!v||/^(?:[-–—]+|PENDIENTE|PENDENT|POR CONFIRMAR|A CONFIRMAR)$/i.test(v);
-    if(!home||!away||N(home)===N(away)||(!officialDate&&!empty(rawDate))||(!officialTime&&!empty(rawTime))){
-      invalid++;discarded.push({round,home,away,rawDate,rawTime,reason:!home||!away?'missing-team':N(home)===N(away)?'duplicate-team':!officialDate&&!empty(rawDate)?'unrecognized-date':'unrecognized-time'});continue;
+    if(!home||!away||N(home)===N(away)){
+      invalid++;discarded.push({round,home,away,rawDate,rawTime,reason:!home||!away?'missing-team':'duplicate-team'});continue;
     }
-    const date=officialDate||provisionalDates[round]||null;
+    const dateError=!officialDate&&!empty(rawDate),timeError=!officialTime&&!empty(rawTime);
+    // Only the specifically reviewed fixture gets an inferred year; all other
+    // invalid dates are retained with no invented official date.
+    const reviewedYearError=String(league)==='3568'&&round==='22'&&N(home)==='CE NOIA FREIXENET'&&N(away)==='ADISS HOCKEY RIVAS'&&rawDate==='03/04/2026';
+    const date=officialDate||(reviewedYearError?'2027-04-03':provisionalDates[round])||null;
     const time=officialTime||'00:00';
+    const scheduleIssue=dateError?'rfep-date-error':timeError?'rfep-time-error':!officialDate||!officialTime?'pending-schedule':null;
     const dateProvisional=!officialDate&&!!date;
     const timeProvisional=!officialTime;
     const scheduleConfirmed=!!officialDate&&!!officialTime;
@@ -130,7 +135,7 @@ JS_CALENDAR = r"""(league) => {
     const sc=score(T(node.querySelector('.sidgad-col-resultado')));
     const competition=phase||T(document.querySelector('.sidgad-calendario-fase'))||'';
     const status=T(node.querySelector('.sidgad-status-tag'));
-    rows.push({iso:date,time,home,away,competition,leagueId,matchId,round,officialDate:officialDate||null,officialTime:officialTime||null,dateProvisional,timeProvisional,scheduleConfirmed,
+    rows.push({iso:date,time,home,away,competition,leagueId,matchId,round,officialDate:officialDate||null,officialTime:officialTime||null,rawDate,rawTime,dateProvisional,timeProvisional,scheduleConfirmed,scheduleIssue,
       homeScore:sc[0],awayScore:sc[1],actaUrl,status,
       homeLogo,awayLogo,venue:T(node.querySelector('.sidgad-col-pista'))});
   }
@@ -145,13 +150,13 @@ JS_CALENDAR = r"""(league) => {
       const away=T(el.querySelector('.sidgad-visitante .sidgad-equipo-nombre'));
       const sub=T(el.querySelector('.sidgad-local .sidgad-equipo-sub'));
       const date=parsed(sub),time=clock(sub);
-      if(!home||!away||N(home)===N(away)||!date||!time){invalid++;continue;}
+      if(!home||!away||N(home)===N(away)){invalid++;discarded.push({home,away,rawDate:sub,reason:!home||!away?'missing-team':'duplicate-team'});continue;}
       const meta=idsFromFixture(el);
       if(meta.ambiguous)ambiguousIds++;
       if(meta.leagueId)leaguesFound.add(meta.leagueId);
       const sc=score(T(el.querySelector('.sidgad-resultado-texto')));
       const comp=T(el.closest('.sidgad-liga-grupo')?.querySelector('.sidgad-liga-header-separador'))||T(document.querySelector('h1,h2'));
-      rows.push({iso:date,time,home,away,competition:comp,leagueId:meta.leagueId,matchId:meta.matchId,
+      rows.push({iso:date||null,time:time||'00:00',home,away,competition:comp,leagueId:meta.leagueId,matchId:meta.matchId,officialDate:date||null,officialTime:time||null,rawDate:sub,rawTime:sub,dateProvisional:false,timeProvisional:!time,scheduleConfirmed:!!date&&!!time,scheduleIssue:date&&time?null:'pending-or-invalid-schedule',
         homeScore:sc[0],awayScore:sc[1],actaUrl:'',status:'',venue:''});
     }
   }
