@@ -104,7 +104,7 @@ def official_tables(tables):
             if norm(v) in ('COMPETICION','TEMPORADA','INSTALACION','LOCALIDAD','FECHA - HORA','JORNADA','ARBITRO 1','ARBITRO 2','ARBITRO AUXILIAR','CRONOMETRADOR'):
                 out['metadata'][norm(v)]=physical[j+1]
         labels=[norm(v) for v in row]
-        if side and 'APELLIDOS, NOMBRE' in labels and 'G' in labels and 'A' in labels:
+        if side and 'APELLIDOS, NOMBRE' in [norm(v) for v in physical] and 'G' in labels and 'A' in labels:
             aliases={'number':('Nº','N°','NÚM.','NUM'), 'startingFive':('5',),'goalkeeper':('P',),'captain':('C',),'name':('APELLIDOS, NOMBRE',),'goals':('G',),'assists':('A',)}
             cols={}
             for k,options in aliases.items():
