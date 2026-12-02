@@ -93,3 +93,23 @@ body main.app #standings-filters{margin-top:0}
 body main.app #standings-filters .zok-scope-switch{margin-bottom:0!important}
 body.zok-ui-detail #results-section > #zok-week-hero{margin:8px 0 10px!important}
 body main.app #jp-search-panel .section-head .overline{color:#ecf5ff}
+
+/* Selector CAT/ESP experimental. Tots els ajustos queden limitats a la capçalera admin. */
+html.zok-admin-device body main.app > .mast.zok-fed-preview .zok-fed-switch{display:inline-flex;align-items:center;gap:2px;flex:none;white-space:nowrap;margin-right:1px}
+html.zok-admin-device body main.app > .mast.zok-fed-preview .zok-fed-switch button{appearance:none;display:inline-grid;place-items:center;box-sizing:border-box;min-width:28px;height:29px;min-height:29px;padding:0 4px;border:1px solid #7597b0;border-radius:6px;background:#183d5b;color:#ecf5ff;font:inherit;font-size:10px;font-weight:800;line-height:1;cursor:pointer}
+html.zok-admin-device body main.app > .mast.zok-fed-preview .zok-fed-switch button[aria-pressed="true"]{background:#fbc252;border-color:#fbc252;color:#10283c}
+html.zok-admin-device body main.app > .mast.zok-fed-preview .zok-fed-switch button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+html:not(.zok-admin-device) .zok-fed-switch,html:not(.zok-admin-device) .zok-fed-preview-note,.zok-fed-preview-note[hidden]{display:none!important}
+html.zok-admin-device body main.app > .zok-fed-preview-note:not([hidden]){margin:0 0 8px;padding:7px 9px;border:1px solid #b68b49;border-radius:8px;color:#ffe1a1;background:#3a3325;font-size:11px;line-height:1.35}
+@media(max-width:470px){
+ html.zok-admin-device body main.app > .mast.zok-fed-preview .zok-favorites-top strong{display:none!important}
+ html.zok-admin-device body main.app > .mast.zok-fed-preview .zok-favorites-top{width:34px;min-width:34px;flex:0 0 34px;padding:0!important}
+ html.zok-admin-device body main.app > .mast.zok-fed-preview .zok-favorites-top span{font-size:23px}
+ html.zok-admin-device body main.app > .mast.zok-fed-preview .zok-header-actions{gap:3px!important}
+}
+@media(max-width:350px){
+ html.zok-admin-device body main.app > .mast.zok-fed-preview{padding-inline:6px!important;gap:3px!important}
+ html.zok-admin-device body main.app > .mast.zok-fed-preview .brand{font-size:17px!important}
+ html.zok-admin-device body main.app > .mast.zok-fed-preview .zok-fed-switch button{min-width:23px;padding:0 2px;font-size:9px}
+ html.zok-admin-device body main.app > .mast.zok-fed-preview :is(.zok-favorites-top,.zok-push-top,.zok-home-top){width:29px;min-width:29px;flex-basis:29px}
+}
