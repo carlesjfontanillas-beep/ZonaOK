@@ -1,0 +1,60 @@
+name: "ZonaOK - RFEP reconciliació offline"
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/zonaok-rfep-reconciliacio.yml'
+
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: rfep-reconciliacio-offline
+  cancel-in-progress: false
+
+jobs:
+  reconciliar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Descarregar només captures RFEP existents
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh run download 46932750170 --repo "$GITHUB_REPOSITORY" -n zonaok-rfep-bloc-1-intent-0 -D captures-rfep/1
+          gh run download 46932821971 --repo "$GITHUB_REPOSITORY" -n zonaok-rfep-bloc-2-intent-0 -D captures-rfep/2
+          gh run download 46932892995 --repo "$GITHUB_REPOSITORY" -n zonaok-rfep-bloc-3-intent-0 -D captures-rfep/3
+          gh run download 46933003854 --repo "$GITHUB_REPOSITORY" -n zonaok-rfep-bloc-4-intent-0 -D captures-rfep/4
+          gh run download 46933139804 --repo "$GITHUB_REPOSITORY" -n zonaok-rfep-bloc-6-intent-0 -D captures-rfep/6
+      - name: Reconciliar i validar sense accés a RFEP
+        run: |
+          python -m py_compile rfep/reconciliar_artifacts.py
+          python rfep/reconciliar_artifacts.py --input captures-rfep --output rfep-reconciliat
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('rfep-reconciliat')
+          d=json.loads((p/'rfep-diagnostic-reconciliacio.json').read_text())
+          assert d['networkRequests']==0
+          assert d['teams']==14 and d['verifiedDirectMatches']==14
+          assert d['agendaRows']==160 and d['players']==17
+          assert d['officialStatisticsViewValidated'] is False
+          assert 'CPV' in d['ambiguousAliases']
+          print('Validació de les captures: correcta.')
+          PY
+      - name: Guardar JSON de prova corregits
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zonaok-rfep-reconciliacio-offline
+          path: rfep-reconciliat/*.json
+          if-no-files-found: warn
+          retention-days: 7
