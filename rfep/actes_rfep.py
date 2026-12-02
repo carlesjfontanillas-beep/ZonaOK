@@ -100,7 +100,7 @@ def official_tables(tables, expected_teams=None):
             for v in tail:
                 if norm(v).startswith('TPOS MUERTOS'):break
                 team_parts.append(v)
-            joined=' '.join(team_parts)
+            joined=re.split(r'\bT(?:POS|IEMPOS)\s+MUERTOS\b',' '.join(team_parts),maxsplit=1,flags=re.I)[0].strip()
             match=re.fullmatch(r'(.+?)\s+(\d{1,3})',joined)
             if match:
                 name=match[1].strip(' :-')
@@ -167,8 +167,13 @@ def official_tables(tables, expected_teams=None):
         if powerplay_cols:
             item['powerPlay']=[{'group':group,'start':cell(row,j),'end':cell(row,k)} for group,j,k in powerplay_cols]
         out['rows'].append(item)
-    if not out['layoutDiagnostic']:
-        out['layoutDiagnostic']=[{'row':i,'cells':len(row),'spans':[(c.get('colspan',1),c.get('rowspan',1)) for c in row]} for i,row in enumerate(tables[0])][:60]
+    if not out['layoutDiagnostic'] or not out['rows']:
+        # Structural labels only: no license identifiers or raw player/staff text.
+        markers=('LOCAL','VISITANTE','APELLIDOS','NOMBRE','RESUMEN PARTIDO','Nº LICENCIA','TARJETAS','POWER PLAY','TPOS MUERTOS')
+        out['layoutRows']=[{'row':i,'cells':len(row),'spans':[(c.get('colspan',1),c.get('rowspan',1)) for c in row],
+          'markers':[[m for m in markers if re.search(r'(?<!\w)'+re.escape(m)+r'(?!\w)',norm(c.get('text')))] for c in row],
+          'expectedTeamCells':[[side for side,name in expected_teams.items() if name and norm(name) in norm(c.get('text'))] for c in row]}
+          for i,row in enumerate(tables[0])][:100]
     keys=[(r['side'],r['shirtNumber']) for r in out['rows']]
     out['validated']=bool(out['teams'].get('home',{}).get('name') and out['teams'].get('away',{}).get('name') and {r['side'] for r in out['rows']}=={'home','away'} and len(keys)==len(set(keys)))
     # A discrepancy is reported, not silently corrected (e.g. shootouts).
