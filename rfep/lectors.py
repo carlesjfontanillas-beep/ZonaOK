@@ -445,9 +445,22 @@ PROFILE_DIAG=r"""({league,team,season,matchTab=false})=>{
  const name=hero?.querySelector('.sidgad-player-name-compact');
  const scope=document.querySelector('.sidgad-player-overlay-body');
  if(!visible(hero)||!visible(name)||!t(name.innerText)||!visible(scope))return {ready:false};
- const bag=new Map(), matches=new Map(), labelCounts={};
+ const ficha=scope.querySelector('#sidgad-player-ficha');
+ const activeTab=ficha?.querySelector('[data-ficha-tab][aria-selected="true"]')?.getAttribute('data-ficha-tab')||'';
+ const first=t(hero.querySelector('.sidgad-player-pila')?.innerText);
+ const last=t(hero.querySelector('.sidgad-player-apellidos')?.innerText);
+ const clubImg=hero.querySelector('#sidgad-player-team-logo');
+ const identity={name:first&&last?first+' '+last:t(name.innerText),teamName:t(clubImg?.getAttribute('alt'))||t(hero.querySelector('.sidgad-player-team-name')?.innerText)};
+ try{
+   const u=new URL(clubImg?.getAttribute('src')||'',document.baseURI);
+   if(u.protocol==='https:'&&u.hostname==='sidgad.cloud'&&/^\/rfep\/images\/logos_clubes\/[a-z0-9][a-z0-9_-]*\.(?:png|gif)$/i.test(u.pathname))identity.teamLogo=u.href;
+ }catch{}
+ const selected=[...(ficha?.querySelectorAll('select')||[])].filter(visible).map(e=>({value:t(e.value),label:t(e.selectedOptions?.[0]?.textContent)}));
+ const competition=selected.length===1?selected[0]:null;
+ const leagueConfirmed=competition?.value===String(league)||null;
+ const bag=new Map(), matches=new Map(), labelCounts={}, rawCards={};
  const offer=(key,v)=>{if(v===null||v===undefined)return; if(!bag.has(key))bag.set(key,new Set());bag.get(key).add(v)};
- const labels={number:/^(?:dorsal|numero de dorsal|numero de camiseta|numero de samarreta)$/,position:/^(?:posicio|posicion|rol|demarcacio|demarcacion|tipus de jugador|tipo de jugador)$/,birthYear:/^(?:any de naixement|ano de nacimiento|data de naixement|fecha de nacimiento|naixement|nacimiento)$/,played:/^(?:pj|partits jugats|partidos jugados)$/,goals:/^(?:gols?|goles?|goles marcados|gols marcats)$/,yellowCards:/^(?:targetes grogues|tarjetas amarillas)$/,blueCards:/^(?:targetes blaves|tarjetas azules)$/,redCards:/^(?:targetes vermelles|tarjetas rojas)$/};
+ const labels={number:/^(?:dorsal|numero de dorsal|numero de camiseta|numero de samarreta)$/,position:/^(?:posicio|posicion|rol|demarcacio|demarcacion|tipus de jugador|tipo de jugador)$/,birthYear:/^(?:any de naixement|ano de nacimiento|data de naixement|fecha de nacimiento|naixement|nacimiento)$/,played:/^(?:pj|partits jugats|partidos jugados)$/,goals:/^(?:g|gols?|goles?|goles marcados|gols marcats)$/,assists:/^(?:a|as|assistencies|asistencias)$/,directFreeHits:/^(?:fd|faltas directas|faltes directes)$/,penalties:/^(?:pe|pen|penaltis|penals)$/,foulsCommitted:/^(?:f\s*[-–]?>|f\s*→|faltas cometidas|faltes comeses)$/,foulsReceived:/^(?:f\s*<[-–]?|f\s*←|faltas recibidas|faltes rebudes)$/,goalsAgainst:/^(?:goles encajados|gols encaixats)$/,saves:/^(?:paradas|aturades)$/,yellowCards:/^(?:ta|tg|targetes grogues|tarjetas amarillas)$/,blueCards:/^(?:tb|targetes blaves|tarjetas azules)$/,redCards:/^(?:tr|tv|targetes vermelles|tarjetas rojas)$/};
  const identify=x=>Object.keys(labels).find(k=>labels[k].test(norm(x).replace(/[:.]+$/,'').trim()));
  const position=v=>/^(?:porter[ae]?|portero|portera|guarda ?metas?|goalkeeper)$/.test(norm(v))?'goalkeeper':/^(?:jugador[ae]?|jugador[ae]? de pista|jugador[ae]? de campo|pista|campo|field player)$/.test(norm(v))?'field':null;
  function read(key,value){
@@ -485,6 +498,26 @@ PROFILE_DIAG=r"""({league,team,season,matchTab=false})=>{
    for(const attr of ['title','aria-label']){
      const v=t(el.getAttribute(attr)); const p=v.split(/:\s*/);
      if(p.length===2){const k=identify(p[0]);if(k)read(k,p[1]);}
+   }
+ }
+ // A summary card is an explicit label/value pair; accept only the two
+ // visible leaf texts of the same small container, never nearby free text.
+ // Preserve fractions such as FD 2/4 verbatim, without guessing their meaning.
+ if(ficha&&visible(ficha)&&activeTab==='resumen'){
+   const cardValues=new Map();
+   for(const e of ficha.querySelectorAll('div,article,li,section')){
+     if(!visible(e)||e.closest('table,select,[role="tablist"]'))continue;
+     const leaves=[...e.querySelectorAll('*')].filter(x=>visible(x)&&x.children.length===0&&t(x.innerText));
+     if(leaves.length!==2)continue;
+     const [label,value]=leaves.map(x=>t(x.innerText));
+     const k=identify(label);
+     if(!k||!['played','goals','assists','yellowCards','blueCards','redCards','directFreeHits','penalties','foulsCommitted','foulsReceived','goalsAgainst','saves'].includes(k)||! /^\d{1,5}(?:\s*\/\s*\d{1,5})?$/.test(value))continue;
+     if(!cardValues.has(k))cardValues.set(k,new Set());
+     cardValues.get(k).add(value);
+   }
+   for(const [k,values] of cardValues)if(values.size===1){
+     const value=[...values][0];rawCards[k]=value;
+     if(/^\d{1,5}$/.test(value))read(k,value);
    }
  }
  const tableInfo=[]; let matchTabLinkCount=0;
@@ -543,7 +576,7 @@ PROFILE_DIAG=r"""({league,team,season,matchTab=false})=>{
      else unclassifiedLabels++;
    }
  }
- const out={ready:true,discoveredLabels,unclassifiedLabels,matchTab,matchTabLinkCount,team:visible(hero.querySelector('.sidgad-player-team-name')),fields:{},matches:[...matches.values()],tableInfo,labelCounts,metaItems:hero.querySelectorAll('.sidgad-player-meta-item').length,roleTags:hero.querySelectorAll('.sidgad-player-tag-list>*').length,conflicts:0};
+ const out={ready:true,identity,activeTab,competition,leagueConfirmed,rawCards,discoveredLabels,unclassifiedLabels,matchTab,matchTabLinkCount,team:visible(hero.querySelector('.sidgad-player-team-name')),fields:{},matches:[...matches.values()],tableInfo,labelCounts,metaItems:hero.querySelectorAll('.sidgad-player-meta-item').length,roleTags:hero.querySelectorAll('.sidgad-player-tag-list>*').length,conflicts:0};
  for(const [k,v] of bag){if(v.size===1)out.fields[k]=[...v][0];else out.conflicts++;}
  return out;
 }"""
