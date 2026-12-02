@@ -165,7 +165,10 @@ async def act(p):
     official={}; incidents={}; events=[]
     # Click only explicit visible tabs within the current match modal.
     scope=p.locator('.sidgad-match-modal:visible')
-    for label,mode,selector in [(r'^(?:Acta|Acta oficial)
+    for label,mode,selector in [(r'^(?:Acta|Acta oficial)$','official','[aria-controls*="acta"]'),(r'^(?:Incidencias|Incidències|Cronología|Eventos)$','incidents','[aria-controls="sidgad-ficha-incidencias"]')]:
+        options=[x for x in await scope.locator(selector).all() if await x.is_visible()]
+        if len(options)!=1:
+            options=[x for x in await scope.get_by_text(re.compile(label,re.I),exact=True).all() if await x.is_visible()]
         if len(options)!=1:continue
         await options[0].click(timeout=5000)
         await p.wait_for_timeout(1800);guard(p)
