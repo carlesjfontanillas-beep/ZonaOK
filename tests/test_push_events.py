@@ -3,7 +3,7 @@ import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
-from zonaok_push_events import detect, scheduled_starts
+from zonaok_push_events import detect, scheduled_starts, revalidate_starts
 
 def catalog(*rows):
     return {"schema":"zonaok-partits-total-v1","season":"2026/2027","matches":list(rows)}
@@ -49,9 +49,20 @@ class PushEventsTests(unittest.TestCase):
         self.assertEqual(self.events([self.before],[dict(self.after,homeScore=None)]),[])
         self.now=datetime(2026,11,26,9,0,tzinfo=timezone.utc)
         self.assertEqual(self.events([self.before],[self.after]),[])
+    def test_stale_agenda_and_suspended_kickoff_blocked(self):
+        clock=datetime(2026,11,25,20,3,tzinfo=timezone.utc)
+        row=dict(self.before,competition="LCV MASTER 50")
+        self.assertEqual(scheduled_starts(catalog(row),now=clock),[])
+        fresh=dict(row,lastDirecteAt="2026-11-25T20:02:00Z")
+        events=scheduled_starts(catalog(fresh),now=clock)
+        self.assertEqual(len(events),1)
+        for suspended in (dict(fresh,status="SUSPÈS"),dict(fresh,time="00:00",status=""),dict(fresh,time="21:30"),dict(fresh,lastAgendaAt="2026-11-25T20:03:00Z")):
+            self.assertEqual(revalidate_starts(events,catalog(suspended),clock),[])
+        self.assertEqual(revalidate_starts(events,catalog(fresh),clock),events)
+        self.assertEqual(scheduled_starts(catalog(dict(fresh,lastDirecteAt="2026-11-25T19:59:00Z")),now=clock),[])
     def test_scheduled_start_today_only_and_cancelled(self):
         clock=datetime(2026,11,25,20,3,tzinfo=timezone.utc)
-        row=dict(self.before,leagueId="4786",matchId="123456",competition="INFANTIL OR")
+        row=dict(self.before,leagueId="4786",matchId="123456",competition="INFANTIL OR",lastDirecteAt="2026-11-25T20:01:00Z")
         ev=scheduled_starts(catalog(row),now=clock)
         self.assertEqual(len(ev),1)
         self.assertEqual(ev[0]['fixture']['startSource'],'Agenda')
