@@ -54,7 +54,7 @@ def scheduled_candidates(catalog):
     output=[]
     for r in rows:
         key=identity(r)
-        if not key or counts[key]!=1 or r.get("time")=="00:00" or EXCLUDED.search(norm(r.get("status"))) or norm(r.get("status")) in FINAL or valid_score(r):continue
+        if not key or counts[key]!=1 or r.get("time")=="00:00" or EXCLUDED.search(norm(r.get("status"))) or norm(r.get("status")) in FINAL or (valid_score(r) and norm(r.get("status")) not in LIVE):continue
         try:start=datetime.strptime(r["iso"]+" "+r["time"],"%Y-%m-%d %H:%M").replace(tzinfo=MADRID)
         except (ValueError,TypeError,KeyError):continue
         stable=(str(r.get("leagueId") or ""),str(r.get("matchId") or ""))
@@ -66,7 +66,7 @@ def scheduled_candidates(catalog):
 
 def confirmed_kickoff(row, start, now):
     """Fail closed: a saved agenda or a morning plan never proves kickoff."""
-    if row.get("time")=="00:00" or EXCLUDED.search(norm(row.get("status"))) or norm(row.get("status")) in FINAL or valid_score(row):
+    if row.get("time")=="00:00" or EXCLUDED.search(norm(row.get("status"))) or norm(row.get("status")) in FINAL or (valid_score(row) and norm(row.get("status")) not in LIVE):
         return False
     seen=observed(row)
     if not seen or not start<=seen<=now or now-seen>timedelta(minutes=10):
