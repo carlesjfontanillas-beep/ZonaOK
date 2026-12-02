@@ -180,25 +180,29 @@ async def profile(p):
     views={'initial':base}
     for key,pattern in [('summary',r'^(?:Resum|Resumen|Estadísticas individuales|Estadísticas|Summary)$'),('matches',r'^(?:Partits|Partidos|Matches)(?:\s*\(\d+\))?$')]:
         if await scope.count()!=1:break
-        options=[]
+        tab='resumen' if key=='summary' else 'partidos'
+        options=[x for x in await scope.locator('#sidgad-player-ficha [data-ficha-tab="'+tab+'"]').all() if await x.is_visible()]
         for role in ('tab','button','link'):
+            if len(options)==1:break
             options=[x for x in await scope.get_by_role(role,name=re.compile(pattern,re.I)).all() if await x.is_visible()]
             if len(options)==1:break
         if len(options)!=1:continue
         await options[0].click(timeout=5000)
         await p.wait_for_timeout(1800);guard(p)
         try:
-            views[key]=await stable(p,js,{**args,'matchTab':key=='matches'},lambda x:x.get('ready'))
+            views[key]=await stable(p,js,{**args,'matchTab':key=='matches'},lambda x:x.get('ready') and x.get('activeTab')==tab)
         except RuntimeError:
             guard(p)
     summary=views.get('summary',base)
-    sports={k:v for k,v in summary.get('fields',{}).items() if k!='birthYear'}
-    links=views.get('matches',summary).get('matches',[])
+    confirmed=summary.get('leagueConfirmed') is True and summary.get('activeTab')=='resumen'
+    sports={k:v for k,v in summary.get('fields',{}).items() if k!='birthYear'} if confirmed else {}
+    links=views.get('matches',{}).get('matches',[])
+    validated=confirmed and bool(sports or summary.get('rawCards'))
     structure=await p.evaluate("""() => {const root=document.querySelector('.sidgad-player-overlay-shell,.sidgad-player-overlay-body');if(!root)return {};return {classes:[...new Set([...root.querySelectorAll('[class*="sidgad-player"]')].flatMap(e=>[...e.classList]))].slice(0,100),controls:[...root.querySelectorAll('[role="tab"],button[aria-controls],button[class*="tab"]')].map(e=>({label:(e.getAttribute('aria-label')||e.innerText||'').trim().slice(0,70),controls:e.getAttribute('aria-controls'),className:e.className})),tables:root.querySelectorAll('table').length}}""")
     guard(p)
-    packet('jugadors',[{'playerId':PLAYER,'teamId':TEAM,'leagueId':LEAGUE,'sports':sports,'matches':links,'profileValidated':bool(sports or links)}])
-    packet('jugadors-diagnostic',[{'views':{k:{'fields':sorted(x.get('fields',{})),'tableInfo':x.get('tableInfo',[]),'labels':x.get('discoveredLabels',{}),'matches':len(x.get('matches',[]))} for k,x in views.items()},'structure':structure}])
-    return {'fields':sorted(sports),'matchLinks':len(links),'validated':bool(sports or links)}
+    packet('jugadors',[{'playerId':PLAYER,'teamId':TEAM,'leagueId':LEAGUE,'identity':summary.get('identity',{}),'competition':summary.get('competition'),'sports':sports,'rawCards':summary.get('rawCards',{}) if confirmed else {},'matches':links,'profileValidated':validated}])
+    packet('jugadors-diagnostic',[{'views':{k:{'fields':sorted(x.get('fields',{})),'activeTab':x.get('activeTab'),'competition':x.get('competition'),'leagueConfirmed':x.get('leagueConfirmed'),'cardFields':sorted(x.get('rawCards',{})),'tableInfo':x.get('tableInfo',[]),'labels':x.get('discoveredLabels',{}),'matches':len(x.get('matches',[]))} for k,x in views.items()},'structure':structure}])
+    return {'fields':sorted(sports),'matchLinks':len(links),'validated':validated}
 
 async def act(p):
     args={'league':LEAGUE,'match':MATCH}
