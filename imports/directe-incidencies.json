@@ -42,7 +42,7 @@
         "home": "CPV",
         "away": "CPF",
         "homeScore": 1,
-        "awayScore": 3,
+        "awayScore": 4,
         "homeLogo": "",
         "awayLogo": "",
         "leagueId": "",
@@ -70,7 +70,7 @@
         "home": "CPV",
         "away": "IHC",
         "homeScore": 1,
-        "awayScore": 3,
+        "awayScore": 4,
         "homeLogo": "",
         "awayLogo": "",
         "leagueId": "",
@@ -146,19 +146,8 @@
       ]
     }
   ],
-  "stateRegistered": 1,
-  "stateRegistrationDetails": [
-    {
-      "iso": "2026-12-02",
-      "time": "20:30",
-      "competition": "OK LIGA MASCULINA",
-      "home": "HCL",
-      "away": "REUS",
-      "homeScore": 3,
-      "awayScore": 2,
-      "identityPending": []
-    }
-  ],
+  "stateRegistered": 0,
+  "stateRegistrationDetails": [],
   "legacyActes": 6352,
   "resultsLast7Days": 683
 }
