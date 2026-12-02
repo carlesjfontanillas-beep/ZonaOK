@@ -107,11 +107,21 @@ async def classification(p):
     finally:
         await p.set_viewport_size({'width':1360,'height':980})
     guard(p)
+    # Use only explicit club names and logos in the already-loaded RFEP catalogue.
+    catalogue=await p.evaluate(matches.JS_CLUB_LOGOS,SEASON)
+    guard(p)
+    by_name={standings.norm(k):v for k,v in catalogue.items()}
+    catalogue_recovered=0
     comps={}; clubs=[]; pairs=[]
     for group in groups:
         name=group['name']; key=LEAGUE+':'+standings.slug(name)
         for row in group['rows']:
             if row.get('shortTeamSource'):row['shortTeamSource']=row['shortTeamSource'].replace('FECAPA','RFEP')
+            crest=by_name.get(standings.norm(row['team']))
+            if not row.get('teamLogo') and crest:
+                row['teamLogo']=crest
+                row['logoSource']='RFEP-cataleg-nom-explicit'
+                catalogue_recovered+=1
             club={'team':row['team'],'leagueId':LEAGUE,'group':name}
             for k in ('teamId','teamLogo','shortTeam'): 
                 if row.get(k):club[k]=row[k]
@@ -120,9 +130,10 @@ async def classification(p):
         comps[key]={'name':name,'category':standings.category_name(name),'competition':standings.competition_name(name),'leagueId':LEAGUE,'url':p.url,'capturedAt':STAMP,'standingsAt':STAMP,'standings':group['rows']}
     write('classificacions',{'schema':'zonaok-classificacions-v2','source':'RFEP','capturedAt':STAMP,'competitions':comps})
     packet('clubs',clubs)
+    packet('cataleg-escuts',[{'team':k,'teamLogo':v} for k,v in catalogue.items()],seasonId=SEASON)
     packet('sigles',pairs)
     missing=sum('SAN' not in x['stats'] for g in groups for x in g['rows'])
-    return {'groups':len(groups),'teams':len(clubs),'verifiedAliases':aliases,'logos':sum(bool(x.get('teamLogo')) for x in clubs),'missingSAN':missing}
+    return {'groups':len(groups),'teams':len(clubs),'verifiedAliases':aliases,'logos':sum(bool(x.get('teamLogo')) for x in clubs),'missingSAN':missing,'catalogueLogos':len(catalogue),'catalogueLogosRecovered':catalogue_recovered}
 
 async def calendar(p):
     r=await stable(p,adapt(matches.JS_CALENDAR),LEAGUE,lambda x:bool(x.get('rows')))
