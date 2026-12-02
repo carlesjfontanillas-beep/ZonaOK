@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       block:
-        description: 'Bloc RFEP (1–7)'
+        description: 'Bloc RFEP (1–6; estadístiques 7 suspeses pel 403)'
         required: true
         default: 1
         type: number
@@ -14,6 +14,13 @@ on:
         required: true
         default: 0
         type: number
+      mode:
+        description: 'Seqüència RFEP'
+        type: choice
+        options:
+          - correccions
+          - completa-sense-estadistiques
+        default: correccions
       chain:
         description: 'Identificador de la cadena RFEP (buit per començar)'
         required: false
@@ -27,7 +34,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: rfep-chain-${{ inputs.chain || github.run_id }}
+  group: rfep-chain-unique
   cancel-in-progress: false
 
 jobs:
@@ -48,6 +55,8 @@ jobs:
       - name: Comprovar sintaxi RFEP i instal·lar WebKit
         run: |
           python -m py_compile rfep/prova_webkit.py rfep/lectors.py
+          python rfep/test_escuts.py
+          python rfep/test_calendari.py
           python -m pip install 'playwright>=1.55,<2' 'jsonschema>=4.23,<5'
           python -m playwright install --with-deps webkit
       - name: Importar bloc RFEP (95 segons de navegació)
@@ -56,6 +65,7 @@ jobs:
         env:
           ZONAOK_BROWSER: webkit
           RFEP_OUTPUT: rfep-prova
+          RFEP_MODE: ${{ inputs.mode || 'correccions' }}
           RFEP_BLOCK: ${{ inputs.block || 1 }}
           RFEP_RETRY: ${{ inputs.retry || 0 }}
           RFEP_BUDGET_SECONDS: '95'
@@ -85,12 +95,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           CHAIN: ${{ inputs.chain || github.run_id }}
+          MODE: ${{ inputs.mode || 'correccions' }}
           NEXT_BLOCK: ${{ needs.importar.outputs.next_block }}
           NEXT_RETRY: ${{ needs.importar.outputs.next_retry }}
         shell: bash
         run: |
           set -euo pipefail
           [[ "$CHAIN" =~ ^[0-9]+$ ]]
-          [[ "$NEXT_BLOCK" =~ ^[1-7]$ ]]
+          [[ "$NEXT_BLOCK" =~ ^[1-6]$ ]]
+          [[ "$MODE" == correccions || "$MODE" == completa-sense-estadistiques ]]
           [[ "$NEXT_RETRY" =~ ^[01]$ ]]
-          gh workflow run zonaok-rfep-proves.yml --repo "$GITHUB_REPOSITORY" --ref main -f block="$NEXT_BLOCK" -f retry="$NEXT_RETRY" -f chain="$CHAIN"
+          gh workflow run zonaok-rfep-proves.yml --repo "$GITHUB_REPOSITORY" --ref main -f block="$NEXT_BLOCK" -f retry="$NEXT_RETRY" -f chain="$CHAIN" -f mode="$MODE"
