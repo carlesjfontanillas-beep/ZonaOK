@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-02T20:42:47.558532+00:00",
+  "capturedAt": "2026-12-02T21:26:03.721405+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -1190,8 +1190,8 @@
       "category": "1ª CATALANA",
       "competition": "1ª CATALANA",
       "leagueId": "4776",
-      "capturedAt": "2026-12-01T20:34:55.059484+00:00",
-      "standingsAt": "2026-12-01T20:34:55.059484+00:00",
+      "capturedAt": "2026-12-02T21:26:03.721405+00:00",
+      "standingsAt": "2026-12-02T21:26:03.721405+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4776&vista=clasificaciones",
       "standings": [
         {
@@ -1219,6 +1219,29 @@
         },
         {
           "pos": "2",
+          "team": "HCSENTMENAT",
+          "teamId": "11587",
+          "teamLogo": "/fecapa/images/logos_clubes/292_1.png",
+          "played": "11",
+          "points": "23",
+          "gf": "56",
+          "ga": "35",
+          "difference": "21",
+          "stats": {
+            "PTS": "23",
+            "PJ": "11",
+            "PG": "7",
+            "PE": "2",
+            "PP": "2",
+            "GF": "56",
+            "GC": "35",
+            "DIF": "21"
+          },
+          "shortTeam": "HCS",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "3",
           "team": "CLUB PATI CALAFELL",
           "teamId": "12493",
           "teamLogo": "/fecapa/images/logos_clubes/322.png",
@@ -1238,29 +1261,6 @@
             "DIF": "10"
           },
           "shortTeam": "CPC",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "3",
-          "team": "HCSENTMENAT",
-          "teamId": "11587",
-          "teamLogo": "/fecapa/images/logos_clubes/292_1.png",
-          "played": "10",
-          "points": "20",
-          "gf": "52",
-          "ga": "35",
-          "difference": "17",
-          "stats": {
-            "PTS": "20",
-            "PJ": "10",
-            "PG": "6",
-            "PE": "2",
-            "PP": "2",
-            "GF": "52",
-            "GC": "35",
-            "DIF": "17"
-          },
-          "shortTeam": "HCS",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -1314,20 +1314,20 @@
           "team": "CH LLORET FITEL NETWORK",
           "teamId": "11192",
           "teamLogo": "/fecapa/images/logos_clubes/313_1.png",
-          "played": "10",
+          "played": "11",
           "points": "17",
           "gf": "40",
-          "ga": "24",
-          "difference": "16",
+          "ga": "28",
+          "difference": "12",
           "stats": {
             "PTS": "17",
-            "PJ": "10",
+            "PJ": "11",
             "PG": "5",
             "PE": "2",
-            "PP": "3",
+            "PP": "4",
             "GF": "40",
-            "GC": "24",
-            "DIF": "16"
+            "GC": "28",
+            "DIF": "12"
           },
           "shortTeam": "LLO",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -38957,14 +38957,14 @@
     {
       "leagueId": "4776",
       "group": "1ª CATALANA GRUP B",
-      "team": "CLUB PATI CALAFELL",
-      "shortTeam": "CPC"
+      "team": "HCSENTMENAT",
+      "shortTeam": "HCS"
     },
     {
       "leagueId": "4776",
       "group": "1ª CATALANA GRUP B",
-      "team": "HCSENTMENAT",
-      "shortTeam": "HCS"
+      "team": "CLUB PATI CALAFELL",
+      "shortTeam": "CPC"
     },
     {
       "leagueId": "4776",
