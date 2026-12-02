@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Public fixture-only plan, local Madrid 10:00 to next 10:00. No delivery."""
+"""Public fixture-only plan, local Madrid 08:00 to next 08:00. No delivery."""
 import argparse,json
 from pathlib import Path
 from datetime import datetime,timedelta,timezone
@@ -7,7 +7,7 @@ from zonaok_push_events import MADRID,scheduled_candidates
 
 def build_plan(catalog, now):
     local=now.astimezone(MADRID)
-    start=local.replace(hour=10,minute=0,second=0,microsecond=0)
+    start=local.replace(hour=8,minute=0,second=0,microsecond=0)
     if local<start:start-=timedelta(days=1)
     end=start+timedelta(days=1)
     events=[]
