@@ -433152,7 +433152,7 @@
     "4779|148201": {
       "status": "pending",
       "fingerprint": "[4,5,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148201\"]",
-      "checkedAt": "2026-12-02T21:27:20.230853+00:00",
+      "checkedAt": "2026-12-02T21:56:15.210716+00:00",
       "statsAttemptRevision": 4
     },
     "4779|148202": {
@@ -433311,7 +433311,7 @@
     "4779|148204": {
       "status": "pending",
       "fingerprint": "[1,10,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148204\"]",
-      "checkedAt": "2026-12-02T21:27:28.870249+00:00",
+      "checkedAt": "2026-12-02T21:56:24.028486+00:00",
       "statsAttemptRevision": 4,
       "details": {
         "source": "FECAPA",
@@ -480406,6 +480406,112 @@
         "officialFouls": {
           "home": 0,
           "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4774|146526": {
+      "status": "verified",
+      "fingerprint": "[3,2,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4774&vista=calendar&partido=146526\"]",
+      "checkedAt": "2026-12-02T21:56:15.210677+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "3",
+            "away": "2"
+          },
+          "FALTES": {
+            "home": "12",
+            "away": "10"
+          },
+          "TARGETES BLAVES": {
+            "home": "1",
+            "away": "1"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 12,
+          "away": 10
+        },
+        "header": {
+          "competition": "NACIONAL CATALANA MASCULINA",
+          "season": "2026/2027",
+          "venue": "CAMPUS DE MUNDET UB",
+          "dateTime": "02/12/2026 - 21:00",
+          "round": "JORNADA 11",
+          "referee1": "ALGARRA DIAZ, DAVID",
+          "referee2": "PITARCH MONSERRAT, JOSEP",
+          "timekeeper": "CALVO MACIA, JAIME",
+          "rinkDelegate": "ORUS MACULET, JORDI"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "MIR GARCIA, DIEGO EDGARDO"
+            },
+            {
+              "role": "Delegat",
+              "name": "SALDES BARBERÁ, IGNACIO JOSÉ"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "BLANCO GARCIA, JAVIER"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "TORRA CULLARE, EUGENI"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "ARCAS SÁNCHEZ, XAVIER"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "FREIXEDES VALVERDE, CARLES"
+            },
+            {
+              "role": "2n entrenador",
+              "name": "HILL PLANAS, LLUIS"
+            },
+            {
+              "role": "Delegat",
+              "name": "VALLÈS ESTEVE, TON"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "REVERTÉ NAHARRO, POL"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "1",
+            "score": "2-0",
+            "fouls": "6-4"
+          },
+          {
+            "period": "2",
+            "score": "1-2",
+            "fouls": "6-6"
+          },
+          {
+            "period": "TOTAL",
+            "score": "3-2",
+            "fouls": "12-10"
+          }
+        ],
+        "officialFouls": {
+          "home": 12,
+          "away": 10
         }
       },
       "statsRevision": 4

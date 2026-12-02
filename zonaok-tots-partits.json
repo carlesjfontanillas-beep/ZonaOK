@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-02T21:57:56Z",
+  "updatedAt": "2026-12-02T21:59:09Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-02T06:29:29Z",
@@ -156120,9 +156120,9 @@
       "venue": "CAMPUS DE MUNDET UB",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "146526",
+      "leagueId": "4774",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4774&vista=calendar&partido=146526",
       "status": "FINAL",
       "round": "",
       "homeScore": 3,
@@ -156133,7 +156133,9 @@
       "directeUpdatedAt": "2026-12-02T21:57:51Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-02T21:57:51Z",
-      "finalDetectedAt": "2026-12-02T21:52:49Z"
+      "finalDetectedAt": "2026-12-02T21:52:49Z",
+      "actaCheckedAt": "2026-12-02T21:56:15.210677+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-12-02",
@@ -283647,8 +283649,8 @@
   "stats": {
     "total": 12218,
     "withScores": 6420,
-    "withActaLinks": 6353,
-    "verifiedActes": 6268
+    "withActaLinks": 6354,
+    "verifiedActes": 6269
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
