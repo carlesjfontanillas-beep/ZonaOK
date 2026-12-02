@@ -13,7 +13,7 @@
         "competition": "OK LIGA IBERDROLA",
         "home": "TEL",
         "away": "CCH",
-        "homeScore": 3,
+        "homeScore": 4,
         "awayScore": 3,
         "homeLogo": "",
         "awayLogo": "",
@@ -67,13 +67,13 @@
         "competition": "OK LIGA MASCULINA",
         "home": "CPC",
         "away": "BAR",
-        "homeScore": null,
-        "awayScore": null,
+        "homeScore": 0,
+        "awayScore": 0,
         "homeLogo": "",
         "awayLogo": "",
         "leagueId": "",
         "matchId": "",
-        "status": "SENSE COMENÇAR"
+        "status": "EN JOC"
       },
       "sameTimeCandidates": []
     },
@@ -91,7 +91,7 @@
         "awayLogo": "",
         "leagueId": "",
         "matchId": "",
-        "status": "SENSE COMENÇAR"
+        "status": "SIN COMENZAR"
       },
       "sameTimeCandidates": []
     }
