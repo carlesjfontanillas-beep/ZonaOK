@@ -293,7 +293,7 @@
       'Darrers 7 dies · Partits finalitzats';
     syncMissingActa();
     if(!periodLoaded)return;
-    matches = rowsInPeriod(loadedRows, activePeriod);
+    matches = rowsInPeriod(loadedRows.filter(r=>window.ZonaOKFederacions?.allowRow(r)!==false), activePeriod);
     updateClubOptions();
     updateCategoryOptions();
     renderCards();
@@ -712,7 +712,7 @@
       const minute=madridTimeKey(new Date());
       if(periodLoaded && minute!==lastMinute){
         lastMinute=minute;
-        const next=rowsInPeriod(loadedRows,activePeriod);
+        const next=rowsInPeriod(loadedRows.filter(r=>window.ZonaOKFederacions?.allowRow(r)!==false),activePeriod);
         if(next.length!==matches.length || next.some((row,i)=>row!==matches[i]))selectPeriod(activePeriod);
       }
       if(Date.now()-lastRead>=300000 && !pendingLoad){lastRead=Date.now();void openResults(true);}

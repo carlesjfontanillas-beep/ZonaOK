@@ -25,7 +25,7 @@ function applyOrder(host){
  const ordered=list.slice().sort((a,b)=>(rank.get(a.dataset.navOrderId)??Infinity)-(rank.get(b.dataset.navOrderId)??Infinity));
  if(ordered.some((b,i)=>b!==list[i]))ordered.forEach(b=>host.append(b));
 }
-function saveOrder(host){try{localStorage.setItem(ORDER_KEY,JSON.stringify(buttons(host).map(b=>b.dataset.navOrderId)))}catch{}}
+function saveOrder(host){try{const visible=buttons(host).map(b=>b.dataset.navOrderId),set=new Set(visible),old=orderRead();let i=0;const merged=old.map(id=>set.has(id)?visible[i++]:id);merged.push(...visible.slice(i));localStorage.setItem(ORDER_KEY,JSON.stringify(merged))}catch{}}
 function bindOrder(host){
  if(bindings.has(host))return bindings.get(host);
  if(!document.getElementById('zok-nav-order-style')){
@@ -112,8 +112,9 @@ function render(host,s=state()){
   const small=document.createElement('small');small.textContent=sub;
   b.append(icon,strong,small);host.append(b);
  };
- (s.clubs||[]).forEach((name,i)=>add('favclub'+(i+1),name,'Setmana',logoFor(name)||'',false,'','','club:'+name));
- (s.teams||[]).forEach((id,i)=>{const f=teamFromId(id,s);if(!f)return;const child=String(s.teamNames?.[id]||'').trim(),playerName=child||String(f.name||f.team).trim(),initial=Array.from(playerName)[0]?.toLocaleUpperCase('ca')||'';add('favteam'+(i+1),playerName||((f.name||f.team)+' · '+f.category),child?'Temporada':f.category,'',true,initial,s.teamColors?.[id]||'','team:'+id)});
+ const F=window.ZonaOKFederacions,scope=F?.mode||'all',raw=window.ZonaOKFullAgendaRows||rows;
+ (s.clubs||[]).forEach((name,i)=>{if(F?.clubAllowed(name,scope,raw)===false)return;add('favclub'+(i+1),name,'Setmana',logoFor(name)||'',false,'','','club:'+name)});
+ (s.teams||[]).forEach((id,i)=>{const f=teamFromId(id,s);if(!f||F?.teamAllowed(id,scope)===false)return;const child=String(s.teamNames?.[id]||'').trim(),playerName=child||String(f.name||f.team).trim(),initial=Array.from(playerName)[0]?.toLocaleUpperCase('ca')||'';add('favteam'+(i+1),playerName||((f.name||f.team)+' · '+f.category),child?'Temporada':f.category,'',true,initial,s.teamColors?.[id]||'','team:'+id)});
  applyOrder(host);
 
 }

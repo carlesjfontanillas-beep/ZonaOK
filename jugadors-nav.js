@@ -9,7 +9,7 @@ function playerPageNav(){
  const bar=$('.zok-jp-bottom'),host=$('#zok-nav-favorites');if(!bar||!host)return;
  function render(){window.ZonaOKSharedNav.render(host)}
  render();void window.ZonaOKSharedNav.loadLogos().then(render);
- window.addEventListener('pageshow',render);window.addEventListener('storage',e=>{if(e.key==='ZONAOK_FAVORITS_V1'||e.key===null)render()});
+ window.addEventListener('zonaok:federacio-dades',render);window.addEventListener('pageshow',render);window.addEventListener('storage',e=>{if(e.key==='ZONAOK_FAVORITS_V1'||e.key===null)render()});
  bar.addEventListener('click',e=>{const b=e.target.closest('button[data-destination],button[data-tab]');if(b)go(b.dataset.destination||b.dataset.tab)});
 }
 function mount(){

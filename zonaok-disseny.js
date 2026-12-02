@@ -25,7 +25,7 @@ function mount(){
  }
  nav.append(scroll,divider,fixed);document.body.append(nav);
  const render=()=>window.ZonaOKSharedNav?.render(host);
- render();window.addEventListener('zonaok:favorites-updated',render);window.addEventListener('storage',render);window.addEventListener('pageshow',render);
+ render();void window.ZonaOKSharedNav?.loadLogos().then(render);window.addEventListener('zonaok:federacio-dades',render);window.addEventListener('zonaok:favorites-updated',render);window.addEventListener('storage',render);window.addEventListener('pageshow',render);
  document.addEventListener('change',e=>{if(e.target.matches('input[type="checkbox"],input[type="color"],input.zok-favorite-child-name'))requestAnimationFrame(render)});
  nav.addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(b)go(b.dataset.tab)});
 }
