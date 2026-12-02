@@ -354,7 +354,9 @@ JS_DIRECTE = r"""(territory) => {
     // Real NC live cards use sidgad-estado-directo, not the preview/final tag.
     // Only explicit official period/interval states are treated as live.
     const liveState=T(el.querySelector('.sidgad-estado-directo'));
-    const status=/^(PERIODE [12]|PERIODO [12]|DESCANS|DESCANSO)$/.test(N(liveState))?'EN JOC':(T(el.querySelector('.sidgad-status-tag'))||liveState);
+    const tag=T(el.querySelector('.sidgad-status-tag'));
+    const suspended=[tag,liveState,raw].find(v=>/AJORN|APLAZ|SUSP|CANCEL|ANUL/i.test(N(v)));
+    const status=suspended||(/^(PERIODE [12]|PERIODO [12]|DESCANS|DESCANSO)$/.test(N(liveState))?'EN JOC':(tag||liveState));
     rows.push({iso,time:dt[3].padStart(2,'0')+':'+dt[4],competition,home,away,
       homeScore:sm?+sm[1]:null,awayScore:sm?+sm[2]:null,
       homeLogo:logo(h),awayLogo:logo(a),matchId,leagueId,actaUrl,venue:'',
@@ -1467,12 +1469,22 @@ def competition_compatible(left,right):
     return (base(a)==b or base(b)==a or (base(a)==base(b) and (a==base(a) or b==base(b))))
 
 
+def direct_schedule_hold(r):
+    # Explicit suspension or the federation's unplayed midnight placeholder.
+    # This is schedule metadata, not a result or proof that a match started.
+    return (not score_tuple(r) and
+            (bool(re.search(r'AJORN|APLAZ|SUSP|CANCEL|ANUL|HORARI PENDENT',norm(r.get('status'))))
+             or r.get('time')=='00:00'))
+
+
 def direct_live_window(r,now=None):
     now=(now or datetime.now(ZoneInfo('Europe/Madrid'))).astimezone(ZoneInfo('Europe/Madrid'))
     try:
         start=datetime.strptime(f"{r.get('iso','')} {r.get('time','')}",'%Y-%m-%d %H:%M').replace(tzinfo=ZoneInfo('Europe/Madrid'))
     except (ValueError,TypeError):return False
     status=clean(r.get('status'))
+    if direct_schedule_hold(r):
+        return now.date()-timedelta(days=LOOKBACK_DAYS)<=start.date()<=now.date()+timedelta(days=1)
     if re.search(r'AJORN|APLAZ|SUSP[EÈ]|SUSPEND|CANCEL|ANUL',status,re.I):return False
     if start.date()==now.date():
         return now-start>=-timedelta(minutes=30)
@@ -1530,6 +1542,21 @@ def match_index(rows,incoming,mode,alias_index=None,standing_aliases=None):
                      and all(scoped_team_equivalent(r.get(side),incoming.get(side),clean(r.get('leagueId')) or lid,group_alias_pairs(r.get('competition'),clean(r.get('leagueId')) or lid) or pairs) for side in ('home','away'))]
             if len(aliases)==1:return aliases[0]
             if len(aliases)>1:return None
+    if mode=='directe' and not candidates and direct_schedule_hold(incoming):
+        # The clock may have changed to 00:00. Never choose by one club or
+        # by a fuzzy competition alone; require same date and exact group,
+        # both team names/official group aliases, and unique fixture.
+        pairs=catalog_scoped_aliases() if standing_aliases is None else standing_aliases
+        holds=[]
+        for i,r in enumerate(rows):
+            if not compatible_id(r) or r.get('iso')!=incoming.get('iso') or norm(r.get('competition'))!=norm(incoming.get('competition')):continue
+            league=clean(r.get('leagueId')) or lid
+            gp=group_alias_pairs(r.get('competition'),league) or pairs
+            if any(official_logo_id(r.get(side+'Logo')) and official_logo_id(incoming.get(side+'Logo')) and official_logo_id(r.get(side+'Logo'))!=official_logo_id(incoming.get(side+'Logo')) for side in ('home','away')):continue
+            if all(norm(r.get(side))==norm(incoming.get(side)) or scoped_team_equivalent(r.get(side),incoming.get(side),league,gp) for side in ('home','away')):
+                holds.append(i)
+        if len(holds)==1:return holds[0]
+        if len(holds)>1:return None
     if mode=='directe' and not candidates:
         pairs=catalog_scoped_aliases() if standing_aliases is None else standing_aliases
         def evidence(r,side):
@@ -1708,13 +1735,31 @@ def merge_unified(packet,previous,mode):
                 old['homeScore']=r['homeScore'];old['awayScore']=r['awayScore']
                 old['scoreSource']='Agenda';old['scoreUpdatedAt']=packet['capturedAt']
             # Agenda és autoritat per ajornaments/cancel·lacions i reprogramacions.
-            excluded=lambda x:bool(re.search(r'AJORN|APLAZ|SUSP[EÈ]|SUSPEND|CANCEL|ANUL',clean(x),re.I))
+            excluded=lambda x:bool(re.search(r'AJORN|APLAZ|SUSP[EÈ]|SUSPEND|CANCEL|ANUL|HORARI PENDENT',clean(x),re.I))
             old_final=bool(re.search(r'\b(FINAL|FINALITZAT|FINALIZADO|ACABAT|ACABADO|FINISHED|FULL TIME)\b',clean(old.get('status')),re.I)) and score_tuple(old)
             if r.get('status') and not old_final and (excluded(r['status']) or excluded(old.get('status')) or not (old.get('lastDirecteAt') or old.get('directeUpdatedAt'))):
                 old['status']=r['status']
         else:
+            # Official suspensions and the 00:00 placeholder invalidate an
+            # old kickoff, but cannot overwrite completed/started fixtures.
+            if direct_schedule_hold(r):
+                if score_tuple(old) or old.get('actaState')=='available' or re.search(r'FINAL|ACABAT|ACABADO|FINISHED|FULL TIME|EN JOC|EN DIRECT|LIVE|PLAYING|PERIODE|PERIODO|DESCANS',norm(old.get('status'))):
+                    counts['unchanged']+=1;continue
+                old['iso'],old['time']=r['iso'],r['time']
+                label=clean(r.get('status'))
+                if re.search(r'AJORN|APLAZ|SUSP|CANCEL|ANUL',norm(label)):
+                    old['status']=label
+                elif not re.search(r'AJORN|APLAZ|SUSP|CANCEL|ANUL',norm(old.get('status'))):
+                    old['status']='HORARI PENDENT'
+                old['lastDirecteAt']=packet['capturedAt']
+                old['directeUpdatedAt']=packet['capturedAt']
+                old['directScheduleHoldAt']=packet['capturedAt']
+                for field in ('leagueId','matchId'):
+                    if not old.get(field) and r.get(field):old[field]=r[field]
+                rows[idx]=canonicalize(old);counts['updated']+=1
+                continue
             # Marcadors només sobre partits coneguts i amb identificació inequívoca.
-            if re.search(r'AJORN|APLAZ|SUSP[EÈ]|SUSPEND|CANCEL|ANUL',clean(old.get('status')),re.I):
+            if re.search(r'AJORN|APLAZ|SUSP[EÈ]|SUSPEND|CANCEL|ANUL|HORARI PENDENT',clean(old.get('status')),re.I):
                 counts['unchanged']+=1;continue
             if re.search(r'\b(FINAL|FINALITZAT|FINALIZADO|ACABAT|ACABADO|FINISHED|FULL TIME)\b',clean(old.get('status')),re.I) and score_tuple(old) and not re.search(r'\b(FINAL|FINALITZAT|FINALIZADO|ACABAT|ACABADO|FINISHED|FULL TIME)\b',clean(r.get('status')),re.I):
                 counts['unchanged']+=1;continue
