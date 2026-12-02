@@ -113,3 +113,19 @@ html.zok-admin-device body main.app > .zok-fed-preview-note:not([hidden]){margin
  html.zok-admin-device body main.app > .mast.zok-fed-preview .zok-fed-switch button{min-width:23px;padding:0 2px;font-size:9px}
  html.zok-admin-device body main.app > .mast.zok-fed-preview :is(.zok-favorites-top,.zok-push-top,.zok-home-top){width:29px;min-width:29px;flex-basis:29px}
 }
+
+/* Prova ESP independent: no es barregen les captures RFEP amb FECAPA. */
+html.zok-admin-device main.app.zok-rfep-active > :not(.mast):not(.zok-rfep-preview){display:none!important}
+html.zok-admin-device body.zok-rfep-preview-active .bottom{display:none!important}
+html:not(.zok-admin-device) .zok-rfep-preview{display:none!important}
+.zok-rfep-preview{padding:10px 0}
+.zok-rfep-title{color:#fbc252;margin:4px 0 10px;font-size:25px}
+.zok-rfep-note{color:#b9cddd;font-size:12px;line-height:1.45;margin:8px 0}
+.zok-rfep-actions,.zok-rfep-tabs{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}
+.zok-rfep-control{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:5px 8px;border:1px solid #7597b0;border-radius:8px;background:#183d5b;color:#ecf5ff;font:inherit;font-size:12px;font-weight:700;text-decoration:none;cursor:pointer}
+.zok-rfep-control[aria-pressed=true]{background:#fbc252;color:#10283c;border-color:#fbc252}
+.zok-rfep-table-wrap{overflow:auto;border:1px solid #719cba77;border-radius:10px}
+.zok-rfep-table{width:100%;border-collapse:collapse;font-size:12px;background:#112e45;color:#ecf5ff}
+.zok-rfep-table th,.zok-rfep-table td{text-align:left;padding:9px 7px;border-bottom:1px solid #719cba44}
+.zok-rfep-table th{background:#214762;white-space:nowrap}
+.zok-rfep-table td:last-child{white-space:nowrap;text-align:right}

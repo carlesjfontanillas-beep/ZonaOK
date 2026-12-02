@@ -2,7 +2,7 @@
    No modifica imports, preferències esportives ni filtratge de dades FECAPA. */
 (()=>{
 'use strict';
-const KEY='ZONAOK_FEDERACIO_ADMIN_V1',choices=[['all','Totes','Totes les federacions'],['cat','CAT','FECAPA · Hoquei català'],['esp','ESP','RFEP · Hoquei estatal (integració pendent)']];
+const KEY='ZONAOK_FEDERACIO_ADMIN_V1',choices=[['all','Totes','Totes les federacions'],['cat','CAT','FECAPA · Hoquei català'],['esp','ESP','RFEP · Hoquei estatal (prova)']];
 const valid=v=>choices.some(c=>c[0]===v);
 const allowed=()=>window.ZonaOKAdminDevice?.allowed()===true;
 function read(){try{const v=localStorage.getItem(KEY);return valid(v)?v:'all'}catch{return 'all'}}
@@ -10,7 +10,8 @@ let current=read(),bar=null,note=null,mast=null;
 function update(){
  if(!bar||!note)return;
  for(const b of bar.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.federation===current));
- note.hidden=current!=='esp';
+ note.hidden=current!=='all';
+ window.ZonaOKRFEPPreview?.show(current);
 }
 function select(v){
  if(!allowed()||!valid(v))return;
@@ -21,7 +22,7 @@ function sync(){
  const main=document.querySelector('main.app');mast=main?.querySelector(':scope > .mast');
  const actions=mast?.querySelector('.zok-header-actions');
  if(!allowed()){
-  bar?.remove();note?.remove();bar=null;note=null;mast?.classList.remove('zok-fed-preview');return;
+  window.ZonaOKRFEPPreview?.show('cat');bar?.remove();note?.remove();bar=null;note=null;mast?.classList.remove('zok-fed-preview');return;
  }
  if(!actions||!main)return;
  if(!bar){
@@ -31,7 +32,7 @@ function sync(){
    const b=document.createElement('button');b.type='button';b.dataset.federation=v;b.textContent=label;b.title=title;b.setAttribute('aria-label',title);b.addEventListener('click',()=>select(v));bar.append(b);
   }
   actions.prepend(bar);mast.classList.add('zok-fed-preview');
-  note=document.createElement('p');note.className='zok-fed-preview-note';note.setAttribute('role','status');note.textContent='ESP · Integració RFEP pendent. Les dades visibles encara són de FECAPA.';
+  note=document.createElement('p');note.className='zok-fed-preview-note';note.setAttribute('role','status');note.textContent='Totes · De moment només dades FECAPA. La combinació amb RFEP està en preparació.';
   mast.after(note);
  }
  update();
