@@ -34,7 +34,7 @@ jobs:
       - name: Recuperar tots els JSON de l'execució puntual anterior
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh run download 46955635851 --repo "$GITHUB_REPOSITORY" -n zonaok-rfep-importacio-puntual-3568 -D rfep-base
+        run: gh run download 46958381360 --repo "$GITHUB_REPOSITORY" -n zonaok-rfep-completacio-3568 -D rfep-base
       - name: Instal·lar WebKit
         run: |
           python -m pip install 'playwright>=1.55,<2' 'jsonschema>=4.23,<5'
