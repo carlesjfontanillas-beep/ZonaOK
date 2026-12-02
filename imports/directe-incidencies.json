@@ -1,153 +1,65 @@
 {
   "new": 0,
-  "updated": 295,
-  "unmatched": 5,
+  "updated": 300,
+  "unmatched": 0,
   "ambiguousOrInvalid": 0,
   "unchanged": 0,
-  "unmatchedDetails": [
+  "unmatchedDetails": [],
+  "stateRegistered": 5,
+  "stateRegistrationDetails": [
     {
-      "reason": "no_unique_fixture",
-      "fecapa": {
-        "iso": "2026-12-02",
-        "time": "21:00",
-        "competition": "OK LIGA IBERDROLA",
-        "home": "CPM",
-        "away": "PHSC",
-        "homeScore": 2,
-        "awayScore": 0,
-        "homeLogo": "",
-        "awayLogo": "",
-        "leagueId": "",
-        "matchId": "",
-        "status": "EN JOC"
-      },
-      "sameTimeCandidates": [
-        {
-          "iso": "2026-12-02",
-          "time": "21:00",
-          "competition": "NACIONAL CATALANA MASCULINA",
-          "home": "BARÇA",
-          "away": "JOIERIA MONER SANT RAMON",
-          "leagueId": "",
-          "matchId": ""
-        }
+      "iso": "2026-12-02",
+      "time": "21:00",
+      "competition": "OK LIGA IBERDROLA",
+      "home": "CPM",
+      "away": "PHSC",
+      "homeScore": 2,
+      "awayScore": 0,
+      "identityPending": []
+    },
+    {
+      "iso": "2026-12-02",
+      "time": "21:00",
+      "competition": "OK LIGA IBERDROLA",
+      "home": "CPV",
+      "away": "CPF",
+      "homeScore": 1,
+      "awayScore": 4,
+      "identityPending": []
+    },
+    {
+      "iso": "2026-12-02",
+      "time": "21:00",
+      "competition": "OK LIGA MASCULINA",
+      "home": "CPV",
+      "away": "IHC",
+      "homeScore": 1,
+      "awayScore": 5,
+      "identityPending": [
+        "home"
       ]
     },
     {
-      "reason": "no_unique_fixture",
-      "fecapa": {
-        "iso": "2026-12-02",
-        "time": "21:00",
-        "competition": "OK LIGA IBERDROLA",
-        "home": "CPV",
-        "away": "CPF",
-        "homeScore": 1,
-        "awayScore": 4,
-        "homeLogo": "",
-        "awayLogo": "",
-        "leagueId": "",
-        "matchId": "",
-        "status": "EN JOC"
-      },
-      "sameTimeCandidates": [
-        {
-          "iso": "2026-12-02",
-          "time": "21:00",
-          "competition": "NACIONAL CATALANA MASCULINA",
-          "home": "BARÇA",
-          "away": "JOIERIA MONER SANT RAMON",
-          "leagueId": "",
-          "matchId": ""
-        }
-      ]
+      "iso": "2026-12-02",
+      "time": "21:00",
+      "competition": "OK LIGA MASCULINA",
+      "home": "LLO",
+      "away": "SHUM",
+      "homeScore": 1,
+      "awayScore": 1,
+      "identityPending": []
     },
     {
-      "reason": "no_unique_fixture",
-      "fecapa": {
-        "iso": "2026-12-02",
-        "time": "21:00",
-        "competition": "OK LIGA MASCULINA",
-        "home": "CPV",
-        "away": "IHC",
-        "homeScore": 1,
-        "awayScore": 4,
-        "homeLogo": "",
-        "awayLogo": "",
-        "leagueId": "",
-        "matchId": "",
-        "status": "EN JOC"
-      },
-      "sameTimeCandidates": [
-        {
-          "iso": "2026-12-02",
-          "time": "21:00",
-          "competition": "NACIONAL CATALANA MASCULINA",
-          "home": "BARÇA",
-          "away": "JOIERIA MONER SANT RAMON",
-          "leagueId": "",
-          "matchId": ""
-        }
-      ]
-    },
-    {
-      "reason": "no_unique_fixture",
-      "fecapa": {
-        "iso": "2026-12-02",
-        "time": "21:00",
-        "competition": "OK LIGA MASCULINA",
-        "home": "LLO",
-        "away": "SHUM",
-        "homeScore": 1,
-        "awayScore": 1,
-        "homeLogo": "",
-        "awayLogo": "",
-        "leagueId": "",
-        "matchId": "",
-        "status": "EN JOC"
-      },
-      "sameTimeCandidates": [
-        {
-          "iso": "2026-12-02",
-          "time": "21:00",
-          "competition": "NACIONAL CATALANA MASCULINA",
-          "home": "BARÇA",
-          "away": "JOIERIA MONER SANT RAMON",
-          "leagueId": "",
-          "matchId": ""
-        }
-      ]
-    },
-    {
-      "reason": "no_unique_fixture",
-      "fecapa": {
-        "iso": "2026-12-02",
-        "time": "21:00",
-        "competition": "OK LIGA MASCULINA",
-        "home": "NOIA",
-        "away": "CHC",
-        "homeScore": 2,
-        "awayScore": 0,
-        "homeLogo": "",
-        "awayLogo": "",
-        "leagueId": "",
-        "matchId": "",
-        "status": "EN JOC"
-      },
-      "sameTimeCandidates": [
-        {
-          "iso": "2026-12-02",
-          "time": "21:00",
-          "competition": "NACIONAL CATALANA MASCULINA",
-          "home": "BARÇA",
-          "away": "JOIERIA MONER SANT RAMON",
-          "leagueId": "",
-          "matchId": ""
-        }
-      ]
+      "iso": "2026-12-02",
+      "time": "21:00",
+      "competition": "OK LIGA MASCULINA",
+      "home": "NOIA",
+      "away": "CHC",
+      "homeScore": 5,
+      "awayScore": 0,
+      "identityPending": []
     }
   ],
-  "stateRegistered": 0,
-  "stateRegistrationDetails": [],
-  "legacyActes": 6352,
-  "resultsLast7Days": 683
+  "legacyActes": 6353,
+  "resultsLast7Days": 689
 }
