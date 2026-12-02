@@ -102,7 +102,7 @@ def official_tables(tables, expected_teams=None):
         f=norm(first)
         # RFEP may render a team heading as a single cell, or as separate
         # physical cells. Do not require the exact synthetic three-cell layout.
-        heading=re.match(r'^(?:EQUIPO\s+)?(LOCAL|VISITANTE)\b\s*[:\-]?\s*(.*)
+        heading=re.match(r'^(?:EQUIPO\s+)?(LOCAL|VISITANTE)\b\s*[:\-]?\s*(.*)$',first,re.I)
         if heading:
             side='home' if norm(heading[1])=='LOCAL' else 'away'
             cols=None;card_cols={};powerplay_cols=[];group_labels=[]
