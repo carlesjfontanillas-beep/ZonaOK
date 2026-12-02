@@ -205,9 +205,10 @@ def detect(before, after, *, since, now, source='both'):
             output.append({'eventId':eid,'event':'scheduleChange','source':'FECAPA','observedAt':captured.isoformat(),'fixture':fixture})
     return output
 
-def revalidate_starts(events,catalog,now):
-    """Check latest main immediately before transport, including historical SHA jobs."""
+def revalidate_starts(events,catalog,now,plan=None):
+    """Recheck starts against the current catalogue and same-day Agenda plan."""
     rows=[r for r in catalog.get('matches',[]) if isinstance(r,dict)]
+    plan_events=(plan or {}).get('events',[]) if (plan or {}).get('season')==catalog.get('season') else []
     kept=[]
     for event in events:
         if event.get('event')!='start':
@@ -220,9 +221,12 @@ def revalidate_starts(events,catalog,now):
         try:start=datetime.strptime(row['iso']+' '+row['time'],'%Y-%m-%d %H:%M').replace(tzinfo=MADRID)
         except (ValueError,TypeError,KeyError):continue
         status=norm(row.get('status'))
-        if event.get('startSource')=='Agenda' or fixture.get('startSource')=='Agenda':
-            # Scheduled agenda starts are delivered by clock time, not by a
-            # FECAPA live notification. Still reject cancelled or finished matches.
+        planned=any(identity(x.get('fixture') or {})==identity(fixture) and
+                    str(x.get('scheduledAt') or '').startswith(start.strftime('%Y-%m-%dT%H:%M'))
+                    for x in plan_events)
+        if planned:
+            # The daily agenda is sufficient for kickoff timing; live status
+            # never gates a planned alert. Cancelled or completed games remain blocked.
             if EXCLUDED.search(status) or status in FINAL or (valid_score(row) and status not in LIVE):continue
             if not timedelta(0)<=now-start<=timedelta(minutes=10):continue
         else:
