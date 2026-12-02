@@ -347,7 +347,12 @@ function embeddedSelectedPlayer(peers){
 function goalRecords(peers){
   const ranked=rankGroups(peers.filter(m=>m.position==='field'||(!m.position&&Number.isInteger(m.sports?.goals))));
   ranked.sort((a,b)=>(b.goals??-1)-(a.goals??-1)||byId(a.playerId).name.localeCompare(byId(b.playerId).name,'ca'));
-  let rank=0,last;return ranked.map((x,i)=>{if(x.goals!==last)rank=i+1;last=x.goals;return {playerId:x.playerId,cells:[Number.isInteger(x.goals)?rank:'—',byId(x.playerId).name,x.club,x.goals,x.partialPlayed&&Number.isInteger(x.played)?x.played+'*':x.played]}});
+  let rank=0,last;return ranked.map((x,i)=>{
+   if(x.goals!==last)rank=i+1;last=x.goals;
+   const rate=fieldGoalAverage(x.goals,x.played,[...(x.partialPlayed?['played']:[]),...(x.partialGoals?['goals']:[])]);
+   const average=rate.average==null?'—':decimal(rate.average)+(rate.averagePartial?'*':'');
+   return {playerId:x.playerId,cells:[Number.isInteger(x.goals)?rank:'—',byId(x.playerId).name,x.club,x.goals,x.partialPlayed&&Number.isInteger(x.played)?x.played+'*':x.played,average]};
+  });
 }
 function renderEmbeddedScorers(){
  active=null;rankHistory=[];search.hidden=true;profile.hidden=false;root.replaceChildren();
@@ -363,16 +368,16 @@ function renderEmbeddedScorers(){
  if(records.length){
   const record=records.find(r=>r.playerId===selected);
   if(record){const jump=btn('★ '+record.cells[1]+' · '+record.cells[0]+'è',()=>root.querySelector('.zok-jp-rank-current')?.scrollIntoView({block:'center',behavior:'smooth'}),'zok-jp-scorer-jump');root.append(jump)}
-  rankTable(['Pos.','Jugador','Club','Gols','PJ'],records,selected);
+  rankTable(['Pos.','Jugador','Club','Gols','PJ','Gols/PJ'],records,selected);
  }
  else root.append(el('p','zok-jp-note','No hi ha golejadors disponibles per a aquesta categoria.'));
- root.append(el('p','zok-jp-note','* PJ provisional segons les actes úniques disponibles quan falta el total oficial.'));
+ root.append(el('p','zok-jp-note','* PJ o mitjana provisionals quan les dades de gols o partits són parcials.'));
  window.scrollTo(0,0);
 }
 function rankGroups(rows){
  const groups=new Map();for(const x of rows){if(!byId(x.playerId))continue;if(!groups.has(x.playerId))groups.set(x.playerId,[]);groups.get(x.playerId).push(x)}
  const acts=new Map();if(!D.matchesFor)for(const a of D.appearances){if(!groups.has(a.playerId))continue;if(!acts.has(a.playerId))acts.set(a.playerId,[]);acts.get(a.playerId).push(a)}
- return [...groups].map(([playerId,ms])=>{const t=Totals.totals(ms,D.list(playerId),D.matchesFor?.(playerId)||acts.get(playerId)||[]);return {playerId,ms,club:[...new Set(ms.map(m=>m.clubName).filter(Boolean))].join(' / ')||'—',...t.sp,partialPlayed:t.partial.includes('played')}});
+ return [...groups].map(([playerId,ms])=>{const t=Totals.totals(ms,D.list(playerId),D.matchesFor?.(playerId)||acts.get(playerId)||[]);return {playerId,ms,club:[...new Set(ms.map(m=>m.clubName).filter(Boolean))].join(' / ')||'—',...t.sp,partialPlayed:t.partial.includes('played'),partialGoals:t.partial.includes('goals')}});
 }
 function rankTable(headers,rows,id){
  const wrap=el('div','zok-jp-rank-wrap'),table=el('table','zok-jp-rank-table zok-jp-player-rank-table'),thead=el('thead'),hr=el('tr'),body=el('tbody');
@@ -419,9 +424,9 @@ function renderCategoryRanking(selected,id){
  if(isKeeper)keeperRanking(peers,id);
  else{
   const records=goalRecords(peers);
-  if(records.length)rankTable(['Pos.','Jugador','Club','Gols','PJ'],records,id);else root.append(el('p','zok-jp-note','No hi ha golejadors disponibles.'));
+  if(records.length)rankTable(['Pos.','Jugador','Club','Gols','PJ','Gols/PJ'],records,id);else root.append(el('p','zok-jp-note','No hi ha golejadors disponibles.'));
  }
- root.append(el('p','zok-jp-note','* PJ provisional segons les actes úniques disponibles quan falta el total oficial.'));
+ root.append(el('p','zok-jp-note','* PJ o mitjana provisionals quan les dades de gols o partits són parcials.'));
 }
 
 function teamScore(a){
