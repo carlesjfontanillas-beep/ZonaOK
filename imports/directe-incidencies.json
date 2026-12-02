@@ -1,10 +1,46 @@
 {
   "new": 0,
-  "updated": 611,
-  "unmatched": 5,
+  "updated": 286,
+  "unmatched": 7,
   "ambiguousOrInvalid": 0,
   "unchanged": 0,
   "unmatchedDetails": [
+    {
+      "reason": "no_unique_fixture",
+      "fecapa": {
+        "iso": "2026-11-30",
+        "time": "21:35",
+        "competition": "LLIGA VETERANS TARRAGONA",
+        "home": "CPC",
+        "away": "HCE",
+        "homeScore": 3,
+        "awayScore": 4,
+        "homeLogo": "https://sidgad.cloud/fecapa/images/logos_clubes/322.png",
+        "awayLogo": "",
+        "leagueId": "",
+        "matchId": "",
+        "status": "FINAL"
+      },
+      "sameTimeCandidates": []
+    },
+    {
+      "reason": "no_unique_fixture",
+      "fecapa": {
+        "iso": "2026-11-30",
+        "time": "22:10",
+        "competition": "LLIGA VETERANS TARRAGONA",
+        "home": "HCE",
+        "away": "CNRP",
+        "homeScore": 4,
+        "awayScore": 4,
+        "homeLogo": "",
+        "awayLogo": "",
+        "leagueId": "",
+        "matchId": "",
+        "status": "FINAL"
+      },
+      "sameTimeCandidates": []
+    },
     {
       "reason": "no_unique_fixture",
       "fecapa": {
@@ -32,7 +68,7 @@
         "home": "BIR",
         "away": "CPVS",
         "homeScore": 0,
-        "awayScore": 1,
+        "awayScore": 2,
         "homeLogo": "",
         "awayLogo": "",
         "leagueId": "",
