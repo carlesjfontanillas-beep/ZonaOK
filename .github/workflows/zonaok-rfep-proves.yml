@@ -45,7 +45,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Validar codi RFEP i instal·lar WebKit
+      - name: Comprovar sintaxi RFEP i instal·lar WebKit
         run: |
           python -m py_compile rfep/prova_webkit.py rfep/lectors.py
           python -m pip install 'playwright>=1.55,<2' 'jsonschema>=4.23,<5'
