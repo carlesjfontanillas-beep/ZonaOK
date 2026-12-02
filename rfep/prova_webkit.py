@@ -278,34 +278,35 @@ async def main():
 def incomplete():
     return any(r['status']!='ok' or r.get('validated') is False or r.get('incidentsValidated') is False for r in report['results'].values())
 
-timed_out=False
-fatal=False
-try:
-    if BLOCK not in (0,*SEQUENCE) or RETRY not in (0,1):
-        raise ValueError('Bloc o reintent invàlid')
-    asyncio.run(asyncio.wait_for(main(),timeout=BUDGET if BLOCK else 420))
-except TimeoutError:
-    timed_out=True
-    report['timeout']=True
-except Exception as exc:
-    fatal=True
-    report['fatal']=str(exc)[:400]
-finally:
-    report['deniedResponses']=blocked
-    report['complete']=bool(report['results']) and not (blocked or timed_out or fatal or incomplete())
-    write('diagnostic',report)
-    print(json.dumps(report,ensure_ascii=False,indent=2))
-    next_block=0
-    next_retry=0
-    if BLOCK and not blocked and not fatal:
-        if timed_out and RETRY==0:
-            next_block=BLOCK
-            next_retry=1
-        elif BLOCK in SEQUENCE and SEQUENCE.index(BLOCK)+1<len(SEQUENCE):
-            next_block=SEQUENCE[SEQUENCE.index(BLOCK)+1]
-    if os.environ.get('GITHUB_OUTPUT'):
-        with open(os.environ['GITHUB_OUTPUT'],'a',encoding='utf-8') as f:
-            print('next_block='+str(next_block),file=f)
-            print('next_retry='+str(next_retry),file=f)
-            print('blocked='+str(bool(blocked)).lower(),file=f)
-sys.exit(0 if report['complete'] else 2)
+if __name__ == '__main__':
+    timed_out=False
+    fatal=False
+    try:
+        if BLOCK not in (0,*SEQUENCE) or RETRY not in (0,1):
+            raise ValueError('Bloc o reintent invàlid')
+        asyncio.run(asyncio.wait_for(main(),timeout=BUDGET if BLOCK else 420))
+    except TimeoutError:
+        timed_out=True
+        report['timeout']=True
+    except Exception as exc:
+        fatal=True
+        report['fatal']=str(exc)[:400]
+    finally:
+        report['deniedResponses']=blocked
+        report['complete']=bool(report['results']) and not (blocked or timed_out or fatal or incomplete())
+        write('diagnostic',report)
+        print(json.dumps(report,ensure_ascii=False,indent=2))
+        next_block=0
+        next_retry=0
+        if BLOCK and not blocked and not fatal:
+            if timed_out and RETRY==0:
+                next_block=BLOCK
+                next_retry=1
+            elif BLOCK in SEQUENCE and SEQUENCE.index(BLOCK)+1<len(SEQUENCE):
+                next_block=SEQUENCE[SEQUENCE.index(BLOCK)+1]
+        if os.environ.get('GITHUB_OUTPUT'):
+            with open(os.environ['GITHUB_OUTPUT'],'a',encoding='utf-8') as f:
+                print('next_block='+str(next_block),file=f)
+                print('next_retry='+str(next_retry),file=f)
+                print('blocked='+str(bool(blocked)).lower(),file=f)
+    sys.exit(0 if report['complete'] else 2)
