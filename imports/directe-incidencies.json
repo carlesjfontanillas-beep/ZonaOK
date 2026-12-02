@@ -1,10 +1,83 @@
 {
   "new": 0,
-  "updated": 626,
-  "unmatched": 0,
+  "updated": 611,
+  "unmatched": 4,
   "ambiguousOrInvalid": 0,
   "unchanged": 0,
-  "unmatchedDetails": [],
+  "unmatchedDetails": [
+    {
+      "reason": "no_unique_fixture",
+      "fecapa": {
+        "iso": "2026-12-02",
+        "time": "19:00",
+        "competition": "OK LIGA IBERDROLA",
+        "home": "TEL",
+        "away": "CCH",
+        "homeScore": 3,
+        "awayScore": 3,
+        "homeLogo": "",
+        "awayLogo": "",
+        "leagueId": "",
+        "matchId": "",
+        "status": "EN JOC"
+      },
+      "sameTimeCandidates": []
+    },
+    {
+      "reason": "no_unique_fixture",
+      "fecapa": {
+        "iso": "2026-12-02",
+        "time": "20:00",
+        "competition": "OK LIGA IBERDROLA",
+        "home": "BIR",
+        "away": "CPVS",
+        "homeScore": null,
+        "awayScore": null,
+        "homeLogo": "",
+        "awayLogo": "",
+        "leagueId": "",
+        "matchId": "",
+        "status": "SIN COMENZAR"
+      },
+      "sameTimeCandidates": []
+    },
+    {
+      "reason": "no_unique_fixture",
+      "fecapa": {
+        "iso": "2026-12-02",
+        "time": "20:00",
+        "competition": "OK LIGA IBERDROLA",
+        "home": "PAL",
+        "away": "HCA",
+        "homeScore": null,
+        "awayScore": null,
+        "homeLogo": "",
+        "awayLogo": "",
+        "leagueId": "",
+        "matchId": "",
+        "status": "SIN COMENZAR"
+      },
+      "sameTimeCandidates": []
+    },
+    {
+      "reason": "no_unique_fixture",
+      "fecapa": {
+        "iso": "2026-12-02",
+        "time": "20:00",
+        "competition": "OK LIGA MASCULINA",
+        "home": "CPC",
+        "away": "BAR",
+        "homeScore": null,
+        "awayScore": null,
+        "homeLogo": "",
+        "awayLogo": "",
+        "leagueId": "",
+        "matchId": "",
+        "status": "SIN COMENZAR"
+      },
+      "sameTimeCandidates": []
+    }
+  ],
   "stateRegistered": 0,
   "stateRegistrationDetails": [],
   "legacyActes": 6351,
