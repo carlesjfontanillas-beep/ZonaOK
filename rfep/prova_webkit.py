@@ -231,7 +231,8 @@ async def act(p):
     if selected:
         try:
             tables=await stable(p,OFFICIAL_TABLES,None,lambda x:bool(x))
-            official=official_tables(tables)
+            expected_teams={side:next(iter(names)) for side in ('home','away') if len(names:={x.get('teamName') for x in summary.get('rows',[]) if x.get('side')==side and x.get('teamName')})==1}
+            official=official_tables(tables,expected_teams)
         except RuntimeError:
             guard(p)
     # Link official rows to IDs only when side, number and normalized name agree.
