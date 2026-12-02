@@ -46,6 +46,32 @@ const out=new Function('return ('+d.extract+')()')();
 assert.equal(out.Jolaseta,d.example);
 assert.equal(Object.keys(out).length,2);
 console.log('5 selectors RFEP i lector d’escuts: proves correctes');
+const prefix='https://sidgad.cloud/rfep/images/logos_clubes/';
+const catalog=[
+  {alt:'PONS LLEIDA',title:'PONS LLEIDA',src:prefix+'lleida.png'},
+  {alt:'ESNECA FRAGA',title:'ESNECA FRAGA',src:prefix+'537_1.png'},
+  {alt:'CP VILA-SANA COOP D’IVARS',title:'CP VILA-SANA COOP D’IVARS',src:prefix+'360_1.png'},
+  {alt:'GENERALI HC PALAU',title:'GENERALI HC PALAU',src:prefix+'101_2.png'},
+  {alt:'TELECABLE HOCKEY CLUB',title:'TELECABLE HOCKEY CLUB',src:prefix+'96_2.png'},
+  {alt:'Pons Lleida',title:'Pons Lleida',src:prefix+'lleida.png'},
+  {alt:'Club ambigu',title:'Club ambigu',src:prefix+'111.png'},
+  {alt:'CLUB AMBIGU',title:'CLUB AMBIGU',src:prefix+'222.png'},
+  {alt:'Club A',title:'Club B',src:prefix+'333.png'},
+  {alt:'SUPERCOPA',src:'https://sidgad.cloud/rfep/images/logos_competiciones/1822_1.png'}
+];
+global.document={querySelectorAll:selector=>{
+  assert.equal(selector,'button.sidgad-liga-card[data-season-id="41"] .sidgad-liga-equipos img[src]');
+  return catalog.map(r=>({getAttribute:k=>r[k]||''}));
+}};
+const current=new Function('return ('+d.extract+')("41")')();
+assert.equal(current['PONS LLEIDA'],prefix+'lleida.png');
+assert.equal(current['ESNECA FRAGA'],prefix+'537_1.png');
+assert.equal(Object.keys(current).length,5);
+assert(!current['Club ambigu']);
+assert(!current['Club A']);
+assert(!current.SUPERCOPA);
+console.log('Catàleg RFEP: 5 escuts de la captura verificats amb fixture local, conflictes descartats');
+
 """
 subprocess.run(['node','-e',js],input=json.dumps({
     'patterns':patterns,'valid':valid,'invalid':invalid,
