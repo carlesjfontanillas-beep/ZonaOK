@@ -215,20 +215,28 @@ JS_LEAGUES = r"""() => {
   return [...ids];
 }"""
 
-JS_CLUB_LOGOS = r"""() => {
+JS_CLUB_LOGOS = r"""(season=null) => {
   const C=x=>String(x??'').replace(/\s+/g,' ').trim();
-  const out=Object.create(null);
-  for(const img of document.querySelectorAll('img[src]')){
-    const name=C(img.getAttribute('alt')||img.getAttribute('title')||'');
-    const src=img.getAttribute('src')||'';
-    if(!name||!src)continue;
+  const N=x=>C(x).normalize('NFD').replace(/\p{M}/gu,'').toUpperCase().replace(/[^A-Z0-9]+/g,' ').trim();
+  const candidates=new Map(),out=Object.create(null);
+  const selector=season===null?'img[src]':'button.sidgad-liga-card[data-season-id="'+String(season)+'"] .sidgad-liga-equipos img[src]';
+  if(season!==null&&!/^\d+$/.test(String(season)))return out;
+  for(const img of document.querySelectorAll(selector)){
+    const alt=C(img.getAttribute('alt')),title=C(img.getAttribute('title'));
+    const name=alt||title,src=img.getAttribute('src')||'';
+    if(!name||!src||(alt&&title&&N(alt)!==N(title)))continue;
     try{
       const u=new URL(src,location.href);
       if(u.protocol==='https:'&&u.hostname==='sidgad.cloud'&&
-         /^\/(?:fep|rfep)\/images\/logos_clubes\/[a-z0-9][a-z0-9_-]*\.(?:png|gif)$/i.test(u.pathname))
-        out[name]=u.href;
+         /^\/(?:fep|rfep)\/images\/logos_clubes\/[a-z0-9][a-z0-9_-]*\.(?:png|gif)$/i.test(u.pathname)){
+        const key=N(name);
+        if(!key)continue;
+        if(!candidates.has(key))candidates.set(key,{name,urls:new Set()});
+        candidates.get(key).urls.add(u.href);
+      }
     }catch(_){}
   }
+  for(const c of candidates.values())if(c.urls.size===1)out[c.name]=[...c.urls][0];
   return out;
 }"""
 
