@@ -49,24 +49,40 @@ JS_CALENDAR = r"""(league) => {
     try{const u=new URL(src,location.href);return u.protocol==='https:'&&u.hostname==='sidgad.cloud'&&
       /^\/(?:fep|rfep)\/images\/logos_clubes\/[a-z0-9][a-z0-9_-]*\.(?:png|gif)$/i.test(u.pathname)?u.href:'';}catch(_){return '';}
   };
-  const rows=[];let examined=0,invalid=0,ambiguousIds=0;
+  const rows=[],discarded=[];let examined=0,invalid=0,ambiguousIds=0;
   const leaguesFound=new Set();
   // El calendari REAL es troba a sidgad-calendario-table. En directe és
   // un mòdul global amb sidgad-partido-fila que sovint és ocult.
   const calendarRows=[...document.querySelectorAll('table.sidgad-calendario-table tr')]
     .filter(r=>r.matches('.sidgad-calendario-partido')||r.querySelector('button.sidgad-calendario-action-details[data-match-id],button[data-calendar-action="details"][data-match-id]'));
-  let phase='';
-  const phases=[...document.querySelectorAll('.sidgad-calendario-fase')];
-  for(const node of [...phases,...calendarRows]){
-    if(node.matches('.sidgad-calendario-fase')){phase=T(node);continue;}
+  let phase='',round='';
+  // Process headers and fixture rows in document order, not all headers first.
+  const fixtureSet=new Set(calendarRows);
+  const nodes=[...document.querySelectorAll('.sidgad-calendario-fase,table.sidgad-calendario-table tr')];
+  const provisionalDates=String(league)==='3568'?{'25':'2027-04-21','26':'2027-04-28'}:{};
+  for(const node of nodes){
+    if(!fixtureSet.has(node)){
+      const m=T(node).match(/^\s*(?:JORNADA|JORNADA DE LLIGA)\s+(\d{1,2})\s*$/i);
+      if(m)round=m[1];
+      else if(node.matches('.sidgad-calendario-fase')){phase=T(node);round='';}
+      continue;
+    }
     examined++;
     const homeSide=node.querySelector('.sidgad-col-equipo-home');
     const awaySide=node.querySelector('.sidgad-col-equipo-away');
     const home=T(homeSide), away=T(awaySide);
     const homeLogo=clubLogo(homeSide), awayLogo=clubLogo(awaySide);
-    const date=parsed(T(node.querySelector('.sidgad-col-dia')));
-    const time=clock(T(node.querySelector('.sidgad-col-hora')));
-    if(!home||!away||N(home)===N(away)||!date||!time){invalid++;continue;}
+    const rawDate=T(node.querySelector('.sidgad-col-dia')),rawTime=T(node.querySelector('.sidgad-col-hora'));
+    const officialDate=parsed(rawDate),officialTime=clock(rawTime);
+    const empty=v=>!v||/^(?:[-–—]+|PENDIENTE|PENDENT|POR CONFIRMAR|A CONFIRMAR)$/i.test(v);
+    if(!home||!away||N(home)===N(away)||(!officialDate&&!empty(rawDate))||(!officialTime&&!empty(rawTime))){
+      invalid++;discarded.push({round,home,away,rawDate,rawTime,reason:!home||!away?'missing-team':N(home)===N(away)?'duplicate-team':!officialDate&&!empty(rawDate)?'unrecognized-date':'unrecognized-time'});continue;
+    }
+    const date=officialDate||provisionalDates[round]||null;
+    const time=officialTime||'00:00';
+    const dateProvisional=!officialDate&&!!date;
+    const timeProvisional=!officialTime;
+    const scheduleConfirmed=!!officialDate&&!!officialTime;
     // Lliga independent del paràmetre de la pàgina: dos links dels equips
     // dins de la mateixa fila. L'IDP surt del botó de detalls de la fila.
     const teamLinks=[...node.querySelectorAll('.sidgad-col-equipo-home a[href],.sidgad-col-equipo-away a[href]')];
@@ -100,12 +116,12 @@ JS_CALENDAR = r"""(league) => {
     const linked=linkedLeagues.size===1&&teamLinks.length>=2?[...linkedLeagues][0]:'';
     const conflict=meta.ambiguous||linkedLeagues.size>1||matchIds.length>1||
       (meta.leagueId&&linkedLeagues.size===1&&!linkedLeagues.has(meta.leagueId));
-    const leagueId=conflict?'':(meta.leagueId||linked||(matchIds.length===1?scopedLeague:''));
+    const leagueId=conflict?'':(meta.leagueId||linked||scopedLeague);
     const matchId=!conflict&&matchIds.length===1?matchIds[0]:'';
     const actaUrls=new Set();
     if(leagueId&&matchId)for(const a of node.querySelectorAll('a[href]')){
       try{const u=new URL(a.getAttribute('href'),document.baseURI);
-        if(u.protocol==='https:'&&/^(?:www\\.)?hoqueipatins\\.fecapa\\.cat$/i.test(u.hostname)&&
+        if(u.protocol==='https:'&&/^(?:www\.)?hockeypatines\.fep\.es$/i.test(u.hostname)&&
            u.searchParams.get('liga')===leagueId&&u.searchParams.get('partido')===matchId)actaUrls.add(u.href);
       }catch(_){}
     }
@@ -114,7 +130,7 @@ JS_CALENDAR = r"""(league) => {
     const sc=score(T(node.querySelector('.sidgad-col-resultado')));
     const competition=phase||T(document.querySelector('.sidgad-calendario-fase'))||'';
     const status=T(node.querySelector('.sidgad-status-tag'));
-    rows.push({iso:date,time,home,away,competition,leagueId,matchId,
+    rows.push({iso:date,time,home,away,competition,leagueId,matchId,round,officialDate:officialDate||null,officialTime:officialTime||null,dateProvisional,timeProvisional,scheduleConfirmed,
       homeScore:sc[0],awayScore:sc[1],actaUrl,status,
       homeLogo,awayLogo,venue:T(node.querySelector('.sidgad-col-pista'))});
   }
@@ -139,7 +155,7 @@ JS_CALENDAR = r"""(league) => {
         homeScore:sc[0],awayScore:sc[1],actaUrl:'',status:'',venue:''});
     }
   }
-  return {rows,count:rows.length,examined,invalid,ambiguousIds,leaguesFound:[...leaguesFound],requestedLeague:league};
+  return {rows,count:rows.length,examined,invalid,discarded,provisional:rows.filter(r=>r.scheduleConfirmed===false).length,ambiguousIds,leaguesFound:[...leaguesFound],requestedLeague:league};
 }"""
 
 JS_DIRECTE = r"""(territory) => {
