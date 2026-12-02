@@ -1,4 +1,4 @@
-name: "ZonaOK - RFEP correcció calendari offline"
+name: "ZonaOK - RFEP validació de correccions offline"
 on:
   workflow_dispatch:
   push:
@@ -27,6 +27,8 @@ jobs:
           python -m py_compile rfep/lectors.py rfep/prova_webkit.py rfep/reparar_calendari_capturat.py
           python rfep/test_escuts.py
           python rfep/test_calendari.py
+          python rfep/test_actes.py
+          python rfep/test_fitxa_jugador.py
       - name: Recuperar la captura RFEP del bloc 2
         env:
           GH_TOKEN: ${{ github.token }}
