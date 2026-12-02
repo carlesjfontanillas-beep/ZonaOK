@@ -714,27 +714,338 @@ try {
 </script>
 <script id="zonaok-state-team-names-20261124">
 /* Noms per a presentació, temporada 2026/27. Font auxiliar de noms: hoquei.info/hs/rfep/2026-2027/ (fitxes d'equip i calendaris Plata Norte/Sur). Els partits/resultats continuen sent FECAPA. CHM: data, rival i local/visitant; si no coincideix, no s'inventa el club. */
-window.ZonaOKStateTeamName=(function makeResolver(table,fixtures){
+/* Catàleg estatal 2026/27: zonaok-equivalencies-equips.json (96 equivalències). Identitats ambigües: escut oficial o partit concret verificat (data, rival i local/visitant). Calendaris auxiliars de noms: hoquei.info/hs/rfep/2026-2027/; marcadors sempre FECAPA. */
+window.ZonaOKStateTeamName=(function makeResolver(table,preferred,fixtures){
   const norm=s=>String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Za-z0-9]+/g," ").trim().toUpperCase();
-  const codes=(v,m)=>{const k=norm(v).replace(/ /g,"");return Object.keys(m).find(c=>c===k||norm(m[c]).replace(/ /g,"")===k)||k;};
+  const compact=s=>norm(s).replace(/ /g,"");
+  const compAliases={"OK LIGA":"OK LIGA MASCULINA","OK LIGA FEMENINA":"OK LIGA IBERDROLA","OK LIGA BRONCE NORTE":"OK LIGA BRONCE MASCULINA NORTE","OK LIGA BRONCE SUR":"OK LIGA BRONCE MASCULINA SUR"};
+  const logoId=s=>String(s||"").match(/^https:\/\/sidgad\.cloud\/fecapa\/images\/logos_clubes\/([1-9]\d*)(?:_\d+)?\.(?:png|gif)$/i)?.[1];
+  const words=new Set(["VOLTREGA","VILAFRANCA","MATARO","MOLLERUSSA","ALCOBENDAS","ALCORCON"]);
+  const codes=(v,map,labels)=>{const k=compact(v);return Object.keys(map).find(c=>c===k||map[c].some(n=>compact(n)===k)||compact(labels[c])===k)||k;};
   return function(name,row,side){
     if(!row)return null;
-    const comp=norm(row.competition||row.category);
-    const map=table[comp];
-    if(!map)return null;
+    const raw=norm(row.competition||row.category),comp=compAliases[raw]||raw,map=table[comp];
+    if(!map)return raw.startsWith("OK LIGA")?name:null;
     const date=String(row.iso||"").slice(0,10);
-    if(date<"2026-07-01"||date>"2027-06-30")return null;
-    const key=norm(name).replace(/ /g,"");
-    if(Object.prototype.hasOwnProperty.call(map,key))return map[key];
-    if(comp==="OK LIGA PLATA SUR"&&key==="CHM"){
-      const chosen=side==="home"||side==="away"?side:(norm(row.home)===norm(name)&&norm(row.away)!==norm(name)?"home":norm(row.away)===norm(name)&&norm(row.home)!==norm(name)?"away":"");
-      const home=codes(row.home,map),away=codes(row.away,map);
-      const found=fixtures.filter(f=>f[0]===date&&f[1]===home&&f[2]===away&&f[4]===chosen);
-      return found.length===1?found[0][3]:"Equip pendent d’identificar";
-    }
-    return null;
+    if(date<"2026-07-01"||date>"2027-06-30")return name;
+    const key=compact(name),labels=preferred[comp]||{}, candidates=map[key];
+    if(!candidates)return name;
+    if(candidates.length===1)return labels[key]||candidates[0];
+    const chosen=side==="home"||side==="away"?side:(norm(row.home)===norm(name)&&norm(row.away)!==norm(name)?"home":norm(row.away)===norm(name)&&norm(row.home)!==norm(name)?"away":"");
+    if(!chosen)return name;
+    const id=logoId(row[chosen+"Logo"]);
+    const logoLabels=id?[
+      ...(globalThis.ZonaOKFullAgendaClubAliases?.[id]||[]),
+      ...Object.entries(globalThis.ZonaOKFullAgendaClubLogos||{}).filter(([,url])=>logoId(url)===id).map(([label])=>label)
+    ].map(norm):[];
+    const clubWords=new Set(logoLabels.flatMap(n=>n.split(" ")).filter(w=>words.has(w)));
+    const fromLogo=clubWords.size<=1?candidates.filter(n=>logoLabels.includes(norm(n))||norm(n).split(" ").some(w=>clubWords.has(w))):[];
+    const home=codes(row.home,map,labels),away=codes(row.away,map,labels);
+    const matches=fixtures.filter(f=>f[0]===comp&&f[1]===date&&f[2]===home&&f[3]===away&&f[5]===chosen);
+    const fromFixture=[...new Set(matches.map(f=>f[4]))];
+    if(fromLogo.length===1&&fromFixture.length===1&&!norm(fromLogo[0]).split(" ").some(w=>words.has(w)&&norm(fromFixture[0]).split(" ").includes(w)))return name;
+    if(fromLogo.length===1)return fromLogo[0];
+    if(fromFixture.length===1)return fromFixture[0];
+    return name;
   };
 })({
+  "OK LIGA MASCULINA": {
+    "BAR": [
+      "BARÇA"
+    ],
+    "CHC": [
+      "CH CALDES RECAM LÀSER"
+    ],
+    "CPC": [
+      "CALAFELL LA MENORQUINA"
+    ],
+    "CPV": [
+      "CP VOLTREGA MOVENTO STERN",
+      "AMETLLER ORIGEN CP VILAFRANCA"
+    ],
+    "HCL": [
+      "HOCKEY CLUB LICEO"
+    ],
+    "IHC": [
+      "IGUALADA RIGAT HC"
+    ],
+    "LLEI": [
+      "PONS LLEIDA"
+    ],
+    "LLO": [
+      "CH LLORET VILA ESPORTIVA"
+    ],
+    "NOIA": [
+      "CE NOIA FREIXENET"
+    ],
+    "PAS": [
+      "AITEX PAS ALCOI"
+    ],
+    "REUS": [
+      "REUS DEPORTIU BRASILIA"
+    ],
+    "RIV": [
+      "ADISS HOCKEY RIVAS"
+    ],
+    "SHUM": [
+      "SHUM FRIT RAVICH"
+    ]
+  },
+  "OK LIGA IBERDROLA": {
+    "BHC": [
+      "BEMBIBRE HOCKEY CLUB"
+    ],
+    "BIR": [
+      "ORKLA BIGUES I RIELLS"
+    ],
+    "CCH": [
+      "FENIE ENERGIA CERDANYOLA CCH"
+    ],
+    "CHM": [
+      "CH MATARÓ"
+    ],
+    "CPF": [
+      "ESNECA FRAGA"
+    ],
+    "CPM": [
+      "MARTINELIA MANLLEU"
+    ],
+    "CPV": [
+      "CATA CP VOLTREGA"
+    ],
+    "CPVS": [
+      "CP VILA-SANA COOP D'IVARS"
+    ],
+    "HCA": [
+      "LLEIDANET HC ALPICAT"
+    ],
+    "HCR": [
+      "UNIKAL HC RAXOI"
+    ],
+    "MH": [
+      "MARINEDA HOCKEY"
+    ],
+    "PAL": [
+      "GENERALI HC PALAU"
+    ],
+    "PHSC": [
+      "VICIO PHC SANT CUGAT"
+    ],
+    "TEL": [
+      "TELECABLE HOCKEY CLUB"
+    ]
+  },
+  "OK LIGA PLATA NORTE": {
+    "ACO": [
+      "ACORDES"
+    ],
+    "BAR": [
+      "BARÇA ATLETIC"
+    ],
+    "CDM": [
+      "CDM HOCKEY PATINES"
+    ],
+    "CHO": [
+      "B-SENSIBLE CH OLOT"
+    ],
+    "CHVS": [
+      "CLUB HOQUEI VILA-SECA"
+    ],
+    "CON": [
+      "CP CONGRÉS-LA SAGRERA ES MOU"
+    ],
+    "CPT": [
+      "CLUB PATI TORDERA"
+    ],
+    "DOM": [
+      "DOMINICOS ALLIANZ"
+    ],
+    "GEG": [
+      "GEIEG"
+    ],
+    "LUB": [
+      "CALVO ESCOLA LUBIÁNS"
+    ],
+    "OVR": [
+      "TELETOUR OVIEDO ROLLER HC"
+    ],
+    "PHSC": [
+      "VICIO PHC SANT CUGAT"
+    ],
+    "RCJ": [
+      "RC JOLASETA"
+    ],
+    "REUS": [
+      "REUS DEPORTIU BRASILIA"
+    ]
+  },
+  "OK LIGA PLATA SUR": {
+    "CCH": [
+      "FENIE ENERGIA CERDANYOLA CCH"
+    ],
+    "CEV": [
+      "CLUB D'ESPORTS VENDRELL"
+    ],
+    "CHM": [
+      "PREVINTEGRAL CH MOLLERUSSA",
+      "CH MATARÓ"
+    ],
+    "CHP": [
+      "CORREDOR MATÓ PALAFRUGELL"
+    ],
+    "CPA": [
+      "CLUB PATÍN ALCOBENDAS"
+    ],
+    "CPM": [
+      "MARTINELIA MANLLEU"
+    ],
+    "CPV": [
+      "ÁREA JURÍDICA GLOBAL CP VILANO"
+    ],
+    "ESP": [
+      "SDESPANYOL"
+    ],
+    "HCSJ": [
+      "INNOAESTHETICS HC SANT JUST"
+    ],
+    "IHC": [
+      "SIMAR IGUALADA HC"
+    ],
+    "NOIA": [
+      "CE NOIA FREIXENET"
+    ],
+    "SHA": [
+      "SPORTING HOQUEI ALCOI ERUM"
+    ],
+    "VIC": [
+      "AUTO VIGATANA PATÍ VIC"
+    ]
+  },
+  "OK LIGA PLATA FEMENINA": {
+    "CPA": [
+      "CLUB PATIN ALCORCON"
+    ],
+    "CPAH": [
+      "CLUB PATIN ALCALA HOCKEY"
+    ],
+    "CPLR": [
+      "CLUB PATIN LAS ROZAS"
+    ],
+    "CPM": [
+      "ENE OPOSICIONES CPMIERES"
+    ],
+    "CPPR": [
+      "CLUB PROMOCIÓN PATÍN RASPEIG"
+    ],
+    "CRH": [
+      "IMÁN SERROUKH COSLADA RH"
+    ],
+    "CVE": [
+      "COLEGIO VIRGEN DE EUROPA"
+    ],
+    "DPBA": [
+      "DP BERENGUELA AXILTEC"
+    ],
+    "GAT": [
+      "GATIKAKO IUSTURI"
+    ],
+    "HCP": [
+      "HOQUEI CLUB PONTEAREAS"
+    ],
+    "OVR": [
+      "TELETOUR OVIEDO ROLLER HC"
+    ],
+    "SHT": [
+      "SANTUTXU HOCKEY TALDEA"
+    ],
+    "TCPC": [
+      "TRES CANTOS CASTAÑO ASOCIADOS"
+    ],
+    "THC": [
+      "TRAVIESAS HOCKEY CLUB"
+    ]
+  },
+  "OK LIGA BRONCE MASCULINA NORTE": {
+    "ACO": [
+      "ACORDES"
+    ],
+    "CDM": [
+      "CDM HOCKEY PATINES"
+    ],
+    "CDU": [
+      "CD URDANETA"
+    ],
+    "CHC": [
+      "CH COMPOSTELA"
+    ],
+    "CHO": [
+      "CLUB HOCKEY OLEIROS"
+    ],
+    "CPM": [
+      "CPMIERES"
+    ],
+    "HCB": [
+      "HOCKEY CLUB BORBOLLA"
+    ],
+    "HCL": [
+      "HOCKEY CLUB LICEO"
+    ],
+    "IRU": [
+      "IRUÑA HP"
+    ],
+    "OBC": [
+      "OVIEDO BOOLING CLUB"
+    ],
+    "PAT": [
+      "HARINA TRAD ZAMORANA PATINALON"
+    ],
+    "TEL": [
+      "TELECABLE HOCKEY CLUB"
+    ],
+    "THC": [
+      "TRAVIESAS HOCKEY CLUB"
+    ]
+  },
+  "OK LIGA BRONCE MASCULINA SUR": {
+    "ALU": [
+      "CHP ALUCHE"
+    ],
+    "CAOS": [
+      "CD ALAMEDA DE OSUNA"
+    ],
+    "CPA": [
+      "CLUB PATÍN ALCOBENDAS",
+      "CLUB PATIN ALCORCON"
+    ],
+    "CPAC": [
+      "CLUB PATIN ALHAMBRA CAJAR"
+    ],
+    "CPI": [
+      "CPI SEVILLA"
+    ],
+    "CPLR": [
+      "CLUB PATIN LAS ROZAS"
+    ],
+    "CPPR": [
+      "CLUB PROMOCIÓN PATÍN RASPEIG"
+    ],
+    "CRH": [
+      "COSLADA RINK HOCKEY"
+    ],
+    "HCC": [
+      "HC COCENTAINA"
+    ],
+    "PAS": [
+      "PAS ALCOI"
+    ],
+    "RIV": [
+      "ADISS HOCKEY RIVAS"
+    ],
+    "SMP": [
+      "CLUB DEP SANTA MARÍA DEL PILAR"
+    ]
+  }
+},{
   "OK LIGA PLATA NORTE": {
     "ACO": "AC Ordes",
     "BAR": "Barça Atlètic",
@@ -767,6 +1078,7 @@ window.ZonaOKStateTeamName=(function makeResolver(table,fixtures){
   }
 },[
   [
+    "OK LIGA PLATA SUR",
     "2026-09-26",
     "CPM",
     "CHM",
@@ -774,6 +1086,7 @@ window.ZonaOKStateTeamName=(function makeResolver(table,fixtures){
     "away"
   ],
   [
+    "OK LIGA PLATA SUR",
     "2026-09-26",
     "CHP",
     "CHM",
@@ -781,6 +1094,7 @@ window.ZonaOKStateTeamName=(function makeResolver(table,fixtures){
     "away"
   ],
   [
+    "OK LIGA PLATA SUR",
     "2026-10-10",
     "IHC",
     "CHM",
@@ -788,6 +1102,7 @@ window.ZonaOKStateTeamName=(function makeResolver(table,fixtures){
     "away"
   ],
   [
+    "OK LIGA PLATA SUR",
     "2026-10-10",
     "HCSJ",
     "CHM",
@@ -795,6 +1110,7 @@ window.ZonaOKStateTeamName=(function makeResolver(table,fixtures){
     "away"
   ],
   [
+    "OK LIGA PLATA SUR",
     "2026-10-12",
     "CHM",
     "NOIA",
@@ -802,6 +1118,7 @@ window.ZonaOKStateTeamName=(function makeResolver(table,fixtures){
     "home"
   ],
   [
+    "OK LIGA PLATA SUR",
     "2026-10-13",
     "CHM",
     "CPV",
@@ -809,6 +1126,7 @@ window.ZonaOKStateTeamName=(function makeResolver(table,fixtures){
     "home"
   ],
   [
+    "OK LIGA PLATA SUR",
     "2026-10-16",
     "CHM",
     "CEV",
@@ -816,6 +1134,7 @@ window.ZonaOKStateTeamName=(function makeResolver(table,fixtures){
     "home"
   ],
   [
+    "OK LIGA PLATA SUR",
     "2026-10-17",
     "CHM",
     "CPM",
@@ -823,6 +1142,7 @@ window.ZonaOKStateTeamName=(function makeResolver(table,fixtures){
     "home"
   ],
   [
+    "OK LIGA PLATA SUR",
     "2026-10-24",
     "CPV",
     "CHM",
@@ -830,6 +1150,7 @@ window.ZonaOKStateTeamName=(function makeResolver(table,fixtures){
     "away"
   ],
   [
+    "OK LIGA PLATA SUR",
     "2026-10-25",
     "SHA",
     "CHM",
@@ -837,6 +1158,7 @@ window.ZonaOKStateTeamName=(function makeResolver(table,fixtures){
     "away"
   ],
   [
+    "OK LIGA PLATA SUR",
     "2026-10-30",
     "CHM",
     "CCH",
@@ -844,6 +1166,7 @@ window.ZonaOKStateTeamName=(function makeResolver(table,fixtures){
     "home"
   ],
   [
+    "OK LIGA PLATA SUR",
     "2026-10-31",
     "CHM",
     "IHC",
@@ -851,6 +1174,7 @@ window.ZonaOKStateTeamName=(function makeResolver(table,fixtures){
     "home"
   ],
   [
+    "OK LIGA PLATA SUR",
     "2026-11-14",
     "CPA",
     "CHM",
@@ -858,6 +1182,7 @@ window.ZonaOKStateTeamName=(function makeResolver(table,fixtures){
     "away"
   ],
   [
+    "OK LIGA PLATA SUR",
     "2026-11-14",
     "CEV",
     "CHM",
@@ -865,6 +1190,7 @@ window.ZonaOKStateTeamName=(function makeResolver(table,fixtures){
     "away"
   ],
   [
+    "OK LIGA PLATA SUR",
     "2026-11-21",
     "CHM",
     "CHP",
@@ -872,6 +1198,7 @@ window.ZonaOKStateTeamName=(function makeResolver(table,fixtures){
     "home"
   ],
   [
+    "OK LIGA PLATA SUR",
     "2026-11-21",
     "CHM",
     "SHA",
@@ -879,6 +1206,7 @@ window.ZonaOKStateTeamName=(function makeResolver(table,fixtures){
     "home"
   ],
   [
+    "OK LIGA PLATA SUR",
     "2026-11-28",
     "CHM",
     "ESP",
@@ -886,6 +1214,7 @@ window.ZonaOKStateTeamName=(function makeResolver(table,fixtures){
     "home"
   ],
   [
+    "OK LIGA PLATA SUR",
     "2026-11-28",
     "CCH",
     "CHM",
@@ -893,6 +1222,7 @@ window.ZonaOKStateTeamName=(function makeResolver(table,fixtures){
     "away"
   ],
   [
+    "OK LIGA PLATA SUR",
     "2026-12-12",
     "VIC",
     "CHM",
@@ -900,6 +1230,7 @@ window.ZonaOKStateTeamName=(function makeResolver(table,fixtures){
     "away"
   ],
   [
+    "OK LIGA PLATA SUR",
     "2026-12-12",
     "CHM",
     "CPA",
@@ -907,6 +1238,7 @@ window.ZonaOKStateTeamName=(function makeResolver(table,fixtures){
     "home"
   ],
   [
+    "OK LIGA PLATA SUR",
     "2026-12-19",
     "CHM",
     "CHM",
@@ -914,6 +1246,7 @@ window.ZonaOKStateTeamName=(function makeResolver(table,fixtures){
     "home"
   ],
   [
+    "OK LIGA PLATA SUR",
     "2026-12-19",
     "CHM",
     "CHM",
@@ -921,6 +1254,7 @@ window.ZonaOKStateTeamName=(function makeResolver(table,fixtures){
     "away"
   ],
   [
+    "OK LIGA PLATA SUR",
     "2027-01-09",
     "CHM",
     "ESP",
@@ -928,6 +1262,7 @@ window.ZonaOKStateTeamName=(function makeResolver(table,fixtures){
     "home"
   ],
   [
+    "OK LIGA PLATA SUR",
     "2027-01-10",
     "NOIA",
     "CHM",
@@ -935,6 +1270,7 @@ window.ZonaOKStateTeamName=(function makeResolver(table,fixtures){
     "away"
   ],
   [
+    "OK LIGA PLATA SUR",
     "2027-01-16",
     "CHM",
     "HCSJ",
@@ -942,6 +1278,7 @@ window.ZonaOKStateTeamName=(function makeResolver(table,fixtures){
     "home"
   ],
   [
+    "OK LIGA PLATA SUR",
     "2027-01-16",
     "VIC",
     "CHM",
@@ -949,6 +1286,7 @@ window.ZonaOKStateTeamName=(function makeResolver(table,fixtures){
     "away"
   ],
   [
+    "OK LIGA PLATA SUR",
     "2027-01-23",
     "CHM",
     "CPM",
@@ -956,6 +1294,7 @@ window.ZonaOKStateTeamName=(function makeResolver(table,fixtures){
     "home"
   ],
   [
+    "OK LIGA PLATA SUR",
     "2027-01-23",
     "CHM",
     "CHP",
@@ -963,6 +1302,7 @@ window.ZonaOKStateTeamName=(function makeResolver(table,fixtures){
     "home"
   ],
   [
+    "OK LIGA PLATA SUR",
     "2027-01-30",
     "CPV",
     "CHM",
@@ -970,6 +1310,7 @@ window.ZonaOKStateTeamName=(function makeResolver(table,fixtures){
     "away"
   ],
   [
+    "OK LIGA PLATA SUR",
     "2027-01-31",
     "NOIA",
     "CHM",
@@ -977,6 +1318,7 @@ window.ZonaOKStateTeamName=(function makeResolver(table,fixtures){
     "away"
   ],
   [
+    "OK LIGA PLATA SUR",
     "2027-02-06",
     "CHM",
     "IHC",
@@ -984,6 +1326,7 @@ window.ZonaOKStateTeamName=(function makeResolver(table,fixtures){
     "home"
   ],
   [
+    "OK LIGA PLATA SUR",
     "2027-02-06",
     "CHM",
     "HCSJ",
@@ -991,6 +1334,7 @@ window.ZonaOKStateTeamName=(function makeResolver(table,fixtures){
     "home"
   ],
   [
+    "OK LIGA PLATA SUR",
     "2027-02-13",
     "CEV",
     "CHM",
@@ -998,6 +1342,7 @@ window.ZonaOKStateTeamName=(function makeResolver(table,fixtures){
     "away"
   ],
   [
+    "OK LIGA PLATA SUR",
     "2027-02-13",
     "CPM",
     "CHM",
@@ -1005,6 +1350,7 @@ window.ZonaOKStateTeamName=(function makeResolver(table,fixtures){
     "away"
   ],
   [
+    "OK LIGA PLATA SUR",
     "2027-02-20",
     "CHM",
     "SHA",
@@ -1012,6 +1358,7 @@ window.ZonaOKStateTeamName=(function makeResolver(table,fixtures){
     "home"
   ],
   [
+    "OK LIGA PLATA SUR",
     "2027-02-20",
     "CHM",
     "CPV",
@@ -1019,6 +1366,7 @@ window.ZonaOKStateTeamName=(function makeResolver(table,fixtures){
     "home"
   ],
   [
+    "OK LIGA PLATA SUR",
     "2027-02-27",
     "CCH",
     "CHM",
@@ -1026,6 +1374,7 @@ window.ZonaOKStateTeamName=(function makeResolver(table,fixtures){
     "away"
   ],
   [
+    "OK LIGA PLATA SUR",
     "2027-02-27",
     "IHC",
     "CHM",
@@ -1033,6 +1382,7 @@ window.ZonaOKStateTeamName=(function makeResolver(table,fixtures){
     "away"
   ],
   [
+    "OK LIGA PLATA SUR",
     "2027-03-06",
     "CHM",
     "CPA",
@@ -1040,10 +1390,203 @@ window.ZonaOKStateTeamName=(function makeResolver(table,fixtures){
     "home"
   ],
   [
+    "OK LIGA PLATA SUR",
     "2027-03-06",
     "CHM",
     "CEV",
     "CH Mataró",
+    "home"
+  ],
+  [
+    "OK LIGA MASCULINA",
+    "2026-10-31",
+    "CPV",
+    "PAS",
+    "CP VOLTREGA MOVENTO STERN",
+    "home"
+  ],
+  [
+    "OK LIGA MASCULINA",
+    "2026-11-07",
+    "LLO",
+    "CPV",
+    "CP VOLTREGA MOVENTO STERN",
+    "away"
+  ],
+  [
+    "OK LIGA MASCULINA",
+    "2026-11-18",
+    "CPV",
+    "CPC",
+    "CP VOLTREGA MOVENTO STERN",
+    "home"
+  ],
+  [
+    "OK LIGA MASCULINA",
+    "2026-11-21",
+    "NOIA",
+    "CPV",
+    "CP VOLTREGA MOVENTO STERN",
+    "away"
+  ],
+  [
+    "OK LIGA MASCULINA",
+    "2026-11-28",
+    "REUS",
+    "CPV",
+    "CP VOLTREGA MOVENTO STERN",
+    "away"
+  ],
+  [
+    "OK LIGA MASCULINA",
+    "2026-12-01",
+    "CPV",
+    "LLEI",
+    "CP VOLTREGA MOVENTO STERN",
+    "home"
+  ],
+  [
+    "OK LIGA MASCULINA",
+    "2026-12-05",
+    "CHC",
+    "CPV",
+    "CP VOLTREGA MOVENTO STERN",
+    "away"
+  ],
+  [
+    "OK LIGA MASCULINA",
+    "2026-12-16",
+    "CPV",
+    "BAR",
+    "CP VOLTREGA MOVENTO STERN",
+    "home"
+  ],
+  [
+    "OK LIGA MASCULINA",
+    "2026-12-19",
+    "SHUM",
+    "CPV",
+    "CP VOLTREGA MOVENTO STERN",
+    "away"
+  ],
+  [
+    "OK LIGA MASCULINA",
+    "2026-12-22",
+    "CPV",
+    "RIV",
+    "CP VOLTREGA MOVENTO STERN",
+    "home"
+  ],
+  [
+    "OK LIGA MASCULINA",
+    "2027-01-03",
+    "IHC",
+    "CPV",
+    "CP VOLTREGA MOVENTO STERN",
+    "away"
+  ],
+  [
+    "OK LIGA MASCULINA",
+    "2027-01-10",
+    "CPV",
+    "HCL",
+    "CP VOLTREGA MOVENTO STERN",
+    "home"
+  ],
+  [
+    "OK LIGA MASCULINA",
+    "2027-01-27",
+    "PAS",
+    "CPV",
+    "CP VOLTREGA MOVENTO STERN",
+    "away"
+  ],
+  [
+    "OK LIGA MASCULINA",
+    "2027-01-30",
+    "CPV",
+    "LLO",
+    "CP VOLTREGA MOVENTO STERN",
+    "home"
+  ],
+  [
+    "OK LIGA MASCULINA",
+    "2026-11-07",
+    "CPV",
+    "CHC",
+    "AMETLLER ORIGEN CP VILAFRANCA",
+    "home"
+  ],
+  [
+    "OK LIGA MASCULINA",
+    "2026-11-28",
+    "RIV",
+    "CPV",
+    "AMETLLER ORIGEN CP VILAFRANCA",
+    "away"
+  ],
+  [
+    "OK LIGA MASCULINA",
+    "2026-12-05",
+    "HCL",
+    "CPV",
+    "AMETLLER ORIGEN CP VILAFRANCA",
+    "away"
+  ],
+  [
+    "OK LIGA MASCULINA",
+    "2026-12-13",
+    "BAR",
+    "CPV",
+    "AMETLLER ORIGEN CP VILAFRANCA",
+    "away"
+  ],
+  [
+    "OK LIGA MASCULINA",
+    "2026-12-16",
+    "CPV",
+    "REUS",
+    "AMETLLER ORIGEN CP VILAFRANCA",
+    "home"
+  ],
+  [
+    "OK LIGA MASCULINA",
+    "2026-12-19",
+    "CPV",
+    "PAS",
+    "AMETLLER ORIGEN CP VILAFRANCA",
+    "home"
+  ],
+  [
+    "OK LIGA MASCULINA",
+    "2027-01-03",
+    "CPV",
+    "CPC",
+    "AMETLLER ORIGEN CP VILAFRANCA",
+    "home"
+  ],
+  [
+    "OK LIGA MASCULINA",
+    "2027-02-03",
+    "CPV",
+    "BAR",
+    "AMETLLER ORIGEN CP VILAFRANCA",
+    "home"
+  ],
+  [
+    "OK LIGA MASCULINA",
+    "2027-02-13",
+    "CPV",
+    "RIV",
+    "AMETLLER ORIGEN CP VILAFRANCA",
+    "home"
+  ],
+  [
+    "OK LIGA MASCULINA",
+    "2027-02-28",
+    "CPV",
+    "HCL",
+    "AMETLLER ORIGEN CP VILAFRANCA",
     "home"
   ]
 ]);
@@ -2800,7 +3343,8 @@ async function loadShared(){
   if(packet?.schema!=='zonaok-all-v1'||packet?.kind!=='agenda'||!Array.isArray(packet.rows)||!packet.rows.length||packet.rows.length>30000)throw Error('L’agenda total no conté partits vàlids');
   const rows=packet.rows.map(parseRow);
   if(rows.some(r=>!r))throw Error('Hi ha partits incorrectes a l’agenda total');
-  window.ZonaOKFullAgendaClubLogos=packet.clubLogos&&typeof packet.clubLogos==='object'?packet.clubLogos:{}
+  window.ZonaOKFullAgendaClubLogos=packet.clubLogos&&typeof packet.clubLogos==='object'?packet.clubLogos:{};
+  window.ZonaOKFullAgendaClubAliases=packet.clubAliases&&typeof packet.clubAliases==='object'?packet.clubAliases:{}
   totalAgendaRows=rows.map(r=>({...r,homeClub:clubOf(r.home),awayClub:clubOf(r.away)}));
   window.ZonaOKFullAgendaRows=totalAgendaRows;
   store=load();
