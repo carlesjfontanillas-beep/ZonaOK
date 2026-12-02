@@ -1,28 +1,10 @@
 {
   "new": 0,
-  "updated": 294,
-  "unmatched": 6,
+  "updated": 295,
+  "unmatched": 5,
   "ambiguousOrInvalid": 0,
   "unchanged": 0,
   "unmatchedDetails": [
-    {
-      "reason": "no_unique_fixture",
-      "fecapa": {
-        "iso": "2026-12-02",
-        "time": "20:30",
-        "competition": "OK LIGA MASCULINA",
-        "home": "HCL",
-        "away": "REUS",
-        "homeScore": 3,
-        "awayScore": 2,
-        "homeLogo": "",
-        "awayLogo": "",
-        "leagueId": "",
-        "matchId": "",
-        "status": "EN JOC"
-      },
-      "sameTimeCandidates": []
-    },
     {
       "reason": "no_unique_fixture",
       "fecapa": {
@@ -164,8 +146,19 @@
       ]
     }
   ],
-  "stateRegistered": 0,
-  "stateRegistrationDetails": [],
+  "stateRegistered": 1,
+  "stateRegistrationDetails": [
+    {
+      "iso": "2026-12-02",
+      "time": "20:30",
+      "competition": "OK LIGA MASCULINA",
+      "home": "HCL",
+      "away": "REUS",
+      "homeScore": 3,
+      "awayScore": 2,
+      "identityPending": []
+    }
+  ],
   "legacyActes": 6352,
-  "resultsLast7Days": 681
+  "resultsLast7Days": 683
 }
