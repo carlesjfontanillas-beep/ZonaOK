@@ -1,7 +1,7 @@
 {
   "new": 0,
-  "updated": 287,
-  "unmatched": 7,
+  "updated": 288,
+  "unmatched": 6,
   "ambiguousOrInvalid": 0,
   "unchanged": 0,
   "unmatchedDetails": [
@@ -38,24 +38,6 @@
         "leagueId": "",
         "matchId": "",
         "status": "FINAL"
-      },
-      "sameTimeCandidates": []
-    },
-    {
-      "reason": "no_unique_fixture",
-      "fecapa": {
-        "iso": "2026-12-02",
-        "time": "19:00",
-        "competition": "OK LIGA IBERDROLA",
-        "home": "TEL",
-        "away": "CCH",
-        "homeScore": 5,
-        "awayScore": 3,
-        "homeLogo": "",
-        "awayLogo": "",
-        "leagueId": "",
-        "matchId": "",
-        "status": "EN JOC"
       },
       "sameTimeCandidates": []
     },
@@ -132,8 +114,19 @@
       "sameTimeCandidates": []
     }
   ],
-  "stateRegistered": 0,
-  "stateRegistrationDetails": [],
+  "stateRegistered": 1,
+  "stateRegistrationDetails": [
+    {
+      "iso": "2026-12-02",
+      "time": "19:00",
+      "competition": "OK LIGA IBERDROLA",
+      "home": "TEL",
+      "away": "CCH",
+      "homeScore": 5,
+      "awayScore": 3,
+      "identityPending": []
+    }
+  ],
   "legacyActes": 6351,
-  "resultsLast7Days": 676
+  "resultsLast7Days": 677
 }
