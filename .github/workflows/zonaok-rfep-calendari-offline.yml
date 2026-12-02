@@ -36,6 +36,18 @@ jobs:
         run: gh run download 46944052611 --repo "$GITHUB_REPOSITORY" -n zonaok-rfep-bloc-2-intent-0 -D captures-rfep
       - name: Recuperar el partit amb data errònia i validar els 182 enfrontaments
         run: python rfep/reparar_calendari_capturat.py --input captures-rfep --output rfep-calendari-corregit
+      - name: Recuperar captures RFEP disponibles per completar inventari
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p pendents-rfep/calendar
+          cp rfep-calendari-corregit/rfep-resultats.json pendents-rfep/calendar/
+          gh run download 46943741097 --repo "$GITHUB_REPOSITORY" -n zonaok-rfep-bloc-1-intent-0 -D pendents-rfep/clubs
+          gh run download 46933003854 --repo "$GITHUB_REPOSITORY" -n zonaok-rfep-bloc-4-intent-0 -D pendents-rfep/roster
+          gh run download 46933139804 --repo "$GITHUB_REPOSITORY" -n zonaok-rfep-bloc-6-intent-0 -D pendents-rfep/acts
+      - name: Recuperar jugadors observats i preparar cues de plantilles, fitxes i actes
+        run: python rfep/preparar_pendents_3568.py --input pendents-rfep --output rfep-calendari-corregit
       - name: Desar JSON RFEP corregits sense publicar-los
         uses: actions/upload-artifact@v4
         with:
