@@ -17,7 +17,7 @@ from zoneinfo import ZoneInfo
 MADRID = ZoneInfo("Europe/Madrid")
 WINDOW = timedelta(minutes=165)
 NC = {"NACIONAL CATALANA MASCULINA","NACIONAL CATALANA FEMENINA"}
-EXCLUDED = re.compile(r"AJORN|APLAZ|SUSP[EÈ]|SUSPEND|CANCEL|ANUL", re.I)
+EXCLUDED = re.compile(r"AJORN|APLAZ|SUSP|CANCEL|ANUL|HORARI PENDENT", re.I)
 LIVE = {"EN JOC", "EN DIRECTE", "EN DIRECTO", "LIVE", "PLAYING",
         "IN PROGRESS", "PRIMERA PART", "SEGONA PART", "DESCANS",
         "PRIMERA PARTE", "SEGUNDA PARTE", "DESCANSO"}
@@ -54,7 +54,7 @@ def scheduled_candidates(catalog):
     output=[]
     for r in rows:
         key=identity(r)
-        if not key or counts[key]!=1 or EXCLUDED.search(norm(r.get("status"))) or norm(r.get("status")) in FINAL:continue
+        if not key or counts[key]!=1 or r.get("time")=="00:00" or EXCLUDED.search(norm(r.get("status"))) or norm(r.get("status")) in FINAL or valid_score(r):continue
         try:start=datetime.strptime(r["iso"]+" "+r["time"],"%Y-%m-%d %H:%M").replace(tzinfo=MADRID)
         except (ValueError,TypeError,KeyError):continue
         stable=(str(r.get("leagueId") or ""),str(r.get("matchId") or ""))
@@ -64,6 +64,19 @@ def scheduled_candidates(catalog):
         output.append((start,event_id,fixture,norm(r.get("competition")) in NC))
     return output
 
+def confirmed_kickoff(row, start, now):
+    """Fail closed: a saved agenda or a morning plan never proves kickoff."""
+    if row.get("time")=="00:00" or EXCLUDED.search(norm(row.get("status"))) or norm(row.get("status")) in FINAL or valid_score(row):
+        return False
+    seen=observed(row)
+    if not seen or not start<=seen<=now or now-seen>timedelta(minutes=10):
+        return False
+    # An agenda change newer than the live observation needs a new check.
+    agenda=observed(row,'agenda')
+    if agenda and agenda>seen:return False
+    return True
+
+
 def scheduled_starts(catalog, *, now, plan=None):
     """Use the current catalogue to confirm every planned start before delivery.
     Newly rescheduled fixtures can still be sent if absent from the morning plan.
@@ -71,8 +84,10 @@ def scheduled_starts(catalog, *, now, plan=None):
     local=now.astimezone(MADRID)
     planned={x['eventId'] for x in (plan or {}).get('events',[]) if x.get('mode')=='scheduled'} if (plan or {}).get('season')==catalog.get('season') else set()
     output=[]
+    by_key={identity(r):r for r in catalog.get("matches",[]) if isinstance(r,dict)}
     for start,event_id,fixture,nc in scheduled_candidates(catalog):
         if start.date()!=local.date() or not timedelta(0)<=local-start<=timedelta(minutes=10):continue
+        if not confirmed_kickoff(by_key[identity(fixture)],start,now):continue
         if nc:
             # Nacional Catalana also gets a kickoff alert from the confirmed
             # schedule, even if FECAPA never exposes a reliable LIVE transition.
@@ -183,6 +198,26 @@ def detect(before, after, *, since, now, source='both'):
             fixture=fixture_payload(r);fixture.update(previousIso=prior['iso'],previousTime=prior['time'])
             output.append({'eventId':eid,'event':'scheduleChange','source':'FECAPA','observedAt':captured.isoformat(),'fixture':fixture})
     return output
+
+def revalidate_starts(events,catalog,now):
+    """Check latest main immediately before transport, including historical SHA jobs."""
+    rows=[r for r in catalog.get('matches',[]) if isinstance(r,dict)]
+    kept=[]
+    for event in events:
+        if event.get('event')!='start':
+            kept.append(event);continue
+        fixture=event.get('fixture') or {}
+        matches=[r for r in rows if identity(r)==identity(fixture)]
+        if len(matches)!=1:continue
+        row=matches[0]
+        if any(fixture.get(k) and row.get(k) and str(fixture[k])!=str(row[k]) for k in ('leagueId','matchId')):continue
+        try:start=datetime.strptime(row['iso']+' '+row['time'],'%Y-%m-%d %H:%M').replace(tzinfo=MADRID)
+        except (ValueError,TypeError,KeyError):continue
+        if not confirmed_kickoff(row,start,now):continue
+        if not timedelta(0)<=now-start<=timedelta(minutes=10) and norm(row.get('status')) not in LIVE:continue
+        kept.append(event)
+    return kept
+
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
