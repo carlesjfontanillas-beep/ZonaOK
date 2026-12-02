@@ -1,6 +1,23 @@
-name: "ZonaOK - RFEP proves completes (Safari / WebKit)"
+name: "ZonaOK - RFEP importacions per blocs (Safari / WebKit)"
+run-name: RFEP bloc ${{ inputs.block || 1 }} · intent ${{ inputs.retry || 0 }} · cadena ${{ inputs.chain || github.run_id }}
+
 on:
   workflow_dispatch:
+    inputs:
+      block:
+        description: 'Bloc RFEP (1–7)'
+        required: true
+        default: 1
+        type: number
+      retry:
+        description: 'Reintent intern (0 o 1)'
+        required: true
+        default: 0
+        type: number
+      chain:
+        description: 'Identificador de la cadena RFEP (buit per començar)'
+        required: false
+        type: string
   push:
     branches: [main]
     paths:
@@ -10,13 +27,17 @@ permissions:
   contents: read
 
 concurrency:
-  group: zonaok-rfep-proves
+  group: rfep-chain-${{ inputs.chain || github.run_id }}
   cancel-in-progress: false
 
 jobs:
-  prova:
+  importar:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 8
+    outputs:
+      next_block: ${{ steps.capture.outputs.next_block }}
+      next_retry: ${{ steps.capture.outputs.next_retry }}
+      blocked: ${{ steps.capture.outputs.blocked }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -24,21 +45,52 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Validar sintaxi i instal·lar WebKit
+      - name: Validar codi RFEP i instal·lar WebKit
         run: |
-          python -m py_compile rfep/prova_webkit.py
+          python -m py_compile rfep/prova_webkit.py rfep/lectors.py
           python -m pip install 'playwright>=1.55,<2' 'jsonschema>=4.23,<5'
           python -m playwright install --with-deps webkit
-      - name: Provar totes les vistes RFEP sense publicació
+      - name: Importar bloc RFEP (95 segons de navegació)
+        id: capture
+        continue-on-error: true
         env:
           ZONAOK_BROWSER: webkit
           RFEP_OUTPUT: rfep-prova
+          RFEP_BLOCK: ${{ inputs.block || 1 }}
+          RFEP_RETRY: ${{ inputs.retry || 0 }}
+          RFEP_BUDGET_SECONDS: '95'
         run: python rfep/prova_webkit.py
-      - name: Desar JSON i diagnòstics RFEP
+      - name: Desar JSON i diagnòstic del bloc
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: zonaok-rfep-proves-json
+          name: zonaok-rfep-bloc-${{ inputs.block || 1 }}-intent-${{ inputs.retry || 0 }}
           path: rfep-prova/*.json
           if-no-files-found: warn
           retention-days: 7
+      - name: Marcar el bloc incomplet si cal
+        if: steps.capture.outcome != 'success'
+        run: exit 1
+
+  continuar:
+    needs: importar
+    if: ${{ always() && !cancelled() && github.run_attempt == 1 && needs.importar.outputs.blocked == 'false' && needs.importar.outputs.next_block != '' && needs.importar.outputs.next_block != '0' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - name: Activar exclusivament el següent bloc RFEP
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHAIN: ${{ inputs.chain || github.run_id }}
+          NEXT_BLOCK: ${{ needs.importar.outputs.next_block }}
+          NEXT_RETRY: ${{ needs.importar.outputs.next_retry }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$CHAIN" =~ ^[0-9]+$ ]]
+          [[ "$NEXT_BLOCK" =~ ^[1-7]$ ]]
+          [[ "$NEXT_RETRY" =~ ^[01]$ ]]
+          gh workflow run zonaok-rfep-proves.yml --repo "$GITHUB_REPOSITORY" --ref main -f block="$NEXT_BLOCK" -f retry="$NEXT_RETRY" -f chain="$CHAIN"
