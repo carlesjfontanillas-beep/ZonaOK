@@ -1,0 +1,42 @@
+name: "ZonaOK - RFEP importació puntual altres competicions"
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/zonaok-rfep-altres-competicions.yml'
+permissions:
+  contents: read
+concurrency:
+  group: rfep-chain-unique
+  cancel-in-progress: false
+jobs:
+  importar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validar els lectors RFEP
+        run: |
+          python -m py_compile rfep/importar_altres_competicions.py rfep/prova_webkit.py rfep/lectors.py rfep/actes_rfep.py
+          python rfep/test_escuts.py
+          python rfep/test_calendari.py
+      - name: Instal·lar WebKit
+        run: |
+          python -m pip install 'playwright>=1.55,<2' 'jsonschema>=4.23,<5'
+          python -m playwright install --with-deps webkit
+      - name: Descobrir catàleg i recuperar calendari i classificacions de la resta
+        run: python rfep/importar_altres_competicions.py
+      - name: Desar JSON independents i diagnòstics de cobertura
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zonaok-rfep-altres-competicions
+          path: rfep-altres-competicions/**/*.json
+          if-no-files-found: warn
+          retention-days: 7
