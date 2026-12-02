@@ -87,7 +87,8 @@ def scheduled_starts(catalog, *, now, plan=None):
     by_key={identity(r):r for r in catalog.get("matches",[]) if isinstance(r,dict)}
     for start,event_id,fixture,nc in scheduled_candidates(catalog):
         if start.date()!=local.date() or not timedelta(0)<=local-start<=timedelta(minutes=10):continue
-        if not confirmed_kickoff(by_key[identity(fixture)],start,now):continue
+        # Agenda is the source of truth for kickoff time. Do not wait for a
+        # FECAPA live-state transition or a fresh direct-feed timestamp.
         if nc:
             # Nacional Catalana also gets a kickoff alert from the confirmed
             # schedule, even if FECAPA never exposes a reliable LIVE transition.
@@ -213,8 +214,15 @@ def revalidate_starts(events,catalog,now):
         if any(fixture.get(k) and row.get(k) and str(fixture[k])!=str(row[k]) for k in ('leagueId','matchId')):continue
         try:start=datetime.strptime(row['iso']+' '+row['time'],'%Y-%m-%d %H:%M').replace(tzinfo=MADRID)
         except (ValueError,TypeError,KeyError):continue
-        if not confirmed_kickoff(row,start,now):continue
-        if not timedelta(0)<=now-start<=timedelta(minutes=10) and norm(row.get('status')) not in LIVE:continue
+        status=norm(row.get('status'))
+        if event.get('startSource')=='Agenda' or fixture.get('startSource')=='Agenda':
+            # Scheduled agenda starts are delivered by clock time, not by a
+            # FECAPA live notification. Still reject cancelled or finished matches.
+            if EXCLUDED.search(status) or status in FINAL or (valid_score(row) and status not in LIVE):continue
+            if not timedelta(0)<=now-start<=timedelta(minutes=10):continue
+        else:
+            if not confirmed_kickoff(row,start,now):continue
+            if not timedelta(0)<=now-start<=timedelta(minutes=10) and status not in LIVE:continue
         kept.append(event)
     return kept
 
