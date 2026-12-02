@@ -172,7 +172,7 @@ async def roster(p):
     return {'players':len(r['rows']),'teamsDiscovered':len(teams),'headers':r.get('headerCounts')}
 
 async def profile(p):
-    args={'league':LEAGUE,'team':TEAM,'season':SEASON}
+    args={'league':LEAGUE,'team':TEAM,'season':SEASON,'competitionName':'OK LIGA MASCULINA' if LEAGUE=='3568' else ''}
     js=adapt(players.PROFILE_DIAG)
     base=await stable(p,js,args,lambda x:x.get('ready'))
     scope=p.locator('.sidgad-player-overlay-shell:visible')
