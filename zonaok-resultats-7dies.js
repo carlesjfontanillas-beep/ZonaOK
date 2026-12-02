@@ -161,20 +161,20 @@
     return Boolean((clubOf(agenda.home) && clubOf(agenda.home) === clubOf(score.home)) ||
       (clubOf(agenda.away) && clubOf(agenda.away) === clubOf(score.away)));
   };
+  const madridFormatter=new Intl.DateTimeFormat('en-GB',{
+    timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'
+  });
   const madridTimeKey = instant => {
-    const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {
-      timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit',
-      hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
-    }).formatToParts(instant).filter(x => x.type !== 'literal').map(x => [x.type, x.value]));
+    const p = Object.fromEntries(madridFormatter.formatToParts(instant).filter(x => x.type !== 'literal').map(x => [x.type, x.value]));
     return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`;
   };
   const rowDateKey = r => `${r.iso}T${String(r.time || '').padStart(5, '0')}`;
+  const prettyFormatter=new Intl.DateTimeFormat('ca-ES',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});
+  const prettyDateCache=new Map();
   const prettyDate = iso => {
-    try {
-      return new Intl.DateTimeFormat('ca-ES', {
-        weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC'
-      }).format(new Date(`${iso}T12:00:00Z`));
-    } catch (_) { return iso; }
+    if(prettyDateCache.has(iso))return prettyDateCache.get(iso);
+    try {const value=prettyFormatter.format(new Date(`${iso}T12:00:00Z`));prettyDateCache.set(iso,value);return value}
+    catch (_) { return iso; }
   };
   const sameCategory = (a, b) => norm(a) === norm(b);
   const newest = (a, b) => String(b.capturedAt || b.scoreCapturedAt || '').localeCompare(String(a.capturedAt || a.scoreCapturedAt || ''));
@@ -261,7 +261,11 @@
     return rows.filter(r => {
       if (!r || !/^20\d\d-\d\d-\d\d$/.test(String(r.iso)) ||
           !/^\d{2}:\d{2}$/.test(String(r.time)) || !r.home || !r.away) return false;
-      const dt = rowDateKey(r), state = norm(r.status);
+      const dt = rowDateKey(r);
+      if(period==='past'&&(dt<recentEdge||dt>current))return false;
+      if(period==='upcoming'&&(dt<=current||dt>futureEdge))return false;
+      if(period==='live'&&dt>current)return false;
+      const state = norm(r.status);
       if (cancelledStatus.test(state)) return false;
       const explicitLive = liveStatus.test(state);
       const finished = confirmedFinish(r,current);
@@ -294,10 +298,14 @@
     renderCards();
   }
 
+  async function readJson(path){
+    const response=await fetch(path,{cache:'no-cache'});
+    if(!response.ok)throw Error('No s’ha pogut llegir '+path);
+    return response.json();
+  }
+  async function optionalJson(path){try{return await readJson(path)}catch{return null}}
   async function loadData() {
-    const response = await fetch('zonaok-tots-agenda.json', {cache:'no-cache'});
-    if (!response.ok) throw new Error('No s’ha pogut carregar l’agenda total.');
-    const packet = await response.json();
+    const packet = typeof window.ZonaOKReadAgendaPacket==='function'?await window.ZonaOKReadAgendaPacket():await readJson('zonaok-tots-agenda.json');
     if (packet?.schema !== 'zonaok-all-v1' || packet?.kind !== 'agenda' || !Array.isArray(packet.rows) || !packet.rows.length)
       throw new Error('L’agenda total és buida o no té el format esperat.');
     publishedAt = packet.capturedAt || packet.publishedAt || '';
@@ -305,13 +313,7 @@
   }
 
   // Enllaços d'acta independents de l'Agenda. No modifiquen marcadors ni filtres.
-  async function enrichActes(rows) {
-    let data;
-    try {
-      const response = await fetch('zonaok-tots-actes.json', {cache:'no-cache'});
-      if (!response.ok) return rows;
-      data = await response.json();
-    } catch (_) { return rows; }
+  function enrichActes(rows,data) {
     if (data?.schema !== 'zonaok-actes-total-v1' || data?.kind !== 'actes-total' || !Array.isArray(data.rows)) return rows;
     const linked = new Map();
     const ambiguous = new Set();
@@ -357,13 +359,7 @@
       return {...row,...f,actaUrl:row.actaUrl||'https://www.hoqueipatins.fecapa.cat/?liga='+f.leagueId+'&vista=calendar&partido='+f.matchId};
     });
   }
-  async function enrichLiveIds(rows){
-    try{
-      const response=await fetch('zonaok-live-idp.json',{cache:'no-cache'});
-      if(!response.ok)return rows;
-      return mergeLiveIds(rows,await response.json());
-    }catch(_){return rows;}
-  }
+
 
   function buildTeam(name, importedLogo, row, side) {
     const team = make('div', 'side');
@@ -524,9 +520,9 @@
     status.textContent = 'Carregant dades de GitHub…';
     pendingLoad=(async()=>{
       try {
-        const data = await loadData();
-        // Conservem totes les files per poder canviar de període a l'hora exacta.
-        const combined=await enrichLiveIds(await enrichActes(data.rows));
+        const [data,actes,liveIds]=await Promise.all([loadData(),optionalJson('zonaok-tots-actes.json'),optionalJson('zonaok-live-idp.json')]);
+        // Mateix ordre de conciliació; lectures de xarxa simultànies.
+        const combined=mergeLiveIds(enrichActes(data.rows,actes),liveIds);
         loadedRows=combined;
         const now=new Date();
         setTeamAliases([...rowsInPeriod(combined,'past',now),...rowsInPeriod(combined,'live',now),...rowsInPeriod(combined,'upcoming',now)], data.agendaRows || []);

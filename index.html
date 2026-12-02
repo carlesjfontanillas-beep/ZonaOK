@@ -3233,11 +3233,23 @@ async function loadActesJSON(){
 }
 
 function downloadShared(){const packet={version:3,publishedAt:new Date().toISOString(),data:load()};const a=mk('a');const url=URL.createObjectURL(new Blob([JSON.stringify(packet,null,2)],{type:'application/json'}));a.href=url;a.download='zonaok-data.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);toast('Fitxer preparat. Puja zonaok-data.json a l\u2019arrel del repositori i confirma el commit.');}
+/* Una sola lectura de l'Agenda quan Inici i Resultats la demanen alhora. */
+let sharedAgendaRead=null,sharedAgendaPacket=null,sharedAgendaAt=0;
+window.ZonaOKReadAgendaPacket=function(force=false){
+ if(sharedAgendaRead)return sharedAgendaRead;
+ if(!force&&sharedAgendaPacket&&Date.now()-sharedAgendaAt<5000)return Promise.resolve(sharedAgendaPacket);
+ sharedAgendaRead=fetch('zonaok-tots-agenda.json',{cache:'no-cache'}).then(response=>{
+  if(!response.ok)throw Error('No s’ha pogut carregar l’agenda total ('+response.status+')');
+  return response.json();
+ }).then(packet=>{
+  if(packet?.schema!=='zonaok-all-v1'||packet?.kind!=='agenda'||!Array.isArray(packet.rows)||!packet.rows.length||packet.rows.length>30000)throw Error('L’agenda total no conté partits vàlids');
+  sharedAgendaPacket=packet;sharedAgendaAt=Date.now();return packet;
+ }).finally(()=>{sharedAgendaRead=null});
+ return sharedAgendaRead;
+};
 async function loadShared(){
  try {
-  const response=await fetch('zonaok-tots-agenda.json',{cache:'no-cache'});
-  if(!response.ok)throw Error('No s’ha pogut carregar l’agenda total ('+response.status+')');
-  const packet=await response.json();
+  const packet=await window.ZonaOKReadAgendaPacket(true);
   if(packet?.schema!=='zonaok-all-v1'||packet?.kind!=='agenda'||!Array.isArray(packet.rows)||!packet.rows.length||packet.rows.length>30000)throw Error('L’agenda total no conté partits vàlids');
   const rows=packet.rows.map(parseRow);
   if(rows.some(r=>!r))throw Error('Hi ha partits incorrectes a l’agenda total');
@@ -3489,7 +3501,7 @@ window.ZonaOKRefreshMatches=window.ZonaOKRefreshSources=async function(){
 })();
 </script>
 <script defer src="zonaok-gestos.js?v=20261125-relectura1"></script>
-  <script defer src="zonaok-resultats-7dies.js?v=20261130-live-incidencies1"></script>
+  <script defer src="zonaok-resultats-7dies.js?v=20261202-rendiment1"></script>
   <script defer src="zonaok-golejadors.js?v=20261128-incidencies2"></script>
   <script defer src="zonaok-live-incidents.js?v=20261130-historial-acta1"></script>
   <script defer src="jugadors-nav.js?v=20261201-classificacions-verificades2"></script>
