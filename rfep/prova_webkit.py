@@ -189,6 +189,19 @@ async def profile(p):
         if len(options)!=1:continue
         await options[0].click(timeout=5000)
         await p.wait_for_timeout(1800);guard(p)
+        # A player with several competitions may default to Todas or another
+        # competition. Select the unique matching visible option explicitly.
+        if key=='summary' and args.get('competitionName'):
+            selects=[x for x in await scope.locator('#sidgad-player-ficha select[data-ficha-select], #sidgad-player-ficha select').all() if await x.is_visible()]
+            if len(selects)==1:
+                opts=await selects[0].locator('option').all()
+                expected=args['competitionName'].strip().casefold()
+                matching=[o for o in opts if (await o.inner_text()).strip().casefold()==expected]
+                if len(matching)==1:
+                    value=await matching[0].get_attribute('value')
+                    if value is not None and value!=await selects[0].input_value():
+                        await selects[0].select_option(value=value,timeout=5000)
+                        await p.wait_for_timeout(1200);guard(p)
         try:
             views[key]=await stable(p,js,{**args,'matchTab':key=='matches'},lambda x:x.get('ready') and x.get('activeTab')==tab)
         except RuntimeError:
@@ -198,9 +211,10 @@ async def profile(p):
     sports={k:v for k,v in summary.get('fields',{}).items() if k!='birthYear'} if confirmed else {}
     links=views.get('matches',{}).get('matches',[])
     validated=confirmed and bool(sports or summary.get('rawCards'))
+    empty_summary=summary.get('activeTab')=='resumen' and not confirmed and not summary.get('rawCards') and not any(k in summary.get('fields',{}) for k in ('played','goals','assists','directFreeHits','penalties','blueCards','redCards'))
     structure=await p.evaluate("""() => {const root=document.querySelector('.sidgad-player-overlay-shell,.sidgad-player-overlay-body');if(!root)return {};return {classes:[...new Set([...root.querySelectorAll('[class*="sidgad-player"]')].flatMap(e=>[...e.classList]))].slice(0,100),controls:[...root.querySelectorAll('[role="tab"],button[aria-controls],button[class*="tab"]')].map(e=>({label:(e.getAttribute('aria-label')||e.innerText||'').trim().slice(0,70),controls:e.getAttribute('aria-controls'),className:e.className})),tables:root.querySelectorAll('table').length}}""")
     guard(p)
-    packet('jugadors',[{'playerId':PLAYER,'teamId':TEAM,'leagueId':LEAGUE,'identity':summary.get('identity',{}),'competition':summary.get('competition'),'sports':sports,'rawCards':summary.get('rawCards',{}) if confirmed else {},'matches':links,'profileValidated':validated}])
+    packet('jugadors',[{'playerId':PLAYER,'teamId':TEAM,'leagueId':LEAGUE,'identity':summary.get('identity',{}),'competition':summary.get('competition'),'sports':sports,'rawCards':summary.get('rawCards',{}) if confirmed else {},'matches':links,'profileValidated':validated,'summaryWithoutLeagueData':empty_summary}])
     packet('jugadors-diagnostic',[{'views':{k:{'fields':sorted(x.get('fields',{})),'activeTab':x.get('activeTab'),'competition':x.get('competition'),'leagueConfirmed':x.get('leagueConfirmed'),'cardFields':sorted(x.get('rawCards',{})),'tableInfo':x.get('tableInfo',[]),'labels':x.get('discoveredLabels',{}),'matches':len(x.get('matches',[]))} for k,x in views.items()},'structure':structure}])
     return {'fields':sorted(sports),'matchLinks':len(links),'validated':validated}
 
@@ -252,7 +266,7 @@ async def statistics(p):
     from estadistiques_rfep import JS_SCORERS
     r=await stable(p,JS_SCORERS,{'league':LEAGUE,'season':SEASON},lambda x:bool(x.get('rows')))
     guard(p)
-    packet('estadistiques',r['rows'],validated=r['validated'],headers=r['headers'],invalid=r['invalid'],duplicates=r['duplicates'])
+    packet('estadistiques',r['rows'],validated=r['validated'],headers=r['headers'],invalid=r['invalid'],duplicates=r['duplicates'],inactiveRows=r.get('inactiveRows',0),rejected=r.get('rejected',[]))
     return {'tables':r['tableCount'],'playerRows':len(r['rows']),'validated':r['validated'],'invalid':r['invalid'],'duplicates':r['duplicates']}
 
 STAGES=[
