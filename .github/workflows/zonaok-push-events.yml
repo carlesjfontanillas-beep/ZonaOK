@@ -193,6 +193,21 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          if [ "${{ github.event_name }}" != workflow_dispatch ] || [ "${{ inputs.test_scenario }}" = production ] || [ "${{ inputs.test_scenario }}" = scheduled_now ]; then
+            git fetch origin main
+            git show origin/main:zonaok-tots-partits.json > push-current.json
+            PYTHONPATH=scripts python - <<'PY'
+          import json
+          from datetime import datetime,timezone
+          from zonaok_push_events import revalidate_starts
+          p='push-batch.json'
+          batch=json.load(open(p))
+          original=len(batch['events'])
+          batch['events']=revalidate_starts(batch['events'],json.load(open('push-current.json')),datetime.now(timezone.utc))
+          json.dump(batch,open(p,'w'),ensure_ascii=False)
+          print('Avisos descartats per horari o estat no confirmat:',original-len(batch['events']))
+          PY
+          fi
           request_url="${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=zonaok-push"
           token="$(curl --fail --silent --show-error -H "Authorization: bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}" "$request_url" | python -c 'import json,sys; print(json.load(sys.stdin)["value"])')"
           # Pass credentials via environment, never persist or print them.
