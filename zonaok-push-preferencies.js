@@ -45,6 +45,12 @@
     renderTargets();
   });
   const queries = Object.create(null);
+  function clearSearchAfterSelection(group,search,card,checked){
+    if(!checked)return;
+    queries[group]='';
+    search.value='';
+    card.scrollTop=0;
+  }
   const normalizeSearch = value => String(value ?? '').normalize('NFD')
     .replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('ca')
     .replace(/[^\p{L}\p{N}]+/gu,' ').trim();
@@ -134,6 +140,7 @@
               prefs.targets=prefs.targets.filter(t=>!item.remove.includes(t));
               if(input.checked)for(const t of item.defaults)if(t&&!prefs.targets.includes(t))prefs.targets.push(t);
               save();
+              clearSearchAfterSelection(group,search,card,input.checked);
               // El canvi ha de propagar-se fins al listener de sincronització push abans de redibuixar.
               queueMicrotask(draw);
             });
@@ -169,7 +176,9 @@
           prefs.targets = prefs.targets.filter(v => v !== target);
           if (input.checked) prefs.targets.push(target);
           save();
-          reorderRows(list,rows,noMatches);
+          clearSearchAfterSelection(group,search,card,input.checked);
+          // Conserva l'esdeveniment change fins que el servidor l'hagi rebut.
+          queueMicrotask(()=>{reorderRows(list,rows,noMatches);applyFilter();});
         });
         label.append(input,span); list.append(label);
         rows.push({label,input,rank,text: normalizeSearch(name + ' ' + id)});
