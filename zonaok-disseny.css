@@ -101,11 +101,17 @@ html.zok-admin-device body main.app > .mast.zok-fed-preview .zok-fed-switch butt
 html.zok-admin-device body main.app > .mast.zok-fed-preview .zok-fed-switch button:focus-visible{outline:2px solid #fff;outline-offset:1px}
 html:not(.zok-admin-device) .zok-fed-switch,html:not(.zok-admin-device) .zok-fed-preview-note,.zok-fed-preview-note[hidden]{display:none!important}
 html.zok-admin-device body main.app > .zok-fed-preview-note:not([hidden]){margin:0 0 8px;padding:7px 9px;border:1px solid #b68b49;border-radius:8px;color:#ffe1a1;background:#3a3325;font-size:11px;line-height:1.35}
+/* Favorits només amb estrella al mode de proves, també en pantalles grans. */
+html.zok-admin-device body main.app > .mast.zok-fed-preview .zok-favorites-top strong{display:none!important}
+html.zok-admin-device body main.app > .mast.zok-fed-preview .zok-favorites-top{width:40px;min-width:40px;flex:0 0 40px;padding:0!important}
+html.zok-admin-device body main.app > .mast.zok-fed-preview .zok-favorites-top span{font-size:23px}
+html.zok-admin-device body main.app > .mast.zok-fed-preview .zok-fed-switch{margin-inline:3px 4px;gap:3px}
 @media(max-width:470px){
- html.zok-admin-device body main.app > .mast.zok-fed-preview .zok-favorites-top strong{display:none!important}
- html.zok-admin-device body main.app > .mast.zok-fed-preview .zok-favorites-top{width:34px;min-width:34px;flex:0 0 34px;padding:0!important}
- html.zok-admin-device body main.app > .mast.zok-fed-preview .zok-favorites-top span{font-size:23px}
  html.zok-admin-device body main.app > .mast.zok-fed-preview .zok-header-actions{gap:3px!important}
+}
+@media(max-width:400px){
+ html.zok-admin-device body main.app > .mast.zok-fed-preview .zok-favorites-top{width:34px;min-width:34px;flex-basis:34px}
+ html.zok-admin-device body main.app > .mast.zok-fed-preview .zok-fed-switch{margin-inline:0 1px;gap:2px}
 }
 @media(max-width:350px){
  html.zok-admin-device body main.app > .mast.zok-fed-preview{padding-inline:6px!important;gap:3px!important}
