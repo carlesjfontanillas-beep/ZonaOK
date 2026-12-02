@@ -10,7 +10,7 @@ from zonaok_agenda_dates_review import capture
 from zonaok_fecapa_unificat import invalid_fixture_team, state_competition, state_team_key, state_team_names, validate_row, official_logo_id, build_club_alias_table, load_equivalence_catalog
 
 MADRID=ZoneInfo('Europe/Madrid')
-EXCLUDED=re.compile(r'AJORN|APLAZ|SUSP[EÈ]|SUSPEND|CANCEL|ANUL',re.I)
+EXCLUDED=re.compile(r'AJORN|APLAZ|SUSP|CANCEL|ANUL|HORARI PENDENT',re.I)
 LIVE=re.compile(r'EN JOC|EN DIRECTE|EN DIRECTO|LIVE|PLAYING|PRIMERA PART|SEGONA PART|DESCANS',re.I)
 FINAL=re.compile(r'\b(FINAL|FINALITZAT|FINALIZADO|ACABAT|ACABADO|FINISHED|FULL TIME)\b',re.I)
 def pair(r):
@@ -157,6 +157,8 @@ def merge(doc,packet):
         a,b=old[i],incoming[j];r=rows[i]
         if not (recent(a,cut) or recent(b,cut)):continue
         if a.get('lastAgendaAt') and check_when(a['lastAgendaAt'])>clock:continue
+        # A capture begun before a live suspension cannot revive the old slot.
+        if a.get('directScheduleHoldAt') and check_when(a['directScheduleHoldAt'])>clock:continue
         if slot(a)!=slot(b):
             # The current official FECAPA schedule always overrides an old unplayed slot.
             if score_tuple(a) or a.get('actaState')=='available' or LIVE.search(clean(a.get('status'))):
@@ -167,8 +169,11 @@ def merge(doc,packet):
                 changes.append({'competition':r['competition'],'home':r['home'],'away':r['away'],'previousIso':a['iso'],'previousTime':a['time'],'iso':r['iso'],'time':r['time'],'leagueId':r.get('leagueId'),'matchId':r.get('matchId'),'proof':proof})
         if clean(b.get('venue')) and clean(b.get('venue'))!=clean(a.get('venue')) and not score_tuple(a):r['venue']=b['venue']
         status=clean(b.get('status'))
+        if b.get('time')=='00:00' and not score_tuple(b) and not status:
+            status=clean(a.get('status')) if EXCLUDED.search(clean(a.get('status'))) else 'HORARI PENDENT'
         if status and EXCLUDED.search(status) and not score_tuple(a) and not LIVE.search(clean(a.get('status'))):r['status']=status
-        elif status and EXCLUDED.search(clean(a.get('status'))) and not EXCLUDED.search(status):r['status']=status
+        elif status and EXCLUDED.search(clean(a.get('status'))) and not EXCLUDED.search(status) and b.get('time')!='00:00':r['status']=status
+        elif norm(a.get('status'))=='HORARI PENDENT' and b.get('time')!='00:00' and slot(a)!=slot(b):r['status']=status
         # The day after, a numeric official Agenda score is final evidence.
         if r['iso']<today.isoformat() and score_tuple(b) and not EXCLUDED.search(status or clean(r.get('status'))) and not LIVE.search(status):
             if not score_tuple(a):
@@ -183,6 +188,7 @@ def merge(doc,packet):
         if any(i not in used_old for i in oi.get(pair(b),[])) or key(b) in old_keys:
             conflicts.append({'reason':'ambiguous_or_duplicate','incoming':key(b)});continue
         r=canonicalize(b);r['lastAgendaAt']=captured
+        if r.get('time')=='00:00' and not score_tuple(r) and not clean(r.get('status')):r['status']='HORARI PENDENT'
         if r['iso']<today.isoformat() and score_tuple(r) and not EXCLUDED.search(clean(r.get('status'))) and not LIVE.search(clean(r.get('status'))):
             r.update(status='FINAL',scoreSource='Agenda',scoreUpdatedAt=captured,finalDetectedAt=captured,agendaRecoveredAt=captured)
         elif r['iso']>=today.isoformat() and score_tuple(r):
