@@ -238,7 +238,7 @@
     selected = {...Object.fromEntries(GROUPS.map(([key]) => {
       const values = key === 'clubs' ? [...new Set(migratedClubs)] : selected[key];
       return [key, values];
-    })), teamNames: selected.teamNames || {}, clubLogoUrls: favoriteClubLogos, teamLogoUrls: {}, clubColors: migrateClubMap(selected.clubColors), teamColors: selected.teamColors || {}, teamLeagueIds: {...(selected.teamLeagueIds||{}), ...Object.fromEntries(selected.teams.map(id=>{const record=catalog.teamRecords.find(item=>item.key===id);return [id,record?.leagueId||'']}))}, playerIds: selected.playerIds || {}};
+    })), teamNames: selected.teamNames || {}, clubLogoUrls: favoriteClubLogos, teamLogoUrls: {}, clubColors: migrateClubMap(selected.clubColors), teamColors: selected.teamColors || {}, teamLeagueIds: {...(selected.teamLeagueIds||{}), ...Object.fromEntries(selected.teams.map(id=>{const record=catalog.teamRecords.find(item=>item.key===id);return [id,record?.leagueId||selected.teamLeagueIds?.[id]||'']}))}, playerIds: selected.playerIds || {}};
     save();
     render();
   }
@@ -543,7 +543,9 @@
         try { standings = await standingsResponse.json(); }
         catch (error) { console.warn('Favorits: classificacions no disponibles', error); }
       }
-      buildCatalog(packet.rows, standings, packet.clubLogos || {});
+      // Favorits compartits: incloure només dades HE de competicions amb calendari verificat.
+      // Els avisos continuen al catàleg HC fins que el servidor admeti HE.
+      if(!catalogOnly&&window.ZonaOKFederacions){const F=window.ZonaOKFederacions;await Promise.all([F.load('agenda'),F.load('classificacions')]);const rows=F.agendaRows(packet.rows,'all');const groups=F.standings(standings.competitions||standings.leagues||{},'all');buildCatalog(rows,{...standings,competitions:groups},packet.clubLogos||{});}else buildCatalog(packet.rows, standings, packet.clubLogos || {});
       if (catalogOnly) return;
       nodes.status.textContent = location.protocol === 'file:'
         ? 'Previsualització local: Safari pot separar les seleccions de Favorits i Inici.'

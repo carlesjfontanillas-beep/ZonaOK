@@ -91,6 +91,7 @@
   // El nom del partit conserva el sufix oficial; només els filtres el treuen.
   const displayTeamName = (name, row, side) => {
     const full = String(name || '').trim();
+    if(row?.federation==='HE')return full;
     const stateName = window.ZonaOKStateTeamName?.(full, row, side);
     if (stateName !== undefined && stateName !== null) return stateName;
     const key = norm(full).replace(/ /g, '');
@@ -185,9 +186,9 @@
   let availableCategories=[], selectedCategory=null;
   let onlyMissingActa = false;
   const adminAllowed = () => window.ZonaOKAdminDevice?.allowed() === true;
-  const recentActaUrl = row => window.ZonaOKActaLinks?.savedUrl(row)||window.ZonaOKActes?.url(row,row.leagueId||'live')||'';
+  const recentActaUrl = row => row.federation==='HE'?'':(window.ZonaOKActaLinks?.savedUrl(row)||window.ZonaOKActes?.url(row,row.leagueId||'live')||'');
   function syncMissingActa(){
-    const enabled = adminAllowed() && activePeriod === 'past';
+    const enabled = adminAllowed() && activePeriod === 'past' && window.ZonaOKFederacions?.mode!=='esp';
     if (!enabled) onlyMissingActa = false;
     if(missingActaButton){missingActaButton.hidden = !enabled;missingActaButton.setAttribute('aria-pressed',String(onlyMissingActa));}
   }
@@ -264,7 +265,7 @@
       const dt = rowDateKey(r);
       if(period==='past'&&(dt<recentEdge||dt>current))return false;
       if(period==='upcoming'&&(dt<=current||dt>futureEdge))return false;
-      if(period==='live'&&dt>current)return false;
+      if(period==='live'&&(dt>current||r.federation==='HE'))return false;
       const state = norm(r.status);
       if (cancelledStatus.test(state)) return false;
       const explicitLive = liveStatus.test(state);
@@ -309,7 +310,10 @@
     if (packet?.schema !== 'zonaok-all-v1' || packet?.kind !== 'agenda' || !Array.isArray(packet.rows) || !packet.rows.length)
       throw new Error('L’agenda total és buida o no té el format esperat.');
     publishedAt = packet.capturedAt || packet.publishedAt || '';
-    return {__all:true, rows:packet.rows, agendaRows:packet.rows};
+    await window.ZonaOKFederacions?.ready();
+    const rows=window.ZonaOKFederacions?.agendaRows(packet.rows)||packet.rows;
+    if(window.ZonaOKFederacions?.mode==='esp')publishedAt=window.ZonaOKFederacions.get('agenda')?.reconciledAt||window.ZonaOKFederacions.get('agenda')?.capturedAt||'';
+    return {__all:true, rows, agendaRows:rows};
   }
 
   // Enllaços d'acta independents de l'Agenda. No modifiquen marcadors ni filtres.
@@ -329,6 +333,7 @@
       else linked.set(f.key, f);
     }
     return rows.map(row => {
+      if(row.federation==='HE')return row;
       const k = key(row), f = linked.get(k);
       if (!f || ambiguous.has(k) || (row.matchId && String(row.matchId) !== String(f.matchId)) ||
           (row.leagueId && String(row.leagueId) !== String(f.leagueId)) ||
@@ -354,6 +359,7 @@
     const counts=new Map();
     for(const row of rows){const k=key(row);if(entries.has(k))counts.set(k,(counts.get(k)||0)+1);}
     return rows.map(row=>{
+      if(row.federation==='HE')return row;
       const k=key(row), f=entries.get(k);
       if(!f||conflicts.has(k)||counts.get(k)!==1||(row.matchId&&String(row.matchId)!==f.matchId)||(row.leagueId&&String(row.leagueId)!==f.leagueId))return row;
       return {...row,...f,actaUrl:row.actaUrl||'https://www.hoqueipatins.fecapa.cat/?liga='+f.leagueId+'&vista=calendar&partido='+f.matchId};
@@ -366,7 +372,7 @@
     const crest = make('div', 'crest');
     const club = clubOf(name);
     const logo = club === 'barca' ? '234' : club === 'celoni' ? '281' : '';
-    const trusted = /^https:\/\/sidgad\.cloud\/fecapa\/images\/logos_clubes\/\d+\.png$/.test(String(importedLogo||'')) ? importedLogo : '';
+    const trusted = /^https:\/\/sidgad\.cloud\/(?:fecapa|rfep|fep)\/images\/logos_clubes\/[a-z0-9][a-z0-9_-]*\.(?:png|gif)$/i.test(String(importedLogo||'')) ? importedLogo : '';
     if (logo || trusted) {
       const image = make('img');
       image.src = trusted || `https://sidgad.cloud/fecapa/images/logos_clubes/${logo}.png`;
@@ -481,7 +487,7 @@
     const club = clubFilter.value, category = categoryFilter.value;
     syncMissingActa();
     const selected = matches.filter(r =>
-      (!onlyMissingActa || (!/^OK\s*LIGA(?:\s|$)/.test(norm(r.competition)) && !recentActaUrl(r) && !/^\d{3,10}$/.test(String(r.matchId||r.idp||'').trim()))) &&
+      (!onlyMissingActa || (r.federation!=='HE' && !/^OK\s*LIGA(?:\s|$)/.test(norm(r.competition)) && !recentActaUrl(r) && !/^\d{3,10}$/.test(String(r.matchId||r.idp||'').trim()))) &&
       (!club || queryMatches(teamLabel(r.home,teamKey(r.home,r.homeLogo),r,'home'),club) || queryMatches(teamLabel(r.away,teamKey(r.away,r.awayLogo),r,'away'),club)) &&
       categoryMatches(r,category,availableCategories,selectedCategory));
     counter.textContent = `${selected.length} ${selected.length === 1 ? 'partit' : 'partits'}`;
@@ -693,6 +699,7 @@
 
     // El botó nou no té data-tab: no interfereix amb el selectSection d'app.js.
     window.ZonaOKRefreshRecent=()=>openResults(true);
+    window.addEventListener('zonaok:federacio-canvi',async()=>{if(!document.body.classList.contains('zok-recent-mode')||panel.hidden)return;clubFilter.value='';categoryFilter.value='';onlyMissingActa=false;matches=[];loadedRows=[];periodLoaded=false;content.replaceChildren();if(pendingLoad)await pendingLoad;if(document.body.classList.contains('zok-recent-mode')&&!panel.hidden)await openResults(true)});
     // Reclassificació local mentre el menú és visible, sense activar importacions.
     let lastMinute = '', lastRead = Date.now();
     setInterval(()=>{

@@ -1,42 +1,84 @@
-/* ZonaOK · selector experimental de federació, exclusiu del mode admin local.
-   No modifica imports, preferències esportives ni filtratge de dades FECAPA. */
+/* ZonaOK · HC/HE: lectures independents i selecció pública. Les fonts originals no es modifiquen. */
 (()=>{
 'use strict';
-const KEY='ZONAOK_FEDERACIO_ADMIN_V1',choices=[['all','Totes','Totes les federacions'],['cat','HC','HC · Hoquei català'],['esp','HE','HE · Hoquei estatal (prova)']];
+const KEY='ZONAOK_FEDERACIO_V1',choices=[['all','Totes','Totes les competicions'],['cat','HC','Hoquei català'],['esp','HE','Hoquei estatal']];
 const valid=v=>choices.some(c=>c[0]===v);
-const allowed=()=>window.ZonaOKAdminDevice?.allowed()===true;
-function read(){try{const v=localStorage.getItem(KEY);return valid(v)?v:'all'}catch{return 'all'}}
-let current=read(),bar=null,note=null,mast=null;
+function read(){try{const v=localStorage.getItem(KEY)||localStorage.getItem('ZONAOK_FEDERACIO_ADMIN_V1');return valid(v)?v:'all'}catch{return 'all'}}
+let current=read(),bar=null,notice=null;
+const norm=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Z0-9]+/gi,' ').trim().toUpperCase();
+const isState=v=>/^(?:OK\s*LIGA|IBERDROLA|COPA (?:DEL REY|DE LA REINA|DEL REI|DE LA REINA)|SUPER\s*COPA (?:DE ESPANA|D ESPANYA)|CAMPEONATO DE ESPANA|CAMPIONAT D ESPANYA|LIGA ESTATAL|LLIGA ESTATAL)(?: |$)/.test(norm(v));
+const clean=v=>String(v??'').replace(/RFEP/gi,'HE');
+const he=r=>r?.federation==='HE';
+const isCat=r=>!he(r)&&!isState(r?.competition||r?.name||r?.category);
+const allowRow=(r,mode=current)=>mode==='esp'?he(r):mode==='cat'?isCat(r):he(r)||isCat(r);
+const cache=new Map(),pending=new Map(),failures=new Set();
+const kinds=['agenda','classificacions','jugadors-parcial','actes-parcials','clubs','resultats'];
+const stamp=p=>p?.capturedAt||p?.reconciledAt||'';
+function fixtureRows(p){
+ const seen=new Set(),out=[];
+ for(const raw of p.rows||[]){
+  if(!raw||!/^\d{4}-\d{2}-\d{2}$/.test(raw.iso)||!raw.home||!raw.away||!raw.competition||!isState(raw.competition))continue;
+  const time=/^\d{1,2}:\d{2}$/.test(String(raw.time))?String(raw.time).padStart(5,'0'):'';
+  const id=raw.matchId?'HE:'+raw.matchId:'',league=raw.leagueId?'HE:'+raw.leagueId:'';
+  const key=id?league+'|'+id:[raw.iso,time,norm(raw.competition),norm(raw.home),norm(raw.away)].join('|');
+  if(seen.has(key))continue;seen.add(key);
+  const score=v=>v==null||v===''||!Number.isInteger(Number(v))||Number(v)<0?null:Number(v);
+  out.push({...raw,federation:'HE',source:'HE',competition:clean(raw.competition),home:clean(raw.home),away:clean(raw.away),time,officialMatchId:String(raw.matchId||''),matchId:id,id,leagueId:league,league,actaUrl:'',capturedAt:stamp(p),scoreSource:'HE',homeScore:score(raw.homeScore),awayScore:score(raw.awayScore),status:/^(?:FINAL|FINALIZADO|FINALITZAT|AJORNAT|APLAZADO|CANCELADO|SUSPENDIDO)$/i.test(String(raw.status))?String(raw.status):''});
+ }
+ return out;
+}
+function standingsPacket(p){
+ const entries={};
+ for(const [id,g] of Object.entries(p.competitions||{})){
+  if(!Array.isArray(g?.standings)||!g.standings.length||!isState(g.name))continue;
+  const name=clean(g.name),league='HE:'+String(g.leagueId||id.split(':')[0]);
+  entries['HE:'+id]={...g,federation:'HE',leagueId:league,name,competition:name,category:name,standingsAt:g.standingsAt||stamp(p),standings:g.standings.map(r=>({...r,team:clean(r.team)}))};
+ }
+ return {...p,source:'HE',competitions:entries};
+}
+function load(kind,force=false){
+ if(!kinds.includes(kind))return Promise.reject(Error('Secció desconeguda'));
+ if(pending.has(kind))return pending.get(kind);
+ if(cache.has(kind)&&!force)return Promise.resolve(cache.get(kind));
+ const job=fetch(new URL('esp/'+kind+'.json',document.baseURI),{cache:'no-cache'}).then(async r=>{
+  if(!r.ok)throw Error('HTTP '+r.status);const p=await r.json();
+  if(p?.source!=='RFEP'||(kind==='classificacions'?!p.competitions||typeof p.competitions!=='object':!Array.isArray(p.rows)))throw Error('Format HE incorrecte');
+  const data=kind==='agenda'?{...p,rows:fixtureRows(p)}:kind==='classificacions'?standingsPacket(p):p;
+  cache.set(kind,data);failures.delete(kind);return data;
+ }).catch(e=>{failures.add(kind);if(cache.has(kind))return cache.get(kind);return null}).finally(()=>pending.delete(kind));
+ pending.set(kind,job);return job;
+}
+const agendaRows=(raw=[],mode=current)=>mode==='cat'?raw.filter(isCat):[...(mode==='all'?raw.filter(isCat):[]),...(cache.get('agenda')?.rows||[])];
+const standings=(raw={},mode=current)=>({...Object.fromEntries(mode==='esp'?[]:Object.entries(raw).filter(([,g])=>isCat(g))),...(mode==='cat'?{}:cache.get('classificacions')?.competitions||{})});
+function ready(force=false){return current==='cat'?Promise.resolve([]):Promise.all([load('agenda',force),load('classificacions',force)])}
+function announce(){
+ if(!notice)return;
+ const p=cache.get('agenda'),s=cache.get('classificacions'),missing=failures.has('agenda')||failures.has('classificacions');
+ notice.hidden=current==='cat';
+ notice.textContent=missing?'HE · No s’han pogut llegir totes les dades estatals.':!p||!s?'HE · Carregant dades…':'HE · Cobertura parcial de competicions. Dades publicades, no seguiment en directe.';
+}
+function emit(changed=false){if(changed)window.dispatchEvent(new CustomEvent('zonaok:federacio-canvi',{detail:current}));announce();window.dispatchEvent(new CustomEvent('zonaok:federacio-dades',{detail:current}))}
+let seq=0;
+function refresh(changed=false,force=false){const token=++seq;emit(changed);return ready(force).then(()=>{if(token===seq)emit(false)})}
+function select(v){if(!valid(v))return;const changed=v!==current;current=v;try{localStorage.setItem(KEY,v)}catch{}update();refresh(changed)}
 function update(){
- if(!bar||!note)return;
- for(const b of bar.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.federation===current));
- note.hidden=current!=='all';
- window.ZonaOKRFEPPreview?.show(current);
+ if(!bar)return;for(const b of bar.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.federation===current));
+ document.documentElement.dataset.zokFederacio=current;announce();
 }
-function select(v){
- if(!allowed()||!valid(v))return;
- current=v;try{localStorage.setItem(KEY,v)}catch{}
- update();
-}
-function sync(){
- const main=document.querySelector('main.app');mast=main?.querySelector(':scope > .mast');
- const actions=mast?.querySelector('.zok-header-actions');
- if(!allowed()){
-  window.ZonaOKRFEPPreview?.show('cat');bar?.remove();note?.remove();bar=null;note=null;mast?.classList.remove('zok-fed-preview');return;
- }
- if(!actions||!main)return;
- if(!bar){
-  current=read();
-  bar=document.createElement('div');bar.className='zok-fed-switch';bar.setAttribute('role','group');bar.setAttribute('aria-label','Federació · mode de proves administrador');
-  for(const [v,label,title] of choices){
-   const b=document.createElement('button');b.type='button';b.dataset.federation=v;b.textContent=label;b.title=title;b.setAttribute('aria-label',title);b.addEventListener('click',()=>select(v));bar.append(b);
-  }
+function mount(){
+ if(document.documentElement.classList.contains('zok-scorers-frame'))return;
+ const main=document.querySelector('main.app'),mast=main?.querySelector(':scope > .mast'),actions=mast?.querySelector('.zok-header-actions');if(!actions)return;
+ if(!bar){bar=document.createElement('div');bar.className='zok-fed-switch';bar.setAttribute('role','group');bar.setAttribute('aria-label','Àmbit de competicions');
+  for(const [v,label,title] of choices){const b=document.createElement('button');b.type='button';b.dataset.federation=v;b.textContent=label;b.title=title;b.setAttribute('aria-label',title);b.addEventListener('click',()=>select(v));bar.append(b)}
   actions.prepend(bar);mast.classList.add('zok-fed-preview');
-  note=document.createElement('p');note.className='zok-fed-preview-note';note.setAttribute('role','status');note.textContent='Totes · De moment només dades HC. La combinació amb HE està en preparació.';
-  mast.after(note);
+  notice=document.createElement('p');notice.className='zok-fed-preview-note';notice.setAttribute('role','status');mast.after(notice);
  }
- update();
+ update();refresh();
 }
-function setup(){sync();new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['class']});window.addEventListener('pageshow',sync);window.addEventListener('storage',e=>{if(e.key===KEY){current=read();update()}else sync()})}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup,{once:true});else setup();
+const api={get mode(){return current},load,ready,refresh,agendaRows,standings,isState,isCat,he,allowRow,fixtureRows,standingsPacket,get(kind){return cache.get(kind)},failed:k=>failures.has(k)};
+window.ZonaOKFederacions=api;
+if(typeof module!=='undefined'&&module.exports){module.exports=api;return}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
+window.addEventListener('storage',e=>{if(e.key===KEY){current=read();update();refresh(true)}});
+window.addEventListener('pageshow',e=>{if(e.persisted){current=read();update();refresh(true)}});
 })();

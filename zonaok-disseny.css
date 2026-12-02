@@ -95,45 +95,35 @@ body.zok-ui-detail #results-section > #zok-week-hero{margin:8px 0 10px!important
 body main.app #jp-search-panel .section-head .overline{color:#ecf5ff}
 
 /* Selector CAT/ESP experimental. Tots els ajustos queden limitats a la capçalera admin. */
-html.zok-admin-device body main.app > .mast.zok-fed-preview .zok-fed-switch{display:inline-flex;align-items:center;gap:2px;flex:none;white-space:nowrap;margin-right:1px}
-html.zok-admin-device body main.app > .mast.zok-fed-preview .zok-fed-switch button{appearance:none;display:inline-grid;place-items:center;box-sizing:border-box;min-width:28px;height:29px;min-height:29px;padding:0 4px;border:1px solid #7597b0;border-radius:6px;background:#183d5b;color:#ecf5ff;font:inherit;font-size:10px;font-weight:800;line-height:1;cursor:pointer}
-html.zok-admin-device body main.app > .mast.zok-fed-preview .zok-fed-switch button[aria-pressed="true"]{background:#fbc252;border-color:#fbc252;color:#10283c}
-html.zok-admin-device body main.app > .mast.zok-fed-preview .zok-fed-switch button:focus-visible{outline:2px solid #fff;outline-offset:1px}
-html:not(.zok-admin-device) .zok-fed-switch,html:not(.zok-admin-device) .zok-fed-preview-note,.zok-fed-preview-note[hidden]{display:none!important}
-html.zok-admin-device body main.app > .zok-fed-preview-note:not([hidden]){margin:0 0 8px;padding:7px 9px;border:1px solid #b68b49;border-radius:8px;color:#ffe1a1;background:#3a3325;font-size:11px;line-height:1.35}
+body main.app > .mast.zok-fed-preview .zok-fed-switch{display:inline-flex;align-items:center;gap:2px;flex:none;white-space:nowrap;margin-right:1px}
+body main.app > .mast.zok-fed-preview .zok-fed-switch button{appearance:none;display:inline-grid;place-items:center;box-sizing:border-box;min-width:28px;height:29px;min-height:29px;padding:0 4px;border:1px solid #7597b0;border-radius:6px;background:#183d5b;color:#ecf5ff;font:inherit;font-size:10px;font-weight:800;line-height:1;cursor:pointer}
+body main.app > .mast.zok-fed-preview .zok-fed-switch button[aria-pressed="true"]{background:#fbc252;border-color:#fbc252;color:#10283c}
+body main.app > .mast.zok-fed-preview .zok-fed-switch button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+.zok-fed-preview-note[hidden]{display:none!important}
+body main.app > .zok-fed-preview-note:not([hidden]){margin:0 0 8px;padding:7px 9px;border:1px solid #b68b49;border-radius:8px;color:#ffe1a1;background:#3a3325;font-size:11px;line-height:1.35}
 /* Favorits només amb estrella al mode de proves, també en pantalles grans. */
-html.zok-admin-device body main.app > .mast.zok-fed-preview .zok-favorites-top strong{display:none!important}
-html.zok-admin-device body main.app > .mast.zok-fed-preview .zok-favorites-top{width:40px;min-width:40px;flex:0 0 40px;padding:0!important}
-html.zok-admin-device body main.app > .mast.zok-fed-preview .zok-favorites-top span{font-size:23px}
-html.zok-admin-device body main.app > .mast.zok-fed-preview .zok-fed-switch{margin-inline:3px 4px;gap:3px}
+body main.app > .mast.zok-fed-preview .zok-favorites-top strong{display:none!important}
+body main.app > .mast.zok-fed-preview .zok-favorites-top{width:40px;min-width:40px;flex:0 0 40px;padding:0!important}
+body main.app > .mast.zok-fed-preview .zok-favorites-top span{font-size:23px}
+body main.app > .mast.zok-fed-preview .zok-fed-switch{margin-inline:3px 4px;gap:3px}
 @media(max-width:470px){
- html.zok-admin-device body main.app > .mast.zok-fed-preview .zok-header-actions{gap:3px!important}
+ body main.app > .mast.zok-fed-preview .zok-header-actions{gap:3px!important}
 }
 @media(max-width:400px){
- html.zok-admin-device body main.app > .mast.zok-fed-preview .zok-favorites-top{width:34px;min-width:34px;flex-basis:34px}
- html.zok-admin-device body main.app > .mast.zok-fed-preview .zok-fed-switch{margin-inline:0 1px;gap:2px}
+ body main.app > .mast.zok-fed-preview .zok-favorites-top{width:34px;min-width:34px;flex-basis:34px}
+ body main.app > .mast.zok-fed-preview .zok-fed-switch{margin-inline:0 1px;gap:2px}
 }
 @media(max-width:350px){
- html.zok-admin-device body main.app > .mast.zok-fed-preview{padding-inline:6px!important;gap:3px!important}
- html.zok-admin-device body main.app > .mast.zok-fed-preview .brand{font-size:17px!important}
- html.zok-admin-device body main.app > .mast.zok-fed-preview .zok-fed-switch button{min-width:23px;padding:0 2px;font-size:9px}
- html.zok-admin-device body main.app > .mast.zok-fed-preview :is(.zok-favorites-top,.zok-push-top,.zok-home-top){width:29px;min-width:29px;flex-basis:29px}
+ body main.app > .mast.zok-fed-preview{padding-inline:6px!important;gap:3px!important}
+ body main.app > .mast.zok-fed-preview .brand{font-size:17px!important}
+ body main.app > .mast.zok-fed-preview .zok-fed-switch button{min-width:23px;padding:0 2px;font-size:9px}
+ body main.app > .mast.zok-fed-preview :is(.zok-favorites-top,.zok-push-top,.zok-home-top){width:29px;min-width:29px;flex-basis:29px}
 }
 
-/* Prova ESP independent: no es barregen les captures RFEP amb FECAPA. */
-html.zok-admin-device main.app.zok-rfep-active > :not(.mast):not(.zok-rfep-preview){display:none!important}
-html.zok-admin-device body.zok-rfep-preview-active .bottom{display:none!important}
-html:not(.zok-admin-device) .zok-rfep-preview{display:none!important}
-.zok-rfep-preview{padding:10px 0}
-.zok-rfep-title{color:#fbc252;margin:4px 0 10px;font-size:25px}
-.zok-rfep-note{color:#b9cddd;font-size:12px;line-height:1.45;margin:8px 0}
-.zok-rfep-actions,.zok-rfep-tabs{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}
-.zok-rfep-control{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:5px 8px;border:1px solid #7597b0;border-radius:8px;background:#183d5b;color:#ecf5ff;font:inherit;font-size:12px;font-weight:700;text-decoration:none;cursor:pointer}
-.zok-rfep-control[aria-pressed=true]{background:#fbc252;color:#10283c;border-color:#fbc252}
-.zok-rfep-table-wrap{overflow:auto;border:1px solid #719cba77;border-radius:10px}
-.zok-rfep-table{width:100%;border-collapse:collapse;font-size:12px;background:#112e45;color:#ecf5ff}
-.zok-rfep-table th,.zok-rfep-table td{text-align:left;padding:9px 7px;border-bottom:1px solid #719cba44}
-.zok-rfep-table th{background:#214762;white-space:nowrap}
-.zok-rfep-table td:last-child{white-space:nowrap;text-align:right}
 
-html.zok-admin-device body.zok-rfep-preview-active main.app #zok-week-hero{display:none!important}
+/* Vista pública HC/HE. Mateixa capçalera i navegació. */
+body.zok-he-players-only #jp-search-panel,body.zok-he-players-only #jp-profile-panel{display:none!important}
+.zok-he-player-section[hidden]{display:none!important}
+.zok-he-player-search{width:100%;box-sizing:border-box;padding:9px;border:1px solid #7597b0;border-radius:9px;background:#183d5b;color:#fff;font:inherit;font-size:16px}
+.zok-he-player-row{display:grid;gap:3px;padding:10px 0;border-bottom:1px solid #7597b055}
+.zok-he-player-row strong{color:#ecf5ff;font-size:14px}.zok-he-player-row small{color:#b9cddd;font-size:12px}
