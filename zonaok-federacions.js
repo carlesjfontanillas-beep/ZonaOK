@@ -86,7 +86,8 @@ function announce(){
  const p=cache.get('agenda'),s=cache.get('classificacions'),missing=failures.has('agenda')||failures.has('classificacions');
  notice.hidden=current==='cat';
  if(document.getElementById('zok-push-settings')){notice.textContent='Els avisos HE encara no estan disponibles. Les preferències actuals es mantenen.';return;}
- notice.textContent=missing?'HE · No s’han pogut llegir totes les dades estatals.':!p||!s?'HE · Carregant dades…':'HE · Cobertura parcial de competicions. Dades publicades, no seguiment en directe.';
+ notice.hidden=current==='cat'||!missing;
+ notice.textContent=missing?'HE · No s’han pogut llegir totes les dades estatals.':'';
 }
 function emit(changed=false){if(changed)window.dispatchEvent(new CustomEvent('zonaok:federacio-canvi',{detail:current}));announce();window.dispatchEvent(new CustomEvent('zonaok:federacio-dades',{detail:current}))}
 let seq=0;
