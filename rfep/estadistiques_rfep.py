@@ -7,7 +7,7 @@ JS_SCORERS=r"""({league,season})=>{
  const expected=['RK','JUGADOR','EQUIPO','PJ','G','G/PJ','AS','FD','FD%','PE','PE%','AZ','RJ'];
  const supported=tables.map(tb=>({tb,headers:[...(tb.querySelector('thead tr:last-child')?.cells||[])].map(c=>norm(t(c)))}))
   .filter(x=>x.headers.length===expected.length&&expected.every(k=>x.headers.filter(h=>h===k).length===1));
- const result={rows:[],invalid:0,duplicates:0,headers:supported.map(x=>x.headers),tableCount:tables.length,validated:false};
+ const result={rows:[],invalid:0,duplicates:0,inactiveRows:0,rejected:[],headers:supported.map(x=>x.headers),tableCount:tables.length,validated:false};
  if(supported.length!==1)return result;
  const {tb,headers}=supported[0],idx=k=>headers.indexOf(k),seen=new Set();
  const urlId=(a,key)=>{
@@ -26,7 +26,12 @@ JS_SCORERS=r"""({league,season})=>{
    const pa=c('JUGADOR').querySelector('a.sidgad-player-link[href]'),ta=c('EQUIPO').querySelector('a.sidgad-team-link[href]');
    const playerId=urlId(pa,'jugador'),teamId=urlId(ta,'equipo');
    const rank=int(raw.RK),played=int(raw.PJ),goals=int(raw.G);
-   if(!playerId||!teamId||!t(pa)||!rank||played===null||goals===null){result.invalid++;continue;}
+   const empty=v=>/^(?:|[-–—])$/.test(v);
+   const inactive=(played===0||empty(raw.PJ))&&(goals===0||empty(raw.G));
+   if(!playerId||!teamId||!t(pa)||(!inactive&&(!rank||played===null||goals===null))||(!empty(raw.PJ)&&played===null)||(!empty(raw.G)&&goals===null)){
+     result.invalid++;result.rejected.push({playerId,teamId,rank:raw.RK,played:raw.PJ,goals:raw.G,reason:'identity-or-numeric-fields'});continue;
+   }
+   if(inactive)result.inactiveRows++;
    const key=playerId+':'+teamId;
    if(seen.has(key)){result.duplicates++;continue;}seen.add(key);
    const item={playerId,teamId,leagueId:String(league),name:t(pa),shortTeam:t(ta),rank,played,goals,goalsPerGame:dec(raw['G/PJ']),assists:int(raw.AS),directFreeHits:ratio(raw.FD),directFreeHitPct:dec(raw['FD%']),penalties:ratio(raw.PE),penaltyPct:dec(raw['PE%']),blueCards:int(raw.AZ),redCards:int(raw.RJ),rawFields:Object.fromEntries(expected.filter(k=>!['JUGADOR','EQUIPO'].includes(k)).map(k=>[k,raw[k]]))};
