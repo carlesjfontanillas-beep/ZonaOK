@@ -1,0 +1,44 @@
+name: "ZonaOK - RFEP proves completes (Safari / WebKit)"
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/zonaok-rfep-proves.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: zonaok-rfep-proves
+  cancel-in-progress: false
+
+jobs:
+  prova:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validar sintaxi i instal·lar WebKit
+        run: |
+          python -m py_compile rfep/prova_webkit.py
+          python -m pip install 'playwright>=1.55,<2' 'jsonschema>=4.23,<5'
+          python -m playwright install --with-deps webkit
+      - name: Provar totes les vistes RFEP sense publicació
+        env:
+          ZONAOK_BROWSER: webkit
+          RFEP_OUTPUT: rfep-prova
+        run: python rfep/prova_webkit.py
+      - name: Desar JSON i diagnòstics RFEP
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zonaok-rfep-proves-json
+          path: rfep-prova/*.json
+          if-no-files-found: warn
+          retention-days: 7
