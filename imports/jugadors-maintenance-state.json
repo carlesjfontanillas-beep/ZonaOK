@@ -433152,7 +433152,7 @@
     "4779|148201": {
       "status": "pending",
       "fingerprint": "[4,5,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148201\"]",
-      "checkedAt": "2026-12-02T22:27:23.205679+00:00",
+      "checkedAt": "2026-12-02T22:56:26.055766+00:00",
       "statsAttemptRevision": 4
     },
     "4779|148202": {
@@ -433311,7 +433311,7 @@
     "4779|148204": {
       "status": "pending",
       "fingerprint": "[1,10,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148204\"]",
-      "checkedAt": "2026-12-02T22:26:41.924173+00:00",
+      "checkedAt": "2026-12-02T22:56:34.719561+00:00",
       "statsAttemptRevision": 4,
       "details": {
         "source": "FECAPA",
@@ -480562,6 +480562,66 @@
           {
             "period": "TOTAL",
             "score": "3-5",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "5046|163858": {
+      "status": "verified",
+      "fingerprint": "[2,4,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=5046&vista=calendar&partido=163858\"]",
+      "checkedAt": "2026-12-02T22:56:26.055742+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "2",
+            "away": "4"
+          },
+          "FALTES": {
+            "home": "11",
+            "away": "9"
+          },
+          "TARGETES BLAVES": {
+            "home": "1",
+            "away": "1"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 11,
+          "away": 9
+        },
+        "header": {
+          "competition": "LCV MÀSTER 50",
+          "season": "2026/2027",
+          "venue": "LES FRANQUESES",
+          "dateTime": "02/12/2026 - 21:45",
+          "round": "JORNADA 9",
+          "referee1": "RAMON FUENTES, ERIC"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "JURADO SANCHEZ, OSCAR"
+            }
+          ],
+          "away": []
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "2-4",
             "fouls": "0-0"
           }
         ],
