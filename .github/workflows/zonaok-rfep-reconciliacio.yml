@@ -29,6 +29,7 @@ jobs:
           python -m py_compile rfep/prova_webkit.py rfep/lectors.py rfep/test_escuts.py
           python rfep/test_escuts.py
           python rfep/test_calendari.py
+          python rfep/test_actes.py
       - name: Descarregar només captures RFEP existents
         env:
           GH_TOKEN: ${{ github.token }}
