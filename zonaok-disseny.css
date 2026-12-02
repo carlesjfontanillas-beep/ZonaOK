@@ -135,3 +135,5 @@ html:not(.zok-admin-device) .zok-rfep-preview{display:none!important}
 .zok-rfep-table th,.zok-rfep-table td{text-align:left;padding:9px 7px;border-bottom:1px solid #719cba44}
 .zok-rfep-table th{background:#214762;white-space:nowrap}
 .zok-rfep-table td:last-child{white-space:nowrap;text-align:right}
+
+html.zok-admin-device body.zok-rfep-preview-active main.app #zok-week-hero{display:none!important}
