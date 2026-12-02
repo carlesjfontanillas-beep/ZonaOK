@@ -56,3 +56,16 @@ assert events[1]['team']=='EQUIPO B' and events[1]['score']=='2-2'
 assert events[1]['details'][-1].startswith('Asist:')
 assert len({e['eventId'] for e in events})==4
 print('RFEP: acta de doble capçalera, files de jugadors, cos tècnic, períodes i incidències validats amb dades sintètiques.')
+
+# Actual copied heading may occupy one merged physical cell rather than three.
+import copy
+combined=copy.deepcopy(rows)
+combined[2]=[c('Local: EQUIPO A 2',11)]
+combined[8]=[c('Visitante: EQUIPO B 2',11)]
+parsed=official_tables([combined],{'home':'EQUIPO A','away':'EQUIPO B'})
+assert parsed['validated'],parsed
+assert parsed['teams']['home']['score']==2
+assert parsed['teams']['away']['name']=='EQUIPO B'
+wrong=official_tables([combined],{'home':'EQUIPO INCORRECTO','away':'EQUIPO B'})
+assert not wrong['validated']
+print('RFEP: capçalera agrupada Local/Visitante i identitat dels equips verificades.')
