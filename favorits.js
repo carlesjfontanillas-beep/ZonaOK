@@ -26,6 +26,8 @@
   };
   const catalogOnly = !nodes.groups && !!document.getElementById('zok-push-settings');
   let catalog = {clubs: [], teams: [], categories: [], competitions: [], teamRecords: [], agendaRows: [], clubLogos: {}, clubNameLookup: new Map()};
+  let fullCatalog=null;
+  const federationMode=()=>window.ZonaOKFederacions?.mode||'all';
   let selected = readSelection();
   let showAllOptions = false;
 
@@ -239,8 +241,16 @@
       const values = key === 'clubs' ? [...new Set(migratedClubs)] : selected[key];
       return [key, values];
     })), teamNames: selected.teamNames || {}, clubLogoUrls: favoriteClubLogos, teamLogoUrls: {}, clubColors: migrateClubMap(selected.clubColors), teamColors: selected.teamColors || {}, teamLeagueIds: {...(selected.teamLeagueIds||{}), ...Object.fromEntries(selected.teams.map(id=>{const record=catalog.teamRecords.find(item=>item.key===id);return [id,record?.leagueId||selected.teamLeagueIds?.[id]||'']}))}, playerIds: selected.playerIds || {}};
+    fullCatalog=catalog;
     save();
     render();
+  }
+  function projectCatalog(source,mode){
+    if(!source||mode==='all')return source;
+    const F=window.ZonaOKFederacions;
+    const records=source.teamRecords.filter(r=>mode==='esp'?F.isState(r.category):!F.isState(r.category));
+    const ids=new Set(records.map(r=>r.key)),clubs=sorted(records.map(r=>r.club)),clubSet=new Set(clubs);
+    return {...source,teamRecords:records,clubs,teams:source.teams.filter(o=>ids.has(o.id)),categories:sorted(records.map(r=>r.category)),competitions:sorted(records.map(r=>r.competition)),clubNameLookup:new Map([...source.clubNameLookup].filter(([,club])=>clubSet.has(club))),agendaRows:source.agendaRows.filter(r=>F.allowRow(r,mode))};
   }
   function scopedOptions(key, matchingClubs = new Set()) {
     if (key === 'clubs') return catalog.clubs;
@@ -348,7 +358,9 @@
     input.placeholder='Cerca competicions o grups…';input.setAttribute('aria-label','Cerca competicions o grups');input.autocomplete='off';input.value=categorySearch;section.append(input);
     const list=document.createElement('div');list.className='zok-favorite-list zok-favorite-category-list';section.append(list);
     const scoped=scopedOptions('categories',matchingClubs);
-    const groups=hierarchy([...scoped,...selected.categories,...selected.competitions],selected);
+    const F=window.ZonaOKFederacions,mode=federationMode();
+    const inMode=v=>mode==='all'||(mode==='esp'?F.isState(v):!F.isState(v));
+    const groups=hierarchy([...scoped,...selected.categories.filter(inMode),...selected.competitions.filter(inMode)],selected);
     const clubScopedKeys=new Set(scoped.map(categoryKey));
     const shown=groups.filter(g=>!globalQuery||g.key.includes(globalQuery)||g.children.some(c=>c.key.includes(globalQuery))||matchingClubs.size&&
       (clubScopedKeys.has(g.key)||g.children.some(c=>clubScopedKeys.has(c.key)))||g.checked||g.children.some(c=>c.checked));
@@ -379,10 +391,12 @@
     draw();return section;
   }
   function renderCount() {
-    const count = selected.clubs.length+selected.teams.length+new Set([...selected.categories,...selected.competitions].map(categoryKey)).size;
+    const mode=federationMode(),F=window.ZonaOKFederacions,inMode=v=>mode==='all'||(mode==='esp'?F.isState(v):!F.isState(v));
+    const count = (mode==='all'?selected.clubs.length:selected.clubs.filter(c=>catalog.clubs.includes(c)).length)+(mode==='all'?selected.teams.length:selected.teams.filter(id=>inMode(id.split('|').slice(2).join(' '))).length)+new Set([...selected.categories,...selected.competitions].filter(inMode).map(categoryKey)).size;
     nodes.count.textContent = `${count} ${count === 1 ? 'seleccionat' : 'seleccionats'}`;
   }
   function render() {
+    if(fullCatalog)catalog=projectCatalog(fullCatalog,federationMode());
     const query = norm(nodes.search.value);
     const matchingClubs = new Set(query ? catalog.clubs.filter(club => norm(club).includes(query)).map(norm) : []);
     if (query) for (const [alias,club] of catalog.clubNameLookup) if (alias.includes(query)) matchingClubs.add(norm(club));
@@ -488,15 +502,16 @@
       }
       section.append(list);
       nodes.groups.append(section);
-      if (key === 'teams' && playerSection) nodes.groups.append(playerSection);
+      if (key === 'teams' && playerSection) {playerSection.hidden=federationMode()==='esp';nodes.groups.append(playerSection);if(playerSection.hidden){const note=document.createElement('p');note.className='zok-jp-note';note.textContent='Els favorits de jugadors HE encara no estan disponibles.';nodes.groups.append(note);}}
     }
     renderCount();
     window.dispatchEvent(new CustomEvent('zonaok:team-pickers-rendered'));
   }
   async function discoverClubLogos() {
     const safeLogo = value => /^https:\/\/sidgad\.cloud\/fecapa\/images\/logos_clubes\/\d+(?:_\d+)?\.(?:png|gif)$/i.test(String(value||''));
+    const source=fullCatalog||catalog;
     const clubKey = value => {
-      return norm(catalog.clubNameLookup.get(norm(value)) || value);
+      return norm(source.clubNameLookup.get(norm(value)) || value);
     };
     const missing = new Map(selected.clubs
       .filter(club => !selected.clubLogoUrls[club])
@@ -504,7 +519,7 @@
     if (!missing.size) return;
     let changed = false;
     // Només desem els escuts dels clubs que l'usuari ha triat.
-    for (const [rawName, logo] of Object.entries(catalog.clubLogos || {})) {
+    for (const [rawName, logo] of Object.entries(source.clubLogos || {})) {
       const club = missing.get(clubKey(rawName));
       if (!club || !safeLogo(logo)) continue;
       selected.clubLogoUrls[club] = logo;
@@ -514,7 +529,7 @@
     }
     // Fallback de l'agenda per als clubs que no surtin al catàleg de logos.
     if (missing.size) {
-      for (const row of catalog.agendaRows || []) {
+      for (const row of source.agendaRows || []) {
         for (const side of ['home', 'away']) {
           const club = missing.get(clubKey(row?.[side] || ''));
           const logo = row?.[side + 'Logo'] || '';
@@ -545,7 +560,7 @@
       }
       // Favorits compartits: incloure només dades HE de competicions amb calendari verificat.
       // Els avisos continuen al catàleg HC fins que el servidor admeti HE.
-      if(!catalogOnly&&window.ZonaOKFederacions){const F=window.ZonaOKFederacions;await Promise.all([F.load('agenda'),F.load('classificacions')]);const rows=F.agendaRows(packet.rows,'all');const groups=F.standings(standings.competitions||standings.leagues||{},'all');buildCatalog(rows,{...standings,competitions:groups},packet.clubLogos||{});}else buildCatalog(packet.rows, standings, packet.clubLogos || {});
+      if(!catalogOnly&&window.ZonaOKFederacions){const F=window.ZonaOKFederacions;await Promise.all([F.load('agenda'),F.load('classificacions')]);const rows=F.agendaRows(packet.rows,'all');const groups=F.standings(standings.competitions||standings.leagues||{},'all');buildCatalog(rows,{...standings,competitions:groups},packet.clubLogos||{});}else if(window.ZonaOKFederacions){const F=window.ZonaOKFederacions;buildCatalog(F.agendaRows(packet.rows,'cat'),{...standings,competitions:F.standings(standings.competitions||standings.leagues||{},'cat')},packet.clubLogos||{});}else buildCatalog(packet.rows, standings, packet.clubLogos || {});
       if (catalogOnly) return;
       nodes.status.textContent = location.protocol === 'file:'
         ? 'Previsualització local: Safari pot separar les seleccions de Favorits i Inici.'
@@ -582,7 +597,8 @@
     render();
   });
   nodes.clear.addEventListener('click', () => {
-    selected = emptySelection();
+    const mode=federationMode();
+    if(mode==='all')selected=emptySelection();else{const F=window.ZonaOKFederacions,inMode=v=>mode==='esp'?F.isState(v):!F.isState(v);const clubs=new Set(selected.clubs.filter(c=>catalog.clubs.includes(c))),teams=new Set(selected.teams.filter(id=>inMode(id.split('|').slice(2).join(' '))));selected.clubs=selected.clubs.filter(c=>!clubs.has(c));selected.teams=selected.teams.filter(id=>!teams.has(id));for(const field of ['categories','competitions'])selected[field]=selected[field].filter(v=>!inMode(v));for(const field of ['clubColors','clubLogoUrls'])for(const id of clubs)delete selected[field][id];for(const field of ['teamNames','teamColors','teamLogoUrls','teamLeagueIds','playerIds'])for(const id of teams)delete selected[field][id];}
     save();
     render();
   });
@@ -596,6 +612,7 @@
     selected = readSelection();
     render();
   });
+  window.addEventListener('zonaok:federacio-canvi',()=>{clearSearchAfterSelection();render();});
   window.addEventListener('zonaok:jugadors-loaded',render);
   window.addEventListener('zonaok:jugador-equip',e=>{const {teamId,playerId,name}=e.detail||{};if(!selected.teams.includes(teamId))return;if(playerId){selected.playerIds[teamId]=playerId;selected.teamNames[teamId]=String(name).slice(0,80)}else{delete selected.playerIds[teamId];delete selected.teamNames[teamId]}save();render()});
   load();

@@ -70,7 +70,7 @@
   function categoryOptions(fav,catalog) {
     const families=new Map();
     const add=(kind,id)=>{
-      if(typeof id!=='string'||!id.trim())return;
+      if(typeof id!=='string'||!id.trim()||window.ZonaOKFederacions?.isState(id))return;
       const label=id.trim(), family=categoryFamily(label), fk=categoryKey(family), k=categoryKey(label);
       if(!families.has(fk))families.set(fk,{label:family,key:fk,targets:new Set(),children:new Map()});
       const g=families.get(fk);
@@ -99,6 +99,8 @@
     const previousCards = new Map([...host.querySelectorAll('details[data-push-group]')].map(card => [card.dataset.pushGroup,{open:card.open,scrollTop:card.scrollTop}]));
     host.replaceChildren();
     const catalog = window.ZonaOKPushFavoriteCatalog?.() || {};
+    const mode=window.ZonaOKFederacions?.mode||'all';
+    if(mode==='esp'){const note=document.createElement('p');note.className='zok-favorite-empty';note.textContent='Els avisos HE encara no estan disponibles. Les teves seleccions HC es conserven.';host.append(note);return;}
     const teamLabels = new Map((catalog.teams || []).map(option => [option.id, option.label]));
     for (const [group,title] of groups) {
       const saved = Array.isArray(fav[group]) ? fav[group] : [];
@@ -106,7 +108,8 @@
       const previous = prefs.targets.flatMap(value => { try { const [kind,id] = JSON.parse(value); return kind === group && typeof id === 'string' ? [id] : []; } catch (_) { return []; } });
       const favoriteIds = new Set(saved);
       const displayName = id => group === 'teams' ? (teamLabels.get(id) || id.split('|').slice(1).reverse().join(' · ')) : id;
-      const values = [...new Set([...saved, ...available, ...previous].filter(v => typeof v === 'string' && v))].sort((a,b) =>
+      const availableSet=new Set(available);
+      const values = [...new Set([...saved, ...available, ...previous].filter(v => typeof v === 'string' && v && (group==='categoryTree'||availableSet.has(v))))].sort((a,b) =>
         Number(favoriteIds.has(b)) - Number(favoriteIds.has(a)) ||
         displayName(a).localeCompare(displayName(b),'ca',{sensitivity:'base',numeric:true}));
       const card = document.createElement('details'); card.className = 'zok-favorite-group zok-push-card zok-push-foldable';
@@ -250,6 +253,7 @@
     refreshButton.disabled = true;
     window.ZonaOKReloadPushCatalog();
   });
+  window.addEventListener('zonaok:federacio-canvi', refresh);
   window.addEventListener('zonaok:favorites-updated', refresh);
   window.addEventListener('zonaok:team-pickers-rendered', refresh);
   window.addEventListener('pageshow', refresh);
