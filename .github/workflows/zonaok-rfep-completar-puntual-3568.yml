@@ -22,7 +22,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Validar lectors RFEP i correccions d'acta abans de reprendre
+      - name: Validar sintaxi i regressions RFEP abans de reprendre les captures
         run: |
           python -m py_compile rfep/prova_webkit.py rfep/completar_puntual_3568.py rfep/actes_rfep.py
           python rfep/test_escuts.py
