@@ -66,7 +66,7 @@ def save():
     write(OUT/'rfep-jugadors-observats.json',packet(enriched,len(profiles)==len(players),profileValidated=len(profiles)))
     write(OUT/'rfep-fitxes.json',packet(list(profiles.values()),len(profiles)==len(players),totalExpected=len(players)))
     if stats is not None:write(OUT/'rfep-estadistiques.json',stats)
-    report.update({'teams':14,'rostersCaptured':14,'playersObserved':len(players),'actaSummariesCaptured':len(acts),'officialActasValidated':official,'expectedActas':len(fixtures),'incidentMatchesValidated':len(incidents),'individualProfilesValidated':len(profiles),'expectedProfiles':len(players),'generalStatisticsValidated':bool(stats and stats.get('validated')),'generalStatisticsRows':len(stats.get('rows',[])) if stats else 0,'deniedResponses':pilot.blocked,'failures':failures,'complete':official==len(fixtures) and len(profiles)==len(players) and bool(stats and stats.get('validated'))})
+    report.update({'teams':14,'rostersCaptured':14,'playersObserved':len(players),'actaSummariesCaptured':len(acts),'officialActasValidated':official,'expectedActas':len(fixtures),'incidentMatchesValidated':len(incidents),'individualProfilesValidated':len(profiles),'expectedProfiles':len(players),'generalStatisticsValidated':bool(stats and stats.get('validated')),'generalStatisticsRows':len(stats.get('rows',[])) if stats else 0,'deniedResponses':pilot.blocked,'failures':failures,'complete':official==len(fixtures) and len(profiles)==len(players) and bool(stats and stats.get('validated') and stats.get('complete'))})
     write(OUT/'rfep-importacio-estat.json',report)
     print(json.dumps({k:v for k,v in report.items() if k!='failures'},ensure_ascii=False),flush=True)
 
@@ -153,7 +153,7 @@ async def main():
                 if result and path:
                     d=read(path/'rfep-estadistiques.json')
                     valid=d.get('validated') is True and bool(d['rows']) and all((key(r['teamId']),key(r['playerId'])) in players for r in d['rows'])
-                    stats={**d,'validated':valid,'complete':False,'coverage':'Visible league table only; no claim that all players appear in the ranking.'}
+                    stats={**d,'validated':valid,'complete':valid and {(key(r['teamId']),key(r['playerId'])) for r in d['rows']}==set(players),'coverage':'Visible league table; complete only when all 181 captured player/team identities are represented.'}
                     if not valid:failures.append({'type':'estadistiques','id':LEAGUE,'error':'Unverified ranking rows or identities'})
                 save()
             if not pilot.blocked:
