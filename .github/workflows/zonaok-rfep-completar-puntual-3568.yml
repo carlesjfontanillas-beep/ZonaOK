@@ -1,0 +1,51 @@
+name: "ZonaOK - RFEP completar dades OK Lliga 3568"
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/zonaok-rfep-completar-puntual-3568.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: rfep-chain-unique
+  cancel-in-progress: false
+jobs:
+  completar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validar lectors RFEP i correccions d'acta
+        run: |
+          python -m py_compile rfep/prova_webkit.py rfep/completar_puntual_3568.py rfep/actes_rfep.py
+          python rfep/test_escuts.py
+          python rfep/test_calendari.py
+          python rfep/test_actes.py
+          python rfep/test_acta_34441.py
+          python rfep/test_fitxa_jugador.py
+          python rfep/test_estadistiques.py
+      - name: Recuperar tots els JSON de l'execució puntual anterior
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download 46955635851 --repo "$GITHUB_REPOSITORY" -n zonaok-rfep-importacio-puntual-3568 -D rfep-base
+      - name: Instal·lar WebKit
+        run: |
+          python -m pip install 'playwright>=1.55,<2' 'jsonschema>=4.23,<5'
+          python -m playwright install --with-deps webkit
+      - name: Completar només actes oficials, estadístiques i fitxes
+        run: python rfep/completar_puntual_3568.py
+      - name: Desar JSON RFEP i diagnòstic de cobertura
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zonaok-rfep-completacio-3568
+          path: rfep-completacio/rfep-*.json
+          if-no-files-found: warn
+          retention-days: 7
