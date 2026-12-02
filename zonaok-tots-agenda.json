@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-02T22:04:28Z",
+  "publishedAt": "2026-12-02T22:05:19Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "agenda",
   "rows": [
@@ -155990,9 +155990,9 @@
       "venue": "PAVELLO SHUM",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "164083",
+      "leagueId": "5062",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=5062&vista=calendar&partido=164083",
       "status": "FINAL",
       "round": "",
       "homeScore": 3,
@@ -156003,7 +156003,9 @@
       "directeUpdatedAt": "2026-12-02T22:04:21Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-02T22:04:21Z",
-      "finalDetectedAt": "2026-12-02T22:01:11Z"
+      "finalDetectedAt": "2026-12-02T22:01:11Z",
+      "actaCheckedAt": "2026-12-02T22:03:53.041669+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-12-03",
@@ -283312,7 +283314,7 @@
       "lastAgendaAt": "2026-11-27T05:36:54Z"
     }
   ],
-  "capturedAt": "2026-12-02T22:04:28Z",
+  "capturedAt": "2026-12-02T22:05:19Z",
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
     "BARÇA": "https://sidgad.cloud/fecapa/images/logos_clubes/234.png",
