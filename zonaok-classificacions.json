@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-02T22:03:26.969273+00:00",
+  "capturedAt": "2026-12-02T22:54:22.725129+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -37566,8 +37566,8 @@
       "competition": "LCV MÀSTER 50",
       "leagueId": "5046",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=5046&vista=clasificaciones",
-      "capturedAt": "2026-12-01T09:08:27.275723+00:00",
-      "standingsAt": "2026-12-01T09:08:27.275723+00:00",
+      "capturedAt": "2026-12-02T22:54:22.725129+00:00",
+      "standingsAt": "2026-12-02T22:54:22.725129+00:00",
       "standings": [
         {
           "pos": "1",
@@ -37686,6 +37686,29 @@
         },
         {
           "pos": "6",
+          "team": "CLUB HOQUEI PREMIA A",
+          "teamId": "12817",
+          "teamLogo": "/fecapa/images/logos_clubes/276_1.png",
+          "played": "6",
+          "points": "12",
+          "gf": "25",
+          "ga": "16",
+          "difference": "9",
+          "stats": {
+            "PTS": "12",
+            "PJ": "6",
+            "PG": "4",
+            "PE": "0",
+            "PP": "2",
+            "GF": "25",
+            "GC": "16",
+            "DIF": "9"
+          },
+          "shortTeam": "HPMA",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "7",
           "team": "GEIEG",
           "teamId": "12813",
           "teamLogo": "/fecapa/images/logos_clubes/311.png",
@@ -37705,29 +37728,6 @@
             "DIF": "11"
           },
           "shortTeam": "GEG",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "7",
-          "team": "CLUB HOQUEI PREMIA A",
-          "teamId": "12817",
-          "teamLogo": "/fecapa/images/logos_clubes/276_1.png",
-          "played": "5",
-          "points": "9",
-          "gf": "21",
-          "ga": "14",
-          "difference": "7",
-          "stats": {
-            "PTS": "9",
-            "PJ": "5",
-            "PG": "3",
-            "PE": "0",
-            "PP": "2",
-            "GF": "21",
-            "GC": "14",
-            "DIF": "7"
-          },
-          "shortTeam": "HPMA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -37781,20 +37781,20 @@
           "team": "CLUB HOQUEI LES FRANQUESES",
           "teamId": "12835",
           "teamLogo": "/fecapa/images/logos_clubes/477.png",
-          "played": "5",
+          "played": "6",
           "points": "4",
-          "gf": "14",
-          "ga": "17",
-          "difference": "-3",
+          "gf": "16",
+          "ga": "21",
+          "difference": "-5",
           "stats": {
             "PTS": "4",
-            "PJ": "5",
+            "PJ": "6",
             "PG": "1",
             "PE": "1",
-            "PP": "3",
-            "GF": "14",
-            "GC": "17",
-            "DIF": "-3"
+            "PP": "4",
+            "GF": "16",
+            "GC": "21",
+            "DIF": "-5"
           },
           "shortTeam": "CHLF",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -47847,14 +47847,14 @@
     {
       "leagueId": "5046",
       "group": "LCV MÀSTER 50",
-      "team": "GEIEG",
-      "shortTeam": "GEG"
+      "team": "CLUB HOQUEI PREMIA A",
+      "shortTeam": "HPMA"
     },
     {
       "leagueId": "5046",
       "group": "LCV MÀSTER 50",
-      "team": "CLUB HOQUEI PREMIA A",
-      "shortTeam": "HPMA"
+      "team": "GEIEG",
+      "shortTeam": "GEG"
     },
     {
       "leagueId": "5046",
