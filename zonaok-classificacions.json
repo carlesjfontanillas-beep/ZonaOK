@@ -1,14 +1,14 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-02T21:26:03.721405+00:00",
+  "capturedAt": "2026-12-02T21:54:19.447252+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
       "category": "NACIONAL CATALANA MASCULINA",
       "competition": "NACIONAL CATALANA MASCULINA",
       "leagueId": "4774",
-      "capturedAt": "2026-12-01T20:34:55.059484+00:00",
-      "standingsAt": "2026-12-01T20:34:55.059484+00:00",
+      "capturedAt": "2026-12-02T21:54:19.447252+00:00",
+      "standingsAt": "2026-12-02T21:54:19.447252+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4774&vista=clasificaciones",
       "standings": [
         {
@@ -105,6 +105,29 @@
         },
         {
           "pos": "5",
+          "team": "BARÇA",
+          "teamId": "11169",
+          "teamLogo": "/fecapa/images/logos_clubes/234.png",
+          "played": "11",
+          "points": "16",
+          "gf": "39",
+          "ga": "30",
+          "difference": "9",
+          "stats": {
+            "PTS": "16",
+            "PJ": "11",
+            "PG": "5",
+            "PE": "1",
+            "PP": "5",
+            "GF": "39",
+            "GC": "30",
+            "DIF": "9"
+          },
+          "shortTeam": "BAR",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "6",
           "team": "CLUB PATÍ VOLTREGÀ - MASIES",
           "teamId": "12467",
           "teamLogo": "/fecapa/images/logos_clubes/304.png",
@@ -127,7 +150,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "6",
+          "pos": "7",
           "team": "CE ARENYS DE MUNT SOLARTRADEX",
           "teamId": "11244",
           "teamLogo": "/fecapa/images/logos_clubes/232_1.png",
@@ -150,47 +173,24 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "7",
-          "team": "BARÇA",
-          "teamId": "11169",
-          "teamLogo": "/fecapa/images/logos_clubes/234.png",
-          "played": "10",
-          "points": "13",
-          "gf": "36",
-          "ga": "28",
-          "difference": "8",
-          "stats": {
-            "PTS": "13",
-            "PJ": "10",
-            "PG": "4",
-            "PE": "1",
-            "PP": "5",
-            "GF": "36",
-            "GC": "28",
-            "DIF": "8"
-          },
-          "shortTeam": "BAR",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
           "pos": "8",
           "team": "JOIERIA MONER SANT RAMON",
           "teamId": "11816",
           "teamLogo": "/fecapa/images/logos_clubes/289.png",
-          "played": "10",
+          "played": "11",
           "points": "13",
-          "gf": "37",
-          "ga": "44",
-          "difference": "-7",
+          "gf": "39",
+          "ga": "47",
+          "difference": "-8",
           "stats": {
             "PTS": "13",
-            "PJ": "10",
+            "PJ": "11",
             "PG": "4",
             "PE": "1",
-            "PP": "5",
-            "GF": "37",
-            "GC": "44",
-            "DIF": "-7"
+            "PP": "6",
+            "GF": "39",
+            "GC": "47",
+            "DIF": "-8"
           },
           "shortTeam": "CPSR",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -38675,6 +38675,12 @@
     {
       "leagueId": "4774",
       "group": "NACIONAL CATALANA MASCULINA",
+      "team": "BARÇA",
+      "shortTeam": "BAR"
+    },
+    {
+      "leagueId": "4774",
+      "group": "NACIONAL CATALANA MASCULINA",
       "team": "CLUB PATÍ VOLTREGÀ - MASIES",
       "shortTeam": "CPV"
     },
@@ -38683,12 +38689,6 @@
       "group": "NACIONAL CATALANA MASCULINA",
       "team": "CE ARENYS DE MUNT SOLARTRADEX",
       "shortTeam": "ADM"
-    },
-    {
-      "leagueId": "4774",
-      "group": "NACIONAL CATALANA MASCULINA",
-      "team": "BARÇA",
-      "shortTeam": "BAR"
     },
     {
       "leagueId": "4774",
