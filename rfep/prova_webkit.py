@@ -6,7 +6,8 @@ from pathlib import Path
 from urllib.parse import urlparse, urlencode
 from playwright.async_api import async_playwright
 
-from lectors import matches, standings, players, acta, parse_incidents
+from lectors import matches, standings, players, acta
+from actes_rfep import OFFICIAL_TABLES, SUMMARY_INCIDENTS, VIDEO_LINK, official_tables, summary_incidents
 
 ROOT='https://www.hockeypatines.fep.es/'
 LEAGUE='3568'
@@ -201,38 +202,45 @@ async def profile(p):
 
 async def act(p):
     args={'league':LEAGUE,'match':MATCH}
-    js=adapt(acta.PROBE)
-    probe=await stable(p,js,args,lambda x:x.get('actaScope'))
-    async def capture(mode):
-        return await p.evaluate(adapt(acta.CAPTURE),{'league':LEAGUE,'mode':mode})
-    summary=await capture('summary')
-    official={}; incidents={}; events=[]
-    controls=await p.evaluate("""() => {const m=[...document.querySelectorAll('.sidgad-match-modal')].find(e=>e.getClientRects().length);if(!m)return [];return [...m.querySelectorAll('[role=tab],button, a[aria-controls]')].filter(e=>e.getClientRects().length).map(e=>({text:(e.innerText||'').trim().slice(0,60),aria:e.getAttribute('aria-label'),title:e.title,controls:e.getAttribute('aria-controls'),className:e.className})).slice(0,80)}""")
-    # Click only explicit visible tabs within the current match modal.
+    probe=await stable(p,adapt(acta.PROBE),args,lambda x:x.get('actaScope'))
     scope=p.locator('.sidgad-match-modal:visible')
-    for label,mode,selector in [(r'^(?:Acta|Acta oficial)$','official','[aria-controls*="acta"]'),(r'^(?:Incidencias|Incidències|Cronología|Eventos)$','incidents','[aria-controls="sidgad-ficha-incidencias"]')]:
-        options=[x for x in await scope.locator(selector).all() if await x.is_visible()]
-        if len(options)!=1:
-            options=[x for x in await scope.get_by_text(re.compile(label,re.I),exact=True).all() if await x.is_visible()]
-        if len(options)!=1:
-            options=[x for x in await scope.get_by_role('tab',name=re.compile(label,re.I)).all() if await x.is_visible()]
-        if len(options)!=1:continue
+    async def open_tab(pattern):
+        options=[x for x in await scope.locator('.sidgad-modal-tab-btn,[role=tab],button,a').all() if await x.is_visible() and re.fullmatch(pattern,(await x.inner_text()).strip(),re.I)]
+        if len(options)!=1:return False
+        guard(p)
         await options[0].click(timeout=5000)
-        await p.wait_for_timeout(1800);guard(p)
-        if mode=='official':official=await capture('official')
-        else:
-            panel=scope.locator('#sidgad-ficha-incidencias:visible')
-            if await panel.count()==1:
-                text=await panel.inner_text()
-                events=parse_incidents('INCIDENCIAS\n'+text,{'leagueId':LEAGUE,'matchId':MATCH,'internalId':'RFEP:'+LEAGUE+':'+MATCH},observed_at=STAMP)
-            # Keep structural evidence for the compatibility report.
-            incidents=await p.evaluate("""() => {const s=document.querySelector('.sidgad-match-modal');return {visibleTables:[...s.querySelectorAll('table')].filter(e=>e.getClientRects().length).map(t=>({headers:[...t.querySelectorAll('thead th')].map(e=>e.innerText),rows:t.querySelectorAll('tbody tr').length})),eventClasses:[...new Set([...s.querySelectorAll('[class*="incid"],[class*="evento"],[class*="timeline"]')].flatMap(e=>[...e.classList]))]}}""")
+        await p.wait_for_timeout(1200)
+        guard(p)
+        return True
+    await open_tab(r'(?:Ficha resumen|Resumen|Fitxa resum)')
+    summary=await p.evaluate(acta.CAPTURE,{'league':LEAGUE,'mode':'summary'})
     guard(p)
-    # Capture sports data from the same acta parser used by FECAPA.
-    packet('actes',[{'matchId':MATCH,'summary':summary,'official':official}])
-    packet('incidencies-diagnostic',[{'matchId':MATCH,'structure':incidents,'controls':controls,'probe':{'tabs':probe.get('tabs'),'tables':probe.get('tables'),'classes':probe.get('classes')}}])
-    if events:packet('incidencies',[{'matchId':MATCH,'incidents':events}])
-    return {'summaryRows':len(summary.get('rows',[])),'officialRows':len(official.get('rows',[])),'incidentStructure':bool(incidents),'incidentsValidated':bool(events),'incidents':len(events),'tabs':probe.get('tabs')}
+    incidence=await p.evaluate(SUMMARY_INCIDENTS)
+    guard(p)
+    team_names=list({x.get('teamName') for x in summary.get('rows',[]) if x.get('teamName')})
+    fixture={'leagueId':LEAGUE,'matchId':MATCH,'internalId':'RFEP:'+LEAGUE+':'+MATCH}
+    events=summary_incidents(incidence.get('text',''),fixture,team_names,STAMP)
+    video=await p.evaluate(VIDEO_LINK)
+    guard(p)
+    official={'rows':[],'validated':False}
+    selected=await open_tab(r'(?:Acta partido|Acta del partido|Acta oficial|Acta)')
+    if selected:
+        try:
+            tables=await stable(p,OFFICIAL_TABLES,None,lambda x:bool(x))
+            official=official_tables(tables)
+        except RuntimeError:
+            guard(p)
+    # Link official rows to IDs only when side, number and normalized name agree.
+    for row in official.get('rows',[]):
+        name=sorted(standings.norm(row.get('name')).split())
+        candidates=[x for x in summary.get('rows',[]) if x.get('side')==row.get('side') and x.get('shirtNumber')==row.get('shirtNumber') and x.get('playerId') and sorted(standings.norm(x.get('name')).split())==name]
+        if len(candidates)==1:row['playerId']=candidates[0]['playerId']
+    guard(p)
+    packet('actes',[{'matchId':MATCH,'summary':summary,'official':official,'video':video}])
+    packet('incidencies-diagnostic',[{'matchId':MATCH,'summaryPanelFound':incidence.get('found',False),'parsedEvents':len(events),'officialTabFound':selected,'probe':{'tabs':probe.get('tabs'),'tables':probe.get('tables')}}])
+    if incidence.get('found'):
+        packet('incidencies',[{'matchId':MATCH,'incidents':events,'validated':bool(events) or 'NO HAY INCIDENCIAS' in incidence.get('text','').upper()}])
+    return {'summaryRows':len(summary.get('rows',[])),'officialRows':len(official.get('rows',[])),'officialValidated':official.get('validated',False),'validated':official.get('validated',False),'incidentsValidated':bool(events) or 'NO HAY INCIDENCIAS' in incidence.get('text','').upper(),'incidents':len(events),'videoAvailable':video.get('available',False)}
 
 async def statistics(p):
     # Separate diagnostic, no guessed column mapping. Keep only explicitly named numeric sports fields.
