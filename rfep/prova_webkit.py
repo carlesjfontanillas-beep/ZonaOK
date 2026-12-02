@@ -1,0 +1,227 @@
+#!/usr/bin/env python3
+"""RFEP-only WebKit compatibility pilot. No production writes or FECAPA requests."""
+import asyncio, json, re, sys, os
+from datetime import datetime, timezone
+from pathlib import Path
+from urllib.parse import urlparse, urlencode
+from playwright.async_api import async_playwright
+
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+import zonaok_fecapa_unificat as matches
+import zonaok_classificacions_auto as standings
+import zonaok_jugadors_auto as players
+import zonaok_actes_jugadors_probe as acta
+
+ROOT='https://www.hockeypatines.fep.es/'
+LEAGUE='3568'
+TEAM='3688'
+PLAYER='4093'
+MATCH='34436'
+SEASON='41'
+STAMP=datetime.now(timezone.utc).isoformat()
+OUT=Path(os.environ.get('RFEP_OUTPUT','rfep-prova'))
+OUT.mkdir(parents=True,exist_ok=True)
+HOSTS={'www.hockeypatines.fep.es','hockeypatines.fep.es'}
+report={'source':'RFEP','browser':'webkit','capturedAt':STAMP,'results':{}}
+blocked=[]
+
+def adapt(js):
+    # Keep FECAPA parsers intact; adapt only RFEP host and known match URL scope.
+    return (js.replace(r'hoqueipatins\.fecapa\.cat',r'hockeypatines\.fep\.es')
+              .replace('hoqueipatins.fecapa.cat','hockeypatines.fep.es')
+              .replace(r'\/fecapa\/images\/logos_clubes',r'\/(?:fep|rfep)\/images\/logos_clubes')
+              .replace('fecapa_gr_','(?:fep|rfep)_gr_')
+              .replace(r'/^477[45]$/',r'/^3568$/')
+              .replace('FECAPA:', 'RFEP:'))
+
+def url(**q):
+    return ROOT+('?' + urlencode(q) if q else '')
+
+def write(name,data):
+    (OUT/('rfep-'+name+'.json')).write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+
+def packet(name,rows,**meta):
+    write(name,{'source':'RFEP','capturedAt':STAMP,'leagueId':LEAGUE,'rows':rows,**meta})
+
+def observe(res):
+    host=urlparse(res.url).hostname or ''
+    if res.status in (401,403,429) and (host in HOSTS or host.endswith('.sidgad.cloud') or host.endswith('.sidgad.es') or host in {'sidgad.cloud','sidgad.es'}):
+        blocked.append({'host':host,'status':res.status})
+
+def guard(page):
+    if blocked: raise RuntimeError('Accés denegat/limitat; prova aturada.')
+    if urlparse(page.url).hostname not in HOSTS: raise RuntimeError('Redirecció fora de RFEP.')
+
+async def stable(page,js,arg=None,valid=None):
+    prev=None; count=0; result=None
+    for _ in range(24):
+        await page.wait_for_timeout(650)
+        guard(page)
+        result=await page.evaluate(js,arg)
+        if valid and not valid(result):
+            count=0;continue
+        sig=json.dumps(result,sort_keys=True,ensure_ascii=False)
+        count=count+1 if sig==prev else 1
+        prev=sig
+        if count>=3:return result
+    raise RuntimeError('No hi ha dades completes i estables.')
+
+async def open_page(ctx,target):
+    if blocked:raise RuntimeError('Accés denegat/limitat; no es fan noves visites.')
+    p=await ctx.new_page()
+    p.on('response',observe)
+    try:
+        # Never navigate FECAPA or any other federation.
+        if urlparse(target).hostname not in HOSTS:raise RuntimeError('URL no RFEP')
+        res=await p.goto(target,wait_until='domcontentloaded',timeout=30000)
+        if not res or res.status>=400:raise RuntimeError('HTTP '+str(res.status if res else 'unknown'))
+        guard(p)
+        return p
+    except Exception:
+        await p.close()
+        raise
+
+async def run(ctx,name,target,fn):
+    try:
+        p=await open_page(ctx,target)
+        try:
+            result=await fn(p)
+            guard(p)
+        finally:await p.close()
+        report['results'][name]={'status':'ok',**result}
+    except Exception as exc:
+        report['results'][name]={'status':'failed','error':str(exc)[:400]}
+    print(name,json.dumps(report['results'][name],ensure_ascii=False),flush=True)
+
+async def classification(p):
+    js=adapt(standings.JS_EXTRACT)
+    r=await stable(p,js,False,lambda x:bool(x.get('groups')))
+    groups=r['groups']
+    for group in groups:
+        rows=group['rows']
+        for row in rows:standings.check_row(row)
+        if len({x['pos'] for x in rows})!=len(rows):raise ValueError('Posicions repetides')
+    # Reuse the validated FECAPA matching algorithm: same group, position and stats.
+    await p.set_viewport_size({'width':390,'height':844})
+    aliases=0
+    try:
+        narrow=await stable(p,js,True,lambda x:bool(x.get('groups')))
+        aliases=standings.pair_mobile_names(groups,narrow['groups'])
+    except Exception:
+        if blocked:raise
+    finally:
+        await p.set_viewport_size({'width':1360,'height':980})
+    guard(p)
+    comps={}; clubs=[]; pairs=[]
+    for group in groups:
+        name=group['name']; key=LEAGUE+':'+standings.slug(name)
+        for row in group['rows']:
+            if row.get('shortTeamSource'):row['shortTeamSource']=row['shortTeamSource'].replace('FECAPA','RFEP')
+            club={'team':row['team'],'leagueId':LEAGUE,'group':name}
+            for k in ('teamId','teamLogo','shortTeam'): 
+                if row.get(k):club[k]=row[k]
+            clubs.append(club)
+            if row.get('shortTeam'):pairs.append({**club,'source':row['shortTeamSource']})
+        comps[key]={'name':name,'category':standings.category_name(name),'competition':standings.competition_name(name),'leagueId':LEAGUE,'url':p.url,'capturedAt':STAMP,'standingsAt':STAMP,'standings':group['rows']}
+    write('classificacions',{'schema':'zonaok-classificacions-v2','source':'RFEP','capturedAt':STAMP,'competitions':comps})
+    packet('clubs',clubs)
+    packet('sigles',pairs)
+    missing=sum('SAN' not in x['stats'] for g in groups for x in g['rows'])
+    return {'groups':len(groups),'teams':len(clubs),'verifiedAliases':aliases,'logos':sum(bool(x.get('teamLogo')) for x in clubs),'missingSAN':missing}
+
+async def calendar(p):
+    r=await stable(p,adapt(matches.JS_CALENDAR),LEAGUE,lambda x:bool(x.get('rows')))
+    rows=r['rows']
+    for row in rows:
+        if row.get('leagueId') and row['leagueId']!=LEAGUE:raise ValueError('Lliga fora de la prova')
+    packet('agenda',rows)
+    packet('resultats',[x for x in rows if x.get('homeScore') is not None and x.get('awayScore') is not None])
+    return {'rows':len(rows),'withMatchId':sum(bool(x.get('matchId')) for x in rows),'scored':sum(x.get('homeScore') is not None and x.get('awayScore') is not None for x in rows),'invalid':r.get('invalid'),'ambiguousIds':r.get('ambiguousIds')}
+
+async def live(p):
+    r=await stable(p,adapt(matches.JS_DIRECTE),'',lambda x:bool(x.get('rows')) or (x.get('seasonText') and not x.get('errors')))
+    packet('directe',r['rows'],seasonText=r.get('seasonText'))
+    return {'rows':len(r['rows']),'counts':r.get('counts'),'errors':r.get('errors')}
+
+async def roster(p):
+    args={'league':LEAGUE,'team':TEAM,'season':SEASON}
+    r=await stable(p,adapt(players.EXTRACT),args,lambda x:bool(x.get('rows')))
+    teams=await p.evaluate(adapt(players.DISCOVER),args)
+    guard(p)
+    # Sports fields only; do not capture birth dates or contact information.
+    packet('plantilles',r['rows'],teamId=TEAM)
+    packet('equips',teams)
+    return {'players':len(r['rows']),'teamsDiscovered':len(teams),'headers':r.get('headerCounts')}
+
+async def profile(p):
+    args={'league':LEAGUE,'team':TEAM,'season':SEASON}
+    r=await stable(p,adapt(players.PROFILE_DIAG),args,lambda x:x.get('ready'))
+    r.get('fields',{}).pop('birthYear',None)
+    packet('jugadors',[{'playerId':PLAYER,'teamId':TEAM,'leagueId':LEAGUE,'sports':r.get('fields',{}),'matches':r.get('matches',[])}])
+    return {'fields':sorted(r.get('fields',{})),'matchLinks':len(r.get('matches',[]))}
+
+async def act(p):
+    args={'league':LEAGUE,'match':MATCH}
+    js=adapt(acta.PROBE)
+    probe=await stable(p,js,args,lambda x:x.get('actaScope'))
+    async def capture(mode):
+        return await p.evaluate(adapt(acta.CAPTURE),{'league':LEAGUE,'mode':mode})
+    summary=await capture('summary')
+    official={}; incidents={}
+    # Click only explicit visible tabs within the current match modal.
+    scope=p.locator('.sidgad-match-modal:visible')
+    for label,mode in [(r'^(?:Acta|Acta oficial)$','official'),(r'^(?:Incidencias|Incidències|Cronología|Eventos)$','incidents')]:
+        options=[x for x in await scope.get_by_text(re.compile(label,re.I),exact=True).all() if await x.is_visible()]
+        if len(options)!=1:continue
+        await options[0].click(timeout=5000)
+        await p.wait_for_timeout(1800);guard(p)
+        if mode=='official':official=await capture('official')
+        else:
+            # Structural probe only until the specific event parser is validated.
+            incidents=await p.evaluate("""() => {const s=document.querySelector('.sidgad-match-modal');return {visibleTables:[...s.querySelectorAll('table')].filter(e=>e.getClientRects().length).map(t=>({headers:[...t.querySelectorAll('thead th')].map(e=>e.innerText),rows:t.querySelectorAll('tbody tr').length})),eventClasses:[...new Set([...s.querySelectorAll('[class*="incid"],[class*="evento"],[class*="timeline"]')].flatMap(e=>[...e.classList]))]}}""")
+    guard(p)
+    # Capture sports data from the same acta parser used by FECAPA.
+    packet('actes',[{'matchId':MATCH,'summary':summary,'official':official}])
+    packet('incidencies-diagnostic',[{'matchId':MATCH,'structure':incidents}])
+    return {'summaryRows':len(summary.get('rows',[])),'officialRows':len(official.get('rows',[])),'incidentStructure':bool(incidents),'incidentsValidated':False,'tabs':probe.get('tabs')}
+
+async def statistics(p):
+    # Separate diagnostic, no guessed column mapping. Keep only explicitly named numeric sports fields.
+    js=r"""() => {
+      const t=e=>String(e?.innerText||'').replace(/\s+/g,' ').trim();
+      const scope=[...document.querySelectorAll('[class*="estadistica"],[class*="estadisticas"]')].filter(x=>x.getClientRects().length);
+      const tables=[...new Set(scope.flatMap(s=>s.matches('table')?[s]:[...s.querySelectorAll('table')]))].filter(e=>e.getClientRects().length);
+      const fields=/^(?:PJ|PG|PE|PP|PTS|GF|GC|DIF|G|GL|Goles|TA|TB|TR|PEN|FD|As|MIN)$/i;
+      return tables.map(t0=>{const h=t0.querySelector('thead tr:last-child');const cols=h?[...h.cells].map(t):[];const rows=[];
+        for(const row of t0.querySelectorAll('tbody tr')){if(!row.getClientRects().length||row.cells.length!==cols.length)continue;
+          const values={};cols.forEach((c,i)=>{const v=t(row.cells[i]);if(fields.test(c)&&/^-?\d+$/.test(v)&&cols.filter(k=>k===c).length===1)values[c]=+v;});
+          const a=row.querySelector('a[href*="jugador="]');let playerId=null;
+          if(a){try{const u=new URL(a.href);if(u.origin===location.origin&&u.searchParams.get('liga')==='3568'&&/^\d+$/.test(u.searchParams.get('jugador')||''))playerId=u.searchParams.get('jugador')}catch{}}
+          if(playerId&&Object.keys(values).length)rows.push({playerId,stats:values});
+        }return {headers:cols,rows};});
+    }"""
+    r=await stable(p,js,None,lambda x:bool(x))
+    packet('estadistiques',r,teamId=TEAM)
+    return {'tables':len(r),'playerRows':sum(len(x['rows']) for x in r),'validated':any(x['rows'] for x in r),'headers':[x['headers'] for x in r]}
+
+async def main():
+    async with async_playwright() as pw:
+        browser=await pw.webkit.launch(headless=True)
+        try:
+            ctx=await browser.new_context(locale='es-ES',timezone_id='Europe/Madrid',viewport={'width':1360,'height':980})
+            await run(ctx,'classificacions-sigles-clubs',url(liga=LEAGUE,vista='clasificaciones'),classification)
+            await run(ctx,'agenda-resultats',url(liga=LEAGUE,vista='calendar'),calendar)
+            await run(ctx,'directe',ROOT,live)
+            await run(ctx,'plantilles',url(liga=LEAGUE,vista='plantillas',filtro=TEAM),roster)
+            await run(ctx,'jugador',url(liga=LEAGUE,vista='plantillas',filtro=TEAM,jugador=PLAYER,s=SEASON),profile)
+            await run(ctx,'actes-incidencies',url(liga=LEAGUE,vista='calendar',filtro=TEAM,partido=MATCH),act)
+            await run(ctx,'estadistiques',url(liga=LEAGUE,vista='estadisticas',filtro=TEAM),statistics)
+        finally:await browser.close()
+
+try:
+    asyncio.run(main())
+finally:
+    report['deniedResponses']=blocked
+    write('diagnostic',report)
+    print(json.dumps(report,ensure_ascii=False,indent=2))
+sys.exit(1 if blocked or any(r['status']!='ok' for r in report['results'].values()) else 0)
