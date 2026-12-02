@@ -48,13 +48,16 @@ function load(kind,force=false){
  }).catch(e=>{failures.add(kind);if(cache.has(kind))return cache.get(kind);return null}).finally(()=>pending.delete(kind));
  pending.set(kind,job);return job;
 }
-const agendaRows=(raw=[],mode=current)=>mode==='cat'?raw.filter(isCat):[...(mode==='all'?raw.filter(isCat):[]),...(cache.get('agenda')?.rows||[])];
+const catCache=new WeakMap();
+function catRows(raw){if(!catCache.has(raw))catCache.set(raw,raw.filter(isCat));return catCache.get(raw)}
+const agendaRows=(raw=[],mode=current)=>mode==='cat'?catRows(raw):[...(mode==='all'?catRows(raw):[]),...(cache.get('agenda')?.rows||[])];
 const standings=(raw={},mode=current)=>({...Object.fromEntries(mode==='esp'?[]:Object.entries(raw).filter(([,g])=>isCat(g))),...(mode==='cat'?{}:cache.get('classificacions')?.competitions||{})});
 function ready(force=false){return current==='cat'?Promise.resolve([]):Promise.all([load('agenda',force),load('classificacions',force)])}
 function announce(){
  if(!notice)return;
  const p=cache.get('agenda'),s=cache.get('classificacions'),missing=failures.has('agenda')||failures.has('classificacions');
  notice.hidden=current==='cat';
+ if(document.getElementById('zok-push-settings')){notice.textContent='Els avisos HE encara no estan disponibles. Les preferències actuals es mantenen.';return;}
  notice.textContent=missing?'HE · No s’han pogut llegir totes les dades estatals.':!p||!s?'HE · Carregant dades…':'HE · Cobertura parcial de competicions. Dades publicades, no seguiment en directe.';
 }
 function emit(changed=false){if(changed)window.dispatchEvent(new CustomEvent('zonaok:federacio-canvi',{detail:current}));announce();window.dispatchEvent(new CustomEvent('zonaok:federacio-dades',{detail:current}))}

@@ -443,7 +443,7 @@ body.zok-ui-home main.app > .keyline > #data-label{display:none}
 <script src="zonaok-ranking.js?v=20261202-icona-ranking-daurada1"></script>
 <link rel="stylesheet" href="zonaok-push-header.css?v=20261125-push6-page">
 <link rel="stylesheet" href="zonaok-disseny.css?v=20261202-hc-he-public1">
-<script defer src="zonaok-disseny.js?v=20261201-classificacions-verificades2"></script><script src="zonaok-federacions.js?v=20261202-hc-he-public1"></script>
+<script defer src="zonaok-disseny.js?v=20261201-classificacions-verificades2"></script><script src="zonaok-federacions.js?v=20261202-hc-he-public2"></script>
 <link rel="stylesheet" href="zonaok-acta-fitxa.css?v=20261130-incidencies-equips1"><script defer src="zonaok-acta-fitxa.js?v=20261130-incidencies-historial1"></script>
 
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3298,7 +3298,8 @@ window.ZonaOKRefreshMatches=window.ZonaOKRefreshSources=async function(){
    if(pendingRefresh)return pendingRefresh;
    pendingRefresh=(async()=>{
      // Ordre estricte: Agenda es carrega abans d'Actes, sense cap escriptura concurrent.
-     const agenda=await loadShared();
+     const fed=window.ZonaOKFederacions;
+     const [agenda]=await Promise.all([loadShared(),fed?.refresh(false,true)]);
      store=load();render();
      if(!agenda){
        const label=document.getElementById('data-age');
@@ -3494,7 +3495,7 @@ window.ZonaOKRefreshMatches=window.ZonaOKRefreshSources=async function(){
     return Boolean(other||classes);
   };
   window.ZonaOKReloadClassificacions=loadStandings;
-  window.ZonaOKRefreshVisible=()=>document.body.dataset.zokUiTab==='classificacions'?loadStandings():window.ZonaOKRefreshMatches();
+  window.ZonaOKRefreshVisible=()=>document.body.dataset.zokUiTab==='classificacions'?Promise.all([loadStandings(),window.ZonaOKFederacions?.refresh(false,true)]):window.ZonaOKRefreshMatches();
   const tab=document.querySelector('[data-tab="classificacions"]');
   if(tab)tab.addEventListener('click',()=>{loadStandings();});
   // Si el carregador inicial d'Agenda no s'ha executat, encara podem
@@ -3506,7 +3507,7 @@ window.ZonaOKRefreshMatches=window.ZonaOKRefreshSources=async function(){
 })();
 </script>
 <script defer src="zonaok-gestos.js?v=20261125-relectura1"></script>
-  <script defer src="zonaok-resultats-7dies.js?v=20261202-hc-he-public1"></script>
+  <script defer src="zonaok-resultats-7dies.js?v=20261202-hc-he-public2"></script>
   <script defer src="zonaok-golejadors.js?v=20261128-incidencies2"></script>
   <script defer src="zonaok-live-incidents.js?v=20261130-historial-acta1"></script>
   <script defer src="jugadors-nav.js?v=20261201-classificacions-verificades2"></script>

@@ -289,7 +289,7 @@
     upcomingButton.setAttribute('aria-pressed',String(future));
     periodTitle.textContent = future ? 'Pròxims partits' : live ? 'Partits en joc' : 'Partits recents';
     periodNote.textContent = future ? 'Pròxims 7 dies · Més propers primer' :
-      live ? 'Partits en curs · Horari estimat si no hi ha estat oficial' :
+      live ? (window.ZonaOKFederacions?.mode==='esp'?'El seguiment en directe HE encara no està disponible.':window.ZonaOKFederacions?.mode==='all'?'Seguiment en directe HC · HE encara no disponible':'Partits en curs · Horari estimat si no hi ha estat oficial') :
       'Darrers 7 dies · Partits finalitzats';
     syncMissingActa();
     if(!periodLoaded)return;
@@ -305,15 +305,19 @@
     return response.json();
   }
   async function optionalJson(path){try{return await readJson(path)}catch{return null}}
-  async function loadData() {
-    const packet = typeof window.ZonaOKReadAgendaPacket==='function'?await window.ZonaOKReadAgendaPacket():await readJson('zonaok-tots-agenda.json');
-    if (packet?.schema !== 'zonaok-all-v1' || packet?.kind !== 'agenda' || !Array.isArray(packet.rows) || !packet.rows.length)
-      throw new Error('L’agenda total és buida o no té el format esperat.');
-    publishedAt = packet.capturedAt || packet.publishedAt || '';
-    await window.ZonaOKFederacions?.ready();
-    const rows=window.ZonaOKFederacions?.agendaRows(packet.rows)||packet.rows;
-    if(window.ZonaOKFederacions?.mode==='esp')publishedAt=window.ZonaOKFederacions.get('agenda')?.reconciledAt||window.ZonaOKFederacions.get('agenda')?.capturedAt||'';
-    return {__all:true, rows, agendaRows:rows};
+  async function loadData(force=false) {
+    const F=window.ZonaOKFederacions,mode=F?.mode||'cat';
+    const espPromise=mode==='cat'?Promise.resolve(null):F.load('agenda',force);
+    if(mode==='esp'){
+      const he=await espPromise;if(!he)throw Error('No s’ha pogut llegir el calendari HE.');
+      publishedAt=he.reconciledAt||he.capturedAt||'';
+      return {__all:true,rows:he.rows,agendaRows:he.rows};
+    }
+    const [packet]=await Promise.all([typeof window.ZonaOKReadAgendaPacket==='function'?window.ZonaOKReadAgendaPacket(force):readJson('zonaok-tots-agenda.json'),espPromise]);
+    if(packet?.schema!=='zonaok-all-v1'||packet?.kind!=='agenda'||!Array.isArray(packet.rows)||!packet.rows.length)throw Error('L’agenda total no té el format esperat.');
+    publishedAt=packet.capturedAt||packet.publishedAt||'';
+    const rows=F?.agendaRows(packet.rows,mode)||packet.rows;
+    return {__all:true,rows,agendaRows:rows};
   }
 
   // Enllaços d'acta independents de l'Agenda. No modifiquen marcadors ni filtres.
@@ -495,7 +499,7 @@
     if (!selected.length) {
       const period = activePeriod === 'upcoming' ? 'els pròxims 7 dies' : 'els darrers 7 dies';
       content.append(make('div', 'empty', activePeriod === 'live' ?
-        (matches.length ? 'No hi ha partits en joc amb aquests filtres.' : 'No hi ha partits en joc ara mateix.') :
+        (window.ZonaOKFederacions?.mode==='esp'?'Encara no tenim informació HE en temps real.':matches.length ? 'No hi ha partits en joc amb aquests filtres.' : 'No hi ha partits HC en joc ara mateix.') :
         (matches.length ? 'No hi ha partits amb aquests filtres durant '+period+'.' :
         'No hi ha partits '+(activePeriod === 'past' ? 'finalitzats' : 'programats')+' durant '+period+'.')));
     } else for (const row of selected) {
@@ -526,7 +530,8 @@
     status.textContent = 'Carregant dades de GitHub…';
     pendingLoad=(async()=>{
       try {
-        const [data,actes,liveIds]=await Promise.all([loadData(),optionalJson('zonaok-tots-actes.json'),optionalJson('zonaok-live-idp.json')]);
+        const onlyHE=window.ZonaOKFederacions?.mode==='esp';
+        const [data,actes,liveIds]=await Promise.all([loadData(preserve),onlyHE?null:optionalJson('zonaok-tots-actes.json'),onlyHE?null:optionalJson('zonaok-live-idp.json')]);
         // Mateix ordre de conciliació; lectures de xarxa simultànies.
         const combined=mergeLiveIds(enrichActes(data.rows,actes),liveIds);
         loadedRows=combined;
