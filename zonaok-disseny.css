@@ -23,8 +23,8 @@ body main.app > .mast :is(.zok-favorites-top,.zok-home-top,.zok-push-top){
 }
 body main.app > .mast .zok-favorites-top span{font-size:23px;line-height:1;color:#ffc17c}
 body main.app > .mast .zok-favorites-top strong{font-size:13px}
-body main.app > .mast .zok-push-top{width:40px;min-width:40px;flex:0 0 40px;padding:0!important;color:#ffc17c}
-body main.app > .mast .zok-push-top svg{width:21px;height:21px}
+body main.app > .mast :is(.zok-push-top,.zok-home-top){width:40px;min-width:40px;flex:0 0 40px;padding:0!important;color:#ffc17c}
+body main.app > .mast :is(.zok-push-top,.zok-home-top) svg{width:21px;height:21px;flex:none}
 body main.app > .mast :is(.zok-favorites-top,.zok-push-top)[aria-current="page"]{border-color:#ffc17c;background:#305a77}
 body main.app > .mast #refresh-home{display:inline-grid!important;place-items:center;width:29px;min-width:29px;height:40px;min-height:40px;flex:0 0 29px;padding:0!important;background:transparent;color:#c1daec;border:0;border-radius:9px;font-size:25px;line-height:1;text-decoration:none}
 body main.app > .mast #refresh-home::after{content:none!important}
@@ -61,7 +61,7 @@ body .zok-nav-fixed{display:flex!important;flex:0 0 auto!important;gap:4px!impor
 body .zok-bottom-nav .zok-nav-fixed .navbtn{flex:0 0 var(--zok-nav-fixed-size)!important;width:var(--zok-nav-fixed-size)!important;min-width:var(--zok-nav-fixed-size)!important}
 body .zok-bottom-nav .zok-nav-scroll .navbtn{--zok-fav-size:clamp(30px,calc((100% - 18px) / 5),54px);flex:0 0 var(--zok-fav-size)!important;width:var(--zok-fav-size)!important;min-width:var(--zok-fav-size)!important}
 body .zok-nav-divider{width:1px!important;flex:0 0 1px!important;align-self:stretch;background:#9dbbd044;margin:0!important}
-@media(max-width:400px){body main.app > .mast,body main.app > .mast.zok-notifications-mast{padding-inline:10px!important;gap:3px!important}body main.app > .mast > .zok-header-actions{gap:3px!important}body main.app > .mast :is(.zok-favorites-top,.zok-home-top){padding-inline:6px!important;font-size:12px}body main.app > .mast .zok-favorites-top strong{font-size:12px}body main.app > .mast .zok-push-top{width:34px;min-width:34px;flex-basis:34px}body main.app > .mast #refresh-home{width:25px;min-width:25px;flex-basis:25px}}
+@media(max-width:400px){body main.app > .mast,body main.app > .mast.zok-notifications-mast{padding-inline:10px!important;gap:3px!important}body main.app > .mast > .zok-header-actions{gap:3px!important}body main.app > .mast .zok-favorites-top{padding-inline:6px!important;font-size:12px}body main.app > .mast .zok-favorites-top strong{font-size:12px}body main.app > .mast :is(.zok-push-top,.zok-home-top){width:34px;min-width:34px;flex-basis:34px}body main.app > .mast #refresh-home{width:25px;min-width:25px;flex-basis:25px}}
 
 body.zok-ui-home main.app .zok-ui-home-section .section-head h2{font-size:var(--zok-ui-title)!important}
 body.zok-recent-mode main.app > .mast #refresh-home{display:inline-grid!important}
