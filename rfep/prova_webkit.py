@@ -247,23 +247,12 @@ async def act(p):
     return {'summaryRows':len(summary.get('rows',[])),'officialRows':len(official.get('rows',[])),'officialValidated':official.get('validated',False),'validated':official.get('validated',False),'incidentsValidated':bool(events) or 'NO HAY INCIDENCIAS' in incidence.get('text','').upper(),'incidents':len(events),'videoAvailable':video.get('available',False)}
 
 async def statistics(p):
-    # Separate diagnostic, no guessed column mapping. Keep only explicitly named numeric sports fields.
-    js=r"""() => {
-      const t=e=>String(e?.innerText||'').replace(/\s+/g,' ').trim();
-      const scope=[...document.querySelectorAll('[class*="estadistica"],[class*="estadisticas"]')].filter(x=>x.getClientRects().length);
-      const tables=[...new Set(scope.flatMap(s=>s.matches('table')?[s]:[...s.querySelectorAll('table')]))].filter(e=>e.getClientRects().length);
-      const fields=/^(?:PJ|PG|PE|PP|PTS|GF|GC|DIF|G|GL|Goles|TA|TB|TR|PEN|FD|As|MIN)$/i;
-      return tables.map(t0=>{const h=t0.querySelector('thead tr:last-child');const cols=h?[...h.cells].map(t):[];const rows=[];
-        for(const row of t0.querySelectorAll('tbody tr')){if(!row.getClientRects().length||row.cells.length!==cols.length)continue;
-          const values={};cols.forEach((c,i)=>{const v=t(row.cells[i]);if(fields.test(c)&&/^-?\d+$/.test(v)&&cols.filter(k=>k===c).length===1)values[c]=+v;});
-          const a=row.querySelector('a[href*="jugador="]');let playerId=null;
-          if(a){try{const u=new URL(a.href);if(u.origin===location.origin&&u.searchParams.get('liga')==='3568'&&/^\d+$/.test(u.searchParams.get('jugador')||''))playerId=u.searchParams.get('jugador')}catch{}}
-          if(playerId&&Object.keys(values).length)rows.push({playerId,stats:values});
-        }return {headers:cols,rows};});
-    }"""
-    r=await stable(p,js,None,lambda x:bool(x))
-    packet('estadistiques',r,teamId=TEAM)
-    return {'tables':len(r),'playerRows':sum(len(x['rows']) for x in r),'validated':any(x['rows'] for x in r),'headers':[x['headers'] for x in r]}
+    # Kept outside the executable sequences until RFEP access is restored.
+    from estadistiques_rfep import JS_SCORERS
+    r=await stable(p,JS_SCORERS,{'league':LEAGUE,'season':SEASON},lambda x:bool(x.get('rows')))
+    guard(p)
+    packet('estadistiques',r['rows'],validated=r['validated'],headers=r['headers'],invalid=r['invalid'],duplicates=r['duplicates'])
+    return {'tables':r['tableCount'],'playerRows':len(r['rows']),'validated':r['validated'],'invalid':r['invalid'],'duplicates':r['duplicates']}
 
 STAGES=[
  ('classificacions-sigles-clubs',url(liga=LEAGUE,vista='clasificaciones'),classification),
