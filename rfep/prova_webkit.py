@@ -141,8 +141,9 @@ async def calendar(p):
     for row in rows:
         if row.get('leagueId') and row['leagueId']!=LEAGUE:raise ValueError('Lliga fora de la prova')
     packet('agenda',rows)
+    packet('calendari-descartats',r.get('discarded',[]))
     packet('resultats',[x for x in rows if x.get('homeScore') is not None and x.get('awayScore') is not None])
-    return {'rows':len(rows),'withMatchId':sum(bool(x.get('matchId')) for x in rows),'scored':sum(x.get('homeScore') is not None and x.get('awayScore') is not None for x in rows),'invalid':r.get('invalid'),'ambiguousIds':r.get('ambiguousIds')}
+    return {'rows':len(rows),'withMatchId':sum(bool(x.get('matchId')) for x in rows),'scored':sum(x.get('homeScore') is not None and x.get('awayScore') is not None for x in rows),'invalid':r.get('invalid'),'provisional':r.get('provisional',0),'ambiguousIds':r.get('ambiguousIds')}
 
 async def live(p):
     r=await stable(p,adapt(matches.JS_DIRECTE),'',lambda x:bool(x.get('rows')) or (x.get('seasonText') and not x.get('errors')))
