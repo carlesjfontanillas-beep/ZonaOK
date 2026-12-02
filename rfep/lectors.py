@@ -82,7 +82,7 @@ JS_CALENDAR = r"""(league) => {
     // Only the specifically reviewed fixture gets an inferred year; all other
     // invalid dates are retained with no invented official date.
     const reviewedYearError=String(league)==='3568'&&round==='22'&&N(home)==='CE NOIA FREIXENET'&&N(away)==='ADISS HOCKEY RIVAS'&&rawDate==='03/04/2026';
-    const date=officialDate||(reviewedYearError?'2027-04-03':provisionalDates[round])||null;
+    const date=officialDate||(reviewedYearError?'2027-04-03':!dateError?provisionalDates[round]:null)||null;
     const time=officialTime||'00:00';
     const scheduleIssue=dateError?'rfep-date-error':timeError?'rfep-time-error':!officialDate||!officialTime?'pending-schedule':null;
     const dateProvisional=!officialDate&&!!date;
