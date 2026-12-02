@@ -95,6 +95,30 @@ class TestUnified(unittest.TestCase):
         self.assertEqual(got['matches'][0]['home'],'CPV')
         self.assertEqual(len(got['matches'][0]['stateIdentityCandidates']['home']),2)
 
+    def test_directe_suspended_midnight_updates_unique_unplayed_fixture(self):
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+        old={**row(mid='',league='',home='GEIEG',away='CLUB PATI CALAFELL'),'iso':'2026-12-01','time':'21:00','competition':'LCV MÀSTER 50'}
+        upd={**old,'time':'00:00','status':'SUSPÈS'}
+        now=datetime(2026,12,1,20,50,tzinfo=ZoneInfo('Europe/Madrid'))
+        self.assertTrue(m.direct_live_window(upd,now))
+        a,_=m.merge_unified(packet('agenda',[old]),self.empty,'agenda')
+        b,stats=m.merge_unified(packet('directe',[upd],at='2026-12-01T19:50:00Z'),a,'directe')
+        self.assertEqual(stats['updated'],1)
+        self.assertEqual(len(b['matches']),1)
+        self.assertEqual(b['matches'][0]['time'],'00:00')
+        self.assertEqual(b['matches'][0]['status'],'SUSPÈS')
+        self.assertIsNone(b['matches'][0]['homeScore'])
+        c,stats=m.merge_unified(packet('directe',[{**old,'status':'SENSE COMENÇAR'}],at='2026-12-01T20:00:00Z'),b,'directe')
+        self.assertEqual(c['matches'][0]['time'],'00:00')
+        dup={**a,'matches':[old,{**old,'time':'22:00'}]}
+        d,stats=m.merge_unified(packet('directe',[upd],at='2026-12-01T19:50:00Z'),dup,'directe')
+        self.assertEqual(stats['unmatched'],1)
+        self.assertEqual({x['time'] for x in d['matches']},{'21:00','22:00'})
+        scored={**a,'matches':[{**old,'homeScore':2,'awayScore':1,'status':'FINAL'}]}
+        e,stats=m.merge_unified(packet('directe',[upd],at='2026-12-01T19:50:00Z'),scored,'directe')
+        self.assertEqual(e['matches'][0]['time'],'21:00')
+        self.assertEqual(e['matches'][0]['homeScore'],2)
     def test_directe_valls_castellar_aliases_and_final(self):
         old={**row(mid='',league='',home='HC VALLS',away='HOQUEI CLUB CASTELLAR'),
              'iso':'2026-11-26','time':'19:30','competition':'3ª CATALANA GRUP E'}
