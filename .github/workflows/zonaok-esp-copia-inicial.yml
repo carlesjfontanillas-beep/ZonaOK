@@ -1,0 +1,41 @@
+name: "ZonaOK - ESP còpia inicial de captures"
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/zonaok-esp-copia-inicial.yml'
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: esp-copia-inicial
+  cancel-in-progress: false
+jobs:
+  copiar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recuperar captures existents
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh run download 46950846080 --repo "$GITHUB_REPOSITORY" -n zonaok-rfep-reconciliacio-offline -D "$RUNNER_TEMP/esp-reconciliat"
+          gh run download 46932750170 --repo "$GITHUB_REPOSITORY" -n zonaok-rfep-bloc-1-intent-0 -D "$RUNNER_TEMP/esp-classificacions"
+      - name: Validar i copiar únicament dades esportives
+        run: python rfep/publicar_captures_esp.py "$RUNNER_TEMP/esp-reconciliat" "$RUNNER_TEMP/esp-classificacions" esp
+      - name: Desar JSON inicials
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add esp/*.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'ESP: initial validated sports capture snapshots'
+          for attempt in 1 2 3; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1

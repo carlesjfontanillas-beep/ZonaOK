@@ -1,7 +1,7 @@
-/* Vista RFEP experimental, local al dispositiu. Cap dada RFEP es publica ni s'envia. */
+/* Vista ESP experimental: lectura de captures esportives des dels JSON estàtics. */
 (()=>{
 'use strict';
-const KEY='ZONAOK_RFEP_PREVIEW_SESSION_V1',allowed=()=>window.ZonaOKAdminDevice?.allowed()===true;
+const allowed=()=>window.ZonaOKAdminDevice?.allowed()===true;
 const kinds=['agenda','resultats','directe','clubs','classificacions','jugadors-parcial','actes-parcials','diagnostic-reconciliacio'];
 const obj=x=>x&&typeof x==='object'&&!Array.isArray(x);
 const visibleText=x=>String(x).replace(/RFEP/gi,'ESP');
@@ -16,47 +16,21 @@ function validate(kind,p){
  if(!Array.isArray(p.rows)||p.rows.length>30000||p.rows.some(r=>!obj(r)))throw Error('Files no vàlides');
  return p;
 }
-function parseFile(name,body){
- const kind=String(name).match(/^rfep-(.+)\.json$/)?.[1];if(!kinds.includes(kind))return null;
- return [kind,validate(kind,JSON.parse(body))];
+const cache=new Map(),pending=new Map(),failures=new Map();
+let panel=null,main=null,mode='cat',tab='agenda';
+async function load(kind,force=false){
+ if(!allowed()||mode!=='esp'||!kinds.includes(kind))return;
+ if(pending.has(kind))return pending.get(kind);
+ if(cache.has(kind)&&!force)return;
+ failures.delete(kind);
+ const job=Promise.resolve().then(async()=>{
+  const response=await fetch(new URL('esp/'+kind+'.json',document.baseURI),{cache:'no-cache'});
+  if(!response.ok)throw Error('HTTP '+response.status);
+  const packet=validate(kind,await response.json());
+  if(allowed())cache.set(kind,packet);
+ }).catch(()=>{failures.set(kind,'No s’ha pogut llegir el JSON d’aquesta secció.')}).finally(()=>{pending.delete(kind);if(mode==='esp'&&tab===kind&&allowed())render()});
+ pending.set(kind,job);if(tab===kind)render();return job;
 }
-
-async function unzipCaptures(buffer,inflate){
- const dv=new DataView(buffer),bytes=new Uint8Array(buffer),len=bytes.length,dec=new TextDecoder('utf-8'),out=[];
- const u16=i=>dv.getUint16(i,true),u32=i=>dv.getUint32(i,true);
- if(len<22||len>10000000)throw Error('ZIP no vàlid o massa gran');
- let end=-1;
- for(let p=len-22;p>=Math.max(0,len-65557);p--)if(u32(p)===0x06054b50&&p+22+u16(p+20)===len){end=p;break}
- if(end<0||u16(end+4)!==0||u16(end+6)!==0)throw Error('ZIP no compatible');
- const count=u16(end+10),size=u32(end+12),start=u32(end+16);
- if(count>200||start+size>end||u16(end+8)!==count)throw Error('Directori ZIP no vàlid');
- let p=start,total=0;
- for(let n=0;n<count;n++){
-  if(p+46>start+size||u32(p)!==0x02014b50)throw Error('Directori ZIP malmès');
-  const flag=u16(p+8),method=u16(p+10),compressed=u32(p+20),plain=u32(p+24),nl=u16(p+28),xl=u16(p+30),cl=u16(p+32),off=u32(p+42),next=p+46+nl+xl+cl;
-  if(next>start+size)throw Error('Entrada ZIP no vàlida');
-  const name=dec.decode(bytes.subarray(p+46,p+46+nl)).split('/').pop();p=next;
-  if(!kinds.includes(name.match(/^rfep-(.+)\.json$/)?.[1]))continue;
-  if(flag&1||plain>10000000||(total+=plain)>20000000||off+30>start||u32(off)!==0x04034b50)throw Error('Entrada ZIP no compatible');
-  const pos=off+30+u16(off+26)+u16(off+28);if(pos+compressed>start)throw Error('Entrada ZIP truncada');
-  const raw=bytes.slice(pos,pos+compressed);
-  const expanded=method===0?raw:method===8?await inflate(raw,plain):null;
-  if(!expanded||expanded.length!==plain)throw Error('Mida ZIP incorrecta');
-  out.push([name,dec.decode(expanded)]);
- }
- return out;
-}
-async function inflateZip(raw,expected){
- let decoder;try{decoder=new DecompressionStream('deflate-raw')}catch{throw Error('Aquest navegador no descomprimeix ZIP. Descomprimeix-lo i selecciona els JSON.')}
- const reader=new Blob([raw]).stream().pipeThrough(decoder).getReader(),chunks=[];let total=0;
- try{while(true){const {done,value}=await reader.read();if(done)break;total+=value.length;if(total>expected||total>10000000)throw Error('ZIP excedeix la mida declarada');chunks.push(value)}}finally{await reader.cancel().catch(()=>{})}
- const out=new Uint8Array(total);let offset=0;for(const c of chunks){out.set(c,offset);offset+=c.length}return out;
-}
-
-function read(){
- const out={};try{const p=JSON.parse(sessionStorage.getItem(KEY)||'{}');for(const k of kinds)if(p[k])out[k]=validate(k,p[k])}catch{}return out;
-}
-let data={},loaded=false,panel=null,main=null,mode='cat',tab='agenda',message='';
 function el(tag,cls,value){const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=visibleText(value);return n}
 function button(label,fn){const b=el('button','zok-rfep-control',label);b.type='button';b.addEventListener('click',fn);return b}
 function score(r){return Number.isInteger(r.homeScore)&&Number.isInteger(r.awayScore)?r.homeScore+' : '+r.awayScore:'— : —'}
@@ -66,38 +40,20 @@ function rowsFor(kind,p){
   if(['agenda','resultats','directe'].includes(kind))return [text(r.iso)+' '+text(r.time),text(r.home)+' – '+text(r.away),score(r)];
   if(kind==='clubs')return [text(r.team),text(r.shortTeam)];
   if(kind==='jugadors-parcial')return [text(r.name)+' · '+text(r.teamName),text(r.sports?.goals),text(r.sports?.played)];
-  return [text(r.matchId),String(arr(r.summary?.rows).length)];
+  return [text(r.matchId),String(r.summaryRowCount??arr(r.summary?.rows).length)];
  });
-}
-function clear(){
- if(!allowed())return;data={};try{sessionStorage.removeItem(KEY)}catch{}message='Captures locals eliminades.';render();
-}
-async function loadFiles(fileList){
- if(!allowed())return;
- const next={...data},errors=[];let count=0;
- for(const f of fileList){try{
-  if(f.size>10000000)throw Error('Fitxer massa gran');
-  const entries=/\.zip$/i.test(f.name)?await unzipCaptures(await f.arrayBuffer(),inflateZip):[[f.name,await f.text()]];
-  for(const [name,body] of entries){try{const parsed=parseFile(name,body);if(parsed){next[parsed[0]]=parsed[1];count++}}catch(e){errors.push(e.message)}}
- }catch(e){errors.push(e.message)}}
- if(!allowed()||mode!=='esp')return;
- if(count){data=next;try{sessionStorage.setItem(KEY,JSON.stringify(next));message=count+' fitxers ESP carregats en aquesta sessió.'}catch{message=count+' fitxers carregats en memòria; el navegador no els ha pogut conservar en canviar de pàgina.'}}
- else message='No s’ha carregat cap fitxer ESP reconegut.';
- if(errors.length)message+=' '+errors.join(' · ');render();
 }
 function render(){
  if(!panel||!allowed()||mode!=='esp')return;
  panel.replaceChildren();
  panel.append(el('div','overline','ESP · PROVA ADMINISTRADOR'),el('h2','zok-rfep-title','Hoquei estatal'));
  panel.append(el('p','zok-rfep-note','Captures de proves, no dades en directe. Les dades CAT i els favorits habituals no es modifiquen.'));
- const controls=el('div','zok-rfep-actions'),picker=el('input');picker.type='file';picker.multiple=true;picker.accept='.zip,.json,application/zip,application/json';picker.setAttribute('aria-label','Carregar captures ESP en ZIP o JSON');picker.addEventListener('change',()=>loadFiles([...picker.files]));
- const link=el('a','zok-rfep-control','Descarregar captures ESP');link.href='https://github.com/carlesjfontanillas-beep/ZonaOK/actions/runs/46950846080/artifacts/15642013997';link.target='_blank';link.rel='noopener';
- const cls=el('a','zok-rfep-control','Descarregar classificacions');cls.href='https://github.com/carlesjfontanillas-beep/ZonaOK/actions/runs/46932750170/artifacts/15636260362';cls.target='_blank';cls.rel='noopener';
- controls.append(link,cls,button('Carregar ZIP o JSON',()=>picker.click()),button('Esborrar captures',clear));picker.hidden=true;controls.append(picker);panel.append(controls);
- if(message)panel.append(el('p','zok-rfep-note',message));
- const nav=el('div','zok-rfep-tabs');for(const [k,l] of Object.entries(labels)){const b=button(l,()=>{tab=k;render()});b.setAttribute('aria-pressed',String(tab===k));nav.append(b)}panel.append(nav);
- const p=data[tab];
- if(!p){panel.append(el('p','zok-rfep-note','Encara no hi ha dades ESP carregades per a '+labels[tab]+'. Descarrega les captures i carrega el ZIP directament (o els JSON descomprimits).'));return}
+ const controls=el('div','zok-rfep-actions'),refresh=button('Actualitzar dades',()=>load(tab,true));refresh.disabled=pending.has(tab);controls.append(refresh);panel.append(controls);
+ const nav=el('div','zok-rfep-tabs');for(const [k,l] of Object.entries(labels)){const b=button(l,()=>{tab=k;render();load(k)});b.setAttribute('aria-pressed',String(tab===k));nav.append(b)}panel.append(nav);
+ const p=cache.get(tab);
+ if(pending.has(tab))panel.append(el('p','zok-rfep-note','Carregant dades ESP…'));
+ if(failures.has(tab))panel.append(el('p','zok-rfep-note',failures.get(tab)+(p?' Mostrant l’última lectura disponible.':' Torna a provar-ho amb Actualitzar dades.')));
+ if(!p){if(!pending.has(tab)&&!failures.has(tab))panel.append(el('p','zok-rfep-note','Encara no s’ha carregat aquesta secció.'));return}
  const rows=rowsFor(tab,p),stamp=p.reconciledAt||p.capturedAt;
  panel.append(el('p','zok-rfep-note',rows.length+' registres · Captura: '+text(stamp)));
  if(tab==='jugadors-parcial'||tab==='actes-parcials')panel.append(el('p','zok-rfep-note','Cobertura parcial: fitxes i actes oficials encara no validats.'));
@@ -111,10 +67,9 @@ function show(next){
  mode=next;
  if(!allowed()||mode!=='esp'){main?.classList.remove('zok-rfep-active');document.body?.classList.remove('zok-rfep-preview-active');panel?.remove();panel=null;return}
  main=document.querySelector('main.app');if(!main)return;
- if(!loaded){data=read();loaded=true}
  if(!panel){panel=el('section','section zok-rfep-preview');main.append(panel)}
- main.classList.add('zok-rfep-active');document.body.classList.add('zok-rfep-preview-active');render();
+ main.classList.add('zok-rfep-active');document.body.classList.add('zok-rfep-preview-active');render();load(tab);
 }
 window.ZonaOKRFEPPreview={show};
-if(typeof module!=='undefined'&&module.exports)module.exports={parseFile,rowsFor,score,unzipCaptures};
+if(typeof module!=='undefined'&&module.exports)module.exports={validate,rowsFor,score};
 })();
