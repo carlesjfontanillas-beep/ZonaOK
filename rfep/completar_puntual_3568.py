@@ -39,7 +39,15 @@ assert len(fixtures)==len(acts)==len(incidents)==35
 assert len(rosters['rows'])==14 and len(players)==181
 assert all(t.isdigit() and p.isdigit() for t,p in players)
 profiles={}
-stats=None
+identity_only={}
+previous_profiles=BASE/'rfep-fitxes.json'
+if previous_profiles.exists():
+    for r in read(previous_profiles)['rows']:
+        k=(key(r.get('teamId')),key(r.get('playerId')))
+        if k not in players or namekey(r.get('identity',{}).get('name'))!=namekey(players[k]['name']):continue
+        if r.get('profileValidated') is True:profiles[k]=r
+        elif r.get('identityValidated') is True:identity_only[k]=r
+stats=read(BASE/'rfep-estadistiques.json') if (BASE/'rfep-estadistiques.json').exists() else None
 failures=[]
 report={'source':'RFEP','leagueId':LEAGUE,'mode':'one-shot','startedAt':datetime.now(timezone.utc).isoformat(),'networkRetryCount':0}
 def save():
@@ -62,11 +70,12 @@ def save():
                 if namekey(row.get('name'))!=namekey(r['name']):continue
                 rec['matches'].append({'matchId':mid,'side':side,'stats':row.get('stats',{}),'position':row.get('position'),'shirtNumber':row.get('shirtNumber'),'source':'RFEP-acta-resum'})
         if (team,pid) in profiles:rec['profile']=profiles[team,pid];rec['profileValidated']=True
+        elif (team,pid) in identity_only:rec['profile']=identity_only[team,pid];rec['identityValidated']=True
         enriched.append(rec)
     write(OUT/'rfep-jugadors-observats.json',packet(enriched,len(profiles)==len(players),profileValidated=len(profiles)))
-    write(OUT/'rfep-fitxes.json',packet(list(profiles.values()),len(profiles)==len(players),totalExpected=len(players)))
+    write(OUT/'rfep-fitxes.json',packet([*profiles.values(),*identity_only.values()],len(profiles)==len(players),totalExpected=len(players),validatedProfiles=len(profiles),identityOnly=len(identity_only)))
     if stats is not None:write(OUT/'rfep-estadistiques.json',stats)
-    report.update({'teams':14,'rostersCaptured':14,'playersObserved':len(players),'actaSummariesCaptured':len(acts),'officialActasValidated':official,'expectedActas':len(fixtures),'incidentMatchesValidated':len(incidents),'individualProfilesValidated':len(profiles),'expectedProfiles':len(players),'generalStatisticsValidated':bool(stats and stats.get('validated')),'generalStatisticsRows':len(stats.get('rows',[])) if stats else 0,'deniedResponses':pilot.blocked,'failures':failures,'complete':official==len(fixtures) and len(profiles)==len(players) and bool(stats and stats.get('validated') and stats.get('complete'))})
+    report.update({'teams':14,'rostersCaptured':14,'playersObserved':len(players),'actaSummariesCaptured':len(acts),'officialActasValidated':official,'expectedActas':len(fixtures),'incidentMatchesValidated':len(incidents),'individualProfilesValidated':len(profiles),'identityOnlyProfiles':len(identity_only),'expectedProfiles':len(players),'generalStatisticsValidated':bool(stats and stats.get('validated')),'generalStatisticsRows':len(stats.get('rows',[])) if stats else 0,'deniedResponses':pilot.blocked,'failures':failures,'complete':official==len(fixtures) and len(profiles)==len(players) and bool(stats and stats.get('validated') and stats.get('complete'))})
     write(OUT/'rfep-importacio-estat.json',report)
     print(json.dumps({k:v for k,v in report.items() if k!='failures'},ensure_ascii=False),flush=True)
 
@@ -118,11 +127,18 @@ async def capture_profile(ctx,team,pid):
     rows=read(path/'rfep-jugadors.json')['rows']
     if len(rows)!=1:return False
     p=rows[0]
-    if not p.get('profileValidated') or key(p.get('playerId'))!=pid or key(p.get('teamId'))!=team or namekey(p.get('identity',{}).get('name'))!=namekey(players[team,pid]['name']):
-        failures.append({'type':'fitxa','id':team+'-'+pid,'error':'Player identity or competition not validated'})
+    if key(p.get('playerId'))!=pid or key(p.get('teamId'))!=team or namekey(p.get('identity',{}).get('name'))!=namekey(players[team,pid]['name']):
+        failures.append({'type':'fitxa','id':team+'-'+pid,'error':'Player identity not validated'})
         return False
-    profiles[team,pid]=p
-    return True
+    if p.get('profileValidated') is True:
+        profiles[team,pid]=p
+        identity_only.pop((team,pid),None)
+        return True
+    if p.get('summaryWithoutLeagueData') and not players[team,pid].get('sports',{}).get('played') and not players[team,pid].get('matches'):
+        identity_only[team,pid]={**p,'identityValidated':True,'profileValidated':False,'sports':{},'status':'no-league-data-visible'}
+        return True
+    failures.append({'type':'fitxa','id':team+'-'+pid,'error':'Competition or sports data not validated','summaryWithoutLeagueData':p.get('summaryWithoutLeagueData',False)})
+    return False
 
 async def main():
     global stats
@@ -133,12 +149,12 @@ async def main():
             ctx=await browser.new_context(locale='es-ES',timezone_id='Europe/Madrid',viewport={'width':1360,'height':980})
             # The previous 48 ordinary roster/acta page visits succeeded without
             # denial. First validate one official acta before requesting the rest.
-            first='34441'
-            if await capture_act(ctx,first):
+            first=next((mid for mid in ['34441',*fixtures] if not acts[mid].get('official',{}).get('validated')),None)
+            if first is None or await capture_act(ctx,first):
                 save()
                 for mid in fixtures:
                     if pilot.blocked:break
-                    if mid==first:continue
+                    if mid==first or acts[mid].get('official',{}).get('validated'):continue
                     await asyncio.sleep(2)
                     await capture_act(ctx,mid)
                     save()
@@ -157,23 +173,19 @@ async def main():
                     if not valid:failures.append({'type':'estadistiques','id':LEAGUE,'error':'Unverified ranking rows or identities'})
                 save()
             if not pilot.blocked:
-                first_team,first_pid=next(iter(players))
-                if await capture_profile(ctx,first_team,first_pid):
+                pending=[k for k in players if k not in profiles and k not in identity_only]
+                # Prioritize actual participants, keep inactive profiles separate.
+                pending.sort(key=lambda k:not bool(players[k].get('sports',{}).get('played') or players[k].get('matches')))
+                consecutive=0
+                for team,pid in pending:
+                    if pilot.blocked:break
+                    await asyncio.sleep(2)
+                    ok=await capture_profile(ctx,team,pid)
+                    consecutive=0 if ok else consecutive+1
                     save()
-                    consecutive=0
-                    for team,pid in players:
-                        if pilot.blocked:break
-                        if (team,pid)==(first_team,first_pid):continue
-                        await asyncio.sleep(2)
-                        ok=await capture_profile(ctx,team,pid)
-                        consecutive=0 if ok else consecutive+1
-                        save()
-                        if consecutive>=3:
-                            report['profilesBulkHeld']='Three consecutive invalid profiles; no further visits.'
-                            break
-                else:
-                    report['profilesBulkHeld']='First profile not validated; no bulk visits.'
-                    save()
+                    if consecutive>=3:
+                        report['profilesBulkHeld']='Three consecutive identity/data failures; no further visits.'
+                        break
         finally:await browser.close()
     report['finishedAt']=datetime.now(timezone.utc).isoformat()
     save()
