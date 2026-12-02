@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-02T20:27:10Z",
+  "publishedAt": "2026-12-02T20:28:43Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "agenda",
   "rows": [
@@ -155602,9 +155602,9 @@
       "venue": "PAVELLÓ ESPORTIU MUNICIPAL ST CUGAT",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "152291",
+      "leagueId": "4786",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152291",
       "status": "FINAL",
       "round": "",
       "homeScore": 2,
@@ -155621,7 +155621,9 @@
         "proof": "unique-season-pair"
       },
       "lastDirecteAt": "2026-12-02T20:27:03Z",
-      "finalDetectedAt": "2026-12-02T20:24:41Z"
+      "finalDetectedAt": "2026-12-02T20:24:41Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-02T20:27:31.845953+00:00"
     },
     {
       "iso": "2026-12-02",
@@ -283021,7 +283023,7 @@
       "lastAgendaAt": "2026-11-27T05:36:54Z"
     }
   ],
-  "capturedAt": "2026-12-02T20:27:10Z",
+  "capturedAt": "2026-12-02T20:28:43Z",
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
     "BARÇA": "https://sidgad.cloud/fecapa/images/logos_clubes/234.png",
