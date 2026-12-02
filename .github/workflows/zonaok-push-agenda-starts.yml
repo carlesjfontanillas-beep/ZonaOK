@@ -1,0 +1,68 @@
+name: ZonaOK - Inicis per agenda
+run-name: ZonaOK Inicis agenda
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '*/5 * * * *'
+      timezone: Europe/Madrid
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  push-agenda-starts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Comprovar si avui hi ha partits en finestra
+        id: gate
+        run: python scripts/zonaok_schedule_gate.py --mode push
+      - name: Detectar inicis segons l’agenda i validar-los
+        id: detect
+        if: steps.gate.outputs.run == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git show origin/main:zonaok-tots-partits.json > push-current.json
+          cp push-current.json push-before.json
+          PUSH_SINCE="$(python -c 'import json; print(json.load(open("push-before.json")).get("sources",{}).get("directe",{}).get("capturedAt") or "2026-07-01T00:00:00Z")')"
+          python scripts/zonaok_push_events.py --before push-before.json --after push-current.json --since "$PUSH_SINCE" --source directe --include-scheduled --plan imports/push-plan.json > push-detection.json
+          PYTHONPATH=scripts python - <<'PY'
+          import json
+          from datetime import datetime, timezone
+          from zonaok_push_events import revalidate_starts
+          batch = {
+              "schema": "zonaok-push-event-batch-v1",
+              "season": "2026/2027",
+              "events": json.load(open("push-detection.json", encoding="utf-8"))["events"],
+          }
+          plan = json.load(open("imports/push-plan.json", encoding="utf-8"))
+          current = json.load(open("push-current.json", encoding="utf-8"))
+          batch["events"] = [
+              event for event in revalidate_starts(
+                  batch["events"], current, datetime.now(timezone.utc), plan=plan
+              ) if event.get("event") == "start"
+          ]
+          json.dump(batch, open("push-batch.json", "w", encoding="utf-8"), ensure_ascii=False)
+          count = len(batch["events"])
+          with open(__import__("os").environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"count={count}\n")
+          print(f"Inicis d’agenda validats per enviar: {count}")
+          PY
+      - name: Enviar inicis al Worker
+        if: steps.detect.outputs.count != '0'
+        shell: bash
+        run: |
+          set -euo pipefail
+          request_url="${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=zonaok-push"
+          token="$(curl --fail --silent --show-error -H "Authorization: bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}" "$request_url" | python -c 'import json,sys; print(json.load(sys.stdin)["value"])')"
+          ZONAOK_PUSH_TOKEN="$token" python scripts/zonaok_push_transport.py push-batch.json
