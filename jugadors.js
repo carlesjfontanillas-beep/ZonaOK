@@ -569,7 +569,12 @@ async function renderPlayerStandings(selected,id){
    const section=el('section','zok-jp-standing-group');section.append(el('h3','zok-jp-gold',entry.name));host.append(section);
    if(!entry.group){section.append(el('p','zok-jp-note','Classificació no disponible per a aquest grup.'));continue}
    const group=entry.group,stamp=new Date(group.standingsAt||group.capturedAt||capturedAt||'');
-   if(!Number.isNaN(stamp.getTime()))section.append(el('p','zok-jp-note','Lectura: '+stamp.toLocaleString('ca-ES',{timeZone:'Europe/Madrid',dateStyle:'short',timeStyle:'short'})));
+   const reading=el('div','zok-jp-standing-reading');
+   reading.append(el('p','zok-jp-note','Lectura: '+(Number.isNaN(stamp.getTime())?'—':stamp.toLocaleString('ca-ES',{timeZone:'Europe/Madrid',dateStyle:'short',timeStyle:'short'}))));
+   const ownRows=group.standings.filter(r=>playerStandingTeamMatches(r,entry));
+   const rank=btn('📊 Rànquing',()=>window.ZonaOKOpenCompetitionRanking({id:entry.id,leagueId:group.leagueId,name:entry.name,team:ownRows.length===1?ownRows[0].team:''},{competitions:catalog,capturedAt}),'zok-jp-standing-rank-btn');
+   rank.title='Obrir el rànquing de la competició de '+entry.name;rank.setAttribute('aria-label',rank.title);
+   reading.append(rank);section.append(reading);
    const rows=group.standings,labels={PTS:'Pts',PJ:'PJ',PG:'PG',PE:'PE',PP:'PP',GF:'GF',GC:'GC',DIF:'DIF',SAN:'SAN'};
    const statKeys=[...new Set(rows.flatMap(r=>Object.keys(r.stats||{})))].filter(k=>rows.some(r=>r.stats?.[k]!==null&&r.stats?.[k]!==undefined&&r.stats?.[k]!==''));
    const fields=statKeys.length?statKeys.map(k=>[labels[k]||k,r=>r.stats?.[k]]):[['Pts',r=>r.points],['PJ',r=>r.played],['GF',r=>r.gf],['GC',r=>r.ga],['DIF',r=>r.difference]];

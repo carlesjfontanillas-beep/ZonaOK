@@ -440,6 +440,7 @@ body.zok-ui-home main.app > .keyline > #data-label{display:none}
 <script src="zonaok-acta-links.js?v=20261125-acta1"></script>
 <script src="zonaok-nav-shared.js?v=20261126-nav-order1"></script>
 <script src="zonaok-standing-scope.js?v=20261126-favorits2"></script>
+<script src="zonaok-ranking.js?v=20261202-ranking-jugadors1"></script>
 <link rel="stylesheet" href="zonaok-push-header.css?v=20261125-push6-page">
 <link rel="stylesheet" href="zonaok-disseny.css?v=20261126-nav-fit5-r2">
 <script defer src="zonaok-disseny.js?v=20261201-classificacions-verificades2"></script>
@@ -1883,110 +1884,7 @@ window.ZonaOKStateTeamName=(function makeResolver(table,preferred,fixtures){
     const url=kind==='standings'?'https://www.hoqueipatins.fecapa.cat/?liga='+encodeURIComponent(league)+'&vista=clasificaciones':source.stats;
     x.head.textContent=displayTitle.toLocaleUpperCase('ca')+' · FECAPA';x.sub.textContent=displayTitle+' · '+name;x.link.href=url;x.hint.textContent=source.pending||'Si FECAPA no mostra la taula, pots obrir-la directament.';x.frame.hidden=!!source.pending;x.frame.style.display=source.pending?'none':'';if(source.pending)x.frame.removeAttribute('src');else x.frame.src=url;x.d.showModal();
   }
-  function buildFavoriteRanking(data,league,fav){
- const norm=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,' ').trim().toUpperCase().replace(/\bFASE\s*(\d+)\b/g,'FASE $1');
- const num=v=>v==null||String(v).trim()===''||!Number.isFinite(Number(v))?null:Number(v);
- const groupEntries=Object.entries(data?.competitions||{}).filter(([,g])=>Array.isArray(g?.standings)),groupIds=new Map(groupEntries.map(([id,g])=>[g,id]));
- const all=groupEntries.map(([,g])=>g),cat=norm(fav.category),team=norm(fav.team);
- const byLeague=all.filter(g=>league&&String(g.leagueId)===String(league));
- const specific=byLeague.filter(g=>norm(g.name)!=='CLASSIFICACIO GENERAL');
- const pool=specific.length?specific:byLeague;
- const exact=pool.filter(g=>norm(g.name)===cat),fallback=all.filter(g=>norm(g.name)===cat&&norm(g.name)!=='CLASSIFICACIO GENERAL');
- const anchors=exact.length?exact:pool.length?pool:fallback;
- const matching=anchors.filter(g=>g.standings.some(r=>norm(r.team)===team));
- const direct=fav.groupId?groupEntries.find(([id])=>String(id)===String(fav.groupId))?.[1]:null;
- const anchor=direct||(matching.length===1?matching[0]:anchors.length===1?anchors[0]:null);
- if(!anchor)throw Error('No s’ha pogut identificar un únic grup de l’equip a les classificacions importades.');
- const familyOf=g=>norm(g.competition||g.name).replace(/^BCN PB INICIACIO \d+$/,'BCN PB INICIACIO');
- const categoryOf=g=>norm(g.category).replace(/^BCN PB INICIACIO \d+$/,'BCN PB INICIACIO');
- const family=familyOf(anchor),groups=all.filter(g=>String(g.leagueId)===String(anchor.leagueId)&&familyOf(g)===family&&categoryOf(g)===categoryOf(anchor));
- const seen=new Set(),rows=[];
- for(const g of groups)for(const r of g.standings){
-  const key=norm(g.name)+'|'+norm(r.team);if(!r.team||seen.has(key))continue;seen.add(key);
-  const s=r.stats||{},pj=num(r.played??s.PJ),pts=num(r.points??s.PTS),gf=num(r.gf??s.GF),gc=num(r.ga??s.GC),dg=gf!==null&&gc!==null?gf-gc:num(r.difference??s.DIF),valid=pj!==null&&pj>0&&pts!==null;
-  const groupPos=num(r.pos??r.position??s.POS);const position=groupPos!==null&&Number.isInteger(groupPos)&&groupPos>0?groupPos:null;
-  rows.push({team:r.team,group:g.name,groupId:groupIds.get(g),position,pj,pts,gf,gc,dg,pg:num(s.PG),pe:num(s.PE),pp:num(s.PP),coef:valid?pts/pj:null,goalCoef:valid&&gf!==null&&gc!==null&&gf>=0&&gc>=0?(gc>0?gf/gc:gf>0?Infinity:null):null,dgm:valid&&dg!==null?dg/pj:null,gfm:valid&&gf!==null?gf/pj:null,favorite:!!team&&norm(g.name)===norm(anchor.name)&&norm(r.team)===team});
- }
- const desc=(a,b)=>a===b?0:a===null?1:b===null?-1:b-a;
- const posOrder=r=>r.position??Infinity;
- rows.sort((a,b)=>(posOrder(a)===posOrder(b)?0:posOrder(a)-posOrder(b))||desc(a.coef,b.coef)||desc(a.goalCoef,b.goalCoef)||a.team.localeCompare(b.team,'ca')||a.group.localeCompare(b.group,'ca'));
- let thirds=0,rank=0;rows.forEach(r=>{r.rank=r.position===null||r.coef===null?null:++rank;r.tier=r.rank===null?'':r.position===1?'first':r.position===2?'second':r.position===3&&thirds++<4?'third':''});
- return {rows,groups,competition:family==='BCN PB INICIACIO'?'BCN PB-INICIACIÓ':anchor.competition||anchor.name,capturedAt:data.capturedAt};
-}
-  function zonaokRankingPdf(result,stamp){
- const W=842,H=595,margin=24,widths=[28,300,65,65,40,40,40,40,43,43,43,41],total=widths.reduce((a,b)=>a+b,0);
- const enc=v=>Array.from(String(v??'').normalize('NFC').replace(/[’‘]/g,"'").replace(/[—–]/g,'-').replace(/∞/g,'inf.')).map(c=>{const n=c.charCodeAt(0);return n<32||n>255?'?':n>126?'\\'+n.toString(8).padStart(3,'0'):/[\\()]/.test(c)?'\\'+c:c}).join('');
- const wrap=(v,n)=>{let rest=String(v??'').trim(),out=[];while(rest.length>n){let i=rest.lastIndexOf(' ',n);if(i<1)i=n;out.push(rest.slice(0,i));rest=rest.slice(i).trimStart()}out.push(rest);return out};
- const fmt=(v,n=0)=>v==null?'-':v===Infinity?'inf.':v.toLocaleString('ca-ES',{minimumFractionDigits:n,maximumFractionDigits:n});
- const pages=[];let cmds=[],y=0;
- const rect=(x,y,w,h,c)=>cmds.push(`${c} rg ${x} ${H-y-h} ${w} ${h} re f`);
- const txt=(v,x,y,size=9,bold=false,c='0.08 0.15 0.22')=>cmds.push(`BT /${bold?'F2':'F1'} ${size} Tf ${c} rg 1 0 0 1 ${x} ${H-y} Tm (${enc(v)}) Tj ET`);
- const heads=['#','Equip / grup','Coef.','GF/GC','PJ','PG','PE','PP','PTS','GF','GC','DG'];
- const start=()=>{cmds=[];rect(margin,20,total,35,'0.07 0.20 0.30');txt('ZONAOK | RÀNQUING - '+result.competition,margin+10,42,15,true,'1 0.83 0.45');txt(`${result.rows.length} equips | ${result.groups.length} grups | Dades FECAPA: ${stamp}`,margin,69,9);txt('Rànquing no oficial. Cobertura segons l’última importació; pot ser parcial.',margin,82,8);rect(margin,90,total,18,'0.13 0.29 0.40');let x=margin;heads.forEach((v,i)=>{txt(v,x+4,102,8,true,'1 1 1');x+=widths[i]});y=108;};
- const finish=()=>{txt('Daurat fosc: primers  |  Blau: segons  |  Granat: 4 millors tercers  |  Ordre: posició, PTS/PJ i GF/GC',margin,568,8);txt('Pàgina '+(pages.length+1),W-90,568,8);pages.push(cmds.join('\n')+'\n');};
- start();
- result.rows.forEach((r,i)=>{const team=wrap(r.team,34),group=wrap(r.group+(r.position==null?'':' · '+r.position+'è'),43),h=Math.max(24,team.length*10+group.length*9+5);if(y+h>550){finish();start();}
- const color=r.tier==='first'?'0.235 0.220 0.180':r.tier==='second'?'0.125 0.224 0.294':r.tier==='third'?'0.220 0.188 0.263':i%2?'0.93 0.96 0.98':'1 1 1',ink=r.tier==='first'?'0.953 0.898 0.776':r.tier==='second'?'0.890 0.929 0.961':r.tier==='third'?'0.933 0.890 0.929':'0.08 0.15 0.22';rect(margin,y,total,h,color);if(r.favorite)rect(margin,y,3,h,'0.80 0.55 0.10');
- const vals=[r.rank==null?'-':String(r.rank),'',fmt(r.coef,3),fmt(r.goalCoef,3),fmt(r.pj),fmt(r.pg),fmt(r.pe),fmt(r.pp),fmt(r.pts),fmt(r.gf),fmt(r.gc),fmt(r.dg)];let x=margin;vals.forEach((v,j)=>{if(j===1){team.forEach((line,k)=>txt(line,x+4,y+10+k*10,8.5,!!r.tier||r.favorite,ink));group.forEach((line,k)=>txt(line,x+4,y+10+team.length*10+k*9,7,false,ink));}else txt(v,x+4,y+12,8,!!r.tier||r.favorite,ink);x+=widths[j]});y+=h;});
- finish();
- const objs=['','<< /Type /Catalog /Pages 2 0 R >>','', '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'];
- const kids=[];pages.forEach(stream=>{const id=objs.length;kids.push(id+' 0 R');objs.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${id+1} 0 R >>`,`<< /Length ${stream.length} >>\nstream\n${stream}endstream`);});objs[2]=`<< /Type /Pages /Count ${kids.length} /Kids [${kids.join(' ')}] >>`;
- let pdf='%PDF-1.4\n',offsets=[0];for(let i=1;i<objs.length;i++){offsets[i]=pdf.length;pdf+=`${i} 0 obj\n${objs[i]}\nendobj\n`;}const xref=pdf.length;pdf+=`xref\n0 ${objs.length}\n0000000000 65535 f \n`+offsets.slice(1).map(x=>String(x).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<< /Size ${objs.length} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`;return pdf;
-}
-  function openFavoriteRanking(league,fav){
- if(window.ZonaOKRankingDialog?.open)window.ZonaOKRankingDialog.close();
- if(!document.getElementById('zok-ranking-style')){
- const style=document.createElement('style');style.id='zok-ranking-style';style.textContent=`.zok-ranking-dialog{--zok-rank-safe-top:max(60px,calc(env(safe-area-inset-top,0px) + 14px));--zok-rank-safe-bottom:max(24px,calc(env(safe-area-inset-bottom,0px) + 10px));position:fixed;inset:var(--zok-rank-safe-top) 0 var(--zok-rank-safe-bottom);margin:auto;width:min(96vw,1000px);max-width:96vw;height:min(950px,calc(100vh - var(--zok-rank-safe-top) - var(--zok-rank-safe-bottom)));height:min(950px,calc(100dvh - var(--zok-rank-safe-top) - var(--zok-rank-safe-bottom)));max-height:calc(100vh - var(--zok-rank-safe-top) - var(--zok-rank-safe-bottom));max-height:calc(100dvh - var(--zok-rank-safe-top) - var(--zok-rank-safe-bottom));box-sizing:border-box;padding:0;overflow:hidden;border:1px solid #52738a;border-radius:16px;background:#0c263c;color:#ecf5ff;box-shadow:0 20px 70px #000a;color-scheme:dark;font:inherit}
-.zok-ranking-dialog[open]{display:flex;flex-direction:column}
-.zok-ranking-dialog::backdrop{background:#03172bd9}
-.zok-ranking-head{display:flex;flex:none;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;background:#12344d;border-bottom:1px solid #52738a}
-.zok-ranking-head strong{color:#fbc252;font-size:clamp(14px,4.2vw,19px);line-height:1.2;min-width:0}
-.zok-ranking-head button{flex:0 0 34px;min-width:34px;height:36px;border:1px solid #7597b0;border-radius:9px;background:#183d5b;color:#fff;font-size:24px;line-height:1;padding:0;display:grid;place-items:center;cursor:pointer}
-.zok-ranking-head strong{flex:1}.zok-ranking-head .zok-ranking-pdf{flex:0 0 auto;min-width:48px;padding:0 7px;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:4px}.zok-ranking-head .zok-ranking-pdf:disabled{opacity:.45;cursor:default}
-.zok-ranking-head button:focus-visible{outline:2px solid #fbc252;outline-offset:2px}
-.zok-ranking-meta{flex:none;margin:9px 10px 8px;padding:9px 10px;border:1px solid #45627a;border-radius:11px;background:#173950;font-size:12px;line-height:1.4;color:#ecf5ff}
-.zok-ranking-meta strong{display:block;color:#fbc252;font-size:14px;margin-bottom:3px}
-.zok-ranking-meta .zok-ranking-selected{font-weight:750;color:#ffe1a1}
-.zok-ranking-meta .zok-ranking-source{color:#b9cddd;font-size:10px;line-height:1.35;margin-top:4px}
-.zok-ranking-scroll{flex:1;min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;margin:0 8px;border:1px solid #45627a;border-radius:10px;scrollbar-width:thin;scrollbar-color:#52738a #0c263c}
-.zok-ranking-table{--rank-width:33px;width:100%;border-collapse:separate;border-spacing:0;font-size:12px;white-space:nowrap;color:#ecf5ff;font-variant-numeric:tabular-nums}
-.zok-ranking-table th,.zok-ranking-table td{box-sizing:border-box;padding:7px 7px;border-bottom:1px solid #34536d;text-align:right;background:#102d45}
-.zok-ranking-table tbody tr:nth-child(even) td{background:#14364e}
-.zok-ranking-table th{position:sticky;top:0;background:#214966;color:#d6e7f3;font-size:11px;font-weight:750;z-index:3;border-bottom:1px solid #52738a}
-.zok-ranking-table th:first-child,.zok-ranking-table td:first-child{position:sticky;left:0;width:var(--rank-width);min-width:var(--rank-width);max-width:var(--rank-width);text-align:center;z-index:1}
-.zok-ranking-table th:nth-child(2),.zok-ranking-table td:nth-child(2){text-align:left;min-width:124px;width:160px;max-width:180px;white-space:normal;overflow-wrap:anywhere;position:sticky;left:var(--rank-width);z-index:1;box-shadow:2px 0 0 #52738a55}
-.zok-ranking-table th:first-child,.zok-ranking-table th:nth-child(2){z-index:4;background:#214966}
-.zok-ranking-table td:nth-child(3){color:#fbc252;font-weight:750}
-.zok-ranking-table tbody tr.zok-ranking-first td{background:#3c382e;color:#f3e5c6;border-bottom-color:#555044;font-weight:800}
-.zok-ranking-table tbody tr.zok-ranking-second td{background:#20394b;color:#e3edf5;border-bottom-color:#3c5262;font-weight:800}
-.zok-ranking-table tbody tr.zok-ranking-third td{background:#383043;color:#eee3ed;border-bottom-color:#51465c;font-weight:800}
-.zok-ranking-table tr.zok-ranking-favorite td{font-weight:850}
-.zok-ranking-table tr.zok-ranking-favorite td:first-child{box-shadow:inset 4px 0 #fbc252}
-.zok-ranking-team-link{display:block;appearance:none;-webkit-appearance:none;width:100%;border:0;background:none;color:inherit;padding:0;margin:0;font:inherit;font-weight:inherit;text-align:left;text-decoration:underline;text-underline-offset:2px;white-space:normal;overflow-wrap:anywhere;cursor:pointer}.zok-ranking-team-link:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:3px}
-.zok-ranking-group{display:block;color:#9fbed2;font-size:10px;line-height:1.25;margin-top:2px;font-weight:500}
-.zok-ranking-table tr.zok-ranking-first .zok-ranking-group,.zok-ranking-table tr.zok-ranking-second .zok-ranking-group,.zok-ranking-table tr.zok-ranking-third .zok-ranking-group{color:inherit;opacity:.85}
-.zok-ranking-foot{flex:none;padding:9px 12px 10px;background:#0c263c;color:#b9cddd;font-size:10px;line-height:1.4}
-@media(min-width:701px) and (min-height:501px){.zok-ranking-dialog{--zok-rank-safe-top:max(24px,calc(env(safe-area-inset-top,0px) + 12px));--zok-rank-safe-bottom:max(24px,env(safe-area-inset-bottom,0px))}}
-@media(max-height:500px) and (orientation:landscape){.zok-ranking-dialog{--zok-rank-safe-top:max(18px,calc(env(safe-area-inset-top,0px) + 10px));--zok-rank-safe-bottom:max(12px,env(safe-area-inset-bottom,0px))}.zok-ranking-head{padding:5px 9px}.zok-ranking-meta{margin:4px 8px;padding:4px 8px}.zok-ranking-foot{padding:4px 8px}}
-@media(max-width:480px){.zok-ranking-head{padding:6px 9px}.zok-ranking-meta{margin:5px 8px;padding:6px 8px}.zok-ranking-foot{padding:6px 9px}.zok-ranking-table{--rank-width:29px;font-size:11px}.zok-ranking-table th,.zok-ranking-table td{padding:6px 5px}.zok-ranking-table th:nth-child(2),.zok-ranking-table td:nth-child(2){min-width:108px;width:115px;max-width:135px}.zok-ranking-group{font-size:9px}.zok-ranking-scroll{margin:0 6px}}`;document.head.append(style);
- }
- const d=el('dialog','zok-ranking-dialog'),head=el('div','zok-ranking-head'),title=el('strong','','📊 RÀNQUING'),close=el('button','','×'),pdfButton=el('button','zok-ranking-pdf','↓ PDF'),meta=el('div','zok-ranking-meta','Carregant classificacions FECAPA…'),scroll=el('div','zok-ranking-scroll'),foot=el('div','zok-ranking-foot','Rànquing ZonaOK (no oficial). Posició al grup, després PTS/PJ · desempat GF/GC. Daurat fosc: primers · blau: segons · granat: 4 millors tercers.');
- d.setAttribute('aria-label','Rànquing de la competició');close.type='button';close.setAttribute('aria-label','Tancar');close.addEventListener('click',()=>d.close());pdfButton.type='button';pdfButton.disabled=true;pdfButton.setAttribute('aria-label','Descarregar el rànquing en PDF');head.append(title,pdfButton,close);d.append(head,meta,scroll,foot);document.body.append(d);window.ZonaOKRankingDialog=d;d.addEventListener('close',()=>{d.remove();if(window.ZonaOKRankingDialog===d)window.ZonaOKRankingDialog=null});d.showModal();
- const url=new URL('zonaok-classificacions.json',document.baseURI);url.searchParams.set('v',String(Date.now()));
- fetch(url,{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('No s’han pogut carregar les classificacions.');return r.json()}).then(data=>{
-  if(!d.isConnected)return;
-  const result=buildFavoriteRanking(data,league,fav),favorite=result.rows.find(r=>r.favorite),dt=new Date(result.capturedAt),stamp=Number.isNaN(dt.getTime())?'—':dt.toLocaleString('ca-ES',{timeZone:'Europe/Madrid',dateStyle:'short',timeStyle:'short'});
-  title.textContent='📊 RÀNQUING · '+result.competition;
-  meta.replaceChildren(el('strong','',result.rows.length+' equips · '+result.groups.length+' grups importats'),el('div','zok-ranking-selected',favorite?(favorite.team+' · '+(favorite.rank===null?'sense posició':favorite.rank+'a posició')):fav.groupId?'Grup consultat: '+fav.category:'Equip favorit no identificat exactament.'),el('div','zok-ranking-source','Dades FECAPA: '+stamp+' · Cobertura segons l’última importació; pot ser parcial.'));
-  const table=el('table','zok-ranking-table'),thead=el('thead'),header=el('tr'),body=el('tbody');
-  ['#','Equip / grup','Coef.','GF/GC','PJ','PG','PE','PP','PTS','GF','GC','DG'].forEach(v=>{const th=el('th','',v);th.scope='col';header.append(th)});thead.append(header);
-  const fmt=(v,digits=0)=>v===null?'—':v===Infinity?'∞':v.toLocaleString('ca-ES',{minimumFractionDigits:digits,maximumFractionDigits:digits});
-  result.rows.forEach(r=>{const tr=el('tr');if(r.tier)tr.classList.add('zok-ranking-'+r.tier);if(r.favorite)tr.classList.add('zok-ranking-favorite');tr.append(el('td','',r.rank===null?'—':String(r.rank)));const name=el('td'),teamButton=el('button','zok-ranking-team-link',r.team);teamButton.type='button';teamButton.setAttribute('aria-label','Veure els partits de '+r.team+' · '+r.group);teamButton.addEventListener('click',()=>{const g=data.competitions?.[r.groupId],row=g?.standings?.find(x=>x.team===r.team);if(g&&row)window.ZonaOKOpenRankingTeamHistory?.({id:r.groupId,name:g.name,competition:g.competition,category:g.category,rows:g.standings},row);});name.append(teamButton,el('span','zok-ranking-group',r.group+(r.position===null?'':' · '+r.position+'è')));tr.append(name);[fmt(r.coef,3),fmt(r.goalCoef,3),fmt(r.pj),fmt(r.pg),fmt(r.pe),fmt(r.pp),fmt(r.pts),fmt(r.gf),fmt(r.gc),fmt(r.dg)].forEach(v=>tr.append(el('td','',v)));body.append(tr)});
-  table.append(thead,body);scroll.replaceChildren(table);
-  pdfButton.disabled=false;pdfButton.addEventListener('click',()=>{try{const blob=new Blob([zonaokRankingPdf(result,stamp)],{type:'application/pdf'}),href=URL.createObjectURL(blob),link=document.createElement('a');link.href=href;link.download='ZonaOK-ranking-'+String(result.competition).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'')+'.pdf';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(href),60000);}catch(e){alert('No s’ha pogut generar el PDF del rànquing.');}});
- }).catch(e=>{if(d.isConnected)meta.textContent=e.message||'Error en carregar el rànquing.'});
-}
-  window.ZonaOKOpenCompetitionRanking=(entry)=>openFavoriteRanking(String(entry.leagueId||entry.id).split(':')[0],{groupId:String(entry.id),category:entry.name,team:''});
+  function openFavoriteRanking(league,fav){return window.ZonaOKOpenTeamRanking(league,fav);}
   function appendFavoriteTeamActions(key,box){
     const state=(()=>{try{return JSON.parse(localStorage.getItem('ZONAOK_FAVORITS_V1')||'{}')}catch(_){return {}}})();
     const index=Number(key.replace('favteam',''))-1,id=String(state.teams?.[index]||''),parts=id.split('|');

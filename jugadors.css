@@ -177,3 +177,9 @@
 .zok-jp-order-btn[aria-pressed=true]{background:#fbc252;border-color:#fbc252;color:#061d33}
 .zok-jp-order-btn:focus-visible{outline:2px solid #fbc252;outline-offset:2px}
 .zok-jp-list-statline .zok-jp-goal-total{max-width:100%;white-space:normal;overflow-wrap:normal}
+
+/* Drecera de rànquing en la mateixa línia que la data de lectura. */
+.zok-jp-standing-reading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0;min-width:0}
+.zok-jp-standing-reading .zok-jp-note{margin:0;min-width:0}
+.zok-jp-standing-rank-btn{flex:none;padding:5px 8px;min-height:28px;border:1px solid #7597b0;border-radius:7px;background:#183d5b;color:#fbc252;font:inherit;font-size:12px;font-weight:750;line-height:1.2;white-space:nowrap;cursor:pointer}
+.zok-jp-standing-rank-btn:focus-visible{outline:2px solid #fbc252;outline-offset:2px}
