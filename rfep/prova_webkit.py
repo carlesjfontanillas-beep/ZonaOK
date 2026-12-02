@@ -20,6 +20,7 @@ OUT.mkdir(parents=True,exist_ok=True)
 HOSTS={'www.hockeypatines.fep.es','hockeypatines.fep.es'}
 BLOCK=int(os.environ.get('RFEP_BLOCK','0'))
 RETRY=int(os.environ.get('RFEP_RETRY','0'))
+SEQUENCE=(1,2,5,6) if os.environ.get('RFEP_MODE','correccions')=='correccions' else (1,2,3,4,5,6)
 BUDGET=min(120,max(25,int(os.environ.get('RFEP_BUDGET_SECONDS','95'))))
 report={'source':'RFEP','browser':'webkit','capturedAt':STAMP,'block':BLOCK,'retry':RETRY,'budgetSeconds':BUDGET,'results':{}}
 blocked=[]
@@ -38,7 +39,7 @@ def packet(name,rows,**meta):
 
 def observe(res):
     host=urlparse(res.url).hostname or ''
-    if res.status in (401,403,429) and (host in HOSTS or host.endswith('.sidgad.cloud') or host.endswith('.sidgad.es') or host in {'sidgad.cloud','sidgad.es'}):
+    if res.status in (401,403,429,503) and (host in HOSTS or host.endswith('.sidgad.cloud') or host.endswith('.sidgad.es') or host in {'sidgad.cloud','sidgad.es'}):
         blocked.append({'host':host,'status':res.status})
 
 def guard(page):
@@ -142,6 +143,7 @@ async def calendar(p):
         if row.get('leagueId') and row['leagueId']!=LEAGUE:raise ValueError('Lliga fora de la prova')
     packet('agenda',rows)
     packet('calendari-descartats',r.get('discarded',[]))
+    packet('calendari-sense-id',[{k:x.get(k) for k in ('round','home','away','iso','time','officialDate','officialTime','scheduleConfirmed','leagueId')} for x in rows if not x.get('matchId')])
     packet('resultats',[x for x in rows if x.get('homeScore') is not None and x.get('awayScore') is not None])
     return {'rows':len(rows),'withMatchId':sum(bool(x.get('matchId')) for x in rows),'scored':sum(x.get('homeScore') is not None and x.get('awayScore') is not None for x in rows),'invalid':r.get('invalid'),'provisional':r.get('provisional',0),'ambiguousIds':r.get('ambiguousIds')}
 
@@ -162,10 +164,32 @@ async def roster(p):
 
 async def profile(p):
     args={'league':LEAGUE,'team':TEAM,'season':SEASON}
-    r=await stable(p,adapt(players.PROFILE_DIAG),args,lambda x:x.get('ready'))
-    r.get('fields',{}).pop('birthYear',None)
-    packet('jugadors',[{'playerId':PLAYER,'teamId':TEAM,'leagueId':LEAGUE,'sports':r.get('fields',{}),'matches':r.get('matches',[])}])
-    return {'fields':sorted(r.get('fields',{})),'matchLinks':len(r.get('matches',[])),'validated':bool(r.get('fields') or r.get('matches'))}
+    js=adapt(players.PROFILE_DIAG)
+    base=await stable(p,js,args,lambda x:x.get('ready'))
+    scope=p.locator('.sidgad-player-overlay-shell:visible')
+    if await scope.count()!=1:scope=p.locator('.sidgad-player-overlay-body:visible')
+    views={'initial':base}
+    for key,pattern in [('summary',r'^(?:Resum|Resumen|Estadísticas individuales|Estadísticas|Summary)$'),('matches',r'^(?:Partits|Partidos|Matches)(?:\s*\(\d+\))?$')]:
+        if await scope.count()!=1:break
+        options=[]
+        for role in ('tab','button','link'):
+            options=[x for x in await scope.get_by_role(role,name=re.compile(pattern,re.I)).all() if await x.is_visible()]
+            if len(options)==1:break
+        if len(options)!=1:continue
+        await options[0].click(timeout=5000)
+        await p.wait_for_timeout(1800);guard(p)
+        try:
+            views[key]=await stable(p,js,{**args,'matchTab':key=='matches'},lambda x:x.get('ready'))
+        except RuntimeError:
+            guard(p)
+    summary=views.get('summary',base)
+    sports={k:v for k,v in summary.get('fields',{}).items() if k!='birthYear'}
+    links=views.get('matches',summary).get('matches',[])
+    structure=await p.evaluate("""() => {const root=document.querySelector('.sidgad-player-overlay-shell,.sidgad-player-overlay-body');if(!root)return {};return {classes:[...new Set([...root.querySelectorAll('[class*="sidgad-player"]')].flatMap(e=>[...e.classList]))].slice(0,100),controls:[...root.querySelectorAll('[role="tab"],button[aria-controls],button[class*="tab"]')].map(e=>({label:(e.getAttribute('aria-label')||e.innerText||'').trim().slice(0,70),controls:e.getAttribute('aria-controls'),className:e.className})),tables:root.querySelectorAll('table').length}}""")
+    guard(p)
+    packet('jugadors',[{'playerId':PLAYER,'teamId':TEAM,'leagueId':LEAGUE,'sports':sports,'matches':links,'profileValidated':bool(sports or links)}])
+    packet('jugadors-diagnostic',[{'views':{k:{'fields':sorted(x.get('fields',{})),'tableInfo':x.get('tableInfo',[]),'labels':x.get('discoveredLabels',{}),'matches':len(x.get('matches',[]))} for k,x in views.items()},'structure':structure}])
+    return {'fields':sorted(sports),'matchLinks':len(links),'validated':bool(sports or links)}
 
 async def act(p):
     args={'league':LEAGUE,'match':MATCH}
@@ -175,12 +199,15 @@ async def act(p):
         return await p.evaluate(adapt(acta.CAPTURE),{'league':LEAGUE,'mode':mode})
     summary=await capture('summary')
     official={}; incidents={}; events=[]
+    controls=await p.evaluate("""() => {const m=[...document.querySelectorAll('.sidgad-match-modal')].find(e=>e.getClientRects().length);if(!m)return [];return [...m.querySelectorAll('[role=tab],button, a[aria-controls]')].filter(e=>e.getClientRects().length).map(e=>({text:(e.innerText||'').trim().slice(0,60),aria:e.getAttribute('aria-label'),title:e.title,controls:e.getAttribute('aria-controls'),className:e.className})).slice(0,80)}""")
     # Click only explicit visible tabs within the current match modal.
     scope=p.locator('.sidgad-match-modal:visible')
     for label,mode,selector in [(r'^(?:Acta|Acta oficial)$','official','[aria-controls*="acta"]'),(r'^(?:Incidencias|Incidències|Cronología|Eventos)$','incidents','[aria-controls="sidgad-ficha-incidencias"]')]:
         options=[x for x in await scope.locator(selector).all() if await x.is_visible()]
         if len(options)!=1:
             options=[x for x in await scope.get_by_text(re.compile(label,re.I),exact=True).all() if await x.is_visible()]
+        if len(options)!=1:
+            options=[x for x in await scope.get_by_role('tab',name=re.compile(label,re.I)).all() if await x.is_visible()]
         if len(options)!=1:continue
         await options[0].click(timeout=5000)
         await p.wait_for_timeout(1800);guard(p)
@@ -195,7 +222,7 @@ async def act(p):
     guard(p)
     # Capture sports data from the same acta parser used by FECAPA.
     packet('actes',[{'matchId':MATCH,'summary':summary,'official':official}])
-    packet('incidencies-diagnostic',[{'matchId':MATCH,'structure':incidents}])
+    packet('incidencies-diagnostic',[{'matchId':MATCH,'structure':incidents,'controls':controls,'probe':{'tabs':probe.get('tabs'),'tables':probe.get('tables'),'classes':probe.get('classes')}}])
     if events:packet('incidencies',[{'matchId':MATCH,'incidents':events}])
     return {'summaryRows':len(summary.get('rows',[])),'officialRows':len(official.get('rows',[])),'incidentStructure':bool(incidents),'incidentsValidated':bool(events),'incidents':len(events),'tabs':probe.get('tabs')}
 
@@ -233,7 +260,7 @@ async def main():
         browser=await pw.webkit.launch(headless=True)
         try:
             ctx=await browser.new_context(locale='es-ES',timezone_id='Europe/Madrid',viewport={'width':1360,'height':980})
-            selected=STAGES if BLOCK==0 else [STAGES[BLOCK-1]]
+            selected=[STAGES[i-1] for i in SEQUENCE] if BLOCK==0 else [STAGES[BLOCK-1]]
             for name,target,fn in selected:
                 if blocked:break
                 await run(ctx,name,target,fn)
@@ -245,7 +272,7 @@ def incomplete():
 timed_out=False
 fatal=False
 try:
-    if not 0<=BLOCK<=len(STAGES) or RETRY not in (0,1):
+    if BLOCK not in (0,*SEQUENCE) or RETRY not in (0,1):
         raise ValueError('Bloc o reintent invàlid')
     asyncio.run(asyncio.wait_for(main(),timeout=BUDGET if BLOCK else 420))
 except TimeoutError:
@@ -265,8 +292,8 @@ finally:
         if timed_out and RETRY==0:
             next_block=BLOCK
             next_retry=1
-        elif BLOCK<len(STAGES):
-            next_block=BLOCK+1
+        elif BLOCK in SEQUENCE and SEQUENCE.index(BLOCK)+1<len(SEQUENCE):
+            next_block=SEQUENCE[SEQUENCE.index(BLOCK)+1]
     if os.environ.get('GITHUB_OUTPUT'):
         with open(os.environ['GITHUB_OUTPUT'],'a',encoding='utf-8') as f:
             print('next_block='+str(next_block),file=f)
