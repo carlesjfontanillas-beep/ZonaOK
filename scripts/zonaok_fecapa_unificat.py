@@ -1726,6 +1726,8 @@ def merge_unified(packet,previous,mode):
         previous_time=old.get(prop)
         if previous_time and check_when(previous_time)>timestamp:counts['unchanged']+=1;continue
         if mode=='agenda':
+            if old.get('directScheduleHoldAt') and check_when(old['directScheduleHoldAt'])>timestamp:
+                counts['unchanged']+=1;continue
             for field in ('iso','time','competition','home','away','venue','homeLogo','awayLogo','matchId','leagueId','round'):
                 if field=='time' and score_tuple(old) and not score_tuple(r) and old.get('iso')==r.get('iso'):
                     continue  # conservar hora del registre amb marcador, no l'hora de la fitxa buida
@@ -1745,6 +1747,8 @@ def merge_unified(packet,previous,mode):
             if direct_schedule_hold(r):
                 if score_tuple(old) or old.get('actaState')=='available' or re.search(r'FINAL|ACABAT|ACABADO|FINISHED|FULL TIME|EN JOC|EN DIRECT|LIVE|PLAYING|PERIODE|PERIODO|DESCANS',norm(old.get('status'))):
                     counts['unchanged']+=1;continue
+                if (old.get('iso'),old.get('time'))!=(r.get('iso'),r.get('time')):
+                    old['directSchedulePrevious']={'iso':old.get('iso'),'time':old.get('time')}
                 old['iso'],old['time']=r['iso'],r['time']
                 label=clean(r.get('status'))
                 if re.search(r'AJORN|APLAZ|SUSP|CANCEL|ANUL',norm(label)):
