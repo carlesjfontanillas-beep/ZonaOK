@@ -109,10 +109,11 @@ def fixture_window_count(path: Path, now: datetime, *, lead: timedelta = timedel
     count = 0
     local_now = now.astimezone(MADRID)
     for row in read_matches(path):
+        if row.get('time')=='00:00' and not has_score(row):continue
         status = str(row.get("status") or "")
         if FINAL_STATUS.search(status) and has_score(row):
             continue
-        if re.search(r"AJORNAT|APLAZADO|SUSP[EÈ]S|SUSPENDIDO|CANCEL", status, re.I):
+        if re.search(r"AJORN|APLAZ|SUSP|CANCEL|ANUL|HORARI PENDENT", status, re.I):
             continue
         try:
             start = datetime.strptime(
@@ -131,9 +132,10 @@ def directe_followup_count(path: Path, now: datetime) -> int:
     horizon=local+timedelta(minutes=5)
     count=0
     for row in read_matches(path):
+        if row.get('time')=='00:00' and not has_score(row):continue
         status=str(row.get('status') or '')
         if FINAL_STATUS.search(status) and has_score(row):continue
-        if re.search(r'AJORN|APLAZ|SUSP[EÈ]|SUSPEND|CANCEL|ANUL',status,re.I):continue
+        if re.search(r'AJORN|APLAZ|SUSP|CANCEL|ANUL|HORARI PENDENT',status,re.I):continue
         try:start=datetime.strptime(f"{row.get('iso','')} {row.get('time','')}",'%Y-%m-%d %H:%M').replace(tzinfo=MADRID)
         except (ValueError,TypeError):continue
         if start.date()!=local.date() and not (start.date()==local.date()-timedelta(days=1) and start.hour>=20 and local.hour<4):continue
@@ -149,8 +151,9 @@ def push_window_count(path: Path, now: datetime) -> int:
     local = now.astimezone(MADRID)
     count = 0
     for row in read_matches(path):
+        if row.get('time')=='00:00' and not has_score(row):continue
         status = str(row.get("status") or "")
-        if re.search(r"AJORN|APLAZ|SUSP[EÈ]|SUSPEND|CANCEL|ANUL", status, re.I):
+        if re.search(r"AJORN|APLAZ|SUSP|CANCEL|ANUL|HORARI PENDENT", status, re.I):
             continue
         try:
             start = datetime.strptime(
@@ -203,9 +206,10 @@ def should_run(mode: str, cron: str, now: datetime, matches: Path) -> tuple[bool
         # No lectura històrica ni repàs matí/vespre.
         count=0
         for row in read_matches(matches):
+            if row.get('time')=='00:00' and not has_score(row):continue
             status=str(row.get('status') or '')
             if FINAL_STATUS.search(status) and has_score(row):continue
-            if re.search(r'AJORN|APLAZ|SUSP[EÈ]|SUSPEND|CANCEL|ANUL',status,re.I):continue
+            if re.search(r'AJORN|APLAZ|SUSP|CANCEL|ANUL|HORARI PENDENT',status,re.I):continue
             try:start=datetime.strptime(f"{row.get('iso','')} {row.get('time','')}",'%Y-%m-%d %H:%M').replace(tzinfo=MADRID)
             except (TypeError,ValueError):continue
             if start.date()!=local.date() and not (start.date()==local.date()-timedelta(days=1) and start.hour>=20 and local.hour<4):continue
