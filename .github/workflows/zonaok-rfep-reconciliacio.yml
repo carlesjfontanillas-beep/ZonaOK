@@ -24,6 +24,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Validar escuts RFEP numèrics i alfanumèrics (offline)
+        run: python rfep/test_escuts.py
       - name: Descarregar només captures RFEP existents
         env:
           GH_TOKEN: ${{ github.token }}
