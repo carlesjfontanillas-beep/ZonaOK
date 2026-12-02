@@ -1,0 +1,29 @@
+name: "ZonaOK - RFEP comprovació accés públic"
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/zonaok-rfep-comprovar-origen.yml'
+permissions:
+  contents: read
+concurrency:
+  group: rfep-chain-unique
+  cancel-in-progress: false
+jobs:
+  comprovar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Comprovar una sola vegada la portada pública RFEP
+        run: python3 rfep/comprovar_origen.py
+      - name: Desar el diagnòstic
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zonaok-rfep-access-check
+          path: rfep-access-check/*.json
+          retention-days: 7
