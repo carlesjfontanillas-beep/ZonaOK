@@ -76,7 +76,7 @@ def official_tables(tables):
     out={'rows':[],'teams':{},'staff':[],'periods':[],'metadata':{},'validated':False}
     if len(tables)!=1:return out
     grid=expand_table(tables[0])
-    side=None;cols=None;card_cols={};header_at=-1;in_periods=False
+    side=None;cols=None;card_cols={};powerplay_cols=[];group_labels=[];header_at=-1;in_periods=False
     def cell(row,index):
         return row[index] if index is not None and 0<=index<len(row) else ''
     def number(v):
@@ -87,7 +87,7 @@ def official_tables(tables):
         f=norm(first)
         if f in ('LOCAL','VISITANTE'):
             side='home' if f=='LOCAL' else 'away'
-            cols=None;card_cols={}
+            cols=None;card_cols={};powerplay_cols=[];group_labels=[]
             if len(physical)>=3:
                 out['teams'][side]={'name':physical[1],'score':number(physical[2])}
             for j,v in enumerate(physical[:-1]):
@@ -101,7 +101,7 @@ def official_tables(tables):
                 out['periods'].append({'period':first,'score':physical[1] if len(physical)>1 else '', 'fouls':physical[2] if len(physical)>2 else ''})
             continue
         for j,v in enumerate(physical[:-1]):
-            if norm(v) in ('COMPETICION','TEMPORADA','INSTALACION','LOCALIDAD','FECHA - HORA','JORNADA','ARBITRO 1','ARBITRO 2','ARBITRO AUXILIAR','CRONOMETRADOR'):
+            if norm(v) in ('COMPETICION','TEMPORADA','INSTALACION','LOCALIDAD','FECHA - HORA','JORNADA','ARBITRO 1','ARBITRO 2','ARBITRO AUXILIAR','CRONOMETRADOR','DELEGADO PISTA','DELEGADO RFEP','DELEGADO ACTA','HORA INICIO'):
                 out['metadata'][norm(v)]=physical[j+1]
         labels=[norm(v) for v in row]
         if side and 'APELLIDOS, NOMBRE' in [norm(v) for v in physical] and 'G' in labels and 'A' in labels:
@@ -110,14 +110,20 @@ def official_tables(tables):
             for k,options in aliases.items():
                 indices=[j for j,v in enumerate(labels) if v in options]
                 if len(indices)==1:cols[k]=indices[0]
-            card_cols={};header_at=i
+            card_cols={};powerplay_cols=[];group_labels=labels;header_at=i
             if 'number' not in cols or 'name' not in cols:cols=None
             continue
         if side and cols and i==header_at+1:
             for k,options in {'yellowCards':('AM','AMARILLAS'),'blueCards':('AZULES',),'redCards':('R','ROJAS')}.items():
                 indices=[j for j,v in enumerate(labels) if v in options]
                 if len(indices)==1:card_cols[k]=indices[0]
-            if card_cols:continue
+            # Keep each explicit Inicio/Fin pair under its actual group.
+            # Do not infer the meaning of repeated columns or blank times.
+            for j in range(len(labels)-1):
+                group=group_labels[j] if j<len(group_labels) else ''
+                if re.fullmatch(r'(?:POWER PLAY|PP)\s*\d+\s*MIN',group) and j+1<len(group_labels) and group_labels[j+1]==group and labels[j]=='INICIO' and labels[j+1]=='FIN':
+                    powerplay_cols.append((group,j,j+1))
+            if card_cols or powerplay_cols:continue
         if not side or not cols:continue
         if re.match(r'^(?:\d+[º°] )?(?:ENTRENADOR|DELEGADO|AUXILIAR)\b',f):
             if len(physical)>1 and physical[1]:out['staff'].append({'side':side,'role':first,'name':physical[1]})
@@ -136,9 +142,15 @@ def official_tables(tables):
             elif k in ('goals','assists','yellowCards','blueCards','redCards'):
                 n=number(val)
                 if n is not None:item['stats'][k]=n
+        if powerplay_cols:
+            item['powerPlay']=[{'group':group,'start':cell(row,j),'end':cell(row,k)} for group,j,k in powerplay_cols]
         out['rows'].append(item)
     keys=[(r['side'],r['shirtNumber']) for r in out['rows']]
     out['validated']=bool(out['teams'].get('home',{}).get('name') and out['teams'].get('away',{}).get('name') and {r['side'] for r in out['rows']}=={'home','away'} and len(keys)==len(set(keys)))
+    # A discrepancy is reported, not silently corrected (e.g. shootouts).
+    out['scoreCheck']={side:{'teamScore':out['teams'].get(side,{}).get('score'),'sumRecordedPlayerGoals':sum(r['stats'].get('goals',0) for r in out['rows'] if r['side']==side)} for side in ('home','away')}
+    for check in out['scoreCheck'].values():
+        check['matches']=check['teamScore'] is not None and check['teamScore']==check['sumRecordedPlayerGoals']
     return out
 
 def summary_incidents(text,fixture,team_names,observed_at):
