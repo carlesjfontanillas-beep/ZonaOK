@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-02T21:26:35Z",
+  "publishedAt": "2026-12-02T21:32:17Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "resultats-7dies",
   "agendaCount": 12213,
@@ -17829,9 +17829,9 @@
       "venue": "PAVELLÓ HOQUEI SENTMENAT",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "147213",
+      "leagueId": "4776",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4776&vista=calendar&partido=147213",
       "status": "FINAL",
       "round": "",
       "homeScore": 4,
@@ -17842,7 +17842,9 @@
       "directeUpdatedAt": "2026-12-02T21:26:30Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-02T21:26:30Z",
-      "finalDetectedAt": "2026-12-02T21:24:19Z"
+      "finalDetectedAt": "2026-12-02T21:24:19Z",
+      "actaCheckedAt": "2026-12-02T21:27:20.230825+00:00",
+      "actaState": "available"
     }
   ]
 }
