@@ -79,6 +79,9 @@ jobs:
         run: |
           python -m unittest discover -s tests -p 'test_schedule_gate_window.py' -v
           python -m unittest discover -s tests -p 'test_fecapa_unificat.py' -v
+          python -m unittest discover -s tests -p 'test_push_events.py' -v
+          python -m unittest discover -s tests -p 'test_push_plan.py' -v
+          python -m unittest discover -s tests -p 'test_agenda_daily.py' -v
           # Inclou proves de recuperació conservadora dels calendaris territorials.
       - name: Capturar directe a FECAPA amb navegador real
         if: ${{ github.event_name != 'schedule' || steps.schedule_gate.outputs.run == 'true' }}
