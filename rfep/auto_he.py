@@ -1,0 +1,324 @@
+#!/usr/bin/env python3
+"""RFEP-only automatic refresh. Bounded WebKit tasks, safe merge, persistent access hold."""
+import argparse,asyncio,json,os,re,sys,time,unicodedata
+from datetime import datetime,timezone,timedelta
+from pathlib import Path
+from urllib.parse import urlparse,parse_qs
+from auto_he_plan import *
+
+ROOT=Path('esp')
+STATE=ROOT/'auto-estat.json'
+DOCS=('agenda','resultats','directe','actes','incidencies','actes-parcials','clubs','classificacions','plantilles','jugadors-parcial','estadistiques','fitxes')
+STAMP=datetime.now(timezone.utc).isoformat()
+def read(n): 
+    d=json.loads((ROOT/(n+'.json')).read_text(encoding='utf-8'));assert d['source']=='RFEP',n;return d
+def write(n,d):
+    p=ROOT/(n+'.json');tmp=p.with_suffix('.tmp')
+    tmp.write_text(json.dumps(d,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8');tmp.replace(p)
+def docs():return {n:read(n) for n in DOCS}
+def norm(v):return re.sub(r'[^A-Z0-9]+',' ',''.join(c for c in unicodedata.normalize('NFD',str(v or '')) if unicodedata.category(c)!='Mn').upper()).strip()
+def namekey(v):return sorted(norm(v).split())
+def sel(r,fields):return {k:r[k] for k in fields.split() if k in r}
+SPORTS='number position played goals assists goalsAgainst saves foulsCommitted foulsReceived yellowCards blueCards redCards directFreeHits penalties goalsPerGame'
+def pkey(r):return key(r['leagueId']),key(r['teamId']),key(r['playerId'])
+def pair(r):return key(r['leagueId']),norm(r['home']),norm(r['away'])
+def clubkey(r):return key(r['leagueId']),norm(r['team'])
+def state():
+    return read('auto-estat') if STATE.exists() else new_state(read('importacio-estat'))
+def replace_rows(d,n,rows):
+    d[n]={**d[n],'rows':rows,'capturedAt':STAMP}
+def merge_rows(d,n,rows,fn):
+    m={fn(r):r for r in d[n]['rows']};m.update({fn(r):r for r in rows});replace_rows(d,n,list(m.values()))
+def valid_snapshot(d):
+    assert set(d)==set(DOCS)
+    for n,v in d.items():assert v['source']=='RFEP',n
+    for n,fn in [('agenda',pair),('resultats',match_key),('actes',match_key),('incidencies',match_key),('clubs',clubkey),('jugadors-parcial',pkey),('estadistiques',pkey),('plantilles',lambda r:(key(r['leagueId']),key(r['teamId'])))]:
+        rr=d[n]['rows'];assert len({fn(r) for r in rr})==len(rr),('duplicate',n)
+    assert all(key(r['matchId']).isdigit() and key(r['leagueId']) in LEAGUES and scores(r) for r in d['resultats']['rows'])
+    ids={match_key(r) for r in d['resultats']['rows']}
+    assert all(match_key(r) in ids for n in ('actes','incidencies') for r in d[n]['rows'])
+    assert all(key(r['leagueId']) in LEAGUES for r in d['agenda']['rows'])
+def save_changed(d,before):
+    valid_snapshot(d)
+    for n in DOCS:
+        if d[n]!=before[n]:write(n,d[n])
+def league_rows(d,n,lid):return [r for r in d[n]['rows'] if key(r['leagueId'])==lid]
+def clubmap(d,lid):return {norm(r['team']):r for r in league_rows(d,'clubs',lid)}
+def competition(d,lid):return next(r['competition'] for r in d['agenda']['rows'] if key(r['leagueId'])==lid)
+def final_record(r):
+    return {**r,'status':'FINAL','scoreUpdatedAt':STAMP,'scoreSource':'RFEP'}
+def append_final(d,r):
+    assert key(r.get('matchId')).isdigit() and scores(r)
+    old=next((x for x in d['resultats']['rows'] if match_key(x)==match_key(r)),None)
+    if old:
+        assert pair(old)==pair(r),'result ID/team conflict'
+        if (old['homeScore'],old['awayScore'])==(r['homeScore'],r['awayScore']):return
+    merge_rows(d,'resultats',[final_record(r)],match_key)
+def team_fields(d,lid,r):
+    c=clubmap(d,lid)
+    for s in ('home','away'):
+        v=c.get(norm(r[s]),{})
+        for src,field in [('teamId','TeamId'),('teamLogo','Logo')]:
+            if v.get(src):r[s+field]=v[src]
+    return r
+def merge_live(d,raw):
+    if raw.get('errors'):raise ValueError('Live source not verified')
+    known=d['agenda']['rows'];existing=d['resultats']['rows'];out=[];seen=set()
+    for r in raw['rows']:
+        lid=key(r.get('leagueId'))
+        lids=[lid] if lid in LEAGUES else [l for l in LEAGUES if norm(competition(d,l))==norm(r.get('competition'))]
+        if len(lids)!=1:continue
+        lid=lids[0];clubs=clubmap(d,lid)
+        def team_ok(f,s):
+            c=clubs.get(norm(f[s]),{})
+            return norm(r[s]) in {norm(f[s]),norm(c.get('shortTeam'))}-{''}
+        pool=[f for f in known if key(f['leagueId'])==lid and team_ok(f,'home') and team_ok(f,'away')]
+        mid=key(r.get('matchId'))
+        byid=[f for f in pool if mid and key(f.get('matchId'))==mid]
+        candidates=byid or [f for f in pool if f.get('iso')==r.get('iso') and f.get('time')==r.get('time') and (not mid or not f.get('matchId') or key(f['matchId'])==mid)]
+        if len(candidates)!=1:continue
+        f=candidates[0];k=pair(f)
+        if k in seen:raise ValueError('Duplicate live fixture')
+        seen.add(k)
+        x=team_fields(d,lid,{**f,'leagueId':lid,'competition':competition(d,lid),'iso':r['iso'],'time':r['time'],'matchId':mid or key(f.get('matchId')),'status':r.get('status') or '','homeScore':None,'awayScore':None,'capturedAt':STAMP})
+        if scores(r) and (FINAL.search(x['status']) or ACTIVE.search(x['status'])):x.update(homeScore=r['homeScore'],awayScore=r['awayScore'])
+        prior=next((q for q in existing if q['leagueId']==lid and x['matchId'] and key(q.get('matchId'))==x['matchId']),None)
+        if prior and not FINAL.search(x['status']):x={**x,'homeScore':prior['homeScore'],'awayScore':prior['awayScore'],'status':'FINAL'}
+        if FINAL.search(x['status']) and scores(x) and x['matchId'].isdigit():append_final(d,x)
+        out.append(x)
+    if not out and raw['rows']:raise ValueError('No live fixture uniquely reconciled')
+    # Preserve the last known live records for fixtures missing from the new view.
+    if out:
+        bypair={pair(r):r for r in d['directe']['rows'] if active_window(r,datetime.now(timezone.utc))}
+        bypair.update({pair(r):r for r in out})
+        replace_rows(d,'directe',list(bypair.values()))
+def merge_calendar(d,lid,raw,now):
+    if raw.get('discarded') or raw.get('ambiguousIds'):raise ValueError('Calendar contains rejected or ambiguous rows')
+    incoming=[r for r in raw['rows'] if 'DESCANSO' not in (norm(r['home']),norm(r['away']))]
+    old=league_rows(d,'agenda',lid);idx={pair(r):r for r in old}
+    fresh={pair(r):r for r in incoming}
+    if len(fresh)!=len(incoming) or set(fresh)!=set(idx):raise ValueError('Calendar fixture coverage changed; manual review required')
+    today=now.astimezone(MADRID).date().isoformat()
+    result_index={pair(r):r for r in league_rows(d,'resultats',lid)}
+    output=[]
+    for k,f in idx.items():
+        r=fresh[k];mid=key(r.get('matchId'));oldmid=key(f.get('matchId'))
+        if mid and oldmid and mid!=oldmid:raise ValueError('Calendar ID conflict')
+        x={**f,'matchId':mid or oldmid}
+        # Only confirmed source scheduling replaces a confirmed date/time.
+        for field in ('iso','time','officialDate','officialTime','dateProvisional','timeProvisional','scheduleConfirmed','scheduleIssue'):
+            if r.get('scheduleConfirmed') or not f.get('scheduleConfirmed'):
+                if field in r:x[field]=r[field]
+        if r.get('venue'):x['venue']=r['venue']
+        if r.get('round'):x['round']=r['round']
+        if r.get('status'):x['status']=r['status']
+        x=team_fields(d,lid,x)
+        explicit=FINAL.search(str(r.get('status') or ''))
+        historical=bool(r.get('iso') and r['iso']<today and not ACTIVE.search(str(r.get('status') or '')) and not CANCEL.search(str(r.get('status') or '')))
+        if scores(r) and x['matchId'].isdigit() and (explicit or historical):
+            x.update(homeScore=r['homeScore'],awayScore=r['awayScore'],status='FINAL')
+            append_final(d,x)
+        elif k in result_index:
+            x.update(homeScore=result_index[k]['homeScore'],awayScore=result_index[k]['awayScore'],status='FINAL')
+        output.append(x)
+    assert len({key(r['matchId']) for r in output if r.get('matchId')})==sum(bool(r.get('matchId')) for r in output)
+    replace_rows(d,'agenda',[r for r in d['agenda']['rows'] if key(r['leagueId'])!=lid]+output)
+def add_player(d,lid,tid,team,pid,name,sports=None):
+    if not tid.isdigit() or not pid.isdigit():return
+    k=(lid,tid,pid);old=next((r for r in d['jugadors-parcial']['rows'] if pkey(r)==k),None)
+    if old and namekey(old['name'])!=namekey(name):raise ValueError('Player identity conflict')
+    r={**(old or {}),'leagueId':lid,'competition':competition(d,lid),'teamId':tid,'teamName':team,'playerId':pid,'name':(old or {}).get('name') or name}
+    r['sports']={**sel(sports or {},SPORTS),**r.get('sports',{})}
+    r.setdefault('matches',[]);r.setdefault('profileValidated',False)
+    merge_rows(d,'jugadors-parcial',[r],pkey)
+def safe_row(r):
+    return {**sel(r,'playerId name teamName side shirtNumber playerCategory position captain startingFive'),'stats':sel(r.get('stats',{}),SPORTS)}
+def safe_events(rows):
+    return [sel(r,'event eventId period matchClock team player score ordinal description cardType observedAt') for r in rows]
+def merge_acta(d,lid,mid,a,inc):
+    f=next(r for r in d['resultats']['rows'] if match_key(r)==lid+':'+mid)
+    o=a['official'];summary=a['summary']['rows']
+    assert key(a['matchId'])==mid and o.get('validated') and {r['side'] for r in summary}=={'home','away'}
+    assert all(norm(r['teamName'])==norm(f[r['side']]) for r in summary)
+    assert all(norm(o['teams'][s]['name'])==norm(f[s]) and o['teams'][s]['score']==f[s+'Score'] for s in ('home','away'))
+    assert key(inc['matchId'])==mid and inc.get('validated') is True
+    entry={'leagueId':lid,'matchId':mid,'summaryRowCount':len(summary),'summary':{'rows':[safe_row(r) for r in summary]},'officialValidated':True,'official':{'validated':True,'rows':[safe_row(r) for r in o['rows']],'teams':o['teams'],'periods':o.get('periods',[]),'scoreCheck':o.get('scoreCheck',{}),**sel(o,'validationNote')}}
+    merge_rows(d,'actes',[entry],match_key)
+    merge_rows(d,'actes-parcials',[sel(entry,'leagueId matchId summaryRowCount officialValidated')],match_key)
+    merge_rows(d,'incidencies',[{'leagueId':lid,'matchId':mid,'validated':True,'incidents':safe_events(inc.get('incidents',[]))}],match_key)
+    clubs=clubmap(d,lid)
+    for r in summary:
+        c=clubs[norm(f[r['side']])];tid=key(c.get('teamId'));pid=key(r.get('playerId'))
+        if pid.isdigit() and tid.isdigit():add_player(d,lid,tid,c['team'],pid,r['name'])
+async def capture(d,s,task):
+    import prova_webkit as pilot
+    from lectors import matches,players,acta
+    from actes_rfep import SUMMARY_INCIDENTS,summary_incidents
+    kind,ident=task['kind'],task['id']
+    lid,_,ref=ident.partition(':')
+    pilot.LEAGUE=lid
+    pilot.OUT=Path('rfep-auto-captures')/kind/ident.replace(':','-');pilot.OUT.mkdir(parents=True,exist_ok=True)
+    p=None
+    try:
+        if kind=='live':target=pilot.ROOT
+        elif kind=='calendar':target=pilot.url(liga=lid,vista='calendar')
+        elif kind=='standings':target=pilot.url(liga=lid,vista='clasificaciones')
+        elif kind in ('acta','live-acta'):pilot.MATCH=ref;target=pilot.url(liga=lid,vista='calendar',partido=ref)
+        elif kind=='stats':target=pilot.url(liga=lid,vista='estadisticas')
+        elif kind=='teams':target=pilot.url(liga=lid,vista='plantillas')
+        elif kind=='roster':pilot.TEAM=ref;target=pilot.url(liga=lid,vista='plantillas',filtro=ref)
+        else:raise ValueError(kind)
+        p=await pilot.open_page(capture.ctx,target)
+        if kind!='live':
+            q=parse_qs(urlparse(p.url).query)
+            if q.get('liga')!=[lid]:raise ValueError('Wrong source league')
+        if kind=='live':
+            r=await pilot.stable(p,matches.JS_DIRECTE,'',lambda x:not x.get('errors') and bool(x.get('seasonText')))
+            merge_live(d,r)
+        elif kind=='calendar':
+            js=matches.JS_CALENDAR.replace("const scopedLeague=/^3568$/.test(String(league))?String(league):'';","const scopedLeague=/^\\d{4,6}$/.test(String(league))?String(league):'';")
+            r=await pilot.stable(p,js,lid,lambda x:bool(x.get('rows')))
+            merge_calendar(d,lid,r,datetime.now(timezone.utc))
+        elif kind=='standings':
+            await pilot.classification(p)
+            raw=json.loads((pilot.OUT/'rfep-classificacions.json').read_text())
+            cl=json.loads((pilot.OUT/'rfep-clubs.json').read_text())['rows']
+            cl=[r for r in cl if norm(r['team'])!='DESCANSO']
+            old=clubmap(d,lid)
+            assert {norm(r['team']) for r in cl}==set(old),'Standings coverage mismatch'
+            groups={k:v for k,v in d['classificacions']['competitions'].items() if key(v['leagueId'])!=lid}
+            for k,v in raw['competitions'].items():
+                assert key(v['leagueId'])==lid
+                v['standings']=[r for r in v['standings'] if norm(r['team'])!='DESCANSO']
+                v.update(name=competition(d,lid),competition=competition(d,lid),category=competition(d,lid))
+                groups[k]=v
+            d['classificacions']={**d['classificacions'],'capturedAt':STAMP,'competitions':groups}
+            merge_rows(d,'clubs',[{**old[norm(r['team'])],**{k:v for k,v in sel(r,'team teamId teamLogo shortTeam').items() if v},'leagueId':lid} for r in cl],clubkey)
+            s['standingsFingerprints'][lid]=fingerprint(league_rows(d,'resultats',lid))
+        elif kind=='acta':
+            await pilot.act(p)
+            a=json.loads((pilot.OUT/'rfep-actes.json').read_text())['rows'][0]
+            i=json.loads((pilot.OUT/'rfep-incidencies.json').read_text())['rows'][0]
+            merge_acta(d,lid,ref,a,i)
+        elif kind=='live-acta':
+            f=next(r for r in d['directe']['rows'] if match_key(r)==ident)
+            await pilot.stable(p,acta.PROBE,{'league':lid,'match':ref},lambda x:x.get('actaScope'))
+            summary=await p.evaluate(acta.CAPTURE,{'league':lid,'mode':'summary'})
+            assert summary.get('rows') and all(norm(r['teamName'])==norm(f[r['side']]) for r in summary['rows'])
+            panel=await p.evaluate(SUMMARY_INCIDENTS);pilot.guard(p)
+            assert panel.get('found')
+            events=summary_incidents(panel.get('text',''),{'leagueId':lid,'matchId':ref,'internalId':'RFEP:'+ident},[f['home'],f['away']],STAMP)
+            # Live incidents are separate from validated final records.
+            n='incidencies-directe'
+            old=read(n) if (ROOT/(n+'.json')).exists() else {'source':'RFEP','rows':[]}
+            m={match_key(r):r for r in old['rows']}
+            m[ident]={'leagueId':lid,'matchId':ref,'incidents':safe_events(events),'capturedAt':STAMP,'validated':True}
+            write(n,{**old,'capturedAt':STAMP,'rows':list(m.values())})
+        elif kind=='stats':
+            await pilot.statistics(p)
+            raw=json.loads((pilot.OUT/'rfep-estadistiques.json').read_text())
+            old={pkey(r):r for r in d['jugadors-parcial']['rows']}
+            rr=raw['rows'];assert raw.get('validated') and rr and all(pkey(r) in old and namekey(r['name'])==namekey(old[pkey(r)]['name']) for r in rr),'Ranking identities incomplete'
+            # Official ranking is retained as a separate source; missing values stay null.
+            replace_rows(d,'estadistiques',[r for r in d['estadistiques']['rows'] if key(r['leagueId'])!=lid]+[{**sel(r,'leagueId playerId teamId name shortTeam rank played goals goalsPerGame assists directFreeHits directFreeHitPct penalties penaltyPct blueCards redCards teamLogo'),'capturedAt':STAMP} for r in rr])
+            s['statsFingerprints'][lid]=fingerprint(league_rows(d,'resultats',lid))
+        elif kind=='teams':
+            rr=await pilot.stable(p,players.DISCOVER,{'league':lid,'season':pilot.SEASON},lambda x:bool(x))
+            old=clubmap(d,lid);m={}
+            for r in rr:
+                n=norm(r.get('label'));tid=key(r.get('id'))
+                if n in old and tid.isdigit():
+                    if n in m and m[n]!=tid:raise ValueError('Club ID ambiguity')
+                    m[n]=tid
+            assert set(m)==set(old) and len(set(m.values()))==len(m)
+            merge_rows(d,'clubs',[{**old[n],'teamId':tid} for n,tid in m.items()],clubkey)
+            for tid in m.values():
+                k='roster:'+lid+':'+tid
+                s['pending'].setdefault(k,{'kind':'roster','id':lid+':'+tid,'attempts':0,'queuedAt':STAMP})
+        elif kind=='roster':
+            await pilot.roster(p)
+            raw=json.loads((pilot.OUT/'rfep-plantilles.json').read_text())
+            rr=raw['rows'];c=next(r for r in league_rows(d,'clubs',lid) if key(r.get('teamId'))==ref)
+            assert rr and key(raw['teamId'])==ref and all(key(r['team'])==ref and key(r['league'])==lid and key(r['id']).isdigit() for r in rr)
+            assert len({key(r['id']) for r in rr})==len(rr)
+            entry={'leagueId':lid,'teamId':ref,'team':c['team'],'players':[{**sel(r,'id name position'),'sports':sel(r.get('sports',{}),SPORTS)} for r in rr]}
+            merge_rows(d,'plantilles',[entry],lambda r:(key(r['leagueId']),key(r['teamId'])))
+            for r in rr:add_player(d,lid,ref,c['team'],key(r['id']),r['name'],r.get('sports',{}))
+        pilot.guard(p)
+    finally:
+        if p:await p.close()
+
+def gate(mode,restored):
+    d=docs();valid_snapshot(d);s=state()
+    if restored:
+        # Only explicit operator confirmation of restored authorized source access.
+        s.update(accessHold=False,holdReason=None,accessRestoredAt=STAMP)
+    plan(mode,d,s,datetime.now(timezone.utc))
+    # Retain queued tasks during a hold, without repeated scheduled writes.
+    if not s.get('accessHold') or not STATE.exists() or mode=='cycle' or restored:write('auto-estat',s)
+    run=bool(next_task(s))
+    print(json.dumps({'mode':mode,'accessHold':s.get('accessHold'),'holdReason':s.get('holdReason'),'pending':len(s['pending']),'run':run},ensure_ascii=False))
+    if os.environ.get('GITHUB_OUTPUT'):
+        with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('run='+str(run).lower()+'\n')
+async def run():
+    import copy
+    import prova_webkit as pilot
+    from playwright.async_api import async_playwright
+    d=docs();s=state()
+    if s.get('accessHold'):return
+    original=pilot.observe
+    def observe(res):
+        original(res);h=urlparse(res.url).hostname or ''
+        if res.status in (401,403,429,503) and (h=='sidgad.com' or h.endswith('.sidgad.com')):pilot.blocked.append({'host':h,'status':res.status})
+        if pilot.blocked:
+            s.update(accessHold=True,holdReason='http-denied',deniedResponses=pilot.blocked,holdAt=STAMP)
+            write('auto-estat',s)
+    pilot.observe=observe
+    start=time.monotonic();processed=0
+    async with async_playwright() as pw:
+        browser=await asyncio.wait_for(pw.webkit.launch(headless=True),timeout=30)
+        try:
+            capture.ctx=await browser.new_context(locale='es-ES',timezone_id='Europe/Madrid',viewport={'width':1360,'height':980})
+            while processed<8 and time.monotonic()-start<240 and not s.get('accessHold'):
+                t=next_task(s)
+                if not t:break
+                k,task=t
+                task['attempts']+=1;s['lastRunAt']=STAMP;s['inFlight']=k;write('auto-estat',s)
+                before=copy.deepcopy(d);work=copy.deepcopy(d);st=copy.deepcopy(s)
+                try:
+                    await asyncio.wait_for(capture(work,st,task),timeout=105)
+                    if pilot.blocked:raise RuntimeError('RFEP access denied')
+                    save_changed(work,before);d=work
+                    s.update(st);s['pending'].pop(k,None)
+                    if task['kind'] in ('live','calendar'):
+                        plan('flash',d,s,datetime.now(timezone.utc))
+                        plan('classificacions-live',d,s,datetime.now(timezone.utc))
+                    print('Verified task:',k,flush=True)
+                except Exception as e:
+                    print('Task pending:',k,type(e).__name__,str(e)[:160],flush=True)
+                    if pilot.blocked:
+                        s.update(accessHold=True,holdReason='http-denied',deniedResponses=pilot.blocked,holdAt=STAMP)
+                    elif task['attempts']>=MAX_ATTEMPTS:
+                        s['failed']=(s['failed']+[{'task':k,'error':str(e)[:200] or type(e).__name__,'at':STAMP}])[-250:]
+                        s['pending'].pop(k,None)
+                finally:
+                    s.pop('inFlight',None);write('auto-estat',s)
+                processed+=1
+                if not s.get('accessHold'):await asyncio.sleep(2)
+        finally:await asyncio.wait_for(browser.close(),timeout=20)
+    s['lastBlockFinishedAt']=datetime.now(timezone.utc).isoformat();write('auto-estat',s)
+    print(json.dumps({'processed':processed,'pending':len(s['pending']),'accessHold':s.get('accessHold'),'failed':len(s['failed'])},ensure_ascii=False))
+if __name__=='__main__':
+    a=argparse.ArgumentParser();a.add_argument('action',choices=['gate','run','validate','decision']);a.add_argument('--mode',default='continue');a.add_argument('--restored',action='store_true');args=a.parse_args()
+    if args.action=='gate':gate(args.mode,args.restored)
+    elif args.action=='run':asyncio.run(run())
+    elif args.action=='validate':valid_snapshot(docs());print('RFEP snapshot validated')
+    else:
+        s=state()
+        # A hard timeout may leave an attempted task. Remove only exhausted tasks.
+        for k,t in list(s['pending'].items()):
+            if t['attempts']>=MAX_ATTEMPTS:
+                s['failed']=(s['failed']+[{'task':k,'error':'attempt limit','at':STAMP}])[-250:]
+                s['pending'].pop(k,None)
+        s.pop('inFlight',None);write('auto-estat',s)
+        with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('continue='+str(bool(next_task(s))).lower()+'\n')
