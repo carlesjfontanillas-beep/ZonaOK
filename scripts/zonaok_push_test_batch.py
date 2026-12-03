@@ -22,7 +22,7 @@ def build_fixture_data(run_id, *, now=None):
     live = {
         "iso": kickoff.date().isoformat(), "time": kickoff.strftime("%H:%M"),
         "competition": COMPETITION, "home": "BARÇA",
-        "away": "EQUIP FICTICI PROVA " + suffix, "leagueId": "4774",
+        "away": "CP VOLTREGÀ " + suffix, "leagueId": "4774",
         "matchId": "TEST-NC-M-" + suffix, "status": "EN JOC",
         "homeScore": 0, "awayScore": 0,
     }
@@ -37,7 +37,7 @@ def build_fixture_data(run_id, *, now=None):
     new_day = (local_now + timedelta(days=3)).date().isoformat()
     schedule_before = {
         "iso": new_day, "time": "18:00", "competition": COMPETITION,
-        "home": "BARÇA", "away": "ALTRE EQUIP FICTICI " + suffix,
+        "home": "BARÇA", "away": "CP VOLTREGÀ " + suffix,
         "leagueId": "4774", "matchId": "TEST-NC-M-SCHEDULE-" + suffix,
         "status": "PROGRAMAT", "lastAgendaAt": before_time,
     }
@@ -57,13 +57,13 @@ def build_fixture_data(run_id, *, now=None):
 P1 01:00
 1 - 0
 GOL BARÇA
-#99 JUGADOR DE PROVA
+#99 JUGADOR
 P1 02:00
 TARGETA GROGA BARÇA
-#99 JUGADOR DE PROVA
+#99 JUGADOR
 P1 03:00
 FALTA DIRECTA PER A BARÇA
-#99 JUGADOR DE PROVA
+#99 JUGADOR
 """,
     }
     return before, current_catalog, final_catalog, acta
