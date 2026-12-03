@@ -57,12 +57,12 @@ jobs:
       run_he: ${{ steps.gate_he.outputs.run }}
     steps:
       - uses: actions/checkout@v4
-        if: github.event_name == 'schedule' || github.event_name == 'push'
+        if: github.event_name == 'schedule' || github.event_name == 'push' || inputs.test_scenario == 'scheduled_now'
         with:
           ref: main
           persist-credentials: false
       - uses: actions/setup-python@v5
-        if: github.event_name == 'schedule' || github.event_name == 'push'
+        if: github.event_name == 'schedule' || github.event_name == 'push' || inputs.test_scenario == 'scheduled_now'
         with:
           python-version: '3.12'
       - name: Comprovar finestra d'Agenda abans de preparar avisos
@@ -78,12 +78,15 @@ jobs:
           fi
       - name: Comprovar finestra de partits RFEP / HE
         id: gate_he
-        if: github.event_name == 'schedule' || github.event_name == 'push'
+        if: github.event_name == 'schedule' || github.event_name == 'push' || inputs.test_scenario == 'scheduled_now'
         env:
           EVENT: ${{ github.event_name }}
         run: |
           set -euo pipefail
-          if [ "$EVENT" = schedule ]; then
+          if python -c 'import json,sys; sys.exit(0 if json.load(open("esp/auto-estat.json")).get("accessHold") else 1)'; then
+            echo 'run=false' >> "$GITHUB_OUTPUT"
+            echo 'reason=rfep_access_hold' >> "$GITHUB_OUTPUT"
+          elif [ "$EVENT" != push ]; then
             python scripts/zonaok_push_rfep.py gate --agenda esp/agenda.json
           else
             echo 'run=true' >> "$GITHUB_OUTPUT"

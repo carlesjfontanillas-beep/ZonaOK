@@ -12,6 +12,7 @@ FINAL=re.compile(r'\b(?:FINAL|FINALIZADO|FINALITZAT|ACABADO|ACABAT|FINISHED)\b',
 CANCEL=re.compile(r'AJORN|APLAZ|SUSP|CANCEL|ANUL|HORARI PENDENT',re.I)
 ACTIVE=re.compile(r'EN JOC|EN JUEGO|LIVE|PLAYING|PERIODO [12]|PERIODE [12]|DESCANS',re.I)
 MAX_ATTEMPTS=2
+DAILY_MODES={'jugadors':2,'actes':3,'classificacions':4,'agenda':5,'weekend':7}
 def key(v):return str(v or '')
 def scores(r):return all(type(r.get(k)) is int and r[k]>=0 for k in ('homeScore','awayScore'))
 def match_key(r):return key(r['leagueId'])+':'+key(r['matchId'])
@@ -30,6 +31,23 @@ def new_state(import_report):
     return {'source':'RFEP','accessHold':bool(import_report.get('deniedResponses')),'holdReason':'previous-http-denial' if import_report.get('deniedResponses') else None,'pending':{},'completedSlots':{},'standingsFingerprints':{},'statsFingerprints':{},'failed':[],'lastRunAt':None}
 def plan(mode,docs,state,now):
     now=now.astimezone(MADRID);day=now.date().isoformat()
+    if mode=='tick':
+        if state.get('accessHold'):return state
+        # Catch up daily jobs once per Madrid date, not once per watchdog wake.
+        slots=state.setdefault('completedSlots',{})
+        for task,hour in DAILY_MODES.items():
+            if now.hour>=hour and (task!='weekend' or now.weekday()==0) and slots.get(task)!=day:
+                plan(task,docs,state,now)
+        last=state.get('livePollAt')
+        try:due=not last or now-datetime.fromisoformat(last)>=timedelta(minutes=10)
+        except (ValueError,TypeError):due=True
+        if due:plan('directe',docs,state,now)
+        for task in ('flash','classificacions-live','stats-live'):
+            last=state.get('plannedAt',{}).get(task)
+            try:due=not last or now-datetime.fromisoformat(last)>=timedelta(minutes=15)
+            except (ValueError,TypeError):due=True
+            if due:plan(task,docs,state,now)
+        return state
     results=docs['resultats']['rows'];agenda=docs['agenda']['rows'];live=docs['directe']['rows']
     finalids={match_key(r) for r in results}
     actmap={match_key(a):a for a in docs['actes']['rows']}
@@ -123,6 +141,9 @@ def plan(mode,docs,state,now):
     current_live={match_key(r) for r in live if key(r.get('matchId')).isdigit() and active_window(r,now) and ACTIVE.search(str(r.get('status') or '')) and match_key(r) not in finalids}
     for k,t in list(state['pending'].items()):
         if t['kind']=='live-acta' and t['id'] not in current_live:state['pending'].pop(k)
+    if not state.get('accessHold'):
+        if mode in DAILY_MODES and now.hour>=DAILY_MODES[mode]:state.setdefault('completedSlots',{})[mode]=day
+        if mode in ('flash','classificacions-live','stats-live'):state.setdefault('plannedAt',{})[mode]=now.isoformat()
     return state
 
 def next_task(state):

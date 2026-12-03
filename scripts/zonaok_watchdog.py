@@ -5,6 +5,7 @@ from datetime import datetime,timezone
 from pathlib import Path
 from zonaok_schedule_gate import directe_followup_count,push_window_count,read_matches,MADRID
 from zonaok_live_finals import recent_acta_final,read_targets
+from zonaok_push_rfep import gate as he_push_gate
 
 WORKFLOWS={
  'zonaok-push-events.yml':['test_scenario=scheduled_now'],
@@ -72,6 +73,11 @@ def main():
     catalog=Path('zonaok-tots-partits.json')
     due_directe=bool(directe_followup_count(catalog,now))
     due_push=bool(push_window_count(catalog,now))
+    try:
+        he_state=json.loads(Path('esp/auto-estat.json').read_text())
+        due_push=due_push or (not he_state.get('accessHold') and he_push_gate(Path('esp/agenda.json'),now)[0])
+    except (OSError,ValueError,TypeError,KeyError) as exc:
+        print(f'::warning::Push HE: no es pot verificar la finestra: {type(exc).__name__}',flush=True)
     local=now.astimezone(MADRID)
     historic_window=3 <= local.hour < 6
     due_actes=any(recent_acta_final(r,now) and r.get('actaState')!='available' for r in read_matches(catalog))

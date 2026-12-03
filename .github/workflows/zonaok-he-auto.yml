@@ -9,7 +9,7 @@ on:
     inputs:
       mode:
         type: choice
-        options: [cycle, directe, flash, classificacions-live, agenda, actes, classificacions, jugadors, weekend, continue, retry-stats]
+        options: [cycle, directe, flash, classificacions-live, agenda, actes, classificacions, jugadors, weekend, continue, retry-stats, tick]
         default: cycle
       confirm_access_restored:
         description: 'Només marcar si RFEP ha confirmat que l’accés autoritzat torna a estar disponible'
@@ -65,7 +65,7 @@ jobs:
         run: |
           set -euo pipefail
           mode="$REQUEST_MODE"
-          if [[ "$EVENT" == push ]]; then mode=retry-stats; fi
+          if [[ "$EVENT" == push ]]; then mode=tick; fi
           if [[ "$EVENT" == schedule ]]; then
             case "$CRON" in
               '2,12,22,32,42,52 * * * *') mode=directe ;;

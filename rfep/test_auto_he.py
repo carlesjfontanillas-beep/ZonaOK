@@ -53,4 +53,10 @@ plan('jugadors',d,s,now)
 assert 'stats:3592' in s['pending'] and 'stats:3571' in s['pending'] and 'acta:3568:12345' not in s['pending']
 s=new_state({});s['failed']=[{'task':'stats:3593','error':'old schema','at':now.isoformat()}]
 plan('retry-stats',d,s,now);assert list(s['pending'])==['stats:3593']
-print('HE: finestres, prioritats, denegació, deduplicació, marcadors, calendari i recuperació validats offline.')
+tick_now=datetime(2026,12,5,16,30,tzinfo=MADRID)
+s=new_state({});plan('tick',d,s,tick_now)
+assert s['completedSlots']=={'jugadors':'2026-12-05','actes':'2026-12-05','classificacions':'2026-12-05','agenda':'2026-12-05'}
+assert 'stats:3592' in s['pending'] and 'calendar:3568' in s['pending']
+s['pending'].clear();s['livePollAt']=tick_now.isoformat();plan('tick',d,s,tick_now+timedelta(minutes=1));assert not s['pending']
+s=new_state({'deniedResponses':[{'status':403}]});plan('tick',d,s,tick_now);assert not s['pending'] and not s['completedSlots']
+print('HE: finestres, prioritats, denegació, deduplicació, marcadors, calendari, recuperació i planificador de reserva validats offline.')
