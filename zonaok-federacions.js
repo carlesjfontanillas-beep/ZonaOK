@@ -87,7 +87,7 @@ function announce(){
  if(!notice)return;
  const p=cache.get('agenda'),s=cache.get('classificacions'),missing=failures.has('agenda')||failures.has('classificacions');
  notice.hidden=current==='cat';
- if(document.getElementById('zok-push-settings')){notice.textContent='Els avisos HE encara no estan disponibles. Les preferències actuals es mantenen.';return;}
+ if(document.getElementById('zok-push-settings')){notice.textContent='Pots configurar els avisos HE. L’enviament automàtic HE encara està pendent de validació.';return;}
  notice.hidden=current==='cat'||!missing;
  notice.textContent=missing?'HE · No s’han pogut llegir totes les dades estatals.':'';
 }

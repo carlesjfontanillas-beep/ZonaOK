@@ -202,6 +202,7 @@
       clubLogos: clubLogos && typeof clubLogos === 'object' ? clubLogos : {}
     };
     if (catalogOnly) {
+      fullCatalog=catalog;
       window.dispatchEvent(new CustomEvent('zonaok:push-catalog-ready'));
       return;
     }
@@ -297,12 +298,10 @@
     return typeof option === 'string' ? option : option.label;
   }
   // Read-only catalog shared with push settings. Never expose personal aliases as team labels.
-  window.ZonaOKPushFavoriteCatalog = () => ({
-    clubs: [...catalog.clubs],
-    teams: catalog.teams.map(option => ({id: option.id, label: option.label})),
-    categories: [...catalog.categories],
-    competitions: [...catalog.competitions]
-  });
+  window.ZonaOKPushFavoriteCatalog = () => {
+    const view=projectCatalog(fullCatalog||catalog,federationMode());
+    return {clubs:[...view.clubs],teams:view.teams.map(option=>({id:option.id,label:option.label})),categories:[...view.categories],competitions:[...view.competitions]};
+  };
   function optionMatchesSearch(key, option, label, query, matchingClubs) {
     if (!query || norm(label).includes(query)) return true;
     if (!matchingClubs.size) return false;
@@ -558,9 +557,8 @@
         try { standings = await standingsResponse.json(); }
         catch (error) { console.warn('Favorits: classificacions no disponibles', error); }
       }
-      // Favorits compartits: incloure només dades HE de competicions amb calendari verificat.
-      // Els avisos continuen al catàleg HC fins que el servidor admeti HE.
-      if(!catalogOnly&&window.ZonaOKFederacions){const F=window.ZonaOKFederacions;await Promise.all([F.load('agenda'),F.load('classificacions')]);const rows=F.agendaRows(packet.rows,'all');const groups=F.standings(standings.competitions||standings.leagues||{},'all');buildCatalog(rows,{...standings,competitions:groups},packet.clubLogos||{});}else if(window.ZonaOKFederacions){const F=window.ZonaOKFederacions;buildCatalog(F.agendaRows(packet.rows,'cat'),{...standings,competitions:F.standings(standings.competitions||standings.leagues||{},'cat')},packet.clubLogos||{});}else buildCatalog(packet.rows, standings, packet.clubLogos || {});
+      // Catàleg compartit HC/HE; la vista filtra sense eliminar preferències.
+      if(window.ZonaOKFederacions){const F=window.ZonaOKFederacions;await Promise.all([F.load('agenda'),F.load('classificacions')]);const rows=F.agendaRows(packet.rows,'all');const groups=F.standings(standings.competitions||standings.leagues||{},'all');buildCatalog(rows,{...standings,competitions:groups},packet.clubLogos||{});}else buildCatalog(packet.rows,standings,packet.clubLogos||{});
       if (catalogOnly) return;
       nodes.status.textContent = location.protocol === 'file:'
         ? 'Previsualització local: Safari pot separar les seleccions de Favorits i Inici.'

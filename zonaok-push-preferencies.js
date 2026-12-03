@@ -56,7 +56,7 @@
     .replace(/[^\p{L}\p{N}]+/gu,' ').trim();
   const placeholders = {clubs:'Cerca un club…',teams:'Cerca un equip o categoria…',categories:'Cerca una categoria…',competitions:'Cerca una competició…',categoryTree:'Cerca competicions o grups…'};
   function save() {
-    try { localStorage.setItem(key, JSON.stringify(prefs)); status.textContent = 'Preferències desades en aquest dispositiu. Enviaments encara desactivats.'; }
+    try { localStorage.setItem(key, JSON.stringify(prefs)); status.textContent = 'Preferències desades en aquest dispositiu.'; }
     catch (_) { status.textContent = 'No s’han pogut desar les preferències.'; }
   }
   // Mateixa jerarquia que Favorits, sense modificar el format dels avisos desats.
@@ -68,9 +68,10 @@
     .replace(/\bFASE\s*(\d+)\b/gi,'FASE $1').trim();
   const categorySort=(a,b)=>a.localeCompare(b,'ca',{numeric:true,sensitivity:'base'});
   function categoryOptions(fav,catalog) {
-    const families=new Map();
+    const families=new Map(), F=window.ZonaOKFederacions,mode=F?.mode||'all';
+    const known=new Set([...(catalog.categories||[]),...(catalog.competitions||[])].map(categoryKey));
     const add=(kind,id)=>{
-      if(typeof id!=='string'||!id.trim()||window.ZonaOKFederacions?.isState(id))return;
+      if(typeof id!=='string'||!id.trim()||!known.has(categoryKey(id))||(mode==='esp'&&!F.isState(id))||(mode==='cat'&&F.isState(id)))return;
       const label=id.trim(), family=categoryFamily(label), fk=categoryKey(family), k=categoryKey(label);
       if(!families.has(fk))families.set(fk,{label:family,key:fk,targets:new Set(),children:new Map()});
       const g=families.get(fk);
@@ -99,8 +100,7 @@
     const previousCards = new Map([...host.querySelectorAll('details[data-push-group]')].map(card => [card.dataset.pushGroup,{open:card.open,scrollTop:card.scrollTop}]));
     host.replaceChildren();
     const catalog = window.ZonaOKPushFavoriteCatalog?.() || {};
-    const mode=window.ZonaOKFederacions?.mode||'all';
-    if(mode==='esp'){const note=document.createElement('p');note.className='zok-favorite-empty';note.textContent='Els avisos HE encara no estan disponibles. Les teves seleccions HC es conserven.';host.append(note);return;}
+    // La selecció d'àmbit només modifica la vista, no les preferències guardades.
     const teamLabels = new Map((catalog.teams || []).map(option => [option.id, option.label]));
     for (const [group,title] of groups) {
       const saved = Array.isArray(fav[group]) ? fav[group] : [];
@@ -253,7 +253,7 @@
     refreshButton.disabled = true;
     window.ZonaOKReloadPushCatalog();
   });
-  window.addEventListener('zonaok:federacio-canvi', refresh);
+  window.addEventListener('zonaok:federacio-canvi',()=>{for(const key of Object.keys(queries))queries[key]='';refresh();});
   window.addEventListener('zonaok:favorites-updated', refresh);
   window.addEventListener('zonaok:team-pickers-rendered', refresh);
   window.addEventListener('pageshow', refresh);
