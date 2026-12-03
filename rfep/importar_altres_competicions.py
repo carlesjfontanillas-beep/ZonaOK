@@ -9,6 +9,7 @@ from urllib.parse import urlparse,parse_qs
 from playwright.async_api import async_playwright
 import prova_webkit as pilot
 from lectors import matches,standings
+from validar_eliminatories import CUPS,knockout
 
 OUT=Path('rfep-altres-competicions')
 OUT.mkdir(exist_ok=True)
@@ -202,13 +203,16 @@ async def main():
                 state={'name':info.get('name'),'errors':[]}
                 report['competitions'][lid]=state
                 clubs=[]
-                try:
-                    state['classificacions']=await opened(ctx,lid,'clasificaciones',pilot.classification)
-                    clubs=read(folder/'rfep-clubs.json')['rows']
-                    if not clubs or any(c.get('leagueId')!=lid for c in clubs):raise RuntimeError('Invalid club packet')
-                    if len({(c.get('group'),norm(c['team'])) for c in clubs})!=len(clubs):raise RuntimeError('Duplicate teams in group')
-                    state['standingsValidated']=True
-                except Exception as e:state['errors'].append({'view':'clasificaciones','error':str(e)[:250]})
+                if lid in CUPS:
+                    state.update({'format':'knockout','standingsApplicable':False})
+                else:
+                    try:
+                        state['classificacions']=await opened(ctx,lid,'clasificaciones',pilot.classification)
+                        clubs=read(folder/'rfep-clubs.json')['rows']
+                        if not clubs or any(c.get('leagueId')!=lid for c in clubs):raise RuntimeError('Invalid club packet')
+                        if len({(c.get('group'),norm(c['team'])) for c in clubs})!=len(clubs):raise RuntimeError('Duplicate teams in group')
+                        state['standingsValidated']=True
+                    except Exception as e:state['errors'].append({'view':'clasificaciones','error':str(e)[:250]})
                 save()
                 if pilot.blocked:break
                 await asyncio.sleep(3)
@@ -224,7 +228,13 @@ async def main():
                     write(folder/'rfep-resultats.json',packet(lid,scored,validated=valid,complete=valid))
                     write(folder/'rfep-calendari-descartats.json',packet(lid,rejected))
                     state.update({'calendarValidated':valid,'fixtures':len(rows),'restSlots':len(rests),'scores':len(scored),'rejectedRows':len(rejected),'pendingSchedule':sum(not r.get('scheduleConfirmed') for r in rows),'ambiguousIds':raw.get('ambiguousIds',0)})
-                    state['validated']=bool(valid and state.get('standingsValidated'))
+                    if lid in CUPS:
+                        bracket=knockout(lid,info.get('name'),rows)
+                        state['knockout']=bracket
+                        write(folder/'rfep-eliminatories.json',packet(lid,[],**bracket))
+                        state['validated']=bool(valid and bracket['validated'])
+                    else:
+                        state['validated']=bool(valid and state.get('standingsValidated'))
                 except Exception as e:state['errors'].append({'view':'calendar','error':str(e)[:250]})
                 save()
                 if not pilot.blocked:await asyncio.sleep(3)
