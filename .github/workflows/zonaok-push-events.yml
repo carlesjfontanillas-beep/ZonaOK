@@ -8,6 +8,12 @@ on:
       - scripts/zonaok_live_idp.py
       - scripts/zonaok_fecapa_unificat.py
       - scripts/zonaok_push_live_incidents.py
+      - scripts/zonaok_push_rfep.py
+      - scripts/zonaok_schedule_gate.py
+      - .github/workflows/zonaok-push-events.yml
+      - esp/agenda.json
+      - esp/directe.json
+      - rfep/**
   workflow_dispatch:
     inputs:
       test_scenario:
@@ -48,14 +54,15 @@ jobs:
     timeout-minutes: 3
     outputs:
       run: ${{ steps.gate.outputs.run }}
+      run_he: ${{ steps.gate_he.outputs.run }}
     steps:
       - uses: actions/checkout@v4
-        if: github.event_name == 'schedule'
+        if: github.event_name == 'schedule' || github.event_name == 'push'
         with:
           ref: main
           persist-credentials: false
       - uses: actions/setup-python@v5
-        if: github.event_name == 'schedule'
+        if: github.event_name == 'schedule' || github.event_name == 'push'
         with:
           python-version: '3.12'
       - name: Comprovar finestra d'Agenda abans de preparar avisos
@@ -68,6 +75,19 @@ jobs:
             echo 'run=true' >> "$GITHUB_OUTPUT"
           else
             python scripts/zonaok_schedule_gate.py --mode push
+          fi
+      - name: Comprovar finestra de partits RFEP / HE
+        id: gate_he
+        if: github.event_name == 'schedule' || github.event_name == 'push'
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT" = schedule ]; then
+            python scripts/zonaok_push_rfep.py gate --agenda esp/agenda.json
+          else
+            echo 'run=true' >> "$GITHUB_OUTPUT"
+            echo 'reason=rfep_data_or_code_updated' >> "$GITHUB_OUTPUT"
           fi
   avisos:
     needs: schedule-gate
@@ -346,6 +366,128 @@ jobs:
           path: push-live-incidents.json
           if-no-files-found: ignore
           retention-days: 1
+
+  avisos-he:
+    needs: schedule-gate
+    if: needs.schedule-gate.outputs.run_he == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    permissions:
+      contents: read
+      id-token: write
+    concurrency:
+      group: zonaok-push-he
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Preparar lector oficial RFEP
+        run: |
+          python -m pip install 'playwright>=1.55,<2'
+          python -m playwright install --with-deps webkit
+      - name: Llegir partits en directe de RFEP
+        run: python scripts/zonaok_push_rfep.py capture-live --output he-live.json
+      - name: Preparar les versions actual i anterior de l’agenda
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          after_sha="$(git rev-list -n 1 origin/main -- esp/agenda.json)"
+          before_sha="$(git rev-list -n 2 origin/main -- esp/agenda.json | sed -n '2p')"
+          if [ -n "$after_sha" ]; then
+            git show "$after_sha:esp/agenda.json" > he-agenda.json
+          else
+            cp esp/agenda.json he-agenda.json
+          fi
+          if [ -n "$before_sha" ]; then
+            git show "$before_sha:esp/agenda.json" > he-agenda-before.json
+          else
+            cp he-agenda.json he-agenda-before.json
+          fi
+      - name: Detectar inicis, finals i canvis d’horari RFEP
+        run: >-
+          python scripts/zonaok_push_rfep.py events
+          --agenda he-agenda.json --live he-live.json
+          --before-agenda he-agenda-before.json --output he-events.json
+      - name: Enviar avisos RFEP pel Worker compartit
+        shell: bash
+        run: |
+          set -euo pipefail
+          count="$(python -c 'import json; print(len(json.load(open("he-events.json", encoding="utf-8"))["events"]))')"
+          if [ "$count" -eq 0 ]; then
+            echo 'Cap avís HE nou per enviar.'
+            exit 0
+          fi
+          request_url="${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=zonaok-push"
+          token="$(curl --fail --silent --show-error -H "Authorization: bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}" "$request_url" | python -c 'import json,sys; print(json.load(sys.stdin)["value"])')"
+          ZONAOK_PUSH_TOKEN="$token" python scripts/zonaok_push_transport.py he-events.json
+      - name: Consultar preferències HE i seleccionar partits actius
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/zonaok_push_rfep.py candidates --agenda he-agenda.json --live he-live.json --output he-candidates.json
+          request_url="${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=zonaok-push"
+          token="$(curl --fail --silent --show-error -H "Authorization: bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}" "$request_url" | python -c 'import json,sys; print(json.load(sys.stdin)["value"])')"
+          curl --fail --silent --show-error --retry 3 --retry-all-errors --retry-delay 2 \
+            -X POST 'https://zonaok-push.carles-j-fontanillas.workers.dev/sports-candidates' \
+            -H 'Content-Type: application/json' -H "Authorization: Bearer ${token}" \
+            --data-binary @he-candidates.json > he-selection.json
+          python - <<'PY'
+          import json
+          data=json.load(open('he-selection.json', encoding='utf-8'))
+          assert data.get('ok') is True and data.get('schema') == 'zonaok-push-live-selection-v1'
+          print('Partits HE seleccionats per preferències actives:', len(data.get('matches', [])))
+          PY
+      - name: Capturar les incidències oficials de les actes RFEP
+        shell: bash
+        run: |
+          set -euo pipefail
+          count="$(python -c 'import json; print(len(json.load(open("he-selection.json", encoding="utf-8"))["matches"]))')"
+          if [ "$count" -eq 0 ]; then
+            printf '%s\\n' '{"schema":"zonaok-push-live-incidents-v1","season":"2026/2027","matches":[]}' > he-incidents.json
+          else
+            python scripts/zonaok_push_rfep.py capture-incidents --selection he-selection.json --output he-incidents.json
+          fi
+      - name: Enviar incidències HE pel Worker compartit
+        shell: bash
+        run: |
+          set -euo pipefail
+          count="$(python -c 'import json; print(len(json.load(open("he-incidents.json", encoding="utf-8"))["matches"]))')"
+          if [ "$count" -eq 0 ]; then
+            echo 'Cap incidència HE seleccionada.'
+            exit 0
+          fi
+          request_url="${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=zonaok-push"
+          token="$(curl --fail --silent --show-error -H "Authorization: bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}" "$request_url" | python -c 'import json,sys; print(json.load(sys.stdin)["value"])')"
+          response="$(curl --silent --show-error --retry 2 --retry-delay 2 -w '\\nHTTP_STATUS:%{http_code}' \
+            -X POST 'https://zonaok-push.carles-j-fontanillas.workers.dev/sports-incidents' \
+            -H 'Content-Type: application/json' -H "Authorization: Bearer ${token}" \
+            --data-binary @he-incidents.json)"
+          status="${response##*HTTP_STATUS:}"
+          [[ "${status}" =~ ^2[0-9][0-9]$ ]] || { echo 'El Worker ha rebutjat les incidències HE.'; exit 1; }
+          printf '%s\\n' "${response%HTTP_STATUS:*}" > he-incidents-response.json
+          python - <<'PY'
+          import json
+          result=json.load(open('he-incidents-response.json', encoding='utf-8'))
+          assert result.get('ok') is True, result
+          print('Incidències acceptades:', result.get('accepted', 0), 'duplicades:', result.get('duplicates', 0))
+          PY
+      - name: Desar diagnòstic HE sense dades de subscriptors
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zonaok-push-he-diagnostic
+          if-no-files-found: ignore
+          path: |
+            he-events.json
+            he-selection.json
+            he-incidents-response.json
 
   historial-incidencies:
     # Sense bloquejar els avisos: reaprofita la captura real i completa la resta.
