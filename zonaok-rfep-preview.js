@@ -8,14 +8,35 @@ const norm=v=>clean(v).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCa
 const validCount=v=>Number.isInteger(v)&&v>=0;
 const byName=(a,b)=>a.name.localeCompare(b.name,'ca',{sensitivity:'base'});
 const decimal=v=>v.toLocaleString('ca',{minimumFractionDigits:2,maximumFractionDigits:2});
-function normalizePlayers(p,standings){
+function positionOf(matches){
+ const roles=new Set(matches.map(a=>a.position).filter(p=>p==='field'||p==='goalkeeper'));
+ return roles.size>1?'mixed':roles.values().next().value;
+}
+function keeperTotals(ms){
+ const unique=new Map();
+ for(const m of ms)for(const a of m.keeperMatches||[]){
+  if(!unique.has(a.key))unique.set(a.key,a.gc);
+  else if(unique.get(a.key)!==a.gc)unique.set(a.key,null);
+ }
+ const scores=[...unique.values()].filter(validCount),sum=scores.reduce((a,b)=>a+b,0);
+ return {gc:scores.length?sum:null,n:scores.length,acts:unique.size,avgGC:scores.length?sum/scores.length:null};
+}
+function normalizePlayers(p,standings,results){
+ const scoreIndex=new Map((results?.rows||[]).map(r=>[String(r.leagueId)+':'+String(r.matchId),r]));
  const leagues=new Map(Object.values(standings?.competitions||{}).map(g=>[String(g.leagueId||'').replace(/^HE:/,''),clean(g.name)]));
  const out=new Map();
  for(const r of p?.rows||[]){
   const id=clean(r.playerId),name=clean(r.name),team=clean(r.teamName),league=String(r.leagueId||p.leagueId||'');
   if(!id||!name||!team)continue;
   const key='HE:'+id;
-  const membership={team,club:clean(r.clubName)||team,competition:leagues.get(league)||clean(r.competition),goals:validCount(r.sports?.goals)?r.sports.goals:null,played:validCount(r.sports?.played)?r.sports.played:null};
+  const matches=Array.isArray(r.matches)?r.matches:[],position=positionOf(matches);
+  const keeperMatches=matches.filter(a=>a.position==='goalkeeper'&&a.matchId).map(a=>{
+   const key=league+':'+String(a.matchId),score=scoreIndex.get(key),side=a.side;
+   const teamId=side==='home'?score?.homeTeamId:side==='away'?score?.awayTeamId:null;
+   const gc=side==='home'?score?.awayScore:side==='away'?score?.homeScore:null;
+   return {key,gc:teamId!=null&&String(teamId)===String(r.teamId)&&validCount(score?.homeScore)&&validCount(score?.awayScore)&&validCount(gc)?gc:null};
+  });
+  const membership={position,keeperMatches,team,club:clean(r.clubName)||team,competition:leagues.get(league)||clean(r.competition),goals:validCount(r.sports?.goals)?r.sports.goals:null,played:validCount(r.sports?.played)?r.sports.played:null};
   if(!out.has(key))out.set(key,{id:key,name,memberships:[]});
   const player=out.get(key);
   if(!player.memberships.some(m=>m.team===membership.team&&m.competition===membership.competition))player.memberships.push(membership);
@@ -36,18 +57,18 @@ function filterPlayers(players,filters,query,favorites,scope,order){
 function readFav(){try{const a=JSON.parse(localStorage.getItem(KEY)||'[]');return new Set(Array.isArray(a)?a.filter(x=>typeof x==='string'&&x.startsWith('HE:')):[])}catch{return new Set()}}
 
 let players=[],memberships=[],index=new Map(),loaded=false,failed=false,pending=null;
-function publish(p,c){
- players=normalizePlayers(p,c).map(p=>({...p,playerId:p.id,federation:'HE'}));
- memberships=players.flatMap(p=>p.memberships.map(m=>({...m,playerId:p.id,clubName:m.club,teamName:m.team,groupName:m.competition,leagueName:m.competition,position:undefined})));
+function publish(p,c,r){
+ players=normalizePlayers(p,c,r).map(p=>({...p,playerId:p.id,federation:'HE'}));
+ memberships=players.flatMap(p=>p.memberships.map(m=>({...m,playerId:p.id,clubName:m.club,teamName:m.team,groupName:m.competition,leagueName:m.competition})));
  index=new Map();for(const m of memberships){if(!index.has(m.playerId))index.set(m.playerId,[]);index.get(m.playerId).push(m)}
  loaded=true;failed=false;
 }
 function toggle(id){const saved=readFav();if(saved.has(id))saved.delete(id);else saved.add(id);localStorage.setItem(KEY,JSON.stringify([...saved]));}
 function load(force=false){
  if(pending)return pending;if(loaded&&!force)return Promise.resolve(true);
- pending=Promise.all([F.load('jugadors-parcial',force),F.load('classificacions',force)]).then(([p,c])=>{if(!p){failed=true;return false}publish(p,c);return true}).catch(()=>{failed=true;return false}).finally(()=>{pending=null;window.dispatchEvent(new Event('zonaok:he-jugadors-loaded'))});return pending;
+ pending=Promise.all([F.load('jugadors-parcial',force),F.load('classificacions',force),F.load('resultats',force)]).then(([p,c,r])=>{if(!p){failed=true;return false}publish(p,c,r);return true}).catch(()=>{failed=true;return false}).finally(()=>{pending=null;window.dispatchEvent(new Event('zonaok:he-jugadors-loaded'))});return pending;
 }
-const api={normalizePlayers,filterPlayers,readFav,toggle,load,get players(){return players},get memberships(){return memberships},get loaded(){return loaded},get failed(){return failed},list:id=>index.get(id)||[]};
+const api={normalizePlayers,keeperTotals,filterPlayers,readFav,toggle,load,get players(){return players},get memberships(){return memberships},get loaded(){return loaded},get failed(){return failed},list:id=>index.get(id)||[]};
 window.ZonaOKHEJugadors=api;
 if(typeof module!=='undefined'&&module.exports){module.exports=api;return}
 function mount(){
