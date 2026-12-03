@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-03T01:46:20.083902+00:00",
+  "capturedAt": "2026-12-03T19:59:36.731491+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -21328,8 +21328,8 @@
       "competition": "FEM 15 OR",
       "leagueId": "4802",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4802&vista=clasificaciones",
-      "capturedAt": "2026-11-29T18:38:38.012955+00:00",
-      "standingsAt": "2026-11-29T18:38:38.012955+00:00",
+      "capturedAt": "2026-12-03T19:59:36.731491+00:00",
+      "standingsAt": "2026-12-03T19:59:36.731491+00:00",
       "standings": [
         {
           "pos": "1",
@@ -21356,6 +21356,29 @@
         },
         {
           "pos": "2",
+          "team": "CH MATARÓ",
+          "teamId": "11881",
+          "teamLogo": "/fecapa/images/logos_clubes/263.PNG",
+          "played": "11",
+          "points": "27",
+          "gf": "50",
+          "ga": "15",
+          "difference": "35",
+          "stats": {
+            "PTS": "27",
+            "PJ": "11",
+            "PG": "9",
+            "PE": "0",
+            "PP": "2",
+            "GF": "50",
+            "GC": "15",
+            "DIF": "35"
+          },
+          "shortTeam": "CHM",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "3",
           "team": "CLUB PATÍ VILA-SANA A",
           "teamId": "11599",
           "teamLogo": "/fecapa/images/logos_clubes/341_1.png",
@@ -21378,7 +21401,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "3",
+          "pos": "4",
           "team": "CLUB PATÍ VOLTREGÀ A",
           "teamId": "12478",
           "teamLogo": "/fecapa/images/logos_clubes/304.png",
@@ -21398,29 +21421,6 @@
             "DIF": "22"
           },
           "shortTeam": "CPVA",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "4",
-          "team": "CH MATARÓ",
-          "teamId": "11881",
-          "teamLogo": "/fecapa/images/logos_clubes/263.PNG",
-          "played": "10",
-          "points": "24",
-          "gf": "41",
-          "ga": "14",
-          "difference": "27",
-          "stats": {
-            "PTS": "24",
-            "PJ": "10",
-            "PG": "8",
-            "PE": "0",
-            "PP": "2",
-            "GF": "41",
-            "GC": "14",
-            "DIF": "27"
-          },
-          "shortTeam": "CHM",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -21865,20 +21865,20 @@
           "team": "MARTINELIA MANLLEU B",
           "teamId": "11301",
           "teamLogo": "/fecapa/images/logos_clubes/259.png",
-          "played": "10",
+          "played": "11",
           "points": "1",
-          "gf": "15",
-          "ga": "46",
-          "difference": "-31",
+          "gf": "16",
+          "ga": "55",
+          "difference": "-39",
           "stats": {
             "PTS": "1",
-            "PJ": "10",
+            "PJ": "11",
             "PG": "0",
             "PE": "1",
-            "PP": "9",
-            "GF": "15",
-            "GC": "46",
-            "DIF": "-31"
+            "PP": "10",
+            "GF": "16",
+            "GC": "55",
+            "DIF": "-39"
           },
           "shortTeam": "CPMB",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -43953,6 +43953,12 @@
     {
       "leagueId": "4802",
       "group": "FEM 15 OR",
+      "team": "CH MATARÓ",
+      "shortTeam": "CHM"
+    },
+    {
+      "leagueId": "4802",
+      "group": "FEM 15 OR",
       "team": "CLUB PATÍ VILA-SANA A",
       "shortTeam": "CPVA"
     },
@@ -43961,12 +43967,6 @@
       "group": "FEM 15 OR",
       "team": "CLUB PATÍ VOLTREGÀ A",
       "shortTeam": "CPVA"
-    },
-    {
-      "leagueId": "4802",
-      "group": "FEM 15 OR",
-      "team": "CH MATARÓ",
-      "shortTeam": "CHM"
     },
     {
       "leagueId": "4802",
