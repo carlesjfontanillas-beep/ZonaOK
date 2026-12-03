@@ -1,0 +1,50 @@
+name: "ZonaOK - HE supervisor de recuperació"
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '1,6,11,16,21,26,31,36,41,46,51,56 * * * *'
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: he-supervisor
+  cancel-in-progress: false
+jobs:
+  recuperar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Comprovar cua persistent i execucions de RFEP
+        run: |
+          python - <<'PY'
+          import json,subprocess,os
+          from datetime import datetime,timezone,timedelta
+          from pathlib import Path
+          import sys
+          sys.path.insert(0,'rfep')
+          from auto_he_plan import next_task
+          p=Path('esp/auto-estat.json')
+          if not p.exists():print('Cicle encara no inicialitzat');sys.exit(0)
+          s=json.loads(p.read_text())
+          assert s['source']=='RFEP'
+          if s.get('accessHold'):print('Accés denegat: supervisor no consulta RFEP ni reintenta');sys.exit(0)
+          if not next_task(s):print('Cap bloc pendent recuperable');sys.exit(0)
+          repo=os.environ['GITHUB_REPOSITORY']
+          runs=json.loads(subprocess.check_output(['gh','run','list','--workflow','zonaok-he-auto.yml','--repo',repo,'--branch','main','--limit','10','--json','databaseId,status,conclusion,displayTitle,updatedAt'],text=True))
+          if any(r['status']!='completed' for r in runs):print('Ja hi ha un bloc actiu o en cua');sys.exit(0)
+          if runs:
+              last=runs[0]
+              age=datetime.now(timezone.utc)-datetime.fromisoformat(last['updatedAt'].replace('Z','+00:00'))
+              if age<timedelta(minutes=5):print('Marge per al següent bloc');sys.exit(0)
+              # Do not keep restarting a workflow with a structural/startup failure.
+              if len(runs)>=2 and all(r['conclusion'] in ('failure','timed_out','startup_failure','cancelled') and 'continue' in r['displayTitle'] for r in runs[:2]):
+                  print('Dos reintents tècnics fallits; revisió necessària');sys.exit(0)
+          subprocess.run(['gh','workflow','run','zonaok-he-auto.yml','--repo',repo,'--ref','main','-f','mode=continue'],check=True)
+          print('Bloc pendent reactivat des de la cua desada')
+          PY
