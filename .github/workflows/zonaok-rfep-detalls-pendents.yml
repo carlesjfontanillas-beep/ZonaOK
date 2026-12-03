@@ -1,6 +1,16 @@
 name: "ZonaOK - RFEP importació puntual de plantilles i actes pendents"
 on:
   workflow_dispatch:
+    inputs:
+      previous_run:
+        description: 'Execució RFEP anterior amb checkpoint'
+        required: true
+        type: string
+      block:
+        description: 'Número de bloc de la cadena'
+        required: true
+        default: '1'
+        type: string
   push:
     branches: [main]
     paths:
@@ -14,7 +24,13 @@ concurrency:
 jobs:
   importar:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 18
+    env:
+      PREVIOUS_RUN: ${{ inputs.previous_run || '47065862965' }}
+      RFEP_BLOCK_NUMBER: ${{ inputs.block || '1' }}
+    outputs:
+      continue: ${{ steps.decision.outputs.continue }}
+      next_block: ${{ steps.decision.outputs.next_block }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -22,9 +38,23 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Recuperar checkpoint anterior, sense descartar cap dada
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$PREVIOUS_RUN" =~ ^[0-9]+$ ]]
+          [[ "$RFEP_BLOCK_NUMBER" =~ ^[0-9]+$ ]]
+          gh run download "$PREVIOUS_RUN" --repo "$GITHUB_REPOSITORY" -n zonaok-rfep-detalls-pendents -D rfep-detalls-base
+          python - <<'PY'
+          import json, pathlib
+          p=pathlib.Path('rfep-detalls-base')
+          r=json.loads((p/'rfep-detalls-estat.json').read_text())
+          assert r['source']=='RFEP'
+          assert not r.get('deniedResponses') and not (p/'rfep-denegacio.json').exists(), 'Denegació anterior: no es reprèn automàticament'
+          PY
       - name: Validar lectors i integritat de les fonts
         run: |
-          python -m py_compile rfep/importar_detalls_pendents.py rfep/prova_webkit.py rfep/actes_rfep.py
+          python -m py_compile rfep/importar_detalls_pendents.py rfep/importar_detalls_blocs.py rfep/prova_webkit.py rfep/actes_rfep.py
           python rfep/test_escuts.py
           python rfep/test_calendari.py
           python rfep/test_actes.py
@@ -32,16 +62,58 @@ jobs:
       - name: Instal·lar WebKit
         run: |
           python -m pip install 'playwright>=1.55,<2' 'jsonschema>=4.23,<5'
+          python rfep/test_blocs.py
           python -m playwright install --with-deps webkit
-      - name: Importar plantilles i actes pendents de les altres competicions
-        run: python rfep/importar_detalls_pendents.py
-      - name: Conservar totes les captures validades, encara que la importació sigui parcial
+      - name: Recuperar bloc acotat i desar progrés
+        id: capture
+        run: |
+          rc=0
+          timeout --kill-after=15s 7m python rfep/importar_detalls_blocs.py || rc=$?
+          if [[ "$rc" == 124 || "$rc" == 137 ]]; then
+            python rfep/importar_detalls_blocs.py --recover-timeout
+          elif [[ "$rc" != 0 ]]; then
+            exit "$rc"
+          fi
+      - name: Conservar checkpoint i totes les captures validades
+        id: upload
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: zonaok-rfep-detalls-pendents
           path: |
-            rfep-detalls-pendents/rfep-detalls-estat.json
+            rfep-detalls-pendents/rfep-*.json
             rfep-detalls-pendents/*/rfep-*.json
           if-no-files-found: warn
           retention-days: 7
+      - name: Decidir continuació segons el checkpoint desat
+        id: decision
+        if: steps.capture.outcome == 'success' && steps.upload.outcome == 'success'
+        run: |
+          python - <<'PY'
+          import json,os,pathlib
+          p=pathlib.Path('rfep-detalls-pendents')
+          d=json.loads((p/'rfep-bloc-estat.json').read_text())
+          r=json.loads((p/'rfep-detalls-estat.json').read_text())
+          assert d['source']==r['source']=='RFEP'
+          assert d['block']==int(os.environ['RFEP_BLOCK_NUMBER'])
+          nxt=d['block']+1
+          allowed=d['continue'] is True and d['eligibleRemaining']>0 and not d.get('deniedResponses') and not r.get('deniedResponses') and not (p/'rfep-denegacio.json').exists() and nxt<=d['maxBlocks']
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              f.write('continue='+str(allowed).lower()+'\nnext_block='+str(nxt)+'\n')
+          PY
+  continuar:
+    needs: importar
+    if: needs.importar.outputs.continue == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - name: Activar exclusivament el bloc següent
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NEXT_BLOCK: ${{ needs.importar.outputs.next_block }}
+        run: |
+          [[ "$NEXT_BLOCK" =~ ^[0-9]+$ ]]
+          gh workflow run zonaok-rfep-detalls-pendents.yml --repo "$GITHUB_REPOSITORY" --ref main -f previous_run="$GITHUB_RUN_ID" -f block="$NEXT_BLOCK"
