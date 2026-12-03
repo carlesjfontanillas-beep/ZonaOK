@@ -67,7 +67,7 @@
     document.addEventListener('DOMContentLoaded',function initFavoriteAccordion(){
   const root=document.getElementById('favorites-groups');
   if(!root)return;
-  const open=new Set(['Clubs']);
+  const open=new Set();
   const positions=new Map();
   function enhance(){
     for(const section of root.children){
@@ -101,6 +101,15 @@
       });
     }
   }
+  window.addEventListener('pageshow',event=>{
+    if(!event.persisted)return;
+    open.clear();positions.clear();
+    for(const section of root.querySelectorAll('.zok-foldable')){
+      section.classList.add('zok-folded');
+      section.scrollTop=0;
+      section.querySelector('.zok-fold-toggle')?.setAttribute('aria-expanded','false');
+    }
+  });
   new MutationObserver(enhance).observe(root,{childList:true});
   enhance();
 },{once:true});
