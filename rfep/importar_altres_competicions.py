@@ -2,7 +2,7 @@
 """One-time RFEP 2026/27 league inventory and basic data capture.
 No automatic schedule, no FECAPA, no production overwrite, no denial retries.
 """
-import asyncio,json,re
+import asyncio,json,re,shutil
 from pathlib import Path
 from datetime import datetime,timezone
 from urllib.parse import urlparse,parse_qs
@@ -12,6 +12,7 @@ from lectors import matches,standings
 
 OUT=Path('rfep-altres-competicions')
 OUT.mkdir(exist_ok=True)
+BASE=Path('rfep-altres-base')
 SEASON='41'
 STAMP=datetime.now(timezone.utc).isoformat()
 # IDs and exact labels observed in the user-provided RFEP match JSON.
@@ -104,6 +105,22 @@ def reconcile(lid,info,raw,clubs):
 async def main():
     report={'source':'RFEP','seasonId':SEASON,'mode':'one-shot','capturedAt':STAMP,'competitions':{},'deniedResponses':[],'scope':'basic-data; plantilles, actes, fitxes i estadistiques pendents per competicio'}
     catalog={lid:{'leagueId':lid,'name':name,'source':'user-provided-RFEP-match-json'} for lid,name in SEEDS.items()}
+    if (BASE/'rfep-altres-estat.json').exists():
+        old=read(BASE/'rfep-altres-estat.json')
+        assert old['source']=='RFEP' and old['seasonId']==SEASON and not old.get('deniedResponses')
+        for c in read(BASE/'rfep-cataleg-competicions.json')['rows']:
+            catalog[c['leagueId']]=c
+        for lid,state in old['competitions'].items():
+            if not state.get('validated'):continue
+            shutil.copytree(BASE/lid,OUT/lid,dirs_exist_ok=True)
+            folder=OUT/lid
+            d=read(folder/'rfep-agenda.json')
+            rests=[r for r in d['rows'] if 'DESCANSO' in (norm(r.get('home')),norm(r.get('away')))]
+            real=[r for r in d['rows'] if r not in rests]
+            # Keep source slots in their own file, but do not expose them as matches.
+            write(folder/'rfep-descansos.json',{**d,'rows':rests})
+            write(folder/'rfep-agenda.json',{**d,'rows':real})
+            report['competitions'][lid]={**state,'fixtures':len(real),'restSlots':len(rests),'pendingSchedule':sum(not r.get('scheduleConfirmed') for r in real),'reused':True}
     def save():
         report['deniedResponses']=pilot.blocked
         report['catalogueCount']=len(catalog)
@@ -128,15 +145,56 @@ async def main():
                         report.setdefault('catalogueConflicts',[]).append({'leagueId':lid,'seedName':existing['name'],'catalogueName':c['name']})
                         continue
                     catalog[lid]={**existing,**c,'name':c.get('name') or existing.get('name','')}
-                report['unidentifiedCards']=d['unidentified']
+                known={norm(c['name']):lid for lid,c in catalog.items() if c.get('name')}
+                known['OK LIGA MASCULINA']='3568'
+                unresolved=[]
+                for c in d['unidentified']:
+                    if norm(c.get('name')) in known:
+                        lid=known[norm(c['name'])]
+                        if lid in catalog:catalog[lid]['teamHints']=c.get('teamHints',[])
+                    else:unresolved.append(c)
                 report['catalogueCardCount']=d['cardCount']
                 pilot.guard(p)
+                await p.close();p=None
+                # A card has no liga attribute. Open its exact visible public control
+                # and read only a unique league ID from the resulting URL or newly
+                # displayed navigation links. Never guess consecutive IDs.
+                for c in unresolved:
+                    if pilot.blocked:break
+                    q=None
+                    try:
+                        q=await pilot.open_page(ctx,pilot.ROOT)
+                        await pilot.stable(q,DISCOVER,SEASON,lambda x:x.get('cardCount',0)>0)
+                        cards=await q.locator('button.sidgad-liga-card[data-season-id="'+SEASON+'"]').all()
+                        exact=[]
+                        for card in cards:
+                            title=card.locator('.sidgad-liga-nombre,.sidgad-liga-title,.sidgad-liga-titulo,h1,h2,h3,h4').first
+                            label=await title.inner_text() if await title.count() else await card.get_attribute('aria-label') or await card.get_attribute('title') or ''
+                            if norm(label)==norm(c['name']) and await card.is_visible():exact.append(card)
+                        if len(exact)!=1:raise RuntimeError('No unique competition card')
+                        before=set(await q.evaluate(matches.JS_LEAGUES))
+                        await exact[0].click(timeout=5000)
+                        await q.wait_for_timeout(2000)
+                        pilot.guard(q)
+                        route=parse_qs(urlparse(q.url).query).get('liga',[])
+                        after=set(await q.evaluate(matches.JS_LEAGUES))
+                        fresh=after-before
+                        lid=route[0] if len(route)==1 and re.fullmatch(r'\d{4,6}',route[0]) else next(iter(fresh)) if len(fresh)==1 else None
+                        if not lid or lid=='3568' or lid in catalog:raise RuntimeError('Competition ID not uniquely resolved')
+                        catalog[lid]={'leagueId':lid,'name':c['name'],'teamHints':c.get('teamHints',[]),'source':'public-competition-card'}
+                        c['resolved']=lid
+                    except Exception as e:c['resolutionError']=str(e)[:200]
+                    finally:
+                        if q:await q.close()
+                    if not pilot.blocked:await asyncio.sleep(3)
+                report['unidentifiedCards']=[c for c in unresolved if not c.get('resolved')]
             except Exception as e:report['catalogueError']=str(e)[:250]
             finally:
                 if p:await p.close()
             save()
             for lid,info in catalog.items():
                 if pilot.blocked:break
+                if report['competitions'].get(lid,{}).get('validated'):continue
                 pilot.LEAGUE=lid
                 folder=OUT/lid
                 folder.mkdir(exist_ok=True)
@@ -157,12 +215,15 @@ async def main():
                 try:
                     raw=await opened(ctx,lid,'calendar',lambda p:calendar(p,lid))
                     rows,rejected,valid=reconcile(lid,info,raw,clubs)
+                    rests=[r for r in rows if 'DESCANSO' in (norm(r.get('home')),norm(r.get('away')))]
+                    rows=[r for r in rows if r not in rests]
+                    write(folder/'rfep-descansos.json',packet(lid,rests))
                     write(folder/'rfep-agenda.json',packet(lid,rows,validated=valid,complete=valid))
                     # Preserve scores as source observations, not live/scheduled final inference.
                     scored=[r for r in rows if r.get('homeScore') is not None and r.get('awayScore') is not None]
                     write(folder/'rfep-resultats.json',packet(lid,scored,validated=valid,complete=valid))
                     write(folder/'rfep-calendari-descartats.json',packet(lid,rejected))
-                    state.update({'calendarValidated':valid,'fixtures':len(rows),'scores':len(scored),'rejectedRows':len(rejected),'pendingSchedule':sum(not r.get('scheduleConfirmed') for r in rows),'ambiguousIds':raw.get('ambiguousIds',0)})
+                    state.update({'calendarValidated':valid,'fixtures':len(rows),'restSlots':len(rests),'scores':len(scored),'rejectedRows':len(rejected),'pendingSchedule':sum(not r.get('scheduleConfirmed') for r in rows),'ambiguousIds':raw.get('ambiguousIds',0)})
                     state['validated']=bool(valid and state.get('standingsValidated'))
                 except Exception as e:state['errors'].append({'view':'calendar','error':str(e)[:250]})
                 save()
