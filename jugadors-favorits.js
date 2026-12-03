@@ -6,14 +6,16 @@ const btn=(s,f)=>{const b=el('button','zok-jp-btn',s);b.type='button';b.onclick=
 const byName=(a,b)=>a.name.localeCompare(b.name,'ca',{sensitivity:'base'});
 const matches=(p,q)=>{const words=q.split(/\s+/),name=D.norm(p.name);return words.length===1?name.includes(q):words.every(w=>name.split(/\s+/).some(n=>n.startsWith(w)))};
 function playerText(p,teamId){const txt=el('span','zok-jp-choice-text'),name=el('strong','',p.name);const ms=D.list(p.playerId).filter(m=>!teamId||D.teamMatches(m,teamId));if(ms.some(m=>m.position==='goalkeeper'))name.append(el('span','zok-jp-keeper','🥅 Porter'));txt.append(name,el('small','',[...new Set(ms.map(m=>m.clubName+' · '+m.groupName))].join(' / ')));return txt}
-const heading=el('h2','','Jugadors'),note=el('p','zok-jp-note','Escriu el nom del jugador per afegir-lo a Favorits.'),input=el('input');
+const heading=el('h2','','Jugadors'),amount=el('small','','0 / —'),note=el('p','zok-jp-note','Escriu el nom del jugador per afegir-lo a Favorits.'),input=el('input');
 input.type='search';input.placeholder='Escriu nom o cognoms…';input.setAttribute('aria-label','Cerca jugadors favorits');input.autocomplete='off';
 const results=el('div','zok-jp-fav-results'),searchLine=el('div','zok-jp-search-line'),importHost=document.getElementById('jp-data-status');
-searchLine.append(input);if(importHost)searchLine.append(importHost);host.append(heading,note,searchLine,results);
+heading.append(amount);searchLine.append(input);if(importHost)searchLine.append(importHost);host.append(heading,note,searchLine,results);
 let limit=40,lastQuery='';
 function render(){
+ const selected=new Set(D.read().favorites);
+ amount.textContent=`${selected.size} / ${D.loaded?D.players.length:'—'}`;
  if(window.ZonaOKFederacions?.mode==='esp'){results.replaceChildren();return;}
- const q=D.norm(input.value),selected=new Set(D.read().favorites);if(q!==lastQuery){limit=40;lastQuery=q}results.replaceChildren();
+ const q=D.norm(input.value);if(q!==lastQuery){limit=40;lastQuery=q}results.replaceChildren();
  if(!D.loaded){results.append(el('p','zok-jp-note','Catàleg de jugadors encara no carregat.'));return}
  const found=D.players.filter(p=>q?matches(p,q):selected.has(p.playerId)).sort((a,b)=>Number(selected.has(b.playerId))-Number(selected.has(a.playerId))||byName(a,b));
  if(!found.length){results.append(el('p','zok-jp-note',q?'Cap coincidència.':'Cap jugador seleccionat.'));return}
@@ -49,5 +51,7 @@ function mount(){
 }
 window.addEventListener('zonaok:jugadors-loaded',()=>{document.querySelectorAll('.zok-jp-team-picker').forEach(b=>{b.replaceChildren();delete b.dataset.mounted});render();mount()});
 input.oninput=render;input.addEventListener('keydown',e=>{if(e.key==='Escape'){input.value='';render()}});
+window.addEventListener('pageshow',e=>{if(e.persisted)render()});
+window.addEventListener('storage',e=>{if(e.key==='zonaok.jugadors.preferences.v1'||e.key===null)render()});
 window.addEventListener('zonaok:federacio-canvi',render);window.addEventListener('zonaok:team-pickers-rendered',mount);window.addEventListener('zonaok:jugadors-preferences',render);render();mount();
 })();
