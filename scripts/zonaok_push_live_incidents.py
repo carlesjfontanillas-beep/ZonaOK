@@ -21,7 +21,15 @@ def norm(value):
     return " ".join("".join(c for c in unicodedata.normalize("NFD", str(value or "")) if unicodedata.category(c) != "Mn").upper().split())
 
 def incident_id(season, fixture, item):
-    values = [season, fixture.get("internalId") or (fixture.get("leagueId") and fixture.get("matchId") and (str(fixture["leagueId"]) + "|" + str(fixture["matchId"]))) or internal_match_id(season, fixture), item["event"], item["period"], item["matchClock"], item["team"], item["player"], item["score"], str(item["ordinal"])]
+    # Mirror the Worker canonical identity field-for-field. In particular,
+    # leagueId and matchId are separate fields (never a joined league/match value).
+    if fixture.get("internalId"):
+        fixture_identity = [fixture["internalId"]]
+    elif fixture.get("leagueId") and fixture.get("matchId"):
+        fixture_identity = [fixture["leagueId"], fixture["matchId"]]
+    else:
+        fixture_identity = [fixture.get(k, "") for k in ("iso", "time", "competition", "home", "away")]
+    values = [season, *fixture_identity, item["event"], item["period"], item["matchClock"], item["team"], item["player"], item["score"], str(item["ordinal"])]
     material = "|".join(norm(v).replace("|", "/") for v in values)
     return hashlib.sha256(material.encode()).hexdigest()
 
