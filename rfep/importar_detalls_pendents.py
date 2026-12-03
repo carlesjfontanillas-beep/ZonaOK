@@ -105,8 +105,9 @@ async def capture(ctx,s,kind,ident,fn,target):
     finally:
         if p:await p.close()
 
-async def rosters(ctx,s):
+async def rosters(ctx,s,targets=None):
     for tid,c in s.byid.items():
+        if targets is not None and tid not in targets:continue
         if pilot.blocked:break
         if tid in s.rosters:continue
         pilot.TEAM=tid
@@ -119,8 +120,9 @@ async def rosters(ctx,s):
         s.save()
         if not pilot.blocked:await asyncio.sleep(2)
 
-async def acts(ctx,s):
+async def acts(ctx,s,targets=None):
     for mid,f in s.fixtures.items():
+        if targets is not None and mid not in targets:continue
         if pilot.blocked:break
         # Do not keep recapturing valid summaries while official parser is unresolved.
         if mid in s.acts and mid in s.incidents:continue
@@ -135,6 +137,9 @@ async def acts(ctx,s):
                     for side in ('home','away'):
                         team=o.get('teams',{}).get(side,{})
                         if norm(team.get('name'))!=norm(f[side]) or team.get('score')!=f.get(side+'Score'):o['validated']=False
+                previous=s.acts.get(mid,{})
+                if previous.get('official',{}).get('validated') and not o.get('validated'):
+                    item['official']=previous['official']
                 s.acts[mid]=item
                 ip=path/'rfep-incidencies.json'
                 if ip.exists():
