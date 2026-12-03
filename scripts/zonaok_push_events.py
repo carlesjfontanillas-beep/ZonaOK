@@ -44,7 +44,11 @@ def observed(row, source='directe'):
         return None
 
 def fixture_payload(r):
-    return {k:r.get(k,"") for k in ("iso","time","competition","home","away","leagueId","matchId","homeLogo","awayLogo","round")}
+    fixture={k:r.get(k,"") for k in ("iso","time","competition","home","away","leagueId","matchId","homeLogo","awayLogo","round")}
+    # Worker preference matching reads category; FECAPA snapshots may only expose competition.
+    fixture["category"]=r.get("category") or r.get("competition") or ""
+    fixture["group"]=r.get("group") or r.get("round") or ""
+    return fixture
 
 def scheduled_candidates(catalog):
     if catalog.get("schema")!="zonaok-partits-total-v1":raise ValueError("Invalid FECAPA catalog")
@@ -147,7 +151,7 @@ def detect(before, after, *, since, now, source='both'):
             continue
         event_id=hashlib.sha256(json.dumps([after.get("season"),key,event],ensure_ascii=False).encode()).hexdigest()
         item={"eventId":event_id,"event":event,"source":"FECAPA","observedAt":captured.isoformat(),
-              "fixture":{k:r.get(k,"") for k in ("iso","time","competition","home","away","leagueId","matchId","homeLogo","awayLogo","round")}}
+              "fixture":fixture_payload(r)}
         if event=="finish":
             item["fixture"].update(homeScore=r["homeScore"],awayScore=r["awayScore"])
         output.append(item)
