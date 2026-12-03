@@ -1,0 +1,98 @@
+#!/usr/bin/env python3
+"""RFEP-only scheduler: Madrid wall clock, match-window gating and durable work queue."""
+from datetime import datetime,timedelta
+from zoneinfo import ZoneInfo
+import re,hashlib,json
+MADRID=ZoneInfo('Europe/Madrid')
+REGULAR=('3568','3569','3571','3574','3575','3572','3573')
+CUPS=('3592','3593')
+LEAGUES=REGULAR+CUPS
+PRIORITY={'live':0,'live-acta':1,'acta':2,'standings':3,'calendar':4,'stats':5,'teams':6,'roster':7}
+FINAL=re.compile(r'\b(?:FINAL|FINALIZADO|FINALITZAT|ACABADO|ACABAT|FINISHED)\b',re.I)
+CANCEL=re.compile(r'AJORN|APLAZ|SUSP|CANCEL|ANUL|HORARI PENDENT',re.I)
+ACTIVE=re.compile(r'EN JOC|EN JUEGO|LIVE|PLAYING|PERIODO [12]|PERIODE [12]|DESCANS',re.I)
+MAX_ATTEMPTS=2
+def key(v):return str(v or '')
+def scores(r):return all(type(r.get(k)) is int and r[k]>=0 for k in ('homeScore','awayScore'))
+def match_key(r):return key(r['leagueId'])+':'+key(r['matchId'])
+def time_of(r):
+    if r.get('scheduleConfirmed') is False or r.get('time')=='00:00' and r.get('timeProvisional'):return None
+    if CANCEL.search(str(r.get('status') or '')):return None
+    try:return datetime.fromisoformat(r['iso']+'T'+r['time']).replace(tzinfo=MADRID)
+    except (ValueError,TypeError,KeyError):return None
+def active_window(r,now):
+    t=time_of(r)
+    return bool(t and -timedelta(minutes=30)<=now.astimezone(MADRID)-t<=timedelta(minutes=165))
+def fingerprint(rows):
+    items=sorted((match_key(r),r.get('homeScore'),r.get('awayScore')) for r in rows)
+    return hashlib.sha256(json.dumps(items).encode()).hexdigest()
+def new_state(import_report):
+    return {'source':'RFEP','accessHold':bool(import_report.get('deniedResponses')),'holdReason':'previous-http-denial' if import_report.get('deniedResponses') else None,'pending':{},'completedSlots':{},'standingsFingerprints':{},'statsFingerprints':{},'failed':[],'lastRunAt':None}
+def plan(mode,docs,state,now):
+    now=now.astimezone(MADRID);day=now.date().isoformat()
+    results=docs['resultats']['rows'];agenda=docs['agenda']['rows'];live=docs['directe']['rows']
+    finalids={match_key(r) for r in results}
+    actmap={match_key(a):a for a in docs['actes']['rows']}
+    incids={match_key(a) for a in docs['incidencies']['rows'] if a.get('validated') is True}
+    byleague={l:[r for r in results if key(r['leagueId'])==l] for l in LEAGUES}
+    def covered(r):
+        a=actmap.get(match_key(r),{})
+        return bool(a.get('officialValidated') and match_key(r) in incids and all(a.get('official',{}).get('teams',{}).get(side,{}).get('score')==r.get(side+'Score') for side in ('home','away')))
+    def recent(r,days):
+        try:return 0<=(now.date()-datetime.fromisoformat(r['iso']).date()).days<=days
+        except (ValueError,KeyError,TypeError):return False
+    def add(kind,ident):
+        k=kind+':'+ident
+        state['pending'].setdefault(k,{'kind':kind,'id':ident,'attempts':0,'queuedAt':now.isoformat()})
+    def missing_acts(days):
+        for r in results:
+            if recent(r,days) and not covered(r) and key(r.get('matchId')).isdigit():add('acta',match_key(r))
+    def missed_results(days):
+        for r in agenda:
+            if recent(r,days) and (not key(r.get('matchId')).isdigit() or match_key(r) not in finalids) and not CANCEL.search(str(r.get('status') or '')):
+                if r.get('iso')==day and not (time_of(r) and now-time_of(r)>timedelta(minutes=150)):continue
+                add('calendar',key(r['leagueId']))
+    if mode=='directe':
+        if any(active_window(r,now) and (not key(r.get('matchId')).isdigit() or match_key(r) not in finalids) for r in agenda):add('live','all')
+    elif mode=='flash':
+        missing_acts(2)
+        for r in live:
+            if key(r.get('matchId')).isdigit() and key(r.get('leagueId')) in LEAGUES and ACTIVE.search(str(r.get('status') or '')) and active_window(r,now) and match_key(r) not in finalids:add('live-acta',match_key(r))
+    elif mode=='classificacions-live':
+        for l in REGULAR:
+            if any(recent(r,2) for r in byleague[l]) and state['standingsFingerprints'].get(l)!=fingerprint(byleague[l]):add('standings',l)
+    elif mode=='agenda':
+        for l in LEAGUES:add('calendar',l)
+    elif mode in ('actes','weekend'):
+        days=7 if mode=='weekend' else 15
+        missed_results(days);missing_acts(days)
+    elif mode=='classificacions':
+        for l in REGULAR:add('standings',l)
+    elif mode=='jugadors':
+        for l in LEAGUES:
+            if state['statsFingerprints'].get(l)!=fingerprint(byleague[l]):add('stats',l)
+        if now.weekday()==0:
+            roster_keys={(key(r['leagueId']),key(r['teamId'])) for r in docs['plantilles']['rows']}
+            for r in docs['clubs']['rows']:
+                l,t=key(r['leagueId']),key(r.get('teamId'))
+                if t.isdigit():add('roster',l+':'+t)
+                elif l in CUPS:add('teams',l)
+        missing_acts(15)
+    elif mode=='cycle':
+        # Complete refresh of all calendars and missing acts plus stale rankings.
+        # Network execution remains separately gated by accessHold.
+        for l in LEAGUES:add('calendar',l)
+        missing_acts(15)
+        for l in REGULAR:add('standings',l)
+        for l in LEAGUES:add('stats',l)
+        for r in docs['clubs']['rows']:
+            l,t=key(r['leagueId']),key(r.get('teamId'))
+            if not t.isdigit() and l in CUPS:add('teams',l)
+            elif t.isdigit() and (l,t) not in {(key(x['leagueId']),key(x['teamId'])) for x in docs['plantilles']['rows']}:add('roster',l+':'+t)
+    elif mode!='continue':raise ValueError('Unknown RFEP mode '+mode)
+    return state
+
+def next_task(state):
+    if state.get('accessHold'):return None
+    candidates=[(k,v) for k,v in state['pending'].items() if v['attempts']<MAX_ATTEMPTS]
+    return min(candidates,key=lambda kv:(PRIORITY[kv[1]['kind']],kv[1]['attempts'],kv[1]['queuedAt'],kv[0])) if candidates else None
