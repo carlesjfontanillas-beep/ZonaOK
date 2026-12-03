@@ -54,16 +54,16 @@ for lid,name in names.items():
     info=report['competitions'][lid]
     assert info['calendarValidated'] is True, lid
     folder=other/lid
-    ag=read(folder/'rfep-agenda.json');re=read(folder/'rfep-resultats.json')
-    assert ag.get('validated') is True and re.get('validated') is True
-    assert len(ag['rows'])==info['fixtures'] and len(re['rows'])==info['scores']
+    ag=read(folder/'rfep-agenda.json');res=read(folder/'rfep-resultats.json')
+    assert ag.get('validated') is True and res.get('validated') is True
+    assert len(ag['rows'])==info['fixtures'] and len(res['rows'])==info['scores']
     assert all(str(r['leagueId'])==lid and r.get('home') and r.get('away') and 'DESCANSO' not in (r['home'].upper(),r['away'].upper()) for r in ag['rows'])
     rows=[fixture(r,lid,name) for r in ag['rows']]
     assert len({fixtures_key(r) for r in rows})==len(rows),lid
-    scores=[fixture(r,lid,name) for r in re['rows']]
+    scores=[fixture(r,lid,name) for r in res['rows']]
     assert all(type(r.get(k)) is int and r[k]>=0 for r in scores for k in ('homeScore','awayScore'))
     assert all(fixtures_key(r) in {fixtures_key(a) for a in rows} for r in scores)
-    for k,data,ts in [('agenda',rows,stamp(ag)),('resultats',scores,stamp(re))]:
+    for k,data,ts in [('agenda',rows,stamp(ag)),('resultats',scores,stamp(res))]:
         merged,changed=preserve(old[k],k,lid,data,ts)
         old[k]['rows']=merged
         if changed:old[k]['leagueCapturedAt'][lid]=ts
