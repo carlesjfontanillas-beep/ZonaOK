@@ -1,0 +1,54 @@
+name: "ZonaOK - HE publicar completació per blocs"
+on:
+  workflow_run:
+    workflows: ["ZonaOK - RFEP completar importacions en blocs"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      source_run:
+        description: 'Execució de la cadena RFEP amb checkpoint'
+        required: true
+        type: string
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: he-publicar-recuperades
+  cancel-in-progress: false
+jobs:
+  publicar:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SOURCE_RUN: ${{ github.event.workflow_run.id || inputs.source_run }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Recuperar checkpoint de la cadena RFEP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE_RUN" =~ ^[0-9]+$ ]]
+          gh run download "$SOURCE_RUN" --repo "$GITHUB_REPOSITORY" -n zonaok-rfep-finals -D "$RUNNER_TEMP/rfep-finals"
+      - name: Publicar dades esportives validades del bloc
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            python rfep/publicar_finals_he.py "$RUNNER_TEMP/rfep-finals" esp
+            git add esp/jugadors-parcial.json esp/actes.json esp/actes-parcials.json esp/plantilles.json esp/clubs.json esp/importacio-estat.json
+            for name in fitxes estadistiques; do
+              if [[ -f "esp/$name.json" ]]; then git add "esp/$name.json"; fi
+            done
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m 'HE: publish validated RFEP checkpoint'
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1
