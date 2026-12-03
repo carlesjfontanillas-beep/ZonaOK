@@ -36,7 +36,7 @@ function normalizePlayers(p,standings,results){
    const gc=side==='home'?score?.awayScore:side==='away'?score?.homeScore:null;
    return {key,gc:teamId!=null&&String(teamId)===String(r.teamId)&&validCount(score?.homeScore)&&validCount(score?.awayScore)&&validCount(gc)?gc:null};
   });
-  const membership={position,keeperMatches,team,club:clean(r.clubName)||team,competition:leagues.get(league)||clean(r.competition),goals:validCount(r.sports?.goals)?r.sports.goals:null,played:validCount(r.sports?.played)?r.sports.played:null};
+  const membership={leagueId:league,teamId:String(r.teamId||''),matches,sports:r.sports||{},position,keeperMatches,team,club:clean(r.clubName)||team,competition:leagues.get(league)||clean(r.competition),goals:validCount(r.sports?.goals)?r.sports.goals:null,played:validCount(r.sports?.played)?r.sports.played:null};
   if(!out.has(key))out.set(key,{id:key,name,memberships:[]});
   const player=out.get(key);
   if(!player.memberships.some(m=>m.team===membership.team&&m.competition===membership.competition))player.memberships.push(membership);
@@ -65,10 +65,12 @@ function publish(p,c,r){
 }
 function toggle(id){const saved=readFav();if(saved.has(id))saved.delete(id);else saved.add(id);localStorage.setItem(KEY,JSON.stringify([...saved]));}
 function load(force=false){
- if(pending)return pending;if(loaded&&!force)return Promise.resolve(true);
+ if(force)profileCache=null;if(pending)return pending;if(loaded&&!force)return Promise.resolve(true);
  pending=Promise.all([F.load('jugadors-parcial',force),F.load('classificacions',force),F.load('resultats',force)]).then(([p,c,r])=>{if(!p){failed=true;return false}publish(p,c,r);return true}).catch(()=>{failed=true;return false}).finally(()=>{pending=null;window.dispatchEvent(new Event('zonaok:he-jugadors-loaded'))});return pending;
 }
-const api={normalizePlayers,keeperTotals,filterPlayers,readFav,toggle,load,get players(){return players},get memberships(){return memberships},get loaded(){return loaded},get failed(){return failed},list:id=>index.get(id)||[]};
+let profileCache=null;
+async function profiles(force=false){if(!profileCache||force)profileCache=fetch('esp/fitxes-calculades.json',{cache:'no-cache'}).then(async r=>{if(!r.ok)throw Error('HTTP '+r.status);const p=await r.json();if(p.source!=='RFEP-actes-calculat'||!Array.isArray(p.rows))throw Error('Format HE incorrecte');return p.rows}).catch(e=>{profileCache=null;throw e});return profileCache;}
+const api={normalizePlayers,keeperTotals,filterPlayers,profiles,readFav,toggle,load,get players(){return players},get memberships(){return memberships},get loaded(){return loaded},get failed(){return failed},list:id=>index.get(id)||[]};
 window.ZonaOKHEJugadors=api;
 if(typeof module!=='undefined'&&module.exports){module.exports=api;return}
 function mount(){
