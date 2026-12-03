@@ -175,6 +175,7 @@ async def capture(d,s,task):
         if kind=='live':
             r=await pilot.stable(p,matches.JS_DIRECTE,'',lambda x:not x.get('errors') and bool(x.get('seasonText')))
             merge_live(d,r)
+            s['livePollAt']=STAMP
         elif kind=='calendar':
             js=matches.JS_CALENDAR.replace("const scopedLeague=/^3568$/.test(String(league))?String(league):'';","const scopedLeague=/^\\d{4,6}$/.test(String(league))?String(league):'';")
             r=await pilot.stable(p,js,lid,lambda x:bool(x.get('rows')))
@@ -220,7 +221,7 @@ async def capture(d,s,task):
             old={pkey(r):r for r in d['jugadors-parcial']['rows']}
             rr=raw['rows'];assert raw.get('validated') and rr and all(pkey(r) in old and namekey(r['name'])==namekey(old[pkey(r)]['name']) for r in rr),'Ranking identities incomplete'
             # Official ranking is retained as a separate source; missing values stay null.
-            replace_rows(d,'estadistiques',[r for r in d['estadistiques']['rows'] if key(r['leagueId'])!=lid]+[{**sel(r,'leagueId playerId teamId name shortTeam rank played goals goalsPerGame assists directFreeHits directFreeHitPct penalties penaltyPct blueCards redCards teamLogo'),'capturedAt':STAMP} for r in rr])
+            replace_rows(d,'estadistiques',[{**r,'capturedAt':r.get('capturedAt') or d['estadistiques'].get('capturedAt')} for r in d['estadistiques']['rows'] if key(r['leagueId'])!=lid]+[{**sel(r,'leagueId playerId teamId name shortTeam rank played goals goalsPerGame assists directFreeHits directFreeHitPct penalties penaltyPct blueCards redCards teamLogo'),'capturedAt':STAMP} for r in rr])
             s['statsFingerprints'][lid]=fingerprint(league_rows(d,'resultats',lid))
         elif kind=='teams':
             rr=await pilot.stable(p,players.DISCOVER,{'league':lid,'season':pilot.SEASON},lambda x:bool(x))
@@ -293,6 +294,8 @@ async def run():
                     if task['kind'] in ('live','calendar'):
                         plan('flash',d,s,datetime.now(timezone.utc))
                         plan('classificacions-live',d,s,datetime.now(timezone.utc))
+                    if task['kind']=='acta':
+                        plan('stats-live',d,s,datetime.now(timezone.utc))
                     print('Verified task:',k,flush=True)
                 except Exception as e:
                     print('Task pending:',k,type(e).__name__,str(e)[:160],flush=True)
