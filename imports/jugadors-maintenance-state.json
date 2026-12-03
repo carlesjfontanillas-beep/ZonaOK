@@ -433152,7 +433152,7 @@
     "4779|148201": {
       "status": "pending",
       "fingerprint": "[4,5,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148201\"]",
-      "checkedAt": "2026-12-03T19:47:24.848006+00:00",
+      "checkedAt": "2026-12-03T20:19:46.673884+00:00",
       "statsAttemptRevision": 4
     },
     "4779|148202": {
@@ -433311,7 +433311,7 @@
     "4779|148204": {
       "status": "pending",
       "fingerprint": "[1,10,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148204\"]",
-      "checkedAt": "2026-12-03T19:47:24.849771+00:00",
+      "checkedAt": "2026-12-03T20:19:54.642101+00:00",
       "statsAttemptRevision": 4,
       "details": {
         "source": "FECAPA",
@@ -480622,6 +480622,83 @@
           {
             "period": "TOTAL",
             "score": "2-4",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4802|159443": {
+      "status": "verified",
+      "fingerprint": "[9,1,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4802&vista=calendar&partido=159443\"]",
+      "checkedAt": "2026-12-03T20:19:46.673850+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "9",
+            "away": "1"
+          },
+          "FALTES": {
+            "home": "8",
+            "away": "7"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 8,
+          "away": 7
+        },
+        "header": {
+          "competition": "FEM 15 OR",
+          "season": "2026/2027",
+          "venue": "CH MATARO",
+          "dateTime": "03/12/2026 - 19:30",
+          "round": "JORNADA 11",
+          "referee1": "CASABELLA JIMÉNEZ, ORIOL"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "BECERRO GARCIA, MIKEL AINGERU"
+            },
+            {
+              "role": "2n entrenador",
+              "name": "VILAMAJÓ MUÑOZ, ORIOL"
+            },
+            {
+              "role": "Delegat",
+              "name": "PEREZ ROMERO, JOSE"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "GIRAMÉ BOU, BIEL"
+            },
+            {
+              "role": "Delegat",
+              "name": "SUBIRANA OLLER, JAVIER"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "9-1",
             "fouls": "0-0"
           }
         ],

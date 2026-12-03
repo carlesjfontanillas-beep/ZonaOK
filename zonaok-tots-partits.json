@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-03T19:53:12Z",
+  "updatedAt": "2026-12-03T20:21:17Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-03T08:05:02Z",
@@ -156310,9 +156310,9 @@
       "venue": "CH MATARO",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "159443",
+      "leagueId": "4802",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4802&vista=calendar&partido=159443",
       "status": "FINAL",
       "round": "",
       "homeScore": 9,
@@ -156329,7 +156329,9 @@
         "proof": "unique-season-pair"
       },
       "lastDirecteAt": "2026-12-03T19:53:10Z",
-      "finalDetectedAt": "2026-12-03T19:49:49Z"
+      "finalDetectedAt": "2026-12-03T19:49:49Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-03T20:19:46.673850+00:00"
     },
     {
       "iso": "2026-12-03",
@@ -283872,8 +283874,8 @@
   "stats": {
     "total": 12218,
     "withScores": 6423,
-    "withActaLinks": 6356,
-    "verifiedActes": 6271
+    "withActaLinks": 6357,
+    "verifiedActes": 6272
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",

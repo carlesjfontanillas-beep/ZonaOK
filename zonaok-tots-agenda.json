@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-03T19:53:12Z",
+  "publishedAt": "2026-12-03T20:21:20Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "agenda",
   "rows": [
@@ -155974,9 +155974,9 @@
       "venue": "CH MATARO",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "159443",
+      "leagueId": "4802",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4802&vista=calendar&partido=159443",
       "status": "FINAL",
       "round": "",
       "homeScore": 9,
@@ -155993,7 +155993,9 @@
         "proof": "unique-season-pair"
       },
       "lastDirecteAt": "2026-12-03T19:53:10Z",
-      "finalDetectedAt": "2026-12-03T19:49:49Z"
+      "finalDetectedAt": "2026-12-03T19:49:49Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-03T20:19:46.673850+00:00"
     },
     {
       "iso": "2026-12-03",
@@ -283533,7 +283535,7 @@
       "lastAgendaAt": "2026-11-27T05:36:54Z"
     }
   ],
-  "capturedAt": "2026-12-03T19:53:12Z",
+  "capturedAt": "2026-12-03T20:21:20Z",
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
     "BARÇA": "https://sidgad.cloud/fecapa/images/logos_clubes/234.png",
