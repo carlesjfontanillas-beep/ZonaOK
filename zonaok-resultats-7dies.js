@@ -243,6 +243,7 @@
     const explicitLive=liveStatus.test(state);
     if(finalStatus.test(state) || r.finalDetectedAt || finalStatus.test(acta)) return true;
     if(explicitLive) return false;
+    if(r.federation==='HE')return validResult(r)&&(r.iso<current.slice(0,10)||((new Date(current+':00Z')-new Date(rowDateKey(r)+':00Z'))/60000)>=150);
     if(!isNacional(r)) return acta==='AVAILABLE' || validResult(r);
     // Compatibilitat amb actes històriques: marcador oficial d'Agenda,
     // acta disponible i comprovació feta en un dia posterior al partit.
@@ -267,7 +268,7 @@
       const dt = rowDateKey(r);
       if(period==='past'&&(dt<recentEdge||dt>current))return false;
       if(period==='upcoming'&&(dt<=current||dt>futureEdge))return false;
-      if(period==='live'&&(dt>current||r.federation==='HE'))return false;
+      if(period==='live'&&dt>current)return false;
       const state = norm(r.status);
       if (cancelledStatus.test(state)) return false;
       const explicitLive = liveStatus.test(state);
@@ -291,7 +292,7 @@
     upcomingButton.setAttribute('aria-pressed',String(future));
     periodTitle.textContent = future ? 'Pròxims partits' : live ? 'Partits en joc' : 'Partits recents';
     periodNote.textContent = future ? 'Pròxims 7 dies · Més propers primer' :
-      live ? (window.ZonaOKFederacions?.mode==='esp'?'El seguiment en directe HE encara no està disponible.':window.ZonaOKFederacions?.mode==='all'?'Seguiment en directe HC · HE encara no disponible':'Partits en curs · Horari estimat si no hi ha estat oficial') :
+      live ? 'Partits en curs · Horari estimat si no hi ha estat oficial' :
       'Darrers 7 dies · Partits finalitzats';
     syncMissingActa();
     if(!periodLoaded)return;
@@ -307,18 +308,35 @@
     return response.json();
   }
   async function optionalJson(path){try{return await readJson(path)}catch{return null}}
+  function mergeHELive(rows,packet){
+    if(packet?.source!=='RFEP'||!Array.isArray(packet.rows))return rows;
+    const id=r=>String(r.leagueId||'').replace(/^HE:/,'')+'|'+String(r.officialMatchId||r.matchId||'').replace(/^HE:/,'');
+    const matches=new Map();
+    for(const r of packet.rows){if(!r.leagueId||!r.matchId)continue;const k=id(r);matches.set(k,matches.has(k)?null:r);}
+    return rows.map(a=>{
+      if(a.federation!=='HE')return a;
+      const r=matches.get(id(a));
+      if(!r||a.iso!==r.iso||norm(a.home)!==norm(r.home)||norm(a.away)!==norm(r.away))return a;
+      const state=norm(r.status),final=finalStatus.test(state),playing=liveStatus.test(state);
+      if(!final&&!playing&&!cancelledStatus.test(state))return a;
+      // Do not turn a published final match back into live using an older capture.
+      if(playing&&(finalStatus.test(norm(a.status))||a.finalDetectedAt))return a;
+      return {...a,status:r.status,...(validResult(r)?{homeScore:Number(r.homeScore),awayScore:Number(r.awayScore),scoreSource:'HE directe'}:{})};
+    });
+  }
   async function loadData(force=false) {
     const F=window.ZonaOKFederacions,mode=F?.mode||'cat';
     const espPromise=mode==='cat'?Promise.resolve(null):F.load('agenda',force);
+    const livePromise=mode==='cat'?Promise.resolve(null):F.load('directe',force);
     if(mode==='esp'){
-      const he=await espPromise;if(!he)throw Error('No s’ha pogut llegir el calendari HE.');
+      const [he,livePacket]=await Promise.all([espPromise,livePromise]);if(!he)throw Error('No s’ha pogut llegir el calendari HE.');
       publishedAt=he.reconciledAt||he.capturedAt||'';
-      return {__all:true,rows:he.rows,agendaRows:he.rows};
+      return {__all:true,rows:mergeHELive(he.rows,livePacket),agendaRows:he.rows};
     }
-    const [packet]=await Promise.all([typeof window.ZonaOKReadAgendaPacket==='function'?window.ZonaOKReadAgendaPacket(force):readJson('zonaok-tots-agenda.json'),espPromise]);
+    const [packet,,livePacket]=await Promise.all([typeof window.ZonaOKReadAgendaPacket==='function'?window.ZonaOKReadAgendaPacket(force):readJson('zonaok-tots-agenda.json'),espPromise,livePromise]);
     if(packet?.schema!=='zonaok-all-v1'||packet?.kind!=='agenda'||!Array.isArray(packet.rows)||!packet.rows.length)throw Error('L’agenda total no té el format esperat.');
     publishedAt=packet.capturedAt||packet.publishedAt||'';
-    const rows=F?.agendaRows(packet.rows,mode)||packet.rows;
+    const rows=mergeHELive(F?.agendaRows(packet.rows,mode)||packet.rows,livePacket);
     return {__all:true,rows,agendaRows:rows};
   }
 
@@ -404,15 +422,16 @@
     const time = make('strong', 'zok-recent-time', row.time);
     const date = make('small', 'zok-recent-day', prettyDate(row.iso));
     top.append(category, time, date);
-    const liveActa=activePeriod==='live' && isNacional(row);
+    const heLive=activePeriod==='live'&&row.federation==='HE';
+    const liveActa=activePeriod==='live' && (isNacional(row)||heLive);
     const nacionalLeague=norm(row.competition)==='NACIONAL CATALANA MASCULINA'?'4774':norm(row.competition)==='NACIONAL CATALANA FEMENINA'?'4775':'';
     const actaUrl=recentActaUrl(row)||(liveActa&&nacionalLeague?window.ZonaOKActes?.url(row,nacionalLeague)||'':'');
     const heActa=row.federation==='HE'&&heActaKeys.has(heActaKey(row));
-    if(heActa || actaUrl || (liveActa&&nacionalLeague)){
-      const acta=make('button','zok-recent-acta'+(heActa?' zok-recent-acta-he':liveActa?' zok-recent-acta-live':''),liveActa?'ACTA':'Acta');
+    if(heLive || heActa || actaUrl || (liveActa&&nacionalLeague)){
+      const acta=make('button','zok-recent-acta'+(liveActa?' zok-recent-acta-live':heActa?' zok-recent-acta-he':''),liveActa?'ACTA':'Acta');
       acta.type='button';
       acta.setAttribute('aria-label',liveActa?'Obrir les incidències del partit a ZonaOK':'Veure la fitxa i l’acta del partit');
-      acta.onclick=()=>{if(heActa){window.ZonaOKActaFitxa?.open(row);return;}if(liveActa){if(!window.ZonaOKLiveIncidents?.open(row,actaUrl,nacionalLeague))window.ZonaOKOpenLiveIncidents?.(row,actaUrl,nacionalLeague);}else window.ZonaOKActaFitxa.open(row,actaUrl);};
+      acta.onclick=()=>{if(heLive){window.ZonaOKLiveIncidents?.open(row,'',row.leagueId);return;}if(heActa){window.ZonaOKActaFitxa?.open(row);return;}if(liveActa){if(!window.ZonaOKLiveIncidents?.open(row,actaUrl,nacionalLeague))window.ZonaOKOpenLiveIncidents?.(row,actaUrl,nacionalLeague);}else window.ZonaOKActaFitxa.open(row,actaUrl);};
       top.append(acta);
     }
 
@@ -430,7 +449,7 @@
       const dot=make('span','zok-live-dot');
       dot.setAttribute('aria-hidden','true');
       label.append(dot,make('span','',confirmed?'LIVE':'En joc'));
-      label.title=confirmed?(liveScore?'Marcador provisional de FECAPA':'Partit en directe'):'Hora d’inici prevista · pendent de confirmar';
+      label.title=confirmed?(liveScore?'Marcador provisional de '+(row.federation==='HE'?'RFEP':'FECAPA'):'Partit en directe'):'Hora d’inici prevista · pendent de confirmar';
       label.setAttribute('aria-label',label.title);
       center.append(label);
     }
@@ -738,7 +757,7 @@
     clubFilter.addEventListener('input', () => { updateCategoryOptions(); renderCards(); });
   }
 
-  if(typeof module!=='undefined'&&module.exports){module.exports={rowsInPeriod,mergeLiveIds,categoryChoices,categoryMatches};return}
+  if(typeof module!=='undefined'&&module.exports){module.exports={rowsInPeriod,mergeHELive,mergeLiveIds,categoryChoices,categoryMatches};return}
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', install, {once: true});
   else install();
 })();

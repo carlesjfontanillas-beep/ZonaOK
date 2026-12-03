@@ -59,7 +59,7 @@ function open(row,url){
  const close=button('×',()=>d.close(),'zok-af-close');close.setAttribute('aria-label','Tancar acta');head.append(label);if(!isHE)head.append(official);head.append(close);
  const body=el('div','zok-af-body'),top=el('div','zok-af-top'),tabs=el('div','zok-af-tabs'),content=el('div','zok-af-content');body.append(top,tabs,content);d.append(head,body);document.body.append(d);
  let current='Resum',loading=true,model=isHE?heMatchData(id,row,null):matchData(id,row,null,null,null),archive=null,archiveState='idle';
- const hasTimeline=!isHE&&['4774','4775'].includes(id.leagueId);
+ const hasTimeline=isHE||['4774','4775'].includes(id.leagueId);
  function loadTimeline(){if(!hasTimeline||archiveState==='loading'||!root.ZonaOKLiveIncidents?.readArchive)return;archiveState='loading';root.ZonaOKLiveIncidents.readArchive(model.fixture,id.leagueId,id.matchId).then(result=>{archive=result;archiveState='ready';}).catch(()=>{archiveState='error';}).finally(()=>{if(d.open&&current==='Incidències')render()});}
  const names=['Resum','Jugadors','Incidències','Arbitratge'];const controls=names.map(n=>button(n,()=>{current=n;if(n==='Incidències')loadTimeline();render()},''));
  tabs.append(...controls);
@@ -97,7 +97,7 @@ function open(row,url){
   }else if(current==='Incidències'){
    if(hasTimeline){
     const title=el('h3','','Cronologia del partit');content.append(title);
-    if(archive){const at=new Date(archive.observedAt);content.append(el('p','zok-af-muted','Última lectura FECAPA: '+(isNaN(at.getTime())?'—':at.toLocaleString('ca-ES',{timeZone:'Europe/Madrid',dateStyle:'short',timeStyle:'short'}))+' · '+(archive.incidents?.length||0)+' incidències registrades.'));const timeline=el('div','zok-li-list');content.append(timeline);root.ZonaOKLiveIncidents?.renderTimeline(timeline,archive,f);if(!archive.incidents?.length)content.append(el('p','zok-af-muted','No hi ha incidències detallades en la lectura conservada.'));}
+    if(archive){const at=new Date(archive.observedAt);content.append(el('p','zok-af-muted','Última lectura '+(isHE?'RFEP':'FECAPA')+': '+(isNaN(at.getTime())?'—':at.toLocaleString('ca-ES',{timeZone:'Europe/Madrid',dateStyle:'short',timeStyle:'short'}))+' · '+(archive.incidents?.length||0)+' incidències registrades.'));const timeline=el('div','zok-li-list');content.append(timeline);root.ZonaOKLiveIncidents?.renderTimeline(timeline,archive,f);if(!archive.incidents?.length)content.append(el('p','zok-af-muted','No hi ha incidències detallades en la lectura conservada.'));}
     else content.append(el('p','zok-af-muted',archiveState==='loading'?'Carregant l’historial del directe…':archiveState==='error'?'No s’ha pogut llegir l’historial del directe.':'No hi ha historial del directe guardat per a aquest partit.'));
    }
    content.append(el('h3','',hasTimeline?'Resum de l’acta oficial':'Gols, targetes i faltes'));

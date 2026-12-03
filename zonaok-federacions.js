@@ -14,7 +14,7 @@ const allowRow=(r,mode=current)=>mode==='esp'?he(r):mode==='cat'?isCat(r):he(r)|
 function teamAllowed(id,mode=current){return mode==='all'||(mode==='esp'?isState(String(id).split('|').slice(2).join(' ')):!isState(String(id).split('|').slice(2).join(' ')));}
 function clubAllowed(name,mode=current,raw=[]){if(mode==='all')return true;const n=norm(name);const match=t=>{const k=norm(t);return k&&(k===n||k.startsWith(n+' ')||n.startsWith(k+' ')||(/^(?:BARCA|FC BARCELONA)$/.test(n)&&/^(?:BAR|BARCA|FC BARCELONA)(?: |$)/.test(k))||(/^(?:CP )?SANT CELONI$/.test(n)&&/^CPSC(?:[AB]| [AB])?$/.test(k)))};if(mode==='esp'){const p=cache.get('classificacions');return Object.values(p?.competitions||{}).some(g=>g.standings.some(r=>match(r.team)))||(cache.get('agenda')?.rows||[]).some(r=>match(r.home)||match(r.away));}return !raw.length||raw.some(r=>isCat(r)&&(match(r.home)||match(r.away)));}
 const cache=new Map(),pending=new Map(),failures=new Set();
-const kinds=['agenda','classificacions','jugadors-parcial','actes-parcials','clubs','resultats'];
+const kinds=['agenda','classificacions','jugadors-parcial','actes-parcials','clubs','resultats','directe'];
 const stamp=p=>p?.capturedAt||p?.reconciledAt||'';
 function fixtureRows(p){
  const seen=new Set(),out=[];
@@ -25,7 +25,7 @@ function fixtureRows(p){
   const key=id?league+'|'+id:[raw.iso,time,norm(raw.competition),norm(raw.home),norm(raw.away)].join('|');
   if(seen.has(key))continue;seen.add(key);
   const score=v=>v==null||v===''||!Number.isInteger(Number(v))||Number(v)<0?null:Number(v);
-  out.push({...raw,federation:'HE',source:'HE',competition:clean(raw.competition),home:clean(raw.home),away:clean(raw.away),time,officialMatchId:String(raw.matchId||''),matchId:id,id,leagueId:league,league,actaUrl:'',capturedAt:stamp(p),scoreSource:'HE',homeScore:score(raw.homeScore),awayScore:score(raw.awayScore),status:/^(?:FINAL|FINALIZADO|FINALITZAT|AJORNAT|APLAZADO|CANCELADO|SUSPENDIDO)$/i.test(String(raw.status))?String(raw.status):''});
+  out.push({...raw,federation:'HE',source:'HE',competition:clean(raw.competition),home:clean(raw.home),away:clean(raw.away),time,officialMatchId:String(raw.matchId||''),matchId:id,id,leagueId:league,league,actaUrl:'',capturedAt:stamp(p),scoreSource:'HE',homeScore:score(raw.homeScore),awayScore:score(raw.awayScore),status:/^(?:FINAL|FINALIZADO|FINALITZAT|AJORNAT|APLAZADO|CANCELADO|SUSPENDIDO|EN JOC|EN DIRECTE|LIVE|IN PROGRESS|PLAYING|DESCANS|PRIMERA PART|SEGONA PART|EN JUEGO|EN CURSO|DESCANSO|PRIMER TIEMPO|SEGUNDO TIEMPO)$/i.test(String(raw.status))?String(raw.status):''});
  }
  return out;
 }
