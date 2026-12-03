@@ -104,6 +104,9 @@ def candidates(catalog, *, now=None, verified_idp=None):
         rows.append(row)
     for row in rows:
         fixture = {k: row.get(k, "") for k in ("iso", "time", "competition", "home", "away", "leagueId", "matchId", "homeLogo", "awayLogo", "round", "actaUrl")}
+        # The Worker filters live candidates by category; FECAPA may only provide competition.
+        fixture["category"] = row.get("category") or row.get("competition") or ""
+        fixture["group"] = row.get("group") or row.get("round") or ""
         ident = internal_match_id(catalog.get("season", ""), fixture)
         pair = (str(row.get("leagueId") or ""), str(row.get("matchId") or ""))
         if all(pair): official[pair] += 1
