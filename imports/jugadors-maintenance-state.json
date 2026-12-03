@@ -433152,7 +433152,7 @@
     "4779|148201": {
       "status": "pending",
       "fingerprint": "[4,5,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148201\"]",
-      "checkedAt": "2026-12-03T20:36:22.323939+00:00",
+      "checkedAt": "2026-12-03T21:47:35.788649+00:00",
       "statsAttemptRevision": 4
     },
     "4779|148202": {
@@ -433311,7 +433311,7 @@
     "4779|148204": {
       "status": "pending",
       "fingerprint": "[1,10,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148204\"]",
-      "checkedAt": "2026-12-03T20:36:30.410329+00:00",
+      "checkedAt": "2026-12-03T21:47:43.554430+00:00",
       "statsAttemptRevision": 4,
       "details": {
         "source": "FECAPA",
@@ -480930,6 +480930,230 @@
           {
             "period": "TOTAL",
             "score": "3-2",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4785|150555": {
+      "status": "verified",
+      "fingerprint": "[2,6,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar&partido=150555\"]",
+      "checkedAt": "2026-12-03T21:47:35.788620+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "2",
+            "away": "6"
+          },
+          "FALTES": {
+            "home": "10",
+            "away": "10"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "1"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 10,
+          "away": 10
+        },
+        "header": {
+          "competition": "JUVENIL PLATA 3",
+          "season": "2026/2027",
+          "venue": "CH MATARO",
+          "dateTime": "03/12/2026 - 20:30",
+          "round": "JORNADA 10",
+          "referee1": "CASABELLA JIMÉNEZ, ORIOL",
+          "timekeeper": "GRACIA SANCHEZ, XAVIER",
+          "rinkDelegate": "GRACIA SANCHEZ, XAVIER"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "VILAMAJÓ MUÑOZ, ORIOL"
+            },
+            {
+              "role": "Delegat",
+              "name": "BERMÚDEZ ORDOÑEZ, PEDRO"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "LÓPEZ PAGÈS, IU"
+            },
+            {
+              "role": "Delegat",
+              "name": "CONTRERAS BARAJAS, PEDRO MANUEL"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "2-6",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4784|151337": {
+      "status": "verified",
+      "fingerprint": "[6,1,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151337\"]",
+      "checkedAt": "2026-12-03T21:46:54.615381+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "6",
+            "away": "1"
+          },
+          "FALTES": {
+            "home": "5",
+            "away": "12"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "2"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 5,
+          "away": 12
+        },
+        "header": {
+          "competition": "JUVENIL OR 1",
+          "season": "2026/2027",
+          "venue": "CLUB ESPORTIU NOIA",
+          "dateTime": "03/12/2026 - 20:45",
+          "round": "JORNADA 11",
+          "referee1": "PARELLADA PLANS, BERNAT",
+          "rinkDelegate": "DUBUISSON, CLEMENT"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "BRICHS ROVIRA, XAVIER"
+            },
+            {
+              "role": "Delegat",
+              "name": "PUJADAS BAQUES, JORDI"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "POZO GOMEZ, CRISTIAN"
+            },
+            {
+              "role": "Delegat",
+              "name": "DÍAZ SALGADO, JOSÉ ÁNGEL"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "6-1",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4781|153208": {
+      "status": "verified",
+      "fingerprint": "[1,9,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153208\"]",
+      "checkedAt": "2026-12-03T21:46:54.607382+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "1",
+            "away": "9"
+          },
+          "FALTES": {
+            "home": "4",
+            "away": "8"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 4,
+          "away": 8
+        },
+        "header": {
+          "competition": "3ª CATALANA GRUP A",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ MUNICIPAL D ESPORTS SABADELL",
+          "dateTime": "03/12/2026 - 20:45",
+          "round": "JORNADA 11",
+          "referee1": "GORINA BAIL, GERARD",
+          "timekeeper": "CAZORLA RODIGUEZ, ANTONIO JOSE",
+          "rinkDelegate": "PUIG VISZCARRO,JORDI"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "ESTEVE CASABLANCAS, JOAN"
+            },
+            {
+              "role": "Delegat",
+              "name": "RUBIO CASALS, RUBEN"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "CASADEMONT ULLÉS, MARC"
+            },
+            {
+              "role": "Delegat",
+              "name": "SURU VIDAL, MARC"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "1-9",
             "fouls": "0-0"
           }
         ],
