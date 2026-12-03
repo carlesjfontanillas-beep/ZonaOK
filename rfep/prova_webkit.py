@@ -171,8 +171,8 @@ async def roster(p):
     packet('equips',teams)
     return {'players':len(r['rows']),'teamsDiscovered':len(teams),'headers':r.get('headerCounts')}
 
-async def profile(p):
-    args={'league':LEAGUE,'team':TEAM,'season':SEASON,'competitionName':'OK LIGA MASCULINA' if LEAGUE=='3568' else ''}
+async def profile(p,competition_name=None):
+    args={'league':LEAGUE,'team':TEAM,'season':SEASON,'competitionName':competition_name or ('OK LIGA MASCULINA' if LEAGUE=='3568' else '')}
     js=adapt(players.PROFILE_DIAG)
     base=await stable(p,js,args,lambda x:x.get('ready'))
     scope=p.locator('.sidgad-player-overlay-shell:visible')
@@ -254,6 +254,17 @@ async def act(p):
         name=sorted(standings.norm(row.get('name')).split())
         candidates=[x for x in summary.get('rows',[]) if x.get('side')==row.get('side') and x.get('shirtNumber')==row.get('shirtNumber') and x.get('playerId') and sorted(standings.norm(x.get('name')).split())==name]
         if len(candidates)==1:row['playerId']=candidates[0]['playerId']
+    # Resolve duplicate shirt numbers only through independently matched
+    # unique player IDs in the already captured summary, never by shirt alone.
+    if not official.get('validated') and official.get('rows'):
+        from collections import Counter
+        rows=official['rows']
+        counts=Counter((r['side'],r['shirtNumber']) for r in rows)
+        duplicate=[r for r in rows if counts[r['side'],r['shirtNumber']]>1]
+        ids=[(r['side'],str(r['playerId'])) for r in rows if r.get('playerId')]
+        if duplicate and len(ids)==len(set(ids)) and all(str(r.get('playerId','')).isdigit() for r in duplicate) and {r['side'] for r in rows}=={'home','away'} and all(official.get('teams',{}).get(side,{}).get('name') and official.get('scoreCheck',{}).get(side,{}).get('matches') is True for side in ('home','away')):
+            official['validated']=True
+            official['validationNote']='Duplicate shirt number; distinct player IDs linked to summary.'
     guard(p)
     packet('actes',[{'matchId':MATCH,'summary':summary,'official':official,'video':video}])
     packet('incidencies-diagnostic',[{'matchId':MATCH,'summaryPanelFound':incidence.get('found',False),'parsedEvents':len(events),'officialTabFound':selected,'probe':{'tabs':probe.get('tabs'),'tables':probe.get('tables')}}])
