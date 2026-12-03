@@ -433152,7 +433152,7 @@
     "4779|148201": {
       "status": "pending",
       "fingerprint": "[4,5,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148201\"]",
-      "checkedAt": "2026-12-03T21:47:35.788649+00:00",
+      "checkedAt": "2026-12-03T22:32:28.455093+00:00",
       "statsAttemptRevision": 4
     },
     "4779|148202": {
@@ -433311,7 +433311,7 @@
     "4779|148204": {
       "status": "pending",
       "fingerprint": "[1,10,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148204\"]",
-      "checkedAt": "2026-12-03T21:47:43.554430+00:00",
+      "checkedAt": "2026-12-03T22:32:36.840177+00:00",
       "statsAttemptRevision": 4,
       "details": {
         "source": "FECAPA",
@@ -481154,6 +481154,190 @@
           {
             "period": "TOTAL",
             "score": "1-9",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "5046|163857": {
+      "status": "verified",
+      "fingerprint": "[4,2,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=5046&vista=calendar&partido=163857\"]",
+      "checkedAt": "2026-12-03T22:32:28.455076+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "4",
+            "away": "2"
+          },
+          "FALTES": {
+            "home": "8",
+            "away": "8"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 8,
+          "away": 8
+        },
+        "header": {
+          "competition": "LCV MÀSTER 50",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ D ESPORTS CAN VIOLÍ",
+          "dateTime": "03/12/2026 - 22:00",
+          "round": "JORNADA 9",
+          "referee1": "RIBÓ NAVARRO, JOSEP ANTONI"
+        },
+        "staff": {
+          "home": [],
+          "away": []
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "4-2",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4802|159441": {
+      "status": "verified",
+      "fingerprint": "[1,2,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4802&vista=calendar&partido=159441\"]",
+      "checkedAt": "2026-12-03T22:31:46.033288+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "1",
+            "away": "2"
+          },
+          "FALTES": {
+            "home": "3",
+            "away": "5"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 3,
+          "away": 5
+        },
+        "header": {
+          "competition": "FEM 15 OR",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ FOLGUEROLES LES ALZINES",
+          "dateTime": "03/12/2026 - 20:15",
+          "round": "JORNADA 11",
+          "referee1": "MONTOYA ROCA, IVETTE",
+          "rinkDelegate": "CUMINAL MALET, JOSEP"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "VILALTA SAÑAS, AINA"
+            },
+            {
+              "role": "Delegat",
+              "name": "MASOLIVER SOLDEVILA, MARTA"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "CARNE CIO, CARLES"
+            },
+            {
+              "role": "Delegat",
+              "name": "AUMATELL AULI, LAURA"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "1-2",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "5045|163707": {
+      "status": "verified",
+      "fingerprint": "[3,3,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=5045&vista=calendar&partido=163707\"]",
+      "checkedAt": "2026-12-03T22:31:46.039832+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "3",
+            "away": "3"
+          },
+          "FALTES": {
+            "home": "7",
+            "away": "7"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 7,
+          "away": 7
+        },
+        "header": {
+          "competition": "LCV GRUP A",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ MUNICIPAL D ESPORTS CORBERA",
+          "dateTime": "03/12/2026 - 22:00",
+          "round": "JORNADA 8",
+          "referee1": "LAPEDRIZA FERRAGUT, MIQUEL"
+        },
+        "staff": {
+          "home": [],
+          "away": []
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "3-3",
             "fouls": "0-0"
           }
         ],

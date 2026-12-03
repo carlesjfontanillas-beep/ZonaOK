@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-03T21:49:09Z",
+  "generatedAt": "2026-12-03T22:33:50Z",
   "source": "FECAPA-PLAYWRIGHT",
   "fixtures": [
     {
@@ -57244,6 +57244,15 @@
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4805&vista=calendar&partido=157568"
     },
     {
+      "league": "4802",
+      "id": "159441",
+      "iso": "2026-12-03",
+      "time": "20:15",
+      "home": "CLUB PATÍ RODA",
+      "away": "MARTINELIA MANLLEU A",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4802&vista=calendar&partido=159441"
+    },
+    {
       "league": "4785",
       "id": "150555",
       "iso": "2026-12-03",
@@ -57269,6 +57278,24 @@
       "home": "CE NOIA FREIXENET C",
       "away": "CLUB HOQUEI PRAT A",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151337"
+    },
+    {
+      "league": "5045",
+      "id": "163707",
+      "iso": "2026-12-03",
+      "time": "22:00",
+      "home": "CP CORBERA",
+      "away": "CE ARENYS DE MUNT",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=5045&vista=calendar&partido=163707"
+    },
+    {
+      "league": "5046",
+      "id": "163857",
+      "iso": "2026-12-03",
+      "time": "22:00",
+      "home": "UNIÓ ESPORTIVA LA GARRIGA +50",
+      "away": "FENIE ENERGIA CERDANYOLA CCH",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=5046&vista=calendar&partido=163857"
     }
   ]
 }
