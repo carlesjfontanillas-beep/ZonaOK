@@ -64,7 +64,10 @@ const catCache=new WeakMap();
 function catRows(raw){if(!catCache.has(raw))catCache.set(raw,raw.filter(isCat));return catCache.get(raw)}
 const agendaRows=(raw=[],mode=current)=>mode==='cat'?catRows(raw):[...(mode==='all'?catRows(raw):[]),...(cache.get('agenda')?.rows||[])];
 const standings=(raw={},mode=current)=>({...Object.fromEntries(mode==='esp'?[]:Object.entries(raw).filter(([,g])=>isCat(g))),...(mode==='cat'?{}:cache.get('classificacions')?.competitions||{})});
-function ready(force=false){return current==='cat'?Promise.resolve([]):Promise.all([load('agenda',force),load('classificacions',force)])}
+function heActaKey(r){const lid=String(r?.leagueId||r?.league||'').replace(/^HE:/,''),mid=String(r?.officialMatchId||r?.matchId||r?.id||'').replace(/^HE:/,'');return /^\d{3,10}$/.test(lid)&&/^\d{3,10}$/.test(mid)?lid+'|'+mid:'';}
+let actaPacket=null,actaKeys=new Set();
+function hasActa(r){if(!he(r))return false;const p=cache.get('actes-parcials');if(p!==actaPacket){actaPacket=p;actaKeys=new Set((p?.rows||[]).filter(a=>a.summaryRowCount>0||a.officialValidated===true).map(heActaKey).filter(Boolean));}const k=heActaKey(r);return !!k&&actaKeys.has(k);}
+function ready(force=false){return current==='cat'?Promise.resolve([]):Promise.all([load('agenda',force),load('classificacions',force),load('actes-parcials',force)])}
 function announce(){
  if(!notice)return;
  const p=cache.get('agenda'),s=cache.get('classificacions'),missing=failures.has('agenda')||failures.has('classificacions');
@@ -116,7 +119,7 @@ function markMatch(node,row,top,date){
  if(date)markFederation(node,row,date);
 }
 
-const api={federationCode,markFederation,markMatch,get mode(){return current},load,ready,refresh,agendaRows,standings,isState,isCat,he,allowRow,fixtureRows,standingsPacket,teamAllowed,clubAllowed,get(kind){return cache.get(kind)},failed:k=>failures.has(k)};
+const api={federationCode,markFederation,markMatch,hasActa,get mode(){return current},load,ready,refresh,agendaRows,standings,isState,isCat,he,allowRow,fixtureRows,standingsPacket,teamAllowed,clubAllowed,get(kind){return cache.get(kind)},failed:k=>failures.has(k)};
 window.ZonaOKFederacions=api;
 if(typeof module!=='undefined'&&module.exports){module.exports=api;return}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();

@@ -1,4 +1,4 @@
-/* ZonaOK Pronòstic v1 — exclusivament resultats FECAPA. */
+/* ZonaOK Pronòstic — fonts HC i HE independents. */
 (function(root){
 'use strict';
 const norm=x=>String(x??'').normalize('NFD').replace(/\p{M}/gu,'').toUpperCase().replace(/[^A-Z0-9]+/g,' ').trim();
@@ -114,11 +114,32 @@ function scorers(row,p,master,catalog){
  const H=side(h,p.lh,p.top[0].h),A=side(a,p.la,p.top[0].a);
  return {home:H.players,away:A.players,homeOther:H.otherGoals,awayOther:A.otherGoals};
 }
-const api={predict,pending,distribution,history,scorers,allocateGoals};
+const heLeague=r=>String(r?.leagueId||r?.league||'').replace(/^HE:/,'');
+function heResults(row,packet){if(packet?.source!=='RFEP'||!Array.isArray(packet.rows))return [];const lid=heLeague(row);if(!lid)return [];return packet.rows.filter(r=>heLeague(r)===lid&&!/EN JOC|EN DIRECTE|LIVE|EN JUEGO|EN CURSO|PLAYING|IN PROGRESS|DESCANS/.test(norm(r.status)));}
+function heScorers(row,p,packet){
+ const empty={home:[],away:[],homeOther:0,awayOther:0};
+ if(!['RFEP','RFEP-actes-calculat'].includes(packet?.source)||!Array.isArray(packet.rows)||!p.ok)return empty;
+ function side(team,expected,modal){
+  const players=new Map();
+  for(const r of packet.rows){
+   if(heLeague(r)!==heLeague(row)||norm(r.teamName)!==norm(team)||!r.playerId||!r.name||r.position==='goalkeeper')continue;
+   const id=String(r.playerId);if(!players.has(id))players.set(id,{id,name:r.name,acts:new Map()});
+   const q=players.get(id);
+   for(const a of r.matches||[]){const date=a.iso||a.date,g=a.stats?.goals;if(!a.matchId||!date||date>=p.cutoff||a.position!=='field'||!Number.isInteger(g)||g<0)continue;const k=String(a.matchId);if(!q.acts.has(k))q.acts.set(k,g);else if(q.acts.get(k)!==g)q.acts.set(k,null);}
+  }
+  const candidates=[...players.values()].map(q=>({id:q.id,name:q.name,goals:[...q.acts.values()].filter(Number.isInteger).reduce((s,g)=>s+g,0),played:[...q.acts.values()].filter(Number.isInteger).length})).filter(q=>q.goals>0&&q.played>0);
+  const total=candidates.reduce((s,q)=>s+q.goals,0);if(!total)return {players:[],otherGoals:modal};
+  for(const q of candidates){q.share=q.goals/(total+2);q.prob=1-Math.exp(-expected*q.share);}
+  const list=allocateGoals(candidates,modal).players.sort((a,b)=>b.predictedGoals-a.predictedGoals||b.prob-a.prob||a.name.localeCompare(b.name,'ca')).slice(0,8);
+  return {players:list,otherGoals:Math.max(0,modal-list.reduce((s,q)=>s+q.predictedGoals,0))};
+ }
+ const h=side(row.home,p.lh,p.top[0].h),a=side(row.away,p.la,p.top[0].a);return {home:h.players,away:a.players,homeOther:h.otherGoals,awayOther:a.otherGoals};
+}
+const api={predict,pending,distribution,history,scorers,allocateGoals,heResults,heScorers};
 if(typeof module!=='undefined'&&module.exports){module.exports=api;return}
 const el=(tag,cls,t)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(t!==undefined)n.textContent=t;return n};
 let dataPromise=null;
-function data(){if(Array.isArray(root.ZonaOKFullAgendaRows)&&root.ZonaOKFullAgendaRows.length)return Promise.resolve(root.ZonaOKFullAgendaRows);if(!dataPromise)dataPromise=fetch('zonaok-tots-agenda.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(x=>{if(!Array.isArray(x.rows))throw Error('Agenda');return x.rows}).catch(e=>{dataPromise=null;throw e});return dataPromise}
+function data(row){if(row?.federation==='HE')return fetch('esp/resultats.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Resultats HE');return r.json()}).then(p=>heResults(row,p));if(Array.isArray(root.ZonaOKFullAgendaRows)&&root.ZonaOKFullAgendaRows.length)return Promise.resolve(root.ZonaOKFullAgendaRows);if(!dataPromise)dataPromise=fetch('zonaok-tots-agenda.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(x=>{if(!Array.isArray(x.rows))throw Error('Agenda');return x.rows}).catch(e=>{dataPromise=null;throw e});return dataPromise}
 function pct(p){return (p*100).toLocaleString('ca-ES',{maximumFractionDigits:1})+'%'}
 function line(parent,label,value){const n=el('div','zok-af-event');n.append(el('span','zok-af-muted',label),el('strong','',value));parent.append(n)}
 function resultsChart(p){
@@ -170,8 +191,9 @@ function fitPrediction(d){
 }
 function renderScorers(host,row,p,d){
  host.append(el('p','zok-af-muted','Carregant golejadors…'));
- scorerData().then(([master,catalog])=>{
-  if(!d.open)return;const lists=scorers(row,p,master,catalog);host.replaceChildren();
+ const task=row.federation==='HE'?fetch('esp/fitxes-calculades.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Fitxes HE');return r.json()}).then(packet=>heScorers(row,p,packet)):scorerData().then(([master,catalog])=>scorers(row,p,master,catalog));
+ task.then(lists=>{
+  if(!d.open)return;host.replaceChildren();
   const max=Math.max(1,...lists.home.map(x=>x.predictedGoals),...lists.away.map(x=>x.predictedGoals),lists.homeOther,lists.awayOther);
   const label=n=>n===1?'1 gol':n+' gols';
   function bar(chart,name,goals,prob,first,compact){
@@ -202,19 +224,20 @@ function renderScorers(host,row,p,d){
  }).catch(()=>{if(d.open){host.replaceChildren(el('p','zok-af-muted','No s’han pogut carregar les estadístiques individuals.'));requestAnimationFrame(()=>fitPrediction(d))}});
 }
 function show(row,retro=false){
+ const source=row.federation==='HE'?'RFEP':'FECAPA';
  const d=el('dialog','zok-af-dialog zok-prediction-dialog');d.setAttribute('aria-label','Pronòstic ZonaOK');
- const head=el('header','zok-af-header'),title=el('div');title.append(el('small','','ZONAOK · FECAPA'),el('strong','','PRONÒSTIC DEL PARTIT'));const close=el('button','zok-af-close','×');close.type='button';close.setAttribute('aria-label','Tancar pronòstic');close.onclick=()=>d.close();head.append(title,close);
- const body=el('div','zok-af-body'),summary=el('div','zok-af-top'),content=el('div','zok-af-content');summary.append(el('h2','',row.competition||'Partit'),el('p','zok-af-muted',[row.iso,row.time].filter(Boolean).join(' · ')));body.append(summary,content);d.append(head,body);content.append(el('p','zok-af-muted','Calculant amb els resultats FECAPA…'));document.body.append(d);const resize=()=>requestAnimationFrame(()=>fitPrediction(d));window.addEventListener('resize',resize);window.visualViewport?.addEventListener('resize',resize);d.addEventListener('close',()=>{window.removeEventListener('resize',resize);window.visualViewport?.removeEventListener('resize',resize);d.remove()},{once:true});d.showModal();
- data().then(rows=>{if(!d.open)return;const p=predict(row,rows);content.replaceChildren();if(!p.ok){content.append(el('h3','','Pronòstic no disponible'),el('p','zok-af-muted','No hi ha prou dades disponibles per a aquest partit.'));return}
+ const head=el('header','zok-af-header'),title=el('div');title.append(el('small','','ZONAOK · '+(row.federation==='HE'?'HE':'FECAPA')),el('strong','','PRONÒSTIC DEL PARTIT'));const close=el('button','zok-af-close','×');close.type='button';close.setAttribute('aria-label','Tancar pronòstic');close.onclick=()=>d.close();head.append(title,close);
+ const body=el('div','zok-af-body'),summary=el('div','zok-af-top'),content=el('div','zok-af-content');summary.append(el('h2','',row.competition||'Partit'),el('p','zok-af-muted',[row.iso,row.time].filter(Boolean).join(' · ')));body.append(summary,content);d.append(head,body);content.append(el('p','zok-af-muted','Calculant amb els resultats '+source+'…'));document.body.append(d);const resize=()=>requestAnimationFrame(()=>fitPrediction(d));window.addEventListener('resize',resize);window.visualViewport?.addEventListener('resize',resize);d.addEventListener('close',()=>{window.removeEventListener('resize',resize);window.visualViewport?.removeEventListener('resize',resize);d.remove()},{once:true});d.showModal();
+ data(row).then(rows=>{if(!d.open)return;const p=predict(row,rows);content.replaceChildren();if(!p.ok){content.append(el('h3','','Pronòstic no disponible'),el('p','zok-af-muted','No hi ha prou dades disponibles per a aquest partit.'));return}
  const score=el('div','zok-af-score');score.append(el('strong','zok-af-team',row.home),el('b','',p.top[0].h+' : '+p.top[0].a),el('strong','zok-af-team',row.away));content.append(score,el('p','zok-af-muted','Marcador exacte més probable · '+pct(p.top[0].p)));
  const bar=el('div','zok-pred-bar');for(const [v,c] of [[p.home,'#53b58a'],[p.draw,'#fbc252'],[p.away,'#df777b']]){const n=el('span');n.style.width=v*100+'%';n.style.background=c;bar.append(n)}content.append(bar);
  const grid=el('div','zok-pred-probs');for(const [label,v] of [['Victòria local',p.home],['Empat',p.draw],['Victòria visitant',p.away]]){const n=el('div','zok-af-metric');n.append(el('b','',pct(v)),el('small','',label));grid.append(n)}content.append(grid);
  content.append(el('h3','','Marcadors més probables'),resultsChart(p));
  const scorersHost=el('div','zok-pred-scorers');content.append(el('h3','','Golejadors més probables'),scorersHost);renderScorers(scorersHost,row,p,d);
- if(retro&&scored(row))line(content,'Resultat real FECAPA',row.homeScore+' : '+row.awayScore);
- content.append(el('p','zok-af-muted',(retro?'Estimació retrospectiva, no arxivada abans del partit. ':'')+'Pronòstic orientatiu · FECAPA. Probabilitats no calibrades.'));
+ if(retro&&scored(row))line(content,'Resultat real '+source,row.homeScore+' : '+row.awayScore);
+ content.append(el('p','zok-af-muted',(retro?'Estimació retrospectiva, no arxivada abans del partit. ':'')+'Pronòstic orientatiu · '+source+'. Probabilitats no calibrades.'));
  requestAnimationFrame(()=>fitPrediction(d));
- }).catch(()=>{if(d.open)content.replaceChildren(el('p','zok-af-muted','No s’han pogut carregar les dades de FECAPA. Torna-ho a provar.'))});
+ }).catch(()=>{if(d.open)content.replaceChildren(el('p','zok-af-muted','No s’han pogut carregar les dades de '+source+'. Torna-ho a provar.'))});
 }
 function button(row){const b=el('button','zok-acta-action zok-prediction-action','▥ Pronòstic');b.type='button';b.setAttribute('aria-label','Pronòstic de '+row.home+' contra '+row.away);b.onclick=e=>{e.stopPropagation();show(row)};return b}
 root.ZonaOKPrediction={...api,show,button};
