@@ -1,0 +1,49 @@
+"""Offline scheduler and merge tests. Never contacts RFEP."""
+import copy
+from datetime import datetime
+from auto_he_plan import *
+from auto_he import merge_live,merge_calendar
+now=datetime(2026,12,5,16,30,tzinfo=MADRID)
+f={'leagueId':'3568','competition':'OK LIGA MASCULINA','home':'TEAM A','away':'TEAM B','iso':'2026-12-05','time':'17:00','matchId':'','homeScore':None,'awayScore':None,'status':'','scheduleConfirmed':True}
+def packet(rows):return {'source':'RFEP','rows':rows}
+d={n:packet([]) for n in ('agenda','resultats','directe','actes','incidencies','clubs','plantilles','jugadors-parcial','estadistiques')}
+d['agenda']=packet([f]+[{**f,'leagueId':lid,'competition':'League '+lid,'iso':'2026-12-20'} for lid in LEAGUES if lid!='3568'])
+d['clubs']=packet([{'leagueId':'3568','team':'TEAM A','teamId':'1','shortTeam':'AA'},{'leagueId':'3568','team':'TEAM B','teamId':'2','shortTeam':'BB'}])
+assert active_window(f,now)
+assert not active_window(f,now-timedelta(minutes=1))
+assert active_window(f,now+timedelta(minutes=195))
+assert not active_window(f,now+timedelta(minutes=196))
+assert not active_window({**f,'scheduleConfirmed':False},now)
+s=new_state({'deniedResponses':[{'status':403}]})
+plan('directe',d,s,now)
+assert len(s['pending'])==1 and next_task(s) is None
+s['accessHold']=False
+assert next_task(s)[0]=='live:all'
+plan('agenda',d,s,now)
+assert len(s['pending'])==10 and next_task(s)[0]=='live:all'
+plan('agenda',d,s,now)
+assert len(s['pending'])==10
+r={**f,'home':'AA','away':'BB','matchId':'12345','homeScore':0,'awayScore':0,'status':'PREVIA'}
+merge_live(d,{'rows':[r],'errors':[]})
+assert not d['resultats']['rows'] and d['directe']['rows'][0]['homeScore'] is None
+merge_live(d,{'rows':[{**r,'status':'EN JOC','homeScore':2,'awayScore':1}],'errors':[]})
+assert not d['resultats']['rows'] and d['directe']['rows'][0]['homeScore']==2
+merge_live(d,{'rows':[{**r,'status':'FINAL','homeScore':4,'awayScore':2}],'errors':[]})
+assert len(d['resultats']['rows'])==1 and d['resultats']['rows'][0]['matchId']=='12345'
+assert d['agenda']['rows'][0]['matchId']==''
+s=new_state({})
+plan('flash',d,s,now)
+assert next_task(s)[0]=='acta:3568:12345'
+s['pending']['acta:3568:12345']['attempts']=MAX_ATTEMPTS
+assert next_task(s) is None
+s['accessHold']=True
+plan('cycle',d,s,now)
+assert next_task(s) is None
+before=copy.deepcopy(d)
+try:merge_calendar(d,'3568',{'rows':[],'discarded':[]},now)
+except ValueError:pass
+else:raise AssertionError('Incomplete calendar accepted')
+assert d==before
+merge_calendar(d,'3568',{'rows':[{**f,'matchId':'12345','homeScore':4,'awayScore':2,'status':'FINAL','iso':'2026-12-05','time':'17:00'}]},now)
+assert len(d['resultats']['rows'])==1 and d['agenda']['rows'][-1]['matchId']=='12345'
+print('HE: finestres, prioritats, denegació, deduplicació, marcadors de prèvia/en joc/final i calendari validats offline.')
