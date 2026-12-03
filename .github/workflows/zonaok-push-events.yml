@@ -41,7 +41,7 @@ on:
     - cron: '0 6 * * *'
       timezone: Europe/Madrid
     # Poll every five minutes; the schedule gate runs the full detector only near matches.
-    - cron: '*/5 * * * *'
+    - cron: '1-59/5 * * * *'
       timezone: Europe/Madrid
 
 permissions:
