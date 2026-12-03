@@ -1,0 +1,41 @@
+name: "ZonaOK - HE publicar dades recuperades"
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/zonaok-he-publicar-recuperades.yml'
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: he-publicar-recuperades
+  cancel-in-progress: false
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recuperar les captures ja disponibles
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh run download 46982593251 --repo "$GITHUB_REPOSITORY" -n zonaok-rfep-completacio-3568 -D "$RUNNER_TEMP/he-masculina"
+          gh run download 47050310195 --repo "$GITHUB_REPOSITORY" -n zonaok-rfep-altres-competicions -D "$RUNNER_TEMP/he-altres"
+      - name: Validar i publicar els JSON que llegeix ZonaOK
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            python rfep/publicar_recuperades_he.py "$RUNNER_TEMP/he-masculina" "$RUNNER_TEMP/he-altres" esp
+            git add esp/agenda.json esp/resultats.json esp/classificacions.json esp/clubs.json esp/jugadors-parcial.json esp/actes-parcials.json
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m 'HE: publish validated additional competitions and player catalogue'
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1
