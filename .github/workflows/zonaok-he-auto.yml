@@ -9,7 +9,7 @@ on:
     inputs:
       mode:
         type: choice
-        options: [cycle, directe, flash, classificacions-live, agenda, actes, classificacions, jugadors, weekend, continue]
+        options: [cycle, directe, flash, classificacions-live, agenda, actes, classificacions, jugadors, weekend, continue, retry-stats]
         default: cycle
       confirm_access_restored:
         description: 'Només marcar si RFEP ha confirmat que l’accés autoritzat torna a estar disponible'
@@ -58,12 +58,14 @@ jobs:
         run: |
           python -m py_compile rfep/auto_he_plan.py rfep/auto_he.py rfep/reconstruir_fitxes_he.py
           python rfep/test_auto_he.py
+          python rfep/test_estadistiques.py
           python rfep/auto_he.py validate
       - name: Planificar cicle i comprovar autorització d'accés
         id: gate
         run: |
           set -euo pipefail
           mode="$REQUEST_MODE"
+          if [[ "$EVENT" == push ]]; then mode=retry-stats; fi
           if [[ "$EVENT" == schedule ]]; then
             case "$CRON" in
               '2,12,22,32,42,52 * * * *') mode=directe ;;

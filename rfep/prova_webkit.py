@@ -277,7 +277,7 @@ async def statistics(p):
     from estadistiques_rfep import JS_SCORERS
     r=await stable(p,JS_SCORERS,{'league':LEAGUE,'season':SEASON},lambda x:bool(x.get('rows')))
     guard(p)
-    packet('estadistiques',r['rows'],validated=r['validated'],headers=r['headers'],invalid=r['invalid'],duplicates=r['duplicates'],inactiveRows=r.get('inactiveRows',0),rejected=r.get('rejected',[]))
+    packet('estadistiques',r['rows'],validated=r['validated'],headers=r['headers'],missingColumns=r.get('missingColumns',[]),invalid=r['invalid'],duplicates=r['duplicates'],inactiveRows=r.get('inactiveRows',0),rejected=r.get('rejected',[]))
     return {'tables':r['tableCount'],'playerRows':len(r['rows']),'validated':r['validated'],'invalid':r['invalid'],'duplicates':r['duplicates']}
 
 STAGES=[

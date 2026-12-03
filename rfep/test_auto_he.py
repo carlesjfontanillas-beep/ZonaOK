@@ -46,4 +46,11 @@ else:raise AssertionError('Incomplete calendar accepted')
 assert d==before
 merge_calendar(d,'3568',{'rows':[{**f,'matchId':'12345','homeScore':4,'awayScore':2,'status':'FINAL','iso':'2026-12-05','time':'17:00'}]},now)
 assert len(d['resultats']['rows'])==1 and d['agenda']['rows'][-1]['matchId']=='12345'
-print('HE: finestres, prioritats, denegació, deduplicació, marcadors de prèvia/en joc/final i calendari validats offline.')
+s=new_state({});s['failed']=[{'task':'stats:3592','error':'partial','at':(now-timedelta(hours=7)).isoformat()},{'task':'acta:3568:12345','error':'pending','at':(now-timedelta(hours=1)).isoformat()}]
+s['statsFingerprints']={l:fingerprint([r for r in d['resultats']['rows'] if r['leagueId']==l]) for l in LEAGUES}
+s['statsMissingColumns']={'3571':['RJ']}
+plan('jugadors',d,s,now)
+assert 'stats:3592' in s['pending'] and 'stats:3571' in s['pending'] and 'acta:3568:12345' not in s['pending']
+s=new_state({});s['failed']=[{'task':'stats:3593','error':'old schema','at':now.isoformat()}]
+plan('retry-stats',d,s,now);assert list(s['pending'])==['stats:3593']
+print('HE: finestres, prioritats, denegació, deduplicació, marcadors, calendari i recuperació validats offline.')

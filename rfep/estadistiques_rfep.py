@@ -5,11 +5,13 @@ JS_SCORERS=r"""({league,season})=>{
  const vis=e=>!!e&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden';
  const tables=[...document.querySelectorAll('table.sidgad-stats-tabla')].filter(vis);
  const expected=['RK','JUGADOR','EQUIPO','PJ','G','G/PJ','AS','FD','FD%','PE','PE%','AZ','RJ'];
+ const required=['RK','JUGADOR','EQUIPO','PJ','G'];
  const supported=tables.map(tb=>({tb,headers:[...(tb.querySelector('thead tr:last-child')?.cells||[])].map(c=>norm(t(c)))}))
-  .filter(x=>x.headers.length===expected.length&&expected.every(k=>x.headers.filter(h=>h===k).length===1));
- const result={rows:[],invalid:0,duplicates:0,inactiveRows:0,rejected:[],headers:supported.map(x=>x.headers),tableCount:tables.length,validated:false};
+  .filter(x=>required.every(k=>x.headers.includes(k))&&x.headers.every(k=>expected.includes(k))&&new Set(x.headers).size===x.headers.length);
+ const result={rows:[],invalid:0,duplicates:0,inactiveRows:0,rejected:[],headers:supported.map(x=>x.headers),missingColumns:[],tableCount:tables.length,validated:false};
  if(supported.length!==1)return result;
  const {tb,headers}=supported[0],idx=k=>headers.indexOf(k),seen=new Set();
+ result.missingColumns=expected.filter(k=>!headers.includes(k));
  const urlId=(a,key)=>{
    try{const u=new URL(a?.getAttribute('href')||'',document.baseURI);
      if(u.protocol!=='https:'||!/^(?:www\.)?hockeypatines\.fep\.es$/i.test(u.hostname)||u.searchParams.get('liga')!==String(league)||u.searchParams.get('vista')!=='estadisticas'||(u.searchParams.has('s')&&u.searchParams.get('s')!==String(season)))return null;
@@ -34,7 +36,7 @@ JS_SCORERS=r"""({league,season})=>{
    if(inactive)result.inactiveRows++;
    const key=playerId+':'+teamId;
    if(seen.has(key)){result.duplicates++;continue;}seen.add(key);
-   const item={playerId,teamId,leagueId:String(league),name:t(pa),shortTeam:t(ta),rank,played,goals,goalsPerGame:dec(raw['G/PJ']),assists:int(raw.AS),directFreeHits:ratio(raw.FD),directFreeHitPct:dec(raw['FD%']),penalties:ratio(raw.PE),penaltyPct:dec(raw['PE%']),blueCards:int(raw.AZ),redCards:int(raw.RJ),rawFields:Object.fromEntries(expected.filter(k=>!['JUGADOR','EQUIPO'].includes(k)).map(k=>[k,raw[k]]))};
+   const item={playerId,teamId,leagueId:String(league),name:t(pa),shortTeam:t(ta),rank,played,goals,goalsPerGame:dec(raw['G/PJ']),assists:int(raw.AS),directFreeHits:ratio(raw.FD),directFreeHitPct:dec(raw['FD%']),penalties:ratio(raw.PE),penaltyPct:dec(raw['PE%']),blueCards:int(raw.AZ),redCards:int(raw.RJ),rawFields:Object.fromEntries(headers.filter(k=>!['JUGADOR','EQUIPO'].includes(k)).map(k=>[k,raw[k]]))};
    try{const src=ta.querySelector('img[src]')?.getAttribute('src');const u=new URL(src||'',document.baseURI);if(u.protocol==='https:'&&u.hostname==='sidgad.cloud'&&/^\/rfep\/images\/logos_clubes\/[a-z0-9][a-z0-9_-]*\.(?:png|gif)$/i.test(u.pathname))item.teamLogo=u.href;}catch{}
    result.rows.push(item);
  }

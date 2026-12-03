@@ -219,10 +219,24 @@ async def capture(d,s,task):
             await pilot.statistics(p)
             raw=json.loads((pilot.OUT/'rfep-estadistiques.json').read_text())
             old={pkey(r):r for r in d['jugadors-parcial']['rows']}
-            rr=raw['rows'];assert raw.get('validated') and rr and all(pkey(r) in old and namekey(r['name'])==namekey(old[pkey(r)]['name']) for r in rr),'Ranking identities incomplete'
-            # Official ranking is retained as a separate source; missing values stay null.
-            replace_rows(d,'estadistiques',[{**r,'capturedAt':r.get('capturedAt') or d['estadistiques'].get('capturedAt')} for r in d['estadistiques']['rows'] if key(r['leagueId'])!=lid]+[{**sel(r,'leagueId playerId teamId name shortTeam rank played goals goalsPerGame assists directFreeHits directFreeHitPct penalties penaltyPct blueCards redCards teamLogo'),'capturedAt':STAMP} for r in rr])
-            s['statsFingerprints'][lid]=fingerprint(league_rows(d,'resultats',lid))
+            rr=raw['rows'];assert rr and not raw.get('duplicates'),'Empty or ambiguous ranking'
+            verified=[r for r in rr if key(r['leagueId'])==lid and pkey(r) in old and namekey(r['name'])==namekey(old[pkey(r)]['name'])]
+            assert verified,'Ranking identities incomplete'
+            partial=not raw.get('validated') or len(verified)!=len(rr)
+            # Keep the last known verified rows when the new snapshot is partial.
+            # Optional missing columns are not zeros and do not invalidate other fields.
+            incoming=[{**sel(r,'leagueId playerId teamId name shortTeam rank played goals goalsPerGame assists directFreeHits directFreeHitPct penalties penaltyPct blueCards redCards teamLogo'),'capturedAt':STAMP} for r in verified]
+            prior={pkey(r):{**r,'capturedAt':r.get('capturedAt') or d['estadistiques'].get('capturedAt')} for r in d['estadistiques']['rows'] if partial or key(r['leagueId'])!=lid}
+            prior.update({pkey(r):r for r in incoming})
+            replace_rows(d,'estadistiques',list(prior.values()))
+            missing=raw.get('missingColumns',[])
+            s.setdefault('statsMissingColumns',{})[lid]=missing
+            k='stats:'+lid
+            s['failed']=[f for f in s.get('failed',[]) if f.get('task')!=k]
+            if partial:
+                s['failed'].append({'task':k,'error':'Partial ranking: '+str(len(verified))+' verified rows; retry at later checkpoint','at':STAMP})
+                s['statsFingerprints'].pop(lid,None)
+            else:s['statsFingerprints'][lid]=fingerprint(league_rows(d,'resultats',lid))
         elif kind=='teams':
             rr=await pilot.stable(p,players.DISCOVER,{'league':lid,'season':pilot.SEASON},lambda x:bool(x))
             old=clubmap(d,lid);m={}
@@ -291,6 +305,7 @@ async def run():
                     if pilot.blocked:raise RuntimeError('RFEP access denied')
                     save_changed(work,before);d=work
                     s.update(st);s['pending'].pop(k,None)
+                    if task['kind']!='stats':s['failed']=[f for f in s.get('failed',[]) if f.get('task')!=k]
                     if task['kind'] in ('live','calendar'):
                         plan('flash',d,s,datetime.now(timezone.utc))
                         plan('classificacions-live',d,s,datetime.now(timezone.utc))

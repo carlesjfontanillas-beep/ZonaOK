@@ -41,11 +41,11 @@ def plan(mode,docs,state,now):
     def recent(r,days):
         try:return 0<=(now.date()-datetime.fromisoformat(r['iso']).date()).days<=days
         except (ValueError,KeyError,TypeError):return False
-    def add(kind,ident):
+    def add(kind,ident,force=False):
         k=kind+':'+ident
         # A failed parser gets at most two attempts per six-hour recovery window.
         # An access denial is a separate persistent hold and is never retried here.
-        for f in reversed(state.get('failed',[])):
+        for f in ([] if force else reversed(state.get('failed',[]))):
             if f.get('task')!=k:continue
             try:
                 if now-datetime.fromisoformat(f['at'])<timedelta(hours=6):return
@@ -79,9 +79,12 @@ def plan(mode,docs,state,now):
         missed_results(days);missing_acts(days)
     elif mode=='classificacions':
         for l in REGULAR:add('standings',l)
+    elif mode=='retry-stats':
+        for l in LEAGUES:
+            if any(f.get('task')=='stats:'+l for f in state.get('failed',[])):add('stats',l,force=True)
     elif mode=='jugadors':
         for l in LEAGUES:
-            if state['statsFingerprints'].get(l)!=fingerprint(byleague[l]):add('stats',l)
+            if state['statsFingerprints'].get(l)!=fingerprint(byleague[l]) or state.get('statsMissingColumns',{}).get(l):add('stats',l)
         if now.weekday()==0:
             roster_keys={(key(r['leagueId']),key(r['teamId'])) for r in docs['plantilles']['rows']}
             for r in docs['clubs']['rows']:
@@ -101,6 +104,13 @@ def plan(mode,docs,state,now):
             if not t.isdigit() and l in CUPS:add('teams',l)
             elif t.isdigit() and (l,t) not in {(key(x['leagueId']),key(x['teamId'])) for x in docs['plantilles']['rows']}:add('roster',l+':'+t)
     elif mode!='continue':raise ValueError('Unknown RFEP mode '+mode)
+    # Recover genuinely failed historical tasks at later nightly checkpoints,
+    # even if a match is too old for the normal recent-match window.
+    if mode in ('jugadors','actes','weekend'):
+        for f in state.get('failed',[]):
+            kind,sep,ident=str(f.get('task','')).partition(':')
+            if sep and kind in ('acta','calendar','standings','stats','teams','roster') and ident.split(':')[0] in LEAGUES:
+                add(kind,ident)
     # A chained/nightly block must give way to a due live poll, but not poll
     # more often just because historical work is chained.
     window=any(active_window(r,now) and (not key(r.get('matchId')).isdigit() or match_key(r) not in finalids) for r in agenda)

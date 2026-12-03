@@ -48,6 +48,13 @@ assert.equal(inactiveResult.rows[3].rank,null);
 rows.pop();
 rows.push(rows[0]);assert.equal(extract(args).validated,false);
 rows.pop();
+const removedHeader=head.pop();const removedCells=rows.map(r=>r.cells.pop());
+const short=extract(args);assert.equal(short.validated,true);assert.equal(short.rows.length,3);assert.deepEqual(short.missingColumns,['RJ']);assert.equal(short.rows[2].redCards,null);
+const azHeader=head.pop();const azCells=rows.map(r=>r.cells.pop());
+const shorter=extract(args);assert.equal(shorter.validated,true);assert.deepEqual(shorter.missingColumns,['AZ','RJ']);assert.equal(shorter.rows[1].blueCards,null);
+const core=head.splice(4,1)[0];const coreCells=rows.map(r=>r.cells.splice(4,1)[0]);assert.equal(extract(args).validated,false);
+head.splice(4,0,core);rows.forEach((r,i)=>r.cells.splice(4,0,coreCells[i]));head.push(azHeader,removedHeader);rows.forEach((r,i)=>r.cells.push(azCells[i],removedCells[i]));
+assert.equal(extract(args).validated,true);
 assert.equal(extract({...args,league:'9999'}).validated,false);
 console.log('RFEP: estadístiques, identificadors, decimals, ràtios, buits i sigles duplicades validats amb DOM sintètic.');
 """
