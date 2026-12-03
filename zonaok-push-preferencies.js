@@ -1,4 +1,4 @@
-/* ZonaOK · Preferències push (fase 1, sense connexió ni enviaments). */
+/* ZonaOK · Preferències push: persistència local i sincronització explícita. */
 (() => {
   'use strict';
   const root = document.getElementById('zok-push-settings');
@@ -41,7 +41,7 @@
     };
     root.querySelectorAll('[data-push-event]').forEach(input => { input.checked = prefs.events.includes(input.dataset.pushEvent); });
     reorderEvents();
-    try { localStorage.setItem(key, JSON.stringify(prefs)); } catch (_) {}
+    // La persistència i la marca de sincronització les gestiona el mòdul de notificacions.
     renderTargets();
   });
   const queries = Object.create(null);
@@ -55,9 +55,19 @@
     .replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('ca')
     .replace(/[^\p{L}\p{N}]+/gu,' ').trim();
   const placeholders = {clubs:'Cerca un club…',teams:'Cerca un equip o categoria…',categories:'Cerca una categoria…',competitions:'Cerca una competició…',categoryTree:'Cerca competicions o grups…'};
+  function confirmRemoval(input, label, event) {
+    if (input.checked) return true;
+    if (window.confirm('Vols deixar de rebre aquest avís?\n' + label) &&
+        window.confirm('Confirma definitivament que vols eliminar aquest avís.\n' + label)) return true;
+    input.checked = true;
+    event.stopPropagation();
+    return false;
+  }
   function save() {
-    try { localStorage.setItem(key, JSON.stringify(prefs)); status.textContent = 'Preferències desades en aquest dispositiu.'; }
-    catch (_) { status.textContent = 'No s’han pogut desar les preferències.'; }
+    const snapshot = {events:[...prefs.events],targets:[...prefs.targets],pendingSync:true};
+    try { localStorage.setItem(key, JSON.stringify(snapshot)); status.textContent = 'Preferències desades en aquest dispositiu.'; }
+    catch (_) { status.textContent = 'No s’han pogut desar localment les preferències.'; }
+    root.dispatchEvent(new CustomEvent('zonaok:push-preferences-changed', {detail:snapshot}));
   }
   // Mateixa jerarquia que Favorits, sense modificar el format dels avisos desats.
   const categoryKey = value => normalizeSearch(value).replace(/\bfase\s*(\d+)\b/g,'fase $1');
@@ -70,8 +80,8 @@
   function categoryOptions(fav,catalog) {
     const families=new Map(), F=window.ZonaOKFederacions,mode=F?.mode||'all';
     const known=new Set([...(catalog.categories||[]),...(catalog.competitions||[])].map(categoryKey));
-    const add=(kind,id)=>{
-      if(typeof id!=='string'||!id.trim()||!known.has(categoryKey(id))||(mode==='esp'&&!F.isState(id))||(mode==='cat'&&F.isState(id)))return;
+    const add=(kind,id,retained=false)=>{
+      if(typeof id!=='string'||!id.trim()||(!retained&&!known.has(categoryKey(id)))||(mode==='esp'&&!F.isState(id))||(mode==='cat'&&F.isState(id)))return;
       const label=id.trim(), family=categoryFamily(label), fk=categoryKey(family), k=categoryKey(label);
       if(!families.has(fk))families.set(fk,{label:family,key:fk,targets:new Set(),children:new Map()});
       const g=families.get(fk);
@@ -82,7 +92,7 @@
     for(const kind of ['categories','competitions']){
       for(const id of [...(Array.isArray(fav[kind])?fav[kind]:[]),...(catalog[kind]||[])])add(kind,typeof id==='string'?id:id?.id);
     }
-    for(const raw of prefs.targets){try{const [kind,id]=JSON.parse(raw);if(['categories','competitions'].includes(kind))add(kind,id);}catch(_){}}
+    for(const raw of prefs.targets){try{const [kind,id]=JSON.parse(raw);if(['categories','competitions'].includes(kind))add(kind,id,true);}catch(_){}}
     const preferred=(item,kind)=>[...item.targets].find(raw=>JSON.parse(raw)[0]===kind)||[...item.targets][0];
     const checked=item=>item.targets.size?[...item.targets].some(t=>prefs.targets.includes(t)):
       item.children.size>0&&[...item.children.values()].every(checked);
@@ -109,7 +119,7 @@
       const favoriteIds = new Set(saved);
       const displayName = id => group === 'teams' ? (teamLabels.get(id) || id.split('|').slice(1).reverse().join(' · ')) : id;
       const availableSet=new Set(available);
-      const values = [...new Set([...saved, ...available, ...previous].filter(v => typeof v === 'string' && v && (group==='categoryTree'||availableSet.has(v))))].sort((a,b) =>
+      const values = [...new Set([...saved, ...available, ...previous].filter(v => typeof v === 'string' && v && (group==='categoryTree'||availableSet.has(v)||((window.ZonaOKFederacions?.mode||'all')==='all'&&previous.includes(v)))))].sort((a,b) =>
         Number(favoriteIds.has(b)) - Number(favoriteIds.has(a)) ||
         displayName(a).localeCompare(displayName(b),'ca',{sensitivity:'base',numeric:true}));
       const card = document.createElement('details'); card.className = 'zok-favorite-group zok-push-card zok-push-foldable';
@@ -139,9 +149,10 @@
             const label=document.createElement('label');label.className='zok-favorite-option zok-push-choice '+(isFamily?'zok-push-category-family':'zok-push-category-child');
             const input=document.createElement('input');input.type='checkbox';input.checked=item.checked;
             const span=document.createElement('span');span.className='zok-favorite-option-label';span.textContent=item.label;
-            input.addEventListener('change',()=>{
-              prefs.targets=prefs.targets.filter(t=>!item.remove.includes(t));
-              if(input.checked)for(const t of item.defaults)if(t&&!prefs.targets.includes(t))prefs.targets.push(t);
+            input.addEventListener('change',event=>{
+              if (!confirmRemoval(input,item.label,event)) return;
+              if (!input.checked) prefs.targets=prefs.targets.filter(t=>!item.remove.includes(t));
+              else for(const t of item.defaults)if(t&&!prefs.targets.includes(t))prefs.targets.push(t);
               save();
               clearSearchAfterSelection(group,search,card,input.checked);
               // El canvi ha de propagar-se fins al listener de sincronització push abans de redibuixar.
@@ -175,7 +186,8 @@
         const parts = id.split('|');
         const name = group === 'teams' ? (teamLabels.get(id) || (parts.length >= 3 ? parts.slice(2).join(' · ') + ' · ' + parts[1] : id)) : id;
         const span = document.createElement('span'); span.className = 'zok-favorite-option-label'; span.textContent = name;
-        input.addEventListener('change', () => {
+        input.addEventListener('change', event => {
+          if (!confirmRemoval(input,name,event)) return;
           prefs.targets = prefs.targets.filter(v => v !== target);
           if (input.checked) prefs.targets.push(target);
           save();
@@ -217,7 +229,8 @@
   root.querySelectorAll('[data-push-event]').forEach(input => {
     const event = input.dataset.pushEvent;
     input.checked = prefs.events.includes(event);
-    input.addEventListener('change', () => {
+    input.addEventListener('change', change => {
+      if (!confirmRemoval(input,input.closest('label')?.textContent.trim() || event,change)) return;
       prefs.events = prefs.events.filter(v => v !== event);
       if (input.checked) prefs.events.push(event);
       save();
