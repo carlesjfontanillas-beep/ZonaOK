@@ -193,3 +193,6 @@
 #he-jp-search-panel .zok-jp-filters select:disabled{opacity:.6;cursor:not-allowed}
 #he-jp-search-panel .zok-jp-row-main{cursor:default}
 #he-jp-search-panel .zok-jp-list-statline{flex-wrap:wrap}
+
+/* Un sol catàleg HC/HE, amb estat compartit i fitxes HE encara no disponibles. */
+#jp-unified-status{margin:5px 0 8px}#jp-search-panel .zok-jp-import-status{display:none!important}#jp-search-panel [data-zok-federation="HE"] .zok-jp-row-main{cursor:default}#jp-search-panel input:disabled{opacity:.6}
