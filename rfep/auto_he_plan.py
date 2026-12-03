@@ -7,7 +7,7 @@ MADRID=ZoneInfo('Europe/Madrid')
 REGULAR=('3568','3569','3571','3574','3575','3572','3573')
 CUPS=('3592','3593')
 LEAGUES=REGULAR+CUPS
-PRIORITY={'live':0,'live-acta':1,'acta':2,'standings':3,'calendar':4,'stats':5,'teams':6,'roster':7}
+PRIORITY={'live':0,'live-acta':1,'acta':2,'calendar':3,'standings':4,'stats':5,'teams':6,'roster':7}
 FINAL=re.compile(r'\b(?:FINAL|FINALIZADO|FINALITZAT|ACABADO|ACABAT|FINISHED)\b',re.I)
 CANCEL=re.compile(r'AJORN|APLAZ|SUSP|CANCEL|ANUL|HORARI PENDENT',re.I)
 ACTIVE=re.compile(r'EN JOC|EN JUEGO|LIVE|PLAYING|PERIODO [12]|PERIODE [12]|DESCANS',re.I)
@@ -43,6 +43,14 @@ def plan(mode,docs,state,now):
         except (ValueError,KeyError,TypeError):return False
     def add(kind,ident):
         k=kind+':'+ident
+        # A failed parser gets at most two attempts per six-hour recovery window.
+        # An access denial is a separate persistent hold and is never retried here.
+        for f in reversed(state.get('failed',[])):
+            if f.get('task')!=k:continue
+            try:
+                if now-datetime.fromisoformat(f['at'])<timedelta(hours=6):return
+            except (ValueError,TypeError,KeyError):return
+            break
         state['pending'].setdefault(k,{'kind':kind,'id':ident,'attempts':0,'queuedAt':now.isoformat()})
     def missing_acts(days):
         for r in results:
@@ -61,6 +69,9 @@ def plan(mode,docs,state,now):
     elif mode=='classificacions-live':
         for l in REGULAR:
             if any(recent(r,2) for r in byleague[l]) and state['standingsFingerprints'].get(l)!=fingerprint(byleague[l]):add('standings',l)
+    elif mode=='stats-live':
+        for l in LEAGUES:
+            if any(recent(r,2) and covered(r) for r in byleague[l]) and state['statsFingerprints'].get(l)!=fingerprint(byleague[l]):add('stats',l)
     elif mode=='agenda':
         for l in LEAGUES:add('calendar',l)
     elif mode in ('actes','weekend'):
@@ -90,6 +101,18 @@ def plan(mode,docs,state,now):
             if not t.isdigit() and l in CUPS:add('teams',l)
             elif t.isdigit() and (l,t) not in {(key(x['leagueId']),key(x['teamId'])) for x in docs['plantilles']['rows']}:add('roster',l+':'+t)
     elif mode!='continue':raise ValueError('Unknown RFEP mode '+mode)
+    # A chained/nightly block must give way to a due live poll, but not poll
+    # more often just because historical work is chained.
+    window=any(active_window(r,now) and (not key(r.get('matchId')).isdigit() or match_key(r) not in finalids) for r in agenda)
+    if mode in ('cycle','continue'):
+        last=state.get('livePollAt')
+        try:due=not last or now-datetime.fromisoformat(last)>=timedelta(minutes=10)
+        except (ValueError,TypeError):due=True
+        if window and due:add('live','all')
+    if not window:state['pending'].pop('live:all',None)
+    current_live={match_key(r) for r in live if key(r.get('matchId')).isdigit() and active_window(r,now) and ACTIVE.search(str(r.get('status') or '')) and match_key(r) not in finalids}
+    for k,t in list(state['pending'].items()):
+        if t['kind']=='live-acta' and t['id'] not in current_live:state['pending'].pop(k)
     return state
 
 def next_task(state):
