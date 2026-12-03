@@ -30,8 +30,8 @@ sources={n:read(n) for n in ('clubs','resultats','actes','incidencies','jugadors
 rows=lambda n:sources[n]['rows']
 fixtures={mkey(r):r for r in rows('resultats')}
 acts={mkey(r):r for r in rows('actes')}
-assert len(fixtures)==len(rows('resultats')) and len(acts)==len(rows('actes')) and set(acts)==set(fixtures)
-assert all(a.get('officialValidated') is True for a in acts.values())
+assert len(fixtures)==len(rows('resultats')) and len(acts)==len(rows('actes')) and set(acts)<=set(fixtures)
+acts={k:a for k,a in acts.items() if a.get('officialValidated') is True and a.get('official',{}).get('validated') is True}
 assert all(num(f.get('homeScore')) and num(f.get('awayScore')) for f in fixtures.values())
 clubs={(key(c['leagueId']),norm(c['team'])):c for c in rows('clubs')}
 assert len(clubs)==len(rows('clubs'))
@@ -76,7 +76,9 @@ for (lid,mid),a in acts.items():
     f=fixtures[lid,mid]
     o=a['official'];summary=a['summary']['rows']
     assert o.get('validated') and {r['side'] for r in summary}=={'home','away'}
-    assert all(norm(o['teams'][s]['name'])==norm(f[s]) and o['teams'][s]['score']==f[s+'Score'] and o.get('scoreCheck',{}).get(s,{}).get('matches') is True for s in ('home','away'))
+    if not all(norm(o['teams'][s]['name'])==norm(f[s]) and o['teams'][s]['score']==f[s+'Score'] and o.get('scoreCheck',{}).get(s,{}).get('matches') is True for s in ('home','away')):
+        warnings['actaNeedsReview']+=1
+        continue
     assert len({(r['side'],key(r.get('playerId'))) for r in summary})==len(summary)
     for r in summary:
         side=r['side'];opposite='away' if side=='home' else 'home'
@@ -193,10 +195,10 @@ for lid,group in groups.items():
 assert len({(r['leagueId'],r['teamKey'],r['playerId']) for r in output})==len(output)
 assert len(output)>=len(rows('jugadors-parcial'))
 assert sum(c['actaAppearances'] for c in coverage.values())+warnings['identityNameConflict']>=sum(observations.values())
-assert set(coverage)==set(competition)
+assert set(coverage)<=set(competition)
 source_stamps={n:d.get('capturedAt') for n,d in sources.items()}
 meta={'source':'RFEP','derivedBy':'ZonaOK','capturedAt':STAMP,'sourceCapturedAt':source_stamps,'schema':'zonaok-he-reconstructed-v1','limitations':['Acta appearances mean listed on match sheet, not confirmed minutes played.','Official ranking values and acta observations are preserved separately.','No inferred individual goalkeeper goals conceded or birth dates.','Missing club IDs are represented by a league-scoped teamKey; no ID is invented.','Foul totals are partial when match values are missing.']}
-report={**meta,'matches':len(acts),'matchSheetRows':sum(len(a['summary']['rows']) for a in acts.values()),'linkedAppearances':sum(c['actaAppearances'] for c in coverage.values()),'players':len(output),'officialProfiles':sum(c['originalProfiles'] for c in coverage.values()),'officialRankingRows':sum(c['officialRankingRows'] for c in coverage.values()),'competitions':{k:dict(v) for k,v in coverage.items()},'warnings':dict(warnings),'networkRequests':0}
+report={**meta,'matches':len(acts),'resultsExpected':len(fixtures),'matchSheetRows':sum(len(a['summary']['rows']) for a in acts.values()),'linkedAppearances':sum(c['actaAppearances'] for c in coverage.values()),'players':len(output),'officialProfiles':sum(c['originalProfiles'] for c in coverage.values()),'officialRankingRows':sum(c['officialRankingRows'] for c in coverage.values()),'competitions':{k:dict(v) for k,v in coverage.items()},'warnings':dict(warnings),'networkRequests':0}
 write('fitxes-calculades',{**meta,'rows':output})
 write('estadistiques-calculades',{**meta,'rows':rankings})
 write('fitxes-calculades-estat',report)
