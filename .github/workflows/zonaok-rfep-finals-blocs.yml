@@ -1,0 +1,121 @@
+name: "ZonaOK - RFEP completar importacions en blocs"
+on:
+  workflow_dispatch:
+    inputs:
+      previous_run:
+        description: 'Execució anterior de la mateixa cadena'
+        required: false
+        type: string
+      block:
+        description: 'Número de bloc'
+        required: false
+        default: '1'
+        type: string
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/zonaok-rfep-finals-blocs.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: rfep-chain-unique
+  cancel-in-progress: false
+jobs:
+  importar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      RFEP_FINAL_BLOCK: ${{ inputs.block || '1' }}
+      PREVIOUS_RUN: ${{ inputs.previous_run || '' }}
+    outputs:
+      continue: ${{ steps.decision.outputs.continue }}
+      next_block: ${{ steps.decision.outputs.next_block }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recuperar captures i checkpoint
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$RFEP_FINAL_BLOCK" =~ ^[0-9]+$ ]]
+          if [[ "$RFEP_FINAL_BLOCK" == 1 ]]; then
+            gh run download 46982593251 --repo "$GITHUB_REPOSITORY" -n zonaok-rfep-completacio-3568 -D rfep-finals-base/masculina
+            python - <<'PY'
+          import json
+          r=json.load(open('rfep-finals-base/masculina/rfep-importacio-estat.json'))
+          assert r['source']=='RFEP' and not r.get('deniedResponses')
+          PY
+          else
+            [[ "$PREVIOUS_RUN" =~ ^[0-9]+$ ]]
+            gh run download "$PREVIOUS_RUN" --repo "$GITHUB_REPOSITORY" -n zonaok-rfep-finals -D rfep-finals-base
+            python - <<'PY'
+          import json, pathlib
+          p=pathlib.Path('rfep-finals-base')
+          r=json.loads((p/'rfep-final-estat.json').read_text())
+          assert r['source']=='RFEP' and r['continue'] and not r.get('deniedResponses') and not (p/'rfep-denegacio.json').exists()
+          PY
+          fi
+      - name: Validar lectors i instal·lar WebKit
+        run: |
+          python -m py_compile rfep/importar_finals_blocs.py rfep/prova_webkit.py
+          python rfep/test_actes.py
+          python rfep/test_fitxa_jugador.py
+          python rfep/test_estadistiques.py
+          python -m pip install 'playwright>=1.55,<2' 'jsonschema>=4.23,<5'
+          python -m playwright install --with-deps webkit
+      - name: Completar bloc de fins a vuit consultes
+        id: capture
+        run: |
+          rc=0
+          timeout --kill-after=15s 7m python rfep/importar_finals_blocs.py || rc=$?
+          if [[ "$rc" == 124 || "$rc" == 137 ]]; then
+            python rfep/importar_finals_blocs.py --recover-timeout
+          elif [[ "$rc" != 0 ]]; then
+            exit "$rc"
+          fi
+      - name: Desar checkpoint complet
+        id: upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zonaok-rfep-finals
+          path: |
+            rfep-finals/rfep-*.json
+            rfep-finals/*/rfep-*.json
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Decidir continuació
+        id: decision
+        if: steps.capture.outcome == 'success' && steps.upload.outcome == 'success'
+        run: |
+          python - <<'PY'
+          import json,os,pathlib
+          p=pathlib.Path('rfep-finals')
+          d=json.loads((p/'rfep-final-estat.json').read_text())
+          assert d['source']=='RFEP' and d['block']==int(os.environ['RFEP_FINAL_BLOCK'])
+          allowed=d['continue'] is True and d['eligibleRemaining']>0 and not d.get('deniedResponses') and not (p/'rfep-denegacio.json').exists()
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              f.write('continue='+str(allowed).lower()+'\nnext_block='+str(d['block']+1)+'\n')
+          PY
+  continuar:
+    needs: importar
+    if: needs.importar.outputs.continue == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - name: Activar bloc següent amb checkpoint
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NEXT_BLOCK: ${{ needs.importar.outputs.next_block }}
+        run: |
+          [[ "$NEXT_BLOCK" =~ ^[0-9]+$ ]]
+          gh workflow run zonaok-rfep-finals-blocs.yml --repo "$GITHUB_REPOSITORY" --ref main -f previous_run="$GITHUB_RUN_ID" -f block="$NEXT_BLOCK"
