@@ -183,3 +183,13 @@
 .zok-jp-standing-reading .zok-jp-note{margin:0;min-width:0}
 .zok-jp-standing-rank-btn{flex:none;padding:5px 8px;min-height:28px;border:1px solid #7597b0;border-radius:7px;background:#183d5b;color:#fbc252;font:inherit;font-size:12px;font-weight:750;line-height:1.2;white-space:nowrap;cursor:pointer}
 .zok-jp-standing-rank-btn:focus-visible{outline:2px solid #fbc252;outline-offset:2px}
+
+/* HE uses the same visual components as HC, with no duplicate DOM ids. */
+#he-jp-search-panel .section-head h2{color:#fbc252!important;text-transform:uppercase;font-size:clamp(22px,5.6vw,28px)!important;font-weight:850}
+#he-jp-search-panel .section-head .overline{color:#ecf5ff}
+#he-jp-search-panel .zok-he-player-status{margin:5px 0 8px}
+#he-jp-search-panel .zok-he-player-count{flex:1;min-width:0;margin:0;line-height:1.25;font-size:12px}
+#he-jp-search-panel .zok-jp-filters select{appearance:none;-webkit-appearance:none;padding:10px 8px;text-overflow:ellipsis}
+#he-jp-search-panel .zok-jp-filters select:disabled{opacity:.6;cursor:not-allowed}
+#he-jp-search-panel .zok-jp-row-main{cursor:default}
+#he-jp-search-panel .zok-jp-list-statline{flex-wrap:wrap}
