@@ -60,3 +60,4 @@ jobs:
         run: |
           if [ "$EVENT_NAME" = workflow_run ] && [ "$EVENT_CONCLUSION" != success ]; then sleep 120; fi
           python scripts/zonaok_watchdog.py
+# external-watchdog-wake: 2026-12-03T19:44:04Z
