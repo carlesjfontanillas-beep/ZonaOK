@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Resume a one-shot RFEP import in bounded, durable blocks."""
-import asyncio,json,os,re,time
+import asyncio,json,os,re,time,sys
 from pathlib import Path
 from datetime import datetime,timezone
 from urllib.parse import urlparse
@@ -110,8 +110,8 @@ async def main():
                     if time.monotonic()-started>=SOFT_SECONDS:break
                     attempts[k]=attempts.get(k,0)+1
                     save()
-                    if kind=='plantilla':await job.rosters(ctx,s,{ident})
-                    else:await job.acts(ctx,s,{ident})
+                    operation=job.rosters(ctx,s,{ident}) if kind=='plantilla' else job.acts(ctx,s,{ident})
+                    await asyncio.wait_for(operation,timeout=110)
                     processed+=1
                     save()
                 technical_failures=0
@@ -129,4 +129,23 @@ async def main():
     job.report['blockFinishedAt']=datetime.now(timezone.utc).isoformat()
     save(True)
 
-if __name__=='__main__':asyncio.run(main())
+def recover_timeout():
+    # Only for a known local process timeout, never a generic code failure.
+    # The denial marker is written immediately by the response observer.
+    if not checkpoint.is_file():raise RuntimeError('No durable checkpoint available.')
+    state=job.read(checkpoint)
+    report=job.read(OUT/'rfep-detalls-estat.json')
+    block=int(os.environ['RFEP_BLOCK_NUMBER'])
+    assert state['block']==block
+    denied=bool(state.get('deniedResponses') or report.get('deniedResponses') or denial.exists())
+    technical=int(state.get('technicalFailures',0))+1
+    state.update(technicalFailures=technical,reason='hard-local-timeout',**{'continue':continuation(block,state['eligibleRemaining'],denied,technical)})
+    if denied:state['reason']='access-denied'
+    atomic_write(checkpoint,state)
+    report.update(blockReason=state['reason'],**{'continue':state['continue']})
+    atomic_write(OUT/'rfep-detalls-estat.json',report)
+    print(json.dumps({k:v for k,v in state.items() if k not in ('attempts','exhausted')},ensure_ascii=False),flush=True)
+
+if __name__=='__main__':
+    if sys.argv[1:]==['--recover-timeout']:recover_timeout()
+    else:asyncio.run(main())
