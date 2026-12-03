@@ -33,7 +33,7 @@ function open(row,url){
  const id=identity(url);if(!id||root.ZonaOKActaLinks?.savedUrl({actaUrl:url,leagueId:id.leagueId,matchId:id.matchId})==='')return;
  if(active?.open)active.close();
  const pos={x:scrollX,y:scrollY},d=el('dialog','zok-af-dialog');d.setAttribute('aria-label','Acta del partit');active=d;
- const head=el('header','zok-af-header'),label=el('div','');label.append(el('small','','ZONAOK · FECAPA'),el('strong','','ACTA DEL PARTIT'));
+ const head=el('header','zok-af-header'),label=el('div','');label.append(el('small','','ZONAOK · FECAPA'),el('strong','','ACTA DEL PARTIT'));root.ZonaOKFederacions?.markFederation(d,row,label.querySelector('small'));
  const official=el('a','zok-af-official','Acta FECAPA ↗');official.href=id.url;official.target='_blank';official.rel='noopener noreferrer';
  const close=button('×',()=>d.close(),'zok-af-close');close.setAttribute('aria-label','Tancar acta');head.append(label,official,close);
  const body=el('div','zok-af-body'),top=el('div','zok-af-top'),tabs=el('div','zok-af-tabs'),content=el('div','zok-af-content');body.append(top,tabs,content);d.append(head,body);document.body.append(d);

@@ -69,7 +69,7 @@ function card(p,favorites){
   try{const saved=readFav();if(saved.has(p.id))saved.delete(p.id);else saved.add(p.id);localStorage.setItem(KEY,JSON.stringify([...saved]));render()}catch{status.textContent='No s’ha pogut desar el favorit.'}
  },'zok-jp-star');
  star.setAttribute('aria-label',(on?'Treure de favorits: ':'Afegir a favorits: ')+p.name);star.setAttribute('aria-pressed',String(on));
- row.append(avatar,info,star);return row;
+ window.ZonaOKFederacions?.markFederation(row,'HE',info.querySelector('.zok-jp-list-name'));row.append(avatar,info,star);return row;
 }
 function render(){
  if(!panel||panel.hidden)return;

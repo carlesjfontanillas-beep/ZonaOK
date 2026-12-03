@@ -433,6 +433,7 @@
     }
     teams.append(buildTeam(row.home, row.homeLogo, row, 'home'), center, buildTeam(row.away, row.awayLogo, row, 'away'));
     card.append(top, teams);
+    window.ZonaOKFederacions?.markMatch(card,row,top);
     return card;
   }
 

@@ -440,11 +440,11 @@ body.zok-ui-home main.app > .keyline > #data-label{display:none}
 <script src="zonaok-acta-links.js?v=20261125-acta1"></script>
 <script src="zonaok-nav-shared.js?v=20261202-hc-he-filtres3"></script>
 <script src="zonaok-standing-scope.js?v=20261126-favorits2"></script>
-<script src="zonaok-ranking.js?v=20261202-icona-ranking-daurada1"></script>
+<script src="zonaok-ranking.js?v=20261203-hc-he-colors1"></script>
 <link rel="stylesheet" href="zonaok-push-header.css?v=20261125-push6-page">
-<link rel="stylesheet" href="zonaok-disseny.css?v=20261202-hc-he-public1">
-<script defer src="zonaok-disseny.js?v=20261202-hc-he-filtres3"></script><script src="zonaok-federacions.js?v=20261203-he-dades1"></script>
-<link rel="stylesheet" href="zonaok-acta-fitxa.css?v=20261130-incidencies-equips1"><script defer src="zonaok-acta-fitxa.js?v=20261130-incidencies-historial1"></script>
+<link rel="stylesheet" href="zonaok-disseny.css?v=20261203-hc-he-colors1">
+<script defer src="zonaok-disseny.js?v=20261202-hc-he-filtres3"></script><script src="zonaok-federacions.js?v=20261203-hc-he-colors1"></script>
+<link rel="stylesheet" href="zonaok-acta-fitxa.css?v=20261130-incidencies-equips1"><script defer src="zonaok-acta-fitxa.js?v=20261203-hc-he-colors1"></script>
 
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -2015,7 +2015,7 @@ window.ZonaOKStateTeamName=(function makeResolver(table,preferred,fixtures){
     applyFavoriteCardColor(c,r);
     c.dataset.zokV5='1';
     const top=el('div','match-top'),scoreLabel=validScore(r.homeScore)&&validScore(r.awayScore)?(r.scoreSource==='En directe'?'En directe':'Resultat \u00B7 FECAPA'):'Agenda \u00B7 FECAPA';top.append(el('span','pill',r.competition||'Categoria no indicada'),el('span','tag',scoreLabel));c.append(top);
-    const dt=el('div','match-date');dt.append(el('strong','',r.time),el('small','',nice(r.iso)));if(compact)dt.dataset.zokCategoria=r.competition||'Categoria';c.append(dt);
+    const dt=el('div','match-date');dt.append(el('strong','',r.time),el('small','',nice(r.iso)));if(compact)dt.dataset.zokCategoria=r.competition||'Categoria';c.append(dt);window.ZonaOKFederacions?.markMatch(c,r,top,dt);
     const teams=el('div','teams'),middle=el('div','middle');middle.append(el('div','score',validScore(r.homeScore)&&validScore(r.awayScore)?`${r.homeScore} : ${r.awayScore}`:'\u2014 : \u2014'),el('small','score-note',validScore(r.homeScore)&&validScore(r.awayScore)?scoreLabel:'Pendent'));
     // V15: les actes són només una interacció addicional; NO substituïm
     // el filtratge de temporada V10.5 ni els resultats de les targetes.
@@ -2390,7 +2390,7 @@ function safeImage(src){try{const u=new URL(src);return u.protocol==='https:'&&(
 function dateStatus(r){const now=localDate();if(r.federation==='HE')return scorePresent(r)?'Marcador HE · Captura':r.iso>now?'Programat · HE':'Sense resultat confirmat';if(r.status)return r.status+' \u00B7 lectura Safari';if(r.homeScore!==null&&r.awayScore!==null)return 'Marcador FECAPA';return r.iso>now?'Programat':'Sense resultat confirmat'}
 function createCard(r,id){const prediction=r.federation==='HE'?null:window.ZonaOKPrediction?.pending(r);const actaUrl=prediction?'':savedActaLink(r,id);const c=mk('article','match gray');window.ZonaOKApplyFavoriteCardColor?.(c,r);
 const top=mk('div','match-top'),pill=mk('span','pill',r.competition||LEAGUES[id]?.name||'FECAPA'),tag=mk('span','tag',dateStatus(r));top.append(pill,tag);c.append(top);
-const dt=mk('div','match-date');dt.append(mk('strong','',r.time||'Hora pendent'),mk('small','',niceDate(r.iso)));c.append(dt);
+const dt=mk('div','match-date');dt.append(mk('strong','',r.time||'Hora pendent'),mk('small','',niceDate(r.iso)));c.append(dt);window.ZonaOKFederacions?.markMatch(c,r,top,dt);
 const teams=mk('div','teams');const side=(name,logo)=>{name=name==='BAR'?'BAR\u00C7A':name==='CPSC'?'CP SANT CELONI':name;logo=logo||window.ZonaOKFavoriteLogoFor?.(name)||'';const d=mk('div','side'),crest=mk('div','crest');if(safeImage(logo)){const img=mk('img');img.src=safeImage(logo);img.alt='Escut de '+name;img.loading='lazy';img.onerror=()=>{crest.replaceChildren(mk('span','crest-fallback','\u{1F3D2}'))};crest.append(img)}else crest.append(mk('span','crest-fallback',name?name.trim().charAt(0).toUpperCase():'\u{1F3D2}'));d.append(crest,mk('strong','',name||'Equip no identificat'));return d};
 const mid=mk('div','middle');mid.append(mk('div','score',r.homeScore!==null&&r.awayScore!==null?`${r.homeScore} : ${r.awayScore}`:'\u2014 : \u2014'));mid.append(mk('small','score-note',r.homeScore!==null?'Resultat':'Pendent'));teams.append(side(r.federation==='HE'?r.home:(window.ZonaOKStateTeamName?.(r.home,r,'home')??r.home),r.homeLogo),mid,side(r.federation==='HE'?r.away:(window.ZonaOKStateTeamName?.(r.away,r,'away')??r.away),r.awayLogo));c.append(teams);
 const loc=mk('div','venue');loc.append(mk('strong','','\u{1F4CD} '+(r.venue||'Pista pendent de verificar')));if(!r.venue)loc.append(mk('div','', 'No s\u2019ha llegit cap pista per a aquest partit'));c.append(loc);
@@ -2868,7 +2868,7 @@ function renderClassificationSection(box){
     rankButton.setAttribute('aria-label','Obrir el rànquing de la competició de '+entry.name);
     window.ZonaOKSetRankingLabel(rankButton,'',21);
     rankButton.addEventListener('click',()=>window.ZonaOKOpenCompetitionRanking?.(entry,entry.federation==='HE'?fed?.get('classificacions'):undefined));
-    heading.append(rankButton);box.append(heading);
+    window.ZonaOKFederacions?.markFederation(heading,entry,heading);heading.append(rankButton);box.append(heading);
     if(entry.standingsAt)box.append(mk('small','helper','Lectura: '+formatTimestamp(entry.standingsAt)));
     const rows=entry.rows;
     if(!rows.length){emptyResults('Classificació pendent d’importar des de Safari.',[entry.id]);continue;}
@@ -2878,7 +2878,7 @@ function renderClassificationSection(box){
     const columns=[['pos','Pos.'],['team','Equip'],...statKeys.map(key=>['stats.'+key,statLabels[key]||key]),...(statKeys.length?[]:[['played','PJ'],['gf','GF'],['ga','GC'],['difference','DIF'],['points','Pts']])];
     for(const [key] of [...columns])if(key.startsWith('stats.')){const raw=key.slice(6);if(rows.every(row=>row.stats?.[raw]===null||row.stats?.[raw]===undefined||row.stats?.[raw]===''))columns.splice(columns.findIndex(col=>col[0]===key),1)}
     const table=mk('table','standings'),head=mk('tr');for(const [,label] of columns)head.append(mk('th','',label));table.append(head);
-    for(const row of rows){const team=zonaokStandingDisplayName(entry.id,row.team),highlight=normalize(selectedClub)?matchClub(entry,row,selectedClub):zonaokStandingIsFavorite(entry.id,row.team);const tr=mk('tr',highlight?'highlight':'');const rowTint=window.ZonaOKFavoriteColorForRow?.({home:team,away:'',competition:entry.name,category:entry.category})||'';if(rowTint){tr.style.backgroundColor=rowTint;tr.style.borderLeft='4px solid '+rowTint;}for(const [key] of columns){const value=key==='team'?team:(key.startsWith('stats.')?row.stats?.[key.slice(6)]:row[key]);const td=mk('td','',value??'—');if(key==='team'){td.classList.add('zok-standing-team-name');if(String(value)!==String(row.team||''))td.title='Codi FECAPA: '+row.team;zonaokStandingTeamButton(td,entry,row,team);}tr.append(td)}table.append(tr)}
+    for(const row of rows){const team=zonaokStandingDisplayName(entry.id,row.team),highlight=normalize(selectedClub)?matchClub(entry,row,selectedClub):zonaokStandingIsFavorite(entry.id,row.team);const tr=mk('tr',highlight?'highlight':'');const rowTint=window.ZonaOKFavoriteColorForRow?.({home:team,away:'',competition:entry.name,category:entry.category})||'';if(rowTint){tr.style.backgroundColor=rowTint;}window.ZonaOKFederacions?.markFederation(tr,entry,null,false);for(const [key] of columns){const value=key==='team'?team:(key.startsWith('stats.')?row.stats?.[key.slice(6)]:row[key]);const td=mk('td','',value??'—');if(key==='team'){td.classList.add('zok-standing-team-name');if(String(value)!==String(row.team||''))td.title='Codi FECAPA: '+row.team;zonaokStandingTeamButton(td,entry,row,team);}tr.append(td)}table.append(tr)}
     const wrap=mk('div','standings-wrap');wrap.append(table);box.append(wrap);
   }
   if(!any)box.append(mk('div','empty',!allEntries.some(e=>e.rows.length)?
@@ -2978,7 +2978,7 @@ window.ZonaOKShowStanding= function(id){
     const columns=[['pos','Pos.'],['team','Equip'],...statKeys.map(k=>['stats.'+k,statLabels[k]||k]),...(statKeys.length?[]:[['played','PJ'],['gf','GF'],['ga','GC'],['difference','DIF'],['points','Pts']])];
     for(const [key] of [...columns])if(key.startsWith('stats.')){const raw=key.slice(6);if(rows.every(r=>r.stats?.[raw]===null||r.stats?.[raw]===undefined||r.stats?.[raw]===''))columns.splice(columns.findIndex(c=>c[0]===key),1)}
     const table=mk('table','standings'),head=mk('tr');for(const [,label] of columns)head.append(mk('th','',label));table.append(head);
-    for(const r of rows){const tr=mk('tr',zonaokStandingIsFavorite(league,r.team)?'highlight':'');for(const [key] of columns){const value=key==='team'?zonaokStandingDisplayName(league,r.team):(key.startsWith('stats.')?r.stats?.[key.slice(6)]:r[key]);const td=mk('td','',value??'—');if(key==='team'){td.classList.add('zok-standing-team-name');if(String(value)!==String(r.team||''))td.title='Codi FECAPA: '+r.team;zonaokStandingTeamButton(td,{id:league,name:LEAGUES[league].name,rows},r,value);}tr.append(td)}table.append(tr)}
+    for(const r of rows){const tr=mk('tr',zonaokStandingIsFavorite(league,r.team)?'highlight':'');window.ZonaOKFederacions?.markFederation(tr,{id:league,name:LEAGUES[league].name},null,false);for(const [key] of columns){const value=key==='team'?zonaokStandingDisplayName(league,r.team):(key.startsWith('stats.')?r.stats?.[key.slice(6)]:r[key]);const td=mk('td','',value??'—');if(key==='team'){td.classList.add('zok-standing-team-name');if(String(value)!==String(r.team||''))td.title='Codi FECAPA: '+r.team;zonaokStandingTeamButton(td,{id:league,name:LEAGUES[league].name,rows},r,value);}tr.append(td)}table.append(tr)}
     const wrap=mk('div','standings-wrap');wrap.append(table);content.append(wrap);
   }
   quickStandingDialog.showModal();
@@ -3515,9 +3515,9 @@ window.ZonaOKRefreshMatches=window.ZonaOKRefreshSources=async function(){
 })();
 </script>
 <script defer src="zonaok-gestos.js?v=20261125-relectura1"></script>
-  <script defer src="zonaok-resultats-7dies.js?v=20261202-hc-he-filtres3"></script>
+  <script defer src="zonaok-resultats-7dies.js?v=20261203-hc-he-colors1"></script>
   <script defer src="zonaok-golejadors.js?v=20261128-incidencies2"></script>
-  <script defer src="zonaok-live-incidents.js?v=20261130-historial-acta1"></script>
+  <script defer src="zonaok-live-incidents.js?v=20261203-hc-he-colors1"></script>
   <script defer src="jugadors-nav.js?v=20261202-hc-he-filtres3"></script>
   <link rel="stylesheet" href="zonaok-actualitzacions.css?v=20261125-dashboard1">
   <script defer src="zonaok-actualitzacions.js?v=20261201-push-manual2"></script>

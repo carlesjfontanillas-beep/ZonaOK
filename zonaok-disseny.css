@@ -127,3 +127,22 @@ body.zok-he-players-only #jp-search-panel,body.zok-he-players-only #jp-profile-p
 .zok-he-player-search{width:100%;box-sizing:border-box;padding:9px;border:1px solid #7597b0;border-radius:9px;background:#183d5b;color:#fff;font:inherit;font-size:16px}
 .zok-he-player-row{display:grid;gap:3px;padding:10px 0;border-bottom:1px solid #7597b055}
 .zok-he-player-row strong{color:#ecf5ff;font-size:14px}.zok-he-player-row small{color:#b9cddd;font-size:12px}
+
+/* HC / HE: color de procedència independent del fons de favorits i dels resultats. */
+[data-zok-federation="HC"]{--zok-fed-color:#29a9df}
+[data-zok-federation="HE"]{--zok-fed-color:#e59b36}
+.zok-fed-edge[data-zok-federation]{border-left:5px solid var(--zok-fed-color)!important;box-sizing:border-box}
+.zok-fed-label[data-zok-federation]{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 auto;min-width:24px;box-sizing:border-box;vertical-align:middle;border-radius:4px;padding:3px 4px;background:var(--zok-fed-color)!important;color:#102b40!important;font:inherit;font-size:10px!important;font-weight:850!important;line-height:1!important;letter-spacing:0;white-space:nowrap;position:relative;text-transform:uppercase}
+.match[data-zok-federation] .match-top .pill{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.match[data-zok-federation] .match-date>.zok-fed-label{display:none!important}
+.match.zok-compact[data-zok-federation] .match-date>.zok-fed-label{display:inline-flex!important;order:3}
+.match.zok-compact[data-zok-federation] .match-top>.zok-fed-label{display:none!important}
+.zok-recent-card[data-zok-federation] .match-top{grid-template-columns:minmax(0,1fr) auto auto auto!important}
+.zok-recent-card[data-zok-federation] .match-top:has(.zok-recent-acta){grid-template-columns:minmax(0,1fr) auto auto auto auto!important}
+.zok-standing-ranking-heading[data-zok-federation]{padding-left:7px}
+.zok-standing-ranking-heading .zok-fed-label{margin-left:auto}
+tr[data-zok-federation]>td:first-child{box-shadow:inset 4px 0 0 var(--zok-fed-color)!important}
+.zok-ranking-group>.zok-fed-label,.zok-jp-list-name>.zok-fed-label,.zok-jp-hero h2>.zok-fed-label,.zok-jp-match-content strong>.zok-fed-label,.zok-af-header .zok-fed-label,.zok-jp-rank-name .zok-fed-label,.zok-ranking-head .zok-fed-label{margin-left:6px}
+.zok-jp-list-name>.zok-fed-label{float:right}
+.zok-jp-hero.zok-fed-edge{padding-left:8px}
+@media(max-width:350px){.zok-fed-label[data-zok-federation]{min-width:20px;font-size:9px!important;padding:3px}.zok-recent-card[data-zok-federation] .match-top{column-gap:3px!important}}

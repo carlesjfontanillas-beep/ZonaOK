@@ -64,7 +64,7 @@ function open(row,raw,league){
  style();if(active?.open)active.close();
  let mid=officialId(row,raw),last=null,busy=false,timer;
  const d=el('dialog','zok-af-dialog zok-li-dialog'),head=el('header','zok-af-header'),title=el('div');
- title.append(el('small','','ZONAOK · FECAPA'),el('strong','','INCIDÈNCIES'));
+ title.append(el('small','','ZONAOK · FECAPA'),el('strong','','INCIDÈNCIES'));window.ZonaOKFederacions?.markFederation(d,row,title.querySelector('small'));
  const link=el('a','zok-af-official','FECAPA ↗');link.target='_blank';link.rel='noopener noreferrer';
  function setLink(){link.href=mid?'https://www.hoqueipatins.fecapa.cat/?partido='+encodeURIComponent(mid):'https://www.hoqueipatins.fecapa.cat/?liga='+league+'&vista=calendar'}
  setLink();const close=el('button','zok-af-close','×');close.type='button';close.setAttribute('aria-label','Tancar incidències');close.onclick=()=>d.close();head.append(title,link,close);

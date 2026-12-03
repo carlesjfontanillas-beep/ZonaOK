@@ -91,7 +91,32 @@ function mount(){
  }
  update();refresh();
 }
-const api={get mode(){return current},load,ready,refresh,agendaRows,standings,isState,isCat,he,allowRow,fixtureRows,standingsPacket,teamAllowed,clubAllowed,get(kind){return cache.get(kind)},failed:k=>failures.has(k)};
+/* Identificació visual per registre, independent del filtre HC/HE seleccionat. */
+function federationCode(value){
+ if(value==='HE'||value==='HC')return value;
+ const r=typeof value==='string'?{name:value}:value||{};
+ if(r.federation==='HE'||r.source==='HE'||r.source==='RFEP'||[r.id,r.leagueId,r.league,r.groupId,r.matchId].some(v=>String(v||'').startsWith('HE:')))return 'HE';
+ if(r.federation==='HC'||r.source==='HC'||r.source==='FECAPA')return 'HC';
+ return isState(r.competition||r.name||r.category||r.group||r.groupName||r.leagueName)?'HE':'HC';
+}
+function markFederation(node,value,host=null,edge=true){
+ if(!node)return;
+ const code=federationCode(value);
+ node.dataset.zokFederation=code;
+ if(edge)node.classList.add('zok-fed-edge');
+ if(host){
+  let badge=Array.from(host.children||[]).find(n=>n.classList.contains('zok-fed-label'));
+  if(!badge){badge=document.createElement('span');badge.className='zok-fed-label';host.append(badge);}
+  badge.dataset.zokFederation=code;badge.textContent=code;badge.title=code==='HC'?'Hoquei català':'Hoquei estatal';badge.setAttribute('aria-label',badge.title);
+ }
+ return code;
+}
+function markMatch(node,row,top,date){
+ markFederation(node,row,top);
+ if(date)markFederation(node,row,date);
+}
+
+const api={federationCode,markFederation,markMatch,get mode(){return current},load,ready,refresh,agendaRows,standings,isState,isCat,he,allowRow,fixtureRows,standingsPacket,teamAllowed,clubAllowed,get(kind){return cache.get(kind)},failed:k=>failures.has(k)};
 window.ZonaOKFederacions=api;
 if(typeof module!=='undefined'&&module.exports){module.exports=api;return}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
