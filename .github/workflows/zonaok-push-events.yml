@@ -85,7 +85,7 @@ jobs:
           python-version: '3.12'
       - name: Validar detector i parser d’incidències
         run: python -m unittest discover -s tests -p 'test_push_*.py' -v
-      - name: Preparar catàlegs i acta ficticis Barça NC M
+      - name: Preparar catàlegs semireals Barça NC M
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.test_scenario == 'barca_nc' }}
         run: >-
           python scripts/zonaok_push_test_batch.py --run-id "$GITHUB_RUN_ID"
@@ -106,10 +106,9 @@ jobs:
           second=json.load(open('push-test-finish.json', encoding='utf-8'))['events']
           events=first+second
           assert {item['event'] for item in events} == {'start','finish','scheduleChange'}, events
-          for item in events: item['test']=True
           json.dump({'dryRun':True,'events':events}, open('push-detection.json','w',encoding='utf-8'), ensure_ascii=False)
           json.dump({'schema':'zonaok-push-event-batch-v1','season':'2026/2027','events':events}, open('push-batch.json','w',encoding='utf-8'), ensure_ascii=False)
-          print('Detector produït: inici, final i canvi d’horari ficticis; tots marcats PROVA.')
+          print('Detector produït: inici, final i canvi d’horari del recorregut semireal.')
           PY
       - name: Preparar lot buit sense enviar avisos
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.test_scenario == 'empty' }}
@@ -297,7 +296,7 @@ jobs:
           if selected:
               observed=datetime.now(timezone.utc).isoformat().replace('+00:00','Z')
               incidents=parse_incidents(acta['text'], fixture, observed_at=observed)
-              matches=[{'fixture':fixture,'observedAt':observed,'startedNow':key in starts,'test':True,'incidents':incidents}]
+              matches=[{'fixture':fixture,'observedAt':observed,'startedNow':key in starts,'incidents':incidents}]
           payload={'schema':'zonaok-push-live-incidents-v1','season':'2026/2027','matches':matches}
           Path('push-live-incidents.json').write_text(json.dumps(payload,ensure_ascii=False)+'\n',encoding='utf-8')
           print('Incidències fictícies parsejades:', len(matches[0]['incidents']) if matches else 0)
