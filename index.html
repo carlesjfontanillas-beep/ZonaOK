@@ -2420,10 +2420,19 @@ function zonaokScoreClubSide(row,club,side){
 function zonaokScoreTeamSide(row,fav,side){
   return !!fav&&zonaokFavoriteTeamMatches(row,fav)&&zonaokFavoriteTeamKey(row[side])===zonaokFavoriteTeamKey(fav.team);
 }
+function zonaokHomeFavorites(state=zonaokFavoriteState()){
+ const F=window.ZonaOKFederacions,mode=F?.mode||'all';
+ const teamFavorites=(Array.isArray(state.teams)?state.teams:[]).map((id,index)=>({team:zonaokFavoriteTeamFromId(id,state),index})).filter(x=>x.team&&F?.teamAllowed(x.team.id,mode)!==false);
+ const clubFavorites=(Array.isArray(state.clubs)?state.clubs:[]).map((name,index)=>({name,index})).filter(x=>typeof x.name==='string'&&x.name.trim()&&F?.clubAllowed(x.name,mode,totalAgendaRows)!==false);
+ return {teamFavorites,clubFavorites};
+}
+function zonaokHomeFavoriteTitle(teamFavorites,clubFavorites){
+ return clubFavorites.map(x=>x.name).join(' · ')||teamFavorites.map(x=>x.team.name||x.team.team).join(' · ')||'Els meus favorits';
+}
 function renderHome(){
- const box=$$('#home-cards');box.replaceChildren();const state=zonaokFavoriteState();
- if(window.ZonaOKFederacions?.mode==='esp'){const range=chosenWeek(),rows=agendaRows().filter(r=>r.iso>=range.start&&r.iso<=range.end).sort((a,b)=>(a.iso+a.time).localeCompare(b.iso+b.time));box.classList.remove('zok-home-no-favorites');$$('#home-favorites-title').textContent='Hoquei estatal · Setmana';for(const row of rows)box.append(createCard(row,'live'));if(!rows.length)box.append(mk('div','empty','No hi ha partits HE publicats aquesta setmana. Consulta altres setmanes o Resultats.'));$$('#home-count').textContent=rows.length+' partits';return;}
- const hasClubs=(state.clubs||[]).some(Boolean),hasTeams=(state.teams||[]).some(Boolean);
+ const box=$$('#home-cards');box.replaceChildren();const state=zonaokFavoriteState(),{teamFavorites,clubFavorites}=zonaokHomeFavorites(state);
+ $$('#home-favorites-title').textContent=zonaokHomeFavoriteTitle(teamFavorites,clubFavorites);
+ const hasClubs=clubFavorites.length>0,hasTeams=teamFavorites.length>0;
  if(!hasClubs&&!hasTeams){
    box.classList.add('zok-home-no-favorites');
    box.append(
@@ -2435,8 +2444,6 @@ function renderHome(){
  }
  box.classList.remove('zok-home-no-favorites');
  const found=new Map();
- const teamFavorites=Array.isArray(state.teams)?state.teams.map((id,index)=>({team:zonaokFavoriteTeamFromId(id,state),index})).filter(x=>x.team):[];
- const clubFavorites=Array.isArray(state.clubs)?state.clubs.map((name,index)=>({name,index})).filter(x=>typeof x.name==='string'&&x.name.trim()):[];
  // Els equips concrets seleccionats defineixen la portada; no s'hi barregen partits del club.
  if(teamFavorites.length){
    for(const {team} of teamFavorites){
@@ -2449,11 +2456,12 @@ function renderHome(){
        found.set([row.iso,row.time,normalize(row.home),normalize(row.away)].join('|'),row);
    }
  }
- const rows=[...found.values()].sort((a,b)=>String(a.iso||'').localeCompare(String(b.iso||''))||String(a.time||'99:99').localeCompare(String(b.time||'99:99')));
+ const rows=[...found.values()].filter(r=>window.ZonaOKFederacions?.allowRow(r)!==false).sort((a,b)=>String(a.iso||'').localeCompare(String(b.iso||''))||String(a.time||'99:99').localeCompare(String(b.time||'99:99')));
  for(const row of rows){
    box.append(createCard(row,'live'));
    zonaokPaintResult(box.lastElementChild,row,()=>['home','away'].map(side=>teamFavorites.length?teamFavorites.some(({team})=>zonaokScoreTeamSide(row,team,side)):clubFavorites.some(({name})=>zonaokScoreClubSide(row,name,side))));
  }
+ if(!rows.length)box.append(mk('div','empty','Els teus favorits no tenen partits aquesta setmana.'));
  $$('#home-count').textContent=rows.length+' partits';
 }
 function emptyResults(message){const v=mk('div','empty');v.append(mk('div','',message));document.getElementById('results-list').append(v)}
@@ -2895,7 +2903,7 @@ function zonaokFavoriteClubRows(i){const name=zonaokFavoriteClub(i);if(!name)ret
 function zonaokConfigureFavoriteNav(){
  const s=zonaokFavoriteState(),host=document.getElementById('zok-nav-favorites');
  const homeTitle=document.getElementById('home-favorites-title');
- if(homeTitle){const clubs=(s.clubs||[]),teams=(s.teams||[]).map(id=>{const f=zonaokFavoriteTeamFromId(id,s);return f?String(f.name||f.team):''}).filter(Boolean);homeTitle.textContent=clubs.length?clubs.join(' · '):teams.join(' · ')||'Els meus favorits';}
+ if(homeTitle){const {teamFavorites,clubFavorites}=zonaokHomeFavorites(s);homeTitle.textContent=zonaokHomeFavoriteTitle(teamFavorites,clubFavorites);}
  if(!host)return;
  window.ZonaOKSharedNav.render(host,s);
 }
