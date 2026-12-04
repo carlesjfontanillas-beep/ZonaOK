@@ -61,7 +61,7 @@ export default { async scheduled(controller, env) { if (!env.DB) return; await e
     const length=Number(request.headers.get("content-length")||0);
     if(length>512) return response({error:"too_large"},413);
     let b; try { const raw=await request.text(); if(raw.length>512)return response({error:"too_large"},413); b=JSON.parse(raw); } catch { return response({error:"invalid"},400); }
-    if (b?.consent !== true || typeof b.deviceId !== "string" || !/^[0-9a-f-]{36}$/i.test(b.deviceId) || typeof b.pwa !== "boolean") return response({error:"consent_required"},400);
+    if (b?.consent !== true || b.consentVersion !== "daily-v3" || typeof b.deviceId !== "string" || !/^[0-9a-f-]{36}$/i.test(b.deviceId) || typeof b.pwa !== "boolean") return response({error:"consent_required"},400);
     const ua=request.headers.get("user-agent")||"";
     const tablet=/iPad|Tablet|PlayBook|Silk/i.test(ua) || (/Android/i.test(ua)&&!/Mobile/i.test(ua));
     const device=tablet?"tablet":/iPhone|iPod/i.test(ua)?"iphone":/Android/i.test(ua)?"android":"computer";
@@ -74,7 +74,7 @@ export default { async scheduled(controller, env) { if (!env.DB) return; await e
     await env.DB.prepare("INSERT INTO daily_opens(day,device,client,country,region,city,opens) VALUES(?,?,?,?,?,?,1) ON CONFLICT(day,device,client,country,region,city) DO UPDATE SET opens=opens+1").bind(day,device,client,country,region,city).run();
     const dailyDigest=new Uint8Array(await crypto.subtle.digest("SHA-256",encoder.encode(b.deviceId+"|"+day)));
     const dailyHash=Array.from(dailyDigest,b=>b.toString(16).padStart(2,"0")).join("");
-    await env.DB.prepare("INSERT INTO daily_device_visits(day,id_hash,device,client) VALUES(?,?,?,?) ON CONFLICT(day,id_hash) DO UPDATE SET device=excluded.device,client=excluded.client").bind(day,dailyHash,device,client).run();
+    await env.DB.prepare("INSERT INTO daily_device_visits(day,id_hash,device,client,consent_version) VALUES(?,?,?,?,?) ON CONFLICT(day,id_hash) DO UPDATE SET device=excluded.device,client=excluded.client,consent_version=excluded.consent_version").bind(day,dailyHash,device,client,"daily-v3").run();
     await updateSketch(env.DB,day,b.deviceId);
     return response({ok:true},202);
   }
@@ -88,7 +88,7 @@ export default { async scheduled(controller, env) { if (!env.DB) return; await e
     const sketches=(await env.DB.prepare("SELECT registers FROM daily_device_sketch WHERE day>=? AND day<=?").bind(from,to).all()).results||[];
     const merged=Array(K).fill(0);
     for (const row of sketches) { const regs=Array.from(atob(row.registers),c=>c.charCodeAt(0)); for(let i=0;i<K;i++) if(regs[i]>merged[i]) merged[i]=regs[i]; }
-    const exactRows=(await env.DB.prepare("SELECT day,COUNT(*) AS devices FROM daily_device_visits WHERE day>=? AND day<=? GROUP BY day").bind(from,to).all()).results||[];
+    const exactRows=(await env.DB.prepare("SELECT day,COUNT(*) AS devices FROM daily_device_visits WHERE consent_version='daily-v3' AND day>=? AND day<=? GROUP BY day").bind(from,to).all()).results||[];
     const exactByDay=new Map(exactRows.map(x=>[x.day,x.devices]));
     const today=dayString(new Date());
     const opens=rows.reduce((n,x)=>n+x.opens,0);
