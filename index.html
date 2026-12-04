@@ -2768,25 +2768,33 @@ async function zonaokOpenStandingTeamMatches(entry,row,display){
   gap: 5px;
 }
 .zok-standing-history .match.zok-compact .side {
-  width: auto;
+  width: 100%;
   min-width: 0;
+  max-width: 100%;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   flex-direction: row;
   gap: 6px;
   text-align: left;
 }
 .zok-standing-history .match.zok-compact .side:last-child { flex-direction: row-reverse; text-align: right; }
 .zok-standing-history .match.zok-compact .side strong {
+  flex: 1 1 0;
+  min-width: 0;
+  text-align: left;
   font-size: 11px;
   line-height: 1.2;
   overflow-wrap: anywhere;
 }
+.zok-standing-history .match.zok-compact .side:last-child strong { text-align: right; }
 .zok-standing-history .match.zok-compact .crest {
   flex: 0 0 29px;
   width: 29px;
+  min-width: 29px;
+  max-width: 29px;
   height: 29px;
+  margin: 0;
   border-radius: 8px;
   box-shadow: none;
 }
@@ -3324,7 +3332,7 @@ window.ZonaOKRefreshMatches=window.ZonaOKRefreshSources=async function(){
  render();setTimeout(()=>window.ZonaOKRefreshSources?.(),0);
 })();
 </script>
-<script src="zonaok-retocs.js?v=20261125-favorite-colors1" defer></script>
+<script src="zonaok-retocs.js?v=20261204-alinear-escuts1" defer></script>
 <script>
 /* ZonaOK UI6: mateixa UI5, dades Magí/Ton gestionades pel nucli V19 integrat. */
 (function(){
