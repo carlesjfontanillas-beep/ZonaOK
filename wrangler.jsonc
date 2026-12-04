@@ -4,6 +4,8 @@
   "main": "zonaok-stats-worker.js",
   "compatibility_date": "2026-12-04",
   "workers_dev": true,
+  "observability": { "enabled": false },
+  "triggers": { "crons": ["17 3 * * *"] },
   "d1_databases": [
     { "binding": "DB", "database_name": "zonaok-stats-db", "database_id": "2ee0bbf5-5788-494a-a62c-fc349a497c73" }
   ]
