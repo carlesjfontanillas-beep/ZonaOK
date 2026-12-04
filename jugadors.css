@@ -196,3 +196,6 @@
 
 /* Un sol catàleg HC/HE, amb estat compartit i fitxes HE encara no disponibles. */
 #jp-unified-status{margin:5px 0 8px}#jp-search-panel .zok-jp-import-status:not(.zok-jp-error),html[data-zok-federacio="esp"] #jp-search-panel .zok-jp-import-status{display:none!important}#jp-search-panel [data-zok-federation="HE"] .zok-jp-row-main{cursor:default}#jp-search-panel input:disabled{opacity:.6}
+
+/* HE: geometria HC, amb el daurat identificatiu a les accions. */
+.zok-jp-match-side .zok-jp-he-acta{border-color:#e5a331!important;color:#fbc252!important;background:#173a57!important}
