@@ -489,7 +489,7 @@
           name.addEventListener('input', () => { selected.teamNames[id] = name.value.slice(0, 32); save(); });
           row.append(name);
           }
-          const pickerHost=document.createElement('div');pickerHost.className='zok-jp-team-picker';pickerHost.dataset.teamId=id;pickerHost.dataset.teamLabel=label;pickerHost.dataset.originalName=clean(selected.teamNames[id]||'');row.append(pickerHost);
+          const pickerHost=document.createElement('div');pickerHost.className='zok-jp-team-picker';pickerHost.dataset.teamId=id;pickerHost.dataset.teamLabel=label;pickerHost.dataset.leagueId=catalog.teamRecords.find(r=>r.key===id)?.leagueId||selected.teamLeagueIds[id]||'';pickerHost.dataset.originalName=clean(selected.teamNames[id]||'');row.append(pickerHost);
         }
         list.append(row);
       }
@@ -501,7 +501,7 @@
       }
       section.append(list);
       nodes.groups.append(section);
-      if (key === 'teams' && playerSection) {playerSection.hidden=federationMode()==='esp';nodes.groups.append(playerSection);if(playerSection.hidden){const note=document.createElement('p');note.className='zok-jp-note';note.textContent='Els favorits de jugadors HE encara no estan disponibles.';nodes.groups.append(note);}}
+      if (key === 'teams' && playerSection) {playerSection.hidden=false;nodes.groups.append(playerSection);}
     }
     renderCount();
     window.dispatchEvent(new CustomEvent('zonaok:team-pickers-rendered'));
