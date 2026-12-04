@@ -1918,7 +1918,7 @@ window.ZonaOKStateTeamName=(function makeResolver(table,preferred,fixtures){
     if(!document.getElementById('zok-team-quick-style')){const style=document.createElement('style');style.id='zok-team-quick-style';style.textContent='.zok-team-quick-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0 0 10px}.zok-team-quick-actions button{display:flex;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:42px;padding:8px 5px;border:1px solid #315875;border-radius:12px;background:#173a57;color:#f2f8ff;font:inherit;font-size:clamp(10px,2.8vw,12px);overflow-wrap:anywhere;font-weight:800;line-height:1.15}.zok-team-quick-actions button:focus-visible{outline:2px solid #ffb66f;outline-offset:2px}';document.head.append(style)}
     const actions=el('div','zok-team-quick-actions');
     const add=(label,icon,run)=>{const b=el('button','',icon+' '+label);if(label==='Rànquing')window.ZonaOKSetRankingLabel(b,label,15);b.type='button';b.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();run()});actions.append(b)};
-    add('Classificació','🏆',()=>window.ZonaOKOpenFilteredStandings?.(fav.category,league));
+    add('Classificació','🏆',()=>window.ZonaOKOpenFavoriteStanding?.(fav,league));
     add('Golejadors','⚽',()=>window.ZonaOKOpenScorers?.(fav.category,playerId,fav.name,fav.id));
     add(playerName.split(/\s+/)[0],'👤',()=>playerId.startsWith('HE:')?location.assign('jugadors.html?v=20261204-he-favorits1&playerId='+encodeURIComponent(playerId)):league?openFavoriteFecapaDialog('PLANTILLA · '+fav.category,{liga:league,vista:'plantillas'}):openFavoriteFecapaDialog('PLANTILLA · '+fav.category,{}, {pending:'No s’ha pogut identificar la lliga FECAPA d’aquest equip.'}));
     add('Rànquing','',()=>openFavoriteRanking(league,fav));
@@ -3014,6 +3014,71 @@ if(key==='celoni'||key==='barca'){
 }
 emptyResults('No hi ha partits disponibles per a aquesta secci\u00F3.',section.ids);}
 
+/* Classificació del grup favorit: finestra local, sense navegar ni canviar els filtres. */
+window.ZonaOKOpenFavoriteStanding=async(fav,league='')=>{
+  if(!fav?.category)return;
+  const previous=document.querySelector('dialog.zok-fav-standing-popup');if(previous?.open)previous.close();
+  const d=mk('dialog','zok-fav-standing-popup'),header=mk('header'),title=mk('strong','','🏆 CLASSIFICACIÓ'),close=mk('button','','×'),content=mk('div','zok-fav-standing-content');
+  d.setAttribute('aria-label','Classificació de '+fav.category);close.type='button';close.setAttribute('aria-label','Tancar classificació');close.onclick=()=>d.close();
+  header.append(title,close);d.append(header,content);content.append(mk('p','helper','Carregant classificació…'));document.body.append(d);
+  if(!document.getElementById('zok-fav-standing-popup-style')){
+    const style=mk('style');style.id='zok-fav-standing-popup-style';style.textContent=`
+    .zok-fav-standing-popup{box-sizing:border-box;width:min(96vw,640px);max-width:96vw;height:min(calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px),780px);max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px);padding:0;margin:auto;overflow:hidden;border:1px solid #52738a;border-radius:16px;background:#102e47;color:#edf5fc}
+    .zok-fav-standing-popup[open]{display:flex;flex-direction:column}
+    .zok-fav-standing-popup::backdrop{background:#031321bc}
+    .zok-fav-standing-popup>header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;border-bottom:1px solid #35516b;color:#fbc252;flex:none}
+    .zok-fav-standing-popup>header button{width:36px;height:36px;flex:0 0 36px;border:1px solid #52738a;border-radius:10px;background:#214762;color:#fff;font-size:23px;padding:0}
+    .zok-fav-standing-content{flex:1;min-height:0;min-width:0;overflow:auto;padding:10px}
+    .zok-fav-standing-content h3{margin:0;padding:10px;border-radius:12px 12px 0 0;background:#214762;color:#edf5fc;font-size:14px;display:flex;align-items:center;gap:8px}
+    .zok-fav-standing-content h3[data-zok-federation="HE"]{background:#e5a331;color:#10283c}
+    .zok-fav-standing-content .zok-standing-reading{display:block;margin:0;padding:5px 9px;background:#193e57;color:#c5ddeb;font-size:10px}
+    .zok-fav-standing-content .standings-wrap{width:100%;max-width:100%;min-width:0;overflow-x:auto;border-radius:0 0 12px 12px;-webkit-overflow-scrolling:touch}
+    .zok-fav-standing-content table.standings{width:100%;min-width:100%;border-radius:0;border-collapse:separate;border-spacing:0;font-size:12px}
+    .zok-fav-standing-content table.standings th,.zok-fav-standing-content table.standings td{padding:7px 5px;line-height:1.2;vertical-align:middle}
+    .zok-fav-standing-content table.standings th{font-size:10px;white-space:nowrap}
+    .zok-fav-standing-content table.standings :is(th,td):not(:nth-child(2)){width:1%;min-width:25px;white-space:nowrap;font-variant-numeric:tabular-nums}
+    .zok-fav-standing-content table.standings :is(th,td):nth-child(2){min-width:112px;width:34vw;max-width:175px;white-space:normal;overflow-wrap:anywhere;text-align:left}
+    .zok-fav-standing-content .zok-standing-team-link{text-decoration:none!important}
+    .zok-fav-standing-content .highlight,.zok-fav-standing-content .zok-standing-points{font-weight:850}
+    @media(max-width:440px){.zok-fav-standing-content table.standings{font-size:11px}.zok-fav-standing-content table.standings :is(th,td){padding:6px 4px}}
+    `;document.head.append(style);
+  }
+  d.addEventListener('close',()=>d.remove(),{once:true});d.showModal();close.blur();
+  const fed=window.ZonaOKFederacions,isHE=String(league).startsWith('HE:')||!!fed?.isState(fav.category),lid=v=>String(v||'').replace(/^HE:/,'').split(':')[0];
+  const findGroup=()=>{
+    const source=fed?.standings(store.classifications||{},isHE?'esp':'cat')||store.classifications||{};
+    const entries=Object.entries(source).filter(([id,g])=>zokCategoryKey(g.name||id)===zokCategoryKey(fav.category)&&(!league||lid(g.leagueId||id)===lid(league)));
+    if(entries.length===1)return entries[0];
+    const exact=entries.filter(([id,g])=>(g.standings||[]).some(row=>[row.team,zonaokStandingDisplayName(id,row.team)].some(v=>zonaokFavoriteTeamKey(v)===zonaokFavoriteTeamKey(fav.team))));
+    return exact.length===1?exact[0]:null;
+  };
+  try{
+    let found=findGroup();
+    if(!found||!found[1].standings?.length){await (isHE?fed?.load('classificacions'):window.ZonaOKReloadClassificacions?.());found=findGroup();}
+    if(!d.open)return;
+    content.replaceChildren();
+    if(!found||!found[1].standings?.length){content.append(mk('p','helper','No hi ha una classificació importada identificada per a aquest equip i grup.'));return;}
+    const [id,g]=found,rows=g.standings,entry={...g,id,name:g.name,rows};
+    const heading=mk('h3','',g.name);fed?.markFederation(heading,g,heading);
+    content.append(heading);
+    const at=g.standingsAt||g.capturedAt;if(at)content.append(mk('small','zok-standing-reading','Lectura: '+formatTimestamp(at)));
+    const labels={PTS:'Pts',PJ:'PJ',PG:'PG',PE:'PE',PP:'PP',GF:'GF',GC:'GC',DIF:'DIF',SAN:'SAN'};
+    const keys=[...new Set(rows.flatMap(r=>Object.keys(r.stats||{})))].filter(k=>rows.some(r=>r.stats?.[k]!=null&&r.stats[k]!==''));
+    const cols=[['pos','Pos.'],['team','Equip'],...(keys.length?keys.map(k=>['stats.'+k,labels[k]||k]):[['points','Pts'],['played','PJ'],['gf','GF'],['ga','GC'],['difference','DIF']])];
+    const table=mk('table','standings'),head=mk('tr');for(const [,label] of cols)head.append(mk('th','',label));table.append(head);
+    const target=zonaokFavoriteTeamKey(fav.team);
+    const matches=rows.filter(row=>[row.team,zonaokStandingDisplayName(id,row.team)].some(v=>zonaokFavoriteTeamKey(v)===target));
+    const own=matches.length===1?matches[0]:null;
+    for(const row of rows){
+      const team=zonaokStandingDisplayName(id,row.team),tr=mk('tr',row===own?'highlight':'');
+      fed?.markFederation(tr,g,null,false);
+      if(row===own){const tint=window.ZonaOKFavoriteColorForRow?.({home:team,away:'',competition:g.name,category:g.category});if(tint)tr.style.backgroundColor=tint;}
+      for(const [key] of cols){const value=key==='team'?team:key.startsWith('stats.')?row.stats?.[key.slice(6)]:row[key];const td=mk('td','',value??'—');if(key==='team'){td.classList.add('zok-standing-team-name');zonaokStandingTeamButton(td,entry,row,team);}if(key==='points'||key==='stats.PTS')td.classList.add('zok-standing-points');tr.append(td);}
+      table.append(tr);
+    }
+    const wrap=mk('div','standings-wrap');wrap.append(table);content.append(wrap);
+  }catch(error){if(d.open)content.replaceChildren(mk('p','helper','No s’ha pogut carregar la classificació. Torna-ho a provar.'));}
+};
 let quickStandingDialog=null;
 window.ZonaOKShowStanding= function(id){
   if(!['4789','4786'].includes(String(id)))return;
