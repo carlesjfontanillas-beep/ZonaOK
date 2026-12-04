@@ -9,10 +9,10 @@ URL='https://zonaok-push.carles-j-fontanillas.workers.dev/sports-incidents'
 def transport(packet,token,sender=None,max_requests=24):
     if sender is None:
         sender=lambda payload,auth:send(payload,auth,url=URL)
-    report={'requests':0,'accepted':0,'duplicates':0,'rejected':[],'deferred':0}
+    report={'requests':0,'accepted':0,'duplicates':0,'rejected':[],'deferred':0,'stopped':False}
     def send_part(matches):
         size=sum(len(m.get('incidents',[])) for m in matches)
-        if report['requests']>=max_requests:
+        if report['stopped'] or report['requests']>=max_requests:
             report['deferred']+=size or 1
             return False
         report['requests']+=1
@@ -35,7 +35,9 @@ def transport(packet,token,sender=None,max_requests=24):
                     left=send_part([{**m,'incidents':events[:cut]}])
                     right=send_part([{**m,'incidents':events[cut:]}])
                     return left and right
-        # Do not split or work around access, rate limit, or platform errors.
+        # Stop the remaining branches too on access, rate-limit or platform errors.
+        if status!=400 or result.get('error')!='invalid_incident':
+            report['stopped']=True
         report['rejected'].append({'http':status,'response':result,
             'matches':[{'matchId':m.get('fixture',{}).get('matchId'),
                         'events':[{'eventId':e.get('eventId'),'type':e.get('event'),

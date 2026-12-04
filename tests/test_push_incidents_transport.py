@@ -20,6 +20,14 @@ class IncidentTransportTests(unittest.TestCase):
     def test_no_split_on_denial(self):
         r,ok=transport(self.packet(),'test',lambda p,t:(403,{'error':'forbidden'}))
         self.assertFalse(ok);self.assertEqual(r['requests'],1)
+    def test_stop_remaining_branches_on_rate_limit(self):
+        calls=[]
+        def sender(p,t):
+            calls.append(p)
+            return (400,{'error':'invalid_incident'}) if len(calls)==1 else (429,{'error':'rate_limit'})
+        r,ok=transport(self.packet(),'test',sender)
+        self.assertFalse(ok);self.assertEqual(r['requests'],2)
+        self.assertTrue(r['stopped']);self.assertGreater(r['deferred'],0)
     def test_request_bound(self):
         r,ok=transport(self.packet(),'test',lambda p,t:(400,{'error':'invalid_incident'}),max_requests=1)
         self.assertFalse(ok);self.assertEqual(r['requests'],1);self.assertEqual(r['deferred'],3)
