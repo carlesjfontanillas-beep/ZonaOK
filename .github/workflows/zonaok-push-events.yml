@@ -8,6 +8,8 @@ on:
       - scripts/zonaok_live_idp.py
       - scripts/zonaok_fecapa_unificat.py
       - scripts/zonaok_push_live_incidents.py
+      - scripts/zonaok_push_incidents_transport.py
+      - scripts/zonaok_push_transport.py
       - scripts/zonaok_push_rfep.py
       - scripts/zonaok_schedule_gate.py
       - .github/workflows/zonaok-push-events.yml
@@ -55,14 +57,15 @@ jobs:
     outputs:
       run: ${{ steps.gate.outputs.run }}
       run_he: ${{ steps.gate_he.outputs.run }}
+      run_idp: ${{ steps.gate_idp.outputs.run }}
     steps:
       - uses: actions/checkout@v4
-        if: github.event_name == 'schedule' || github.event_name == 'push' || inputs.test_scenario == 'scheduled_now'
+        if: github.event_name == 'schedule' || github.event_name == 'push' || inputs.test_scenario == 'scheduled_now' || (inputs.test_scenario == 'production' && inputs.event_source == 'directe')
         with:
           ref: main
           persist-credentials: false
       - uses: actions/setup-python@v5
-        if: github.event_name == 'schedule' || github.event_name == 'push' || inputs.test_scenario == 'scheduled_now'
+        if: github.event_name == 'schedule' || github.event_name == 'push' || inputs.test_scenario == 'scheduled_now' || (inputs.test_scenario == 'production' && inputs.event_source == 'directe')
         with:
           python-version: '3.12'
       - name: Comprovar finestra d'Agenda abans de preparar avisos
@@ -92,6 +95,14 @@ jobs:
             echo 'run=true' >> "$GITHUB_OUTPUT"
             echo 'reason=rfep_data_or_code_updated' >> "$GITHUB_OUTPUT"
           fi
+      - name: Evitar cercadors IDP duplicats quan ja no hi ha identificadors pendents
+        id: gate_idp
+        if: ${{ steps.gate.outputs.run == 'true' && (github.event_name == 'schedule' || github.event_name == 'push' || inputs.test_scenario == 'scheduled_now' || (inputs.test_scenario == 'production' && inputs.event_source == 'directe')) }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/zonaok_live_idp.py select --input zonaok-tots-partits.json --output "$RUNNER_TEMP/nc-gate.json" --lookahead 10
+          python -c 'import json,sys; print("run="+str(bool(json.load(open(sys.argv[1]))["matches"])).lower())' "$RUNNER_TEMP/nc-gate.json" >> "$GITHUB_OUTPUT"
   avisos:
     needs: schedule-gate
     if: needs.schedule-gate.outputs.run == 'true'
@@ -352,13 +363,7 @@ jobs:
               m['incidents']=[e for e in m.get('incidents',[]) if e.get('event') in {"goal","card","directFoul"}]
           Path('push-live-notify.json').write_text(json.dumps(d,ensure_ascii=False),encoding='utf-8')
           PY
-          response="$(curl --silent --show-error --retry 2 --retry-delay 2 -w 'HTTP_STATUS:%{http_code}' \
-            -X POST 'https://zonaok-push.carles-j-fontanillas.workers.dev/sports-incidents' \
-            -H 'Content-Type: application/json' -H "Authorization: Bearer ${token}" \
-            --data-binary @push-live-notify.json)"
-          printf '%s\n' "$response"
-          status="${response##*HTTP_STATUS:}"
-          [[ "$status" =~ ^2[0-9][0-9]$ ]]
+          ZONAOK_PUSH_TOKEN="$token" python scripts/zonaok_push_incidents_transport.py push-live-notify.json
 
       - name: Desar diagnòstic d'enviament sense dades de subscriptors
         if: always()
@@ -366,7 +371,9 @@ jobs:
         with:
           name: zonaok-push-diagnostic
           if-no-files-found: ignore
-          path: push-transport-report.json
+          path: |
+            push-transport-report.json
+            push-incidents-transport-report.json
 
       - name: Conservar lectura real per a la fitxa ZonaOK
         if: ${{ always() && ((github.event_name == 'schedule' || github.event_name == 'push') || inputs.test_scenario == 'scheduled_now' || (inputs.test_scenario == 'production' && inputs.event_source == 'directe')) }}
@@ -675,7 +682,7 @@ jobs:
   idp-nacional:
     # Independent dels avisos: sense dependències ni cancel·lació d'altres jobs.
     needs: schedule-gate
-    if: ${{ needs.schedule-gate.outputs.run == 'true' && ((github.event_name == 'schedule' || github.event_name == 'push') || inputs.test_scenario == 'scheduled_now' || (inputs.test_scenario == 'production' && inputs.event_source == 'directe')) }}
+    if: ${{ needs.schedule-gate.outputs.run_idp == 'true' && ((github.event_name == 'schedule' || github.event_name == 'push') || inputs.test_scenario == 'scheduled_now' || (inputs.test_scenario == 'production' && inputs.event_source == 'directe')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 18
     permissions:

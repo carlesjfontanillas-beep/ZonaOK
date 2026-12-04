@@ -1,0 +1,53 @@
+#!/usr/bin/env python3
+"""Isolate real incident payloads rejected by the Worker; never invent events."""
+import json, os, sys
+from pathlib import Path
+from zonaok_push_transport import send
+
+URL='https://zonaok-push.carles-j-fontanillas.workers.dev/sports-incidents'
+
+def transport(packet,token,sender=None,max_requests=24):
+    if sender is None:
+        sender=lambda payload,auth:send(payload,auth,url=URL)
+    report={'requests':0,'accepted':0,'duplicates':0,'rejected':[],'deferred':0}
+    def send_part(matches):
+        size=sum(len(m.get('incidents',[])) for m in matches)
+        if report['requests']>=max_requests:
+            report['deferred']+=size or 1
+            return False
+        report['requests']+=1
+        status,result=sender({**packet,'matches':matches},token)
+        if 200<=status<300 and result.get('ok') is True:
+            for k in ('accepted','duplicates'):
+                if type(result.get(k)) is int:report[k]+=result[k]
+            return True
+        if status==400 and result.get('error')=='invalid_incident':
+            # Split by fixture first, then by incident. Preserve actual IDs
+            # and metadata so the Worker's deduplication remains effective.
+            if len(matches)>1:
+                cut=len(matches)//2
+                left=send_part(matches[:cut]);right=send_part(matches[cut:])
+                return left and right
+            if len(matches)==1:
+                m=matches[0];events=m.get('incidents',[])
+                if len(events)>1:
+                    cut=len(events)//2
+                    left=send_part([{**m,'incidents':events[:cut]}])
+                    right=send_part([{**m,'incidents':events[cut:]}])
+                    return left and right
+        # Do not split or work around access, rate limit, or platform errors.
+        report['rejected'].append({'http':status,'response':result,
+            'matches':[{'matchId':m.get('fixture',{}).get('matchId'),
+                        'events':[{'eventId':e.get('eventId'),'type':e.get('event'),
+                                   'cardType':e.get('cardType')} for e in m.get('incidents',[])]}
+                       for m in matches]})
+        return False
+    ok=send_part(packet['matches'])
+    return report,ok
+
+if __name__=='__main__':
+    packet=json.loads(Path(sys.argv[1]).read_text(encoding='utf-8'))
+    report,ok=transport(packet,os.environ['ZONAOK_PUSH_TOKEN'])
+    Path('push-incidents-transport-report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
+    print(json.dumps(report,ensure_ascii=False))
+    sys.exit(0 if ok else 1)
