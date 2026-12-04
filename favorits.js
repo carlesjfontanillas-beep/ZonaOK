@@ -18,7 +18,6 @@
     status: document.getElementById('favorites-status'),
     count: document.getElementById('favorites-count'),
     groups: document.getElementById('favorites-groups'),
-    search: document.getElementById('favorites-search'),
     clear: document.getElementById('favorites-clear'),
     scope: document.getElementById('favorites-scope-toggle'),
     scopeAll: document.getElementById('favorites-scope-all'),
@@ -343,10 +342,10 @@
     if(checked)selection[isFamily?'competitions':'categories'].push(option.label);
   }
   let categorySearch='';
+  const boxSearch={clubs:'',teams:''};
   function clearSearchAfterSelection(){
-    nodes.search.value='';
-    categorySearch='';
-    if(document.activeElement===nodes.search)nodes.search.blur();
+    boxSearch.clubs='';boxSearch.teams='';categorySearch='';
+    if(document.activeElement?.classList.contains('zok-favorite-category-search'))document.activeElement.blur();
   }
   window.addEventListener('zonaok:favorites-selection-added',()=>{if(!nodes.groups)return;clearSearchAfterSelection();render();});
   function renderCategoryGroup(matchingClubs,globalQuery){
@@ -396,9 +395,7 @@
   }
   function render() {
     if(fullCatalog)catalog=projectCatalog(fullCatalog,federationMode());
-    const query = norm(nodes.search.value);
-    const matchingClubs = new Set(query ? catalog.clubs.filter(club => norm(club).includes(query)).map(norm) : []);
-    if (query) for (const [alias,club] of catalog.clubNameLookup) if (alias.includes(query)) matchingClubs.add(norm(club));
+    const query='';const matchingClubs=new Set();
     const hasClubScope = selected.clubs.some(club => catalog.clubs.includes(club));
     const allActive = showAllOptions || !hasClubScope;
     nodes.scope.disabled = !hasClubScope;
@@ -421,8 +418,12 @@
       amount.textContent = `${selected[key].length} / ${catalog[key].length}`;
       heading.append(amount);
       section.append(heading);
+      const input=document.createElement('input');input.type='search';input.className='zok-favorite-category-search';input.placeholder=key==='clubs'?'Cerca clubs…':'Cerca equips…';input.setAttribute('aria-label',input.placeholder);input.autocomplete='off';input.value=boxSearch[key]||'';section.append(input);
       const list = document.createElement('div');
       list.className = 'zok-favorite-list';
+      const filterRows=[];
+      function filterBox(){const q=norm(input.value),clubs=new Set();if(q)for(const [alias,club] of catalog.clubNameLookup)if(alias.includes(q))clubs.add(norm(club));for(const {row,option,label} of filterRows)row.hidden=!!q&&!optionMatchesSearch(key,option,label,q,clubs);}
+      input.addEventListener('input',()=>{boxSearch[key]=input.value;filterBox()});
       const chosen = new Set(selected[key]);
       const options = scopedOptions(key, matchingClubs).sort((a, b) => {
         const selectedFirst = Number(chosen.has(optionId(b))) - Number(chosen.has(optionId(a)));
@@ -443,7 +444,7 @@
         const teamRow = key === 'teams';
         const row = document.createElement(teamRow ? 'div' : 'label');
         row.className = 'zok-favorite-option' + (teamRow ? ' zok-jp-team-row' : '');
-        row.hidden = Boolean(query && !optionMatchesSearch(key, option, label, query, matchingClubs));
+        filterRows.push({row,option,label});
         const checkbox = document.createElement('input');
         checkbox.type = 'checkbox';
         checkbox.checked = selected[key].includes(id);
@@ -499,7 +500,7 @@
         empty.textContent = 'No hi ha dades disponibles en els JSON publicats.';
         list.append(empty);
       }
-      section.append(list);
+      filterBox();section.append(list);
       nodes.groups.append(section);
       if (key === 'teams' && playerSection) {playerSection.hidden=false;nodes.groups.append(playerSection);}
     }
@@ -585,7 +586,6 @@
     load();
     return;
   }
-  nodes.search.addEventListener('input', render);
   nodes.scope.addEventListener('click', () => {
     showAllOptions = false;
     render();
