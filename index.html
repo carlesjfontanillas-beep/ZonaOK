@@ -235,7 +235,6 @@ body[data-zok-ui-tab="classificacions"] #results-list.cards{gap:0!important;grid
 #results-list .standings-wrap{margin:0 0 16px!important}
 #results-list .zok-standing-ranking-heading+.zok-standing-reading{margin:0!important;border-radius:0!important}
 #results-list h3.zok-standing-ranking-heading[data-zok-federation="HE"]{background:#e5a331!important;color:#10283c!important;border-left-color:#fbc252!important}
-#results-list h3.zok-standing-ranking-heading[data-zok-federation="HE"] .zok-standing-ranking-button{color:#10283c!important;background:#ffffff30}
 #results-list h3.zok-standing-ranking-heading[data-zok-federation="HE"] .zok-fed-label{background:#10283c!important;color:#ffd483!important}
 #results-list h3.zok-standing-ranking-heading[data-zok-federation="HE"]+.zok-standing-reading{background:#193e57}
 
@@ -2918,13 +2917,18 @@ function renderClassificationSection(box){
   for(const entry of entries){
     if(!hasCategory(entry,selectedCategory)||!hasClub(entry,selectedClub))continue;
     const heading=mk('h3','zok-standing-ranking-heading',entry.name);
-    const rankButton=mk('button','zok-standing-ranking-button');
-    rankButton.type='button';
-    rankButton.title='Rànquing · '+entry.name;
-    rankButton.setAttribute('aria-label','Obrir el rànquing de la competició de '+entry.name);
-    window.ZonaOKSetRankingLabel(rankButton,'',21);
-    rankButton.addEventListener('click',()=>window.ZonaOKOpenCompetitionRanking?.(entry,entry.federation==='HE'?fed?.get('classificacions'):undefined));
-    window.ZonaOKFederacions?.markFederation(heading,entry,heading);heading.append(rankButton);box.append(heading);
+    window.ZonaOKFederacions?.markFederation(heading,entry,heading);
+    const isHE=entry.federation==='HE'||String(entry.id).startsWith('HE:')||fed?.isState(entry.name);
+    if(!isHE){
+      const rankButton=mk('button','zok-standing-ranking-button');
+      rankButton.type='button';
+      rankButton.title='Rànquing · '+entry.name;
+      rankButton.setAttribute('aria-label','Obrir el rànquing de la competició de '+entry.name);
+      window.ZonaOKSetRankingLabel(rankButton,'',21);
+      rankButton.addEventListener('click',()=>window.ZonaOKOpenCompetitionRanking?.(entry));
+      heading.append(rankButton);
+    }
+    box.append(heading);
     if(entry.standingsAt)box.append(mk('small','helper zok-standing-reading','Lectura: '+formatTimestamp(entry.standingsAt)));
     const rows=entry.rows;
     if(!rows.length){emptyResults('Classificació pendent d’importar des de Safari.',[entry.id]);continue;}
