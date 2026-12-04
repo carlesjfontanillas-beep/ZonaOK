@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-04T20:35:20.648884+00:00",
+  "capturedAt": "2026-12-04T20:43:22.987860+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -9933,8 +9933,8 @@
       "category": "JUVENIL",
       "competition": "JUVENIL PLATA",
       "leagueId": "4785",
-      "capturedAt": "2026-12-04T05:12:30.278991+00:00",
-      "standingsAt": "2026-12-04T05:12:30.278991+00:00",
+      "capturedAt": "2026-12-04T20:43:22.987860+00:00",
+      "standingsAt": "2026-12-04T20:43:22.987860+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=clasificaciones",
       "standings": [
         {
@@ -10031,6 +10031,29 @@
         },
         {
           "pos": "5",
+          "team": "PONS LLEIDA C",
+          "teamId": "12296",
+          "teamLogo": "/fecapa/images/logos_clubes/339.png",
+          "played": "9",
+          "points": "15",
+          "gf": "45",
+          "ga": "31",
+          "difference": "14",
+          "stats": {
+            "PTS": "15",
+            "PJ": "9",
+            "PG": "4",
+            "PE": "3",
+            "PP": "2",
+            "GF": "45",
+            "GC": "31",
+            "DIF": "14"
+          },
+          "shortTeam": "LECC",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "6",
           "team": "CLUB HOQUEI VILA-SECA B",
           "teamId": "11752",
           "teamLogo": "/fecapa/images/logos_clubes/334.png",
@@ -10053,7 +10076,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "6",
+          "pos": "7",
           "team": "REUS DEPORTIU E E",
           "teamId": "12342",
           "teamLogo": "/fecapa/images/logos_clubes/328_2.png",
@@ -10076,7 +10099,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "7",
+          "pos": "8",
           "team": "CLUB PATI VILAFRANCA AKO",
           "teamId": "12314",
           "teamLogo": "/fecapa/images/logos_clubes/301.png",
@@ -10096,29 +10119,6 @@
             "DIF": "7"
           },
           "shortTeam": "CPV",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "8",
-          "team": "PONS LLEIDA C",
-          "teamId": "12296",
-          "teamLogo": "/fecapa/images/logos_clubes/339.png",
-          "played": "8",
-          "points": "12",
-          "gf": "38",
-          "ga": "31",
-          "difference": "7",
-          "stats": {
-            "PTS": "12",
-            "PJ": "8",
-            "PG": "3",
-            "PE": "3",
-            "PP": "2",
-            "GF": "38",
-            "GC": "31",
-            "DIF": "7"
-          },
-          "shortTeam": "LECC",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -10241,20 +10241,20 @@
           "team": "CLUB HOQUEI MOLLERUSSA B",
           "teamId": "11681",
           "teamLogo": "/fecapa/images/logos_clubes/340_1.png",
-          "played": "7",
+          "played": "8",
           "points": "0",
           "gf": "11",
-          "ga": "74",
-          "difference": "-63",
+          "ga": "81",
+          "difference": "-70",
           "stats": {
             "PTS": "0",
-            "PJ": "7",
+            "PJ": "8",
             "PG": "0",
             "PE": "0",
-            "PP": "7",
+            "PP": "8",
             "GF": "11",
-            "GC": "74",
-            "DIF": "-63"
+            "GC": "81",
+            "DIF": "-70"
           },
           "shortTeam": "HMBB",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -11873,8 +11873,8 @@
       "category": "INFANTIL",
       "competition": "INFANTIL OR",
       "leagueId": "4786",
-      "capturedAt": "2026-12-04T05:12:30.278991+00:00",
-      "standingsAt": "2026-12-04T05:12:30.278991+00:00",
+      "capturedAt": "2026-12-04T20:43:22.987860+00:00",
+      "standingsAt": "2026-12-04T20:43:22.987860+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=clasificaciones",
       "standings": [
         {
@@ -11902,6 +11902,29 @@
         },
         {
           "pos": "2",
+          "team": "CLUB PATÍ VILAFRANCA AKO A A",
+          "teamId": "12094",
+          "teamLogo": "/fecapa/images/logos_clubes/301.png",
+          "played": "11",
+          "points": "27",
+          "gf": "65",
+          "ga": "23",
+          "difference": "42",
+          "stats": {
+            "PTS": "27",
+            "PJ": "11",
+            "PG": "9",
+            "PE": "0",
+            "PP": "2",
+            "GF": "65",
+            "GC": "23",
+            "DIF": "42"
+          },
+          "shortTeam": "CPVA",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "3",
           "team": "AUTO VIGATANA PATÍ VIC A",
           "teamId": "12228",
           "teamLogo": "/fecapa/images/logos_clubes/692_2.png",
@@ -11921,29 +11944,6 @@
             "DIF": "42"
           },
           "shortTeam": "VICA",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "3",
-          "team": "CLUB PATÍ VILAFRANCA AKO A A",
-          "teamId": "12094",
-          "teamLogo": "/fecapa/images/logos_clubes/301.png",
-          "played": "10",
-          "points": "24",
-          "gf": "54",
-          "ga": "22",
-          "difference": "32",
-          "stats": {
-            "PTS": "24",
-            "PJ": "10",
-            "PG": "8",
-            "PE": "0",
-            "PP": "2",
-            "GF": "54",
-            "GC": "22",
-            "DIF": "32"
-          },
-          "shortTeam": "CPVA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -12043,20 +12043,20 @@
           "team": "CP RIUDEBITLLES A",
           "teamId": "11423",
           "teamLogo": "/fecapa/images/logos_clubes/279.png",
-          "played": "10",
+          "played": "11",
           "points": "1",
-          "gf": "23",
-          "ga": "67",
-          "difference": "-44",
+          "gf": "24",
+          "ga": "78",
+          "difference": "-54",
           "stats": {
             "PTS": "1",
-            "PJ": "10",
+            "PJ": "11",
             "PG": "0",
             "PE": "1",
-            "PP": "9",
-            "GF": "23",
-            "GC": "67",
-            "DIF": "-44"
+            "PP": "10",
+            "GF": "24",
+            "GC": "78",
+            "DIF": "-54"
           },
           "shortTeam": "CPRA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -15557,8 +15557,8 @@
       "category": "ALEVÍ",
       "competition": "ALEVÍ OR",
       "leagueId": "4789",
-      "capturedAt": "2026-12-04T05:12:30.278991+00:00",
-      "standingsAt": "2026-12-04T05:12:30.278991+00:00",
+      "capturedAt": "2026-12-04T20:43:22.987860+00:00",
+      "standingsAt": "2026-12-04T20:43:22.987860+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=clasificaciones",
       "standings": [
         {
@@ -15590,20 +15590,20 @@
           "team": "CP RIUDEBITLLES A",
           "teamId": "11422",
           "teamLogo": "/fecapa/images/logos_clubes/279.png",
-          "played": "10",
-          "points": "24",
-          "gf": "73",
-          "ga": "31",
-          "difference": "42",
+          "played": "11",
+          "points": "27",
+          "gf": "82",
+          "ga": "32",
+          "difference": "50",
           "stats": {
-            "PTS": "24",
-            "PJ": "10",
-            "PG": "8",
+            "PTS": "27",
+            "PJ": "11",
+            "PG": "9",
             "PE": "0",
             "PP": "2",
-            "GF": "73",
-            "GC": "31",
-            "DIF": "42",
+            "GF": "82",
+            "GC": "32",
+            "DIF": "50",
             "SAN": "0"
           },
           "shortTeam": "CPRA",
@@ -15710,20 +15710,20 @@
           "team": "CH RIPOLLET A",
           "teamId": "12437",
           "teamLogo": "/fecapa/images/logos_clubes/278.gif",
-          "played": "10",
+          "played": "11",
           "points": "4",
-          "gf": "15",
-          "ga": "63",
-          "difference": "-48",
+          "gf": "16",
+          "ga": "72",
+          "difference": "-56",
           "stats": {
             "PTS": "4",
-            "PJ": "10",
+            "PJ": "11",
             "PG": "1",
             "PE": "1",
-            "PP": "8",
-            "GF": "15",
-            "GC": "63",
-            "DIF": "-48",
+            "PP": "9",
+            "GF": "16",
+            "GC": "72",
+            "DIF": "-56",
             "SAN": "0"
           },
           "shortTeam": "CHRA",
@@ -41702,6 +41702,12 @@
     {
       "leagueId": "4785",
       "group": "JUVENIL PLATA 1",
+      "team": "PONS LLEIDA C",
+      "shortTeam": "LECC"
+    },
+    {
+      "leagueId": "4785",
+      "group": "JUVENIL PLATA 1",
       "team": "CLUB HOQUEI VILA-SECA B",
       "shortTeam": "HVSB"
     },
@@ -41716,12 +41722,6 @@
       "group": "JUVENIL PLATA 1",
       "team": "CLUB PATI VILAFRANCA AKO",
       "shortTeam": "CPV"
-    },
-    {
-      "leagueId": "4785",
-      "group": "JUVENIL PLATA 1",
-      "team": "PONS LLEIDA C",
-      "shortTeam": "LECC"
     },
     {
       "leagueId": "4785",
@@ -42170,14 +42170,14 @@
     {
       "leagueId": "4786",
       "group": "INFANTIL OR 3",
-      "team": "AUTO VIGATANA PATÍ VIC A",
-      "shortTeam": "VICA"
+      "team": "CLUB PATÍ VILAFRANCA AKO A A",
+      "shortTeam": "CPVA"
     },
     {
       "leagueId": "4786",
       "group": "INFANTIL OR 3",
-      "team": "CLUB PATÍ VILAFRANCA AKO A A",
-      "shortTeam": "CPVA"
+      "team": "AUTO VIGATANA PATÍ VIC A",
+      "shortTeam": "VICA"
     },
     {
       "leagueId": "4786",
