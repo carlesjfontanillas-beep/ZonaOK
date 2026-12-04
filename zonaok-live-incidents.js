@@ -56,12 +56,40 @@ function style(){if(document.getElementById('zok-live-incidents-style'))return;c
 .zok-li-list .zok-li-event[data-side=away]{justify-self:end;background:#38372f;border-color:#665a42;border-right:3px solid #e8bb73}
 .zok-li-list .zok-li-event[data-side=unknown]{justify-self:center;background:#263947}
 .zok-li-event[data-side=home] .zok-li-team-name{color:#a7d6fa}.zok-li-event[data-side=away] .zok-li-team-name{color:#ffe1ad}
+/* Compact timeline: two lines for ordinary events, additional lines only for official details. */
+.zok-li-list{gap:4px}
+.zok-li-list .zok-li-event{width:93%;padding:5px 6px;gap:5px;grid-template-columns:46px minmax(0,1fr) auto;min-height:0;line-height:1.15;border-radius:7px}
+.zok-li-event-info{min-width:0}
+.zok-li-event-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px}
+.zok-li-event-line .zok-li-kind{display:inline;font-size:11px;line-height:1.15}
+.zok-li-event-line .zok-li-team-name{font-size:10px;font-weight:650;line-height:1.15;overflow-wrap:anywhere;min-width:0}
+.zok-li-event .zok-li-official-description{font-size:10px;line-height:1.2;margin:2px 0 0}
+.zok-li-event .zok-li-clock{font-size:10px}
+.zok-li-event b{font-size:13px}
+.zok-li-event .zok-li-card-dot{width:7px;height:10px;margin-right:3px}
 .zok-li-card-dot{display:inline-block;width:9px;height:12px;border-radius:2px;vertical-align:-2px;margin-right:5px;border:1px solid #ffffff44;background:#8296b0}.zok-li-card-dot[data-color=blue]{background:#3893f5}.zok-li-card-dot[data-color=yellow]{background:#fbc252}.zok-li-card-dot[data-color=red]{background:#ed5353}
 `;document.head.append(s)}
 function renderTimeline(list,m,row){
  style();
  const events=Array.isArray(m?.incidents)?m.incidents:[];list.classList.add('zok-li-list');list.replaceChildren();
- for(const e of events){const kind=e.event==='goal'?'⚽ Gol':e.event==='directFoul'?'Falta directa':e.event==='foul'?'Falta':e.event==='timeout'?'Temps mort':e.event==='penalty'?'Penal':e.event!=='card'?(e.description||'Incidència'):e.cardType==='blue'?'Targeta blava':e.cardType==='red'?'Targeta vermella':e.cardType==='yellow'?'Targeta groga':'Targeta';const item=el('div','zok-li-event');item.dataset.kind=e.event;item.dataset.card=e.cardType||'';const side=eventSide(e,m.fixture,row);item.dataset.side=side;const who=el('div'),type=el('strong','zok-li-kind',kind);if(e.event==='card'){const dot=el('span','zok-li-card-dot');dot.dataset.color=e.cardType||'';dot.setAttribute('aria-hidden','true');type.prepend(dot)}who.append(type,el('strong','zok-li-team-name',e.team||'Equip no informat'),el('small','zok-li-side-label',side==='home'?'LOCAL':side==='away'?'VISITANT':'Equip sense identificar'));if(e.player)who.append(el('small','',e.player));const official=String(e.description||'').trim();const extra=(Array.isArray(e.details)?e.details:[]).map(x=>String(x||'').trim()).filter(x=>x&&![e.team,e.player,e.score,official,e.matchClock,e.period].some(v=>norm(v)===norm(x)));if(official&&!([kind,e.team,kind+' '+(e.team||'')].some(v=>norm(v)===norm(official))))who.append(el('small','zok-li-official-description',official));for(const detail of [...new Set(extra)])who.append(el('small','zok-li-official-description',detail));item.append(el('span','zok-li-clock',[e.period,e.matchClock].filter(Boolean).join(' ')),who,el('b','',e.score||''));list.append(item)}
+ for(const e of events){
+ const kind=e.event==='goal'?'⚽ Gol':e.event==='directFoul'?'🏑 Falta directa':e.event==='foul'?'⚠ Falta':e.event==='timeout'?'⏱ Temps mort':e.event==='penalty'?'🎯 Penal':e.event==='disallowedGoal'?'🚫 Gol anul·lat':e.event!=='card'?(e.description||'Incidència'):e.cardType==='blue'?'Targeta blava':e.cardType==='red'?'Targeta vermella':e.cardType==='yellow'?'Targeta groga':'Targeta';
+ const item=el('div','zok-li-event');item.dataset.kind=e.event;item.dataset.card=e.cardType||'';
+ const side=eventSide(e,m.fixture,row);item.dataset.side=side;
+ const who=el('div','zok-li-event-info'),line=el('div','zok-li-event-line'),type=el('strong','zok-li-kind',kind);
+ if(e.event==='card'){const dot=el('span','zok-li-card-dot');dot.dataset.color=e.cardType||'';dot.setAttribute('aria-hidden','true');type.prepend(dot)}
+ const teamName=el('span','zok-li-team-name',e.team||'Equip no informat');line.append(type,teamName);who.append(line);
+ const official=String(e.description||'').trim();
+ const clean=v=>norm(v).replace(/^[^A-Z0-9]+/,'').trim();
+ const simple=clean(kind);
+ const redundant=[kind,e.team,e.player,e.score,e.matchClock,e.period,kind+' '+(e.team||''),simple+' '+(e.team||'')].map(clean).filter(Boolean);
+ const isExtra=x=>x&&!redundant.includes(clean(x));
+ const detail=(Array.isArray(e.details)?e.details:[]).map(x=>String(x||'').trim()).filter(x=>isExtra(x)&&clean(x)!==clean(official));
+ const parts=[e.player,isExtra(official)?official:'',...detail].filter(Boolean);
+ if(parts.length)who.append(el('small','zok-li-official-description',[...new Set(parts)].join(' · ')));
+ item.setAttribute('aria-label',(side==='home'?'Local':side==='away'?'Visitant':'Equip sense identificar')+' · '+kind+' · '+(e.team||''));
+ item.append(el('span','zok-li-clock',[e.period,e.matchClock].filter(Boolean).join(' ')),who,el('b','',e.score||''));list.append(item)
+ }
 }
 function selectHE(packet,row,league,mid){
  if(packet?.source!=='RFEP'||!Array.isArray(packet.rows)||!mid)return null;
