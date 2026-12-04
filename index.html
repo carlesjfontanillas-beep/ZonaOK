@@ -2944,6 +2944,16 @@ function renderClassificationSection(box){
     const heading=mk('h3','zok-standing-ranking-heading',entry.name);
     window.ZonaOKFederacions?.markFederation(heading,entry,heading);
     const isHE=entry.federation==='HE'||String(entry.id).startsWith('HE:')||fed?.isState(entry.name);
+    const leagueId=String(entry.id).replace(/^HE:/,'').split(':')[0];
+    if(/^\d+$/.test(leagueId)){
+      const links=mk('span','zok-week-federation-links');
+      const official=mk('a','',isHE?'RFEP':'FECAPA');
+      official.href=(isHE?'https://www.hockeypatines.fep.es/':'https://www.hoqueipatins.fecapa.cat/')+'?liga='+encodeURIComponent(leagueId)+'&vista=clasificaciones';
+      official.target='_blank';official.rel='noopener noreferrer';
+      official.title='Classificació oficial · '+entry.name;
+      official.style.cssText=isHE?'border-color:#e5a331;color:#fbc252':'border-color:#29b6e4;color:#9ce1ff';
+      links.append(official);heading.append(links);
+    }
     if(!isHE){
       const rankButton=mk('button','zok-standing-ranking-button');
       rankButton.type='button';
