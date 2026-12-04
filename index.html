@@ -2397,10 +2397,10 @@ function weekText(){
   if(resultLabel){
     const fullSeason=section==='grupalevi'||section==='grupinfantil';
     resultLabel.hidden=section==='classificacions'||fullSeason;
-    const weekLabel=$('#results-week-label');if(weekLabel)weekLabel.textContent=fullSeason?'':'Setmana: '+label;
+    const weekLabel=$$('#results-week-label');if(weekLabel)weekLabel.textContent=fullSeason?'':'Setmana: '+label;
     const federation=window.ZonaOKFederacions?.mode||'all';
-    $('#zok-week-fecapa').hidden=federation==='esp';
-    $('#zok-week-rfep').hidden=federation==='cat';
+    const fecapaLink=$$('#zok-week-fecapa');if(fecapaLink)fecapaLink.hidden=federation==='esp';
+    const rfepLink=$$('#zok-week-rfep');if(rfepLink)rfepLink.hidden=federation==='cat';
   }
   const today=$$('#week-today');if(today)today.disabled=start===mondayISO()&&!showSeason;
 }
