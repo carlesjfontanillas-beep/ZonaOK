@@ -492,6 +492,76 @@ jobs:
             he-selection.json
             he-incidents-response.json
 
+  historial-incidencies-he:
+    needs: schedule-gate
+    if: needs.schedule-gate.outputs.run_he == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    concurrency:
+      group: zonaok-historial-incidencies-he
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Preparar lector RFEP
+        run: |
+          python -m pip install 'playwright>=1.55,<2'
+          python -m playwright install --with-deps webkit
+      - name: Llegir incidències dels partits actius
+        timeout-minutes: 5
+        run: |
+          python scripts/zonaok_push_rfep.py capture-live --output "$RUNNER_TEMP/he-live.json"
+          python scripts/zonaok_push_rfep.py candidates --agenda esp/agenda.json --live "$RUNNER_TEMP/he-live.json" --output "$RUNNER_TEMP/he-selection.json"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          p=Path(os.environ['RUNNER_TEMP'])/'he-selection.json'
+          d=json.loads(p.read_text());d['schema']='zonaok-push-live-selection-v1';p.write_text(json.dumps(d))
+          PY
+          python scripts/zonaok_push_rfep.py capture-incidents --selection "$RUNNER_TEMP/he-selection.json" --output "$RUNNER_TEMP/he-packet.json"
+      - name: Publicar incidències RFEP verificades
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            python - <<'PY'
+          import json, os
+          from pathlib import Path
+          from datetime import datetime, timezone, timedelta
+          p=Path('esp/incidencies-directe.json')
+          old=json.loads(p.read_text()) if p.exists() else {}
+          packet=json.loads((Path(os.environ['RUNNER_TEMP'])/'he-packet.json').read_text())
+          now=datetime.now(timezone.utc)
+          rows={}
+          for r in old.get('rows',[]):
+              try:
+                  if now-datetime.fromisoformat(r['capturedAt'].replace('Z','+00:00'))<timedelta(hours=6):
+                      rows[(r['leagueId'],r['matchId'])]=r
+              except (ValueError,KeyError): pass
+          for m in packet.get('matches',[]):
+              f=m['fixture'];key=(str(f['leagueId']),str(f['matchId']))
+              if m.get('source')!='RFEP' or not m.get('incidents'): continue
+              if rows.get(key,{}).get('capturedAt','')>m['observedAt']: continue
+              rows[key]={'leagueId':key[0],'matchId':key[1],'validated':True,'capturedAt':m['observedAt'],'incidents':m['incidents']}
+          p.write_text(json.dumps({'source':'RFEP','capturedAt':now.isoformat(),'rows':list(rows.values())},ensure_ascii=False)+'\n')
+          PY
+            git add esp/incidencies-directe.json
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m 'ZonaOK AUTO: incidències RFEP en directe'
+            if git push origin HEAD:main; then exit 0; fi
+            sleep "$((attempt * 3))"
+          done
+          exit 1
+
   historial-incidencies:
     # Independent dels avisos i de les preferències dels subscriptors.
     needs: schedule-gate
