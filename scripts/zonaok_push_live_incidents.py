@@ -64,9 +64,14 @@ def parse_incidents(text, fixture, *, season="2026/2027", observed_at=None):
     current_period = ""
     for line in lines[start + 1:]:
         normalized = norm(line)
+        if re.match(r"^(?:INFORME|INFORMACIO|REPORT)\s+(?:GENERAT|GENERADO|GENERATED)\b", normalized):
+            break
         period_header = PERIOD_HEADER.match(normalized)
         if period_header:
+            if current: blocks.append(current)
+            current = None
             current_period = period_header.group(1)
+            continue
         stamp = TIME.match(normalized)
         if stamp:
             if current: blocks.append(current)
