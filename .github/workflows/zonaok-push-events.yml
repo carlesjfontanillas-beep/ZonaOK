@@ -334,7 +334,7 @@ jobs:
             printf '%s\n' '{"schema":"zonaok-push-live-incidents-v1","season":"2026/2027","matches":[]}' > push-live-incidents.json
           else
             python -m pip install 'playwright>=1.55,<2'
-            python -m playwright install --with-deps chromium
+            python -m playwright install --with-deps webkit
             xvfb-run -a python scripts/zonaok_push_live_incidents.py capture --input push-live-selection.json --started push-detection.json --output push-live-incidents.json
           fi
       - name: Enviar incidències detectades pel canal habitual
@@ -493,11 +493,11 @@ jobs:
             he-incidents-response.json
 
   historial-incidencies:
-    # Sense bloquejar els avisos: reaprofita la captura real i completa la resta.
-    needs: [schedule-gate, avisos]
+    # Independent dels avisos i de les preferències dels subscriptors.
+    needs: schedule-gate
     if: ${{ always() && needs.schedule-gate.outputs.run == 'true' && ((github.event_name == 'schedule' || github.event_name == 'push') || inputs.test_scenario == 'scheduled_now' || (inputs.test_scenario == 'production' && inputs.event_source == 'directe')) }}
     runs-on: ubuntu-latest
-    timeout-minutes: 18
+    timeout-minutes: 10
     permissions:
       contents: write
     concurrency:
@@ -510,26 +510,21 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - uses: actions/download-artifact@v4
-        continue-on-error: true
-        with:
-          name: zonaok-incidencies-reals
-          path: ${{ runner.temp }}/zonaok-incidencies
       - name: Seleccionar Nacional Catalana pendent de lectura
         id: pending
         run: |
           set -euo pipefail
           python scripts/zonaok_push_live_incidents.py candidates --input zonaok-tots-partits.json --output "$RUNNER_TEMP/nc-all.json"
-          python scripts/zonaok_live_incidents_archive.py remaining --input "$RUNNER_TEMP/nc-all.json" --packet "$RUNNER_TEMP/zonaok-incidencies/push-live-incidents.json" --output "$RUNNER_TEMP/nc-remaining.json"
+          cp "$RUNNER_TEMP/nc-all.json" "$RUNNER_TEMP/nc-remaining.json"
           echo "count=$(python -c 'import json,sys; print(len(json.load(open(sys.argv[1]))["matches"]))' "$RUNNER_TEMP/nc-remaining.json")" >> "$GITHUB_OUTPUT"
       - name: Preparar navegador només si falta alguna lectura
         if: steps.pending.outputs.count != '0'
         run: |
           python -m pip install 'playwright>=1.55,<2'
-          python -m playwright install --with-deps chromium
+          python -m playwright install --with-deps webkit
       - name: Completar incidències sense subscriptors
         if: steps.pending.outputs.count != '0'
-        continue-on-error: true
+        timeout-minutes: 5
         run: |
           xvfb-run -a python scripts/zonaok_push_live_incidents.py capture --input "$RUNNER_TEMP/nc-remaining.json" --output "$RUNNER_TEMP/nc-extra.json"
       - name: Publicar historial verificat sense sobreescriure altres dades
@@ -541,7 +536,7 @@ jobs:
           for attempt in 1 2 3 4 5; do
             git fetch origin main
             git reset --hard origin/main
-            python scripts/zonaok_live_incidents_archive.py merge --input zonaok-live-incidents.json --packet "$RUNNER_TEMP/zonaok-incidencies/push-live-incidents.json" --packet "$RUNNER_TEMP/nc-extra.json" --output zonaok-live-incidents.json
+            python scripts/zonaok_live_incidents_archive.py merge --input zonaok-live-incidents.json --packet "$RUNNER_TEMP/nc-extra.json" --output zonaok-live-incidents.json
             git add zonaok-live-incidents.json
             if git diff --cached --quiet; then exit 0; fi
             git commit -m 'ZonaOK AUTO: historial incidències Nacional Catalana'
