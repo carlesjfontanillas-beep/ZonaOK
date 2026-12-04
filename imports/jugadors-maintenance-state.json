@@ -433162,7 +433162,7 @@
     "4779|148201": {
       "status": "pending",
       "fingerprint": "[4,5,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148201\"]",
-      "checkedAt": "2026-12-04T21:29:51.943229+00:00",
+      "checkedAt": "2026-12-04T21:49:37.562238+00:00",
       "statsAttemptRevision": 4,
       "partial": false,
       "incompleteReason": "summary_empty"
@@ -433323,7 +433323,7 @@
     "4779|148204": {
       "status": "pending",
       "fingerprint": "[1,10,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148204\"]",
-      "checkedAt": "2026-12-04T21:29:59.583164+00:00",
+      "checkedAt": "2026-12-04T21:49:37.563947+00:00",
       "statsAttemptRevision": 4,
       "details": {
         "source": "FECAPA",
@@ -483174,6 +483174,510 @@
           {
             "period": "TOTAL",
             "score": "2-4",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4781|153206": {
+      "status": "verified",
+      "fingerprint": "[2,3,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153206\"]",
+      "checkedAt": "2026-12-04T21:48:55.865236+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "2",
+            "away": "3"
+          },
+          "FALTES": {
+            "home": "8",
+            "away": "9"
+          },
+          "TARGETES BLAVES": {
+            "home": "1",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 8,
+          "away": 9
+        },
+        "header": {
+          "competition": "3ª CATALANA GRUP A",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ FOLGUEROLES LES ALZINES",
+          "dateTime": "04/12/2026 - 21:15",
+          "round": "JORNADA 11",
+          "referee1": "BAÑOS FUERTES, SAUL",
+          "rinkDelegate": "Marc Vilarrassa"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "BERRUEZO PUIG, CARLES"
+            },
+            {
+              "role": "Delegat",
+              "name": "ALGILAGA LOZANO, MARC"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "HOMS SERRABASSA, SANTI"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "PASTOR CAMI, OSCAR"
+            },
+            {
+              "role": "Delegat",
+              "name": "UBIETO MAS, ANTONIO"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "2-3",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4774|146407": {
+      "status": "verified",
+      "fingerprint": "[2,7,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4774&vista=calendar&partido=146407\"]",
+      "checkedAt": "2026-12-04T21:48:38.928206+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "2",
+            "away": "7"
+          },
+          "FALTES": {
+            "home": "8",
+            "away": "3"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 8,
+          "away": 3
+        },
+        "header": {
+          "competition": "NACIONAL CATALANA MASCULINA",
+          "season": "2026/2027",
+          "venue": "MASIES DE VOLTREGA",
+          "dateTime": "04/12/2026 - 20:15",
+          "round": "JORNADA 11",
+          "referee1": "BELLÉS MANRIQUE, SERGI",
+          "referee2": "BONASTRE SANZ, POL",
+          "timekeeper": "JURADO VALENZUELA, CARLOS JAVIER",
+          "rinkDelegate": "COROMINAS I CAPDEVILA, ANDREU"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "RODRIGUEZ DALMAU, DANIEL"
+            },
+            {
+              "role": "2n entrenador",
+              "name": "MOLAS SERRA, ALEIX"
+            },
+            {
+              "role": "Delegat",
+              "name": "COROMINAS CAPDEVILA, ANTONIO"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "GONZALEZ RAFEGAS, OSCAR"
+            },
+            {
+              "role": "Delegat",
+              "name": "ARRABAL RODRIGUEZ, TONI"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "1",
+            "score": "2-1",
+            "fouls": "2-1"
+          },
+          {
+            "period": "2",
+            "score": "0-6",
+            "fouls": "6-2"
+          },
+          {
+            "period": "TOTAL",
+            "score": "2-7",
+            "fouls": "8-3"
+          }
+        ],
+        "officialFouls": {
+          "home": 8,
+          "away": 3
+        }
+      },
+      "statsRevision": 4
+    },
+    "4780|155154": {
+      "status": "verified",
+      "fingerprint": "[3,2,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4780&vista=calendar&partido=155154\"]",
+      "checkedAt": "2026-12-04T21:48:47.014553+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "3",
+            "away": "2"
+          },
+          "FALTES": {
+            "home": "11",
+            "away": "11"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "1"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 11,
+          "away": 11
+        },
+        "header": {
+          "competition": "2ª CATALANA FEMENINA GRUP B",
+          "season": "2026/2027",
+          "venue": "BADALONA",
+          "dateTime": "04/12/2026 - 20:45",
+          "round": "JORNADA 10",
+          "referee1": "GARCIA VALLE, ELOI",
+          "rinkDelegate": "UREÑA DEL OLMO, JESUS MANUEL"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "SOLER PALAU, NIL"
+            },
+            {
+              "role": "2n entrenador",
+              "name": "PARDO PASCUAL, XAVIER"
+            },
+            {
+              "role": "Delegat",
+              "name": "MORENO GOMEZ, VERONICA"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "MORENO LÓPEZ, JULI"
+            },
+            {
+              "role": "Delegat",
+              "name": "SANCHEZ GOMEZ, MANUEL"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "RODRÍGUEZ CARRERAS, ANTONIO MANUEL"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "3-2",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4781|153205": {
+      "status": "verified",
+      "fingerprint": "[5,2,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153205\"]",
+      "checkedAt": "2026-12-04T21:48:55.859637+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "5",
+            "away": "2"
+          },
+          "FALTES": {
+            "home": "10",
+            "away": "19"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "1"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 10,
+          "away": 19
+        },
+        "header": {
+          "competition": "3ª CATALANA GRUP A",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ MUNICIPAL DE VILASSAR DE MAR",
+          "dateTime": "04/12/2026 - 21:15",
+          "round": "JORNADA 11",
+          "referee1": "MORISIO, ARIEL OSCAR",
+          "rinkDelegate": "BECERRIL QUEVEDO, PILAR"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "HERNAEZ ROVIRA, RICARD"
+            },
+            {
+              "role": "Delegat",
+              "name": "ELIAS GARDEAZABAL, FERNANDO"
+            }
+          ],
+          "away": [
+            {
+              "role": "Delegat",
+              "name": "LORENTE SANCHEZ, VANESSA"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "NAVARRO ADMIRABLE, JOEL"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "VÁZQUEZ PAULÍ, JORDI"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "5-2",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4774|146409": {
+      "status": "verified",
+      "fingerprint": "[3,4,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4774&vista=calendar&partido=146409\"]",
+      "checkedAt": "2026-12-04T21:48:38.934696+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "3",
+            "away": "4"
+          },
+          "FALTES": {
+            "home": "13",
+            "away": "7"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "1"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "1"
+          }
+        },
+        "fouls": {
+          "home": 13,
+          "away": 7
+        },
+        "header": {
+          "competition": "NACIONAL CATALANA MASCULINA",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ MUNICIPAL CAPELLADES",
+          "dateTime": "04/12/2026 - 20:45",
+          "round": "JORNADA 11",
+          "referee1": "CAPDEVILA JULIÀ, EDUARD JOSEP",
+          "referee2": "CASABELLA JIMÉNEZ, ORIOL",
+          "rinkDelegate": "ANTON HERNANDEZ, MARTIN"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "TADEO PLAZA, ANTONI"
+            },
+            {
+              "role": "2n entrenador",
+              "name": "MORENO LARA, VICTOR"
+            },
+            {
+              "role": "Delegat",
+              "name": "GUASCH TORRENS, JAVIER"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "SOLEY FERNANDEZ, MARC"
+            },
+            {
+              "role": "Delegat",
+              "name": "BIEDMA FERNANDEZ, LLUIS"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "GANGONELLS FAMADAS, ANGEL"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "1",
+            "score": "1-1",
+            "fouls": "6-6"
+          },
+          {
+            "period": "2",
+            "score": "2-3",
+            "fouls": "7-1"
+          },
+          {
+            "period": "TOTAL",
+            "score": "3-4",
+            "fouls": "13-7"
+          }
+        ],
+        "officialFouls": {
+          "home": 13,
+          "away": 7
+        }
+      },
+      "statsRevision": 4
+    },
+    "4780|155056": {
+      "status": "verified",
+      "fingerprint": "[8,1,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4780&vista=calendar&partido=155056\"]",
+      "checkedAt": "2026-12-04T21:48:47.009528+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "8",
+            "away": "1"
+          },
+          "FALTES": {
+            "home": "5",
+            "away": "4"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 5,
+          "away": 4
+        },
+        "header": {
+          "competition": "2ª CATALANA FEMENINA GRUP A",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ MUNICIPAL D ESPORTS DE SALT",
+          "dateTime": "04/12/2026 - 21:00",
+          "round": "JORNADA 9",
+          "referee1": "BASART DE DIEGO, PAU",
+          "timekeeper": "BARCELO MARCH, ALBERT",
+          "rinkDelegate": "CULEBRAS MARQUEZ, ANNA"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "CARRERAS BORRAS, MARCEL"
+            },
+            {
+              "role": "2n entrenador",
+              "name": "RUBIO SOMS, JOAQUIM"
+            },
+            {
+              "role": "Delegat",
+              "name": "BASERBA VIÑAS, SILVIA"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "PARRA BARNES, SERGI"
+            },
+            {
+              "role": "Delegat",
+              "name": "MUÑOZ LOZANO, SANDRA"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "FABREGAT MENDEZ, JOSE MANUEL"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "8-1",
             "fouls": "0-0"
           }
         ],

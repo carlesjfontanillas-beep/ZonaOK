@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T21:38:25Z",
+  "generatedAt": "2026-12-04T21:52:23Z",
   "source": "FECAPA-PLAYWRIGHT",
   "fixtures": [
     {
@@ -57424,6 +57424,15 @@
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152289"
     },
     {
+      "league": "4774",
+      "id": "146407",
+      "iso": "2026-12-04",
+      "time": "20:15",
+      "home": "CLUB PATÍ VOLTREGÀ - MASIES",
+      "away": "VICIO PHC SANT CUGAT",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4774&vista=calendar&partido=146407"
+    },
+    {
       "league": "4789",
       "id": "153107",
       "iso": "2026-12-04",
@@ -57478,6 +57487,15 @@
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar&partido=150325"
     },
     {
+      "league": "4780",
+      "id": "155154",
+      "iso": "2026-12-04",
+      "time": "20:45",
+      "home": "SANT JOSEP DE BADALONA",
+      "away": "BADIA IGUALADA FEMENÍ HCP",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4780&vista=calendar&partido=155154"
+    },
+    {
       "league": "4785",
       "id": "150322",
       "iso": "2026-12-04",
@@ -57487,6 +57505,15 @@
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar&partido=150322"
     },
     {
+      "league": "4774",
+      "id": "146409",
+      "iso": "2026-12-04",
+      "time": "20:45",
+      "home": "CAPELLADES",
+      "away": "UEH BARBERÀ",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4774&vista=calendar&partido=146409"
+    },
+    {
       "league": "4782",
       "id": "151001",
       "iso": "2026-12-04",
@@ -57494,6 +57521,15 @@
       "home": "GIRONA CLUB HOQUEI",
       "away": "IGUALADA HC D",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=calendar&partido=151001"
+    },
+    {
+      "league": "4780",
+      "id": "155056",
+      "iso": "2026-12-04",
+      "time": "21:00",
+      "home": "OXFORD HC SALT",
+      "away": "CLUB PATÍ MALGRAT GRUP ESCOBAR",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4780&vista=calendar&partido=155056"
     },
     {
       "league": "4802",
@@ -57512,6 +57548,24 @@
       "home": "ROTOTANK BIGUES I RIELLS A",
       "away": "HOQUEI CLARET A",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152402"
+    },
+    {
+      "league": "4781",
+      "id": "153205",
+      "iso": "2026-12-04",
+      "time": "21:15",
+      "home": "CLUB HOQUEI VILASSAR",
+      "away": "CH LES FRANQUESES",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153205"
+    },
+    {
+      "league": "4781",
+      "id": "153206",
+      "iso": "2026-12-04",
+      "time": "21:15",
+      "home": "CP FOLGUEROLES",
+      "away": "CP CALDES A",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153206"
     }
   ]
 }
