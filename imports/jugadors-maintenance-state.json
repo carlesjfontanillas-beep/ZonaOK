@@ -433162,10 +433162,10 @@
     "4779|148201": {
       "status": "pending",
       "fingerprint": "[4,5,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148201\"]",
-      "checkedAt": "2026-12-04T19:55:11.062023+00:00",
+      "checkedAt": "2026-12-04T20:15:10.041695+00:00",
       "statsAttemptRevision": 4,
       "partial": false,
-      "incompleteReason": "TimeoutError"
+      "incompleteReason": "summary_empty"
     },
     "4779|148202": {
       "status": "verified",
@@ -433323,7 +433323,7 @@
     "4779|148204": {
       "status": "pending",
       "fingerprint": "[1,10,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148204\"]",
-      "checkedAt": "2026-12-04T19:55:19.100093+00:00",
+      "checkedAt": "2026-12-04T20:15:10.043744+00:00",
       "statsAttemptRevision": 4,
       "details": {
         "source": "FECAPA",
@@ -481723,6 +481723,162 @@
           {
             "period": "TOTAL",
             "score": "6-0",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4784|151392": {
+      "status": "verified",
+      "fingerprint": "[1,7,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151392\"]",
+      "checkedAt": "2026-12-04T20:14:26.819408+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "1",
+            "away": "7"
+          },
+          "FALTES": {
+            "home": "10",
+            "away": "14"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 10,
+          "away": 14
+        },
+        "header": {
+          "competition": "JUVENIL OR 2",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ ESPORTIU MUNICIPAL ST CUGAT",
+          "dateTime": "04/12/2026 - 19:45",
+          "round": "JORNADA 11",
+          "referee1": "GRADOS MADRID, PATXI",
+          "rinkDelegate": "TATIANA RODRIGUEZ"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "MUÑOZ PEREZ, ENRIQUE"
+            },
+            {
+              "role": "Delegat",
+              "name": "ROIG AUBACH, JUDIT"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "GUSTEMS BROCH, JOSE MARIA"
+            },
+            {
+              "role": "Delegat",
+              "name": "ORTIN LAMIEL, ELISABET"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "LOPEZ RONDA, ISABEL CARMEN"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "1-7",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4784|151339": {
+      "status": "verified",
+      "fingerprint": "[3,4,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151339\"]",
+      "checkedAt": "2026-12-04T20:14:26.812798+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "3",
+            "away": "4"
+          },
+          "FALTES": {
+            "home": "9",
+            "away": "11"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 9,
+          "away": 11
+        },
+        "header": {
+          "competition": "JUVENIL OR 1",
+          "season": "2026/2027",
+          "venue": "PISTA POLIESPORTIVA DEL VILAR",
+          "dateTime": "04/12/2026 - 19:50",
+          "round": "JORNADA 11",
+          "referee1": "ANGLES BATISTA, JAUME",
+          "rinkDelegate": "GRAU BUSQUETS, MIRIAM"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "FERNANDEZ REQUENA, PAU"
+            },
+            {
+              "role": "Delegat",
+              "name": "GRAU BUSQUETS, MARIA DEL MAR"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "ESPINALT SUCARRATS, DAVID"
+            },
+            {
+              "role": "Delegat",
+              "name": "VIERA CANTERO, DANIEL"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "CAMP BALLESTA, IGNASI"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "3-4",
             "fouls": "0-0"
           }
         ],

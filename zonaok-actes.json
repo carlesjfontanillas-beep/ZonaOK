@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T19:59:21Z",
+  "generatedAt": "2026-12-04T20:24:06Z",
   "source": "FECAPA-PLAYWRIGHT",
   "fixtures": [
     {
@@ -57334,6 +57334,15 @@
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=152738"
     },
     {
+      "league": "4784",
+      "id": "151392",
+      "iso": "2026-12-04",
+      "time": "19:45",
+      "home": "VICIO PHC SANT CUGAT A",
+      "away": "CE NOIA FREIXENET A",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151392"
+    },
+    {
       "league": "4818",
       "id": "161381",
       "iso": "2026-12-04",
@@ -57341,6 +57350,15 @@
       "home": "CEH OLÍMPIC REUS C",
       "away": "HC VALLS FM LOGISTIC",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4818&vista=calendar&partido=161381"
+    },
+    {
+      "league": "4784",
+      "id": "151339",
+      "iso": "2026-12-04",
+      "time": "19:50",
+      "home": "HC VALLS FM LOGISTIC",
+      "away": "IGUALADA HC B",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151339"
     }
   ]
 }
