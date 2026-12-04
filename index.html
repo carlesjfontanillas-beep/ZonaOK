@@ -3697,15 +3697,46 @@ window.ZonaOKRefreshMatches=window.ZonaOKRefreshSources=async function(){
   <link rel="stylesheet" href="zonaok-actualitzacions.css?v=20261125-dashboard1">
   <script defer src="zonaok-actualitzacions.js?v=20261204-dashboard-order1"></script>
 <script defer src="zonaok-promocions.js?v=20261126-promocions2"></script>
-<dialog id="zok-about" aria-labelledby="zok-about-title" style="box-sizing:border-box;width:min(92vw,480px);max-height:85dvh;overflow:auto;background:#12354c;color:#eaf5ff;border:1px solid #52738a;border-radius:16px;padding:18px;line-height:1.55">
-<div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><h2 id="zok-about-title" style="color:#fbc252;margin:0;font-size:1.35rem">Què és ZonaOK?</h2><form method="dialog" style="margin:0"><button type="submit" class="mini" aria-label="Tancar">✕</button></form></div>
-<p>ZonaOK és una aplicació creada per un pare de dos nens que juguen a hoquei patins, que neix de la necessitat d'organitzar els partits dels seus fills i estar al dia de l'hoquei català i espanyol.</p>
-<p><strong>ZonaOK és una iniciativa sense ànim de lucre, creada senzillament per ajudar les famílies a organitzar els partits dels seus fills.</strong></p>
-<p>L'objectiu és facilitar el dia a dia de les famílies i dels aficionats a l'hoquei:</p>
-<ul><li>Organitzar i planificar millor els caps de setmana.</li><li>Afegir els partits directament al calendari personal.</li><li>Trobar fàcilment la ubicació dels pavellons.</li><li>Consultar resultats, classificacions i estadístiques.</li><li>Seguir els equips i jugadors favorits.</li></ul>
-<p>ZonaOK és un projecte independent que presenta la informació esportiva de la FECAPA i la RFEP d'una manera diferent, més pràctica, visual i personalitzada.</p>
-<p>L'aplicació incorpora enllaços directes a les webs oficials de les dues federacions per poder consultar i contrastar la informació original en qualsevol moment.</p>
-<p><strong>Feta per un pare d'hoquei, pensada per a tota la família de l'hoquei.</strong></p>
+<style>
+#zok-about:not([open]){display:none!important}
+#zok-about[open]{display:flex!important;flex-direction:column}
+#zok-about{position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(100vw,520px);max-width:100vw;height:100vh;height:100dvh;max-height:100dvh;padding:max(12px,env(safe-area-inset-top)) 16px max(12px,env(safe-area-inset-bottom));background:#0d2e43;color:#eaf5ff;border:0;border-radius:0;overflow:auto;font-size:clamp(12px,3.65vw,16px);line-height:1.28}
+#zok-about::backdrop{background:#031321dd}
+#zok-about .zok-about-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex:none}
+#zok-about h2{color:#fbc252;font-size:1.55em;margin:0}
+#zok-about form{margin:0}
+#zok-about .zok-about-close{width:36px;height:36px;min-height:0;padding:0;border:1px solid #52738a;border-radius:10px;background:#173a57;color:white;font-size:20px;line-height:1}
+#zok-about .zok-about-body{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:8px;min-height:0}
+#zok-about p{margin:0;font-size:inherit;line-height:inherit;color:inherit}
+#zok-about .zok-about-intro{padding:9px 0}
+#zok-about .zok-about-features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#zok-about .zok-about-tile{background:#173a57;border:1px solid #34546c;border-radius:10px;padding:8px;display:flex;align-items:center;gap:7px;font-weight:650}
+#zok-about .zok-about-icon{font-size:1.65em;line-height:1;flex:none}
+#zok-about .zok-about-note{background:#173a57;border-radius:10px;padding:9px 10px;display:flex;align-items:flex-start;gap:9px}
+#zok-about .zok-about-note strong{display:block;color:#fbc252;margin-bottom:3px}
+#zok-about .zok-about-favs{border:1px solid #e5a331}
+#zok-about .zok-about-links{display:flex;gap:7px;margin-top:5px}
+#zok-about .zok-about-links a{font-size:.87em;font-weight:800;text-decoration:none;padding:3px 8px;border:1px solid currentColor;border-radius:6px;color:#9ce1ff}
+#zok-about .zok-about-links a:last-child{color:#fbc252}
+#zok-about .zok-about-footer{text-align:center;color:#b6d2e5;font-size:.86em;font-weight:700}
+@media(max-height:700px){#zok-about{padding-left:12px;padding-right:12px;font-size:clamp(12px,3.4vw,14px)}#zok-about .zok-about-body{gap:5px}#zok-about .zok-about-intro{padding:3px 0}#zok-about .zok-about-tile,#zok-about .zok-about-note{padding:6px 8px}}
+@media(orientation:landscape) and (max-height:550px){#zok-about{width:100vw;font-size:12px}#zok-about .zok-about-body{display:grid;grid-template-columns:1fr 1fr;align-content:space-evenly;align-items:center;gap:5px 12px}#zok-about .zok-about-footer{grid-column:1/-1}}
+</style>
+<dialog id="zok-about" aria-labelledby="zok-about-title">
+<div class="zok-about-head"><h2 id="zok-about-title">🏑 Què és ZonaOK?</h2><form method="dialog"><button type="submit" class="zok-about-close" aria-label="Tancar">✕</button></form></div>
+<div class="zok-about-body">
+<p class="zok-about-intro"><strong>ZonaOK</strong> és una app creada per un pare de dos nens que juguen a hoquei patins, per organitzar els seus partits i seguir l’hoquei català i espanyol.</p>
+<div class="zok-about-features">
+<div class="zok-about-tile"><span class="zok-about-icon" aria-hidden="true">📅</span>Partits al calendari</div>
+<div class="zok-about-tile"><span class="zok-about-icon" aria-hidden="true">📍</span>Ubicació dels pavellons</div>
+<div class="zok-about-tile"><span class="zok-about-icon" aria-hidden="true">📊</span>Resultats i classificacions</div>
+<div class="zok-about-tile"><span class="zok-about-icon" aria-hidden="true">🗓️</span>Planifica el cap de setmana</div>
+</div>
+<div class="zok-about-note zok-about-favs"><span class="zok-about-icon" aria-hidden="true">⭐</span><div><strong>Personalitza ZonaOK</strong><p>Escull els teus clubs, equips o jugadors favorits i tindràs a mà la informació que més t’interessa.</p></div></div>
+<div class="zok-about-note"><span class="zok-about-icon" aria-hidden="true">💙</span><div><strong>Sense ànim de lucre</strong><p>Una iniciativa independent per ajudar les famílies a organitzar els partits dels seus fills.</p></div></div>
+<div class="zok-about-note"><span class="zok-about-icon" aria-hidden="true">🔗</span><div><strong>Informació de FECAPA i RFEP</strong><p>Les mateixes dades, presentades de manera més pràctica i visual. Amb enllaços directes per contrastar-les a les webs oficials.</p><div class="zok-about-links"><a href="https://www.hoqueipatins.fecapa.cat/" target="_blank" rel="noopener noreferrer">FECAPA ↗</a><a href="https://www.hockeypatines.fep.es/" target="_blank" rel="noopener noreferrer">RFEP ↗</a></div></div></div>
+<div class="zok-about-footer">Feta per un pare d’hoquei, per a tota la família de l’hoquei.</div>
+</div>
 </dialog>
 </body>
 </html>
