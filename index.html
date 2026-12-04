@@ -552,16 +552,30 @@ body.zok-ui-home main.app > .keyline > #data-label{display:none}
   </section>
   <section class="section">
     <div class="section-head">
-      <div><span class="overline">ACTUALITZACI&#xD3; &#xB7; FECAPA</span><h2>Actualitzar dades</h2></div>
+      <div><span class="overline">ACTUALITZACI&#xD3; &#xB7; HC &#xB7; HE</span><h2>Actualitzar dades</h2></div>
       <span class="section-tag" id="zok-dashboard-total">— partits</span><span id="total-count" hidden style="display:none!important"></span>
     </div>
     <div class="import-card zok-dashboard">
-      <div class="zok-dashboard-heading"><strong>HC · Estat de les dades FECAPA</strong><button id="zok-dashboard-refresh" type="button" class="secondary">↻ Recarregar resum</button></div>
+      <style>
+      .zok-dashboard-box{border:1px solid #52738a;border-radius:12px;margin:10px 0;overflow:hidden}
+      .zok-dashboard-box>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;font-weight:800;cursor:pointer;background:#173a57;color:#eaf5ff}
+      .zok-dashboard-box>summary::-webkit-details-marker{display:none}
+      .zok-dashboard-box>summary::after{content:'⌄';font-size:20px;line-height:1}
+      .zok-dashboard-box[open]>summary::after{transform:rotate(180deg)}
+      .zok-dashboard-box[data-fed="HC"]>summary{border-left:4px solid #29b6e4}
+      .zok-dashboard-box[data-fed="HE"]>summary{border-left:4px solid #fbc252}
+      .zok-dashboard-box-body{padding:10px;min-width:0;overflow-x:auto}
+      .zok-dashboard-box>summary:focus-visible{outline:2px solid #fbc252;outline-offset:-3px}
+      </style>
+      <div class="zok-dashboard-heading"><strong>Estat de les dades</strong><button id="zok-dashboard-refresh" type="button" class="secondary">↻ Recarregar resum</button></div>
       <p id="zok-dashboard-status" class="helper" role="status" aria-live="polite">Carregant el resum…</p>
+      <details class="zok-dashboard-box" data-fed="HC" open><summary>HC · Estat de les dades FECAPA</summary><div class="zok-dashboard-box-body">
       <div id="zok-dashboard-sources" class="zok-dashboard-sources"></div>
       <p class="zok-dashboard-hint">Els botons Flash obren GitHub Actions. Prem <strong>Run workflow</strong> amb l'opció ràpida preseleccionada.</p>
-      <div id="zok-dashboard-overview" class="zok-dashboard-overview"></div>
-      <div id="zok-dashboard-categories"></div>
+      <div id="zok-dashboard-overview" class="zok-dashboard-overview"></div></div></details>
+      <details class="zok-dashboard-box" data-fed="HE"><summary>HE · Estat de les dades RFEP</summary><div class="zok-dashboard-box-body"><div id="zok-dashboard-he" class="zok-dashboard-sources"></div></div></details>
+      <details class="zok-dashboard-box" data-fed="HC"><summary>HC · Partits per categoria</summary><div class="zok-dashboard-box-body" id="zok-dashboard-categories"></div></details>
+      <details class="zok-dashboard-box" data-fed="HE"><summary>HE · Partits per competició</summary><div class="zok-dashboard-box-body" id="zok-dashboard-he-categories"></div></details>
       <!-- Compatibilitat interna: controls antics retirats de la interfície. -->
       <div hidden style="display:none!important">
         <button id="reload-shared" type="button"></button><button id="export-shared" type="button"></button>
