@@ -33,6 +33,28 @@ def incident_id(season, fixture, item):
     material = "|".join(norm(v).replace("|", "/") for v in values)
     return hashlib.sha256(material.encode()).hexdigest()
 
+def parse_team_fouls(text):
+    """Only accept an explicit pair of team foul counters, never infer from cards."""
+    lines = [norm(x) for x in text.splitlines() if x.strip()]
+    label = r"(?:FALTES|FALTAS|FOULS)(?: (?:D EQUIP|DE L EQUIP|DE EQUIPO|DE EQUIP|COMESAS|COMETIDAS))?"
+    pairs = set()
+    for i, line in enumerate(lines):
+        if line in {"INCIDENCIES", "INCIDENCIAS", "INCIDENTS", "PLAY BY PLAY", "JUGADA A JUGADA"}:
+            break
+        m = re.fullmatch(r"(\d{1,2})\s+" + label + r"\s+(\d{1,2})", line)
+        if m:
+            pairs.add((int(m[1]), int(m[2])))
+        if re.fullmatch(label, line) and i > 0 and i+1 < len(lines):
+            if re.fullmatch(r"\d{1,2}", lines[i-1]) and re.fullmatch(r"\d{1,2}", lines[i+1]):
+                pairs.add((int(lines[i-1]), int(lines[i+1])))
+        m = re.fullmatch(label + r"\s+(\d{1,2})\s*[-:–]\s*(\d{1,2})", line)
+        if m:
+            pairs.add((int(m[1]), int(m[2])))
+    if len(pairs) == 1:
+        home, away = pairs.pop()
+        return {"home": home, "away": away}
+    return None
+
 def parse_incidents(text, fixture, *, season="2026/2027", observed_at=None):
     lines = [re.sub(r"\s+", " ", line).strip() for line in str(text or "").splitlines()]
     incidence_markers = {"INCIDENCIES", "INCIDENTS", "INCIDENCIAS", "PLAY BY PLAY", "JUGADA A JUGADA"}
@@ -378,7 +400,7 @@ async def capture_one(browser, match, *, season, started_ids):
             }""")
             print("FECAPA incident parser diagnostic:", json.dumps(diag, ensure_ascii=False))
         key = fixture.get("internalId") or (str(fixture.get("leagueId") or "") + "|" + str(fixture.get("matchId") or ""))
-        return {"fixture": fixture, "observedAt": captured, "startedNow": key in started_ids, "incidents": incidents}
+        return {"fixture": fixture, "observedAt": captured, "startedNow": key in started_ids, "incidents": incidents, "teamFouls": parse_team_fouls(text)}
     finally:
         if page is not original_page:
             await page.close()
