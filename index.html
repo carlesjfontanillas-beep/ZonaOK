@@ -228,6 +228,17 @@ body.zok-ui-home .zok-ui-home-section .section-head{margin-bottom:6px!important}
 #results-list table.standings td.zok-standing-points{font-weight:850}
 #results-list h3.zok-standing-ranking-heading{margin:12px 0 0!important;padding:7px 10px!important;min-height:42px;border-radius:12px 12px 0 0!important;font-size:14px!important}
 #results-list .zok-standing-ranking-heading+.zok-standing-reading{display:block;margin:0;padding:5px 9px;background:#193e57;color:#c5ddeb;font-size:10px;line-height:1.25}
+/* La graella de partits manté el seu espaiat; només Classificacions uneix els tres blocs. */
+body[data-zok-ui-tab="classificacions"] #results-list.cards{gap:0!important;grid-template-columns:minmax(0,1fr)}
+#results-list h3.zok-standing-ranking-heading{margin:0!important}
+#results-list h3.zok-standing-ranking-heading:first-child{margin-top:8px!important}
+#results-list .standings-wrap{margin:0 0 16px!important}
+#results-list .zok-standing-ranking-heading+.zok-standing-reading{margin:0!important;border-radius:0!important}
+#results-list h3.zok-standing-ranking-heading[data-zok-federation="HE"]{background:#e5a331!important;color:#10283c!important;border-left-color:#fbc252!important}
+#results-list h3.zok-standing-ranking-heading[data-zok-federation="HE"] .zok-standing-ranking-button{color:#10283c!important;background:#ffffff30}
+#results-list h3.zok-standing-ranking-heading[data-zok-federation="HE"] .zok-fed-label{background:#10283c!important;color:#ffd483!important}
+#results-list h3.zok-standing-ranking-heading[data-zok-federation="HE"]+.zok-standing-reading{background:#193e57}
+
 @media(max-width:440px){
  #results-list table.standings{font-size:11px}
  #results-list table.standings th,#results-list table.standings td{padding:6px 4px}
