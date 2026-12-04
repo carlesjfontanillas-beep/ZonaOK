@@ -47,12 +47,20 @@ def merge(old, packets):
             # completa posterior no duplica les anteriors ni perpetua correccions.
             fouls=m.get("teamFouls")
             valid_fouls=isinstance(fouls,dict) and all(type(fouls.get(side)) is int and fouls[side]>=0 for side in ("home","away"))
+            final_at=previous.get("finalDetectedAt") or (m.get("finalDetectedAt") or at if m.get("matchStatus")=="FINAL" else None)
             if not events and previous.get("incidents"):
+                matches[key]={**previous}
                 if valid_fouls:
-                    matches[key]={**previous,"teamFouls":{"home":fouls["home"],"away":fouls["away"]},"teamFoulsObservedAt":at}
+                    matches[key].update(teamFouls={"home":fouls["home"],"away":fouls["away"]},teamFoulsObservedAt=at)
+                if final_at:
+                    matches[key].update(matchStatus="FINAL",finalDetectedAt=final_at)
                 continue
             dedup={e["eventId"]:e for e in events}
             matches[key]={"fixture":{k:f.get(k,"") for k in ("leagueId","matchId","iso","time","competition","home","away","actaUrl")},"observedAt":at,"incidents":list(dedup.values())}
+            if final_at:
+                matches[key].update(matchStatus="FINAL",finalDetectedAt=final_at)
+            elif m.get("matchStatus")=="LIVE":
+                matches[key]["matchStatus"]="LIVE"
             if valid_fouls:
                 matches[key].update(teamFouls={"home":fouls["home"],"away":fouls["away"]},teamFoulsObservedAt=at)
             elif "teamFouls" in previous:
