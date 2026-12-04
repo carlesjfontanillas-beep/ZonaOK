@@ -11,6 +11,16 @@ const matchId=r=>[r.matchId,r.idp,r.id].some(v=>/^\d{4,10}$/.test(String(v??'').
 function categoryName(group){
  return group.replace(/\s+(?:GRUP|GRUPO|GROUP)\s+[A-Z0-9]+$/i,'').replace(/(\b(?:OR|PLATA|BRONZE|BRONCE|GOLD|SILVER))\s+\d+$/i,'$1').trim()||group;
 }
+function compareHC(a,b){
+ const age=v=>{const n=norm(v);if(/\b(?:PB|PREBENJAMI|PREBENJAMIN|INICIACIO|INICIACION|ESCOLETA|ESCOLA|MINI)\b/.test(n))return 8;if(/\bBENJAMI[N]?\b/.test(n))return 10;if(/\bALEVI[N]?\b/.test(n))return 12;if(/\bINFANTIL\b/.test(n))return 14;if(/\b(?:JUVENIL|CADET|CADETE)\b/.test(n))return 16;if(/\bJUNIOR\b/.test(n))return 19;const x=n.match(/\b(?:FEM(?:ENI|ENINO|ENINA)?|SUB|U)\s*(\d{1,2})\b/);if(x)return +x[1];if(/\b(?:VETERANS?|VETERANOS?|LCV|MASTER)\b/.test(n))return 40;if(/\b(?:SENIOR|CATALANA|NACIONAL|OK LIGA|IBERDROLA|ESTATAL|ABSOLUT[AA]?)\b/.test(n))return 30;return 99};
+ const tier=v=>{const n=norm(v);return /\b(?:OR|ORO)\b/.test(n)?0:/\bPLATA\b/.test(n)?1:/\b(?:BRONZE|BRONCE)\b/.test(n)?2:3};
+ return age(a)-age(b)||tier(a)-tier(b)||a.localeCompare(b,'ca',{numeric:true,sensitivity:'base'});
+}
+function compareHE(a,b){
+ const level=v=>{const n=norm(v);return /\bOK\s*LIGA\b/.test(n)?(/\bPLATA\b/.test(n)?2:/\b(?:BRONZE|BRONCE)\b/.test(n)?3:0):/\b(?:IBERDROLA)\b/.test(n)?0:/\bSUPER\s*COPA\b/.test(n)?4:/\bCOPA\b/.test(n)?5:6};
+ const gender=v=>/\b(?:FEMENINA|FEMENI|IBERDROLA)\b/.test(norm(v))?1:0;
+ return level(a)-level(b)||gender(a)-gender(b)||a.localeCompare(b,'ca',{numeric:true,sensitivity:'base'});
+}
 function summarize(doc,standings,master){
  const rows=Array.isArray(doc?.matches)?doc.matches:null;
  const groups=standings?.competitions&&typeof standings.competitions==='object'?Object.values(standings.competitions).filter(Boolean):null;
@@ -27,7 +37,7 @@ function summarize(doc,standings,master){
   for(const x of [c,g]){x.total++;if(hasScore)x.results++;if(hasLink)x.links++;if(hasActa)x.identified++;if(hasAct)x.verified++}
   if(hasScore)results++;if(hasLink)links++;if(hasActa)identified++;if(hasAct)verified++;if(hasScore&&!hasAct)pending++;
  }
- const sort=(a,b)=>a.name.localeCompare(b.name,'ca',{numeric:true,sensitivity:'base'});
+ const sort=(a,b)=>compareHC(a.name,b.name);
  const source=doc?.sources||{};
  const players=master?.players&&typeof master.players==='object'?Object.keys(master.players).length:null;
  const memberships=master?.memberships&&typeof master.memberships==='object'?Object.keys(master.memberships).length:null;
@@ -100,7 +110,7 @@ function renderHE(packets){
  const data=[['Agenda TOTAL',time(agenda),fmt(count)+' partits'],['En directe / resultats',latest([time(results),time(live),time(agenda)]),fmt(scored)+' partits amb marcador'],['Actes',time(acts),fmt(acts?ar.size:null)+' recuperades · '+fmt(verified)+' verificades · '+fmt(partial)+' parcials'],['Classificacions',latest([time(standings),...(gr||[]).map(g=>g.standingsAt)]),fmt(gr?.length)+' grups · '+fmt(gr?gr.reduce((n,g)=>n+(g.standings?.length||0),0):null)+' places d’equip'],['Jugadors',time(players),fmt(unique)+' jugadors · '+fmt(appearances)+' participacions']];
  for(const [label,at,detail] of data){const row=el('div','zok-dashboard-source'),info=el('div','zok-dashboard-info');info.append(el('strong','',label),el('span','zok-dashboard-date',date(at)),el('small','',detail));row.append(info);host.append(row)}
  const cats=new Map();for(const r of rows.values()){const name=text(r.competition)||'Sense categoria';if(!cats.has(name))cats.set(name,{name,total:0,results:0,identified:0,groups:[]});const c=cats.get(name);c.total++;if(score(r))c.results++;if(ar.has(key(r)))c.identified++}
- const heCats=$('zok-dashboard-he-categories');if(heCats)heCats.replaceChildren(table([...cats.values()].sort((a,b)=>a.name.localeCompare(b.name,'ca'))));else host.append(table([...cats.values()].sort((a,b)=>a.name.localeCompare(b.name,'ca'))));
+ const heCats=$('zok-dashboard-he-categories');if(heCats)heCats.replaceChildren(table([...cats.values()].sort((a,b)=>compareHE(a.name,b.name))));else host.append(table([...cats.values()].sort((a,b)=>compareHE(a.name,b.name))));
  return count;
 }
 async function json(path,gzip=false){
