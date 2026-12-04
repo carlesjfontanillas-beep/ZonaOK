@@ -348,8 +348,11 @@ async def capture_incidents(selection_path: Path, output: Path) -> None:
                     fixed["internalId"] = fixture.get("internalId") or fixture_id(fixture)
                     team_names = [str(fixed.get("home") or ""), str(fixed.get("away") or "")]
                     events_out = summary_incidents(incidence.get("text", ""), fixed, team_names, observed_at)
+                    labels = await scope.locator(".sidgad-modal-status:visible").all_inner_texts()
+                    finished = any(norm(label) in {"FINAL", "FINALIZADO", "FINALITZAT", "ACABADO", "ACABAT", "FINISHED", "FULL TIME"} for label in labels)
                     matches_out.append({"source": "RFEP", "fixture": fixed, "observedAt": observed_at,
-                                        "startedNow": False, "incidents": events_out})
+                                        "startedNow": False, "incidents": events_out,
+                                        **({"matchStatus": "FINAL", "finalDetectedAt": observed_at} if finished else {})})
                 finally:
                     await page.close()
         finally:
