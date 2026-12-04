@@ -481,7 +481,7 @@ jobs:
           from pathlib import Path
           d=json.loads(Path('he-incidents.json').read_text(encoding='utf-8'))
           for m in d.get('matches',[]):
-              m['incidents']=[e for e in m.get('incidents',[]) if e.get('event') in {"goal","card","directFoul","foul","penalty","timeout","disallowedGoal"}]
+              m['incidents']=[e for e in m.get('incidents',[]) if e.get('event') in {"goal","card","directFoul","penalty","timeout","disallowedGoal"}]
           Path('he-notify.json').write_text(json.dumps(d,ensure_ascii=False),encoding='utf-8')
           PY
           response="$(curl --silent --show-error --retry 2 --retry-delay 2 -w 'HTTP_STATUS:%{http_code}' \
