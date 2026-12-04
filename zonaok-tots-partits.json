@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-04T22:03:18Z",
+  "updatedAt": "2026-12-04T22:05:14Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-04T04:57:38Z",
@@ -156870,9 +156870,9 @@
       "venue": "PISTA POLIVALENT IGUALADA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "157571",
+      "leagueId": "4805",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4805&vista=calendar&partido=157571",
       "status": "FINAL",
       "round": "",
       "homeScore": 0,
@@ -156883,7 +156883,9 @@
       "directeUpdatedAt": "2026-12-04T22:03:15Z",
       "lastAgendaAt": "2026-12-02T06:29:29Z",
       "lastDirecteAt": "2026-12-04T22:03:15Z",
-      "finalDetectedAt": "2026-12-04T20:33:45Z"
+      "finalDetectedAt": "2026-12-04T20:33:45Z",
+      "actaCheckedAt": "2026-12-04T22:01:23.399394+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-12-04",
@@ -157183,9 +157185,9 @@
       "venue": "PAVELLÓ MUNICIPAL TORRELAVIT",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "146907",
+      "leagueId": "4776",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4776&vista=calendar&partido=146907",
       "status": "FINAL",
       "round": "",
       "homeScore": 6,
@@ -157202,7 +157204,9 @@
         "proof": "unique-season-pair"
       },
       "lastDirecteAt": "2026-12-04T22:03:15Z",
-      "finalDetectedAt": "2026-12-04T21:14:42Z"
+      "finalDetectedAt": "2026-12-04T21:14:42Z",
+      "actaCheckedAt": "2026-12-04T22:01:15.758639+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-12-04",
@@ -157393,9 +157397,9 @@
       "venue": "PAVELLÓ CELIA ARTIGA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "147210",
+      "leagueId": "4776",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4776&vista=calendar&partido=147210",
       "status": "FINAL",
       "round": "",
       "homeScore": 4,
@@ -157406,7 +157410,9 @@
       "directeUpdatedAt": "2026-12-04T22:03:15Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-04T22:03:15Z",
-      "finalDetectedAt": "2026-12-04T21:59:39Z"
+      "finalDetectedAt": "2026-12-04T21:59:39Z",
+      "actaCheckedAt": "2026-12-04T22:01:15.766672+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-12-04",
@@ -157673,9 +157679,9 @@
       "venue": "PAVELLO SANT JUST",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "163711",
+      "leagueId": "5045",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=5045&vista=calendar&partido=163711",
       "status": "FINAL",
       "round": "",
       "homeScore": 1,
@@ -157686,7 +157692,9 @@
       "directeUpdatedAt": "2026-12-04T22:03:15Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-04T22:03:15Z",
-      "finalDetectedAt": "2026-12-04T21:47:05Z"
+      "finalDetectedAt": "2026-12-04T21:47:05Z",
+      "actaCheckedAt": "2026-12-04T22:01:23.408566+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-12-04",
@@ -284072,8 +284080,8 @@
   "stats": {
     "total": 12218,
     "withScores": 6472,
-    "withActaLinks": 6396,
-    "verifiedActes": 6311
+    "withActaLinks": 6400,
+    "verifiedActes": 6315
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
