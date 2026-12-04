@@ -1,14 +1,14 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-04T21:28:21.461870+00:00",
+  "capturedAt": "2026-12-04T21:40:11.307943+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
       "category": "NACIONAL CATALANA MASCULINA",
       "competition": "NACIONAL CATALANA MASCULINA",
       "leagueId": "4774",
-      "capturedAt": "2026-12-04T21:09:13.844895+00:00",
-      "standingsAt": "2026-12-04T21:09:13.844895+00:00",
+      "capturedAt": "2026-12-04T21:40:11.307943+00:00",
+      "standingsAt": "2026-12-04T21:40:11.307943+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4774&vista=clasificaciones",
       "standings": [
         {
@@ -59,6 +59,29 @@
         },
         {
           "pos": "3",
+          "team": "UEH BARBERÀ",
+          "teamId": "11561",
+          "teamLogo": "/fecapa/images/logos_clubes/233.png",
+          "played": "11",
+          "points": "24",
+          "gf": "42",
+          "ga": "29",
+          "difference": "13",
+          "stats": {
+            "PTS": "24",
+            "PJ": "11",
+            "PG": "8",
+            "PE": "0",
+            "PP": "3",
+            "GF": "42",
+            "GC": "29",
+            "DIF": "13"
+          },
+          "shortTeam": "UEHB",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "4",
           "team": "CH CALDES RECAM LÀSER",
           "teamId": "11973",
           "teamLogo": "/fecapa/images/logos_clubes/237.png",
@@ -78,29 +101,6 @@
             "DIF": "14"
           },
           "shortTeam": "CHC",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "4",
-          "team": "UEH BARBERÀ",
-          "teamId": "11561",
-          "teamLogo": "/fecapa/images/logos_clubes/233.png",
-          "played": "10",
-          "points": "21",
-          "gf": "38",
-          "ga": "26",
-          "difference": "12",
-          "stats": {
-            "PTS": "21",
-            "PJ": "10",
-            "PG": "7",
-            "PE": "0",
-            "PP": "3",
-            "GF": "38",
-            "GC": "26",
-            "DIF": "12"
-          },
-          "shortTeam": "UEHB",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -223,20 +223,20 @@
           "team": "CAPELLADES",
           "teamId": "12326",
           "teamLogo": "/fecapa/images/logos_clubes/239.png",
-          "played": "10",
+          "played": "11",
           "points": "12",
-          "gf": "30",
-          "ga": "35",
-          "difference": "-5",
+          "gf": "33",
+          "ga": "39",
+          "difference": "-6",
           "stats": {
             "PTS": "12",
-            "PJ": "10",
+            "PJ": "11",
             "PG": "4",
             "PE": "0",
-            "PP": "6",
-            "GF": "30",
-            "GC": "35",
-            "DIF": "-5"
+            "PP": "7",
+            "GF": "33",
+            "GC": "39",
+            "DIF": "-6"
           },
           "shortTeam": "NAC",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -3890,8 +3890,8 @@
       "category": "2ª CATALANA FEMENINA",
       "competition": "2ª CATALANA FEMENINA",
       "leagueId": "4780",
-      "capturedAt": "2026-11-29T19:33:22.233240+00:00",
-      "standingsAt": "2026-11-29T19:33:22.233240+00:00",
+      "capturedAt": "2026-12-04T21:40:11.307943+00:00",
+      "standingsAt": "2026-12-04T21:40:11.307943+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4780&vista=clasificaciones",
       "standings": [
         {
@@ -4016,50 +4016,50 @@
         },
         {
           "pos": "6",
-          "team": "BADIA IGUALADA FEMENÍ HCP",
-          "teamId": "11711",
-          "teamLogo": "/fecapa/images/logos_clubes/474.png",
-          "played": "7",
-          "points": "13",
-          "gf": "25",
-          "ga": "15",
-          "difference": "10",
+          "team": "SANT JOSEP DE BADALONA",
+          "teamId": "11390",
+          "teamLogo": "/fecapa/images/logos_clubes/286_1.png",
+          "played": "9",
+          "points": "15",
+          "gf": "29",
+          "ga": "20",
+          "difference": "9",
           "stats": {
-            "PTS": "13",
-            "PJ": "7",
-            "PG": "4",
-            "PE": "1",
-            "PP": "2",
-            "GF": "25",
-            "GC": "15",
-            "DIF": "10",
+            "PTS": "15",
+            "PJ": "9",
+            "PG": "5",
+            "PE": "0",
+            "PP": "4",
+            "GF": "29",
+            "GC": "20",
+            "DIF": "9",
             "SAN": "0"
           },
-          "shortTeam": "IGDF",
+          "shortTeam": "SJB",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
           "pos": "7",
-          "team": "SANT JOSEP DE BADALONA",
-          "teamId": "11390",
-          "teamLogo": "/fecapa/images/logos_clubes/286_1.png",
+          "team": "BADIA IGUALADA FEMENÍ HCP",
+          "teamId": "11711",
+          "teamLogo": "/fecapa/images/logos_clubes/474.png",
           "played": "8",
-          "points": "12",
-          "gf": "26",
+          "points": "13",
+          "gf": "27",
           "ga": "18",
-          "difference": "8",
+          "difference": "9",
           "stats": {
-            "PTS": "12",
+            "PTS": "13",
             "PJ": "8",
             "PG": "4",
-            "PE": "0",
-            "PP": "4",
-            "GF": "26",
+            "PE": "1",
+            "PP": "3",
+            "GF": "27",
             "GC": "18",
-            "DIF": "8",
+            "DIF": "9",
             "SAN": "0"
           },
-          "shortTeam": "SJB",
+          "shortTeam": "IGDF",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -39242,14 +39242,14 @@
     {
       "leagueId": "4774",
       "group": "NACIONAL CATALANA MASCULINA",
-      "team": "CH CALDES RECAM LÀSER",
-      "shortTeam": "CHC"
+      "team": "UEH BARBERÀ",
+      "shortTeam": "UEHB"
     },
     {
       "leagueId": "4774",
       "group": "NACIONAL CATALANA MASCULINA",
-      "team": "UEH BARBERÀ",
-      "shortTeam": "UEHB"
+      "team": "CH CALDES RECAM LÀSER",
+      "shortTeam": "CHC"
     },
     {
       "leagueId": "4774",
@@ -40238,14 +40238,14 @@
     {
       "leagueId": "4780",
       "group": "2ª CATALANA FEMENINA GRUP B",
-      "team": "BADIA IGUALADA FEMENÍ HCP",
-      "shortTeam": "IGDF"
+      "team": "SANT JOSEP DE BADALONA",
+      "shortTeam": "SJB"
     },
     {
       "leagueId": "4780",
       "group": "2ª CATALANA FEMENINA GRUP B",
-      "team": "SANT JOSEP DE BADALONA",
-      "shortTeam": "SJB"
+      "team": "BADIA IGUALADA FEMENÍ HCP",
+      "shortTeam": "IGDF"
     },
     {
       "leagueId": "4780",
