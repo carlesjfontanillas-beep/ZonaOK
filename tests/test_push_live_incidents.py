@@ -8,7 +8,7 @@ from zonaok_push_live_incidents import candidates, parse_incidents, modal_identi
 FIXTURE = {"iso":"2026-11-21","time":"19:45","competition":"NACIONAL CATALANA MASCULINA","home":"HOQUEI CLUB CASTELLAR","away":"UEH BARBERÀ","leagueId":"4774","matchId":"146394"}
 
 class LiveIncidentTests(unittest.TestCase):
-    def test_parses_goals_cards_and_direct_free_hits_only(self):
+    def test_parses_goals_cards_direct_free_hits_and_team_fouls(self):
         text = """INCIDÈNCIES
 PERÍODE 2
 P2 01:58
@@ -30,10 +30,12 @@ Image
 FALTA UEH BARBERÀ
 """
         got = parse_incidents(text, FIXTURE, observed_at="2026-11-21T20:00:00Z")
-        self.assertEqual([x["event"] for x in got], ["directFoul", "goal", "card"])
+        self.assertEqual([x["event"] for x in got], ["directFoul", "goal", "card", "foul"])
         self.assertEqual(got[0]["team"], "UEH BARBERÀ")
         self.assertEqual(got[1]["score"], "2-0")
         self.assertEqual(got[2]["matchClock"], "20:34")
+        self.assertEqual(got[3]["team"], "UEH BARBERÀ")
+        self.assertEqual(got[3]["matchClock"], "23:00")
         self.assertTrue(all(len(x["eventId"]) == 64 for x in got))
         self.assertEqual(got, parse_incidents(text, FIXTURE, observed_at="2026-11-21T20:00:00Z"))
 
