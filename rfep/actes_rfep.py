@@ -217,7 +217,7 @@ def summary_incidents(text,fixture,team_names,observed_at):
         desc='';event=''
         for v in b['lines']:
             label=norm(v)
-            for pattern,kind in [(r'^FALTA DIRECTA\b','directFoul'),(r'^FALTA\b','foul'),(r'^TIEMPO MUERTO\b','timeout'),(r'^PENALTI(?:S)?\b','penalty'),(r'^TARJETA\b','card'),(r'^GOL\b','goal')]:
+            for pattern,kind in [(r'^FALTA DIRECTA\b','directFoul'),(r'^FALTA\b','foul'),(r'^TIEMPO MUERTO\b','timeout'),(r'^PENAL(?:TI|TY|TIS)?\b','penalty'),(r'^TARJETA\b','card'),(r'^GOL\b','goal'),(r'^(?:PARADA|ATURADA|SUSTITUCION|CAMBIO|EXPULSION|LANZAMIENTO|INICIO|FINAL|DESCANSO)\b','other')]:
                 if re.match(pattern,label):desc=v;event=kind;break
             if event:break
         if not event:continue
