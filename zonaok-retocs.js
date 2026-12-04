@@ -53,25 +53,33 @@
   gap: 5px;
 }
 #results-list .match.zok-compact .side {
-  width: auto;
+  width: 100%;
   min-width: 0;
+  max-width: 100%;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   flex-direction: row;
   gap: 6px;
   text-align: left;
 }
 #results-list .match.zok-compact .side:last-child { flex-direction: row-reverse; text-align: right; }
 #results-list .match.zok-compact .side strong {
+  flex: 1 1 0;
+  min-width: 0;
+  text-align: left;
   font-size: 11px;
   line-height: 1.2;
   overflow-wrap: anywhere;
 }
+#results-list .match.zok-compact .side:last-child strong { text-align: right; }
 #results-list .match.zok-compact .crest {
   flex: 0 0 29px;
   width: 29px;
+  min-width: 29px;
+  max-width: 29px;
   height: 29px;
+  margin: 0;
   border-radius: 8px;
   box-shadow: none;
 }
