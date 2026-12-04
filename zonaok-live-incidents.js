@@ -50,22 +50,22 @@ function style(){if(document.getElementById('zok-live-incidents-style'))return;c
 /* Mateix color a capçalera i registre; la posició indica local/visitant,
    independentment del tipus d'incidència o del color de la targeta. */
 .zok-li-dialog .zok-af-team[data-side=home]{color:#a7d6fa}.zok-li-dialog .zok-af-team[data-side=away]{color:#ffe1ad}
-.zok-li-fouls{display:block;font-size:12px;font-weight:700;line-height:1.2;margin-top:3px;color:inherit;white-space:nowrap;letter-spacing:0}.zok-li-side-label{display:block;font-size:9px;font-weight:800;letter-spacing:.07em;margin-top:3px}
+.zok-li-fouls{display:block;font-size:14px;font-weight:800;line-height:1.2;margin-top:3px;color:inherit;white-space:nowrap;letter-spacing:0}.zok-li-side-label{display:block;font-size:9px;font-weight:800;letter-spacing:.07em;margin-top:3px}
 .zok-li-list{gap:7px}.zok-li-list .zok-li-event{width:88%;min-width:0;box-sizing:border-box;grid-template-columns:48px minmax(0,1fr) auto;gap:6px;border:1px solid #45627a;border-left:1px solid #45627a;padding:8px}
 .zok-li-list .zok-li-event[data-side=home]{justify-self:start;background:#173c57;border-color:#416b8a;border-left:3px solid #83bdea}
 .zok-li-list .zok-li-event[data-side=away]{justify-self:end;background:#38372f;border-color:#665a42;border-right:3px solid #e8bb73}
 .zok-li-list .zok-li-event[data-side=unknown]{justify-self:center;background:#263947}
 .zok-li-event[data-side=home] .zok-li-team-name{color:#a7d6fa}.zok-li-event[data-side=away] .zok-li-team-name{color:#ffe1ad}
 /* Compact timeline: two lines for ordinary events, additional lines only for official details. */
-.zok-li-list{gap:4px}
-.zok-li-list .zok-li-event{width:93%;padding:5px 6px;gap:5px;grid-template-columns:54px minmax(0,1fr) auto;min-height:0;line-height:1.22;border-radius:7px}
+.zok-li-list{gap:6px}
+.zok-li-list .zok-li-event{width:94%;padding:7px 8px;gap:6px;grid-template-columns:56px minmax(0,1fr) auto;min-height:0;line-height:1.3;border-radius:7px}
 .zok-li-event-info{min-width:0}
 .zok-li-event-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px}
-.zok-li-event-line .zok-li-kind{display:inline;font-size:13px;line-height:1.22}
-.zok-li-event-line .zok-li-team-name{font-size:12px;font-weight:650;line-height:1.22;overflow-wrap:anywhere;min-width:0}
-.zok-li-event .zok-li-official-description{font-size:12px;line-height:1.25;margin:2px 0 0}
-.zok-li-event .zok-li-clock{font-size:11px}
-.zok-li-event b{font-size:15px}
+.zok-li-event-line .zok-li-kind{display:inline;font-size:14px;line-height:1.3}
+.zok-li-event-line .zok-li-team-name{font-size:13px;font-weight:650;line-height:1.3;overflow-wrap:anywhere;min-width:0}
+.zok-li-event .zok-li-official-description{font-size:13px;line-height:1.3;margin:3px 0 0}
+.zok-li-event .zok-li-clock{font-size:12px}
+.zok-li-event b{font-size:17px}.zok-li-event .zok-li-foul-number{font-size:18px;font-weight:900;color:#fbc252;min-width:1.4em;text-align:center}
 .zok-li-event .zok-li-card-dot{width:7px;height:10px;margin-right:3px}
 .zok-li-card-dot{display:inline-block;width:9px;height:12px;border-radius:2px;vertical-align:-2px;margin-right:5px;border:1px solid #ffffff44;background:#8296b0}.zok-li-card-dot[data-color=blue]{background:#3893f5}.zok-li-card-dot[data-color=yellow]{background:#fbc252}.zok-li-card-dot[data-color=red]{background:#ed5353}
 `;document.head.append(s)}
@@ -83,12 +83,16 @@ function renderTimeline(list,m,row){
  const clean=v=>norm(v).replace(/^[^A-Z0-9]+/,'').trim();
  const simple=clean(kind);
  const redundant=[kind,e.team,e.player,e.score,e.matchClock,e.period,kind+' '+(e.team||''),simple+' '+(e.team||'')].map(clean).filter(Boolean);
- const isExtra=x=>x&&!redundant.includes(clean(x));
+ const scoreKey=v=>String(v||'').trim().match(/^(\d+)\s*[-–:]\s*(\d+)$/)?.slice(1).map(Number).join(':');
+ const metadata=v=>/^(?:INFORME|INFORMACIO|REPORT)\s+(?:GENERAT|GENERADO|GENERATED)\b|^(?:PERIODE|PERIODO|PERIOD)\s+\d+\b|^P\d+$/.test(norm(v));
+ const isExtra=x=>x&&!metadata(x)&&!redundant.includes(clean(x))&&!(scoreKey(x)&&scoreKey(x)===scoreKey(e.score));
  const detail=(Array.isArray(e.details)?e.details:[]).map(x=>String(x||'').trim()).filter(x=>isExtra(x)&&clean(x)!==clean(official));
- const parts=[e.player,isExtra(official)?official:'',...detail].filter(Boolean);
+ const numbers=e.event==='foul'?[...new Set(detail.filter(x=>/^\d{1,2}$/.test(x)))]:[];
+ const foulNumber=numbers.length===1?numbers[0]:'';
+ const parts=[e.player,isExtra(official)?official:'',...detail.filter(x=>!foulNumber||x!==foulNumber)].filter(Boolean);
  if(parts.length)who.append(el('small','zok-li-official-description',[...new Set(parts)].join(' · ')));
  item.setAttribute('aria-label',(side==='home'?'Local':side==='away'?'Visitant':'Equip sense identificar')+' · '+kind+' · '+(e.team||''));
- item.append(el('span','zok-li-clock',[e.period,e.matchClock].filter(Boolean).join(' ')),who,el('b','',e.score||''));list.append(item)
+ item.append(el('span','zok-li-clock',[e.period,e.matchClock].filter(Boolean).join(' ')),who,el('b',foulNumber?'zok-li-foul-number':'',foulNumber||e.score||''));list.append(item)
  }
 }
 function selectHE(packet,row,league,mid){
