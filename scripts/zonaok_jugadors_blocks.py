@@ -118,6 +118,10 @@ async def run_matches(master,state,plan,deadline,report,workers=1):
                         result=ingest_appearances(candidate,l,m,summary,official,now())
                         if not result["stored"] or result["stored"]!=len(summary) or result["officialMatched"]!=len(summary) or result["conflicts"] or not old_by_match.get(key,set())<=set(candidate["matchAppearances"]):
                             error="incomplete_or_changed_roster"
+                            # Preserve only unambiguous, officially matched partial snapshots.
+                            if result["stored"] and not result["conflicts"] and result["officialMatched"]==result["stored"]:
+                                verify_master(candidate)
+                                merge_verified(master,candidate)
                         else:
                             verify_master(candidate)
                             merge_verified(master,candidate)
@@ -125,9 +129,10 @@ async def run_matches(master,state,plan,deadline,report,workers=1):
                     state[key]={"status":"pending" if error else "verified","fingerprint":r["fingerprint"],"checkedAt":now(),"statsAttemptRevision":STATS_REVISION}
                     if previous.get("details"):
                         state[key]["details"]=previous["details"]
-                    if error and previous.get("partial"):
-                        state[key]["partial"]=previous["partial"]
-                    if not error and details.get("source")=="FECAPA":
+                    if error:
+                        state[key]["partial"]=previous.get("partial") or bool(details.get("source")=="FECAPA" or (not error or error=="incomplete_or_changed_roster"))
+                        state[key]["incompleteReason"]=error
+                    if details.get("source")=="FECAPA":
                         old=state[key].get("details",{})
                         state[key]["details"]={**old,**details,"source":"FECAPA",
                             "fouls":{**old.get("fouls",{}),**details.get("fouls",{})},
