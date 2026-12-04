@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-04T19:09:20.425734+00:00",
+  "capturedAt": "2026-12-04T19:14:43.670558+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -10622,8 +10622,8 @@
       "category": "JUVENIL",
       "competition": "JUVENIL PLATA",
       "leagueId": "4785",
-      "capturedAt": "2026-12-04T05:12:30.278991+00:00",
-      "standingsAt": "2026-12-04T05:12:30.278991+00:00",
+      "capturedAt": "2026-12-04T19:14:43.670558+00:00",
+      "standingsAt": "2026-12-04T19:14:43.670558+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=clasificaciones",
       "standings": [
         {
@@ -10674,6 +10674,29 @@
         },
         {
           "pos": "3",
+          "team": "GENERALI HC PALAU C",
+          "teamId": "11322",
+          "teamLogo": "/fecapa/images/logos_clubes/271_1.png",
+          "played": "10",
+          "points": "22",
+          "gf": "51",
+          "ga": "29",
+          "difference": "22",
+          "stats": {
+            "PTS": "22",
+            "PJ": "10",
+            "PG": "7",
+            "PE": "1",
+            "PP": "2",
+            "GF": "51",
+            "GC": "29",
+            "DIF": "22"
+          },
+          "shortTeam": "PALC",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "4",
           "team": "CLUB PATÍ CENTELLES",
           "teamId": "11665",
           "teamLogo": "/fecapa/images/logos_clubes/243.png",
@@ -10693,29 +10716,6 @@
             "DIF": "21"
           },
           "shortTeam": "CPC",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "4",
-          "team": "GENERALI HC PALAU C",
-          "teamId": "11322",
-          "teamLogo": "/fecapa/images/logos_clubes/271_1.png",
-          "played": "9",
-          "points": "19",
-          "gf": "45",
-          "ga": "25",
-          "difference": "20",
-          "stats": {
-            "PTS": "19",
-            "PJ": "9",
-            "PG": "6",
-            "PE": "1",
-            "PP": "2",
-            "GF": "45",
-            "GC": "25",
-            "DIF": "20"
-          },
-          "shortTeam": "PALC",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -10884,20 +10884,20 @@
           "team": "FENIE ENERGIA CERDANYOLA CCH C",
           "teamId": "11945",
           "teamLogo": "/fecapa/images/logos_clubes/244.png",
-          "played": "9",
+          "played": "10",
           "points": "9",
-          "gf": "36",
-          "ga": "37",
-          "difference": "-1",
+          "gf": "40",
+          "ga": "43",
+          "difference": "-3",
           "stats": {
             "PTS": "9",
-            "PJ": "9",
+            "PJ": "10",
             "PG": "3",
             "PE": "0",
-            "PP": "6",
-            "GF": "36",
-            "GC": "37",
-            "DIF": "-1"
+            "PP": "7",
+            "GF": "40",
+            "GC": "43",
+            "DIF": "-3"
           },
           "shortTeam": "CCHC",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -41864,14 +41864,14 @@
     {
       "leagueId": "4785",
       "group": "JUVENIL PLATA 3",
-      "team": "CLUB PATÍ CENTELLES",
-      "shortTeam": "CPC"
+      "team": "GENERALI HC PALAU C",
+      "shortTeam": "PALC"
     },
     {
       "leagueId": "4785",
       "group": "JUVENIL PLATA 3",
-      "team": "GENERALI HC PALAU C",
-      "shortTeam": "PALC"
+      "team": "CLUB PATÍ CENTELLES",
+      "shortTeam": "CPC"
     },
     {
       "leagueId": "4785",
@@ -48121,6 +48121,78 @@
     },
     {
       "leagueId": "4858",
+      "group": "FASE DE GRUPS FRIT RAVICH LLIGA CATALANA - GRUP A",
+      "team": "IGUALADA HC",
+      "shortTeam": "IHC"
+    },
+    {
+      "leagueId": "4858",
+      "group": "FASE DE GRUPS FRIT RAVICH LLIGA CATALANA - GRUP A",
+      "team": "CE NOIA FREIXENET",
+      "shortTeam": "NOIA"
+    },
+    {
+      "leagueId": "4858",
+      "group": "FASE DE GRUPS FRIT RAVICH LLIGA CATALANA - GRUP A",
+      "team": "PONS LLEIDA",
+      "shortTeam": "LLE"
+    },
+    {
+      "leagueId": "4858",
+      "group": "FASE DE GRUPS FRIT RAVICH LLIGA CATALANA - GRUP A",
+      "team": "AMETLLER ORIGEN CP VILAFRANCA",
+      "shortTeam": "CPV"
+    },
+    {
+      "leagueId": "4858",
+      "group": "FASE DE GRUPS FRIT RAVICH LLIGA CATALANA - GRUP B",
+      "team": "BARÇA",
+      "shortTeam": "BAR"
+    },
+    {
+      "leagueId": "4858",
+      "group": "FASE DE GRUPS FRIT RAVICH LLIGA CATALANA - GRUP B",
+      "team": "CLUB PATÍ VOLTREGÀ",
+      "shortTeam": "CPV"
+    },
+    {
+      "leagueId": "4858",
+      "group": "FASE DE GRUPS FRIT RAVICH LLIGA CATALANA - GRUP B",
+      "team": "CH LLORET VILA ESPORTIVA",
+      "shortTeam": "LLO"
+    },
+    {
+      "leagueId": "4858",
+      "group": "FASE DE GRUPS FRIT RAVICH LLIGA CATALANA - GRUP B",
+      "team": "PAS ALCOI",
+      "shortTeam": "ALC"
+    },
+    {
+      "leagueId": "4858",
+      "group": "FASE DE GRUPS FRIT RAVICH LLIGA CATALANA - GRUP C",
+      "team": "CALAFELL LA MENORQUINA",
+      "shortTeam": "CPC"
+    },
+    {
+      "leagueId": "4858",
+      "group": "FASE DE GRUPS FRIT RAVICH LLIGA CATALANA - GRUP C",
+      "team": "REUS DEPORTIU BRASILIA",
+      "shortTeam": "RD"
+    },
+    {
+      "leagueId": "4858",
+      "group": "FASE DE GRUPS FRIT RAVICH LLIGA CATALANA - GRUP C",
+      "team": "SHUM FRIT RAVICH",
+      "shortTeam": "SHUM"
+    },
+    {
+      "leagueId": "4858",
+      "group": "FASE DE GRUPS FRIT RAVICH LLIGA CATALANA - GRUP C",
+      "team": "CH CALDES RECAM LÀSER",
+      "shortTeam": "CHC"
+    },
+    {
+      "leagueId": "4858",
       "group": "FASES FINALS FRIT RAVICH LLIGA CATALANA",
       "team": "BARÇA",
       "shortTeam": "BAR"
@@ -48190,6 +48262,54 @@
       "group": "FASES FINALS FRIT RAVICH LLIGA CATALANA",
       "team": "CE NOIA FREIXENET",
       "shortTeam": "NOIA"
+    },
+    {
+      "leagueId": "4860",
+      "group": "FASE DE GRUPS LLIGA CATALANA FEMENINA - GRUP A",
+      "team": "GENERALI HC PALAU",
+      "shortTeam": "PAL"
+    },
+    {
+      "leagueId": "4860",
+      "group": "FASE DE GRUPS LLIGA CATALANA FEMENINA - GRUP A",
+      "team": "FENIE ENERGIA CERDANYOLA CCH",
+      "shortTeam": "CCH"
+    },
+    {
+      "leagueId": "4860",
+      "group": "FASE DE GRUPS LLIGA CATALANA FEMENINA - GRUP A",
+      "team": "VICIO PHC SANT CUGAT",
+      "shortTeam": "PHSC"
+    },
+    {
+      "leagueId": "4860",
+      "group": "FASE DE GRUPS LLIGA CATALANA FEMENINA - GRUP A",
+      "team": "CH MATARÓ",
+      "shortTeam": "CHM"
+    },
+    {
+      "leagueId": "4860",
+      "group": "FASE DE GRUPS LLIGA CATALANA FEMENINA - GRUP B",
+      "team": "CLUB PATÍ VOLTREGÀ",
+      "shortTeam": "CPV"
+    },
+    {
+      "leagueId": "4860",
+      "group": "FASE DE GRUPS LLIGA CATALANA FEMENINA - GRUP B",
+      "team": "ORKLA BIGUES I RIELLS",
+      "shortTeam": "BIR"
+    },
+    {
+      "leagueId": "4860",
+      "group": "FASE DE GRUPS LLIGA CATALANA FEMENINA - GRUP B",
+      "team": "LLEIDANET ALPICAT",
+      "shortTeam": "HCA"
+    },
+    {
+      "leagueId": "4860",
+      "group": "FASE DE GRUPS LLIGA CATALANA FEMENINA - GRUP B",
+      "team": "MARTINELIA MANLLEU",
+      "shortTeam": "CPM"
     },
     {
       "leagueId": "4860",
@@ -48742,126 +48862,6 @@
       "group": "VETERANS TARRAGONA",
       "team": "HOQUEI CLUB VETERANS CUBELLES",
       "shortTeam": "HCVC"
-    },
-    {
-      "leagueId": "4858",
-      "group": "FASE DE GRUPS FRIT RAVICH LLIGA CATALANA - GRUP A",
-      "team": "IGUALADA HC",
-      "shortTeam": "IHC"
-    },
-    {
-      "leagueId": "4858",
-      "group": "FASE DE GRUPS FRIT RAVICH LLIGA CATALANA - GRUP A",
-      "team": "CE NOIA FREIXENET",
-      "shortTeam": "NOIA"
-    },
-    {
-      "leagueId": "4858",
-      "group": "FASE DE GRUPS FRIT RAVICH LLIGA CATALANA - GRUP A",
-      "team": "PONS LLEIDA",
-      "shortTeam": "LLE"
-    },
-    {
-      "leagueId": "4858",
-      "group": "FASE DE GRUPS FRIT RAVICH LLIGA CATALANA - GRUP A",
-      "team": "AMETLLER ORIGEN CP VILAFRANCA",
-      "shortTeam": "CPV"
-    },
-    {
-      "leagueId": "4858",
-      "group": "FASE DE GRUPS FRIT RAVICH LLIGA CATALANA - GRUP B",
-      "team": "BARÇA",
-      "shortTeam": "BAR"
-    },
-    {
-      "leagueId": "4858",
-      "group": "FASE DE GRUPS FRIT RAVICH LLIGA CATALANA - GRUP B",
-      "team": "CLUB PATÍ VOLTREGÀ",
-      "shortTeam": "CPV"
-    },
-    {
-      "leagueId": "4858",
-      "group": "FASE DE GRUPS FRIT RAVICH LLIGA CATALANA - GRUP B",
-      "team": "CH LLORET VILA ESPORTIVA",
-      "shortTeam": "LLO"
-    },
-    {
-      "leagueId": "4858",
-      "group": "FASE DE GRUPS FRIT RAVICH LLIGA CATALANA - GRUP B",
-      "team": "PAS ALCOI",
-      "shortTeam": "ALC"
-    },
-    {
-      "leagueId": "4858",
-      "group": "FASE DE GRUPS FRIT RAVICH LLIGA CATALANA - GRUP C",
-      "team": "CALAFELL LA MENORQUINA",
-      "shortTeam": "CPC"
-    },
-    {
-      "leagueId": "4858",
-      "group": "FASE DE GRUPS FRIT RAVICH LLIGA CATALANA - GRUP C",
-      "team": "REUS DEPORTIU BRASILIA",
-      "shortTeam": "RD"
-    },
-    {
-      "leagueId": "4858",
-      "group": "FASE DE GRUPS FRIT RAVICH LLIGA CATALANA - GRUP C",
-      "team": "SHUM FRIT RAVICH",
-      "shortTeam": "SHUM"
-    },
-    {
-      "leagueId": "4858",
-      "group": "FASE DE GRUPS FRIT RAVICH LLIGA CATALANA - GRUP C",
-      "team": "CH CALDES RECAM LÀSER",
-      "shortTeam": "CHC"
-    },
-    {
-      "leagueId": "4860",
-      "group": "FASE DE GRUPS LLIGA CATALANA FEMENINA - GRUP A",
-      "team": "GENERALI HC PALAU",
-      "shortTeam": "PAL"
-    },
-    {
-      "leagueId": "4860",
-      "group": "FASE DE GRUPS LLIGA CATALANA FEMENINA - GRUP A",
-      "team": "FENIE ENERGIA CERDANYOLA CCH",
-      "shortTeam": "CCH"
-    },
-    {
-      "leagueId": "4860",
-      "group": "FASE DE GRUPS LLIGA CATALANA FEMENINA - GRUP A",
-      "team": "VICIO PHC SANT CUGAT",
-      "shortTeam": "PHSC"
-    },
-    {
-      "leagueId": "4860",
-      "group": "FASE DE GRUPS LLIGA CATALANA FEMENINA - GRUP A",
-      "team": "CH MATARÓ",
-      "shortTeam": "CHM"
-    },
-    {
-      "leagueId": "4860",
-      "group": "FASE DE GRUPS LLIGA CATALANA FEMENINA - GRUP B",
-      "team": "CLUB PATÍ VOLTREGÀ",
-      "shortTeam": "CPV"
-    },
-    {
-      "leagueId": "4860",
-      "group": "FASE DE GRUPS LLIGA CATALANA FEMENINA - GRUP B",
-      "team": "ORKLA BIGUES I RIELLS",
-      "shortTeam": "BIR"
-    },
-    {
-      "leagueId": "4860",
-      "group": "FASE DE GRUPS LLIGA CATALANA FEMENINA - GRUP B",
-      "team": "LLEIDANET ALPICAT",
-      "shortTeam": "HCA"
-    },
-    {
-      "leagueId": "4860",
-      "group": "FASE DE GRUPS LLIGA CATALANA FEMENINA - GRUP B",
-      "team": "MARTINELIA MANLLEU",
-      "shortTeam": "CPM"
     }
   ]
 }
