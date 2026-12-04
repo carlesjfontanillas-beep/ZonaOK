@@ -21,7 +21,7 @@ function rebuildIdentityPairs(){
  }
 }
 const visibleFavorites=()=>{const f=new Set([...D.read().favorites,...(HE()?.readFav()||[])]);for(const id of [...f])if(identityPairs.has(id))f.add(identityPairs.get(id));return f};
-function uniqueIdentityRows(rows){if(mode()!=='all')return rows;const ids=new Set(rows.map(p=>p.playerId));return rows.filter(p=>!isHE(p.playerId)||!ids.has(identityPairs.get(p.playerId)))}
+function uniqueIdentityRows(rows){if(mode()!=='all')return rows;const ids=new Set(rows.map(p=>p.playerId));return rows.filter(p=>isHE(p.playerId)||!ids.has(identityPairs.get(p.playerId)))}
 function identityNavigation(id){const other=identityPairs.get(id);if(mode()!=='all'||!other)return;const bar=el('div','zok-jp-profile-back');for(const pid of [id,other].sort((a,b)=>Number(isHE(a))-Number(isHE(b)))){const label=isHE(pid)?'HE · Competicions estatals':'HC · Competicions catalanes';const b=btn(label,()=>{active=pid;membershipKey=ALL;rankingCategory='';tab='Resum';renderProfile()});b.setAttribute('aria-pressed',String(pid===id));bar.append(b)}root.append(bar)}
 
 const read=D.read;let playerIndex=new Map(D.players.map(p=>[p.playerId,p]));const byId=id=>isHE(id)?HE()?.players.find(p=>p.playerId===id):playerIndex.get(id);
