@@ -12,17 +12,17 @@ function response(data, status = 200, origin = ORIGIN) {
   }});
 }
 function safe(v, max = 80) { return typeof v === "string" ? v.trim().slice(0,max).replace(/[\u0000-\u001f<>]/g, "") : ""; }
-function dayString(d) { return d.toISOString().slice(0,10); }
+function dayString(d) { const p=Object.fromEntries(new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Madrid",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(d).map(x=>[x.type,x.value])); return p.year+"-"+p.month+"-"+p.day; }
 function range(period) {
-  const end = new Date(); end.setUTCHours(0,0,0,0);
-  const start = new Date(end);
+  const today=dayString(new Date());
+  const start=new Date(today+"T12:00:00Z");
   if (period === "today") {}
   else if (period === "week") { const dow = (start.getUTCDay()+6)%7; start.setUTCDate(start.getUTCDate()-dow); }
   else if (period === "month") start.setUTCDate(1);
   else if (period === "year") start.setUTCMonth(0,1);
   else if (period === "all") start.setUTCFullYear(2000,0,1);
   else return null;
-  return [dayString(start), dayString(end)];
+  return [dayString(start), today];
 }
 function estimate(registers) {
   const m=registers.length; let sum=0, zeros=0;
