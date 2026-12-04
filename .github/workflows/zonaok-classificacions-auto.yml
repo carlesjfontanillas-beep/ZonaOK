@@ -75,7 +75,7 @@ jobs:
       - name: Decidir si hi ha classificacions de finals pendents
         id: schedule_gate
         env:
-          REQUEST_SCOPE: ${{ github.event_name == 'push' && 'live' || github.event_name == 'schedule' && (github.event.schedule == '0 4 * * *' && 'fast' || 'live') || inputs.scope }}
+          REQUEST_SCOPE: ${{ github.event_name == 'push' && (contains(github.event.head_commit.message, '[recuperar-lliga-catalana]') && 'fast' || 'live') || github.event_name == 'schedule' && (github.event.schedule == '0 4 * * *' && 'fast' || 'live') || inputs.scope }}
         run: |
           python - <<'PY'
           import os,sys
@@ -107,9 +107,9 @@ jobs:
       - name: Navegar per FECAPA i capturar les classificacions (V2 rapida/completa)
         if: ${{ steps.schedule_gate.outputs.run == 'true' }}
         env:
-          LEAGUE_IDS: ${{ inputs.league_ids || '' }}
+          LEAGUE_IDS: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[recuperar-lliga-catalana]') && '4858,4860' || inputs.league_ids || '' }}
           LIMIT: ${{ github.event_name == 'push' && '50' || github.event_name == 'schedule' && (github.event.schedule == '0 4 * * *' && '50' || '20') || inputs.limit }}
-          SCOPE: ${{ github.event_name == 'push' && 'live' || github.event_name == 'schedule' && (github.event.schedule == '0 4 * * *' && 'fast' || 'live') || inputs.scope }}
+          SCOPE: ${{ github.event_name == 'push' && (contains(github.event.head_commit.message, '[recuperar-lliga-catalana]') && 'fast' || 'live') || github.event_name == 'schedule' && (github.event.schedule == '0 4 * * *' && 'fast' || 'live') || inputs.scope }}
           OFFSET: ${{ github.event_name == 'schedule' && '0' || inputs.offset }}
         shell: bash
         run: |
@@ -229,7 +229,7 @@ jobs:
         if: ${{ success() && steps.schedule_gate.outputs.run == 'true' && (github.event_name != 'workflow_dispatch' || inputs.publish) }}
         env:
           GH_TOKEN: ${{ github.token }}
-          REQUEST_SCOPE: ${{ github.event_name == 'push' && 'live' || github.event_name == 'schedule' && (github.event.schedule == '0 4 * * *' && 'fast' || 'live') || inputs.scope }}
+          REQUEST_SCOPE: ${{ github.event_name == 'push' && (contains(github.event.head_commit.message, '[recuperar-lliga-catalana]') && 'fast' || 'live') || github.event_name == 'schedule' && (github.event.schedule == '0 4 * * *' && 'fast' || 'live') || inputs.scope }}
         run: |
           set -euo pipefail
           ids=$(python -c 'import json; d=json.load(open("diagnostic-classificacions.json")); print(",".join(d["unattemptedLeagueIds"]) if not d.get("blocked") and (d["found"] or d["failed"]) and d["selection"]["scope"]!="live" else "")')
