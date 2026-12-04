@@ -79,14 +79,23 @@ def parse_incidents(text, fixture, *, season="2026/2027", observed_at=None):
     if current: blocks.append(current)
     output, counts = [], Counter()
     for block in blocks:
-        event_prefix = r"^(GOL|GOAL|TARGETA|TARJETA|YELLOW CARD|BLUE CARD|RED CARD|CARD|FALTA DIRECTA|DIRECT FOUL|DIRECT FREE HIT)\b"
+        event_prefix = r"^(GOL|GOAL|TARGETA|TARJETA|YELLOW CARD|BLUE CARD|RED CARD|CARD|FALTA|FOUL|DIRECT FOUL|DIRECT FREE HIT|PENAL(?:TI|TY|TIS)?|TEMPS MORT|TIEMPO MUERTO|TIMEOUT|TIME OUT|ATURADA|PARADA|SAVE|SUBSTITUCIO|SUSTITUCION|CANVI|CAMBIO|INICI|INICIO|FINAL|DESCANS|EXPULSIO|EXPULSION|LLANCAMENT|LANZAMIENTO)\b"
         desc = next((line for line in block["lines"] if re.match(event_prefix, norm(line))), "")
         label = norm(desc)
         if label.startswith(("FALTA DIRECTA", "DIRECT FOUL", "DIRECT FREE HIT")): event = "directFoul"
         elif label.startswith(("TARGETA", "TARJETA", "YELLOW CARD", "BLUE CARD", "RED CARD", "CARD")): event = "card"
         elif label.startswith(("GOL", "GOAL")) and not any(x in label for x in ("ANUL", "ANUL·LAT", "NO VALID", "VOID")): event = "goal"
+        elif label.startswith(("GOL", "GOAL")): event = "disallowedGoal"
+        elif re.match(r"^FALTA\b|^FOUL\b", label): event = "foul"
+        elif re.match(r"^PENAL", label): event = "penalty"
+        elif label.startswith(("TEMPS MORT", "TIEMPO MUERTO", "TIMEOUT", "TIME OUT")): event = "timeout"
+        elif desc: event = "other"
         else: continue
         team = re.sub(r"^(?:FALTA DIRECTA(?: PER A| PARA)?|DIRECT FOUL|DIRECT FREE HIT|TARGETA(?: GROGA| BLAVA| VERMELLA)?|TARJETA(?: AMARILLA| AZUL| ROJA)?|YELLOW CARD|BLUE CARD|RED CARD|CARD|GOL|GOAL)\s*", "", desc, flags=re.I).strip()
+        if event not in {"goal", "card", "directFoul"}:
+            evidence = norm(" ".join(block["lines"]))
+            teams = [t for t in (fixture.get("home"), fixture.get("away")) if t and norm(t) in evidence]
+            team = teams[0] if len(teams) == 1 else ""
         player = next((line.strip() for line in block["lines"] if re.match(r"^#\s*\d+\b", line)), "")
         score = next((re.sub(r"\s+", "", line) for line in block["lines"] if re.fullmatch(r"\s*\d{1,2}\s*[-–:]\s*\d{1,2}\s*", line)), "")
         signature = (event, block["period"], block["matchClock"], norm(team), norm(player), score)
@@ -94,6 +103,7 @@ def parse_incidents(text, fixture, *, season="2026/2027", observed_at=None):
         item = {"event": event, "period": block["period"], "matchClock": block["matchClock"], "team": team[:100], "player": player[:100], "score": score[:10], "ordinal": counts[signature]}
         # Conservar la descripció oficial i el color sense alterar l'ID del push.
         item["description"] = desc[:180]
+        item["details"] = [line[:180] for line in block["lines"] if line][:12]
         if event == "card":
             item["cardType"] = ("blue" if any(v in label for v in ("BLAVA", "AZUL", "BLUE")) else
                                 "red" if any(v in label for v in ("VERMELLA", "ROJA", "RED")) else
