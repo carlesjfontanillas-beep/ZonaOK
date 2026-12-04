@@ -44,13 +44,13 @@
     "4818": "2026-12-04T02:34:54Z",
     "4819": "2026-12-04T02:34:59Z",
     "4820": "2026-12-04T02:35:03Z",
-    "4821": "2026-11-28T20:09:34Z",
-    "4822": "2026-11-28T20:09:37Z",
-    "4823": "2026-11-28T20:09:40Z",
-    "4824": "2026-11-28T20:09:43Z",
-    "4833": "2026-11-28T20:09:46Z",
-    "4834": "2026-11-28T20:09:49Z",
-    "4856": "2026-11-28T20:09:51Z",
+    "4821": "2026-12-04T04:46:12Z",
+    "4822": "2026-12-04T04:46:16Z",
+    "4823": "2026-12-04T04:46:21Z",
+    "4824": "2026-12-04T04:46:25Z",
+    "4833": "2026-12-04T04:46:29Z",
+    "4834": "2026-12-04T04:46:34Z",
+    "4856": "2026-12-04T04:46:38Z",
     "4860": "2026-11-28T20:09:54Z",
     "5014": "2026-11-28T20:49:23Z",
     "5015": "2026-11-28T20:49:26Z",
@@ -61,7 +61,7 @@
     "5073": "2026-11-28T20:49:43Z",
     "5076": "2026-11-28T22:15:02Z",
     "5082": "2026-11-28T22:15:05Z",
-    "4817": "2026-12-04T02:35:07Z"
+    "4817": "2026-12-04T04:46:42Z"
   },
   "lastIds": {
     "phase": "ids",
@@ -109,46 +109,46 @@
     "calendarIDs": 0,
     "checks": [
       {
-        "league": "4812",
+        "league": "4821",
         "ids": 0,
         "status": "partial-identifiers",
-        "accepted": 89
+        "accepted": 46
       },
       {
-        "league": "4813",
+        "league": "4822",
         "ids": 0,
         "status": "partial-identifiers",
-        "accepted": 90
+        "accepted": 38
       },
       {
-        "league": "4815",
+        "league": "4823",
         "ids": 0,
         "status": "partial-identifiers",
-        "accepted": 111
+        "accepted": 86
       },
       {
-        "league": "4816",
+        "league": "4824",
         "ids": 0,
         "status": "partial-identifiers",
-        "accepted": 91
+        "accepted": 26
       },
       {
-        "league": "4818",
+        "league": "4833",
         "ids": 0,
         "status": "partial-identifiers",
-        "accepted": 67
+        "accepted": 24
       },
       {
-        "league": "4819",
+        "league": "4834",
         "ids": 0,
         "status": "partial-identifiers",
-        "accepted": 22
+        "accepted": 30
       },
       {
-        "league": "4820",
+        "league": "4856",
         "ids": 0,
-        "status": "partial-identifiers",
-        "accepted": 23
+        "status": "verified",
+        "accepted": 24
       },
       {
         "league": "4817",
@@ -20896,7 +20896,7 @@
     "appearances": 94351
   },
   "lastActsFinishedAt": "2026-12-01T08:40:11Z",
-  "territorialDiscoveryAt": "2026-12-04T02:34:33Z",
+  "territorialDiscoveryAt": "2026-12-04T04:46:09Z",
   "territorialCalendarIds": [
     "4817"
   ]
