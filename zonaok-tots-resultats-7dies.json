@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-04T19:57:18Z",
+  "publishedAt": "2026-12-04T19:59:21Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "resultats-7dies",
   "agendaCount": 12218,
@@ -18143,9 +18143,9 @@
       "venue": "PAVELLÓ OLIMPIC REUS",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "161381",
+      "leagueId": "4818",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4818&vista=calendar&partido=161381",
       "status": "FINAL",
       "round": "",
       "homeScore": 6,
@@ -18156,7 +18156,9 @@
       "directeUpdatedAt": "2026-12-04T19:57:16Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-04T19:57:16Z",
-      "finalDetectedAt": "2026-12-04T19:51:53Z"
+      "finalDetectedAt": "2026-12-04T19:51:53Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-04T19:55:11.061989+00:00"
     }
   ]
 }

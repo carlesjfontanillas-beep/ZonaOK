@@ -433162,10 +433162,10 @@
     "4779|148201": {
       "status": "pending",
       "fingerprint": "[4,5,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148201\"]",
-      "checkedAt": "2026-12-04T19:37:29.926514+00:00",
+      "checkedAt": "2026-12-04T19:55:11.062023+00:00",
       "statsAttemptRevision": 4,
       "partial": false,
-      "incompleteReason": "summary_empty"
+      "incompleteReason": "TimeoutError"
     },
     "4779|148202": {
       "status": "verified",
@@ -433323,7 +433323,7 @@
     "4779|148204": {
       "status": "pending",
       "fingerprint": "[1,10,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148204\"]",
-      "checkedAt": "2026-12-04T19:37:29.928881+00:00",
+      "checkedAt": "2026-12-04T19:55:19.100093+00:00",
       "statsAttemptRevision": 4,
       "details": {
         "source": "FECAPA",
@@ -481648,6 +481648,81 @@
           {
             "period": "TOTAL",
             "score": "2-1",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4818|161381": {
+      "status": "verified",
+      "fingerprint": "[6,0,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4818&vista=calendar&partido=161381\"]",
+      "checkedAt": "2026-12-04T19:55:11.061989+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "6",
+            "away": "0"
+          },
+          "FALTES": {
+            "home": "0",
+            "away": "0"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 0,
+          "away": 0
+        },
+        "header": {
+          "competition": "TARRAGONA BENJAMÍ",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ OLIMPIC REUS",
+          "dateTime": "04/12/2026 - 19:45",
+          "round": "JORNADA 10",
+          "referee1": "TORNÉ MEDARDE, CARLES",
+          "timekeeper": "Xavier Cabré Rodriguez",
+          "rinkDelegate": "Exner Ondrej"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "SANCHEZ CARRILLO, DANIEL"
+            },
+            {
+              "role": "Delegat",
+              "name": "BERNAL ROBLES, SERGI"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "SANCHEZ GONZALEZ, IVAN"
+            },
+            {
+              "role": "Delegat",
+              "name": "PALLARES SERRA, JORDI"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "6-0",
             "fouls": "0-0"
           }
         ],

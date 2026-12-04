@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-04T19:57:18Z",
+  "updatedAt": "2026-12-04T19:59:17Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-04T04:57:38Z",
@@ -156711,9 +156711,9 @@
       "venue": "PAVELLÓ OLIMPIC REUS",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "161381",
+      "leagueId": "4818",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4818&vista=calendar&partido=161381",
       "status": "FINAL",
       "round": "",
       "homeScore": 6,
@@ -156724,7 +156724,9 @@
       "directeUpdatedAt": "2026-12-04T19:57:16Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-04T19:57:16Z",
-      "finalDetectedAt": "2026-12-04T19:51:53Z"
+      "finalDetectedAt": "2026-12-04T19:51:53Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-04T19:55:11.061989+00:00"
     },
     {
       "iso": "2026-12-04",
@@ -283964,8 +283966,8 @@
   "stats": {
     "total": 12218,
     "withScores": 6439,
-    "withActaLinks": 6370,
-    "verifiedActes": 6285
+    "withActaLinks": 6371,
+    "verifiedActes": 6286
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
