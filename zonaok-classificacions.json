@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-04T21:48:17.804402+00:00",
+  "capturedAt": "2026-12-04T22:00:54.195163+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -1190,8 +1190,8 @@
       "category": "1ª CATALANA",
       "competition": "1ª CATALANA",
       "leagueId": "4776",
-      "capturedAt": "2026-12-04T05:12:30.278991+00:00",
-      "standingsAt": "2026-12-04T05:12:30.278991+00:00",
+      "capturedAt": "2026-12-04T22:00:54.195163+00:00",
+      "standingsAt": "2026-12-04T22:00:54.195163+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4776&vista=clasificaciones",
       "standings": [
         {
@@ -1357,29 +1357,6 @@
         },
         {
           "pos": "8",
-          "team": "CH CALDES RECAM LÀSER",
-          "teamId": "11975",
-          "teamLogo": "/fecapa/images/logos_clubes/237.png",
-          "played": "11",
-          "points": "16",
-          "gf": "26",
-          "ga": "28",
-          "difference": "-2",
-          "stats": {
-            "PTS": "16",
-            "PJ": "11",
-            "PG": "5",
-            "PE": "1",
-            "PP": "5",
-            "GF": "26",
-            "GC": "28",
-            "DIF": "-2"
-          },
-          "shortTeam": "CHC",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "9",
           "team": "CLUB PATÍ MONJOS PANSALUD",
           "teamId": "11360",
           "teamLogo": "/fecapa/images/logos_clubes/267_3.png",
@@ -1399,6 +1376,29 @@
             "DIF": "10"
           },
           "shortTeam": "CPM",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "9",
+          "team": "CH VILA-SECA-CEH OLIMPIC",
+          "teamId": "12403",
+          "teamLogo": "/fecapa/images/logos_clubes/334.png",
+          "played": "11",
+          "points": "16",
+          "gf": "43",
+          "ga": "34",
+          "difference": "9",
+          "stats": {
+            "PTS": "16",
+            "PJ": "11",
+            "PG": "4",
+            "PE": "4",
+            "PP": "3",
+            "GF": "43",
+            "GC": "34",
+            "DIF": "9"
+          },
+          "shortTeam": "V-OL",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -1426,25 +1426,25 @@
         },
         {
           "pos": "11",
-          "team": "CH VILA-SECA-CEH OLIMPIC",
-          "teamId": "12403",
-          "teamLogo": "/fecapa/images/logos_clubes/334.png",
-          "played": "10",
-          "points": "15",
-          "gf": "39",
-          "ga": "30",
-          "difference": "9",
+          "team": "CH CALDES RECAM LÀSER",
+          "teamId": "11975",
+          "teamLogo": "/fecapa/images/logos_clubes/237.png",
+          "played": "11",
+          "points": "16",
+          "gf": "26",
+          "ga": "28",
+          "difference": "-2",
           "stats": {
-            "PTS": "15",
-            "PJ": "10",
-            "PG": "4",
-            "PE": "3",
-            "PP": "3",
-            "GF": "39",
-            "GC": "30",
-            "DIF": "9"
+            "PTS": "16",
+            "PJ": "11",
+            "PG": "5",
+            "PE": "1",
+            "PP": "5",
+            "GF": "26",
+            "GC": "28",
+            "DIF": "-2"
           },
-          "shortTeam": "V-OL",
+          "shortTeam": "CHC",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -1475,19 +1475,19 @@
           "team": "CP RIUDEBITLLES",
           "teamId": "11427",
           "teamLogo": "/fecapa/images/logos_clubes/279.png",
-          "played": "11",
-          "points": "13",
-          "gf": "31",
-          "ga": "34",
+          "played": "12",
+          "points": "14",
+          "gf": "35",
+          "ga": "38",
           "difference": "-3",
           "stats": {
-            "PTS": "13",
-            "PJ": "11",
+            "PTS": "14",
+            "PJ": "12",
             "PG": "4",
-            "PE": "1",
+            "PE": "2",
             "PP": "6",
-            "GF": "31",
-            "GC": "34",
+            "GF": "35",
+            "GC": "38",
             "DIF": "-3"
           },
           "shortTeam": "CPR",
@@ -7303,8 +7303,8 @@
       "category": "JÚNIOR",
       "competition": "JÚNIOR OR",
       "leagueId": "4782",
-      "capturedAt": "2026-12-04T05:12:30.278991+00:00",
-      "standingsAt": "2026-12-04T05:12:30.278991+00:00",
+      "capturedAt": "2026-12-04T22:00:54.195163+00:00",
+      "standingsAt": "2026-12-04T22:00:54.195163+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=clasificaciones",
       "standings": [
         {
@@ -7332,6 +7332,29 @@
         },
         {
           "pos": "2",
+          "team": "CH PALAFRUGELL",
+          "teamId": "11221",
+          "teamLogo": "/fecapa/images/logos_clubes/316.png",
+          "played": "11",
+          "points": "21",
+          "gf": "48",
+          "ga": "33",
+          "difference": "15",
+          "stats": {
+            "PTS": "21",
+            "PJ": "11",
+            "PG": "7",
+            "PE": "0",
+            "PP": "4",
+            "GF": "48",
+            "GC": "33",
+            "DIF": "15"
+          },
+          "shortTeam": "CHP",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "3",
           "team": "AUTO VIGATANA PATÍ VIC A",
           "teamId": "12221",
           "teamLogo": "/fecapa/images/logos_clubes/692_2.png",
@@ -7351,29 +7374,6 @@
             "DIF": "2"
           },
           "shortTeam": "VICA",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "3",
-          "team": "CH PALAFRUGELL",
-          "teamId": "11221",
-          "teamLogo": "/fecapa/images/logos_clubes/316.png",
-          "played": "10",
-          "points": "18",
-          "gf": "38",
-          "ga": "28",
-          "difference": "10",
-          "stats": {
-            "PTS": "18",
-            "PJ": "10",
-            "PG": "6",
-            "PE": "0",
-            "PP": "4",
-            "GF": "38",
-            "GC": "28",
-            "DIF": "10"
-          },
-          "shortTeam": "CHP",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -7450,20 +7450,20 @@
           "team": "UNIÓ ESPORTIVA D'HORTA B",
           "teamId": "11146",
           "teamLogo": "/fecapa/images/logos_clubes/251_1.png",
-          "played": "10",
+          "played": "11",
           "points": "7",
-          "gf": "18",
-          "ga": "75",
-          "difference": "-57",
+          "gf": "23",
+          "ga": "85",
+          "difference": "-62",
           "stats": {
             "PTS": "7",
-            "PJ": "10",
+            "PJ": "11",
             "PG": "2",
             "PE": "1",
-            "PP": "7",
-            "GF": "18",
-            "GC": "75",
-            "DIF": "-57"
+            "PP": "8",
+            "GF": "23",
+            "GC": "85",
+            "DIF": "-62"
           },
           "shortTeam": "EHBB",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -8511,8 +8511,8 @@
       "category": "JUVENIL",
       "competition": "JUVENIL OR",
       "leagueId": "4784",
-      "capturedAt": "2026-12-04T20:13:19.204171+00:00",
-      "standingsAt": "2026-12-04T20:13:19.204171+00:00",
+      "capturedAt": "2026-12-04T22:00:54.195163+00:00",
+      "standingsAt": "2026-12-04T22:00:54.195163+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=clasificaciones",
       "standings": [
         {
@@ -8635,20 +8635,20 @@
           "team": "MARTINELIA MANLLEU A",
           "teamId": "11297",
           "teamLogo": "/fecapa/images/logos_clubes/259.png",
-          "played": "10",
+          "played": "11",
           "points": "10",
-          "gf": "18",
-          "ga": "44",
-          "difference": "-26",
+          "gf": "20",
+          "ga": "49",
+          "difference": "-29",
           "stats": {
             "PTS": "10",
-            "PJ": "10",
+            "PJ": "11",
             "PG": "3",
             "PE": "1",
-            "PP": "6",
-            "GF": "18",
-            "GC": "44",
-            "DIF": "-26"
+            "PP": "7",
+            "GF": "20",
+            "GC": "49",
+            "DIF": "-29"
           },
           "shortTeam": "CPMA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -8658,20 +8658,20 @@
           "team": "CLUB PATÍ VOLTREGÀ C",
           "teamId": "12475",
           "teamLogo": "/fecapa/images/logos_clubes/304.png",
-          "played": "10",
-          "points": "4",
-          "gf": "14",
-          "ga": "63",
-          "difference": "-49",
+          "played": "11",
+          "points": "7",
+          "gf": "19",
+          "ga": "65",
+          "difference": "-46",
           "stats": {
-            "PTS": "4",
-            "PJ": "10",
-            "PG": "1",
+            "PTS": "7",
+            "PJ": "11",
+            "PG": "2",
             "PE": "1",
             "PP": "8",
-            "GF": "14",
-            "GC": "63",
-            "DIF": "-49"
+            "GF": "19",
+            "GC": "65",
+            "DIF": "-46"
           },
           "shortTeam": "CPVC",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -39572,14 +39572,14 @@
     {
       "leagueId": "4776",
       "group": "1ª CATALANA GRUP B",
-      "team": "CH CALDES RECAM LÀSER",
-      "shortTeam": "CHC"
+      "team": "CLUB PATÍ MONJOS PANSALUD",
+      "shortTeam": "CPM"
     },
     {
       "leagueId": "4776",
       "group": "1ª CATALANA GRUP B",
-      "team": "CLUB PATÍ MONJOS PANSALUD",
-      "shortTeam": "CPM"
+      "team": "CH VILA-SECA-CEH OLIMPIC",
+      "shortTeam": "V-OL"
     },
     {
       "leagueId": "4776",
@@ -39590,8 +39590,8 @@
     {
       "leagueId": "4776",
       "group": "1ª CATALANA GRUP B",
-      "team": "CH VILA-SECA-CEH OLIMPIC",
-      "shortTeam": "V-OL"
+      "team": "CH CALDES RECAM LÀSER",
+      "shortTeam": "CHC"
     },
     {
       "leagueId": "4776",
@@ -41042,14 +41042,14 @@
     {
       "leagueId": "4782",
       "group": "JÚNIOR OR 7",
-      "team": "AUTO VIGATANA PATÍ VIC A",
-      "shortTeam": "VICA"
+      "team": "CH PALAFRUGELL",
+      "shortTeam": "CHP"
     },
     {
       "leagueId": "4782",
       "group": "JÚNIOR OR 7",
-      "team": "CH PALAFRUGELL",
-      "shortTeam": "CHP"
+      "team": "AUTO VIGATANA PATÍ VIC A",
+      "shortTeam": "VICA"
     },
     {
       "leagueId": "4782",
