@@ -433162,7 +433162,7 @@
     "4779|148201": {
       "status": "pending",
       "fingerprint": "[4,5,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148201\"]",
-      "checkedAt": "2026-12-04T20:15:10.041695+00:00",
+      "checkedAt": "2026-12-04T21:18:23.538973+00:00",
       "statsAttemptRevision": 4,
       "partial": false,
       "incompleteReason": "summary_empty"
@@ -433323,7 +433323,7 @@
     "4779|148204": {
       "status": "pending",
       "fingerprint": "[1,10,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148204\"]",
-      "checkedAt": "2026-12-04T20:15:10.043744+00:00",
+      "checkedAt": "2026-12-04T21:18:23.540620+00:00",
       "statsAttemptRevision": 4,
       "details": {
         "source": "FECAPA",
@@ -481879,6 +481879,929 @@
           {
             "period": "TOTAL",
             "score": "3-4",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4785|150322": {
+      "status": "verified",
+      "fingerprint": "[0,8,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar&partido=150322\"]",
+      "checkedAt": "2026-12-04T21:16:58.133563+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "0",
+            "away": "8"
+          },
+          "FALTES": {
+            "home": "9",
+            "away": "11"
+          },
+          "TARGETES BLAVES": {
+            "home": "2",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 9,
+          "away": 11
+        },
+        "header": {
+          "competition": "JUVENIL PLATA 1",
+          "season": "2026/2027",
+          "venue": "POLIESPORTIU DE VILAFRANCA",
+          "dateTime": "04/12/2026 - 20:45",
+          "round": "JORNADA 11",
+          "referee1": "BOTELLO SANCHEZ, JESUS",
+          "rinkDelegate": "ALCALA FERRAN, MARTI"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Delegat",
+              "name": "CAPILLAS NARRO, NURIA"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "IZQUIERDO PEREZ, MARCEL"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "MESTRES VILA, JOSEP"
+            },
+            {
+              "role": "Delegat",
+              "name": "NOGAREDA CAMPOS, JOSEP ARIMATEA"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "0-8",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4785|150448": {
+      "status": "verified",
+      "fingerprint": "[3,1,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar&partido=150448\"]",
+      "checkedAt": "2026-12-04T21:17:05.812625+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "3",
+            "away": "1"
+          },
+          "FALTES": {
+            "home": "4",
+            "away": "6"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 4,
+          "away": 6
+        },
+        "header": {
+          "competition": "JUVENIL PLATA 2",
+          "season": "2026/2027",
+          "venue": "COL·LEGI SANT IGNASI",
+          "dateTime": "04/12/2026 - 20:00",
+          "round": "JORNADA 11",
+          "referee1": "MUÑOZ CAMPS, DIDAC",
+          "rinkDelegate": "Romera, Cristobal"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "SERRANO MONER, IU"
+            },
+            {
+              "role": "Delegat",
+              "name": "VAZQUEZ-DODERO SANJURJO, JAVIER"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "ALDAZABAL ESQUIVEL, XAVIER"
+            },
+            {
+              "role": "Delegat",
+              "name": "BALART BORRELL, ALBINA"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "3-1",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4785|150325": {
+      "status": "verified",
+      "fingerprint": "[0,7,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar&partido=150325\"]",
+      "checkedAt": "2026-12-04T21:16:58.140651+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "0",
+            "away": "7"
+          },
+          "FALTES": {
+            "home": "1",
+            "away": "5"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 1,
+          "away": 5
+        },
+        "header": {
+          "competition": "JUVENIL PLATA 1",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ MUNICIPAL MOLLERUSSA",
+          "dateTime": "04/12/2026 - 20:30",
+          "round": "JORNADA 11",
+          "referee1": "MEDINA ESCART, TONI",
+          "rinkDelegate": "PIÑOL AMOROS, JOSEP Mª"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "CERVELLO RIBELLES, JORDI"
+            },
+            {
+              "role": "Delegat",
+              "name": "ARMENGOL COSTA, FRANCESC"
+            }
+          ],
+          "away": [
+            {
+              "role": "Delegat",
+              "name": "APARICIO BIRKNER, MYKAELLA ANTONIA"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "PIRÓ SEGARRA, MARIA DELS ANGELS"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "0-7",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4786|152008": {
+      "status": "verified",
+      "fingerprint": "[1,11,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152008\"]",
+      "checkedAt": "2026-12-04T21:17:15.305829+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "1",
+            "away": "11"
+          },
+          "FALTES": {
+            "home": "5",
+            "away": "4"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "1"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 5,
+          "away": 4
+        },
+        "header": {
+          "competition": "INFANTIL OR 3",
+          "season": "2026/2027",
+          "venue": "PAVELLO RIUDEBITLLES",
+          "dateTime": "04/12/2026 - 20:30",
+          "round": "JORNADA 11",
+          "referee1": "BONADA MOIX, JORDI",
+          "timekeeper": "PAZ ZORRILLA, CARLOS",
+          "rinkDelegate": "PAZ ZORRILLA, CARLOS"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "ALTARRIBA JIMENEZ, JAUME"
+            },
+            {
+              "role": "Delegat",
+              "name": "CENTELLAS CAPARRÓS, CARLOS"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "SANZ RUIZ, ELOI"
+            },
+            {
+              "role": "Delegat",
+              "name": "MAZABUEL YOMAYUSA, DIANA"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "CAYUELA BONASTRE, XAVIER"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "1-11",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4789|153107": {
+      "status": "verified",
+      "fingerprint": "[1,9,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=153107\"]",
+      "checkedAt": "2026-12-04T21:17:40.536089+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "1",
+            "away": "9"
+          },
+          "FALTES": {
+            "home": "3",
+            "away": "3"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 3,
+          "away": 3
+        },
+        "header": {
+          "competition": "ALEVÍ OR 1",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ RIPOLLET",
+          "dateTime": "04/12/2026 - 20:30",
+          "round": "JORNADA 11",
+          "referee1": "GARCÍA CANO, ALEX",
+          "rinkDelegate": "REBOLLO VERGARA, ELOI"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "MIRAS VALERO, DANIEL"
+            },
+            {
+              "role": "Delegat",
+              "name": "KERR, GLEN MURRAY RUSTED"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "ARDERIU GOMEZ, BORJA"
+            },
+            {
+              "role": "Delegat",
+              "name": "MAHEDERO ASENSIO, JOAN"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "CATALÀ GÓMEZ, RAMSÉS"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "1-9",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4789|152513": {
+      "status": "verified",
+      "fingerprint": "[1,2,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=152513\"]",
+      "checkedAt": "2026-12-04T21:17:31.760994+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "1",
+            "away": "2"
+          },
+          "FALTES": {
+            "home": "10",
+            "away": "7"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "1"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 10,
+          "away": 7
+        },
+        "header": {
+          "competition": "ALEVÍ OR 2",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ ESPORTIU RAFEL MORA",
+          "dateTime": "04/12/2026 - 20:30",
+          "round": "JORNADA 11",
+          "referee1": "PAYÁ BORRELL, NIL",
+          "timekeeper": "Jordi Figueres",
+          "rinkDelegate": "Laura Ferré"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "ANDRÉS RIOS, LAUREN"
+            },
+            {
+              "role": "Delegat",
+              "name": "COLLELL SERRA, ABEL"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "FAIG RESCALVO, MARTI"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "CARRILLO ROCA, CARLES"
+            },
+            {
+              "role": "Delegat",
+              "name": "GRAU LOPEZ, FRANCESC"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "NAVARRO GONFAUS, RUBEN"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "1-2",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4785|150684": {
+      "status": "verified",
+      "fingerprint": "[4,5,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar&partido=150684\"]",
+      "checkedAt": "2026-12-04T21:17:05.826420+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "4",
+            "away": "5"
+          },
+          "FALTES": {
+            "home": "10",
+            "away": "13"
+          },
+          "TARGETES BLAVES": {
+            "home": "1",
+            "away": "1"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 10,
+          "away": 13
+        },
+        "header": {
+          "competition": "JUVENIL PLATA 4",
+          "season": "2026/2027",
+          "venue": "POLIESPORTIU MUNICIPAL LA NORIA",
+          "dateTime": "04/12/2026 - 20:00",
+          "round": "JORNADA 11",
+          "referee1": "RIBÓ NAVARRO, JOSEP ANTONI",
+          "timekeeper": "COLL ROVIRA, SERGI",
+          "rinkDelegate": "COLL ROVIRA, SERGI"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "HUGAS DOMINGO, JOAQUIM"
+            },
+            {
+              "role": "Delegat",
+              "name": "GIRONELL PUIG, SÓNIA"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "MAYDÉU TARABAL, JOSEP"
+            },
+            {
+              "role": "Delegat",
+              "name": "RIERA VILALTA, JORDI"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "4-5",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4786|152402": {
+      "status": "verified",
+      "fingerprint": "[5,0,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152402\"]",
+      "checkedAt": "2026-12-04T21:17:31.753406+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "5",
+            "away": "0"
+          },
+          "FALTES": {
+            "home": "5",
+            "away": "5"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 5,
+          "away": 5
+        },
+        "header": {
+          "competition": "INFANTIL OR 10",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ CAN BADELL",
+          "dateTime": "04/12/2026 - 21:00",
+          "round": "JORNADA 11",
+          "referee1": "CORSELLAS GORGOJO, ALEJANDRO",
+          "timekeeper": "Cerdan González, José María",
+          "rinkDelegate": "Cerdan González , José Gonzalez"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "OLIANA CASTILLO, NÖEL"
+            },
+            {
+              "role": "Delegat",
+              "name": "HUMBERT FARRARONS, JORDI"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "MIRO ALONSO, JAUME"
+            },
+            {
+              "role": "Delegat",
+              "name": "RAMOS GARCÍA, NOELIA"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "5-0",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4786|152289": {
+      "status": "verified",
+      "fingerprint": "[1,1,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152289\"]",
+      "checkedAt": "2026-12-04T21:17:24.114696+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "1",
+            "away": "1"
+          },
+          "FALTES": {
+            "home": "4",
+            "away": "8"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 4,
+          "away": 8
+        },
+        "header": {
+          "competition": "INFANTIL OR 8",
+          "season": "2026/2027",
+          "venue": "PAVELLO SHUM",
+          "dateTime": "04/12/2026 - 20:15",
+          "round": "JORNADA 11",
+          "referee1": "GERONES SANJUAN, BIEL",
+          "rinkDelegate": "Martínez, Jose"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "FAIG PONS, MIQUEL"
+            },
+            {
+              "role": "Delegat",
+              "name": "ARTIGAS RUHI, ANNA"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "PEREIRA GOMES, LUIS MIGUEL"
+            },
+            {
+              "role": "Delegat",
+              "name": "MOISES ESCALANTE, LINA MARIA"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "1-1",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4789|152906": {
+      "status": "verified",
+      "fingerprint": "[5,3,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=152906\"]",
+      "checkedAt": "2026-12-04T21:17:40.528103+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "5",
+            "away": "3"
+          },
+          "FALTES": {
+            "home": "4",
+            "away": "1"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 4,
+          "away": 1
+        },
+        "header": {
+          "competition": "ALEVÍ OR 9",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ ST.HIPÒLIT DE VOLTREGÀ",
+          "dateTime": "04/12/2026 - 20:15",
+          "round": "JORNADA 11",
+          "referee1": "MUÑOZ NOVELLAS, MARC",
+          "timekeeper": "ESPINAL NOGUERA, ROGER",
+          "rinkDelegate": "ESPINAL NOGUERA, ROGER"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "PANADERO ARBAT, SERGI"
+            },
+            {
+              "role": "Delegat",
+              "name": "ESPINAL NOGUERA, ROGER"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "ANGLADA MOLINA, MARIA"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "LAFUENTE MONEGRO, AARON"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "5-3",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4786|152072": {
+      "status": "verified",
+      "fingerprint": "[4,1,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152072\"]",
+      "checkedAt": "2026-12-04T21:17:15.311992+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "4",
+            "away": "1"
+          },
+          "FALTES": {
+            "home": "9",
+            "away": "4"
+          },
+          "TARGETES BLAVES": {
+            "home": "2",
+            "away": "1"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 9,
+          "away": 4
+        },
+        "header": {
+          "competition": "INFANTIL OR 4",
+          "season": "2026/2027",
+          "venue": "PISTA MANLLEU",
+          "dateTime": "04/12/2026 - 20:30",
+          "round": "JORNADA 13",
+          "referee1": "BOVER FARRES, JORDI",
+          "timekeeper": "ARNAU DAVI, ROSER",
+          "rinkDelegate": "ARNAU DAVI, ROSER"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "DOBLAS JODAR, MARIO"
+            },
+            {
+              "role": "Delegat",
+              "name": "ROSQUELLES GAROLERA, SANTI"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "MARSOL TORRAS, MARC"
+            },
+            {
+              "role": "Delegat",
+              "name": "DALMAU SUBIRATS, JORDI"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "BARS CATALA, ROGER"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "4-1",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4786|152121": {
+      "status": "verified",
+      "fingerprint": "[0,4,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152121\"]",
+      "checkedAt": "2026-12-04T21:17:24.106708+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "0",
+            "away": "4"
+          },
+          "FALTES": {
+            "home": "3",
+            "away": "2"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 3,
+          "away": 2
+        },
+        "header": {
+          "competition": "INFANTIL OR 5",
+          "season": "2026/2027",
+          "venue": "PISTA LA BOINA CERDANYOLA",
+          "dateTime": "04/12/2026 - 20:00",
+          "round": "JORNADA 11",
+          "referee1": "RUBIO TAMAYO, ALEX",
+          "timekeeper": "BIRBE MONTANÉ, AGUSTIN JUAN",
+          "rinkDelegate": "BIRBE MONTANÉ, AGUSTIN JUAN"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "CAMPOR SEGURA, MANEL"
+            },
+            {
+              "role": "Delegat",
+              "name": "SIMARRO RODRIGUEZ, CRISTINA"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "JURADO MARQUEZ, IVAN"
+            },
+            {
+              "role": "Delegat",
+              "name": "BERNET PAÑELLA, JORDI"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "CIRCUNS PUIGRODON, MARC"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "LOPEZ DOMINGO, JOSE MARIA"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "0-4",
             "fouls": "0-0"
           }
         ],
