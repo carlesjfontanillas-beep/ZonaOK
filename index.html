@@ -2454,7 +2454,7 @@ function formatTimestamp(iso){try{return new Intl.DateTimeFormat('ca-ES',{dateSt
 function safeImage(src){try{const u=new URL(src);return u.protocol==='https:'&&(/(^|\.)hoqueipatins\.fecapa\.cat$/i.test(u.hostname)||(u.hostname==='sidgad.cloud'&&(u.pathname.startsWith('/fecapa/images/logos_clubes/')||/^\/(?:rfep|fep)\/images\/logos_clubes\/[a-z0-9][a-z0-9_-]*\.(?:png|gif)$/i.test(u.pathname))))?u.href:''}catch(_){return ''}}
 function dateStatus(r){const now=localDate();if(r.federation==='HE')return scorePresent(r)?'Marcador HE · Captura':r.iso>now?'Programat · HE':'Sense resultat confirmat';if(r.status)return r.status+' \u00B7 lectura Safari';if(r.homeScore!==null&&r.awayScore!==null)return 'Marcador FECAPA';return r.iso>now?'Programat':'Sense resultat confirmat'}
 function heLiveCard(r){if(r.federation!=='HE')return false;const state=normalize(r.status||'');if(/FINAL|ACABAT|TERMINAT|AJORN|APLAZ|CANCEL|SUSP/.test(state))return false;if(/EN JOC|EN DIRECTE|LIVE|PLAYING|IN PROGRESS|EN JUEGO|EN CURSO|DESCANS|PRIMER TIEMPO|SEGUNDO TIEMPO/.test(state))return true;if(scorePresent(r)||window.ZonaOKFederacions?.hasActa(r)||!r.iso||!r.time)return false;const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));const elapsed=(Date.parse(p.year+'-'+p.month+'-'+p.day+'T'+p.hour+':'+p.minute+'Z')-Date.parse(r.iso+'T'+r.time+'Z'))/60000;return elapsed>=0&&elapsed<90;}
-function createCard(r,id){const he=r.federation==='HE',heLive=heLiveCard(r),prediction=!heLive&&window.ZonaOKPrediction?.pending(r),actaUrl=he?'':prediction?'':savedActaLink(r,id),hasActa=he?(heLive||window.ZonaOKFederacions?.hasActa(r)):!!actaUrl;const c=mk('article','match gray');window.ZonaOKApplyFavoriteCardColor?.(c,r);
+function createCard(r,id){r=window.ZonaOKLiveIncidents?.overlayScore(r)||r;const he=r.federation==='HE',heLive=heLiveCard(r),prediction=!heLive&&window.ZonaOKPrediction?.pending(r),actaUrl=he?'':prediction?'':savedActaLink(r,id),hasActa=he?(heLive||window.ZonaOKFederacions?.hasActa(r)):!!actaUrl;const c=mk('article','match gray');window.ZonaOKApplyFavoriteCardColor?.(c,r);
 const top=mk('div','match-top'),pill=mk('span','pill',r.competition||LEAGUES[id]?.name||'FECAPA'),tag=mk('span','tag',dateStatus(r));top.append(pill,tag);c.append(top);
 const dt=mk('div','match-date');dt.append(mk('strong','',r.time||'Hora pendent'),mk('small','',niceDate(r.iso)));c.append(dt);window.ZonaOKFederacions?.markMatch(c,r,top,dt);
 const teams=mk('div','teams');const side=(name,logo)=>{name=name==='BAR'?'BAR\u00C7A':name==='CPSC'?'CP SANT CELONI':name;logo=logo||window.ZonaOKFavoriteLogoFor?.(name)||'';const d=mk('div','side'),crest=mk('div','crest');if(safeImage(logo)){const img=mk('img');img.src=safeImage(logo);img.alt='Escut de '+name;img.loading='lazy';img.onerror=()=>{crest.replaceChildren(mk('span','crest-fallback','\u{1F3D2}'))};crest.append(img)}else crest.append(mk('span','crest-fallback',name?name.trim().charAt(0).toUpperCase():'\u{1F3D2}'));d.append(crest,mk('strong','',name||'Equip no identificat'));return d};
@@ -3474,6 +3474,7 @@ installWeekGestures();
 const btnActes=$$('#import-actes-json');if(btnActes)btnActes.hidden=true;
 const exportActes=$$('#export-actes-json');if(exportActes)exportActes.hidden=true;
 window.ZonaOKRender=()=>{store=load();render();};
+window.addEventListener('zonaok:incident-scores',()=>render());
 window.addEventListener('zonaok:federacio-canvi',()=>{if(section==='classificacions')setStandingScope('all',true);zonaokConfigureFavoriteNav();render();});
 window.addEventListener('zonaok:federacio-dades',()=>{zonaokConfigureFavoriteNav();render();});
 let pendingRefresh=null;
@@ -3690,9 +3691,9 @@ window.ZonaOKRefreshMatches=window.ZonaOKRefreshSources=async function(){
 })();
 </script>
 <script defer src="zonaok-gestos.js?v=20261125-relectura1"></script>
-  <script defer src="zonaok-resultats-7dies.js?v=20261204-federacio-links1"></script>
+  <script defer src="zonaok-resultats-7dies.js?v=20261204-score-sync2"></script>
   <script defer src="zonaok-golejadors.js?v=20261128-incidencies2"></script>
-  <script defer src="zonaok-live-incidents.js?v=20261203-he-directe1"></script>
+  <script defer src="zonaok-live-incidents.js?v=20261204-score-sync2"></script>
   <script defer src="jugadors-nav.js?v=20261202-hc-he-filtres3"></script>
   <link rel="stylesheet" href="zonaok-actualitzacions.css?v=20261125-dashboard1">
   <script defer src="zonaok-actualitzacions.js?v=20261204-dashboard-order1"></script>
