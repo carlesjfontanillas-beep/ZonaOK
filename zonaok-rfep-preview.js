@@ -54,7 +54,8 @@ function filterPlayers(players,filters,query,favorites,scope,order){
  });
  return rows.sort((a,b)=>order==='goals'?((b.goals??-1)-(a.goals??-1)||byName(a,b)):byName(a,b));
 }
-function readFav(){try{const a=JSON.parse(localStorage.getItem(KEY)||'[]');return new Set(Array.isArray(a)?a.filter(x=>typeof x==='string'&&x.startsWith('HE:')):[])}catch{return new Set()}}
+const PREF_KEY='zonaok.jugadors.preferences.v1';
+function readFav(){try{const a=JSON.parse(localStorage.getItem(KEY)||'[]');const p=JSON.parse(localStorage.getItem(PREF_KEY)||'{}');return new Set([...(Array.isArray(a)?a:[]),...(Array.isArray(p.favorites)?p.favorites:[])].filter(x=>typeof x==='string'&&x.startsWith('HE:')))}catch{return new Set()}}
 
 let players=[],memberships=[],index=new Map(),loaded=false,failed=false,pending=null;
 function publish(p,c,r){
@@ -63,7 +64,16 @@ function publish(p,c,r){
  index=new Map();for(const m of memberships){if(!index.has(m.playerId))index.set(m.playerId,[]);index.get(m.playerId).push(m)}
  loaded=true;failed=false;
 }
-function toggle(id){const saved=readFav();if(saved.has(id))saved.delete(id);else saved.add(id);localStorage.setItem(KEY,JSON.stringify([...saved]));}
+function toggle(id){
+ id=String(id);if(!id.startsWith('HE:'))throw Error('Identificador HE incorrecte');
+ const saved=readFav();if(saved.has(id))saved.delete(id);else saved.add(id);
+ const p=JSON.parse(localStorage.getItem(PREF_KEY)||'{}');
+ p.favorites=[...new Set([...(Array.isArray(p.favorites)?p.favorites.filter(x=>!String(x).startsWith('HE:')):[]),...saved])];
+ localStorage.setItem(PREF_KEY,JSON.stringify(p));
+ localStorage.setItem(KEY,JSON.stringify([...saved]));
+ window.dispatchEvent(new Event('zonaok:jugadors-preferences'));
+ return saved.has(id);
+}
 function load(force=false){
  if(force)profileCache=null;if(pending)return pending;if(loaded&&!force)return Promise.resolve(true);
  pending=Promise.all([F.load('jugadors-parcial',force),F.load('classificacions',force),F.load('resultats',force)]).then(([p,c,r])=>{if(!p){failed=true;return false}publish(p,c,r);return true}).catch(()=>{failed=true;return false}).finally(()=>{pending=null;window.dispatchEvent(new Event('zonaok:he-jugadors-loaded'))});return pending;
