@@ -14,8 +14,8 @@ FINISHED = {"FINAL", "FINALITZAT", "FINALIZADO", "ACABAT", "ACABADO", "FINISHED"
 COMPETITIONS = {"NACIONAL CATALANA MASCULINA", "NACIONAL CATALANA FEMENINA"}
 # Filters confirmed from the official FECAPA competition calendar URLs.
 LEAGUE_FILTERS = {"4774": "12477", "4775": "11291"}
-TIME = re.compile(r"^(?:P([12])\s*)?(\d{1,2}:\d{2})$", re.I)
-PERIOD_HEADER = re.compile(r"^PERIODE\s*([12])$", re.I)
+TIME = re.compile(r"^(?:P(\d{1,2})\s*)?(\d{1,2}:\d{2})$", re.I)
+PERIOD_HEADER = re.compile(r"^PERIODE\s*(\d{1,2})$", re.I)
 
 def norm(value):
     return " ".join("".join(c for c in unicodedata.normalize("NFD", str(value or "")) if unicodedata.category(c) != "Mn").upper().split())
@@ -415,7 +415,9 @@ async def capture_one(browser, match, *, season, started_ids):
             }""")
             print("FECAPA incident parser diagnostic:", json.dumps(diag, ensure_ascii=False))
         key = fixture.get("internalId") or (str(fixture.get("leagueId") or "") + "|" + str(fixture.get("matchId") or ""))
-        return {"fixture": fixture, "observedAt": captured, "startedNow": key in started_ids, "incidents": incidents, "teamFouls": parse_team_fouls(text)}
+        final_labels = await modal.locator(".sidgad-modal-status:visible").all_inner_texts()
+        finished = any(norm(label) in FINISHED for label in final_labels)
+        return {"fixture": fixture, "observedAt": captured, "startedNow": key in started_ids, "incidents": incidents, "teamFouls": parse_team_fouls(text), "matchStatus": "FINAL" if finished else "LIVE", **({"finalDetectedAt": captured} if finished else {})}
     finally:
         if page is not original_page:
             await page.close()
