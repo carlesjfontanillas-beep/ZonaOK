@@ -661,7 +661,8 @@
       #${ID} .zok-recent-card .zok-live-dot{display:inline-block;flex:0 0 6px;width:6px;height:6px;border-radius:50%;background:#159447}
       #${ID} .zok-recent-card .zok-recent-live.is-estimated{font-size:8px;color:#526d85}
       #${ID} .zok-recent-card .is-estimated .zok-live-dot{background:#7790a3}
-      #${ID} .zok-recent-stamp{font-size:11px;color:#b6d2e5;margin:0 0 10px;line-height:1.35}
+      #${ID} .zok-recent-status-row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 0 10px}
+      #${ID} .zok-recent-stamp{font-size:11px;color:#b6d2e5;margin:0;line-height:1.35;flex:1;min-width:0}
       @media(max-width:370px){
         #${ID} .zok-recent-card{padding:4px 6px}
         #${ID} .zok-recent-card .match-top{column-gap:4px}
@@ -715,14 +716,26 @@
     filterRow.append(clubLabel, categoryLabel, missingActaButton);
     new MutationObserver(()=>{const was=onlyMissingActa;syncMissingActa();if(was!==onlyMissingActa&&periodLoaded)renderCards();}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
     content = make('div', 'cards');
+    const statusRow=make('div','zok-recent-status-row');
     status = make('p', 'zok-recent-stamp', '');
+    const federationLinks=make('span','zok-week-federation-links');
+    const fecapa=make('a','','FECAPA'),rfep=make('a','','RFEP');
+    fecapa.href='https://www.hoqueipatins.fecapa.cat/ag/';
+    rfep.href='https://www.hockeypatines.fep.es/';
+    fecapa.style.cssText='border-color:#29b6e4;color:#9ce1ff';
+    rfep.style.cssText='border-color:#e5a331;color:#fbc252';
+    for(const a of [fecapa,rfep]){a.target='_blank';a.rel='noopener noreferrer';federationLinks.append(a);}
+    const syncFederationLinks=()=>{const mode=window.ZonaOKFederacions?.mode||'all';fecapa.hidden=mode==='esp';rfep.hidden=mode==='cat';};
+    syncFederationLinks();
+    window.addEventListener('zonaok:federacio-canvi',syncFederationLinks);
+    statusRow.append(status,federationLinks);
     const tabs=make('div','zok-period-tabs zok-scope-switch');tabs.setAttribute('role','group');tabs.setAttribute('aria-label','Període dels partits');
     pastButton=make('button','','Darrers 7 dies');liveButton=make('button','','En JOC');upcomingButton=make('button','','Pròximament');
     for(const button of [pastButton,liveButton,upcomingButton])button.type='button';
     pastButton.onclick=()=>selectPeriod('past');liveButton.onclick=()=>{selectPeriod('live');void openResults(true);};upcomingButton.onclick=()=>selectPeriod('upcoming');
     tabs.append(pastButton,liveButton,upcomingButton);
     periodNote=make('p','zok-recent-period');
-    panel.append(header,tabs,filterRow,periodNote,status,content);
+    panel.append(header,tabs,filterRow,periodNote,statusRow,content);
     selectPeriod('past');
     const footer = main.querySelector('.footer');
     main.insertBefore(panel, footer || null);
