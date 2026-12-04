@@ -76,7 +76,11 @@ def parse_incidents(text, fixture, *, season="2026/2027", observed_at=None):
         if stamp:
             if current: blocks.append(current)
             period = stamp.group(1) or current_period
-            if not period:
+            # FECAPA can label the opening boundary as P10; normalize that
+            # compact first-period marker to P1 at 00:00.
+            if period == "10":
+                period = "1"
+            if period not in {"1", "2"}:
                 current = None
                 continue
             current = {"period": "P" + period, "matchClock": stamp.group(2), "lines": []}
