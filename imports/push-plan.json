@@ -1,11 +1,1052 @@
 {
   "schema": "zonaok-push-plan-v1",
   "season": "2026/2027",
-  "from": "2026-12-03T08:00:00+01:00",
-  "until": "2026-12-04T08:00:00+01:00",
+  "from": "2026-12-04T08:00:00+01:00",
+  "until": "2026-12-05T08:00:00+01:00",
   "agendaCapturedAt": "2026-12-04T04:57:38Z",
-  "eventCount": 0,
-  "scheduledCount": 0,
-  "liveConfirmationCount": 0,
-  "events": []
+  "eventCount": 52,
+  "scheduledCount": 48,
+  "liveConfirmationCount": 4,
+  "events": [
+    {
+      "eventId": "8c5c6dabf98158eb4e629354ae951679e9f491163323880e554ea55b9d2f4651",
+      "event": "start",
+      "mode": "scheduled",
+      "scheduledAt": "2026-12-04T18:50:00+01:00",
+      "fixture": {
+        "iso": "2026-12-04",
+        "time": "18:50",
+        "competition": "JUVENIL PLATA 3",
+        "home": "FENIE ENERGIA CERDANYOLA CCH C",
+        "away": "GENERALI HC PALAU C",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": "",
+        "category": "JUVENIL PLATA 3",
+        "group": ""
+      }
+    },
+    {
+      "eventId": "bdf396c85d251791cf3e611e4879e66a84f0639cb677ec767166913183ef3d12",
+      "event": "start",
+      "mode": "scheduled",
+      "scheduledAt": "2026-12-04T19:15:00+01:00",
+      "fixture": {
+        "iso": "2026-12-04",
+        "time": "19:15",
+        "competition": "INFANTIL OR 9",
+        "home": "CP VILANOVA",
+        "away": "UNIÓ ESPORTIVA D'HORTA B",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": "",
+        "category": "INFANTIL OR 9",
+        "group": ""
+      }
+    },
+    {
+      "eventId": "f58ed59851c3b13bc504594953883347bc7b02eb1a1d92ec737458d06493652e",
+      "event": "start",
+      "mode": "scheduled",
+      "scheduledAt": "2026-12-04T19:15:00+01:00",
+      "fixture": {
+        "iso": "2026-12-04",
+        "time": "19:15",
+        "competition": "INFANTIL OR 9",
+        "home": "GENERALI HC PALAU B",
+        "away": "CLUB PATÍ BELL-LLOC B",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": "",
+        "category": "INFANTIL OR 9",
+        "group": ""
+      }
+    },
+    {
+      "eventId": "9ef90e9ec2f3486eb2f8277e19448739dd3d8bb192b9b6481322fdd0586a9821",
+      "event": "start",
+      "mode": "scheduled",
+      "scheduledAt": "2026-12-04T19:30:00+01:00",
+      "fixture": {
+        "iso": "2026-12-04",
+        "time": "19:30",
+        "competition": "ALEVÍ OR 6",
+        "home": "OXFORD HC SALT A",
+        "away": "CE ARENYS DE MUNT B",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": "",
+        "category": "ALEVÍ OR 6",
+        "group": ""
+      }
+    },
+    {
+      "eventId": "47265beef9ce64e94dd9e1a7c78c9c3d9ec2c674c5de752a8ab3b0dd067a412b",
+      "event": "start",
+      "mode": "scheduled",
+      "scheduledAt": "2026-12-04T19:45:00+01:00",
+      "fixture": {
+        "iso": "2026-12-04",
+        "time": "19:45",
+        "competition": "JUVENIL OR 2",
+        "home": "VICIO PHC SANT CUGAT A",
+        "away": "CE NOIA FREIXENET A",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": "",
+        "category": "JUVENIL OR 2",
+        "group": ""
+      }
+    },
+    {
+      "eventId": "5b0c333e8df06f9ead00690c196dc0f407c21ea50cac72a7aadba6b8693bddca",
+      "event": "start",
+      "mode": "scheduled",
+      "scheduledAt": "2026-12-04T19:45:00+01:00",
+      "fixture": {
+        "iso": "2026-12-04",
+        "time": "19:45",
+        "competition": "TARRAGONA BENJAMÍ",
+        "home": "CEH OLÍMPIC REUS C",
+        "away": "HC VALLS FM LOGISTIC",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": "",
+        "category": "TARRAGONA BENJAMÍ",
+        "group": ""
+      }
+    },
+    {
+      "eventId": "f696fbc5043977aadbf614d07d3d2c775df40c816c6c2f149d9f140a5c1eb279",
+      "event": "start",
+      "mode": "scheduled",
+      "scheduledAt": "2026-12-04T19:50:00+01:00",
+      "fixture": {
+        "iso": "2026-12-04",
+        "time": "19:50",
+        "competition": "JUVENIL OR 1",
+        "home": "HC VALLS FM LOGISTIC",
+        "away": "IGUALADA HC B",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": "",
+        "category": "JUVENIL OR 1",
+        "group": ""
+      }
+    },
+    {
+      "eventId": "3f9f050776afc04bc509829e79776143922786bcb55c998c0a693547ea2b2e56",
+      "event": "start",
+      "mode": "scheduled",
+      "scheduledAt": "2026-12-04T20:00:00+01:00",
+      "fixture": {
+        "iso": "2026-12-04",
+        "time": "20:00",
+        "competition": "FEM 11 OR",
+        "home": "CH MATARÓ",
+        "away": "CE ARENYS DE MUNT",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": "",
+        "category": "FEM 11 OR",
+        "group": ""
+      }
+    },
+    {
+      "eventId": "820df4f32673a7b67465ec1dc0dd94dcbe95cf3caf6ffee1b396abc695337479",
+      "event": "start",
+      "mode": "scheduled",
+      "scheduledAt": "2026-12-04T20:00:00+01:00",
+      "fixture": {
+        "iso": "2026-12-04",
+        "time": "20:00",
+        "competition": "INFANTIL OR 5",
+        "home": "FENIE ENERGIA CERDANYOLA CCH C",
+        "away": "CE NOIA FREIXENET D",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": "",
+        "category": "INFANTIL OR 5",
+        "group": ""
+      }
+    },
+    {
+      "eventId": "83f60c77173e75278bb774dbe963da1e5e2afe3b775963046b0426854ff1c2a7",
+      "event": "start",
+      "mode": "scheduled",
+      "scheduledAt": "2026-12-04T20:00:00+01:00",
+      "fixture": {
+        "iso": "2026-12-04",
+        "time": "20:00",
+        "competition": "JUVENIL PLATA 4",
+        "home": "FARNERS B",
+        "away": "MARTINELIA MANLLEU B",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": "",
+        "category": "JUVENIL PLATA 4",
+        "group": ""
+      }
+    },
+    {
+      "eventId": "d8f7730097286c9adecceb332d31b9536f23cb6fa3126fdda138cf6040ee886f",
+      "event": "start",
+      "mode": "scheduled",
+      "scheduledAt": "2026-12-04T20:00:00+01:00",
+      "fixture": {
+        "iso": "2026-12-04",
+        "time": "20:00",
+        "competition": "JUVENIL PLATA 2",
+        "home": "CPI LA SAGRERA",
+        "away": "CLUB HOQUEI PRAT B",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": "",
+        "category": "JUVENIL PLATA 2",
+        "group": ""
+      }
+    },
+    {
+      "eventId": "580d6dbc09ebd8ea5ea83642d8ae1ff7d290c6cb696c8ddd6f493278ff4b3e15",
+      "event": "start",
+      "mode": "scheduled",
+      "scheduledAt": "2026-12-04T20:10:00+01:00",
+      "fixture": {
+        "iso": "2026-12-04",
+        "time": "20:10",
+        "competition": "FEM 13 PLATA",
+        "home": "FITONATUR IGUALADA FEMENÍ HCP",
+        "away": "AUTO VIGATANA PATÍ VIC",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": "",
+        "category": "FEM 13 PLATA",
+        "group": ""
+      }
+    },
+    {
+      "eventId": "a7f5124f2ce699bd315c2d896809cc19f148c238753c03fb9cf67fe3192c899f",
+      "event": "start",
+      "mode": "scheduled",
+      "scheduledAt": "2026-12-04T20:15:00+01:00",
+      "fixture": {
+        "iso": "2026-12-04",
+        "time": "20:15",
+        "competition": "INFANTIL OR 8",
+        "home": "SHUM FRIT RAVICH",
+        "away": "FENIE ENERGIA CERDANYOLA CCH B",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": "",
+        "category": "INFANTIL OR 8",
+        "group": ""
+      }
+    },
+    {
+      "eventId": "b70b22e00580fb9de932dabb26d852b18d7eaab382361f5f9e1850433804df85",
+      "event": "start",
+      "mode": "scheduled",
+      "scheduledAt": "2026-12-04T20:15:00+01:00",
+      "fixture": {
+        "iso": "2026-12-04",
+        "time": "20:15",
+        "competition": "ALEVÍ OR 9",
+        "home": "CLUB PATÍ VOLTREGÀ C",
+        "away": "SE LA SALLE BONANOVA A",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": "",
+        "category": "ALEVÍ OR 9",
+        "group": ""
+      }
+    },
+    {
+      "eventId": "b73f819682b5abdb12363d4cd88f250622e1a8461cf791d1c5514221674137b2",
+      "event": "start",
+      "mode": "live_confirmation",
+      "scheduledAt": "2026-12-04T20:15:00+01:00",
+      "fixture": {
+        "iso": "2026-12-04",
+        "time": "20:15",
+        "competition": "NACIONAL CATALANA MASCULINA",
+        "home": "CLUB PATÍ VOLTREGÀ - MASIES",
+        "away": "VICIO PHC SANT CUGAT",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": "",
+        "category": "NACIONAL CATALANA MASCULINA",
+        "group": ""
+      }
+    },
+    {
+      "eventId": "f1762b66d2553ba8f2a46b7e5c5f134170e6e6177a9f39bd2c27a75231c68fcc",
+      "event": "start",
+      "mode": "scheduled",
+      "scheduledAt": "2026-12-04T20:15:00+01:00",
+      "fixture": {
+        "iso": "2026-12-04",
+        "time": "20:15",
+        "competition": "FEM 15 OR",
+        "home": "CLUB PATÍ VILA-SANA A",
+        "away": "FENIE ENERGIA CERDANYOLA CCH A",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": "",
+        "category": "FEM 15 OR",
+        "group": ""
+      }
+    },
+    {
+      "eventId": "11ed173b93ca9c5c0224ace400270995c26898ffc3d86308365d61a636baaf95",
+      "event": "start",
+      "mode": "scheduled",
+      "scheduledAt": "2026-12-04T20:30:00+01:00",
+      "fixture": {
+        "iso": "2026-12-04",
+        "time": "20:30",
+        "competition": "ALEVÍ OR 2",
+        "home": "CH FIGUERES A",
+        "away": "HOQUEI CLUB CASTELLAR A",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": "",
+        "category": "ALEVÍ OR 2",
+        "group": ""
+      }
+    },
+    {
+      "eventId": "39283bb56ba310d0819d60834315a60d9e576e622160e04cb0e9cf87c60641fc",
+      "event": "start",
+      "mode": "scheduled",
+      "scheduledAt": "2026-12-04T20:30:00+01:00",
+      "fixture": {
+        "iso": "2026-12-04",
+        "time": "20:30",
+        "competition": "ALEVÍ OR 1",
+        "home": "CH RIPOLLET A",
+        "away": "CP RIUDEBITLLES A",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": "",
+        "category": "ALEVÍ OR 1",
+        "group": ""
+      }
+    },
+    {
+      "eventId": "68447164846501309461d78f900c636723b305b3b39dc49bf9ee06b5322b10e9",
+      "event": "start",
+      "mode": "scheduled",
+      "scheduledAt": "2026-12-04T20:30:00+01:00",
+      "fixture": {
+        "iso": "2026-12-04",
+        "time": "20:30",
+        "competition": "JUVENIL PLATA 1",
+        "home": "CLUB HOQUEI MOLLERUSSA B",
+        "away": "PONS LLEIDA C",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": "",
+        "category": "JUVENIL PLATA 1",
+        "group": ""
+      }
+    },
+    {
+      "eventId": "8dc41a365c1cc1b5082ca7c2e06952d652d287eb7f080529b5c828b0e2f56b79",
+      "event": "start",
+      "mode": "scheduled",
+      "scheduledAt": "2026-12-04T20:30:00+01:00",
+      "fixture": {
+        "iso": "2026-12-04",
+        "time": "20:30",
+        "competition": "INFANTIL OR 3",
+        "home": "CP RIUDEBITLLES A",
+        "away": "CLUB PATÍ VILAFRANCA AKO A A",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": "",
+        "category": "INFANTIL OR 3",
+        "group": ""
+      }
+    },
+    {
+      "eventId": "ccaa136c80a9897222c56e47673d801be63a1a3e69a3bcf1040425f0d2570fb9",
+      "event": "start",
+      "mode": "scheduled",
+      "scheduledAt": "2026-12-04T20:30:00+01:00",
+      "fixture": {
+        "iso": "2026-12-04",
+        "time": "20:30",
+        "competition": "INFANTIL OR 4",
+        "home": "MARTINELIA MANLLEU A",
+        "away": "IGUALADA HC D",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": "",
+        "category": "INFANTIL OR 4",
+        "group": ""
+      }
+    },
+    {
+      "eventId": "f667b4d3b12bbce2252855cd460ce7d43bfc97771003c6dfc2ca059e934b0984",
+      "event": "start",
+      "mode": "scheduled",
+      "scheduledAt": "2026-12-04T20:30:00+01:00",
+      "fixture": {
+        "iso": "2026-12-04",
+        "time": "20:30",
+        "competition": "JÚNIOR OR 5",
+        "home": "CP VILANOVA A",
+        "away": "FARNERS",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": "",
+        "category": "JÚNIOR OR 5",
+        "group": ""
+      }
+    },
+    {
+      "eventId": "2f2a409a7f35dd69d25083f77b6c04cd1c095f6d3efc9d4aab65f75323bca232",
+      "event": "start",
+      "mode": "scheduled",
+      "scheduledAt": "2026-12-04T20:45:00+01:00",
+      "fixture": {
+        "iso": "2026-12-04",
+        "time": "20:45",
+        "competition": "2ª CATALANA FEMENINA GRUP B",
+        "home": "SANT JOSEP DE BADALONA",
+        "away": "BADIA IGUALADA FEMENÍ HCP",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": "",
+        "category": "2ª CATALANA FEMENINA GRUP B",
+        "group": ""
+      }
+    },
+    {
+      "eventId": "7c39290f3226dccc7bfeb326aad26a10f89a74d6fda935fb6fa77d01b3c05ea7",
+      "event": "start",
+      "mode": "scheduled",
+      "scheduledAt": "2026-12-04T20:45:00+01:00",
+      "fixture": {
+        "iso": "2026-12-04",
+        "time": "20:45",
+        "competition": "1ª CATALANA GRUP A",
+        "home": "CE TORRELAVIT FONT PACKAGING",
+        "away": "ROTOTANK BIGUES I RIELLS",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": "",
+        "category": "1ª CATALANA GRUP A",
+        "group": ""
+      }
+    },
+    {
+      "eventId": "b221ec0c828d20dbc9bf3a458f3a73cd9ed61c1fedfe02aa58426dd597f6c037",
+      "event": "start",
+      "mode": "scheduled",
+      "scheduledAt": "2026-12-04T20:45:00+01:00",
+      "fixture": {
+        "iso": "2026-12-04",
+        "time": "20:45",
+        "competition": "JUVENIL PLATA 1",
+        "home": "CLUB PATI VILAFRANCA AKO",
+        "away": "CLUB ESPORTIU OLESA PATI A",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": "",
+        "category": "JUVENIL PLATA 1",
+        "group": ""
+      }
+    },
+    {
+      "eventId": "f462667988cb3b9eeed8d79f824585b53a3f34bbc9b898b0394786e51f0784bf",
+      "event": "start",
+      "mode": "live_confirmation",
+      "scheduledAt": "2026-12-04T20:45:00+01:00",
+      "fixture": {
+        "iso": "2026-12-04",
+        "time": "20:45",
+        "competition": "NACIONAL CATALANA MASCULINA",
+        "home": "CAPELLADES",
+        "away": "UEH BARBERÀ",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": "",
+        "category": "NACIONAL CATALANA MASCULINA",
+        "group": ""
+      }
+    },
+    {
+      "eventId": "eb5fc3de4fa64040ba66bef53f9e8d2d54fd04dd11448da4cb05cbd871987d6e",
+      "event": "start",
+      "mode": "scheduled",
+      "scheduledAt": "2026-12-04T20:50:00+01:00",
+      "fixture": {
+        "iso": "2026-12-04",
+        "time": "20:50",
+        "competition": "JÚNIOR OR 2",
+        "home": "GIRONA CLUB HOQUEI",
+        "away": "IGUALADA HC D",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": "",
+        "category": "JÚNIOR OR 2",
+        "group": ""
+      }
+    },
+    {
+      "eventId": "044c9856ea25d64f1cb8d98febb1c0c5e1396559fdf56c2f217ec9644d1fac7e",
+      "event": "start",
+      "mode": "scheduled",
+      "scheduledAt": "2026-12-04T21:00:00+01:00",
+      "fixture": {
+        "iso": "2026-12-04",
+        "time": "21:00",
+        "competition": "FEM 15 OR",
+        "home": "VICIO PHC SANT CUGAT",
+        "away": "GENERALI HC PALAU B",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": "",
+        "category": "FEM 15 OR",
+        "group": ""
+      }
+    },
+    {
+      "eventId": "4a5a34afade1cf4182478d664863e810ce4748f81a2f3051b76a0e1ea3528ddd",
+      "event": "start",
+      "mode": "scheduled",
+      "scheduledAt": "2026-12-04T21:00:00+01:00",
+      "fixture": {
+        "iso": "2026-12-04",
+        "time": "21:00",
+        "competition": "INFANTIL OR 10",
+        "home": "ROTOTANK BIGUES I RIELLS A",
+        "away": "HOQUEI CLARET A",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": "",
+        "category": "INFANTIL OR 10",
+        "group": ""
+      }
+    },
+    {
+      "eventId": "59d589ff1f6aae619350362a605b057f3f65862f7abf814ef2f28964fb48ca30",
+      "event": "start",
+      "mode": "scheduled",
+      "scheduledAt": "2026-12-04T21:00:00+01:00",
+      "fixture": {
+        "iso": "2026-12-04",
+        "time": "21:00",
+        "competition": "2ª CATALANA FEMENINA GRUP A",
+        "home": "OXFORD HC SALT",
+        "away": "CLUB PATÍ MALGRAT GRUP ESCOBAR",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": "",
+        "category": "2ª CATALANA FEMENINA GRUP A",
+        "group": ""
+      }
+    },
+    {
+      "eventId": "0308e3b44a14e30ff50e9ded0f20ba409dc6ebf18fcbc71a0cb0789b21418da6",
+      "event": "start",
+      "mode": "scheduled",
+      "scheduledAt": "2026-12-04T21:15:00+01:00",
+      "fixture": {
+        "iso": "2026-12-04",
+        "time": "21:15",
+        "competition": "3ª CATALANA GRUP A",
+        "home": "CP FOLGUEROLES",
+        "away": "CP CALDES A",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": "",
+        "category": "3ª CATALANA GRUP A",
+        "group": ""
+      }
+    },
+    {
+      "eventId": "7cbcb5626ec723bb558b0099e628f61a81aec0a4f12dee3b4f52bcf8b47ead30",
+      "event": "start",
+      "mode": "scheduled",
+      "scheduledAt": "2026-12-04T21:15:00+01:00",
+      "fixture": {
+        "iso": "2026-12-04",
+        "time": "21:15",
+        "competition": "3ª CATALANA GRUP A",
+        "home": "CLUB HOQUEI VILASSAR",
+        "away": "CH LES FRANQUESES",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": "",
+        "category": "3ª CATALANA GRUP A",
+        "group": ""
+      }
+    },
+    {
+      "eventId": "d64bc4a9032e6b3a185720fab2fc91790056ad5c4639a66bccd6e207d8678bef",
+      "event": "start",
+      "mode": "scheduled",
+      "scheduledAt": "2026-12-04T21:15:00+01:00",
+      "fixture": {
+        "iso": "2026-12-04",
+        "time": "21:15",
+        "competition": "1ª CATALANA GRUP B",
+        "home": "CH VILA-SECA-CEH OLIMPIC",
+        "away": "CP RIUDEBITLLES",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": "",
+        "category": "1ª CATALANA GRUP B",
+        "group": ""
+      }
+    },
+    {
+      "eventId": "dbb278c21a9c7e4920398a9150abe04248538e4f9396a3bf2214aac06d560cb4",
+      "event": "start",
+      "mode": "scheduled",
+      "scheduledAt": "2026-12-04T21:15:00+01:00",
+      "fixture": {
+        "iso": "2026-12-04",
+        "time": "21:15",
+        "competition": "JÚNIOR OR 7",
+        "home": "UNIÓ ESPORTIVA D'HORTA B",
+        "away": "CH PALAFRUGELL",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": "",
+        "category": "JÚNIOR OR 7",
+        "group": ""
+      }
+    },
+    {
+      "eventId": "060308cf645b4497bd1675108c7282e1467ae58c10c7a8b7e9a802df26fe0254",
+      "event": "start",
+      "mode": "scheduled",
+      "scheduledAt": "2026-12-04T21:30:00+01:00",
+      "fixture": {
+        "iso": "2026-12-04",
+        "time": "21:30",
+        "competition": "1ª CATALANA GRUP A",
+        "home": "CP CONGRÉS",
+        "away": "CLUB PATI TORDERA",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": "",
+        "category": "1ª CATALANA GRUP A",
+        "group": ""
+      }
+    },
+    {
+      "eventId": "4f835598ef55d4de291cfece02a314263aa4ae2921ba700b2bc20244acd7a6c3",
+      "event": "start",
+      "mode": "scheduled",
+      "scheduledAt": "2026-12-04T21:30:00+01:00",
+      "fixture": {
+        "iso": "2026-12-04",
+        "time": "21:30",
+        "competition": "3ª CATALANA GRUP A",
+        "home": "FARNERS",
+        "away": "CH LLORET CAFÈS CORNELLÀ",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": "",
+        "category": "3ª CATALANA GRUP A",
+        "group": ""
+      }
+    },
+    {
+      "eventId": "646402acb55d42e1d2cab7f30d6231ff99938a209c244b79a51d4b7851bfdd31",
+      "event": "start",
+      "mode": "scheduled",
+      "scheduledAt": "2026-12-04T21:30:00+01:00",
+      "fixture": {
+        "iso": "2026-12-04",
+        "time": "21:30",
+        "competition": "FEM 19",
+        "home": "CLUB PATÍ VILA-SANA",
+        "away": "FENIE ENERGIA CERDANYOLA CCH",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": "",
+        "category": "FEM 19",
+        "group": ""
+      }
+    },
+    {
+      "eventId": "686a5cfdaa817a964d7acf9b38024457d928d38e381190a6c29003d499b07dd9",
+      "event": "start",
+      "mode": "live_confirmation",
+      "scheduledAt": "2026-12-04T21:30:00+01:00",
+      "fixture": {
+        "iso": "2026-12-04",
+        "time": "21:30",
+        "competition": "NACIONAL CATALANA MASCULINA",
+        "home": "CH JUNEDA",
+        "away": "HOQUEI CLUB CASTELLAR",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": "",
+        "category": "NACIONAL CATALANA MASCULINA",
+        "group": ""
+      }
+    },
+    {
+      "eventId": "93c8bf7d4f6319843f05d2318ffe075149ee6a3de67b7477b515e09c43e4567c",
+      "event": "start",
+      "mode": "scheduled",
+      "scheduledAt": "2026-12-04T21:30:00+01:00",
+      "fixture": {
+        "iso": "2026-12-04",
+        "time": "21:30",
+        "competition": "JUVENIL PLATA 1",
+        "home": "CLUB PATI CALAFELL C",
+        "away": "CHP MCDONALD'S AMPOSTA",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": "",
+        "category": "JUVENIL PLATA 1",
+        "group": ""
+      }
+    },
+    {
+      "eventId": "9e2cf9a3a3a515d6e777f27b7e7540a154fa590da21eef9e1306a1b221f9684d",
+      "event": "start",
+      "mode": "scheduled",
+      "scheduledAt": "2026-12-04T21:30:00+01:00",
+      "fixture": {
+        "iso": "2026-12-04",
+        "time": "21:30",
+        "competition": "JUVENIL OR 2",
+        "home": "CLUB PATÍ VOLTREGÀ C",
+        "away": "MARTINELIA MANLLEU A",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": "",
+        "category": "JUVENIL OR 2",
+        "group": ""
+      }
+    },
+    {
+      "eventId": "09a47b77e27038876ae4d808efa71d5dfdd0bc45d521dc76fbc53500a3e0b1a6",
+      "event": "start",
+      "mode": "scheduled",
+      "scheduledAt": "2026-12-04T21:35:00+01:00",
+      "fixture": {
+        "iso": "2026-12-04",
+        "time": "21:35",
+        "competition": "LCV GRUP A",
+        "home": "INNOAESTHETICS HC SANT JUST",
+        "away": "CP CONGRES A",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": "",
+        "category": "LCV GRUP A",
+        "group": ""
+      }
+    },
+    {
+      "eventId": "c66cd01ccf667c9cd86157b0eeb2f3e4bfde95662601b7ec40dc3eb50ec47eec",
+      "event": "start",
+      "mode": "scheduled",
+      "scheduledAt": "2026-12-04T21:35:00+01:00",
+      "fixture": {
+        "iso": "2026-12-04",
+        "time": "21:35",
+        "competition": "JÚNIOR OR 1",
+        "home": "IGUALADA HC C",
+        "away": "CHP SANT FELIU",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": "",
+        "category": "JÚNIOR OR 1",
+        "group": ""
+      }
+    },
+    {
+      "eventId": "1db636a058c5cc2cf56edae6b017b1b8adb9a38a80d44c99ab067f77217afac5",
+      "event": "start",
+      "mode": "scheduled",
+      "scheduledAt": "2026-12-04T21:45:00+01:00",
+      "fixture": {
+        "iso": "2026-12-04",
+        "time": "21:45",
+        "competition": "LCV GRUP B",
+        "home": "CP SUBUR SITGES",
+        "away": "CLUB PATÍ MALGRAT GRUP ESCOBAR",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": "",
+        "category": "LCV GRUP B",
+        "group": ""
+      }
+    },
+    {
+      "eventId": "371bf482ee8781305c66dd57a8530580fc8a3e7b20c3950824b899b338ccc99a",
+      "event": "start",
+      "mode": "scheduled",
+      "scheduledAt": "2026-12-04T21:45:00+01:00",
+      "fixture": {
+        "iso": "2026-12-04",
+        "time": "21:45",
+        "competition": "1ª CATALANA GRUP A",
+        "home": "CH RIPOLLET",
+        "away": "CP SANT CELONI",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": "",
+        "category": "1ª CATALANA GRUP A",
+        "group": ""
+      }
+    },
+    {
+      "eventId": "dcb81040ed158305c1fe8641354331563bfeeb2c8aa866618fa9fb4e3d12a2a9",
+      "event": "start",
+      "mode": "scheduled",
+      "scheduledAt": "2026-12-04T21:45:00+01:00",
+      "fixture": {
+        "iso": "2026-12-04",
+        "time": "21:45",
+        "competition": "JÚNIOR OR 1",
+        "home": "CLUB PATÍ VOLTREGÀ",
+        "away": "HOQUEI CLUB RIPOLL",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": "",
+        "category": "JÚNIOR OR 1",
+        "group": ""
+      }
+    },
+    {
+      "eventId": "e2cd922327ff80d4db1f052a35f952545558f3fa770127220afc7eb29e9a1370",
+      "event": "start",
+      "mode": "scheduled",
+      "scheduledAt": "2026-12-04T21:45:00+01:00",
+      "fixture": {
+        "iso": "2026-12-04",
+        "time": "21:45",
+        "competition": "1ª CATALANA GRUP B",
+        "home": "CH MATARÓ",
+        "away": "CLUB PATÍ RODA",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": "",
+        "category": "1ª CATALANA GRUP B",
+        "group": ""
+      }
+    },
+    {
+      "eventId": "ce4c8acb62faab58df5aebd013780f805f068c4bc59d26fa8fc9f8bcb179d3ef",
+      "event": "start",
+      "mode": "scheduled",
+      "scheduledAt": "2026-12-04T21:50:00+01:00",
+      "fixture": {
+        "iso": "2026-12-04",
+        "time": "21:50",
+        "competition": "LCV GRUP A",
+        "home": "SFERIC VETERANS",
+        "away": "HOQUEI CLUB CASTELLAR",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": "",
+        "category": "LCV GRUP A",
+        "group": ""
+      }
+    },
+    {
+      "eventId": "3bba23b3e91a001afab8c9ef2864beb6660f82c9c3266621021818c1a6e1c0fa",
+      "event": "start",
+      "mode": "live_confirmation",
+      "scheduledAt": "2026-12-04T21:55:00+01:00",
+      "fixture": {
+        "iso": "2026-12-04",
+        "time": "21:55",
+        "competition": "NACIONAL CATALANA FEMENINA",
+        "home": "GENERALI HC PALAU",
+        "away": "PATÍ VIC",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": "",
+        "category": "NACIONAL CATALANA FEMENINA",
+        "group": ""
+      }
+    },
+    {
+      "eventId": "a1f84b9426b295e4cdd9c6c484704efb4c394a3d12aabea01da6a8dce1a6f3fe",
+      "event": "start",
+      "mode": "scheduled",
+      "scheduledAt": "2026-12-04T21:55:00+01:00",
+      "fixture": {
+        "iso": "2026-12-04",
+        "time": "21:55",
+        "competition": "1ª CATALANA GRUP B",
+        "home": "CLUB PATI VILAFRANCA AKO",
+        "away": "CP RIUDOMS",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": "",
+        "category": "1ª CATALANA GRUP B",
+        "group": ""
+      }
+    },
+    {
+      "eventId": "b68213fb011e12cb95bacfaaed815c4ca3c1b56fd2e0214f3b86a511e4c4ef92",
+      "event": "start",
+      "mode": "scheduled",
+      "scheduledAt": "2026-12-04T21:55:00+01:00",
+      "fixture": {
+        "iso": "2026-12-04",
+        "time": "21:55",
+        "competition": "3ª CATALANA GRUP B",
+        "home": "CLUB PATÍ MONJOS A",
+        "away": "JOIERIA MONER SANT RAMON A",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": "",
+        "category": "3ª CATALANA GRUP B",
+        "group": ""
+      }
+    },
+    {
+      "eventId": "0089bfbfbecca0ae340b3815aeefc8535ac87901ce90ad9cae638a8ed6ee2606",
+      "event": "start",
+      "mode": "scheduled",
+      "scheduledAt": "2026-12-04T22:00:00+01:00",
+      "fixture": {
+        "iso": "2026-12-04",
+        "time": "22:00",
+        "competition": "LCV MÀSTER 50",
+        "home": "MOLLET HC",
+        "away": "HCSENTMENAT",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": "",
+        "category": "LCV MÀSTER 50",
+        "group": ""
+      }
+    },
+    {
+      "eventId": "c9f89d436539b61b6e4eeb61c7fae2b3e8c518f77df9cecd76658187afbb84e7",
+      "event": "start",
+      "mode": "scheduled",
+      "scheduledAt": "2026-12-04T22:15:00+01:00",
+      "fixture": {
+        "iso": "2026-12-04",
+        "time": "22:15",
+        "competition": "LCV GRUP A",
+        "home": "VICIO PHC SANT CUGAT A",
+        "away": "CLUB D'ESPORTS VENDRELL",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": "",
+        "category": "LCV GRUP A",
+        "group": ""
+      }
+    }
+  ]
 }
