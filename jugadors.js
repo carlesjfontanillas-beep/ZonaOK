@@ -26,7 +26,16 @@ async function avatar(id,big=false){
   const url=URL.createObjectURL(blob),img=el('img');img.alt='';img.onload=img.onerror=()=>URL.revokeObjectURL(url);img.src=url;
   if(big){const name=byId(id)?.name||'jugador',button=btn('',()=>openPhoto(blob,name),'zok-jp-avatar big zok-jp-avatar-open');button.setAttribute('aria-label','Ampliar foto de '+name);button.append(img);return button}
   n.replaceChildren(img)
- }}catch{}return n
+ }}catch{}
+ // Només a la fitxa HE: la foto personalitzada local sempre té prioritat.
+ const officialId=big?String(id).match(/^HE:([1-9]\d*)$/):null;
+ if(officialId){
+  const img=el('img');img.alt='';img.decoding='async';img.referrerPolicy='no-referrer';
+  img.onload=()=>{if(img.naturalWidth>0&&img.naturalHeight>0)n.replaceChildren(img)};
+  img.onerror=()=>{n.textContent='♙'};
+  img.src='https://sidgad.cloud/rfep/images/fichas/'+officialId[1]+'.png';
+ }
+ return n
 }
 async function imageBlob(file){if(!file||!file.type.startsWith('image/')||file.size>15_000_000)throw Error('Selecciona una imatge de menys de 15 MB.');const url=URL.createObjectURL(file);try{const img=new Image();img.src=url;await img.decode();const c=document.createElement('canvas');c.width=c.height=384;const side=Math.min(img.width,img.height);c.getContext('2d').drawImage(img,(img.width-side)/2,(img.height-side)/2,side,side,0,0,384,384);return await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(Error('No es pot preparar la foto.')),'image/jpeg',.82))}finally{URL.revokeObjectURL(url)}}
 function btn(label,fn,cls='zok-jp-btn'){const n=el('button',cls,label);n.type='button';n.onclick=fn;return n}
