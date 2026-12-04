@@ -388,7 +388,7 @@ async def capture_selected(selected, *, season, started_ids):
     if not selected: return []
     from playwright.async_api import async_playwright
     async with async_playwright() as p:
-        browser = await p.chromium.launch(headless=False, args=["--no-sandbox"])
+        browser = await p.webkit.launch(headless=False)
         try:
             sem=asyncio.Semaphore(1)  # FECAPA actas are captured sequentially to avoid shared-site load races.
             async def one(match):
