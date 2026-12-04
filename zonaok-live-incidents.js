@@ -12,9 +12,9 @@ function select(packet,row,league,mid){
  return exact.length===1?exact[0]:null;
 }
 function incidentScore(row,m){
- if(!m||row.federation==='HE'||/FINAL|ACABAT|TERMINAT|FINISHED|AJORN|CANCEL|SUSP/i.test(row.status||'')||/acta/i.test(row.scoreSource||''))return null;
+ if(!m||row.finalDetectedAt||row.federation==='HE'||/FINAL|ACABAT|TERMINAT|FINISHED|AJORN|CANCEL|SUSP/i.test(row.status||'')||/acta/i.test(row.scoreSource||''))return null;
  const at=Date.parse(m.observedAt),base=Date.parse(row.scoreCapturedAt||row.capturedAt||'');
- if(!Number.isFinite(at)||(Number.isFinite(base)&&at<base))return null;
+ if(!Number.isFinite(at)||(Number.isFinite(base)&&at<base)||Date.now()-at>3*60*60*1000)return null;
  const goals=(m.incidents||[]).filter(e=>e.event==='goal').map(e=>String(e.score||'').match(/^\s*(\d+)\s*[-:]\s*(\d+)\s*$/)).filter(Boolean).map(x=>[+x[1],+x[2]]);
  if(!goals.length)return null;
  const best=goals.sort((a,b)=>b[0]+b[1]-a[0]-a[1])[0];
@@ -107,5 +107,23 @@ function open(row,raw,league){
  refresh.onclick=load;d.addEventListener('close',()=>{clearInterval(timer);d.remove();if(active===d)active=null},{once:true});d.showModal();load();timer=setInterval(load,30000);return true;
 }
 if(typeof module!=='undefined'&&module.exports){module.exports={selectHE,eventSide,incidentScore};return;}
-window.ZonaOKLiveIncidents={open,readArchive,renderTimeline,incidentScore};
+let archive=null,signature='',reading=false;
+function overlayScore(row){
+ const league=String(row.leagueId||row.league||row.liga||({'NACIONAL CATALANA MASCULINA':'4774','NACIONAL CATALANA FEMENINA':'4775'}[norm(row.competition)])||'');
+ if(!['4774','4775'].includes(league)||row.federation==='HE')return row;
+ const m=select(archive,row,league,officialId(row,row.actaUrl));
+ const score=incidentScore(row,m);
+ return score?{...row,homeScore:score[0],awayScore:score[1],scoreSource:'Incidències FECAPA',status:row.status||'EN JOC'}:row;
+}
+async function refreshScores(){
+ if(reading||document.hidden)return;reading=true;
+ try{const response=await fetch('zonaok-live-incidents.json',{cache:'no-cache'});if(!response.ok)return;
+ const data=await response.json();if(data.schema!=='zonaok-live-incidents-v1')return;
+ const next=JSON.stringify(data.matches||{});if(next===signature)return;
+ archive=data;signature=next;window.dispatchEvent(new Event('zonaok:incident-scores'));
+ }catch(_){}finally{reading=false}
+}
+window.ZonaOKLiveIncidents={open,readArchive,renderTimeline,incidentScore,overlayScore};
+void refreshScores();setInterval(refreshScores,30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)void refreshScores()});
 })();
