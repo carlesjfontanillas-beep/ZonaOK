@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-04T22:20:30.269113+00:00",
+  "capturedAt": "2026-12-04T22:30:12.240038+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -386,8 +386,8 @@
       "category": "NACIONAL CATALANA FEMENINA",
       "competition": "NACIONAL CATALANA FEMENINA",
       "leagueId": "4775",
-      "capturedAt": "2026-12-04T05:12:30.278991+00:00",
-      "standingsAt": "2026-12-04T05:12:30.278991+00:00",
+      "capturedAt": "2026-12-04T22:30:12.240038+00:00",
+      "standingsAt": "2026-12-04T22:30:12.240038+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4775&vista=clasificaciones",
       "standings": [
         {
@@ -418,20 +418,20 @@
           "team": "PATÍ VIC",
           "teamId": "12194",
           "teamLogo": "/fecapa/images/logos_clubes/692_2.png",
-          "played": "10",
+          "played": "11",
           "points": "22",
           "gf": "29",
-          "ga": "14",
-          "difference": "15",
+          "ga": "15",
+          "difference": "14",
           "stats": {
             "PTS": "22",
-            "PJ": "10",
+            "PJ": "11",
             "PG": "7",
             "PE": "1",
-            "PP": "2",
+            "PP": "3",
             "GF": "29",
-            "GC": "14",
-            "DIF": "15"
+            "GC": "15",
+            "DIF": "14"
           },
           "shortTeam": "VIC",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -507,6 +507,29 @@
         },
         {
           "pos": "6",
+          "team": "GENERALI HC PALAU",
+          "teamId": "11206",
+          "teamLogo": "/fecapa/images/logos_clubes/271_1.png",
+          "played": "11",
+          "points": "17",
+          "gf": "34",
+          "ga": "27",
+          "difference": "7",
+          "stats": {
+            "PTS": "17",
+            "PJ": "11",
+            "PG": "5",
+            "PE": "2",
+            "PP": "4",
+            "GF": "34",
+            "GC": "27",
+            "DIF": "7"
+          },
+          "shortTeam": "PAL",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "7",
           "team": "MARTINELIA MANLLEU",
           "teamId": "11291",
           "teamLogo": "/fecapa/images/logos_clubes/259.png",
@@ -529,7 +552,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "7",
+          "pos": "8",
           "team": "FENIE ENERGIA CERDANYOLA CCH",
           "teamId": "11938",
           "teamLogo": "/fecapa/images/logos_clubes/244.png",
@@ -552,7 +575,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "8",
+          "pos": "9",
           "team": "CH OLOT",
           "teamId": "11845",
           "teamLogo": "/fecapa/images/logos_clubes/315.png",
@@ -572,29 +595,6 @@
             "DIF": "-8"
           },
           "shortTeam": "CHO",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "9",
-          "team": "GENERALI HC PALAU",
-          "teamId": "11206",
-          "teamLogo": "/fecapa/images/logos_clubes/271_1.png",
-          "played": "10",
-          "points": "14",
-          "gf": "33",
-          "ga": "27",
-          "difference": "6",
-          "stats": {
-            "PTS": "14",
-            "PJ": "10",
-            "PG": "4",
-            "PE": "2",
-            "PP": "4",
-            "GF": "33",
-            "GC": "27",
-            "DIF": "6"
-          },
-          "shortTeam": "PAL",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -6271,8 +6271,8 @@
       "category": "JÚNIOR",
       "competition": "JÚNIOR OR",
       "leagueId": "4782",
-      "capturedAt": "2026-12-04T22:20:30.269113+00:00",
-      "standingsAt": "2026-12-04T22:20:30.269113+00:00",
+      "capturedAt": "2026-12-04T22:30:12.240038+00:00",
+      "standingsAt": "2026-12-04T22:30:12.240038+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=clasificaciones",
       "standings": [
         {
@@ -6303,20 +6303,20 @@
           "team": "CLUB PATÍ VOLTREGÀ",
           "teamId": "12471",
           "teamLogo": "/fecapa/images/logos_clubes/304.png",
-          "played": "9",
-          "points": "21",
-          "gf": "45",
-          "ga": "27",
-          "difference": "18",
+          "played": "10",
+          "points": "24",
+          "gf": "51",
+          "ga": "29",
+          "difference": "22",
           "stats": {
-            "PTS": "21",
-            "PJ": "9",
-            "PG": "7",
+            "PTS": "24",
+            "PJ": "10",
+            "PG": "8",
             "PE": "0",
             "PP": "2",
-            "GF": "45",
-            "GC": "27",
-            "DIF": "18"
+            "GF": "51",
+            "GC": "29",
+            "DIF": "22"
           },
           "shortTeam": "CPV",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -6418,20 +6418,20 @@
           "team": "HOQUEI CLUB RIPOLL",
           "teamId": "11589",
           "teamLogo": "/fecapa/images/logos_clubes/319_4.png",
-          "played": "8",
+          "played": "9",
           "points": "1",
-          "gf": "17",
-          "ga": "44",
-          "difference": "-27",
+          "gf": "19",
+          "ga": "50",
+          "difference": "-31",
           "stats": {
             "PTS": "1",
-            "PJ": "8",
+            "PJ": "9",
             "PG": "0",
             "PE": "1",
-            "PP": "7",
-            "GF": "17",
-            "GC": "44",
-            "DIF": "-27"
+            "PP": "8",
+            "GF": "19",
+            "GC": "50",
+            "DIF": "-31"
           },
           "shortTeam": "HCR",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -39356,6 +39356,12 @@
     {
       "leagueId": "4775",
       "group": "NACIONAL CATALANA FEMENINA",
+      "team": "GENERALI HC PALAU",
+      "shortTeam": "PAL"
+    },
+    {
+      "leagueId": "4775",
+      "group": "NACIONAL CATALANA FEMENINA",
       "team": "MARTINELIA MANLLEU",
       "shortTeam": "CPM"
     },
@@ -39370,12 +39376,6 @@
       "group": "NACIONAL CATALANA FEMENINA",
       "team": "CH OLOT",
       "shortTeam": "CHO"
-    },
-    {
-      "leagueId": "4775",
-      "group": "NACIONAL CATALANA FEMENINA",
-      "team": "GENERALI HC PALAU",
-      "shortTeam": "PAL"
     },
     {
       "leagueId": "4775",
