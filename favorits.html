@@ -8,7 +8,7 @@
   <title>Favorits · ZonaOK</title>
   <link rel="stylesheet" href="style.css?v=20261118-season">
   <link rel="stylesheet" href="favorits.css?v=20261130-favorits-3botons1">
-  <script defer src="favorits.js?v=20261204-he-favorits1"></script>
+  <script defer src="favorits.js?v=20261204-cerca-boxes1"></script>
   <link rel="stylesheet" href="jugadors.css?v=20261125-selector1">
   <script defer src="jugadors-dades-prova.js?v=20261125-cerca-nav2"></script>
   <script defer src="jugadors-data.js?v=20261202-hc-he-filtres3"></script>
@@ -48,6 +48,9 @@
     .zok-favorites-app .zok-foldable.zok-folded > :not(h2){display:none!important}
     .zok-favorites-app .zok-foldable > .zok-favorite-list{max-height:none;overflow:visible}
     .zok-favorites-app .zok-favorite-category-search{display:block;width:calc(100% - 24px);margin:10px 12px;box-sizing:border-box;min-height:40px}
+    .zok-favorites-app input.zok-favorite-category-search{appearance:none;-webkit-appearance:none;padding:10px!important;border:1px solid #45627a!important;border-radius:9px!important;background:#102e47!important;color:#f6fbff!important;font-size:16px!important;box-shadow:none!important;text-indent:0!important}
+    .zok-favorites-app input.zok-favorite-category-search::placeholder{color:#a6bbc9;opacity:1}
+    .zok-favorites-app .zok-favorite-option[hidden]{display:none!important}
     .zok-favorites-app .zok-favorite-category-family .zok-favorite-option-label{font-weight:850;color:#fbc252}
     .zok-favorites-app .zok-favorite-category-child{padding-left:30px}
     .zok-favorites-app .zok-favorite-category-child .zok-favorite-option-label{font-weight:400}
@@ -129,8 +132,7 @@
   </section>
   <section class="keyline zok-favorites-status-line" aria-live="polite"><span id="favorites-status">Carregant dades de ZonaOK…</span></section>
   <section class="section zok-favorites-controls">
-    <div class="zok-favorites-search-head"><label for="favorites-search">Cerca a la llista</label><span id="favorites-count" aria-live="polite">0 seleccionats</span></div>
-    <input id="favorites-search" type="search" placeholder="Escriu per filtrar…" autocomplete="off">
+    <div class="zok-favorites-search-head" style="justify-content:flex-end"><span id="favorites-count" aria-live="polite">0 seleccionats</span></div>
     <div class="zok-favorites-actions zok-favorites-three-actions">
       <button id="favorites-scope-all" type="button" class="secondary" aria-pressed="true">Totes les opcions</button>
       <button id="favorites-scope-toggle" type="button" class="secondary" aria-pressed="false">Clubs marcats</button>
