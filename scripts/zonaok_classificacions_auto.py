@@ -794,64 +794,7 @@ def merge_packet(capture: dict, existing: dict) -> tuple[dict,dict]:
     # Migrar només l'antiga clau del grup A quan la taula explícita ja és vàlida.
     for lid in ('4858','4860'):
         for key in list(old):
-            if key.startswith(lid+':fase-de-grups-') and not re.search(r'-grup-[a-z0-9]+
-    # una altra lliga contingui un grup amb el mateix nom.
-    result={**existing,"schema":"zonaok-classificacions-v2",
-            "capturedAt": packet["capturedAt"] if updated else existing.get("capturedAt",packet["capturedAt"]),
-            "competitions":dict(sorted(output.items()))}
-    result['teamAliases']=[
-        {'leagueId':str(g.get('leagueId','')),'group':g.get('name',''),'team':r['team'],'shortTeam':r['shortTeam']}
-        for g in output.values() if isinstance(g,dict)
-        for r in g.get('standings',[]) if isinstance(r,dict)
-        and r.get('shortTeam') and norm(r.get('shortTeam'))!=norm(r.get('team')) and r.get('shortTeamSource') in ('FECAPA-classificacions-vertical','FECAPA-classificacions-capcalera')
-    ]
-    stats={"updatedGroups":updated,"preservedNewer":preserved,
-           "preservedByKey":len(old.keys()-incoming.keys()),"totalGroups":len(output),
-           "totalTeams":sum(len(v.get("standings",[])) for v in output.values() if isinstance(v,dict)),
-           "verifiedTeamAliases":len(result["teamAliases"])}
-    return result,stats
-
-
-def main() -> int:
-    parser=argparse.ArgumentParser(description=__doc__)
-    sub=parser.add_subparsers(dest="cmd",required=True)
-    a=sub.add_parser("collect",help="Captura DOM de classificacions amb Playwright, sense publicar")
-    a.add_argument("--existing",default="zonaok-classificacions.json")
-    a.add_argument("--scope",choices=("fast","full","live"),default="fast")
-    a.add_argument("--offset",type=int,default=0,help="Només full: saltar les primeres N lligues")
-    a.add_argument("--limit",type=int,default=20,help="0 per comprovar totes les lligues descobertes")
-    a.add_argument('--league-ids',default='')
-    a.add_argument('--budget-seconds',type=int,default=240)
-    a.add_argument("--capture",default="captura-classificacions.json")
-    a.add_argument("--report",default="diagnostic-classificacions.json")
-    b=sub.add_parser("merge",help="Fusió conservadora de captura i classificacions existents")
-    b.add_argument("--capture",default="captura-classificacions.json")
-    b.add_argument("--existing",default="zonaok-classificacions.json")
-    b.add_argument("--output",required=True)
-    b.add_argument("--report",default="diagnostic-fusio.json")
-    args=parser.parse_args()
-    if args.cmd=="collect":
-        if args.limit<0 or args.offset<0:parser.error("--limit i --offset han de ser >=0")
-        result=asyncio.run(collect(args))
-        Path(args.capture).write_text(json.dumps(result["packet"],ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-        Path(args.report).write_text(json.dumps(result["diagnostic"],ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-        print("RESUM",json.dumps(result["diagnostic"]["stats"],ensure_ascii=False))
-        # Un catàleg inaccessible s'ha de veure com a error, no com a execució satisfactòria.
-        return 0 if result["packet"]["competitions"] or (args.scope=="live" and not result["diagnostic"]["selection"]["selectedLeagueIds"]) else 2
-    capture=json.loads(Path(args.capture).read_text(encoding="utf-8"))
-    existing_path=Path(args.existing)
-    existing=json.loads(existing_path.read_text(encoding="utf-8")) if existing_path.exists() else {}
-    result,diag=merge_packet(capture,existing)
-    Path(args.output).write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    Path(args.report).write_text(json.dumps(diag,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    print("FUSIÓ",json.dumps(diag,ensure_ascii=False))
-    return 0
-
-
-if __name__=="__main__":
-    try:sys.exit(main())
-    except Exception as exc:sys.exit("ERROR: no s'ha escrit cap JSON publicat: "+str(exc))
-,key):
+            if key.startswith(lid+':fase-de-grups-') and not re.search(r'-grup-[a-z0-9]+$',key):
                 replacement=key+'-grup-a'
                 if replacement in incoming and replacement in output:
                     output.pop(key,None)
