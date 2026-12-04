@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-04T20:13:19.204171+00:00",
+  "capturedAt": "2026-12-04T20:25:41.317898+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -10266,8 +10266,8 @@
       "category": "JUVENIL",
       "competition": "JUVENIL PLATA",
       "leagueId": "4785",
-      "capturedAt": "2026-12-04T05:12:30.278991+00:00",
-      "standingsAt": "2026-12-04T05:12:30.278991+00:00",
+      "capturedAt": "2026-12-04T20:25:41.317898+00:00",
+      "standingsAt": "2026-12-04T20:25:41.317898+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=clasificaciones",
       "standings": [
         {
@@ -10364,6 +10364,29 @@
         },
         {
           "pos": "5",
+          "team": "CPI LA SAGRERA",
+          "teamId": "11909",
+          "teamLogo": "/fecapa/images/logos_clubes/398.png",
+          "played": "11",
+          "points": "18",
+          "gf": "37",
+          "ga": "34",
+          "difference": "3",
+          "stats": {
+            "PTS": "18",
+            "PJ": "11",
+            "PG": "6",
+            "PE": "0",
+            "PP": "5",
+            "GF": "37",
+            "GC": "34",
+            "DIF": "3"
+          },
+          "shortTeam": "CPI",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "6",
           "team": "CE NOIA FREIXENET B",
           "teamId": "11792",
           "teamLogo": "/fecapa/images/logos_clubes/269.png",
@@ -10386,7 +10409,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "6",
+          "pos": "7",
           "team": "CLUB ESPORTIU OLESA PATI B",
           "teamId": "11541",
           "teamLogo": "/fecapa/images/logos_clubes/270.png",
@@ -10406,29 +10429,6 @@
             "DIF": "14"
           },
           "shortTeam": "COPB",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "7",
-          "team": "CPI LA SAGRERA",
-          "teamId": "11909",
-          "teamLogo": "/fecapa/images/logos_clubes/398.png",
-          "played": "10",
-          "points": "15",
-          "gf": "34",
-          "ga": "33",
-          "difference": "1",
-          "stats": {
-            "PTS": "15",
-            "PJ": "10",
-            "PG": "5",
-            "PE": "0",
-            "PP": "5",
-            "GF": "34",
-            "GC": "33",
-            "DIF": "1"
-          },
-          "shortTeam": "CPI",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -10551,20 +10551,20 @@
           "team": "CLUB HOQUEI PRAT B",
           "teamId": "12147",
           "teamLogo": "/fecapa/images/logos_clubes/275.png",
-          "played": "9",
+          "played": "10",
           "points": "6",
-          "gf": "23",
-          "ga": "50",
-          "difference": "-27",
+          "gf": "24",
+          "ga": "53",
+          "difference": "-29",
           "stats": {
             "PTS": "6",
-            "PJ": "9",
+            "PJ": "10",
             "PG": "1",
             "PE": "3",
-            "PP": "5",
-            "GF": "23",
-            "GC": "50",
-            "DIF": "-27"
+            "PP": "6",
+            "GF": "24",
+            "GC": "53",
+            "DIF": "-29"
           },
           "shortTeam": "CHPB",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -23311,8 +23311,8 @@
       "competition": "FEM 11 OR",
       "leagueId": "4806",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4806&vista=clasificaciones",
-      "capturedAt": "2026-11-29T15:33:34.277667+00:00",
-      "standingsAt": "2026-11-29T15:33:34.277667+00:00",
+      "capturedAt": "2026-12-04T20:25:41.317898+00:00",
+      "standingsAt": "2026-12-04T20:25:41.317898+00:00",
       "standings": [
         {
           "pos": "1",
@@ -23342,20 +23342,20 @@
           "team": "CE ARENYS DE MUNT",
           "teamId": "11254",
           "teamLogo": "/fecapa/images/logos_clubes/232_1.png",
-          "played": "9",
-          "points": "22",
-          "gf": "51",
-          "ga": "17",
-          "difference": "34",
+          "played": "10",
+          "points": "25",
+          "gf": "58",
+          "ga": "22",
+          "difference": "36",
           "stats": {
-            "PTS": "22",
-            "PJ": "9",
-            "PG": "7",
+            "PTS": "25",
+            "PJ": "10",
+            "PG": "8",
             "PE": "1",
             "PP": "1",
-            "GF": "51",
-            "GC": "17",
-            "DIF": "34"
+            "GF": "58",
+            "GC": "22",
+            "DIF": "36"
           },
           "shortTeam": "ADM",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -23408,29 +23408,6 @@
         },
         {
           "pos": "5",
-          "team": "IGUALADA HC",
-          "teamId": "12422",
-          "teamLogo": "/fecapa/images/logos_clubes/252_1.png",
-          "played": "9",
-          "points": "14",
-          "gf": "26",
-          "ga": "28",
-          "difference": "-2",
-          "stats": {
-            "PTS": "14",
-            "PJ": "9",
-            "PG": "4",
-            "PE": "2",
-            "PP": "3",
-            "GF": "26",
-            "GC": "28",
-            "DIF": "-2"
-          },
-          "shortTeam": "IHC",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "6",
           "team": "VICIO PHC SANT CUGAT",
           "teamId": "12284",
           "teamLogo": "/fecapa/images/logos_clubes/282.png",
@@ -23450,6 +23427,29 @@
             "DIF": "-2"
           },
           "shortTeam": "HSCA",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "6",
+          "team": "IGUALADA HC",
+          "teamId": "12422",
+          "teamLogo": "/fecapa/images/logos_clubes/252_1.png",
+          "played": "9",
+          "points": "14",
+          "gf": "26",
+          "ga": "28",
+          "difference": "-2",
+          "stats": {
+            "PTS": "14",
+            "PJ": "9",
+            "PG": "4",
+            "PE": "2",
+            "PP": "3",
+            "GF": "26",
+            "GC": "28",
+            "DIF": "-2"
+          },
+          "shortTeam": "IHC",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -23549,20 +23549,20 @@
           "team": "CH MATARÓ",
           "teamId": "11883",
           "teamLogo": "/fecapa/images/logos_clubes/263.PNG",
-          "played": "8",
+          "played": "9",
           "points": "8",
-          "gf": "30",
-          "ga": "34",
-          "difference": "-4",
+          "gf": "35",
+          "ga": "41",
+          "difference": "-6",
           "stats": {
             "PTS": "8",
-            "PJ": "8",
+            "PJ": "9",
             "PG": "2",
             "PE": "2",
-            "PP": "4",
-            "GF": "30",
-            "GC": "34",
-            "DIF": "-4"
+            "PP": "5",
+            "GF": "35",
+            "GC": "41",
+            "DIF": "-6"
           },
           "shortTeam": "CHM",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -41786,6 +41786,12 @@
     {
       "leagueId": "4785",
       "group": "JUVENIL PLATA 2",
+      "team": "CPI LA SAGRERA",
+      "shortTeam": "CPI"
+    },
+    {
+      "leagueId": "4785",
+      "group": "JUVENIL PLATA 2",
       "team": "CE NOIA FREIXENET B",
       "shortTeam": "OIAB"
     },
@@ -41794,12 +41800,6 @@
       "group": "JUVENIL PLATA 2",
       "team": "CLUB ESPORTIU OLESA PATI B",
       "shortTeam": "COPB"
-    },
-    {
-      "leagueId": "4785",
-      "group": "JUVENIL PLATA 2",
-      "team": "CPI LA SAGRERA",
-      "shortTeam": "CPI"
     },
     {
       "leagueId": "4785",
@@ -45020,14 +45020,14 @@
     {
       "leagueId": "4806",
       "group": "FEM 11 OR",
-      "team": "IGUALADA HC",
-      "shortTeam": "IHC"
+      "team": "VICIO PHC SANT CUGAT",
+      "shortTeam": "HSCA"
     },
     {
       "leagueId": "4806",
       "group": "FEM 11 OR",
-      "team": "VICIO PHC SANT CUGAT",
-      "shortTeam": "HSCA"
+      "team": "IGUALADA HC",
+      "shortTeam": "IHC"
     },
     {
       "leagueId": "4806",
