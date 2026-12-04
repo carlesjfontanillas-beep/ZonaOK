@@ -45,10 +45,18 @@ def merge(old, packets):
                 events.append({k:e[k] for k in ("eventId","event","period","matchClock","team","player","score","ordinal","observedAt","cardType","description") if k in e})
             # Una lectura buida no esborra incidències ja verificades. Una lectura
             # completa posterior no duplica les anteriors ni perpetua correccions.
+            fouls=m.get("teamFouls")
+            valid_fouls=isinstance(fouls,dict) and all(type(fouls.get(side)) is int and fouls[side]>=0 for side in ("home","away"))
             if not events and previous.get("incidents"):
+                if valid_fouls:
+                    matches[key]={**previous,"teamFouls":{"home":fouls["home"],"away":fouls["away"]},"teamFoulsObservedAt":at}
                 continue
             dedup={e["eventId"]:e for e in events}
             matches[key]={"fixture":{k:f.get(k,"") for k in ("leagueId","matchId","iso","time","competition","home","away","actaUrl")},"observedAt":at,"incidents":list(dedup.values())}
+            if valid_fouls:
+                matches[key].update(teamFouls={"home":fouls["home"],"away":fouls["away"]},teamFoulsObservedAt=at)
+            elif "teamFouls" in previous:
+                matches[key].update(teamFouls=previous["teamFouls"],teamFoulsObservedAt=previous.get("teamFoulsObservedAt",previous.get("observedAt")))
     return {"schema":SCHEMA,"season":SEASON,"matches":matches}
 
 def main():
