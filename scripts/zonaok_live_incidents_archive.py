@@ -41,8 +41,8 @@ def merge(old, packets):
             if previous and fixture_key(previous.get("fixture",{}))!=fixture_key(f):continue
             events=[]
             for e in m["incidents"]:
-                if not isinstance(e,dict) or e.get("event") not in {"goal","card","directFoul"} or not e.get("eventId"):continue
-                events.append({k:e[k] for k in ("eventId","event","period","matchClock","team","player","score","ordinal","observedAt","cardType","description") if k in e})
+                if not isinstance(e,dict) or e.get("event") not in {"goal","card","directFoul","foul","penalty","timeout","disallowedGoal","other"} or not e.get("eventId"):continue
+                events.append({k:e[k] for k in ("eventId","event","period","matchClock","team","player","score","ordinal","observedAt","cardType","description","details") if k in e})
             # Una lectura buida no esborra incidències ja verificades. Una lectura
             # completa posterior no duplica les anteriors ni perpetua correccions.
             fouls=m.get("teamFouls")
