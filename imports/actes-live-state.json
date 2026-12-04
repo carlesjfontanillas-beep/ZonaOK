@@ -1,7 +1,7 @@
 {
   "window": {
-    "from": "2026-11-26",
-    "to": "2026-12-03"
+    "from": "2026-11-27",
+    "to": "2026-12-04"
   },
   "windowLeagueChecks": {
     "4779": "2026-11-29T20:23:30Z",
@@ -67,68 +67,48 @@
     "phase": "ids",
     "before": {
       "window": {
-        "from": "2026-11-26",
-        "to": "2026-12-03"
+        "from": "2026-11-27",
+        "to": "2026-12-04"
       },
-      "total": 694,
+      "total": 742,
       "catalogTotal": 12218,
-      "identified": 46,
-      "actaRequired": 49,
+      "identified": 44,
+      "actaRequired": 44,
       "nationalScoreOnly": 32,
       "nationalWithScore": 32,
       "nationalMissingScore": 0,
-      "allWindowMissingScores": 4,
-      "missingHistoricalIDs": 3,
+      "allWindowMissingScores": 56,
+      "missingHistoricalIDs": 0,
       "missingHistoricalScores": 0,
-      "historical": 49,
-      "verified": 44,
-      "historicalUnverified": 5,
+      "historical": 44,
+      "verified": 42,
+      "historicalUnverified": 2,
       "pendingWithID": 2
     },
     "after": {
       "window": {
-        "from": "2026-11-26",
-        "to": "2026-12-03"
+        "from": "2026-11-27",
+        "to": "2026-12-04"
       },
-      "total": 694,
+      "total": 742,
       "catalogTotal": 12218,
-      "identified": 49,
-      "actaRequired": 49,
+      "identified": 44,
+      "actaRequired": 44,
       "nationalScoreOnly": 32,
       "nationalWithScore": 32,
       "nationalMissingScore": 0,
-      "allWindowMissingScores": 4,
+      "allWindowMissingScores": 56,
       "missingHistoricalIDs": 0,
       "missingHistoricalScores": 0,
-      "historical": 49,
-      "verified": 44,
-      "historicalUnverified": 5,
-      "pendingWithID": 5
+      "historical": 44,
+      "verified": 42,
+      "historicalUnverified": 2,
+      "pendingWithID": 2
     },
     "legacyIDs": 0,
-    "calendarIDs": 3,
-    "checks": [
-      {
-        "league": "5045",
-        "ids": 1,
-        "status": "partial-identifiers",
-        "accepted": 67
-      },
-      {
-        "league": "5046",
-        "ids": 1,
-        "status": "partial-identifiers",
-        "accepted": 40
-      },
-      {
-        "league": "4802",
-        "ids": 1,
-        "status": "partial-identifiers",
-        "accepted": 122
-      }
-    ],
-    "untriedLeagues": 0,
-    "territorialCandidates": 1
+    "calendarIDs": 0,
+    "checks": [],
+    "untriedLeagues": 0
   },
   "windowFieldAudits": {},
   "windowActAttempts": {
@@ -152,10 +132,10 @@
     "4779|147841": "2026-11-28T12:51:36.983117+00:00",
     "4779|148019": "2026-11-28T12:51:43.690596+00:00",
     "4779|148022": "2026-11-28T12:51:50.676423+00:00",
-    "4779|148201": "2026-12-03T22:32:28.455093+00:00",
+    "4779|148201": "2026-12-04T02:34:58.240227+00:00",
     "4779|148202": "2026-11-28T12:52:01.918141+00:00",
     "4779|148203": "2026-11-28T12:52:08.927881+00:00",
-    "4779|148204": "2026-12-03T22:32:36.840177+00:00",
+    "4779|148204": "2026-12-04T02:34:58.240260+00:00",
     "4779|148383": "2026-11-28T12:52:22.989495+00:00",
     "4779|148384": "2026-11-28T12:52:29.737232+00:00",
     "4787|149856": "2026-11-28T13:03:56.698931+00:00",
@@ -960,8 +940,8 @@
     },
     "4779|148201": {
       "status": "pending",
-      "reason": "summary_empty",
-      "checkedAt": "2026-12-03T22:32:28.455093+00:00",
+      "reason": "TimeoutError",
+      "checkedAt": "2026-12-04T02:34:58.240227+00:00",
       "staffSides": {
         "home": 0,
         "away": 0
@@ -987,8 +967,8 @@
     },
     "4779|148204": {
       "status": "pending",
-      "reason": "incomplete_or_changed_roster",
-      "checkedAt": "2026-12-03T22:32:36.840177+00:00",
+      "reason": "TimeoutError",
+      "checkedAt": "2026-12-04T02:34:58.240260+00:00",
       "staffSides": {
         "home": 2,
         "away": 1
@@ -6579,85 +6559,57 @@
     "phase": "acts",
     "before": {
       "window": {
-        "from": "2026-11-26",
-        "to": "2026-12-03"
+        "from": "2026-11-27",
+        "to": "2026-12-04"
       },
-      "total": 694,
+      "total": 742,
       "catalogTotal": 12218,
-      "identified": 49,
-      "actaRequired": 49,
+      "identified": 44,
+      "actaRequired": 44,
       "nationalScoreOnly": 32,
       "nationalWithScore": 32,
       "nationalMissingScore": 0,
-      "allWindowMissingScores": 4,
+      "allWindowMissingScores": 56,
       "missingHistoricalIDs": 0,
       "missingHistoricalScores": 0,
-      "historical": 49,
-      "verified": 44,
-      "historicalUnverified": 5,
-      "pendingWithID": 5
-    },
-    "after": {
-      "window": {
-        "from": "2026-11-26",
-        "to": "2026-12-03"
-      },
-      "total": 694,
-      "catalogTotal": 12218,
-      "identified": 49,
-      "actaRequired": 49,
-      "nationalScoreOnly": 32,
-      "nationalWithScore": 32,
-      "nationalMissingScore": 0,
-      "allWindowMissingScores": 4,
-      "missingHistoricalIDs": 0,
-      "missingHistoricalScores": 0,
-      "historical": 49,
-      "verified": 47,
+      "historical": 44,
+      "verified": 42,
       "historicalUnverified": 2,
       "pendingWithID": 2
     },
-    "selected": 5,
-    "attempted": 5,
-    "verified": 3,
+    "after": {
+      "window": {
+        "from": "2026-11-27",
+        "to": "2026-12-04"
+      },
+      "total": 742,
+      "catalogTotal": 12218,
+      "identified": 44,
+      "actaRequired": 44,
+      "nationalScoreOnly": 32,
+      "nationalWithScore": 32,
+      "nationalMissingScore": 0,
+      "allWindowMissingScores": 56,
+      "missingHistoricalIDs": 0,
+      "missingHistoricalScores": 0,
+      "historical": 44,
+      "verified": 42,
+      "historicalUnverified": 2,
+      "pendingWithID": 2
+    },
+    "selected": 2,
+    "attempted": 2,
+    "verified": 0,
     "pending": 2,
     "reasons": {
-      "summary_empty": 1,
-      "incomplete_or_changed_roster": 1
+      "TimeoutError": 2
     },
     "reusedVerified": 0,
     "matchDiagnostics": {
-      "4802|159441": {
-        "status": "verified",
-        "reason": null,
-        "checkedAt": "2026-12-03T22:31:46.033288+00:00",
-        "staffSides": {
-          "home": 2,
-          "away": 2
-        }
-      },
-      "5045|163707": {
-        "status": "verified",
-        "reason": null,
-        "checkedAt": "2026-12-03T22:31:46.039832+00:00",
-        "staffSides": {
-          "home": 0,
-          "away": 0
-        }
-      },
-      "5046|163857": {
-        "status": "verified",
-        "reason": null,
-        "checkedAt": "2026-12-03T22:32:28.455076+00:00",
-        "staffSides": {
-          "home": 0,
-          "away": 0
-        }
-      },
       "4779|148201": {
         "status": "pending",
-        "reason": "summary_empty",
-        "checkedAt": "2026-12-03T22:32:28.455093+00:00",
+        "reason": "TimeoutError",
+        "checkedAt": "2026-12-04T02:34:58.240227+00:00",
         "staffSides": {
           "home": 0,
           "away": 0
@@ -6665,8 +6617,8 @@
       },
       "4779|148204": {
         "status": "pending",
-        "reason": "incomplete_or_changed_roster",
-        "checkedAt": "2026-12-03T22:32:36.840177+00:00",
+        "reason": "TimeoutError",
+        "checkedAt": "2026-12-04T02:34:58.240260+00:00",
         "staffSides": {
           "home": 2,
           "away": 1
@@ -6675,59 +6627,59 @@
     },
     "remainingEligible": 2,
     "coverage": {
-      "verifiedWithAllTrackedFields": 47,
+      "verifiedWithAllTrackedFields": 42,
       "verifiedWithGaps": 0,
       "playerFields": {
         "Núm.": {
-          "present": 760,
+          "present": 677,
           "missing": 0
         },
         "P": {
-          "present": 760,
+          "present": 677,
           "missing": 0
         },
         "C": {
-          "present": 760,
+          "present": 677,
           "missing": 0
         },
         "5i": {
-          "present": 760,
+          "present": 677,
           "missing": 0
         },
         "G": {
-          "present": 760,
+          "present": 677,
           "missing": 0
         },
         "As": {
-          "present": 760,
+          "present": 677,
           "missing": 0
         },
         "PEN": {
-          "present": 760,
+          "present": 677,
           "missing": 0
         },
         "FD": {
-          "present": 760,
+          "present": 677,
           "missing": 0
         },
         "F→": {
-          "present": 760,
+          "present": 677,
           "missing": 0
         },
         "F←": {
-          "present": 760,
+          "present": 677,
           "missing": 0
         },
         "TA": {
-          "present": 760,
+          "present": 677,
           "missing": 0
         },
         "TB": {
-          "present": 760,
+          "present": 677,
           "missing": 0
         },
         "TR": {
-          "present": 760,
+          "present": 677,
           "missing": 0
         }
       },
@@ -6753,8 +6705,8 @@
         "missingFields": [],
         "lastAttempt": {
           "status": "pending",
-          "reason": "summary_empty",
-          "checkedAt": "2026-12-03T22:32:28.455093+00:00",
+          "reason": "TimeoutError",
+          "checkedAt": "2026-12-04T02:34:58.240227+00:00",
           "staffSides": {
             "home": 0,
             "away": 0
@@ -6771,8 +6723,8 @@
         "missingFields": [],
         "lastAttempt": {
           "status": "pending",
-          "reason": "incomplete_or_changed_roster",
-          "checkedAt": "2026-12-03T22:32:36.840177+00:00",
+          "reason": "TimeoutError",
+          "checkedAt": "2026-12-04T02:34:58.240260+00:00",
           "staffSides": {
             "home": 2,
             "away": 1
@@ -6780,11 +6732,11 @@
         }
       }
     },
-    "readyNext": 2,
+    "readyNext": 0,
     "players": 9993,
     "appearances": 94742
   },
-  "lastActsFinishedAt": "2026-12-03T22:33:02Z",
+  "lastActsFinishedAt": "2026-12-04T02:35:24Z",
   "territorialDiscoveryAt": "2026-11-30T03:33:51Z",
   "territorialCalendarIds": [
     "4817"
