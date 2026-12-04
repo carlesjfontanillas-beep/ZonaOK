@@ -39,6 +39,10 @@ on:
       - '.github/workflows/zonaok-watchdog-importacions.yml'
   workflow_dispatch:
     inputs:
+      depth:
+        description: 'Continuació nocturna limitada'
+        type: string
+        default: '0'
       mode:
         type: choice
         options: [flash, retry, stats, acts, rosters, auto]
@@ -87,12 +91,15 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: write
+      actions: write
     concurrency:
       group: zonaok-public-jugadors
       cancel-in-progress: false
       queue: max
     env:
       MODE: ${{ inputs.mode || (github.event_name == 'schedule' && 'auto' || 'stats') }}
+      GH_TOKEN: ${{ github.token }}
+      DEPTH: ${{ inputs.depth || '0' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -151,7 +158,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           block() {
-            xvfb-run -a python scripts/zonaok_jugadors_blocks.py --catalog catalog --private-dir "$PWD/data" --mode "$1" --budget-minutes "$2"
+            xvfb-run -a python scripts/zonaok_jugadors_blocks.py --catalog catalog --private-dir "$PWD/data" --mode "$1" --budget-minutes "$2" | tee "$RUNNER_TEMP/jugadors-block.log"
             python scripts/verify_public_master.py data/jugadors-master.json
           }
           case "$MODE" in
@@ -183,3 +190,21 @@ jobs:
           done
           echo "::error::No s'ha pogut publicar Jugadors després de 8 intents."
           exit 1
+
+      - name: Continuar el repàs nocturn amb un altre bloc curt
+        if: steps.historical_gate.outputs.run == 'true'
+        run: |
+          set -euo pipefail
+          [ "$MODE" = auto ] || exit 0
+          [[ "$DEPTH" =~ ^[0-9]+$ ]] && [ "$DEPTH" -lt 3 ] || exit 0
+          if ! python - "$RUNNER_TEMP/jugadors-block.log" <<'PY'
+          import json,sys
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+          lines=open(sys.argv[1]).read().splitlines()
+          r=json.loads(lines[-1])
+          sys.exit(0 if 2<=datetime.now(ZoneInfo('Europe/Madrid')).hour<6 and r.get('verified',0)>0 and r.get('unprocessed',0)>0 and not r.get('blocked') else 1)
+          PY
+          then exit 0; fi
+          active=$(gh run list --workflow jugadors-public.yml --branch main --limit 30 --json databaseId,status --jq "[.[] | select(.databaseId != $GITHUB_RUN_ID and .status != \"completed\")] | length")
+          if [ "$active" = 0 ]; then gh workflow run jugadors-public.yml --ref main -f mode=auto -f depth="$((DEPTH+1))"; fi

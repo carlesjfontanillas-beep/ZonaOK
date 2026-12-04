@@ -98,7 +98,11 @@ jobs:
         timeout-minutes: 1
         if: ${{ steps.schedule_gate.outputs.run == 'true' }}
         shell: bash
-        run: python -m unittest discover -s tests -p 'test_classificacions*.py' -v
+        run: |
+          python -m py_compile scripts/zonaok_classificacions_auto.py
+          python -m unittest discover -s tests -p 'test_live_finals.py' -v
+          python -m unittest discover -s tests -p 'test_equivalencies.py' -v
+          python -m unittest discover -s tests -p 'test_standings_blocks.py' -v
 
       - name: Navegar per FECAPA i capturar les classificacions (V2 rapida/completa)
         if: ${{ steps.schedule_gate.outputs.run == 'true' }}
@@ -110,11 +114,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          rc=0
           xvfb-run -a python scripts/zonaok_classificacions_auto.py collect \
             --scope "$SCOPE" --offset "${OFFSET:-0}" --limit "$LIMIT" --league-ids "$LEAGUE_IDS" --budget-seconds 180 \
             --existing zonaok-classificacions.json \
             --capture captura-classificacions.json \
-            --report diagnostic-classificacions.json
+            --report diagnostic-classificacions.json || rc=$?
+          if [ "$rc" != 0 ] && [ "$rc" != 2 ]; then exit "$rc"; fi
+          test -f diagnostic-classificacions.json
           python -m json.tool diagnostic-classificacions.json
 
       - name: Informar dels grups i errors trobats
@@ -171,12 +178,14 @@ jobs:
           for attempt in 1 2 3 4 5; do
             git fetch --depth=1 origin main
             git reset --hard origin/main
-            python scripts/zonaok_classificacions_auto.py merge \
-              --capture captura-classificacions.json \
-              --existing zonaok-classificacions.json \
-              --output zonaok-classificacions.json \
-              --report diagnostic-fusio.json
-            python scripts/zonaok_equivalencies.py --standings zonaok-classificacions.json
+            if python -c 'import json,sys; sys.exit(0 if json.load(open("captura-classificacions.json")).get("competitions") else 1)'; then
+              python scripts/zonaok_classificacions_auto.py merge \
+                --capture captura-classificacions.json \
+                --existing zonaok-classificacions.json \
+                --output zonaok-classificacions.json \
+                --report diagnostic-fusio.json
+              python scripts/zonaok_equivalencies.py --standings zonaok-classificacions.json
+            fi
             python - <<'PY'
           import json
           from pathlib import Path
@@ -213,6 +222,10 @@ jobs:
         run: |
           set -euo pipefail
           ids=$(python -c 'import json; d=json.load(open("diagnostic-classificacions.json")); print(",".join(d["unattemptedLeagueIds"]) if not d.get("blocked") and (d["found"] or d["failed"]) and d["selection"]["scope"]!="live" else "")')
+          if python -c 'import json,sys; d=json.load(open("diagnostic-classificacions.json")); sys.exit(0 if d.get("blocked") or (d["selection"]["selectedLeagueIds"] and not d["found"]) else 1)'; then
+            echo '::warning::Cap grup verificat o accés denegat: dades anteriors intactes, cua conservada.'
+            exit 1
+          fi
           if [ -n "$ids" ]; then
             active=$(gh run list --workflow zonaok-classificacions-auto.yml --branch main --limit 30 --json databaseId,status --jq "[.[] | select(.databaseId != $GITHUB_RUN_ID and .status != \"completed\")] | length")
             if [ "$active" = 0 ]; then gh workflow run zonaok-classificacions-auto.yml --ref main -f scope=fast -f league_ids="$ids" -f publish=true; fi

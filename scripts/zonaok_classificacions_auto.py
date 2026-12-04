@@ -454,8 +454,9 @@ async def read_league(context, league: str, expected_groups: int, max_tries: int
 async def bounded_league(context,league,expected,deadline):
     remaining=deadline-time.monotonic()
     if remaining<8:return None
-    try:return await asyncio.wait_for(read_league(context,league,expected),timeout=min(remaining,150))
-    except asyncio.TimeoutError:return None
+    try:return await asyncio.wait_for(read_league(context,league,expected),timeout=min(remaining,90))
+    except asyncio.TimeoutError:
+        return ([],['Temps màxim de lectura del bloc'],[]) if remaining>=90 else None
 
 def pending_leagues(diag):
     done={x['leagueId'] for x in diag['found']}|{x['leagueId'] for x in diag['failed']}
