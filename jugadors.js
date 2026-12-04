@@ -635,9 +635,30 @@ async function renderPlayerStandings(selected,id){
 const heKey=m=>String(m.leagueId)+'|'+String(m.teamId);
 const heRole=s=>s.has('mixed')||s.size>1?'Posició a revisar':s.has('goalkeeper')?'🥅 Porter':s.has('field')?'Jugador de pista':'Posició no verificada';
 function heMatches(rows){
- const seen=new Map();
- for(const r of rows)for(const a of r.matches||[]){if(!a.matchId)continue;const k=r.leagueId+'|'+a.matchId;if(!seen.has(k))seen.set(k,{...a,leagueId:r.leagueId,competition:r.competition||r.groupName});}
- return [...seen.values()].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+ const F=window.ZonaOKFederacions,seen=new Map(),fixtures=new Map();
+ const leagueKey=v=>String(v||'').replace(/^HE:/,'');
+ const matchKey=(l,m)=>leagueKey(l)+'|'+leagueKey(m);
+ for(const kind of ['agenda','resultats'])for(const f of F?.get(kind)?.rows||[]){
+  const key=matchKey(f.leagueId||f.league,f.officialMatchId||f.matchId);
+  const old=fixtures.get(key)||{};
+  fixtures.set(key,{...old,...Object.fromEntries(Object.entries(f).filter(([,v])=>v!==null&&v!==undefined&&v!==''))});
+ }
+ const valid=v=>Number.isInteger(v)&&v>=0;
+ for(const r of rows)for(const a of r.matches||[]){
+  if(!a.matchId)continue;
+  const k=matchKey(r.leagueId,a.matchId);if(seen.has(k))continue;
+  const candidate=fixtures.get(k),teamId=String(r.teamId||''),side=a.side;
+  const expected=side==='home'?candidate?.homeTeamId:side==='away'?candidate?.awayTeamId:null;
+  const f=candidate&&teamId&&expected!=null&&String(expected)===teamId?candidate:{};
+  const team=r.teamName||r.team||'',opponent=a.opponent||(side==='home'?a.away||f.away:side==='away'?a.home||f.home:'');
+  const home=a.home||f.home||(side==='home'?team:side==='away'?opponent:'');
+  const away=a.away||f.away||(side==='away'?team:side==='home'?opponent:'');
+  const ownHome=side==='home'?a.teamScore:side==='away'?a.opponentScore:null;
+  const ownAway=side==='away'?a.teamScore:side==='home'?a.opponentScore:null;
+  const score=(...values)=>values.find(valid)??null;
+  seen.set(k,{...a,leagueId:leagueKey(r.leagueId),competition:r.competition||r.groupName||f.competition,date:a.date||a.iso||f.iso||'',time:a.time||f.time||'',home,away,opponent,homeScore:score(a.homeScore,ownHome,f.homeScore),awayScore:score(a.awayScore,ownAway,f.awayScore),homeLogo:f.homeLogo,awayLogo:f.awayLogo,venue:f.venue});
+ }
+ return [...seen.values()].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||String(b.time||'').localeCompare(String(a.time||'')));
 }
 function heSum(a,k){const v=a.map(x=>x.stats?.[k]).filter(x=>Number.isInteger(x)&&x>=0);return v.length?v.reduce((s,n)=>s+n,0):null}
 function heKeeper(a){const acts=a.filter(x=>x.position==='goalkeeper'),m=acts.filter(x=>['home','away'].includes(x.side)&&Number.isInteger(x.homeScore)&&Number.isInteger(x.awayScore)),gc=m.reduce((s,x)=>s+(x.side==='home'?x.awayScore:x.homeScore),0),gf=m.reduce((s,x)=>s+(x.side==='home'?x.homeScore:x.awayScore),0);return {acts:acts.length,n:m.length,gc:m.length?gc:null,gf:m.length?gf:null,avg:m.length?gc/m.length:null}}
@@ -655,10 +676,11 @@ async function renderHEProfile(){
  const nav=el('div','zok-jp-segment zok-jp-profile-tabs');for(const t of ['Resum','Partits','Equips','Classificacions','Rànquings']){const b=btn(t==='Rànquings'?(keeper?'Porters':field?'Golejadors':'Rànquings'):t,()=>{tab=t;renderProfile()});b.setAttribute('aria-pressed',String(tab===t));nav.append(b)}root.append(nav);
  const body=el('div');root.append(body);body.append(el('p','zok-jp-note','Carregant la fitxa HE…'));
  let all=[];try{all=await HE().profiles()}catch{}
+ if(!all.length)await window.ZonaOKFederacions?.load('agenda').catch(()=>null);
  if(active!==id||token!==heToken||!body.isConnected)return;
  const records=selected.map(m=>all.find(r=>'HE:'+String(r.playerId)===id&&heKey(r)===heKey(m))||m),matches=heMatches(records),dorsals=[...new Set(matches.map(a=>a.shirtNumber).filter(Number.isInteger))].sort((a,b)=>a-b);
  if(dorsals.length)info.querySelector('.zok-jp-gold').textContent='Dorsal '+dorsals.join(' / ')+' · '+heRole(roles);
- body.replaceChildren();if(!all.length)body.append(el('p','zok-jp-note','Detall calculat no disponible. Es mostren les dades bàsiques.'));
+ body.replaceChildren();if(!selected.every(m=>all.some(r=>'HE:'+String(r.playerId)===id&&heKey(r)===heKey(m))))body.append(el('p','zok-jp-note','Algunes estadístiques individuals no estan disponibles. Es mostren les dades verificades.'));
  const k=heKeeper(matches),known=records.length===1?records[0].sports||{}:{},calc=key=>heSum(matches,key)??(Number.isInteger(known[key])?known[key]:null);
  if(tab==='Resum'){
   const grid=el('div','zok-jp-grid'),goals=calc('goals'),pj=matches.length||null;
@@ -667,7 +689,7 @@ async function renderHEProfile(){
   if(keeper)body.append(el('p','zok-jp-note','GC i GF són els gols de l’equip als partits en què consta com a porter, no individuals.'));
  }else if(tab==='Partits'){
   for(const a of matches){const c=card(),main=el('div','zok-jp-match-content'),side=el('div','zok-jp-match-side'),valid=Number.isInteger(a.homeScore)&&Number.isInteger(a.awayScore),own=a.side==='home'?a.homeScore:a.awayScore,opp=a.side==='home'?a.awayScore:a.homeScore,kind=valid?(own>opp?'win':own<opp?'loss':'draw'):'unknown';
-   main.append(el('strong','',[a.date,a.side==='home'?a.away:a.home].filter(Boolean).join(' · ')||'Partit '+a.matchId),el('p','zok-jp-note',a.competition||''),el('p','zok-jp-gold',a.position==='goalkeeper'?(valid?'GC equip: '+opp:'GC equip: —'):(a.stats?.goals??'—')+' gols · '+(a.stats?.assists??'—')+' assist.'));
+   main.append(el('strong','',[a.date,a.opponent||(a.side==='home'?a.away:a.home)].filter(Boolean).join(' · ')||'Partit '+a.matchId),el('p','zok-jp-note',a.competition||''),el('p','zok-jp-gold',a.position==='goalkeeper'?(valid?'GC equip: '+opp:'GC equip: —'):(a.stats?.goals??'—')+' gols · '+(a.stats?.assists??'—')+' assist.'));
    const cards=el('span','zok-jp-match-card-counts');for(const [k,l,col] of [['yellowCards','Grogues','yellow'],['blueCards','Blaves','blue'],['redCards','Vermelles','red']])cards.append(cardCount(l,col,a.stats?.[k]));main.append(cards);
    side.append(el('strong','zok-jp-match-score '+kind,valid?a.homeScore+' : '+a.awayScore:'— : —'));
    if(a.home&&a.away){const b=btn('Acta',()=>window.ZonaOKActaFitxa?.open({...a,iso:a.date,federation:'HE',officialMatchId:String(a.matchId)}));b.style.background='#fbc252';b.style.color='#10283c';side.append(b);}
