@@ -21,10 +21,25 @@ function ingest(master,catalog,birthYears={}){
  for(const [k,p] of Object.entries(master.players)){if(!obj(p)||k!==p.playerId||!id(k)||!clean(p.name))continue;pmap.set(k,{playerId:k,name:clean(p.name),birthYear:!p.birthYearConflict?(num(p.birthYear)&&p.birthYear>=1900&&p.birthYear<=new Date().getFullYear()?p.birthYear:num(birthYears[k])&&birthYears[k]>=1900&&birthYears[k]<=new Date().getFullYear()?birthYears[k]:undefined):undefined})}
  for(const m of Object.values(master.memberships)){if(!obj(m)||!pmap.has(m.playerId)||!id(m.leagueId)||!id(m.teamFilterId)||m.seasonId!==master.seasonId)continue;const k=m.playerId+'|'+m.leagueId+'|'+m.teamFilterId;if(ms.has(k))continue;ms.set(k,{playerId:m.playerId,leagueId:m.leagueId,teamFilterId:m.teamFilterId,seasonId:m.seasonId,teamName:clean(m.teamName)||'Equip desconegut',clubName:clean(m.clubName)||'Club desconegut',leagueName:clean(m.leagueName),groupName:clean(m.groupName)||clean(m.leagueName)||'Competició '+m.leagueId,seasonName:clean(m.seasonName)||'Temporada '+m.seasonId,position:['goalkeeper','field'].includes(m.position)?m.position:undefined,sports:{...stats(m.sports),...stats(m.profileStats)},profileUrl:officialUrl(m.profileUrl,m.leagueId),clubCrestId:/^\d+(?:_\d+)?$/.test(m.clubCrestId||'')?m.clubCrestId:undefined})}
  const isState=window.ZonaOKFederacions?.isState||(()=>false),stateLeagues=new Set();
- for(const [k,m] of ms)if(isState(m.groupName)||isState(m.leagueName)){stateLeagues.add(m.leagueId);ms.delete(k)}
+ // Resolve state competitions by league ID as well as membership labels (which may only say SÈNIOR).
+ const leagueTypes=new Map();
+ for(const f of (catalog?.matches||catalog?.rows||[])){
+  const l=String(f.leagueId||''),label=clean(f.competition)||clean(f.leagueName);
+  if(!id(l)||!label)continue;
+  if(!leagueTypes.has(l))leagueTypes.set(l,new Set());
+  leagueTypes.get(l).add(isState(label));
+ }
+ for(const [l,types] of leagueTypes)if(types.size===1&&types.has(true))stateLeagues.add(l);
+ const memberTypes=new Map();
+ for(const m of ms.values()){
+  if(!memberTypes.has(m.leagueId))memberTypes.set(m.leagueId,new Set());
+  memberTypes.get(m.leagueId).add(isState(m.groupName)||isState(m.leagueName));
+ }
+ for(const [l,types] of memberTypes)if(types.size===1&&types.has(true))stateLeagues.add(l);
+ for(const [k,m] of ms)if(stateLeagues.has(m.leagueId)||isState(m.groupName)||isState(m.leagueName))ms.delete(k);
  const byPlayerLeague=new Map();for(const m of ms.values()){const k=m.playerId+'|'+m.leagueId;if(!byPlayerLeague.has(k))byPlayerLeague.set(k,[]);byPlayerLeague.get(k).push(m)}
  const positionsByMember=new Map();
- for(const a of Object.values(master.matchAppearances)){if(!obj(a)||stateLeagues.has(a.leagueId)||!pmap.has(a.playerId)||a.seasonId!==master.seasonId||!id(a.leagueId)||!id(a.matchId)||!['home','away'].includes(a.side)||!['listed','played'].includes(a.participation))continue;const k=a.seasonId+'|'+a.leagueId+'|'+a.matchId+'|'+a.playerId; if(as.has(k))continue;const exact=ms.get(a.playerId+'|'+a.leagueId+'|'+a.teamFilterId);const candidates=exact?[]:(byPlayerLeague.get(a.playerId+'|'+a.leagueId)||[]).filter(m=>norm(m.teamName)===norm(a.teamName));const membership=exact||(candidates.length===1?candidates[0]:null);
+ for(const a of Object.values(master.matchAppearances)){if(!obj(a)||stateLeagues.has(a.leagueId)||!pmap.has(a.playerId)||a.seasonId!==master.seasonId||!id(a.leagueId)||!id(a.matchId)||!['home','away'].includes(a.side)||!['listed','played'].includes(a.participation))continue;const k=a.seasonId+'|'+a.leagueId+'|'+a.matchId+'|'+a.playerId; if(as.has(k))continue;if(!byPlayerLeague.has(a.playerId+'|'+a.leagueId))continue;const exact=ms.get(a.playerId+'|'+a.leagueId+'|'+a.teamFilterId);const candidates=exact?[]:(byPlayerLeague.get(a.playerId+'|'+a.leagueId)||[]).filter(m=>norm(m.teamName)===norm(a.teamName));const membership=exact||(candidates.length===1?candidates[0]:null);
  const fk=a.leagueId+'|'+a.matchId;
  if(!fixtureMeta.has(fk)){
   const f=fixtures.get(fk),status=norm(f?.status);
