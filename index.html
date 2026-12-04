@@ -25,7 +25,15 @@
     .zok-week-nav button:disabled{opacity:.45;cursor:default}
     .zok-week-nav .zok-week-today{font-size:11px;padding:0 8px}
     .zok-week-help{font-size:11px;opacity:.78;margin:4px 0 0}
-    .zok-results-week{font-size:13px;font-weight:700;margin:7px 0 11px;color:inherit}
+    .zok-results-week{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:13px;font-weight:700;margin:7px 0 11px;color:inherit}
+    #results-week-label{min-width:0;flex:1}
+    .zok-week-federation-links{display:flex;align-items:center;justify-content:flex-end;gap:4px;flex:none}
+    .zok-week-federation-links a{display:inline-flex;align-items:center;justify-content:center;min-height:30px;padding:4px 7px;box-sizing:border-box;border:1px solid #52738a;border-radius:8px;background:#173a57;color:#eaf5ff;text-decoration:none;font-size:11px;font-weight:800;white-space:nowrap}
+    .zok-week-federation-links a[hidden]{display:none!important}
+    #zok-week-fecapa{border-color:#29b6e4;color:#9ce1ff}
+    #zok-week-rfep{border-color:#e5a331;color:#fbc252}
+    .zok-week-federation-links a:focus-visible{outline:2px solid #fbc252;outline-offset:2px}
+    @media(max-width:380px){.zok-results-week{font-size:11px;gap:4px}.zok-week-federation-links a{font-size:10px;padding:4px 5px}}
     #season-toggle[hidden],#results-week[hidden]{display:none!important}
     @media(max-width:390px){.zok-week-nav{gap:5px}.zok-week-nav button{padding:0 6px;min-width:30px}}
 
@@ -530,7 +538,7 @@ body.zok-ui-home main.app > .keyline > #data-label{display:none}
       <button id="open-classificacio" type="button" class="secondary" hidden>▤ Classificació</button>
       <button id="open-golejadors" type="button" class="secondary" hidden>🥅 Golejadors</button>
     </div>
-    <p id="results-week" class="zok-results-week"></p>
+    <div id="results-week" class="zok-results-week"><span id="results-week-label"></span><span class="zok-week-federation-links"><a id="zok-week-fecapa" href="https://www.hoqueipatins.fecapa.cat/ag/" target="_blank" rel="noopener noreferrer" aria-label="Obrir agenda FECAPA">FECAPA</a><a id="zok-week-rfep" href="https://www.hockeypatines.fep.es/" target="_blank" rel="noopener noreferrer" aria-label="Obrir partits RFEP">RFEP</a></span></div>
     <p id="results-note" class="helper"></p>
     <p id="results-read-at" class="helper zok-read-at" hidden></p>
     <div id="standings-filters" class="zok-standing-filters" hidden>
@@ -2389,7 +2397,10 @@ function weekText(){
   if(resultLabel){
     const fullSeason=section==='grupalevi'||section==='grupinfantil';
     resultLabel.hidden=section==='classificacions'||fullSeason;
-    resultLabel.textContent=fullSeason?'':'Setmana: '+label;
+    const weekLabel=$('#results-week-label');if(weekLabel)weekLabel.textContent=fullSeason?'':'Setmana: '+label;
+    const federation=window.ZonaOKFederacions?.mode||'all';
+    $('#zok-week-fecapa').hidden=federation==='esp';
+    $('#zok-week-rfep').hidden=federation==='cat';
   }
   const today=$$('#week-today');if(today)today.disabled=start===mondayISO()&&!showSeason;
 }
