@@ -1,7 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "zonaok-stats",
-  "main": "worker.js",
+  "main": "zonaok-stats-worker.js",
   "compatibility_date": "2026-12-04",
   "workers_dev": true,
   "d1_databases": [
