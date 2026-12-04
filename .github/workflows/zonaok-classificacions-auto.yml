@@ -75,7 +75,7 @@ jobs:
       - name: Decidir si hi ha classificacions de finals pendents
         id: schedule_gate
         env:
-          REQUEST_SCOPE: ${{ github.event_name == 'push' && 'fast' || github.event_name == 'schedule' && (github.event.schedule == '0 4 * * *' && 'fast' || 'live') || inputs.scope }}
+          REQUEST_SCOPE: ${{ github.event_name == 'push' && 'live' || github.event_name == 'schedule' && (github.event.schedule == '0 4 * * *' && 'fast' || 'live') || inputs.scope }}
         run: |
           python - <<'PY'
           import os,sys
@@ -109,7 +109,7 @@ jobs:
         env:
           LEAGUE_IDS: ${{ inputs.league_ids || '' }}
           LIMIT: ${{ github.event_name == 'push' && '50' || github.event_name == 'schedule' && (github.event.schedule == '0 4 * * *' && '50' || '20') || inputs.limit }}
-          SCOPE: ${{ github.event_name == 'push' && 'fast' || github.event_name == 'schedule' && (github.event.schedule == '0 4 * * *' && 'fast' || 'live') || inputs.scope }}
+          SCOPE: ${{ github.event_name == 'push' && 'live' || github.event_name == 'schedule' && (github.event.schedule == '0 4 * * *' && 'fast' || 'live') || inputs.scope }}
           OFFSET: ${{ github.event_name == 'schedule' && '0' || inputs.offset }}
         shell: bash
         run: |
@@ -191,11 +191,22 @@ jobs:
           from pathlib import Path
           d=json.loads(Path('diagnostic-classificacions.json').read_text())
           p=Path('imports/classificacions-block-state.json')
-          if d['selection']['scope']!='live':
-              old=json.loads(p.read_text()) if p.exists() else {}
-              done={x['leagueId'] for x in d['found']}
-              pending=list(dict.fromkeys([x for x in old.get('pendingLeagueIds',[]) if x not in done]+[x['leagueId'] for x in d['failed']]+d['unattemptedLeagueIds']))
-              p.write_text(json.dumps({'pendingLeagueIds':pending,'lastBlock':d['checkedAt'],'blocked':bool(d.get('blocked'))},ensure_ascii=False)+'\n')
+          import sys
+          sys.path.insert(0,'scripts')
+          from zonaok_classificacions_auto import excluded_parent_ids
+          old=json.loads(p.read_text()) if p.exists() else {}
+          groups=json.loads(Path('zonaok-classificacions.json').read_text())['competitions']
+          excluded=excluded_parent_ids(groups)
+          done={str(x['leagueId']) for x in d['found']}
+          if d['selection']['scope']=='live':
+              # Live pot llegir un únic subgrup; no donar tota la lliga per feta
+              # si la captura no cobreix tots els grups publicats.
+              capture=json.loads(Path('captura-classificacions.json').read_text())
+              incoming=capture.get('packet',capture).get('competitions',{})
+              done={lid for lid in done if all(k in incoming for k,g in groups.items() if str(g.get('leagueId'))==lid)}
+          pending=list(dict.fromkeys([str(x) for x in old.get('pendingLeagueIds',[]) if str(x) not in done]+[str(x['leagueId']) for x in d['failed']]+[str(x) for x in d['unattemptedLeagueIds']]))
+          pending=[lid for lid in pending if lid not in excluded]
+          p.write_text(json.dumps({**old,'pendingLeagueIds':pending,'lastBlock':d['checkedAt'],'blocked':bool(d.get('blocked'))},ensure_ascii=False)+'\n')
           PY
             git add -- zonaok-classificacions.json zonaok-equivalencies-equips.json
             if [ -f imports/classificacions-block-state.json ]; then git add -- imports/classificacions-block-state.json; fi
@@ -218,7 +229,7 @@ jobs:
         if: ${{ success() && steps.schedule_gate.outputs.run == 'true' && (github.event_name != 'workflow_dispatch' || inputs.publish) }}
         env:
           GH_TOKEN: ${{ github.token }}
-          REQUEST_SCOPE: ${{ github.event_name == 'push' && 'fast' || github.event_name == 'schedule' && (github.event.schedule == '0 4 * * *' && 'fast' || 'live') || inputs.scope }}
+          REQUEST_SCOPE: ${{ github.event_name == 'push' && 'live' || github.event_name == 'schedule' && (github.event.schedule == '0 4 * * *' && 'fast' || 'live') || inputs.scope }}
         run: |
           set -euo pipefail
           ids=$(python -c 'import json; d=json.load(open("diagnostic-classificacions.json")); print(",".join(d["unattemptedLeagueIds"]) if not d.get("blocked") and (d["found"] or d["failed"]) and d["selection"]["scope"]!="live" else "")')

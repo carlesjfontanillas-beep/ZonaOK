@@ -458,6 +458,25 @@ async def bounded_league(context,league,expected,deadline):
     except asyncio.TimeoutError:
         return ([],['Temps màxim de lectura del bloc'],[]) if remaining>=90 else None
 
+
+# Categories mare sense calendari ni classificació pròpia, revisades el 04/12/2026.
+# Si apareix activitat, tornen a entrar automàticament a la selecció.
+PARENT_CANDIDATES = frozenset(["5074","5075","5077","5078","5079","5080","5081","5085","5086","5087","5088","5091","5092","5093","5094","5095","5098","5099","5100","5101","5102","5103","5104","5105"])
+
+def inactive_parent_ids(groups, fixtures):
+    active = {str(g.get('leagueId')) for g in groups.values() if isinstance(g,dict)}
+    active.update(str(r.get('leagueId')) for r in fixtures if isinstance(r,dict))
+    return PARENT_CANDIDATES - active
+
+def excluded_parent_ids(groups):
+    try:
+        fixtures = json.loads(Path('zonaok-tots-partits.json').read_text(encoding='utf-8'))['matches']
+        if not isinstance(fixtures,list) or not fixtures:
+            return set()
+    except (OSError,ValueError,KeyError,TypeError):
+        return set()
+    return inactive_parent_ids(groups,fixtures)
+
 def pending_leagues(diag):
     done={x['leagueId'] for x in diag['found']}|{x['leagueId'] for x in diag['failed']}
     return [l for l in diag['selection']['selectedLeagueIds'] if l not in done]
@@ -509,6 +528,8 @@ async def collect(args) -> dict:
         trust=lambda source: ('/ag/' in source and ('selector-competicio' in source or 'option-url' in source or
                                                    ':enllac' in source)) or source in ('json-existent','referencia-coneguda')
         active_ids=[lid for lid,sources in discover.ids.items() if any(trust(x) for x in sources)]
+        excluded=excluded_parent_ids(existing_groups)
+        active_ids=[lid for lid in active_ids if lid not in excluded]
         ids=sorted(active_ids,key=lambda x:int(x))
         if len(ids)<20:
             diag['warnings'].append('Menys de 20 IDs amb origen de catàleg actual; revisar cobertura')
@@ -574,6 +595,7 @@ async def collect(args) -> dict:
         if explicit:
             ids=list(dict.fromkeys(explicit.split(',')))
             if not all(re.fullmatch(r'\d{4,6}',v) for v in ids):raise ValueError('invalid league list')
+            ids=[lid for lid in ids if lid not in excluded]
         elif args.scope=='fast':
             state=Path('imports/classificacions-block-state.json')
             if state.exists():
