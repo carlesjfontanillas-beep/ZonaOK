@@ -50,7 +50,7 @@ function auth(request, env) {
   let diff=0; for(let i=0;i<token.length;i++) diff |= token.charCodeAt(i)^supplied.charCodeAt(i);
   return diff===0;
 }
-export default { async fetch(request, env) {
+export default { async scheduled(controller, env) { if (!env.DB) return; await env.DB.prepare("DELETE FROM daily_opens WHERE day < date('now', '-13 months')").run(); await env.DB.prepare("DELETE FROM daily_device_sketch WHERE day < date('now', '-13 months')").run(); }, async fetch(request, env) {
   const origin=request.headers.get("origin") || "";
   if (origin && origin !== ORIGIN) return response({error:"forbidden"},403,ORIGIN);
   if (request.method === "OPTIONS") return new Response(null,{status:204,headers:{"access-control-allow-origin":ORIGIN,"access-control-allow-methods":"GET, POST, OPTIONS","access-control-allow-headers":"content-type, authorization","access-control-max-age":"86400","vary":"Origin"}});
