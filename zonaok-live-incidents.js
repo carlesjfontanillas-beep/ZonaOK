@@ -11,6 +11,16 @@ function select(packet,row,league,mid){
  const exact=matches.filter(m=>keys.every(k=>norm(row[k])&&norm(row[k])===norm(m.fixture[k])));
  return exact.length===1?exact[0]:null;
 }
+function incidentScore(row,m){
+ if(!m||row.federation==='HE'||/FINAL|ACABAT|TERMINAT|FINISHED|AJORN|CANCEL|SUSP/i.test(row.status||'')||/acta/i.test(row.scoreSource||''))return null;
+ const at=Date.parse(m.observedAt),base=Date.parse(row.scoreCapturedAt||row.capturedAt||'');
+ if(!Number.isFinite(at)||(Number.isFinite(base)&&at<base))return null;
+ const goals=(m.incidents||[]).filter(e=>e.event==='goal').map(e=>String(e.score||'').match(/^\s*(\d+)\s*[-:]\s*(\d+)\s*$/)).filter(Boolean).map(x=>[+x[1],+x[2]]);
+ if(!goals.length)return null;
+ const best=goals.sort((a,b)=>b[0]+b[1]-a[0]-a[1])[0];
+ if(best[0]<Number(row.homeScore||0)||best[1]<Number(row.awayScore||0))return null;
+ return best;
+}
 function officialId(row,raw){
  try{const u=new URL(raw);if(u.protocol==='https:'&&/^(www\.)?hoqueipatins\.fecapa\.cat$/.test(u.hostname)){const id=u.searchParams.get('partido');if(/^\d{4,10}$/.test(id||''))return id;}}catch(_){}
  return /^\d{4,10}$/.test(String(row.matchId||''))?String(row.matchId):'';
@@ -89,12 +99,13 @@ function open(row,raw,league){
  const list=el('div','zok-li-list');body.append(top,tools,status,list,el('p','zok-af-muted','Font: '+(isHE?'RFEP':'FECAPA')+' · Ordre de la lectura oficial. Minut i període segons la font.'));d.append(head,body);d.setAttribute('aria-label','Incidències de '+row.home+' – '+row.away);document.body.append(d);active=d;
  function draw(m){last=m;const events=Array.isArray(m.incidents)?m.incidents:[];count.textContent=events.length+' incidències';list.replaceChildren();if(m.fixture?.matchId){mid=String(m.fixture.matchId);setLink()}
  const date=new Date(m.observedAt);status.textContent='Última lectura '+(isHE?'RFEP':'FECAPA')+': '+(isNaN(date.getTime())?'—':date.toLocaleString('ca-ES',{timeZone:'Europe/Madrid',dateStyle:'short',timeStyle:'short'}))+(events.length?'':' · Encara no hi ha incidències publicades en aquesta lectura.');
+ const newer=incidentScore(row,m);if(newer){scoreLabel.textContent=newer.join(' : ');top.querySelector('p:last-child').textContent='Marcador provisional segons les incidències.';}
  renderTimeline(list,m,row);
 
  }
  async function load(){if(busy||!d.open)return;busy=true;refresh.disabled=true;try{if(isHE){if(!mid){status.textContent='Pendent de l’identificador oficial RFEP del partit.';return;}const m=await readHE(row,league,mid,'incidencies-directe');if(!d.open)return;if(m)draw(m);else if(!last)status.textContent='Pendent de la primera lectura RFEP en directe. Les incidències apareixeran quan es publiquin.';return;}const r=await fetch('zonaok-live-incidents.json',{cache:'no-cache'});if(r.status===404){if(!last)status.textContent='Encara no s’ha publicat el registre d’incidències. Pots consultar FECAPA amb el botó superior.';return}if(!r.ok)throw Error('HTTP '+r.status);const m=select(await r.json(),row,league,mid);if(!d.open)return;if(m)draw(m);else if(!last)status.textContent='Pendent de la primera lectura d’aquest partit. Les incidències apareixeran quan es publiquin.';}catch(_){if(d.open)status.textContent=last?'No s’ha pogut actualitzar. Es conserva l’última lectura.':'No s’ha pogut carregar el registre. Torna-ho a provar.';}finally{busy=false;refresh.disabled=false}}
  refresh.onclick=load;d.addEventListener('close',()=>{clearInterval(timer);d.remove();if(active===d)active=null},{once:true});d.showModal();load();timer=setInterval(load,30000);return true;
 }
-if(typeof module!=='undefined'&&module.exports){module.exports={selectHE,eventSide};return;}
-window.ZonaOKLiveIncidents={open,readArchive,renderTimeline};
+if(typeof module!=='undefined'&&module.exports){module.exports={selectHE,eventSide,incidentScore};return;}
+window.ZonaOKLiveIncidents={open,readArchive,renderTimeline,incidentScore};
 })();
