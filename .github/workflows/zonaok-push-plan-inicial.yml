@@ -1,4 +1,4 @@
-name: ZonaOK - Preparar avisos de les 8 h
+name: ZonaOK - Preparar avisos a les 6 h
 on:
   push:
     branches: [main]
@@ -7,7 +7,7 @@ on:
       - 'zonaok-tots-partits.json'
   workflow_dispatch:
   schedule:
-    - cron: '0 * * * *'
+    - cron: '0 5 * * *'
 permissions:
   contents: write
   actions: write
