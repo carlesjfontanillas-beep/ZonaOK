@@ -410,6 +410,7 @@
   }
 
   function buildCard(row) {
+    if(activePeriod==='live')row=window.ZonaOKLiveIncidents?.overlayScore(row)||row;
     const card = make('article', 'match gray');
     card.classList.add('zok-recent-card');
     window.ZonaOKApplyFavoriteCardColor?.(card,row);
@@ -742,6 +743,7 @@
 
     // El botó nou no té data-tab: no interfereix amb el selectSection d'app.js.
     window.ZonaOKRefreshRecent=()=>openResults(true);
+    window.addEventListener('zonaok:incident-scores',()=>{if(!panel.hidden&&activePeriod==='live')renderCards()});
     window.addEventListener('zonaok:federacio-canvi',async()=>{if(!document.body.classList.contains('zok-recent-mode')||panel.hidden)return;clubFilter.value='';categoryFilter.value='';onlyMissingActa=false;matches=[];loadedRows=[];periodLoaded=false;content.replaceChildren();if(pendingLoad)await pendingLoad;if(document.body.classList.contains('zok-recent-mode')&&!panel.hidden)await openResults(true)});
     // Reclassificació local mentre el menú és visible, sense activar importacions.
     let lastMinute = '', lastRead = Date.now();
