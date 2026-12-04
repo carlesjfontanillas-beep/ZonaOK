@@ -37,13 +37,13 @@
     "4806": "2026-12-01T08:34:35Z",
     "4810": "2026-12-01T08:34:40Z",
     "4811": "2026-12-01T08:34:46Z",
-    "4812": "2026-11-28T18:53:32Z",
-    "4813": "2026-11-28T18:53:35Z",
-    "4815": "2026-11-28T18:53:38Z",
-    "4816": "2026-11-28T18:53:41Z",
-    "4818": "2026-11-28T18:53:44Z",
-    "4819": "2026-11-28T18:53:47Z",
-    "4820": "2026-11-28T18:53:50Z",
+    "4812": "2026-12-04T02:34:36Z",
+    "4813": "2026-12-04T02:34:41Z",
+    "4815": "2026-12-04T02:34:45Z",
+    "4816": "2026-12-04T02:34:50Z",
+    "4818": "2026-12-04T02:34:54Z",
+    "4819": "2026-12-04T02:34:59Z",
+    "4820": "2026-12-04T02:35:03Z",
     "4821": "2026-11-28T20:09:34Z",
     "4822": "2026-11-28T20:09:37Z",
     "4823": "2026-11-28T20:09:40Z",
@@ -61,7 +61,7 @@
     "5073": "2026-11-28T20:49:43Z",
     "5076": "2026-11-28T22:15:02Z",
     "5082": "2026-11-28T22:15:05Z",
-    "4817": "2026-12-01T08:34:50Z"
+    "4817": "2026-12-04T02:35:07Z"
   },
   "lastIds": {
     "phase": "ids",
@@ -71,7 +71,7 @@
         "to": "2026-10-31"
       },
       "total": 2778,
-      "catalogTotal": 12186,
+      "catalogTotal": 12218,
       "identified": 2772,
       "actaRequired": 2778,
       "nationalScoreOnly": 0,
@@ -91,7 +91,7 @@
         "to": "2026-10-31"
       },
       "total": 2778,
-      "catalogTotal": 12186,
+      "catalogTotal": 12218,
       "identified": 2772,
       "actaRequired": 2778,
       "nationalScoreOnly": 0,
@@ -109,46 +109,46 @@
     "calendarIDs": 0,
     "checks": [
       {
-        "league": "4802",
+        "league": "4812",
         "ids": 0,
         "status": "partial-identifiers",
-        "accepted": 120
+        "accepted": 89
       },
       {
-        "league": "4803",
+        "league": "4813",
         "ids": 0,
         "status": "partial-identifiers",
-        "accepted": 80
+        "accepted": 90
       },
       {
-        "league": "4804",
+        "league": "4815",
         "ids": 0,
         "status": "partial-identifiers",
-        "accepted": 87
+        "accepted": 111
       },
       {
-        "league": "4805",
+        "league": "4816",
         "ids": 0,
         "status": "partial-identifiers",
-        "accepted": 82
+        "accepted": 91
       },
       {
-        "league": "4806",
+        "league": "4818",
         "ids": 0,
         "status": "partial-identifiers",
-        "accepted": 60
+        "accepted": 67
       },
       {
-        "league": "4810",
+        "league": "4819",
         "ids": 0,
         "status": "partial-identifiers",
-        "accepted": 219
+        "accepted": 22
       },
       {
-        "league": "4811",
+        "league": "4820",
         "ids": 0,
         "status": "partial-identifiers",
-        "accepted": 263
+        "accepted": 23
       },
       {
         "league": "4817",
@@ -20896,7 +20896,7 @@
     "appearances": 94351
   },
   "lastActsFinishedAt": "2026-12-01T08:40:11Z",
-  "territorialDiscoveryAt": "2026-12-01T08:34:12Z",
+  "territorialDiscoveryAt": "2026-12-04T02:34:33Z",
   "territorialCalendarIds": [
     "4817"
   ]
