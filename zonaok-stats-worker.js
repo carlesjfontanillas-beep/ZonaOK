@@ -61,7 +61,7 @@ export default { async scheduled(controller, env) { if (!env.DB) return; await e
     const length=Number(request.headers.get("content-length")||0);
     if(length>512) return response({error:"too_large"},413);
     let b; try { const raw=await request.text(); if(raw.length>512)return response({error:"too_large"},413); b=JSON.parse(raw); } catch { return response({error:"invalid"},400); }
-    if (b?.consent !== true || typeof b.deviceId !== "string" || !/^[0-9a-f-]{36}$/i.test(b.deviceId)) return response({error:"consent_required"},400);
+    if (b?.consent !== true || typeof b.deviceId !== "string" || !/^[0-9a-f-]{36}$/i.test(b.deviceId) || typeof b.pwa !== "boolean") return response({error:"consent_required"},400);
     const ua=request.headers.get("user-agent")||"";
     const tablet=/iPad|Tablet|PlayBook|Silk/i.test(ua) || (/Android/i.test(ua)&&!/Mobile/i.test(ua));
     const device=tablet?"tablet":/iPhone|iPod/i.test(ua)?"iphone":/Android/i.test(ua)?"android":"computer";
@@ -91,7 +91,7 @@ export default { async scheduled(controller, env) { if (!env.DB) return; await e
     const group=(key)=>{const m=new Map();for(const x of rows){const label=x[key];m.set(label,(m.get(label)||0)+x.opens)}return [...m].filter(([,n])=>n>=5).map(([label,opens])=>({label,opens})).sort((a,b)=>b.opens-a.opens)};
     const byDay=new Map();for(const x of rows)byDay.set(x.day,(byDay.get(x.day)||0)+x.opens);
     const geography={country:group("country"),region:group("region"),city:group("city")};
-    return response({period,from,to,opens,devicesEstimated:estimate(merged),devicesNote:"Estimació HyperLogLog, només dispositius amb consentiment",devicesByType:dims.device,clientTypes:dims.client,series:[...byDay].map(([day,opens])=>({day,opens})),geography,privacyThreshold:5});
+    return response({period,from,to,opens,devicesEstimated:estimate(merged),devicesNote:"Estimació de dispositius diferents amb identificadors aleatoris dels visitants que han acceptat",devicesByType:dims.device,clientTypes:dims.client,series:[...byDay].map(([day,opens])=>({day,opens})),geography,privacyThreshold:5});
   }
   return response({error:"not_found"},404);
 }};
