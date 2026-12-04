@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import time
 import json
 import re
 import sys
@@ -409,7 +410,8 @@ async def read_league(context, league: str, expected_groups: int, max_tries: int
         page=await context.new_page()
         page.set_default_timeout(12000)
         try:
-            await page.goto(url,wait_until="domcontentloaded",timeout=30000)
+            response=await page.goto(url,wait_until="domcontentloaded",timeout=30000)
+            if response and response.status in (403,429,503):return [],[f'http_{response.status}'],warnings
             # The page often renders a blank classification component then fills
             # it asynchronously. Poll for fully parsed rows, not table existence.
             stable=0
@@ -449,11 +451,22 @@ async def read_league(context, league: str, expected_groups: int, max_tries: int
     return [],errors,warnings
 
 
+async def bounded_league(context,league,expected,deadline):
+    remaining=deadline-time.monotonic()
+    if remaining<8:return None
+    try:return await asyncio.wait_for(read_league(context,league,expected),timeout=min(remaining,150))
+    except asyncio.TimeoutError:return None
+
+def pending_leagues(diag):
+    done={x['leagueId'] for x in diag['found']}|{x['leagueId'] for x in diag['failed']}
+    return [l for l in diag['selection']['selectedLeagueIds'] if l not in done]
+
 async def collect(args) -> dict:
     from playwright.async_api import async_playwright
     diag={"source":"FECAPA-PLAYWRIGHT","checkedAt":datetime.now(timezone.utc).isoformat(),
           "discovery":[],"found":[],"failed":[],"warnings":[],
           "mode":"navegador-grafic-headful", "version":3}
+    deadline=time.monotonic()+getattr(args,'budget_seconds',600)
     data={}
     discover=Discovery()
     existing_groups={}
@@ -470,16 +483,23 @@ async def collect(args) -> dict:
             diag["warnings"].append("El JSON existent no es pot llegir com a font de IDs")
 
     if args.scope=='live':
-        return await collect_live(args,existing_groups,diag)
+        return await collect_live(args,existing_groups,diag,deadline)
     async with async_playwright() as p:
         browser=await p.webkit.launch(headless=True) if __import__('os').environ.get('ZONAOK_BROWSER')=='webkit' else await p.chromium.launch(headless=False,args=['--no-sandbox'])
         context=await browser.new_context(locale="ca-ES",timezone_id="Europe/Madrid",
                                           viewport={"width":1360,"height":980})
         discover_page=await context.new_page()
         discover.attach(discover_page)
-        for url in [ROOT,ROOT+"?vista=clasificaciones",ROOT+"?vista=classificacions",ROOT+"ag/"]:
-            await inspect_catalogue(discover_page, discover, diag, url)
-        await discover.gather_network()
+        explicit=getattr(args,'league_ids','')
+        if not explicit:
+            discovery_deadline=min(deadline-20,time.monotonic()+45)
+            for url in [ROOT,ROOT+"?vista=clasificaciones",ROOT+"?vista=classificacions",ROOT+"ag/"]:
+                remaining=discovery_deadline-time.monotonic()
+                if remaining<1:break
+                try:await asyncio.wait_for(inspect_catalogue(discover_page, discover, diag, url),timeout=remaining)
+                except asyncio.TimeoutError:break
+            try:await asyncio.wait_for(discover.gather_network(),timeout=max(1,discovery_deadline-time.monotonic()))
+            except asyncio.TimeoutError:pass
         await discover_page.close()
 
         # Evitar IDs que només han aparegut en respostes HTML/XHR antigues.
@@ -550,12 +570,24 @@ async def collect(args) -> dict:
             offset=(datetime.now(timezone.utc).date().toordinal()*max(take,1))%len(pool) if pool else 0
             rotated=pool[offset:]+pool[:offset]
             ids=pinned+rotated[:take]
+        if explicit:
+            ids=list(dict.fromkeys(explicit.split(',')))
+            if not all(re.fullmatch(r'\d{4,6}',v) for v in ids):raise ValueError('invalid league list')
+        elif args.scope=='fast':
+            state=Path('imports/classificacions-block-state.json')
+            if state.exists():
+                retry=json.loads(state.read_text()).get('pendingLeagueIds',[])
+                ids=list(dict.fromkeys([str(v) for v in retry if str(v) in active_ids]+ids))
         diag['selection']={'scope':args.scope,'offset':offset,'selectedLeagueIds':ids}
 
         for ix,league in enumerate(ids,1):
             expected=sum(1 for value in existing_groups.values()
                          if isinstance(value,dict) and str(value.get("leagueId"))==league)
-            groups, errors, warnings=await read_league(context,league,expected)
+            outcome=await bounded_league(context,league,expected,deadline)
+            if outcome is None:break
+            groups,errors,warnings=outcome
+            if any(e in ('http_403','http_429','http_503') for e in errors):
+                diag['blocked']=True;break
             if groups:
                 url=ROOT+"?"+urlencode({"liga":league,"vista":"clasificaciones"})
                 for g in groups:
@@ -575,7 +607,8 @@ async def collect(args) -> dict:
                   (f"{len(groups)} grups" if groups else "sense taules completes"),flush=True)
         await context.close()
         await browser.close()
-    diag["stats"]={"discoveredLeagues":len(diag["discovery"]),"checkedLeagues":len(ids),
+    diag['unattemptedLeagueIds']=pending_leagues(diag)
+    diag["stats"]={"discoveredLeagues":len(diag["discovery"]),"checkedLeagues":len(diag['found'])+len(diag['failed']),
                    "validLeagues":len(diag["found"]),"failedLeagues":len(diag["failed"]),
                    "groups":len(data),"teams":sum(len(v["rows"]) for v in data.values())}
     if len(diag["discovery"])<25:
@@ -586,7 +619,7 @@ async def collect(args) -> dict:
             "diagnostic":diag}
 
 
-async def collect_live(args,existing_groups,diag):
+async def collect_live(args,existing_groups,diag,deadline):
     from playwright.async_api import async_playwright
     from zonaok_live_finals import read_targets
     targets=read_targets()
@@ -600,7 +633,11 @@ async def collect_live(args,existing_groups,diag):
             try:
                 for league in ids:
                     expected=sum(str(g.get('leagueId'))==league for g in existing_groups.values() if isinstance(g,dict))
-                    groups,errors,warnings=await read_league(context,league,expected)
+                    outcome=await bounded_league(context,league,expected,deadline)
+                    if outcome is None:break
+                    groups,errors,warnings=outcome
+                    if any(e in ('http_403','http_429','http_503') for e in errors):
+                        diag['blocked']=True;break
                     names=targets[league]
                     selected=[g for g in groups if names is None or norm(g.get('name')) in names]
                     missing=(names or set())-{norm(g.get('name')) for g in selected}
@@ -614,7 +651,8 @@ async def collect_live(args,existing_groups,diag):
             finally:
                 await context.close()
                 await browser.close()
-    diag['stats']={'discoveredLeagues':len(ids),'checkedLeagues':len(ids),'validLeagues':len(diag['found']),'failedLeagues':len(diag['failed']),'groups':len(data),'teams':sum(len(g['rows']) for g in data.values())}
+    diag['unattemptedLeagueIds']=pending_leagues(diag)
+    diag['stats']={'discoveredLeagues':len(ids),'checkedLeagues':len(diag['found'])+len(diag['failed']),'validLeagues':len(diag['found']),'failedLeagues':len(diag['failed']),'groups':len(data),'teams':sum(len(g['rows']) for g in data.values())}
     return {'packet':{'source':'FECAPA-SAFARI','version':3,'kind':'classificacions-total','capturedAt':datetime.now(timezone.utc).isoformat(),'competitions':data},'diagnostic':diag}
 
 
@@ -732,6 +770,8 @@ def main() -> int:
     a.add_argument("--scope",choices=("fast","full","live"),default="fast")
     a.add_argument("--offset",type=int,default=0,help="Només full: saltar les primeres N lligues")
     a.add_argument("--limit",type=int,default=20,help="0 per comprovar totes les lligues descobertes")
+    a.add_argument('--league-ids',default='')
+    a.add_argument('--budget-seconds',type=int,default=240)
     a.add_argument("--capture",default="captura-classificacions.json")
     a.add_argument("--report",default="diagnostic-classificacions.json")
     b=sub.add_parser("merge",help="Fusió conservadora de captura i classificacions existents")

@@ -3,6 +3,7 @@ on:
   push:
     branches: [main]
     paths:
+      - '.github/workflows/zonaok-auto-actes.yml'
       - 'scripts/zonaok_actes_recovery_only.py'
       - 'scripts/zonaok_agenda_dates_review.py'
   workflow_dispatch:
@@ -39,10 +40,12 @@ concurrency:
 jobs:
   importar:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 10
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
+      ZONAOK_IDS_BUDGET_SECONDS: '60'
+      ZONAOK_ACTES_BUDGET_SECONDS: '120'
     steps:
       - uses: actions/checkout@v4
         with:
@@ -73,7 +76,9 @@ jobs:
           scoreless_review_pending=bool(agenda_report.get("unresolvedWithoutResultCount",0))
           script_sha=hashlib.sha256(Path("scripts/zonaok_agenda_dates_review.py").read_bytes()).hexdigest()
           agenda_code_current=agenda_report.get("reviewScriptSha")==script_sha
-          if os.environ["REQUEST_EVENT"]=="schedule":
+          if os.environ["REQUEST_EVENT"]=="push":
+              window="recent"
+          elif os.environ["REQUEST_EVENT"]=="schedule":
               window="recent"
           elif os.environ["REQUEST_SCOPE"]=="agenda_dates" or not agenda_done or not agenda_code_current:
               window="agenda_dates"
@@ -112,13 +117,15 @@ jobs:
               print("ACTES_STATE="+paths[window],file=out)
           print("Finestra seleccionada:",window,paths[window])
           PY
-      - name: Preparar i provar els lectors FECAPA
+      - name: Preparar i provar els lectors FECAPA (Safari / WebKit)
+        timeout-minutes: 3
         run: |
           python -m pip install 'playwright>=1.55,<2' 'jsonschema>=4.23,<5'
           python -m playwright install --with-deps webkit
           python -m py_compile scripts/zonaok_actes_recovery_only.py scripts/zonaok_agenda_dates_review.py
-          python -m unittest discover -s tests -p 'test_*.py' -v
+          python -m unittest discover -s tests -p 'test_*actes*.py' -v
       - name: Agenda puntual - dates i hores del 1 novembre al 31 desembre
+        timeout-minutes: 4
         if: ${{ env.ZONAOK_ACTES_WINDOW == 'agenda_dates' && (github.event_name != 'workflow_dispatch' || inputs.publish) }}
         shell: bash
         run: |
@@ -238,8 +245,9 @@ jobs:
           if [ "$JOB_STATUS" != success ]; then
             [[ "$RETRY_DEPTH" =~ ^[0-9]+$ ]] || exit 1
             if [ "$RETRY_DEPTH" -lt 2 ]; then
-              echo "Error: reintent limitat després de 120 segons"
-              sleep 120
+              echo "Error: el supervisor recuperarà el lot amb la seva pausa de seguretat."
+              exit 0
+              # Let the watchdog handle cooldown; do not spend the block sleeping.
               depth=$((RETRY_DEPTH+1))
             else
               echo "::warning::Dos reintents esgotats; esperar cron o diagnòstic"

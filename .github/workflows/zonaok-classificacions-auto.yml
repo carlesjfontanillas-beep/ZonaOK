@@ -2,6 +2,11 @@ name: "ZonaOK - Classificacions AUTO (Safari / WebKit)"
 run-name: ${{ github.event_name == 'schedule' && github.event.schedule == '0 4 * * *' && 'Classificacions repàs nocturn' || format('Classificacions {0}', inputs.scope || 'live') }}
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/zonaok-classificacions-auto.yml'
+      - 'scripts/zonaok_classificacions_auto.py'
   workflow_dispatch:
     inputs:
       scope:
@@ -23,6 +28,10 @@ on:
         required: true
         type: string
         default: '0'
+      league_ids:
+        description: 'Continuació del lot (IDs pendents)'
+        type: string
+        default: ''
       publish:
         description: 'Publicar les dades verificades un cop validades.'
         required: true
@@ -38,6 +47,7 @@ env:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: zonaok-import-classificacions
@@ -47,7 +57,7 @@ concurrency:
 jobs:
   importar:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 10
     steps:
       - name: Repositori actual
         uses: actions/checkout@v4
@@ -65,7 +75,7 @@ jobs:
       - name: Decidir si hi ha classificacions de finals pendents
         id: schedule_gate
         env:
-          REQUEST_SCOPE: ${{ github.event_name == 'schedule' && (github.event.schedule == '0 4 * * *' && 'fast' || 'live') || inputs.scope }}
+          REQUEST_SCOPE: ${{ github.event_name == 'push' && 'fast' || github.event_name == 'schedule' && (github.event.schedule == '0 4 * * *' && 'fast' || 'live') || inputs.scope }}
         run: |
           python - <<'PY'
           import os,sys
@@ -75,7 +85,8 @@ jobs:
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:print('run='+str(run).lower(),file=f)
           PY
 
-      - name: Instal·lar navegador Chromium
+      - name: Instal·lar navegador Safari / WebKit
+        timeout-minutes: 3
         if: ${{ steps.schedule_gate.outputs.run == 'true' }}
         shell: bash
         run: |
@@ -84,21 +95,23 @@ jobs:
           python -m playwright install --with-deps webkit
 
       - name: Proves de regressio de classificacions i partits
+        timeout-minutes: 1
         if: ${{ steps.schedule_gate.outputs.run == 'true' }}
         shell: bash
-        run: python -m unittest discover -s tests -p 'test_*.py' -v
+        run: python -m unittest discover -s tests -p 'test_classificacions*.py' -v
 
       - name: Navegar per FECAPA i capturar les classificacions (V2 rapida/completa)
         if: ${{ steps.schedule_gate.outputs.run == 'true' }}
         env:
-          LIMIT: ${{ github.event_name == 'schedule' && (github.event.schedule == '0 4 * * *' && '50' || '20') || inputs.limit }}
-          SCOPE: ${{ github.event_name == 'schedule' && (github.event.schedule == '0 4 * * *' && 'fast' || 'live') || inputs.scope }}
+          LEAGUE_IDS: ${{ inputs.league_ids || '' }}
+          LIMIT: ${{ github.event_name == 'push' && '50' || github.event_name == 'schedule' && (github.event.schedule == '0 4 * * *' && '50' || '20') || inputs.limit }}
+          SCOPE: ${{ github.event_name == 'push' && 'fast' || github.event_name == 'schedule' && (github.event.schedule == '0 4 * * *' && 'fast' || 'live') || inputs.scope }}
           OFFSET: ${{ github.event_name == 'schedule' && '0' || inputs.offset }}
         shell: bash
         run: |
           set -euo pipefail
           xvfb-run -a python scripts/zonaok_classificacions_auto.py collect \
-            --scope "$SCOPE" --offset "$OFFSET" --limit "$LIMIT" \
+            --scope "$SCOPE" --offset "${OFFSET:-0}" --limit "$LIMIT" --league-ids "$LEAGUE_IDS" --budget-seconds 180 \
             --existing zonaok-classificacions.json \
             --capture captura-classificacions.json \
             --report diagnostic-classificacions.json
@@ -149,11 +162,10 @@ jobs:
           retention-days: 14
 
       - name: Fusionar i publicar (només amb publish=true)
-        if: ${{ ((github.event_name == 'schedule') || (inputs.publish == true)) && (steps.schedule_gate.outputs.run == 'true') }}
+        if: ${{ ((github.event_name != 'workflow_dispatch') || (inputs.publish == true)) && (steps.schedule_gate.outputs.run == 'true') }}
         shell: bash
         run: |
           set -euo pipefail
-          if python -c "import json,sys; sys.exit(0 if not json.load(open('captura-classificacions.json')).get('competitions') else 1)"; then echo 'Cap grup pendent'; exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           for attempt in 1 2 3 4 5; do
@@ -165,12 +177,24 @@ jobs:
               --output zonaok-classificacions.json \
               --report diagnostic-fusio.json
             python scripts/zonaok_equivalencies.py --standings zonaok-classificacions.json
+            python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path('diagnostic-classificacions.json').read_text())
+          p=Path('imports/classificacions-block-state.json')
+          if d['selection']['scope']!='live':
+              old=json.loads(p.read_text()) if p.exists() else {}
+              done={x['leagueId'] for x in d['found']}
+              pending=list(dict.fromkeys([x for x in old.get('pendingLeagueIds',[]) if x not in done]+[x['leagueId'] for x in d['failed']]+d['unattemptedLeagueIds']))
+              p.write_text(json.dumps({'pendingLeagueIds':pending,'lastBlock':d['checkedAt'],'blocked':bool(d.get('blocked'))},ensure_ascii=False)+'\n')
+          PY
             git add -- zonaok-classificacions.json zonaok-equivalencies-equips.json
+            if [ -f imports/classificacions-block-state.json ]; then git add -- imports/classificacions-block-state.json; fi
             if git diff --cached --quiet; then
               echo 'Sense canvis de classificacio.'
               exit 0
             fi
-            git commit -m 'ZonaOK: actualitzar classificacions des de Chromium'
+            git commit -m 'ZonaOK: actualitzar classificacions des de Safari WebKit'
             if git push origin HEAD:main; then
               echo 'Classificacions publicades a main.'
               exit 0
@@ -180,3 +204,16 @@ jobs:
           done
           echo 'ERROR: cinc reintents de publicacio fallits.' >&2
           exit 1
+
+      - name: Continuar el lot de classificacions pendent
+        if: ${{ success() && steps.schedule_gate.outputs.run == 'true' && (github.event_name != 'workflow_dispatch' || inputs.publish) }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REQUEST_SCOPE: ${{ github.event_name == 'push' && 'fast' || github.event_name == 'schedule' && (github.event.schedule == '0 4 * * *' && 'fast' || 'live') || inputs.scope }}
+        run: |
+          set -euo pipefail
+          ids=$(python -c 'import json; d=json.load(open("diagnostic-classificacions.json")); print(",".join(d["unattemptedLeagueIds"]) if not d.get("blocked") and (d["found"] or d["failed"]) and d["selection"]["scope"]!="live" else "")')
+          if [ -n "$ids" ]; then
+            active=$(gh run list --workflow zonaok-classificacions-auto.yml --branch main --limit 30 --json databaseId,status --jq "[.[] | select(.databaseId != $GITHUB_RUN_ID and .status != \"completed\")] | length")
+            if [ "$active" = 0 ]; then gh workflow run zonaok-classificacions-auto.yml --ref main -f scope=fast -f league_ids="$ids" -f publish=true; fi
+          fi

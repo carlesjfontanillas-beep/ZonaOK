@@ -209,7 +209,7 @@ def main():
     p.add_argument("--catalog",type=Path,required=True)
     p.add_argument("--private-dir",type=Path,required=True)
     p.add_argument("--mode",choices=["auto",*LIMITS],default="auto")
-    p.add_argument("--budget-minutes",type=int,default=20)
+    p.add_argument("--budget-minutes",type=int,default=3)
     a=p.parse_args()
     if not 1<=a.budget_minutes<=30:p.error("invalid_budget")
     try:

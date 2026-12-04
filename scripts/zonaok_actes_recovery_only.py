@@ -101,6 +101,7 @@ def persist(doc, before):
         "verifiedActes":sum(x.get("actaState")=="available" for x in doc["matches"])}
     write(CANONICAL,doc);write_compatibility(doc)
 async def discover(doc,state):
+    deadline=time.monotonic()+int(os.environ.get('ZONAOK_IDS_BUDGET_SECONDS','60'))
     rows=doc["matches"]; added=0
     for r in rows:
         if not requires_acta(r):continue
@@ -183,11 +184,12 @@ async def discover(doc,state):
             report["untriedLeagues"]=sum(l not in checks for l in league_ids)
             report["territorialCandidates"]=len(territorial)
             for l in selected:
+                if deadline-time.monotonic()<20:break
                 try:
-                    res=await page.goto(ROOT+f"?liga={l}&vista=calendar",wait_until="domcontentloaded",timeout=35000)
+                    res=await page.goto(ROOT+f"?liga={l}&vista=calendar",wait_until="domcontentloaded",timeout=min(35000,max(1000,int((deadline-time.monotonic()-2)*1000))))
                     if res and res.status in (403,429,503):
                         report["blocked"]=res.status;break
-                    await page.wait_for_selector("tr.sidgad-calendario-partido:visible, table.sidgad-calendario-table button[data-match-id]:visible",timeout=22000)
+                    await page.wait_for_selector("tr.sidgad-calendario-partido:visible, table.sidgad-calendario-table button[data-match-id]:visible",timeout=min(22000,max(1000,int((deadline-time.monotonic()-2)*1000))))
                     data=await page.evaluate(JS_CALENDAR,l)
                     accepted,meta=verified_league_rows(l,data["rows"],[])
                     n=sum(attach(rows,r) for r in accepted if WINDOW_NAME=='live' or requires_acta(r))
@@ -266,7 +268,7 @@ async def acts(doc,root,control):
     audit_keys={k for k,_ in audit_pending}
     report={"selected":len(plan),"attempted":0,"verified":0,"pending":0,"reasons":{},"reusedVerified":promoted,"matchDiagnostics":{}}
     previous_audits={k:copy.deepcopy(matches[k]) for k,_ in plan if k in audit_keys and k in matches}
-    await run_matches(master,matches,plan,time.monotonic()+(4 if WINDOW_NAME=="live" else 15)*60,report,workers=2 if WINDOW_NAME=="live" else 1)
+    await run_matches(master,matches,plan,time.monotonic()+(4*60 if WINDOW_NAME=="live" else int(os.environ.get("ZONAOK_ACTES_BUDGET_SECONDS","120"))),report,workers=2 if WINDOW_NAME=="live" else 1)
     control.setdefault("matchDiagnostics",{}).update(report["matchDiagnostics"])
     for k,r in plan:
         if k in matches and str(matches[k].get("checkedAt",""))>=clock.isoformat()[:19]:

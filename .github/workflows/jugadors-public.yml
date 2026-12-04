@@ -70,7 +70,7 @@ jobs:
   validate-scheduling:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -84,7 +84,7 @@ jobs:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: tests
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 10
     permissions:
       contents: write
     concurrency:
@@ -125,6 +125,7 @@ jobs:
       - run: python -m pip install 'playwright>=1.55,<2' 'jsonschema>=4.23,<5'
         if: steps.historical_gate.outputs.run == 'true'
       - run: python -m playwright install --with-deps webkit
+        timeout-minutes: 3
         if: steps.historical_gate.outputs.run == 'true'
       - name: Actualitzar, validar i comprimir el JSON
         if: steps.historical_gate.outputs.run == 'true'
@@ -154,10 +155,10 @@ jobs:
             python scripts/verify_public_master.py data/jugadors-master.json
           }
           case "$MODE" in
-            auto) block flash 4; block auto 20 ;;
-            flash) block flash 4 ;;
-            stats) block flash 4; block stats 20 ;;
-            acts|rosters|retry) block "$MODE" 20 ;;
+            auto) block auto 3 ;;
+            flash) block flash 3 ;;
+            stats) block stats 3 ;;
+            acts|rosters|retry) block "$MODE" 3 ;;
             *) exit 2 ;;
           esac
           python scripts/verify_public_master.py data/jugadors-master.json
