@@ -50,7 +50,7 @@ function auth(request, env) {
   let diff=0; for(let i=0;i<token.length;i++) diff |= token.charCodeAt(i)^supplied.charCodeAt(i);
   return diff===0;
 }
-export default { async scheduled(controller, env) { if (!env.DB) return; await env.DB.prepare("DELETE FROM daily_opens WHERE day < date('now', '-13 months')").run(); await env.DB.prepare("DELETE FROM daily_device_sketch WHERE day < date('now', '-13 months')").run(); }, async fetch(request, env) {
+export default { async scheduled(controller, env) { if (!env.DB) return; await env.DB.prepare("DELETE FROM daily_opens WHERE day < date('now', '-13 months')").run(); await env.DB.prepare("DELETE FROM daily_device_sketch WHERE day < date('now', '-13 months')").run(); await env.DB.prepare("DELETE FROM daily_device_visits WHERE day < date('now', '-13 months')").run(); }, async fetch(request, env) {
   const origin=request.headers.get("origin") || "";
   if (origin && origin !== ORIGIN) return response({error:"forbidden"},403,ORIGIN);
   if (request.method === "OPTIONS") return new Response(null,{status:204,headers:{"access-control-allow-origin":ORIGIN,"access-control-allow-methods":"GET, POST, OPTIONS","access-control-allow-headers":"content-type, authorization","access-control-max-age":"86400","vary":"Origin"}});
@@ -72,6 +72,9 @@ export default { async scheduled(controller, env) { if (!env.DB) return; await e
     const city=safe(cf.city,80)||"unknown";
     const day=dayString(new Date());
     await env.DB.prepare("INSERT INTO daily_opens(day,device,client,country,region,city,opens) VALUES(?,?,?,?,?,?,1) ON CONFLICT(day,device,client,country,region,city) DO UPDATE SET opens=opens+1").bind(day,device,client,country,region,city).run();
+    const dailyDigest=new Uint8Array(await crypto.subtle.digest("SHA-256",encoder.encode(b.deviceId+"|"+day)));
+    const dailyHash=Array.from(dailyDigest,b=>b.toString(16).padStart(2,"0")).join("");
+    await env.DB.prepare("INSERT INTO daily_device_visits(day,id_hash,device,client) VALUES(?,?,?,?) ON CONFLICT(day,id_hash) DO UPDATE SET device=excluded.device,client=excluded.client").bind(day,dailyHash,device,client).run();
     await updateSketch(env.DB,day,b.deviceId);
     return response({ok:true},202);
   }
@@ -85,13 +88,16 @@ export default { async scheduled(controller, env) { if (!env.DB) return; await e
     const sketches=(await env.DB.prepare("SELECT registers FROM daily_device_sketch WHERE day>=? AND day<=?").bind(from,to).all()).results||[];
     const merged=Array(K).fill(0);
     for (const row of sketches) { const regs=Array.from(atob(row.registers),c=>c.charCodeAt(0)); for(let i=0;i<K;i++) if(regs[i]>merged[i]) merged[i]=regs[i]; }
+    const exactRows=(await env.DB.prepare("SELECT day,COUNT(*) AS devices FROM daily_device_visits WHERE day>=? AND day<=? GROUP BY day").bind(from,to).all()).results||[];
+    const exactByDay=new Map(exactRows.map(x=>[x.day,x.devices]));
+    const today=dayString(new Date());
     const opens=rows.reduce((n,x)=>n+x.opens,0);
     const dims={device:{},client:{}};
     for(const row of rows){dims.device[row.device]=(dims.device[row.device]||0)+row.opens;dims.client[row.client]=(dims.client[row.client]||0)+row.opens;}
     const group=(key)=>{const m=new Map();for(const x of rows){const label=x[key];m.set(label,(m.get(label)||0)+x.opens)}return [...m].filter(([,n])=>n>=5).map(([label,opens])=>({label,opens})).sort((a,b)=>b.opens-a.opens)};
     const byDay=new Map();for(const x of rows)byDay.set(x.day,(byDay.get(x.day)||0)+x.opens);
     const geography={country:group("country"),region:group("region"),city:group("city")};
-    return response({period,from,to,opens,devicesEstimated:estimate(merged),devicesNote:"Estimació de dispositius diferents amb identificadors aleatoris dels visitants que han acceptat",devicesByType:dims.device,clientTypes:dims.client,series:[...byDay].map(([day,opens])=>({day,opens})),geography,privacyThreshold:5});
+    return response({period,from,to,opens,devicesEstimated:estimate(merged),devicesToday:exactByDay.get(today)||0,devicesNote:"Recompte diari exacte per dispositius amb consentiment; hash aleatori amb sal de dia. La unió del període continua sent una estimació agregada.",devicesByType:dims.device,clientTypes:dims.client,series:[...byDay].map(([day,opens])=>({day,opens,devices:exactByDay.has(day)?exactByDay.get(day):null})),geography,privacyThreshold:5});
   }
   return response({error:"not_found"},404);
 }};
