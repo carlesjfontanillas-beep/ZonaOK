@@ -560,14 +560,17 @@ jobs:
           rows={}
           for r in old.get('rows',[]):
               try:
-                  if now-datetime.fromisoformat(r['capturedAt'].replace('Z','+00:00'))<timedelta(hours=6):
+                  if now-datetime.fromisoformat(r['capturedAt'].replace('Z','+00:00'))<timedelta(days=8 if r.get('finalDetectedAt') else 0.25):
                       rows[(r['leagueId'],r['matchId'])]=r
               except (ValueError,KeyError): pass
           for m in packet.get('matches',[]):
               f=m['fixture'];key=(str(f['leagueId']),str(f['matchId']))
-              if m.get('source')!='RFEP' or not m.get('incidents'): continue
-              if rows.get(key,{}).get('capturedAt','')>m['observedAt']: continue
-              rows[key]={'leagueId':key[0],'matchId':key[1],'validated':True,'capturedAt':m['observedAt'],'incidents':m['incidents']}
+              if m.get('source')!='RFEP' or (not m.get('incidents') and m.get('matchStatus')!='FINAL'): continue
+              previous=rows.get(key,{})
+              if previous.get('capturedAt','')>m['observedAt']: continue
+              rows[key]={'leagueId':key[0],'matchId':key[1],'validated':True,'capturedAt':m['observedAt'],'incidents':m['incidents'] or previous.get('incidents',[])}
+              final_at=previous.get('finalDetectedAt') or (m.get('finalDetectedAt') or m['observedAt'] if m.get('matchStatus')=='FINAL' else None)
+              if final_at: rows[key].update(matchStatus='FINAL',finalDetectedAt=final_at)
           p.write_text(json.dumps({'source':'RFEP','capturedAt':now.isoformat(),'rows':list(rows.values())},ensure_ascii=False)+'\n')
           PY
             git add esp/incidencies-directe.json
