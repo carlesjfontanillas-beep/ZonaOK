@@ -263,6 +263,12 @@ async def capture(d,s,task):
     finally:
         if p:await p.close()
 
+def selected_task(s):
+    if os.environ.get('ZONAOK_DIRECTE_ONLY') == '1':
+        # Retain all other queued work without executing or deleting it.
+        return next_task({**s, 'pending': {k:v for k,v in s['pending'].items() if v['kind']=='live'}})
+    return next_task(s)
+
 def gate(mode,restored):
     d=docs();valid_snapshot(d);s=state()
     if restored:
@@ -271,7 +277,7 @@ def gate(mode,restored):
     plan(mode,d,s,datetime.now(timezone.utc))
     # Retain queued tasks during a hold, without repeated scheduled writes.
     if not s.get('accessHold') or not STATE.exists() or mode=='cycle' or restored:write('auto-estat',s)
-    run=bool(next_task(s))
+    run=bool(selected_task(s))
     print(json.dumps({'mode':mode,'accessHold':s.get('accessHold'),'holdReason':s.get('holdReason'),'pending':len(s['pending']),'run':run},ensure_ascii=False))
     if os.environ.get('GITHUB_OUTPUT'):
         with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('run='+str(run).lower()+'\n')
@@ -294,7 +300,7 @@ async def run():
         try:
             capture.ctx=await browser.new_context(locale='es-ES',timezone_id='Europe/Madrid',viewport={'width':1360,'height':980})
             while processed<8 and time.monotonic()-start<240 and not s.get('accessHold'):
-                t=next_task(s)
+                t=selected_task(s)
                 if not t:break
                 k,task=t
                 task['attempts']+=1;s['lastRunAt']=STAMP;s['inFlight']=k;write('auto-estat',s)

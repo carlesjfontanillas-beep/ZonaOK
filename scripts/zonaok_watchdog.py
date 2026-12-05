@@ -104,7 +104,11 @@ def main():
     except (OSError,ValueError,TypeError,AttributeError):agenda_due=agenda_window(now)
     errors=0
     due_map={'zonaok-auto-directe.yml':due_directe,PUSH:due_push,'zonaok-actes-live.yml':due_actes,'zonaok-classificacions-auto.yml':due_classificacions,'zonaok-auto-agenda.yml':agenda_due,'zonaok-auto-actes.yml':due_historic}
+    live_only=Path('.github/zonaok-directe-only').exists()
     for workflow in WORKFLOWS:
+        if live_only and workflow!='zonaok-auto-directe.yml':
+            print(f'{workflow}: ajornat durant represa En directe',flush=True)
+            continue
         if workflow=='zonaok-auto-agenda.yml' and not agenda_window(now):
             print(f'{workflow}: Agenda TOTAL reservada a les 05 h',flush=True)
             continue
