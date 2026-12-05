@@ -449445,7 +449445,7 @@
     "4781|153664": {
       "status": "pending",
       "fingerprint": "[3,2,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153664\"]",
-      "checkedAt": "2026-12-05T12:18:13.034771+00:00",
+      "checkedAt": "2026-12-05T12:31:36.395012+00:00",
       "statsAttemptRevision": 4,
       "partial": false,
       "incompleteReason": "TimeoutError"
@@ -485287,15 +485287,15 @@
     "4804|158502": {
       "status": "pending",
       "fingerprint": "[0,10,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4804&vista=calendar&partido=158502\"]",
-      "checkedAt": "2026-12-05T12:18:13.034746+00:00",
+      "checkedAt": "2026-12-05T12:31:36.394981+00:00",
       "statsAttemptRevision": 4,
       "partial": false,
-      "incompleteReason": "closure_unverified"
+      "incompleteReason": "TimeoutError"
     },
     "4781|153841": {
       "status": "pending",
       "fingerprint": "[10,0,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153841\"]",
-      "checkedAt": "2026-12-05T12:17:18.052197+00:00",
+      "checkedAt": "2026-12-05T12:30:28.802858+00:00",
       "statsAttemptRevision": 4,
       "partial": false,
       "incompleteReason": "closure_unverified"
@@ -488191,6 +488191,83 @@
           {
             "period": "TOTAL",
             "score": "4-1",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4782|151282": {
+      "status": "verified",
+      "fingerprint": "[2,3,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=calendar&partido=151282\"]",
+      "checkedAt": "2026-12-05T12:30:28.802827+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "2",
+            "away": "3"
+          },
+          "FALTES": {
+            "home": "8",
+            "away": "9"
+          },
+          "TARGETES BLAVES": {
+            "home": "2",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 8,
+          "away": 9
+        },
+        "header": {
+          "competition": "JÚNIOR OR 7",
+          "season": "2026/2027",
+          "venue": "PISTA MANLLEU",
+          "dateTime": "05/12/2026 - 11:30",
+          "round": "JORNADA 11",
+          "referee1": "CORTES GONZALEZ, BENET"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "PANELLA BALLELL, MARC"
+            },
+            {
+              "role": "Delegat",
+              "name": "ASCON MURCIA, NADIA"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "CANDAMI PEREZ, EDUARD"
+            },
+            {
+              "role": "Delegat",
+              "name": "DE LA VIUDA AGUILAR, IGNASI"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "LLEONART LOPEZ, ALBERT"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "2-3",
             "fouls": "0-0"
           }
         ],

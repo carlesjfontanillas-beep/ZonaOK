@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-05T12:31:41Z",
+  "updatedAt": "2026-12-05T12:33:06Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-05T07:32:05Z",
@@ -158822,9 +158822,9 @@
       "venue": "PISTA MANLLEU",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "151282",
+      "leagueId": "4782",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=calendar&partido=151282",
       "status": "FINAL",
       "round": "",
       "homeScore": 2,
@@ -158835,7 +158835,9 @@
       "directeUpdatedAt": "2026-12-05T12:31:39Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-05T12:31:39Z",
-      "finalDetectedAt": "2026-12-05T12:28:06Z"
+      "finalDetectedAt": "2026-12-05T12:28:06Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-05T12:30:28.802827+00:00"
     },
     {
       "iso": "2026-12-05",
@@ -285022,8 +285024,8 @@
   "stats": {
     "total": 12218,
     "withScores": 6525,
-    "withActaLinks": 6458,
-    "verifiedActes": 6371
+    "withActaLinks": 6459,
+    "verifiedActes": 6372
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
