@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-05T12:07:35Z",
+  "generatedAt": "2026-12-05T12:20:23Z",
   "source": "FECAPA-PLAYWRIGHT",
   "fixtures": [
     {
@@ -58000,6 +58000,15 @@
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=151952"
     },
     {
+      "league": "4786",
+      "id": "152123",
+      "iso": "2026-12-05",
+      "time": "11:15",
+      "home": "JOIERIA MONER SANT RAMON A",
+      "away": "FARNERS A",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152123"
+    },
+    {
       "league": "4784",
       "id": "151675",
       "iso": "2026-12-05",
@@ -58072,6 +58081,15 @@
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151506"
     },
     {
+      "league": "4785",
+      "id": "150565",
+      "iso": "2026-12-05",
+      "time": "11:30",
+      "home": "CLUB HOQUEI SANTA PERPÈTUA",
+      "away": "FUTBOL CLUB MARTINENC B B",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar&partido=150565"
+    },
+    {
       "league": "4818",
       "id": "161387",
       "iso": "2026-12-05",
@@ -58097,6 +58115,15 @@
       "home": "AUTO VIGATANA PATÍ VIC A",
       "away": "VICIO PHC SANT CUGAT B",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=152737"
+    },
+    {
+      "league": "4789",
+      "id": "152907",
+      "iso": "2026-12-05",
+      "time": "12:00",
+      "home": "CH OLOT A",
+      "away": "FARNERS A",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=152907"
     }
   ]
 }

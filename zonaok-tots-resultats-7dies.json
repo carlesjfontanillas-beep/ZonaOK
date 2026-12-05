@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-05T12:18:38Z",
+  "publishedAt": "2026-12-05T12:20:23Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "resultats-7dies",
   "agendaCount": 12218,
@@ -19206,9 +19206,9 @@
       "venue": "ANNEX POLIESPORTIU VILAFRANCA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "152123",
+      "leagueId": "4786",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152123",
       "status": "FINAL",
       "round": "",
       "homeScore": 9,
@@ -19219,7 +19219,9 @@
       "directeUpdatedAt": "2026-12-05T12:18:35Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-05T12:18:35Z",
-      "finalDetectedAt": "2026-12-05T12:09:06Z"
+      "finalDetectedAt": "2026-12-05T12:09:06Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-05T12:17:03.923728+00:00"
     },
     {
       "iso": "2026-12-05",
@@ -19437,9 +19439,9 @@
       "venue": "POLIESPORTIU MUNICIPAL STA PERPETUA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "150565",
+      "leagueId": "4785",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar&partido=150565",
       "status": "FINAL",
       "round": "",
       "homeScore": 4,
@@ -19456,7 +19458,9 @@
         "proof": "unique-season-pair"
       },
       "lastDirecteAt": "2026-12-05T12:18:35Z",
-      "finalDetectedAt": "2026-12-05T11:53:02Z"
+      "finalDetectedAt": "2026-12-05T11:53:02Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-05T12:17:03.911255+00:00"
     },
     {
       "iso": "2026-12-05",
@@ -19545,9 +19549,9 @@
       "venue": "MUNICIPAL D ESPORTS I LLEURE D OLOT",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "152907",
+      "leagueId": "4789",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=152907",
       "status": "FINAL",
       "round": "",
       "homeScore": 4,
@@ -19558,7 +19562,9 @@
       "directeUpdatedAt": "2026-12-05T12:18:35Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-05T12:18:35Z",
-      "finalDetectedAt": "2026-12-05T12:15:27Z"
+      "finalDetectedAt": "2026-12-05T12:15:27Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-05T12:17:18.052167+00:00"
     }
   ]
 }
