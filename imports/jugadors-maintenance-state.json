@@ -495458,6 +495458,81 @@
         }
       },
       "statsRevision": 4
+    },
+    "4784|151618": {
+      "status": "verified",
+      "fingerprint": "[15,1,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151618\"]",
+      "checkedAt": "2026-12-05T23:27:52.017364+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "15",
+            "away": "1"
+          },
+          "FALTES": {
+            "home": "10",
+            "away": "4"
+          },
+          "TARGETES BLAVES": {
+            "home": "1",
+            "away": "1"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 10,
+          "away": 4
+        },
+        "header": {
+          "competition": "JUVENIL OR 6",
+          "season": "2026/2027",
+          "venue": "COMPLEX ESPORTIU DE LES COMES",
+          "dateTime": "05/12/2026 - 18:45",
+          "round": "JORNADA 11",
+          "referee1": "TOLEDO AGUILAR, DAVID",
+          "timekeeper": "Borrull Lopez Elia",
+          "rinkDelegate": "Borrull Lopez Elia"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "HINOJAL MORERA, FREDERIC"
+            },
+            {
+              "role": "Delegat",
+              "name": "GARCIA BORAU, MERITXELL"
+            }
+          ],
+          "away": [
+            {
+              "role": "Delegat",
+              "name": "COMAS I SOLÈ, JORDI"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "LESMES GRANDA, MEL"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "15-1",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
     }
   }
 }

@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-05T23:25:35Z",
+  "updatedAt": "2026-12-05T23:29:05Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-05T07:32:05Z",
@@ -161219,9 +161219,9 @@
       "venue": "COMPLEX ESPORTIU DE LES COMES",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "151618",
+      "leagueId": "4784",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151618",
       "status": "FINAL",
       "round": "",
       "homeScore": 15,
@@ -161232,7 +161232,9 @@
       "directeUpdatedAt": "2026-12-05T23:11:46Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-05T23:11:46Z",
-      "finalDetectedAt": "2026-12-05T22:56:21Z"
+      "finalDetectedAt": "2026-12-05T22:56:21Z",
+      "actaCheckedAt": "2026-12-05T23:27:52.017364+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-12-05",
@@ -285673,8 +285675,8 @@
   "stats": {
     "total": 12228,
     "withScores": 6624,
-    "withActaLinks": 6547,
-    "verifiedActes": 6460
+    "withActaLinks": 6548,
+    "verifiedActes": 6461
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
