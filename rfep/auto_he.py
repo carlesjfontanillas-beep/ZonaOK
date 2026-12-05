@@ -35,6 +35,12 @@ def valid_snapshot(d):
     for n,fn in [('agenda',pair),('resultats',match_key),('actes',match_key),('incidencies',match_key),('clubs',clubkey),('jugadors-parcial',pkey),('estadistiques',pkey),('plantilles',lambda r:(key(r['leagueId']),key(r['teamId'])))]:
         rr=d[n]['rows'];assert len({fn(r) for r in rr})==len(rr),('duplicate',n)
     assert all(key(r['matchId']).isdigit() and key(r['leagueId']) in LEAGUES and scores(r) for r in d['resultats']['rows'])
+    archive=d['resultats'].get('finalsSenseId',[])
+    assert isinstance(archive,list)
+    assert len({final_fixture_key(r) for r in archive})==len(archive),'duplicate no-ID finals'
+    assert all(not key(r.get('matchId')) and key(r.get('leagueId')) in LEAGUES
+               and scores(r) and FINAL.search(key(r.get('status'))) and time_of(r)
+               and r.get('scoreUpdatedAt') for r in archive),'invalid no-ID final'
     ids={match_key(r) for r in d['resultats']['rows']}
     assert all(match_key(r) in ids for n in ('actes','incidencies') for r in d[n]['rows'])
     assert all(key(r['leagueId']) in LEAGUES for r in d['agenda']['rows'])
@@ -47,13 +53,47 @@ def clubmap(d,lid):return {norm(r['team']):r for r in league_rows(d,'clubs',lid)
 def competition(d,lid):return next(r['competition'] for r in d['agenda']['rows'] if key(r['leagueId'])==lid)
 def final_record(r):
     return {**r,'status':'FINAL','scoreUpdatedAt':STAMP,'scoreSource':'RFEP'}
+def final_fixture_key(r):
+    return (*pair(r),key(r.get('iso')),key(r.get('time')))
+
+def archive_unidentified_finals(d,incoming):
+    """Preserve official FINAL scores without inventing match identifiers.
+
+    The separate archive never enters the ID-dependent acta/statistics rows.
+    Only exact unique scheduled fixtures with an explicit final are accepted.
+    """
+    doc=d['resultats']
+    official={final_fixture_key(r) for r in doc['rows']}
+    counts={}
+    for r in d['agenda']['rows']:
+        k=final_fixture_key(r);counts[k]=counts.get(k,0)+1
+    archive={final_fixture_key(r):r for r in doc.get('finalsSenseId',[]) if final_fixture_key(r) not in official}
+    for r in incoming:
+        k=final_fixture_key(r)
+        if k in official or counts.get(k)!=1 or key(r.get('matchId')) or not scores(r) or not FINAL.search(key(r.get('status'))):
+            continue
+        if key(r.get('leagueId')) not in LEAGUES or not time_of(r):continue
+        stamp=r.get('capturedAt') or r.get('scoreUpdatedAt')
+        if not stamp:continue
+        previous=archive.get(k)
+        try:
+            if previous and datetime.fromisoformat(previous['scoreUpdatedAt'])>datetime.fromisoformat(stamp):continue
+        except (ValueError,TypeError,KeyError):continue
+        archive[k]={**r,'matchId':'','status':'FINAL','scoreSource':'RFEP','scoreUpdatedAt':stamp}
+    rows=sorted(archive.values(),key=final_fixture_key)
+    if rows!=doc.get('finalsSenseId',[]):
+        d['resultats']={**doc,'finalsSenseId':rows,
+            'finalsSenseIdCapturedAt':max((r['scoreUpdatedAt'] for r in rows),default=doc.get('finalsSenseIdCapturedAt',''))}
+
 def append_final(d,r):
     assert key(r.get('matchId')).isdigit() and scores(r)
     old=next((x for x in d['resultats']['rows'] if match_key(x)==match_key(r)),None)
     if old:
         assert pair(old)==pair(r),'result ID/team conflict'
-        if (old['homeScore'],old['awayScore'])==(r['homeScore'],r['awayScore']):return
+        if (old['homeScore'],old['awayScore'])==(r['homeScore'],r['awayScore']):
+            archive_unidentified_finals(d,[]);return
     merge_rows(d,'resultats',[final_record(r)],match_key)
+    archive_unidentified_finals(d,[])
 def team_fields(d,lid,r):
     c=clubmap(d,lid)
     for s in ('home','away'):
@@ -87,6 +127,7 @@ def merge_live(d,raw):
         if FINAL.search(x['status']) and scores(x) and x['matchId'].isdigit():append_final(d,x)
         out.append(x)
     if not out and raw['rows']:raise ValueError('No live fixture uniquely reconciled')
+    archive_unidentified_finals(d,out)
     # Preserve the last known live records for fixtures missing from the new view.
     if out:
         bypair={pair(r):r for r in d['directe']['rows'] if active_window(r,datetime.now(timezone.utc))}

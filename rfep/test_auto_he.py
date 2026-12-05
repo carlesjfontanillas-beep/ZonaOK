@@ -23,6 +23,18 @@ plan('agenda',d,s,now)
 assert len(s['pending'])==10 and next_task(s)[0]=='live:all'
 plan('agenda',d,s,now)
 assert len(s['pending'])==10
+# An explicit official final without an ID is retained separately, not
+# inserted into the numeric-ID archive used for acts and player rankings.
+noid=copy.deepcopy(d)
+merge_live(noid,{'rows':[{**f,'homeScore':4,'awayScore':2,'status':'FINAL'}],'errors':[]})
+assert not noid['resultats']['rows']
+assert len(noid['resultats']['finalsSenseId'])==1
+assert noid['resultats']['finalsSenseId'][0]['matchId']==''
+assert noid['resultats']['finalsSenseId'][0]['homeScore']==4
+merge_live(noid,{'rows':[{**f,'homeScore':1,'awayScore':0,'status':'EN JOC'}],'errors':[]})
+assert noid['resultats']['finalsSenseId'][0]['homeScore']==4
+merge_live(noid,{'rows':[{**f,'matchId':'12345','homeScore':4,'awayScore':2,'status':'FINAL'}],'errors':[]})
+assert len(noid['resultats']['rows'])==1 and not noid['resultats']['finalsSenseId']
 r={**f,'home':'AA','away':'BB','matchId':'12345','homeScore':0,'awayScore':0,'status':'PREVIA'}
 merge_live(d,{'rows':[r],'errors':[]})
 assert not d['resultats']['rows'] and d['directe']['rows'][0]['homeScore'] is None

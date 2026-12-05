@@ -310,33 +310,58 @@
   async function optionalJson(path){try{return await readJson(path)}catch{return null}}
   function mergeHELive(rows,packet){
     if(packet?.source!=='RFEP'||!Array.isArray(packet.rows))return rows;
-    const id=r=>String(r.leagueId||'').replace(/^HE:/,'')+'|'+String(r.officialMatchId||r.matchId||'').replace(/^HE:/,'');
-    const matches=new Map();
-    for(const r of packet.rows){if(!r.leagueId||!r.matchId)continue;const k=id(r);matches.set(k,matches.has(k)?null:r);}
+    const league=r=>String(r.leagueId||'').replace(/^HE:/,'');
+    const mid=r=>String(r.officialMatchId||r.matchId||'').replace(/^HE:/,'');
+    const id=r=>/^\d{3,10}$/.test(league(r))&&/^\d{3,10}$/.test(mid(r))?league(r)+'|'+mid(r):'';
+    const slot=r=>/^\d{3,10}$/.test(league(r))&&/^20\d\d-\d\d-\d\d$/.test(String(r.iso))&&/^\d{2}:\d{2}$/.test(String(r.time))&&norm(r.home)&&norm(r.away)?
+      [league(r),r.iso,r.time,norm(r.home),norm(r.away)].join('|'):'';
+    const ids=new Map(),slots=new Map(),agendaSlots=new Map();
+    const insert=(m,k,r)=>{if(k)m.set(k,m.has(k)?null:r)};
+    for(const r of packet.rows){if(!r)continue;insert(ids,id(r),r);insert(slots,slot(r),r);}
+    for(const r of rows)if(r?.federation==='HE')insert(agendaSlots,slot(r),r);
     return rows.map(a=>{
-      if(a.federation!=='HE')return a;
-      const r=matches.get(id(a));
-      if(!r||a.iso!==r.iso||norm(a.home)!==norm(r.home)||norm(a.away)!==norm(r.away))return a;
+      if(a?.federation!=='HE')return a;
+      const aid=id(a),key=slot(a);
+      let r=aid?ids.get(aid):undefined;
+      if(aid&&ids.has(aid)&&!r)return a;
+      if(!r){
+        // No ID is not a license to guess: both sides must identify exactly
+        // one fixture by the league, date, kickoff and complete team names.
+        if(!key||agendaSlots.get(key)!==a)return a;
+        r=slots.get(key);
+        if(!r||(mid(a)&&mid(r)&&mid(a)!==mid(r))||(id(r)&&ids.get(id(r))!==r))return a;
+      }
+      if(a.iso!==r.iso||norm(a.home)!==norm(r.home)||norm(a.away)!==norm(r.away))return a;
       const state=norm(r.status),final=finalStatus.test(state),playing=liveStatus.test(state);
       if(!final&&!playing&&!cancelledStatus.test(state))return a;
-      // Do not turn a published final match back into live using an older capture.
-      if(playing&&(finalStatus.test(norm(a.status))||a.finalDetectedAt))return a;
-      return {...a,status:r.status,...(validResult(r)?{homeScore:Number(r.homeScore),awayScore:Number(r.awayScore),scoreSource:'HE directe'}:{})};
+      if(!final&&(finalStatus.test(norm(a.status))||a.finalDetectedAt))return a;
+      const observed=r.scoreUpdatedAt||r.capturedAt||packet.capturedAt||'';
+      const previous=a.scoreCapturedAt||a.scoreUpdatedAt||'';
+      if(Number.isFinite(Date.parse(observed))&&Number.isFinite(Date.parse(previous))&&Date.parse(observed)<Date.parse(previous))return a;
+      return {...a,status:r.status,...(validResult(r)?{homeScore:Number(r.homeScore),awayScore:Number(r.awayScore),scoreSource:'HE directe',scoreCapturedAt:observed}:{})};
     });
+  }
+  function mergeHEPublished(rows,results,live){
+    if(results?.source==='RFEP'&&Array.isArray(results.rows)){
+      rows=mergeHELive(rows,{...results,rows:[...results.rows,...(Array.isArray(results.finalsSenseId)?results.finalsSenseId:[])]});
+    }
+    return mergeHELive(rows,live);
   }
   async function loadData(force=false) {
     const F=window.ZonaOKFederacions,mode=F?.mode||'cat';
     const espPromise=mode==='cat'?Promise.resolve(null):F.load('agenda',force);
     const livePromise=mode==='cat'?Promise.resolve(null):F.load('directe',force);
+    const resultPromise=mode==='cat'?Promise.resolve(null):F.load('resultats',force);
     if(mode==='esp'){
-      const [he,livePacket]=await Promise.all([espPromise,livePromise]);if(!he)throw Error('No s’ha pogut llegir el calendari HE.');
-      publishedAt=he.reconciledAt||he.capturedAt||'';
-      return {__all:true,rows:mergeHELive(he.rows,livePacket),agendaRows:he.rows};
+      const [he,livePacket,resultPacket]=await Promise.all([espPromise,livePromise,resultPromise]);if(!he)throw Error('No s’ha pogut llegir el calendari HE.');
+      publishedAt=[he.capturedAt||he.reconciledAt,livePacket?.capturedAt,resultPacket?.capturedAt,resultPacket?.finalsSenseIdCapturedAt].filter(Boolean).sort().at(-1)||'';
+      const rows=mergeHEPublished(he.rows,resultPacket,livePacket);
+      return {__all:true,rows,agendaRows:rows};
     }
-    const [packet,,livePacket]=await Promise.all([typeof window.ZonaOKReadAgendaPacket==='function'?window.ZonaOKReadAgendaPacket(force):readJson('zonaok-tots-agenda.json'),espPromise,livePromise]);
+    const [packet,,livePacket,resultPacket]=await Promise.all([typeof window.ZonaOKReadAgendaPacket==='function'?window.ZonaOKReadAgendaPacket(force):readJson('zonaok-tots-agenda.json'),espPromise,livePromise,resultPromise]);
     if(packet?.schema!=='zonaok-all-v1'||packet?.kind!=='agenda'||!Array.isArray(packet.rows)||!packet.rows.length)throw Error('L’agenda total no té el format esperat.');
     publishedAt=packet.capturedAt||packet.publishedAt||'';
-    const rows=mergeHELive(F?.agendaRows(packet.rows,mode)||packet.rows,livePacket);
+    const rows=mergeHEPublished(F?.agendaRows(packet.rows,mode)||packet.rows,resultPacket,livePacket);
     return {__all:true,rows,agendaRows:rows};
   }
 
@@ -774,7 +799,7 @@
     clubFilter.addEventListener('input', () => { updateCategoryOptions(); renderCards(); });
   }
 
-  if(typeof module!=='undefined'&&module.exports){module.exports={rowsInPeriod,mergeHELive,mergeLiveIds,categoryChoices,categoryMatches};return}
+  if(typeof module!=='undefined'&&module.exports){module.exports={rowsInPeriod,mergeHELive,mergeHEPublished,mergeLiveIds,categoryChoices,categoryMatches};return}
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', install, {once: true});
   else install();
 })();
