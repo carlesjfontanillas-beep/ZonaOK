@@ -280,7 +280,7 @@ def modal_snapshot(text: str, fixture: dict) -> dict | None:
         return None
     if not any(date in v and fixture.get("time","") in v for v in lines):
         return None
-    scores=[re.fullmatch(r"(\d{1,3})\s*[-–:]\s*(\d{1,3})",v) for v in lines]
+    scores=[re.fullmatch(r"(\d{1,3})\s*[-–]\s*(\d{1,3})",v) for v in lines]
     scores=[(int(m[1]),int(m[2])) for m in scores if m]
     if len(set(scores)) != 1:
         return None
@@ -404,6 +404,7 @@ async def capture_incidents(selection_path: Path, output: Path) -> None:
                         continue
                     incidence = await page.evaluate(SUMMARY_INCIDENTS)
                     if not incidence.get("found"):
+                        print(f"RFEP {league}/{match}: incidents panel unverified",flush=True)
                         continue
                     # Preserve the agenda's stable internal identity even after RFEP creates its IDP.
                     fixed = dict(fixture)
@@ -419,6 +420,8 @@ async def capture_incidents(selection_path: Path, output: Path) -> None:
                     print(f"RFEP {league}/{match}: {len(events_out)} incidents, {snapshot['homeScore']}-{snapshot['awayScore']}, fouls={fouls}, {snapshot['matchStatus']}",flush=True)
                 finally:
                     await page.close()
+                if denied:
+                    raise RuntimeError("rfep_incidents_access_limited")
         finally:
             await browser.close()
     output.write_text(json.dumps({"schema": "zonaok-push-live-incidents-v1", "season": SEASON, "matches": matches_out}, ensure_ascii=False) + "\n", encoding="utf-8")
