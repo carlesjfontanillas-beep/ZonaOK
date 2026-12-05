@@ -449445,10 +449445,10 @@
     "4781|153664": {
       "status": "pending",
       "fingerprint": "[3,2,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153664\"]",
-      "checkedAt": "2026-12-05T12:31:36.395012+00:00",
+      "checkedAt": "2026-12-05T12:40:27.081575+00:00",
       "statsAttemptRevision": 4,
       "partial": false,
-      "incompleteReason": "TimeoutError"
+      "incompleteReason": "summary_empty"
     },
     "4781|153843": {
       "status": "verified",
@@ -485287,15 +485287,15 @@
     "4804|158502": {
       "status": "pending",
       "fingerprint": "[0,10,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4804&vista=calendar&partido=158502\"]",
-      "checkedAt": "2026-12-05T12:31:36.394981+00:00",
+      "checkedAt": "2026-12-05T12:40:27.081545+00:00",
       "statsAttemptRevision": 4,
       "partial": false,
-      "incompleteReason": "TimeoutError"
+      "incompleteReason": "closure_unverified"
     },
     "4781|153841": {
       "status": "pending",
       "fingerprint": "[10,0,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153841\"]",
-      "checkedAt": "2026-12-05T12:30:28.802858+00:00",
+      "checkedAt": "2026-12-05T12:39:33.680566+00:00",
       "statsAttemptRevision": 4,
       "partial": false,
       "incompleteReason": "closure_unverified"
@@ -488268,6 +488268,81 @@
           {
             "period": "TOTAL",
             "score": "2-3",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4802|159439": {
+      "status": "verified",
+      "fingerprint": "[3,2,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4802&vista=calendar&partido=159439\"]",
+      "checkedAt": "2026-12-05T12:39:33.680524+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "3",
+            "away": "2"
+          },
+          "FALTES": {
+            "home": "4",
+            "away": "8"
+          },
+          "TARGETES BLAVES": {
+            "home": "1",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 4,
+          "away": 8
+        },
+        "header": {
+          "competition": "FEM 15 OR",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ MUNICIPAL D ESPORTS DE SALT",
+          "dateTime": "05/12/2026 - 12:15",
+          "round": "JORNADA 11",
+          "referee1": "FAIG SALELLAS, JORDI",
+          "timekeeper": "RUBIO SOMS, JOAQUIM",
+          "rinkDelegate": "GUTIERREZ SERRAT, JUDITH"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "GONZÁLEZ GONZÁLEZ, XAVIER"
+            },
+            {
+              "role": "Delegat",
+              "name": "RUBIO SOMS, MONICA"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "ALTAYO RIPOLL, JOSEP RAMON"
+            },
+            {
+              "role": "Delegat",
+              "name": "LÓPEZ EXPÓSITO, JUAN CARLOS"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "3-2",
             "fouls": "0-0"
           }
         ],

@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-05T12:41:20Z",
+  "publishedAt": "2026-12-05T12:42:20Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "resultats-7dies",
   "agendaCount": 12218,
@@ -19601,9 +19601,9 @@
       "venue": "PAVELLÓ MUNICIPAL D ESPORTS DE SALT",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "159439",
+      "leagueId": "4802",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4802&vista=calendar&partido=159439",
       "status": "FINAL",
       "round": "",
       "homeScore": 3,
@@ -19620,7 +19620,9 @@
         "proof": "unique-season-pair"
       },
       "lastDirecteAt": "2026-12-05T12:41:17Z",
-      "finalDetectedAt": "2026-12-05T12:37:52Z"
+      "finalDetectedAt": "2026-12-05T12:37:52Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-05T12:39:33.680524+00:00"
     },
     {
       "iso": "2026-12-05",
