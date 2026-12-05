@@ -223,7 +223,7 @@ def candidates(agenda_path: Path, live_path: Path, *, now: datetime | None = Non
     output = []
     seen = set()
     def add(row, league_id, match_id, status):
-        if not re.fullmatch(r"\d{4,6}", league_id) or not re.fullmatch(r"\d{4,10}", match_id):
+        if not re.fullmatch(r"\d{4,6}", league_id) or (not re.fullmatch(r"\d{4,10}", match_id) and not (archive and not match_id)):
             return
         ident = fixture_id({**row, "leagueId": league_id})
         if not ident or ident in seen:
@@ -238,6 +238,10 @@ def candidates(agenda_path: Path, live_path: Path, *, now: datetime | None = Non
         fixture["matchId"] = match_id
         output.append({"fixture": fixture, "status": status, "source": "RFEP"})
         seen.add(ident)
+    def logo_key(value):
+        return urlparse(str(value or "")).path.lower()
+    def exact_logo_pair(left,right):
+        return all(logo_key(left.get(k)) and logo_key(left.get(k))==logo_key(right.get(k)) for k in ("homeLogo","awayLogo"))
     for live_row in live:
         status = norm(live_row.get("status"))
         if EXCLUDED_RE.search(status) or not (LIVE_RE.search(status) or (archive and FINAL_RE.search(status))):
@@ -246,6 +250,10 @@ def candidates(agenda_path: Path, live_path: Path, *, now: datetime | None = Non
             continue
         key = identity(live_row)
         row = by_identity.get(key) if key else None
+        if not row:
+            matches=[r for r in agenda if all(norm(r.get(k))==norm(live_row.get(k)) for k in ("iso","time","competition")) and exact_logo_pair(r,live_row)]
+            if len(matches)==1:
+                row=matches[0]
         row = row or live_row
         league_id = str(live_row.get("leagueId") or row.get("leagueId") or "")
         if row.get("leagueId") and str(row["leagueId"]) != league_id:
@@ -265,7 +273,8 @@ def candidates(agenda_path: Path, live_path: Path, *, now: datetime | None = Non
             confirmed=CONFIRMED_MATCH_IDS.get(key)
             if confirmed and league_id==confirmed[0] and not match_id:
                 match_id=confirmed[1]
-            add(row,league_id,match_id,row.get("status") or "")
+            if match_id:
+                add(row,league_id,match_id,row.get("status") or "")
     return {"schema": "zonaok-push-live-candidates-v1", "season": SEASON, "source": "RFEP", "matches": output}
 
 
@@ -349,6 +358,67 @@ async def capture_live(output: Path) -> None:
             await browser.close()
 
 
+# Same public-page navigation pattern as HC: select a unique visible match
+# using the official competition, kickoff and pair of club crests, then click.
+JS_OPEN_RFEP_CARD = r"""wanted => {
+  const N=x=>String(x||'').normalize('NFD').replace(/\p{M}/gu,'').toUpperCase().replace(/[^A-Z0-9]+/g,' ').trim();
+  const logo=v=>{try{const u=new URL(v||'',location.href);return /^\/(?:rfep|fep)\/images\/logos_clubes\/[a-z0-9_-]+\.(?:png|gif)$/i.test(u.pathname)?u.pathname.toLowerCase():'';}catch(_){return '';}};
+  const season=document.querySelector('#sidgad-season-selector')?.selectedOptions?.[0]?.textContent||'';
+  if(!/2026\s*[/-]\s*2027/.test(season))return {ok:false,reason:'season_unverified'};
+  const matches=[...document.querySelectorAll('#sidgad-seccion-partidos .sidgad-partido-fila')].filter(b=>{
+    const h=b.closest('.sidgad-liga-grupo')?.querySelector('.sidgad-liga-header-separador');
+    const header=N([...h?.childNodes||[]].filter(n=>n.nodeType===3).map(n=>n.textContent).join(' '))||N(h?.textContent);
+    if(header!==N(wanted.competition))return false;
+    const sub=(b.querySelector('.sidgad-local .sidgad-equipo-sub')?.textContent||'').trim().match(/^(\d{1,2})\/(\d{1,2})\s+(\d{1,2}):(\d{2})$/);
+    if(!sub||+sub[1]!==wanted.day||+sub[2]!==wanted.month||sub[3].padStart(2,'0')+':'+sub[4]!==wanted.time)return false;
+    const sides=[['.sidgad-local','home'],['.sidgad-visitante','away']];
+    return sides.every(([sel,key])=>{
+      const side=b.querySelector(sel);
+      const a=logo(side?.querySelector('img[src]')?.getAttribute('src')),w=logo(wanted[key+'Logo']);
+      return a&&w?a===w:N(side?.querySelector('.sidgad-equipo-nombre')?.textContent)===N(wanted[key]);
+    });
+  });
+  if(matches.length!==1)return {ok:false,reason:'card_identity_'+matches.length};
+  const b=matches[0],status=N(b.querySelector('.sidgad-estado-directo')?.textContent||b.querySelector('.sidgad-status-tag')?.textContent);
+  if(!/FINAL|PERIODO|PERIODE|DESCANS|EN JOC|EN JUEGO|EN DIRECTO|LIVE/.test(status)&&!b.classList.contains('sidgad-partido-directo'))return {ok:false,reason:'not_started'};
+  if(!b.getClientRects().length)return {ok:false,reason:'hidden_card'};
+  b.click();return {ok:true,status};
+}"""
+
+
+async def open_rfep_card(page,fixture,denied):
+    from urllib.parse import parse_qs
+    from playwright.async_api import TimeoutError as BrowserTimeout
+    when=datetime.strptime(fixture["iso"]+" "+fixture["time"],"%Y-%m-%d %H:%M")
+    response=await page.goto(ROOT,wait_until="domcontentloaded",timeout=30000)
+    if not response or response.status>=400 or denied or urlparse(page.url).hostname not in HOSTS:
+        raise RuntimeError("rfep_page_unavailable")
+    try:
+        await page.wait_for_selector("#sidgad-seccion-partidos .sidgad-partido-fila",state="attached",timeout=18000)
+    except BrowserTimeout:
+        print("RFEP official match list unavailable",flush=True)
+        return None
+    opened=await page.evaluate(JS_OPEN_RFEP_CARD,{**fixture,"day":when.day,"month":when.month})
+    if not opened.get("ok"):
+        print("RFEP official card:",opened.get("reason"),flush=True)
+        return None
+    scope=page.locator(".sidgad-match-modal:visible")
+    for _ in range(24):
+        if denied:raise RuntimeError("rfep_incidents_access_limited")
+        if await scope.count()==1:
+            snap=modal_snapshot(await scope.inner_text(),fixture)
+            u=urlparse(page.url);mid=parse_qs(u.query).get("partido",[""])[0]
+            if snap and u.scheme=="https" and u.hostname in HOSTS and re.fullmatch(r"\d{4,10}",mid):
+                if fixture.get("matchId") and str(fixture["matchId"])!=mid:
+                    raise RuntimeError("rfep_modal_id_conflict")
+                fixture["matchId"]=mid
+                print("RFEP verified official card:",fixture["leagueId"],mid,snap["matchStatus"],flush=True)
+                return scope
+        await page.wait_for_timeout(650)
+    print("RFEP modal identity or official ID not verified",flush=True)
+    return None
+
+
 async def capture_incidents(selection_path: Path, output: Path) -> None:
     from playwright.async_api import async_playwright
 
@@ -366,11 +436,9 @@ async def capture_incidents(selection_path: Path, output: Path) -> None:
                 if not isinstance(fixture, dict):
                     continue
                 league, match = str(fixture.get("leagueId") or ""), str(fixture.get("matchId") or "")
-                if not re.fullmatch(r"\d{4,6}", league) or not re.fullmatch(r"\d{4,10}", match):
+                if not re.fullmatch(r"\d{4,6}", league) or (match and not re.fullmatch(r"\d{4,10}", match)):
                     continue
-                target = ROOT + "?" + urlencode({"partido": match})
-                if urlparse(target).hostname not in HOSTS:
-                    continue
+                fixture=dict(fixture)
                 page = await context.new_page()
                 denied: list[dict] = []
                 ancillary = []
@@ -380,34 +448,29 @@ async def capture_incidents(selection_path: Path, output: Path) -> None:
                         print("RFEP static resource unavailable:",json.dumps(result[1]),flush=True)
                 page.on("response", observe)
                 try:
-                    response = await page.goto(target, wait_until="domcontentloaded", timeout=30000)
-                    if not response or response.status >= 400 or urlparse(page.url).hostname not in HOSTS or denied:
+                    scope=await open_rfep_card(page,fixture,denied)
+                    if scope is None:
                         continue
-                    args = {"league": league, "match": match}
-                    probe = None
-                    for _ in range(24):
-                        await page.wait_for_timeout(650)
-                        if denied:
-                            break
-                        probe = await page.evaluate(rfep_acta.PROBE, args)
-                        if probe and probe.get("actaScope"):
-                            break
-                    if denied or not probe or not probe.get("actaScope"):
-                        continue
-                    scope = page.locator(".sidgad-match-modal:visible")
-                    tabs = [el for el in await scope.locator(".sidgad-modal-tab-btn,[role=tab],button,a").all()
+                    match=fixture["matchId"]
+                    # Prefer the actual RFEP tab control over generic nested elements.
+                    tabs = [el for el in await scope.locator(".sidgad-modal-tab-btn").all()
                             if await el.is_visible() and re.fullmatch(r"(?:Ficha resumen|Resumen|Fitxa resum)", (await el.inner_text()).strip(), re.I)]
                     if len(tabs) != 1:
+                        print(f"RFEP {league}/{match}: summary tab count={len(tabs)}",flush=True)
                         continue
                     await tabs[0].click(timeout=5000)
-                    await page.wait_for_timeout(800)
+                    incidence=None
+                    for _ in range(16):
+                        if denied:raise RuntimeError("rfep_incidents_access_limited")
+                        incidence=await page.evaluate(SUMMARY_INCIDENTS)
+                        if incidence.get("found"):break
+                        await page.wait_for_timeout(650)
                     modal_text=await scope.inner_text()
                     snapshot=modal_snapshot(modal_text,fixture)
                     if not snapshot:
                         print(f"RFEP {league}/{match}: modal identity/status/score unverified",flush=True)
                         continue
-                    incidence = await page.evaluate(SUMMARY_INCIDENTS)
-                    if not incidence.get("found"):
+                    if not incidence or not incidence.get("found"):
                         print(f"RFEP {league}/{match}: incidents panel unverified",flush=True)
                         continue
                     # Preserve the agenda's stable internal identity even after RFEP creates its IDP.
