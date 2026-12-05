@@ -55,52 +55,12 @@
     "calendarIDs": 0,
     "checks": [
       {
-        "league": "4781",
-        "ids": 0,
-        "status": "partial-identifiers",
-        "accepted": 365
+        "league": "4782",
+        "error": "TimeoutError"
       },
       {
-        "league": "4783",
-        "ids": 0,
-        "status": "partial-identifiers",
-        "accepted": 120
-      },
-      {
-        "league": "4784",
-        "ids": 0,
-        "status": "partial-identifiers",
-        "accepted": 331
-      },
-      {
-        "league": "4785",
-        "ids": 0,
-        "status": "partial-identifiers",
-        "accepted": 259
-      },
-      {
-        "league": "4786",
-        "ids": 0,
-        "status": "partial-identifiers",
-        "accepted": 361
-      },
-      {
-        "league": "4787",
-        "ids": 0,
-        "status": "partial-identifiers",
-        "accepted": 449
-      },
-      {
-        "league": "4788",
-        "ids": 0,
-        "status": "partial-identifiers",
-        "accepted": 14
-      },
-      {
-        "league": "4817",
-        "ids": 0,
-        "status": "unverified",
-        "accepted": 0
+        "league": "4807",
+        "error": "TimeoutError"
       }
     ],
     "untriedLeagues": 0,
@@ -118,6 +78,21 @@
         "status": "control_unavailable"
       }
     },
+    "selectedLeagues": [
+      "4782",
+      "4807",
+      "4812",
+      "4823",
+      "5062"
+    ],
+    "priorityLeagues": {
+      "4782": 2,
+      "5062": 1,
+      "4812": 1,
+      "4823": 1,
+      "4807": 1
+    },
+    "unresolvedWithoutLeague": 0,
     "territorialCandidates": 1
   },
   "lastActs": {
@@ -768,11 +743,11 @@
     "to": "2026-11-26"
   },
   "windowLeagueChecks": {
-    "4782": "2026-11-30T04:11:28Z",
+    "4782": "2026-12-05T08:33:18Z",
     "4789": "2026-11-30T04:11:33Z",
     "4790": "2026-11-30T04:11:37Z",
     "4803": "2026-11-30T04:11:40Z",
-    "4807": "2026-11-30T04:11:44Z",
+    "4807": "2026-12-05T08:33:36Z",
     "4811": "2026-11-30T04:11:48Z",
     "4812": "2026-12-01T18:23:38Z",
     "4814": "2026-12-01T18:23:43Z",
@@ -2125,7 +2100,7 @@
     }
   },
   "lastActsFinishedAt": "2026-12-04T03:08:50Z",
-  "territorialDiscoveryAt": "2026-12-04T02:56:36Z",
+  "territorialDiscoveryAt": "2026-12-05T08:33:02Z",
   "territorialCalendarIds": [
     "4817"
   ]
