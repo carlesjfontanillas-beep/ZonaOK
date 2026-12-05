@@ -59,3 +59,42 @@ class LivePublishTest(unittest.TestCase):
         for changed in ({"status":"verified"},{"fingerprint":"different"},{"statsRevision":4},{"details":{"goals":3}}):
             with self.assertRaises(Conflict):
                 merge_acta_snapshot(old,captured,{**latest,**changed})
+
+
+class RecoverySelectionTest(unittest.TestCase):
+    def test_known_groups_use_only_relevant_leagues(self):
+        from zonaok_actes_recovery_only import pending_league_priority, select_pending_leagues
+        pending=[row(competition="3a"),row(competition="Fem 13 OR")]
+        standings={"competitions":{"a":{"name":"3a","leagueId":"4781"},
+                                   "b":{"name":"Fem 13 OR","leagueId":"4804"}}}
+        leagues={"4781","4804","4774","4785"}
+        priority,unresolved=pending_league_priority([],pending,leagues,standings)
+        self.assertEqual(priority,{"4781":1,"4804":1})
+        self.assertEqual(unresolved,0)
+        self.assertEqual(select_pending_leagues(leagues,priority,{},set(),False,0,3),["4781","4804"])
+
+    def test_rotate_and_reserve_unknown_league(self):
+        from zonaok_actes_recovery_only import select_pending_leagues
+        leagues={"4781","4804","4774","4785","4817"}
+        priority={"4781":5,"4804":1,"4774":3,"4785":2}
+        checks={"4781":"2026-12-05T08:00:00Z"}
+        got=select_pending_leagues(leagues,priority,checks,{"4817"},True,1,3)
+        self.assertIn("4817",got)
+        self.assertNotIn("4781",got)
+        self.assertEqual(len(got),3)
+
+    def test_administrative_status_requires_explicit_evidence(self):
+        from zonaok_actes_recovery_only import explicitly_administrative
+        self.assertFalse(explicitly_administrative({"status":"FINAL","homeScore":10,"awayScore":0}))
+        self.assertFalse(explicitly_administrative({"status":"Prèvia"}))
+        self.assertTrue(explicitly_administrative({"status":"Resultat administratiu"}))
+        self.assertTrue(explicitly_administrative({"status":"No disputat"}))
+
+    def test_old_confirmed_final_remains_eligible(self):
+        from datetime import datetime,timezone
+        from zonaok_live_finals import recent_acta_final
+        fixture=row()
+        now=datetime(2026,12,5,8,tzinfo=timezone.utc)
+        self.assertTrue(recent_acta_final(fixture,now))
+        self.assertFalse(recent_acta_final({**fixture,"actaState":"administrative"},now))
+        self.assertFalse(recent_acta_final({**fixture,"iso":"2026-11-27"},now))
