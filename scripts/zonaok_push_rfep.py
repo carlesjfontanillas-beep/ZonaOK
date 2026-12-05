@@ -259,6 +259,9 @@ def candidates(agenda_path: Path, live_path: Path, *, now: datetime | None = Non
         if row.get("leagueId") and str(row["leagueId"]) != league_id:
             continue
         match_id = str(live_row.get("matchId") or row.get("matchId") or "")
+        confirmed=CONFIRMED_MATCH_IDS.get(identity(row))
+        if archive and confirmed and league_id==confirmed[0] and not match_id:
+            match_id=confirmed[1]
         if live_row.get("matchId") and row.get("matchId") and str(live_row["matchId"]) != str(row["matchId"]):
             continue
         add(row, league_id, match_id, live_row.get("status") or "EN JOC")
