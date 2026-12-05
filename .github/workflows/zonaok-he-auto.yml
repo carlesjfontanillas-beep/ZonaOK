@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/zonaok-he-auto.yml'
+      - '.github/zonaok-rfep-access-check.json'
   workflow_dispatch:
     inputs:
       mode:
@@ -80,6 +81,11 @@ jobs:
             echo "ZONAOK_DIRECTE_ONLY=1" >> "$GITHUB_ENV"
             export ZONAOK_DIRECTE_ONLY=1
           fi
+          if [[ "$EVENT" == push && -f .github/zonaok-rfep-access-check.json ]] && python -c 'import json,sys; s=json.load(open("esp/auto-estat.json")); r=json.load(open(".github/zonaok-rfep-access-check.json")); sys.exit(0 if s.get("accessHold") and s.get("holdAt")==r["holdAt"] and s.get("lastAccessCheckRequest")!=r["request"] else 1)'; then
+            echo "mode=access-check" >> "$GITHUB_OUTPUT"
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           echo "mode=$mode" >> "$GITHUB_OUTPUT"
           restored=()
           if [[ "$EVENT" == workflow_dispatch && "$ACCESS_RESTORED" == true ]]; then restored+=(--restored); fi
@@ -93,12 +99,17 @@ jobs:
         id: capture
         if: steps.gate.outputs.run == 'true'
         run: |
+          if [[ "${{ steps.gate.outputs.mode }}" == access-check ]]; then
+            timeout --kill-after=15s 4m python rfep/auto_he.py check-access
+            python rfep/auto_he.py validate
+            exit 0
+          fi
           rc=0
           timeout --kill-after=15s 7m python rfep/auto_he.py run || rc=$?
           if [[ "$rc" != 0 && "$rc" != 124 && "$rc" != 137 ]]; then exit "$rc"; fi
           python rfep/auto_he.py validate
       - name: Reconstruir fitxes i rànquings amb les actes disponibles
-        if: ${{ env.ZONAOK_DIRECTE_ONLY != '1' && (steps.gate.outputs.mode == 'cycle' || steps.capture.outcome == 'success') }}
+        if: ${{ env.ZONAOK_DIRECTE_ONLY != '1' && steps.gate.outputs.mode != 'access-check' && (steps.gate.outputs.mode == 'cycle' || steps.capture.outcome == 'success') }}
         run: python rfep/reconstruir_fitxes_he.py esp
       - name: Decidir continuació i desar la cua
         id: decision
@@ -122,6 +133,10 @@ jobs:
           done
           exit 1
       # El progrés es publica abans de sortir; el tick següent recupera la cua persistent.
+      - name: Confirmar el resultat real de la comprovació d'accés
+        if: steps.gate.outputs.mode == 'access-check'
+        run: |
+          python -c 'import json,sys; s=json.load(open("esp/auto-estat.json")); print(s.get("lastAccessCheckResult")); sys.exit(0 if not s.get("accessHold") and s.get("lastAccessCheckResult")=="verified" else 1)'
       - name: Conservar diagnòstic de la cua
         if: always()
         uses: actions/upload-artifact@v4

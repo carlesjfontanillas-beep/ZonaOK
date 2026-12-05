@@ -373,10 +373,51 @@ async def run():
     s['ancillaryFailures']=pilot.ancillary_failures[-100:]
     s['lastBlockFinishedAt']=datetime.now(timezone.utc).isoformat();write('auto-estat',s)
     print(json.dumps({'processed':processed,'pending':len(s['pending']),'accessHold':s.get('accessHold'),'failed':len(s['failed'])},ensure_ascii=False))
+async def check_access():
+    """One explicitly requested normal WebKit read; never disable access checks.
+
+    Keep the existing hold until an ordinary, complete official capture
+    succeeds. A rejected or incomplete probe changes only diagnostics.
+    """
+    import copy
+    import prova_webkit as pilot
+    from playwright.async_api import async_playwright
+    request=json.loads(Path('.github/zonaok-rfep-access-check.json').read_text())
+    d=docs();valid_snapshot(d);s=state()
+    if not s.get('accessHold') or request['holdAt']!=s.get('holdAt') or s.get('lastAccessCheckRequest')==request['request']:
+        print('No hi ha una comprovació d’accés nova autoritzada',flush=True)
+        return
+    s.update(lastAccessCheckRequest=request['request'],lastAccessCheckAt=STAMP,lastAccessCheckResult='started')
+    write('auto-estat',s)
+    work=copy.deepcopy(d);candidate=copy.deepcopy(s)
+    try:
+        async with async_playwright() as pw:
+            browser=await asyncio.wait_for(pw.webkit.launch(headless=True),timeout=30)
+            try:
+                capture.ctx=await browser.new_context(locale='es-ES',timezone_id='Europe/Madrid',viewport={'width':1360,'height':980})
+                await asyncio.wait_for(capture(work,candidate,{'kind':'live','id':'all'}),timeout=105)
+                if pilot.blocked:raise PermissionError('RFEP access denied')
+                if not work['directe']['rows'] or candidate.get('livePollAt')!=STAMP:
+                    raise ValueError('Captura En directe no verificada')
+                valid_snapshot(work)
+                save_changed(work,d)
+                s.update(candidate,accessHold=False,holdReason=None,accessRestoredAt=STAMP,lastAccessCheckResult='verified')
+                s['pending'].pop('live:all',None)
+                print('Accés RFEP verificat; captura i publicació normals recuperades',flush=True)
+            finally:await asyncio.wait_for(browser.close(),timeout=20)
+    except Exception as exc:
+        s.update(accessHold=True,lastAccessCheckResult='denied' if pilot.blocked else 'unverified',lastAccessCheckError=str(exc)[:180])
+        if pilot.blocked:s.update(holdReason='http-denied',deniedResponses=pilot.blocked,holdAt=STAMP)
+        print('RFEP: accés encara no verificat:',type(exc).__name__,str(exc)[:160],flush=True)
+    finally:
+        s['ancillaryFailures']=pilot.ancillary_failures[-100:]
+        write('auto-estat',s)
+
 if __name__=='__main__':
-    a=argparse.ArgumentParser();a.add_argument('action',choices=['gate','run','validate','decision']);a.add_argument('--mode',default='continue');a.add_argument('--restored',action='store_true');args=a.parse_args()
+    a=argparse.ArgumentParser();a.add_argument('action',choices=['gate','run','validate','decision','check-access']);a.add_argument('--mode',default='continue');a.add_argument('--restored',action='store_true');args=a.parse_args()
     if args.action=='gate':gate(args.mode,args.restored)
     elif args.action=='run':asyncio.run(run())
+    elif args.action=='check-access':asyncio.run(check_access())
     elif args.action=='validate':valid_snapshot(docs());print('RFEP snapshot validated')
     else:
         s=state()

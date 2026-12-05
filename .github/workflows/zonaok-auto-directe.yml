@@ -193,3 +193,5 @@ jobs:
             diagnostic-duplicats-directe.json
 
       # El cron de 10 minuts i el supervisor recuperen el cicle; no es reserva el bloqueig esperant ni es crea una cadena de reintents.
+
+# Represa de tots els processos autoritzada: conservar En directe HC actiu.

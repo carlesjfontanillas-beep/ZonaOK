@@ -8,8 +8,8 @@ from zonaok_live_finals import recent_acta_final,read_targets
 from zonaok_push_rfep import gate as he_push_gate
 
 WORKFLOWS={
- 'zonaok-push-events.yml':['test_scenario=scheduled_now'],
  'zonaok-auto-directe.yml':['scope=fast','publish=true'],
+ 'zonaok-push-events.yml':['test_scenario=scheduled_now'],
  'zonaok-actes-live.yml':[],
  'zonaok-classificacions-auto.yml':['scope=live','publish=true'],
  'zonaok-auto-agenda.yml':['scope=daily','publish=true'],
@@ -62,7 +62,7 @@ def decide(workflow,runs,now,due=False):
         delay=(120,300,600,900)[min(consecutive-1,3)]
         if age_seconds(latest,now)<delay:return None,f'pausa de reintent {delay}s'
         return retry_args(workflow,latest),f'error {latest["databaseId"]}, nou cicle després de {delay}s'
-    interval=1800 if workflow=='zonaok-auto-actes.yml' else 600 if workflow in ('zonaok-actes-live.yml','zonaok-classificacions-auto.yml') else 300
+    interval=1800 if workflow=='zonaok-auto-actes.yml' else 600 if workflow in ('zonaok-auto-directe.yml','zonaok-actes-live.yml','zonaok-classificacions-auto.yml') else 300
     if due and (not latest or cadence_age_seconds(latest,now)>=interval):
         return WORKFLOWS[workflow],'cicle previst no activat'
     return None,'sense error pendent'
