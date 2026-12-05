@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-05T14:50:56.905927+00:00",
+  "capturedAt": "2026-12-05T15:04:05.353034+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -12458,8 +12458,8 @@
       "category": "INFANTIL",
       "competition": "INFANTIL OR",
       "leagueId": "4786",
-      "capturedAt": "2026-12-05T13:46:35.071090+00:00",
-      "standingsAt": "2026-12-05T13:46:35.071090+00:00",
+      "capturedAt": "2026-12-05T15:04:05.353034+00:00",
+      "standingsAt": "2026-12-05T15:04:05.353034+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=clasificaciones",
       "standings": [
         {
@@ -12467,20 +12467,20 @@
           "team": "CH CALDES RECAM LÀSER B",
           "teamId": "11984",
           "teamLogo": "/fecapa/images/logos_clubes/237.png",
-          "played": "10",
-          "points": "25",
-          "gf": "40",
+          "played": "11",
+          "points": "28",
+          "gf": "43",
           "ga": "17",
-          "difference": "23",
+          "difference": "26",
           "stats": {
-            "PTS": "25",
-            "PJ": "10",
-            "PG": "8",
+            "PTS": "28",
+            "PJ": "11",
+            "PG": "9",
             "PE": "1",
             "PP": "1",
-            "GF": "40",
+            "GF": "43",
             "GC": "17",
-            "DIF": "23"
+            "DIF": "26"
           },
           "shortTeam": "CHCB",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -12582,20 +12582,20 @@
           "team": "JOIERIA MONER SANT RAMON B",
           "teamId": "12153",
           "teamLogo": "/fecapa/images/logos_clubes/289.png",
-          "played": "10",
+          "played": "11",
           "points": "9",
           "gf": "22",
-          "ga": "41",
-          "difference": "-19",
+          "ga": "44",
+          "difference": "-22",
           "stats": {
             "PTS": "9",
-            "PJ": "10",
+            "PJ": "11",
             "PG": "3",
             "PE": "0",
-            "PP": "7",
+            "PP": "8",
             "GF": "22",
-            "GC": "41",
-            "DIF": "-19"
+            "GC": "44",
+            "DIF": "-22"
           },
           "shortTeam": "PSRB",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -31056,8 +31056,8 @@
       "competition": "TARRAGONA BENJAMÍ",
       "leagueId": "4818",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4818&vista=clasificaciones",
-      "capturedAt": "2026-12-05T13:46:35.071090+00:00",
-      "standingsAt": "2026-12-05T13:46:35.071090+00:00",
+      "capturedAt": "2026-12-05T15:04:05.353034+00:00",
+      "standingsAt": "2026-12-05T15:04:05.353034+00:00",
       "standings": [
         {
           "pos": "1",
@@ -31271,19 +31271,19 @@
           "team": "CLUB HOQUEI VILA-SECA A",
           "teamId": "11756",
           "teamLogo": "/fecapa/images/logos_clubes/334.png",
-          "played": "9",
-          "points": "9",
-          "gf": "40",
-          "ga": "43",
+          "played": "10",
+          "points": "10",
+          "gf": "45",
+          "ga": "48",
           "difference": "-3",
           "stats": {
-            "PTS": "9",
-            "PJ": "9",
+            "PTS": "10",
+            "PJ": "10",
             "PG": "3",
-            "PE": "0",
+            "PE": "1",
             "PP": "6",
-            "GF": "40",
-            "GC": "43",
+            "GF": "45",
+            "GC": "48",
             "DIF": "-3"
           },
           "shortTeam": "HVSA",
@@ -31291,6 +31291,29 @@
         },
         {
           "pos": "11",
+          "team": "CP RIUDOMS D",
+          "teamId": "12566",
+          "teamLogo": "/fecapa/images/logos_clubes/330_4.png",
+          "played": "9",
+          "points": "9",
+          "gf": "34",
+          "ga": "50",
+          "difference": "-16",
+          "stats": {
+            "PTS": "9",
+            "PJ": "9",
+            "PG": "3",
+            "PE": "0",
+            "PP": "6",
+            "GF": "34",
+            "GC": "50",
+            "DIF": "-16"
+          },
+          "shortTeam": "PR D",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "12",
           "team": "CAMBRILS CH",
           "teamId": "12309",
           "teamLogo": "/fecapa/images/logos_clubes/323.png",
@@ -31313,46 +31336,23 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "12",
-          "team": "CP RIUDOMS D",
-          "teamId": "12566",
-          "teamLogo": "/fecapa/images/logos_clubes/330_4.png",
-          "played": "8",
-          "points": "6",
-          "gf": "28",
-          "ga": "49",
-          "difference": "-21",
-          "stats": {
-            "PTS": "6",
-            "PJ": "8",
-            "PG": "2",
-            "PE": "0",
-            "PP": "6",
-            "GF": "28",
-            "GC": "49",
-            "DIF": "-21"
-          },
-          "shortTeam": "PR D",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
           "pos": "13",
           "team": "REUS DEPORTIU C C",
           "teamId": "12354",
           "teamLogo": "/fecapa/images/logos_clubes/328_2.png",
-          "played": "6",
-          "points": "3",
-          "gf": "25",
-          "ga": "48",
+          "played": "7",
+          "points": "4",
+          "gf": "30",
+          "ga": "53",
           "difference": "-23",
           "stats": {
-            "PTS": "3",
-            "PJ": "6",
+            "PTS": "4",
+            "PJ": "7",
             "PG": "1",
-            "PE": "0",
+            "PE": "1",
             "PP": "5",
-            "GF": "25",
-            "GC": "48",
+            "GF": "30",
+            "GC": "53",
             "DIF": "-23"
           },
           "shortTeam": "RDC",
@@ -31363,20 +31363,20 @@
           "team": "CLUB PATI CALAFELL C",
           "teamId": "12546",
           "teamLogo": "/fecapa/images/logos_clubes/322.png",
-          "played": "7",
+          "played": "8",
           "points": "3",
-          "gf": "16",
-          "ga": "43",
-          "difference": "-27",
+          "gf": "17",
+          "ga": "49",
+          "difference": "-32",
           "stats": {
             "PTS": "3",
-            "PJ": "7",
+            "PJ": "8",
             "PG": "1",
             "PE": "0",
-            "PP": "6",
-            "GF": "16",
-            "GC": "43",
-            "DIF": "-27"
+            "PP": "7",
+            "GF": "17",
+            "GC": "49",
+            "DIF": "-32"
           },
           "shortTeam": "CPCC",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -46964,14 +46964,14 @@
     {
       "leagueId": "4818",
       "group": "TARRAGONA BENJAMÍ",
-      "team": "CAMBRILS CH",
-      "shortTeam": "CCH"
+      "team": "CP RIUDOMS D",
+      "shortTeam": "PR D"
     },
     {
       "leagueId": "4818",
       "group": "TARRAGONA BENJAMÍ",
-      "team": "CP RIUDOMS D",
-      "shortTeam": "PR D"
+      "team": "CAMBRILS CH",
+      "shortTeam": "CCH"
     },
     {
       "leagueId": "4818",
