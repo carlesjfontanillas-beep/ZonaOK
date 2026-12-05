@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-05T14:53:35Z",
+  "updatedAt": "2026-12-05T14:55:00Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-05T07:32:05Z",
@@ -159618,9 +159618,9 @@
       "venue": "PAVELLO SANT JUST",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "151115",
+      "leagueId": "4782",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=calendar&partido=151115",
       "status": "FINAL",
       "round": "",
       "homeScore": 3,
@@ -159631,7 +159631,9 @@
       "directeUpdatedAt": "2026-12-05T14:53:32Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-05T14:53:32Z",
-      "finalDetectedAt": "2026-12-05T14:49:44Z"
+      "finalDetectedAt": "2026-12-05T14:49:44Z",
+      "actaCheckedAt": "2026-12-05T14:51:36.251345+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-12-05",
@@ -159722,9 +159724,9 @@
       "venue": "POLIESPORTIU MUNICIPAL LA NORIA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "159444",
+      "leagueId": "4802",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4802&vista=calendar&partido=159444",
       "status": "FINAL",
       "round": "",
       "homeScore": 1,
@@ -159735,7 +159737,9 @@
       "directeUpdatedAt": "2026-12-05T14:53:32Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-05T14:53:32Z",
-      "finalDetectedAt": "2026-12-05T14:49:44Z"
+      "finalDetectedAt": "2026-12-05T14:49:44Z",
+      "actaCheckedAt": "2026-12-05T14:51:36.259649+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-12-05",
@@ -285149,8 +285153,8 @@
   "stats": {
     "total": 12219,
     "withScores": 6553,
-    "withActaLinks": 6478,
-    "verifiedActes": 6391
+    "withActaLinks": 6480,
+    "verifiedActes": 6393
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-05T14:07:16Z",
+  "generatedAt": "2026-12-05T14:55:03Z",
   "source": "FECAPA-PLAYWRIGHT",
   "fixtures": [
     {
@@ -58297,6 +58297,15 @@
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=calendar&partido=159221"
     },
     {
+      "league": "4782",
+      "id": "151115",
+      "iso": "2026-12-05",
+      "time": "13:45",
+      "home": "INNOAESTHETICS HC SANT JUST",
+      "away": "CP CONGRÉS A",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=calendar&partido=151115"
+    },
+    {
       "league": "4784",
       "id": "151393",
       "iso": "2026-12-05",
@@ -58304,6 +58313,15 @@
       "home": "CP CONGRÉS B",
       "away": "CLUB PATÍ MONJOS A",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151393"
+    },
+    {
+      "league": "4802",
+      "id": "159444",
+      "iso": "2026-12-05",
+      "time": "14:30",
+      "home": "FARNERS",
+      "away": "FENIE ENERGIA CERDANYOLA CCH B",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4802&vista=calendar&partido=159444"
     }
   ]
 }
