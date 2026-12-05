@@ -127,7 +127,7 @@ def select_pending_leagues(league_ids,priority,checks,territorial,base_pending,u
     order=lambda l:(checks.get(l,""),-priority.get(l,0),int(l))
     preferred=sorted(priority,key=order)
     fallback=sorted(set(league_ids)-set(preferred),key=order)
-    selected=(preferred+fallback)[:limit]
+    selected=(preferred+fallback if unresolved or not preferred else preferred)[:limit]
     if unresolved and fallback and not any(l in fallback for l in selected):
         selected[-1]=fallback[0]
     if base_pending and territorial and not any(l in territorial for l in selected):
@@ -138,7 +138,7 @@ def select_pending_leagues(league_ids,priority,checks,territorial,base_pending,u
 def explicitly_administrative(row):
     # A preview link or a 10-0 score alone proves nothing.
     status=norm(row.get("status"))
-    return bool(re.search(r"\\b(?:NO DISPUTAT|NO DISPUTADO|NO JUGAT|NO JUGADO|INCOMPAREIXENCA|INCOMPARECENCIA|RESULTAT ADMINISTRATIU|RESULTADO ADMINISTRATIVO)\\b",status))
+    return bool(re.search(r"\b(?:NO DISPUTAT|NO DISPUTADO|NO JUGAT|NO JUGADO|INCOMPAREIXENCA|INCOMPARECENCIA|RESULTAT ADMINISTRATIU|RESULTADO ADMINISTRATIVO)\b",status,re.I))
 
 def record_administrative(rows,raw):
     if not explicitly_administrative(raw) or raw.get("actaUrl") or not score_tuple(raw):
@@ -240,8 +240,8 @@ async def discover(doc,state):
                     accepted_ids={ids(r) for r in accepted}
                     administrative_ids=set()
                     for raw in data["rows"]:
-                        if ids(raw) in accepted_ids and explicitly_administrative(raw) and not raw.get("actaUrl"):
-                            if record_administrative(rows,raw):report["administrative"]=report.get("administrative",0)+1
+                        if ids(raw) in accepted_ids and record_administrative(rows,raw):
+                            report["administrative"]=report.get("administrative",0)+1
                             administrative_ids.add(ids(raw))
                     n=sum(attach(rows,r) for r in accepted if ids(r) not in administrative_ids and (WINDOW_NAME=='live' or requires_acta(r)))
                     report["calendarIDs"]+=n
