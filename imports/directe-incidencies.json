@@ -1,289 +1,85 @@
 {
   "new": 0,
-  "updated": 207,
-  "unmatched": 7,
+  "updated": 215,
+  "unmatched": 0,
   "ambiguousOrInvalid": 0,
   "unchanged": 0,
-  "unmatchedDetails": [
+  "unmatchedDetails": [],
+  "stateRegistered": 7,
+  "stateRegistrationDetails": [
     {
-      "reason": "no_unique_fixture",
-      "fecapa": {
-        "iso": "2026-12-05",
-        "time": "18:30",
-        "competition": "OK LIGA IBERDROLA",
-        "home": "CPF",
-        "away": "CHM",
-        "homeScore": 3,
-        "awayScore": 1,
-        "homeLogo": "",
-        "awayLogo": "",
-        "leagueId": "",
-        "matchId": "",
-        "status": "PERIOD 2"
-      },
-      "sameTimeCandidates": []
+      "iso": "2026-12-05",
+      "time": "18:30",
+      "competition": "OK LIGA IBERDROLA",
+      "home": "CPF",
+      "away": "CHM",
+      "homeScore": 3,
+      "awayScore": 1,
+      "identityPending": []
     },
     {
-      "reason": "no_unique_fixture",
-      "fecapa": {
-        "iso": "2026-12-05",
-        "time": "19:00",
-        "competition": "OK LIGA IBERDROLA",
-        "home": "CPVS",
-        "away": "CPV",
-        "homeScore": 2,
-        "awayScore": 0,
-        "homeLogo": "",
-        "awayLogo": "",
-        "leagueId": "",
-        "matchId": "",
-        "status": "PERIOD 2"
-      },
-      "sameTimeCandidates": [
-        {
-          "iso": "2026-12-05",
-          "time": "19:00",
-          "competition": "1ª CATALANA GRUP B",
-          "home": "AUTO VIGATANA PATÍ VIC",
-          "away": "CLUB PATÍ MONJOS PANSALUD",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-05",
-          "time": "19:00",
-          "competition": "3ª CATALANA GRUP B",
-          "home": "CH NAVARCLES",
-          "away": "RIBES CP A A",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-05",
-          "time": "19:00",
-          "competition": "3ª CATALANA GRUP B",
-          "home": "HOQUEI CASAL ESPLUGA",
-          "away": "CLUB PATI TORRELLES A",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-05",
-          "time": "19:00",
-          "competition": "INFANTIL OR 10",
-          "home": "HOQUEI CLUB CASTELLAR A A",
-          "away": "MOLLET HC A",
-          "leagueId": "",
-          "matchId": ""
-        }
+      "iso": "2026-12-05",
+      "time": "19:00",
+      "competition": "OK LIGA IBERDROLA",
+      "home": "CPVS",
+      "away": "CPV",
+      "homeScore": 6,
+      "awayScore": 0,
+      "identityPending": []
+    },
+    {
+      "iso": "2026-12-05",
+      "time": "19:00",
+      "competition": "OK LIGA MASCULINA",
+      "home": "HCL",
+      "away": "CPV",
+      "homeScore": 6,
+      "awayScore": 1,
+      "identityPending": [
+        "away"
       ]
     },
     {
-      "reason": "no_unique_fixture",
-      "fecapa": {
-        "iso": "2026-12-05",
-        "time": "19:00",
-        "competition": "OK LIGA MASCULINA",
-        "home": "HCL",
-        "away": "CPV",
-        "homeScore": 2,
-        "awayScore": 0,
-        "homeLogo": "",
-        "awayLogo": "",
-        "leagueId": "",
-        "matchId": "",
-        "status": "PERIOD 2"
-      },
-      "sameTimeCandidates": [
-        {
-          "iso": "2026-12-05",
-          "time": "19:00",
-          "competition": "1ª CATALANA GRUP B",
-          "home": "AUTO VIGATANA PATÍ VIC",
-          "away": "CLUB PATÍ MONJOS PANSALUD",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-05",
-          "time": "19:00",
-          "competition": "3ª CATALANA GRUP B",
-          "home": "CH NAVARCLES",
-          "away": "RIBES CP A A",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-05",
-          "time": "19:00",
-          "competition": "3ª CATALANA GRUP B",
-          "home": "HOQUEI CASAL ESPLUGA",
-          "away": "CLUB PATI TORRELLES A",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-05",
-          "time": "19:00",
-          "competition": "INFANTIL OR 10",
-          "home": "HOQUEI CLUB CASTELLAR A A",
-          "away": "MOLLET HC A",
-          "leagueId": "",
-          "matchId": ""
-        }
-      ]
+      "iso": "2026-12-05",
+      "time": "19:00",
+      "competition": "OK LIGA MASCULINA",
+      "home": "RIV",
+      "away": "LLO",
+      "homeScore": 2,
+      "awayScore": 2,
+      "identityPending": []
     },
     {
-      "reason": "no_unique_fixture",
-      "fecapa": {
-        "iso": "2026-12-05",
-        "time": "19:00",
-        "competition": "OK LIGA MASCULINA",
-        "home": "RIV",
-        "away": "LLO",
-        "homeScore": 2,
-        "awayScore": 0,
-        "homeLogo": "",
-        "awayLogo": "",
-        "leagueId": "",
-        "matchId": "",
-        "status": "PERIOD 2"
-      },
-      "sameTimeCandidates": [
-        {
-          "iso": "2026-12-05",
-          "time": "19:00",
-          "competition": "1ª CATALANA GRUP B",
-          "home": "AUTO VIGATANA PATÍ VIC",
-          "away": "CLUB PATÍ MONJOS PANSALUD",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-05",
-          "time": "19:00",
-          "competition": "3ª CATALANA GRUP B",
-          "home": "CH NAVARCLES",
-          "away": "RIBES CP A A",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-05",
-          "time": "19:00",
-          "competition": "3ª CATALANA GRUP B",
-          "home": "HOQUEI CASAL ESPLUGA",
-          "away": "CLUB PATI TORRELLES A",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-05",
-          "time": "19:00",
-          "competition": "INFANTIL OR 10",
-          "home": "HOQUEI CLUB CASTELLAR A A",
-          "away": "MOLLET HC A",
-          "leagueId": "",
-          "matchId": ""
-        }
-      ]
+      "iso": "2026-12-05",
+      "time": "19:30",
+      "competition": "OK LIGA PLATA NORTE",
+      "home": "REUS",
+      "away": "CPT",
+      "homeScore": 5,
+      "awayScore": 4,
+      "identityPending": []
     },
     {
-      "reason": "no_unique_fixture",
-      "fecapa": {
-        "iso": "2026-12-05",
-        "time": "19:30",
-        "competition": "OK LIGA PLATA NORTE",
-        "home": "REUS",
-        "away": "CPT",
-        "homeScore": 2,
-        "awayScore": 1,
-        "homeLogo": "",
-        "awayLogo": "",
-        "leagueId": "",
-        "matchId": "",
-        "status": "PERIOD 1"
-      },
-      "sameTimeCandidates": [
-        {
-          "iso": "2026-12-05",
-          "time": "19:30",
-          "competition": "3ª CATALANA GRUP A",
-          "home": "CLUB PATÍ BREDA A",
-          "away": "AUTO VIGATANA PATÍ VIC A",
-          "leagueId": "",
-          "matchId": ""
-        }
-      ]
+      "iso": "2026-12-05",
+      "time": "19:45",
+      "competition": "OK LIGA IBERDROLA",
+      "home": "PHSC",
+      "away": "BIR",
+      "homeScore": 0,
+      "awayScore": 2,
+      "identityPending": []
     },
     {
-      "reason": "no_unique_fixture",
-      "fecapa": {
-        "iso": "2026-12-05",
-        "time": "19:45",
-        "competition": "OK LIGA IBERDROLA",
-        "home": "PHSC",
-        "away": "BIR",
-        "homeScore": 0,
-        "awayScore": 0,
-        "homeLogo": "",
-        "awayLogo": "",
-        "leagueId": "",
-        "matchId": "",
-        "status": "PERIOD 1"
-      },
-      "sameTimeCandidates": [
-        {
-          "iso": "2026-12-05",
-          "time": "19:45",
-          "competition": "NACIONAL CATALANA MASCULINA",
-          "home": "CLUB HOQUEI CADÍ",
-          "away": "HOQUEI CLUB RIPOLL",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-05",
-          "time": "19:45",
-          "competition": "NACIONAL CATALANA MASCULINA",
-          "home": "LLEIDANET ALPICAT",
-          "away": "GIRONA CLUB HOQUEI",
-          "leagueId": "",
-          "matchId": ""
-        }
-      ]
-    },
-    {
-      "reason": "no_unique_fixture",
-      "fecapa": {
-        "iso": "2026-12-05",
-        "time": "20:00",
-        "competition": "OK LIGA MASCULINA",
-        "home": "SHUM",
-        "away": "CPC",
-        "homeScore": null,
-        "awayScore": null,
-        "homeLogo": "",
-        "awayLogo": "",
-        "leagueId": "",
-        "matchId": "",
-        "status": "NOT STARTED"
-      },
-      "sameTimeCandidates": [
-        {
-          "iso": "2026-12-05",
-          "time": "20:00",
-          "competition": "1ª CATALANA GRUP A",
-          "home": "MARTINELIA MANLLEU",
-          "away": "ANDBANK- ANDORRA HOQUEI CLUB",
-          "leagueId": "",
-          "matchId": ""
-        }
-      ]
+      "iso": "2026-12-05",
+      "time": "20:00",
+      "competition": "OK LIGA MASCULINA",
+      "home": "SHUM",
+      "away": "CPC",
+      "homeScore": 0,
+      "awayScore": 4,
+      "identityPending": []
     }
   ],
-  "stateRegistered": 0,
-  "stateRegistrationDetails": [],
-  "legacyActes": 6493,
-  "resultsLast7Days": 823
+  "legacyActes": 6507,
+  "resultsLast7Days": 843
 }
