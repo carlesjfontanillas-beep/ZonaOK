@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "enabled": false,
+  "enabled": true,
   "returnAfterSeconds": 60,
   "campaigns": [
     {
@@ -8,7 +8,7 @@
       "startsAt": null,
       "endsAt": null,
       "id": "benvinguda-1",
-      "opening": 1,
+      "opening": 3,
       "kind": "welcome",
       "title": "Com funciona?",
       "message": "Personalitza ZonaOK en tres passos.",
@@ -25,17 +25,61 @@
         },
         {
           "icon": "layers",
-          "title": "Tot el hoquei català",
-          "message": "La informació de FECAPA, ordenada i classificada al teu gust."
+          "title": "Tot l’hoquei català i estatal",
+          "message": "La informació de FECAPA i RFEP, ordenada i classificada al teu gust."
         }
       ],
-      "dismissText": "Entesos!"
+      "dismissText": "Entesos!",
+      "buttonText": "Anar a Favorits",
+      "buttonUrl": "favorits.html"
     },
     {
       "enabled": true,
       "startsAt": null,
       "endsAt": null,
+      "id": "ajuda-5",
+      "kind": "help",
+      "dismissText": "Entesos!",
+      "opening": 5,
+      "title": "Sabies que pots filtrar els partits?",
+      "message": "Amb HC podràs veure els partits d’hoquei a Catalunya i amb HE els de tot l’Estat. Amb Totes, veuràs les dues federacions.",
+      "icon": "layers",
+      "buttonText": "Veure els partits",
+      "buttonUrl": "index.html?tab=resultats"
+    },
+    {
+      "enabled": true,
+      "startsAt": null,
+      "endsAt": null,
+      "id": "ajuda-10",
+      "kind": "help",
+      "dismissText": "Entesos!",
       "opening": 10,
+      "title": "Activa les notificacions!",
+      "message": "Ja has afegit els teus clubs, equips i jugadors a Favorits? Ara toca activar les notificacions. Clica la campana i marca allò de què vols que t’informem.",
+      "icon": "star",
+      "buttonText": "Configurar notificacions",
+      "buttonUrl": "notificacions.html"
+    },
+    {
+      "enabled": true,
+      "startsAt": null,
+      "endsAt": null,
+      "id": "ajuda-20",
+      "kind": "help",
+      "dismissText": "Entesos!",
+      "opening": 20,
+      "title": "Planifica les teves setmanes",
+      "message": "Has vist que lliscant el dit pots veure els partits de la setmana anterior o posterior?",
+      "icon": "phone",
+      "buttonText": "Anar a la setmana de partits",
+      "buttonUrl": "index.html"
+    },
+    {
+      "enabled": true,
+      "startsAt": null,
+      "endsAt": null,
+      "opening": 25,
       "title": "T’agrada ZonaOK?",
       "message": "Si vols, ajuda’ns a fer-la créixer.",
       "id": "suport-10",
@@ -47,7 +91,35 @@
       "enabled": true,
       "startsAt": null,
       "endsAt": null,
-      "opening": 25,
+      "id": "ajuda-30",
+      "kind": "help",
+      "dismissText": "Entesos!",
+      "opening": 30,
+      "title": "Tota la informació del partit",
+      "message": "Consultant un partit pots accedir a l’acta, a les fitxes dels jugadors, a les classificacions i als rànquings, quan la informació està disponible.",
+      "icon": "layers",
+      "buttonText": "Consultar partits",
+      "buttonUrl": "index.html?tab=resultats"
+    },
+    {
+      "enabled": true,
+      "startsAt": null,
+      "endsAt": null,
+      "id": "ajuda-40",
+      "kind": "help",
+      "dismissText": "Entesos!",
+      "opening": 40,
+      "title": "També pensem en els porters!",
+      "message": "Has vist els rànquings de golejadors i de porters? Nosaltres no ens oblidem dels porters!",
+      "icon": "star",
+      "buttonText": "Consultar jugadors i rànquings",
+      "buttonUrl": "jugadors.html"
+    },
+    {
+      "enabled": true,
+      "startsAt": null,
+      "endsAt": null,
+      "opening": 50,
       "title": "Veiem que t’agrada!",
       "message": "Gràcies per fer servir ZonaOK. Ens vols ajudar?",
       "id": "suport-25",
@@ -59,7 +131,7 @@
       "enabled": true,
       "startsAt": null,
       "endsAt": null,
-      "opening": 50,
+      "opening": 100,
       "title": "Gràcies per fer servir ZonaOK!",
       "message": "Ens vols ajudar a continuar?",
       "id": "suport-50",
