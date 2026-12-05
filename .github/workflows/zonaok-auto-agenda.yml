@@ -59,24 +59,23 @@ jobs:
           python-version: '3.12'
       - name: Decidir si toca importar segons l'horari Europe/Madrid
         id: schedule_gate
-        if: ${{ github.event_name == 'schedule' }}
         env:
-          GITHUB_EVENT_SCHEDULE: ${{ github.event.schedule }}
+          GITHUB_EVENT_SCHEDULE: ${{ github.event.schedule || '0 5 * * *' }}
         run: python scripts/zonaok_schedule_gate.py --mode agenda
 
       - name: Instal·lar Playwright + WebKit
-        if: ${{ github.event_name != 'schedule' || steps.schedule_gate.outputs.run == 'true' }}
+        if: ${{ steps.schedule_gate.outputs.run == 'true' }}
         shell: bash
         run: |
           set -euo pipefail
           python -m pip install 'playwright>=1.55,<2' 'jsonschema>=4.23,<5'
           python -m playwright install --with-deps webkit
       - name: Proves de fusió conservadora
-        if: ${{ github.event_name != 'schedule' || steps.schedule_gate.outputs.run == 'true' }}
+        if: ${{ steps.schedule_gate.outputs.run == 'true' }}
         shell: bash
         run: python -m unittest discover -s tests -p 'test_*.py' -v
       - name: Capturar agenda a FECAPA amb navegador real
-        if: ${{ github.event_name != 'schedule' || steps.schedule_gate.outputs.run == 'true' }}
+        if: ${{ steps.schedule_gate.outputs.run == 'true' }}
         shell: bash
         env:
           LIMIT: ${{ inputs.limit || '20' }}
@@ -92,7 +91,7 @@ jobs:
               --capture captura-agenda-auto.json --report diagnostic-agenda-auto.json
           fi
       - name: Fusionar JSON únic i generar fitxers compatibles
-        if: ${{ github.event_name != 'schedule' || steps.schedule_gate.outputs.run == 'true' }}
+        if: ${{ steps.schedule_gate.outputs.run == 'true' }}
         shell: bash
         run: |
           set -euo pipefail
@@ -108,7 +107,7 @@ jobs:
             fi
           fi
       - name: Publicar només si l'usuari ho activa
-        if: ${{ (inputs.publish == true || github.event_name == 'schedule') && (github.event_name != 'schedule' || steps.schedule_gate.outputs.run == 'true') }}
+        if: ${{ (inputs.publish == true || github.event_name == 'schedule') && steps.schedule_gate.outputs.run == 'true' }}
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}

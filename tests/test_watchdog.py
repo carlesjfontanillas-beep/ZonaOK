@@ -8,9 +8,18 @@ def run(i=1,status='completed',conclusion='failure',age=1000,title=''):
     return {'databaseId':i,'status':status,'conclusion':conclusion,'updatedAt':(NOW-timedelta(seconds=age)).isoformat(),'displayTitle':title}
 class WatchdogTest(unittest.TestCase):
     def test_error_no_cap(self):
-        for workflow in ('zonaok-auto-directe.yml','zonaok-actes-live.yml','zonaok-auto-agenda.yml','jugadors-public.yml',PUSH):
+        for workflow in ('zonaok-auto-directe.yml','zonaok-actes-live.yml','jugadors-public.yml',PUSH):
             args,_=decide(workflow,[run(i) for i in range(10)],NOW)
             self.assertIsNotNone(args)
+    def test_agenda_night_only_even_after_failure(self):
+        workflow='zonaok-auto-agenda.yml'
+        self.assertIsNone(decide(workflow,[run()],NOW,True)[0])
+        self.assertIsNone(decide(workflow,[],NOW,True)[0])
+        night=datetime(2026,11,28,4,30,tzinfo=timezone.utc)
+        failed={**run(),'updatedAt':(night-timedelta(minutes=20)).isoformat()}
+        self.assertIsNotNone(decide(workflow,[failed],night,True)[0])
+        self.assertIsNone(decide(workflow,[dict(failed,status='pending')],night,True)[0])
+        self.assertIsNone(decide(workflow,[failed],night.replace(hour=5),True)[0])
     def test_no_duplicate_or_tight_loop(self):
         self.assertIsNone(decide('zonaok-auto-directe.yml',[run(status='in_progress')],NOW,True)[0])
         self.assertIsNone(decide('zonaok-actes-live.yml',[run(age=60)],NOW)[0])

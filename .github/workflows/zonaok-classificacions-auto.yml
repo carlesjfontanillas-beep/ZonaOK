@@ -7,6 +7,9 @@ on:
     paths:
       - '.github/workflows/zonaok-classificacions-auto.yml'
       - 'scripts/zonaok_classificacions_auto.py'
+      - 'scripts/zonaok_live_finals.py'
+      - 'tests/test_live_finals.py'
+      - 'tests/test_standings_blocks.py'
   workflow_dispatch:
     inputs:
       scope:

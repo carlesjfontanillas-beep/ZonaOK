@@ -59,6 +59,13 @@ class TestNewSchedule(unittest.TestCase):
             self.assertTrue(should_run("agenda","0 5 * * *",now,Path("nonexistent"))[0])
             self.assertTrue(should_run("push","0 6 * * *",now,Path("nonexistent"))[0])
 
+    def test_agenda_night_guard_on_delayed_and_manual_runs(self):
+        for month in (1,7):
+            for hour,minute,expected in [(4,59,False),(5,0,True),(5,59,True),(6,0,False),(10,0,False),(14,0,False)]:
+                now=datetime(2026,month,25,hour,minute,tzinfo=ZoneInfo('Europe/Madrid'))
+                for cron in ('0 5 * * *',''):
+                    self.assertEqual(should_run('agenda',cron,now,Path('nonexistent'))[0],expected)
+                self.assertFalse(should_run('agenda','0 9 * * *',now,Path('nonexistent'))[0])
     def test_push_windows_final_and_active(self):
         with tempfile.TemporaryDirectory() as tmp:
             p=Path(tmp)/"matches.json"

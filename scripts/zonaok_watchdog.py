@@ -3,7 +3,7 @@
 import json,re,subprocess,sys
 from datetime import datetime,timezone
 from pathlib import Path
-from zonaok_schedule_gate import directe_followup_count,push_window_count,read_matches,MADRID
+from zonaok_schedule_gate import directe_followup_count,push_window_count,read_matches,MADRID,agenda_window
 from zonaok_live_finals import recent_acta_final,read_targets
 from zonaok_push_rfep import gate as he_push_gate
 
@@ -47,6 +47,8 @@ def cadence_age_seconds(run,now):
     return age_seconds(run,now)
 
 def decide(workflow,runs,now,due=False):
+    if workflow=='zonaok-auto-agenda.yml' and not agenda_window(now):
+        return None,'Agenda TOTAL reservada a les 05 h'
     if any(r.get('status')!='completed' for r in runs):return None,'actiu o en cua'
     if workflow==PUSH:
         runs=[r for r in runs if retry_args(workflow,r) is not None]
@@ -98,11 +100,14 @@ def main():
         cap=json.loads(Path('imports/agenda-daily-report.json').read_text()).get('capturedAt')
         last=datetime.fromisoformat(cap.replace('Z','+00:00')).astimezone(MADRID)
         local=now.astimezone(MADRID)
-        agenda_due=local.hour>=5 and (last.date()!=local.date() or last.hour<5)
-    except (OSError,ValueError,TypeError,AttributeError):agenda_due=local.hour>=5
+        agenda_due=agenda_window(now) and (last.date()!=local.date() or last.hour<5)
+    except (OSError,ValueError,TypeError,AttributeError):agenda_due=agenda_window(now)
     errors=0
     due_map={'zonaok-auto-directe.yml':due_directe,PUSH:due_push,'zonaok-actes-live.yml':due_actes,'zonaok-classificacions-auto.yml':due_classificacions,'zonaok-auto-agenda.yml':agenda_due,'zonaok-auto-actes.yml':due_historic}
     for workflow in WORKFLOWS:
+        if workflow=='zonaok-auto-agenda.yml' and not agenda_window(now):
+            print(f'{workflow}: Agenda TOTAL reservada a les 05 h',flush=True)
+            continue
         if workflow=='zonaok-auto-actes.yml' and not historic_window:
             print(f'{workflow}: repàs històric reservat a la matinada',flush=True)
             continue

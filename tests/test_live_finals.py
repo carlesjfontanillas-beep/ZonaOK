@@ -22,7 +22,12 @@ class LiveFinals(unittest.TestCase):
         self.assertTrue(recent_acta_final(dict(r,status=''),clock))
         self.assertFalse(recent_acta_final(dict(r,status='EN JOC'),clock))
         self.assertFalse(recent_acta_final(dict(r,competition='OK LIGA PLATA SUR'),clock))
-        self.assertFalse(recent_acta_final(dict(r,iso='2026-11-26'),clock))
+        # Explicit finals are eligible for act recovery for seven calendar days.
+        self.assertTrue(recent_acta_final(dict(r,iso='2026-11-26'),clock))
+        self.assertTrue(recent_acta_final(dict(r,iso='2026-11-21'),clock))
+        self.assertFalse(recent_acta_final(dict(r,iso='2026-11-20'),clock))
+        self.assertFalse(recent_acta_final(dict(r,iso='2026-11-26',status=''),clock))
+        self.assertFalse(recent_acta_final(dict(r,iso='2026-11-26',actaState='administrative'),clock))
         self.assertFalse(recent_acta_final(dict(r,homeScore=None),clock))
     def test_nightly_includes_yesterday_even_if_acta_complete(self):
         clock=datetime(2026,11,30,3,tzinfo=timezone.utc)

@@ -171,10 +171,17 @@ def push_window_count(path: Path, now: datetime) -> int:
     return count
 
 
+def agenda_window(now: datetime) -> bool:
+    """Agenda TOTAL starts only between 05:00 and 06:00 Madrid time."""
+    return now.astimezone(MADRID).hour == 5
+
+
 def should_run(mode: str, cron: str, now: datetime, matches: Path) -> tuple[bool, str]:
     local = now.astimezone(MADRID)
-    if mode == "agenda" and cron == "0 5 * * *":
-        return True, "daily_agenda_05_madrid"
+    if mode == "agenda":
+        if not agenda_window(now):
+            return False, "agenda_outside_night_window"
+        return (True, "daily_agenda_05_madrid") if cron in ("0 5 * * *", "") else (False, "not_the_05_madrid_slot")
     if mode == "push":
         if cron == "0 6 * * *":
             return True, "daily_push_06_madrid"
@@ -186,10 +193,6 @@ def should_run(mode: str, cron: str, now: datetime, matches: Path) -> tuple[bool
             return True, "catalogue_unavailable_fail_open"
         count = push_window_count(matches, now)
         return bool(count), f"push_window:{count}"
-    if mode == "agenda":
-        expected = expected_local_hours(cron, now)
-        # Match the intended slot, not the actual minute: delayed jobs still run.
-        return (True,"daily_agenda_10_madrid") if 10 in expected else (False,"not_the_10_madrid_slot")
     if cron == DAILY_CRON:
         if mode != "directe":
             return False, "daily_rest_check_only_for_directe"
