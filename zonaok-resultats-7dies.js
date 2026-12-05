@@ -617,6 +617,8 @@
       body.zok-recent-mode #${ID} .zok-recent-filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:14px 0 7px}
       #${ID} .zok-recent-filters label{display:grid;gap:6px;font-size:12px;font-weight:850;color:#b9dbec}
       #${ID} .zok-recent-filters input{width:100%;min-width:0;padding:12px 8px;border:1px solid #7597b0;border-radius:11px;background:#183d5b;color:#fff;font:inherit;font-size:12px}
+      body main.app #${ID} .zok-recent-filters input{font-size:clamp(10px,2.8vw,12px)!important;font-weight:650!important;letter-spacing:0;padding-inline:7px!important}
+      body main.app #${ID} .zok-recent-filters input::placeholder{font-size:inherit!important}
       #${ID} .zok-recent-admin-filter{align-self:end;min-height:40px;padding:8px 10px;border:1px solid #7597b0;border-radius:11px;background:#183d5b;color:#fbc252;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
       #${ID} .zok-recent-admin-filter[aria-pressed=true]{background:#fbc252;color:#10283c;border-color:#fbc252}
       html:not(.zok-admin-device) #${ID} .zok-recent-admin-filter,#${ID} .zok-recent-admin-filter[hidden]{display:none!important}
