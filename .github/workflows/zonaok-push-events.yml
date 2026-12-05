@@ -579,6 +579,9 @@ jobs:
               rows[key]={'leagueId':key[0],'matchId':key[1],'validated':True,'fixture':f,'capturedAt':m['observedAt'],
                          'incidents':m['incidents'] or previous.get('incidents',[]),'homeScore':m['homeScore'],'awayScore':m['awayScore'],
                          'teamFouls':m.get('teamFouls') or previous.get('teamFouls',{}),'teamFoulsObservedAt':m['observedAt'],'matchStatus':m['matchStatus']}
+              rows[key]['startConfirmed']=True
+              started_at=previous.get('startDetectedAt') or (m['observedAt'] if m['matchStatus']=='EN JOC' else None)
+              if started_at: rows[key]['startDetectedAt']=started_at
               if m['matchStatus']=='FINAL': rows[key]['finalDetectedAt']=previous.get('finalDetectedAt') or m.get('finalDetectedAt') or m['observedAt']
               changed=True
               print('RFEP publicació:',key,len(rows[key]['incidents']),'incidències',m['matchStatus'])
