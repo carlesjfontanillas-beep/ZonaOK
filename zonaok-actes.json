@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-05T10:40:50Z",
+  "generatedAt": "2026-12-05T10:47:23Z",
   "source": "FECAPA-PLAYWRIGHT",
   "fixtures": [
     {
@@ -57821,6 +57821,15 @@
     },
     {
       "league": "4789",
+      "id": "152512",
+      "iso": "2026-12-05",
+      "time": "10:00",
+      "home": "JOIERIA MONER SANT RAMON A",
+      "away": "CP FOLGUEROLES A",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=152512"
+    },
+    {
+      "league": "4789",
       "id": "152568",
       "iso": "2026-12-05",
       "time": "10:00",
@@ -57874,6 +57883,15 @@
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=calendar&partido=151002"
     },
     {
+      "league": "4782",
+      "id": "151281",
+      "iso": "2026-12-05",
+      "time": "10:00",
+      "home": "MARTINELIA MANLLEU B",
+      "away": "CE NOIA FREIXENET B",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=calendar&partido=151281"
+    },
+    {
       "league": "4784",
       "id": "151394",
       "iso": "2026-12-05",
@@ -57890,6 +57908,15 @@
       "home": "CLUB PATÍ CENTELLES",
       "away": "CP CALDES B",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar&partido=150563"
+    },
+    {
+      "league": "4786",
+      "id": "152011",
+      "iso": "2026-12-05",
+      "time": "10:15",
+      "home": "CLUB HOQUEI SANTA PERPÈTUA A",
+      "away": "FENIE ENERGIA CERDANYOLA CCH A",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152011"
     }
   ]
 }
