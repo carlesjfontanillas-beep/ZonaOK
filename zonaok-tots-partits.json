@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-05T11:30:52Z",
+  "updatedAt": "2026-12-05T11:31:41Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-05T07:32:05Z",
@@ -158455,9 +158455,9 @@
       "venue": "CLUB D ESPORTS VENDRELL",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "151448",
+      "leagueId": "4784",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151448",
       "status": "FINAL",
       "round": "",
       "homeScore": 3,
@@ -158468,7 +158468,9 @@
       "directeUpdatedAt": "2026-12-05T11:30:48Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-05T11:30:48Z",
-      "finalDetectedAt": "2026-12-05T11:27:27Z"
+      "finalDetectedAt": "2026-12-05T11:27:27Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-05T11:29:02.104813+00:00"
     },
     {
       "iso": "2026-12-05",
@@ -158479,9 +158481,9 @@
       "venue": "PAVELLÓ MUNICIPAL SALVADOR BOADA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "150445",
+      "leagueId": "4785",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar&partido=150445",
       "status": "FINAL",
       "round": "",
       "homeScore": 3,
@@ -158492,7 +158494,9 @@
       "directeUpdatedAt": "2026-12-05T11:30:48Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-05T11:30:48Z",
-      "finalDetectedAt": "2026-12-05T11:17:46Z"
+      "finalDetectedAt": "2026-12-05T11:17:46Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-05T11:29:02.110258+00:00"
     },
     {
       "iso": "2026-12-05",
@@ -158503,9 +158507,9 @@
       "venue": "COMPLEX ESPORTIU DE LES COMES",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "159442",
+      "leagueId": "4802",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4802&vista=calendar&partido=159442",
       "status": "FINAL",
       "round": "",
       "homeScore": 4,
@@ -158516,7 +158520,9 @@
       "directeUpdatedAt": "2026-12-05T11:30:48Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-05T11:30:48Z",
-      "finalDetectedAt": "2026-12-05T11:17:46Z"
+      "finalDetectedAt": "2026-12-05T11:17:46Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-05T11:29:10.149553+00:00"
     },
     {
       "iso": "2026-12-05",
@@ -158574,9 +158580,9 @@
       "venue": "PAVELLO SANT JUST",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "159446",
+      "leagueId": "4802",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4802&vista=calendar&partido=159446",
       "status": "FINAL",
       "round": "",
       "homeScore": 5,
@@ -158587,7 +158593,9 @@
       "directeUpdatedAt": "2026-12-05T11:30:48Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-05T11:30:48Z",
-      "finalDetectedAt": "2026-12-05T11:27:27Z"
+      "finalDetectedAt": "2026-12-05T11:27:27Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-05T11:29:10.155375+00:00"
     },
     {
       "iso": "2026-12-05",
@@ -284951,8 +284959,8 @@
   "stats": {
     "total": 12218,
     "withScores": 6511,
-    "withActaLinks": 6435,
-    "verifiedActes": 6348
+    "withActaLinks": 6439,
+    "verifiedActes": 6352
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
