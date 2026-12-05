@@ -3,7 +3,42 @@
 (()=>{'use strict';
 const version='20261126-disseny1';
 function go(tab){if(tab==='players'){location.href='jugadors.html?v=20261201-classificacions-verificades2';return}const u=new URL('index.html',location.href);u.searchParams.set('v',version);if(tab!=='home')u.searchParams.set('tab',tab);location.href=u.href}
+function installClearFilters(){
+ const style=document.createElement('style');style.textContent=`
+ .zok-clear-field{position:relative;display:block;min-width:0;width:100%;flex:1}
+ .zok-suggest-wrap.zok-clear-field{position:relative}
+ .zok-clear-field>input[type=search]{padding-right:30px!important;box-sizing:border-box}
+ .zok-clear-field>input[type=search]::-webkit-search-cancel-button{display:none;-webkit-appearance:none}
+ .zok-clear-field>input[type=search]::-webkit-search-decoration{-webkit-appearance:none}
+ .zok-clear-field>button.zok-clear-filter{position:absolute!important;right:5px!important;top:21px!important;transform:translateY(-50%);display:grid;place-items:center;width:25px!important;height:25px!important;min-height:0!important;min-width:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:50%!important;background:#7597b044!important;color:#eaf5ff!important;font-size:19px!important;line-height:1!important;z-index:2;cursor:pointer;box-shadow:none!important}
+ .zok-clear-field>input:placeholder-shown~button.zok-clear-filter,.zok-clear-field>input:disabled~button.zok-clear-filter{display:none!important}
+ .zok-clear-field>input.zok-favorite-category-search{width:100%!important;margin:0!important}
+ .zok-clear-field.zok-clear-favorite{width:calc(100% - 24px);margin:10px 12px}
+ .zok-clear-field>input.zok-push-search{width:100%}
+ `;document.head.append(style);
+ const selector='input[type="search"]';
+ function attach(input){
+  if(input.dataset.zokClearReady)return;
+  input.dataset.zokClearReady='1';
+  let wrap=input.parentElement;
+  if(!wrap.classList.contains('zok-suggest-wrap')){
+   wrap=document.createElement('div');input.before(wrap);wrap.append(input);
+   if(input.classList.contains('zok-favorite-category-search'))wrap.classList.add('zok-clear-favorite');
+  }
+  wrap.classList.add('zok-clear-field');
+  const b=document.createElement('button');b.type='button';b.className='zok-clear-filter';b.textContent='×';b.title='Esborrar filtre';b.setAttribute('aria-label','Esborrar '+(input.getAttribute('aria-label')||input.placeholder||'filtre'));
+  b.addEventListener('pointerdown',e=>e.preventDefault());
+  b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();input.value='';input.dispatchEvent(new Event('input',{bubbles:true}));input.blur();});
+  input.after(b);
+  const position=()=>{if(input.isConnected&&b.isConnected)b.style.setProperty('top',(input.offsetTop+input.offsetHeight/2)+'px','important')};
+  if(typeof ResizeObserver!=='undefined'){const ro=new ResizeObserver(()=>{if(!input.isConnected){ro.disconnect();return}position()});ro.observe(input)}
+  position();
+ }
+ const scan=()=>document.querySelectorAll(selector).forEach(attach);
+ scan();new MutationObserver(records=>{for(const r of records)for(const n of r.addedNodes)if(n.nodeType===1){if(n.matches(selector))attach(n);n.querySelectorAll(selector).forEach(attach)}}).observe(document.body,{childList:true,subtree:true});
+}
 function mount(){
+ installClearFilters();
  const mast=document.querySelector('main.app > .mast');
  if(!mast)return;
  // En Resultats, els accessos de capçalera han de sortir del mode de resultats.
