@@ -449445,8 +449445,10 @@
     "4781|153664": {
       "status": "pending",
       "fingerprint": "[3,2,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153664\"]",
-      "checkedAt": "2026-12-04T02:35:17.824329+00:00",
-      "statsAttemptRevision": 4
+      "checkedAt": "2026-12-05T08:36:11.471658+00:00",
+      "statsAttemptRevision": 4,
+      "partial": false,
+      "incompleteReason": "summary_empty"
     },
     "4781|153843": {
       "status": "verified",
@@ -485281,6 +485283,22 @@
         }
       },
       "statsRevision": 4
+    },
+    "4804|158502": {
+      "status": "pending",
+      "fingerprint": "[0,10,\"final\",null,\"https://www.hoqueipatins.fecapa.cat/?liga=4804&vista=calendar&partido=158502\"]",
+      "checkedAt": "2026-12-05T08:35:30.844251+00:00",
+      "statsAttemptRevision": 4,
+      "partial": false,
+      "incompleteReason": "closure_unverified"
+    },
+    "4781|153841": {
+      "status": "pending",
+      "fingerprint": "[10,0,\"final\",null,\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153841\"]",
+      "checkedAt": "2026-12-05T08:35:30.844217+00:00",
+      "statsAttemptRevision": 4,
+      "partial": false,
+      "incompleteReason": "closure_unverified"
     }
   }
 }
