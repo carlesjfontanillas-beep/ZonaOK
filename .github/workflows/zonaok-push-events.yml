@@ -81,7 +81,7 @@ jobs:
           fi
       - name: Comprovar finestra de partits RFEP / HE
         id: gate_he
-        if: github.event_name == 'schedule' || github.event_name == 'push' || inputs.test_scenario == 'scheduled_now'
+        if: github.event_name == 'schedule' || github.event_name == 'push' || inputs.test_scenario == 'scheduled_now' || (inputs.test_scenario == 'production' && inputs.event_source == 'directe')
         env:
           EVENT: ${{ github.event_name }}
         run: |
@@ -89,11 +89,8 @@ jobs:
           if python -c 'import json,sys; sys.exit(0 if json.load(open("esp/auto-estat.json")).get("accessHold") else 1)'; then
             echo 'run=false' >> "$GITHUB_OUTPUT"
             echo 'reason=rfep_access_hold' >> "$GITHUB_OUTPUT"
-          elif [ "$EVENT" != push ]; then
-            python scripts/zonaok_push_rfep.py gate --agenda esp/agenda.json
           else
-            echo 'run=true' >> "$GITHUB_OUTPUT"
-            echo 'reason=rfep_data_or_code_updated' >> "$GITHUB_OUTPUT"
+            python scripts/zonaok_push_rfep.py gate --agenda esp/agenda.json
           fi
       - name: Evitar cercadors IDP duplicats quan ja no hi ha identificadors pendents
         id: gate_idp
@@ -488,6 +485,8 @@ jobs:
           from pathlib import Path
           d=json.loads(Path('he-incidents.json').read_text(encoding='utf-8'))
           for m in d.get('matches',[]):
+              for k in ('homeScore','awayScore','teamFouls'): m.pop(k,None)
+              if m.get('matchStatus')!='FINAL': m.pop('matchStatus',None)
               m['incidents']=[e for e in m.get('incidents',[]) if e.get('event') in {"goal","card","directFoul","penalty","timeout","disallowedGoal"}]
           Path('he-notify.json').write_text(json.dumps(d,ensure_ascii=False),encoding='utf-8')
           PY
@@ -540,7 +539,7 @@ jobs:
         timeout-minutes: 5
         run: |
           python scripts/zonaok_push_rfep.py capture-live --output "$RUNNER_TEMP/he-live.json"
-          python scripts/zonaok_push_rfep.py candidates --agenda esp/agenda.json --live "$RUNNER_TEMP/he-live.json" --output "$RUNNER_TEMP/he-selection.json"
+          python scripts/zonaok_push_rfep.py candidates --archive --agenda esp/agenda.json --live "$RUNNER_TEMP/he-live.json" --output "$RUNNER_TEMP/he-selection.json"
           python - <<'PY'
           import json, os
           from pathlib import Path
@@ -570,15 +569,25 @@ jobs:
                   if now-datetime.fromisoformat(r['capturedAt'].replace('Z','+00:00'))<timedelta(days=8 if r.get('finalDetectedAt') else 0.25):
                       rows[(r['leagueId'],r['matchId'])]=r
               except (ValueError,KeyError): pass
+          changed=False
           for m in packet.get('matches',[]):
               f=m['fixture'];key=(str(f['leagueId']),str(f['matchId']))
-              if m.get('source')!='RFEP' or (not m.get('incidents') and m.get('matchStatus')!='FINAL'): continue
+              if m.get('source')!='RFEP' or m.get('matchStatus') not in ('EN JOC','FINAL'): continue
+              if not all(type(m.get(k)) is int and m[k]>=0 for k in ('homeScore','awayScore')): continue
               previous=rows.get(key,{})
-              if previous.get('capturedAt','')>m['observedAt']: continue
-              rows[key]={'leagueId':key[0],'matchId':key[1],'validated':True,'capturedAt':m['observedAt'],'incidents':m['incidents'] or previous.get('incidents',[])}
-              final_at=previous.get('finalDetectedAt') or (m.get('finalDetectedAt') or m['observedAt'] if m.get('matchStatus')=='FINAL' else None)
-              if final_at: rows[key].update(matchStatus='FINAL',finalDetectedAt=final_at)
-          p.write_text(json.dumps({'source':'RFEP','capturedAt':now.isoformat(),'rows':list(rows.values())},ensure_ascii=False)+'\n')
+              if previous.get('capturedAt','')>m['observedAt'] or (previous.get('finalDetectedAt') and m['matchStatus']!='FINAL'): continue
+              rows[key]={'leagueId':key[0],'matchId':key[1],'validated':True,'fixture':f,'capturedAt':m['observedAt'],
+                         'incidents':m['incidents'] or previous.get('incidents',[]),'homeScore':m['homeScore'],'awayScore':m['awayScore'],
+                         'teamFouls':m.get('teamFouls') or previous.get('teamFouls',{}),'teamFoulsObservedAt':m['observedAt'],'matchStatus':m['matchStatus']}
+              if m['matchStatus']=='FINAL': rows[key]['finalDetectedAt']=previous.get('finalDetectedAt') or m.get('finalDetectedAt') or m['observedAt']
+              changed=True
+              print('RFEP publicació:',key,len(rows[key]['incidents']),'incidències',m['matchStatus'])
+          if changed:
+              p.write_text(json.dumps({'source':'RFEP','capturedAt':now.isoformat(),'rows':list(rows.values())},ensure_ascii=False)+'\n')
+          elif not p.exists():
+              p.write_text(json.dumps({'source':'RFEP','capturedAt':now.isoformat(),'rows':[]})+'\n')
+          else:
+              print('Cap lectura RFEP nova verificada; es conserva el registre.')
           PY
             git add esp/incidencies-directe.json
             if git diff --cached --quiet; then exit 0; fi
