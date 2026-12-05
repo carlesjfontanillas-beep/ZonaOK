@@ -129,13 +129,30 @@ def main():
             args,reason=decide(workflow,runs,now,due=due_map.get(workflow,False))
             print(f'{workflow}: {reason}',flush=True)
             if args is None:continue
-            # Recheck just before dispatch; never start a second push while one is active.
-            current=json.loads(gh('run','list','--workflow',workflow,'--branch','main','--limit','30','--json','status'))
-            if any(r.get('status')!='completed' for r in current):continue
+            # One recovery dispatch per supervisor pass. Do not amplify a busy
+            # import queue; scheduled work and persistent state retain pending data.
+            monitored=set(WORKFLOWS)|{'zonaok-he-auto.yml','zonaok-actes-live.yml','zonaok-actes-total.yml'}
+            active=[]
+            for status in ('in_progress','queued','pending','waiting','requested'):
+                current=json.loads(gh('run','list','--branch','main','--status',status,'--limit','100','--json','workflowName,name,status,databaseId'))
+                active.extend(r for r in current if r.get('name') in monitored or r.get('workflowName') in monitored or r.get('workflowName') in {
+                    'ZonaOK - avisos FECAPA',
+                    'ZonaOK - En directe TOTAL AUTO (Safari / WebKit)',
+                    'ZonaOK - Agenda TOTAL AUTO (Safari / WebKit)',
+                    'ZonaOK - Actes TOTAL AUTO (Safari / WebKit)',
+                    'ZonaOK - Actes i jugadors EN DIRECTE (Safari / WebKit)',
+                    'ZonaOK - Classificacions AUTO (Safari / WebKit)',
+                    'Importació automàtica de jugadors (Safari / WebKit)',
+                    'ZonaOK - HE actualitzacions AUTO (Safari / WebKit)',
+                })
+            if active:
+                print(f'{workflow}: cua comuna ocupada; recuperació ajornada ({len(active)} execucions)',flush=True)
+                break
             cmd=['workflow','run',workflow,'--ref','main']
             for a in args:cmd+=['-f',a]
             gh(*cmd)
-            print(f'{workflow}: reactivació sol·licitada',flush=True)
+            print(f'{workflow}: reactivació sol·licitada; un únic llançament per revisió',flush=True)
+            break
         except (subprocess.CalledProcessError,ValueError,KeyError) as e:
             errors+=1
             print(f'::warning::No es pot supervisar {workflow}: {type(e).__name__}',flush=True)
