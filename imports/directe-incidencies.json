@@ -1,100 +1,18 @@
 {
   "new": 0,
-  "updated": 173,
-  "unmatched": 2,
+  "updated": 198,
+  "unmatched": 1,
   "ambiguousOrInvalid": 0,
-  "unchanged": 0,
+  "unchanged": 1,
   "unmatchedDetails": [
     {
       "reason": "no_unique_fixture",
       "fecapa": {
         "iso": "2026-12-05",
-        "time": "16:00",
-        "competition": "OK LIGA PLATA NORTE",
-        "home": "BAR",
-        "away": "CDM",
-        "homeScore": 0,
-        "awayScore": 0,
-        "homeLogo": "",
-        "awayLogo": "",
-        "leagueId": "",
-        "matchId": "",
-        "status": "EN JOC"
-      },
-      "sameTimeCandidates": [
-        {
-          "iso": "2026-12-05",
-          "time": "16:00",
-          "competition": "ALEVÍ OR 10",
-          "home": "CHP SANT FELIU",
-          "away": "CLUB PATÍ VOLTREGÀ D",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-05",
-          "time": "16:00",
-          "competition": "ALEVÍ OR 7",
-          "home": "GEIEG B",
-          "away": "CLUB PATI CALAFELL B",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-05",
-          "time": "16:00",
-          "competition": "INFANTIL OR 3",
-          "home": "HOQUEI CLUB ALPICAT B",
-          "away": "HCSENTMENAT A",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-05",
-          "time": "16:00",
-          "competition": "JUVENIL OR 7",
-          "home": "UNIÓ ESPORTIVA D'HORTA B",
-          "away": "REUS DEPORTIU A A",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-05",
-          "time": "16:00",
-          "competition": "JUVENIL OR 9",
-          "home": "CLUB HOQUEI CADÍ",
-          "away": "CLUB PATI TORRELLES",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-05",
-          "time": "16:00",
-          "competition": "JUVENIL PLATA 4",
-          "home": "AUTO VIGATANA PATÍ VIC D",
-          "away": "CP BLANES B",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-05",
-          "time": "16:00",
-          "competition": "NACIONAL CATALANA FEMENINA",
-          "home": "CH CALDES RECAM LÀSER",
-          "away": "MARTINELIA MANLLEU",
-          "leagueId": "",
-          "matchId": ""
-        }
-      ]
-    },
-    {
-      "reason": "no_unique_fixture",
-      "fecapa": {
-        "iso": "2026-12-05",
-        "time": "16:10",
-        "competition": "OK LIGA MASCULINA",
-        "home": "REUS",
-        "away": "LLEI",
+        "time": "18:30",
+        "competition": "OK LIGA IBERDROLA",
+        "home": "CPF",
+        "away": "CHM",
         "homeScore": 0,
         "awayScore": 0,
         "homeLogo": "",
@@ -106,8 +24,29 @@
       "sameTimeCandidates": []
     }
   ],
-  "stateRegistered": 0,
-  "stateRegistrationDetails": [],
-  "legacyActes": 6485,
-  "resultsLast7Days": 778
+  "stateRegistered": 2,
+  "stateRegistrationDetails": [
+    {
+      "iso": "2026-12-05",
+      "time": "16:00",
+      "competition": "OK LIGA PLATA NORTE",
+      "home": "BAR",
+      "away": "CDM",
+      "homeScore": 6,
+      "awayScore": 3,
+      "identityPending": []
+    },
+    {
+      "iso": "2026-12-05",
+      "time": "16:10",
+      "competition": "OK LIGA MASCULINA",
+      "home": "REUS",
+      "away": "LLEI",
+      "homeScore": 5,
+      "awayScore": 0,
+      "identityPending": []
+    }
+  ],
+  "legacyActes": 6487,
+  "resultsLast7Days": 807
 }
