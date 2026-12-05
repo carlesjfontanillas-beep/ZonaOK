@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-05T10:30:13Z",
+  "updatedAt": "2026-12-05T10:32:19Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-05T07:32:05Z",
@@ -158138,9 +158138,9 @@
       "venue": "CLUB ESPORTIU NOIA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "152568",
+      "leagueId": "4789",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=152568",
       "status": "FINAL",
       "round": "",
       "homeScore": 14,
@@ -158151,7 +158151,9 @@
       "directeUpdatedAt": "2026-12-05T10:30:10Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-05T10:30:10Z",
-      "finalDetectedAt": "2026-12-05T10:23:35Z"
+      "finalDetectedAt": "2026-12-05T10:23:35Z",
+      "actaCheckedAt": "2026-12-05T10:29:03.063681+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-12-05",
@@ -158162,9 +158164,9 @@
       "venue": "MASIES DE VOLTREGA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "152626",
+      "leagueId": "4789",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=152626",
       "status": "FINAL",
       "round": "",
       "homeScore": 7,
@@ -158175,7 +158177,9 @@
       "directeUpdatedAt": "2026-12-05T10:30:10Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-05T10:30:10Z",
-      "finalDetectedAt": "2026-12-05T10:13:46Z"
+      "finalDetectedAt": "2026-12-05T10:13:46Z",
+      "actaCheckedAt": "2026-12-05T10:29:03.071600+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-12-05",
@@ -158262,9 +158266,9 @@
       "venue": "CAMPUS DE MUNDET UB",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "151002",
+      "leagueId": "4782",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=calendar&partido=151002",
       "status": "FINAL",
       "round": "",
       "homeScore": 12,
@@ -158275,7 +158279,9 @@
       "directeUpdatedAt": "2026-12-05T10:30:10Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-05T10:30:10Z",
-      "finalDetectedAt": "2026-12-05T10:23:35Z"
+      "finalDetectedAt": "2026-12-05T10:23:35Z",
+      "actaCheckedAt": "2026-12-05T10:28:53.937021+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-12-05",
@@ -158309,9 +158315,9 @@
       "venue": "POLIESPORTIU MUNICIPAL CAMP DEL FERRO",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "151394",
+      "leagueId": "4784",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151394",
       "status": "FINAL",
       "round": "",
       "homeScore": 2,
@@ -158322,7 +158328,9 @@
       "directeUpdatedAt": "2026-12-05T10:30:10Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-05T10:30:10Z",
-      "finalDetectedAt": "2026-12-05T10:23:35Z"
+      "finalDetectedAt": "2026-12-05T10:23:35Z",
+      "actaCheckedAt": "2026-12-05T10:28:53.945142+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-12-05",
@@ -284906,8 +284914,8 @@
   "stats": {
     "total": 12218,
     "withScores": 6498,
-    "withActaLinks": 6427,
-    "verifiedActes": 6340
+    "withActaLinks": 6431,
+    "verifiedActes": 6344
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
