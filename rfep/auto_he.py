@@ -283,8 +283,7 @@ async def run():
     if s.get('accessHold'):return
     original=pilot.observe
     def observe(res):
-        original(res);h=urlparse(res.url).hostname or ''
-        if res.status in (401,403,429,503) and (h=='sidgad.com' or h.endswith('.sidgad.com')):pilot.blocked.append({'host':h,'status':res.status})
+        original(res)
         if pilot.blocked:
             s.update(accessHold=True,holdReason='http-denied',deniedResponses=pilot.blocked,holdAt=STAMP)
             write('auto-estat',s)
@@ -324,6 +323,7 @@ async def run():
                 processed+=1
                 if not s.get('accessHold'):await asyncio.sleep(2)
         finally:await asyncio.wait_for(browser.close(),timeout=20)
+    s['ancillaryFailures']=pilot.ancillary_failures[-100:]
     s['lastBlockFinishedAt']=datetime.now(timezone.utc).isoformat();write('auto-estat',s)
     print(json.dumps({'processed':processed,'pending':len(s['pending']),'accessHold':s.get('accessHold'),'failed':len(s['failed'])},ensure_ascii=False))
 if __name__=='__main__':
