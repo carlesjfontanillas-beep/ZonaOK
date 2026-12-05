@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-05T10:23:38Z",
+  "updatedAt": "2026-12-05T10:26:15Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-05T07:32:05Z",
@@ -158063,9 +158063,9 @@
       "venue": "ESCOLA SANT MARTÍ ARENYS DE MUNT",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "159291",
+      "leagueId": "4791",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4791&vista=calendar&partido=159291",
       "status": "FINAL",
       "round": "",
       "homeScore": 5,
@@ -158076,7 +158076,9 @@
       "directeUpdatedAt": "2026-12-05T10:23:35Z",
       "lastAgendaAt": "2026-12-02T06:29:29Z",
       "lastDirecteAt": "2026-12-05T10:23:35Z",
-      "finalDetectedAt": "2026-12-05T10:20:26Z"
+      "finalDetectedAt": "2026-12-05T10:20:26Z",
+      "actaCheckedAt": "2026-12-05T10:22:34.267492+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-12-05",
@@ -158087,9 +158089,9 @@
       "venue": "PAVELLO MOLLET",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "159293",
+      "leagueId": "4791",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4791&vista=calendar&partido=159293",
       "status": "FINAL",
       "round": "",
       "homeScore": 1,
@@ -158100,7 +158102,9 @@
       "directeUpdatedAt": "2026-12-05T10:23:35Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-05T10:23:35Z",
-      "finalDetectedAt": "2026-12-05T10:17:11Z"
+      "finalDetectedAt": "2026-12-05T10:17:11Z",
+      "actaCheckedAt": "2026-12-05T10:22:42.717765+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-12-05",
@@ -158182,9 +158186,9 @@
       "venue": "PISTA LA CLOTA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "157575",
+      "leagueId": "4805",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4805&vista=calendar&partido=157575",
       "status": "FINAL",
       "round": "",
       "homeScore": 0,
@@ -158195,7 +158199,9 @@
       "directeUpdatedAt": "2026-12-05T10:23:35Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-05T10:23:35Z",
-      "finalDetectedAt": "2026-12-05T10:13:46Z"
+      "finalDetectedAt": "2026-12-05T10:13:46Z",
+      "actaCheckedAt": "2026-12-05T10:22:42.725655+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-12-05",
@@ -158230,9 +158236,9 @@
       "venue": "LA SALLE",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "151925",
+      "leagueId": "4786",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=151925",
       "status": "FINAL",
       "round": "",
       "homeScore": 1,
@@ -158243,7 +158249,9 @@
       "directeUpdatedAt": "2026-12-05T10:23:35Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-05T10:23:35Z",
-      "finalDetectedAt": "2026-12-05T10:17:11Z"
+      "finalDetectedAt": "2026-12-05T10:17:11Z",
+      "actaCheckedAt": "2026-12-05T10:22:34.254814+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-12-05",
@@ -284897,8 +284905,8 @@
   "stats": {
     "total": 12218,
     "withScores": 6498,
-    "withActaLinks": 6423,
-    "verifiedActes": 6336
+    "withActaLinks": 6427,
+    "verifiedActes": 6340
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
