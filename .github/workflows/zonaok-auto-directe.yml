@@ -83,6 +83,7 @@ jobs:
           python -m unittest discover -s tests -p 'test_push_plan.py' -v
           python -m unittest discover -s tests -p 'test_agenda_daily.py' -v
           # Inclou proves de recuperació conservadora dels calendaris territorials.
+      # Access denials of essential portal scripts stop capture without publishing.
       - name: Capturar directe a FECAPA amb navegador real
         if: ${{ github.event_name != 'schedule' || steps.schedule_gate.outputs.run == 'true' }}
         shell: bash

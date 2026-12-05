@@ -80,7 +80,10 @@ jobs:
           EVENT: ${{ github.event_name }}
           GITHUB_EVENT_SCHEDULE: ${{ github.event.schedule }}
         run: |
-          if [ "$EVENT" != schedule ]; then
+          if [ -f .github/zonaok-directe-only ] && [ "$EVENT" = push ]; then
+            echo 'run=false' >> "$GITHUB_OUTPUT"
+            echo 'reason=directe_only_recovery' >> "$GITHUB_OUTPUT"
+          elif [ "$EVENT" != schedule ]; then
             echo 'run=true' >> "$GITHUB_OUTPUT"
           else
             python scripts/zonaok_schedule_gate.py --mode push
@@ -92,7 +95,10 @@ jobs:
           EVENT: ${{ github.event_name }}
         run: |
           set -euo pipefail
-          if python -c 'import json,sys; sys.exit(0 if json.load(open("esp/auto-estat.json")).get("accessHold") else 1)'; then
+          if [ -f .github/zonaok-directe-only ] && [ "$EVENT" = push ]; then
+            echo 'run=false' >> "$GITHUB_OUTPUT"
+            echo 'reason=directe_only_recovery' >> "$GITHUB_OUTPUT"
+          elif python -c 'import json,sys; sys.exit(0 if json.load(open("esp/auto-estat.json")).get("accessHold") else 1)'; then
             echo 'run=false' >> "$GITHUB_OUTPUT"
             echo 'reason=rfep_access_hold' >> "$GITHUB_OUTPUT"
           else

@@ -998,11 +998,43 @@ async def territorial_category_captures(page, territory, previous=frozenset()):
             reports[label]={'status':type(exc).__name__,'exported':0}
     return rows,reports
 
+def directe_access_denials(diagnostic):
+    """Distinguish a refused essential portal resource from a slow selector.
+
+    Never attempt to work around an HTTP denial or mark an unverified capture
+    as successful. An unrelated image or stylesheet is not a data denial.
+    """
+    denied=[]
+    for item in diagnostic.get('networkEvidence',[]):
+        if item.get('kind')!='http' or item.get('status') not in (401,403,429):
+            continue
+        url=urlparse(item.get('url',''))
+        essential=(item.get('resource')=='document' and url.hostname in VALID_HOSTS)
+        essential |= (item.get('resource')=='script' and
+            url.hostname=='www.server2.sidgad.es' and
+            url.path in ('/new_portal/assets/js/sidgad-core.js',
+                         '/new_portal/assets/js/sidgad-router.js',
+                         '/new_portal/assets/js/sidgad-portada.js'))
+        if essential:
+            denied.append({'url':item['url'],'status':item['status']})
+    return denied
+
+
+def require_directe_access(diagnostic):
+    denied=directe_access_denials(diagnostic)
+    if denied:
+        diagnostic['accessDenied']=denied
+        diagnostic['publishSafe']=False
+        raise PermissionError('FECAPA: recurs essencial rebutjat HTTP '+str(denied[0]['status'])+
+                              '; captura aturada sense modificar resultats')
+
+
 async def collect_directe(ctx,args,diagnostic):
     page=await ctx.new_page()
     try:
         await page.goto(ROOT,wait_until='domcontentloaded',timeout=40000)
         await page_ready(page,'#sidgad-seccion-partidos',20000)
+        require_directe_access(diagnostic)
         # La pestanya En directe pot estar tancada; fem clic només si cal.
         if not await page.locator('#sidgad-seccion-partidos .sidgad-partido-fila').count():
             for name in ('EN DIRECTO','EN DIRECTE','DIRECTO'):
@@ -1014,6 +1046,7 @@ async def collect_directe(ctx,args,diagnostic):
         # verified read, never accept an empty or wrong season.
         data={}
         for attempt in range(3):
+            require_directe_access(diagnostic)
             season=page.locator('#sidgad-season-selector')
             try:
                 await season.wait_for(state='attached',timeout=12000)
@@ -1032,6 +1065,7 @@ async def collect_directe(ctx,args,diagnostic):
                     break
             except Exception as exc:
                 diagnostic['warnings'].append(f'Temporada, intent {attempt+1}: {type(exc).__name__}')
+            require_directe_access(diagnostic)
             if attempt<2:
                 await page.reload(wait_until='domcontentloaded',timeout=35000)
                 await page.wait_for_timeout(1500)

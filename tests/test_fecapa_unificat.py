@@ -15,6 +15,23 @@ def row(mid='151001', league='4789', home='BARÇA', away='CP SANT CELONI'):
             'status':'','venue':'Pista A'}
 
 
+class TestDirecteAccess(unittest.TestCase):
+    def test_denial_of_essential_script_stops_capture(self):
+        diagnostic={'networkEvidence':[{'kind':'http','status':403,'resource':'script',
+            'url':'https://www.server2.sidgad.es/new_portal/assets/js/sidgad-core.js'}]}
+        with self.assertRaises(PermissionError):
+            m.require_directe_access(diagnostic)
+        self.assertFalse(diagnostic['publishSafe'])
+        self.assertEqual(diagnostic['accessDenied'][0]['status'],403)
+
+    def test_nonessential_asset_or_normal_response_does_not_stop(self):
+        diagnostic={'networkEvidence':[
+            {'kind':'http','status':403,'resource':'image','url':'https://sidgad.cloud/logo.png'},
+            {'kind':'http','status':200,'resource':'script','url':'https://www.server2.sidgad.es/new_portal/assets/js/sidgad-core.js'}]}
+        m.require_directe_access(diagnostic)
+        self.assertEqual(m.directe_access_denials(diagnostic),[])
+
+
 class TestDirecteRecoveryWindow(unittest.TestCase):
     def test_previous_day_scores_recovered_after_four_am(self):
         from datetime import datetime
