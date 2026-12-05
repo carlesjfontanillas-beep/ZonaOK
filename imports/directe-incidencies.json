@@ -1,6 +1,6 @@
 {
   "new": 0,
-  "updated": 167,
+  "updated": 173,
   "unmatched": 2,
   "ambiguousOrInvalid": 0,
   "unchanged": 0,
@@ -13,13 +13,13 @@
         "competition": "OK LIGA PLATA NORTE",
         "home": "BAR",
         "away": "CDM",
-        "homeScore": null,
-        "awayScore": null,
+        "homeScore": 0,
+        "awayScore": 0,
         "homeLogo": "",
         "awayLogo": "",
         "leagueId": "",
         "matchId": "",
-        "status": "SIN COMENZAR"
+        "status": "EN JOC"
       },
       "sameTimeCandidates": [
         {
@@ -95,19 +95,19 @@
         "competition": "OK LIGA MASCULINA",
         "home": "REUS",
         "away": "LLEI",
-        "homeScore": null,
-        "awayScore": null,
+        "homeScore": 0,
+        "awayScore": 0,
         "homeLogo": "",
         "awayLogo": "",
         "leagueId": "",
         "matchId": "",
-        "status": "SIN COMENZAR"
+        "status": "EN JOC"
       },
       "sameTimeCandidates": []
     }
   ],
   "stateRegistered": 0,
   "stateRegistrationDetails": [],
-  "legacyActes": 6478,
-  "resultsLast7Days": 772
+  "legacyActes": 6485,
+  "resultsLast7Days": 778
 }
