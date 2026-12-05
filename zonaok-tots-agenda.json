@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-05T07:34:09Z",
+  "publishedAt": "2026-12-05T08:23:56Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "agenda",
   "rows": [
@@ -157200,9 +157200,9 @@
       "venue": "POLIESPORTIU MUNICIPAL LA NORIA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "153203",
+      "leagueId": "4781",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153203",
       "status": "FINAL",
       "round": "",
       "homeScore": 3,
@@ -157213,7 +157213,9 @@
       "directeUpdatedAt": "2026-12-05T01:56:47Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-05T01:56:47Z",
-      "finalDetectedAt": "2026-12-04T22:06:16Z"
+      "finalDetectedAt": "2026-12-04T22:06:16Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-05T08:22:08.555535+00:00"
     },
     {
       "iso": "2026-12-04",
@@ -157224,9 +157226,9 @@
       "venue": "PISTA POLIESPORTIVA MONJOS",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "153569",
+      "leagueId": "4781",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153569",
       "status": "FINAL",
       "round": "",
       "homeScore": 2,
@@ -157243,7 +157245,9 @@
         "proof": "unique-season-pair"
       },
       "finalDetectedAt": "2026-12-05T07:32:05Z",
-      "agendaRecoveredAt": "2026-12-05T07:32:05Z"
+      "agendaRecoveredAt": "2026-12-05T07:32:05Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-05T08:22:08.565360+00:00"
     },
     {
       "iso": "2026-12-04",
@@ -284494,7 +284498,7 @@
       "lastAgendaAt": "2026-11-27T06:12:13Z"
     }
   ],
-  "capturedAt": "2026-12-05T07:34:09Z",
+  "capturedAt": "2026-12-05T08:23:56Z",
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
     "BARÇA": "https://sidgad.cloud/fecapa/images/logos_clubes/234.png",

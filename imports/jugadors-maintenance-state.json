@@ -485132,6 +485132,155 @@
         }
       },
       "statsRevision": 4
+    },
+    "4781|153203": {
+      "status": "verified",
+      "fingerprint": "[3,3,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153203\"]",
+      "checkedAt": "2026-12-05T08:22:08.555535+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "3",
+            "away": "3"
+          },
+          "FALTES": {
+            "home": "8",
+            "away": "7"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "1"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 8,
+          "away": 7
+        },
+        "header": {
+          "competition": "3ª CATALANA GRUP A",
+          "season": "2026/2027",
+          "venue": "POLIESPORTIU MUNICIPAL LA NORIA",
+          "dateTime": "04/12/2026 - 21:30",
+          "round": "JORNADA 11",
+          "referee1": "RIBÓ NAVARRO, JOSEP ANTONI",
+          "timekeeper": "GALOFRE, TINA",
+          "rinkDelegate": "GALOFRE, TINA"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "HUGAS DOMINGO, JOAQUIM"
+            },
+            {
+              "role": "Delegat",
+              "name": "GODAYOL GARCIA, PAU"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "ROIGE MASSO, JOAN MARC"
+            },
+            {
+              "role": "Delegat",
+              "name": "AMOR PINO, RICARD"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "3-3",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4781|153569": {
+      "status": "verified",
+      "fingerprint": "[2,3,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153569\"]",
+      "checkedAt": "2026-12-05T08:22:08.565360+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "2",
+            "away": "3"
+          },
+          "FALTES": {
+            "home": "18",
+            "away": "9"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 18,
+          "away": 9
+        },
+        "header": {
+          "competition": "3ª CATALANA GRUP B",
+          "season": "2026/2027",
+          "venue": "PISTA POLIESPORTIVA MONJOS",
+          "dateTime": "04/12/2026 - 21:30",
+          "round": "JORNADA 11",
+          "referee1": "DE LA PEÑA PUCHE, NOELIA",
+          "rinkDelegate": "RODERO ROIG, JOSEP MANEL"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "HITOS ALONSO, FERRAN MIQUEL"
+            },
+            {
+              "role": "Delegat",
+              "name": "HITOS FERNANDEZ, JOSEP LLUIS"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "MACIA PUEYO, OSCAR"
+            },
+            {
+              "role": "Delegat",
+              "name": "LECEGUI RUANO, JAVIER"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "2-3",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
     }
   }
 }
