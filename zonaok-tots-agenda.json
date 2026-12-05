@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-05T13:45:25Z",
+  "publishedAt": "2026-12-05T13:55:26Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "agenda",
   "rows": [
@@ -158758,9 +158758,9 @@
       "venue": "PAVELLÓ MUNICIPAL D ESPORTS CORBERA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "153443",
+      "leagueId": "4781",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153443",
       "status": "FINAL",
       "round": "",
       "homeScore": 3,
@@ -158771,7 +158771,9 @@
       "directeUpdatedAt": "2026-12-05T13:45:21Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-05T13:45:21Z",
-      "finalDetectedAt": "2026-12-05T13:26:08Z"
+      "finalDetectedAt": "2026-12-05T13:26:08Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-05T13:52:56.869790+00:00"
     },
     {
       "iso": "2026-12-05",
@@ -159046,9 +159048,9 @@
       "venue": "PISTA MANLLEU",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "158713",
+      "leagueId": "4806",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4806&vista=calendar&partido=158713",
       "status": "FINAL",
       "round": "",
       "homeScore": 0,
@@ -159059,7 +159061,9 @@
       "directeUpdatedAt": "2026-12-05T13:45:21Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-05T13:45:21Z",
-      "finalDetectedAt": "2026-12-05T13:45:21Z"
+      "finalDetectedAt": "2026-12-05T13:45:21Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-05T13:53:09.559709+00:00"
     },
     {
       "iso": "2026-12-05",
@@ -159218,9 +159222,9 @@
       "venue": "PAVELLO MUNICIPAL RIUDOMS",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "159221",
+      "leagueId": "4790",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=calendar&partido=159221",
       "status": "FINAL",
       "round": "",
       "homeScore": 1,
@@ -159231,7 +159235,9 @@
       "directeUpdatedAt": "2026-12-05T13:45:21Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-05T13:45:21Z",
-      "finalDetectedAt": "2026-12-05T13:45:21Z"
+      "finalDetectedAt": "2026-12-05T13:45:21Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-05T13:52:56.877395+00:00"
     },
     {
       "iso": "2026-12-05",
@@ -284771,7 +284777,7 @@
       "lastAgendaAt": "2026-11-27T06:12:13Z"
     }
   ],
-  "capturedAt": "2026-12-05T13:45:25Z",
+  "capturedAt": "2026-12-05T13:55:26Z",
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
     "BARÇA": "https://sidgad.cloud/fecapa/images/logos_clubes/234.png",

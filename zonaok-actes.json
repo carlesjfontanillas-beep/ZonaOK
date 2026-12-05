@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-05T13:33:57Z",
+  "generatedAt": "2026-12-05T13:55:26Z",
   "source": "FECAPA-PLAYWRIGHT",
   "fixtures": [
     {
@@ -58153,6 +58153,15 @@
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4802&vista=calendar&partido=159439"
     },
     {
+      "league": "4781",
+      "id": "153443",
+      "iso": "2026-12-05",
+      "time": "12:30",
+      "home": "CP CORBERA",
+      "away": "CP RIUDOMS",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153443"
+    },
+    {
       "league": "4789",
       "id": "152849",
       "iso": "2026-12-05",
@@ -58234,6 +58243,15 @@
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=152569"
     },
     {
+      "league": "4806",
+      "id": "158713",
+      "iso": "2026-12-05",
+      "time": "13:00",
+      "home": "MARTINELIA MANLLEU",
+      "away": "CLUB PATÍ VILA-SANA",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4806&vista=calendar&partido=158713"
+    },
+    {
       "league": "4784",
       "id": "151785",
       "iso": "2026-12-05",
@@ -58241,6 +58259,15 @@
       "home": "CH CALDES RECAM LÀSER B",
       "away": "CLUB PATI TORDERA C",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151785"
+    },
+    {
+      "league": "4790",
+      "id": "159221",
+      "iso": "2026-12-05",
+      "time": "13:45",
+      "home": "CP RIUDOMS D",
+      "away": "HOQUEI CLUB ALPICAT B",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=calendar&partido=159221"
     }
   ]
 }
