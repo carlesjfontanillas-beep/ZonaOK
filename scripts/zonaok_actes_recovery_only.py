@@ -68,7 +68,7 @@ def state_league(r):
     return name.startswith('ok liga')
 
 def requires_acta(r):
-    if not historical(r) or state_league(r):return False
+    if not historical(r) or state_league(r) or r.get('actaState')=='administrative':return False
     if WINDOW_NAME!='live':return True
     from zonaok_live_finals import recent_acta_final
     return recent_acta_final(r,datetime.now(timezone.utc))
@@ -100,8 +100,63 @@ def persist(doc, before):
         "withActaLinks":sum(bool(x.get("actaUrl")) for x in doc["matches"]),
         "verifiedActes":sum(x.get("actaState")=="available" for x in doc["matches"])}
     write(CANONICAL,doc);write_compatibility(doc)
+def pending_league_priority(rows,pending,league_ids,standings):
+    """Use the official standings group as a discovery hint, never as IDP proof."""
+    by_comp={}
+    for r in rows:
+        l=ids(r)[0]
+        if valid(r) and l in league_ids:
+            by_comp.setdefault(norm(r.get("competition")),set()).add(l)
+    for group in standings.get("competitions",{}).values():
+        if not isinstance(group,dict):continue
+        l=str(group.get("leagueId") or "")
+        name=norm(group.get("name"))
+        if l in league_ids and name:
+            by_comp.setdefault(name,set()).add(l)
+    priority={}
+    unresolved=0
+    for r in pending:
+        related=set(by_comp.get(norm(r.get("competition")),set()))
+        if ids(r)[0] in league_ids:related.add(ids(r)[0])
+        if not related:unresolved+=1
+        for l in related:priority[l]=priority.get(l,0)+1
+    return priority,unresolved
+
+def select_pending_leagues(league_ids,priority,checks,territorial,base_pending,unresolved,limit):
+    """Bounded, persistent rotation: a large group cannot starve another."""
+    order=lambda l:(checks.get(l,""),-priority.get(l,0),int(l))
+    preferred=sorted(priority,key=order)
+    fallback=sorted(set(league_ids)-set(preferred),key=order)
+    selected=(preferred+fallback)[:limit]
+    if unresolved and fallback and not any(l in fallback for l in selected):
+        selected[-1]=fallback[0]
+    if base_pending and territorial and not any(l in territorial for l in selected):
+        candidate=min(territorial,key=order)
+        if selected and (unresolved or not preferred):selected[-1]=candidate
+    return selected
+
+def explicitly_administrative(row):
+    # A preview link or a 10-0 score alone proves nothing.
+    status=norm(row.get("status"))
+    return bool(re.search(r"\\b(?:NO DISPUTAT|NO DISPUTADO|NO JUGAT|NO JUGADO|INCOMPAREIXENCA|INCOMPARECENCIA|RESULTAT ADMINISTRATIU|RESULTADO ADMINISTRATIVO)\\b",status))
+
+def record_administrative(rows,raw):
+    if not explicitly_administrative(raw) or raw.get("actaUrl") or not score_tuple(raw):
+        return False
+    if not valid(raw):return False
+    i=match_index(rows,raw,"agenda")
+    if i is None:return False
+    r=rows[i]
+    if not requires_acta(r) or r.get("actaState")=="available" or r.get("actaUrl") or valid(r):return False
+    if not score_tuple(r) or (r.get("homeScore"),r.get("awayScore"))!=(raw.get("homeScore"),raw.get("awayScore")):return False
+    # Require exact fixture identity (including both clubs); no fuzzy or
+    # administrative inference based on the score or an unverified link.
+    if any(norm(r.get(k))!=norm(raw.get(k)) for k in ("iso","time","home","away")):return False
+    r.update(actaState="administrative",actaCheckedAt=utc_now())
+    return True
+
 async def discover(doc,state):
-    deadline=time.monotonic()+int(os.environ.get('ZONAOK_IDS_BUDGET_SECONDS','60'))
+    deadline=time.monotonic()+int(os.environ.get('ZONAOK_IDS_BUDGET_SECONDS','90' if WINDOW_NAME=='live' else '60'))
     rows=doc["matches"]; added=0
     for r in rows:
         if not requires_acta(r):continue
@@ -163,36 +218,32 @@ async def discover(doc,state):
                 state["territorialCalendarIds"]=sorted(territorial,key=int)
                 report["territorialDiscovery"]=evidence
             league_ids.update(territorial)
-            by_comp={}
-            for r in rows:
-                l=ids(r)[0]
-                if valid(r) and l in league_ids:
-                    by_comp.setdefault(norm(r.get("competition")),set()).add(l)
-            priority={}
-            for r in pending:
-                related=set(by_comp.get(norm(r.get("competition")),set()))
-                if ids(r)[0] in league_ids:related.add(ids(r)[0])
-                for l in related:priority[l]=priority.get(l,0)+1
-            order=lambda l:(-priority.get(l,0),checks.get(l,""),int(l)) if WINDOW_NAME=="live" else (checks.get(l,""),-priority.get(l,0),int(l))
-            selected=sorted(league_ids,key=order)[:(3 if WINDOW_NAME=="live" else 8)]
-            # Reserve one slot for untried territorial calendars while base
-            # fixtures have no ID. Otherwise the most frequent general league
-            # could permanently starve them. Never invent a match identity.
-            if base_pending and territorial:
-                candidate=min(territorial,key=lambda l:(checks.get(l,""),l not in seeds,int(l)))
-                if candidate not in selected and selected:selected[-1]=candidate
+            standings=read(Path("zonaok-classificacions.json"),{})
+            priority,unresolved=pending_league_priority(rows,pending,league_ids,standings)
+            selected=select_pending_leagues(league_ids,priority,checks,territorial,base_pending,unresolved,3 if WINDOW_NAME=="live" else 8)
+            report["selectedLeagues"]=selected
+            report["priorityLeagues"]=priority
+            report["unresolvedWithoutLeague"]=unresolved
             report["untriedLeagues"]=sum(l not in checks for l in league_ids)
             report["territorialCandidates"]=len(territorial)
             for l in selected:
                 if deadline-time.monotonic()<20:break
                 try:
-                    res=await page.goto(ROOT+f"?liga={l}&vista=calendar",wait_until="domcontentloaded",timeout=min(35000,max(1000,int((deadline-time.monotonic()-2)*1000))))
+                    res=await page.goto(ROOT+f"?liga={l}&vista=calendar",wait_until="domcontentloaded",timeout=min(25000,max(1000,int((deadline-time.monotonic()-2)*1000))))
                     if res and res.status in (403,429,503):
-                        report["blocked"]=res.status;break
-                    await page.wait_for_selector("tr.sidgad-calendario-partido:visible, table.sidgad-calendario-table button[data-match-id]:visible",timeout=min(22000,max(1000,int((deadline-time.monotonic()-2)*1000))))
+                        report["blocked"]=res.status;checks[l]=utc_now();break
+                    await page.wait_for_selector("tr.sidgad-calendario-partido:visible, table.sidgad-calendario-table button[data-match-id]:visible",timeout=min(15000,max(1000,int((deadline-time.monotonic()-2)*1000))))
                     data=await page.evaluate(JS_CALENDAR,l)
                     accepted,meta=verified_league_rows(l,data["rows"],[])
-                    n=sum(attach(rows,r) for r in accepted if WINDOW_NAME=='live' or requires_acta(r))
+                    # Only accept official row-local IDs. A recorded explicit
+                    # administrative status with the same score is not an acta.
+                    accepted_ids={ids(r) for r in accepted}
+                    administrative_ids=set()
+                    for raw in data["rows"]:
+                        if ids(raw) in accepted_ids and explicitly_administrative(raw) and not raw.get("actaUrl"):
+                            if record_administrative(rows,raw):report["administrative"]=report.get("administrative",0)+1
+                            administrative_ids.add(ids(raw))
+                    n=sum(attach(rows,r) for r in accepted if ids(r) not in administrative_ids and (WINDOW_NAME=='live' or requires_acta(r)))
                     report["calendarIDs"]+=n
                     report["checks"].append({"league":l,"ids":n,"status":meta["status"],"accepted":len(accepted)})
                 except Exception as exc:
