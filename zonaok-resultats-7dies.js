@@ -515,7 +515,7 @@
     const club = clubFilter.value, category = categoryFilter.value;
     syncMissingActa();
     const selected = matches.filter(r =>
-      (!onlyMissingActa || (r.federation!=='HE' && !/^OK\s*LIGA(?:\s|$)/.test(norm(r.competition)) && !recentActaUrl(r) && !/^\d{3,10}$/.test(String(r.matchId||r.idp||'').trim()))) &&
+      (!onlyMissingActa || (norm(r.actaState)!=='ADMINISTRATIVE' && r.federation!=='HE' && !/^OK\s*LIGA(?:\s|$)/.test(norm(r.competition)) && !recentActaUrl(r) && !/^\d{3,10}$/.test(String(r.matchId||r.idp||'').trim()))) &&
       (!club || queryMatches(teamLabel(r.home,teamKey(r.home,r.homeLogo),r,'home'),club) || queryMatches(teamLabel(r.away,teamKey(r.away,r.awayLogo),r,'away'),club)) &&
       categoryMatches(r,category,availableCategories,selectedCategory));
     counter.textContent = `${selected.length} ${selected.length === 1 ? 'partit' : 'partits'}`;
