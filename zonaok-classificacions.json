@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-05T19:08:43.370615+00:00",
+  "capturedAt": "2026-12-05T23:10:21.338028+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -386,8 +386,8 @@
       "category": "NACIONAL CATALANA FEMENINA",
       "competition": "NACIONAL CATALANA FEMENINA",
       "leagueId": "4775",
-      "capturedAt": "2026-12-05T19:08:43.370615+00:00",
-      "standingsAt": "2026-12-05T19:08:43.370615+00:00",
+      "capturedAt": "2026-12-05T23:10:21.338028+00:00",
+      "standingsAt": "2026-12-05T23:10:21.338028+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4775&vista=clasificaciones",
       "standings": [
         {
@@ -395,20 +395,20 @@
           "team": "AMETLLER ORIGEN CP VILAFRANCA",
           "teamId": "12312",
           "teamLogo": "/fecapa/images/logos_clubes/301.png",
-          "played": "10",
-          "points": "27",
-          "gf": "52",
+          "played": "11",
+          "points": "30",
+          "gf": "54",
           "ga": "16",
-          "difference": "36",
+          "difference": "38",
           "stats": {
-            "PTS": "27",
-            "PJ": "10",
-            "PG": "9",
+            "PTS": "30",
+            "PJ": "11",
+            "PG": "10",
             "PE": "0",
             "PP": "1",
-            "GF": "52",
+            "GF": "54",
             "GC": "16",
-            "DIF": "36"
+            "DIF": "38"
           },
           "shortTeam": "CPV",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -553,6 +553,29 @@
         },
         {
           "pos": "8",
+          "team": "CH OLOT",
+          "teamId": "11845",
+          "teamLogo": "/fecapa/images/logos_clubes/315.png",
+          "played": "11",
+          "points": "16",
+          "gf": "26",
+          "ga": "34",
+          "difference": "-8",
+          "stats": {
+            "PTS": "16",
+            "PJ": "11",
+            "PG": "4",
+            "PE": "4",
+            "PP": "3",
+            "GF": "26",
+            "GC": "34",
+            "DIF": "-8"
+          },
+          "shortTeam": "CHO",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "9",
           "team": "FENIE ENERGIA CERDANYOLA CCH",
           "teamId": "11938",
           "teamLogo": "/fecapa/images/logos_clubes/244.png",
@@ -572,29 +595,6 @@
             "DIF": "-5"
           },
           "shortTeam": "CCH",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "9",
-          "team": "CH OLOT",
-          "teamId": "11845",
-          "teamLogo": "/fecapa/images/logos_clubes/315.png",
-          "played": "10",
-          "points": "15",
-          "gf": "24",
-          "ga": "32",
-          "difference": "-8",
-          "stats": {
-            "PTS": "15",
-            "PJ": "10",
-            "PG": "4",
-            "PE": "3",
-            "PP": "3",
-            "GF": "24",
-            "GC": "32",
-            "DIF": "-8"
-          },
-          "shortTeam": "CHO",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -671,19 +671,19 @@
           "team": "VICIO PHC SANT CUGAT",
           "teamId": "12571",
           "teamLogo": "/fecapa/images/logos_clubes/282.png",
-          "played": "10",
-          "points": "10",
-          "gf": "18",
-          "ga": "34",
+          "played": "11",
+          "points": "11",
+          "gf": "20",
+          "ga": "36",
           "difference": "-16",
           "stats": {
-            "PTS": "10",
-            "PJ": "10",
+            "PTS": "11",
+            "PJ": "11",
             "PG": "3",
-            "PE": "1",
+            "PE": "2",
             "PP": "6",
-            "GF": "18",
-            "GC": "34",
+            "GF": "20",
+            "GC": "36",
             "DIF": "-16"
           },
           "shortTeam": "PHSC",
@@ -717,20 +717,20 @@
           "team": "ROTOTANK BIGUES I RIELLS",
           "teamId": "11488",
           "teamLogo": "/fecapa/images/logos_clubes/236.gif",
-          "played": "10",
+          "played": "11",
           "points": "6",
           "gf": "18",
-          "ga": "29",
-          "difference": "-11",
+          "ga": "31",
+          "difference": "-13",
           "stats": {
             "PTS": "6",
-            "PJ": "10",
+            "PJ": "11",
             "PG": "2",
             "PE": "0",
-            "PP": "8",
+            "PP": "9",
             "GF": "18",
-            "GC": "29",
-            "DIF": "-11"
+            "GC": "31",
+            "DIF": "-13"
           },
           "shortTeam": "BIR",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -765,8 +765,8 @@
       "category": "1ª CATALANA",
       "competition": "1ª CATALANA",
       "leagueId": "4776",
-      "capturedAt": "2026-12-05T18:17:11.725460+00:00",
-      "standingsAt": "2026-12-05T18:17:11.725460+00:00",
+      "capturedAt": "2026-12-05T23:10:21.338028+00:00",
+      "standingsAt": "2026-12-05T23:10:21.338028+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4776&vista=clasificaciones",
       "standings": [
         {
@@ -840,6 +840,29 @@
         },
         {
           "pos": "4",
+          "team": "MARTINELIA MANLLEU",
+          "teamId": "11292",
+          "teamLogo": "/fecapa/images/logos_clubes/259.png",
+          "played": "12",
+          "points": "23",
+          "gf": "35",
+          "ga": "30",
+          "difference": "5",
+          "stats": {
+            "PTS": "23",
+            "PJ": "12",
+            "PG": "7",
+            "PE": "2",
+            "PP": "3",
+            "GF": "35",
+            "GC": "30",
+            "DIF": "5"
+          },
+          "shortTeam": "CPM",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "5",
           "team": "CPI ESPANYOL",
           "teamId": "11457",
           "teamLogo": "/fecapa/images/logos_clubes/398.png",
@@ -862,7 +885,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "5",
+          "pos": "6",
           "team": "CP SANT CELONI",
           "teamId": "12585",
           "teamLogo": "/fecapa/images/logos_clubes/281.png",
@@ -882,29 +905,6 @@
             "DIF": "5"
           },
           "shortTeam": "CPSC",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "6",
-          "team": "MARTINELIA MANLLEU",
-          "teamId": "11292",
-          "teamLogo": "/fecapa/images/logos_clubes/259.png",
-          "played": "11",
-          "points": "20",
-          "gf": "32",
-          "ga": "28",
-          "difference": "4",
-          "stats": {
-            "PTS": "20",
-            "PJ": "11",
-            "PG": "6",
-            "PE": "2",
-            "PP": "3",
-            "GF": "32",
-            "GC": "28",
-            "DIF": "4"
-          },
-          "shortTeam": "CPM",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -1047,29 +1047,52 @@
         },
         {
           "pos": "13",
+          "team": "CLUB PATÍ VOLTREGÀ",
+          "teamId": "12469",
+          "teamLogo": "/fecapa/images/logos_clubes/304.png",
+          "played": "12",
+          "points": "12",
+          "gf": "46",
+          "ga": "62",
+          "difference": "-16",
+          "stats": {
+            "PTS": "12",
+            "PJ": "12",
+            "PG": "4",
+            "PE": "0",
+            "PP": "8",
+            "GF": "46",
+            "GC": "62",
+            "DIF": "-16"
+          },
+          "shortTeam": "CPV",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "14",
           "team": "ANDBANK- ANDORRA HOQUEI CLUB",
           "teamId": "11110",
           "teamLogo": "/fecapa/images/logos_clubes/428_1.png",
-          "played": "11",
+          "played": "12",
           "points": "12",
-          "gf": "33",
-          "ga": "34",
-          "difference": "-1",
+          "gf": "35",
+          "ga": "37",
+          "difference": "-2",
           "stats": {
             "PTS": "12",
-            "PJ": "11",
+            "PJ": "12",
             "PG": "3",
             "PE": "3",
-            "PP": "5",
-            "GF": "33",
-            "GC": "34",
-            "DIF": "-1"
+            "PP": "6",
+            "GF": "35",
+            "GC": "37",
+            "DIF": "-2"
           },
           "shortTeam": "AHC",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "14",
+          "pos": "15",
           "team": "ROTOTANK BIGUES I RIELLS",
           "teamId": "11489",
           "teamLogo": "/fecapa/images/logos_clubes/236.gif",
@@ -1089,29 +1112,6 @@
             "DIF": "-20"
           },
           "shortTeam": "BIR",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "15",
-          "team": "CLUB PATÍ VOLTREGÀ",
-          "teamId": "12469",
-          "teamLogo": "/fecapa/images/logos_clubes/304.png",
-          "played": "11",
-          "points": "9",
-          "gf": "36",
-          "ga": "58",
-          "difference": "-22",
-          "stats": {
-            "PTS": "9",
-            "PJ": "11",
-            "PG": "3",
-            "PE": "0",
-            "PP": "8",
-            "GF": "36",
-            "GC": "58",
-            "DIF": "-22"
-          },
-          "shortTeam": "CPV",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -1165,20 +1165,20 @@
           "team": "CLUB HOQUEI VILASSAR",
           "teamId": "11920",
           "teamLogo": "/fecapa/images/logos_clubes/303_1.png",
-          "played": "11",
+          "played": "12",
           "points": "3",
-          "gf": "23",
-          "ga": "50",
-          "difference": "-27",
+          "gf": "27",
+          "ga": "60",
+          "difference": "-33",
           "stats": {
             "PTS": "3",
-            "PJ": "11",
+            "PJ": "12",
             "PG": "1",
             "PE": "0",
-            "PP": "10",
-            "GF": "23",
-            "GC": "50",
-            "DIF": "-27"
+            "PP": "11",
+            "GF": "27",
+            "GC": "60",
+            "DIF": "-33"
           },
           "shortTeam": "CHV",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -39368,14 +39368,14 @@
     {
       "leagueId": "4775",
       "group": "NACIONAL CATALANA FEMENINA",
-      "team": "FENIE ENERGIA CERDANYOLA CCH",
-      "shortTeam": "CCH"
+      "team": "CH OLOT",
+      "shortTeam": "CHO"
     },
     {
       "leagueId": "4775",
       "group": "NACIONAL CATALANA FEMENINA",
-      "team": "CH OLOT",
-      "shortTeam": "CHO"
+      "team": "FENIE ENERGIA CERDANYOLA CCH",
+      "shortTeam": "CCH"
     },
     {
       "leagueId": "4775",
@@ -39440,6 +39440,12 @@
     {
       "leagueId": "4776",
       "group": "1ª CATALANA GRUP A",
+      "team": "MARTINELIA MANLLEU",
+      "shortTeam": "CPM"
+    },
+    {
+      "leagueId": "4776",
+      "group": "1ª CATALANA GRUP A",
       "team": "CPI ESPANYOL",
       "shortTeam": "SDEC"
     },
@@ -39448,12 +39454,6 @@
       "group": "1ª CATALANA GRUP A",
       "team": "CP SANT CELONI",
       "shortTeam": "CPSC"
-    },
-    {
-      "leagueId": "4776",
-      "group": "1ª CATALANA GRUP A",
-      "team": "MARTINELIA MANLLEU",
-      "shortTeam": "CPM"
     },
     {
       "leagueId": "4776",
@@ -39494,6 +39494,12 @@
     {
       "leagueId": "4776",
       "group": "1ª CATALANA GRUP A",
+      "team": "CLUB PATÍ VOLTREGÀ",
+      "shortTeam": "CPV"
+    },
+    {
+      "leagueId": "4776",
+      "group": "1ª CATALANA GRUP A",
       "team": "ANDBANK- ANDORRA HOQUEI CLUB",
       "shortTeam": "AHC"
     },
@@ -39502,12 +39508,6 @@
       "group": "1ª CATALANA GRUP A",
       "team": "ROTOTANK BIGUES I RIELLS",
       "shortTeam": "BIR"
-    },
-    {
-      "leagueId": "4776",
-      "group": "1ª CATALANA GRUP A",
-      "team": "CLUB PATÍ VOLTREGÀ",
-      "shortTeam": "CPV"
     },
     {
       "leagueId": "4776",
