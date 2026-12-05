@@ -1,6 +1,6 @@
 {
   "new": 0,
-  "updated": 133,
+  "updated": 132,
   "unmatched": 1,
   "ambiguousOrInvalid": 0,
   "unchanged": 0,
@@ -13,13 +13,13 @@
         "competition": "OK LIGA IBERDROLA",
         "home": "PAL",
         "away": "CPM",
-        "homeScore": null,
-        "awayScore": null,
+        "homeScore": 0,
+        "awayScore": 0,
         "homeLogo": "",
         "awayLogo": "",
         "leagueId": "",
         "matchId": "",
-        "status": "SENSE COMENÇAR"
+        "status": "EN JOC"
       },
       "sameTimeCandidates": [
         {
@@ -72,6 +72,6 @@
   ],
   "stateRegistered": 0,
   "stateRegistrationDetails": [],
-  "legacyActes": 6439,
-  "resultsLast7Days": 739
+  "legacyActes": 6445,
+  "resultsLast7Days": 740
 }
