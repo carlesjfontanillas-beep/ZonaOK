@@ -36,6 +36,7 @@ sys.path.insert(0, str(RFEP_DIR))
 from lectors import matches as rfep_matches  # noqa: E402
 from lectors import acta as rfep_acta  # noqa: E402
 from actes_rfep import SUMMARY_INCIDENTS, summary_incidents  # noqa: E402
+from access_policy import observe_failure  # noqa: E402
 
 
 def norm(value: object) -> str:
@@ -318,10 +319,11 @@ async def capture_live(output: Path) -> None:
         try:
             context = await browser.new_context(locale="es-ES", timezone_id="Europe/Madrid", viewport={"width": 1360, "height": 980})
             page = await context.new_page()
+            ancillary = []
             def observe(response):
-                host = urlparse(response.url).hostname or ""
-                if response.status in (401, 403, 429, 503) and (host in HOSTS or host.endswith(".sidgad.cloud") or host.endswith(".sidgad.es")):
-                    denied.append({"host": host, "status": response.status})
+                result=observe_failure(response,denied,ancillary)
+                if result and result[0]=="ancillary":
+                    print("RFEP static resource unavailable:",json.dumps(result[1]),flush=True)
             page.on("response", observe)
             result = await page.goto(ROOT, wait_until="domcontentloaded", timeout=30000)
             if not result or result.status >= 400 or urlparse(page.url).hostname not in HOSTS:
@@ -370,10 +372,12 @@ async def capture_incidents(selection_path: Path, output: Path) -> None:
                 if urlparse(target).hostname not in HOSTS:
                     continue
                 page = await context.new_page()
-                denied: list[int] = []
+                denied: list[dict] = []
+                ancillary = []
                 def observe(response):
-                    if urlparse(response.url).hostname in HOSTS and response.status in (401, 403, 429, 503):
-                        denied.append(response.status)
+                    result=observe_failure(response,denied,ancillary)
+                    if result and result[0]=="ancillary":
+                        print("RFEP static resource unavailable:",json.dumps(result[1]),flush=True)
                 page.on("response", observe)
                 try:
                     response = await page.goto(target, wait_until="domcontentloaded", timeout=30000)
