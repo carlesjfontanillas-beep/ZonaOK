@@ -449445,10 +449445,10 @@
     "4781|153664": {
       "status": "pending",
       "fingerprint": "[3,2,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153664\"]",
-      "checkedAt": "2026-12-05T10:30:42.955682+00:00",
+      "checkedAt": "2026-12-05T10:37:21.935304+00:00",
       "statsAttemptRevision": 4,
       "partial": false,
-      "incompleteReason": "TimeoutError"
+      "incompleteReason": "summary_empty"
     },
     "4781|153843": {
       "status": "verified",
@@ -485287,7 +485287,7 @@
     "4804|158502": {
       "status": "pending",
       "fingerprint": "[0,10,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4804&vista=calendar&partido=158502\"]",
-      "checkedAt": "2026-12-05T10:29:49.598562+00:00",
+      "checkedAt": "2026-12-05T10:37:21.935275+00:00",
       "statsAttemptRevision": 4,
       "partial": false,
       "incompleteReason": "closure_unverified"
@@ -485295,7 +485295,7 @@
     "4781|153841": {
       "status": "pending",
       "fingerprint": "[10,0,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153841\"]",
-      "checkedAt": "2026-12-05T10:29:49.598536+00:00",
+      "checkedAt": "2026-12-05T10:36:37.936717+00:00",
       "statsAttemptRevision": 4,
       "partial": false,
       "incompleteReason": "closure_unverified"
@@ -486123,6 +486123,80 @@
           {
             "period": "TOTAL",
             "score": "2-1",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4802|159445": {
+      "status": "verified",
+      "fingerprint": "[4,1,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4802&vista=calendar&partido=159445\"]",
+      "checkedAt": "2026-12-05T10:36:37.936679+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "4",
+            "away": "1"
+          },
+          "FALTES": {
+            "home": "6",
+            "away": "4"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 6,
+          "away": 4
+        },
+        "header": {
+          "competition": "FEM 15 OR",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ MUNICIPAL D ESPORTS ANTONI ROURE",
+          "dateTime": "05/12/2026 - 10:00",
+          "round": "JORNADA 11",
+          "referee1": "SANS BONVEHÍ, ALBERT",
+          "rinkDelegate": "MATA CUSINE, MERITXELL"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "XICOTA HERNANDEZ, CONRAD"
+            },
+            {
+              "role": "Delegat",
+              "name": "ROSELL BELTRAN, RUBÉN"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "TRAPERO SALA, ALEX"
+            },
+            {
+              "role": "Delegat",
+              "name": "ALEMANY MILLAN, ORIOL"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "4-1",
             "fouls": "0-0"
           }
         ],
