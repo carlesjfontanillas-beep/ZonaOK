@@ -121,8 +121,15 @@ jobs:
           done
           exit 1
       - name: Activar bloc següent automàticament
-        if: steps.decision.outputs.continue == 'true'
-        run: gh workflow run zonaok-he-auto.yml --repo "$GITHUB_REPOSITORY" --ref main -f mode=continue
+        if: success() && steps.decision.outputs.continue == 'true'
+        run: |
+          set -euo pipefail
+          active=$(gh run list --workflow zonaok-he-auto.yml --repo "$GITHUB_REPOSITORY" --branch main --limit 30 --json databaseId,status --jq "[.[] | select(.databaseId != $GITHUB_RUN_ID and .status != \"completed\")] | length")
+          if [ "$active" = 0 ]; then
+            gh workflow run zonaok-he-auto.yml --repo "$GITHUB_REPOSITORY" --ref main -f mode=continue
+          else
+            echo 'Ja hi ha un bloc HE actiu o en cua; es conserva el progrés.'
+          fi
       - name: Conservar diagnòstic de la cua
         if: always()
         uses: actions/upload-artifact@v4
