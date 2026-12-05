@@ -7,6 +7,7 @@ from urllib.parse import urlparse, urlencode
 from playwright.async_api import async_playwright
 
 from lectors import matches, standings, players, acta
+from access_policy import observe_failure
 from actes_rfep import OFFICIAL_TABLES, SUMMARY_INCIDENTS, VIDEO_LINK, official_tables, summary_incidents
 
 ROOT='https://www.hockeypatines.fep.es/'
@@ -25,6 +26,7 @@ SEQUENCE=(1,2,5,6) if os.environ.get('RFEP_MODE','correccions')=='correccions' e
 BUDGET=min(120,max(25,int(os.environ.get('RFEP_BUDGET_SECONDS','95'))))
 report={'source':'RFEP','browser':'webkit','capturedAt':STAMP,'block':BLOCK,'retry':RETRY,'budgetSeconds':BUDGET,'results':{}}
 blocked=[]
+ancillary_failures=[]
 
 def adapt(js):
     return js  # Independent RFEP parsers already adapted in lectors.py.
@@ -39,9 +41,9 @@ def packet(name,rows,**meta):
     write(name,{'source':'RFEP','capturedAt':STAMP,'leagueId':LEAGUE,'rows':rows,**meta})
 
 def observe(res):
-    host=urlparse(res.url).hostname or ''
-    if res.status in (401,403,429,503) and (host in HOSTS or host.endswith('.sidgad.cloud') or host.endswith('.sidgad.es') or host in {'sidgad.cloud','sidgad.es'}):
-        blocked.append({'host':host,'status':res.status})
+    result=observe_failure(res,blocked,ancillary_failures)
+    if result and result[0]=="ancillary":
+        print("RFEP static resource unavailable:",json.dumps(result[1]),flush=True)
 
 def guard(page):
     if blocked: raise RuntimeError('Accés denegat/limitat; prova aturada.')
@@ -319,6 +321,7 @@ if __name__ == '__main__':
         report['fatal']=str(exc)[:400]
     finally:
         report['deniedResponses']=blocked
+        report['ancillaryFailures']=ancillary_failures
         report['complete']=bool(report['results']) and not (blocked or timed_out or fatal or incomplete())
         write('diagnostic',report)
         print(json.dumps(report,ensure_ascii=False,indent=2))
