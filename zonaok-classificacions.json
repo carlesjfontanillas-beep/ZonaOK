@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-04T22:39:29.944116+00:00",
+  "capturedAt": "2026-12-05T00:07:52.969892+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -1190,8 +1190,8 @@
       "category": "1ª CATALANA",
       "competition": "1ª CATALANA",
       "leagueId": "4776",
-      "capturedAt": "2026-12-04T22:39:29.944116+00:00",
-      "standingsAt": "2026-12-04T22:39:29.944116+00:00",
+      "capturedAt": "2026-12-05T00:07:52.969892+00:00",
+      "standingsAt": "2026-12-05T00:07:52.969892+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4776&vista=clasificaciones",
       "standings": [
         {
@@ -1288,29 +1288,52 @@
         },
         {
           "pos": "5",
+          "team": "CLUB PATI VILAFRANCA AKO",
+          "teamId": "12313",
+          "teamLogo": "/fecapa/images/logos_clubes/301.png",
+          "played": "11",
+          "points": "19",
+          "gf": "44",
+          "ga": "39",
+          "difference": "5",
+          "stats": {
+            "PTS": "19",
+            "PJ": "11",
+            "PG": "6",
+            "PE": "1",
+            "PP": "4",
+            "GF": "44",
+            "GC": "39",
+            "DIF": "5"
+          },
+          "shortTeam": "CPV",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "6",
           "team": "CP RIUDOMS",
           "teamId": "11761",
           "teamLogo": "/fecapa/images/logos_clubes/330_4.png",
-          "played": "10",
+          "played": "11",
           "points": "18",
-          "gf": "38",
-          "ga": "39",
-          "difference": "-1",
+          "gf": "39",
+          "ga": "41",
+          "difference": "-2",
           "stats": {
             "PTS": "18",
-            "PJ": "10",
+            "PJ": "11",
             "PG": "6",
             "PE": "0",
-            "PP": "4",
-            "GF": "38",
-            "GC": "39",
-            "DIF": "-1"
+            "PP": "5",
+            "GF": "39",
+            "GC": "41",
+            "DIF": "-2"
           },
           "shortTeam": "CPR",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "6",
+          "pos": "7",
           "team": "CH LLORET FITEL NETWORK",
           "teamId": "11192",
           "teamLogo": "/fecapa/images/logos_clubes/313_1.png",
@@ -1333,7 +1356,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "7",
+          "pos": "8",
           "team": "CH PALAFRUGELL",
           "teamId": "11219",
           "teamLogo": "/fecapa/images/logos_clubes/316.png",
@@ -1353,29 +1376,6 @@
             "DIF": "7"
           },
           "shortTeam": "CHP",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "8",
-          "team": "CLUB PATÍ MONJOS PANSALUD",
-          "teamId": "11360",
-          "teamLogo": "/fecapa/images/logos_clubes/267_3.png",
-          "played": "11",
-          "points": "16",
-          "gf": "48",
-          "ga": "38",
-          "difference": "10",
-          "stats": {
-            "PTS": "16",
-            "PJ": "11",
-            "PG": "5",
-            "PE": "1",
-            "PP": "5",
-            "GF": "48",
-            "GC": "38",
-            "DIF": "10"
-          },
-          "shortTeam": "CPM",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -1403,25 +1403,25 @@
         },
         {
           "pos": "10",
-          "team": "CLUB PATI VILAFRANCA AKO",
-          "teamId": "12313",
-          "teamLogo": "/fecapa/images/logos_clubes/301.png",
-          "played": "10",
+          "team": "CLUB PATÍ MONJOS PANSALUD",
+          "teamId": "11360",
+          "teamLogo": "/fecapa/images/logos_clubes/267_3.png",
+          "played": "11",
           "points": "16",
-          "gf": "42",
+          "gf": "48",
           "ga": "38",
-          "difference": "4",
+          "difference": "10",
           "stats": {
             "PTS": "16",
-            "PJ": "10",
+            "PJ": "11",
             "PG": "5",
             "PE": "1",
-            "PP": "4",
-            "GF": "42",
+            "PP": "5",
+            "GF": "48",
             "GC": "38",
-            "DIF": "4"
+            "DIF": "10"
           },
-          "shortTeam": "CPV",
+          "shortTeam": "CPM",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -39554,6 +39554,12 @@
     {
       "leagueId": "4776",
       "group": "1ª CATALANA GRUP B",
+      "team": "CLUB PATI VILAFRANCA AKO",
+      "shortTeam": "CPV"
+    },
+    {
+      "leagueId": "4776",
+      "group": "1ª CATALANA GRUP B",
       "team": "CP RIUDOMS",
       "shortTeam": "CPR"
     },
@@ -39572,20 +39578,14 @@
     {
       "leagueId": "4776",
       "group": "1ª CATALANA GRUP B",
-      "team": "CLUB PATÍ MONJOS PANSALUD",
-      "shortTeam": "CPM"
-    },
-    {
-      "leagueId": "4776",
-      "group": "1ª CATALANA GRUP B",
       "team": "CH VILA-SECA-CEH OLIMPIC",
       "shortTeam": "V-OL"
     },
     {
       "leagueId": "4776",
       "group": "1ª CATALANA GRUP B",
-      "team": "CLUB PATI VILAFRANCA AKO",
-      "shortTeam": "CPV"
+      "team": "CLUB PATÍ MONJOS PANSALUD",
+      "shortTeam": "CPM"
     },
     {
       "leagueId": "4776",
