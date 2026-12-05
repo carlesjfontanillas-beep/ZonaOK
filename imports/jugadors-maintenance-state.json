@@ -449445,7 +449445,7 @@
     "4781|153664": {
       "status": "pending",
       "fingerprint": "[3,2,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153664\"]",
-      "checkedAt": "2026-12-05T10:03:28.993838+00:00",
+      "checkedAt": "2026-12-05T10:13:45.157305+00:00",
       "statsAttemptRevision": 4,
       "partial": false,
       "incompleteReason": "summary_empty"
@@ -485287,7 +485287,7 @@
     "4804|158502": {
       "status": "pending",
       "fingerprint": "[0,10,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4804&vista=calendar&partido=158502\"]",
-      "checkedAt": "2026-12-05T10:03:28.993812+00:00",
+      "checkedAt": "2026-12-05T10:13:45.157277+00:00",
       "statsAttemptRevision": 4,
       "partial": false,
       "incompleteReason": "closure_unverified"
@@ -485295,7 +485295,7 @@
     "4781|153841": {
       "status": "pending",
       "fingerprint": "[10,0,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153841\"]",
-      "checkedAt": "2026-12-05T10:02:46.268870+00:00",
+      "checkedAt": "2026-12-05T10:12:50.292463+00:00",
       "statsAttemptRevision": 4,
       "partial": false,
       "incompleteReason": "closure_unverified"
@@ -485443,6 +485443,80 @@
           {
             "period": "TOTAL",
             "score": "1-1",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4785|150563": {
+      "status": "verified",
+      "fingerprint": "[2,2,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar&partido=150563\"]",
+      "checkedAt": "2026-12-05T10:12:50.292426+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "2",
+            "away": "2"
+          },
+          "FALTES": {
+            "home": "9",
+            "away": "2"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 9,
+          "away": 2
+        },
+        "header": {
+          "competition": "JUVENIL PLATA 3",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ D ESPORTS DE CENTELLES",
+          "dateTime": "05/12/2026 - 10:00",
+          "round": "JORNADA 11",
+          "referee1": "FONT SERRA, FERRAN",
+          "rinkDelegate": "CONTRERAS BARAJAS, PEDRO MANUEL"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "LÓPEZ PAGÈS, IU"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "CONTRERAS BARAJAS, PEDRO MANUEL"
+            }
+          ],
+          "away": [
+            {
+              "role": "Delegat",
+              "name": "MORIANA LOPEZ, JORGE"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "CALIZ LEON, CRISTIAN"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "2-2",
             "fouls": "0-0"
           }
         ],

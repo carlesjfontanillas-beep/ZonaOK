@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-05T10:13:50Z",
+  "publishedAt": "2026-12-05T10:15:30Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "resultats-7dies",
   "agendaCount": 12218,
@@ -18676,9 +18676,9 @@
       "venue": "PAVELLÓ D ESPORTS DE CENTELLES",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "150563",
+      "leagueId": "4785",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar&partido=150563",
       "status": "FINAL",
       "round": "",
       "homeScore": 2,
@@ -18689,7 +18689,9 @@
       "directeUpdatedAt": "2026-12-05T10:13:46Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-05T10:13:46Z",
-      "finalDetectedAt": "2026-12-05T10:11:03Z"
+      "finalDetectedAt": "2026-12-05T10:11:03Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-05T10:12:50.292426+00:00"
     }
   ]
 }
