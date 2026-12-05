@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-05T10:04:11Z",
+  "updatedAt": "2026-12-05T10:05:09Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-05T07:32:05Z",
@@ -158037,9 +158037,9 @@
       "venue": "PAVELLÓ FONS DE LES CREUS",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "159449",
+      "leagueId": "4802",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4802&vista=calendar&partido=159449",
       "status": "FINAL",
       "round": "",
       "homeScore": 1,
@@ -158050,7 +158050,9 @@
       "directeUpdatedAt": "2026-12-05T10:04:08Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-05T10:04:08Z",
-      "finalDetectedAt": "2026-12-05T10:01:03Z"
+      "finalDetectedAt": "2026-12-05T10:01:03Z",
+      "actaCheckedAt": "2026-12-05T10:02:46.268839+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-12-05",
@@ -284882,8 +284884,8 @@
   "stats": {
     "total": 12218,
     "withScores": 6488,
-    "withActaLinks": 6421,
-    "verifiedActes": 6334
+    "withActaLinks": 6422,
+    "verifiedActes": 6335
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",

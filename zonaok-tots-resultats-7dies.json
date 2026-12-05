@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-05T10:04:11Z",
+  "publishedAt": "2026-12-05T10:05:13Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "resultats-7dies",
   "agendaCount": 12218,
@@ -18602,9 +18602,9 @@
       "venue": "PAVELLÓ FONS DE LES CREUS",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "159449",
+      "leagueId": "4802",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4802&vista=calendar&partido=159449",
       "status": "FINAL",
       "round": "",
       "homeScore": 1,
@@ -18615,7 +18615,9 @@
       "directeUpdatedAt": "2026-12-05T10:04:08Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-05T10:04:08Z",
-      "finalDetectedAt": "2026-12-05T10:01:03Z"
+      "finalDetectedAt": "2026-12-05T10:01:03Z",
+      "actaCheckedAt": "2026-12-05T10:02:46.268839+00:00",
+      "actaState": "available"
     }
   ]
 }
