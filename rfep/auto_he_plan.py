@@ -24,6 +24,17 @@ def time_of(r):
 def active_window(r,now):
     t=time_of(r)
     return bool(t and -timedelta(minutes=30)<=now.astimezone(MADRID)-t<=timedelta(minutes=165))
+def fixture_key(r):
+    return tuple(key(r.get(k)) for k in ('leagueId','home','away','iso','time'))
+def unresolved_live(docs):
+    finals=docs['resultats']['rows']+docs['resultats'].get('finalsSenseId',[])
+    ids={match_key(r) for r in finals if key(r.get('matchId')).isdigit()}
+    fixtures={fixture_key(r) for r in finals}
+    cancelled={fixture_key(r) for r in docs['agenda']['rows'] if CANCEL.search(key(r.get('status')))}
+    return [r for r in docs['directe']['rows'] if key(r.get('leagueId')) in LEAGUES
+            and ACTIVE.search(key(r.get('status'))) and not FINAL.search(key(r.get('status')))
+            and not CANCEL.search(key(r.get('status'))) and match_key(r) not in ids
+            and fixture_key(r) not in fixtures and fixture_key(r) not in cancelled]
 def fingerprint(rows):
     items=sorted((match_key(r),r.get('homeScore'),r.get('awayScore')) for r in rows)
     return hashlib.sha256(json.dumps(items).encode()).hexdigest()
@@ -78,6 +89,16 @@ def plan(mode,docs,state,now):
             if recent(r,days) and (not key(r.get('matchId')).isdigit() or match_key(r) not in finalids) and not CANCEL.search(str(r.get('status') or '')):
                 if r.get('iso')==day and not (time_of(r) and now-time_of(r)>timedelta(minutes=150)):continue
                 add('calendar',key(r['leagueId']))
+    # Stale LIVE fixtures may disappear from the live view: recover their
+    # official league calendar, at most once per 30 minutes per league.
+    if mode in ('directe','cycle','continue') and not state.get('accessHold'):
+        for lid in {key(r['leagueId']) for r in unresolved_live(docs) if not active_window(r,now)}:
+            last=state.get('recoveryPollAt',{}).get(lid)
+            try:due=not last or now-datetime.fromisoformat(last)>=timedelta(minutes=30)
+            except (ValueError,TypeError):due=True
+            if due:
+                add('calendar',lid)
+                if 'calendar:'+lid in state['pending']:state['pending']['calendar:'+lid]['recoverLive']=True
     if mode=='directe':
         if any(active_window(r,now) and (not key(r.get('matchId')).isdigit() or match_key(r) not in finalids) for r in agenda):add('live','all')
     elif mode=='flash':

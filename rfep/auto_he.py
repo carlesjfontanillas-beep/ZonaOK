@@ -130,7 +130,7 @@ def merge_live(d,raw):
     archive_unidentified_finals(d,out)
     # Preserve the last known live records for fixtures missing from the new view.
     if out:
-        bypair={pair(r):r for r in d['directe']['rows'] if active_window(r,datetime.now(timezone.utc))}
+        bypair={pair(r):r for r in d['directe']['rows'] if active_window(r,datetime.now(timezone.utc)) or r in unresolved_live(d)}
         bypair.update({pair(r):r for r in out})
         replace_rows(d,'directe',list(bypair.values()))
 def merge_calendar(d,lid,raw,now):
@@ -162,6 +162,10 @@ def merge_calendar(d,lid,raw,now):
         elif k in result_index:
             x.update(homeScore=result_index[k]['homeScore'],awayScore=result_index[k]['awayScore'],status='FINAL')
         output.append(x)
+    # Reconcile the live display with verified calendar finals immediately.
+    finalized={pair(r):r for r in output if FINAL.search(key(r.get('status'))) and scores(r)}
+    live_rows=[{**r,**finalized[pair(r)]} if pair(r) in finalized and final_fixture_key(r)==final_fixture_key(finalized[pair(r)]) else r for r in d['directe']['rows']]
+    if live_rows!=d['directe']['rows']:replace_rows(d,'directe',live_rows)
     assert len({key(r['matchId']) for r in output if r.get('matchId')})==sum(bool(r.get('matchId')) for r in output)
     replace_rows(d,'agenda',[r for r in d['agenda']['rows'] if key(r['leagueId'])!=lid]+output)
 def add_player(d,lid,tid,team,pid,name,sports=None):
@@ -176,6 +180,14 @@ def safe_row(r):
     return {**sel(r,'playerId name teamName side shirtNumber playerCategory position captain startingFive'),'stats':sel(r.get('stats',{}),SPORTS)}
 def safe_events(rows):
     return [sel(r,'event eventId period matchClock team player score ordinal description cardType observedAt') for r in rows]
+def union_events(*groups):
+    # Stable source event IDs are independent of observation time.
+    merged={}
+    for rows in groups:
+        for r in safe_events(rows):
+            k=r.get('eventId') or tuple(str(r.get(x,'')) for x in ('event','period','matchClock','team','player','score','ordinal','description','cardType'))
+            merged[k]={**merged.get(k,{}),**r}
+    return list(merged.values())
 def merge_acta(d,lid,mid,a,inc):
     f=next(r for r in d['resultats']['rows'] if match_key(r)==lid+':'+mid)
     o=a['official'];summary=a['summary']['rows']
@@ -186,7 +198,11 @@ def merge_acta(d,lid,mid,a,inc):
     entry={'leagueId':lid,'matchId':mid,'summaryRowCount':len(summary),'summary':{'rows':[safe_row(r) for r in summary]},'officialValidated':True,'official':{'validated':True,'rows':[safe_row(r) for r in o['rows']],'teams':o['teams'],'periods':o.get('periods',[]),'scoreCheck':o.get('scoreCheck',{}),**sel(o,'validationNote')}}
     merge_rows(d,'actes',[entry],match_key)
     merge_rows(d,'actes-parcials',[sel(entry,'leagueId matchId summaryRowCount officialValidated')],match_key)
-    merge_rows(d,'incidencies',[{'leagueId':lid,'matchId':mid,'validated':True,'incidents':safe_events(inc.get('incidents',[]))}],match_key)
+    ident=lid+':'+mid
+    live_doc=read('incidencies-directe') if (ROOT/'incidencies-directe.json').exists() else {'rows':[]}
+    captured=next((r.get('incidents',[]) for r in live_doc['rows'] if match_key(r)==ident and r.get('validated')),[])
+    prior=next((r.get('incidents',[]) for r in d['incidencies']['rows'] if match_key(r)==ident),[])
+    merge_rows(d,'incidencies',[{'leagueId':lid,'matchId':mid,'validated':True,'incidents':union_events(prior,captured,inc.get('incidents',[]))}],match_key)
     clubs=clubmap(d,lid)
     for r in summary:
         c=clubs[norm(f[r['side']])];tid=key(c.get('teamId'));pid=key(r.get('playerId'))
@@ -221,6 +237,7 @@ async def capture(d,s,task):
             js=matches.JS_CALENDAR.replace("const scopedLeague=/^3568$/.test(String(league))?String(league):'';","const scopedLeague=/^\\d{4,6}$/.test(String(league))?String(league):'';")
             r=await pilot.stable(p,js,lid,lambda x:bool(x.get('rows')))
             merge_calendar(d,lid,r,datetime.now(timezone.utc))
+            s.setdefault('recoveryPollAt',{})[lid]=STAMP
         elif kind=='standings':
             await pilot.classification(p)
             raw=json.loads((pilot.OUT/'rfep-classificacions.json').read_text())
@@ -254,7 +271,7 @@ async def capture(d,s,task):
             n='incidencies-directe'
             old=read(n) if (ROOT/(n+'.json')).exists() else {'source':'RFEP','rows':[]}
             m={match_key(r):r for r in old['rows']}
-            m[ident]={'leagueId':lid,'matchId':ref,'incidents':safe_events(events),'capturedAt':STAMP,'validated':True}
+            m[ident]={'leagueId':lid,'matchId':ref,'incidents':union_events(m.get(ident,{}).get('incidents',[]),events),'capturedAt':STAMP,'validated':True}
             write(n,{**old,'capturedAt':STAMP,'rows':list(m.values())})
         elif kind=='stats':
             await pilot.statistics(p)
@@ -307,7 +324,7 @@ async def capture(d,s,task):
 def selected_task(s):
     if os.environ.get('ZONAOK_DIRECTE_ONLY') == '1':
         # Retain all other queued work without executing or deleting it.
-        return next_task({**s, 'pending': {k:v for k,v in s['pending'].items() if v['kind']=='live'}})
+        return next_task({**s, 'pending': {k:v for k,v in s['pending'].items() if v['kind']=='live' or (v['kind']=='calendar' and v.get('recoverLive'))}})
     return next_task(s)
 
 def gate(mode,restored):

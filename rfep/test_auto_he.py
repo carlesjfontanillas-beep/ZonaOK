@@ -87,3 +87,19 @@ assert classify_failure(base+"/api/calendar",403,"image")[0]=="blocking"
 assert classify_failure("https://www.hockeypatines.fep.es/?partido=34659",403,"document")[0]=="blocking"
 assert classify_failure("https://example.com/image.png",403,"image") is None
 print("RFEP: classificació conservadora de recursos i denegacions validada.")
+
+# Stale LIVE survives the 165-minute window and requests official calendar recovery.
+from auto_he import union_events
+stale=copy.deepcopy(d)
+stale['resultats']=packet([])
+stale['agenda']=packet([{**f,'matchId':'12345'}])
+stale['directe']=packet([{**f,'matchId':'12345','status':'LIVE','homeScore':2,'awayScore':1}])
+late=now+timedelta(hours=8)
+s=new_state({});plan('directe',stale,s,late)
+assert s['pending']['calendar:3568']['recoverLive'] is True
+merge_calendar(stale,'3568',{'rows':[{**f,'matchId':'12345','status':'FINAL','homeScore':4,'awayScore':2}]},late)
+assert stale['directe']['rows'][0]['status']=='FINAL' and not unresolved_live(stale)
+assert stale['resultats']['rows'][0]['homeScore']==4
+e={'eventId':'goal-1','event':'goal','observedAt':'first'}
+assert len(union_events([e],[{**e,'observedAt':'second'}], [{'eventId':'goal-2','event':'goal'}]))==2
+print('HE: recuperació LIVE fora de franja i acumulació d’incidències verificades.')
