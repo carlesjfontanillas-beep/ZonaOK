@@ -63,6 +63,20 @@ jobs:
               # Do not keep restarting a workflow with a structural/startup failure.
               if len(runs)>=2 and all(r['conclusion'] in ('failure','timed_out','startup_failure','cancelled') and ('continue' in r['displayTitle'] or 'tick' in r['displayTitle']) for r in runs[:2]):
                   print('Dos reintents tècnics fallits; revisió necessària');sys.exit(0)
+          import_workflows={
+              'ZonaOK - avisos FECAPA',
+              'ZonaOK - En directe TOTAL AUTO (Safari / WebKit)',
+              'ZonaOK - Agenda TOTAL AUTO (Safari / WebKit)',
+              'ZonaOK - Actes TOTAL AUTO (Safari / WebKit)',
+              'ZonaOK - Actes i jugadors EN DIRECTE (Safari / WebKit)',
+              'ZonaOK - Classificacions AUTO (Safari / WebKit)',
+              'Importació automàtica de jugadors (Safari / WebKit)',
+              'ZonaOK - HE actualitzacions AUTO (Safari / WebKit)',
+          }
+          for status in ('in_progress','queued','pending','waiting','requested'):
+              current=json.loads(subprocess.check_output(['gh','run','list','--repo',repo,'--branch','main','--status',status,'--limit','100','--json','workflowName'],text=True))
+              if any(r.get('workflowName') in import_workflows for r in current):
+                  print('Cua comuna ocupada: HE conserva els blocs pendents');sys.exit(0)
           subprocess.run(['gh','workflow','run','zonaok-he-auto.yml','--repo',repo,'--ref','main','-f','mode=tick'],check=True)
           print('Cicle HE pendent o previst reactivat')
           PY
