@@ -112,8 +112,11 @@ class DailyAgenda(unittest.TestCase):
         self.assertEqual(report['unresolvedCount'],0)
         self.assertEqual(validate_publication(doc,out,packet,report),0)
     def test_daily_madrid_dst(self):
-        for month,utc_hour in [(1,9),(7,8)]:
+        # The timezone-aware workflow runs at 05:00 Madrid all year.
+        for month,utc_hour in [(1,4),(7,3)]:
             now=datetime(2026,month,10,utc_hour,12,tzinfo=timezone.utc)
-            self.assertTrue(should_run('agenda',f'0 {utc_hour} * * *',now,Path('unused'))[0])
-            self.assertFalse(should_run('agenda',f'0 {17-utc_hour} * * *',now,Path('unused'))[0])
+            self.assertTrue(should_run('agenda','0 5 * * *',now,Path('unused'))[0])
+            self.assertFalse(should_run('agenda','0 8 * * *',now,Path('unused'))[0])
+            outside=datetime(2026,month,10,utc_hour+1,12,tzinfo=timezone.utc)
+            self.assertFalse(should_run('agenda','0 5 * * *',outside,Path('unused'))[0])
 if __name__=='__main__':unittest.main()
