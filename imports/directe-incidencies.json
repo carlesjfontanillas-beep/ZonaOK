@@ -1,12 +1,77 @@
 {
   "new": 0,
-  "updated": 128,
-  "unmatched": 0,
+  "updated": 133,
+  "unmatched": 1,
   "ambiguousOrInvalid": 0,
   "unchanged": 0,
-  "unmatchedDetails": [],
+  "unmatchedDetails": [
+    {
+      "reason": "no_unique_fixture",
+      "fecapa": {
+        "iso": "2026-12-05",
+        "time": "13:00",
+        "competition": "OK LIGA IBERDROLA",
+        "home": "PAL",
+        "away": "CPM",
+        "homeScore": null,
+        "awayScore": null,
+        "homeLogo": "",
+        "awayLogo": "",
+        "leagueId": "",
+        "matchId": "",
+        "status": "SENSE COMENÇAR"
+      },
+      "sameTimeCandidates": [
+        {
+          "iso": "2026-12-05",
+          "time": "13:00",
+          "competition": "ALEVÍ OR 3",
+          "home": "CLUB PATI CALAFELL A",
+          "away": "VICIO PHC SANT CUGAT A",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-12-05",
+          "time": "13:00",
+          "competition": "ALEVÍ OR 3",
+          "home": "CLUB PATI CALAFELL C",
+          "away": "JOIERIA MONER SANT RAMON B",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-12-05",
+          "time": "13:00",
+          "competition": "FEM 11 OR",
+          "home": "MARTINELIA MANLLEU",
+          "away": "CLUB PATÍ VILA-SANA",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-12-05",
+          "time": "13:00",
+          "competition": "JUVENIL OR 6",
+          "home": "AUTO VIGATANA PATÍ VIC B",
+          "away": "AHC ANDORRA",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-12-05",
+          "time": "13:00",
+          "competition": "JUVENIL OR 9",
+          "home": "CH CALDES RECAM LÀSER B",
+          "away": "CLUB PATI TORDERA C",
+          "leagueId": "",
+          "matchId": ""
+        }
+      ]
+    }
+  ],
   "stateRegistered": 0,
   "stateRegistrationDetails": [],
   "legacyActes": 6435,
-  "resultsLast7Days": 727
+  "resultsLast7Days": 730
 }
