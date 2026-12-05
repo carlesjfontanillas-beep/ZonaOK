@@ -1,7 +1,7 @@
 {
   "new": 0,
-  "updated": 203,
-  "unmatched": 4,
+  "updated": 207,
+  "unmatched": 7,
   "ambiguousOrInvalid": 0,
   "unchanged": 0,
   "unmatchedDetails": [
@@ -13,13 +13,13 @@
         "competition": "OK LIGA IBERDROLA",
         "home": "CPF",
         "away": "CHM",
-        "homeScore": 1,
-        "awayScore": 0,
+        "homeScore": 3,
+        "awayScore": 1,
         "homeLogo": "",
         "awayLogo": "",
         "leagueId": "",
         "matchId": "",
-        "status": "EN JOC"
+        "status": "PERIOD 2"
       },
       "sameTimeCandidates": []
     },
@@ -31,13 +31,13 @@
         "competition": "OK LIGA IBERDROLA",
         "home": "CPVS",
         "away": "CPV",
-        "homeScore": null,
-        "awayScore": null,
+        "homeScore": 2,
+        "awayScore": 0,
         "homeLogo": "",
         "awayLogo": "",
         "leagueId": "",
         "matchId": "",
-        "status": "SENSE COMENÇAR"
+        "status": "PERIOD 2"
       },
       "sameTimeCandidates": [
         {
@@ -86,13 +86,13 @@
         "competition": "OK LIGA MASCULINA",
         "home": "HCL",
         "away": "CPV",
-        "homeScore": 0,
+        "homeScore": 2,
         "awayScore": 0,
         "homeLogo": "",
         "awayLogo": "",
         "leagueId": "",
         "matchId": "",
-        "status": "EN JOC"
+        "status": "PERIOD 2"
       },
       "sameTimeCandidates": [
         {
@@ -141,13 +141,13 @@
         "competition": "OK LIGA MASCULINA",
         "home": "RIV",
         "away": "LLO",
-        "homeScore": null,
-        "awayScore": null,
+        "homeScore": 2,
+        "awayScore": 0,
         "homeLogo": "",
         "awayLogo": "",
         "leagueId": "",
         "matchId": "",
-        "status": "SENSE COMENÇAR"
+        "status": "PERIOD 2"
       },
       "sameTimeCandidates": [
         {
@@ -187,10 +187,103 @@
           "matchId": ""
         }
       ]
+    },
+    {
+      "reason": "no_unique_fixture",
+      "fecapa": {
+        "iso": "2026-12-05",
+        "time": "19:30",
+        "competition": "OK LIGA PLATA NORTE",
+        "home": "REUS",
+        "away": "CPT",
+        "homeScore": 2,
+        "awayScore": 1,
+        "homeLogo": "",
+        "awayLogo": "",
+        "leagueId": "",
+        "matchId": "",
+        "status": "PERIOD 1"
+      },
+      "sameTimeCandidates": [
+        {
+          "iso": "2026-12-05",
+          "time": "19:30",
+          "competition": "3ª CATALANA GRUP A",
+          "home": "CLUB PATÍ BREDA A",
+          "away": "AUTO VIGATANA PATÍ VIC A",
+          "leagueId": "",
+          "matchId": ""
+        }
+      ]
+    },
+    {
+      "reason": "no_unique_fixture",
+      "fecapa": {
+        "iso": "2026-12-05",
+        "time": "19:45",
+        "competition": "OK LIGA IBERDROLA",
+        "home": "PHSC",
+        "away": "BIR",
+        "homeScore": 0,
+        "awayScore": 0,
+        "homeLogo": "",
+        "awayLogo": "",
+        "leagueId": "",
+        "matchId": "",
+        "status": "PERIOD 1"
+      },
+      "sameTimeCandidates": [
+        {
+          "iso": "2026-12-05",
+          "time": "19:45",
+          "competition": "NACIONAL CATALANA MASCULINA",
+          "home": "CLUB HOQUEI CADÍ",
+          "away": "HOQUEI CLUB RIPOLL",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-12-05",
+          "time": "19:45",
+          "competition": "NACIONAL CATALANA MASCULINA",
+          "home": "LLEIDANET ALPICAT",
+          "away": "GIRONA CLUB HOQUEI",
+          "leagueId": "",
+          "matchId": ""
+        }
+      ]
+    },
+    {
+      "reason": "no_unique_fixture",
+      "fecapa": {
+        "iso": "2026-12-05",
+        "time": "20:00",
+        "competition": "OK LIGA MASCULINA",
+        "home": "SHUM",
+        "away": "CPC",
+        "homeScore": null,
+        "awayScore": null,
+        "homeLogo": "",
+        "awayLogo": "",
+        "leagueId": "",
+        "matchId": "",
+        "status": "NOT STARTED"
+      },
+      "sameTimeCandidates": [
+        {
+          "iso": "2026-12-05",
+          "time": "20:00",
+          "competition": "1ª CATALANA GRUP A",
+          "home": "MARTINELIA MANLLEU",
+          "away": "ANDBANK- ANDORRA HOQUEI CLUB",
+          "leagueId": "",
+          "matchId": ""
+        }
+      ]
     }
   ],
   "stateRegistered": 0,
   "stateRegistrationDetails": [],
-  "legacyActes": 6487,
-  "resultsLast7Days": 819
+  "legacyActes": 6493,
+  "resultsLast7Days": 823
 }
