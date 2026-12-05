@@ -16,12 +16,12 @@ on:
     types: [completed]
     branches: [main]
   schedule:
-    - cron: '3,8,13,18,23,28,33,38,43,48,53,58 * * * *'
+    - cron: '3,13,23,33,43,53 * * * *'
 permissions:
   contents: read
   actions: write
 concurrency:
-  group: he-supervisor
+  group: zonaok-supervisors-hc-he
   cancel-in-progress: false
 jobs:
   recuperar:

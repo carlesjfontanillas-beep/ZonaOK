@@ -8,7 +8,7 @@ on:
       - 'tests/test_watchdog.py'
   workflow_dispatch:
   schedule:
-    - cron: '1,6,11,16,21,26,31,36,41,46,51,56 * * * *'
+    - cron: '1,11,21,31,41,51 * * * *'
   workflow_run:
     workflows:
       - ZonaOK - Agenda TOTAL AUTO (Chromium Playwright)
@@ -34,9 +34,8 @@ permissions:
   contents: read
   actions: write
 concurrency:
-  group: zonaok-watchdog-importacions
+  group: zonaok-supervisors-hc-he
   cancel-in-progress: false
-  queue: max
 jobs:
   supervisor:
     # Successful independent jobs also wake the watchdog when GitHub delays cron.

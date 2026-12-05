@@ -13,7 +13,7 @@ permissions:
   contents: write
   actions: write
 concurrency:
-  group: zonaok-actes-live
+  group: zonaok-import-global-hc-he
   cancel-in-progress: false
   queue: max
 jobs:

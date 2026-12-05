@@ -40,7 +40,7 @@ permissions:
 
 # Una cua per importació; publicació optimista amb fusió sobre el main actual.
 concurrency:
-  group: zonaok-import-agenda
+  group: zonaok-import-global-hc-he
   cancel-in-progress: false
   queue: max
 

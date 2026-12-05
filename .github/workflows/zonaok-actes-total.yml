@@ -15,8 +15,9 @@ permissions:
   contents: write
 
 concurrency:
-  group: zonaok-actes-total
+  group: zonaok-import-global-hc-he
   cancel-in-progress: false
+  queue: max
 
 jobs:
   importar-actes-total:

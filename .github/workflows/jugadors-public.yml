@@ -93,7 +93,7 @@ jobs:
       contents: write
       actions: write
     concurrency:
-      group: zonaok-public-jugadors
+      group: zonaok-import-global-hc-he
       cancel-in-progress: false
       queue: max
     env:

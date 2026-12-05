@@ -42,13 +42,19 @@ on:
   schedule:
     - cron: '0 6 * * *'
       timezone: Europe/Madrid
-    # Poll every five minutes; the schedule gate runs the full detector only near matches.
-    - cron: '*/5 * * * *'
+    # Poll every ten minutes; the schedule gate runs the full detector only near matches.
+    - cron: '*/10 * * * *'
       timezone: Europe/Madrid
 
 permissions:
   contents: read
   id-token: write
+
+# Preserve event-specific deliveries; serialize complete import workflows.
+concurrency:
+  group: zonaok-import-global-hc-he
+  cancel-in-progress: false
+  queue: max
 
 jobs:
   schedule-gate:

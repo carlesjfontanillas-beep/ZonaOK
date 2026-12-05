@@ -53,7 +53,7 @@ permissions:
   actions: write
 
 concurrency:
-  group: zonaok-import-classificacions
+  group: zonaok-import-global-hc-he
   cancel-in-progress: false
   queue: max
 
