@@ -250,7 +250,7 @@
     const F=window.ZonaOKFederacions;
     const records=source.teamRecords.filter(r=>mode==='esp'?F.isState(r.category):!F.isState(r.category));
     const ids=new Set(records.map(r=>r.key)),clubs=sorted(records.map(r=>r.club)),clubSet=new Set(clubs);
-    return {...source,teamRecords:records,clubs,teams:source.teams.filter(o=>ids.has(o.id)),categories:sorted(records.map(r=>r.category)),competitions:sorted(records.map(r=>r.competition)),clubNameLookup:new Map([...source.clubNameLookup].filter(([,club])=>clubSet.has(club))),agendaRows:source.agendaRows.filter(r=>F.allowRow(r,mode))};
+    return {...source,teamRecords:records,clubs,teams:source.teams.filter(o=>ids.has(o.id)),categories:sorted(records.map(r=>r.category)),competitions:sorted(records.map(r=>r.competition)),clubNameLookup:new Map([...(source.clubNameLookup||new Map())].filter(([,club])=>clubSet.has(club))),agendaRows:source.agendaRows.filter(r=>F.allowRow(r,mode))};
   }
   function scopedOptions(key, matchingClubs = new Set()) {
     if (key === 'clubs') return catalog.clubs;
