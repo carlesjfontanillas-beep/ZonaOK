@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-05T07:32:14Z",
+  "publishedAt": "2026-12-05T07:34:09Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "agenda",
   "rows": [
@@ -157280,9 +157280,9 @@
       "venue": "PAVELLÓ ST.HIPÒLIT DE VOLTREGÀ",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "151395",
+      "leagueId": "4784",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151395",
       "status": "FINAL",
       "round": "",
       "homeScore": 5,
@@ -157299,7 +157299,9 @@
         "proof": "unique-season-pair"
       },
       "lastDirecteAt": "2026-12-05T01:56:47Z",
-      "finalDetectedAt": "2026-12-04T21:53:12Z"
+      "finalDetectedAt": "2026-12-04T21:53:12Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-05T07:32:04.871714+00:00"
     },
     {
       "iso": "2026-12-04",
@@ -157310,9 +157312,9 @@
       "venue": "POLIESPORTIU MUNICIPAL DE CALAFELL",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "150324",
+      "leagueId": "4785",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar&partido=150324",
       "status": "FINAL",
       "round": "",
       "homeScore": 3,
@@ -157329,7 +157331,9 @@
         "proof": "unique-season-pair"
       },
       "lastDirecteAt": "2026-12-05T01:56:47Z",
-      "finalDetectedAt": "2026-12-04T21:47:05Z"
+      "finalDetectedAt": "2026-12-04T21:47:05Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-05T07:32:12.138227+00:00"
     },
     {
       "iso": "2026-12-04",
@@ -157340,9 +157344,9 @@
       "venue": "POLIESPORTIU MUNICIPAL DE JUNEDA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "146531",
+      "leagueId": "4774",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4774&vista=calendar&partido=146531",
       "status": "FINAL",
       "round": "",
       "homeScore": 1,
@@ -157353,7 +157357,9 @@
       "directeUpdatedAt": "2026-12-05T01:56:47Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-05T01:56:47Z",
-      "finalDetectedAt": "2026-12-04T22:09:57Z"
+      "finalDetectedAt": "2026-12-04T22:09:57Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-05T07:32:04.862874+00:00"
     },
     {
       "iso": "2026-12-04",
@@ -284488,7 +284494,7 @@
       "lastAgendaAt": "2026-11-27T06:12:13Z"
     }
   ],
-  "capturedAt": "2026-12-05T07:32:14Z",
+  "capturedAt": "2026-12-05T07:34:09Z",
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
     "BARÇA": "https://sidgad.cloud/fecapa/images/logos_clubes/234.png",
