@@ -1,86 +1,12 @@
 {
   "new": 0,
-  "updated": 78,
-  "unmatched": 1,
+  "updated": 92,
+  "unmatched": 0,
   "ambiguousOrInvalid": 0,
-  "unchanged": 1,
-  "unmatchedDetails": [
-    {
-      "reason": "no_unique_fixture",
-      "fecapa": {
-        "iso": "2026-12-04",
-        "time": "21:30",
-        "competition": "TERCERA CATALANA MASCULINA",
-        "home": "CPMA",
-        "away": "PSRA",
-        "homeScore": 2,
-        "awayScore": 3,
-        "homeLogo": "",
-        "awayLogo": "https://sidgad.cloud/fecapa/images/logos_clubes/289.png",
-        "leagueId": "",
-        "matchId": "",
-        "status": "FINAL"
-      },
-      "sameTimeCandidates": [
-        {
-          "iso": "2026-12-04",
-          "time": "21:30",
-          "competition": "1ª CATALANA GRUP A",
-          "home": "CP CONGRÉS",
-          "away": "CLUB PATI TORDERA",
-          "leagueId": "4776",
-          "matchId": "146904"
-        },
-        {
-          "iso": "2026-12-04",
-          "time": "21:30",
-          "competition": "3ª CATALANA GRUP A",
-          "home": "FARNERS",
-          "away": "CH LLORET CAFÈS CORNELLÀ",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-04",
-          "time": "21:30",
-          "competition": "FEM 19",
-          "home": "CLUB PATÍ VILA-SANA",
-          "away": "FENIE ENERGIA CERDANYOLA CCH",
-          "leagueId": "4792",
-          "matchId": "156201"
-        },
-        {
-          "iso": "2026-12-04",
-          "time": "21:30",
-          "competition": "JUVENIL OR 2",
-          "home": "CLUB PATÍ VOLTREGÀ C",
-          "away": "MARTINELIA MANLLEU A",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-04",
-          "time": "21:30",
-          "competition": "JUVENIL PLATA 1",
-          "home": "CLUB PATI CALAFELL C",
-          "away": "CHP MCDONALD'S AMPOSTA",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-04",
-          "time": "21:30",
-          "competition": "NACIONAL CATALANA MASCULINA",
-          "home": "CH JUNEDA",
-          "away": "HOQUEI CLUB CASTELLAR",
-          "leagueId": "",
-          "matchId": ""
-        }
-      ]
-    }
-  ],
+  "unchanged": 0,
+  "unmatchedDetails": [],
   "stateRegistered": 0,
   "stateRegistrationDetails": [],
-  "legacyActes": 6413,
-  "resultsLast7Days": 702
+  "legacyActes": 6418,
+  "resultsLast7Days": 705
 }
