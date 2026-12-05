@@ -410,6 +410,9 @@ async def capture_incidents(selection_path: Path, output: Path) -> None:
                     fixed = dict(fixture)
                     fixed["internalId"] = fixture.get("internalId") or fixture_id(fixture)
                     team_names = [str(fixed.get("home") or ""), str(fixed.get("away") or "")]
+                    if denied:
+                        raise RuntimeError("rfep_incidents_access_limited")
+                    observed_at = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
                     events_out = summary_incidents(incidence.get("text", ""), fixed, team_names, observed_at)
                     finished = snapshot["matchStatus"]=="FINAL"
                     fouls=official_team_fouls(modal_text,events_out,fixed)
@@ -420,8 +423,8 @@ async def capture_incidents(selection_path: Path, output: Path) -> None:
                     print(f"RFEP {league}/{match}: {len(events_out)} incidents, {snapshot['homeScore']}-{snapshot['awayScore']}, fouls={fouls}, {snapshot['matchStatus']}",flush=True)
                 finally:
                     await page.close()
-                if denied:
-                    raise RuntimeError("rfep_incidents_access_limited")
+                    if denied:
+                        raise RuntimeError("rfep_incidents_access_limited")
         finally:
             await browser.close()
     output.write_text(json.dumps({"schema": "zonaok-push-live-incidents-v1", "season": SEASON, "matches": matches_out}, ensure_ascii=False) + "\n", encoding="utf-8")
