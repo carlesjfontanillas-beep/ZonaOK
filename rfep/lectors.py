@@ -200,15 +200,25 @@ JS_DIRECTE = r"""(territory) => {
     const header=el.closest('.sidgad-liga-grupo')?.querySelector('.sidgad-liga-header-separador');
     const competition=C([...header?.childNodes||[]].filter(n=>n.nodeType===3).map(n=>n.textContent).join(' '))||T(header);
     let matchId='',leagueId='',actaUrl='';
-    for(const attr of ['idp','partidoId','partitId'])if(/^\d{4,10}$/.test(el.dataset?.[attr]||''))matchId=el.dataset[attr];
-    for(const anchor of el.querySelectorAll('a[href]')){
-      const raw=anchor.getAttribute('href')||'';
-      const match=raw.match(/(?:fep|rfep)_gr_(\d{4,10})_|(?:idp|partido|partit|match)(?:=|\/|_)(\d{4,10})/i);
-      if(match&&!matchId)matchId=match[1]||match[2];
-      try{const u=new URL(raw,location.href);if(u.protocol!=='https:'||!/^(?:www\.)?hockeypatines\.fep\.es$/i.test(u.hostname))continue;
-        if(/^\d{4,6}$/.test(u.searchParams.get('liga')||''))leagueId=u.searchParams.get('liga');
-        if(/^\d{4,10}$/.test(u.searchParams.get('partido')||'')&&/^\d{4,6}$/.test(u.searchParams.get('liga')||''))actaUrl=u.href;
-      }catch(_){}
+    const ids=new Set(),leagues=new Set(),urls=new Set();
+    for(const node of [el,...el.querySelectorAll('[data-match-id],[data-idp],[data-partido-id],[data-id-partido],[data-liga],[data-league-id],[data-partido],[data-partit-id],[onclick],a[href]')]){
+      const ds=node.dataset||{};
+      for(const v of [ds.matchId,ds.idp,ds.partidoId,ds.idPartido,ds.partido,ds.partitId])if(/^\d{4,10}$/.test(v||''))ids.add(String(v));
+      for(const v of [ds.liga,ds.leagueId,ds.ligaId])if(/^\d{4,6}$/.test(v||''))leagues.add(String(v));
+      for(const attr of ['href','onclick','data-href','data-url']){
+        const raw=node.getAttribute(attr)||'';
+        const m=raw.match(/(?:[?&](?:partido|idp)=|(?:fep|rfep)_gr_)(\d{4,10})(?:\b|_)/i);
+        if(m)ids.add(m[1]);
+        try{const u=new URL(raw,location.href);if(u.protocol!=='https:'||!/^(?:www\.)?hockeypatines\.fep\.es$/i.test(u.hostname))continue;
+          const lid=u.searchParams.get('liga'),mid=u.searchParams.get('partido');
+          if(/^\d{4,6}$/.test(lid||''))leagues.add(lid);
+          if(/^\d{4,10}$/.test(mid||'')){ids.add(mid);urls.add(u.href);}
+        }catch(_){}
+      }
+    }
+    if(ids.size===1&&leagues.size<=1){
+      matchId=[...ids][0];leagueId=leagues.size===1?[...leagues][0]:'';
+      if(urls.size===1)actaUrl=[...urls][0];
     }
     // Real NC live cards use sidgad-estado-directo, not the preview/final tag.
     // Only explicit official period/interval states are treated as live.
