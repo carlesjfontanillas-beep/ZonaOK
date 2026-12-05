@@ -12,8 +12,8 @@
     try {
       const raw = JSON.parse(localStorage.getItem(KEY) || '{}');
       return { opens: Number.isSafeInteger(raw.opens) && raw.opens >= 0 ? raw.opens : 0,
-        shown: Array.isArray(raw.shown) ? raw.shown.filter(x => typeof x === 'string') : [] };
-    } catch { return { opens: 0, shown: [] }; }
+        shown: Array.isArray(raw.shown) ? raw.shown.filter(x => typeof x === 'string') : [], hideHelp: raw.hideHelp === true };
+    } catch { return { opens: 0, shown: [], hideHelp: false }; }
   }
   function save(state) {
     try { localStorage.setItem(KEY, JSON.stringify(state)); return true; }
@@ -30,7 +30,7 @@
   }
   function eligible(c, state, now) {
     if (!c || c.enabled !== true || !text(c.id) || state.shown.includes(c.id) ||
-        c.opening !== state.opens || !text(c.title) || !text(c.message)) return false;
+        (c.kind === 'help' && state.hideHelp) || c.opening !== state.opens || !text(c.title) || !text(c.message)) return false;
     const start = c.startsAt == null ? -Infinity : Date.parse(c.startsAt);
     const end = c.endsAt == null ? Infinity : Date.parse(c.endsAt);
     return start <= now && now < end;
@@ -87,6 +87,7 @@
       #zok-promo-dialog .zp-number svg{color:#061d33;width:20px;height:20px}
       #zok-promo-dialog .zp-status{font-size:12px;min-height:18px;margin:5px 0;color:#d4e5f3}
       #zok-promo-dialog .zp-dismiss{display:block;width:100%;min-height:46px;background:#ffd000;color:#061d33;border:0;border-radius:99px;padding:11px 15px;font-weight:900;font-size:16px;margin-top:12px}
+       #zok-promo-dialog .zp-no-help{display:block;width:100%;margin-top:12px;padding:8px;background:transparent;border:0;color:#b4d2e8;font-size:12px;text-decoration:underline}
       #zok-promo-dialog .zp-heart svg{width:54px;height:54px}
       #zok-promo-dialog .zp-milestone{font-size:64px;color:#ffd54a;font-weight:950;line-height:1}
       #zok-promo-dialog .zp-milestone small{display:block;color:#fff;font-size:17px}
@@ -103,9 +104,9 @@
     const strap=element('div','El teu hoquei'); strap.className='zp-strap';
     dialog.append(close,brand,strap);
     if(preview){const mark=element('div','PREVISUALITZACIÓ · '+c.opening+'a obertura');mark.className='zp-preview';dialog.append(mark);}
-    if(c.kind==='support' && c.opening===50){
-      const milestone=element('div','50');milestone.className='zp-milestone';milestone.append(element('small','obertures'));dialog.append(milestone);
-    }else if(c.kind==='support' && c.opening===25){
+    if(c.kind==='support' && c.opening===100){
+      const milestone=element('div','100');milestone.className='zp-milestone';milestone.append(element('small','obertures'));dialog.append(milestone);
+    }else if(c.kind==='support' && c.opening===50){
       const heart=element('div');heart.className='zp-heart';heart.append(icon('heart'));dialog.append(heart);
     }
     const title=element('h2',text(c.title));title.id='zok-promo-title';
@@ -146,9 +147,11 @@
       }
       dialog.append(status);
     }
+    if(c.kind==='help'){const tip=element('div');tip.className='zp-heart';tip.append(icon(c.icon||'star'));title.before(tip);}
     const url=safeUrl(c.buttonUrl);
     if(url&&text(c.buttonText)){const link=element('a',text(c.buttonText));link.className='zp-link';link.href=url;link.target='_blank';link.rel='noopener noreferrer';dialog.append(link);}
     dialog.append(button(text(c.dismissText)||'Tancar','zp-dismiss',()=>dialog.close()));
+    if(c.kind==='help'){const skip=button('No vull veure més consells d’ajuda','zp-no-help',()=>{if(!preview){const current=read();if(!save({...current,hideHelp:true}))return;}dialog.close();});dialog.append(skip);}
     const previous=document.activeElement;
     dialog.addEventListener('close',()=>{dialog.remove();style.remove();if(previous&&previous.isConnected)previous.focus({preventScroll:true});},{once:true});
     document.head.append(style);document.body.append(dialog);
