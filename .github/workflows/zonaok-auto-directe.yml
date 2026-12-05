@@ -188,7 +188,7 @@ jobs:
             diagnostic-duplicats-directe.json
 
       - name: Continuïtat En directe si GitHub retarda el cron
-        if: ${{ always() && !cancelled() && (github.event_name == 'schedule' || github.event_name == 'push' || inputs.publish == true) && (github.event_name != 'schedule' || steps.schedule_gate.outputs.run == 'true') }}
+        if: ${{ success() && (github.event_name == 'schedule' || github.event_name == 'push' || inputs.publish == true) && (github.event_name != 'schedule' || steps.schedule_gate.outputs.run == 'true') }}
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
