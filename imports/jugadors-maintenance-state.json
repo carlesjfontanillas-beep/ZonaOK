@@ -449445,10 +449445,10 @@
     "4781|153664": {
       "status": "pending",
       "fingerprint": "[3,2,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153664\"]",
-      "checkedAt": "2026-12-05T14:59:07.800641+00:00",
+      "checkedAt": "2026-12-05T15:28:50.187915+00:00",
       "statsAttemptRevision": 4,
       "partial": false,
-      "incompleteReason": "TimeoutError"
+      "incompleteReason": "summary_empty"
     },
     "4781|153843": {
       "status": "verified",
@@ -485287,7 +485287,7 @@
     "4804|158502": {
       "status": "pending",
       "fingerprint": "[0,10,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4804&vista=calendar&partido=158502\"]",
-      "checkedAt": "2026-12-05T14:59:07.800616+00:00",
+      "checkedAt": "2026-12-05T15:28:08.956600+00:00",
       "statsAttemptRevision": 4,
       "partial": false,
       "incompleteReason": "closure_unverified"
@@ -485295,7 +485295,7 @@
     "4781|153841": {
       "status": "pending",
       "fingerprint": "[10,0,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153841\"]",
-      "checkedAt": "2026-12-05T14:58:13.345022+00:00",
+      "checkedAt": "2026-12-05T15:28:08.956570+00:00",
       "statsAttemptRevision": 4,
       "partial": false,
       "incompleteReason": "closure_unverified"
@@ -490249,6 +490249,164 @@
           {
             "period": "TOTAL",
             "score": "5-5",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4785|150446": {
+      "status": "verified",
+      "fingerprint": "[9,2,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar&partido=150446\"]",
+      "checkedAt": "2026-12-05T15:27:23.767282+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "9",
+            "away": "2"
+          },
+          "FALTES": {
+            "home": "6",
+            "away": "8"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 6,
+          "away": 8
+        },
+        "header": {
+          "competition": "JUVENIL PLATA 2",
+          "season": "2026/2027",
+          "venue": "CLUB ESPORTIU NOIA",
+          "dateTime": "05/12/2026 - 15:00",
+          "round": "JORNADA 11",
+          "referee1": "RODRIGUEZ URPÍ, MAX",
+          "timekeeper": "ARZAMENDI ELORZA,JOSE MARIA",
+          "rinkDelegate": "ARZAMENDI ELORZA,JOSE MARIA"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "JURADO MARQUEZ, IVAN"
+            },
+            {
+              "role": "Delegat",
+              "name": "CANO GONZALEZ, LLUIS"
+            }
+          ],
+          "away": [
+            {
+              "role": "Delegat",
+              "name": "BARCO CEPA, MANU"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "ACIN DOÑATE, JOAN RAMON"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "9-2",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4791|159292": {
+      "status": "verified",
+      "fingerprint": "[1,2,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4791&vista=calendar&partido=159292\"]",
+      "checkedAt": "2026-12-05T15:27:23.775697+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "1",
+            "away": "2"
+          },
+          "FALTES": {
+            "home": "4",
+            "away": "5"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 4,
+          "away": 5
+        },
+        "header": {
+          "competition": "ALEVÍ BRONZE",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ FOLGUEROLES LES ALZINES",
+          "dateTime": "05/12/2026 - 15:00",
+          "round": "JORNADA 11",
+          "referee1": "COSTA QUINTANA, ORIOL",
+          "timekeeper": "Joan Coma Sans",
+          "rinkDelegate": "Joan Coma Sans"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "ROCA SORT, ISAAC"
+            },
+            {
+              "role": "Delegat",
+              "name": "APARICIO BARDOLET, ENRIC"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "LA BLANCA VALENCIA, ALVARO"
+            },
+            {
+              "role": "Delegat",
+              "name": "CORRAL BLANCH, NEUS"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "SAIZ ANGOSTO, ALBA"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "DENGRA TINEO, CARLOS"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "1-2",
             "fouls": "0-0"
           }
         ],

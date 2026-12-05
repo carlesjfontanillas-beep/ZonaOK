@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-05T15:20:45Z",
+  "publishedAt": "2026-12-05T15:30:29Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "agenda",
   "rows": [
@@ -159466,9 +159466,9 @@
       "venue": "PAVELLÓ FOLGUEROLES LES ALZINES",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "159292",
+      "leagueId": "4791",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4791&vista=calendar&partido=159292",
       "status": "FINAL",
       "round": "",
       "homeScore": 1,
@@ -159479,7 +159479,9 @@
       "directeUpdatedAt": "2026-12-05T15:20:42Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-05T15:20:42Z",
-      "finalDetectedAt": "2026-12-05T15:20:42Z"
+      "finalDetectedAt": "2026-12-05T15:20:42Z",
+      "actaCheckedAt": "2026-12-05T15:27:23.775697+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-12-05",
@@ -159543,9 +159545,9 @@
       "venue": "CLUB ESPORTIU NOIA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "150446",
+      "leagueId": "4785",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar&partido=150446",
       "status": "FINAL",
       "round": "",
       "homeScore": 9,
@@ -159556,7 +159558,9 @@
       "directeUpdatedAt": "2026-12-05T15:20:42Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-05T15:20:42Z",
-      "finalDetectedAt": "2026-12-05T15:20:42Z"
+      "finalDetectedAt": "2026-12-05T15:20:42Z",
+      "actaCheckedAt": "2026-12-05T15:27:23.767282+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-12-05",
@@ -284836,7 +284840,7 @@
       "lastAgendaAt": "2026-11-27T06:12:13Z"
     }
   ],
-  "capturedAt": "2026-12-05T15:20:45Z",
+  "capturedAt": "2026-12-05T15:30:29Z",
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
     "BARÇA": "https://sidgad.cloud/fecapa/images/logos_clubes/234.png",
