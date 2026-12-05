@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-05T12:53:59Z",
+  "publishedAt": "2026-12-05T12:56:33Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "agenda",
   "rows": [
@@ -158700,9 +158700,9 @@
       "venue": "PAVELLÓ MUNICIPAL L ESPLUGA DE FRANCOLÍ",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "152682",
+      "leagueId": "4789",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=152682",
       "status": "FINAL",
       "round": "",
       "homeScore": 1,
@@ -158713,7 +158713,9 @@
       "directeUpdatedAt": "2026-12-05T12:53:56Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-05T12:53:56Z",
-      "finalDetectedAt": "2026-12-05T12:50:57Z"
+      "finalDetectedAt": "2026-12-05T12:50:57Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-05T12:53:31.193485+00:00"
     },
     {
       "iso": "2026-12-05",
@@ -158779,9 +158781,9 @@
       "venue": "COMPLEX ESPORTIU DE LES COMES",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "152849",
+      "leagueId": "4789",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=152849",
       "status": "FINAL",
       "round": "",
       "homeScore": 4,
@@ -158792,7 +158794,9 @@
       "directeUpdatedAt": "2026-12-05T12:53:56Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-05T12:53:56Z",
-      "finalDetectedAt": "2026-12-05T12:50:57Z"
+      "finalDetectedAt": "2026-12-05T12:50:57Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-05T12:53:31.204876+00:00"
     },
     {
       "iso": "2026-12-05",
@@ -158826,9 +158830,9 @@
       "venue": "PAVELLO SANT JUST",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "152177",
+      "leagueId": "4786",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152177",
       "status": "FINAL",
       "round": "",
       "homeScore": 8,
@@ -158839,7 +158843,9 @@
       "directeUpdatedAt": "2026-12-05T12:53:56Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-05T12:53:56Z",
-      "finalDetectedAt": "2026-12-05T12:41:17Z"
+      "finalDetectedAt": "2026-12-05T12:41:17Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-05T12:53:21.558055+00:00"
     },
     {
       "iso": "2026-12-05",
@@ -158879,9 +158885,9 @@
       "venue": "MASIES DE VOLTREGA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "151450",
+      "leagueId": "4784",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151450",
       "status": "FINAL",
       "round": "",
       "homeScore": 17,
@@ -158892,7 +158898,9 @@
       "directeUpdatedAt": "2026-12-05T12:53:56Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-05T12:53:56Z",
-      "finalDetectedAt": "2026-12-05T12:50:57Z"
+      "finalDetectedAt": "2026-12-05T12:50:57Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-05T12:53:21.548415+00:00"
     },
     {
       "iso": "2026-12-05",
@@ -284692,7 +284700,7 @@
       "lastAgendaAt": "2026-11-27T06:12:13Z"
     }
   ],
-  "capturedAt": "2026-12-05T12:53:59Z",
+  "capturedAt": "2026-12-05T12:56:33Z",
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
     "BARÇA": "https://sidgad.cloud/fecapa/images/logos_clubes/234.png",

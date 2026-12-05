@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-05T12:42:20Z",
+  "generatedAt": "2026-12-05T12:56:33Z",
   "source": "FECAPA-PLAYWRIGHT",
   "fixtures": [
     {
@@ -58135,6 +58135,15 @@
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=152907"
     },
     {
+      "league": "4789",
+      "id": "152682",
+      "iso": "2026-12-05",
+      "time": "12:15",
+      "home": "HOQUEI CASAL ESPLUGA B",
+      "away": "CH CALDES RECAM LÀSER A",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=152682"
+    },
+    {
       "league": "4802",
       "id": "159439",
       "iso": "2026-12-05",
@@ -58142,6 +58151,33 @@
       "home": "OXFORD HC SALT",
       "away": "MOLLET HC A",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4802&vista=calendar&partido=159439"
+    },
+    {
+      "league": "4789",
+      "id": "152849",
+      "iso": "2026-12-05",
+      "time": "12:30",
+      "home": "IGUALADA HC C",
+      "away": "CLUB D'ESPORTS VENDRELL",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=152849"
+    },
+    {
+      "league": "4786",
+      "id": "152177",
+      "iso": "2026-12-05",
+      "time": "12:30",
+      "home": "INNOAESTHETICS HC SANT JUST B",
+      "away": "GEIEG B",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152177"
+    },
+    {
+      "league": "4784",
+      "id": "151450",
+      "iso": "2026-12-05",
+      "time": "12:30",
+      "home": "CLUB PATÍ VOLTREGÀ A",
+      "away": "HOQUEI BANYOLES",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151450"
     }
   ]
 }
