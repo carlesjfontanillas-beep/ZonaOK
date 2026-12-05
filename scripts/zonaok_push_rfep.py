@@ -206,7 +206,14 @@ def events(agenda_path: Path, live_path: Path, *, now: datetime | None = None,
     return output
 
 
-def candidates(agenda_path: Path, live_path: Path, *, now: datetime | None = None) -> dict:
+# Explicit official match URL supplied by the user; exact fixture only.
+# Expire automatically outside its match window. No inference from score/name alone.
+CONFIRMED_MATCH_IDS = {
+    ("2026-12-05", "13:00", "OK LIGA IBERDROLA", "GENERALI HC PALAU", "MARTINELIA MANLLEU"): ("3569", "34659"),
+}
+
+
+def candidates(agenda_path: Path, live_path: Path, *, now: datetime | None = None, archive: bool = False) -> dict:
     now = now or datetime.now(timezone.utc)
     local = now.astimezone(MADRID)
     _, agenda = read_rows(agenda_path, "RFEP")
@@ -214,34 +221,85 @@ def candidates(agenda_path: Path, live_path: Path, *, now: datetime | None = Non
     _, live = read_rows(live_path, "RFEP")
     output = []
     seen = set()
+    def add(row, league_id, match_id, status):
+        if not re.fullmatch(r"\d{4,6}", league_id) or not re.fullmatch(r"\d{4,10}", match_id):
+            return
+        ident = fixture_id({**row, "leagueId": league_id})
+        if not ident or ident in seen:
+            return
+        try:
+            kickoff = datetime.strptime(f'{row["iso"]} {row["time"]}', "%Y-%m-%d %H:%M").replace(tzinfo=MADRID)
+        except (KeyError, TypeError, ValueError):
+            return
+        if not timedelta(0) <= local - kickoff <= WINDOW:
+            return
+        fixture = fixture_payload(agenda_fixture({**row, "leagueId": league_id}))
+        fixture["matchId"] = match_id
+        output.append({"fixture": fixture, "status": status, "source": "RFEP"})
+        seen.add(ident)
     for live_row in live:
         status = norm(live_row.get("status"))
-        if not LIVE_RE.search(status) or FINAL_RE.search(status) or EXCLUDED_RE.search(status):
+        if EXCLUDED_RE.search(status) or not (LIVE_RE.search(status) or (archive and FINAL_RE.search(status))):
             continue
-        match_id = str(live_row.get("matchId") or "")
-        if not re.fullmatch(r"\d{4,10}", match_id):
+        if not archive and FINAL_RE.search(status):
             continue
         key = identity(live_row)
         row = by_identity.get(key) if key else None
         row = row or live_row
         league_id = str(live_row.get("leagueId") or row.get("leagueId") or "")
-        if not re.fullmatch(r"\d{4,6}", league_id):
+        if row.get("leagueId") and str(row["leagueId"]) != league_id:
             continue
-        ident = fixture_id(row)
-        if not ident or ident in seen:
+        match_id = str(live_row.get("matchId") or row.get("matchId") or "")
+        if live_row.get("matchId") and row.get("matchId") and str(live_row["matchId"]) != str(row["matchId"]):
             continue
-        try:
-            kickoff = datetime.strptime(f'{row["iso"]} {row["time"]}', "%Y-%m-%d %H:%M").replace(tzinfo=MADRID)
-        except (KeyError, TypeError, ValueError):
-            continue
-        if not timedelta(0) <= local - kickoff <= WINDOW:
-            continue
-        fixture = fixture_payload(agenda_fixture(row))
-        # Carry the official identifiers when RFEP has now created them.
-        fixture["leagueId"], fixture["matchId"] = league_id, match_id
-        output.append({"fixture": fixture, "status": live_row.get("status") or "EN JOC", "source": "RFEP"})
-        seen.add(ident)
+        add(row, league_id, match_id, live_row.get("status") or "EN JOC")
+    if archive:
+        # HC-style independent archive: official IDs already known in Agenda
+        # may be checked even when the sidebar omits the match or its ID.
+        # capture_incidents validates the actual modal and status before publish.
+        for key,row in by_identity.items():
+            if row.get("scheduleConfirmed") is False or row.get("dateProvisional") or row.get("timeProvisional") or EXCLUDED_RE.search(norm(row.get("status"))):
+                continue
+            league_id,match_id=str(row.get("leagueId") or ""),str(row.get("matchId") or "")
+            confirmed=CONFIRMED_MATCH_IDS.get(key)
+            if confirmed and league_id==confirmed[0] and not match_id:
+                match_id=confirmed[1]
+            add(row,league_id,match_id,row.get("status") or "")
     return {"schema": "zonaok-push-live-candidates-v1", "season": SEASON, "source": "RFEP", "matches": output}
+
+
+def modal_snapshot(text: str, fixture: dict) -> dict | None:
+    """Check exact teams and official kickoff; read score/status from modal header."""
+    header = re.split(r"FICHA RESUMEN|ESTAD[IÍ]STICAS DEL PARTIDO|INCIDENCIAS", text, maxsplit=1, flags=re.I)[0]
+    lines = [norm(v) for v in header.splitlines() if v.strip()]
+    if not all(norm(fixture.get(side)) in lines for side in ("home", "away")):
+        return None
+    try:
+        date=datetime.strptime(fixture["iso"],"%Y-%m-%d").strftime("%d/%m/%Y")
+    except (ValueError,KeyError):
+        return None
+    if not any(date in v and fixture.get("time","") in v for v in lines):
+        return None
+    scores=[re.fullmatch(r"(\d{1,3})\s*[-–:]\s*(\d{1,3})",v) for v in lines]
+    scores=[(int(m[1]),int(m[2])) for m in scores if m]
+    if len(set(scores)) != 1:
+        return None
+    status=next((v for v in lines if FINAL_RE.fullmatch(v) or LIVE_RE.fullmatch(v) or re.fullmatch(r"PERIODO\s+\d+",v)), "")
+    if not status:
+        return None
+    return {"homeScore":scores[0][0],"awayScore":scores[0][1],"matchStatus":"FINAL" if FINAL_RE.fullmatch(status) else "EN JOC"}
+
+
+def official_team_fouls(text: str, events: list[dict], fixture: dict) -> dict:
+    lines=[norm(v) for v in text.splitlines() if v.strip()]
+    values=[(int(lines[i-1]),int(lines[i+1])) for i,v in enumerate(lines) if v=="FALTAS" and 0<i<len(lines)-1 and lines[i-1].isdigit() and lines[i+1].isdigit()]
+    if len(set(values))==1:
+        return {"home":values[0][0],"away":values[0][1]}
+    result={}
+    for side in ("home","away"):
+        counts=[int(v) for e in events if e.get("event")=="foul" and norm(e.get("team"))==norm(fixture.get(side)) for v in e.get("details",[]) if re.fullmatch(r"\d{1,3}",str(v))]
+        if counts:result[side]=max(counts)
+    return result
 
 
 def read_live_rows(path: Path) -> list[dict]:
@@ -308,7 +366,7 @@ async def capture_incidents(selection_path: Path, output: Path) -> None:
                 league, match = str(fixture.get("leagueId") or ""), str(fixture.get("matchId") or "")
                 if not re.fullmatch(r"\d{4,6}", league) or not re.fullmatch(r"\d{4,10}", match):
                     continue
-                target = ROOT + "?" + urlencode({"liga": league, "vista": "calendar", "partido": match})
+                target = ROOT + "?" + urlencode({"partido": match})
                 if urlparse(target).hostname not in HOSTS:
                     continue
                 page = await context.new_page()
@@ -339,7 +397,11 @@ async def capture_incidents(selection_path: Path, output: Path) -> None:
                         continue
                     await tabs[0].click(timeout=5000)
                     await page.wait_for_timeout(800)
-                    summary = await page.evaluate(rfep_acta.CAPTURE, {"league": league, "mode": "summary"})
+                    modal_text=await scope.inner_text()
+                    snapshot=modal_snapshot(modal_text,fixture)
+                    if not snapshot:
+                        print(f"RFEP {league}/{match}: modal identity/status/score unverified",flush=True)
+                        continue
                     incidence = await page.evaluate(SUMMARY_INCIDENTS)
                     if not incidence.get("found"):
                         continue
@@ -348,11 +410,13 @@ async def capture_incidents(selection_path: Path, output: Path) -> None:
                     fixed["internalId"] = fixture.get("internalId") or fixture_id(fixture)
                     team_names = [str(fixed.get("home") or ""), str(fixed.get("away") or "")]
                     events_out = summary_incidents(incidence.get("text", ""), fixed, team_names, observed_at)
-                    labels = await scope.locator(".sidgad-modal-status:visible").all_inner_texts()
-                    finished = any(norm(label) in {"FINAL", "FINALIZADO", "FINALITZAT", "ACABADO", "ACABAT", "FINISHED", "FULL TIME"} for label in labels)
+                    finished = snapshot["matchStatus"]=="FINAL"
+                    fouls=official_team_fouls(modal_text,events_out,fixed)
                     matches_out.append({"source": "RFEP", "fixture": fixed, "observedAt": observed_at,
-                                        "startedNow": False, "incidents": events_out,
-                                        **({"matchStatus": "FINAL", "finalDetectedAt": observed_at} if finished else {})})
+                                        "startedNow": False, "incidents": events_out, **snapshot,
+                                        "teamFouls":fouls,
+                                        **({"finalDetectedAt": observed_at} if finished else {})})
+                    print(f"RFEP {league}/{match}: {len(events_out)} incidents, {snapshot['homeScore']}-{snapshot['awayScore']}, fouls={fouls}, {snapshot['matchStatus']}",flush=True)
                 finally:
                     await page.close()
         finally:
@@ -371,6 +435,7 @@ def main() -> int:
     p.add_argument("--before-agenda", type=Path)
     p.add_argument("--output", type=Path, required=True)
     p = sub.add_parser("candidates")
+    p.add_argument("--archive", action="store_true")
     p.add_argument("--agenda", type=Path, default=Path("esp/agenda.json"))
     p.add_argument("--live", type=Path, required=True)
     p.add_argument("--output", type=Path, required=True)
@@ -394,7 +459,7 @@ def main() -> int:
         print(f"Esdeveniments RFEP: {len(result['events'])}")
         return 0
     if args.command == "candidates":
-        result = candidates(args.agenda, args.live)
+        result = candidates(args.agenda, args.live, archive=args.archive)
         args.output.write_text(json.dumps(result, ensure_ascii=False) + "\n", encoding="utf-8")
         print(f"Candidats RFEP: {len(result['matches'])}")
         return 0
