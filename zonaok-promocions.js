@@ -71,6 +71,7 @@
       #zok-promo-dialog .zp-close{position:absolute;top:5px;right:5px;background:none;border:0;color:#fff;width:44px;height:44px;font-size:30px}
       #zok-promo-dialog .zp-brand{font-weight:950;font-size:26px;letter-spacing:-.06em;margin:10px 24px 0}
       #zok-promo-dialog .zp-brand span{color:#ffd54a}
+      #zok-promo-dialog .zp-inline-brand{font-weight:950;letter-spacing:-.06em;white-space:nowrap;color:#fff;font-size:18px} #zok-promo-dialog .zp-inline-brand span{color:#ffd54a} #zok-promo-dialog svg.zp-inline-home{display:inline-block;width:22px;height:22px;vertical-align:middle;color:#fff;background:#214d6d;border-radius:4px;padding:2px}
       #zok-promo-dialog .zp-strap{font-size:11px;font-weight:700;color:#d4e5f3;margin:0 0 16px}
       #zok-promo-dialog h2{color:#fff;font-size:clamp(23px,6.6vw,32px);line-height:1.08;letter-spacing:-.035em;font-weight:900;margin:10px 0 12px}
       #zok-promo-dialog .zp-underline{width:76px;height:4px;background:#ffd54a;border-radius:99px;margin:0 auto 15px}
@@ -111,7 +112,17 @@
     }
     const title=element('h2',text(c.title));title.id='zok-promo-title';
     const underline=element('div');underline.className='zp-underline';dialog.append(title,underline);
-    const message=element('p',text(c.message));message.id='zok-promo-message';dialog.append(message);
+    const message=element('p',text(c.message));message.id='zok-promo-message';
+    if(c.kind==='help'&&c.opening===20){
+      const phrase='el logo de ZonaOK o la icona de la casa';
+      const parts=text(c.message).split(phrase);
+      if(parts.length===2){
+        const logo=element('span','ZONA');logo.className='zp-inline-brand';logo.append(element('span','OK'));logo.setAttribute('aria-label','ZonaOK');
+        const home=document.createElementNS('http://www.w3.org/2000/svg','svg');home.setAttribute('viewBox','0 0 24 24');home.setAttribute('fill','none');home.setAttribute('stroke','currentColor');home.setAttribute('stroke-width','1.8');home.setAttribute('stroke-linecap','round');home.setAttribute('stroke-linejoin','round');home.setAttribute('role','img');home.setAttribute('aria-label','Inici');home.classList.add('zp-inline-home');home.innerHTML='<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v12h14V9M9 21v-7h6v7"/>';
+        message.replaceChildren(document.createTextNode(parts[0]),logo,document.createTextNode(' o '),home,document.createTextNode(parts[1]));
+      }
+    }
+    dialog.append(message);
     const imgUrl=safeUrl(c.image,true);
     if(imgUrl){const img=element('img');img.src=imgUrl;img.alt=text(c.imageAlt);img.style.cssText='max-width:100%;max-height:180px;object-fit:contain';img.addEventListener('error',()=>img.remove(),{once:true});dialog.append(img);}
     if(c.kind==='welcome'){
