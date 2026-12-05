@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-05T13:46:35.071090+00:00",
+  "capturedAt": "2026-12-05T14:03:38.618658+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -19376,8 +19376,8 @@
       "competition": "ALEVÍ PLATA",
       "leagueId": "4790",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=clasificaciones",
-      "capturedAt": "2026-11-29T15:16:58.364602+00:00",
-      "standingsAt": "2026-11-29T15:16:58.364602+00:00",
+      "capturedAt": "2026-12-05T14:03:38.618658+00:00",
+      "standingsAt": "2026-12-05T14:03:38.618658+00:00",
       "standings": [
         {
           "pos": "1",
@@ -19496,6 +19496,29 @@
         },
         {
           "pos": "6",
+          "team": "HOQUEI CLUB ALPICAT B",
+          "teamId": "12055",
+          "teamLogo": "/fecapa/images/logos_clubes/333.png",
+          "played": "9",
+          "points": "15",
+          "gf": "37",
+          "ga": "37",
+          "difference": "0",
+          "stats": {
+            "PTS": "15",
+            "PJ": "9",
+            "PG": "5",
+            "PE": "0",
+            "PP": "4",
+            "GF": "37",
+            "GC": "37",
+            "DIF": "0"
+          },
+          "shortTeam": "HCAB",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "7",
           "team": "CEH OLÍMPIC REUS B",
           "teamId": "12450",
           "teamLogo": "/fecapa/images/logos_clubes/638_1.png",
@@ -19518,49 +19541,26 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "7",
+          "pos": "8",
           "team": "CP RIUDOMS D",
           "teamId": "12561",
           "teamLogo": "/fecapa/images/logos_clubes/330_4.png",
-          "played": "8",
+          "played": "9",
           "points": "12",
-          "gf": "37",
-          "ga": "32",
-          "difference": "5",
+          "gf": "38",
+          "ga": "40",
+          "difference": "-2",
           "stats": {
             "PTS": "12",
-            "PJ": "8",
+            "PJ": "9",
             "PG": "4",
             "PE": "0",
-            "PP": "4",
-            "GF": "37",
-            "GC": "32",
-            "DIF": "5"
+            "PP": "5",
+            "GF": "38",
+            "GC": "40",
+            "DIF": "-2"
           },
           "shortTeam": "CPR",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "8",
-          "team": "HOQUEI CLUB ALPICAT B",
-          "teamId": "12055",
-          "teamLogo": "/fecapa/images/logos_clubes/333.png",
-          "played": "8",
-          "points": "12",
-          "gf": "29",
-          "ga": "36",
-          "difference": "-7",
-          "stats": {
-            "PTS": "12",
-            "PJ": "8",
-            "PG": "4",
-            "PE": "0",
-            "PP": "4",
-            "GF": "29",
-            "GC": "36",
-            "DIF": "-7"
-          },
-          "shortTeam": "HCAB",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -23311,8 +23311,8 @@
       "competition": "FEM 11 OR",
       "leagueId": "4806",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4806&vista=clasificaciones",
-      "capturedAt": "2026-12-04T20:25:41.317898+00:00",
-      "standingsAt": "2026-12-04T20:25:41.317898+00:00",
+      "capturedAt": "2026-12-05T14:03:38.618658+00:00",
+      "standingsAt": "2026-12-05T14:03:38.618658+00:00",
       "standings": [
         {
           "pos": "1",
@@ -23388,49 +23388,26 @@
           "team": "CLUB PATÍ VILA-SANA",
           "teamId": "11603",
           "teamLogo": "/fecapa/images/logos_clubes/341_1.png",
-          "played": "8",
-          "points": "15",
-          "gf": "16",
+          "played": "9",
+          "points": "18",
+          "gf": "19",
           "ga": "11",
-          "difference": "5",
+          "difference": "8",
           "stats": {
-            "PTS": "15",
-            "PJ": "8",
-            "PG": "5",
+            "PTS": "18",
+            "PJ": "9",
+            "PG": "6",
             "PE": "0",
             "PP": "3",
-            "GF": "16",
+            "GF": "19",
             "GC": "11",
-            "DIF": "5"
+            "DIF": "8"
           },
           "shortTeam": "CPV",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
           "pos": "5",
-          "team": "VICIO PHC SANT CUGAT",
-          "teamId": "12284",
-          "teamLogo": "/fecapa/images/logos_clubes/282.png",
-          "played": "9",
-          "points": "14",
-          "gf": "12",
-          "ga": "14",
-          "difference": "-2",
-          "stats": {
-            "PTS": "14",
-            "PJ": "9",
-            "PG": "4",
-            "PE": "2",
-            "PP": "3",
-            "GF": "12",
-            "GC": "14",
-            "DIF": "-2"
-          },
-          "shortTeam": "HSCA",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "6",
           "team": "IGUALADA HC",
           "teamId": "12422",
           "teamLogo": "/fecapa/images/logos_clubes/252_1.png",
@@ -23453,30 +23430,30 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "7",
-          "team": "OXFORD HC SALT",
-          "teamId": "11526",
-          "teamLogo": "/fecapa/images/logos_clubes/318_1.png",
+          "pos": "6",
+          "team": "VICIO PHC SANT CUGAT",
+          "teamId": "12284",
+          "teamLogo": "/fecapa/images/logos_clubes/282.png",
           "played": "9",
-          "points": "11",
-          "gf": "19",
-          "ga": "18",
-          "difference": "1",
+          "points": "14",
+          "gf": "12",
+          "ga": "14",
+          "difference": "-2",
           "stats": {
-            "PTS": "11",
+            "PTS": "14",
             "PJ": "9",
-            "PG": "3",
+            "PG": "4",
             "PE": "2",
-            "PP": "4",
-            "GF": "19",
-            "GC": "18",
-            "DIF": "1"
+            "PP": "3",
+            "GF": "12",
+            "GC": "14",
+            "DIF": "-2"
           },
-          "shortTeam": "HCS",
+          "shortTeam": "HSCA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "8",
+          "pos": "7",
           "team": "INNOAESTHETICS HC SANT JUST A",
           "teamId": "12176",
           "teamLogo": "/fecapa/images/logos_clubes/288_1.png",
@@ -23496,6 +23473,29 @@
             "DIF": "1"
           },
           "shortTeam": "CSJA",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "8",
+          "team": "OXFORD HC SALT",
+          "teamId": "11526",
+          "teamLogo": "/fecapa/images/logos_clubes/318_1.png",
+          "played": "9",
+          "points": "11",
+          "gf": "19",
+          "ga": "18",
+          "difference": "1",
+          "stats": {
+            "PTS": "11",
+            "PJ": "9",
+            "PG": "3",
+            "PE": "2",
+            "PP": "4",
+            "GF": "19",
+            "GC": "18",
+            "DIF": "1"
+          },
+          "shortTeam": "HCS",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -23618,20 +23618,20 @@
           "team": "MARTINELIA MANLLEU",
           "teamId": "11309",
           "teamLogo": "/fecapa/images/logos_clubes/259.png",
-          "played": "8",
+          "played": "9",
           "points": "0",
           "gf": "17",
-          "ga": "73",
-          "difference": "-56",
+          "ga": "76",
+          "difference": "-59",
           "stats": {
             "PTS": "0",
-            "PJ": "8",
+            "PJ": "9",
             "PG": "0",
             "PE": "0",
-            "PP": "8",
+            "PP": "9",
             "GF": "17",
-            "GC": "73",
-            "DIF": "-56"
+            "GC": "76",
+            "DIF": "-59"
           },
           "shortTeam": "CPM",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -44042,6 +44042,12 @@
     {
       "leagueId": "4790",
       "group": "ALEVÍ PLATA 7",
+      "team": "HOQUEI CLUB ALPICAT B",
+      "shortTeam": "HCAB"
+    },
+    {
+      "leagueId": "4790",
+      "group": "ALEVÍ PLATA 7",
       "team": "CEH OLÍMPIC REUS B",
       "shortTeam": "LIMB"
     },
@@ -44050,12 +44056,6 @@
       "group": "ALEVÍ PLATA 7",
       "team": "CP RIUDOMS D",
       "shortTeam": "CPR"
-    },
-    {
-      "leagueId": "4790",
-      "group": "ALEVÍ PLATA 7",
-      "team": "HOQUEI CLUB ALPICAT B",
-      "shortTeam": "HCAB"
     },
     {
       "leagueId": "4790",
@@ -45020,26 +45020,26 @@
     {
       "leagueId": "4806",
       "group": "FEM 11 OR",
-      "team": "VICIO PHC SANT CUGAT",
-      "shortTeam": "HSCA"
-    },
-    {
-      "leagueId": "4806",
-      "group": "FEM 11 OR",
       "team": "IGUALADA HC",
       "shortTeam": "IHC"
     },
     {
       "leagueId": "4806",
       "group": "FEM 11 OR",
-      "team": "OXFORD HC SALT",
-      "shortTeam": "HCS"
+      "team": "VICIO PHC SANT CUGAT",
+      "shortTeam": "HSCA"
     },
     {
       "leagueId": "4806",
       "group": "FEM 11 OR",
       "team": "INNOAESTHETICS HC SANT JUST A",
       "shortTeam": "CSJA"
+    },
+    {
+      "leagueId": "4806",
+      "group": "FEM 11 OR",
+      "team": "OXFORD HC SALT",
+      "shortTeam": "HCS"
     },
     {
       "leagueId": "4806",
