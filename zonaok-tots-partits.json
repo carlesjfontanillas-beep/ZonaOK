@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-05T09:41:42Z",
+  "updatedAt": "2026-12-05T09:43:22Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-05T07:32:05Z",
@@ -158011,9 +158011,9 @@
       "venue": "PAVELLO PALAU PLEGAMANS",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "153108",
+      "leagueId": "4789",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=153108",
       "status": "FINAL",
       "round": "",
       "homeScore": 3,
@@ -158024,7 +158024,9 @@
       "directeUpdatedAt": "2026-12-05T09:41:39Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-05T09:41:39Z",
-      "finalDetectedAt": "2026-12-05T09:38:28Z"
+      "finalDetectedAt": "2026-12-05T09:38:28Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-05T09:40:25.385079+00:00"
     },
     {
       "iso": "2026-12-05",
@@ -284861,8 +284863,8 @@
   "stats": {
     "total": 12218,
     "withScores": 6487,
-    "withActaLinks": 6420,
-    "verifiedActes": 6333
+    "withActaLinks": 6421,
+    "verifiedActes": 6334
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",

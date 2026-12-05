@@ -449445,10 +449445,10 @@
     "4781|153664": {
       "status": "pending",
       "fingerprint": "[3,2,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153664\"]",
-      "checkedAt": "2026-12-05T09:21:27.073646+00:00",
+      "checkedAt": "2026-12-05T09:41:20.200875+00:00",
       "statsAttemptRevision": 4,
       "partial": false,
-      "incompleteReason": "summary_empty"
+      "incompleteReason": "TimeoutError"
     },
     "4781|153843": {
       "status": "verified",
@@ -485287,7 +485287,7 @@
     "4804|158502": {
       "status": "pending",
       "fingerprint": "[0,10,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4804&vista=calendar&partido=158502\"]",
-      "checkedAt": "2026-12-05T09:20:44.321012+00:00",
+      "checkedAt": "2026-12-05T09:41:20.200849+00:00",
       "statsAttemptRevision": 4,
       "partial": false,
       "incompleteReason": "closure_unverified"
@@ -485295,10 +485295,89 @@
     "4781|153841": {
       "status": "pending",
       "fingerprint": "[10,0,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153841\"]",
-      "checkedAt": "2026-12-05T09:20:44.320979+00:00",
+      "checkedAt": "2026-12-05T09:40:25.385118+00:00",
       "statsAttemptRevision": 4,
       "partial": false,
       "incompleteReason": "closure_unverified"
+    },
+    "4789|153108": {
+      "status": "verified",
+      "fingerprint": "[3,2,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=153108\"]",
+      "checkedAt": "2026-12-05T09:40:25.385079+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "3",
+            "away": "2"
+          },
+          "FALTES": {
+            "home": "5",
+            "away": "1"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 5,
+          "away": 1
+        },
+        "header": {
+          "competition": "ALEVÍ OR 1",
+          "season": "2026/2027",
+          "venue": "PAVELLO PALAU PLEGAMANS",
+          "dateTime": "05/12/2026 - 09:30",
+          "round": "JORNADA 11",
+          "referee1": "BARNILS CAMARILLAS, POL",
+          "timekeeper": "DOMINGO, SIDHARTA",
+          "rinkDelegate": "BOIXADERA COSTA, MIQUEL"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "GELMA PAZ, DAVID"
+            },
+            {
+              "role": "Delegat",
+              "name": "RUZ ALCARAZ, RUBEN"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "LÓPEZ CASTILLA, FRANCISCO BORJA"
+            },
+            {
+              "role": "Delegat",
+              "name": "MORELL SAÑE, ORIOL"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "BORRAS CAMPS, EDUARD"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "3-2",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
     }
   }
 }
