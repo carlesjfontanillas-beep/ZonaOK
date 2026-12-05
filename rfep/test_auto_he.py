@@ -60,3 +60,18 @@ assert 'stats:3592' in s['pending'] and 'calendar:3568' in s['pending']
 s['pending'].clear();s['livePollAt']=tick_now.isoformat();plan('tick',d,s,tick_now+timedelta(minutes=1));assert not s['pending']
 s=new_state({'deniedResponses':[{'status':403}]});plan('tick',d,s,tick_now);assert not s['pending'] and not s['completedSlots']
 print('HE: finestres, prioritats, denegació, deduplicació, marcadors, calendari, recuperació i planificador de reserva validats offline.')
+
+# HTTP errors observed by the browser: only clearly static 403s are ancillary.
+from access_policy import classify_failure
+base="https://www.server2.sidgad.es"
+assert classify_failure(base+"/rfep/images/logos_clubes/101.png",403,"image")[0]=="ancillary"
+assert classify_failure(base+"/assets/font.woff2",403,"font")[0]=="ancillary"
+for kind in ("document","xhr","fetch","script","stylesheet","unknown"):
+    assert classify_failure(base+"/calendar.php",403,kind)[0]=="blocking"
+    assert classify_failure(base+"/image.png",403,kind)[0]=="blocking"
+for status in (401,429,503):
+    assert classify_failure(base+"/logo.png",status,"image")[0]=="blocking"
+assert classify_failure(base+"/api/calendar",403,"image")[0]=="blocking"
+assert classify_failure("https://www.hockeypatines.fep.es/?partido=34659",403,"document")[0]=="blocking"
+assert classify_failure("https://example.com/image.png",403,"image") is None
+print("RFEP: classificació conservadora de recursos i denegacions validada.")
