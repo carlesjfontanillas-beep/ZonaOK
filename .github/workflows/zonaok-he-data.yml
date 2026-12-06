@@ -1,0 +1,73 @@
+name: "ZonaOK - HE Dades"
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: zonaok-he-data
+  cancel-in-progress: false
+jobs:
+  dades:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    env:
+      PYTHONPATH: scripts:rfep
+      ZONAOK_HE_DATA_LANE: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validar cua separada i planificador
+        run: |
+          python -m py_compile rfep/auto_he.py rfep/auto_he_plan.py rfep/validate_postmatch_publish.py
+          python rfep/test_auto_he.py
+          python rfep/test_he_data_lane.py
+      - name: Planificar només actes i dades de finals recents
+        id: gate
+        run: python rfep/auto_he.py gate --mode postmatch
+      - name: Instal·lar lector WebKit
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          python -m pip install 'playwright>=1.55,<2' 'jsonschema>=4.23,<5'
+          python -m playwright install --with-deps webkit
+      - name: Capturar dades postpartit
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          set -euo pipefail
+          rc=0
+          timeout --kill-after=10s 180s python rfep/auto_he.py run || rc=$?
+          if [[ "$rc" != 0 && "$rc" != 124 && "$rc" != 137 ]]; then exit "$rc"; fi
+          python rfep/auto_he.py validate
+          python rfep/reconstruir_fitxes_he.py esp
+      - name: Conservar cua i publicar només dades postpartit
+        if: steps.gate.outcome == 'success' && !cancelled()
+        run: |
+          set -euo pipefail
+          python rfep/auto_he.py decision
+          python rfep/auto_he.py validate
+          git diff --exit-code -- esp/agenda.json esp/resultats.json esp/directe.json esp/incidencies-directe.json esp/auto-estat.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- esp/auto-estat-dades.json esp/actes.json esp/actes-parcials.json esp/incidencies.json esp/classificacions.json esp/clubs.json esp/plantilles.json esp/jugadors-parcial.json esp/estadistiques.json esp/fitxes-calculades.json esp/estadistiques-calculades.json esp/fitxes-calculades-estat.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'HE Dades: publish validated post-match data and queue'
+          for attempt in 1 2 3 4; do
+            git fetch origin main
+            git rebase origin/main || { git rebase --abort; exit 1; }
+            python rfep/auto_he.py validate
+            python rfep/validate_postmatch_publish.py
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1
+      - name: Conservar diagnòstic
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zonaok-he-dades-state
+          path: esp/auto-estat-dades.json
+          if-no-files-found: ignore
+          retention-days: 14

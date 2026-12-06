@@ -25,11 +25,12 @@ WORKFLOWS = {
     "hc": ("zonaok-hc-import-live.yml", {"mode": "tick", "publish": "true", "match_cycle_only": "true"}, 22),
     "he": ("zonaok-he-auto.yml", {"mode": "directe", "match_cycle_only": "true"}, 22),
     "hc_data": ("zonaok-hc-data.yml", {}, 22),
+    "he_data": ("zonaok-he-data.yml", {}, 22),
 }
 WAITING = {"queued", "pending", "requested", "waiting"}
 ACTIVE = WAITING | {"in_progress"}
 COORDINATOR = "zonaok-start-import-cycle.yml"
-CADENCE = {"push": 5, "hc": 7, "he": 7, "hc_data": 5}
+CADENCE = {"push": 5, "hc": 7, "he": 7, "hc_data": 5, "he_data": 5}
 PAUSED_HE = {"3571", "3572", "3573"}
 FAILURES = {"failure", "timed_out", "startup_failure", "action_required"}
 
@@ -180,8 +181,8 @@ def launch(name, *, followup=False):
 def stale_targets(windows, now, primary=None):
     """Evaluate every lane on every wake; a missed cron must not lose a turn."""
     stale = []
-    for name in ("push", "hc", "he", "hc_data"):
-        if not windows[name]:
+    for name in ("push", "hc", "he", "hc_data", "he_data"):
+        if not windows.get(name):
             continue
         workflow, _, _ = WORKFLOWS[name]
         history = runs(workflow)
@@ -278,6 +279,14 @@ def main():
         recent = [row for row in catalog["matches"] if just_finished(row, now)]
         windows["hc_data"] = bool(any(recent_acta_final(r,now) and r.get("actaState")!="available" for r in recent) or targets({**catalog,"matches":recent},document("zonaok-classificacions.json"),now))
 
+    windows["he_data"] = False
+    if windows["he"] and not Path(".github/zonaok-directe-only").exists():
+        from sys import path as module_path
+        module_path.insert(0,"rfep")
+        from auto_he_plan import recent_postmatch
+        data_state = Path("esp/auto-estat-dades.json")
+        queued = document(data_state).get("pending",{}) if data_state.exists() else {}
+        windows["he_data"] = bool(queued or any(recent_postmatch(r,now) for r in read_rows("esp/resultats.json","rows")))
     report_freshness(windows, now)
     cron = os.environ.get("CRON", "")
     primary = SLOTS.get(cron) if args.mode == "coordinate" else None

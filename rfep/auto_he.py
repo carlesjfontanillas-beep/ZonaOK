@@ -7,13 +7,14 @@ from urllib.parse import urlparse,parse_qs
 from auto_he_plan import *
 
 ROOT=Path('esp')
-STATE=ROOT/'auto-estat.json'
+DATA_LANE=os.environ.get('ZONAOK_HE_DATA_LANE')=='1'
+STATE=ROOT/('auto-estat-dades.json' if DATA_LANE else 'auto-estat.json')
 DOCS=('agenda','resultats','directe','actes','incidencies','actes-parcials','clubs','classificacions','plantilles','jugadors-parcial','estadistiques','fitxes')
 STAMP=datetime.now(timezone.utc).isoformat()
 def read(n): 
     d=json.loads((ROOT/(n+'.json')).read_text(encoding='utf-8'));assert d['source']=='RFEP',n;return d
 def write(n,d):
-    p=ROOT/(n+'.json');tmp=p.with_suffix('.tmp')
+    p=STATE if n=='auto-estat' else ROOT/(n+'.json');tmp=p.with_suffix('.tmp')
     tmp.write_text(json.dumps(d,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8');tmp.replace(p)
 def docs():return {n:read(n) for n in DOCS}
 def norm(v):return re.sub(r'[^A-Z0-9]+',' ',''.join(c for c in unicodedata.normalize('NFD',str(v or '')) if unicodedata.category(c)!='Mn').upper()).strip()
@@ -23,8 +24,36 @@ SPORTS='number position played goals assists goalsAgainst saves foulsCommitted f
 def pkey(r):return key(r['leagueId']),key(r['teamId']),key(r['playerId'])
 def pair(r):return key(r['leagueId']),norm(r['home']),norm(r['away'])
 def clubkey(r):return key(r['leagueId']),norm(r['team'])
+def access_time(value):
+    try:
+        dt=datetime.fromisoformat(str(value).replace('Z','+00:00'))
+        return dt if dt.tzinfo else None
+    except (ValueError,TypeError):
+        return None
+
+def sync_access(s, other):
+    """Both lanes obey the newest persistent access hold; only explicit restoration clears it."""
+    own_hold=access_time(s.get('holdAt'))
+    other_hold=access_time(other.get('holdAt'))
+    restored=access_time(s.get('accessRestoredAt'))
+    other_restored=access_time(other.get('accessRestoredAt'))
+    if other.get('accessHold'):
+        if (not restored or not other_hold or other_hold>=restored) and (
+            not s.get('accessHold') or not own_hold or (other_hold and other_hold>own_hold)):
+            s.update(accessHold=True,holdReason=other.get('holdReason'),
+                     holdAt=other.get('holdAt'),deniedResponses=other.get('deniedResponses',[]))
+    elif other_restored and (not restored or other_restored>restored):
+        # The authoritative live access check is the only source of restoration.
+        if not s.get('accessHold') or (own_hold and other_restored>own_hold):
+            s.update(accessHold=False,holdReason=None,accessRestoredAt=other.get('accessRestoredAt'))
+    return s
+
 def state():
-    return read('auto-estat') if STATE.exists() else new_state(read('importacio-estat'))
+    s=json.loads(STATE.read_text(encoding='utf-8')) if STATE.exists() else new_state({} if DATA_LANE else read('importacio-estat'))
+    other=ROOT/('auto-estat.json' if DATA_LANE else 'auto-estat-dades.json')
+    if other.exists():
+        s=sync_access(s,json.loads(other.read_text(encoding='utf-8')))
+    return s
 def replace_rows(d,n,rows):
     d[n]={**d[n],'rows':rows,'capturedAt':STAMP}
 def merge_rows(d,n,rows,fn):
@@ -462,6 +491,8 @@ def match_cycle_standings_enabled():
     return False
 
 def selected_task(s, d, now):
+    if DATA_LANE:
+        return next_task({**s,'pending':{k:v for k,v in s['pending'].items() if v['kind'] in POSTMATCH_KINDS}})
     if os.environ.get('ZONAOK_DIRECTE_ONLY') != '1':
         return next_task(s)
     due = set(standings_due(d['resultats']['rows'], s, now)) if match_cycle_standings_enabled() else set()
@@ -480,11 +511,15 @@ def gate(mode,restored):
         # Only explicit operator confirmation of restored authorized source access.
         s.update(accessHold=False,holdReason=None,accessRestoredAt=STAMP)
     now = datetime.now(timezone.utc)
-    plan(mode,d,s,now)
+    if DATA_LANE:
+        if mode!='postmatch' or restored:raise ValueError('Invalid post-match lane request')
+        plan_postmatch(d,s,now)
+    else:
+        plan(mode,d,s,now)
     if mode == 'directe' and match_cycle_standings_enabled() and not s.get('accessHold'):
         plan('classificacions-live',d,s,now)
     # Retain queued tasks during a hold, without repeated scheduled writes.
-    if not s.get('accessHold') or not STATE.exists() or mode=='cycle' or restored:write('auto-estat',s)
+    write('auto-estat',s)
     run=bool(selected_task(s,d,now))
     print(json.dumps({'mode':mode,'accessHold':s.get('accessHold'),'holdReason':s.get('holdReason'),'pending':len(s['pending']),'run':run},ensure_ascii=False))
     if os.environ.get('GITHUB_OUTPUT'):
@@ -528,7 +563,12 @@ async def run():
                         plan('flash',d,s,datetime.now(timezone.utc))
                         plan('classificacions-live',d,s,datetime.now(timezone.utc))
                     if task['kind']=='acta':
-                        plan('stats-live',d,s,datetime.now(timezone.utc))
+                        if DATA_LANE:
+                            before_keys=set(s['pending'])
+                            plan('stats-live',d,s,datetime.now(timezone.utc))
+                            lid=task['id'].split(':')[0]
+                            s['pending']={k:v for k,v in s['pending'].items() if k in before_keys or (v['kind']=='stats' and v['id']==lid)}
+                        else:plan('stats-live',d,s,datetime.now(timezone.utc))
                     print('Verified task:',k,'durationSeconds:',round(duration,2),'timeoutSeconds:',limit,flush=True)
                 except Exception as e:
                     print('Task pending:',k,type(e).__name__,str(e)[:160],'durationSeconds:',round(time.monotonic()-capture_start,2),'timeoutSeconds:',limit,flush=True)

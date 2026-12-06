@@ -234,6 +234,34 @@ def plan(mode,docs,state,now):
         if mode in ('flash','classificacions-live','stats-live'):state.setdefault('plannedAt',{})[mode]=now.isoformat()
     return state
 
+POSTMATCH_KINDS=frozenset(('acta','standings','stats'))
+def recent_postmatch(r,now):
+    if key(r.get('leagueId')) not in ACTIVE_LEAGUES or not key(r.get('matchId')).isdigit() or not scores(r) or not FINAL.search(key(r.get('status'))):
+        return False
+    try:
+        seen=datetime.fromisoformat(key(r.get('finalDetectedAt') or r.get('scoreUpdatedAt')).replace('Z','+00:00'))
+    except (ValueError,TypeError):
+        return False
+    return bool(seen.tzinfo and timedelta(0)<=now-seen<=timedelta(minutes=10))
+
+def plan_postmatch(docs,state,now):
+    """Queue only recent official finals, preserving already-enqueued post-match retries."""
+    prune_paused(state)
+    state['pending']={k:v for k,v in state['pending'].items() if v['kind'] in POSTMATCH_KINDS}
+    if state.get('accessHold'):return state
+    known=set(state['pending'])
+    recent=[r for r in docs['resultats']['rows'] if recent_postmatch(r,now)]
+    ids={match_key(r) for r in recent}
+    leagues={key(r['leagueId']) for r in recent}
+    if recent:
+        for mode in ('flash','classificacions-live','stats-live'):
+            plan(mode,docs,state,now)
+    state['pending']={k:v for k,v in state['pending'].items()
+        if v['kind'] in POSTMATCH_KINDS and (k in known
+            or (v['kind']=='acta' and v['id'] in ids)
+            or (v['kind'] in ('standings','stats') and v['id'] in leagues))}
+    return state
+
 def next_task(state):
     if state.get('accessHold'):return None
     candidates=[(k,v) for k,v in state['pending'].items() if v['attempts']<MAX_ATTEMPTS and task_enabled(v['kind'],v['id'])]
