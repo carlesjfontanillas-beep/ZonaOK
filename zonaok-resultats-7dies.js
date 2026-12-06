@@ -434,6 +434,12 @@
     return team;
   }
 
+  function videoLink(row){
+    const url=String(row.videoUrl||'');
+    if(!/^https:\/\/www\.okliga\.tv\/player\/\d+$/.test(url))return null;
+    const link=make('a','zok-video-link','▸ Vídeo');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.title='Veure el partit a OK Liga TV';link.setAttribute('aria-label',link.title);
+    return link;
+  }
   function buildCard(row) {
     if(activePeriod==='live')row=window.ZonaOKLiveIncidents?.overlayScore(row)||row;
     const card = make('article', 'match gray');
@@ -481,6 +487,7 @@
     }
     teams.append(buildTeam(row.home, row.homeLogo, row, 'home'), center, buildTeam(row.away, row.awayLogo, row, 'away'));
     card.append(top, teams);
+    const video=videoLink(row);if(video)card.append(video);
     window.ZonaOKFederacions?.markMatch(card,row,top);
     return card;
   }
@@ -567,6 +574,7 @@
           teams.append(buildTeam(next.home,next.homeLogo,next,'home'),center,buildTeam(next.away,next.awayLogo,next,'away'));
           card.append(top,schedule,teams);
           if(next.venue)card.append(make('div','zok-next-venue','📍 '+next.venue));
+          const video=videoLink(next);if(video)card.append(video);
           info.append(heading,card);
           box.append(info);
         }else box.append(make('div','','No consta cap pròxim partit programat amb les dades i filtres disponibles.'));
@@ -717,6 +725,7 @@
       #${ID} .zok-recent-card .zok-recent-live.is-estimated{font-size:8px;color:#087b3b}
       #${ID} .zok-recent-card .is-estimated .zok-live-dot{background:#159447}
       #${ID} .zok-recent-status-row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 0 10px}
+      #${ID} .zok-video-link{display:inline-flex;align-self:flex-end;justify-self:end;align-items:center;justify-content:center;padding:5px 10px;border-radius:8px;background:#fbc252;color:#16334b;font-size:12px;font-weight:850;text-decoration:none}
       #${ID} .zok-next-fixture{display:grid;gap:10px;margin-top:14px;font-size:13px}
       #${ID} .zok-next-heading{color:#fbc252}
       #${ID} .zok-next-card{box-sizing:border-box;width:100%;min-width:0;display:grid;gap:9px;padding:12px;border-radius:14px;border-left:5px solid #29b6e4;background:linear-gradient(125deg,#d4e7fc,#b8d5f7);color:#16334b;box-shadow:0 4px 12px #0002;text-align:left}
