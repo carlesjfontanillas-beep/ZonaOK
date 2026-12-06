@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - '.github/zonaok-rfep-access-check.json'
+      - '.github/workflows/zonaok-he-auto.yml'
   workflow_dispatch:
     inputs:
       mode:
@@ -36,7 +37,7 @@ jobs:
       EVENT: ${{ github.event_name }}
       CRON: ${{ github.event.schedule }}
       REQUEST_MODE: ${{ inputs.mode || 'cycle' }}
-      MATCH_CYCLE_ONLY: ${{ inputs.match_cycle_only || false }}
+      MATCH_CYCLE_ONLY: ${{ github.event_name == 'push' || inputs.match_cycle_only || false }}
       ACCESS_RESTORED: ${{ inputs.confirm_access_restored || false }}
       GH_TOKEN: ${{ github.token }}
     steps:

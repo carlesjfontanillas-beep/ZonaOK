@@ -136,12 +136,14 @@ def plan(mode,docs,state,now):
     def add(kind,ident,force=False):
         if not task_enabled(kind,ident):return
         k=kind+':'+ident
-        # A failed parser gets at most two attempts per six-hour recovery window.
+        # Live parser failures recover at the next eligible three-minute cycle;
+        # historical failures keep the six-hour cooldown.
         # An access denial is a separate persistent hold and is never retried here.
         for f in ([] if force else reversed(state.get('failed',[]))):
             if f.get('task')!=k:continue
             try:
-                if now-datetime.fromisoformat(f['at'])<timedelta(hours=6):return
+                cooldown=timedelta(minutes=3) if kind in ('live','live-acta') else timedelta(hours=6)
+                if now-datetime.fromisoformat(f['at'])<cooldown:return
             except (ValueError,TypeError,KeyError):return
             break
         state['pending'].setdefault(k,{'kind':kind,'id':ident,'attempts':0,'queuedAt':now.isoformat()})
@@ -165,6 +167,8 @@ def plan(mode,docs,state,now):
                 if 'calendar:'+lid in state['pending']:state['pending']['calendar:'+lid]['recoverLive']=True
     if mode=='directe':
         if any(active_window(r,now) and (not key(r.get('matchId')).isdigit() or match_key(r) not in finalids) for r in agenda):add('live','all')
+        for ident in sorted(live_incidence_targets(live,now,state.get('liveIncidenceFinals',{}))):
+            add('live-acta',ident)
     elif mode=='flash':
         missing_acts(2)
         for ident in sorted(live_incidence_targets(live,now,state.get('liveIncidenceFinals',{}))):

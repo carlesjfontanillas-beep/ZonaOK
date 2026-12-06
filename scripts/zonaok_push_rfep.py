@@ -281,27 +281,42 @@ def candidates(agenda_path: Path, live_path: Path, *, now: datetime | None = Non
     return {"schema": "zonaok-push-live-candidates-v1", "season": SEASON, "source": "RFEP", "matches": output}
 
 
-def modal_snapshot(text: str, fixture: dict) -> dict | None:
-    """Check exact teams and official kickoff; read score/status from modal header."""
-    header = re.split(r"FICHA RESUMEN|ESTAD[IÍ]STICAS DEL PARTIDO|INCIDENCIAS", text, maxsplit=1, flags=re.I)[0]
-    lines = [norm(v) for v in header.splitlines() if v.strip()]
-    if not all(norm(fixture.get(side)) in lines for side in ("home", "away")):
-        return None
+def modal_header(text):
+    return re.split(r"FICHA RESUMEN|ESTAD[IÍ]STICAS DEL PARTIDO|INCIDENCIAS", text, maxsplit=1, flags=re.I)[0]
+
+
+def modal_kickoff_verified(text, fixture):
+    """Match the exact date and kickoff, including separately rendered lines."""
     try:
         date=datetime.strptime(fixture["iso"],"%Y-%m-%d").strftime("%d/%m/%Y")
-    except (ValueError,KeyError):
-        return None
-    if not any(date in v and fixture.get("time","") in v for v in lines):
-        return None
-    scores=[re.fullmatch(r"(\d{1,3})\s*[-–]\s*(\d{1,3})",v) for v in lines]
-    scores=[(int(m[1]),int(m[2])) for m in scores if m]
-    if len(set(scores)) != 1:
-        return None
-    # An explicit official final overrides any remaining period label.
-    status=next((v for v in lines if FINAL_RE.fullmatch(v)), "") or next((v for v in lines if LIVE_RE.fullmatch(v) or re.fullmatch(r"PERIODO\s+\d+",v)), "")
-    if not status:
-        return None
-    return {"homeScore":scores[0][0],"awayScore":scores[0][1],"matchStatus":"FINAL" if FINAL_RE.fullmatch(status) else "EN JOC"}
+        clock=fixture["time"]
+        if not re.fullmatch(r"\d{2}:\d{2}",clock):return False
+    except (ValueError,TypeError,KeyError):
+        return False
+    header=modal_header(text)
+    return bool(re.search(r"(?<!\d)"+re.escape(date)+r"(?!\d)",header)
+                and re.search(r"(?<!\d)"+re.escape(clock)+r"(?!\d)",header))
+
+
+def modal_snapshot_diagnostic(text, fixture):
+    """Read official header and distinguish validation failures without guessing."""
+    header=modal_header(text)
+    lines=[norm(v) for v in header.splitlines() if v.strip()]
+    if not all(norm(fixture.get(side)) in lines for side in ("home","away")):
+        return None,"header_teams"
+    if not modal_kickoff_verified(text,fixture):
+        return None,"header_kickoff"
+    scores=re.findall(r"(?m)^[ \t]*(\d{1,3})\s*[-–−]\s*(\d{1,3})[ \t]*$",header)
+    scores={(int(a),int(b)) for a,b in scores}
+    if len(scores)!=1:return None,"header_score"
+    status=next((v for v in lines if FINAL_RE.fullmatch(v)), "") or next((v for v in lines if LIVE_RE.fullmatch(v) or re.fullmatch(r"PERIODO\s+\d+|PERIODE\s+\d+|DESCANSO|DESCANS|MEDIA PARTE|MITJA PART",v)), "")
+    if not status:return None,"header_status"
+    home,away=next(iter(scores))
+    return {"homeScore":home,"awayScore":away,"matchStatus":"FINAL" if FINAL_RE.fullmatch(status) else "EN JOC"},None
+
+
+def modal_snapshot(text: str, fixture: dict) -> dict | None:
+    return modal_snapshot_diagnostic(text,fixture)[0]
 
 
 def official_team_fouls(text: str, events: list[dict], fixture: dict) -> dict:

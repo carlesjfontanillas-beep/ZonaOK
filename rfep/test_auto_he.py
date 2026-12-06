@@ -159,3 +159,23 @@ print('HE: pressupostos adaptatius i prioritat de recuperació LIVE validats.')
 # Re-reading the same incident must never renew its observation time.
 from auto_he import union_events
 assert union_events([{'eventId':'stable','observedAt':'2026-12-06T16:00:00Z'}],[{'eventId':'stable','observedAt':'2026-12-06T16:05:00Z'}])[0]['observedAt']=='2026-12-06T16:00:00Z'
+
+# Active fixtures recover from parser failures after a short cooldown; a
+# historical six-hour hold must never hide an active live incident task.
+recovery_now=now+timedelta(minutes=50)
+recovery_state=new_state({})
+recovery_doc=copy.deepcopy(late_id)
+recovery_doc['resultats']=packet([])
+recovery_doc['directe']['rows'][0].update(status='EN JOC')
+recovery_state['failed']=[{'task':'live-acta:3568:12345','error':'parser','at':(recovery_now-timedelta(minutes=2)).isoformat()}]
+plan('flash',recovery_doc,recovery_state,recovery_now)
+assert 'live-acta:3568:12345' not in recovery_state['pending']
+plan('flash',recovery_doc,recovery_state,recovery_now+timedelta(minutes=2))
+assert 'live-acta:3568:12345' in recovery_state['pending']
+recovery_state['accessHold']=True
+assert next_task(recovery_state) is None
+from zonaok_push_rfep import modal_snapshot_diagnostic
+header="OK LIGA MASCULINA\n05/12/2026\n17:00\nTEAM A\n1\n-\n0\nPERIODO 2\nTEAM B\nFICHA RESUMEN\n0 - 4"
+assert modal_snapshot_diagnostic(header,f)==({'homeScore':1,'awayScore':0,'matchStatus':'EN JOC'},None)
+assert modal_snapshot_diagnostic(header.replace('05/12/2026','06/12/2026'),f)[1]=='header_kickoff'
+assert modal_snapshot_diagnostic(header.replace('PERIODO 2','PREVIA'),f)[1]=='header_status'

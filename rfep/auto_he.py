@@ -399,11 +399,12 @@ async def capture(d,s,task):
             i=json.loads((pilot.OUT/'rfep-incidencies.json').read_text())['rows'][0]
             merge_acta(d,lid,ref,a,i)
         elif kind=='live-acta':
-            from zonaok_push_rfep import fixture_id, official_team_fouls, modal_snapshot
+            from zonaok_push_rfep import fixture_id, official_team_fouls, modal_snapshot_diagnostic, modal_kickoff_verified
             f=next(r for r in d['directe']['rows'] if match_key(r)==ident)
             await pilot.stable(p,acta.PROBE,{'league':lid,'match':ref},lambda x:x.get('actaScope'))
             summary=await p.evaluate(acta.CAPTURE,{'league':lid,'mode':'summary'})
-            assert summary.get('rows') and all(norm(r['teamName'])==norm(f[r['side']]) for r in summary['rows'])
+            assert summary.get('rows') and {r.get('side') for r in summary['rows']}=={'home','away'} and all(norm(r['teamName'])==norm(f[r['side']]) for r in summary['rows']), 'RFEP direct IDP ordered teams unverified'
+            assert parse_qs(urlparse(p.url).query).get('partido')==[ref], 'RFEP direct IDP URL mismatch'
             panel=await p.evaluate(SUMMARY_INCIDENTS);pilot.guard(p)
             assert panel.get('found')
             fixture={**f,'internalId':fixture_id(f)}
@@ -412,11 +413,19 @@ async def capture(d,s,task):
             modal=p.locator('.sidgad-match-modal:visible')
             assert await modal.count()==1
             modal_text=await modal.inner_text()
-            official=modal_snapshot(modal_text,fixture)
-            if not official or not apply_verified_live_id(d,fixture,ref,official):
-                raise ValueError('RFEP direct IDP identity or score unverified')
-            f=next(r for r in d['directe']['rows'] if match_key(r)==ident)
-            fixture={**f,'internalId':fixture_id(f)}
+            if not modal_kickoff_verified(modal_text,fixture):
+                raise ValueError('RFEP direct IDP kickoff unverified')
+            official,header_error=modal_snapshot_diagnostic(modal_text,fixture)
+            if official:
+                if not apply_verified_live_id(d,fixture,ref,official):
+                    raise ValueError('RFEP direct IDP catalog identity conflict')
+                f=next(r for r in d['directe']['rows'] if match_key(r)==ident)
+                fixture={**f,'internalId':fixture_id(f)}
+            else:
+                # The exact official ID, kickoff and both ordered team tables
+                # independently verify this incident list. Do not lose it if
+                # the header score/status parser fails; keep the list score.
+                print('::warning::RFEP '+ident+' verified incidents; header incomplete: '+str(header_error),flush=True)
             fouls=official_team_fouls(modal_text,events,fixture)
             # Read the official header only, never the period labels in the incident list.
             header=re.split(r'FICHA RESUMEN|ESTAD[IÍ]STICAS DEL PARTIDO|INCIDENCIAS',modal_text,maxsplit=1,flags=re.I)[0]
@@ -431,7 +440,9 @@ async def capture(d,s,task):
             previous=m.get(ident,{})
             snapshot={**previous,'leagueId':lid,'matchId':ref,'fixture':fixture,
                       'incidents':union_events(previous.get('incidents',[]),events),
-                      'capturedAt':STAMP,'validated':True}
+                      'capturedAt':STAMP,'validated':True,'headerVerified':bool(official)}
+            if header_error:snapshot['headerDiagnostic']=header_error
+            else:snapshot.pop('headerDiagnostic',None)
             if official_period:
                 snapshot.update(officialPeriod=official_period,periodObservedAt=STAMP)
             if at_break or (official_period and official_period>=2):
