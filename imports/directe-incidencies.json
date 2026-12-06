@@ -1,12 +1,31 @@
 {
   "new": 0,
-  "updated": 229,
-  "unmatched": 0,
+  "updated": 236,
+  "unmatched": 1,
   "ambiguousOrInvalid": 0,
   "unchanged": 0,
-  "unmatchedDetails": [],
+  "unmatchedDetails": [
+    {
+      "reason": "no_unique_fixture",
+      "fecapa": {
+        "iso": "2026-12-06",
+        "time": "16:10",
+        "competition": "OK LIGA MASCULINA",
+        "home": "BAR",
+        "away": "NOIA",
+        "homeScore": 2,
+        "awayScore": 0,
+        "homeLogo": "",
+        "awayLogo": "",
+        "leagueId": "",
+        "matchId": "",
+        "status": "PERIOD 1"
+      },
+      "sameTimeCandidates": []
+    }
+  ],
   "stateRegistered": 0,
   "stateRegistrationDetails": [],
-  "legacyActes": 6573,
-  "resultsLast7Days": 525
+  "legacyActes": 6574,
+  "resultsLast7Days": 529
 }
