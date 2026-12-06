@@ -43,6 +43,8 @@ jobs:
         run: |
           python -m py_compile scripts/zonaok_hc_import_live.py
           python -m unittest discover -s tests -p test_hc_import_live.py -v
+          python -m unittest discover -s tests -p test_standings_blocks.py -v
+          python -m unittest discover -s tests -p test_fecapa_unificat.py -v
       - name: Preparar WebKit una vegada per bloc
         if: env.MODE != 'plan'
         run: |

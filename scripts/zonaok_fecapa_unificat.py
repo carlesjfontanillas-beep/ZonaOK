@@ -923,7 +923,7 @@ async def collect_base_calendar_fallback(ctx,diagnostic):
     # Prioritize the territories whose sidebar did not provide coverage, but
     # keep rotation within the priority set and reserve one slot for others.
     regions=set(diagnostic.get('territoriesNeedingRecovery',[]))
-    priority=[lid for lid in ids if any(re.search(r'\\b'+region+r'\\b',norm(r.get('competition'))) for region in regions for r in targets[lid])]
+    priority=[lid for lid in ids if any(re.search(r'\b'+region+r'\b',norm(r.get('competition'))) for region in regions for r in targets[lid])]
     others=[lid for lid in ids if lid not in priority]
     def rotate(pool,n):
         if not pool:return []
