@@ -13,7 +13,9 @@ from actes_rfep import incident_id
 
 PACKET = "zonaok-push-live-incidents-v1"
 HC_EVENTS = {"goal", "card", "directFoul"}
-HE_EVENTS = HC_EVENTS | {"penalty", "timeout", "disallowedGoal"}
+# Timeouts stay in the official incident archive; the deployed Push Worker
+# rejects this event type (HTTP 400 invalid_incident).
+HE_EVENTS = HC_EVENTS | {"penalty", "disallowedGoal"}
 WINDOW = timedelta(minutes=165)
 
 
