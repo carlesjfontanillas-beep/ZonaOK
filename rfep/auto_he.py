@@ -264,18 +264,37 @@ async def capture(d,s,task):
             i=json.loads((pilot.OUT/'rfep-incidencies.json').read_text())['rows'][0]
             merge_acta(d,lid,ref,a,i)
         elif kind=='live-acta':
+            from zonaok_push_rfep import fixture_id, official_team_fouls
             f=next(r for r in d['directe']['rows'] if match_key(r)==ident)
             await pilot.stable(p,acta.PROBE,{'league':lid,'match':ref},lambda x:x.get('actaScope'))
             summary=await p.evaluate(acta.CAPTURE,{'league':lid,'mode':'summary'})
             assert summary.get('rows') and all(norm(r['teamName'])==norm(f[r['side']]) for r in summary['rows'])
             panel=await p.evaluate(SUMMARY_INCIDENTS);pilot.guard(p)
             assert panel.get('found')
-            events=summary_incidents(panel.get('text',''),{'leagueId':lid,'matchId':ref,'internalId':'RFEP:'+ident},[f['home'],f['away']],STAMP)
+            fixture={**f,'internalId':fixture_id(f)}
+            assert fixture['internalId']
+            events=summary_incidents(panel.get('text',''),fixture,[f['home'],f['away']],STAMP)
+            modal=p.locator('.sidgad-match-modal:visible')
+            assert await modal.count()==1
+            fouls=official_team_fouls(await modal.inner_text(),events,fixture)
             # Live incidents are separate from validated final records.
             n='incidencies-directe'
             old=read(n) if (ROOT/(n+'.json')).exists() else {'source':'RFEP','rows':[]}
             m={match_key(r):r for r in old['rows']}
-            m[ident]={'leagueId':lid,'matchId':ref,'incidents':union_events(m.get(ident,{}).get('incidents',[]),events),'capturedAt':STAMP,'validated':True}
+            previous=m.get(ident,{})
+            snapshot={**previous,'leagueId':lid,'matchId':ref,'fixture':fixture,
+                      'incidents':union_events(previous.get('incidents',[]),events),
+                      'capturedAt':STAMP,'validated':True}
+            if set(fouls)=={'home','away'}:
+                snapshot.update(teamFouls=fouls,teamFoulsObservedAt=STAMP)
+            if scores(f):
+                snapshot.update(homeScore=f['homeScore'],awayScore=f['awayScore'])
+            if FINAL.search(str(f.get('status') or '')):
+                snapshot.update(matchStatus='FINAL',finalDetectedAt=previous.get('finalDetectedAt') or STAMP)
+                s.setdefault('liveIncidenceFinals',{})[ident]=STAMP
+            else:
+                snapshot.update(matchStatus='EN JOC',startConfirmed=True)
+            m[ident]=snapshot
             write(n,{**old,'capturedAt':STAMP,'rows':list(m.values())})
         elif kind=='stats':
             await pilot.statistics(p)
@@ -328,7 +347,7 @@ async def capture(d,s,task):
 def selected_task(s):
     if os.environ.get('ZONAOK_DIRECTE_ONLY') == '1':
         # Retain all other queued work without executing or deleting it.
-        return next_task({**s, 'pending': {k:v for k,v in s['pending'].items() if v['kind']=='live' or (v['kind']=='calendar' and v.get('recoverLive'))}})
+        return next_task({**s, 'pending': {k:v for k,v in s['pending'].items() if v['kind'] in ('live','live-acta') or (v['kind']=='calendar' and v.get('recoverLive'))}})
     return next_task(s)
 
 def gate(mode,restored):

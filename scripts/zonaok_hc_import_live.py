@@ -94,9 +94,17 @@ def stage(kind,work,deadline):
         return {'captureRows':len(packet.get('rows',[])),'counts':d.get('counts',{}),'selection':d.get('selectionWindow',{}),'territories':d.get('territories',{}),'warnings':d.get('warnings',[]),'calendarRecovery':d.get('baseCalendarFallback',{}),'merge':read(merge)}
     if kind=='incidencies':
         selection=work/'nc.json';packet=work/'nc-incidencies.json'
+        pending=work/'nc-idp-pending.json'
+        verified=work/'nc-idp-verified.json'
+        py('zonaok_live_idp.py','select','--input',CAT,'--output',pending,deadline=deadline)
+        if read(pending).get('matches'):
+            py('zonaok_live_idp.py','collect','--input',pending,'--output',verified,deadline=deadline,web=True)
+            if read(verified).get('rows'):
+                py('zonaok_live_idp.py','merge','--input',verified,'--output','zonaok-live-idp.json',deadline=deadline)
         py('zonaok_push_live_incidents.py','candidates','--input',CAT,'--output',selection,deadline=deadline)
         count=len(read(selection).get('matches',[]))
-        if not count:return {'skipped':'no_nacional_candidates'}
+        if not count and not verified.exists():return {'skipped':'no_nacional_candidates'}
+        if not count:return {'candidates':0,'capturedMatches':0,'incidents':0}
         # Read official pages and merge only validated incidents; never send test push.
         py('zonaok_push_live_incidents.py','capture','--input',selection,'--output',packet,deadline=deadline,web=True)
         d=read(packet)

@@ -33,6 +33,23 @@ def time_of(r):
 def active_window(r,now):
     t=time_of(r)
     return bool(t and -timedelta(minutes=30)<=now.astimezone(MADRID)-t<=timedelta(minutes=165))
+def live_incidence_targets(rows, now, final_captures):
+    """Include a just-finished match once so its last incidents are not lost."""
+    targets=set()
+    for row in rows:
+        ident=match_key(row)
+        if not key(row.get('matchId')).isdigit() or not active_window(row,now):
+            continue
+        status=key(row.get('status'))
+        if ACTIVE.search(status) and not FINAL.search(status):
+            targets.add(ident)
+        elif FINAL.search(status) and ident not in final_captures:
+            try: captured=datetime.fromisoformat(row.get('capturedAt','').replace('Z','+00:00'))
+            except (TypeError, ValueError, AttributeError): continue
+            if captured.tzinfo and timedelta(0)<=now-captured<=timedelta(minutes=25):
+                targets.add(ident)
+    return targets
+
 def fixture_key(r):
     return tuple(key(r.get(k)) for k in ('leagueId','home','away','iso','time'))
 def unresolved_live(docs):
@@ -138,8 +155,8 @@ def plan(mode,docs,state,now):
         if any(active_window(r,now) and (not key(r.get('matchId')).isdigit() or match_key(r) not in finalids) for r in agenda):add('live','all')
     elif mode=='flash':
         missing_acts(2)
-        for r in live:
-            if key(r.get('matchId')).isdigit() and key(r.get('leagueId')) in LEAGUES and ACTIVE.search(str(r.get('status') or '')) and active_window(r,now) and match_key(r) not in finalids:add('live-acta',match_key(r))
+        for ident in sorted(live_incidence_targets(live,now,state.get('liveIncidenceFinals',{}))):
+            add('live-acta',ident)
     elif mode=='classificacions-live':
         for l in ACTIVE_REGULAR:
             if any(recent(r,2) for r in byleague[l]) and state['standingsFingerprints'].get(l)!=fingerprint(byleague[l]):add('standings',l)
@@ -194,7 +211,11 @@ def plan(mode,docs,state,now):
         except (ValueError,TypeError):due=True
         if window and due:add('live','all')
     if not window:state['pending'].pop('live:all',None)
-    current_live={match_key(r) for r in live if key(r.get('matchId')).isdigit() and active_window(r,now) and ACTIVE.search(str(r.get('status') or '')) and match_key(r) not in finalids}
+    final_captures=state.get('liveIncidenceFinals',{})
+    current_live=live_incidence_targets(live,now,final_captures)
+    if final_captures:
+        current_ids={match_key(row) for row in live if active_window(row,now)}
+        state['liveIncidenceFinals']={ident: at for ident,at in final_captures.items() if ident in current_ids}
     for k,t in list(state['pending'].items()):
         if t['kind']=='live-acta' and t['id'] not in current_live:state['pending'].pop(k)
     if not state.get('accessHold'):

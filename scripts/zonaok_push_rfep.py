@@ -191,7 +191,7 @@ def events(agenda_path: Path, live_path: Path, *, now: datetime | None = None,
         key = identity(live_row)
         row = by_identity.get(key) if key else None
         row = row or live_row
-        if not fixture_id(row) or not all(type(row.get(k)) is int and row[k] >= 0 for k in ("homeScore", "awayScore")):
+        if not fixture_id(row) or not all(type(live_row.get(k)) is int and live_row[k] >= 0 for k in ("homeScore", "awayScore")):
             continue
         try:
             kickoff = datetime.strptime(f'{row["iso"]} {row["time"]}', "%Y-%m-%d %H:%M").replace(tzinfo=MADRID)
@@ -201,7 +201,7 @@ def events(agenda_path: Path, live_path: Path, *, now: datetime | None = None,
             continue
         merged = {**row, **live_row, "internalId": fixture_id(row)}
         fixture = fixture_payload(agenda_fixture(merged))
-        fixture.update(homeScore=row["homeScore"], awayScore=row["awayScore"])
+        fixture.update(homeScore=live_row["homeScore"], awayScore=live_row["awayScore"])
         output.append({"eventId": detector_id(SEASON, fixture, "finish"), "event": "finish", "source": "RFEP",
                        "observedAt": now.isoformat().replace("+00:00", "Z"), "fixture": fixture})
     return output
