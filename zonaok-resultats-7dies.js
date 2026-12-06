@@ -487,13 +487,14 @@
     }
     teams.append(buildTeam(row.home, row.homeLogo, row, 'home'), center, buildTeam(row.away, row.awayLogo, row, 'away'));
     card.append(top, teams);
-    const video=videoLink(row);
-    if(video){
+    const nacional=row.federation!=='HE'&&isNacional(row);
+    const video=nacional?null:videoLink(row);
+    const acta=top.querySelector('.zok-recent-acta');
+    if(video||(nacional&&acta)){
       card.classList.add('zok-with-video');
       const actions=make('div','zok-video-actions');
-      const acta=top.querySelector('.zok-recent-acta');
       if(acta){acta.textContent='';const doc=document.createElementNS('http://www.w3.org/2000/svg','svg');doc.setAttribute('viewBox','0 0 24 24');doc.setAttribute('fill','none');doc.setAttribute('stroke','currentColor');doc.setAttribute('stroke-width','1.8');doc.setAttribute('aria-hidden','true');doc.innerHTML='<path d="M5 2h9l5 5v15H5z"/><path d="M14 2v6h5M8 12h8M8 16h8"/>';acta.append(doc,document.createTextNode('Acta'));actions.append(acta);}
-      actions.append(video);card.append(actions);
+      if(video)actions.append(video);card.append(actions);
     }
     window.ZonaOKFederacions?.markMatch(card,row,top);
     return card;
