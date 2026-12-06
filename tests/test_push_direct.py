@@ -1,4 +1,7 @@
 import unittest
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from zonaok_push_direct import deliver_payloads
 from zonaok_push_transport import URL
 from zonaok_push_incidents_transport import URL as INCIDENT_URL
