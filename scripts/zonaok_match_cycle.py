@@ -86,9 +86,22 @@ def match_interval(fixture, observation, now):
     return start, end
 
 
+def tracking_deadline(fixture, observation, interval, now):
+    start, end = interval
+    status = str(observation.get("status") or fixture.get("status") or "")
+    if FINAL.search(status):
+        return end + timedelta(hours=2)
+    if LIVE.search(status):
+        seen = timestamp(observation.get("lastDirecteAt") or observation.get("capturedAt"))
+        if seen and start <= seen <= now and now - seen <= timedelta(minutes=25):
+            return max(start + timedelta(hours=3), seen + timedelta(minutes=25))
+    # No official final is fabricated; nightly recovery remains independent.
+    return start + timedelta(hours=3)
+
+
 def eligible(fixture, observation, now):
     interval = match_interval(fixture, observation, now)
-    return bool(interval and interval[0] - timedelta(hours=1) <= now <= interval[1] + timedelta(hours=2))
+    return bool(interval and interval[0] - timedelta(hours=1) <= now < tracking_deadline(fixture, observation, interval, now))
 
 
 def daily_window(fixtures, observations, now):
@@ -99,16 +112,18 @@ def daily_window(fixtures, observations, now):
         if row.get("iso") not in ((local.date() - timedelta(days=1)).isoformat(), local.date().isoformat(),
                                    (local.date() + timedelta(days=1)).isoformat()):
             continue
-        interval = match_interval(row, observations.get(key(row), row), now)
+        observation = observations.get(key(row), row)
+        interval = match_interval(row, observation, now)
         if not interval:
             continue
+        interval = (interval[0], tracking_deadline(row, observation, interval, now))
         day = interval[0].date()
         if day in days:
             first, last = days[day]
             days[day] = min(first, interval[0]), max(last, interval[1])
         else:
             days[day] = interval
-    return any(first - timedelta(hours=1) <= now <= last + timedelta(hours=2)
+    return any(first - timedelta(hours=1) <= now < last
                for first, last in days.values())
 
 

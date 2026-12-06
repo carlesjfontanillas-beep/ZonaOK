@@ -32,7 +32,7 @@ def time_of(r):
     except (ValueError,TypeError,KeyError):return None
 def active_window(r,now):
     t=time_of(r)
-    return bool(t and -timedelta(minutes=30)<=now.astimezone(MADRID)-t<=timedelta(minutes=165))
+    return bool(t and -timedelta(minutes=30)<=now.astimezone(MADRID)-t<timedelta(minutes=180))
 def live_incidence_targets(rows, now, final_captures):
     """Include a just-finished match once so its last incidents are not lost."""
     targets=set()

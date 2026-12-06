@@ -11,8 +11,8 @@ d['agenda']=packet([f]+[{**f,'leagueId':lid,'competition':'League '+lid,'iso':'2
 d['clubs']=packet([{'leagueId':'3568','team':'TEAM A','teamId':'1','shortTeam':'AA'},{'leagueId':'3568','team':'TEAM B','teamId':'2','shortTeam':'BB'}])
 assert active_window(f,now)
 assert not active_window(f,now-timedelta(minutes=1))
-assert active_window(f,now+timedelta(minutes=195))
-assert not active_window(f,now+timedelta(minutes=196))
+assert active_window(f,now+timedelta(minutes=209))
+assert not active_window(f,now+timedelta(minutes=210))
 assert not active_window({**f,'scheduleConfirmed':False},now)
 s=new_state({'deniedResponses':[{'status':403}]})
 plan('directe',d,s,now)
@@ -113,7 +113,7 @@ assert classify_failure("https://www.hockeypatines.fep.es/?partido=34659",403,"d
 assert classify_failure("https://example.com/image.png",403,"image") is None
 print("RFEP: classificació conservadora de recursos i denegacions validada.")
 
-# Stale LIVE survives the 165-minute window and requests official calendar recovery.
+# Stale LIVE survives the 180-minute window and requests official calendar recovery.
 from auto_he import union_events
 stale=copy.deepcopy(d)
 stale['resultats']=packet([])

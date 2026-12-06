@@ -231,8 +231,10 @@
 
   // Tres estats excloents. Si FECAPA no informa l'estat en viu, només
   // inferim un partit en joc durant els primers 90 minuts des de l'hora prevista.
-  // Un partit sense resultat ni final confirmat no és automàticament acabat.
+  // Sense resultat ni final confirmat, el partit surt del seguiment als 180 minuts.
+  // Aquest canvi és només de visualització: no acredita un final oficial.
   const LIVE_ESTIMATE_MINUTES = 90;
+  const PENDING_RESULT_LIMIT_MINUTES = 180;
   const cancelledStatus = /AJORNAT|APLAZADO|CANCEL|SUSPES|SUSPENDIDO|ANUL/;
   const liveStatus = /EN JOC|EN DIRECTE|(?:^| )LIVE(?: |$)|IN PROGRESS|PLAYING|DESCANS|PRIMERA PART|SEGONA PART|EN JUEGO|EN CURSO|DESCANSO|PRIMER TIEMPO|SEGUNDO TIEMPO/;
   const finalStatus = /(?:^| )(?:FINAL|FINALITZAT|FINALIZADO|ACABAT|TERMINAT|TERMINADO|FINISHED|FULL TIME)(?: |$)/;
@@ -274,11 +276,10 @@
       const explicitLive = liveStatus.test(state);
       const finished = confirmedFinish(r,current);
       if (period === 'upcoming') return dt > current && dt <= futureEdge && !finished && !explicitLive;
-      if (period === 'past') return dt >= recentEdge && dt <= current && finished;
-      if (period !== 'live' || finished || dt > current) return false;
       const elapsed = (civilNow - new Date(dt + ':00Z')) / 60000;
-      // Després de 90 minuts, mostrar pendent de resultat sense amagar el partit.
-      // Si FECAPA confirma l'estat en viu, mantenim el partit fins a la fi confirmada.
+      const expiredWithoutResult = !explicitLive && !validResult(r) && elapsed >= PENDING_RESULT_LIMIT_MINUTES;
+      if (period === 'past') return dt >= recentEdge && dt <= current && (finished || expiredWithoutResult);
+      if (period !== 'live' || finished || expiredWithoutResult || dt > current) return false;
       return elapsed >= 0 && (explicitLive || dt >= recentEdge);
     }).sort((a,b) => (period === 'past' ? rowDateKey(b).localeCompare(rowDateKey(a)) : rowDateKey(a).localeCompare(rowDateKey(b))) ||
       norm(a.competition).localeCompare(norm(b.competition),'ca'));
@@ -293,7 +294,7 @@
     periodTitle.textContent = future ? 'Pròxims partits' : live ? 'Partits en joc' : 'Partits recents';
     periodNote.textContent = future ? 'Pròxims 7 dies · Més propers primer' :
       live ? 'Partits en curs i pendents de resultat oficial' :
-      'Darrers 7 dies · Partits finalitzats';
+      'Darrers 7 dies · Partits finalitzats i sense resultat';
     syncMissingActa();
     if(!periodLoaded)return;
     matches = rowsInPeriod(loadedRows.filter(r=>window.ZonaOKFederacions?.allowRow(r)!==false), activePeriod);
@@ -484,6 +485,10 @@
       label.append(dot,make('span','',confirmed?'LIVE':overdue?'Pendent de resultat':'En joc'));
       label.title=confirmed?(liveScore?'Marcador provisional de '+(row.federation==='HE'?'RFEP':'FECAPA'):'Partit en directe'):overdue?'Hora prevista superada · pendent de resultat oficial':'Hora d’inici prevista · pendent de confirmar';
       label.setAttribute('aria-label',label.title);
+      center.append(label);
+    } else if(activePeriod==='past' && !validResult(row)){
+      const label=make('small','zok-recent-live is-pending-result','Sense resultat');
+      label.title='Sense marcador oficial publicat; no implica que el partit s’hagi jugat.';
       center.append(label);
     }
     teams.append(buildTeam(row.home, row.homeLogo, row, 'home'), center, buildTeam(row.away, row.awayLogo, row, 'away'));

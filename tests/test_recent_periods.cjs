@@ -26,3 +26,17 @@ assert.equal(mergeHEPublished([he],{...packet([]),finalsSenseId:[final]},packet(
 assert.equal(mergeHEPublished([he],{...packet([]),finalsSenseId:[final]},packet([{...final,status:'EN JUEGO',homeScore:1}]))[0].homeScore,5);
 assert.equal(mergeHELive([merged],packet([{...final,homeScore:3,capturedAt:'2026-12-05T17:00:00Z'}]))[0].homeScore,5);
 console.log('HE: finals sense ID, correspondència única, persistència i protecció de marcadors validats');
+
+// A missing marker moves out of live exactly at 180 minutes; official live stays.
+const pending={...row('2026-12-06','18:45'),homeScore:null,awayScore:null};
+for(const federation of ['HC','HE']){
+ const p={...pending,federation};
+ const before=new Date('2026-12-06T20:44:00Z'),edge=new Date('2026-12-06T20:45:00Z');
+ assert.equal(rowsInPeriod([p],'live',before).length,1);
+ assert.equal(rowsInPeriod([p],'past',before).length,0);
+ assert.equal(rowsInPeriod([p],'live',edge).length,0);
+ assert.equal(rowsInPeriod([p],'past',edge).length,1);
+ assert.equal(rowsInPeriod([{...p,status:'EN JOC'}],'live',edge).length,1);
+ assert.equal(rowsInPeriod([{...p,status:'AJORNAT'}],'past',edge).length,0);
+ assert.equal(p.status,'');
+}
