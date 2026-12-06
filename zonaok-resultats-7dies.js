@@ -714,8 +714,8 @@
       #${ID} .zok-recent-card .zok-recent-live{display:inline-flex;align-items:center;justify-content:center;gap:3px;max-width:100%;font-size:9px;font-weight:850;line-height:1.2;color:#087b3b;text-align:center;white-space:nowrap}
       #${ID} .zok-recent-card .zok-recent-live.is-live{background:#e2f5e8;border-radius:4px;padding:2px 3px;letter-spacing:.3px}
       #${ID} .zok-recent-card .zok-live-dot{display:inline-block;flex:0 0 6px;width:6px;height:6px;border-radius:50%;background:#159447}
-      #${ID} .zok-recent-card .zok-recent-live.is-estimated{font-size:8px;color:#526d85}
-      #${ID} .zok-recent-card .is-estimated .zok-live-dot{background:#7790a3}
+      #${ID} .zok-recent-card .zok-recent-live.is-estimated{font-size:8px;color:#087b3b}
+      #${ID} .zok-recent-card .is-estimated .zok-live-dot{background:#159447}
       #${ID} .zok-recent-status-row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 0 10px}
       #${ID} .zok-next-fixture{display:grid;gap:10px;margin-top:14px;font-size:13px}
       #${ID} .zok-next-heading{color:#fbc252}
