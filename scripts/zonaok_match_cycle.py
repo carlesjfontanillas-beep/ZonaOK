@@ -5,6 +5,7 @@ import json
 import os
 import re
 import subprocess
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -15,6 +16,7 @@ LIVE = re.compile(r"EN JOC|EN DIRECTE|EN JUEGO|LIVE|PLAYING|PER[IÍ]OD[EO]|DESCA
 FINAL = re.compile(r"\b(FINAL|FINALITZAT|FINALIZADO|ACABAT|ACABADO|FINISHED|FULL TIME)\b", re.I)
 SLOTS = {
     "*/5 * * * *": "push",
+    "2,7,12,17,22,27,32,37,42,47,52,57 * * * *": "push",
     "3,13,23,33,43,53 * * * *": "hc",
     "8,18,28,38,48,58 * * * *": "he",
 }
@@ -193,18 +195,15 @@ def stale_targets(windows, now, primary=None):
         stamp = timestamp(latest.get("run_started_at")) or timestamp(latest.get("created_at"))
         age = now - stamp if stamp else None
         # A normal cron retains its stagger; other wakes recover overdue lanes.
-        interval = timedelta(minutes=CADENCE[name] - 1 if name == primary else CADENCE[name] + 1)
+        interval = timedelta(minutes=CADENCE[name], seconds=-15)
         if age is not None and age < interval:
             continue
         if latest.get("conclusion") in ("startup_failure", "action_required"):
             print(f"::warning::{workflow}: fallada estructural; cal intervenció, no es reintenta", flush=True)
             continue
         failures = len(history) >= 2 and all(r.get("conclusion") in FAILURES for r in history[:2])
-        if failures and history[0].get("head_sha") and history[0].get("head_sha") == history[1].get("head_sha"):
-            print(f"::warning::{workflow}: dues fallades a la mateixa revisió; cal revisar els logs", flush=True)
-            continue
-        if failures and age is not None and age < timedelta(minutes=30):
-            print(f"::warning::{workflow}: dues fallades recents; marge de recuperació de 30 min", flush=True)
+        if failures and age is not None and age < timedelta(minutes=10 if name == "push" else 20):
+            print(f"::warning::{workflow}: dues fallades recents; reintent amb marge limitat", flush=True)
             continue
         stale.append(name)
     return stale
@@ -222,12 +221,35 @@ def import_published():
                for row in api(f"commits?sha=main&since={since}&per_page=50"))
 
 
+def heartbeat():
+    """Continue the GitHub-only cycle without relying on the next cron event.
+    Stop outside the match window; do not enqueue a duplicate coordinator.
+    """
+    now = datetime.now(timezone.utc)
+    if not any(sport_window(sport, now) for sport in ("hc", "he")):
+        print("Finestra tancada: el cicle no es reencadena", flush=True)
+        return
+    time.sleep(210)
+    if not any(sport_window(sport, datetime.now(timezone.utc)) for sport in ("hc", "he")):
+        return
+    current = os.environ.get("GITHUB_RUN_ID")
+    if not current:
+        raise RuntimeError("Missing GITHUB_RUN_ID")
+    if any(str(run.get("id")) != current and run.get("status") in ACTIVE for run in runs(COORDINATOR)):
+        print("Ja hi ha un altre coordinador actiu o en cua", flush=True)
+        return
+    dispatch(COORDINATOR, {"recovery": "true"})
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("coordinate", "supervise", "window"))
+    parser.add_argument("mode", choices=("coordinate", "supervise", "window", "heartbeat"))
     parser.add_argument("--sport", choices=("hc", "he"))
     args = parser.parse_args()
     now = datetime.now(timezone.utc)
+    if args.mode == "heartbeat":
+        heartbeat()
+        return
     if args.mode == "window":
         enabled = sport_window(args.sport, now)
         with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
