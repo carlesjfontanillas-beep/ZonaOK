@@ -91,9 +91,16 @@ function style(){if(document.getElementById('zok-live-incidents-style'))return;c
 .zok-li-event .zok-li-card-dot{width:7px;height:10px;margin-right:3px}
 .zok-li-card-dot{display:inline-block;width:9px;height:12px;border-radius:2px;vertical-align:-2px;margin-right:5px;border:1px solid #ffffff44;background:#8296b0}.zok-li-card-dot[data-color=blue]{background:#3893f5}.zok-li-card-dot[data-color=yellow]{background:#fbc252}.zok-li-card-dot[data-color=red]{background:#ed5353}
 `;document.head.append(s)}
+// RFEP's clock counts down. Its archive preserves insertion order across
+// captures, not chronological match order. Show the newest period and
+// smallest remaining clock first, keeping tied or unknown times stable.
+function orderHEEvents(events){
+ const clock=e=>{const m=String(e.matchClock||'').match(/^(\d{1,2}):(\d{2})$/);return m&&Number(m[2])<60?Number(m[1])*60+Number(m[2]):Infinity};
+ return events.map((e,i)=>({e,i})).sort((a,b)=>periodNumber(b.e)-periodNumber(a.e)||clock(a.e)-clock(b.e)||a.i-b.i).map(x=>x.e);
+}
 function renderTimeline(list,m,row){
  style();
- const events=timelineEvents(m),half=halfTime(m,row);list.classList.add('zok-li-list');list.replaceChildren();if(officialFinal(m))list.append(lifecycleMarker('final',m.finalDetectedAt));
+ const sourceEvents=timelineEvents(m),events=row.federation==='HE'?orderHEEvents(sourceEvents):sourceEvents,half=halfTime(m,row);list.classList.add('zok-li-list');list.replaceChildren();if(officialFinal(m))list.append(lifecycleMarker('final',m.finalDetectedAt));
  const marker=(kind,label)=>({lifecycle:kind,label});
  const timeline=half.reached?[...events.filter(e=>periodNumber(e)>=2),...(half.secondStarted?[marker('second','▶ INICI SEGONA PART')]:[]),marker('half','⏸ DESCANS · MITJA PART'),...events.filter(e=>periodNumber(e)<2)]:events;
  for(const e of timeline){
@@ -193,7 +200,7 @@ function open(row,raw,league){
  async function load(){if(busy||!d.open)return;busy=true;refresh.disabled=true;try{if(isHE){const m=await readHE(row,league,mid,'incidencies-directe');if(!d.open)return;if(m)draw(m);else if(!last)status.textContent=mid?'Pendent de la primera lectura RFEP en directe. Les incidències apareixeran quan es publiquin.':'Pendent de l’identificador oficial RFEP del partit.';return;}const packet=await readLivePacket('zonaok-live-incidents.json');if(!packet){if(!last)status.textContent='Encara no s’ha publicat el registre d’incidències. Pots consultar FECAPA amb el botó superior.';return}const m=select(packet,row,league,mid);if(!d.open)return;if(m)draw(m);else if(!last)status.textContent='Pendent de la primera lectura d’aquest partit. Les incidències apareixeran quan es publiquin.';}catch(_){if(d.open)status.textContent=last?'No s’ha pogut actualitzar. Es conserva l’última lectura.':'No s’ha pogut carregar el registre. Torna-ho a provar.';}finally{busy=false;refresh.disabled=false}}
  refresh.onclick=load;d.addEventListener('close',()=>{clearInterval(timer);d.remove();if(active===d)active=null},{once:true});d.showModal();load();timer=setInterval(load,15000);return true;
 }
-if(typeof module!=='undefined'&&module.exports){module.exports={selectHE,eventSide,incidentScore,finalOverlay,officialFinal,officialStart,timelineEvents,halfTime};return;}
+if(typeof module!=='undefined'&&module.exports){module.exports={selectHE,eventSide,incidentScore,finalOverlay,officialFinal,officialStart,timelineEvents,halfTime,orderHEEvents};return;}
 let archive=null,heArchive=null,signature='',reading=false;
 function overlayScore(row){
  const league=String(row.leagueId||row.league||row.liga||({'NACIONAL CATALANA MASCULINA':'4774','NACIONAL CATALANA FEMENINA':'4775'}[norm(row.competition)])||'');
