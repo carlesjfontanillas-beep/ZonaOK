@@ -1,0 +1,22 @@
+name: "ZonaOK - HC Dades"
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: zonaok-hc-data
+  cancel-in-progress: false
+jobs:
+  actes:
+    uses: ./.github/workflows/zonaok-actes-live.yml
+    with:
+      match_cycle_only: true
+  classificacions:
+    needs: actes
+    if: ${{ always() && !cancelled() }}
+    uses: ./.github/workflows/zonaok-classificacions-auto.yml
+    with:
+      scope: live
+      publish: true
+      match_cycle_only: true

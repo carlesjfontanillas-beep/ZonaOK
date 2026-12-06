@@ -1,14 +1,20 @@
 name: "ZonaOK - Actes i jugadors EN DIRECTE (Safari / WebKit)"
 on:
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      match_cycle_only:
+        type: boolean
+        default: false
 env:
   ZONAOK_BROWSER: webkit
+  ZONAOK_URGENT_LIVE: ${{ inputs.match_cycle_only && '1' || '0' }}
 
 permissions:
   contents: write
   actions: write
 concurrency:
-  group: zonaok-import-global-hc-he
+  group: zonaok-hc-data-actes
   cancel-in-progress: false
   queue: max
 jobs:
@@ -34,9 +40,10 @@ jobs:
           import json,os,sys
           from datetime import datetime,timezone
           sys.path.insert(0,'scripts')
-          from zonaok_live_finals import recent_acta_final,norm
+          from zonaok_live_finals import recent_acta_final,norm,just_finished
           rows=json.load(open('zonaok-tots-partits.json'))['matches']
           pending=[r for r in rows if recent_acta_final(r,datetime.now(timezone.utc)) and r.get('actaState')!='available' and not norm(r.get('competition')).startswith('OK LIGA')]
+          if os.environ.get('ZONAOK_URGENT_LIVE')=='1':pending=[r for r in pending if just_finished(r,datetime.now(timezone.utc))]
           print('Finals pendents:',len(pending))
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:print('run='+str(bool(pending)).lower(),file=f)
           PY
@@ -91,6 +98,8 @@ jobs:
             sleep 2
           done
           if [ "$published" != true ]; then exit 1; fi
+          # The HC Dades wrapper runs standings even when no acta was needed.
+          if [[ "$ZONAOK_URGENT_LIVE" == 1 ]]; then exit 0; fi
           # Si s'acaba de recuperar l'IDP, Classificacions ja pot resoldre el grup.
           # Skip redundant refreshes: no active/queued run and at least 8 min since the last dispatch.
           if waiting=$(gh run list --workflow zonaok-classificacions-auto.yml --repo "$GITHUB_REPOSITORY" --branch main --limit 30 --json status,createdAt --jq '[.[] | select(.status != "completed" or ((.createdAt | fromdateiso8601) > (now - 480)))] | length') && [ "$waiting" = 0 ]; then

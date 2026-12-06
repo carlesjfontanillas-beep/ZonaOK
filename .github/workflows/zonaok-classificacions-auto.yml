@@ -32,15 +32,36 @@ on:
         required: true
         type: boolean
         default: true
+  workflow_call:
+    inputs:
+      scope:
+        type: string
+        default: live
+      limit:
+        type: string
+        default: '20'
+      offset:
+        type: string
+        default: '0'
+      league_ids:
+        type: string
+        default: ''
+      publish:
+        type: boolean
+        default: true
+      match_cycle_only:
+        type: boolean
+        default: false
 env:
   ZONAOK_BROWSER: webkit
+  ZONAOK_URGENT_LIVE: ${{ inputs.match_cycle_only && '1' || '0' }}
 
 permissions:
   contents: write
   actions: write
 
 concurrency:
-  group: zonaok-import-global-hc-he
+  group: zonaok-hc-data-classificacions
   cancel-in-progress: false
   queue: max
 
@@ -70,9 +91,21 @@ jobs:
           python - <<'PY'
           import os,sys
           sys.path.insert(0,'scripts')
-          from zonaok_live_finals import read_targets
-          run=os.environ.get('REQUEST_SCOPE')!='live' or bool(read_targets())
-          with open(os.environ['GITHUB_OUTPUT'],'a') as f:print('run='+str(run).lower(),file=f)
+          from zonaok_live_finals import read_targets,just_finished,targets
+          import json
+          from datetime import datetime,timezone
+          if os.environ.get('ZONAOK_URGENT_LIVE')=='1':
+              now=datetime.now(timezone.utc)
+              catalog=json.load(open('zonaok-tots-partits.json'))
+              catalog['matches']=[r for r in catalog['matches'] if just_finished(r,now)]
+              ids=targets(catalog,json.load(open('zonaok-classificacions.json')),now)
+              run=bool(ids)
+          else:
+              ids={}
+              run=os.environ.get('REQUEST_SCOPE')!='live' or bool(read_targets())
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              print('run='+str(run).lower(),file=f)
+              print('ids='+','.join(ids),file=f)
           PY
 
       - name: Instal·lar navegador Safari / WebKit
@@ -97,7 +130,7 @@ jobs:
       - name: Navegar per FECAPA i capturar les classificacions (V2 rapida/completa)
         if: ${{ steps.schedule_gate.outputs.run == 'true' }}
         env:
-          LEAGUE_IDS: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[recuperar-lliga-catalana]') && '4858,4860' || inputs.league_ids || '' }}
+          LEAGUE_IDS: ${{ steps.schedule_gate.outputs.ids || (github.event_name == 'push' && contains(github.event.head_commit.message, '[recuperar-lliga-catalana]') && '4858,4860' || inputs.league_ids || '') }}
           LIMIT: ${{ github.event_name == 'push' && '50' || github.event_name == 'schedule' && (github.event.schedule == '0 4 * * *' && '50' || '20') || inputs.limit }}
           SCOPE: ${{ github.event_name == 'push' && (contains(github.event.head_commit.message, '[recuperar-lliga-catalana]') && 'fast' || 'live') || github.event_name == 'schedule' && (github.event.schedule == '0 4 * * *' && 'fast' || 'live') || inputs.scope }}
           OFFSET: ${{ github.event_name == 'schedule' && '0' || inputs.offset }}

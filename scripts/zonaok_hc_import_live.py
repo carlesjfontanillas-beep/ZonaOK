@@ -36,7 +36,7 @@ def schedule(doc,standings,now,live_only=False):
     finished=[r for r in doc['matches'] if just_finished(r,now)] if urgent else doc['matches']
     pending=sum(recent_acta_final(r,now) and r.get('actaState')!='available' for r in finished)
     leagues=targets({**doc,'matches':finished},standings,now,include_yesterday=not urgent)
-    return {'directe':live,'incidencies':urgent or not live_only,'actes':not live_only and bool(pending),'classificacions':not live_only and bool(leagues)}, {'directeReason':reason,'pendingActs':pending,'standingsLeagues':len(leagues),'urgent':bool(directe_followup_count(CAT,now))}
+    return {'directe':live,'incidencies':urgent or not live_only,'actes':not urgent and not live_only and bool(pending),'classificacions':not urgent and not live_only and bool(leagues)}, {'directeReason':reason,'pendingActs':pending,'standingsLeagues':len(leagues),'urgent':bool(directe_followup_count(CAT,now))}
 class StageError(RuntimeError):pass
 def cmd(args,deadline,allowed=(0,),env=None):
     remaining=int(deadline-time.monotonic())
@@ -190,8 +190,11 @@ def main():
                         save(STATE,state)
                         publication=publish(kind,deadline)
                         if publication=='published' and kind in ('directe','incidencies') and os.environ.get('ZONAOK_URGENT_LIVE')=='1':
-                            try:py('zonaok_match_cycle.py','notify',deadline=min(deadline,time.monotonic()+15))
-                            except StageError as exc:print('::warning::Push deferred to coordinator:',exc,flush=True)
+                            try:py('zonaok_push_direct.py','hc','--stage',kind,deadline=min(deadline,time.monotonic()+18))
+                            except (StageError, OSError) as exc:
+                                print('::warning::Direct Push pending safety cycle:',exc,flush=True)
+                                try:py('zonaok_match_cycle.py','notify',deadline=min(deadline,time.monotonic()+8))
+                                except (StageError, OSError):pass
                     report['results'].append({'kind':kind,'status':'partial' if partial else 'verified','seconds':seconds,'publication':publication,**result})
                     due,_=schedule(read(CAT),read(STAND),utc(),live_only)
                 except (StageError,ValueError,OSError) as exc:

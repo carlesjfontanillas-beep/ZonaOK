@@ -24,11 +24,12 @@ WORKFLOWS = {
     "push": ("zonaok-push-events.yml", {"test_scenario": "scheduled_now", "event_source": "directe", "match_cycle_only": "true"}, 12),
     "hc": ("zonaok-hc-import-live.yml", {"mode": "tick", "publish": "true", "match_cycle_only": "true"}, 22),
     "he": ("zonaok-he-auto.yml", {"mode": "directe", "match_cycle_only": "true"}, 22),
+    "hc_data": ("zonaok-hc-data.yml", {}, 22),
 }
 WAITING = {"queued", "pending", "requested", "waiting"}
 ACTIVE = WAITING | {"in_progress"}
 COORDINATOR = "zonaok-start-import-cycle.yml"
-CADENCE = {"push": 5, "hc": 7, "he": 7}
+CADENCE = {"push": 5, "hc": 7, "he": 7, "hc_data": 5}
 PAUSED_HE = {"3571", "3572", "3573"}
 FAILURES = {"failure", "timed_out", "startup_failure", "action_required"}
 
@@ -179,7 +180,7 @@ def launch(name, *, followup=False):
 def stale_targets(windows, now, primary=None):
     """Evaluate every lane on every wake; a missed cron must not lose a turn."""
     stale = []
-    for name in ("push", "hc", "he"):
+    for name in ("push", "hc", "he", "hc_data"):
         if not windows[name]:
             continue
         workflow, _, _ = WORKFLOWS[name]
@@ -270,6 +271,12 @@ def main():
             errors.append(f"{sport}: {error}")
         print(f"{sport}: {'finestra oberta' if windows[sport] else 'finestra tancada'}", flush=True)
     windows["push"] = windows["hc"] or windows["he"]
+    windows["hc_data"] = False
+    if windows["hc"] and not Path(".github/zonaok-directe-only").exists():
+        from zonaok_live_finals import just_finished, recent_acta_final, targets
+        catalog = document("zonaok-tots-partits.json")
+        recent = [row for row in catalog["matches"] if just_finished(row, now)]
+        windows["hc_data"] = bool(any(recent_acta_final(r,now) and r.get("actaState")!="available" for r in recent) or targets({**catalog,"matches":recent},document("zonaok-classificacions.json"),now))
 
     report_freshness(windows, now)
     cron = os.environ.get("CRON", "")

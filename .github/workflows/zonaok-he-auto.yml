@@ -22,6 +22,7 @@ on:
 permissions:
   contents: write
   actions: write
+  id-token: write
 concurrency:
   group: zonaok-import-he
   cancel-in-progress: false
@@ -53,6 +54,7 @@ jobs:
           python -m py_compile rfep/auto_he_plan.py rfep/auto_he.py rfep/reconstruir_fitxes_he.py
           python rfep/test_auto_he.py
           python rfep/test_estadistiques.py
+          python -m unittest discover -s tests -p test_push_direct.py -v
           python rfep/auto_he.py validate
       - name: Planificar cicle i comprovar autorització d'accés
         id: gate
@@ -131,7 +133,7 @@ jobs:
             git rebase origin/main || { git rebase --abort; exit 1; }
             if git push origin HEAD:main; then
               if [[ "$MATCH_CYCLE_ONLY" == true ]]; then
-                python scripts/zonaok_match_cycle.py notify || echo '::warning::Push pendent del coordinador'
+                timeout 18s python scripts/zonaok_push_direct.py he || { echo '::warning::Push directe pendent de rescat'; timeout 8s python scripts/zonaok_match_cycle.py notify || true; }
               fi
               exit 0
             fi
