@@ -3,7 +3,7 @@ name: ZonaOK - Supervisor del cicle de partits
 on:
   workflow_dispatch:
   schedule:
-    - cron: '6,16,26,36,46,56 * * * *'
+    - cron: '1,6,11,16,21,26,31,36,41,46,51,56 * * * *'
 
 permissions:
   contents: read
@@ -15,8 +15,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 4
     concurrency:
-      group: zonaok-supervisor-cicle-partits
+      group: zonaok-start-import-cycle
       cancel-in-progress: false
+      queue: max
     steps:
       - uses: actions/checkout@v4
         with:
