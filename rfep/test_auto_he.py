@@ -155,3 +155,7 @@ s['pending']['calendar:3568']={'kind':'calendar','id':'3568','attempts':0,'queue
 assert next_task(s)[0]=='live:all'
 s['pending'].pop('live:all');assert next_task(s)[0]=='calendar:3568'
 print('HE: pressupostos adaptatius i prioritat de recuperació LIVE validats.')
+
+# Re-reading the same incident must never renew its observation time.
+from auto_he import union_events
+assert union_events([{'eventId':'stable','observedAt':'2026-12-06T16:00:00Z'}],[{'eventId':'stable','observedAt':'2026-12-06T16:05:00Z'}])[0]['observedAt']=='2026-12-06T16:00:00Z'

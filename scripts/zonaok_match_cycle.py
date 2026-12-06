@@ -171,10 +171,9 @@ def launch(name, *, followup=False):
     if any(run["status"] in ACTIVE for run in existing):
         print(f"{workflow}: ja actiu o en cua", flush=True)
         return
-    if followup and existing:
-        latest = timestamp(existing[0].get("created_at"))
-        if latest and datetime.now(timezone.utc) - latest < timedelta(minutes=2):
-            return
+    # A new validated publication may contain new incidents even when the
+    # previous Push run completed seconds ago. Keep the active-run guard,
+    # but do not delay an idle, authorized delivery lane.
     dispatch(workflow, inputs)
 
 

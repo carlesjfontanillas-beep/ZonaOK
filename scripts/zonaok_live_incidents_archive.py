@@ -56,7 +56,11 @@ def merge(old, packets):
                 if final_at:
                     matches[key].update(matchStatus="FINAL",finalDetectedAt=final_at)
                 continue
+            prior_by_id={e["eventId"]:e for e in previous.get("incidents",[]) if e.get("eventId")}
             dedup={e["eventId"]:e for e in events}
+            for eid,e in dedup.items():
+                prior=prior_by_id.get(eid,{})
+                if prior.get("observedAt"):e["observedAt"]=prior["observedAt"]
             matches[key]={"fixture":{k:f.get(k,"") for k in ("leagueId","matchId","iso","time","competition","home","away","actaUrl")},"observedAt":at,"incidents":list(dedup.values()),**lifecycle}
             if final_at:
                 matches[key].update(matchStatus="FINAL",finalDetectedAt=final_at)

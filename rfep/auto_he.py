@@ -207,6 +207,7 @@ def apply_verified_live_id(d, fixture, match_id, snapshot):
     d['agenda']['capturedAt']=STAMP
     d['directe']['capturedAt']=STAMP
     if snapshot['matchStatus']=='FINAL':
+        live[0].setdefault('finalDetectedAt',STAMP)
         append_final(d,live[0])
     return True
 
@@ -317,7 +318,10 @@ def union_events(*groups):
     for rows in groups:
         for r in safe_events(rows):
             k=r.get('eventId') or tuple(str(r.get(x,'')) for x in ('event','period','matchClock','team','player','score','ordinal','description','cardType'))
-            merged[k]={**merged.get(k,{}),**r}
+            prior=merged.get(k,{})
+            merged[k]={**prior,**r}
+            # Keep the first known observation when the same incident is read again.
+            if prior.get('observedAt'):merged[k]['observedAt']=prior['observedAt']
     return list(merged.values())
 def merge_acta(d,lid,mid,a,inc):
     f=next(r for r in d['resultats']['rows'] if match_key(r)==lid+':'+mid)
@@ -393,7 +397,7 @@ async def capture(d,s,task):
             i=json.loads((pilot.OUT/'rfep-incidencies.json').read_text())['rows'][0]
             merge_acta(d,lid,ref,a,i)
         elif kind=='live-acta':
-            from zonaok_push_rfep import fixture_id, official_team_fouls
+            from zonaok_push_rfep import fixture_id, official_team_fouls, modal_snapshot
             f=next(r for r in d['directe']['rows'] if match_key(r)==ident)
             await pilot.stable(p,acta.PROBE,{'league':lid,'match':ref},lambda x:x.get('actaScope'))
             summary=await p.evaluate(acta.CAPTURE,{'league':lid,'mode':'summary'})
@@ -406,6 +410,11 @@ async def capture(d,s,task):
             modal=p.locator('.sidgad-match-modal:visible')
             assert await modal.count()==1
             modal_text=await modal.inner_text()
+            official=modal_snapshot(modal_text,fixture)
+            if official and official['matchStatus']=='FINAL':
+                if apply_verified_live_id(d,fixture,ref,official):
+                    f=next(r for r in d['directe']['rows'] if match_key(r)==ident)
+                    fixture={**f,'internalId':fixture_id(f)}
             fouls=official_team_fouls(modal_text,events,fixture)
             # Read the official header only, never the period labels in the incident list.
             header=re.split(r'FICHA RESUMEN|ESTAD[IÍ]STICAS DEL PARTIDO|INCIDENCIAS',modal_text,maxsplit=1,flags=re.I)[0]

@@ -297,7 +297,8 @@ def modal_snapshot(text: str, fixture: dict) -> dict | None:
     scores=[(int(m[1]),int(m[2])) for m in scores if m]
     if len(set(scores)) != 1:
         return None
-    status=next((v for v in lines if FINAL_RE.fullmatch(v) or LIVE_RE.fullmatch(v) or re.fullmatch(r"PERIODO\s+\d+",v)), "")
+    # An explicit official final overrides any remaining period label.
+    status=next((v for v in lines if FINAL_RE.fullmatch(v)), "") or next((v for v in lines if LIVE_RE.fullmatch(v) or re.fullmatch(r"PERIODO\s+\d+",v)), "")
     if not status:
         return None
     return {"homeScore":scores[0][0],"awayScore":scores[0][1],"matchStatus":"FINAL" if FINAL_RE.fullmatch(status) else "EN JOC"}
