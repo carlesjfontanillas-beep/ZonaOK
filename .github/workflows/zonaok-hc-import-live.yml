@@ -7,6 +7,9 @@ on:
       - '.github/workflows/zonaok-hc-import-live.yml'
       - 'scripts/zonaok_hc_import_live.py'
       - 'tests/test_hc_import_live.py'
+  schedule:
+    - cron: '3,13,23,33,43,53 * * * *'
+      timezone: Europe/Madrid
   workflow_dispatch:
     inputs:
       mode:
@@ -27,8 +30,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
-      MODE: ${{ inputs.mode || 'test' }}
-      PUBLISH: ${{ github.event_name == 'push' || inputs.publish }}
+      MODE: ${{ github.event_name == 'schedule' && 'tick' || inputs.mode || 'test' }}
+      PUBLISH: ${{ github.event_name == 'push' || github.event_name == 'schedule' || inputs.publish }}
       PYTHONPATH: scripts
       ZONAOK_BROWSER: webkit
     steps:
