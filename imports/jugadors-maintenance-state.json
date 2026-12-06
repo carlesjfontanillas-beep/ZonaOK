@@ -498452,6 +498452,84 @@
         }
       },
       "statsRevision": 4
+    },
+    "4782|151225": {
+      "status": "verified",
+      "fingerprint": "[1,10,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=calendar&partido=151225\"]",
+      "checkedAt": "2026-12-06T18:04:23.576733+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "1",
+            "away": "10"
+          },
+          "FALTES": {
+            "home": "6",
+            "away": "8"
+          },
+          "TARGETES BLAVES": {
+            "home": "1",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 6,
+          "away": 8
+        },
+        "header": {
+          "competition": "JÚNIOR OR 6",
+          "season": "2026/2027",
+          "venue": "POLIESPORTIU MUNICIPAL DE JUNEDA",
+          "dateTime": "06/12/2026 - 17:30",
+          "round": "JORNADA 11",
+          "referee1": "RODRIGUEZ SEVILLA, FERNANDO",
+          "rinkDelegate": "VALLES BEA JORDI"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Delegat",
+              "name": "CAPDEVILA GELONCH, MARIA DEL CARME"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "JOFRE BAÑERES, XAVIER"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "ZANON PEREZ, ALBERT"
+            },
+            {
+              "role": "Delegat",
+              "name": "FERRER GETINO, OSCAR"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "CARRILLO ROLDAN, FRANCISCO JAVIER"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "1-10",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
     }
   }
 }

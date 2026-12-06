@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-06T18:06:54Z",
+  "updatedAt": "2026-12-06T18:09:33Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-05T07:32:05Z",
@@ -162671,9 +162671,9 @@
       "venue": "POLIESPORTIU MUNICIPAL DE JUNEDA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "151225",
+      "leagueId": "4782",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=calendar&partido=151225",
       "status": "FINAL",
       "round": "",
       "homeScore": 1,
@@ -162684,7 +162684,9 @@
       "directeUpdatedAt": "2026-12-06T18:06:54Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-06T18:06:54Z",
-      "finalDetectedAt": "2026-12-06T18:02:26Z"
+      "finalDetectedAt": "2026-12-06T18:02:26Z",
+      "actaCheckedAt": "2026-12-06T18:04:23.576733+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-12-06",
@@ -285843,8 +285845,8 @@
   "stats": {
     "total": 12229,
     "withScores": 6661,
-    "withActaLinks": 6582,
-    "verifiedActes": 6492
+    "withActaLinks": 6583,
+    "verifiedActes": 6493
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
