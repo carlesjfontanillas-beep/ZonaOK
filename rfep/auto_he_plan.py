@@ -6,7 +6,16 @@ import re,hashlib,json
 MADRID=ZoneInfo('Europe/Madrid')
 REGULAR=('3568','3569','3571','3574','3575','3572','3573')
 CUPS=('3592','3593')
-LEAGUES=REGULAR+CUPS
+LEAGUES=REGULAR+CUPS  # Historical validation: never remove existing data.
+PAUSED_LEAGUES=frozenset(('3571','3572','3573'))
+ACTIVE_LEAGUES=tuple(l for l in LEAGUES if l not in PAUSED_LEAGUES)
+ACTIVE_REGULAR=tuple(l for l in REGULAR if l not in PAUSED_LEAGUES)
+def task_enabled(kind,ident):
+    return (kind=='live' and ident=='all') or str(ident).split(':')[0] in ACTIVE_LEAGUES
+def prune_paused(state):
+    for k,t in list(state.get('pending',{}).items()):
+        if not task_enabled(t['kind'],t['id']):state['pending'].pop(k)
+    return state
 PRIORITY={'live':0,'live-acta':1,'acta':2,'calendar':3,'standings':4,'stats':5,'teams':6,'roster':7}
 FINAL=re.compile(r'\b(?:FINAL|FINALIZADO|FINALITZAT|ACABADO|ACABAT|FINISHED)\b',re.I)
 CANCEL=re.compile(r'AJORN|APLAZ|SUSP|CANCEL|ANUL|HORARI PENDENT',re.I)
@@ -31,7 +40,7 @@ def unresolved_live(docs):
     ids={match_key(r) for r in finals if key(r.get('matchId')).isdigit()}
     fixtures={fixture_key(r) for r in finals}
     cancelled={fixture_key(r) for r in docs['agenda']['rows'] if CANCEL.search(key(r.get('status')))}
-    return [r for r in docs['directe']['rows'] if key(r.get('leagueId')) in LEAGUES
+    return [r for r in docs['directe']['rows'] if key(r.get('leagueId')) in ACTIVE_LEAGUES
             and ACTIVE.search(key(r.get('status'))) and not FINAL.search(key(r.get('status')))
             and not CANCEL.search(key(r.get('status'))) and match_key(r) not in ids
             and fixture_key(r) not in fixtures and fixture_key(r) not in cancelled]
@@ -41,6 +50,7 @@ def fingerprint(rows):
 def new_state(import_report):
     return {'source':'RFEP','accessHold':bool(import_report.get('deniedResponses')),'holdReason':'previous-http-denial' if import_report.get('deniedResponses') else None,'pending':{},'completedSlots':{},'standingsFingerprints':{},'statsFingerprints':{},'failed':[],'lastRunAt':None}
 def plan(mode,docs,state,now):
+    prune_paused(state)
     now=now.astimezone(MADRID);day=now.date().isoformat()
     if mode=='tick':
         if state.get('accessHold'):return state
@@ -59,11 +69,11 @@ def plan(mode,docs,state,now):
             except (ValueError,TypeError):due=True
             if due:plan(task,docs,state,now)
         return state
-    results=docs['resultats']['rows'];agenda=docs['agenda']['rows'];live=docs['directe']['rows']
+    results,agenda,live=([r for r in docs[n]['rows'] if key(r.get('leagueId')) in ACTIVE_LEAGUES] for n in ('resultats','agenda','directe'))
     finalids={match_key(r) for r in results}
     actmap={match_key(a):a for a in docs['actes']['rows']}
     incids={match_key(a) for a in docs['incidencies']['rows'] if a.get('validated') is True}
-    byleague={l:[r for r in results if key(r['leagueId'])==l] for l in LEAGUES}
+    byleague={l:[r for r in results if key(r['leagueId'])==l] for l in ACTIVE_LEAGUES}
     def covered(r):
         a=actmap.get(match_key(r),{})
         return bool(a.get('officialValidated') and match_key(r) in incids and all(a.get('official',{}).get('teams',{}).get(side,{}).get('score')==r.get(side+'Score') for side in ('home','away')))
@@ -71,6 +81,7 @@ def plan(mode,docs,state,now):
         try:return 0<=(now.date()-datetime.fromisoformat(r['iso']).date()).days<=days
         except (ValueError,KeyError,TypeError):return False
     def add(kind,ident,force=False):
+        if not task_enabled(kind,ident):return
         k=kind+':'+ident
         # A failed parser gets at most two attempts per six-hour recovery window.
         # An access denial is a separate persistent hold and is never retried here.
@@ -106,23 +117,23 @@ def plan(mode,docs,state,now):
         for r in live:
             if key(r.get('matchId')).isdigit() and key(r.get('leagueId')) in LEAGUES and ACTIVE.search(str(r.get('status') or '')) and active_window(r,now) and match_key(r) not in finalids:add('live-acta',match_key(r))
     elif mode=='classificacions-live':
-        for l in REGULAR:
+        for l in ACTIVE_REGULAR:
             if any(recent(r,2) for r in byleague[l]) and state['standingsFingerprints'].get(l)!=fingerprint(byleague[l]):add('standings',l)
     elif mode=='stats-live':
-        for l in LEAGUES:
+        for l in ACTIVE_LEAGUES:
             if any(recent(r,2) and covered(r) for r in byleague[l]) and state['statsFingerprints'].get(l)!=fingerprint(byleague[l]):add('stats',l)
     elif mode=='agenda':
-        for l in LEAGUES:add('calendar',l)
+        for l in ACTIVE_LEAGUES:add('calendar',l)
     elif mode in ('actes','weekend'):
         days=7 if mode=='weekend' else 15
         missed_results(days);missing_acts(days)
     elif mode=='classificacions':
-        for l in REGULAR:add('standings',l)
+        for l in ACTIVE_REGULAR:add('standings',l)
     elif mode=='retry-stats':
-        for l in LEAGUES:
+        for l in ACTIVE_LEAGUES:
             if any(f.get('task')=='stats:'+l for f in state.get('failed',[])):add('stats',l,force=True)
     elif mode=='jugadors':
-        for l in LEAGUES:
+        for l in ACTIVE_LEAGUES:
             if state['statsFingerprints'].get(l)!=fingerprint(byleague[l]) or state.get('statsMissingColumns',{}).get(l):add('stats',l)
         if now.weekday()==0:
             roster_keys={(key(r['leagueId']),key(r['teamId'])) for r in docs['plantilles']['rows']}
@@ -134,10 +145,10 @@ def plan(mode,docs,state,now):
     elif mode=='cycle':
         # Complete refresh of all calendars and missing acts plus stale rankings.
         # Network execution remains separately gated by accessHold.
-        for l in LEAGUES:add('calendar',l)
+        for l in ACTIVE_LEAGUES:add('calendar',l)
         missing_acts(15)
-        for l in REGULAR:add('standings',l)
-        for l in LEAGUES:add('stats',l)
+        for l in ACTIVE_REGULAR:add('standings',l)
+        for l in ACTIVE_LEAGUES:add('stats',l)
         for r in docs['clubs']['rows']:
             l,t=key(r['leagueId']),key(r.get('teamId'))
             if not t.isdigit() and l in CUPS:add('teams',l)
@@ -148,7 +159,7 @@ def plan(mode,docs,state,now):
     if mode in ('jugadors','actes','weekend'):
         for f in state.get('failed',[]):
             kind,sep,ident=str(f.get('task','')).partition(':')
-            if sep and kind in ('acta','calendar','standings','stats','teams','roster') and ident.split(':')[0] in LEAGUES:
+            if sep and kind in ('acta','calendar','standings','stats','teams','roster') and ident.split(':')[0] in ACTIVE_LEAGUES:
                 add(kind,ident)
     # A chained/nightly block must give way to a due live poll, but not poll
     # more often just because historical work is chained.
@@ -169,5 +180,5 @@ def plan(mode,docs,state,now):
 
 def next_task(state):
     if state.get('accessHold'):return None
-    candidates=[(k,v) for k,v in state['pending'].items() if v['attempts']<MAX_ATTEMPTS]
+    candidates=[(k,v) for k,v in state['pending'].items() if v['attempts']<MAX_ATTEMPTS and task_enabled(v['kind'],v['id'])]
     return min(candidates,key=lambda kv:(PRIORITY[kv[1]['kind']],kv[1]['attempts'],kv[1]['queuedAt'],kv[0])) if candidates else None

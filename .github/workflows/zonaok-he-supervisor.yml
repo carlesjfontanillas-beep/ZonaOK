@@ -55,7 +55,7 @@ jobs:
           mode='directe' if live_only else 'tick'
           planned=plan(mode,d,copy.deepcopy(s),now)
           if live_only:
-              planned['pending']={k:v for k,v in planned['pending'].items() if v['kind']=='live'}
+              planned['pending']={k:v for k,v in planned['pending'].items() if v['kind']=='live' or (v['kind']=='calendar' and v.get('recoverLive'))}
           if not next_task(planned) and planned.get('completedSlots')==s.get('completedSlots'):print('Cap bloc pendent ni cicle previst');sys.exit(0)
           repo=os.environ['GITHUB_REPOSITORY']
           runs=json.loads(subprocess.check_output(['gh','run','list','--workflow','zonaok-he-auto.yml','--repo',repo,'--branch','main','--limit','10','--json','databaseId,status,conclusion,displayTitle,updatedAt'],text=True))
@@ -65,7 +65,7 @@ jobs:
               age=datetime.now(timezone.utc)-datetime.fromisoformat(last['updatedAt'].replace('Z','+00:00'))
               if age<timedelta(minutes=5):print('Marge per al següent bloc');sys.exit(0)
               # Do not keep restarting a workflow with a structural/startup failure.
-              if len(runs)>=2 and all(r['conclusion'] in ('failure','timed_out','startup_failure','cancelled') and ('continue' in r['displayTitle'] or 'tick' in r['displayTitle']) for r in runs[:2]):
+              if len(runs)>=2 and all(r['conclusion'] in ('failure','timed_out','startup_failure','cancelled') for r in runs[:2]):
                   print('Dos reintents tècnics fallits; revisió necessària');sys.exit(0)
           import_workflows={
               'ZonaOK - avisos FECAPA',
@@ -75,7 +75,7 @@ jobs:
               'ZonaOK - Actes i jugadors EN DIRECTE (Safari / WebKit)',
               'ZonaOK - Classificacions AUTO (Safari / WebKit)',
               'Importació automàtica de jugadors (Safari / WebKit)',
-              'ZonaOK - HE actualitzacions AUTO (Safari / WebKit)',
+              'ZonaOK - HE Import Live',
           }
           for status in ('in_progress','queued','pending','waiting','requested'):
               current=json.loads(subprocess.check_output(['gh','run','list','--repo',repo,'--branch','main','--status',status,'--limit','100','--json','workflowName'],text=True))

@@ -357,7 +357,7 @@
     const list=document.createElement('div');list.className='zok-favorite-list zok-favorite-category-list';section.append(list);
     const scoped=scopedOptions('categories',matchingClubs);
     const F=window.ZonaOKFederacions,mode=federationMode();
-    const inMode=v=>mode==='all'||(mode==='esp'?F.isState(v):!F.isState(v));
+    const inMode=v=>!F.hiddenCompetition(v)&&(mode==='all'||(mode==='esp'?F.isState(v):!F.isState(v)));
     const groups=hierarchy([...scoped,...selected.categories.filter(inMode),...selected.competitions.filter(inMode)],selected);
     const clubScopedKeys=new Set(scoped.map(categoryKey));
     const shown=groups.filter(g=>!globalQuery||g.key.includes(globalQuery)||g.children.some(c=>c.key.includes(globalQuery))||matchingClubs.size&&
@@ -389,7 +389,7 @@
     draw();return section;
   }
   function renderCount() {
-    const mode=federationMode(),F=window.ZonaOKFederacions,inMode=v=>mode==='all'||(mode==='esp'?F.isState(v):!F.isState(v));
+    const mode=federationMode(),F=window.ZonaOKFederacions,inMode=v=>!F.hiddenCompetition(v)&&(mode==='all'||(mode==='esp'?F.isState(v):!F.isState(v)));
     const count = (mode==='all'?selected.clubs.length:selected.clubs.filter(c=>catalog.clubs.includes(c)).length)+(mode==='all'?selected.teams.length:selected.teams.filter(id=>inMode(id.split('|').slice(2).join(' '))).length)+new Set([...selected.categories,...selected.competitions].filter(inMode).map(categoryKey)).size;
     nodes.count.textContent = `${count} ${count === 1 ? 'seleccionat' : 'seleccionats'}`;
   }

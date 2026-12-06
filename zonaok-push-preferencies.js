@@ -81,7 +81,7 @@
     const families=new Map(), F=window.ZonaOKFederacions,mode=F?.mode||'all';
     const known=new Set([...(catalog.categories||[]),...(catalog.competitions||[])].map(categoryKey));
     const add=(kind,id,retained=false)=>{
-      if(typeof id!=='string'||!id.trim()||(!retained&&!known.has(categoryKey(id)))||(mode==='esp'&&!F.isState(id))||(mode==='cat'&&F.isState(id)))return;
+      if(typeof id!=='string'||!id.trim()||F?.hiddenCompetition(id)||(!retained&&!known.has(categoryKey(id)))||(mode==='esp'&&!F.isState(id))||(mode==='cat'&&F.isState(id)))return;
       const label=id.trim(), family=categoryFamily(label), fk=categoryKey(family), k=categoryKey(label);
       if(!families.has(fk))families.set(fk,{label:family,key:fk,targets:new Set(),children:new Map()});
       const g=families.get(fk);
@@ -119,7 +119,7 @@
       const favoriteIds = new Set(saved);
       const displayName = id => group === 'teams' ? (teamLabels.get(id) || id.split('|').slice(1).reverse().join(' · ')) : id;
       const availableSet=new Set(available);
-      const values = [...new Set([...saved, ...available, ...previous].filter(v => typeof v === 'string' && v && (group==='categoryTree'||availableSet.has(v)||((window.ZonaOKFederacions?.mode||'all')==='all'&&previous.includes(v)))))].sort((a,b) =>
+      const values = [...new Set([...saved, ...available, ...previous].filter(v => typeof v === 'string' && v && !window.ZonaOKFederacions?.hiddenCompetition(v) && (group==='categoryTree'||availableSet.has(v)||((window.ZonaOKFederacions?.mode||'all')==='all'&&previous.includes(v)))))].sort((a,b) =>
         Number(favoriteIds.has(b)) - Number(favoriteIds.has(a)) ||
         displayName(a).localeCompare(displayName(b),'ca',{sensitivity:'base',numeric:true}));
       const card = document.createElement('details'); card.className = 'zok-favorite-group zok-push-card zok-push-foldable';

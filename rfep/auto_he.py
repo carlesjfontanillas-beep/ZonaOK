@@ -103,12 +103,15 @@ def team_fields(d,lid,r):
     return r
 def merge_live(d,raw):
     if raw.get('errors'):raise ValueError('Live source not verified')
-    known=d['agenda']['rows'];existing=d['resultats']['rows'];out=[];seen=set()
+    known=d['agenda']['rows'];existing=d['resultats']['rows'];out=[];seen=set();eligible=0
     for r in raw['rows']:
         lid=key(r.get('leagueId'))
         lids=[lid] if lid in LEAGUES else [l for l in LEAGUES if norm(competition(d,l))==norm(r.get('competition'))]
         if len(lids)!=1:continue
-        lid=lids[0];clubs=clubmap(d,lid)
+        lid=lids[0]
+        if lid not in ACTIVE_LEAGUES:continue
+        eligible+=1
+        clubs=clubmap(d,lid)
         def team_ok(f,s):
             c=clubs.get(norm(f[s]),{})
             return norm(r[s]) in {norm(f[s]),norm(c.get('shortTeam'))}-{''}
@@ -126,11 +129,11 @@ def merge_live(d,raw):
         if prior and not FINAL.search(x['status']):x={**x,'homeScore':prior['homeScore'],'awayScore':prior['awayScore'],'status':'FINAL'}
         if FINAL.search(x['status']) and scores(x) and x['matchId'].isdigit():append_final(d,x)
         out.append(x)
-    if not out and raw['rows']:raise ValueError('No live fixture uniquely reconciled')
+    if not out and eligible:raise ValueError('No live fixture uniquely reconciled')
     archive_unidentified_finals(d,out)
     # Preserve the last known live records for fixtures missing from the new view.
     if out:
-        bypair={pair(r):r for r in d['directe']['rows'] if active_window(r,datetime.now(timezone.utc)) or r in unresolved_live(d)}
+        bypair={pair(r):r for r in d['directe']['rows'] if key(r.get('leagueId')) in PAUSED_LEAGUES or active_window(r,datetime.now(timezone.utc)) or r in unresolved_live(d)}
         bypair.update({pair(r):r for r in out})
         replace_rows(d,'directe',list(bypair.values()))
 def merge_calendar(d,lid,raw,now):
@@ -212,6 +215,7 @@ async def capture(d,s,task):
     from lectors import matches,players,acta
     from actes_rfep import SUMMARY_INCIDENTS,summary_incidents
     kind,ident=task['kind'],task['id']
+    if not task_enabled(kind,ident):raise ValueError('Paused competition: '+ident)
     lid,_,ref=ident.partition(':')
     pilot.LEAGUE=lid
     pilot.OUT=Path('rfep-auto-captures')/kind/ident.replace(':','-');pilot.OUT.mkdir(parents=True,exist_ok=True)
@@ -343,7 +347,7 @@ async def run():
     import copy
     import prova_webkit as pilot
     from playwright.async_api import async_playwright
-    d=docs();s=state()
+    d=docs();s=state();prune_paused(s)
     if s.get('accessHold'):return
     original=pilot.observe
     def observe(res):
@@ -437,7 +441,7 @@ if __name__=='__main__':
     elif args.action=='check-access':asyncio.run(check_access())
     elif args.action=='validate':valid_snapshot(docs());print('RFEP snapshot validated')
     else:
-        s=state()
+        s=prune_paused(state())
         # A hard timeout may leave an attempted task. Remove only exhausted tasks.
         for k,t in list(s['pending'].items()):
             if t['attempts']>=MAX_ATTEMPTS:

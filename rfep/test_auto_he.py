@@ -20,9 +20,9 @@ assert len(s['pending'])==1 and next_task(s) is None
 s['accessHold']=False
 assert next_task(s)[0]=='live:all'
 plan('agenda',d,s,now)
-assert len(s['pending'])==10 and next_task(s)[0]=='live:all'
+assert len(s['pending'])==1+len(ACTIVE_LEAGUES) and next_task(s)[0]=='live:all'
 plan('agenda',d,s,now)
-assert len(s['pending'])==10
+assert len(s['pending'])==1+len(ACTIVE_LEAGUES)
 # An explicit official final without an ID is retained separately, not
 # inserted into the numeric-ID archive used for acts and player rankings.
 noid=copy.deepcopy(d)
@@ -60,9 +60,9 @@ merge_calendar(d,'3568',{'rows':[{**f,'matchId':'12345','homeScore':4,'awayScore
 assert len(d['resultats']['rows'])==1 and d['agenda']['rows'][-1]['matchId']=='12345'
 s=new_state({});s['failed']=[{'task':'stats:3592','error':'partial','at':(now-timedelta(hours=7)).isoformat()},{'task':'acta:3568:12345','error':'pending','at':(now-timedelta(hours=1)).isoformat()}]
 s['statsFingerprints']={l:fingerprint([r for r in d['resultats']['rows'] if r['leagueId']==l]) for l in LEAGUES}
-s['statsMissingColumns']={'3571':['RJ']}
+s['statsMissingColumns']={'3575':['RJ']}
 plan('jugadors',d,s,now)
-assert 'stats:3592' in s['pending'] and 'stats:3571' in s['pending'] and 'acta:3568:12345' not in s['pending']
+assert 'stats:3592' in s['pending'] and 'stats:3575' in s['pending'] and 'acta:3568:12345' not in s['pending']
 s=new_state({});s['failed']=[{'task':'stats:3593','error':'old schema','at':now.isoformat()}]
 plan('retry-stats',d,s,now);assert list(s['pending'])==['stats:3593']
 tick_now=datetime(2026,12,5,16,30,tzinfo=MADRID)
@@ -103,3 +103,13 @@ assert stale['resultats']['rows'][0]['homeScore']==4
 e={'eventId':'goal-1','event':'goal','observedAt':'first'}
 assert len(union_events([e],[{**e,'observedAt':'second'}], [{'eventId':'goal-2','event':'goal'}]))==2
 print('HE: recuperació LIVE fora de franja i acumulació d’incidències verificades.')
+
+# Historical competitions are retained but never scheduled or merged from live.
+paused=copy.deepcopy(d)
+pr={**f,'leagueId':'3571','matchId':'98765','status':'LIVE','homeScore':1,'awayScore':0}
+paused['agenda']=packet([pr]);paused['directe']=packet([pr]);paused['resultats']=packet([])
+s=new_state({});s['pending']['stats:3571']={'kind':'stats','id':'3571','attempts':0,'queuedAt':now.isoformat()}
+plan('directe',paused,s,now);assert not s['pending']
+plan('cycle',paused,s,now);assert all(task_enabled(x['kind'],x['id']) for x in s['pending'].values())
+before=copy.deepcopy(paused);merge_live(paused,{'rows':[{**pr,'status':'FINAL','homeScore':3}],'errors':[]});assert paused==before
+print('HE: competicions 3571, 3572 i 3573 congelades; historial conservat.')

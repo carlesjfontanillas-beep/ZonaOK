@@ -51,6 +51,7 @@ function addStaff(parent,details,home,away){for(const [side,name] of [['home',ho
 function team(name,logo){const n=el('div','zok-af-team');if(/^https:\/\/sidgad\.cloud\/(?:fecapa|rfep|fep)\/images\/logos_clubes\/[a-z0-9][a-z0-9_-]*\.(?:png|gif)$/i.test(str(logo))){const img=el('img');img.src=logo;img.alt='';n.append(img)}n.append(el('strong','',name||'—'));return n}
 function playerLink(a){const l=el('a','zok-af-player',a.name);l.href='jugadors.html?playerId='+encodeURIComponent(a.playerId);l.onclick=e=>{if(root.ZonaOKOpenActaPlayer){e.preventDefault();const dialog=active;active=null;dialog?.close();if(!root.ZonaOKOpenActaPlayer(a.playerId))location.href=l.href}};return l}
 function open(row,url){
+ if(root.ZonaOKFederacions?.hiddenCompetition(row))return;
  const isHE=row?.federation==='HE',id=isHE?heIdentity(row):identity(url);if(!id||(!isHE&&root.ZonaOKActaLinks?.savedUrl({actaUrl:url,leagueId:id.leagueId,matchId:id.matchId})===''))return;
  if(active?.open)active.close();
  const pos={x:scrollX,y:scrollY},d=el('dialog','zok-af-dialog');d.setAttribute('aria-label','Acta del partit');active=d;

@@ -27,7 +27,7 @@ function normalizePlayers(p,standings,results){
  const out=new Map();
  for(const r of p?.rows||[]){
   const id=clean(r.playerId),name=clean(r.name),team=clean(r.teamName),league=String(r.leagueId||p.leagueId||'');
-  if(!id||!name||!team)continue;
+  if(!id||!name||!team||F.hiddenCompetition(r))continue;
   const key='HE:'+id;
   const matches=Array.isArray(r.matches)?r.matches:[],position=positionOf(matches);
   const keeperMatches=matches.filter(a=>a.position==='goalkeeper'&&a.matchId).map(a=>{
@@ -79,7 +79,7 @@ function load(force=false){
  pending=Promise.all([F.load('jugadors-parcial',force),F.load('classificacions',force),F.load('resultats',force)]).then(([p,c,r])=>{if(!p){failed=true;return false}publish(p,c,r);return true}).catch(()=>{failed=true;return false}).finally(()=>{pending=null;window.dispatchEvent(new Event('zonaok:he-jugadors-loaded'))});return pending;
 }
 let profileCache=null;
-async function profiles(force=false){if(!profileCache||force)profileCache=fetch('esp/fitxes-calculades.json',{cache:'no-cache'}).then(async r=>{if(!r.ok)throw Error('HTTP '+r.status);const p=await r.json();if(!Array.isArray(p.rows)||!(p.source==='RFEP-actes-calculat'||(p.source==='RFEP'&&p.derivedBy==='ZonaOK'&&p.schema==='zonaok-he-reconstructed-v1')))throw Error('Format HE incorrecte');return p.rows}).catch(e=>{profileCache=null;throw e});return profileCache;}
+async function profiles(force=false){if(!profileCache||force)profileCache=fetch('esp/fitxes-calculades.json',{cache:'no-cache'}).then(async r=>{if(!r.ok)throw Error('HTTP '+r.status);const p=await r.json();if(!Array.isArray(p.rows)||!(p.source==='RFEP-actes-calculat'||(p.source==='RFEP'&&p.derivedBy==='ZonaOK'&&p.schema==='zonaok-he-reconstructed-v1')))throw Error('Format HE incorrecte');return p.rows.filter(r=>!F.hiddenCompetition(r))}).catch(e=>{profileCache=null;throw e});return profileCache;}
 const api={normalizePlayers,keeperTotals,filterPlayers,profiles,readFav,toggle,load,get players(){return players},get memberships(){return memberships},get loaded(){return loaded},get failed(){return failed},list:id=>index.get(id)||[]};
 window.ZonaOKHEJugadors=api;
 if(typeof module!=='undefined'&&module.exports){module.exports=api;return}
