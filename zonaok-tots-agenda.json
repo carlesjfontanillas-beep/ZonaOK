@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-06T17:10:03Z",
+  "publishedAt": "2026-12-06T17:33:45Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "agenda",
   "rows": [
@@ -162283,16 +162283,17 @@
       "matchId": "",
       "leagueId": "",
       "actaUrl": "",
-      "status": "PREVIA",
+      "status": "FINAL",
       "round": "",
-      "homeScore": null,
-      "awayScore": null,
+      "homeScore": 3,
+      "awayScore": 1,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "",
-      "scoreSource": "",
-      "directeUpdatedAt": "2026-12-06T16:26:04Z",
+      "scoreUpdatedAt": "2026-12-06T17:33:44Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-06T17:33:44Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
-      "lastDirecteAt": "2026-12-06T16:26:04Z"
+      "lastDirecteAt": "2026-12-06T17:33:44Z",
+      "finalDetectedAt": "2026-12-06T17:33:44Z"
     },
     {
       "iso": "2026-12-06",
@@ -162354,12 +162355,12 @@
       "actaUrl": "",
       "status": "EN JOC",
       "round": "",
-      "homeScore": 0,
-      "awayScore": 0,
+      "homeScore": 1,
+      "awayScore": 1,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-06T17:10:02Z",
+      "scoreUpdatedAt": "2026-12-06T17:33:44Z",
       "scoreSource": "En directe",
-      "directeUpdatedAt": "2026-12-06T17:10:02Z",
+      "directeUpdatedAt": "2026-12-06T17:33:44Z",
       "lastAgendaAt": "2026-12-01T08:15:52Z",
       "agendaScheduleChange": {
         "previousIso": "2026-12-06",
@@ -162367,7 +162368,7 @@
         "capturedAt": "2026-12-01T08:15:52Z",
         "proof": "unique-season-pair"
       },
-      "lastDirecteAt": "2026-12-06T17:10:02Z"
+      "lastDirecteAt": "2026-12-06T17:33:44Z"
     },
     {
       "iso": "2026-12-06",
@@ -285494,7 +285495,7 @@
       "lastAgendaAt": "2026-11-27T06:12:13Z"
     }
   ],
-  "capturedAt": "2026-12-06T17:10:03Z",
+  "capturedAt": "2026-12-06T17:33:45Z",
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
     "BARÇA": "https://sidgad.cloud/fecapa/images/logos_clubes/234.png",
