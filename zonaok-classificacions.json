@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-06T17:44:04.496354+00:00",
+  "capturedAt": "2026-12-06T17:48:08.180321+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -12458,8 +12458,8 @@
       "category": "INFANTIL",
       "competition": "INFANTIL OR",
       "leagueId": "4786",
-      "capturedAt": "2026-12-05T15:04:05.353034+00:00",
-      "standingsAt": "2026-12-05T15:04:05.353034+00:00",
+      "capturedAt": "2026-12-06T17:48:08.180321+00:00",
+      "standingsAt": "2026-12-06T17:48:08.180321+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=clasificaciones",
       "standings": [
         {
@@ -12533,48 +12533,48 @@
         },
         {
           "pos": "4",
-          "team": "FUTBOL CLUB MARTINENC A",
-          "teamId": "11348",
-          "teamLogo": "/fecapa/images/logos_clubes/261_1.png",
-          "played": "10",
-          "points": "18",
-          "gf": "38",
-          "ga": "18",
-          "difference": "20",
+          "team": "REUS DEPORTIU A A",
+          "teamId": "12343",
+          "teamLogo": "/fecapa/images/logos_clubes/328_2.png",
+          "played": "11",
+          "points": "20",
+          "gf": "45",
+          "ga": "26",
+          "difference": "19",
           "stats": {
-            "PTS": "18",
-            "PJ": "10",
+            "PTS": "20",
+            "PJ": "11",
             "PG": "6",
-            "PE": "0",
-            "PP": "4",
-            "GF": "38",
-            "GC": "18",
-            "DIF": "20"
+            "PE": "2",
+            "PP": "3",
+            "GF": "45",
+            "GC": "26",
+            "DIF": "19"
           },
-          "shortTeam": "CMAA",
+          "shortTeam": "RDA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
           "pos": "5",
-          "team": "REUS DEPORTIU A A",
-          "teamId": "12343",
-          "teamLogo": "/fecapa/images/logos_clubes/328_2.png",
-          "played": "10",
-          "points": "17",
-          "gf": "39",
-          "ga": "26",
-          "difference": "13",
+          "team": "FUTBOL CLUB MARTINENC A",
+          "teamId": "11348",
+          "teamLogo": "/fecapa/images/logos_clubes/261_1.png",
+          "played": "11",
+          "points": "18",
+          "gf": "38",
+          "ga": "24",
+          "difference": "14",
           "stats": {
-            "PTS": "17",
-            "PJ": "10",
-            "PG": "5",
-            "PE": "2",
-            "PP": "3",
-            "GF": "39",
-            "GC": "26",
-            "DIF": "13"
+            "PTS": "18",
+            "PJ": "11",
+            "PG": "6",
+            "PE": "0",
+            "PP": "5",
+            "GF": "38",
+            "GC": "24",
+            "DIF": "14"
           },
-          "shortTeam": "RDA",
+          "shortTeam": "CMAA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -42326,14 +42326,14 @@
     {
       "leagueId": "4786",
       "group": "INFANTIL OR 6",
-      "team": "FUTBOL CLUB MARTINENC A",
-      "shortTeam": "CMAA"
+      "team": "REUS DEPORTIU A A",
+      "shortTeam": "RDA"
     },
     {
       "leagueId": "4786",
       "group": "INFANTIL OR 6",
-      "team": "REUS DEPORTIU A A",
-      "shortTeam": "RDA"
+      "team": "FUTBOL CLUB MARTINENC A",
+      "shortTeam": "CMAA"
     },
     {
       "leagueId": "4786",
