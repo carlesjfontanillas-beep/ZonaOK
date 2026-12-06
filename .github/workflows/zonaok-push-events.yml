@@ -25,6 +25,10 @@ on:
         type: choice
         options: [directe, agenda]
         default: directe
+      match_cycle_only:
+        description: Aplicar la finestra del cicle de partits
+        type: boolean
+        default: false
 permissions:
   contents: read
   id-token: write
@@ -52,40 +56,32 @@ jobs:
         if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || github.event_name == 'push'
         with:
           python-version: '3.12'
-      - name: Comprovar finestra d'Agenda abans de preparar avisos
+      - name: Revalidar la finestra HC
         id: gate
         env:
-          EVENT: ${{ github.event_name }}
-          ACTOR: ${{ github.actor }}
-          GITHUB_EVENT_SCHEDULE: ${{ github.event.schedule }}
+          MATCH_CYCLE_ONLY: ${{ inputs.match_cycle_only || false }}
         run: |
-          if [ -f .github/zonaok-directe-only ] && [ "$EVENT" = push ]; then
-            echo 'run=false' >> "$GITHUB_OUTPUT"
-            echo 'reason=directe_only_recovery' >> "$GITHUB_OUTPUT"
-          elif [ "$EVENT" != schedule ]; then
-            echo 'run=true' >> "$GITHUB_OUTPUT"
+          if [[ "$MATCH_CYCLE_ONLY" == true ]]; then
+            python scripts/zonaok_match_cycle.py window --sport hc
           else
-            python scripts/zonaok_schedule_gate.py --mode push
+            echo 'run=true' >> "$GITHUB_OUTPUT"
           fi
-      - name: Comprovar finestra de partits RFEP / HE
+      - name: Revalidar la finestra HE
         id: gate_he
-        if: ${{ steps.gate.outputs.run == 'true' && (github.event_name == 'schedule' || github.event_name == 'push' || inputs.test_scenario == 'scheduled_now' || (inputs.test_scenario == 'production' && inputs.event_source == 'directe')) }}
+        if: ${{ always() && !cancelled() && (inputs.test_scenario == 'scheduled_now' || (inputs.test_scenario == 'production' && inputs.event_source == 'directe')) }}
         env:
-          EVENT: ${{ github.event_name }}
+          MATCH_CYCLE_ONLY: ${{ inputs.match_cycle_only || false }}
         run: |
-          set -euo pipefail
-          if [ -f .github/zonaok-directe-only ] && [ "$EVENT" = push ]; then
-            echo 'run=false' >> "$GITHUB_OUTPUT"
-            echo 'reason=directe_only_recovery' >> "$GITHUB_OUTPUT"
+          if [[ "$MATCH_CYCLE_ONLY" == true ]]; then
+            python scripts/zonaok_match_cycle.py window --sport he
           elif python -c 'import json,sys; sys.exit(0 if json.load(open("esp/auto-estat.json")).get("accessHold") else 1)'; then
             echo 'run=false' >> "$GITHUB_OUTPUT"
-            echo 'reason=rfep_access_hold' >> "$GITHUB_OUTPUT"
           else
             python scripts/zonaok_push_rfep.py gate --agenda esp/agenda.json
           fi
   avisos:
     needs: schedule-gate
-    if: needs.schedule-gate.outputs.run == 'true'
+    if: ${{ always() && !cancelled() && needs.schedule-gate.outputs.run == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -349,7 +345,7 @@ jobs:
 
   avisos-he:
     needs: schedule-gate
-    if: needs.schedule-gate.outputs.run_he == 'true'
+    if: ${{ always() && !cancelled() && needs.schedule-gate.outputs.run_he == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 18
     permissions:

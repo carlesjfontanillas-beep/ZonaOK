@@ -56,6 +56,14 @@ jobs:
         id: gate
         run: |
           set -euo pipefail
+          if [[ "$MATCH_CYCLE_ONLY" == true ]]; then
+            window="$(mktemp)"
+            GITHUB_OUTPUT="$window" python scripts/zonaok_match_cycle.py window --sport he
+            if ! grep -Fxq 'run=true' "$window"; then
+              echo 'run=false' >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
           mode="$REQUEST_MODE"
           if [[ "$EVENT" == push ]]; then mode=tick; fi
           if [[ "$MATCH_CYCLE_ONLY" == true || -f .github/zonaok-directe-only ]]; then
@@ -95,7 +103,7 @@ jobs:
         run: python rfep/reconstruir_fitxes_he.py esp
       - name: Decidir continuació i desar la cua
         id: decision
-        if: steps.gate.outcome == 'success'
+        if: steps.gate.outcome == 'success' && steps.gate.outputs.mode != ''
         run: python rfep/auto_he.py decision
       - name: Publicar exclusivament els JSON HE validats
         if: steps.decision.outcome == 'success'

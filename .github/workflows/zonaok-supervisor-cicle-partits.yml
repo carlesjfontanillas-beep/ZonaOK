@@ -1,0 +1,36 @@
+name: ZonaOK - Supervisor del cicle de partits
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '6,16,26,36,46,56 * * * *'
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  supervisar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    concurrency:
+      group: zonaok-supervisor-cicle-partits
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/zonaok_match_cycle.py
+            zonaok-tots-partits.json
+            esp/agenda.json
+            esp/directe.json
+            esp/resultats.json
+            esp/auto-estat.json
+          sparse-checkout-cone-mode: false
+      - name: Detectar i recuperar execucions endarrerides dins la finestra
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/zonaok_match_cycle.py supervise

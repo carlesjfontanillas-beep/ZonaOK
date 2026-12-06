@@ -10,6 +10,10 @@ on:
       publish:
         type: boolean
         default: true
+      match_cycle_only:
+        description: Aplicar la finestra del cicle de partits
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency:
@@ -33,24 +37,36 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Revalidar la finestra HC
+        id: window
+        env:
+          MATCH_CYCLE_ONLY: ${{ inputs.match_cycle_only || false }}
+        run: |
+          if [[ "$MATCH_CYCLE_ONLY" == true ]]; then
+            python scripts/zonaok_match_cycle.py window --sport hc
+          else
+            echo 'run=true' >> "$GITHUB_OUTPUT"
+          fi
       - name: Validar importador independent
+        if: steps.window.outputs.run == 'true'
         run: |
           python -m py_compile scripts/zonaok_hc_import_live.py
           python -m unittest discover -s tests -p test_hc_import_live.py -v
           python -m unittest discover -s tests -p test_standings_blocks.py -v
           python -m unittest discover -s tests -p test_fecapa_unificat.py -v
       - name: Preparar els lectors FECAPA una vegada per bloc
-        if: env.MODE != 'plan'
+        if: steps.window.outputs.run == 'true' && env.MODE != 'plan'
         run: |
           python -m pip install 'playwright>=1.55,<2' 'jsonschema>=4.23,<5'
           python -m playwright install --with-deps webkit chromium
       - name: Importar HC directament, validar i publicar
+        if: steps.window.outputs.run == 'true'
         run: |
           args=()
           if [ "$PUBLISH" = true ]; then args+=(--publish); fi
           python scripts/zonaok_hc_import_live.py --mode "$MODE" "${args[@]}"
       - name: Desar diagnòstic independent
-        if: always()
+        if: always() && steps.window.outputs.run == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: zonaok-hc-import-live-report
