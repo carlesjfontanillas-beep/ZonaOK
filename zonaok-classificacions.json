@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-06T19:21:51.224024+00:00",
+  "capturedAt": "2026-12-06T19:29:32.229204+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -765,8 +765,8 @@
       "category": "1ª CATALANA",
       "competition": "1ª CATALANA",
       "leagueId": "4776",
-      "capturedAt": "2026-12-06T13:29:03.634023+00:00",
-      "standingsAt": "2026-12-06T13:29:03.634023+00:00",
+      "capturedAt": "2026-12-06T19:29:32.229204+00:00",
+      "standingsAt": "2026-12-06T19:29:32.229204+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4776&vista=clasificaciones",
       "standings": [
         {
@@ -912,19 +912,19 @@
           "team": "UNIÓ ESPORTIVA D'HORTA",
           "teamId": "11139",
           "teamLogo": "/fecapa/images/logos_clubes/251_1.png",
-          "played": "11",
-          "points": "20",
-          "gf": "48",
-          "ga": "33",
+          "played": "12",
+          "points": "21",
+          "gf": "52",
+          "ga": "37",
           "difference": "15",
           "stats": {
-            "PTS": "20",
-            "PJ": "11",
+            "PTS": "21",
+            "PJ": "12",
             "PG": "6",
-            "PE": "2",
+            "PE": "3",
             "PP": "3",
-            "GF": "48",
-            "GC": "33",
+            "GF": "52",
+            "GC": "37",
             "DIF": "15"
           },
           "shortTeam": "UEHA",
@@ -932,6 +932,29 @@
         },
         {
           "pos": "8",
+          "team": "CLUB ESPORTS VENDRELL",
+          "teamId": "11556",
+          "teamLogo": "/fecapa/images/logos_clubes/332.png",
+          "played": "12",
+          "points": "20",
+          "gf": "38",
+          "ga": "29",
+          "difference": "9",
+          "stats": {
+            "PTS": "20",
+            "PJ": "12",
+            "PG": "6",
+            "PE": "2",
+            "PP": "4",
+            "GF": "38",
+            "GC": "29",
+            "DIF": "9"
+          },
+          "shortTeam": "CEV",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "9",
           "team": "CE TORRELAVIT FONT PACKAGING",
           "teamId": "11844",
           "teamLogo": "/fecapa/images/logos_clubes/298_1.png",
@@ -951,29 +974,6 @@
             "DIF": "-1"
           },
           "shortTeam": "CET",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "9",
-          "team": "CLUB ESPORTS VENDRELL",
-          "teamId": "11556",
-          "teamLogo": "/fecapa/images/logos_clubes/332.png",
-          "played": "11",
-          "points": "19",
-          "gf": "34",
-          "ga": "25",
-          "difference": "9",
-          "stats": {
-            "PTS": "19",
-            "PJ": "11",
-            "PG": "6",
-            "PE": "1",
-            "PP": "4",
-            "GF": "34",
-            "GC": "25",
-            "DIF": "9"
-          },
-          "shortTeam": "CEV",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -39464,14 +39464,14 @@
     {
       "leagueId": "4776",
       "group": "1ª CATALANA GRUP A",
-      "team": "CE TORRELAVIT FONT PACKAGING",
-      "shortTeam": "CET"
+      "team": "CLUB ESPORTS VENDRELL",
+      "shortTeam": "CEV"
     },
     {
       "leagueId": "4776",
       "group": "1ª CATALANA GRUP A",
-      "team": "CLUB ESPORTS VENDRELL",
-      "shortTeam": "CEV"
+      "team": "CE TORRELAVIT FONT PACKAGING",
+      "shortTeam": "CET"
     },
     {
       "leagueId": "4776",
