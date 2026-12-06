@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-06T12:04:28Z",
+  "publishedAt": "2026-12-06T12:05:51Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "agenda",
   "rows": [
@@ -161652,9 +161652,9 @@
       "venue": "PISTA THORO",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "151617",
+      "leagueId": "4784",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151617",
       "status": "FINAL",
       "round": "",
       "homeScore": 2,
@@ -161665,7 +161665,9 @@
       "directeUpdatedAt": "2026-12-06T12:04:27Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-06T12:04:27Z",
-      "finalDetectedAt": "2026-12-06T11:56:14Z"
+      "finalDetectedAt": "2026-12-06T11:56:14Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-06T12:05:27.406208+00:00"
     },
     {
       "iso": "2026-12-06",
@@ -161702,9 +161704,9 @@
       "venue": "POLIESPORTIU MUNICIPAL DE CALAFELL",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "151843",
+      "leagueId": "4784",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151843",
       "status": "FINAL",
       "round": "",
       "homeScore": 8,
@@ -285396,7 +285398,7 @@
       "lastAgendaAt": "2026-11-27T06:12:13Z"
     }
   ],
-  "capturedAt": "2026-12-06T12:04:28Z",
+  "capturedAt": "2026-12-06T12:05:51Z",
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
     "BARÇA": "https://sidgad.cloud/fecapa/images/logos_clubes/234.png",

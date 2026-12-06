@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-06T11:58:37Z",
+  "generatedAt": "2026-12-06T12:05:51Z",
   "source": "FECAPA-PLAYWRIGHT",
   "fixtures": [
     {
@@ -59026,6 +59026,15 @@
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152235"
     },
     {
+      "league": "4784",
+      "id": "151617",
+      "iso": "2026-12-06",
+      "time": "11:15",
+      "home": "GEIEG A",
+      "away": "CLUB HOQUEI VILA-SECA A",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151617"
+    },
+    {
       "league": "4786",
       "id": "152066",
       "iso": "2026-12-06",
@@ -59033,6 +59042,15 @@
       "home": "CH CALDES RECAM LÀSER A",
       "away": "CLUB PATÍ MALGRAT GRUP ESCOBAR",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152066"
+    },
+    {
+      "league": "4784",
+      "id": "151843",
+      "iso": "2026-12-06",
+      "time": "11:30",
+      "home": "CLUB PATI CALAFELL B",
+      "away": "CLUB PATI TORDERA D",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151843"
     }
   ]
 }
