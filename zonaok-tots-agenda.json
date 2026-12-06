@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-06T16:26:05Z",
+  "publishedAt": "2026-12-06T16:29:06Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "agenda",
   "rows": [
@@ -162174,9 +162174,9 @@
       "venue": "PAVELLO REUS DEPORTIU",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "151842",
+      "leagueId": "4784",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151842",
       "status": "FINAL",
       "round": "",
       "homeScore": 5,
@@ -162187,7 +162187,9 @@
       "directeUpdatedAt": "2026-12-06T16:26:04Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-06T16:26:04Z",
-      "finalDetectedAt": "2026-12-06T16:26:04Z"
+      "finalDetectedAt": "2026-12-06T16:26:04Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-06T16:28:35.429951+00:00"
     },
     {
       "iso": "2026-12-06",
@@ -285460,7 +285462,7 @@
       "lastAgendaAt": "2026-11-27T06:12:13Z"
     }
   ],
-  "capturedAt": "2026-12-06T16:26:05Z",
+  "capturedAt": "2026-12-06T16:29:06Z",
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
     "BARÇA": "https://sidgad.cloud/fecapa/images/logos_clubes/234.png",
