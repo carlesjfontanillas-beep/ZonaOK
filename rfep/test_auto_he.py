@@ -23,6 +23,31 @@ plan('agenda',d,s,now)
 assert len(s['pending'])==1+len(ACTIVE_LEAGUES) and next_task(s)[0]=='live:all'
 plan('agenda',d,s,now)
 assert len(s['pending'])==1+len(ACTIVE_LEAGUES)
+# Recover a late official ID only for a unique exact live fixture.
+from auto_he import apply_verified_live_id
+late_id=copy.deepcopy(d)
+merge_live(late_id,{'rows':[{**f,'homeScore':1,'awayScore':0,'status':'EN JOC'}],'errors':[]})
+snap={'homeScore':2,'awayScore':1,'matchStatus':'EN JOC'}
+unchanged=copy.deepcopy(late_id)
+assert not apply_verified_live_id(late_id,f,'',snap)
+assert not apply_verified_live_id(late_id,{**f,'time':'18:00'},'12345',snap)
+assert late_id==unchanged
+assert apply_verified_live_id(late_id,f,'12345',snap)
+assert late_id['agenda']['rows'][0]['matchId']=='12345'
+assert late_id['directe']['rows'][0]['homeScore']==2
+assert late_id['directe']['rows'][0]['matchId']=='12345'
+verified=copy.deepcopy(late_id)
+assert not apply_verified_live_id(late_id,f,'99999',snap)
+assert late_id==verified
+merge_live(late_id,{'rows':[{**f,'homeScore':2,'awayScore':1,'status':'EN JOC'}],'errors':[]})
+assert late_id['directe']['rows'][0]['matchId']=='12345'
+late_state=new_state({})
+plan('flash',late_id,late_state,now+timedelta(minutes=45))
+assert 'live-acta:3568:12345' in late_state['pending']
+assert apply_verified_live_id(late_id,f,'12345',{'homeScore':3,'awayScore':1,'matchStatus':'FINAL'})
+assert late_id['resultats']['rows'][0]['matchId']=='12345'
+assert not apply_verified_live_id(late_id,f,'12345',snap)
+
 # An explicit official final without an ID is retained separately, not
 # inserted into the numeric-ID archive used for acts and player rankings.
 noid=copy.deepcopy(d)
