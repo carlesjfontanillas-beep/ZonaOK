@@ -1,214 +1,175 @@
 #!/usr/bin/env python3
-"""Single HC coordinator (pilot). Reuses verified WebKit workers; never holds their lock."""
+"""Independent HC import pilot: direct WebKit readers, bounded stages, verified commits."""
 from __future__ import annotations
-import argparse,json,math,statistics,subprocess,time
-from datetime import datetime,timedelta,timezone
+import argparse, gzip, json, os, signal, subprocess, time
+from datetime import datetime, timezone
 from pathlib import Path
+from statistics import median
 from tempfile import TemporaryDirectory
-from zonaok_schedule_gate import MADRID,should_run,push_window_count,directe_followup_count
-from zonaok_live_finals import recent_acta_final,targets,stamp,norm
+from zonaok_schedule_gate import MADRID, should_run, directe_followup_count
+from zonaok_live_finals import recent_acta_final, targets
 
-CATALOG=Path('zonaok-tots-partits.json')
-STANDINGS=Path('zonaok-classificacions.json')
-WORKERS={
-    'push':('zonaok-push-events.yml',('test_scenario=scheduled_now',)),
-    'directe':('zonaok-auto-directe.yml',('scope=fast','publish=true')),
-    'actes':('zonaok-actes-live.yml',()),
-    'classificacions':('zonaok-classificacions-auto.yml',('scope=live','publish=true')),
+CAT=Path('zonaok-tots-partits.json')
+STAND=Path('zonaok-classificacions.json')
+STATE=Path('imports/hc-import-live-state.json')
+REPORT=Path('hc-import-live-report.json')
+COMMON=['zonaok-tots-partits.json','zonaok-tots-agenda.json','zonaok-tots-resultats-7dies.json','zonaok-actes.json']
+FILES={
+ 'directe':COMMON+['imports/directe-incidencies.json'],
+ 'incidencies':['zonaok-live-idp.json','zonaok-live-incidents.json'],
+ 'actes':COMMON+['imports/actes-live-state.json','imports/jugadors-master.json.gz','imports/jugadors-maintenance-state.json'],
+ 'classificacions':['zonaok-classificacions.json','zonaok-equivalencies.json'],
 }
-# Push includes HC incident history/IDP and its existing real-transport safeguards.
-# Nightly agenda, historical acts and players remain on their original schedules.
-SHARED_NAMES={
-    'ZonaOK - avisos FECAPA',
-    'ZonaOK - En directe TOTAL AUTO (Safari / WebKit)',
-    'ZonaOK - Actes i jugadors EN DIRECTE (Safari / WebKit)',
-    'ZonaOK - Classificacions AUTO (Safari / WebKit)',
-    'ZonaOK - Agenda TOTAL AUTO (Safari / WebKit)',
-    'ZonaOK - Actes TOTAL AUTO (Safari / WebKit)',
-    "ZonaOK - Repàs d'actes del cap de setmana (Safari / WebKit)",
-    'Importació automàtica de jugadors (Safari / WebKit)',
-    'ZonaOK - HE Import Live',
-    'ZonaOK - HE actualitzacions AUTO (Safari / WebKit)',
-    'ZonaOK - Catàleg oficial equips FECAPA (Safari / WebKit)',
-}
-FIELDS='databaseId,status,conclusion,createdAt,startedAt,updatedAt,displayTitle,event,workflowName'
-CAPTURE_STEP={
- 'directe':'Capturar directe a FECAPA amb navegador real',
- 'actes':'Recuperar acta final i estadístiques dels mateixos partits',
- 'classificacions':'Navegar per FECAPA i capturar les classificacions (V2 rapida/completa)',
-}
-FAIL={'failure','cancelled','timed_out','startup_failure','action_required','stale'}
-def now():return datetime.now(timezone.utc)
-def read(path):
-    return json.loads(Path(path).read_text(encoding='utf-8'))
-def age(t,at):
-    d=stamp(t)
-    return max(0,(at-d).total_seconds()) if d else math.inf
-def duration(run):
-    a,b=stamp(run.get('startedAt')),stamp(run.get('updatedAt'))
-    if a and b and 0<(b-a).total_seconds()<3600:return (b-a).total_seconds()
-    return None
-def limits(runs,urgent):
-    samples=[duration(r) for r in runs if r.get('status')=='completed' and r.get('conclusion')=='success']
-    samples=[x for x in samples if x is not None][:12]
-    typical=statistics.median(samples) if samples else 150
-    # Observation only: do not terminate a worker in the middle of publication.
-    observe=int(max(90,min(240 if urgent else 300,typical*1.5+30)))
-    interval=int(max(300 if urgent else 600,min(900,typical+90)))
-    return {'observeSeconds':observe,'cadenceSeconds':interval,'typicalSeconds':round(typical,1),'samples':len(samples)}
-def due_tasks(doc,standings,at,live_only=False):
-    rows=doc.get('matches')
-    if not isinstance(rows,list) or not rows:raise ValueError('Catàleg HC absent o buit')
-    # Preserve the existing direct gate and its day/late-evening recovery logic.
-    local=at.astimezone(MADRID)
-    direct,reason=should_run('directe','2,12,22,32,42,52 * * * *',at,CATALOG)
-    urgent=bool(directe_followup_count(CATALOG,at))
-    push=push_window_count(CATALOG,at)
-    pending=sum(recent_acta_final(r,at) and r.get('actaState')!='available' for r in rows)
-    groups=targets(doc,standings,at)
-    due={'push':bool(push),'directe':direct,'actes':bool(pending),'classificacions':bool(groups)}
-    if live_only:due={k:v and k=='directe' for k,v in due.items()}
-    return due,{'urgent':urgent,'pushFixtures':push,'directeReason':reason,'pendingActs':pending,'standingsLeagues':len(groups),'local':local.isoformat(),'directeOnly':live_only}
-def choose(due,histories,at,urgent,test=False,used=()):
-    for kind in WORKERS:
-        if kind in used or not due.get(kind):continue
-        runs=histories.get(kind,[])
-        if any(r.get('status')!='completed' for r in runs):continue
-        # Ignore synthetic push scenarios when assessing production recency.
-        if kind=='push':
-            runs=[r for r in runs if not any(r.get('displayTitle','').startswith('ZonaOK Push '+v) for v in ('empty','barca_nc','semireal_barca_voltrega'))]
-        last=runs[0] if runs else None
-        policy=limits(runs,urgent)
-        if last and last.get('conclusion') in FAIL:
-            consecutive=0
-            for r in runs:
-                if r.get('conclusion') not in FAIL:break
-                consecutive+=1
-            if consecutive>=2:continue # existing supervisor owns structural retries
-            if age(last.get('updatedAt'),at)<600:continue
-        if not test and last and age(last.get('startedAt') or last.get('createdAt'),at)<policy['cadenceSeconds']:continue
-        return kind,policy
-    return None,None
-def gh(*args,timeout=35):
-    return subprocess.check_output(['gh',*args],text=True,timeout=timeout,stderr=subprocess.STDOUT).strip()
-def history(kind):
-    return json.loads(gh('run','list','--workflow',WORKERS[kind][0],'--branch','main','--limit','12','--json',FIELDS))
-def busy():
-    rows=json.loads(gh('run','list','--branch','main','--limit','100','--json','databaseId,status,workflowName'))
-    return [r for r in rows if r.get('status')!='completed' and r.get('workflowName') in SHARED_NAMES]
-def classify(kind,run):
-    status=run.get('status')
-    if status!='completed':return 'pending'
-    if run.get('conclusion')!='success':return 'failed'
-    jobs=run.get('jobs',[])
-    if kind=='push':
-        selected=[j for j in jobs if j.get('name') in ('avisos','historial-incidencies','publicar-incidencies-avisos','idp-nacional')]
-        if any(j.get('conclusion') in FAIL for j in selected):return 'failed'
-        if not any(j.get('conclusion')=='success' for j in selected):return 'skipped'
-        return 'transport_unverified'
-    captures=[s for j in jobs for s in j.get('steps',[]) if s.get('name')==CAPTURE_STEP[kind]]
-    if any(s.get('conclusion')=='success' for s in captures):return 'capture_completed'
-    if any(s.get('conclusion') in FAIL for s in captures):return 'failed'
-    return 'skipped' if captures else 'unverified'
-def diagnostics(kind,runid):
-    artifact={'directe':'zonaok-directe-diagnostic','classificacions':'zonaok-classificacions-diagnostic','push':'zonaok-push-diagnostic'}.get(kind)
-    if not artifact:return {}
-    with TemporaryDirectory() as tmp:
-        try:gh('run','download',str(runid),'-n',artifact,'-D',tmp,timeout=40)
-        except (subprocess.SubprocessError,OSError):return {'artifact':'unavailable'}
-        names={'directe':['diagnostic-directe-auto.json','fusio-directe-auto.json'],
-            'classificacions':['diagnostic-classificacions.json'],
-            'push':['push-transport-report.json','push-incidents-transport-report.json']}[kind]
-        out={}
-        for name in names:
-            files=list(Path(tmp).rglob(name))
-            if not files:continue
-            d=read(files[0])
-            if not isinstance(d,dict):continue
-            out[name]={k:d[k] for k in ('counts','stats','selectionWindow','errors','warnings','accepted','duplicates','rejected','deferred','territories','failed') if k in d}
-        return out
-def observe(kind,runid,seconds,deadline):
-    end=min(time.monotonic()+seconds,deadline)
-    while True:
-        r=json.loads(gh('run','view',str(runid),'--json','status,conclusion,jobs,url'))
-        if r['status']=='completed' or time.monotonic()>=end:break
-        time.sleep(min(10,max(0,end-time.monotonic())))
-    result={'kind':kind,'runId':runid,'url':r.get('url'),'status':r.get('status'),'conclusion':r.get('conclusion'),'verification':classify(kind,r)}
-    if r['status']=='completed' and deadline-time.monotonic()>45:
-        result['diagnostics']=diagnostics(kind,runid)
-        for d in result['diagnostics'].values():
-            if isinstance(d,dict) and (d.get('errors') or d.get('failed') or any(t.get('status') not in ('verified',None) for t in (d.get('territories') or {}).values() if isinstance(t,dict))):
-                result['verification']='partial_or_unverified'
-    return result
-def dispatch(kind,before,deadline):
-    worker,args=WORKERS[kind]
-    cmd=['workflow','run',worker,'--ref','main']
-    for arg in args:cmd+=['-f',arg]
-    gh(*cmd)
-    # Never assume that the newest run is ours when concurrent dispatches race.
-    end=min(time.monotonic()+45,deadline)
-    while time.monotonic()<end:
-        new=[r for r in history(kind) if r['databaseId'] not in before and r.get('event')=='workflow_dispatch']
-        if len(new)==1:return new[0]['databaseId']
-        if len(new)>1:return None
-        time.sleep(5)
-    return None
+BOUNDS={'directe':(150,240),'incidencies':(80,180),'actes':(150,270),'classificacions':(80,180)}
+def utc():return datetime.now(timezone.utc)
+def read(p):return json.loads(Path(p).read_text(encoding='utf-8'))
+def save(p,obj):
+    p=Path(p);p.parent.mkdir(parents=True,exist_ok=True)
+    p.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+def timeout_for(kind,state):
+    lo,hi=BOUNDS[kind]
+    samples=[x for x in state.get('durations',{}).get(kind,[]) if isinstance(x,(int,float)) and 0<x<=hi][-10:]
+    return hi if len(samples)<3 else int(max(lo,min(hi,median(samples)*2+35)))
+def schedule(doc,standings,now,live_only=False):
+    live,reason=should_run('directe','2,12,22,32,42,52 * * * *',now,CAT)
+    pending=sum(recent_acta_final(r,now) and r.get('actaState')!='available' for r in doc['matches'])
+    leagues=targets(doc,standings,now,include_yesterday=True)
+    return {'directe':live,'incidencies':not live_only,'actes':not live_only and bool(pending),'classificacions':not live_only and bool(leagues)}, {'directeReason':reason,'pendingActs':pending,'standingsLeagues':len(leagues),'urgent':bool(directe_followup_count(CAT,now))}
+class StageError(RuntimeError):pass
+def cmd(args,deadline,allowed=(0,),env=None):
+    remaining=int(deadline-time.monotonic())
+    if remaining<3:raise StageError('budget_exhausted_before_command')
+    print('Run:', ' '.join(map(str,args)),flush=True)
+    p=subprocess.Popen(list(map(str,args)),env=env,start_new_session=True)
+    try:rc=p.wait(timeout=remaining)
+    except subprocess.TimeoutExpired:
+        os.killpg(p.pid,signal.SIGTERM)
+        try:p.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            os.killpg(p.pid,signal.SIGKILL);p.wait()
+        raise StageError('time_limit: '+str(args[0]))
+    if rc not in allowed:raise StageError('return_code_'+str(rc)+': '+str(args[0]))
+    return rc
+def py(script,*args,deadline,web=False,env=None,allowed=(0,)):
+    command=['python','scripts/'+script,*args]
+    if web:command=['xvfb-run','-a',*command]
+    return cmd(command,deadline,allowed=allowed,env=env)
+def git(*args,deadline,allowed=(0,)):
+    return cmd(['git',*args],deadline,allowed=allowed)
+def clean_snapshot(deadline):
+    git('fetch','--depth=1','origin','main',deadline=deadline)
+    git('reset','--hard','origin/main',deadline=deadline)
+def valid_files(kind):
+    return [p for p in FILES[kind] if Path(p).exists()]
+def publish(kind,deadline):
+    git('add','--',*valid_files(kind),str(STATE),deadline=deadline)
+    py('zonaok_skip_timestamp_only.py',deadline=deadline)
+    if git('diff','--cached','--quiet',deadline=deadline,allowed=(0,1))==0:return 'no_change'
+    git('commit','-m','ZonaOK HC Import Live: '+kind+' validated',deadline=deadline)
+    # Never overwrite concurrent changes or force-push. Preserve diagnostics on conflict.
+    git('push','origin','HEAD:main',deadline=deadline)
+    return 'published'
+def stage(kind,work,deadline):
+    if kind=='directe':
+        cap=work/'directe.json';diag=work/'directe-report.json';merge=work/'directe-merge.json'
+        py('zonaok_fecapa_unificat.py','collect','--mode','directe','--scope','fast','--offset','auto','--limit','1','--capture',cap,'--report',diag,deadline=deadline,web=True)
+        packet=read(cap);d=read(diag)
+        if packet.get('kind')!='directe' or d.get('errors') or not d.get('seasonText'):raise StageError('unverified_directe')
+        py('zonaok_fecapa_unificat.py','merge','--mode','directe','--capture',cap,'--register-state-finals','--output',CAT,'--compat','--report',merge,deadline=deadline)
+        py('zonaok_fecapa_unificat.py','validate','--output',CAT,deadline=deadline)
+        py('zonaok_deduplicar_partits.py','--report',work/'dedup.json',deadline=deadline)
+        Path('imports/directe-incidencies.json').write_bytes(merge.read_bytes())
+        return {'captureRows':len(packet.get('rows',[])),'counts':d.get('counts',{}),'selection':d.get('selectionWindow',{}),'territories':d.get('territories',{}),'warnings':d.get('warnings',[]),'merge':read(merge)}
+    if kind=='incidencies':
+        selection=work/'nc.json';packet=work/'nc-incidencies.json'
+        py('zonaok_push_live_incidents.py','candidates','--input',CAT,'--output',selection,deadline=deadline)
+        count=len(read(selection).get('matches',[]))
+        if not count:return {'skipped':'no_nacional_candidates'}
+        # Read official pages and merge only validated incidents; never send test push.
+        py('zonaok_push_live_incidents.py','capture','--input',selection,'--output',packet,deadline=deadline,web=True)
+        d=read(packet)
+        py('zonaok_live_incidents_archive.py','merge','--input','zonaok-live-incidents.json','--packet',packet,'--output','zonaok-live-incidents.json',deadline=deadline)
+        return {'candidates':count,'capturedMatches':len(d.get('matches',[])),'incidents':sum(len(r.get('incidents',[])) for r in d.get('matches',[])),'errors':d.get('errors',[])}
+    if kind=='actes':
+        private=work/'players';private.mkdir(mode=0o700)
+        with gzip.open('imports/jugadors-master.json.gz','rb') as src,open(private/'jugadors-master.json','wb') as dst:dst.write(src.read())
+        (private/'jugadors-maintenance-state.json').write_bytes(Path('imports/jugadors-maintenance-state.json').read_bytes())
+        env={**os.environ,'ZONAOK_ACTES_WINDOW':'live','ZONAOK_IDS_BUDGET_SECONDS':'60'}
+        py('zonaok_actes_recovery_only.py','ids',deadline=deadline,web=True,env=env)
+        py('zonaok_actes_recovery_only.py','acts',private,deadline=deadline,web=True,env=env)
+        py('verify_public_master.py',private/'jugadors-master.json',deadline=deadline)
+        py('zonaok_fecapa_unificat.py','validate',deadline=deadline)
+        with open('imports/jugadors-master.json.gz','wb') as dst:
+            with gzip.GzipFile(fileobj=dst,mode='wb',mtime=0,filename='') as z:z.write((private/'jugadors-master.json').read_bytes())
+        Path('imports/jugadors-maintenance-state.json').write_bytes((private/'jugadors-maintenance-state.json').read_bytes())
+        d=read('imports/actes-live-state.json').get('lastActs',{})
+        return {k:d.get(k) for k in ('selected','attempted','verified','remainingEligible','pendingCompleteActs','readyNext','reasons')}
+    if kind=='classificacions':
+        cap=work/'standings.json';diag=work/'standings-report.json'
+        # Explicit recent-final targets, including yesterday; do not mark a skipped read fresh.
+        selected=targets(read(CAT),read(STAND),utc(),include_yesterday=True)
+        if not selected:return {'skipped':'no_stale_final_groups'}
+        seconds=max(15,min(120,int(deadline-time.monotonic())-35))
+        rc=py('zonaok_classificacions_auto.py','collect','--scope','live','--offset','0','--limit','20','--league-ids',','.join(selected),'--budget-seconds',str(seconds),'--existing',STAND,'--capture',cap,'--report',diag,deadline=deadline,web=True,allowed=(0,2))
+        d=read(diag);packet=read(cap);groups=packet.get('packet',packet).get('competitions',{})
+        if not groups:raise StageError('standings_no_verified_groups')
+        py('zonaok_classificacions_auto.py','merge','--capture',cap,'--existing',STAND,'--output',STAND,'--report',work/'standings-merge.json',deadline=deadline)
+        py('zonaok_equivalencies.py','--standings',STAND,deadline=deadline)
+        return {'selected':len(selected),'groups':len(groups),'partial':bool(rc or d.get('failed')),'stats':d.get('stats',{}),'failed':d.get('failed',[])}
+    raise StageError('unknown_stage')
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument('--mode',choices=('test','tick','plan'),default='plan')
+    parser.add_argument('--mode',choices=('test','tick','plan'),default='test')
+    parser.add_argument('--publish',action='store_true')
     args=parser.parse_args()
-    report={'source':'HC/FECAPA','mode':args.mode,'startedAt':now().isoformat(),'results':[],'note':'Coordinator pilot; original workers and schedules retained.'}
-    path=Path('hc-import-live-report.json')
+    state=read(STATE) if STATE.exists() else {'source':'HC/FECAPA','durations':{}}
+    report={'source':'HC/FECAPA','mode':args.mode,'publish':args.publish,'startedAt':utc().isoformat(),'results':[]}
+    deadline=time.monotonic()+390
+    failure=False
     try:
-        # Keep the coordinator outside the common writer lock; each child owns it.
-        deadline=time.monotonic()+330
-        doc=read(CATALOG);standings=read(STANDINGS);at=now()
-        due,context=due_tasks(doc,standings,at,Path('.github/zonaok-directe-only').exists())
-        report.update(due=due,context=context)
-        histories={k:history(k) for k in WORKERS}
-        report['adaptive']={k:limits(r,context['urgent']) for k,r in histories.items()}
+        doc=read(CAT);standings=read(STAND)
+        live_only=Path('.github/zonaok-directe-only').exists()
+        due,context=schedule(doc,standings,utc(),live_only)
+        report.update(due=due,context=context,budgets={k:timeout_for(k,state) for k in BOUNDS})
         if args.mode=='plan':return
-        used=[]
-        max_blocks=1 if context['urgent'] or context['directeOnly'] or args.mode=='test' else 2
-        for _ in range(max_blocks):
-            active=busy()
-            if active:
-                report['sharedQueue']=active
-                # A pilot can verify an already-running HC block instead of duplicating it.
-                if args.mode=='test':
-                    for kind in WORKERS:
-                        ids={x['databaseId'] for x in histories[kind] if x['status']!='completed'}
-                        candidate=next((x for x in active if x['databaseId'] in ids),None)
-                        if candidate:
-                            result=observe(kind,candidate['databaseId'],report['adaptive'][kind]['observeSeconds'],deadline)
-                            report['results'].append({**result,'origin':'existing'});break
-                break
-            kind,policy=choose(due,histories,now(),context['urgent'],test=args.mode=='test',used=used)
-            # Controlled first test, even when no match is in the normal window.
-            # Never manufacture push events or override a failed access check.
-            if not kind and args.mode=='test' and not used:
-                prior=histories['directe']
-                if not any(r['status']!='completed' for r in prior) and (not prior or prior[0].get('conclusion')=='success'):
-                    kind='directe';policy=report['adaptive'][kind];report['forcedTest']='directe fast, normal access controls'
-            if not kind or time.monotonic()+75>=deadline:break
-            before={r['databaseId'] for r in histories[kind]}
-            # Recheck queue immediately before requesting a worker.
-            if busy():report['deferred']='shared queue occupied';break
-            runid=dispatch(kind,before,deadline)
-            used.append(kind)
-            if runid is None:
-                report['results'].append({'kind':kind,'verification':'dispatch_requested_id_unconfirmed'});break
-            result=observe(kind,runid,policy['observeSeconds'],deadline)
-            report['results'].append({**result,'origin':'dispatched'})
-            if result['verification'] not in ('capture_completed','skipped'):break
-            if args.mode=='test':break
-    except Exception as exc:
-        report['error']=type(exc).__name__+': '+str(exc)[:400]
-        raise
+        if args.mode=='test':due['directe']=True
+        # While an official capture is needed, always update results before using them.
+        git('config','user.name','github-actions[bot]',deadline=deadline)
+        git('config','user.email','41898282+github-actions[bot]@users.noreply.github.com',deadline=deadline)
+        with TemporaryDirectory() as tmp:
+            for kind in BOUNDS:
+                if not due.get(kind):continue
+                if deadline-time.monotonic()<85:
+                    report.setdefault('deferred',[]).append(kind);continue
+                clean_snapshot(deadline)
+                start=time.monotonic()
+                # Allow up to 35s separately for publication; never kill a push to main mid-stage deliberately.
+                end=min(deadline-35,start+timeout_for(kind,state))
+                work=Path(tmp)/kind;work.mkdir()
+                try:
+                    result=stage(kind,work,end)
+                    seconds=round(time.monotonic()-start,2)
+                    if result.get('skipped'):
+                        report['results'].append({'kind':kind,'status':'skipped',**result})
+                        continue
+                    partial=bool(result.get('partial') or result.get('errors') or (kind=='directe' and any(v.get('status')!='verified' for v in result.get('territories',{}).values())))
+                    state.setdefault('durations',{}).setdefault(kind,[]).append(seconds)
+                    state['durations'][kind]=state['durations'][kind][-10:]
+                    state.setdefault('last',{})[kind]={'at':utc().isoformat(),'seconds':seconds,'partial':partial}
+                    publication='validated_only'
+                    if args.publish:
+                        save(STATE,state)
+                        publication=publish(kind,deadline)
+                    report['results'].append({'kind':kind,'status':'partial' if partial else 'verified','seconds':seconds,'publication':publication,**result})
+                    due,_=schedule(read(CAT),read(STAND),utc(),live_only)
+                except (StageError,ValueError,OSError) as exc:
+                    report['results'].append({'kind':kind,'status':'failed','error':str(exc)[:300]})
+                    failure=True
+                    # A blocked or failed official capture is not authorization to try another access route.
+                    break
     finally:
-        report['finishedAt']=now().isoformat()
-        path.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
+        report['finishedAt']=utc().isoformat()
+        save(REPORT,report)
         print(json.dumps(report,ensure_ascii=False,indent=2),flush=True)
-        if report.get('error'):print('::error::HC coordinator could not complete its checks',flush=True)
-    if any(r.get('verification')=='failed' for r in report['results']):raise SystemExit(1)
+    if failure:raise SystemExit(1)
 if __name__=='__main__':main()

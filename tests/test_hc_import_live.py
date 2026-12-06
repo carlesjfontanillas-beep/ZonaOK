@@ -1,23 +1,11 @@
 import unittest
-from datetime import datetime,timezone,timedelta
-from zonaok_hc_import_live import choose,limits,classify,WORKERS
-NOW=datetime(2026,12,6,12,tzinfo=timezone.utc)
-def run(status='completed',conclusion='success',minutes=20):
-    return {'databaseId':1,'status':status,'conclusion':conclusion,'startedAt':(NOW-timedelta(minutes=minutes)).isoformat(),'updatedAt':(NOW-timedelta(minutes=minutes-2)).isoformat()}
-class CoordinatorTest(unittest.TestCase):
-    def test_priority(self):
-        due={k:True for k in WORKERS}
-        self.assertEqual(choose(due,{},NOW,True)[0],'push')
-        self.assertEqual(choose(due,{'push':[run(status='queued')]},NOW,True)[0],'directe')
-    def test_backoff(self):
-        self.assertEqual(choose({'directe':True},{'directe':[run(conclusion='failure'),run(conclusion='failure')]},NOW,True),(None,None))
+from zonaok_hc_import_live import timeout_for,BOUNDS,FILES
+class PilotTests(unittest.TestCase):
+    def test_initial_budget(self):
+        for kind,(_,high) in BOUNDS.items():self.assertEqual(timeout_for(kind,{}),high)
     def test_adaptive(self):
-        p=limits([run()],True)
-        self.assertEqual(p['typicalSeconds'],120)
-        self.assertEqual(p['observeSeconds'],210)
-        self.assertGreaterEqual(p['cadenceSeconds'],300)
-    def test_green_skip_is_not_import(self):
-        self.assertEqual(classify('directe',{'status':'completed','conclusion':'success','jobs':[{'steps':[{'name':'Capturar directe a FECAPA amb navegador real','conclusion':'skipped'}]}]}),'skipped')
-    def test_push_is_not_delivery(self):
-        self.assertEqual(classify('push',{'status':'completed','conclusion':'success','jobs':[{'name':'avisos','conclusion':'success'}]}),'transport_unverified')
+        self.assertEqual(timeout_for('directe',{'durations':{'directe':[30,40,50]}}),150)
+        self.assertEqual(timeout_for('directe',{'durations':{'directe':[150,160,170]}}),240)
+    def test_no_he_publication(self):
+        self.assertTrue(all(not p.startswith('esp/') for files in FILES.values() for p in files))
 if __name__=='__main__':unittest.main()
