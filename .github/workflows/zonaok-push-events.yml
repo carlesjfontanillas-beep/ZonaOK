@@ -40,8 +40,6 @@ on:
         options: [directe, agenda]
         default: directe
   schedule:
-    - cron: '0 6 * * *'
-      timezone: Europe/Madrid
     # Poll every ten minutes; the schedule gate runs the full detector only near matches.
     - cron: '*/5 * * * *'
       timezone: Europe/Madrid
