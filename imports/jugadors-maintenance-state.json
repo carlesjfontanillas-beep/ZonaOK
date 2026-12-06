@@ -498604,6 +498604,84 @@
         }
       },
       "statsRevision": 4
+    },
+    "4776|146909": {
+      "status": "verified",
+      "fingerprint": "[4,4,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4776&vista=calendar&partido=146909\"]",
+      "checkedAt": "2026-12-06T19:29:32.788274+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "4",
+            "away": "4"
+          },
+          "FALTES": {
+            "home": "15",
+            "away": "13"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "1"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 15,
+          "away": 13
+        },
+        "header": {
+          "competition": "1ª CATALANA GRUP A",
+          "season": "2026/2027",
+          "venue": "CLUB D ESPORTS VENDRELL",
+          "dateTime": "06/12/2026 - 18:30",
+          "round": "JORNADA 12",
+          "referee1": "BIARNÉS CARRERAS, JOSEP MARIA",
+          "rinkDelegate": "ROIG AUBACH, ORIOL"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "FERRER JAEN, JUAN JOSE"
+            },
+            {
+              "role": "Delegat",
+              "name": "ASENSIO ALBA, SERGI"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "COSTA SALVA, JORDI"
+            },
+            {
+              "role": "Delegat",
+              "name": "COLLADO GARCIA, CHRISTIAN"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "RIERA GIRONZA, JUAN CARLOS"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "4-4",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
     }
   }
 }

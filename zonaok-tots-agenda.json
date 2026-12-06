@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-06T19:29:37Z",
+  "publishedAt": "2026-12-06T19:31:41Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "agenda",
   "rows": [
@@ -162422,9 +162422,9 @@
       "venue": "CLUB D ESPORTS VENDRELL",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "146909",
+      "leagueId": "4776",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4776&vista=calendar&partido=146909",
       "status": "FINAL",
       "round": "",
       "homeScore": 4,
@@ -162435,7 +162435,9 @@
       "directeUpdatedAt": "2026-12-06T19:29:36Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-06T19:24:54Z",
-      "lastDirecteAt": "2026-12-06T19:29:36Z"
+      "lastDirecteAt": "2026-12-06T19:29:36Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-06T19:29:32.788274+00:00"
     },
     {
       "iso": "2026-12-06",
@@ -285544,7 +285546,7 @@
       "lastAgendaAt": "2026-11-27T06:12:13Z"
     }
   ],
-  "capturedAt": "2026-12-06T19:29:37Z",
+  "capturedAt": "2026-12-06T19:31:41Z",
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
     "BARÇA": "https://sidgad.cloud/fecapa/images/logos_clubes/234.png",
