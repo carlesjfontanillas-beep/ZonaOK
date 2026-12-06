@@ -437,7 +437,7 @@
   function videoLink(row){
     const url=String(row.videoUrl||'');
     if(!/^https:\/\/www\.okliga\.tv\/player\/\d+$/.test(url))return null;
-    const link=make('a','zok-video-link');const camera=document.createElementNS('http://www.w3.org/2000/svg','svg');camera.setAttribute('viewBox','0 0 24 24');camera.setAttribute('fill','currentColor');camera.setAttribute('aria-hidden','true');camera.innerHTML='<rect x="2" y="5" width="14" height="14" rx="3"/><path d="M17 9l5-3v12l-5-3z"/>';link.append(camera,document.createTextNode('VÍDEO'));link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.title='Veure el partit a OK Liga TV';link.setAttribute('aria-label',link.title);
+    const link=make('a','zok-video-link');const camera=document.createElementNS('http://www.w3.org/2000/svg','svg');camera.setAttribute('viewBox','0 0 24 24');camera.setAttribute('fill','currentColor');camera.setAttribute('aria-hidden','true');camera.innerHTML='<rect x="2" y="5" width="14" height="14" rx="3"/><path d="M17 9l5-3v12l-5-3z"/>';link.append(camera,document.createTextNode('Vídeo'));link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.title='Veure el partit a OK Liga TV';link.setAttribute('aria-label',link.title);
     return link;
   }
   function buildCard(row) {
@@ -492,7 +492,7 @@
       card.classList.add('zok-with-video');
       const actions=make('div','zok-video-actions');
       const acta=top.querySelector('.zok-recent-acta');
-      if(acta){acta.textContent='ACTA';actions.append(acta);}
+      if(acta){acta.textContent='';const doc=document.createElementNS('http://www.w3.org/2000/svg','svg');doc.setAttribute('viewBox','0 0 24 24');doc.setAttribute('fill','none');doc.setAttribute('stroke','currentColor');doc.setAttribute('stroke-width','1.8');doc.setAttribute('aria-hidden','true');doc.innerHTML='<path d="M5 2h9l5 5v15H5z"/><path d="M14 2v6h5M8 12h8M8 16h8"/>';acta.append(doc,document.createTextNode('Acta'));actions.append(acta);}
       actions.append(video);card.append(actions);
     }
     window.ZonaOKFederacions?.markMatch(card,row,top);
@@ -734,19 +734,23 @@
       #${ID} .zok-recent-status-row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 0 10px}
       #${ID} .zok-video-link{display:inline-flex;align-self:flex-end;justify-self:end;align-items:center;justify-content:center;padding:5px 10px;border-radius:8px;background:#fbc252;color:#16334b;font-size:12px;font-weight:850;text-decoration:none}
       #${ID} .zok-video-link svg{width:17px;height:17px;flex:none;margin-right:5px}
-      body main.app #${ID} .zok-recent-card.zok-with-video{padding:10px 9px!important;gap:8px}
+      body main.app #${ID} .zok-recent-card.zok-with-video{padding:7px 8px!important;gap:5px}
       body main.app #${ID} .zok-with-video .match-top{grid-template-columns:minmax(0,1fr) auto auto auto}
-      body main.app #${ID} .zok-with-video .teams{grid-template-columns:minmax(0,1fr) 68px minmax(0,1fr);gap:5px;padding:5px 0}
-      body main.app #${ID} .zok-with-video .side{flex-direction:column;align-items:center;text-align:center;gap:6px}
-      body main.app #${ID} .zok-with-video .side strong{font-size:12px;line-height:1.15;text-align:center}
-      body main.app #${ID} .zok-with-video .crest{flex:0 0 44px;width:44px;height:44px;min-width:44px;max-width:44px}
-      body main.app #${ID} .zok-with-video .crest img{width:39px;height:39px}
-      body main.app #${ID} .zok-with-video .middle{width:68px;max-width:68px}
-      body main.app #${ID} .zok-with-video .score{font-size:26px}
-      body main.app #${ID} .zok-with-video .zok-recent-live{font-size:11px}
-      #${ID} .zok-video-actions{display:flex;gap:8px;width:100%;margin-top:3px}
-      body main.app #${ID} .zok-video-actions > :is(a,button){box-sizing:border-box;flex:1;min-width:0;width:auto;height:36px;min-height:36px;align-self:stretch;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:850;margin:0;padding:5px 8px;box-shadow:none}
-      body main.app #${ID} .zok-video-actions .zok-recent-acta-live{background:#086044!important;border-color:#086044!important;color:#fff!important}
+      body main.app #${ID} .zok-with-video .teams{grid-template-columns:minmax(0,1fr) 58px minmax(0,1fr);gap:4px;padding:2px 0}
+      body main.app #${ID} .zok-with-video .side{flex-direction:row;align-items:center;gap:4px;text-align:left}
+      body main.app #${ID} .zok-with-video .side:last-child{flex-direction:row-reverse;text-align:right}
+      body main.app #${ID} .zok-with-video .side strong{font-size:10px;line-height:1.15;text-align:left}
+      body main.app #${ID} .zok-with-video .side:last-child strong{text-align:right}
+      body main.app #${ID} .zok-with-video .crest{flex:0 0 30px;width:30px;height:30px;min-width:30px;max-width:30px}
+      body main.app #${ID} .zok-with-video .crest img{width:26px;height:26px}
+      body main.app #${ID} .zok-with-video .middle{width:58px;max-width:58px}
+      body main.app #${ID} .zok-with-video .score{font-size:22px}
+      body main.app #${ID} .zok-with-video .zok-recent-live{font-size:10px}
+      #${ID} .zok-video-actions{box-sizing:border-box;display:flex;gap:0;width:88%;align-self:center;margin:3px auto 0;border:2px solid #fff;border-radius:99px;overflow:hidden;box-shadow:0 2px 5px #0002}
+      body main.app #${ID} .zok-video-actions > :is(a,button){box-sizing:border-box;flex:1;min-width:0;width:auto;height:28px;min-height:28px;align-self:stretch;border-radius:0!important;display:flex;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:850;margin:0;padding:3px 6px;box-shadow:none;border:0!important}
+      body main.app #${ID} .zok-video-actions .zok-recent-acta{background:#123d60!important;color:#fff!important}
+      body main.app #${ID} .zok-video-actions .zok-recent-acta + .zok-video-link{border-left:2px solid #fff!important}
+      #${ID} .zok-video-actions svg{width:15px;height:15px;margin:0;flex:none}
       #${ID} .zok-next-fixture{display:grid;gap:10px;margin-top:14px;font-size:13px}
       #${ID} .zok-next-heading{color:#fbc252}
       #${ID} .zok-next-card{box-sizing:border-box;width:100%;min-width:0;display:grid;gap:9px;padding:12px;border-radius:14px;border-left:5px solid #29b6e4;background:linear-gradient(125deg,#d4e7fc,#b8d5f7);color:#16334b;box-shadow:0 4px 12px #0002;text-align:left}
