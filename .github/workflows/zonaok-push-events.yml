@@ -66,21 +66,27 @@ jobs:
       run_idp: ${{ steps.gate_idp.outputs.run }}
     steps:
       - uses: actions/checkout@v4
-        if: github.event_name == 'schedule' || github.event_name == 'push' || inputs.test_scenario == 'scheduled_now' || (inputs.test_scenario == 'production' && inputs.event_source == 'directe')
+        if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || github.event_name == 'push'
         with:
           ref: main
           persist-credentials: false
       - uses: actions/setup-python@v5
-        if: github.event_name == 'schedule' || github.event_name == 'push' || inputs.test_scenario == 'scheduled_now' || (inputs.test_scenario == 'production' && inputs.event_source == 'directe')
+        if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || github.event_name == 'push'
         with:
           python-version: '3.12'
       - name: Comprovar finestra d'Agenda abans de preparar avisos
         id: gate
         env:
           EVENT: ${{ github.event_name }}
+          ACTOR: ${{ github.actor }}
           GITHUB_EVENT_SCHEDULE: ${{ github.event.schedule }}
         run: |
-          if [ -f .github/zonaok-directe-only ] && [ "$EVENT" = push ]; then
+          pause_until="$(cat .github/zonaok-push-manual-only-until 2>/dev/null || true)"
+          today="$(TZ=Europe/Madrid date +%F)"
+          if [ -n "$pause_until" ] && [[ "$today" == "$pause_until" || "$today" < "$pause_until" ]] && { [ "$EVENT" != workflow_dispatch ] || [ "$ACTOR" != carlesjfontanillas-beep ]; }; then
+            echo 'run=false' >> "$GITHUB_OUTPUT"
+            echo 'reason=manual_only_today' >> "$GITHUB_OUTPUT"
+          elif [ -f .github/zonaok-directe-only ] && [ "$EVENT" = push ]; then
             echo 'run=false' >> "$GITHUB_OUTPUT"
             echo 'reason=directe_only_recovery' >> "$GITHUB_OUTPUT"
           elif [ "$EVENT" != schedule ]; then
@@ -90,7 +96,7 @@ jobs:
           fi
       - name: Comprovar finestra de partits RFEP / HE
         id: gate_he
-        if: github.event_name == 'schedule' || github.event_name == 'push' || inputs.test_scenario == 'scheduled_now' || (inputs.test_scenario == 'production' && inputs.event_source == 'directe')
+        if: ${{ steps.gate.outputs.run == 'true' && (github.event_name == 'schedule' || github.event_name == 'push' || inputs.test_scenario == 'scheduled_now' || (inputs.test_scenario == 'production' && inputs.event_source == 'directe')) }}
         env:
           EVENT: ${{ github.event_name }}
         run: |
