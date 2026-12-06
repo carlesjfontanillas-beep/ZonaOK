@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-06T13:25:43Z",
+  "updatedAt": "2026-12-06T13:28:08Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-05T07:32:05Z",
@@ -162244,9 +162244,9 @@
       "venue": "PISTA UE HORTA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "151113",
+      "leagueId": "4782",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=calendar&partido=151113",
       "status": "FINAL",
       "round": "",
       "homeScore": 1,
@@ -162257,7 +162257,9 @@
       "directeUpdatedAt": "2026-12-06T13:25:42Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-06T13:25:42Z",
-      "finalDetectedAt": "2026-12-06T13:25:42Z"
+      "finalDetectedAt": "2026-12-06T13:25:42Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-06T13:26:52.441838+00:00"
     },
     {
       "iso": "2026-12-06",
@@ -162268,9 +162270,9 @@
       "venue": "CLUB ESPORTIU NOIA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "151169",
+      "leagueId": "4782",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=calendar&partido=151169",
       "status": "FINAL",
       "round": "",
       "homeScore": 7,
@@ -162281,7 +162283,9 @@
       "directeUpdatedAt": "2026-12-06T13:25:42Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-06T13:25:42Z",
-      "finalDetectedAt": "2026-12-06T13:25:42Z"
+      "finalDetectedAt": "2026-12-06T13:25:42Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-06T13:27:00.496285+00:00"
     },
     {
       "iso": "2026-12-06",
@@ -162318,9 +162322,9 @@
       "venue": "POLIESPORTIU MUNICIPAL CUBELLES",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "146905",
+      "leagueId": "4776",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4776&vista=calendar&partido=146905",
       "status": "FINAL",
       "round": "",
       "homeScore": 4,
@@ -162331,7 +162335,9 @@
       "directeUpdatedAt": "2026-12-06T13:25:42Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-06T13:25:42Z",
-      "finalDetectedAt": "2026-12-06T13:25:42Z"
+      "finalDetectedAt": "2026-12-06T13:25:42Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-06T13:26:52.433499+00:00"
     },
     {
       "iso": "2026-12-06",
@@ -162391,9 +162397,9 @@
       "venue": "POLIESPORTIU MUNICIPAL DE CALAFELL",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "151563",
+      "leagueId": "4784",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151563",
       "status": "FINAL",
       "round": "",
       "homeScore": 8,
@@ -162404,7 +162410,9 @@
       "directeUpdatedAt": "2026-12-06T13:25:42Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-06T13:25:42Z",
-      "finalDetectedAt": "2026-12-06T13:25:42Z"
+      "finalDetectedAt": "2026-12-06T13:25:42Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-06T13:27:00.500874+00:00"
     },
     {
       "iso": "2026-12-06",
@@ -285767,8 +285775,8 @@
   "stats": {
     "total": 12228,
     "withScores": 6649,
-    "withActaLinks": 6569,
-    "verifiedActes": 6479
+    "withActaLinks": 6573,
+    "verifiedActes": 6483
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",

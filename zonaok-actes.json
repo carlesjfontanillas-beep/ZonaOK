@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-06T13:08:15Z",
+  "generatedAt": "2026-12-06T13:28:08Z",
   "source": "FECAPA-PLAYWRIGHT",
   "fixtures": [
     {
@@ -59107,6 +59107,24 @@
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4776&vista=calendar&partido=147212"
     },
     {
+      "league": "4782",
+      "id": "151113",
+      "iso": "2026-12-06",
+      "time": "12:30",
+      "home": "UNIÓ ESPORTIVA D'HORTA A",
+      "away": "CH CALDES RECAM LÀSER A",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=calendar&partido=151113"
+    },
+    {
+      "league": "4782",
+      "id": "151169",
+      "iso": "2026-12-06",
+      "time": "12:30",
+      "home": "CE NOIA FREIXENET A",
+      "away": "HOQUEI CLUB ALPICAT",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=calendar&partido=151169"
+    },
+    {
       "league": "4785",
       "id": "150682",
       "iso": "2026-12-06",
@@ -59116,6 +59134,15 @@
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar&partido=150682"
     },
     {
+      "league": "4776",
+      "id": "146905",
+      "iso": "2026-12-06",
+      "time": "12:45",
+      "home": "CLUB PATI CUBELLES",
+      "away": "CH OLOT A",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4776&vista=calendar&partido=146905"
+    },
+    {
       "league": "4806",
       "id": "158715",
       "iso": "2026-12-06",
@@ -59123,6 +59150,15 @@
       "home": "IGUALADA HC",
       "away": "MOLLET HC",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4806&vista=calendar&partido=158715"
+    },
+    {
+      "league": "4784",
+      "id": "151563",
+      "iso": "2026-12-06",
+      "time": "13:00",
+      "home": "CLUB PATI CALAFELL A",
+      "away": "CH RIPOLLET",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151563"
     }
   ]
 }
