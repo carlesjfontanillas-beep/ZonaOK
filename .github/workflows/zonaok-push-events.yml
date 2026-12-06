@@ -2,20 +2,6 @@ name: ZonaOK - Push HC i HE
 run-name: ${{ (github.event_name == 'schedule' || github.event_name == 'push') && 'ZonaOK Push scheduled' || format('ZonaOK Push {0} {1} {2} {3}', inputs.test_scenario, inputs.event_source, inputs.before_sha, inputs.after_sha) }}
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - scripts/zonaok_live_idp.py
-      - scripts/zonaok_fecapa_unificat.py
-      - scripts/zonaok_push_live_incidents.py
-      - scripts/zonaok_push_incidents_transport.py
-      - scripts/zonaok_push_transport.py
-      - scripts/zonaok_push_rfep.py
-      - scripts/zonaok_schedule_gate.py
-      - .github/workflows/zonaok-push-events.yml
-      - esp/agenda.json
-      - esp/directe.json
-      - rfep/**
   workflow_dispatch:
     inputs:
       test_scenario:
@@ -39,7 +25,6 @@ on:
         type: choice
         options: [directe, agenda]
         default: directe
-
 permissions:
   contents: read
   id-token: write
@@ -205,8 +190,9 @@ jobs:
             [ -n "$after_sha" ]
             git show "$after_sha:zonaok-tots-partits.json" > push-after.json
             if [ -n "$before_sha" ]; then git show "$before_sha:zonaok-tots-partits.json" > push-before.json; else cp push-after.json push-before.json; fi
+            python scripts/zonaok_push_plan.py --catalog push-after.json --output push-current-plan.json
             PUSH_SINCE="$(python -c 'import json; print(json.load(open("push-before.json")).get("sources",{}).get("directe",{}).get("capturedAt") or "2026-07-01T00:00:00Z")')"
-            python scripts/zonaok_push_events.py --before push-before.json --after push-after.json --since "$PUSH_SINCE" --source directe --include-scheduled --plan imports/push-plan.json > push-detection.json
+            python scripts/zonaok_push_events.py --before push-before.json --after push-after.json --since "$PUSH_SINCE" --source directe --include-scheduled --plan push-current-plan.json > push-detection.json
           else
             [[ "$BEFORE_SHA" =~ ^[0-9a-f]{40}$ && "$AFTER_SHA" =~ ^[0-9a-f]{40}$ ]]
             git fetch origin main
@@ -214,8 +200,9 @@ jobs:
             [ "$(git rev-parse "$AFTER_SHA^")" = "$BEFORE_SHA" ]
             git show "$BEFORE_SHA:zonaok-tots-partits.json" > push-before.json
             git show "$AFTER_SHA:zonaok-tots-partits.json" > push-after.json
+            python scripts/zonaok_push_plan.py --catalog push-after.json --output push-current-plan.json
             PUSH_SINCE="$(python -c 'import json,sys; print(json.load(open("push-before.json")).get("sources",{}).get(sys.argv[1],{}).get("capturedAt") or "2026-07-01T00:00:00Z")' "$EVENT_SOURCE")"
-            python scripts/zonaok_push_events.py --before push-before.json --after push-after.json --since "$PUSH_SINCE" --source "$EVENT_SOURCE" --include-scheduled --plan imports/push-plan.json > push-detection.json
+            python scripts/zonaok_push_events.py --before push-before.json --after push-after.json --since "$PUSH_SINCE" --source "$EVENT_SOURCE" --include-scheduled --plan push-current-plan.json > push-detection.json
           fi
           python - <<'PY'
           import json
@@ -241,7 +228,7 @@ jobs:
           p='push-batch.json'
           batch=json.load(open(p))
           original=len(batch['events'])
-          plan=json.load(open('imports/push-plan.json'))
+          plan=json.load(open('push-current-plan.json'))
           batch['events']=revalidate_starts(batch['events'],json.load(open('push-current.json')),datetime.now(timezone.utc),plan=plan)
           json.dump(batch,open(p,'w'),ensure_ascii=False)
           print('Avisos descartats per horari o estat no confirmat:',original-len(batch['events']))

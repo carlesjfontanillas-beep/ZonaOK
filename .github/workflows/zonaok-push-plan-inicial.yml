@@ -1,14 +1,6 @@
 name: ZonaOK - Preparar avisos a les 6 h
 on:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/zonaok-push-plan-inicial.yml'
-      - 'zonaok-tots-partits.json'
   workflow_dispatch:
-  schedule:
-    - cron: '0 6 * * *'
-      timezone: Europe/Madrid
 permissions:
   contents: write
   actions: write

@@ -2,14 +2,6 @@ name: "ZonaOK - Classificacions AUTO (Safari / WebKit)"
 run-name: ${{ github.event_name == 'schedule' && github.event.schedule == '0 4 * * *' && 'Classificacions repàs nocturn' || format('Classificacions {0}', inputs.scope || 'live') }}
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/zonaok-classificacions-auto.yml'
-      - 'scripts/zonaok_classificacions_auto.py'
-      - 'scripts/zonaok_live_finals.py'
-      - 'tests/test_live_finals.py'
-      - 'tests/test_standings_blocks.py'
   workflow_dispatch:
     inputs:
       scope:
@@ -40,11 +32,6 @@ on:
         required: true
         type: boolean
         default: true
-  schedule:
-    - cron: '8,23,38,53 * * * *'
-    - cron: '0 4 * * *'
-      timezone: Europe/Madrid
-
 env:
   ZONAOK_BROWSER: webkit
 

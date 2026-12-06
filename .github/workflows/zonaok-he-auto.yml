@@ -4,10 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - '.github/workflows/zonaok-he-auto.yml'
       - '.github/zonaok-rfep-access-check.json'
-      - 'rfep/auto_he_plan.py'
-      - 'rfep/auto_he.py'
   workflow_dispatch:
     inputs:
       mode:
@@ -18,17 +15,10 @@ on:
         description: 'Només marcar si RFEP ha confirmat que l’accés autoritzat torna a estar disponible'
         type: boolean
         default: false
-  schedule:
-    - cron: '0 2 * * *'
-      timezone: Europe/Madrid
-    - cron: '0 3 * * *'
-      timezone: Europe/Madrid
-    - cron: '0 4 * * *'
-      timezone: Europe/Madrid
-    - cron: '0 5 * * *'
-      timezone: Europe/Madrid
-    - cron: '0 7 * * 1'
-      timezone: Europe/Madrid
+      match_cycle_only:
+        description: 'Limitar aquest bloc a les tasques de partits en directe'
+        type: boolean
+        default: false
 permissions:
   contents: write
   actions: write
@@ -44,6 +34,7 @@ jobs:
       EVENT: ${{ github.event_name }}
       CRON: ${{ github.event.schedule }}
       REQUEST_MODE: ${{ inputs.mode || 'cycle' }}
+      MATCH_CYCLE_ONLY: ${{ inputs.match_cycle_only || false }}
       ACCESS_RESTORED: ${{ inputs.confirm_access_restored || false }}
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -66,18 +57,7 @@ jobs:
           set -euo pipefail
           mode="$REQUEST_MODE"
           if [[ "$EVENT" == push ]]; then mode=tick; fi
-          if [[ "$EVENT" == schedule ]]; then
-            case "$CRON" in
-              '8,18,28,38,48,58 * * * *') mode=tick ;;
-              '0 2 * * *') mode=jugadors ;;
-              '0 3 * * *') mode=actes ;;
-              '0 4 * * *') mode=classificacions ;;
-              '0 5 * * *') mode=agenda ;;
-              '0 7 * * 1') mode=weekend ;;
-              *) exit 2 ;;
-            esac
-          fi
-          if [[ -f .github/zonaok-directe-only ]]; then
+          if [[ "$MATCH_CYCLE_ONLY" == true || -f .github/zonaok-directe-only ]]; then
             mode=directe
             echo "ZONAOK_DIRECTE_ONLY=1" >> "$GITHUB_ENV"
             export ZONAOK_DIRECTE_ONLY=1

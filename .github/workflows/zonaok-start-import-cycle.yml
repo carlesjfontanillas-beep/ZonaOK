@@ -2,13 +2,11 @@ name: Zona OK - Iniciar NOU cicle Import
 
 on:
   workflow_dispatch:
+  # Minute offsets are the same in UTC and Madrid.
   schedule:
     - cron: '*/5 * * * *'
-      timezone: Europe/Madrid
     - cron: '3,13,23,33,43,53 * * * *'
-      timezone: Europe/Madrid
     - cron: '8,18,28,38,48,58 * * * *'
-      timezone: Europe/Madrid
 
 permissions:
   contents: read
@@ -120,7 +118,7 @@ jobs:
           if cron in ("", he_slot) and active["HE"]:
               if hc_started:
                   time.sleep(300)
-              start("zonaok-he-auto.yml", {"mode": "tick", "confirm_access_restored": "false"})
+              start("zonaok-he-auto.yml", {"mode": "directe", "confirm_access_restored": "false", "match_cycle_only": "true"})
           if errors:
               raise SystemExit("\n".join(errors))
           PY

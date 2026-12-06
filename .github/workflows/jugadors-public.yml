@@ -1,42 +1,5 @@
 name: "Importació automàtica de jugadors (Safari / WebKit)"
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'scripts/zonaok_jugadors_incremental.py'
-      - 'scripts/zonaok_jugadors_blocks.py'
-      - '.github/workflows/jugadors-public.yml'
-  schedule:
-    - cron: '0 2 * * *'
-      timezone: Europe/Madrid
-  pull_request:
-    branches: [main]
-    paths:
-      - '.github/workflows/jugadors-public.yml'
-      - 'scripts/zonaok_jugadors_*.py'
-      - 'scripts/zonaok_actes_jugadors_probe.py'
-      - 'scripts/zonaok_fecapa_players.py'
-      - 'schemas/jugadors-master.schema.json'
-      - 'tests/test_jugadors*.py'
-      - 'scripts/zonaok_live_finals.py'
-      - 'scripts/zonaok_classificacions_auto.py'
-      - 'scripts/zonaok_schedule_gate.py'
-      - 'scripts/zonaok_watchdog.py'
-      - 'tests/test_live_finals.py'
-      - 'tests/test_schedule_gate_window.py'
-      - 'tests/test_watchdog.py'
-      - 'scripts/zonaok_skip_timestamp_only.py'
-      - 'tests/test_skip_timestamp_only.py'
-      - '.github/workflows/zonaok-auto-directe.yml'
-      - '.github/workflows/zonaok-actes-live.yml'
-      - '.github/workflows/zonaok-actes-cap-setmana.yml'
-      - '.github/workflows/zonaok-tots-clubs.yml'
-      - '.github/workflows/zonaok-actes-total.yml'
-      - '.github/workflows/zonaok-auto-agenda.yml'
-      - '.github/workflows/zonaok-auto-actes.yml'
-      - '.github/workflows/zonaok-classificacions-auto.yml'
-      - '.github/workflows/zonaok-push-events.yml'
-      - '.github/workflows/zonaok-watchdog-importacions.yml'
   workflow_dispatch:
     inputs:
       depth:

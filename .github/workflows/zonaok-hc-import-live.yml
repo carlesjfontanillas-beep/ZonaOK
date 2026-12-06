@@ -1,12 +1,6 @@
 name: "ZonaOK - HC Import Live"
 run-name: "ZonaOK - HC Import Live · ${{ inputs.mode || 'test' }}"
 on:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/zonaok-hc-import-live.yml'
-      - 'scripts/zonaok_hc_import_live.py'
-      - 'tests/test_hc_import_live.py'
   workflow_dispatch:
     inputs:
       mode:

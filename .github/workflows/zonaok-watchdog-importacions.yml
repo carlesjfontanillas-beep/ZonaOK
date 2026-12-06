@@ -1,35 +1,6 @@
 name: ZonaOK - Supervisor de recuperacio i reintents
 on:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/zonaok-watchdog-importacions.yml'
-      - 'scripts/zonaok_watchdog.py'
-      - 'tests/test_watchdog.py'
   workflow_dispatch:
-  schedule:
-    - cron: '1,11,21,31,41,51 * * * *'
-  workflow_run:
-    workflows:
-      - ZonaOK - Agenda TOTAL AUTO (Chromium Playwright)
-      - ZonaOK - Agenda TOTAL AUTO (Safari / WebKit)
-      - ZonaOK - En directe TOTAL AUTO (Chromium Playwright)
-      - ZonaOK - En directe TOTAL AUTO (Safari / WebKit)
-      - ZonaOK - Actes TOTAL AUTO (Chromium Playwright)
-      - ZonaOK - Actes TOTAL AUTO (Safari / WebKit)
-      - ZonaOK - Actes i jugadors EN DIRECTE
-      - ZonaOK - Actes i jugadors EN DIRECTE (Safari / WebKit)
-      - ZonaOK - Classificacions AUTO (prova segura)
-      - ZonaOK - Classificacions AUTO (Safari / WebKit)
-      - Importació automàtica de jugadors
-      - Importació automàtica de jugadors (Safari / WebKit)
-      - ZonaOK - Catàleg oficial equips FECAPA
-      - ZonaOK - Catàleg oficial equips FECAPA (Chromium)
-      - ZonaOK - Catàleg oficial equips FECAPA (Safari / WebKit)
-      - ZonaOK - avisos FECAPA
-      - ZonaOK - Preparar avisos de les 8 h
-    types: [completed]
-    branches: [main]
 permissions:
   contents: read
   actions: write

@@ -27,10 +27,6 @@ on:
         required: true
         type: boolean
         default: true
-  schedule:
-    - cron: '0 5 * * *'
-      timezone: Europe/Madrid
-
 env:
   ZONAOK_BROWSER: webkit
 
