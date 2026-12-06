@@ -364,7 +364,8 @@ async def capture_one(browser, match, *, season, started_ids):
         labels = await modal.locator(".sidgad-modal-status:visible").all_inner_texts()
         if not any(norm(label) in LIVE | FINISHED for label in labels): return None
         incident_tab = modal.locator('[aria-controls="sidgad-ficha-incidencias"]')
-        if any(marker in norm(await modal.inner_text()) for marker in ("INCIDENCIES","INCIDENTS","INCIDENCIAS","PLAY BY PLAY","JUGADA A JUGADA")):
+        modal_text = norm(await modal.inner_text())
+        if any(marker in modal_text for marker in ("INCIDENCIES","INCIDENTS","INCIDENCIAS","PLAY BY PLAY","JUGADA A JUGADA")):
             pass  # The official direct match summary already contains the incidents.
         elif await incident_tab.count() == 1:
             await incident_tab.evaluate("(b) => b.click()")

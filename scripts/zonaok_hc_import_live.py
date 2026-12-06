@@ -98,6 +98,19 @@ def stage(kind,work,deadline):
         selection=work/'nc.json';packet=work/'nc-incidencies.json'
         pending=work/'nc-idp-pending.json'
         verified=work/'nc-idp-verified.json'
+        # Reuse official IDs already verified and archived in previous captures.
+        from zonaok_live_idp import document as idp_document, merge as merge_idps, verified_saved_url, LEAGUES
+        from zonaok_push_live_incidents import norm
+        idp_path=Path('zonaok-live-idp.json')
+        archive_path=Path('zonaok-live-incidents.json')
+        saved=read(idp_path) if idp_path.exists() else idp_document([])
+        if archive_path.exists():
+            archive=read(archive_path)
+            if archive.get('schema')=='zonaok-live-incidents-v1' and archive.get('season')=='2026/2027':
+                rows=[m.get('fixture',{}) for m in archive.get('matches',{}).values() if m.get('observedAt')]
+                rows=[r for r in rows if LEAGUES.get(norm(r.get('competition')))==str(r.get('leagueId')) and str(r.get('matchId','')).isdigit() and verified_saved_url(r)]
+                saved=merge_idps(saved,idp_document(rows))
+                save(idp_path,saved)
         py('zonaok_live_idp.py','select','--input',CAT,'--output',pending,deadline=deadline)
         if read(pending).get('matches'):
             py('zonaok_live_idp.py','collect','--input',pending,'--output',verified,deadline=deadline,web=True)
@@ -110,8 +123,12 @@ def stage(kind,work,deadline):
         # Read official pages and merge only validated incidents; never send test push.
         py('zonaok_push_live_incidents.py','capture','--input',selection,'--output',packet,deadline=deadline,web=True)
         d=read(packet)
+        rows=[m['fixture'] for m in d.get('matches',[]) if m.get('observedAt') and verified_saved_url(m.get('fixture',{}))]
+        if rows:save(idp_path,merge_idps(read(idp_path) if idp_path.exists() else idp_document([]),idp_document(rows)))
+        if len(d.get('matches',[]))<count:
+            print('::warning::HC incidències parcials: '+str(len(d.get('matches',[])))+'/'+str(count),flush=True)
         py('zonaok_live_incidents_archive.py','merge','--input','zonaok-live-incidents.json','--packet',packet,'--output','zonaok-live-incidents.json',deadline=deadline)
-        return {'candidates':count,'capturedMatches':len(d.get('matches',[])),'incidents':sum(len(r.get('incidents',[])) for r in d.get('matches',[])),'errors':d.get('errors',[])}
+        return {'candidates':count,'capturedMatches':len(d.get('matches',[])),'partial':len(d.get('matches',[]))<count,'incidents':sum(len(r.get('incidents',[])) for r in d.get('matches',[])),'errors':d.get('errors',[])}
     if kind=='actes':
         private=work/'players';private.mkdir(mode=0o700)
         with gzip.open('imports/jugadors-master.json.gz','rb') as src,open(private/'jugadors-master.json','wb') as dst:dst.write(src.read())

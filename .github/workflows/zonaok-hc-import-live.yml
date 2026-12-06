@@ -1,5 +1,5 @@
 name: "ZonaOK - HC Import Live"
-run-name: "ZonaOK - HC Import Live · ${{ inputs.mode || 'test' }}"
+run-name: "ZonaOK - HC Import Live · ${{ github.event_name == 'push' && 'tick' || inputs.mode || 'test' }}"
 on:
   push:
     branches: [main]
