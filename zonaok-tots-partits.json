@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-06T17:40:27Z",
+  "updatedAt": "2026-12-06T17:42:26Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-05T07:32:05Z",
@@ -162617,9 +162617,9 @@
       "venue": "PISTA LA BOINA CERDANYOLA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "158315",
+      "leagueId": "4793",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4793&vista=calendar&partido=158315",
       "status": "FINAL",
       "round": "",
       "homeScore": 3,
@@ -162630,7 +162630,9 @@
       "directeUpdatedAt": "2026-12-06T17:40:26Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-06T17:40:26Z",
-      "finalDetectedAt": "2026-12-06T17:33:44Z"
+      "finalDetectedAt": "2026-12-06T17:33:44Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-06T17:37:04.583007+00:00"
     },
     {
       "iso": "2026-12-06",
@@ -285835,8 +285837,8 @@
   "stats": {
     "total": 12229,
     "withScores": 6659,
-    "withActaLinks": 6579,
-    "verifiedActes": 6489
+    "withActaLinks": 6580,
+    "verifiedActes": 6490
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",

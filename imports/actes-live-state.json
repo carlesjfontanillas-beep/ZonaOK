@@ -22,7 +22,7 @@
     "4774": "2026-12-05T23:03:31Z",
     "4776": "2026-12-06T13:26:22Z",
     "4788": "2026-12-02T22:02:31Z",
-    "4793": "2026-11-29T20:15:54Z",
+    "4793": "2026-12-06T17:36:21Z",
     "4805": "2026-12-06T11:56:45Z",
     "5045": "2026-12-05T00:07:52Z",
     "4783": "2026-11-29T19:16:12Z",
@@ -70,65 +70,57 @@
         "from": "2026-11-29",
         "to": "2026-12-06"
       },
-      "total": 539,
-      "catalogTotal": 12228,
-      "identified": 503,
-      "actaRequired": 505,
-      "nationalScoreOnly": 25,
-      "nationalWithScore": 25,
+      "total": 540,
+      "catalogTotal": 12229,
+      "identified": 0,
+      "actaRequired": 1,
+      "nationalScoreOnly": 26,
+      "nationalWithScore": 26,
       "nationalMissingScore": 0,
-      "allWindowMissingScores": 9,
-      "missingHistoricalIDs": 2,
+      "allWindowMissingScores": 7,
+      "missingHistoricalIDs": 1,
       "missingHistoricalScores": 0,
-      "historical": 505,
-      "verified": 501,
-      "historicalUnverified": 4,
-      "pendingWithID": 2
+      "historical": 1,
+      "verified": 0,
+      "historicalUnverified": 1,
+      "pendingWithID": 0
     },
     "after": {
       "window": {
         "from": "2026-11-29",
         "to": "2026-12-06"
       },
-      "total": 539,
-      "catalogTotal": 12228,
-      "identified": 504,
-      "actaRequired": 505,
-      "nationalScoreOnly": 25,
-      "nationalWithScore": 25,
+      "total": 540,
+      "catalogTotal": 12229,
+      "identified": 1,
+      "actaRequired": 1,
+      "nationalScoreOnly": 26,
+      "nationalWithScore": 26,
       "nationalMissingScore": 0,
-      "allWindowMissingScores": 9,
-      "missingHistoricalIDs": 1,
+      "allWindowMissingScores": 7,
+      "missingHistoricalIDs": 0,
       "missingHistoricalScores": 0,
-      "historical": 505,
-      "verified": 501,
-      "historicalUnverified": 4,
-      "pendingWithID": 3
+      "historical": 1,
+      "verified": 0,
+      "historicalUnverified": 1,
+      "pendingWithID": 1
     },
     "legacyIDs": 0,
     "calendarIDs": 1,
     "checks": [
       {
-        "league": "4784",
+        "league": "4793",
         "ids": 1,
         "status": "partial-identifiers",
-        "accepted": 362
-      },
-      {
-        "league": "4775",
-        "ids": 0,
-        "status": "partial-identifiers",
-        "accepted": 86
+        "accepted": 90
       }
     ],
     "untriedLeagues": 0,
     "selectedLeagues": [
-      "4784",
-      "4775"
+      "4793"
     ],
     "priorityLeagues": {
-      "4775": 1,
-      "4784": 1
+      "4793": 1
     },
     "unresolvedWithoutLeague": 0,
     "territorialCandidates": 1
@@ -990,7 +982,8 @@
     "4786|152120": "2026-12-06T16:03:37.682722+00:00",
     "4786|152122": "2026-12-06T16:03:46.416698+00:00",
     "4802|159448": "2026-12-06T16:03:46.423306+00:00",
-    "4784|151842": "2026-12-06T16:28:35.429951+00:00"
+    "4784|151842": "2026-12-06T16:28:35.429951+00:00",
+    "4793|158315": "2026-12-06T17:37:04.583007+00:00"
   },
   "matchDiagnostics": {
     "4789|152510": {
@@ -8696,6 +8689,15 @@
         "home": 2,
         "away": 2
       }
+    },
+    "4793|158315": {
+      "status": "verified",
+      "reason": null,
+      "checkedAt": "2026-12-06T17:37:04.583007+00:00",
+      "staffSides": {
+        "home": 2,
+        "away": 3
+      }
     }
   },
   "lastActs": {
@@ -8705,134 +8707,113 @@
         "from": "2026-11-29",
         "to": "2026-12-06"
       },
-      "total": 539,
-      "catalogTotal": 12228,
-      "identified": 504,
-      "actaRequired": 505,
-      "nationalScoreOnly": 25,
-      "nationalWithScore": 25,
+      "total": 540,
+      "catalogTotal": 12229,
+      "identified": 1,
+      "actaRequired": 1,
+      "nationalScoreOnly": 26,
+      "nationalWithScore": 26,
       "nationalMissingScore": 0,
-      "allWindowMissingScores": 9,
-      "missingHistoricalIDs": 1,
+      "allWindowMissingScores": 7,
+      "missingHistoricalIDs": 0,
       "missingHistoricalScores": 0,
-      "historical": 505,
-      "verified": 501,
-      "historicalUnverified": 4,
-      "pendingWithID": 3
+      "historical": 1,
+      "verified": 0,
+      "historicalUnverified": 1,
+      "pendingWithID": 1
     },
     "after": {
       "window": {
         "from": "2026-11-29",
         "to": "2026-12-06"
       },
-      "total": 539,
-      "catalogTotal": 12228,
-      "identified": 504,
-      "actaRequired": 505,
-      "nationalScoreOnly": 25,
-      "nationalWithScore": 25,
+      "total": 540,
+      "catalogTotal": 12229,
+      "identified": 1,
+      "actaRequired": 1,
+      "nationalScoreOnly": 26,
+      "nationalWithScore": 26,
       "nationalMissingScore": 0,
-      "allWindowMissingScores": 9,
-      "missingHistoricalIDs": 1,
+      "allWindowMissingScores": 7,
+      "missingHistoricalIDs": 0,
       "missingHistoricalScores": 0,
-      "historical": 505,
-      "verified": 502,
-      "historicalUnverified": 3,
-      "pendingWithID": 2
+      "historical": 1,
+      "verified": 1,
+      "historicalUnverified": 0,
+      "pendingWithID": 0
     },
-    "selected": 3,
-    "attempted": 3,
+    "selected": 1,
+    "attempted": 1,
     "verified": 1,
-    "pending": 2,
-    "reasons": {
-      "summary_empty": 1,
-      "incomplete_or_changed_roster": 1
-    },
+    "pending": 0,
+    "reasons": {},
     "reusedVerified": 0,
     "matchDiagnostics": {
-      "4784|151842": {
+      "4793|158315": {
         "status": "verified",
         "reason": null,
-        "checkedAt": "2026-12-06T16:28:35.429951+00:00",
+        "checkedAt": "2026-12-06T17:37:04.583007+00:00",
         "staffSides": {
           "home": 2,
-          "away": 2
-        }
-      },
-      "4776|146912": {
-        "status": "pending",
-        "reason": "summary_empty",
-        "checkedAt": "2026-12-06T16:28:35.429986+00:00",
-        "staffSides": {
-          "home": 0,
-          "away": 0
-        }
-      },
-      "4784|151843": {
-        "status": "pending",
-        "reason": "incomplete_or_changed_roster",
-        "checkedAt": "2026-12-06T16:28:43.209566+00:00",
-        "staffSides": {
-          "home": 2,
-          "away": 2
+          "away": 3
         }
       }
     },
-    "remainingEligible": 4,
+    "remainingEligible": 0,
     "coverage": {
-      "verifiedWithAllTrackedFields": 502,
+      "verifiedWithAllTrackedFields": 1,
       "verifiedWithGaps": 0,
       "playerFields": {
         "Núm.": {
-          "present": 7539,
+          "present": 14,
           "missing": 0
         },
         "P": {
-          "present": 7539,
+          "present": 14,
           "missing": 0
         },
         "C": {
-          "present": 7539,
+          "present": 14,
           "missing": 0
         },
         "5i": {
-          "present": 7539,
+          "present": 14,
           "missing": 0
         },
         "G": {
-          "present": 7539,
+          "present": 14,
           "missing": 0
         },
         "As": {
-          "present": 7539,
+          "present": 14,
           "missing": 0
         },
         "PEN": {
-          "present": 7539,
+          "present": 14,
           "missing": 0
         },
         "FD": {
-          "present": 7539,
+          "present": 14,
           "missing": 0
         },
         "F→": {
-          "present": 7539,
+          "present": 14,
           "missing": 0
         },
         "F←": {
-          "present": 7539,
+          "present": 14,
           "missing": 0
         },
         "TA": {
-          "present": 7539,
+          "present": 14,
           "missing": 0
         },
         "TB": {
-          "present": 7539,
+          "present": 14,
           "missing": 0
         },
         "TR": {
-          "present": 7539,
+          "present": 14,
           "missing": 0
         }
       },
@@ -8846,86 +8827,13 @@
       "unconfirmedGapsByMatch": {}
     },
     "remainingAudit": 0,
-    "pendingCompleteActs": 4,
-    "pendingByMatch": {
-      "4776|146912": {
-        "iso": "2026-12-06",
-        "competition": "1ª CATALANA GRUP A",
-        "home": "CPI ESPANYOL",
-        "away": "GENERALI HC PALAU",
-        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4776&vista=calendar&partido=146912",
-        "verified": false,
-        "missingFields": [],
-        "lastAttempt": {
-          "status": "pending",
-          "reason": "summary_empty",
-          "checkedAt": "2026-12-06T16:28:35.429986+00:00",
-          "staffSides": {
-            "home": 0,
-            "away": 0
-          }
-        }
-      },
-      "4782|151003": {
-        "iso": "2026-12-06",
-        "competition": "JÚNIOR OR 2",
-        "home": "HOQUEI BANYOLES",
-        "away": "IGUALADA HC A",
-        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=calendar&partido=151003",
-        "verified": false,
-        "missingFields": [],
-        "lastAttempt": {
-          "status": "verified",
-          "reason": null,
-          "checkedAt": "2026-12-06T12:52:11.489541+00:00",
-          "staffSides": {
-            "home": 2,
-            "away": 2
-          }
-        }
-      },
-      "4784|151393": {
-        "iso": "2026-12-05",
-        "competition": "JUVENIL OR 2",
-        "home": "CP CONGRÉS B",
-        "away": "CLUB PATÍ MONJOS A",
-        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151393",
-        "verified": false,
-        "missingFields": [],
-        "lastAttempt": {
-          "status": "verified",
-          "reason": null,
-          "checkedAt": "2026-12-05T14:04:43.124905+00:00",
-          "staffSides": {
-            "home": 2,
-            "away": 3
-          }
-        }
-      },
-      "4784|151843": {
-        "iso": "2026-12-06",
-        "competition": "JUVENIL OR 10",
-        "home": "CLUB PATI CALAFELL B",
-        "away": "CLUB PATI TORDERA D",
-        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151843",
-        "verified": false,
-        "missingFields": [],
-        "lastAttempt": {
-          "status": "pending",
-          "reason": "incomplete_or_changed_roster",
-          "checkedAt": "2026-12-06T16:28:43.209566+00:00",
-          "staffSides": {
-            "home": 2,
-            "away": 2
-          }
-        }
-      }
-    },
+    "pendingCompleteActs": 0,
+    "pendingByMatch": {},
     "readyNext": 0,
     "players": 9994,
-    "appearances": 97918
+    "appearances": 97932
   },
-  "lastActsFinishedAt": "2026-12-06T16:29:06Z",
+  "lastActsFinishedAt": "2026-12-06T17:37:41Z",
   "territorialDiscoveryAt": "2026-12-06T11:12:27Z",
   "territorialCalendarIds": [
     "4817"

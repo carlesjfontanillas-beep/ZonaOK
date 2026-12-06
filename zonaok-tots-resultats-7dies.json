@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-06T17:40:27Z",
+  "publishedAt": "2026-12-06T17:42:30Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "resultats-7dies",
   "agendaCount": 12229,
@@ -14128,9 +14128,9 @@
       "venue": "PISTA LA BOINA CERDANYOLA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "158315",
+      "leagueId": "4793",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4793&vista=calendar&partido=158315",
       "status": "FINAL",
       "round": "",
       "homeScore": 3,
@@ -14141,7 +14141,9 @@
       "directeUpdatedAt": "2026-12-06T17:40:26Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-06T17:40:26Z",
-      "finalDetectedAt": "2026-12-06T17:33:44Z"
+      "finalDetectedAt": "2026-12-06T17:33:44Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-06T17:37:04.583007+00:00"
     }
   ]
 }
