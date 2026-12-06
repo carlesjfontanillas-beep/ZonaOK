@@ -131,7 +131,7 @@ const validScore=r=>[r.homeScore,r.awayScore].every(v=>v!==null&&v!==undefined&&
   }
 
 let mergedHECache=null;
-function heRows(){const agenda=cache.get('agenda'),results=cache.get('resultats'),live=cache.get('directe');if(mergedHECache?.agenda===agenda&&mergedHECache?.results===results&&mergedHECache?.live===live)return mergedHECache.rows;const rows=mergeHEPublished(agenda?.rows||[],results,live);mergedHECache={agenda,results,live,rows};return rows;}
+function heRows(){const agenda=cache.get('agenda'),results=cache.get('resultats'),live=cache.get('directe');if(mergedHECache&&mergedHECache.agenda===agenda&&mergedHECache.results===results&&mergedHECache.live===live)return mergedHECache.rows;const rows=mergeHEPublished(agenda?.rows||[],results,live);mergedHECache={agenda,results,live,rows};return rows;}
 const agendaRows=(raw=[],mode=current)=>mode==='cat'?catRows(raw):[...(mode==='all'?catRows(raw):[]),...heRows()];
 const standings=(raw={},mode=current)=>({...Object.fromEntries(mode==='esp'?[]:Object.entries(raw).filter(([,g])=>isCat(g))),...(mode==='cat'?{}:cache.get('classificacions')?.competitions||{})});
 function heActaKey(r){const lid=String(r?.leagueId||r?.league||'').replace(/^HE:/,''),mid=String(r?.officialMatchId||r?.matchId||r?.id||'').replace(/^HE:/,'');return /^\d{3,10}$/.test(lid)&&/^\d{3,10}$/.test(mid)?lid+'|'+mid:'';}
