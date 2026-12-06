@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-06T12:53:25.259537+00:00",
+  "capturedAt": "2026-12-06T13:03:52.922608+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -765,8 +765,8 @@
       "category": "1ª CATALANA",
       "competition": "1ª CATALANA",
       "leagueId": "4776",
-      "capturedAt": "2026-12-05T23:10:21.338028+00:00",
-      "standingsAt": "2026-12-05T23:10:21.338028+00:00",
+      "capturedAt": "2026-12-06T13:03:52.922608+00:00",
+      "standingsAt": "2026-12-06T13:03:52.922608+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4776&vista=clasificaciones",
       "standings": [
         {
@@ -774,19 +774,19 @@
           "team": "GENERALI HC PALAU",
           "teamId": "11318",
           "teamLogo": "/fecapa/images/logos_clubes/271_1.png",
-          "played": "11",
-          "points": "31",
-          "gf": "50",
-          "ga": "18",
+          "played": "12",
+          "points": "32",
+          "gf": "55",
+          "ga": "23",
           "difference": "32",
           "stats": {
-            "PTS": "31",
-            "PJ": "11",
+            "PTS": "32",
+            "PJ": "12",
             "PG": "10",
-            "PE": "1",
+            "PE": "2",
             "PP": "0",
-            "GF": "50",
-            "GC": "18",
+            "GF": "55",
+            "GC": "23",
             "DIF": "32"
           },
           "shortTeam": "PAL",
@@ -840,6 +840,29 @@
         },
         {
           "pos": "4",
+          "team": "CPI ESPANYOL",
+          "teamId": "11457",
+          "teamLogo": "/fecapa/images/logos_clubes/398.png",
+          "played": "11",
+          "points": "23",
+          "gf": "48",
+          "ga": "35",
+          "difference": "13",
+          "stats": {
+            "PTS": "23",
+            "PJ": "11",
+            "PG": "7",
+            "PE": "2",
+            "PP": "2",
+            "GF": "48",
+            "GC": "35",
+            "DIF": "13"
+          },
+          "shortTeam": "SDEC",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "5",
           "team": "MARTINELIA MANLLEU",
           "teamId": "11292",
           "teamLogo": "/fecapa/images/logos_clubes/259.png",
@@ -859,29 +882,6 @@
             "DIF": "5"
           },
           "shortTeam": "CPM",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "5",
-          "team": "CPI ESPANYOL",
-          "teamId": "11457",
-          "teamLogo": "/fecapa/images/logos_clubes/398.png",
-          "played": "10",
-          "points": "22",
-          "gf": "43",
-          "ga": "30",
-          "difference": "13",
-          "stats": {
-            "PTS": "22",
-            "PJ": "10",
-            "PG": "7",
-            "PE": "1",
-            "PP": "2",
-            "GF": "43",
-            "GC": "30",
-            "DIF": "13"
-          },
-          "shortTeam": "SDEC",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -39440,14 +39440,14 @@
     {
       "leagueId": "4776",
       "group": "1ª CATALANA GRUP A",
-      "team": "MARTINELIA MANLLEU",
-      "shortTeam": "CPM"
+      "team": "CPI ESPANYOL",
+      "shortTeam": "SDEC"
     },
     {
       "leagueId": "4776",
       "group": "1ª CATALANA GRUP A",
-      "team": "CPI ESPANYOL",
-      "shortTeam": "SDEC"
+      "team": "MARTINELIA MANLLEU",
+      "shortTeam": "CPM"
     },
     {
       "leagueId": "4776",
