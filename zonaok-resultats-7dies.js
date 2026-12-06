@@ -554,7 +554,20 @@
         const next=upcoming[0];
         if(next){
           const info=make('div','zok-next-fixture');
-          info.append(make('strong','','El pròxim partit programat és:'),make('div','',prettyDate(next.iso)+' · '+next.time+' h · '+(next.federation==='HE'?'HE':'HC')),make('strong','',teamLabel(next.home,teamKey(next.home,next.homeLogo,next,'home'),next,'home')+' – '+teamLabel(next.away,teamKey(next.away,next.awayLogo,next,'away'),next,'away')),make('div','',next.competition||''));
+          const heading=make('strong','zok-next-heading','El pròxim partit programat és:');
+          const card=make('article','zok-next-card');
+          card.dataset.zokFederation=next.federation==='HE'?'HE':'HC';
+          const top=make('div','zok-next-top');
+          top.append(make('span','zok-next-category',next.competition||'Categoria no informada'),make('span','zok-next-fed',next.federation==='HE'?'HE':'HC'));
+          const schedule=make('div','zok-next-schedule');
+          schedule.append(make('strong','',next.time+' h'),make('span','',prettyDate(next.iso)));
+          const teams=make('div','zok-next-teams');
+          const center=make('div','zok-next-center');
+          center.append(make('strong','','– : –'),make('small','','Programat'));
+          teams.append(buildTeam(next.home,next.homeLogo,next,'home'),center,buildTeam(next.away,next.awayLogo,next,'away'));
+          card.append(top,schedule,teams);
+          if(next.venue)card.append(make('div','zok-next-venue','📍 '+next.venue));
+          info.append(heading,card);
           box.append(info);
         }else box.append(make('div','','No consta cap pròxim partit programat amb les dades i filtres disponibles.'));
         content.append(box);
@@ -704,7 +717,26 @@
       #${ID} .zok-recent-card .zok-recent-live.is-estimated{font-size:8px;color:#526d85}
       #${ID} .zok-recent-card .is-estimated .zok-live-dot{background:#7790a3}
       #${ID} .zok-recent-status-row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 0 10px}
-      #${ID} .zok-next-fixture{display:grid;gap:5px;margin-top:12px;padding-top:12px;border-top:1px solid #7597b055;font-size:13px;color:#dcecf7} #${ID} .zok-next-fixture strong{color:#fbc252}
+      #${ID} .zok-next-fixture{display:grid;gap:10px;margin-top:14px;font-size:13px}
+      #${ID} .zok-next-heading{color:#fbc252}
+      #${ID} .zok-next-card{box-sizing:border-box;width:100%;min-width:0;display:grid;gap:9px;padding:12px;border-radius:14px;border-left:5px solid #29b6e4;background:linear-gradient(125deg,#d4e7fc,#b8d5f7);color:#16334b;box-shadow:0 4px 12px #0002;text-align:left}
+      #${ID} .zok-next-card[data-zok-federation="HE"]{border-left-color:#e5a331;background:linear-gradient(125deg,#fff1ce,#ffe3a2)}
+      #${ID} .zok-next-top,#${ID} .zok-next-schedule{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}
+      #${ID} .zok-next-category{font-size:11px;font-weight:850;line-height:1.2;color:#fff;background:#315b83;border-radius:99px;padding:5px 8px;overflow-wrap:anywhere}
+      #${ID} .zok-next-card[data-zok-federation="HE"] .zok-next-category{background:#887637}
+      #${ID} .zok-next-fed{font-size:11px;font-weight:900;background:#29b6e4;border-radius:5px;padding:3px 6px}
+      #${ID} .zok-next-card[data-zok-federation="HE"] .zok-next-fed{background:#e5a331}
+      #${ID} .zok-next-schedule strong{font-size:19px;color:#16334b}
+      #${ID} .zok-next-schedule span{font-size:13px;font-weight:750;color:#526d85}
+      #${ID} .zok-next-teams{display:grid;grid-template-columns:minmax(0,1fr) 65px minmax(0,1fr);align-items:center;gap:6px;padding:10px 0}
+      #${ID} .zok-next-teams .side{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;width:100%;text-align:center}
+      #${ID} .zok-next-teams .side strong{font-size:12px;line-height:1.2;overflow-wrap:anywhere;color:#16334b;text-align:center}
+      #${ID} .zok-next-teams .crest{display:grid;place-items:center;width:42px;height:42px;min-width:42px;max-width:42px;background:#ffffffa8;border-radius:10px}
+      #${ID} .zok-next-teams .crest img{width:36px;height:36px;object-fit:contain}
+      #${ID} .zok-next-center{display:grid;justify-items:center;gap:3px;text-align:center}
+      #${ID} .zok-next-center strong{font-size:23px;white-space:nowrap;color:#16334b}
+      #${ID} .zok-next-center small{font-size:10px;color:#526d85}
+      #${ID} .zok-next-venue{border-top:1px solid #16334b30;padding-top:9px;font-size:11px;font-weight:750;overflow-wrap:anywhere}
       #${ID} .zok-recent-stamp{font-size:11px;color:#b6d2e5;margin:0;line-height:1.35;flex:1;min-width:0}
       @media(max-width:370px){
         #${ID} .zok-recent-card{padding:4px 6px}
