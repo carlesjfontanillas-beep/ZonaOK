@@ -30,7 +30,7 @@ WORKFLOWS = {
 WAITING = {"queued", "pending", "requested", "waiting"}
 ACTIVE = WAITING | {"in_progress"}
 COORDINATOR = "zonaok-start-import-cycle.yml"
-CADENCE = {"push": 5, "hc": 7, "he": 7, "hc_data": 5, "he_data": 5}
+CADENCE = {"push": 5, "hc": 3, "he": 3, "hc_data": 5, "he_data": 5}
 PAUSED_HE = {"3571", "3572", "3573"}
 FAILURES = {"failure", "timed_out", "startup_failure", "action_required"}
 
@@ -235,7 +235,7 @@ def heartbeat():
     if not any(sport_window(sport, now) for sport in ("hc", "he")):
         print("Finestra tancada: el cicle no es reencadena", flush=True)
         return
-    time.sleep(210)
+    time.sleep(120)
     if not any(sport_window(sport, datetime.now(timezone.utc)) for sport in ("hc", "he")):
         return
     current = os.environ.get("GITHUB_RUN_ID")

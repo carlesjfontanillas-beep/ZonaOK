@@ -360,7 +360,7 @@
     }
     const [packet,,livePacket,resultPacket]=await Promise.all([typeof window.ZonaOKReadAgendaPacket==='function'?window.ZonaOKReadAgendaPacket(force):readJson('zonaok-tots-agenda.json'),espPromise,livePromise,resultPromise]);
     if(packet?.schema!=='zonaok-all-v1'||packet?.kind!=='agenda'||!Array.isArray(packet.rows)||!packet.rows.length)throw Error('L’agenda total no té el format esperat.');
-    publishedAt=packet.capturedAt||packet.publishedAt||'';
+    publishedAt=[packet.capturedAt||packet.publishedAt,livePacket?.capturedAt,resultPacket?.capturedAt,resultPacket?.finalsSenseIdCapturedAt].filter(Boolean).sort().at(-1)||'';
     const rows=mergeHEPublished(F?.agendaRows(packet.rows,mode)||packet.rows,resultPacket,livePacket);
     return {__all:true,rows,agendaRows:rows};
   }
@@ -863,7 +863,8 @@
         const next=rowsInPeriod(loadedRows.filter(r=>window.ZonaOKFederacions?.allowRow(r)!==false),activePeriod);
         if(next.length!==matches.length || next.some((row,i)=>row!==matches[i]))selectPeriod(activePeriod);
       }
-      if(Date.now()-lastRead>=300000 && !pendingLoad){lastRead=Date.now();void openResults(true);}
+      const interval=activePeriod==='live'?30000:300000;
+      if(Date.now()-lastRead>=interval && !pendingLoad){lastRead=Date.now();void openResults(true);}
     },10000);
     navButton.addEventListener('click', event => {
       event.preventDefault();

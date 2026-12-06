@@ -54,14 +54,32 @@ function standingsPacket(p){
  }
  return {...p,source:'HE',competitions:entries};
 }
+// Live HE JSON is already public on GitHub. Read it directly to avoid waiting
+// for the next Pages build; use the existing Pages copy if unavailable.
+const liveKind=k=>k==='directe'||k==='resultats';
+const sourceStamp=p=>Math.max(0,...[p?.capturedAt,p?.reconciledAt,p?.finalsSenseIdCapturedAt].map(v=>Date.parse(v)).filter(Number.isFinite));
+async function fetchHE(kind){
+ const local=new URL('esp/'+kind+'.json',document.baseURI);
+ if(liveKind(kind)){
+  const raw='https://raw.githubusercontent.com/carlesjfontanillas-beep/ZonaOK/main/esp/'+kind+'.json?v='+Math.floor(Date.now()/30000);
+  try{
+   const r=await fetch(raw,{cache:'no-store',signal:AbortSignal.timeout(4500)});
+   if(r.ok){const p=await r.json();if(p?.source==='RFEP'&&Array.isArray(p.rows))return p;}
+  }catch{}
+ }
+ const r=await fetch(local,{cache:'no-cache'});
+ if(!r.ok)throw Error('HTTP '+r.status);
+ return r.json();
+}
 function load(kind,force=false){
  if(!kinds.includes(kind))return Promise.reject(Error('Secció desconeguda'));
  if(pending.has(kind))return pending.get(kind);
  if(cache.has(kind)&&!force)return Promise.resolve(cache.get(kind));
- const job=fetch(new URL('esp/'+kind+'.json',document.baseURI),{cache:'no-cache'}).then(async r=>{
-  if(!r.ok)throw Error('HTTP '+r.status);const p=filterPacket(await r.json());
+ const job=fetchHE(kind).then(raw=>{
+  const p=filterPacket(raw);
   if(p?.source!=='RFEP'||(kind==='classificacions'?!p.competitions||typeof p.competitions!=='object':!Array.isArray(p.rows)))throw Error('Format HE incorrecte');
   const data=kind==='agenda'?{...p,rows:fixtureRows(p),pendingRows:pendingFixtureRows(p)}:kind==='classificacions'?standingsPacket(p):p;
+  if(liveKind(kind)&&cache.has(kind)&&sourceStamp(data)<sourceStamp(cache.get(kind)))return cache.get(kind);
   cache.set(kind,data);failures.delete(kind);return data;
  }).catch(e=>{failures.add(kind);if(cache.has(kind))return cache.get(kind);return null}).finally(()=>pending.delete(kind));
  pending.set(kind,job);return job;
