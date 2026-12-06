@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-06T16:29:49.872326+00:00",
+  "capturedAt": "2026-12-06T17:44:04.496354+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -4584,8 +4584,8 @@
       "category": "3ª CATALANA",
       "competition": "3ª CATALANA",
       "leagueId": "4781",
-      "capturedAt": "2026-12-06T00:41:41.979525+00:00",
-      "standingsAt": "2026-12-06T00:41:41.979525+00:00",
+      "capturedAt": "2026-12-06T17:44:04.496354+00:00",
+      "standingsAt": "2026-12-06T17:44:04.496354+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=clasificaciones",
       "standings": [
         {
@@ -4710,6 +4710,30 @@
         },
         {
           "pos": "6",
+          "team": "VICIO PHC SANT CUGAT",
+          "teamId": "12291",
+          "teamLogo": "/fecapa/images/logos_clubes/282.png",
+          "played": "11",
+          "points": "19",
+          "gf": "38",
+          "ga": "44",
+          "difference": "-6",
+          "stats": {
+            "PTS": "19",
+            "PJ": "11",
+            "PG": "6",
+            "PE": "1",
+            "PP": "4",
+            "GF": "38",
+            "GC": "44",
+            "DIF": "-6",
+            "SAN": "0"
+          },
+          "shortTeam": "PHSC",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "7",
           "team": "CLUB PATÍ MONJOS A",
           "teamId": "11362",
           "teamLogo": "/fecapa/images/logos_clubes/267_3.png",
@@ -4733,7 +4757,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "7",
+          "pos": "8",
           "team": "CAMBRILS CH",
           "teamId": "12305",
           "teamLogo": "/fecapa/images/logos_clubes/323.png",
@@ -4754,30 +4778,6 @@
             "SAN": "0"
           },
           "shortTeam": "CCH",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "8",
-          "team": "VICIO PHC SANT CUGAT",
-          "teamId": "12291",
-          "teamLogo": "/fecapa/images/logos_clubes/282.png",
-          "played": "10",
-          "points": "16",
-          "gf": "32",
-          "ga": "43",
-          "difference": "-11",
-          "stats": {
-            "PTS": "16",
-            "PJ": "10",
-            "PG": "5",
-            "PE": "1",
-            "PP": "4",
-            "GF": "32",
-            "GC": "43",
-            "DIF": "-11",
-            "SAN": "0"
-          },
-          "shortTeam": "PHSC",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -4833,20 +4833,20 @@
           "team": "CLUB PATI CUBELLES",
           "teamId": "12195",
           "teamLogo": "/fecapa/images/logos_clubes/360_1.png",
-          "played": "10",
+          "played": "11",
           "points": "12",
-          "gf": "37",
-          "ga": "54",
-          "difference": "-17",
+          "gf": "38",
+          "ga": "60",
+          "difference": "-22",
           "stats": {
             "PTS": "12",
-            "PJ": "10",
+            "PJ": "11",
             "PG": "4",
             "PE": "0",
-            "PP": "6",
-            "GF": "37",
-            "GC": "54",
-            "DIF": "-17",
+            "PP": "7",
+            "GF": "38",
+            "GC": "60",
+            "DIF": "-22",
             "SAN": "0"
           },
           "shortTeam": "CPC",
@@ -20501,11 +20501,34 @@
       "competition": "FEM 17 OR",
       "leagueId": "4793",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4793&vista=clasificaciones",
-      "capturedAt": "2026-11-29T16:06:55.420653+00:00",
-      "standingsAt": "2026-11-29T16:06:55.420653+00:00",
+      "capturedAt": "2026-12-06T17:44:04.496354+00:00",
+      "standingsAt": "2026-12-06T17:44:04.496354+00:00",
       "standings": [
         {
           "pos": "1",
+          "team": "FENIE ENERGIA CERDANYOLA CCH B",
+          "teamId": "11956",
+          "teamLogo": "/fecapa/images/logos_clubes/244.png",
+          "played": "10",
+          "points": "25",
+          "gf": "34",
+          "ga": "15",
+          "difference": "19",
+          "stats": {
+            "PTS": "25",
+            "PJ": "10",
+            "PG": "8",
+            "PE": "1",
+            "PP": "1",
+            "GF": "34",
+            "GC": "15",
+            "DIF": "19"
+          },
+          "shortTeam": "CCHB",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "2",
           "team": "OXFORD HC SALT A",
           "teamId": "11519",
           "teamLogo": "/fecapa/images/logos_clubes/318_1.png",
@@ -20525,29 +20548,6 @@
             "DIF": "40"
           },
           "shortTeam": "HCSA",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "2",
-          "team": "FENIE ENERGIA CERDANYOLA CCH B",
-          "teamId": "11956",
-          "teamLogo": "/fecapa/images/logos_clubes/244.png",
-          "played": "9",
-          "points": "22",
-          "gf": "31",
-          "ga": "14",
-          "difference": "17",
-          "stats": {
-            "PTS": "22",
-            "PJ": "9",
-            "PG": "7",
-            "PE": "1",
-            "PP": "1",
-            "GF": "31",
-            "GC": "14",
-            "DIF": "17"
-          },
-          "shortTeam": "CCHB",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -20693,20 +20693,20 @@
           "team": "CH OLOT",
           "teamId": "11849",
           "teamLogo": "/fecapa/images/logos_clubes/315.png",
-          "played": "8",
+          "played": "9",
           "points": "14",
-          "gf": "22",
-          "ga": "13",
-          "difference": "9",
+          "gf": "23",
+          "ga": "16",
+          "difference": "7",
           "stats": {
             "PTS": "14",
-            "PJ": "8",
+            "PJ": "9",
             "PG": "4",
             "PE": "2",
-            "PP": "2",
-            "GF": "22",
-            "GC": "13",
-            "DIF": "9"
+            "PP": "3",
+            "GF": "23",
+            "GC": "16",
+            "DIF": "7"
           },
           "shortTeam": "CHO",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -40406,6 +40406,12 @@
     {
       "leagueId": "4781",
       "group": "3ª CATALANA GRUP B",
+      "team": "VICIO PHC SANT CUGAT",
+      "shortTeam": "PHSC"
+    },
+    {
+      "leagueId": "4781",
+      "group": "3ª CATALANA GRUP B",
       "team": "CLUB PATÍ MONJOS A",
       "shortTeam": "CPMA"
     },
@@ -40414,12 +40420,6 @@
       "group": "3ª CATALANA GRUP B",
       "team": "CAMBRILS CH",
       "shortTeam": "CCH"
-    },
-    {
-      "leagueId": "4781",
-      "group": "3ª CATALANA GRUP B",
-      "team": "VICIO PHC SANT CUGAT",
-      "shortTeam": "PHSC"
     },
     {
       "leagueId": "4781",
@@ -44294,14 +44294,14 @@
     {
       "leagueId": "4793",
       "group": "FEM 17 OR",
-      "team": "OXFORD HC SALT A",
-      "shortTeam": "HCSA"
+      "team": "FENIE ENERGIA CERDANYOLA CCH B",
+      "shortTeam": "CCHB"
     },
     {
       "leagueId": "4793",
       "group": "FEM 17 OR",
-      "team": "FENIE ENERGIA CERDANYOLA CCH B",
-      "shortTeam": "CCHB"
+      "team": "OXFORD HC SALT A",
+      "shortTeam": "HCSA"
     },
     {
       "leagueId": "4793",
