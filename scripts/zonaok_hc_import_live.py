@@ -66,9 +66,21 @@ def publish(kind,deadline):
     py('zonaok_skip_timestamp_only.py',deadline=deadline)
     if git('diff','--cached','--quiet',deadline=deadline,allowed=(0,1))==0:return 'no_change'
     git('commit','-m','ZonaOK HC Import Live: '+kind+' validated',deadline=deadline)
-    # Never overwrite concurrent changes or force-push. Preserve diagnostics on conflict.
-    git('push','origin','HEAD:main',deadline=deadline)
-    return 'published'
+    # Retry only as a fast-forward rebase; never force-push or overwrite concurrent work.
+    for attempt in range(1,4):
+        try:
+            git('push','origin','HEAD:main',deadline=deadline)
+            return 'published'
+        except StageError:
+            if attempt == 3:
+                raise
+            time.sleep(attempt * 2)
+            git('fetch','--deepen=50','origin','main',deadline=deadline)
+            rebased=git('rebase','origin/main',deadline=deadline,allowed=(0,1))
+            if rebased:
+                git('rebase','--abort',deadline=deadline,allowed=(0,1,128))
+                raise StageError('publish_conflict_preserved_for_next_tick')
+    raise StageError('publish_retry_exhausted')
 def stage(kind,work,deadline):
     if kind=='directe':
         cap=work/'directe.json';diag=work/'directe-report.json';merge=work/'directe-merge.json'
