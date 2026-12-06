@@ -86,12 +86,58 @@ function load(kind,force=false){
 }
 const catCache=new WeakMap();
 function catRows(raw){if(!catCache.has(raw))catCache.set(raw,raw.filter(isCat));return catCache.get(raw)}
-const agendaRows=(raw=[],mode=current)=>mode==='cat'?catRows(raw):[...(mode==='all'?catRows(raw):[]),...(cache.get('agenda')?.rows||[])];
+const cancelledStatus=/AJORNAT|APLAZADO|CANCEL|SUSPES|SUSPENDIDO|ANUL/;
+const liveStatus=/EN JOC|EN DIRECTE|(?:^| )LIVE(?: |$)|IN PROGRESS|PLAYING|DESCANS|PRIMERA PART|SEGONA PART|EN JUEGO|EN CURSO|DESCANSO|PRIMER TIEMPO|SEGUNDO TIEMPO/;
+const finalStatus=/(?:^| )(?:FINAL|FINALITZAT|FINALIZADO|ACABAT|TERMINAT|TERMINADO|FINISHED|FULL TIME)(?: |$)/;
+const validScore=r=>[r.homeScore,r.awayScore].every(v=>v!==null&&v!==undefined&&v!==''&&Number.isInteger(Number(v))&&Number(v)>=0);
+  function mergeHELive(rows,packet){
+    if(packet?.source!=='RFEP'||!Array.isArray(packet.rows))return rows;
+    const league=r=>String(r.leagueId||'').replace(/^HE:/,'');
+    const mid=r=>String(r.officialMatchId||r.matchId||'').replace(/^HE:/,'');
+    const id=r=>/^\d{3,10}$/.test(league(r))&&/^\d{3,10}$/.test(mid(r))?league(r)+'|'+mid(r):'';
+    const slot=r=>/^\d{3,10}$/.test(league(r))&&/^20\d\d-\d\d-\d\d$/.test(String(r.iso))&&/^\d{2}:\d{2}$/.test(String(r.time))&&norm(r.home)&&norm(r.away)?
+      [league(r),r.iso,r.time,norm(r.home),norm(r.away)].join('|'):'';
+    const ids=new Map(),slots=new Map(),agendaSlots=new Map();
+    const insert=(m,k,r)=>{if(k)m.set(k,m.has(k)?null:r)};
+    for(const r of packet.rows){if(!r)continue;insert(ids,id(r),r);insert(slots,slot(r),r);}
+    for(const r of rows)if(r?.federation==='HE')insert(agendaSlots,slot(r),r);
+    return rows.map(a=>{
+      if(a?.federation!=='HE')return a;
+      const aid=id(a),key=slot(a);
+      let r=aid?ids.get(aid):undefined;
+      if(aid&&ids.has(aid)&&!r)return a;
+      if(!r){
+        // No ID is not a license to guess: both sides must identify exactly
+        // one fixture by the league, date, kickoff and complete team names.
+        if(!key||agendaSlots.get(key)!==a)return a;
+        r=slots.get(key);
+        if(!r||(mid(a)&&mid(r)&&mid(a)!==mid(r))||(id(r)&&ids.get(id(r))!==r))return a;
+      }
+      if(a.iso!==r.iso||norm(a.home)!==norm(r.home)||norm(a.away)!==norm(r.away))return a;
+      const state=norm(r.status),final=finalStatus.test(state),playing=liveStatus.test(state);
+      if(!final&&!playing&&!cancelledStatus.test(state))return a;
+      if(!final&&(finalStatus.test(norm(a.status))||a.finalDetectedAt))return a;
+      const observed=r.scoreUpdatedAt||r.capturedAt||packet.capturedAt||'';
+      const previous=a.scoreCapturedAt||a.scoreUpdatedAt||'';
+      if(Number.isFinite(Date.parse(observed))&&Number.isFinite(Date.parse(previous))&&Date.parse(observed)<Date.parse(previous))return a;
+      return {...a,status:r.status,...(r.videoUrl?{videoUrl:r.videoUrl}:{}),...(validScore(r)?{homeScore:Number(r.homeScore),awayScore:Number(r.awayScore),scoreSource:'HE directe',scoreCapturedAt:observed}:{})};
+    });
+  }
+  function mergeHEPublished(rows,results,live){
+    if(results?.source==='RFEP'&&Array.isArray(results.rows)){
+      rows=mergeHELive(rows,{...results,rows:[...results.rows,...(Array.isArray(results.finalsSenseId)?results.finalsSenseId:[])]});
+    }
+    return mergeHELive(rows,live);
+  }
+
+let mergedHECache=null;
+function heRows(){const agenda=cache.get('agenda'),results=cache.get('resultats'),live=cache.get('directe');if(mergedHECache?.agenda===agenda&&mergedHECache?.results===results&&mergedHECache?.live===live)return mergedHECache.rows;const rows=mergeHEPublished(agenda?.rows||[],results,live);mergedHECache={agenda,results,live,rows};return rows;}
+const agendaRows=(raw=[],mode=current)=>mode==='cat'?catRows(raw):[...(mode==='all'?catRows(raw):[]),...heRows()];
 const standings=(raw={},mode=current)=>({...Object.fromEntries(mode==='esp'?[]:Object.entries(raw).filter(([,g])=>isCat(g))),...(mode==='cat'?{}:cache.get('classificacions')?.competitions||{})});
 function heActaKey(r){const lid=String(r?.leagueId||r?.league||'').replace(/^HE:/,''),mid=String(r?.officialMatchId||r?.matchId||r?.id||'').replace(/^HE:/,'');return /^\d{3,10}$/.test(lid)&&/^\d{3,10}$/.test(mid)?lid+'|'+mid:'';}
 let actaPacket=null,actaKeys=new Set();
 function hasActa(r){if(!he(r))return false;const p=cache.get('actes-parcials');if(p!==actaPacket){actaPacket=p;actaKeys=new Set((p?.rows||[]).filter(a=>a.summaryRowCount>0||a.officialValidated===true).map(heActaKey).filter(Boolean));}const k=heActaKey(r);return !!k&&actaKeys.has(k);}
-function ready(force=false){return current==='cat'?Promise.resolve([]):Promise.all([load('agenda',force),load('classificacions',force),load('actes-parcials',force)])}
+function ready(force=false){return current==='cat'?Promise.resolve([]):Promise.all([load('agenda',force),load('classificacions',force),load('actes-parcials',force),load('resultats',force),load('directe',force)])}
 function announce(){
  if(!notice)return;
  const p=cache.get('agenda'),s=cache.get('classificacions'),missing=failures.has('agenda')||failures.has('classificacions');
@@ -141,7 +187,7 @@ function markMatch(node,row,top,date){
  if(date)markFederation(node,row,date);
 }
 
-const api={hiddenCompetition,filterPacket,federationCode,markFederation,markMatch,hasActa,get mode(){return current},load,ready,refresh,agendaRows,standings,isState,isCat,he,allowRow,fixtureRows,standingsPacket,teamAllowed,clubAllowed,get(kind){return cache.get(kind)},failed:k=>failures.has(k)};
+const api={hiddenCompetition,filterPacket,federationCode,markFederation,markMatch,hasActa,get mode(){return current},load,ready,refresh,agendaRows,heRows,mergeHEPublished,standings,isState,isCat,he,allowRow,fixtureRows,standingsPacket,teamAllowed,clubAllowed,get(kind){return cache.get(kind)},failed:k=>failures.has(k)};
 window.ZonaOKFederacions=api;
 if(typeof module!=='undefined'&&module.exports){module.exports=api;return}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
