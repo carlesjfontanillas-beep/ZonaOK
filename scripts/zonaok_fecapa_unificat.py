@@ -845,7 +845,7 @@ def base_fixture_key(row):
     return (row.get('iso'),row.get('time'),norm(row.get('home')),norm(row.get('away')))
 
 
-def base_calendar_targets(rows,now):
+def base_calendar_targets(rows,now,standings=None,days=1):
     """Only existing, overdue fixtures; infer a league solely from an exact,
     unique competition-to-official-ID relation in the published catalog."""
     local=now.astimezone(ZoneInfo('Europe/Madrid'))
@@ -854,14 +854,26 @@ def base_calendar_targets(rows,now):
         lid=clean(r.get('leagueId'));mid=clean(r.get('matchId'))
         if lid and mid and base_category(r.get('competition')):
             by_comp.setdefault(norm(r.get('competition')),set()).add(lid)
+    # Exact official standings group + both teams can identify a missing liga
+    # without guessing or treating the route itself as fixture evidence.
+    groups=(standings or {}).get('competitions',{})
+    known_groups={}
+    for g in groups.values():
+        lid=clean(g.get('leagueId'))
+        if not re.fullmatch(r'\d{4,6}',lid) or not base_category(g.get('name')):continue
+        known_groups.setdefault(norm(g.get('name')),[]).append((lid,{norm(t.get('team')) for t in g.get('standings',[])}))
     pending={}
     for r in rows:
         if not base_category(r.get('competition')) or score_tuple(r):continue
         if re.search(r'AJORN|APLAZ|SUSP|CANCEL|ANUL|EN JOC|EN DIRECT|LIVE|PLAYING',norm(r.get('status'))):continue
         try:kickoff=datetime.strptime(r['iso']+' '+r['time'],'%Y-%m-%d %H:%M').replace(tzinfo=ZoneInfo('Europe/Madrid'))
         except (KeyError,ValueError,TypeError):continue
-        if kickoff.date() not in (local.date(),local.date()-timedelta(days=1)) or local-kickoff<timedelta(minutes=150):continue
-        lids=by_comp.get(norm(r.get('competition')),set())
+        if not local.date()-timedelta(days=days)<=kickoff.date()<=local.date() or local-kickoff<timedelta(minutes=150):continue
+        name=norm(r.get('competition'))
+        lids=by_comp.get(name,set())
+        if not lids:
+            teams={norm(r.get('home')),norm(r.get('away'))}
+            lids={lid for lid,members in known_groups.get(name,[]) if len(teams)==2 and teams<=members}
         lid=clean(r.get('leagueId'))
         if lid and lids and lid not in lids:continue
         if not lid:
@@ -901,13 +913,24 @@ async def collect_base_calendar_fallback(ctx,diagnostic):
     Never block a valid general/territorial capture on a calendar error."""
     rows=load_unified(CANONICAL)['matches']
     now=datetime.now(ZoneInfo('Europe/Madrid'))
-    targets=base_calendar_targets(rows,now)
+    try:standings=json.loads(Path('zonaok-classificacions.json').read_text(encoding='utf-8'))
+    except (OSError,ValueError):standings={}
+    targets=base_calendar_targets(rows,now,standings,days=7)
     ids=sorted(targets,key=lambda k:(-len(targets[k]),int(k)))
     if not ids:return []
     # Rotate through all candidate leagues, with at most four requests per
     # cycle. A persistent failure cannot monopolise the calendar scan.
-    offset=(int(now.timestamp())//300*4)%len(ids)
-    selected=(ids+ids)[offset:offset+min(4,len(ids))]
+    # Prioritize the territories whose sidebar did not provide coverage, but
+    # keep rotation within the priority set and reserve one slot for others.
+    regions=set(diagnostic.get('territoriesNeedingRecovery',[]))
+    priority=[lid for lid in ids if any(re.search(r'\\b'+region+r'\\b',norm(r.get('competition'))) for region in regions for r in targets[lid])]
+    others=[lid for lid in ids if lid not in priority]
+    def rotate(pool,n):
+        if not pool:return []
+        offset=(int(now.timestamp())//600*max(n,1))%len(pool)
+        return (pool+pool)[offset:offset+min(n,len(pool))]
+    selected=rotate(priority,3 if others else 4)
+    selected+=rotate(others,4-len(selected))
     reports={}
     async def read_one(lid):
         page=await ctx.new_page()
@@ -970,6 +993,9 @@ def sidebar_capture(probe, previous=frozenset()):
         return [],'unverified_or_empty'
     rows=probe.get('rows',[])
     if not rows:return [],'unverified_or_empty'
+    # A regional tab showing exclusively state-league rows is not evidence
+    # of regional navigation. Do not mix those rows into HC territory counts.
+    if all(state_competition(r.get('competition')) for r in rows):return [],'unverified_or_empty'
     if probe['counts'].get('territoryMatched'):
         return rows,'verified'
     if previous and sidebar_fixture_signature(probe)!=previous:
@@ -1139,12 +1165,15 @@ async def collect_directe(ctx,args,diagnostic):
         rows=[r for r in rows if direct_live_window(r,now)]
         diagnostic['selectionWindow']['accepted']=len(rows)
         diagnostic['selectionWindow']['acceptedWithScores']=sum(score_tuple(r) for r in rows)
+        diagnostic['territoriesNeedingRecovery']=[k for k in ('BARCELONA','LLEIDA','TARRAGONA','GIRONA') if territories.get(k,{}).get('status')!='verified']
+        require_directe_access(diagnostic)
         try:
             # Keep the primary capture intact; calendar fallback only fills
             # unresolved exact fixtures and is never allowed to replace a score.
             rows.extend(await asyncio.wait_for(collect_base_calendar_fallback(ctx,diagnostic),timeout=35))
         except Exception as exc:
             diagnostic['warnings'].append('Calendaris base: '+type(exc).__name__)
+        require_directe_access(diagnostic)
         diagnostic['territories']=territories
         diagnostic['counts']['territoriesVerified']=sum(x['status']=='verified' for x in territories.values())
         diagnostic['counts']['territorialRows']=sum(x.get('exported',0) for k,x in territories.items() if k!='GENERAL')

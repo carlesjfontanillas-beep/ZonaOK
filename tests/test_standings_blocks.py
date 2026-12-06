@@ -17,4 +17,10 @@ class Blocks(unittest.TestCase):
         with patch('zonaok_classificacions_auto.read_league',new_callable=AsyncMock) as read:
             self.assertIsNone(asyncio.run(bounded_league(None,'4774',1,time.monotonic())))
             read.assert_not_called()
+    def test_explicit_live_targets_include_yesterday(self):
+        from types import SimpleNamespace
+        from zonaok_classificacions_auto import select_live_targets
+        with patch('zonaok_live_finals.read_targets',return_value={'4784':{'JUVENIL OR 6'},'4786':None,'4774':None}) as read:
+            self.assertEqual(select_live_targets(SimpleNamespace(include_yesterday=True,league_ids='4786,4784',limit=1)),{'4786':None})
+            read.assert_called_once_with(include_yesterday=True)
 if __name__=='__main__':unittest.main()

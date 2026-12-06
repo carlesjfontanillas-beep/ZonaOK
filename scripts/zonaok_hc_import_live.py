@@ -18,7 +18,7 @@ FILES={
  'directe':COMMON+['imports/directe-incidencies.json'],
  'incidencies':['zonaok-live-idp.json','zonaok-live-incidents.json'],
  'actes':COMMON+['imports/actes-live-state.json','imports/jugadors-master.json.gz','imports/jugadors-maintenance-state.json'],
- 'classificacions':['zonaok-classificacions.json','zonaok-equivalencies.json'],
+ 'classificacions':['zonaok-classificacions.json','zonaok-equivalencies-equips.json'],
 }
 BOUNDS={'directe':(150,240),'incidencies':(80,180),'actes':(150,270),'classificacions':(80,180)}
 def utc():return datetime.now(timezone.utc)
@@ -79,7 +79,7 @@ def stage(kind,work,deadline):
         py('zonaok_fecapa_unificat.py','validate','--output',CAT,deadline=deadline)
         py('zonaok_deduplicar_partits.py','--report',work/'dedup.json',deadline=deadline)
         Path('imports/directe-incidencies.json').write_bytes(merge.read_bytes())
-        return {'captureRows':len(packet.get('rows',[])),'counts':d.get('counts',{}),'selection':d.get('selectionWindow',{}),'territories':d.get('territories',{}),'warnings':d.get('warnings',[]),'merge':read(merge)}
+        return {'captureRows':len(packet.get('rows',[])),'counts':d.get('counts',{}),'selection':d.get('selectionWindow',{}),'territories':d.get('territories',{}),'warnings':d.get('warnings',[]),'calendarRecovery':d.get('baseCalendarFallback',{}),'merge':read(merge)}
     if kind=='incidencies':
         selection=work/'nc.json';packet=work/'nc-incidencies.json'
         py('zonaok_push_live_incidents.py','candidates','--input',CAT,'--output',selection,deadline=deadline)
@@ -110,12 +110,14 @@ def stage(kind,work,deadline):
         selected=targets(read(CAT),read(STAND),utc(),include_yesterday=True)
         if not selected:return {'skipped':'no_stale_final_groups'}
         seconds=max(15,min(120,int(deadline-time.monotonic())-35))
-        rc=py('zonaok_classificacions_auto.py','collect','--scope','live','--offset','0','--limit','20','--league-ids',','.join(selected),'--budget-seconds',str(seconds),'--existing',STAND,'--capture',cap,'--report',diag,deadline=deadline,web=True,allowed=(0,2))
+        rc=py('zonaok_classificacions_auto.py','collect','--scope','live','--include-yesterday','--offset','0','--limit','20','--league-ids',','.join(selected),'--budget-seconds',str(seconds),'--existing',STAND,'--capture',cap,'--report',diag,deadline=deadline,web=True,allowed=(0,2))
         d=read(diag);packet=read(cap);groups=packet.get('packet',packet).get('competitions',{})
-        if not groups:raise StageError('standings_no_verified_groups')
+        if not groups:
+            if not d.get('selection',{}).get('selectedLeagueIds') and not targets(read(CAT),read(STAND),utc(),include_yesterday=True):return {'skipped':'targets_already_current'}
+            raise StageError('standings_no_verified_groups: '+json.dumps({'selection':d.get('selection'),'failed':d.get('failed'),'blocked':d.get('blocked'),'unattempted':d.get('unattemptedLeagueIds')},ensure_ascii=False)[:1200])
         py('zonaok_classificacions_auto.py','merge','--capture',cap,'--existing',STAND,'--output',STAND,'--report',work/'standings-merge.json',deadline=deadline)
         py('zonaok_equivalencies.py','--standings',STAND,deadline=deadline)
-        return {'selected':len(selected),'groups':len(groups),'partial':bool(rc or d.get('failed')),'stats':d.get('stats',{}),'failed':d.get('failed',[])}
+        return {'selected':len(selected),'groups':len(groups),'partial':bool(rc or d.get('failed') or d.get('unattemptedLeagueIds') or d.get('blocked')),'stats':d.get('stats',{}),'failed':d.get('failed',[])}
     raise StageError('unknown_stage')
 def main():
     parser=argparse.ArgumentParser()
@@ -163,7 +165,7 @@ def main():
                     report['results'].append({'kind':kind,'status':'partial' if partial else 'verified','seconds':seconds,'publication':publication,**result})
                     due,_=schedule(read(CAT),read(STAND),utc(),live_only)
                 except (StageError,ValueError,OSError) as exc:
-                    report['results'].append({'kind':kind,'status':'failed','error':str(exc)[:300]})
+                    report['results'].append({'kind':kind,'status':'failed','error':str(exc)[:1400]})
                     failure=True
                     # A blocked or failed official capture is not authorization to try another access route.
                     break

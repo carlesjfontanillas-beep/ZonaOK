@@ -666,11 +666,22 @@ async def collect(args) -> dict:
             "diagnostic":diag}
 
 
+def select_live_targets(args):
+    from zonaok_live_finals import read_targets
+    target_map=read_targets(include_yesterday=getattr(args,'include_yesterday',False))
+    explicit=getattr(args,'league_ids','')
+    if explicit:
+        ids=list(dict.fromkeys(explicit.split(',')))
+        if not all(re.fullmatch(r'\d{4,6}',v) for v in ids):raise ValueError('invalid league list')
+        target_map={lid:target_map[lid] for lid in ids if lid in target_map}
+    else:target_map=dict(sorted(target_map.items(),key=lambda kv:int(kv[0])))
+    limit=getattr(args,'limit',0)
+    return dict(list(target_map.items())[:limit]) if limit else target_map
+
 async def collect_live(args,existing_groups,diag,deadline):
     from playwright.async_api import async_playwright
-    from zonaok_live_finals import read_targets
-    targets=read_targets()
-    ids=sorted(targets,key=int)
+    targets=select_live_targets(args)
+    ids=list(targets)
     diag['selection']={'scope':'live','selectedLeagueIds':ids}
     data={}
     if ids:
@@ -684,7 +695,8 @@ async def collect_live(args,existing_groups,diag,deadline):
                     if outcome is None:break
                     groups,errors,warnings=outcome
                     if any(e in ('http_403','http_429','http_503') for e in errors):
-                        diag['blocked']=True;break
+                        diag['blocked']=True
+                        diag['failed'].append({'leagueId':league,'error':'Access denied','details':errors});break
                     names=targets[league]
                     selected=[g for g in groups if names is None or norm(g.get('name')) in names]
                     missing=(names or set())-{norm(g.get('name')) for g in selected}
@@ -825,6 +837,7 @@ def main() -> int:
     a.add_argument("--offset",type=int,default=0,help="Només full: saltar les primeres N lligues")
     a.add_argument("--limit",type=int,default=20,help="0 per comprovar totes les lligues descobertes")
     a.add_argument('--league-ids',default='')
+    a.add_argument('--include-yesterday',action='store_true',help='Incloure finals del dia anterior encara pendents de classificació')
     a.add_argument('--budget-seconds',type=int,default=240)
     a.add_argument("--capture",default="captura-classificacions.json")
     a.add_argument("--report",default="diagnostic-classificacions.json")
