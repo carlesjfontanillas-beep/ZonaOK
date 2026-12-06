@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-06T12:28:34Z",
+  "generatedAt": "2026-12-06T12:52:41Z",
   "source": "FECAPA-PLAYWRIGHT",
   "fixtures": [
     {
@@ -59071,6 +59071,15 @@
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar&partido=150688"
     },
     {
+      "league": "4782",
+      "id": "151003",
+      "iso": "2026-12-06",
+      "time": "12:15",
+      "home": "HOQUEI BANYOLES",
+      "away": "IGUALADA HC A",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=calendar&partido=151003"
+    },
+    {
       "league": "4785",
       "id": "150447",
       "iso": "2026-12-06",
@@ -59078,6 +59087,15 @@
       "home": "PONS LLEIDA D",
       "away": "CHP MARTORELL",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar&partido=150447"
+    },
+    {
+      "league": "4785",
+      "id": "150682",
+      "iso": "2026-12-06",
+      "time": "12:30",
+      "home": "GEIEG B",
+      "away": "CP JONQUERENC",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar&partido=150682"
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-06T12:51:05Z",
+  "publishedAt": "2026-12-06T12:52:41Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "agenda",
   "rows": [
@@ -161828,9 +161828,9 @@
       "venue": "PAVELLÓ DEL PLA DE L AMETLLER",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "151003",
+      "leagueId": "4782",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=calendar&partido=151003",
       "status": "FINAL",
       "round": "",
       "homeScore": 0,
@@ -161841,7 +161841,9 @@
       "directeUpdatedAt": "2026-12-06T12:51:04Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-06T12:51:04Z",
-      "finalDetectedAt": "2026-12-06T12:51:04Z"
+      "finalDetectedAt": "2026-12-06T12:51:04Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-06T12:52:11.489541+00:00"
     },
     {
       "iso": "2026-12-06",
@@ -161947,9 +161949,9 @@
       "venue": "PISTA THORO",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "150682",
+      "leagueId": "4785",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar&partido=150682",
       "status": "FINAL",
       "round": "",
       "homeScore": 8,
@@ -161960,7 +161962,9 @@
       "directeUpdatedAt": "2026-12-06T12:51:04Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-06T12:51:04Z",
-      "finalDetectedAt": "2026-12-06T12:51:04Z"
+      "finalDetectedAt": "2026-12-06T12:51:04Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-06T12:52:11.494844+00:00"
     },
     {
       "iso": "2026-12-06",
@@ -285412,7 +285416,7 @@
       "lastAgendaAt": "2026-11-27T06:12:13Z"
     }
   ],
-  "capturedAt": "2026-12-06T12:51:05Z",
+  "capturedAt": "2026-12-06T12:52:41Z",
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
     "BARÇA": "https://sidgad.cloud/fecapa/images/logos_clubes/234.png",
