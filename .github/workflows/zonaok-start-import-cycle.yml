@@ -1,0 +1,126 @@
+name: Zona OK - Iniciar NOU cicle Import
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '*/5 * * * *'
+      timezone: Europe/Madrid
+    - cron: '3,13,23,33,43,53 * * * *'
+      timezone: Europe/Madrid
+    - cron: '8,18,28,38,48,58 * * * *'
+      timezone: Europe/Madrid
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  iniciar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    concurrency:
+      group: zonaok-start-import-cycle
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: |
+            zonaok-tots-partits.json
+            esp/agenda.json
+            esp/auto-estat.json
+          sparse-checkout-cone-mode: false
+      - name: Consultar les agendes i iniciar els workflows
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CRON: ${{ github.event.schedule }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import re
+          import subprocess
+          import time
+          from datetime import datetime, timedelta
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+
+          madrid = ZoneInfo("Europe/Madrid")
+          excluded = re.compile(r"AJORN|APLAZ|SUSP|CANCEL|ANUL|HORARI PENDENT", re.I)
+          push_slot = "*/5 * * * *"
+          hc_slot = "3,13,23,33,43,53 * * * *"
+          he_slot = "8,18,28,38,48,58 * * * *"
+
+          def in_window(path, key, now):
+              rows = json.loads(Path(path).read_text(encoding="utf-8"))[key]
+              if not isinstance(rows, list) or not rows:
+                  raise ValueError(f"Agenda buida o invàlida: {path}")
+              for row in rows:
+                  hour = row.get("time")
+                  if not hour or hour == "00:00" or excluded.search(str(row.get("status") or "")):
+                      continue
+                  if row.get("scheduleConfirmed") is False or row.get("dateProvisional") or row.get("timeProvisional"):
+                      continue
+                  try:
+                      start = datetime.strptime(f"{row.get('iso')} {hour}", "%Y-%m-%d %H:%M").replace(tzinfo=madrid)
+                  except ValueError:
+                      continue
+                  if start - timedelta(hours=1) <= now <= start + timedelta(minutes=165):
+                      return True
+              return False
+
+          def dispatch(workflow, inputs):
+              runs_url = f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/workflows/{workflow}/runs"
+              for status in ("queued", "in_progress", "pending", "requested", "waiting"):
+                  response = subprocess.check_output(
+                      ["gh", "api", f"{runs_url}?branch=main&status={status}&per_page=1"], text=True
+                  )
+                  if json.loads(response)["workflow_runs"]:
+                      print(f"{workflow}: ja té una execució activa o pendent", flush=True)
+                      return False
+              command = ["gh", "workflow", "run", workflow, "--repo", os.environ["GITHUB_REPOSITORY"], "--ref", "main"]
+              for key, value in inputs.items():
+                  command.extend(["-f", f"{key}={value}"])
+              subprocess.run(command, check=True)
+              print(f"{workflow}: execució sol·licitada", flush=True)
+              return True
+
+          cron = os.environ.get("CRON", "")
+          now = datetime.now(madrid)
+          active = {}
+          errors = []
+          for sport, path, key in (
+              ("HC", "zonaok-tots-partits.json", "matches"),
+              ("HE", "esp/agenda.json", "rows"),
+          ):
+              try:
+                  active[sport] = in_window(path, key, now)
+                  if sport == "HE":
+                      he_state = json.loads(Path("esp/auto-estat.json").read_text(encoding="utf-8"))
+                      active[sport] = active[sport] and not he_state.get("accessHold")
+              except (OSError, ValueError, KeyError) as error:
+                  active[sport] = False
+                  errors.append(f"{sport}: {error}")
+              print(f"{sport}: finestra {'oberta' if active[sport] else 'tancada'}", flush=True)
+
+          def start(workflow, inputs):
+              try:
+                  return dispatch(workflow, inputs)
+              except subprocess.CalledProcessError:
+                  errors.append(f"No s'ha pogut iniciar {workflow}")
+                  return False
+
+          if cron in ("", push_slot) and any(active.values()):
+              start("zonaok-push-events.yml", {"test_scenario": "scheduled_now", "event_source": "directe"})
+          hc_started = False
+          if cron in ("", hc_slot) and active["HC"]:
+              hc_started = start("zonaok-hc-import-live.yml", {"mode": "tick", "publish": "true"})
+          if cron in ("", he_slot) and active["HE"]:
+              if hc_started:
+                  time.sleep(300)
+              start("zonaok-he-auto.yml", {"mode": "tick", "confirm_access_restored": "false"})
+          if errors:
+              raise SystemExit("\n".join(errors))
+          PY

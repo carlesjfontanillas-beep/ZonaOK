@@ -39,10 +39,6 @@ on:
         type: choice
         options: [directe, agenda]
         default: directe
-  schedule:
-    # Poll every ten minutes; the schedule gate runs the full detector only near matches.
-    - cron: '*/5 * * * *'
-      timezone: Europe/Madrid
 
 permissions:
   contents: read
