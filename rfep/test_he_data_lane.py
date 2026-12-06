@@ -26,3 +26,18 @@ restored={"accessHold":False,"accessRestoredAt":(now+timedelta(minutes=1)).isofo
 assert not sync_access(dict(hold),restored)["accessHold"]
 assert not sync_access(dict(restored),hold)["accessHold"]
 print("HE post-match lane tests passed")
+
+# A fresh timestamp/fingerprint alone must not certify a stale official table.
+fixture={"leagueId":"3568","matchId":"77777","iso":"2026-12-06","time":"15:30","status":"FINAL","home":"TEAM A","away":"TEAM B","homeScore":1,"awayScore":0,"finalDetectedAt":(now-timedelta(minutes=20)).isoformat()}
+stale={"leagueId":"3568","standings":[{"team":"TEAM A","played":"0","gf":"0","ga":"0"},{"team":"TEAM B","played":"0","gf":"0","ga":"0"}]}
+recovery={n:{"rows":[]} for n in ("agenda","directe","actes","incidencies","resultats")}
+recovery["resultats"]["rows"]=[fixture]
+recovery["classificacions"]={"competitions":{"test":stale}}
+s=new_state({})
+s["standingsFingerprints"]["3568"]=fingerprint([fixture])
+assert stale_standings_leagues(recovery,now)=={"3568"}
+plan_postmatch(recovery,s,now)
+assert "standings:3568" in s["pending"]
+assert next_task(s)[0]=="standings:3568"
+stale["standings"]=[{"team":"TEAM A","played":"1","gf":"1","ga":"0"},{"team":"TEAM B","played":"1","gf":"0","ga":"1"}]
+assert not stale_standings_leagues(recovery,now)

@@ -1,5 +1,9 @@
 name: "ZonaOK - HE Dades"
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/zonaok-he-data.yml'
   workflow_dispatch:
 permissions:
   contents: write

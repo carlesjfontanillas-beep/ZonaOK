@@ -11,6 +11,7 @@ DATA_LANE=os.environ.get('ZONAOK_HE_DATA_LANE')=='1'
 STATE=ROOT/('auto-estat-dades.json' if DATA_LANE else 'auto-estat.json')
 DOCS=('agenda','resultats','directe','actes','incidencies','actes-parcials','clubs','classificacions','plantilles','jugadors-parcial','estadistiques','fitxes')
 STAMP=datetime.now(timezone.utc).isoformat()
+class StandingsNotReady(ValueError):pass
 def read(n): 
     d=json.loads((ROOT/(n+'.json')).read_text(encoding='utf-8'));assert d['source']=='RFEP',n;return d
 def write(n,d):
@@ -389,6 +390,8 @@ async def capture(d,s,task):
                 assert key(v['leagueId'])==lid
                 v['standings']=[r for r in v['standings'] if norm(r['team'])!='DESCANSO']
                 v.update(name=competition(d,lid),competition=competition(d,lid),category=competition(d,lid))
+                deficits=standings_deficits(v,standings_finals(d),lid)
+                if deficits:raise StandingsNotReady('Official standings not yet reflecting known finals: '+json.dumps(deficits,ensure_ascii=False))
                 groups[k]=v
             d['classificacions']={**d['classificacions'],'capturedAt':STAMP,'competitions':groups}
             merge_rows(d,'clubs',[{**old[norm(r['team'])],**{k:v for k,v in sel(r,'team teamId teamLogo shortTeam').items() if v},'leagueId':lid} for r in cl],clubkey)
@@ -597,6 +600,9 @@ async def run():
                     if isinstance(e,TimeoutError):s.setdefault('captureDurations',{}).pop(task['kind'],None)
                     if pilot.blocked:
                         s.update(accessHold=True,holdReason='http-denied',deniedResponses=pilot.blocked,holdAt=STAMP)
+                    elif isinstance(e,StandingsNotReady):
+                        task.update(attempts=0,retryAfter=(datetime.now(timezone.utc)+timedelta(minutes=3)).isoformat())
+                        print('::warning::Classificacio pendent de la federacio; es conserva la cua',flush=True)
                     elif task['attempts']>=MAX_ATTEMPTS:
                         s['failed']=(s['failed']+[{'task':k,'error':str(e)[:200] or type(e).__name__,'at':STAMP}])[-250:]
                         s['pending'].pop(k,None)

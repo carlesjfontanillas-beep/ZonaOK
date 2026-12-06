@@ -94,6 +94,44 @@ def recent(row, day, days):
     except (ValueError, KeyError, TypeError):
         return False
 
+def standings_deficits(group, fixtures, lid):
+    """Compare official standings with the minimum proven by unique official finals."""
+    def team_name(v):
+        import unicodedata
+        return re.sub(r'[^A-Z0-9]+',' ',''.join(c for c in unicodedata.normalize('NFD',str(v or '')) if unicodedata.category(c)!='Mn').upper()).strip()
+    teams={team_name(t.get('team')):t for t in group.get('standings',[])}
+    totals={};seen=set()
+    for r in fixtures:
+        if key(r.get('leagueId'))!=lid or not FINAL.search(key(r.get('status'))) or not scores(r):continue
+        h,a=team_name(r.get('home')),team_name(r.get('away'))
+        if h not in teams or a not in teams or h==a:continue
+        ident=(key(r.get('matchId')) or (r.get('iso'),r.get('time'),h,a))
+        if ident in seen:continue
+        seen.add(ident)
+        for t,gf,ga in ((h,r['homeScore'],r['awayScore']),(a,r['awayScore'],r['homeScore'])):
+            v=totals.setdefault(t,[0,0,0]);v[0]+=1;v[1]+=gf;v[2]+=ga
+    deficits=[]
+    for t,expected in totals.items():
+        try:actual=[int(teams[t][k]) for k in ('played','gf','ga')]
+        except (ValueError,TypeError,KeyError):continue
+        if any(a<b for a,b in zip(actual,expected)):deficits.append({'team':t,'actual':actual,'minimum':expected})
+    return deficits
+
+def standings_finals(docs):
+    # The official agenda contains the earlier season results even if the
+    # dedicated results archive is still being recovered.
+    rows={}
+    for name in ('agenda','resultats'):
+        for r in docs.get(name,{}).get('rows',[]):
+            if key(r.get('matchId')).isdigit() and FINAL.search(key(r.get('status'))) and scores(r):
+                rows[match_key(r)]=r
+    return list(rows.values())
+
+def stale_standings_leagues(docs,now):
+    fixtures=standings_finals(docs)
+    recent_leagues={key(r.get('leagueId')) for r in docs.get('resultats',{}).get('rows',[]) if FINAL.search(key(r.get('status'))) and scores(r) and recent(r,now.astimezone(MADRID).date(),1)}
+    return {key(g.get('leagueId')) for g in docs.get('classificacions',{}).get('competitions',{}).values() if key(g.get('leagueId')) in ACTIVE_REGULAR and key(g.get('leagueId')) in recent_leagues and standings_deficits(g,fixtures,key(g.get('leagueId')))}
+
 def standings_due(results, state, now):
     """Return active league groups with a recent final and a changed result set."""
     day = now.astimezone(MADRID).date()
@@ -142,7 +180,7 @@ def plan(mode,docs,state,now):
         for f in ([] if force else reversed(state.get('failed',[]))):
             if f.get('task')!=k:continue
             try:
-                cooldown=timedelta(minutes=3) if kind in ('live','live-acta') else timedelta(hours=6)
+                cooldown=timedelta(minutes=3) if kind in ('live','live-acta','standings') else timedelta(hours=6)
                 if now-datetime.fromisoformat(f['at'])<cooldown:return
             except (ValueError,TypeError,KeyError):return
             break
@@ -174,7 +212,7 @@ def plan(mode,docs,state,now):
         for ident in sorted(live_incidence_targets(live,now,state.get('liveIncidenceFinals',{}))):
             add('live-acta',ident)
     elif mode=='classificacions-live':
-        for l in standings_due(results,state,now):add('standings',l)
+        for l in sorted(set(standings_due(results,state,now))|stale_standings_leagues(docs,now)):add('standings',l)
     elif mode=='stats-live':
         for l in ACTIVE_LEAGUES:
             if any(recent(r,now.date(),2) and covered(r) for r in byleague[l]) and state['statsFingerprints'].get(l)!=fingerprint(byleague[l]):add('stats',l)
@@ -256,10 +294,11 @@ def plan_postmatch(docs,state,now):
     known=set(state['pending'])
     recent=[r for r in docs['resultats']['rows'] if recent_postmatch(r,now)]
     ids={match_key(r) for r in recent}
-    leagues={key(r['leagueId']) for r in recent}
+    leagues={key(r['leagueId']) for r in recent}|stale_standings_leagues(docs,now)
     if recent:
-        for mode in ('flash','classificacions-live','stats-live'):
+        for mode in ('flash','stats-live'):
             plan(mode,docs,state,now)
+    if leagues:plan('classificacions-live',docs,state,now)
     state['pending']={k:v for k,v in state['pending'].items()
         if v['kind'] in POSTMATCH_KINDS and (k in known
             or (v['kind']=='acta' and v['id'] in ids)
@@ -268,5 +307,9 @@ def plan_postmatch(docs,state,now):
 
 def next_task(state):
     if state.get('accessHold'):return None
-    candidates=[(k,v) for k,v in state['pending'].items() if v['attempts']<MAX_ATTEMPTS and task_enabled(v['kind'],v['id'])]
-    return min(candidates,key=lambda kv:((1.5 if kv[1]['kind']=='calendar' and kv[1].get('recoverLive') else PRIORITY[kv[1]['kind']]),kv[1]['attempts'],kv[1]['queuedAt'],kv[0])) if candidates else None
+    now=datetime.now(MADRID)
+    def ready(v):
+        try:return not v.get('retryAfter') or now>=datetime.fromisoformat(v['retryAfter'])
+        except (ValueError,TypeError):return False
+    candidates=[(k,v) for k,v in state['pending'].items() if v['attempts']<MAX_ATTEMPTS and task_enabled(v['kind'],v['id']) and ready(v)]
+    return min(candidates,key=lambda kv:((1.5 if kv[1]['kind']=='calendar' and kv[1].get('recoverLive') else 1.8 if kv[1]['kind']=='standings' else PRIORITY[kv[1]['kind']]),kv[1]['attempts'],kv[1]['queuedAt'],kv[0])) if candidates else None

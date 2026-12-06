@@ -97,8 +97,7 @@ jobs:
           if os.environ.get('ZONAOK_URGENT_LIVE')=='1':
               now=datetime.now(timezone.utc)
               catalog=json.load(open('zonaok-tots-partits.json'))
-              catalog['matches']=[r for r in catalog['matches'] if just_finished(r,now)]
-              ids=targets(catalog,json.load(open('zonaok-classificacions.json')),now)
+              ids=targets(catalog,json.load(open('zonaok-classificacions.json')),now,include_yesterday=True)
               run=bool(ids)
           else:
               ids={}

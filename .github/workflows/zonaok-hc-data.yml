@@ -13,8 +13,6 @@ jobs:
     with:
       match_cycle_only: true
   classificacions:
-    needs: actes
-    if: ${{ always() && !cancelled() }}
     uses: ./.github/workflows/zonaok-classificacions-auto.yml
     with:
       scope: live

@@ -278,24 +278,23 @@ def main():
     windows["hc_data"] = False
     windows["he_data"] = False
     if not Path(".github/zonaok-directe-only").exists():
-        if windows["hc"]:
-            try:
-                from zonaok_live_finals import just_finished, recent_acta_final, targets as standings_targets
-                catalog = document("zonaok-tots-partits.json")
-                recent = [row for row in catalog["matches"] if just_finished(row, now)]
-                windows["hc_data"] = bool(any(recent_acta_final(r,now) and r.get("actaState")!="available" for r in recent) or standings_targets({**catalog,"matches":recent},document("zonaok-classificacions.json"),now))
-            except (OSError, ValueError, KeyError, TypeError, ImportError) as error:
-                print(f"::warning::HC Dades: no es pot planificar: {error}",flush=True)
-        if windows["he"]:
-            try:
-                from sys import path as module_path
-                module_path.insert(0,"rfep")
-                from auto_he_plan import recent_postmatch
-                data_state = Path("esp/auto-estat-dades.json")
-                queued = document(data_state).get("pending",{}) if data_state.exists() else {}
-                windows["he_data"] = bool(queued or any(recent_postmatch(r,now) for r in read_rows("esp/resultats.json","rows")))
-            except (OSError, ValueError, KeyError, TypeError, ImportError) as error:
-                print(f"::warning::HE Dades: no es pot planificar: {error}",flush=True)
+        try:
+            from zonaok_live_finals import just_finished, recent_acta_final, targets as standings_targets
+            catalog = document("zonaok-tots-partits.json")
+            recent = [row for row in catalog["matches"] if just_finished(row, now)]
+            windows["hc_data"] = bool((windows["hc"] and any(recent_acta_final(r,now) and r.get("actaState")!="available" for r in recent)) or standings_targets(catalog,document("zonaok-classificacions.json"),now,include_yesterday=True))
+        except (OSError, ValueError, KeyError, TypeError, ImportError) as error:
+            print(f"::warning::HC Dades: no es pot planificar: {error}",flush=True)
+        try:
+            from sys import path as module_path
+            module_path.insert(0,"rfep")
+            from auto_he_plan import recent_postmatch, stale_standings_leagues
+            data_state = Path("esp/auto-estat-dades.json")
+            state = document(data_state) if data_state.exists() else {}
+            docs={n:document("esp/"+n+".json") for n in ("agenda","resultats","classificacions")}
+            windows["he_data"] = not (state.get("accessHold") or document("esp/auto-estat.json").get("accessHold")) and bool(state.get("pending") or stale_standings_leagues(docs,now) or (windows["he"] and any(recent_postmatch(r,now) for r in docs["resultats"]["rows"])))
+        except (OSError, ValueError, KeyError, TypeError, ImportError) as error:
+            print(f"::warning::HE Dades: no es pot planificar: {error}",flush=True)
     report_freshness(windows, now)
     cron = os.environ.get("CRON", "")
     primary = SLOTS.get(cron) if args.mode == "coordinate" else None

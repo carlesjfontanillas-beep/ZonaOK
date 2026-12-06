@@ -46,6 +46,30 @@ def recent_acta_final(r,now):
     if re.search(r'EN JOC|EN DIRECTE|EN DIRECTO|LIVE|PLAYING|PRIMERA PART|SEGONA PART|DESCANS',norm(r.get('status'))):return False
     return all(type(r.get(k)) is int and r[k]>=0 for k in ('homeScore','awayScore'))
 
+def group_behind_results(group, fixtures):
+    """Known official finals establish minimum PJ/GF/GC, not recalculated standings."""
+    teams={norm(t.get('team')):t for t in group.get('standings',[]) if isinstance(t,dict)}
+    totals={}
+    seen=set()
+    for r in fixtures:
+        if not FINAL.search(norm(r.get('status'))) or norm(r.get('competition'))!=norm(group.get('name')):continue
+        if r.get('leagueId') and str(r['leagueId'])!=str(group.get('leagueId')):continue
+        home,away=norm(r.get('home')),norm(r.get('away'))
+        if home not in teams or away not in teams or home==away:continue
+        a,b=r.get('homeScore'),r.get('awayScore')
+        if type(a) is not int or type(b) is not int or min(a,b)<0:continue
+        ident=(r.get('iso'),r.get('time'),home,away)
+        if ident in seen:continue
+        seen.add(ident)
+        for t,gf,ga in ((home,a,b),(away,b,a)):
+            v=totals.setdefault(t,[0,0,0]);v[0]+=1;v[1]+=gf;v[2]+=ga
+    for team,expected in totals.items():
+        row=teams[team]
+        try:actual=[int(row[k]) for k in ('played','gf','ga')]
+        except (ValueError,TypeError,KeyError):continue
+        if any(a<b for a,b in zip(actual,expected)):return True
+    return False
+
 def targets(fixtures,standings,now=None,*,include_yesterday=False):
     now=now or datetime.now(timezone.utc)
     groups=standings.get('competitions',{})
@@ -71,7 +95,7 @@ def targets(fixtures,standings,now=None,*,include_yesterday=False):
             lid=next(iter(lids))
         if not re.fullmatch(r'\d{4,6}',lid):continue
         matching=exact or [(k,g) for k,g in groups.items() if isinstance(g,dict) and str(g.get('leagueId'))==lid]
-        if matching and all((stamp(g.get('standingsAt') or g.get('capturedAt')) or datetime.min.replace(tzinfo=timezone.utc))>=observed for _,g in matching):continue
+        if matching and all((stamp(g.get('standingsAt') or g.get('capturedAt')) or datetime.min.replace(tzinfo=timezone.utc))>=observed and not group_behind_results(g,fixtures.get('matches',[])) for _,g in matching):continue
         names={norm(g.get('name')) for _,g in exact if norm(g.get('name'))}
         if lid not in output:output[lid]=names or None
         elif output[lid] is not None:
