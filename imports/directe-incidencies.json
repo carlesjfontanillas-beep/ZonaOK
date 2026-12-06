@@ -1,28 +1,10 @@
 {
   "new": 0,
-  "updated": 0,
-  "unmatched": 2,
+  "updated": 2,
+  "unmatched": 1,
   "ambiguousOrInvalid": 0,
   "unchanged": 3,
   "unmatchedDetails": [
-    {
-      "reason": "no_unique_fixture",
-      "fecapa": {
-        "iso": "2026-12-06",
-        "time": "16:10",
-        "competition": "OK LIGA MASCULINA",
-        "home": "BAR",
-        "away": "NOIA",
-        "homeScore": 4,
-        "awayScore": 1,
-        "homeLogo": "",
-        "awayLogo": "",
-        "leagueId": "",
-        "matchId": "",
-        "status": "EN JOC"
-      },
-      "sameTimeCandidates": []
-    },
     {
       "reason": "no_unique_fixture",
       "fecapa": {
@@ -52,8 +34,19 @@
       ]
     }
   ],
-  "stateRegistered": 0,
-  "stateRegistrationDetails": [],
+  "stateRegistered": 1,
+  "stateRegistrationDetails": [
+    {
+      "iso": "2026-12-06",
+      "time": "16:10",
+      "competition": "OK LIGA MASCULINA",
+      "home": "BAR",
+      "away": "NOIA",
+      "homeScore": 4,
+      "awayScore": 1,
+      "identityPending": []
+    }
+  ],
   "legacyActes": 6579,
-  "resultsLast7Days": 530
+  "resultsLast7Days": 531
 }

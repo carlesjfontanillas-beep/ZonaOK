@@ -1,10 +1,10 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-06T16:33:54Z",
+  "publishedAt": "2026-12-06T17:05:27Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "resultats-7dies",
-  "agendaCount": 12228,
+  "agendaCount": 12229,
   "rows": [
     {
       "iso": "2026-11-29",
@@ -14011,6 +14011,37 @@
       "lastDirecteAt": "2026-12-06T16:26:04Z",
       "actaState": "available",
       "actaCheckedAt": "2026-12-06T16:03:46.416698+00:00"
+    },
+    {
+      "iso": "2026-12-06",
+      "time": "16:10",
+      "competition": "OK LIGA MASCULINA",
+      "home": "BAR",
+      "away": "NOIA",
+      "homeLogo": "",
+      "awayLogo": "",
+      "round": "JORNADA 7",
+      "venue": "",
+      "leagueId": "",
+      "matchId": "",
+      "homeScore": 4,
+      "awayScore": 1,
+      "status": "FINAL",
+      "actaUrl": "",
+      "stateFixtureSource": "FECAPA:En directe (competició estatal fora de l’Agenda)",
+      "stateIdentityCandidates": {
+        "home": [
+          "BARCA"
+        ],
+        "away": [
+          "CE NOIA FREIXENET"
+        ]
+      },
+      "finalDetectedAt": "2026-12-06T17:05:26Z",
+      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-06T17:05:26Z",
+      "directeUpdatedAt": "2026-12-06T17:05:26Z",
+      "lastDirecteAt": "2026-12-06T17:05:26Z"
     },
     {
       "iso": "2026-12-06",

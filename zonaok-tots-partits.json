@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-06T17:00:59Z",
+  "updatedAt": "2026-12-06T17:05:26Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-05T07:32:05Z",
@@ -314,14 +314,14 @@
       "unresolvedCount": 1
     },
     "directe": {
-      "capturedAt": "2026-12-06T17:00:58Z",
-      "mergedAt": "2026-12-06T17:00:59Z",
+      "capturedAt": "2026-12-06T17:05:26Z",
+      "mergedAt": "2026-12-06T17:05:26Z",
       "new": 0,
-      "updated": 0,
-      "unmatched": 2,
+      "updated": 2,
+      "unmatched": 1,
       "ambiguousOrInvalid": 0,
       "unchanged": 3,
-      "stateRegistered": 0
+      "stateRegistered": 1
     },
     "actes": {
       "capturedAt": "2026-11-27T06:07:13Z",
@@ -162503,6 +162503,37 @@
     },
     {
       "iso": "2026-12-06",
+      "time": "16:10",
+      "competition": "OK LIGA MASCULINA",
+      "home": "BAR",
+      "away": "NOIA",
+      "homeLogo": "",
+      "awayLogo": "",
+      "round": "JORNADA 7",
+      "venue": "",
+      "leagueId": "",
+      "matchId": "",
+      "homeScore": 4,
+      "awayScore": 1,
+      "status": "FINAL",
+      "actaUrl": "",
+      "stateFixtureSource": "FECAPA:En directe (competició estatal fora de l’Agenda)",
+      "stateIdentityCandidates": {
+        "home": [
+          "BARCA"
+        ],
+        "away": [
+          "CE NOIA FREIXENET"
+        ]
+      },
+      "finalDetectedAt": "2026-12-06T17:05:26Z",
+      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-06T17:05:26Z",
+      "directeUpdatedAt": "2026-12-06T17:05:26Z",
+      "lastDirecteAt": "2026-12-06T17:05:26Z"
+    },
+    {
+      "iso": "2026-12-06",
       "time": "16:15",
       "competition": "JUVENIL OR 10",
       "home": "REUS DEPORTIU C C",
@@ -162657,21 +162688,22 @@
       "matchId": "",
       "leagueId": "",
       "actaUrl": "",
-      "status": "",
+      "status": "EN JOC",
       "round": "",
-      "homeScore": null,
-      "awayScore": null,
+      "homeScore": 0,
+      "awayScore": 0,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "",
-      "scoreSource": "",
-      "directeUpdatedAt": "",
+      "scoreUpdatedAt": "2026-12-06T17:05:26Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-06T17:05:26Z",
       "lastAgendaAt": "2026-12-01T08:15:52Z",
       "agendaScheduleChange": {
         "previousIso": "2026-12-06",
         "previousTime": "20:00",
         "capturedAt": "2026-12-01T08:15:52Z",
         "proof": "unique-season-pair"
-      }
+      },
+      "lastDirecteAt": "2026-12-06T17:05:26Z"
     },
     {
       "iso": "2026-12-06",
@@ -285799,8 +285831,8 @@
     }
   ],
   "stats": {
-    "total": 12228,
-    "withScores": 6655,
+    "total": 12229,
+    "withScores": 6657,
     "withActaLinks": 6579,
     "verifiedActes": 6489
   },
