@@ -373,7 +373,14 @@ async def capture(d,s,task):
             events=summary_incidents(panel.get('text',''),fixture,[f['home'],f['away']],STAMP)
             modal=p.locator('.sidgad-match-modal:visible')
             assert await modal.count()==1
-            fouls=official_team_fouls(await modal.inner_text(),events,fixture)
+            modal_text=await modal.inner_text()
+            fouls=official_team_fouls(modal_text,events,fixture)
+            # Read the official header only, never the period labels in the incident list.
+            header=re.split(r'FICHA RESUMEN|ESTAD[IÍ]STICAS DEL PARTIDO|INCIDENCIAS',modal_text,maxsplit=1,flags=re.I)[0]
+            labels=[norm(v) for v in header.splitlines() if v.strip()]
+            periods=[int(x[1]) for v in labels if (x:=re.fullmatch(r'PERIODO\s+([1-9])',v))]
+            official_period=periods[0] if len(set(periods))==1 else None
+            at_break=any(v in ('DESCANSO','DESCANS','MEDIA PARTE','MITJA PART') for v in labels)
             # Live incidents are separate from validated final records.
             n='incidencies-directe'
             old=read(n) if (ROOT/(n+'.json')).exists() else {'source':'RFEP','rows':[]}
@@ -382,6 +389,12 @@ async def capture(d,s,task):
             snapshot={**previous,'leagueId':lid,'matchId':ref,'fixture':fixture,
                       'incidents':union_events(previous.get('incidents',[]),events),
                       'capturedAt':STAMP,'validated':True}
+            if official_period:
+                snapshot.update(officialPeriod=official_period,periodObservedAt=STAMP)
+            if at_break or (official_period and official_period>=2):
+                snapshot['halfTimeConfirmed']=True
+            if any(str(e.get('period','')).upper()=='P2' for e in events):
+                snapshot.update(halfTimeConfirmed=True,secondPartStarted=True)
             if set(fouls)=={'home','away'}:
                 snapshot.update(teamFouls=fouls,teamFoulsObservedAt=STAMP)
             if scores(f):

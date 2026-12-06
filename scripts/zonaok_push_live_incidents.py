@@ -421,7 +421,10 @@ async def capture_one(browser, match, *, season, started_ids):
         key = fixture.get("internalId") or (str(fixture.get("leagueId") or "") + "|" + str(fixture.get("matchId") or ""))
         final_labels = await modal.locator(".sidgad-modal-status:visible").all_inner_texts()
         finished = any(norm(label) in FINISHED for label in final_labels)
-        return {"fixture": fixture, "observedAt": captured, "startedNow": key in started_ids, "incidents": incidents, "teamFouls": parse_team_fouls(text), "matchStatus": "FINAL" if finished else "LIVE", **({"finalDetectedAt": captured} if finished else {})}
+        labels=[norm(label) for label in final_labels]
+        second=any(str(e.get("period","")).upper()=="P2" for e in incidents)
+        half=second or any(re.fullmatch(r"DESCANSO?|MITJA PART|MEDIA PARTE|PERIODE 2|PERIODO 2|SEGONA PART|SEGUNDA PARTE",label) for label in labels)
+        return {"fixture": fixture, "observedAt": captured, "startedNow": key in started_ids, "incidents": incidents, "teamFouls": parse_team_fouls(text), "matchStatus": "FINAL" if finished else "LIVE", **({"halfTimeConfirmed": True} if half else {}), **({"secondPartStarted": True} if second else {}), **({"finalDetectedAt": captured} if finished else {})}
     finally:
         if page is not original_page:
             await page.close()
