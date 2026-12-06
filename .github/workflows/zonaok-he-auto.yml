@@ -19,7 +19,8 @@ on:
         type: boolean
         default: false
   schedule:
-    - cron: '4,14,24,34,44,54 * * * *'
+    - cron: '8,18,28,38,48,58 * * * *'
+      timezone: Europe/Madrid
     - cron: '0 2 * * *'
       timezone: Europe/Madrid
     - cron: '0 3 * * *'
@@ -69,7 +70,7 @@ jobs:
           if [[ "$EVENT" == push ]]; then mode=tick; fi
           if [[ "$EVENT" == schedule ]]; then
             case "$CRON" in
-              '4,14,24,34,44,54 * * * *') mode=tick ;;
+              '8,18,28,38,48,58 * * * *') mode=tick ;;
               '0 2 * * *') mode=jugadors ;;
               '0 3 * * *') mode=actes ;;
               '0 4 * * *') mode=classificacions ;;
