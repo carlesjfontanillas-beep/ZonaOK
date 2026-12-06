@@ -145,6 +145,88 @@ def merge_live(d,raw):
         bypair={pair(r):r for r in d['directe']['rows'] if key(r.get('leagueId')) in PAUSED_LEAGUES or active_window(r,datetime.now(timezone.utc)) or r in unresolved_live(d)}
         bypair.update({pair(r):r for r in out})
         replace_rows(d,'directe',list(bypair.values()))
+def apply_verified_live_id(d, fixture, match_id, snapshot):
+    """Attach an official card ID only to the unique, exact current fixture."""
+    if not re.fullmatch(r'\d{4,10}', match_id) or key(fixture.get('leagueId')) not in ACTIVE_LEAGUES:
+        return False
+    identity=final_fixture_key(fixture)
+    agenda=[r for r in d['agenda']['rows'] if final_fixture_key(r)==identity]
+    live=[r for r in d['directe']['rows'] if final_fixture_key(r)==identity]
+    if len(agenda)!=1 or len(live)!=1 or not scores(snapshot):
+        return False
+    if snapshot.get('matchStatus') not in ('EN JOC','FINAL'):
+        return False
+    if snapshot['matchStatus']!='FINAL' and (FINAL.search(key(live[0].get('status'))) or
+            any(final_fixture_key(r)==identity for r in d['resultats']['rows'])):
+        return False
+    if any(key(r.get('matchId')) not in ('',match_id) for r in agenda+live):
+        return False
+    for name in ('agenda','directe','resultats'):
+        if any(key(r.get('leagueId'))==key(fixture['leagueId']) and
+               key(r.get('matchId'))==match_id and final_fixture_key(r)!=identity
+               for r in d[name]['rows']):
+            return False
+    if any(final_fixture_key(r)==identity and key(r.get('matchId'))!=match_id
+           for r in d['resultats']['rows']):
+        return False
+    agenda[0]['matchId']=match_id
+    live[0].update(matchId=match_id,homeScore=snapshot['homeScore'],
+                   awayScore=snapshot['awayScore'],status=snapshot['matchStatus'],capturedAt=STAMP)
+    d['agenda']['capturedAt']=STAMP
+    d['directe']['capturedAt']=STAMP
+    if snapshot['matchStatus']=='FINAL':
+        append_final(d,live[0])
+    return True
+
+async def recover_live_id(d,s,p,pilot):
+    """One bounded, normal public-card lookup per live poll, never during an access hold."""
+    if s.get('accessHold') or pilot.blocked:
+        return
+    now=datetime.now(timezone.utc)
+    candidates=[r for r in d['directe']['rows']
+                if key(r.get('leagueId')) in ACTIVE_LEAGUES and not key(r.get('matchId'))
+                and r.get('capturedAt')==STAMP and active_window(r,now)
+                and time_of(r) and now>=time_of(r)
+                and (ACTIVE.search(key(r.get('status'))) or FINAL.search(key(r.get('status'))))]
+    recovery=s.setdefault('liveIdRecovery',{})
+    valid_keys={'|'.join(final_fixture_key(r)) for r in candidates}
+    for k in list(recovery):
+        if k not in valid_keys:recovery.pop(k,None)
+    if not candidates:return
+    f=min(candidates,key=lambda r:recovery.get('|'.join(final_fixture_key(r)),{}).get('attemptedAt',''))
+    k='|'.join(final_fixture_key(f))
+    previous=recovery.get(k,{})
+    try:
+        if previous.get('attemptedAt') and now-datetime.fromisoformat(previous['attemptedAt'])<timedelta(minutes=10):
+            return
+    except (ValueError,TypeError):
+        pass
+    entry={'attemptedAt':now.isoformat(),'status':'pending'}
+    recovery[k]=entry
+    fixture=dict(f)
+    try:
+        from zonaok_push_rfep import open_rfep_card,modal_snapshot
+        scope=await asyncio.wait_for(open_rfep_card(p,fixture,pilot.blocked),timeout=45)
+        pilot.guard(p)
+        if scope is None:
+            entry['reason']='official_card_unverified'
+            return
+        snapshot=modal_snapshot(await scope.inner_text(),fixture)
+        q=parse_qs(urlparse(p.url).query)
+        if q.get('liga') and q['liga']!=[key(f['leagueId'])]:
+            entry['reason']='official_league_conflict'
+            return
+        if not snapshot or not apply_verified_live_id(d,f,key(fixture.get('matchId')),snapshot):
+            entry['reason']='official_identity_conflict_or_incomplete'
+            return
+        entry.update(status='verified',matchId=fixture['matchId'])
+        print('RFEP recovered official live ID:',f['leagueId'],fixture['matchId'],flush=True)
+    except Exception as exc:
+        # The existing guard propagates access denial to the persistent hold.
+        pilot.guard(p)
+        entry['reason']=str(exc)[:160] or type(exc).__name__
+        print('RFEP live ID pending:',entry['reason'],flush=True)
+
 def merge_calendar(d,lid,raw,now):
     if raw.get('discarded') or raw.get('ambiguousIds'):raise ValueError('Calendar contains rejected or ambiguous rows')
     incoming=[r for r in raw['rows'] if 'DESCANSO' not in (norm(r['home']),norm(r['away']))]
@@ -250,6 +332,7 @@ async def capture(d,s,task):
         if kind=='live':
             r=await pilot.stable(p,matches.JS_DIRECTE,'',lambda x:not x.get('errors') and bool(x.get('seasonText')))
             merge_live(d,r)
+            await recover_live_id(d,s,p,pilot)
             s['livePollAt']=STAMP
         elif kind=='calendar':
             js=matches.JS_CALENDAR.replace("const scopedLeague=/^3568$/.test(String(league))?String(league):'';","const scopedLeague=/^\\d{4,6}$/.test(String(league))?String(league):'';")
