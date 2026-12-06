@@ -26,6 +26,9 @@ WORKFLOWS = {
 WAITING = {"queued", "pending", "requested", "waiting"}
 ACTIVE = WAITING | {"in_progress"}
 COORDINATOR = "zonaok-start-import-cycle.yml"
+CADENCE = {"push": 5, "hc": 10, "he": 10}
+PAUSED_HE = {"3571", "3572", "3573"}
+FAILURES = {"failure", "timed_out", "startup_failure", "action_required"}
 
 
 def document(path):
@@ -52,45 +55,92 @@ def key(row):
                  for field in ("leagueId", "competition", "iso", "time", "home", "away"))
 
 
-def eligible(fixture, observation, now):
+def match_interval(fixture, observation, now):
+    """Confirmed kickoff and conservative end; never invent a final result."""
     status = str(observation.get("status") or fixture.get("status") or "")
     if EXCLUDED.search(status) or EXCLUDED.search(str(fixture.get("status") or "")):
-        return False
+        return None
     if fixture.get("scheduleConfirmed") is False or fixture.get("dateProvisional") or fixture.get("timeProvisional"):
-        return False
+        return None
     if not fixture.get("time") or fixture["time"] == "00:00":
-        return False
+        return None
     try:
         start = datetime.strptime(f"{fixture.get('iso')} {fixture['time']}", "%Y-%m-%d %H:%M").replace(tzinfo=MADRID)
     except ValueError:
-        return False
-    elapsed = now - start
-    if elapsed < -timedelta(hours=1):
-        return False
+        return None
+    end = start + timedelta(minutes=105)
     if FINAL.search(status):
         for field in ("finalDetectedAt", "scoreUpdatedAt", "capturedAt", "lastDirecteAt"):
-            end = timestamp(observation.get(field))
-            if end and start <= end <= now and end - start <= timedelta(hours=6):
-                return now - end <= timedelta(hours=1)
-    if LIVE.search(status):
+            observed = timestamp(observation.get(field))
+            if observed and start <= observed <= now and observed - start <= timedelta(hours=6):
+                end = observed
+                break
+    elif LIVE.search(status):
         seen = timestamp(observation.get("lastDirecteAt") or observation.get("capturedAt"))
         if seen and start <= seen <= now and now - seen <= timedelta(minutes=25):
-            return True
-    # Until a final is verified, allow 105 minutes of play and one hour to recover the result.
-    return elapsed <= timedelta(minutes=165)
+            end = max(end, seen)
+    return start, end
+
+
+def eligible(fixture, observation, now):
+    interval = match_interval(fixture, observation, now)
+    return bool(interval and interval[0] - timedelta(hours=1) <= now <= interval[1] + timedelta(hours=2))
+
+
+def daily_window(fixtures, observations, now):
+    """Keep the cycle open between the first and last eligible matches of each day."""
+    local = now.astimezone(MADRID)
+    days = {}
+    for row in fixtures:
+        if row.get("iso") not in ((local.date() - timedelta(days=1)).isoformat(), local.date().isoformat(),
+                                   (local.date() + timedelta(days=1)).isoformat()):
+            continue
+        interval = match_interval(row, observations.get(key(row), row), now)
+        if not interval:
+            continue
+        day = interval[0].date()
+        if day in days:
+            first, last = days[day]
+            days[day] = min(first, interval[0]), max(last, interval[1])
+        else:
+            days[day] = interval
+    return any(first - timedelta(hours=1) <= now <= last + timedelta(hours=2)
+               for first, last in days.values())
 
 
 def sport_window(sport, now):
     if sport == "hc":
-        return any(eligible(row, row, now) for row in read_rows("zonaok-tots-partits.json", "matches"))
+        return daily_window(read_rows("zonaok-tots-partits.json", "matches"), {}, now)
     if document("esp/auto-estat.json").get("accessHold"):
+        print("HE: pausa d'accés vigent; no es reactiva", flush=True)
         return False
     observations = {key(row): row for row in read_rows("esp/directe.json", "rows")}
     for row in read_rows("esp/resultats.json", "rows"):
         if FINAL.search(str(row.get("status") or "")):
             observations[key(row)] = row
-    return any(eligible(row, observations.get(key(row), row), now)
-               for row in read_rows("esp/agenda.json", "rows"))
+    fixtures = [row for row in read_rows("esp/agenda.json", "rows")
+                if str(row.get("leagueId") or "") not in PAUSED_HE]
+    return daily_window(fixtures, observations, now)
+
+
+def report_freshness(windows, now):
+    """Expose source freshness separately from green workflow conclusions."""
+    for name in ("hc", "he"):
+        if not windows[name]:
+            continue
+        try:
+            if name == "hc":
+                raw = document("zonaok-tots-partits.json").get("sources", {}).get("directe", {})
+                stamp = timestamp(raw.get("capturedAt"))
+            else:
+                stamp = timestamp(document("esp/auto-estat.json").get("livePollAt"))
+            age = (now - stamp).total_seconds() / 60 if stamp else None
+            if age is None or age >= 22:
+                print(f"::warning::{name}: captura de marcadors endarrerida o sense data ({age!s} min)", flush=True)
+            else:
+                print(f"{name}: darrera captura de marcadors fa {age:.1f} min", flush=True)
+        except (OSError, ValueError, KeyError) as error:
+            print(f"::warning::{name}: frescor no verificable: {error}", flush=True)
 
 
 def api(path):
@@ -113,32 +163,50 @@ def dispatch(workflow, inputs=None):
 def launch(name, *, followup=False):
     workflow, inputs, _ = WORKFLOWS[name]
     existing = runs(workflow)
-    blocked = WAITING if followup else ACTIVE
-    if any(run["status"] in blocked for run in existing):
+    # Never queue a second instance of the same workflow, even after an import.
+    if any(run["status"] in ACTIVE for run in existing):
+        print(f"{workflow}: ja actiu o en cua", flush=True)
         return
+    if followup and existing:
+        latest = timestamp(existing[0].get("created_at"))
+        if latest and datetime.now(timezone.utc) - latest < timedelta(minutes=2):
+            return
     dispatch(workflow, inputs)
 
 
-def stale_targets(windows, now):
+def stale_targets(windows, now, primary=None):
+    """Evaluate every lane on every wake; a missed cron must not lose a turn."""
     stale = []
     for name in ("push", "hc", "he"):
         if not windows[name]:
             continue
-        workflow, _, grace = WORKFLOWS[name]
+        workflow, _, _ = WORKFLOWS[name]
         history = runs(workflow)
         active = [run for run in history if run["status"] in ACTIVE]
         if active:
             for run in active:
                 queued = timestamp(run.get("created_at"))
-                if queued and now - queued >= timedelta(minutes=25):
-                    print(f"::warning::{workflow}: execució {run['id']} encara activa o pendent passats 25 minuts")
+                if queued and now - queued >= timedelta(minutes=15):
+                    print(f"::warning::{workflow}: execució {run['id']} encara activa o pendent passats 15 minuts")
             continue
-        latest_ok = next((stamp for row in history if row.get("conclusion") == "success"
-                          if (stamp := timestamp(row.get("updated_at")))), None)
-        latest = timestamp(history[0]["created_at"]) if history else None
-        retry = timedelta(minutes=5 if name == "push" else 10)
-        if (not latest_ok or now - latest_ok >= timedelta(minutes=grace)) and (not latest or now - latest >= retry):
-            stale.append(name)
+        latest = history[0] if history else {}
+        stamp = timestamp(latest.get("run_started_at")) or timestamp(latest.get("created_at"))
+        age = now - stamp if stamp else None
+        # A normal cron retains its stagger; other wakes recover overdue lanes.
+        interval = timedelta(minutes=CADENCE[name] - 1 if name == primary else CADENCE[name] + 1)
+        if age is not None and age < interval:
+            continue
+        if latest.get("conclusion") in ("startup_failure", "action_required"):
+            print(f"::warning::{workflow}: fallada estructural; cal intervenció, no es reintenta", flush=True)
+            continue
+        failures = len(history) >= 2 and all(r.get("conclusion") in FAILURES for r in history[:2])
+        if failures and history[0].get("head_sha") and history[0].get("head_sha") == history[1].get("head_sha"):
+            print(f"::warning::{workflow}: dues fallades a la mateixa revisió; cal revisar els logs", flush=True)
+            continue
+        if failures and age is not None and age < timedelta(minutes=30):
+            print(f"::warning::{workflow}: dues fallades recents; marge de recuperació de 30 min", flush=True)
+            continue
+        stale.append(name)
     return stale
 
 
@@ -178,28 +246,29 @@ def main():
         print(f"{sport}: {'finestra oberta' if windows[sport] else 'finestra tancada'}", flush=True)
     windows["push"] = windows["hc"] or windows["he"]
 
-    if args.mode == "supervise":
-        stale = stale_targets(windows, now)
-        print("Execucions a recuperar:", ", ".join(stale) or "cap")
-        if stale and not any(run["status"] in ACTIVE for run in runs(COORDINATOR)):
-            dispatch(COORDINATOR, {"recovery": "true"})
-    elif os.environ.get("GITHUB_EVENT_NAME") == "workflow_run":
-        if windows["push"] and import_published():
-            launch("push", followup=True)
-    else:
-        cron = os.environ.get("CRON", "")
-        if os.environ.get("RECOVERY") == "true":
-            targets = stale_targets(windows, now)
-        elif cron:
-            targets = [SLOTS[cron]]
-        else:
-            targets = ["push", "hc", "he"]
-        for name in targets:
-            if windows[name]:
-                try:
-                    launch(name)
-                except (subprocess.SubprocessError, ValueError) as error:
-                    errors.append(f"{name}: {error}")
+    report_freshness(windows, now)
+    cron = os.environ.get("CRON", "")
+    primary = SLOTS.get(cron) if args.mode == "coordinate" else None
+    try:
+        targets = stale_targets(windows, now, primary)
+    except (subprocess.SubprocessError, ValueError, KeyError) as error:
+        raise SystemExit(f"No s'ha pogut comprovar la cua: {error}") from error
+    print("Execucions pendents de torn:", ", ".join(targets) or "cap", flush=True)
+    for name in targets:
+        try:
+            launch(name)
+        except (subprocess.SubprocessError, ValueError, KeyError) as error:
+            errors.append(f"{name}: {error}")
+    # Imports also wake this coordinator. A verified publication can trigger
+    # a priority push, but never a duplicate or an automatic structural retry.
+    if (args.mode == "coordinate" and os.environ.get("GITHUB_EVENT_NAME") == "workflow_run"
+            and windows["push"] and "push" not in targets and import_published()):
+        try:
+            history = runs(WORKFLOWS["push"][0])
+            if not history or history[0].get("conclusion") not in FAILURES:
+                launch("push", followup=True)
+        except (subprocess.SubprocessError, ValueError, KeyError) as error:
+            errors.append(f"push posterior a import: {error}")
     if errors:
         raise SystemExit("\n".join(errors))
 
