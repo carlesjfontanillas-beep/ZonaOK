@@ -63,7 +63,7 @@ jobs:
           if runs:
               last=runs[0]
               age=datetime.now(timezone.utc)-datetime.fromisoformat(last['updatedAt'].replace('Z','+00:00'))
-              if age<timedelta(minutes=5):print('Marge per al següent bloc');sys.exit(0)
+              if age<timedelta(minutes=3):print('Marge per al següent bloc');sys.exit(0)
               # Do not keep restarting a workflow with a structural/startup failure.
               if len(runs)>=2 and all(r['conclusion'] in ('failure','timed_out','startup_failure','cancelled') for r in runs[:2]):
                   print('Dos reintents tècnics fallits; revisió necessària');sys.exit(0)

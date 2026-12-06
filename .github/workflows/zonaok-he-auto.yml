@@ -40,7 +40,7 @@ concurrency:
 jobs:
   actualitzar:
     runs-on: ubuntu-latest
-    timeout-minutes: 18
+    timeout-minutes: 15
     env:
       EVENT: ${{ github.event_name }}
       CRON: ${{ github.event.schedule }}

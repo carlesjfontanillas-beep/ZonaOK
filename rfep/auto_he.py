@@ -357,30 +357,36 @@ async def run():
             write('auto-estat',s)
     pilot.observe=observe
     start=time.monotonic();processed=0
+    max_tasks,budget=block_limits(d,s,datetime.now(timezone.utc),os.environ.get('ZONAOK_DIRECTE_ONLY')=='1')
+    print(json.dumps({'blockMaxTasks':max_tasks,'blockBudgetSeconds':budget,'captureTimeouts':{k:capture_timeout(s,k) for k in CAPTURE_LIMITS}},ensure_ascii=False),flush=True)
     async with async_playwright() as pw:
         browser=await asyncio.wait_for(pw.webkit.launch(headless=True),timeout=30)
         try:
             capture.ctx=await browser.new_context(locale='es-ES',timezone_id='Europe/Madrid',viewport={'width':1360,'height':980})
-            while processed<8 and time.monotonic()-start<240 and not s.get('accessHold'):
+            while processed<max_tasks and time.monotonic()-start<budget and not s.get('accessHold'):
                 t=selected_task(s)
                 if not t:break
                 k,task=t
                 task['attempts']+=1;s['lastRunAt']=STAMP;s['inFlight']=k;write('auto-estat',s)
                 before=copy.deepcopy(d);work=copy.deepcopy(d);st=copy.deepcopy(s)
+                capture_start=time.monotonic();limit=capture_timeout(s,task['kind'])
                 try:
-                    await asyncio.wait_for(capture(work,st,task),timeout=105)
+                    await asyncio.wait_for(capture(work,st,task),timeout=limit)
+                    duration=time.monotonic()-capture_start
                     if pilot.blocked:raise RuntimeError('RFEP access denied')
                     save_changed(work,before);d=work
                     s.update(st);s['pending'].pop(k,None)
+                    note_capture(s,task['kind'],duration)
                     if task['kind']!='stats':s['failed']=[f for f in s.get('failed',[]) if f.get('task')!=k]
                     if task['kind'] in ('live','calendar'):
                         plan('flash',d,s,datetime.now(timezone.utc))
                         plan('classificacions-live',d,s,datetime.now(timezone.utc))
                     if task['kind']=='acta':
                         plan('stats-live',d,s,datetime.now(timezone.utc))
-                    print('Verified task:',k,flush=True)
+                    print('Verified task:',k,'durationSeconds:',round(duration,2),'timeoutSeconds:',limit,flush=True)
                 except Exception as e:
-                    print('Task pending:',k,type(e).__name__,str(e)[:160],flush=True)
+                    print('Task pending:',k,type(e).__name__,str(e)[:160],'durationSeconds:',round(time.monotonic()-capture_start,2),'timeoutSeconds:',limit,flush=True)
+                    if isinstance(e,TimeoutError):s.setdefault('captureDurations',{}).pop(task['kind'],None)
                     if pilot.blocked:
                         s.update(accessHold=True,holdReason='http-denied',deniedResponses=pilot.blocked,holdAt=STAMP)
                     elif task['attempts']>=MAX_ATTEMPTS:
@@ -392,7 +398,9 @@ async def run():
                 if not s.get('accessHold'):await asyncio.sleep(2)
         finally:await asyncio.wait_for(browser.close(),timeout=20)
     s['ancillaryFailures']=pilot.ancillary_failures[-100:]
-    s['lastBlockFinishedAt']=datetime.now(timezone.utc).isoformat();write('auto-estat',s)
+    s['lastBlockFinishedAt']=datetime.now(timezone.utc).isoformat()
+    s['lastBlockMetrics']={'processed':processed,'seconds':round(time.monotonic()-start,2),'maxTasks':max_tasks,'budgetSeconds':budget}
+    write('auto-estat',s)
     print(json.dumps({'processed':processed,'pending':len(s['pending']),'accessHold':s.get('accessHold'),'failed':len(s['failed'])},ensure_ascii=False))
 async def check_access():
     """One explicitly requested normal WebKit read; never disable access checks.

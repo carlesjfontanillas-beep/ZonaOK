@@ -44,6 +44,30 @@ def unresolved_live(docs):
             and ACTIVE.search(key(r.get('status'))) and not FINAL.search(key(r.get('status')))
             and not CANCEL.search(key(r.get('status'))) and match_key(r) not in ids
             and fixture_key(r) not in fixtures and fixture_key(r) not in cancelled]
+# Adaptive budgets keep shared HC/HE queue occupancy short during matches.
+# Defaults remain conservative until actual verified capture durations exist.
+CAPTURE_LIMITS={
+    'live':(60,105), 'live-acta':(75,105), 'calendar':(75,105),
+    'acta':(90,105), 'standings':(75,105), 'stats':(105,120),
+    'teams':(75,105), 'roster':(90,120),
+}
+def capture_timeout(state,kind):
+    low,high=CAPTURE_LIMITS[kind]
+    samples=[x for x in state.get('captureDurations',{}).get(kind,[])
+             if type(x) in (int,float) and 0<x<=high][-12:]
+    if len(samples)<5:return high
+    return min(high,max(low,int(max(samples)*3+15)))
+def note_capture(state,kind,seconds):
+    m=state.setdefault('captureDurations',{})
+    m[kind]=(m.get(kind,[])+[round(seconds,2)])[-12:]
+def block_limits(docs,state,now,live_only=False):
+    if live_only:return 6,120
+    finalids={match_key(r) for r in docs['resultats']['rows'] if key(r.get('matchId')).isdigit()}
+    in_window=any(key(r.get('leagueId')) in ACTIVE_LEAGUES and active_window(r,now)
+                  and match_key(r) not in finalids for r in docs['agenda']['rows'])
+    urgent=any(task_enabled(t['kind'],t['id']) and (t['kind'] in ('live','live-acta') or t.get('recoverLive'))
+               for t in state.get('pending',{}).values())
+    return (8,150) if in_window or urgent else (12,240)
 def fingerprint(rows):
     items=sorted((match_key(r),r.get('homeScore'),r.get('awayScore')) for r in rows)
     return hashlib.sha256(json.dumps(items).encode()).hexdigest()
@@ -181,4 +205,4 @@ def plan(mode,docs,state,now):
 def next_task(state):
     if state.get('accessHold'):return None
     candidates=[(k,v) for k,v in state['pending'].items() if v['attempts']<MAX_ATTEMPTS and task_enabled(v['kind'],v['id'])]
-    return min(candidates,key=lambda kv:(PRIORITY[kv[1]['kind']],kv[1]['attempts'],kv[1]['queuedAt'],kv[0])) if candidates else None
+    return min(candidates,key=lambda kv:((1.5 if kv[1]['kind']=='calendar' and kv[1].get('recoverLive') else PRIORITY[kv[1]['kind']]),kv[1]['attempts'],kv[1]['queuedAt'],kv[0])) if candidates else None

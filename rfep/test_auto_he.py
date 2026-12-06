@@ -113,3 +113,20 @@ plan('directe',paused,s,now);assert not s['pending']
 plan('cycle',paused,s,now);assert all(task_enabled(x['kind'],x['id']) for x in s['pending'].values())
 before=copy.deepcopy(paused);merge_live(paused,{'rows':[{**pr,'status':'FINAL','homeScore':3}],'errors':[]});assert paused==before
 print('HE: competicions 3571, 3572 i 3573 congelades; historial conservat.')
+
+# Adaptive budgets and capture limits are conservative and bounded.
+s=new_state({})
+assert block_limits(stale,s,late)==(12,240)
+assert block_limits(stale,s,late,True)==(6,120)
+s['pending']['live:all']={'kind':'live','id':'all','attempts':0,'queuedAt':late.isoformat()}
+assert block_limits(stale,s,late)==(8,150)
+assert capture_timeout(s,'acta')==105
+for _ in range(5):note_capture(s,'acta',12)
+assert capture_timeout(s,'acta')==90
+note_capture(s,'acta',60);assert capture_timeout(s,'acta')==105
+assert capture_timeout(s,'stats')==120
+s['pending']['acta:3568:12345']={'kind':'acta','id':'3568:12345','attempts':0,'queuedAt':late.isoformat()}
+s['pending']['calendar:3568']={'kind':'calendar','id':'3568','attempts':0,'queuedAt':late.isoformat(),'recoverLive':True}
+assert next_task(s)[0]=='live:all'
+s['pending'].pop('live:all');assert next_task(s)[0]=='calendar:3568'
+print('HE: pressupostos adaptatius i prioritat de recuperació LIVE validats.')
