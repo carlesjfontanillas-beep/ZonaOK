@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-06T12:24:36Z",
+  "updatedAt": "2026-12-06T12:28:30Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-05T07:32:05Z",
@@ -162186,9 +162186,9 @@
       "venue": "PAVELLO MUNICIPAL ONZE DE SETEMBRE",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "150447",
+      "leagueId": "4785",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar&partido=150447",
       "status": "FINAL",
       "round": "",
       "homeScore": 0,
@@ -162199,7 +162199,9 @@
       "directeUpdatedAt": "2026-12-06T12:24:32Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-06T12:24:32Z",
-      "finalDetectedAt": "2026-12-06T12:24:32Z"
+      "finalDetectedAt": "2026-12-06T12:24:32Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-06T12:26:29.079140+00:00"
     },
     {
       "iso": "2026-12-06",
@@ -285745,8 +285747,8 @@
   "stats": {
     "total": 12228,
     "withScores": 6640,
-    "withActaLinks": 6563,
-    "verifiedActes": 6474
+    "withActaLinks": 6564,
+    "verifiedActes": 6475
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
