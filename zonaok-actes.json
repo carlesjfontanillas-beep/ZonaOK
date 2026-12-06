@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-06T13:03:21Z",
+  "generatedAt": "2026-12-06T13:08:15Z",
   "source": "FECAPA-PLAYWRIGHT",
   "fixtures": [
     {
@@ -59098,6 +59098,15 @@
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar&partido=150447"
     },
     {
+      "league": "4776",
+      "id": "147212",
+      "iso": "2026-12-06",
+      "time": "12:30",
+      "home": "CH PALAFRUGELL",
+      "away": "CHP SANT FELIU",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4776&vista=calendar&partido=147212"
+    },
+    {
       "league": "4785",
       "id": "150682",
       "iso": "2026-12-06",
@@ -59105,6 +59114,15 @@
       "home": "GEIEG B",
       "away": "CP JONQUERENC",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar&partido=150682"
+    },
+    {
+      "league": "4806",
+      "id": "158715",
+      "iso": "2026-12-06",
+      "time": "13:00",
+      "home": "IGUALADA HC",
+      "away": "MOLLET HC",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4806&vista=calendar&partido=158715"
     }
   ]
 }

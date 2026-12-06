@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-06T13:05:22Z",
+  "updatedAt": "2026-12-06T13:08:15Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-05T07:32:05Z",
@@ -162218,9 +162218,9 @@
       "venue": "PAVELLÓ DE PATINATGE PALAFRUGELL",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "147212",
+      "leagueId": "4776",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4776&vista=calendar&partido=147212",
       "status": "FINAL",
       "round": "",
       "homeScore": 5,
@@ -162231,7 +162231,9 @@
       "directeUpdatedAt": "2026-12-06T13:05:20Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-06T13:05:20Z",
-      "finalDetectedAt": "2026-12-06T13:05:20Z"
+      "finalDetectedAt": "2026-12-06T13:05:20Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-06T13:06:49.284303+00:00"
     },
     {
       "iso": "2026-12-06",
@@ -162360,9 +162362,9 @@
       "venue": "COMPLEX ESPORTIU DE LES COMES",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "158715",
+      "leagueId": "4806",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4806&vista=calendar&partido=158715",
       "status": "FINAL",
       "round": "",
       "homeScore": 3,
@@ -162373,7 +162375,9 @@
       "directeUpdatedAt": "2026-12-06T13:05:20Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-06T13:05:20Z",
-      "finalDetectedAt": "2026-12-06T13:05:20Z"
+      "finalDetectedAt": "2026-12-06T13:05:20Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-06T13:06:49.296755+00:00"
     },
     {
       "iso": "2026-12-06",
@@ -285759,8 +285763,8 @@
   "stats": {
     "total": 12228,
     "withScores": 6645,
-    "withActaLinks": 6567,
-    "verifiedActes": 6477
+    "withActaLinks": 6569,
+    "verifiedActes": 6479
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
