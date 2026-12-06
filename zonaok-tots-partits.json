@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-06T13:45:09Z",
+  "updatedAt": "2026-12-06T13:48:12Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-05T07:32:05Z",
@@ -162348,9 +162348,9 @@
       "venue": "CENTRO DEPORTIVO MUNICIPAL DEL GUINARDÓ",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "153209",
+      "leagueId": "4781",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153209",
       "status": "FINAL",
       "round": "",
       "homeScore": 6,
@@ -162361,7 +162361,9 @@
       "directeUpdatedAt": "2026-12-06T13:45:08Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-06T13:45:08Z",
-      "finalDetectedAt": "2026-12-06T13:45:08Z"
+      "finalDetectedAt": "2026-12-06T13:45:08Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-06T13:47:42.337411+00:00"
     },
     {
       "iso": "2026-12-06",
@@ -285777,8 +285779,8 @@
   "stats": {
     "total": 12228,
     "withScores": 6650,
-    "withActaLinks": 6573,
-    "verifiedActes": 6483
+    "withActaLinks": 6574,
+    "verifiedActes": 6484
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
