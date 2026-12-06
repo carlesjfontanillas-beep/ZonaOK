@@ -277,9 +277,9 @@
       if (period === 'past') return dt >= recentEdge && dt <= current && finished;
       if (period !== 'live' || finished || dt > current) return false;
       const elapsed = (civilNow - new Date(dt + ':00Z')) / 60000;
-      // Límit de 90 minuts quan només coneixem l'hora d'Agenda.
+      // Després de 90 minuts, mostrar pendent de resultat sense amagar el partit.
       // Si FECAPA confirma l'estat en viu, mantenim el partit fins a la fi confirmada.
-      return elapsed >= 0 && (explicitLive || elapsed < LIVE_ESTIMATE_MINUTES);
+      return elapsed >= 0 && (explicitLive || dt >= recentEdge);
     }).sort((a,b) => (period === 'past' ? rowDateKey(b).localeCompare(rowDateKey(a)) : rowDateKey(a).localeCompare(rowDateKey(b))) ||
       norm(a.competition).localeCompare(norm(b.competition),'ca'));
   }
@@ -292,7 +292,7 @@
     upcomingButton.setAttribute('aria-pressed',String(future));
     periodTitle.textContent = future ? 'Pròxims partits' : live ? 'Partits en joc' : 'Partits recents';
     periodNote.textContent = future ? 'Pròxims 7 dies · Més propers primer' :
-      live ? 'Partits en curs · Horari estimat si no hi ha estat oficial' :
+      live ? 'Partits en curs i pendents de resultat oficial' :
       'Darrers 7 dies · Partits finalitzats';
     syncMissingActa();
     if(!periodLoaded)return;
@@ -477,11 +477,12 @@
       const confirmed=liveStatus.test(norm(row.status)) || (isNacional(row)&&liveScore);
       card.classList.add('zok-live-card');
       if(liveScore)card.classList.add('zok-live-score');
-      const label=make('small','zok-recent-live'+(confirmed?' is-live':' is-estimated'));
+      const overdue=!confirmed && (new Date(madridTimeKey(new Date())+':00Z')-new Date(rowDateKey(row)+':00Z'))/60000>=LIVE_ESTIMATE_MINUTES;
+      const label=make('small','zok-recent-live'+(confirmed?' is-live':overdue?' is-pending-result':' is-estimated'));
       const dot=make('span','zok-live-dot');
       dot.setAttribute('aria-hidden','true');
-      label.append(dot,make('span','',confirmed?'LIVE':'En joc'));
-      label.title=confirmed?(liveScore?'Marcador provisional de '+(row.federation==='HE'?'RFEP':'FECAPA'):'Partit en directe'):'Hora d’inici prevista · pendent de confirmar';
+      label.append(dot,make('span','',confirmed?'LIVE':overdue?'Pendent de resultat':'En joc'));
+      label.title=confirmed?(liveScore?'Marcador provisional de '+(row.federation==='HE'?'RFEP':'FECAPA'):'Partit en directe'):overdue?'Hora prevista superada · pendent de resultat oficial':'Hora d’inici prevista · pendent de confirmar';
       label.setAttribute('aria-label',label.title);
       center.append(label);
     }
@@ -731,6 +732,8 @@
       #${ID} .zok-recent-card .zok-recent-live.is-live{background:#e2f5e8;border-radius:4px;padding:2px 3px;letter-spacing:.3px}
       #${ID} .zok-recent-card .zok-live-dot{display:inline-block;flex:0 0 6px;width:6px;height:6px;border-radius:50%;background:#159447}
       #${ID} .zok-recent-card .zok-recent-live.is-estimated{font-size:8px;color:#087b3b}
+      #${ID} .zok-recent-card .zok-recent-live.is-pending-result{color:#946000;font-size:9px;white-space:normal;text-align:center;line-height:1.15}
+      #${ID} .zok-recent-card .is-pending-result .zok-live-dot{background:#d99a25}
       #${ID} .zok-recent-card .is-estimated .zok-live-dot{background:#159447}
       #${ID} .zok-recent-status-row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 0 10px}
       #${ID} .zok-video-link{display:inline-flex;align-self:flex-end;justify-self:end;align-items:center;justify-content:center;padding:5px 10px;border-radius:8px;background:#fbc252;color:#16334b;font-size:12px;font-weight:850;text-decoration:none}
