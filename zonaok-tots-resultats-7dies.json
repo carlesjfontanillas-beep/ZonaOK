@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-06T17:44:27Z",
+  "publishedAt": "2026-12-06T17:46:52Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "resultats-7dies",
   "agendaCount": 12229,
@@ -14104,9 +14104,9 @@
       "venue": "POLIESPORTIU MUNICIPAL CUBELLES",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "153444",
+      "leagueId": "4781",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153444",
       "status": "FINAL",
       "round": "",
       "homeScore": 1,
@@ -14117,7 +14117,9 @@
       "directeUpdatedAt": "2026-12-06T17:44:26Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-06T17:44:26Z",
-      "finalDetectedAt": "2026-12-06T17:38:33Z"
+      "finalDetectedAt": "2026-12-06T17:38:33Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-06T17:45:48.263185+00:00"
     },
     {
       "iso": "2026-12-06",
@@ -14154,9 +14156,9 @@
       "venue": "PAVELLO REUS DEPORTIU",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "152179",
+      "leagueId": "4786",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152179",
       "status": "FINAL",
       "round": "",
       "homeScore": 6,
@@ -14167,7 +14169,9 @@
       "directeUpdatedAt": "2026-12-06T17:44:26Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-06T17:44:26Z",
-      "finalDetectedAt": "2026-12-06T17:44:26Z"
+      "finalDetectedAt": "2026-12-06T17:44:26Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-06T17:45:48.267686+00:00"
     }
   ]
 }

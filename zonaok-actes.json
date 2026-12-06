@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-06T17:42:30Z",
+  "generatedAt": "2026-12-06T17:46:52Z",
   "source": "FECAPA-PLAYWRIGHT",
   "fixtures": [
     {
@@ -59215,6 +59215,15 @@
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152120"
     },
     {
+      "league": "4781",
+      "id": "153444",
+      "iso": "2026-12-06",
+      "time": "17:00",
+      "home": "CLUB PATI CUBELLES",
+      "away": "VICIO PHC SANT CUGAT",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153444"
+    },
+    {
       "league": "4793",
       "id": "158315",
       "iso": "2026-12-06",
@@ -59222,6 +59231,15 @@
       "home": "FENIE ENERGIA CERDANYOLA CCH B",
       "away": "CH OLOT",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4793&vista=calendar&partido=158315"
+    },
+    {
+      "league": "4786",
+      "id": "152179",
+      "iso": "2026-12-06",
+      "time": "17:30",
+      "home": "REUS DEPORTIU A A",
+      "away": "FUTBOL CLUB MARTINENC A",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152179"
     }
   ]
 }
