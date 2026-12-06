@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-06T18:11:04.906838+00:00",
+  "capturedAt": "2026-12-06T18:34:13.015447+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -386,8 +386,8 @@
       "category": "NACIONAL CATALANA FEMENINA",
       "competition": "NACIONAL CATALANA FEMENINA",
       "leagueId": "4775",
-      "capturedAt": "2026-12-06T12:53:25.259537+00:00",
-      "standingsAt": "2026-12-06T12:53:25.259537+00:00",
+      "capturedAt": "2026-12-06T18:34:13.015447+00:00",
+      "standingsAt": "2026-12-06T18:34:13.015447+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4775&vista=clasificaciones",
       "standings": [
         {
@@ -415,6 +415,29 @@
         },
         {
           "pos": "2",
+          "team": "CLUB PATÍ VOLTREGÀ",
+          "teamId": "12468",
+          "teamLogo": "/fecapa/images/logos_clubes/304.png",
+          "played": "11",
+          "points": "23",
+          "gf": "46",
+          "ga": "17",
+          "difference": "29",
+          "stats": {
+            "PTS": "23",
+            "PJ": "11",
+            "PG": "7",
+            "PE": "2",
+            "PP": "2",
+            "GF": "46",
+            "GC": "17",
+            "DIF": "29"
+          },
+          "shortTeam": "CPV",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "3",
           "team": "PATÍ VIC",
           "teamId": "12194",
           "teamLogo": "/fecapa/images/logos_clubes/692_2.png",
@@ -437,7 +460,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "3",
+          "pos": "4",
           "team": "CH CALDES RECAM LÀSER",
           "teamId": "11974",
           "teamLogo": "/fecapa/images/logos_clubes/237.png",
@@ -457,29 +480,6 @@
             "DIF": "7"
           },
           "shortTeam": "CHC",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "4",
-          "team": "CLUB PATÍ VOLTREGÀ",
-          "teamId": "12468",
-          "teamLogo": "/fecapa/images/logos_clubes/304.png",
-          "played": "10",
-          "points": "20",
-          "gf": "42",
-          "ga": "15",
-          "difference": "27",
-          "stats": {
-            "PTS": "20",
-            "PJ": "10",
-            "PG": "6",
-            "PE": "2",
-            "PP": "2",
-            "GF": "42",
-            "GC": "15",
-            "DIF": "27"
-          },
-          "shortTeam": "CPV",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -648,20 +648,20 @@
           "team": "IGUALADA FEMENÍ GRUPO GUZMÁN",
           "teamId": "11709",
           "teamLogo": "/fecapa/images/logos_clubes/474.png",
-          "played": "10",
+          "played": "11",
           "points": "12",
-          "gf": "23",
-          "ga": "28",
-          "difference": "-5",
+          "gf": "25",
+          "ga": "32",
+          "difference": "-7",
           "stats": {
             "PTS": "12",
-            "PJ": "10",
+            "PJ": "11",
             "PG": "3",
             "PE": "3",
-            "PP": "4",
-            "GF": "23",
-            "GC": "28",
-            "DIF": "-5"
+            "PP": "5",
+            "GF": "25",
+            "GC": "32",
+            "DIF": "-7"
           },
           "shortTeam": "IGDF",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -39332,6 +39332,12 @@
     {
       "leagueId": "4775",
       "group": "NACIONAL CATALANA FEMENINA",
+      "team": "CLUB PATÍ VOLTREGÀ",
+      "shortTeam": "CPV"
+    },
+    {
+      "leagueId": "4775",
+      "group": "NACIONAL CATALANA FEMENINA",
       "team": "PATÍ VIC",
       "shortTeam": "VIC"
     },
@@ -39340,12 +39346,6 @@
       "group": "NACIONAL CATALANA FEMENINA",
       "team": "CH CALDES RECAM LÀSER",
       "shortTeam": "CHC"
-    },
-    {
-      "leagueId": "4775",
-      "group": "NACIONAL CATALANA FEMENINA",
-      "team": "CLUB PATÍ VOLTREGÀ",
-      "shortTeam": "CPV"
     },
     {
       "leagueId": "4775",
