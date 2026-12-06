@@ -1,0 +1,54 @@
+name: "ZonaOK - HC Import Live"
+run-name: "ZonaOK - HC Import Live · ${{ inputs.mode || (github.event_name == 'push' && 'test' || 'tick') }}"
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/zonaok-hc-import-live.yml'
+      - 'scripts/zonaok_hc_import_live.py'
+      - 'tests/test_hc_import_live.py'
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [test, tick, plan]
+        default: test
+  schedule:
+    - cron: '6,16,26,36,46,56 * * * *'
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: zonaok-hc-coordinator-pilot
+  cancel-in-progress: false
+jobs:
+  coordinar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      MODE: ${{ inputs.mode || (github.event_name == 'push' && 'test' || 'tick') }}
+      PYTHONPATH: scripts
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validar planificador i protecció de cues
+        run: |
+          python -m py_compile scripts/zonaok_hc_import_live.py
+          python -m unittest discover -s tests -p test_hc_import_live.py -v
+      - name: Coordinar importacions HC verificades
+        run: python scripts/zonaok_hc_import_live.py --mode "$MODE"
+      - name: Desar diagnòstic de coordinació
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zonaok-hc-import-live-report
+          path: hc-import-live-report.json
+          if-no-files-found: warn
+          retention-days: 14
