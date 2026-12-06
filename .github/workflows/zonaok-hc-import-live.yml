@@ -23,13 +23,15 @@ concurrency:
 jobs:
   importar:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 7
     env:
       MODE: ${{ github.event_name == 'schedule' && 'tick' || inputs.mode || 'test' }}
       PUBLISH: ${{ github.event_name == 'push' || github.event_name == 'schedule' || inputs.publish }}
       PYTHONPATH: scripts
       ZONAOK_BROWSER: webkit
     steps:
+      - name: Marcar l’inici del bloc d’importació
+        run: echo "IMPORT_DEADLINE=$(( $(date +%s) + 420 ))" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
         with:
           ref: main
@@ -64,7 +66,12 @@ jobs:
         run: |
           args=()
           if [ "$PUBLISH" = true ]; then args+=(--publish); fi
-          python scripts/zonaok_hc_import_live.py --mode "$MODE" "${args[@]}"
+          budget=$(( IMPORT_DEADLINE - $(date +%s) - 25 ))
+          if (( budget < 85 )); then
+            echo "::error::Falta temps per fer una captura HC abans del límit del bloc."
+            exit 1
+          fi
+          python scripts/zonaok_hc_import_live.py --mode "$MODE" --budget-seconds "$budget" "${args[@]}"
       - name: Desar diagnòstic independent
         if: always() && steps.window.outputs.run == 'true'
         uses: actions/upload-artifact@v4

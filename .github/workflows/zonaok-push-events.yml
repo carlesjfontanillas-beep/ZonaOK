@@ -42,7 +42,7 @@ concurrency:
 jobs:
   schedule-gate:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 2
     outputs:
       run: ${{ steps.gate.outputs.run }}
       run_he: ${{ steps.gate_he.outputs.run }}
@@ -83,7 +83,7 @@ jobs:
     needs: schedule-gate
     if: ${{ always() && !cancelled() && needs.schedule-gate.outputs.run == 'true' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
@@ -347,7 +347,7 @@ jobs:
     needs: schedule-gate
     if: ${{ always() && !cancelled() && needs.schedule-gate.outputs.run_he == 'true' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 18
+    timeout-minutes: 5
     permissions:
       contents: read
       id-token: write

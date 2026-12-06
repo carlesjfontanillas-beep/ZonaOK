@@ -29,7 +29,7 @@ concurrency:
 jobs:
   actualitzar:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 7
     env:
       PYTHONPATH: scripts
       EVENT: ${{ github.event_name }}
@@ -39,6 +39,8 @@ jobs:
       ACCESS_RESTORED: ${{ inputs.confirm_access_restored || false }}
       GH_TOKEN: ${{ github.token }}
     steps:
+      - name: Marcar l’inici del bloc d’importació
+        run: echo "IMPORT_DEADLINE=$(( $(date +%s) + 420 ))" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
         with:
           ref: main
@@ -94,8 +96,16 @@ jobs:
             python rfep/auto_he.py validate
             exit 0
           fi
+          budget=$(( IMPORT_DEADLINE - $(date +%s) - 60 ))
+          if (( budget < 30 )); then
+            echo "::error::Falta temps per fer una captura HE i publicar-la abans del límit del bloc."
+            exit 1
+          fi
           rc=0
-          timeout --kill-after=15s 7m python rfep/auto_he.py run || rc=$?
+          timeout --kill-after=15s "${budget}s" python rfep/auto_he.py run || rc=$?
+          if [[ "$rc" == 124 || "$rc" == 137 ]]; then
+            echo "::warning::Captura HE aturada pel límit del bloc. Es validaran els JSON abans de publicar i el cicle reprendrà la cua al torn següent."
+          fi
           if [[ "$rc" != 0 && "$rc" != 124 && "$rc" != 137 ]]; then exit "$rc"; fi
           python rfep/auto_he.py validate
       - name: Reconstruir fitxes i rànquings amb les actes disponibles

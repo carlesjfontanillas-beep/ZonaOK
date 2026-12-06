@@ -142,11 +142,12 @@ def stage(kind,work,deadline):
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--mode',choices=('test','tick','plan'),default='test')
+    parser.add_argument('--budget-seconds', type=int, default=390)
     parser.add_argument('--publish',action='store_true')
     args=parser.parse_args()
     state=read(STATE) if STATE.exists() else {'source':'HC/FECAPA','durations':{}}
     report={'source':'HC/FECAPA','mode':args.mode,'publish':args.publish,'startedAt':utc().isoformat(),'results':[]}
-    deadline=time.monotonic()+390
+    deadline=time.monotonic()+args.budget_seconds
     failure=False
     try:
         doc=read(CAT);standings=read(STAND)
