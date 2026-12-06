@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-06T11:59:37.094738+00:00",
+  "capturedAt": "2026-12-06T12:20:35.577611+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -6959,8 +6959,8 @@
       "category": "JÚNIOR",
       "competition": "JÚNIOR OR",
       "leagueId": "4782",
-      "capturedAt": "2026-12-04T21:09:13.844895+00:00",
-      "standingsAt": "2026-12-04T21:09:13.844895+00:00",
+      "capturedAt": "2026-12-06T12:20:35.577611+00:00",
+      "standingsAt": "2026-12-06T12:20:35.577611+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=clasificaciones",
       "standings": [
         {
@@ -7014,26 +7014,49 @@
           "team": "CP RIUDEBITLLES",
           "teamId": "11426",
           "teamLogo": "/fecapa/images/logos_clubes/279.png",
-          "played": "9",
+          "played": "10",
           "points": "16",
-          "gf": "36",
-          "ga": "44",
-          "difference": "-8",
+          "gf": "38",
+          "ga": "48",
+          "difference": "-10",
           "stats": {
             "PTS": "16",
-            "PJ": "9",
+            "PJ": "10",
             "PG": "5",
             "PE": "1",
-            "PP": "3",
-            "GF": "36",
-            "GC": "44",
-            "DIF": "-8"
+            "PP": "4",
+            "GF": "38",
+            "GC": "48",
+            "DIF": "-10"
           },
           "shortTeam": "CPR",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
           "pos": "4",
+          "team": "GEIEG",
+          "teamId": "11447",
+          "teamLogo": "/fecapa/images/logos_clubes/311.png",
+          "played": "8",
+          "points": "15",
+          "gf": "36",
+          "ga": "23",
+          "difference": "13",
+          "stats": {
+            "PTS": "15",
+            "PJ": "8",
+            "PG": "5",
+            "PE": "0",
+            "PP": "3",
+            "GF": "36",
+            "GC": "23",
+            "DIF": "13"
+          },
+          "shortTeam": "GEG",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "5",
           "team": "CP RIUDOMS B",
           "teamId": "12556",
           "teamLogo": "/fecapa/images/logos_clubes/330_4.png",
@@ -7053,29 +7076,6 @@
             "DIF": "10"
           },
           "shortTeam": "PR B",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "5",
-          "team": "GEIEG",
-          "teamId": "11447",
-          "teamLogo": "/fecapa/images/logos_clubes/311.png",
-          "played": "7",
-          "points": "12",
-          "gf": "32",
-          "ga": "21",
-          "difference": "11",
-          "stats": {
-            "PTS": "12",
-            "PJ": "7",
-            "PG": "4",
-            "PE": "0",
-            "PP": "3",
-            "GF": "32",
-            "GC": "21",
-            "DIF": "11"
-          },
-          "shortTeam": "GEG",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -10978,8 +10978,8 @@
       "category": "JUVENIL",
       "competition": "JUVENIL PLATA",
       "leagueId": "4785",
-      "capturedAt": "2026-12-05T18:17:11.725460+00:00",
-      "standingsAt": "2026-12-05T18:17:11.725460+00:00",
+      "capturedAt": "2026-12-06T12:20:35.577611+00:00",
+      "standingsAt": "2026-12-06T12:20:35.577611+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=clasificaciones",
       "standings": [
         {
@@ -11168,29 +11168,52 @@
         },
         {
           "pos": "9",
+          "team": "VIATGES ADÒNIA CASSANENC",
+          "teamId": "11404",
+          "teamLogo": "/fecapa/images/logos_clubes/309.png",
+          "played": "10",
+          "points": "12",
+          "gf": "28",
+          "ga": "51",
+          "difference": "-23",
+          "stats": {
+            "PTS": "12",
+            "PJ": "10",
+            "PG": "4",
+            "PE": "0",
+            "PP": "6",
+            "GF": "28",
+            "GC": "51",
+            "DIF": "-23"
+          },
+          "shortTeam": "FDC",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "10",
           "team": "CP CALDES A",
           "teamId": "11722",
           "teamLogo": "/fecapa/images/logos_clubes/308.png",
-          "played": "8",
+          "played": "9",
           "points": "11",
-          "gf": "34",
-          "ga": "31",
-          "difference": "3",
+          "gf": "36",
+          "ga": "34",
+          "difference": "2",
           "stats": {
             "PTS": "11",
-            "PJ": "8",
+            "PJ": "9",
             "PG": "3",
             "PE": "2",
-            "PP": "3",
-            "GF": "34",
-            "GC": "31",
-            "DIF": "3"
+            "PP": "4",
+            "GF": "36",
+            "GC": "34",
+            "DIF": "2"
           },
           "shortTeam": "CPCA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "10",
+          "pos": "11",
           "team": "CP FOLGUEROLES A",
           "teamId": "11459",
           "teamLogo": "/fecapa/images/logos_clubes/250.png",
@@ -11210,29 +11233,6 @@
             "DIF": "-2"
           },
           "shortTeam": "PFAA",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "11",
-          "team": "VIATGES ADÒNIA CASSANENC",
-          "teamId": "11404",
-          "teamLogo": "/fecapa/images/logos_clubes/309.png",
-          "played": "9",
-          "points": "9",
-          "gf": "25",
-          "ga": "49",
-          "difference": "-24",
-          "stats": {
-            "PTS": "9",
-            "PJ": "9",
-            "PG": "3",
-            "PE": "0",
-            "PP": "6",
-            "GF": "25",
-            "GC": "49",
-            "DIF": "-24"
-          },
-          "shortTeam": "FDC",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -40970,14 +40970,14 @@
     {
       "leagueId": "4782",
       "group": "JÚNIOR OR 5",
-      "team": "CP RIUDOMS B",
-      "shortTeam": "PR B"
+      "team": "GEIEG",
+      "shortTeam": "GEG"
     },
     {
       "leagueId": "4782",
       "group": "JÚNIOR OR 5",
-      "team": "GEIEG",
-      "shortTeam": "GEG"
+      "team": "CP RIUDOMS B",
+      "shortTeam": "PR B"
     },
     {
       "leagueId": "4782",
@@ -41990,6 +41990,12 @@
     {
       "leagueId": "4785",
       "group": "JUVENIL PLATA 4",
+      "team": "VIATGES ADÒNIA CASSANENC",
+      "shortTeam": "FDC"
+    },
+    {
+      "leagueId": "4785",
+      "group": "JUVENIL PLATA 4",
       "team": "CP CALDES A",
       "shortTeam": "CPCA"
     },
@@ -41998,12 +42004,6 @@
       "group": "JUVENIL PLATA 4",
       "team": "CP FOLGUEROLES A",
       "shortTeam": "PFAA"
-    },
-    {
-      "leagueId": "4785",
-      "group": "JUVENIL PLATA 4",
-      "team": "VIATGES ADÒNIA CASSANENC",
-      "shortTeam": "FDC"
     },
     {
       "leagueId": "4785",
