@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-06T18:25:16Z",
+  "updatedAt": "2026-12-06T18:29:21Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-05T07:32:05Z",
@@ -314,14 +314,14 @@
       "unresolvedCount": 1
     },
     "directe": {
-      "capturedAt": "2026-12-06T18:25:16Z",
-      "mergedAt": "2026-12-06T18:25:16Z",
+      "capturedAt": "2026-12-06T18:29:20Z",
+      "mergedAt": "2026-12-06T18:29:21Z",
       "new": 0,
       "updated": 2,
       "unmatched": 0,
       "ambiguousOrInvalid": 0,
       "unchanged": 4,
-      "stateRegistered": 1
+      "stateRegistered": 0
     },
     "actes": {
       "capturedAt": "2026-11-27T06:07:13Z",
@@ -162700,14 +162700,14 @@
       "matchId": "",
       "leagueId": "",
       "actaUrl": "",
-      "status": "EN JOC",
+      "status": "FINAL",
       "round": "",
       "homeScore": 4,
       "awayScore": 2,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-06T18:25:16Z",
+      "scoreUpdatedAt": "2026-12-06T18:29:20Z",
       "scoreSource": "En directe",
-      "directeUpdatedAt": "2026-12-06T18:25:16Z",
+      "directeUpdatedAt": "2026-12-06T18:29:20Z",
       "lastAgendaAt": "2026-12-01T08:15:52Z",
       "agendaScheduleChange": {
         "previousIso": "2026-12-06",
@@ -162715,7 +162715,8 @@
         "capturedAt": "2026-12-01T08:15:52Z",
         "proof": "unique-season-pair"
       },
-      "lastDirecteAt": "2026-12-06T18:25:16Z"
+      "lastDirecteAt": "2026-12-06T18:29:20Z",
+      "finalDetectedAt": "2026-12-06T18:29:20Z"
     },
     {
       "iso": "2026-12-06",
@@ -162744,9 +162745,9 @@
       },
       "finalDetectedAt": "2026-12-06T18:25:16Z",
       "scoreSource": "En directe",
-      "scoreUpdatedAt": "2026-12-06T18:25:16Z",
-      "directeUpdatedAt": "2026-12-06T18:25:16Z",
-      "lastDirecteAt": "2026-12-06T18:25:16Z"
+      "scoreUpdatedAt": "2026-12-06T18:29:20Z",
+      "directeUpdatedAt": "2026-12-06T18:29:20Z",
+      "lastDirecteAt": "2026-12-06T18:29:20Z"
     },
     {
       "iso": "2026-12-06",
