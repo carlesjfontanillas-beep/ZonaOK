@@ -1,5 +1,5 @@
-name: "ZonaOK - HE actualitzacions AUTO (Safari / WebKit)"
-run-name: HE - ${{ inputs.mode || github.event.schedule || 'cicle inicial' }}
+name: "ZonaOK - HE Import Live"
+run-name: ZonaOK - HE Import Live
 on:
   push:
     branches: [main]
