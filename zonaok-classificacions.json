@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-06T13:03:52.922608+00:00",
+  "capturedAt": "2026-12-06T13:09:13.405918+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -1190,8 +1190,8 @@
       "category": "1ª CATALANA",
       "competition": "1ª CATALANA",
       "leagueId": "4776",
-      "capturedAt": "2026-12-06T00:41:41.979525+00:00",
-      "standingsAt": "2026-12-06T00:41:41.979525+00:00",
+      "capturedAt": "2026-12-06T13:09:13.405918+00:00",
+      "standingsAt": "2026-12-06T13:09:13.405918+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4776&vista=clasificaciones",
       "standings": [
         {
@@ -1288,6 +1288,29 @@
         },
         {
           "pos": "5",
+          "team": "CH PALAFRUGELL",
+          "teamId": "11219",
+          "teamLogo": "/fecapa/images/logos_clubes/316.png",
+          "played": "11",
+          "points": "20",
+          "gf": "36",
+          "ga": "24",
+          "difference": "12",
+          "stats": {
+            "PTS": "20",
+            "PJ": "11",
+            "PG": "6",
+            "PE": "2",
+            "PP": "3",
+            "GF": "36",
+            "GC": "24",
+            "DIF": "12"
+          },
+          "shortTeam": "CHP",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "6",
           "team": "CLUB PATI VILAFRANCA AKO",
           "teamId": "12313",
           "teamLogo": "/fecapa/images/logos_clubes/301.png",
@@ -1310,7 +1333,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "6",
+          "pos": "7",
           "team": "CP RIUDOMS",
           "teamId": "11761",
           "teamLogo": "/fecapa/images/logos_clubes/330_4.png",
@@ -1330,29 +1353,6 @@
             "DIF": "-2"
           },
           "shortTeam": "CPR",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "7",
-          "team": "CH PALAFRUGELL",
-          "teamId": "11219",
-          "teamLogo": "/fecapa/images/logos_clubes/316.png",
-          "played": "10",
-          "points": "17",
-          "gf": "31",
-          "ga": "24",
-          "difference": "7",
-          "stats": {
-            "PTS": "17",
-            "PJ": "10",
-            "PG": "5",
-            "PE": "2",
-            "PP": "3",
-            "GF": "31",
-            "GC": "24",
-            "DIF": "7"
-          },
-          "shortTeam": "CHP",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -1521,20 +1521,20 @@
           "team": "CHP SANT FELIU",
           "teamId": "11904",
           "teamLogo": "/fecapa/images/logos_clubes/283.png",
-          "played": "10",
+          "played": "11",
           "points": "7",
           "gf": "19",
-          "ga": "44",
-          "difference": "-25",
+          "ga": "49",
+          "difference": "-30",
           "stats": {
             "PTS": "7",
-            "PJ": "10",
+            "PJ": "11",
             "PG": "2",
             "PE": "1",
-            "PP": "7",
+            "PP": "8",
             "GF": "19",
-            "GC": "44",
-            "DIF": "-25"
+            "GC": "49",
+            "DIF": "-30"
           },
           "shortTeam": "SAF",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -23311,8 +23311,8 @@
       "competition": "FEM 11 OR",
       "leagueId": "4806",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4806&vista=clasificaciones",
-      "capturedAt": "2026-12-06T11:16:56.473348+00:00",
-      "standingsAt": "2026-12-06T11:16:56.473348+00:00",
+      "capturedAt": "2026-12-06T13:09:13.405918+00:00",
+      "standingsAt": "2026-12-06T13:09:13.405918+00:00",
       "standings": [
         {
           "pos": "1",
@@ -23411,20 +23411,20 @@
           "team": "IGUALADA HC",
           "teamId": "12422",
           "teamLogo": "/fecapa/images/logos_clubes/252_1.png",
-          "played": "9",
-          "points": "14",
-          "gf": "26",
+          "played": "10",
+          "points": "17",
+          "gf": "29",
           "ga": "28",
-          "difference": "-2",
+          "difference": "1",
           "stats": {
-            "PTS": "14",
-            "PJ": "9",
-            "PG": "4",
+            "PTS": "17",
+            "PJ": "10",
+            "PG": "5",
             "PE": "2",
             "PP": "3",
-            "GF": "26",
+            "GF": "29",
             "GC": "28",
-            "DIF": "-2"
+            "DIF": "1"
           },
           "shortTeam": "IHC",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -23572,20 +23572,20 @@
           "team": "MOLLET HC",
           "teamId": "12208",
           "teamLogo": "/fecapa/images/logos_clubes/266_1.png",
-          "played": "8",
+          "played": "9",
           "points": "5",
           "gf": "9",
-          "ga": "23",
-          "difference": "-14",
+          "ga": "26",
+          "difference": "-17",
           "stats": {
             "PTS": "5",
-            "PJ": "8",
+            "PJ": "9",
             "PG": "1",
             "PE": "2",
-            "PP": "5",
+            "PP": "6",
             "GF": "9",
-            "GC": "23",
-            "DIF": "-14"
+            "GC": "26",
+            "DIF": "-17"
           },
           "shortTeam": "MHC",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -39554,6 +39554,12 @@
     {
       "leagueId": "4776",
       "group": "1ª CATALANA GRUP B",
+      "team": "CH PALAFRUGELL",
+      "shortTeam": "CHP"
+    },
+    {
+      "leagueId": "4776",
+      "group": "1ª CATALANA GRUP B",
       "team": "CLUB PATI VILAFRANCA AKO",
       "shortTeam": "CPV"
     },
@@ -39562,12 +39568,6 @@
       "group": "1ª CATALANA GRUP B",
       "team": "CP RIUDOMS",
       "shortTeam": "CPR"
-    },
-    {
-      "leagueId": "4776",
-      "group": "1ª CATALANA GRUP B",
-      "team": "CH PALAFRUGELL",
-      "shortTeam": "CHP"
     },
     {
       "leagueId": "4776",
