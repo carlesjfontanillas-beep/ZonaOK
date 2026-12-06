@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-06T13:29:03.634023+00:00",
+  "capturedAt": "2026-12-06T13:48:43.254022+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -4189,8 +4189,8 @@
       "category": "3ª CATALANA",
       "competition": "3ª CATALANA",
       "leagueId": "4781",
-      "capturedAt": "2026-12-06T00:41:41.979525+00:00",
-      "standingsAt": "2026-12-06T00:41:41.979525+00:00",
+      "capturedAt": "2026-12-06T13:48:43.254022+00:00",
+      "standingsAt": "2026-12-06T13:48:43.254022+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=clasificaciones",
       "standings": [
         {
@@ -4315,6 +4315,30 @@
         },
         {
           "pos": "6",
+          "team": "FUTBOL CLUB MARTINENC",
+          "teamId": "11267",
+          "teamLogo": "/fecapa/images/logos_clubes/261_1.png",
+          "played": "11",
+          "points": "21",
+          "gf": "58",
+          "ga": "27",
+          "difference": "31",
+          "stats": {
+            "PTS": "21",
+            "PJ": "11",
+            "PG": "6",
+            "PE": "3",
+            "PP": "2",
+            "GF": "58",
+            "GC": "27",
+            "DIF": "31",
+            "SAN": "0"
+          },
+          "shortTeam": "FCM",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "7",
           "team": "CP CALDES A",
           "teamId": "11719",
           "teamLogo": "/fecapa/images/logos_clubes/308.png",
@@ -4335,30 +4359,6 @@
             "SAN": "0"
           },
           "shortTeam": "CPCA",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "7",
-          "team": "FUTBOL CLUB MARTINENC",
-          "teamId": "11267",
-          "teamLogo": "/fecapa/images/logos_clubes/261_1.png",
-          "played": "10",
-          "points": "18",
-          "gf": "52",
-          "ga": "27",
-          "difference": "25",
-          "stats": {
-            "PTS": "18",
-            "PJ": "10",
-            "PG": "5",
-            "PE": "3",
-            "PP": "2",
-            "GF": "52",
-            "GC": "27",
-            "DIF": "25",
-            "SAN": "0"
-          },
-          "shortTeam": "FCM",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -4462,20 +4462,20 @@
           "team": "CHP SANT FELIU",
           "teamId": "11903",
           "teamLogo": "/fecapa/images/logos_clubes/283.png",
-          "played": "10",
+          "played": "11",
           "points": "9",
           "gf": "36",
-          "ga": "50",
-          "difference": "-14",
+          "ga": "56",
+          "difference": "-20",
           "stats": {
             "PTS": "9",
-            "PJ": "10",
+            "PJ": "11",
             "PG": "3",
             "PE": "0",
-            "PP": "7",
+            "PP": "8",
             "GF": "36",
-            "GC": "50",
-            "DIF": "-14",
+            "GC": "56",
+            "DIF": "-20",
             "SAN": "0"
           },
           "shortTeam": "SAF",
@@ -40310,14 +40310,14 @@
     {
       "leagueId": "4781",
       "group": "3ª CATALANA GRUP A",
-      "team": "CP CALDES A",
-      "shortTeam": "CPCA"
+      "team": "FUTBOL CLUB MARTINENC",
+      "shortTeam": "FCM"
     },
     {
       "leagueId": "4781",
       "group": "3ª CATALANA GRUP A",
-      "team": "FUTBOL CLUB MARTINENC",
-      "shortTeam": "FCM"
+      "team": "CP CALDES A",
+      "shortTeam": "CPCA"
     },
     {
       "leagueId": "4781",
