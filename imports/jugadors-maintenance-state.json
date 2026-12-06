@@ -498530,6 +498530,80 @@
         }
       },
       "statsRevision": 4
+    },
+    "4782|151058": {
+      "status": "verified",
+      "fingerprint": "[4,1,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=calendar&partido=151058\"]",
+      "checkedAt": "2026-12-06T19:22:52.178714+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "4",
+            "away": "1"
+          },
+          "FALTES": {
+            "home": "12",
+            "away": "6"
+          },
+          "TARGETES BLAVES": {
+            "home": "1",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 12,
+          "away": 6
+        },
+        "header": {
+          "competition": "JÚNIOR OR 3",
+          "season": "2026/2027",
+          "venue": "PAVELLO REUS DEPORTIU",
+          "dateTime": "06/12/2026 - 18:45",
+          "round": "JORNADA 11",
+          "referee1": "LOPEZ TAPIADOR, RUBEN",
+          "rinkDelegate": "VILALLONGA RODERO, JOAQUIN JOSE"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "MORAGAS FERNÁNDEZ, JOSEP ARNAU"
+            },
+            {
+              "role": "Delegat",
+              "name": "RODRIGUEZ BARBERA, SANTIAGO"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "DONCEL ELIAS, JOAN"
+            },
+            {
+              "role": "Delegat",
+              "name": "CAMPO NEILA, JORDI"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "4-1",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
     }
   }
 }
