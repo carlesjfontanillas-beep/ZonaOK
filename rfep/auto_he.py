@@ -344,21 +344,35 @@ async def capture(d,s,task):
     finally:
         if p:await p.close()
 
-def selected_task(s):
-    if os.environ.get('ZONAOK_DIRECTE_ONLY') == '1':
-        # Retain all other queued work without executing or deleting it.
-        return next_task({**s, 'pending': {k:v for k,v in s['pending'].items() if v['kind'] in ('live','live-acta') or (v['kind']=='calendar' and v.get('recoverLive'))}})
-    return next_task(s)
+def match_cycle_standings_enabled():
+    return (os.environ.get('MATCH_CYCLE_ONLY') == 'true'
+            and not Path('.github/zonaok-directe-only').is_file())
+
+def selected_task(s, d, now):
+    if os.environ.get('ZONAOK_DIRECTE_ONLY') != '1':
+        return next_task(s)
+    due = set(standings_due(d['resultats']['rows'], s, now)) if match_cycle_standings_enabled() else set()
+    # Filter the eligible tasks without removing queued maintenance work.
+    pending = {
+        k: task for k, task in s['pending'].items()
+        if task['kind'] in ('live', 'live-acta')
+        or (task['kind'] == 'calendar' and task.get('recoverLive'))
+        or (task['kind'] == 'standings' and task['id'] in due)
+    }
+    return next_task({**s, 'pending': pending})
 
 def gate(mode,restored):
     d=docs();valid_snapshot(d);s=state()
     if restored:
         # Only explicit operator confirmation of restored authorized source access.
         s.update(accessHold=False,holdReason=None,accessRestoredAt=STAMP)
-    plan(mode,d,s,datetime.now(timezone.utc))
+    now = datetime.now(timezone.utc)
+    plan(mode,d,s,now)
+    if mode == 'directe' and match_cycle_standings_enabled() and not s.get('accessHold'):
+        plan('classificacions-live',d,s,now)
     # Retain queued tasks during a hold, without repeated scheduled writes.
     if not s.get('accessHold') or not STATE.exists() or mode=='cycle' or restored:write('auto-estat',s)
-    run=bool(selected_task(s))
+    run=bool(selected_task(s,d,now))
     print(json.dumps({'mode':mode,'accessHold':s.get('accessHold'),'holdReason':s.get('holdReason'),'pending':len(s['pending']),'run':run},ensure_ascii=False))
     if os.environ.get('GITHUB_OUTPUT'):
         with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('run='+str(run).lower()+'\n')
@@ -383,7 +397,7 @@ async def run():
         try:
             capture.ctx=await browser.new_context(locale='es-ES',timezone_id='Europe/Madrid',viewport={'width':1360,'height':980})
             while processed<max_tasks and time.monotonic()-start<budget and not s.get('accessHold'):
-                t=selected_task(s)
+                t=selected_task(s,d,datetime.now(timezone.utc))
                 if not t:break
                 k,task=t
                 task['attempts']+=1;s['lastRunAt']=STAMP;s['inFlight']=k;write('auto-estat',s)

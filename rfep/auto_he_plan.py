@@ -88,6 +88,21 @@ def block_limits(docs,state,now,live_only=False):
 def fingerprint(rows):
     items=sorted((match_key(r),r.get('homeScore'),r.get('awayScore')) for r in rows)
     return hashlib.sha256(json.dumps(items).encode()).hexdigest()
+def recent(row, day, days):
+    try:
+        return 0 <= (day - datetime.fromisoformat(row['iso']).date()).days <= days
+    except (ValueError, KeyError, TypeError):
+        return False
+
+def standings_due(results, state, now):
+    """Return active league groups with a recent final and a changed result set."""
+    day = now.astimezone(MADRID).date()
+    fingerprints = state['standingsFingerprints']
+    for league_id in ACTIVE_REGULAR:
+        rows = [row for row in results if key(row.get('leagueId')) == league_id]
+        if any(recent(row, day, 2) for row in rows) and fingerprints.get(league_id) != fingerprint(rows):
+            yield league_id
+
 def new_state(import_report):
     return {'source':'RFEP','accessHold':bool(import_report.get('deniedResponses')),'holdReason':'previous-http-denial' if import_report.get('deniedResponses') else None,'pending':{},'completedSlots':{},'standingsFingerprints':{},'statsFingerprints':{},'failed':[],'lastRunAt':None}
 def plan(mode,docs,state,now):
@@ -118,9 +133,6 @@ def plan(mode,docs,state,now):
     def covered(r):
         a=actmap.get(match_key(r),{})
         return bool(a.get('officialValidated') and match_key(r) in incids and all(a.get('official',{}).get('teams',{}).get(side,{}).get('score')==r.get(side+'Score') for side in ('home','away')))
-    def recent(r,days):
-        try:return 0<=(now.date()-datetime.fromisoformat(r['iso']).date()).days<=days
-        except (ValueError,KeyError,TypeError):return False
     def add(kind,ident,force=False):
         if not task_enabled(kind,ident):return
         k=kind+':'+ident
@@ -135,10 +147,10 @@ def plan(mode,docs,state,now):
         state['pending'].setdefault(k,{'kind':kind,'id':ident,'attempts':0,'queuedAt':now.isoformat()})
     def missing_acts(days):
         for r in results:
-            if recent(r,days) and not covered(r) and key(r.get('matchId')).isdigit():add('acta',match_key(r))
+            if recent(r,now.date(),days) and not covered(r) and key(r.get('matchId')).isdigit():add('acta',match_key(r))
     def missed_results(days):
         for r in agenda:
-            if recent(r,days) and (not key(r.get('matchId')).isdigit() or match_key(r) not in finalids) and not CANCEL.search(str(r.get('status') or '')):
+            if recent(r,now.date(),days) and (not key(r.get('matchId')).isdigit() or match_key(r) not in finalids) and not CANCEL.search(str(r.get('status') or '')):
                 if r.get('iso')==day and not (time_of(r) and now-time_of(r)>timedelta(minutes=150)):continue
                 add('calendar',key(r['leagueId']))
     # Stale LIVE fixtures may disappear from the live view: recover their
@@ -158,11 +170,10 @@ def plan(mode,docs,state,now):
         for ident in sorted(live_incidence_targets(live,now,state.get('liveIncidenceFinals',{}))):
             add('live-acta',ident)
     elif mode=='classificacions-live':
-        for l in ACTIVE_REGULAR:
-            if any(recent(r,2) for r in byleague[l]) and state['standingsFingerprints'].get(l)!=fingerprint(byleague[l]):add('standings',l)
+        for l in standings_due(results,state,now):add('standings',l)
     elif mode=='stats-live':
         for l in ACTIVE_LEAGUES:
-            if any(recent(r,2) and covered(r) for r in byleague[l]) and state['statsFingerprints'].get(l)!=fingerprint(byleague[l]):add('stats',l)
+            if any(recent(r,now.date(),2) and covered(r) for r in byleague[l]) and state['statsFingerprints'].get(l)!=fingerprint(byleague[l]):add('stats',l)
     elif mode=='agenda':
         for l in ACTIVE_LEAGUES:add('calendar',l)
     elif mode in ('actes','weekend'):
