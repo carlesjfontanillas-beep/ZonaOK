@@ -230,7 +230,7 @@ async def recover_live_id(d,s,p,pilot):
     k='|'.join(final_fixture_key(f))
     previous=recovery.get(k,{})
     try:
-        if previous.get('attemptedAt') and now-datetime.fromisoformat(previous['attemptedAt'])<timedelta(minutes=10):
+        if previous.get('attemptedAt') and now-datetime.fromisoformat(previous['attemptedAt'])<timedelta(minutes=3):
             return
     except (ValueError,TypeError):
         pass
@@ -239,10 +239,11 @@ async def recover_live_id(d,s,p,pilot):
     fixture=dict(f)
     try:
         from zonaok_push_rfep import open_rfep_card,modal_snapshot
-        scope=await asyncio.wait_for(open_rfep_card(p,fixture,pilot.blocked),timeout=45)
+        scope=await asyncio.wait_for(open_rfep_card(p,fixture,pilot.blocked,reuse_verified_live_page=True),timeout=45)
         pilot.guard(p)
         if scope is None:
             entry['reason']='official_card_unverified'
+            print('::warning::RFEP marcador publicat, però incidències pendents: identificador oficial no verificat',flush=True)
             return
         snapshot=modal_snapshot(await scope.inner_text(),fixture)
         q=parse_qs(urlparse(p.url).query)

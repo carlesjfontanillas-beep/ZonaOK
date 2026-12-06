@@ -390,19 +390,31 @@ JS_OPEN_RFEP_CARD = r"""wanted => {
 }"""
 
 
-async def open_rfep_card(page,fixture,denied):
+async def open_rfep_card(page,fixture,denied,*,reuse_verified_live_page=False):
     from urllib.parse import parse_qs
     from playwright.async_api import TimeoutError as BrowserTimeout
     when=datetime.strptime(fixture["iso"]+" "+fixture["time"],"%Y-%m-%d %H:%M")
-    response=await page.goto(ROOT,wait_until="domcontentloaded",timeout=30000)
-    if not response or response.status>=400 or denied or urlparse(page.url).hostname not in HOSTS:
+    if denied:
         raise RuntimeError("rfep_page_unavailable")
+    if reuse_verified_live_page:
+        if urlparse(page.url).hostname not in HOSTS:
+            raise RuntimeError("rfep_page_unavailable")
+    else:
+        response=await page.goto(ROOT,wait_until="domcontentloaded",timeout=30000)
+        if not response or response.status>=400 or denied or urlparse(page.url).hostname not in HOSTS:
+            raise RuntimeError("rfep_page_unavailable")
     try:
         await page.wait_for_selector("#sidgad-seccion-partidos .sidgad-partido-fila",state="attached",timeout=18000)
     except BrowserTimeout:
         print("RFEP official match list unavailable",flush=True)
         return None
-    opened=await page.evaluate(JS_OPEN_RFEP_CARD,{**fixture,"day":when.day,"month":when.month})
+    # A card can appear before the season selector has populated. Wait on
+    # the existing public page, never relax the identity or access checks.
+    for _ in range(12):
+        if denied:raise RuntimeError("rfep_incidents_access_limited")
+        opened=await page.evaluate(JS_OPEN_RFEP_CARD,{**fixture,"day":when.day,"month":when.month})
+        if opened.get("ok") or opened.get("reason")!="season_unverified":break
+        await page.wait_for_timeout(650)
     if not opened.get("ok"):
         print("RFEP official card:",opened.get("reason"),flush=True)
         return None
