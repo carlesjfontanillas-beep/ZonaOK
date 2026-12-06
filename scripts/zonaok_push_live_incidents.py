@@ -336,54 +336,37 @@ async def capture_one(browser, match, *, season, started_ids):
         league = official_league_id(fixture)
         match_id = str(fixture.get("matchId") or "")
         if league and re.fullmatch(r"\d{4,10}", match_id):
-            # The official calendar often opens actas from a row button rather
-            # than an href. Match the exact row IDP and click its details control.
-            calendar_url = BASE + "?" + urlencode({"filtro": LEAGUE_FILTERS[league], "liga": league, "vista": "calendar"})
-            response = await page.goto(calendar_url, wait_until="domcontentloaded", timeout=30000)
-            if response and response.status in (403, 429, 503): raise RuntimeError("fecapa_http_" + str(response.status))
-            await page.wait_for_selector("table.sidgad-calendario-table", timeout=20000)
-            # FECAPA currently exposes the official IDP as the details button's
-            # HTML id (not data-match-id on the <tr> as in the older markup).
-            detail = page.locator('button.sidgad-calendario-action-details[data-match-id="' + match_id + '"]')
-            if await detail.count() != 1:
-                await open_live_card(page, fixture)
-            else:
-                detail_meta = await detail.evaluate("""b => {
-                  const r=b.closest('tr'), s=getComputedStyle(b), box=b.getBoundingClientRect();
-                  return {matchId:b.getAttribute('data-match-id'), buttonClass:b.className,
-                    rowClass:String(r?.className||''), row:(r?.innerText||'').trim().slice(0,300),
-                    display:s.display, visibility:s.visibility, width:box.width, height:box.height};
-                }""")
-                print("FECAPA selected official row " + json.dumps(detail_meta, ensure_ascii=False))
-                try:
-                    async with page.expect_popup(timeout=1800) as popup_info:
-                        await detail.evaluate("(b) => b.click()")
-                    page = await popup_info.value
-                except PlaywrightTimeoutError:
-                    pass
-                try:
-                    await page.wait_for_selector(".sidgad-match-modal:visible", timeout=18000)
-                except PlaywrightTimeoutError:
-                    diagnostic = await page.evaluate("""id => ({
-                      url: location.href,
-                      title: document.title,
-                      target: (() => { const b=document.querySelector('button.sidgad-calendario-action-details[data-match-id="'+id+'"]');
-                        const r=b?.closest('tr'); return {button:b?.outerHTML,rowClass:String(r?.className||''),
-                          row:(r?.innerText||'').trim().slice(0,400)}; })(),
-                      dialogs: [...document.querySelectorAll('[role=dialog],.modal,[class*=modal]')].slice(0,8).map(x => ({
-                        cls:String(x.className||''),text:(x.innerText||'').slice(0,250),visible:!!(x.offsetWidth||x.offsetHeight)
-                      })),
-                      body:(document.body?.innerText||'').slice(0,1000)
-                    })""", match_id)
-                    print("::warning::FECAPA details diagnostic " + json.dumps(diagnostic, ensure_ascii=False)[:5000])
-                    raise RuntimeError("fecapa_match_details_not_open")
+            from urllib.parse import urlparse, parse_qs
+            expected={"NACIONAL CATALANA MASCULINA":"4774","NACIONAL CATALANA FEMENINA":"4775"}.get(norm(fixture.get("competition")))
+            if league!=expected:raise RuntimeError("fecapa_league_conflict")
+            denied=[]
+            def observe(response):
+                if response.status in (401,403,429,503) and response.request.resource_type in ("document","script","xhr","fetch"):
+                    denied.append(response.status)
+            page.on("response",observe)
+            response=await page.goto(BASE+"?"+urlencode({"partido":match_id}),wait_until="domcontentloaded",timeout=20000)
+            if not response or response.status>=400:raise RuntimeError("fecapa_http_"+str(response.status if response else "unknown"))
+            modal=page.locator(".sidgad-match-modal:visible")
+            for _ in range(24):
+                if denied:raise RuntimeError("fecapa_http_"+str(denied[0]))
+                u=urlparse(page.url)
+                if (u.scheme=="https" and u.hostname in ("www.hoqueipatins.fecapa.cat","hoqueipatins.fecapa.cat")
+                        and parse_qs(u.query).get("partido")==[match_id] and await modal.count()==1
+                        and modal_identity(await modal.inner_text(),fixture)):
+                    break
+                await page.wait_for_timeout(500)
+            else:raise RuntimeError("fecapa_direct_idp_unverified")
+            fixture.update(leagueId=league,matchId=match_id,actaUrl=BASE+"?"+urlencode({"partido":match_id}))
+            print("FECAPA verified direct IDP:",league,match_id,flush=True)
         else:
-            await open_live_card(page, fixture)
+            await open_live_card(page,fixture)
         modal = page.locator(".sidgad-match-modal:visible")
         labels = await modal.locator(".sidgad-modal-status:visible").all_inner_texts()
         if not any(norm(label) in LIVE | FINISHED for label in labels): return None
         incident_tab = modal.locator('[aria-controls="sidgad-ficha-incidencias"]')
-        if await incident_tab.count() == 1:
+        if any(marker in norm(await modal.inner_text()) for marker in ("INCIDENCIES","INCIDENTS","INCIDENCIAS","PLAY BY PLAY","JUGADA A JUGADA")):
+            pass  # The official direct match summary already contains the incidents.
+        elif await incident_tab.count() == 1:
             await incident_tab.evaluate("(b) => b.click()")
         else:
             tabs = modal.locator(".sidgad-modal-tab-btn:visible")
@@ -403,6 +386,7 @@ async def capture_one(browser, match, *, season, started_ids):
             if stable >= 3: break
             await page.wait_for_timeout(650)
         if stable < 3: raise RuntimeError("fecapa_incidents_not_stable")
+        if league and re.fullmatch(r"\d{4,10}",match_id) and denied:raise RuntimeError("fecapa_http_"+str(denied[0]))
         captured = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
         incidents = parse_incidents(text, fixture, season=season, observed_at=captured)
         if not incidents:
@@ -442,15 +426,16 @@ async def capture_selected(selected, *, season, started_ids):
     async with async_playwright() as p:
         browser = await p.webkit.launch(headless=False)
         try:
-            sem=asyncio.Semaphore(1)  # FECAPA actas are captured sequentially to avoid shared-site load races.
-            async def one(match):
-                async with sem:
-                    try:return await capture_one(browser,match,season=season,started_ids=started_ids)
-                    except Exception as exc:
-                        print("::warning::Incidències "+str(match.get('fixture',{}).get('matchId'))+": "+str(exc)[:160])
-                        return None
-            results=await asyncio.gather(*(one(match) for match in selected))
-            return [r for r in results if r]
+            results=[]
+            for match in selected:
+                try:
+                    row=await capture_one(browser,match,season=season,started_ids=started_ids)
+                    if row:results.append(row)
+                except Exception as exc:
+                    print("::warning::Incidències "+str(match.get('fixture',{}).get('matchId'))+": "+str(exc)[:160])
+                    if re.search(r"fecapa_http_(401|403|429|503)",str(exc)):
+                        raise  # Respect denial; no further FECAPA requests in this block.
+            return results
         finally: await browser.close()
 
 def main():

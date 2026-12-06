@@ -1,6 +1,10 @@
 name: "ZonaOK - HC Import Live"
 run-name: "ZonaOK - HC Import Live · ${{ inputs.mode || 'test' }}"
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/zonaok-hc-import-live.yml'
   workflow_dispatch:
     inputs:
       mode:
@@ -27,11 +31,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 7
     env:
-      MODE: ${{ github.event_name == 'schedule' && 'tick' || inputs.mode || 'test' }}
+      MODE: ${{ (github.event_name == 'schedule' || github.event_name == 'push') && 'tick' || inputs.mode || 'test' }}
       PUBLISH: ${{ github.event_name == 'push' || github.event_name == 'schedule' || inputs.publish }}
       PYTHONPATH: scripts
       ZONAOK_BROWSER: webkit
-      ZONAOK_URGENT_LIVE: ${{ inputs.match_cycle_only && '1' || '0' }}
+      ZONAOK_URGENT_LIVE: ${{ (github.event_name == 'push' || inputs.match_cycle_only) && '1' || '0' }}
       GH_TOKEN: ${{ github.token }}
     steps:
       - name: Marcar l’inici del bloc d’importació
@@ -46,7 +50,7 @@ jobs:
       - name: Revalidar la finestra HC
         id: window
         env:
-          MATCH_CYCLE_ONLY: ${{ inputs.match_cycle_only || false }}
+          MATCH_CYCLE_ONLY: ${{ github.event_name == 'push' || inputs.match_cycle_only || false }}
         run: |
           if [[ "$MATCH_CYCLE_ONLY" == true ]]; then
             python scripts/zonaok_match_cycle.py window --sport hc

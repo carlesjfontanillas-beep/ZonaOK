@@ -164,7 +164,7 @@ def main():
         git('config','user.name','github-actions[bot]',deadline=deadline)
         git('config','user.email','41898282+github-actions[bot]@users.noreply.github.com',deadline=deadline)
         with TemporaryDirectory() as tmp:
-            for kind in BOUNDS:
+            for kind in (('incidencies','directe','actes','classificacions') if os.environ.get('ZONAOK_URGENT_LIVE')=='1' else BOUNDS):
                 if not due.get(kind):continue
                 if deadline-time.monotonic()<85:
                     report.setdefault('deferred',[]).append(kind);continue

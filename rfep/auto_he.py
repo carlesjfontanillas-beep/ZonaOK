@@ -357,7 +357,8 @@ async def capture(d,s,task):
         if kind=='live':target=pilot.ROOT
         elif kind=='calendar':target=pilot.url(liga=lid,vista='calendar')
         elif kind=='standings':target=pilot.url(liga=lid,vista='clasificaciones')
-        elif kind in ('acta','live-acta'):pilot.MATCH=ref;target=pilot.url(liga=lid,vista='calendar',partido=ref)
+        elif kind=='live-acta':pilot.MATCH=ref;target=pilot.url(liga=lid,partido=ref)
+        elif kind=='acta':pilot.MATCH=ref;target=pilot.url(liga=lid,vista='calendar',partido=ref)
         elif kind=='stats':target=pilot.url(liga=lid,vista='estadisticas')
         elif kind=='teams':target=pilot.url(liga=lid,vista='plantillas')
         elif kind=='roster':pilot.TEAM=ref;target=pilot.url(liga=lid,vista='plantillas',filtro=ref)
@@ -412,10 +413,10 @@ async def capture(d,s,task):
             assert await modal.count()==1
             modal_text=await modal.inner_text()
             official=modal_snapshot(modal_text,fixture)
-            if official and official['matchStatus']=='FINAL':
-                if apply_verified_live_id(d,fixture,ref,official):
-                    f=next(r for r in d['directe']['rows'] if match_key(r)==ident)
-                    fixture={**f,'internalId':fixture_id(f)}
+            if not official or not apply_verified_live_id(d,fixture,ref,official):
+                raise ValueError('RFEP direct IDP identity or score unverified')
+            f=next(r for r in d['directe']['rows'] if match_key(r)==ident)
+            fixture={**f,'internalId':fixture_id(f)}
             fouls=official_team_fouls(modal_text,events,fixture)
             # Read the official header only, never the period labels in the incident list.
             header=re.split(r'FICHA RESUMEN|ESTAD[IÍ]STICAS DEL PARTIDO|INCIDENCIAS',modal_text,maxsplit=1,flags=re.I)[0]
