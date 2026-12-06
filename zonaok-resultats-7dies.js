@@ -546,11 +546,25 @@
     counter.textContent = `${selected.length} ${selected.length === 1 ? 'partit' : 'partits'}`;
     content.replaceChildren();
     if (!selected.length) {
+      if(activePeriod==='live'){
+        const current=madridTimeKey(new Date());
+        const upcoming=loadedRows.filter(r=>r&&window.ZonaOKFederacions?.allowRow(r)!==false&&/^20\d\d-\d\d-\d\d$/.test(String(r.iso))&&/^\d{2}:\d{2}$/.test(String(r.time))&&r.home&&r.away&&rowDateKey(r)>current&&!cancelledStatus.test(norm(r.status))&&!liveStatus.test(norm(r.status))&&!confirmedFinish(r,current)&&(!club||['home','away'].some(side=>queryMatches(teamLabel(r[side],teamKey(r[side],r[side+'Logo'],r,side),r,side),club)))&&categoryMatches(r,category,availableCategories,selectedCategory)).sort((a,b)=>rowDateKey(a).localeCompare(rowDateKey(b))||norm(a.competition).localeCompare(norm(b.competition),'ca'));
+        const box=make('div','empty');
+        box.append(make('div','',club||category?'Ara no hi ha cap partit en joc amb aquests filtres.':'Ara no hi ha cap partit en joc.'));
+        const next=upcoming[0];
+        if(next){
+          const info=make('div','zok-next-fixture');
+          info.append(make('strong','','El pròxim partit programat és:'),make('div','',prettyDate(next.iso)+' · '+next.time+' h · '+(next.federation==='HE'?'HE':'HC')),make('strong','',teamLabel(next.home,teamKey(next.home,next.homeLogo,next,'home'),next,'home')+' – '+teamLabel(next.away,teamKey(next.away,next.awayLogo,next,'away'),next,'away')),make('div','',next.competition||''));
+          box.append(info);
+        }else box.append(make('div','','No consta cap pròxim partit programat amb les dades i filtres disponibles.'));
+        content.append(box);
+      }else{
       const period = activePeriod === 'upcoming' ? 'els pròxims 7 dies' : 'els darrers 7 dies';
       content.append(make('div', 'empty', activePeriod === 'live' ?
         (window.ZonaOKFederacions?.mode==='esp'?'Encara no tenim informació HE en temps real.':matches.length ? 'No hi ha partits en joc amb aquests filtres.' : 'No hi ha partits HC en joc ara mateix.') :
         (matches.length ? 'No hi ha partits amb aquests filtres durant '+period+'.' :
         'No hi ha partits '+(activePeriod === 'past' ? 'finalitzats' : 'programats')+' durant '+period+'.')));
+      }
     } else for (const row of selected) {
       content.append(buildCard(row));
       if(activePeriod==='past'&&club)window.ZonaOKPaintResult?.(content.lastElementChild,row,()=>{
@@ -690,6 +704,7 @@
       #${ID} .zok-recent-card .zok-recent-live.is-estimated{font-size:8px;color:#526d85}
       #${ID} .zok-recent-card .is-estimated .zok-live-dot{background:#7790a3}
       #${ID} .zok-recent-status-row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 0 10px}
+      #${ID} .zok-next-fixture{display:grid;gap:5px;margin-top:12px;padding-top:12px;border-top:1px solid #7597b055;font-size:13px;color:#dcecf7} #${ID} .zok-next-fixture strong{color:#fbc252}
       #${ID} .zok-recent-stamp{font-size:11px;color:#b6d2e5;margin:0;line-height:1.35;flex:1;min-width:0}
       @media(max-width:370px){
         #${ID} .zok-recent-card{padding:4px 6px}
