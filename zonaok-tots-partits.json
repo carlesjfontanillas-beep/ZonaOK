@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-06T18:20:23Z",
+  "updatedAt": "2026-12-06T18:25:16Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-05T07:32:05Z",
@@ -314,14 +314,14 @@
       "unresolvedCount": 1
     },
     "directe": {
-      "capturedAt": "2026-12-06T18:20:22Z",
-      "mergedAt": "2026-12-06T18:20:23Z",
+      "capturedAt": "2026-12-06T18:25:16Z",
+      "mergedAt": "2026-12-06T18:25:16Z",
       "new": 0,
-      "updated": 1,
-      "unmatched": 1,
+      "updated": 2,
+      "unmatched": 0,
       "ambiguousOrInvalid": 0,
       "unchanged": 4,
-      "stateRegistered": 0
+      "stateRegistered": 1
     },
     "actes": {
       "capturedAt": "2026-11-27T06:07:13Z",
@@ -162702,12 +162702,12 @@
       "actaUrl": "",
       "status": "EN JOC",
       "round": "",
-      "homeScore": 3,
+      "homeScore": 4,
       "awayScore": 2,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-06T18:20:22Z",
+      "scoreUpdatedAt": "2026-12-06T18:25:16Z",
       "scoreSource": "En directe",
-      "directeUpdatedAt": "2026-12-06T18:20:22Z",
+      "directeUpdatedAt": "2026-12-06T18:25:16Z",
       "lastAgendaAt": "2026-12-01T08:15:52Z",
       "agendaScheduleChange": {
         "previousIso": "2026-12-06",
@@ -162715,7 +162715,38 @@
         "capturedAt": "2026-12-01T08:15:52Z",
         "proof": "unique-season-pair"
       },
-      "lastDirecteAt": "2026-12-06T18:20:22Z"
+      "lastDirecteAt": "2026-12-06T18:25:16Z"
+    },
+    {
+      "iso": "2026-12-06",
+      "time": "18:00",
+      "competition": "OK LIGA MASCULINA",
+      "home": "IHC",
+      "away": "PAS",
+      "homeLogo": "",
+      "awayLogo": "",
+      "round": "ROUND 7",
+      "venue": "",
+      "leagueId": "",
+      "matchId": "",
+      "homeScore": 1,
+      "awayScore": 0,
+      "status": "FINAL",
+      "actaUrl": "",
+      "stateFixtureSource": "FECAPA:En directe (competició estatal fora de l’Agenda)",
+      "stateIdentityCandidates": {
+        "home": [
+          "IGUALADA RIGAT HC"
+        ],
+        "away": [
+          "AITEX PAS ALCOI"
+        ]
+      },
+      "finalDetectedAt": "2026-12-06T18:25:16Z",
+      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-06T18:25:16Z",
+      "directeUpdatedAt": "2026-12-06T18:25:16Z",
+      "lastDirecteAt": "2026-12-06T18:25:16Z"
     },
     {
       "iso": "2026-12-06",
@@ -285843,8 +285874,8 @@
     }
   ],
   "stats": {
-    "total": 12229,
-    "withScores": 6661,
+    "total": 12230,
+    "withScores": 6662,
     "withActaLinks": 6583,
     "verifiedActes": 6493
   },

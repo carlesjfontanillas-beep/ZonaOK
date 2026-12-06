@@ -1,10 +1,10 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-06T18:11:35Z",
+  "publishedAt": "2026-12-06T18:25:17Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "resultats-7dies",
-  "agendaCount": 12229,
+  "agendaCount": 12230,
   "rows": [
     {
       "iso": "2026-11-29",
@@ -14198,6 +14198,37 @@
       "finalDetectedAt": "2026-12-06T18:02:26Z",
       "actaCheckedAt": "2026-12-06T18:04:23.576733+00:00",
       "actaState": "available"
+    },
+    {
+      "iso": "2026-12-06",
+      "time": "18:00",
+      "competition": "OK LIGA MASCULINA",
+      "home": "IHC",
+      "away": "PAS",
+      "homeLogo": "",
+      "awayLogo": "",
+      "round": "ROUND 7",
+      "venue": "",
+      "leagueId": "",
+      "matchId": "",
+      "homeScore": 1,
+      "awayScore": 0,
+      "status": "FINAL",
+      "actaUrl": "",
+      "stateFixtureSource": "FECAPA:En directe (competició estatal fora de l’Agenda)",
+      "stateIdentityCandidates": {
+        "home": [
+          "IGUALADA RIGAT HC"
+        ],
+        "away": [
+          "AITEX PAS ALCOI"
+        ]
+      },
+      "finalDetectedAt": "2026-12-06T18:25:16Z",
+      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-06T18:25:16Z",
+      "directeUpdatedAt": "2026-12-06T18:25:16Z",
+      "lastDirecteAt": "2026-12-06T18:25:16Z"
     }
   ]
 }

@@ -1,41 +1,23 @@
 {
   "new": 0,
-  "updated": 1,
-  "unmatched": 1,
+  "updated": 2,
+  "unmatched": 0,
   "ambiguousOrInvalid": 0,
   "unchanged": 4,
-  "unmatchedDetails": [
+  "unmatchedDetails": [],
+  "stateRegistered": 1,
+  "stateRegistrationDetails": [
     {
-      "reason": "no_unique_fixture",
-      "fecapa": {
-        "iso": "2026-12-06",
-        "time": "18:00",
-        "competition": "OK LIGA MASCULINA",
-        "home": "IHC",
-        "away": "PAS",
-        "homeScore": 1,
-        "awayScore": 0,
-        "homeLogo": "",
-        "awayLogo": "",
-        "leagueId": "",
-        "matchId": "",
-        "status": "PERIOD 2"
-      },
-      "sameTimeCandidates": [
-        {
-          "iso": "2026-12-06",
-          "time": "18:00",
-          "competition": "NACIONAL CATALANA FEMENINA",
-          "home": "CLUB PATÍ VOLTREGÀ",
-          "away": "IGUALADA FEMENÍ GRUPO GUZMÁN",
-          "leagueId": "",
-          "matchId": ""
-        }
-      ]
+      "iso": "2026-12-06",
+      "time": "18:00",
+      "competition": "OK LIGA MASCULINA",
+      "home": "IHC",
+      "away": "PAS",
+      "homeScore": 1,
+      "awayScore": 0,
+      "identityPending": []
     }
   ],
-  "stateRegistered": 0,
-  "stateRegistrationDetails": [],
   "legacyActes": 6583,
-  "resultsLast7Days": 535
+  "resultsLast7Days": 536
 }
