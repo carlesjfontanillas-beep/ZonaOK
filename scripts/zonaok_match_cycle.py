@@ -185,7 +185,11 @@ def stale_targets(windows, now, primary=None):
         if not windows.get(name):
             continue
         workflow, _, _ = WORKFLOWS[name]
-        history = runs(workflow)
+        try:
+            history = runs(workflow)
+        except (subprocess.SubprocessError, OSError, ValueError, KeyError) as error:
+            print(f"::warning::{workflow}: no es pot verificar la cua; es manté la resta de carrils: {error}", flush=True)
+            continue
         active = [run for run in history if run["status"] in ACTIVE]
         if active:
             for run in active:
@@ -273,20 +277,26 @@ def main():
         print(f"{sport}: {'finestra oberta' if windows[sport] else 'finestra tancada'}", flush=True)
     windows["push"] = windows["hc"] or windows["he"]
     windows["hc_data"] = False
-    if windows["hc"] and not Path(".github/zonaok-directe-only").exists():
-        from zonaok_live_finals import just_finished, recent_acta_final, targets
-        catalog = document("zonaok-tots-partits.json")
-        recent = [row for row in catalog["matches"] if just_finished(row, now)]
-        windows["hc_data"] = bool(any(recent_acta_final(r,now) and r.get("actaState")!="available" for r in recent) or targets({**catalog,"matches":recent},document("zonaok-classificacions.json"),now))
-
     windows["he_data"] = False
-    if windows["he"] and not Path(".github/zonaok-directe-only").exists():
-        from sys import path as module_path
-        module_path.insert(0,"rfep")
-        from auto_he_plan import recent_postmatch
-        data_state = Path("esp/auto-estat-dades.json")
-        queued = document(data_state).get("pending",{}) if data_state.exists() else {}
-        windows["he_data"] = bool(queued or any(recent_postmatch(r,now) for r in read_rows("esp/resultats.json","rows")))
+    if not Path(".github/zonaok-directe-only").exists():
+        if windows["hc"]:
+            try:
+                from zonaok_live_finals import just_finished, recent_acta_final, targets as standings_targets
+                catalog = document("zonaok-tots-partits.json")
+                recent = [row for row in catalog["matches"] if just_finished(row, now)]
+                windows["hc_data"] = bool(any(recent_acta_final(r,now) and r.get("actaState")!="available" for r in recent) or standings_targets({**catalog,"matches":recent},document("zonaok-classificacions.json"),now))
+            except (OSError, ValueError, KeyError, TypeError, ImportError) as error:
+                print(f"::warning::HC Dades: no es pot planificar: {error}",flush=True)
+        if windows["he"]:
+            try:
+                from sys import path as module_path
+                module_path.insert(0,"rfep")
+                from auto_he_plan import recent_postmatch
+                data_state = Path("esp/auto-estat-dades.json")
+                queued = document(data_state).get("pending",{}) if data_state.exists() else {}
+                windows["he_data"] = bool(queued or any(recent_postmatch(r,now) for r in read_rows("esp/resultats.json","rows")))
+            except (OSError, ValueError, KeyError, TypeError, ImportError) as error:
+                print(f"::warning::HE Dades: no es pot planificar: {error}",flush=True)
     report_freshness(windows, now)
     cron = os.environ.get("CRON", "")
     primary = SLOTS.get(cron) if args.mode == "coordinate" else None
