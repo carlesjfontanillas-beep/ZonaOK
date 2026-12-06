@@ -1,0 +1,73 @@
+name: "ZonaOK - Diagnòstic HC IDP 146651 (només lectura)"
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/zonaok-diagnostic-idp-146651.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: zonaok-import-global-hc-he
+  cancel-in-progress: false
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Preparar WebKit
+        run: |
+          python -m pip install 'playwright>=1.55,<2'
+          python -m playwright install --with-deps webkit
+      - name: Llegir exclusivament la fitxa oficial 146651
+        env:
+          PYTHONPATH: scripts
+        run: |
+          xvfb-run -a python - <<'PY'
+          import asyncio, json, re
+          from urllib.parse import urlparse
+          from playwright.async_api import async_playwright
+          from zonaok_push_live_incidents import parse_incidents, parse_team_fouls
+          async def main():
+              records=[]
+              denied=asyncio.Event()
+              async with async_playwright() as pw:
+                  browser=await pw.webkit.launch(headless=False)
+                  try:
+                      page=await browser.new_page(locale='ca-ES',timezone_id='Europe/Madrid')
+                      def response(r):
+                          u=urlparse(r.url)
+                          kind=r.request.resource_type
+                          if kind in ('document','script','stylesheet','xhr','fetch') and r.status>=400:
+                              records.append({'host':u.hostname,'path':u.path,'status':r.status,'kind':kind})
+                              if r.status in (401,403,429,503) and kind in ('document','script','xhr','fetch'):
+                                  denied.set()
+                          elif kind=='document':
+                              print('Document:',r.status,u.hostname,u.path,flush=True)
+                      page.on('response',response)
+                      try:
+                          await page.goto('https://www.hoqueipatins.fecapa.cat/?partido=146651',wait_until='domcontentloaded',timeout=20000)
+                          modal=page.locator('.sidgad-match-modal:visible')
+                          for _ in range(20):
+                              if denied.is_set():break
+                              if await modal.count()==1:
+                                  txt=await modal.inner_text()
+                                  if 'VOLTREG' in txt.upper() and 'IGUALADA' in txt.upper() and re.search(r'INCID[ÈE]NCIES',txt,re.I):
+                                      fixture={'leagueId':'4775','matchId':'146651','iso':'2026-12-06','time':'18:00','competition':'NACIONAL CATALANA FEMENINA','home':'CLUB PATÍ VOLTREGÀ','away':'IGUALADA FEMENÍ GRUPO GUZMÁN'}
+                                      incidents=parse_incidents(txt,fixture,season='2026/2027')
+                                      print('IDP 146651:',json.dumps({'status':await modal.locator('.sidgad-modal-status:visible').all_inner_texts(),'incidents':len(incidents),'goals':[{'period':e.get('period'),'clock':e.get('matchClock'),'score':e.get('score')} for e in incidents if e.get('event')=='goal'],'fouls':parse_team_fouls(txt)},ensure_ascii=False),flush=True)
+                                      return
+                              await page.wait_for_timeout(500)
+                          raise RuntimeError('Accés rebutjat; no es reintenta' if denied.is_set() else 'Fitxa o incidències no verificades')
+                      finally:
+                          print('HTTP diagnostic:',json.dumps(records,ensure_ascii=False),flush=True)
+                  finally:
+                      await browser.close()
+          asyncio.run(main())
+          PY
