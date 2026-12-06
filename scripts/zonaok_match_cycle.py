@@ -28,7 +28,7 @@ WORKFLOWS = {
 WAITING = {"queued", "pending", "requested", "waiting"}
 ACTIVE = WAITING | {"in_progress"}
 COORDINATOR = "zonaok-start-import-cycle.yml"
-CADENCE = {"push": 5, "hc": 10, "he": 10}
+CADENCE = {"push": 5, "hc": 7, "he": 7}
 PAUSED_HE = {"3571", "3572", "3573"}
 FAILURES = {"failure", "timed_out", "startup_failure", "action_required"}
 
@@ -243,10 +243,13 @@ def heartbeat():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("coordinate", "supervise", "window", "heartbeat"))
+    parser.add_argument("mode", choices=("coordinate", "supervise", "window", "heartbeat", "notify"))
     parser.add_argument("--sport", choices=("hc", "he"))
     args = parser.parse_args()
     now = datetime.now(timezone.utc)
+    if args.mode == "notify":
+        launch("push", followup=True)
+        return
     if args.mode == "heartbeat":
         heartbeat()
         return

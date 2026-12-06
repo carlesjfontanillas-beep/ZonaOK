@@ -70,8 +70,9 @@ def state_league(r):
 def requires_acta(r):
     if not historical(r) or state_league(r) or r.get('actaState')=='administrative':return False
     if WINDOW_NAME!='live':return True
-    from zonaok_live_finals import recent_acta_final
-    return recent_acta_final(r,datetime.now(timezone.utc))
+    from zonaok_live_finals import recent_acta_final,just_finished
+    now=datetime.now(timezone.utc)
+    return recent_acta_final(r,now) and (os.environ.get('ZONAOK_URGENT_LIVE')!='1' or just_finished(r,now))
 
 
 def summarize(doc):

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Capture FECAPA live incidents only for subscription-selected NC M/F fixtures."""
-import argparse, asyncio, hashlib, json, re, unicodedata
+import argparse, asyncio, hashlib, json, os, re, unicodedata
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -174,7 +174,13 @@ def candidates(catalog, *, now=None, verified_idp=None):
         # capture_one independently verifies that FECAPA itself is live.
         # Recover real incidents for recently finished NC matches too.
         # The Worker deduplicates stable event IDs, so a 6-hour replay cannot resend delivered events.
-        if not timedelta(0) <= elapsed <= timedelta(hours=6): continue
+        if os.environ.get('ZONAOK_URGENT_LIVE')=='1':
+            from zonaok_live_finals import just_finished
+            if status in FINISHED:
+                if not just_finished(row,now):continue
+            elif status not in LIVE and not timedelta(0)<=elapsed<=timedelta(minutes=10):continue
+            elif elapsed<timedelta(0) or elapsed>timedelta(hours=6):continue
+        elif not timedelta(0) <= elapsed <= timedelta(hours=6): continue
         fixture["internalId"] = ident
         output.append({"fixture": fixture, "status": row["status"]})
     return output

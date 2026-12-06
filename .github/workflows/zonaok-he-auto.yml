@@ -23,7 +23,7 @@ permissions:
   contents: write
   actions: write
 concurrency:
-  group: zonaok-import-global-hc-he
+  group: zonaok-import-he
   cancel-in-progress: false
   queue: max
 jobs:
@@ -129,7 +129,12 @@ jobs:
           for attempt in 1 2 3; do
             git fetch origin main
             git rebase origin/main || { git rebase --abort; exit 1; }
-            if git push origin HEAD:main; then exit 0; fi
+            if git push origin HEAD:main; then
+              if [[ "$MATCH_CYCLE_ONLY" == true ]]; then
+                python scripts/zonaok_match_cycle.py notify || echo '::warning::Push pendent del coordinador'
+              fi
+              exit 0
+            fi
           done
           exit 1
       # El progrés es publica abans de sortir; el tick següent recupera la cua persistent.

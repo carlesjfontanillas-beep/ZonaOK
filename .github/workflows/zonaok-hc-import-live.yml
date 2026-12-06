@@ -16,6 +16,7 @@ on:
         default: false
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: zonaok-import-global-hc-he
   cancel-in-progress: false
@@ -29,6 +30,8 @@ jobs:
       PUBLISH: ${{ github.event_name == 'push' || github.event_name == 'schedule' || inputs.publish }}
       PYTHONPATH: scripts
       ZONAOK_BROWSER: webkit
+      ZONAOK_URGENT_LIVE: ${{ inputs.match_cycle_only && '1' || '0' }}
+      GH_TOKEN: ${{ github.token }}
     steps:
       - name: Marcar l’inici del bloc d’importació
         run: echo "IMPORT_DEADLINE=$(( $(date +%s) + 420 ))" >> "$GITHUB_ENV"

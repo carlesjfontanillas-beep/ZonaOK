@@ -13,6 +13,12 @@ def stamp(v):
         d=datetime.fromisoformat(str(v or '').replace('Z','+00:00'))
         return d.astimezone(timezone.utc) if d.tzinfo else None
     except (ValueError,TypeError):return None
+def just_finished(r,now):
+    if not FINAL.search(norm(r.get('status'))) or not all(type(r.get(k)) is int and r[k]>=0 for k in ('homeScore','awayScore')):return False
+    observed=stamp(r.get('finalDetectedAt'))
+    if not observed:return False
+    return timedelta(0)<=now-observed<=timedelta(minutes=10)
+
 def current_final(r,now):
     if not FINAL.search(norm(r.get('status'))) or not all(type(r.get(k)) is int and r[k]>=0 for k in ('homeScore','awayScore')):return False
     try:kickoff=datetime.strptime(str(r.get('iso'))+' '+str(r.get('time')),'%Y-%m-%d %H:%M').replace(tzinfo=MADRID)

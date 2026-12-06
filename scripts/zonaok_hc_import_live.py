@@ -7,7 +7,7 @@ from pathlib import Path
 from statistics import median
 from tempfile import TemporaryDirectory
 from zonaok_schedule_gate import MADRID, should_run, directe_followup_count
-from zonaok_live_finals import recent_acta_final, targets
+from zonaok_live_finals import recent_acta_final, targets, just_finished
 
 CAT=Path('zonaok-tots-partits.json')
 STAND=Path('zonaok-classificacions.json')
@@ -32,9 +32,11 @@ def timeout_for(kind,state):
     return hi if len(samples)<3 else int(max(lo,min(hi,median(samples)*2+35)))
 def schedule(doc,standings,now,live_only=False):
     live,reason=should_run('directe','2,12,22,32,42,52 * * * *',now,CAT)
-    pending=sum(recent_acta_final(r,now) and r.get('actaState')!='available' for r in doc['matches'])
-    leagues=targets(doc,standings,now,include_yesterday=True)
-    return {'directe':live,'incidencies':not live_only,'actes':not live_only and bool(pending),'classificacions':not live_only and bool(leagues)}, {'directeReason':reason,'pendingActs':pending,'standingsLeagues':len(leagues),'urgent':bool(directe_followup_count(CAT,now))}
+    urgent=os.environ.get('ZONAOK_URGENT_LIVE')=='1'
+    finished=[r for r in doc['matches'] if just_finished(r,now)] if urgent else doc['matches']
+    pending=sum(recent_acta_final(r,now) and r.get('actaState')!='available' for r in finished)
+    leagues=targets({**doc,'matches':finished},standings,now,include_yesterday=not urgent)
+    return {'directe':live,'incidencies':urgent or not live_only,'actes':not live_only and bool(pending),'classificacions':not live_only and bool(leagues)}, {'directeReason':reason,'pendingActs':pending,'standingsLeagues':len(leagues),'urgent':bool(directe_followup_count(CAT,now))}
 class StageError(RuntimeError):pass
 def cmd(args,deadline,allowed=(0,),env=None):
     remaining=int(deadline-time.monotonic())
@@ -127,7 +129,9 @@ def stage(kind,work,deadline):
     if kind=='classificacions':
         cap=work/'standings.json';diag=work/'standings-report.json'
         # Explicit recent-final targets, including yesterday; do not mark a skipped read fresh.
-        selected=targets(read(CAT),read(STAND),utc(),include_yesterday=True)
+        catalog=read(CAT); now=utc(); urgent=os.environ.get('ZONAOK_URGENT_LIVE')=='1'
+        if urgent:catalog={**catalog,'matches':[r for r in catalog['matches'] if just_finished(r,now)]}
+        selected=targets(catalog,read(STAND),now,include_yesterday=not urgent)
         if not selected:return {'skipped':'no_stale_final_groups'}
         seconds=max(15,min(120,int(deadline-time.monotonic())-35))
         rc=py('zonaok_classificacions_auto.py','collect','--scope','live','--include-yesterday','--offset','0','--limit','20','--league-ids',','.join(selected),'--budget-seconds',str(seconds),'--existing',STAND,'--capture',cap,'--report',diag,deadline=deadline,web=True,allowed=(0,2))
@@ -167,7 +171,9 @@ def main():
                 clean_snapshot(deadline)
                 start=time.monotonic()
                 # Allow up to 35s separately for publication; never kill a push to main mid-stage deliberately.
-                end=min(deadline-35,start+timeout_for(kind,state))
+                limit=timeout_for(kind,state)
+                if os.environ.get('ZONAOK_URGENT_LIVE')=='1' and kind in ('actes','classificacions'):limit=min(limit,75)
+                end=min(deadline-35,start+limit)
                 work=Path(tmp)/kind;work.mkdir()
                 try:
                     result=stage(kind,work,end)
@@ -183,6 +189,9 @@ def main():
                     if args.publish:
                         save(STATE,state)
                         publication=publish(kind,deadline)
+                        if publication=='published' and kind in ('directe','incidencies') and os.environ.get('ZONAOK_URGENT_LIVE')=='1':
+                            try:py('zonaok_match_cycle.py','notify',deadline=min(deadline,time.monotonic()+15))
+                            except StageError as exc:print('::warning::Push deferred to coordinator:',exc,flush=True)
                     report['results'].append({'kind':kind,'status':'partial' if partial else 'verified','seconds':seconds,'publication':publication,**result})
                     due,_=schedule(read(CAT),read(STAND),utc(),live_only)
                 except (StageError,ValueError,OSError) as exc:

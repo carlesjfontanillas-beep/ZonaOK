@@ -2,7 +2,7 @@
 """RFEP-only scheduler: Madrid wall clock, match-window gating and durable work queue."""
 from datetime import datetime,timedelta
 from zoneinfo import ZoneInfo
-import re,hashlib,json
+import re,hashlib,json,os
 MADRID=ZoneInfo('Europe/Madrid')
 REGULAR=('3568','3569','3571','3574','3575','3572','3573')
 CUPS=('3592','3593')
@@ -44,9 +44,9 @@ def live_incidence_targets(rows, now, final_captures):
         if ACTIVE.search(status) and not FINAL.search(status):
             targets.add(ident)
         elif FINAL.search(status) and ident not in final_captures:
-            try: captured=datetime.fromisoformat(row.get('capturedAt','').replace('Z','+00:00'))
+            try: captured=datetime.fromisoformat((row.get('finalDetectedAt') or row.get('capturedAt','')).replace('Z','+00:00'))
             except (TypeError, ValueError, AttributeError): continue
-            if captured.tzinfo and timedelta(0)<=now-captured<=timedelta(minutes=25):
+            if captured.tzinfo and timedelta(0)<=now-captured<=timedelta(minutes=10 if os.environ.get('MATCH_CYCLE_ONLY')=='true' else 25):
                 targets.add(ident)
     return targets
 

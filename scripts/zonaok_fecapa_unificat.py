@@ -14,6 +14,7 @@ import argparse
 from functools import lru_cache
 import asyncio
 import json
+import os
 import re
 import sys
 import subprocess
@@ -1163,6 +1164,8 @@ async def collect_directe(ctx,args,diagnostic):
             'dates':sorted(set(r['iso'] for r in rows)),
             'withScores':sum(score_tuple(r) for r in rows)}
         rows=[r for r in rows if direct_live_window(r,now)]
+        if os.environ.get('ZONAOK_URGENT_LIVE')=='1':
+            rows=[r for r in rows if urgent_scoreboard_row(r,now)]
         diagnostic['selectionWindow']['accepted']=len(rows)
         diagnostic['selectionWindow']['acceptedWithScores']=sum(score_tuple(r) for r in rows)
         diagnostic['territoriesNeedingRecovery']=[k for k in ('BARCELONA','LLEIDA','TARRAGONA','GIRONA') if territories.get(k,{}).get('status')!='verified']
@@ -1170,7 +1173,9 @@ async def collect_directe(ctx,args,diagnostic):
         try:
             # Keep the primary capture intact; calendar fallback only fills
             # unresolved exact fixtures and is never allowed to replace a score.
-            rows.extend(await asyncio.wait_for(collect_base_calendar_fallback(ctx,diagnostic),timeout=35))
+            if os.environ.get('ZONAOK_URGENT_LIVE')!='1':
+                rows.extend(await asyncio.wait_for(collect_base_calendar_fallback(ctx,diagnostic),timeout=35))
+            else:diagnostic['baseCalendarFallback']={'deferred':'historical_recovery_outside_urgent_cycle'}
         except Exception as exc:
             diagnostic['warnings'].append('Calendaris base: '+type(exc).__name__)
         require_directe_access(diagnostic)
@@ -1540,6 +1545,17 @@ def direct_schedule_hold(r):
              or r.get('time')=='00:00'))
 
 
+def urgent_scoreboard_row(r,now):
+    if direct_schedule_hold(r):return False
+    try:start=datetime.strptime(f"{r.get('iso','')} {r.get('time','')}",'%Y-%m-%d %H:%M').replace(tzinfo=ZoneInfo('Europe/Madrid'))
+    except (ValueError,TypeError):return False
+    elapsed=now-start
+    status=norm(r.get('status'))
+    if re.search(r'AJORN|APLAZ|SUSP|CANCEL|ANUL',status):return False
+    if re.search(r'EN JOC|EN DIRECT|LIVE|PLAYING|PERIODE|PERIODO|DESCANS',status):
+        return timedelta(0)<=elapsed<=timedelta(hours=6)
+    return timedelta(0)<=elapsed<=timedelta(minutes=165) and bool(score_tuple(r))
+
 def direct_live_window(r,now=None):
     now=(now or datetime.now(ZoneInfo('Europe/Madrid'))).astimezone(ZoneInfo('Europe/Madrid'))
     try:
@@ -1779,6 +1795,10 @@ def merge_unified(packet,previous,mode):
                 continue
             rows.append(canonicalize(r));counts['new']+=1;continue
         old=rows[idx]
+        if mode=='directe' and os.environ.get('ZONAOK_URGENT_LIVE')=='1' and re.search(r'\b(FINAL|FINALITZAT|FINALIZADO|ACABAT|ACABADO|FINISHED|FULL TIME)\b',norm(old.get('status'))) and score_tuple(old):
+            from zonaok_live_finals import just_finished
+            if not just_finished(old,timestamp) and score_tuple(old)==score_tuple(r):
+                counts['unchanged']+=1;continue
         if mode=='directe' and r.get('calendarFallback'):
             if score_tuple(old) or base_fixture_key(old)!=base_fixture_key(r) or not base_category(old.get('competition')) or not score_tuple(r) or any(clean(old.get(k)) and clean(old.get(k))!=clean(r.get(k)) for k in ('leagueId','matchId')):
                 counts['unchanged']+=1;continue

@@ -136,7 +136,10 @@ def merge_live(d,raw):
         if scores(r) and (FINAL.search(x['status']) or ACTIVE.search(x['status'])):x.update(homeScore=r['homeScore'],awayScore=r['awayScore'])
         prior=next((q for q in existing if q['leagueId']==lid and x['matchId'] and key(q.get('matchId'))==x['matchId']),None)
         if prior and not FINAL.search(x['status']):x={**x,'homeScore':prior['homeScore'],'awayScore':prior['awayScore'],'status':'FINAL'}
-        if FINAL.search(x['status']) and scores(x) and x['matchId'].isdigit():append_final(d,x)
+        if FINAL.search(x['status']) and scores(x) and x['matchId'].isdigit():
+            old_live=next((q for q in d['directe']['rows'] if pair(q)==k and FINAL.search(key(q.get('status')))),None)
+            x['finalDetectedAt']=(prior or {}).get('finalDetectedAt') or (prior or {}).get('scoreUpdatedAt') or (old_live or {}).get('finalDetectedAt') or (old_live or {}).get('capturedAt') or STAMP
+            append_final(d,x)
         out.append(x)
     if not out and eligible:raise ValueError('No live fixture uniquely reconciled')
     archive_unidentified_finals(d,out)
@@ -455,8 +458,8 @@ async def capture(d,s,task):
         if p:await p.close()
 
 def match_cycle_standings_enabled():
-    return (os.environ.get('MATCH_CYCLE_ONLY') == 'true'
-            and not Path('.github/zonaok-directe-only').is_file())
+    # Live jobs may not scan old standings; historical queue is retained.
+    return False
 
 def selected_task(s, d, now):
     if os.environ.get('ZONAOK_DIRECTE_ONLY') != '1':
@@ -466,7 +469,7 @@ def selected_task(s, d, now):
     pending = {
         k: task for k, task in s['pending'].items()
         if task['kind'] in ('live', 'live-acta')
-        or (task['kind'] == 'calendar' and task.get('recoverLive'))
+        or (task['kind'] == 'calendar' and task.get('recoverLive') and os.environ.get('MATCH_CYCLE_ONLY')!='true')
         or (task['kind'] == 'standings' and task['id'] in due)
     }
     return next_task({**s, 'pending': pending})
