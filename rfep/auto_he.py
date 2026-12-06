@@ -51,6 +51,10 @@ def save_changed(d,before):
 def league_rows(d,n,lid):return [r for r in d[n]['rows'] if key(r['leagueId'])==lid]
 def clubmap(d,lid):return {norm(r['team']):r for r in league_rows(d,'clubs',lid)}
 def competition(d,lid):return next(r['competition'] for r in d['agenda']['rows'] if key(r['leagueId'])==lid)
+def video_url(r):
+    value=r.get('videoUrl')
+    return value if isinstance(value,str) and re.fullmatch(r'https://www\.okliga\.tv/player/\d+',value) else ''
+
 def final_record(r):
     return {**r,'status':'FINAL','scoreUpdatedAt':STAMP,'scoreSource':'RFEP'}
 def final_fixture_key(r):
@@ -90,9 +94,11 @@ def append_final(d,r):
     old=next((x for x in d['resultats']['rows'] if match_key(x)==match_key(r)),None)
     if old:
         assert pair(old)==pair(r),'result ID/team conflict'
-        if (old['homeScore'],old['awayScore'])==(r['homeScore'],r['awayScore']):
+        if (old['homeScore'],old['awayScore'])==(r['homeScore'],r['awayScore']) and (not video_url(r) or video_url(old)==video_url(r)):
             archive_unidentified_finals(d,[]);return
-    merge_rows(d,'resultats',[final_record(r)],match_key)
+    record=final_record(r)
+    if old and not video_url(record) and video_url(old):record['videoUrl']=video_url(old)
+    merge_rows(d,'resultats',[record],match_key)
     archive_unidentified_finals(d,[])
 def team_fields(d,lid,r):
     c=clubmap(d,lid)
@@ -124,6 +130,9 @@ def merge_live(d,raw):
         if k in seen:raise ValueError('Duplicate live fixture')
         seen.add(k)
         x=team_fields(d,lid,{**f,'leagueId':lid,'competition':competition(d,lid),'iso':r['iso'],'time':r['time'],'matchId':mid or key(f.get('matchId')),'status':r.get('status') or '','homeScore':None,'awayScore':None,'capturedAt':STAMP})
+        if video_url(r):
+            x['videoUrl']=video_url(r)
+            f['videoUrl']=video_url(r)
         if scores(r) and (FINAL.search(x['status']) or ACTIVE.search(x['status'])):x.update(homeScore=r['homeScore'],awayScore=r['awayScore'])
         prior=next((q for q in existing if q['leagueId']==lid and x['matchId'] and key(q.get('matchId'))==x['matchId']),None)
         if prior and not FINAL.search(x['status']):x={**x,'homeScore':prior['homeScore'],'awayScore':prior['awayScore'],'status':'FINAL'}
@@ -153,6 +162,7 @@ def merge_calendar(d,lid,raw,now):
         for field in ('iso','time','officialDate','officialTime','dateProvisional','timeProvisional','scheduleConfirmed','scheduleIssue'):
             if r.get('scheduleConfirmed') or not f.get('scheduleConfirmed'):
                 if field in r:x[field]=r[field]
+        if video_url(r):x['videoUrl']=video_url(r)
         if r.get('venue'):x['venue']=r['venue']
         if r.get('round'):x['round']=r['round']
         if r.get('status'):x['status']=r['status']
@@ -164,6 +174,10 @@ def merge_calendar(d,lid,raw,now):
             append_final(d,x)
         elif k in result_index:
             x.update(homeScore=result_index[k]['homeScore'],awayScore=result_index[k]['awayScore'],status='FINAL')
+        if video_url(x) and x['matchId'].isdigit() and k in result_index:
+            saved=result_index[k]
+            if key(saved.get('matchId'))==x['matchId'] and video_url(saved)!=video_url(x):
+                merge_rows(d,'resultats',[{**saved,'videoUrl':video_url(x)}],match_key)
         output.append(x)
     # Reconcile the live display with verified calendar finals immediately.
     finalized={pair(r):r for r in output if FINAL.search(key(r.get('status'))) and scores(r)}
