@@ -129,7 +129,35 @@ function selectHE(packet,row,league,mid){
  const m=matches[0];
  return {...m,fixture:{...row,...m.fixture,leagueId:league,matchId:String(m.matchId)},observedAt:m.capturedAt||m.incidents.map(e=>e.observedAt||'').sort().pop()||packet.capturedAt};
 }
+// Live incident packets are public in main, before Pages has deployed them.
+const livePackets=new Map(), liveRequests=new Map();
+const packetStamp=p=>Math.max(0,...[p?.capturedAt,p?.updatedAt,p?.publishedAt,...Object.values(p?.matches||{}).map(m=>m.observedAt)].map(v=>Date.parse(v)).filter(Number.isFinite));
+const validLivePacket=(p,path)=>path.startsWith('esp/')?p?.source==='RFEP'&&Array.isArray(p.rows):p?.schema==='zonaok-live-incidents-v1'&&p.season==='2026/2027';
+function readLivePacket(path){
+ if(liveRequests.has(path))return liveRequests.get(path);
+ const job=(async()=>{
+  let packet;
+  const raw='https://raw.githubusercontent.com/carlesjfontanillas-beep/ZonaOK/main/'+path+'?v='+Math.floor(Date.now()/15000);
+  try{
+   const r=await fetch(raw,{cache:'no-store',signal:AbortSignal.timeout(4500)});
+   if(r.ok){const p=await r.json();if(validLivePacket(p,path))packet=p;}
+  }catch{}
+  if(!packet){
+   const r=await fetch(path,{cache:'no-cache'});
+   if(r.status===404)return livePackets.get(path)||null;
+   if(!r.ok)throw Error('HTTP '+r.status);
+   packet=await r.json();
+   if(!validLivePacket(packet,path))throw Error('Format d’incidències incorrecte');
+  }
+  const last=livePackets.get(path);
+  if(last&&packetStamp(last)>packetStamp(packet))return last;
+  livePackets.set(path,packet);
+  return packet;
+ })().finally(()=>liveRequests.delete(path));
+ liveRequests.set(path,job);return job;
+}
 async function readHE(row,league,mid,kind){
+ if(kind==='incidencies-directe')return selectHE(await readLivePacket('esp/incidencies-directe.json'),row,league,mid);
  const r=await fetch('esp/'+kind+'.json',{cache:'no-cache'});
  if(r.status===404)return null;if(!r.ok)throw Error('HTTP '+r.status);
  return selectHE(await r.json(),row,league,mid);
@@ -156,14 +184,14 @@ function open(row,raw,league){
  const tools=el('div','zok-li-tools'),count=el('strong','','Incidències del partit'),refresh=el('button','zok-li-refresh','↻ Actualitza');refresh.type='button';tools.append(count,refresh);
  const status=el('p','zok-af-muted','Carregant incidències publicades…');status.setAttribute('role','status');
  const list=el('div','zok-li-list');body.append(top,tools,status,list,el('p','zok-af-muted','Font: '+(isHE?'RFEP':'FECAPA')+' · Ordre de la lectura oficial. Minut i període segons la font.'));d.append(head,body);d.setAttribute('aria-label','Incidències de '+row.home+' – '+row.away);document.body.append(d);active=d;
- function draw(m){last=m;for(const [side,node] of [['home',homeFouls],['away',awayFouls]]){const value=m.teamFouls?.[side];node.querySelector('strong').textContent=Number.isInteger(value)&&value>=0?String(value):'—';node.title=Number.isInteger(value)&&value>=0?'Darrera lectura oficial de faltes'+(m.teamFoulsObservedAt?' · '+new Date(m.teamFoulsObservedAt).toLocaleString('ca-ES'):''):'Comptador oficial no disponible';}const events=Array.isArray(m.incidents)?m.incidents:[];count.textContent=(timelineEvents(m).length+Number(officialStart(m))+Number(officialFinal(m))+Number(halfTime(m,row).reached)+Number(halfTime(m,row).secondStarted))+' incidències';list.replaceChildren();if(m.fixture?.matchId){mid=String(m.fixture.matchId);setLink()}
+ function draw(m){if(last&&Date.parse(m.observedAt)<Date.parse(last.observedAt))return;last=m;for(const [side,node] of [['home',homeFouls],['away',awayFouls]]){const value=m.teamFouls?.[side];node.querySelector('strong').textContent=Number.isInteger(value)&&value>=0?String(value):'—';node.title=Number.isInteger(value)&&value>=0?'Darrera lectura oficial de faltes'+(m.teamFoulsObservedAt?' · '+new Date(m.teamFoulsObservedAt).toLocaleString('ca-ES'):''):'Comptador oficial no disponible';}const events=Array.isArray(m.incidents)?m.incidents:[];count.textContent=(timelineEvents(m).length+Number(officialStart(m))+Number(officialFinal(m))+Number(halfTime(m,row).reached)+Number(halfTime(m,row).secondStarted))+' incidències';list.replaceChildren();if(m.fixture?.matchId){mid=String(m.fixture.matchId);setLink()}
  const date=new Date(m.observedAt);status.textContent='Última lectura '+(isHE?'RFEP':'FECAPA')+': '+(isNaN(date.getTime())?'—':date.toLocaleString('ca-ES',{timeZone:'Europe/Madrid',dateStyle:'short',timeStyle:'short'}))+(events.length?'':' · Encara no hi ha incidències publicades en aquesta lectura.');
  const newer=incidentScore(row,m)||(isHE&&officialFinal(m)&&Number.isInteger(m.homeScore)&&Number.isInteger(m.awayScore)?[m.homeScore,m.awayScore]:null);if(newer){scoreLabel.textContent=newer.join(' : ');top.querySelector('p:last-child').textContent='Marcador provisional segons les incidències.';}if(officialFinal(m)){scoreLabel.style.color='#fbc252';top.querySelector('p:last-child').textContent='🏁 FINAL · Partit finalitzat segons la federació.';}
  renderTimeline(list,m,row);
 
  }
- async function load(){if(busy||!d.open)return;busy=true;refresh.disabled=true;try{if(isHE){const m=await readHE(row,league,mid,'incidencies-directe');if(!d.open)return;if(m)draw(m);else if(!last)status.textContent=mid?'Pendent de la primera lectura RFEP en directe. Les incidències apareixeran quan es publiquin.':'Pendent de l’identificador oficial RFEP del partit.';return;}const r=await fetch('zonaok-live-incidents.json',{cache:'no-cache'});if(r.status===404){if(!last)status.textContent='Encara no s’ha publicat el registre d’incidències. Pots consultar FECAPA amb el botó superior.';return}if(!r.ok)throw Error('HTTP '+r.status);const m=select(await r.json(),row,league,mid);if(!d.open)return;if(m)draw(m);else if(!last)status.textContent='Pendent de la primera lectura d’aquest partit. Les incidències apareixeran quan es publiquin.';}catch(_){if(d.open)status.textContent=last?'No s’ha pogut actualitzar. Es conserva l’última lectura.':'No s’ha pogut carregar el registre. Torna-ho a provar.';}finally{busy=false;refresh.disabled=false}}
- refresh.onclick=load;d.addEventListener('close',()=>{clearInterval(timer);d.remove();if(active===d)active=null},{once:true});d.showModal();load();timer=setInterval(load,30000);return true;
+ async function load(){if(busy||!d.open)return;busy=true;refresh.disabled=true;try{if(isHE){const m=await readHE(row,league,mid,'incidencies-directe');if(!d.open)return;if(m)draw(m);else if(!last)status.textContent=mid?'Pendent de la primera lectura RFEP en directe. Les incidències apareixeran quan es publiquin.':'Pendent de l’identificador oficial RFEP del partit.';return;}const packet=await readLivePacket('zonaok-live-incidents.json');if(!packet){if(!last)status.textContent='Encara no s’ha publicat el registre d’incidències. Pots consultar FECAPA amb el botó superior.';return}const m=select(packet,row,league,mid);if(!d.open)return;if(m)draw(m);else if(!last)status.textContent='Pendent de la primera lectura d’aquest partit. Les incidències apareixeran quan es publiquin.';}catch(_){if(d.open)status.textContent=last?'No s’ha pogut actualitzar. Es conserva l’última lectura.':'No s’ha pogut carregar el registre. Torna-ho a provar.';}finally{busy=false;refresh.disabled=false}}
+ refresh.onclick=load;d.addEventListener('close',()=>{clearInterval(timer);d.remove();if(active===d)active=null},{once:true});d.showModal();load();timer=setInterval(load,15000);return true;
 }
 if(typeof module!=='undefined'&&module.exports){module.exports={selectHE,eventSide,incidentScore,finalOverlay,officialFinal,officialStart,timelineEvents,halfTime};return;}
 let archive=null,heArchive=null,signature='',reading=false;
@@ -179,7 +207,7 @@ function overlayScore(row){
 }
 async function refreshScores(){
  if(reading||document.hidden)return;reading=true;
- try{const packets=await Promise.all(['zonaok-live-incidents.json','esp/incidencies-directe.json'].map(async url=>{try{const r=await fetch(url,{cache:'no-cache'});return r.ok?await r.json():null}catch(_){return null}}));
+ try{const packets=await Promise.all(['zonaok-live-incidents.json','esp/incidencies-directe.json'].map(async url=>{try{return await readLivePacket(url)}catch(_){return null}}));
  if(packets[0]?.schema==='zonaok-live-incidents-v1')archive=packets[0];
  if(packets[1]?.source==='RFEP')heArchive=packets[1];
  const next=JSON.stringify([archive?.matches,heArchive?.rows]);if(next===signature)return;
@@ -187,6 +215,6 @@ async function refreshScores(){
  }catch(_){}finally{reading=false}
 }
 window.ZonaOKLiveIncidents={open,readArchive,renderTimeline,incidentScore,overlayScore};
-void refreshScores();setInterval(refreshScores,30000);
+void refreshScores();setInterval(refreshScores,15000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)void refreshScores()});
 })();
