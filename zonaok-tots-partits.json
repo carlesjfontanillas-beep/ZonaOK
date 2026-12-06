@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-06T16:29:05Z",
+  "updatedAt": "2026-12-06T16:33:54Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-05T07:32:05Z",
@@ -314,13 +314,13 @@
       "unresolvedCount": 1
     },
     "directe": {
-      "capturedAt": "2026-12-06T16:26:04Z",
-      "mergedAt": "2026-12-06T16:26:05Z",
+      "capturedAt": "2026-12-06T16:33:53Z",
+      "mergedAt": "2026-12-06T16:33:54Z",
       "new": 0,
-      "updated": 236,
+      "updated": 1,
       "unmatched": 1,
       "ambiguousOrInvalid": 0,
-      "unchanged": 0,
+      "unchanged": 3,
       "stateRegistered": 0
     },
     "actes": {
@@ -162518,11 +162518,11 @@
       "homeScore": 5,
       "awayScore": 0,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-06T16:26:04Z",
+      "scoreUpdatedAt": "2026-12-06T16:33:53Z",
       "scoreSource": "En directe",
-      "directeUpdatedAt": "2026-12-06T16:26:04Z",
+      "directeUpdatedAt": "2026-12-06T16:33:53Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
-      "lastDirecteAt": "2026-12-06T16:26:04Z",
+      "lastDirecteAt": "2026-12-06T16:33:53Z",
       "finalDetectedAt": "2026-12-06T16:26:04Z",
       "actaState": "available",
       "actaCheckedAt": "2026-12-06T16:28:35.429951+00:00"
