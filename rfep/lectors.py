@@ -49,6 +49,18 @@ JS_CALENDAR = r"""(league) => {
     try{const u=new URL(src,location.href);return u.protocol==='https:'&&u.hostname==='sidgad.cloud'&&
       /^\/(?:fep|rfep)\/images\/logos_clubes\/[a-z0-9][a-z0-9_-]*\.(?:png|gif)$/i.test(u.pathname)?u.href:'';}catch(_){return '';}
   };
+  // Only an explicit, unique OK Liga TV player URL within this fixture.
+  const videoFromFixture=el=>{
+    const urls=new Set();
+    for(const node of [el,...el.querySelectorAll('*')]){
+      for(const attr of node.attributes||[]){
+        for(const m of attr.value.matchAll(/https?:\/\/(?:www\.)?okliga\.tv\/player\/\d+(?![\w/])/gi)){
+          try{const u=new URL(m[0]);if(/^\/player\/\d+$/.test(u.pathname)&&/^(?:www\.)?okliga\.tv$/i.test(u.hostname))urls.add('https://www.okliga.tv'+u.pathname);}catch{}
+        }
+      }
+    }
+    return urls.size===1?[...urls][0]:'';
+  };
   const rows=[],discarded=[];let examined=0,invalid=0,ambiguousIds=0;
   const leaguesFound=new Set();
   // El calendari REAL es troba a sidgad-calendario-table. En directe és
@@ -136,7 +148,7 @@ JS_CALENDAR = r"""(league) => {
     const competition=phase||T(document.querySelector('.sidgad-calendario-fase'))||'';
     const status=T(node.querySelector('.sidgad-status-tag'));
     rows.push({iso:date,time,home,away,competition,leagueId,matchId,round,officialDate:officialDate||null,officialTime:officialTime||null,rawDate,rawTime,dateProvisional,timeProvisional,scheduleConfirmed,scheduleIssue,
-      homeScore:sc[0],awayScore:sc[1],actaUrl,status,
+      homeScore:sc[0],awayScore:sc[1],actaUrl,status,videoUrl:videoFromFixture(node),
       homeLogo,awayLogo,venue:T(node.querySelector('.sidgad-col-pista'))});
   }
   // Compatibilitat amb calendaris de format antic, només quan no hi ha
@@ -157,7 +169,7 @@ JS_CALENDAR = r"""(league) => {
       const sc=score(T(el.querySelector('.sidgad-resultado-texto')));
       const comp=T(el.closest('.sidgad-liga-grupo')?.querySelector('.sidgad-liga-header-separador'))||T(document.querySelector('h1,h2'));
       rows.push({iso:date||null,time:time||'00:00',home,away,competition:comp,leagueId:meta.leagueId,matchId:meta.matchId,officialDate:date||null,officialTime:time||null,rawDate:sub,rawTime:sub,dateProvisional:false,timeProvisional:!time,scheduleConfirmed:!!date&&!!time,scheduleIssue:date&&time?null:'pending-or-invalid-schedule',
-        homeScore:sc[0],awayScore:sc[1],actaUrl:'',status:'',venue:''});
+        homeScore:sc[0],awayScore:sc[1],actaUrl:'',status:'',venue:'',videoUrl:videoFromFixture(el)});
     }
   }
   return {rows,count:rows.length,examined,invalid,discarded,provisional:rows.filter(r=>r.scheduleConfirmed===false).length,ambiguousIds,leaguesFound:[...leaguesFound],requestedLeague:league};
@@ -172,6 +184,18 @@ JS_DIRECTE = r"""(territory) => {
   if(!root)return {rows:[],errors:['No apareix la secció En directe'],seasonText};
   if(!m||m[1]!=='2026'||m[2]!=='2027')return {rows:[],errors:['Temporada no verificada: '+seasonText],seasonText};
   const logo=side=>{const src=side?.querySelector('img[src]')?.getAttribute('src')||'';try{const u=new URL(src,location.href);return u.protocol==='https:'&&u.hostname==='sidgad.cloud'&&/^\/(?:fep|rfep)\/images\/logos_clubes\/[a-z0-9][a-z0-9_-]*\.(?:png|gif)$/i.test(u.pathname)?u.href:'';}catch(_){return '';}};
+  // Only an explicit, unique OK Liga TV player URL within this fixture.
+  const videoFromFixture=el=>{
+    const urls=new Set();
+    for(const node of [el,...el.querySelectorAll('*')]){
+      for(const attr of node.attributes||[]){
+        for(const m of attr.value.matchAll(/https?:\/\/(?:www\.)?okliga\.tv\/player\/\d+(?![\w/])/gi)){
+          try{const u=new URL(m[0]);if(/^\/player\/\d+$/.test(u.pathname)&&/^(?:www\.)?okliga\.tv$/i.test(u.hostname))urls.add('https://www.okliga.tv'+u.pathname);}catch{}
+        }
+      }
+    }
+    return urls.size===1?[...urls][0]:'';
+  };
   const rows=[],errors=[],headers=new Set(),scoreFormats=new Set();let examined=0,invalid=0,territoryMatched=0;
   const aliases={BARCELONA:['BARCELONA','BCN'],LLEIDA:['LLEIDA','LERIDA'],TARRAGONA:['TARRAGONA'],GIRONA:['GIRONA','GERONA']};
   const regionWords=aliases[territory]||[];
@@ -228,7 +252,7 @@ JS_DIRECTE = r"""(territory) => {
     const status=suspended||(/^(PERIODE [12]|PERIODO [12]|DESCANS|DESCANSO)$/.test(N(liveState))?'EN JOC':(tag||liveState));
     rows.push({iso,time:dt[3].padStart(2,'0')+':'+dt[4],competition,home,away,
       homeScore:sm?+sm[1]:null,awayScore:sm?+sm[2]:null,
-      homeLogo:logo(h),awayLogo:logo(a),matchId,leagueId,actaUrl,venue:'',
+      homeLogo:logo(h),awayLogo:logo(a),matchId,leagueId,actaUrl,venue:'',videoUrl:videoFromFixture(el),
       round:T(a?.querySelector('.sidgad-equipo-sub')),status:status});
   }
   return {rows,counts:{examined,invalid,exported:rows.length,territoryMatched},errors,seasonText,headers:[...headers].slice(0,40),scoreFormats:[...scoreFormats]};
