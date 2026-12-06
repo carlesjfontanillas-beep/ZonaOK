@@ -19,16 +19,32 @@ jobs:
   plan:
     runs-on: ubuntu-latest
     steps:
+      - name: Aturar la preparació automàtica avui
+        id: manual_gate
+        env:
+          EVENT: ${{ github.event_name }}
+          ACTOR: ${{ github.actor }}
+        run: |
+          today="$(TZ=Europe/Madrid date +%F)"
+          if [ "$today" = "2026-12-06" ] && { [ "$EVENT" != workflow_dispatch ] || [ "$ACTOR" != "carlesjfontanillas-beep" ]; }; then
+            echo 'run=false' >> "$GITHUB_OUTPUT"
+          else
+            echo 'run=true' >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/checkout@v4
+        if: steps.manual_gate.outputs.run == 'true'
         with:
           ref: main
           fetch-depth: 0
       - uses: actions/setup-python@v5
+        if: steps.manual_gate.outputs.run == 'true'
         with:
           python-version: '3.12'
       - name: Provar finestres, transport i límit entre jornades
+        if: steps.manual_gate.outputs.run == 'true'
         run: python -m unittest discover -s tests -p 'test_push_*.py' -v
       - name: Publicar planificació sense enviar anticipadament
+        if: steps.manual_gate.outputs.run == 'true'
         run: |
           set -euo pipefail
           git config user.name 'github-actions[bot]'
@@ -46,7 +62,7 @@ jobs:
           exit 1
       - name: Activar comprovació dels avisos que ja toquen
         # El cicle de cinc minuts ja controla els enviaments periòdics.
-        if: github.event_name != 'schedule'
+        if: ${{ steps.manual_gate.outputs.run == 'true' && github.event_name != 'schedule' }}
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
