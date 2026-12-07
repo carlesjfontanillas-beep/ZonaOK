@@ -285,11 +285,42 @@ function renderFemExtraNormativa(panel,result){
  const a=el('a','zok-pref-doc','Especificacions FECAPA 2026/2027 · apartat '+rule.article+' (consultar web oficial) ↗');a.href='https://www.fcpatinatge.cat/';a.target='_blank';a.rel='noopener noreferrer';
  const b=el('a','zok-pref-search','↻ Buscar circulars '+currentSeason);b.href='https://www.google.com/search?q='+encodeURIComponent('site:fcpatinatge.cat hoquei patins circular normativa 2026 2027 '+result.competition);b.target='_blank';b.rel='noopener noreferrer';panel.append(b,a);
 }
+function fem13PlataSimulation(rows){
+ const ordered=rows.slice().sort((a,b)=>a.position-b.position);
+ const groups=Array.from({length:4},(_,i)=>{const rows=ordered.slice(i*5,i*5+5),valid=rows.filter(r=>Number.isFinite(r.coef));return {number:i+1,rows,valid:valid.length,mean:valid.length?valid.reduce((sum,r)=>sum+r.coef,0)/valid.length:null,vacancies:5-rows.length};});
+ const upper=groups[0].rows.filter(r=>Number.isFinite(r.coef)).sort(forecastOrder);
+ const tied=upper.length===5&&upper[3].coef===upper[4].coef&&upper[3].goalCoef===upper[4].goalCoef;
+ return {groups,cup:upper.length===5?upper.slice(0,tied?3:4):[],tied};
+}
+function renderFem13PlataForecast(panel,result,fmt){
+ const p=fem13PlataSimulation(result.rows);
+ panel.replaceChildren(el('h3','','PRONÒSTIC NOVA FASE · '+currentSeason),el('div','zok-pref-note','PRONÒSTIC PROVISIONAL · Especificacions 2026/2027, apartat 3.2.7. Quatre grups de cinc previstos. Amb 18 equips, es mantenen dues places addicionals pendents d’assignar als següents equips elegibles. No s’incorporen equips d’OR sense confirmació.'));
+ panel.append(el('h3','zok-phase-title','FASE 2 · GRUPS PLATA'));
+ for(const g of p.groups){
+  const first=(g.number-1)*5+1,last=first+4;
+  const box=phaseBox(panel,(g.number===1?'Plata Preferent':'Plata '+g.number)+' · '+g.rows.length+' equips'+(g.vacancies?' + '+g.vacancies+' places pendents':''),'Posicions '+first+'–'+last+' · repartiment per blocs com a hipòtesi ZonaOK. Dificultat: '+fmt(g.mean,3)+' / 3 (només equips amb coeficient vàlid).');
+  g.rows.forEach(r=>forecastTeam(box,r,fmt,'Posició actual '+r.position));
+  for(let i=0;i<g.vacancies;i++)box.append(el('div','zok-pref-team','Plaça '+(first+g.rows.length+i)+' · pendent del següent equip elegible'));
+ }
+ panel.append(el('h3','zok-phase-title','FASE 3 · PRONÒSTIC COMPETICIONS FINALS'));
+ if(p.cup.length){const box=phaseBox(panel,'Copa Catalana · '+p.cup.length+' candidats','Quatre primers del grup preferent, projectats segons els coeficients actuals.');p.cup.forEach((r,i)=>forecastTeam(box,r,fmt,'Posició simulada '+(i+1)));}
+ if(p.tied)panel.append(el('div','zok-pref-note','Empat exacte al tall; quarta plaça pendent.'));
+ if(!p.cup.length)panel.append(el('div','zok-pref-note','Dades insuficients per simular les places de Copa Catalana.'));
+}
+function renderFem13PlataNormativa(panel,result){
+ panel.replaceChildren(el('h3','','NORMATIVA · '+result.competition+' · '+currentSeason),el('div','zok-pref-note','Especificacions FECAPA 2026/2027 · apartat 3.2.7, pàgina 24.'));
+ phaseBox(panel,'Primera fase','Grup únic a una volta; el document preveu 19 partits (20 equips).');
+ phaseBox(panel,'Segona fase','Quatre grups de cinc segons classificació de primera fase. Doble volta. Simulació ZonaOK: 18 equips actuals i dues places pendents d’assignar. No es pressuposa la procedència dels equips addicionals.');
+ phaseBox(panel,'Copa Catalana','Els quatre primers del grup preferent accedeixen directament a la final a 4.');
+ const a=el('a','zok-pref-doc','Especificacions FECAPA 2026/2027 · pàgina 24 (consultar web oficial) ↗');a.href='https://www.fcpatinatge.cat/';a.target='_blank';a.rel='noopener noreferrer';
+ const b=el('a','zok-pref-search','↻ Buscar circulars '+currentSeason);b.href='https://www.google.com/search?q='+encodeURIComponent('site:fcpatinatge.cat hoquei patins circular normativa 2026 2027 FEM13');b.target='_blank';b.rel='noopener noreferrer';panel.append(b,a);
+}
 function femRule(family,league,groups,rows){
  if(groups.length!==1||rows.some((r,i)=>r.position!==i+1))return null;
  const common={reference:'2026/2027',confirmed:true,checkedOn:'07/12/2026'};
  if(family==='FEM 11 OR'&&String(league)==='4806'&&rows.length===15)return {...common,section:'FEM11 OR',kind:'fem11or',places:15};
  if(family==='FEM 15 PLATA'&&String(league)==='4803'&&rows.length===18)return {...common,section:'FEM15 PLATA',kind:'fem15plata',places:rows.length};
+ if(family==='FEM 13 PLATA'&&String(league)==='4805'&&[18,19,20].includes(rows.length))return {...common,section:'FEM13 PLATA',kind:'fem13plata',places:20};
  return femExtraRule(family,league,rows,common);
 }
 function fem11Simulation(rows){
@@ -339,6 +370,7 @@ function renderFem15PlataNormativa(panel,result){
  const b=el('a','zok-pref-search','↻ Buscar circulars '+currentSeason);b.href='https://www.google.com/search?q='+encodeURIComponent('site:fcpatinatge.cat hoquei patins circular normativa 2026 2027 FEM15');b.target='_blank';b.rel='noopener noreferrer';panel.append(b,a);
 }
 function renderFemForecast(panel,result,fmt){
+ if(result.femRule.kind==='fem13plata'){renderFem13PlataForecast(panel,result,fmt);return;}
  if(['play','seed','cup'].includes(result.femRule.kind)){renderFemExtraForecast(panel,result,fmt);return;}
  if(result.femRule.kind==='fem15plata'){renderFem15PlataForecast(panel,result,fmt);return;}
  const p=fem11Simulation(result.rows);
@@ -358,6 +390,7 @@ function renderFemForecast(panel,result,fmt){
  if(p.tied)panel.append(el('div','zok-pref-note','Empat exacte entre tercers al tall: no s’assigna la darrera plaça de Campionat.'));
 }
 function renderFemNormativa(panel,result){
+ if(result.femRule.kind==='fem13plata'){renderFem13PlataNormativa(panel,result);return;}
  if(['play','seed','cup'].includes(result.femRule.kind)){renderFemExtraNormativa(panel,result);return;}
  if(result.femRule.kind==='fem15plata'){renderFem15PlataNormativa(panel,result);return;}
  panel.replaceChildren(el('h3','','NORMATIVA · '+result.competition+' · '+currentSeason),el('div','zok-pref-note','Especificacions 2026/2027 · FEM11 OR, apartat 3.2.8, pàgina 24.'));
