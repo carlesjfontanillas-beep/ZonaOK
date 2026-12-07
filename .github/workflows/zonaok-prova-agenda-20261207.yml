@@ -1,0 +1,115 @@
+name: "ZonaOK - Prova puntual Agenda HE i HC"
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/zonaok-prova-agenda-20261207.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: zonaok-nocturn-worker
+  cancel-in-progress: false
+jobs:
+  comparar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONPATH: scripts:rfep
+      ZONAOK_BROWSER: webkit
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Confirmar que no interferim amb cap cicle
+        run: |
+          python - <<'PY'
+          from datetime import datetime,timezone,timedelta
+          from zonaok_match_cycle import sport_window,runs
+          from zonaok_nocturn import IMPORTS
+          now=datetime.now(timezone.utc)
+          if any(sport_window(s,t) for s in ('hc','he') for t in (now,now+timedelta(minutes=35))):
+              raise SystemExit('Hi ha una finestra de partits oberta o imminent; prova aturada.')
+          if any(r['status']!='completed' for w in IMPORTS for r in runs(w)):
+              raise SystemExit('Hi ha importacions actives; prova aturada.')
+          print('Repòs verificat; prova puntual de només lectura.')
+          PY
+      - name: Instal·lar WebKit
+        run: |
+          python -m pip install 'playwright>=1.55,<2' 'jsonschema>=4.23,<5'
+          python -m playwright install --with-deps webkit
+      - name: HE — comparar agenda oficial amb l'agenda guardada
+        id: he
+        timeout-minutes: 7
+        env:
+          ZONAOK_NIGHT_KINDS: calendar
+        run: |
+          set -euo pipefail
+          mkdir -p agenda-audit
+          cp esp/agenda.json agenda-audit/he-before.json
+          python rfep/auto_he.py validate
+          python rfep/auto_he.py gate --mode agenda
+          python - <<'PY'
+          from auto_he import state
+          if state().get('accessHold'):
+              raise SystemExit('RFEP: accés en pausa, no es consulta la font.')
+          PY
+          python rfep/auto_he.py run
+          python rfep/auto_he.py validate
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          from auto_he import state,pair
+          from auto_he_plan import ACTIVE_LEAGUES
+          old=json.loads(Path('agenda-audit/he-before.json').read_text())['rows']
+          new=json.loads(Path('esp/agenda.json').read_text())['rows']
+          a={pair(r):r for r in old if str(r.get('leagueId')) in ACTIVE_LEAGUES}
+          b={pair(r):r for r in new if str(r.get('leagueId')) in ACTIVE_LEAGUES}
+          changes=[]
+          for k,r in b.items():
+              p=a.get(k)
+              if p and (p.get('iso'),p.get('time'))!=(r.get('iso'),r.get('time')):
+                  changes.append({'leagueId':r.get('leagueId'),'competition':r.get('competition'),'home':r.get('home'),'away':r.get('away'),'previousIso':p.get('iso'),'previousTime':p.get('time'),'iso':r.get('iso'),'time':r.get('time')})
+          s=state()
+          report={'scheduleChanges':changes,'newFixtures':len(b.keys()-a.keys()),'pendingCalendars':[k for k in s.get('pending',{}) if k.startswith('calendar:')],'failedCalendars':[x for x in s.get('failed',[]) if str(x.get('task','')).startswith('calendar:')],'accessHold':s.get('accessHold')}
+          Path('agenda-audit/he-report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          print('HE AGENDA AUDIT:',json.dumps(report,ensure_ascii=False))
+          if s.get('accessHold'):raise SystemExit('Accés RFEP interromput; no es reintenta.')
+          PY
+      - name: HC — comparar agenda oficial amb l'agenda guardada
+        id: hc
+        if: ${{ !cancelled() && steps.he.outcome != 'skipped' }}
+        timeout-minutes: 16
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from datetime import datetime,timezone,timedelta
+          from zonaok_match_cycle import sport_window,runs
+          from zonaok_nocturn import IMPORTS
+          now=datetime.now(timezone.utc)
+          if any(sport_window(s,t) for s in ('hc','he') for t in (now,now+timedelta(minutes=18))) or any(r['status']!='completed' for w in IMPORTS for r in runs(w)):
+              raise SystemExit('Cicle de partits prioritari; prova HC aturada.')
+          PY
+          mkdir -p agenda-audit
+          xvfb-run -a python scripts/zonaok_agenda_daily.py collect
+          python scripts/zonaok_agenda_daily.py merge
+          python scripts/zonaok_agenda_daily.py validate
+          cp fusio-agenda-auto.json agenda-audit/hc-report.json
+          python - <<'PY'
+          import json
+          r=json.load(open('agenda-audit/hc-report.json'))
+          print('HC AGENDA AUDIT:',json.dumps({k:r.get(k) for k in ('capturedAt','sourceRows','scheduleChangeCount','scheduleChanges','newFixtureCount','recoveredResultCount','unresolvedCount')},ensure_ascii=False))
+          PY
+      - name: Desar informes de la prova
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zonaok-prova-agendes-20261207
+          path: agenda-audit/*report.json
+          if-no-files-found: warn
+          retention-days: 7
