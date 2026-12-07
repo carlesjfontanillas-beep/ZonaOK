@@ -641,9 +641,9 @@ async function renderPlayerStandings(selected,id){
    const reading=el('div','zok-jp-standing-reading');
    reading.append(el('p','zok-jp-note','Lectura: '+(Number.isNaN(stamp.getTime())?'—':stamp.toLocaleString('ca-ES',{timeZone:'Europe/Madrid',dateStyle:'short',timeStyle:'short'}))));
    const ownRows=group.standings.filter(r=>playerStandingTeamMatches(r,entry));
-   const rank=btn('Rànquing',()=>window.ZonaOKOpenCompetitionRanking({id:entry.id,leagueId:group.leagueId,name:entry.name,team:ownRows.length===1?ownRows[0].team:''},{competitions:catalog,capturedAt}),'zok-jp-standing-rank-btn');
-   window.ZonaOKSetRankingLabel(rank,'Rànquing',16);
-   rank.title='Obrir el rànquing de la competició de '+entry.name;rank.setAttribute('aria-label',rank.title);
+   const rank=btn('Pronòstic',()=>window.ZonaOKOpenCompetitionRanking({id:entry.id,leagueId:group.leagueId,name:entry.name,team:ownRows.length===1?ownRows[0].team:''},{competitions:catalog,capturedAt}),'zok-jp-standing-rank-btn');
+   window.ZonaOKSetRankingLabel(rank,'Pronòstic',16);
+   rank.title='Obrir el pronòstic de la competició de '+entry.name;rank.setAttribute('aria-label',rank.title);
    reading.append(rank);section.append(reading);
    const rows=group.standings,labels={PTS:'Pts',PJ:'PJ',PG:'PG',PE:'PE',PP:'PP',GF:'GF',GC:'GC',DIF:'DIF',SAN:'SAN'};
    const statKeys=[...new Set(rows.flatMap(r=>Object.keys(r.stats||{})))].filter(k=>rows.some(r=>r.stats?.[k]!==null&&r.stats?.[k]!==undefined&&r.stats?.[k]!==''));
