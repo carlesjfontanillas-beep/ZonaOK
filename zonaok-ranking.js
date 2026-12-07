@@ -144,8 +144,8 @@ function renderCupFinals(panel,sim,fmt){
  candidates.forEach(x=>forecastTeam(body,x.r,fmt,'Copa Catalana OR '+x.g+' · '+x.pos+'a posició simulada'));
 }
 function plataRule(family,league){
- const map={'4790':'ALEVI PLATA','4787':'INFANTIL PLATA','4791':'ALEVI BRONZE'};
- return map[String(league)]===family?{reference:'2025/2026',confirmed:false,checkedOn:'07/12/2026',bronze:String(league)==='4791',category:family.split(' ')[0]}:null;
+ const map={'4790':'ALEVI PLATA','4787':'INFANTIL PLATA','4791':'ALEVI BRONZE','4785':'JUVENIL PLATA','4783':'JUNIOR PLATA'};
+ return map[String(league)]===family?{reference:'2025/2026',confirmed:false,checkedOn:'07/12/2026',bronze:String(league)==='4791',seniorYouth:['4783','4785'].includes(String(league)),category:family.split(' ')[0]}:null;
 }
 function plataBuckets(rows,bronzeRows){
  const valid=rows.filter(validForecast);
@@ -160,7 +160,33 @@ function plataInputs(data,result){
  const bronze=b?(rule.bronze?result:buildFavoriteRanking(data,'4791',{groupId:b[0],category:b[1].name,team:''})):null;
  return plataBuckets(p.rows,bronze?bronze.rows:[]);
 }
+function splitOlderPlata(rows){
+ const valid=rows.filter(validForecast),pending=rows.filter(r=>!validForecast(r)),half=rows.length/2;
+ const count=Math.floor(half);
+ const before=valid[count-1],after=valid[count];
+ const tied=!!(before&&after&&before.position===after.position&&before.coef===after.coef&&before.goalCoef===after.goalCoef);
+ if(pending.length||!Number.isInteger(half)||tied)return {cup:[],federation:[],pending,half,tied,unresolved:true};
+ return {cup:valid.slice(0,count),federation:valid.slice(count),pending,half,tied,unresolved:false};
+}
+function renderOlderPlataForecast(panel,result,fmt){
+ const p=splitOlderPlata(result.rows),rule=result.plataRule;
+ panel.replaceChildren(el('h3','','PRONÒSTIC NOVA FASE · '+currentSeason),el('div','zok-pref-note','PRONÒSTIC PROVISIONAL · Escenari del 50% segons les especificacions '+rule.reference+' (3.1.2.3–4). Els grups de la fase actual tenen una mida diferent de la prevista en les bases anteriors. No es confirma que el tall s’apliqui enguany.'));
+ panel.append(el('h3','zok-phase-title','FASE 2 · NOVES COMPETICIONS'));
+ if(p.unresolved){panel.append(el('div','zok-pref-note',p.tied?'Empat exacte al tall; no s’assignen equips a una competició.':'Tall no determinable amb garanties: falten dades o cal confirmar l’arrodoniment.'));return;}
+ const names=['Copa Catalana Plata','Copa Federació'],notes=['Meitat superior del rànquing actual.','Meitat inferior del rànquing actual.'];
+ [p.cup,p.federation].forEach((rows,i)=>{const box=phaseBox(panel,names[i]+' · '+rows.length+' candidats',notes[i]);rows.forEach(r=>forecastTeam(box,r,fmt,r.group+' · '+r.position+'a posició · #'+r.rank));});
+ panel.append(el('div','zok-pref-note','No es simulen grups de 7 o 8 ni fases finals: cal confirmar el format actual i la distribució geogràfica de FECAPA. El nombre exacte d’equips de cada copa es pot ajustar oficialment.'));
+}
+function renderOlderPlataNormativa(panel,result){
+ const rule=result.plataRule;
+ panel.replaceChildren(el('h3','','NORMATIVA · '+result.competition+' · '+currentSeason),el('div','zok-pref-note','Referència: temporada anterior '+rule.reference+' · apartats 3.1.2.3–4. Normativa específica actual no localitzada.'));
+ phaseBox(panel,'Fase 1 · criteri d’accés','Meitat millor classificada: Copa Catalana Plata; meitat restant: Copa Federació. Ordre de posició del grup i coeficient. La federació pot arrodonir el tall per completar grups.');
+ phaseBox(panel,'Fase 2 · distribució','Grups de 7 o 8 per proximitat geogràfica. No es pronostiquen els grups concrets: les mides de la fase 1 actual difereixen de les bases anteriors.');
+ const a=el('a','zok-pref-doc','Especificacions FECAPA 2025/2026 · pàgina 19 ↗');a.href='https://www.fcpatinatge.cat/wp-content/uploads/2025/09/ESPECIFICACIONS-BASES-25-26-v28-8-25-2.pdf#page=19';a.target='_blank';a.rel='noopener noreferrer';
+ const b=el('a','zok-pref-search','↻ Buscar circulars '+currentSeason);b.href='https://www.google.com/search?q='+encodeURIComponent('site:fcpatinatge.cat hoquei patins circular normativa 2026 2027 '+result.competition);b.target='_blank';b.rel='noopener noreferrer';panel.append(b,a);
+}
 function renderPlataForecast(panel,result,fmt,data){
+ if(result.plataRule.seniorYouth){renderOlderPlataForecast(panel,result,fmt);return;}
  panel.replaceChildren(el('h3','','PRONÒSTIC NOVA FASE · '+currentSeason),el('div','zok-pref-note','PRONÒSTIC PROVISIONAL · Posicions actuals. Els grups i resultats futurs no són oficials.'));
  const p=plataInputs(data,result);if(!p){panel.append(el('div','zok-pref-note','Dades insuficients.'));return;}
  const names=['Copa Catalana Plata Preferent','Copa Catalana Plata','Copa Federació Preferent','Copa Federació'],notes=['Posicions 1–3 de Plata.','Posicions 4–7 de Plata.','Posicions 8–10 de Plata.','Posicions 11 i següents de Plata'+(result.plataRule.category==='ALEVI'?' i equips Aleví Bronze.':'. Infantil Bronze no incorporat: itinerari no verificat.')];
@@ -183,6 +209,7 @@ function renderPlataForecast(panel,result,fmt,data){
  panel.append(el('div','zok-pref-note','Les fases finals només es mostren quan el format simulat coincideix amb els requisits de les bases 2025/2026.'));
 }
 function renderPlataNormativa(panel,result){
+ if(result.plataRule.seniorYouth){renderOlderPlataNormativa(panel,result);return;}
  const rule=result.plataRule;
  panel.replaceChildren(el('h3','','NORMATIVA · '+result.competition+' · '+currentSeason),el('div','zok-pref-note','Referència: temporada anterior '+rule.reference+' · apartats 3.1.2.1–2.'));
  for(const [t,h] of [['Criteris d’accés','1–3 Copa Catalana Plata Preferent; 4–7 Copa Catalana Plata; 8–10 Copa Federació Preferent; 11 i següents Copa Federació. Aleví Bronze s’incorpora a la darrera.'],['Distribució','Grups de 7 o 8, equilibrats per posició, evitant rivals de la fase anterior.'],['Fases finals','Dos primers dels tres grups Preferent directes; tercers i quarts més 14 equips dels altres grups a eliminatòries. No s’aplica si la composició no coincideix.']])phaseBox(panel,t,h);
