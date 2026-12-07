@@ -11,10 +11,109 @@ const matchId=r=>[r.matchId,r.idp,r.id].some(v=>/^\d{4,10}$/.test(String(v??'').
 function categoryName(group){
  return group.replace(/\s+(?:GRUP|GRUPO|GROUP)\s+[A-Z0-9]+$/i,'').replace(/(\b(?:OR|PLATA|BRONZE|BRONCE|GOLD|SILVER))\s+\d+$/i,'$1').trim()||group;
 }
+function hcAge(v){
+ const n=norm(v);if(/\b(?:PB|PREBENJAMI|PREBENJAMIN|INICIACIO|INICIACION)\b/.test(n))return 8;
+ if(/\bMINIFEM\b/.test(n))return 9;
+ if(/\bBENJAMI[N]?\b/.test(n))return 10;
+ if(/\bALEVI[N]?\b/.test(n))return 12;
+ if(/\bINFANTIL\b/.test(n))return 14;
+ if(/\b(?:JUVENIL|CADET|CADETE)\b/.test(n))return 16;
+ if(/\bJUNIOR\b/.test(n))return 19;
+ const x=n.match(/\b(?:FEM(?:ENI|ENINO|ENINA)?|SUB|U)\s*(\d{1,2})\b/);if(x)return +x[1];
+ if(/\b(?:VETERANS?|VETERANOS?|LCV|MASTER)\b/.test(n))return 40;
+ if(/\b(?:SENIOR|CATALANA|NACIONAL|OK LIGA|IBERDROLA|ESTATAL|ABSOLUT[AA]?)\b/.test(n))return 30;
+ return 99;
+}
+function hcKey(v){return norm(v).replace(/\bFASE\s*(\d+)/g,'FASE $1').replace(/\s*-\s*/g,'-')}
+function hcPath(label){
+ const n=hcKey(label);
+ let category='',age=hcAge(n);
+ if(/\b(?:PB|PREBENJAMI|PREBENJAMIN)\b/.test(n))category='PREBENJAMÍ';
+ else if(/\bBENJAMI[N]?\b/.test(n))category='BENJAMÍ';
+ else if(/\bALEVI[N]?\b/.test(n))category='ALEVÍ';
+ else if(/\bINFANTIL\b/.test(n))category='INFANTIL';
+ else if(/\bJUVENIL\b/.test(n))category='JUVENIL';
+ else if(/\bJUNIOR\b/.test(n))category='JÚNIOR';
+ else if(/\bMINIFEM\b/.test(n))category='MINIFEM';
+ else {const fem=n.match(/\bFEM\s*(\d{1,2})\b/);if(fem)category='FEM '+fem[1]}
+ if(!category){const base=categoryName(label);return hcKey(base)===n?[label]:[base,label]}
+ const path=[category];
+ const tier=n.match(/\b(?:PLATA-BRONZE|PLATA-BRONCE|ORO|OR|PLATA|BRONZE|BRONCE|INICIACIO|INICIACION)\b/);
+ if(tier)path.push(tier[0].replace('ORO','OR').replace('BRONCE','BRONZE').replace('INICIACION','INICIACIÓ').replace('INICIACIO','INICIACIÓ').replace('INICIACIÓÓ','INICIACIÓ'));
+ if(category==='PREBENJAMÍ'||category==='BENJAMÍ'){
+  const region=n.match(/\b(?:BCN|BARCELONA|GIRONA|LLEIDA|TARRAGONA)\b/);
+  if(region)path.push(region[0]==='BCN'?'BARCELONA':region[0]);
+ }
+ const phase=n.match(/\b(?:FASE\s*(\d+)|F(\d+)|(\d+)[ªA]?\s*FASE)\b/);
+ const grp=n.match(/\b(?:GRUP|GRUPO|GROUP)\s+([A-Z0-9]+)$/)||(!phase&&tier?n.match(/\b(?:OR|ORO|PLATA|BRONZE|BRONCE|INICIACIO|INICIACION)\s+(\d+)$/):null);
+ if(phase||grp)path.push([phase?'Fase '+(phase[1]||phase[2]||phase[3]):'',grp?'Grup '+grp[1]:''].filter(Boolean).join(' · '));
+ return path;
+}
 function compareHC(a,b){
- const age=v=>{const n=norm(v);if(/\b(?:PB|PREBENJAMI|PREBENJAMIN|INICIACIO|INICIACION|ESCOLETA|ESCOLA|MINI)\b/.test(n))return 8;if(/\bBENJAMI[N]?\b/.test(n))return 10;if(/\bALEVI[N]?\b/.test(n))return 12;if(/\bINFANTIL\b/.test(n))return 14;if(/\b(?:JUVENIL|CADET|CADETE)\b/.test(n))return 16;if(/\bJUNIOR\b/.test(n))return 19;const x=n.match(/\b(?:FEM(?:ENI|ENINO|ENINA)?|SUB|U)\s*(\d{1,2})\b/);if(x)return +x[1];if(/\b(?:VETERANS?|VETERANOS?|LCV|MASTER)\b/.test(n))return 40;if(/\b(?:SENIOR|CATALANA|NACIONAL|OK LIGA|IBERDROLA|ESTATAL|ABSOLUT[AA]?)\b/.test(n))return 30;return 99};
- const tier=v=>{const n=norm(v);return /\b(?:OR|ORO)\b/.test(n)?0:/\bPLATA\b/.test(n)?1:/\b(?:BRONZE|BRONCE)\b/.test(n)?2:3};
- return age(a)-age(b)||tier(a)-tier(b)||a.localeCompare(b,'ca',{numeric:true,sensitivity:'base'});
+ const tier=v=>{const n=norm(v);return n==='INICIACIO'?0:n==='OR'?1:n==='PLATA'?2:n==='PLATA-BRONZE'?3:n==='BRONZE'?4:5};
+ return hcAge(a)-hcAge(b)||tier(a)-tier(b)||a.localeCompare(b,'ca',{numeric:true,sensitivity:'base'});
+}
+function buildHC(rows,groups,master){
+ const roots=new Map(),records=new Map(),byLeague=new Map(),byMatch=new Map(),byTeam=new Map(),byTeamId=new Map();
+ const available=!!master?.players&&!!master?.memberships;
+ const addIndex=(map,key,rec)=>{if(!key)return;if(!map.has(key))map.set(key,new Set());map.get(key).add(rec)};
+ const node=(name)=>({name,total:0,results:0,players:new Set(),children:new Map()});
+ const ensure=label=>{
+  const k=hcKey(label);if(records.has(k))return records.get(k);
+  let parent=roots;const path=[];
+  for(const name of hcPath(label)){const nk=hcKey(name);if(!parent.has(nk))parent.set(nk,node(name));const x=parent.get(nk);path.push(x);parent=x.children}
+  const rec={path,age:hcAge(path[0].name)};records.set(k,rec);return rec;
+ };
+ for(const r of rows||[]){
+  const label=text(r.competition)||'Sense categoria',rec=ensure(label),league=String(r.leagueId||'');
+  for(const x of rec.path){x.total++;if(score(r))x.results++}
+  if(league){addIndex(byLeague,league,rec);if(r.matchId)addIndex(byMatch,league+'|'+r.matchId,rec);for(const team of [r.home,r.away])if(team)addIndex(byTeam,league+'|'+hcKey(team),rec)}
+ }
+ for(const g of groups||[]){
+  const rec=records.get(hcKey(g.name)),league=String(g.leagueId||'');if(!rec||!league)continue;
+  addIndex(byLeague,league,rec);
+  for(const t of g.standings||[]){if(t.teamId)addIndex(byTeamId,league+'|'+t.teamId,rec);if(t.team)addIndex(byTeam,league+'|'+hcKey(t.team),rec)}
+ }
+ if(available){
+  const people=new Map(),validId=p=>p&&Object.prototype.hasOwnProperty.call(master.players,p.playerId)&&(!master.seasonId||p.seasonId===master.seasonId);
+  const state=v=>/\b(?:OK LIGA|IBERDROLA|ESTATAL|RFEP)\b/.test(norm(v));
+  const person=id=>{if(!people.has(id))people.set(id,{age:99,assignments:[]});return people.get(id)};
+  const intersect=(a,b)=>a.filter(x=>b.includes(x));
+  const record=(p,recs,age)=>{const entry=person(p.playerId);entry.age=Math.min(entry.age,age);if(recs.length){const common=recs.map(r=>r.path).reduce(intersect);if(common.length)entry.assignments.push({age,nodes:common})}};
+  for(const m of Object.values(master.memberships)){
+   if(!validId(m)||state(m.groupName)||state(m.leagueName))continue;
+   const league=String(m.leagueId||''),all=[...(byLeague.get(league)||[])].filter(r=>!state(r.path[0].name));
+   const exact=records.get(hcKey(m.groupName||m.leagueName)),teamId=[...(byTeamId.get(league+'|'+m.teamFilterId)||[])],team=[...(byTeam.get(league+'|'+hcKey(m.teamName))||[])];
+   let recs=exact&&all.includes(exact)?[exact]:teamId.length?teamId:team.length?team:all;
+   recs=recs.filter(r=>!state(r.path[0].name));
+   const ages=recs.map(r=>r.age),age=Math.min(hcAge(m.groupName),hcAge(m.leagueName),...ages);
+   record(m,recs.filter(r=>r.age===age),age);
+  }
+  for(const a of Object.values(master.matchAppearances||{})){
+   if(!validId(a))continue;
+   const recs=[...(byMatch.get(String(a.leagueId||'')+'|'+a.matchId)||[])].filter(r=>!state(r.path[0].name));
+   if(recs.length){const age=Math.min(...recs.map(r=>r.age));record(a,recs.filter(r=>r.age===age),age)}
+  }
+  for(const [id,p] of people)for(const a of p.assignments)if(a.age===p.age)for(const x of a.nodes)x.players.add(id);
+ }
+ const flatten=map=>[...map.values()].sort((a,b)=>compareHC(a.name,b.name)).map(x=>({name:x.name,total:x.total,results:x.results,players:available?x.players.size:null,groups:flatten(x.children)}));
+ return flatten(roots);
+}
+function hePlayerCounts(cats,pr){
+ const index=new Map(),byName=new Map();
+ for(const c of cats.values()){
+  c.players=Array.isArray(pr)?0:null;
+  c.playerIds=new Set();
+  for(const id of c.leagueIds||[]){if(!index.has(id))index.set(id,new Set());index.get(id).add(c)}
+  byName.set(norm(c.name),c);
+ }
+ if(Array.isArray(pr))for(const p of pr){
+  if(!p.playerId)continue;
+  const candidates=index.get(String(p.leagueId||'')),named=byName.get(norm(p.competition));
+  const c=candidates?.size===1?[...candidates][0]:named&&(!candidates||candidates.has(named))?named:null;
+  if(c)c.playerIds.add(String(p.playerId));
+ }
+ for(const c of cats.values()){if(Array.isArray(pr))c.players=c.playerIds.size;delete c.playerIds}
 }
 function compareHE(a,b){
  const level=v=>{const n=norm(v);return /\bOK\s*LIGA\b/.test(n)?(/\bPLATA\b/.test(n)?2:/\b(?:BRONZE|BRONCE)\b/.test(n)?3:0):/\b(?:IBERDROLA)\b/.test(n)?0:/\bSUPER\s*COPA\b/.test(n)?4:/\bCOPA\b/.test(n)?5:6};
@@ -43,7 +142,7 @@ function summarize(doc,standings,master,hcState){
  const memberships=master?.memberships&&typeof master.memberships==='object'?Object.keys(master.memberships).length:null;
  const appearances=master?.matchAppearances&&typeof master.matchAppearances==='object'?Object.keys(master.matchAppearances).length:null;
  return {hcState,season:text(doc?.season),updatedAt:stamp(doc?.updatedAt),total:rows?rows.length:null,results:rows?results:null,links:rows?links:null,identified:rows?identified:null,verified:rows?verified:null,pending:rows?pending:null,players,memberships,appearances,groups:groups?groups.length:null,teams:groups?groups.reduce((n,g)=>n+(Array.isArray(g.standings)?g.standings.length:0),0):null,
- sources:{agenda:stamp(source.agenda?.capturedAt),directe:stamp(source.directe?.capturedAt),actes:latest([source.actes?.capturedAt,...(rows||[]).filter(r=>r.actaState==='available').map(r=>r.actaCheckedAt)]),classificacions:latest([standings?.capturedAt,...(groups||[]).map(g=>g.standingsAt)]),jugadors:stamp(master?.updatedAt)},categories:[...categories.values()].sort(sort).map(c=>({...c,groups:[...c.groups.values()].sort(sort)}))};
+ sources:{agenda:stamp(source.agenda?.capturedAt),directe:stamp(source.directe?.capturedAt),actes:latest([source.actes?.capturedAt,...(rows||[]).filter(r=>r.actaState==='available').map(r=>r.actaCheckedAt)]),classificacions:latest([standings?.capturedAt,...(groups||[]).map(g=>g.standingsAt)]),jugadors:stamp(master?.updatedAt)},categories:buildHC(rows,groups,master)};
 }
 if(typeof module!=='undefined'&&module.exports){module.exports={summarize,categoryName};return}
 const el=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n};
@@ -74,21 +173,30 @@ function sourceCards(s){
  sourceRow(host,'Incidències Nacional Catalana',stamp(s.hcState?.last?.incidencies?.at),'Seguiment de les incidències oficials',HC_LIVE,'mode: tick','HC Live');
  sourceRow(host,'Notificacions push',null,'Enviament integrat al cicle · accés manual de recuperació','zonaok-push-events.yml','test_scenario: scheduled_now · federation: HC','Push');
 }
-function table(cats){
+function table(cats,he=false){
  const t=el('table','zok-dashboard-table'),head=el('thead'),tr=el('tr');
- for(const v of ['Categoria / grup','Partits','Resultats','Actes']){const th=el('th','',v);th.scope='col';tr.append(th)}head.append(tr);t.append(head);
- const body=el('tbody');
- for(const c of cats){const tr=el('tr');const cell=el('td');const detail=el('details'),summary=el('summary','',c.name);detail.append(summary);
-  if(c.groups.length>1){for(const g of c.groups){const line=el('div','zok-dashboard-group',g.name+' · '+fmt(g.total)+' P · '+fmt(g.results)+' R · '+fmt(g.identified)+' A');detail.append(line)}cell.append(detail)}
-  else cell.textContent=c.name;
-  tr.append(cell,el('td','',fmt(c.total)),el('td','',fmt(c.results)),el('td','',fmt(c.identified)));body.append(tr)
- }t.append(body);return t;
+ for(const v of [he?'Competició':'Categoria / grup','Partits','Resultats',he?'Jugador@s':'Jugadors']){const th=el('th','',v);th.scope='col';tr.append(th)}head.append(tr);t.append(head);
+ const body=el('tbody');t.append(body);
+ function add(c,depth=0,parent=null){
+  const row=el('tr'),cell=el('td'),kids=c.groups||[],btn=kids.length?el('button','', '▸ '+c.name):null,descendants=[];
+  cell.style.paddingLeft=(4+depth*10)+'px';
+  if(btn){btn.type='button';btn.style.cssText='all:unset;display:block;cursor:pointer;font-weight:700;color:inherit;overflow-wrap:anywhere;';btn.setAttribute('aria-expanded','false');cell.append(btn)}else cell.textContent=c.name;
+  if(depth===0)cell.style.fontWeight='700';
+  row.append(cell,el('td','',fmt(c.total)),el('td','',fmt(c.results)),el('td','',fmt(c.players)));body.append(row);
+  const item={row,open:false,children:descendants,parent};
+  if(parent)row.hidden=true;
+  for(const g of kids)descendants.push(add(g,depth+1,item));
+  function update(x,visible){x.row.hidden=!visible;for(const child of x.children)update(child,visible&&x.open)}
+  if(btn)btn.onclick=()=>{item.open=!item.open;btn.textContent=(item.open?'▾ ':'▸ ')+c.name;btn.setAttribute('aria-expanded',String(item.open));update(item,!row.hidden)};
+  return item;
+ }
+ for(const c of cats)add(c);return t;
 }
 function render(s){
  sourceCards(s);$('zok-dashboard-total').textContent=fmt(s.total)+' partits';
  const host=$('zok-dashboard-overview');host.replaceChildren();
  for(const [label,value] of [['Partits temporada',s.total],['Amb marcador',s.results],['Actes identificades (URL o ID)',s.identified],['Actes verificades',s.verified],['Amb marcador, acta no verificada',s.pending],['Jugadors',s.players],['Vinculacions',s.memberships],['Participacions en actes',s.appearances]]){const c=el('div','zok-dashboard-metric');c.append(el('strong','',fmt(value)),el('small','',label));host.append(c)}
- const cats=$('zok-dashboard-categories');cats.replaceChildren(el('p','zok-dashboard-hint','Resultats = amb marcador · Actes = amb URL o ID de partit (encara que no estiguin verificades). Prem una categoria per veure els grups.'));
+ const cats=$('zok-dashboard-categories');cats.replaceChildren(el('p','zok-dashboard-hint','Resultats = amb marcador · Jugadors = persones diferents a la categoria de menor edat en què juguen. Prem una categoria per veure subcategories i grups.'));
  if(s.total===null)cats.append(el('p','helper','No s’ha pogut carregar el catàleg de partits.'));else cats.append(table(s.categories));
 }
 let pending=false,lastData=[null,null,null,null],lastHE=[null,null,null,null,null,null,null];
@@ -116,8 +224,8 @@ function renderHE(packets){
  for(const [i,[label,at,detail]] of data.entries())sourceRow(host,label,at,detail,HE_LIVE,'mode: '+modes[i],'HE Live');
  sourceRow(host,'Vídeos OK Liga TV',latest([time(agenda),time(results),time(live)]),fmt([...rows.values()].filter(r=>/^https:\/\/www\.okliga\.tv\/player\/\d+$/.test(r.videoUrl||'')).length)+' partits amb enllaç',HE_LIVE,'mode: agenda','HE Live');
  sourceRow(host,'Notificacions push',null,'Enviament integrat al cicle · accés manual de recuperació','zonaok-push-events.yml','test_scenario: scheduled_now · federation: HE','Push');
- const cats=new Map();for(const r of rows.values()){const name=text(r.competition)||'Sense categoria';if(!cats.has(name))cats.set(name,{name,total:0,results:0,identified:0,groups:[]});const c=cats.get(name);c.total++;if(score(r))c.results++;if(ar.has(key(r)))c.identified++}
- const heCats=$('zok-dashboard-he-categories');if(heCats)heCats.replaceChildren(table([...cats.values()].sort((a,b)=>compareHE(a.name,b.name))));else host.append(table([...cats.values()].sort((a,b)=>compareHE(a.name,b.name))));
+ const cats=new Map();for(const r of rows.values()){const name=text(r.competition)||'Sense categoria';if(!cats.has(name))cats.set(name,{name,total:0,results:0,leagueIds:new Set(),groups:[]});const c=cats.get(name);c.total++;if(score(r))c.results++;if(r.leagueId)c.leagueIds.add(String(r.leagueId))}hePlayerCounts(cats,pr);
+ const heCats=$('zok-dashboard-he-categories');if(heCats)heCats.replaceChildren(table([...cats.values()].sort((a,b)=>compareHE(a.name,b.name)),true));else host.append(table([...cats.values()].sort((a,b)=>compareHE(a.name,b.name)),true));
  return count;
 }
 async function json(path,gzip=false){
