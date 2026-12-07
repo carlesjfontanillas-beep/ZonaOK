@@ -28,9 +28,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     concurrency:
-      group: zonaok-start-import-cycle
+      group: zonaok-start-import-cycle-v2
       cancel-in-progress: false
-      queue: max
     steps:
       - uses: actions/checkout@v4
         with:

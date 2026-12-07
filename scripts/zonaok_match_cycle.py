@@ -241,9 +241,10 @@ def scheduled_fallback_due(sport, now):
         # The workflow's existing concurrency lock still serializes its own runs.
         print(f"::warning::{workflow}: no es pot verificar la cua del cron de reserva: {error}", flush=True)
         return True
-    if any(run.get("status") in ACTIVE for run in history):
-        print(f"{workflow}: cron de reserva omès; ja hi ha una execució activa o en cua", flush=True)
+    if any(run.get("status") == "in_progress" for run in history):
+        print(f"{workflow}: cron de reserva omès; ja hi ha una execució activa", flush=True)
         return False
+    history = [run for run in history if run.get("status") == "completed" and run.get("conclusion") != "cancelled"]
     latest = history[0] if history else {}
     stamp = timestamp(latest.get("run_started_at")) or timestamp(latest.get("created_at"))
     age = now - stamp if stamp else None

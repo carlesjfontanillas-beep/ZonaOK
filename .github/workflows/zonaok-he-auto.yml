@@ -46,7 +46,6 @@ permissions:
 concurrency:
   group: zonaok-import-he
   cancel-in-progress: false
-  queue: max
 jobs:
   actualitzar:
     runs-on: ubuntu-latest
