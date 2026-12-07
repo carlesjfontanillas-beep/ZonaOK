@@ -1,4 +1,4 @@
-name: "ZonaOK - RFEP importació puntual de plantilles i actes pendents"
+name: "ANTIC - ZonaOK - RFEP importació puntual de plantilles i actes pendents"
 on:
   workflow_dispatch:
     inputs:
@@ -11,10 +11,6 @@ on:
         required: true
         default: '1'
         type: string
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/zonaok-rfep-detalls-pendents.yml'
 permissions:
   contents: read
   actions: read

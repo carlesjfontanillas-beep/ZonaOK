@@ -1,4 +1,4 @@
-name: "ZonaOK - RFEP completar importacions en blocs"
+name: "ANTIC - ZonaOK - RFEP completar importacions en blocs"
 on:
   workflow_dispatch:
     inputs:
@@ -11,10 +11,6 @@ on:
         required: false
         default: '1'
         type: string
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/zonaok-rfep-finals-blocs.yml'
 permissions:
   contents: read
   actions: read

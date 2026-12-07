@@ -1,10 +1,6 @@
-name: "ZonaOK - RFEP importació puntual altres competicions"
+name: "ANTIC - ZonaOK - RFEP importació puntual altres competicions"
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/zonaok-rfep-altres-competicions.yml'
 permissions:
   contents: read
   actions: read

@@ -1,10 +1,6 @@
-name: "ZonaOK - RFEP completar dades OK Lliga 3568"
+name: "ANTIC - ZonaOK - RFEP completar dades OK Lliga 3568"
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/zonaok-rfep-completar-puntual-3568.yml'
 permissions:
   contents: read
   actions: read

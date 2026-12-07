@@ -1,11 +1,6 @@
-name: "ZonaOK - RFEP reconciliació offline"
+name: "ANTIC - ZonaOK - RFEP reconciliació offline"
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/zonaok-rfep-reconciliacio.yml'
-
 permissions:
   contents: read
   actions: read

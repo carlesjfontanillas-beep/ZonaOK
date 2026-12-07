@@ -1,9 +1,6 @@
-name: "ZonaOK - Repàs puntual actes amb resultat (25/11–01/12)"
+name: "ANTIC - ZonaOK - Repàs puntual actes amb resultat (25/11–01/12)"
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/zonaok-actes-repas-7dies-20261201.yml']
 env:
   ZONAOK_BROWSER: webkit
 

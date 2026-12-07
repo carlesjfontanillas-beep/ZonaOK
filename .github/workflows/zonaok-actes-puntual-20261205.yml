@@ -1,8 +1,5 @@
-name: 'ZonaOK - Recuperació puntual actes 153203 i 153569'
+name: "ANTIC - ZonaOK - Recuperació puntual actes 153203 i 153569"
 on:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/zonaok-actes-puntual-20261205.yml']
   workflow_dispatch:
 env:
   ZONAOK_BROWSER: webkit

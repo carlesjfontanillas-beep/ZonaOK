@@ -1,10 +1,6 @@
-name: "ZonaOK - RFEP comprovació accés públic"
+name: "ANTIC - ZonaOK - RFEP comprovació accés públic"
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/zonaok-rfep-comprovar-origen.yml'
 permissions:
   contents: read
 concurrency:

@@ -1,11 +1,6 @@
-name: "ZonaOK - RFEP prova classificacions (Safari / WebKit)"
+name: "ANTIC - ZonaOK - RFEP prova classificacions (Safari / WebKit)"
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/zonaok-rfep-prova-classificacio.yml'
-
 permissions:
   contents: read
 

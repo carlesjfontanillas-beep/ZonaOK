@@ -1,5 +1,5 @@
-name: "ZonaOK - RFEP importacions per blocs (Safari / WebKit)"
-run-name: RFEP bloc ${{ inputs.block || 1 }} · intent ${{ inputs.retry || 0 }} · cadena ${{ inputs.chain || github.run_id }}
+name: "ANTIC - ZonaOK - RFEP importacions per blocs (Safari / WebKit)"
+run-name: "ANTIC - RFEP bloc ${{ inputs.block || 1 }} · intent ${{ inputs.retry || 0 }} · cadena ${{ inputs.chain || github.run_id }}"
 
 on:
   workflow_dispatch:
@@ -25,11 +25,6 @@ on:
         description: 'Identificador de la cadena RFEP (buit per començar)'
         required: false
         type: string
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/zonaok-rfep-proves.yml'
-
 permissions:
   contents: read
 

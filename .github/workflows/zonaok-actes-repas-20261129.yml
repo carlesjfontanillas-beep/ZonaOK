@@ -1,9 +1,6 @@
-name: ZonaOK - Recuperar exclusivament 10 actes del 29 novembre
+name: "ANTIC - ZonaOK - Recuperar exclusivament 10 actes del 29 novembre"
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/zonaok-actes-repas-20261129.yml']
 permissions:
   contents: write
 concurrency:
