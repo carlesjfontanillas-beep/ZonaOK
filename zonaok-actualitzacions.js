@@ -106,7 +106,20 @@ function buildHC(rows,groups,master){
   for(const [id,p] of people)for(const a of p.assignments)if(a.age===p.age)for(const x of a.nodes)x.players.add(id);
  }
  const flatten=(map,isFemale=false)=>[...map.values()].sort((a,b)=>compareHC(a.name,b.name)).map(x=>{const f=isFemale||female(x.name);return {name:x.name,total:x.total,results:x.results,players:available&&(!f||actasAvailable)?x.players.size:null,groups:flatten(x.children,f)}});
- return flatten(roots);
+ const fem=node('FEM');
+ for(const [key,x] of roots){
+  if(!/^(?:MINIFEM|FEM\s*\d{1,2})$/.test(norm(x.name)))continue;
+  fem.children.set(key,x);fem.total+=x.total;fem.results+=x.results;
+  for(const id of x.players)fem.players.add(id);
+  roots.delete(key);
+ }
+ const result=flatten(roots);
+ if(fem.children.size){
+  const summary={name:fem.name,total:fem.total,results:fem.results,players:available&&actasAvailable?fem.players.size:null,groups:flatten(fem.children,true)};
+  const pos=result.findIndex(x=>hcAge(x.name)>19);
+  result.splice(pos<0?result.length:pos,0,summary);
+ }
+ return result;
 }
 function hePlayerCounts(cats,pr){
  const index=new Map(),byName=new Map();
