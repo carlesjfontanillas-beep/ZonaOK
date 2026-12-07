@@ -88,14 +88,31 @@ function simulatePreferent(rows,rule){
  }
  return best?{groups:best.map((g,i)=>({number:i+1,rows:g.sort((a,b)=>a.rank-b.rank),mean:average(g)}))}:null;
 }
+function phaseBox(parent,title,description,open=false){
+ const details=el('details','zok-phase-box'),summary=el('summary','',title),body=el('div','zok-phase-body');details.open=open;body.append(el('div','zok-pref-note',description));details.append(summary,body);parent.append(details);return body;
+}
+function renderFinals(panel,rule){
+ panel.append(el('h3','zok-phase-title','FASE 3 · COMPETICIONS FINALS'));
+ panel.append(el('div','zok-pref-note','Criteris d’accés provisionals segons la normativa de referència. Sense equips assignats fins que hi hagi resultats de la fase 2.'));
+ const boxes=[
+  ['Campionat de Catalunya · 8 places','Primer i segon de cadascun dels quatre grups Preferent.'],
+  ['Copa Elit · 8 places','Els quatre tercers de Preferent i els quatre guanyadors de les eliminatòries a partit únic: 4t P1 – 5è P2, 4t P2 – 5è P3, 4t P3 – 5è P4, 4t P4 – 5è P1.'],
+  ['Copa Catalana OR','Accés a eliminatòries: primers dels grups de Copa Catalana OR, completats amb els millors segons i, si escau, tercers.'],
+  ['Rànquing · posicions 17–20','Perdedors de les quatre eliminatòries d’accés a Copa Elit.'],
+  ['Rànquing · posicions 21–24','Els quatre sisens de Preferent.']
+ ];
+ for(const [title,desc] of boxes)phaseBox(panel,title,desc);
+}
 function renderPreferent(panel,result,fmt){
  const sim=simulatePreferent(result.rows,result.prefRule);
  panel.replaceChildren();
- panel.append(el('h3','','GRUPS DE PREFERENT · '+currentSeason),el('div','zok-pref-note','Pronòstic ZonaOK, no oficial. Es recalcula amb les classificacions importades; no és el sorteig real.'));
+ panel.append(el('h3','','PRONÒSTIC NOVA FASE · '+currentSeason),el('div','zok-pref-note','PRONÒSTIC PROVISIONAL · Es recalcula amb els resultats importats. Els grups només seran definitius quan es verifiqui el tancament de la fase i la distribució oficial FECAPA.'));
+ panel.append(el('h3','zok-phase-title','FASE 2 · NOVES COMPETICIONS'));
  if(result.boundaryTie)panel.append(el('div','zok-pref-note','Empat exacte al tall de Preferent. L’ordre alfabètic és només visual; la darrera plaça no es pot confirmar.'));
- if(!sim){panel.append(el('p','zok-pref-note','No hi ha prou dades vàlides o no s’ha trobat una distribució sense coincidències de grup d’origen.'));return;}
+ if(!sim){panel.append(el('p','zok-pref-note','No hi ha prou dades vàlides o no s’ha trobat una distribució sense coincidències de grup d’origen.'));renderFinals(panel,result.prefRule);return;}
  const counts=new Map();for(const g of sim.groups)for(const r of g.rows)counts.set(r.position,(counts.get(r.position)||0)+1);
- panel.append(el('div','zok-pref-note',result.prefRule.places+' equips · '+result.prefRule.groupCount+' grups de '+result.prefRule.groupSize+' · '+[...counts].sort((a,b)=>a[0]-b[0]).map(([p,n])=>n+' de '+p+'a posició').join(' · ')));
+ const prefBox=phaseBox(panel,'Preferent · '+result.prefRule.places+' equips','Pronòstic provisional. 24 primers del rànquing, quatre grups de sis. Sorteig condicionat (3.1.1.2 i 3.1.1.5).',true);
+ prefBox.append(el('div','zok-pref-note',result.prefRule.places+' equips · '+result.prefRule.groupCount+' grups de '+result.prefRule.groupSize+' · '+[...counts].sort((a,b)=>a[0]-b[0]).map(([p,n])=>n+' de '+p+'a posició').join(' · ')));
  const grid=el('div','zok-pref-grid');
  const order=sim.groups.slice().sort((a,b)=>b.mean-a.mean||a.number-b.number);
  for(const g of sim.groups){
@@ -107,7 +124,10 @@ function renderPreferent(panel,result,fmt){
   }
   grid.append(card);
  }
- panel.append(grid,el('div','zok-pref-note','Dificultat = mitjana del coeficient PTS/PJ dels sis equips. Es compara el rendiment de la primera fase, no la probabilitat de victòria.'));
+ prefBox.append(grid,el('div','zok-pref-note','Dificultat = mitjana del coeficient PTS/PJ dels sis equips. Es compara el rendiment de la primera fase, no la probabilitat de victòria.'));
+ phaseBox(panel,'Copa Catalana OR','50% dels equips restants, grups de 8. No es mostra una assignació d’equips perquè cal confirmar el tall, l’arrodoniment i la composició per a 2026/2027.');
+ phaseBox(panel,'Grups Rànquing','Equips OR restants no classificats per a Copa Catalana. No es mostra una assignació fins que es confirmi el tall de Copa Catalana.');
+ renderFinals(panel,result.prefRule);
 }
 function renderNormativa(panel,result){
  const competition=result.competition,rule=result.prefRule;
@@ -116,13 +136,13 @@ function renderNormativa(panel,result){
  search.href='https://www.google.com/search?q='+encodeURIComponent(query);search.target='_blank';search.rel='noopener noreferrer';
  const searchNote=el('div','zok-pref-note','Cerca externa en una nova pestanya, limitada al domini oficial. Els resultats s’han de revisar abans de modificar els pronòstics; obrir la cerca no actualitza la data de verificació.');
  panel.append(search,searchNote,el('h3','','Referència: temporada anterior '+rule.reference));
- const items=[['Criteri de classificació · Bases generals 1.2.5','Primer, posició oficial del grup; després, punts per partit; finalment, gols a favor dividits pels gols en contra.'],['Primera fase OR','24 equips millor classificats de cada categoria accedeixen a Preferent; la resta es distribueix entre Copa Catalana i rànquing.'],['Segona fase Preferent','Quatre grups de sis. Sorteig procurant equilibrar les posicions d’origen i separar els equips que ja coincidien. Deu partits per equip.'],['Fases finals','Primer i segon de cada grup: Campionat de Catalunya. Tercer: Copa Elit. Quart i cinquè: eliminatòria per entrar a Copa Elit. Sisè: lligueta de les posicions 21–24.']];
+ const items=[['Criteri de classificació · Bases generals 1.2.5','Primer, posició oficial del grup; després, punts per partit; finalment, gols a favor dividits pels gols en contra.'],['Primera fase OR · 3.1.1.2','24 equips accedeixen a Preferent; el 50% millor classificat dels restants, a Copa Catalana OR; la resta, a Grups Rànquing. El tall i l’arrodoniment de Copa Catalana no es donen per confirmats.'],['Segona fase Preferent','Quatre grups de sis. Sorteig procurant equilibrar les posicions d’origen i separar els equips que ja coincidien. Deu partits per equip.'],['Copa Catalana OR · 3.1.1.6','Grups de 8. Primers dels grups i millors segons (i tercers si escau) per a les eliminatòries.'],['Fases finals','Primer i segon de cada grup Preferent: Campionat de Catalunya. Tercer: Copa Elit. Quart i cinquè: eliminatòria per entrar a Copa Elit. Sisè: lligueta de les posicions 21–24.']];
  for(const [title,body] of items){const section=el('section','zok-pref-card');section.append(el('h3','',title),el('p','',body));panel.append(section);}
- for(const [title,href] of [['Especificacions FECAPA 2025/2026 (temporada anterior) · apartats 3.1.1.2 i 3.1.1.5','https://www.fcpatinatge.cat/wp-content/uploads/2025/09/ESPECIFICACIONS-BASES-25-26-v28-8-25-2.pdf#page=17'],['Bases generals FECAPA 2025/2026 (document de referència) · apartat 1.2.5, pàg. 7','https://www.fcpatinatge.cat/wp-content/uploads/2025/09/Bases-de-competicio-2025-26.pdf#page=7'],['Web oficial FECAPA','https://www.fcpatinatge.cat/']]){const a=el('a','zok-pref-doc',title+' ↗');a.href=href;a.target='_blank';a.rel='noopener noreferrer';panel.append(a);}
+ for(const [title,href] of [['Especificacions FECAPA 2025/2026 (temporada anterior) · apartats 3.1.1.2, 3.1.1.5 i 3.1.1.6','https://www.fcpatinatge.cat/wp-content/uploads/2025/09/ESPECIFICACIONS-BASES-25-26-v28-8-25-2.pdf#page=17'],['Bases generals FECAPA 2025/2026 (document de referència) · apartat 1.2.5, pàg. 7','https://www.fcpatinatge.cat/wp-content/uploads/2025/09/Bases-de-competicio-2025-26.pdf#page=7'],['Web oficial FECAPA','https://www.fcpatinatge.cat/']]){const a=el('a','zok-pref-doc',title+' ↗');a.href=href;a.target='_blank';a.rel='noopener noreferrer';panel.append(a);}
 }
 function mountPreferentTabs(d,scroll,foot,pdfButton,result,fmt){
  const tabs=el('div','zok-pref-tabs'),panel=el('div','zok-ranking-scroll zok-pref-panel'),notice=el('div','zok-pref-warning',preferentSourceWarning(result.prefRule));tabs.setAttribute('role','tablist');d.insertBefore(tabs,scroll);d.insertBefore(notice,scroll);d.insertBefore(panel,foot);panel.hidden=true;panel.style.display='none';
- const labels=['Rànquing','Grups de Preferent','Normativa'],buttons=[],baseFoot=foot.textContent;
+ const labels=['Rànquing','Pronòstic nova fase','Normativa'],buttons=[],baseFoot=foot.textContent;
  function select(index){
   buttons.forEach((b,j)=>{b.setAttribute('aria-selected',String(index===j));b.classList.toggle('active',index===j);});
   scroll.hidden=index!==0;scroll.style.display=index===0?'':'none';panel.hidden=index===0;panel.style.display=index===0?'none':'block';pdfButton.hidden=index!==0;pdfButton.style.display=index===0?'':'none';
@@ -191,7 +211,7 @@ function mountPreferentTabs(d,scroll,foot,pdfButton,result,fmt){
 .zok-pref-tabs button{flex:1;min-width:0;padding:8px 3px;border:1px solid #52738a;border-radius:8px;background:#173950;color:#d9e8f4;font:inherit;font-size:clamp(10px,2.7vw,13px);font-weight:750;cursor:pointer}
 .zok-pref-tabs button.active{background:#fbc252;color:#142c40;border-color:#fbc252}
 .zok-pref-warning{flex:none;margin:0 10px 8px;padding:7px 9px;border:1px solid #94743b;border-radius:8px;background:#3c382e;color:#ffe1a1;font-size:11px;line-height:1.35}.zok-pref-panel{padding:9px;box-sizing:border-box;font-size:12px;line-height:1.4}
-.zok-pref-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.zok-phase-title{margin:12px 0 8px!important;color:#fbc252}.zok-phase-box{border:1px solid #45627a;border-radius:10px;background:#102d45;margin:8px 0;overflow:hidden}.zok-phase-box>summary{padding:10px 12px;color:#fbc252;font-weight:800;cursor:pointer;background:#173950;overflow-wrap:anywhere}.zok-phase-body{padding:9px}.zok-phase-box[open]>summary{border-bottom:1px solid #45627a}.zok-pref-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 .zok-pref-card{min-width:0;border:1px solid #45627a;border-radius:10px;background:#173950;padding:10px;margin-bottom:8px}
 .zok-pref-card h3,.zok-pref-panel>h3{margin:0 0 7px;color:#fbc252;font-size:14px}
 .zok-pref-note{color:#c4d9e8;font-size:11px;margin:0 0 9px}
@@ -223,7 +243,7 @@ function mountPreferentTabs(d,scroll,foot,pdfButton,result,fmt){
   const fmt=(v,digits=0)=>v===null?'—':v===Infinity?'∞':v.toLocaleString('ca-ES',{minimumFractionDigits:digits,maximumFractionDigits:digits});
   result.rows.forEach(r=>{const tr=el('tr');window.ZonaOKFederacions?.markFederation(tr,data.competitions?.[r.groupId]||{id:r.groupId,name:r.group},null,false);if(r.tier)tr.classList.add('zok-ranking-'+r.tier);if(r.favorite)tr.classList.add('zok-ranking-favorite');tr.append(el('td','',r.rank===null?'—':String(r.rank)));const name=el('td'),hasHistory=typeof window.ZonaOKOpenRankingTeamHistory==='function',teamButton=el(hasHistory?'button':'span',hasHistory?'zok-ranking-team-link':'',r.team);if(hasHistory){teamButton.type='button';teamButton.setAttribute('aria-label','Veure els partits de '+r.team+' · '+r.group);teamButton.addEventListener('click',()=>{const g=data.competitions?.[r.groupId],row=g?.standings?.find(x=>x.team===r.team);if(g&&row)window.ZonaOKOpenRankingTeamHistory?.({id:r.groupId,name:g.name,competition:g.competition,category:g.category,rows:g.standings},row);});}const groupLabel=el('span','zok-ranking-group',r.group+(r.position===null?'':' · '+r.position+'è'));name.append(teamButton,groupLabel);tr.append(name);[fmt(r.coef,3),fmt(r.goalCoef,3),fmt(r.pj),fmt(r.pg),fmt(r.pe),fmt(r.pp),fmt(r.pts),fmt(r.gf),fmt(r.gc),fmt(r.dg)].forEach(v=>tr.append(el('td','',v)));body.append(tr)});
   table.append(thead,body);scroll.replaceChildren(table);
-  if(result.prefRule)meta.append(el('div','zok-ranking-source','Temporada '+currentSeason));
+  if(result.prefRule)meta.append(el('div','zok-ranking-source','Temporada '+currentSeason+' · PRONÒSTIC PROVISIONAL (fase següent no confirmada)'));
   if(loadedData?.source!=='HE'&&data?.source!=='HE'&&result.prefRule)mountPreferentTabs(d,scroll,foot,pdfButton,result,fmt);
   pdfButton.disabled=false;pdfButton.addEventListener('click',()=>{try{const blob=new Blob([zonaokRankingPdf(result,stamp)],{type:'application/pdf'}),href=URL.createObjectURL(blob),link=document.createElement('a');link.href=href;link.download='ZonaOK-ranking-'+String(result.competition).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'')+'.pdf';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(href),60000);}catch(e){alert('No s’ha pogut generar el PDF del rànquing.');}});
  }).catch(e=>{if(d.isConnected)meta.textContent=e.message||'Error en carregar el rànquing.'});
