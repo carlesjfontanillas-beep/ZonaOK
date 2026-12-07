@@ -11,6 +11,9 @@
   'use strict';
   const ID = 'zok-resultats-7dies';
   const NAV_ID = 'zok-nav-resultats-7dies';
+  let notificationMode = '';
+  const resultsMode = () => notificationMode || window.ZonaOKFederacions?.mode || 'cat';
+  const allowResult = row => window.ZonaOKFederacions?.allowRow(row, resultsMode()) !== false;
   const CLUBS = [
     ['barca', 'Barça'],
     ['celoni', 'CP Sant Celoni']
@@ -152,6 +155,47 @@
     return group.includes(q)||family.includes(q);
   }
   const key = r => [r.iso, r.time, norm(r.competition), norm(r.home), norm(r.away)].join('|');
+
+  function notificationRoute(search) {
+    const params = new URLSearchParams(search);
+    const federation = params.get('federation');
+    if (params.get('tab') !== 'resultats' || !['HC', 'HE'].includes(federation) ||
+        !['start', 'finish', 'goal', 'card', 'directFoul', 'penalty'].includes(params.get('push'))) return null;
+    const route = {federation, event: params.get('push')};
+    for (const field of ['iso', 'time', 'competition', 'home', 'away', 'leagueId', 'matchId']) {
+      route[field] = (params.get(field) || '').slice(0, 160);
+    }
+    return route;
+  }
+
+  const officialNumber = value => String(value || '').replace(/^HE:/, '').match(/^\d{3,10}$/)?.[0] || '';
+  const matchLeague = row => officialNumber(row.leagueId || row.league);
+  const matchNumber = row => officialNumber(row.officialMatchId || row.matchId || row.idp);
+  const sameFederation = (row, route) => (row.federation === 'HE' ? 'HE' : 'HC') === route.federation;
+
+  function notificationMatch(rows, route) {
+    const candidates = rows.filter(row => row && sameFederation(row, route));
+    const league = matchLeague(route), id = matchNumber(route);
+    if (league && id) {
+      const byId = candidates.filter(row => matchLeague(row) === league && matchNumber(row) === id);
+      if (byId.length === 1) return byId[0];
+    }
+    if (!/^20\d\d-\d\d-\d\d$/.test(route.iso) || !/^\d\d:\d\d$/.test(route.time) ||
+        ![route.competition, route.home, route.away].every(norm)) return null;
+    const byFixture = candidates.filter(row => key(row) === key(route) &&
+      (!league || !matchLeague(row) || matchLeague(row) === league) &&
+      (!id || !matchNumber(row) || matchNumber(row) === id));
+    return byFixture.length === 1 ? byFixture[0] : null;
+  }
+
+  function notificationPeriod(row, route, now = new Date()) {
+    if (route.event === 'finish') return 'past';
+    if (!row) return 'live';
+    for (const period of ['past', 'live', 'upcoming']) {
+      if (rowsInPeriod([row], period, now).length) return period;
+    }
+    return confirmedFinish(row, madridTimeKey(now)) ? 'past' : 'live';
+  }
   const pairsMatch = (agenda, score) => {
     if (agenda.iso !== score.iso || agenda.time !== score.time) return false;
     if (canonical(agenda.home) === canonical(score.home) &&
@@ -285,7 +329,7 @@
       norm(a.competition).localeCompare(norm(b.competition),'ca'));
   }
 
-  function selectPeriod(period) {
+  function selectPeriod(period, focusRow) {
     activePeriod = ['past','live','upcoming'].includes(period) ? period : 'past';
     const future = activePeriod === 'upcoming', live = activePeriod === 'live';
     pastButton.setAttribute('aria-pressed',String(activePeriod === 'past'));
@@ -297,10 +341,10 @@
       'Darrers 7 dies · Partits finalitzats i sense resultat';
     syncMissingActa();
     if(!periodLoaded)return;
-    matches = rowsInPeriod(loadedRows.filter(r=>window.ZonaOKFederacions?.allowRow(r)!==false), activePeriod);
+    matches = rowsInPeriod(loadedRows.filter(r=>allowResult(r)), activePeriod);
     updateClubOptions();
     updateCategoryOptions();
-    renderCards();
+    return renderCards(focusRow);
   }
 
   async function readJson(path){
@@ -349,7 +393,7 @@
     return mergeHELive(rows,live);
   }
   async function loadData(force=false) {
-    const F=window.ZonaOKFederacions,mode=F?.mode||'cat';
+    const F=window.ZonaOKFederacions,mode=resultsMode();
     const espPromise=mode==='cat'?Promise.resolve(null):F.load('agenda',force);
     const livePromise=mode==='cat'?Promise.resolve(null):F.load('directe',force);
     const resultPromise=mode==='cat'?Promise.resolve(null):F.load('resultats',force);
@@ -557,19 +601,24 @@
     categoryFilter._zokDraw?.();
   }
 
-  function renderCards() {
+  function renderCards(focusRow) {
     const club = clubFilter.value, category = categoryFilter.value;
     syncMissingActa();
     const selected = matches.filter(r =>
       (!onlyMissingActa || (norm(r.actaState)!=='ADMINISTRATIVE' && r.federation!=='HE' && !/^OK\s*LIGA(?:\s|$)/.test(norm(r.competition)) && !recentActaUrl(r) && !/^\d{3,10}$/.test(String(r.matchId||r.idp||'').trim()))) &&
       (!club || queryMatches(teamLabel(r.home,teamKey(r.home,r.homeLogo),r,'home'),club) || queryMatches(teamLabel(r.away,teamKey(r.away,r.awayLogo),r,'away'),club)) &&
       categoryMatches(r,category,availableCategories,selectedCategory));
+    const sameFixture = row => focusRow && (row.federation === 'HE') === (focusRow.federation === 'HE') &&
+      key(row) === key(focusRow) && matchNumber(row) === matchNumber(focusRow);
+    const visibleMatch = focusRow && (selected.find(sameFixture) || focusRow);
+    if (visibleMatch && !selected.includes(visibleMatch)) selected.unshift(visibleMatch);
+    let focusCard;
     counter.textContent = `${selected.length} ${selected.length === 1 ? 'partit' : 'partits'}`;
     content.replaceChildren();
     if (!selected.length) {
       if(activePeriod==='live'){
         const current=madridTimeKey(new Date());
-        const upcoming=loadedRows.filter(r=>r&&window.ZonaOKFederacions?.allowRow(r)!==false&&/^20\d\d-\d\d-\d\d$/.test(String(r.iso))&&/^\d{2}:\d{2}$/.test(String(r.time))&&r.home&&r.away&&rowDateKey(r)>current&&!cancelledStatus.test(norm(r.status))&&!liveStatus.test(norm(r.status))&&!confirmedFinish(r,current)&&(!club||['home','away'].some(side=>queryMatches(teamLabel(r[side],teamKey(r[side],r[side+'Logo'],r,side),r,side),club)))&&categoryMatches(r,category,availableCategories,selectedCategory)).sort((a,b)=>rowDateKey(a).localeCompare(rowDateKey(b))||norm(a.competition).localeCompare(norm(b.competition),'ca'));
+        const upcoming=loadedRows.filter(r=>r&&allowResult(r)&&/^20\d\d-\d\d-\d\d$/.test(String(r.iso))&&/^\d{2}:\d{2}$/.test(String(r.time))&&r.home&&r.away&&rowDateKey(r)>current&&!cancelledStatus.test(norm(r.status))&&!liveStatus.test(norm(r.status))&&!confirmedFinish(r,current)&&(!club||['home','away'].some(side=>queryMatches(teamLabel(r[side],teamKey(r[side],r[side+'Logo'],r,side),r,side),club)))&&categoryMatches(r,category,availableCategories,selectedCategory)).sort((a,b)=>rowDateKey(a).localeCompare(rowDateKey(b))||norm(a.competition).localeCompare(norm(b.competition),'ca'));
         const box=make('div','empty');
         box.append(make('div','',club||category?'Ara no hi ha cap partit en joc amb aquests filtres.':'Ara no hi ha cap partit en joc.'));
         const next=upcoming[0];
@@ -601,7 +650,9 @@
         'No hi ha partits '+(activePeriod === 'past' ? 'finalitzats' : 'programats')+' durant '+period+'.')));
       }
     } else for (const row of selected) {
-      content.append(buildCard(row));
+      const card = buildCard(row);
+      if (row === visibleMatch) focusCard = card;
+      content.append(card);
       if(activePeriod==='past'&&club)window.ZonaOKPaintResult?.(content.lastElementChild,row,()=>{
         if(!clubFilter._zokOptions?.some(v=>norm(v)===norm(club)))return [false,false];
         return ['home','away'].map(side=>norm(teamLabel(row[side],teamKey(row[side],row[side+'Logo'],row,side),row,side))===norm(club));
@@ -615,6 +666,31 @@
         status.textContent = `Actualització: ${stamp}`;
       } catch (_) { status.textContent = 'Actualització no disponible'; }
     }
+    return focusCard;
+  }
+
+  function openNotificationDetails(row) {
+    const withTimeline = row.federation === 'HE' || isNacional(row);
+    const hcActa = recentActaUrl(row);
+    const heActa = row.federation === 'HE' && heActaKeys.has(heActaKey(row));
+    if (withTimeline && activePeriod === 'live') {
+      const league = matchLeague(row) || (row.federation !== 'HE' ?
+        (norm(row.competition) === 'NACIONAL CATALANA MASCULINA' ? '4774' : '4775') : '');
+      if (matchNumber(row) || hcActa) {
+        if (window.ZonaOKLiveIncidents?.open(row, hcActa, league)) return;
+      }
+    }
+    if (hcActa || heActa) window.ZonaOKActaFitxa?.open(row, hcActa, withTimeline ? 'Incidències' : 'Resum');
+  }
+
+  async function followNotification(route) {
+    selectPeriod(notificationPeriod(null, route));
+    if (!await openResults(true)) return;
+    const row = notificationMatch(loadedRows.filter(allowResult), route);
+    const card = selectPeriod(notificationPeriod(row, route), row);
+    if (card) card.scrollIntoView({block: 'center', behavior: 'auto'});
+    else panel.scrollIntoView({block: 'start', behavior: 'auto'});
+    if (row) openNotificationDetails(row);
   }
 
   async function openResults(preserve=false) {
@@ -628,8 +704,8 @@
     status.textContent = 'Carregant dades de GitHub…';
     pendingLoad=(async()=>{
       try {
-        const onlyHE=window.ZonaOKFederacions?.mode==='esp';
-        const [data,actes,liveIds,heIndex]=await Promise.all([loadData(preserve),onlyHE?null:optionalJson('zonaok-tots-actes.json'),onlyHE?null:optionalJson('zonaok-live-idp.json'),window.ZonaOKFederacions?.mode==='cat'?null:window.ZonaOKFederacions?.load('actes-parcials',preserve)]);
+        const mode=resultsMode(),onlyHE=mode==='esp';
+        const [data,actes,liveIds,heIndex]=await Promise.all([loadData(preserve),onlyHE?null:optionalJson('zonaok-tots-actes.json'),onlyHE?null:optionalJson('zonaok-live-idp.json'),mode==='cat'?null:window.ZonaOKFederacions?.load('actes-parcials',preserve)]);
         if(heIndex?.rows)heActaKeys=new Set(heIndex.rows.filter(a=>a.summaryRowCount>0||a.officialValidated===true).map(a=>String(a.leagueId)+'|'+String(a.matchId)));
         // Mateix ordre de conciliació; lectures de xarxa simultànies.
         const combined=mergeLiveIds(enrichActes(data.rows,actes),liveIds);
@@ -653,6 +729,8 @@
     const bottomNav = document.querySelector('.zok-bottom-nav') || grid;
     const main = document.querySelector('main.app');
     if (!grid || !main || document.getElementById(ID)) return;
+    const route = notificationRoute(window.location.search);
+    if (route) notificationMode = route.federation === 'HE' ? 'esp' : 'cat';
     const stylesheet = make('style');
     stylesheet.textContent = `
       /* V2 · SET botons compactes en UNA fila, també a l'iPhone. */
@@ -843,9 +921,9 @@
     fecapa.style.cssText='border-color:#29b6e4;color:#9ce1ff';
     rfep.style.cssText='border-color:#e5a331;color:#fbc252';
     for(const a of [fecapa,rfep]){a.target='_blank';a.rel='noopener noreferrer';federationLinks.append(a);}
-    const syncFederationLinks=()=>{const mode=window.ZonaOKFederacions?.mode||'all';fecapa.hidden=mode==='esp';rfep.hidden=mode==='cat';};
+    const syncFederationLinks=()=>{const mode=resultsMode();fecapa.hidden=mode==='esp';rfep.hidden=mode==='cat';};
     syncFederationLinks();
-    window.addEventListener('zonaok:federacio-canvi',syncFederationLinks);
+    window.addEventListener('zonaok:federacio-canvi',()=>{notificationMode='';syncFederationLinks();});
     statusRow.append(status,federationLinks);
     const tabs=make('div','zok-period-tabs zok-scope-switch');tabs.setAttribute('role','group');tabs.setAttribute('aria-label','Període dels partits');
     pastButton=make('button','','Darrers 7 dies');liveButton=make('button','','En JOC');upcomingButton=make('button','','Pròximament');
@@ -869,7 +947,7 @@
       const minute=madridTimeKey(new Date());
       if(periodLoaded && minute!==lastMinute){
         lastMinute=minute;
-        const next=rowsInPeriod(loadedRows.filter(r=>window.ZonaOKFederacions?.allowRow(r)!==false),activePeriod);
+        const next=rowsInPeriod(loadedRows.filter(r=>allowResult(r)),activePeriod);
         if(next.length!==matches.length || next.some((row,i)=>row!==matches[i]))selectPeriod(activePeriod);
       }
       const interval=activePeriod==='live'?30000:300000;
@@ -878,6 +956,8 @@
     navButton.addEventListener('click', event => {
       event.preventDefault();
       event.stopImmediatePropagation();
+      notificationMode='';
+      syncFederationLinks();
       void openResults();
     });
     bottomNav.addEventListener('click', event => {
@@ -888,9 +968,10 @@
       }
     }, true);
     clubFilter.addEventListener('input', () => { updateCategoryOptions(); renderCards(); });
+    if (route) void followNotification(route);
   }
 
-  if(typeof module!=='undefined'&&module.exports){module.exports={rowsInPeriod,mergeHELive,mergeHEPublished,mergeLiveIds,categoryChoices,categoryMatches};return}
+  if(typeof module!=='undefined'&&module.exports){module.exports={rowsInPeriod,mergeHELive,mergeHEPublished,mergeLiveIds,categoryChoices,categoryMatches,notificationRoute,notificationMatch,notificationPeriod};return}
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', install, {once: true});
   else install();
 })();
