@@ -1931,11 +1931,11 @@ window.ZonaOKStateTeamName=(function makeResolver(table,preferred,fixtures){
     const playerId=String(prefs.teamPlayers?.[fav.id]||state.playerIds?.[fav.id]||'').trim(),playerName=String(fav.name||'').trim()||'Jugador';
     if(!document.getElementById('zok-team-quick-style')){const style=document.createElement('style');style.id='zok-team-quick-style';style.textContent='.zok-team-quick-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0 0 10px}.zok-team-quick-actions button{display:flex;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:42px;padding:8px 5px;border:1px solid #315875;border-radius:12px;background:#173a57;color:#f2f8ff;font:inherit;font-size:clamp(10px,2.8vw,12px);overflow-wrap:anywhere;font-weight:800;line-height:1.15}.zok-team-quick-actions button:focus-visible{outline:2px solid #ffb66f;outline-offset:2px}';document.head.append(style)}
     const actions=el('div','zok-team-quick-actions');
-    const add=(label,icon,run)=>{const b=el('button','',icon+' '+label);if(label==='Rànquing')window.ZonaOKSetRankingLabel(b,label,15);b.type='button';b.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();run()});actions.append(b)};
+    const add=(label,icon,run)=>{const b=el('button','',icon+' '+label);if(label==='Pronòstic')window.ZonaOKSetRankingLabel(b,label,15);b.type='button';b.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();run()});actions.append(b)};
     add('Classificació','🏆',()=>window.ZonaOKOpenFavoriteStanding?.(fav,league));
     add('Golejadors','⚽',()=>window.ZonaOKOpenScorers?.(fav.category,playerId,fav.name,fav.id));
     add(playerName.split(/\s+/)[0],'👤',()=>window.ZonaOKOpenFavoritePlayer?.(playerId,playerName));
-    add('Rànquing','',()=>openFavoriteRanking(league,fav));
+    add('Pronòstic','',()=>openFavoriteRanking(league,fav));
     box.append(actions);
     window.ZonaOKWarmScorers?.();
   }
