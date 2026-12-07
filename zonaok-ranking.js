@@ -52,14 +52,14 @@ window.ZonaOKSetRankingLabel=setRankingLabel;
 }
 const currentSeason='2026/2027';
 const preferentRules=Object.freeze({
- 'ALEVI OR':{league:'4789',places:24,groupCount:4,groupSize:6,reference:'2025/2026',confirmed:false,checkedOn:'07/12/2026'},
- 'INFANTIL OR':{league:'4786',places:24,groupCount:4,groupSize:6,reference:'2025/2026',confirmed:false,checkedOn:'07/12/2026'},
- 'JUVENIL OR':{league:'4784',places:24,groupCount:4,groupSize:6,reference:'2025/2026',confirmed:false,checkedOn:'07/12/2026'},
- 'JUNIOR OR':{league:'4782',places:24,groupCount:4,groupSize:6,reference:'2025/2026',confirmed:false,checkedOn:'07/12/2026'}
+ 'ALEVI OR':{league:'4789',places:24,groupCount:4,groupSize:6,reference:'2026/2027',confirmed:true,checkedOn:'07/12/2026'},
+ 'INFANTIL OR':{league:'4786',places:24,groupCount:4,groupSize:6,reference:'2026/2027',confirmed:true,checkedOn:'07/12/2026'},
+ 'JUVENIL OR':{league:'4784',places:24,groupCount:4,groupSize:6,reference:'2026/2027',confirmed:true,checkedOn:'07/12/2026'},
+ 'JUNIOR OR':{league:'4782',places:24,groupCount:4,groupSize:6,reference:'2026/2027',confirmed:true,checkedOn:'07/12/2026'}
 });
 function preferentRule(name,league){const key=String(name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase(),rule=preferentRules[key];return rule&&rule.league===String(league)?rule:null;}
 function preferentSourceWarning(rule){
- return rule.confirmed?'Normativa '+currentSeason+' verificada.':'AVÍS: No s’han localitzat les especificacions o circulars '+currentSeason+' aplicables a aquesta categoria. Pronòstic provisional basat en la temporada anterior ('+rule.reference+'). Darrera consulta: '+rule.checkedOn+'.';
+ return rule.confirmed?'Especificacions FECAPA '+currentSeason+' · setembre 2026. Pronòstic provisional; preval qualsevol circular posterior aplicable.':'AVÍS: No s’han localitzat les especificacions o circulars '+currentSeason+' aplicables a aquesta categoria. Pronòstic provisional basat en la temporada anterior ('+rule.reference+'). Darrera consulta: '+rule.checkedOn+'.';
 }
 function simulatePreferent(rows,rule){
  if(!rule||rule.places!==rule.groupCount*rule.groupSize)return null;
@@ -144,8 +144,8 @@ function renderCupFinals(panel,sim,fmt){
  candidates.forEach(x=>forecastTeam(body,x.r,fmt,'Copa Catalana OR '+x.g+' · '+x.pos+'a posició simulada'));
 }
 function plataRule(family,league){
- const map={'4790':'ALEVI PLATA','4787':'INFANTIL PLATA','4791':'ALEVI BRONZE','4785':'JUVENIL PLATA','4783':'JUNIOR PLATA'};
- return map[String(league)]===family?{reference:'2025/2026',confirmed:false,checkedOn:'07/12/2026',bronze:String(league)==='4791',seniorYouth:['4783','4785'].includes(String(league)),category:family.split(' ')[0]}:null;
+ const map={'4790':'ALEVI PLATA','4787':'INFANTIL PLATA','4785':'JUVENIL PLATA','4783':'JUNIOR PLATA'};
+ return map[String(league)]===family?{reference:'2026/2027',confirmed:true,checkedOn:'07/12/2026',bronze:String(league)==='4791',seniorYouth:['4783','4785'].includes(String(league)),category:family.split(' ')[0]}:null;
 }
 function plataBuckets(rows,bronzeRows){
  const valid=rows.filter(validForecast);
@@ -154,7 +154,7 @@ function plataBuckets(rows,bronzeRows){
 function plataInputs(data,result){
  const rule=result.plataRule,category=rule.category,plataId=category==='ALEVI'?'4790':'4787';
  const a=Object.entries(data.competitions).find(([id,g])=>String(g.leagueId)===plataId&&Array.isArray(g.standings)&&g.standings.length);
- const b=category==='ALEVI'?Object.entries(data.competitions).find(([id,g])=>String(g.leagueId)==='4791'&&Array.isArray(g.standings)&&g.standings.length===8):null;
+ const b=null; // Bronze: la normativa 2026/27 no en determina la destinació.
  if(!a)return null;
  const p=rule.bronze?buildFavoriteRanking(data,plataId,{groupId:a[0],category:a[1].name,team:''}):result;
  const bronze=b?(rule.bronze?result:buildFavoriteRanking(data,'4791',{groupId:b[0],category:b[1].name,team:''})):null;
@@ -170,28 +170,28 @@ function splitOlderPlata(rows){
 }
 function renderOlderPlataForecast(panel,result,fmt){
  const p=splitOlderPlata(result.rows),rule=result.plataRule;
- panel.replaceChildren(el('h3','','PRONÒSTIC NOVA FASE · '+currentSeason),el('div','zok-pref-note','PRONÒSTIC PROVISIONAL · Escenari del 50% segons les especificacions '+rule.reference+' (3.1.2.3–4). Els grups de la fase actual tenen una mida diferent de la prevista en les bases anteriors. No es confirma que el tall s’apliqui enguany.'));
+ panel.replaceChildren(el('h3','','PRONÒSTIC NOVA FASE · '+currentSeason),el('div','zok-pref-note','PRONÒSTIC PROVISIONAL · Escenari del 50% segons les especificacions '+rule.reference+' (3.1.4.1–2). El tall exacte es pot arrodonir per completar grups.'));
  panel.append(el('h3','zok-phase-title','FASE 2 · NOVES COMPETICIONS'));
  if(p.unresolved){panel.append(el('div','zok-pref-note',p.tied?'Empat exacte al tall; no s’assignen equips a una competició.':'Tall no determinable amb garanties: falten dades o cal confirmar l’arrodoniment.'));return;}
  const names=['Copa Catalana Plata','Copa Federació'],notes=['Meitat superior del rànquing actual.','Meitat inferior del rànquing actual.'];
  [p.cup,p.federation].forEach((rows,i)=>{const box=phaseBox(panel,names[i]+' · '+rows.length+' candidats',notes[i]);rows.forEach(r=>forecastTeam(box,r,fmt,r.group+' · '+r.position+'a posició · #'+r.rank));});
- panel.append(el('div','zok-pref-note','No es simulen grups de 7 o 8 ni fases finals: cal confirmar el format actual i la distribució geogràfica de FECAPA. El nombre exacte d’equips de cada copa es pot ajustar oficialment.'));
+ panel.append(el('div','zok-pref-note','Grups de 7 o 8 per proximitat geogràfica: no se’n simula la distribució. Fase final Copa Catalana Plata: 16 equips entre procedents d’OR i Plata, repartiment pendent de circular. Copa Federació: 8 equips a eliminatòries per 4 places finals.'));
 }
 function renderOlderPlataNormativa(panel,result){
  const rule=result.plataRule;
- panel.replaceChildren(el('h3','','NORMATIVA · '+result.competition+' · '+currentSeason),el('div','zok-pref-note','Referència: temporada anterior '+rule.reference+' · apartats 3.1.2.3–4. Normativa específica actual no localitzada.'));
+ panel.replaceChildren(el('h3','','NORMATIVA · '+result.competition+' · '+currentSeason),el('div','zok-pref-note','Especificacions '+rule.reference+' · apartats 3.1.4.1–2, pàgina 20.'));
  phaseBox(panel,'Fase 1 · criteri d’accés','Meitat millor classificada: Copa Catalana Plata; meitat restant: Copa Federació. Ordre de posició del grup i coeficient. La federació pot arrodonir el tall per completar grups.');
- phaseBox(panel,'Fase 2 · distribució','Grups de 7 o 8 per proximitat geogràfica. No es pronostiquen els grups concrets: les mides de la fase 1 actual difereixen de les bases anteriors.');
- const a=el('a','zok-pref-doc','Especificacions FECAPA 2025/2026 · pàgina 19 ↗');a.href='https://www.fcpatinatge.cat/wp-content/uploads/2025/09/ESPECIFICACIONS-BASES-25-26-v28-8-25-2.pdf#page=19';a.target='_blank';a.rel='noopener noreferrer';
+ phaseBox(panel,'Fase 2 · distribució','Grups de 7 o 8 per proximitat geogràfica. No es pronostiquen grups concrets sense dades geogràfiques verificades.');
+ const a=el('a','zok-pref-doc','Especificacions FECAPA 2026/2027 · pàgina 20 (consultar web oficial) ↗');a.href='https://www.fcpatinatge.cat/';a.target='_blank';a.rel='noopener noreferrer';
  const b=el('a','zok-pref-search','↻ Buscar circulars '+currentSeason);b.href='https://www.google.com/search?q='+encodeURIComponent('site:fcpatinatge.cat hoquei patins circular normativa 2026 2027 '+result.competition);b.target='_blank';b.rel='noopener noreferrer';panel.append(b,a);
 }
 function renderPlataForecast(panel,result,fmt,data){
  if(result.plataRule.seniorYouth){renderOlderPlataForecast(panel,result,fmt);return;}
  panel.replaceChildren(el('h3','','PRONÒSTIC NOVA FASE · '+currentSeason),el('div','zok-pref-note','PRONÒSTIC PROVISIONAL · Posicions actuals. Els grups i resultats futurs no són oficials.'));
  const p=plataInputs(data,result);if(!p){panel.append(el('div','zok-pref-note','Dades insuficients.'));return;}
- const names=['Copa Catalana Plata Preferent','Copa Catalana Plata','Copa Federació Preferent','Copa Federació'],notes=['Posicions 1–3 de Plata.','Posicions 4–7 de Plata.','Posicions 8–10 de Plata.','Posicions 11 i següents de Plata'+(result.plataRule.category==='ALEVI'?' i equips Aleví Bronze.':'. Infantil Bronze no incorporat: itinerari no verificat.')];
+ const names=['Copa Catalana Plata Preferent','Copa Catalana Plata','Copa Federació Preferent','Copa Federació'],notes=['Posicions 1–3 de Plata.','Posicions 4–7 de Plata.','Posicions 8–10 de Plata.','Posicions 11 i següents de Plata. Bronze no incorporat: itinerari no especificat per a 2026/2027.'];
  panel.append(el('h3','zok-phase-title','FASE 2 · NOVES COMPETICIONS'));
- const sims=p.out.map((rows,i)=>i===3&&result.plataRule.category==='INFANTIL'?null:distributeRows(rows,7,8));
+ const sims=p.out.map((rows,i)=>distributeRows(rows,7,8));
  p.out.forEach((rows,i)=>{const box=phaseBox(panel,names[i]+' · '+rows.length+' equips',notes[i]);phaseCards(box,sims[i],rows,names[i].toUpperCase(),fmt);});
  if(p.pending.length){const b=phaseBox(panel,'Equips pendents · '+p.pending.length,'Sense classificació vàlida.');p.pending.forEach(r=>forecastTeam(b,r,fmt));}
  let heading=false;
@@ -206,21 +206,21 @@ function renderPlataForecast(panel,result,fmt,data){
   direct.forEach(x=>forecastTeam(box,x.r,fmt,'Accés directe simulat · Preferent '+x.g+' · '+x.pos+'a posició'));
   prelim.concat(other).forEach((x,i)=>forecastTeam(box,x.r,fmt,'Candidat a eliminatòria · '+(i<prelim.length?'Preferent ':'grup ')+x.g+' · '+x.pos+'a posició'));
  }
- panel.append(el('div','zok-pref-note','Les fases finals només es mostren quan el format simulat coincideix amb els requisits de les bases 2025/2026.'));
+ panel.append(el('div','zok-pref-note','Les fases finals només es mostren quan el format permet identificar 6 directes i 6 candidats Preferent a eliminatòries segons 3.1.2.2.'));
 }
 function renderPlataNormativa(panel,result){
  if(result.plataRule.seniorYouth){renderOlderPlataNormativa(panel,result);return;}
  const rule=result.plataRule;
- panel.replaceChildren(el('h3','','NORMATIVA · '+result.competition+' · '+currentSeason),el('div','zok-pref-note','Referència: temporada anterior '+rule.reference+' · apartats 3.1.2.1–2.'));
- for(const [t,h] of [['Criteris d’accés','1–3 Copa Catalana Plata Preferent; 4–7 Copa Catalana Plata; 8–10 Copa Federació Preferent; 11 i següents Copa Federació. Aleví Bronze s’incorpora a la darrera.'],['Distribució','Grups de 7 o 8, equilibrats per posició, evitant rivals de la fase anterior.'],['Fases finals','Dos primers dels tres grups Preferent directes; tercers i quarts més 14 equips dels altres grups a eliminatòries. No s’aplica si la composició no coincideix.']])phaseBox(panel,t,h);
- const a=el('a','zok-pref-doc','Especificacions FECAPA 2025/2026 · pàgina 18 ↗');a.href='https://www.fcpatinatge.cat/wp-content/uploads/2025/09/ESPECIFICACIONS-BASES-25-26-v28-8-25-2.pdf#page=18';a.target='_blank';a.rel='noopener noreferrer';
+ panel.replaceChildren(el('h3','','NORMATIVA · '+result.competition+' · '+currentSeason),el('div','zok-pref-note','Especificacions '+rule.reference+' · apartats 3.1.2.1–2, pàgines 18–19.'));
+ for(const [t,h] of [['Criteris d’accés','1–3 Copa Catalana Plata Preferent; 4–7 Copa Catalana Plata; 8–10 Copa Federació Preferent; 11 i següents Copa Federació. La destinació dels equips Bronze no queda especificada enguany.'],['Distribució','Grups de 7 o 8, equilibrats per posició, evitant rivals de la fase anterior.'],['Fases finals','Sis millors classificats dels grups Preferent directes; tercers i quarts (sis equips) més 14 equips dels altres grups a eliminatòries. No s’aplica si la composició no coincideix.']])phaseBox(panel,t,h);
+ const a=el('a','zok-pref-doc','Especificacions FECAPA 2026/2027 · pàgines 18–19 (consultar web oficial) ↗');a.href='https://www.fcpatinatge.cat/';a.target='_blank';a.rel='noopener noreferrer';
  const b=el('a','zok-pref-search','↻ Buscar circulars '+currentSeason);b.href='https://www.google.com/search?q='+encodeURIComponent('site:fcpatinatge.cat hoquei patins circular normativa 2026 2027 '+result.competition);b.target='_blank';b.rel='noopener noreferrer';panel.append(b,a);
 }
 function femRule(family,league,groups,rows){
  if(groups.length!==1||rows.some((r,i)=>r.position!==i+1))return null;
- const common={reference:'2025/2026',confirmed:false,checkedOn:'07/12/2026'};
+ const common={reference:'2026/2027',confirmed:true,checkedOn:'07/12/2026'};
  if(family==='FEM 11 OR'&&String(league)==='4806'&&rows.length===15)return {...common,section:'FEM11 OR',kind:'fem11or',places:15};
- if(family==='FEM 15 PLATA'&&String(league)==='4803'&&[17,18].includes(rows.length))return {...common,section:'FEM15 PLATA',kind:'fem15plata',places:rows.length};
+ if(family==='FEM 15 PLATA'&&String(league)==='4803'&&rows.length===18)return {...common,section:'FEM15 PLATA',kind:'fem15plata',places:rows.length};
  return null;
 }
 function fem11Simulation(rows){
@@ -231,7 +231,7 @@ function fem11Simulation(rows){
  if(ranked.some(g=>g.rows.length<3))return {groups,champions:[],cup:[],pending:true};
  const thirds=ranked.map(g=>({r:g.rows[2],g:g.number,pos:3})).sort((a,b)=>forecastOrder(a.r,b.r));
  const tied=thirds[1].r.coef===thirds[2].r.coef&&thirds[1].r.goalCoef===thirds[2].r.goalCoef;
- return {groups,champions:ranked.flatMap(g=>g.rows.slice(0,2).map((r,i)=>({r,g:g.number,pos:i+1}))).concat(tied?thirds.slice(0,1):thirds.slice(0,2)),cup:tied?[]:thirds.slice(2),tied,pending:rows.some(r=>!Number.isFinite(r.coef))};
+ return {groups,champions:ranked.flatMap(g=>g.rows.slice(0,2).map((r,i)=>({r,g:g.number,pos:i+1}))).concat(tied?thirds.slice(0,1):thirds.slice(0,2)),cup:[],tied,pending:rows.some(r=>!Number.isFinite(r.coef))};
 }
 function fem15PlataSimulation(rows){
  const groups=[rows.filter(r=>r.position<=6),rows.filter(r=>r.position>=7&&r.position<=12),rows.filter(r=>r.position>=13)].map((rows,i)=>{
@@ -239,14 +239,14 @@ function fem15PlataSimulation(rows){
   return {number:i+1,rows,valid:valid.length,mean:valid.length?valid.reduce((sum,r)=>sum+r.coef,0)/valid.length:null};
  });
  const upper=groups[0].rows.filter(r=>Number.isFinite(r.coef)).sort(forecastOrder);
- const tied=upper.length>=3&&upper[1].coef===upper[2].coef&&upper[1].goalCoef===upper[2].goalCoef;
- return {groups,cup:upper.length===6?upper.slice(0,tied?1:2):[],tied,pending:rows.filter(r=>!Number.isFinite(r.coef))};
+ const tied=upper.length>=5&&upper[3].coef===upper[4].coef&&upper[3].goalCoef===upper[4].goalCoef;
+ return {groups,cup:upper.length===6?upper.slice(0,tied?3:4):[],tied,pending:rows.filter(r=>!Number.isFinite(r.coef))};
 }
 function renderFem15PlataForecast(panel,result,fmt){
  const p=fem15PlataSimulation(result.rows);
- panel.replaceChildren(el('h3','','PRONÒSTIC NOVA FASE · '+currentSeason),el('div','zok-pref-note','PRONÒSTIC PROVISIONAL · Escenari basat en les especificacions 2025/2026, pàgina 22. Els grups de la fase 2 es reparteixen per blocs de posició oficial, no per sorteig.'));
+ panel.replaceChildren(el('h3','','PRONÒSTIC NOVA FASE · '+currentSeason),el('div','zok-pref-note','PRONÒSTIC PROVISIONAL · Escenari basat en les especificacions 2026/2027, pàgina 23. Els grups de la fase 2 es reparteixen per blocs de posició oficial, no per sorteig.'));
  panel.append(el('h3','zok-phase-title','FASE 2 · GRUPS PLATA'));
- if(result.rows.length===18)panel.append(el('div','zok-pref-note','Adaptació provisional de ZonaOK: el document anterior preveia 17 inscrits. Amb 18, es manté el tall 1–6 i 7–12 i s’amplia el darrer grup a les posicions 13–18, dins la mida prevista de 5 o 6 equips.'));
+ panel.append(el('div','zok-pref-note','Tres grups de sis segons la classificació de primera fase (3.2.5).'));
  for(const g of p.groups){
   const first=(g.number-1)*6+1,last=first+g.rows.length-1;
   const box=phaseBox(panel,'Plata '+g.number+' · '+g.rows.length+' equips','Posicions '+first+'–'+last+' de la primera fase. Dificultat: '+fmt(g.mean,3)+' / 3 ('+g.valid+'/'+g.rows.length+' amb coeficient vàlid).');
@@ -255,24 +255,24 @@ function renderFem15PlataForecast(panel,result,fmt){
  if(p.pending.length)panel.append(el('div','zok-pref-note','Hi ha '+p.pending.length+' equips sense coeficient vàlid. La seva continuïtat queda pendent; no es compten en la dificultat.'));
  panel.append(el('h3','zok-phase-title','FASE 3 · PRONÒSTIC COMPETICIONS FINALS'));
  if(p.cup.length){
-  const box=phaseBox(panel,'Copa Catalana · '+p.cup.length+' candidats Plata','Els dos primers del grup superior (posicions 1–6 inicials), projectats amb els coeficients actuals. No s’assignen les dues places procedents d’OR.');
+  const box=phaseBox(panel,'Copa Catalana · '+p.cup.length+' candidats Plata','Els quatre primers del grup preferent (posicions 1–6 inicials), projectats amb els coeficients actuals.');
   p.cup.forEach((r,i)=>forecastTeam(box,r,fmt,'Plata 1 · '+(i+1)+'a posició simulada'));
  }
- if(p.tied)panel.append(el('div','zok-pref-note','Empat exacte al tall de Copa Catalana; no s’assigna la segona plaça.'));
+ if(p.tied)panel.append(el('div','zok-pref-note','Empat exacte al tall de Copa Catalana; no s’assigna la quarta plaça.'));
  if(!p.cup.length&&!p.tied)panel.append(el('div','zok-pref-note','Dades insuficients per simular les places de Copa Catalana.'));
 }
 function renderFem15PlataNormativa(panel,result){
- panel.replaceChildren(el('h3','','NORMATIVA · '+result.competition+' · '+currentSeason),el('div','zok-pref-note','Temporada anterior 2025/2026 · FEM15 Plata, pàgina 22. Circulars actuals no localitzades.'));
- phaseBox(panel,'Primera fase','La referència preveu 17 equips en un grup a una volta.');
- phaseBox(panel,'Segona fase','Tres grups de 5 o 6 per posició: 1–6, 7–12 i 13–17. Amb 18 inscrits, la simulació amplia el darrer grup fins a la posició 18. Aquesta adaptació no és una circular oficial.');
- phaseBox(panel,'Copa Catalana','Els dos primers del grup superior de segona fase accedeixen a la final a 4.');
- const a=el('a','zok-pref-doc','Especificacions FECAPA 2025/2026 · pàgina 22 ↗');a.href='https://www.fcpatinatge.cat/wp-content/uploads/2025/09/ESPECIFICACIONS-BASES-25-26-v28-8-25-2.pdf#page=22';a.target='_blank';a.rel='noopener noreferrer';
+ panel.replaceChildren(el('h3','','NORMATIVA · '+result.competition+' · '+currentSeason),el('div','zok-pref-note','Especificacions 2026/2027 · FEM15 Plata, apartat 3.2.5, pàgina 23.'));
+ phaseBox(panel,'Primera fase','18 equips en un grup a una volta (17 partits).');
+ phaseBox(panel,'Segona fase','Tres grups de sis per classificació: 1–6, 7–12 i 13–18. Repartiment per blocs com a interpretació provisional.');
+ phaseBox(panel,'Copa Catalana','Els quatre primers del grup preferent accedeixen a la final a 4.');
+ const a=el('a','zok-pref-doc','Especificacions FECAPA 2026/2027 · pàgina 23 (consultar web oficial) ↗');a.href='https://www.fcpatinatge.cat/';a.target='_blank';a.rel='noopener noreferrer';
  const b=el('a','zok-pref-search','↻ Buscar circulars '+currentSeason);b.href='https://www.google.com/search?q='+encodeURIComponent('site:fcpatinatge.cat hoquei patins circular normativa 2026 2027 FEM15');b.target='_blank';b.rel='noopener noreferrer';panel.append(b,a);
 }
 function renderFemForecast(panel,result,fmt){
  if(result.femRule.kind==='fem15plata'){renderFem15PlataForecast(panel,result,fmt);return;}
  const p=fem11Simulation(result.rows);
- panel.replaceChildren(el('h3','','PRONÒSTIC NOVA FASE · '+currentSeason),el('div','zok-pref-note','PRONÒSTIC PROVISIONAL · Escenari segons les bases 2025/2026. Repartiment rotatiu 1–2–3 per posició actual; no és un calendari oficial.'));
+ panel.replaceChildren(el('h3','','PRONÒSTIC NOVA FASE · '+currentSeason),el('div','zok-pref-note','PRONÒSTIC PROVISIONAL · Escenari segons les bases 2026/2027. Repartiment rotatiu 1–2–3 per posició actual; no és un calendari oficial.'));
  panel.append(el('h3','zok-phase-title','FASE 2 · GRUPS OR'));
  if(p.pending)panel.append(el('div','zok-pref-note','Hi ha equips sense partits o coeficient. La composició pressuposa que tots els inscrits continuen; la seva plaça queda pendent de confirmar.'));
  const box=phaseBox(panel,'Segona fase OR · 15 places','Tres grups de cinc. La dificultat només compta equips amb coeficient vàlid.');
@@ -284,16 +284,16 @@ function renderFemForecast(panel,result,fmt){
  panel.append(el('h3','zok-phase-title','FASE 3 · PRONÒSTIC COMPETICIONS FINALS'),el('div','zok-pref-note','Es projecten posicions dins els grups simulats segons PTS/PJ i GF/GC actuals. Resultats de la segona fase encara desconeguts.'));
  const c=phaseBox(panel,'Campionat de Catalunya · '+p.champions.length+' candidats','Primers i segons dels tres grups i els dos millors tercers.');
  p.champions.forEach(x=>forecastTeam(c,x.r,fmt,'OR '+x.g+' · '+x.pos+'a posició simulada'));
- if(p.cup.length){const cp=phaseBox(panel,'Copa Catalana · 1 candidat OR','Tercer classificat que no accediria al Campionat de Catalunya. No es pronostiquen les places de Plata.');p.cup.forEach(x=>forecastTeam(cp,x.r,fmt,'OR '+x.g+' · 3a posició simulada'));}
- if(p.tied)panel.append(el('div','zok-pref-note','Empat exacte entre tercers al tall: no s’assigna la darrera plaça de Campionat ni la de Copa Catalana.'));
+
+ if(p.tied)panel.append(el('div','zok-pref-note','Empat exacte entre tercers al tall: no s’assigna la darrera plaça de Campionat.'));
 }
 function renderFemNormativa(panel,result){
  if(result.femRule.kind==='fem15plata'){renderFem15PlataNormativa(panel,result);return;}
- panel.replaceChildren(el('h3','','NORMATIVA · '+result.competition+' · '+currentSeason),el('div','zok-pref-note','Temporada anterior 2025/2026 · FEM11 OR, pàgina 23. Circulars 2026/2027 no localitzades.'));
+ panel.replaceChildren(el('h3','','NORMATIVA · '+result.competition+' · '+currentSeason),el('div','zok-pref-note','Especificacions 2026/2027 · FEM11 OR, apartat 3.2.8, pàgina 24.'));
  phaseBox(panel,'Primera fase','15 equips en un grup, lliga a una volta.');
- phaseBox(panel,'Segona fase','Tres grups equilibrats de 5 o 6 segons posició de primera fase. Amb 15 inscrits, l’escenari és de tres grups de 5. Repartiment rotatiu propi per simular la norma.');
- phaseBox(panel,'Competicions finals','Primers, segons i dos millors tercers al Campionat de Catalunya; l’altre tercer a Copa Catalana.');
- const a=el('a','zok-pref-doc','Especificacions FECAPA 2025/2026 · pàgina 23 ↗');a.href='https://www.fcpatinatge.cat/wp-content/uploads/2025/09/ESPECIFICACIONS-BASES-25-26-v28-8-25-2.pdf#page=23';a.target='_blank';a.rel='noopener noreferrer';
+ phaseBox(panel,'Segona fase','Tres grups equilibrats de cinc segons nivell de primera fase. Repartiment rotatiu propi per simular la norma.');
+ phaseBox(panel,'Competicions finals','Primers, segons i dos millors tercers per coeficient al Campionat de Catalunya. Cap plaça OR de Copa Catalana especificada.');
+ const a=el('a','zok-pref-doc','Especificacions FECAPA 2026/2027 · pàgina 24 (consultar web oficial) ↗');a.href='https://www.fcpatinatge.cat/';a.target='_blank';a.rel='noopener noreferrer';
  const b=el('a','zok-pref-search','↻ Buscar circulars '+currentSeason);b.href='https://www.google.com/search?q='+encodeURIComponent('site:fcpatinatge.cat hoquei patins circular normativa 2026 2027 FEM11');b.target='_blank';b.rel='noopener noreferrer';panel.append(b,a);
 }
 function phaseBox(parent,title,description,open=false){
@@ -307,24 +307,23 @@ function forecastTeam(parent,r,fmt,note){
 }
 function projectedFinals(groups){
  const ranked=groups.map(g=>({number:g.number,rows:g.rows.slice().sort(forecastOrder)}));
- return {champions:ranked.flatMap(g=>g.rows.slice(0,2).map((r,i)=>({r,g:g.number,pos:i+1}))),elite:ranked.map(g=>({r:g.rows[2],g:g.number,pos:3})),playoffs:ranked.map((g,i)=>({a:g.rows[3],b:ranked[(i+1)%ranked.length].rows[4],ga:g.number,gb:ranked[(i+1)%ranked.length].number})),bottom:ranked.map(g=>({r:g.rows[5],g:g.number,pos:6}))};
+ const cross=(a,b)=>ranked.map((g,i)=>({a:g.rows[a-1],b:ranked[(i+1)%ranked.length].rows[b-1],ga:g.number,gb:ranked[(i+1)%ranked.length].number}));
+ return {champions:ranked.map(g=>({r:g.rows[0],g:g.number,pos:1})),championshipPlayoffs:cross(2,3),playoffs:cross(4,5),bottom:ranked.map(g=>({r:g.rows[5],g:g.number,pos:6}))};
 }
 function renderFinals(panel,rule,sim,fmt){
  if(!sim)return;
  const p=projectedFinals(sim.groups);
- panel.append(el('h3','zok-phase-title','FASE 3 · PRONÒSTIC COMPETICIONS FINALS'),el('div','zok-pref-note','Escenari basat en els resultats actuals de la primera fase: dins de cada grup Preferent simulat, s’ordenen els equips per PTS/PJ i GF/GC. No és una classificació real de la segona fase.'));
- const champ=phaseBox(panel,'Campionat de Catalunya · 8 candidats','Pronòstic: primers i segons dels grups Preferent simulats.',true);
- p.champions.forEach(x=>forecastTeam(champ,x.r,fmt,'Preferent '+x.g+' · '+x.pos+'a posició simulada'));
- const elite=phaseBox(panel,'Copa Elit · 4 candidats directes + 4 eliminatòries','Pronòstic: tercers i encreuaments de quarts i cinquens. Els guanyadors encara no són coneguts.',true);
- p.elite.forEach(x=>forecastTeam(elite,x.r,fmt,'Preferent '+x.g+' · 3a posició simulada'));
- for(const x of p.playoffs){
-  const card=el('section','zok-pref-card');card.append(el('h3','','Eliminatòria provisional'));
-  forecastTeam(card,x.a,fmt,'Preferent '+x.ga+' · 4a posició simulada');forecastTeam(card,x.b,fmt,'Preferent '+x.gb+' · 5a posició simulada');elite.append(card);
- }
- const bottom=phaseBox(panel,'Rànquing · posicions 21–24','Pronòstic: sisens de Preferent.',true);
- p.bottom.forEach(x=>forecastTeam(bottom,x.r,fmt,'Preferent '+x.g+' · 6a posició simulada'));
- const ranking=phaseBox(panel,'Rànquing · posicions 17–20','Els perdedors dels quatre encreuaments simulats de Copa Elit disputaran aquestes places. Sense assignar-ne els perdedors.',false);
+ panel.append(el('h3','zok-phase-title','FASE 3 · PRONÒSTIC COMPETICIONS FINALS'),el('div','zok-pref-note','AVÍS: els apartats 3.1.1.5 i 3.1.3.1 de les especificacions 2026/2027 són contradictoris. Mostrem l’escenari del nou apartat específic 3.1.1.5, pendent d’aclariment federatiu. Posicions simulades per coeficients actuals.'));
+ const champ=phaseBox(panel,'Campionat de Catalunya · 4 directes + 4 eliminatòries','Primers de cada grup i guanyadors de les eliminatòries a doble partit entre segons i tercers del grup següent. Tornada a pista del segon.');
+ p.champions.forEach(x=>forecastTeam(champ,x.r,fmt,'Preferent '+x.g+' · 1a posició simulada'));
+ for(const x of p.championshipPlayoffs){const card=el('section','zok-pref-card');card.append(el('h3','','Eliminatòria provisional · Campionat / Elit'));forecastTeam(card,x.a,fmt,'Preferent '+x.ga+' · 2a posició simulada');forecastTeam(card,x.b,fmt,'Preferent '+x.gb+' · 3a posició simulada');champ.append(card);}
+ const elite=phaseBox(panel,'Copa Elit · 8 places condicionades','Escenari: 4 perdedors de les eliminatòries entre segons i tercers; 4 guanyadors de les eliminatòries entre quarts i cinquens. No es pronostiquen guanyadors.');
+ for(const x of p.championshipPlayoffs)elite.append(el('div','zok-pref-team','Perdedor: '+x.a.team+' / '+x.b.team));
+ for(const x of p.playoffs){const card=el('section','zok-pref-card');card.append(el('h3','','Eliminatòria provisional · Copa Elit'));forecastTeam(card,x.a,fmt,'Preferent '+x.ga+' · 4a posició simulada');forecastTeam(card,x.b,fmt,'Preferent '+x.gb+' · 5a posició simulada');elite.append(card);}
+ const ranking=phaseBox(panel,'Rànquing · posicions 17–20','Perdedors dels encreuaments entre quarts i cinquens.');
  for(const x of p.playoffs)ranking.append(el('div','zok-pref-team',x.a.team+' / '+x.b.team));
+ const bottom=phaseBox(panel,'Rànquing · posicions 21–24','Sisens de Preferent.');
+ p.bottom.forEach(x=>forecastTeam(bottom,x.r,fmt,'Preferent '+x.g+' · 6a posició simulada'));
 }
 function renderPreferent(panel,result,fmt){
  const sim=simulatePreferent(result.rows,result.prefRule);
@@ -357,10 +356,10 @@ function renderNormativa(panel,result){
  const search=el('a','zok-pref-search','↻ Buscar circulars '+currentSeason),query='site:fcpatinatge.cat ("hoquei patins" OR "hoquei sobre patins") ("2026/2027" OR "2026/27" OR "2026-27" OR "26-27") (circular OR especificacions OR "bases de competició")';
  search.href='https://www.google.com/search?q='+encodeURIComponent(query);search.target='_blank';search.rel='noopener noreferrer';
  const searchNote=el('div','zok-pref-note','Cerca externa en una nova pestanya, limitada al domini oficial. Els resultats s’han de revisar abans de modificar els pronòstics; obrir la cerca no actualitza la data de verificació.');
- panel.append(search,searchNote,el('h3','','Referència: temporada anterior '+rule.reference));
- const items=[['Criteri de classificació · Bases generals 1.2.5','Primer, posició oficial del grup; després, punts per partit; finalment, gols a favor dividits pels gols en contra.'],['Primera fase OR · 3.1.1.2','24 equips accedeixen a Preferent; el 50% millor classificat dels restants, a Copa Catalana OR; la resta, a Grups Rànquing. El tall i l’arrodoniment de Copa Catalana no es donen per confirmats.'],['Segona fase Preferent','Quatre grups de sis. Sorteig procurant equilibrar les posicions d’origen i separar els equips que ja coincidien. Deu partits per equip.'],['Copa Catalana OR · 3.1.1.6','Grups de 8. Primers dels grups i millors segons (i tercers si escau) per a les eliminatòries.'],['Fases finals','Primer i segon de cada grup Preferent: Campionat de Catalunya. Tercer: Copa Elit. Quart i cinquè: eliminatòria per entrar a Copa Elit. Sisè: lligueta de les posicions 21–24.']];
+ panel.append(search,searchNote,el('h3','','Referència: temporada '+rule.reference));
+ const items=[['Criteri de classificació · Bases generals 1.2.5','Primer, posició oficial del grup; després, punts per partit; finalment, gols a favor dividits pels gols en contra.'],['Primera fase OR · 3.1.1.2','24 equips accedeixen a Preferent; el 50% millor classificat dels restants, a Copa Catalana OR; la resta, a Grups Rànquing. El tall i l’arrodoniment de Copa Catalana no es donen per confirmats.'],['Segona fase Preferent','Quatre grups de sis. Sorteig procurant equilibrar les posicions d’origen i separar els equips que ja coincidien. Deu partits per equip.'],['Copa Catalana OR · 3.1.1.6','Grups de 8. Primers dels grups i millors segons (i tercers si escau) per a les eliminatòries.'],['Fases finals','3.1.1.5: primers directes, segons contra tercers del grup següent a doble partit; guanyadors al Campionat i perdedors a Copa Elit. Quarts contra cinquens a doble partit; sisens a rànquing. El punt 3.1.3.1 conserva un criteri incompatible; pendent d’aclariment.']];
  for(const [title,body] of items){const section=el('section','zok-pref-card');section.append(el('h3','',title),el('p','',body));panel.append(section);}
- for(const [title,href] of [['Especificacions FECAPA 2025/2026 (temporada anterior) · apartats 3.1.1.2, 3.1.1.5 i 3.1.1.6','https://www.fcpatinatge.cat/wp-content/uploads/2025/09/ESPECIFICACIONS-BASES-25-26-v28-8-25-2.pdf#page=17'],['Bases generals FECAPA 2025/2026 (document de referència) · apartat 1.2.5, pàg. 7','https://www.fcpatinatge.cat/wp-content/uploads/2025/09/Bases-de-competicio-2025-26.pdf#page=7'],['Web oficial FECAPA','https://www.fcpatinatge.cat/']]){const a=el('a','zok-pref-doc',title+' ↗');a.href=href;a.target='_blank';a.rel='noopener noreferrer';panel.append(a);}
+ for(const [title,href] of [['Especificacions FECAPA 2026/2027 (consultar web oficial) · apartats 3.1.1.2, 3.1.1.5 i 3.1.1.6','https://www.fcpatinatge.cat/'],['Bases generals FECAPA 2026/2027 (consultar web oficial) · apartat 1.2.5, pàg. 7','https://www.fcpatinatge.cat/'],['Web oficial FECAPA','https://www.fcpatinatge.cat/']]){const a=el('a','zok-pref-doc',title+' ↗');a.href=href;a.target='_blank';a.rel='noopener noreferrer';panel.append(a);}
 }
 function mountPreferentTabs(d,scroll,foot,pdfButton,result,fmt,data){
  const tabs=el('div','zok-pref-tabs'),panel=el('div','zok-ranking-scroll zok-pref-panel'),notice=el('div','zok-pref-warning',preferentSourceWarning(result.prefRule||result.plataRule||result.femRule));tabs.setAttribute('role','tablist');d.insertBefore(tabs,scroll);d.insertBefore(notice,scroll);d.insertBefore(panel,foot);panel.hidden=true;panel.style.display='none';
