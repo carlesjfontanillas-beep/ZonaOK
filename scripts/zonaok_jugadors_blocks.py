@@ -10,6 +10,7 @@ from zonaok_jugadors_auto import collect, empty, enrich_names, load, now, save, 
 from zonaok_jugadors_total_master import read_catalog, link_memberships
 from zonaok_actes_jugadors_probe import ingest_appearances
 from zonaok_fecapa_players import chromium_context
+from zonaok_score_authority import official_total
 
 STATS_REVISION = 4
 LIMITS = {"acts":100, "rosters":10, "retry":20, "flash":20, "stats":100}
@@ -144,6 +145,10 @@ async def run_matches(master,state,plan,deadline,report,workers=1):
                     report["attempted"]+=1
                     report["pending" if error else "verified"]+=1
                     if error:report["reasons"][error]=report["reasons"].get(error,0)+1
+                    if not error:
+                        total=official_total(details)  # fresh page only, never merged cached fields
+                        if total is not None:
+                            report.setdefault("freshOfficialScores",{})[key]=list(total)
                     if "matchDiagnostics" in report:
                         report["matchDiagnostics"][key]={"status":"pending" if error else "verified",
                             "reason":error or None,"checkedAt":state[key]["checkedAt"],

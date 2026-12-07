@@ -82,8 +82,10 @@ def targets(fixtures,standings,now=None,*,include_yesterday=False):
         eligible=current_final(r,now)
         if not eligible and include_yesterday and r.get('iso')==yesterday.isoformat():
             eligible=current_final(r,yesterday_end)
+        official_update=stamp(r.get('scoreUpdatedAt')) if r.get('scoreSource')=='FECAPA:acta_oficial' else None
+        if official_update and timedelta(0)<=now-official_update<=timedelta(days=7) and recent_acta_final(r,now):eligible=True
         if not eligible:continue
-        observed=stamp(r.get('finalDetectedAt') or r.get('actaCheckedAt') or r.get('lastDirecteAt') or r.get('scoreUpdatedAt'))
+        observed=official_update or stamp(r.get('finalDetectedAt') or r.get('actaCheckedAt') or r.get('lastDirecteAt') or r.get('scoreUpdatedAt'))
         if not observed or observed>now:continue
         lid=str(r.get('leagueId') or '')
         exact=[(k,g) for k,g in groups.items() if isinstance(g,dict) and norm(g.get('name'))==norm(r.get('competition')) and (not lid or str(g.get('leagueId'))==lid)]

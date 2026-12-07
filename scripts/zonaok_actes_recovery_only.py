@@ -12,6 +12,7 @@ from zonaok_fecapa_unificat import (CANONICAL, ROOT, JS_CALENDAR, league_ids_fro
     base_category)
 from zonaok_jugadors_incremental import candidates, norm
 from zonaok_jugadors_blocks import run_matches, STATS_REVISION
+from zonaok_score_authority import SOURCE, needs_review, protected
 from zonaok_jugadors_auto import load, save, verify_master, enrich_names
 from zonaok_jugadors_total_master import link_memberships
 
@@ -91,7 +92,9 @@ def persist(doc, before):
     if len(doc["matches"])!=len(before["matches"]):raise ValueError("fixture_count_changed")
     for a,b in zip(before["matches"],doc["matches"]):
         if not requires_acta(a) and a!=b:raise ValueError("outside_acta_scope_changed")
-        if any(a.get(k)!=b.get(k) for k in ("iso","time","competition","home","away")) or (score_tuple(a) and (a.get("homeScore"),a.get("awayScore"))!=(b.get("homeScore"),b.get("awayScore"))):
+        changed_score=(a.get("homeScore"),a.get("awayScore"))!=(b.get("homeScore"),b.get("awayScore"))
+        authorized=protected(b) and valid(b) and bool(b.get("actaCheckedAt")) and b.get("scoreUpdatedAt")==b.get("actaCheckedAt") and b.get("actaCheckedAt")!=a.get("actaCheckedAt")
+        if any(a.get(k)!=b.get(k) for k in ("iso","time","competition","home","away")) or (changed_score and not authorized):
             raise ValueError("fixture_or_score_changed")
         if valid(a) and ids(a)!=ids(b):raise ValueError("existing_id_changed")
         if a.get("actaState")=="available" and b.get("actaState")!="available":raise ValueError("verified_acta_lost")
@@ -314,31 +317,36 @@ async def acts(doc,root,control):
     pending=[(k,r) for k,r in rows.items() if not verified(k,r)]
     audit_pending=[(k,r) for k,r in rows.items() if verified(k,r) and missing_before.get(k)]
     clock=datetime.now(timezone.utc)
-    work=pending+audit_pending
-    if WINDOW_NAME=="live":work=[(k,r) for k,r in work if byid[k].get("actaState")!="available"]
+    review_keys={k for k in rows if needs_review(byid[k],matches.get(k,{})) and byid[k].get("actaState")=="available"}
+    work=list({k:r for k,r in pending+audit_pending+[(k,rows[k]) for k in review_keys]}.items())
+    if WINDOW_NAME=="live":work=[(k,r) for k,r in work if byid[k].get("actaState")!="available" or k in review_keys]
     plan=sorted(work,key=lambda x:(attempts.get(x[0],""),-int(x[1]["iso"].replace("-","")),x[0]))[:40]
     audit_keys={k for k,_ in audit_pending}
     report={"selected":len(plan),"attempted":0,"verified":0,"pending":0,"reasons":{},"reusedVerified":promoted,"matchDiagnostics":{}}
-    previous_audits={k:copy.deepcopy(matches[k]) for k,_ in plan if k in audit_keys and k in matches}
+    previous_audits={k:copy.deepcopy(matches[k]) for k,_ in plan if k in (audit_keys|review_keys) and k in matches and matches[k].get("status")=="verified"}
     await run_matches(master,matches,plan,time.monotonic()+(4*60 if WINDOW_NAME=="live" else int(os.environ.get("ZONAOK_ACTES_BUDGET_SECONDS","120"))),report,workers=2 if WINDOW_NAME=="live" else 1)
     control.setdefault("matchDiagnostics",{}).update(report["matchDiagnostics"])
     for k,r in plan:
         if k in matches and str(matches[k].get("checkedAt",""))>=clock.isoformat()[:19]:
             attempts[k]=matches[k]["checkedAt"]
         if verified(k,r) and k in byid:promote(k)
-        if k in audit_keys and matches.get(k,{}).get("checkedAt") and str(matches[k]["checkedAt"])>=clock.isoformat()[:19]:
+        if k in (audit_keys|review_keys) and matches.get(k,{}).get("checkedAt") and str(matches[k]["checkedAt"])>=clock.isoformat()[:19]:
             audits[k]=int(audits.get(k,0))+1
             if k in previous_audits and not verified(k,r):
                 matches[k]=previous_audits[k]
                 control.setdefault("windowAuditFailures",{})[k]=utc_now()
-    # Recover a missing score only from the total in a successfully closed official acta.
-    for k,r in rows.items():
-        if not verified(k,r) or score_tuple(byid[k]):continue
-        totals=[p.get("score","") for p in matches[k].get("details",{}).get("periods",[]) if norm(p.get("period"))=="total"]
-        if len(totals)==1:
-            value=re.fullmatch(r"\s*(\d+)\s*[-:]\s*(\d+)\s*",totals[0])
-            if value and all(byid[k].get(f) in (None,int(value[i])) for i,f in ((1,"homeScore"),(2,"awayScore"))):
-                byid[k].update(homeScore=int(value[1]),awayScore=int(value[2]),scoreSource="FECAPA:acta_oficial",scoreUpdatedAt=utc_now())
+    # Only a fresh, complete closed acta may correct an existing result.
+    # A cached TOTAL or failed re-read is never new score evidence.
+    for k,total in report.get("freshOfficialScores",{}).items():
+        if k not in rows or not verified(k,rows[k]):continue
+        row=byid[k]
+        stamp=matches[k].get("checkedAt")
+        if not stamp or str(stamp)<clock.isoformat()[:19]:continue
+        old=(row.get("homeScore"),row.get("awayScore"))
+        if old!=tuple(total):
+            report.setdefault("scoreCorrections",[]).append({"match":k,"previous":list(old),"official":total})
+        if old!=tuple(total) or not protected(row):
+            row.update(homeScore=total[0],awayScore=total[1],scoreSource=SOURCE,scoreUpdatedAt=stamp,actaCheckedAt=stamp)
     # A change in the acta availability field alone must not trigger another scrape.
     write(CANONICAL,doc)
     fresh=all_candidates(doc)
