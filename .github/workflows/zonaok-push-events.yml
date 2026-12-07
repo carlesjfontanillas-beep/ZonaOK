@@ -1,7 +1,10 @@
 name: ZonaOK - Push HC i HE
-run-name: ${{ (github.event_name == 'schedule' || github.event_name == 'push') && 'ZonaOK Push scheduled' || format('ZonaOK Push {0} {1} {2} {3}', inputs.test_scenario, inputs.event_source, inputs.before_sha, inputs.after_sha) }}
+run-name: ${{ (github.event_name == 'schedule' || github.event_name == 'push') && 'ZonaOK Push agenda recovery' || format('ZonaOK Push {0} {1} {2} {3}', inputs.test_scenario, inputs.event_source, inputs.before_sha, inputs.after_sha) }}
 
 on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/zonaok-push-events.yml']
   workflow_dispatch:
     inputs:
       test_scenario:
@@ -12,6 +15,7 @@ on:
           - empty
           - barca_nc
           - production
+          - agenda_changes
           - scheduled_now
           - semireal_barca_voltrega
         default: empty
@@ -25,6 +29,10 @@ on:
         type: choice
         options: [directe, agenda]
         default: directe
+      federation:
+        type: choice
+        options: [HC, HE]
+        default: HC
       match_cycle_only:
         description: Aplicar la finestra del cicle de partits
         type: boolean
@@ -41,6 +49,7 @@ concurrency:
 
 jobs:
   schedule-gate:
+    if: github.event_name != 'push' && inputs.test_scenario != 'agenda_changes'
     runs-on: ubuntu-latest
     timeout-minutes: 2
     outputs:
@@ -420,3 +429,48 @@ jobs:
             he-events.json
             push-incidents-transport-report.json
 
+
+  canvis-agenda:
+    name: ZonaOK Push - Canvis verificats d'agenda
+    if: ${{ inputs.test_scenario == 'agenda_changes' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[agenda-push-recovery-20261207]')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validar detecció sense inicis ni finals
+        run: |
+          python -m unittest discover -s tests -p 'test_push_events.py' -v
+          python -m unittest discover -s tests -p 'test_push_agenda_changes.py' -v
+      - name: Comparar els commits publicats i revalidar l'horari actual
+        env:
+          FED: ${{ github.event_name == 'push' && 'HC' || inputs.federation }}
+          BEFORE: ${{ github.event_name == 'push' && 'd44e792d791936a769ca57c31f55c4dd400a3b3e' || inputs.before_sha }}
+          AFTER: ${{ github.event_name == 'push' && 'b59587ad6010fe47738ede72b13eb2ee71b44ee5' || inputs.after_sha }}
+        run: |
+          git fetch origin main
+          python scripts/zonaok_push_agenda_changes.py --federation "$FED" --before "$BEFORE" --after "$AFTER" --output push-agenda-batch.json
+      - name: Enviar només canvis d'horari confirmats
+        run: |
+          set -euo pipefail
+          count="$(python -c 'import json; print(len(json.load(open("push-agenda-batch.json"))["events"]))')"
+          echo "Canvis d'agenda notificables: $count"
+          if [[ "$count" == 0 ]]; then exit 0; fi
+          request_url="${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=zonaok-push"
+          token="$(curl --fail --silent --show-error -H "Authorization: bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}" "$request_url" | python -c 'import json,sys; print(json.load(sys.stdin)["value"])')"
+          ZONAOK_PUSH_TOKEN="$token" python scripts/zonaok_push_transport.py push-agenda-batch.json
+      - name: Desar informe sense dades de subscriptors
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zonaok-push-agenda-diagnostic
+          if-no-files-found: ignore
+          path: |
+            push-agenda-batch.json
+            push-transport-report.json

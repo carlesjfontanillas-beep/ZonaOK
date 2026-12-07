@@ -1,9 +1,6 @@
-name: "ZonaOK - Actualització puntual Agenda HE i HC"
+name: "ANTIC - ZonaOK - Actualització puntual Agenda HE i HC"
 on:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/zonaok-prova-agenda-20261207.yml'
+  workflow_dispatch:
 permissions:
   contents: write
   actions: read

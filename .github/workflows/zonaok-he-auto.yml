@@ -155,6 +155,13 @@ jobs:
             git fetch --deepen=50 origin main
             git rebase origin/main || { git rebase --abort; exit 1; }
             if git push origin HEAD:main; then
+              if ! git diff --quiet HEAD^ HEAD -- esp/agenda.json; then
+                if python scripts/zonaok_push_agenda_changes.py --federation HE --before "$(git rev-parse HEAD^)" --after "$(git rev-parse HEAD)" --output "$RUNNER_TEMP/agenda-push.json" --has-events; then
+                  gh workflow run zonaok-push-events.yml --repo "$GITHUB_REPOSITORY" --ref main -f test_scenario=agenda_changes -f federation=HE -f event_source=agenda -f before_sha="$(git rev-parse HEAD^)" -f after_sha="$(git rev-parse HEAD)" || { echo "::error::Push canvis d'agenda pendent: $(git rev-parse HEAD)"; exit 1; }
+                else
+                  rc=$?; if [[ "$rc" != 3 ]]; then exit "$rc"; fi
+                fi
+              fi
               if [[ "$MATCH_CYCLE_ONLY" == true ]]; then
                 timeout 18s python scripts/zonaok_push_direct.py he || { echo '::warning::Push directe pendent de rescat'; timeout 8s python scripts/zonaok_match_cycle.py notify || true; }
               fi
