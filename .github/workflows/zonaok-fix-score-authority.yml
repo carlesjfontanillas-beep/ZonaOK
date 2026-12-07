@@ -1,0 +1,129 @@
+name: "ZonaOK - Correcció autoritat marcador HC"
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/zonaok-fix-score-authority.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: zonaok-import-global-hc-he
+  cancel-in-progress: false
+jobs:
+  validar-publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Preparar i validar correcció
+        run: |
+          set -euo pipefail
+          if test -f scripts/zonaok_score_authority.py; then exit 0; fi
+          python - <<'PY'
+          from pathlib import Path
+          def edit(path, old, new):
+              p=Path(path); s=p.read_text()
+              if s.count(old)!=1: raise RuntimeError(f'Unexpected code in {path}: {old[:80]}')
+              p.write_text(s.replace(old,new,1))
+          Path('scripts/zonaok_score_authority.py').write_text('''"""Strict score evidence from a closed FECAPA acta."""
+          import re
+          SOURCE = "FECAPA:acta_oficial"
+          def official_total(details):
+              if details.get("source") != "FECAPA": return None
+              totals = [p.get("score","") for p in details.get("periods",[]) if str(p.get("period","")).strip().lower()=="total"]
+              if len(totals)!=1: return None
+              m=re.fullmatch(r"\\s*(\\d+)\\s*[-:]\\s*(\\d+)\\s*",str(totals[0]))
+              if not m: return None
+              score=tuple(map(int,m.groups()))
+              # When the official summary exposes goals, both readings must agree.
+              for label, values in details.get("teamStats",{}).items():
+                  if str(label).strip().lower() in ("gols","goles"):
+                      try: goals=tuple(int(values[k]) for k in ("home","away"))
+                      except (ValueError,TypeError,KeyError): return None
+                      if goals!=score: return None
+              return score
+          def protected(row):
+              return row.get("scoreSource")==SOURCE and row.get("actaState")=="available" and all(type(row.get(k)) is int and row[k]>=0 for k in ("homeScore","awayScore"))
+          def needs_review(row, state):
+              if protected(row): return False
+              if row.get("actaState")!="available": return True
+              score=(row.get("homeScore"),row.get("awayScore"))
+              if score==(0,0): return True
+              total=official_total(state.get("details",{})) if state.get("status")=="verified" else None
+              return total is not None and total!=score
+          ''')
+          p='scripts/zonaok_jugadors_blocks.py'
+          edit(p,'from zonaok_fecapa_players import chromium_context','from zonaok_fecapa_players import chromium_context\nfrom zonaok_score_authority import official_total')
+          edit(p,'                    if "matchDiagnostics" in report:\n','                    if not error:\n                        total=official_total(details)  # fresh page only, never merged cached fields\n                        if total is not None:\n                            report.setdefault("freshOfficialScores",{})[key]=list(total)\n                    if "matchDiagnostics" in report:\n')
+          p='scripts/zonaok_actes_recovery_only.py'
+          edit(p,'from zonaok_jugadors_blocks import run_matches, STATS_REVISION','from zonaok_jugadors_blocks import run_matches, STATS_REVISION\nfrom zonaok_score_authority import SOURCE, needs_review, protected')
+          edit(p,'        if any(a.get(k)!=b.get(k) for k in ("iso","time","competition","home","away")) or (score_tuple(a) and (a.get("homeScore"),a.get("awayScore"))!=(b.get("homeScore"),b.get("awayScore"))):','        changed_score=(a.get("homeScore"),a.get("awayScore"))!=(b.get("homeScore"),b.get("awayScore"))\n        authorized=protected(b) and valid(b) and bool(b.get("actaCheckedAt")) and b.get("scoreUpdatedAt")==b.get("actaCheckedAt") and b.get("actaCheckedAt")!=a.get("actaCheckedAt")\n        if any(a.get(k)!=b.get(k) for k in ("iso","time","competition","home","away")) or (changed_score and not authorized):')
+          edit(p,'    work=pending+audit_pending\n    if WINDOW_NAME=="live":work=[(k,r) for k,r in work if byid[k].get("actaState")!="available"]','    review_keys={k for k in rows if needs_review(byid[k],matches.get(k,{})) and byid[k].get("actaState")=="available"}\n    work=list({k:r for k,r in pending+audit_pending+[(k,rows[k]) for k in review_keys]}.items())\n    if WINDOW_NAME=="live":work=[(k,r) for k,r in work if byid[k].get("actaState")!="available" or k in review_keys]')
+          edit(p,'    previous_audits={k:copy.deepcopy(matches[k]) for k,_ in plan if k in audit_keys and k in matches}','    previous_audits={k:copy.deepcopy(matches[k]) for k,_ in plan if k in (audit_keys|review_keys) and k in matches and matches[k].get("status")=="verified"}')
+          edit(p,'        if k in audit_keys and matches.get(k,{}).get("checkedAt")','        if k in (audit_keys|review_keys) and matches.get(k,{}).get("checkedAt")')
+          start='    # Recover a missing score only from the total in a successfully closed official acta.'
+          end='    # A change in the acta availability field alone must not trigger another scrape.'
+          f=Path(p);s=f.read_text();i=s.index(start);j=s.index(end,i)
+          s=s[:i]+'''    # Only a fresh, complete closed acta may correct an existing result.
+              # A cached TOTAL or failed re-read is never new score evidence.
+              for k,total in report.get("freshOfficialScores",{}).items():
+                  if k not in rows or not verified(k,rows[k]):continue
+                  row=byid[k]
+                  stamp=matches[k].get("checkedAt")
+                  if not stamp or str(stamp)<clock.isoformat()[:19]:continue
+                  old=(row.get("homeScore"),row.get("awayScore"))
+                  if old!=tuple(total):
+                      report.setdefault("scoreCorrections",[]).append({"match":k,"previous":list(old),"official":total})
+                  if old!=tuple(total) or not protected(row):
+                      row.update(homeScore=total[0],awayScore=total[1],scoreSource=SOURCE,scoreUpdatedAt=stamp,actaCheckedAt=stamp)
+          '''+s[j:];f.write_text(s)
+          p='scripts/zonaok_fecapa_unificat.py'
+          edit(p,'        if archived_complete(old):','        # A confirmed official acta cannot be overwritten by agenda or live scores.\n        if old.get("scoreSource")=="FECAPA:acta_oficial" and old.get("actaState")=="available" and score_tuple(old):\n            counts["unchanged"]+=1;continue\n        if archived_complete(old):')
+          p='scripts/zonaok_hc_import_live.py'
+          edit(p,'from zonaok_live_finals import recent_acta_final, targets, just_finished','from zonaok_live_finals import recent_acta_final, targets, just_finished\nfrom zonaok_score_authority import needs_review')
+          edit(p,"    pending=sum(recent_acta_final(r,now) and r.get('actaState')!='available' for r in finished)","    evidence_path=Path('imports/jugadors-maintenance-state.json')\n    evidence=read(evidence_path).get('matches',{}) if evidence_path.exists() else {}\n    pending=sum(recent_acta_final(r,now) and needs_review(r,evidence.get(str(r.get('leagueId') or '')+'|'+str(r.get('matchId') or ''),{})) for r in finished)")
+          p='scripts/zonaok_live_finals.py'
+          edit(p,"        if not eligible:continue\n        observed=stamp(r.get('finalDetectedAt') or r.get('actaCheckedAt') or r.get('lastDirecteAt') or r.get('scoreUpdatedAt'))","        official_update=stamp(r.get('scoreUpdatedAt')) if r.get('scoreSource')=='FECAPA:acta_oficial' else None\n        if official_update and timedelta(0)<=now-official_update<=timedelta(days=7) and recent_acta_final(r,now):eligible=True\n        if not eligible:continue\n        observed=official_update or stamp(r.get('finalDetectedAt') or r.get('actaCheckedAt') or r.get('lastDirecteAt') or r.get('scoreUpdatedAt'))")
+          Path('tests/test_score_authority.py').write_text('''import sys,unittest
+          from pathlib import Path
+          sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
+          from zonaok_score_authority import official_total, protected, needs_review
+          class TestScoreAuthority(unittest.TestCase):
+              def details(self,score,goals=None):
+                  d={"source":"FECAPA","periods":[{"period":"TOTAL","score":score}]}
+                  if goals is not None:d["teamStats"]={"GOLS":dict(zip(("home","away"),map(str,goals)))}
+                  return d
+              def test_valid_and_zero(self):
+                  self.assertEqual(official_total(self.details("2-1",(2,1))),(2,1))
+                  self.assertEqual(official_total(self.details("0-0",(0,0))),(0,0))
+              def test_mismatch_and_absent(self):
+                  self.assertIsNone(official_total(self.details("1-5",(1,12))))
+                  self.assertIsNone(official_total({}))
+                  self.assertIsNone(official_total(self.details("invalid")))
+              def test_review_and_protection(self):
+                  row={"homeScore":1,"awayScore":12,"actaState":"available"}
+                  evidence={"status":"verified","details":self.details("1-5")}
+                  self.assertTrue(needs_review(row,evidence))
+                  row.update(homeScore=0,awayScore=0)
+                  self.assertTrue(needs_review(row,{}))
+                  row["scoreSource"]="FECAPA:acta_oficial"
+                  self.assertTrue(protected(row))
+                  self.assertFalse(needs_review(row,evidence))
+          ''')
+          
+          PY
+          python -m pip install 'playwright>=1.55,<2' 'jsonschema>=4.23,<5'
+          python -m py_compile scripts/zonaok_score_authority.py scripts/zonaok_jugadors_blocks.py scripts/zonaok_actes_recovery_only.py scripts/zonaok_fecapa_unificat.py scripts/zonaok_hc_import_live.py scripts/zonaok_live_finals.py
+          for test in test_score_authority.py test_fecapa_unificat.py test_hc_import_live.py test_jugadors_blocks.py test_live_finals.py test_actes_live_publish.py; do
+            python -m unittest discover -s tests -p "$test" -v
+          done
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add scripts/zonaok_score_authority.py scripts/zonaok_jugadors_blocks.py scripts/zonaok_actes_recovery_only.py scripts/zonaok_fecapa_unificat.py scripts/zonaok_hc_import_live.py scripts/zonaok_live_finals.py tests/test_score_authority.py
+          git commit -m 'ZonaOK HC: respect verified official acta scores and recheck discrepancies'
+          git push origin HEAD:main
