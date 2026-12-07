@@ -27,6 +27,23 @@ on:
         required: true
         type: boolean
         default: true
+  workflow_call:
+    inputs:
+      scope:
+        type: string
+        default: daily
+      limit:
+        type: string
+        default: '20'
+      offset:
+        type: string
+        default: auto
+      publish:
+        type: boolean
+        default: true
+      nightly:
+        type: boolean
+        default: false
 env:
   ZONAOK_BROWSER: webkit
 
@@ -43,7 +60,7 @@ concurrency:
 jobs:
   importar:
     runs-on: ubuntu-latest
-    timeout-minutes: 65
+    timeout-minutes: ${{ inputs.nightly && 38 || 65 }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -57,7 +74,12 @@ jobs:
         id: schedule_gate
         env:
           GITHUB_EVENT_SCHEDULE: ${{ github.event.schedule || '0 5 * * *' }}
-        run: python scripts/zonaok_schedule_gate.py --mode agenda
+        run: |
+          if [[ "${{ inputs.nightly || false }}" == true ]] && ! python scripts/zonaok_nocturn.py check --minutes 38 --agenda; then
+            echo 'run=false' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          python scripts/zonaok_schedule_gate.py --mode agenda
 
       - name: Instal·lar Playwright + WebKit
         if: ${{ steps.schedule_gate.outputs.run == 'true' }}
@@ -140,6 +162,10 @@ jobs:
             if git diff --cached --quiet; then echo 'Sense canvis nous'; exit 0; fi
             git commit -m 'ZonaOK AUTO: agenda actualitzar JSON unificat'
             if git push origin HEAD:main; then
+              if [[ "${{ inputs.nightly || false }}" == true ]]; then
+                echo 'Repàs nocturn publicat; el coordinador recupera els pendents sense activar Push ni altres cues.'
+                exit 0
+              fi
               gh workflow run zonaok-push-events.yml --repo carlesjfontanillas-beep/ZonaOK --ref main -f test_scenario=production -f before_sha="$(git rev-parse HEAD^)" -f after_sha="$(git rev-parse HEAD)" -f event_source=agenda || echo "::warning::No s'ha pogut activar Push; revisar aquest commit."
               if python -c "import json,sys;sys.exit(0 if json.load(open('fusio-agenda-auto.json')).get('recoveredResultCount',0)>0 else 1)"; then
                 # Skip redundant refreshes: no active/queued run and at least 8 min since the last dispatch.

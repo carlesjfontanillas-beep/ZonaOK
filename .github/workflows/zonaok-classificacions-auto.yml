@@ -52,6 +52,9 @@ on:
       match_cycle_only:
         type: boolean
         default: false
+      nightly:
+        type: boolean
+        default: false
 env:
   ZONAOK_BROWSER: webkit
   ZONAOK_URGENT_LIVE: ${{ inputs.match_cycle_only && '1' || '0' }}
@@ -102,6 +105,9 @@ jobs:
           else:
               ids={}
               run=os.environ.get('REQUEST_SCOPE')!='live' or bool(read_targets())
+          if '${{ inputs.nightly || false }}' == 'true':
+              from zonaok_nocturn import permitted
+              run=run and permitted(datetime.now(timezone.utc),10)
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:
               print('run='+str(run).lower(),file=f)
               print('ids='+','.join(ids),file=f)

@@ -1,0 +1,49 @@
+name: "ZonaOK Nocturn - HC Actes"
+run-name: "ZonaOK Nocturn - HC Actes · ${{ inputs.ticket || 'manual' }}"
+on:
+  workflow_dispatch:
+    inputs:
+      ticket:
+        type: string
+        default: ''
+permissions:
+  contents: write
+  actions: write
+  id-token: write
+concurrency:
+  group: zonaok-nocturn-worker
+  cancel-in-progress: false
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      run: ${{ steps.gate.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/zonaok_nocturn.py
+            scripts/zonaok_match_cycle.py
+            zonaok-tots-partits.json
+            esp/agenda.json
+            esp/directe.json
+            esp/resultats.json
+            esp/auto-estat.json
+            .github/zonaok-directe-only
+          sparse-checkout-cone-mode: false
+      - name: Confirmar repòs de HC i HE
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/zonaok_nocturn.py gate --minutes 15
+  importar:
+    name: "ZonaOK Nocturn - HC Actes"
+    needs: guard
+    if: ${{ needs.guard.outputs.run == 'true' }}
+    uses: ./.github/workflows/zonaok-actes-live.yml
+    with:
+      nightly: true
+      match_cycle_only: false

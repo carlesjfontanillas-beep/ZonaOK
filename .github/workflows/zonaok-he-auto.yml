@@ -20,6 +20,23 @@ on:
         description: 'Limitar aquest bloc a les tasques de partits en directe'
         type: boolean
         default: false
+  workflow_call:
+    inputs:
+      mode:
+        type: string
+        default: cycle
+      match_cycle_only:
+        type: boolean
+        default: false
+      confirm_access_restored:
+        type: boolean
+        default: false
+      nightly:
+        type: boolean
+        default: false
+      night_kinds:
+        type: string
+        default: ''
 permissions:
   contents: write
   actions: write
@@ -39,6 +56,7 @@ jobs:
       REQUEST_MODE: ${{ inputs.mode || 'cycle' }}
       MATCH_CYCLE_ONLY: ${{ github.event_name == 'push' || inputs.match_cycle_only || false }}
       ACCESS_RESTORED: ${{ inputs.confirm_access_restored || false }}
+      ZONAOK_NIGHT_KINDS: ${{ inputs.nightly && inputs.night_kinds || '' }}
       GH_TOKEN: ${{ github.token }}
     steps:
       - name: Marcar l’inici del bloc d’importació
@@ -61,6 +79,10 @@ jobs:
         id: gate
         run: |
           set -euo pipefail
+          if [[ "${{ inputs.nightly || false }}" == true ]] && ! python scripts/zonaok_nocturn.py check --minutes 8; then
+            echo 'run=false' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           if [[ "$MATCH_CYCLE_ONLY" == true ]]; then
             window="$(mktemp)"
             GITHUB_OUTPUT="$window" python scripts/zonaok_match_cycle.py window --sport he

@@ -519,6 +519,9 @@ def selected_task(s, d, now):
     if DATA_LANE:
         return next_task({**s,'pending':{k:v for k,v in s['pending'].items() if v['kind'] in POSTMATCH_KINDS}})
     if os.environ.get('ZONAOK_DIRECTE_ONLY') != '1':
+        kinds = set(os.environ.get('ZONAOK_NIGHT_KINDS', '').split(',')) - {''}
+        if kinds:
+            return next_task({**s, 'pending': {k:v for k,v in s['pending'].items() if v['kind'] in kinds}})
         return next_task(s)
     due = set(standings_due(d['resultats']['rows'], s, now)) if match_cycle_standings_enabled() else set()
     # Filter the eligible tasks without removing queued maintenance work.

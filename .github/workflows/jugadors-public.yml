@@ -10,6 +10,17 @@ on:
         type: choice
         options: [flash, retry, stats, acts, rosters, auto]
         default: flash
+  workflow_call:
+    inputs:
+      depth:
+        type: string
+        default: '0'
+      mode:
+        type: string
+        default: auto
+      nightly:
+        type: boolean
+        default: false
 env:
   ZONAOK_BROWSER: webkit
 
@@ -88,7 +99,9 @@ jobs:
           from datetime import datetime,timezone
           sys.path.insert(0,'scripts')
           from zonaok_schedule_gate import directe_followup_count
+          from zonaok_nocturn import permitted
           run=os.environ['EVENT']=='workflow_dispatch' or not directe_followup_count(Path('zonaok-tots-partits.json'),datetime.now(timezone.utc))
+          if '${{ inputs.nightly || false }}' == 'true':run=permitted(datetime.now(timezone.utc),10)
           print('Repàs històric autoritzat:',run)
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:print('run='+str(run).lower(),file=f)
           PY
@@ -158,6 +171,7 @@ jobs:
         if: steps.historical_gate.outputs.run == 'true'
         run: |
           set -euo pipefail
+          [[ "${{ inputs.nightly || false }}" != true ]] || exit 0
           [ "$MODE" = auto ] || exit 0
           [[ "$DEPTH" =~ ^[0-9]+$ ]] && [ "$DEPTH" -lt 3 ] || exit 0
           if ! python - "$RUNNER_TEMP/jugadors-block.log" <<'PY'
