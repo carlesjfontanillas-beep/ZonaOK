@@ -56,13 +56,15 @@ function compareHC(a,b){
 function buildHC(rows,groups,master){
  const roots=new Map(),records=new Map(),byLeague=new Map(),byMatch=new Map(),byTeam=new Map(),byTeamId=new Map();
  const available=!!master?.players&&!!master?.memberships;
+ const actasAvailable=!!master?.matchAppearances&&typeof master.matchAppearances==='object';
+ const female=v=>/\b(?:MINIFEM|FEM\s*\d{1,2}|FEMENI|FEMENINA|FEMENINO)\b/.test(norm(v));
  const addIndex=(map,key,rec)=>{if(!key)return;if(!map.has(key))map.set(key,new Set());map.get(key).add(rec)};
  const node=(name)=>({name,total:0,results:0,players:new Set(),children:new Map()});
  const ensure=label=>{
   const k=hcKey(label);if(records.has(k))return records.get(k);
   let parent=roots;const path=[];
   for(const name of hcPath(label)){const nk=hcKey(name);if(!parent.has(nk))parent.set(nk,node(name));const x=parent.get(nk);path.push(x);parent=x.children}
-  const rec={path,age:hcAge(path[0].name)};records.set(k,rec);return rec;
+  const rec={path,age:hcAge(path[0].name),female:female(label)||female(path[0].name)};records.set(k,rec);return rec;
  };
  for(const r of rows||[]){
   const label=text(r.competition)||'Sense categoria',rec=ensure(label),league=String(r.leagueId||'');
@@ -83,20 +85,27 @@ function buildHC(rows,groups,master){
   for(const m of Object.values(master.memberships)){
    if(!validId(m)||state(m.groupName)||state(m.leagueName))continue;
    const league=String(m.leagueId||''),all=[...(byLeague.get(league)||[])].filter(r=>!state(r.path[0].name));
+   if(female(m.groupName)||female(m.leagueName))continue;
    const exact=records.get(hcKey(m.groupName||m.leagueName)),teamId=[...(byTeamId.get(league+'|'+m.teamFilterId)||[])],team=[...(byTeam.get(league+'|'+hcKey(m.teamName))||[])];
    let recs=exact&&all.includes(exact)?[exact]:teamId.length?teamId:team.length?team:all;
-   recs=recs.filter(r=>!state(r.path[0].name));
+   recs=recs.filter(r=>!state(r.path[0].name)&&!r.female);
+   if(!recs.length&&all.some(r=>r.female))continue;
    const ages=recs.map(r=>r.age),age=Math.min(hcAge(m.groupName),hcAge(m.leagueName),...ages);
    record(m,recs.filter(r=>r.age===age),age);
   }
   for(const a of Object.values(master.matchAppearances||{})){
-   if(!validId(a))continue;
+   if(!a?.playerId||master.seasonId&&a.seasonId!==master.seasonId)continue;
    const recs=[...(byMatch.get(String(a.leagueId||'')+'|'+a.matchId)||[])].filter(r=>!state(r.path[0].name));
-   if(recs.length){const age=Math.min(...recs.map(r=>r.age));record(a,recs.filter(r=>r.age===age),age)}
+   if(['listed','played'].includes(a.participation)){
+    const femaleRecs=recs.filter(r=>r.female);
+    if(femaleRecs.length){const common=femaleRecs.map(r=>r.path).reduce(intersect);for(const x of common)x.players.add(String(a.playerId))}
+   }
+   const mixed=recs.filter(r=>!r.female);
+   if(validId(a)&&mixed.length){const age=Math.min(...mixed.map(r=>r.age));record(a,mixed.filter(r=>r.age===age),age)}
   }
   for(const [id,p] of people)for(const a of p.assignments)if(a.age===p.age)for(const x of a.nodes)x.players.add(id);
  }
- const flatten=map=>[...map.values()].sort((a,b)=>compareHC(a.name,b.name)).map(x=>({name:x.name,total:x.total,results:x.results,players:available?x.players.size:null,groups:flatten(x.children)}));
+ const flatten=(map,isFemale=false)=>[...map.values()].sort((a,b)=>compareHC(a.name,b.name)).map(x=>{const f=isFemale||female(x.name);return {name:x.name,total:x.total,results:x.results,players:available&&(!f||actasAvailable)?x.players.size:null,groups:flatten(x.children,f)}});
  return flatten(roots);
 }
 function hePlayerCounts(cats,pr){
@@ -196,7 +205,7 @@ function render(s){
  sourceCards(s);$('zok-dashboard-total').textContent=fmt(s.total)+' partits';
  const host=$('zok-dashboard-overview');host.replaceChildren();
  for(const [label,value] of [['Partits temporada',s.total],['Amb marcador',s.results],['Actes identificades (URL o ID)',s.identified],['Actes verificades',s.verified],['Amb marcador, acta no verificada',s.pending],['Jugadors',s.players],['Vinculacions',s.memberships],['Participacions en actes',s.appearances]]){const c=el('div','zok-dashboard-metric');c.append(el('strong','',fmt(value)),el('small','',label));host.append(c)}
- const cats=$('zok-dashboard-categories');cats.replaceChildren(el('p','zok-dashboard-hint','Resultats = amb marcador · Jugadors = persones diferents a la categoria de menor edat en què juguen. Prem una categoria per veure subcategories i grups.'));
+ const cats=$('zok-dashboard-categories');cats.replaceChildren(el('p','zok-dashboard-hint','Resultats = amb marcador · Jugadors = categoria mixta de menor edat; categories femenines = jugadores diferents presents a les actes de cadascuna. Els totals femenins i mixtos poden compartir jugadores. Prem una categoria per veure subcategories i grups.'));
  if(s.total===null)cats.append(el('p','helper','No s’ha pogut carregar el catàleg de partits.'));else cats.append(table(s.categories));
 }
 let pending=false,lastData=[null,null,null,null],lastHE=[null,null,null,null,null,null,null];
