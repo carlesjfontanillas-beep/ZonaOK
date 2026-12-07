@@ -1,6 +1,8 @@
 name: "ZonaOK - HC Import Live"
-run-name: "ZonaOK - HC Import Live · ${{ github.event_name == 'push' && 'tick' || inputs.mode || 'test' }}"
+run-name: "ZonaOK - HC Import Live · ${{ (github.event_name == 'schedule' || github.event_name == 'push') && 'tick' || inputs.mode || 'test' }}"
 on:
+  schedule:
+    - cron: '3,13,23,33,43,53 * * * *'
   push:
     branches: [main]
     paths:
@@ -35,7 +37,7 @@ jobs:
       PUBLISH: ${{ github.event_name == 'push' || github.event_name == 'schedule' || inputs.publish }}
       PYTHONPATH: scripts
       ZONAOK_BROWSER: webkit
-      ZONAOK_URGENT_LIVE: ${{ (github.event_name == 'push' || inputs.match_cycle_only) && '1' || '0' }}
+      ZONAOK_URGENT_LIVE: ${{ (github.event_name == 'schedule' || github.event_name == 'push' || inputs.match_cycle_only) && '1' || '0' }}
       GH_TOKEN: ${{ github.token }}
     steps:
       - name: Marcar l’inici del bloc d’importació
@@ -50,10 +52,12 @@ jobs:
       - name: Revalidar la finestra HC
         id: window
         env:
-          MATCH_CYCLE_ONLY: ${{ github.event_name == 'push' || inputs.match_cycle_only || false }}
+          MATCH_CYCLE_ONLY: ${{ github.event_name == 'schedule' || github.event_name == 'push' || inputs.match_cycle_only || false }}
         run: |
           if [[ "$MATCH_CYCLE_ONLY" == true ]]; then
-            python scripts/zonaok_match_cycle.py window --sport hc
+            fallback=()
+            if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then fallback+=(--scheduled-fallback); fi
+            python scripts/zonaok_match_cycle.py window --sport hc "${fallback[@]}"
           else
             echo 'run=true' >> "$GITHUB_OUTPUT"
           fi

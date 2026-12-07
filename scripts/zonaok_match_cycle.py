@@ -229,6 +229,38 @@ def stale_targets(windows, now, primary=None):
     return stale
 
 
+def scheduled_fallback_due(sport, now):
+    """Independent cron backup; do not repeat a healthy coordinator turn."""
+    workflow, _, _ = WORKFLOWS[sport]
+    current = os.environ.get("GITHUB_RUN_ID", "")
+    try:
+        history = [run for run in runs(workflow)
+                   if str(run.get("id")) != current]
+    except (subprocess.SubprocessError, OSError, ValueError, KeyError) as error:
+        # Keep the independent cron useful if the Actions history API is unavailable.
+        # The workflow's existing concurrency lock still serializes its own runs.
+        print(f"::warning::{workflow}: no es pot verificar la cua del cron de reserva: {error}", flush=True)
+        return True
+    if any(run.get("status") in ACTIVE for run in history):
+        print(f"{workflow}: cron de reserva omès; ja hi ha una execució activa o en cua", flush=True)
+        return False
+    latest = history[0] if history else {}
+    stamp = timestamp(latest.get("run_started_at")) or timestamp(latest.get("created_at"))
+    age = now - stamp if stamp else None
+    if latest.get("conclusion") in ("startup_failure", "action_required"):
+        print(f"::warning::{workflow}: fallada estructural; cal intervenció", flush=True)
+        return False
+    if (len(history) >= 2 and all(r.get("conclusion") in FAILURES for r in history[:2])
+            and age is not None and age < timedelta(minutes=20)):
+        print(f"::warning::{workflow}: cron de reserva ajornat per dues fallades recents", flush=True)
+        return False
+    if (latest.get("conclusion") == "success" and age is not None
+            and age < timedelta(minutes=CADENCE[sport], seconds=-15)):
+        print(f"{workflow}: cron de reserva omès; torn recent del mateix import", flush=True)
+        return False
+    return True
+
+
 def import_published():
     source = os.environ.get("IMPORT_WORKFLOW", "")
     stamp = timestamp(os.environ.get("IMPORT_STARTED_AT"))
@@ -265,6 +297,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=("coordinate", "supervise", "window", "heartbeat", "notify"))
     parser.add_argument("--sport", choices=("hc", "he"))
+    parser.add_argument("--scheduled-fallback", action="store_true")
     args = parser.parse_args()
     now = datetime.now(timezone.utc)
     if args.mode == "notify":
@@ -275,6 +308,8 @@ def main():
         return
     if args.mode == "window":
         enabled = sport_window(args.sport, now)
+        if enabled and args.scheduled_fallback:
+            enabled = scheduled_fallback_due(args.sport, now)
         with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
             print(f"run={str(enabled).lower()}", file=output)
         print(f"{args.sport}: {'finestra oberta' if enabled else 'finestra tancada'}")
