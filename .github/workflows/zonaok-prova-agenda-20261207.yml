@@ -1,11 +1,11 @@
-name: "ZonaOK - Prova puntual Agenda HE i HC"
+name: "ZonaOK - Actualització puntual Agenda HE i HC"
 on:
   push:
     branches: [main]
     paths:
       - '.github/workflows/zonaok-prova-agenda-20261207.yml'
 permissions:
-  contents: read
+  contents: write
   actions: read
 concurrency:
   group: zonaok-nocturn-worker
@@ -22,7 +22,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-          persist-credentials: false
+          persist-credentials: true
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -37,12 +38,20 @@ jobs:
               raise SystemExit('Hi ha una finestra de partits oberta o imminent; prova aturada.')
           if any(r['status']!='completed' for w in IMPORTS for r in runs(w)):
               raise SystemExit('Hi ha importacions actives; prova aturada.')
-          print('Repòs verificat; prova puntual de només lectura.')
+          print('Repòs verificat; actualització puntual amb publicació validada.')
           PY
       - name: Instal·lar WebKit
         run: |
           python -m pip install 'playwright>=1.55,<2' 'jsonschema>=4.23,<5'
           python -m playwright install --with-deps webkit
+      - name: Recuperar l'informe de la prova anterior per respectar possibles pauses RFEP
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: zonaok-prova-agendes-20261207
+          path: previous-audit
+          run-id: 47777700885
+          github-token: ${{ github.token }}
       - name: HE — comparar agenda oficial amb l'agenda guardada
         id: he
         timeout-minutes: 7
@@ -52,6 +61,13 @@ jobs:
           set -euo pipefail
           mkdir -p agenda-audit
           cp esp/agenda.json agenda-audit/he-before.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('previous-audit/he-report.json')
+          if not p.exists() or json.loads(p.read_text()).get('accessHold') is not False:
+              raise SystemExit('La prova anterior no acredita accés RFEP sense pausa; no es repeteix la captura.')
+          PY
           python rfep/auto_he.py validate
           python rfep/auto_he.py gate --mode agenda
           python - <<'PY'
@@ -81,6 +97,41 @@ jobs:
           print('HE AGENDA AUDIT:',json.dumps(report,ensure_ascii=False))
           if s.get('accessHold'):raise SystemExit('Accés RFEP interromput; no es reintenta.')
           PY
+      - name: Publicar HE si la captura és vàlida
+        if: ${{ !cancelled() && steps.he.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json,subprocess
+          from auto_he import state,docs,match_key,pair
+          from auto_he_plan import PAUSED_LEAGUES
+          from datetime import datetime,timezone
+          from zonaok_match_cycle import sport_window
+          if any(sport_window(s,datetime.now(timezone.utc)) for s in ('hc','he')):
+              raise SystemExit('Partits prioritaris; no es publica ara.')
+          d=docs()
+          def prior(n):return json.loads(subprocess.check_output(['git','show','HEAD:esp/'+n+'.json']))
+          before=prior('resultats')
+          after={match_key(r):r for r in d['resultats']['rows']}
+          for r in before['rows']:
+              n=after.get(match_key(r))
+              if n is None or pair(n)!=pair(r) or any(n[k]!=r[k] for k in ('homeScore','awayScore')):
+                  raise SystemExit('Resultat oficial anterior diferent; cal revisió explícita.')
+          for n in ('agenda','resultats','directe'):
+              prev=prior(n)
+              old=[r for r in prev['rows'] if str(r.get('leagueId')) in PAUSED_LEAGUES]
+              new=[r for r in d[n]['rows'] if str(r.get('leagueId')) in PAUSED_LEAGUES]
+              if old!=new:raise SystemExit('Competició desactivada modificada.')
+          if state().get('accessHold'):raise SystemExit('RFEP en pausa.')
+          PY
+          python rfep/auto_he.py validate
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- esp/agenda.json esp/resultats.json esp/directe.json esp/auto-estat.json
+          python scripts/zonaok_skip_timestamp_only.py
+          if git diff --cached --quiet; then echo 'HE: sense canvis publicables'; exit 0; fi
+          git commit -m 'ZonaOK: actualització puntual agenda HE validada'
+          git push origin HEAD:main
       - name: HC — comparar agenda oficial amb l'agenda guardada
         id: hc
         if: ${{ !cancelled() && steps.he.outcome != 'skipped' }}
@@ -95,6 +146,8 @@ jobs:
           if any(sport_window(s,t) for s in ('hc','he') for t in (now,now+timedelta(minutes=18))) or any(r['status']!='completed' for w in IMPORTS for r in runs(w)):
               raise SystemExit('Cicle de partits prioritari; prova HC aturada.')
           PY
+          git fetch origin main
+          git reset --hard origin/main
           mkdir -p agenda-audit
           xvfb-run -a python scripts/zonaok_agenda_daily.py collect
           python scripts/zonaok_agenda_daily.py merge
@@ -105,6 +158,35 @@ jobs:
           r=json.load(open('agenda-audit/hc-report.json'))
           print('HC AGENDA AUDIT:',json.dumps({k:r.get(k) for k in ('capturedAt','sourceRows','scheduleChangeCount','scheduleChanges','newFixtureCount','recoveredResultCount','unresolvedCount')},ensure_ascii=False))
           PY
+      - name: Publicar HC si la captura és vàlida
+        if: ${{ !cancelled() && steps.hc.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            python - <<'PY'
+          from datetime import datetime,timezone
+          from zonaok_match_cycle import sport_window
+          if any(sport_window(s,datetime.now(timezone.utc)) for s in ('hc','he')):
+              raise SystemExit('Partits prioritaris; publicació ajornada.')
+          PY
+            python scripts/zonaok_agenda_daily.py merge
+            python scripts/zonaok_agenda_daily.py validate
+            python scripts/zonaok_fecapa_unificat.py validate
+            cp fusio-agenda-auto.json imports/agenda-daily-report.json
+            cp fusio-agenda-auto.json agenda-audit/hc-report.json
+            python scripts/zonaok_push_plan.py --catalog zonaok-tots-partits.json --output imports/push-plan.json
+            git add -- zonaok-tots-partits.json zonaok-tots-agenda.json zonaok-tots-resultats-7dies.json imports/agenda-daily-report.json imports/push-plan.json
+            if [ -f zonaok-actes.json ]; then git add zonaok-actes.json; fi
+            python scripts/zonaok_skip_timestamp_only.py
+            if git diff --cached --quiet; then echo 'HC: sense canvis publicables'; exit 0; fi
+            git commit -m 'ZonaOK: actualització puntual agenda HC validada'
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1
       - name: Desar informes de la prova
         if: always()
         uses: actions/upload-artifact@v4
