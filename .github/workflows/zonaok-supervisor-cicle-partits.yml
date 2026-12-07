@@ -25,8 +25,14 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             scripts/zonaok_match_cycle.py
+            scripts/zonaok_live_finals.py
+            rfep/auto_he_plan.py
+            zonaok-classificacions.json
+            .github/zonaok-directe-only
+            esp/auto-estat-dades.json
             zonaok-tots-partits.json
             esp/agenda.json
+            esp/classificacions.json
             esp/directe.json
             esp/resultats.json
             esp/auto-estat.json
