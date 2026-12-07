@@ -313,7 +313,11 @@ def add_player(d,lid,tid,team,pid,name,sports=None):
 def safe_row(r):
     return {**sel(r,'playerId name teamName side shirtNumber playerCategory position captain startingFive'),'stats':sel(r.get('stats',{}),SPORTS)}
 def safe_events(rows):
-    return [sel(r,'event eventId period matchClock team player score ordinal description cardType observedAt') for r in rows]
+    return [
+        {**sel(r, 'event eventId period matchClock team player score ordinal description cardType observedAt'),
+         **(sel(r, 'details') if r.get('event') == 'directFoul' else {})}
+        for r in rows
+    ]
 def union_events(*groups):
     # Stable source event IDs are independent of observation time.
     merged={}

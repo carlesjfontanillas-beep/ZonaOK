@@ -12,10 +12,7 @@ from zonaok_push_rfep import SEASON, fixture_id, fixture_payload, identity, read
 from actes_rfep import incident_id
 
 PACKET = "zonaok-push-live-incidents-v1"
-HC_EVENTS = {"goal", "card", "directFoul"}
-# Timeouts stay in the official incident archive; the deployed Push Worker
-# rejects this event type (HTTP 400 invalid_incident).
-HE_EVENTS = HC_EVENTS | {"penalty", "disallowedGoal"}
+PUSH_EVENTS = {"goal", "card", "directFoul", "penalty"}
 WINDOW = timedelta(minutes=165)
 
 
@@ -63,7 +60,7 @@ def hc_incidents(archive, detection, catalog, now):
             continue
         fixture.update(internalId=identity, category=fixture.get("category") or fixture["competition"],
                        group=fixture.get("group") or fixture.get("round") or "")
-        incidents = [e for e in row["incidents"] if e["event"] in HC_EVENTS]
+        incidents = [e for e in row["incidents"] if e["event"] in PUSH_EVENTS]
         if incidents:
             matches.append({"fixture": fixture, "observedAt": row["observedAt"],
                             "startedNow": identity in started, "incidents": incidents})
@@ -89,7 +86,7 @@ def he_incidents(archive, live, results, now):
             continue
         incidents = {}
         for event in row["incidents"]:
-            if event["event"] in HE_EVENTS:
+            if event["event"] in PUSH_EVENTS:
                 event_id = incident_id(SEASON, fixture, event)
                 incidents[event_id] = {**event, "eventId": event_id}
         if incidents:

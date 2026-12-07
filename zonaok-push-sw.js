@@ -7,7 +7,7 @@ function notificationText(value) {
     .replace(/(?:\b(?:resultat|resultado|marcador|score)\s*[:=]?\s*)?(?:\b(?:undefined|null|NaN)\b\s*[-–—:]\s*(?:\d+|\b(?:undefined|null|NaN)\b)|\d+\s*[-–—:]\s*\b(?:undefined|null|NaN)\b)/gi, '')
     .replace(/\b(?:resultat|resultado|marcador|score)\s*:\s*\b(?:undefined|null|NaN)\b/gi, '')
     .replace(/[ \t]+([,;])/g, '$1')
-    .replace(/(?:\s*[·|,;:–—-])+\s*$/g, '')
+    .replace(/(?:\s*[·|,;:–—])+\s*$/g, '')
     .trim();
 }
 self.addEventListener('push', event => {
