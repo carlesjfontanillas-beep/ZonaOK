@@ -122,7 +122,31 @@ function buildHC(rows,groups,master){
   for(const id of x.players)nacional.players.add(id);
   roots.delete(key);
  }
+ const veterans=node('VETERANS'),golden=node('GOLDEN CAT');
+ const mergeNode=(parent,key,x)=>{parent.children.set(key,x);parent.total+=x.total;parent.results+=x.results;for(const id of x.players)parent.players.add(id)};
+ for(const [key,x] of roots){
+  const n=norm(x.name);
+  if(/\b(?:LCV|VETERANS?|VETERANOS?|MASTER|MASTERS)\b/.test(n)){
+   mergeNode(veterans,key,x);roots.delete(key);continue;
+  }
+  if(/\bGOLDEN\s*CAT\b|\bGOLDENCAT\b/.test(n)){
+   const category=/\bYOUTH\b/.test(n)?'YOUTH GOLDEN CAT':/\bFEMENIN[AI]\b/.test(n)?'FEMENINA':/\bMASCULIN[AI]\b/.test(n)?'MASCULINA':x.name;
+   const ck=norm(category);
+   if(!golden.children.has(ck))golden.children.set(ck,node(category));
+   const section=golden.children.get(ck);
+   const name=/FASES? FINALS?/.test(n)?'Fases finals':/FASE DE GRUPS/.test(n)?'Fase de grups':x.name;
+   mergeNode(section,key,{...x,name});golden.total+=x.total;golden.results+=x.results;for(const id of x.players)golden.players.add(id);
+   roots.delete(key);
+  }
+ }
+ if(veterans.children.size)roots.set('VETERANS',veterans);
  const result=flatten(roots);
+ if(golden.children.size){
+  const sections=[...golden.children.values()].sort((a,b)=>{const order=v=>v==='MASCULINA'?0:v==='FEMENINA'?1:v==='YOUTH GOLDEN CAT'?2:3;return order(a.name)-order(b.name)||compareHC(a.name,b.name)});
+  const groups=sections.map(x=>({name:x.name,total:x.total,results:x.results,players:available&&(x.name!=='FEMENINA'||actasAvailable)?x.players.size:null,groups:flatten(x.children,x.name==='FEMENINA').sort((a,b)=>{const phase=v=>v==='Fase de grups'?0:v==='Fases finals'?1:2;return phase(a.name)-phase(b.name)||compareHC(a.name,b.name)})}));
+  const pos=result.findIndex(x=>hcAge(x.name)>=40);
+  result.splice(pos<0?result.length:pos,0,{name:golden.name,total:golden.total,results:golden.results,players:available&&actasAvailable?golden.players.size:null,groups});
+ }
  if(nacional.children.size){
   const groups=flatten(nacional.children).sort((a,b)=>a.name==='MASCULINA'?-1:b.name==='MASCULINA'?1:compareHC(a.name,b.name));
   const summary={name:nacional.name,total:nacional.total,results:nacional.results,players:available&&actasAvailable?nacional.players.size:null,groups};
