@@ -50,13 +50,17 @@ window.ZonaOKSetRankingLabel=setRankingLabel;
  const boundaryTie=!!(boundary&&next&&boundary.position===next.position&&boundary.coef===next.coef&&boundary.goalCoef===next.goalCoef);
  return {rows,groups,prefRule,boundaryTie,competition:family==='BCN PB INICIACIO'?'BCN PB-INICIACIÓ':anchor.competition||anchor.name,capturedAt:data.capturedAt};
 }
+const currentSeason='2026/2027';
 const preferentRules=Object.freeze({
- 'ALEVI OR':{league:'4789',places:24,groupCount:4,groupSize:6,reference:'2025/26',confirmed:false},
- 'INFANTIL OR':{league:'4786',places:24,groupCount:4,groupSize:6,reference:'2025/26',confirmed:false},
- 'JUVENIL OR':{league:'4784',places:24,groupCount:4,groupSize:6,reference:'2025/26',confirmed:false},
- 'JUNIOR OR':{league:'4782',places:24,groupCount:4,groupSize:6,reference:'2025/26',confirmed:false}
+ 'ALEVI OR':{league:'4789',places:24,groupCount:4,groupSize:6,reference:'2025/2026',confirmed:false,checkedOn:'07/12/2026'},
+ 'INFANTIL OR':{league:'4786',places:24,groupCount:4,groupSize:6,reference:'2025/2026',confirmed:false,checkedOn:'07/12/2026'},
+ 'JUVENIL OR':{league:'4784',places:24,groupCount:4,groupSize:6,reference:'2025/2026',confirmed:false,checkedOn:'07/12/2026'},
+ 'JUNIOR OR':{league:'4782',places:24,groupCount:4,groupSize:6,reference:'2025/2026',confirmed:false,checkedOn:'07/12/2026'}
 });
 function preferentRule(name,league){const key=String(name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase(),rule=preferentRules[key];return rule&&rule.league===String(league)?rule:null;}
+function preferentSourceWarning(rule){
+ return rule.confirmed?'Normativa '+currentSeason+' verificada.':'AVÍS: No s’han localitzat les especificacions o circulars '+currentSeason+' aplicables a aquesta categoria. Pronòstic provisional basat en la temporada anterior ('+rule.reference+'). Darrera consulta: '+rule.checkedOn+'.';
+}
 function simulatePreferent(rows,rule){
  if(!rule||rule.places!==rule.groupCount*rule.groupSize)return null;
  const {places,groupCount,groupSize}=rule;
@@ -87,7 +91,7 @@ function simulatePreferent(rows,rule){
 function renderPreferent(panel,result,fmt){
  const sim=simulatePreferent(result.rows,result.prefRule);
  panel.replaceChildren();
- panel.append(el('div','zok-pref-note','Pronòstic ZonaOK, no oficial · Hipòtesi 2026/27 basada en les especificacions FECAPA 2025/26. Es recalcula amb les classificacions importades; no és el sorteig real.'));
+ panel.append(el('h3','','GRUPS DE PREFERENT · '+currentSeason),el('div','zok-pref-note','Pronòstic ZonaOK, no oficial. Es recalcula amb les classificacions importades; no és el sorteig real.'));
  if(result.boundaryTie)panel.append(el('div','zok-pref-note','Empat exacte al tall de Preferent. L’ordre alfabètic és només visual; la darrera plaça no es pot confirmar.'));
  if(!sim){panel.append(el('p','zok-pref-note','No hi ha prou dades vàlides o no s’ha trobat una distribució sense coincidències de grup d’origen.'));return;}
  const counts=new Map();for(const g of sim.groups)for(const r of g.rows)counts.set(r.position,(counts.get(r.position)||0)+1);
@@ -105,20 +109,21 @@ function renderPreferent(panel,result,fmt){
  }
  panel.append(grid,el('div','zok-pref-note','Dificultat = mitjana del coeficient PTS/PJ dels sis equips. Es compara el rendiment de la primera fase, no la probabilitat de victòria.'));
 }
-function renderNormativa(panel,competition){
- panel.replaceChildren(el('h3','','NORMATIVA · '+competition),el('div','zok-pref-note','Temporada 2026/27: especificacions particulars pendents de verificació. Referència disponible: 2025/26 (no s’ha de considerar normativa vigent confirmada).'));
+function renderNormativa(panel,result){
+ const competition=result.competition,rule=result.prefRule;
+ panel.replaceChildren(el('h3','','NORMATIVA · '+competition+' · '+currentSeason),el('div','zok-pref-note','Documents de la temporada actual: '+(rule.confirmed?'verificats.':'no localitzats en la consulta del '+rule.checkedOn+'.')),el('h3','','Referència: temporada anterior '+rule.reference));
  const items=[['Criteri de classificació · Bases generals 1.2.5','Primer, posició oficial del grup; després, punts per partit; finalment, gols a favor dividits pels gols en contra.'],['Primera fase OR','24 equips millor classificats de cada categoria accedeixen a Preferent; la resta es distribueix entre Copa Catalana i rànquing.'],['Segona fase Preferent','Quatre grups de sis. Sorteig procurant equilibrar les posicions d’origen i separar els equips que ja coincidien. Deu partits per equip.'],['Fases finals','Primer i segon de cada grup: Campionat de Catalunya. Tercer: Copa Elit. Quart i cinquè: eliminatòria per entrar a Copa Elit. Sisè: lligueta de les posicions 21–24.']];
  for(const [title,body] of items){const section=el('section','zok-pref-card');section.append(el('h3','',title),el('p','',body));panel.append(section);}
- for(const [title,href] of [['Especificacions FECAPA 2025/26 · apartats 3.1.1.2 i 3.1.1.5','https://www.fcpatinatge.cat/wp-content/uploads/2025/09/ESPECIFICACIONS-BASES-25-26-v28-8-25-2.pdf#page=17'],['Bases generals FECAPA · apartat 1.2.5, pàg. 7','https://www.fcpatinatge.cat/wp-content/uploads/2025/09/Bases-de-competicio-2025-26.pdf#page=7'],['Web oficial FECAPA','https://www.fcpatinatge.cat/']]){const a=el('a','zok-pref-doc',title+' ↗');a.href=href;a.target='_blank';a.rel='noopener noreferrer';panel.append(a);}
+ for(const [title,href] of [['Especificacions FECAPA 2025/2026 (temporada anterior) · apartats 3.1.1.2 i 3.1.1.5','https://www.fcpatinatge.cat/wp-content/uploads/2025/09/ESPECIFICACIONS-BASES-25-26-v28-8-25-2.pdf#page=17'],['Bases generals FECAPA 2025/2026 (document de referència) · apartat 1.2.5, pàg. 7','https://www.fcpatinatge.cat/wp-content/uploads/2025/09/Bases-de-competicio-2025-26.pdf#page=7'],['Web oficial FECAPA','https://www.fcpatinatge.cat/']]){const a=el('a','zok-pref-doc',title+' ↗');a.href=href;a.target='_blank';a.rel='noopener noreferrer';panel.append(a);}
 }
 function mountPreferentTabs(d,scroll,foot,pdfButton,result,fmt){
- const tabs=el('div','zok-pref-tabs'),panel=el('div','zok-ranking-scroll zok-pref-panel');tabs.setAttribute('role','tablist');d.insertBefore(tabs,scroll);d.insertBefore(panel,foot);panel.hidden=true;panel.style.display='none';
+ const tabs=el('div','zok-pref-tabs'),panel=el('div','zok-ranking-scroll zok-pref-panel'),notice=el('div','zok-pref-warning',preferentSourceWarning(result.prefRule));tabs.setAttribute('role','tablist');d.insertBefore(tabs,scroll);d.insertBefore(notice,scroll);d.insertBefore(panel,foot);panel.hidden=true;panel.style.display='none';
  const labels=['Rànquing','Grups de Preferent','Normativa'],buttons=[],baseFoot=foot.textContent;
  function select(index){
   buttons.forEach((b,j)=>{b.setAttribute('aria-selected',String(index===j));b.classList.toggle('active',index===j);});
   scroll.hidden=index!==0;scroll.style.display=index===0?'':'none';panel.hidden=index===0;panel.style.display=index===0?'none':'block';pdfButton.hidden=index!==0;pdfButton.style.display=index===0?'':'none';
-  foot.textContent=index===0?baseFoot:index===1?'Simulació no oficial · 2026/27 pendent de confirmació.':'Documents de referència FECAPA · comprova la temporada.';
-  if(index===1)renderPreferent(panel,result,fmt);if(index===2)renderNormativa(panel,result.competition);panel.scrollTop=0;
+  foot.textContent=index===0?baseFoot:index===1?'Simulació no oficial · temporada '+currentSeason+'.':'Documents FECAPA · temporada de cada document identificada.';
+  if(index===1)renderPreferent(panel,result,fmt);if(index===2)renderNormativa(panel,result);panel.scrollTop=0;
  }
  labels.forEach((label,index)=>{const b=el('button','',label);b.type='button';b.setAttribute('role','tab');b.addEventListener('click',()=>select(index));buttons.push(b);tabs.append(b);});select(0);
 }
@@ -131,7 +136,7 @@ function mountPreferentTabs(d,scroll,foot,pdfButton,result,fmt){
  const rect=(x,y,w,h,c)=>cmds.push(`${c} rg ${x} ${H-y-h} ${w} ${h} re f`);
  const txt=(v,x,y,size=9,bold=false,c='0.08 0.15 0.22')=>cmds.push(`BT /${bold?'F2':'F1'} ${size} Tf ${c} rg 1 0 0 1 ${x} ${H-y} Tm (${enc(v)}) Tj ET`);
  const heads=['#','Equip / grup','Coef.','GF/GC','PJ','PG','PE','PP','PTS','GF','GC','DG'];
- const start=()=>{cmds=[];rect(margin,20,total,35,'0.07 0.20 0.30');txt('ZONAOK | RÀNQUING - '+result.competition,margin+10,42,15,true,'1 0.83 0.45');txt(`${result.rows.length} equips | ${result.groups.length} grups | Dades FECAPA: ${stamp}`,margin,69,9);txt('Rànquing no oficial. Cobertura segons l’última importació; pot ser parcial.',margin,82,8);rect(margin,90,total,18,'0.13 0.29 0.40');let x=margin;heads.forEach((v,i)=>{txt(v,x+4,102,8,true,'1 1 1');x+=widths[i]});y=108;};
+ const start=()=>{cmds=[];rect(margin,20,total,35,'0.07 0.20 0.30');txt('ZONAOK | RÀNQUING - '+result.competition,margin+10,42,15,true,'1 0.83 0.45');txt(`${result.rows.length} equips | ${result.groups.length} grups | Dades FECAPA: ${stamp}`,margin,69,9);txt(result.prefRule?'Temporada '+currentSeason+' | '+(result.prefRule.confirmed?'Normativa confirmada':'PROVISIONAL: normativa anterior '+result.prefRule.reference+'; circulars actuals no localitzades.'):'Rànquing no oficial. Cobertura segons l’última importació; pot ser parcial.',margin,82,8);rect(margin,90,total,18,'0.13 0.29 0.40');let x=margin;heads.forEach((v,i)=>{txt(v,x+4,102,8,true,'1 1 1');x+=widths[i]});y=108;};
  const finish=()=>{txt(result.prefRule?'Preferent provisional: daurat (primers), blau (segons), granat (resta fins al tall).':'Daurat fosc: primers  |  Blau: segons  |  Granat: 4 millors tercers  |  Ordre: posició, PTS/PJ i GF/GC',margin,568,8);txt('Pàgina '+(pages.length+1),W-90,568,8);pages.push(cmds.join('\n')+'\n');};
  start();
  result.rows.forEach((r,i)=>{const team=wrap(r.team,34),group=wrap(r.group+(r.position==null?'':' · '+r.position+'è'),43),h=Math.max(24,team.length*10+group.length*9+5);if(y+h>550){finish();start();}
@@ -181,7 +186,7 @@ function mountPreferentTabs(d,scroll,foot,pdfButton,result,fmt){
 .zok-pref-tabs{display:flex;flex:none;gap:5px;margin:0 10px 8px}
 .zok-pref-tabs button{flex:1;min-width:0;padding:8px 3px;border:1px solid #52738a;border-radius:8px;background:#173950;color:#d9e8f4;font:inherit;font-size:clamp(10px,2.7vw,13px);font-weight:750;cursor:pointer}
 .zok-pref-tabs button.active{background:#fbc252;color:#142c40;border-color:#fbc252}
-.zok-pref-panel{padding:9px;box-sizing:border-box;font-size:12px;line-height:1.4}
+.zok-pref-warning{flex:none;margin:0 10px 8px;padding:7px 9px;border:1px solid #94743b;border-radius:8px;background:#3c382e;color:#ffe1a1;font-size:11px;line-height:1.35}.zok-pref-panel{padding:9px;box-sizing:border-box;font-size:12px;line-height:1.4}
 .zok-pref-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 .zok-pref-card{min-width:0;border:1px solid #45627a;border-radius:10px;background:#173950;padding:10px;margin-bottom:8px}
 .zok-pref-card h3,.zok-pref-panel>h3{margin:0 0 7px;color:#fbc252;font-size:14px}
@@ -205,7 +210,7 @@ function mountPreferentTabs(d,scroll,foot,pdfButton,result,fmt){
   if(!d.isConnected)return;
   const result=buildFavoriteRanking(data,league,fav),favorite=result.rows.find(r=>r.favorite),dt=new Date(result.capturedAt),stamp=Number.isNaN(dt.getTime())?'—':dt.toLocaleString('ca-ES',{timeZone:'Europe/Madrid',dateStyle:'short',timeStyle:'short'});
   setRankingLabel(title,'RÀNQUING · '+result.competition,20);
-  if(result.prefRule)foot.textContent='Preferent provisional · '+result.prefRule.places+' places · Daurat: primers · blau: segons · granat: resta de classificats. Ordre: posició, PTS/PJ, GF/GC · Referència 2025/26.'+(result.boundaryTie?' Empat exacte al tall.':'');
+  if(result.prefRule)foot.textContent='Preferent provisional · '+result.prefRule.places+' places · Daurat: primers · blau: segons · granat: resta de classificats. Ordre: posició, PTS/PJ, GF/GC · Referència '+result.prefRule.reference+'.'+(result.boundaryTie?' Empat exacte al tall.':'');
   window.ZonaOKFederacions?.markFederation(d,loadedData?.source==='HE'?'HE':{id:fav.groupId,name:result.competition},title);
   meta.replaceChildren(el('strong','',result.rows.length+' equips · '+result.groups.length+' grups importats'),el('div','zok-ranking-selected',favorite?(favorite.team+' · '+(favorite.rank===null?'sense posició':favorite.rank+'a posició')):fav.groupId?'Grup consultat: '+fav.category:'Equip favorit no identificat exactament.'),el('div','zok-ranking-source','Dades '+(window.ZonaOKFederacions?.federationCode(loadedData?.source==='HE'?'HE':{id:fav.groupId,name:result.competition})||'HC')+': '+stamp+' · Cobertura segons l’última importació; pot ser parcial.'));
   const table=el('table','zok-ranking-table'),thead=el('thead'),header=el('tr'),body=el('tbody');
@@ -213,6 +218,7 @@ function mountPreferentTabs(d,scroll,foot,pdfButton,result,fmt){
   const fmt=(v,digits=0)=>v===null?'—':v===Infinity?'∞':v.toLocaleString('ca-ES',{minimumFractionDigits:digits,maximumFractionDigits:digits});
   result.rows.forEach(r=>{const tr=el('tr');window.ZonaOKFederacions?.markFederation(tr,data.competitions?.[r.groupId]||{id:r.groupId,name:r.group},null,false);if(r.tier)tr.classList.add('zok-ranking-'+r.tier);if(r.favorite)tr.classList.add('zok-ranking-favorite');tr.append(el('td','',r.rank===null?'—':String(r.rank)));const name=el('td'),hasHistory=typeof window.ZonaOKOpenRankingTeamHistory==='function',teamButton=el(hasHistory?'button':'span',hasHistory?'zok-ranking-team-link':'',r.team);if(hasHistory){teamButton.type='button';teamButton.setAttribute('aria-label','Veure els partits de '+r.team+' · '+r.group);teamButton.addEventListener('click',()=>{const g=data.competitions?.[r.groupId],row=g?.standings?.find(x=>x.team===r.team);if(g&&row)window.ZonaOKOpenRankingTeamHistory?.({id:r.groupId,name:g.name,competition:g.competition,category:g.category,rows:g.standings},row);});}const groupLabel=el('span','zok-ranking-group',r.group+(r.position===null?'':' · '+r.position+'è'));name.append(teamButton,groupLabel);tr.append(name);[fmt(r.coef,3),fmt(r.goalCoef,3),fmt(r.pj),fmt(r.pg),fmt(r.pe),fmt(r.pp),fmt(r.pts),fmt(r.gf),fmt(r.gc),fmt(r.dg)].forEach(v=>tr.append(el('td','',v)));body.append(tr)});
   table.append(thead,body);scroll.replaceChildren(table);
+  if(result.prefRule)meta.append(el('div','zok-ranking-source','Temporada '+currentSeason));
   if(loadedData?.source!=='HE'&&data?.source!=='HE'&&result.prefRule)mountPreferentTabs(d,scroll,foot,pdfButton,result,fmt);
   pdfButton.disabled=false;pdfButton.addEventListener('click',()=>{try{const blob=new Blob([zonaokRankingPdf(result,stamp)],{type:'application/pdf'}),href=URL.createObjectURL(blob),link=document.createElement('a');link.href=href;link.download='ZonaOK-ranking-'+String(result.competition).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'')+'.pdf';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(href),60000);}catch(e){alert('No s’ha pogut generar el PDF del rànquing.');}});
  }).catch(e=>{if(d.isConnected)meta.textContent=e.message||'Error en carregar el rànquing.'});
