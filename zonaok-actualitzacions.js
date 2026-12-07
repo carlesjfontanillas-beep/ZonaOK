@@ -21,7 +21,7 @@ function compareHE(a,b){
  const gender=v=>/\b(?:FEMENINA|FEMENI|IBERDROLA)\b/.test(norm(v))?1:0;
  return level(a)-level(b)||gender(a)-gender(b)||a.localeCompare(b,'ca',{numeric:true,sensitivity:'base'});
 }
-function summarize(doc,standings,master){
+function summarize(doc,standings,master,hcState){
  const rows=Array.isArray(doc?.matches)?doc.matches:null;
  const groups=standings?.competitions&&typeof standings.competitions==='object'?Object.values(standings.competitions).filter(Boolean):null;
  const groupNames=new Map();
@@ -42,36 +42,37 @@ function summarize(doc,standings,master){
  const players=master?.players&&typeof master.players==='object'?Object.keys(master.players).length:null;
  const memberships=master?.memberships&&typeof master.memberships==='object'?Object.keys(master.memberships).length:null;
  const appearances=master?.matchAppearances&&typeof master.matchAppearances==='object'?Object.keys(master.matchAppearances).length:null;
- return {season:text(doc?.season),updatedAt:stamp(doc?.updatedAt),total:rows?rows.length:null,results:rows?results:null,links:rows?links:null,identified:rows?identified:null,verified:rows?verified:null,pending:rows?pending:null,players,memberships,appearances,groups:groups?groups.length:null,teams:groups?groups.reduce((n,g)=>n+(Array.isArray(g.standings)?g.standings.length:0),0):null,
- sources:{agenda:stamp(source.agenda?.capturedAt),directe:stamp(source.directe?.capturedAt),actes:stamp(source.actes?.capturedAt),classificacions:latest([standings?.capturedAt,...(groups||[]).map(g=>g.standingsAt)]),jugadors:stamp(master?.updatedAt)},categories:[...categories.values()].sort(sort).map(c=>({...c,groups:[...c.groups.values()].sort(sort)}))};
+ return {hcState,season:text(doc?.season),updatedAt:stamp(doc?.updatedAt),total:rows?rows.length:null,results:rows?results:null,links:rows?links:null,identified:rows?identified:null,verified:rows?verified:null,pending:rows?pending:null,players,memberships,appearances,groups:groups?groups.length:null,teams:groups?groups.reduce((n,g)=>n+(Array.isArray(g.standings)?g.standings.length:0),0):null,
+ sources:{agenda:stamp(source.agenda?.capturedAt),directe:stamp(source.directe?.capturedAt),actes:latest([source.actes?.capturedAt,...(rows||[]).filter(r=>r.actaState==='available').map(r=>r.actaCheckedAt)]),classificacions:latest([standings?.capturedAt,...(groups||[]).map(g=>g.standingsAt)]),jugadors:stamp(master?.updatedAt)},categories:[...categories.values()].sort(sort).map(c=>({...c,groups:[...c.groups.values()].sort(sort)}))};
 }
 if(typeof module!=='undefined'&&module.exports){module.exports={summarize,categoryName};return}
 const el=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n};
 const $=id=>document.getElementById(id),nf=new Intl.NumberFormat('ca-ES'),df=new Intl.DateTimeFormat('ca-ES',{dateStyle:'short',timeStyle:'short',timeZone:'Europe/Madrid'});
 const fmt=v=>num(v)?nf.format(v):'—',date=v=>v?df.format(new Date(v)):'Sense data registrada';
 const repo='https://github.com/carlesjfontanillas-beep/ZonaOK/actions/workflows/';
+const HC_LIVE='zonaok-hc-import-live.yml',HE_LIVE='zonaok-he-auto.yml';
 const definitions=[
- ['agenda','Agenda TOTAL','zonaok-auto-agenda.yml',s=>fmt(s.total)+' partits · temporada '+(s.season||'—')],
- ['directe','En directe / resultats','zonaok-auto-directe.yml',s=>fmt(s.results)+' partits amb marcador'],
- ['actes','Actes','zonaok-auto-actes.yml',s=>fmt(s.identified)+' identificades · '+fmt(s.verified)+' verificades'],
- ['classificacions','Classificacions','zonaok-classificacions-auto.yml',s=>fmt(s.groups)+' grups · '+fmt(s.teams)+' places d’equip'],
- ['jugadors','Jugadors','jugadors-public.yml',s=>fmt(s.players)+' jugadors · '+fmt(s.appearances)+' participacions']
+ ['agenda','Agenda TOTAL','zonaok-auto-agenda.yml','scope: daily',s=>fmt(s.total)+' partits · temporada '+(s.season||'—')],
+ ['directe','En directe / resultats',HC_LIVE,'mode: tick',s=>fmt(s.results)+' partits amb marcador'],
+ ['actes','Actes',HC_LIVE,'mode: tick · actes i jugadors',s=>fmt(s.identified)+' identificades · '+fmt(s.verified)+' verificades'],
+ ['classificacions','Classificacions',HC_LIVE,'mode: tick',s=>fmt(s.groups)+' grups · '+fmt(s.teams)+' places d’equip'],
+ ['jugadors','Jugadors',HC_LIVE,'mode: tick · actes i jugadors',s=>fmt(s.players)+' jugadors · '+fmt(s.appearances)+' participacions']
 ];
+function workflowLink(file,label,mode){
+ const link=el('a','zok-dashboard-flash',label+' ↗');link.href=repo+file+'?ref=main';link.target='_blank';link.rel='noopener noreferrer';link.title=mode;link.setAttribute('aria-label',label+' · '+mode);return link;
+}
+function sourceRow(host,label,at,detail,file,mode,button='Importar'){
+ const row=el('div','zok-dashboard-source'),info=el('div','zok-dashboard-info');
+ info.append(el('strong','',label),el('span','zok-dashboard-date',date(at)),el('small','',detail));
+ if(mode)info.append(el('small','',mode));
+ row.append(info);if(file)row.append(workflowLink(file,button,mode||label));host.append(row);
+}
 function sourceCards(s){
  const host=$('zok-dashboard-sources');host.replaceChildren();
- for(const [key,label,file,detail] of definitions){
-  const row=el('div','zok-dashboard-source'),info=el('div','zok-dashboard-info');
-  info.append(el('strong','',label),el('span','zok-dashboard-date',date(s.sources[key])),el('small','',detail(s)));
-  const link=el('a','zok-dashboard-flash','⚡ Flash ↗');link.href=repo+file+'?ref=main';link.target='_blank';link.rel='noopener noreferrer';link.setAttribute('aria-label','Importació ràpida: '+label);
-  row.append(info,link);host.append(row);
- }
- const row=el('div','zok-dashboard-source');
- const info=el('div','zok-dashboard-info');
- info.append(el('strong','','Notificacions push'),el('small','','A GitHub, tria «scheduled_now» i prem «Run workflow» per enviar els avisos disponibles ara.'));
- const link=el('a','zok-dashboard-flash','🔔 Push ↗');
- link.href=repo+'zonaok-push-events.yml?ref=main';link.target='_blank';link.rel='noopener noreferrer';
- link.setAttribute('aria-label','Activar notificacions push manualment');
- row.append(info,link);host.append(row);
+ sourceRow(host,'HC Import Live',latest(Object.values(s.hcState?.last||{}).map(v=>v.at)),'Cicle de partits · directe, incidències, actes, jugadors i classificacions',HC_LIVE,'mode: tick','HC Live');
+ for(const [key,label,file,mode,detail] of definitions)sourceRow(host,label,s.sources[key],detail(s),file,mode,key==='agenda'?'Agenda':'HC Live');
+ sourceRow(host,'Incidències Nacional Catalana',stamp(s.hcState?.last?.incidencies?.at),'Seguiment de les incidències oficials',HC_LIVE,'mode: tick','HC Live');
+ sourceRow(host,'Notificacions push',null,'Enviament integrat al cicle · accés manual de recuperació','zonaok-push-events.yml','test_scenario: scheduled_now · federation: HC','Push');
 }
 function table(cats){
  const t=el('table','zok-dashboard-table'),head=el('thead'),tr=el('tr');
@@ -90,11 +91,13 @@ function render(s){
  const cats=$('zok-dashboard-categories');cats.replaceChildren(el('p','zok-dashboard-hint','Resultats = amb marcador · Actes = amb URL o ID de partit (encara que no estiguin verificades). Prem una categoria per veure els grups.'));
  if(s.total===null)cats.append(el('p','helper','No s’ha pogut carregar el catàleg de partits.'));else cats.append(table(s.categories));
 }
-let pending=false,lastData=[null,null,null],lastHE=[null,null,null,null,null,null];
+let pending=false,lastData=[null,null,null,null],lastHE=[null,null,null,null,null,null,null];
 function renderHE(packets){
- const [agenda,results,live,acts,standings,players]=packets;
- const rows=new Map(),key=r=>r.leagueId&&r.matchId?String(r.leagueId)+'|'+String(r.matchId):'';
- for(const p of [agenda,results,live])for(const r of p?.rows||[]){const k=key(r);if(k){const old=rows.get(k)||{};rows.set(k,{...old,...r,homeScore:score(r)?r.homeScore:old.homeScore,awayScore:score(r)?r.awayScore:old.awayScore})}}
+ const [agenda,results,live,acts,standings,players,state]=packets;
+ const rows=new Map(),key=r=>r.leagueId&&r.matchId?String(r.leagueId)+'|'+String(r.matchId):'',slot=r=>[r.leagueId,r.iso,r.time,norm(r.home),norm(r.away)].join('|');
+ const slots=new Map();for(const r of agenda?.rows||[])slots.set(slot(r),key(r)||slot(r));
+ const fixtureKey=r=>slots.get(slot(r))||key(r)||slot(r);
+ for(const p of [agenda,results,live])for(const r of [...(p?.rows||[]),...(p?.finalsSenseId||[])]){const k=fixtureKey(r);if(k){const old=rows.get(k)||{};rows.set(k,{...old,...r,homeScore:score(r)?r.homeScore:old.homeScore,awayScore:score(r)?r.awayScore:old.awayScore})}}
  const ar=new Map();for(const a of acts?.rows||[]){const k=key(a);if(k)ar.set(k,a)}
  const gr=standings?.competitions?Object.values(standings.competitions):null;
  const pr=players?.rows;
@@ -108,7 +111,11 @@ function renderHE(packets){
  let host=$('zok-dashboard-he');if(!host){host=el('div','zok-dashboard-sources');host.id='zok-dashboard-he';$('zok-dashboard-sources').after(host)}
  host.replaceChildren();
  const data=[['Agenda TOTAL',time(agenda),fmt(count)+' partits'],['En directe / resultats',latest([time(results),time(live),time(agenda)]),fmt(scored)+' partits amb marcador'],['Actes',time(acts),fmt(acts?ar.size:null)+' recuperades · '+fmt(verified)+' verificades · '+fmt(partial)+' parcials'],['Classificacions',latest([time(standings),...(gr||[]).map(g=>g.standingsAt)]),fmt(gr?.length)+' grups · '+fmt(gr?gr.reduce((n,g)=>n+(g.standings?.length||0),0):null)+' places d’equip'],['Jugadors',time(players),fmt(unique)+' jugadors · '+fmt(appearances)+' participacions']];
- for(const [label,at,detail] of data){const row=el('div','zok-dashboard-source'),info=el('div','zok-dashboard-info');info.append(el('strong','',label),el('span','zok-dashboard-date',date(at)),el('small','',detail));row.append(info);host.append(row)}
+ sourceRow(host,'HE Import Live',stamp(state?.lastBlockFinishedAt),'Cicle de partits · '+(state?.pending?fmt(Object.keys(state.pending).length)+' tasques en cua':'cua no disponible'),HE_LIVE,'mode: cycle','HE Live');
+ const modes=['agenda','directe','actes','classificacions','jugadors'];
+ for(const [i,[label,at,detail]] of data.entries())sourceRow(host,label,at,detail,HE_LIVE,'mode: '+modes[i],'HE Live');
+ sourceRow(host,'Vídeos OK Liga TV',latest([time(agenda),time(results),time(live)]),fmt([...rows.values()].filter(r=>/^https:\/\/www\.okliga\.tv\/player\/\d+$/.test(r.videoUrl||'')).length)+' partits amb enllaç',HE_LIVE,'mode: agenda','HE Live');
+ sourceRow(host,'Notificacions push',null,'Enviament integrat al cicle · accés manual de recuperació','zonaok-push-events.yml','test_scenario: scheduled_now · federation: HE','Push');
  const cats=new Map();for(const r of rows.values()){const name=text(r.competition)||'Sense categoria';if(!cats.has(name))cats.set(name,{name,total:0,results:0,identified:0,groups:[]});const c=cats.get(name);c.total++;if(score(r))c.results++;if(ar.has(key(r)))c.identified++}
  const heCats=$('zok-dashboard-he-categories');if(heCats)heCats.replaceChildren(table([...cats.values()].sort((a,b)=>compareHE(a.name,b.name))));else host.append(table([...cats.values()].sort((a,b)=>compareHE(a.name,b.name))));
  return count;
@@ -122,14 +129,14 @@ async function json(path,gzip=false){
 async function refresh(){
  if(pending)return false;pending=true;const button=$('zok-dashboard-refresh'),status=$('zok-dashboard-status');button.disabled=true;status.textContent='Llegint les darreres dades publicades…';
  try{
-  const names=['Partits','Classificacions','Jugadors'];
-  const res=await Promise.allSettled([json('zonaok-tots-partits.json'),json('zonaok-classificacions.json'),json('imports/jugadors-master.json.gz',true)]);
-  const valid=(x,i)=>x.status==='fulfilled'&&(i===0?Array.isArray(x.value?.matches):i===1?!!x.value?.competitions:!!x.value?.players);
+  const names=['Partits','Classificacions','Jugadors','Estat HC Live'];
+  const res=await Promise.allSettled([json('zonaok-tots-partits.json'),json('zonaok-classificacions.json'),json('imports/jugadors-master.json.gz',true),json('imports/hc-import-live-state.json')]);
+  const valid=(x,i)=>x.status==='fulfilled'&&(i===0?Array.isArray(x.value?.matches):i===1?!!x.value?.competitions:i===2?!!x.value?.players:!!x.value?.last);
   const failed=res.map((x,i)=>valid(x,i)?null:names[i]).filter(Boolean);
   lastData=res.map((x,i)=>valid(x,i)?x.value:lastData[i]);
   const s=summarize(...lastData);render(s);
-  const heNames=['agenda','resultats','directe','actes-parcials','classificacions','jugadors-parcial'];
-  const heRes=await Promise.allSettled(heNames.map(k=>json('esp/'+k+'.json')));
+  const heNames=['agenda','resultats','directe','actes-parcials','classificacions','jugadors-parcial','auto-estat'];
+  const heRes=await Promise.allSettled(heNames.map(k=>json('esp/'+k+'.json').then(p=>k==='auto-estat'?p:(window.ZonaOKFederacions?.filterPacket(p)||p))));
   lastHE=heRes.map((x,i)=>x.status==='fulfilled'&&x.value?.source==='RFEP'?x.value:lastHE[i]);
   heRes.forEach((x,i)=>{if(x.status!=='fulfilled'||x.value?.source!=='RFEP')failed.push('HE '+heNames[i])});
   const heTotal=renderHE(lastHE);
