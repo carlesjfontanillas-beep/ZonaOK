@@ -223,11 +223,30 @@ function renderScorers(host,row,p,d){
   requestAnimationFrame(()=>fitPrediction(d));
  }).catch(()=>{if(d.open){host.replaceChildren(el('p','zok-af-muted','No s’han pogut carregar les estadístiques individuals.'));requestAnimationFrame(()=>fitPrediction(d))}});
 }
+function favoritePhaseFooter(row){
+ if(row.federation==='HE'||typeof root.ZonaOKOpenTeamRanking!=='function')return null;
+ let state;try{state=JSON.parse(localStorage.getItem('ZONAOK_FAVORITS_V1')||'{}')}catch(_){return null}
+ const key=v=>{const n=norm(v);const c=n.match(/^(?:CP )?SANT CELONI(?: ([A-Z]))?$/)||n.match(/^CPSC(?: ([A-Z]))?$/);return c?'CP SANT CELONI'+(c[1]?' '+c[1]:''):n==='BAR'?'BARCA':n};
+ const teams=[row.home,row.away].map(key),category=group(row),league=String(row.leagueId||row.league||row.liga||'');
+ const favorites=(Array.isArray(state.teams)?state.teams:[]).flatMap(id=>{
+  if(typeof id!=='string')return [];const parts=id.split('|');if(parts.length<3||parts[0]==='HE')return [];
+  const team=norm(parts[1]),cat=norm(parts.slice(2).join('|')),stored=String(state.teamLeagueIds?.[id]||root.ZonaOKLookupTeamLeague?.(id)||'');
+  if(!teams.includes(key(team))||!(cat===category||(!category&&league&&stored===league)))return [];
+  return [{id,team:key(team),category:cat,league:stored||league}];
+ });
+ if(!favorites.length)return null;
+ const footer=el('footer','zok-pred-phase-footer');footer.style.cssText='flex:none;margin-top:auto;padding:7px 9px 10px;border-top:1px solid #45627a;background:#0c263c;display:grid;gap:5px';
+ let selected=favorites[0];
+ if(favorites.length>1){const select=el('select');select.setAttribute('aria-label','Equip favorit');select.style.cssText='width:100%;background:#173950;color:#ecf5ff;border:1px solid #52738a;border-radius:8px;padding:5px;font:inherit';favorites.forEach((f,i)=>{const o=el('option','',f.team);o.value=String(i);select.append(o)});select.onchange=()=>{selected=favorites[Number(select.value)]||favorites[0]};footer.append(select)}
+ const actions=el('div');actions.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:6px';
+ ['Rànquing','Pronòstic nova fase'].forEach((label,index)=>{const b=el('button','',label);b.type='button';b.style.cssText='min-height:42px;padding:7px 4px;border:1px solid #52738a;border-radius:9px;font:inherit;font-size:clamp(11px,3.2vw,14px);font-weight:800;cursor:pointer;background:'+(index?'#173950':'#fbc252')+';color:'+(index?'#d9e8f4':'#142c40');b.onclick=()=>root.ZonaOKOpenTeamRanking(selected.league,selected,undefined,index);actions.append(b)});
+ footer.append(actions);return footer;
+}
 function show(row,retro=false){
  const source=row.federation==='HE'?'RFEP':'FECAPA';
  const d=el('dialog','zok-af-dialog zok-prediction-dialog');d.setAttribute('aria-label','Pronòstic ZonaOK');
  const head=el('header','zok-af-header'),title=el('div');title.append(el('small','','ZONAOK · '+(row.federation==='HE'?'HE':'FECAPA')),el('strong','','PRONÒSTIC DEL PARTIT'));const close=el('button','zok-af-close','×');close.type='button';close.setAttribute('aria-label','Tancar pronòstic');close.onclick=()=>d.close();head.append(title,close);
- const body=el('div','zok-af-body'),summary=el('div','zok-af-top'),content=el('div','zok-af-content');summary.append(el('h2','',row.competition||'Partit'),el('p','zok-af-muted',[row.iso,row.time].filter(Boolean).join(' · ')));body.append(summary,content);d.append(head,body);content.append(el('p','zok-af-muted','Calculant amb els resultats '+source+'…'));document.body.append(d);const resize=()=>requestAnimationFrame(()=>fitPrediction(d));window.addEventListener('resize',resize);window.visualViewport?.addEventListener('resize',resize);d.addEventListener('close',()=>{window.removeEventListener('resize',resize);window.visualViewport?.removeEventListener('resize',resize);d.remove()},{once:true});d.showModal();
+ const body=el('div','zok-af-body'),summary=el('div','zok-af-top'),content=el('div','zok-af-content');summary.append(el('h2','',row.competition||'Partit'),el('p','zok-af-muted',[row.iso,row.time].filter(Boolean).join(' · ')));body.append(summary,content);d.append(head,body);const phaseFooter=favoritePhaseFooter(row);if(phaseFooter)d.append(phaseFooter);content.append(el('p','zok-af-muted','Calculant amb els resultats '+source+'…'));document.body.append(d);const resize=()=>requestAnimationFrame(()=>fitPrediction(d));window.addEventListener('resize',resize);window.visualViewport?.addEventListener('resize',resize);d.addEventListener('close',()=>{window.removeEventListener('resize',resize);window.visualViewport?.removeEventListener('resize',resize);d.remove()},{once:true});d.showModal();
  data(row).then(rows=>{if(!d.open)return;const p=predict(row,rows);content.replaceChildren();if(!p.ok){content.append(el('h3','','Pronòstic no disponible'),el('p','zok-af-muted','No hi ha prou dades disponibles per a aquest partit.'));return}
  const score=el('div','zok-af-score');score.append(el('strong','zok-af-team',row.home),el('b','',p.top[0].h+' : '+p.top[0].a),el('strong','zok-af-team',row.away));content.append(score,el('p','zok-af-muted','Marcador exacte més probable · '+pct(p.top[0].p)));
  const bar=el('div','zok-pred-bar');for(const [v,c] of [[p.home,'#53b58a'],[p.draw,'#fbc252'],[p.away,'#df777b']]){const n=el('span');n.style.width=v*100+'%';n.style.background=c;bar.append(n)}content.append(bar);
