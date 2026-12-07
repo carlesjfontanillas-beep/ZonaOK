@@ -113,7 +113,22 @@ function buildHC(rows,groups,master){
   for(const id of x.players)fem.players.add(id);
   roots.delete(key);
  }
+ const nacional=node('NACIONAL CATALANA');
+ for(const [key,x] of roots){
+  const n=norm(x.name);
+  if(!/^NACIONAL CATALANA(?: MASCULINA| FEMENINA)?$/.test(n))continue;
+  const name=n.endsWith('FEMENINA')?'FEMENINA':n.endsWith('MASCULINA')?'MASCULINA':x.name;
+  nacional.children.set(key,{...x,name});nacional.total+=x.total;nacional.results+=x.results;
+  for(const id of x.players)nacional.players.add(id);
+  roots.delete(key);
+ }
  const result=flatten(roots);
+ if(nacional.children.size){
+  const groups=flatten(nacional.children).sort((a,b)=>a.name==='MASCULINA'?-1:b.name==='MASCULINA'?1:compareHC(a.name,b.name));
+  const summary={name:nacional.name,total:nacional.total,results:nacional.results,players:available&&actasAvailable?nacional.players.size:null,groups};
+  const pos=result.findIndex(x=>hcAge(x.name)>=30);
+  result.splice(pos<0?result.length:pos,0,summary);
+ }
  if(fem.children.size){
   const summary={name:fem.name,total:fem.total,results:fem.results,players:available&&actasAvailable?fem.players.size:null,groups:flatten(fem.children,true)};
   const pos=result.findIndex(x=>hcAge(x.name)>19);
@@ -142,9 +157,14 @@ function compareHE(a,b){
  const gender=v=>/\b(?:FEMENINA|FEMENI|IBERDROLA)\b/.test(norm(v))?1:0;
  return level(a)-level(b)||gender(a)-gender(b)||a.localeCompare(b,'ca',{numeric:true,sensitivity:'base'});
 }
+function isHCRow(r){
+ if(!r||r.federation==='HE'||r.source==='RFEP')return false;
+ const state=v=>/^(?:OK\s*LIGA|IBERDROLA|COPA (?:DEL REY|DE LA REINA|DEL REI)|SUPER\s*COPA (?:DE ESPANA|D ESPANYA)|CAMPEONATO DE ESPANA|CAMPIONAT D ESPANYA|LIGA ESTATAL|LLIGA ESTATAL)(?: |$)/.test(norm(v).replace(/['’]/g,' '));
+ return ![r.competition,r.name,r.category].some(state);
+}
 function summarize(doc,standings,master,hcState){
- const rows=Array.isArray(doc?.matches)?doc.matches:null;
- const groups=standings?.competitions&&typeof standings.competitions==='object'?Object.values(standings.competitions).filter(Boolean):null;
+ const rows=Array.isArray(doc?.matches)?doc.matches.filter(isHCRow):null;
+ const groups=standings?.competitions&&typeof standings.competitions==='object'?Object.values(standings.competitions).filter(isHCRow):null;
  const groupNames=new Map();
  for(const g of groups||[]){const k=norm(g.name),v=text(g.competition)||text(g.category);if(!k||!v)continue;if(groupNames.has(k)&&groupNames.get(k)!==v)groupNames.set(k,null);else if(!groupNames.has(k))groupNames.set(k,v)}
  const categories=new Map();
