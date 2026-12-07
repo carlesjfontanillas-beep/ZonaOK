@@ -227,7 +227,7 @@ function tgnRule(league,groups,rows){
 }
 function tgnProjection(result,data){
  const r=result.tgnRule,seen=new Set(),rows=result.rows.filter(x=>{const key=x.team.normalize('NFD').replace(/\p{M}/gu,'').toUpperCase().trim();if(seen.has(key))return false;seen.add(key);return true;});
- if(r.league==='4817'||!rows.some(x=>x.pj>0))return {pending:true,rows};
+ if(!rows.some(x=>x.pj>0))return {pending:true,rows};
  const activeOther=new Set(Object.values(data?.competitions||{}).filter(g=>String(g.leagueId)==='4821'&&/TARRAGONA/i.test(g.name)).flatMap(g=>g.standings||[]).filter(x=>Number(x.played??x.stats?.PJ)>0).map(x=>x.team.normalize('NFD').replace(/\p{M}/gu,'').toUpperCase().trim()));
  const excluded=r.league==='4820'?rows.filter(x=>!(x.pj>0)&&activeOther.has(x.team.normalize('NFD').replace(/\p{M}/gu,'').toUpperCase().trim())):[];
  const eligible=rows.filter(x=>!excluded.includes(x)),ranked=eligible.filter(x=>x.pj>0&&Number.isInteger(x.position)&&Number.isFinite(x.coef)).sort(bcnOrder);
@@ -268,7 +268,8 @@ function buildFavoriteRanking(data,league,fav){
  const matching=anchors.filter(g=>g.standings.some(r=>norm(r.team)===team));
  const direct=fav.groupId?groupEntries.find(([id])=>String(id)===String(fav.groupId))?.[1]:null;
  const preferredTgn= ['4818','4819','4820','4821'].includes(String(league))&&specific.length===1?specific[0]:null;
- const anchor=preferredTgn||direct||(matching.length===1?matching[0]:anchors.length===1?anchors[0]:null);
+ const pendingTgn=String(league)==='4817'&&!byLeague.length?{leagueId:'4817',name:'BENJAMÍ OR TARRAGONA',competition:'BENJAMÍ OR TARRAGONA',standings:[]}:null;
+ const anchor=preferredTgn||pendingTgn||direct||(matching.length===1?matching[0]:anchors.length===1?anchors[0]:null);
  if(!anchor)throw Error('No s’ha pogut identificar un únic grup de l’equip a les classificacions importades.');
  const familyOf=g=>norm(g.competition||g.name).replace(/^BCN PB INICIACIO \d+$/,'BCN PB INICIACIO');
  const categoryOf=g=>norm(g.category).replace(/^BCN PB INICIACIO \d+$/,'BCN PB INICIACIO');
