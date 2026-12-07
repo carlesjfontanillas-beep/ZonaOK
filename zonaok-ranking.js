@@ -217,8 +217,11 @@ function renderPlataNormativa(panel,result){
  const b=el('a','zok-pref-search','↻ Buscar circulars '+currentSeason);b.href='https://www.google.com/search?q='+encodeURIComponent('site:fcpatinatge.cat hoquei patins circular normativa 2026 2027 '+result.competition);b.target='_blank';b.rel='noopener noreferrer';panel.append(b,a);
 }
 function femRule(family,league,groups,rows){
- if(family!=='FEM 11 OR'||String(league)!=='4806'||groups.length!==1||rows.length!==15||rows.some((r,i)=>r.position!==i+1))return null;
- return {reference:'2025/2026',confirmed:false,checkedOn:'07/12/2026',section:'FEM11 OR',places:15};
+ if(groups.length!==1||rows.some((r,i)=>r.position!==i+1))return null;
+ const common={reference:'2025/2026',confirmed:false,checkedOn:'07/12/2026'};
+ if(family==='FEM 11 OR'&&String(league)==='4806'&&rows.length===15)return {...common,section:'FEM11 OR',kind:'fem11or',places:15};
+ if(family==='FEM 15 PLATA'&&String(league)==='4803'&&[17,18].includes(rows.length))return {...common,section:'FEM15 PLATA',kind:'fem15plata',places:rows.length};
+ return null;
 }
 function fem11Simulation(rows){
  const groups=Array.from({length:3},(_,i)=>({number:i+1,rows:[]}));
@@ -230,7 +233,44 @@ function fem11Simulation(rows){
  const tied=thirds[1].r.coef===thirds[2].r.coef&&thirds[1].r.goalCoef===thirds[2].r.goalCoef;
  return {groups,champions:ranked.flatMap(g=>g.rows.slice(0,2).map((r,i)=>({r,g:g.number,pos:i+1}))).concat(tied?thirds.slice(0,1):thirds.slice(0,2)),cup:tied?[]:thirds.slice(2),tied,pending:rows.some(r=>!Number.isFinite(r.coef))};
 }
+function fem15PlataSimulation(rows){
+ const groups=[rows.filter(r=>r.position<=6),rows.filter(r=>r.position>=7&&r.position<=12),rows.filter(r=>r.position>=13)].map((rows,i)=>{
+  const valid=rows.filter(r=>Number.isFinite(r.coef));
+  return {number:i+1,rows,valid:valid.length,mean:valid.length?valid.reduce((sum,r)=>sum+r.coef,0)/valid.length:null};
+ });
+ const upper=groups[0].rows.filter(r=>Number.isFinite(r.coef)).sort(forecastOrder);
+ const tied=upper.length>=3&&upper[1].coef===upper[2].coef&&upper[1].goalCoef===upper[2].goalCoef;
+ return {groups,cup:upper.length===6?upper.slice(0,tied?1:2):[],tied,pending:rows.filter(r=>!Number.isFinite(r.coef))};
+}
+function renderFem15PlataForecast(panel,result,fmt){
+ const p=fem15PlataSimulation(result.rows);
+ panel.replaceChildren(el('h3','','PRONÒSTIC NOVA FASE · '+currentSeason),el('div','zok-pref-note','PRONÒSTIC PROVISIONAL · Escenari basat en les especificacions 2025/2026, pàgina 22. Els grups de la fase 2 es reparteixen per blocs de posició oficial, no per sorteig.'));
+ panel.append(el('h3','zok-phase-title','FASE 2 · GRUPS PLATA'));
+ if(result.rows.length===18)panel.append(el('div','zok-pref-note','Adaptació provisional de ZonaOK: el document anterior preveia 17 inscrits. Amb 18, es manté el tall 1–6 i 7–12 i s’amplia el darrer grup a les posicions 13–18, dins la mida prevista de 5 o 6 equips.'));
+ for(const g of p.groups){
+  const first=(g.number-1)*6+1,last=first+g.rows.length-1;
+  const box=phaseBox(panel,'Plata '+g.number+' · '+g.rows.length+' equips','Posicions '+first+'–'+last+' de la primera fase. Dificultat: '+fmt(g.mean,3)+' / 3 ('+g.valid+'/'+g.rows.length+' amb coeficient vàlid).');
+  g.rows.forEach(r=>forecastTeam(box,r,fmt,'Posició actual '+r.position+(Number.isFinite(r.coef)?'':' · pendent de confirmar')));
+ }
+ if(p.pending.length)panel.append(el('div','zok-pref-note','Hi ha '+p.pending.length+' equips sense coeficient vàlid. La seva continuïtat queda pendent; no es compten en la dificultat.'));
+ panel.append(el('h3','zok-phase-title','FASE 3 · PRONÒSTIC COMPETICIONS FINALS'));
+ if(p.cup.length){
+  const box=phaseBox(panel,'Copa Catalana · '+p.cup.length+' candidats Plata','Els dos primers del grup superior (posicions 1–6 inicials), projectats amb els coeficients actuals. No s’assignen les dues places procedents d’OR.');
+  p.cup.forEach((r,i)=>forecastTeam(box,r,fmt,'Plata 1 · '+(i+1)+'a posició simulada'));
+ }
+ if(p.tied)panel.append(el('div','zok-pref-note','Empat exacte al tall de Copa Catalana; no s’assigna la segona plaça.'));
+ if(!p.cup.length&&!p.tied)panel.append(el('div','zok-pref-note','Dades insuficients per simular les places de Copa Catalana.'));
+}
+function renderFem15PlataNormativa(panel,result){
+ panel.replaceChildren(el('h3','','NORMATIVA · '+result.competition+' · '+currentSeason),el('div','zok-pref-note','Temporada anterior 2025/2026 · FEM15 Plata, pàgina 22. Circulars actuals no localitzades.'));
+ phaseBox(panel,'Primera fase','La referència preveu 17 equips en un grup a una volta.');
+ phaseBox(panel,'Segona fase','Tres grups de 5 o 6 per posició: 1–6, 7–12 i 13–17. Amb 18 inscrits, la simulació amplia el darrer grup fins a la posició 18. Aquesta adaptació no és una circular oficial.');
+ phaseBox(panel,'Copa Catalana','Els dos primers del grup superior de segona fase accedeixen a la final a 4.');
+ const a=el('a','zok-pref-doc','Especificacions FECAPA 2025/2026 · pàgina 22 ↗');a.href='https://www.fcpatinatge.cat/wp-content/uploads/2025/09/ESPECIFICACIONS-BASES-25-26-v28-8-25-2.pdf#page=22';a.target='_blank';a.rel='noopener noreferrer';
+ const b=el('a','zok-pref-search','↻ Buscar circulars '+currentSeason);b.href='https://www.google.com/search?q='+encodeURIComponent('site:fcpatinatge.cat hoquei patins circular normativa 2026 2027 FEM15');b.target='_blank';b.rel='noopener noreferrer';panel.append(b,a);
+}
 function renderFemForecast(panel,result,fmt){
+ if(result.femRule.kind==='fem15plata'){renderFem15PlataForecast(panel,result,fmt);return;}
  const p=fem11Simulation(result.rows);
  panel.replaceChildren(el('h3','','PRONÒSTIC NOVA FASE · '+currentSeason),el('div','zok-pref-note','PRONÒSTIC PROVISIONAL · Escenari segons les bases 2025/2026. Repartiment rotatiu 1–2–3 per posició actual; no és un calendari oficial.'));
  panel.append(el('h3','zok-phase-title','FASE 2 · GRUPS OR'));
@@ -248,6 +288,7 @@ function renderFemForecast(panel,result,fmt){
  if(p.tied)panel.append(el('div','zok-pref-note','Empat exacte entre tercers al tall: no s’assigna la darrera plaça de Campionat ni la de Copa Catalana.'));
 }
 function renderFemNormativa(panel,result){
+ if(result.femRule.kind==='fem15plata'){renderFem15PlataNormativa(panel,result);return;}
  panel.replaceChildren(el('h3','','NORMATIVA · '+result.competition+' · '+currentSeason),el('div','zok-pref-note','Temporada anterior 2025/2026 · FEM11 OR, pàgina 23. Circulars 2026/2027 no localitzades.'));
  phaseBox(panel,'Primera fase','15 equips en un grup, lliga a una volta.');
  phaseBox(panel,'Segona fase','Tres grups equilibrats de 5 o 6 segons posició de primera fase. Amb 15 inscrits, l’escenari és de tres grups de 5. Repartiment rotatiu propi per simular la norma.');
@@ -342,7 +383,7 @@ function mountPreferentTabs(d,scroll,foot,pdfButton,result,fmt,data){
  const txt=(v,x,y,size=9,bold=false,c='0.08 0.15 0.22')=>cmds.push(`BT /${bold?'F2':'F1'} ${size} Tf ${c} rg 1 0 0 1 ${x} ${H-y} Tm (${enc(v)}) Tj ET`);
  const heads=['#','Equip / grup','Coef.','GF/GC','PJ','PG','PE','PP','PTS','GF','GC','DG'];
  const start=()=>{cmds=[];rect(margin,20,total,35,'0.07 0.20 0.30');txt('ZONAOK | RÀNQUING - '+result.competition,margin+10,42,15,true,'1 0.83 0.45');txt(`${result.rows.length} equips | ${result.groups.length} grups | Dades FECAPA: ${stamp}`,margin,69,9);txt(result.prefRule?'Temporada '+currentSeason+' | '+(result.prefRule.confirmed?'Normativa confirmada':'PROVISIONAL: normativa anterior '+result.prefRule.reference+'; circulars actuals no localitzades.'):'Rànquing no oficial. Cobertura segons l’última importació; pot ser parcial.',margin,82,8);rect(margin,90,total,18,'0.13 0.29 0.40');let x=margin;heads.forEach((v,i)=>{txt(v,x+4,102,8,true,'1 1 1');x+=widths[i]});y=108;};
- const finish=()=>{txt(result.femRule?'FEM11 OR: ordre de posició del grup; previsió de fases finals no oficial.':result.prefRule?'Preferent provisional: daurat (primers), blau (segons), granat (resta fins al tall).':'Daurat fosc: primers  |  Blau: segons  |  Granat: 4 millors tercers  |  Ordre: posició, PTS/PJ i GF/GC',margin,568,8);txt('Pàgina '+(pages.length+1),W-90,568,8);pages.push(cmds.join('\n')+'\n');};
+ const finish=()=>{txt(result.femRule?result.femRule.section+': ordre de posició del grup; previsió de fases finals no oficial.':result.prefRule?'Preferent provisional: daurat (primers), blau (segons), granat (resta fins al tall).':'Daurat fosc: primers  |  Blau: segons  |  Granat: 4 millors tercers  |  Ordre: posició, PTS/PJ i GF/GC',margin,568,8);txt('Pàgina '+(pages.length+1),W-90,568,8);pages.push(cmds.join('\n')+'\n');};
  start();
  result.rows.forEach((r,i)=>{const team=wrap(r.team,34),group=wrap(r.group+(r.position==null?'':' · '+r.position+'è'),43),h=Math.max(24,team.length*10+group.length*9+5);if(y+h>550){finish();start();}
  const color=r.tier==='first'?'0.235 0.220 0.180':r.tier==='second'?'0.125 0.224 0.294':r.tier==='third'?'0.220 0.188 0.263':i%2?'0.93 0.96 0.98':'1 1 1',ink=r.tier==='first'?'0.953 0.898 0.776':r.tier==='second'?'0.890 0.929 0.961':r.tier==='third'?'0.933 0.890 0.929':'0.08 0.15 0.22';rect(margin,y,total,h,color);if(r.favorite)rect(margin,y,3,h,'0.80 0.55 0.10');
@@ -416,7 +457,7 @@ function mountPreferentTabs(d,scroll,foot,pdfButton,result,fmt,data){
   if(!d.isConnected)return;
   const result=buildFavoriteRanking(data,league,fav),favorite=result.rows.find(r=>r.favorite),dt=new Date(result.capturedAt),stamp=Number.isNaN(dt.getTime())?'—':dt.toLocaleString('ca-ES',{timeZone:'Europe/Madrid',dateStyle:'short',timeStyle:'short'});
   setRankingLabel(title,'RÀNQUING · '+result.competition,20);
-  if(result.femRule)foot.textContent='Rànquing provisional · FEM11 OR · Tots els inscrits participen en la simulació de segona fase; places finals no confirmades.';
+  if(result.femRule)foot.textContent='Rànquing provisional · '+result.femRule.section+' · Places de segona fase i finals no confirmades.';
   if(result.prefRule)foot.textContent='Preferent provisional · '+result.prefRule.places+' places · Daurat: primers · blau: segons · granat: resta de classificats. Ordre: posició, PTS/PJ, GF/GC · Referència '+result.prefRule.reference+'.'+(result.boundaryTie?' Empat exacte al tall.':'');
   window.ZonaOKFederacions?.markFederation(d,loadedData?.source==='HE'?'HE':{id:fav.groupId,name:result.competition},title);
   meta.replaceChildren(el('strong','',result.rows.length+' equips · '+result.groups.length+' grups importats'),el('div','zok-ranking-selected',favorite?(favorite.team+' · '+(favorite.rank===null?'sense posició':favorite.rank+'a posició')):fav.groupId?'Grup consultat: '+fav.category:'Equip favorit no identificat exactament.'),el('div','zok-ranking-source','Dades '+(window.ZonaOKFederacions?.federationCode(loadedData?.source==='HE'?'HE':{id:fav.groupId,name:result.competition})||'HC')+': '+stamp+' · Cobertura segons l’última importació; pot ser parcial.'));
