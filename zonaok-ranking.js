@@ -256,12 +256,12 @@ function renderTgnNormativa(panel,result){
  const a=el('a','zok-pref-doc','Consultar documentació oficial FECAPA ↗');a.href='https://www.fcpatinatge.cat/';a.target='_blank';a.rel='noopener noreferrer';panel.append(a);
 }
 function girRule(league){
- const id=String(league),c={'4822':'Benjamí Or','4823':'Benjamí Plata','4824':'Prebenjamí Or','4825':'Prebenjamí Plata'}[id];
- return c?{league:id,section:c,confirmed:false,reference:'2026/2027',checkedOn:'07/12/2026'}:null;
+ const id=String(league),c={'4822':'Benjamí Or','4823':'Benjamí Plata','4824':'Prebenjamí Or','4825':'Prebenjamí Plata','5027':'Benjamí Lleida F1','4833':'Prebenjamí Or Lleida F1','4834':'Prebenjamí Plata-Bronze F1'}[id],territory=['5027','4833','4834'].includes(id)?'Lleida':'Girona';
+ return c?{league:id,section:c,territory,confirmed:false,reference:'2026/2027',checkedOn:'07/12/2026'}:null;
 }
 function renderGirForecast(panel,result,fmt,data){
  const r=result.girRule,seen=new Set(),rows=result.rows.filter(x=>{const original=data?.competitions?.[x.groupId]?.standings?.find(y=>y.team===x.team);const k=String(original?.teamId||x.team.normalize('NFD').replace(/\p{M}/gu,'').toUpperCase().trim());if(seen.has(k))return false;seen.add(k);return true;});
- panel.replaceChildren(el('h3','','PRONÒSTIC · GIRONA · '+currentSeason),el('div','zok-pref-note','PROVISIONAL · Ordre orientatiu de la classificació FECAPA actual. Circular territorial 2026/2027 no localitzada; no s’assignen places de la fase següent.'));
+ panel.replaceChildren(el('h3','','PRONÒSTIC · '+r.territory.toUpperCase()+' · '+currentSeason),el('div','zok-pref-note','PROVISIONAL · Ordre orientatiu de la classificació FECAPA actual. Circular territorial 2026/2027 no localitzada; no s’assignen places de la fase següent.'));
  const general=Object.values(data?.competitions||{}).find(g=>String(g.leagueId)===r.league&&/CLASSIFICACIÓ GENERAL/i.test(g.name));
  const activeIds=new Set(result.groups.flatMap(g=>g.standings||[]).map(x=>String(x.teamId||x.team)));
  const missing=(general?.standings||[]).filter(x=>!activeIds.has(String(x.teamId||x.team)));
@@ -275,7 +275,7 @@ function renderGirForecast(panel,result,fmt,data){
  }
 }
 function renderGirNormativa(panel,result){
- panel.replaceChildren(el('h3','','NORMATIVA · GIRONA · '+currentSeason),el('div','zok-pref-note','Circular territorial específica no localitzada. No es pressuposen criteris d’accés a fases finals ni nombre de places.'));
+ panel.replaceChildren(el('h3','','NORMATIVA · '+result.girRule.territory.toUpperCase()+' · '+currentSeason),el('div','zok-pref-note','Circular territorial específica no localitzada. No es pressuposen criteris d’accés a fases finals ni nombre de places.'));
  phaseBox(panel,result.girRule.section,'Grups i equips segons la classificació importada de FECAPA. Pendent de verificar el format oficial de competició.');
  const a=el('a','zok-pref-doc','Consultar documentació oficial FECAPA ↗');a.href='https://www.fcpatinatge.cat/';a.target='_blank';a.rel='noopener noreferrer';panel.append(a);
 }
@@ -293,7 +293,7 @@ function buildFavoriteRanking(data,league,fav){
  const direct=fav.groupId?groupEntries.find(([id])=>String(id)===String(fav.groupId))?.[1]:null;
  const preferredTgn= ['4818','4819','4820','4821'].includes(String(league))&&specific.length===1?specific[0]:null;
  const pendingTgn=String(league)==='4817'&&!byLeague.length?{leagueId:'4817',name:'BENJAMÍ OR TARRAGONA',competition:'BENJAMÍ OR TARRAGONA',standings:[]}:null;
- const preferredGir=['4822','4823','4824','4825'].includes(String(league))&&specific.length&&(direct&&specific.includes(direct)?direct:matching[0]||specific[0]);
+ const preferredGir=['4822','4823','4824','4825','5027','4833','4834'].includes(String(league))&&specific.length&&(direct&&specific.includes(direct)?direct:matching[0]||specific[0]);
  const anchor=preferredGir||preferredTgn||pendingTgn||direct||(matching.length===1?matching[0]:anchors.length===1?anchors[0]:null);
  if(!anchor)throw Error('No s’ha pogut identificar un únic grup de l’equip a les classificacions importades.');
  const familyOf=g=>norm(g.competition||g.name).replace(/^BCN PB INICIACIO \d+$/,'BCN PB INICIACIO');
@@ -732,7 +732,7 @@ function renderNormativa(panel,result){
  for(const [title,href] of [['Especificacions FECAPA 2026/2027 (consultar web oficial) · apartats 3.1.1.2, 3.1.1.5 i 3.1.1.6','https://www.fcpatinatge.cat/'],['Bases generals FECAPA 2026/2027 (consultar web oficial) · apartat 1.2.5, pàg. 7','https://www.fcpatinatge.cat/'],['Web oficial FECAPA','https://www.fcpatinatge.cat/']]){const a=el('a','zok-pref-doc',title+' ↗');a.href=href;a.target='_blank';a.rel='noopener noreferrer';panel.append(a);}
 }
 function mountPreferentTabs(d,scroll,foot,pdfButton,result,fmt,data){
- const tabs=el('div','zok-pref-tabs'),panel=el('div','zok-ranking-scroll zok-pref-panel'),notice=el('div','zok-pref-warning',result.girRule?'AVÍS: Circular territorial Girona 2026/2027 no localitzada. Ordre provisional; fases següents pendents de normativa.':result.tgnRule?'Circular núm. 1/HP Tarragona 2026/2027 · Pronòstic provisional.':preferentSourceWarning(result.prefRule||result.plataRule||result.femRule||result.seniorRule||result.bcnRule||result.tgnRule||result.girRule));tabs.setAttribute('role','tablist');d.insertBefore(tabs,scroll);d.insertBefore(notice,scroll);d.insertBefore(panel,foot);panel.hidden=true;panel.style.display='none';
+ const tabs=el('div','zok-pref-tabs'),panel=el('div','zok-ranking-scroll zok-pref-panel'),notice=el('div','zok-pref-warning',result.girRule?'AVÍS: Circular territorial '+result.girRule.territory+' 2026/2027 no localitzada. Ordre provisional; fases següents pendents de normativa.':result.tgnRule?'Circular núm. 1/HP Tarragona 2026/2027 · Pronòstic provisional.':preferentSourceWarning(result.prefRule||result.plataRule||result.femRule||result.seniorRule||result.bcnRule||result.tgnRule||result.girRule));tabs.setAttribute('role','tablist');d.insertBefore(tabs,scroll);d.insertBefore(notice,scroll);d.insertBefore(panel,foot);panel.hidden=true;panel.style.display='none';
  const labels=['Rànquing','Pronòstic nova fase','Normativa'],buttons=[],baseFoot=foot.textContent;
  function select(index){
   buttons.forEach((b,j)=>{b.setAttribute('aria-selected',String(index===j));b.classList.toggle('active',index===j);});
@@ -752,7 +752,7 @@ function mountPreferentTabs(d,scroll,foot,pdfButton,result,fmt,data){
  const txt=(v,x,y,size=9,bold=false,c='0.08 0.15 0.22')=>cmds.push(`BT /${bold?'F2':'F1'} ${size} Tf ${c} rg 1 0 0 1 ${x} ${H-y} Tm (${enc(v)}) Tj ET`);
  const heads=['#','Equip / grup','Coef.','GF/GC','PJ','PG','PE','PP','PTS','GF','GC','DG'];
  const start=()=>{cmds=[];rect(margin,20,total,35,'0.07 0.20 0.30');txt('ZONAOK | RÀNQUING - '+result.competition,margin+10,42,15,true,'1 0.83 0.45');txt(`${result.rows.length} equips | ${result.groups.length} grups | Dades FECAPA: ${stamp}`,margin,69,9);txt(result.prefRule?'Temporada '+currentSeason+' | '+(result.prefRule.confirmed?'Normativa confirmada':'PROVISIONAL: normativa anterior '+result.prefRule.reference+'; circulars actuals no localitzades.'):'Rànquing no oficial. Cobertura segons l’última importació; pot ser parcial.',margin,82,8);rect(margin,90,total,18,'0.13 0.29 0.40');let x=margin;heads.forEach((v,i)=>{txt(v,x+4,102,8,true,'1 1 1');x+=widths[i]});y=108;};
- const finish=()=>{txt(result.girRule?'Girona: ordre provisional, normativa pendent.':result.tgnRule?'Pronòstic territorial Tarragona provisional.':result.bcnRule?'Pronòstic territorial Barcelona provisional.':result.seniorRule?'Pronòstic sènior provisional; elegibilitat pendent.':result.femRule?result.femRule.section+': ordre de posició del grup; previsió de fases finals no oficial.':result.prefRule?'Preferent provisional: daurat (primers), blau (segons), granat (resta fins al tall).':'Daurat fosc: primers  |  Blau: segons  |  Granat: 4 millors tercers  |  Ordre: posició, PTS/PJ i GF/GC',margin,568,8);txt('Pàgina '+(pages.length+1),W-90,568,8);pages.push(cmds.join('\n')+'\n');};
+ const finish=()=>{txt(result.girRule?result.girRule.territory+': ordre provisional, normativa pendent.':result.tgnRule?'Pronòstic territorial Tarragona provisional.':result.bcnRule?'Pronòstic territorial Barcelona provisional.':result.seniorRule?'Pronòstic sènior provisional; elegibilitat pendent.':result.femRule?result.femRule.section+': ordre de posició del grup; previsió de fases finals no oficial.':result.prefRule?'Preferent provisional: daurat (primers), blau (segons), granat (resta fins al tall).':'Daurat fosc: primers  |  Blau: segons  |  Granat: 4 millors tercers  |  Ordre: posició, PTS/PJ i GF/GC',margin,568,8);txt('Pàgina '+(pages.length+1),W-90,568,8);pages.push(cmds.join('\n')+'\n');};
  start();
  result.rows.forEach((r,i)=>{const team=wrap(r.team,34),group=wrap(r.group+(r.position==null?'':' · '+r.position+'è'),43),h=Math.max(24,team.length*10+group.length*9+5);if(y+h>550){finish();start();}
  const color=r.tier==='first'?'0.235 0.220 0.180':r.tier==='second'?'0.125 0.224 0.294':r.tier==='third'?'0.220 0.188 0.263':i%2?'0.93 0.96 0.98':'1 1 1',ink=r.tier==='first'?'0.953 0.898 0.776':r.tier==='second'?'0.890 0.929 0.961':r.tier==='third'?'0.933 0.890 0.929':'0.08 0.15 0.22';rect(margin,y,total,h,color);if(r.favorite)rect(margin,y,3,h,'0.80 0.55 0.10');
@@ -826,7 +826,7 @@ function mountPreferentTabs(d,scroll,foot,pdfButton,result,fmt,data){
   if(!d.isConnected)return;
   const result=buildFavoriteRanking(data,league,fav),favorite=result.rows.find(r=>r.favorite),dt=new Date(result.capturedAt),stamp=Number.isNaN(dt.getTime())?'—':dt.toLocaleString('ca-ES',{timeZone:'Europe/Madrid',dateStyle:'short',timeStyle:'short'});
   setRankingLabel(title,'RÀNQUING · '+result.competition,20);
-  if(result.girRule)foot.textContent='Pronòstic orientatiu · Normativa territorial Girona pendent de verificar.';
+  if(result.girRule)foot.textContent='Pronòstic orientatiu · Normativa territorial '+result.girRule.territory+' pendent de verificar.';
   if(result.tgnRule)foot.textContent='Pronòstic provisional · Circular territorial Tarragona 2026/2027.';
   if(result.bcnRule)foot.textContent='Pronòstic provisional · Circular territorial Barcelona 2026/2027.';
   if(result.seniorRule)foot.textContent='Pronòstic provisional · Ascensos i descensos condicionats a normativa i elegibilitat.';
