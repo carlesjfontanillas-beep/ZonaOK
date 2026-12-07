@@ -216,12 +216,81 @@ function renderPlataNormativa(panel,result){
  const a=el('a','zok-pref-doc','Especificacions FECAPA 2026/2027 · pàgines 18–19 (consultar web oficial) ↗');a.href='https://www.fcpatinatge.cat/';a.target='_blank';a.rel='noopener noreferrer';
  const b=el('a','zok-pref-search','↻ Buscar circulars '+currentSeason);b.href='https://www.google.com/search?q='+encodeURIComponent('site:fcpatinatge.cat hoquei patins circular normativa 2026 2027 '+result.competition);b.target='_blank';b.rel='noopener noreferrer';panel.append(b,a);
 }
+function femExtraRule(family,league,rows,common){
+ const rules={'4792':['FEM 19','play','3.2.1',22,12],'4793':['FEM 17 OR','seed','3.2.2',22,21],'4794':['FEM 17 PLATA','cup','3.2.3',23,14],'4802':['FEM 15 OR','play','3.2.4',23,25],'4804':['FEM 13 OR','seed','3.2.6',23,21],'4807':['FEM 11 PLATA','cup','3.2.9',24,26]};
+ const r=rules[String(league)];
+ return r&&family===r[0]&&rows.length===r[4]?{...common,section:r[0],kind:r[1],article:r[2],page:r[3],places:rows.length}:null;
+}
+function femExtraSimulation(rows,rule){
+ const ordered=rows.slice().sort((a,b)=>a.position-b.position);
+ const valid=ordered.filter(r=>Number.isFinite(r.coef));
+ if(valid.length!==ordered.length)return null;
+ if(rule.kind==='cup')return {cup:ordered.slice(0,4),rest:ordered.slice(4)};
+ const direct=ordered.slice(0,6),out=ordered.slice(6,8),play=ordered.slice(8,10),rest=ordered.slice(10);
+ const seeds=rule.kind==='seed'?[[direct[0],direct[3],direct[4]],[direct[1],direct[2],direct[5]]]:[];
+ const ranking=rule.kind==='seed'?[rest.slice(0,4),rest.slice(4,8),rest.slice(8)]:[];
+ return {direct,out,play,rest,seeds,ranking};
+}
+function femList(parent,title,note,rows,fmt){
+ const box=phaseBox(parent,title,note);
+ rows.forEach(r=>forecastTeam(box,r,fmt,'Posició actual '+r.position));
+ return box;
+}
+function renderFemExtraForecast(panel,result,fmt){
+ const rule=result.femRule,p=femExtraSimulation(result.rows,rule);
+ panel.replaceChildren(el('h3','','PRONÒSTIC NOVA FASE · '+currentSeason),el('div','zok-pref-note','PRONÒSTIC PROVISIONAL · Posicions actuals de la classificació FECAPA. Especificacions 2026/2027, apartat '+rule.article+'.'));
+ if(!p){panel.append(el('div','zok-pref-note','Classificació incompleta: no es poden assignar places amb garanties.'));return;}
+ if(rule.kind==='cup'){
+  panel.append(el('h3','zok-phase-title','FASE FINAL · COPA CATALANA'));
+  femList(panel,'Copa Catalana · 4 candidats','Els quatre primers de la lliga regular accedeixen directament a la final a 4.',p.cup,fmt);
+  femList(panel,'Resta de la lliga · '+p.rest.length+' equips','Sense plaça a la Copa Catalana segons el pronòstic actual.',p.rest,fmt);
+  return;
+ }
+ if(rule.kind==='seed'){
+  panel.append(el('h3','zok-phase-title','FASE 2 · CLASSIFICACIÓ I ELIMINATÒRIES'));
+  femList(panel,'Lligueta dels 6 primers · 6 equips','Cinc partits a la pista de qui fou visitant a la primera fase. S’arrosseguen els punts dels enfrontaments de lliga entre aquests sis equips.',p.direct,fmt);
+ }else panel.append(el('h3','zok-phase-title','FASE 2 · ELIMINATÒRIES'));
+ femList(panel,'Play-out · 7è contra 8è','Doble partit (16–17/04/2027); tornada a pista del 7è. Guanyador al Campionat, perdedor al play-in final.',p.out,fmt);
+ femList(panel,'Play-in · 9è contra 10è','Doble partit (16–17/04/2027); tornada a pista del 9è. El guanyador disputa la darrera plaça.',p.play,fmt);
+ const final=phaseBox(panel,'Play-in final · 1 plaça','23–24/04/2027. Perdedor del play-out contra guanyador del play-in; no es pressuposa el resultat.');
+ final.append(el('div','zok-pref-team','Perdedor: '+p.out.map(r=>r.team).join(' / ')),el('div','zok-pref-team','Guanyador: '+p.play.map(r=>r.team).join(' / ')));
+ if(rule.kind==='seed'){
+  const box=phaseBox(panel,'Grups de classificació · '+p.rest.length+' equips','Posicions 11–21. Grups de 3 o 4 a una volta. Distribució per blocs de posició 4+4+3 com a simulació ZonaOK: les bases no concreten la composició.');
+  const groups=p.ranking.map((rows,i)=>({number:i+1,rows,mean:rows.reduce((a,r)=>a+r.coef,0)/rows.length}));
+  phaseCards(box,{groups},p.rest,'RÀNQUING',fmt);
+ }else if(p.rest.length)femList(panel,'Resta d’equips · '+p.rest.length,'Sense plaça al Campionat en el pronòstic actual. Les especificacions no n’indiquen una fase posterior.',p.rest,fmt);
+ panel.append(el('h3','zok-phase-title','FASE 3 · CAMPIONAT DE CATALUNYA'));
+ femList(panel,'Campionat de Catalunya · 6 directes + 2 places condicionades','Sis primers de la fase regular. Les dues places restants corresponen als guanyadors del play-out i del play-in final.',p.direct,fmt);
+ if(rule.kind==='seed'){
+  const box=phaseBox(panel,'Distribució provisional dels 6 directes','La distribució real depèn dels punts dels enfrontaments particulars de primera fase i de la lligueta de cinc partits. Aquí s’utilitza la posició actual de la lliga com a aproximació; no és el còmput particular oficial.');
+  p.seeds.forEach((rows,i)=>{
+   const card=el('section','zok-pref-card');card.append(el('h3','','Grup '+(i+1)),el('div','zok-pref-difficulty','Dificultat: '+fmt(rows.reduce((a,r)=>a+r.coef,0)/rows.length,3)+' / 3 · només directes'));
+   rows.forEach(r=>forecastTeam(card,r,fmt,'Posició actual '+r.position));card.append(el('div','zok-pref-note','1 plaça procedent de les eliminatòries · assignació pendent'));box.append(card);
+  });
+ }
+}
+function renderFemExtraNormativa(panel,result){
+ const rule=result.femRule;
+ panel.replaceChildren(el('h3','','NORMATIVA · '+result.competition+' · '+currentSeason),el('div','zok-pref-note','Especificacions FECAPA 2026/2027 · apartat '+rule.article+', pàgina '+rule.page+(rule.article==='3.2.6'?'–24':'')+'. Setembre 2026. Preval qualsevol circular posterior aplicable.'));
+ if(rule.kind==='cup'){
+  phaseBox(panel,'Lliga regular',rule.article==='3.2.3'?'Grup únic a doble volta (26 partits).':'Grup únic a una volta (25 partits).');
+  phaseBox(panel,'Copa Catalana','Els classificats de l’1 al 4 accedeixen directament a la final a 4.');
+ }else{
+  phaseBox(panel,'Lliga regular',rule.article==='3.2.1'?'Grup únic a doble volta. Sis primers al Campionat de Catalunya.':'Grup únic a una volta. Sis primers al Campionat de Catalunya.');
+  if(rule.kind==='seed')phaseBox(panel,'Lligueta dels sis primers','Cinc partits a la pista del visitant anterior. Es compten els punts dels partits de primera fase entre els sis més els de segona fase. Distribució dels sis: 1–4–5 i 2–3–6.');
+  phaseBox(panel,'Play-out','7è contra 8è a doble partit, tornada a pista del 7è. Guanyador al Campionat; perdedor al play-in final.');
+  phaseBox(panel,'Play-in','9è contra 10è a doble partit, tornada a pista del 9è. Guanyador contra perdedor del play-out per l’última plaça.');
+  if(rule.kind==='seed')phaseBox(panel,'Rànquing','Posicions 11 a 21, grups de 3 o 4 a una volta, a la pista del visitant de la fase regular. El repartiment concret no s’especifica.');
+ }
+ const a=el('a','zok-pref-doc','Especificacions FECAPA 2026/2027 · apartat '+rule.article+' (consultar web oficial) ↗');a.href='https://www.fcpatinatge.cat/';a.target='_blank';a.rel='noopener noreferrer';
+ const b=el('a','zok-pref-search','↻ Buscar circulars '+currentSeason);b.href='https://www.google.com/search?q='+encodeURIComponent('site:fcpatinatge.cat hoquei patins circular normativa 2026 2027 '+result.competition);b.target='_blank';b.rel='noopener noreferrer';panel.append(b,a);
+}
 function femRule(family,league,groups,rows){
  if(groups.length!==1||rows.some((r,i)=>r.position!==i+1))return null;
  const common={reference:'2026/2027',confirmed:true,checkedOn:'07/12/2026'};
  if(family==='FEM 11 OR'&&String(league)==='4806'&&rows.length===15)return {...common,section:'FEM11 OR',kind:'fem11or',places:15};
  if(family==='FEM 15 PLATA'&&String(league)==='4803'&&rows.length===18)return {...common,section:'FEM15 PLATA',kind:'fem15plata',places:rows.length};
- return null;
+ return femExtraRule(family,league,rows,common);
 }
 function fem11Simulation(rows){
  const groups=Array.from({length:3},(_,i)=>({number:i+1,rows:[]}));
@@ -270,6 +339,7 @@ function renderFem15PlataNormativa(panel,result){
  const b=el('a','zok-pref-search','↻ Buscar circulars '+currentSeason);b.href='https://www.google.com/search?q='+encodeURIComponent('site:fcpatinatge.cat hoquei patins circular normativa 2026 2027 FEM15');b.target='_blank';b.rel='noopener noreferrer';panel.append(b,a);
 }
 function renderFemForecast(panel,result,fmt){
+ if(['play','seed','cup'].includes(result.femRule.kind)){renderFemExtraForecast(panel,result,fmt);return;}
  if(result.femRule.kind==='fem15plata'){renderFem15PlataForecast(panel,result,fmt);return;}
  const p=fem11Simulation(result.rows);
  panel.replaceChildren(el('h3','','PRONÒSTIC NOVA FASE · '+currentSeason),el('div','zok-pref-note','PRONÒSTIC PROVISIONAL · Escenari segons les bases 2026/2027. Repartiment rotatiu 1–2–3 per posició actual; no és un calendari oficial.'));
@@ -288,6 +358,7 @@ function renderFemForecast(panel,result,fmt){
  if(p.tied)panel.append(el('div','zok-pref-note','Empat exacte entre tercers al tall: no s’assigna la darrera plaça de Campionat.'));
 }
 function renderFemNormativa(panel,result){
+ if(['play','seed','cup'].includes(result.femRule.kind)){renderFemExtraNormativa(panel,result);return;}
  if(result.femRule.kind==='fem15plata'){renderFem15PlataNormativa(panel,result);return;}
  panel.replaceChildren(el('h3','','NORMATIVA · '+result.competition+' · '+currentSeason),el('div','zok-pref-note','Especificacions 2026/2027 · FEM11 OR, apartat 3.2.8, pàgina 24.'));
  phaseBox(panel,'Primera fase','15 equips en un grup, lliga a una volta.');
