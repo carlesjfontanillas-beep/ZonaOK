@@ -1,0 +1,104 @@
+name: "ZonaOK - Revisió puntual acta 151393"
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/zonaok-revisio-acta-151393.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: zonaok-nocturn-worker
+  cancel-in-progress: false
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      ZONAOK_BROWSER: webkit
+      PYTHONPATH: scripts
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Confirmar repòs
+        run: |
+          python - <<'PY'
+          from datetime import datetime,timezone,timedelta
+          from zonaok_match_cycle import sport_window,runs
+          now=datetime.now(timezone.utc)
+          if any(sport_window(s,t) for s in ('hc','he') for t in (now,now+timedelta(minutes=10))):
+              raise SystemExit('Cicle prioritari de partits; revisió ajornada.')
+          if any(r['status']!='completed' for w in ('zonaok-hc-import-live.yml','zonaok-hc-data.yml','zonaok-actes-live.yml','jugadors-public.yml','zonaok-auto-agenda.yml') for r in runs(w)):
+              raise SystemExit('Importació activa; revisió ajornada.')
+          PY
+      - name: Instal·lar lector oficial WebKit
+        run: |
+          python -m pip install 'playwright>=1.55,<2' 'jsonschema>=4.23,<5'
+          python -m playwright install --with-deps webkit
+      - name: Comprovar exclusivament acta 4784 / 151393
+        run: |
+          set -euo pipefail
+          mkdir -m 700 data
+          gzip -dc imports/jugadors-master.json.gz > data/jugadors-master.json
+          python - <<'PY'
+          import asyncio,json,re,time
+          from pathlib import Path
+          from datetime import datetime,timezone
+          from zonaok_jugadors_blocks import run_matches
+          from zonaok_jugadors_incremental import candidates,norm
+          from zonaok_jugadors_auto import load,save,verify_master,enrich_names
+          from zonaok_jugadors_total_master import link_memberships
+          from zonaok_fecapa_unificat import CANONICAL,write_compatibility,utc_now
+          key='4784|151393'
+          doc=json.loads(CANONICAL.read_text())
+          rows=[r for r in doc['matches'] if str(r.get('leagueId'))=='4784' and str(r.get('matchId'))=='151393']
+          assert len(rows)==1
+          row=rows[0]
+          assert row['iso']=='2026-12-05' and row['time']=='13:45' and 'congres b' in norm(row['home']) and 'monjos a' in norm(row['away'])
+          old=(row['homeScore'],row['awayScore'])
+          if old not in ((1,12),(1,5)):raise SystemExit('Marcador modificat per una altra font; no se sobreescriu.')
+          master_path=Path('data/jugadors-master.json')
+          state_path=Path('imports/jugadors-maintenance-state.json')
+          master=load(master_path,'41');verify_master(master)
+          state=json.loads(state_path.read_text())
+          report={'attempted':0,'pending':0,'verified':0,'reasons':{},'matchDiagnostics':{}}
+          plan=[(key,candidates(Path('.'))[key])]
+          # Remove old details from the working state: never reuse an old TOTAL as new proof.
+          state['matches'].pop(key,None)
+          asyncio.run(run_matches(master,state['matches'],plan,time.monotonic()+175,report))
+          v=state['matches'].get(key,{})
+          totals=[p.get('score','') for p in v.get('details',{}).get('periods',[]) if norm(p.get('period'))=='total']
+          print('REVISIO ACTA:',json.dumps({'matchId':'151393','previous':old,'totals':totals,'verified':report['verified'],'reasons':report['reasons']},ensure_ascii=False))
+          if report['verified']!=1 or v.get('status')!='verified' or len(totals)!=1:
+              raise SystemExit('Acta no verificada completament; es conserven les dades.')
+          m=re.fullmatch(r'\s*(\d+)\s*[-:]\s*(\d+)\s*',totals[0])
+          if not m:raise SystemExit('TOTAL oficial no interpretable.')
+          official=tuple(map(int,m.groups()))
+          if official==old:
+              print('Acta confirma el marcador actual. Agenda discrepant; no es modifica el marcador.')
+              raise SystemExit(0)
+          if official!=(1,5):
+              raise SystemExit('Acta i agenda no coincideixen amb cap marcador previst; revisió manual.')
+          row.update(homeScore=official[0],awayScore=official[1],status='FINAL',scoreSource='FECAPA:acta_oficial',scoreUpdatedAt=utc_now(),actaCheckedAt=v['checkedAt'])
+          CANONICAL.write_text(json.dumps(doc,ensure_ascii=False,indent=2)+'\n')
+          v['fingerprint']=candidates(Path('.'))[key]['fingerprint']
+          enrich_names(master,Path('.'));link_memberships(master);verify_master(master)
+          save(master_path,master);save(state_path,state)
+          write_compatibility(doc)
+          print('CORRECCIO VERIFICADA:',old,'->',official)
+          PY
+          if git diff --quiet -- zonaok-tots-partits.json; then exit 0; fi
+          python scripts/verify_public_master.py data/jugadors-master.json
+          python scripts/zonaok_fecapa_unificat.py validate
+          gzip -n -c data/jugadors-master.json > imports/jugadors-master.json.gz
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- zonaok-tots-partits.json zonaok-tots-agenda.json zonaok-tots-resultats-7dies.json zonaok-actes.json imports/jugadors-master.json.gz imports/jugadors-maintenance-state.json
+          git commit -m 'ZonaOK: corregir marcador acta oficial 151393'
+          git push origin HEAD:main
