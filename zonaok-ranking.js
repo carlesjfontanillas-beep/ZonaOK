@@ -111,7 +111,11 @@ function renderPreferent(panel,result,fmt){
 }
 function renderNormativa(panel,result){
  const competition=result.competition,rule=result.prefRule;
- panel.replaceChildren(el('h3','','NORMATIVA · '+competition+' · '+currentSeason),el('div','zok-pref-note','Documents de la temporada actual: '+(rule.confirmed?'verificats.':'no localitzats en la consulta del '+rule.checkedOn+'.')),el('h3','','Referència: temporada anterior '+rule.reference));
+ panel.replaceChildren(el('h3','','NORMATIVA · '+competition+' · '+currentSeason),el('div','zok-pref-note','Documents de la temporada actual: '+(rule.confirmed?'verificats.':'no localitzats en la consulta del '+rule.checkedOn+'.')));
+ const search=el('a','zok-pref-search','↻ Buscar circulars '+currentSeason),query='site:fcpatinatge.cat ("hoquei patins" OR "hoquei sobre patins") ("2026/2027" OR "2026/27" OR "2026-27" OR "26-27") (circular OR especificacions OR "bases de competició")';
+ search.href='https://www.google.com/search?q='+encodeURIComponent(query);search.target='_blank';search.rel='noopener noreferrer';
+ const searchNote=el('div','zok-pref-note','Cerca externa en una nova pestanya, limitada al domini oficial. Els resultats s’han de revisar abans de modificar els pronòstics; obrir la cerca no actualitza la data de verificació.');
+ panel.append(search,searchNote,el('h3','','Referència: temporada anterior '+rule.reference));
  const items=[['Criteri de classificació · Bases generals 1.2.5','Primer, posició oficial del grup; després, punts per partit; finalment, gols a favor dividits pels gols en contra.'],['Primera fase OR','24 equips millor classificats de cada categoria accedeixen a Preferent; la resta es distribueix entre Copa Catalana i rànquing.'],['Segona fase Preferent','Quatre grups de sis. Sorteig procurant equilibrar les posicions d’origen i separar els equips que ja coincidien. Deu partits per equip.'],['Fases finals','Primer i segon de cada grup: Campionat de Catalunya. Tercer: Copa Elit. Quart i cinquè: eliminatòria per entrar a Copa Elit. Sisè: lligueta de les posicions 21–24.']];
  for(const [title,body] of items){const section=el('section','zok-pref-card');section.append(el('h3','',title),el('p','',body));panel.append(section);}
  for(const [title,href] of [['Especificacions FECAPA 2025/2026 (temporada anterior) · apartats 3.1.1.2 i 3.1.1.5','https://www.fcpatinatge.cat/wp-content/uploads/2025/09/ESPECIFICACIONS-BASES-25-26-v28-8-25-2.pdf#page=17'],['Bases generals FECAPA 2025/2026 (document de referència) · apartat 1.2.5, pàg. 7','https://www.fcpatinatge.cat/wp-content/uploads/2025/09/Bases-de-competicio-2025-26.pdf#page=7'],['Web oficial FECAPA','https://www.fcpatinatge.cat/']]){const a=el('a','zok-pref-doc',title+' ↗');a.href=href;a.target='_blank';a.rel='noopener noreferrer';panel.append(a);}
@@ -200,6 +204,7 @@ function mountPreferentTabs(d,scroll,foot,pdfButton,result,fmt){
 .zok-pref-team strong{font-size:12px}.zok-pref-coef{font-weight:800;font-variant-numeric:tabular-nums;flex:none}
 .zok-pref-favorite{background:#fbc25222;border-left:3px solid #fbc252;color:#fbc252}
 .zok-pref-doc{display:block;color:#fbc252;padding:8px 3px;overflow-wrap:anywhere}
+.zok-pref-search{display:block;margin:4px 0 8px;padding:10px 12px;border:1px solid #fbc252;border-radius:8px;background:#fbc252;color:#142c40;text-align:center;text-decoration:none;font-weight:800}.zok-pref-search:focus-visible{outline:2px solid #fff;outline-offset:2px}
 @media(max-width:600px){.zok-pref-grid{grid-template-columns:1fr}}
 `;document.head.append(style);
  }
