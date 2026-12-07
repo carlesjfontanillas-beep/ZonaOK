@@ -140,7 +140,32 @@ function buildHC(rows,groups,master){
   }
  }
  if(veterans.children.size)roots.set('VETERANS',veterans);
+ const lliga=node('LLIGA CATALANA'),supercopa=node('SUPERCOPA CATALANA');
+ for(const [key,x] of roots){
+  const n=norm(x.name);
+  if(/\bSUPER\s*COPA CATALANA\b/.test(n)){
+   const name=/\bFEMENINA\b/.test(n)?'FEMENINA':/\bMASCULINA\b/.test(n)?'MASCULINA':x.name;
+   mergeNode(supercopa,key,{...x,name});roots.delete(key);continue;
+  }
+  if(/\bLLIGA CATALANA\b/.test(n)){
+   const name=/\bFEMENINA\b/.test(n)?'FEMENINA':/\bPLATA\b/.test(n)?'PLATA':/\bFRIT RAVICH\b/.test(n)?'FRIT RAVICH':'MASCULINA';
+   const ck=norm(name);
+   if(!lliga.children.has(ck))lliga.children.set(ck,node(name));
+   const section=lliga.children.get(ck);
+   const phase=/FASES? FINALS?/.test(n)?'Fases finals':/FASE DE GRUPS/.test(n)?'Fase de grups':x.name;
+   mergeNode(section,key,{...x,name:phase});lliga.total+=x.total;lliga.results+=x.results;for(const id of x.players)lliga.players.add(id);
+   roots.delete(key);
+  }
+ }
  const result=flatten(roots);
+ const cupSummary=(cup,sections)=>{
+  if(!cup.children.size)return;
+  const order=v=>v==='FRIT RAVICH'||v==='MASCULINA'?0:v==='FEMENINA'?1:v==='PLATA'?2:3;
+  const groups=[...cup.children.values()].sort((a,b)=>order(a.name)-order(b.name)||compareHC(a.name,b.name)).map(x=>({name:x.name,total:x.total,results:x.results,players:available&&(x.name!=='FEMENINA'||actasAvailable)?x.players.size:null,groups:sections?flatten(x.children,x.name==='FEMENINA').sort((a,b)=>{const phase=v=>v==='Fase de grups'?0:v==='Fases finals'?1:2;return phase(a.name)-phase(b.name)||compareHC(a.name,b.name)}):flatten(x.children,x.name==='FEMENINA')}));
+  const pos=result.findIndex(x=>hcAge(x.name)>=40);
+  result.splice(pos<0?result.length:pos,0,{name:cup.name,total:cup.total,results:cup.results,players:available&&actasAvailable?cup.players.size:null,groups});
+ };
+ cupSummary(lliga,true);cupSummary(supercopa,false);
  if(golden.children.size){
   const sections=[...golden.children.values()].sort((a,b)=>{const order=v=>v==='MASCULINA'?0:v==='FEMENINA'?1:v==='YOUTH GOLDEN CAT'?2:3;return order(a.name)-order(b.name)||compareHC(a.name,b.name)});
   const groups=sections.map(x=>({name:x.name,total:x.total,results:x.results,players:available&&(x.name!=='FEMENINA'||actasAvailable)?x.players.size:null,groups:flatten(x.children,x.name==='FEMENINA').sort((a,b)=>{const phase=v=>v==='Fase de grups'?0:v==='Fases finals'?1:2;return phase(a.name)-phase(b.name)||compareHC(a.name,b.name)})}));
