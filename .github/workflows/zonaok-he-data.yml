@@ -8,7 +8,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: zonaok-he-data
+  group: zonaok-import-he
   cancel-in-progress: false
 jobs:
   dades:
@@ -67,6 +67,10 @@ jobs:
             if git push origin HEAD:main; then exit 0; fi
           done
           exit 1
+      - name: Reflectir una denegació real després de publicar la cua
+        if: steps.gate.outputs.run == 'true' && !cancelled()
+        run: |
+          python -c 'import json,sys; s=json.load(open("esp/auto-estat-dades.json")); print("Pausa RFEP:",s.get("holdReason")); sys.exit(1 if s.get("accessHold") else 0)'
       - name: Conservar diagnòstic
         if: always()
         uses: actions/upload-artifact@v4

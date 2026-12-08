@@ -82,6 +82,19 @@ jobs:
             echo 'run=false' >> "$GITHUB_OUTPUT"
             exit 0
           fi
+          # An explicitly authorized normal verification must be evaluated
+          # before the ordinary match-window/hold gate, using both lane states.
+          if [[ "$EVENT" == push && -f .github/zonaok-rfep-access-check.json ]] && PYTHONPATH=scripts:rfep python -c 'import json,sys; from auto_he import state; s=state(); r=json.load(open(".github/zonaok-rfep-access-check.json")); sys.exit(0 if s.get("accessHold") and s.get("holdAt")==r["holdAt"] and s.get("lastAccessCheckRequest")!=r["request"] else 1)'; then
+            echo "mode=access-check" >> "$GITHUB_OUTPUT"
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [[ "$EVENT" == workflow_dispatch && "$ACCESS_RESTORED" == true ]]; then
+            PYTHONPATH=scripts:rfep python -c 'import json,os; from auto_he import state; s=state(); assert s.get("accessHold"), "No hi ha pausa pendent"; json.dump({"holdAt":s.get("holdAt"),"request":"operator-"+os.environ["GITHUB_RUN_ID"]},open(".github/zonaok-rfep-access-check.json","w"))'
+            echo "mode=access-check" >> "$GITHUB_OUTPUT"
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           if [[ "$MATCH_CYCLE_ONLY" == true ]]; then
             window="$(mktemp)"
             fallback=()
@@ -99,15 +112,8 @@ jobs:
             echo "ZONAOK_DIRECTE_ONLY=1" >> "$GITHUB_ENV"
             export ZONAOK_DIRECTE_ONLY=1
           fi
-          if [[ "$EVENT" == push && -f .github/zonaok-rfep-access-check.json ]] && python -c 'import json,sys; s=json.load(open("esp/auto-estat.json")); r=json.load(open(".github/zonaok-rfep-access-check.json")); sys.exit(0 if s.get("accessHold") and s.get("holdAt")==r["holdAt"] and s.get("lastAccessCheckRequest")!=r["request"] else 1)'; then
-            echo "mode=access-check" >> "$GITHUB_OUTPUT"
-            echo "run=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
           echo "mode=$mode" >> "$GITHUB_OUTPUT"
-          restored=()
-          if [[ "$EVENT" == workflow_dispatch && "$ACCESS_RESTORED" == true ]]; then restored+=(--restored); fi
-          python rfep/auto_he.py gate --mode "$mode" "${restored[@]}"
+          python rfep/auto_he.py gate --mode "$mode"
       - name: Instal·lar Safari / WebKit només si hi ha feina autoritzada
         if: steps.gate.outputs.run == 'true'
         run: |
@@ -178,6 +184,10 @@ jobs:
         if: steps.gate.outputs.mode == 'access-check'
         run: |
           python -c 'import json,sys; s=json.load(open("esp/auto-estat.json")); print(s.get("lastAccessCheckResult")); sys.exit(0 if not s.get("accessHold") and s.get("lastAccessCheckResult")=="verified" else 1)'
+      - name: Reflectir una denegació real després de publicar la cua
+        if: steps.gate.outputs.run == 'true' && steps.gate.outputs.mode != 'access-check' && !cancelled()
+        run: |
+          python -c 'import json,sys; s=json.load(open("esp/auto-estat.json")); print("Pausa RFEP:",s.get("holdReason")); sys.exit(1 if s.get("accessHold") else 0)'
       - name: Conservar diagnòstic de la cua
         if: always()
         uses: actions/upload-artifact@v4

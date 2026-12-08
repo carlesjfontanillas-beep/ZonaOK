@@ -39,6 +39,7 @@ jobs:
             esp/directe.json
             esp/resultats.json
             esp/auto-estat.json
+            esp/auto-estat-dades.json
           sparse-checkout-cone-mode: false
       - name: Validar finestres i prioritats
         run: python3 -m unittest discover -s tests -p test_adaptive_match_cycle.py -v

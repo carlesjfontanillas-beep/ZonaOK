@@ -38,6 +38,21 @@ class AdaptiveCycle(unittest.TestCase):
         with patch.object(cycle,"sport_phase",return_value="live"), patch.object(cycle,"sport_window",return_value=True), patch.object(cycle,"nocturn_worker_active",return_value=True), patch.object(cycle,"launch") as launch:
             cycle.clock("live",local("2026-12-07",5))
             launch.assert_not_called()
+    def test_shared_hold_and_verified_restoration(self):
+        hold={"accessHold":True,"holdAt":"2026-12-07T22:28:32+00:00"}
+        old={"accessHold":False,"accessRestoredAt":"2026-12-07T22:22:54+00:00"}
+        new={"accessHold":False,"accessRestoredAt":"2026-12-08T10:00:00+00:00"}
+        with patch.object(cycle.Path,"exists",return_value=True):
+            for first,second,expected in [(old,hold,True),(hold,old,True),(new,hold,False),(hold,new,False),(new,{"accessHold":True},True)]:
+                with patch.object(cycle,"document",side_effect=[first,second]):
+                    self.assertEqual(cycle.he_access_held(),expected)
+    def test_he_lanes_are_serial(self):
+        with patch.object(cycle,"runs",side_effect=[[],[{"status":"in_progress"}]]), patch.object(cycle,"dispatch") as dispatch:
+            cycle.launch("he_data")
+            dispatch.assert_not_called()
+        with patch.object(cycle,"runs",side_effect=[[],[]]), patch.object(cycle,"dispatch") as dispatch:
+            cycle.launch("he")
+            dispatch.assert_called_once()
     def test_cadence(self):
         self.assertEqual(cycle.CADENCE["hc"],5)
         self.assertEqual(cycle.CADENCE["he"],5)

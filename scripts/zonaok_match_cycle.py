@@ -147,9 +147,26 @@ def sport_phase(sport, now):
     return daily_phase(fixtures, observations, now)
 
 
+def he_access_held():
+    """A verified restoration supersedes an older hold in either lane.
+    An undated hold remains fail-closed. Never grant server permissions here.
+    """
+    live = document("esp/auto-estat.json")
+    data_path = Path("esp/auto-estat-dades.json")
+    states = [live, document(data_path)] if data_path.exists() else [live]
+    restored = [timestamp(s.get("accessRestoredAt")) for s in states if not s.get("accessHold")]
+    latest_restore = max((t for t in restored if t), default=None)
+    for state in states:
+        if state.get("accessHold"):
+            hold = timestamp(state.get("holdAt"))
+            if not hold or not latest_restore or latest_restore <= hold:
+                return True
+    return False
+
+
 def sport_window(sport, now):
-    if sport == "he" and document("esp/auto-estat.json").get("accessHold"):
-        print("HE: pausa d'accés vigent; no es reactiva", flush=True)
+    if sport == "he" and he_access_held():
+        print("HE: pausa d'accés vigent; no es reactiva sense verificació", flush=True)
         return False
     return sport_phase(sport, now) == "live"
 
@@ -239,6 +256,11 @@ def launch(name, *, followup=False):
     # A new validated publication may contain new incidents even when the
     # previous Push run completed seconds ago. Keep the active-run guard,
     # but do not delay an idle, authorized delivery lane.
+    if name in ("he", "he_data"):
+        other = "he_data" if name == "he" else "he"
+        if any(run["status"] in ACTIVE for run in runs(WORKFLOWS[other][0])):
+            print(f"{workflow}: l'altre carril HE està actiu; es conserva el torn", flush=True)
+            return
     dispatch(workflow, inputs)
 
 
@@ -400,7 +422,7 @@ def main():
             data_state = Path("esp/auto-estat-dades.json")
             state = document(data_state) if data_state.exists() else {}
             docs={n:document("esp/"+n+".json") for n in ("agenda","resultats","classificacions")}
-            windows["he_data"] = windows["he"] and not (state.get("accessHold") or document("esp/auto-estat.json").get("accessHold")) and bool(state.get("pending") or stale_standings_leagues(docs,now) or (windows["he"] and any(recent_postmatch(r,now) for r in docs["resultats"]["rows"])))
+            windows["he_data"] = windows["he"] and not he_access_held() and bool(state.get("pending") or stale_standings_leagues(docs,now) or (windows["he"] and any(recent_postmatch(r,now) for r in docs["resultats"]["rows"])))
         except (OSError, ValueError, KeyError, TypeError, ImportError) as error:
             print(f"::warning::HE Dades: no es pot planificar: {error}",flush=True)
     report_freshness(windows, now)

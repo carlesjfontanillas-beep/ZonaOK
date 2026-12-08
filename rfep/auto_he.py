@@ -618,7 +618,11 @@ async def run():
                     print('Task pending:',k,type(e).__name__,str(e)[:160],'durationSeconds:',round(time.monotonic()-capture_start,2),'timeoutSeconds:',limit,flush=True)
                     if isinstance(e,TimeoutError):s.setdefault('captureDurations',{}).pop(task['kind'],None)
                     if pilot.blocked:
+                        # An access denial is not a failed sports-data read.
+                        # Preserve the task budget for a future authorized recovery.
+                        task['attempts']=max(0,task['attempts']-1)
                         s.update(accessHold=True,holdReason='http-denied',deniedResponses=pilot.blocked,holdAt=STAMP)
+                        print('::error::RFEP ha denegat l’accés; cua conservada fins a una verificació autoritzada',flush=True)
                     elif isinstance(e,StandingsNotReady):
                         task.update(attempts=0,retryAfter=(datetime.now(timezone.utc)+timedelta(minutes=3)).isoformat())
                         print('::warning::Classificacio pendent de la federacio; es conserva la cua',flush=True)
