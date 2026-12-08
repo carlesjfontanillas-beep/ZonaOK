@@ -115,12 +115,29 @@ def stage(kind,work,deadline):
                 saved=merge_idps(saved,idp_document(rows))
                 save(idp_path,saved)
         py('zonaok_live_idp.py','select','--input',CAT,'--output',pending,deadline=deadline)
-        if read(pending).get('matches'):
-            py('zonaok_live_idp.py','collect','--input',pending,'--output',verified,deadline=deadline,web=True)
-            if read(verified).get('rows'):
-                py('zonaok_live_idp.py','merge','--input',verified,'--output','zonaok-live-idp.json',deadline=deadline)
+        unresolved = len(read(pending).get('matches', []))
+        lookup_deferred = False
+        if unresolved:
+            # A missing ID is optional work. Reserve the rest of the stage
+            # for known matches and leave unverified IDs for a later tick.
+            lookup_end = deadline - 35
+            if lookup_end - time.monotonic() < 5:
+                lookup_deferred = True
+            else:
+                try:
+                    py('zonaok_live_idp.py','collect','--input',pending,'--output',verified,deadline=lookup_end,web=True)
+                except StageError as exc:
+                    if str(exc) != 'time_limit: xvfb-run':
+                        raise
+                    lookup_deferred = True
+                    print('::warning::HC IDP: timebox reached; unverified IDs deferred', flush=True)
+                else:
+                    if read(verified).get('rows'):
+                        py('zonaok_live_idp.py','merge','--input',verified,'--output','zonaok-live-idp.json',deadline=deadline)
         py('zonaok_push_live_incidents.py','candidates','--input',CAT,'--output',selection,deadline=deadline)
         count=len(read(selection).get('matches',[]))
+        if not count and lookup_deferred:
+            return {'skipped':'idp_lookup_deferred','unresolvedIds':unresolved}
         if not count and not verified.exists():return {'skipped':'no_nacional_candidates'}
         if not count:return {'candidates':0,'capturedMatches':0,'incidents':0}
         # Read official pages and merge only validated incidents; never send test push.
@@ -131,7 +148,7 @@ def stage(kind,work,deadline):
         if len(d.get('matches',[]))<count:
             print('::warning::HC incidències parcials: '+str(len(d.get('matches',[])))+'/'+str(count),flush=True)
         py('zonaok_live_incidents_archive.py','merge','--input','zonaok-live-incidents.json','--packet',packet,'--output','zonaok-live-incidents.json',deadline=deadline)
-        return {'candidates':count,'capturedMatches':len(d.get('matches',[])),'partial':len(d.get('matches',[]))<count,'incidents':sum(len(r.get('incidents',[])) for r in d.get('matches',[])),'errors':d.get('errors',[])}
+        return {'candidates':count,'capturedMatches':len(d.get('matches',[])),'partial':lookup_deferred or len(d.get('matches',[]))<count,'idpLookupDeferred':lookup_deferred,'incidents':sum(len(r.get('incidents',[])) for r in d.get('matches',[])),'errors':d.get('errors',[])}
     if kind=='actes':
         private=work/'players';private.mkdir(mode=0o700)
         with gzip.open('imports/jugadors-master.json.gz','rb') as src,open(private/'jugadors-master.json','wb') as dst:dst.write(src.read())
