@@ -34,6 +34,21 @@ class AdaptiveCycle(unittest.TestCase):
             with patch.object(cycle,"sport_phase",return_value=slot), patch.object(cycle,"runs",return_value=[]), patch.object(cycle,"document",return_value={}), patch.object(cycle,"launch") as launch:
                 cycle.clock(slot,local("2026-12-07",17))
                 launch.assert_not_called()
+    def test_backup_clock_recovers_push_for_either_sport(self):
+        for active in ("hc", "he"):
+            for held in (False, True):
+                with self.subTest(active=active, held=held), \
+                     patch.object(cycle, "sport_phase", side_effect=lambda sport, now: "live" if sport == active else "idle"), \
+                     patch.object(cycle, "he_access_held", return_value=held), \
+                     patch.object(cycle, "nocturn_worker_active", return_value=False), \
+                     patch.object(cycle, "report_freshness"), \
+                     patch.object(cycle, "stale_targets", return_value=["push"]) as targets, \
+                     patch.object(cycle, "launch") as launch:
+                    cycle.clock("live", local("2026-12-07", 20))
+                    self.assertTrue(targets.call_args.args[0]["push"])
+                    self.assertEqual(targets.call_args.args[0]["he"], active == "he" and not held)
+                    launch.assert_called_once_with("push")
+
     def test_no_import_while_night_worker_active(self):
         with patch.object(cycle,"sport_phase",return_value="live"), patch.object(cycle,"sport_window",return_value=True), patch.object(cycle,"nocturn_worker_active",return_value=True), patch.object(cycle,"launch") as launch:
             cycle.clock("live",local("2026-12-07",5))

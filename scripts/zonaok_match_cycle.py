@@ -183,9 +183,9 @@ def nocturn_worker_active(now):
 
 def clock(slot, now):
     """Independent GitHub clock; maintenance/preparation never access federations."""
+    phases = {sport: sport_phase(sport, now) for sport in ("hc", "he")}
     windows = {}
-    for sport in ("hc", "he"):
-        phase = sport_phase(sport, now)
+    for sport, phase in phases.items():
         windows[sport] = phase == "live" and sport_window(sport, now)
         if phase != slot:
             continue
@@ -200,7 +200,7 @@ def clock(slot, now):
                 source = document("zonaok-tots-partits.json").get("sources", {}).get("directe", {})
                 print(f"HC: última captura={source.get('capturedAt')}", flush=True)
     if slot == "live":
-        windows["push"] = sport_phase("he", now) == "live" and not windows["he"]
+        windows["push"] = "live" in phases.values()
     if slot != "live" or not any(windows.values()):
         return
     if nocturn_worker_active(now):
