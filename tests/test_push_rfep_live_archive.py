@@ -5,7 +5,7 @@ import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
-from zonaok_push_rfep import candidates, modal_snapshot, official_team_fouls
+from zonaok_push_rfep import candidates, events, modal_snapshot, official_team_fouls
 
 FIXTURE={"iso":"2026-12-05","time":"13:00","competition":"OK LIGA IBERDROLA",
          "home":"GENERALI HC PALAU","away":"MARTINELIA MANLLEU","round":"7",
@@ -38,6 +38,34 @@ class HEArchiveTest(unittest.TestCase):
         self.assertIsNone(modal_snapshot(HEADER,{**FIXTURE,"time":"14:00"}))
     def test_final(self):
         self.assertEqual(modal_snapshot(HEADER.replace("PERIODO 2","FINAL"),FIXTURE)["matchStatus"],"FINAL")
+    def push_events(self, now, live=()):
+        with tempfile.TemporaryDirectory() as root:
+            agenda, snapshot = Path(root) / "agenda.json", Path(root) / "live.json"
+            agenda.write_text(json.dumps({"source": "RFEP", "rows": [FIXTURE]}))
+            snapshot.write_text(json.dumps({"source": "RFEP", "rows": list(live)}))
+            return events(agenda, snapshot, now=datetime.fromisoformat(now))
+
+    def test_agenda_start_can_recover_one_late_tick_without_idp(self):
+        fresh = self.push_events("2026-12-05T12:00:00+00:00")
+        late = self.push_events("2026-12-05T12:21:00+00:00")
+        self.assertEqual([x["event"] for x in late], ["start"])
+        self.assertEqual(late[0]["eventId"], fresh[0]["eventId"])
+        self.assertEqual(late[0]["fixture"]["matchId"], "")
+        self.assertEqual(self.push_events("2026-12-05T11:59:59+00:00"), [])
+        self.assertEqual(self.push_events("2026-12-05T12:31:00+00:00"), [])
+
+    def test_delayed_final_is_eligible_only_with_recent_official_confirmation(self):
+        final = {**FIXTURE, "status": "FINAL", "homeScore": 2, "awayScore": 3,
+                 "finalDetectedAt": "2026-12-05T14:53:00+00:00"}
+        result = self.push_events("2026-12-05T14:56:00+00:00", [final])
+        self.assertEqual([x["event"] for x in result], ["finish"])
+        self.assertEqual(self.push_events("2026-12-05T15:24:00+00:00", [final]), [])
+        self.assertEqual(self.push_events("2026-12-05T14:56:00+00:00",
+                                          [{**final, "finalDetectedAt": ""}]), [])
+        result = self.push_events("2026-12-05T12:21:00+00:00",
+                                  [{**final, "finalDetectedAt": "2026-12-05T12:20:00+00:00"}])
+        self.assertEqual([x["event"] for x in result], ["finish"])
+
     def test_official_confirmed_id_only_for_archive(self):
         with tempfile.TemporaryDirectory() as root:
             a,l=Path(root)/"agenda.json",Path(root)/"live.json"

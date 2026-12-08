@@ -1,6 +1,9 @@
-name: ZonaOK - Preparar avisos a les 6 h
+name: ZonaOK - Preparar avisos a les 8 h
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '5 8 * * *'
+      timezone: Europe/Madrid
 permissions:
   contents: write
   actions: write

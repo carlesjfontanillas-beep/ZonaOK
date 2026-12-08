@@ -27,6 +27,8 @@ SEASON = "2026/2027"
 MADRID = ZoneInfo("Europe/Madrid")
 WINDOW = timedelta(minutes=165)
 LEAD = timedelta(minutes=30)
+START_RECOVERY = timedelta(minutes=30)
+FINAL_RECOVERY = timedelta(minutes=30)
 LIVE_RE = re.compile(r"EN JOC|EN JUEGO|EN DIRECTE|EN DIRECTO|LIVE|PLAYING|PER[IÍ]ODE|PERIODO|DESCANS", re.I)
 FINAL_RE = re.compile(r"FINAL|FINALITZAT|FINALIZADO|ACABAT|ACABADO|FINISHED|FULL TIME", re.I)
 EXCLUDED_RE = re.compile(r"AJORN|APLAZ|SUSP|CANCEL|ANUL|HORARI PENDENT", re.I)
@@ -129,12 +131,27 @@ def gate(agenda_path: Path, now: datetime | None = None) -> tuple[bool, str]:
     return bool(count), f"rfep_push_window:{count}"
 
 
+def recent_confirmed_final(row: dict, kickoff: datetime, now: datetime) -> bool:
+    if not WINDOW < now - kickoff <= timedelta(hours=6):
+        return False
+    for field in ("finalDetectedAt", "scoreUpdatedAt", "capturedAt"):
+        try:
+            observed = datetime.fromisoformat(str(row.get(field) or "").replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        if observed.tzinfo and kickoff <= observed <= now:
+            return now - observed <= FINAL_RECOVERY
+    return False
+
+
 def events(agenda_path: Path, live_path: Path, *, now: datetime | None = None,
            before_agenda_path: Path | None = None) -> list[dict]:
     now = now or datetime.now(timezone.utc)
     local = now.astimezone(MADRID)
     _, agenda = read_rows(agenda_path, "RFEP")
     by_identity = agenda_map(agenda)
+    _, live = read_rows(live_path, "RFEP")
+    finished = {identity(row) for row in live if FINAL_RE.search(norm(row.get("status")))}
     output: list[dict] = []
 
     # Starts are always driven by the official published Agenda clock. RFEP
@@ -142,13 +159,14 @@ def events(agenda_path: Path, live_path: Path, *, now: datetime | None = None,
     for row in agenda:
         if row.get("scheduleConfirmed") is False or row.get("dateProvisional") or row.get("timeProvisional"):
             continue
-        if not fixture_id(row) or EXCLUDED_RE.search(norm(row.get("status"))):
+        status = norm(row.get("status"))
+        if not fixture_id(row) or EXCLUDED_RE.search(status) or FINAL_RE.search(status) or identity(row) in finished:
             continue
         try:
             kickoff = datetime.strptime(f'{row["iso"]} {row["time"]}', "%Y-%m-%d %H:%M").replace(tzinfo=MADRID)
         except (KeyError, TypeError, ValueError):
             continue
-        if not timedelta(0) <= local - kickoff <= timedelta(minutes=10):
+        if not timedelta(0) <= local - kickoff <= START_RECOVERY:
             continue
         fixture = fixture_payload(agenda_fixture(row))
         output.append({"eventId": detector_id(SEASON, fixture, "start"), "event": "start", "source": "RFEP",
@@ -181,9 +199,7 @@ def events(agenda_path: Path, live_path: Path, *, now: datetime | None = None,
             output.append({"eventId": detector_id(SEASON, fixture, "scheduleChange"), "event": "scheduleChange", "source": "RFEP",
                            "observedAt": now.isoformat().replace("+00:00", "Z"), "fixture": fixture})
 
-    # A final score is eligible only when it is present in this fresh official
-    # live capture and the fixture is still inside the delivery window.
-    _, live = read_rows(live_path, "RFEP")
+    # A delayed official final remains eligible while its confirmation is recent.
     for live_row in live:
         status = norm(live_row.get("status"))
         if not FINAL_RE.search(status) or EXCLUDED_RE.search(status):
@@ -197,7 +213,7 @@ def events(agenda_path: Path, live_path: Path, *, now: datetime | None = None,
             kickoff = datetime.strptime(f'{row["iso"]} {row["time"]}', "%Y-%m-%d %H:%M").replace(tzinfo=MADRID)
         except (KeyError, TypeError, ValueError):
             continue
-        if not timedelta(0) <= local - kickoff <= WINDOW:
+        if not (timedelta(0) <= local - kickoff <= WINDOW or recent_confirmed_final(live_row, kickoff, now)):
             continue
         merged = {**row, **live_row, "internalId": fixture_id(row)}
         fixture = fixture_payload(agenda_fixture(merged))
