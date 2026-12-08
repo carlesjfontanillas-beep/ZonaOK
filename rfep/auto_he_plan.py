@@ -333,7 +333,7 @@ def recent_postmatch(r,now):
     return bool(seen.tzinfo and timedelta(0)<=now-seen<=timedelta(minutes=10))
 
 def plan_postmatch(docs,state,now):
-    """Queue only recent official finals, preserving already-enqueued post-match retries."""
+    """Queue recent finals and retry delayed partial rankings after a later checkpoint."""
     prune_paused(state)
     state['pending']={k:v for k,v in state['pending'].items() if v['kind'] in POSTMATCH_KINDS}
     if state.get('accessHold'):return state
@@ -341,6 +341,23 @@ def plan_postmatch(docs,state,now):
     recent=[r for r in docs['resultats']['rows'] if recent_postmatch(r,now)]
     ids={match_key(r) for r in recent}
     leagues={key(r['leagueId']) for r in recent}|stale_standings_leagues(docs,now)
+    # A structurally partial official table is retried once a later 15-minute
+    # checkpoint has elapsed, even after its final leaves the live post-match window.
+    for failure in state.get('failed',[]):
+        task=key(failure.get('task'))
+        if not task.startswith('stats:') or not key(failure.get('error')).startswith('Partial ranking:'):
+            continue
+        lid=task.split(':',1)[1]
+        if not task_enabled('stats',lid):
+            continue
+        try:
+            failed_at=datetime.fromisoformat(key(failure.get('at')).replace('Z','+00:00'))
+        except (ValueError,TypeError):
+            continue
+        if failed_at.tzinfo and now-failed_at>=timedelta(minutes=15):
+            leagues.add(lid)
+            state['pending'].setdefault(task,{'kind':'stats','id':lid,'attempts':0,'queuedAt':now.isoformat(),
+                'retryAfter':(failed_at+timedelta(minutes=15)).isoformat()})
     if recent:
         for mode in ('flash','stats-live'):
             plan(mode,docs,state,now)
