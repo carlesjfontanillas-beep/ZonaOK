@@ -357,7 +357,7 @@ def plan_postmatch(docs,state,now):
         if failed_at.tzinfo and now-failed_at>=timedelta(minutes=1):
             leagues.add(lid)
             state['pending'].setdefault(task,{'kind':'stats','id':lid,'attempts':0,'queuedAt':now.isoformat(),
-                'retryAfter':(failed_at+timedelta(minutes=15)).isoformat()})
+                'retryAfter':(failed_at+timedelta(minutes=1)).isoformat()})
     if recent:
         for mode in ('flash','stats-live'):
             plan(mode,docs,state,now)
