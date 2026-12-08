@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/zonaok-he-data.yml'
       - 'rfep/estadistiques_rfep.py'
+      - 'rfep/auto_he_plan.py'
   workflow_dispatch:
 permissions:
   contents: write
