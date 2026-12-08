@@ -5,7 +5,7 @@ from datetime import datetime,timezone
 from unittest.mock import patch
 import yaml
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from zonaok_nocturn import permitted,choose_stage,EARLY,LATE,TASKS
+from zonaok_nocturn import permitted,choose_stage,EARLY,LATE,TASKS,night_prefix,task_state,recover,child_completed
 
 def utc(day,h,m=0):
     return datetime.fromisoformat(f'{day}T{h:02d}:{m:02d}:00+00:00')
@@ -17,6 +17,26 @@ class NightTest(unittest.TestCase):
             self.assertEqual(choose_stage(utc(day,late,5),f'5 {late} * * *'),'late')
         self.assertEqual(choose_stage(utc('2026-12-07',0,5),'5 0 * * *'),'none')
         self.assertEqual(choose_stage(utc('2026-12-07',4,5),requested='dry-run'),'none')
+    def test_recovery_stage_and_idempotency(self):
+        now=utc('2026-12-09',1,25)
+        self.assertEqual(choose_stage(now,requested='recover'),'early')
+        self.assertEqual(choose_stage(utc('2026-12-09',4,25),requested='recover'),'late')
+        self.assertEqual(choose_stage(utc('2026-12-09',5,0),requested='recover'),'none')
+        self.assertEqual(night_prefix(now,'early'),'2026-12-09-early-')
+        finished={'id':1,'status':'completed','conclusion':'success','display_title':'HC Actes 2026-12-09-early-1'}
+        with patch('zonaok_nocturn.runs',return_value=[finished]), patch('zonaok_nocturn.api',return_value={'jobs':[{'name':'guard','conclusion':'success'},{'name':'importar / recent','conclusion':'success'}]}):
+            self.assertEqual(task_state('hc-actes','early',now),'done')
+        with patch('zonaok_nocturn.api',return_value={'jobs':[{'name':'guard','conclusion':'success'},{'name':'importar','conclusion':'skipped'}]}):
+            self.assertFalse(child_completed(finished))
+        with patch('zonaok_nocturn.runs',return_value=[{'status':'in_progress'}]), patch('zonaok_nocturn.dispatch') as send:
+            self.assertEqual(recover(now),0)
+            send.assert_not_called()
+        with patch('zonaok_nocturn.runs',return_value=[]), patch('zonaok_nocturn.he_access_held',return_value=False), patch('zonaok_nocturn.fits',return_value=True), patch('zonaok_nocturn.dispatch') as send:
+            self.assertEqual(recover(now),0)
+            send.assert_called_once_with('zonaok-nocturn-coordinador.yml',{'stage':'early'})
+        with patch('zonaok_nocturn.dispatch') as send:
+            self.assertEqual(recover(utc('2026-12-09',12)),0)
+            send.assert_not_called()
     def test_guard(self):
         no=lambda sport,t:False
         with patch('zonaok_nocturn.Path.exists',return_value=False):

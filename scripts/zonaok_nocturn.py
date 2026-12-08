@@ -6,7 +6,7 @@ import os
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from zonaok_match_cycle import MADRID, sport_window, runs, dispatch
+from zonaok_match_cycle import MADRID, sport_window, sport_phase, he_access_held, runs, dispatch, api, timestamp
 
 TASKS = {
     'he-agenda': (10, False), 'he-actes': (10, False),
@@ -51,6 +51,9 @@ def choose_stage(now, cron='', requested='auto'):
     local = now.astimezone(MADRID)
     if requested == 'dry-run':
         return 'none'
+    if requested == 'recover':
+        if local.hour==2 and local.fold==0 and local.replace(fold=1).utcoffset()!=local.utcoffset():return 'none'
+        return 'early' if 2<=local.hour<5 else ('late' if local.hour==5 else 'none')
     if requested in ('early','late'):
         return requested if (2 <= local.hour < 5 if requested=='early' else local.hour==5) else 'none'
     # Four UTC slots cover CET/CEST; only the intended local slot runs.
@@ -74,8 +77,60 @@ def set_output(key, value):
         with open(out,'a') as f:
             print(f'{key}={value}',file=f)
 
+COORDINATOR='zonaok-nocturn-coordinador.yml'
+
+def night_prefix(now,stage):
+    return now.astimezone(MADRID).date().isoformat()+'-'+stage+'-'
+
+def child_history(task,stage,now):
+    prefix=night_prefix(now,stage)
+    workflow='zonaok-nocturn-'+task+'.yml'
+    return [r for r in runs(workflow) if prefix in str(r.get('display_title',''))]
+
+def child_completed(run):
+    if run.get('conclusion')!='success':return False
+    # A green guard with the actual worker skipped is not completion.
+    jobs=api(f"actions/runs/{run['id']}/jobs?filter=latest&per_page=100")['jobs']
+    return any(j.get('conclusion')=='success' and str(j.get('name','')).lower()!='guard' for j in jobs)
+
+def task_state(task,stage,now):
+    history=child_history(task,stage,now)
+    if any(r.get('status')!='completed' for r in history):return 'active'
+    if any(child_completed(r) for r in history):return 'done'
+    if any(r.get('conclusion') in ('startup_failure','action_required') for r in history):return 'structural-failure'
+    if len(history)>=2:return 'retry-limit'
+    if history:
+        stamp=timestamp(history[0].get('updated_at') or history[0].get('created_at'))
+        if not stamp or now-stamp<timedelta(minutes=12):return 'cooldown'
+    return 'due'
+
+def fits(task,stage,now):
+    local=now.astimezone(MADRID)
+    end=local.replace(hour=5 if stage=='early' else 6,minute=0,second=0,microsecond=0)
+    minutes,agenda=TASKS[task]
+    return local+timedelta(minutes=minutes)<=end and permitted(now,minutes,agenda,True)
+
+def recover(now):
+    stage=choose_stage(now,requested='recover')
+    if stage=='none':
+        print('Rescat nocturn: fora de finestra; cap importació',flush=True)
+        return 0
+    if any(r.get('status')!='completed' for r in runs(COORDINATOR)):
+        print('Rescat nocturn: coordinador actiu o en cua; no es duplica',flush=True)
+        return 0
+    for task in EARLY if stage=='early' else LATE:
+        if task.startswith('he-') and he_access_held():continue
+        state=task_state(task,stage,now)
+        if state=='due' and fits(task,stage,now):
+            dispatch(COORDINATOR,{'stage':stage})
+            print('Rescat nocturn sol·licitat:',stage,task,flush=True)
+            return 0
+        print('Rescat nocturn:',task,state,flush=True)
+    print('Rescat nocturn: cap torn executable pendent',flush=True)
+    return 0
+
 def coordinate(stage):
-    token = os.environ['GITHUB_RUN_ID']+'-'+os.environ.get('GITHUB_RUN_ATTEMPT','1')
+    token = night_prefix(utcnow(),stage)+os.environ['GITHUB_RUN_ID']+'-'+os.environ.get('GITHUB_RUN_ATTEMPT','1')
     report = {}
     failures = False
     stage_end = 5 if stage=='early' else 6
@@ -84,6 +139,15 @@ def coordinate(stage):
         local = now.astimezone(MADRID)
         minutes, agenda = TASKS[task]
         end = local.replace(hour=stage_end,minute=0,second=0,microsecond=0)
+        state=task_state(task,stage,now)
+        if state=='done':
+            report[task]='already-completed';continue
+        if state=='active':
+            report[task]='already-active';failures=True;break
+        if state in ('cooldown','retry-limit','structural-failure'):
+            report[task]=state;failures=True;continue
+        if task.startswith('he-') and he_access_held():
+            report[task]='access-hold';continue
         if local + timedelta(minutes=minutes) > end or not permitted(now,minutes,agenda,True):
             report[task] = 'deferred'
             continue
@@ -112,6 +176,7 @@ def coordinate(stage):
             found=[r for r in runs(workflow) if r.get('id')==run_id]
             if found and found[0].get('status')=='completed':
                 report[task]=found[0].get('conclusion','unknown')
+                if report[task]=='success' and not child_completed(found[0]):report[task]='guard-skipped'
                 if report[task]!='success':failures=True
                 break
             time.sleep(12)
@@ -127,12 +192,13 @@ def coordinate(stage):
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument('action',choices=['check','gate','stage','coordinate'])
+    p.add_argument('action',choices=['check','gate','stage','coordinate','recover'])
     p.add_argument('--minutes',type=int,default=10)
     p.add_argument('--agenda',action='store_true')
-    p.add_argument('--stage',choices=['auto','dry-run','early','late'],default='auto')
+    p.add_argument('--stage',choices=['auto','dry-run','early','late','recover'],default='auto')
     p.add_argument('--cron',default='')
     args=p.parse_args()
+    if args.action=='recover':return recover(utcnow())
     if args.action=='stage':
         stage=choose_stage(utcnow(),args.cron,args.stage)
         print('Etapa:',stage);set_output('stage',stage);return 0

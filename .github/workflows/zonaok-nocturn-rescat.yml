@@ -1,0 +1,29 @@
+name: "ZonaOK Nocturn - Rescat independent"
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/zonaok-nocturn-manual.json"
+      - ".github/workflows/zonaok-nocturn-rescat.yml"
+  schedule:
+    - cron: '17,37,57 0-5 * * *'
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: zonaok-nocturn-rescat-v1
+  cancel-in-progress: false
+jobs:
+  rescat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Validar el rescat sense accedir a les federacions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/zonaok_nocturn.py recover

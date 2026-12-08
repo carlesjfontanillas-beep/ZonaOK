@@ -5,7 +5,7 @@ on:
     inputs:
       stage:
         type: choice
-        options: [dry-run, early, late]
+        options: [dry-run, early, late, recover]
         default: dry-run
   push:
     branches: [main]
