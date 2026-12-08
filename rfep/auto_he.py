@@ -318,15 +318,27 @@ def safe_events(rows):
          **(sel(r, 'details') if r.get('event') == 'directFoul' else {})}
         for r in rows
     ]
+def event_identity(r):
+    # One verified fixture: live and final acta can hash the same play differently.
+    # Preserve ordinal, player and card type to distinguish simultaneous plays.
+    from lectors import incident_norm
+    fields=('event','period','matchClock','team','player','score','ordinal','cardType')
+    if all(r.get(k) not in (None,'') for k in ('event','period','matchClock','ordinal')):
+        values=tuple(incident_norm(r.get(k)) for k in fields)
+        if r['event'] not in ('goal','foul','timeout','card','directFoul','penalty','disallowedGoal'):
+            values+=(incident_norm(r.get('description')),)
+        return ('play',)+values
+    return ('id',r['eventId']) if r.get('eventId') else ('fallback',)+tuple(incident_norm(r.get(k)) for k in fields+('description',))
+
 def union_events(*groups):
-    # Stable source event IDs are independent of observation time.
     merged={}
     for rows in groups:
         for r in safe_events(rows):
-            k=r.get('eventId') or tuple(str(r.get(x,'')) for x in ('event','period','matchClock','team','player','score','ordinal','description','cardType'))
+            k=event_identity(r)
             prior=merged.get(k,{})
             merged[k]={**prior,**r}
-            # Keep the first known observation when the same incident is read again.
+            # Preserve the first known event ID and observation for replay safety.
+            if prior.get('eventId'):merged[k]['eventId']=prior['eventId']
             if prior.get('observedAt'):merged[k]['observedAt']=prior['observedAt']
     return list(merged.values())
 def merge_acta(d,lid,mid,a,inc):

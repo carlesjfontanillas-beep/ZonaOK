@@ -179,3 +179,15 @@ header="OK LIGA MASCULINA\n05/12/2026\n17:00\nTEAM A\n1\n-\n0\nPERIODO 2\nTEAM B
 assert modal_snapshot_diagnostic(header,f)==({'homeScore':1,'awayScore':0,'matchStatus':'EN JOC'},None)
 assert modal_snapshot_diagnostic(header.replace('05/12/2026','06/12/2026'),f)[1]=='header_kickoff'
 assert modal_snapshot_diagnostic(header.replace('PERIODO 2','PREVIA'),f)[1]=='header_status'
+
+# Exact same play from live and final acta, with different fixture hashes.
+play={'event':'goal','period':'P2','matchClock':'13:51','team':'CALDES','player':'#22 CARDONA','score':'2-3','ordinal':1,'eventId':'live-id','observedAt':'first'}
+same={**play,'eventId':'acta-id','observedAt':'later'}
+merged=union_events([play],[same])
+assert len(merged)==1 and merged[0]['eventId']=='live-id' and merged[0]['observedAt']=='first'
+assert len(union_events([play],[{**same,'ordinal':2}]))==2
+assert len(union_events([play],[{**same,'player':'#4 JOSEPH'}]))==2
+assert len(union_events([play],[{**same,'period':'P1'}]))==2
+card={**play,'event':'card','score':'','cardType':'blue'}
+assert len(union_events([card],[{**card,'eventId':'red-id','cardType':'red'}]))==2
+print('HE: relectura Live/Acta sense duplicats i jugades simultànies preservades.')

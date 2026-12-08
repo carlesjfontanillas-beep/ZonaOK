@@ -164,7 +164,10 @@ jobs:
                 fi
               fi
               if [[ "$MATCH_CYCLE_ONLY" == true ]]; then
-                timeout 18s python scripts/zonaok_push_direct.py he || { echo '::warning::Push directe pendent de rescat'; timeout 8s python scripts/zonaok_match_cycle.py notify || true; }
+                # HE notifications have a single serialized sender (avisos-he).
+                # Wake it after publication instead of posting the same batch
+                # from both the importer and the independent Push workflow.
+                timeout 12s python scripts/zonaok_match_cycle.py notify || echo '::warning::Push HE pendent de recuperació pel supervisor'
               fi
               exit 0
             fi
