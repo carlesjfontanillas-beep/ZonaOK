@@ -72,17 +72,17 @@
       },
       "total": 264,
       "catalogTotal": 12231,
-      "identified": 5,
+      "identified": 6,
       "actaRequired": 6,
       "nationalScoreOnly": 24,
       "nationalWithScore": 24,
       "nationalMissingScore": 0,
       "allWindowMissingScores": 1,
-      "missingHistoricalIDs": 1,
+      "missingHistoricalIDs": 0,
       "missingHistoricalScores": 0,
       "historical": 6,
-      "verified": 4,
-      "historicalUnverified": 2,
+      "verified": 5,
+      "historicalUnverified": 1,
       "pendingWithID": 1
     },
     "after": {
@@ -101,29 +101,14 @@
       "missingHistoricalIDs": 0,
       "missingHistoricalScores": 0,
       "historical": 6,
-      "verified": 4,
-      "historicalUnverified": 2,
-      "pendingWithID": 2
+      "verified": 5,
+      "historicalUnverified": 1,
+      "pendingWithID": 1
     },
     "legacyIDs": 0,
-    "calendarIDs": 1,
-    "checks": [
-      {
-        "league": "4786",
-        "ids": 1,
-        "status": "partial-identifiers",
-        "accepted": 394
-      }
-    ],
-    "untriedLeagues": 0,
-    "selectedLeagues": [
-      "4786"
-    ],
-    "priorityLeagues": {
-      "4786": 1
-    },
-    "unresolvedWithoutLeague": 0,
-    "territorialCandidates": 1
+    "calendarIDs": 0,
+    "checks": [],
+    "untriedLeagues": 0
   },
   "windowFieldAudits": {},
   "windowActAttempts": {
@@ -992,7 +977,7 @@
     "4774|146405": "2026-12-08T18:58:48.329867+00:00",
     "4774|146412": "2026-12-08T18:58:48.339331+00:00",
     "4789|152680": "2026-12-08T18:59:29.563720+00:00",
-    "4789|152962": "2026-12-08T20:22:51.223119+00:00",
+    "4789|152962": "2026-12-08T20:44:55.518632+00:00",
     "4786|152178": "2026-12-08T20:22:51.223075+00:00"
   },
   "matchDiagnostics": {
@@ -8783,8 +8768,8 @@
     },
     "4789|152962": {
       "status": "pending",
-      "reason": "summary_empty",
-      "checkedAt": "2026-12-08T20:22:51.223119+00:00",
+      "reason": "TimeoutError",
+      "checkedAt": "2026-12-08T20:44:55.518632+00:00",
       "staffSides": {
         "home": 0,
         "away": 0
@@ -8818,9 +8803,9 @@
       "missingHistoricalIDs": 0,
       "missingHistoricalScores": 0,
       "historical": 6,
-      "verified": 4,
-      "historicalUnverified": 2,
-      "pendingWithID": 2
+      "verified": 5,
+      "historicalUnverified": 1,
+      "pendingWithID": 1
     },
     "after": {
       "window": {
@@ -8842,39 +8827,24 @@
       "historicalUnverified": 1,
       "pendingWithID": 1
     },
-    "selected": 2,
-    "attempted": 2,
-    "verified": 1,
+    "selected": 1,
+    "attempted": 1,
+    "verified": 0,
     "pending": 1,
     "reasons": {
-      "summary_empty": 1
+      "TimeoutError": 1
     },
     "reusedVerified": 0,
     "matchDiagnostics": {
-      "4786|152178": {
-        "status": "verified",
-        "reason": null,
-        "checkedAt": "2026-12-08T20:22:51.223075+00:00",
-        "staffSides": {
-          "home": 2,
-          "away": 3
-        }
-      },
       "4789|152962": {
         "status": "pending",
-        "reason": "summary_empty",
-        "checkedAt": "2026-12-08T20:22:51.223119+00:00",
+        "reason": "TimeoutError",
+        "checkedAt": "2026-12-08T20:44:55.518632+00:00",
         "staffSides": {
           "home": 0,
           "away": 0
         }
       }
-    },
-    "freshOfficialScores": {
-      "4786|152178": [
-        5,
-        3
-      ]
     },
     "remainingEligible": 1,
     "coverage": {
@@ -8956,8 +8926,8 @@
         "missingFields": [],
         "lastAttempt": {
           "status": "pending",
-          "reason": "summary_empty",
-          "checkedAt": "2026-12-08T20:22:51.223119+00:00",
+          "reason": "TimeoutError",
+          "checkedAt": "2026-12-08T20:44:55.518632+00:00",
           "staffSides": {
             "home": 0,
             "away": 0
@@ -8965,11 +8935,11 @@
         }
       }
     },
-    "readyNext": 1,
+    "readyNext": 0,
     "players": 9994,
     "appearances": 98085
   },
-  "lastActsFinishedAt": "2026-12-08T20:23:35Z",
+  "lastActsFinishedAt": "2026-12-08T20:45:28Z",
   "territorialDiscoveryAt": "2026-12-06T11:12:27Z",
   "territorialCalendarIds": [
     "4817"
