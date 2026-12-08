@@ -30,6 +30,11 @@ JS_SCORERS=r"""({league,season})=>{
    const rank=int(raw.RK),played=int(raw.PJ),goals=int(raw.G);
    const empty=v=>/^(?:|[-–—])$/.test(v);
    const inactive=(played===0||empty(raw.PJ))&&(goals===0||empty(raw.G));
+   // RFEP may render a blank, unlinked table row for a roster player with no appearances.
+   // It carries no official statistics, so ignore it without treating the whole ranking as partial.
+   const noActivity=k=>empty(raw[k])||/^(?:0|0[.,]0+|0\/0)$/.test(raw[k]);
+   const unplayedPlaceholder=!playerId&&!teamId&&!t(pa)&&inactive&&empty(raw.RK)&&['G/PJ','AS','FD','FD%','PE','PE%','AZ','RJ'].every(noActivity);
+   if(unplayedPlaceholder){result.inactiveRows++;continue;}
    if(!playerId||!teamId||!t(pa)||(!inactive&&(!rank||played===null||goals===null))||(!empty(raw.PJ)&&played===null)||(!empty(raw.G)&&goals===null)){
      result.invalid++;result.rejected.push({playerId,teamId,rank:raw.RK,played:raw.PJ,goals:raw.G,reason:'identity-or-numeric-fields'});continue;
    }
