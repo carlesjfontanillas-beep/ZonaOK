@@ -487,6 +487,18 @@ async def capture(d,s,task):
             rr=raw['rows'];assert rr and not raw.get('duplicates'),'Empty or ambiguous ranking'
             verified=[r for r in rr if key(r['leagueId'])==lid and pkey(r) in old and namekey(r['name'])==namekey(old[pkey(r)]['name'])]
             assert verified,'Ranking identities incomplete'
+            unverified=[r for r in rr if key(r.get('leagueId'))==lid and not (pkey(r) in old and namekey(r['name'])==namekey(old[pkey(r)]['name']))]
+            known_teams={key(r.get('teamId')) for r in d['clubs']['rows'] if key(r.get('leagueId'))==lid}
+            def zero_ratio(value):
+                return not value or (value.get('scored')==0 and value.get('attempts')==0)
+            # RFEP lists rostered players with no appearances; they have no player-card row yet.
+            # Accept only source-validated, known-team rows with no played matches or recorded stats.
+            unplayed=[r for r in unverified if pkey(r) not in old and key(r.get('teamId')) in known_teams
+                and r.get('played') in (None,0) and r.get('goals') in (None,0)
+                and r.get('goalsPerGame') in (None,0) and r.get('assists') in (None,0)
+                and zero_ratio(r.get('directFreeHits')) and zero_ratio(r.get('penalties'))
+                and r.get('blueCards') in (None,0) and r.get('redCards') in (None,0)]
+            verified.extend(unplayed)
             partial=not raw.get('validated') or len(verified)!=len(rr)
             # Keep the last known verified rows when the new snapshot is partial.
             # Optional missing columns are not zeros and do not invalidate other fields.
