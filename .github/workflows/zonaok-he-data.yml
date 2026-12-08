@@ -81,3 +81,5 @@ jobs:
           path: esp/auto-estat-dades.json
           if-no-files-found: ignore
           retention-days: 14
+
+# Manual post-match recovery requested 2026-12-08 after verified RFEP access.
