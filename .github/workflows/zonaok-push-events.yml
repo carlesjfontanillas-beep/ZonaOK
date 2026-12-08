@@ -6,7 +6,7 @@ on:
     - cron: '*/5 * * * *'
   push:
     branches: [main]
-    paths: ['.github/workflows/zonaok-push-events.yml', 'scripts/zonaok_push_transport.py', 'tests/test_push_transport.py']
+    paths: ['.github/workflows/zonaok-push-events.yml', 'scripts/zonaok_push_transport.py', 'scripts/zonaok_push_outbox.py', 'scripts/zonaok_push_direct.py', 'tests/test_push_transport.py', 'tests/test_push_outbox.py']
   workflow_dispatch:
     inputs:
       test_scenario:
@@ -40,7 +40,7 @@ on:
         type: boolean
         default: false
 permissions:
-  contents: read
+  contents: write
   id-token: write
 
 # Serialize notification deliveries independently of the importers.
@@ -103,6 +103,9 @@ jobs:
             python scripts/zonaok_push_rfep.py gate --agenda esp/agenda.json
           fi
   avisos:
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ZONAOK_PUSH_PRODUCTION: ${{ github.event_name == 'schedule' || inputs.test_scenario == 'production' || inputs.test_scenario == 'scheduled_now' }}
     needs: schedule-gate
     if: ${{ always() && !cancelled() && needs.schedule-gate.outputs.run == 'true' }}
     runs-on: ubuntu-latest
@@ -244,10 +247,13 @@ jobs:
           print('Avisos descartats per horari o estat no confirmat:',original-len(batch['events']))
           PY
           fi
-          request_url="${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=zonaok-push"
-          token="$(curl --fail --silent --show-error -H "Authorization: bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}" "$request_url" | python -c 'import json,sys; print(json.load(sys.stdin)["value"])')"
-          # Pass credentials via environment, never persist or print them.
-          ZONAOK_PUSH_TOKEN="$token" python scripts/zonaok_push_transport.py push-batch.json
+          if [[ "$ZONAOK_PUSH_PRODUCTION" == true ]]; then
+            python scripts/zonaok_push_outbox.py hc-events push-batch.json
+          else
+            request_url="${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=zonaok-push"
+            token="$(curl --fail --silent --show-error -H "Authorization: bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}" "$request_url" | python -c 'import json,sys; print(json.load(sys.stdin)["value"])')"
+            ZONAOK_PUSH_TOKEN="$token" python scripts/zonaok_push_transport.py push-batch.json
+          fi
       - name: Preparar incidències semi reals Barça–Voltregà
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.test_scenario == 'semireal_barca_voltrega' }}
         shell: bash
@@ -337,15 +343,13 @@ jobs:
           print('Incidències fictícies parsejades:', len(matches[0]['incidents']) if matches else 0)
           PY
       - name: Preparar incidències HC publicades
-        if: ${{ (success() || steps.send_sports_events.outcome == 'failure') && (inputs.test_scenario == 'scheduled_now' || (inputs.test_scenario == 'production' && inputs.event_source == 'directe')) }}
+        if: ${{ (success() || steps.send_sports_events.outcome == 'failure') && (github.event_name == 'schedule' || inputs.test_scenario == 'scheduled_now' || (inputs.test_scenario == 'production' && inputs.event_source == 'directe')) }}
         run: python scripts/zonaok_push_published.py hc --output push-live-incidents.json
       - name: Enviar incidències detectades pel canal habitual
         if: ${{ (success() || steps.send_sports_events.outcome == 'failure') && ((github.event_name == 'schedule' || github.event_name == 'push') || inputs.test_scenario == 'scheduled_now' || inputs.test_scenario == 'barca_nc' || inputs.test_scenario == 'semireal_barca_voltrega' || (inputs.test_scenario == 'production' && inputs.event_source == 'directe')) }}
         shell: bash
         run: |
           set -euo pipefail
-          request_url="${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=zonaok-push"
-          token="$(curl --fail --silent --show-error -H "Authorization: bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}" "$request_url" | python -c 'import json,sys; print(json.load(sys.stdin)["value"])')"
           python - <<'PY'
           import json
           from pathlib import Path
@@ -354,7 +358,13 @@ jobs:
               m['incidents']=[e for e in m.get('incidents',[]) if e.get('event') in {"goal","card","directFoul"}]
           Path('push-live-notify.json').write_text(json.dumps(d,ensure_ascii=False),encoding='utf-8')
           PY
-          ZONAOK_PUSH_TOKEN="$token" python scripts/zonaok_push_incidents_transport.py push-live-notify.json
+          if [[ "$ZONAOK_PUSH_PRODUCTION" == true ]]; then
+            python scripts/zonaok_push_outbox.py hc-incidents push-live-notify.json
+          else
+            request_url="${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=zonaok-push"
+            token="$(curl --fail --silent --show-error -H "Authorization: bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}" "$request_url" | python -c 'import json,sys; print(json.load(sys.stdin)["value"])')"
+            ZONAOK_PUSH_TOKEN="$token" python scripts/zonaok_push_incidents_transport.py push-live-notify.json
+          fi
 
       - name: Desar diagnòstic d'enviament sense dades de subscriptors
         if: always()
@@ -367,12 +377,14 @@ jobs:
             push-incidents-transport-report.json
 
   avisos-he:
+    env:
+      GH_TOKEN: ${{ github.token }}
     needs: schedule-gate
     if: ${{ always() && !cancelled() && needs.schedule-gate.outputs.run_he == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
-      contents: read
+      contents: write
       id-token: write
     concurrency:
       group: zonaok-push-he
@@ -411,28 +423,14 @@ jobs:
           --agenda he-agenda.json --live he-live.json
           --before-agenda he-agenda-before.json --output he-events.json
       - name: Enviar avisos RFEP pel Worker compartit
-        shell: bash
-        run: |
-          set -euo pipefail
-          count="$(python -c 'import json; print(len(json.load(open("he-events.json", encoding="utf-8"))["events"]))')"
-          if [ "$count" -eq 0 ]; then
-            echo 'Cap avís HE nou per enviar.'
-            exit 0
-          fi
-          request_url="${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=zonaok-push"
-          token="$(curl --fail --silent --show-error -H "Authorization: bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}" "$request_url" | python -c 'import json,sys; print(json.load(sys.stdin)["value"])')"
-          ZONAOK_PUSH_TOKEN="$token" python scripts/zonaok_push_transport.py he-events.json
+        run: python scripts/zonaok_push_outbox.py he-events he-events.json
       - name: Enviar incidències HE pel Worker compartit
         if: ${{ always() && !cancelled() }}
         shell: bash
         run: |
           set -euo pipefail
-          if [[ ! -f he-incidents.json ]]; then exit 0; fi
-          count="$(python -c 'import json; print(len(json.load(open("he-incidents.json"))["matches"]))')"
-          if [[ "$count" == 0 ]]; then exit 0; fi
-          request_url="${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=zonaok-push"
-          token="$(curl --fail --silent --show-error -H "Authorization: bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}" "$request_url" | python -c 'import json,sys; print(json.load(sys.stdin)["value"])')"
-          ZONAOK_PUSH_TOKEN="$token" python scripts/zonaok_push_incidents_transport.py he-incidents.json
+          if [[ ! -f he-incidents.json ]]; then exit 1; fi
+          python scripts/zonaok_push_outbox.py he-incidents he-incidents.json
       - name: Desar diagnòstic HE sense dades de subscriptors
         if: always()
         uses: actions/upload-artifact@v4
@@ -441,6 +439,7 @@ jobs:
           if-no-files-found: ignore
           path: |
             he-events.json
+            push-transport-report.json
             push-incidents-transport-report.json
 
 
@@ -471,14 +470,16 @@ jobs:
           git fetch origin main
           python scripts/zonaok_push_agenda_changes.py --federation "$FED" --before "$BEFORE" --after "$AFTER" --output push-agenda-batch.json
       - name: Enviar només canvis d'horari confirmats
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FED: ${{ github.event_name == 'push' && 'HC' || inputs.federation }}
         run: |
           set -euo pipefail
           count="$(python -c 'import json; print(len(json.load(open("push-agenda-batch.json"))["events"]))')"
           echo "Canvis d'agenda notificables: $count"
           if [[ "$count" == 0 ]]; then exit 0; fi
-          request_url="${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=zonaok-push"
-          token="$(curl --fail --silent --show-error -H "Authorization: bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}" "$request_url" | python -c 'import json,sys; print(json.load(sys.stdin)["value"])')"
-          ZONAOK_PUSH_TOKEN="$token" python scripts/zonaok_push_transport.py push-agenda-batch.json
+          case "$FED" in HC) lane=hc-events ;; HE) lane=he-events ;; *) exit 1 ;; esac
+          python scripts/zonaok_push_outbox.py "$lane" push-agenda-batch.json
       - name: Desar informe sense dades de subscriptors
         if: always()
         uses: actions/upload-artifact@v4

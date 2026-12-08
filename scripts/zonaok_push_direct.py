@@ -19,6 +19,7 @@ from zonaok_push_transport import safe_summary, URL
 from zonaok_push_incidents_transport import URL as INCIDENT_URL
 from zonaok_push_rfep import SEASON, events as he_events, identity, read_rows
 from zonaok_push_published import official_key
+from zonaok_push_outbox import GitStore, OutboxError, records, pending_ids, packet_for, confirmed
 
 PAUSED = {"3571","3572","3573"}
 CAT = "zonaok-tots-partits.json"
@@ -82,7 +83,8 @@ def deliver_once(payload, token, url):
         status=int(code) if sep and code.isdigit() else 0
         summary=safe_summary(body)
         print("Direct Push",status,json.dumps(summary),flush=True)
-        return 200<=status<300 and summary.get("ok") is True
+        count=len(payload.get('events', [])) if url==URL else sum(len(m.get('incidents', [])) for m in payload.get('matches', []))
+        return 200<=status<300 and confirmed(summary,count)
 
 def deliver_payloads(event_batch, incidents, token_provider=auth_token, sender=deliver_once):
     batches=[(event_batch,URL)] if event_batch["events"] else []
@@ -96,6 +98,32 @@ def deliver_payloads(event_batch, incidents, token_provider=auth_token, sender=d
         ok=sender(payload,token,url) and ok
     return ok
 
+def deliver_persisted(sport, batches):
+    # Save the official payload before making a direct attempt. The independent
+    # Push workflow can recover it even if this runner is interrupted.
+    prepared=[]
+    for suffix,payload,url in (("events",batches[0],URL),("incidents",batches[1],INCIDENT_URL)):
+        lane=sport+"-"+suffix
+        ids=records(lane,payload)
+        if not ids:
+            continue
+        store=GitStore(lane)
+        state=store.add(payload)
+        pending=pending_ids(state,only=ids)
+        if pending:
+            prepared.append((store,pending,packet_for(lane,state,pending),url))
+    if not prepared:
+        print("Direct Push: no new eligible payload",flush=True)
+        return True
+    token=auth_token()
+    ok=True
+    for store,ids,payload,url in prepared:
+        sent=deliver_once(payload,token,url)
+        if sent:
+            store.resolve(set(ids),{})
+        ok=sent and ok
+    return ok
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("sport",choices=("hc","he"))
@@ -106,8 +134,8 @@ def main():
     now=datetime.now(timezone.utc)
     try:
         batches=hc_payload(a.stage,now) if a.sport=="hc" else he_payload(now)
-        ok=deliver_payloads(*batches)
-    except (OSError,ValueError,KeyError,subprocess.SubprocessError) as exc:
+        ok=deliver_persisted(a.sport,batches)
+    except (OSError,ValueError,KeyError,subprocess.SubprocessError,OutboxError) as exc:
         print("::warning::Direct Push unavailable: "+type(exc).__name__,flush=True)
         ok=False
     return 0 if ok else 1

@@ -17,7 +17,7 @@ def transport(packet,token,sender=None,max_requests=24):
             return False
         report['requests']+=1
         status,result=sender({**packet,'matches':matches},token)
-        if 200<=status<300 and result.get('ok') is True:
+        if 200<=status<300 and result.get('ok') is True and not result.get('pending',0) and not result.get('failed',0):
             for k in ('accepted','duplicates'):
                 if type(result.get(k)) is int:report[k]+=result[k]
             return True

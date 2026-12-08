@@ -17,7 +17,7 @@ def safe_summary(body):
         if isinstance(d.get(k),str) and re.fullmatch(r'[A-Za-z0-9_-]{1,100}',d[k]):out[k]=d[k]
     return out
 
-def send(payload,token,url=URL,attempts=3):
+def send(payload,token,url=URL,attempts=3,timeout_seconds=30):
     # Use the same curl HTTP client that previously reached the Worker.
     # Authorization is passed on stdin and never appears in logs or arguments.
     with tempfile.TemporaryDirectory() as tmp:
@@ -25,7 +25,7 @@ def send(payload,token,url=URL,attempts=3):
         path.write_text(json.dumps(payload,ensure_ascii=False))
         for attempt in range(attempts):
             try:
-                r=subprocess.run(['curl','--silent','--show-error','--max-time','30','--request','POST','--header','Content-Type: application/json','--header','@-','--data-binary','@'+str(path),'--write-out','\n%{http_code}',url],input=('Authorization: Bearer '+token+'\n').encode(),capture_output=True,timeout=35)
+                r=subprocess.run(['curl','--silent','--show-error','--max-time',str(timeout_seconds),'--request','POST','--header','Content-Type: application/json','--header','@-','--data-binary','@'+str(path),'--write-out','\n%{http_code}',url],input=('Authorization: Bearer '+token+'\n').encode(),capture_output=True,timeout=timeout_seconds+5)
                 body,sep,code=r.stdout.rpartition(b'\n')
                 status=int(code) if sep and code.isdigit() else 0
                 summary=safe_summary(body) if status else {'error':'network_failure'}
