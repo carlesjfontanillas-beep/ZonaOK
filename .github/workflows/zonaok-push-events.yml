@@ -78,6 +78,119 @@ jobs:
               assert observed.get("storageVerifiedAt")
               print(lane, counts(observed), "storage verified", flush=True)
           PY
+  recuperar-nacional-avui:
+    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[recuperar-nacional-20261208]')
+    needs: validar-canvis
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONPATH: scripts
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Seleccionar exclusivament els dos finals reals d'avui
+        run: |
+          python - <<'PY'
+          import json
+          from zonaok_push_live_incidents import internal_match_id
+          d=json.load(open('zonaok-tots-partits.json'))
+          wanted={'146405','146412'}
+          rows=[r for r in d['matches'] if r.get('iso')=='2026-12-08' and str(r.get('leagueId'))=='4774' and str(r.get('matchId')) in wanted and r.get('competition')=='NACIONAL CATALANA MASCULINA' and r.get('status')=='FINAL']
+          assert len(rows)==2 and {str(r['matchId']) for r in rows}==wanted
+          selected=[]
+          for r in rows:
+              f={k:r.get(k,'') for k in ('iso','time','competition','home','away','leagueId','matchId','actaUrl','homeLogo','awayLogo','round')}
+              f.update(internalId=internal_match_id(d['season'],f),category=f['competition'],group=f['round'])
+              selected.append({'fixture':f,'status':'FINAL'})
+              print(f['matchId'],f['home'],f['away'],r['homeScore'],r['awayScore'])
+          json.dump({'schema':'zonaok-push-live-candidates-v1','season':d['season'],'matches':selected},open('recovery-nc-selection.json','w'),ensure_ascii=False)
+          PY
+      - name: Provar detector i recuperació amb transport simulat i aïllat
+        run: python -m unittest discover -s tests -p test_push_recovery_real_fixture.py -v
+      - name: Preparar Safari WebKit
+        run: |
+          python -m pip install 'playwright>=1.55,<2'
+          python -m playwright install --with-deps webkit
+      - name: Llegir exclusivament les incidències oficials FECAPA
+        run: xvfb-run -a python scripts/zonaok_push_live_incidents.py capture --input recovery-nc-selection.json --output recovery-nc-packet.json
+      - name: Validar i publicar incidències reals sense sobreescriure altres partits
+        id: publicar
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          from zonaok_live_incidents_archive import real_matches
+          from zonaok_push_live_incidents import internal_match_id,incident_id
+          p=json.load(open('recovery-nc-packet.json'))
+          selected=json.load(open('recovery-nc-selection.json'))['matches']
+          by_id={m['fixture']['matchId']:m['fixture'] for m in selected}
+          rows=[]
+          for m in real_matches(p):
+              f=m['fixture']
+              orig=by_id.get(f['matchId'])
+              assert orig and all(f[k]==orig[k] for k in ('iso','time','competition','home','away','leagueId','matchId'))
+              assert m.get('matchStatus')=='FINAL'
+              assert f['internalId']==internal_match_id(p['season'],f)
+              assert all(e['eventId']==incident_id(p['season'],f,e) for e in m['incidents'])
+              print('Official verified',f['matchId'],'incidents',len(m['incidents']),'fouls',m.get('teamFouls'))
+              if m['incidents']: rows.append(m)
+          p['matches']=rows
+          json.dump(p,open('recovery-nc-verified.json','w'),ensure_ascii=False)
+          assert rows,'No verified nonempty official incident records; nothing will be published or sent'
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3 4; do
+            git fetch --depth=1 origin main
+            git reset --hard origin/main
+            python scripts/zonaok_live_incidents_archive.py merge --input zonaok-live-incidents.json --packet recovery-nc-verified.json --output zonaok-live-incidents.json
+            git add zonaok-live-incidents.json
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m 'ZonaOK: recuperar incidències oficials Nacional Catalana 08/12'
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 2
+          done
+          exit 1
+      - name: Enviar només incidències oficials recuperades amb els ID originals
+        if: steps.publicar.outcome == 'success'
+        run: |
+          python - <<'PY'
+          import json
+          p=json.load(open('recovery-nc-verified.json'))
+          for m in p['matches']:
+              m['incidents']=[e for e in m['incidents'] if e['event'] in {'goal','card','directFoul'}]
+          p['matches']=[m for m in p['matches'] if m['incidents']]
+          json.dump(p,open('recovery-nc-notify.json','w'),ensure_ascii=False)
+          print('Official recovered push candidates:',sum(len(m['incidents']) for m in p['matches']))
+          PY
+          python scripts/zonaok_push_outbox.py hc-incidents recovery-nc-notify.json
+      - name: Informar si algun dels dos partits no ha pogut recuperar-se
+        if: always() && steps.publicar.outcome == 'success'
+        run: |
+          python - <<'PY'
+          import json
+          ids={m['fixture']['matchId'] for m in json.load(open('recovery-nc-verified.json'))['matches']}
+          print('Recovered official matches:',sorted(ids))
+          assert ids=={'146405','146412'},'Partial official recovery'
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: zonaok-nacional-recovery-20261208
+          if-no-files-found: warn
+          path: |
+            recovery-nc-selection.json
+            recovery-nc-packet.json
+            recovery-nc-verified.json
+            push-incidents-transport-report.json
+
   schedule-gate:
     if: github.event_name != 'push' && inputs.test_scenario != 'agenda_changes'
     runs-on: ubuntu-latest

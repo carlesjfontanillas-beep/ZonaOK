@@ -81,4 +81,16 @@ FALTA UEH BARBERÀ
         item={"event":"goal","period":"P2","matchClock":"09:10","team":"HOQUEI CLUB CASTELLAR","player":"#9 TEST","score":"3-2","ordinal":1}
         self.assertEqual(incident_id("2026/2027",f,item),incident_id("2026/2027",dict(f,leagueId="4774",matchId="146394"),item))
 
+    def test_missing_final_archive_recovered_after_ten_minutes(self):
+        import os
+        from unittest.mock import patch
+        row=dict(FIXTURE,status="FINAL",homeScore=4,awayScore=2,finalDetectedAt="2026-11-21T19:55:00Z")
+        doc={"schema":"zonaok-partits-total-v1","season":"2026/2027","matches":[row]}
+        now=datetime(2026,11,21,20,30,tzinfo=timezone.utc)
+        complete={"matches":{"4774|146394":{"matchStatus":"FINAL","incidents":[{"event":"goal"}]}}}
+        with patch.dict(os.environ,{"ZONAOK_URGENT_LIVE":"1"}):
+            self.assertEqual(len(candidates(doc,now=now,archive={})),1)
+            self.assertEqual(candidates(doc,now=now,archive=complete),[])
+            self.assertEqual(candidates(doc,now=datetime(2026,11,22,4,tzinfo=timezone.utc),archive={}),[])
+
 if __name__ == "__main__": unittest.main()

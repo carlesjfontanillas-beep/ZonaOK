@@ -128,7 +128,7 @@ def internal_match_id(season, fixture):
     digest = hashlib.sha256("|".join(identity).encode()).hexdigest()
     return "zonaok:" + digest
 
-def candidates(catalog, *, now=None, verified_idp=None):
+def candidates(catalog, *, now=None, verified_idp=None, archive=None):
     now = now or datetime.now(timezone.utc)
     if catalog.get("schema") != "zonaok-partits-total-v1" or not isinstance(catalog.get("matches"), list): raise ValueError("catalog_invalid")
     # Enriquir només amb IDP verificats publicats pel lector del calendari FECAPA.
@@ -177,7 +177,17 @@ def candidates(catalog, *, now=None, verified_idp=None):
         if os.environ.get('ZONAOK_URGENT_LIVE')=='1':
             from zonaok_live_finals import just_finished
             if status in FINISHED:
-                if not just_finished(row,now):continue
+                # A missed live turn must not permanently lose a final's incident
+                # archive. Recover missing/incomplete finals only inside the
+                # normal workflow gate and the six-hour candidate bound.
+                saved_final = (archive or {}).get("matches", {}).get("|".join(pair), {})
+                goals = sum(e.get("event") == "goal" for e in saved_final.get("incidents", []))
+                scores = (row.get("homeScore"), row.get("awayScore"))
+                scored = all(type(x) is int and x >= 0 for x in scores)
+                incomplete = (not saved_final or saved_final.get("matchStatus") != "FINAL"
+                              or (scored and sum(scores) > 0 and not goals))
+                if not just_finished(row,now) and not (incomplete and scored and timedelta(0)<=elapsed<=timedelta(hours=6)):
+                    continue
             elif status not in LIVE and not timedelta(0)<=elapsed<=timedelta(minutes=10):continue
             elif elapsed<timedelta(0) or elapsed>timedelta(hours=6):continue
         elif not timedelta(0) <= elapsed <= timedelta(hours=6): continue
@@ -365,10 +375,12 @@ async def capture_one(browser, match, *, season, started_ids):
         if not any(norm(label) in LIVE | FINISHED for label in labels): return None
         incident_tab = modal.locator('[aria-controls="sidgad-ficha-incidencias"]')
         modal_text = norm(await modal.inner_text())
-        if any(marker in modal_text for marker in ("INCIDENCIES","INCIDENTS","INCIDENCIAS","PLAY BY PLAY","JUGADA A JUGADA")):
-            pass  # The official direct match summary already contains the incidents.
-        elif await incident_tab.count() == 1:
-            await incident_tab.evaluate("(b) => b.click()")
+        if await incident_tab.count() == 1:
+            # The tab's label alone is not evidence that the panel is open.
+            if await incident_tab.get_attribute("aria-selected") != "true":
+                await incident_tab.evaluate("(b) => b.click()")
+        elif any(marker in modal_text for marker in ("INCIDENCIES","INCIDENTS","INCIDENCIAS","PLAY BY PLAY","JUGADA A JUGADA")):
+            pass  # A direct summary may already contain the incidents.
         else:
             tabs = modal.locator(".sidgad-modal-tab-btn:visible")
             names = await tabs.all_inner_texts()
@@ -446,7 +458,9 @@ def main():
     if args.mode == "candidates":
         idp_path = Path("zonaok-live-idp.json")
         verified_idp = json.loads(idp_path.read_text(encoding="utf-8")) if idp_path.exists() else None
-        result = {"schema": "zonaok-push-live-candidates-v1", "season": args.season, "matches": candidates(data, verified_idp=verified_idp)}
+        archive_path = Path("zonaok-live-incidents.json")
+        archive = json.loads(archive_path.read_text(encoding="utf-8")) if archive_path.exists() else {}
+        result = {"schema": "zonaok-push-live-candidates-v1", "season": args.season, "matches": candidates(data, verified_idp=verified_idp, archive=archive)}
     else:
         detection = json.loads(args.started.read_text(encoding="utf-8")) if args.started and args.started.exists() else {"events": []}
         started = {internal_match_id(args.season, e.get("fixture", {})) or (str(e.get("fixture", {}).get("leagueId") or "") + "|" + str(e.get("fixture", {}).get("matchId") or "")) for e in detection.get("events", []) if e.get("event") == "start"}
