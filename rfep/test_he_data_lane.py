@@ -41,3 +41,27 @@ assert "standings:3568" in s["pending"]
 assert next_task(s)[0]=="standings:3568"
 stale["standings"]=[{"team":"TEAM A","played":"1","gf":"1","ga":"0"},{"team":"TEAM B","played":"1","gf":"0","ga":"1"}]
 assert not stale_standings_leagues(recovery,now)
+
+# Reuse of completed official acta and shared fingerprint, but retain stale
+# standings, incomplete statistics and explicit refresh jobs.
+fixture.update(home="TEAM A",away="TEAM B")
+recovery['actes']['rows']=[{'leagueId':'3568','matchId':'77777','officialValidated':True,'official':{'validated':True,'teams':{'home':{'score':1},'away':{'score':0}}}}]
+recovery['incidencies']['rows']=[{'leagueId':'3568','matchId':'77777','validated':True}]
+recovery['estadistiques']={'rows':[{'leagueId':'3568','playerId':'10'}]}
+fp=fingerprint([fixture])
+peer=new_state({});peer['statsFingerprints']['3568']=fp;peer['standingsFingerprints']['3568']=fp
+s=new_state({})
+def queue():
+    for kind,ident in [('acta','3568:77777'),('stats','3568'),('standings','3568')]:
+        s['pending'][kind+':'+ident]={'kind':kind,'id':ident,'attempts':0}
+queue()
+assert len(reuse_postmatch(recovery,s,peer))==3 and not s['pending']
+queue()
+s['pending']['stats:3568']['forceRefresh']=True
+stale['standings'][0]['played']='0'
+assert reuse_postmatch(recovery,s,peer)==['acta:3568:77777']
+assert set(s['pending'])=={'stats:3568','standings:3568'}
+s['pending']['stats:3568'].pop('forceRefresh')
+peer['failed']=[{'task':'stats:3568','error':'partial'}]
+assert reuse_postmatch(recovery,s,peer)==[]
+print('HE: actes, classificacions i estadistiques validades reutilitzades; dades parcials preservades.')

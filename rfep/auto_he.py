@@ -49,12 +49,13 @@ def sync_access(s, other):
             s.update(accessHold=False,holdReason=None,accessRestoredAt=other.get('accessRestoredAt'))
     return s
 
+def peer_state():
+    other=ROOT/('auto-estat.json' if DATA_LANE else 'auto-estat-dades.json')
+    return json.loads(other.read_text(encoding='utf-8')) if other.exists() else {}
+
 def state():
     s=json.loads(STATE.read_text(encoding='utf-8')) if STATE.exists() else new_state({} if DATA_LANE else read('importacio-estat'))
-    other=ROOT/('auto-estat.json' if DATA_LANE else 'auto-estat-dades.json')
-    if other.exists():
-        s=sync_access(s,json.loads(other.read_text(encoding='utf-8')))
-    return s
+    return sync_access(s,peer_state())
 def replace_rows(d,n,rows):
     d[n]={**d[n],'rows':rows,'capturedAt':STAMP}
 def merge_rows(d,n,rows,fn):
@@ -555,6 +556,7 @@ def gate(mode,restored):
         # Only explicit operator confirmation of restored authorized source access.
         s.update(accessHold=False,holdReason=None,accessRestoredAt=STAMP)
     now = datetime.now(timezone.utc)
+    reuse_postmatch(d,s,peer_state())
     if DATA_LANE:
         if mode!='postmatch' or restored:raise ValueError('Invalid post-match lane request')
         plan_postmatch(d,s,now)
@@ -562,6 +564,7 @@ def gate(mode,restored):
         plan(mode,d,s,now)
     if mode == 'directe' and match_cycle_standings_enabled() and not s.get('accessHold'):
         plan('classificacions-live',d,s,now)
+    reuse_postmatch(d,s,peer_state())
     # Retain queued tasks during a hold, without repeated scheduled writes.
     write('auto-estat',s)
     run=bool(selected_task(s,d,now))
@@ -573,7 +576,8 @@ async def run():
     import prova_webkit as pilot
     from playwright.async_api import async_playwright
     d=docs();s=state();prune_paused(s)
-    if s.get('accessHold'):return
+    reuse_postmatch(d,s,peer_state());write('auto-estat',s)
+    if s.get('accessHold') or not selected_task(s,d,datetime.now(timezone.utc)):return
     original=pilot.observe
     def observe(res):
         original(res)
@@ -613,6 +617,7 @@ async def run():
                             lid=task['id'].split(':')[0]
                             s['pending']={k:v for k,v in s['pending'].items() if k in before_keys or (v['kind']=='stats' and v['id']==lid)}
                         else:plan('stats-live',d,s,datetime.now(timezone.utc))
+                    reuse_postmatch(d,s,peer_state())
                     print('Verified task:',k,'durationSeconds:',round(duration,2),'timeoutSeconds:',limit,flush=True)
                 except Exception as e:
                     print('Task pending:',k,type(e).__name__,str(e)[:160],'durationSeconds:',round(time.monotonic()-capture_start,2),'timeoutSeconds:',limit,flush=True)

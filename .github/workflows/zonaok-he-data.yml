@@ -46,7 +46,9 @@ jobs:
           timeout --kill-after=10s 180s python rfep/auto_he.py run || rc=$?
           if [[ "$rc" != 0 && "$rc" != 124 && "$rc" != 137 ]]; then exit "$rc"; fi
           python rfep/auto_he.py validate
-          python rfep/reconstruir_fitxes_he.py esp
+      - name: Reutilitzar actes i reconstruir fitxes localment (sense RFEP)
+        if: steps.gate.outcome == 'success' && !cancelled()
+        run: python rfep/reconstruir_fitxes_he.py esp
       - name: Conservar cua i publicar només dades postpartit
         if: steps.gate.outcome == 'success' && !cancelled()
         run: |

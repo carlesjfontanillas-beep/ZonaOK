@@ -82,9 +82,7 @@ jobs:
           MATCH_CYCLE_ONLY: ${{ inputs.match_cycle_only || false }}
         run: |
           if [[ "$MATCH_CYCLE_ONLY" == true ]]; then
-            python scripts/zonaok_match_cycle.py window --sport he
-          elif python -c 'import json,sys; sys.exit(0 if json.load(open("esp/auto-estat.json")).get("accessHold") else 1)'; then
-            echo 'run=false' >> "$GITHUB_OUTPUT"
+            python scripts/zonaok_match_cycle.py window --sport he --published-only
           else
             python scripts/zonaok_push_rfep.py gate --agenda esp/agenda.json
           fi

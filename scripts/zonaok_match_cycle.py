@@ -199,6 +199,8 @@ def clock(slot, now):
             else:
                 source = document("zonaok-tots-partits.json").get("sources", {}).get("directe", {})
                 print(f"HC: última captura={source.get('capturedAt')}", flush=True)
+    if slot == "live":
+        windows["push"] = sport_phase("he", now) == "live" and not windows["he"]
     if slot != "live" or not any(windows.values()):
         return
     if nocturn_worker_active(now):
@@ -371,6 +373,7 @@ def main():
     parser.add_argument("mode", choices=("coordinate", "supervise", "window", "heartbeat", "notify", "clock"))
     parser.add_argument("--sport", choices=("hc", "he"))
     parser.add_argument("--scheduled-fallback", action="store_true")
+    parser.add_argument("--published-only", action="store_true", help="Only for offline Push; never grants importer access")
     parser.add_argument("--clock-slot", choices=("live", "prepare", "idle"), default="live")
     args = parser.parse_args()
     now = datetime.now(timezone.utc)
@@ -384,7 +387,7 @@ def main():
         heartbeat()
         return
     if args.mode == "window":
-        enabled = sport_window(args.sport, now)
+        enabled = sport_phase(args.sport, now) == "live" if args.published_only else sport_window(args.sport, now)
         if enabled and args.scheduled_fallback:
             enabled = scheduled_fallback_due(args.sport, now)
         with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
@@ -404,7 +407,9 @@ def main():
     if any(windows.values()) and nocturn_worker_active(now):
         print("Bloc nocturn encara actiu; es recupera el torn al següent control", flush=True)
         return
-    windows["push"] = windows["hc"] or windows["he"]
+    # Push consumes only already validated published data and the agenda.
+    # An RFEP capture hold must not suppress existing eligible notifications.
+    windows["push"] = windows["hc"] or sport_phase("he", now) == "live"
     windows["hc_data"] = False
     windows["he_data"] = False
     if not Path(".github/zonaok-directe-only").exists():

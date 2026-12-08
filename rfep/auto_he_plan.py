@@ -143,6 +143,54 @@ def standings_due(results, state, now):
 
 def new_state(import_report):
     return {'source':'RFEP','accessHold':bool(import_report.get('deniedResponses')),'holdReason':'previous-http-denial' if import_report.get('deniedResponses') else None,'pending':{},'completedSlots':{},'standingsFingerprints':{},'statsFingerprints':{},'failed':[],'lastRunAt':None}
+def covered_acta(docs, result):
+    """Reuse only an official acta with matching final and validated incidents."""
+    ident=match_key(result)
+    a=next((x for x in docs.get('actes',{}).get('rows',[]) if match_key(x)==ident),{})
+    official=a.get('official',{})
+    return bool(a.get('officialValidated') is True and official.get('validated') is True
+        and any(match_key(x)==ident and x.get('validated') is True for x in docs.get('incidencies',{}).get('rows',[]))
+        and all(type(result.get(side+'Score')) is int
+                and official.get('teams',{}).get(side,{}).get('score')==result[side+'Score']
+                for side in ('home','away')))
+
+def reuse_postmatch(docs,state,other=None):
+    """Reconcile both lane queues against shared published, validated data.
+    Never mark a partial official ranking or stale standings as complete.
+    """
+    other=other or {}
+    finals={match_key(r):r for r in docs.get('resultats',{}).get('rows',[]) if scores(r)}
+    standings=docs.get('classificacions',{}).get('competitions',{}).values()
+    complete={}
+    for lid in ACTIVE_LEAGUES:
+        rows=[r for r in finals.values() if key(r['leagueId'])==lid]
+        if not rows:continue
+        fp=fingerprint(rows)
+        groups=[g for g in standings if key(g.get('leagueId'))==lid]
+        official_standings=bool(groups and all(g.get('standings') and not standings_deficits(g,standings_finals(docs),lid) for g in groups))
+        has_stats=any(key(r.get('leagueId'))==lid for r in docs.get('estadistiques',{}).get('rows',[]))
+        for kind,field in (('standings','standingsFingerprints'),('stats','statsFingerprints')):
+            if kind=='standings' and not official_standings:continue
+            if kind=='stats' and not has_stats:continue
+            for src in (state,other):
+                if src.get(field,{}).get(lid)!=fp:continue
+                if kind=='stats' and (src.get('statsMissingColumns',{}).get(lid) or any(f.get('task')=='stats:'+lid for f in src.get('failed',[]))):continue
+                # A known partial capture in either lane is not certified by an older fingerprint.
+                if kind=='stats' and any(x.get('statsMissingColumns',{}).get(lid) or any(f.get('task')=='stats:'+lid for f in x.get('failed',[])) for x in (state,other)):continue
+                state.setdefault(field,{})[lid]=fp
+                complete[kind+':'+lid]=True
+                break
+    reused=[]
+    for k,t in list(state.get('pending',{}).items()):
+        # Explicit historical/full refresh tasks remain eligible; only remove
+        # cached postmatch work whose complete current result set is proven.
+        if t['kind']=='acta' and t['id'] in finals and covered_acta(docs,finals[t['id']]):
+            state['pending'].pop(k);reused.append(k)
+        elif k in complete and not t.get('forceRefresh'):
+            state['pending'].pop(k);reused.append(k)
+    if reused:print('HE: dades ja publicades, sense nova consulta:',', '.join(reused),flush=True)
+    return reused
+
 def plan(mode,docs,state,now):
     prune_paused(state)
     now=now.astimezone(MADRID);day=now.date().isoformat()
@@ -165,12 +213,8 @@ def plan(mode,docs,state,now):
         return state
     results,agenda,live=([r for r in docs[n]['rows'] if key(r.get('leagueId')) in ACTIVE_LEAGUES] for n in ('resultats','agenda','directe'))
     finalids={match_key(r) for r in results}
-    actmap={match_key(a):a for a in docs['actes']['rows']}
-    incids={match_key(a) for a in docs['incidencies']['rows'] if a.get('validated') is True}
     byleague={l:[r for r in results if key(r['leagueId'])==l] for l in ACTIVE_LEAGUES}
-    def covered(r):
-        a=actmap.get(match_key(r),{})
-        return bool(a.get('officialValidated') and match_key(r) in incids and all(a.get('official',{}).get('teams',{}).get(side,{}).get('score')==r.get(side+'Score') for side in ('home','away')))
+    def covered(r):return covered_acta(docs,r)
     def add(kind,ident,force=False):
         if not task_enabled(kind,ident):return
         k=kind+':'+ident
@@ -185,6 +229,8 @@ def plan(mode,docs,state,now):
             except (ValueError,TypeError,KeyError):return
             break
         state['pending'].setdefault(k,{'kind':kind,'id':ident,'attempts':0,'queuedAt':now.isoformat()})
+        if force or (kind in ('standings','stats') and mode in ('classificacions','jugadors','cycle','retry-stats')):
+            state['pending'][k]['forceRefresh']=True
     def missing_acts(days):
         for r in results:
             if recent(r,now.date(),days) and not covered(r) and key(r.get('matchId')).isdigit():add('acta',match_key(r))

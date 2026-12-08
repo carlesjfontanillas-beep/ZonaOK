@@ -3,7 +3,7 @@
 Never change the official source JSON. Acta participation means listed on sheet,
 not necessarily minutes played. Unavailable individual figures remain null.
 """
-import json,re,sys,unicodedata
+import hashlib,json,re,sys,unicodedata
 from pathlib import Path
 from collections import Counter,defaultdict
 from datetime import datetime,timezone
@@ -27,6 +27,20 @@ def select(r,fields):return {k:r[k] for k in fields.split() if k in r}
 def pkey(r):return key(r['leagueId']),key(r['teamId']),key(r['playerId'])
 def mkey(r):return key(r['leagueId']),key(r['matchId'])
 sources={n:read(n) for n in ('clubs','resultats','actes','incidencies','jugadors-parcial','plantilles','estadistiques','fitxes')}
+# Content fingerprint: corrected incidents may retain the source timestamp.
+# Include the derivation code, so a change of calculation also rebuilds.
+digest=hashlib.sha256()
+digest.update(Path(__file__).read_bytes())
+for n,d in sorted(sources.items()):
+    digest.update(n.encode());digest.update(json.dumps(d,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode())
+source_digest=digest.hexdigest()
+outputs=('fitxes-calculades','estadistiques-calculades','fitxes-calculades-estat')
+try:
+    if all(read(n).get('sourceDigest')==source_digest for n in outputs):
+        print('HE: fitxes i estadistiques ja calculades amb les mateixes dades; 0 peticions RFEP')
+        raise SystemExit(0)
+except (OSError,ValueError,AssertionError):
+    pass
 rows=lambda n:sources[n]['rows']
 fixtures={mkey(r):r for r in rows('resultats')}
 acts={mkey(r):r for r in rows('actes')}
@@ -197,7 +211,7 @@ assert len(output)>=len(rows('jugadors-parcial'))
 assert sum(c['actaAppearances'] for c in coverage.values())+warnings['identityNameConflict']>=sum(observations.values())
 assert set(coverage)<=set(competition)
 source_stamps={n:d.get('capturedAt') for n,d in sources.items()}
-meta={'source':'RFEP','derivedBy':'ZonaOK','capturedAt':STAMP,'sourceCapturedAt':source_stamps,'schema':'zonaok-he-reconstructed-v1','limitations':['Acta appearances mean listed on match sheet, not confirmed minutes played.','Official ranking values and acta observations are preserved separately.','No inferred individual goalkeeper goals conceded or birth dates.','Missing club IDs are represented by a league-scoped teamKey; no ID is invented.','Foul totals are partial when match values are missing.']}
+meta={'source':'RFEP','derivedBy':'ZonaOK','capturedAt':STAMP,'sourceCapturedAt':source_stamps,'sourceDigest':source_digest,'schema':'zonaok-he-reconstructed-v1','limitations':['Acta appearances mean listed on match sheet, not confirmed minutes played.','Official ranking values and acta observations are preserved separately.','No inferred individual goalkeeper goals conceded or birth dates.','Missing club IDs are represented by a league-scoped teamKey; no ID is invented.','Foul totals are partial when match values are missing.']}
 report={**meta,'matches':len(acts),'resultsExpected':len(fixtures),'matchSheetRows':sum(len(a['summary']['rows']) for a in acts.values()),'linkedAppearances':sum(c['actaAppearances'] for c in coverage.values()),'players':len(output),'officialProfiles':sum(c['originalProfiles'] for c in coverage.values()),'officialRankingRows':sum(c['officialRankingRows'] for c in coverage.values()),'competitions':{k:dict(v) for k,v in coverage.items()},'warnings':dict(warnings),'networkRequests':0}
 write('fitxes-calculades',{**meta,'rows':output})
 write('estadistiques-calculades',{**meta,'rows':rankings})
