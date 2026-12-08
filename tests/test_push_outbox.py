@@ -49,8 +49,8 @@ class DurablePushTests(unittest.TestCase):
             return 200,{"ok":True,"accepted":len(got)}
         r,ok=q.drain(s,incidents(*ids),lambda:"fake",incident_sender=sender)
         self.assertFalse(ok)
-        self.assertEqual(calls,[ids[:4],ids[4:8]])
-        self.assertEqual(q.counts(s.state),{"pending":5,"blocked":0,"done":4})
+        self.assertEqual(calls,[ids[:2],ids[2:4]])
+        self.assertEqual(q.counts(s.state),{"pending":7,"blocked":0,"done":2})
         calls.clear()
         def recovered(p,t):
             got=[e["eventId"] for m in p["matches"] for e in m["incidents"]]
@@ -58,8 +58,35 @@ class DurablePushTests(unittest.TestCase):
             return 200,{"ok":True,"accepted":len(got)}
         r,ok=q.drain(s,incidents(),lambda:"fake",incident_sender=recovered)
         self.assertTrue(ok)
-        self.assertEqual(calls,[ids[4:8],ids[8:]])
+        self.assertEqual(calls,[ids[2:4],ids[4:6],ids[6:8],ids[8:]])
         self.assertEqual(q.counts(s.state)["done"],9)
+    def test_two_per_fixture_and_clock_order(self):
+        s=MemoryStore("hc-incidents")
+        ids=[format(i,"064x") for i in range(1,8)]
+        packet=incidents()
+        packet["matches"]=[
+            {"fixture":{"matchId":"1"},"incidents":[{"eventId":ids[i],"event":"goal","period":p,"matchClock":c} for i,p,c in [(0,"P2","02:00"),(1,"P1","05:00"),(2,"P1","19:00"),(3,"P2","23:00")]]},
+            {"fixture":{"matchId":"2"},"incidents":[{"eventId":ids[i],"event":"goal","period":p,"matchClock":c} for i,p,c in [(4,"P2","01:00"),(5,"P1","18:00"),(6,"P1","10:00")]]}]
+        seen=[]
+        def sender(p,t):
+            group={m["fixture"]["matchId"]:[e["eventId"] for e in m["incidents"]] for m in p["matches"]}
+            self.assertTrue(all(len(v)<=2 for v in group.values()))
+            seen.append(group)
+            return 200,{"ok":True,"accepted":sum(map(len,group.values()))}
+        r,ok=q.drain(s,packet,lambda:"fake",incident_sender=sender)
+        self.assertTrue(ok)
+        self.assertEqual(seen,[{"1":[ids[2],ids[1]],"2":[ids[5],ids[6]]},{"1":[ids[3],ids[0]],"2":[ids[4]]}])
+    def test_outside_window_preserved_and_other_fixture_recovered(self):
+        s=MemoryStore("hc-incidents")
+        packet=incidents(A)
+        packet["matches"].append({"fixture":{"matchId":"456"},"incidents":[{"eventId":B,"event":"goal"}]})
+        def sender(p,t):
+            if any(m["fixture"]["matchId"]=="123" for m in p["matches"]):return 422,{"error":"incident_outside_window"}
+            return 200,{"ok":True,"accepted":1}
+        r,ok=q.drain(s,packet,lambda:"fake",incident_sender=sender)
+        self.assertFalse(ok)
+        self.assertEqual(q.counts(s.state),{"pending":0,"blocked":1,"done":1})
+        self.assertEqual(s.state["items"][A]["reason"],"incident_outside_window")
     def test_persist_before_auth_failure(self):
         s=MemoryStore("hc-events")
         def fail():raise OSError("no OIDC")

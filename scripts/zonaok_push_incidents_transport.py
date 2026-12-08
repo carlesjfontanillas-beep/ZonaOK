@@ -25,14 +25,15 @@ def transport(packet,token,sender=None,max_requests=24):
                 return True
             # A bare OK is not proof every incident was accepted.
             report['stopped']=True
-        if status==400 and result.get('error')=='invalid_incident':
+        isolatable=(status==400 and result.get('error')=='invalid_incident') or (status==422 and result.get('error')=='incident_outside_window')
+        if isolatable:
             # Split by fixture first, then by incident. Preserve actual IDs
             # and metadata so the Worker's deduplication remains effective.
             if len(matches)>1:
                 cut=len(matches)//2
                 left=send_part(matches[:cut]);right=send_part(matches[cut:])
                 return left and right
-            if len(matches)==1:
+            if status==400 and len(matches)==1:
                 m=matches[0];events=m.get('incidents',[])
                 if len(events)>1:
                     cut=len(events)//2
@@ -40,7 +41,7 @@ def transport(packet,token,sender=None,max_requests=24):
                     right=send_part([{**m,'incidents':events[cut:]}])
                     return left and right
         # Stop the remaining branches too on access, rate-limit or platform errors.
-        if status!=400 or result.get('error')!='invalid_incident':
+        if not isolatable:
             report['stopped']=True
         report['rejected'].append({'http':status,'response':result,
             'matches':[{'matchId':m.get('fixture',{}).get('matchId'),

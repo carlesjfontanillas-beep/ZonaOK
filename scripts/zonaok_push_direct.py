@@ -19,7 +19,7 @@ from zonaok_push_transport import safe_summary, URL
 from zonaok_push_incidents_transport import URL as INCIDENT_URL
 from zonaok_push_rfep import SEASON, events as he_events, identity, read_rows
 from zonaok_push_published import official_key
-from zonaok_push_outbox import GitStore, OutboxError, records, pending_ids, packet_for, confirmed
+from zonaok_push_outbox import GitStore, OutboxError, records, pending_ids, packet_for, confirmed, delivery_batches
 
 PAUSED = {"3571","3572","3573"}
 CAT = "zonaok-tots-partits.json"
@@ -109,9 +109,10 @@ def deliver_persisted(sport, batches):
             continue
         store=GitStore(lane)
         state=store.add(payload)
-        pending=pending_ids(state,only=ids,limit=4)
+        pending=pending_ids(state)
         if pending:
-            prepared.append((store,pending,packet_for(lane,state,pending),url))
+            chunk=next(delivery_batches(state,pending,max_total=8))
+            prepared.append((store,chunk,packet_for(lane,state,chunk),url))
     if not prepared:
         print("Direct Push: no new eligible payload",flush=True)
         return True

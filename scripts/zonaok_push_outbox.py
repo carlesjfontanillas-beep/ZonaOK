@@ -95,6 +95,52 @@ def pending_ids(state, only=None, limit=None):
     return [eid for eid, _ in rows[:limit]]
 
 
+def fixture_key(row):
+    import unicodedata
+    fixture = row.get("fixture") or {}
+    def norm(value):
+        return " ".join("".join(c for c in unicodedata.normalize("NFD",str(value or ""))
+                                if unicodedata.category(c)!="Mn").upper().split())
+    fields=tuple(norm(fixture.get(k)) for k in ("iso","time","competition","home","away"))
+    if all(fields):return ("fixture",*fields)
+    if fixture.get("matchId"):
+        return ("official",str(fixture.get("leagueId") or ""),str(fixture["matchId"]))
+    if fixture.get("internalId"):return ("internal",str(fixture["internalId"]))
+    return ("unknown",)
+
+
+def chronological_key(entry):
+    row=entry["row"]
+    event=(row.get("incidents") or [row])[0]
+    kind=event.get("event")
+    if kind=="start":return (-1,0,entry.get("seq",0))
+    if kind=="finish":return (99,0,entry.get("seq",0))
+    period=str(event.get("period","")).upper()
+    match=re.fullmatch(r"P?(\d+)",period)
+    clock=re.fullmatch(r"(\d+):(\d{2})",str(event.get("matchClock","")))
+    if match and clock and int(clock[2])<60:
+        return (int(match[1]),-(int(clock[1])*60+int(clock[2])),entry.get("seq",0))
+    return (98,0,entry.get("seq",0))
+
+
+def delivery_batches(state, ids, *, max_total=12):
+    """Two per fixture per request; first half before second, countdown order."""
+    from collections import deque
+    if max_total<1:raise ValueError("invalid batch size")
+    groups={}
+    for eid in ids:
+        groups.setdefault(fixture_key(state["items"][eid]["row"]),[]).append(eid)
+    groups={key:deque(sorted(values,key=lambda eid:chronological_key(state["items"][eid]))) for key,values in groups.items()}
+    while groups:
+        batch=[]
+        # Round-robin to preserve each game's order while combining games.
+        for _ in range(2):
+            for key,values in groups.items():
+                if values and len(batch)<max_total:batch.append(values.popleft())
+        yield batch
+        groups={key:values for key,values in groups.items() if values}
+
+
 def packet_for(lane, state, ids):
     rows = [state["items"][eid]["row"] for eid in ids]
     if lane.endswith("-events"):
@@ -228,7 +274,11 @@ def incidence_outcomes(report, ok, ids):
             and report.get("accepted", 0) + report.get("duplicates", 0) >= len(ids)):
         ack.update(ids)
     for failure in report.get("rejected", []):
-        if failure.get("http") == 400 and failure.get("response", {}).get("error") == "invalid_incident":
+        if failure.get("http") == 422 and failure.get("response", {}).get("error") == "incident_outside_window":
+            for m in failure.get("matches", []):
+                for e in m.get("events", []):
+                    if e.get("eventId") in ids:blocked[e["eventId"]]="incident_outside_window"
+        elif failure.get("http") == 400 and failure.get("response", {}).get("error") == "invalid_incident":
             events = [e for m in failure.get("matches", []) for e in m.get("events", [])]
             if len(events) == 1 and events[0].get("eventId") in ids:
                 blocked[events[0]["eventId"]] = "invalid_incident"
@@ -243,7 +293,7 @@ def oidc_token():
 
 
 def drain(store, payload, token_provider=oidc_token, event_sender=None, incident_sender=None,
-          budget_seconds=100, batch_size=4):
+          budget_seconds=100, batch_size=12):
     from zonaok_push_transport import deliver, send
     from zonaok_push_incidents_transport import transport, URL as INCIDENT_URL
     lane = store.lane
@@ -265,13 +315,14 @@ def drain(store, payload, token_provider=oidc_token, event_sender=None, incident
         return send(p,t,url=url,attempts=1,timeout_seconds=min(25,remaining))
     from zonaok_push_transport import URL
     all_ok=True
-    for offset in range(0,len(ids),batch_size):
+    processed=0
+    for chunk in delivery_batches(state,ids,max_total=batch_size):
         if deadline-time.monotonic()<12:
-            report["deferred"]+=len(ids)-offset
+            report["deferred"]+=len(ids)-processed
             report["stopped"]=True
             all_ok=False
             break
-        chunk=ids[offset:offset+batch_size]
+        processed+=len(chunk)
         packet=packet_for(lane,state,chunk)
         if incident:
             result,ok=transport(packet,token,sender=incident_sender or
@@ -301,7 +352,7 @@ def drain(store, payload, token_provider=oidc_token, event_sender=None, incident
             all_ok=False
         if stopped:
             report["stopped"]=True
-            report["deferred"]+=len(ids)-offset-len(chunk)
+            report["deferred"]+=len(ids)-processed
             break
     return report, all_ok and report["outbox"]["pending"]==0 and report["outbox"]["blocked"]==0
 
