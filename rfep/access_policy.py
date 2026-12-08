@@ -11,6 +11,8 @@ HOSTS={"www.hockeypatines.fep.es","hockeypatines.fep.es"}
 STATIC_TYPES={
     "image":{".png",".jpg",".jpeg",".gif",".svg",".webp",".ico",".avif"},
     "font":{".woff",".woff2",".ttf",".otf"},
+    "script":{".js",".mjs"},
+    "stylesheet":{".css"},
 }
 
 def classify_failure(url, status, resource_type):
@@ -24,6 +26,7 @@ def classify_failure(url, status, resource_type):
     ext=PurePosixPath(parsed.path).suffix.lower()
     # Do not log full URLs, query strings, tokens or response bodies.
     detail={"host":host,"status":status,"resourceType":kind,"extension":ext[:12]}
+    # 403s on static assets must not pause validated captures or the task queue.
     ancillary=(status==403 and ext in STATIC_TYPES.get(kind,set()))
     return ("ancillary" if ancillary else "blocking",detail)
 
