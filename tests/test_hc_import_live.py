@@ -11,4 +11,53 @@ class PilotTests(unittest.TestCase):
     def test_state_only_sidebar_not_territory(self):
         from zonaok_fecapa_unificat import sidebar_capture
         self.assertEqual(sidebar_capture({'seasonText':'2026/2027','counts':{'exported':1},'rows':[{'competition':'OK LIGA MASCULINA'}]}),([], 'unverified_or_empty'))
+
+import os, sys, tempfile, time, types, unittest
+from pathlib import Path
+from unittest.mock import patch
+import zonaok_hc_import_live as h
+
+class IdpBudgetTests(unittest.TestCase):
+    def fixture(self, *, count, failure):
+        run=[]
+        def py(name, op, *args, deadline, **kwargs):
+            run.append((name,op,deadline))
+            if '--output' in args: out=args[args.index('--output')+1]
+            if name=='zonaok_live_idp.py' and op=='select': h.save(out,{'matches':[{},{}]})
+            if name=='zonaok_live_idp.py' and op=='collect': raise h.StageError(failure)
+            if op=='candidates': h.save(out,{'matches':[{}]*count})
+            if op=='capture': h.save(out,{'matches':[{'fixture':{},'incidents':[{}]}]*count})
+        loader=types.SimpleNamespace(document=lambda r:{'rows':r},merge=lambda a,b:a,verified_saved_url=lambda r:False,LEAGUES={})
+        match=types.SimpleNamespace(norm=lambda x:x)
+        return run,py,{'zonaok_live_idp':loader,'zonaok_push_live_incidents':match}
+
+    def test_timeout_preserves_budget_for_known_match(self):
+        run,py,mods=self.fixture(count=1,failure='time_limit: xvfb-run')
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(sys.modules,mods), patch.object(h,'py',py):
+            end=time.monotonic()+80
+            out=h.stage('incidencies',Path(tmp),end)
+        self.assertEqual(out['capturedMatches'],1)
+        self.assertTrue(out['partial'])
+        self.assertTrue(out['idpLookupDeferred'])
+        self.assertEqual(run[1][2],end-35)
+        self.assertEqual(run[3][2],end)
+
+    def test_timeout_does_not_fake_fresh_incidences_and_keeps_due_results(self):
+        run,py,mods=self.fixture(count=0,failure='time_limit: xvfb-run')
+        real_stage=h.stage
+        def stage(kind,work,deadline):
+            if kind=='directe':return {'captureRows':1}
+            return real_stage(kind,work,deadline)
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(sys.modules,mods), patch.dict(os.environ,{'ZONAOK_URGENT_LIVE':'1'}), patch.object(h,'py',py), patch.object(h,'git'), patch.object(h,'clean_snapshot'), patch.object(h,'stage',stage), patch.object(h,'REPORT',Path(tmp)/'report'), patch.object(h,'read',side_effect=lambda p:__import__('json').loads(Path(p).read_text()) if Path(p).exists() else {}), patch.object(h,'schedule',return_value=({'directe':True,'incidencies':True},{})), patch.object(sys,'argv',['import','--mode','tick']):
+            h.main()
+            report=h.read(h.REPORT)
+        self.assertEqual([(x['kind'],x['status']) for x in report['results']],[('incidencies','skipped'),('directe','verified')])
+        self.assertEqual(report['results'][0]['unresolvedIds'],2)
+
+    def test_other_errors_never_swallowed(self):
+        _,py,mods=self.fixture(count=1,failure='return_code_3: xvfb-run')
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(sys.modules,mods), patch.object(h,'py',py):
+            with self.assertRaisesRegex(h.StageError,'return_code_3'):
+                h.stage('incidencies',Path(tmp),time.monotonic()+80)
+
 if __name__=='__main__':unittest.main()
