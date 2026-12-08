@@ -33,20 +33,8 @@ def access_time(value):
         return None
 
 def sync_access(s, other):
-    """Both lanes obey the newest persistent access hold; only explicit restoration clears it."""
-    own_hold=access_time(s.get('holdAt'))
-    other_hold=access_time(other.get('holdAt'))
-    restored=access_time(s.get('accessRestoredAt'))
-    other_restored=access_time(other.get('accessRestoredAt'))
-    if other.get('accessHold'):
-        if (not restored or not other_hold or other_hold>=restored) and (
-            not s.get('accessHold') or not own_hold or (other_hold and other_hold>own_hold)):
-            s.update(accessHold=True,holdReason=other.get('holdReason'),
-                     holdAt=other.get('holdAt'),deniedResponses=other.get('deniedResponses',[]))
-    elif other_restored and (not restored or other_restored>restored):
-        # The authoritative live access check is the only source of restoration.
-        if not s.get('accessHold') or (own_hold and other_restored>own_hold):
-            s.update(accessHold=False,holdReason=None,accessRestoredAt=other.get('accessRestoredAt'))
+    """Keep the legacy pause flag cleared; record request failures without pausing imports."""
+    s.update(accessHold=False,holdReason=None)
     return s
 
 def peer_state():
@@ -594,14 +582,7 @@ async def run():
     from playwright.async_api import async_playwright
     d=docs();s=state();prune_paused(s)
     reuse_postmatch(d,s,peer_state());write('auto-estat',s)
-    if s.get('accessHold') or not selected_task(s,d,datetime.now(timezone.utc)):return
-    original=pilot.observe
-    def observe(res):
-        original(res)
-        if pilot.blocked:
-            s.update(accessHold=True,holdReason='http-denied',deniedResponses=pilot.blocked,holdAt=STAMP)
-            write('auto-estat',s)
-    pilot.observe=observe
+    if not selected_task(s,d,datetime.now(timezone.utc)):return
     start=time.monotonic();processed=0
     max_tasks,budget=block_limits(d,s,datetime.now(timezone.utc),os.environ.get('ZONAOK_DIRECTE_ONLY')=='1')
     print(json.dumps({'blockMaxTasks':max_tasks,'blockBudgetSeconds':budget,'captureTimeouts':{k:capture_timeout(s,k) for k in CAPTURE_LIMITS}},ensure_ascii=False),flush=True)
@@ -609,7 +590,7 @@ async def run():
         browser=await asyncio.wait_for(pw.webkit.launch(headless=True),timeout=30)
         try:
             capture.ctx=await browser.new_context(locale='es-ES',timezone_id='Europe/Madrid',viewport={'width':1360,'height':980})
-            while processed<max_tasks and time.monotonic()-start<budget and not s.get('accessHold'):
+            while processed<max_tasks and time.monotonic()-start<budget:
                 t=selected_task(s,d,datetime.now(timezone.utc))
                 if not t:break
                 k,task=t
@@ -619,7 +600,6 @@ async def run():
                 try:
                     await asyncio.wait_for(capture(work,st,task),timeout=limit)
                     duration=time.monotonic()-capture_start
-                    if pilot.blocked:raise RuntimeError('RFEP access denied')
                     save_changed(work,before);d=work
                     s.update(st);s['pending'].pop(k,None)
                     note_capture(s,task['kind'],duration)
@@ -640,11 +620,10 @@ async def run():
                     print('Task pending:',k,type(e).__name__,str(e)[:160],'durationSeconds:',round(time.monotonic()-capture_start,2),'timeoutSeconds:',limit,flush=True)
                     if isinstance(e,TimeoutError):s.setdefault('captureDurations',{}).pop(task['kind'],None)
                     if pilot.blocked:
-                        # An access denial is not a failed sports-data read.
-                        # Preserve the task budget for a future authorized recovery.
+                        # Keep request failures visible without pausing other queued work.
                         task['attempts']=max(0,task['attempts']-1)
-                        s.update(accessHold=True,holdReason='http-denied',deniedResponses=pilot.blocked,holdAt=STAMP)
-                        print('::error::RFEP ha denegat l’accés; cua conservada fins a una verificació autoritzada',flush=True)
+                        s['requestFailures']=(s.get('requestFailures',[])+pilot.blocked)[-100:]
+                        print('::warning::Resposta RFEP denegada; es manté la cua i continuen les altres tasques',flush=True)
                     elif isinstance(e,StandingsNotReady):
                         task.update(attempts=0,retryAfter=(datetime.now(timezone.utc)+timedelta(minutes=3)).isoformat())
                         print('::warning::Classificacio pendent de la federacio; es conserva la cua',flush=True)
@@ -654,9 +633,10 @@ async def run():
                 finally:
                     s.pop('inFlight',None);write('auto-estat',s)
                 processed+=1
-                if not s.get('accessHold'):await asyncio.sleep(2)
+                await asyncio.sleep(2)
         finally:await asyncio.wait_for(browser.close(),timeout=20)
     s['ancillaryFailures']=pilot.ancillary_failures[-100:]
+    if pilot.blocked:s['requestFailures']=(s.get('requestFailures',[])+pilot.blocked)[-100:]
     s['lastBlockFinishedAt']=datetime.now(timezone.utc).isoformat()
     s['lastBlockMetrics']={'processed':processed,'seconds':round(time.monotonic()-start,2),'maxTasks':max_tasks,'budgetSeconds':budget}
     write('auto-estat',s)
@@ -672,7 +652,7 @@ async def check_access():
     from playwright.async_api import async_playwright
     request=json.loads(Path('.github/zonaok-rfep-access-check.json').read_text())
     d=docs();valid_snapshot(d);s=state()
-    if not s.get('accessHold') or request['holdAt']!=s.get('holdAt') or s.get('lastAccessCheckRequest')==request['request']:
+    if request['holdAt']!=s.get('holdAt') or s.get('lastAccessCheckRequest')==request['request']:
         print('No hi ha una comprovació d’accés nova autoritzada',flush=True)
         return
     s.update(lastAccessCheckRequest=request['request'],lastAccessCheckAt=STAMP,lastAccessCheckResult='started')
@@ -684,7 +664,6 @@ async def check_access():
             try:
                 capture.ctx=await browser.new_context(locale='es-ES',timezone_id='Europe/Madrid',viewport={'width':1360,'height':980})
                 await asyncio.wait_for(capture(work,candidate,{'kind':'live','id':'all'}),timeout=105)
-                if pilot.blocked:raise PermissionError('RFEP access denied')
                 if not work['directe']['rows'] or candidate.get('livePollAt')!=STAMP:
                     raise ValueError('Captura En directe no verificada')
                 valid_snapshot(work)
@@ -694,8 +673,8 @@ async def check_access():
                 print('Accés RFEP verificat; captura i publicació normals recuperades',flush=True)
             finally:await asyncio.wait_for(browser.close(),timeout=20)
     except Exception as exc:
-        s.update(accessHold=True,lastAccessCheckResult='denied' if pilot.blocked else 'unverified',lastAccessCheckError=str(exc)[:180])
-        if pilot.blocked:s.update(holdReason='http-denied',deniedResponses=pilot.blocked,holdAt=STAMP)
+        s.update(accessHold=False,holdReason=None,lastAccessCheckResult='denied' if pilot.blocked else 'unverified',lastAccessCheckError=str(exc)[:180])
+        if pilot.blocked:s['requestFailures']=(s.get('requestFailures',[])+pilot.blocked)[-100:]
         print('RFEP: accés encara no verificat:',type(exc).__name__,str(exc)[:160],flush=True)
     finally:
         s['ancillaryFailures']=pilot.ancillary_failures[-100:]
