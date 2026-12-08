@@ -16,7 +16,7 @@ concurrency:
 jobs:
   recuperar:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
         with:
@@ -57,3 +57,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/zonaok_match_cycle.py coordinate
+      - name: Reactivar el coordinador si correspon dins la finestra
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/zonaok_match_cycle.py heartbeat
