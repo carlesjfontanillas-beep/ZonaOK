@@ -24,14 +24,23 @@ def send(payload,token,url=URL,attempts=3,timeout_seconds=30):
         path=Path(tmp)/'batch.json'
         path.write_text(json.dumps(payload,ensure_ascii=False))
         for attempt in range(attempts):
+            started=time.monotonic()
             try:
-                r=subprocess.run(['curl','--silent','--show-error','--max-time',str(timeout_seconds),'--request','POST','--header','Content-Type: application/json','--header','@-','--data-binary','@'+str(path),'--write-out','\n%{http_code}',url],input=('Authorization: Bearer '+token+'\n').encode(),capture_output=True,timeout=timeout_seconds+5)
+                r=subprocess.run(['curl','--silent','--show-error','--connect-timeout','8','--max-time',str(timeout_seconds),'--request','POST','--header','Content-Type: application/json','--header','@-','--data-binary','@'+str(path),'--write-out','\n%{http_code}',url],input=('Authorization: Bearer '+token+'\n').encode(),capture_output=True,timeout=timeout_seconds+5)
                 body,sep,code=r.stdout.rpartition(b'\n')
                 status=int(code) if sep and code.isdigit() else 0
                 summary=safe_summary(body) if status else {'error':'network_failure'}
+                if not status or r.returncode:
+                    summary.update(curlExit=r.returncode,elapsedSeconds=round(time.monotonic()-started,2))
+                    if r.returncode==28:summary['reason']='curl_timeout'
+                    elif r.returncode==6:summary['reason']='dns_failure'
+                    elif r.returncode==7:summary['reason']='connect_failure'
+                    elif r.returncode in (35,60):summary['reason']='tls_failure'
                 if status and status!=429 and status<500:return status,summary
-            except (OSError,subprocess.TimeoutExpired):
-                status=0;summary={'error':'network_failure'}
+            except subprocess.TimeoutExpired:
+                status=0;summary={'error':'network_failure','reason':'process_timeout','elapsedSeconds':round(time.monotonic()-started,2)}
+            except OSError:
+                status=0;summary={'error':'network_failure','reason':'curl_unavailable'}
             if attempt<attempts-1:time.sleep(2**attempt)
         return status,summary
 

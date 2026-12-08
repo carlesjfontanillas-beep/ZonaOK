@@ -38,6 +38,28 @@ class DurablePushTests(unittest.TestCase):
         self.assertTrue(ok)
         self.assertEqual(report["outbox"]["pending"],0)
         q.drain(s,events(A),lambda:self.fail("duplicate should not authenticate"))
+    def test_small_incidence_batches_checkpoint_before_outage(self):
+        ids=[format(i,"064x") for i in range(1,10)]
+        s=MemoryStore("hc-incidents")
+        calls=[]
+        def sender(p,t):
+            got=[e["eventId"] for m in p["matches"] for e in m["incidents"]]
+            calls.append(got)
+            if len(calls)==2:return 0,{"error":"network_failure","reason":"curl_timeout"}
+            return 200,{"ok":True,"accepted":len(got)}
+        r,ok=q.drain(s,incidents(*ids),lambda:"fake",incident_sender=sender)
+        self.assertFalse(ok)
+        self.assertEqual(calls,[ids[:4],ids[4:8]])
+        self.assertEqual(q.counts(s.state),{"pending":5,"blocked":0,"done":4})
+        calls.clear()
+        def recovered(p,t):
+            got=[e["eventId"] for m in p["matches"] for e in m["incidents"]]
+            calls.append(got)
+            return 200,{"ok":True,"accepted":len(got)}
+        r,ok=q.drain(s,incidents(),lambda:"fake",incident_sender=recovered)
+        self.assertTrue(ok)
+        self.assertEqual(calls,[ids[4:8],ids[8:]])
+        self.assertEqual(q.counts(s.state)["done"],9)
     def test_persist_before_auth_failure(self):
         s=MemoryStore("hc-events")
         def fail():raise OSError("no OIDC")

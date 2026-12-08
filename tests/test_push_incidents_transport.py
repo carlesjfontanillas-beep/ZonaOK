@@ -16,6 +16,7 @@ class IncidentTransportTests(unittest.TestCase):
         self.assertFalse(ok)
         self.assertEqual(accepted,['a','c'])
         self.assertEqual(r['accepted'],2)
+        self.assertEqual(r['acknowledgedIds'],['a','c'])
         self.assertEqual(r['rejected'][0]['matches'][0]['events'][0]['eventId'],'b')
     def test_no_split_on_denial(self):
         r,ok=transport(self.packet(),'test',lambda p,t:(403,{'error':'forbidden'}))

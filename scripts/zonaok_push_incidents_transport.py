@@ -9,7 +9,7 @@ URL='https://zonaok-push.carles-j-fontanillas.workers.dev/sports-incidents'
 def transport(packet,token,sender=None,max_requests=24):
     if sender is None:
         sender=lambda payload,auth:send(payload,auth,url=URL)
-    report={'requests':0,'accepted':0,'duplicates':0,'rejected':[],'deferred':0,'stopped':False}
+    report={'requests':0,'accepted':0,'duplicates':0,'rejected':[],'deferred':0,'stopped':False,'acknowledgedIds':[]}
     def send_part(matches):
         size=sum(len(m.get('incidents',[])) for m in matches)
         if report['stopped'] or report['requests']>=max_requests:
@@ -20,7 +20,11 @@ def transport(packet,token,sender=None,max_requests=24):
         if 200<=status<300 and result.get('ok') is True and not result.get('pending',0) and not result.get('failed',0):
             for k in ('accepted','duplicates'):
                 if type(result.get(k)) is int:report[k]+=result[k]
-            return True
+            if result.get('accepted',0)+result.get('duplicates',0)==size:
+                report['acknowledgedIds'].extend(e.get('eventId') for m in matches for e in m.get('incidents',[]))
+                return True
+            # A bare OK is not proof every incident was accepted.
+            report['stopped']=True
         if status==400 and result.get('error')=='invalid_incident':
             # Split by fixture first, then by incident. Preserve actual IDs
             # and metadata so the Worker's deduplication remains effective.

@@ -6,7 +6,7 @@ on:
     - cron: '*/5 * * * *'
   push:
     branches: [main]
-    paths: ['.github/workflows/zonaok-push-events.yml', 'scripts/zonaok_push_transport.py', 'scripts/zonaok_push_outbox.py', 'scripts/zonaok_push_direct.py', 'tests/test_push_transport.py', 'tests/test_push_outbox.py']
+    paths: ['.github/workflows/zonaok-push-events.yml', 'scripts/zonaok_push_transport.py', 'scripts/zonaok_push_outbox.py', 'scripts/zonaok_push_direct.py', 'tests/test_push_transport.py', 'tests/test_push_outbox.py', 'scripts/zonaok_push_incidents_transport.py', 'tests/test_push_incidents_transport.py']
   workflow_dispatch:
     inputs:
       test_scenario:
@@ -19,6 +19,7 @@ on:
           - production
           - agenda_changes
           - scheduled_now
+          - outbox_recovery
           - semireal_barca_voltrega
         default: empty
       before_sha:
@@ -78,6 +79,46 @@ jobs:
               assert observed.get("storageVerifiedAt")
               print(lane, counts(observed), "storage verified", flush=True)
           PY
+  recuperar-cua-push:
+    if: ${{ always() && !cancelled() && ((github.event_name == 'push' && contains(github.event.head_commit.message, '[recuperar-cua-push]') && needs.validar-canvis.result == 'success') || (github.event_name == 'workflow_dispatch' && inputs.test_scenario == 'outbox_recovery')) }}
+    needs: validar-canvis
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [hc-events, hc-incidents, he-events, he-incidents]
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONPATH: scripts
+      LANE: ${{ matrix.lane }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recuperar exclusivament avisos persistents, sense consultar federacions
+        run: |
+          python - <<'PY'
+          import json,os
+          from zonaok_push_outbox import SEASON
+          incident=os.environ['LANE'].endswith('-incidents')
+          p={'schema':'zonaok-push-live-incidents-v1' if incident else 'zonaok-push-event-batch-v1','season':SEASON,'matches' if incident else 'events':[]}
+          json.dump(p,open('outbox-recovery-empty.json','w'))
+          PY
+          python scripts/zonaok_push_outbox.py "$LANE" outbox-recovery-empty.json --budget-seconds 190
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: zonaok-outbox-recovery-${{ matrix.lane }}
+          if-no-files-found: warn
+          path: |
+            push-transport-report.json
+            push-incidents-transport-report.json
+
   recuperar-nacional-avui:
     if: github.event_name == 'push' && contains(github.event.head_commit.message, '[recuperar-nacional-20261208]')
     needs: validar-canvis
@@ -192,7 +233,7 @@ jobs:
             push-incidents-transport-report.json
 
   schedule-gate:
-    if: github.event_name != 'push' && inputs.test_scenario != 'agenda_changes'
+    if: github.event_name != 'push' && inputs.test_scenario != 'agenda_changes' && inputs.test_scenario != 'outbox_recovery'
     runs-on: ubuntu-latest
     timeout-minutes: 2
     outputs:
@@ -482,7 +523,7 @@ jobs:
           from pathlib import Path
           d=json.loads(Path('push-live-incidents.json').read_text(encoding='utf-8'))
           for m in d.get('matches',[]):
-              m['incidents']=[e for e in m.get('incidents',[]) if e.get('event') in {"goal","card","directFoul"}]
+              m['incidents']=[e for e in m.get('incidents',[]) if e.get('event') in {"goal","card","directFoul","penalty"}]
           Path('push-live-notify.json').write_text(json.dumps(d,ensure_ascii=False),encoding='utf-8')
           PY
           if [[ "$ZONAOK_PUSH_PRODUCTION" == true ]]; then

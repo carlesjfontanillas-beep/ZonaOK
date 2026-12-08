@@ -109,7 +109,7 @@ def deliver_persisted(sport, batches):
             continue
         store=GitStore(lane)
         state=store.add(payload)
-        pending=pending_ids(state,only=ids)
+        pending=pending_ids(state,only=ids,limit=4)
         if pending:
             prepared.append((store,pending,packet_for(lane,state,pending),url))
     if not prepared:
@@ -122,7 +122,7 @@ def deliver_persisted(sport, batches):
         if sent:
             store.resolve(set(ids),{})
         ok=sent and ok
-    return ok
+    return ok and all(not pending_ids(store.load()[0]) for store,_,_,_ in prepared)
 
 def main():
     parser=argparse.ArgumentParser()

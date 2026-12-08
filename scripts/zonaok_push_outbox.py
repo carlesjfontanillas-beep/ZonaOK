@@ -222,7 +222,7 @@ def event_outcomes(report, ok, ids):
 
 
 def incidence_outcomes(report, ok, ids):
-    ack = set()
+    ack = set(report.get("acknowledgedIds", [])) & set(ids)
     blocked = {}
     if (ok and not report.get("deferred") and not report.get("rejected")
             and report.get("accepted", 0) + report.get("duplicates", 0) >= len(ids)):
@@ -242,47 +242,80 @@ def oidc_token():
         return json.load(response)["value"]
 
 
-def drain(store, payload, token_provider=oidc_token, event_sender=None, incident_sender=None):
+def drain(store, payload, token_provider=oidc_token, event_sender=None, incident_sender=None,
+          budget_seconds=100, batch_size=4):
     from zonaok_push_transport import deliver, send
     from zonaok_push_incidents_transport import transport, URL as INCIDENT_URL
     lane = store.lane
     incident = lane.endswith("-incidents")
     state = store.add(payload)  # Durable before obtaining OIDC or sending.
     ids = pending_ids(state, limit=40 if incident else 12)
+    report = {"requests": 0, "accepted": 0, "duplicates": 0, "rejected": [],
+              "deferred": 0, "stopped": False, "batches": [],
+              "outbox": counts(state), "outboxAttempted": 0,
+              "outboxAcknowledged": 0, "outboxBlockedNew": 0}
     if not ids:
-        report = {"requests": 0, "accepted": 0, "duplicates": 0, "rejected": [], "deferred": 0,
-                  "outbox": counts(state)}
         return report, True
-    token = token_provider()
-    batch = packet_for(lane, state, ids)
-    if incident:
-        report, ok = transport(batch, token, sender=incident_sender or
-                               (lambda p, t: send(p, t, url=INCIDENT_URL, attempts=1, timeout_seconds=12)),
-                               max_requests=8)
-        ack, blocked = incidence_outcomes(report, ok, ids)
-    else:
-        report, ok = deliver(batch, token, sender=event_sender or
-                             (lambda p, t: send(p, t, attempts=1, timeout_seconds=12)))
-        ack, blocked = event_outcomes(report, ok, ids)
-    state = store.resolve(ack, blocked)
-    report["outbox"] = counts(state)
-    report["outboxAttempted"] = len(ids)
-    report["outboxAcknowledged"] = len(ack)
-    report["outboxBlockedNew"] = len(blocked)
-    if blocked:
-        print("::warning::Push outbox: invalid payload isolated, requires operator review", flush=True)
-    return report, ok and len(ack) == len(ids)
+    deadline=time.monotonic()+budget_seconds
+    token=token_provider()
+    def bounded_send(p,t,url):
+        remaining=int(deadline-time.monotonic())-8
+        if remaining<3:
+            return 0,{"error":"network_failure","reason":"outbox_budget_deferred"}
+        return send(p,t,url=url,attempts=1,timeout_seconds=min(25,remaining))
+    from zonaok_push_transport import URL
+    all_ok=True
+    for offset in range(0,len(ids),batch_size):
+        if deadline-time.monotonic()<12:
+            report["deferred"]+=len(ids)-offset
+            report["stopped"]=True
+            all_ok=False
+            break
+        chunk=ids[offset:offset+batch_size]
+        packet=packet_for(lane,state,chunk)
+        if incident:
+            result,ok=transport(packet,token,sender=incident_sender or
+                (lambda p,t:bounded_send(p,t,INCIDENT_URL)),max_requests=7)
+            ack,blocked=incidence_outcomes(result,ok,chunk)
+            stopped=result.get("stopped",False)
+        else:
+            result,ok=deliver(packet,token,sender=event_sender or
+                (lambda p,t:bounded_send(p,t,URL)))
+            ack,blocked=event_outcomes(result,ok,chunk)
+            stopped=(not ok and result.get("http")!=400 and not result.get("individual"))
+        # Persist acknowledgements independently for each batch, before the next request.
+        state=store.resolve(ack,blocked)
+        report["batches"].append(result)
+        report["requests"]+=result.get("requests",1+len(result.get("individual",[])))
+        report["accepted"]+=result.get("accepted",result.get("response",{}).get("accepted",0))
+        report["duplicates"]+=result.get("duplicates",result.get("response",{}).get("duplicates",0))
+        report["rejected"].extend(result.get("rejected",[]))
+        report["deferred"]+=result.get("deferred",0)
+        report["outboxAttempted"]+=len(chunk)
+        report["outboxAcknowledged"]+=len(ack)
+        report["outboxBlockedNew"]+=len(blocked)
+        report["outbox"]=counts(state)
+        if blocked:
+            print("::warning::Push outbox: invalid payload isolated, requires operator review",flush=True)
+        if not ok or len(ack)!=len(chunk):
+            all_ok=False
+        if stopped:
+            report["stopped"]=True
+            report["deferred"]+=len(ids)-offset-len(chunk)
+            break
+    return report, all_ok and report["outbox"]["pending"]==0 and report["outbox"]["blocked"]==0
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("lane", choices=LANES)
     parser.add_argument("payload", type=Path)
+    parser.add_argument("--budget-seconds",type=int,default=100,choices=range(20,201),metavar="20-200")
     args = parser.parse_args()
     report_path = Path("push-incidents-transport-report.json" if args.lane.endswith("-incidents") else "push-transport-report.json")
     try:
         payload = json.loads(args.payload.read_text(encoding="utf-8"))
-        report, ok = drain(GitStore(args.lane), payload)
+        report, ok = drain(GitStore(args.lane), payload,budget_seconds=args.budget_seconds)
     except (OutboxError, OSError, ValueError, KeyError) as exc:
         # Never log credentials, request bodies or subscriber records.
         report, ok = {"outboxError": str(exc) if isinstance(exc, OutboxError) else type(exc).__name__}, False

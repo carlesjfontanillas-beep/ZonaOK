@@ -23,6 +23,16 @@ class TransportTest(unittest.TestCase):
         self.assertTrue(ok)
         self.assertEqual(calls,[['a','b'],['a'],['b']])
         self.assertEqual(r['rejected'],[])
+    def test_curl_timeout_has_safe_diagnostics(self):
+        from unittest.mock import patch
+        from types import SimpleNamespace
+        from zonaok_push_transport import send
+        with patch("zonaok_push_transport.subprocess.run",return_value=SimpleNamespace(stdout=b"\\n000",returncode=28,stderr=b"secret")):
+            status,r=send({"events":[]},"secret",attempts=1,timeout_seconds=25)
+        self.assertEqual(status,0)
+        self.assertEqual(r["reason"],"curl_timeout")
+        self.assertEqual(r["curlExit"],28)
+        self.assertNotIn("secret",str(r))
     def test_no_sensitive_response(self):
         self.assertEqual(safe_summary('{"ok":true,"accepted":2,"token":"secret","endpoint":"https://private","error":"private data here"}'),{'ok':True,'accepted':2})
     def test_empty_batch_is_not_delivery(self):
