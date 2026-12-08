@@ -1,11 +1,112 @@
 {
   "schema": "zonaok-push-plan-v1",
   "season": "2026/2027",
-  "from": "2026-12-07T08:00:00+01:00",
-  "until": "2026-12-08T08:00:00+01:00",
+  "from": "2026-12-08T08:00:00+01:00",
+  "until": "2026-12-09T08:00:00+01:00",
   "agendaCapturedAt": "2026-12-07T08:15:23Z",
-  "eventCount": 0,
-  "scheduledCount": 0,
-  "liveConfirmationCount": 0,
-  "events": []
+  "eventCount": 5,
+  "scheduledCount": 3,
+  "liveConfirmationCount": 2,
+  "events": [
+    {
+      "eventId": "0c054754cd1e5ce569ab5da6e460fe8dffd1816992b1180407870541e8180952",
+      "event": "start",
+      "mode": "scheduled",
+      "scheduledAt": "2026-12-08T15:45:00+01:00",
+      "fixture": {
+        "iso": "2026-12-08",
+        "time": "15:45",
+        "competition": "ALEVÍ OR 10",
+        "home": "CE ARENYS DE MUNT C",
+        "away": "REUS DEPORTIU C C",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": "",
+        "category": "ALEVÍ OR 10",
+        "group": ""
+      }
+    },
+    {
+      "eventId": "9442db1a9089d89fd9cd538aa19e43c1368d76c8a53f7764e5b0224f8d3e0f84",
+      "event": "start",
+      "mode": "scheduled",
+      "scheduledAt": "2026-12-08T17:00:00+01:00",
+      "fixture": {
+        "iso": "2026-12-08",
+        "time": "17:00",
+        "competition": "INFANTIL OR 6",
+        "home": "CE ARENYS DE MUNT A",
+        "away": "CP CONGRÉS C",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": "",
+        "category": "INFANTIL OR 6",
+        "group": ""
+      }
+    },
+    {
+      "eventId": "2bca2c4eef30ef546b015ae4c4592af1d23831a3031012f8c996e97a8eb98df3",
+      "event": "start",
+      "mode": "live_confirmation",
+      "scheduledAt": "2026-12-08T18:00:00+01:00",
+      "fixture": {
+        "iso": "2026-12-08",
+        "time": "18:00",
+        "competition": "NACIONAL CATALANA MASCULINA",
+        "home": "IGUALADA HC",
+        "away": "CE ARENYS DE MUNT SOLARTRADEX",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": "",
+        "category": "NACIONAL CATALANA MASCULINA",
+        "group": ""
+      }
+    },
+    {
+      "eventId": "4c2640ca46a51d50aff3a5791bcae57814c290098506010041ddc48a9b35634c",
+      "event": "start",
+      "mode": "live_confirmation",
+      "scheduledAt": "2026-12-08T18:00:00+01:00",
+      "fixture": {
+        "iso": "2026-12-08",
+        "time": "18:00",
+        "competition": "NACIONAL CATALANA MASCULINA",
+        "home": "CLUB PATÍ BELL-LLOC",
+        "away": "CH CALDES RECAM LÀSER",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": "",
+        "category": "NACIONAL CATALANA MASCULINA",
+        "group": ""
+      }
+    },
+    {
+      "eventId": "e6465386c5066b053afb626341797a1fca377e4eca2ae04f9731ce47cf4409cd",
+      "event": "start",
+      "mode": "scheduled",
+      "scheduledAt": "2026-12-08T18:15:00+01:00",
+      "fixture": {
+        "iso": "2026-12-08",
+        "time": "18:15",
+        "competition": "ALEVÍ OR 5",
+        "home": "CE ARENYS DE MUNT A",
+        "away": "ROTOTANK BIGUES I RIELLS",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": "",
+        "category": "ALEVÍ OR 5",
+        "group": ""
+      }
+    }
+  ]
 }
