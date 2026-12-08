@@ -2,6 +2,8 @@ name: ZonaOK - Push HC i HE
 run-name: ${{ (github.event_name == 'schedule' || github.event_name == 'push') && 'ZonaOK Push agenda recovery' || format('ZonaOK Push {0} {1} {2} {3}', inputs.test_scenario, inputs.event_source, inputs.before_sha, inputs.after_sha) }}
 
 on:
+  schedule:
+    - cron: '*/5 * * * *'
   push:
     branches: [main]
     paths: ['.github/workflows/zonaok-push-events.yml']
@@ -68,7 +70,7 @@ jobs:
       - name: Revalidar la finestra HC
         id: gate
         env:
-          MATCH_CYCLE_ONLY: ${{ inputs.match_cycle_only || false }}
+          MATCH_CYCLE_ONLY: ${{ github.event_name == 'schedule' || inputs.match_cycle_only || false }}
         run: |
           if [[ "$MATCH_CYCLE_ONLY" == true ]]; then
             python scripts/zonaok_match_cycle.py window --sport hc
@@ -77,9 +79,9 @@ jobs:
           fi
       - name: Revalidar la finestra HE
         id: gate_he
-        if: ${{ always() && !cancelled() && (inputs.test_scenario == 'scheduled_now' || (inputs.test_scenario == 'production' && inputs.event_source == 'directe')) }}
+        if: ${{ always() && !cancelled() && (github.event_name == 'schedule' || inputs.test_scenario == 'scheduled_now' || (inputs.test_scenario == 'production' && inputs.event_source == 'directe')) }}
         env:
-          MATCH_CYCLE_ONLY: ${{ inputs.match_cycle_only || false }}
+          MATCH_CYCLE_ONLY: ${{ github.event_name == 'schedule' || inputs.match_cycle_only || false }}
         run: |
           if [[ "$MATCH_CYCLE_ONLY" == true ]]; then
             python scripts/zonaok_match_cycle.py window --sport he --published-only

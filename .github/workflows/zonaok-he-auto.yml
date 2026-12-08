@@ -1,6 +1,8 @@
 name: "ZonaOK - HE Import Live"
 run-name: ZonaOK - HE Import Live
 on:
+  schedule:
+    - cron: '8,18,28,38,48,58 * * * *'
   push:
     branches: [main]
     paths:
@@ -97,9 +99,7 @@ jobs:
           fi
           if [[ "$MATCH_CYCLE_ONLY" == true ]]; then
             window="$(mktemp)"
-            fallback=()
-            if [[ "$EVENT" == schedule ]]; then fallback+=(--scheduled-fallback); fi
-            GITHUB_OUTPUT="$window" python scripts/zonaok_match_cycle.py window --sport he "${fallback[@]}"
+            GITHUB_OUTPUT="$window" python scripts/zonaok_match_cycle.py window --sport he
             if ! grep -Fxq 'run=true' "$window"; then
               echo 'run=false' >> "$GITHUB_OUTPUT"
               exit 0

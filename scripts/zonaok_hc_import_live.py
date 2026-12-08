@@ -21,7 +21,7 @@ FILES={
  'actes':COMMON+['imports/actes-live-state.json','imports/jugadors-master.json.gz','imports/jugadors-maintenance-state.json'],
  'classificacions':['zonaok-classificacions.json','zonaok-equivalencies-equips.json'],
 }
-BOUNDS={'directe':(150,240),'incidencies':(80,180),'actes':(150,270),'classificacions':(80,180)}
+BOUNDS={'directe':(150,240),'incidencies':(120,180),'actes':(150,270),'classificacions':(80,180)}
 def utc():return datetime.now(timezone.utc)
 def read(p):return json.loads(Path(p).read_text(encoding='utf-8'))
 def save(p,obj):
@@ -120,7 +120,7 @@ def stage(kind,work,deadline):
         if unresolved:
             # A missing ID is optional work. Reserve the rest of the stage
             # for known matches and leave unverified IDs for a later tick.
-            lookup_end = deadline - 35
+            lookup_end = deadline - 60
             if lookup_end - time.monotonic() < 5:
                 lookup_deferred = True
             else:
@@ -141,7 +141,7 @@ def stage(kind,work,deadline):
         if not count and not verified.exists():return {'skipped':'no_nacional_candidates'}
         if not count:return {'candidates':0,'capturedMatches':0,'incidents':0}
         # Read official pages and merge only validated incidents; never send test push.
-        py('zonaok_push_live_incidents.py','capture','--input',selection,'--output',packet,deadline=deadline,web=True)
+        py('zonaok_push_live_incidents.py','capture','--input',selection,'--output',packet,deadline=deadline-10,web=True)
         d=read(packet)
         rows=[m['fixture'] for m in d.get('matches',[]) if m.get('observedAt') and verified_saved_url(m.get('fixture',{}))]
         if rows:save(idp_path,merge_idps(read(idp_path) if idp_path.exists() else idp_document([]),idp_document(rows)))
@@ -204,11 +204,16 @@ def main():
             for kind in (('incidencies','directe','actes','classificacions') if os.environ.get('ZONAOK_URGENT_LIVE')=='1' else BOUNDS):
                 if not due.get(kind):continue
                 if deadline-time.monotonic()<85:
-                    report.setdefault('deferred',[]).append(kind);continue
+                    report.setdefault('deferred',[]).append(kind)
+                    failure=True
+                    continue
                 clean_snapshot(deadline)
                 start=time.monotonic()
                 # Allow up to 35s separately for publication; never kill a push to main mid-stage deliberately.
                 limit=timeout_for(kind,state)
+                # Preserve a separate urgent capture allowance for the other live stage.
+                if kind in ('directe','incidencies'):
+                    limit=min(limit,180)
                 if os.environ.get('ZONAOK_URGENT_LIVE')=='1' and kind in ('actes','classificacions'):limit=min(limit,75)
                 end=min(deadline-35,start+limit)
                 work=Path(tmp)/kind;work.mkdir()
@@ -217,6 +222,7 @@ def main():
                     seconds=round(time.monotonic()-start,2)
                     if result.get('skipped'):
                         report['results'].append({'kind':kind,'status':'skipped',**result})
+                        if result.get('skipped')=='idp_lookup_deferred':failure=True
                         continue
                     partial=bool(result.get('partial') or result.get('errors') or (kind=='directe' and any(v.get('status')!='verified' for v in result.get('territories',{}).values())))
                     state.setdefault('durations',{}).setdefault(kind,[]).append(seconds)

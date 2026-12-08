@@ -69,8 +69,16 @@ class AdaptiveCycle(unittest.TestCase):
             cycle.launch("he")
             dispatch.assert_called_once()
     def test_cadence(self):
-        self.assertEqual(cycle.CADENCE["hc"],5)
-        self.assertEqual(cycle.CADENCE["he"],5)
+        self.assertEqual(cycle.CADENCE["hc"],10)
+        self.assertEqual(cycle.CADENCE["he"],10)
+
+    def test_stale_successor_does_not_block(self):
+        now=local("2026-12-08",20)
+        stale={"id":1,"status":"queued","created_at":local("2026-12-07",20).isoformat()}
+        fresh={"id":2,"status":"queued","created_at":local("2026-12-08",19,58).isoformat()}
+        self.assertFalse(cycle.fresh_successor(stale, "3", now))
+        self.assertTrue(cycle.fresh_successor(fresh, "3", now))
+        self.assertFalse(cycle.fresh_successor(fresh, "2", now))
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,6 +1,8 @@
 name: "ZonaOK - HC Import Live"
 run-name: "ZonaOK - HC Import Live · ${{ (github.event_name == 'schedule' || github.event_name == 'push') && 'tick' || inputs.mode || 'test' }}"
 on:
+  schedule:
+    - cron: '3,13,23,33,43,53 * * * *'
   push:
     branches: [main]
     paths:
@@ -10,7 +12,7 @@ on:
       mode:
         type: choice
         options: [test, tick, plan]
-        default: test
+        default: tick
       publish:
         type: boolean
         default: true
@@ -29,17 +31,17 @@ concurrency:
 jobs:
   importar:
     runs-on: ubuntu-latest
-    timeout-minutes: 7
+    timeout-minutes: 9
     env:
       MODE: ${{ (github.event_name == 'schedule' || github.event_name == 'push') && 'tick' || inputs.mode || 'test' }}
       PUBLISH: ${{ github.event_name == 'push' || github.event_name == 'schedule' || inputs.publish }}
       PYTHONPATH: scripts
       ZONAOK_BROWSER: webkit
-      ZONAOK_URGENT_LIVE: ${{ (github.event_name == 'schedule' || github.event_name == 'push' || inputs.match_cycle_only) && '1' || '0' }}
+      ZONAOK_URGENT_LIVE: ${{ (github.event_name == 'schedule' || github.event_name == 'push' || inputs.match_cycle_only || inputs.mode == 'tick') && '1' || '0' }}
       GH_TOKEN: ${{ github.token }}
     steps:
       - name: Marcar l’inici del bloc d’importació
-        run: echo "IMPORT_DEADLINE=$(( $(date +%s) + 420 ))" >> "$GITHUB_ENV"
+        run: echo "IMPORT_DEADLINE=$(( $(date +%s) + 540 ))" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
         with:
           ref: main
@@ -53,9 +55,7 @@ jobs:
           MATCH_CYCLE_ONLY: ${{ github.event_name == 'schedule' || github.event_name == 'push' || inputs.match_cycle_only || false }}
         run: |
           if [[ "$MATCH_CYCLE_ONLY" == true ]]; then
-            fallback=()
-            if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then fallback+=(--scheduled-fallback); fi
-            python scripts/zonaok_match_cycle.py window --sport hc "${fallback[@]}"
+            python scripts/zonaok_match_cycle.py window --sport hc
           else
             echo 'run=true' >> "$GITHUB_OUTPUT"
           fi

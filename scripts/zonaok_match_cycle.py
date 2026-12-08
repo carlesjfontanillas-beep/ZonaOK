@@ -30,7 +30,7 @@ WORKFLOWS = {
 WAITING = {"queued", "pending", "requested", "waiting"}
 ACTIVE = WAITING | {"in_progress"}
 COORDINATOR = "zonaok-start-import-cycle.yml"
-CADENCE = {"push": 5, "hc": 5, "he": 5, "hc_data": 5, "he_data": 5}
+CADENCE = {"push": 5, "hc": 10, "he": 10, "hc_data": 5, "he_data": 5}
 PAUSED_HE = {"3571", "3572", "3573"}
 FAILURES = {"failure", "timed_out", "startup_failure", "action_required"}
 
@@ -348,6 +348,16 @@ def import_published():
                for row in api(f"commits?sha=main&since={since}&per_page=50"))
 
 
+def fresh_successor(run, current, now):
+    if str(run.get("id")) == str(current) or run.get("status") not in WAITING:
+        return False
+    stamp = timestamp(run.get("updated_at")) or timestamp(run.get("created_at"))
+    if stamp is None or now - stamp >= timedelta(minutes=15):
+        print(f"::warning::Coordinador successor obsolet ignorat: {run.get('id')}", flush=True)
+        return False
+    return True
+
+
 def heartbeat():
     """Continue the GitHub-only cycle without relying on the next cron event.
     Stop outside the match window; allow one queued successor.
@@ -364,7 +374,7 @@ def heartbeat():
         raise RuntimeError("Missing GITHUB_RUN_ID")
     # Allow one successor while another coordinator is running.
     # The workflow concurrency group serializes execution; avoid extra queued successors.
-    if any(str(run.get("id")) != current and run.get("status") in WAITING for run in runs(COORDINATOR)):
+    if any(fresh_successor(run, current, datetime.now(timezone.utc)) for run in runs(COORDINATOR)):
         print("Ja hi ha un coordinador successor en cua", flush=True)
         return
     dispatch(COORDINATOR, {"recovery": "true"})

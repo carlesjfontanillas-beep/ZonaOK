@@ -39,8 +39,8 @@ class IdpBudgetTests(unittest.TestCase):
         self.assertEqual(out['capturedMatches'],1)
         self.assertTrue(out['partial'])
         self.assertTrue(out['idpLookupDeferred'])
-        self.assertEqual(run[1][2],end-35)
-        self.assertEqual(run[3][2],end)
+        self.assertEqual(run[1][2],end-60)
+        self.assertEqual(run[3][2],end-10)
 
     def test_timeout_does_not_fake_fresh_incidences_and_keeps_due_results(self):
         run,py,mods=self.fixture(count=0,failure='time_limit: xvfb-run')

@@ -17,13 +17,13 @@ def safe_summary(body):
         if isinstance(d.get(k),str) and re.fullmatch(r'[A-Za-z0-9_-]{1,100}',d[k]):out[k]=d[k]
     return out
 
-def send(payload,token,url=URL):
+def send(payload,token,url=URL,attempts=3):
     # Use the same curl HTTP client that previously reached the Worker.
     # Authorization is passed on stdin and never appears in logs or arguments.
     with tempfile.TemporaryDirectory() as tmp:
         path=Path(tmp)/'batch.json'
         path.write_text(json.dumps(payload,ensure_ascii=False))
-        for attempt in range(3):
+        for attempt in range(attempts):
             try:
                 r=subprocess.run(['curl','--silent','--show-error','--max-time','30','--request','POST','--header','Content-Type: application/json','--header','@-','--data-binary','@'+str(path),'--write-out','\n%{http_code}',url],input=('Authorization: Bearer '+token+'\n').encode(),capture_output=True,timeout=35)
                 body,sep,code=r.stdout.rpartition(b'\n')
@@ -32,17 +32,23 @@ def send(payload,token,url=URL):
                 if status and status!=429 and status<500:return status,summary
             except (OSError,subprocess.TimeoutExpired):
                 status=0;summary={'error':'network_failure'}
-            if attempt<2:time.sleep(2**attempt)
+            if attempt<attempts-1:time.sleep(2**attempt)
         return status,summary
 
 def deliver(batch,token,sender=send):
     events=batch['events'];status,result=sender(batch,token)
     report={'batchSize':len(events),'http':status,'response':result,'rejected':[],'individual':[]}
     if 200<=status<300 and result.get('ok') is True:return report,True
-    if status==400 and len(events)>1:
+    # A partial 503 can hide which event is pending. Reconcile a small batch
+    # once using the identical event IDs; the Worker remains the idempotency authority.
+    reconcile=(status==503 and 1<len(events)<=4 and result.get('pending',0)>0
+               and result.get('duplicates',0)>0
+               and result.get('accepted',0)+result.get('duplicates',0)+result.get('pending',0)==len(events))
+    if (status==400 and len(events)>1) or reconcile:
         all_ok=True
         for e in events:
-            st,summary=sender({**batch,'events':[e]},token)
+            payload={**batch,'events':[e]}
+            st,summary=send(payload,token,attempts=1) if reconcile and sender is send else sender(payload,token)
             entry=event_summary(e,st,summary)
             report['individual'].append(entry)
             if not (200<=st<300 and summary.get('ok') is True):

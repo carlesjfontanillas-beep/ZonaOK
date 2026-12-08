@@ -11,6 +11,18 @@ class TransportTest(unittest.TestCase):
         self.assertFalse(ok);self.assertEqual(len(r['rejected']),1)
         self.assertEqual(r['rejected'][0]['eventId'],'a')
         self.assertEqual(r['individual'][1]['response']['accepted'],1)
+    def test_partial_503_reconciles_same_event_ids(self):
+        batch={'events':[{'eventId':'a','event':'finish'},{'eventId':'b','event':'finish'}]}
+        calls=[]
+        def sender(b,t):
+            ids=[e['eventId'] for e in b['events']]
+            calls.append(ids)
+            if len(ids)>1:return 503,{'ok':False,'accepted':0,'duplicates':1,'pending':1}
+            return 200,{'ok':True,'accepted':int(ids==['b']),'duplicates':int(ids==['a'])}
+        r,ok=deliver(batch,'secret',sender)
+        self.assertTrue(ok)
+        self.assertEqual(calls,[['a','b'],['a'],['b']])
+        self.assertEqual(r['rejected'],[])
     def test_no_sensitive_response(self):
         self.assertEqual(safe_summary('{"ok":true,"accepted":2,"token":"secret","endpoint":"https://private","error":"private data here"}'),{'ok':True,'accepted':2})
     def test_empty_batch_is_not_delivery(self):
