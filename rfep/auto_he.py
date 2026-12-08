@@ -499,7 +499,9 @@ async def capture(d,s,task):
             k='stats:'+lid
             s['failed']=[f for f in s.get('failed',[]) if f.get('task')!=k]
             if partial:
-                s['failed'].append({'task':k,'error':'Partial ranking: '+str(len(verified))+' verified rows; retry at later checkpoint','at':STAMP})
+                diagnostic={name:raw.get(name) for name in ('validated','invalid','duplicates','inactiveRows','tableCount','headers','missingColumns','rejected')}
+                print('HE stats partial diagnosis '+lid+': '+json.dumps(diagnostic,ensure_ascii=False),flush=True)
+                s['failed'].append({'task':k,'error':'Partial ranking: '+str(len(verified))+' verified rows; see workflow diagnostics','at':STAMP})
                 s['statsFingerprints'].pop(lid,None)
             else:s['statsFingerprints'][lid]=fingerprint(league_rows(d,'resultats',lid))
         elif kind=='teams':
