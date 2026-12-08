@@ -46,7 +46,8 @@ def observe(res):
         print("RFEP static resource unavailable:",json.dumps(result[1]),flush=True)
 
 def guard(page):
-    if blocked: raise RuntimeError('Accés denegat/limitat; prova aturada.')
+    # Request failures are diagnostics; validated RFEP page data decides whether a
+    # capture can be published. Never stop unrelated queued tasks on an asset 403.
     if urlparse(page.url).hostname not in HOSTS: raise RuntimeError('Redirecció fora de RFEP.')
 
 async def stable(page,js,arg=None,valid=None):
@@ -64,7 +65,6 @@ async def stable(page,js,arg=None,valid=None):
     raise RuntimeError('No hi ha dades completes i estables.')
 
 async def open_page(ctx,target):
-    if blocked:raise RuntimeError('Accés denegat/limitat; no es fan noves visites.')
     p=await ctx.new_page()
     p.on('response',observe)
     try:
