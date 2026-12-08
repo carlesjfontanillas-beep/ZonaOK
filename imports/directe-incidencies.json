@@ -1,12 +1,25 @@
 {
   "new": 0,
-  "updated": 3,
+  "updated": 183,
   "unmatched": 0,
   "ambiguousOrInvalid": 0,
-  "unchanged": 0,
+  "unchanged": 1,
   "unmatchedDetails": [],
-  "stateRegistered": 0,
-  "stateRegistrationDetails": [],
+  "stateRegistered": 1,
+  "stateRegistrationDetails": [
+    {
+      "iso": "2026-12-07",
+      "time": "20:30",
+      "competition": "OK LIGA MASCULINA",
+      "home": "CHC",
+      "away": "CPV",
+      "homeScore": 2,
+      "awayScore": 3,
+      "identityPending": [
+        "away"
+      ]
+    }
+  ],
   "legacyActes": 6585,
-  "resultsLast7Days": 258
+  "resultsLast7Days": 263
 }
