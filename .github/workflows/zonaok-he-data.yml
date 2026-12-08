@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/zonaok-he-data.yml'
+      - 'rfep/estadistiques_rfep.py'
   workflow_dispatch:
 permissions:
   contents: write
