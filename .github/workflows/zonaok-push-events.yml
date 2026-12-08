@@ -64,6 +64,20 @@ jobs:
           python-version: '3.12'
       - name: Validar transport i detector sense enviar avisos
         run: python -m unittest discover -s tests -p 'test_push_*.py' -v
+      - name: Verificar emmagatzematge de cua sense notificacions
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: scripts
+        run: |
+          python - <<'PY'
+          from zonaok_push_outbox import GitStore, LANES, counts, now_iso
+          for lane in LANES:
+              store = GitStore(lane)
+              state = store.mutate(lambda d: d.setdefault("storageVerifiedAt", now_iso()))
+              observed, _ = store.load()
+              assert observed.get("storageVerifiedAt")
+              print(lane, counts(observed), "storage verified", flush=True)
+          PY
   schedule-gate:
     if: github.event_name != 'push' && inputs.test_scenario != 'agenda_changes'
     runs-on: ubuntu-latest

@@ -76,9 +76,12 @@ def records(lane, packet):
 def add_records(state, rows, at):
     items = state["items"]
     for eid, row in rows.items():
-        # A known event, pending or already acknowledged, keeps its original ID
-        # and payload. A later observation cannot erase an outstanding item.
-        items.setdefault(eid, {"status": "pending", "queuedAt": at, "row": row})
+        # Keep detector order for events from the same observation.
+        # A later observation cannot erase an outstanding item.
+        if eid not in items:
+            seq = state.get("nextSeq", 0) + 1
+            state["nextSeq"] = seq
+            items[eid] = {"status": "pending", "queuedAt": at, "seq": seq, "row": row}
     cutoff = datetime.fromisoformat(at) - DONE_TTL
     for eid, entry in list(items.items()):
         if entry.get("status") == "done" and datetime.fromisoformat(entry["ackAt"]) < cutoff:
@@ -88,7 +91,7 @@ def add_records(state, rows, at):
 def pending_ids(state, only=None, limit=None):
     rows = [(eid, item) for eid, item in state["items"].items()
             if item.get("status") == "pending" and (only is None or eid in only)]
-    rows.sort(key=lambda pair: (pair[1]["queuedAt"], pair[0]))
+    rows.sort(key=lambda pair: (pair[1]["queuedAt"], pair[1].get("seq", 0), pair[0]))
     return [eid for eid, _ in rows[:limit]]
 
 

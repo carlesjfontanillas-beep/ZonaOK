@@ -86,6 +86,10 @@ class DurablePushTests(unittest.TestCase):
         with patch.object(store,"load",side_effect=[(copy.deepcopy(old),"old"),(copy.deepcopy(concurrent),"new")]), patch.object(store,"request",side_effect=[HTTPError("test",409,"conflict",None,None),{}]), patch.object(q.time,"sleep"):
             state=store.add(events(A))
         self.assertEqual(set(state["items"]),{A,B})
+    def test_detector_order_preserved(self):
+        s=MemoryStore("hc-events")
+        s.add(events(B,A))
+        self.assertEqual(q.pending_ids(s.state),[B,A])
     def test_wrong_source_rejected(self):
         with self.assertRaises(q.OutboxError):q.records("he-events",events(A))
 
