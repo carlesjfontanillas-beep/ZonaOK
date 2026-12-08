@@ -7,6 +7,8 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/zonaok-hc-import-live.yml'
+      - 'scripts/zonaok_hc_import_live.py'
+      - 'tests/test_hc_import_live.py'
   workflow_dispatch:
     inputs:
       mode:
@@ -60,7 +62,7 @@ jobs:
             echo 'run=true' >> "$GITHUB_OUTPUT"
           fi
       - name: Validar importador independent
-        if: steps.window.outputs.run == 'true'
+        if: steps.window.outputs.run == 'true' || github.event_name == 'push'
         run: |
           python -m py_compile scripts/zonaok_hc_import_live.py
           python -m unittest discover -s tests -p test_hc_import_live.py -v

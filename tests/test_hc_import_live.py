@@ -49,7 +49,9 @@ class IdpBudgetTests(unittest.TestCase):
             if kind=='directe':return {'captureRows':1}
             return real_stage(kind,work,deadline)
         with tempfile.TemporaryDirectory() as tmp, patch.dict(sys.modules,mods), patch.dict(os.environ,{'ZONAOK_URGENT_LIVE':'1'}), patch.object(h,'py',py), patch.object(h,'git'), patch.object(h,'clean_snapshot'), patch.object(h,'stage',stage), patch.object(h,'REPORT',Path(tmp)/'report'), patch.object(h,'read',side_effect=lambda p:__import__('json').loads(Path(p).read_text()) if Path(p).exists() else {}), patch.object(h,'schedule',return_value=({'directe':True,'incidencies':True},{})), patch.object(sys,'argv',['import','--mode','tick']):
-            h.main()
+            with self.assertRaises(SystemExit) as exc:
+                h.main()
+            self.assertEqual(exc.exception.code,1)
             report=h.read(h.REPORT)
         self.assertEqual([(x['kind'],x['status']) for x in report['results']],[('incidencies','skipped'),('directe','verified')])
         self.assertEqual(report['results'][0]['unresolvedIds'],2)
