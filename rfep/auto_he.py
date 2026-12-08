@@ -499,7 +499,10 @@ async def capture(d,s,task):
             k='stats:'+lid
             s['failed']=[f for f in s.get('failed',[]) if f.get('task')!=k]
             if partial:
+                unverified=[r for r in rr if key(r.get('leagueId'))==lid and not (pkey(r) in old and namekey(r['name'])==namekey(old[pkey(r)]['name']))]
                 diagnostic={name:raw.get(name) for name in ('validated','invalid','duplicates','inactiveRows','tableCount','headers','missingColumns','rejected')}
+                diagnostic.update(rawRows=len(rr),verifiedRows=len(verified),unverifiedCount=len(unverified),
+                    unverifiedSample=[sel(r,'playerId teamId name played goals') for r in unverified[:30]])
                 print('HE stats partial diagnosis '+lid+': '+json.dumps(diagnostic,ensure_ascii=False),flush=True)
                 s['failed'].append({'task':k,'error':'Partial ranking: '+str(len(verified))+' verified rows; see workflow diagnostics','at':STAMP})
                 s['statsFingerprints'].pop(lid,None)
