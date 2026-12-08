@@ -1,0 +1,59 @@
+name: ZonaOK - Reinici manual del cicle HC i HE
+run-name: ZonaOK - Reinici manual HC i HE
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/zonaok-live-manual.json'
+      - '.github/workflows/zonaok-live-manual.yml'
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: zonaok-live-manual
+  cancel-in-progress: false
+jobs:
+  recuperar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/zonaok_match_cycle.py
+            scripts/zonaok_live_finals.py
+            rfep/auto_he_plan.py
+            tests/test_adaptive_match_cycle.py
+            .github/zonaok-live-manual.json
+            .github/zonaok-directe-only
+            zonaok-classificacions.json
+            zonaok-tots-partits.json
+            esp/agenda.json
+            esp/classificacions.json
+            esp/directe.json
+            esp/resultats.json
+            esp/auto-estat.json
+            esp/auto-estat-dades.json
+          sparse-checkout-cone-mode: false
+      - name: Validar finestres i proteccions
+        run: python3 -m unittest discover -s tests -p test_adaptive_match_cycle.py -v
+      - name: Diagnòstic de la fase actual sense accedir a les federacions
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: scripts
+        run: |
+          python3 - <<'PY'
+          from datetime import datetime, timezone
+          import zonaok_match_cycle as c
+          now = datetime.now(timezone.utc)
+          print("Hora Madrid:", now.astimezone(c.MADRID).isoformat())
+          for sport in ("hc", "he"):
+              print(sport, "fase:", c.sport_phase(sport, now), "finestra autoritzada:", c.sport_window(sport, now))
+          PY
+      - name: Recuperar torns Live, Dades i Push que corresponguin
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/zonaok_match_cycle.py coordinate
