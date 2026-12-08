@@ -1,8 +1,6 @@
 name: "ZonaOK - HC Import Live"
 run-name: "ZonaOK - HC Import Live · ${{ (github.event_name == 'schedule' || github.event_name == 'push') && 'tick' || inputs.mode || 'test' }}"
 on:
-  schedule:
-    - cron: '3,13,23,33,43,53 * * * *'
   push:
     branches: [main]
     paths:

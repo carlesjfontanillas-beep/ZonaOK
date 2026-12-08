@@ -1,0 +1,55 @@
+name: ZonaOK - Rellotge adaptatiu HC i HE
+on:
+  schedule:
+    - cron: '3,8,13,18,23,28,33,38,43,48,53,58 * * * *'
+    - cron: '4,19,34,49 * * * *'
+    - cron: '9 */2 * * *'
+  workflow_dispatch:
+    inputs:
+      slot:
+        type: choice
+        options: [live, prepare, idle]
+        default: live
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/zonaok-live-clock.yml'
+      - 'scripts/zonaok_match_cycle.py'
+      - 'tests/test_adaptive_match_cycle.py'
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: zonaok-live-clock
+  cancel-in-progress: false
+jobs:
+  comprovar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/zonaok_match_cycle.py
+            tests/test_adaptive_match_cycle.py
+            zonaok-tots-partits.json
+            esp/agenda.json
+            esp/directe.json
+            esp/resultats.json
+            esp/auto-estat.json
+          sparse-checkout-cone-mode: false
+      - name: Validar finestres i prioritats
+        run: python3 -m unittest discover -s tests -p test_adaptive_match_cycle.py -v
+      - name: Comprovar fase HC i HE i recuperar torns
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CRON: ${{ github.event.schedule }}
+          SLOT: ${{ inputs.slot || 'live' }}
+        run: |
+          case "$CRON" in
+            '4,19,34,49 * * * *') SLOT=prepare ;;
+            '9 */2 * * *') SLOT=idle ;;
+          esac
+          python3 scripts/zonaok_match_cycle.py clock --clock-slot "$SLOT"

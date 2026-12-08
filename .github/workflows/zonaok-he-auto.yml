@@ -1,8 +1,6 @@
 name: "ZonaOK - HE Import Live"
 run-name: ZonaOK - HE Import Live
 on:
-  schedule:
-    - cron: '8,18,28,38,48,58 * * * *'
   push:
     branches: [main]
     paths:

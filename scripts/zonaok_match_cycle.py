@@ -30,7 +30,7 @@ WORKFLOWS = {
 WAITING = {"queued", "pending", "requested", "waiting"}
 ACTIVE = WAITING | {"in_progress"}
 COORDINATOR = "zonaok-start-import-cycle.yml"
-CADENCE = {"push": 5, "hc": 3, "he": 3, "hc_data": 5, "he_data": 5}
+CADENCE = {"push": 5, "hc": 5, "he": 5, "hc_data": 5, "he_data": 5}
 PAUSED_HE = {"3571", "3572", "3573"}
 FAILURES = {"failure", "timed_out", "startup_failure", "action_required"}
 
@@ -104,8 +104,8 @@ def eligible(fixture, observation, now):
     return bool(interval and interval[0] - timedelta(hours=1) <= now < tracking_deadline(fixture, observation, interval, now))
 
 
-def daily_window(fixtures, observations, now):
-    """Keep the cycle open between the first and last eligible matches of each day."""
+def daily_phase(fixtures, observations, now):
+    """Choose live (5 min), preparation (15 min), or maintenance (120 min)."""
     local = now.astimezone(MADRID)
     days = {}
     for row in fixtures:
@@ -123,23 +123,73 @@ def daily_window(fixtures, observations, now):
             days[day] = min(first, interval[0]), max(last, interval[1])
         else:
             days[day] = interval
-    return any(first - timedelta(hours=1) <= now < last
-               for first, last in days.values())
+    if any(first - timedelta(hours=1) <= now < last for first, last in days.values()):
+        return "live"
+    if any(first - timedelta(hours=2) <= now < first - timedelta(hours=1)
+           for first, _ in days.values()):
+        return "prepare"
+    return "idle"
 
 
-def sport_window(sport, now):
+def daily_window(fixtures, observations, now):
+    return daily_phase(fixtures, observations, now) == "live"
+
+
+def sport_phase(sport, now):
     if sport == "hc":
-        return daily_window(read_rows("zonaok-tots-partits.json", "matches"), {}, now)
-    if document("esp/auto-estat.json").get("accessHold"):
-        print("HE: pausa d'accés vigent; no es reactiva", flush=True)
-        return False
+        return daily_phase(read_rows("zonaok-tots-partits.json", "matches"), {}, now)
     observations = {key(row): row for row in read_rows("esp/directe.json", "rows")}
     for row in read_rows("esp/resultats.json", "rows"):
         if FINAL.search(str(row.get("status") or "")):
             observations[key(row)] = row
     fixtures = [row for row in read_rows("esp/agenda.json", "rows")
                 if str(row.get("leagueId") or "") not in PAUSED_HE]
-    return daily_window(fixtures, observations, now)
+    return daily_phase(fixtures, observations, now)
+
+
+def sport_window(sport, now):
+    if sport == "he" and document("esp/auto-estat.json").get("accessHold"):
+        print("HE: pausa d'accés vigent; no es reactiva", flush=True)
+        return False
+    return sport_phase(sport, now) == "live"
+
+
+def nocturn_worker_active(now):
+    """Avoid a race with bounded nocturnal workers around the night window."""
+    if not 1 <= now.astimezone(MADRID).hour < 7:
+        return False
+    history = api("actions/runs?status=in_progress&per_page=100")["workflow_runs"]
+    return any(str(run.get("path", "")).split("@")[0].startswith(".github/workflows/zonaok-nocturn-")
+               and "nocturn-coordinador" not in str(run.get("path", ""))
+               for run in history)
+
+
+def clock(slot, now):
+    """Independent GitHub clock; maintenance/preparation never access federations."""
+    windows = {}
+    for sport in ("hc", "he"):
+        phase = sport_phase(sport, now)
+        windows[sport] = phase == "live" and sport_window(sport, now)
+        if phase != slot:
+            continue
+        if slot != "live":
+            history = runs(WORKFLOWS[sport][0])
+            latest = history[0] if history else {}
+            print(f"{sport}: {phase}; darrer torn={latest.get('id')} estat={latest.get('status')} conclusió={latest.get('conclusion')}", flush=True)
+            if sport == "he":
+                state = document("esp/auto-estat.json")
+                print(f"HE: última captura={state.get('livePollAt')} pendents={len(state.get('pending') or {})} pausa accés={bool(state.get('accessHold'))}", flush=True)
+            else:
+                source = document("zonaok-tots-partits.json").get("sources", {}).get("directe", {})
+                print(f"HC: última captura={source.get('capturedAt')}", flush=True)
+    if slot != "live" or not any(windows.values()):
+        return
+    if nocturn_worker_active(now):
+        print("Bloc nocturn encara actiu; es recupera el torn al següent control", flush=True)
+        return
+    report_freshness(windows, now)
+    for name in stale_targets(windows, now):
+        launch(name)
 
 
 def report_freshness(windows, now):
@@ -296,11 +346,15 @@ def heartbeat():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("coordinate", "supervise", "window", "heartbeat", "notify"))
+    parser.add_argument("mode", choices=("coordinate", "supervise", "window", "heartbeat", "notify", "clock"))
     parser.add_argument("--sport", choices=("hc", "he"))
     parser.add_argument("--scheduled-fallback", action="store_true")
+    parser.add_argument("--clock-slot", choices=("live", "prepare", "idle"), default="live")
     args = parser.parse_args()
     now = datetime.now(timezone.utc)
+    if args.mode == "clock":
+        clock(args.clock_slot, now)
+        return
     if args.mode == "notify":
         launch("push", followup=True)
         return
@@ -325,6 +379,9 @@ def main():
             windows[sport] = False
             errors.append(f"{sport}: {error}")
         print(f"{sport}: {'finestra oberta' if windows[sport] else 'finestra tancada'}", flush=True)
+    if any(windows.values()) and nocturn_worker_active(now):
+        print("Bloc nocturn encara actiu; es recupera el torn al següent control", flush=True)
+        return
     windows["push"] = windows["hc"] or windows["he"]
     windows["hc_data"] = False
     windows["he_data"] = False
@@ -333,7 +390,7 @@ def main():
             from zonaok_live_finals import just_finished, recent_acta_final, targets as standings_targets
             catalog = document("zonaok-tots-partits.json")
             recent = [row for row in catalog["matches"] if just_finished(row, now)]
-            windows["hc_data"] = bool((windows["hc"] and any(recent_acta_final(r,now) and r.get("actaState")!="available" for r in recent)) or standings_targets(catalog,document("zonaok-classificacions.json"),now,include_yesterday=True))
+            windows["hc_data"] = windows["hc"] and bool(any(recent_acta_final(r,now) and r.get("actaState")!="available" for r in recent) or standings_targets(catalog,document("zonaok-classificacions.json"),now,include_yesterday=True))
         except (OSError, ValueError, KeyError, TypeError, ImportError) as error:
             print(f"::warning::HC Dades: no es pot planificar: {error}",flush=True)
         try:
@@ -343,7 +400,7 @@ def main():
             data_state = Path("esp/auto-estat-dades.json")
             state = document(data_state) if data_state.exists() else {}
             docs={n:document("esp/"+n+".json") for n in ("agenda","resultats","classificacions")}
-            windows["he_data"] = not (state.get("accessHold") or document("esp/auto-estat.json").get("accessHold")) and bool(state.get("pending") or stale_standings_leagues(docs,now) or (windows["he"] and any(recent_postmatch(r,now) for r in docs["resultats"]["rows"])))
+            windows["he_data"] = windows["he"] and not (state.get("accessHold") or document("esp/auto-estat.json").get("accessHold")) and bool(state.get("pending") or stale_standings_leagues(docs,now) or (windows["he"] and any(recent_postmatch(r,now) for r in docs["resultats"]["rows"])))
         except (OSError, ValueError, KeyError, TypeError, ImportError) as error:
             print(f"::warning::HE Dades: no es pot planificar: {error}",flush=True)
     report_freshness(windows, now)
