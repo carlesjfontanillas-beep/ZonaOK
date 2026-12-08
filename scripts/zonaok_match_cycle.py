@@ -350,7 +350,7 @@ def import_published():
 
 def heartbeat():
     """Continue the GitHub-only cycle without relying on the next cron event.
-    Stop outside the match window; do not enqueue a duplicate coordinator.
+    Stop outside the match window; allow one queued successor.
     """
     now = datetime.now(timezone.utc)
     if not any(sport_window(sport, now) for sport in ("hc", "he")):
@@ -362,8 +362,10 @@ def heartbeat():
     current = os.environ.get("GITHUB_RUN_ID")
     if not current:
         raise RuntimeError("Missing GITHUB_RUN_ID")
-    if any(str(run.get("id")) != current and run.get("status") in ACTIVE for run in runs(COORDINATOR)):
-        print("Ja hi ha un altre coordinador actiu o en cua", flush=True)
+    # Allow one successor while another coordinator is running.
+    # The workflow concurrency group serializes execution; avoid extra queued successors.
+    if any(str(run.get("id")) != current and run.get("status") in WAITING for run in runs(COORDINATOR)):
+        print("Ja hi ha un coordinador successor en cua", flush=True)
         return
     dispatch(COORDINATOR, {"recovery": "true"})
 
