@@ -498686,7 +498686,7 @@
     "4789|152962": {
       "status": "pending",
       "fingerprint": "[2,4,\"final\",null,\"https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=152962\"]",
-      "checkedAt": "2026-12-08T18:59:29.563760+00:00",
+      "checkedAt": "2026-12-08T20:22:51.223119+00:00",
       "statsAttemptRevision": 4,
       "partial": false,
       "incompleteReason": "summary_empty"
@@ -498952,6 +498952,83 @@
         "officialFouls": {
           "home": 6,
           "away": 9
+        }
+      },
+      "statsRevision": 4
+    },
+    "4786|152178": {
+      "status": "verified",
+      "fingerprint": "[5,3,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152178\"]",
+      "checkedAt": "2026-12-08T20:22:51.223075+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "5",
+            "away": "3"
+          },
+          "FALTES": {
+            "home": "9",
+            "away": "9"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 9,
+          "away": 9
+        },
+        "header": {
+          "competition": "INFANTIL OR 6",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ MUNICIPAL AL TORRENT D EN TERRA",
+          "dateTime": "08/12/2026 - 17:00",
+          "round": "JORNADA 11",
+          "referee1": "MUÑOZ CAMPS, DIDAC"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "ROCA LAZARO, MARC"
+            },
+            {
+              "role": "Delegat",
+              "name": "ROVIRA PRAT, PATRICIA"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "MUÑOZ ARMENGOU, GUILLEM"
+            },
+            {
+              "role": "Delegat",
+              "name": "SANMARTIN ESCORIAL, JORDI"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "CANTONI AYGUAVIVA, JORDI"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "5-3",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
         }
       },
       "statsRevision": 4

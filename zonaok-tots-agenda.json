@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-08T19:00:38Z",
+  "publishedAt": "2026-12-08T20:24:57Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "agenda",
   "rows": [
@@ -162536,20 +162536,22 @@
       "venue": "PAVELLÓ MUNICIPAL AL TORRENT D EN TERRA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "152178",
+      "leagueId": "4786",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152178",
       "status": "FINAL",
       "round": "",
       "homeScore": 5,
       "awayScore": 3,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-08T18:55:44Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-08T20:22:51.223075+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-08T18:55:44Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-08T18:35:05Z",
-      "lastDirecteAt": "2026-12-08T18:55:44Z"
+      "lastDirecteAt": "2026-12-08T18:55:44Z",
+      "actaCheckedAt": "2026-12-08T20:22:51.223075+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-12-08",
@@ -285900,7 +285902,7 @@
       "lastAgendaAt": "2026-11-27T06:12:13Z"
     }
   ],
-  "capturedAt": "2026-12-08T19:00:38Z",
+  "capturedAt": "2026-12-08T20:24:57Z",
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
     "BARÇA": "https://sidgad.cloud/fecapa/images/logos_clubes/234.png",
