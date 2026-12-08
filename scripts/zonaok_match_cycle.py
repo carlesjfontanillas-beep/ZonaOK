@@ -426,10 +426,11 @@ def main():
     windows["he_data"] = False
     if not Path(".github/zonaok-directe-only").exists():
         try:
-            from zonaok_live_finals import just_finished, recent_acta_final, targets as standings_targets
+            from zonaok_live_finals import live_acta_pending, targets as standings_targets
             catalog = document("zonaok-tots-partits.json")
-            recent = [row for row in catalog["matches"] if just_finished(row, now)]
-            windows["hc_data"] = windows["hc"] and bool(any(recent_acta_final(r,now) and r.get("actaState")!="available" for r in recent) or standings_targets(catalog,document("zonaok-classificacions.json"),now,include_yesterday=True))
+            pending_acts = [row for row in catalog["matches"] if live_acta_pending(row,now)]
+            print(f"HC Dades: {len(pending_acts)} actes pendents del dia (inclosos els finals fora dels primers 10 minuts)",flush=True)
+            windows["hc_data"] = windows["hc"] and bool(pending_acts or standings_targets(catalog,document("zonaok-classificacions.json"),now,include_yesterday=True))
         except (OSError, ValueError, KeyError, TypeError, ImportError) as error:
             print(f"::warning::HC Dades: no es pot planificar: {error}",flush=True)
         try:

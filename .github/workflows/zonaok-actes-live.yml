@@ -43,11 +43,12 @@ jobs:
           import json,os,sys
           from datetime import datetime,timezone
           sys.path.insert(0,'scripts')
-          from zonaok_live_finals import recent_acta_final,norm,just_finished
+          from zonaok_live_finals import recent_acta_final,live_acta_pending
           from zonaok_nocturn import permitted
           rows=json.load(open('zonaok-tots-partits.json'))['matches']
-          pending=[r for r in rows if recent_acta_final(r,datetime.now(timezone.utc)) and r.get('actaState')!='available' and not norm(r.get('competition')).startswith('OK LIGA')]
-          if os.environ.get('ZONAOK_URGENT_LIVE')=='1':pending=[r for r in pending if just_finished(r,datetime.now(timezone.utc))]
+          now=datetime.now(timezone.utc)
+          pending=[r for r in rows if (live_acta_pending(r,now) if os.environ.get('ZONAOK_URGENT_LIVE')=='1' else recent_acta_final(r,now) and r.get('actaState')!='available')]
+          for r in pending:print('Acta pendent:',r.get('iso'),r.get('time'),r.get('competition'),r.get('home'),r.get('away'),'IDP:',r.get('matchId') or 'pendent')
           if '${{ inputs.nightly || false }}' == 'true' and not permitted(datetime.now(timezone.utc),12):pending=[]
           print('Finals pendents:',len(pending))
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:print('run='+str(bool(pending)).lower(),file=f)
@@ -64,6 +65,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           # Capture once. Preserve that snapshot outside the git working tree.
+          python -m unittest discover -s tests -p 'test_live_finals.py' -v
           python -m unittest discover -s tests -p 'test_actes_live_publish.py' -v
           work="$RUNNER_TEMP/actes-live-publish"
           mkdir -p "$work/base/imports" "$work/captured/imports"

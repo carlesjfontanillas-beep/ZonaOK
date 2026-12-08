@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/zonaok-start-import-cycle.yml'
+      - 'scripts/zonaok_live_finals.py'
+      - 'scripts/zonaok_match_cycle.py'
   workflow_dispatch:
     inputs:
       recovery:

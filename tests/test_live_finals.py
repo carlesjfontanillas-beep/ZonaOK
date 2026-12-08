@@ -2,8 +2,20 @@ import sys,unittest
 from datetime import datetime,timezone
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from zonaok_live_finals import targets,recent_acta_final
+from zonaok_live_finals import targets,recent_acta_final,live_acta_pending,live_acta_priority,just_finished
 class LiveFinals(unittest.TestCase):
+    def test_missed_acta_still_due_after_ten_minutes(self):
+        clock=datetime(2026,12,8,20,20,tzinfo=timezone.utc)
+        missing={'iso':'2026-12-08','time':'17:00','competition':'INFANTIL OR 6','home':'CE ARENYS DE MUNT A','away':'CP CONGRÉS C','homeScore':5,'awayScore':3,'status':'FINAL','finalDetectedAt':'2026-12-08T18:35:05Z','leagueId':'','matchId':''}
+        self.assertFalse(just_finished(missing,clock))
+        self.assertTrue(live_acta_pending(missing,clock))
+        self.assertFalse(live_acta_pending(dict(missing,actaState='available'),clock))
+        self.assertFalse(live_acta_pending(dict(missing,status='EN JOC'),clock))
+        self.assertFalse(live_acta_pending(dict(missing,status='AJORNAT'),clock))
+        self.assertFalse(live_acta_pending(dict(missing,competition='OK LIGA'),clock))
+        fresh=dict(missing,finalDetectedAt='2026-12-08T20:18:00Z')
+        self.assertLess(live_acta_priority(fresh,clock),live_acta_priority(missing,clock))
+        self.assertLess(live_acta_priority(missing,clock,''),live_acta_priority(missing,clock,'2026-12-08T20:10:00Z'))
     def test_only_affected_group_and_retry(self):
         clock=datetime(2026,11,28,12,tzinfo=timezone.utc)
         r={'iso':'2026-11-28','time':'10:00','status':'FINAL','homeScore':2,'awayScore':1,'leagueId':'4784','competition':'JUVENIL OR 6','home':'A','away':'B','finalDetectedAt':'2026-11-28T11:00:00Z'}

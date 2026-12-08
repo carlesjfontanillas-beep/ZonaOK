@@ -71,9 +71,9 @@ def state_league(r):
 def requires_acta(r):
     if not historical(r) or state_league(r) or r.get('actaState')=='administrative':return False
     if WINDOW_NAME!='live':return True
-    from zonaok_live_finals import recent_acta_final,just_finished
+    from zonaok_live_finals import recent_acta_final,live_acta_eligible
     now=datetime.now(timezone.utc)
-    return recent_acta_final(r,now) and (os.environ.get('ZONAOK_URGENT_LIVE')!='1' or just_finished(r,now))
+    return live_acta_eligible(r,now) if os.environ.get('ZONAOK_URGENT_LIVE')=='1' else recent_acta_final(r,now)
 
 
 def summarize(doc):
@@ -320,7 +320,8 @@ async def acts(doc,root,control):
     review_keys={k for k in rows if needs_review(byid[k],matches.get(k,{})) and byid[k].get("actaState")=="available"}
     work=list({k:r for k,r in pending+audit_pending+[(k,rows[k]) for k in review_keys]}.items())
     if WINDOW_NAME=="live":work=[(k,r) for k,r in work if byid[k].get("actaState")!="available" or k in review_keys]
-    plan=sorted(work,key=lambda x:(attempts.get(x[0],""),-int(x[1]["iso"].replace("-","")),x[0]))[:40]
+    from zonaok_live_finals import live_acta_priority
+    plan=sorted(work,key=lambda x:(*live_acta_priority(byid[x[0]],clock,attempts.get(x[0],"")),-int(x[1]["iso"].replace("-","")),x[0]))[:40]
     audit_keys={k for k,_ in audit_pending}
     report={"selected":len(plan),"attempted":0,"verified":0,"pending":0,"reasons":{},"reusedVerified":promoted,"matchDiagnostics":{}}
     previous_audits={k:copy.deepcopy(matches[k]) for k,_ in plan if k in (audit_keys|review_keys) and k in matches and matches[k].get("status")=="verified"}

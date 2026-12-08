@@ -7,7 +7,7 @@ from pathlib import Path
 from statistics import median
 from tempfile import TemporaryDirectory
 from zonaok_schedule_gate import MADRID, should_run, directe_followup_count
-from zonaok_live_finals import recent_acta_final, targets, just_finished
+from zonaok_live_finals import recent_acta_final, targets, just_finished, live_acta_eligible
 from zonaok_score_authority import needs_review
 
 CAT=Path('zonaok-tots-partits.json')
@@ -37,7 +37,8 @@ def schedule(doc,standings,now,live_only=False):
     finished=[r for r in doc['matches'] if just_finished(r,now)] if urgent else doc['matches']
     evidence_path=Path('imports/jugadors-maintenance-state.json')
     evidence=read(evidence_path).get('matches',{}) if evidence_path.exists() else {}
-    pending=sum(recent_acta_final(r,now) and needs_review(r,evidence.get(str(r.get('leagueId') or '')+'|'+str(r.get('matchId') or ''),{})) for r in finished)
+    act_rows=[r for r in doc['matches'] if live_acta_eligible(r,now)] if urgent else doc['matches']
+    pending=sum(recent_acta_final(r,now) and needs_review(r,evidence.get(str(r.get('leagueId') or '')+'|'+str(r.get('matchId') or ''),{})) for r in act_rows)
     leagues=targets({**doc,'matches':finished},standings,now,include_yesterday=not urgent)
     return {'directe':live,'incidencies':urgent or not live_only,'actes':not urgent and not live_only and bool(pending),'classificacions':not urgent and not live_only and bool(leagues)}, {'directeReason':reason,'pendingActs':pending,'standingsLeagues':len(leagues),'urgent':bool(directe_followup_count(CAT,now))}
 class StageError(RuntimeError):pass

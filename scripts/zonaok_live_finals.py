@@ -46,6 +46,17 @@ def recent_acta_final(r,now):
     if re.search(r'EN JOC|EN DIRECTE|EN DIRECTO|LIVE|PLAYING|PRIMERA PART|SEGONA PART|DESCANS',norm(r.get('status'))):return False
     return all(type(r.get(k)) is int and r[k]>=0 for k in ('homeScore','awayScore'))
 
+def live_acta_eligible(r,now):
+    """Retry explicit finals of the current match day, even after 10 minutes."""
+    return current_final(r,now) and recent_acta_final(r,now)
+
+def live_acta_pending(r,now):
+    return live_acta_eligible(r,now) and r.get('actaState')!='available'
+
+def live_acta_priority(r,now,previous_attempt=''):
+    # New finals first, then rotate pending work by oldest attempt.
+    return (0 if just_finished(r,now) else 1,previous_attempt)
+
 def group_behind_results(group, fixtures):
     """Known official finals establish minimum PJ/GF/GC, not recalculated standings."""
     teams={norm(t.get('team')):t for t in group.get('standings',[]) if isinstance(t,dict)}
