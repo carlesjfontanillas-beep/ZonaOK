@@ -1,0 +1,41 @@
+name: ZonaOK - Netejar 10 partits HE
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/zonaok-he-repair-historical-20261208.yml'
+permissions:
+  contents: write
+concurrency:
+  group: zonaok-he-repair-historical-20261208
+  cancel-in-progress: false
+jobs:
+  reparar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validar deduplicacio
+        env:
+          PYTHONPATH: scripts:rfep
+        run: python rfep/test_auto_he.py
+      - name: Netejar exclusivament els deu partits
+        env:
+          PYTHONPATH: scripts:rfep
+        run: |
+          set -euo pipefail
+          python rfep/repair_incidents_historical_20261208.py
+          git diff --stat
+          if git diff --quiet -- esp/incidencies.json; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- esp/incidencies.json
+          git commit -m 'HE: remove verified historical duplicate incidents in ten matches'
+          git push origin HEAD:main
