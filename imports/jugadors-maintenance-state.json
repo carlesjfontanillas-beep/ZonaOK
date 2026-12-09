@@ -499105,6 +499105,61 @@
         }
       },
       "statsRevision": 4
+    },
+    "5045|164009": {
+      "status": "verified",
+      "fingerprint": "[1,5,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=5045&vista=calendar&partido=164009\"]",
+      "checkedAt": "2026-12-09T21:45:54.942465+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "1",
+            "away": "5"
+          },
+          "FALTES": {
+            "home": "8",
+            "away": "7"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 8,
+          "away": 7
+        },
+        "header": {
+          "competition": "LCV GRUP B",
+          "season": "2026/2027",
+          "venue": "PISTA CANET",
+          "dateTime": "09/12/2026 - 22:15",
+          "round": "JORNADA 7",
+          "referee1": "ALBERT ROIG, JOEL"
+        },
+        "staff": {
+          "home": [],
+          "away": []
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "1-5",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
     }
   }
 }
