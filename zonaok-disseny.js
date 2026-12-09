@@ -47,8 +47,19 @@ function installResultsIcon(){
  });
  scan();new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});
 }
+function installStandingsIcon(){
+ const selector='button[data-tab="classificacions"]';
+ const scan=()=>document.querySelectorAll(selector).forEach(b=>{
+  if(!b.closest('.zok-bottom-nav,.zok-jp-bottom'))return;
+  if(b.dataset.zokStandingsIcon)return;
+  const span=b.querySelector('span');if(!span)return;
+  b.dataset.zokStandingsIcon='1';span.setAttribute('aria-hidden','true');
+  span.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="32" height="32" style="display:block;margin:auto" aria-hidden="true"><g fill="#fbc252" font-size="12" font-weight="bold" font-family="system-ui,sans-serif"><text x="8" y="13">1</text><text x="8" y="27">2</text><text x="8" y="41">3</text></g><path d="M20 9h20M20 23h20M20 37h20" stroke="#b6d2e5" stroke-width="4" stroke-linecap="round" fill="none"/></svg>';
+ });
+ scan();new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});
+}
 function mount(){
- installClearFilters();installResultsIcon();
+ installClearFilters();installResultsIcon();installStandingsIcon();
  const mast=document.querySelector('main.app > .mast');
  if(!mast)return;
  // En Resultats, els accessos de capçalera han de sortir del mode de resultats.
