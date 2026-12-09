@@ -6,12 +6,6 @@ on:
     paths:
       - ".github/zonaok-nocturn-manual.json"
       - ".github/workflows/zonaok-nocturn-rescat.yml"
-  workflow_run:
-    workflows: ['ZonaOK Nocturn - Coordinador HC i HE']
-    types: [completed]
-    branches: [main]
-  schedule:
-    - cron: '2,7,12,17,22,27,32,37,42,47,52,57 0-5 * * *'
 permissions:
   contents: read
   actions: write
@@ -20,6 +14,10 @@ concurrency:
   cancel-in-progress: false
 jobs:
   rescat:
+    strategy:
+      fail-fast: false
+      matrix:
+        sport: [hc, he]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -30,4 +28,4 @@ jobs:
       - name: Validar el rescat sense accedir a les federacions
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/zonaok_nocturn.py recover
+        run: python3 scripts/zonaok_nocturn.py recover --sport ${{ matrix.sport }}
