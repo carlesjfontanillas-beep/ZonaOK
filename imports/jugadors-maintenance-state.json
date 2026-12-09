@@ -499292,6 +499292,116 @@
         }
       },
       "statsRevision": 4
+    },
+    "5045|163675": {
+      "status": "verified",
+      "fingerprint": "[3,0,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=5045&vista=calendar&partido=163675\"]",
+      "checkedAt": "2026-12-09T22:22:23.622152+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "3",
+            "away": "0"
+          },
+          "FALTES": {
+            "home": "9",
+            "away": "8"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 9,
+          "away": 8
+        },
+        "header": {
+          "competition": "LCV GRUP A",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ DANI PEDROSA",
+          "dateTime": "09/12/2026 - 21:40",
+          "round": "JORNADA 2",
+          "referee1": "RAMON FUENTES, ERIC"
+        },
+        "staff": {
+          "home": [],
+          "away": []
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "3-0",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "5045|163710": {
+      "status": "verified",
+      "fingerprint": "[5,4,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=5045&vista=calendar&partido=163710\"]",
+      "checkedAt": "2026-12-09T22:22:23.631112+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "5",
+            "away": "4"
+          },
+          "FALTES": {
+            "home": "7",
+            "away": "7"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 7,
+          "away": 7
+        },
+        "header": {
+          "competition": "LCV GRUP A",
+          "season": "2026/2027",
+          "venue": "CLUB ESPORTIU NOIA",
+          "dateTime": "09/12/2026 - 22:00",
+          "round": "JORNADA 8",
+          "referee1": "GRASES BUNDÓ, RAIMON"
+        },
+        "staff": {
+          "home": [],
+          "away": []
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "5-4",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
     }
   }
 }
