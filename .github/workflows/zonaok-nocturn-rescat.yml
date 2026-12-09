@@ -6,8 +6,12 @@ on:
     paths:
       - ".github/zonaok-nocturn-manual.json"
       - ".github/workflows/zonaok-nocturn-rescat.yml"
+  workflow_run:
+    workflows: ['ZonaOK Nocturn - Coordinador HC i HE']
+    types: [completed]
+    branches: [main]
   schedule:
-    - cron: '17,37,57 0-5 * * *'
+    - cron: '2,7,12,17,22,27,32,37,42,47,52,57 0-5 * * *'
 permissions:
   contents: read
   actions: write
