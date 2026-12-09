@@ -145,7 +145,8 @@
     ]);
   }
   function categoryMatches(row,query,choices,selected){
-    if(!String(query||'').trim())return true;
+    if(isAllChoice(query,'Totes les competicions'))return true;
+    if(isFavoriteChoice(query))return favoriteMatch(row);
     const q=catKey(query),group=catKey(row.competition),family=catKey(competitionGroup(row.competition));
     const exact=selected&&selected.key===q?selected:choices.find(x=>x.key===q);
     if(exact)return exact.kind==='group'?group===exact.key:family===exact.key;
@@ -562,10 +563,37 @@
     setSuggestions(clubFilter, options);
   }
 
+  const FAVORITES_CHOICE='Tots els favorits';
+  const isFavoriteChoice=value=>norm(value)===norm(FAVORITES_CHOICE);
+  const isAllChoice=(value,label)=>!String(value||'').trim()||norm(value)===norm(label);
+  function favoriteMatch(row){
+    let state;try{state=JSON.parse(localStorage.getItem('ZONAOK_FAVORITS_V1')||'{}')}catch(_){return false}
+    const sides=['home','away'];
+    const names=side=>[row[side],displayTeamName(row[side],row,side)];
+    const clubMatch=club=>sides.some(side=>{
+      const chosenLogo=state.clubLogoUrls?.[club],logo=row[side+'Logo'];
+      if(chosenLogo&&logo&&String(chosenLogo).toLowerCase()===String(logo).toLowerCase())return true;
+      return names(side).some(name=>{const known=clubOf(club);return known?clubOf(name)===known:norm(baseClubName(name))===norm(club)});
+    });
+    if((state.clubs||[]).some(clubMatch))return true;
+    return (state.teams||[]).some(id=>{
+      if(typeof id!=='string')return false;
+      const parts=id.split('|');if(parts.length<3)return false;
+      const federation=norm(parts[0]);
+      if((federation==='HC'||federation==='HE')&&federation!==(row.federation==='HE'?'HE':'HC'))return false;
+      if(catKey(parts.slice(2).join('|'))!==catKey(row.competition))return false;
+      return sides.some(side=>names(side).some(name=>canonical(name)===canonical(parts[1])));
+    });
+  }
+  function clubMatches(row,query){
+    if(isAllChoice(query,'Tots els clubs'))return true;
+    if(isFavoriteChoice(query))return favoriteMatch(row);
+    return ['home','away'].some(side=>queryMatches(teamLabel(row[side],teamKey(row[side],row[side+'Logo'],row,side),row,side),query));
+  }
   function mountSuggestions(input) {
     const wrap=make('div','zok-suggest-wrap'),menu=make('div','zok-suggestions');
     menu.setAttribute('role','listbox'); input.removeAttribute('list'); input.parentNode.insertBefore(wrap,input); wrap.append(input,menu); input._zokOptions=[];
-    const draw=()=>{const q=input.value,values=input._zokOptions.filter(v=>!q||norm(v).includes(norm(q))).slice(0,40);menu.replaceChildren(...values.map(value=>{const b=make('button','',value);b.type='button';b.setAttribute('role','option');b.addEventListener('mousedown',e=>e.preventDefault());b.addEventListener('click',()=>{input.value=value;menu.classList.remove('open');input.dispatchEvent(new Event('input',{bubbles:true}));input.focus()});return b}));menu.classList.toggle('open',document.activeElement===input&&values.length>0)};
+    const draw=()=>{const q=isAllChoice(input.value,'Tots els clubs')||isFavoriteChoice(input.value)?'':input.value,values=['Tots els clubs',FAVORITES_CHOICE,...input._zokOptions.filter(v=>!q||norm(v).includes(norm(q))).slice(0,40)];menu.replaceChildren(...values.map(value=>{const b=make('button','',value);b.type='button';b.setAttribute('role','option');b.addEventListener('mousedown',e=>e.preventDefault());b.addEventListener('click',()=>{input.value=value==='Tots els clubs'?'':value;input.dispatchEvent(new Event('input',{bubbles:true}));input.focus();menu.classList.remove('open')});return b}));menu.classList.toggle('open',document.activeElement===input&&values.length>0)};
     input.addEventListener('focus',draw);input.addEventListener('input',draw);input.addEventListener('keydown',e=>{if(e.key==='Escape')menu.classList.remove('open')});input.addEventListener('blur',()=>setTimeout(()=>menu.classList.remove('open'),130));input._zokDraw=draw;
   }
   function setSuggestions(input, values) { input._zokOptions=[...new Set(values)]; input._zokDraw?.(); }
@@ -576,14 +604,14 @@
     menu.setAttribute('role','listbox');input.parentNode.insertBefore(wrap,input);wrap.append(input,menu);
     let suppress=false;
     const draw=()=>{
-      const q=String(input.value||'').trim()?catKey(input.value):'';
+      const q=isAllChoice(input.value,'Totes les competicions')||isFavoriteChoice(input.value)?'':catKey(input.value);
       const families=new Set(availableCategories.filter(x=>!q||x.key.includes(q)).map(x=>x.family));
-      const options=availableCategories.filter(x=>!q||(families.has(x.family)&&(x.kind==='family'||x.key.includes(q)||x.family.includes(q))));
+      const options=[{label:'Totes les competicions',key:'',kind:'special'},{label:FAVORITES_CHOICE,key:catKey(FAVORITES_CHOICE),kind:'special'},...availableCategories.filter(x=>!q||(families.has(x.family)&&(x.kind==='family'||x.key.includes(q)||x.family.includes(q))))];
       menu.replaceChildren(...options.map(option=>{
-        const button=make('button',option.kind==='family'?'zok-category-family':'zok-category-group',option.label);
+        const button=make('button',option.kind==='group'?'zok-category-group':'zok-category-family',option.label);
         button.type='button';button.setAttribute('role','option');button.setAttribute('aria-selected',String(selectedCategory?.key===option.key));
         button.addEventListener('mousedown',e=>e.preventDefault());
-        button.addEventListener('click',()=>{selectedCategory=option;input.value=option.label;suppress=true;menu.classList.remove('open');renderCards();});
+        button.addEventListener('click',()=>{selectedCategory=option.kind==='special'?null:option;input.value=option.key?option.label:'';suppress=true;menu.classList.remove('open');renderCards();});
         return button;
       }));
       menu.classList.toggle('open',!suppress&&document.activeElement===input&&options.length>0);
@@ -596,8 +624,7 @@
   }
   function updateCategoryOptions(){
     const club=clubFilter.value;
-    availableCategories=categoryChoices(matches.filter(r=>!club||
-      ['home','away'].some(side=>queryMatches(teamLabel(r[side],teamKey(r[side],r[side+'Logo'],r,side),r,side),club))));
+    availableCategories=categoryChoices(matches.filter(r=>clubMatches(r,club)));
     categoryFilter._zokDraw?.();
   }
 
@@ -606,7 +633,7 @@
     syncMissingActa();
     const selected = matches.filter(r =>
       (!onlyMissingActa || (norm(r.actaState)!=='ADMINISTRATIVE' && r.federation!=='HE' && !/^OK\s*LIGA(?:\s|$)/.test(norm(r.competition)) && !recentActaUrl(r) && !/^\d{3,10}$/.test(String(r.matchId||r.idp||'').trim()))) &&
-      (!club || queryMatches(teamLabel(r.home,teamKey(r.home,r.homeLogo),r,'home'),club) || queryMatches(teamLabel(r.away,teamKey(r.away,r.awayLogo),r,'away'),club)) &&
+      clubMatches(r,club) &&
       categoryMatches(r,category,availableCategories,selectedCategory));
     const sameFixture = row => focusRow && (row.federation === 'HE') === (focusRow.federation === 'HE') &&
       key(row) === key(focusRow) && matchNumber(row) === matchNumber(focusRow);
@@ -618,7 +645,7 @@
     if (!selected.length) {
       if(activePeriod==='live'){
         const current=madridTimeKey(new Date());
-        const upcoming=loadedRows.filter(r=>r&&allowResult(r)&&/^20\d\d-\d\d-\d\d$/.test(String(r.iso))&&/^\d{2}:\d{2}$/.test(String(r.time))&&r.home&&r.away&&rowDateKey(r)>current&&!cancelledStatus.test(norm(r.status))&&!liveStatus.test(norm(r.status))&&!confirmedFinish(r,current)&&(!club||['home','away'].some(side=>queryMatches(teamLabel(r[side],teamKey(r[side],r[side+'Logo'],r,side),r,side),club)))&&categoryMatches(r,category,availableCategories,selectedCategory)).sort((a,b)=>rowDateKey(a).localeCompare(rowDateKey(b))||norm(a.competition).localeCompare(norm(b.competition),'ca'));
+        const upcoming=loadedRows.filter(r=>r&&allowResult(r)&&/^20\d\d-\d\d-\d\d$/.test(String(r.iso))&&/^\d{2}:\d{2}$/.test(String(r.time))&&r.home&&r.away&&rowDateKey(r)>current&&!cancelledStatus.test(norm(r.status))&&!liveStatus.test(norm(r.status))&&!confirmedFinish(r,current)&&clubMatches(r,club)&&categoryMatches(r,category,availableCategories,selectedCategory)).sort((a,b)=>rowDateKey(a).localeCompare(rowDateKey(b))||norm(a.competition).localeCompare(norm(b.competition),'ca'));
         const box=make('div','empty');
         box.append(make('div','',club||category?'Ara no hi ha cap partit en joc amb aquests filtres.':'Ara no hi ha cap partit en joc.'));
         const next=upcoming[0];
