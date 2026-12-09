@@ -899,8 +899,7 @@ function mountPreferentTabs(d,scroll,foot,pdfButton,result,fmt,data,initialTab=0
 .zok-pref-team{background:#102e45;border:1px solid #385c76;border-radius:6px;padding:5px 6px;margin:4px 0;gap:4px}
 .zok-pref-team strong{font-size:11px}.zok-pref-team small{font-size:9px}
 .zok-pref-favorite{background:#fbc252;color:#10283c;border-color:#fbc252}.zok-pref-favorite small{color:#294354}
-@media(min-width:390px) and (max-width:600px){.zok-pref-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.zok-pref-grid .zok-pref-card{padding:5px}.zok-pref-grid .zok-pref-team{flex-wrap:wrap}.zok-pref-grid .zok-pref-coef{font-size:10px}}
-@media(max-width:389px){.zok-pref-grid{grid-template-columns:1fr}}
+@media(max-width:767px), (pointer:coarse) and (max-width:1000px){.zok-ranking-dialog .zok-pref-grid{grid-template-columns:minmax(0,1fr);gap:9px}.zok-pref-grid .zok-pref-card{padding:9px}.zok-pref-grid .zok-pref-team{flex-wrap:nowrap}.zok-pref-grid .zok-pref-team strong{font-size:12px}}
 `;document.head.append(style);
  }
  const d=el('dialog','zok-ranking-dialog'),head=el('div','zok-ranking-head'),title=setRankingLabel(el('strong'),'RÀNQUING',20),close=el('button','','×'),pdfButton=el('button','zok-ranking-pdf','↓ PDF'),meta=el('div','zok-ranking-meta','Carregant classificacions FECAPA…'),scroll=el('div','zok-ranking-scroll'),foot=el('div','zok-ranking-foot','Rànquing ZonaOK (no oficial). Posició al grup, després PTS/PJ · desempat GF/GC. Daurat fosc: primers · blau: segons · granat: 4 millors tercers.');
