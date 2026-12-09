@@ -27,6 +27,10 @@
     if (value !== undefined) el.textContent = value;
     return el;
   };
+  function periodIcon(name){
+    const paths={history:'<path d="M3 12a9 9 0 1 1 3 6.7M3 4v8h8M12 7v5l3 2"/>',live:'<circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M8 8a6 6 0 0 0 0 8m8-8a6 6 0 0 1 0 8M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M12 13v4l3 1"/>',shield:'<path d="M12 22S4 18 4 10V5l8-3 8 3v5c0 8-8 12-8 12Z"/>',trophy:'<path d="M8 3h8v8a4 4 0 0 1-8 0V3ZM8 5H4v3a5 5 0 0 0 5 5m7-8h4v3a5 5 0 0 1-5 5m-3 2v5m-5 0h10"/>',file:'<path d="M13 3H5v18h9M13 3v5h5v3M13 3l5 5"/><circle cx="17" cy="16" r="4"/><path d="m20 19 3 3"/>'};
+    const span=make('span','zok-period-icon');span.dataset.icon=name;span.setAttribute('aria-hidden','true');span.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+paths[name]+'</svg>';return span;
+  }
   const hasScore = s => s !== '' && s !== null && s !== undefined &&
     Number.isInteger(Number(s)) && Number(s) >= 0 && Number(s) < 200;
   const validResult = r => hasScore(r.homeScore) && hasScore(r.awayScore);
@@ -816,6 +820,13 @@
       body main.app #${ID} .zok-period-tabs.zok-scope-switch button{font-size:clamp(10px,3.2vw,13px)!important}
       #${ID} .zok-period-tabs button{min-width:0;min-height:37px;padding:8px 4px;border:1px solid #719cba88;border-radius:11px;background:#173b55;color:#edf6ff;font:inherit;font-size:13px;font-weight:750;cursor:pointer}
       #${ID} .zok-period-tabs button[aria-pressed=true]{background:#fbc252;border-color:#fbc252;color:#10283c}
+      #${ID} .zok-period-icon{display:inline-flex;vertical-align:middle;width:16px;height:16px;margin-right:4px;color:#b6d2e5;flex:none}
+      #${ID} .zok-period-icon svg{width:100%;height:100%;display:block}
+      #${ID} .zok-period-tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+      #${ID} .zok-period-tabs button .zok-period-icon{width:23px;height:23px;margin:0;color:#fbc252}
+      #${ID} .zok-period-tabs button .zok-period-icon[data-icon=live]{color:#52cf85}
+      #${ID} .zok-period-tabs button[aria-pressed=true] .zok-period-icon{color:#10283c}
+      #${ID} .zok-recent-admin-filter .zok-period-icon{color:inherit}
       #${ID} .zok-period-tabs button:focus-visible{outline:2px solid #fff;outline-offset:2px}
       /* V4 · Dues línies i sense franja inferior: només menú Resultats. */
       #${ID} .cards{display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
@@ -921,17 +932,17 @@
     counter = make('span', 'section-tag', '0 partits');
     header.append(left, counter);
     const filterRow = make('div', 'zok-recent-filters');
-    const clubLabel = make('label', '', 'Club');
+    const clubLabel = make('label', '', 'Club');clubLabel.prepend(periodIcon('shield'));
     clubFilter = make('input');
     clubFilter.type = 'search'; clubFilter.placeholder = 'Tots els clubs'; clubFilter.setAttribute('list','zok-results-clubs');
     clubFilter.setAttribute('aria-label', 'Filtra els resultats per club');
     clubLabel.append(clubFilter); mountSuggestions(clubFilter);
-    const categoryLabel = make('label', '', 'Competició / Categories');
+    const categoryLabel = make('label', '', 'Competició / Categories');categoryLabel.prepend(periodIcon('trophy'));
     categoryFilter = make('input');
     categoryFilter.type='search'; categoryFilter.placeholder='Totes les competicions';
     categoryFilter.setAttribute('aria-label','Filtra per competició o grup');
     categoryLabel.append(categoryFilter); mountCategorySuggestions(categoryFilter);
-    missingActaButton = make('button','zok-recent-admin-filter','⌕ Sense acta');
+    missingActaButton = make('button','zok-recent-admin-filter','Sense acta');missingActaButton.prepend(periodIcon('file'));
     missingActaButton.type='button';missingActaButton.hidden=true;
     missingActaButton.setAttribute('aria-label','Mostra només els partits sense acta');
     missingActaButton.setAttribute('aria-pressed','false');
@@ -953,7 +964,7 @@
     window.addEventListener('zonaok:federacio-canvi',()=>{notificationMode='';syncFederationLinks();});
     statusRow.append(status,federationLinks);
     const tabs=make('div','zok-period-tabs zok-scope-switch');tabs.setAttribute('role','group');tabs.setAttribute('aria-label','Període dels partits');
-    pastButton=make('button','','Darrers 7 dies');liveButton=make('button','','En JOC');upcomingButton=make('button','','Pròximament');
+    pastButton=make('button','','Darrers 7 dies');liveButton=make('button','','En JOC');upcomingButton=make('button','','Pròximament');pastButton.prepend(periodIcon('history'));liveButton.prepend(periodIcon('live'));upcomingButton.prepend(periodIcon('calendar'));
     for(const button of [pastButton,liveButton,upcomingButton])button.type='button';
     pastButton.onclick=()=>selectPeriod('past');liveButton.onclick=()=>{selectPeriod('live');void openResults(true);};upcomingButton.onclick=()=>selectPeriod('upcoming');
     tabs.append(pastButton,liveButton,upcomingButton);
