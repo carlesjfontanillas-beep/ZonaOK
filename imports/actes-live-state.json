@@ -1,7 +1,7 @@
 {
   "window": {
-    "from": "2026-12-01",
-    "to": "2026-12-08"
+    "from": "2026-12-02",
+    "to": "2026-12-09"
   },
   "windowLeagueChecks": {
     "4779": "2026-11-29T20:23:30Z",
@@ -15,7 +15,7 @@
     "4782": "2026-12-06T19:22:01Z",
     "4786": "2026-12-08T20:21:28Z",
     "4807": "2026-12-05T18:10:25Z",
-    "4784": "2026-12-06T16:27:27Z",
+    "4784": "2026-12-09T20:38:53Z",
     "4802": "2026-12-06T16:02:45Z",
     "4803": "2026-11-29T18:38:10Z",
     "5082": "2026-12-02T21:54:38Z",
@@ -67,48 +67,61 @@
     "phase": "ids",
     "before": {
       "window": {
-        "from": "2026-12-01",
-        "to": "2026-12-08"
+        "from": "2026-12-02",
+        "to": "2026-12-09"
       },
-      "total": 264,
+      "total": 270,
       "catalogTotal": 12231,
-      "identified": 6,
-      "actaRequired": 6,
-      "nationalScoreOnly": 24,
-      "nationalWithScore": 24,
+      "identified": 1,
+      "actaRequired": 2,
+      "nationalScoreOnly": 23,
+      "nationalWithScore": 23,
       "nationalMissingScore": 0,
-      "allWindowMissingScores": 1,
-      "missingHistoricalIDs": 0,
+      "allWindowMissingScores": 8,
+      "missingHistoricalIDs": 1,
       "missingHistoricalScores": 0,
-      "historical": 6,
-      "verified": 5,
+      "historical": 2,
+      "verified": 1,
       "historicalUnverified": 1,
-      "pendingWithID": 1
+      "pendingWithID": 0
     },
     "after": {
       "window": {
-        "from": "2026-12-01",
-        "to": "2026-12-08"
+        "from": "2026-12-02",
+        "to": "2026-12-09"
       },
-      "total": 264,
+      "total": 270,
       "catalogTotal": 12231,
-      "identified": 6,
-      "actaRequired": 6,
-      "nationalScoreOnly": 24,
-      "nationalWithScore": 24,
+      "identified": 1,
+      "actaRequired": 2,
+      "nationalScoreOnly": 23,
+      "nationalWithScore": 23,
       "nationalMissingScore": 0,
-      "allWindowMissingScores": 1,
-      "missingHistoricalIDs": 0,
+      "allWindowMissingScores": 8,
+      "missingHistoricalIDs": 1,
       "missingHistoricalScores": 0,
-      "historical": 6,
-      "verified": 5,
+      "historical": 2,
+      "verified": 1,
       "historicalUnverified": 1,
-      "pendingWithID": 1
+      "pendingWithID": 0
     },
     "legacyIDs": 0,
     "calendarIDs": 0,
-    "checks": [],
-    "untriedLeagues": 0
+    "checks": [
+      {
+        "league": "4784",
+        "error": "TimeoutError"
+      }
+    ],
+    "untriedLeagues": 0,
+    "selectedLeagues": [
+      "4784"
+    ],
+    "priorityLeagues": {
+      "4784": 1
+    },
+    "unresolvedWithoutLeague": 0,
+    "territorialCandidates": 1
   },
   "windowFieldAudits": {},
   "windowActAttempts": {
@@ -8789,118 +8802,106 @@
     "phase": "acts",
     "before": {
       "window": {
-        "from": "2026-12-01",
-        "to": "2026-12-08"
+        "from": "2026-12-02",
+        "to": "2026-12-09"
       },
-      "total": 264,
+      "total": 270,
       "catalogTotal": 12231,
-      "identified": 6,
-      "actaRequired": 6,
-      "nationalScoreOnly": 24,
-      "nationalWithScore": 24,
+      "identified": 1,
+      "actaRequired": 2,
+      "nationalScoreOnly": 23,
+      "nationalWithScore": 23,
       "nationalMissingScore": 0,
-      "allWindowMissingScores": 1,
-      "missingHistoricalIDs": 0,
+      "allWindowMissingScores": 8,
+      "missingHistoricalIDs": 1,
       "missingHistoricalScores": 0,
-      "historical": 6,
-      "verified": 5,
+      "historical": 2,
+      "verified": 1,
       "historicalUnverified": 1,
-      "pendingWithID": 1
+      "pendingWithID": 0
     },
     "after": {
       "window": {
-        "from": "2026-12-01",
-        "to": "2026-12-08"
+        "from": "2026-12-02",
+        "to": "2026-12-09"
       },
-      "total": 264,
+      "total": 270,
       "catalogTotal": 12231,
-      "identified": 6,
-      "actaRequired": 6,
-      "nationalScoreOnly": 24,
-      "nationalWithScore": 24,
+      "identified": 1,
+      "actaRequired": 2,
+      "nationalScoreOnly": 23,
+      "nationalWithScore": 23,
       "nationalMissingScore": 0,
-      "allWindowMissingScores": 1,
-      "missingHistoricalIDs": 0,
+      "allWindowMissingScores": 8,
+      "missingHistoricalIDs": 1,
       "missingHistoricalScores": 0,
-      "historical": 6,
-      "verified": 5,
+      "historical": 2,
+      "verified": 1,
       "historicalUnverified": 1,
-      "pendingWithID": 1
+      "pendingWithID": 0
     },
-    "selected": 1,
-    "attempted": 1,
+    "selected": 0,
+    "attempted": 0,
     "verified": 0,
-    "pending": 1,
-    "reasons": {
-      "summary_empty": 1
-    },
+    "pending": 0,
+    "reasons": {},
     "reusedVerified": 0,
-    "matchDiagnostics": {
-      "4789|152962": {
-        "status": "pending",
-        "reason": "summary_empty",
-        "checkedAt": "2026-12-08T20:56:44.153519+00:00",
-        "staffSides": {
-          "home": 0,
-          "away": 0
-        }
-      }
-    },
-    "remainingEligible": 1,
+    "matchDiagnostics": {},
+    "remainingEligible": 0,
     "coverage": {
-      "verifiedWithAllTrackedFields": 5,
+      "verifiedWithAllTrackedFields": 1,
       "verifiedWithGaps": 0,
       "playerFields": {
         "Núm.": {
-          "present": 88,
+          "present": 18,
           "missing": 0
         },
         "P": {
-          "present": 88,
+          "present": 18,
           "missing": 0
         },
         "C": {
-          "present": 88,
+          "present": 18,
           "missing": 0
         },
         "5i": {
-          "present": 88,
+          "present": 18,
           "missing": 0
         },
         "G": {
-          "present": 88,
+          "present": 18,
           "missing": 0
         },
         "As": {
-          "present": 88,
+          "present": 18,
           "missing": 0
         },
         "PEN": {
-          "present": 88,
+          "present": 18,
           "missing": 0
         },
         "FD": {
-          "present": 88,
+          "present": 18,
           "missing": 0
         },
         "F→": {
-          "present": 88,
+          "present": 18,
           "missing": 0
         },
         "F←": {
-          "present": 88,
+          "present": 18,
           "missing": 0
         },
         "TA": {
-          "present": 88,
+          "present": 18,
           "missing": 0
         },
         "TB": {
-          "present": 88,
+          "present": 18,
           "missing": 0
         },
         "TR": {
-          "present": 88,
+          "present": 18,
           "missing": 0
         }
       },
@@ -8914,32 +8915,13 @@
       "unconfirmedGapsByMatch": {}
     },
     "remainingAudit": 0,
-    "pendingCompleteActs": 1,
-    "pendingByMatch": {
-      "4789|152962": {
-        "iso": "2026-12-08",
-        "competition": "ALEVÍ OR 10",
-        "home": "CE ARENYS DE MUNT C",
-        "away": "REUS DEPORTIU C C",
-        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=152962",
-        "verified": false,
-        "missingFields": [],
-        "lastAttempt": {
-          "status": "pending",
-          "reason": "summary_empty",
-          "checkedAt": "2026-12-08T20:56:44.153519+00:00",
-          "staffSides": {
-            "home": 0,
-            "away": 0
-          }
-        }
-      }
-    },
+    "pendingCompleteActs": 0,
+    "pendingByMatch": {},
     "readyNext": 0,
     "players": 9994,
     "appearances": 98085
   },
-  "lastActsFinishedAt": "2026-12-08T20:57:07Z",
+  "lastActsFinishedAt": "2026-12-09T20:39:44Z",
   "territorialDiscoveryAt": "2026-12-06T11:12:27Z",
   "territorialCalendarIds": [
     "4817"
