@@ -499032,6 +499032,79 @@
         }
       },
       "statsRevision": 4
+    },
+    "4784|151729": {
+      "status": "verified",
+      "fingerprint": "[3,2,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151729\"]",
+      "checkedAt": "2026-12-09T20:46:08.111062+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "3",
+            "away": "2"
+          },
+          "FALTES": {
+            "home": "8",
+            "away": "9"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "1"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 8,
+          "away": 9
+        },
+        "header": {
+          "competition": "JUVENIL OR 8",
+          "season": "2026/2027",
+          "venue": "TORDERA",
+          "dateTime": "09/12/2026 - 20:15",
+          "round": "JORNADA 11",
+          "referee1": "SERRA MOTAS, LLUÍS"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "VILA MASFERRER, MARC"
+            },
+            {
+              "role": "Delegat",
+              "name": "NEWMAN MOSQUERA, DANIEL"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "LOPEZ GARCIA, IGNASI"
+            },
+            {
+              "role": "Delegat",
+              "name": "COMES VALOR, JUAN FRANCISCO"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "3-2",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
     }
   }
 }

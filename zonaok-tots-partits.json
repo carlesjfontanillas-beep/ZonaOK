@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-09T20:37:11Z",
+  "updatedAt": "2026-12-09T20:47:37Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-07T08:15:23Z",
@@ -162989,20 +162989,22 @@
       "venue": "TORDERA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "151729",
+      "leagueId": "4784",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151729",
       "status": "FINAL",
       "round": "",
       "homeScore": 3,
       "awayScore": 2,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-09T20:37:10Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-09T20:46:08.111062+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-09T20:37:10Z",
       "lastAgendaAt": "2026-11-28T09:35:02Z",
       "finalDetectedAt": "2026-12-09T20:37:10Z",
-      "lastDirecteAt": "2026-12-09T20:37:10Z"
+      "lastDirecteAt": "2026-12-09T20:37:10Z",
+      "actaCheckedAt": "2026-12-09T20:46:08.111062+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-12-09",
@@ -286244,8 +286246,8 @@
   "stats": {
     "total": 12231,
     "withScores": 6671,
-    "withActaLinks": 6590,
-    "verifiedActes": 6499
+    "withActaLinks": 6591,
+    "verifiedActes": 6500
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
