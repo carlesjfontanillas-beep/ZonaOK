@@ -499160,6 +499160,138 @@
         }
       },
       "statsRevision": 4
+    },
+    "5062|164086": {
+      "status": "verified",
+      "fingerprint": "[5,0,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=5062&vista=calendar&partido=164086\"]",
+      "checkedAt": "2026-12-09T22:08:15.973749+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "5",
+            "away": "0"
+          },
+          "FALTES": {
+            "home": "0",
+            "away": "1"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 0,
+          "away": 1
+        },
+        "header": {
+          "competition": "VETERANS GIRONA",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ MUNICIPAL D ESPORTS LLORET",
+          "dateTime": "09/12/2026 - 22:00",
+          "round": "JORNADA 5",
+          "referee1": "SALVAT SABATÉ, JORDI"
+        },
+        "staff": {
+          "home": [],
+          "away": []
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "5-0",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4782|151006": {
+      "status": "verified",
+      "fingerprint": "[2,2,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=calendar&partido=151006\"]",
+      "checkedAt": "2026-12-09T22:08:15.964428+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "2",
+            "away": "2"
+          },
+          "FALTES": {
+            "home": "6",
+            "away": "9"
+          },
+          "TARGETES BLAVES": {
+            "home": "1",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 6,
+          "away": 9
+        },
+        "header": {
+          "competition": "JÚNIOR OR 2",
+          "season": "2026/2027",
+          "venue": "COMPLEX ESPORTIU DE LES COMES",
+          "dateTime": "09/12/2026 - 21:35",
+          "round": "JORNADA 12",
+          "referee1": "BELLÉS MANRIQUE, SERGI"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "FERNANDEZ CASELLAS, FRANCESC"
+            },
+            {
+              "role": "Delegat",
+              "name": "MARTINEZ CODINA, SARA"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "MORENO GALCERAN, DANI"
+            },
+            {
+              "role": "Delegat",
+              "name": "SALDES BARBERÁ, IGNACIO JOSÉ"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "ORUS MACULET, JORDI"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "2-2",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
     }
   }
 }
