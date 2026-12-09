@@ -37,8 +37,18 @@ function installClearFilters(){
  const scan=()=>document.querySelectorAll(selector).forEach(attach);
  scan();new MutationObserver(records=>{for(const r of records)for(const n of r.addedNodes)if(n.nodeType===1){if(n.matches(selector))attach(n);n.querySelectorAll(selector).forEach(attach)}}).observe(document.body,{childList:true,subtree:true});
 }
+function installResultsIcon(){
+ const selector='.zok-bottom-nav button[data-tab="resultats"], .zok-bottom-nav #zok-nav-resultats-7dies, .zok-jp-bottom #zok-nav-resultats-7dies';
+ const scan=()=>document.querySelectorAll(selector).forEach(b=>{
+  if(b.dataset.zokMatchesIcon)return;
+  const span=b.querySelector('span');if(!span)return;
+  b.dataset.zokMatchesIcon='1';span.setAttribute('aria-hidden','true');
+  span.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="32" height="32" style="display:block;margin:auto" fill="none" aria-hidden="true"><rect x="8" y="6" width="48" height="52" rx="6" stroke="#fbc252" stroke-width="3"/><path d="M15 19l4 4 7-8M33 19h15" stroke="#9ab6cf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="33" r="5" fill="#52cf85"/><path d="M33 33h15" stroke="#52cf85" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="47" r="5" stroke="#fbc252" stroke-width="2"/><path d="M20 43v4l3 2M33 47h15" stroke="#fbc252" stroke-width="2.5" stroke-linecap="round"/></svg>';
+ });
+ scan();new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});
+}
 function mount(){
- installClearFilters();
+ installClearFilters();installResultsIcon();
  const mast=document.querySelector('main.app > .mast');
  if(!mast)return;
  // En Resultats, els accessos de capçalera han de sortir del mode de resultats.
