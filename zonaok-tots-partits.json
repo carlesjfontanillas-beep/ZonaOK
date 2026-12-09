@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-08T20:24:54Z",
+  "updatedAt": "2026-12-09T20:25:29Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-07T08:15:23Z",
@@ -314,14 +314,14 @@
       "unresolvedCount": 1
     },
     "directe": {
-      "capturedAt": "2026-12-08T18:55:44Z",
-      "mergedAt": "2026-12-08T18:55:45Z",
+      "capturedAt": "2026-12-09T20:25:29Z",
+      "mergedAt": "2026-12-09T20:25:29Z",
       "new": 0,
-      "updated": 183,
-      "unmatched": 0,
+      "updated": 0,
+      "unmatched": 1,
       "ambiguousOrInvalid": 0,
-      "unchanged": 1,
-      "stateRegistered": 1
+      "unchanged": 0,
+      "stateRegistered": 0
     },
     "actes": {
       "capturedAt": "2026-11-27T06:07:13Z",
@@ -162861,7 +162861,8 @@
         "proof": "unique-season-pair"
       },
       "finalDetectedAt": "2026-12-08T18:55:44Z",
-      "lastDirecteAt": "2026-12-08T18:55:44Z"
+      "lastDirecteAt": "2026-12-08T18:55:44Z",
+      "actaState": "pending"
     },
     {
       "iso": "2026-12-08",

@@ -1,10 +1,31 @@
 {
   "new": 0,
   "updated": 0,
-  "unmatched": 0,
-  "unchanged": 0,
+  "unmatched": 1,
   "ambiguousOrInvalid": 0,
-  "skipEmpty": true,
+  "unchanged": 0,
+  "unmatchedDetails": [
+    {
+      "reason": "no_unique_fixture",
+      "fecapa": {
+        "iso": "2026-12-09",
+        "time": "21:15",
+        "competition": "OK LIGA IBERDROLA",
+        "home": "HCA",
+        "away": "CCH",
+        "homeScore": 0,
+        "awayScore": 3,
+        "homeLogo": "",
+        "awayLogo": "",
+        "leagueId": "",
+        "matchId": "",
+        "status": "EN JOC"
+      },
+      "sameTimeCandidates": []
+    }
+  ],
   "stateRegistered": 0,
-  "stateRegistrationDetails": []
+  "stateRegistrationDetails": [],
+  "legacyActes": 6590,
+  "resultsLast7Days": 261
 }

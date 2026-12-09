@@ -1,69 +1,11 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-08T20:24:57Z",
+  "publishedAt": "2026-12-09T20:25:29Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "resultats-7dies",
   "agendaCount": 12231,
   "rows": [
-    {
-      "iso": "2026-12-01",
-      "time": "21:00",
-      "competition": "OK LIGA MASCULINA",
-      "home": "CPV",
-      "away": "LLEI",
-      "homeLogo": "",
-      "awayLogo": "",
-      "round": "JORNADA 6",
-      "venue": "",
-      "leagueId": "",
-      "matchId": "",
-      "homeScore": 4,
-      "awayScore": 2,
-      "status": "FINAL",
-      "actaUrl": "",
-      "stateFixtureSource": "FECAPA:En directe (competició estatal fora de l’Agenda)",
-      "stateIdentityCandidates": {
-        "home": [
-          "AMETLLER ORIGEN CP VILAFRANCA",
-          "CP VOLTREGA MOVENTO STERN"
-        ],
-        "away": [
-          "PONS LLEIDA"
-        ]
-      },
-      "finalDetectedAt": "2026-12-01T21:43:15Z",
-      "scoreSource": "En directe",
-      "scoreUpdatedAt": "2026-12-05T11:49:52Z",
-      "directeUpdatedAt": "2026-12-05T11:49:52Z",
-      "lastDirecteAt": "2026-12-05T11:49:52Z"
-    },
-    {
-      "iso": "2026-12-01",
-      "time": "22:15",
-      "competition": "LCV GRUP C",
-      "home": "CH RIPOLLET",
-      "away": "CLUB PATI SANT CELONI",
-      "venue": "PAVELLÓ RIPOLLET",
-      "homeLogo": "",
-      "awayLogo": "",
-      "matchId": "164245",
-      "leagueId": "5045",
-      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=5045&vista=calendar&partido=164245",
-      "status": "FINAL",
-      "round": "",
-      "homeScore": 3,
-      "awayScore": 3,
-      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-05T01:56:47Z",
-      "scoreSource": "En directe",
-      "directeUpdatedAt": "2026-12-05T01:56:47Z",
-      "lastAgendaAt": "2026-11-27T06:12:13Z",
-      "lastDirecteAt": "2026-12-05T01:56:47Z",
-      "finalDetectedAt": "2026-12-01T22:38:28Z",
-      "actaCheckedAt": "2026-12-01T22:41:13.937599+00:00",
-      "actaState": "available"
-    },
     {
       "iso": "2026-12-02",
       "time": "19:00",
@@ -7035,7 +6977,8 @@
         "proof": "unique-season-pair"
       },
       "finalDetectedAt": "2026-12-08T18:55:44Z",
-      "lastDirecteAt": "2026-12-08T18:55:44Z"
+      "lastDirecteAt": "2026-12-08T18:55:44Z",
+      "actaState": "pending"
     },
     {
       "iso": "2026-12-08",
