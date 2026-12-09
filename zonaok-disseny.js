@@ -58,8 +58,18 @@ function installStandingsIcon(){
  });
  scan();new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});
 }
+function installPlayersIcon(){
+ const selector='button[data-tab="players"],button#zok-nav-jugadors';
+ const scan=()=>document.querySelectorAll(selector).forEach(b=>{
+  if(!b.closest('.zok-bottom-nav,.zok-jp-bottom')||b.dataset.zokPlayersIcon)return;
+  const span=b.querySelector('span');if(!span)return;
+  b.dataset.zokPlayersIcon='1';span.setAttribute('aria-hidden','true');
+  span.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="32" height="32" style="display:block;margin:auto" aria-hidden="true"><circle cx="15" cy="12" r="7" stroke="#fbc252" stroke-width="2.5" fill="none"/><path d="M3 36v-5q0-10 12-10t12 10v5" stroke="#fbc252" stroke-width="2.5" fill="none" stroke-linecap="round"/><rect x="29" y="28" width="4" height="13" rx="1" fill="#9ab6cf"/><rect x="35" y="20" width="4" height="21" rx="1" fill="#9ab6cf"/><rect x="41" y="12" width="4" height="29" rx="1" fill="#fbc252"/></svg>';
+ });
+ scan();new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});
+}
 function mount(){
- installClearFilters();installResultsIcon();installStandingsIcon();
+ installClearFilters();installResultsIcon();installStandingsIcon();installPlayersIcon();
  const mast=document.querySelector('main.app > .mast');
  if(!mast)return;
  // En Resultats, els accessos de capçalera han de sortir del mode de resultats.
