@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-09T20:25:29Z",
+  "publishedAt": "2026-12-09T20:37:11Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "agenda",
   "rows": [
@@ -162656,15 +162656,17 @@
       "matchId": "",
       "leagueId": "",
       "actaUrl": "",
-      "status": "",
+      "status": "FINAL",
       "round": "",
-      "homeScore": null,
-      "awayScore": null,
+      "homeScore": 3,
+      "awayScore": 2,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "",
-      "scoreSource": "",
-      "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-28T09:35:02Z"
+      "scoreUpdatedAt": "2026-12-09T20:37:10Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-09T20:37:10Z",
+      "lastAgendaAt": "2026-11-28T09:35:02Z",
+      "finalDetectedAt": "2026-12-09T20:37:10Z",
+      "lastDirecteAt": "2026-12-09T20:37:10Z"
     },
     {
       "iso": "2026-12-09",
@@ -285903,7 +285905,7 @@
       "lastAgendaAt": "2026-11-27T06:12:13Z"
     }
   ],
-  "capturedAt": "2026-12-09T20:25:29Z",
+  "capturedAt": "2026-12-09T20:37:11Z",
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
     "BARÇA": "https://sidgad.cloud/fecapa/images/logos_clubes/234.png",
