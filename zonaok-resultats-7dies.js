@@ -822,8 +822,10 @@
       #${ID} .zok-period-tabs button[aria-pressed=true]{background:#fbc252;border-color:#fbc252;color:#10283c}
       #${ID} .zok-period-icon{display:inline-flex;vertical-align:middle;width:16px;height:16px;margin-right:4px;color:#b6d2e5;flex:none}
       #${ID} .zok-period-icon svg{width:100%;height:100%;display:block}
-      #${ID} .zok-period-tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
-      #${ID} .zok-period-tabs button .zok-period-icon{width:23px;height:23px;margin:0;color:#fbc252}
+      body main.app #${ID} .zok-period-tabs.zok-scope-switch button{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:5px!important;height:auto!important;min-height:44px!important;padding:8px 5px!important;line-height:1.2!important;white-space:normal!important;text-align:center;box-sizing:border-box;font-size:clamp(10px,2.85vw,13px)!important}
+      #${ID} .zok-period-tabs button .zok-period-icon{width:clamp(15px,4.2vw,22px);height:clamp(15px,4.2vw,22px);margin:0;color:#fbc252;flex:0 0 auto}
+      #${ID} .zok-period-tabs button .zok-period-label{min-width:0;line-height:1.2;overflow-wrap:normal}
+      @media(max-width:370px){body main.app #${ID} .zok-period-tabs.zok-scope-switch button{gap:3px!important;padding:7px 3px!important;font-size:10px!important}}
       #${ID} .zok-period-tabs button .zok-period-icon[data-icon=live]{color:#52cf85}
       #${ID} .zok-period-tabs button[aria-pressed=true] .zok-period-icon{color:#10283c}
       #${ID} .zok-recent-admin-filter .zok-period-icon{color:inherit}
@@ -964,7 +966,7 @@
     window.addEventListener('zonaok:federacio-canvi',()=>{notificationMode='';syncFederationLinks();});
     statusRow.append(status,federationLinks);
     const tabs=make('div','zok-period-tabs zok-scope-switch');tabs.setAttribute('role','group');tabs.setAttribute('aria-label','Període dels partits');
-    pastButton=make('button','','Darrers 7 dies');liveButton=make('button','','En JOC');upcomingButton=make('button','','Pròximament');pastButton.prepend(periodIcon('history'));liveButton.prepend(periodIcon('live'));upcomingButton.prepend(periodIcon('calendar'));
+    pastButton=make('button');liveButton=make('button');upcomingButton=make('button');for(const [button,icon,label] of [[pastButton,'history','Darrers 7 dies'],[liveButton,'live','En JOC'],[upcomingButton,'calendar','Pròximament']])button.append(periodIcon(icon),make('span','zok-period-label',label));
     for(const button of [pastButton,liveButton,upcomingButton])button.type='button';
     pastButton.onclick=()=>selectPeriod('past');liveButton.onclick=()=>{selectPeriod('live');void openResults(true);};upcomingButton.onclick=()=>selectPeriod('upcoming');
     tabs.append(pastButton,liveButton,upcomingButton);
