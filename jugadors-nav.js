@@ -16,7 +16,7 @@ function mount(){
  const fixed=$('.zok-nav-fixed');if(!fixed)return;
  const isPlayers=!!$('.zok-jp-bottom');
  if(!document.getElementById('zok-nav-jugadors')){
- const b=el('button','navbtn');b.type='button';b.id='zok-nav-jugadors';b.setAttribute('aria-label','Jugadors');b.title='Jugadors';const icon=el('span','','👥');icon.setAttribute('aria-hidden','true');b.append(icon,el('strong','','Jugadors'));const results=document.getElementById('zok-nav-resultats-7dies');if(results)results.after(b);else fixed.append(b);
+ const b=el('button','navbtn');b.type='button';b.id='zok-nav-jugadors';b.setAttribute('aria-label','Jugadors');b.title='Jugadors';const icon=el('span');icon.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="32" height="32" style="display:block;margin:auto" aria-hidden="true"><circle cx="15" cy="12" r="7" stroke="#fbc252" stroke-width="2.5" fill="none"/><path d="M3 36v-5q0-10 12-10t12 10v5" stroke="#fbc252" stroke-width="2.5" fill="none" stroke-linecap="round"/><rect x="29" y="28" width="4" height="13" rx="1" fill="#9ab6cf"/><rect x="35" y="20" width="4" height="21" rx="1" fill="#9ab6cf"/><rect x="41" y="12" width="4" height="29" rx="1" fill="#fbc252"/></svg>';icon.setAttribute('aria-hidden','true');b.append(icon,el('strong','','Jugadors'));const results=document.getElementById('zok-nav-resultats-7dies');if(results)results.after(b);else fixed.append(b);
  if(isPlayers){b.classList.add('active');b.setAttribute('aria-current','page');b.onclick=()=>{const back=$('#jp-profile-panel:not([hidden]) .zok-jp-profile-title button');if(back)back.click();else window.scrollTo({top:0,behavior:'auto'})}}
  else b.onclick=()=>location.href='jugadors.html?v=20261201-classificacions-verificades2';
  }
