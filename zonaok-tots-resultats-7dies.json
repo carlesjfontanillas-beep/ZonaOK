@@ -1,10 +1,10 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-09T20:47:40Z",
+  "publishedAt": "2026-12-09T21:43:23Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "resultats-7dies",
-  "agendaCount": 12231,
+  "agendaCount": 12232,
   "rows": [
     {
       "iso": "2026-12-02",
@@ -7121,6 +7121,61 @@
       "lastDirecteAt": "2026-12-09T20:37:10Z",
       "actaCheckedAt": "2026-12-09T20:46:08.111062+00:00",
       "actaState": "available"
+    },
+    {
+      "iso": "2026-12-09",
+      "time": "21:15",
+      "competition": "OK LIGA IBERDROLA",
+      "home": "HCA",
+      "away": "CCH",
+      "homeLogo": "",
+      "awayLogo": "",
+      "round": "JORNADA 7",
+      "venue": "",
+      "leagueId": "",
+      "matchId": "",
+      "homeScore": 2,
+      "awayScore": 5,
+      "status": "FINAL",
+      "actaUrl": "",
+      "stateFixtureSource": "FECAPA:En directe (competició estatal fora de l’Agenda)",
+      "stateIdentityCandidates": {
+        "home": [
+          "LLEIDANET HC ALPICAT"
+        ],
+        "away": [
+          "FENIE ENERGIA CERDANYOLA CCH"
+        ]
+      },
+      "finalDetectedAt": "2026-12-09T21:43:22Z",
+      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-09T21:43:22Z",
+      "directeUpdatedAt": "2026-12-09T21:43:22Z",
+      "lastDirecteAt": "2026-12-09T21:43:22Z"
+    },
+    {
+      "iso": "2026-12-09",
+      "time": "22:15",
+      "competition": "LCV GRUP B",
+      "home": "CLUB HOQUEI CANET",
+      "away": "CHP SANT FELIU",
+      "venue": "PISTA CANET",
+      "homeLogo": "",
+      "awayLogo": "",
+      "matchId": "",
+      "leagueId": "",
+      "actaUrl": "",
+      "status": "FINAL",
+      "round": "",
+      "homeScore": 1,
+      "awayScore": 5,
+      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "scoreUpdatedAt": "2026-12-09T21:43:22Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-09T21:43:22Z",
+      "lastAgendaAt": "2026-11-27T06:12:13Z",
+      "finalDetectedAt": "2026-12-09T21:43:22Z",
+      "lastDirecteAt": "2026-12-09T21:43:22Z"
     }
   ]
 }

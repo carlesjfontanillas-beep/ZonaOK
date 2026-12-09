@@ -1,31 +1,23 @@
 {
   "new": 0,
-  "updated": 0,
-  "unmatched": 1,
+  "updated": 2,
+  "unmatched": 0,
   "ambiguousOrInvalid": 0,
   "unchanged": 1,
-  "unmatchedDetails": [
+  "unmatchedDetails": [],
+  "stateRegistered": 1,
+  "stateRegistrationDetails": [
     {
-      "reason": "no_unique_fixture",
-      "fecapa": {
-        "iso": "2026-12-09",
-        "time": "21:15",
-        "competition": "OK LIGA IBERDROLA",
-        "home": "HCA",
-        "away": "CCH",
-        "homeScore": 2,
-        "awayScore": 5,
-        "homeLogo": "",
-        "awayLogo": "",
-        "leagueId": "",
-        "matchId": "",
-        "status": "EN JOC"
-      },
-      "sameTimeCandidates": []
+      "iso": "2026-12-09",
+      "time": "21:15",
+      "competition": "OK LIGA IBERDROLA",
+      "home": "HCA",
+      "away": "CCH",
+      "homeScore": 2,
+      "awayScore": 5,
+      "identityPending": []
     }
   ],
-  "stateRegistered": 0,
-  "stateRegistrationDetails": [],
   "legacyActes": 6591,
-  "resultsLast7Days": 262
+  "resultsLast7Days": 264
 }

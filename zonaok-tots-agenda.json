@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-09T20:47:40Z",
+  "publishedAt": "2026-12-09T21:43:23Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "agenda",
   "rows": [
@@ -162672,6 +162672,37 @@
     },
     {
       "iso": "2026-12-09",
+      "time": "21:15",
+      "competition": "OK LIGA IBERDROLA",
+      "home": "HCA",
+      "away": "CCH",
+      "homeLogo": "",
+      "awayLogo": "",
+      "round": "JORNADA 7",
+      "venue": "",
+      "leagueId": "",
+      "matchId": "",
+      "homeScore": 2,
+      "awayScore": 5,
+      "status": "FINAL",
+      "actaUrl": "",
+      "stateFixtureSource": "FECAPA:En directe (competició estatal fora de l’Agenda)",
+      "stateIdentityCandidates": {
+        "home": [
+          "LLEIDANET HC ALPICAT"
+        ],
+        "away": [
+          "FENIE ENERGIA CERDANYOLA CCH"
+        ]
+      },
+      "finalDetectedAt": "2026-12-09T21:43:22Z",
+      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-09T21:43:22Z",
+      "directeUpdatedAt": "2026-12-09T21:43:22Z",
+      "lastDirecteAt": "2026-12-09T21:43:22Z"
+    },
+    {
+      "iso": "2026-12-09",
       "time": "21:35",
       "competition": "JÚNIOR OR 2",
       "home": "IGUALADA HC A",
@@ -162798,15 +162829,17 @@
       "matchId": "",
       "leagueId": "",
       "actaUrl": "",
-      "status": "",
+      "status": "FINAL",
       "round": "",
-      "homeScore": null,
-      "awayScore": null,
+      "homeScore": 1,
+      "awayScore": 5,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "",
-      "scoreSource": "",
-      "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "scoreUpdatedAt": "2026-12-09T21:43:22Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-09T21:43:22Z",
+      "lastAgendaAt": "2026-11-27T06:12:13Z",
+      "finalDetectedAt": "2026-12-09T21:43:22Z",
+      "lastDirecteAt": "2026-12-09T21:43:22Z"
     },
     {
       "iso": "2026-12-09",
@@ -285907,7 +285940,7 @@
       "lastAgendaAt": "2026-11-27T06:12:13Z"
     }
   ],
-  "capturedAt": "2026-12-09T20:47:40Z",
+  "capturedAt": "2026-12-09T21:43:23Z",
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
     "BARÇA": "https://sidgad.cloud/fecapa/images/logos_clubes/234.png",
