@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-09T22:52:50Z",
+  "publishedAt": "2026-12-09T22:57:01Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "agenda",
   "rows": [
@@ -162868,20 +162868,22 @@
       "venue": "PAVELLÓ RIPOLLET",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "163808",
+      "leagueId": "5046",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=5046&vista=calendar&partido=163808",
       "status": "FINAL",
       "round": "",
       "homeScore": 5,
       "awayScore": 4,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-09T22:52:49Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-09T22:54:54.386585+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-09T22:52:49Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-09T22:52:49Z",
-      "lastDirecteAt": "2026-12-09T22:52:49Z"
+      "lastDirecteAt": "2026-12-09T22:52:49Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-09T22:54:54.386585+00:00"
     },
     {
       "iso": "2026-12-10",
@@ -285960,7 +285962,7 @@
       "lastAgendaAt": "2026-11-27T06:12:13Z"
     }
   ],
-  "capturedAt": "2026-12-09T22:52:50Z",
+  "capturedAt": "2026-12-09T22:57:01Z",
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
     "BARÇA": "https://sidgad.cloud/fecapa/images/logos_clubes/234.png",

@@ -499402,6 +499402,61 @@
         }
       },
       "statsRevision": 4
+    },
+    "5046|163808": {
+      "status": "verified",
+      "fingerprint": "[5,4,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=5046&vista=calendar&partido=163808\"]",
+      "checkedAt": "2026-12-09T22:54:54.386585+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "5",
+            "away": "4"
+          },
+          "FALTES": {
+            "home": "3",
+            "away": "4"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 3,
+          "away": 4
+        },
+        "header": {
+          "competition": "LCV MÀSTER 50",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ RIPOLLET",
+          "dateTime": "09/12/2026 - 22:15",
+          "round": "JORNADA 2",
+          "referee1": "GARCÍA CANO, ALEX"
+        },
+        "staff": {
+          "home": [],
+          "away": []
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "5-4",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
     }
   }
 }
