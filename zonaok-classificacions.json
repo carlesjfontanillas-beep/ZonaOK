@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-09T22:14:54.050573+00:00",
+  "capturedAt": "2026-12-09T22:22:03.522975+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -37322,8 +37322,8 @@
       "competition": "LCV",
       "leagueId": "5045",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=5045&vista=clasificaciones",
-      "capturedAt": "2026-12-04T22:39:29.944116+00:00",
-      "standingsAt": "2026-12-04T22:39:29.944116+00:00",
+      "capturedAt": "2026-12-09T22:22:03.522975+00:00",
+      "standingsAt": "2026-12-09T22:22:03.522975+00:00",
       "standings": [
         {
           "pos": "1",
@@ -37519,74 +37519,74 @@
         },
         {
           "pos": "9",
-          "team": "CLUB D'ESPORTS VENDRELL",
-          "teamId": "12739",
-          "teamLogo": "/fecapa/images/logos_clubes/332.png",
+          "team": "HOQUEI CLUB CASTELLAR",
+          "teamId": "12831",
+          "teamLogo": "/fecapa/images/logos_clubes/241_2.png",
           "played": "7",
           "points": "6",
-          "gf": "17",
-          "ga": "24",
-          "difference": "-7",
+          "gf": "15",
+          "ga": "21",
+          "difference": "-6",
           "stats": {
             "PTS": "6",
             "PJ": "7",
             "PG": "2",
             "PE": "0",
             "PP": "5",
-            "GF": "17",
-            "GC": "24",
-            "DIF": "-7",
-            "SAN": "0"
-          },
-          "shortTeam": "CEV",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "10",
-          "team": "HOQUEI CLUB CASTELLAR",
-          "teamId": "12831",
-          "teamLogo": "/fecapa/images/logos_clubes/241_2.png",
-          "played": "6",
-          "points": "3",
-          "gf": "12",
-          "ga": "21",
-          "difference": "-9",
-          "stats": {
-            "PTS": "3",
-            "PJ": "6",
-            "PG": "1",
-            "PE": "0",
-            "PP": "5",
-            "GF": "12",
+            "GF": "15",
             "GC": "21",
-            "DIF": "-9",
+            "DIF": "-6",
             "SAN": "0"
           },
           "shortTeam": "HCC",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "11",
+          "pos": "10",
           "team": "CE NOIA VETERANS",
           "teamId": "12832",
           "teamLogo": "/fecapa/images/logos_clubes/269.png",
-          "played": "7",
-          "points": "3",
-          "gf": "20",
-          "ga": "31",
-          "difference": "-11",
+          "played": "8",
+          "points": "6",
+          "gf": "25",
+          "ga": "35",
+          "difference": "-10",
           "stats": {
-            "PTS": "3",
-            "PJ": "7",
-            "PG": "1",
+            "PTS": "6",
+            "PJ": "8",
+            "PG": "2",
             "PE": "0",
             "PP": "6",
-            "GF": "20",
-            "GC": "31",
-            "DIF": "-11",
+            "GF": "25",
+            "GC": "35",
+            "DIF": "-10",
             "SAN": "0"
           },
           "shortTeam": "NOIV",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "11",
+          "team": "CLUB D'ESPORTS VENDRELL",
+          "teamId": "12739",
+          "teamLogo": "/fecapa/images/logos_clubes/332.png",
+          "played": "8",
+          "points": "6",
+          "gf": "17",
+          "ga": "27",
+          "difference": "-10",
+          "stats": {
+            "PTS": "6",
+            "PJ": "8",
+            "PG": "2",
+            "PE": "0",
+            "PP": "6",
+            "GF": "17",
+            "GC": "27",
+            "DIF": "-10",
+            "SAN": "0"
+          },
+          "shortTeam": "CEV",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -37594,20 +37594,20 @@
           "team": "CP CONGRES B",
           "teamId": "12744",
           "teamLogo": "/fecapa/images/logos_clubes/246_1.png",
-          "played": "5",
+          "played": "6",
           "points": "0",
-          "gf": "7",
-          "ga": "27",
-          "difference": "-20",
+          "gf": "11",
+          "ga": "32",
+          "difference": "-21",
           "stats": {
             "PTS": "0",
-            "PJ": "5",
+            "PJ": "6",
             "PG": "0",
             "PE": "0",
-            "PP": "5",
-            "GF": "7",
-            "GC": "27",
-            "DIF": "-20",
+            "PP": "6",
+            "GF": "11",
+            "GC": "32",
+            "DIF": "-21",
             "SAN": "0"
           },
           "shortTeam": "PCBB",
@@ -48500,12 +48500,6 @@
     {
       "leagueId": "5045",
       "group": "LCV GRUP A",
-      "team": "CLUB D'ESPORTS VENDRELL",
-      "shortTeam": "CEV"
-    },
-    {
-      "leagueId": "5045",
-      "group": "LCV GRUP A",
       "team": "HOQUEI CLUB CASTELLAR",
       "shortTeam": "HCC"
     },
@@ -48514,6 +48508,12 @@
       "group": "LCV GRUP A",
       "team": "CE NOIA VETERANS",
       "shortTeam": "NOIV"
+    },
+    {
+      "leagueId": "5045",
+      "group": "LCV GRUP A",
+      "team": "CLUB D'ESPORTS VENDRELL",
+      "shortTeam": "CEV"
     },
     {
       "leagueId": "5045",
