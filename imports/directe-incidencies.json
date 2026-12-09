@@ -1,9 +1,9 @@
 {
   "new": 0,
-  "updated": 1,
+  "updated": 0,
   "unmatched": 1,
   "ambiguousOrInvalid": 0,
-  "unchanged": 0,
+  "unchanged": 1,
   "unmatchedDetails": [
     {
       "reason": "no_unique_fixture",
@@ -13,7 +13,7 @@
         "competition": "OK LIGA IBERDROLA",
         "home": "HCA",
         "away": "CCH",
-        "homeScore": 0,
+        "homeScore": 1,
         "awayScore": 4,
         "homeLogo": "",
         "awayLogo": "",
@@ -26,6 +26,6 @@
   ],
   "stateRegistered": 0,
   "stateRegistrationDetails": [],
-  "legacyActes": 6590,
+  "legacyActes": 6591,
   "resultsLast7Days": 262
 }
