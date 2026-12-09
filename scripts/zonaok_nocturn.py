@@ -110,7 +110,11 @@ def fits(task,stage,now):
     minutes,agenda=TASKS[task]
     return local+timedelta(minutes=minutes)<=end and permitted(now,minutes,agenda,True)
 
-def recover(now):
+def stage_tasks(stage, sport='all'):
+    return tuple(t for t in (EARLY if stage=='early' else LATE) if sport=='all' or t.startswith(sport+'-'))
+
+def recover(now, sport='all'):
+    coordinator = COORDINATOR if sport=='all' else f'zonaok-nocturn-{sport}-coordinador.yml'
     stage=choose_stage(now,requested='recover')
     if stage=='none':
         print('Rescat nocturn: fora de finestra; cap importació',flush=True)
@@ -124,26 +128,26 @@ def recover(now):
             return True
         stamp = timestamp(run.get('updated_at') or run.get('created_at'))
         return not stamp or now - stamp <= timedelta(minutes=15)
-    if any(blocks(r) for r in runs(COORDINATOR)):
+    if any(blocks(r) for r in runs(coordinator)):
         print('Rescat nocturn: coordinador actiu o en cua; no es duplica',flush=True)
         return 0
-    for task in EARLY if stage=='early' else LATE:
+    for task in stage_tasks(stage, sport):
         if task.startswith('he-') and he_access_held():continue
         state=task_state(task,stage,now)
         if state=='due' and fits(task,stage,now):
-            dispatch(COORDINATOR,{'stage':stage})
+            dispatch(coordinator,{'stage':stage})
             print('Rescat nocturn sol·licitat:',stage,task,flush=True)
             return 0
         print('Rescat nocturn:',task,state,flush=True)
     print('Rescat nocturn: cap torn executable pendent',flush=True)
     return 0
 
-def coordinate(stage):
+def coordinate(stage, sport='all'):
     token = night_prefix(utcnow(),stage)+os.environ['GITHUB_RUN_ID']+'-'+os.environ.get('GITHUB_RUN_ATTEMPT','1')
     report = {}
     failures = False
     stage_end = 5 if stage=='early' else 6
-    for task in EARLY if stage=='early' else LATE:
+    for task in stage_tasks(stage, sport):
         now = utcnow()
         local = now.astimezone(MADRID)
         minutes, agenda = TASKS[task]
@@ -206,14 +210,15 @@ def main():
     p.add_argument('--agenda',action='store_true')
     p.add_argument('--stage',choices=['auto','dry-run','early','late','recover'],default='auto')
     p.add_argument('--cron',default='')
+    p.add_argument('--sport',choices=['all','hc','he'],default='all')
     args=p.parse_args()
-    if args.action=='recover':return recover(utcnow())
+    if args.action=='recover':return recover(utcnow(),args.sport)
     if args.action=='stage':
         stage=choose_stage(utcnow(),args.cron,args.stage)
         print('Etapa:',stage);set_output('stage',stage);return 0
     if args.action=='coordinate':
         if args.stage not in ('early','late'):return 2
-        return coordinate(args.stage)
+        return coordinate(args.stage,args.sport)
     ok=permitted(utcnow(),args.minutes,args.agenda,args.action=='gate')
     print('Nocturn autoritzat:',ok)
     if args.action=='gate':
