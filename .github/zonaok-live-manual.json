@@ -1,4 +1,4 @@
 {
-  "request_id": "manual-recovery-20261209-1940-hc-he",
-  "purpose": "Recover due authorized HC and HE live lanes and Push after missed start; never override match windows or access holds."
+  "request_id": "manual-recovery-20261209-2123-coordinator-502",
+  "purpose": "Recover interrupted coordinator after GitHub HTTP 502; restore eligible live and Push lanes without overriding match windows, access holds or notification queue safeguards."
 }
