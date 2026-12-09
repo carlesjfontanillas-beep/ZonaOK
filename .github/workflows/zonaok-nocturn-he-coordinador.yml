@@ -1,0 +1,77 @@
+name: "ZonaOK Nocturn - Coordinador HE"
+run-name: "ZonaOK Nocturn - Coordinador HE"
+on:
+  workflow_dispatch:
+    inputs:
+      stage:
+        type: choice
+        options: [dry-run, early, late, recover]
+        default: dry-run
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/zonaok-nocturn-*.yml"
+      - "scripts/zonaok_nocturn.py"
+      - "tests/test_nocturn.py"
+  schedule:
+    - cron: '5 0 * * *'
+    - cron: '5 1 * * *'
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: zonaok-nocturn-he-coordinador
+  cancel-in-progress: false
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    outputs:
+      stage: ${{ steps.stage.outputs.stage }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install pyyaml
+      - name: Validar horaris, guardes i contractes de workflows
+        env:
+          PYTHONPATH: scripts:rfep
+        run: |
+          python -m unittest discover -s tests -p test_nocturn.py -v
+          python -m py_compile scripts/zonaok_nocturn.py rfep/auto_he.py
+          python rfep/test_auto_he.py
+      - name: Seleccionar etapa nocturna
+        id: stage
+        env:
+          STAGE: ${{ github.event_name == 'push' && 'dry-run' || inputs.stage || 'auto' }}
+          CRON: ${{ github.event.schedule }}
+        run: python scripts/zonaok_nocturn.py stage --stage "$STAGE" --cron "$CRON"
+  coordinar:
+    needs: validar
+    if: ${{ needs.validar.outputs.stage == 'early' || needs.validar.outputs.stage == 'late' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 175
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Executar blocs seqüencials
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STAGE: ${{ needs.validar.outputs.stage }}
+        run: python3 scripts/zonaok_nocturn.py coordinate --stage "$STAGE" --sport he
+      - name: Verificació final (sense accés a les federacions)
+        if: always()
+        env:
+          PYTHONPATH: scripts:rfep
+        run: |
+          git fetch origin main
+          git reset --hard origin/main
+          python3 scripts/zonaok_fecapa_unificat.py validate
+          python3 rfep/auto_he.py validate
+          python3 -c "import json; d=json.load(open('esp/auto-estat.json')); print('HE pendents:',len(d.get('pending',{})),'hold:',d.get('accessHold'))"
