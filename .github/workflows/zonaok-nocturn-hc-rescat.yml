@@ -1,0 +1,28 @@
+name: "ZonaOK Nocturn - Rescat independent HC"
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ['ZonaOK Nocturn - Coordinador HC']
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: '2,7,12,17,22,27,32,37,42,47,52,57 0-5 * * *'
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: zonaok-nocturn-rescat-hc
+  cancel-in-progress: false
+jobs:
+  rescat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Validar el rescat sense accedir a les federacions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/zonaok_nocturn.py recover --sport hc
