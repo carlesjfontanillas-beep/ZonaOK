@@ -115,7 +115,16 @@ def recover(now):
     if stage=='none':
         print('Rescat nocturn: fora de finestra; cap importació',flush=True)
         return 0
-    if any(r.get('status')!='completed' for r in runs(COORDINATOR)):
+    # Ignore obsolete waiting records, never ignore a running coordinator.
+    def blocks(run):
+        status = run.get('status')
+        if status == 'completed':
+            return False
+        if status not in ('queued', 'pending', 'requested', 'waiting'):
+            return True
+        stamp = timestamp(run.get('updated_at') or run.get('created_at'))
+        return not stamp or now - stamp <= timedelta(minutes=15)
+    if any(blocks(r) for r in runs(COORDINATOR)):
         print('Rescat nocturn: coordinador actiu o en cua; no es duplica',flush=True)
         return 0
     for task in EARLY if stage=='early' else LATE:
