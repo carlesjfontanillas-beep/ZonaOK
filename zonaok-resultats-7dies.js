@@ -908,7 +908,7 @@
     navButton.type = 'button';
     navButton.id = NAV_ID;
     navButton.setAttribute('aria-label', 'Resultats dels darrers set dies');
-    navButton.append(make('span', '', '🏁'), make('strong', '', 'Resultats'), make('small', '', 'Últims 7 dies'));
+    const navIcon=make('span');navIcon.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="32" height="32" style="display:block;margin:auto" fill="none" aria-hidden="true"><rect x="8" y="6" width="48" height="52" rx="6" stroke="#fbc252" stroke-width="3"/><path d="M15 19l4 4 7-8M33 19h15" stroke="#9ab6cf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="33" r="5" fill="#52cf85"/><path d="M33 33h15" stroke="#52cf85" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="47" r="5" stroke="#fbc252" stroke-width="2"/><path d="M20 43v4l3 2M33 47h15" stroke="#fbc252" stroke-width="2.5" stroke-linecap="round"/></svg>';navButton.append(navIcon, make('strong', '', 'Resultats'), make('small', '', 'Últims 7 dies'));
     grid.append(navButton);
 
     panel = make('section', 'section');
