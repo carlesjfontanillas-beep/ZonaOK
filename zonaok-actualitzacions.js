@@ -257,12 +257,38 @@ function sourceRow(host,label,at,detail,file,mode,button='Importar'){
  if(mode)info.append(el('small','',mode));
  row.append(info);if(file)row.append(workflowLink(file,button,mode||label));host.append(row);
 }
+const pushLanes=['hc-events','hc-incidents','he-events','he-incidents'];
+let pushStatus={};
+function pushSummary(laneStates,federation){
+ const lanes=pushLanes.filter(l=>l.startsWith(federation.toLowerCase()+'-')),records=lanes.map(l=>laneStates[l]);
+ if(records.some(x=>!x))return null;
+ const items=records.flatMap(x=>Object.values(x.items));
+ return {at:latest(items.filter(x=>x.status==='done').map(x=>x.ackAt)),done:items.filter(x=>x.status==='done').length,pending:items.filter(x=>x.status==='pending').length,blocked:items.filter(x=>x.status==='blocked').length,verified:latest(records.map(x=>x.storageVerifiedAt))};
+}
+function pushRow(host,federation){
+ const p=pushSummary(pushStatus,federation);
+ const detail=p?fmt(p.done)+' confirmats a la cua · '+fmt(p.pending)+' pendents · '+fmt(p.blocked)+' bloquejats':'Estat de les cues no disponible';
+ const mode=p?(p.at?'Última confirmació del transport':'Cap confirmació registrada a la cua actual')+(p.verified?' · Emmagatzematge verificat: '+date(p.verified):''):'No s’ha pogut verificar l’enviament';
+ sourceRow(host,'Notificacions push',p?.at||null,detail,'zonaok-push-events.yml',mode,'Push');
+}
+async function loadPushStatus(){
+ const base='https://raw.githubusercontent.com/carlesjfontanillas-beep/ZonaOK/zonaok-push-outbox/imports/push-outbox/';
+ const results=await Promise.allSettled(pushLanes.map(async lane=>{
+  const response=await fetch(base+lane+'.json?v='+Date.now(),{cache:'no-store',credentials:'omit'});
+  if(!response.ok)throw Error('HTTP '+response.status);
+  const x=await response.json();
+  if(x.schema!=='zonaok-push-outbox-v1'||x.lane!==lane||!x.items||typeof x.items!=='object'||Array.isArray(x.items))throw Error('Cua no vàlida');
+  return x;
+ }));
+ pushStatus={};results.forEach((r,i)=>{if(r.status==='fulfilled')pushStatus[pushLanes[i]]=r.value});
+ return pushLanes.filter(l=>!pushStatus[l]);
+}
 function sourceCards(s){
  const host=$('zok-dashboard-sources');host.replaceChildren();
  sourceRow(host,'HC Import Live',latest(Object.values(s.hcState?.last||{}).map(v=>v.at)),'Cicle de partits · directe, incidències, actes, jugadors i classificacions',HC_LIVE,'mode: tick','HC Live');
  for(const [key,label,file,mode,detail] of definitions)sourceRow(host,label,s.sources[key],detail(s),file,mode,key==='agenda'?'Agenda':'HC Live');
  sourceRow(host,'Incidències Nacional Catalana',stamp(s.hcState?.last?.incidencies?.at),'Seguiment de les incidències oficials',HC_LIVE,'mode: tick','HC Live');
- sourceRow(host,'Notificacions push',null,'Enviament integrat al cicle · accés manual de recuperació','zonaok-push-events.yml','test_scenario: scheduled_now · federation: HC','Push');
+ pushRow(host,'HC');
 }
 function table(cats,he=false){
  const t=el('table','zok-dashboard-table'),head=el('thead'),tr=el('tr');
@@ -314,7 +340,7 @@ function renderHE(packets){
  const modes=['agenda','directe','actes','classificacions','jugadors'];
  for(const [i,[label,at,detail]] of data.entries())sourceRow(host,label,at,detail,HE_LIVE,'mode: '+modes[i],'HE Live');
  sourceRow(host,'Vídeos OK Liga TV',latest([time(agenda),time(results),time(live)]),fmt([...rows.values()].filter(r=>/^https:\/\/www\.okliga\.tv\/player\/\d+$/.test(r.videoUrl||'')).length)+' partits amb enllaç',HE_LIVE,'mode: agenda','HE Live');
- sourceRow(host,'Notificacions push',null,'Enviament integrat al cicle · accés manual de recuperació','zonaok-push-events.yml','test_scenario: scheduled_now · federation: HE','Push');
+ pushRow(host,'HE');
  const cats=new Map();for(const r of rows.values()){const name=text(r.competition)||'Sense categoria';if(!cats.has(name))cats.set(name,{name,total:0,results:0,leagueIds:new Set(),groups:[]});const c=cats.get(name);c.total++;if(score(r))c.results++;if(r.leagueId)c.leagueIds.add(String(r.leagueId))}hePlayerCounts(cats,pr);
  const heCats=$('zok-dashboard-he-categories');if(heCats)heCats.replaceChildren(table([...cats.values()].sort((a,b)=>compareHE(a.name,b.name)),true));else host.append(table([...cats.values()].sort((a,b)=>compareHE(a.name,b.name)),true));
  return count;
@@ -333,6 +359,7 @@ async function refresh(){
   const valid=(x,i)=>x.status==='fulfilled'&&(i===0?Array.isArray(x.value?.matches):i===1?!!x.value?.competitions:i===2?!!x.value?.players:!!x.value?.last);
   const failed=res.map((x,i)=>valid(x,i)?null:names[i]).filter(Boolean);
   lastData=res.map((x,i)=>valid(x,i)?x.value:lastData[i]);
+  const pushFailed=await loadPushStatus();if(pushFailed.length)failed.push(...pushFailed.map(l=>'Push '+l));
   const s=summarize(...lastData);render(s);
   const heNames=['agenda','resultats','directe','actes-parcials','classificacions','jugadors-parcial','auto-estat'];
   const heRes=await Promise.allSettled(heNames.map(k=>json('esp/'+k+'.json').then(p=>k==='auto-estat'?p:(window.ZonaOKFederacions?.filterPacket(p)||p))));
