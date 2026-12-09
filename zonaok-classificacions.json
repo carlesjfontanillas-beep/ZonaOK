@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-09T20:52:26.242746+00:00",
+  "capturedAt": "2026-12-09T21:45:04.883661+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -37621,8 +37621,8 @@
       "competition": "LCV",
       "leagueId": "5045",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=5045&vista=clasificaciones",
-      "capturedAt": "2026-12-04T22:20:30.269113+00:00",
-      "standingsAt": "2026-12-04T22:20:30.269113+00:00",
+      "capturedAt": "2026-12-09T21:45:04.883661+00:00",
+      "standingsAt": "2026-12-09T21:45:04.883661+00:00",
       "standings": [
         {
           "pos": "1",
@@ -37674,6 +37674,30 @@
         },
         {
           "pos": "3",
+          "team": "CHP SANT FELIU",
+          "teamId": "12829",
+          "teamLogo": "/fecapa/images/logos_clubes/283.png",
+          "played": "4",
+          "points": "10",
+          "gf": "27",
+          "ga": "17",
+          "difference": "10",
+          "stats": {
+            "PTS": "10",
+            "PJ": "4",
+            "PG": "3",
+            "PE": "1",
+            "PP": "0",
+            "GF": "27",
+            "GC": "17",
+            "DIF": "10",
+            "SAN": "0"
+          },
+          "shortTeam": "VSFC",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "4",
           "team": "HCSENTMENAT",
           "teamId": "12737",
           "teamLogo": "/fecapa/images/logos_clubes/292_1.png",
@@ -37694,30 +37718,6 @@
             "SAN": "0"
           },
           "shortTeam": "HCS",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "4",
-          "team": "CHP SANT FELIU",
-          "teamId": "12829",
-          "teamLogo": "/fecapa/images/logos_clubes/283.png",
-          "played": "3",
-          "points": "7",
-          "gf": "22",
-          "ga": "16",
-          "difference": "6",
-          "stats": {
-            "PTS": "7",
-            "PJ": "3",
-            "PG": "2",
-            "PE": "1",
-            "PP": "0",
-            "GF": "22",
-            "GC": "16",
-            "DIF": "6",
-            "SAN": "0"
-          },
-          "shortTeam": "VSFC",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -37773,20 +37773,20 @@
           "team": "CLUB HOQUEI CANET",
           "teamId": "12826",
           "teamLogo": "/fecapa/images/logos_clubes/238_2.png",
-          "played": "3",
+          "played": "4",
           "points": "2",
-          "gf": "6",
-          "ga": "20",
-          "difference": "-14",
+          "gf": "7",
+          "ga": "25",
+          "difference": "-18",
           "stats": {
             "PTS": "2",
-            "PJ": "3",
+            "PJ": "4",
             "PG": "1",
             "PE": "0",
-            "PP": "2",
-            "GF": "6",
-            "GC": "20",
-            "DIF": "-14",
+            "PP": "3",
+            "GF": "7",
+            "GC": "25",
+            "DIF": "-18",
             "SAN": "1"
           },
           "shortTeam": "CHC",
@@ -48536,14 +48536,14 @@
     {
       "leagueId": "5045",
       "group": "LCV GRUP B",
-      "team": "HCSENTMENAT",
-      "shortTeam": "HCS"
+      "team": "CHP SANT FELIU",
+      "shortTeam": "VSFC"
     },
     {
       "leagueId": "5045",
       "group": "LCV GRUP B",
-      "team": "CHP SANT FELIU",
-      "shortTeam": "VSFC"
+      "team": "HCSENTMENAT",
+      "shortTeam": "HCS"
     },
     {
       "leagueId": "5045",
