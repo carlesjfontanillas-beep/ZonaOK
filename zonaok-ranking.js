@@ -925,6 +925,25 @@ function mountPreferentTabs(d,scroll,foot,pdfButton,result,fmt,data,initialTab=0
 .zok-ranking-dialog .zok-ranking-team-link{text-decoration:none}.zok-ranking-dialog .zok-ranking-team-link:hover{text-decoration:underline}
 .zok-ranking-dialog .zok-ranking-foot{background:#102e43;border-top:1px solid #325b74}
 @media(max-width:480px){.zok-ranking-dialog .zok-ranking-table{--rank-width:35px;font-size:11px}.zok-ranking-dialog .zok-ranking-table td{padding:6px 4px}.zok-ranking-dialog .zok-ranking-table td:first-child{padding:3px 2px}.zok-ranking-rank-badge,.zok-ranking-points{min-width:23px;padding:4px 3px}.zok-ranking-bands{margin:0 6px 6px;padding:5px 6px}.zok-ranking-band{padding:3px 6px}}
+
+/* Pronòstic: tipografia més llegible, sense alterar la taula de rànquing. */
+.zok-ranking-dialog .zok-forecast-visual{font-size:14px;line-height:1.45}
+.zok-ranking-dialog .zok-forecast-visual>h3:first-child{font-size:clamp(16px,4.2vw,22px)}
+.zok-ranking-dialog .zok-forecast-visual .zok-phase-title{font-size:17px}
+.zok-ranking-dialog .zok-forecast-visual .zok-phase-title small{font-size:12px}
+.zok-ranking-dialog .zok-forecast-visual .zok-phase-labels strong{font-size:16px}
+.zok-ranking-dialog .zok-forecast-visual .zok-phase-labels small{font-size:13px}
+.zok-ranking-dialog .zok-forecast-visual .zok-pref-card h3{font-size:15px}
+.zok-ranking-dialog .zok-forecast-visual .zok-pref-difficulty{font-size:13px}
+.zok-ranking-dialog .zok-forecast-visual .zok-pref-team strong{font-size:14px;line-height:1.3}
+.zok-ranking-dialog .zok-forecast-visual .zok-pref-team small{font-size:11px;line-height:1.4}
+.zok-ranking-dialog .zok-forecast-visual .zok-pref-coef{font-size:14px}
+.zok-ranking-dialog .zok-forecast-visual .zok-pref-team{padding:7px 7px;gap:7px}
+.zok-ranking-dialog .zok-forecast-visual .zok-pref-team>div{flex:1;min-width:0}
+.zok-ranking-dialog .zok-forecast-visual .zok-pref-note,.zok-ranking-dialog .zok-forecast-visual .zok-rank-note{font-size:13px}
+.zok-ranking-dialog .zok-forecast-visual .zok-rank-team-focus strong{font-size:14px}
+.zok-ranking-dialog .zok-forecast-visual .zok-rank-team-focus small{font-size:12px}
+.zok-ranking-dialog .zok-forecast-visual .zok-rank-group-label{font-size:11px}
 `;document.head.append(style);
  }
  const d=el('dialog','zok-ranking-dialog'),head=el('div','zok-ranking-head'),title=setRankingLabel(el('strong'),'RÀNQUING',20),close=el('button','','×'),pdfButton=el('button','zok-ranking-pdf','↓ PDF'),meta=el('div','zok-ranking-meta','Carregant classificacions FECAPA…'),scroll=el('div','zok-ranking-scroll'),foot=el('div','zok-ranking-foot','Rànquing ZonaOK (no oficial). Posició al grup, després PTS/PJ · desempat GF/GC. Daurat fosc: primers · blau: segons · granat: 4 millors tercers.');
