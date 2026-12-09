@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-08T20:30:43.495681+00:00",
+  "capturedAt": "2026-12-09T20:38:26.456877+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -9589,8 +9589,8 @@
       "category": "JUVENIL",
       "competition": "JUVENIL OR",
       "leagueId": "4784",
-      "capturedAt": "2026-12-05T19:08:43.370615+00:00",
-      "standingsAt": "2026-12-05T19:08:43.370615+00:00",
+      "capturedAt": "2026-12-09T20:38:26.456877+00:00",
+      "standingsAt": "2026-12-09T20:38:26.456877+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=clasificaciones",
       "standings": [
         {
@@ -9667,20 +9667,20 @@
           "team": "UEH BARBERÀ A",
           "teamId": "11567",
           "teamLogo": "/fecapa/images/logos_clubes/233.png",
-          "played": "9",
+          "played": "10",
           "points": "13",
-          "gf": "27",
-          "ga": "26",
-          "difference": "1",
+          "gf": "29",
+          "ga": "29",
+          "difference": "0",
           "stats": {
             "PTS": "13",
-            "PJ": "9",
+            "PJ": "10",
             "PG": "4",
             "PE": "1",
-            "PP": "4",
-            "GF": "27",
-            "GC": "26",
-            "DIF": "1"
+            "PP": "5",
+            "GF": "29",
+            "GC": "29",
+            "DIF": "0"
           },
           "shortTeam": "EHBA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -9710,6 +9710,29 @@
         },
         {
           "pos": "6",
+          "team": "CLUB PATI TORDERA B",
+          "teamId": "11383",
+          "teamLogo": "/fecapa/images/logos_clubes/297_1.png",
+          "played": "9",
+          "points": "6",
+          "gf": "25",
+          "ga": "37",
+          "difference": "-12",
+          "stats": {
+            "PTS": "6",
+            "PJ": "9",
+            "PG": "2",
+            "PE": "0",
+            "PP": "7",
+            "GF": "25",
+            "GC": "37",
+            "DIF": "-12"
+          },
+          "shortTeam": "CPTB",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "7",
           "team": "CE ARENYS DE MUNT B",
           "teamId": "11250",
           "teamLogo": "/fecapa/images/logos_clubes/232_1.png",
@@ -9729,29 +9752,6 @@
             "DIF": "-29"
           },
           "shortTeam": "DMBB",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "7",
-          "team": "CLUB PATI TORDERA B",
-          "teamId": "11383",
-          "teamLogo": "/fecapa/images/logos_clubes/297_1.png",
-          "played": "8",
-          "points": "3",
-          "gf": "22",
-          "ga": "35",
-          "difference": "-13",
-          "stats": {
-            "PTS": "3",
-            "PJ": "8",
-            "PG": "1",
-            "PE": "0",
-            "PP": "7",
-            "GF": "22",
-            "GC": "35",
-            "DIF": "-13"
-          },
-          "shortTeam": "CPTB",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         }
       ]
@@ -41624,14 +41624,14 @@
     {
       "leagueId": "4784",
       "group": "JUVENIL OR 8",
-      "team": "CE ARENYS DE MUNT B",
-      "shortTeam": "DMBB"
+      "team": "CLUB PATI TORDERA B",
+      "shortTeam": "CPTB"
     },
     {
       "leagueId": "4784",
       "group": "JUVENIL OR 8",
-      "team": "CLUB PATI TORDERA B",
-      "shortTeam": "CPTB"
+      "team": "CE ARENYS DE MUNT B",
+      "shortTeam": "DMBB"
     },
     {
       "leagueId": "4784",
