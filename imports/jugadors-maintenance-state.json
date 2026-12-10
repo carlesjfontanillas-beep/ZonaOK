@@ -499457,6 +499457,83 @@
         }
       },
       "statsRevision": 4
+    },
+    "4785|150567": {
+      "status": "verified",
+      "fingerprint": "[1,1,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar&partido=150567\"]",
+      "checkedAt": "2026-12-10T21:16:09.523867+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "1",
+            "away": "1"
+          },
+          "FALTES": {
+            "home": "11",
+            "away": "12"
+          },
+          "TARGETES BLAVES": {
+            "home": "1",
+            "away": "1"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 11,
+          "away": 12
+        },
+        "header": {
+          "competition": "JUVENIL PLATA 3",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ MUNICIPAL D ESPORTS SABADELL",
+          "dateTime": "10/12/2026 - 20:45",
+          "round": "JORNADA 11",
+          "referee1": "ROJO PEREZ, MARC"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "ESTEVE CASABLANCAS, JOAN"
+            },
+            {
+              "role": "2n entrenador",
+              "name": "CAZORLA DE LA ROSA, ADRIAN"
+            },
+            {
+              "role": "Delegat",
+              "name": "MUÑOZ VALLS, JORDI"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "LLOBET VILANOVA, SANTI"
+            },
+            {
+              "role": "Delegat",
+              "name": "CODINA MOLERO, MARIA DEL MAR"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "1-1",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
     }
   }
 }

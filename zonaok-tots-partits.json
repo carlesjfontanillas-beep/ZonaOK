@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-10T21:12:29Z",
+  "updatedAt": "2026-12-10T21:18:04Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-07T08:15:23Z",
@@ -163210,17 +163210,19 @@
       "venue": "PAVELLÓ MUNICIPAL D ESPORTS SABADELL",
       "homeLogo": "",
       "awayLogo": "",
-      "leagueId": "",
-      "matchId": "",
-      "actaUrl": "",
+      "leagueId": "4785",
+      "matchId": "150567",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar&partido=150567",
       "status": "FINAL",
       "lastAgendaAt": "2026-11-28T09:35:02Z",
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
       "finalDetectedAt": "2026-12-10T21:02:43Z",
-      "scoreSource": "En directe",
-      "scoreUpdatedAt": "2026-12-10T21:12:28Z",
+      "scoreSource": "FECAPA:acta_oficial",
+      "scoreUpdatedAt": "2026-12-10T21:16:09.523867+00:00",
       "directeUpdatedAt": "2026-12-10T21:12:28Z",
-      "lastDirecteAt": "2026-12-10T21:12:28Z"
+      "lastDirecteAt": "2026-12-10T21:12:28Z",
+      "actaCheckedAt": "2026-12-10T21:16:09.523867+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-12-10",
@@ -286307,8 +286309,8 @@
   "stats": {
     "total": 12232,
     "withScores": 6680,
-    "withActaLinks": 6597,
-    "verifiedActes": 6506
+    "withActaLinks": 6598,
+    "verifiedActes": 6507
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
