@@ -49,7 +49,7 @@ async function recover(workflow, token, now, inputs, grace) {
     }
   }
   // The next tick checks GitHub again before retrying an ambiguous POST.
-  await github(path + "/dispatch", token, { ref: "main", inputs });
+  await github(path + "/dispatches", token, { ref: "main", inputs });
   console.log(workflow, "recovery requested");
 }
 
