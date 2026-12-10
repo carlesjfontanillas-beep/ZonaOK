@@ -113,8 +113,8 @@ if __name__ == '__main__':
         page.locator('#zok-nav-resultats-7dies').evaluate('(el)=>el.click()')
         page.wait_for_selector('#zok-resultats-7dies .zok-scope-switch')
         periods=page.locator('#zok-resultats-7dies .zok-period-tabs button')
-        assert periods.count()==3
-        assert [x.strip().upper() for x in periods.all_text_contents()]==['DARRERS 7 DIES','EN JOC','PRÒXIMAMENT']
+        assert periods.count()==4
+        assert [x.strip().upper() for x in periods.all_text_contents()]==['DARRERS 7 DIES','EN JOC','PRÒXIMAMENT','TEMPORADA']
         g=geometry('#zok-resultats-7dies .zok-period-tabs button')
         assert all(x[0]>0 and x[1]>0 for x in g),g
         assert max(x[0] for x in g)-min(x[0] for x in g)<=2,g
