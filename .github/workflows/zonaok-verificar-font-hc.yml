@@ -6,6 +6,7 @@ on:
       - '.github/workflows/zonaok-verificar-font-hc.yml'
       - 'zonaok-nav-shared.js'
       - 'tests/test_hc_canonical_browser.py'
+      - 'tests/test_navigation_browser.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -42,6 +43,6 @@ jobs:
           python -m unittest discover -s tests -p 'test_hc_import_live.py' -v
       - name: Provar font única amb el mirall físicament absent
         run: |
-          rm -f zonaok-tots-agenda.json
+          test ! -e zonaok-tots-agenda.json
           python tests/test_hc_canonical_browser.py
       - run: python tests/test_navigation_browser.py

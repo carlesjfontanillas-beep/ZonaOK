@@ -475,6 +475,10 @@ def write(path, data):
 
 
 def main():
+    # El consolidador v2 només serveix per a còpies històriques independents.
+    # Mai pot recrear el mirall a un repositori amb catàleg HC canònic.
+    if (ROOT / 'zonaok-tots-partits.json').exists():
+        raise ValueError('Consolidador antic retirat: utilitzeu els importadors HC canònics')
     now = datetime.now(TZ)
     season = season_for(now)
     original = load(ROOT / 'zonaok-tots-agenda.json')

@@ -1,8 +1,6 @@
 name: ZonaOK - Correcció puntual calendari Master 50
 on:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/zonaok-correct-master50-20261210.yml']
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
@@ -26,7 +24,7 @@ jobs:
           from pathlib import Path
           def target(x):
               return x.get('competition')=='LCV MÀSTER 50' and x.get('home')=='CLUB HOQUEI LES FRANQUESES' and x.get('away')=='MOLLET HC'
-          for filename,key in [('zonaok-tots-partits.json','matches'),('zonaok-tots-agenda.json','rows')]:
+          for filename,key in [('zonaok-tots-partits.json','matches')]:
               p=Path(filename)
               raw=p.read_text()
               d=json.loads(raw)
@@ -48,7 +46,7 @@ jobs:
               p.write_text(updated)
               print(filename, 'Data corregida: 2027-01-27 21:45')
           PY
-            git add zonaok-tots-partits.json zonaok-tots-agenda.json
+            git add zonaok-tots-partits.json
             if git diff --cached --quiet; then exit 0; fi
             git commit -m 'ZonaOK: corregir data Les Franqueses - Mollet Master 50'
             if git push origin HEAD:main; then exit 0; fi

@@ -2,17 +2,7 @@ name: 'ANTIC - Agenda completa + marcadors (desactivat)'
 # Workflow antic de repàs. Conservat com a reserva; no forma part del cicle operatiu.
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'imports/tots-agenda-import.json'
-      - 'imports/tots-directe-import.json'
-      - 'imports/directe/v29/*.json'
-      - 'scripts/zonaok_merge_tots.py'
-      - '.github/workflows/zonaok-tots-clubs.yml'
   workflow_dispatch:
-  schedule:
-    - cron: '17 4 * * *'
 
 permissions:
   contents: write
@@ -26,6 +16,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - name: Bloquejar el consolidador retirat
+        run: |
+          echo 'Workflow retirat: utilitzeu ZonaOK HC Import Live o Agenda TOTAL AUTO.'
+          exit 1
       - name: Recuperar el repositori
         uses: actions/checkout@v4
         with:

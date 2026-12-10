@@ -1,8 +1,5 @@
 name: "ZonaOK - Revisió puntual acta 151393"
 on:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/zonaok-revisio-acta-151393.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -99,6 +96,6 @@ jobs:
           gzip -n -c data/jugadors-master.json > imports/jugadors-master.json.gz
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- zonaok-tots-partits.json zonaok-tots-agenda.json zonaok-tots-resultats-7dies.json zonaok-actes.json imports/jugadors-master.json.gz imports/jugadors-maintenance-state.json
+          git add -- zonaok-tots-partits.json zonaok-tots-resultats-7dies.json zonaok-actes.json imports/jugadors-master.json.gz imports/jugadors-maintenance-state.json
           git commit -m 'ZonaOK: corregir marcador acta oficial 151393'
           git push origin HEAD:main

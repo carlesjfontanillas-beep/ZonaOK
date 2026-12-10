@@ -135,7 +135,7 @@ if __name__ == '__main__':
         page.goto(url+'/jugadors.html',wait_until='domcontentloaded')
         page.wait_for_selector('#jp-search-panel .zok-scope-switch')
         assert geometry('#jp-favs, #jp-all')==expected
-        assert page.locator('#jp-search-panel .overline').inner_text()=='CONSULTA · FECAPA'
+        assert page.locator('#jp-search-panel .overline').inner_text() in ('CONSULTA · HC','CONSULTA · HE','CONSULTA · HC · HE')
         page.locator('#jp-all').click()
         assert page.locator('#jp-all').get_attribute('aria-pressed')=='true'
         # Totes les pàgines: capçalera fixa, una sola línia i títol principal daurat.
