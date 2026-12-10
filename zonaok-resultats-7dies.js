@@ -616,14 +616,14 @@
         const button=make('button',option.kind==='group'?'zok-category-group':'zok-category-family',option.label);
         button.type='button';button.setAttribute('role','option');button.setAttribute('aria-selected',String(selectedCategory?.key===option.key));
         button.addEventListener('mousedown',e=>e.preventDefault());
-        button.addEventListener('click',()=>{selectedCategory=option.kind==='special'?null:option;input.value=option.key?option.label:'';suppress=true;menu.classList.remove('open');renderCards();});
+        button.addEventListener('click',()=>{selectedCategory=option.kind==='special'?null:option;input.value=option.key?option.label:'';suppress=true;menu.classList.remove('open');if(activePeriod==='season')seasonJump=true;renderCards();});
         return button;
       }));
       menu.classList.toggle('open',!suppress&&document.activeElement===input&&options.length>0);
     };
     input.addEventListener('focus',()=>{suppress=false;draw()});
     input.addEventListener('click',()=>{suppress=false;draw()});
-    input.addEventListener('input',()=>{suppress=false;selectedCategory=null;draw();renderCards()});
+    input.addEventListener('input',()=>{suppress=false;selectedCategory=null;draw();if(activePeriod==='season')seasonJump=true;renderCards()});
     input.addEventListener('keydown',e=>{if(e.key==='Escape'){suppress=true;menu.classList.remove('open')}});
     input.addEventListener('blur',()=>setTimeout(()=>menu.classList.remove('open'),130));input._zokDraw=draw;
   }
