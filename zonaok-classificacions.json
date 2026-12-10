@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-09T23:01:18.042563+00:00",
+  "capturedAt": "2026-12-10T21:15:32.220162+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -10622,8 +10622,8 @@
       "category": "JUVENIL",
       "competition": "JUVENIL PLATA",
       "leagueId": "4785",
-      "capturedAt": "2026-12-05T18:17:11.725460+00:00",
-      "standingsAt": "2026-12-05T18:17:11.725460+00:00",
+      "capturedAt": "2026-12-10T21:15:32.220162+00:00",
+      "standingsAt": "2026-12-10T21:15:32.220162+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=clasificaciones",
       "standings": [
         {
@@ -10720,6 +10720,29 @@
         },
         {
           "pos": "5",
+          "team": "ROTOTANK BIGUES I RIELLS",
+          "teamId": "11493",
+          "teamLogo": "/fecapa/images/logos_clubes/236.gif",
+          "played": "10",
+          "points": "18",
+          "gf": "45",
+          "ga": "32",
+          "difference": "13",
+          "stats": {
+            "PTS": "18",
+            "PJ": "10",
+            "PG": "5",
+            "PE": "3",
+            "PP": "2",
+            "GF": "45",
+            "GC": "32",
+            "DIF": "13"
+          },
+          "shortTeam": "BIR",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "6",
           "team": "MOLLET HC B",
           "teamId": "12205",
           "teamLogo": "/fecapa/images/logos_clubes/266_1.png",
@@ -10739,29 +10762,6 @@
             "DIF": "-1"
           },
           "shortTeam": "MCHB",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "6",
-          "team": "ROTOTANK BIGUES I RIELLS",
-          "teamId": "11493",
-          "teamLogo": "/fecapa/images/logos_clubes/236.gif",
-          "played": "9",
-          "points": "17",
-          "gf": "44",
-          "ga": "31",
-          "difference": "13",
-          "stats": {
-            "PTS": "17",
-            "PJ": "9",
-            "PG": "5",
-            "PE": "2",
-            "PP": "2",
-            "GF": "44",
-            "GC": "31",
-            "DIF": "13"
-          },
-          "shortTeam": "BIR",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -10812,25 +10812,25 @@
         },
         {
           "pos": "9",
-          "team": "CH MATARÓ C",
-          "teamId": "11874",
-          "teamLogo": "/fecapa/images/logos_clubes/263.PNG",
+          "team": "CEH SABADELL",
+          "teamId": "11772",
+          "teamLogo": "/fecapa/images/logos_clubes/475.png",
           "played": "11",
-          "points": "10",
-          "gf": "45",
-          "ga": "72",
-          "difference": "-27",
+          "points": "11",
+          "gf": "31",
+          "ga": "49",
+          "difference": "-18",
           "stats": {
-            "PTS": "10",
+            "PTS": "11",
             "PJ": "11",
             "PG": "3",
-            "PE": "1",
-            "PP": "7",
-            "GF": "45",
-            "GC": "72",
-            "DIF": "-27"
+            "PE": "2",
+            "PP": "6",
+            "GF": "31",
+            "GC": "49",
+            "DIF": "-18"
           },
-          "shortTeam": "CHMC",
+          "shortTeam": "CEHS",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -10858,25 +10858,25 @@
         },
         {
           "pos": "11",
-          "team": "CEH SABADELL",
-          "teamId": "11772",
-          "teamLogo": "/fecapa/images/logos_clubes/475.png",
-          "played": "10",
+          "team": "CH MATARÓ C",
+          "teamId": "11874",
+          "teamLogo": "/fecapa/images/logos_clubes/263.PNG",
+          "played": "11",
           "points": "10",
-          "gf": "30",
-          "ga": "48",
-          "difference": "-18",
+          "gf": "45",
+          "ga": "72",
+          "difference": "-27",
           "stats": {
             "PTS": "10",
-            "PJ": "10",
+            "PJ": "11",
             "PG": "3",
             "PE": "1",
-            "PP": "6",
-            "GF": "30",
-            "GC": "48",
-            "DIF": "-18"
+            "PP": "7",
+            "GF": "45",
+            "GC": "72",
+            "DIF": "-27"
           },
-          "shortTeam": "CEHS",
+          "shortTeam": "CHMC",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -41876,14 +41876,14 @@
     {
       "leagueId": "4785",
       "group": "JUVENIL PLATA 3",
-      "team": "MOLLET HC B",
-      "shortTeam": "MCHB"
+      "team": "ROTOTANK BIGUES I RIELLS",
+      "shortTeam": "BIR"
     },
     {
       "leagueId": "4785",
       "group": "JUVENIL PLATA 3",
-      "team": "ROTOTANK BIGUES I RIELLS",
-      "shortTeam": "BIR"
+      "team": "MOLLET HC B",
+      "shortTeam": "MCHB"
     },
     {
       "leagueId": "4785",
@@ -41900,8 +41900,8 @@
     {
       "leagueId": "4785",
       "group": "JUVENIL PLATA 3",
-      "team": "CH MATARÓ C",
-      "shortTeam": "CHMC"
+      "team": "CEH SABADELL",
+      "shortTeam": "CEHS"
     },
     {
       "leagueId": "4785",
@@ -41912,8 +41912,8 @@
     {
       "leagueId": "4785",
       "group": "JUVENIL PLATA 3",
-      "team": "CEH SABADELL",
-      "shortTeam": "CEHS"
+      "team": "CH MATARÓ C",
+      "shortTeam": "CHMC"
     },
     {
       "leagueId": "4785",
