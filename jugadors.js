@@ -58,11 +58,11 @@ async function imageBlob(file){if(!file||!file.type.startsWith('image/')||file.s
 function btn(label,fn,cls='zok-jp-btn'){const n=el('button',cls,label);n.type='button';n.onclick=fn;return n}
 function star(id,callback){const on=visibleFavorites().has(id),b=btn(on?'★':'☆',()=>{try{const next=!visibleFavorites().has(id);for(const pid of [id,identityPairs.get(id)].filter(Boolean)){if(isHE(pid)){if(HE().readFav().has(pid)!==next)HE().toggle(pid)}else D.fav(pid,next)}callback()}catch{alert('No s’ha pogut desar el favorit.')}},'zok-jp-star');b.setAttribute('aria-label',on?'Treure de favorits':'Afegir a favorits');b.setAttribute('aria-pressed',String(on));return b}
 const FILTERS=[
- ['jp-club','clubName','Tots els clubs'],
- ['jp-team','teamName','Tots els equips'],
- ['jp-category','competition','Totes les competicions'],
- ['jp-position','position','Totes'],
- ['jp-year','birthYear','Tots']
+ ['jp-club','clubName','Filtre per club…'],
+ ['jp-team','teamName','Filtre per equip…'],
+ ['jp-category','competition','Filtre per categoria…'],
+ ['jp-position','position','Posició…'],
+ ['jp-year','birthYear','Any…']
 ];
 const filterUI=new Map();
 const positionOptions=[{value:'field',label:'Pista'},{value:'goalkeeper',label:'Porter'},{value:'mixed',label:'Posició a revisar'}];
