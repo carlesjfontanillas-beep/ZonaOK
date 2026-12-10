@@ -1,14 +1,14 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-10T22:11:59.895689+00:00",
+  "capturedAt": "2026-12-10T22:42:35.883917+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
       "category": "NACIONAL CATALANA MASCULINA",
       "competition": "NACIONAL CATALANA MASCULINA",
       "leagueId": "4774",
-      "capturedAt": "2026-12-08T19:07:30.967803+00:00",
-      "standingsAt": "2026-12-08T19:07:30.967803+00:00",
+      "capturedAt": "2026-12-10T22:42:35.883917+00:00",
+      "standingsAt": "2026-12-10T22:42:35.883917+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4774&vista=clasificaciones",
       "standings": [
         {
@@ -105,6 +105,29 @@
         },
         {
           "pos": "5",
+          "team": "HOQUEI CLUB CASTELLAR",
+          "teamId": "12477",
+          "teamLogo": "/fecapa/images/logos_clubes/241_2.png",
+          "played": "11",
+          "points": "17",
+          "gf": "34",
+          "ga": "26",
+          "difference": "8",
+          "stats": {
+            "PTS": "17",
+            "PJ": "11",
+            "PG": "5",
+            "PE": "2",
+            "PP": "4",
+            "GF": "34",
+            "GC": "26",
+            "DIF": "8"
+          },
+          "shortTeam": "HCC",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "6",
           "team": "BARÇA",
           "teamId": "11169",
           "teamLogo": "/fecapa/images/logos_clubes/234.png",
@@ -127,7 +150,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "6",
+          "pos": "7",
           "team": "CLUB PATÍ VOLTREGÀ - MASIES",
           "teamId": "12467",
           "teamLogo": "/fecapa/images/logos_clubes/304.png",
@@ -150,7 +173,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "7",
+          "pos": "8",
           "team": "CE ARENYS DE MUNT SOLARTRADEX",
           "teamId": "11244",
           "teamLogo": "/fecapa/images/logos_clubes/232_1.png",
@@ -170,29 +193,6 @@
             "DIF": "2"
           },
           "shortTeam": "ADM",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "8",
-          "team": "HOQUEI CLUB CASTELLAR",
-          "teamId": "12477",
-          "teamLogo": "/fecapa/images/logos_clubes/241_2.png",
-          "played": "10",
-          "points": "14",
-          "gf": "28",
-          "ga": "24",
-          "difference": "4",
-          "stats": {
-            "PTS": "14",
-            "PJ": "10",
-            "PG": "4",
-            "PE": "2",
-            "PP": "4",
-            "GF": "28",
-            "GC": "24",
-            "DIF": "4"
-          },
-          "shortTeam": "HCC",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -220,25 +220,25 @@
         },
         {
           "pos": "10",
-          "team": "VICIO PHC SANT CUGAT",
-          "teamId": "12570",
-          "teamLogo": "/fecapa/images/logos_clubes/282.png",
+          "team": "LLEIDANET ALPICAT",
+          "teamId": "11966",
+          "teamLogo": "/fecapa/images/logos_clubes/333.png",
           "played": "11",
           "points": "14",
-          "gf": "35",
-          "ga": "38",
-          "difference": "-3",
+          "gf": "37",
+          "ga": "33",
+          "difference": "4",
           "stats": {
             "PTS": "14",
             "PJ": "11",
             "PG": "4",
             "PE": "2",
             "PP": "5",
-            "GF": "35",
-            "GC": "38",
-            "DIF": "-3"
+            "GF": "37",
+            "GC": "33",
+            "DIF": "4"
           },
-          "shortTeam": "PHSC",
+          "shortTeam": "HCA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -289,25 +289,25 @@
         },
         {
           "pos": "13",
-          "team": "LLEIDANET ALPICAT",
-          "teamId": "11966",
-          "teamLogo": "/fecapa/images/logos_clubes/333.png",
+          "team": "VICIO PHC SANT CUGAT",
+          "teamId": "12570",
+          "teamLogo": "/fecapa/images/logos_clubes/282.png",
           "played": "11",
           "points": "11",
-          "gf": "29",
-          "ga": "36",
-          "difference": "-7",
+          "gf": "32",
+          "ga": "46",
+          "difference": "-14",
           "stats": {
             "PTS": "11",
             "PJ": "11",
             "PG": "3",
             "PE": "2",
             "PP": "6",
-            "GF": "29",
-            "GC": "36",
-            "DIF": "-7"
+            "GF": "32",
+            "GC": "46",
+            "DIF": "-14"
           },
-          "shortTeam": "HCA",
+          "shortTeam": "PHSC",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -361,20 +361,20 @@
           "team": "GIRONA CLUB HOQUEI",
           "teamId": "11612",
           "teamLogo": "/fecapa/images/logos_clubes/312_1.png",
-          "played": "10",
+          "played": "11",
           "points": "4",
-          "gf": "21",
-          "ga": "48",
-          "difference": "-27",
+          "gf": "23",
+          "ga": "54",
+          "difference": "-31",
           "stats": {
             "PTS": "4",
-            "PJ": "10",
+            "PJ": "11",
             "PG": "1",
             "PE": "1",
-            "PP": "8",
-            "GF": "21",
-            "GC": "48",
-            "DIF": "-27"
+            "PP": "9",
+            "GF": "23",
+            "GC": "54",
+            "DIF": "-31"
           },
           "shortTeam": "GCH",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -39254,6 +39254,12 @@
     {
       "leagueId": "4774",
       "group": "NACIONAL CATALANA MASCULINA",
+      "team": "HOQUEI CLUB CASTELLAR",
+      "shortTeam": "HCC"
+    },
+    {
+      "leagueId": "4774",
+      "group": "NACIONAL CATALANA MASCULINA",
       "team": "BARÇA",
       "shortTeam": "BAR"
     },
@@ -39272,20 +39278,14 @@
     {
       "leagueId": "4774",
       "group": "NACIONAL CATALANA MASCULINA",
-      "team": "HOQUEI CLUB CASTELLAR",
-      "shortTeam": "HCC"
-    },
-    {
-      "leagueId": "4774",
-      "group": "NACIONAL CATALANA MASCULINA",
       "team": "CLUB HOQUEI CADÍ",
       "shortTeam": "CADÍ"
     },
     {
       "leagueId": "4774",
       "group": "NACIONAL CATALANA MASCULINA",
-      "team": "VICIO PHC SANT CUGAT",
-      "shortTeam": "PHSC"
+      "team": "LLEIDANET ALPICAT",
+      "shortTeam": "HCA"
     },
     {
       "leagueId": "4774",
@@ -39302,8 +39302,8 @@
     {
       "leagueId": "4774",
       "group": "NACIONAL CATALANA MASCULINA",
-      "team": "LLEIDANET ALPICAT",
-      "shortTeam": "HCA"
+      "team": "VICIO PHC SANT CUGAT",
+      "shortTeam": "PHSC"
     },
     {
       "leagueId": "4774",
