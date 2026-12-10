@@ -2,6 +2,11 @@ name: ZonaOK - Supervisor del cicle de partits
 
 on:
   workflow_dispatch:
+    inputs:
+      imports_only:
+        description: Recuperar només les importacions HC i HE
+        type: boolean
+        default: false
   schedule:
     - cron: '1,6,11,16,21,26,31,36,41,46,51,56 * * * *'
 
@@ -39,4 +44,10 @@ jobs:
       - name: Detectar i recuperar execucions endarrerides dins la finestra
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/zonaok_match_cycle.py supervise
+          IMPORTS_ONLY: ${{ inputs.imports_only }}
+        run: |
+          args=(supervise)
+          if [[ "$IMPORTS_ONLY" == true ]]; then
+            args+=(--imports-only)
+          fi
+          python3 scripts/zonaok_match_cycle.py "${args[@]}"

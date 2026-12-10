@@ -405,6 +405,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=("coordinate", "supervise", "window", "heartbeat", "notify", "clock"))
     parser.add_argument("--sport", choices=("hc", "he"))
+    parser.add_argument("--imports-only", action="store_true",
+                        help="Recover HC and HE imports without dispatching Push")
     parser.add_argument("--scheduled-fallback", action="store_true")
     parser.add_argument("--published-only", action="store_true", help="Only for offline Push; never grants importer access")
     parser.add_argument("--clock-slot", choices=("live", "prepare", "idle"), default="live")
@@ -442,7 +444,7 @@ def main():
         return
     # Push consumes only already validated published data and the agenda.
     # An RFEP capture hold must not suppress existing eligible notifications.
-    windows["push"] = windows["hc"] or sport_phase("he", now) == "live"
+    windows["push"] = not args.imports_only and (windows["hc"] or sport_phase("he", now) == "live")
     windows["hc_data"] = False
     windows["he_data"] = False
     if not Path(".github/zonaok-directe-only").exists():
