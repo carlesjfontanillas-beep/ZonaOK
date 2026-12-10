@@ -1,90 +1,50 @@
 {
   "schema": "zonaok-push-plan-v1",
   "season": "2026/2027",
-  "from": "2026-12-09T08:00:00+01:00",
-  "until": "2026-12-10T08:00:00+01:00",
+  "from": "2026-12-10T08:00:00+01:00",
+  "until": "2026-12-11T08:00:00+01:00",
   "agendaCapturedAt": "2026-12-07T08:15:23Z",
-  "eventCount": 4,
-  "scheduledCount": 4,
+  "eventCount": 2,
+  "scheduledCount": 2,
   "liveConfirmationCount": 0,
   "events": [
     {
-      "eventId": "12db64b04963d6124f041960842a246ef24339ee7be0a3e0989a7aea616ef9fd",
+      "eventId": "705fcbcba82f95a1ed327193968bb785bb92beef6d592d390d873b376a76a167",
       "event": "start",
       "mode": "scheduled",
-      "scheduledAt": "2026-12-09T21:40:00+01:00",
+      "scheduledAt": "2026-12-10T22:00:00+01:00",
       "fixture": {
-        "iso": "2026-12-09",
-        "time": "21:40",
-        "competition": "LCV GRUP A",
-        "home": "HOQUEI CLUB CASTELLAR",
-        "away": "CLUB D'ESPORTS VENDRELL",
-        "leagueId": "",
-        "matchId": "",
-        "homeLogo": "",
-        "awayLogo": "",
-        "round": "",
-        "category": "LCV GRUP A",
-        "group": ""
-      }
-    },
-    {
-      "eventId": "95d772e49997561c85bc18740878980f317c0a6fd5b00e41371de073995edfe9",
-      "event": "start",
-      "mode": "scheduled",
-      "scheduledAt": "2026-12-09T21:45:00+01:00",
-      "fixture": {
-        "iso": "2026-12-09",
-        "time": "21:45",
-        "competition": "LCV MÀSTER 50",
-        "home": "CLUB HOQUEI LES FRANQUESES",
-        "away": "MOLLET HC",
-        "leagueId": "",
-        "matchId": "",
-        "homeLogo": "",
-        "awayLogo": "",
-        "round": "",
-        "category": "LCV MÀSTER 50",
-        "group": ""
-      }
-    },
-    {
-      "eventId": "9893270cb51323c8234fec9e08ec3bc29d43f74c2fc7d6e09a581fbbcb7a7772",
-      "event": "start",
-      "mode": "scheduled",
-      "scheduledAt": "2026-12-09T22:00:00+01:00",
-      "fixture": {
-        "iso": "2026-12-09",
+        "iso": "2026-12-10",
         "time": "22:00",
-        "competition": "LCV GRUP A",
-        "home": "CE NOIA VETERANS",
-        "away": "CP CONGRES B",
-        "leagueId": "",
-        "matchId": "",
-        "homeLogo": "",
-        "awayLogo": "",
-        "round": "",
-        "category": "LCV GRUP A",
-        "group": ""
-      }
-    },
-    {
-      "eventId": "5dbbe0331c6b6a87772d5c9f2c1fa7184d808310a5df2dff8975a7ed21fad63e",
-      "event": "start",
-      "mode": "scheduled",
-      "scheduledAt": "2026-12-09T22:15:00+01:00",
-      "fixture": {
-        "iso": "2026-12-09",
-        "time": "22:15",
         "competition": "LCV MÀSTER 50",
-        "home": "ESPANYOL",
-        "away": "CLUB HOQUEI PREMIA A",
+        "home": "CLUB PATI VILAFRANCA",
+        "away": "UNIÓ ESPORTIVA LA GARRIGA +50",
         "leagueId": "",
         "matchId": "",
         "homeLogo": "",
         "awayLogo": "",
         "round": "",
         "category": "LCV MÀSTER 50",
+        "group": ""
+      }
+    },
+    {
+      "eventId": "0b14fc9a2818d7b4662d6fba3bbb9f1162d46c2dcf1e2c8a37923038de43e54f",
+      "event": "start",
+      "mode": "scheduled",
+      "scheduledAt": "2026-12-10T22:10:00+01:00",
+      "fixture": {
+        "iso": "2026-12-10",
+        "time": "22:10",
+        "competition": "LCV GRUP A",
+        "home": "HOQUEI PATINS TONA",
+        "away": "VICIO PHC SANT CUGAT A",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": "",
+        "category": "LCV GRUP A",
         "group": ""
       }
     }
