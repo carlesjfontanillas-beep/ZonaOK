@@ -57,8 +57,9 @@ if __name__ == '__main__':
         page.wait_for_function('typeof window.ZonaOKRefreshRecent === "function"')
         assert page.evaluate('async()=>await window.ZonaOKRefreshRecent()') is True
         periods=page.locator('#zok-resultats-7dies .zok-period-tabs button')
-        assert periods.count()==3
-        for i in range(3):
+        assert periods.count()==4, 'Cal conservar els quatre períodes de la interfície'
+        assert periods.locator('.zok-period-label').all_text_contents()==['Darrers 7 dies','En JOC','Pròximament','Temporada']
+        for i in range(4):
             periods.nth(i).evaluate('(el)=>el.click()')
             assert page.evaluate('async()=>await window.ZonaOKRefreshRecent()') is True
             assert periods.nth(i).get_attribute('aria-pressed')=='true'
