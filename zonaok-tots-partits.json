@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-09T23:49:47Z",
+  "updatedAt": "2026-12-10T20:53:28Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-07T08:15:23Z",
@@ -314,13 +314,13 @@
       "unresolvedCount": 1
     },
     "directe": {
-      "capturedAt": "2026-12-09T23:49:47Z",
-      "mergedAt": "2026-12-09T23:49:47Z",
+      "capturedAt": "2026-12-10T20:53:27Z",
+      "mergedAt": "2026-12-10T20:53:28Z",
       "new": 0,
-      "updated": 0,
+      "updated": 1,
       "unmatched": 0,
       "ambiguousOrInvalid": 0,
-      "unchanged": 2,
+      "unchanged": 0,
       "stateRegistered": 0
     },
     "actes": {
@@ -163090,28 +163090,6 @@
       "actaState": "available"
     },
     {
-      "iso": "2027-01-27",
-      "time": "21:45",
-      "competition": "LCV MÀSTER 50",
-      "home": "CLUB HOQUEI LES FRANQUESES",
-      "away": "MOLLET HC",
-      "venue": "LES FRANQUESES",
-      "homeLogo": "",
-      "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
-      "status": "",
-      "round": "",
-      "homeScore": null,
-      "awayScore": null,
-      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "",
-      "scoreSource": "",
-      "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
-    },
-    {
       "iso": "2026-12-09",
       "time": "22:00",
       "competition": "LCV GRUP A",
@@ -163273,15 +163251,16 @@
       "matchId": "",
       "leagueId": "",
       "actaUrl": "",
-      "status": "",
+      "status": "EN JOC",
       "round": "",
-      "homeScore": null,
-      "awayScore": null,
+      "homeScore": 0,
+      "awayScore": 0,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "",
-      "scoreSource": "",
-      "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "scoreUpdatedAt": "2026-12-10T20:53:27Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-10T20:53:27Z",
+      "lastAgendaAt": "2026-11-27T06:12:13Z",
+      "lastDirecteAt": "2026-12-10T20:53:27Z"
     },
     {
       "iso": "2026-12-10",
@@ -224749,6 +224728,28 @@
       "home": "HOQUEI CLUB CASTELLAR",
       "away": "VICIO PHC SANT CUGAT A",
       "venue": "PAVELLÓ DANI PEDROSA",
+      "homeLogo": "",
+      "awayLogo": "",
+      "matchId": "",
+      "leagueId": "",
+      "actaUrl": "",
+      "status": "",
+      "round": "",
+      "homeScore": null,
+      "awayScore": null,
+      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "scoreUpdatedAt": "",
+      "scoreSource": "",
+      "directeUpdatedAt": "",
+      "lastAgendaAt": "2026-11-27T06:12:13Z"
+    },
+    {
+      "iso": "2027-01-27",
+      "time": "21:45",
+      "competition": "LCV MÀSTER 50",
+      "home": "CLUB HOQUEI LES FRANQUESES",
+      "away": "MOLLET HC",
+      "venue": "LES FRANQUESES",
       "homeLogo": "",
       "awayLogo": "",
       "matchId": "",
@@ -286300,7 +286301,7 @@
   ],
   "stats": {
     "total": 12232,
-    "withScores": 6678,
+    "withScores": 6679,
     "withActaLinks": 6597,
     "verifiedActes": 6506
   },
