@@ -341,7 +341,7 @@
     pastButton.setAttribute('aria-pressed',String(activePeriod === 'past'));
     liveButton.setAttribute('aria-pressed',String(live));
     upcomingButton.setAttribute('aria-pressed',String(future));seasonButton.setAttribute('aria-pressed',String(activePeriod==='season'));
-    periodTitle.textContent = activePeriod==='season'?'Temporada':future ? 'Pròxims partits' : live ? 'Partits en joc' : 'Partits recents';
+    periodTitle.textContent = activePeriod==='season'?'Temporada':future ? 'Pròxims partits' : live ? 'Partits en joc' : 'Partits';
     periodNote.textContent = activePeriod==='season'?'Tota l’agenda · Ordre cronològic':future ? 'Pròxims 7 dies · Més propers primer' :
       live ? 'Partits en curs i pendents de resultat oficial' :
       'Darrers 7 dies · Partits finalitzats i sense resultat';
@@ -809,8 +809,8 @@
       #${ID} .zok-filter-heading .zok-period-icon{width:14px;height:14px;margin:0;flex:none}
       @media(max-width:370px){#${ID} .zok-filter-heading{gap:3px;font-size:9.5px}#${ID} .zok-filter-heading .zok-period-icon{width:12px;height:12px}}
       #${ID} .zok-recent-filters input{width:100%;min-width:0;padding:12px 8px;border:1px solid #7597b0;border-radius:11px;background:#183d5b;color:#fff;font:inherit;font-size:12px}
-      body main.app #${ID} .zok-recent-filters input{font-size:clamp(10px,2.8vw,12px)!important;font-weight:650!important;letter-spacing:0;padding-inline:7px!important}
-      body main.app #${ID} .zok-recent-filters input::placeholder{font-size:inherit!important}
+      body main.app #${ID} .zok-recent-filters input{font-family:inherit!important;font-size:16px!important;font-weight:400!important;letter-spacing:0;color:#edf6ff!important;padding-inline:7px!important}
+      body main.app #${ID} .zok-recent-filters input::placeholder{font-size:inherit!important;font-weight:400!important;color:#b6d2e5!important;opacity:1}
       #${ID} .zok-recent-admin-filter{align-self:end;min-height:40px;padding:8px 10px;border:1px solid #7597b0;border-radius:11px;background:#183d5b;color:#fbc252;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
       #${ID} .zok-recent-admin-filter[aria-pressed=true]{background:#fbc252;color:#10283c;border-color:#fbc252}
       html:not(.zok-admin-device) #${ID} .zok-recent-admin-filter,#${ID} .zok-recent-admin-filter[hidden]{display:none!important}
@@ -942,7 +942,7 @@
     panel.hidden = true;
     const header = make('div', 'section-head');
     const left = make('div');
-    periodTitle=make('h2','','Partits recents');
+    periodTitle=make('h2','','Partits');
     left.append(make('span', 'overline', 'AGENDA · MARCADORS'), periodTitle);
     counter = make('span', 'section-tag', '0 partits');
     header.append(left, counter);
