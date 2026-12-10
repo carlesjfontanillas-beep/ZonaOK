@@ -831,7 +831,7 @@
       #${ID} .zok-period-tabs button[aria-pressed=true]{background:#fbc252;border-color:#fbc252;color:#10283c}
       #${ID} .zok-period-icon{display:inline-flex;vertical-align:middle;width:16px;height:16px;margin-right:4px;color:#b6d2e5;flex:none}
       #${ID} .zok-period-icon svg{width:100%;height:100%;display:block}
-      body main.app #${ID} .zok-period-tabs.zok-scope-switch button{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:5px!important;height:auto!important;min-height:44px!important;padding:8px 5px!important;line-height:1.2!important;white-space:normal!important;text-align:center;box-sizing:border-box;font-size:clamp(10px,2.85vw,13px)!important}
+      body main.app #${ID} .zok-period-tabs.zok-scope-switch button{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;height:auto!important;min-height:64px!important;padding:8px 5px!important;line-height:1.2!important;white-space:normal!important;text-align:center;box-sizing:border-box;font-size:clamp(10px,2.85vw,13px)!important}
       #${ID} .zok-period-tabs button .zok-period-icon{width:clamp(15px,4.2vw,22px);height:clamp(15px,4.2vw,22px);margin:0;color:#fbc252;flex:0 0 auto}
       #${ID} .zok-period-tabs button .zok-period-label{min-width:0;line-height:1.2;overflow-wrap:normal}
       #${ID} .zok-season-day{color:#fbc252;font-size:15px;margin:12px 0 6px}#${ID} .zok-season-more{width:100%;padding:10px;border:1px solid #7597b0;border-radius:9px;background:#173b55;color:#fbc252;font-weight:700;margin:7px 0}body main.app #${ID} .zok-period-tabs.zok-scope-switch button{font-size:clamp(9px,2.4vw,12px)!important;gap:3px!important;padding:7px 3px!important}#${ID} .zok-period-tabs .zok-period-icon{width:clamp(13px,3.3vw,20px);height:clamp(13px,3.3vw,20px)}
@@ -839,6 +839,9 @@
       #${ID} .zok-period-tabs button .zok-period-icon[data-icon=live]{color:#52cf85}
       #${ID} .zok-period-tabs button[aria-pressed=true] .zok-period-icon{color:#10283c}
       #${ID} .zok-recent-admin-filter .zok-period-icon{color:inherit}
+      body main.app #${ID} .zok-period-tabs.zok-scope-switch button{gap:5px!important;padding:9px 2px!important;font-size:clamp(9px,2.65vw,12px)!important;min-height:64px!important}
+      body main.app #${ID} .zok-period-tabs.zok-scope-switch .zok-period-icon{display:block;width:22px;height:22px;flex:0 0 22px}
+      body main.app #${ID} .zok-period-tabs.zok-scope-switch .zok-period-label{display:block;width:100%;text-align:center;line-height:1.15;overflow-wrap:normal;white-space:normal}
       #${ID} .zok-period-tabs button:focus-visible{outline:2px solid #fff;outline-offset:2px}
       /* V4 · Dues línies i sense franja inferior: només menú Resultats. */
       #${ID} .cards{display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
