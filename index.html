@@ -473,7 +473,7 @@ body.zok-ui-home main.app > .keyline > #data-label{display:none}
 <script src="zonaok-acta-links.js?v=20261125-acta1"></script>
 <script src="zonaok-nav-shared.js?v=20261210-canonical-hc2"></script>
 <script src="zonaok-standing-scope.js?v=20261126-favorits2"></script>
-<script src="zonaok-ranking.js?v=20261209-pronostic-integrat15"></script>
+<script src="zonaok-ranking.js?v=20261210-pronostic-he1"></script>
 <link rel="stylesheet" href="zonaok-push-header.css?v=20261125-push6-page">
 <link rel="stylesheet" href="zonaok-disseny.css?v=20261203-hc-he-colors1">
 <script defer src="zonaok-disseny.js?v=20261209-icones-nav3"></script><script defer src="zonaok-equips.js?v=20261210-escut-hoquei22"></script><script src="zonaok-federacions.js?v=20261206-hc-inici-fix2"></script>
@@ -2960,11 +2960,11 @@ function renderClassificationSection(box){
       official.style.cssText=isHE?'border-color:#e5a331;color:#fbc252':'border-color:#29b6e4;color:#9ce1ff';
       links.append(official);heading.append(links);
     }
-    if(!isHE){
+    {
       const rankButton=mk('button','zok-standing-ranking-button');
       rankButton.type='button';
-      rankButton.title='Rànquing · '+entry.name;
-      rankButton.setAttribute('aria-label','Obrir el rànquing de la competició de '+entry.name);
+      rankButton.title='Pronòstic · '+entry.name;
+      rankButton.setAttribute('aria-label','Obrir el pronòstic de la competició de '+entry.name);
       window.ZonaOKSetRankingLabel(rankButton,'',21);
       rankButton.addEventListener('click',()=>window.ZonaOKOpenCompetitionRanking?.(entry));
       heading.append(rankButton);
