@@ -19,7 +19,7 @@ async function github(path, token, body) {
       "X-GitHub-Api-Version": "2022-11-28",
     },
     body: body && JSON.stringify(body),
-    redirect: "error",
+    redirect: "manual",
     signal: AbortSignal.timeout(10_000),
   });
   if (!response.ok) {
