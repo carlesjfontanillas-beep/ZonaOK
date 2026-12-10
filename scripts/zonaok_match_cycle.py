@@ -177,7 +177,7 @@ def nocturn_worker_active(now):
         return False
     history = api("actions/runs?status=in_progress&per_page=100")["workflow_runs"]
     return any(str(run.get("path", "")).split("@")[0].startswith(".github/workflows/zonaok-nocturn-")
-               and "nocturn-coordinador" not in str(run.get("path", ""))
+               and re.search(r"zonaok-nocturn-(hc|he)-(agenda|actes|jugadors|classificacions)\\.yml(?:@|$)", str(run.get("path", ""))) is not None
                for run in history)
 
 
@@ -244,8 +244,29 @@ def dispatch(workflow, inputs=None):
     command = ["gh", "workflow", "run", workflow, "--repo", os.environ["GITHUB_REPOSITORY"], "--ref", "main"]
     for field, value in (inputs or {}).items():
         command.extend(["-f", f"{field}={value}"])
-    subprocess.run(command, check=True, timeout=30)
-    print(f"{workflow}: execució sol·licitada", flush=True)
+    # Retry only transient GitHub failures, never authorization or validation failures.
+    # After an ambiguous response, inspect the queue before submitting again.
+    before = {str(r["id"]) for r in runs(workflow)}
+    for attempt in range(3):
+        try:
+            subprocess.run(command, check=True, timeout=30, text=True, capture_output=True)
+            print(f"{workflow}: execució sol·licitada", flush=True)
+            return
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as error:
+            diagnostic = str(getattr(error, "stderr", "") or "")
+            transient = isinstance(error, subprocess.TimeoutExpired) or bool(re.search(r"HTTP (500|502|503|504)\\b", diagnostic))
+            if not transient:
+                print(f"::error::{workflow}: dispatch rebutjat: {diagnostic[:400]}", flush=True)
+                raise
+            time.sleep(8 * (attempt + 1))
+            # Fail closed if history cannot be checked.
+            history = runs(workflow)
+            if any(str(r["id"]) not in before for r in history):
+                print(f"{workflow}: nou run visible després de resposta ambigua; no es duplica", flush=True)
+                return
+            if attempt == 2:
+                raise
+            print(f"::warning::{workflow}: error transitori GitHub; reintent {attempt+2}/3", flush=True)
 
 
 def launch(name, *, followup=False):
