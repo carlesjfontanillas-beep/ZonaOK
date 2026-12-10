@@ -489,7 +489,22 @@ body.zok-ui-home main.app > .keyline > #data-label{display:none}
   <link rel="manifest" href="manifest.webmanifest?v=20261126-ios-icon1">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-zonaok.png">
-<style id="zok-unified-filter-typography">body main.app #standings-filters input[type="search"]{font-family:inherit!important;font-size:16px!important;font-weight:400!important;letter-spacing:0!important;color:#edf6ff!important}body main.app #standings-filters input[type="search"]::placeholder{font-weight:400!important;font-size:inherit!important;color:#b6d2e5!important;opacity:1!important}</style></head>
+<style id="zok-unified-filter-typography">body main.app #standings-filters input[type="search"]{font-family:inherit!important;font-size:16px!important;font-weight:400!important;letter-spacing:0!important;color:#edf6ff!important}body main.app #standings-filters input[type="search"]::placeholder{font-weight:400!important;font-size:inherit!important;color:#b6d2e5!important;opacity:1!important}</style><style id="zok-effective-spacing-7px">
+/* Un sol espai de 7px entre blocs visibles, com a Equips. */
+body.zok-ui-detail:not(.zok-recent-mode) main.app #results-section:not(.hide){display:flex!important;flex-direction:column;gap:7px!important}
+body.zok-ui-detail main.app #results-section:not(.hide)>*{margin-block:0!important}
+body.zok-ui-detail main.app #results-section:not(.hide)>#zok-week-hero{margin:0!important}
+body.zok-ui-detail main.app #results-section:not(.hide)>#results-actions:not(:has(> :not([hidden]))){display:none!important}
+body.zok-ui-detail main.app #results-section:not(.hide)>#results-actions:not(:has(> :is(button,a):not([hidden]))){display:none!important}
+body.zok-ui-detail main.app #results-section:not(.hide)>#results-week:not([hidden]){display:flex!important;margin:0!important}
+body.zok-ui-detail main.app #results-section:not(.hide)>#results-week #results-note{margin:0!important}
+body.zok-ui-detail main.app #results-section:not(.hide)>#standings-filters{margin:0!important;row-gap:7px!important}
+body.zok-ui-detail main.app #results-section:not(.hide)>#results-list{margin:0!important}
+body.zok-ui-detail main.app #results-section:not(.hide)>:is(p,div):empty{display:none!important}
+body.zok-recent-mode main.app #zok-resultats-7dies:not([hidden]){display:flex!important;flex-direction:column;gap:7px!important}
+body.zok-recent-mode main.app #zok-resultats-7dies:not([hidden])>*{margin-block:0!important}
+body.zok-recent-mode main.app #zok-resultats-7dies .zok-recent-filters{row-gap:7px!important}
+</style></head>
 <body>
 <main class="app">
   <header class="mast">
