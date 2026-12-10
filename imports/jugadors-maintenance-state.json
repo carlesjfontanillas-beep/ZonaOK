@@ -499534,6 +499534,134 @@
         }
       },
       "statsRevision": 4
+    },
+    "4776|146917": {
+      "status": "verified",
+      "fingerprint": "[9,1,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4776&vista=calendar&partido=146917\"]",
+      "checkedAt": "2026-12-10T22:06:11.619664+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "9",
+            "away": "1"
+          },
+          "FALTES": {
+            "home": "9",
+            "away": "10"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 9,
+          "away": 10
+        },
+        "header": {
+          "competition": "1ª CATALANA GRUP A",
+          "season": "2026/2027",
+          "venue": "POLIESPORTIU MUNICIPAL LA NORIA",
+          "dateTime": "10/12/2026 - 21:30",
+          "round": "JORNADA 13",
+          "referee1": "MORISIO, ARIEL OSCAR"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "HUGAS DOMINGO, JOAQUIM"
+            },
+            {
+              "role": "Delegat",
+              "name": "GALOFRÉ LEÓN, CRISTINA"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "FERRER JAEN, JUAN JOSE"
+            },
+            {
+              "role": "Delegat",
+              "name": "ROIG AUBACH, ORIOL"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "9-1",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "5045|164011": {
+      "status": "verified",
+      "fingerprint": "[5,3,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=5045&vista=calendar&partido=164011\"]",
+      "checkedAt": "2026-12-10T22:06:11.632417+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "5",
+            "away": "3"
+          },
+          "FALTES": {
+            "home": "7",
+            "away": "8"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "1"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 7,
+          "away": 8
+        },
+        "header": {
+          "competition": "LCV GRUP B",
+          "season": "2026/2027",
+          "venue": "CAMP MUNICIPAL DE PREMIÀ DE MAR",
+          "dateTime": "10/12/2026 - 21:50",
+          "round": "JORNADA 7",
+          "referee1": "CASABELLA JIMÉNEZ, ORIOL"
+        },
+        "staff": {
+          "home": [],
+          "away": []
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "5-3",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
     }
   }
 }
