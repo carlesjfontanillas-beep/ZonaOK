@@ -504,7 +504,7 @@ body.zok-ui-detail main.app #results-section:not(.hide)>:is(p,div):empty{display
 body.zok-recent-mode main.app #zok-resultats-7dies:not([hidden]){display:flex!important;flex-direction:column;gap:7px!important}
 body.zok-recent-mode main.app #zok-resultats-7dies:not([hidden])>*{margin-block:0!important}
 body.zok-recent-mode main.app #zok-resultats-7dies .zok-recent-filters{row-gap:7px!important}
-</style><style id="zok-title-subtitle-size">body main.app #results-title .zok-title-subtitle{font-size:.82em;line-height:1.15;color:inherit;font-weight:inherit}</style></head>
+</style><style id="zok-title-subtitle-size">body main.app #results-title .zok-title-subtitle{display:block;font-size:.82em;line-height:1.15;color:inherit;font-weight:inherit;margin-top:2px;white-space:normal}</style></head>
 <body>
 <main class="app">
   <header class="mast">
@@ -3035,7 +3035,7 @@ zonaokConfigureFavoriteNav();
 function setFavoriteTitle(name,suffix='',highlight=true){
   const title=document.getElementById('results-title');if(!title)return;
   title.replaceChildren(mk('span',highlight?'zok-title-name':'',name));
-  if(suffix)title.append(document.createTextNode(' '),mk('span','zok-title-subtitle','· '+suffix));
+  if(suffix)title.append(mk('span','zok-title-subtitle',suffix));
 }
 window.ZonaOKSetFavoriteTitle=setFavoriteTitle;
 function renderSection(key){const section=SECTIONS[key]||({name:/^favclub\d+$/.test(key)?((zonaokFavoriteClub(Number(key.replace('favclub',''))-1)||'Club favorit')+' · Setmana'):/^favteam\d+$/.test(key)?(()=>{const f=zonaokFavoriteTeam(Number(key.replace('favteam',''))-1);return f?(f.name||f.team)+' · '+f.category:'Equip favorit'})():key,msg:'Partits del favorit',source:BASE,ids:[]});if(!section)return;const standingsFilters=$$('#standings-filters');if(standingsFilters)standingsFilters.hidden=key!=='classificacions';const classStatus=$$('#zonaok-classificacions-status');if(classStatus)classStatus.hidden=key!=='classificacions';weekText();const seasonToggle=$$('#season-toggle');if(seasonToggle){seasonToggle.hidden=['classificacions','barca','celoni','grupalevi','grupinfantil'].includes(key)||/^favclub\d+$/.test(key)||/^favteam\d+$/.test(key);seasonToggle.textContent=showSeason?'Veure setmana':'Tota la temporada';}$$('#results-title').textContent=section.name;$$('#results-eyebrow').textContent='CONSULTA · '+(window.ZonaOKFederacions?.mode==='esp'?'HE':window.ZonaOKFederacions?.mode==='cat'?'HC':'HC · HE');$$('#results-note').textContent=section.msg;const box=$$('#results-list');box.replaceChildren();const {start,end}=chosenWeek();if(key==='classificacions'){renderClassificationSection(box);return;}
