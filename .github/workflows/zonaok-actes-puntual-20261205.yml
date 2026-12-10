@@ -100,7 +100,7 @@ jobs:
             gzip -dc imports/jugadors-master.json.gz > data/jugadors-master.json
             python scripts/verify_public_master.py data/jugadors-master.json
             python scripts/zonaok_fecapa_unificat.py validate
-            git add -- zonaok-tots-partits.json zonaok-tots-agenda.json zonaok-tots-resultats-7dies.json zonaok-actes.json imports/actes-live-state.json imports/jugadors-master.json.gz imports/jugadors-maintenance-state.json
+            git add -- zonaok-tots-partits.json zonaok-tots-resultats-7dies.json zonaok-actes.json imports/actes-live-state.json imports/jugadors-master.json.gz imports/jugadors-maintenance-state.json
             python scripts/zonaok_skip_timestamp_only.py
             if git diff --cached --quiet; then exit 0; fi
             git commit -m 'ZonaOK: recuperar actes 153203 i 153569'

@@ -10,7 +10,6 @@ from pathlib import Path
 
 FIELDS = {
     "zonaok-tots-partits.json": {"updatedAt"},
-    "zonaok-tots-agenda.json": {"publishedAt", "capturedAt"},
     "zonaok-tots-resultats-7dies.json": {"publishedAt"},
     "zonaok-actes.json": {"generatedAt"},
 }

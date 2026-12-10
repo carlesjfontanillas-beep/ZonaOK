@@ -176,7 +176,7 @@ jobs:
             cp fusio-agenda-auto.json imports/agenda-daily-report.json
             cp fusio-agenda-auto.json agenda-audit/hc-report.json
             python scripts/zonaok_push_plan.py --catalog zonaok-tots-partits.json --output imports/push-plan.json
-            git add -- zonaok-tots-partits.json zonaok-tots-agenda.json zonaok-tots-resultats-7dies.json imports/agenda-daily-report.json imports/push-plan.json
+            git add -- zonaok-tots-partits.json zonaok-tots-resultats-7dies.json imports/agenda-daily-report.json imports/push-plan.json
             if [ -f zonaok-actes.json ]; then git add zonaok-actes.json; fi
             python scripts/zonaok_skip_timestamp_only.py
             if git diff --cached --quiet; then echo 'HC: sense canvis publicables'; exit 0; fi
