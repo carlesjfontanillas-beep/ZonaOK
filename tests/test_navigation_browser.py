@@ -112,7 +112,13 @@ if __name__ == '__main__':
         expected=geometry('#standing-favorites, #standing-all')
         page.locator('#zok-nav-resultats-7dies').evaluate('(el)=>el.click()')
         page.wait_for_selector('#zok-resultats-7dies .zok-scope-switch')
-        assert geometry('#zok-resultats-7dies .zok-scope-switch button')==expected
+        periods=page.locator('#zok-resultats-7dies .zok-period-tabs button')
+        assert periods.count()==3
+        assert [x.strip().upper() for x in periods.all_text_contents()]==['DARRERS 7 DIES','EN JOC','PRÒXIMAMENT']
+        g=geometry('#zok-resultats-7dies .zok-period-tabs button')
+        assert all(x[0]>0 and x[1]>0 for x in g),g
+        assert max(x[0] for x in g)-min(x[0] for x in g)<=2,g
+        assert max(x[1] for x in g)-min(x[1] for x in g)<=2,g
         page.locator('#zok-resultats-7dies .zok-scope-switch button').nth(1).click()
         assert page.locator('#zok-resultats-7dies .zok-scope-switch button').nth(1).get_attribute('aria-pressed')=='true'
         # El botó públic ha de recarregar Resultats sense sortir-ne ni perdre el filtre.
