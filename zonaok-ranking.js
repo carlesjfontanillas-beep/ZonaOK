@@ -994,20 +994,25 @@ function mountPreferentTabs(d,scroll,foot,pdfButton,result,fmt,data,initialTab=0
  const d=host||el('dialog','zok-ranking-dialog');if(!host){d.style.cssText='width:min(96vw,800px);max-height:90dvh;overflow:auto;background:#102e47;color:#edf5fc;border:1px solid #e5a331;border-radius:16px;padding:14px';document.body.append(d);d.addEventListener('close',()=>d.remove(),{once:true});d.showModal()}
  d.replaceChildren();const head=el('div','');head.append(el('strong','','PRONÒSTIC · HE · 2026/2027'));if(!host){const b=el('button','','×');b.style.float='right';b.onclick=()=>d.close();head.append(b)}d.append(head);const body=el('div','');d.append(body);body.textContent='Carregant dades RFEP…';
  try{
- await fed.load('classificacions');const catalog=fed.standings({},'esp'),key=v=>String(v||'').replace(/^HE:/,'').split(':')[0],normHE=v=>String(v||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]+/g,' ').trim();
- const entries=Object.entries(catalog).filter(([id,g])=>String(id)===String(fav.groupId)||normHE(g.name)===normHE(fav.category)||(league&&key(g.leagueId||id)===key(league)));
- const exact=entries.filter(([id,g])=>String(id)===String(fav.groupId)||normHE(g.name)===normHE(fav.category));const selected=exact.length===1?exact[0]:entries.length===1?entries[0]:null;if(!selected)throw Error('No s’ha identificat una única competició RFEP.');
+ const key=v=>String(v||'').replace(/^HE:/,'').split(':')[0],normHE=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]+/g,' ').trim();
+ const known={'OK LIGA MASCULINA':'3568','OK LIGA IBERDROLA':'3569','OK LIGA PLATA NORTE':'3574','OK LIGA PLATA SUR':'3575'};
+ const category=normHE(fav.category),requested=known[category]||key(fav.groupId)||key(league);
+ if(!['3568','3569','3574','3575'].includes(requested))throw Error('Competició HE no habilitada per al pronòstic.');
+ const response=await fetch(new URL('esp/classificacions.json',document.baseURI),{cache:'no-store'});if(!response.ok)throw Error('Classificacions RFEP: HTTP '+response.status);
+ const packet=await response.json();if(packet.source!=='RFEP')throw Error('Font de classificacions RFEP no vàlida.');
+ const entries=Object.entries(packet.competitions||{}).filter(([id,g])=>key(g.leagueId||id)===requested&&Array.isArray(g.standings)&&g.standings.length);
+ const selected=entries.find(([id])=>id===requested+':clasificacion-general')||(entries.length===1?entries[0]:null);if(!selected)throw Error('Classificació general RFEP no disponible per a '+requested+'.');
  const g=selected[1],name=normHE(g.name),num=v=>v==null||String(v).trim()===''||!Number.isFinite(Number(v))?null:Number(v),rows=g.standings.map(r=>({name:r.team,pj:num(r.played??r.stats?.PJ),pts:num(r.points??r.stats?.PTS),pos:num(r.pos??r.position),dg:num(r.difference??r.stats?.DIF)}));
  body.replaceChildren(el('h3','',g.name),el('p','','Projecció provisional de la lliga regular segons punts per partit. No és una classificació oficial.'));
  if(rows.length<2||rows.some(r=>r.pj===null||r.pj<1||r.pts===null))throw Error('Dades insuficients per calcular el pronòstic.');
- const plata=/OK LIGA.*PLATA/.test(name)&&!/FEM/.test(name),female=/OK LIGA/.test(name)&&/FEM|IBERDROLA/.test(name)&&!/PLATA/.test(name),male=/OK LIGA/.test(name)&&!/PLATA|BRONCE|BRONZE|FEM|IBERDROLA|COPA|SUPERCOPA/.test(name);
+ const plata=['3574','3575'].includes(requested),female=requested==='3569',male=requested==='3568';
  const total=(rows.length-1)*2;for(const r of rows)r.projected=r.pts/r.pj*total;rows.sort((a,b)=>b.projected-a.projected||(a.pos??999)-(b.pos??999));
  const validFormat=rows.length===14;const table=el('table','');table.style.cssText='width:100%;border-collapse:collapse;font-size:13px';const tr=el('tr','');for(const v of ['#','Equip','PJ','PTS','Prev. PTS','Zona prevista'])tr.append(el('th','',v));table.append(tr);
  rows.forEach((r,i)=>{const p=i+1;let status='—';if(validFormat){if(plata)status=p===1?'Ascens*':p===2?'Promoció*':p>=13?'Descens':'Permanència';else if(male||female)status=p>=12?'Descens':p<=(female?4:8)?'Play-off títol':male&&(p===9||p===10)?'Play-off 9a plaça':'Permanència'}const line=el('tr','');if(normHE(r.name)===normHE(fav.team))line.style.background='#665225';for(const v of [p,r.name,r.pj,r.pts,r.projected.toFixed(1),status]){const td=el('td','',String(v));td.style.cssText='padding:7px 3px;border-bottom:1px solid #52738a';line.append(td)}table.append(line)});body.append(table);
  if(!validFormat||!(plata||male||female))body.append(el('p','','Franges reglamentàries no confirmades per a aquest format; només es mostra la projecció orientativa.'));
  if(plata)body.append(el('p','','* Ascens i promoció condicionats a l’elegibilitat dels filials. No es concedeix cap plaça efectiva sense verificar el primer equip.'));
  body.append(el('p','','Model: punts per partit × jornades previstes (doble volta). Empats ordenats per posició actual; no simula els partits pendents.'));const link=el('a','','Bases RFEP 2026/2027 · articles 9, 10 i 11');link.href='https://www.trescantoshockey.com/reglamentos/2026-27/bases-competiciones-rfep-hockey-patines-2026-27.pdf';link.target='_blank';link.rel='noopener';link.style.color='#fbc252';body.append(link);
- }catch(e){body.append(el('p','',e.message||'No s’han pogut carregar les dades RFEP.'))}
+ }catch(e){body.replaceChildren(el('p','',e.message||'No s’han pogut carregar les dades RFEP.'))}
  }
  function routeRanking(league,fav,data,initialTab=0,host=null){const he=String(league).startsWith('HE:')||String(fav?.groupId).startsWith('HE:')||String(fav?.id).startsWith('HE|')||data?.source==='HE'||window.ZonaOKFederacions?.isState(fav?.category);return he?openHEForecast(league,fav,data,initialTab,host):openFavoriteRanking(league,fav,data,initialTab,host);}
  window.ZonaOKOpenTeamRanking=routeRanking;
