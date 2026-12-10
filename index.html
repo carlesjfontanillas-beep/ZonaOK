@@ -256,7 +256,7 @@ body[data-zok-ui-tab="classificacions"] #results-list.cards{gap:0!important;grid
 </style>
 <style id="zonaok-compact-club-menus">
 /* Capçalera més compacta als menús CP Sant Celoni, Barça i classificacions. */
-.zok-standing-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 7px}
+.zok-standing-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:8px 0 7px}
 .zok-standing-filters[hidden]{display:none!important}
 .zok-standing-scope{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:7px}
 .zok-standing-scope button{min-height:38px;border:1px solid #7597b0;border-radius:11px;padding:8px;background:#183d5b;color:#fff;font:inherit;font-size:12px;font-weight:800}
@@ -544,8 +544,8 @@ body.zok-ui-home main.app > .keyline > #data-label{display:none}
     <p id="results-read-at" class="helper zok-read-at" hidden></p>
     <div id="standings-filters" class="zok-standing-filters" hidden>
       <div class="zok-standing-scope zok-scope-switch" role="group" aria-label="Àmbit de les classificacions"><button type="button" id="standing-favorites" aria-pressed="true">★ Equips favorits</button><button type="button" id="standing-all" aria-pressed="false">Totes</button></div>
-      <label for="standing-club-filter">Club<input type="search" id="standing-club-filter" placeholder="Tots els clubs" aria-label="Filtra la classificació per club" autocomplete="off" spellcheck="false"></label>
-      <label for="standing-category-filter">Competició/Categoria<input type="search" id="standing-category-filter" placeholder="Totes les competicions" aria-label="Filtra la classificació per competició o grup" autocomplete="off" spellcheck="false"></label>
+      <label for="standing-club-filter"><input type="search" id="standing-club-filter" placeholder="Filtre per club…" aria-label="Filtra la classificació per club" autocomplete="off" spellcheck="false"></label>
+      <label for="standing-category-filter"><input type="search" id="standing-category-filter" placeholder="Filtre per categoria…" aria-label="Filtra la classificació per competició o grup" autocomplete="off" spellcheck="false"></label>
     </div>
     <p id="zonaok-classificacions-status" class="helper" hidden role="status" aria-live="polite"></p>
     <div id="results-list" class="cards"></div>
