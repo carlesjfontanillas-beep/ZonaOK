@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-10T20:53:28Z",
+  "updatedAt": "2026-12-10T21:02:44Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-07T08:15:23Z",
@@ -314,10 +314,10 @@
       "unresolvedCount": 1
     },
     "directe": {
-      "capturedAt": "2026-12-10T20:53:27Z",
-      "mergedAt": "2026-12-10T20:53:28Z",
+      "capturedAt": "2026-12-10T21:02:43Z",
+      "mergedAt": "2026-12-10T21:02:44Z",
       "new": 0,
-      "updated": 1,
+      "updated": 2,
       "unmatched": 0,
       "ambiguousOrInvalid": 0,
       "unchanged": 0,
@@ -163205,17 +163205,22 @@
       "competition": "JUVENIL PLATA 3",
       "home": "CEH SABADELL",
       "away": "ROTOTANK BIGUES I RIELLS",
-      "homeScore": null,
-      "awayScore": null,
+      "homeScore": 1,
+      "awayScore": 1,
       "venue": "PAVELLÓ MUNICIPAL D ESPORTS SABADELL",
       "homeLogo": "",
       "awayLogo": "",
       "leagueId": "",
       "matchId": "",
       "actaUrl": "",
-      "status": "",
+      "status": "FINAL",
       "lastAgendaAt": "2026-11-28T09:35:02Z",
-      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z"
+      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "finalDetectedAt": "2026-12-10T21:02:43Z",
+      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-10T21:02:43Z",
+      "directeUpdatedAt": "2026-12-10T21:02:43Z",
+      "lastDirecteAt": "2026-12-10T21:02:43Z"
     },
     {
       "iso": "2026-12-10",
@@ -163253,14 +163258,14 @@
       "actaUrl": "",
       "status": "EN JOC",
       "round": "",
-      "homeScore": 0,
+      "homeScore": 1,
       "awayScore": 0,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-10T20:53:27Z",
+      "scoreUpdatedAt": "2026-12-10T21:02:43Z",
       "scoreSource": "En directe",
-      "directeUpdatedAt": "2026-12-10T20:53:27Z",
+      "directeUpdatedAt": "2026-12-10T21:02:43Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
-      "lastDirecteAt": "2026-12-10T20:53:27Z"
+      "lastDirecteAt": "2026-12-10T21:02:43Z"
     },
     {
       "iso": "2026-12-10",
@@ -286301,7 +286306,7 @@
   ],
   "stats": {
     "total": 12232,
-    "withScores": 6679,
+    "withScores": 6680,
     "withActaLinks": 6597,
     "verifiedActes": 6506
   },
