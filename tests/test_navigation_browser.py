@@ -144,6 +144,8 @@ if __name__ == '__main__':
             page.wait_for_selector('.zok-bottom-nav')
             page.wait_for_selector(selector)
             page.wait_for_selector('.mast .zok-fed-switch button[data-federation="all"]')
+            page.wait_for_selector('.zok-nav-fixed .zok-eq-nav')
+            page.wait_for_function("document.querySelectorAll('.zok-nav-fixed .navbtn').length >= 4")
             for width in (320,375,390,430):
                 page.set_viewport_size({'width':width,'height':844})
                 data=page.evaluate("""(selector)=>{const mast=document.querySelector('main.app>.mast'),actions=mast.querySelector('.zok-header-actions'),title=document.querySelector(selector),bounds=mast.getBoundingClientRect();return {position:getComputedStyle(mast).position,top:bounds.top,right:actions.getBoundingClientRect().right,controls:actions.children.length,color:getComputedStyle(title).color,uppercase:getComputedStyle(title).textTransform}}""",selector)
@@ -154,7 +156,10 @@ if __name__ == '__main__':
                 assert federation.all_text_contents()==['Totes','HC','HE'],(filename,width,federation.all_text_contents())
                 for control in ('.zok-favorites-top','.zok-push-top','.zok-home-top','#refresh-home'):
                     assert actions.locator(control).count()==1 and actions.locator(control).is_visible(),(filename,width,control)
-                assert page.locator('.zok-nav-fixed .navbtn').count()==3
+                fixed=page.locator('.zok-nav-fixed')
+                assert fixed.locator('.navbtn').count()==4,(filename,width,fixed.locator('.navbtn').count())
+                for control in ('.zok-eq-nav','[data-tab="classificacions"]','#zok-nav-resultats-7dies, [data-tab="resultats"]','#zok-nav-jugadors, [data-tab="players"]'):
+                    assert fixed.locator(control).count()==1 and fixed.locator(control).is_visible(),(filename,width,control)
                 assert page.locator('.mast #refresh-home').is_visible()
             page.evaluate("document.body.style.minHeight='200vh';window.scrollTo(0,400)")
             assert abs(page.locator('main.app > .mast').bounding_box()['y'])<1
