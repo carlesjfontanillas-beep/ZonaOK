@@ -28,7 +28,10 @@
     .zok-week-help{font-size:11px;opacity:.78;margin:4px 0 0}
     .zok-results-week{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:13px;font-weight:700;margin:7px 0 11px;color:inherit}
     #results-week-label{display:none!important}
-    #results-week{justify-content:flex-end;margin:2px 0 3px}
+    #results-week{justify-content:space-between;margin:2px 0 3px;gap:7px}
+    body.zok-ui-detail:not([data-zok-ui-tab="classificacions"]) #results-week #results-note{margin:0!important;flex:1 1 0;min-width:0;font-size:12px!important;font-weight:400;line-height:1.25;overflow-wrap:normal}
+    #results-week .zok-week-federation-links{flex:0 0 auto}
+    @media(max-width:380px){body.zok-ui-detail:not([data-zok-ui-tab="classificacions"]) #results-week #results-note{font-size:11px!important}}
     .zok-week-federation-links{display:flex;align-items:center;justify-content:flex-end;gap:4px;flex:none}
     .zok-week-federation-links a{display:inline-flex;align-items:center;justify-content:center;min-height:30px;padding:4px 7px;box-sizing:border-box;border:1px solid #52738a;border-radius:8px;background:#173a57;color:#eaf5ff;text-decoration:none;font-size:11px;font-weight:800;white-space:nowrap}
     .zok-week-federation-links a[hidden]{display:none!important}
@@ -540,8 +543,8 @@ body.zok-ui-home main.app > .keyline > #data-label{display:none}
       <button id="open-classificacio" type="button" class="secondary" hidden>▤ Classificació</button>
       <button id="open-golejadors" type="button" class="secondary" hidden>🥅 Golejadors</button>
     </div>
-    <div id="results-week" class="zok-results-week"><span class="zok-week-federation-links"><a id="zok-week-fecapa" href="https://www.hoqueipatins.fecapa.cat/ag/" target="_blank" rel="noopener noreferrer" aria-label="Obrir agenda FECAPA">FECAPA</a><a id="zok-week-rfep" href="https://www.hockeypatines.fep.es/" target="_blank" rel="noopener noreferrer" aria-label="Obrir partits RFEP">RFEP</a></span></div>
-    <p id="results-note" class="helper"></p>
+    <div id="results-week" class="zok-results-week"><p id="results-note" class="helper"></p><span class="zok-week-federation-links"><a id="zok-week-fecapa" href="https://www.hoqueipatins.fecapa.cat/ag/" target="_blank" rel="noopener noreferrer" aria-label="Obrir agenda FECAPA">FECAPA</a><a id="zok-week-rfep" href="https://www.hockeypatines.fep.es/" target="_blank" rel="noopener noreferrer" aria-label="Obrir partits RFEP">RFEP</a></span></div>
+
     <p id="results-read-at" class="helper zok-read-at" hidden></p>
     <div id="standings-filters" class="zok-standing-filters" hidden>
       <div class="zok-standing-scope zok-scope-switch" role="group" aria-label="Àmbit de les classificacions"><button type="button" id="standing-favorites" aria-pressed="true">★ Equips favorits</button><button type="button" id="standing-all" aria-pressed="false">Totes</button></div>
@@ -2403,7 +2406,7 @@ function weekText(){
   const resultLabel=$$('#results-week');
   if(resultLabel){
     const fullSeason=section==='grupalevi'||section==='grupinfantil';
-    resultLabel.hidden=section==='classificacions'||fullSeason;
+    resultLabel.hidden=section==='classificacions';
 
     const federation=window.ZonaOKFederacions?.mode||'all';
     const fecapaLink=$$('#zok-week-fecapa');if(fecapaLink)fecapaLink.hidden=federation==='esp';
