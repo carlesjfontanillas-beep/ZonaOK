@@ -1,0 +1,56 @@
+name: ZonaOK - Correcció puntual calendari Master 50
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/zonaok-correct-master50-20261210.yml']
+permissions:
+  contents: write
+jobs:
+  correct:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Corregir exclusivament el partit verificat
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            python3 - <<'PY'
+          import json, re
+          from pathlib import Path
+          p=Path('zonaok-tots-partits.json')
+          raw=p.read_text()
+          d=json.loads(raw)
+          def target(x):
+              return x.get('competition')=='LCV MÀSTER 50' and x.get('home')=='CLUB HOQUEI LES FRANQUESES' and x.get('away')=='MOLLET HC'
+          rows=[x for x in d['matches'] if target(x)]
+          assert len(rows)==1
+          row=rows[0]
+          assert row['time']=='21:45' and row.get('homeScore') is None and row.get('awayScore') is None
+          if row['iso']=='2027-01-27':
+              print('Data ja corregida')
+          else:
+              assert row['iso']=='2026-12-09'
+              hits=[m for m in re.finditer(r'\{[^{}]*"iso"\s*:\s*"2026-12-09"[^{}]*\}',raw) if target(json.loads(m.group()))]
+              assert len(hits)==1
+              m=hits[0]
+              replacement=re.sub(r'("iso"\s*:\s*)"2026-12-09"',r'\g<1>"2027-01-27"',m.group(),count=1)
+              updated=raw[:m.start()]+replacement+raw[m.end():]
+              row['iso']='2027-01-27'
+              assert json.loads(updated)==d
+              p.write_text(updated)
+              print('Data corregida: 2027-01-27 21:45')
+          PY
+            git add zonaok-tots-partits.json
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m 'ZonaOK: corregir data Les Franqueses - Mollet Master 50'
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 2
+          done
+          exit 1
