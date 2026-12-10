@@ -24,18 +24,19 @@ jobs:
             python3 - <<'PY'
           import json, re
           from pathlib import Path
-          p=Path('zonaok-tots-partits.json')
-          raw=p.read_text()
-          d=json.loads(raw)
           def target(x):
               return x.get('competition')=='LCV MÀSTER 50' and x.get('home')=='CLUB HOQUEI LES FRANQUESES' and x.get('away')=='MOLLET HC'
-          rows=[x for x in d['matches'] if target(x)]
-          assert len(rows)==1
-          row=rows[0]
-          assert row['time']=='21:45' and row.get('homeScore') is None and row.get('awayScore') is None
-          if row['iso']=='2027-01-27':
-              print('Data ja corregida')
-          else:
+          for filename,key in [('zonaok-tots-partits.json','matches'),('zonaok-tots-agenda.json','rows')]:
+              p=Path(filename)
+              raw=p.read_text()
+              d=json.loads(raw)
+              rows=[x for x in d[key] if target(x)]
+              assert len(rows)==1
+              row=rows[0]
+              assert row['time']=='21:45' and row.get('homeScore') is None and row.get('awayScore') is None
+              if row['iso']=='2027-01-27':
+                  print(filename, 'Data ja corregida')
+                  continue
               assert row['iso']=='2026-12-09'
               hits=[m for m in re.finditer(r'\{[^{}]*"iso"\s*:\s*"2026-12-09"[^{}]*\}',raw) if target(json.loads(m.group()))]
               assert len(hits)==1
@@ -45,9 +46,9 @@ jobs:
               row['iso']='2027-01-27'
               assert json.loads(updated)==d
               p.write_text(updated)
-              print('Data corregida: 2027-01-27 21:45')
+              print(filename, 'Data corregida: 2027-01-27 21:45')
           PY
-            git add zonaok-tots-partits.json
+            git add zonaok-tots-partits.json zonaok-tots-agenda.json
             if git diff --cached --quiet; then exit 0; fi
             git commit -m 'ZonaOK: corregir data Les Franqueses - Mollet Master 50'
             if git push origin HEAD:main; then exit 0; fi
