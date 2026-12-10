@@ -14,7 +14,7 @@ CAT=Path('zonaok-tots-partits.json')
 STAND=Path('zonaok-classificacions.json')
 STATE=Path('imports/hc-import-live-state.json')
 REPORT=Path('hc-import-live-report.json')
-COMMON=['zonaok-tots-partits.json','zonaok-tots-agenda.json','zonaok-tots-resultats-7dies.json','zonaok-actes.json']
+COMMON=['zonaok-tots-partits.json','zonaok-tots-resultats-7dies.json','zonaok-actes.json']
 FILES={
  'directe':COMMON+['imports/directe-incidencies.json'],
  'incidencies':['zonaok-live-idp.json','zonaok-live-incidents.json'],

@@ -194,10 +194,9 @@ class TestUnified(unittest.TestCase):
     def test_compat_app_schemas_and_fixtures(self):
         a,_=m.merge_unified(packet('agenda',[row()]),self.empty,'agenda')
         ret=m.write_compatibility(a)
-        agenda=json.loads(Path('zonaok-tots-agenda.json').read_text())
+        self.assertFalse(Path('zonaok-tots-agenda.json').exists())
         results=json.loads(Path('zonaok-tots-resultats-7dies.json').read_text())
         actes=json.loads(Path('zonaok-actes.json').read_text())
-        self.assertEqual(agenda['schema'],'zonaok-all-v1')
         self.assertEqual(results['kind'],'resultats-7dies')
         self.assertEqual(results['agendaCount'],1)
         self.assertEqual(actes['fixtures'][0]['id'],'151001')

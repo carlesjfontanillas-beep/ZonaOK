@@ -156,7 +156,7 @@ jobs:
               python scripts/zonaok_fecapa_unificat.py validate --output zonaok-tots-partits.json
               python scripts/zonaok_deduplicar_partits.py --apply --report diagnostic-duplicats-agenda.json
             fi
-            git add zonaok-tots-partits.json zonaok-tots-agenda.json zonaok-tots-resultats-7dies.json
+            git add zonaok-tots-partits.json zonaok-tots-resultats-7dies.json
             if [ -f zonaok-actes.json ]; then git add zonaok-actes.json; fi
             python scripts/zonaok_skip_timestamp_only.py
             if git diff --cached --quiet; then echo 'Sense canvis nous'; exit 0; fi

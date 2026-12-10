@@ -31,4 +31,9 @@ jobs:
           PY
       - run: python -m pip install 'playwright>=1.55,<2'
       - run: python -m playwright install --with-deps chromium
+      - name: Provar importadors i derivats HC
+        run: |
+          python -m unittest discover -s tests -p 'test_fecapa_unificat.py' -v
+          python -m unittest discover -s tests -p 'test_actes_compat_large.py' -v
+          python -m unittest discover -s tests -p 'test_hc_import_live.py' -v
       - run: python tests/test_navigation_browser.py

@@ -74,7 +74,7 @@ def enrich_names(doc,root=None):
         if not isinstance(group,str) or not group:continue
         for row in g.get("standings",[]):
             if isinstance(row,dict) and norm(row.get("team")):team_groups[(lid,norm(row["team"]))].add(group)
-    agenda=read("zonaok-tots-agenda.json")
+    agenda=read("zonaok-tots-partits.json")
     for r in agenda.get("rows",agenda.get("matches",[])):
         if not isinstance(r,dict):continue
         lid=str(r.get("leagueId") or "")

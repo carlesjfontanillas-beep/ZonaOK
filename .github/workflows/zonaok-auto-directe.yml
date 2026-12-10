@@ -119,7 +119,7 @@ jobs:
             python scripts/zonaok_deduplicar_partits.py --report diagnostic-duplicats-directe.json
             mkdir -p imports
             cp fusio-directe-auto.json imports/directe-incidencies.json
-            git add zonaok-tots-partits.json zonaok-tots-agenda.json zonaok-tots-resultats-7dies.json imports/directe-incidencies.json
+            git add zonaok-tots-partits.json zonaok-tots-resultats-7dies.json imports/directe-incidencies.json
             if [ -f zonaok-actes.json ]; then git add zonaok-actes.json; fi
             python scripts/zonaok_skip_timestamp_only.py
             if git diff --cached --quiet; then echo 'Sense canvis nous'; exit 0; fi

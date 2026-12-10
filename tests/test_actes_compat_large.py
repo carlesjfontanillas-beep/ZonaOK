@@ -36,7 +36,7 @@ class TestActesCompatOver1200(unittest.TestCase):
         self.assertEqual(packet['version'],1)
         self.assertEqual(len(packet['fixtures']),1479)
         self.assertEqual(len({(r['league'],r['id']) for r in packet['fixtures']}),1479)
-        self.assertTrue(Path('zonaok-tots-agenda.json').exists())
+        self.assertFalse(Path('zonaok-tots-agenda.json').exists())
         self.assertTrue(Path('zonaok-tots-resultats-7dies.json').exists())
     def test_keeps_old_not_present_in_new_snapshot(self):
         old={'version':1,'fixtures':[{'league':'4789','id':'999999',

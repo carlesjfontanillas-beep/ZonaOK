@@ -1190,7 +1190,7 @@ async def collect_directe(ctx,args,diagnostic):
 
 def league_ids_from_files():
     ids=set()
-    for path in (Path('zonaok-classificacions.json'),Path('zonaok-tots-agenda.json'),CANONICAL):
+    for path in (Path('zonaok-classificacions.json'),CANONICAL):
         if not path.exists():continue
         try:
             doc=json.loads(path.read_text(encoding='utf-8'))
@@ -1893,11 +1893,10 @@ def merge_unified(packet,previous,mode):
 
 
 def write_compatibility(doc):
-    """Miralls temporals: l'app antiga encara llegeix JSON separats."""
+    """Derivats de resultats i actes; el catàleg HC és l’única agenda operativa."""
     rows=doc['matches'];now=utc_now()
     base={'schema':'zonaok-all-v1','season':SEASON,'publishedAt':now,'source':'FECAPA-PLAYWRIGHT'}
-    agenda={**base,'kind':'agenda','rows':rows,'capturedAt':now,'clubLogos':doc.get('clubLogos',{}),'clubAliases':doc.get('clubAliases',{})}
-    Path('zonaok-tots-agenda.json').write_text(json.dumps(agenda,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    # No regenerar el mirall complet d’agenda: els lectors utilitzen CANONICAL.
     today_local=datetime.now(ZoneInfo('Europe/Madrid'))
     cutoff=(today_local-timedelta(days=7)).strftime('%Y-%m-%d')
     today=today_local.strftime('%Y-%m-%d')

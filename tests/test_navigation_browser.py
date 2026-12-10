@@ -75,7 +75,7 @@ if __name__ == '__main__':
         names=page.locator('#results-list > h3').all_text_contents()
         import unicodedata
         norm=lambda x: ''.join(c for c in unicodedata.normalize('NFD',x.upper()) if not unicodedata.combining(c))
-        assert {norm(x) for x in names}=={'ALEVI OR 3','INFANTIL OR 10'},names
+        assert {norm(x).removesuffix('HCFECAPA') for x in names}=={'ALEVI OR 3','INFANTIL OR 10'},names
         page.locator('#standing-all').evaluate('(el)=>el.click()')
         assert page.locator('#results-list .standings').count()>2
         page.evaluate("window.ZonaOKSelectSection('favteam1')")
