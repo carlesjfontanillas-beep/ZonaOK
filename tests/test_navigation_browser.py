@@ -16,7 +16,14 @@ if __name__ == '__main__':
     with sync_playwright() as p:
         browser=p.chromium.launch()
         page=browser.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True)
-        page.route('**/*',lambda route: route.continue_() if route.request.url.startswith(url) else route.abort())
+        legacy_requests=[]
+        def route_hc(route):
+            if '/zonaok-tots-agenda.json' in route.request.url:
+                legacy_requests.append(route.request.url)
+                route.abort()
+            elif route.request.url.startswith(url): route.continue_()
+            else: route.abort()
+        page.route('**/*',route_hc)
         errors=[]
         page.on('pageerror',lambda error: errors.append(str(error)))
         state={'clubs':['BARÇA','CP SANT CELONI'],'teams':['team|BARÇA|ALEVÍ OR 3','team|CP SANT CELONI B|INFANTIL OR 10'],'teamNames':{'team|BARÇA|ALEVÍ OR 3':'MAGÍ','team|CP SANT CELONI B|INFANTIL OR 10':'TON'}}
@@ -30,6 +37,12 @@ if __name__ == '__main__':
         page.add_init_script("if (!localStorage.getItem('ZONAOK_PROMOCIONS_V1')) localStorage.setItem('ZONAOK_PROMOCIONS_V1',"+json.dumps(json.dumps(promo_state))+");")
         page.goto(url+'/index.html',wait_until='domcontentloaded')
         page.wait_for_function('window.ZonaOKFullAgendaRows?.length > 1000',timeout=90000)
+        canonical=json.loads(Path('zonaok-tots-partits.json').read_text(encoding='utf-8'))
+        assert canonical['schema']=='zonaok-partits-total-v1'
+        packet=page.evaluate('async()=>await window.ZonaOKReadAgendaPacket()')
+        assert packet['rows']==canonical['matches'], 'El lector HC ha de conservar tots els partits canònics'
+        assert packet['clubLogos']==canonical['clubLogos']
+        assert packet['clubAliases']==canonical['clubAliases']
         page.wait_for_function('typeof window.ZonaOKSelectSection === "function"')
         for tab in ['favclub1','favclub2','favteam1','favteam2']:
             page.evaluate('(tab)=>window.ZonaOKSelectSection(tab)',tab)
@@ -106,7 +119,7 @@ if __name__ == '__main__':
         page.evaluate("localStorage.removeItem('ZONAOK_ADMIN_DEVICE_V1')")
         page.wait_for_function("!document.querySelector('#refresh-home').disabled")
         assert page.evaluate("document.body.classList.contains('zok-recent-mode')")
-        with page.expect_request(lambda request: '/zonaok-tots-agenda.json' in request.url, timeout=30000):
+        with page.expect_request(lambda request: '/zonaok-tots-partits.json' in request.url, timeout=30000):
             page.locator('#refresh-home').click()
         page.wait_for_function("!document.querySelector('#refresh-home').disabled",timeout=60000)
         assert page.evaluate("document.body.classList.contains('zok-recent-mode')")
@@ -145,6 +158,7 @@ if __name__ == '__main__':
             preview.locator('#zok-promo-dialog .zp-dismiss').click()
             preview.wait_for_selector('#zok-promo-dialog',state='detached')
             preview.close()
+        assert not legacy_requests, legacy_requests
         browser.close()
     server.shutdown()
     print('Navegació i recàrrega real correctes')
