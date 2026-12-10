@@ -803,7 +803,7 @@
       #${ID}{display:none!important}
       body.zok-recent-mode main.app > :not(.mast):not(#${ID}){display:none!important}
       body.zok-recent-mode #${ID}{display:block!important}
-      body.zok-recent-mode #${ID} .zok-recent-filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:14px 0 7px}
+      body.zok-recent-mode #${ID} .zok-recent-filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:5px 0 7px}
       #${ID} .zok-recent-filters label{display:grid;gap:5px;font-size:12px;font-weight:850;color:#b9dbec;min-width:0}
       #${ID} .zok-filter-heading{display:flex;align-items:center;gap:5px;min-width:0;font-size:clamp(10px,2.9vw,12px);line-height:1.2;white-space:nowrap}
       #${ID} .zok-filter-heading .zok-period-icon{width:14px;height:14px;margin:0;flex:none}
@@ -947,14 +947,14 @@
     counter = make('span', 'section-tag', '0 partits');
     header.append(left, counter);
     const filterRow = make('div', 'zok-recent-filters');
-    const clubLabel = make('label'),clubHeading=make('span','zok-filter-heading');clubHeading.append(periodIcon('shield'),make('span','','Club'));clubLabel.append(clubHeading);
+    const clubLabel = make('label');
     clubFilter = make('input');
-    clubFilter.type = 'search'; clubFilter.placeholder = 'Tots els clubs'; clubFilter.setAttribute('list','zok-results-clubs');
+    clubFilter.type = 'search'; clubFilter.placeholder = 'Filtre clubs…'; clubFilter.setAttribute('aria-label','Filtre de clubs'); clubFilter.setAttribute('list','zok-results-clubs');
     clubFilter.setAttribute('aria-label', 'Filtra els resultats per club');
     clubLabel.append(clubFilter); mountSuggestions(clubFilter);
-    const categoryLabel = make('label'),categoryHeading=make('span','zok-filter-heading');categoryHeading.append(periodIcon('trophy'),make('span','','Competició / Categories'));categoryLabel.append(categoryHeading);
+    const categoryLabel = make('label');
     categoryFilter = make('input');
-    categoryFilter.type='search'; categoryFilter.placeholder='Totes les competicions';
+    categoryFilter.type='search'; categoryFilter.placeholder='Filtre competició / categoria…'; categoryFilter.setAttribute('aria-label','Filtre de competició o categoria');
     categoryFilter.setAttribute('aria-label','Filtra per competició o grup');
     categoryLabel.append(categoryFilter); mountCategorySuggestions(categoryFilter);
     missingActaButton = make('button','zok-recent-admin-filter','Sense acta');missingActaButton.prepend(periodIcon('file'));
