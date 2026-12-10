@@ -26,7 +26,7 @@ const clubKey=(name,url,f)=>{const p=logo(url,f);if(p){const file=p.split('/').p
 const teamKey=(name,comp,f)=>f+'|'+category(comp)+'|'+norm(name);
 const allowed=r=>window.ZonaOKFederacions?.allowRow(r)!==false;
 const score=v=>v!==null&&v!==undefined&&v!==''&&Number.isInteger(Number(v))&&Number(v)>=0;
-let cache=null,loading=null,dialog=null,teams=new Map(),clubs=new Map(),groups=[],rows=[],scope='all',clubFilter='',catFilter='',favFilter=false,season='2026/2027',failures=[];
+let cache=null,loading=null,dialog=null,teams=new Map(),clubs=new Map(),groups=[],rows=[],scope='all',clubFilter='',catFilter='',favFilter=true,season='2026/2027',failures=[];
 async function load(){if(loading)return loading;loading=(async()=>{
  await restorePrefs();
  const paths=['zonaok-tots-partits.json','zonaok-classificacions.json','esp/agenda.json','esp/resultats.json','esp/directe.json','esp/classificacions.json'];
@@ -104,6 +104,7 @@ function renderList(){if(!listBody)return;const b=listBody;b.replaceChildren();c
 function isOpen(){return document.body.classList.contains('zok-eq-mode')}
 function leave(){document.body.classList.remove('zok-eq-mode');if(dialog)dialog.hidden=true;document.querySelectorAll('.zok-eq-nav').forEach(b=>{b.classList.remove('active');b.removeAttribute('aria-current')})}
 async function open(){
+ if(!isOpen()){favFilter=true;clubFilter='';catFilter='';}
  const main=document.querySelector('main.app');if(!main||!document.getElementById('home-cards')){const u=new URL('index.html',location.href);u.searchParams.set('tab','equips');u.searchParams.set('v','20261209-equips-pagina2');location.href=u.href;return}
  if(!dialog){dialog=el('section','zok-eq-page');dialog.id='zok-equips-page';const heading=el('div','zok-eq-pageheading');heading.append(el('small','','CONSULTA · HC · HE'),el('h2','','EQUIPS'));listBody=el('div','zok-eq-body');dialog.append(heading,listBody);main.append(dialog)}
  document.body.classList.remove('zok-recent-mode');document.body.classList.add('zok-eq-mode');dialog.hidden=false;
