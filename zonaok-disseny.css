@@ -146,3 +146,29 @@ tr[data-zok-federation]>td:first-child{box-shadow:inset 4px 0 0 var(--zok-fed-co
 .zok-jp-list-name>.zok-fed-label{float:right}
 .zok-jp-hero.zok-fed-edge{padding-left:8px}
 @media(max-width:350px){.zok-fed-label[data-zok-federation]{min-width:20px;font-size:9px!important;padding:3px}.zok-recent-card[data-zok-federation] .match-top{column-gap:3px!important}}
+
+/* Ritme vertical compartit: separació exterior de 7px, sense sumar marges.
+   No modifica la mida dels controls ni l'interior de targetes o taules. */
+body{--zok-vertical-space:7px}
+body main.app :is(#results-section,#zok-resultats-7dies,#jp-search-panel) > :is(.section-head,#zok-week-hero,#results-actions,#results-week,#results-note,#results-read-at,#standings-filters,#zonaok-classificacions-status,#results-list,.zok-period-tabs,.zok-recent-filters,.zok-recent-status-row,.cards,.zok-jp-segment,.zok-jp-search-line,#jp-unified-status,#jp-suggestions,.zok-jp-filters,#jp-count,.zok-jp-order-bar,#jp-list){margin-block:0!important}
+body.zok-ui-detail main.app #results-section > #zok-week-hero{margin-block:0!important}
+body main.app :is(#results-section,#zok-resultats-7dies,#jp-search-panel) > :is(.section-head,#zok-week-hero,#results-actions,#results-week,#results-note,#results-read-at,#standings-filters,#zonaok-classificacions-status,#results-list,.zok-period-tabs,.zok-recent-filters,.zok-recent-status-row,.cards,.zok-jp-segment,.zok-jp-search-line,#jp-unified-status,#jp-suggestions,.zok-jp-filters,#jp-count,.zok-jp-order-bar,#jp-list):not([hidden]):not(:empty){margin-bottom:var(--zok-vertical-space)!important}
+body main.app #results-section > #results-list,body main.app #zok-resultats-7dies > .cards,body main.app #jp-search-panel > #jp-list{margin-bottom:0!important}
+body main.app #results-section #standings-filters .zok-scope-switch{margin:0!important}
+body main.app :is(#standings-filters,.zok-recent-filters,.zok-jp-filters){row-gap:var(--zok-vertical-space)!important}
+body main.app :is(#home-cards,#results-list.cards,#zok-resultats-7dies .cards){row-gap:var(--zok-vertical-space)!important}
+body main.app :is(#home-cards,#results-list,#zok-resultats-7dies .cards) > .match{margin-block:0!important}
+body main.app #results-list .zok-team-quick-actions{margin:0!important}
+body main.app #results-list h3.zok-standing-ranking-heading:first-child{margin-top:0!important}
+body main.app #results-list .standings-wrap{margin-bottom:var(--zok-vertical-space)!important}
+body[data-zok-ui-tab="classificacions"] main.app #results-list.cards{row-gap:0!important}
+body main.app #zok-equips-page .zok-eq-pageheading h2{margin-bottom:var(--zok-vertical-space)!important}
+body main.app #zok-equips-page .zok-eq-body{display:flex;flex-direction:column;gap:var(--zok-vertical-space)!important}
+body main.app #zok-equips-page .zok-eq-body > *{margin-block:0!important}
+body main.app #zok-equips-page :is(.zok-eq-tabs,.zok-eq-filters){row-gap:var(--zok-vertical-space)!important}
+body main.app #zok-equips-page :is(.zok-eq-category-list,.zok-eq-subcategory-list){display:flex;flex-direction:column;gap:var(--zok-vertical-space)!important;margin:0!important}
+body main.app #zok-equips-page :is(.zok-eq-category-heading,.zok-eq-subcategory-heading,.zok-eq-teamline){margin:0!important}
+body main.app #jp-list .zok-jp-row{margin:0 0 var(--zok-vertical-space)!important}
+body main.app #jp-list .zok-jp-row:last-child{margin-bottom:0!important}
+body main.app #jp-profile .zok-jp-match-card{margin:0 0 var(--zok-vertical-space)!important}
+body main.app #jp-profile .zok-jp-upcoming{margin:0 0 var(--zok-vertical-space)!important}
