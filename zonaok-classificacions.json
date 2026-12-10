@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-10T21:21:58.205415+00:00",
+  "capturedAt": "2026-12-10T22:04:41.388676+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -765,12 +765,35 @@
       "category": "1ª CATALANA",
       "competition": "1ª CATALANA",
       "leagueId": "4776",
-      "capturedAt": "2026-12-06T19:29:32.229204+00:00",
-      "standingsAt": "2026-12-06T19:29:32.229204+00:00",
+      "capturedAt": "2026-12-10T22:04:41.388676+00:00",
+      "standingsAt": "2026-12-10T22:04:41.388676+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4776&vista=clasificaciones",
       "standings": [
         {
           "pos": "1",
+          "team": "FARNERS",
+          "teamId": "12004",
+          "teamLogo": "/fecapa/images/logos_clubes/310_5.png",
+          "played": "13",
+          "points": "32",
+          "gf": "53",
+          "ga": "21",
+          "difference": "32",
+          "stats": {
+            "PTS": "32",
+            "PJ": "13",
+            "PG": "10",
+            "PE": "2",
+            "PP": "1",
+            "GF": "53",
+            "GC": "21",
+            "DIF": "32"
+          },
+          "shortTeam": "CLUB",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "2",
           "team": "GENERALI HC PALAU",
           "teamId": "11318",
           "teamLogo": "/fecapa/images/logos_clubes/271_1.png",
@@ -790,29 +813,6 @@
             "DIF": "32"
           },
           "shortTeam": "PAL",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "2",
-          "team": "FARNERS",
-          "teamId": "12004",
-          "teamLogo": "/fecapa/images/logos_clubes/310_5.png",
-          "played": "12",
-          "points": "29",
-          "gf": "44",
-          "ga": "20",
-          "difference": "24",
-          "stats": {
-            "PTS": "29",
-            "PJ": "12",
-            "PG": "9",
-            "PE": "2",
-            "PP": "1",
-            "GF": "44",
-            "GC": "20",
-            "DIF": "24"
-          },
-          "shortTeam": "CLUB",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -935,20 +935,20 @@
           "team": "CLUB ESPORTS VENDRELL",
           "teamId": "11556",
           "teamLogo": "/fecapa/images/logos_clubes/332.png",
-          "played": "12",
+          "played": "13",
           "points": "20",
-          "gf": "38",
-          "ga": "29",
-          "difference": "9",
+          "gf": "39",
+          "ga": "38",
+          "difference": "1",
           "stats": {
             "PTS": "20",
-            "PJ": "12",
+            "PJ": "13",
             "PG": "6",
             "PE": "2",
-            "PP": "4",
-            "GF": "38",
-            "GC": "29",
-            "DIF": "9"
+            "PP": "5",
+            "GF": "39",
+            "GC": "38",
+            "DIF": "1"
           },
           "shortTeam": "CEV",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -37621,11 +37621,35 @@
       "competition": "LCV",
       "leagueId": "5045",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=5045&vista=clasificaciones",
-      "capturedAt": "2026-12-09T21:53:03.136254+00:00",
-      "standingsAt": "2026-12-09T21:53:03.136254+00:00",
+      "capturedAt": "2026-12-10T22:04:41.388676+00:00",
+      "standingsAt": "2026-12-10T22:04:41.388676+00:00",
       "standings": [
         {
           "pos": "1",
+          "team": "CLUB HOQUEI PREMIA",
+          "teamId": "12816",
+          "teamLogo": "/fecapa/images/logos_clubes/276_1.png",
+          "played": "5",
+          "points": "15",
+          "gf": "26",
+          "ga": "11",
+          "difference": "15",
+          "stats": {
+            "PTS": "15",
+            "PJ": "5",
+            "PG": "5",
+            "PE": "0",
+            "PP": "0",
+            "GF": "26",
+            "GC": "11",
+            "DIF": "15",
+            "SAN": "0"
+          },
+          "shortTeam": "CHPR",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "2",
           "team": "CLUB PATI CALAFELL",
           "teamId": "12837",
           "teamLogo": "/fecapa/images/logos_clubes/322.png",
@@ -37646,30 +37670,6 @@
             "SAN": "0"
           },
           "shortTeam": "CPC",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "2",
-          "team": "CLUB HOQUEI PREMIA",
-          "teamId": "12816",
-          "teamLogo": "/fecapa/images/logos_clubes/276_1.png",
-          "played": "4",
-          "points": "12",
-          "gf": "21",
-          "ga": "8",
-          "difference": "13",
-          "stats": {
-            "PTS": "12",
-            "PJ": "4",
-            "PG": "4",
-            "PE": "0",
-            "PP": "0",
-            "GF": "21",
-            "GC": "8",
-            "DIF": "13",
-            "SAN": "0"
-          },
-          "shortTeam": "CHPR",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -37749,20 +37749,20 @@
           "team": "CP SUBUR SITGES",
           "teamId": "12766",
           "teamLogo": "/fecapa/images/logos_clubes/521.png",
-          "played": "4",
+          "played": "5",
           "points": "2",
-          "gf": "9",
-          "ga": "12",
-          "difference": "-3",
+          "gf": "12",
+          "ga": "17",
+          "difference": "-5",
           "stats": {
             "PTS": "2",
-            "PJ": "4",
+            "PJ": "5",
             "PG": "0",
             "PE": "2",
-            "PP": "2",
-            "GF": "9",
-            "GC": "12",
-            "DIF": "-3",
+            "PP": "3",
+            "GF": "12",
+            "GC": "17",
+            "DIF": "-5",
             "SAN": "0"
           },
           "shortTeam": "CPSS",
@@ -39422,14 +39422,14 @@
     {
       "leagueId": "4776",
       "group": "1ª CATALANA GRUP A",
-      "team": "GENERALI HC PALAU",
-      "shortTeam": "PAL"
+      "team": "FARNERS",
+      "shortTeam": "CLUB"
     },
     {
       "leagueId": "4776",
       "group": "1ª CATALANA GRUP A",
-      "team": "FARNERS",
-      "shortTeam": "CLUB"
+      "team": "GENERALI HC PALAU",
+      "shortTeam": "PAL"
     },
     {
       "leagueId": "4776",
@@ -48524,14 +48524,14 @@
     {
       "leagueId": "5045",
       "group": "LCV GRUP B",
-      "team": "CLUB PATI CALAFELL",
-      "shortTeam": "CPC"
+      "team": "CLUB HOQUEI PREMIA",
+      "shortTeam": "CHPR"
     },
     {
       "leagueId": "5045",
       "group": "LCV GRUP B",
-      "team": "CLUB HOQUEI PREMIA",
-      "shortTeam": "CHPR"
+      "team": "CLUB PATI CALAFELL",
+      "shortTeam": "CPC"
     },
     {
       "leagueId": "5045",
