@@ -3056,6 +3056,31 @@ if(key==='celoni'||key==='barca'){
 emptyResults('No hi ha partits disponibles per a aquesta secci\u00F3.',section.ids);}
 
 /* Classificació del grup favorit: finestra local, sense navegar ni canviar els filtres. */
+window.ZonaOKRenderStandingStats=function(content,g,id,isHE,displayName=(name)=>name){
+    const rows=g.standings||[];if(!rows.length)return;
+    const lid=v=>String(v||'').replace(/^HE:/,'').split(':')[0];
+    if(!document.getElementById('zok-shared-standing-stats-style')){const style=mk('style');style.id='zok-shared-standing-stats-style';style.textContent="";document.head.append(style)}
+    const dashboard=mk('div','zok-fav-standing-stats');content.append(dashboard);
+    const num=(v)=>v==null||v===''||!Number.isFinite(Number(v))?null:Number(v);
+    const stat=(row,k,alt)=>num(row.stats?.[k]??row[alt]);
+    const sum=(k,alt)=>{const v=rows.map(row=>stat(row,k,alt));return v.every(x=>x!==null)?v.reduce((a,b)=>a+b,0):null};
+    const pj=sum('PJ','played'),gf=sum('GF','gf'),games=pj!==null&&pj%2===0?pj/2:null;
+    const fmt=v=>v==null?'—':String(v),avg=games&&gf!==null?(gf/games).toFixed(2).replace('.',','):'—';
+    const panel=(name,symbol)=>{const p=mk('section','zok-fss-panel'),h=mk('h4');h.append(mk('span','zok-fss-icon',symbol),mk('span','',name));p.append(h);dashboard.append(p);return p};
+    const metric=(p,name,val)=>{const line=mk('div','zok-fss-line'),v=mk('strong','',fmt(val));line.append(mk('span','',name),v);p.append(line);return v};
+    const summary=panel('Resum de la competició','▥'),played=metric(summary,'Jornades jugades','—'),pending=metric(summary,'Jornades pendents','—');metric(summary,'Gols marcats',gf);metric(summary,'Mitjana de gols per partit',avg);
+    const scorers=panel('Màxims golejadors','◎'),scorerBody=mk('div','zok-fss-scorers','Carregant dades…');scorers.append(scorerBody);
+    const teamPanel=(label,k,alt,reverse)=>{const p=panel(label,'◇'),valid=rows.map(row=>({row,value:stat(row,k,alt)})).filter(x=>x.value!==null);if(valid.length!==rows.length||!valid.length){p.append(mk('p','','Dades no disponibles'));return}const best=(reverse?Math.min:Math.max)(...valid.map(x=>x.value));const winners=valid.filter(x=>x.value===best);p.append(mk('div','zok-fss-team',winners.map(x=>displayName(x.row.team)).join(' / ')),mk('div','zok-fss-big',best+' gols'));};
+    teamPanel('Millor atac','GF','gf',false);teamPanel('Millor defensa','GC','ga',true);
+    const competitive=panel('Competitivitat','↕');metric(competitive,'Equips participants',rows.length);const points=rows.map(row=>stat(row,'PTS','points'));metric(competitive,'Distància entre 1r i 2n',points.length>1&&points[0]!==null&&points[1]!==null?Math.abs(points[0]-points[1])+' pts':'—');
+    dashboard.append(mk('small','zok-fss-note','Estadístiques del grup · Segons la cobertura de les dades oficials importades.'));
+    const frequencies=new Map();for(const row of rows){const n=stat(row,'PJ','played');if(Number.isInteger(n)&&n>=0)frequencies.set(n,(frequencies.get(n)||0)+1)}
+    const typical=[...frequencies].sort((a,b)=>b[1]-a[1]||b[0]-a[0])[0]?.[0];
+    const totalRounds=Math.max(0,rows.length*2-2);
+    if(typical!==undefined){played.textContent=String(typical);pending.textContent=String(Math.max(0,totalRounds-typical))}
+    played.title='Nombre de partits jugats més freqüent entre els equips del grup';pending.title='Estimació a doble volta: equips × 2 − 2 − jornades jugades';
+    if(!isHE&&window.ZonaOKGetScorersMaster){window.ZonaOKGetScorersMaster().then(master=>{if(!dashboard.isConnected)return;const byPlayer=new Map(),seen=new Set();for(const m of Object.values(master.memberships||{})){if(String(m.seasonId)!==String(master.seasonId)||lid(m.leagueId)!==lid(g.leagueId||id)||zokCategoryKey(m.groupName)!==zokCategoryKey(g.name))continue;const goals=num(m.sports?.goals??m.profileStats?.goals),p=master.players?.[m.playerId];if(goals===null||!p?.name)continue;const key=String(m.playerId)+'|'+String(m.teamFilterId);if(seen.has(key))continue;seen.add(key);const old=byPlayer.get(m.playerId);byPlayer.set(m.playerId,{name:p.name,team:m.teamName||m.clubName||'',goals:(old?.goals||0)+goals})}const top=[...byPlayer.values()].sort((a,b)=>b.goals-a.goals||a.name.localeCompare(b.name,'ca')).slice(0,3);scorerBody.replaceChildren();if(!top.length){scorerBody.textContent='Sense dades verificades del grup';return}top.forEach((p,i)=>{const line=mk('div','zok-fss-scorer'),name=mk('div');name.append(mk('strong','',p.name),mk('small','',p.team));line.append(mk('span','zok-fss-rank',i+1),name,mk('strong','',p.goals));scorerBody.append(line)})}).catch(()=>{scorerBody.textContent='Dades no disponibles'})}else scorerBody.textContent='Dades de golejadors del grup no disponibles';
+};
 window.ZonaOKOpenFavoriteStanding=async(fav,league='')=>{
   if(!fav?.category)return;
   const previous=document.querySelector('dialog.zok-fav-standing-popup');if(previous?.open)previous.close();
@@ -3119,26 +3144,7 @@ window.ZonaOKOpenFavoriteStanding=async(fav,league='')=>{
       table.append(tr);
     }
     const wrap=mk('div','standings-wrap');wrap.append(table);content.append(wrap);
-    const dashboard=mk('div','zok-fav-standing-stats');content.append(dashboard);
-    const num=(v)=>v==null||v===''||!Number.isFinite(Number(v))?null:Number(v);
-    const stat=(row,k,alt)=>num(row.stats?.[k]??row[alt]);
-    const sum=(k,alt)=>{const v=rows.map(row=>stat(row,k,alt));return v.every(x=>x!==null)?v.reduce((a,b)=>a+b,0):null};
-    const pj=sum('PJ','played'),gf=sum('GF','gf'),games=pj!==null&&pj%2===0?pj/2:null;
-    const fmt=v=>v==null?'—':String(v),avg=games&&gf!==null?(gf/games).toFixed(2).replace('.',','):'—';
-    const panel=(name,symbol)=>{const p=mk('section','zok-fss-panel'),h=mk('h4');h.append(mk('span','zok-fss-icon',symbol),mk('span','',name));p.append(h);dashboard.append(p);return p};
-    const metric=(p,name,val)=>{const line=mk('div','zok-fss-line'),v=mk('strong','',fmt(val));line.append(mk('span','',name),v);p.append(line);return v};
-    const summary=panel('Resum de la competició','▥'),played=metric(summary,'Jornades jugades','—'),pending=metric(summary,'Jornades pendents','—');metric(summary,'Gols marcats',gf);metric(summary,'Mitjana de gols per partit',avg);
-    const scorers=panel('Màxims golejadors','◎'),scorerBody=mk('div','zok-fss-scorers','Carregant dades…');scorers.append(scorerBody);
-    const teamPanel=(label,k,alt,reverse)=>{const p=panel(label,'◇'),valid=rows.map(row=>({row,value:stat(row,k,alt)})).filter(x=>x.value!==null);if(valid.length!==rows.length||!valid.length){p.append(mk('p','','Dades no disponibles'));return}const best=(reverse?Math.min:Math.max)(...valid.map(x=>x.value));const winners=valid.filter(x=>x.value===best);p.append(mk('div','zok-fss-team',winners.map(x=>zonaokStandingDisplayName(id,x.row.team)).join(' / ')),mk('div','zok-fss-big',best+' gols'));};
-    teamPanel('Millor atac','GF','gf',false);teamPanel('Millor defensa','GC','ga',true);
-    const competitive=panel('Competitivitat','↕');metric(competitive,'Equips participants',rows.length);const points=rows.map(row=>stat(row,'PTS','points'));metric(competitive,'Distància entre 1r i 2n',points.length>1&&points[0]!==null&&points[1]!==null?Math.abs(points[0]-points[1])+' pts':'—');
-    dashboard.append(mk('small','zok-fss-note','Estadístiques del grup · Segons la cobertura de les dades oficials importades.'));
-    const frequencies=new Map();for(const row of rows){const n=stat(row,'PJ','played');if(Number.isInteger(n)&&n>=0)frequencies.set(n,(frequencies.get(n)||0)+1)}
-    const typical=[...frequencies].sort((a,b)=>b[1]-a[1]||b[0]-a[0])[0]?.[0];
-    const totalRounds=Math.max(0,rows.length*2-2);
-    if(typical!==undefined){played.textContent=String(typical);pending.textContent=String(Math.max(0,totalRounds-typical))}
-    played.title='Nombre de partits jugats més freqüent entre els equips del grup';pending.title='Estimació a doble volta: equips × 2 − 2 − jornades jugades';
-    if(!isHE&&window.ZonaOKGetScorersMaster){window.ZonaOKGetScorersMaster().then(master=>{if(!d.open)return;const byPlayer=new Map(),seen=new Set();for(const m of Object.values(master.memberships||{})){if(String(m.seasonId)!==String(master.seasonId)||lid(m.leagueId)!==lid(g.leagueId||id)||zokCategoryKey(m.groupName)!==zokCategoryKey(g.name))continue;const goals=num(m.sports?.goals??m.profileStats?.goals),p=master.players?.[m.playerId];if(goals===null||!p?.name)continue;const key=String(m.playerId)+'|'+String(m.teamFilterId);if(seen.has(key))continue;seen.add(key);const old=byPlayer.get(m.playerId);byPlayer.set(m.playerId,{name:p.name,team:m.teamName||m.clubName||'',goals:(old?.goals||0)+goals})}const top=[...byPlayer.values()].sort((a,b)=>b.goals-a.goals||a.name.localeCompare(b.name,'ca')).slice(0,3);scorerBody.replaceChildren();if(!top.length){scorerBody.textContent='Sense dades verificades del grup';return}top.forEach((p,i)=>{const line=mk('div','zok-fss-scorer'),name=mk('div');name.append(mk('strong','',p.name),mk('small','',p.team));line.append(mk('span','zok-fss-rank',i+1),name,mk('strong','',p.goals));scorerBody.append(line)})}).catch(()=>{scorerBody.textContent='Dades no disponibles'})}else scorerBody.textContent='Dades de golejadors del grup no disponibles';
+    window.ZonaOKRenderStandingStats(content,g,id,isHE,name=>zonaokStandingDisplayName(id,name));
   }catch(error){if(d.open)content.replaceChildren(mk('p','helper','No s’ha pogut carregar la classificació. Torna-ho a provar.'));}
 };
 let quickStandingDialog=null;
