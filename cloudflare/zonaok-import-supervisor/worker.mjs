@@ -1,6 +1,11 @@
 const REPO = "https://api.github.com/repos/carlesjfontanillas-beep/ZonaOK";
 const LIVE = "zonaok-supervisor-cicle-partits.yml";
 const NIGHT = ["zonaok-nocturn-hc-rescat.yml", "zonaok-nocturn-he-rescat.yml"];
+const WORKFLOW_IDS = {
+  [LIVE]: 443023735,
+  [NIGHT[0]]: 446564275,
+  [NIGHT[1]]: 446564297,
+};
 const MINUTE = 60_000;
 const MADRID_HOUR = new Intl.DateTimeFormat("en-GB", {
   timeZone: "Europe/Madrid",
@@ -23,13 +28,13 @@ async function github(path, token, body) {
     signal: AbortSignal.timeout(10_000),
   });
   if (!response.ok) {
-    throw new Error("GitHub HTTP " + response.status);
+    throw new Error((body ? "dispatch" : "list runs") + " returned GitHub HTTP " + response.status);
   }
   return response.status === 204 ? undefined : response.json();
 }
 
 async function recover(workflow, token, now, inputs, grace) {
-  const path = "/actions/workflows/" + workflow;
+  const path = "/actions/workflows/" + WORKFLOW_IDS[workflow];
   const { workflow_runs: runs } = await github(path + "/runs?branch=main&per_page=30", token);
   if (runs.some((run) => run.status !== "completed")) {
     console.log(workflow, "already active");
