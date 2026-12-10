@@ -70,11 +70,9 @@ function installPlayersIcon(){
 }
 function installNavLetters(){
  const style=document.createElement('style');style.textContent=`
- .zok-nav-fixed .navbtn[data-zok-nav-letter]{position:relative!important;padding-top:2px!important;padding-bottom:12px!important;box-sizing:border-box}
- .zok-nav-fixed .navbtn[data-zok-nav-letter]::after{content:attr(data-zok-nav-letter);position:absolute;bottom:2px;left:0;right:0;text-align:center;color:#fbc252;font-size:10px;font-weight:850;line-height:11px;pointer-events:none}
- .zok-nav-fixed .navbtn[data-zok-nav-letter]>span{display:flex!important;align-items:center;justify-content:center;transform:translateY(-2px)}
+ .zok-nav-fixed .navbtn[data-zok-nav-letter]{position:relative!important}
+ .zok-nav-fixed .navbtn[data-zok-nav-letter]::after{content:attr(data-zok-nav-letter);position:absolute;bottom:4px;left:50%;transform:translateX(-50%);min-width:12px;padding:0 2px;text-align:center;color:#fbc252;background:#173a57;border-radius:4px;font-size:12px;font-weight:900;line-height:13px;pointer-events:none;z-index:2;text-shadow:0 1px 2px #071e30}
  .zok-nav-fixed .navbtn[data-zok-nav-letter]>strong{display:none!important}
- .zok-nav-fixed .navbtn[data-zok-nav-letter] svg{max-height:28px;max-width:28px}
  `;document.head.append(style);
  const selectors=[['.zok-eq-nav','E'],['button[data-tab="classificacions"]','C'],['button[data-tab="resultats"],#zok-nav-resultats-7dies','P'],['button[data-tab="players"],#zok-nav-jugadors','J']];
  const scan=()=>{for(const [selector,letter] of selectors)document.querySelectorAll(selector).forEach(b=>{if(b.closest('.zok-nav-fixed')&&b.dataset.zokNavLetter!==letter)b.dataset.zokNavLetter=letter;});};
