@@ -419,8 +419,30 @@ function goalRecords(peers){
    return {playerId:x.playerId,cells:[Number.isInteger(x.goals)?rank:'—',byId(x.playerId).name,x.club,x.goals,x.partialPlayed&&Number.isInteger(x.played)?x.played+'*':x.played,average]};
   });
 }
+let heScorerRequest=0;
+async function renderEmbeddedHEScorers(){
+ const token=++heScorerRequest;root.append(el('h2','zok-jp-gold',embeddedCategory),el('p','zok-jp-note','Carregant estadístiques RFEP…'));
+ try{
+ const get=async path=>{const r=await fetch(path,{cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status);return r.json()};
+ const [groups,stats]=await Promise.all([get('esp/classificacions.json'),get('esp/estadistiques.json')]);
+ const normalize=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase().replace(/\s+/g,' ');
+ const group=Object.values(groups.competitions||{}).find(g=>normalize(g.name)===normalize(embeddedCategory));
+ if(token!==heScorerRequest||active)return;
+ root.replaceChildren(el('h2','zok-jp-gold',embeddedCategory));
+ if(!group||['3571','3572','3573'].includes(String(group.leagueId))){root.append(el('p','zok-jp-note','Competició no disponible.'));return}
+ const records=(stats.rows||[]).filter(r=>String(r.leagueId)===String(group.leagueId)&&Number.isFinite(r.goals)).sort((a,b)=>b.goals-a.goals||Number(a.rank)-Number(b.rank)||a.name.localeCompare(b.name,'ca'));
+ if(!records.length){root.append(el('p','zok-jp-note','No hi ha estadístiques RFEP importades per a aquesta competició.'));return}
+ const selected=embeddedParams.get('selectedPlayer')||'';
+ const table=el('table','zok-jp-rank-table zok-jp-player-rank-table'),wrap=el('div','zok-jp-rank-wrap'),head=el('thead'),hr=el('tr'),body=el('tbody');
+ for(const label of ['Pos.','Jugador / Club','Gols','PJ','Gols/PJ','Assist.','FD','Pen.','Blaves','Verm.'])hr.append(el('th','',label));head.append(hr);table.append(head,body);
+ const fmt=v=>v==null?'—':String(v).replace('.',','),attempts=v=>v&&v.attempts!=null?fmt(v.scored)+'/'+fmt(v.attempts):'—';
+ let last=-1,rank=0;records.forEach((p,i)=>{if(p.goals!==last){rank=i+1;last=p.goals}const id='HE:'+p.playerId,tr=el('tr',selected===id||selected===String(p.playerId)?'zok-jp-rank-current':''),name=el('td','zok-jp-rank-name'),link=el('a','zok-jp-rank-player',p.name);link.href='jugadors.html?playerId='+encodeURIComponent(id);name.append(link,el('span','zok-jp-rank-club',p.shortTeam||''));tr.append(el('td','',String(rank)),name);for(const v of [p.goals,p.played,p.goalsPerGame,p.assists,attempts(p.directFreeHits),attempts(p.penalties),p.blueCards,p.redCards])tr.append(el('td','',fmt(v)));body.append(tr)});
+ wrap.append(table);root.append(wrap,el('p','zok-jp-note','Font: RFEP · Estadístiques oficials importades. — = dada no disponible.'));const link=el('a','zok-jp-note','Consultar estadístiques RFEP');link.href='https://www.hockeypatines.fep.es/?liga='+encodeURIComponent(group.leagueId)+'&vista=estadisticas';link.target='_blank';link.rel='noopener';root.append(link);
+ }catch(e){if(token===heScorerRequest&&!active)root.replaceChildren(el('h2','zok-jp-gold',embeddedCategory),el('p','zok-jp-note','No s’han pogut carregar les estadístiques RFEP.'))}
+}
 function renderEmbeddedScorers(){
  active=null;rankHistory=[];search.hidden=true;profile.hidden=false;root.replaceChildren();
+ if(window.ZonaOKFederacions?.isState(embeddedCategory)||/^OK LIGA/i.test(embeddedCategory)){renderEmbeddedHEScorers();return}
  const wanted=category({groupName:embeddedCategory}).key.split('|')[1];
  const candidates=D.memberships.filter(m=>category(m).key.split('|')[1]===wanted);
  const season=candidates.map(m=>String(m.seasonId||'')).sort((a,b)=>b.localeCompare(a,'ca',{numeric:true}))[0];
