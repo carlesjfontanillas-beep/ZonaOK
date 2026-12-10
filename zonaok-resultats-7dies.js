@@ -984,7 +984,7 @@
     pastButton.onclick=()=>selectPeriod('past');liveButton.onclick=()=>{selectPeriod('live');void openResults(true);};upcomingButton.onclick=()=>selectPeriod('upcoming');
     seasonButton.onclick=()=>{seasonJump=true;selectPeriod('season')};tabs.append(pastButton,liveButton,upcomingButton,seasonButton);
     periodNote=make('p','zok-recent-period');
-    panel.append(header,tabs,filterRow,periodNote,statusRow,content);
+    panel.append(header,tabs,filterRow,statusRow,content);
     selectPeriod('past');
     const footer = main.querySelector('.footer');
     main.insertBefore(panel, footer || null);
