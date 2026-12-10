@@ -28,7 +28,7 @@
     return el;
   };
   function periodIcon(name){
-    const paths={history:'<path d="M3 12a9 9 0 1 1 3 6.7M3 4v8h8M12 7v5l3 2"/>',live:'<circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M8 8a6 6 0 0 0 0 8m8-8a6 6 0 0 1 0 8M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M12 13v4l3 1"/>',shield:'<path d="M12 22S4 18 4 10V5l8-3 8 3v5c0 8-8 12-8 12Z"/>',trophy:'<path d="M8 3h8v8a4 4 0 0 1-8 0V3ZM8 5H4v3a5 5 0 0 0 5 5m7-8h4v3a5 5 0 0 1-5 5m-3 2v5m-5 0h10"/>',file:'<path d="M13 3H5v18h9M13 3v5h5v3M13 3l5 5"/><circle cx="17" cy="16" r="4"/><path d="m20 19 3 3"/>'};
+    const paths={season:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M7 2v4m10-4v4M3 9h18M7 13h2m3 0h2m3 0h1M7 17h2m3 0h2m3 0h1"/>',history:'<path d="M3 12a9 9 0 1 1 3 6.7M3 4v8h8M12 7v5l3 2"/>',live:'<circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M8 8a6 6 0 0 0 0 8m8-8a6 6 0 0 1 0 8M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M12 13v4l3 1"/>',shield:'<path d="M12 22S4 18 4 10V5l8-3 8 3v5c0 8-8 12-8 12Z"/>',trophy:'<path d="M8 3h8v8a4 4 0 0 1-8 0V3ZM8 5H4v3a5 5 0 0 0 5 5m7-8h4v3a5 5 0 0 1-5 5m-3 2v5m-5 0h10"/>',file:'<path d="M13 3H5v18h9M13 3v5h5v3M13 3l5 5"/><circle cx="17" cy="16" r="4"/><path d="m20 19 3 3"/>'};
     const span=make('span','zok-period-icon');span.dataset.icon=name;span.setAttribute('aria-hidden','true');span.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+paths[name]+'</svg>';return span;
   }
   const hasScore = s => s !== '' && s !== null && s !== undefined &&
@@ -230,7 +230,7 @@
   const newest = (a, b) => String(b.capturedAt || b.scoreCapturedAt || '').localeCompare(String(a.capturedAt || a.scoreCapturedAt || ''));
 
   let matches = [], loadedRows = [], activePeriod = 'past', periodLoaded = false;
-  let publishedAt = '', pendingLoad = null, periodTitle, periodNote, pastButton, liveButton, upcomingButton;
+  let publishedAt = '', pendingLoad = null, periodTitle, periodNote, pastButton, liveButton, upcomingButton, seasonButton; let seasonJump=false, seasonLimit=100, seasonStart=0;
   let panel, navButton, clubFilter, categoryFilter, content, counter, status, missingActaButton;
   let availableCategories=[], selectedCategory=null;
   let onlyMissingActa = false;
@@ -322,6 +322,7 @@
       if(period==='live'&&dt>current)return false;
       const state = norm(r.status);
       if (cancelledStatus.test(state)) return false;
+      if(period==='season')return true;
       const explicitLive = liveStatus.test(state);
       const finished = confirmedFinish(r,current);
       if (period === 'upcoming') return dt > current && dt <= futureEdge && !finished && !explicitLive;
@@ -335,13 +336,13 @@
   }
 
   function selectPeriod(period, focusRow) {
-    activePeriod = ['past','live','upcoming'].includes(period) ? period : 'past';
+    const previous=activePeriod;activePeriod = ['past','live','upcoming','season'].includes(period) ? period : 'past';if(activePeriod==='season'&&previous!=='season'){seasonJump=true;seasonLimit=100;seasonStart=0;}
     const future = activePeriod === 'upcoming', live = activePeriod === 'live';
     pastButton.setAttribute('aria-pressed',String(activePeriod === 'past'));
     liveButton.setAttribute('aria-pressed',String(live));
-    upcomingButton.setAttribute('aria-pressed',String(future));
-    periodTitle.textContent = future ? 'Pròxims partits' : live ? 'Partits en joc' : 'Partits recents';
-    periodNote.textContent = future ? 'Pròxims 7 dies · Més propers primer' :
+    upcomingButton.setAttribute('aria-pressed',String(future));seasonButton.setAttribute('aria-pressed',String(activePeriod==='season'));
+    periodTitle.textContent = activePeriod==='season'?'Temporada':future ? 'Pròxims partits' : live ? 'Partits en joc' : 'Partits recents';
+    periodNote.textContent = activePeriod==='season'?'Tota l’agenda · Ordre cronològic':future ? 'Pròxims 7 dies · Més propers primer' :
       live ? 'Partits en curs i pendents de resultat oficial' :
       'Darrers 7 dies · Partits finalitzats i sense resultat';
     syncMissingActa();
@@ -520,7 +521,7 @@
     // Segona línia: escuts (inclosos els clubs nous), equips i marcador.
     const teams = make('div', 'teams');
     const center = make('div', 'middle');
-    const score = activePeriod !== 'upcoming' && validResult(row) ? `${Number(row.homeScore)} : ${Number(row.awayScore)}` : '– : –';
+    const score = activePeriod !== 'upcoming' && (activePeriod!=='season'||rowDateKey(row)<=madridTimeKey(new Date())) && validResult(row) ? `${Number(row.homeScore)} : ${Number(row.awayScore)}` : '– : –';
     center.append(make('strong', 'score', score));
     if(activePeriod==='live'){
       const liveScore=validResult(row);
@@ -535,7 +536,7 @@
       label.title=confirmed?(liveScore?'Marcador provisional de '+(row.federation==='HE'?'RFEP':'FECAPA'):'Partit en directe'):overdue?'Hora prevista superada · pendent de resultat oficial':'Hora d’inici prevista · pendent de confirmar';
       label.setAttribute('aria-label',label.title);
       center.append(label);
-    } else if(activePeriod==='past' && !validResult(row)){
+    } else if((activePeriod==='past'||activePeriod==='season'&&rowDateKey(row)<madridTimeKey(new Date())&&confirmedFinish(row,madridTimeKey(new Date()))) && !validResult(row)){
       const label=make('small','zok-recent-live is-pending-result','Sense resultat');
       label.title='Sense marcador oficial publicat; no implica que el partit s’hagi jugat.';
       center.append(label);
@@ -674,13 +675,16 @@
         }else box.append(make('div','','No consta cap pròxim partit programat amb les dades i filtres disponibles.'));
         content.append(box);
       }else{
-      const period = activePeriod === 'upcoming' ? 'els pròxims 7 dies' : 'els darrers 7 dies';
+      const period = activePeriod==='season'?'la temporada':activePeriod === 'upcoming' ? 'els pròxims 7 dies' : 'els darrers 7 dies';
       content.append(make('div', 'empty', activePeriod === 'live' ?
         (window.ZonaOKFederacions?.mode==='esp'?'Encara no tenim informació HE en temps real.':matches.length ? 'No hi ha partits en joc amb aquests filtres.' : 'No hi ha partits HC en joc ara mateix.') :
         (matches.length ? 'No hi ha partits amb aquests filtres durant '+period+'.' :
         'No hi ha partits '+(activePeriod === 'past' ? 'finalitzats' : 'programats')+' durant '+period+'.')));
       }
-    } else for (const row of selected) {
+    } else {
+    if(activePeriod==='season'){const now=madridTimeKey(new Date()),today=now.slice(0,10);if(seasonJump){const i=selected.findIndex(r=>r.iso>=today);const pivot=i<0?selected.length-1:i;seasonStart=Math.max(0,pivot-1);seasonLimit=100;seasonJump=false}seasonStart=Math.min(seasonStart,Math.max(0,selected.length-1));if(seasonStart>0){const prev=make('button','zok-season-more','↑ Partits anteriors ('+seasonStart+')');prev.type='button';prev.onclick=()=>{const n=Math.min(100,seasonStart);seasonStart-=n;seasonLimit+=n;renderCards()};content.append(prev)}}
+    const shown=activePeriod==='season'?selected.slice(seasonStart,seasonStart+seasonLimit):selected;let lastDay='';for (const row of shown) {
+      if(activePeriod==='season'&&row.iso!==lastDay){lastDay=row.iso;content.append(make('h3','zok-season-day',prettyDate(row.iso)+(row.iso===madridTimeKey(new Date()).slice(0,10)?' · Avui':'')))}
       const card = buildCard(row);
       if (row === visibleMatch) focusCard = card;
       content.append(card);
@@ -688,6 +692,8 @@
         if(!clubFilter._zokOptions?.some(v=>norm(v)===norm(club)))return [false,false];
         return ['home','away'].map(side=>norm(teamLabel(row[side],teamKey(row[side],row[side+'Logo'],row,side),row,side))===norm(club));
       });
+    }
+    if(activePeriod==='season'&&seasonStart+seasonLimit<selected.length){const more=make('button','zok-season-more','Més partits ↓');more.type='button';more.onclick=()=>{seasonLimit+=100;renderCards()};content.append(more)}
     }
     if (publishedAt) {
       try {
@@ -742,7 +748,7 @@
         const combined=mergeLiveIds(enrichActes(data.rows,actes),liveIds);
         loadedRows=combined;
         const now=new Date();
-        setTeamAliases([...rowsInPeriod(combined,'past',now),...rowsInPeriod(combined,'live',now),...rowsInPeriod(combined,'upcoming',now)], data.agendaRows || []);
+        setTeamAliases([...rowsInPeriod(combined,'past',now),...rowsInPeriod(combined,'live',now),...rowsInPeriod(combined,'upcoming',now),...rowsInPeriod(combined,'season',now)], data.agendaRows || []);
         periodLoaded=true;
         selectPeriod(activePeriod);
         return true;
@@ -819,7 +825,7 @@
       #${ID} .zok-suggestions button:hover,#${ID} .zok-suggestions button:focus{background:#2869c7;outline:0}
       #${ID} .zok-recent-period{font-size:12px;color:#b3cee1;margin:7px 0 14px}
       #${ID} .zok-period-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:8px 0 10px}
-      body main.app #${ID} .zok-period-tabs.zok-scope-switch{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+      body main.app #${ID} .zok-period-tabs.zok-scope-switch{grid-template-columns:repeat(4,minmax(0,1fr))!important}
       body main.app #${ID} .zok-period-tabs.zok-scope-switch button{font-size:clamp(10px,3.2vw,13px)!important}
       #${ID} .zok-period-tabs button{min-width:0;min-height:37px;padding:8px 4px;border:1px solid #719cba88;border-radius:11px;background:#173b55;color:#edf6ff;font:inherit;font-size:13px;font-weight:750;cursor:pointer}
       #${ID} .zok-period-tabs button[aria-pressed=true]{background:#fbc252;border-color:#fbc252;color:#10283c}
@@ -828,6 +834,7 @@
       body main.app #${ID} .zok-period-tabs.zok-scope-switch button{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:5px!important;height:auto!important;min-height:44px!important;padding:8px 5px!important;line-height:1.2!important;white-space:normal!important;text-align:center;box-sizing:border-box;font-size:clamp(10px,2.85vw,13px)!important}
       #${ID} .zok-period-tabs button .zok-period-icon{width:clamp(15px,4.2vw,22px);height:clamp(15px,4.2vw,22px);margin:0;color:#fbc252;flex:0 0 auto}
       #${ID} .zok-period-tabs button .zok-period-label{min-width:0;line-height:1.2;overflow-wrap:normal}
+      #${ID} .zok-season-day{color:#fbc252;font-size:15px;margin:12px 0 6px}#${ID} .zok-season-more{width:100%;padding:10px;border:1px solid #7597b0;border-radius:9px;background:#173b55;color:#fbc252;font-weight:700;margin:7px 0}body main.app #${ID} .zok-period-tabs.zok-scope-switch button{font-size:clamp(9px,2.4vw,12px)!important;gap:3px!important;padding:7px 3px!important}#${ID} .zok-period-tabs .zok-period-icon{width:clamp(13px,3.3vw,20px);height:clamp(13px,3.3vw,20px)}
       @media(max-width:370px){body main.app #${ID} .zok-period-tabs.zok-scope-switch button{gap:3px!important;padding:7px 3px!important;font-size:10px!important}}
       #${ID} .zok-period-tabs button .zok-period-icon[data-icon=live]{color:#52cf85}
       #${ID} .zok-period-tabs button[aria-pressed=true] .zok-period-icon{color:#10283c}
@@ -969,10 +976,10 @@
     window.addEventListener('zonaok:federacio-canvi',()=>{notificationMode='';syncFederationLinks();});
     statusRow.append(status,federationLinks);
     const tabs=make('div','zok-period-tabs zok-scope-switch');tabs.setAttribute('role','group');tabs.setAttribute('aria-label','Període dels partits');
-    pastButton=make('button');liveButton=make('button');upcomingButton=make('button');for(const [button,icon,label] of [[pastButton,'history','Darrers 7 dies'],[liveButton,'live','En JOC'],[upcomingButton,'calendar','Pròximament']])button.append(periodIcon(icon),make('span','zok-period-label',label));
-    for(const button of [pastButton,liveButton,upcomingButton])button.type='button';
+    pastButton=make('button');liveButton=make('button');upcomingButton=make('button');seasonButton=make('button');for(const [button,icon,label] of [[pastButton,'history','Darrers 7 dies'],[liveButton,'live','En JOC'],[upcomingButton,'calendar','Pròximament'],[seasonButton,'season','Temporada']])button.append(periodIcon(icon),make('span','zok-period-label',label));
+    for(const button of [pastButton,liveButton,upcomingButton,seasonButton])button.type='button';
     pastButton.onclick=()=>selectPeriod('past');liveButton.onclick=()=>{selectPeriod('live');void openResults(true);};upcomingButton.onclick=()=>selectPeriod('upcoming');
-    tabs.append(pastButton,liveButton,upcomingButton);
+    seasonButton.onclick=()=>{seasonJump=true;selectPeriod('season')};tabs.append(pastButton,liveButton,upcomingButton,seasonButton);
     periodNote=make('p','zok-recent-period');
     panel.append(header,tabs,filterRow,periodNote,statusRow,content);
     selectPeriod('past');
@@ -1010,7 +1017,7 @@
         panel.hidden = true;
       }
     }, true);
-    clubFilter.addEventListener('input', () => { updateCategoryOptions(); renderCards(); });
+    clubFilter.addEventListener('input', () => { if(activePeriod==='season')seasonJump=true;updateCategoryOptions(); renderCards(); });
     if (route) void followNotification(route);
   }
 
