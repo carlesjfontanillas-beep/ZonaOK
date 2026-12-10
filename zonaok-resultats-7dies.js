@@ -408,7 +408,7 @@
       const rows=mergeHEPublished(he.rows,resultPacket,livePacket);
       return {__all:true,rows,agendaRows:rows};
     }
-    const [packet,,livePacket,resultPacket]=await Promise.all([typeof window.ZonaOKReadAgendaPacket==='function'?window.ZonaOKReadAgendaPacket(force):readJson('zonaok-tots-agenda.json'),espPromise,livePromise,resultPromise]);
+    const [packet,,livePacket,resultPacket]=await Promise.all([typeof window.ZonaOKReadAgendaPacket==='function'?window.ZonaOKReadAgendaPacket(force):readJson('zonaok-tots-partits.json').then(raw=>{if(raw?.schema!=='zonaok-partits-total-v1'||!Array.isArray(raw.matches))throw Error('Catàleg principal HC invàlid');return {...raw,schema:'zonaok-all-v1',kind:'agenda',rows:raw.matches,capturedAt:raw.updatedAt,publishedAt:raw.updatedAt};}),espPromise,livePromise,resultPromise]);
     if(packet?.schema!=='zonaok-all-v1'||packet?.kind!=='agenda'||!Array.isArray(packet.rows)||!packet.rows.length)throw Error('L’agenda total no té el format esperat.');
     publishedAt=[packet.capturedAt||packet.publishedAt,livePacket?.capturedAt,resultPacket?.capturedAt,resultPacket?.finalsSenseIdCapturedAt].filter(Boolean).sort().at(-1)||'';
     const rows=mergeHEPublished(F?.agendaRows(packet.rows,mode)||packet.rows,resultPacket,livePacket);

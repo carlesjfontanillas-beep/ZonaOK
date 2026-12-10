@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ca">
-<head><link rel="stylesheet" href="zonaok-pronostic.css?v=20261129-finestres-iguals2"><script src="zonaok-pronostic.js?v=20261207-fase-favorits1"></script><script src="zonaok-admin-device.js?v=20261128-refresh-single1"></script>
+<head><link rel="stylesheet" href="zonaok-pronostic.css?v=20261129-finestres-iguals2"><script src="zonaok-pronostic.js?v=20261210-canonical-hc1"></script><script src="zonaok-admin-device.js?v=20261128-refresh-single1"></script>
 <script src="zonaok-analytics-daily-unique.js?v=20261204-dailyunique3" defer></script>
   <meta charset="utf-8">
   <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
@@ -2885,7 +2885,7 @@ async function zonaokOpenStandingTeamMatches(entry,row,display){
   title.append(mk('strong','',display),mk('small','',entry.name+' · Temporada '+temporadaActual().nom));close.type='button';close.setAttribute('aria-label','Tancar els partits');close.onclick=()=>d.close();standings.type='button';standings.title='Classificació · '+entry.name;standings.setAttribute('aria-label','Veure la classificació de '+entry.name);standings.onclick=()=>{d.close();if(window.ZonaOKRankingDialog?.open)window.ZonaOKRankingDialog.close();const nav=document.querySelector('.zok-bottom-nav [data-tab="classificacions"]');if(nav)nav.click();else selectSection('classificacions');setStandingScope('all',true);standingDirectGroupId=String(entry.id||'');document.getElementById('standing-category-filter').value=entry.name;renderSection('classificacions');};actions.append(standings,close);header.append(title,actions);d.append(header,body);d.setAttribute('aria-label','Partits de '+display);body.append(mk('p','zok-standing-history-summary','Carregant partits…'));document.body.append(d);d.addEventListener('close',()=>d.remove(),{once:true});d.showModal();
   try{
     let source=agendaRows();
-    if(!source.length){const res=await fetch('zonaok-tots-agenda.json',{cache:'no-cache'});if(!res.ok)throw Error('No s’ha pogut carregar l’Agenda.');const data=await res.json();if(!Array.isArray(data.rows))throw Error('Agenda no disponible.');source=window.ZonaOKFederacions?.agendaRows(data.rows)||data.rows;}
+    if(!source.length){const data=await window.ZonaOKReadAgendaPacket();if(!Array.isArray(data.rows))throw Error('Agenda no disponible.');source=window.ZonaOKFederacions?.agendaRows(data.rows)||data.rows;}
     if(!d.open)return;
     const matches=zonaokStandingMatchRows(source,entry,row,display);body.replaceChildren(mk('p','zok-standing-history-summary',matches.length+' partits amb resultat · Més recents primer'));
     if(!matches.length){body.append(mk('p','helper','No hi ha partits amb resultat identificats per a aquest equip i grup.'));return;}
@@ -3415,10 +3415,12 @@ let sharedAgendaRead=null,sharedAgendaPacket=null,sharedAgendaAt=0;
 window.ZonaOKReadAgendaPacket=function(force=false){
  if(sharedAgendaRead)return sharedAgendaRead;
  if(!force&&sharedAgendaPacket&&Date.now()-sharedAgendaAt<5000)return Promise.resolve(sharedAgendaPacket);
- sharedAgendaRead=fetch('zonaok-tots-agenda.json',{cache:'no-cache'}).then(response=>{
+ sharedAgendaRead=fetch('zonaok-tots-partits.json',{cache:'no-cache'}).then(response=>{
   if(!response.ok)throw Error('No s’ha pogut carregar l’agenda total ('+response.status+')');
   return response.json();
- }).then(packet=>{
+ }).then(raw=>{
+  if(raw?.schema!=='zonaok-partits-total-v1'||!Array.isArray(raw.matches))throw Error('Catàleg principal HC invàlid');
+  const packet={...raw,schema:'zonaok-all-v1',kind:'agenda',rows:raw.matches,capturedAt:raw.updatedAt,publishedAt:raw.updatedAt};
   if(packet?.schema!=='zonaok-all-v1'||packet?.kind!=='agenda'||!Array.isArray(packet.rows)||!packet.rows.length||packet.rows.length>30000)throw Error('L’agenda total no conté partits vàlids');
   sharedAgendaPacket=packet;sharedAgendaAt=Date.now();return packet;
  }).finally(()=>{sharedAgendaRead=null});
@@ -3442,7 +3444,7 @@ async function loadShared(){
   store=window.ZonaOKSafeStorage.replace(store);
   window.ZonaOKAgendaError='';
  }catch(error){
-  console.warn('ZonaOK: no s’ha pogut carregar zonaok-tots-agenda.json',error);
+  console.warn('ZonaOK: no s’ha pogut carregar zonaok-tots-partits.json',error);
   window.ZonaOKAgendaError=error?.message||String(error);
   // Una descàrrega fallida no pot esborrar l'última Agenda vàlida.
   return false;
@@ -3683,7 +3685,7 @@ window.ZonaOKRefreshMatches=window.ZonaOKRefreshSources=async function(){
 </script>
 <script defer src="zonaok-gestos.js?v=20261125-relectura1"></script>
   <script defer src="zonaok-live-incidents.js?v=20261206-live-fast3"></script>
-  <script defer src="zonaok-resultats-7dies.js?v=20261209-filtres-icones-linia1"></script>
+  <script defer src="zonaok-resultats-7dies.js?v=20261210-canonical-hc1"></script>
   <script defer src="zonaok-golejadors.js?v=20261128-incidencies2"></script>
 
   <script defer src="jugadors-nav.js?v=20261209-icones-directes4"></script>

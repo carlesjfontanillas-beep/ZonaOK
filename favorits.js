@@ -546,11 +546,13 @@
   async function load() {
     try {
       const [agendaResponse, standingsResponse] = await Promise.all([
-        fetch(`zonaok-tots-agenda.json?favorits=${Date.now()}`, {cache: 'no-store'}),
+        fetch(`zonaok-tots-partits.json?favorits=${Date.now()}`, {cache: 'no-store'}),
         fetch(`zonaok-classificacions.json?favorits=${Date.now()}`, {cache: 'no-store'}).catch(() => null)
       ]);
       if (!agendaResponse.ok) throw new Error(`Agenda total: ${agendaResponse.status}`);
-      const packet = await agendaResponse.json();
+      const raw = await agendaResponse.json();
+      if(raw?.schema !== 'zonaok-partits-total-v1' || !Array.isArray(raw.matches)) throw new Error('Catàleg principal HC invàlid');
+      const packet = {...raw,schema:'zonaok-all-v1',kind:'agenda',rows:raw.matches,capturedAt:raw.updatedAt,publishedAt:raw.updatedAt};
       if (packet?.schema !== 'zonaok-all-v1' || packet?.kind !== 'agenda' || !Array.isArray(packet.rows) || !packet.rows.length)
         throw new Error('L’agenda total està buida o té un format incorrecte.');
       let standings = {};
@@ -571,13 +573,13 @@
         window.dispatchEvent(new CustomEvent('zonaok:push-catalog-error'));
         return;
       }
-      nodes.status.textContent = 'No s’ha pogut carregar l’agenda total. Revisa zonaok-tots-agenda.json i torna-ho a provar.';
+      nodes.status.textContent = 'No s’ha pogut carregar l’agenda total. Revisa zonaok-tots-partits.json i torna-ho a provar.';
       const playerSection = document.getElementById('jugadors-favorits');
       nodes.groups.replaceChildren();
       if (playerSection) nodes.groups.append(playerSection);
       const message = document.createElement('p');
       message.className = 'empty';
-      message.textContent = 'Els clubs, equips, partits i escuts es carreguen de zonaok-tots-agenda.json.';
+      message.textContent = 'Els clubs, equips, partits i escuts es carreguen de zonaok-tots-partits.json.';
       nodes.groups.append(message);
     }
   }
