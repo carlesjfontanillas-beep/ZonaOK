@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-11T18:56:09Z",
+  "updatedAt": "2026-12-11T19:20:03Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-11T08:25:10Z",
@@ -314,10 +314,10 @@
       "unresolvedCount": 17
     },
     "directe": {
-      "capturedAt": "2026-12-11T18:56:09Z",
-      "mergedAt": "2026-12-11T18:56:09Z",
+      "capturedAt": "2026-12-11T19:20:02Z",
+      "mergedAt": "2026-12-11T19:20:03Z",
       "new": 0,
-      "updated": 0,
+      "updated": 4,
       "unmatched": 0,
       "ambiguousOrInvalid": 0,
       "unchanged": 2,
@@ -163386,21 +163386,23 @@
       "matchId": "",
       "leagueId": "",
       "actaUrl": "",
-      "status": "",
+      "status": "FINAL",
       "round": "",
-      "homeScore": null,
-      "awayScore": null,
+      "homeScore": 5,
+      "awayScore": 1,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "",
-      "scoreSource": "",
-      "directeUpdatedAt": "",
+      "scoreUpdatedAt": "2026-12-11T19:20:02Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-11T19:20:02Z",
       "lastAgendaAt": "2026-12-02T06:29:29Z",
       "agendaScheduleChange": {
         "previousIso": "2026-12-05",
         "previousTime": "16:15",
         "capturedAt": "2026-12-02T06:29:29Z",
         "proof": "unique-season-pair"
-      }
+      },
+      "finalDetectedAt": "2026-12-11T19:20:02Z",
+      "lastDirecteAt": "2026-12-11T19:20:02Z"
     },
     {
       "iso": "2026-12-11",
@@ -163440,15 +163442,15 @@
       "competition": "TARRAGONA PREBENJAMI BRONZE",
       "home": "HC VALLS FM LOGISTIC B",
       "away": "CLUB D'ESPORTS VENDRELL C",
-      "homeScore": null,
-      "awayScore": null,
+      "homeScore": 1,
+      "awayScore": 4,
       "venue": "PISTA POLIESPORTIVA DEL VILAR",
       "homeLogo": "",
       "awayLogo": "",
       "leagueId": "",
       "matchId": "",
       "actaUrl": "",
-      "status": "",
+      "status": "FINAL",
       "lastAgendaAt": "2026-12-11T08:25:10Z",
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
       "agendaScheduleChange": {
@@ -163456,7 +163458,12 @@
         "previousTime": "20:00",
         "capturedAt": "2026-12-11T08:25:10Z",
         "proof": "unique-season-pair"
-      }
+      },
+      "finalDetectedAt": "2026-12-11T19:20:02Z",
+      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-11T19:20:02Z",
+      "directeUpdatedAt": "2026-12-11T19:20:02Z",
+      "lastDirecteAt": "2026-12-11T19:20:02Z"
     },
     {
       "iso": "2026-12-11",
@@ -163470,21 +163477,23 @@
       "matchId": "",
       "leagueId": "",
       "actaUrl": "",
-      "status": "",
+      "status": "FINAL",
       "round": "",
-      "homeScore": null,
-      "awayScore": null,
+      "homeScore": 4,
+      "awayScore": 7,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "",
-      "scoreSource": "",
-      "directeUpdatedAt": "",
+      "scoreUpdatedAt": "2026-12-11T19:20:02Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-11T19:20:02Z",
       "lastAgendaAt": "2026-12-03T08:05:02Z",
       "agendaScheduleChange": {
         "previousIso": "2026-11-22",
         "previousTime": "12:30",
         "capturedAt": "2026-12-03T08:05:02Z",
         "proof": "unique-season-pair"
-      }
+      },
+      "finalDetectedAt": "2026-12-11T19:20:02Z",
+      "lastDirecteAt": "2026-12-11T19:20:02Z"
     },
     {
       "iso": "2026-12-11",
@@ -163492,17 +163501,22 @@
       "competition": "INFANTIL OR 1",
       "home": "BARÇA",
       "away": "CLUB HOQUEI VILA-SECA C",
-      "homeScore": null,
-      "awayScore": null,
+      "homeScore": 20,
+      "awayScore": 0,
       "venue": "CAMPUS DE MUNDET UB",
       "homeLogo": "",
       "awayLogo": "",
       "leagueId": "",
       "matchId": "",
       "actaUrl": "",
-      "status": "",
+      "status": "FINAL",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
-      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z"
+      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "finalDetectedAt": "2026-12-11T19:20:02Z",
+      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-11T19:20:02Z",
+      "directeUpdatedAt": "2026-12-11T19:20:02Z",
+      "lastDirecteAt": "2026-12-11T19:20:02Z"
     },
     {
       "iso": "2026-12-11",
@@ -288397,7 +288411,7 @@
   ],
   "stats": {
     "total": 12251,
-    "withScores": 6686,
+    "withScores": 6690,
     "withActaLinks": 6606,
     "verifiedActes": 6514
   },
