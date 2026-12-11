@@ -499859,10 +499859,10 @@
     "4781|153204": {
       "status": "pending",
       "fingerprint": "[10,0,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153204\"]",
-      "checkedAt": "2026-12-11T19:50:46.751612+00:00",
+      "checkedAt": "2026-12-11T19:57:51.453689+00:00",
       "statsAttemptRevision": 4,
       "partial": false,
-      "incompleteReason": "summary_empty"
+      "incompleteReason": "TimeoutError"
     },
     "5045|163687": {
       "status": "verified",
@@ -500456,6 +500456,83 @@
           {
             "period": "TOTAL",
             "score": "10-0",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4787|149675": {
+      "status": "verified",
+      "fingerprint": "[5,1,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4787&vista=calendar&partido=149675\"]",
+      "checkedAt": "2026-12-11T19:57:51.453649+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "5",
+            "away": "1"
+          },
+          "FALTES": {
+            "home": "7",
+            "away": "4"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 7,
+          "away": 4
+        },
+        "header": {
+          "competition": "INFANTIL PLATA 1",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ MUNICIPAL D ESPORTS LLORET",
+          "dateTime": "11/12/2026 - 19:30",
+          "round": "JORNADA 11",
+          "referee1": "ORTELLS ALVAREZ, MARC"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "ROIGE MASSO, JOAN MARC"
+            },
+            {
+              "role": "Delegat",
+              "name": "BRAGULAT FIDALGO, JORDI"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "MATEO MORENO, JOSE JAVIER"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "MUÑOZ PALA, ARNAU"
+            },
+            {
+              "role": "Delegat",
+              "name": "POGO VASQUEZ, CRISTIAN MARCELO"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "5-1",
             "fouls": "0-0"
           }
         ],
