@@ -499859,7 +499859,7 @@
     "4781|153204": {
       "status": "pending",
       "fingerprint": "[10,0,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153204\"]",
-      "checkedAt": "2026-12-11T21:48:57.448394+00:00",
+      "checkedAt": "2026-12-11T21:55:23.371614+00:00",
       "statsAttemptRevision": 4,
       "partial": false,
       "incompleteReason": "summary_empty"
@@ -501823,6 +501823,234 @@
         }
       },
       "statsRevision": 4
+    },
+    "4781|153456": {
+      "status": "verified",
+      "fingerprint": "[0,0,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153456\"]",
+      "checkedAt": "2026-12-11T21:54:39.602838+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES": {
+            "home": "0",
+            "away": "0"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 0,
+          "away": 0
+        },
+        "header": {
+          "competition": "3ª CATALANA GRUP B",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ ESPORTIU MUNICIPAL CASTELLET",
+          "dateTime": "11/12/2026 - 21:55",
+          "round": "JORNADA 12",
+          "referee1": "PITARCH MONSERRAT, JOSEP"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "PEREZ CASANOVAS, JUAN ANTONIO"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "ALBARES CETRANGOLO, SOLANGE"
+            },
+            {
+              "role": "Delegat",
+              "name": "DORADO, MANEL"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "0-0",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4776|147223": {
+      "status": "verified",
+      "fingerprint": "[3,4,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4776&vista=calendar&partido=147223\"]",
+      "checkedAt": "2026-12-11T21:54:39.593609+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "3",
+            "away": "4"
+          },
+          "FALTES": {
+            "home": "6",
+            "away": "9"
+          },
+          "TARGETES BLAVES": {
+            "home": "2",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 6,
+          "away": 9
+        },
+        "header": {
+          "competition": "1ª CATALANA GRUP B",
+          "season": "2026/2027",
+          "venue": "PAVELLO MUNICIPAL RIUDOMS",
+          "dateTime": "11/12/2026 - 21:00",
+          "round": "JORNADA 13",
+          "referee1": "GALAN GARCIA, IGNASI"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "JOUNOU TOMAS, FRANCESC XAVIER"
+            },
+            {
+              "role": "2n entrenador",
+              "name": "CATALÀ BERNAL, ALEIX"
+            },
+            {
+              "role": "Delegat",
+              "name": "ESCODA GIOL, PERE"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "VILAMAJÓ MUÑOZ, ORIOL"
+            },
+            {
+              "role": "2n entrenador",
+              "name": "BECERRO GARCIA, MIKEL AINGERU"
+            },
+            {
+              "role": "Delegat",
+              "name": "MARTINEZ GONZALEZ, QUIM"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "CONTY, SERGI"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "3-4",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4786|152232": {
+      "status": "pending",
+      "fingerprint": "[3,1,\"final\",null,\"https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152232\"]",
+      "checkedAt": "2026-12-11T21:55:23.371594+00:00",
+      "statsAttemptRevision": 4,
+      "partial": true,
+      "incompleteReason": "incomplete_or_changed_roster",
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "3",
+            "away": "1"
+          },
+          "FALTES": {
+            "home": "6",
+            "away": "3"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 6,
+          "away": 3
+        },
+        "header": {
+          "competition": "INFANTIL OR 7",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ RIPOLLET",
+          "dateTime": "11/12/2026 - 21:30",
+          "round": "JORNADA 11",
+          "referee1": "RUBIO TAMAYO, ALEX"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "LACHICA BOSCH, HUGO"
+            },
+            {
+              "role": "Delegat",
+              "name": "RUIZ GONZALEZ, MARIA ROSA"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "GONZALEZ, GUIDO"
+            },
+            {
+              "role": "Delegat",
+              "name": "ALBA BELLO, JAVIER"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "3-1",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      }
     }
   }
 }
