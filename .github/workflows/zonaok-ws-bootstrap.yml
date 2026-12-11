@@ -29,7 +29,7 @@ jobs:
         run: |
           pip install 'playwright>=1.55,<2'
           python -m playwright install --with-deps webkit
-      - name: Verify official report grid
+      - name: Verify mobile report grid and player identity
         continue-on-error: true
         run: |
           rc=0
