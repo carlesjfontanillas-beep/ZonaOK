@@ -1,0 +1,134 @@
+"""Experimental WS capture. Writes only staging packets, never production data."""
+import argparse
+import asyncio
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+from urllib.parse import urlsplit, parse_qs
+
+from bootstrap import LEAGUES, official_url, SOURCE, asset_url
+from lectors import matches, standings, players, acta
+from estadistiques_ws import JS_SCORERS
+
+HOST = "www.wse.sidgad.com"
+OUT = Path("ws-staging")
+SEASON = "41"
+
+def guard(page, league):
+    u = urlsplit(page.url)
+    if u.scheme != "https" or u.hostname not in (HOST, "wse.sidgad.com"):
+        raise ValueError("Unexpected source host")
+    if parse_qs(u.query).get("liga") != [league]:
+        raise ValueError("Unexpected league context")
+
+async def stable(page, js, arg, valid, league):
+    previous = None
+    repeats = 0
+    for _ in range(24):
+        await page.wait_for_timeout(650)
+        guard(page, league)
+        result = await page.evaluate(js, arg)
+        if not valid(result):
+            repeats = 0
+            previous = None
+            continue
+        signature = json.dumps(result, sort_keys=True, ensure_ascii=False)
+        repeats = repeats + 1 if signature == previous else 1
+        previous = signature
+        if repeats >= 3:
+            return result
+    raise ValueError("Incomplete or unstable source")
+
+def check_calendar(data, league):
+    if not data.get("rows") or data.get("invalid") or data.get("ambiguousIds"):
+        return False
+    seen = set()
+    for row in data["rows"]:
+        if str(row.get("leagueId")) != league or not row.get("home") or not row.get("away"):
+            return False
+        key = (row.get("competition"), row.get("round"), row["home"], row["away"])
+        if key in seen:
+            return False
+        seen.add(key)
+    return True
+
+def check_standings(data):
+    groups = data.get("groups", [])
+    if not groups:
+        return False
+    for group in groups:
+        rows = group.get("rows", [])
+        if not rows or len({r.get("pos") for r in rows}) != len(rows):
+            return False
+        for row in rows:
+            standings.check_row(row)
+    return True
+
+def save(league, kind, data, page_url):
+    OUT.mkdir(exist_ok=True)
+    target = OUT / (league + "-" + kind + ".json")
+    tmp = target.with_suffix(".tmp")
+    tmp.write_text(json.dumps({"source": SOURCE, "federation": "WS",
+        "leagueId": league, "capturedAt": datetime.now(timezone.utc).isoformat(),
+        "url": page_url, "staging": True, "data": data},
+        ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp.replace(target)
+
+async def capture(context, league, kind, team=None):
+    if kind == "calendar":
+        view, js, arg = "calendar", matches.JS_CALENDAR, league
+        valid = lambda x: check_calendar(x, league)
+    elif kind == "standings":
+        view, js, arg = "clasificaciones", standings.JS_EXTRACT, False
+        valid = check_standings
+    elif kind == "stats":
+        view, js, arg = "estadisticas", JS_SCORERS, {"league": league, "season": SEASON}
+        valid = lambda x: bool(x.get("rows")) and x.get("validated") is True
+    elif kind == "teams":
+        view, js, arg = "plantillas", players.DISCOVER, {"league": league, "season": SEASON}
+        valid = lambda x: isinstance(x, list) and bool(x)
+    elif kind == "roster":
+        if not team or not team.isdigit():
+            raise ValueError("Missing official team ID")
+        view, js, arg = "plantillas", players.EXTRACT, {"league": league, "season": SEASON, "team": team}
+        valid = lambda x: bool(x.get("rows")) and not any(r.get("conflictCount") for r in x["rows"])
+    else:
+        raise ValueError(kind)
+    target = official_url(league, view, **({"filtro": team} if team else {}))
+    page = await context.new_page()
+    try:
+        response = await page.goto(target, wait_until="domcontentloaded", timeout=30000)
+        if response is None or response.status >= 400:
+            raise RuntimeError("HTTP " + str(response.status if response else "unknown"))
+        guard(page, league)
+        data = await stable(page, js, arg, valid, league)
+        save(league, kind + ("-" + team if team else ""), data, page.url)
+        return data
+    finally:
+        await page.close()
+
+async def main(args):
+    from playwright.async_api import async_playwright
+    failures = []
+    async with async_playwright() as p:
+        browser = await p.webkit.launch()
+        context = await browser.new_context(viewport={"width": 1360, "height": 980})
+        try:
+            for league in args.league or LEAGUES:
+                for kind in args.kind or ("calendar", "standings", "teams", "stats"):
+                    try:
+                        await capture(context, league, kind, args.team)
+                        print(league, kind, "verified staging", flush=True)
+                    except Exception as exc:
+                        failures.append((league, kind, str(exc)))
+                        print(league, kind, "FAILED", str(exc), flush=True)
+        finally:
+            await browser.close()
+    return int(bool(failures))
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--league", choices=LEAGUES, action="append")
+    parser.add_argument("--kind", choices=("calendar", "standings", "stats", "teams", "roster"), action="append")
+    parser.add_argument("--team")
+    raise SystemExit(asyncio.run(main(parser.parse_args())))
