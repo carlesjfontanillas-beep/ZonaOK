@@ -102,9 +102,20 @@ async def capture(context, league, kind, team=None):
             raise ValueError("Missing official team ID")
         view, js, arg = "plantillas", players.EXTRACT, {"league": league, "season": SEASON, "team": team}
         valid = lambda x: bool(x.get("rows")) and not any(r.get("conflictCount") for r in x["rows"])
+    elif kind == "match-probe":
+        if not team or not team.isdigit():
+            raise ValueError("Missing official match ID")
+        view, arg = "calendar", {"league": league, "match": team}
+        js = r"""() => {
+          const modal = document.querySelector('.sidgad-match-modal');
+          if (!modal || !modal.getBoundingClientRect().width) return {};
+          const text = x => (x.innerText || '').trim();
+          return {ready:true, headings:[...modal.querySelectorAll('h1,h2,h3,h4,[class*=status],[class*=estado],[class*=marcador]')].map(e=>({className:String(e.className),text:text(e).slice(0,200)})).filter(e=>e.text).slice(0,40), summary:text(modal).slice(0,1800)};
+        }"""
+        valid = lambda x: x.get("ready") is True
     else:
         raise ValueError(kind)
-    target = official_url(league, view, **({"filtro": team} if team else {}))
+    target = official_url(league, view, **({"partido": team} if kind == "match-probe" else {"filtro": team} if team else {}))
     page = await context.new_page()
     try:
         response = await page.goto(target, wait_until="domcontentloaded", timeout=30000)
@@ -139,6 +150,6 @@ async def main(args):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--league", choices=LEAGUES, action="append")
-    parser.add_argument("--kind", choices=("calendar", "standings", "stats", "teams", "roster"), action="append")
+    parser.add_argument("--kind", choices=("calendar", "standings", "stats", "teams", "roster", "match-probe"), action="append")
     parser.add_argument("--team")
     raise SystemExit(asyncio.run(main(parser.parse_args())))
