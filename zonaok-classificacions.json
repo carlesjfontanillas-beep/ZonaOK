@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-11T22:41:11.997006+00:00",
+  "capturedAt": "2026-12-11T22:54:13.192197+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -2901,8 +2901,8 @@
       "category": "2ª CATALANA",
       "competition": "2ª CATALANA",
       "leagueId": "4779",
-      "capturedAt": "2026-12-11T22:27:11.459893+00:00",
-      "standingsAt": "2026-12-11T22:27:11.459893+00:00",
+      "capturedAt": "2026-12-11T22:54:13.192197+00:00",
+      "standingsAt": "2026-12-11T22:54:13.192197+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=clasificaciones",
       "standings": [
         {
@@ -3022,6 +3022,29 @@
         },
         {
           "pos": "6",
+          "team": "CP SUBUR SITGES",
+          "teamId": "12361",
+          "teamLogo": "/fecapa/images/logos_clubes/521.png",
+          "played": "10",
+          "points": "14",
+          "gf": "49",
+          "ga": "27",
+          "difference": "22",
+          "stats": {
+            "PTS": "14",
+            "PJ": "10",
+            "PG": "4",
+            "PE": "2",
+            "PP": "4",
+            "GF": "49",
+            "GC": "27",
+            "DIF": "22"
+          },
+          "shortTeam": "CPSS",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "7",
           "team": "CLUB HOQUEI SANTA PERPÈTUA",
           "teamId": "12324",
           "teamLogo": "/fecapa/images/logos_clubes/291_3.png",
@@ -3044,7 +3067,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "7",
+          "pos": "8",
           "team": "CPI SANT IGNASI",
           "teamId": "11687",
           "teamLogo": "/fecapa/images/logos_clubes/398.png",
@@ -3067,7 +3090,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "8",
+          "pos": "9",
           "team": "HCSENTMENAT",
           "teamId": "11707",
           "teamLogo": "/fecapa/images/logos_clubes/292_1.png",
@@ -3087,29 +3110,6 @@
             "DIF": "-15"
           },
           "shortTeam": "HCS",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "9",
-          "team": "CP SUBUR SITGES",
-          "teamId": "12361",
-          "teamLogo": "/fecapa/images/logos_clubes/521.png",
-          "played": "9",
-          "points": "11",
-          "gf": "42",
-          "ga": "25",
-          "difference": "17",
-          "stats": {
-            "PTS": "11",
-            "PJ": "9",
-            "PG": "3",
-            "PE": "2",
-            "PP": "4",
-            "GF": "42",
-            "GC": "25",
-            "DIF": "17"
-          },
-          "shortTeam": "CPSS",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -3186,20 +3186,20 @@
           "team": "SE LA SALLE BONANOVA A",
           "teamId": "11828",
           "teamLogo": "/fecapa/images/logos_clubes/727.png",
-          "played": "9",
+          "played": "10",
           "points": "6",
-          "gf": "29",
-          "ga": "37",
-          "difference": "-8",
+          "gf": "31",
+          "ga": "44",
+          "difference": "-13",
           "stats": {
             "PTS": "6",
-            "PJ": "9",
+            "PJ": "10",
             "PG": "2",
             "PE": "0",
-            "PP": "7",
-            "GF": "29",
-            "GC": "37",
-            "DIF": "-8"
+            "PP": "8",
+            "GF": "31",
+            "GC": "44",
+            "DIF": "-13"
           },
           "shortTeam": "LSBA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -3567,8 +3567,8 @@
       "category": "2ª CATALANA FEMENINA",
       "competition": "2ª CATALANA FEMENINA",
       "leagueId": "4780",
-      "capturedAt": "2026-12-11T21:53:17.148298+00:00",
-      "standingsAt": "2026-12-11T21:53:17.148298+00:00",
+      "capturedAt": "2026-12-11T22:54:13.192197+00:00",
+      "standingsAt": "2026-12-11T22:54:13.192197+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4780&vista=clasificaciones",
       "standings": [
         {
@@ -3669,6 +3669,30 @@
         },
         {
           "pos": "5",
+          "team": "ROTOTANK BIGUES I RIELLS",
+          "teamId": "11491",
+          "teamLogo": "/fecapa/images/logos_clubes/236.gif",
+          "played": "10",
+          "points": "15",
+          "gf": "45",
+          "ga": "41",
+          "difference": "4",
+          "stats": {
+            "PTS": "15",
+            "PJ": "10",
+            "PG": "5",
+            "PE": "1",
+            "PP": "4",
+            "GF": "45",
+            "GC": "41",
+            "DIF": "4",
+            "SAN": "1"
+          },
+          "shortTeam": "BIR",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "6",
           "team": "CLUB PATÍ RODA",
           "teamId": "11656",
           "teamLogo": "/fecapa/images/logos_clubes/280.png",
@@ -3692,7 +3716,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "6",
+          "pos": "7",
           "team": "CLUB HOQUEI SANTA PERPÈTUA",
           "teamId": "12325",
           "teamLogo": "/fecapa/images/logos_clubes/291_3.png",
@@ -3713,30 +3737,6 @@
             "SAN": "0"
           },
           "shortTeam": "CHSP",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "7",
-          "team": "ROTOTANK BIGUES I RIELLS",
-          "teamId": "11491",
-          "teamLogo": "/fecapa/images/logos_clubes/236.gif",
-          "played": "9",
-          "points": "12",
-          "gf": "39",
-          "ga": "37",
-          "difference": "2",
-          "stats": {
-            "PTS": "12",
-            "PJ": "9",
-            "PG": "4",
-            "PE": "1",
-            "PP": "4",
-            "GF": "39",
-            "GC": "37",
-            "DIF": "2",
-            "SAN": "1"
-          },
-          "shortTeam": "BIR",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -3816,20 +3816,20 @@
           "team": "SHUM SELVAFIL",
           "teamId": "12278",
           "teamLogo": "/fecapa/images/logos_clubes/320_1.gif",
-          "played": "8",
+          "played": "9",
           "points": "9",
-          "gf": "23",
-          "ga": "32",
-          "difference": "-9",
+          "gf": "27",
+          "ga": "38",
+          "difference": "-11",
           "stats": {
             "PTS": "9",
-            "PJ": "8",
+            "PJ": "9",
             "PG": "3",
             "PE": "0",
-            "PP": "5",
-            "GF": "23",
-            "GC": "32",
-            "DIF": "-9",
+            "PP": "6",
+            "GF": "27",
+            "GC": "38",
+            "DIF": "-11",
             "SAN": "0"
           },
           "shortTeam": "SHUM",
@@ -40006,6 +40006,12 @@
     {
       "leagueId": "4779",
       "group": "2ª CATALANA GRUP C",
+      "team": "CP SUBUR SITGES",
+      "shortTeam": "CPSS"
+    },
+    {
+      "leagueId": "4779",
+      "group": "2ª CATALANA GRUP C",
       "team": "CLUB HOQUEI SANTA PERPÈTUA",
       "shortTeam": "CHSP"
     },
@@ -40020,12 +40026,6 @@
       "group": "2ª CATALANA GRUP C",
       "team": "HCSENTMENAT",
       "shortTeam": "HCS"
-    },
-    {
-      "leagueId": "4779",
-      "group": "2ª CATALANA GRUP C",
-      "team": "CP SUBUR SITGES",
-      "shortTeam": "CPSS"
     },
     {
       "leagueId": "4779",
@@ -40168,6 +40168,12 @@
     {
       "leagueId": "4780",
       "group": "2ª CATALANA FEMENINA GRUP A",
+      "team": "ROTOTANK BIGUES I RIELLS",
+      "shortTeam": "BIR"
+    },
+    {
+      "leagueId": "4780",
+      "group": "2ª CATALANA FEMENINA GRUP A",
       "team": "CLUB PATÍ RODA",
       "shortTeam": "CPR"
     },
@@ -40176,12 +40182,6 @@
       "group": "2ª CATALANA FEMENINA GRUP A",
       "team": "CLUB HOQUEI SANTA PERPÈTUA",
       "shortTeam": "CHSP"
-    },
-    {
-      "leagueId": "4780",
-      "group": "2ª CATALANA FEMENINA GRUP A",
-      "team": "ROTOTANK BIGUES I RIELLS",
-      "shortTeam": "BIR"
     },
     {
       "leagueId": "4780",
