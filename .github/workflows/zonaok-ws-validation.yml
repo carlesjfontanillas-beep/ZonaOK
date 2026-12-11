@@ -26,15 +26,15 @@ jobs:
           python worldskate/bootstrap.py window
           python -m unittest discover -s worldskate -p 'test_*.py' -v
       - name: Install WebKit (manual capture only)
-        if: github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ws-capture-once]')
         run: |
           pip install 'playwright>=1.55,<2'
           python -m playwright install --with-deps webkit
       - name: Capture first official datasets without production writes
-        if: github.event_name == 'workflow_dispatch'
-        run: python worldskate/capture.py --kind calendar --kind standings --kind teams --kind stats
+        if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ws-capture-once]')
+        run: python worldskate/capture.py --kind calendar
       - name: Save diagnostic data
-        if: always() && github.event_name == 'workflow_dispatch'
+        if: always() && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ws-capture-once]'))
         uses: actions/upload-artifact@v6
         with:
           name: zonaok-ws-staging
