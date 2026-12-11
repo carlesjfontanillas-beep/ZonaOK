@@ -5,7 +5,8 @@ on:
     paths: ['worldskate/**', 'ws/**', '.github/workflows/zonaok-ws-validation.yml']
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
+  actions: read
 concurrency:
   group: zonaok-ws-validation
   cancel-in-progress: false
@@ -25,6 +26,21 @@ jobs:
           python worldskate/bootstrap.py init
           python worldskate/bootstrap.py window
           python -m unittest discover -s worldskate -p 'test_*.py' -v
+      - name: Recover previously validated calendar artifacts
+        if: contains(github.event.head_commit.message, '[ws-save-calendars]')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 48781990611 -n zonaok-ws-staging -D ws-staging/first
+          gh run download 48783347853 -n zonaok-ws-staging -D ws-staging/knockout
+          python worldskate/consolidate.py
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add ws/agenda.json ws/resultats.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'WS: persist verified calendar datasets'
+            git push origin HEAD:dev/ws-integration
+          fi
       - name: Install WebKit (manual capture only)
         if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ws-capture-once]')
         run: |
