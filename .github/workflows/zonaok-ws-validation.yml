@@ -2,7 +2,7 @@ name: "ZonaOK - WS Validacio"
 on:
   push:
     branches: ['dev/ws-integration']
-    paths: ['worldskate/**', 'ws/**', '.github/workflows/zonaok-ws-validation.yml']
+    paths: ['worldskate/**', 'ws/**', '.github/workflows/zonaok-ws-validation.yml', 'zonaok-*.js', 'jugadors*.js', 'favorits.js', 'index.html', 'jugadors.html', 'favorits.html']
   workflow_dispatch:
 permissions:
   contents: write
@@ -20,6 +20,29 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+      - name: Validate shared JavaScript and WS page wiring
+        run: |
+          for f in zonaok-federacions.js zonaok-equips.js zonaok-ws-jugadors.js zonaok-acta-fitxa.js zonaok-live-incidents.js jugadors.js jugadors-favorits.js favorits.js; do
+            node --check "$f"
+          done
+          python - <<'PY'
+          from pathlib import Path
+          for p in ('jugadors.html','favorits.html'):
+              s=Path(p).read_text()
+              assert 'zonaok-ws-jugadors.js' in s, p+' missing WS catalog script'
+              assert 'zonaok-federacions.js' in s, p+' missing federation manager'
+          PY
+          node - <<'JS'
+          const assert=require('node:assert/strict');
+          const api=require('./zonaok-ws-jugadors.js');
+          const read=k=>require('./ws/'+k+'.json').rows;
+          const p=api.normalize(read('jugadors-parcial'),read('estadistiques'),read('fitxes'));
+          assert(p.length>0);
+          assert(p.every(x=>/^WS:\d+$/.test(x.id)));
+          assert.equal(new Set(p.map(x=>x.id)).size,p.length);
+          assert(p.flatMap(x=>x.memberships).every(m=>m.federation==='WS'&&m.teamId&&m.leagueId));
+          console.log('WS catalog:',p.length,'unique players;',p.flatMap(x=>x.memberships).length,'memberships');
+          JS
       - name: Validate Python and local data structure
         run: |
           python -m compileall -q worldskate
