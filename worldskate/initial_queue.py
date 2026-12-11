@@ -75,6 +75,12 @@ def discover():
             add("match-detail",*details[i])
         if i < len(rosters):
             add("roster",*rosters[i])
+    def profile_key(r):
+        return tuple(str(r.get(k,"")) for k in ("leagueId","teamId","playerId"))
+    completed_profiles = {profile_key(r) for r in read("fitxes")["rows"]}
+    for league, team, player in sorted({profile_key(r) for r in read("jugadors-parcial")["rows"]} - completed_profiles):
+        if team.isdigit() and player.isdigit():
+            add("profile", league, team + ":" + player)
     return tasks
 
 def deferred_until(task, agenda, today):
@@ -158,6 +164,11 @@ async def run(limit):
                     if task["kind"] == "official-report":
                         from report_probe import run as capture_report
                         await asyncio.wait_for(capture_report(task["league"],task["id"]),timeout=65)
+                        count = 1
+                    elif task["kind"] == "profile":
+                        from profile_capture import run as capture_profile
+                        team, player = task["id"].split(":")
+                        await asyncio.wait_for(capture_profile(task["league"],player,team),timeout=65)
                         count = 1
                     else:
                         await asyncio.wait_for(capture(context,task["league"],task["kind"],task["id"] or None),timeout=55)
