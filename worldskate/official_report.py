@@ -5,16 +5,16 @@ from lectors import incident_id, incident_norm
 
 OFFICIAL_TABLES=r"""() => {
  const vis=e=>!!e&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden';
- const modal=[...document.querySelectorAll('.sidgad-acta-grid')].filter(e=>/OFFICIAL MATCH REPORT ROLLER HOCKEY/i.test(e.textContent||''));
+ const modal=[...document.querySelectorAll('#sidgad-ficha-acta .sidgad-acta-hoja')].filter(e=>/OFFICIAL MATCH REPORT ROLLER HOCKEY/i.test(e.textContent||''));
  if(modal.length!==1)return [];
  const txt=e=>String(e?.textContent||'').trim();
  const norm=s=>String(s||'').normalize('NFD').replace(/\p{M}/gu,'').replace(/\s+/g,' ').toUpperCase().trim();
- const root=modal[0].parentElement, title=/^OFFICIAL MATCH REPORT ROLLER HOCKEY/i;
+ const root=modal[0], title=/^OFFICIAL MATCH REPORT ROLLER HOCKEY/i;
  const titleCells=[...root.querySelectorAll('td,th')].filter(c=>!c.querySelector('table')&&title.test(txt(c)));
  if(!titleCells.length)return [];
  // Some official sheets use a header table followed by independent team tables.
  // Walk up to the nearest visible section with the official title and both teams.
- let section=titleCells[0].closest('table');
+ let section=root;
  for(let p=section;p&&root.contains(p);p=p.parentElement){
    section=p;
    const content=norm(txt(p));
@@ -22,7 +22,7 @@ OFFICIAL_TABLES=r"""() => {
  }
  // Read leaf rows in document order; avoid counting wrapper cells that contain
  // other tables and duplicate all their player rows.
- const rows=[...section.querySelectorAll('tr')].filter(r=>[...r.cells].length&&![...r.cells].some(c=>c.querySelector('table')));
+ const rows=[...section.querySelectorAll('table.sidgad-acta-grid tr')].filter(r=>[...r.cells].length&&![...r.cells].some(c=>c.querySelector('table')));
  return rows.length?[rows.map(r=>[...r.cells].map(c=>({text:txt(c),colspan:c.colSpan||1,rowspan:c.rowSpan||1})))]:[];
 }"""
 
@@ -129,7 +129,8 @@ def official_tables(tables, expected_teams=None):
             if card_cols or powerplay_cols:continue
         if not side or not cols:continue
         if re.match(r'^(?:COACH|ASSISTANT COACH|TEAM MANAGER|ASSISTANT)\b',f):
-            if len(physical)>1 and physical[1]:out['staff'].append({'side':side,'role':first,'name':physical[1]})
+            j=next(j for j,v in enumerate(physical) if v)
+            if j+1<len(physical) and physical[j+1]:out['staff'].append({'side':side,'role':first,'name':physical[j+1]})
             continue
         shirt=number(cell(row,cols.get('number')))
         name=cell(row,cols.get('name'))
