@@ -136,7 +136,7 @@ async def main(args):
     failures = []
     async with async_playwright() as p:
         browser = await p.webkit.launch()
-        context = await browser.new_context(viewport={"width": 1360, "height": 980}, locale="es-ES")
+        context = await browser.new_context(viewport={"width": 1360, "height": 980}, locale="en-GB" if args.kind and all(k in ("match-probe", "match-detail") for k in args.kind) else "es-ES")
         try:
             for league in args.league or LEAGUES:
                 for kind in args.kind or ("calendar", "standings", "teams", "stats"):
