@@ -1,7 +1,7 @@
 {
   "source": "WSE",
   "federation": "WS",
-  "capturedAt": "2026-12-11T14:21:50.915005+00:00",
+  "capturedAt": "2026-12-11T15:05:33.123747+00:00",
   "rows": [
     {
       "leagueId": "339",
@@ -10598,6 +10598,983 @@
           "side": "away",
           "teamName": "AD SANJOANENSE",
           "captainBadge": true
+        }
+      ]
+    },
+    {
+      "leagueId": "339",
+      "matchId": "3306",
+      "source": "WSE",
+      "federation": "WS",
+      "capturedAt": "2026-12-11T15:05:11.998263+00:00",
+      "url": "https://www.wse.sidgad.com/?liga=339&vista=calendar&partido=3306",
+      "status": "partial",
+      "kind": "official-match-summary",
+      "home": "SCRA SAINT-OMER",
+      "away": "IGUALADA RIGAT HC",
+      "homeScore": 1,
+      "awayScore": 1,
+      "players": [
+        {
+          "shirtNumber": 11,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "11",
+            "P": "P",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "goalkeeper",
+          "playerId": "3119",
+          "name": "PEDRO CHAMBEL",
+          "side": "home",
+          "teamName": "SCRA SAINT-OMER",
+          "captainBadge": true
+        },
+        {
+          "shirtNumber": 7,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "7",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "3121",
+          "name": "LEO SAVREUX",
+          "side": "home",
+          "teamName": "SCRA SAINT-OMER",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 9,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "9",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "3663",
+          "name": "JACOBO MANTIÑAN",
+          "side": "home",
+          "teamName": "SCRA SAINT-OMER",
+          "captainBadge": true
+        },
+        {
+          "shirtNumber": 21,
+          "stats": {
+            "yellowCards": 1
+          },
+          "rawFields": {
+            "Núm.": "21",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "1",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "3187",
+          "name": "MAX THIEL",
+          "side": "home",
+          "teamName": "SCRA SAINT-OMER",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 29,
+          "stats": {
+            "yellowCards": 1
+          },
+          "rawFields": {
+            "Núm.": "29",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "1",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "7267",
+          "name": "ROGER FARGAS",
+          "side": "home",
+          "teamName": "SCRA SAINT-OMER",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 34,
+          "stats": {
+            "goals": 1
+          },
+          "rawFields": {
+            "Núm.": "34",
+            "P": "",
+            "5i": "",
+            "G": "1",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "223",
+          "name": "FABIEN BARENGO",
+          "side": "home",
+          "teamName": "SCRA SAINT-OMER",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 73,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "73",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "2330",
+          "name": "FERRAN GIMENEZ",
+          "side": "home",
+          "teamName": "SCRA SAINT-OMER",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 77,
+          "stats": {
+            "assists": 1
+          },
+          "rawFields": {
+            "Núm.": "77",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "1",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "3662",
+          "name": "ROC LLISA",
+          "side": "home",
+          "teamName": "SCRA SAINT-OMER",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 99,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "99",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "3659",
+          "name": "THIBAULT COLIN",
+          "side": "home",
+          "teamName": "SCRA SAINT-OMER",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 1,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "1",
+            "P": "P",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "goalkeeper",
+          "playerId": "7343",
+          "name": "TOM SAVREUX",
+          "side": "home",
+          "teamName": "SCRA SAINT-OMER",
+          "captainBadge": true
+        },
+        {
+          "shirtNumber": 1,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "1",
+            "P": "P",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "goalkeeper",
+          "playerId": "2833",
+          "name": "JUAN MANUEL CARRION ZANETTI",
+          "side": "away",
+          "teamName": "IGUALADA RIGAT HC",
+          "captainBadge": true
+        },
+        {
+          "shirtNumber": 2,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "2",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "9724",
+          "name": "GERARD OVIEDO FORS",
+          "side": "away",
+          "teamName": "IGUALADA RIGAT HC",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 3,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "3",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "5748",
+          "name": "BIEL LLANES GALITÓ",
+          "side": "away",
+          "teamName": "IGUALADA RIGAT HC",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 8,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "8",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "2811",
+          "name": "JOAN RUANO COMPAÑY",
+          "side": "away",
+          "teamName": "IGUALADA RIGAT HC",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 21,
+          "stats": {
+            "goals": 1
+          },
+          "rawFields": {
+            "Núm.": "21",
+            "P": "",
+            "5i": "",
+            "G": "1",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "7239",
+          "name": "ALEX CARDIL JOVE",
+          "side": "away",
+          "teamName": "IGUALADA RIGAT HC",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 32,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "32",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "3594",
+          "name": "MARC CAROL TOMAS",
+          "side": "away",
+          "teamName": "IGUALADA RIGAT HC",
+          "captainBadge": true
+        },
+        {
+          "shirtNumber": 44,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "44",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "3591",
+          "name": "GERARD RIBA OVEJERO",
+          "side": "away",
+          "teamName": "IGUALADA RIGAT HC",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 68,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "68",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "4195",
+          "name": "ALEIX BORRAS LLAMAS",
+          "side": "away",
+          "teamName": "IGUALADA RIGAT HC",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 70,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "70",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "7389",
+          "name": "IÑAKI CABEZAS LANDA",
+          "side": "away",
+          "teamName": "IGUALADA RIGAT HC",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 96,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "96",
+            "P": "P",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "goalkeeper",
+          "playerId": "2729",
+          "name": "ORIOL CODONY GÜELL",
+          "side": "away",
+          "teamName": "IGUALADA RIGAT HC",
+          "captainBadge": true
+        }
+      ]
+    },
+    {
+      "leagueId": "352",
+      "matchId": "3481",
+      "source": "WSE",
+      "federation": "WS",
+      "capturedAt": "2026-12-11T15:05:33.123747+00:00",
+      "url": "https://www.wse.sidgad.com/?liga=352&vista=calendar&partido=3481",
+      "status": "partial",
+      "kind": "official-match-summary",
+      "home": "A ACADÉMICA DE COIMBRA",
+      "away": "ECU ELY RHC",
+      "homeScore": 8,
+      "awayScore": 2,
+      "players": [
+        {
+          "shirtNumber": 99,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "99",
+            "P": "P",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "goalkeeper",
+          "playerId": "7673",
+          "name": "SARA ALMEIDA",
+          "side": "home",
+          "teamName": "A ACADÉMICA DE COIMBRA",
+          "captainBadge": true
+        },
+        {
+          "shirtNumber": 3,
+          "stats": {
+            "foulsCommitted": 1
+          },
+          "rawFields": {
+            "Núm.": "3",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "1",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "4741",
+          "name": "CLARA PEIXOTO",
+          "side": "home",
+          "teamName": "A ACADÉMICA DE COIMBRA",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 7,
+          "stats": {
+            "goals": 2,
+            "foulsReceived": 1
+          },
+          "rawFields": {
+            "Núm.": "7",
+            "P": "",
+            "5i": "",
+            "G": "2",
+            "As": "",
+            "PEN": "0/1",
+            "FD": "",
+            "F→": "",
+            "F←": "1",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "3956",
+          "name": "MATILDE MACHADO",
+          "side": "home",
+          "teamName": "A ACADÉMICA DE COIMBRA",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 11,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "11",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "3954",
+          "name": "ANA FOLGADO",
+          "side": "home",
+          "teamName": "A ACADÉMICA DE COIMBRA",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 22,
+          "stats": {
+            "goals": 1
+          },
+          "rawFields": {
+            "Núm.": "22",
+            "P": "",
+            "5i": "",
+            "G": "1",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "9877",
+          "name": "RITA ANTUNES",
+          "side": "home",
+          "teamName": "A ACADÉMICA DE COIMBRA",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 28,
+          "stats": {
+            "goals": 4,
+            "foulsCommitted": 1
+          },
+          "rawFields": {
+            "Núm.": "28",
+            "P": "",
+            "5i": "",
+            "G": "4",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "1",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "3725",
+          "name": "SOFIA SACADURA",
+          "side": "home",
+          "teamName": "A ACADÉMICA DE COIMBRA",
+          "captainBadge": true
+        },
+        {
+          "shirtNumber": 29,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "29",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "9878",
+          "name": "BEATRIZ COSTA",
+          "side": "home",
+          "teamName": "A ACADÉMICA DE COIMBRA",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 44,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "44",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "7669",
+          "name": "MARIA FOLGADO",
+          "side": "home",
+          "teamName": "A ACADÉMICA DE COIMBRA",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 93,
+          "stats": {
+            "goals": 1
+          },
+          "rawFields": {
+            "Núm.": "93",
+            "P": "",
+            "5i": "",
+            "G": "1",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "4740",
+          "name": "DANIELA OLIVEIRA",
+          "side": "home",
+          "teamName": "A ACADÉMICA DE COIMBRA",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 5,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "5",
+            "P": "P",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "goalkeeper",
+          "playerId": "9875",
+          "name": "LUZ OLIVEIRA",
+          "side": "home",
+          "teamName": "A ACADÉMICA DE COIMBRA",
+          "captainBadge": true
+        },
+        {
+          "shirtNumber": 80,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "80",
+            "P": "P",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "goalkeeper",
+          "playerId": "4707",
+          "name": "LUCY WRIGLEY",
+          "side": "away",
+          "teamName": "ECU ELY RHC",
+          "captainBadge": true
+        },
+        {
+          "shirtNumber": 30,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "30",
+            "P": "P",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "goalkeeper",
+          "playerId": "4704",
+          "name": "FRANKIE BEEBE",
+          "side": "away",
+          "teamName": "ECU ELY RHC",
+          "captainBadge": true
+        },
+        {
+          "shirtNumber": 37,
+          "stats": {
+            "goals": 1
+          },
+          "rawFields": {
+            "Núm.": "37",
+            "P": "",
+            "5i": "",
+            "G": "1",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "3988",
+          "name": "SCARLETT COURTENAY-BARROW",
+          "side": "away",
+          "teamName": "ECU ELY RHC",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 53,
+          "stats": {
+            "yellowCards": 1,
+            "foulsCommitted": 2
+          },
+          "rawFields": {
+            "Núm.": "53",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "2",
+            "F←": "",
+            "TA": "1",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "6871",
+          "name": "ISABELLE JANSEN-BHATTI",
+          "side": "away",
+          "teamName": "ECU ELY RHC",
+          "captainBadge": true
+        },
+        {
+          "shirtNumber": 54,
+          "stats": {
+            "foulsCommitted": 1
+          },
+          "rawFields": {
+            "Núm.": "54",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "1",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "9840",
+          "name": "SARAH FRIGEDO",
+          "side": "away",
+          "teamName": "ECU ELY RHC",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 76,
+          "stats": {
+            "blueCards": 1
+          },
+          "rawFields": {
+            "Núm.": "76",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "1",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "3985",
+          "name": "GEMMA CANNIZZO",
+          "side": "away",
+          "teamName": "ECU ELY RHC",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 81,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "81",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "4702",
+          "name": "ERIN EDWARDS",
+          "side": "away",
+          "teamName": "ECU ELY RHC",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 82,
+          "stats": {
+            "goals": 1
+          },
+          "rawFields": {
+            "Núm.": "82",
+            "P": "",
+            "5i": "",
+            "G": "1",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "4708",
+          "name": "SOPHIE EATON",
+          "side": "away",
+          "teamName": "ECU ELY RHC",
+          "captainBadge": false
         }
       ]
     }
