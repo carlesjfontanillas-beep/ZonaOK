@@ -499859,7 +499859,7 @@
     "4781|153204": {
       "status": "pending",
       "fingerprint": "[10,0,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153204\"]",
-      "checkedAt": "2026-12-11T22:42:02.952380+00:00",
+      "checkedAt": "2026-12-11T22:48:55.913685+00:00",
       "statsAttemptRevision": 4,
       "partial": false,
       "incompleteReason": "summary_empty"
@@ -501981,7 +501981,7 @@
     "4786|152232": {
       "status": "pending",
       "fingerprint": "[3,1,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152232\"]",
-      "checkedAt": "2026-12-11T22:42:02.952354+00:00",
+      "checkedAt": "2026-12-11T22:48:15.013311+00:00",
       "statsAttemptRevision": 4,
       "details": {
         "source": "FECAPA",
@@ -502684,6 +502684,72 @@
         }
       },
       "statsRevision": 4
+    },
+    "4779|148211": {
+      "status": "pending",
+      "fingerprint": "[7,2,\"final\",null,\"https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148211\"]",
+      "checkedAt": "2026-12-11T22:48:15.011502+00:00",
+      "statsAttemptRevision": 4,
+      "partial": true,
+      "incompleteReason": "incomplete_or_changed_roster",
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "7",
+            "away": "2"
+          },
+          "FALTES": {
+            "home": "15",
+            "away": "11"
+          },
+          "TARGETES BLAVES": {
+            "home": "2",
+            "away": "6"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 15,
+          "away": 11
+        },
+        "header": {
+          "competition": "2ª CATALANA GRUP C",
+          "season": "2026/2027",
+          "venue": "POLIESPORTIU MUNICIPAL SITGES PINS VENS",
+          "dateTime": "11/12/2026 - 21:45",
+          "round": "JORNADA 10",
+          "referee1": "VIÑALS COLOMÉ, MARC"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "DE SUS TORRES, EDUARDO"
+            }
+          ],
+          "away": [
+            {
+              "role": "Delegat",
+              "name": "GARCIA CORTADELLAS, DANIEL"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "7-2",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      }
     }
   }
 }
