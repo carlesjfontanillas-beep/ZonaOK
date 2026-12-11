@@ -31,7 +31,7 @@ jobs:
           xvfb-run -a python scripts/zonaok_diagnosticar_idp.py
       - name: Desa informe, sense tocar els JSON de producció
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: zonaok-diagnostic-idp-calendaris
           if-no-files-found: ignore

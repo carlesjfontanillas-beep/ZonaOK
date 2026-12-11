@@ -78,7 +78,7 @@ jobs:
           python -c 'import json,sys; s=json.load(open("esp/auto-estat-dades.json")); print("Pausa RFEP:",s.get("holdReason")); sys.exit(1 if s.get("accessHold") else 0)'
       - name: Conservar diagnòstic
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: zonaok-he-dades-state
           path: esp/auto-estat-dades.json

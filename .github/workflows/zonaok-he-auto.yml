@@ -190,7 +190,7 @@ jobs:
           python -c 'import json,sys; s=json.load(open("esp/auto-estat.json")); print("Pausa RFEP:",s.get("holdReason")); sys.exit(1 if s.get("accessHold") else 0)'
       - name: Conservar diagnòstic de la cua
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: zonaok-he-auto-estat
           path: esp/auto-estat.json
