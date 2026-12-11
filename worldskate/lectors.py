@@ -456,8 +456,8 @@ ROSTER_EXTRACT=r"""({league,team,season})=>{
   }
   const sel=[...document.querySelectorAll('.sidgad-liga-team-selector .sidgad-team-selector-item[data-team-id]')].find(x=>x.getAttribute('data-team-id')===team);
   const teamName=t(sel?.getAttribute('data-team-name')||sel?.querySelector('.sidgad-team-selector-name')?.textContent);
-  const logo=sel?.querySelector('img[src]');let clubId=null,clubCrestId=null;
-  if(logo){try{const u=new URL(logo.getAttribute('src'),document.baseURI),m=u.pathname.match(/^\/(?:worldskate)\/images\/logos_clubes\/([a-z0-9][a-z0-9_-]*)\.(?:png|gif|jpe?g|webp|svg)$/i);if(u.protocol==='https:'&&u.hostname==='sidgad.cloud'&&m){clubCrestId=m[1];if(/^\d+$/.test(m[1]))clubId=m[1]}}catch{}}
+  const logo=sel?.querySelector('img[src]');let clubId=null,clubCrestId=null,teamLogo=null;
+  if(logo){try{const u=new URL(logo.getAttribute('src'),document.baseURI),m=u.pathname.match(/^\/(?:worldskate)\/images\/logos_clubes\/([a-z0-9][a-z0-9_-]*)\.(?:png|gif|jpe?g|webp|svg)$/i);if(u.protocol==='https:'&&u.hostname==='sidgad.cloud'&&m){teamLogo=u.href;clubCrestId=m[1];if(/^\d+$/.test(m[1]))clubId=m[1]}}catch{}}
   const prior=out.get(id);
   if(prior){
     // Repeated links may represent different tables. Keep fields only if
@@ -468,7 +468,7 @@ ROSTER_EXTRACT=r"""({league,team,season})=>{
     }
     continue;
   }
-  out.set(id,{id,name,league,team,season,sports,teamName,clubId,clubCrestId,conflicts:new Set()});
+  out.set(id,{id,name,league,team,season,sports,teamName,clubId,clubCrestId,teamLogo,conflicts:new Set()});
  }
  const birthLabel=[...document.querySelectorAll('th,label,dt')].some(e=>/nacimiento|naixement|fecha de nacimiento|data de naixement/i.test(e.textContent||''));
  return {rows:[...out.values()].map(({conflicts,...r})=>({...r,conflictCount:conflicts.size})),links,missing,birthLabel,headerCounts};
