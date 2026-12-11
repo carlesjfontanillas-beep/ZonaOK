@@ -499859,7 +499859,7 @@
     "4781|153204": {
       "status": "pending",
       "fingerprint": "[10,0,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153204\"]",
-      "checkedAt": "2026-12-11T21:40:38.041594+00:00",
+      "checkedAt": "2026-12-11T21:48:57.448394+00:00",
       "statsAttemptRevision": 4,
       "partial": false,
       "incompleteReason": "summary_empty"
@@ -501506,6 +501506,314 @@
           {
             "period": "TOTAL",
             "score": "2-1",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4793|158300": {
+      "status": "verified",
+      "fingerprint": "[6,1,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4793&vista=calendar&partido=158300\"]",
+      "checkedAt": "2026-12-11T21:48:13.600097+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "6",
+            "away": "1"
+          },
+          "FALTES": {
+            "home": "6",
+            "away": "6"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "1"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 6,
+          "away": 6
+        },
+        "header": {
+          "competition": "FEM 17 OR",
+          "season": "2026/2027",
+          "venue": "POLIESPORTIU MUNICIPAL DE VILA-SANA",
+          "dateTime": "11/12/2026 - 21:30",
+          "round": "JORNADA 10",
+          "referee1": "TALAVERO VIEJO, JESUS"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "LLANES GALITO, ARNAU"
+            },
+            {
+              "role": "2n entrenador",
+              "name": "ARNAU DOMINGUEZ, ALBERT"
+            },
+            {
+              "role": "Delegat",
+              "name": "GIMENEZ MARTINEZ, MARIA CARMEN"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "MIRANDA LLANSANA, MARC"
+            },
+            {
+              "role": "Delegat",
+              "name": "FERNANDEZ MARTI, RAMON"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "6-1",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4793|158301": {
+      "status": "verified",
+      "fingerprint": "[4,4,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4793&vista=calendar&partido=158301\"]",
+      "checkedAt": "2026-12-11T21:48:13.608497+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "4",
+            "away": "4"
+          },
+          "FALTES": {
+            "home": "7",
+            "away": "4"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 7,
+          "away": 4
+        },
+        "header": {
+          "competition": "FEM 17 OR",
+          "season": "2026/2027",
+          "venue": "POLIESPORTIU MUNICIPAL LA NORIA",
+          "dateTime": "11/12/2026 - 21:15",
+          "round": "JORNADA 10",
+          "referee1": "RIBÓ NAVARRO, JOSEP ANTONI"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "ALBET COSTA, XAVIER"
+            },
+            {
+              "role": "Delegat",
+              "name": "NOGUER FIGUERAS, ENRIC"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "PARERA GRAU, JOSEP"
+            },
+            {
+              "role": "Delegat",
+              "name": "GUARDEÑO SALA, JORDI"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "4-4",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4780|154972": {
+      "status": "verified",
+      "fingerprint": "[9,1,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4780&vista=calendar&partido=154972\"]",
+      "checkedAt": "2026-12-11T21:48:06.158680+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "9",
+            "away": "1"
+          },
+          "FALTES": {
+            "home": "6",
+            "away": "14"
+          },
+          "TARGETES BLAVES": {
+            "home": "1",
+            "away": "1"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 6,
+          "away": 14
+        },
+        "header": {
+          "competition": "2ª CATALANA FEMENINA GRUP A",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ MUNICIPAL D ESPORTS DE SALT",
+          "dateTime": "11/12/2026 - 21:15",
+          "round": "JORNADA 10",
+          "referee1": "SALVAT SABATÉ, JORDI"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "RUBIO SOMS, JOAQUIM"
+            },
+            {
+              "role": "Delegat",
+              "name": "BASERBA VIÑAS, SILVIA"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "GRACIA ROMERO, DIDAC"
+            },
+            {
+              "role": "Delegat",
+              "name": "CRUZ BALUDO, NURIA"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "9-1",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4776|147222": {
+      "status": "verified",
+      "fingerprint": "[2,2,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4776&vista=calendar&partido=147222\"]",
+      "checkedAt": "2026-12-11T21:48:06.150258+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "2",
+            "away": "2"
+          },
+          "FALTES": {
+            "home": "7",
+            "away": "13"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "2"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 7,
+          "away": 13
+        },
+        "header": {
+          "competition": "1ª CATALANA GRUP B",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ MUNICIPAL D ESPORTS LLORET",
+          "dateTime": "11/12/2026 - 21:15",
+          "round": "JORNADA 13",
+          "referee1": "ORTELLS ALVAREZ, MARC"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "LAGUNA LOPEZ, HUGO"
+            },
+            {
+              "role": "Delegat",
+              "name": "PÉREZ MONTROIG, JOSE FRANCISCO"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "CASTELLS CARLES, JOAN"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "GOMEZ COTANO, MARC"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "VALDIVIA FONT, FRANCESC"
+            },
+            {
+              "role": "Delegat",
+              "name": "LOPEZ NUÑEZ, MONTSERRAT"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "BLEDA BAUTISTA, TRINI"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "2-2",
             "fouls": "0-0"
           }
         ],

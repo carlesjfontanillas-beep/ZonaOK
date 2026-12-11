@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-11T21:36:06Z",
+  "generatedAt": "2026-12-11T21:50:29Z",
   "source": "FECAPA-PLAYWRIGHT",
   "fixtures": [
     {
@@ -59620,6 +59620,33 @@
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar&partido=150453"
     },
     {
+      "league": "4776",
+      "id": "147222",
+      "iso": "2026-12-11",
+      "time": "21:15",
+      "home": "CH LLORET FITEL NETWORK",
+      "away": "CLUB PATI VILAFRANCA AKO",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4776&vista=calendar&partido=147222"
+    },
+    {
+      "league": "4780",
+      "id": "154972",
+      "iso": "2026-12-11",
+      "time": "21:15",
+      "home": "OXFORD HC SALT",
+      "away": "MOLLET HC",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4780&vista=calendar&partido=154972"
+    },
+    {
+      "league": "4793",
+      "id": "158301",
+      "iso": "2026-12-11",
+      "time": "21:15",
+      "home": "FARNERS",
+      "away": "CHP SANT FELIU B",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4793&vista=calendar&partido=158301"
+    },
+    {
       "league": "4785",
       "id": "150577",
       "iso": "2026-12-11",
@@ -59627,6 +59654,15 @@
       "home": "CLUB HOQUEI VILASSAR",
       "away": "CP BLANES A",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar&partido=150577"
+    },
+    {
+      "league": "4793",
+      "id": "158300",
+      "iso": "2026-12-11",
+      "time": "21:30",
+      "home": "CLUB PATÍ VILA-SANA",
+      "away": "FENIE ENERGIA CERDANYOLA CCH B",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4793&vista=calendar&partido=158300"
     }
   ]
 }
