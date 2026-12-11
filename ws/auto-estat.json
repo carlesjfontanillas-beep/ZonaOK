@@ -1,6 +1,513 @@
 {
   "source": "WSE",
   "federation": "WS",
-  "pending": {},
-  "initialized": false
+  "pending": {
+    "stats:351:": {
+      "kind": "stats",
+      "league": "351",
+      "id": "",
+      "attempts": 1,
+      "lastError": "Incomplete or unstable source",
+      "lastAttemptAt": "2026-12-11T13:50:23.465005+00:00"
+    },
+    "match-probe:339:3528": {
+      "kind": "match-probe",
+      "league": "339",
+      "id": "3528",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "match-probe:339:3295": {
+      "kind": "match-probe",
+      "league": "339",
+      "id": "3295",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "match-probe:339:3297": {
+      "kind": "match-probe",
+      "league": "339",
+      "id": "3297",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "match-probe:339:3300": {
+      "kind": "match-probe",
+      "league": "339",
+      "id": "3300",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "match-probe:339:3301": {
+      "kind": "match-probe",
+      "league": "339",
+      "id": "3301",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "match-probe:339:3306": {
+      "kind": "match-probe",
+      "league": "339",
+      "id": "3306",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "match-probe:339:3529": {
+      "kind": "match-probe",
+      "league": "339",
+      "id": "3529",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "match-probe:339:3303": {
+      "kind": "match-probe",
+      "league": "339",
+      "id": "3303",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "match-probe:339:3522": {
+      "kind": "match-probe",
+      "league": "339",
+      "id": "3522",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "match-probe:339:3305": {
+      "kind": "match-probe",
+      "league": "339",
+      "id": "3305",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "match-probe:342:3334": {
+      "kind": "match-probe",
+      "league": "342",
+      "id": "3334",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "match-probe:342:3535": {
+      "kind": "match-probe",
+      "league": "342",
+      "id": "3535",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "match-probe:342:3539": {
+      "kind": "match-probe",
+      "league": "342",
+      "id": "3539",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "match-probe:342:3335": {
+      "kind": "match-probe",
+      "league": "342",
+      "id": "3335",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "match-probe:352:3481": {
+      "kind": "match-probe",
+      "league": "352",
+      "id": "3481",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "match-probe:352:3477": {
+      "kind": "match-probe",
+      "league": "352",
+      "id": "3477",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "match-probe:352:3478": {
+      "kind": "match-probe",
+      "league": "352",
+      "id": "3478",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "match-probe:352:3482": {
+      "kind": "match-probe",
+      "league": "352",
+      "id": "3482",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "match-probe:352:3545": {
+      "kind": "match-probe",
+      "league": "352",
+      "id": "3545",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "match-probe:352:3479": {
+      "kind": "match-probe",
+      "league": "352",
+      "id": "3479",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "match-probe:352:3480": {
+      "kind": "match-probe",
+      "league": "352",
+      "id": "3480",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "standings:351:": {
+      "kind": "standings",
+      "league": "351",
+      "id": "",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "roster:339:1173": {
+      "kind": "roster",
+      "league": "339",
+      "id": "1173",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "roster:339:1174": {
+      "kind": "roster",
+      "league": "339",
+      "id": "1174",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "roster:339:1175": {
+      "kind": "roster",
+      "league": "339",
+      "id": "1175",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "roster:339:1176": {
+      "kind": "roster",
+      "league": "339",
+      "id": "1176",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "roster:339:1177": {
+      "kind": "roster",
+      "league": "339",
+      "id": "1177",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "roster:339:1178": {
+      "kind": "roster",
+      "league": "339",
+      "id": "1178",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "roster:339:1179": {
+      "kind": "roster",
+      "league": "339",
+      "id": "1179",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "roster:339:1180": {
+      "kind": "roster",
+      "league": "339",
+      "id": "1180",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "roster:339:1191": {
+      "kind": "roster",
+      "league": "339",
+      "id": "1191",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "roster:339:1190": {
+      "kind": "roster",
+      "league": "339",
+      "id": "1190",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "roster:342:1187": {
+      "kind": "roster",
+      "league": "342",
+      "id": "1187",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "roster:342:1189": {
+      "kind": "roster",
+      "league": "342",
+      "id": "1189",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "roster:342:1182": {
+      "kind": "roster",
+      "league": "342",
+      "id": "1182",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "roster:342:1185": {
+      "kind": "roster",
+      "league": "342",
+      "id": "1185",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "roster:342:1186": {
+      "kind": "roster",
+      "league": "342",
+      "id": "1186",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "roster:342:1188": {
+      "kind": "roster",
+      "league": "342",
+      "id": "1188",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "roster:342:1183": {
+      "kind": "roster",
+      "league": "342",
+      "id": "1183",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "roster:342:1184": {
+      "kind": "roster",
+      "league": "342",
+      "id": "1184",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "roster:351:1212": {
+      "kind": "roster",
+      "league": "351",
+      "id": "1212",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "roster:351:1207": {
+      "kind": "roster",
+      "league": "351",
+      "id": "1207",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "roster:351:1211": {
+      "kind": "roster",
+      "league": "351",
+      "id": "1211",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "roster:351:1209": {
+      "kind": "roster",
+      "league": "351",
+      "id": "1209",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "roster:351:1205": {
+      "kind": "roster",
+      "league": "351",
+      "id": "1205",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "roster:351:1203": {
+      "kind": "roster",
+      "league": "351",
+      "id": "1203",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "roster:351:1210": {
+      "kind": "roster",
+      "league": "351",
+      "id": "1210",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "roster:351:1202": {
+      "kind": "roster",
+      "league": "351",
+      "id": "1202",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "roster:351:1201": {
+      "kind": "roster",
+      "league": "351",
+      "id": "1201",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "roster:351:1198": {
+      "kind": "roster",
+      "league": "351",
+      "id": "1198",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "roster:351:1204": {
+      "kind": "roster",
+      "league": "351",
+      "id": "1204",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "roster:351:1206": {
+      "kind": "roster",
+      "league": "351",
+      "id": "1206",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "roster:351:1200": {
+      "kind": "roster",
+      "league": "351",
+      "id": "1200",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "roster:351:1213": {
+      "kind": "roster",
+      "league": "351",
+      "id": "1213",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "roster:351:1208": {
+      "kind": "roster",
+      "league": "351",
+      "id": "1208",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "roster:351:1199": {
+      "kind": "roster",
+      "league": "351",
+      "id": "1199",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "roster:352:1224": {
+      "kind": "roster",
+      "league": "352",
+      "id": "1224",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "roster:352:1227": {
+      "kind": "roster",
+      "league": "352",
+      "id": "1227",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "roster:352:1215": {
+      "kind": "roster",
+      "league": "352",
+      "id": "1215",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "roster:352:1220": {
+      "kind": "roster",
+      "league": "352",
+      "id": "1220",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "roster:352:1216": {
+      "kind": "roster",
+      "league": "352",
+      "id": "1216",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "roster:352:1221": {
+      "kind": "roster",
+      "league": "352",
+      "id": "1221",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "roster:352:1219": {
+      "kind": "roster",
+      "league": "352",
+      "id": "1219",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "roster:352:1225": {
+      "kind": "roster",
+      "league": "352",
+      "id": "1225",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "roster:352:1223": {
+      "kind": "roster",
+      "league": "352",
+      "id": "1223",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "roster:352:1222": {
+      "kind": "roster",
+      "league": "352",
+      "id": "1222",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "roster:352:1218": {
+      "kind": "roster",
+      "league": "352",
+      "id": "1218",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "roster:352:1214": {
+      "kind": "roster",
+      "league": "352",
+      "id": "1214",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "roster:352:1226": {
+      "kind": "roster",
+      "league": "352",
+      "id": "1226",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "roster:352:1217": {
+      "kind": "roster",
+      "league": "352",
+      "id": "1217",
+      "attempts": 0,
+      "lastError": ""
+    },
+    "roster:352:1228": {
+      "kind": "roster",
+      "league": "352",
+      "id": "1228",
+      "attempts": 0,
+      "lastError": ""
+    }
+  },
+  "initialized": true,
+  "lastBlockAt": "2026-12-11T13:49:54.550503+00:00"
 }

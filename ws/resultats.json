@@ -1,7 +1,7 @@
 {
   "source": "WSE",
   "federation": "WS",
-  "capturedAt": "2026-12-11T13:37:04.706520+00:00",
+  "capturedAt": "2026-12-11T13:50:34.186355+00:00",
   "rows": [
     {
       "iso": "2026-11-26",
@@ -33,6 +33,37 @@
       "scoreUpdatedAt": "2026-12-11T13:37:04.706520+00:00",
       "homeFouls": 13,
       "awayFouls": 14
+    },
+    {
+      "iso": "2026-11-25",
+      "time": "20:30",
+      "home": "IGUALADA RIGAT HC",
+      "away": "HOCKEY TRISSINO",
+      "competition": "OVERALL STANDINGS",
+      "leagueId": "339",
+      "matchId": "3298",
+      "round": "",
+      "officialDate": "2026-11-25",
+      "officialTime": "20:30",
+      "rawDate": "25/11/2026",
+      "rawTime": "20:30",
+      "dateProvisional": false,
+      "timeProvisional": false,
+      "scheduleConfirmed": true,
+      "scheduleIssue": null,
+      "homeScore": 0,
+      "awayScore": 1,
+      "actaUrl": "https://www.wse.sidgad.com/?liga=339&vista=calendar&partido=3298",
+      "status": "FINAL",
+      "videoUrl": "",
+      "homeLogo": "",
+      "awayLogo": "",
+      "venue": "",
+      "federation": "WS",
+      "scoreSource": "WSE",
+      "scoreUpdatedAt": "2026-12-11T13:50:34.186355+00:00",
+      "homeFouls": 8,
+      "awayFouls": 11
     }
   ],
   "capturedByLeague": {
