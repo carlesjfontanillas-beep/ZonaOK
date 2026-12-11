@@ -499859,7 +499859,7 @@
     "4781|153204": {
       "status": "pending",
       "fingerprint": "[10,0,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153204\"]",
-      "checkedAt": "2026-12-11T22:08:33.943577+00:00",
+      "checkedAt": "2026-12-11T22:15:51.385985+00:00",
       "statsAttemptRevision": 4,
       "partial": false,
       "incompleteReason": "TimeoutError"
@@ -501981,7 +501981,7 @@
     "4786|152232": {
       "status": "pending",
       "fingerprint": "[3,1,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152232\"]",
-      "checkedAt": "2026-12-11T22:08:33.943546+00:00",
+      "checkedAt": "2026-12-11T22:14:56.974535+00:00",
       "statsAttemptRevision": 4,
       "details": {
         "source": "FECAPA",
@@ -502192,6 +502192,83 @@
           {
             "period": "TOTAL",
             "score": "6-1",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4779|148210": {
+      "status": "verified",
+      "fingerprint": "[5,2,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148210\"]",
+      "checkedAt": "2026-12-11T22:14:56.972162+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "5",
+            "away": "2"
+          },
+          "FALTES": {
+            "home": "10",
+            "away": "11"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 10,
+          "away": 11
+        },
+        "header": {
+          "competition": "2ª CATALANA GRUP C",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ HOQUEI SENTMENAT",
+          "dateTime": "11/12/2026 - 21:30",
+          "round": "JORNADA 10",
+          "referee1": "AMENÓS DOMÉNECH, SERGI"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "GONZALEZ LOPEZ, FRANCISCO JOSE"
+            },
+            {
+              "role": "2n entrenador",
+              "name": "MEDINA FRUITOS, JORDI"
+            },
+            {
+              "role": "Delegat",
+              "name": "CABANYES GAVILAN, LAURA"
+            }
+          ],
+          "away": [
+            {
+              "role": "Delegat",
+              "name": "PRAT RODRIGO, OSCAR"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "ANDREU MESTRE, SALVADOR"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "5-2",
             "fouls": "0-0"
           }
         ],

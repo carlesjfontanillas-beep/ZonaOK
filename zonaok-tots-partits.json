@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-11T22:12:53Z",
+  "updatedAt": "2026-12-11T22:17:34Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-11T08:25:10Z",
@@ -164110,20 +164110,22 @@
       "venue": "PAVELLÓ HOQUEI SENTMENAT",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "148210",
+      "leagueId": "4779",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148210",
       "status": "FINAL",
       "round": "",
       "homeScore": 5,
       "awayScore": 2,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-11T22:12:53Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-11T22:14:56.972162+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-11T22:12:53Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-11T22:12:53Z",
-      "lastDirecteAt": "2026-12-11T22:12:53Z"
+      "lastDirecteAt": "2026-12-11T22:12:53Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-11T22:14:56.972162+00:00"
     },
     {
       "iso": "2026-12-11",
@@ -288526,8 +288528,8 @@
   "stats": {
     "total": 12251,
     "withScores": 6715,
-    "withActaLinks": 6634,
-    "verifiedActes": 6541
+    "withActaLinks": 6635,
+    "verifiedActes": 6542
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
