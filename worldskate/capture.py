@@ -102,7 +102,7 @@ async def capture(context, league, kind, team=None):
             raise ValueError("Missing official team ID")
         view, js, arg = "plantillas", players.EXTRACT, {"league": league, "season": SEASON, "team": team}
         valid = lambda x: bool(x.get("rows")) and not any(r.get("conflictCount") for r in x["rows"])
-    elif kind == "match-probe":
+    elif kind in ("match-probe", "match-detail"):
         if not team or not team.isdigit():
             raise ValueError("Missing official match ID")
         view, arg = "calendar", {"league": league, "match": team}
@@ -112,10 +112,13 @@ async def capture(context, league, kind, team=None):
           const text = x => (x.innerText || '').trim();
           return {ready:true, headings:[...modal.querySelectorAll('h1,h2,h3,h4,[class*=status],[class*=estado],[class*=marcador]')].map(e=>({className:String(e.className),text:text(e).slice(0,200)})).filter(e=>e.text).slice(0,40), summary:text(modal).slice(0,1800)};
         }"""
+        if kind == "match-detail":
+            js = "(" + js + ")"
+            js = "arg => { const probe = (" + js + ")(); if (!probe.ready) return probe; const modal = document.querySelector('.sidgad-match-modal'); return {...probe, fullText: modal.innerText, roster: (" + acta.CAPTURE + ")({league:arg.league,mode:'summary'}), reportButtons:[...modal.querySelectorAll('button,a')].filter(e=>/imprimir acta|print.*report|print.*match/i.test(e.innerText||e.title||'')).map(e=>({text:(e.innerText||e.title||'').trim(),className:String(e.className)}))}; }"
         valid = lambda x: x.get("ready") is True
     else:
         raise ValueError(kind)
-    target = official_url(league, view, **({"partido": team} if kind == "match-probe" else {"filtro": team} if team else {}))
+    target = official_url(league, view, **({"partido": team} if kind in ("match-probe", "match-detail") else {"filtro": team} if team else {}))
     page = await context.new_page()
     try:
         response = await page.goto(target, wait_until="domcontentloaded", timeout=30000)
@@ -150,6 +153,6 @@ async def main(args):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--league", choices=LEAGUES, action="append")
-    parser.add_argument("--kind", choices=("calendar", "standings", "stats", "teams", "roster", "match-probe"), action="append")
+    parser.add_argument("--kind", choices=("calendar", "standings", "stats", "teams", "roster", "match-probe", "match-detail"), action="append")
     parser.add_argument("--team")
     raise SystemExit(asyncio.run(main(parser.parse_args())))
