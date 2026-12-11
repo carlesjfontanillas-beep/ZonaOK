@@ -41,8 +41,14 @@ jobs:
             git commit -m 'WS: persist verified calendar datasets'
             git push origin HEAD:dev/ws-integration
           fi
+      - name: Recover previous WS blocks
+        if: contains(github.event.head_commit.message, '[ws-next-block]')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 48793217670 -n zonaok-ws-staging -D ws-staging/previous
       - name: Install WebKit (manual capture only)
-        if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ws-capture-once]')
+        if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ws-capture-once]') || contains(github.event.head_commit.message, '[ws-next-block]')
         run: |
           pip install 'playwright>=1.55,<2'
           python -m playwright install --with-deps webkit
@@ -66,8 +72,26 @@ jobs:
           python worldskate/capture.py --kind teams || rc=1
           python worldskate/capture.py --kind standings || rc=1
           exit "$rc"
+      - name: Capture statistics independently
+        if: contains(github.event.head_commit.message, '[ws-next-block]')
+        run: python worldskate/capture.py --kind stats
+      - name: Persist verified blocks even if another capture failed
+        if: always() && contains(github.event.head_commit.message, '[ws-next-block]') && !cancelled()
+        run: |
+          set +e
+          python worldskate/consolidate_blocks.py
+          rc=$?
+          set -e
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add ws/equips.json ws/classificacions.json ws/estadistiques.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'WS: persist verified independent datasets'
+            git push origin HEAD:dev/ws-integration
+          fi
+          exit "$rc"
       - name: Save diagnostic data
-        if: always() && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ws-capture-once]'))
+        if: always() && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ws-capture-once]') || contains(github.event.head_commit.message, '[ws-next-block]'))
         uses: actions/upload-artifact@v6
         with:
           name: zonaok-ws-staging
