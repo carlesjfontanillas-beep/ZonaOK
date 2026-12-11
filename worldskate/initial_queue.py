@@ -1,0 +1,140 @@
+"""Bounded development-only bootstrap queue for official WS data.
+
+Never schedules production imports. Each successful task is persisted immediately
+locally, and the calling development workflow checkpoints after each block.
+"""
+import argparse
+import asyncio
+import json
+import os
+from datetime import datetime, timezone
+from pathlib import Path
+
+from bootstrap import ROOT, LEAGUES, SOURCE, init
+from capture import capture, OUT
+from consolidate_blocks import normalized, save_roster
+from consolidate import save
+from consolidate_finals import verified_final
+
+LIMIT_ATTEMPTS = 2
+
+def read(name):
+    p = ROOT / (name + ".json")
+    if not p.exists():
+        return {"source": SOURCE, "federation": "WS", "rows": []}
+    d = json.loads(p.read_text(encoding="utf-8"))
+    if d.get("source") != SOURCE or d.get("federation") != "WS":
+        raise ValueError("Non-WS document: " + name)
+    return d
+
+def write(name, d):
+    p = ROOT / (name + ".json")
+    tmp = p.with_suffix(".tmp")
+    tmp.write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp.replace(p)
+
+def stamp():
+    return datetime.now(timezone.utc).isoformat()
+
+def task_key(kind, league, ident=""):
+    return ":".join([kind, league, ident])
+
+def discover():
+    tasks = []
+    def add(kind, league, ident=""):
+        if league in LEAGUES:
+            tasks.append({"kind":kind,"league":league,"id":ident})
+    for league in LEAGUES:
+        if not read("estadistiques").get("capturedByLeague",{}).get(league):
+            add("stats",league)
+    final_keys = {(str(r["leagueId"]),str(r["matchId"])) for r in read("resultats")["rows"]}
+    for r in read("agenda")["rows"]:
+        league, mid = str(r.get("leagueId","")), str(r.get("matchId",""))
+        if mid.isdigit() and (league,mid) not in final_keys and all(type(r.get(k)) is int for k in ("homeScore","awayScore")):
+            add("match-probe",league,mid)
+    for league in LEAGUES:
+        if not read("classificacions").get("capturedByLeague",{}).get(league):
+            add("standings",league)
+    known_rosters = read("jugadors-parcial").get("capturedByTeam",{})
+    for r in read("equips")["rows"]:
+        league, tid = str(r.get("leagueId","")), str(r.get("teamId",""))
+        if tid.isdigit() and not known_rosters.get(league+":"+tid):
+            add("roster",league,tid)
+    return tasks
+
+def pending_tasks(state, tasks):
+    pending = state.setdefault("pending", {})
+    current = {}
+    for task in tasks:
+        key = task_key(task["kind"],task["league"],task["id"])
+        current[key] = {**task, "attempts":pending.get(key,{}).get("attempts",0),
+                        "lastError":pending.get(key,{}).get("lastError","")}
+    state["pending"] = current
+    return [t for t in current.values() if t["attempts"] < LIMIT_ATTEMPTS]
+
+def store_task(task):
+    kind, league, ident = task["kind"],task["league"],task["id"]
+    packet = json.loads((OUT/(league+"-"+kind+("-"+ident if ident else "")+".json")).read_text(encoding="utf-8"))
+    if kind == "match-probe":
+        row = verified_final(packet,read("agenda")["rows"])
+        doc = read("resultats")
+        keys = {(str(r["leagueId"]),str(r["matchId"])):r for r in doc["rows"]}
+        key = (league,ident)
+        if keys.get(key,{}).get("scoreUpdatedAt","") <= row["scoreUpdatedAt"]:
+            keys[key] = row
+            doc["rows"] = list(keys.values())
+            doc["capturedAt"] = max(doc.get("capturedAt") or "",row["scoreUpdatedAt"])
+            write("resultats",doc)
+        return 1
+    dest, rows, lid, captured = normalized(packet,kind)
+    if kind == "roster":
+        save_roster(rows,lid,captured)
+    else:
+        save(dest,rows,lid,captured)
+    return len(rows)
+
+async def run(limit):
+    from playwright.async_api import async_playwright
+    init()
+    state = read("auto-estat")
+    todo = pending_tasks(state,discover())
+    state["initialized"] = True
+    state["lastBlockAt"] = stamp()
+    write("auto-estat",state)
+    if not todo:
+        print("WS_QUEUE no eligible tasks; unresolved",len(state["pending"]))
+        return
+    async with async_playwright() as p:
+        browser = await p.webkit.launch()
+        try:
+            es = await browser.new_context(viewport={"width":1360,"height":980},locale="es-ES")
+            en = await browser.new_context(viewport={"width":1360,"height":980},locale="en-GB")
+            # Failed tasks go to the end of the next block rather than starving others.
+            todo.sort(key=lambda t:t["attempts"])
+            for task in todo[:limit]:
+                key = task_key(task["kind"],task["league"],task["id"])
+                try:
+                    context = en if task["kind"] == "match-probe" else es
+                    await asyncio.wait_for(capture(context,task["league"],task["kind"],task["id"] or None),timeout=55)
+                    count = store_task(task)
+                    state["pending"].pop(key,None)
+                    print("WS_QUEUE_SAVED",key,count,flush=True)
+                except Exception as exc:
+                    t = state["pending"][key]
+                    t["attempts"] += 1
+                    t["lastError"] = str(exc)[:300]
+                    t["lastAttemptAt"] = stamp()
+                    print("WS_QUEUE_PENDING",key,t["attempts"],t["lastError"],flush=True)
+                write("auto-estat",state)
+        finally:
+            await browser.close()
+    print("WS_QUEUE remaining",len(state["pending"]),"eligible",sum(t["attempts"]<LIMIT_ATTEMPTS for t in state["pending"].values()),flush=True)
+
+if __name__ == "__main__":
+    # Mandatory safety gate: this bootstrap is never a production scheduler.
+    if os.environ.get("GITHUB_REF") != "refs/heads/dev/ws-integration":
+        raise SystemExit("WS bootstrap requires dev/ws-integration")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--limit",type=int,default=5,choices=range(1,9))
+    args = parser.parse_args()
+    asyncio.run(run(args.limit))
