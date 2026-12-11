@@ -411,7 +411,7 @@ jobs:
             sleep 3
           done
           exit 1
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always() && steps.gate.outputs.run == 'true'
         with:
           name: actes-repas-7dies-20261201-state

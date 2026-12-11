@@ -108,7 +108,7 @@ jobs:
               Path('diagnostic-directe-territorial.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
           asyncio.run(main())
           PY
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: diagnostic-directe-territorial
