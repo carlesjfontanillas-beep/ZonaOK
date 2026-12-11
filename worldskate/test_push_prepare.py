@@ -60,5 +60,49 @@ class PushTests(unittest.TestCase):
         self.assertFalse(favorite_matches(event,[team],{team:"HE:339"}))
         self.assertFalse(favorite_matches(event,[team],{}))
         self.assertFalse(favorite_matches(event,[],{team:"WS:339"}))
+class ContractTests(unittest.TestCase):
+    def candidates(self):
+        state=scheduled_starts([fixture()],{},START)
+        state["baseline"]=["339:1"]
+        shot=event("penalty","15:00",event="penaltyShot",team="BARÇA",outcome="missed")
+        return prepare([fixture()],[snap([shot])],state,NOW)[1]
+    def test_existing_envelope_shapes(self):
+        from push_contract import packets
+        b=self.candidates()
+        result=packets(b)
+        self.assertEqual(result["rejected"],[])
+        self.assertTrue(result["dryRun"])
+        self.assertEqual([p["lane"] for p in result["packets"]],["ws-events","ws-incidents"])
+        first,second=[p["packet"] for p in result["packets"]]
+        self.assertEqual(first["schema"],"zonaok-push-event-batch-v1")
+        self.assertEqual(second["schema"],"zonaok-push-live-incidents-v1")
+        self.assertEqual(first["events"][0]["startSource"],"Agenda")
+        self.assertEqual(first["events"][0]["fixture"]["category"],"WSE CHAMPIONS LEAGUE MEN")
+        self.assertEqual(len(first["events"][0]["eventId"]),64)
+        self.assertEqual(second["matches"][0]["incidents"][0]["event"],"penaltyShot")
+        self.assertEqual(second["matches"][0]["incidents"][0]["outcome"],"missed")
+    def test_invalid_or_duplicate_candidate(self):
+        from push_contract import packets
+        a,b=self.candidates()
+        result=packets([a,a,{**b,"team":"Other"}, {**b,"source":"RFEP"}])
+        self.assertEqual(len(result["rejected"]),3)
+        self.assertEqual(len(result["packets"]),1)
+    def test_verified_final(self):
+        from push_contract import packets
+        a=self.candidates()[0]
+        end={**a,"event":"final","fixture":{**a["fixture"],"status":"FINAL","homeScore":3,"awayScore":1}}
+        result=packets([end])
+        self.assertFalse(result["rejected"])
+        self.assertEqual(result["packets"][0]["packet"]["events"][0]["event"],"finish")
+        self.assertTrue(packets([{**end,"fixture":{**end["fixture"],"homeScore":None}}])["rejected"])
+    def test_real_ws_direct_foul_and_extra_periods(self):
+        from push_contract import packets
+        # The real WS reader emits directFoul and P3/P4.
+        items=[event("extra2","03:00",event="directFoul",team="BARÇA",period="P4"),
+               event("extra1","01:00",event="directFoul",team="BARÇA",period="P3")]
+        state,batch=prepare([fixture()],[snap(items)],{"baseline":["339:1"]},NOW)
+        self.assertEqual([e["period"] for e in batch],["P3","P4"])
+        self.assertFalse(packets(batch)["rejected"])
+
 if __name__=="__main__":
     unittest.main()
