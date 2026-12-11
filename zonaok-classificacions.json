@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-11T20:41:49.772909+00:00",
+  "capturedAt": "2026-12-11T20:58:29.247503+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -4979,8 +4979,8 @@
       "category": "3ª CATALANA",
       "competition": "3ª CATALANA",
       "leagueId": "4781",
-      "capturedAt": "2026-12-04T05:12:30.278991+00:00",
-      "standingsAt": "2026-12-04T05:12:30.278991+00:00",
+      "capturedAt": "2026-12-11T20:58:29.247503+00:00",
+      "standingsAt": "2026-12-11T20:58:29.247503+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=clasificaciones",
       "standings": [
         {
@@ -5057,6 +5057,30 @@
         },
         {
           "pos": "4",
+          "team": "HOQUEI CLARET",
+          "teamId": "11639",
+          "teamLogo": "/fecapa/images/logos_clubes/443.png",
+          "played": "10",
+          "points": "16",
+          "gf": "53",
+          "ga": "43",
+          "difference": "10",
+          "stats": {
+            "PTS": "16",
+            "PJ": "10",
+            "PG": "5",
+            "PE": "1",
+            "PP": "4",
+            "GF": "53",
+            "GC": "43",
+            "DIF": "10",
+            "SAN": "0"
+          },
+          "shortTeam": "HCL",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "5",
           "team": "CH CALDES RECAM LÀSER",
           "teamId": "11977",
           "teamLogo": "/fecapa/images/logos_clubes/237.png",
@@ -5077,30 +5101,6 @@
             "SAN": "0"
           },
           "shortTeam": "CHC",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "5",
-          "team": "HOQUEI CLARET",
-          "teamId": "11639",
-          "teamLogo": "/fecapa/images/logos_clubes/443.png",
-          "played": "9",
-          "points": "13",
-          "gf": "43",
-          "ga": "39",
-          "difference": "4",
-          "stats": {
-            "PTS": "13",
-            "PJ": "9",
-            "PG": "4",
-            "PE": "1",
-            "PP": "4",
-            "GF": "43",
-            "GC": "39",
-            "DIF": "4",
-            "SAN": "0"
-          },
-          "shortTeam": "HCL",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -5156,20 +5156,20 @@
           "team": "FENIE ENERGIA CERDANYOLA CCH",
           "teamId": "11942",
           "teamLogo": "/fecapa/images/logos_clubes/244.png",
-          "played": "8",
+          "played": "9",
           "points": "10",
-          "gf": "28",
-          "ga": "35",
-          "difference": "-7",
+          "gf": "32",
+          "ga": "45",
+          "difference": "-13",
           "stats": {
             "PTS": "10",
-            "PJ": "8",
+            "PJ": "9",
             "PG": "3",
             "PE": "1",
-            "PP": "4",
-            "GF": "28",
-            "GC": "35",
-            "DIF": "-7",
+            "PP": "5",
+            "GF": "32",
+            "GC": "45",
+            "DIF": "-13",
             "SAN": "0"
           },
           "shortTeam": "CCH",
@@ -16954,8 +16954,8 @@
       "category": "ALEVÍ",
       "competition": "ALEVÍ OR",
       "leagueId": "4789",
-      "capturedAt": "2026-12-11T20:41:49.772909+00:00",
-      "standingsAt": "2026-12-11T20:41:49.772909+00:00",
+      "capturedAt": "2026-12-11T20:58:29.247503+00:00",
+      "standingsAt": "2026-12-11T20:58:29.247503+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=clasificaciones",
       "standings": [
         {
@@ -20214,8 +20214,8 @@
       "competition": "FEM 19",
       "leagueId": "4792",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4792&vista=clasificaciones",
-      "capturedAt": "2026-12-11T20:41:49.772909+00:00",
-      "standingsAt": "2026-12-11T20:41:49.772909+00:00",
+      "capturedAt": "2026-12-11T20:58:29.247503+00:00",
+      "standingsAt": "2026-12-11T20:58:29.247503+00:00",
       "standings": [
         {
           "pos": "1",
@@ -40490,14 +40490,14 @@
     {
       "leagueId": "4781",
       "group": "3ª CATALANA GRUP C",
-      "team": "CH CALDES RECAM LÀSER",
-      "shortTeam": "CHC"
+      "team": "HOQUEI CLARET",
+      "shortTeam": "HCL"
     },
     {
       "leagueId": "4781",
       "group": "3ª CATALANA GRUP C",
-      "team": "HOQUEI CLARET",
-      "shortTeam": "HCL"
+      "team": "CH CALDES RECAM LÀSER",
+      "shortTeam": "CHC"
     },
     {
       "leagueId": "4781",
