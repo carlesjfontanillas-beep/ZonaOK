@@ -42,7 +42,8 @@ jobs:
             esp/auto-estat.json
           sparse-checkout-cone-mode: false
       - name: Recuperar rellotge adaptatiu si manca el torn
-        if: ${{ github.event_name == 'schedule' }}
+        if: ${{ !inputs.imports_only }}
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
