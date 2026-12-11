@@ -499858,11 +499858,11 @@
     },
     "4781|153204": {
       "status": "pending",
-      "fingerprint": "[10,0,\"final\",null,\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153204\"]",
-      "checkedAt": "2026-12-11T17:46:07.048300+00:00",
+      "fingerprint": "[10,0,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153204\"]",
+      "checkedAt": "2026-12-11T17:52:00.198294+00:00",
       "statsAttemptRevision": 4,
       "partial": false,
-      "incompleteReason": "TimeoutError"
+      "incompleteReason": "summary_empty"
     },
     "5045|163687": {
       "status": "verified",
@@ -499909,6 +499909,87 @@
           {
             "period": "TOTAL",
             "score": "1-3",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4816|156831": {
+      "status": "verified",
+      "fingerprint": "[2,3,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4816&vista=calendar&partido=156831\"]",
+      "checkedAt": "2026-12-11T17:52:00.198216+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "2",
+            "away": "3"
+          },
+          "FALTES": {
+            "home": "4",
+            "away": "1"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 4,
+          "away": 1
+        },
+        "header": {
+          "competition": "BCN PB-INICIACIO 1",
+          "season": "2026/2027",
+          "venue": "PISTA LA CLOTA",
+          "dateTime": "11/12/2026 - 17:45",
+          "round": "JORNADA 8",
+          "referee1": "OLLER CORBELLA, GERARD"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "COLLADO GARCIA, GERARD"
+            },
+            {
+              "role": "Delegat",
+              "name": "NIETO TARIN, JOSE MARIA"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "RIERA BASSA, ALEX"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "COLLADO GARCIA, CHRISTIAN"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "GRAU CID, XAVIER"
+            },
+            {
+              "role": "Delegat",
+              "name": "GUASCH MANICH, ALBERT"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "2-3",
             "fouls": "0-0"
           }
         ],

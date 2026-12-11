@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-11T17:49:18Z",
+  "updatedAt": "2026-12-11T17:53:57Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-11T08:25:10Z",
@@ -163360,17 +163360,19 @@
       "venue": "PISTA LA CLOTA",
       "homeLogo": "",
       "awayLogo": "",
-      "leagueId": "",
-      "matchId": "",
-      "actaUrl": "",
+      "leagueId": "4816",
+      "matchId": "156831",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4816&vista=calendar&partido=156831",
       "status": "FINAL",
       "lastAgendaAt": "2026-11-28T09:35:02Z",
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
       "finalDetectedAt": "2026-12-11T17:49:17Z",
-      "scoreSource": "En directe",
-      "scoreUpdatedAt": "2026-12-11T17:49:17Z",
+      "scoreSource": "FECAPA:acta_oficial",
+      "scoreUpdatedAt": "2026-12-11T17:52:00.198216+00:00",
       "directeUpdatedAt": "2026-12-11T17:49:17Z",
-      "lastDirecteAt": "2026-12-11T17:49:17Z"
+      "lastDirecteAt": "2026-12-11T17:49:17Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-11T17:52:00.198216+00:00"
     },
     {
       "iso": "2026-12-11",
@@ -288392,8 +288394,8 @@
   "stats": {
     "total": 12251,
     "withScores": 6685,
-    "withActaLinks": 6604,
-    "verifiedActes": 6512
+    "withActaLinks": 6605,
+    "verifiedActes": 6513
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
