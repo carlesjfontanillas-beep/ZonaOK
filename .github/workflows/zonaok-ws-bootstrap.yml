@@ -29,14 +29,11 @@ jobs:
         run: |
           pip install 'playwright>=1.55,<2'
           python -m playwright install --with-deps webkit
-      - name: Verify mobile report grid and player identity
+      - name: Capture current official video links
         continue-on-error: true
-        run: |
-          rc=0
-          for match in 3521 3529 3300; do
-            python worldskate/report_probe.py --league 339 --match "$match" || rc=1
-          done
-          exit "$rc"
+        run: python worldskate/capture.py --kind calendar
+      - name: Apply direct links and official channel fallback
+        run: python worldskate/video_links.py
       - name: Run bounded blocks and checkpoint after each
         run: |
           set -euo pipefail
@@ -46,7 +43,7 @@ jobs:
             echo "WS_BLOCK $block"
             python worldskate/initial_queue.py --limit 5
             python worldskate/crest_index.py
-            git add ws/auto-estat.json ws/resultats.json ws/estadistiques.json ws/classificacions.json ws/jugadors-parcial.json ws/clubs.json ws/actes-parcials.json ws/incidencies.json ws/actes.json
+            git add ws/agenda.json ws/directe.json ws/auto-estat.json ws/resultats.json ws/estadistiques.json ws/classificacions.json ws/jugadors-parcial.json ws/clubs.json ws/actes-parcials.json ws/incidencies.json ws/actes.json
             if ! git diff --cached --quiet; then
               git commit -m "WS: checkpoint initial data block $block"
               git push origin HEAD:dev/ws-integration
