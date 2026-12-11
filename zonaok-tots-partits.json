@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-11T08:25:13Z",
+  "updatedAt": "2026-12-11T11:48:11Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-11T08:25:10Z",
@@ -161813,9 +161813,9 @@
       "venue": "PAVELLÓ RIPOLLET",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "153204",
+      "leagueId": "4781",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153204",
       "status": "FINAL",
       "round": "",
       "homeScore": 10,
@@ -163325,16 +163325,16 @@
       "venue": "PAVELLÓ MUNICIPAL DE TONA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "163687",
+      "leagueId": "5045",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=5045&vista=calendar&partido=163687",
       "status": "FINAL",
       "round": "",
       "homeScore": 1,
       "awayScore": 3,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-11T08:25:10Z",
-      "scoreSource": "Agenda",
+      "scoreUpdatedAt": "2026-12-11T11:46:09.479421+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "",
       "lastAgendaAt": "2026-12-11T08:25:10Z",
       "agendaScheduleChange": {
@@ -163344,7 +163344,9 @@
         "proof": "unique-season-pair"
       },
       "finalDetectedAt": "2026-12-11T08:25:10Z",
-      "agendaRecoveredAt": "2026-12-11T08:25:10Z"
+      "agendaRecoveredAt": "2026-12-11T08:25:10Z",
+      "actaCheckedAt": "2026-12-11T11:46:09.479421+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-12-11",
@@ -288384,8 +288386,8 @@
   "stats": {
     "total": 12251,
     "withScores": 6684,
-    "withActaLinks": 6602,
-    "verifiedActes": 6511
+    "withActaLinks": 6604,
+    "verifiedActes": 6512
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",

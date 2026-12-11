@@ -499855,6 +499855,69 @@
         }
       },
       "statsRevision": 4
+    },
+    "4781|153204": {
+      "status": "pending",
+      "fingerprint": "[10,0,\"final\",null,\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153204\"]",
+      "checkedAt": "2026-12-11T11:46:09.479482+00:00",
+      "statsAttemptRevision": 4,
+      "partial": false,
+      "incompleteReason": "summary_empty"
+    },
+    "5045|163687": {
+      "status": "verified",
+      "fingerprint": "[1,3,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=5045&vista=calendar&partido=163687\"]",
+      "checkedAt": "2026-12-11T11:46:09.479421+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "1",
+            "away": "3"
+          },
+          "FALTES": {
+            "home": "7",
+            "away": "10"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 7,
+          "away": 10
+        },
+        "header": {
+          "competition": "LCV GRUP A",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ MUNICIPAL DE TONA",
+          "dateTime": "10/12/2026 - 22:20",
+          "round": "JORNADA 4",
+          "referee1": "BOTELLO SANCHEZ, JESUS"
+        },
+        "staff": {
+          "home": [],
+          "away": []
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "1-3",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
     }
   }
 }
