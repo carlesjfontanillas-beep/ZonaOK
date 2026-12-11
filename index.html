@@ -474,6 +474,20 @@ body.zok-ui-home main.app > .keyline > #data-label{display:none}
  .match .match-actions .zok-he-acta{background:#fbc252!important;color:#10283c!important;border-color:#e5a331!important;font-weight:850}
  .match .match-actions .zok-he-acta-live{background:#087b3b!important;color:#fff!important;border-color:#087b3b!important;font-weight:850}
 </style>
+<style id="zonaok-ws-actions-uniform">
+/* WS: same compact one-line buttons as HC/HE, including all four actions. */
+#home-cards .match[data-zok-federation="WS"] .match-actions:not(:empty){
+ display:grid!important;grid-template-columns:none!important;grid-auto-flow:column!important;
+ grid-auto-columns:minmax(0,1fr)!important;align-items:stretch!important;gap:4px!important;
+}
+#home-cards .match[data-zok-federation="WS"] .match-actions:not(:empty)>:is(a,button){
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ min-width:0!important;width:100%!important;height:24px!important;min-height:24px!important;
+ box-sizing:border-box!important;padding:2px!important;border-radius:11px!important;
+ white-space:nowrap!important;line-height:1!important;font-size:clamp(8px,2.5vw,10px)!important;
+ font-weight:800!important;text-align:center!important;
+}
+</style>
 <script src="zonaok-acta-links.js?v=20261125-acta1"></script>
 <script src="zonaok-nav-shared.js?v=20261210-inicials-alineades1"></script>
 <script src="zonaok-standing-scope.js?v=20261126-favorits2"></script>
