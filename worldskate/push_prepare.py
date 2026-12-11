@@ -4,7 +4,7 @@ from collections import defaultdict
 import hashlib
 
 LEAGUES = {"339", "342", "351", "352"}
-EVENTS = {"start", "goal", "card", "teamFoul", "penalty", "directFreeHit", "halfTime", "final", "scheduleChange"}
+EVENTS = {"start", "goal", "card", "teamFoul", "penalty", "penaltyShot", "directFreeHit", "directFoul", "halfTime", "final", "scheduleChange"}
 
 def date(value):
     try:
@@ -69,13 +69,13 @@ def prepare(fixtures, captures, state, now=None):
                           "fixture":{"leagueId":league,"matchId":match,
                                      "competition":f.get("competition"),
                                      "iso":f.get("iso"),"time":f.get("time"),
-                                     "home":f.get("home"),"away":f.get("away")},
+                                     "home":f.get("home"),"away":f.get("away"),"homeLogo":f.get("homeLogo"),"awayLogo":f.get("awayLogo"),"round":f.get("round"),"homeScore":f.get("homeScore"),"awayScore":f.get("awayScore"),"status":f.get("status"),"previousIso":f.get("previousIso"),"previousTime":f.get("previousTime")},
                           "period":event.get("period"),"matchClock":event.get("matchClock"),
                           "team":event.get("team"),"player":event.get("player"),
                           "score":event.get("score"),"cardType":event.get("cardType"),
-                          "teamFouls":event.get("teamFouls")}
+                          "teamFouls":event.get("teamFouls"),"outcome":event.get("outcome"),"description":event.get("description")}
     def order(e):
-        period = {"P1":1,"P2":2,"ET1":3,"ET2":4}.get(e.get("period"),0)
+        period = {"P1":1,"P2":2,"P3":3,"P4":4,"ET1":3,"ET2":4}.get(e.get("period"),0)
         kind = e["event"]
         if kind == "start": period = -1
         if kind == "halfTime": period = 1.5
