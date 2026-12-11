@@ -499859,10 +499859,10 @@
     "4781|153204": {
       "status": "pending",
       "fingerprint": "[10,0,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153204\"]",
-      "checkedAt": "2026-12-11T21:15:05.383457+00:00",
+      "checkedAt": "2026-12-11T21:20:05.475713+00:00",
       "statsAttemptRevision": 4,
       "partial": false,
-      "incompleteReason": "TimeoutError"
+      "incompleteReason": "summary_empty"
     },
     "5045|163687": {
       "status": "verified",
@@ -501052,6 +501052,79 @@
           {
             "period": "TOTAL",
             "score": "4-2",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4781|154213": {
+      "status": "verified",
+      "fingerprint": "[3,0,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=154213\"]",
+      "checkedAt": "2026-12-11T21:20:05.475642+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "3",
+            "away": "0"
+          },
+          "FALTES": {
+            "home": "6",
+            "away": "8"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 6,
+          "away": 8
+        },
+        "header": {
+          "competition": "3ª CATALANA GRUP F",
+          "season": "2026/2027",
+          "venue": "POLIESPORTIU MUNICIPAL LA MAURINA",
+          "dateTime": "11/12/2026 - 20:40",
+          "round": "JORNADA 10",
+          "referee1": "BRAVO CARRASCO, JOSE MARIA"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "ARNEDO CARRASCO, ENRIC"
+            },
+            {
+              "role": "Delegat",
+              "name": "PUIG MARTI, JORDI"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "JIMENEZ TARRAZON, CRISTINA"
+            },
+            {
+              "role": "Delegat",
+              "name": "PONT DANES, ELIA"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "3-0",
             "fouls": "0-0"
           }
         ],
