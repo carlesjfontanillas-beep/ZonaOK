@@ -21,7 +21,7 @@ from urllib.request import Request, urlopen
 BRANCH = "zonaok-push-outbox"
 SCHEMA = "zonaok-push-outbox-v1"
 SEASON = "2026/2027"
-LANES = ("hc-events", "he-events", "hc-incidents", "he-incidents")
+LANES = ("hc-events", "he-events", "hc-incidents", "he-incidents", "ws-events", "ws-incidents")
 ID = re.compile(r"[0-9a-f]{64}")
 NOTIFICATION_TTL = timedelta(hours=3)
 HISTORY_TTL = timedelta(days=7)
@@ -50,11 +50,15 @@ def records(lane, packet):
     rows = packet.get("matches" if incidents else "events")
     if not isinstance(rows, list):
         raise OutboxError("invalid outbox rows")
-    source = "FECAPA" if lane.startswith("hc-") else "RFEP"
+    source = "WSE" if lane.startswith("ws-") else "FECAPA" if lane.startswith("hc-") else "RFEP"
     out = {}
     for row in rows:
         if not isinstance(row, dict):
             raise OutboxError("invalid outbox row")
+        if lane.startswith("ws-"):
+            fixture = row.get("fixture") or {}
+            if row.get("source") != "WSE" or fixture.get("federation") != "WS" or str(fixture.get("leagueId")) not in {"339","342","351","352"} or not str(fixture.get("matchId","")).isdigit():
+                raise OutboxError("invalid WS fixture scope")
         if incidents:
             if row.get("source", source) != source or not isinstance(row.get("fixture"), dict):
                 raise OutboxError("invalid incidence source")
@@ -203,6 +207,8 @@ class GitStore:
             raise OutboxError("invalid lane")
         if os.environ.get("GITHUB_ACTIONS") != "true" or os.environ.get("GITHUB_REF") != "refs/heads/main":
             raise OutboxError("outbox requires a production main workflow")
+        if lane.startswith("ws-") and os.environ.get("WS_PUSH_ENABLED") != "1":
+            raise OutboxError("WS Push delivery disabled pending Worker validation")
         self.lane = lane
         self.token = os.environ.get("GH_TOKEN")
         if not self.token:
