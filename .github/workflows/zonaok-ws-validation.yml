@@ -32,7 +32,7 @@ jobs:
           python -m playwright install --with-deps webkit
       - name: Capture first official datasets without production writes
         if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ws-capture-once]')
-        run: python worldskate/capture.py --kind calendar
+        run: python worldskate/capture.py --kind calendar --league 351 --league 352
       - name: Save diagnostic data
         if: always() && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ws-capture-once]'))
         uses: actions/upload-artifact@v6
