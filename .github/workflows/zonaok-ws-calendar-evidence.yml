@@ -1,0 +1,37 @@
+name: "ZonaOK - WS Calendar evidence"
+on:
+  push:
+    branches: ['dev/ws-push']
+    paths: ['.github/workflows/zonaok-ws-calendar-evidence.yml','worldskate/calendar_evidence.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: zonaok-ws-calendar-evidence
+  cancel-in-progress: false
+jobs:
+  inspect:
+    if: github.ref == 'refs/heads/dev/ws-push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          path: production-snapshot
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install 'playwright>=1.55,<2'
+          python -m playwright install --with-deps webkit
+      - name: Inspect official calendar for 12 December
+        run: python worldskate/calendar_evidence.py --league 342 --league 351 --day 2026-12-12 --agenda production-snapshot/ws/agenda.json
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: ws-calendar-evidence
+          path: ws-calendar-evidence.json
+          retention-days: 7
