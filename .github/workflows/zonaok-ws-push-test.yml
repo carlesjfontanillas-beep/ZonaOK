@@ -1,0 +1,25 @@
+name: "ZonaOK - WS Push dry run"
+on:
+  push:
+    branches: ['dev/ws-push']
+    paths: ['worldskate/push_prepare.py','worldskate/test_push_prepare.py','.github/workflows/zonaok-ws-push-test.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: zonaok-ws-push-test
+  cancel-in-progress: false
+jobs:
+  tests:
+    if: github.ref == 'refs/heads/dev/ws-push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Validate Python
+        run: python -m compileall -q worldskate
+      - name: Run offline WS push tests
+        run: python -m unittest discover -s worldskate -p 'test_push_prepare.py' -v
