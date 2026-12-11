@@ -499859,7 +499859,7 @@
     "4781|153204": {
       "status": "pending",
       "fingerprint": "[10,0,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153204\"]",
-      "checkedAt": "2026-12-11T22:48:55.913685+00:00",
+      "checkedAt": "2026-12-11T22:55:57.556108+00:00",
       "statsAttemptRevision": 4,
       "partial": false,
       "incompleteReason": "summary_empty"
@@ -501981,7 +501981,7 @@
     "4786|152232": {
       "status": "pending",
       "fingerprint": "[3,1,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152232\"]",
-      "checkedAt": "2026-12-11T22:48:15.013311+00:00",
+      "checkedAt": "2026-12-11T22:55:57.556081+00:00",
       "statsAttemptRevision": 4,
       "details": {
         "source": "FECAPA",
@@ -502687,11 +502687,9 @@
     },
     "4779|148211": {
       "status": "pending",
-      "fingerprint": "[7,2,\"final\",null,\"https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148211\"]",
-      "checkedAt": "2026-12-11T22:48:15.011502+00:00",
+      "fingerprint": "[7,2,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148211\"]",
+      "checkedAt": "2026-12-11T22:55:14.078003+00:00",
       "statsAttemptRevision": 4,
-      "partial": true,
-      "incompleteReason": "incomplete_or_changed_roster",
       "details": {
         "source": "FECAPA",
         "teamStats": {
@@ -502749,7 +502747,82 @@
           "home": 0,
           "away": 0
         }
-      }
+      },
+      "partial": true,
+      "incompleteReason": "incomplete_or_changed_roster"
+    },
+    "4780|154975": {
+      "status": "verified",
+      "fingerprint": "[4,6,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4780&vista=calendar&partido=154975\"]",
+      "checkedAt": "2026-12-11T22:55:14.074837+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "4",
+            "away": "6"
+          },
+          "FALTES": {
+            "home": "7",
+            "away": "9"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 7,
+          "away": 9
+        },
+        "header": {
+          "competition": "2ª CATALANA FEMENINA GRUP A",
+          "season": "2026/2027",
+          "venue": "PAVELLO SHUM",
+          "dateTime": "11/12/2026 - 21:30",
+          "round": "JORNADA 10",
+          "referee1": "GARRIGA MAS, ORIOL"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "PASTOR CAMI, OSCAR"
+            },
+            {
+              "role": "Delegat",
+              "name": "LAGUNA SANCHEZ, EVA"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "LLOBET VILANOVA, SANTI"
+            },
+            {
+              "role": "Delegat",
+              "name": "FRANCH CASTELLARNAU, MARC"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "4-6",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
     }
   }
 }

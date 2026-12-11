@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-11T22:52:45Z",
+  "updatedAt": "2026-12-11T22:58:00Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-11T08:25:10Z",
@@ -164062,20 +164062,22 @@
       "venue": "PAVELLO SHUM",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "154975",
+      "leagueId": "4780",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4780&vista=calendar&partido=154975",
       "status": "FINAL",
       "round": "",
       "homeScore": 4,
       "awayScore": 6,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-11T22:52:44Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-11T22:55:14.074837+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-11T22:52:44Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-11T22:52:44Z",
-      "lastDirecteAt": "2026-12-11T22:52:44Z"
+      "lastDirecteAt": "2026-12-11T22:52:44Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-11T22:55:14.074837+00:00"
     },
     {
       "iso": "2026-12-11",
@@ -288557,8 +288559,8 @@
   "stats": {
     "total": 12251,
     "withScores": 6723,
-    "withActaLinks": 6642,
-    "verifiedActes": 6548
+    "withActaLinks": 6643,
+    "verifiedActes": 6549
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
