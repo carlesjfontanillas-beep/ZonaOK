@@ -23,6 +23,34 @@ class TransportTest(unittest.TestCase):
         self.assertTrue(ok)
         self.assertEqual(calls,[['a','b'],['a'],['b']])
         self.assertEqual(r['rejected'],[])
+    def test_partial_503_new_acceptances_and_large_batch(self):
+        for size, accepted, duplicates in ((4,3,0),(6,0,4),(12,11,0)):
+            with self.subTest(size=size):
+                ids=[str(i) for i in range(size)]
+                batch={'events':[{'eventId':i,'event':'start'} for i in ids]}
+                calls=[]
+                def sender(b,t):
+                    selected=[e['eventId'] for e in b['events']]
+                    calls.append(selected)
+                    if len(selected)>1:
+                        return 503,{'ok':False,'accepted':accepted,'duplicates':duplicates,'pending':size-accepted-duplicates}
+                    if selected[0]=='0':
+                        return 503,{'ok':False,'accepted':0,'duplicates':0,'pending':1}
+                    return 200,{'ok':True,'accepted':0,'duplicates':1,'pending':0}
+                report,ok=deliver(batch,'fake',sender)
+                self.assertFalse(ok)
+                self.assertEqual(calls,[ids]+[[i] for i in ids])
+                self.assertEqual([e['eventId'] for e in report['rejected']],['0'])
+                self.assertEqual(len(report['individual']),size)
+    def test_total_503_does_not_fan_out(self):
+        calls=[]
+        def sender(b,t):
+            calls.append(b)
+            return 503,{'ok':False,'accepted':0,'duplicates':0,'pending':len(b['events'])}
+        report,ok=deliver({'events':[{'eventId':'a'},{'eventId':'b'}]},'fake',sender)
+        self.assertFalse(ok)
+        self.assertEqual(len(calls),1)
+        self.assertEqual(report['individual'],[])
     def test_curl_timeout_has_safe_diagnostics(self):
         from unittest.mock import patch
         from types import SimpleNamespace
