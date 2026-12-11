@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-11T18:48:17Z",
+  "updatedAt": "2026-12-11T18:52:03Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-11T08:25:10Z",
@@ -163411,16 +163411,16 @@
       "venue": "CLUB ESPORTIU NOIA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "164865",
+      "leagueId": "4808",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4808&vista=calendar&partido=164865",
       "status": "FINAL",
       "round": "",
       "homeScore": 3,
       "awayScore": 3,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-11T18:48:16Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-11T18:50:34.234092+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-11T18:48:16Z",
       "lastAgendaAt": "2026-12-11T08:25:10Z",
       "agendaScheduleChange": {
@@ -163430,7 +163430,9 @@
         "proof": "unique-season-pair"
       },
       "finalDetectedAt": "2026-12-11T18:48:16Z",
-      "lastDirecteAt": "2026-12-11T18:48:16Z"
+      "lastDirecteAt": "2026-12-11T18:48:16Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-11T18:50:34.234092+00:00"
     },
     {
       "iso": "2026-12-11",
@@ -288396,8 +288398,8 @@
   "stats": {
     "total": 12251,
     "withScores": 6686,
-    "withActaLinks": 6605,
-    "verifiedActes": 6513
+    "withActaLinks": 6606,
+    "verifiedActes": 6514
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",

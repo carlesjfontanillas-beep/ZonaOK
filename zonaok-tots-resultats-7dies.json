@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-11T18:48:17Z",
+  "publishedAt": "2026-12-11T18:52:06Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "resultats-7dies",
   "agendaCount": 12251,
@@ -6809,16 +6809,16 @@
       "venue": "CLUB ESPORTIU NOIA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "164865",
+      "leagueId": "4808",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4808&vista=calendar&partido=164865",
       "status": "FINAL",
       "round": "",
       "homeScore": 3,
       "awayScore": 3,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-11T18:48:16Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-11T18:50:34.234092+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-11T18:48:16Z",
       "lastAgendaAt": "2026-12-11T08:25:10Z",
       "agendaScheduleChange": {
@@ -6828,7 +6828,9 @@
         "proof": "unique-season-pair"
       },
       "finalDetectedAt": "2026-12-11T18:48:16Z",
-      "lastDirecteAt": "2026-12-11T18:48:16Z"
+      "lastDirecteAt": "2026-12-11T18:48:16Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-11T18:50:34.234092+00:00"
     }
   ]
 }

@@ -499859,10 +499859,10 @@
     "4781|153204": {
       "status": "pending",
       "fingerprint": "[10,0,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153204\"]",
-      "checkedAt": "2026-12-11T18:43:45.199520+00:00",
+      "checkedAt": "2026-12-11T18:50:34.234131+00:00",
       "statsAttemptRevision": 4,
       "partial": false,
-      "incompleteReason": "TimeoutError"
+      "incompleteReason": "summary_empty"
     },
     "5045|163687": {
       "status": "verified",
@@ -499990,6 +499990,79 @@
           {
             "period": "TOTAL",
             "score": "2-3",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4808|164865": {
+      "status": "verified",
+      "fingerprint": "[3,3,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4808&vista=calendar&partido=164865\"]",
+      "checkedAt": "2026-12-11T18:50:34.234092+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "3",
+            "away": "3"
+          },
+          "FALTES": {
+            "home": "3",
+            "away": "1"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 3,
+          "away": 1
+        },
+        "header": {
+          "competition": "MINIFEM 2ª FASE",
+          "season": "2026/2027",
+          "venue": "CLUB ESPORTIU NOIA",
+          "dateTime": "11/12/2026 - 18:45",
+          "round": "JORNADA 5",
+          "referee1": "LACAMBRA BROSSA, CARLES"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "MUÑOZ LINARES, MARIA"
+            },
+            {
+              "role": "Delegat",
+              "name": "ROVIRA AMAT, MARTA"
+            }
+          ],
+          "away": [
+            {
+              "role": "Delegat",
+              "name": "PUIG CARTES, LAURA"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "BAYER ANGULO, RUT"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "3-3",
             "fouls": "0-0"
           }
         ],
