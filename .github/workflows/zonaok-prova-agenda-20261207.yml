@@ -16,12 +16,12 @@ jobs:
       PYTHONPATH: scripts:rfep
       ZONAOK_BROWSER: webkit
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: main
           persist-credentials: true
           fetch-depth: 0
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - name: Confirmar que no interferim amb cap cicle
