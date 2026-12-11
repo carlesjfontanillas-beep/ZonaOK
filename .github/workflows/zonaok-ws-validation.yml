@@ -83,7 +83,16 @@ jobs:
               page.goto("http://127.0.0.1:8765/favorits.html",wait_until="domcontentloaded")
               page.wait_for_function("window.ZonaOKWSJugadors.loaded")
               try:
-                  page.wait_for_selector("#jugadors-favorits .zok-jp-selected-list input:checked",timeout=30000)
+                  section=page.locator("#jugadors-favorits")
+                  favorite=section.locator(".zok-jp-selected-list input:checked")
+                  favorite.wait_for(state="attached",timeout=30000)
+                  toggle=section.locator(".zok-fold-toggle")
+                  if toggle.count() and toggle.get_attribute("aria-expanded")=="false":
+                      toggle.click()
+                  favorite.wait_for(state="visible",timeout=30000)
+                  assert favorite.count()==1
+                  assert section.locator(".zok-jp-selected-list .zok-jp-choice-text strong").first.is_visible()
+                  print("WS favorite visible after opening existing accordion",flush=True)
               except Exception:
                   print("FAVORITES_DIAGNOSTIC",json.dumps(page.evaluate("""()=>({
                       mode:window.ZonaOKFederacions?.mode,
