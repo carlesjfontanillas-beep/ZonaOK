@@ -26,6 +26,7 @@
   const catalogOnly = !nodes.groups && !!document.getElementById('zok-push-settings');
   let catalog = {clubs: [], teams: [], categories: [], competitions: [], teamRecords: [], agendaRows: [], clubLogos: {}, clubNameLookup: new Map()};
   let fullCatalog=null;
+  const persistentPlayerSection=document.getElementById('jugadors-favorits');
   const federationMode=()=>window.ZonaOKFederacions?.mode||'all';
   let selected = readSelection();
   let showAllOptions = false;
@@ -405,11 +406,11 @@
       ? 'Equips, categories i competicions filtrats pels clubs marcats. Les seleccions desades es conserven.'
       : hasClubScope ? 'Mostrant totes les opcions; les seleccions desades es conserven.'
       : 'Marca un club per limitar els equips, les categories i les competicions disponibles.';
-    const playerSection = document.getElementById('jugadors-favorits');
-    nodes.groups.replaceChildren();
+    const playerSection = persistentPlayerSection;
+    const nextGroups=document.createDocumentFragment();
     for (const [key, title] of GROUPS) {
       if(key==='competitions')continue;
-      if(key==='categories'){nodes.groups.append(renderCategoryGroup(matchingClubs,query));continue;}
+      if(key==='categories'){nextGroups.append(renderCategoryGroup(matchingClubs,query));continue;}
       const section = document.createElement('section');
       section.className = 'zok-favorite-group';
       const heading = document.createElement('h2');
@@ -501,9 +502,11 @@
         list.append(empty);
       }
       filterBox();section.append(list);
-      nodes.groups.append(section);
-      if (key === 'teams' && playerSection) {playerSection.hidden=false;nodes.groups.append(playerSection);}
+      nextGroups.append(section);
     }
+    // Keep the mounted player section alive until the new catalog is ready.
+    if(playerSection){playerSection.hidden=false;const teams=nextGroups.children[1];if(teams)teams.after(playerSection);else nextGroups.append(playerSection);}
+    nodes.groups.replaceChildren(nextGroups);
     renderCount();
     window.dispatchEvent(new CustomEvent('zonaok:team-pickers-rendered'));
   }
@@ -574,7 +577,7 @@
         return;
       }
       nodes.status.textContent = 'No s’ha pogut carregar l’agenda total. Revisa zonaok-tots-partits.json i torna-ho a provar.';
-      const playerSection = document.getElementById('jugadors-favorits');
+      const playerSection = persistentPlayerSection;
       nodes.groups.replaceChildren();
       if (playerSection) nodes.groups.append(playerSection);
       const message = document.createElement('p');
