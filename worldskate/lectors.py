@@ -75,6 +75,8 @@ JS_CALENDAR = r"""(league) => {
   for(const node of nodes){
     if(!fixtureSet.has(node)){
       const m=T(node).match(/^\s*(?:JORNADA|JORNADA DE LLIGA)\s+(\d{1,2})\s*$/i);
+      const knockout=T(node).match(/^\s*(ROUND OF \d+|QUARTER[S ]?FINALS?|SEMI[S ]?FINALS?|FINAL|FINALS|PRELIMINARY ROUND)(?:\s*[-–:]?\s*(FIRST LEG|SECOND LEG|1ST LEG|2ND LEG))?\s*$/i);
+      if(knockout){round=T(node);continue;}
       if(m)round=m[1];
       else if(node.matches('.sidgad-calendario-fase')){phase=T(node);round='';}
       continue;
@@ -88,7 +90,8 @@ JS_CALENDAR = r"""(league) => {
     const officialDate=parsed(rawDate),officialTime=clock(rawTime);
     const empty=v=>!v||/^(?:[-–—]+|PENDIENTE|PENDENT|POR CONFIRMAR|A CONFIRMAR)$/i.test(v);
     if(!home||!away||N(home)===N(away)){
-      invalid++;discarded.push({round,home,away,rawDate,rawTime,reason:!home||!away?'missing-team':'duplicate-team'});continue;
+      const pending=['351','352'].includes(String(league))&&(!home||!away)&&!rawTime&&!T(node.querySelector('.sidgad-col-resultado')).match(/\d+\s*[-–:]\s*\d+/)&&!node.querySelector('button.sidgad-calendario-action-details[data-match-id],button[data-calendar-action="details"][data-match-id]');
+      if(!pending)invalid++;discarded.push({round,home,away,rawDate,rawTime,reason:pending?'pending-knockout-team':!home||!away?'missing-team':'duplicate-team'});continue;
     }
     const dateError=!officialDate&&!empty(rawDate),timeError=!officialTime&&!empty(rawTime);
     // Only the specifically reviewed fixture gets an inferred year; all other
@@ -145,7 +148,7 @@ JS_CALENDAR = r"""(league) => {
     const actaUrl=actaUrls.size===1?[...actaUrls][0]:'';
     if(leagueId)leaguesFound.add(leagueId);
     const sc=score(T(node.querySelector('.sidgad-col-resultado')));
-    const competition=phase||T(document.querySelector('.sidgad-calendario-fase'))||'';
+    const competition=phase||T(document.querySelector('.sidgad-calendario-fase'))||T(document.querySelector('h1,h2'))||'';
     const status=T(node.querySelector('.sidgad-status-tag'));
     rows.push({iso:date,time,home,away,competition,leagueId,matchId,round,officialDate:officialDate||null,officialTime:officialTime||null,rawDate,rawTime,dateProvisional,timeProvisional,scheduleConfirmed,scheduleIssue,
       homeScore:sc[0],awayScore:sc[1],actaUrl,status,videoUrl:videoFromFixture(node),
