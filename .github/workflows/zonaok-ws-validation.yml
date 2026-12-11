@@ -82,7 +82,23 @@ jobs:
               assert page.evaluate("window.ZonaOKWSJugadors.readFav().size") == 1
               page.goto("http://127.0.0.1:8765/favorits.html",wait_until="domcontentloaded")
               page.wait_for_function("window.ZonaOKWSJugadors.loaded")
-              page.wait_for_selector("#jugadors-favorits .zok-jp-selected-list input:checked",timeout=30000)
+              try:
+                  page.wait_for_selector("#jugadors-favorits .zok-jp-selected-list input:checked",timeout=30000)
+              except Exception:
+                  print("FAVORITES_DIAGNOSTIC",json.dumps(page.evaluate("""()=>({
+                      mode:window.ZonaOKFederacions?.mode,
+                      wsLoaded:window.ZonaOKWSJugadors?.loaded,
+                      wsCount:window.ZonaOKWSJugadors?.players.length,
+                      wsFav:[...(window.ZonaOKWSJugadors?.readFav()||[])],
+                      hcAvailable:!!window.ZonaOKJugadors,
+                      section:document.querySelector('#jugadors-favorits')?.innerText.slice(0,2000),
+                      checked:document.querySelectorAll('#jugadors-favorits input:checked').length,
+                      sectionVisible:!!document.querySelector('#jugadors-favorits')?.getClientRects().length,
+                      status:document.querySelector('#favorites-status')?.innerText,
+                      scripts:[...document.scripts].map(x=>x.src).filter(x=>x.includes('favorits'))
+                  })"""),ensure_ascii=False),flush=True)
+                  print("Browser errors:",json.dumps(errors),flush=True)
+                  raise
               print("WS player search, profile, favorites reload and cross-page persistence OK")
               print("Browser errors:",json.dumps(errors))
               assert not errors,errors
