@@ -2,7 +2,7 @@ name: "ZonaOK - WS Push dry run"
 on:
   push:
     branches: ['dev/ws-push']
-    paths: ['worldskate/push_prepare.py','worldskate/push_contract.py','worldskate/test_push_prepare.py','scripts/zonaok_push_outbox.py','.github/workflows/zonaok-ws-push-test.yml']
+    paths: ['worldskate/push_prepare.py','worldskate/push_contract.py','worldskate/test_push_prepare.py','scripts/zonaok_push_outbox.py','worldskate/live_preflight.py','worldskate/test_live_preflight.py','worldskate/consolidate.py','.github/workflows/zonaok-ws-push-test.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,4 +22,20 @@ jobs:
       - name: Validate Python
         run: python -m compileall -q worldskate
       - name: Run offline WS push tests
-        run: python -m unittest discover -s worldskate -p 'test_push_prepare.py' -v
+        run: |
+          python -m unittest discover -s worldskate -p 'test_push_prepare.py' -v
+          python -m unittest discover -s worldskate -p 'test_live_preflight.py' -v
+      - name: Read current production fixture snapshot without writing
+        uses: actions/checkout@v5
+        with:
+          ref: main
+          path: production-snapshot
+          persist-credentials: false
+      - name: Inspect missing live prerequisites
+        run: python worldskate/live_preflight.py --root production-snapshot/ws --output ws-live-preflight.json
+      - name: Save diagnostic
+        uses: actions/upload-artifact@v6
+        with:
+          name: ws-live-preflight
+          path: ws-live-preflight.json
+          retention-days: 7
