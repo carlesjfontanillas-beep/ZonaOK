@@ -35,6 +35,9 @@ JS_SCORERS=r"""({league,season})=>{
    const noActivity=k=>empty(raw[k])||/^(?:0|0[.,]0+|0\/0)$/.test(raw[k]);
    const unplayedPlaceholder=!playerId&&!teamId&&!t(pa)&&inactive&&empty(raw.RK)&&['G/PJ','AS','FD','FD%','PE','PE%','AZ','RJ'].filter(k=>headers.includes(k)).every(noActivity);
    if(unplayedPlaceholder){result.inactiveRows++;continue;}
+   // A linked but unnamed player with no recorded sporting activity is not a scorer row.
+   const pendingIdentity=playerId&&teamId&&!t(pa)&&empty(raw.PJ)&&empty(raw.G)&&['G/PJ','AS','FD','FD%','PE','PE%','AZ','RJ'].filter(k=>headers.includes(k)).every(noActivity);
+   if(pendingIdentity){result.inactiveRows++;(result.pendingIdentities??=[]).push({playerId,teamId,rank:raw.RK});continue;}
    if(!playerId||!teamId||!t(pa)||(!inactive&&(!rank||played===null||goals===null))||(!empty(raw.PJ)&&played===null)||(!empty(raw.G)&&goals===null)){
      result.invalid++;result.rejected.push({playerId,teamId,rank:raw.RK,played:raw.PJ,goals:raw.G,reason:'identity-or-numeric-fields'});continue;
    }
