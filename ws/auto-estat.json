@@ -13,36 +13,9 @@
       "kind": "match-probe",
       "league": "339",
       "id": "3306",
-      "attempts": 0,
-      "lastError": ""
-    },
-    "match-probe:339:3529": {
-      "kind": "match-probe",
-      "league": "339",
-      "id": "3529",
-      "attempts": 0,
-      "lastError": ""
-    },
-    "match-probe:339:3303": {
-      "kind": "match-probe",
-      "league": "339",
-      "id": "3303",
-      "attempts": 0,
-      "lastError": ""
-    },
-    "match-probe:339:3522": {
-      "kind": "match-probe",
-      "league": "339",
-      "id": "3522",
-      "attempts": 0,
-      "lastError": ""
-    },
-    "match-probe:339:3305": {
-      "kind": "match-probe",
-      "league": "339",
-      "id": "3305",
-      "attempts": 0,
-      "lastError": ""
+      "attempts": 1,
+      "lastError": "No explicit final status",
+      "lastAttemptAt": "2026-12-11T13:54:23.061030+00:00"
     },
     "match-probe:342:3334": {
       "kind": "match-probe",
@@ -473,5 +446,5 @@
     }
   },
   "initialized": true,
-  "lastBlockAt": "2026-12-11T13:50:35.677436+00:00"
+  "lastBlockAt": "2026-12-11T13:54:15.951339+00:00"
 }
