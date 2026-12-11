@@ -12,7 +12,19 @@ def save(name, rows, league, stamp):
     stamps = doc.setdefault("capturedByLeague", {})
     if stamps.get(league, "") > stamp:
         return
-    doc["rows"] = [r for r in doc["rows"] if str(r.get("leagueId")) != league] + rows
+    if name == "resultats":
+        # A calendar can omit previously verified finals, or only expose a
+        # provisional score. Never replace a modal-verified final with that.
+        merged = {(str(r.get("leagueId")),str(r.get("matchId"))):r for r in doc["rows"]}
+        for row in rows:
+            key = (str(row.get("leagueId")),str(row.get("matchId") or ""))
+            if not key[1].isdigit():
+                continue
+            if key not in merged:
+                merged[key] = row
+        doc["rows"] = list(merged.values())
+    else:
+        doc["rows"] = [r for r in doc["rows"] if str(r.get("leagueId")) != league] + rows
     stamps[league] = stamp
     doc["capturedAt"] = max(stamps.values())
     tmp = path.with_suffix(".tmp")
