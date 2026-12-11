@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-11T22:50:26Z",
+  "updatedAt": "2026-12-11T22:52:45Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-11T08:25:10Z",
@@ -314,10 +314,10 @@
       "unresolvedCount": 17
     },
     "directe": {
-      "capturedAt": "2026-12-11T22:46:32Z",
-      "mergedAt": "2026-12-11T22:46:33Z",
+      "capturedAt": "2026-12-11T22:52:44Z",
+      "mergedAt": "2026-12-11T22:52:45Z",
       "new": 0,
-      "updated": 1,
+      "updated": 2,
       "unmatched": 0,
       "ambiguousOrInvalid": 0,
       "unchanged": 16,
@@ -164065,15 +164065,17 @@
       "matchId": "",
       "leagueId": "",
       "actaUrl": "",
-      "status": "",
+      "status": "FINAL",
       "round": "",
-      "homeScore": null,
-      "awayScore": null,
+      "homeScore": 4,
+      "awayScore": 6,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "",
-      "scoreSource": "",
-      "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "scoreUpdatedAt": "2026-12-11T22:52:44Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-11T22:52:44Z",
+      "lastAgendaAt": "2026-11-27T06:12:13Z",
+      "finalDetectedAt": "2026-12-11T22:52:44Z",
+      "lastDirecteAt": "2026-12-11T22:52:44Z"
     },
     {
       "iso": "2026-12-11",
@@ -164259,12 +164261,13 @@
       "homeScore": 7,
       "awayScore": 2,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-11T22:46:32Z",
+      "scoreUpdatedAt": "2026-12-11T22:52:44Z",
       "scoreSource": "En directe",
-      "directeUpdatedAt": "2026-12-11T22:46:32Z",
+      "directeUpdatedAt": "2026-12-11T22:52:44Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-11T22:46:32Z",
-      "lastDirecteAt": "2026-12-11T22:46:32Z"
+      "lastDirecteAt": "2026-12-11T22:52:44Z",
+      "actaState": "pending"
     },
     {
       "iso": "2026-12-11",
@@ -288553,7 +288556,7 @@
   ],
   "stats": {
     "total": 12251,
-    "withScores": 6722,
+    "withScores": 6723,
     "withActaLinks": 6642,
     "verifiedActes": 6548
   },
