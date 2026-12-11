@@ -109,6 +109,30 @@ jobs:
                   print("Browser errors:",json.dumps(errors),flush=True)
                   raise
               print("WS player search, profile, favorites reload and cross-page persistence OK")
+              page.goto("http://127.0.0.1:8765/index.html",wait_until="domcontentloaded")
+              page.wait_for_function("window.ZonaOKFederacions && window.ZonaOKFederacions.wsRows().length>0",timeout=45000)
+              for mode in ("ws","cat","esp","all"):
+                  page.locator('button[data-federation="'+mode+'"]').click(timeout=30000)
+                  page.wait_for_function("(m)=>window.ZonaOKFederacions.mode===m",arg=mode)
+                  page.evaluate("()=>window.ZonaOKFederacions.ready()")
+                  data=page.evaluate("""async (m)=>{
+                    const F=window.ZonaOKFederacions;
+                    const h=await fetch('zonaok-tots-partits.json').then(r=>r.json());
+                    const c=await fetch('zonaok-classificacions.json').then(r=>r.json());
+                    const rows=F.agendaRows(h.matches||[],m);
+                    const standings=F.standings(c.competitions||c.leagues||{},m);
+                    return {rows:rows.length,counts:rows.reduce((a,r)=>{const k=F.federationCode(r);a[k]=(a[k]||0)+1;return a},{}),standings:Object.keys(standings).length,
+                      final:rows.filter(r=>r.federation==='WS'&&F.hasActa(r)).length};
+                  }""",mode)
+                  print("FEDERATION",mode,json.dumps(data),flush=True)
+                  assert data["rows"]>0, data
+                  assert data["standings"]>0,data
+                  expected={"ws":{"WS"},"cat":{"HC"},"esp":{"HE"},"all":{"HC","HE","WS"}}[mode]
+                  assert set(data["counts"])==expected,data
+                  if mode in ("ws","all"):
+                      assert data["final"]>0,data
+              assert page.evaluate("window.ZonaOKFederacions.wsRows().every(r=>r.leagueId.startsWith('WS:'))")
+              print("HC HE WS agenda, standings, report index and selector isolation OK",flush=True)
               print("Browser errors:",json.dumps(errors))
               assert not errors,errors
               browser.close()
