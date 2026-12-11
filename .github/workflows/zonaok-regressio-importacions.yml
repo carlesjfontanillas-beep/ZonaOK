@@ -1,0 +1,29 @@
+name: ZonaOK - Validació regressió importacions
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/zonaok-regressio-importacions.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regressio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'PyYAML>=6,<7' 'playwright>=1.55,<2' 'jsonschema>=4.23,<5'
+      - name: Proves locals sense publicar
+        run: |
+          set -e
+          python -m unittest discover -s tests -p 'test_v29_aliases.py' -v
+          python -m unittest discover -s tests -p 'test_actes_live_publish.py' -v
+          python -m unittest discover -s tests -p 'test_nocturn.py' -v
+          python -m unittest discover -s tests -p 'test_live_finals.py' -v
+          python -m unittest discover -s tests -p 'test_standings_blocks.py' -v
