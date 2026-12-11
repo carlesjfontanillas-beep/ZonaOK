@@ -19,7 +19,7 @@
     "4802": "2026-12-06T16:02:45Z",
     "4803": "2026-11-29T18:38:10Z",
     "5082": "2026-12-02T21:54:38Z",
-    "4774": "2026-12-10T23:52:22Z",
+    "4774": "2026-12-11T00:01:49Z",
     "4776": "2026-12-10T22:05:17Z",
     "4788": "2026-12-02T22:02:31Z",
     "4793": "2026-12-06T17:36:21Z",
@@ -110,7 +110,9 @@
     "checks": [
       {
         "league": "4774",
-        "error": "TimeoutError"
+        "ids": 0,
+        "status": "partial-identifiers",
+        "accepted": 87
       }
     ],
     "untriedLeagues": 0,
@@ -9021,7 +9023,7 @@
     "players": 9994,
     "appearances": 98242
   },
-  "lastActsFinishedAt": "2026-12-10T23:53:14Z",
+  "lastActsFinishedAt": "2026-12-11T00:03:15Z",
   "territorialDiscoveryAt": "2026-12-06T11:12:27Z",
   "territorialCalendarIds": [
     "4817"
