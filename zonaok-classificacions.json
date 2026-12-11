@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-11T21:05:22.509355+00:00",
+  "capturedAt": "2026-12-11T21:19:03.602056+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -2568,8 +2568,8 @@
       "category": "2ª CATALANA",
       "competition": "2ª CATALANA",
       "leagueId": "4779",
-      "capturedAt": "2026-12-04T05:12:30.278991+00:00",
-      "standingsAt": "2026-12-04T05:12:30.278991+00:00",
+      "capturedAt": "2026-12-11T21:19:03.602056+00:00",
+      "standingsAt": "2026-12-11T21:19:03.602056+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=clasificaciones",
       "standings": [
         {
@@ -2597,29 +2597,52 @@
         },
         {
           "pos": "2",
+          "team": "CP VILANOVA",
+          "teamId": "11483",
+          "teamLogo": "/fecapa/images/logos_clubes/302.png",
+          "played": "9",
+          "points": "19",
+          "gf": "37",
+          "ga": "34",
+          "difference": "3",
+          "stats": {
+            "PTS": "19",
+            "PJ": "9",
+            "PG": "6",
+            "PE": "1",
+            "PP": "2",
+            "GF": "37",
+            "GC": "34",
+            "DIF": "3"
+          },
+          "shortTeam": "CPV",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "3",
           "team": "CLUB HOQUEI ARENYS DE MAR",
           "teamId": "12457",
           "teamLogo": "/fecapa/images/logos_clubes/231.png",
-          "played": "9",
+          "played": "10",
           "points": "18",
-          "gf": "32",
-          "ga": "22",
-          "difference": "10",
+          "gf": "34",
+          "ga": "25",
+          "difference": "9",
           "stats": {
             "PTS": "18",
-            "PJ": "9",
+            "PJ": "10",
             "PG": "5",
             "PE": "3",
-            "PP": "1",
-            "GF": "32",
-            "GC": "22",
-            "DIF": "10"
+            "PP": "2",
+            "GF": "34",
+            "GC": "25",
+            "DIF": "9"
           },
           "shortTeam": "CHAM",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "3",
+          "pos": "4",
           "team": "CH CALDES RECAM LÀSER",
           "teamId": "11976",
           "teamLogo": "/fecapa/images/logos_clubes/237.png",
@@ -2642,7 +2665,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "4",
+          "pos": "5",
           "team": "CHP MCDONALD'S AMPOSTA",
           "teamId": "12038",
           "teamLogo": "/fecapa/images/logos_clubes/321.png",
@@ -2662,29 +2685,6 @@
             "DIF": "2"
           },
           "shortTeam": "2A",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "5",
-          "team": "CP VILANOVA",
-          "teamId": "11483",
-          "teamLogo": "/fecapa/images/logos_clubes/302.png",
-          "played": "8",
-          "points": "16",
-          "gf": "34",
-          "ga": "32",
-          "difference": "2",
-          "stats": {
-            "PTS": "16",
-            "PJ": "8",
-            "PG": "5",
-            "PE": "1",
-            "PP": "2",
-            "GF": "34",
-            "GC": "32",
-            "DIF": "2"
-          },
-          "shortTeam": "CPV",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -11873,8 +11873,8 @@
       "category": "INFANTIL",
       "competition": "INFANTIL OR",
       "leagueId": "4786",
-      "capturedAt": "2026-12-11T21:05:22.509355+00:00",
-      "standingsAt": "2026-12-11T21:05:22.509355+00:00",
+      "capturedAt": "2026-12-11T21:19:03.602056+00:00",
+      "standingsAt": "2026-12-11T21:19:03.602056+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=clasificaciones",
       "standings": [
         {
@@ -18136,8 +18136,8 @@
       "competition": "ALEVÍ PLATA",
       "leagueId": "4790",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=clasificaciones",
-      "capturedAt": "2026-11-29T13:05:58.160213+00:00",
-      "standingsAt": "2026-11-29T13:05:58.160213+00:00",
+      "capturedAt": "2026-12-11T21:19:03.602056+00:00",
+      "standingsAt": "2026-12-11T21:19:03.602056+00:00",
       "standings": [
         {
           "pos": "1",
@@ -18348,6 +18348,29 @@
         },
         {
           "pos": "10",
+          "team": "UEH BARBERÀ B",
+          "teamId": "11573",
+          "teamLogo": "/fecapa/images/logos_clubes/233.png",
+          "played": "10",
+          "points": "9",
+          "gf": "30",
+          "ga": "72",
+          "difference": "-42",
+          "stats": {
+            "PTS": "9",
+            "PJ": "10",
+            "PG": "3",
+            "PE": "0",
+            "PP": "7",
+            "GF": "30",
+            "GC": "72",
+            "DIF": "-42"
+          },
+          "shortTeam": "EHBB",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "11",
           "team": "FUTBOL CLUB MARTINENC B B",
           "teamId": "11346",
           "teamLogo": "/fecapa/images/logos_clubes/261_1.png",
@@ -18370,47 +18393,24 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "11",
-          "team": "UEH BARBERÀ B",
-          "teamId": "11573",
-          "teamLogo": "/fecapa/images/logos_clubes/233.png",
-          "played": "9",
-          "points": "6",
-          "gf": "22",
-          "ga": "68",
-          "difference": "-46",
-          "stats": {
-            "PTS": "6",
-            "PJ": "9",
-            "PG": "2",
-            "PE": "0",
-            "PP": "7",
-            "GF": "22",
-            "GC": "68",
-            "DIF": "-46"
-          },
-          "shortTeam": "EHBB",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
           "pos": "12",
           "team": "SE LA SALLE BONANOVA D",
           "teamId": "11838",
           "teamLogo": "/fecapa/images/logos_clubes/727.png",
-          "played": "9",
+          "played": "10",
           "points": "6",
-          "gf": "31",
-          "ga": "83",
-          "difference": "-52",
+          "gf": "35",
+          "ga": "91",
+          "difference": "-56",
           "stats": {
             "PTS": "6",
-            "PJ": "9",
+            "PJ": "10",
             "PG": "2",
             "PE": "0",
-            "PP": "7",
-            "GF": "31",
-            "GC": "83",
-            "DIF": "-52"
+            "PP": "8",
+            "GF": "35",
+            "GC": "91",
+            "DIF": "-56"
           },
           "shortTeam": "LSBD",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -39884,6 +39884,12 @@
     {
       "leagueId": "4779",
       "group": "2ª CATALANA GRUP B",
+      "team": "CP VILANOVA",
+      "shortTeam": "CPV"
+    },
+    {
+      "leagueId": "4779",
+      "group": "2ª CATALANA GRUP B",
       "team": "CLUB HOQUEI ARENYS DE MAR",
       "shortTeam": "CHAM"
     },
@@ -39898,12 +39904,6 @@
       "group": "2ª CATALANA GRUP B",
       "team": "CHP MCDONALD'S AMPOSTA",
       "shortTeam": "2A"
-    },
-    {
-      "leagueId": "4779",
-      "group": "2ª CATALANA GRUP B",
-      "team": "CP VILANOVA",
-      "shortTeam": "CPV"
     },
     {
       "leagueId": "4779",
@@ -43754,14 +43754,14 @@
     {
       "leagueId": "4790",
       "group": "ALEVÍ PLATA 3",
-      "team": "FUTBOL CLUB MARTINENC B B",
-      "shortTeam": "CMBB"
+      "team": "UEH BARBERÀ B",
+      "shortTeam": "EHBB"
     },
     {
       "leagueId": "4790",
       "group": "ALEVÍ PLATA 3",
-      "team": "UEH BARBERÀ B",
-      "shortTeam": "EHBB"
+      "team": "FUTBOL CLUB MARTINENC B B",
+      "shortTeam": "CMBB"
     },
     {
       "leagueId": "4790",
