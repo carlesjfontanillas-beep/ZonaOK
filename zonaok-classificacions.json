@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-11T17:55:45.787999+00:00",
+  "capturedAt": "2026-12-11T18:55:56.010185+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -24275,8 +24275,8 @@
       "category": "MINIFEM 2ª FASE",
       "competition": "MINIFEM 2ª FASE",
       "leagueId": "4808",
-      "capturedAt": "2026-12-04T05:12:30.278991+00:00",
-      "standingsAt": "2026-12-04T05:12:30.278991+00:00",
+      "capturedAt": "2026-12-11T18:55:56.010185+00:00",
+      "standingsAt": "2026-12-11T18:55:56.010185+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4808&vista=clasificaciones",
       "standings": [
         {
@@ -24377,6 +24377,30 @@
         },
         {
           "pos": "5",
+          "team": "CE NOIA FREIXENET",
+          "teamId": "12185",
+          "teamLogo": "/fecapa/images/logos_clubes/269.png",
+          "played": "4",
+          "points": "4",
+          "gf": "7",
+          "ga": "13",
+          "difference": "-6",
+          "stats": {
+            "PTS": "4",
+            "PJ": "4",
+            "PG": "1",
+            "PE": "1",
+            "PP": "2",
+            "GF": "7",
+            "GC": "13",
+            "DIF": "-6",
+            "SAN": "0"
+          },
+          "shortTeam": "NOIA",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "6",
           "team": "CLUB HOQUEI VILASSAR",
           "teamId": "11935",
           "teamLogo": "/fecapa/images/logos_clubes/303_1.png",
@@ -24400,7 +24424,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "6",
+          "pos": "7",
           "team": "ROTOTANK BIGUES I RIELLS",
           "teamId": "11501",
           "teamLogo": "/fecapa/images/logos_clubes/236.gif",
@@ -24421,30 +24445,6 @@
             "SAN": "0"
           },
           "shortTeam": "BIR",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "7",
-          "team": "CE NOIA FREIXENET",
-          "teamId": "12185",
-          "teamLogo": "/fecapa/images/logos_clubes/269.png",
-          "played": "3",
-          "points": "3",
-          "gf": "4",
-          "ga": "10",
-          "difference": "-6",
-          "stats": {
-            "PTS": "3",
-            "PJ": "3",
-            "PG": "1",
-            "PE": "0",
-            "PP": "2",
-            "GF": "4",
-            "GC": "10",
-            "DIF": "-6",
-            "SAN": "0"
-          },
-          "shortTeam": "NOIA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -24476,19 +24476,19 @@
           "team": "AUTO VIGATANA PATÍ VIC",
           "teamId": "12236",
           "teamLogo": "/fecapa/images/logos_clubes/692_2.png",
-          "played": "4",
-          "points": "0",
-          "gf": "3",
-          "ga": "15",
+          "played": "5",
+          "points": "1",
+          "gf": "6",
+          "ga": "18",
           "difference": "-12",
           "stats": {
-            "PTS": "0",
-            "PJ": "4",
+            "PTS": "1",
+            "PJ": "5",
             "PG": "0",
-            "PE": "0",
+            "PE": "1",
             "PP": "4",
-            "GF": "3",
-            "GC": "15",
+            "GF": "6",
+            "GC": "18",
             "DIF": "-12",
             "SAN": "0"
           },
@@ -45266,6 +45266,12 @@
     {
       "leagueId": "4808",
       "group": "MINIFEM 2ª FASE",
+      "team": "CE NOIA FREIXENET",
+      "shortTeam": "NOIA"
+    },
+    {
+      "leagueId": "4808",
+      "group": "MINIFEM 2ª FASE",
       "team": "CLUB HOQUEI VILASSAR",
       "shortTeam": "CHV"
     },
@@ -45274,12 +45280,6 @@
       "group": "MINIFEM 2ª FASE",
       "team": "ROTOTANK BIGUES I RIELLS",
       "shortTeam": "BIR"
-    },
-    {
-      "leagueId": "4808",
-      "group": "MINIFEM 2ª FASE",
-      "team": "CE NOIA FREIXENET",
-      "shortTeam": "NOIA"
     },
     {
       "leagueId": "4808",
