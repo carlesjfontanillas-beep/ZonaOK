@@ -1,8 +1,4 @@
-"""Bounded development-only bootstrap queue for official WS data.
-
-Never schedules production imports. Each successful task is persisted immediately
-locally, and the calling development workflow checkpoints after each block.
-"""
+"""Bounded WS recovery queue; production execution requires explicit workflow opt-in."""
 import argparse
 import asyncio
 import json
@@ -188,8 +184,8 @@ async def run(limit):
 
 if __name__ == "__main__":
     # Mandatory safety gate: this bootstrap is never a production scheduler.
-    if os.environ.get("GITHUB_REF") != "refs/heads/dev/ws-integration":
-        raise SystemExit("WS bootstrap requires dev/ws-integration")
+    if not (os.environ.get("GITHUB_REF") == "refs/heads/dev/ws-integration" or (os.environ.get("GITHUB_REF") == "refs/heads/main" and os.environ.get("WS_RECOVERY_ENABLED") == "1")):
+        raise SystemExit("WS recovery requires an authorized branch and workflow")
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit",type=int,default=5,choices=range(1,9))
     args = parser.parse_args()
