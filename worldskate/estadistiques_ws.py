@@ -20,20 +20,20 @@ JS_SCORERS=r"""({league,season})=>{
  };
  const int=v=>/^\d+$/.test(v)?Number(v):null;
  const dec=v=>/^\d+(?:[.,]\d+)?$/.test(v)?Number(v.replace(',','.')):null;
- const ratio=v=>{const m=v.match(/^(\d+)\s*\/\s*(\d+)$/);return m&&+m[1]<=+m[2]?{scored:+m[1],attempts:+m[2]}:null;};
+ const ratio=v=>{const m=String(v??'').match(/^(\d+)\s*\/\s*(\d+)$/);return m&&+m[1]<=+m[2]?{scored:+m[1],attempts:+m[2]}:null;};
  for(const row of tb.querySelectorAll('tbody tr')){
    if(!vis(row))continue;
-   if(row.cells.length!==headers.length||[...row.cells].some(c=>c.colSpan!==1||c.rowSpan!==1)){result.invalid++;continue;}
+   if(row.cells.length!==headers.length||[...row.cells].some(c=>c.colSpan!==1||c.rowSpan!==1)){if(!t(row)&&!row.querySelector('a[href]'))continue;result.invalid++;result.rejected.push({reason:'row-shape',cells:row.cells.length,text:t(row).slice(0,160)});continue;}
    const c=k=>row.cells[idx(k)],raw=Object.fromEntries(headers.map(k=>[k,t(c(k))]));
    const pa=c('JUGADOR').querySelector('a.sidgad-player-link[href]'),ta=c('EQUIPO').querySelector('a.sidgad-team-link[href]');
    const playerId=urlId(pa,'jugador'),teamId=urlId(ta,'equipo');
    const rank=int(raw.RK),played=int(raw.PJ),goals=int(raw.G);
-   const empty=v=>/^(?:|[-–—])$/.test(v);
+   const empty=v=>/^(?:|[-–—])$/.test(String(v??''));
    const inactive=(played===0||empty(raw.PJ))&&(goals===0||empty(raw.G));
    // WSE may render a blank, unlinked table row for a roster player with no appearances.
    // It carries no official statistics, so ignore it without treating the whole ranking as partial.
    const noActivity=k=>empty(raw[k])||/^(?:0|0[.,]0+|0\/0)$/.test(raw[k]);
-   const unplayedPlaceholder=!playerId&&!teamId&&!t(pa)&&inactive&&empty(raw.RK)&&['G/PJ','AS','FD','FD%','PE','PE%','AZ','RJ'].every(noActivity);
+   const unplayedPlaceholder=!playerId&&!teamId&&!t(pa)&&inactive&&empty(raw.RK)&&['G/PJ','AS','FD','FD%','PE','PE%','AZ','RJ'].filter(k=>headers.includes(k)).every(noActivity);
    if(unplayedPlaceholder){result.inactiveRows++;continue;}
    if(!playerId||!teamId||!t(pa)||(!inactive&&(!rank||played===null||goals===null))||(!empty(raw.PJ)&&played===null)||(!empty(raw.G)&&goals===null)){
      result.invalid++;result.rejected.push({playerId,teamId,rank:raw.RK,played:raw.PJ,goals:raw.G,reason:'identity-or-numeric-fields'});continue;
@@ -42,7 +42,7 @@ JS_SCORERS=r"""({league,season})=>{
    const key=playerId+':'+teamId;
    if(seen.has(key)){result.duplicates++;continue;}seen.add(key);
    const item={playerId,teamId,leagueId:String(league),name:t(pa),shortTeam:t(ta),rank,played,goals,goalsPerGame:dec(raw['G/PJ']),assists:int(raw.AS),directFreeHits:ratio(raw.FD),directFreeHitPct:dec(raw['FD%']),penalties:ratio(raw.PE),penaltyPct:dec(raw['PE%']),blueCards:int(raw.AZ),redCards:int(raw.RJ),rawFields:Object.fromEntries(headers.filter(k=>!['JUGADOR','EQUIPO'].includes(k)).map(k=>[k,raw[k]]))};
-   try{const src=ta.querySelector('img[src]')?.getAttribute('src');const u=new URL(src||'',document.baseURI);if(u.protocol==='https:'&&u.hostname==='sidgad.cloud'&&/^\/rfep\/images\/logos_clubes\/[a-z0-9][a-z0-9_-]*\.(?:png|gif)$/i.test(u.pathname))item.teamLogo=u.href;}catch{}
+   try{const src=ta.querySelector('img[src]')?.getAttribute('src');const u=new URL(src||'',document.baseURI);if(u.protocol==='https:'&&u.hostname==='sidgad.cloud'&&/^\/worldskate\/images\/logos_clubes\/[a-z0-9][a-z0-9_-]*\.(?:png|gif|jpe?g|webp|svg)$/i.test(u.pathname))item.teamLogo=u.href;}catch{}
    result.rows.push(item);
  }
  result.validated=!!result.rows.length&&!result.invalid&&!result.duplicates;
