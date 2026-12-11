@@ -499859,7 +499859,7 @@
     "4781|153204": {
       "status": "pending",
       "fingerprint": "[10,0,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153204\"]",
-      "checkedAt": "2026-12-11T19:22:59.058069+00:00",
+      "checkedAt": "2026-12-11T19:29:26.183899+00:00",
       "statsAttemptRevision": 4,
       "partial": false,
       "incompleteReason": "summary_empty"
@@ -500294,6 +500294,91 @@
           {
             "period": "TOTAL",
             "score": "5-1",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4786|151896": {
+      "status": "verified",
+      "fingerprint": "[20,0,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=151896\"]",
+      "checkedAt": "2026-12-11T19:29:26.183859+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "20",
+            "away": "0"
+          },
+          "FALTES": {
+            "home": "5",
+            "away": "8"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 5,
+          "away": 8
+        },
+        "header": {
+          "competition": "INFANTIL OR 1",
+          "season": "2026/2027",
+          "venue": "CAMPUS DE MUNDET UB",
+          "dateTime": "11/12/2026 - 19:00",
+          "round": "JORNADA 11",
+          "referee1": "INGLES LORENZO, JAN"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "PERARNAU RIERA, ORIOL"
+            },
+            {
+              "role": "2n entrenador",
+              "name": "MIR GARCIA, DIEGO EDGARDO"
+            },
+            {
+              "role": "Delegat",
+              "name": "RUIZ RUIZ, MARTA"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "RECASENS LAPEIRA, CRISTINA"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "VERA DURAN, ANGEL DAMIAN"
+            },
+            {
+              "role": "Delegat",
+              "name": "VÁZQUEZ RUIZ, DIEGO"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "GOMBAU BERTOMEU, VERÒNICA"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "20-0",
             "fouls": "0-0"
           }
         ],
