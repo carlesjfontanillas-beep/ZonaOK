@@ -34,3 +34,5 @@ jobs:
         run: python -c "from playwright.sync_api import sync_playwright; p=sync_playwright().start(); b=p.webkit.launch(); print(b.version); b.close(); p.stop()"
       - name: Suite completa de regressió
         run: python -m unittest discover -s tests -p 'test_*.py' -v
+
+# Revalidate after migration of checkout and setup-python in repository workflows.
