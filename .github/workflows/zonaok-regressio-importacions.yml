@@ -10,7 +10,7 @@ permissions:
 jobs:
   regressio:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -27,3 +27,10 @@ jobs:
           python -m unittest discover -s tests -p 'test_nocturn.py' -v
           python -m unittest discover -s tests -p 'test_live_finals.py' -v
           python -m unittest discover -s tests -p 'test_standings_blocks.py' -v
+      - name: Instal·lació real de WebKit
+        timeout-minutes: 5
+        run: python -m playwright install --with-deps webkit
+      - name: Comprovar arrencada WebKit
+        run: python -c "from playwright.sync_api import sync_playwright; p=sync_playwright().start(); b=p.webkit.launch(); print(b.version); b.close(); p.stop()"
+      - name: Suite completa de regressió
+        run: python -m unittest discover -s tests -p 'test_*.py' -v
