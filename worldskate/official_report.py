@@ -5,12 +5,12 @@ from lectors import incident_id, incident_norm
 
 OFFICIAL_TABLES=r"""() => {
  const vis=e=>!!e&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden';
- const modal=[...document.querySelectorAll('.sidgad-match-modal')].filter(vis);
+ const modal=[...document.querySelectorAll('.sidgad-acta-grid')].filter(e=>/OFFICIAL MATCH REPORT ROLLER HOCKEY/i.test(e.textContent||''));
  if(modal.length!==1)return [];
- const txt=e=>String(e?.innerText||'').trim();
+ const txt=e=>String(e?.textContent||'').trim();
  const norm=s=>String(s||'').normalize('NFD').replace(/\p{M}/gu,'').replace(/\s+/g,' ').toUpperCase().trim();
- const root=modal[0], title=/^OFFICIAL MATCH REPORT ROLLER HOCKEY/i;
- const titleCells=[...root.querySelectorAll('td,th')].filter(c=>vis(c)&&!c.querySelector('table')&&title.test(txt(c)));
+ const root=modal[0].parentElement, title=/^OFFICIAL MATCH REPORT ROLLER HOCKEY/i;
+ const titleCells=[...root.querySelectorAll('td,th')].filter(c=>!c.querySelector('table')&&title.test(txt(c)));
  if(!titleCells.length)return [];
  // Some official sheets use a header table followed by independent team tables.
  // Walk up to the nearest visible section with the official title and both teams.
@@ -22,7 +22,7 @@ OFFICIAL_TABLES=r"""() => {
  }
  // Read leaf rows in document order; avoid counting wrapper cells that contain
  // other tables and duplicate all their player rows.
- const rows=[...section.querySelectorAll('tr')].filter(r=>vis(r)&&[...r.cells].length&&![...r.cells].some(c=>c.querySelector('table')));
+ const rows=[...section.querySelectorAll('tr')].filter(r=>[...r.cells].length&&![...r.cells].some(c=>c.querySelector('table')));
  return rows.length?[rows.map(r=>[...r.cells].map(c=>({text:txt(c),colspan:c.colSpan||1,rowspan:c.rowSpan||1})))]:[];
 }"""
 
