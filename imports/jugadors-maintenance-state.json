@@ -499859,7 +499859,7 @@
     "4781|153204": {
       "status": "pending",
       "fingerprint": "[10,0,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153204\"]",
-      "checkedAt": "2026-12-11T19:15:43.667195+00:00",
+      "checkedAt": "2026-12-11T19:22:59.058069+00:00",
       "statsAttemptRevision": 4,
       "partial": false,
       "incompleteReason": "summary_empty"
@@ -500063,6 +500063,237 @@
           {
             "period": "TOTAL",
             "score": "3-3",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4821|161501": {
+      "status": "verified",
+      "fingerprint": "[1,4,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4821&vista=calendar&partido=161501\"]",
+      "checkedAt": "2026-12-11T19:22:59.058029+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "1",
+            "away": "4"
+          },
+          "FALTES": {
+            "home": "0",
+            "away": "0"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 0,
+          "away": 0
+        },
+        "header": {
+          "competition": "TARRAGONA PREBENJAMI BRONZE",
+          "season": "2026/2027",
+          "venue": "PISTA POLIESPORTIVA DEL VILAR",
+          "dateTime": "11/12/2026 - 18:50",
+          "round": "JORNADA 9",
+          "referee1": "TORNÉ MEDARDE, CARLES"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "MASGORET MONTCUSÍ, ALBERT"
+            },
+            {
+              "role": "2n entrenador",
+              "name": "SELVA CRISTIA, JOSEP MARIA"
+            },
+            {
+              "role": "Delegat",
+              "name": "SALCEDO MONTCUSÍ, ROGER"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "FERRER MIRO, JORDI"
+            },
+            {
+              "role": "Delegat",
+              "name": "OLANO POZO, JON"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "ROMERA MEDINA, ALEIX"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "1-4",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4811|154735": {
+      "status": "verified",
+      "fingerprint": "[4,7,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4811&vista=calendar&partido=154735\"]",
+      "checkedAt": "2026-12-11T19:22:19.010013+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "4",
+            "away": "7"
+          },
+          "FALTES": {
+            "home": "2",
+            "away": "1"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 2,
+          "away": 1
+        },
+        "header": {
+          "competition": "BCN BENJAMÍ PLATA 1",
+          "season": "2026/2027",
+          "venue": "COL·LEGI JESÚS, MARIA, I JOSEP",
+          "dateTime": "11/12/2026 - 19:00",
+          "round": "JORNADA 9",
+          "referee1": "MILLANES CAMPOREALE, MARC"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "VAN DEN CAMP CORS, ALEX"
+            },
+            {
+              "role": "Delegat",
+              "name": "PRADES ALMOLDA, DANIEL"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "ESCUTÉ SOLER, OSCAR"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "ESTRELLA CARDONA, VICTOR"
+            },
+            {
+              "role": "Delegat",
+              "name": "SECO FEIXO, ALBERTO"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "4-7",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4789|153110": {
+      "status": "verified",
+      "fingerprint": "[5,1,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=153110\"]",
+      "checkedAt": "2026-12-11T19:22:19.003683+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "5",
+            "away": "1"
+          },
+          "FALTES": {
+            "home": "5",
+            "away": "9"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "1"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 5,
+          "away": 9
+        },
+        "header": {
+          "competition": "ALEVÍ OR 1",
+          "season": "2026/2027",
+          "venue": "CH MATARO",
+          "dateTime": "11/12/2026 - 18:30",
+          "round": "JORNADA 11",
+          "referee1": "CATARINEU BERTRAN, ANIOL"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "CASTELLSAGUER SERRA, ALEIX"
+            },
+            {
+              "role": "Delegat",
+              "name": "CORTÉS GARCIA, MARIA ISABEL"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "FIGUEROA PAVEZ, ROBERTO"
+            },
+            {
+              "role": "Delegat",
+              "name": "SALAD GARCIA VINUESA, RAÜL"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "5-1",
             "fouls": "0-0"
           }
         ],

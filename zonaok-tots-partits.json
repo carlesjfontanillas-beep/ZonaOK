@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-11T19:20:03Z",
+  "updatedAt": "2026-12-11T19:24:06Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-11T08:25:10Z",
@@ -163383,16 +163383,16 @@
       "venue": "CH MATARO",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "153110",
+      "leagueId": "4789",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=153110",
       "status": "FINAL",
       "round": "",
       "homeScore": 5,
       "awayScore": 1,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-11T19:20:02Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-11T19:22:19.003683+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-11T19:20:02Z",
       "lastAgendaAt": "2026-12-02T06:29:29Z",
       "agendaScheduleChange": {
@@ -163402,7 +163402,9 @@
         "proof": "unique-season-pair"
       },
       "finalDetectedAt": "2026-12-11T19:20:02Z",
-      "lastDirecteAt": "2026-12-11T19:20:02Z"
+      "lastDirecteAt": "2026-12-11T19:20:02Z",
+      "actaCheckedAt": "2026-12-11T19:22:19.003683+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-12-11",
@@ -163447,9 +163449,9 @@
       "venue": "PISTA POLIESPORTIVA DEL VILAR",
       "homeLogo": "",
       "awayLogo": "",
-      "leagueId": "",
-      "matchId": "",
-      "actaUrl": "",
+      "leagueId": "4821",
+      "matchId": "161501",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4821&vista=calendar&partido=161501",
       "status": "FINAL",
       "lastAgendaAt": "2026-12-11T08:25:10Z",
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
@@ -163460,10 +163462,12 @@
         "proof": "unique-season-pair"
       },
       "finalDetectedAt": "2026-12-11T19:20:02Z",
-      "scoreSource": "En directe",
-      "scoreUpdatedAt": "2026-12-11T19:20:02Z",
+      "scoreSource": "FECAPA:acta_oficial",
+      "scoreUpdatedAt": "2026-12-11T19:22:59.058029+00:00",
       "directeUpdatedAt": "2026-12-11T19:20:02Z",
-      "lastDirecteAt": "2026-12-11T19:20:02Z"
+      "lastDirecteAt": "2026-12-11T19:20:02Z",
+      "actaCheckedAt": "2026-12-11T19:22:59.058029+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-12-11",
@@ -163474,16 +163478,16 @@
       "venue": "COL·LEGI JESÚS, MARIA, I JOSEP",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "154735",
+      "leagueId": "4811",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4811&vista=calendar&partido=154735",
       "status": "FINAL",
       "round": "",
       "homeScore": 4,
       "awayScore": 7,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-11T19:20:02Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-11T19:22:19.010013+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-11T19:20:02Z",
       "lastAgendaAt": "2026-12-03T08:05:02Z",
       "agendaScheduleChange": {
@@ -163493,7 +163497,9 @@
         "proof": "unique-season-pair"
       },
       "finalDetectedAt": "2026-12-11T19:20:02Z",
-      "lastDirecteAt": "2026-12-11T19:20:02Z"
+      "lastDirecteAt": "2026-12-11T19:20:02Z",
+      "actaCheckedAt": "2026-12-11T19:22:19.010013+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-12-11",
@@ -288412,8 +288418,8 @@
   "stats": {
     "total": 12251,
     "withScores": 6690,
-    "withActaLinks": 6606,
-    "verifiedActes": 6514
+    "withActaLinks": 6609,
+    "verifiedActes": 6517
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
