@@ -29,18 +29,6 @@ jobs:
         run: |
           pip install 'playwright>=1.55,<2'
           python -m playwright install --with-deps webkit
-      - name: Validate two official player profiles
-        continue-on-error: true
-        run: |
-          rc=0
-          python worldskate/profile_capture.py --league 339 --team 1170 --player 2501 || rc=1
-          python worldskate/profile_capture.py --league 339 --team 1171 --player 9276 || rc=1
-          exit "$rc"
-      - name: Capture current official video links
-        continue-on-error: true
-        run: python worldskate/capture.py --kind calendar
-      - name: Apply direct links and official channel fallback
-        run: python worldskate/video_links.py
       - name: Run bounded blocks and checkpoint after each
         run: |
           set -euo pipefail
