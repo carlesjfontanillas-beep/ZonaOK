@@ -499859,7 +499859,7 @@
     "4781|153204": {
       "status": "pending",
       "fingerprint": "[10,0,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153204\"]",
-      "checkedAt": "2026-12-11T21:20:05.475713+00:00",
+      "checkedAt": "2026-12-11T21:27:57.869392+00:00",
       "statsAttemptRevision": 4,
       "partial": false,
       "incompleteReason": "summary_empty"
@@ -501125,6 +501125,314 @@
           {
             "period": "TOTAL",
             "score": "3-0",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4785|150453": {
+      "status": "verified",
+      "fingerprint": "[4,4,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar&partido=150453\"]",
+      "checkedAt": "2026-12-11T21:27:03.307427+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "4",
+            "away": "4"
+          },
+          "FALTES": {
+            "home": "4",
+            "away": "5"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 4,
+          "away": 5
+        },
+        "header": {
+          "competition": "JUVENIL PLATA 2",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ MUNICIPAL PUJOLET",
+          "dateTime": "11/12/2026 - 21:00",
+          "round": "JORNADA 12",
+          "referee1": "MUÑOZ NOVELLAS, MARC"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "MARSINYACH ENRI, ERIC"
+            },
+            {
+              "role": "Delegat",
+              "name": "PINO VALENCIA, OSCAR"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "CRISTÓBAL BRAVO, SERGIO"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "CASES SIMMONS, MARC"
+            },
+            {
+              "role": "Delegat",
+              "name": "REDONDO CARPIO, Mª ISABEL"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "PALLÁS ORELLANA, JOSÉ"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "4-4",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4782|151059": {
+      "status": "verified",
+      "fingerprint": "[7,4,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=calendar&partido=151059\"]",
+      "checkedAt": "2026-12-11T21:27:03.295708+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "7",
+            "away": "4"
+          },
+          "FALTES": {
+            "home": "11",
+            "away": "20"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "1"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 11,
+          "away": 20
+        },
+        "header": {
+          "competition": "JÚNIOR OR 3",
+          "season": "2026/2027",
+          "venue": "PAVELLO SHUM",
+          "dateTime": "11/12/2026 - 20:30",
+          "round": "JORNADA 11",
+          "referee1": "GARRIGA MAS, ORIOL"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "PUIGALRÀS BUSQUETS, ELOI"
+            },
+            {
+              "role": "Delegat",
+              "name": "BANCELLS CHAVALES, ALEIX"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "CAMPOS LOPEZ, EDGAR"
+            },
+            {
+              "role": "Delegat",
+              "name": "GARCIA SALAZAR, MÓNICA"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "LLOP CHARLEZ, JAIME"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "7-4",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4782|151009": {
+      "status": "verified",
+      "fingerprint": "[7,3,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=calendar&partido=151009\"]",
+      "checkedAt": "2026-12-11T21:26:54.562846+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "7",
+            "away": "3"
+          },
+          "FALTES": {
+            "home": "7",
+            "away": "9"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 7,
+          "away": 9
+        },
+        "header": {
+          "competition": "JÚNIOR OR 2",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ ESPORTIU MUNICIPAL ST CUGAT",
+          "dateTime": "11/12/2026 - 20:45",
+          "round": "JORNADA 13",
+          "referee1": "BARBA GÓMEZ-ÁLVAREZ, ALBERT"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "GONZALEZ RAFEGAS, OSCAR"
+            },
+            {
+              "role": "Delegat",
+              "name": "GARCIA FERRI, VANESSA"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "ORTIZ CODINA, FRANCESC"
+            },
+            {
+              "role": "Delegat",
+              "name": "CASES HERVAS, JOSEP XAVIER"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "7-3",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4781|153212": {
+      "status": "verified",
+      "fingerprint": "[1,4,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153212\"]",
+      "checkedAt": "2026-12-11T21:26:54.554198+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "1",
+            "away": "4"
+          },
+          "FALTES": {
+            "home": "8",
+            "away": "7"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "2"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 8,
+          "away": 7
+        },
+        "header": {
+          "competition": "3ª CATALANA GRUP A",
+          "season": "2026/2027",
+          "venue": "BADALONA",
+          "dateTime": "11/12/2026 - 20:45",
+          "round": "JORNADA 12",
+          "referee1": "BLAT GUIMERÀ, MANEL"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "ESCUDERO GARCIA, MANEL"
+            },
+            {
+              "role": "Delegat",
+              "name": "SOLER GARCIA, CARLOS"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "RAMIREZ CAMPS, DAVID"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "HUGAS DOMINGO, JOAQUIM"
+            },
+            {
+              "role": "Delegat",
+              "name": "CASTELLS VILADEVALL, JOAN"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "1-4",
             "fouls": "0-0"
           }
         ],
