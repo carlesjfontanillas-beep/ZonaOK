@@ -104,6 +104,22 @@ class DurablePushTests(unittest.TestCase):
         self.assertEqual(report["outboxExpired"], 1)
         self.assertEqual(store.state["items"][A]["status"], "expired")
 
+    def test_three_hour_expiry_keeps_newer_rows_in_the_queue(self):
+        store = MemoryStore("hc-events")
+        with patch.object(q, "now_iso", return_value="2026-12-11T08:00:00+00:00"):
+            store.add(events(A))
+        with patch.object(q, "now_iso", return_value="2026-12-11T08:01:00+00:00"):
+            store.add(events(B))
+        with patch.object(q, "now_iso", return_value="2026-12-11T11:00:00+00:00"):
+            store.add(events())
+
+        self.assertEqual(q.pending_ids(store.state), [B])
+        self.assertEqual(store.state["items"][A]["status"], "expired")
+        with patch.object(q, "now_iso", return_value="2026-12-11T11:01:00+00:00"):
+            store.add(events(A))
+        self.assertEqual(q.pending_ids(store.state), [])
+        self.assertEqual(store.state["items"][A]["status"], "expired")
+
     def test_event_outside_worker_window_does_not_block_fresh_event(self):
         store = MemoryStore("hc-events")
 

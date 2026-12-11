@@ -23,7 +23,7 @@ SCHEMA = "zonaok-push-outbox-v1"
 SEASON = "2026/2027"
 LANES = ("hc-events", "he-events", "hc-incidents", "he-incidents")
 ID = re.compile(r"[0-9a-f]{64}")
-NOTIFICATION_TTL = timedelta(hours=6)
+NOTIFICATION_TTL = timedelta(hours=3)
 HISTORY_TTL = timedelta(days=7)
 MAX_BYTES = 850000
 

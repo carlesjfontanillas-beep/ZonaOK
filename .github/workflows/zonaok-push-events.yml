@@ -71,10 +71,14 @@ jobs:
           PYTHONPATH: scripts
         run: |
           python - <<'PY'
-          from zonaok_push_outbox import GitStore, LANES, counts, now_iso
+          from zonaok_push_outbox import GitStore, LANES, add_records, counts, now_iso
+          at = now_iso()
+          def verify(state):
+              state.setdefault("storageVerifiedAt", at)
+              add_records(state, {}, at)
           for lane in LANES:
               store = GitStore(lane)
-              state = store.mutate(lambda d: d.setdefault("storageVerifiedAt", now_iso()))
+              state = store.mutate(verify)
               observed, _ = store.load()
               assert observed.get("storageVerifiedAt")
               print(lane, counts(observed), "storage verified", flush=True)
@@ -270,6 +274,19 @@ jobs:
           else
             python scripts/zonaok_push_rfep.py gate --agenda esp/agenda.json
           fi
+      - name: Caducar avisos pendents HC i HE fora de la finestra de partits
+        if: ${{ github.event_name == 'schedule' && steps.gate.outputs.run == 'false' && steps.gate_he.outputs.run == 'false' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: scripts
+        run: |
+          python - <<'PY'
+          from zonaok_push_outbox import GitStore, LANES, add_records, counts, now_iso
+          at = now_iso()
+          for lane in LANES:
+              state = GitStore(lane).mutate(lambda queue: add_records(queue, {}, at))
+              print(lane, counts(state), flush=True)
+          PY
   avisos:
     env:
       GH_TOKEN: ${{ github.token }}
