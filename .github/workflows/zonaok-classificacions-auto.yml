@@ -114,7 +114,7 @@ jobs:
           PY
 
       - name: Instal·lar navegador Safari / WebKit
-        timeout-minutes: 3
+        timeout-minutes: 5
         if: ${{ steps.schedule_gate.outputs.run == 'true' }}
         shell: bash
         run: |
