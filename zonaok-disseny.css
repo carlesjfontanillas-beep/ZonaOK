@@ -131,6 +131,7 @@ body main.app > .mast.zok-fed-preview .zok-fed-switch{margin-inline:3px 4px;gap:
 /* HC / HE: color de procedència independent del fons de favorits i dels resultats. */
 [data-zok-federation="HC"]{--zok-fed-color:#29a9df}
 [data-zok-federation="HE"]{--zok-fed-color:#e59b36}
+[data-zok-federation="WS"]{--zok-fed-color:#42c9a5}
 .zok-fed-edge[data-zok-federation]{border-left:5px solid var(--zok-fed-color)!important;box-sizing:border-box}
 .zok-fed-label[data-zok-federation]{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 auto;min-width:24px;box-sizing:border-box;vertical-align:middle;border-radius:4px;padding:3px 4px;background:var(--zok-fed-color)!important;color:#102b40!important;font:inherit;font-size:10px!important;font-weight:850!important;line-height:1!important;letter-spacing:0;white-space:nowrap;position:relative;text-transform:uppercase}
 .match[data-zok-federation] .match-top .pill{min-width:0;overflow:hidden;text-overflow:ellipsis}
