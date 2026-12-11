@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-11T21:03:56Z",
+  "publishedAt": "2026-12-11T21:12:15Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "resultats-7dies",
   "agendaCount": 12251,
@@ -7108,6 +7108,30 @@
     },
     {
       "iso": "2026-12-11",
+      "time": "20:30",
+      "competition": "2ª CATALANA GRUP B",
+      "home": "CP VILANOVA",
+      "away": "CLUB HOQUEI ARENYS DE MAR",
+      "venue": "PAVELLÓ DE LES CASERNES",
+      "homeLogo": "",
+      "awayLogo": "",
+      "matchId": "",
+      "leagueId": "",
+      "actaUrl": "",
+      "status": "FINAL",
+      "round": "",
+      "homeScore": 3,
+      "awayScore": 2,
+      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "scoreUpdatedAt": "2026-12-11T21:12:14Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-11T21:12:14Z",
+      "lastAgendaAt": "2026-11-27T06:12:13Z",
+      "finalDetectedAt": "2026-12-11T21:12:14Z",
+      "lastDirecteAt": "2026-12-11T21:12:14Z"
+    },
+    {
+      "iso": "2026-12-11",
       "time": "20:40",
       "competition": "3ª CATALANA GRUP F",
       "home": "SFERIC",
@@ -7123,12 +7147,12 @@
       "homeScore": 3,
       "awayScore": 0,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-11T21:03:55Z",
+      "scoreUpdatedAt": "2026-12-11T21:12:14Z",
       "scoreSource": "En directe",
-      "directeUpdatedAt": "2026-12-11T21:03:55Z",
+      "directeUpdatedAt": "2026-12-11T21:12:14Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-11T21:03:55Z",
-      "lastDirecteAt": "2026-12-11T21:03:55Z"
+      "lastDirecteAt": "2026-12-11T21:12:14Z"
     },
     {
       "iso": "2026-12-11",
@@ -7147,9 +7171,9 @@
       "homeScore": 4,
       "awayScore": 2,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-11T21:03:55Z",
+      "scoreUpdatedAt": "2026-12-11T21:12:14Z",
       "scoreSource": "En directe",
-      "directeUpdatedAt": "2026-12-11T21:03:55Z",
+      "directeUpdatedAt": "2026-12-11T21:12:14Z",
       "lastAgendaAt": "2026-12-02T06:29:29Z",
       "agendaScheduleChange": {
         "previousIso": "2026-12-05",
@@ -7158,7 +7182,37 @@
         "proof": "unique-season-pair"
       },
       "finalDetectedAt": "2026-12-11T21:03:55Z",
-      "lastDirecteAt": "2026-12-11T21:03:55Z"
+      "lastDirecteAt": "2026-12-11T21:12:14Z"
+    },
+    {
+      "iso": "2026-12-11",
+      "time": "21:00",
+      "competition": "ALEVÍ PLATA 3",
+      "home": "SE LA SALLE BONANOVA D",
+      "away": "UEH BARBERÀ B",
+      "venue": "LA SALLE",
+      "homeLogo": "",
+      "awayLogo": "",
+      "matchId": "",
+      "leagueId": "",
+      "actaUrl": "",
+      "status": "FINAL",
+      "round": "",
+      "homeScore": 4,
+      "awayScore": 8,
+      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "scoreUpdatedAt": "2026-12-11T21:12:14Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-11T21:12:14Z",
+      "lastAgendaAt": "2026-12-02T06:29:29Z",
+      "agendaScheduleChange": {
+        "previousIso": "2026-11-14",
+        "previousTime": "17:30",
+        "capturedAt": "2026-12-02T06:29:29Z",
+        "proof": "unique-season-pair"
+      },
+      "finalDetectedAt": "2026-12-11T21:12:14Z",
+      "lastDirecteAt": "2026-12-11T21:12:14Z"
     }
   ]
 }
