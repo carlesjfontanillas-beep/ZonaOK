@@ -30,7 +30,7 @@ jobs:
         run: |
           pip install 'playwright>=1.55,<2'
           python -m playwright install --with-deps webkit
-      - name: Capture first official datasets without production writes
+      - name: Capture corrected knockout calendars without production writes
         if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ws-capture-once]')
         run: python worldskate/capture.py --kind calendar --league 351 --league 352
       - name: Save diagnostic data
