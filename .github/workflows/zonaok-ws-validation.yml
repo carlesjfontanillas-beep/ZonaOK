@@ -1,0 +1,43 @@
+name: "ZonaOK - WS Validacio"
+on:
+  push:
+    branches: ['dev/ws-integration']
+    paths: ['worldskate/**', 'ws/**', '.github/workflows/zonaok-ws-validation.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: zonaok-ws-validation
+  cancel-in-progress: false
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/dev/ws-integration'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Validate Python and local data structure
+        run: |
+          python -m compileall -q worldskate
+          python worldskate/bootstrap.py init
+          python worldskate/bootstrap.py window
+          python -m unittest discover -s worldskate -p 'test_*.py' -v
+      - name: Install WebKit (manual capture only)
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          pip install 'playwright>=1.55,<2'
+          python -m playwright install --with-deps webkit
+      - name: Capture first official datasets without production writes
+        if: github.event_name == 'workflow_dispatch'
+        run: python worldskate/capture.py --kind calendar --kind standings --kind teams --kind stats
+      - name: Save diagnostic data
+        if: always() && github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v6
+        with:
+          name: zonaok-ws-staging
+          path: ws-staging/
+          if-no-files-found: warn
+          retention-days: 7
