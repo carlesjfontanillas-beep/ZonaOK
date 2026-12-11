@@ -47,8 +47,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh run download 48793217670 -n zonaok-ws-staging -D ws-staging/previous
+      - name: Recover verified final probe
+        if: contains(github.event.head_commit.message, '[ws-locale-probe]')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 48793217670 -n zonaok-ws-staging -D ws-staging/final-probe
+          python worldskate/consolidate_finals.py
       - name: Install WebKit (manual capture only)
-        if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ws-capture-once]') || contains(github.event.head_commit.message, '[ws-next-block]')
+        if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ws-capture-once]') || contains(github.event.head_commit.message, '[ws-next-block]') || contains(github.event.head_commit.message, '[ws-locale-probe]')
         run: |
           pip install 'playwright>=1.55,<2'
           python -m playwright install --with-deps webkit
@@ -90,8 +97,31 @@ jobs:
             git push origin HEAD:dev/ws-integration
           fi
           exit "$rc"
+      - name: Test localized standings and stats on one league
+        if: contains(github.event.head_commit.message, '[ws-locale-probe]')
+        run: |
+          rc=0
+          python worldskate/capture.py --kind standings --league 339 || rc=1
+          python worldskate/capture.py --kind stats --league 339 || rc=1
+          python worldskate/capture.py --kind roster --league 339 --team 1170 || rc=1
+          exit "$rc"
+      - name: Preserve verified final and localized datasets
+        if: always() && contains(github.event.head_commit.message, '[ws-locale-probe]') && !cancelled()
+        run: |
+          set +e
+          python worldskate/consolidate_blocks.py
+          rc=$?
+          set -e
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add ws/resultats.json ws/equips.json ws/classificacions.json ws/estadistiques.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'WS: persist verified finals and localized blocks'
+            git push origin HEAD:dev/ws-integration
+          fi
+          exit "$rc"
       - name: Save diagnostic data
-        if: always() && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ws-capture-once]') || contains(github.event.head_commit.message, '[ws-next-block]'))
+        if: always() && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ws-capture-once]') || contains(github.event.head_commit.message, '[ws-next-block]') || contains(github.event.head_commit.message, '[ws-locale-probe]'))
         uses: actions/upload-artifact@v6
         with:
           name: zonaok-ws-staging
