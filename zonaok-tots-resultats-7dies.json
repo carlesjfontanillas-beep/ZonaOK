@@ -1,10 +1,10 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-11T01:22:47Z",
+  "publishedAt": "2026-12-11T08:25:13Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "resultats-7dies",
-  "agendaCount": 12232,
+  "agendaCount": 12251,
   "rows": [
     {
       "iso": "2026-12-04",
@@ -5233,6 +5233,37 @@
     {
       "iso": "2026-12-06",
       "time": "11:00",
+      "competition": "3ª CATALANA GRUP A",
+      "home": "CH RIPOLLET",
+      "away": "SANT JOSEP DE BADALONA",
+      "venue": "PAVELLÓ RIPOLLET",
+      "homeLogo": "",
+      "awayLogo": "",
+      "matchId": "",
+      "leagueId": "",
+      "actaUrl": "",
+      "status": "FINAL",
+      "round": "",
+      "homeScore": 10,
+      "awayScore": 0,
+      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "scoreUpdatedAt": "2026-12-11T08:25:10Z",
+      "scoreSource": "Agenda",
+      "directeUpdatedAt": "2026-12-06T16:26:04Z",
+      "lastAgendaAt": "2026-12-11T08:25:10Z",
+      "agendaScheduleChange": {
+        "previousIso": "2026-12-06",
+        "previousTime": "11:15",
+        "capturedAt": "2026-12-03T08:05:02Z",
+        "proof": "unique-season-pair"
+      },
+      "lastDirecteAt": "2026-12-06T16:26:04Z",
+      "finalDetectedAt": "2026-12-11T08:25:10Z",
+      "agendaRecoveredAt": "2026-12-11T08:25:10Z"
+    },
+    {
+      "iso": "2026-12-06",
+      "time": "11:00",
       "competition": "INFANTIL OR 1",
       "home": "CH PALAFRUGELL A",
       "away": "GENERALI HC PALAU A",
@@ -6710,6 +6741,36 @@
       "lastDirecteAt": "2026-12-10T22:02:37Z",
       "actaState": "available",
       "actaCheckedAt": "2026-12-10T22:06:11.632417+00:00"
+    },
+    {
+      "iso": "2026-12-10",
+      "time": "22:20",
+      "competition": "LCV GRUP A",
+      "home": "HOQUEI PATINS TONA",
+      "away": "VICIO PHC SANT CUGAT A",
+      "venue": "PAVELLÓ MUNICIPAL DE TONA",
+      "homeLogo": "",
+      "awayLogo": "",
+      "matchId": "",
+      "leagueId": "",
+      "actaUrl": "",
+      "status": "FINAL",
+      "round": "",
+      "homeScore": 1,
+      "awayScore": 3,
+      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "scoreUpdatedAt": "2026-12-11T08:25:10Z",
+      "scoreSource": "Agenda",
+      "directeUpdatedAt": "",
+      "lastAgendaAt": "2026-12-11T08:25:10Z",
+      "agendaScheduleChange": {
+        "previousIso": "2026-12-10",
+        "previousTime": "22:10",
+        "capturedAt": "2026-12-11T08:25:10Z",
+        "proof": "unique-season-pair"
+      },
+      "finalDetectedAt": "2026-12-11T08:25:10Z",
+      "agendaRecoveredAt": "2026-12-11T08:25:10Z"
     }
   ]
 }
