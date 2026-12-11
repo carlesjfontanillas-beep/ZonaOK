@@ -9,6 +9,7 @@ import json
 import os
 from datetime import datetime, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from bootstrap import ROOT, LEAGUES, SOURCE, init
 from capture import capture, OUT
@@ -73,15 +74,37 @@ def discover():
             add("roster",*rosters[i])
     return tasks
 
+def deferred_until(task, agenda, today):
+    # Only defer on positive evidence: confirmed future fixtures and no scores.
+    if task["kind"] not in ("stats", "standings", "roster"):
+        return None
+    if task["kind"] == "roster" and task["league"] != "351":
+        return None
+    rows = [r for r in agenda if str(r.get("leagueId")) == task["league"]]
+    if not rows or any(type(r.get("homeScore")) is int or type(r.get("awayScore")) is int for r in rows):
+        return None
+    if any(not r.get("scheduleConfirmed") or not r.get("iso") or r.get("dateProvisional") for r in rows):
+        return None
+    first = min(r["iso"] for r in rows)
+    return first if first > today else None
+
 def pending_tasks(state, tasks):
     pending = state.setdefault("pending", {})
     current = {}
+    agenda = read("agenda")["rows"]
+    today = datetime.now(ZoneInfo("Europe/Madrid")).date().isoformat()
     for task in tasks:
         key = task_key(task["kind"],task["league"],task["id"])
-        current[key] = {**task, "attempts":pending.get(key,{}).get("attempts",0),
-                        "lastError":pending.get(key,{}).get("lastError","")}
+        old = pending.get(key,{})
+        until = deferred_until(task, agenda, today)
+        current[key] = {**task, "attempts":old.get("attempts",0),
+                        "lastError":old.get("lastError","")}
+        if until:
+            current[key].update(status="not-yet-available", deferredUntil=until, attempts=0, lastError="")
+        elif old.get("deferredUntil"):
+            current[key].update(attempts=0, lastError="")
     state["pending"] = current
-    return [t for t in current.values() if t["attempts"] < LIMIT_ATTEMPTS]
+    return [t for t in current.values() if t["attempts"] < LIMIT_ATTEMPTS and not t.get("deferredUntil")]
 
 def store_task(task):
     kind, league, ident = task["kind"],task["league"],task["id"]
@@ -142,7 +165,7 @@ async def run(limit):
                 write("auto-estat",state)
         finally:
             await browser.close()
-    print("WS_QUEUE remaining",len(state["pending"]),"eligible",sum(t["attempts"]<LIMIT_ATTEMPTS for t in state["pending"].values()),flush=True)
+    print("WS_QUEUE remaining",len(state["pending"]),"eligible",sum(t["attempts"]<LIMIT_ATTEMPTS and not t.get("deferredUntil") for t in state["pending"].values()),flush=True)
 
 if __name__ == "__main__":
     # Mandatory safety gate: this bootstrap is never a production scheduler.
