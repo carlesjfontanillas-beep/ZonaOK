@@ -1,0 +1,102 @@
+name: ZonaOK - Recuperació puntual Agenda HC 11-12
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/zonaok-recuperar-agenda-hc-20261211.yml'
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: zonaok-import-global-hc-he
+  cancel-in-progress: false
+  queue: max
+jobs:
+  recuperar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      ZONAOK_BROWSER: webkit
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Verificar repòs HC i HE i autorització puntual
+        run: |
+          python - <<'PY'
+          import sys, json
+          from pathlib import Path
+          from datetime import datetime, timedelta, timezone
+          sys.path.insert(0,'scripts')
+          from zonaok_match_cycle import MADRID, sport_phase
+          from zonaok_nocturn import IMPORTS, runs
+          now=datetime.now(timezone.utc)
+          local=now.astimezone(MADRID)
+          assert local.date().isoformat()=='2026-12-11' and 7<=local.hour<14, 'Fora de la finestra excepcional'
+          assert not Path('.github/zonaok-directe-only').exists(), 'Protecció directe-only'
+          for path,key in [('zonaok-tots-partits.json','matches'),('esp/agenda.json','rows')]:
+              assert json.loads(Path(path).read_text())[key], 'Agenda absent'
+          for sport in ('hc','he'):
+              for minute in range(46):
+                  assert sport_phase(sport,now+timedelta(minutes=minute))=='idle', 'Finestra esportiva no disponible: '+sport
+          for workflow in IMPORTS:
+              assert not any(r.get('status')!='completed' for r in runs(workflow)), 'Importació activa: '+workflow
+          print('Repòs verificat; recuperació excepcional autoritzada')
+          PY
+      - name: Instal·lar dependències i navegador
+        run: |
+          python -m pip install 'playwright>=1.55,<2' 'jsonschema>=4.23,<5' 'PyYAML>=6,<7'
+          python -m playwright install --with-deps webkit
+      - name: Capturar Agenda oficial FECAPA
+        timeout-minutes: 25
+        run: xvfb-run -a python scripts/zonaok_agenda_daily.py collect
+      - name: Fusionar, validar i publicar canvis verificats
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            python scripts/zonaok_agenda_daily.py merge
+            python scripts/zonaok_agenda_daily.py validate
+            python scripts/zonaok_deduplicar_partits.py --report diagnostic-duplicats-agenda.json
+            cp fusio-agenda-auto.json imports/agenda-daily-report.json
+            git add zonaok-tots-partits.json zonaok-tots-resultats-7dies.json imports/agenda-daily-report.json
+            if [ -f zonaok-actes.json ]; then git add zonaok-actes.json; fi
+            python scripts/zonaok_skip_timestamp_only.py
+            if git diff --cached --quiet; then echo 'Sense canvis nous'; exit 0; fi
+            git commit -m 'ZonaOK: recuperar Agenda HC pendent del 11/12'
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 2
+          done
+          exit 1
+      - name: Resum de canvis i incidències
+        if: always()
+        run: |
+          if [ -f fusio-agenda-auto.json ]; then
+            python - <<'PY'
+          import json,os
+          d=json.load(open('fusio-agenda-auto.json'))
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
+              for k in ('capturedAt','sourceRows','scheduleChangeCount','recoveredResultCount','newFixtureCount','unresolvedCount'):
+                  print(k, d.get(k),file=f)
+              for item in d.get('scheduleChanges',[]):
+                  print(json.dumps(item,ensure_ascii=False),file=f)
+          PY
+          fi
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: recuperacio-agenda-hc-20261211
+          if-no-files-found: ignore
+          path: |
+            captura-agenda-auto.json
+            diagnostic-agenda-auto.json
+            fusio-agenda-auto.json
+            diagnostic-duplicats-agenda.json
