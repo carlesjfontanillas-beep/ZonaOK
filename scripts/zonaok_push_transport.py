@@ -53,7 +53,8 @@ def deliver(batch,token,sender=send):
     reconcile=(status==503 and 1<len(events)<=4 and result.get('pending',0)>0
                and result.get('duplicates',0)>0
                and result.get('accepted',0)+result.get('duplicates',0)+result.get('pending',0)==len(events))
-    if (status==400 and len(events)>1) or reconcile:
+    outside_window = status == 422 and result.get("error") == "event_outside_window"
+    if ((status == 400 or outside_window) and len(events) > 1) or reconcile:
         all_ok=True
         for e in events:
             payload={**batch,'events':[e]}

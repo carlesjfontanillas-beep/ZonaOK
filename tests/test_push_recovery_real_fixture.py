@@ -9,6 +9,7 @@ from zonaok_push_events import detect
 from test_push_outbox import MemoryStore
 
 class RealFixtureReplay(unittest.TestCase):
+    @patch.object(q, "now_iso", new=lambda: "2026-12-08T19:00:00+00:00")
     def test_start_finish_outage_empty_retry_duplicate(self):
         fixture=dict(iso="2026-12-08",time="18:00",competition="NACIONAL CATALANA MASCULINA",
                      home="CLUB PATÍ BELL-LLOC",away="CH CALDES RECAM LÀSER",leagueId="4774",matchId="146405",

@@ -23,7 +23,8 @@ SCHEMA = "zonaok-push-outbox-v1"
 SEASON = "2026/2027"
 LANES = ("hc-events", "he-events", "hc-incidents", "he-incidents")
 ID = re.compile(r"[0-9a-f]{64}")
-DONE_TTL = timedelta(days=7)
+NOTIFICATION_TTL = timedelta(hours=6)
+HISTORY_TTL = timedelta(days=7)
 MAX_BYTES = 850000
 
 
@@ -82,10 +83,28 @@ def add_records(state, rows, at):
             seq = state.get("nextSeq", 0) + 1
             state["nextSeq"] = seq
             items[eid] = {"status": "pending", "queuedAt": at, "seq": seq, "row": row}
-    cutoff = datetime.fromisoformat(at) - DONE_TTL
+    now = datetime.fromisoformat(at)
     for eid, entry in list(items.items()):
-        if entry.get("status") == "done" and datetime.fromisoformat(entry["ackAt"]) < cutoff:
-            del items[eid]
+        status = entry.get("status")
+        if status in ("done", "blocked", "expired"):
+            timestamp = entry.get("ackAt") or entry.get("blockedAt") or entry.get("expiredAt")
+            if timestamp and datetime.fromisoformat(timestamp) < now - HISTORY_TTL:
+                del items[eid]
+        if status != "pending":
+            continue
+        row = entry["row"]
+        event = (row.get("incidents") or [row])[0]
+        timestamps = [datetime.fromisoformat(entry["queuedAt"])]
+        for observed in (row.get("observedAt"), event.get("observedAt")):
+            if isinstance(observed, str):
+                try:
+                    parsed = datetime.fromisoformat(observed)
+                except ValueError:
+                    continue
+                if parsed.tzinfo is not None:
+                    timestamps.append(parsed)
+        if min(timestamps) <= now - NOTIFICATION_TTL:
+            items[eid] = {"status": "expired", "expiredAt": at}
 
 
 def pending_ids(state, only=None, limit=None):
@@ -163,7 +182,7 @@ def resolve(state, ack, blocked, at):
     for eid, reason in blocked.items():
         item = state["items"].get(eid)
         if item and item.get("status") == "pending":
-            item.update(status="blocked", reason=reason, blockedAt=at)
+            state["items"][eid] = {"status": "blocked", "reason": reason, "blockedAt": at}
 
 
 def counts(state):
@@ -260,10 +279,14 @@ def event_outcomes(report, ok, ids):
         response = entry.get("response", {})
         if eid in ids and 200 <= entry.get("http", 0) < 300 and confirmed(response, 1):
             ack.add(eid)
-        elif eid in ids and entry.get("http") == 400 and response.get("error") == "invalid_event":
-            blocked[eid] = "invalid_event"
-    if len(ids) == 1 and report.get("http") == 400 and report.get("response", {}).get("error") == "invalid_event":
-        blocked[ids[0]] = "invalid_event"
+    permanent = {400: "invalid_event", 422: "event_outside_window"}
+    failures = report.get("individual", [])
+    if len(ids) == 1 and not failures:
+        failures = [{**report, "eventId": ids[0]}]
+    for entry in failures:
+        reason = permanent.get(entry.get("http"))
+        if entry.get("eventId") in ids and reason and entry.get("response", {}).get("error") == reason:
+            blocked[entry["eventId"]] = reason
     return ack, blocked
 
 
@@ -303,7 +326,8 @@ def drain(store, payload, token_provider=oidc_token, event_sender=None, incident
     report = {"requests": 0, "accepted": 0, "duplicates": 0, "rejected": [],
               "deferred": 0, "stopped": False, "batches": [],
               "outbox": counts(state), "outboxAttempted": 0,
-              "outboxAcknowledged": 0, "outboxBlockedNew": 0}
+              "outboxAcknowledged": 0, "outboxBlockedNew": 0,
+              "outboxExpired": sum(item.get("status") == "expired" for item in state["items"].values())}
     if not ids:
         return report, True
     deadline=time.monotonic()+budget_seconds
@@ -333,7 +357,7 @@ def drain(store, payload, token_provider=oidc_token, event_sender=None, incident
             result,ok=deliver(packet,token,sender=event_sender or
                 (lambda p,t:bounded_send(p,t,URL)))
             ack,blocked=event_outcomes(result,ok,chunk)
-            stopped=(not ok and result.get("http")!=400 and not result.get("individual"))
+            stopped = not ok and not (blocked or result.get("individual"))
         # Persist acknowledgements independently for each batch, before the next request.
         state=store.resolve(ack,blocked)
         report["batches"].append(result)
@@ -347,14 +371,14 @@ def drain(store, payload, token_provider=oidc_token, event_sender=None, incident
         report["outboxBlockedNew"]+=len(blocked)
         report["outbox"]=counts(state)
         if blocked:
-            print("::warning::Push outbox: invalid payload isolated, requires operator review",flush=True)
-        if not ok or len(ack)!=len(chunk):
+            print("::warning::Push outbox: permanent rejection isolated",flush=True)
+        if len(ack | blocked.keys()) != len(chunk):
             all_ok=False
         if stopped:
             report["stopped"]=True
             report["deferred"]+=len(ids)-processed
             break
-    return report, all_ok and report["outbox"]["pending"]==0 and report["outbox"]["blocked"]==0
+    return report, all_ok and report["outbox"]["pending"] == 0
 
 
 def main():

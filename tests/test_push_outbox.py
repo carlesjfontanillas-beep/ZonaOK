@@ -84,9 +84,55 @@ class DurablePushTests(unittest.TestCase):
             if any(m["fixture"]["matchId"]=="123" for m in p["matches"]):return 422,{"error":"incident_outside_window"}
             return 200,{"ok":True,"accepted":1}
         r,ok=q.drain(s,packet,lambda:"fake",incident_sender=sender)
-        self.assertFalse(ok)
+        self.assertTrue(ok)
         self.assertEqual(q.counts(s.state),{"pending":0,"blocked":1,"done":1})
         self.assertEqual(s.state["items"][A]["reason"],"incident_outside_window")
+    def test_stale_notification_expires_before_send_and_stays_deduplicated(self):
+        store = MemoryStore("hc-events")
+        with patch.object(q, "now_iso", return_value="2026-12-09T20:00:00+00:00"):
+            store.add(events(A))
+        replay = events(A, B)
+        replay["events"][0]["observedAt"] = "2026-12-09T20:00:00Z"
+
+        def sender(packet, token):
+            self.assertEqual([event["eventId"] for event in packet["events"]], [B])
+            return 200, {"ok": True, "accepted": 1}
+
+        with patch.object(q, "now_iso", return_value="2026-12-10T02:00:00+00:00"):
+            report, ok = q.drain(store, replay, lambda: "fake", event_sender=sender)
+        self.assertTrue(ok)
+        self.assertEqual(report["outboxExpired"], 1)
+        self.assertEqual(store.state["items"][A]["status"], "expired")
+
+    def test_event_outside_worker_window_does_not_block_fresh_event(self):
+        store = MemoryStore("hc-events")
+
+        def sender(packet, token):
+            if any(event["eventId"] == A for event in packet["events"]):
+                return 422, {"error": "event_outside_window"}
+            return 200, {"ok": True, "accepted": 1}
+
+        _, ok = q.drain(store, events(A, B), lambda: "fake", event_sender=sender)
+        self.assertTrue(ok)
+        self.assertEqual(store.state["items"][A]["reason"], "event_outside_window")
+        self.assertEqual(store.state["items"][B]["status"], "done")
+        _, ok = q.drain(store, events(B), lambda: self.fail("no pending events"))
+        self.assertTrue(ok)
+
+    def test_incident_outside_window_isolated_within_same_match(self):
+        store = MemoryStore("hc-incidents")
+
+        def sender(packet, token):
+            ids = [event["eventId"] for match in packet["matches"] for event in match["incidents"]]
+            if A in ids:
+                return 422, {"error": "incident_outside_window"}
+            return 200, {"ok": True, "accepted": 1}
+
+        _, ok = q.drain(store, incidents(A, B), lambda: "fake", incident_sender=sender)
+        self.assertTrue(ok)
+        self.assertEqual(store.state["items"][A]["reason"], "incident_outside_window")
+        self.assertEqual(store.state["items"][B]["status"], "done")
+
     def test_persist_before_auth_failure(self):
         s=MemoryStore("hc-events")
         def fail():raise OSError("no OIDC")
@@ -97,7 +143,7 @@ class DurablePushTests(unittest.TestCase):
         def sender(p,t):
             return (400,{"error":"invalid_event"}) if any(x["eventId"]==A for x in p["events"]) else (200,{"ok":True,"accepted":1})
         r,ok=q.drain(s,events(A,B),lambda:"fake",event_sender=sender)
-        self.assertFalse(ok)
+        self.assertTrue(ok)
         self.assertEqual(q.counts(s.state),{"pending":0,"blocked":1,"done":1})
         q.drain(s,events(A),lambda:self.fail("blocked should not authenticate"))
     def test_incidents_preserve_ids_and_envelope(self):

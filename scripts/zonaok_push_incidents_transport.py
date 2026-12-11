@@ -33,7 +33,7 @@ def transport(packet,token,sender=None,max_requests=24):
                 cut=len(matches)//2
                 left=send_part(matches[:cut]);right=send_part(matches[cut:])
                 return left and right
-            if status==400 and len(matches)==1:
+            if len(matches) == 1:
                 m=matches[0];events=m.get('incidents',[])
                 if len(events)>1:
                     cut=len(events)//2
