@@ -1,6 +1,522 @@
 {
   "source": "WSE",
   "federation": "WS",
-  "capturedAt": null,
-  "rows": []
+  "capturedAt": "2026-12-11T14:01:39.580951+00:00",
+  "rows": [
+    {
+      "leagueId": "339",
+      "matchId": "3521",
+      "source": "WSE",
+      "federation": "WS",
+      "capturedAt": "2026-12-11T14:01:39.580951+00:00",
+      "url": "https://www.wse.sidgad.com/?liga=339&vista=calendar&partido=3521",
+      "status": "partial",
+      "kind": "official-match-summary",
+      "home": "FC PORTO",
+      "away": "SL BENFICA",
+      "homeScore": 2,
+      "awayScore": 1,
+      "players": [
+        {
+          "shirtNumber": 1,
+          "stats": {
+            "yellowCards": 1
+          },
+          "rawFields": {
+            "Núm.": "1",
+            "P": "P",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "1",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "goalkeeper",
+          "playerId": "588",
+          "name": "XAVIER MALIAN",
+          "side": "home",
+          "teamName": "FC PORTO",
+          "captainBadge": true
+        },
+        {
+          "shirtNumber": 5,
+          "stats": {
+            "blueCards": 1
+          },
+          "rawFields": {
+            "Núm.": "5",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "1",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "577",
+          "name": "TELMO PINTO",
+          "side": "home",
+          "teamName": "FC PORTO",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 7,
+          "stats": {
+            "goals": 1
+          },
+          "rawFields": {
+            "Núm.": "7",
+            "P": "",
+            "5i": "",
+            "G": "1",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "370",
+          "name": "TOMAS EZEQUIEL MENA",
+          "side": "home",
+          "teamName": "FC PORTO",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 9,
+          "stats": {
+            "goals": 1
+          },
+          "rawFields": {
+            "Núm.": "9",
+            "P": "",
+            "5i": "",
+            "G": "1",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "174",
+          "name": "RAFA COSTA",
+          "side": "home",
+          "teamName": "FC PORTO",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 10,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "10",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "2307",
+          "name": "POL MANRUBIA",
+          "side": "home",
+          "teamName": "FC PORTO",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 19,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "19",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "0/1",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "6572",
+          "name": "CARLO DI BENEDETTO",
+          "side": "home",
+          "teamName": "FC PORTO",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 50,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "50",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "188",
+          "name": "CESAR CARBALLEIRA",
+          "side": "home",
+          "teamName": "FC PORTO",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 77,
+          "stats": {
+            "assists": 1
+          },
+          "rawFields": {
+            "Núm.": "77",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "1",
+            "PEN": "0/1",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "6597",
+          "name": "GONÇALO ALVES",
+          "side": "home",
+          "teamName": "FC PORTO",
+          "captainBadge": true
+        },
+        {
+          "shirtNumber": 78,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "78",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "6598",
+          "name": "HELDER NUNES",
+          "side": "home",
+          "teamName": "FC PORTO",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 24,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "24",
+            "P": "P",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "goalkeeper",
+          "playerId": "4560",
+          "name": "LEONARDO PAIS",
+          "side": "home",
+          "teamName": "FC PORTO",
+          "captainBadge": true
+        },
+        {
+          "shirtNumber": 97,
+          "stats": {
+            "yellowCards": 1
+          },
+          "rawFields": {
+            "Núm.": "97",
+            "P": "P",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "1",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "goalkeeper",
+          "playerId": "363",
+          "name": "CONSTANTINO ACEVEDO",
+          "side": "away",
+          "teamName": "SL BENFICA",
+          "captainBadge": true
+        },
+        {
+          "shirtNumber": 3,
+          "stats": {
+            "yellowCards": 1
+          },
+          "rawFields": {
+            "Núm.": "3",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "1",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "3920",
+          "name": "JOSÉ MIRANDA",
+          "side": "away",
+          "teamName": "SL BENFICA",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 4,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "4",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "5736",
+          "name": "VÍTOR OLIVEIRA",
+          "side": "away",
+          "teamName": "SL BENFICA",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 6,
+          "stats": {
+            "blueCards": 1
+          },
+          "rawFields": {
+            "Núm.": "6",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "1",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "6571",
+          "name": "ROBERTO DI BENEDETTO",
+          "side": "away",
+          "teamName": "SL BENFICA",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 8,
+          "stats": {
+            "goals": 1,
+            "blueCards": 1
+          },
+          "rawFields": {
+            "Núm.": "8",
+            "P": "",
+            "5i": "",
+            "G": "1",
+            "As": "",
+            "PEN": "",
+            "FD": "0/1",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "1",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "89",
+          "name": "PAU BARGALLO POCH",
+          "side": "away",
+          "teamName": "SL BENFICA",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 9,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "9",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "578",
+          "name": "JOÃO RODRIGUES",
+          "side": "away",
+          "teamName": "SL BENFICA",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 10,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "10",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "2402",
+          "name": "MARTIM COSTA",
+          "side": "away",
+          "teamName": "SL BENFICA",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 24,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "24",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "590",
+          "name": "NIL ROCA",
+          "side": "away",
+          "teamName": "SL BENFICA",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 71,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "71",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "6600",
+          "name": "GONÇALO PINTO",
+          "side": "away",
+          "teamName": "SL BENFICA",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 1,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "1",
+            "P": "P",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "goalkeeper",
+          "playerId": "2288",
+          "name": "PEDRO HENRIQUES",
+          "side": "away",
+          "teamName": "SL BENFICA",
+          "captainBadge": true
+        }
+      ]
+    }
+  ]
 }

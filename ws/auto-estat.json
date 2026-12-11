@@ -16,40 +16,13 @@
       "attempts": 1,
       "lastError": "No explicit final status"
     },
-    "match-probe:352:3480": {
-      "kind": "match-probe",
-      "league": "352",
-      "id": "3480",
-      "attempts": 0,
-      "lastError": ""
-    },
     "standings:351:": {
       "kind": "standings",
       "league": "351",
       "id": "",
-      "attempts": 0,
-      "lastError": ""
-    },
-    "roster:339:1173": {
-      "kind": "roster",
-      "league": "339",
-      "id": "1173",
-      "attempts": 0,
-      "lastError": ""
-    },
-    "roster:339:1174": {
-      "kind": "roster",
-      "league": "339",
-      "id": "1174",
-      "attempts": 0,
-      "lastError": ""
-    },
-    "roster:339:1175": {
-      "kind": "roster",
-      "league": "339",
-      "id": "1175",
-      "attempts": 0,
-      "lastError": ""
+      "attempts": 1,
+      "lastError": "Incomplete or unstable source",
+      "lastAttemptAt": "2026-12-11T14:02:04.742174+00:00"
     },
     "roster:339:1176": {
       "kind": "roster",
@@ -375,5 +348,5 @@
     }
   },
   "initialized": true,
-  "lastBlockAt": "2026-12-11T13:55:03.065754+00:00"
+  "lastBlockAt": "2026-12-11T14:01:42.460993+00:00"
 }
