@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-11T08:25:13Z",
+  "updatedAt": "2026-12-11T18:56:09Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-11T08:25:10Z",
@@ -314,13 +314,13 @@
       "unresolvedCount": 17
     },
     "directe": {
-      "capturedAt": "2026-12-11T00:02:03Z",
-      "mergedAt": "2026-12-11T00:02:04Z",
+      "capturedAt": "2026-12-11T18:56:09Z",
+      "mergedAt": "2026-12-11T18:56:09Z",
       "new": 0,
       "updated": 0,
-      "unmatched": 1,
+      "unmatched": 0,
       "ambiguousOrInvalid": 0,
-      "unchanged": 0,
+      "unchanged": 2,
       "stateRegistered": 0
     },
     "actes": {
@@ -161813,9 +161813,9 @@
       "venue": "PAVELLÓ RIPOLLET",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "153204",
+      "leagueId": "4781",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153204",
       "status": "FINAL",
       "round": "",
       "homeScore": 10,
@@ -161833,7 +161833,8 @@
       },
       "lastDirecteAt": "2026-12-06T16:26:04Z",
       "finalDetectedAt": "2026-12-11T08:25:10Z",
-      "agendaRecoveredAt": "2026-12-11T08:25:10Z"
+      "agendaRecoveredAt": "2026-12-11T08:25:10Z",
+      "actaState": "pending"
     },
     {
       "iso": "2026-12-06",
@@ -163325,16 +163326,16 @@
       "venue": "PAVELLÓ MUNICIPAL DE TONA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "163687",
+      "leagueId": "5045",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=5045&vista=calendar&partido=163687",
       "status": "FINAL",
       "round": "",
       "homeScore": 1,
       "awayScore": 3,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-11T08:25:10Z",
-      "scoreSource": "Agenda",
+      "scoreUpdatedAt": "2026-12-11T11:46:09.479421+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "",
       "lastAgendaAt": "2026-12-11T08:25:10Z",
       "agendaScheduleChange": {
@@ -163344,7 +163345,9 @@
         "proof": "unique-season-pair"
       },
       "finalDetectedAt": "2026-12-11T08:25:10Z",
-      "agendaRecoveredAt": "2026-12-11T08:25:10Z"
+      "agendaRecoveredAt": "2026-12-11T08:25:10Z",
+      "actaCheckedAt": "2026-12-11T11:46:09.479421+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-12-11",
@@ -163352,17 +163355,24 @@
       "competition": "BCN PB-INICIACIO 1",
       "home": "UNIÓ ESPORTIVA D'HORTA",
       "away": "CPI SANT IGNASI A",
-      "homeScore": null,
-      "awayScore": null,
+      "homeScore": 2,
+      "awayScore": 3,
       "venue": "PISTA LA CLOTA",
       "homeLogo": "",
       "awayLogo": "",
-      "leagueId": "",
-      "matchId": "",
-      "actaUrl": "",
-      "status": "",
+      "leagueId": "4816",
+      "matchId": "156831",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4816&vista=calendar&partido=156831",
+      "status": "FINAL",
       "lastAgendaAt": "2026-11-28T09:35:02Z",
-      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z"
+      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "finalDetectedAt": "2026-12-11T17:49:17Z",
+      "scoreSource": "FECAPA:acta_oficial",
+      "scoreUpdatedAt": "2026-12-11T17:52:00.198216+00:00",
+      "directeUpdatedAt": "2026-12-11T17:49:17Z",
+      "lastDirecteAt": "2026-12-11T17:49:17Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-11T17:52:00.198216+00:00"
     },
     {
       "iso": "2026-12-11",
@@ -163401,24 +163411,28 @@
       "venue": "CLUB ESPORTIU NOIA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
-      "status": "",
+      "matchId": "164865",
+      "leagueId": "4808",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4808&vista=calendar&partido=164865",
+      "status": "FINAL",
       "round": "",
-      "homeScore": null,
-      "awayScore": null,
+      "homeScore": 3,
+      "awayScore": 3,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "",
-      "scoreSource": "",
-      "directeUpdatedAt": "",
+      "scoreUpdatedAt": "2026-12-11T18:50:34.234092+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
+      "directeUpdatedAt": "2026-12-11T18:48:16Z",
       "lastAgendaAt": "2026-12-11T08:25:10Z",
       "agendaScheduleChange": {
         "previousIso": "2026-12-12",
         "previousTime": "10:00",
         "capturedAt": "2026-12-11T08:25:10Z",
         "proof": "unique-season-pair"
-      }
+      },
+      "finalDetectedAt": "2026-12-11T18:48:16Z",
+      "lastDirecteAt": "2026-12-11T18:48:16Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-11T18:50:34.234092+00:00"
     },
     {
       "iso": "2026-12-11",
@@ -288383,9 +288397,9 @@
   ],
   "stats": {
     "total": 12251,
-    "withScores": 6684,
-    "withActaLinks": 6602,
-    "verifiedActes": 6511
+    "withScores": 6686,
+    "withActaLinks": 6606,
+    "verifiedActes": 6514
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",

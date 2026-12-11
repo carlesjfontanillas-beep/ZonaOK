@@ -41,6 +41,32 @@ jobs:
             esp/resultats.json
             esp/auto-estat.json
           sparse-checkout-cone-mode: false
+      - name: Recuperar rellotge adaptatiu si manca el torn
+        if: ${{ !inputs.imports_only }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          PYTHONPATH=scripts python3 - <<'PY'
+          from datetime import datetime, timezone
+          import zonaok_match_cycle as cycle
+          now = datetime.now(timezone.utc)
+          phases = {cycle.sport_phase(sport, now) for sport in ("hc", "he")}
+          slot = "live" if "live" in phases else "prepare" if "prepare" in phases else "idle"
+          minutes = {"live": 10, "prepare": 15, "idle": 120}[slot]
+          workflow = "zonaok-live-clock.yml"
+          history = cycle.runs(workflow)
+          if any(r.get("status") in cycle.ACTIVE for r in history):
+              print("Rellotge actiu o en cua; no es duplica")
+          else:
+              stamps = [cycle.timestamp(r.get("run_started_at") or r.get("created_at"))
+                        for r in history if r.get("conclusion") == "success"]
+              latest = max((s for s in stamps if s), default=None)
+              if latest is None or (now-latest).total_seconds() >= minutes*60:
+                  cycle.dispatch(workflow, {"slot": slot})
+              else:
+                  print("Rellotge dins la cadència", slot, latest)
+          PY
       - name: Detectar i recuperar execucions endarrerides dins la finestra
         env:
           GH_TOKEN: ${{ github.token }}

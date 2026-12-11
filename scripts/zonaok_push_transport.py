@@ -50,8 +50,11 @@ def deliver(batch,token,sender=send):
     if 200<=status<300 and result.get('ok') is True:return report,True
     # A partial 503 can hide which event is pending. Reconcile a small batch
     # once using the identical event IDs; the Worker remains the idempotency authority.
-    reconcile=(status==503 and 1<len(events)<=4 and result.get('pending',0)>0
-               and result.get('duplicates',0)>0
+    # A mixed acknowledgement is not proof of which IDs succeeded.
+    # Reconcile both newly accepted and duplicate events, bounded to the
+    # outbox's maximum batch size. A total outage still stops the batch.
+    reconcile=(status==503 and 1<len(events)<=12 and result.get('pending',0)>0
+               and result.get('accepted',0)+result.get('duplicates',0)>0
                and result.get('accepted',0)+result.get('duplicates',0)+result.get('pending',0)==len(events))
     outside_window = status == 422 and result.get("error") == "event_outside_window"
     if ((status == 400 or outside_window) and len(events) > 1) or reconcile:

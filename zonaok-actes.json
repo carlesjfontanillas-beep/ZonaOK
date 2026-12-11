@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-11T01:22:47Z",
+  "generatedAt": "2026-12-11T18:52:06Z",
   "source": "FECAPA-PLAYWRIGHT",
   "fixtures": [
     {
@@ -58972,6 +58972,15 @@
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4818&vista=calendar&partido=161383"
     },
     {
+      "league": "4781",
+      "id": "153204",
+      "iso": "2026-12-06",
+      "time": "11:00",
+      "home": "CH RIPOLLET",
+      "away": "SANT JOSEP DE BADALONA",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153204"
+    },
+    {
       "league": "4786",
       "id": "151899",
       "iso": "2026-12-06",
@@ -59420,6 +59429,33 @@
       "home": "CLUB HOQUEI PREMIA",
       "away": "CP SUBUR SITGES",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=5045&vista=calendar&partido=164011"
+    },
+    {
+      "league": "5045",
+      "id": "163687",
+      "iso": "2026-12-10",
+      "time": "22:20",
+      "home": "HOQUEI PATINS TONA",
+      "away": "VICIO PHC SANT CUGAT A",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=5045&vista=calendar&partido=163687"
+    },
+    {
+      "league": "4816",
+      "id": "156831",
+      "iso": "2026-12-11",
+      "time": "17:45",
+      "home": "UNIÓ ESPORTIVA D'HORTA",
+      "away": "CPI SANT IGNASI A",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4816&vista=calendar&partido=156831"
+    },
+    {
+      "league": "4808",
+      "id": "164865",
+      "iso": "2026-12-11",
+      "time": "18:45",
+      "home": "CE NOIA FREIXENET",
+      "away": "AUTO VIGATANA PATÍ VIC",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4808&vista=calendar&partido=164865"
     }
   ]
 }
