@@ -37,6 +37,14 @@
       "attempts": 1,
       "lastError": "Incomplete or unstable source"
     },
+    "match-detail:352:3481": {
+      "kind": "match-detail",
+      "league": "352",
+      "id": "3481",
+      "attempts": 1,
+      "lastError": "No explicit final status",
+      "lastAttemptAt": "2026-12-11T14:21:43.702307+00:00"
+    },
     "roster:342:1189": {
       "kind": "roster",
       "league": "342",
@@ -49,27 +57,12 @@
       "league": "342",
       "id": "1183",
       "attempts": 1,
-      "lastError": "Incomplete or unstable source",
-      "lastAttemptAt": "2026-12-11T14:18:38.859613+00:00"
-    },
-    "match-detail:352:3479": {
-      "kind": "match-detail",
-      "league": "352",
-      "id": "3479",
-      "attempts": 0,
-      "lastError": ""
+      "lastError": "Incomplete or unstable source"
     },
     "roster:342:1184": {
       "kind": "roster",
       "league": "342",
       "id": "1184",
-      "attempts": 0,
-      "lastError": ""
-    },
-    "match-detail:352:3480": {
-      "kind": "match-detail",
-      "league": "352",
-      "id": "3480",
       "attempts": 0,
       "lastError": ""
     },
@@ -80,13 +73,6 @@
       "attempts": 0,
       "lastError": ""
     },
-    "match-detail:352:3481": {
-      "kind": "match-detail",
-      "league": "352",
-      "id": "3481",
-      "attempts": 0,
-      "lastError": ""
-    },
     "roster:351:1207": {
       "kind": "roster",
       "league": "351",
@@ -94,24 +80,10 @@
       "attempts": 0,
       "lastError": ""
     },
-    "match-detail:352:3482": {
-      "kind": "match-detail",
-      "league": "352",
-      "id": "3482",
-      "attempts": 0,
-      "lastError": ""
-    },
     "roster:351:1211": {
       "kind": "roster",
       "league": "351",
       "id": "1211",
-      "attempts": 0,
-      "lastError": ""
-    },
-    "match-detail:352:3545": {
-      "kind": "match-detail",
-      "league": "352",
-      "id": "3545",
       "attempts": 0,
       "lastError": ""
     },
@@ -313,5 +285,5 @@
     }
   },
   "initialized": true,
-  "lastBlockAt": "2026-12-11T14:18:04.833997+00:00"
+  "lastBlockAt": "2026-12-11T14:21:33.155922+00:00"
 }
