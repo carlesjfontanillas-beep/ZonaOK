@@ -86,7 +86,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python -m pip install 'playwright>=1.55,<2' 'jsonschema>=4.23,<5'
+          python -m pip install 'playwright>=1.55,<2' 'jsonschema>=4.23,<5' 'PyYAML>=6,<7'
           python -m playwright install --with-deps webkit
       - name: Proves de fusió conservadora
         if: ${{ steps.schedule_gate.outputs.run == 'true' }}
