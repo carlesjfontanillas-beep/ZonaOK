@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-11T19:42:47Z",
+  "updatedAt": "2026-12-11T19:51:51Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-11T08:25:10Z",
@@ -163553,20 +163553,22 @@
       "venue": "PAVELLO MUNICIPAL RIUDOMS",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "161397",
+      "leagueId": "4818",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4818&vista=calendar&partido=161397",
       "status": "FINAL",
       "round": "",
       "homeScore": 10,
       "awayScore": 0,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-11T19:42:46Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-11T19:50:46.751558+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-11T19:42:46Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-11T19:42:46Z",
-      "lastDirecteAt": "2026-12-11T19:42:46Z"
+      "lastDirecteAt": "2026-12-11T19:42:46Z",
+      "actaCheckedAt": "2026-12-11T19:50:46.751558+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-12-11",
@@ -288422,8 +288424,8 @@
   "stats": {
     "total": 12251,
     "withScores": 6691,
-    "withActaLinks": 6610,
-    "verifiedActes": 6518
+    "withActaLinks": 6611,
+    "verifiedActes": 6519
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",

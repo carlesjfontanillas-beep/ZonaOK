@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-11T19:42:47Z",
+  "publishedAt": "2026-12-11T19:51:53Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "resultats-7dies",
   "agendaCount": 12251,
@@ -6961,20 +6961,22 @@
       "venue": "PAVELLO MUNICIPAL RIUDOMS",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "161397",
+      "leagueId": "4818",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4818&vista=calendar&partido=161397",
       "status": "FINAL",
       "round": "",
       "homeScore": 10,
       "awayScore": 0,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-11T19:42:46Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-11T19:50:46.751558+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-11T19:42:46Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-11T19:42:46Z",
-      "lastDirecteAt": "2026-12-11T19:42:46Z"
+      "lastDirecteAt": "2026-12-11T19:42:46Z",
+      "actaCheckedAt": "2026-12-11T19:50:46.751558+00:00",
+      "actaState": "available"
     }
   ]
 }

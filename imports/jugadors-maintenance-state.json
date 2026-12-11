@@ -499859,10 +499859,10 @@
     "4781|153204": {
       "status": "pending",
       "fingerprint": "[10,0,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153204\"]",
-      "checkedAt": "2026-12-11T19:46:06.522574+00:00",
+      "checkedAt": "2026-12-11T19:50:46.751612+00:00",
       "statsAttemptRevision": 4,
       "partial": false,
-      "incompleteReason": "TimeoutError"
+      "incompleteReason": "summary_empty"
     },
     "5045|163687": {
       "status": "verified",
@@ -500379,6 +500379,83 @@
           {
             "period": "TOTAL",
             "score": "20-0",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4818|161397": {
+      "status": "verified",
+      "fingerprint": "[10,0,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4818&vista=calendar&partido=161397\"]",
+      "checkedAt": "2026-12-11T19:50:46.751558+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "10",
+            "away": "0"
+          },
+          "FALTES": {
+            "home": "1",
+            "away": "0"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 1,
+          "away": 0
+        },
+        "header": {
+          "competition": "TARRAGONA BENJAMÍ",
+          "season": "2026/2027",
+          "venue": "PAVELLO MUNICIPAL RIUDOMS",
+          "dateTime": "11/12/2026 - 19:30",
+          "round": "JORNADA 11",
+          "referee1": "GALAN GARCIA, IGNASI"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "DUCH TORRES, FRANCESC"
+            },
+            {
+              "role": "2n entrenador",
+              "name": "JOUNOU TOMAS, FRANCESC XAVIER"
+            },
+            {
+              "role": "Delegat",
+              "name": "LLUCH RODRIGUEZ, MARIA DOLORS"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "RUBIO VERGES, ERIC"
+            },
+            {
+              "role": "Delegat",
+              "name": "AYZA GRANELL, MÍRIAM"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "10-0",
             "fouls": "0-0"
           }
         ],
