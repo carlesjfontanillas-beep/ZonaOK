@@ -992,7 +992,7 @@
     "4775|146650": "2026-12-11T01:19:19.224470+00:00",
     "4775|146651": "2026-12-11T01:19:19.240222+00:00",
     "5045|163687": "2026-12-11T11:46:09.479421+00:00",
-    "4781|153204": "2026-12-11T17:32:08.049732+00:00"
+    "4781|153204": "2026-12-11T17:46:07.048300+00:00"
   },
   "matchDiagnostics": {
     "4789|152510": {
@@ -8917,8 +8917,8 @@
     },
     "4781|153204": {
       "status": "pending",
-      "reason": "summary_empty",
-      "checkedAt": "2026-12-11T17:32:08.049732+00:00",
+      "reason": "TimeoutError",
+      "checkedAt": "2026-12-11T17:46:07.048300+00:00",
       "staffSides": {
         "home": 0,
         "away": 0
@@ -8972,14 +8972,14 @@
     "verified": 0,
     "pending": 1,
     "reasons": {
-      "summary_empty": 1
+      "TimeoutError": 1
     },
     "reusedVerified": 0,
     "matchDiagnostics": {
       "4781|153204": {
         "status": "pending",
-        "reason": "summary_empty",
-        "checkedAt": "2026-12-11T17:32:08.049732+00:00",
+        "reason": "TimeoutError",
+        "checkedAt": "2026-12-11T17:46:07.048300+00:00",
         "staffSides": {
           "home": 0,
           "away": 0
@@ -9066,8 +9066,8 @@
         "missingFields": [],
         "lastAttempt": {
           "status": "pending",
-          "reason": "summary_empty",
-          "checkedAt": "2026-12-11T17:32:08.049732+00:00",
+          "reason": "TimeoutError",
+          "checkedAt": "2026-12-11T17:46:07.048300+00:00",
           "staffSides": {
             "home": 0,
             "away": 0
@@ -9079,7 +9079,7 @@
     "players": 9994,
     "appearances": 98294
   },
-  "lastActsFinishedAt": "2026-12-11T17:32:52Z",
+  "lastActsFinishedAt": "2026-12-11T17:46:30Z",
   "territorialDiscoveryAt": "2026-12-06T11:12:27Z",
   "territorialCalendarIds": [
     "4817"
