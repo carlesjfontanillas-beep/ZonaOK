@@ -28,7 +28,7 @@ jobs:
     env:
       SOURCE_RUN: ${{ github.event.workflow_run.id || inputs.source_run || '47100724672' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: main
       - name: Recuperar checkpoint de la cadena RFEP

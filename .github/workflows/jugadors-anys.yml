@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: main
           fetch-depth: 0
@@ -36,7 +36,7 @@ jobs:
           with open(os.environ['GITHUB_OUTPUT'],'a') as f: print('run='+str(run).lower(),file=f)
           print('Bloc necessari:',run)
           PY
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         if: steps.gate.outputs.run == 'true'
         with:
           python-version: '3.12'
