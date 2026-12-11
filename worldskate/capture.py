@@ -40,7 +40,7 @@ async def stable(page, js, arg, valid, league):
             return result
     if isinstance(result, dict):
         rows = result.get("rows", [])
-        diagnostic = {k: result.get(k) for k in ("examined", "invalid", "ambiguousIds", "leaguesFound", "requestedLeague", "provisional", "errors", "headers", "tableCount", "missingColumns")}
+        diagnostic = {k: result.get(k) for k in ("examined", "invalid", "ambiguousIds", "leaguesFound", "requestedLeague", "provisional", "errors", "headers", "tableCount", "missingColumns", "rejected", "duplicates")}
         diagnostic["rowCount"] = len(rows)
         diagnostic["discarded"] = result.get("discarded", [])[:10]
         diagnostic["rowSample"] = [{k: r.get(k) for k in ("leagueId", "competition", "round", "home", "away", "matchId", "iso", "time")} for r in rows[:8]]
