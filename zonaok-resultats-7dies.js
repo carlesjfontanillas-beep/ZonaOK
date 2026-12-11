@@ -487,8 +487,8 @@
 
   function videoLink(row){
     const url=String(row.videoUrl||'');
-    if(!/^https:\/\/www\.okliga\.tv\/player\/\d+$/.test(url))return null;
-    const link=make('a','zok-video-link');const camera=document.createElementNS('http://www.w3.org/2000/svg','svg');camera.setAttribute('viewBox','0 0 24 24');camera.setAttribute('fill','currentColor');camera.setAttribute('aria-hidden','true');camera.innerHTML='<rect x="2" y="5" width="14" height="14" rx="3"/><path d="M17 9l5-3v12l-5-3z"/>';link.append(camera,document.createTextNode('Vídeo'));link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.title='Veure el partit a OK Liga TV';link.setAttribute('aria-label',link.title);
+    const ws=row.federation==='WS';if(ws?!/^https:\/\/www\.youtube\.com\/watch\?v=[A-Za-z0-9_-]{11}$/.test(url):!/^https:\/\/www\.okliga\.tv\/player\/\d+$/.test(url))return null;
+    const link=make('a','zok-video-link');const camera=document.createElementNS('http://www.w3.org/2000/svg','svg');camera.setAttribute('viewBox','0 0 24 24');camera.setAttribute('fill','currentColor');camera.setAttribute('aria-hidden','true');camera.innerHTML='<rect x="2" y="5" width="14" height="14" rx="3"/><path d="M17 9l5-3v12l-5-3z"/>';link.append(camera,document.createTextNode('Vídeo'));link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.title=ws?'Veure el partit a WSE Rink Hockey TV':'Veure el partit a OK Liga TV';link.setAttribute('aria-label',link.title);
     return link;
   }
   function buildCard(row) {
