@@ -36,3 +36,19 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_*.py' -v
 
 # Revalidate after migration of checkout and setup-python in repository workflows.
+
+      - name: Validar Node i artefactes
+        uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - run: node --version && echo zonaok-node24 > /tmp/zonaok-node24.txt
+      - uses: actions/upload-artifact@v6
+        with:
+          name: zonaok-node24-check
+          path: /tmp/zonaok-node24.txt
+          retention-days: 1
+      - uses: actions/download-artifact@v7
+        with:
+          name: zonaok-node24-check
+          path: /tmp/zonaok-node24-verificat
+      - run: test "$(cat /tmp/zonaok-node24-verificat/zonaok-node24.txt)" = zonaok-node24
