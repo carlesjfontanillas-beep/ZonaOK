@@ -54,8 +54,13 @@ JS_CALENDAR = r"""(league) => {
     const urls=new Set();
     for(const node of [el,...el.querySelectorAll('*')]){
       for(const attr of node.attributes||[]){
-        for(const m of attr.value.matchAll(/https?:\/\/(?:www\.)?okliga\.tv\/player\/\d+(?![\w/])/gi)){
-          try{const u=new URL(m[0]);if(/^\/player\/\d+$/.test(u.pathname)&&/^(?:www\.)?okliga\.tv$/i.test(u.hostname))urls.add('https://www.okliga.tv'+u.pathname);}catch{}
+        for(const m of attr.value.matchAll(/https:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?[^"' <>\s]+|(?:live|embed)\/[A-Za-z0-9_-]{11})|youtu\.be\/[A-Za-z0-9_-]{11})/gi)){
+          try{
+            const u=new URL(m[0].replace(/&amp;/g,'&'));
+            const host=u.hostname.toLowerCase();
+            const id=host==='youtu.be'?u.pathname.slice(1):u.pathname==='/watch'?u.searchParams.get('v'):u.pathname.split('/')[2];
+            if(/^(?:(?:www\.|m\.)?youtube\.com|youtu\.be)$/.test(host)&&/^[A-Za-z0-9_-]{11}$/.test(id||''))urls.add('https://www.youtube.com/watch?v='+id);
+          }catch{}
         }
       }
     }
@@ -192,8 +197,13 @@ JS_DIRECTE = r"""(territory) => {
     const urls=new Set();
     for(const node of [el,...el.querySelectorAll('*')]){
       for(const attr of node.attributes||[]){
-        for(const m of attr.value.matchAll(/https?:\/\/(?:www\.)?okliga\.tv\/player\/\d+(?![\w/])/gi)){
-          try{const u=new URL(m[0]);if(/^\/player\/\d+$/.test(u.pathname)&&/^(?:www\.)?okliga\.tv$/i.test(u.hostname))urls.add('https://www.okliga.tv'+u.pathname);}catch{}
+        for(const m of attr.value.matchAll(/https:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?[^"' <>\s]+|(?:live|embed)\/[A-Za-z0-9_-]{11})|youtu\.be\/[A-Za-z0-9_-]{11})/gi)){
+          try{
+            const u=new URL(m[0].replace(/&amp;/g,'&'));
+            const host=u.hostname.toLowerCase();
+            const id=host==='youtu.be'?u.pathname.slice(1):u.pathname==='/watch'?u.searchParams.get('v'):u.pathname.split('/')[2];
+            if(/^(?:(?:www\.|m\.)?youtube\.com|youtu\.be)$/.test(host)&&/^[A-Za-z0-9_-]{11}$/.test(id||''))urls.add('https://www.youtube.com/watch?v='+id);
+          }catch{}
         }
       }
     }
