@@ -9,6 +9,9 @@ from initial_queue import read
 from official_report import OFFICIAL_TABLES, official_tables, norm
 from consolidate_details import upsert
 
+def name_key(name):
+    return sorted(re.findall(r"[^\W_]+", norm(name), flags=re.UNICODE))
+
 async def run(league="339", match="3521"):
     from playwright.async_api import async_playwright
     fixture = next(r for r in read("resultats")["rows"] if str(r["leagueId"])==league and str(r["matchId"])==match)
@@ -16,7 +19,7 @@ async def run(league="339", match="3521"):
     async with async_playwright() as p:
         browser = await p.webkit.launch()
         try:
-            ctx = await browser.new_context(locale="en-GB",viewport={"width":1360,"height":980})
+            ctx = await browser.new_context(locale="en-GB",viewport={"width":390,"height":844},is_mobile=True,has_touch=True)
             page = await ctx.new_page()
             url = official_url(league,"calendar",partido=match)
             response = await page.goto(url,wait_until="domcontentloaded",timeout=30000)
@@ -25,6 +28,8 @@ async def run(league="339", match="3521"):
             guard(page,league)
             scope=page.locator(".sidgad-match-modal:visible")
             await scope.wait_for(timeout=15000)
+            tabs=scope.locator('button.sidgad-modal-tab-btn:visible')
+            print("WS_MOBILE_TABS",await tabs.evaluate_all("(els)=>els.map(e=>e.dataset.target)"),flush=True)
             tab=scope.locator('button[data-target="sidgad-ficha-acta"]:visible')
             await tab.wait_for(timeout=10000)
             if await tab.count()!=1:
@@ -44,9 +49,10 @@ async def run(league="339", match="3521"):
             if norm(report["metadata"].get("DATE - TIME"))!=norm(date+" - "+fixture["time"]):
                 raise ValueError("Report date/time mismatch")
             for r in report["rows"]:
-                matches=[x for x in partial["players"] if x.get("side")==r["side"] and x.get("shirtNumber")==r["shirtNumber"] and sorted(norm(x.get("name")).split())==sorted(norm(r["name"]).split())]
+                matches=[x for x in partial["players"] if x.get("side")==r["side"] and x.get("shirtNumber")==r["shirtNumber"] and name_key(x.get("name"))==name_key(r["name"])]
                 if len(matches)==1:
                     r["playerId"]=matches[0]["playerId"]
+            print("WS_REPORT_IDENTITY",json.dumps({"report":len(report["rows"]),"partial":len(partial["players"]),"linked":sum(bool(r.get("playerId")) for r in report["rows"]),"unmatched":[{"side":r["side"],"shirtNumber":r["shirtNumber"]} for r in report["rows"] if not r.get("playerId")] }),flush=True)
             if len(report["rows"])!=len(partial["players"]) or not all(r.get("playerId") for r in report["rows"]):
                 raise ValueError("Reference report player identity mismatch")
             stamp=datetime.now(timezone.utc).isoformat()
