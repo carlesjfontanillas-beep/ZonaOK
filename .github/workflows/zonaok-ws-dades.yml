@@ -1,0 +1,59 @@
+name: "ZonaOK - WS Dades"
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/zonaok-ws-dades.yml']
+permissions:
+  contents: write
+concurrency:
+  group: zonaok-ws-production
+  cancel-in-progress: false
+jobs:
+  recover:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      WS_RECOVERY_ENABLED: '1'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Validate recovery
+        run: |
+          python -m compileall -q worldskate
+          python -m unittest discover -s worldskate -p 'test_*.py' -v
+      - name: Check pending work
+        id: queue
+        run: |
+          PYTHONPATH=worldskate python - <<'PY' >> "$GITHUB_OUTPUT"
+          from initial_queue import read, discover, pending_tasks
+          print("run="+str(bool(pending_tasks(read("auto-estat"),discover()))).lower())
+          PY
+      - name: Install WebKit
+        if: steps.queue.outputs.run == 'true'
+        run: |
+          pip install 'playwright>=1.55,<2'
+          python -m playwright install --with-deps webkit
+      - name: Recover bounded blocks and save WS data only
+        if: steps.queue.outputs.run == 'true'
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for block in 1 2; do
+            git pull --rebase origin main
+            python worldskate/initial_queue.py --limit 5
+            python worldskate/crest_index.py
+            git add ws/
+            if ! git diff --cached --quiet; then
+              git commit -m "WS: production recovery block $block"
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+            if ! python -c 'import json; d=json.load(open("ws/auto-estat.json")); raise SystemExit(0 if any(t["attempts"]<2 and not t.get("deferredUntil") for t in d["pending"].values()) else 1)'; then break; fi
+          done
