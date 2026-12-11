@@ -90,10 +90,12 @@ class ConciliacioV29(unittest.TestCase):
         self.assertIsNone(v29.select_unique(dades, directe(
             '2026-11-21', '16:30', '', 'CPSC', 'EQUIP DESCONEGUT', 1, 1))[0])
 
-    def test_workflow_executa_el_conciliador_amb_club_data_hora(self):
-        workflow = (Path(__file__).resolve().parents[1] / '.github' / 'workflows' / 'zonaok-v29-directe-automatic.yml').read_text(encoding='utf-8')
-        self.assertIn("python3 scripts/zonaok_import_directe_v29_compat.py", workflow)
-        self.assertNotIn("\n            python3 scripts/zonaok_import_directe_v29.py\n", workflow)
+    def test_workflow_executa_importador_hc_actual(self):
+        root = Path(__file__).resolve().parents[1]
+        workflow = (root / '.github' / 'workflows' / 'zonaok-hc-import-live.yml').read_text(encoding='utf-8')
+        importer = (root / 'scripts' / 'zonaok_hc_import_live.py').read_text(encoding='utf-8')
+        self.assertIn("python scripts/zonaok_hc_import_live.py --mode", workflow)
+        self.assertIn("py('zonaok_fecapa_unificat.py','merge','--mode','directe'", importer)
 
     def test_mescla_només_marcadors(self):
         source = {
