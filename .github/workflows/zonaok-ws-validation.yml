@@ -49,6 +49,45 @@ jobs:
           python worldskate/bootstrap.py init
           python worldskate/bootstrap.py window
           python -m unittest discover -s worldskate -p 'test_*.py' -v
+      - name: Install local browser for interface smoke tests
+        run: |
+          pip install 'playwright>=1.55,<2'
+          python -m playwright install --with-deps chromium
+      - name: Test WS player search, favorites and federation isolation
+        run: |
+          python -m http.server 8765 > /tmp/zonaok-http.log 2>&1 &
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          import json
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              page=browser.new_page(viewport={"width":390,"height":844})
+              errors=[]
+              page.on("pageerror",lambda e: errors.append(str(e)))
+              page.route("**/*",lambda route: route.continue_() if route.request.url.startswith("http://127.0.0.1:8765/") else route.abort())
+              page.goto("http://127.0.0.1:8765/jugadors.html",wait_until="domcontentloaded")
+              page.wait_for_function("window.ZonaOKFederacions && window.ZonaOKWSJugadors")
+              page.locator('button[data-federation="ws"]').click(timeout=30000)
+              page.wait_for_function("window.ZonaOKWSJugadors.loaded")
+              page.wait_for_function("window.ZonaOKFederacions.mode === 'ws'")
+              page.locator("#jp-all").click()
+              page.wait_for_selector("#jp-list [data-zok-federation='WS']",timeout=30000)
+              assert page.locator("#jp-list [data-zok-federation='HC'], #jp-list [data-zok-federation='HE']").count()==0
+              page.locator("#jp-list .zok-jp-row-main").first.click()
+              page.wait_for_selector("#jp-profile-panel:not([hidden])")
+              page.locator("#jp-profile .zok-jp-star").click()
+              assert page.evaluate("window.ZonaOKWSJugadors.readFav().size") == 1
+              page.reload(wait_until="domcontentloaded")
+              page.wait_for_function("window.ZonaOKWSJugadors.loaded")
+              assert page.evaluate("window.ZonaOKWSJugadors.readFav().size") == 1
+              page.goto("http://127.0.0.1:8765/favorits.html",wait_until="domcontentloaded")
+              page.wait_for_function("window.ZonaOKWSJugadors.loaded")
+              page.wait_for_selector("#jugadors-favorits .zok-jp-selected-list input:checked",timeout=30000)
+              print("WS player search, profile, favorites reload and cross-page persistence OK")
+              print("Browser errors:",json.dumps(errors))
+              assert not errors,errors
+              browser.close()
+          PY
       - name: Recover previously validated calendar artifacts
         if: contains(github.event.head_commit.message, '[ws-save-calendars]')
         env:
