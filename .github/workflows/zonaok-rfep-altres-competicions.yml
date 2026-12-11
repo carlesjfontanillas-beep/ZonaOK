@@ -35,7 +35,7 @@ jobs:
         run: python rfep/importar_altres_competicions.py
       - name: Desar JSON independents i diagnòstics de cobertura
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: zonaok-rfep-altres-competicions
           path: rfep-altres-competicions/**/*.json

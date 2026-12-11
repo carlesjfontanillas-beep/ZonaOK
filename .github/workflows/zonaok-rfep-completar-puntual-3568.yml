@@ -39,7 +39,7 @@ jobs:
         run: python rfep/completar_puntual_3568.py
       - name: Desar JSON RFEP i diagnòstic de cobertura
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: zonaok-rfep-completacio-3568
           path: rfep-completacio/rfep-*.json

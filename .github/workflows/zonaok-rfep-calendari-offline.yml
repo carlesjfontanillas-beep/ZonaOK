@@ -50,7 +50,7 @@ jobs:
       - name: Recuperar jugadors observats i preparar cues de plantilles, fitxes i actes
         run: python rfep/preparar_pendents_3568.py --input pendents-rfep --output rfep-calendari-corregit
       - name: Desar JSON RFEP corregits sense publicar-los
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: zonaok-rfep-calendari-corregit
           path: rfep-calendari-corregit/*.json
