@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-11T21:47:01.329850+00:00",
+  "capturedAt": "2026-12-11T21:53:17.148298+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -1190,8 +1190,8 @@
       "category": "1ª CATALANA",
       "competition": "1ª CATALANA",
       "leagueId": "4776",
-      "capturedAt": "2026-12-06T13:09:13.405918+00:00",
-      "standingsAt": "2026-12-06T13:09:13.405918+00:00",
+      "capturedAt": "2026-12-11T21:53:17.148298+00:00",
+      "standingsAt": "2026-12-11T21:53:17.148298+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4776&vista=clasificaciones",
       "standings": [
         {
@@ -1288,6 +1288,29 @@
         },
         {
           "pos": "5",
+          "team": "CLUB PATI VILAFRANCA AKO",
+          "teamId": "12313",
+          "teamLogo": "/fecapa/images/logos_clubes/301.png",
+          "played": "12",
+          "points": "20",
+          "gf": "46",
+          "ga": "41",
+          "difference": "5",
+          "stats": {
+            "PTS": "20",
+            "PJ": "12",
+            "PG": "6",
+            "PE": "2",
+            "PP": "4",
+            "GF": "46",
+            "GC": "41",
+            "DIF": "5"
+          },
+          "shortTeam": "CPV",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "6",
           "team": "CH PALAFRUGELL",
           "teamId": "11219",
           "teamLogo": "/fecapa/images/logos_clubes/316.png",
@@ -1310,53 +1333,76 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "6",
-          "team": "CLUB PATI VILAFRANCA AKO",
-          "teamId": "12313",
-          "teamLogo": "/fecapa/images/logos_clubes/301.png",
-          "played": "11",
-          "points": "19",
+          "pos": "7",
+          "team": "CH MATARÓ",
+          "teamId": "11867",
+          "teamLogo": "/fecapa/images/logos_clubes/263.PNG",
+          "played": "12",
+          "points": "18",
           "gf": "44",
-          "ga": "39",
-          "difference": "5",
+          "ga": "43",
+          "difference": "1",
           "stats": {
-            "PTS": "19",
-            "PJ": "11",
+            "PTS": "18",
+            "PJ": "12",
             "PG": "6",
-            "PE": "1",
-            "PP": "4",
+            "PE": "0",
+            "PP": "6",
             "GF": "44",
-            "GC": "39",
-            "DIF": "5"
+            "GC": "43",
+            "DIF": "1"
           },
-          "shortTeam": "CPV",
+          "shortTeam": "CHM",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "7",
+          "pos": "8",
           "team": "CP RIUDOMS",
           "teamId": "11761",
           "teamLogo": "/fecapa/images/logos_clubes/330_4.png",
-          "played": "11",
+          "played": "12",
           "points": "18",
-          "gf": "39",
-          "ga": "41",
-          "difference": "-2",
+          "gf": "42",
+          "ga": "45",
+          "difference": "-3",
           "stats": {
             "PTS": "18",
-            "PJ": "11",
+            "PJ": "12",
             "PG": "6",
             "PE": "0",
-            "PP": "5",
-            "GF": "39",
-            "GC": "41",
-            "DIF": "-2"
+            "PP": "6",
+            "GF": "42",
+            "GC": "45",
+            "DIF": "-3"
           },
           "shortTeam": "CPR",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "8",
+          "pos": "9",
+          "team": "CH LLORET FITEL NETWORK",
+          "teamId": "11192",
+          "teamLogo": "/fecapa/images/logos_clubes/313_1.png",
+          "played": "12",
+          "points": "18",
+          "gf": "42",
+          "ga": "30",
+          "difference": "12",
+          "stats": {
+            "PTS": "18",
+            "PJ": "12",
+            "PG": "5",
+            "PE": "3",
+            "PP": "4",
+            "GF": "42",
+            "GC": "30",
+            "DIF": "12"
+          },
+          "shortTeam": "LLO",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "10",
           "team": "CLUB PATÍ MONJOS PANSALUD",
           "teamId": "11360",
           "teamLogo": "/fecapa/images/logos_clubes/267_3.png",
@@ -1379,30 +1425,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "9",
-          "team": "CH LLORET FITEL NETWORK",
-          "teamId": "11192",
-          "teamLogo": "/fecapa/images/logos_clubes/313_1.png",
-          "played": "11",
-          "points": "17",
-          "gf": "40",
-          "ga": "28",
-          "difference": "12",
-          "stats": {
-            "PTS": "17",
-            "PJ": "11",
-            "PG": "5",
-            "PE": "2",
-            "PP": "4",
-            "GF": "40",
-            "GC": "28",
-            "DIF": "12"
-          },
-          "shortTeam": "LLO",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "10",
+          "pos": "11",
           "team": "CH VILA-SECA-CEH OLIMPIC",
           "teamId": "12403",
           "teamLogo": "/fecapa/images/logos_clubes/334.png",
@@ -1425,7 +1448,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "11",
+          "pos": "12",
           "team": "CH CALDES RECAM LÀSER",
           "teamId": "11975",
           "teamLogo": "/fecapa/images/logos_clubes/237.png",
@@ -1445,29 +1468,6 @@
             "DIF": "-2"
           },
           "shortTeam": "CHC",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "12",
-          "team": "CH MATARÓ",
-          "teamId": "11867",
-          "teamLogo": "/fecapa/images/logos_clubes/263.PNG",
-          "played": "11",
-          "points": "15",
-          "gf": "40",
-          "ga": "40",
-          "difference": "0",
-          "stats": {
-            "PTS": "15",
-            "PJ": "11",
-            "PG": "5",
-            "PE": "0",
-            "PP": "6",
-            "GF": "40",
-            "GC": "40",
-            "DIF": "0"
-          },
-          "shortTeam": "CHM",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -3567,8 +3567,8 @@
       "category": "2ª CATALANA FEMENINA",
       "competition": "2ª CATALANA FEMENINA",
       "leagueId": "4780",
-      "capturedAt": "2026-12-11T21:47:01.329850+00:00",
-      "standingsAt": "2026-12-11T21:47:01.329850+00:00",
+      "capturedAt": "2026-12-11T21:53:17.148298+00:00",
+      "standingsAt": "2026-12-11T21:53:17.148298+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4780&vista=clasificaciones",
       "standings": [
         {
@@ -20515,8 +20515,8 @@
       "competition": "FEM 17 OR",
       "leagueId": "4793",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4793&vista=clasificaciones",
-      "capturedAt": "2026-12-11T21:47:01.329850+00:00",
-      "standingsAt": "2026-12-11T21:47:01.329850+00:00",
+      "capturedAt": "2026-12-11T21:53:17.148298+00:00",
+      "standingsAt": "2026-12-11T21:53:17.148298+00:00",
       "standings": [
         {
           "pos": "1",
@@ -39568,14 +39568,20 @@
     {
       "leagueId": "4776",
       "group": "1ª CATALANA GRUP B",
+      "team": "CLUB PATI VILAFRANCA AKO",
+      "shortTeam": "CPV"
+    },
+    {
+      "leagueId": "4776",
+      "group": "1ª CATALANA GRUP B",
       "team": "CH PALAFRUGELL",
       "shortTeam": "CHP"
     },
     {
       "leagueId": "4776",
       "group": "1ª CATALANA GRUP B",
-      "team": "CLUB PATI VILAFRANCA AKO",
-      "shortTeam": "CPV"
+      "team": "CH MATARÓ",
+      "shortTeam": "CHM"
     },
     {
       "leagueId": "4776",
@@ -39586,14 +39592,14 @@
     {
       "leagueId": "4776",
       "group": "1ª CATALANA GRUP B",
-      "team": "CLUB PATÍ MONJOS PANSALUD",
-      "shortTeam": "CPM"
+      "team": "CH LLORET FITEL NETWORK",
+      "shortTeam": "LLO"
     },
     {
       "leagueId": "4776",
       "group": "1ª CATALANA GRUP B",
-      "team": "CH LLORET FITEL NETWORK",
-      "shortTeam": "LLO"
+      "team": "CLUB PATÍ MONJOS PANSALUD",
+      "shortTeam": "CPM"
     },
     {
       "leagueId": "4776",
@@ -39606,12 +39612,6 @@
       "group": "1ª CATALANA GRUP B",
       "team": "CH CALDES RECAM LÀSER",
       "shortTeam": "CHC"
-    },
-    {
-      "leagueId": "4776",
-      "group": "1ª CATALANA GRUP B",
-      "team": "CH MATARÓ",
-      "shortTeam": "CHM"
     },
     {
       "leagueId": "4776",
