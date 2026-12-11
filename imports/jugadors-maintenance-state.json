@@ -499859,7 +499859,7 @@
     "4781|153204": {
       "status": "pending",
       "fingerprint": "[10,0,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153204\"]",
-      "checkedAt": "2026-12-11T21:07:41.256545+00:00",
+      "checkedAt": "2026-12-11T21:15:05.383457+00:00",
       "statsAttemptRevision": 4,
       "partial": false,
       "incompleteReason": "TimeoutError"
@@ -500829,6 +500829,229 @@
           {
             "period": "TOTAL",
             "score": "4-10",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4779|148026": {
+      "status": "verified",
+      "fingerprint": "[3,2,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148026\"]",
+      "checkedAt": "2026-12-11T21:14:11.742957+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "3",
+            "away": "2"
+          },
+          "FALTES": {
+            "home": "7",
+            "away": "8"
+          },
+          "TARGETES BLAVES": {
+            "home": "1",
+            "away": "1"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 7,
+          "away": 8
+        },
+        "header": {
+          "competition": "2ª CATALANA GRUP B",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ DE LES CASERNES",
+          "dateTime": "11/12/2026 - 20:30",
+          "round": "JORNADA 10",
+          "referee1": "PICÓ RAMOS, DANIEL"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "MARTINEZ MARTINEZ, ALVARO"
+            },
+            {
+              "role": "Delegat",
+              "name": "ALVAREZ CARALT, IRENE"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "BAREA LOPEZ, RAFAEL"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "GALLEN UTSET, XAVIER"
+            },
+            {
+              "role": "Delegat",
+              "name": "GAY CRUELLS, JOSEP MARIA"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "3-2",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4790|149020": {
+      "status": "verified",
+      "fingerprint": "[4,8,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=calendar&partido=149020\"]",
+      "checkedAt": "2026-12-11T21:14:11.750306+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "4",
+            "away": "8"
+          },
+          "FALTES": {
+            "home": "4",
+            "away": "8"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 4,
+          "away": 8
+        },
+        "header": {
+          "competition": "ALEVÍ PLATA 3",
+          "season": "2026/2027",
+          "venue": "LA SALLE",
+          "dateTime": "11/12/2026 - 21:00",
+          "round": "JORNADA 8",
+          "referee1": "VENTURA SERNA, ENRIC"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Delegat",
+              "name": "MAJUELOS MALLORQUIN, DAMIAN"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "PUJOL FEIXA, MARTI"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "NICOLAS VERASTEGUI, KEHISA"
+            },
+            {
+              "role": "Delegat",
+              "name": "MORALES CUBEROS, MANUEL"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "4-8",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4786|152010": {
+      "status": "verified",
+      "fingerprint": "[4,2,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152010\"]",
+      "checkedAt": "2026-12-11T21:15:05.383419+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "4",
+            "away": "2"
+          },
+          "FALTES": {
+            "home": "2",
+            "away": "7"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 2,
+          "away": 7
+        },
+        "header": {
+          "competition": "INFANTIL OR 3",
+          "season": "2026/2027",
+          "venue": "CIUTAT ESPORTIVA BLANES VERMELLA",
+          "dateTime": "11/12/2026 - 20:45",
+          "round": "JORNADA 11",
+          "referee1": "ARIZA BURGOS, DAVID"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "LLADÓ PONS, XAVIER"
+            },
+            {
+              "role": "Delegat",
+              "name": "GASSÓ CHECA, ALBERT"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "AMBLAS MARONDO, XEVI"
+            },
+            {
+              "role": "Delegat",
+              "name": "MARTIN-ROMO BENITEZ-CANO, VICTOR MANUEL"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "4-2",
             "fouls": "0-0"
           }
         ],

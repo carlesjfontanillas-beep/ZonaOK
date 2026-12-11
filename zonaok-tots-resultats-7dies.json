@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-11T21:12:15Z",
+  "publishedAt": "2026-12-11T21:16:38Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "resultats-7dies",
   "agendaCount": 12251,
@@ -7115,20 +7115,22 @@
       "venue": "PAVELLÓ DE LES CASERNES",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "148026",
+      "leagueId": "4779",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148026",
       "status": "FINAL",
       "round": "",
       "homeScore": 3,
       "awayScore": 2,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-11T21:12:14Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-11T21:14:11.742957+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-11T21:12:14Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-11T21:12:14Z",
-      "lastDirecteAt": "2026-12-11T21:12:14Z"
+      "lastDirecteAt": "2026-12-11T21:12:14Z",
+      "actaCheckedAt": "2026-12-11T21:14:11.742957+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-12-11",
@@ -7163,16 +7165,16 @@
       "venue": "CIUTAT ESPORTIVA BLANES VERMELLA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "152010",
+      "leagueId": "4786",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152010",
       "status": "FINAL",
       "round": "",
       "homeScore": 4,
       "awayScore": 2,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-11T21:12:14Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-11T21:15:05.383419+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-11T21:12:14Z",
       "lastAgendaAt": "2026-12-02T06:29:29Z",
       "agendaScheduleChange": {
@@ -7182,7 +7184,9 @@
         "proof": "unique-season-pair"
       },
       "finalDetectedAt": "2026-12-11T21:03:55Z",
-      "lastDirecteAt": "2026-12-11T21:12:14Z"
+      "lastDirecteAt": "2026-12-11T21:12:14Z",
+      "actaCheckedAt": "2026-12-11T21:15:05.383419+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-12-11",
@@ -7193,16 +7197,16 @@
       "venue": "LA SALLE",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "149020",
+      "leagueId": "4790",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=calendar&partido=149020",
       "status": "FINAL",
       "round": "",
       "homeScore": 4,
       "awayScore": 8,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-11T21:12:14Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-11T21:14:11.750306+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-11T21:12:14Z",
       "lastAgendaAt": "2026-12-02T06:29:29Z",
       "agendaScheduleChange": {
@@ -7212,7 +7216,9 @@
         "proof": "unique-season-pair"
       },
       "finalDetectedAt": "2026-12-11T21:12:14Z",
-      "lastDirecteAt": "2026-12-11T21:12:14Z"
+      "lastDirecteAt": "2026-12-11T21:12:14Z",
+      "actaCheckedAt": "2026-12-11T21:14:11.750306+00:00",
+      "actaState": "available"
     }
   ]
 }
