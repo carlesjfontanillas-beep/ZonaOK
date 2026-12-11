@@ -61,6 +61,9 @@ def discover():
         return {(str(r["leagueId"]),str(r["matchId"])) for r in read(name)["rows"]}
     completed_details = match_keys("actes-parcials") & match_keys("incidencies")
     details = sorted(final_keys - completed_details)
+    reports = sorted((final_keys & completed_details) - match_keys("actes"))
+    for league, mid in reports:
+        add("official-report", league, mid)
     known_rosters = read("jugadors-parcial").get("capturedByTeam",{})
     rosters = []
     for r in read("equips")["rows"]:
@@ -152,8 +155,13 @@ async def run(limit):
                 key = task_key(task["kind"],task["league"],task["id"])
                 try:
                     context = en if task["kind"] in ("match-probe","match-detail") else es
-                    await asyncio.wait_for(capture(context,task["league"],task["kind"],task["id"] or None),timeout=55)
-                    count = store_task(task)
+                    if task["kind"] == "official-report":
+                        from report_probe import run as capture_report
+                        await asyncio.wait_for(capture_report(task["league"],task["id"]),timeout=65)
+                        count = 1
+                    else:
+                        await asyncio.wait_for(capture(context,task["league"],task["kind"],task["id"] or None),timeout=55)
+                        count = store_task(task)
                     state["pending"].pop(key,None)
                     print("WS_QUEUE_SAVED",key,count,flush=True)
                 except Exception as exc:
