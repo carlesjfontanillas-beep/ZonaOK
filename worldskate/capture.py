@@ -23,6 +23,7 @@ def guard(page, league):
 
 async def stable(page, js, arg, valid, league):
     previous = None
+    result = None
     repeats = 0
     for _ in range(24):
         await page.wait_for_timeout(650)
@@ -37,6 +38,15 @@ async def stable(page, js, arg, valid, league):
         previous = signature
         if repeats >= 3:
             return result
+    if isinstance(result, dict):
+        rows = result.get("rows", [])
+        diagnostic = {k: result.get(k) for k in ("examined", "invalid", "ambiguousIds", "leaguesFound", "requestedLeague", "provisional")}
+        diagnostic["rowCount"] = len(rows)
+        diagnostic["discarded"] = result.get("discarded", [])[:10]
+        diagnostic["rowSample"] = [{k: r.get(k) for k in ("leagueId", "competition", "round", "home", "away", "matchId", "iso", "time")} for r in rows[:8]]
+        diagnostic["duplicateFixtures"] = len(rows) - len({(r.get("competition"), r.get("round"), r.get("home"), r.get("away")) for r in rows})
+        print("WS_DIAGNOSTIC", league, json.dumps(diagnostic, ensure_ascii=False), flush=True)
+        save(league, "rejected-diagnostic", diagnostic, page.url)
     raise ValueError("Incomplete or unstable source")
 
 def check_calendar(data, league):
