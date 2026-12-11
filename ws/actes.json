@@ -1,7 +1,7 @@
 {
   "source": "WSE",
   "federation": "WS",
-  "capturedAt": "2026-12-11T16:34:16.914634+00:00",
+  "capturedAt": "2026-12-11T16:55:43.973973+00:00",
   "rows": [
     {
       "source": "WSE",
@@ -3071,6 +3071,5068 @@
           "away": {
             "teamScore": 3,
             "sumRecordedPlayerGoals": 3,
+            "matches": true
+          }
+        }
+      }
+    },
+    {
+      "source": "WSE",
+      "federation": "WS",
+      "leagueId": "339",
+      "matchId": "3295",
+      "capturedAt": "2026-12-11T16:55:23.134284+00:00",
+      "url": "https://www.wse.sidgad.com/?liga=339&vista=calendar&partido=3295",
+      "status": "final",
+      "report": {
+        "rows": [
+          {
+            "side": "home",
+            "teamName": "CP CALAFELL LA MNORQUINA",
+            "shirtNumber": 10,
+            "name": "SERRA MOLIST,MARTÍ",
+            "stats": {
+              "yellowCards": 1
+            },
+            "rawFields": {
+              "startingFive": "5",
+              "goalkeeper": "P",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "1",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "startingFive": true,
+            "position": "goalkeeper",
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "3801"
+          },
+          {
+            "side": "home",
+            "teamName": "CP CALAFELL LA MNORQUINA",
+            "shirtNumber": 5,
+            "name": "ESCALA LÓPEZ,MIQUEL",
+            "stats": {
+              "goals": 1
+            },
+            "rawFields": {
+              "startingFive": "",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "1",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "2501"
+          },
+          {
+            "side": "home",
+            "teamName": "CP CALAFELL LA MNORQUINA",
+            "shirtNumber": 6,
+            "name": "DOMÈNECH GONZÁLEZ,CARLES",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "",
+              "goalkeeper": "",
+              "captain": "C",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "captain": true,
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "7619"
+          },
+          {
+            "side": "home",
+            "teamName": "CP CALAFELL LA MNORQUINA",
+            "shirtNumber": 8,
+            "name": "GARCIA BIELSA,JERONIMO",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "3676"
+          },
+          {
+            "side": "home",
+            "teamName": "CP CALAFELL LA MNORQUINA",
+            "shirtNumber": 33,
+            "name": "PUJALTE,JOAN",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "5",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "startingFive": true,
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "724"
+          },
+          {
+            "side": "home",
+            "teamName": "CP CALAFELL LA MNORQUINA",
+            "shirtNumber": 47,
+            "name": "PUJADAS COLOMER,BIEL",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "5",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "startingFive": true,
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "2686"
+          },
+          {
+            "side": "home",
+            "teamName": "CP CALAFELL LA MNORQUINA",
+            "shirtNumber": 55,
+            "name": "GABARRÓ FEIXES,JOAQUIM",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "2508"
+          },
+          {
+            "side": "home",
+            "teamName": "CP CALAFELL LA MNORQUINA",
+            "shirtNumber": 74,
+            "name": "MARIMON BERGÉ,ALEIX",
+            "stats": {
+              "goals": 1
+            },
+            "rawFields": {
+              "startingFive": "5",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "1",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "startingFive": true,
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "720"
+          },
+          {
+            "side": "home",
+            "teamName": "CP CALAFELL LA MNORQUINA",
+            "shirtNumber": 83,
+            "name": "FOLGUERA CASTELLS,SERGI",
+            "stats": {
+              "yellowCards": 1
+            },
+            "rawFields": {
+              "startingFive": "5",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "1",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "startingFive": true,
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "2736"
+          },
+          {
+            "side": "home",
+            "teamName": "CP CALAFELL LA MNORQUINA",
+            "shirtNumber": 41,
+            "name": "GARMENDIA MATEOS,ELOY",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "",
+              "goalkeeper": "P",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "position": "goalkeeper",
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "4770"
+          },
+          {
+            "side": "away",
+            "teamName": "HC LICEO",
+            "shirtNumber": 20,
+            "name": "ROCA I SUBIRANA,BLAI",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "5",
+              "goalkeeper": "P",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "startingFive": true,
+            "position": "goalkeeper",
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "9276"
+          },
+          {
+            "side": "away",
+            "teamName": "HC LICEO",
+            "shirtNumber": 3,
+            "name": "XAUS MOLINARI,ARNAU",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "2433"
+          },
+          {
+            "side": "away",
+            "teamName": "HC LICEO",
+            "shirtNumber": 6,
+            "name": "LAMAS,EDUARD",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "587"
+          },
+          {
+            "side": "away",
+            "teamName": "HC LICEO",
+            "shirtNumber": 7,
+            "name": "COPA CHAS,JACOBO",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "5",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "startingFive": true,
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "2500"
+          },
+          {
+            "side": "away",
+            "teamName": "HC LICEO",
+            "shirtNumber": 8,
+            "name": "TORRES,DAVID",
+            "stats": {
+              "goals": 1
+            },
+            "rawFields": {
+              "startingFive": "5",
+              "goalkeeper": "",
+              "captain": "C",
+              "goals": "1",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "startingFive": true,
+            "captain": true,
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "2296"
+          },
+          {
+            "side": "away",
+            "teamName": "HC LICEO",
+            "shirtNumber": 11,
+            "name": "PAIVA,NUNO",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "5",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "startingFive": true,
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "2731"
+          },
+          {
+            "side": "away",
+            "teamName": "HC LICEO",
+            "shirtNumber": 13,
+            "name": "SAAVEDRA RODRIGUEZ,BRUNO",
+            "stats": {
+              "goals": 1
+            },
+            "rawFields": {
+              "startingFive": "5",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "1",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "startingFive": true,
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "2944"
+          },
+          {
+            "side": "away",
+            "teamName": "HC LICEO",
+            "shirtNumber": 15,
+            "name": "PLATERO,FRANCO",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "2298"
+          },
+          {
+            "side": "away",
+            "teamName": "HC LICEO",
+            "shirtNumber": 57,
+            "name": "PEREZ,TONI",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "2269"
+          },
+          {
+            "side": "away",
+            "teamName": "HC LICEO",
+            "shirtNumber": 10,
+            "name": "MARTINEZ EDREIRA,ELOI",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "",
+              "goalkeeper": "P",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "position": "goalkeeper",
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "8157"
+          }
+        ],
+        "teams": {
+          "home": {
+            "name": "CP CALAFELL LA MNORQUINA",
+            "score": 2,
+            "timeoutsP1": "01:32 | 10:15",
+            "timeoutsP2": "05:16 | 10:28"
+          },
+          "away": {
+            "name": "HC LICEO",
+            "score": 2,
+            "timeoutsP1": "05:25 | 14:55",
+            "timeoutsP2": "06:59"
+          }
+        },
+        "staff": [
+          {
+            "side": "home",
+            "role": "Coach",
+            "name": "CABESTANY VIVES, GUILLEM"
+          },
+          {
+            "side": "home",
+            "role": "Assistant coach",
+            "name": "SAMA, JAVIER"
+          },
+          {
+            "side": "home",
+            "role": "Team manager",
+            "name": "LOPEZ, JOSE"
+          },
+          {
+            "side": "home",
+            "role": "Assistant",
+            "name": "ROVIRA VILA, ALEIX"
+          },
+          {
+            "side": "home",
+            "role": "Assistant",
+            "name": "CAMPON SAENZ, FERNANDO"
+          },
+          {
+            "side": "away",
+            "role": "Coach",
+            "name": "COPA, JUAN"
+          },
+          {
+            "side": "away",
+            "role": "Assistant coach",
+            "name": "SANFIZ ARIAS, HENRIQUE"
+          },
+          {
+            "side": "away",
+            "role": "Team manager",
+            "name": "DOMINGUEZ TORDERA, GUILLERMO"
+          }
+        ],
+        "periods": [
+          {
+            "period": "1",
+            "score": "1-0",
+            "fouls": "2-4"
+          },
+          {
+            "period": "2",
+            "score": "1-2",
+            "fouls": "2-5"
+          },
+          {
+            "period": "3",
+            "score": "",
+            "fouls": ""
+          },
+          {
+            "period": "4",
+            "score": "",
+            "fouls": ""
+          },
+          {
+            "period": "Penalties",
+            "score": "",
+            "fouls": ""
+          },
+          {
+            "period": "TOTAL",
+            "score": "2-2",
+            "fouls": "4-9"
+          }
+        ],
+        "metadata": {
+          "COMPETITION": "WSE CHAMPIONS LEAGUE MEN",
+          "SEASON": "2026/2027",
+          "VENUE": "",
+          "TOWN": "",
+          "DATE - TIME": "26/11/2026 - 20:00",
+          "ROUND": "",
+          "REFEREE 1": "OLIVEIRA, MANUEL",
+          "REFEREE 2": "OLIVEIRA, FILIPE",
+          "ASSISTANT REFEREE": "ANGLES BATISTA, JAUME",
+          "TIMEKEEPER": "BESORA DEL FRESNO, SALVADOR",
+          "VENUE DELEGATE": "MIRACLE ROSELL, ORIOL",
+          "WSE DELEGATE": "",
+          "REPORT DELEGATE": "",
+          "START TIME": ""
+        },
+        "validated": true,
+        "layoutDiagnostic": [
+          {
+            "row": 8,
+            "kind": "team-heading",
+            "side": "home",
+            "cellCount": 7,
+            "parsed": true
+          },
+          {
+            "row": 9,
+            "kind": "player-header",
+            "side": "home",
+            "columns": [
+              "number",
+              "startingFive",
+              "goalkeeper",
+              "captain",
+              "name",
+              "goals",
+              "assists"
+            ]
+          },
+          {
+            "row": 30,
+            "kind": "team-heading",
+            "side": "away",
+            "cellCount": 7,
+            "parsed": true
+          },
+          {
+            "row": 31,
+            "kind": "player-header",
+            "side": "away",
+            "columns": [
+              "number",
+              "startingFive",
+              "goalkeeper",
+              "captain",
+              "name",
+              "goals",
+              "assists"
+            ]
+          }
+        ],
+        "scoreCheck": {
+          "home": {
+            "teamScore": 2,
+            "sumRecordedPlayerGoals": 2,
+            "matches": true
+          },
+          "away": {
+            "teamScore": 2,
+            "sumRecordedPlayerGoals": 2,
+            "matches": true
+          }
+        }
+      }
+    },
+    {
+      "source": "WSE",
+      "federation": "WS",
+      "leagueId": "339",
+      "matchId": "3297",
+      "capturedAt": "2026-12-11T16:55:28.389583+00:00",
+      "url": "https://www.wse.sidgad.com/?liga=339&vista=calendar&partido=3297",
+      "status": "final",
+      "report": {
+        "rows": [
+          {
+            "side": "home",
+            "teamName": "SPORTING CP",
+            "shirtNumber": 47,
+            "name": "EDO,ALEJANDRO",
+            "stats": {
+              "yellowCards": 1
+            },
+            "rawFields": {
+              "startingFive": "5",
+              "goalkeeper": "P",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "1",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "startingFive": true,
+            "position": "goalkeeper",
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "7819"
+          },
+          {
+            "side": "home",
+            "teamName": "SPORTING CP",
+            "shirtNumber": 2,
+            "name": "CERVERA DEL FRESNO,NIL",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "3595"
+          },
+          {
+            "side": "home",
+            "teamName": "SPORTING CP",
+            "shirtNumber": 7,
+            "name": "BESSA,RAFAEL",
+            "stats": {
+              "goals": 1
+            },
+            "rawFields": {
+              "startingFive": "",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "1",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "2420"
+          },
+          {
+            "side": "home",
+            "teamName": "SPORTING CP",
+            "shirtNumber": 10,
+            "name": "RAMPULLA,DANILO",
+            "stats": {
+              "goals": 2
+            },
+            "rawFields": {
+              "startingFive": "5",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "2",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "startingFive": true,
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "2293"
+          },
+          {
+            "side": "home",
+            "teamName": "SPORTING CP",
+            "shirtNumber": 14,
+            "name": "VERONA,ALESSANDRO",
+            "stats": {
+              "goals": 1
+            },
+            "rawFields": {
+              "startingFive": "",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "1",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "526"
+          },
+          {
+            "side": "home",
+            "teamName": "SPORTING CP",
+            "shirtNumber": 33,
+            "name": "NAVARRO VAN KETS,FACUNDO",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "5",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "startingFive": true,
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "6558"
+          },
+          {
+            "side": "home",
+            "teamName": "SPORTING CP",
+            "shirtNumber": 87,
+            "name": "BRIDGE,FACUNDO",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "211"
+          },
+          {
+            "side": "home",
+            "teamName": "SPORTING CP",
+            "shirtNumber": 88,
+            "name": "BARATA,DIOGO",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "5",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "startingFive": true,
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "707"
+          },
+          {
+            "side": "home",
+            "teamName": "SPORTING CP",
+            "shirtNumber": 99,
+            "name": "ROMERO,GONZALO",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "5",
+              "goalkeeper": "",
+              "captain": "C",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "startingFive": true,
+            "captain": true,
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "374"
+          },
+          {
+            "side": "home",
+            "teamName": "SPORTING CP",
+            "shirtNumber": 68,
+            "name": "MARANTE,ANTONIO",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "",
+              "goalkeeper": "P",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "position": "goalkeeper",
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "4210"
+          },
+          {
+            "side": "away",
+            "teamName": "OC BARCELOS",
+            "shirtNumber": 1,
+            "name": "TORRENTS,GUILLEM",
+            "stats": {
+              "yellowCards": 1
+            },
+            "rawFields": {
+              "startingFive": "5",
+              "goalkeeper": "P",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "1",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "startingFive": true,
+            "position": "goalkeeper",
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "2112"
+          },
+          {
+            "side": "away",
+            "teamName": "OC BARCELOS",
+            "shirtNumber": 4,
+            "name": "BENTO,MARTIM",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "9244"
+          },
+          {
+            "side": "away",
+            "teamName": "OC BARCELOS",
+            "shirtNumber": 8,
+            "name": "SILVA,PEDRO",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "5",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "startingFive": true,
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "7910"
+          },
+          {
+            "side": "away",
+            "teamName": "OC BARCELOS",
+            "shirtNumber": 11,
+            "name": "RAMOS,CARLOS",
+            "stats": {
+              "goals": 1
+            },
+            "rawFields": {
+              "startingFive": "5",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "1",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "startingFive": true,
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "2340"
+          },
+          {
+            "side": "away",
+            "teamName": "OC BARCELOS",
+            "shirtNumber": 19,
+            "name": "QUERIDO,LUIS",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "",
+              "goalkeeper": "",
+              "captain": "C",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "captain": true,
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "2280"
+          },
+          {
+            "side": "away",
+            "teamName": "OC BARCELOS",
+            "shirtNumber": 24,
+            "name": "VIEIRA,MIGUEL",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "7913"
+          },
+          {
+            "side": "away",
+            "teamName": "OC BARCELOS",
+            "shirtNumber": 44,
+            "name": "ROCHA,MIGUEL",
+            "stats": {
+              "goals": 1,
+              "yellowCards": 1
+            },
+            "rawFields": {
+              "startingFive": "5",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "1",
+              "assists": "",
+              "yellowCards": "1",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "startingFive": true,
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "2283"
+          },
+          {
+            "side": "away",
+            "teamName": "OC BARCELOS",
+            "shirtNumber": 75,
+            "name": "HONÓRIO,LUCAS",
+            "stats": {
+              "yellowCards": 1
+            },
+            "rawFields": {
+              "startingFive": "",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "1",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "714"
+          },
+          {
+            "side": "away",
+            "teamName": "OC BARCELOS",
+            "shirtNumber": 97,
+            "name": "MORALES FUSTER,IVAN",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "5",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "startingFive": true,
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "2684"
+          },
+          {
+            "side": "away",
+            "teamName": "OC BARCELOS",
+            "shirtNumber": 27,
+            "name": "BELCHIOR,LUIS",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "",
+              "goalkeeper": "P",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "position": "goalkeeper",
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "7909"
+          }
+        ],
+        "teams": {
+          "home": {
+            "name": "SPORTING CP",
+            "score": 4,
+            "timeoutsP1": "12:28",
+            "timeoutsP2": "06:41"
+          },
+          "away": {
+            "name": "OC BARCELOS",
+            "score": 2,
+            "timeoutsP1": "07:48 | 15:30",
+            "timeoutsP2": "03:04 | 15:21"
+          }
+        },
+        "staff": [
+          {
+            "side": "home",
+            "role": "Coach",
+            "name": "EDO BOSCH, JUAN IGNACIO"
+          },
+          {
+            "side": "home",
+            "role": "Assistant coach",
+            "name": "PINTO VIEIRA, JORGE MIGUEL"
+          },
+          {
+            "side": "home",
+            "role": "Team manager",
+            "name": "GIL, PEDRO"
+          },
+          {
+            "side": "home",
+            "role": "Assistant",
+            "name": "VIEIRA, MAURO"
+          },
+          {
+            "side": "home",
+            "role": "Assistant",
+            "name": "RIBEIRO, LUIS"
+          },
+          {
+            "side": "home",
+            "role": "Assistant",
+            "name": "FORTUNATO, JORGE"
+          },
+          {
+            "side": "away",
+            "role": "Coach",
+            "name": "NETO, RUI"
+          },
+          {
+            "side": "away",
+            "role": "Assistant coach",
+            "name": "LOPES, MIGUEL"
+          },
+          {
+            "side": "away",
+            "role": "Team manager",
+            "name": "GOMES, ANTONIO"
+          },
+          {
+            "side": "away",
+            "role": "Assistant",
+            "name": "SALGUEIRO, LUÍS"
+          }
+        ],
+        "periods": [
+          {
+            "period": "1",
+            "score": "1-2",
+            "fouls": "4-6"
+          },
+          {
+            "period": "2",
+            "score": "3-0",
+            "fouls": "4-3"
+          },
+          {
+            "period": "3",
+            "score": "",
+            "fouls": ""
+          },
+          {
+            "period": "4",
+            "score": "",
+            "fouls": ""
+          },
+          {
+            "period": "Penalties",
+            "score": "",
+            "fouls": ""
+          },
+          {
+            "period": "TOTAL",
+            "score": "4-2",
+            "fouls": "8-9"
+          }
+        ],
+        "metadata": {
+          "COMPETITION": "WSE CHAMPIONS LEAGUE MEN",
+          "SEASON": "2026/2027",
+          "VENUE": "",
+          "TOWN": "",
+          "DATE - TIME": "26/11/2026 - 20:00",
+          "ROUND": "",
+          "REFEREE 1": "FERRARI, FRANCO",
+          "REFEREE 2": "CARMAZZI, MASSIMILIANO",
+          "ASSISTANT REFEREE": "ALVES, TIAGO",
+          "TIMEKEEPER": "PIMENTA, PEDRO",
+          "VENUE DELEGATE": "",
+          "WSE DELEGATE": "",
+          "REPORT DELEGATE": "",
+          "START TIME": ""
+        },
+        "validated": true,
+        "layoutDiagnostic": [
+          {
+            "row": 8,
+            "kind": "team-heading",
+            "side": "home",
+            "cellCount": 7,
+            "parsed": true
+          },
+          {
+            "row": 9,
+            "kind": "player-header",
+            "side": "home",
+            "columns": [
+              "number",
+              "startingFive",
+              "goalkeeper",
+              "captain",
+              "name",
+              "goals",
+              "assists"
+            ]
+          },
+          {
+            "row": 30,
+            "kind": "team-heading",
+            "side": "away",
+            "cellCount": 7,
+            "parsed": true
+          },
+          {
+            "row": 31,
+            "kind": "player-header",
+            "side": "away",
+            "columns": [
+              "number",
+              "startingFive",
+              "goalkeeper",
+              "captain",
+              "name",
+              "goals",
+              "assists"
+            ]
+          }
+        ],
+        "scoreCheck": {
+          "home": {
+            "teamScore": 4,
+            "sumRecordedPlayerGoals": 4,
+            "matches": true
+          },
+          "away": {
+            "teamScore": 2,
+            "sumRecordedPlayerGoals": 2,
+            "matches": true
+          }
+        }
+      }
+    },
+    {
+      "source": "WSE",
+      "federation": "WS",
+      "leagueId": "339",
+      "matchId": "3298",
+      "capturedAt": "2026-12-11T16:55:33.608942+00:00",
+      "url": "https://www.wse.sidgad.com/?liga=339&vista=calendar&partido=3298",
+      "status": "final",
+      "report": {
+        "rows": [
+          {
+            "side": "home",
+            "teamName": "IGUALADA RIGAT HC",
+            "shirtNumber": 1,
+            "name": "CARRION ZANETTI,JUAN MANUEL",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "5",
+              "goalkeeper": "P",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "startingFive": true,
+            "position": "goalkeeper",
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "2833"
+          },
+          {
+            "side": "home",
+            "teamName": "IGUALADA RIGAT HC",
+            "shirtNumber": 2,
+            "name": "OVIEDO FORS,GERARD",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "9724"
+          },
+          {
+            "side": "home",
+            "teamName": "IGUALADA RIGAT HC",
+            "shirtNumber": 3,
+            "name": "LLANES GALITÓ,BIEL",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "5",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "startingFive": true,
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "5748"
+          },
+          {
+            "side": "home",
+            "teamName": "IGUALADA RIGAT HC",
+            "shirtNumber": 4,
+            "name": "PASCUAL DIAS,MATIAS",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "5",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "startingFive": true,
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "372"
+          },
+          {
+            "side": "home",
+            "teamName": "IGUALADA RIGAT HC",
+            "shirtNumber": 8,
+            "name": "RUANO COMPAÑY,JOAN",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "2811"
+          },
+          {
+            "side": "home",
+            "teamName": "IGUALADA RIGAT HC",
+            "shirtNumber": 21,
+            "name": "CARDIL JOVE,ALEX",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "5",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "startingFive": true,
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "7239"
+          },
+          {
+            "side": "home",
+            "teamName": "IGUALADA RIGAT HC",
+            "shirtNumber": 32,
+            "name": "CAROL TOMAS,MARC",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "5",
+              "goalkeeper": "",
+              "captain": "C",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "startingFive": true,
+            "captain": true,
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "3594"
+          },
+          {
+            "side": "home",
+            "teamName": "IGUALADA RIGAT HC",
+            "shirtNumber": 68,
+            "name": "BORRAS LLAMAS,ALEIX",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "4195"
+          },
+          {
+            "side": "home",
+            "teamName": "IGUALADA RIGAT HC",
+            "shirtNumber": 70,
+            "name": "CABEZAS LANDA,IÑAKI",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "7389"
+          },
+          {
+            "side": "home",
+            "teamName": "IGUALADA RIGAT HC",
+            "shirtNumber": 10,
+            "name": "MARQUÈS CASTILLO,JAUME-ARNAU",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "",
+              "goalkeeper": "P",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "position": "goalkeeper",
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "3590"
+          },
+          {
+            "side": "away",
+            "teamName": "HOCKEY TRISSINO",
+            "shirtNumber": 1,
+            "name": "ZAMPOLI,STEFANO",
+            "stats": {
+              "yellowCards": 1
+            },
+            "rawFields": {
+              "startingFive": "5",
+              "goalkeeper": "P",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "1",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "startingFive": true,
+            "position": "goalkeeper",
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "6592"
+          },
+          {
+            "side": "away",
+            "teamName": "HOCKEY TRISSINO",
+            "shirtNumber": 6,
+            "name": "MALAGOLI,ANDREA",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "5",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "startingFive": true,
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "6588"
+          },
+          {
+            "side": "away",
+            "teamName": "HOCKEY TRISSINO",
+            "shirtNumber": 7,
+            "name": "COCCO,GIULIO",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "5",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "startingFive": true,
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "144"
+          },
+          {
+            "side": "away",
+            "teamName": "HOCKEY TRISSINO",
+            "shirtNumber": 8,
+            "name": "PICCOLI,GIOELE",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "2901"
+          },
+          {
+            "side": "away",
+            "teamName": "HOCKEY TRISSINO",
+            "shirtNumber": 18,
+            "name": "BOZZETTO,LIAM",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "2900"
+          },
+          {
+            "side": "away",
+            "teamName": "HOCKEY TRISSINO",
+            "shirtNumber": 33,
+            "name": "CHANCA SILVA,GUILHERME",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "8195"
+          },
+          {
+            "side": "away",
+            "teamName": "HOCKEY TRISSINO",
+            "shirtNumber": 39,
+            "name": "BORGO,ANDREA",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "5",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "startingFive": true,
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "2766"
+          },
+          {
+            "side": "away",
+            "teamName": "HOCKEY TRISSINO",
+            "shirtNumber": 66,
+            "name": "MENDEZ ORTIZ,JORDI",
+            "stats": {
+              "goals": 1
+            },
+            "rawFields": {
+              "startingFive": "5",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "1",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "startingFive": true,
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "3929"
+          },
+          {
+            "side": "away",
+            "teamName": "HOCKEY TRISSINO",
+            "shirtNumber": 74,
+            "name": "MORAIS,ALVARO",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "2270"
+          },
+          {
+            "side": "away",
+            "teamName": "HOCKEY TRISSINO",
+            "shirtNumber": 10,
+            "name": "SGARIA,BRUNO",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "",
+              "goalkeeper": "P",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "position": "goalkeeper",
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "6590"
+          }
+        ],
+        "teams": {
+          "home": {
+            "name": "IGUALADA RIGAT HC",
+            "score": 0,
+            "timeoutsP1": "12:59",
+            "timeoutsP2": "06:06 | 10:47"
+          },
+          "away": {
+            "name": "HOCKEY TRISSINO",
+            "score": 1,
+            "timeoutsP1": "04:08 | 15:45",
+            "timeoutsP2": "18:45"
+          }
+        },
+        "staff": [
+          {
+            "side": "home",
+            "role": "Coach",
+            "name": "MUNTANE ALSINA, MARC"
+          },
+          {
+            "side": "home",
+            "role": "Team manager",
+            "name": "BARILES MONCUNILL, CRISTIAN"
+          },
+          {
+            "side": "home",
+            "role": "Assistant",
+            "name": "TRAVER ESCUIN, MARC"
+          },
+          {
+            "side": "home",
+            "role": "Assistant",
+            "name": "MUNTANE ALSINA, JOAN"
+          },
+          {
+            "side": "home",
+            "role": "Assistant",
+            "name": "ROJAS BUSQUE, MARC"
+          },
+          {
+            "side": "away",
+            "role": "Coach",
+            "name": "GARCIA SANTOS PINTO, JOAO PEDRO"
+          },
+          {
+            "side": "away",
+            "role": "Assistant coach",
+            "name": "FARIZA CORALL, JUAN"
+          },
+          {
+            "side": "away",
+            "role": "Team manager",
+            "name": "MARTINI, PAOLO"
+          },
+          {
+            "side": "away",
+            "role": "Assistant",
+            "name": "BERTINATO, ANDREA"
+          },
+          {
+            "side": "away",
+            "role": "Assistant",
+            "name": "ZANELLA, GIULIA"
+          },
+          {
+            "side": "away",
+            "role": "Assistant",
+            "name": "DI GASPERO, GIORGIO"
+          }
+        ],
+        "periods": [
+          {
+            "period": "1",
+            "score": "0-0",
+            "fouls": "7-8"
+          },
+          {
+            "period": "2",
+            "score": "0-1",
+            "fouls": "1-3"
+          },
+          {
+            "period": "3",
+            "score": "",
+            "fouls": ""
+          },
+          {
+            "period": "4",
+            "score": "",
+            "fouls": ""
+          },
+          {
+            "period": "Penalties",
+            "score": "",
+            "fouls": ""
+          },
+          {
+            "period": "TOTAL",
+            "score": "0-1",
+            "fouls": "8-11"
+          }
+        ],
+        "metadata": {
+          "COMPETITION": "WSE CHAMPIONS LEAGUE MEN",
+          "SEASON": "2026/2027",
+          "VENUE": "",
+          "TOWN": "",
+          "DATE - TIME": "25/11/2026 - 20:30",
+          "ROUND": "",
+          "REFEREE 1": "CORREIA, CARLOS",
+          "REFEREE 2": "FIGUEIREDO, PEDRO",
+          "ASSISTANT REFEREE": "VALIENTE SOLER, XAVIER",
+          "TIMEKEEPER": "BONASTRE SANZ, POL",
+          "VENUE DELEGATE": "FIGUERAS LEAL, DAVID",
+          "WSE DELEGATE": "",
+          "REPORT DELEGATE": "",
+          "START TIME": ""
+        },
+        "validated": true,
+        "layoutDiagnostic": [
+          {
+            "row": 8,
+            "kind": "team-heading",
+            "side": "home",
+            "cellCount": 7,
+            "parsed": true
+          },
+          {
+            "row": 9,
+            "kind": "player-header",
+            "side": "home",
+            "columns": [
+              "number",
+              "startingFive",
+              "goalkeeper",
+              "captain",
+              "name",
+              "goals",
+              "assists"
+            ]
+          },
+          {
+            "row": 30,
+            "kind": "team-heading",
+            "side": "away",
+            "cellCount": 7,
+            "parsed": true
+          },
+          {
+            "row": 31,
+            "kind": "player-header",
+            "side": "away",
+            "columns": [
+              "number",
+              "startingFive",
+              "goalkeeper",
+              "captain",
+              "name",
+              "goals",
+              "assists"
+            ]
+          }
+        ],
+        "scoreCheck": {
+          "home": {
+            "teamScore": 0,
+            "sumRecordedPlayerGoals": 0,
+            "matches": true
+          },
+          "away": {
+            "teamScore": 1,
+            "sumRecordedPlayerGoals": 1,
+            "matches": true
+          }
+        }
+      }
+    },
+    {
+      "source": "WSE",
+      "federation": "WS",
+      "leagueId": "339",
+      "matchId": "3301",
+      "capturedAt": "2026-12-11T16:55:38.796755+00:00",
+      "url": "https://www.wse.sidgad.com/?liga=339&vista=calendar&partido=3301",
+      "status": "final",
+      "report": {
+        "rows": [
+          {
+            "side": "home",
+            "teamName": "HC BRAGA",
+            "shirtNumber": 67,
+            "name": "FONSECA FERNANDES,DIOGO SIMÃO",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "5",
+              "goalkeeper": "P",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "startingFive": true,
+            "position": "goalkeeper",
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "3504"
+          },
+          {
+            "side": "home",
+            "teamName": "HC BRAGA",
+            "shirtNumber": 3,
+            "name": "RIBEIRO,AFONSO",
+            "stats": {
+              "goals": 1
+            },
+            "rawFields": {
+              "startingFive": "5",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "1",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "startingFive": true,
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "7258"
+          },
+          {
+            "side": "home",
+            "teamName": "HC BRAGA",
+            "shirtNumber": 5,
+            "name": "CHAMBELLA,SANTIAGO",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "5",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "startingFive": true,
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "2831"
+          },
+          {
+            "side": "home",
+            "teamName": "HC BRAGA",
+            "shirtNumber": 7,
+            "name": "SANTOS,TOMÁS",
+            "stats": {
+              "assists": 1
+            },
+            "rawFields": {
+              "startingFive": "",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "",
+              "assists": "1",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "3965"
+          },
+          {
+            "side": "home",
+            "teamName": "HC BRAGA",
+            "shirtNumber": 9,
+            "name": "FERNANDES, FILIPE",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "5",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "startingFive": true,
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "3478"
+          },
+          {
+            "side": "home",
+            "teamName": "HC BRAGA",
+            "shirtNumber": 44,
+            "name": "MAGALHAES PEREIRA,PAULO",
+            "stats": {
+              "goals": 1
+            },
+            "rawFields": {
+              "startingFive": "",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "1",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "4300"
+          },
+          {
+            "side": "home",
+            "teamName": "HC BRAGA",
+            "shirtNumber": 49,
+            "name": "MENDES,PEDRO",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "5",
+              "goalkeeper": "",
+              "captain": "C",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "startingFive": true,
+            "captain": true,
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "2702"
+          },
+          {
+            "side": "home",
+            "teamName": "HC BRAGA",
+            "shirtNumber": 54,
+            "name": "NETO,GONçALO",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "6543"
+          },
+          {
+            "side": "home",
+            "teamName": "HC BRAGA",
+            "shirtNumber": 77,
+            "name": "HONÓRIO,SANTIAGO",
+            "stats": {
+              "goals": 1
+            },
+            "rawFields": {
+              "startingFive": "",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "1",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "3968"
+          },
+          {
+            "side": "home",
+            "teamName": "HC BRAGA",
+            "shirtNumber": 30,
+            "name": "FELIPPE TORRES,BRUNO",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "",
+              "goalkeeper": "P",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "position": "goalkeeper",
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "9739"
+          },
+          {
+            "side": "away",
+            "teamName": "SPORTING CP",
+            "shirtNumber": 47,
+            "name": "EDO ,ALEJANDRO",
+            "stats": {
+              "yellowCards": 1
+            },
+            "rawFields": {
+              "startingFive": "5",
+              "goalkeeper": "P",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "1",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "startingFive": true,
+            "position": "goalkeeper",
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "7819"
+          },
+          {
+            "side": "away",
+            "teamName": "SPORTING CP",
+            "shirtNumber": 2,
+            "name": "CERVERA DEL FRESNO,NIL",
+            "stats": {
+              "goals": 1
+            },
+            "rawFields": {
+              "startingFive": "",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "1",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "3595"
+          },
+          {
+            "side": "away",
+            "teamName": "SPORTING CP",
+            "shirtNumber": 7,
+            "name": "BESSA,RAFAEL",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "2420"
+          },
+          {
+            "side": "away",
+            "teamName": "SPORTING CP",
+            "shirtNumber": 10,
+            "name": "RAMPULLA,DANILO",
+            "stats": {
+              "goals": 1
+            },
+            "rawFields": {
+              "startingFive": "5",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "1",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "startingFive": true,
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "2293"
+          },
+          {
+            "side": "away",
+            "teamName": "SPORTING CP",
+            "shirtNumber": 14,
+            "name": "VERONA,ALESSANDRO",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "526"
+          },
+          {
+            "side": "away",
+            "teamName": "SPORTING CP",
+            "shirtNumber": 33,
+            "name": "NAVARRO VAN KETS,FACUNDO",
+            "stats": {
+              "goals": 2
+            },
+            "rawFields": {
+              "startingFive": "5",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "2",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "startingFive": true,
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "6558"
+          },
+          {
+            "side": "away",
+            "teamName": "SPORTING CP",
+            "shirtNumber": 87,
+            "name": "BRIDGE,FACUNDO",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "211"
+          },
+          {
+            "side": "away",
+            "teamName": "SPORTING CP",
+            "shirtNumber": 88,
+            "name": "BARATA,DIOGO",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "5",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "startingFive": true,
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "707"
+          },
+          {
+            "side": "away",
+            "teamName": "SPORTING CP",
+            "shirtNumber": 99,
+            "name": "ROMERO,GONZALO",
+            "stats": {
+              "assists": 1
+            },
+            "rawFields": {
+              "startingFive": "5",
+              "goalkeeper": "",
+              "captain": "C",
+              "goals": "",
+              "assists": "1",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "startingFive": true,
+            "captain": true,
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "374"
+          },
+          {
+            "side": "away",
+            "teamName": "SPORTING CP",
+            "shirtNumber": 68,
+            "name": "MARANTE,ANTONIO",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "",
+              "goalkeeper": "P",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "position": "goalkeeper",
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "4210"
+          }
+        ],
+        "teams": {
+          "home": {
+            "name": "HC BRAGA",
+            "score": 3,
+            "timeoutsP1": "11:35",
+            "timeoutsP2": "01:45 | 15:42"
+          },
+          "away": {
+            "name": "SPORTING CP",
+            "score": 4,
+            "timeoutsP1": "03:13 | 08:55",
+            "timeoutsP2": "04:22 | 09:03"
+          }
+        },
+        "staff": [
+          {
+            "side": "home",
+            "role": "Coach",
+            "name": "SILVA, JORGE"
+          },
+          {
+            "side": "home",
+            "role": "Assistant coach",
+            "name": "ABREU, EDGAR"
+          },
+          {
+            "side": "home",
+            "role": "Team manager",
+            "name": "BOTELHO, RODRIGO"
+          },
+          {
+            "side": "home",
+            "role": "Assistant",
+            "name": "VIANA, VASCO"
+          },
+          {
+            "side": "home",
+            "role": "Assistant",
+            "name": "MENDES, JORGE"
+          },
+          {
+            "side": "away",
+            "role": "Coach",
+            "name": "EDO BOSCH, JUAN IGNACIO"
+          },
+          {
+            "side": "away",
+            "role": "Assistant coach",
+            "name": "PINTO VIEIRA, JORGE MIGUEL"
+          },
+          {
+            "side": "away",
+            "role": "Team manager",
+            "name": "GIL , PEDRO"
+          },
+          {
+            "side": "away",
+            "role": "Assistant",
+            "name": "VIEIRA, MAURO"
+          },
+          {
+            "side": "away",
+            "role": "Assistant",
+            "name": "RIBEIRO, LUIS"
+          }
+        ],
+        "periods": [
+          {
+            "period": "1",
+            "score": "2-2",
+            "fouls": "4-5"
+          },
+          {
+            "period": "2",
+            "score": "1-2",
+            "fouls": "4-5"
+          },
+          {
+            "period": "3",
+            "score": "",
+            "fouls": ""
+          },
+          {
+            "period": "4",
+            "score": "",
+            "fouls": ""
+          },
+          {
+            "period": "Penalties",
+            "score": "",
+            "fouls": ""
+          },
+          {
+            "period": "TOTAL",
+            "score": "3-4",
+            "fouls": "8-10"
+          }
+        ],
+        "metadata": {
+          "COMPETITION": "WSE CHAMPIONS LEAGUE MEN",
+          "SEASON": "2026/2027",
+          "VENUE": "",
+          "TOWN": "",
+          "DATE - TIME": "09/12/2026 - 20:00",
+          "ROUND": "",
+          "REFEREE 1": "VILLAR, DANIEL",
+          "REFEREE 2": "MORANDEIRA SANCHEZ, NICOLAS",
+          "ASSISTANT REFEREE": "",
+          "TIMEKEEPER": "",
+          "VENUE DELEGATE": "",
+          "WSE DELEGATE": "",
+          "REPORT DELEGATE": "",
+          "START TIME": ""
+        },
+        "validated": true,
+        "layoutDiagnostic": [
+          {
+            "row": 8,
+            "kind": "team-heading",
+            "side": "home",
+            "cellCount": 7,
+            "parsed": true
+          },
+          {
+            "row": 9,
+            "kind": "player-header",
+            "side": "home",
+            "columns": [
+              "number",
+              "startingFive",
+              "goalkeeper",
+              "captain",
+              "name",
+              "goals",
+              "assists"
+            ]
+          },
+          {
+            "row": 30,
+            "kind": "team-heading",
+            "side": "away",
+            "cellCount": 7,
+            "parsed": true
+          },
+          {
+            "row": 31,
+            "kind": "player-header",
+            "side": "away",
+            "columns": [
+              "number",
+              "startingFive",
+              "goalkeeper",
+              "captain",
+              "name",
+              "goals",
+              "assists"
+            ]
+          }
+        ],
+        "scoreCheck": {
+          "home": {
+            "teamScore": 3,
+            "sumRecordedPlayerGoals": 3,
+            "matches": true
+          },
+          "away": {
+            "teamScore": 4,
+            "sumRecordedPlayerGoals": 4,
+            "matches": true
+          }
+        }
+      }
+    },
+    {
+      "source": "WSE",
+      "federation": "WS",
+      "leagueId": "339",
+      "matchId": "3303",
+      "capturedAt": "2026-12-11T16:55:43.973973+00:00",
+      "url": "https://www.wse.sidgad.com/?liga=339&vista=calendar&partido=3303",
+      "status": "final",
+      "report": {
+        "rows": [
+          {
+            "side": "home",
+            "teamName": "HC LICEO",
+            "shirtNumber": 20,
+            "name": "ROCA I SUBIRANA,BLAI",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "5",
+              "goalkeeper": "P",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "startingFive": true,
+            "position": "goalkeeper",
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "9276"
+          },
+          {
+            "side": "home",
+            "teamName": "HC LICEO",
+            "shirtNumber": 3,
+            "name": "XAUS MOLINARI,ARNAU",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "2433"
+          },
+          {
+            "side": "home",
+            "teamName": "HC LICEO",
+            "shirtNumber": 6,
+            "name": "LAMAS,EDUARD",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "587"
+          },
+          {
+            "side": "home",
+            "teamName": "HC LICEO",
+            "shirtNumber": 7,
+            "name": "COPA CHAS,JACOBO",
+            "stats": {
+              "yellowCards": 1
+            },
+            "rawFields": {
+              "startingFive": "5",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "1",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "startingFive": true,
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "2500"
+          },
+          {
+            "side": "home",
+            "teamName": "HC LICEO",
+            "shirtNumber": 8,
+            "name": "TORRES,DAVID",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "5",
+              "goalkeeper": "",
+              "captain": "C",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "startingFive": true,
+            "captain": true,
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "2296"
+          },
+          {
+            "side": "home",
+            "teamName": "HC LICEO",
+            "shirtNumber": 11,
+            "name": "PAIVA,NUNO",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "2731"
+          },
+          {
+            "side": "home",
+            "teamName": "HC LICEO",
+            "shirtNumber": 13,
+            "name": "SAAVEDRA RODRIGUEZ,BRUNO",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "5",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "startingFive": true,
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "2944"
+          },
+          {
+            "side": "home",
+            "teamName": "HC LICEO",
+            "shirtNumber": 15,
+            "name": "PLATERO,FRANCO",
+            "stats": {
+              "goals": 1
+            },
+            "rawFields": {
+              "startingFive": "5",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "1",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "startingFive": true,
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "2298"
+          },
+          {
+            "side": "home",
+            "teamName": "HC LICEO",
+            "shirtNumber": 57,
+            "name": "PEREZ,TONI",
+            "stats": {
+              "blueCards": 1
+            },
+            "rawFields": {
+              "startingFive": "",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "1",
+              "redCards": ""
+            },
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "2269"
+          },
+          {
+            "side": "home",
+            "teamName": "HC LICEO",
+            "shirtNumber": 10,
+            "name": "MARTINEZ EDREIRA,ELOI",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "",
+              "goalkeeper": "P",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "position": "goalkeeper",
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "8157"
+          },
+          {
+            "side": "away",
+            "teamName": "SL BENFICA",
+            "shirtNumber": 97,
+            "name": "ACEVEDO,CONSTANTINO",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "5",
+              "goalkeeper": "P",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "startingFive": true,
+            "position": "goalkeeper",
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "363"
+          },
+          {
+            "side": "away",
+            "teamName": "SL BENFICA",
+            "shirtNumber": 3,
+            "name": "MIRANDA,JOSÉ",
+            "stats": {
+              "goals": 1
+            },
+            "rawFields": {
+              "startingFive": "",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "1",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "3920"
+          },
+          {
+            "side": "away",
+            "teamName": "SL BENFICA",
+            "shirtNumber": 4,
+            "name": "OLIVEIRA,VíTOR",
+            "stats": {
+              "goals": 1
+            },
+            "rawFields": {
+              "startingFive": "",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "1",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "5736"
+          },
+          {
+            "side": "away",
+            "teamName": "SL BENFICA",
+            "shirtNumber": 6,
+            "name": "DI BENEDETTO,ROBERTO",
+            "stats": {
+              "assists": 2,
+              "yellowCards": 1
+            },
+            "rawFields": {
+              "startingFive": "5",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "",
+              "assists": "2",
+              "yellowCards": "1",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "startingFive": true,
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "6571"
+          },
+          {
+            "side": "away",
+            "teamName": "SL BENFICA",
+            "shirtNumber": 8,
+            "name": "BARGALLO POCH,PAU",
+            "stats": {
+              "goals": 1
+            },
+            "rawFields": {
+              "startingFive": "5",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "1",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "startingFive": true,
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "89"
+          },
+          {
+            "side": "away",
+            "teamName": "SL BENFICA",
+            "shirtNumber": 9,
+            "name": "RODRIGUES,JOÃO",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "5",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "startingFive": true,
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "578"
+          },
+          {
+            "side": "away",
+            "teamName": "SL BENFICA",
+            "shirtNumber": 10,
+            "name": "COSTA,MARTIM",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "2402"
+          },
+          {
+            "side": "away",
+            "teamName": "SL BENFICA",
+            "shirtNumber": 24,
+            "name": "ROCA,NIL",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "5",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "startingFive": true,
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "590"
+          },
+          {
+            "side": "away",
+            "teamName": "SL BENFICA",
+            "shirtNumber": 71,
+            "name": "PINTO,GONçALO",
+            "stats": {
+              "goals": 1
+            },
+            "rawFields": {
+              "startingFive": "",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "1",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "6600"
+          },
+          {
+            "side": "away",
+            "teamName": "SL BENFICA",
+            "shirtNumber": 1,
+            "name": "HENRIQUES,PEDRO",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "",
+              "goalkeeper": "P",
+              "captain": "C",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "position": "goalkeeper",
+            "captain": true,
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "2288"
+          }
+        ],
+        "teams": {
+          "home": {
+            "name": "HC LICEO",
+            "score": 1,
+            "timeoutsP1": "05:34 | 18:30",
+            "timeoutsP2": "04:46 | 16:30"
+          },
+          "away": {
+            "name": "SL BENFICA",
+            "score": 4,
+            "timeoutsP1": "02:14",
+            "timeoutsP2": "10:56"
+          }
+        },
+        "staff": [
+          {
+            "side": "home",
+            "role": "Coach",
+            "name": "COPA, JUAN"
+          },
+          {
+            "side": "home",
+            "role": "Assistant coach",
+            "name": "CASTELLANOS SOUTO, SERGIO"
+          },
+          {
+            "side": "home",
+            "role": "Team manager",
+            "name": "DOMINGUEZ TORDERA, GUILLERMO"
+          },
+          {
+            "side": "home",
+            "role": "Assistant",
+            "name": "COLINA ORTA, ORLANDO"
+          },
+          {
+            "side": "home",
+            "role": "Assistant",
+            "name": "TATO, FRANCISCO"
+          },
+          {
+            "side": "away",
+            "role": "Coach",
+            "name": "CASTRO, EDU"
+          },
+          {
+            "side": "away",
+            "role": "Assistant coach",
+            "name": "ROCA LAZARO, JORDI"
+          },
+          {
+            "side": "away",
+            "role": "Team manager",
+            "name": "NEVES, VALTER"
+          },
+          {
+            "side": "away",
+            "role": "Assistant",
+            "name": "SOUSA , SANDRA"
+          },
+          {
+            "side": "away",
+            "role": "Assistant",
+            "name": "SANTOS , LUIS"
+          }
+        ],
+        "periods": [
+          {
+            "period": "1",
+            "score": "0-3",
+            "fouls": "3-8"
+          },
+          {
+            "period": "2",
+            "score": "1-1",
+            "fouls": "7-2"
+          },
+          {
+            "period": "3",
+            "score": "",
+            "fouls": ""
+          },
+          {
+            "period": "4",
+            "score": "",
+            "fouls": ""
+          },
+          {
+            "period": "Penalties",
+            "score": "",
+            "fouls": ""
+          },
+          {
+            "period": "TOTAL",
+            "score": "1-4",
+            "fouls": "10-10"
+          }
+        ],
+        "metadata": {
+          "COMPETITION": "WSE CHAMPIONS LEAGUE MEN",
+          "SEASON": "2026/2027",
+          "VENUE": "",
+          "TOWN": "",
+          "DATE - TIME": "10/12/2026 - 20:30",
+          "ROUND": "",
+          "REFEREE 1": "FERRARO, CLAUDIO",
+          "REFEREE 2": "BRAMBILLA, SIMONE",
+          "ASSISTANT REFEREE": "",
+          "TIMEKEEPER": "",
+          "VENUE DELEGATE": "",
+          "WSE DELEGATE": "",
+          "REPORT DELEGATE": "",
+          "START TIME": ""
+        },
+        "validated": true,
+        "layoutDiagnostic": [
+          {
+            "row": 8,
+            "kind": "team-heading",
+            "side": "home",
+            "cellCount": 7,
+            "parsed": true
+          },
+          {
+            "row": 9,
+            "kind": "player-header",
+            "side": "home",
+            "columns": [
+              "number",
+              "startingFive",
+              "goalkeeper",
+              "captain",
+              "name",
+              "goals",
+              "assists"
+            ]
+          },
+          {
+            "row": 30,
+            "kind": "team-heading",
+            "side": "away",
+            "cellCount": 7,
+            "parsed": true
+          },
+          {
+            "row": 31,
+            "kind": "player-header",
+            "side": "away",
+            "columns": [
+              "number",
+              "startingFive",
+              "goalkeeper",
+              "captain",
+              "name",
+              "goals",
+              "assists"
+            ]
+          }
+        ],
+        "scoreCheck": {
+          "home": {
+            "teamScore": 1,
+            "sumRecordedPlayerGoals": 1,
+            "matches": true
+          },
+          "away": {
+            "teamScore": 4,
+            "sumRecordedPlayerGoals": 4,
             "matches": true
           }
         }
