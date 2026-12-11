@@ -29,9 +29,9 @@ jobs:
         run: |
           pip install 'playwright>=1.55,<2'
           python -m playwright install --with-deps webkit
-      - name: Diagnose official report and roster structure
+      - name: Verify official report grid
         continue-on-error: true
-        run: python worldskate/layout_probe.py
+        run: python worldskate/report_probe.py
       - name: Run bounded blocks and checkpoint after each
         run: |
           set -euo pipefail
@@ -46,7 +46,7 @@ jobs:
               git commit -m "WS: checkpoint initial data block $block"
               git push origin HEAD:dev/ws-integration
             fi
-            if python -c 'import json; d=json.load(open("ws/auto-estat.json")); raise SystemExit(0 if any(t["attempts"]<2 for t in d["pending"].values()) else 1)'; then
+            if python -c 'import json; d=json.load(open("ws/auto-estat.json")); raise SystemExit(0 if any(t["attempts"]<2 and not t.get("deferredUntil") for t in d["pending"].values()) else 1)'; then
               continue
             fi
             break
