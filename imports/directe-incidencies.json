@@ -1,31 +1,10 @@
 {
   "new": 0,
   "updated": 0,
-  "unmatched": 1,
-  "ambiguousOrInvalid": 0,
+  "unmatched": 0,
   "unchanged": 0,
-  "unmatchedDetails": [
-    {
-      "reason": "no_unique_fixture",
-      "fecapa": {
-        "iso": "2026-12-10",
-        "time": "22:20",
-        "competition": "LLIGA CATALANA DE VETERANS",
-        "home": "HPT",
-        "away": "HSCA",
-        "homeScore": 1,
-        "awayScore": 3,
-        "homeLogo": "https://sidgad.cloud/fecapa/images/logos_clubes/296.png",
-        "awayLogo": "https://sidgad.cloud/fecapa/images/logos_clubes/282.png",
-        "leagueId": "",
-        "matchId": "",
-        "status": "FINAL"
-      },
-      "sameTimeCandidates": []
-    }
-  ],
+  "ambiguousOrInvalid": 0,
+  "skipEmpty": true,
   "stateRegistered": 0,
-  "stateRegistrationDetails": [],
-  "legacyActes": 6600,
-  "resultsLast7Days": 248
+  "stateRegistrationDetails": []
 }
