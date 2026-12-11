@@ -33,7 +33,7 @@ jobs:
       group: zonaok-start-import-cycle-v3
       cancel-in-progress: false
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: main
           persist-credentials: false

@@ -74,7 +74,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Repositori actual
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           ref: main
           # Only the current snapshot is required; no history-dependent merge.
@@ -82,7 +82,7 @@ jobs:
           persist-credentials: true
 
       - name: Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.12'
 
