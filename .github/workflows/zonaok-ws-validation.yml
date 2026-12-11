@@ -49,6 +49,23 @@ jobs:
       - name: Probe official WS match card without production writes
         if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ws-capture-once]')
         run: python worldskate/capture.py --kind match-probe --league 339 --team 3521
+      - name: Print match card diagnostic
+        if: always() && contains(github.event.head_commit.message, '[ws-capture-once]')
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          for p in Path("ws-staging").glob("*-match-probe-*.json"):
+              d=json.loads(p.read_text())["data"]
+              print("WS_MATCH_PROBE", json.dumps(d, ensure_ascii=False))
+          PY
+      - name: Capture teams and standings in independent blocks
+        if: always() && contains(github.event.head_commit.message, '[ws-capture-once]')
+        run: |
+          rc=0
+          python worldskate/capture.py --kind teams || rc=1
+          python worldskate/capture.py --kind standings || rc=1
+          exit "$rc"
       - name: Save diagnostic data
         if: always() && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ws-capture-once]'))
         uses: actions/upload-artifact@v6
