@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-11T19:49:46.107248+00:00",
+  "capturedAt": "2026-12-11T19:56:45.539317+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -13193,8 +13193,8 @@
       "competition": "INFANTIL PLATA",
       "leagueId": "4787",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4787&vista=clasificaciones",
-      "capturedAt": "2026-11-29T17:35:26.379843+00:00",
-      "standingsAt": "2026-11-29T17:35:26.379843+00:00",
+      "capturedAt": "2026-12-11T19:56:45.539317+00:00",
+      "standingsAt": "2026-12-11T19:56:45.539317+00:00",
       "standings": [
         {
           "pos": "1",
@@ -13290,6 +13290,29 @@
         },
         {
           "pos": "5",
+          "team": "CH LLORET CAFÈS CORNELLÀ",
+          "teamId": "11196",
+          "teamLogo": "/fecapa/images/logos_clubes/313_1.png",
+          "played": "10",
+          "points": "20",
+          "gf": "34",
+          "ga": "27",
+          "difference": "7",
+          "stats": {
+            "PTS": "20",
+            "PJ": "10",
+            "PG": "6",
+            "PE": "2",
+            "PP": "2",
+            "GF": "34",
+            "GC": "27",
+            "DIF": "7"
+          },
+          "shortTeam": "LLO",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "6",
           "team": "CH FIGUERES",
           "teamId": "12577",
           "teamLogo": "/fecapa/images/logos_clubes/518_1.png",
@@ -13312,47 +13335,24 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "6",
-          "team": "CH LLORET CAFÈS CORNELLÀ",
-          "teamId": "11196",
-          "teamLogo": "/fecapa/images/logos_clubes/313_1.png",
-          "played": "9",
-          "points": "17",
-          "gf": "29",
-          "ga": "26",
-          "difference": "3",
-          "stats": {
-            "PTS": "17",
-            "PJ": "9",
-            "PG": "5",
-            "PE": "2",
-            "PP": "2",
-            "GF": "29",
-            "GC": "26",
-            "DIF": "3"
-          },
-          "shortTeam": "LLO",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
           "pos": "7",
           "team": "CLUB PATI TORDERA B",
           "teamId": "11379",
           "teamLogo": "/fecapa/images/logos_clubes/297_1.png",
-          "played": "10",
+          "played": "11",
           "points": "15",
-          "gf": "60",
-          "ga": "63",
-          "difference": "-3",
+          "gf": "61",
+          "ga": "68",
+          "difference": "-7",
           "stats": {
             "PTS": "15",
-            "PJ": "10",
+            "PJ": "11",
             "PG": "5",
             "PE": "0",
-            "PP": "5",
-            "GF": "60",
-            "GC": "63",
-            "DIF": "-3"
+            "PP": "6",
+            "GF": "61",
+            "GC": "68",
+            "DIF": "-7"
           },
           "shortTeam": "CPTB",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -31056,8 +31056,8 @@
       "competition": "TARRAGONA BENJAMÍ",
       "leagueId": "4818",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4818&vista=clasificaciones",
-      "capturedAt": "2026-12-11T19:49:46.107248+00:00",
-      "standingsAt": "2026-12-11T19:49:46.107248+00:00",
+      "capturedAt": "2026-12-11T19:56:45.539317+00:00",
+      "standingsAt": "2026-12-11T19:56:45.539317+00:00",
       "standings": [
         {
           "pos": "1",
@@ -42512,14 +42512,14 @@
     {
       "leagueId": "4787",
       "group": "INFANTIL PLATA 1",
-      "team": "CH FIGUERES",
-      "shortTeam": "INF"
+      "team": "CH LLORET CAFÈS CORNELLÀ",
+      "shortTeam": "LLO"
     },
     {
       "leagueId": "4787",
       "group": "INFANTIL PLATA 1",
-      "team": "CH LLORET CAFÈS CORNELLÀ",
-      "shortTeam": "LLO"
+      "team": "CH FIGUERES",
+      "shortTeam": "INF"
     },
     {
       "leagueId": "4787",
