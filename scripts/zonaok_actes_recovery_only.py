@@ -132,11 +132,16 @@ def select_pending_leagues(league_ids,priority,checks,territorial,base_pending,u
     preferred=sorted(priority,key=order)
     fallback=sorted(set(league_ids)-set(preferred),key=order)
     selected=(preferred+fallback if unresolved or not preferred else preferred)[:limit]
-    if unresolved and fallback and not any(l in fallback for l in selected):
+    # Keep a known official competition in the plan even when generic discovery is needed.
+    if unresolved and fallback and not any(l in fallback for l in selected) and (len(selected)>1 or not preferred):
         selected[-1]=fallback[0]
     if base_pending and territorial and not any(l in territorial for l in selected):
         candidate=min(territorial,key=order)
-        if selected and (unresolved or not preferred):selected[-1]=candidate
+        if selected and (unresolved or not preferred) and (len(selected)>1 or not preferred):
+            # Replace a fallback first, never the only known competition.
+            fallback_slots=[i for i,l in enumerate(selected) if l not in priority]
+            if fallback_slots:selected[fallback_slots[-1]]=candidate
+            elif len(selected)>1:selected[-1]=candidate
     return selected
 
 def explicitly_administrative(row):
@@ -178,7 +183,7 @@ async def discover(doc,state):
                 parts=raw["key"].split("|")
                 if len(parts)==5:raw.update(zip(("iso","time","competition","home","away"),parts))
             if requires_acta(raw):added+=attach(rows,raw)
-    pending=[r for r in rows if requires_acta(r) and not valid(r)]
+    pending=[r for r in rows if requires_acta(r) and r.get("actaState")!="available" and not valid(r)]
     league_ids=set(league_ids_from_files())
     # Calendar supplied by the user is a discovery seed, NOT an assignment
     # of a fixture to that league. Every individual ID still needs DOM proof.
@@ -224,7 +229,7 @@ async def discover(doc,state):
             league_ids.update(territorial)
             standings=read(Path("zonaok-classificacions.json"),{})
             priority,unresolved=pending_league_priority(rows,pending,league_ids,standings)
-            selected=select_pending_leagues(league_ids,priority,checks,territorial,base_pending,unresolved,3 if WINDOW_NAME=="live" else 8)
+            selected=select_pending_leagues(league_ids,priority,checks,territorial,base_pending,unresolved,3 if os.environ.get("ZONAOK_URGENT_LIVE")=="1" else 8)
             report["selectedLeagues"]=selected
             report["priorityLeagues"]=priority
             report["unresolvedWithoutLeague"]=unresolved
