@@ -499859,10 +499859,10 @@
     "4781|153204": {
       "status": "pending",
       "fingerprint": "[10,0,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153204\"]",
-      "checkedAt": "2026-12-11T22:00:54.276306+00:00",
+      "checkedAt": "2026-12-11T22:08:33.943577+00:00",
       "statsAttemptRevision": 4,
       "partial": false,
-      "incompleteReason": "summary_empty"
+      "incompleteReason": "TimeoutError"
     },
     "5045|163687": {
       "status": "verified",
@@ -501980,8 +501980,8 @@
     },
     "4786|152232": {
       "status": "pending",
-      "fingerprint": "[3,1,\"final\",null,\"https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152232\"]",
-      "checkedAt": "2026-12-11T22:00:54.276282+00:00",
+      "fingerprint": "[3,1,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152232\"]",
+      "checkedAt": "2026-12-11T22:08:33.943546+00:00",
       "statsAttemptRevision": 4,
       "details": {
         "source": "FECAPA",
@@ -502051,6 +502051,156 @@
       },
       "partial": true,
       "incompleteReason": "incomplete_or_changed_roster"
+    },
+    "4779|147849": {
+      "status": "verified",
+      "fingerprint": "[3,3,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=147849\"]",
+      "checkedAt": "2026-12-11T22:07:38.685829+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "3",
+            "away": "3"
+          },
+          "FALTES": {
+            "home": "6",
+            "away": "9"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 6,
+          "away": 9
+        },
+        "header": {
+          "competition": "2ª CATALANA GRUP A",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ MUNICIPAL MOLLERUSSA",
+          "dateTime": "11/12/2026 - 21:30",
+          "round": "JORNADA 10",
+          "referee1": "CANDAL ITURRIA, IRACHE"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "GABERNET SANAHUJA, JORDI"
+            },
+            {
+              "role": "Delegat",
+              "name": "EGEA TRIANO, HECTOR"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "RODRÍGUEZ DALMAU, CARLES"
+            },
+            {
+              "role": "Delegat",
+              "name": "FERNANDEZ RUEDA, DIEGO"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "3-3",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4781|154033": {
+      "status": "verified",
+      "fingerprint": "[6,1,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=154033\"]",
+      "checkedAt": "2026-12-11T22:07:38.699043+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "6",
+            "away": "1"
+          },
+          "FALTES": {
+            "home": "10",
+            "away": "10"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "2"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 10,
+          "away": 10
+        },
+        "header": {
+          "competition": "3ª CATALANA GRUP E",
+          "season": "2026/2027",
+          "venue": "CLUB ESPORTIU NOIA",
+          "dateTime": "11/12/2026 - 21:30",
+          "round": "JORNADA 10",
+          "referee1": "ROJO PEREZ, MARC"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "ALBIOL MARTÍNEZ, ANTONI"
+            },
+            {
+              "role": "2n entrenador",
+              "name": "MUÑOZ LINARES, MARIA"
+            },
+            {
+              "role": "Delegat",
+              "name": "BROSSA PIÑERO, JOAN"
+            }
+          ],
+          "away": [
+            {
+              "role": "Delegat",
+              "name": "JOFRE BAÑERES, XAVIER"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "CAPDEVILA GELONCH, MARIA DEL CARME"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "6-1",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
     }
   }
 }
