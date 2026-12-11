@@ -496837,7 +496837,7 @@
     "4784|151843": {
       "status": "pending",
       "fingerprint": "[8,2,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151843\"]",
-      "checkedAt": "2026-12-06T16:28:43.209566+00:00",
+      "checkedAt": "2026-12-11T01:20:01.339859+00:00",
       "statsAttemptRevision": 4,
       "details": {
         "source": "FECAPA",
@@ -497295,7 +497295,7 @@
     "4776|146912": {
       "status": "pending",
       "fingerprint": "[5,5,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4776&vista=calendar&partido=146912\"]",
-      "checkedAt": "2026-12-06T16:28:35.429986+00:00",
+      "checkedAt": "2026-12-11T01:20:01.337687+00:00",
       "statsAttemptRevision": 4,
       "partial": false,
       "incompleteReason": "summary_empty"
@@ -498691,8 +498691,8 @@
     },
     "4789|152962": {
       "status": "pending",
-      "fingerprint": "[2,4,\"final\",null,\"https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=152962\"]",
-      "checkedAt": "2026-12-08T20:56:44.153519+00:00",
+      "fingerprint": "[2,4,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=152962\"]",
+      "checkedAt": "2026-12-11T01:20:42.299380+00:00",
       "statsAttemptRevision": 4,
       "partial": false,
       "incompleteReason": "summary_empty"
@@ -499665,6 +499665,193 @@
         "officialFouls": {
           "home": 0,
           "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4775|146650": {
+      "status": "verified",
+      "fingerprint": "[2,2,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4775&vista=calendar&partido=146650\"]",
+      "checkedAt": "2026-12-11T01:19:19.224470+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "2",
+            "away": "2"
+          },
+          "FALTES": {
+            "home": "12",
+            "away": "9"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 12,
+          "away": 9
+        },
+        "header": {
+          "competition": "NACIONAL CATALANA FEMENINA",
+          "season": "2026/2027",
+          "venue": "POLIESPORTIU MUNICIPAL DE VILA-SANA",
+          "dateTime": "06/12/2026 - 12:00",
+          "round": "JORNADA 11",
+          "referee1": "TEIXIDÓ PÉREZ, GUIM",
+          "referee2": "SANS BONVEHÍ, ALBERT",
+          "rinkDelegate": "MARTORELL CARNÉ, ANTONI"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "LLANES GALITO, ARNAU"
+            },
+            {
+              "role": "2n entrenador",
+              "name": "ARNAU DOMINGUEZ, ALBERT"
+            },
+            {
+              "role": "Delegat",
+              "name": "ORTEGA LUQUE, DANI"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "BOU PALMES, DAVID"
+            },
+            {
+              "role": "Delegat",
+              "name": "DE CRUZ GARCIA, ISABEL"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "SAMITIER HURTADO, MONTSERRAT"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "1",
+            "score": "1-1",
+            "fouls": "6-6"
+          },
+          {
+            "period": "2",
+            "score": "1-1",
+            "fouls": "6-3"
+          },
+          {
+            "period": "TOTAL",
+            "score": "2-2",
+            "fouls": "12-9"
+          }
+        ],
+        "officialFouls": {
+          "home": 12,
+          "away": 9
+        }
+      },
+      "statsRevision": 4
+    },
+    "4775|146651": {
+      "status": "verified",
+      "fingerprint": "[4,2,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4775&vista=calendar&partido=146651\"]",
+      "checkedAt": "2026-12-11T01:19:19.240222+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "4",
+            "away": "2"
+          },
+          "FALTES": {
+            "home": "7",
+            "away": "6"
+          },
+          "TARGETES BLAVES": {
+            "home": "1",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 7,
+          "away": 6
+        },
+        "header": {
+          "competition": "NACIONAL CATALANA FEMENINA",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ ST.HIPÒLIT DE VOLTREGÀ",
+          "dateTime": "06/12/2026 - 18:00",
+          "round": "JORNADA 11",
+          "referee1": "PARDO VAN HEES, TANIA",
+          "referee2": "COSTA QUINTANA, ORIOL",
+          "timekeeper": "CASAS FELIP, MARTA",
+          "rinkDelegate": "CASAS FELIP,MARTA"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "USART MORERA, SERGI"
+            },
+            {
+              "role": "Delegat",
+              "name": "CANAL SERRA, XAVIER"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "PIERNAS FELIU, CARLES"
+            },
+            {
+              "role": "2n entrenador",
+              "name": "CERVERA ROMÁN, MANEL"
+            },
+            {
+              "role": "Delegat",
+              "name": "FREIXAS MARIN, RAMON"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "BESA VALLS, JORDI"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "1",
+            "score": "2-1",
+            "fouls": "4-4"
+          },
+          {
+            "period": "2",
+            "score": "2-1",
+            "fouls": "3-2"
+          },
+          {
+            "period": "TOTAL",
+            "score": "4-2",
+            "fouls": "7-6"
+          }
+        ],
+        "officialFouls": {
+          "home": 7,
+          "away": 6
         }
       },
       "statsRevision": 4

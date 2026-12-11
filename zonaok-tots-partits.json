@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-11T00:02:04Z",
+  "updatedAt": "2026-12-11T01:22:43Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-07T08:15:23Z",
@@ -162142,20 +162142,22 @@
       "venue": "POLIESPORTIU MUNICIPAL DE VILA-SANA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "146650",
+      "leagueId": "4775",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4775&vista=calendar&partido=146650",
       "status": "FINAL",
       "round": "",
       "homeScore": 2,
       "awayScore": 2,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-08T18:55:44Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-11T01:19:19.224470+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-08T18:55:44Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-08T18:55:44Z",
-      "finalDetectedAt": "2026-12-06T12:51:04Z"
+      "finalDetectedAt": "2026-12-06T12:51:04Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-11T01:19:19.224470+00:00"
     },
     {
       "iso": "2026-12-06",
@@ -162697,16 +162699,16 @@
       "venue": "PAVELLÓ ST.HIPÒLIT DE VOLTREGÀ",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "146651",
+      "leagueId": "4775",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4775&vista=calendar&partido=146651",
       "status": "FINAL",
       "round": "",
       "homeScore": 4,
       "awayScore": 2,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-08T18:55:44Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-11T01:19:19.240222+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-08T18:55:44Z",
       "lastAgendaAt": "2026-12-01T08:15:52Z",
       "agendaScheduleChange": {
@@ -162716,7 +162718,9 @@
         "proof": "unique-season-pair"
       },
       "lastDirecteAt": "2026-12-08T18:55:44Z",
-      "finalDetectedAt": "2026-12-06T18:29:20Z"
+      "finalDetectedAt": "2026-12-06T18:29:20Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-11T01:19:19.240222+00:00"
     },
     {
       "iso": "2026-12-06",
@@ -286318,8 +286322,8 @@
   "stats": {
     "total": 12232,
     "withScores": 6682,
-    "withActaLinks": 6600,
-    "verifiedActes": 6509
+    "withActaLinks": 6602,
+    "verifiedActes": 6511
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
