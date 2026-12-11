@@ -104,5 +104,28 @@ class ContractTests(unittest.TestCase):
         self.assertEqual([e["period"] for e in batch],["P3","P4"])
         self.assertFalse(packets(batch)["rejected"])
 
+class OutboxTests(unittest.TestCase):
+    def test_isolated_lanes_and_no_real_sends(self):
+        import sys
+        from pathlib import Path
+        from unittest.mock import patch
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
+        from zonaok_push_outbox import records, blank, add_records, pending_ids, packet_for, GitStore, OutboxError
+        from push_contract import packets
+        b=ContractTests().candidates()
+        for item in packets(b)["packets"]:
+            lane,packet=item["lane"],item["packet"]
+            rows=records(lane,packet)
+            state=blank(lane)
+            add_records(state,rows,NOW.isoformat())
+            self.assertEqual(len(pending_ids(state)),1)
+            self.assertEqual(records(lane,packet_for(lane,state,pending_ids(state))),rows)
+            for wrong in ("hc-"+lane.split("-")[1],"he-"+lane.split("-")[1]):
+                with self.assertRaises(OutboxError):
+                    records(wrong,packet)
+            with patch.dict("os.environ",{"GITHUB_ACTIONS":"true","GITHUB_REF":"refs/heads/main","WS_PUSH_ENABLED":"0"},clear=True):
+                with self.assertRaisesRegex(OutboxError,"disabled"):
+                    GitStore(lane)
+
 if __name__=="__main__":
     unittest.main()
