@@ -510,11 +510,12 @@
     const nacionalLeague=norm(row.competition)==='NACIONAL CATALANA MASCULINA'?'4774':norm(row.competition)==='NACIONAL CATALANA FEMENINA'?'4775':'';
     const actaUrl=recentActaUrl(row)||(liveActa&&nacionalLeague?window.ZonaOKActes?.url(row,nacionalLeague)||'':'');
     const heActa=row.federation==='HE'&&heActaKeys.has(heActaKey(row));
-    if(heLive || heActa || actaUrl || (liveActa&&nacionalLeague)){
+    const wsActa=row.federation==='WS'&&window.ZonaOKFederacions?.hasActa(row)===true;
+    if(wsActa || heLive || heActa || actaUrl || (liveActa&&nacionalLeague)){
       const acta=make('button','zok-recent-acta'+(liveActa?' zok-recent-acta-live':heActa?' zok-recent-acta-he':''),liveActa?'ACTA':'Acta');
       acta.type='button';
       acta.setAttribute('aria-label',liveActa?'Obrir les incidències del partit a ZonaOK':'Veure la fitxa i l’acta del partit');
-      acta.onclick=()=>{if(heLive){window.ZonaOKLiveIncidents?.open(row,'',row.leagueId);return;}if(heActa){window.ZonaOKActaFitxa?.open(row);return;}if(liveActa){if(!window.ZonaOKLiveIncidents?.open(row,actaUrl,nacionalLeague))alert('No s’ha pogut obrir el registre de ZonaOK. Recarrega l’aplicació i torna-ho a provar.');}else window.ZonaOKActaFitxa.open(row,actaUrl);};
+      acta.onclick=()=>{if(wsActa){window.ZonaOKWSActa?.open(row);return;}if(heLive){window.ZonaOKLiveIncidents?.open(row,'',row.leagueId);return;}if(heActa){window.ZonaOKActaFitxa?.open(row);return;}if(liveActa){if(!window.ZonaOKLiveIncidents?.open(row,actaUrl,nacionalLeague))alert('No s’ha pogut obrir el registre de ZonaOK. Recarrega l’aplicació i torna-ho a provar.');}else window.ZonaOKActaFitxa.open(row,actaUrl);};
       top.append(acta);
     }
 
@@ -546,7 +547,7 @@
     const nacional=row.federation!=='HE'&&isNacional(row);
     const video=nacional?null:videoLink(row);
     const acta=top.querySelector('.zok-recent-acta');
-    if(video||(nacional&&acta)){
+    if(video||((nacional||wsActa)&&acta)){
       card.classList.add('zok-with-video');
       const actions=make('div','zok-video-actions');
       if(acta){acta.textContent='';const doc=document.createElementNS('http://www.w3.org/2000/svg','svg');doc.setAttribute('viewBox','0 0 24 24');doc.setAttribute('fill','none');doc.setAttribute('stroke','currentColor');doc.setAttribute('stroke-width','1.8');doc.setAttribute('aria-hidden','true');doc.innerHTML='<path d="M5 2h9l5 5v15H5z"/><path d="M14 2v6h5M8 12h8M8 16h8"/>';acta.append(doc,document.createTextNode('Acta'));actions.append(acta);}
