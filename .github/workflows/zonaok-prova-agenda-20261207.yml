@@ -42,7 +42,7 @@ jobs:
           python -m pip install 'playwright>=1.55,<2' 'jsonschema>=4.23,<5'
           python -m playwright install --with-deps webkit
       - name: Recuperar l'informe de la prova anterior per respectar possibles pauses RFEP
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v7
         continue-on-error: true
         with:
           name: zonaok-prova-agendes-20261207
@@ -186,7 +186,7 @@ jobs:
           exit 1
       - name: Desar informes de la prova
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: zonaok-prova-agendes-20261207
           path: agenda-audit/*report.json
