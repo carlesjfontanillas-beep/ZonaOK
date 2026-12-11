@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-11T20:39:30Z",
+  "updatedAt": "2026-12-11T20:48:54Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-11T08:25:10Z",
@@ -163610,17 +163610,19 @@
       "venue": "COL·LEGI JESÚS, MARIA, I JOSEP",
       "homeLogo": "",
       "awayLogo": "",
-      "leagueId": "",
-      "matchId": "",
-      "actaUrl": "",
+      "leagueId": "4789",
+      "matchId": "152780",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=152780",
       "status": "FINAL",
       "lastAgendaAt": "2026-11-28T09:35:02Z",
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
       "finalDetectedAt": "2026-12-11T20:39:29Z",
-      "scoreSource": "En directe",
-      "scoreUpdatedAt": "2026-12-11T20:39:29Z",
+      "scoreSource": "FECAPA:acta_oficial",
+      "scoreUpdatedAt": "2026-12-11T20:47:10.527539+00:00",
       "directeUpdatedAt": "2026-12-11T20:39:29Z",
-      "lastDirecteAt": "2026-12-11T20:39:29Z"
+      "lastDirecteAt": "2026-12-11T20:39:29Z",
+      "actaCheckedAt": "2026-12-11T20:47:10.527539+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-12-11",
@@ -163657,20 +163659,22 @@
       "venue": "PISTA MANLLEU",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "156145",
+      "leagueId": "4792",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4792&vista=calendar&partido=156145",
       "status": "FINAL",
       "round": "",
       "homeScore": 3,
       "awayScore": 2,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-11T20:39:29Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-11T20:47:10.532426+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-11T20:39:29Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-11T20:39:29Z",
-      "lastDirecteAt": "2026-12-11T20:39:29Z"
+      "lastDirecteAt": "2026-12-11T20:39:29Z",
+      "actaCheckedAt": "2026-12-11T20:47:10.532426+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-12-11",
@@ -288442,8 +288446,8 @@
   "stats": {
     "total": 12251,
     "withScores": 6695,
-    "withActaLinks": 6613,
-    "verifiedActes": 6521
+    "withActaLinks": 6615,
+    "verifiedActes": 6523
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",

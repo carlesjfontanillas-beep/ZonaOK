@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-11T20:31:53Z",
+  "generatedAt": "2026-12-11T20:48:56Z",
   "source": "FECAPA-PLAYWRIGHT",
   "fixtures": [
     {
@@ -59512,6 +59512,15 @@
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4818&vista=calendar&partido=161397"
     },
     {
+      "league": "4789",
+      "id": "152780",
+      "iso": "2026-12-11",
+      "time": "20:00",
+      "home": "JESUS MARIA I JOSEP B",
+      "away": "CP CONGRES A",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=152780"
+    },
+    {
       "league": "4787",
       "id": "149674",
       "iso": "2026-12-11",
@@ -59519,6 +59528,15 @@
       "home": "FARNERS C",
       "away": "JESUS MARIA I JOSEP E",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4787&vista=calendar&partido=149674"
+    },
+    {
+      "league": "4792",
+      "id": "156145",
+      "iso": "2026-12-11",
+      "time": "20:15",
+      "home": "MARTINELIA MANLLEU",
+      "away": "GENERALI HC PALAU A",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4792&vista=calendar&partido=156145"
     }
   ]
 }

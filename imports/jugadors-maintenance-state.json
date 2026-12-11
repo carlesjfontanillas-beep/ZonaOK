@@ -499859,10 +499859,10 @@
     "4781|153204": {
       "status": "pending",
       "fingerprint": "[10,0,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153204\"]",
-      "checkedAt": "2026-12-11T20:43:55.875814+00:00",
+      "checkedAt": "2026-12-11T20:47:51.169045+00:00",
       "statsAttemptRevision": 4,
       "partial": false,
-      "incompleteReason": "TimeoutError"
+      "incompleteReason": "summary_empty"
     },
     "5045|163687": {
       "status": "verified",
@@ -500606,6 +500606,156 @@
           {
             "period": "TOTAL",
             "score": "9-7",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4792|156145": {
+      "status": "verified",
+      "fingerprint": "[3,2,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4792&vista=calendar&partido=156145\"]",
+      "checkedAt": "2026-12-11T20:47:10.532426+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "3",
+            "away": "2"
+          },
+          "FALTES": {
+            "home": "0",
+            "away": "4"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 0,
+          "away": 4
+        },
+        "header": {
+          "competition": "FEM 19",
+          "season": "2026/2027",
+          "venue": "PISTA MANLLEU",
+          "dateTime": "11/12/2026 - 20:15",
+          "round": "JORNADA 10",
+          "referee1": "BUIXEDA GALLART, XAVIER"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "BAUCELLS LÓPEZ, NIL"
+            },
+            {
+              "role": "Delegat",
+              "name": "COBO TRABAL, JORDI"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "LLORENS TRUYOLS, ALBERT"
+            },
+            {
+              "role": "Delegat",
+              "name": "SOLANS ARGEMI, PERE"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "3-2",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4789|152780": {
+      "status": "verified",
+      "fingerprint": "[2,9,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=152780\"]",
+      "checkedAt": "2026-12-11T20:47:10.527539+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "2",
+            "away": "9"
+          },
+          "FALTES": {
+            "home": "2",
+            "away": "4"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 2,
+          "away": 4
+        },
+        "header": {
+          "competition": "ALEVÍ OR 7",
+          "season": "2026/2027",
+          "venue": "COL·LEGI JESÚS, MARIA, I JOSEP",
+          "dateTime": "11/12/2026 - 20:00",
+          "round": "JORNADA 8",
+          "referee1": "MILLANES CAMPOREALE, MARC"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "GIBERT ALONSO, GORKA"
+            },
+            {
+              "role": "Delegat",
+              "name": "ESCUTÉ SOLER, OSCAR"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "VICENTE MARTÍN, ROBERTO"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "CACHO MORENO, JOSE LUIS"
+            },
+            {
+              "role": "Delegat",
+              "name": "ALGABA ÁLVAREZ, DAVID"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "2-9",
             "fouls": "0-0"
           }
         ],
