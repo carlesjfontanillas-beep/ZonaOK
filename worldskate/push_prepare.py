@@ -28,7 +28,7 @@ def prepare(fixtures, captures, state, now=None):
     baseline = set(state.get("baseline", []))
     queue = {e["eventId"]: e for e in state.get("queue", [])}
     idx = {(str(r.get("leagueId")), str(r.get("matchId"))): r
-           for r in fixtures if r.get("federation") == "WS"
+           for r in fixtures if r.get("source") == "WSE" and r.get("federation") == "WS"
            and r.get("scheduleConfirmed") is True}
     for snap in captures:
         if snap.get("source") != "WSE" or snap.get("federation") != "WS":
@@ -58,7 +58,7 @@ def prepare(fixtures, captures, state, now=None):
                 continue
             if when < start-timedelta(hours=1) or when >= end:
                 continue
-            eid = identity(league, match, source_id)
+            eid = identity(league, match, "scheduled-start" if kind == "start" else "final" if kind == "final" else source_id)
             if eid in seen:
                 continue
             seen.add(eid)
@@ -91,11 +91,53 @@ def prepare(fixtures, captures, state, now=None):
     for e in fresh:
         f=e["fixture"]
         groups[(f["leagueId"],f["matchId"])].append(e)
-    batch=[]
-    for group in groups.values():
-        batch.extend(sorted(group,key=order)[:2])
+    # Select at most two per match. Merge the match queues by their heads:
+    # capture timestamps must never reverse two events in the same match.
+    streams = {key: sorted(group,key=order)[:2] for key,group in groups.items()}
+    batch = []
+    while streams:
+        key = min(streams,key=lambda k:(date(streams[k][0]["observedAt"]),k))
+        batch.append(streams[key].pop(0))
+        if not streams[key]:
+            del streams[key]
     state.update(seen=sorted(seen),baseline=sorted(baseline),queue=fresh)
-    return state, sorted(batch,key=lambda e:(e["observedAt"],e["fixture"]["leagueId"],e["fixture"]["matchId"],order(e)))
+    return state, batch
+
+def acknowledge(state, confirmed_ids):
+    """Remove only individually confirmed event IDs; retry everything else."""
+    ids = set(confirmed_ids)
+    return {**state, "queue":[e for e in state.get("queue",[])
+                              if e["eventId"] not in ids]}
+
+def scheduled_starts(fixtures, state, now=None):
+    """Generate an agenda start only for an explicitly verified offset-aware time.
+    No replay after a missed polling window; no real delivery here.
+    """
+    now = now or datetime.now(timezone.utc)
+    if now.tzinfo is None:
+        raise ValueError("Timezone-aware clock required")
+    seen = set(state.get("seen", []))
+    queue = list(state.get("queue", []))
+    for f in fixtures:
+        league, match = str(f.get("leagueId")), str(f.get("matchId"))
+        start = date(f.get("startAt"))
+        status = str(f.get("status","")).upper()
+        if (f.get("source") != "WSE" or f.get("federation") != "WS"
+            or f.get("scheduleConfirmed") is not True or league not in LEAGUES
+            or not match.isdigit() or not start or not f.get("home") or not f.get("away")
+            or status in {"FINAL","CANCELADO","CANCELLED","APLAZADO","POSTPONED","SUSPENDIDO","ANULADO"}
+            or not start <= now < start + timedelta(minutes=5)):
+            continue
+        eid = identity(league,match,"scheduled-start")
+        if eid in seen:
+            continue
+        seen.add(eid)
+        queue.append({"eventId":eid,"source":"WSE","federation":"WS","event":"start",
+                      "observedAt":start.isoformat(),"scheduled":True,
+                      "fixture":{**{k:f.get(k) for k in ("competition","iso","time","home","away")},
+                                 "leagueId":league,"matchId":match}})
+    return {**state,"seen":sorted(seen),"queue":queue}
+
 
 def favorite_matches(event, teams, league_ids):
     """Only explicit WS team preferences. No implicit club-wide subscription."""
