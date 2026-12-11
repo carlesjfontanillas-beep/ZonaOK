@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-11T22:13:43.531494+00:00",
+  "capturedAt": "2026-12-11T22:27:11.459893+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -2901,8 +2901,8 @@
       "category": "2ª CATALANA",
       "competition": "2ª CATALANA",
       "leagueId": "4779",
-      "capturedAt": "2026-12-04T05:12:30.278991+00:00",
-      "standingsAt": "2026-12-04T05:12:30.278991+00:00",
+      "capturedAt": "2026-12-11T22:27:11.459893+00:00",
+      "standingsAt": "2026-12-11T22:27:11.459893+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=clasificaciones",
       "standings": [
         {
@@ -3068,6 +3068,29 @@
         },
         {
           "pos": "8",
+          "team": "HCSENTMENAT",
+          "teamId": "11707",
+          "teamLogo": "/fecapa/images/logos_clubes/292_1.png",
+          "played": "10",
+          "points": "12",
+          "gf": "32",
+          "ga": "47",
+          "difference": "-15",
+          "stats": {
+            "PTS": "12",
+            "PJ": "10",
+            "PG": "4",
+            "PE": "0",
+            "PP": "6",
+            "GF": "32",
+            "GC": "47",
+            "DIF": "-15"
+          },
+          "shortTeam": "HCS",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "9",
           "team": "CP SUBUR SITGES",
           "teamId": "12361",
           "teamLogo": "/fecapa/images/logos_clubes/521.png",
@@ -3090,7 +3113,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "9",
+          "pos": "10",
           "team": "CH FIGUERES",
           "teamId": "12580",
           "teamLogo": "/fecapa/images/logos_clubes/518_1.png",
@@ -3110,29 +3133,6 @@
             "DIF": "1"
           },
           "shortTeam": "2CAT",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "10",
-          "team": "HCSENTMENAT",
-          "teamId": "11707",
-          "teamLogo": "/fecapa/images/logos_clubes/292_1.png",
-          "played": "9",
-          "points": "9",
-          "gf": "27",
-          "ga": "45",
-          "difference": "-18",
-          "stats": {
-            "PTS": "9",
-            "PJ": "9",
-            "PG": "3",
-            "PE": "0",
-            "PP": "6",
-            "GF": "27",
-            "GC": "45",
-            "DIF": "-18"
-          },
-          "shortTeam": "HCS",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -3209,20 +3209,20 @@
           "team": "CAPELLADES",
           "teamId": "12328",
           "teamLogo": "/fecapa/images/logos_clubes/239.png",
-          "played": "9",
+          "played": "10",
           "points": "4",
-          "gf": "22",
-          "ga": "50",
-          "difference": "-28",
+          "gf": "24",
+          "ga": "55",
+          "difference": "-31",
           "stats": {
             "PTS": "4",
-            "PJ": "9",
+            "PJ": "10",
             "PG": "1",
             "PE": "1",
-            "PP": "7",
-            "GF": "22",
-            "GC": "50",
-            "DIF": "-28"
+            "PP": "8",
+            "GF": "24",
+            "GC": "55",
+            "DIF": "-31"
           },
           "shortTeam": "SEG",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -40018,6 +40018,12 @@
     {
       "leagueId": "4779",
       "group": "2ª CATALANA GRUP C",
+      "team": "HCSENTMENAT",
+      "shortTeam": "HCS"
+    },
+    {
+      "leagueId": "4779",
+      "group": "2ª CATALANA GRUP C",
       "team": "CP SUBUR SITGES",
       "shortTeam": "CPSS"
     },
@@ -40026,12 +40032,6 @@
       "group": "2ª CATALANA GRUP C",
       "team": "CH FIGUERES",
       "shortTeam": "2CAT"
-    },
-    {
-      "leagueId": "4779",
-      "group": "2ª CATALANA GRUP C",
-      "team": "HCSENTMENAT",
-      "shortTeam": "HCS"
     },
     {
       "leagueId": "4779",
