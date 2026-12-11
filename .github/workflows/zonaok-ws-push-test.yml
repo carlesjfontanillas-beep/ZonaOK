@@ -2,7 +2,7 @@ name: "ZonaOK - WS Push dry run"
 on:
   push:
     branches: ['dev/ws-push']
-    paths: ['worldskate/push_prepare.py','worldskate/test_push_prepare.py','.github/workflows/zonaok-ws-push-test.yml']
+    paths: ['worldskate/push_prepare.py','worldskate/push_contract.py','worldskate/test_push_prepare.py','scripts/zonaok_push_outbox.py','.github/workflows/zonaok-ws-push-test.yml']
   workflow_dispatch:
 permissions:
   contents: read
