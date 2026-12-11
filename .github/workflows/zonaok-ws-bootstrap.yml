@@ -1,0 +1,59 @@
+name: "ZonaOK - WS Preparacio per blocs"
+on:
+  push:
+    branches: ['dev/ws-integration']
+    paths: ['.github/workflows/zonaok-ws-bootstrap.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: zonaok-ws-validation
+  cancel-in-progress: false
+jobs:
+  bootstrap:
+    if: github.ref == 'refs/heads/dev/ws-integration' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ws-bootstrap]'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: dev/ws-integration
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Validate code and tests
+        run: |
+          python -m compileall -q worldskate
+          python -m unittest discover -s worldskate -p 'test_*.py' -v
+      - name: Install WebKit
+        run: |
+          pip install 'playwright>=1.55,<2'
+          python -m playwright install --with-deps webkit
+      - name: Run bounded blocks and checkpoint after each
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for block in 1 2 3 4; do
+            echo "WS_BLOCK $block"
+            python worldskate/initial_queue.py --limit 5
+            python worldskate/crest_index.py
+            git add ws/fitxes.json ws/agenda.json ws/directe.json ws/auto-estat.json ws/resultats.json ws/estadistiques.json ws/classificacions.json ws/jugadors-parcial.json ws/clubs.json ws/actes-parcials.json ws/incidencies.json ws/actes.json
+            if ! git diff --cached --quiet; then
+              git commit -m "WS: checkpoint initial data block $block"
+              git push origin HEAD:dev/ws-integration
+            fi
+            if python -c 'import json; d=json.load(open("ws/auto-estat.json")); raise SystemExit(0 if any(t["attempts"]<2 and not t.get("deferredUntil") for t in d["pending"].values()) else 1)'; then
+              continue
+            fi
+            break
+          done
+      - name: Save diagnostic packets and queue state
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: zonaok-ws-bootstrap-diagnostics
+          path: |
+            ws-staging/
+            ws/auto-estat.json
+          retention-days: 7

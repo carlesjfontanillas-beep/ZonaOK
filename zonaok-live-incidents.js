@@ -58,7 +58,7 @@ function eventSide(e,fixture,row){
  const partial=sides.filter(side=>names(side).some(n=>wanted.length>=5&&(' '+n+' ').includes(' '+wanted+' ')||n.length>=5&&(' '+wanted+' ').includes(' '+n+' ')));
  return partial.length===1?partial[0]:'unknown';
 }
-function team(name,logo,side){const t=el('div','zok-af-team');if(/^https:\/\/sidgad\.cloud\/(?:fecapa|rfep|fep)\/images\/logos_clubes\/[a-z0-9][a-z0-9_-]*\.(?:png|gif)$/i.test(String(logo||''))){const img=el('img');img.src=logo;img.alt='';t.append(img)}t.dataset.side=side;t.append(el('strong','',name||'—'),el('small','zok-li-side-label',side==='home'?'LOCAL':'VISITANT'));return t}
+function team(name,logo,side){const t=el('div','zok-af-team');if(/^https:\/\/sidgad\.cloud\/(?:fecapa|rfep|fep|worldskate)\/images\/logos_clubes\/[a-z0-9][a-z0-9_-]*\.(?:png|gif)$/i.test(String(logo||''))){const img=el('img');img.src=logo;img.alt='';t.append(img)}t.dataset.side=side;t.append(el('strong','',name||'—'),el('small','zok-li-side-label',side==='home'?'LOCAL':'VISITANT'));return t}
 function style(){if(document.getElementById('zok-live-incidents-style'))return;const s=el('style');s.id='zok-live-incidents-style';s.textContent=`
 .zok-li-dialog.zok-af-dialog{--li-top:max(60px,calc(env(safe-area-inset-top,0px) + 14px));--li-bottom:max(24px,calc(env(safe-area-inset-bottom,0px) + 10px));inset:var(--li-top) 0 var(--li-bottom);height:min(950px,calc(100vh - var(--li-top) - var(--li-bottom)));height:min(950px,calc(100dvh - var(--li-top) - var(--li-bottom)));max-height:calc(100dvh - var(--li-top) - var(--li-bottom))}
 @media(min-width:701px) and (min-height:501px){.zok-li-dialog.zok-af-dialog{--li-top:24px;--li-bottom:24px}}
@@ -170,6 +170,16 @@ async function readHE(row,league,mid,kind){
  return selectHE(await r.json(),row,league,mid);
 }
 async function readArchive(row,league,mid){
+ if(row.federation==='WS'){
+  const lid=String(league).replace(/^WS:/,''),id=String(mid||'').replace(/^WS:/,'');
+  const r=await fetch('ws/incidencies.json',{cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status);
+  const p=await r.json();if(p.source!=='WSE'||p.federation!=='WS'||!Array.isArray(p.rows))throw Error('Format WS incorrecte');
+  const matches=p.rows.filter(a=>String(a.leagueId)===lid&&String(a.matchId)===id&&Array.isArray(a.events));
+  if(matches.length!==1)return null;
+  const a=matches[0];
+  const incidents=a.events.map(e=>e.event==='teamFoul'?{...e,event:'foul',description:'',details:Number.isInteger(e.teamFouls)?[String(e.teamFouls)]:[]}:e);
+  return {fixture:row,incidents,observedAt:a.capturedAt,matchStatus:row.status==='FINAL'?'FINAL':row.status};
+ }
  if(row.federation==='HE')return readHE(row,String(league).replace(/^HE:/,''),String(mid||'').replace(/^HE:/,''),'incidencies');
  const r=await fetch('zonaok-live-incidents.json',{cache:'no-cache'});
  if(!r.ok)throw Error('HTTP '+r.status);

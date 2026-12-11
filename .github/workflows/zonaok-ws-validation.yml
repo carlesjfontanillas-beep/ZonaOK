@@ -1,0 +1,241 @@
+name: "ZonaOK - WS Validacio"
+on:
+  push:
+    branches: ['dev/ws-integration']
+    paths: ['worldskate/**', 'ws/**', '.github/workflows/zonaok-ws-validation.yml', 'zonaok-*.js', 'jugadors*.js', 'favorits.js', 'index.html', 'jugadors.html', 'favorits.html']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: zonaok-ws-validation
+  cancel-in-progress: false
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/dev/ws-integration'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Validate shared JavaScript and WS page wiring
+        run: |
+          for f in zonaok-federacions.js zonaok-equips.js zonaok-ws-jugadors.js zonaok-acta-fitxa.js zonaok-live-incidents.js jugadors.js jugadors-favorits.js favorits.js; do
+            node --check "$f"
+          done
+          python - <<'PY'
+          from pathlib import Path
+          for p in ('jugadors.html','favorits.html'):
+              s=Path(p).read_text()
+              assert 'zonaok-ws-jugadors.js' in s, p+' missing WS catalog script'
+              assert 'zonaok-federacions.js' in s, p+' missing federation manager'
+          PY
+          node - <<'JS'
+          const assert=require('node:assert/strict');
+          const api=require('./zonaok-ws-jugadors.js');
+          const read=k=>require('./ws/'+k+'.json').rows;
+          const p=api.normalize(read('jugadors-parcial'),read('estadistiques'),read('fitxes'));
+          assert(p.length>0);
+          assert(p.every(x=>/^WS:\d+$/.test(x.id)));
+          assert.equal(new Set(p.map(x=>x.id)).size,p.length);
+          assert(p.flatMap(x=>x.memberships).every(m=>m.federation==='WS'&&m.teamId&&m.leagueId));
+          console.log('WS catalog:',p.length,'unique players;',p.flatMap(x=>x.memberships).length,'memberships');
+          JS
+      - name: Validate Python and local data structure
+        run: |
+          python -m compileall -q worldskate
+          python worldskate/bootstrap.py init
+          python worldskate/bootstrap.py window
+          python -m unittest discover -s worldskate -p 'test_*.py' -v
+      - name: Install local browser for interface smoke tests
+        run: |
+          pip install 'playwright>=1.55,<2'
+          python -m playwright install --with-deps chromium
+      - name: Test WS player search, favorites and federation isolation
+        run: |
+          python -m http.server 8765 > /tmp/zonaok-http.log 2>&1 &
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          import json
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              page=browser.new_page(viewport={"width":390,"height":844})
+              errors=[]
+              page.on("pageerror",lambda e: errors.append(str(e)))
+              page.route("**/*",lambda route: route.continue_() if route.request.url.startswith("http://127.0.0.1:8765/") else route.abort())
+              page.goto("http://127.0.0.1:8765/jugadors.html",wait_until="domcontentloaded")
+              page.wait_for_function("window.ZonaOKFederacions && window.ZonaOKWSJugadors")
+              page.locator('button[data-federation="ws"]').click(timeout=30000)
+              page.wait_for_function("window.ZonaOKWSJugadors.loaded")
+              page.wait_for_function("window.ZonaOKFederacions.mode === 'ws'")
+              page.locator("#jp-all").click()
+              page.wait_for_selector("#jp-list [data-zok-federation='WS']",timeout=30000)
+              assert page.locator("#jp-list [data-zok-federation='HC'], #jp-list [data-zok-federation='HE']").count()==0
+              page.locator("#jp-list .zok-jp-row-main").first.click()
+              page.wait_for_selector("#jp-profile-panel:not([hidden])")
+              page.locator("#jp-profile .zok-jp-star").click()
+              assert page.evaluate("window.ZonaOKWSJugadors.readFav().size") == 1
+              page.reload(wait_until="domcontentloaded")
+              page.wait_for_function("window.ZonaOKWSJugadors.loaded")
+              assert page.evaluate("window.ZonaOKWSJugadors.readFav().size") == 1
+              page.goto("http://127.0.0.1:8765/favorits.html",wait_until="domcontentloaded")
+              page.wait_for_function("window.ZonaOKWSJugadors.loaded")
+              try:
+                  section=page.locator("#jugadors-favorits")
+                  favorite=section.locator(".zok-jp-selected-list input:checked")
+                  favorite.wait_for(state="attached",timeout=30000)
+                  toggle=section.locator(".zok-fold-toggle")
+                  if toggle.count() and toggle.get_attribute("aria-expanded")=="false":
+                      toggle.click()
+                  favorite.wait_for(state="visible",timeout=30000)
+                  assert favorite.count()==1
+                  assert section.locator(".zok-jp-selected-list .zok-jp-choice-text strong").first.is_visible()
+                  print("WS favorite visible after opening existing accordion",flush=True)
+              except Exception:
+                  print("FAVORITES_DIAGNOSTIC",json.dumps(page.evaluate("""()=>({
+                      mode:window.ZonaOKFederacions?.mode,
+                      wsLoaded:window.ZonaOKWSJugadors?.loaded,
+                      wsCount:window.ZonaOKWSJugadors?.players.length,
+                      wsFav:[...(window.ZonaOKWSJugadors?.readFav()||[])],
+                      hcAvailable:!!window.ZonaOKJugadors,
+                      section:document.querySelector('#jugadors-favorits')?.innerText.slice(0,2000),
+                      checked:document.querySelectorAll('#jugadors-favorits input:checked').length,
+                      sectionVisible:!!document.querySelector('#jugadors-favorits')?.getClientRects().length,
+                      status:document.querySelector('#favorites-status')?.innerText,
+                      scripts:[...document.scripts].map(x=>x.src).filter(x=>x.includes('favorits'))
+                  })"""),ensure_ascii=False),flush=True)
+                  print("Browser errors:",json.dumps(errors),flush=True)
+                  raise
+              print("WS player search, profile, favorites reload and cross-page persistence OK")
+              page.goto("http://127.0.0.1:8765/index.html",wait_until="domcontentloaded")
+              page.wait_for_function("window.ZonaOKFederacions && window.ZonaOKFederacions.wsRows().length>0",timeout=45000)
+              for mode in ("ws","cat","esp","all"):
+                  page.locator('button[data-federation="'+mode+'"]').click(timeout=30000)
+                  page.wait_for_function("(m)=>window.ZonaOKFederacions.mode===m",arg=mode)
+                  page.evaluate("()=>window.ZonaOKFederacions.ready()")
+                  data=page.evaluate("""async (m)=>{
+                    const F=window.ZonaOKFederacions;
+                    const h=await fetch('zonaok-tots-partits.json').then(r=>r.json());
+                    const c=await fetch('zonaok-classificacions.json').then(r=>r.json());
+                    const rows=F.agendaRows(h.matches||[],m);
+                    const standings=F.standings(c.competitions||c.leagues||{},m);
+                    return {rows:rows.length,counts:rows.reduce((a,r)=>{const k=F.federationCode(r);a[k]=(a[k]||0)+1;return a},{}),standings:Object.keys(standings).length,
+                      final:rows.filter(r=>r.federation==='WS'&&F.hasActa(r)).length};
+                  }""",mode)
+                  print("FEDERATION",mode,json.dumps(data),flush=True)
+                  assert data["rows"]>0, data
+                  assert data["standings"]>0,data
+                  expected={"ws":{"WS"},"cat":{"HC"},"esp":{"HE"},"all":{"HC","HE","WS"}}[mode]
+                  assert set(data["counts"])==expected,data
+                  if mode in ("ws","all"):
+                      assert data["final"]>0,data
+              assert page.evaluate("window.ZonaOKFederacions.wsRows().every(r=>r.leagueId.startsWith('WS:'))")
+              print("HC HE WS agenda, standings, report index and selector isolation OK",flush=True)
+              print("Browser errors:",json.dumps(errors))
+              assert not errors,errors
+              browser.close()
+          PY
+      - name: Recover previously validated calendar artifacts
+        if: contains(github.event.head_commit.message, '[ws-save-calendars]')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 48781990611 -n zonaok-ws-staging -D ws-staging/first
+          gh run download 48783347853 -n zonaok-ws-staging -D ws-staging/knockout
+          python worldskate/consolidate.py
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add ws/agenda.json ws/resultats.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'WS: persist verified calendar datasets'
+            git push origin HEAD:dev/ws-integration
+          fi
+      - name: Recover previous WS blocks
+        if: contains(github.event.head_commit.message, '[ws-next-block]')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 48793217670 -n zonaok-ws-staging -D ws-staging/previous
+      - name: Recover verified final probe
+        if: contains(github.event.head_commit.message, '[ws-locale-probe]')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 48794512065 -n zonaok-ws-staging -D ws-staging/final-probe
+          python worldskate/consolidate_finals.py
+      - name: Install WebKit (manual capture only)
+        if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ws-capture-once]') || contains(github.event.head_commit.message, '[ws-next-block]') || contains(github.event.head_commit.message, '[ws-locale-probe]')
+        run: |
+          pip install 'playwright>=1.55,<2'
+          python -m playwright install --with-deps webkit
+      - name: Probe official WS match card without production writes
+        if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ws-capture-once]')
+        run: python worldskate/capture.py --kind match-probe --league 339 --team 3521
+      - name: Print match card diagnostic
+        if: always() && contains(github.event.head_commit.message, '[ws-capture-once]')
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          for p in Path("ws-staging").glob("*-match-probe-*.json"):
+              d=json.loads(p.read_text())["data"]
+              print("WS_MATCH_PROBE", json.dumps(d, ensure_ascii=False))
+          PY
+      - name: Capture teams and standings in independent blocks
+        if: always() && contains(github.event.head_commit.message, '[ws-capture-once]')
+        run: |
+          rc=0
+          python worldskate/capture.py --kind teams || rc=1
+          python worldskate/capture.py --kind standings || rc=1
+          exit "$rc"
+      - name: Capture statistics independently
+        if: contains(github.event.head_commit.message, '[ws-next-block]')
+        run: python worldskate/capture.py --kind stats
+      - name: Persist verified blocks even if another capture failed
+        if: always() && contains(github.event.head_commit.message, '[ws-next-block]') && !cancelled()
+        run: |
+          set +e
+          python worldskate/consolidate_blocks.py
+          rc=$?
+          set -e
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add ws/equips.json ws/classificacions.json ws/estadistiques.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'WS: persist verified independent datasets'
+            git push origin HEAD:dev/ws-integration
+          fi
+          exit "$rc"
+      - name: Test localized standings and stats on one league
+        if: contains(github.event.head_commit.message, '[ws-locale-probe]')
+        run: |
+          rc=0
+          python worldskate/capture.py --kind standings --league 342 --league 351 --league 352 || rc=1
+          python worldskate/capture.py --kind stats --league 339 || rc=1
+          python worldskate/capture.py --kind roster --league 339 --team 1171 || rc=1
+          exit "$rc"
+      - name: Preserve verified final and localized datasets
+        if: always() && contains(github.event.head_commit.message, '[ws-locale-probe]') && !cancelled()
+        run: |
+          set +e
+          python worldskate/consolidate_blocks.py
+          rc=$?
+          set -e
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add ws/resultats.json ws/equips.json ws/classificacions.json ws/estadistiques.json ws/jugadors-parcial.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'WS: persist verified finals and localized blocks'
+            git push origin HEAD:dev/ws-integration
+          fi
+          exit "$rc"
+      - name: Save diagnostic data
+        if: always() && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ws-capture-once]') || contains(github.event.head_commit.message, '[ws-next-block]') || contains(github.event.head_commit.message, '[ws-locale-probe]'))
+        uses: actions/upload-artifact@v6
+        with:
+          name: zonaok-ws-staging
+          path: ws-staging/
+          if-no-files-found: warn
+          retention-days: 7
