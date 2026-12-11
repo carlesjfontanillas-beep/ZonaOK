@@ -40,7 +40,7 @@ async def stable(page, js, arg, valid, league):
             return result
     if isinstance(result, dict):
         rows = result.get("rows", [])
-        diagnostic = {k: result.get(k) for k in ("examined", "invalid", "ambiguousIds", "leaguesFound", "requestedLeague", "provisional")}
+        diagnostic = {k: result.get(k) for k in ("examined", "invalid", "ambiguousIds", "leaguesFound", "requestedLeague", "provisional", "errors", "headers", "tableCount", "missingColumns")}
         diagnostic["rowCount"] = len(rows)
         diagnostic["discarded"] = result.get("discarded", [])[:10]
         diagnostic["rowSample"] = [{k: r.get(k) for k in ("leagueId", "competition", "round", "home", "away", "matchId", "iso", "time")} for r in rows[:8]]
@@ -133,7 +133,7 @@ async def main(args):
     failures = []
     async with async_playwright() as p:
         browser = await p.webkit.launch()
-        context = await browser.new_context(viewport={"width": 1360, "height": 980})
+        context = await browser.new_context(viewport={"width": 1360, "height": 980}, locale="es-ES")
         try:
             for league in args.league or LEAGUES:
                 for kind in args.kind or ("calendar", "standings", "teams", "stats"):
