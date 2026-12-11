@@ -55,11 +55,22 @@ def discover():
     for league in LEAGUES:
         if not read("classificacions").get("capturedByLeague",{}).get(league):
             add("standings",league)
+    # Alternate unfinished match summaries and rosters to advance both datasets.
+    def match_keys(name):
+        return {(str(r["leagueId"]),str(r["matchId"])) for r in read(name)["rows"]}
+    completed_details = match_keys("actes-parcials") & match_keys("incidencies")
+    details = sorted(final_keys - completed_details)
     known_rosters = read("jugadors-parcial").get("capturedByTeam",{})
+    rosters = []
     for r in read("equips")["rows"]:
         league, tid = str(r.get("leagueId","")), str(r.get("teamId",""))
         if tid.isdigit() and not known_rosters.get(league+":"+tid):
-            add("roster",league,tid)
+            rosters.append((league,tid))
+    for i in range(max(len(details),len(rosters))):
+        if i < len(details):
+            add("match-detail",*details[i])
+        if i < len(rosters):
+            add("roster",*rosters[i])
     return tasks
 
 def pending_tasks(state, tasks):
@@ -75,6 +86,9 @@ def pending_tasks(state, tasks):
 def store_task(task):
     kind, league, ident = task["kind"],task["league"],task["id"]
     packet = json.loads((OUT/(league+"-"+kind+("-"+ident if ident else "")+".json")).read_text(encoding="utf-8"))
+    if kind == "match-detail":
+        from consolidate_details import store
+        return store(packet)
     if kind == "match-probe":
         row = verified_final(packet,read("agenda")["rows"])
         doc = read("resultats")
@@ -114,7 +128,7 @@ async def run(limit):
             for task in todo[:limit]:
                 key = task_key(task["kind"],task["league"],task["id"])
                 try:
-                    context = en if task["kind"] == "match-probe" else es
+                    context = en if task["kind"] in ("match-probe","match-detail") else es
                     await asyncio.wait_for(capture(context,task["league"],task["kind"],task["id"] or None),timeout=55)
                     count = store_task(task)
                     state["pending"].pop(key,None)
