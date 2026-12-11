@@ -2,7 +2,7 @@ name: "ZonaOK - WS Push dry run"
 on:
   push:
     branches: ['dev/ws-push']
-    paths: ['worldskate/push_prepare.py','worldskate/push_contract.py','worldskate/test_push_prepare.py','scripts/zonaok_push_outbox.py','worldskate/live_preflight.py','worldskate/test_live_preflight.py','worldskate/consolidate.py','.github/workflows/zonaok-ws-push-test.yml']
+    paths: ['worldskate/push_prepare.py','worldskate/push_contract.py','worldskate/test_push_prepare.py','scripts/zonaok_push_outbox.py','worldskate/live_preflight.py','worldskate/test_live_preflight.py','worldskate/consolidate.py','worldskate/sidebar_evidence.py','worldskate/test_sidebar_evidence.py','.github/workflows/zonaok-ws-push-test.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -25,6 +25,7 @@ jobs:
         run: |
           python -m unittest discover -s worldskate -p 'test_push_prepare.py' -v
           python -m unittest discover -s worldskate -p 'test_live_preflight.py' -v
+          python -m unittest discover -s worldskate -p 'test_sidebar_evidence.py' -v
       - name: Read current production fixture snapshot without writing
         uses: actions/checkout@v5
         with:
