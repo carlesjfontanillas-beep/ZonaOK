@@ -499859,10 +499859,10 @@
     "4781|153204": {
       "status": "pending",
       "fingerprint": "[10,0,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153204\"]",
-      "checkedAt": "2026-12-11T21:27:57.869392+00:00",
+      "checkedAt": "2026-12-11T21:34:51.413247+00:00",
       "statsAttemptRevision": 4,
       "partial": false,
-      "incompleteReason": "summary_empty"
+      "incompleteReason": "TimeoutError"
     },
     "5045|163687": {
       "status": "verified",
@@ -501433,6 +501433,79 @@
           {
             "period": "TOTAL",
             "score": "1-4",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4785|150577": {
+      "status": "verified",
+      "fingerprint": "[2,1,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar&partido=150577\"]",
+      "checkedAt": "2026-12-11T21:34:51.413188+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "2",
+            "away": "1"
+          },
+          "FALTES": {
+            "home": "3",
+            "away": "8"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 3,
+          "away": 8
+        },
+        "header": {
+          "competition": "JUVENIL PLATA 3",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ MUNICIPAL DE VILASSAR DE MAR",
+          "dateTime": "11/12/2026 - 21:15",
+          "round": "JORNADA 12",
+          "referee1": "DAUMAL SAURI, ENRIC"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "FARRÀS AGUSTÍ, ALEIX"
+            },
+            {
+              "role": "Delegat",
+              "name": "CASTILLO TRILLA, EDUARDO"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "MARTIN ESTEBAN, ENRIQUE"
+            },
+            {
+              "role": "Delegat",
+              "name": "JIMENEZ FERNANDEZ, SANDRA"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "2-1",
             "fouls": "0-0"
           }
         ],
