@@ -16,7 +16,8 @@ const he=r=>r?.federation==='HE';
 const ws=r=>r?.federation==='WS'||r?.source==='WSE';
 const isCat=r=>!ws(r)&&!he(r)&&!isState(r?.competition||r?.name||r?.category);
 const allowRow=(r,mode=current)=>!hiddenCompetition(r)&&(mode==='ws'?ws(r):mode==='esp'?he(r):mode==='cat'?isCat(r):ws(r)||he(r)||isCat(r));
-function teamAllowed(id,mode=current){return mode==='all'||(mode==='ws'?String(id).startsWith('WS:'):String(id).startsWith('WS:')?false:mode==='esp'?isState(String(id).split('|').slice(2).join(' ')):!isState(String(id).split('|').slice(2).join(' ')));}
+const isWSName=v=>/^WSE (?:CHAMPIONS LEAGUE|CUP)\b/i.test(String(v||'').trim());
+function teamAllowed(id,mode=current){const cat=String(id).split('|').slice(2).join(' '),europe=isWSName(cat)||/^WS[:|]/i.test(String(id));return mode==='all'||(mode==='ws'?europe:europe?false:mode==='esp'?isState(cat):!isState(cat));}
 function clubAllowed(name,mode=current,raw=[]){if(mode==='all')return true;const n=norm(name);const match=t=>{const k=norm(t);return k&&(k===n||k.startsWith(n+' ')||n.startsWith(k+' ')||(/^(?:BARCA|FC BARCELONA)$/.test(n)&&/^(?:BAR|BARCA|FC BARCELONA)(?: |$)/.test(k))||(/^(?:CP )?SANT CELONI$/.test(n)&&/^CPSC(?:[AB]| [AB])?$/.test(k)))};if(mode==='ws')return wsRows().some(r=>match(r.home)||match(r.away));if(mode==='esp'){const p=cache.get('classificacions');return Object.values(p?.competitions||{}).some(g=>g.standings.some(r=>match(r.team)))||(cache.get('agenda')?.rows||[]).some(r=>match(r.home)||match(r.away));}return !raw.length||raw.some(r=>isCat(r)&&(match(r.home)||match(r.away)));}
 const cache=new Map(),pending=new Map(),failures=new Set();
 const kinds=['agenda','classificacions','jugadors-parcial','actes-parcials','clubs','resultats','directe'];
@@ -222,7 +223,7 @@ function markMatch(node,row,top,date){
  if(date)markFederation(node,row,date);
 }
 
-const api={ws,wsRows,wsStandings,wsActa,hiddenCompetition,filterPacket,federationCode,markFederation,markMatch,hasActa,get mode(){return current},load,ready,refresh,agendaRows,heRows,mergeHEPublished,standings,isState,isCat,he,allowRow,fixtureRows,standingsPacket,teamAllowed,clubAllowed,get(kind){return cache.get(kind)},failed:k=>failures.has(k)};
+const api={isWSName,loadWS,ws,wsRows,wsStandings,wsActa,hiddenCompetition,filterPacket,federationCode,markFederation,markMatch,hasActa,get mode(){return current},load,ready,refresh,agendaRows,heRows,mergeHEPublished,standings,isState,isCat,he,allowRow,fixtureRows,standingsPacket,teamAllowed,clubAllowed,get(kind){return cache.get(kind)},failed:k=>failures.has(k)};
 window.ZonaOKFederacions=api;
 if(typeof module!=='undefined'&&module.exports){module.exports=api;return}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
