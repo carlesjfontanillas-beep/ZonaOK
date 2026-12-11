@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-11T17:54:00Z",
+  "publishedAt": "2026-12-11T18:48:17Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "resultats-7dies",
   "agendaCount": 12251,
@@ -6799,6 +6799,36 @@
       "lastDirecteAt": "2026-12-11T17:49:17Z",
       "actaState": "available",
       "actaCheckedAt": "2026-12-11T17:52:00.198216+00:00"
+    },
+    {
+      "iso": "2026-12-11",
+      "time": "18:45",
+      "competition": "MINIFEM 2ª FASE",
+      "home": "CE NOIA FREIXENET",
+      "away": "AUTO VIGATANA PATÍ VIC",
+      "venue": "CLUB ESPORTIU NOIA",
+      "homeLogo": "",
+      "awayLogo": "",
+      "matchId": "",
+      "leagueId": "",
+      "actaUrl": "",
+      "status": "FINAL",
+      "round": "",
+      "homeScore": 3,
+      "awayScore": 3,
+      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "scoreUpdatedAt": "2026-12-11T18:48:16Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-11T18:48:16Z",
+      "lastAgendaAt": "2026-12-11T08:25:10Z",
+      "agendaScheduleChange": {
+        "previousIso": "2026-12-12",
+        "previousTime": "10:00",
+        "capturedAt": "2026-12-11T08:25:10Z",
+        "proof": "unique-season-pair"
+      },
+      "finalDetectedAt": "2026-12-11T18:48:16Z",
+      "lastDirecteAt": "2026-12-11T18:48:16Z"
     }
   ]
 }
