@@ -31,7 +31,12 @@ jobs:
           python -m playwright install --with-deps webkit
       - name: Verify official report grid
         continue-on-error: true
-        run: python worldskate/report_probe.py
+        run: |
+          rc=0
+          for match in 3521 3529 3300; do
+            python worldskate/report_probe.py --league 339 --match "$match" || rc=1
+          done
+          exit "$rc"
       - name: Run bounded blocks and checkpoint after each
         run: |
           set -euo pipefail
