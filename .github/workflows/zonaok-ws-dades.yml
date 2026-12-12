@@ -11,7 +11,7 @@ on:
         default: false
   push:
     branches: [main]
-    paths: ['.github/workflows/zonaok-ws-dades.yml','worldskate/initial_queue.py','worldskate/test_queue_fairness.py']
+    paths: ['.github/workflows/zonaok-ws-dades.yml','worldskate/initial_queue.py','worldskate/test_queue_fairness.py','worldskate/consolidate_finals.py','worldskate/consolidate_details.py','worldskate/official_report.py','worldskate/report_probe.py','worldskate/ws_incidents.py']
 permissions:
   contents: write
 concurrency:
@@ -49,7 +49,9 @@ jobs:
           night=2 <= now.astimezone(MADRID).hour < 6
           live=bool(window(rows,now) or window(rows,now+timedelta(minutes=50)))
           nightly=os.environ['NIGHTLY']=='true'
-          allow=night and not live if nightly else (not night and (not live or ws_postmatch_due(now)))
+          from initial_queue import read as queue_read, discover, pending_tasks, scope_tasks
+          pending=scope_tasks(pending_tasks(queue_read("auto-estat"),discover()),"actes")
+          allow=night and not live if nightly else (not night and (not live or ws_postmatch_due(now) or bool(pending)))
           print('run='+str(allow).lower())
           print('live='+str(live).lower())
           PY
