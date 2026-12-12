@@ -224,7 +224,11 @@ async def run(refresh=False, recovery=False):
                             live[key]=dict(fixture,homeScore=item["homeScore"],awayScore=item["awayScore"],status="EN JOC",scoreSource="WSE",scoreUpdatedAt=now.isoformat())
                             counts["sidebar_scores"]+=1
             except Exception as exc:
-                print("WS homepage scoreboard",type(exc).__name__,flush=True)
+                print("WS homepage scoreboard",type(exc).__name__,str(exc)[:180],flush=True)
+                try:
+                    print("WS homepage diagnostic",await page.evaluate("""() => ({host:location.hostname,title:document.title,ready:document.readyState,sidebar:!!document.querySelector('#sidgad-seccion-partidos'),rows:document.querySelectorAll('.sidgad-partido-fila').length,season:document.querySelector('#sidgad-season-selector')?.selectedOptions?.[0]?.textContent?.trim()||''})"""),flush=True)
+                except Exception:
+                    pass
             finally:
                 await page.close()
 
@@ -276,8 +280,14 @@ async def run(refresh=False, recovery=False):
                         and str(r.get("matchId", "")).isdigit() and ids[str(r["matchId"])] == 1]
             except Exception as exc:
                 counts["calendar_errors"] += 1
-                print("WS calendar", league, type(exc).__name__, flush=True)
-                return []
+                print("WS calendar", league, type(exc).__name__, str(exc)[:180], flush=True)
+                # A failed calendar refresh cannot invalidate previously
+                # verified agenda identifiers. The match reader still verifies
+                # the official league, teams, date, time and score independently.
+                known=[r for r in agenda if str(r.get("leagueId"))==league and str(r.get("matchId") or "").isdigit()]
+                counts_by_id=Counter(str(r["matchId"]) for r in known)
+                return [r for r in known if exact(r) in active and exact(r) not in results
+                        and live.get(exact(r),{}).get("status")!="FINAL" and counts_by_id[str(r["matchId"])]==1]
 
         async def match(fixture):
             league, mid, key = str(fixture["leagueId"]), str(fixture["matchId"]), exact(fixture)
