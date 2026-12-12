@@ -227,6 +227,44 @@ def select_block(todo, pending, limit, priority=None):
     return selected
 
 
+def reuse_verified_final(task):
+    """Reuse an already validated live final without another WSE request."""
+    from push_production import exact
+    from urllib.parse import urlsplit, parse_qs
+    league, ident = task["league"], task["id"]
+    def identity(r):
+        return str(r.get("leagueId") or ""), str(r.get("matchId") or "")
+    live = [r for r in read("directe")["rows"] if identity(r)==(league,ident)]
+    agenda = [r for r in read("agenda")["rows"] if identity(r)==(league,ident)]
+    if len(live)!=1 or len(agenda)!=1:
+        return False
+    row, fixture = live[0], agenda[0]
+    if (exact(row)!=exact(fixture) or row.get("status")!="FINAL" or row.get("scoreSource")!=SOURCE
+            or not all(type(row.get(k)) is int and row[k]>=0 for k in ("homeScore","awayScore"))):
+        return False
+    try:
+        at=datetime.fromisoformat(row["scoreUpdatedAt"])
+        u=urlsplit(row["actaUrl"])
+        q=parse_qs(u.query)
+        if at.utcoffset() is None or u.scheme!="https" or u.hostname not in ("www.wse.sidgad.com","wse.sidgad.com") or q.get("liga")!=[league] or q.get("partido")!=[ident]:
+            return False
+    except (KeyError,ValueError,TypeError):
+        return False
+    for field in ("homeScore","awayScore"):
+        if fixture.get(field) is not None and fixture[field]!=row[field]:
+            return False
+    doc=read("resultats")
+    if any(identity(x)==(league,ident) for x in doc["rows"]):
+        return True
+    merged={**fixture,**row}
+    for field in ("videoUrl","previewUrl","homeLogo","awayLogo"):
+        if not merged.get(field) and fixture.get(field):merged[field]=fixture[field]
+    doc["rows"].append(merged)
+    doc["capturedAt"]=max(doc.get("capturedAt") or "",row["scoreUpdatedAt"])
+    write("resultats",doc)
+    return True
+
+
 def store_task(task):
     kind, league, ident = task["kind"],task["league"],task["id"]
     packet = json.loads((OUT/(league+"-"+kind+("-"+ident if ident else "")+".json")).read_text(encoding="utf-8"))
@@ -274,7 +312,9 @@ async def run(limit, topic="all", league=None):
                 key = task_key(task["kind"],task["league"],task["id"])
                 try:
                     context = en if task["kind"] in ("match-probe","match-detail") else es
-                    if task["kind"] == "official-report":
+                    if task["kind"] == "match-probe" and reuse_verified_final(task):
+                        count = 1
+                    elif task["kind"] == "official-report":
                         from report_probe import run as capture_report
                         await asyncio.wait_for(capture_report(task["league"],task["id"]),timeout=65)
                         count = 1
