@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-12T14:05:10Z",
+  "generatedAt": "2026-12-12T14:12:02Z",
   "source": "FECAPA-PLAYWRIGHT",
   "fixtures": [
     {
@@ -60727,6 +60727,15 @@
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=152910"
     },
     {
+      "league": "4789",
+      "id": "152909",
+      "iso": "2026-12-12",
+      "time": "13:30",
+      "home": "SE LA SALLE BONANOVA A",
+      "away": "PONS LLEIDA B",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=152909"
+    },
+    {
       "league": "4804",
       "id": "158512",
       "iso": "2026-12-12",
@@ -60734,6 +60743,15 @@
       "home": "FENIE ENERGIA CERDANYOLA CCH B",
       "away": "INNOAESTHETICS HC SANT JUST",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4804&vista=calendar&partido=158512"
+    },
+    {
+      "league": "4792",
+      "id": "156142",
+      "iso": "2026-12-12",
+      "time": "13:30",
+      "home": "VICIO PHC SANT CUGAT",
+      "away": "FENIE ENERGIA CERDANYOLA CCH",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4792&vista=calendar&partido=156142"
     },
     {
       "league": "4790",
@@ -60779,6 +60797,24 @@
       "home": "CH MATARÓ A",
       "away": "CLUB PATÍ VOLTREGÀ D",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4814&vista=calendar&partido=156421"
+    },
+    {
+      "league": "4787",
+      "id": "149860",
+      "iso": "2026-12-12",
+      "time": "13:45",
+      "home": "MOLLET HC B",
+      "away": "HCSENTMENAT B",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4787&vista=calendar&partido=149860"
+    },
+    {
+      "league": "4833",
+      "id": "163430",
+      "iso": "2026-12-12",
+      "time": "14:00",
+      "home": "ANDORRA HC",
+      "away": "CLUB PATÍ BELL-LLOC A",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4833&vista=calendar&partido=163430"
     }
   ]
 }
