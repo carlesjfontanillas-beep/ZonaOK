@@ -18,6 +18,21 @@ class LivePublishTest(unittest.TestCase):
         self.assertEqual(set(d["players"]),{"1","2","3"})
         self.assertEqual(d["players"]["1"]["nameVariants"],["A","B","C"])
         self.assertEqual(d["players"]["1"]["lastSeenAt"],"2026-11-28T13:00:00Z")
+    def test_replay_removes_superseded_acta_player_safely(self):
+        old={"matchAppearances":{"41|1|2|home|123":{"stats":{"goals":1}}},
+             "players":{"123":{"name":"Old"}}}
+        captured={"matchAppearances":{"41|1|2|home|456":{"stats":{"goals":0}}},
+                  "players":{"456":{"name":"New"}}}
+        latest={"matchAppearances":dict(old["matchAppearances"]),
+                "players":dict(old["players"])}
+        merged=merge(old,captured,latest,master=True)
+        self.assertEqual(set(merged["matchAppearances"]),{"41|1|2|home|456"})
+        self.assertEqual(set(merged["players"]),{"456"})
+        changed={"matchAppearances":{"41|1|2|home|123":{"stats":{"goals":2}}},
+                 "players":dict(old["players"])}
+        with self.assertRaises(Conflict):
+            merge(old,captured,changed,master=True)
+
     def test_preserve_live_updates_and_new_fixtures(self):
         b=row()
         a={**b,"leagueId":"4781","matchId":"123456","actaState":"available"}
