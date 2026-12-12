@@ -6,6 +6,9 @@ on:
       - 'scripts/zonaok_hc_import_live.py'
       - 'tests/test_adaptive_match_cycle.py'
       - 'tests/test_live_finals.py'
+      - 'tests/test_nocturn.py'
+      - 'scripts/zonaok_nocturn.py'
+      - '.github/workflows/zonaok-nocturn-*.yml'
       - 'tests/test_push_outbox.py'
       - 'scripts/zonaok_push_outbox.py'
       - 'tests/test_skip_timestamp_only.py'
@@ -27,11 +30,15 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             scripts
+            .github/workflows
+            tests/test_nocturn.py
             tests/test_adaptive_match_cycle.py
             tests/test_live_finals.py
             tests/test_push_outbox.py
             tests/test_skip_timestamp_only.py
           sparse-checkout-cone-mode: false
+      - run: python3 -m pip install pyyaml
+      - run: python3 -m unittest discover -s tests -p test_nocturn.py -v
       - run: python3 -m py_compile scripts/zonaok_match_cycle.py scripts/zonaok_hc_import_live.py
       - run: python3 -m unittest discover -s tests -p test_adaptive_match_cycle.py -v
       - run: python3 -m unittest discover -s tests -p test_live_finals.py -v
