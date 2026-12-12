@@ -84,6 +84,32 @@ def save(league, kind, data, page_url):
         ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     tmp.replace(target)
 
+async def reveal_match_modal(page, league, match):
+    """Open the *same* official calendar fixture if the deep link did not open it.
+
+    Never click an unscoped row or silently accept another match's report.
+    """
+    if not str(match).isdigit():
+        raise ValueError("Invalid official match ID")
+    modal = page.locator(".sidgad-match-modal:visible")
+    try:
+        await modal.wait_for(state="visible", timeout=6500)
+    except Exception as exc:
+        # Only a missing modal permits the fallback; unexpected browser errors
+        # must not be masked by a speculative click.
+        from playwright.async_api import TimeoutError as PlaywrightTimeout
+        if not isinstance(exc, PlaywrightTimeout):
+            raise
+        detail = page.locator('table.sidgad-calendario-table button.sidgad-calendario-action-details[data-match-id="' + str(match) + '"]')
+        if await detail.count() != 1:
+            raise ValueError("No unique official calendar action for match " + str(match)) from exc
+        await detail.click(timeout=6500)
+        await modal.wait_for(state="visible", timeout=8000)
+    guard(page, league)
+    if parse_qs(urlsplit(page.url).query).get("partido") != [str(match)]:
+        raise ValueError("Official modal does not match requested ID")
+
+
 async def capture(context, league, kind, team=None):
     if kind == "calendar":
         view, js, arg = "calendar", matches.JS_CALENDAR, league
@@ -132,6 +158,8 @@ async def capture(context, league, kind, team=None):
         if response is None or response.status >= 400:
             raise RuntimeError("HTTP " + str(response.status if response else "unknown"))
         guard(page, league)
+        if kind in ("match-probe", "match-detail"):
+            await reveal_match_modal(page, league, team)
         data = await stable(page, js, arg, valid, league,
                             required_reads=1 if kind in ("match-probe", "match-detail") else 3)
         save(league, kind + ("-" + team if team else ""), data, page.url)
