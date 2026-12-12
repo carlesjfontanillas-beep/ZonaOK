@@ -1,8 +1,13 @@
 """Regression: WSE scoreboard finals remain visible without inventing match IDs."""
+import json
 import unittest
 from datetime import datetime, timezone
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 from import_live import recovery_targets, retain_recent_final, sidebar_score
+from initial_queue import reuse_verified_final
 from push_production import exact
 
 
@@ -64,6 +69,35 @@ class SidebarFinalTests(unittest.TestCase):
         later = datetime(2026, 12, 16, 20, 0, tzinfo=timezone.utc)
         self.assertFalse(retain_recent_final(final, later))
 
+
+    def test_existing_verified_final_merger_preserves_other_results(self):
+        fixture = dict(self.fixture, matchId="3540")
+        final = dict(
+            sidebar_score({"status": "FINAL", "homeScore": 5, "awayScore": 4},
+                          fixture, self.at),
+            actaUrl="https://www.wse.sidgad.com/?liga=342&vista=calendar&partido=3540",
+        )
+        other = dict(fixture, leagueId="351", matchId="3444",
+                     home="JUVENTUDE PACENSE", away="UD OLIVEIRENSE",
+                     homeScore=4, awayScore=4, status="FINAL",
+                     scoreUpdatedAt=self.at.isoformat(), scoreSource="WSE")
+        with TemporaryDirectory() as folder, patch("initial_queue.ROOT", Path(folder)):
+            for name, rows in (("agenda", [fixture]), ("directe", [final]),
+                               ("resultats", [other])):
+                Path(folder, name + ".json").write_text(json.dumps({
+                    "source": "WSE", "federation": "WS",
+                    "capturedAt": self.at.isoformat(), "rows": rows,
+                }), encoding="utf-8")
+            self.assertTrue(reuse_verified_final({"league": "342", "id": "3540"}))
+            doc = json.loads(Path(folder, "resultats.json").read_text(encoding="utf-8"))
+            self.assertEqual(len(doc["rows"]), 2)
+            self.assertTrue(any(r["leagueId"] == "342" and r["matchId"] == "3540"
+                                and r["homeScore"] == 5 and r["awayScore"] == 4
+                                for r in doc["rows"]))
+            self.assertIn(other, doc["rows"])
+            self.assertTrue(reuse_verified_final({"league": "342", "id": "3540"}))
+            doc = json.loads(Path(folder, "resultats.json").read_text(encoding="utf-8"))
+            self.assertEqual(len(doc["rows"]), 2)
 
 if __name__ == "__main__":
     unittest.main()
