@@ -4,7 +4,7 @@ from collections import Counter
 from lectors import incident_id, incident_norm
 
 CLOCK = re.compile(r"^\d{1,2}:[0-5]\d$")
-PERIOD = re.compile(r"^(?:PERIOD\s*|P)([1-4])$",re.I)
+PERIOD = re.compile(r"^(?:PERIOD(?:O|E)?\s*|P)([1-4])$",re.I)
 SCORE = re.compile(r"^(\d+)\s*[-–:]\s*(\d+)$")
 LABELS = (
     ("PENALTY FOR ", "penaltyShot"),
@@ -15,13 +15,21 @@ LABELS = (
     ("GOAL ", "goal"),
     ("PENALTY ", "teamFoul"),
     ("TIMEOUT", "timeout"),
+    ("TIEMPO MUERTO", "timeout"),
+    ("TARJETA AMARILLA ", "card"),
+    ("TARJETA AZUL ", "card"),
+    ("TARJETA ROJA ", "card"),
+    ("FALTA DIRECTA ", "directFoul"),
+    ("PENALTI ", "penaltyShot"),
+    ("GOL ", "goal"),
+    ("FALTA ", "teamFoul"),
 )
 
 def parse(text, fixture, observed_at):
     lines = [s.strip() for s in text.splitlines() if s.strip()]
     try:
-        start = lines.index("PLAY BY PLAY")
-    except ValueError:
+        start = next(i for i, line in enumerate(lines) if incident_norm(line) in ("PLAY BY PLAY", "INCIDENCIAS"))
+    except StopIteration:
         return []
     blocks, period, current = [], "", None
     for line in lines[start+1:]:
@@ -31,6 +39,11 @@ def parse(text, fixture, observed_at):
                 blocks.append(current)
                 current = None
             period = "P"+p[1]
+        elif re.fullmatch(r"P[1-4]\s*\d{1,2}:[0-5]\d", line, re.I):
+            if current:
+                blocks.append(current)
+            period = line[:2].upper()
+            current = (period,line[2:].strip(),[])
         elif CLOCK.fullmatch(line) and period:
             if current:
                 blocks.append(current)
@@ -59,7 +72,7 @@ def parse(text, fixture, observed_at):
                   "player":player,"score":("-".join(score.groups()) if kind=="goal" and score else ""),
                   "description":line,"observedAt":observed_at}
             if kind=="card":
-                item["cardType"]=prefix.split()[0].lower()
+                item["cardType"]={"TARJETA AMARILLA ":"yellow","TARJETA AZUL ":"blue","TARJETA ROJA ":"red"}.get(prefix,prefix.split()[0].lower())
             if kind=="teamFoul":
                 number=next((x for x in body[:i] if x.isdigit()),None)
                 if number is not None:
