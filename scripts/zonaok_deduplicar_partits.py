@@ -7,7 +7,7 @@ from collections import defaultdict
 from pathlib import Path
 from zonaok_fecapa_unificat import (
     clean, norm, check_iso, check_time, check_when, make_match_url,
-    official_match_url, score_tuple, utc_now, local_today, load_unified, write_compatibility,
+    official_match_url, score_tuple, utc_now, local_today, load_unified, write_compatibility, fixture_team_key,
 )
 
 TIMES = {"lastAgendaAt", "lastDirecteAt", "directeUpdatedAt", "scoreUpdatedAt",
@@ -29,7 +29,7 @@ def fixture(row):
     if not check_iso(row.get("iso")) or not check_time(row.get("time")):
         return None
     k = (row["iso"], row["time"], norm(row.get("competition")),
-         norm(row.get("home")), norm(row.get("away")))
+         fixture_team_key(row.get("home"),row.get("competition")), fixture_team_key(row.get("away"),row.get("competition")))
     return k if all(k) and k[3] != k[4] else None
 
 def minute(row):
@@ -86,6 +86,9 @@ def merge_group(group, scored_reference=None):
             continue
         if all(type(v)==type(vals[0]) and v==vals[0] for v in vals):
             out[field]=vals[0];continue
+        if field in {"home","away"} and all(isinstance(v,str) for v in vals) and len({fixture_team_key(v,base.get("competition")) for v in vals})==1:
+            # Prefer the established team spelling while preserving other fields.
+            out[field]=next((v for v in vals if norm(v)==fixture_team_key(v,base.get("competition"))),vals[0]);continue
         if field in TEXT and all(isinstance(v,str) for v in vals) and len({norm(v) for v in vals})==1:
             out[field]=base.get(field) or vals[0];continue
         if field in {"leagueId","matchId","league","id"} and len({clean(v) for v in vals})==1:
