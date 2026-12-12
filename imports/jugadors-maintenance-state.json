@@ -499900,7 +499900,7 @@
     "4781|153204": {
       "status": "pending",
       "fingerprint": "[10,0,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153204\"]",
-      "checkedAt": "2026-12-12T08:53:34.518904+00:00",
+      "checkedAt": "2026-12-12T09:00:41.781409+00:00",
       "statsAttemptRevision": 4,
       "partial": false,
       "incompleteReason": "TimeoutError"
@@ -502855,6 +502855,83 @@
           {
             "period": "TOTAL",
             "score": "4-6",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4814|156419": {
+      "status": "verified",
+      "fingerprint": "[4,1,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4814&vista=calendar&partido=156419\"]",
+      "checkedAt": "2026-12-12T09:00:41.781360+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "4",
+            "away": "1"
+          },
+          "FALTES": {
+            "home": "0",
+            "away": "1"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 0,
+          "away": 1
+        },
+        "header": {
+          "competition": "BCN PREBENJAMI PLATA 3",
+          "season": "2026/2027",
+          "venue": "PAVELLO PALAU PLEGAMANS",
+          "dateTime": "12/12/2026 - 09:00",
+          "round": "JORNADA 11",
+          "referee1": "RAMON SOTIL, OT"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "MENDEZ HOMS, MARIONA"
+            },
+            {
+              "role": "2n entrenador",
+              "name": "SOLANS NAVARRO, MARTINA"
+            },
+            {
+              "role": "Delegat",
+              "name": "SANCHEZ SANCHEZ, XAVIER"
+            }
+          ],
+          "away": [
+            {
+              "role": "Delegat",
+              "name": "GARCÍA PIERNATOZZI, JAVIER"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "CARRIÓN RAFEGAS, CARLES"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "4-1",
             "fouls": "0-0"
           }
         ],

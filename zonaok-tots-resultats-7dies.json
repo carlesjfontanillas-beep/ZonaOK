@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-12T08:57:19Z",
+  "publishedAt": "2026-12-12T09:05:26Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "resultats-7dies",
   "agendaCount": 12251,
@@ -6435,20 +6435,22 @@
       "venue": "PAVELLO PALAU PLEGAMANS",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "156419",
+      "leagueId": "4814",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4814&vista=calendar&partido=156419",
       "status": "FINAL",
       "round": "",
       "homeScore": 4,
       "awayScore": 1,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-12T08:57:19Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-12T09:00:41.781360+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-12T08:57:19Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-12T08:57:19Z",
-      "lastDirecteAt": "2026-12-12T08:57:19Z"
+      "lastDirecteAt": "2026-12-12T08:57:19Z",
+      "actaCheckedAt": "2026-12-12T09:00:41.781360+00:00",
+      "actaState": "available"
     }
   ]
 }
