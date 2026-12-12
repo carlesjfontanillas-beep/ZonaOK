@@ -499900,7 +499900,7 @@
     "4781|153204": {
       "status": "pending",
       "fingerprint": "[10,0,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153204\"]",
-      "checkedAt": "2026-12-12T10:05:13.352745+00:00",
+      "checkedAt": "2026-12-12T10:11:46.874221+00:00",
       "statsAttemptRevision": 4,
       "partial": false,
       "incompleteReason": "summary_empty"
@@ -503305,6 +503305,229 @@
           {
             "period": "TOTAL",
             "score": "3-2",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4812|155672": {
+      "status": "verified",
+      "fingerprint": "[8,2,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4812&vista=calendar&partido=155672\"]",
+      "checkedAt": "2026-12-12T10:11:03.200926+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "8",
+            "away": "2"
+          },
+          "FALTES": {
+            "home": "6",
+            "away": "1"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 6,
+          "away": 1
+        },
+        "header": {
+          "competition": "BCN BENJAMÍ BRONZE 1",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ D ESPORTS DE CENTELLES",
+          "dateTime": "12/12/2026 - 10:00",
+          "round": "JORNADA 11",
+          "referee1": "LARIBAL ABANTE, RICARD"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Delegat",
+              "name": "FORCADA EXPOSITO, RAMON"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "RUIZ MOLAS, JORDI"
+            }
+          ],
+          "away": [
+            {
+              "role": "Delegat",
+              "name": "MUNTAL BAULENAS, RAMON"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "BUSOMS LOPEZ, MIREIA"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "8-2",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4815|156789": {
+      "status": "verified",
+      "fingerprint": "[3,3,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4815&vista=calendar&partido=156789\"]",
+      "checkedAt": "2026-12-12T10:11:03.213860+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "3",
+            "away": "3"
+          },
+          "FALTES": {
+            "home": "2",
+            "away": "0"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 2,
+          "away": 0
+        },
+        "header": {
+          "competition": "BCN PREBENJAMI BRONZE 4",
+          "season": "2026/2027",
+          "venue": "PAVELLO SANT JUST",
+          "dateTime": "12/12/2026 - 10:00",
+          "round": "JORNADA 11",
+          "referee1": "COSTA QUINTANA, ORIOL"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Delegat",
+              "name": "BONJOCH FARRE, SABINA"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "CAVERO BERTRAN, MARIA"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "CAVERO BERTRAN, ANNA"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "RODRIGUEZ VARGAS, SARA"
+            },
+            {
+              "role": "Delegat",
+              "name": "SALOMO COS, ARNAU"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "3-3",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4834|163493": {
+      "status": "verified",
+      "fingerprint": "[0,2,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4834&vista=calendar&partido=163493\"]",
+      "checkedAt": "2026-12-12T10:11:46.874145+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "0",
+            "away": "2"
+          },
+          "FALTES": {
+            "home": "1",
+            "away": "0"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 1,
+          "away": 0
+        },
+        "header": {
+          "competition": "PREBENJAMÍ PLATA-BRONZE F1",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ COL·LEGI SANT JOSEP",
+          "dateTime": "12/12/2026 - 10:00",
+          "round": "JORNADA 7",
+          "referee1": "CASTELLS VILA, NIL"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "TOMAS FARRE, BERTA"
+            },
+            {
+              "role": "Delegat",
+              "name": "ROYES BUISAN, JORDI"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "MARTINEZ ATERO, SUSANA"
+            },
+            {
+              "role": "Delegat",
+              "name": "MARCH FONOLL, JORDI"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "0-2",
             "fouls": "0-0"
           }
         ],
