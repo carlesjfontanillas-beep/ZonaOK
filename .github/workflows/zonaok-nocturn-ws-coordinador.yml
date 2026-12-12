@@ -1,0 +1,77 @@
+name: "ZonaOK Nocturn - Coordinador WS"
+run-name: "ZonaOK Nocturn - Coordinador WS"
+on:
+  workflow_dispatch:
+    inputs:
+      stage:
+        type: choice
+        options: [dry-run, early, late, recover]
+        default: dry-run
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/zonaok-nocturn-*.yml"
+      - "scripts/zonaok_nocturn.py"
+      - "tests/test_nocturn.py"
+  schedule:
+    - cron: '5 0 * * *'
+    - cron: '5 1 * * *'
+    - cron: '5 3 * * *'
+    - cron: '5 4 * * *'
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: zonaok-nocturn-ws-coordinador
+  cancel-in-progress: false
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    outputs:
+      stage: ${{ steps.stage.outputs.stage }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install pyyaml
+      - name: Validar horaris, guardes i contractes de workflows
+        env:
+          PYTHONPATH: scripts:rfep
+        run: |
+          python -m unittest discover -s tests -p test_nocturn.py -v
+          python -m py_compile scripts/zonaok_nocturn.py rfep/auto_he.py
+          python rfep/test_auto_he.py
+      - name: Seleccionar etapa nocturna
+        id: stage
+        env:
+          STAGE: ${{ github.event_name == 'push' && 'dry-run' || inputs.stage || 'auto' }}
+          CRON: ${{ github.event.schedule }}
+        run: python scripts/zonaok_nocturn.py stage --stage "$STAGE" --cron "$CRON"
+  coordinar:
+    needs: validar
+    if: ${{ needs.validar.outputs.stage == 'early' || needs.validar.outputs.stage == 'late' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Executar blocs seqüencials
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STAGE: ${{ needs.validar.outputs.stage }}
+        run: python3 scripts/zonaok_nocturn.py coordinate --stage "$STAGE" --sport ws
+      - name: Verificació final (sense accés a les federacions)
+        if: always()
+        env:
+          PYTHONPATH: scripts:rfep
+        run: |
+          git fetch origin main
+          git reset --hard origin/main
+          PYTHONPATH=worldskate python3 -c "from initial_queue import read, discover, pending_tasks; print('WS pendents:',len(pending_tasks(read('auto-estat'),discover())))"
