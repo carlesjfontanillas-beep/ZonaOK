@@ -15,6 +15,23 @@ def row(mid='151001', league='4789', home='BARÇA', away='CP SANT CELONI'):
             'status':'','venue':'Pista A'}
 
 
+class TestTargetedTerritories(unittest.TestCase):
+    def test_only_pending_regions_and_exact_general_finals(self):
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+        now=datetime(2026,12,12,18,0,tzinfo=ZoneInfo('Europe/Madrid'))
+        a={**row(),'iso':'2026-12-12','time':'17:00','competition':'BENJAMI BARCELONA'}
+        b={**a,'matchId':'151002','competition':'BENJAMI GIRONA'}
+        final={**a,'status':'FINAL','homeScore':2,'awayScore':1}
+        self.assertEqual(m.pending_regional_tabs([a,b],[final],now),('GIRONA',))
+        self.assertEqual(m.pending_regional_tabs([a,b],[],now),('BARCELONA','GIRONA'))
+        self.assertEqual(m.pending_regional_tabs([final],[],now),())
+        self.assertEqual(m.pending_regional_tabs([{**a,'time':'17:30'}],[],now),())
+        self.assertEqual(m.pending_regional_tabs([{**a,'competition':'BENJAMI OR 2'}],[],now),m.REGIONAL_TABS)
+        self.assertEqual(m.pending_regional_tabs([],[],now),m.REGIONAL_TABS)
+        self.assertEqual(m.pending_regional_tabs([a],[{**final,'status':'EN JOC'}],now),('BARCELONA',))
+
+
 class TestDirecteAccess(unittest.TestCase):
     def test_denial_of_essential_script_stops_capture(self):
         diagnostic={'networkEvidence':[{'kind':'http','status':403,'resource':'script',
