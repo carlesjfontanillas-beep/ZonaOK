@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-12T14:49:31.652090+00:00",
+  "capturedAt": "2026-12-12T15:00:45.754271+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -1925,12 +1925,35 @@
       "category": "1ª CATALANA FEMENINA",
       "competition": "1ª CATALANA FEMENINA",
       "leagueId": "4778",
-      "capturedAt": "2026-11-29T19:49:59.959544+00:00",
-      "standingsAt": "2026-11-29T19:49:59.959544+00:00",
+      "capturedAt": "2026-12-12T15:00:45.754271+00:00",
+      "standingsAt": "2026-12-12T15:00:45.754271+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4778&vista=clasificaciones",
       "standings": [
         {
           "pos": "1",
+          "team": "HOQUEI CLUB ALPICAT",
+          "teamId": "12040",
+          "teamLogo": "/fecapa/images/logos_clubes/333.png",
+          "played": "9",
+          "points": "21",
+          "gf": "34",
+          "ga": "14",
+          "difference": "20",
+          "stats": {
+            "PTS": "21",
+            "PJ": "9",
+            "PG": "7",
+            "PE": "0",
+            "PP": "2",
+            "GF": "34",
+            "GC": "14",
+            "DIF": "20"
+          },
+          "shortTeam": "HCA",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "2",
           "team": "CP SANT CELONI",
           "teamId": "12583",
           "teamLogo": "/fecapa/images/logos_clubes/281.png",
@@ -1953,47 +1976,24 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "2",
-          "team": "HOQUEI CLUB ALPICAT",
-          "teamId": "12040",
-          "teamLogo": "/fecapa/images/logos_clubes/333.png",
-          "played": "8",
-          "points": "18",
-          "gf": "30",
-          "ga": "13",
-          "difference": "17",
-          "stats": {
-            "PTS": "18",
-            "PJ": "8",
-            "PG": "6",
-            "PE": "0",
-            "PP": "2",
-            "GF": "30",
-            "GC": "13",
-            "DIF": "17"
-          },
-          "shortTeam": "HCA",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
           "pos": "3",
           "team": "CLUB PATI VILAFRANCA AKO",
           "teamId": "12604",
           "teamLogo": "/fecapa/images/logos_clubes/301.png",
-          "played": "9",
+          "played": "10",
           "points": "16",
-          "gf": "29",
-          "ga": "26",
-          "difference": "3",
+          "gf": "30",
+          "ga": "30",
+          "difference": "0",
           "stats": {
             "PTS": "16",
-            "PJ": "9",
+            "PJ": "10",
             "PG": "5",
             "PE": "1",
-            "PP": "3",
-            "GF": "29",
-            "GC": "26",
-            "DIF": "3"
+            "PP": "4",
+            "GF": "30",
+            "GC": "30",
+            "DIF": "0"
           },
           "shortTeam": "CPV",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -11713,8 +11713,8 @@
       "category": "INFANTIL",
       "competition": "INFANTIL OR",
       "leagueId": "4786",
-      "capturedAt": "2026-12-12T11:32:33.908370+00:00",
-      "standingsAt": "2026-12-12T11:32:33.908370+00:00",
+      "capturedAt": "2026-12-12T15:00:45.754271+00:00",
+      "standingsAt": "2026-12-12T15:00:45.754271+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=clasificaciones",
       "standings": [
         {
@@ -11722,20 +11722,20 @@
           "team": "CLUB HOQUEI VILA-SECA A",
           "teamId": "11753",
           "teamLogo": "/fecapa/images/logos_clubes/334.png",
-          "played": "11",
-          "points": "33",
-          "gf": "77",
+          "played": "12",
+          "points": "36",
+          "gf": "79",
           "ga": "5",
-          "difference": "72",
+          "difference": "74",
           "stats": {
-            "PTS": "33",
-            "PJ": "11",
-            "PG": "11",
+            "PTS": "36",
+            "PJ": "12",
+            "PG": "12",
             "PE": "0",
             "PP": "0",
-            "GF": "77",
+            "GF": "79",
             "GC": "5",
-            "DIF": "72"
+            "DIF": "74"
           },
           "shortTeam": "HVSA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -11745,20 +11745,20 @@
           "team": "FARNERS B",
           "teamId": "11992",
           "teamLogo": "/fecapa/images/logos_clubes/310_5.png",
-          "played": "11",
+          "played": "12",
           "points": "27",
           "gf": "70",
-          "ga": "26",
-          "difference": "44",
+          "ga": "28",
+          "difference": "42",
           "stats": {
             "PTS": "27",
-            "PJ": "11",
+            "PJ": "12",
             "PG": "9",
             "PE": "0",
-            "PP": "2",
+            "PP": "3",
             "GF": "70",
-            "GC": "26",
-            "DIF": "44"
+            "GC": "28",
+            "DIF": "42"
           },
           "shortTeam": "LUBB",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -25409,8 +25409,8 @@
       "competition": "BCN BENJAMÍ OR",
       "leagueId": "4810",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4810&vista=clasificaciones",
-      "capturedAt": "2026-12-12T13:18:23.523387+00:00",
-      "standingsAt": "2026-12-12T13:18:23.523387+00:00",
+      "capturedAt": "2026-12-12T15:00:45.754271+00:00",
+      "standingsAt": "2026-12-12T15:00:45.754271+00:00",
       "standings": [
         {
           "pos": "1",
@@ -25440,20 +25440,20 @@
           "team": "CH CALDES RECAM LÀSER C",
           "teamId": "12102",
           "teamLogo": "/fecapa/images/logos_clubes/237.png",
-          "played": "10",
+          "played": "11",
           "points": "22",
-          "gf": "53",
-          "ga": "29",
-          "difference": "24",
+          "gf": "54",
+          "ga": "34",
+          "difference": "20",
           "stats": {
             "PTS": "22",
-            "PJ": "10",
+            "PJ": "11",
             "PG": "7",
             "PE": "1",
-            "PP": "2",
-            "GF": "53",
-            "GC": "29",
-            "DIF": "24"
+            "PP": "3",
+            "GF": "54",
+            "GC": "34",
+            "DIF": "20"
           },
           "shortTeam": "CHCC",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -25509,20 +25509,20 @@
           "team": "CH RIPOLLET B",
           "teamId": "12442",
           "teamLogo": "/fecapa/images/logos_clubes/278.gif",
-          "played": "10",
-          "points": "18",
-          "gf": "56",
-          "ga": "44",
-          "difference": "12",
+          "played": "11",
+          "points": "21",
+          "gf": "61",
+          "ga": "45",
+          "difference": "16",
           "stats": {
-            "PTS": "18",
-            "PJ": "10",
-            "PG": "6",
+            "PTS": "21",
+            "PJ": "11",
+            "PG": "7",
             "PE": "0",
             "PP": "4",
-            "GF": "56",
-            "GC": "44",
-            "DIF": "12"
+            "GF": "61",
+            "GC": "45",
+            "DIF": "16"
           },
           "shortTeam": "CHRB",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -25604,28 +25604,28 @@
       "competition": "BCN BENJAMÍ OR",
       "leagueId": "4810",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4810&vista=clasificaciones",
-      "capturedAt": "2026-11-29T16:48:52.462393+00:00",
-      "standingsAt": "2026-11-29T16:48:52.462393+00:00",
+      "capturedAt": "2026-12-12T15:00:45.754271+00:00",
+      "standingsAt": "2026-12-12T15:00:45.754271+00:00",
       "standings": [
         {
           "pos": "1",
           "team": "CE NOIA FREIXENET",
           "teamId": "11803",
           "teamLogo": "/fecapa/images/logos_clubes/269.png",
-          "played": "9",
-          "points": "23",
-          "gf": "70",
-          "ga": "26",
-          "difference": "44",
+          "played": "10",
+          "points": "26",
+          "gf": "79",
+          "ga": "28",
+          "difference": "51",
           "stats": {
-            "PTS": "23",
-            "PJ": "9",
-            "PG": "7",
+            "PTS": "26",
+            "PJ": "10",
+            "PG": "8",
             "PE": "2",
             "PP": "0",
-            "GF": "70",
-            "GC": "26",
-            "DIF": "44"
+            "GF": "79",
+            "GC": "28",
+            "DIF": "51"
           },
           "shortTeam": "NOIA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -25704,20 +25704,20 @@
           "team": "CLUB HOQUEI VILASSAR",
           "teamId": "11930",
           "teamLogo": "/fecapa/images/logos_clubes/303_1.png",
-          "played": "8",
+          "played": "9",
           "points": "9",
-          "gf": "22",
-          "ga": "47",
-          "difference": "-25",
+          "gf": "24",
+          "ga": "56",
+          "difference": "-32",
           "stats": {
             "PTS": "9",
-            "PJ": "8",
+            "PJ": "9",
             "PG": "3",
             "PE": "0",
-            "PP": "5",
-            "GF": "22",
-            "GC": "47",
-            "DIF": "-25"
+            "PP": "6",
+            "GF": "24",
+            "GC": "56",
+            "DIF": "-32"
           },
           "shortTeam": "CHV",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -27211,8 +27211,8 @@
       "competition": "BCN BENJAMÍ PLATA",
       "leagueId": "4811",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4811&vista=clasificaciones",
-      "capturedAt": "2026-11-29T12:50:34.552912+00:00",
-      "standingsAt": "2026-11-29T12:50:34.552912+00:00",
+      "capturedAt": "2026-12-12T15:00:45.754271+00:00",
+      "standingsAt": "2026-12-12T15:00:45.754271+00:00",
       "standings": [
         {
           "pos": "1",
@@ -27354,6 +27354,29 @@
         },
         {
           "pos": "7",
+          "team": "CLUB PATÍ VILAFRANCA AKO B B",
+          "teamId": "11642",
+          "teamLogo": "/fecapa/images/logos_clubes/301.png",
+          "played": "8",
+          "points": "9",
+          "gf": "32",
+          "ga": "46",
+          "difference": "-14",
+          "stats": {
+            "PTS": "9",
+            "PJ": "8",
+            "PG": "3",
+            "PE": "0",
+            "PP": "5",
+            "GF": "32",
+            "GC": "46",
+            "DIF": "-14"
+          },
+          "shortTeam": "PV B",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "8",
           "team": "VICIO PHC SANT CUGAT E",
           "teamId": "12128",
           "teamLogo": "/fecapa/images/logos_clubes/282.png",
@@ -27376,7 +27399,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "8",
+          "pos": "9",
           "team": "IGUALADA HC D",
           "teamId": "12428",
           "teamLogo": "/fecapa/images/logos_clubes/252_1.png",
@@ -27399,7 +27422,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "9",
+          "pos": "10",
           "team": "RIBES CP B B",
           "teamId": "12007",
           "teamLogo": "/fecapa/images/logos_clubes/277_2.png",
@@ -27419,29 +27442,6 @@
             "DIF": "-26"
           },
           "shortTeam": "RCPB",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "10",
-          "team": "CLUB PATÍ VILAFRANCA AKO B B",
-          "teamId": "11642",
-          "teamLogo": "/fecapa/images/logos_clubes/301.png",
-          "played": "7",
-          "points": "6",
-          "gf": "21",
-          "ga": "45",
-          "difference": "-24",
-          "stats": {
-            "PTS": "6",
-            "PJ": "7",
-            "PG": "2",
-            "PE": "0",
-            "PP": "5",
-            "GF": "21",
-            "GC": "45",
-            "DIF": "-24"
-          },
-          "shortTeam": "PV B",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -27495,20 +27495,20 @@
           "team": "CP MASQUEFA B",
           "teamId": "11265",
           "teamLogo": "/fecapa/images/logos_clubes/262_2.png",
-          "played": "7",
+          "played": "8",
           "points": "0",
-          "gf": "4",
-          "ga": "69",
-          "difference": "-65",
+          "gf": "5",
+          "ga": "80",
+          "difference": "-75",
           "stats": {
             "PTS": "0",
-            "PJ": "7",
+            "PJ": "8",
             "PG": "0",
             "PE": "0",
-            "PP": "7",
-            "GF": "4",
-            "GC": "69",
-            "DIF": "-65"
+            "PP": "8",
+            "GF": "5",
+            "GC": "80",
+            "DIF": "-75"
           },
           "shortTeam": "CPMB",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -39751,14 +39751,14 @@
     {
       "leagueId": "4778",
       "group": "1ª CATALANA FEMENINA GRUP B",
-      "team": "CP SANT CELONI",
-      "shortTeam": "CPSC"
+      "team": "HOQUEI CLUB ALPICAT",
+      "shortTeam": "HCA"
     },
     {
       "leagueId": "4778",
       "group": "1ª CATALANA FEMENINA GRUP B",
-      "team": "HOQUEI CLUB ALPICAT",
-      "shortTeam": "HCA"
+      "team": "CP SANT CELONI",
+      "shortTeam": "CPSC"
     },
     {
       "leagueId": "4778",
@@ -46027,6 +46027,12 @@
     {
       "leagueId": "4811",
       "group": "BCN BENJAMÍ PLATA 5",
+      "team": "CLUB PATÍ VILAFRANCA AKO B B",
+      "shortTeam": "PV B"
+    },
+    {
+      "leagueId": "4811",
+      "group": "BCN BENJAMÍ PLATA 5",
       "team": "VICIO PHC SANT CUGAT E",
       "shortTeam": "HSCE"
     },
@@ -46041,12 +46047,6 @@
       "group": "BCN BENJAMÍ PLATA 5",
       "team": "RIBES CP B B",
       "shortTeam": "RCPB"
-    },
-    {
-      "leagueId": "4811",
-      "group": "BCN BENJAMÍ PLATA 5",
-      "team": "CLUB PATÍ VILAFRANCA AKO B B",
-      "shortTeam": "PV B"
     },
     {
       "leagueId": "4811",
