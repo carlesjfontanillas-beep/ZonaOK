@@ -1,4 +1,4 @@
-"""Parse the English WS play-by-play, preserving official event labels."""
+"""Parse the English and Spanish WS play-by-play, preserving official event labels."""
 import re
 from collections import Counter
 from lectors import incident_id, incident_norm
@@ -55,7 +55,18 @@ def parse(text, fixture, observed_at):
     teams = {incident_norm(fixture[k]):fixture[k] for k in ("home","away")}
     out, counts = [], Counter()
     for period, clock, body in blocks:
-        for i, line in enumerate(body):
+        # A shared clock can contain multiple separate official events.
+        # Partition at recognized event labels so a player or score cannot
+        # accidentally be attributed to the next incident.
+        positions = [i for i, line in enumerate(body)
+                     if any(incident_norm(line).startswith(prefix)
+                            for prefix, _ in LABELS)]
+        for index, i in enumerate(positions):
+            line = body[i]
+            end = positions[index+1] if index+1 < len(positions) else len(body)
+            begin = positions[index-1]+1 if index else 0
+            before = body[begin:i]
+            after = body[i+1:end]
             label = incident_norm(line)
             matched = next(((prefix, kind) for prefix,kind in LABELS if label.startswith(prefix)),None)
             if not matched:
@@ -66,26 +77,25 @@ def parse(text, fixture, observed_at):
                 team=incident_norm(body[i+1])
             if team not in teams:
                 continue
-            score = next((SCORE.fullmatch(x) for x in body if SCORE.fullmatch(x)),None)
-            player = next((x for x in body[i+1:] if re.match(r"^#\s*\d+",x)),"")
+            score = next((SCORE.fullmatch(x) for x in reversed(before) if SCORE.fullmatch(x)),None)
+            player = next((x for x in after if re.match(r"^#\s*\d+",x)),"")
             item={"event":kind,"period":period,"matchClock":clock,"team":teams[team],
                   "player":player,"score":("-".join(score.groups()) if kind=="goal" and score else ""),
                   "description":line,"observedAt":observed_at}
             if kind=="card":
                 item["cardType"]={"TARJETA AMARILLA ":"yellow","TARJETA AZUL ":"blue","TARJETA ROJA ":"red"}.get(prefix,prefix.split()[0].lower())
             if kind=="teamFoul":
-                number=next((x for x in body[:i] if x.isdigit()),None)
+                number=next((x for x in reversed(before) if x.isdigit()),None)
                 if number is not None:
                     item["teamFouls"]=int(number)
             if kind=="penaltyShot":
-                if "NO GOAL" in body[i+1:]:
+                if any(incident_norm(x) in ("NO GOAL", "NO GOL", "SIN GOL") for x in after):
                     item["outcome"]="missed"
             key=tuple(item[k] for k in ("event","period","matchClock","team","player","score"))
             counts[key]+=1
             item["ordinal"]=counts[key]
             item["eventId"]=incident_id("2026/2027",fixture,item)
             out.append(item)
-            break
     return out
 
 def validate_goals(rows,fixture):
