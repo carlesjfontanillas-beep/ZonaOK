@@ -272,14 +272,16 @@ def ws_postmatch_due(now):
     return False
 
 
-def nocturn_worker_active(now):
-    """Avoid a race with bounded nocturnal workers around the night window."""
+def nocturn_worker_active(now, sport=None):
+    """Only block live imports that share data with an active night worker."""
     if not 1 <= now.astimezone(MADRID).hour < 7:
         return False
     history = api("actions/runs?status=in_progress&per_page=100")["workflow_runs"]
-    return any(str(run.get("path", "")).split("@")[0].startswith(".github/workflows/zonaok-nocturn-")
-               and re.search(r"zonaok-nocturn-(hc|he)-(agenda|actes|jugadors|classificacions)\\.yml(?:@|$)", str(run.get("path", ""))) is not None
-               for run in history)
+    for run in history:
+        match = re.search(r"zonaok-nocturn-(hc|he|ws)-(agenda|actes|jugadors|classificacions|dades)\.yml(?:@|$)", str(run.get("path", "")))
+        if match and (sport is None or match.group(1) == sport):
+            return True
+    return False
 
 
 LANE_ERRORS = (OSError, ValueError, KeyError, TypeError, ImportError, subprocess.SubprocessError)
@@ -323,9 +325,10 @@ def clock(slot, now):
         windows["push"] = "live" in phases.values()
     if slot != "live" or not any(windows.values()):
         return
-    if nocturn_worker_active(now):
-        print("Bloc nocturn encara actiu; es recupera el torn al següent control", flush=True)
-        return
+    for sport in ("hc", "he", "ws"):
+        if windows[sport] and nocturn_worker_active(now, sport):
+            windows[sport] = False
+            print(f"{sport}: bloc nocturn actiu; les altres vies continuen", flush=True)
     report_freshness(windows, now)
     errors = []
     for name in stale_targets(windows, now):
@@ -568,16 +571,16 @@ def main():
             windows[sport] = False
             errors.append(f"{sport}: {error}")
         print(f"{sport}: {'finestra oberta' if windows[sport] else 'finestra tancada'}", flush=True)
-    if any(windows.values()) and nocturn_worker_active(now):
-        print("Bloc nocturn encara actiu; es recupera el torn al següent control", flush=True)
-        return
-    # Push consumes only already validated published data and the agenda.
-    # An RFEP capture hold must not suppress existing eligible notifications.
-    windows["ws"] = ws_window(now)
+    windows["ws"] = safe_window("ws", now)
+    # Push consumes published data even if a same-lane import is blocked.
     windows["push"] = not args.imports_only and (windows["hc"] or safe_phase("he", now) == "live" or windows["ws"])
+    night_blocked = {sport for sport in ("hc", "he", "ws") if nocturn_worker_active(now, sport)}
+    for sport in night_blocked:
+        windows[sport] = False
+        print(f"{sport}: bloc nocturn actiu; les altres vies continuen", flush=True)
     windows["hc_data"] = False
     windows["he_data"] = False
-    windows["ws_data"] = ws_postmatch_due(now)
+    windows["ws_data"] = "ws" not in night_blocked and ws_postmatch_due(now)
     if not Path(".github/zonaok-directe-only").exists():
         try:
             from zonaok_live_finals import live_acta_pending, targets as standings_targets
