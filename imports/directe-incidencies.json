@@ -1,9 +1,9 @@
 {
   "new": 0,
-  "updated": 7,
+  "updated": 13,
   "unmatched": 1,
   "ambiguousOrInvalid": 0,
-  "unchanged": 44,
+  "unchanged": 47,
   "unmatchedDetails": [
     {
       "reason": "no_unique_fixture",
@@ -14,7 +14,7 @@
         "home": "CCH",
         "away": "BHC",
         "homeScore": 0,
-        "awayScore": 0,
+        "awayScore": 1,
         "homeLogo": "",
         "awayLogo": "",
         "leagueId": "",
@@ -72,6 +72,6 @@
   ],
   "stateRegistered": 0,
   "stateRegistrationDetails": [],
-  "legacyActes": 6711,
-  "resultsLast7Days": 314
+  "legacyActes": 6714,
+  "resultsLast7Days": 323
 }
