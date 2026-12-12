@@ -1074,10 +1074,10 @@ def pending_regional_tabs(fixtures, general_rows, now):
         lid,mid=clean(r.get('leagueId')),clean(r.get('matchId'))
         if lid and mid:
             found=[v for v in general_rows if clean(v.get('leagueId'))==lid and clean(v.get('matchId'))==mid]
-            if len(found)==1 and re.search(r'\\b(FINAL|FINALITZAT|FINALIZADO|ACABAT|ACABADO)\\b',norm(found[0].get('status'))) and score_tuple(found[0]):
+            if len(found)==1 and re.search(r'\b(FINAL|FINALITZAT|FINALIZADO|ACABAT|ACABADO)\b',norm(found[0].get('status'))) and score_tuple(found[0]):
                 continue
         label=norm(r.get('competition'))
-        regions={region for region in REGIONAL_TABS if re.search(r'\\b'+region+r'\\b',label)}
+        regions={region for region in REGIONAL_TABS if re.search(r'\b'+region+r'\b',label)}
         if len(regions)!=1:
             return REGIONAL_TABS
         needed.update(regions)
