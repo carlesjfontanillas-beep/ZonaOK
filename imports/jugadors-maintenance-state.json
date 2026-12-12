@@ -510231,6 +510231,87 @@
         }
       },
       "statsRevision": 4
+    },
+    "4782|151172": {
+      "status": "verified",
+      "fingerprint": "[4,6,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=calendar&partido=151172\"]",
+      "checkedAt": "2026-12-12T13:25:22.841614+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "4",
+            "away": "6"
+          },
+          "FALTES": {
+            "home": "5",
+            "away": "10"
+          },
+          "TARGETES BLAVES": {
+            "home": "1",
+            "away": "1"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 5,
+          "away": 10
+        },
+        "header": {
+          "competition": "JÚNIOR OR 5",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ MUNICIPAL D ESPORTS ANTONI ROURE",
+          "dateTime": "12/12/2026 - 12:40",
+          "round": "JORNADA 12",
+          "referee1": "BIFET PLOBINS, CARLOS JOSÉ"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "RIBES DUCH, XAVIER"
+            },
+            {
+              "role": "Delegat",
+              "name": "DIAZ FERNANDEZ, JOSE ALBERTO"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "GARZON PINYOL, POL"
+            },
+            {
+              "role": "2n entrenador",
+              "name": "CHAVALÉS FERNÁNDEZ, ROGER"
+            },
+            {
+              "role": "Delegat",
+              "name": "SEGURA GIRONÈS, VERONICA"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "JOUNOU TOMAS, FRANCESC XAVIER"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "4-6",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
     }
   }
 }

@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-12T13:23:35Z",
+  "updatedAt": "2026-12-12T13:26:38Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-11T08:25:10Z",
@@ -167017,20 +167017,22 @@
       "venue": "PAVELLÓ MUNICIPAL D ESPORTS ANTONI ROURE",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "151172",
+      "leagueId": "4782",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=calendar&partido=151172",
       "status": "FINAL",
       "round": "",
       "homeScore": 4,
       "awayScore": 6,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-12T13:23:34Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-12T13:25:22.841614+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-12T13:23:34Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-12T13:23:34Z",
-      "lastDirecteAt": "2026-12-12T13:23:34Z"
+      "lastDirecteAt": "2026-12-12T13:23:34Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-12T13:25:22.841614+00:00"
     },
     {
       "iso": "2026-12-12",
@@ -288705,8 +288707,8 @@
   "stats": {
     "total": 12236,
     "withScores": 6823,
-    "withActaLinks": 6742,
-    "verifiedActes": 6648
+    "withActaLinks": 6743,
+    "verifiedActes": 6649
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
