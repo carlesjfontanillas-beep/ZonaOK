@@ -53,6 +53,15 @@ class PushTests(unittest.TestCase):
         self.assertFalse(scheduled_starts([fixture(startAt=None)],{},START)["queue"])
         state,batch=prepare([fixture()],[snap([event("live-start","25:00",event="start")])],state,NOW)
         self.assertEqual(len(batch),1)
+    def test_agenda_start_without_official_id(self):
+        state=scheduled_starts([fixture("")],{},START)
+        self.assertEqual(len(state["queue"]),1)
+        state=scheduled_starts([fixture("123")],state,START+timedelta(minutes=1))
+        self.assertEqual(len(state["queue"]),1)
+        state["baseline"]=["339:123"]
+        state,batch=prepare([fixture("123")],[snap([event("live-start","25:00",event="start")],"123")],state,NOW)
+        self.assertEqual(len(batch),1)
+        self.assertEqual(batch[0]["event"],"start")
     def test_explicit_favorite(self):
         event=scheduled_starts([fixture()],{},START)["queue"][0]
         team="TEAM|BARÇA|WSE CHAMPIONS LEAGUE MEN"
