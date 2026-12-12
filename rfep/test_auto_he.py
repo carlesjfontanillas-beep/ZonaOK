@@ -20,9 +20,9 @@ plan('directe',d,s,now+timedelta(minutes=15))
 assert len(s['pending'])==1 and next_task(s) is None
 s['accessHold']=False
 assert next_task(s)[0]=='live:all'
-plan('agenda',d,s,now)
+plan('agenda',d,s,now+timedelta(minutes=15))
 assert len(s['pending'])==1+len(ACTIVE_LEAGUES) and next_task(s)[0]=='live:all'
-plan('agenda',d,s,now)
+plan('agenda',d,s,now+timedelta(minutes=15))
 assert len(s['pending'])==1+len(ACTIVE_LEAGUES)
 # Recover a late official ID only for a unique exact live fixture.
 from auto_he import apply_verified_live_id
