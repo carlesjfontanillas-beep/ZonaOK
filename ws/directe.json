@@ -1,7 +1,7 @@
 {
   "source": "WSE",
   "federation": "WS",
-  "capturedAt": "2026-12-12T20:32:49.689806+00:00",
+  "capturedAt": "2026-12-12T20:37:03.361801+00:00",
   "rows": [
     {
       "iso": "2026-12-12",
@@ -138,7 +138,7 @@
       "away": "PONS LLEIDA",
       "competition": "Match details",
       "leagueId": "351",
-      "matchId": "",
+      "matchId": "3543",
       "round": "ROUND OF 16",
       "officialDate": "2026-12-12",
       "officialTime": "19:30",
@@ -149,9 +149,9 @@
       "scheduleConfirmed": true,
       "scheduleIssue": null,
       "homeScore": 0,
-      "awayScore": 4,
-      "actaUrl": "",
-      "status": "EN JOC",
+      "awayScore": 6,
+      "actaUrl": "https://www.wse.sidgad.com/?liga=351&vista=calendar&partido=3543",
+      "status": "FINAL",
       "videoUrl": "https://www.youtube.com/watch?v=49y3ZidcKQg",
       "homeLogo": "https://sidgad.cloud/worldskate/images//logos_clubes/104.gif",
       "awayLogo": "https://sidgad.cloud/worldskate/images//logos_clubes/72_1.png",
@@ -159,7 +159,9 @@
       "federation": "WS",
       "videoFallbackUrl": "https://www.youtube.com/@WSERinkHockey/videos?view=2&sort=dd&live_view=502&shelf_id=2",
       "scoreSource": "WSE",
-      "scoreUpdatedAt": "2026-12-12T20:10:44.884251+00:00"
+      "scoreUpdatedAt": "2026-12-12T20:37:16.587641+00:00",
+      "homeFouls": 1,
+      "awayFouls": 0
     },
     {
       "iso": "2026-12-12",
