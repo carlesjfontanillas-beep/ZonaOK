@@ -133,10 +133,10 @@ def pending_tasks(state, tasks):
                         "lastError":old.get("lastError","")}
         if old.get("lastAttemptAt"):
             current[key]["lastAttemptAt"] = old["lastAttemptAt"]
-        if task["kind"] in ("match-detail","official-report") and current[key]["attempts"] >= LIMIT_ATTEMPTS:
+        if task["kind"] in ("match-probe","match-detail","official-report") and current[key]["attempts"] >= LIMIT_ATTEMPTS:
             try:
                 last = datetime.fromisoformat(old.get("lastAttemptAt",""))
-                if datetime.now(timezone.utc)-last >= timedelta(hours=24):
+                if datetime.now(timezone.utc)-last >= timedelta(hours=2 if task["kind"] == "match-probe" else 24):
                     current[key]["attempts"] = LIMIT_ATTEMPTS-1
             except (ValueError,TypeError):
                 pass
@@ -253,7 +253,7 @@ async def run(limit, topic="all", league=None):
             es = await browser.new_context(viewport={"width":1360,"height":980},locale="es-ES")
             en = await browser.new_context(viewport={"width":1360,"height":980},locale="en-GB")
             mobile = await browser.new_context(locale="es-ES",viewport={"width":390,"height":844},is_mobile=True,has_touch=True)
-            selected = select_block(todo,state["pending"],limit,priority=priority_league())
+            selected = select_block(todo,state["pending"],limit)
             print("WS_QUEUE_BLOCK",json.dumps(Counter(t["league"] for t in selected)),flush=True)
             for task in selected:
                 key = task_key(task["kind"],task["league"],task["id"])
