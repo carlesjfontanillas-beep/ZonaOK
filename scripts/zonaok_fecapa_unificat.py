@@ -935,7 +935,8 @@ async def collect_base_calendar_fallback(ctx,diagnostic,primary_rows=()):
     others=[lid for lid in ids if lid not in priority]
     def rotate(pool,n):
         if not pool:return []
-        offset=(int(now.timestamp())//600*max(n,1))%len(pool)
+        # Match the five-minute Live cadence; advance the bounded batch on each turn.
+        offset=(int(now.timestamp())//300*max(n,1))%len(pool)
         return (pool+pool)[offset:offset+min(n,len(pool))]
     limit=2 if urgent else 4
     selected=rotate(priority,limit-1 if others else limit)
