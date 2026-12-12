@@ -2,6 +2,7 @@
 (function(root){
 'use strict';
 const int=x=>Number.isInteger(x)&&x>=0,fmt=x=>int(x)?String(x):'',str=x=>typeof x==='string'?x.trim():'';
+const normName=x=>str(x).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,' ').trim().toUpperCase();
 function identity(url){try{const u=new URL(url);if(u.protocol!=='https:'||!['www.hoqueipatins.fecapa.cat','hoqueipatins.fecapa.cat'].includes(u.hostname)||u.username||u.password||u.port)return null;const l=u.searchParams.get('liga'),m=u.searchParams.get('partido');return /^\d{3,10}$/.test(l||'')&&/^\d{3,10}$/.test(m||'')?{leagueId:l,matchId:m,key:l+'|'+m,url:u.href}:null}catch{return null}}
 function matchData(id,row,catalog,master,state){
  const matches=(catalog?.matches||[]).filter(r=>{const linked=identity(r.actaUrl);return linked?linked.key===id.key:String(r.leagueId||r.league)===id.leagueId&&String(r.matchId||r.id)===id.matchId});
@@ -9,7 +10,7 @@ function matchData(id,row,catalog,master,state){
  const people=master?.players||{},seen=new Set(),sides={home:[],away:[]};
  if(master?.source==='FECAPA'||master?.trusted===true)for(const a of Object.values(master.matchAppearances||{})){
   if(String(a.leagueId)!==id.leagueId||String(a.matchId)!==id.matchId||!sides[a.side]||seen.has(String(a.playerId)))continue;
-  const person=people[a.playerId];if(!person||!str(person.name))continue;seen.add(String(a.playerId));sides[a.side].push({...a,name:person.name});
+  const person=people[a.playerId];if(!person||!str(person.name))continue;const matchName=str(a.actaName)||str(person.name);if(!matchName)continue;seen.add(String(a.playerId));sides[a.side].push({...a,name:matchName,identityDisputed:!!str(a.actaName)&&normName(a.actaName)!==normName(person.name)});
  }
  for(const side of Object.values(sides))side.sort((a,b)=>(a.shirtNumber??999)-(b.shirtNumber??999)||a.name.localeCompare(b.name,'ca'));
  const entry=state?.matches?.[id.key],details=entry?.details?.source==='FECAPA'?entry.details:{};
