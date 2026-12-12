@@ -1,9 +1,9 @@
 {
   "new": 0,
   "updated": 10,
-  "unmatched": 2,
+  "unmatched": 5,
   "ambiguousOrInvalid": 0,
-  "unchanged": 51,
+  "unchanged": 47,
   "unmatchedDetails": [
     {
       "reason": "no_unique_fixture",
@@ -14,7 +14,7 @@
         "home": "CHO",
         "away": "GEG",
         "homeScore": 0,
-        "awayScore": 0,
+        "awayScore": 1,
         "homeLogo": "",
         "awayLogo": "",
         "leagueId": "",
@@ -159,7 +159,7 @@
         "home": "VIC",
         "away": "CHM",
         "homeScore": 1,
-        "awayScore": 0,
+        "awayScore": 1,
         "homeLogo": "",
         "awayLogo": "",
         "leagueId": "",
@@ -195,10 +195,202 @@
           "matchId": ""
         }
       ]
+    },
+    {
+      "reason": "no_unique_fixture",
+      "fecapa": {
+        "iso": "2026-12-12",
+        "time": "20:00",
+        "competition": "OK LIGA PLATA NORTE",
+        "home": "CON",
+        "away": "CHVS",
+        "homeScore": 0,
+        "awayScore": 1,
+        "homeLogo": "",
+        "awayLogo": "",
+        "leagueId": "",
+        "matchId": "",
+        "status": "EN JOC"
+      },
+      "sameTimeCandidates": [
+        {
+          "iso": "2026-12-12",
+          "time": "20:00",
+          "competition": "1ª CATALANA GRUP A",
+          "home": "CP SANT CELONI",
+          "away": "CLUB HOQUEI VILASSAR",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-12-12",
+          "time": "20:00",
+          "competition": "2ª CATALANA GRUP C",
+          "home": "CLUB HOQUEI SANTA PERPÈTUA",
+          "away": "HOQUEI BANYOLES",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-12-12",
+          "time": "20:00",
+          "competition": "3ª CATALANA GRUP B",
+          "home": "VICIO PHC SANT CUGAT",
+          "away": "CP CORBERA",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-12-12",
+          "time": "20:00",
+          "competition": "3ª CATALANA GRUP F",
+          "home": "INNOAESTHETICS HC SANT JUST B",
+          "away": "CLUB PATÍ BELL-LLOC B",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-12-12",
+          "time": "20:00",
+          "competition": "NACIONAL CATALANA MASCULINA",
+          "home": "GIRONA CLUB HOQUEI",
+          "away": "CAPELLADES",
+          "leagueId": "",
+          "matchId": ""
+        }
+      ]
+    },
+    {
+      "reason": "no_unique_fixture",
+      "fecapa": {
+        "iso": "2026-12-12",
+        "time": "20:00",
+        "competition": "OK LIGA PLATA NORTE",
+        "home": "LUB",
+        "away": "BAR",
+        "homeScore": 0,
+        "awayScore": 1,
+        "homeLogo": "",
+        "awayLogo": "",
+        "leagueId": "",
+        "matchId": "",
+        "status": "EN JOC"
+      },
+      "sameTimeCandidates": [
+        {
+          "iso": "2026-12-12",
+          "time": "20:00",
+          "competition": "1ª CATALANA GRUP A",
+          "home": "CP SANT CELONI",
+          "away": "CLUB HOQUEI VILASSAR",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-12-12",
+          "time": "20:00",
+          "competition": "2ª CATALANA GRUP C",
+          "home": "CLUB HOQUEI SANTA PERPÈTUA",
+          "away": "HOQUEI BANYOLES",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-12-12",
+          "time": "20:00",
+          "competition": "3ª CATALANA GRUP B",
+          "home": "VICIO PHC SANT CUGAT",
+          "away": "CP CORBERA",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-12-12",
+          "time": "20:00",
+          "competition": "3ª CATALANA GRUP F",
+          "home": "INNOAESTHETICS HC SANT JUST B",
+          "away": "CLUB PATÍ BELL-LLOC B",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-12-12",
+          "time": "20:00",
+          "competition": "NACIONAL CATALANA MASCULINA",
+          "home": "GIRONA CLUB HOQUEI",
+          "away": "CAPELLADES",
+          "leagueId": "",
+          "matchId": ""
+        }
+      ]
+    },
+    {
+      "reason": "no_unique_fixture",
+      "fecapa": {
+        "iso": "2026-12-12",
+        "time": "20:00",
+        "competition": "OK LIGA PLATA SUR",
+        "home": "CPV",
+        "away": "IHC",
+        "homeScore": 0,
+        "awayScore": 0,
+        "homeLogo": "",
+        "awayLogo": "",
+        "leagueId": "",
+        "matchId": "",
+        "status": "EN JOC"
+      },
+      "sameTimeCandidates": [
+        {
+          "iso": "2026-12-12",
+          "time": "20:00",
+          "competition": "1ª CATALANA GRUP A",
+          "home": "CP SANT CELONI",
+          "away": "CLUB HOQUEI VILASSAR",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-12-12",
+          "time": "20:00",
+          "competition": "2ª CATALANA GRUP C",
+          "home": "CLUB HOQUEI SANTA PERPÈTUA",
+          "away": "HOQUEI BANYOLES",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-12-12",
+          "time": "20:00",
+          "competition": "3ª CATALANA GRUP B",
+          "home": "VICIO PHC SANT CUGAT",
+          "away": "CP CORBERA",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-12-12",
+          "time": "20:00",
+          "competition": "3ª CATALANA GRUP F",
+          "home": "INNOAESTHETICS HC SANT JUST B",
+          "away": "CLUB PATÍ BELL-LLOC B",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-12-12",
+          "time": "20:00",
+          "competition": "NACIONAL CATALANA MASCULINA",
+          "home": "GIRONA CLUB HOQUEI",
+          "away": "CAPELLADES",
+          "leagueId": "",
+          "matchId": ""
+        }
+      ]
     }
   ],
   "stateRegistered": 0,
   "stateRegistrationDetails": [],
-  "legacyActes": 6893,
-  "resultsLast7Days": 501
+  "legacyActes": 6898,
+  "resultsLast7Days": 507
 }

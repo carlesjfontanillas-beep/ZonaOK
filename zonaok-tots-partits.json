@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-12T18:56:59Z",
+  "updatedAt": "2026-12-12T19:07:32Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-11T08:25:10Z",
@@ -314,13 +314,13 @@
       "unresolvedCount": 17
     },
     "directe": {
-      "capturedAt": "2026-12-12T18:51:39Z",
-      "mergedAt": "2026-12-12T18:51:40Z",
+      "capturedAt": "2026-12-12T19:07:30Z",
+      "mergedAt": "2026-12-12T19:07:32Z",
       "new": 0,
       "updated": 10,
-      "unmatched": 2,
+      "unmatched": 5,
       "ambiguousOrInvalid": 0,
-      "unchanged": 51,
+      "unchanged": 47,
       "stateRegistered": 0
     },
     "actes": {
@@ -171530,16 +171530,17 @@
       "matchId": "",
       "leagueId": "",
       "actaUrl": "",
-      "status": "EN JOC",
+      "status": "FINAL",
       "round": "",
       "homeScore": 2,
       "awayScore": 3,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-12T18:51:39Z",
+      "scoreUpdatedAt": "2026-12-12T19:07:30Z",
       "scoreSource": "En directe",
-      "directeUpdatedAt": "2026-12-12T18:51:39Z",
+      "directeUpdatedAt": "2026-12-12T19:07:30Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
-      "lastDirecteAt": "2026-12-12T18:51:39Z"
+      "lastDirecteAt": "2026-12-12T19:07:30Z",
+      "finalDetectedAt": "2026-12-12T19:07:30Z"
     },
     {
       "iso": "2026-12-12",
@@ -171725,15 +171726,17 @@
       "matchId": "",
       "leagueId": "",
       "actaUrl": "",
-      "status": "",
+      "status": "FINAL",
       "round": "",
-      "homeScore": null,
-      "awayScore": null,
+      "homeScore": 1,
+      "awayScore": 1,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "",
-      "scoreSource": "",
-      "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "scoreUpdatedAt": "2026-12-12T19:07:30Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-12T19:07:30Z",
+      "lastAgendaAt": "2026-11-27T06:12:13Z",
+      "finalDetectedAt": "2026-12-12T19:07:30Z",
+      "lastDirecteAt": "2026-12-12T19:07:30Z"
     },
     {
       "iso": "2026-12-12",
@@ -171747,21 +171750,23 @@
       "matchId": "",
       "leagueId": "",
       "actaUrl": "",
-      "status": "",
+      "status": "FINAL",
       "round": "",
-      "homeScore": null,
-      "awayScore": null,
+      "homeScore": 0,
+      "awayScore": 18,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "",
-      "scoreSource": "",
-      "directeUpdatedAt": "",
+      "scoreUpdatedAt": "2026-12-12T19:07:30Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-12T19:07:30Z",
       "lastAgendaAt": "2026-12-07T08:15:23Z",
       "agendaScheduleChange": {
         "previousIso": "2026-12-12",
         "previousTime": "19:45",
         "capturedAt": "2026-12-07T08:15:23Z",
         "proof": "unique-season-pair"
-      }
+      },
+      "finalDetectedAt": "2026-12-12T19:07:30Z",
+      "lastDirecteAt": "2026-12-12T19:07:30Z"
     },
     {
       "iso": "2026-12-12",
@@ -171775,15 +171780,17 @@
       "matchId": "",
       "leagueId": "",
       "actaUrl": "",
-      "status": "",
+      "status": "FINAL",
       "round": "",
-      "homeScore": null,
-      "awayScore": null,
+      "homeScore": 2,
+      "awayScore": 2,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "",
-      "scoreSource": "",
-      "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "scoreUpdatedAt": "2026-12-12T19:07:30Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-12T19:07:30Z",
+      "lastAgendaAt": "2026-11-27T06:12:13Z",
+      "finalDetectedAt": "2026-12-12T19:07:30Z",
+      "lastDirecteAt": "2026-12-12T19:07:30Z"
     },
     {
       "iso": "2026-12-12",
@@ -171791,15 +171798,15 @@
       "competition": "JUVENIL OR 4",
       "home": "FARNERS A",
       "away": "CH CALDES RECAM LÀSER A",
-      "homeScore": null,
-      "awayScore": null,
+      "homeScore": 1,
+      "awayScore": 5,
       "venue": "POLIESPORTIU MUNICIPAL LA NORIA",
       "homeLogo": "",
       "awayLogo": "",
       "leagueId": "",
       "matchId": "",
       "actaUrl": "",
-      "status": "",
+      "status": "FINAL",
       "lastAgendaAt": "2026-12-11T08:25:10Z",
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
       "agendaScheduleChange": {
@@ -171807,7 +171814,12 @@
         "previousTime": "20:00",
         "capturedAt": "2026-12-11T08:25:10Z",
         "proof": "unique-season-pair"
-      }
+      },
+      "finalDetectedAt": "2026-12-12T19:07:30Z",
+      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-12T19:07:30Z",
+      "directeUpdatedAt": "2026-12-12T19:07:30Z",
+      "lastDirecteAt": "2026-12-12T19:07:30Z"
     },
     {
       "iso": "2026-12-12",
@@ -172041,15 +172053,17 @@
       "matchId": "",
       "leagueId": "",
       "actaUrl": "",
-      "status": "",
+      "status": "FINAL",
       "round": "",
-      "homeScore": null,
-      "awayScore": null,
+      "homeScore": 3,
+      "awayScore": 1,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "",
-      "scoreSource": "",
-      "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "scoreUpdatedAt": "2026-12-12T19:07:30Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-12T19:07:30Z",
+      "lastAgendaAt": "2026-11-27T06:12:13Z",
+      "finalDetectedAt": "2026-12-12T19:07:30Z",
+      "lastDirecteAt": "2026-12-12T19:07:30Z"
     },
     {
       "iso": "2026-12-12",
@@ -172096,11 +172110,11 @@
       "homeScore": 0,
       "awayScore": 0,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-12T18:51:39Z",
+      "scoreUpdatedAt": "2026-12-12T19:07:30Z",
       "scoreSource": "En directe",
-      "directeUpdatedAt": "2026-12-12T18:51:39Z",
+      "directeUpdatedAt": "2026-12-12T19:07:30Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
-      "lastDirecteAt": "2026-12-12T18:51:39Z"
+      "lastDirecteAt": "2026-12-12T19:07:30Z"
     },
     {
       "iso": "2026-12-12",
@@ -172119,11 +172133,11 @@
       "homeScore": 2,
       "awayScore": 1,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-12T18:51:39Z",
+      "scoreUpdatedAt": "2026-12-12T19:07:30Z",
       "scoreSource": "En directe",
-      "directeUpdatedAt": "2026-12-12T18:51:39Z",
+      "directeUpdatedAt": "2026-12-12T19:07:30Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
-      "lastDirecteAt": "2026-12-12T18:51:39Z"
+      "lastDirecteAt": "2026-12-12T19:07:30Z"
     },
     {
       "iso": "2026-12-12",
@@ -172186,11 +172200,11 @@
       "homeScore": 0,
       "awayScore": 1,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-12T18:51:39Z",
+      "scoreUpdatedAt": "2026-12-12T19:07:30Z",
       "scoreSource": "En directe",
-      "directeUpdatedAt": "2026-12-12T18:51:39Z",
+      "directeUpdatedAt": "2026-12-12T19:07:30Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
-      "lastDirecteAt": "2026-12-12T18:51:39Z"
+      "lastDirecteAt": "2026-12-12T19:07:30Z"
     },
     {
       "iso": "2026-12-12",
@@ -172408,15 +172422,16 @@
       "matchId": "",
       "leagueId": "",
       "actaUrl": "",
-      "status": "",
+      "status": "EN JOC",
       "round": "",
-      "homeScore": null,
-      "awayScore": null,
+      "homeScore": 0,
+      "awayScore": 0,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "",
-      "scoreSource": "",
-      "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "scoreUpdatedAt": "2026-12-12T19:07:30Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-12T19:07:30Z",
+      "lastAgendaAt": "2026-11-27T06:12:13Z",
+      "lastDirecteAt": "2026-12-12T19:07:30Z"
     },
     {
       "iso": "2026-12-12",
@@ -289592,7 +289607,7 @@
   ],
   "stats": {
     "total": 12244,
-    "withScores": 6991,
+    "withScores": 6997,
     "withActaLinks": 6898,
     "verifiedActes": 6802
   },
