@@ -25,7 +25,7 @@ IMPORTS = ('zonaok-hc-import-live.yml','zonaok-he-auto.yml',
 def utcnow():
     return datetime.now(timezone.utc)
 
-def permitted(now, minutes, agenda=False, check_active=False, window=sport_window):
+def permitted(now, minutes, agenda=False, check_active=False, window=sport_window, sport='all'):
     local = now.astimezone(MADRID)
     deadline = local.replace(hour=6, minute=0, second=0, microsecond=0)
     if not 2 <= local.hour < 6 or local + timedelta(minutes=minutes) > deadline:
@@ -35,12 +35,17 @@ def permitted(now, minutes, agenda=False, check_active=False, window=sport_windo
     if Path('.github/zonaok-directe-only').exists():
         return False
     try:
-        # Keep priority for either federation throughout the proposed bounded block.
-        if any(window(sport, t) for sport in ('hc','he')
+        # Only the same federation's live imports share the night worker's data.
+        lanes = ('hc','he') if sport == 'all' else (sport,)
+        imports = IMPORTS if sport == 'all' else tuple(w for w in IMPORTS if w in (
+            ('zonaok-he-auto.yml','zonaok-he-data.yml') if sport == 'he' else
+            ('zonaok-hc-import-live.yml','zonaok-hc-data.yml','zonaok-auto-agenda.yml',
+             'zonaok-auto-actes.yml','zonaok-actes-live.yml','zonaok-classificacions-auto.yml','jugadors-public.yml')))
+        if any(window(lane, t) for lane in lanes
                for t in (now, now + timedelta(minutes=minutes))):
             return False
         if check_active and any(r.get('status') != 'completed'
-                                for w in IMPORTS for r in runs(w)):
+                                for w in imports for r in runs(w)):
             return False
     except Exception as exc:
         print(f'::warning::Nocturn: control no verificable: {exc}', flush=True)
@@ -108,7 +113,7 @@ def fits(task,stage,now):
     local=now.astimezone(MADRID)
     end=local.replace(hour=5 if stage=='early' else 6,minute=0,second=0,microsecond=0)
     minutes,agenda=TASKS[task]
-    return local+timedelta(minutes=minutes)<=end and permitted(now,minutes,agenda,True)
+    return local+timedelta(minutes=minutes)<=end and permitted(now,minutes,agenda,True,sport=task.split('-')[0])
 
 def stage_tasks(stage, sport='all'):
     return tuple(t for t in (EARLY if stage=='early' else LATE) if sport=='all' or t.startswith(sport+'-'))
@@ -219,7 +224,7 @@ def main():
     if args.action=='coordinate':
         if args.stage not in ('early','late'):return 2
         return coordinate(args.stage,args.sport)
-    ok=permitted(utcnow(),args.minutes,args.agenda,args.action=='gate')
+    ok=permitted(utcnow(),args.minutes,args.agenda,args.action=='gate',sport=args.sport)
     print('Nocturn autoritzat:',ok)
     if args.action=='gate':
         set_output('run',str(ok).lower());return 0
