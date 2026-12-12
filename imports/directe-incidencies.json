@@ -1,9 +1,9 @@
 {
   "new": 0,
-  "updated": 14,
+  "updated": 5,
   "unmatched": 2,
   "ambiguousOrInvalid": 0,
-  "unchanged": 32,
+  "unchanged": 46,
   "unmatchedDetails": [
     {
       "reason": "no_unique_fixture",
@@ -100,8 +100,8 @@
           "competition": "PREBENJAMÍ PLATA GIRONA",
           "home": "CH OLOT C",
           "away": "SHUM PINTURAS ROMAN B",
-          "leagueId": "",
-          "matchId": ""
+          "leagueId": "4825",
+          "matchId": "161889"
         },
         {
           "iso": "2026-12-12",
@@ -122,7 +122,7 @@
         "competition": "OK LIGA PLATA SUR",
         "home": "CPM",
         "away": "CEV",
-        "homeScore": 1,
+        "homeScore": 2,
         "awayScore": 0,
         "homeLogo": "",
         "awayLogo": "",
@@ -145,6 +145,6 @@
   ],
   "stateRegistered": 0,
   "stateRegistrationDetails": [],
-  "legacyActes": 6779,
-  "resultsLast7Days": 389
+  "legacyActes": 6793,
+  "resultsLast7Days": 394
 }
