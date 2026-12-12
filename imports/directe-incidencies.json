@@ -1,9 +1,9 @@
 {
   "new": 0,
-  "updated": 6,
+  "updated": 7,
   "unmatched": 4,
   "ambiguousOrInvalid": 0,
-  "unchanged": 60,
+  "unchanged": 63,
   "unmatchedDetails": [
     {
       "reason": "no_unique_fixture",
@@ -19,7 +19,7 @@
         "awayLogo": "",
         "leagueId": "",
         "matchId": "",
-        "status": "EN JOC"
+        "status": "PERIOD 2"
       },
       "sameTimeCandidates": [
         {
@@ -37,8 +37,8 @@
           "competition": "BCN BENJAMÍ PLATA 2",
           "home": "CP FOLGUEROLES B",
           "away": "MARTINELIA MANLLEU C",
-          "leagueId": "",
-          "matchId": ""
+          "leagueId": "4811",
+          "matchId": "154870"
         },
         {
           "iso": "2026-12-12",
@@ -64,8 +64,8 @@
           "competition": "FEM 17 OR",
           "home": "CHP SANT FELIU A",
           "away": "CLUB PATÍ RODA",
-          "leagueId": "",
-          "matchId": ""
+          "leagueId": "4793",
+          "matchId": "158297"
         },
         {
           "iso": "2026-12-12",
@@ -91,8 +91,8 @@
           "competition": "JUVENIL PLATA 2",
           "home": "CH NAVARCLES",
           "away": "CLUB ESPORTIU OLESA PATI B",
-          "leagueId": "",
-          "matchId": ""
+          "leagueId": "4785",
+          "matchId": "150454"
         },
         {
           "iso": "2026-12-12",
@@ -131,13 +131,13 @@
         "competition": "OK LIGA PLATA SUR",
         "home": "HCSJ",
         "away": "SHA",
-        "homeScore": 2,
+        "homeScore": 3,
         "awayScore": 0,
         "homeLogo": "",
         "awayLogo": "",
         "leagueId": "",
         "matchId": "",
-        "status": "EN JOC"
+        "status": "PERIOD 2"
       },
       "sameTimeCandidates": [
         {
@@ -178,12 +178,12 @@
         "home": "ACO",
         "away": "REUS",
         "homeScore": 1,
-        "awayScore": 0,
+        "awayScore": 1,
         "homeLogo": "",
         "awayLogo": "",
         "leagueId": "",
         "matchId": "",
-        "status": "EN JOC"
+        "status": "PERIOD 2"
       },
       "sameTimeCandidates": [
         {
@@ -283,7 +283,7 @@
         "awayLogo": "",
         "leagueId": "",
         "matchId": "",
-        "status": "EN JOC"
+        "status": "PERIOD 1"
       },
       "sameTimeCandidates": [
         {
@@ -397,19 +397,8 @@
       ]
     }
   ],
-  "stateRegistered": 1,
-  "stateRegistrationDetails": [
-    {
-      "iso": "2026-12-12",
-      "time": "16:10",
-      "competition": "OK LIGA PLATA SUR",
-      "home": "CPM",
-      "away": "CEV",
-      "homeScore": 5,
-      "awayScore": 3,
-      "identityPending": []
-    }
-  ],
-  "legacyActes": 6829,
-  "resultsLast7Days": 432
+  "stateRegistered": 0,
+  "stateRegistrationDetails": [],
+  "legacyActes": 6834,
+  "resultsLast7Days": 438
 }
