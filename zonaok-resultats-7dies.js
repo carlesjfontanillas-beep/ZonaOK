@@ -342,6 +342,14 @@
       norm(a.competition).localeCompare(norm(b.competition),'ca'));
   }
 
+  function sharedMatchLiveLabel(row, now=new Date()){
+    if(!rowsInPeriod([row],'live',now).length)return '';
+    const confirmed=liveStatus.test(norm(row.status))||(isNacional(row)&&validResult(row));
+    const elapsed=(new Date(madridTimeKey(now)+':00Z')-new Date(rowDateKey(row)+':00Z'))/60000;
+    return confirmed?'LIVE':elapsed>=LIVE_ESTIMATE_MINUTES?'Pendent de resultat':'En joc';
+  }
+  if(typeof window!=='undefined')window.ZonaOKMatchLiveLabel=sharedMatchLiveLabel;
+
   function selectPeriod(period, focusRow) {
     const previous=activePeriod;activePeriod = ['past','live','upcoming','season'].includes(period) ? period : 'past';if(activePeriod==='season'&&previous!=='season'){seasonJump=true;seasonLimit=100;seasonStart=0;}
     const future = activePeriod === 'upcoming', live = activePeriod === 'live';
@@ -1032,7 +1040,7 @@
     if (route) void followNotification(route);
   }
 
-  if(typeof module!=='undefined'&&module.exports){module.exports={missingActa,rowsInPeriod,mergeHELive,mergeHEPublished,mergeLiveIds,categoryChoices,categoryMatches,notificationRoute,notificationMatch,notificationPeriod};return}
+  if(typeof module!=='undefined'&&module.exports){module.exports={sharedMatchLiveLabel,missingActa,rowsInPeriod,mergeHELive,mergeHEPublished,mergeLiveIds,categoryChoices,categoryMatches,notificationRoute,notificationMatch,notificationPeriod};return}
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', install, {once: true});
   else install();
 })();
