@@ -37,6 +37,15 @@ class AdaptiveCycle(unittest.TestCase):
         self.assertEqual(cycle.hc_capture_due([dict(nacional, status="AJORNAT")], local(day, 20)), (False, False))
         self.assertEqual(cycle.hc_capture_due([dict(ordinary, status="FINAL", homeScore=2, awayScore=1)], local(day, 21)), (False, False))
 
+    def test_ws_postmatch_due(self):
+        now = local("2026-12-12", 20)
+        row = {"leagueId": "342", "matchId": "123", "status": "FINAL",
+               "scoreSource": "WSE", "scoreUpdatedAt": now.isoformat()}
+        for results, live, expected in [([], [row], True), ([row], [row], False),
+                                        ([], [dict(row, status="EN JOC")], False)]:
+            with patch.object(cycle, "document", side_effect=[{"rows": results}, {"rows": live}]):
+                self.assertEqual(cycle.ws_postmatch_due(now), expected)
+
     def test_ws_phase_uses_official_window(self):
         for active in (False, True):
             with patch.object(cycle, "ws_window", return_value=active):
