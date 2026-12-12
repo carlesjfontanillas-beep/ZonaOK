@@ -12,7 +12,28 @@ def save(name, rows, league, stamp):
     stamps = doc.setdefault("capturedByLeague", {})
     if stamps.get(league, "") > stamp:
         return
-    doc["rows"] = [r for r in doc["rows"] if str(r.get("leagueId")) != league] + rows
+    # Preserve a previously verified video if the next calendar snapshot
+    # temporarily omits its button. Never transfer across ambiguous fixtures.
+    from collections import Counter
+    def identity(r):
+        return tuple(str(r.get(k) or "").strip().upper()
+                     for k in ("leagueId", "iso", "time", "home", "away"))
+    prior = [r for r in doc["rows"] if str(r.get("leagueId")) == league]
+    old_counts = Counter(map(identity, prior))
+    new_counts = Counter(map(identity, rows))
+    previous = {identity(r): r for r in prior}
+    merged = []
+    for row in rows:
+        key = identity(row)
+        old = previous.get(key, {})
+        if (old_counts[key] == new_counts[key] == 1
+                and all(key) and key[2] != "00:00"
+                and not (old.get("matchId") and row.get("matchId")
+                         and str(old["matchId"]) != str(row["matchId"]))):
+            if not row.get("videoUrl") and old.get("videoUrl"):
+                row = {**row, "videoUrl": old["videoUrl"]}
+        merged.append(row)
+    doc["rows"] = [r for r in doc["rows"] if str(r.get("leagueId")) != league] + merged
     stamps[league] = stamp
     doc["capturedAt"] = max(stamps.values())
     tmp = path.with_suffix(".tmp")
