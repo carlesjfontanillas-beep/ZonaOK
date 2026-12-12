@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-12T12:00:13Z",
+  "publishedAt": "2026-12-12T12:02:05Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "resultats-7dies",
   "agendaCount": 12251,
@@ -8027,12 +8027,12 @@
       "homeScore": 8,
       "awayScore": 4,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-12T12:00:12Z",
+      "scoreUpdatedAt": "2026-12-12T12:02:03Z",
       "scoreSource": "En directe",
-      "directeUpdatedAt": "2026-12-12T12:00:12Z",
+      "directeUpdatedAt": "2026-12-12T12:02:03Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-12T11:58:13Z",
-      "lastDirecteAt": "2026-12-12T12:00:12Z"
+      "lastDirecteAt": "2026-12-12T12:02:03Z"
     },
     {
       "iso": "2026-12-12",
@@ -8051,12 +8051,12 @@
       "homeScore": 3,
       "awayScore": 1,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-12T12:00:12Z",
+      "scoreUpdatedAt": "2026-12-12T12:02:03Z",
       "scoreSource": "En directe",
-      "directeUpdatedAt": "2026-12-12T12:00:12Z",
+      "directeUpdatedAt": "2026-12-12T12:02:03Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-12T11:58:13Z",
-      "lastDirecteAt": "2026-12-12T12:00:12Z"
+      "lastDirecteAt": "2026-12-12T12:02:03Z"
     },
     {
       "iso": "2026-12-12",
@@ -8101,12 +8101,42 @@
       "homeScore": 4,
       "awayScore": 0,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-12T12:00:12Z",
+      "scoreUpdatedAt": "2026-12-12T12:02:03Z",
       "scoreSource": "En directe",
-      "directeUpdatedAt": "2026-12-12T12:00:12Z",
+      "directeUpdatedAt": "2026-12-12T12:02:03Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-12T11:58:13Z",
-      "lastDirecteAt": "2026-12-12T12:00:12Z"
+      "lastDirecteAt": "2026-12-12T12:02:03Z"
+    },
+    {
+      "iso": "2026-12-12",
+      "time": "12:00",
+      "competition": "PREBENJAMÍ PLATA-BRONZE F1",
+      "home": "CP ESNECA FRAGA",
+      "away": "CLUB HOQUEI CADÍ B",
+      "venue": "PAVELLO DEL SOTET FRAGA",
+      "homeLogo": "",
+      "awayLogo": "",
+      "matchId": "",
+      "leagueId": "",
+      "actaUrl": "",
+      "status": "FINAL",
+      "round": "",
+      "homeScore": 2,
+      "awayScore": 3,
+      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "scoreUpdatedAt": "2026-12-12T12:02:03Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-12T12:02:03Z",
+      "lastAgendaAt": "2026-11-28T09:15:45Z",
+      "agendaScheduleChange": {
+        "previousIso": "2026-12-12",
+        "previousTime": "10:00",
+        "capturedAt": "2026-11-28T09:15:45Z",
+        "proof": "unique-season-pair"
+      },
+      "finalDetectedAt": "2026-12-12T12:02:03Z",
+      "lastDirecteAt": "2026-12-12T12:02:03Z"
     }
   ]
 }
