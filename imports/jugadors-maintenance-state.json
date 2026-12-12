@@ -510312,6 +510312,79 @@
         }
       },
       "statsRevision": 4
+    },
+    "4787|149676": {
+      "status": "verified",
+      "fingerprint": "[1,5,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4787&vista=calendar&partido=149676\"]",
+      "checkedAt": "2026-12-12T13:34:38.885350+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "1",
+            "away": "5"
+          },
+          "FALTES": {
+            "home": "7",
+            "away": "5"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 7,
+          "away": 5
+        },
+        "header": {
+          "competition": "INFANTIL PLATA 1",
+          "season": "2026/2027",
+          "venue": "POLIESPORTIU RIPOLL",
+          "dateTime": "12/12/2026 - 13:15",
+          "round": "JORNADA 11",
+          "referee1": "GERONES SANJUAN, BIEL"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "ZARAGOZA MURGA, ARNAU"
+            },
+            {
+              "role": "Delegat",
+              "name": "ESTRADA CARRERA, ALEIX"
+            }
+          ],
+          "away": [
+            {
+              "role": "Delegat",
+              "name": "CRESPO JUBIÑA, ISAAC"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "FAIG RESCALVO, MARTI"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "1-5",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
     }
   }
 }
