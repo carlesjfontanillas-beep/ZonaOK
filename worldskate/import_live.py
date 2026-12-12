@@ -1,0 +1,124 @@
+"""Publish WS live snapshots from the official calendar and verified match cards."""
+import asyncio
+import json
+import re
+from collections import Counter
+from datetime import datetime, timedelta, timezone
+
+from bootstrap import ROOT
+from capture import OUT, capture
+from consolidate_finals import verified_final
+from push_production import exact, kickoff, read, window
+from ws_incidents import parse
+
+LIVE = re.compile(r"(?:PERIOD|PERIODE|PERIODO|P) ?[1-4]|HALF[ -]?TIME|DESCANS[O]?|LIVE|EN JOC|EN DIRECTE")
+
+
+def save(name, rows, at):
+    path = ROOT / (name + ".json")
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps({"source": "WSE", "federation": "WS",
+                               "capturedAt": at.isoformat(), "rows": rows},
+                              indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    tmp.replace(path)
+
+
+def observe(packet, fixture):
+    data = packet["data"]
+    headings = [h["text"].strip().upper() for h in data.get("headings", [])
+                if "sidgad-modal-status" in h.get("className", "").split()]
+    if len(headings) != 1 or not (LIVE.fullmatch(headings[0]) or headings[0] == "FINAL"):
+        return None
+    status = headings[0]
+    lines = [line.strip() for line in data.get("summary", "").splitlines() if line.strip()]
+    idx = next((i for i, line in enumerate(lines) if line.upper() == status), -1)
+    if idx < 3 or idx + 2 >= len(lines):
+        raise ValueError("Unrecognized official match header")
+    score = re.fullmatch(r"(\d+)\s*[-–:]\s*(\d+)", lines[idx - 1])
+    date = datetime.strptime(fixture["iso"], "%Y-%m-%d").strftime("%d/%m/%Y")
+    if (not score or lines[idx - 3].upper() != fixture["home"].upper()
+            or lines[idx + 2].upper() != fixture["away"].upper()
+            or date + " - " + fixture["time"] not in lines[:idx]):
+        raise ValueError("Official match identity differs from the calendar")
+    row = dict(fixture, homeScore=int(score[1]), awayScore=int(score[2]))
+    if status == "FINAL":
+        row = verified_final(packet, [row])
+    else:
+        row.update(status="EN JOC", scoreSource="WSE", scoreUpdatedAt=packet["capturedAt"])
+    return row, parse(data.get("fullText", ""), row, packet["capturedAt"])
+
+
+async def run():
+    from playwright.async_api import async_playwright
+
+    now = datetime.now(timezone.utc)
+    agenda = read(ROOT / "agenda.json")["rows"]
+    active = {exact(r): r for r in window(agenda, now) if kickoff(r) <= now + timedelta(minutes=10)}
+    if not active:
+        return
+    results = {exact(r) for r in read(ROOT / "resultats.json")["rows"] if r.get("status") == "FINAL"}
+    live = {exact(r): r for r in read(ROOT / "directe.json")["rows"] if exact(r) in active}
+    incidents = {exact(r["fixture"]): r for r in read(ROOT / "incidencies-directe.json")["rows"]
+                 if exact(r["fixture"]) in active}
+    counts = Counter()
+
+    async with async_playwright() as p:
+        browser = await p.webkit.launch()
+        context = await browser.new_context(viewport={"width": 1360, "height": 980}, locale="en-GB")
+        limiter = asyncio.Semaphore(4)
+
+        async def fetch(league, kind, match=None):
+            async with limiter:
+                return await asyncio.wait_for(capture(context, league, kind, match), timeout=55)
+
+        async def league_fixtures(league):
+            try:
+                data = await fetch(league, "calendar")
+                rows = [dict(r, federation="WS") for r in data["rows"]]
+                ids = Counter(str(r.get("matchId") or "") for r in rows)
+                return [r for r in rows if exact(r) in active and exact(r) not in results
+                        and live.get(exact(r), {}).get("status") != "FINAL"
+                        and str(r.get("matchId", "")).isdigit() and ids[str(r["matchId"])] == 1]
+            except Exception as exc:
+                counts["calendar_errors"] += 1
+                print("WS calendar", league, type(exc).__name__, flush=True)
+                return []
+
+        async def match(fixture):
+            league, mid, key = str(fixture["leagueId"]), str(fixture["matchId"]), exact(fixture)
+            try:
+                await fetch(league, "match-detail", mid)
+                path = OUT / (league + "-match-detail-" + mid + ".json")
+                result = observe(json.loads(path.read_text(encoding="utf-8")), fixture)
+                if result is None:
+                    return
+                row, events = result
+                live[key] = row
+                # Preserve the first observation and all previously captured events.
+                old = {e["eventId"]: e for e in incidents.get(key, {}).get("incidents", [])}
+                for item in events:
+                    old.setdefault(item["eventId"], item)
+                if old:
+                    incidents[key] = {"fixture": row, "incidents": list(old.values())}
+                counts["verified"] += 1
+            except Exception as exc:
+                counts["match_errors"] += 1
+                print("WS match", league, mid, type(exc).__name__, flush=True)
+
+        groups = await asyncio.gather(*(league_fixtures(league) for league in sorted({key[0] for key in active})))
+        fixtures = [f for group in groups for f in group]
+        counts["with_official_id"] = len(fixtures)
+        if fixtures:
+            await asyncio.gather(*(match(f) for f in fixtures))
+        await browser.close()
+
+    print("WS live", dict(counts), "in window", len(active), flush=True)
+    if counts["verified"]:
+        save("directe", list(live.values()), now)
+        save("incidencies-directe", list(incidents.values()), now)
+    if counts["calendar_errors"] or counts["match_errors"]:
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    asyncio.run(run())

@@ -20,8 +20,16 @@ on:
           - agenda_changes
           - scheduled_now
           - outbox_recovery
+          - ws_smoke
+          - ws_verify
           - semireal_barca_voltrega
         default: empty
+      ws_team:
+        description: Equip amb avisos WS activats per a la prova fictícia
+        type: string
+      ws_league:
+        description: ID oficial de la lliga WS de l’equip
+        type: string
       before_sha:
         type: string
         required: false
@@ -76,7 +84,7 @@ jobs:
           def verify(state):
               state.setdefault("storageVerifiedAt", at)
               add_records(state, {}, at)
-          for lane in LANES:
+          for lane in (lane for lane in LANES if not lane.startswith('ws-')):
               store = GitStore(lane)
               state = store.mutate(verify)
               observed, _ = store.load()
@@ -237,7 +245,7 @@ jobs:
             push-incidents-transport-report.json
 
   schedule-gate:
-    if: github.event_name != 'push' && inputs.test_scenario != 'agenda_changes' && inputs.test_scenario != 'outbox_recovery'
+    if: github.event_name != 'push' && inputs.test_scenario != 'agenda_changes' && inputs.test_scenario != 'outbox_recovery' && inputs.test_scenario != 'ws_smoke' && inputs.test_scenario != 'ws_verify'
     runs-on: ubuntu-latest
     timeout-minutes: 2
     outputs:
@@ -283,7 +291,7 @@ jobs:
           python - <<'PY'
           from zonaok_push_outbox import GitStore, LANES, add_records, counts, now_iso
           at = now_iso()
-          for lane in LANES:
+          for lane in (lane for lane in LANES if not lane.startswith('ws-')):
               state = GitStore(lane).mutate(lambda queue: add_records(queue, {}, at))
               print(lane, counts(state), flush=True)
           PY
@@ -674,3 +682,82 @@ jobs:
           path: |
             push-agenda-batch.json
             push-transport-report.json
+
+  avisos-ws:
+    name: ZonaOK Push WS
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.test_scenario == 'ws_smoke' || inputs.test_scenario == 'ws_verify' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[verificar-ws-push]')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONPATH: scripts:worldskate
+      SCENARIO: ${{ inputs.test_scenario }}
+      WS_TEAM: ${{ inputs.ws_team }}
+      WS_LEAGUE: ${{ inputs.ws_league }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 50
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validar detecció, caducitat, cua i deduplicació WS
+        if: github.event_name != 'schedule'
+        run: python -m unittest discover -s tests -p 'test_push_ws.py' -v
+      - name: Preparar els avisos WS amb les dades publicades
+        run: |
+          set -euo pipefail
+          if [ "$SCENARIO" = ws_smoke ]; then
+            python worldskate/push_production.py --smoke "$GITHUB_RUN_ID" "$WS_TEAM" "$WS_LEAGUE"
+            exit
+          fi
+          git log --format=%H -- ws/agenda.json > ws-agenda-history.txt
+          current=$(sed -n '1p' ws-agenda-history.txt)
+          previous=$(sed -n '2p' ws-agenda-history.txt)
+          args=()
+          if [ -n "$previous" ]; then
+            git show "$previous:ws/agenda.json" > ws-agenda-previous.json
+            args=(--previous-agenda ws-agenda-previous.json --agenda-change-observed-at "$(git show -s --format=%cI "$current")")
+          fi
+          python worldskate/push_production.py --gate
+          python worldskate/push_production.py "${args[@]}"
+      - name: Verificar la cua WS sense enviar
+        if: github.event_name == 'push' || inputs.test_scenario == 'ws_verify'
+        run: |
+          python - <<'PY'
+          from zonaok_push_outbox import GitStore, counts
+          state, _ = GitStore("ws-events").load()
+          print("Persistent WS queue verified:", counts(state))
+          from datetime import datetime, timezone
+          import os
+          from push_production import smoke
+          from zonaok_push_outbox import oidc_token, SEASON
+          from zonaok_push_transport import send
+          row = smoke(datetime.now(timezone.utc), os.environ["GITHUB_RUN_ID"], "CP VILA-SANA", "342")
+          status, reply = send({"schema":"zonaok-push-event-batch-v1", "season":SEASON,
+                                "events":[row], "dryRun":True}, oidc_token(), attempts=1)
+          assert status == 200 and reply.get("ok"), f"WS authenticated preview failed: {status} {reply}"
+          print("WS Worker authenticated dry-run accepted")
+          PY
+      - name: Enviar WS amb autenticació i cua compartides
+        if: github.event_name == 'schedule' || inputs.test_scenario == 'ws_smoke'
+        run: |
+          python scripts/zonaok_push_outbox.py ws-events ws-push.json
+          if [ "$SCENARIO" = ws_smoke ]; then
+            python - <<'PY'
+          import json
+          e = json.load(open("ws-push.json"))["events"][0]["eventId"]
+          from zonaok_push_outbox import GitStore
+          state, _ = GitStore("ws-events").load()
+          assert state["items"][e]["status"] == "done", "No WS Push acceptance; check the selected team and start preference"
+          print("Fictional WS notification acknowledged; retry will use the same event ID.")
+          PY
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: zonaok-ws-push-diagnostic
+          if-no-files-found: ignore
+          path: push-transport-report.json

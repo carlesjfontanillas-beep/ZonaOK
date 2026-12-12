@@ -76,7 +76,7 @@
     #zok-push-settings .zok-push-targets .zok-push-foldable>.zok-push-list{max-height:none;overflow:visible}
     @media(max-height:360px){#zok-push-settings .zok-push-foldable{max-height:none}}
   </style>
-  <script defer src="favorits.js?v=20261210-canonical-hc1"></script>
+  <script defer src="favorits.js?v=20261212-ws-push1"></script>
   <script defer src="zonaok-push-preferencies.js?v=20261206-he-scope1"></script>
 <script src="zonaok-nav-shared.js?v=20261210-inicials-alineades1"></script>
 <link rel="stylesheet" href="zonaok-disseny.css?v=20261203-hc-he-colors1">
@@ -161,12 +161,22 @@
   }
   let latest = readLocal();
   function preferences(value = latest) {
-    return value ? {events:[...value.events],targets:[...value.targets]} :
-      {events:['start','finish'],targets:[]};
+    if (!value) return {events:['start','finish'],targets:[]};
+    const catalog = window.ZonaOKPushWSLeagueIds?.() || {};
+    const leagueIds = Object.fromEntries(value.targets.flatMap(target => {
+      try {
+        const [kind, id] = JSON.parse(target);
+        const league = catalog[id] || value.leagueIds?.[id];
+        return kind === 'teams' && /^WS:(339|342|351|352)$/.test(league || '') ? [[id, league]] : [];
+      } catch (_) { return []; }
+    }));
+    return {events:[...value.events],targets:[...value.targets],
+      ...(Object.keys(leagueIds).length ? {leagueIds} : {})};
   }
   function samePreferences(a,b) {
     if (!validPreferences(a) || !validPreferences(b)) return false;
-    return ['events','targets'].every(k => JSON.stringify([...new Set(a[k])].sort()) === JSON.stringify([...new Set(b[k])].sort()));
+    return ['events','targets'].every(k => JSON.stringify([...new Set(a[k])].sort()) === JSON.stringify([...new Set(b[k])].sort())) &&
+      JSON.stringify(Object.entries(a.leagueIds || {}).sort()) === JSON.stringify(Object.entries(b.leagueIds || {}).sort());
   }
   function persist(value, show = false) {
     latest = value;
@@ -235,7 +245,10 @@
       const legacyEmpty = latest && latest.pendingSync === undefined &&
         latest.targets.length === 0 && samePreferences(latest,{events:['start','finish'],targets:[]});
       if (!latest || (legacyEmpty && saved.targets.length > 0) || samePreferences(latest,saved)) {
-        const stored = persist({...preferences(saved),pendingSync:false},true);
+        const enriched = preferences(saved);
+        const pendingSync = !samePreferences(saved,enriched);
+        const stored = persist({...enriched,pendingSync},true);
+        if (pendingSync) await syncLatestPreferences();
         render(stored ? 'Preferències recuperades d’aquest dispositiu.' : 'Preferències recuperades; no s’han pogut desar localment.');
       } else {
         persist({...preferences(),pendingSync:true});
@@ -258,8 +271,15 @@
   root.addEventListener('zonaok:push-preferences-changed', event => {
     if (!validPreferences(event.detail)) return;
     changedDuringRestore = true;
-    persist({...preferences(event.detail),pendingSync:true});
+    persist({...preferences({...event.detail,leagueIds:latest?.leagueIds}),pendingSync:true});
     if (!restoringPreferences) void syncLatestPreferences();
+  });
+  window.addEventListener('zonaok:push-catalog-ready', () => {
+    if (!latest || restoringPreferences) return;
+    const enriched = preferences();
+    if (samePreferences(latest,enriched)) return;
+    persist({...enriched,pendingSync:true});
+    void syncLatestPreferences();
   });
   enable.addEventListener('click', () => {
     if (restoringPreferences) { render('Recuperant les preferències d’aquest dispositiu.'); return; }

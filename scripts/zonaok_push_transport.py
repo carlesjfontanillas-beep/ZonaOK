@@ -30,6 +30,18 @@ def send(payload,token,url=URL,attempts=3,timeout_seconds=30):
                 body,sep,code=r.stdout.rpartition(b'\n')
                 status=int(code) if sep and code.isdigit() else 0
                 summary=safe_summary(body) if status else {'error':'network_failure'}
+                if status and url == URL and payload.get("events") and all(
+                        event.get("source") == "WSE" for event in payload["events"]):
+                    try:
+                        rows = json.loads(body).get("results", [])
+                        ids = {event["eventId"] for event in payload["events"]}
+                        summary["wsResults"] = {
+                            row["eventId"][3:]: row["status"] for row in rows
+                            if row.get("eventId", "").startswith("WS:") and row["eventId"][3:] in ids
+                            and row.get("status") in ("accepted", "duplicate", "pending", "unmatched")
+                        }
+                    except (AttributeError, TypeError, ValueError):
+                        pass
                 if not status or r.returncode:
                     summary.update(curlExit=r.returncode,elapsedSeconds=round(time.monotonic()-started,2))
                     if r.returncode==28:summary['reason']='curl_timeout'
@@ -56,7 +68,7 @@ def deliver(batch,token,sender=send):
     reconcile=(status==503 and 1<len(events)<=12 and result.get('pending',0)>0
                and result.get('accepted',0)+result.get('duplicates',0)>0
                and result.get('accepted',0)+result.get('duplicates',0)+result.get('pending',0)==len(events))
-    outside_window = status == 422 and result.get("error") == "event_outside_window"
+    outside_window = status == 422 and result.get("error") in ("event_outside_window", "ws_event_outside_window")
     if ((status == 400 or outside_window) and len(events) > 1) or reconcile:
         all_ok=True
         for e in events:

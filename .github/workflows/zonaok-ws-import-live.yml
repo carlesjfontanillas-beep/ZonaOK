@@ -1,0 +1,48 @@
+name: ZonaOK - WS Import Live
+on:
+  schedule:
+    - cron: '2-57/5 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/zonaok-ws-import-live.yml', 'worldskate/import_live.py']
+permissions:
+  contents: write
+concurrency:
+  group: zonaok-ws-import-live
+  cancel-in-progress: false
+jobs:
+  import-live:
+    if: github.ref == 'refs/heads/main'
+    timeout-minutes: 7
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Comprovar la finestra de l’agenda WS
+        id: window
+        run: python worldskate/push_production.py --gate >> "$GITHUB_OUTPUT"
+      - name: Preparar WebKit
+        if: steps.window.outputs.run == 'true'
+        run: |
+          pip install 'playwright>=1.55,<2'
+          python -m playwright install --with-deps webkit
+      - name: Importar marcadors i incidències oficials WS
+        id: capture
+        if: steps.window.outputs.run == 'true'
+        run: python worldskate/import_live.py
+      - name: Publicar els JSON WS verificats
+        if: ${{ !cancelled() && (steps.capture.outcome == 'success' || steps.capture.outcome == 'failure') }}
+        run: |
+          git add ws/directe.json ws/incidencies-directe.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'WS: actualitzar el directe i les incidències oficials'
+          for attempt in 1 2 3; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1

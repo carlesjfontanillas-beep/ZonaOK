@@ -302,6 +302,11 @@
     const view=projectCatalog(fullCatalog||catalog,federationMode());
     return {clubs:[...view.clubs],teams:view.teams.map(option=>({id:option.id,label:option.label})),categories:[...view.categories],competitions:[...view.competitions]};
   };
+  window.ZonaOKPushWSLeagueIds = () => Object.fromEntries(
+    (fullCatalog || catalog).teamRecords
+      .filter(record => /^WS:(339|342|351|352)$/.test(record.leagueId))
+      .map(record => [record.key, record.leagueId])
+  );
   function optionMatchesSearch(key, option, label, query, matchingClubs) {
     if (!query || norm(label).includes(query)) return true;
     if (!matchingClubs.size) return false;

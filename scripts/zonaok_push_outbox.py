@@ -21,7 +21,7 @@ from urllib.request import Request, urlopen
 BRANCH = "zonaok-push-outbox"
 SCHEMA = "zonaok-push-outbox-v1"
 SEASON = "2026/2027"
-LANES = ("hc-events", "he-events", "hc-incidents", "he-incidents")
+LANES = ("hc-events", "he-events", "hc-incidents", "he-incidents", "ws-events")
 ID = re.compile(r"[0-9a-f]{64}")
 NOTIFICATION_TTL = timedelta(hours=3)
 HISTORY_TTL = timedelta(days=7)
@@ -50,7 +50,10 @@ def records(lane, packet):
     rows = packet.get("matches" if incidents else "events")
     if not isinstance(rows, list):
         raise OutboxError("invalid outbox rows")
-    source = "FECAPA" if lane.startswith("hc-") else "RFEP"
+    source = {"hc": "FECAPA", "he": "RFEP", "ws": "WSE"}[lane[:2]]
+    event_types = {"start", "finish", "scheduleChange"}
+    if lane == "ws-events":
+        event_types.update(("goal", "card", "penaltyShot", "directFoul"))
     out = {}
     for row in rows:
         if not isinstance(row, dict):
@@ -68,7 +71,7 @@ def records(lane, packet):
                 out[eid] = {**row, "incidents": [event]}
         else:
             eid = row.get("eventId", "")
-            if not ID.fullmatch(str(eid)) or row.get("source") != source or row.get("event") not in ("start", "finish", "scheduleChange"):
+            if not ID.fullmatch(str(eid)) or row.get("source") != source or row.get("event") not in event_types:
                 raise OutboxError("invalid sports event identity/source")
             out[eid] = row
     return out
@@ -290,6 +293,23 @@ def event_outcomes(report, ok, ids):
     return ack, blocked
 
 
+def ws_outcomes(report, ids):
+    responses = [report.get("response", {})]
+    responses.extend(entry["response"] for entry in report.get("individual", []))
+    statuses = {eid: value for response in responses
+                for eid, value in response.get("wsResults", {}).items() if eid in ids}
+    ack = {eid for eid, status in statuses.items() if status in ("accepted", "duplicate")}
+    blocked = {eid: "no_matching_subscription" for eid, status in statuses.items() if status == "unmatched"}
+    failures = report.get("individual") or ([dict(report, eventId=ids[0])] if len(ids) == 1 else [])
+    for entry in failures:
+        reason = entry.get("response", {}).get("error")
+        if entry.get("eventId") in ids and reason in (
+                "invalid_ws_event", "ws_event_not_supported", "invalid_score",
+                "ws_event_outside_window", "event_before_activation"):
+            blocked[entry["eventId"]] = reason
+    return ack, blocked
+
+
 def incidence_outcomes(report, ok, ids):
     ack = set(report.get("acknowledgedIds", [])) & set(ids)
     blocked = {}
@@ -322,7 +342,13 @@ def drain(store, payload, token_provider=oidc_token, event_sender=None, incident
     lane = store.lane
     incident = lane.endswith("-incidents")
     state = store.add(payload)  # Durable before obtaining OIDC or sending.
-    ids = pending_ids(state, limit=40 if incident else 12)
+    if lane == "ws-events":
+        at = datetime.now(timezone.utc)
+        due = {eid for eid in pending_ids(state) if
+               datetime.fromisoformat(state["items"][eid]["row"]["observedAt"]) <= at}
+        ids = pending_ids(state, only=due, limit=12)
+    else:
+        ids = pending_ids(state, limit=40 if incident else 12)
     report = {"requests": 0, "accepted": 0, "duplicates": 0, "rejected": [],
               "deferred": 0, "stopped": False, "batches": [],
               "outbox": counts(state), "outboxAttempted": 0,
@@ -356,8 +382,12 @@ def drain(store, payload, token_provider=oidc_token, event_sender=None, incident
         else:
             result,ok=deliver(packet,token,sender=event_sender or
                 (lambda p,t:bounded_send(p,t,URL)))
-            ack,blocked=event_outcomes(result,ok,chunk)
-            stopped = not ok and not (blocked or result.get("individual"))
+            if lane == "ws-events":
+                ack,blocked=ws_outcomes(result,chunk)
+                stopped = not (ack or blocked or result.get("response", {}).get("wsResults") or result.get("individual"))
+            else:
+                ack,blocked=event_outcomes(result,ok,chunk)
+                stopped = not ok and not (blocked or result.get("individual"))
         # Persist acknowledgements independently for each batch, before the next request.
         state=store.resolve(ack,blocked)
         report["batches"].append(result)
@@ -378,7 +408,10 @@ def drain(store, payload, token_provider=oidc_token, event_sender=None, incident
             report["stopped"]=True
             report["deferred"]+=len(ids)-processed
             break
-    return report, all_ok and report["outbox"]["pending"] == 0
+    remaining = report["outbox"]["pending"]
+    if lane == "ws-events":
+        remaining = len(due.intersection(pending_ids(state)))
+    return report, all_ok and remaining == 0
 
 
 def main():
