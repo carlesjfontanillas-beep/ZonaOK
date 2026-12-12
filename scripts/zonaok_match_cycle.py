@@ -27,13 +27,14 @@ WORKFLOWS = {
     "hc": ("zonaok-hc-import-live.yml", {"mode": "tick", "publish": "true", "match_cycle_only": "true"}, 22),
     "he": ("zonaok-he-auto.yml", {"mode": "directe", "match_cycle_only": "true"}, 22),
     "ws": ("zonaok-ws-import-live.yml", {}, 7),
+    "ws_data": ("zonaok-ws-dades.yml", {}, 50),
     "hc_data": ("zonaok-hc-data.yml", {}, 22),
     "he_data": ("zonaok-he-data.yml", {}, 22),
 }
 WAITING = {"queued", "pending", "requested", "waiting"}
 ACTIVE = WAITING | {"in_progress"}
 COORDINATOR = "zonaok-start-import-cycle.yml"
-CADENCE = {"push": 5, "hc": 5, "he": 5, "hc_data": 5, "he_data": 5, "ws": 5}
+CADENCE = {"push": 5, "hc": 5, "he": 5, "hc_data": 5, "he_data": 5, "ws": 5, "ws_data": 15}
 PAUSED_HE = {"3571", "3572", "3573"}
 FAILURES = {"failure", "timed_out", "startup_failure", "action_required"}
 
@@ -220,6 +221,25 @@ def ws_window(now):
         return False
 
 
+def ws_postmatch_due(now):
+    """Wake the data lane for verified recent WS finals not yet consolidated."""
+    try:
+        results = document("ws/resultats.json")["rows"]
+        live = document("ws/directe.json")["rows"]
+        def identity(row):
+            return str(row.get("leagueId") or ""), str(row.get("matchId") or "")
+        known = {identity(row) for row in results if row.get("status") == "FINAL"}
+        for row in live:
+            at = timestamp(row.get("scoreUpdatedAt"))
+            if (row.get("status") == "FINAL" and row.get("scoreSource") == "WSE"
+                    and identity(row)[1].isdigit() and identity(row) not in known
+                    and at and timedelta(0) <= now - at <= timedelta(hours=6)):
+                return True
+    except LANE_ERRORS as error:
+        print(f"::warning::WS Dades: finals no verificables: {error}", flush=True)
+    return False
+
+
 def nocturn_worker_active(now):
     """Avoid a race with bounded nocturnal workers around the night window."""
     if not 1 <= now.astimezone(MADRID).hour < 7:
@@ -365,7 +385,7 @@ def launch(name, *, followup=False):
 def stale_targets(windows, now, primary=None):
     """Evaluate every lane on every wake; a missed cron must not lose a turn."""
     stale = []
-    for name in ("push", "hc", "he", "hc_data", "he_data", "ws"):
+    for name in ("push", "hc", "he", "ws", "hc_data", "he_data", "ws_data"):
         if not windows.get(name):
             continue
         workflow, _, _ = WORKFLOWS[name]
@@ -525,6 +545,7 @@ def main():
     windows["push"] = not args.imports_only and (windows["hc"] or safe_phase("he", now) == "live" or windows["ws"])
     windows["hc_data"] = False
     windows["he_data"] = False
+    windows["ws_data"] = ws_postmatch_due(now)
     if not Path(".github/zonaok-directe-only").exists():
         try:
             from zonaok_live_finals import live_acta_pending, targets as standings_targets
