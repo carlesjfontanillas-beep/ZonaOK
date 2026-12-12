@@ -298,8 +298,9 @@ def ws_outcomes(report, ids):
     responses.extend(entry["response"] for entry in report.get("individual", []))
     statuses = {eid: value for response in responses
                 for eid, value in response.get("wsResults", {}).items() if eid in ids}
-    ack = {eid for eid, status in statuses.items() if status in ("accepted", "duplicate")}
-    blocked = {eid: "no_matching_subscription" for eid, status in statuses.items() if status == "unmatched"}
+    # No matching subscriber is terminal, not a delivery failure.
+    ack = {eid for eid, status in statuses.items() if status in ("accepted", "duplicate", "unmatched")}
+    blocked = {}
     failures = report.get("individual") or ([dict(report, eventId=ids[0])] if len(ids) == 1 else [])
     for entry in failures:
         reason = entry.get("response", {}).get("error")
