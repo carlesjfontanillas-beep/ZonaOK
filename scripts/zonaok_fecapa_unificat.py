@@ -847,7 +847,7 @@ def base_fixture_key(row, competition=None):
     return (row.get('iso'),row.get('time'),fixture_team_key(row.get('home'),comp),fixture_team_key(row.get('away'),comp))
 
 
-def base_calendar_targets(rows,now,standings=None,days=1,*,all_categories=False):
+def base_calendar_targets(rows,now,standings=None,days=1,*,all_categories=False,include_scored_identity=False):
     """Only existing, overdue fixtures; infer a league solely from an exact,
     unique competition-to-official-ID relation in the published catalog."""
     local=now.astimezone(ZoneInfo('Europe/Madrid'))
@@ -866,7 +866,8 @@ def base_calendar_targets(rows,now,standings=None,days=1,*,all_categories=False)
         known_groups.setdefault(norm(g.get('name')),[]).append((lid,{fixture_team_key(t.get('team'),g.get('name')) for t in g.get('standings',[])}))
     pending={}
     for r in rows:
-        if (not all_categories and not base_category(r.get('competition'))) or score_tuple(r):continue
+        if (not all_categories and not base_category(r.get('competition'))):continue
+        if score_tuple(r) and not (include_scored_identity and not clean(r.get('matchId'))):continue
         if all_categories and norm(r.get('competition')).startswith('OK LIGA'):continue
         if re.search(r'AJORN|APLAZ|SUSP|CANCEL|ANUL|EN JOC|EN DIRECT|LIVE|PLAYING',norm(r.get('status'))):continue
         try:kickoff=datetime.strptime(r['iso']+' '+r['time'],'%Y-%m-%d %H:%M').replace(tzinfo=ZoneInfo('Europe/Madrid'))
@@ -911,6 +912,34 @@ def base_calendar_scores(targets,accepted,all_fixtures):
     return out
 
 
+
+def base_calendar_identities(targets, accepted, all_fixtures):
+    """Attach ONLY the official liga+IDP to a uniquely verified known fixture.
+
+    Never infer a score/final from a calendar ID. Existing direct scores must
+    remain untouched; new IDP is also useful if an acta appears later.
+    """
+    out=[]
+    for old in targets:
+        if clean(old.get('matchId')) or old.get('actaState')=='available':continue
+        key=base_fixture_key(old)
+        if sum(base_fixture_key(x)==key for x in all_fixtures)!=1:continue
+        candidates=[r for r in accepted
+                    if clean(r.get('leagueId')) and clean(r.get('matchId'))
+                    and base_fixture_key(r,old.get('competition'))==key
+                    and (not clean(old.get('leagueId')) or clean(old['leagueId'])==clean(r['leagueId']))]
+        if len(candidates)!=1:continue
+        official=candidates[0]
+        lid,mid=clean(official['leagueId']),clean(official['matchId'])
+        if any(x is not old and clean(x.get('leagueId'))==lid and clean(x.get('matchId'))==mid for x in all_fixtures):
+            continue
+        if not score_tuple(old) and score_tuple(official):
+            continue  # base_calendar_scores handles this scored case instead
+        out.append({**official,'competition':old['competition'],'home':old['home'],'away':old['away'],
+                    'homeScore':None,'awayScore':None,'status':'','calendarIdentityOnly':True})
+    return out
+
+
 def calendar_schedule_changes(targets, accepted, all_fixtures, now):
     """Only unplayed, uniquely identified fixtures from a verified calendar."""
     def pair(r, comp=None):
@@ -946,8 +975,8 @@ async def collect_base_calendar_fallback(ctx,diagnostic,primary_rows=()):
     urgent=os.environ.get('ZONAOK_URGENT_LIVE')=='1'
     # Do not revisit a fixture already resolved by this same primary capture.
     resolved={base_fixture_key(r) for r in primary_rows if score_tuple(r) and re.search(r'\b(FINAL|FINALITZAT|FINALIZADO|ACABAT|ACABADO)\b',norm(r.get('status')))}
-    targets=base_calendar_targets(rows,now,standings,days=0 if urgent else 7,all_categories=True)
-    targets={lid:[r for r in pending if base_fixture_key(r) not in resolved] for lid,pending in targets.items()}
+    targets=base_calendar_targets(rows,now,standings,days=0 if urgent else 7,all_categories=True,include_scored_identity=True)
+    targets={lid:[r for r in pending if base_fixture_key(r) not in resolved or not clean(r.get('matchId'))] for lid,pending in targets.items()}
     targets={lid:pending for lid,pending in targets.items() if pending}
     ids=sorted(targets,key=lambda k:(-len(targets[k]),int(k)))
     if not ids:return []
@@ -964,8 +993,16 @@ async def collect_base_calendar_fallback(ctx,diagnostic,primary_rows=()):
         offset=(int(now.timestamp())//300*max(n,1))%len(pool)
         return (pool+pool)[offset:offset+min(n,len(pool))]
     limit=2 if urgent else 4
-    selected=rotate(priority,limit-1 if others else limit)
-    selected+=rotate(others,limit-len(selected))
+    # Today's overdue anonymous fixtures take the first slots. Repeated
+    # failures rotate to another league on the next five-minute tick.
+    today=now.date().isoformat()
+    needs_score=[lid for lid in ids if any(r.get('iso')==today and not clean(r.get('matchId')) and not score_tuple(r) for r in targets[lid])]
+    needs_identity=[lid for lid in ids if lid not in needs_score and any(r.get('iso')==today and not clean(r.get('matchId')) for r in targets[lid])]
+    selected=rotate(needs_score,limit)
+    selected+=rotate(needs_identity,limit-len(selected))
+    for pool in (priority,others):
+        remaining=[lid for lid in pool if lid not in selected]
+        selected+=rotate(remaining,limit-len(selected))
     reports={}
     async def read_one(lid):
         page=await ctx.new_page()
@@ -977,6 +1014,7 @@ async def collect_base_calendar_fallback(ctx,diagnostic,primary_rows=()):
             data=await page.evaluate(JS_CALENDAR,lid)
             accepted,meta=verified_league_rows(lid,data['rows'],[])
             recovered=base_calendar_scores(targets[lid],accepted,rows)
+            recovered.extend(base_calendar_identities(targets[lid],accepted,rows))
             # A stable official ID permits a fixture-level schedule update even
             # if unrelated rows lack IDs. For anonymous fixtures, require full
             # calendar coverage or an unambiguous pair among ALL extracted rows.
@@ -1898,6 +1936,19 @@ def merge_unified(packet,previous,mode):
                 continue
             rows.append(canonicalize(r));counts['new']+=1;continue
         old=rows[idx]
+        if mode=='directe' and r.get('calendarIdentityOnly'):
+            # No fixture identity guess: same kickoff, both team names, and a
+            # unique match in this catalog. Never rewrite a score or status.
+            lid,mid=clean(r.get('leagueId')),clean(r.get('matchId'))
+            if (not lid or not mid or clean(old.get('matchId'))
+                    or base_fixture_key(old)!=base_fixture_key(r)
+                    or (clean(old.get('leagueId')) and clean(old['leagueId'])!=lid)
+                    or any(x is not old and clean(x.get('leagueId'))==lid
+                           and clean(x.get('matchId'))==mid for x in rows)):
+                counts['unchanged']+=1;continue
+            old.update(leagueId=lid,matchId=mid,lastDirecteAt=packet['capturedAt'])
+            rows[idx]=canonicalize(old);counts['updated']+=1
+            continue
         if mode=='directe' and os.environ.get('ZONAOK_URGENT_LIVE')=='1' and re.search(r'\b(FINAL|FINALITZAT|FINALIZADO|ACABAT|ACABADO|FINISHED|FULL TIME)\b',norm(old.get('status'))) and score_tuple(old):
             from zonaok_live_finals import just_finished
             if not just_finished(old,timestamp) and score_tuple(old)==score_tuple(r):
