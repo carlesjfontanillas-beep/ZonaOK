@@ -523539,6 +523539,234 @@
         }
       },
       "statsRevision": 4
+    },
+    "4781|154034": {
+      "status": "pending",
+      "fingerprint": "[7,5,\"final\",null,\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=154034\"]",
+      "checkedAt": "2026-12-12T20:16:03.197659+00:00",
+      "statsAttemptRevision": 4,
+      "partial": true,
+      "incompleteReason": "incomplete_or_changed_roster",
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "7",
+            "away": "5"
+          },
+          "FALTES": {
+            "home": "15",
+            "away": "6"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "1"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 15,
+          "away": 6
+        },
+        "header": {
+          "competition": "3ª CATALANA GRUP E",
+          "season": "2026/2027",
+          "venue": "POLIESPORTIU MUNICIPAL DE CALAFELL",
+          "dateTime": "12/12/2026 - 19:30",
+          "round": "JORNADA 10",
+          "referee1": "ROVIRA I PENA, ORIOL"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "GONZALEZ, GUIDO"
+            },
+            {
+              "role": "Delegat",
+              "name": "LUNA SEDANO, JOSE LUIS"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "PAGES LLOSES, LAIA"
+            },
+            {
+              "role": "Delegat",
+              "name": "CARRASCO MALLOL, MARIA ALBA"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "7-5",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      }
+    },
+    "4784|151343": {
+      "status": "verified",
+      "fingerprint": "[1,0,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151343\"]",
+      "checkedAt": "2026-12-12T20:16:11.447346+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "1",
+            "away": "0"
+          },
+          "FALTES": {
+            "home": "9",
+            "away": "8"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "1"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 9,
+          "away": 8
+        },
+        "header": {
+          "competition": "JUVENIL OR 1",
+          "season": "2026/2027",
+          "venue": "PISTA POLIESPORTIVA DEL VILAR",
+          "dateTime": "12/12/2026 - 19:00",
+          "round": "JORNADA 12",
+          "referee1": "TALAVERO VIEJO, JESUS"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "FERNANDEZ REQUENA, PAU"
+            },
+            {
+              "role": "Delegat",
+              "name": "GRAU BUSQUETS, MARIA DEL MAR"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "ISERN CABRERO, MIQUEL"
+            },
+            {
+              "role": "2n entrenador",
+              "name": "ISERN CABRERO, JOAN"
+            },
+            {
+              "role": "Delegat",
+              "name": "WARLETA FRANCESCH, RICARD"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "CARAYOL VELASCO, JOSÉ ANTONIO"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "1-0",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4779|147846": {
+      "status": "verified",
+      "fingerprint": "[4,1,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=147846\"]",
+      "checkedAt": "2026-12-12T20:16:03.196132+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "4",
+            "away": "1"
+          },
+          "FALTES": {
+            "home": "4",
+            "away": "6"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "1"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 4,
+          "away": 6
+        },
+        "header": {
+          "competition": "2ª CATALANA GRUP A",
+          "season": "2026/2027",
+          "venue": "PAVELLO MOLLET",
+          "dateTime": "12/12/2026 - 19:45",
+          "round": "JORNADA 10",
+          "referee1": "VIÑALS COLOMÉ, MARC"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "CONDE MARTINEZ, LEO"
+            },
+            {
+              "role": "Delegat",
+              "name": "TARIEL MOLINA, ANGEL"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "RIBES DUCH, XAVIER"
+            },
+            {
+              "role": "Delegat",
+              "name": "CAPDEVILA BELIO, CRISTINA"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "4-1",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
     }
   }
 }
