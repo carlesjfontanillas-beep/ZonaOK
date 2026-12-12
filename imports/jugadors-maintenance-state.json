@@ -524451,6 +524451,79 @@
         }
       },
       "statsRevision": 4
+    },
+    "4779|148395": {
+      "status": "verified",
+      "fingerprint": "[8,2,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148395\"]",
+      "checkedAt": "2026-12-12T21:57:05.084116+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "8",
+            "away": "2"
+          },
+          "FALTES": {
+            "home": "5",
+            "away": "8"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 5,
+          "away": 8
+        },
+        "header": {
+          "competition": "2ª CATALANA GRUP D",
+          "season": "2026/2027",
+          "venue": "POLIESPORTIU MUNICIPAL DE CALAFELL",
+          "dateTime": "12/12/2026 - 21:00",
+          "round": "JORNADA 10",
+          "referee1": "SERRA GARCIA, JORDI"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "GONZALEZ, GUIDO"
+            },
+            {
+              "role": "Delegat",
+              "name": "RAMBAUDI, ROBERTO"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "POLO QUINTANS, MARC"
+            },
+            {
+              "role": "Delegat",
+              "name": "BRULL ROMERO, JAIME"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "8-2",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
     }
   }
 }

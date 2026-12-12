@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-12T21:54:15Z",
+  "updatedAt": "2026-12-12T21:58:46Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-11T08:25:10Z",
@@ -172719,20 +172719,22 @@
       "venue": "POLIESPORTIU MUNICIPAL DE CALAFELL",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "148395",
+      "leagueId": "4779",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148395",
       "status": "FINAL",
       "round": "",
       "homeScore": 8,
       "awayScore": 2,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-12T21:54:14Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-12T21:57:05.084116+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-12T21:54:14Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-12T21:48:27Z",
-      "lastDirecteAt": "2026-12-12T21:54:14Z"
+      "lastDirecteAt": "2026-12-12T21:54:14Z",
+      "actaCheckedAt": "2026-12-12T21:57:05.084116+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-12-12",
@@ -289889,8 +289891,8 @@
   "stats": {
     "total": 12249,
     "withScores": 7029,
-    "withActaLinks": 6932,
-    "verifiedActes": 6835
+    "withActaLinks": 6933,
+    "verifiedActes": 6836
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",

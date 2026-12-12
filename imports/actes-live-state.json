@@ -4,7 +4,7 @@
     "to": "2026-12-12"
   },
   "windowLeagueChecks": {
-    "4779": "2026-12-12T21:50:03Z",
+    "4779": "2026-12-12T21:56:18Z",
     "4790": "2026-12-12T19:43:26Z",
     "4789": "2026-12-12T18:26:42Z",
     "4814": "2026-12-12T17:44:30Z",
@@ -33,7 +33,7 @@
     "4804": "2026-12-12T18:52:54Z",
     "4806": "2026-12-12T19:08:46Z",
     "4810": "2026-12-12T18:52:49Z",
-    "4775": "2026-12-12T21:50:21Z",
+    "4775": "2026-12-12T21:56:23Z",
     "4780": "2026-12-12T18:53:05Z",
     "4808": "2026-12-12T18:25:38Z",
     "4816": "2026-12-12T17:15:23Z",
@@ -92,29 +92,33 @@
       },
       "total": 548,
       "catalogTotal": 12249,
-      "identified": 290,
+      "identified": 291,
       "actaRequired": 293,
       "nationalScoreOnly": 27,
       "nationalWithScore": 27,
       "nationalMissingScore": 0,
       "allWindowMissingScores": 5,
-      "missingHistoricalIDs": 3,
+      "missingHistoricalIDs": 2,
       "missingHistoricalScores": 0,
       "historical": 293,
       "verified": 287,
       "historicalUnverified": 6,
-      "pendingWithID": 3
+      "pendingWithID": 4
     },
     "legacyIDs": 0,
-    "calendarIDs": 0,
+    "calendarIDs": 1,
     "checks": [
       {
         "league": "4779",
-        "error": "TimeoutError"
+        "ids": 1,
+        "status": "partial-identifiers",
+        "accepted": 249
       },
       {
         "league": "4775",
-        "error": "TimeoutError"
+        "ids": 0,
+        "status": "partial-identifiers",
+        "accepted": 89
       }
     ],
     "untriedLeagues": 0,
@@ -1338,7 +1342,8 @@
     "4781|154216": "2026-12-12T20:37:39.644909+00:00",
     "4781|153452": "2026-12-12T20:43:24.965144+00:00",
     "4786|152014": "2026-12-12T20:57:17.701033+00:00",
-    "4776|147225": "2026-12-12T21:24:37.876918+00:00"
+    "4776|147225": "2026-12-12T21:24:37.876918+00:00",
+    "4779|148395": "2026-12-12T21:57:05.084116+00:00"
   },
   "matchDiagnostics": {
     "4789|152510": {
@@ -12212,6 +12217,15 @@
         "home": 4,
         "away": 2
       }
+    },
+    "4779|148395": {
+      "status": "verified",
+      "reason": null,
+      "checkedAt": "2026-12-12T21:57:05.084116+00:00",
+      "staffSides": {
+        "home": 2,
+        "away": 2
+      }
     }
   },
   "lastActs": {
@@ -12223,18 +12237,18 @@
       },
       "total": 548,
       "catalogTotal": 12249,
-      "identified": 290,
+      "identified": 291,
       "actaRequired": 293,
       "nationalScoreOnly": 27,
       "nationalWithScore": 27,
       "nationalMissingScore": 0,
       "allWindowMissingScores": 5,
-      "missingHistoricalIDs": 3,
+      "missingHistoricalIDs": 2,
       "missingHistoricalScores": 0,
       "historical": 293,
       "verified": 287,
       "historicalUnverified": 6,
-      "pendingWithID": 3
+      "pendingWithID": 4
     },
     "after": {
       "window": {
@@ -12243,26 +12257,42 @@
       },
       "total": 548,
       "catalogTotal": 12249,
-      "identified": 290,
+      "identified": 291,
       "actaRequired": 293,
       "nationalScoreOnly": 27,
       "nationalWithScore": 27,
       "nationalMissingScore": 0,
       "allWindowMissingScores": 5,
-      "missingHistoricalIDs": 3,
+      "missingHistoricalIDs": 2,
       "missingHistoricalScores": 0,
       "historical": 293,
-      "verified": 287,
-      "historicalUnverified": 6,
+      "verified": 288,
+      "historicalUnverified": 5,
       "pendingWithID": 3
     },
-    "selected": 0,
-    "attempted": 0,
-    "verified": 0,
+    "selected": 1,
+    "attempted": 1,
+    "verified": 1,
     "pending": 0,
     "reasons": {},
     "reusedVerified": 0,
-    "matchDiagnostics": {},
+    "matchDiagnostics": {
+      "4779|148395": {
+        "status": "verified",
+        "reason": null,
+        "checkedAt": "2026-12-12T21:57:05.084116+00:00",
+        "staffSides": {
+          "home": 2,
+          "away": 2
+        }
+      }
+    },
+    "freshOfficialScores": {
+      "4779|148395": [
+        8,
+        2
+      ]
+    },
     "deferredSourceActs": [
       "4781|153204",
       "4791|159295",
@@ -12270,59 +12300,59 @@
     ],
     "remainingEligible": 3,
     "coverage": {
-      "verifiedWithAllTrackedFields": 287,
+      "verifiedWithAllTrackedFields": 288,
       "verifiedWithGaps": 0,
       "playerFields": {
         "Núm.": {
-          "present": 4182,
+          "present": 4199,
           "missing": 0
         },
         "P": {
-          "present": 4182,
+          "present": 4199,
           "missing": 0
         },
         "C": {
-          "present": 4182,
+          "present": 4199,
           "missing": 0
         },
         "5i": {
-          "present": 4182,
+          "present": 4199,
           "missing": 0
         },
         "G": {
-          "present": 4182,
+          "present": 4199,
           "missing": 0
         },
         "As": {
-          "present": 4182,
+          "present": 4199,
           "missing": 0
         },
         "PEN": {
-          "present": 4182,
+          "present": 4199,
           "missing": 0
         },
         "FD": {
-          "present": 4182,
+          "present": 4199,
           "missing": 0
         },
         "F→": {
-          "present": 4182,
+          "present": 4199,
           "missing": 0
         },
         "F←": {
-          "present": 4182,
+          "present": 4199,
           "missing": 0
         },
         "TA": {
-          "present": 4182,
+          "present": 4199,
           "missing": 0
         },
         "TB": {
-          "present": 4182,
+          "present": 4199,
           "missing": 0
         },
         "TR": {
-          "present": 4182,
+          "present": 4199,
           "missing": 0
         }
       },
@@ -12393,7 +12423,7 @@
         }
       }
     },
-    "pendingWithoutID": 3,
+    "pendingWithoutID": 2,
     "pendingWithoutIDDetails": [
       {
         "iso": "2026-12-12",
@@ -12405,13 +12435,6 @@
       {
         "iso": "2026-12-12",
         "time": "21:00",
-        "competition": "2ª CATALANA GRUP D",
-        "home": "CLUB PATI CALAFELL",
-        "away": "UEH BARBERÀ"
-      },
-      {
-        "iso": "2026-12-12",
-        "time": "21:00",
         "competition": "NACIONAL CATALANA FEMENINA",
         "home": "ROTOTANK BIGUES I RIELLS",
         "away": "CH CALDES RECAM LÀSER"
@@ -12419,9 +12442,9 @@
     ],
     "readyNext": 0,
     "players": 10003,
-    "appearances": 103055
+    "appearances": 103072
   },
-  "lastActsFinishedAt": "2026-12-12T21:51:13Z",
+  "lastActsFinishedAt": "2026-12-12T21:57:42Z",
   "territorialDiscoveryAt": "2026-12-12T19:29:52Z",
   "territorialCalendarIds": [
     "4817"
