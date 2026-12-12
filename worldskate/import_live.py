@@ -420,8 +420,11 @@ if __name__ == "__main__":
     parser.add_argument("--refresh-agenda", action="store_true")
     parser.add_argument("--recover-pending", action="store_true")
     parser.add_argument("--check-pending", action="store_true")
+    parser.add_argument("--promote-cached-only", action="store_true")
     args = parser.parse_args()
-    if args.check_pending:
+    if args.promote_cached_only:
+        print("WS_CACHED_FINAL_COUNT", promote_cached_finals(datetime.now(timezone.utc)), flush=True)
+    elif args.check_pending:
         rows = [read(ROOT / (name + ".json"))["rows"] for name in ("agenda", "resultats", "directe")]
         print("run=" + str(bool(recovery_targets(*rows, datetime.now(timezone.utc)))).lower())
     else:
