@@ -445,4 +445,55 @@ class TestMissingOfficialIdentityRecovery(unittest.TestCase):
         self.assertEqual(m.base_calendar_identities([old],[self.official],[old]),[])
 
 
+
+class TestUniqueAnonymousReschedule(unittest.TestCase):
+    def setUp(self):
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+        self.now=datetime(2026,12,12,23,30,tzinfo=ZoneInfo('Europe/Madrid'))
+        self.old={**row(mid='',league='',home='CP MONTESQUIU',away='AHC ANDORRA B'),
+                  'iso':'2026-12-12','time':'12:45','competition':'ALEVÍ PLATA 1'}
+        self.official={**self.old,'iso':'2027-01-09','time':'12:30',
+                       'competition':'ALEVÍ PLATA 8','leagueId':'4790'}
+
+    def test_confirmed_unique_pair_can_change_date_without_id_or_score(self):
+        found=m.calendar_anonymous_schedule_changes([self.old],[self.official],
+                                                    [self.old],self.now,'4790')
+        self.assertEqual(len(found),1)
+        self.assertEqual(found[0]['calendarScheduleChange']['proof'],
+                         'unique-official-calendar-pair-no-idp')
+        prev={'schema':'zonaok-partits-total-v1','season':'2026/2027',
+              'matches':[self.old],'sources':{}}
+        got,counts=m.merge_unified(packet('directe',found,at='2026-12-12T22:42:00Z'),prev,'directe')
+        updated=got['matches'][0]
+        self.assertEqual((updated['iso'],updated['time']),('2027-01-09','12:30'))
+        self.assertEqual((updated['leagueId'],updated['matchId']),('',''))
+        self.assertEqual((updated['homeScore'],updated['awayScore']),(None,None))
+        self.assertEqual(updated['agendaScheduleChange']['previousIso'],'2026-12-12')
+        self.assertEqual(counts['updated'],1)
+
+    def test_anonymous_change_requires_unique_pair_and_same_family(self):
+        self.assertEqual(m.calendar_anonymous_schedule_changes([self.old],[self.official],
+                                                               [self.old,dict(self.old)],self.now,'4790'),[])
+        self.assertEqual(m.calendar_anonymous_schedule_changes([self.old],[self.official,self.official],
+                                                               [self.old],self.now,'4790'),[])
+        wrong={**self.official,'competition':'JÚNIOR PLATA 8'}
+        self.assertEqual(m.calendar_anonymous_schedule_changes([self.old],[wrong],
+                                                               [self.old],self.now,'4790'),[])
+        wrong={**self.official,'leagueId':'4789'}
+        self.assertEqual(m.calendar_anonymous_schedule_changes([self.old],[wrong],
+                                                               [self.old],self.now,'4790'),[])
+
+    def test_no_anonymous_change_with_score_or_provisional_schedule(self):
+        scored={**self.old,'homeScore':2,'awayScore':1}
+        self.assertEqual(m.calendar_anonymous_schedule_changes([scored],[self.official],
+                                                               [scored],self.now,'4790'),[])
+        zero={**self.official,'time':'00:00'}
+        self.assertEqual(m.calendar_anonymous_schedule_changes([self.old],[zero],
+                                                               [self.old],self.now,'4790'),[])
+        played={**self.official,'iso':'2026-12-11'}
+        self.assertEqual(m.calendar_anonymous_schedule_changes([self.old],[played],
+                                                               [self.old],self.now,'4790'),[])
+
+
 if __name__=='__main__':unittest.main()
