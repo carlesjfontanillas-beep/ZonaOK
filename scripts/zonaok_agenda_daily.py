@@ -249,12 +249,54 @@ def validate_publication(before,after,packet,report):
     return removed
 
 def write(p,d):Path(p).write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+async def recover_calendar_schedules(ctx,report,old,rows):
+    """Confirm missing/stale HC slots against the official competition calendar."""
+    from zonaok_agenda_dates_review import calendar_check
+    today=datetime.now(MADRID).date()
+    cut=(today-timedelta(days=7)).isoformat()
+    incoming=index(rows,pair,range(len(rows)))
+    existing=index(old,pair,range(len(old)))
+    unresolved=[]
+    for i,a in enumerate(old):
+        if state_competition(a.get('competition')) or clean(a.get('source')).upper() in ('HE','WS') or not recent(a,cut):continue
+        if score_tuple(a) or a.get('actaState')=='available' or FINAL.search(clean(a.get('status'))) or LIVE.search(clean(a.get('status'))):continue
+        candidates=incoming.get(pair(a),[])
+        if len(existing[pair(a)])!=1:continue
+        if len(candidates)==1 and slot(rows[candidates[0]])==slot(a) and a['iso']>today.isoformat():continue
+        if len(candidates)>1:continue
+        unresolved.append((i,'Verify missing or stale Agenda slot',[slot(rows[j]) for j in candidates]))
+    report['dailyCalendarCandidates']=len(unresolved)
+    if not unresolved:return rows
+    accepted, rejected, remaining, unchanged=await calendar_check(ctx,old,[],unresolved,report)
+    report['dailyCalendarUnresolved']=len(remaining)+len(rejected)
+    result=list(rows)
+    by_old=defaultdict(list)
+    for i,b,proof in accepted:by_old[i].append((b,proof))
+    for i,confirmed in by_old.items():
+        a=old[i]
+        if len({slot(b) for b,_ in confirmed})!=1:continue
+        b,proof=confirmed[0]
+        if not no_conflict(a,b):continue
+        candidates=incoming.get(pair(a),[])
+        if len(candidates)>1:continue
+        base=rows[candidates[0]] if candidates else a
+        if score_tuple(base):continue
+        corrected={**base,'iso':b['iso'],'time':b['time']}
+        if clean(b.get('status')):corrected['status']=b['status']
+        if not safe(corrected):continue
+        if candidates:result[candidates[0]]=corrected
+        else:result.append(corrected)
+        report.setdefault('dailyCalendarCorrections',[]).append({'fixture':key(a),'officialSlot':slot(b),'proof':proof})
+    return result
+
 async def collect():
     from playwright.async_api import async_playwright
     doc=load_unified(CANONICAL); report={}
     async with async_playwright() as pw:
         browser,ctx=await chromium_context(pw)
-        try:rows=await capture(ctx,report,doc['matches'])
+        try:
+            rows=await capture(ctx,report,doc['matches'])
+            rows=await recover_calendar_schedules(ctx,report,doc['matches'],rows)
         finally:await ctx.close();await browser.close()
     packet={'kind':'agenda-daily','season':SEASON,'capturedAt':utc_now(),'rows':[r for r in rows if safe(r)],'captureReport':report}
     write('captura-agenda-auto.json',packet);write('diagnostic-agenda-auto.json',report)
