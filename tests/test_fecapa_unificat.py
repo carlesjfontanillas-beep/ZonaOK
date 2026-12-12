@@ -32,6 +32,25 @@ class TestTargetedTerritories(unittest.TestCase):
         self.assertEqual(m.pending_regional_tabs([a],[{**final,'status':'EN JOC'}],now),('BARCELONA',))
 
 
+class TestOverdueScoresAllCategories(unittest.TestCase):
+    def test_calendar_recovery_all_hc_categories(self):
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+        now=datetime(2026,12,12,14,0,tzinfo=ZoneInfo('Europe/Madrid'))
+        a={**row(),'iso':'2026-12-12','time':'11:00','competition':'INFANTIL PLATA 7'}
+        b={**a,'matchId':'151002','competition':'OK LIGA'}
+        self.assertEqual(m.base_calendar_targets([a,b],now,days=0,all_categories=True),{'4789':[a]})
+        self.assertEqual(m.base_calendar_targets([a],now,days=0),{})
+        self.assertEqual(m.base_calendar_targets([{**a,'homeScore':2,'awayScore':1}],now,days=0,all_categories=True),{})
+    def test_scoreboard_accepts_full_three_hours(self):
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+        now=datetime(2026,12,12,14,0,tzinfo=ZoneInfo('Europe/Madrid'))
+        a={**row(),'iso':'2026-12-12','time':'11:00','status':'FINAL','homeScore':2,'awayScore':1}
+        self.assertTrue(m.urgent_scoreboard_row(a,now))
+        self.assertFalse(m.urgent_scoreboard_row({**a,'time':'10:59'},now))
+
+
 class TestDirecteAccess(unittest.TestCase):
     def test_denial_of_essential_script_stops_capture(self):
         diagnostic={'networkEvidence':[{'kind':'http','status':403,'resource':'script',
