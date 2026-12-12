@@ -182,6 +182,48 @@ async def run(refresh=False, recovery=False):
         browser = await p.webkit.launch()
         context = await browser.new_context(viewport={"width": 1360, "height": 980}, locale="en-GB")
         limiter = asyncio.Semaphore(4)
+        # Read the official global scoreboard once per cycle, independently
+        # of the match-detail identifier. Only exact unique crest/name,
+        # competition and scheduled-time matches are accepted.
+        if not (refresh or recovery):
+            from bootstrap import BASE
+            from push_production import COMPETITIONS
+            from lectors import incident_norm
+            from urllib.parse import urlsplit
+            def badge(v):
+                u=urlsplit(v or "")
+                p=re.sub(r"/+","/",u.path)
+                return p if u.scheme=="https" and u.hostname=="sidgad.cloud" and re.fullmatch(r"/worldskate/images/logos_clubes/[A-Za-z0-9_-]+\.(?:png|gif|jpe?g|webp|svg)",p,re.I) else ""
+            def same(a,b):
+                return (a.get("iso"),a.get("time"))==(b.get("iso"),b.get("time")) and incident_norm(a.get("competition",""))==incident_norm(COMPETITIONS.get(str(b.get("leagueId")),"")) and all(
+                    (badge(a.get(side+"Logo")) and badge(a.get(side+"Logo"))==badge(b.get(side+"Logo"))) or incident_norm(a.get(side,""))==incident_norm(b.get(side,"")) for side in ("home","away"))
+            page=await context.new_page()
+            try:
+                resp=await page.goto(BASE,wait_until="domcontentloaded",timeout=20000)
+                if resp and resp.status<400:
+                    await page.wait_for_selector("#sidgad-seccion-partidos .sidgad-partido-fila",timeout=10000)
+                    packet=await page.evaluate(JS_DIRECTE,"")
+                    if not packet.get("errors"):
+                        for key,fixture in active.items():
+                            found=[x for x in packet["rows"] if same(x,fixture)]
+                            if len(found)!=1 or sum(same(found[0],x) for x in agenda)!=1:
+                                continue
+                            item=found[0]
+                            if not all(type(item.get(k)) is int and item[k]>=0 for k in ("homeScore","awayScore")):
+                                continue
+                            if not (LIVE.fullmatch(str(item.get("status","")).upper()) or item.get("status")=="EN JOC"):
+                                continue
+                            if key in results or live.get(key,{}).get("status")=="FINAL":
+                                continue
+                            if item.get("leagueId") and str(item["leagueId"])!=str(fixture["leagueId"]):
+                                continue
+                            live[key]=dict(fixture,homeScore=item["homeScore"],awayScore=item["awayScore"],status="EN JOC",scoreSource="WSE",scoreUpdatedAt=now.isoformat())
+                            counts["sidebar_scores"]+=1
+            except Exception as exc:
+                print("WS homepage scoreboard",type(exc).__name__,flush=True)
+            finally:
+                await page.close()
+
 
         async def fetch(league, kind, match=None):
             async with limiter:
@@ -268,7 +310,7 @@ async def run(refresh=False, recovery=False):
         await browser.close()
 
     print("WS live", dict(counts), "in window", len(active), flush=True)
-    if counts["verified"]:
+    if counts["verified"] or counts["sidebar_scores"]:
         save("directe", list(live.values()), now)
         save("incidencies-directe", list(incidents.values()), now)
     if counts["calendar_errors"] or counts["match_errors"]:
