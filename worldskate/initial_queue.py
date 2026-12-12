@@ -133,6 +133,13 @@ def pending_tasks(state, tasks):
                     current[key]["attempts"] = LIMIT_ATTEMPTS-1
             except (ValueError,TypeError):
                 pass
+        # Reopen exhausted profiles once for the new official statistics reader.
+        revision = "stats-overlay-v1"
+        if task["kind"] == "profile":
+            if old.get("profileReaderRevision") != revision:
+                current[key].update(attempts=0,lastError="",profileReaderRevision=revision)
+            else:
+                current[key]["profileReaderRevision"] = revision
         if old.get("priorityRetryDate"):
             current[key]["priorityRetryDate"] = old["priorityRetryDate"]
         # The user prefers reconstructing incomplete 342 rosters from official acts.
