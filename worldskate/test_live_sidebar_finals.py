@@ -6,9 +6,9 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from import_live import recovery_targets, retain_recent_final, sidebar_score
+from import_live import promote_cached_finals, recovery_targets, retain_recent_final, sidebar_score
 from initial_queue import reuse_verified_final
-from push_production import exact
+from push_production import exact, has_unconsolidated_final
 
 
 class SidebarFinalTests(unittest.TestCase):
@@ -98,6 +98,27 @@ class SidebarFinalTests(unittest.TestCase):
             self.assertTrue(reuse_verified_final({"league": "342", "id": "3540"}))
             doc = json.loads(Path(folder, "resultats.json").read_text(encoding="utf-8"))
             self.assertEqual(len(doc["rows"]), 2)
+
+    def test_completed_live_card_consolidates_without_browser(self):
+        fixture = dict(self.fixture, matchId="3540")
+        final = dict(
+            sidebar_score({"status": "FINAL", "homeScore": 5, "awayScore": 4},
+                          fixture, self.at),
+            actaUrl="https://www.wse.sidgad.com/?liga=342&vista=calendar&partido=3540",
+        )
+        with TemporaryDirectory() as folder, patch("initial_queue.ROOT", Path(folder)), patch("import_live.ROOT", Path(folder)):
+            for name, rows in (("agenda", [fixture]), ("directe", [final]), ("resultats", [])):
+                Path(folder, name + ".json").write_text(json.dumps({
+                    "source": "WSE", "federation": "WS",
+                    "capturedAt": self.at.isoformat(), "rows": rows,
+                }), encoding="utf-8")
+            self.assertTrue(has_unconsolidated_final([fixture], [], [final], self.at))
+            self.assertEqual(promote_cached_finals(self.at), 1)
+            rows = json.loads(Path(folder, "resultats.json").read_text(encoding="utf-8"))["rows"]
+            self.assertEqual(len(rows), 1)
+            self.assertEqual(rows[0]["matchId"], "3540")
+            self.assertFalse(has_unconsolidated_final([fixture], rows, [final], self.at))
+            self.assertEqual(promote_cached_finals(self.at), 0)
 
 if __name__ == "__main__":
     unittest.main()
