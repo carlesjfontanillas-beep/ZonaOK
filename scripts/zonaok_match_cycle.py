@@ -132,9 +132,9 @@ def hc_capture_due(fixtures, now):
             scoreboard |= due
             incidents |= due
         else:
-            # Ordinary HC: check final results from 60 minutes after kickoff.
+            # Ordinary HC: check final results from 45 minutes after kickoff.
             # Start notifications remain independent of official capture.
-            scoreboard |= timedelta(minutes=60) <= elapsed < timedelta(hours=3)
+            scoreboard |= timedelta(minutes=45) <= elapsed < timedelta(hours=3)
     return scoreboard, incidents
 
 
