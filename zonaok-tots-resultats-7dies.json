@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-12T10:52:41Z",
+  "publishedAt": "2026-12-12T11:00:08Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "resultats-7dies",
   "agendaCount": 12251,
@@ -6967,16 +6967,16 @@
       "venue": "PAVELLÓ DANI PEDROSA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "156298",
+      "leagueId": "4814",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4814&vista=calendar&partido=156298",
       "status": "FINAL",
       "round": "",
       "homeScore": 4,
       "awayScore": 0,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-12T10:39:45Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-12T10:56:07.027968+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-12T10:39:45Z",
       "lastAgendaAt": "2026-12-02T06:29:29Z",
       "agendaScheduleChange": {
@@ -6986,7 +6986,9 @@
         "proof": "unique-season-pair"
       },
       "finalDetectedAt": "2026-12-12T10:31:28Z",
-      "lastDirecteAt": "2026-12-12T10:39:45Z"
+      "lastDirecteAt": "2026-12-12T10:39:45Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-12T10:56:07.027968+00:00"
     },
     {
       "iso": "2026-12-12",

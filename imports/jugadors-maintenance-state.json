@@ -499900,10 +499900,10 @@
     "4781|153204": {
       "status": "pending",
       "fingerprint": "[10,0,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153204\"]",
-      "checkedAt": "2026-12-12T10:50:35.173482+00:00",
+      "checkedAt": "2026-12-12T10:56:07.028033+00:00",
       "statsAttemptRevision": 4,
       "partial": false,
-      "incompleteReason": "TimeoutError"
+      "incompleteReason": "summary_empty"
     },
     "5045|163687": {
       "status": "verified",
@@ -504651,6 +504651,79 @@
           {
             "period": "TOTAL",
             "score": "0-2",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4814|156298": {
+      "status": "verified",
+      "fingerprint": "[4,0,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4814&vista=calendar&partido=156298\"]",
+      "checkedAt": "2026-12-12T10:56:07.027968+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "4",
+            "away": "0"
+          },
+          "FALTES": {
+            "home": "1",
+            "away": "2"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 1,
+          "away": 2
+        },
+        "header": {
+          "competition": "BCN PREBENJAMI PLATA 2",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ DANI PEDROSA",
+          "dateTime": "12/12/2026 - 10:15",
+          "round": "JORNADA 10",
+          "referee1": "ROJO PEREZ, SERGI"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "CARRILLO ROCA, CARLES"
+            },
+            {
+              "role": "Delegat",
+              "name": "ROS ORTEGA, CRISTIAN"
+            }
+          ],
+          "away": [
+            {
+              "role": "Delegat",
+              "name": "MARRUGAT TORNE, RAIMON"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "VAZQUEZ ESCRIBA, LUCIA"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "4-0",
             "fouls": "0-0"
           }
         ],
