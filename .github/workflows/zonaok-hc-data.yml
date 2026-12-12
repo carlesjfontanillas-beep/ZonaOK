@@ -1,5 +1,7 @@
 name: "ZonaOK - HC Dades"
 on:
+  schedule:
+    - cron: '37 * * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -11,7 +13,7 @@ jobs:
   actes:
     uses: ./.github/workflows/zonaok-actes-live.yml
     with:
-      match_cycle_only: true
+      match_cycle_only: ${{ github.event_name != 'schedule' }}
   classificacions:
     uses: ./.github/workflows/zonaok-classificacions-auto.yml
     with:
