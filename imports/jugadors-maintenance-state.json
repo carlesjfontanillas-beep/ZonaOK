@@ -524370,6 +524370,87 @@
         }
       },
       "statsRevision": 4
+    },
+    "4776|147225": {
+      "status": "verified",
+      "fingerprint": "[2,1,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4776&vista=calendar&partido=147225\"]",
+      "checkedAt": "2026-12-12T21:24:37.876918+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "2",
+            "away": "1"
+          },
+          "FALTES": {
+            "home": "9",
+            "away": "8"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "1"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 9,
+          "away": 8
+        },
+        "header": {
+          "competition": "1ª CATALANA GRUP B",
+          "season": "2026/2027",
+          "venue": "PAVELLO CP MONJOS",
+          "dateTime": "12/12/2026 - 19:45",
+          "round": "JORNADA 13",
+          "referee1": "BIFET PLOBINS, CARLOS JOSÉ"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "VÁZQUEZ MARCHÁN, JOAQUIM"
+            },
+            {
+              "role": "2n entrenador",
+              "name": "RODERO ROIG, JOSEP MANEL"
+            },
+            {
+              "role": "Delegat",
+              "name": "QUEROL SERRA, RAIMON"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "LLOPART ROVIRA, XAVIER"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "GALBAS GUIXE, LLUIS"
+            },
+            {
+              "role": "Delegat",
+              "name": "BUXADÉ ANTONIO, CRISTINA"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "2-1",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
     }
   }
 }
