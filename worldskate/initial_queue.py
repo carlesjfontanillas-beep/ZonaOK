@@ -94,6 +94,11 @@ def deferred_until(task, agenda, today):
     first = min(r["iso"] for r in rows)
     return first if first > today else None
 
+def priority_league(today=None):
+    today = today or datetime.now(ZoneInfo("Europe/Madrid")).date().isoformat()
+    # User-requested match-day priority: expires automatically after 12 Dec.
+    return "342" if today == "2026-12-12" else None
+
 def pending_tasks(state, tasks):
     pending = state.setdefault("pending", {})
     current = {}
@@ -107,6 +112,15 @@ def pending_tasks(state, tasks):
                         "lastError":old.get("lastError","")}
         if old.get("lastAttemptAt"):
             current[key]["lastAttemptAt"] = old["lastAttemptAt"]
+        if old.get("priorityRetryDate"):
+            current[key]["priorityRetryDate"] = old["priorityRetryDate"]
+        # One bounded extra attempt for the two previously exhausted rosters.
+        # The marker survives subsequent queue rebuilds, so this cannot loop.
+        if (task["league"] == priority_league(today) and task["kind"] == "roster"
+                and current[key]["attempts"] >= LIMIT_ATTEMPTS
+                and old.get("priorityRetryDate") != today):
+            current[key].update(attempts=0, priorityRetryDate=today)
+
         if until:
             current[key].update(status="not-yet-available", deferredUntil=until, attempts=0, lastError="")
         elif old.get("deferredUntil"):
@@ -114,8 +128,13 @@ def pending_tasks(state, tasks):
     state["pending"] = current
     return [t for t in current.values() if t["attempts"] < LIMIT_ATTEMPTS and not t.get("deferredUntil")]
 
-def select_block(todo, pending, limit):
+def select_block(todo, pending, limit, priority=None):
     """Fair round-robin across leagues, limiting a repeatedly empty source."""
+    preferred = [t for t in todo if t["league"] == priority]
+    if preferred:
+        # Finish eligible match-day work before using slots for other leagues.
+        # Prefer first attempts, then retries, preserving discovery order.
+        return sorted(preferred,key=lambda t:t["attempts"])[:limit]
     failures = Counter(t["league"] for t in pending.values()
                        if t.get("lastError") == "Incomplete or unstable source" and t.get("attempts",0)>0)
     groups = defaultdict(deque)
@@ -183,7 +202,7 @@ async def run(limit):
         try:
             es = await browser.new_context(viewport={"width":1360,"height":980},locale="es-ES")
             en = await browser.new_context(viewport={"width":1360,"height":980},locale="en-GB")
-            selected = select_block(todo,state["pending"],limit)
+            selected = select_block(todo,state["pending"],limit,priority=priority_league())
             print("WS_QUEUE_BLOCK",json.dumps(Counter(t["league"] for t in selected)),flush=True)
             for task in selected:
                 key = task_key(task["kind"],task["league"],task["id"])
