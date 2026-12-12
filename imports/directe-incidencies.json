@@ -1,9 +1,9 @@
 {
   "new": 0,
-  "updated": 7,
+  "updated": 1,
   "unmatched": 4,
   "ambiguousOrInvalid": 0,
-  "unchanged": 63,
+  "unchanged": 70,
   "unmatchedDetails": [
     {
       "reason": "no_unique_fixture",
@@ -19,7 +19,7 @@
         "awayLogo": "",
         "leagueId": "",
         "matchId": "",
-        "status": "PERIOD 2"
+        "status": "EN JOC"
       },
       "sameTimeCandidates": [
         {
@@ -55,8 +55,8 @@
           "competition": "BENJAMÍ PLATA GIRONA FASE1 GRUP B",
           "home": "CH PALAFRUGELL D",
           "away": "OXFORD HC SALT A",
-          "leagueId": "",
-          "matchId": ""
+          "leagueId": "4823",
+          "matchId": "161741"
         },
         {
           "iso": "2026-12-12",
@@ -100,8 +100,8 @@
           "competition": "JUVENIL PLATA 3",
           "home": "ROTOTANK BIGUES I RIELLS",
           "away": "FENIE ENERGIA CERDANYOLA CCH C",
-          "leagueId": "",
-          "matchId": ""
+          "leagueId": "4785",
+          "matchId": "150575"
         },
         {
           "iso": "2026-12-12",
@@ -137,7 +137,7 @@
         "awayLogo": "",
         "leagueId": "",
         "matchId": "",
-        "status": "PERIOD 2"
+        "status": "EN JOC"
       },
       "sameTimeCandidates": [
         {
@@ -164,8 +164,8 @@
           "competition": "BCN PREBENJAMI BRONZE 1",
           "home": "HOQUEI PATINS TONA B",
           "away": "CHP SANT FELIU B",
-          "leagueId": "",
-          "matchId": ""
+          "leagueId": "4815",
+          "matchId": "156620"
         }
       ]
     },
@@ -178,12 +178,12 @@
         "home": "ACO",
         "away": "REUS",
         "homeScore": 1,
-        "awayScore": 1,
+        "awayScore": 2,
         "homeLogo": "",
         "awayLogo": "",
         "leagueId": "",
         "matchId": "",
-        "status": "PERIOD 2"
+        "status": "EN JOC"
       },
       "sameTimeCandidates": [
         {
@@ -192,8 +192,8 @@
           "competition": "1ª CATALANA FEMENINA GRUP B",
           "home": "CP VILANOVA LA DAURADA",
           "away": "CH MATARÓ",
-          "leagueId": "",
-          "matchId": ""
+          "leagueId": "4778",
+          "matchId": "147663"
         },
         {
           "iso": "2026-12-12",
@@ -246,8 +246,8 @@
           "competition": "JUVENIL OR 6",
           "home": "AHC ANDORRA",
           "away": "IGUALADA HC A",
-          "leagueId": "",
-          "matchId": ""
+          "leagueId": "4784",
+          "matchId": "151622"
         },
         {
           "iso": "2026-12-12",
@@ -283,7 +283,7 @@
         "awayLogo": "",
         "leagueId": "",
         "matchId": "",
-        "status": "PERIOD 1"
+        "status": "EN JOC"
       },
       "sameTimeCandidates": [
         {
@@ -399,6 +399,6 @@
   ],
   "stateRegistered": 0,
   "stateRegistrationDetails": [],
-  "legacyActes": 6834,
-  "resultsLast7Days": 438
+  "legacyActes": 6840,
+  "resultsLast7Days": 439
 }
