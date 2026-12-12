@@ -168,7 +168,10 @@ def main():
                                              ("agenda", "resultats", "directe", "incidencies-directe"))
         active = window(agenda["rows"], now)
         if args.gate:
-            print("run=" + str(bool(active)).lower())
+            finals = {exact(r) for r in results["rows"] + live["rows"]
+                      if r.get("status") == "FINAL" and r.get("scoreSource") == "WSE"}
+            due = any(kickoff(r) <= now + timedelta(minutes=15) and exact(r) not in finals for r in active)
+            print("run=" + str(due).lower())
             return
         prior = read(args.previous_agenda)["rows"] if args.previous_agenda else None
         rows = collect(agenda["rows"], results["rows"], live["rows"], incidents["rows"], now, prior,
