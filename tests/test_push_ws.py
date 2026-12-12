@@ -59,13 +59,15 @@ class WorldSkatePushTests(unittest.TestCase):
         report = {"http": 503, "response": {"wsResults": dict(zip(
             ids, ("accepted", "duplicate", "pending", "unmatched")))}}
         ack, blocked = ws_outcomes(report, ids)
-        self.assertEqual(ack, set(ids[:2]))
-        self.assertEqual(blocked, {ids[3]: "no_matching_subscription"})
+        self.assertEqual(ack, {ids[0], ids[1], ids[3]})
+        self.assertEqual(blocked, {})
+        self.assertNotIn(ids[2], ack)  # Actual pending delivery must still retry.
         state = blank("ws-events")
-        add_records(state, {ids[0]: row}, START.isoformat())
+        add_records(state, {ids[0]: row, ids[3]: dict(row, eventId=ids[3])}, START.isoformat())
         resolve(state, ack, blocked, START.isoformat())
         add_records(state, {ids[0]: row}, START.isoformat())
         self.assertEqual(state["items"][ids[0]]["status"], "done")
+        self.assertEqual(state["items"][ids[3]]["status"], "done")
         fresh = blank("ws-events")
         add_records(fresh, {ids[0]: row}, (START + timedelta(hours=3)).isoformat())
         self.assertEqual(fresh["items"][ids[0]]["status"], "expired")
