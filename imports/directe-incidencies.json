@@ -1,9 +1,9 @@
 {
   "new": 0,
-  "updated": 3,
-  "unmatched": 3,
+  "updated": 4,
+  "unmatched": 4,
   "ambiguousOrInvalid": 0,
-  "unchanged": 46,
+  "unchanged": 41,
   "unmatchedDetails": [
     {
       "reason": "no_unique_fixture",
@@ -19,7 +19,7 @@
         "awayLogo": "",
         "leagueId": "",
         "matchId": "",
-        "status": "EN JOC"
+        "status": "PERIOD 2"
       },
       "sameTimeCandidates": [
         {
@@ -109,8 +109,8 @@
           "competition": "TARRAGONA PREBENJAMI PLATA",
           "home": "CEH OLÍMPIC REUS E",
           "away": "CP RIUDOMS B",
-          "leagueId": "",
-          "matchId": ""
+          "leagueId": "4820",
+          "matchId": "161247"
         }
       ]
     },
@@ -128,7 +128,7 @@
         "awayLogo": "",
         "leagueId": "",
         "matchId": "",
-        "status": "EN JOC"
+        "status": "PERIOD 1"
       },
       "sameTimeCandidates": [
         {
@@ -150,13 +150,13 @@
         "competition": "OK LIGA PLATA SUR",
         "home": "CHM",
         "away": "CPA",
-        "homeScore": 0,
+        "homeScore": 1,
         "awayScore": 0,
         "homeLogo": "",
         "awayLogo": "",
         "leagueId": "",
         "matchId": "",
-        "status": "EN JOC"
+        "status": "PERIOD 1"
       },
       "sameTimeCandidates": [
         {
@@ -183,8 +183,8 @@
           "competition": "BENJAMÍ PLATA GIRONA FASE1 GRUP B",
           "home": "CH OLOT D",
           "away": "CP JONQUERENC",
-          "leagueId": "",
-          "matchId": ""
+          "leagueId": "4823",
+          "matchId": "161740"
         },
         {
           "iso": "2026-12-12",
@@ -255,6 +255,52 @@
           "competition": "TARRAGONA PREBENJAMI OR",
           "home": "CLUB HOQUEI VILA-SECA B",
           "away": "CLUB D'ESPORTS VENDRELL A",
+          "leagueId": "4819",
+          "matchId": "161294"
+        }
+      ]
+    },
+    {
+      "reason": "no_unique_fixture",
+      "fecapa": {
+        "iso": "2026-12-12",
+        "time": "16:45",
+        "competition": "OK LIGA PLATA SUR",
+        "home": "HCSJ",
+        "away": "SHA",
+        "homeScore": 0,
+        "awayScore": 0,
+        "homeLogo": "",
+        "awayLogo": "",
+        "leagueId": "",
+        "matchId": "",
+        "status": "PERIOD 1"
+      },
+      "sameTimeCandidates": [
+        {
+          "iso": "2026-12-12",
+          "time": "16:45",
+          "competition": "3ª CATALANA GRUP C",
+          "home": "SE LA SALLE BONANOVA B",
+          "away": "INNOAESTHETICS HC SANT JUST A",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-12-12",
+          "time": "16:45",
+          "competition": "ALEVÍ PLATA 2",
+          "home": "CEH OLÍMPIC REUS A",
+          "away": "RIBES CP",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-12-12",
+          "time": "16:45",
+          "competition": "BCN PREBENJAMI BRONZE 1",
+          "home": "HOQUEI PATINS TONA B",
+          "away": "CHP SANT FELIU B",
           "leagueId": "",
           "matchId": ""
         }
@@ -263,6 +309,6 @@
   ],
   "stateRegistered": 0,
   "stateRegistrationDetails": [],
-  "legacyActes": 6798,
-  "resultsLast7Days": 397
+  "legacyActes": 6801,
+  "resultsLast7Days": 401
 }
