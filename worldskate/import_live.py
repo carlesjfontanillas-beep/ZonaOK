@@ -216,6 +216,7 @@ async def run(refresh=False, recovery=False):
     incidents = {exact(r["fixture"]): r for r in read(ROOT / "incidencies-directe.json")["rows"]
                  if refresh or recovery or exact(r["fixture"]) in active}
     counts = Counter()
+    verified_final_ids = set()
 
     async with async_playwright() as p:
         browser = await p.webkit.launch()
@@ -334,6 +335,8 @@ async def run(refresh=False, recovery=False):
                 if (refresh or recovery) and row.get("status") != "FINAL":
                     return
                 live[key] = row
+                if row.get("status") == "FINAL":
+                    verified_final_ids.add((league, mid))
                 # Preserve the first observation and all previously captured events.
                 old = {e["eventId"]: e for e in incidents.get(key, {}).get("incidents", [])}
                 for item in events:
@@ -356,10 +359,25 @@ async def run(refresh=False, recovery=False):
             await asyncio.gather(*(match(f) for f in fixtures))
         await browser.close()
 
-    print("WS live", dict(counts), "in window", len(active), flush=True)
     if counts["verified"] or counts["sidebar_scores"]:
         save("directe", list(live.values()), now)
         save("incidencies-directe", list(incidents.values()), now)
+    # A final already verified against the unique official match card can be
+    # consolidated immediately, without a second browser capture in WS Dades.
+    # The existing identity-checked, idempotent merger preserves all old finals.
+    if verified_final_ids:
+        from initial_queue import reuse_verified_final
+        for league, mid in sorted(verified_final_ids):
+            try:
+                if reuse_verified_final({"league": league, "id": mid}):
+                    counts["results_consolidated"] += 1
+                else:
+                    counts["results_pending"] += 1
+            except Exception as exc:
+                counts["results_pending"] += 1
+                print("WS result consolidation pending", league, mid,
+                      type(exc).__name__, str(exc)[:160], flush=True)
+    print("WS live", dict(counts), "in window", len(active), flush=True)
     if counts["calendar_errors"] or counts["match_errors"]:
         raise SystemExit(1)
 
