@@ -4,6 +4,9 @@
 const int=x=>Number.isInteger(x)&&x>=0,fmt=x=>int(x)?String(x):'',str=x=>typeof x==='string'?x.trim():'';
 const normName=x=>str(x).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,' ').trim().toUpperCase();
 function identity(url){try{const u=new URL(url);if(u.protocol!=='https:'||!['www.hoqueipatins.fecapa.cat','hoqueipatins.fecapa.cat'].includes(u.hostname)||u.username||u.password||u.port)return null;const l=u.searchParams.get('liga'),m=u.searchParams.get('partido');return /^\d{3,10}$/.test(l||'')&&/^\d{3,10}$/.test(m||'')?{leagueId:l,matchId:m,key:l+'|'+m,url:u.href}:null}catch{return null}}
+// Confirmed user-reported source discrepancy: do not show a stale roster until
+// a full official acta snapshot is newer than the discrepancy report.
+const reportedActaConflicts=Object.freeze({'4789|152687':'2026-12-12T20:15:00Z'});
 function matchData(id,row,catalog,master,state){
  const matches=(catalog?.matches||[]).filter(r=>{const linked=identity(r.actaUrl);return linked?linked.key===id.key:String(r.leagueId||r.league)===id.leagueId&&String(r.matchId||r.id)===id.matchId});
  const fixture=matches.length===1?{...row,...matches[0]}:row;
@@ -14,7 +17,15 @@ function matchData(id,row,catalog,master,state){
  }
  for(const side of Object.values(sides))side.sort((a,b)=>(a.shirtNumber??999)-(b.shirtNumber??999)||a.name.localeCompare(b.name,'ca'));
  const entry=state?.matches?.[id.key],details=entry?.details?.source==='FECAPA'?entry.details:{};
- return {fixture,sides,details};
+ const reportedAt=Date.parse(reportedActaConflicts[id.key]||'');
+ let integrityPending=false;
+ if(Number.isFinite(reportedAt)){
+  const appearances=[...sides.home,...sides.away];
+  const fresh=entry?.status==='verified'&&Date.parse(entry.checkedAt)>reportedAt&&appearances.length>0&&
+   appearances.every(a=>str(a.actaName)&&Date.parse(a.checkedAt)>reportedAt);
+  if(!fresh){sides.home.length=0;sides.away.length=0;integrityPending=true}
+ }
+ return {fixture,sides,details,integrityPending};
 }
 function heIdentity(row){
  const leagueId=String(row.leagueId||row.league||'').replace(/^HE:/,''),matchId=String(row.officialMatchId||row.matchId||'').replace(/^HE:/,'');
@@ -102,7 +113,8 @@ function open(row,url,initialTab='Resum'){
    if(!isWS&&root.ZonaOKPrediction&&int(f.homeScore)&&int(f.awayScore)&&f.iso){content.append(button('▥ Comparar amb estimació prèvia',()=>root.ZonaOKPrediction.show(f,true),'zok-pred-retro'));}
    if(details.periods?.some(p=>p.period.toLowerCase()!=='total'&&p.score))addFacts(content,'Parcials',details.periods.filter(p=>p.period.toLowerCase()!=='total').map(p=>['Període '+p.period,p.score]));
   }else if(current==='Jugadors'){
-   for(const side of ['home','away']){
+   if(model.integrityPending){content.append(el('p','zok-af-muted','Acta en revisió: s’ha detectat una discrepància amb FECAPA. Es mostraran els jugadors i golejadors quan la nova captura oficial estigui verificada. Mentrestant, consulta Acta FECAPA.'));}
+   else for(const side of ['home','away']){
     content.append(el('h3','',side==='home'?home:away));
     if(!sides[side].length){content.append(el('p','zok-af-muted','Encara no hi ha alineació importada.'));continue}
     const t=el('table','zok-af-table'),head=el('tr');const extra=[['assists','As'],['penalties','PEN'],['directFreeHits','FD'],['foulsCommitted','F→'],['foulsReceived','F←']].filter(([k])=>sides[side].some(a=>int(a.stats?.[k])));for(const k of ['D.','Cat.','Jugador','G',...Object.keys(colors),...extra.map(x=>x[1])]){const th=el('th');if(colors[k])th.append(icon(k));else th.textContent=k;head.append(th)}const thead=el('thead');thead.append(head);t.append(thead);const tb=el('tbody');
