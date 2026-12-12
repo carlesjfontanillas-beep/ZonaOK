@@ -515095,6 +515095,79 @@
         }
       },
       "statsRevision": 4
+    },
+    "4780|155156": {
+      "status": "verified",
+      "fingerprint": "[1,6,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4780&vista=calendar&partido=155156\"]",
+      "checkedAt": "2026-12-12T16:07:21.554671+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "1",
+            "away": "6"
+          },
+          "FALTES": {
+            "home": "13",
+            "away": "7"
+          },
+          "TARGETES BLAVES": {
+            "home": "1",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 13,
+          "away": 7
+        },
+        "header": {
+          "competition": "2ª CATALANA FEMENINA GRUP B",
+          "season": "2026/2027",
+          "venue": "ZONA ESPORTIVA MUNICIPAL MARIA REVERTER",
+          "dateTime": "12/12/2026 - 15:30",
+          "round": "JORNADA 10",
+          "referee1": "ROJO PEREZ, SERGI"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "CUBELES LOPEZ, OSCAR"
+            },
+            {
+              "role": "Delegat",
+              "name": "VILA GARCIA, MARIA DOLORES"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "ESTEVE TEIXIDOR, MARC"
+            },
+            {
+              "role": "Delegat",
+              "name": "PARDO RUBIO, XAVI"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "1-6",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
     }
   }
 }

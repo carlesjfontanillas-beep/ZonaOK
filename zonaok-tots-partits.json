@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-12T16:05:55Z",
+  "updatedAt": "2026-12-12T16:08:31Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-11T08:25:10Z",
@@ -168632,20 +168632,22 @@
       "venue": "ZONA ESPORTIVA MUNICIPAL MARIA REVERTER",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "155156",
+      "leagueId": "4780",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4780&vista=calendar&partido=155156",
       "status": "FINAL",
       "round": "",
       "homeScore": 1,
       "awayScore": 6,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-12T16:05:54Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-12T16:07:21.554671+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-12T16:05:54Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-12T16:05:54Z",
-      "lastDirecteAt": "2026-12-12T16:05:54Z"
+      "lastDirecteAt": "2026-12-12T16:05:54Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-12T16:07:21.554671+00:00"
     },
     {
       "iso": "2026-12-12",
@@ -289039,8 +289041,8 @@
   "stats": {
     "total": 12238,
     "withScores": 6892,
-    "withActaLinks": 6808,
-    "verifiedActes": 6713
+    "withActaLinks": 6809,
+    "verifiedActes": 6714
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
