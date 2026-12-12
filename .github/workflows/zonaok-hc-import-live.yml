@@ -3,6 +3,7 @@ run-name: "ZonaOK - HC Import Live · ${{ (github.event_name == 'schedule' || gi
 on:
   schedule:
     - cron: '3,8,13,18,23,28,33,38,43,48,53,58 * * * *'
+    - cron: '27 * * * *'
   push:
     branches: [main]
     paths:
@@ -40,6 +41,7 @@ jobs:
       PYTHONPATH: scripts
       ZONAOK_BROWSER: webkit
       ZONAOK_URGENT_LIVE: ${{ (github.event_name == 'schedule' || github.event_name == 'push' || inputs.match_cycle_only || inputs.mode == 'tick') && '1' || '0' }}
+      ZONAOK_HOURLY_RECOVERY: ${{ github.event.schedule == '27 * * * *' && '1' || '0' }}
       GH_TOKEN: ${{ github.token }}
     steps:
       - name: Marcar l’inici del bloc d’importació
@@ -56,7 +58,20 @@ jobs:
         env:
           MATCH_CYCLE_ONLY: ${{ github.event_name == 'schedule' || github.event_name == 'push' || inputs.match_cycle_only || false }}
         run: |
-          if [[ "$MATCH_CYCLE_ONLY" == true ]]; then
+          if [[ "$ZONAOK_HOURLY_RECOVERY" == 1 ]]; then
+            export ZONAOK_URGENT_LIVE=0
+            echo "ZONAOK_URGENT_LIVE=0" >> "$GITHUB_ENV"
+            python - <<'PY'
+          import json,os
+          from datetime import datetime,timezone
+          from zonaok_fecapa_unificat import base_calendar_targets
+          rows=json.load(open('zonaok-tots-partits.json'))['matches']
+          standings=json.load(open('zonaok-classificacions.json'))
+          missing=base_calendar_targets(rows,datetime.now(timezone.utc),standings,days=1,all_categories=True)
+          print("HC recuperació horària:",sum(map(len,missing.values())))
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:print('run='+str(bool(missing)).lower(),file=f)
+          PY
+          elif [[ "$MATCH_CYCLE_ONLY" == true ]]; then
             args=(window --sport hc --capture-only)
             if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then args+=(--scheduled-fallback); fi
             python scripts/zonaok_match_cycle.py "${args[@]}"
