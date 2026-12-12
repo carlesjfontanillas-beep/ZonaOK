@@ -1,9 +1,9 @@
 {
   "new": 0,
-  "updated": 4,
+  "updated": 1,
   "unmatched": 1,
   "ambiguousOrInvalid": 0,
-  "unchanged": 41,
+  "unchanged": 45,
   "unmatchedDetails": [
     {
       "reason": "no_unique_fixture",
@@ -13,13 +13,13 @@
         "competition": "OK LIGA IBERDROLA",
         "home": "CCH",
         "away": "BHC",
-        "homeScore": 1,
+        "homeScore": 2,
         "awayScore": 2,
         "homeLogo": "",
         "awayLogo": "",
         "leagueId": "",
         "matchId": "",
-        "status": "EN JOC"
+        "status": "PERIOD 2"
       },
       "sameTimeCandidates": [
         {
@@ -37,8 +37,8 @@
           "competition": "INFANTIL PLATA 2",
           "home": "CH OLOT C",
           "away": "CLUB PATÍ VOLTREGÀ D",
-          "leagueId": "",
-          "matchId": ""
+          "leagueId": "4787",
+          "matchId": "149770"
         },
         {
           "iso": "2026-12-12",
@@ -72,6 +72,6 @@
   ],
   "stateRegistered": 0,
   "stateRegistrationDetails": [],
-  "legacyActes": 6738,
-  "resultsLast7Days": 336
+  "legacyActes": 6742,
+  "resultsLast7Days": 337
 }
