@@ -67,14 +67,37 @@ async def sidebar_ids(context, league, agenda):
         data = await page.evaluate(JS_DIRECTE, "")
         if data.get("errors"):
             return {}
-        rows = [r for r in data["rows"] if str(r.get("leagueId")) == league
+        from urllib.parse import urlsplit
+        def crest(value):
+            url = urlsplit(value or "")
+            if url.scheme != "https" or url.hostname != "sidgad.cloud":
+                return ""
+            path = re.sub(r"/+", "/", url.path)
+            return path if re.fullmatch(r"/worldskate/images/logos_clubes/[A-Za-z0-9_-]+\.(?:png|gif|jpe?g|webp|svg)", path, re.I) else ""
+        def same_fixture(a,b):
+            if (a.get("iso"),a.get("time")) != (b.get("iso"),b.get("time")):
+                return False
+            if teams(a)==teams(b):
+                return True
+            return all(crest(a.get(side+"Logo")) and crest(a.get(side+"Logo"))==crest(b.get(side+"Logo")) for side in ("home","away"))
+        rows = [r for r in data["rows"] if str(r.get("leagueId") or league) == league
                 and str(r.get("matchId", "")).isdigit()]
-        row_counts = Counter(map(teams, rows))
-        agenda_counts = Counter(map(teams, agenda))
-        ids = Counter(str(r["matchId"]) for r in rows)
-        matches = {teams(r): str(r["matchId"]) for r in rows
-                   if row_counts[teams(r)] == agenda_counts[teams(r)] == ids[str(r["matchId"])] == 1}
-        return {exact(r): matches[teams(r)] for r in agenda if teams(r) in matches}
+        matches = {}
+        for fixture in agenda:
+            candidates = [r for r in rows if same_fixture(r, fixture)]
+            if len(candidates)!=1:
+                continue
+            row=candidates[0]
+            if sum(same_fixture(row, f) for f in agenda)!=1:
+                continue
+            # A row without an explicit league is accepted only with
+            # both exact official club crests and a unique schedule match.
+            if not row.get("leagueId") and not all(crest(row.get(side+"Logo")) and crest(row.get(side+"Logo"))==crest(fixture.get(side+"Logo")) for side in ("home","away")):
+                continue
+            if sum(str(x["matchId"])==str(row["matchId"]) for x in rows)!=1:
+                continue
+            matches[exact(fixture)]=str(row["matchId"])
+        return matches
     finally:
         await page.close()
 
