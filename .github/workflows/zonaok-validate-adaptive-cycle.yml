@@ -1,0 +1,27 @@
+name: ZonaOK - Validar rellotge adaptatiu
+on:
+  pull_request:
+    paths:
+      - 'scripts/zonaok_match_cycle.py'
+      - 'scripts/zonaok_hc_import_live.py'
+      - 'tests/test_adaptive_match_cycle.py'
+      - '.github/workflows/zonaok-validate-adaptive-cycle.yml'
+      - '.github/workflows/zonaok-live-clock.yml'
+      - '.github/workflows/zonaok-supervisor-cicle-partits.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            tests/test_adaptive_match_cycle.py
+          sparse-checkout-cone-mode: false
+      - run: python3 -m py_compile scripts/zonaok_match_cycle.py scripts/zonaok_hc_import_live.py
+      - run: python3 -m unittest discover -s tests -p test_adaptive_match_cycle.py -v
