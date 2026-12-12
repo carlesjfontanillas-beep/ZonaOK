@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-12T11:46:36.349963+00:00",
+  "capturedAt": "2026-12-12T11:53:15.802002+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -17840,8 +17840,8 @@
       "competition": "ALEVÍ PLATA",
       "leagueId": "4790",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=clasificaciones",
-      "capturedAt": "2026-12-12T11:46:36.349963+00:00",
-      "standingsAt": "2026-12-12T11:46:36.349963+00:00",
+      "capturedAt": "2026-12-12T11:53:15.802002+00:00",
+      "standingsAt": "2026-12-12T11:53:15.802002+00:00",
       "standings": [
         {
           "pos": "1",
@@ -19390,8 +19390,8 @@
       "competition": "ALEVÍ PLATA",
       "leagueId": "4790",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=clasificaciones",
-      "capturedAt": "2026-12-12T11:32:33.908370+00:00",
-      "standingsAt": "2026-12-12T11:32:33.908370+00:00",
+      "capturedAt": "2026-12-12T11:53:15.802002+00:00",
+      "standingsAt": "2026-12-12T11:53:15.802002+00:00",
       "standings": [
         {
           "pos": "1",
@@ -21942,8 +21942,8 @@
       "competition": "FEM 15 PLATA",
       "leagueId": "4803",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4803&vista=clasificaciones",
-      "capturedAt": "2026-12-12T11:46:36.349963+00:00",
-      "standingsAt": "2026-12-12T11:46:36.349963+00:00",
+      "capturedAt": "2026-12-12T11:53:15.802002+00:00",
+      "standingsAt": "2026-12-12T11:53:15.802002+00:00",
       "standings": [
         {
           "pos": "1",
@@ -22385,8 +22385,8 @@
       "competition": "FEM 13 OR",
       "leagueId": "4804",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4804&vista=clasificaciones",
-      "capturedAt": "2026-12-12T11:46:36.349963+00:00",
-      "standingsAt": "2026-12-12T11:46:36.349963+00:00",
+      "capturedAt": "2026-12-12T11:53:15.802002+00:00",
+      "standingsAt": "2026-12-12T11:53:15.802002+00:00",
       "standings": [
         {
           "pos": "1",
@@ -26570,8 +26570,8 @@
       "competition": "BCN BENJAMÍ PLATA",
       "leagueId": "4811",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4811&vista=clasificaciones",
-      "capturedAt": "2026-11-29T11:32:25.295081+00:00",
-      "standingsAt": "2026-11-29T11:32:25.295081+00:00",
+      "capturedAt": "2026-12-12T11:53:15.802002+00:00",
+      "standingsAt": "2026-12-12T11:53:15.802002+00:00",
       "standings": [
         {
           "pos": "1",
@@ -26713,6 +26713,29 @@
         },
         {
           "pos": "7",
+          "team": "CE ARENYS DE MUNT C",
+          "teamId": "11239",
+          "teamLogo": "/fecapa/images/logos_clubes/232_1.png",
+          "played": "9",
+          "points": "10",
+          "gf": "45",
+          "ga": "52",
+          "difference": "-7",
+          "stats": {
+            "PTS": "10",
+            "PJ": "9",
+            "PG": "3",
+            "PE": "1",
+            "PP": "5",
+            "GF": "45",
+            "GC": "52",
+            "DIF": "-7"
+          },
+          "shortTeam": "DMCC",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "8",
           "team": "SE LA SALLE BONANOVA B",
           "teamId": "11840",
           "teamLogo": "/fecapa/images/logos_clubes/727.png",
@@ -26732,29 +26755,6 @@
             "DIF": "7"
           },
           "shortTeam": "LSBB",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "8",
-          "team": "CE ARENYS DE MUNT C",
-          "teamId": "11239",
-          "teamLogo": "/fecapa/images/logos_clubes/232_1.png",
-          "played": "8",
-          "points": "7",
-          "gf": "31",
-          "ga": "48",
-          "difference": "-17",
-          "stats": {
-            "PTS": "7",
-            "PJ": "8",
-            "PG": "2",
-            "PE": "1",
-            "PP": "5",
-            "GF": "31",
-            "GC": "48",
-            "DIF": "-17"
-          },
-          "shortTeam": "DMCC",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -26808,20 +26808,20 @@
           "team": "MARISTES SANT JOAN",
           "teamId": "12369",
           "teamLogo": "/fecapa/images/logos_clubes/285_1.png",
-          "played": "7",
+          "played": "8",
           "points": "4",
-          "gf": "23",
-          "ga": "65",
-          "difference": "-42",
+          "gf": "27",
+          "ga": "79",
+          "difference": "-52",
           "stats": {
             "PTS": "4",
-            "PJ": "7",
+            "PJ": "8",
             "PG": "1",
             "PE": "1",
-            "PP": "5",
-            "GF": "23",
-            "GC": "65",
-            "DIF": "-42"
+            "PP": "6",
+            "GF": "27",
+            "GC": "79",
+            "DIF": "-52"
           },
           "shortTeam": "MSJ",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -32756,8 +32756,8 @@
       "category": "BENJAMÍ OR GIRONA",
       "competition": "BENJAMÍ OR GIRONA",
       "leagueId": "4822",
-      "capturedAt": "2026-12-04T05:12:30.278991+00:00",
-      "standingsAt": "2026-12-04T05:12:30.278991+00:00",
+      "capturedAt": "2026-12-12T11:53:15.802002+00:00",
+      "standingsAt": "2026-12-12T11:53:15.802002+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4822&vista=clasificaciones",
       "standings": [
         {
@@ -32765,20 +32765,20 @@
           "team": "CH OLOT B",
           "teamId": "11859",
           "teamLogo": "/fecapa/images/logos_clubes/315.png",
-          "played": "9",
-          "points": "22",
-          "gf": "52",
-          "ga": "21",
-          "difference": "31",
+          "played": "10",
+          "points": "25",
+          "gf": "59",
+          "ga": "22",
+          "difference": "37",
           "stats": {
-            "PTS": "22",
-            "PJ": "9",
-            "PG": "7",
+            "PTS": "25",
+            "PJ": "10",
+            "PG": "8",
             "PE": "1",
             "PP": "1",
-            "GF": "52",
-            "GC": "21",
-            "DIF": "31"
+            "GF": "59",
+            "GC": "22",
+            "DIF": "37"
           },
           "shortTeam": "HOBB",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -32903,20 +32903,20 @@
           "team": "CH OLOT A",
           "teamId": "11858",
           "teamLogo": "/fecapa/images/logos_clubes/315.png",
-          "played": "8",
+          "played": "9",
           "points": "8",
-          "gf": "32",
-          "ga": "42",
-          "difference": "-10",
+          "gf": "33",
+          "ga": "49",
+          "difference": "-16",
           "stats": {
             "PTS": "8",
-            "PJ": "8",
+            "PJ": "9",
             "PG": "2",
             "PE": "2",
-            "PP": "4",
-            "GF": "32",
-            "GC": "42",
-            "DIF": "-10"
+            "PP": "5",
+            "GF": "33",
+            "GC": "49",
+            "DIF": "-16"
           },
           "shortTeam": "HOAA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -45850,14 +45850,14 @@
     {
       "leagueId": "4811",
       "group": "BCN BENJAMÍ PLATA 3",
-      "team": "SE LA SALLE BONANOVA B",
-      "shortTeam": "LSBB"
+      "team": "CE ARENYS DE MUNT C",
+      "shortTeam": "DMCC"
     },
     {
       "leagueId": "4811",
       "group": "BCN BENJAMÍ PLATA 3",
-      "team": "CE ARENYS DE MUNT C",
-      "shortTeam": "DMCC"
+      "team": "SE LA SALLE BONANOVA B",
+      "shortTeam": "LSBB"
     },
     {
       "leagueId": "4811",
