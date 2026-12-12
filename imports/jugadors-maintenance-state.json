@@ -522805,6 +522805,156 @@
         }
       },
       "statsRevision": 4
+    },
+    "4781|153218": {
+      "status": "verified",
+      "fingerprint": "[2,2,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153218\"]",
+      "checkedAt": "2026-12-12T19:37:34.903791+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "2",
+            "away": "2"
+          },
+          "FALTES": {
+            "home": "8",
+            "away": "6"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 8,
+          "away": 6
+        },
+        "header": {
+          "competition": "3ª CATALANA GRUP A",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ CAN BADELL",
+          "dateTime": "12/12/2026 - 19:00",
+          "round": "JORNADA 12",
+          "referee1": "MORISIO, ARIEL OSCAR"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "LLOBET VILANOVA, SANTI"
+            },
+            {
+              "role": "2n entrenador",
+              "name": "FOLCH RODRIGUEZ, DIDAC"
+            },
+            {
+              "role": "Delegat",
+              "name": "FERNANDEZ SANCHEZ, MARTA"
+            }
+          ],
+          "away": [
+            {
+              "role": "Delegat",
+              "name": "PARRAMON PESO, DANIEL"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "2-2",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4802|159459": {
+      "status": "verified",
+      "fingerprint": "[0,1,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4802&vista=calendar&partido=159459\"]",
+      "checkedAt": "2026-12-12T19:37:34.908492+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "0",
+            "away": "1"
+          },
+          "FALTES": {
+            "home": "7",
+            "away": "9"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 7,
+          "away": 9
+        },
+        "header": {
+          "competition": "FEM 15 OR",
+          "season": "2026/2027",
+          "venue": "COMPLEX ESPORTIU MUNICIPAL CAN XARAU",
+          "dateTime": "12/12/2026 - 18:30",
+          "round": "JORNADA 12",
+          "referee1": "DAUMAL SAURI, ENRIC"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "JIMENO TORRES, QUIMA"
+            },
+            {
+              "role": "Delegat",
+              "name": "BARALDES ALONSO, EVA"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "VILALTA SAÑAS, AINA"
+            },
+            {
+              "role": "Delegat",
+              "name": "CUMINAL MALET, JOSEP"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "VILARRASA CODINACH, MARC"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "0-1",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
     }
   }
 }
