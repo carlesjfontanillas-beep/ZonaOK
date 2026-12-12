@@ -522955,6 +522955,79 @@
         }
       },
       "statsRevision": 4
+    },
+    "4790|149043": {
+      "status": "verified",
+      "fingerprint": "[4,4,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=calendar&partido=149043\"]",
+      "checkedAt": "2026-12-12T19:44:11.250917+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "4",
+            "away": "4"
+          },
+          "FALTES": {
+            "home": "3",
+            "away": "2"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "1"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 3,
+          "away": 2
+        },
+        "header": {
+          "competition": "ALEVÍ PLATA 3",
+          "season": "2026/2027",
+          "venue": "CH MATARO",
+          "dateTime": "12/12/2026 - 19:00",
+          "round": "JORNADA 11",
+          "referee1": "SOH I SOLER, JORDI"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "CASTELLSAGUER SERRA, ALEIX"
+            },
+            {
+              "role": "Delegat",
+              "name": "REBOLLO CASTRO, BELEN"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "VILLA CHUMILLAS, POL"
+            },
+            {
+              "role": "Delegat",
+              "name": "GARCIA ALVAREZ, CARLOS"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "4-4",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
     }
   }
 }
