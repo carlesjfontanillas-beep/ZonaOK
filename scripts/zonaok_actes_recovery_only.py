@@ -229,7 +229,9 @@ async def discover(doc,state):
             league_ids.update(territorial)
             standings=read(Path("zonaok-classificacions.json"),{})
             priority,unresolved=pending_league_priority(rows,pending,league_ids,standings)
-            selected=select_pending_leagues(league_ids,priority,checks,territorial,base_pending,unresolved,3 if os.environ.get("ZONAOK_URGENT_LIVE")=="1" else 8)
+            # Keep the existing time budget but do not artificially stop at three leagues.
+            # Known competition IDs can recover several fixtures in a single request.
+            selected=select_pending_leagues(league_ids,priority,checks,territorial,base_pending,unresolved,12 if os.environ.get("ZONAOK_URGENT_LIVE")=="1" else 8)
             report["selectedLeagues"]=selected
             report["priorityLeagues"]=priority
             report["unresolvedWithoutLeague"]=unresolved
@@ -237,6 +239,7 @@ async def discover(doc,state):
             report["territorialCandidates"]=len(territorial)
             for l in selected:
                 if deadline-time.monotonic()<20:break
+                if not any(requires_acta(r) and r.get('actaState')!='available' and not valid(r) for r in pending):break
                 try:
                     res=await page.goto(ROOT+f"?liga={l}&vista=calendar",wait_until="domcontentloaded",timeout=min(25000,max(1000,int((deadline-time.monotonic()-2)*1000))))
                     if res and res.status in (403,429,503):
@@ -390,6 +393,9 @@ async def acts(doc,root,control):
     before_gaps=sum(len(v) for v in missing_before.values())
     after_gaps=sum(len(v) for v in gaps.values())
     progress=len(remaining)<len(work) or (len(remaining)==len(work) and after_gaps<before_gaps)
+    missing_ids=[r for r in doc["matches"] if requires_acta(r) and r.get("actaState")!="available" and not valid(r)]
+    report["pendingWithoutID"]=len(missing_ids)
+    report["pendingWithoutIDDetails"]=[{k:r.get(k) for k in ("iso","time","competition","home","away")} for r in missing_ids]
     report["readyNext"]=len(remaining) if progress else unattempted
     report["players"]=len(master["players"]);report["appearances"]=len(master["matchAppearances"])
     return report
