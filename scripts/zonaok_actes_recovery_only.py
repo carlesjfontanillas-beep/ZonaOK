@@ -310,6 +310,23 @@ async def acts(doc,root,control):
     def verified(k,r):
         v=matches.get(k,{})
         return v.get("status")=="verified" and v.get("statsRevision")==STATS_REVISION and v.get("fingerprint")==r["fingerprint"]
+    def audit_due(k,r,clock):
+        # A published acta can be corrected without changing the final score.
+        # Revisit same-day snapshots after 3 hours and yesterday's after 12,
+        # without endlessly re-reading older verified historical acts.
+        if not verified(k,r) or k not in byid:
+            return False
+        today=clock.date()
+        iso=r.get("iso","")
+        if iso not in (today.isoformat(),(today-timedelta(days=1)).isoformat()):
+            return False
+        try:
+            checked=datetime.fromisoformat(matches[k]["checkedAt"].replace("Z","+00:00"))
+            if checked.utcoffset() is None:
+                return False
+            return clock-checked >= timedelta(hours=3 if iso==today.isoformat() else 12)
+        except (ValueError,TypeError,KeyError):
+            return False
     def promote(k):
         row=byid[k]; row["actaState"]="available";row["actaUrl"]=make_match_url(*ids(row))
         row["actaCheckedAt"]=matches[k].get("checkedAt") or utc_now()
@@ -322,17 +339,21 @@ async def acts(doc,root,control):
     attempts=control.setdefault("windowActAttempts",{})
     # Complete verified acts are final. Incomplete verified acts and acts
     # without verification remain eligible; no cooldown or one-audit cap.
+    clock=datetime.now(timezone.utc)
     pending=[(k,r) for k,r in rows.items() if not verified(k,r)]
     audit_pending=[(k,r) for k,r in rows.items() if verified(k,r) and missing_before.get(k)]
-    clock=datetime.now(timezone.utc)
+    periodic=[(k,r) for k,r in rows.items() if audit_due(k,r,clock)]
+    periodic_keys={k for k,_ in periodic}
     review_keys={k for k in rows if needs_review(byid[k],matches.get(k,{})) and byid[k].get("actaState")=="available"}
-    work=list({k:r for k,r in pending+audit_pending+[(k,rows[k]) for k in review_keys]}.items())
-    if WINDOW_NAME=="live":work=[(k,r) for k,r in work if byid[k].get("actaState")!="available" or k in review_keys]
+    work=list({k:r for k,r in pending+audit_pending+periodic+[(k,rows[k]) for k in review_keys]}.items())
+    if WINDOW_NAME=="live":work=[(k,r) for k,r in work if byid[k].get("actaState")!="available" or k in review_keys or k in periodic_keys]
     from zonaok_live_finals import live_acta_priority,acta_retry_due,acta_retry_record
     retries=control.setdefault("actaRetries",{})
     deferred=[k for k,r in work if not acta_retry_due(retries.get(k,{}),clock)]
     work=[(k,r) for k,r in work if k not in deferred]
-    plan=sorted(work,key=lambda x:(*live_acta_priority(byid[x[0]],clock,attempts.get(x[0],"")),-int(x[1]["iso"].replace("-","")),x[0]))[:40]
+    plan=sorted(work,key=lambda x:(0 if x[0] in periodic_keys else 1,
+                                    *live_acta_priority(byid[x[0]],clock,attempts.get(x[0],"")),
+                                    -int(x[1]["iso"].replace("-","")),x[0]))[:40]
     audit_keys={k for k,_ in audit_pending}
     report={"selected":len(plan),"attempted":0,"verified":0,"pending":0,"reasons":{},"reusedVerified":promoted,"matchDiagnostics":{}}
     previous_audits={k:copy.deepcopy(matches[k]) for k,_ in plan if k in (audit_keys|review_keys) and k in matches and matches[k].get("status")=="verified"}
