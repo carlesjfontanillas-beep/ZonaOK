@@ -514358,6 +514358,216 @@
         }
       },
       "statsRevision": 4
+    },
+    "4820|161247": {
+      "status": "verified",
+      "fingerprint": "[1,3,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4820&vista=calendar&partido=161247\"]",
+      "checkedAt": "2026-12-12T15:43:25.213288+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "1",
+            "away": "3"
+          },
+          "FALTES": {
+            "home": "2",
+            "away": "2"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 2,
+          "away": 2
+        },
+        "header": {
+          "competition": "TARRAGONA PREBENJAMI PLATA",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ CELIA ARTIGA",
+          "dateTime": "12/12/2026 - 15:30",
+          "round": "JORNADA 9",
+          "referee1": "LOPEZ TAPIADOR, RUBEN"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "ROSA SÁNCHEZ, JOEL"
+            },
+            {
+              "role": "Delegat",
+              "name": "MARTINEZ MOLINA, EDGAR"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "LOPEZ GONZALEZ, GAEL"
+            },
+            {
+              "role": "Delegat",
+              "name": "ANDALUZ BRAZAL, MIKEL ARKAITZ"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "1-3",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4823|161740": {
+      "status": "verified",
+      "fingerprint": "[0,0,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4823&vista=calendar&partido=161740\"]",
+      "checkedAt": "2026-12-12T15:43:32.595156+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES": {
+            "home": "1",
+            "away": "0"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 1,
+          "away": 0
+        },
+        "header": {
+          "competition": "BENJAMÍ PLATA GIRONA FASE1 GRUP B",
+          "season": "2026/2027",
+          "venue": "MUNICIPAL D ESPORTS I LLEURE D OLOT",
+          "dateTime": "12/12/2026 - 16:30",
+          "round": "JORNADA 10",
+          "referee1": "BURGOS MANOTAS, RAUL"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Delegat",
+              "name": "DEVESA ANTONER, MIQUEL"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "FERNANDEZ GONZALEZ, DAVID"
+            }
+          ],
+          "away": []
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "0-0",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4819|161294": {
+      "status": "verified",
+      "fingerprint": "[0,0,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4819&vista=calendar&partido=161294\"]",
+      "checkedAt": "2026-12-12T15:43:25.205843+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES": {
+            "home": "0",
+            "away": "0"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 0,
+          "away": 0
+        },
+        "header": {
+          "competition": "TARRAGONA PREBENJAMI OR",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ MUNICIPAL D ESPORTS DE VILA-SECA",
+          "dateTime": "12/12/2026 - 16:30",
+          "round": "JORNADA 9",
+          "referee1": "TORNÉ MEDARDE, CARLES"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "VERA DURAN, ANGEL DAMIAN"
+            },
+            {
+              "role": "Delegat",
+              "name": "GIMÉNEZ MARTÍ, EDUARD"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "VIDAL CORRONS, OSCAR"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "MIRAVENT PIZARRO, FERRAN"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "0-0",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
     }
   }
 }
