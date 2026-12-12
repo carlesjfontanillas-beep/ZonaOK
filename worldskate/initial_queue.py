@@ -194,7 +194,22 @@ def pending_tasks(state, tasks):
     return [t for t in current.values() if t["attempts"] < LIMIT_ATTEMPTS and not t.get("deferredUntil") and t.get("status") not in ("awaiting-official-act","awaiting-participation")]
 
 def select_block(todo, pending, limit, priority=None):
-    """Fair round-robin across leagues, limiting a repeatedly empty source."""
+    """Recover verified match finals and their details before historical profiles.
+
+    Fair league rotation remains in force for non-match recovery work.  A large
+    player backlog must not prevent a new final from getting its acta attempt.
+    """
+    match_kinds = {"match-probe": 0, "match-detail": 1, "official-report": 2}
+    urgent = sorted((t for t in todo if t["kind"] in match_kinds),
+                    key=lambda t: (t["attempts"], match_kinds[t["kind"]],
+                                   t["league"], t["id"]))
+    if urgent:
+        first = urgent[:limit]
+        if len(first) == limit:
+            return first
+        chosen = {task_key(t["kind"], t["league"], t["id"]) for t in first}
+        remaining = [t for t in todo if task_key(t["kind"], t["league"], t["id"]) not in chosen]
+        return first + select_block(remaining, pending, limit - len(first), priority)
     preferred = [t for t in todo if t["league"] == priority]
     if preferred:
         # Finish eligible match-day work before using slots for other leagues.
