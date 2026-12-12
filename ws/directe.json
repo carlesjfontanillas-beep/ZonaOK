@@ -1,7 +1,7 @@
 {
   "source": "WSE",
   "federation": "WS",
-  "capturedAt": "2026-12-12T20:02:42.502522+00:00",
+  "capturedAt": "2026-12-12T20:10:44.884251+00:00",
   "rows": [
     {
       "iso": "2026-12-12",
@@ -149,7 +149,7 @@
       "scheduleConfirmed": true,
       "scheduleIssue": null,
       "homeScore": 0,
-      "awayScore": 3,
+      "awayScore": 4,
       "actaUrl": "",
       "status": "EN JOC",
       "videoUrl": "https://www.youtube.com/watch?v=49y3ZidcKQg",
@@ -159,7 +159,7 @@
       "federation": "WS",
       "videoFallbackUrl": "https://www.youtube.com/@WSERinkHockey/videos?view=2&sort=dd&live_view=502&shelf_id=2",
       "scoreSource": "WSE",
-      "scoreUpdatedAt": "2026-12-12T19:50:37.203123+00:00"
+      "scoreUpdatedAt": "2026-12-12T20:10:44.884251+00:00"
     },
     {
       "iso": "2026-12-12",
@@ -178,7 +178,7 @@
       "timeProvisional": false,
       "scheduleConfirmed": true,
       "scheduleIssue": null,
-      "homeScore": 1,
+      "homeScore": 2,
       "awayScore": 0,
       "actaUrl": "",
       "status": "EN JOC",
@@ -189,7 +189,7 @@
       "federation": "WS",
       "videoFallbackUrl": "https://www.youtube.com/@WSERinkHockey/videos?view=2&sort=dd&live_view=502&shelf_id=2",
       "scoreSource": "WSE",
-      "scoreUpdatedAt": "2026-12-12T19:50:37.203123+00:00"
+      "scoreUpdatedAt": "2026-12-12T20:10:44.884251+00:00"
     },
     {
       "iso": "2026-12-12",
@@ -219,7 +219,37 @@
       "federation": "WS",
       "videoFallbackUrl": "https://www.youtube.com/@WSERinkHockey/videos?view=2&sort=dd&live_view=502&shelf_id=2",
       "scoreSource": "WSE",
-      "scoreUpdatedAt": "2026-12-12T19:50:37.203123+00:00"
+      "scoreUpdatedAt": "2026-12-12T20:10:44.884251+00:00"
+    },
+    {
+      "iso": "2026-12-12",
+      "time": "21:00",
+      "home": "TEAMSERVICECAR MONZA",
+      "away": "CP VOLTREGÀ MOVENTO STERN",
+      "competition": "Match details",
+      "leagueId": "351",
+      "matchId": "",
+      "round": "ROUND OF 16",
+      "officialDate": "2026-12-12",
+      "officialTime": "21:00",
+      "rawDate": "12/12/2026",
+      "rawTime": "21:00",
+      "dateProvisional": false,
+      "timeProvisional": false,
+      "scheduleConfirmed": true,
+      "scheduleIssue": null,
+      "homeScore": 0,
+      "awayScore": 0,
+      "actaUrl": "",
+      "status": "EN JOC",
+      "videoUrl": "https://www.youtube.com/watch?v=k0BfNzc8pb0",
+      "homeLogo": "https://sidgad.cloud/worldskate/images//logos_clubes/105_1.png",
+      "awayLogo": "https://sidgad.cloud/worldskate/images//logos_clubes/93_2.png",
+      "venue": "",
+      "federation": "WS",
+      "videoFallbackUrl": "https://www.youtube.com/@WSERinkHockey/videos?view=2&sort=dd&live_view=502&shelf_id=2",
+      "scoreSource": "WSE",
+      "scoreUpdatedAt": "2026-12-12T20:10:44.884251+00:00"
     }
   ]
 }
