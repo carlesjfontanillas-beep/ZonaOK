@@ -15,8 +15,8 @@
       "id": "3444",
       "attempts": 1,
       "lastError": "Incomplete or unstable source",
-      "readerRevision": "7414e47bf7c7cd67366a9fa7eab26508abe11377a267be85c8280d82f936ae84",
-      "lastAttemptAt": "2026-12-12T18:49:50.403689+00:00"
+      "lastAttemptAt": "2026-12-12T18:49:50.403689+00:00",
+      "readerRevision": "7414e47bf7c7cd67366a9fa7eab26508abe11377a267be85c8280d82f936ae84"
     },
     "standings:351:": {
       "kind": "standings",
@@ -24,14 +24,6 @@
       "id": "",
       "attempts": 1,
       "lastError": "Incomplete or unstable source"
-    },
-    "official-report:351:3445": {
-      "kind": "official-report",
-      "league": "351",
-      "id": "3445",
-      "attempts": 0,
-      "lastError": "",
-      "readerRevision": "baf2601bf373b4e2961a208e76e3f778eba54e39c39a867134aecf7cb92abd54"
     },
     "roster:339:1191": {
       "kind": "roster",
@@ -2385,5 +2377,5 @@
     }
   },
   "initialized": true,
-  "lastBlockAt": "2026-12-12T18:49:27.621005+00:00"
+  "lastBlockAt": "2026-12-12T18:58:45.103503+00:00"
 }
