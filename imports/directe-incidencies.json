@@ -1,128 +1,10 @@
 {
   "new": 0,
-  "updated": 14,
-  "unmatched": 3,
+  "updated": 9,
+  "unmatched": 2,
   "ambiguousOrInvalid": 0,
-  "unchanged": 46,
+  "unchanged": 51,
   "unmatchedDetails": [
-    {
-      "reason": "no_unique_fixture",
-      "fecapa": {
-        "iso": "2026-12-12",
-        "time": "18:00",
-        "competition": "OK LIGA PLATA NORTE",
-        "home": "DOM",
-        "away": "CPT",
-        "homeScore": 2,
-        "awayScore": 1,
-        "homeLogo": "",
-        "awayLogo": "",
-        "leagueId": "",
-        "matchId": "",
-        "status": "EN JOC"
-      },
-      "sameTimeCandidates": [
-        {
-          "iso": "2026-12-12",
-          "time": "18:00",
-          "competition": "2ª CATALANA FEMENINA GRUP A",
-          "home": "CHP SANT FELIU",
-          "away": "CLUB PATÍ RODA",
-          "leagueId": "4780",
-          "matchId": "154974"
-        },
-        {
-          "iso": "2026-12-12",
-          "time": "18:00",
-          "competition": "2ª CATALANA FEMENINA GRUP B",
-          "home": "CH NAVARCLES",
-          "away": "CLUB ESPORTIU OLESA PATI",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-12",
-          "time": "18:00",
-          "competition": "2ª CATALANA GRUP A",
-          "home": "CEH OLÍMPIC REUS",
-          "away": "CE NOIA FREIXENET",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-12",
-          "time": "18:00",
-          "competition": "3ª CATALANA GRUP B",
-          "home": "CLUB PATI TORRELLES A",
-          "away": "CLUB HOQUEI CADÍ",
-          "leagueId": "4781",
-          "matchId": "153454"
-        },
-        {
-          "iso": "2026-12-12",
-          "time": "18:00",
-          "competition": "ALEVÍ OR 1",
-          "home": "CH MATARÓ A",
-          "away": "CH RIPOLLET A",
-          "leagueId": "4789",
-          "matchId": "153114"
-        },
-        {
-          "iso": "2026-12-12",
-          "time": "18:00",
-          "competition": "ALEVÍ PLATA 3",
-          "home": "SANT JOSEP DE BADALONA",
-          "away": "SE LA SALLE BONANOVA D",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-12",
-          "time": "18:00",
-          "competition": "BCN BENJAMÍ PLATA 1",
-          "home": "JESUS MARIA I JOSEP F",
-          "away": "HOQUEI CLUB CASTELLAR B",
-          "leagueId": "4811",
-          "matchId": "154752"
-        },
-        {
-          "iso": "2026-12-12",
-          "time": "18:00",
-          "competition": "INFANTIL PLATA 2",
-          "home": "HOQUEI PATINS TONA",
-          "away": "TAN-LUX CASSANENC B",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-12",
-          "time": "18:00",
-          "competition": "JÚNIOR PLATA 2",
-          "home": "CP RODA",
-          "away": "CH FIGUERES",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-12",
-          "time": "18:00",
-          "competition": "JUVENIL PLATA 1",
-          "home": "CLUB HOQUEI VILA-SECA B",
-          "away": "CLUB HOQUEI MOLLERUSSA B",
-          "leagueId": "4785",
-          "matchId": "150334"
-        },
-        {
-          "iso": "2026-12-12",
-          "time": "18:00",
-          "competition": "NACIONAL CATALANA FEMENINA",
-          "home": "CLUB ESPORTIU OLESA PATÍ",
-          "away": "CH OLOT",
-          "leagueId": "",
-          "matchId": ""
-        }
-      ]
-    },
     {
       "reason": "no_unique_fixture",
       "fecapa": {
@@ -315,8 +197,19 @@
       ]
     }
   ],
-  "stateRegistered": 0,
-  "stateRegistrationDetails": [],
-  "legacyActes": 6883,
-  "resultsLast7Days": 495
+  "stateRegistered": 1,
+  "stateRegistrationDetails": [
+    {
+      "iso": "2026-12-12",
+      "time": "18:00",
+      "competition": "OK LIGA PLATA NORTE",
+      "home": "DOM",
+      "away": "CPT",
+      "homeScore": 2,
+      "awayScore": 1,
+      "identityPending": []
+    }
+  ],
+  "legacyActes": 6893,
+  "resultsLast7Days": 500
 }
