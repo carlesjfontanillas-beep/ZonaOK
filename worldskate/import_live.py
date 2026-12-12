@@ -79,7 +79,7 @@ async def sidebar_ids(context, league, agenda):
         await page.close()
 
 
-async def run(refresh=False):
+async def run(refresh=False, recovery=False):
     from playwright.async_api import async_playwright
 
     now = datetime.now(timezone.utc)
@@ -88,15 +88,15 @@ async def run(refresh=False):
     results = {exact(r) for r in read(ROOT / "resultats.json")["rows"] if r.get("status") == "FINAL"}
     # The existing daily calendar refresh also recovers recent unresolved
     # fixtures, independently of the live notification window.
-    if refresh:
+    if refresh or recovery:
         recovered_live = {exact(r) for r in read(ROOT / "directe.json")["rows"]
                           if r.get("status") == "FINAL"}
         active = {exact(r): r for r in agenda if kickoff(r)
-                  and timedelta(hours=3) <= now - kickoff(r) <= timedelta(days=7)
+                  and timedelta(hours=3) <= now - kickoff(r) <= timedelta(days=2)
                   and exact(r) not in results and exact(r) not in recovered_live}
     if not active and not refresh:
         return
-    live = {exact(r): r for r in read(ROOT / "directe.json")["rows"] if refresh or exact(r) in active}
+    live = {exact(r): r for r in read(ROOT / "directe.json")["rows"] if refresh or recovery or exact(r) in active}
     incidents = {exact(r["fixture"]): r for r in read(ROOT / "incidencies-directe.json")["rows"]
                  if refresh or exact(r["fixture"]) in active}
     counts = Counter()
@@ -114,7 +114,7 @@ async def run(refresh=False):
             try:
                 data = await fetch(league, "calendar")
                 rows = [dict(r, federation="WS") for r in data["rows"]]
-                if not refresh and any(exact(r) in active and not r.get("matchId") for r in rows):
+                if any(exact(r) in active and not r.get("matchId") for r in rows):
                     try:
                         recovered = await asyncio.wait_for(sidebar_ids(context, league, rows), timeout=28)
                         rows = [dict(r, matchId=recovered.get(exact(r), "")) if not r.get("matchId")
@@ -141,7 +141,7 @@ async def run(refresh=False):
                                 and not (prior.get("matchId") and item.get("matchId")
                                          and str(prior["matchId"]) != str(item["matchId"]))):
                             prior = {**prior, **{k: item[k] for k in
-                                     ("matchId", "videoUrl", "homeLogo", "awayLogo")
+                                     ("matchId", "videoUrl", "homeLogo", "awayLogo", "previewUrl", "actaUrl")
                                      if item.get(k)}}
                         enriched.append(prior)
                     if enriched != old:
@@ -165,7 +165,7 @@ async def run(refresh=False):
                 if result is None:
                     return
                 row, events = result
-                if refresh and row.get("status") != "FINAL":
+                if (refresh or recovery) and row.get("status") != "FINAL":
                     return
                 live[key] = row
                 # Preserve the first observation and all previously captured events.
@@ -182,7 +182,7 @@ async def run(refresh=False):
         leagues = LEAGUES if refresh else sorted({key[0] for key in active})
         groups = await asyncio.gather(*(league_fixtures(league) for league in leagues))
         fixtures = [f for group in groups for f in group]
-        if refresh:
+        if refresh or recovery:
             # Bound historical detail reads; the next daily refresh continues.
             fixtures = sorted(fixtures, key=lambda r: (r["iso"], r["time"]))[:8]
         counts["with_official_id"] = len(fixtures)
@@ -202,4 +202,6 @@ if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--refresh-agenda", action="store_true")
-    asyncio.run(run(parser.parse_args().refresh_agenda))
+    parser.add_argument("--recover-pending", action="store_true")
+    args = parser.parse_args()
+    asyncio.run(run(args.refresh_agenda, args.recover_pending))
