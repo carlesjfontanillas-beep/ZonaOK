@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-12T10:31:29Z",
+  "updatedAt": "2026-12-12T10:37:14Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-11T08:25:10Z",
@@ -164608,20 +164608,22 @@
       "venue": "PISTA POLIESPORTIVA MONJOS",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "154541",
+      "leagueId": "4810",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4810&vista=calendar&partido=154541",
       "status": "FINAL",
       "round": "",
       "homeScore": 4,
       "awayScore": 12,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-12T10:16:48Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-12T10:34:21.309350+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-12T10:16:48Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-12T10:16:48Z",
-      "lastDirecteAt": "2026-12-12T10:16:48Z"
+      "lastDirecteAt": "2026-12-12T10:16:48Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-12T10:34:21.309350+00:00"
     },
     {
       "iso": "2026-12-12",
@@ -164903,20 +164905,22 @@
       "venue": "LA SALLE",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "149952",
+      "leagueId": "4787",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4787&vista=calendar&partido=149952",
       "status": "FINAL",
       "round": "",
       "homeScore": 7,
       "awayScore": 1,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-12T10:16:48Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-12T10:33:39.496421+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-12T10:16:48Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-12T10:08:29Z",
-      "lastDirecteAt": "2026-12-12T10:16:48Z"
+      "lastDirecteAt": "2026-12-12T10:16:48Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-12T10:33:39.496421+00:00"
     },
     {
       "iso": "2026-12-12",
@@ -165035,20 +165039,22 @@
       "venue": "PAVELLO PALAU PLEGAMANS",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "151509",
+      "leagueId": "4784",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151509",
       "status": "FINAL",
       "round": "",
       "homeScore": 8,
       "awayScore": 4,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-12T10:31:28Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-12T10:33:39.486872+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-12T10:31:28Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-12T10:31:28Z",
-      "lastDirecteAt": "2026-12-12T10:31:28Z"
+      "lastDirecteAt": "2026-12-12T10:31:28Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-12T10:33:39.486872+00:00"
     },
     {
       "iso": "2026-12-12",
@@ -288639,8 +288645,8 @@
   "stats": {
     "total": 12251,
     "withScores": 6746,
-    "withActaLinks": 6660,
-    "verifiedActes": 6566
+    "withActaLinks": 6663,
+    "verifiedActes": 6569
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
