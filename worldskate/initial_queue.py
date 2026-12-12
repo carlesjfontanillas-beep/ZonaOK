@@ -114,19 +114,17 @@ def pending_tasks(state, tasks):
             current[key]["lastAttemptAt"] = old["lastAttemptAt"]
         if old.get("priorityRetryDate"):
             current[key]["priorityRetryDate"] = old["priorityRetryDate"]
-        # One bounded extra attempt for the two previously exhausted rosters.
-        # The marker survives subsequent queue rebuilds, so this cannot loop.
-        if (task["league"] == priority_league(today) and task["kind"] == "roster"
-                and current[key]["attempts"] >= LIMIT_ATTEMPTS
-                and old.get("priorityRetryDate") != today):
-            current[key].update(attempts=0, priorityRetryDate=today)
-
+        # The user prefers reconstructing incomplete 342 rosters from official acts.
+        if (task["league"] == "342" and task["kind"] == "roster"
+                and current[key]["attempts"] > 0):
+            current[key]["status"] = "awaiting-official-act"
+            continue
         if until:
             current[key].update(status="not-yet-available", deferredUntil=until, attempts=0, lastError="")
         elif old.get("deferredUntil"):
             current[key].update(attempts=0, lastError="")
     state["pending"] = current
-    return [t for t in current.values() if t["attempts"] < LIMIT_ATTEMPTS and not t.get("deferredUntil")]
+    return [t for t in current.values() if t["attempts"] < LIMIT_ATTEMPTS and not t.get("deferredUntil") and t.get("status") != "awaiting-official-act"]
 
 def select_block(todo, pending, limit, priority=None):
     """Fair round-robin across leagues, limiting a repeatedly empty source."""
@@ -202,6 +200,7 @@ async def run(limit):
         try:
             es = await browser.new_context(viewport={"width":1360,"height":980},locale="es-ES")
             en = await browser.new_context(viewport={"width":1360,"height":980},locale="en-GB")
+            mobile = await browser.new_context(locale="es-ES",viewport={"width":390,"height":844},is_mobile=True,has_touch=True)
             selected = select_block(todo,state["pending"],limit,priority=priority_league())
             print("WS_QUEUE_BLOCK",json.dumps(Counter(t["league"] for t in selected)),flush=True)
             for task in selected:
@@ -215,7 +214,7 @@ async def run(limit):
                     elif task["kind"] == "profile":
                         from profile_capture import run as capture_profile
                         team, player = task["id"].split(":")
-                        await asyncio.wait_for(capture_profile(task["league"],player,team),timeout=65)
+                        await asyncio.wait_for(capture_profile(task["league"],player,team,context=mobile),timeout=65)
                         count = 1
                     else:
                         await asyncio.wait_for(capture(context,task["league"],task["kind"],task["id"] or None),timeout=55)
