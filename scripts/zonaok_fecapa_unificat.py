@@ -985,7 +985,15 @@ async def collect_base_calendar_fallback(ctx,diagnostic,primary_rows=()):
                     return (fixture_team_key(r.get('home'),comp),fixture_team_key(r.get('away'),comp))
                 schedule_targets=[old for old in targets[lid] if old.get('matchId') or meta['verified'] or sum(pair_key(raw,old.get('competition'))==pair_key(old,old.get('competition')) for raw in data['rows'])==1]
                 recovered.extend(calendar_schedule_changes(schedule_targets,accepted,rows,now))
-            reports[lid]={'status':meta['status'],'pending':len(targets[lid]),'officialRows':len(accepted),
+            # Report only the relevant fixture evidence, not the whole calendar.
+            target_evidence=[]
+            for old in targets[lid]:
+                comp=old.get('competition')
+                def same_pair(raw):
+                    return all(fixture_team_key(raw.get(side),comp)==fixture_team_key(old.get(side),comp) for side in ('home','away'))
+                target_evidence.append({'target':{k:old.get(k) for k in ('iso','time','competition','home','away','leagueId','matchId')},
+                    'calendarCandidates':[{k:raw.get(k) for k in ('iso','time','competition','home','away','leagueId','matchId','status','homeScore','awayScore')} for raw in data['rows'] if same_pair(raw)][:8]})
+            reports[lid]={'targetEvidence':target_evidence,'status':meta['status'],'pending':len(targets[lid]),'officialRows':len(accepted),
                 'rawRows':len(data['rows']),'recovered':len(recovered),'explicitFinals':sum(r['status']=='FINAL' for r in recovered)}
             if not recovered:
                 info=await page.evaluate(JS_DOM_DIAGNOSTIC)
