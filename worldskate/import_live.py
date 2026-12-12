@@ -5,9 +5,11 @@ import re
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 
-from bootstrap import ROOT
-from capture import OUT, capture
+from bootstrap import LEAGUES, ROOT, official_url
+from capture import OUT, capture, guard
+from consolidate import save as save_league
 from consolidate_finals import verified_final
+from lectors import JS_DIRECTE
 from push_production import exact, kickoff, read, window
 from ws_incidents import parse
 
@@ -48,13 +50,42 @@ def observe(packet, fixture):
     return row, parse(data.get("fullText", ""), row, packet["capturedAt"])
 
 
-async def run():
+async def sidebar_ids(context, league, agenda):
+    # The sidebar sometimes exposes the official ID before the calendar's report link.
+    from lectors import incident_norm
+
+    def teams(row):
+        return (row.get("iso"), row.get("time"), incident_norm(row["home"]), incident_norm(row["away"]))
+
+    page = await context.new_page()
+    try:
+        response = await page.goto(official_url(league, "calendar"),
+                                   wait_until="domcontentloaded", timeout=25000)
+        if response is None or response.status >= 400:
+            return {}
+        guard(page, league)
+        data = await page.evaluate(JS_DIRECTE, "")
+        if data.get("errors"):
+            return {}
+        rows = [r for r in data["rows"] if str(r.get("leagueId")) == league
+                and str(r.get("matchId", "")).isdigit()]
+        row_counts = Counter(map(teams, rows))
+        agenda_counts = Counter(map(teams, agenda))
+        ids = Counter(str(r["matchId"]) for r in rows)
+        matches = {teams(r): str(r["matchId"]) for r in rows
+                   if row_counts[teams(r)] == agenda_counts[teams(r)] == ids[str(r["matchId"])] == 1}
+        return {exact(r): matches[teams(r)] for r in agenda if teams(r) in matches}
+    finally:
+        await page.close()
+
+
+async def run(refresh=False):
     from playwright.async_api import async_playwright
 
     now = datetime.now(timezone.utc)
     agenda = read(ROOT / "agenda.json")["rows"]
     active = {exact(r): r for r in window(agenda, now) if kickoff(r) <= now + timedelta(minutes=10)}
-    if not active:
+    if not active and not refresh:
         return
     results = {exact(r) for r in read(ROOT / "resultats.json")["rows"] if r.get("status") == "FINAL"}
     live = {exact(r): r for r in read(ROOT / "directe.json")["rows"] if exact(r) in active}
@@ -75,8 +106,20 @@ async def run():
             try:
                 data = await fetch(league, "calendar")
                 rows = [dict(r, federation="WS") for r in data["rows"]]
+                if refresh:
+                    old = [r for r in agenda if str(r.get("leagueId")) == league]
+                    if old != rows:
+                        save_league("agenda", rows, league, datetime.now(timezone.utc).isoformat())
+                    counts["calendar_verified"] += 1
+                elif any(exact(r) in active and not r.get("matchId") for r in rows):
+                    try:
+                        recovered = await asyncio.wait_for(sidebar_ids(context, league, rows), timeout=28)
+                        rows = [dict(r, matchId=recovered.get(exact(r), "")) if not r.get("matchId")
+                                else r for r in rows]
+                    except Exception as exc:
+                        print("WS live sidebar", league, type(exc).__name__, flush=True)
                 ids = Counter(str(r.get("matchId") or "") for r in rows)
-                return [r for r in rows if exact(r) in active and exact(r) not in results
+                return [r for r in rows if not refresh and exact(r) in active and exact(r) not in results
                         and live.get(exact(r), {}).get("status") != "FINAL"
                         and str(r.get("matchId", "")).isdigit() and ids[str(r["matchId"])] == 1]
             except Exception as exc:
@@ -105,7 +148,8 @@ async def run():
                 counts["match_errors"] += 1
                 print("WS match", league, mid, type(exc).__name__, flush=True)
 
-        groups = await asyncio.gather(*(league_fixtures(league) for league in sorted({key[0] for key in active})))
+        leagues = LEAGUES if refresh else sorted({key[0] for key in active})
+        groups = await asyncio.gather(*(league_fixtures(league) for league in leagues))
         fixtures = [f for group in groups for f in group]
         counts["with_official_id"] = len(fixtures)
         if fixtures:
@@ -121,4 +165,7 @@ async def run():
 
 
 if __name__ == "__main__":
-    asyncio.run(run())
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--refresh-agenda", action="store_true")
+    asyncio.run(run(parser.parse_args().refresh_agenda))

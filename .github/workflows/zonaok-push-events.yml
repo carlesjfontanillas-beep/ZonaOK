@@ -685,7 +685,7 @@ jobs:
 
   avisos-ws:
     name: ZonaOK Push WS
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.test_scenario == 'ws_smoke' || inputs.test_scenario == 'ws_verify' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[verificar-ws-push]')))
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (inputs.test_scenario == 'scheduled_now' && inputs.match_cycle_only) || inputs.test_scenario == 'ws_smoke' || inputs.test_scenario == 'ws_verify' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[verificar-ws-push]')))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
@@ -704,7 +704,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Validar detecció, caducitat, cua i deduplicació WS
-        if: github.event_name != 'schedule'
+        if: github.event_name == 'push' || inputs.test_scenario == 'ws_smoke' || inputs.test_scenario == 'ws_verify'
         run: python -m unittest discover -s tests -p 'test_push_ws.py' -v
       - name: Preparar els avisos WS amb les dades publicades
         run: |
@@ -742,7 +742,7 @@ jobs:
           print("WS Worker authenticated dry-run accepted")
           PY
       - name: Enviar WS amb autenticació i cua compartides
-        if: github.event_name == 'schedule' || inputs.test_scenario == 'ws_smoke'
+        if: github.event_name == 'schedule' || (inputs.test_scenario == 'scheduled_now' && inputs.match_cycle_only) || inputs.test_scenario == 'ws_smoke'
         run: |
           python scripts/zonaok_push_outbox.py ws-events ws-push.json
           if [ "$SCENARIO" = ws_smoke ]; then
