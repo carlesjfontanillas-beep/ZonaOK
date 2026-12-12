@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-12T11:00:08Z",
+  "generatedAt": "2026-12-12T11:15:59Z",
   "source": "FECAPA-PLAYWRIGHT",
   "fixtures": [
     {
@@ -60007,6 +60007,15 @@
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=152742"
     },
     {
+      "league": "4815",
+      "id": "156678",
+      "iso": "2026-12-12",
+      "time": "10:45",
+      "home": "VICIO PHC SANT CUGAT E",
+      "away": "CH MATARÓ C",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4815&vista=calendar&partido=156678"
+    },
+    {
       "league": "4813",
       "id": "158140",
       "iso": "2026-12-12",
@@ -60014,6 +60023,15 @@
       "home": "HOQUEI CLARET A",
       "away": "CP FOLGUEROLES A",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4813&vista=calendar&partido=158140"
+    },
+    {
+      "league": "4818",
+      "id": "161393",
+      "iso": "2026-12-12",
+      "time": "11:00",
+      "home": "HOQUEI CASAL ESPLUGA",
+      "away": "CLUB PATI CALAFELL B",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4818&vista=calendar&partido=161393"
     }
   ]
 }
