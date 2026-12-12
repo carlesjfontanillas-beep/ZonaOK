@@ -518707,6 +518707,79 @@
         }
       },
       "statsRevision": 4
+    },
+    "4787|149859": {
+      "status": "verified",
+      "fingerprint": "[2,6,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4787&vista=calendar&partido=149859\"]",
+      "checkedAt": "2026-12-12T17:37:57.700412+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "2",
+            "away": "6"
+          },
+          "FALTES": {
+            "home": "6",
+            "away": "5"
+          },
+          "TARGETES BLAVES": {
+            "home": "2",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 6,
+          "away": 5
+        },
+        "header": {
+          "competition": "INFANTIL PLATA 3",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ DANI PEDROSA",
+          "dateTime": "12/12/2026 - 17:15",
+          "round": "JORNADA 11",
+          "referee1": "PEREZ CLARAMUNT, ORIOL"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "VILARDELL MONLEON, JORDI"
+            },
+            {
+              "role": "Delegat",
+              "name": "MARTINEZ LOPEZ, JAVI"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "LLORENS TRUYOLS, ALBERT"
+            },
+            {
+              "role": "Delegat",
+              "name": "ROBLEDO CALVO, LAURA"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "2-6",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
     }
   }
 }

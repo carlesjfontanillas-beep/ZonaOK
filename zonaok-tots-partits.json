@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-12T17:35:52Z",
+  "updatedAt": "2026-12-12T17:40:37Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-11T08:25:10Z",
@@ -170469,20 +170469,22 @@
       "venue": "PAVELLÓ DANI PEDROSA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "149859",
+      "leagueId": "4787",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4787&vista=calendar&partido=149859",
       "status": "FINAL",
       "round": "",
       "homeScore": 2,
       "awayScore": 6,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-12T17:35:51Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-12T17:37:57.700412+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-12T17:35:51Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-12T17:35:51Z",
-      "lastDirecteAt": "2026-12-12T17:35:51Z"
+      "lastDirecteAt": "2026-12-12T17:35:51Z",
+      "actaCheckedAt": "2026-12-12T17:37:57.700412+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-12-12",
@@ -289361,8 +289363,8 @@
   "stats": {
     "total": 12242,
     "withScores": 6946,
-    "withActaLinks": 6856,
-    "verifiedActes": 6761
+    "withActaLinks": 6857,
+    "verifiedActes": 6762
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
