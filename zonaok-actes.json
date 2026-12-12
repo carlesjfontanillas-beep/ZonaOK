@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-12T20:00:45Z",
+  "generatedAt": "2026-12-12T20:07:51Z",
   "source": "FECAPA-PLAYWRIGHT",
   "fixtures": [
     {
@@ -62104,6 +62104,15 @@
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4787&vista=calendar&partido=158023"
     },
     {
+      "league": "4779",
+      "id": "147850",
+      "iso": "2026-12-12",
+      "time": "18:45",
+      "home": "CLUB HOQUEI PRAT",
+      "away": "CH PALAFRUGELL",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=147850"
+    },
+    {
       "league": "4810",
       "id": "154430",
       "iso": "2026-12-12",
@@ -62246,6 +62255,33 @@
       "home": "CE ARENYS DE MUNT SOLARTRADEX",
       "away": "HOQUEI CLUB CASTELLAR",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4774&vista=calendar&partido=146420"
+    },
+    {
+      "league": "4774",
+      "id": "146417",
+      "iso": "2026-12-12",
+      "time": "19:00",
+      "home": "UEH BARBERÀ",
+      "away": "CLUB HOQUEI CADÍ",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4774&vista=calendar&partido=146417"
+    },
+    {
+      "league": "4779",
+      "id": "148390",
+      "iso": "2026-12-12",
+      "time": "19:30",
+      "home": "CLUB PATÍ RIBES FRESER",
+      "away": "CLUB PATÍ CENTELLES",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148390"
+    },
+    {
+      "league": "4774",
+      "id": "146416",
+      "iso": "2026-12-12",
+      "time": "19:30",
+      "home": "HOQUEI CLUB RIPOLL",
+      "away": "CLUB PATÍ VOLTREGÀ - MASIES",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4774&vista=calendar&partido=146416"
     }
   ]
 }
