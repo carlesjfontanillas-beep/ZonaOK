@@ -7,6 +7,8 @@ on:
       - 'rfep/estadistiques_rfep.py'
       - 'rfep/auto_he_plan.py'
       - 'rfep/auto_he.py'
+  schedule:
+    - cron: '42 * * * *'
   workflow_dispatch:
 permissions:
   contents: write
