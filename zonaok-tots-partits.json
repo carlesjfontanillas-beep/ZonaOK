@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-12T16:01:26Z",
+  "updatedAt": "2026-12-12T16:04:06Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-11T08:25:10Z",
@@ -168910,16 +168910,16 @@
       "venue": "PAVELLÓ MUNICIPAL CALDES DE MALAVELLA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "159297",
+      "leagueId": "4791",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4791&vista=calendar&partido=159297",
       "status": "FINAL",
       "round": "",
       "homeScore": 11,
       "awayScore": 4,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-12T16:01:25Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-12T16:03:01.220393+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-12T16:01:25Z",
       "lastAgendaAt": "2026-12-01T08:15:52Z",
       "agendaScheduleChange": {
@@ -168929,7 +168929,9 @@
         "proof": "unique-season-pair"
       },
       "finalDetectedAt": "2026-12-12T16:01:25Z",
-      "lastDirecteAt": "2026-12-12T16:01:25Z"
+      "lastDirecteAt": "2026-12-12T16:01:25Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-12T16:03:01.220393+00:00"
     },
     {
       "iso": "2026-12-12",
@@ -289035,8 +289037,8 @@
   "stats": {
     "total": 12238,
     "withScores": 6891,
-    "withActaLinks": 6807,
-    "verifiedActes": 6712
+    "withActaLinks": 6808,
+    "verifiedActes": 6713
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",

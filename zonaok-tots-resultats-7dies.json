@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-12T16:01:26Z",
+  "publishedAt": "2026-12-12T16:04:08Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "resultats-7dies",
   "agendaCount": 12238,
@@ -10819,16 +10819,16 @@
       "venue": "PAVELLÓ MUNICIPAL CALDES DE MALAVELLA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "159297",
+      "leagueId": "4791",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4791&vista=calendar&partido=159297",
       "status": "FINAL",
       "round": "",
       "homeScore": 11,
       "awayScore": 4,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-12T16:01:25Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-12T16:03:01.220393+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-12T16:01:25Z",
       "lastAgendaAt": "2026-12-01T08:15:52Z",
       "agendaScheduleChange": {
@@ -10838,7 +10838,9 @@
         "proof": "unique-season-pair"
       },
       "finalDetectedAt": "2026-12-12T16:01:25Z",
-      "lastDirecteAt": "2026-12-12T16:01:25Z"
+      "lastDirecteAt": "2026-12-12T16:01:25Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-12T16:03:01.220393+00:00"
     },
     {
       "iso": "2026-12-12",

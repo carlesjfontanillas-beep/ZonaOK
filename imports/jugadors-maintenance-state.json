@@ -515018,6 +515018,83 @@
         }
       },
       "statsRevision": 4
+    },
+    "4791|159297": {
+      "status": "verified",
+      "fingerprint": "[11,4,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4791&vista=calendar&partido=159297\"]",
+      "checkedAt": "2026-12-12T16:03:01.220393+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "11",
+            "away": "4"
+          },
+          "FALTES": {
+            "home": "6",
+            "away": "6"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 6,
+          "away": 6
+        },
+        "header": {
+          "competition": "ALEVÍ BRONZE",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ MUNICIPAL CALDES DE MALAVELLA",
+          "dateTime": "12/12/2026 - 15:45",
+          "round": "JORNADA 12",
+          "referee1": "MARTI CARBONELL, MARC"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "UBIETO MAS, ANTONIO"
+            },
+            {
+              "role": "Delegat",
+              "name": "EXPOSITO, YOLANDA"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "BARCONS MORA, ERIC"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "PATERNA GARCIA, IÑAKI"
+            },
+            {
+              "role": "Delegat",
+              "name": "COROMINAS VIÑOLAS, ARIADNA"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "11-4",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
     }
   }
 }
