@@ -90,6 +90,35 @@ def window(rows, now):
             and at - timedelta(hours=1) <= now < at + timedelta(hours=3)]
 
 
+def has_unconsolidated_final(agenda, results, live, now):
+    """Require a uniquely identified official final still missing from results."""
+    from urllib.parse import urlsplit, parse_qs
+    agenda_counts = Counter(exact(r) for r in agenda if public_fixture(r))
+    official_ids = {exact(r): str(r.get("matchId") or "") for r in agenda if public_fixture(r)}
+    completed = {exact(r) for r in results if r.get("status") == "FINAL"}
+    for r in live:
+        key, mid, league = exact(r), str(r.get("matchId") or ""), str(r.get("leagueId") or "")
+        if (key in completed or agenda_counts[key] != 1 or not mid.isdigit()
+                or official_ids.get(key) != mid or r.get("status") != "FINAL"
+                or r.get("scoreSource") != "WSE"
+                or not all(type(r.get(k)) is int and r[k] >= 0
+                           for k in ("homeScore", "awayScore"))):
+            continue
+        start = kickoff(r)
+        if start is None or not timedelta() <= now - start <= timedelta(days=2):
+            continue
+        if instant(r.get("scoreUpdatedAt")) is None:
+            continue
+        url = urlsplit(str(r.get("actaUrl") or ""))
+        query = parse_qs(url.query)
+        if (url.scheme == "https"
+                and url.hostname in ("www.wse.sidgad.com", "wse.sidgad.com")
+                and query.get("liga") == [league]
+                and query.get("partido") == [mid]):
+            return True
+    return False
+
+
 def collect(agenda, results, live, incidents, now, prior=None, schedule_observed=None):
     official_finals = {exact(r) for r in results + live if r.get("status") == "FINAL"}
     old_rows = {pair(r): r for r in prior or []}
@@ -171,6 +200,10 @@ def main():
             finals = {exact(r) for r in results["rows"] + live["rows"]
                       if r.get("status") == "FINAL" and r.get("scoreSource") == "WSE"}
             due = any(kickoff(r) <= now + timedelta(minutes=15) and exact(r) not in finals for r in active)
+            # Finish persisting a previously verified final even if no live
+            # matches remain. No additional WSE request is necessary.
+            due = due or has_unconsolidated_final(agenda["rows"], results["rows"],
+                                                   live["rows"], now)
             print("run=" + str(due).lower())
             return
         prior = read(args.previous_agenda)["rows"] if args.previous_agenda else None
