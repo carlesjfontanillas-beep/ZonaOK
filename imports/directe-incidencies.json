@@ -1,6 +1,6 @@
 {
   "new": 0,
-  "updated": 10,
+  "updated": 9,
   "unmatched": 5,
   "ambiguousOrInvalid": 0,
   "unchanged": 47,
@@ -13,8 +13,8 @@
         "competition": "OK LIGA PLATA NORTE",
         "home": "CHO",
         "away": "GEG",
-        "homeScore": 0,
-        "awayScore": 1,
+        "homeScore": 1,
+        "awayScore": 2,
         "homeLogo": "",
         "awayLogo": "",
         "leagueId": "",
@@ -118,8 +118,8 @@
           "competition": "JUVENIL PLATA 4",
           "home": "CP FOLGUEROLES A",
           "away": "FARNERS B",
-          "leagueId": "",
-          "matchId": ""
+          "leagueId": "4785",
+          "matchId": "150693"
         },
         {
           "iso": "2026-12-12",
@@ -268,8 +268,8 @@
         "competition": "OK LIGA PLATA NORTE",
         "home": "LUB",
         "away": "BAR",
-        "homeScore": 0,
-        "awayScore": 1,
+        "homeScore": 2,
+        "awayScore": 2,
         "homeLogo": "",
         "awayLogo": "",
         "leagueId": "",
@@ -391,6 +391,6 @@
   ],
   "stateRegistered": 0,
   "stateRegistrationDetails": [],
-  "legacyActes": 6898,
-  "resultsLast7Days": 507
+  "legacyActes": 6903,
+  "resultsLast7Days": 512
 }
