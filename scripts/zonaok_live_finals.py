@@ -46,21 +46,9 @@ def recent_acta_final(r,now):
     if re.search(r'EN JOC|EN DIRECTE|EN DIRECTO|LIVE|PLAYING|PRIMERA PART|SEGONA PART|DESCANS',norm(r.get('status'))):return False
     return all(type(r.get(k)) is int and r[k]>=0 for k in ('homeScore','awayScore'))
 
-def ordinary_acta_delay_elapsed(r,now):
-    """Wait 45 minutes from the observed final for ordinary HC only."""
-    from zonaok_match_cycle import hc_incident_fixture
-    if hc_incident_fixture(r):return True
-    observed=stamp(r.get('finalDetectedAt'))
-    if observed:return now-observed>=timedelta(minutes=45)
-    # Legacy finals may lack a detection stamp. Use a conservative estimated
-    # end (105 min after kickoff) plus 45 min; never invent a final result.
-    try:kickoff=datetime.strptime(str(r.get('iso'))+' '+str(r.get('time')),'%Y-%m-%d %H:%M').replace(tzinfo=MADRID)
-    except (ValueError,TypeError):return False
-    return now-kickoff>=timedelta(minutes=150)
-
 def live_acta_eligible(r,now):
-    """Retry explicit finals only after their competition-specific delay."""
-    return current_final(r,now) and recent_acta_final(r,now) and ordinary_acta_delay_elapsed(r,now)
+    """A verified final is eligible immediately; never delay an acta artificially."""
+    return current_final(r,now) and recent_acta_final(r,now)
 
 def live_acta_pending(r,now):
     return live_acta_eligible(r,now) and r.get('actaState')!='available'
