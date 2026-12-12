@@ -517495,6 +517495,87 @@
         }
       },
       "statsRevision": 4
+    },
+    "4786|152348": {
+      "status": "verified",
+      "fingerprint": "[4,5,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152348\"]",
+      "checkedAt": "2026-12-12T16:55:50.453333+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "4",
+            "away": "5"
+          },
+          "FALTES": {
+            "home": "8",
+            "away": "7"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 8,
+          "away": 7
+        },
+        "header": {
+          "competition": "INFANTIL OR 9",
+          "season": "2026/2027",
+          "venue": "COMPLEX ESPORTIU DE LES COMES",
+          "dateTime": "12/12/2026 - 16:30",
+          "round": "JORNADA 12",
+          "referee1": "GRASES BUNDÓ, RAIMON"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "2n entrenador",
+              "name": "MORA TAPIERO, HARRY"
+            },
+            {
+              "role": "Delegat",
+              "name": "MONTOLIO SUCARRATS, ANNA"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "FARRES REQUESENS, GUILLEM"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "NOGAREDA CARMONA, ROC"
+            }
+          ],
+          "away": [
+            {
+              "role": "Delegat",
+              "name": "GIRALT ROCA, FRANCISCO JAVIER"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "FIGUERAS LLOPART, ANIOL"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "4-5",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
     }
   }
 }
