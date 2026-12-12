@@ -104,7 +104,17 @@ def child_completed(run):
     if run.get('conclusion')!='success':return False
     # A green guard with the actual worker skipped is not completion.
     jobs=api(f"actions/runs/{run['id']}/jobs?filter=latest&per_page=100")['jobs']
-    return any(j.get('conclusion')=='success' and str(j.get('name','')).lower()!='guard' for j in jobs)
+    for job in jobs:
+        if job.get('conclusion') != 'success' or str(job.get('name','')).lower() == 'guard':
+            continue
+        steps = job.get('steps') or []
+        # WS recovery can legitimately have no eligible work, but a skipped
+        # queue check means that the mode guard deferred the entire turn.
+        checks = [s for s in steps if s.get('name') == 'Check pending work']
+        if checks and not any(s.get('conclusion') == 'success' for s in checks):
+            continue
+        return True
+    return False
 
 def task_state(task,stage,now):
     history=child_history(task,stage,now)
