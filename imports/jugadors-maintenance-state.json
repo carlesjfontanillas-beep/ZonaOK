@@ -229,7 +229,7 @@
       "checkedAt": "2026-11-27T05:41:08.660329+00:00"
     }
   },
-  "blockCursor": 0,
+  "blockCursor": 1,
   "matches": {
     "4782|151057": {
       "status": "pending",
@@ -18533,8 +18533,10 @@
     "4786|152197": {
       "status": "pending",
       "fingerprint": "[1,7,\"\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152197\"]",
-      "checkedAt": "2026-12-04T07:27:26.553940+00:00",
-      "statsAttemptRevision": 4
+      "checkedAt": "2026-12-12T04:15:46.671330+00:00",
+      "statsAttemptRevision": 4,
+      "partial": false,
+      "incompleteReason": "TimeoutError"
     },
     "4786|152199": {
       "status": "verified",
@@ -90528,8 +90530,10 @@
     "4784|151815": {
       "status": "pending",
       "fingerprint": "[3,8,\"\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151815\"]",
-      "checkedAt": "2026-12-04T07:27:46.455788+00:00",
-      "statsAttemptRevision": 4
+      "checkedAt": "2026-12-12T04:17:38.296874+00:00",
+      "statsAttemptRevision": 4,
+      "partial": false,
+      "incompleteReason": "timeout"
     },
     "4786|151868": {
       "status": "verified",
@@ -121431,8 +121435,10 @@
     "4786|152208": {
       "status": "pending",
       "fingerprint": "[8,0,\"\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152208\"]",
-      "checkedAt": "2026-12-04T07:27:39.605043+00:00",
-      "statsAttemptRevision": 4
+      "checkedAt": "2026-12-12T04:17:25.660379+00:00",
+      "statsAttemptRevision": 4,
+      "partial": false,
+      "incompleteReason": "TimeoutError"
     },
     "4786|152264": {
       "status": "verified",
@@ -151136,8 +151142,10 @@
     "4786|152213": {
       "status": "pending",
       "fingerprint": "[8,2,\"\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152213\"]",
-      "checkedAt": "2026-12-04T07:27:33.004871+00:00",
-      "statsAttemptRevision": 4
+      "checkedAt": "2026-12-12T04:16:52.998893+00:00",
+      "statsAttemptRevision": 4,
+      "partial": false,
+      "incompleteReason": "TimeoutError"
     },
     "4786|152214": {
       "status": "verified",
