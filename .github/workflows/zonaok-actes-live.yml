@@ -20,8 +20,10 @@ env:
 permissions:
   contents: write
   actions: write
+# Les actes disposen de fusió optimista i reintents sobre main;
+# no poden bloquejar la cua prioritària de marcadors HC/HE durant 35 minuts.
 concurrency:
-  group: zonaok-import-global-hc-he
+  group: zonaok-hc-actes-serial
   cancel-in-progress: false
   queue: max
 jobs:
