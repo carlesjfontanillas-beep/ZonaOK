@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-12T16:24:32Z",
+  "generatedAt": "2026-12-12T16:37:25Z",
   "source": "FECAPA-PLAYWRIGHT",
   "fixtures": [
     {
@@ -61303,6 +61303,15 @@
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4805&vista=calendar&partido=157581"
     },
     {
+      "league": "4786",
+      "id": "152013",
+      "iso": "2026-12-12",
+      "time": "16:00",
+      "home": "AUTO VIGATANA PATÍ VIC A",
+      "away": "HOQUEI CLUB ALPICAT B",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152013"
+    },
+    {
       "league": "4787",
       "id": "149680",
       "iso": "2026-12-12",
@@ -61310,6 +61319,51 @@
       "home": "CP JONQUERENC",
       "away": "FARNERS C",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4787&vista=calendar&partido=149680"
+    },
+    {
+      "league": "4782",
+      "id": "151118",
+      "iso": "2026-12-12",
+      "time": "16:00",
+      "home": "CP CONGRÉS A",
+      "away": "CLUB HOQUEI VILASSAR",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=calendar&partido=151118"
+    },
+    {
+      "league": "4783",
+      "id": "150793",
+      "iso": "2026-12-12",
+      "time": "16:00",
+      "home": "CLUB ESPORTIU OLESA PATI",
+      "away": "PONS LLEIDA",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4783&vista=calendar&partido=150793"
+    },
+    {
+      "league": "4789",
+      "id": "152518",
+      "iso": "2026-12-12",
+      "time": "16:15",
+      "home": "CE NOIA FREIXENET B",
+      "away": "UNIÓ ESPORTIVA D'HORTA A",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=152518"
+    },
+    {
+      "league": "4790",
+      "id": "149041",
+      "iso": "2026-12-12",
+      "time": "16:15",
+      "home": "CH RIPOLLET B",
+      "away": "MOLLET HC B",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=calendar&partido=149041"
+    },
+    {
+      "league": "4811",
+      "id": "155591",
+      "iso": "2026-12-12",
+      "time": "16:15",
+      "home": "VICIO PHC SANT CUGAT E",
+      "away": "CP CONGRES E",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4811&vista=calendar&partido=155591"
     },
     {
       "league": "4823",
@@ -61321,6 +61375,69 @@
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4823&vista=calendar&partido=161682"
     },
     {
+      "league": "4804",
+      "id": "158510",
+      "iso": "2026-12-12",
+      "time": "16:15",
+      "home": "HOQUEI CLARET",
+      "away": "GILI IGUALADA FEMENÍ HCP A",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4804&vista=calendar&partido=158510"
+    },
+    {
+      "league": "4794",
+      "id": "157040",
+      "iso": "2026-12-12",
+      "time": "16:15",
+      "home": "CLUB PATI TORRELLES",
+      "away": "CLUB HOQUEI SANTA PERPÈTUA",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4794&vista=calendar&partido=157040"
+    },
+    {
+      "league": "4794",
+      "id": "157037",
+      "iso": "2026-12-12",
+      "time": "16:15",
+      "home": "OXFORD HC SALT B",
+      "away": "PREDECAT IGUALADA FEMENÍ HCP B",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4794&vista=calendar&partido=157037"
+    },
+    {
+      "league": "4786",
+      "id": "152012",
+      "iso": "2026-12-12",
+      "time": "16:15",
+      "home": "HCSENTMENAT A",
+      "away": "CLUB PATÍ VILAFRANCA AKO A A",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152012"
+    },
+    {
+      "league": "4786",
+      "id": "152069",
+      "iso": "2026-12-12",
+      "time": "16:15",
+      "home": "CLUB PATÍ MALGRAT GRUP ESCOBAR",
+      "away": "CP CONGRÉS B",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152069"
+    },
+    {
+      "league": "4787",
+      "id": "149950",
+      "iso": "2026-12-12",
+      "time": "16:15",
+      "home": "CLUB HOQUEI PRAT",
+      "away": "CPI LA SAGRERA A",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4787&vista=calendar&partido=149950"
+    },
+    {
+      "league": "4810",
+      "id": "154483",
+      "iso": "2026-12-12",
+      "time": "16:30",
+      "home": "CLUB PATÍ VOLTREGÀ A",
+      "away": "CP CONGRES B",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4810&vista=calendar&partido=154483"
+    },
+    {
       "league": "4823",
       "id": "161740",
       "iso": "2026-12-12",
@@ -61328,6 +61445,15 @@
       "home": "CH OLOT D",
       "away": "CP JONQUERENC",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4823&vista=calendar&partido=161740"
+    },
+    {
+      "league": "4833",
+      "id": "163432",
+      "iso": "2026-12-12",
+      "time": "16:30",
+      "home": "CLUB HOQUEI MOLLERUSSA A",
+      "away": "HOQUEI CLUB ALPICAT A",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4833&vista=calendar&partido=163432"
     },
     {
       "league": "4819",
