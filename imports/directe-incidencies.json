@@ -1,9 +1,9 @@
 {
   "new": 0,
-  "updated": 12,
-  "unmatched": 1,
+  "updated": 8,
+  "unmatched": 2,
   "ambiguousOrInvalid": 0,
-  "unchanged": 21,
+  "unchanged": 33,
   "unmatchedDetails": [
     {
       "reason": "no_unique_fixture",
@@ -113,10 +113,38 @@
           "matchId": ""
         }
       ]
+    },
+    {
+      "reason": "no_unique_fixture",
+      "fecapa": {
+        "iso": "2026-12-12",
+        "time": "16:10",
+        "competition": "OK LIGA PLATA SUR",
+        "home": "CPM",
+        "away": "CEV",
+        "homeScore": 0,
+        "awayScore": 0,
+        "homeLogo": "",
+        "awayLogo": "",
+        "leagueId": "",
+        "matchId": "",
+        "status": "EN JOC"
+      },
+      "sameTimeCandidates": [
+        {
+          "iso": "2026-12-12",
+          "time": "16:10",
+          "competition": "JÚNIOR PLATA 2",
+          "home": "FENIE ENERGIA CERDANYOLA CCH",
+          "away": "CH RIPOLLET",
+          "leagueId": "",
+          "matchId": ""
+        }
+      ]
     }
   ],
   "stateRegistered": 0,
   "stateRegistrationDetails": [],
-  "legacyActes": 6767,
-  "resultsLast7Days": 375
+  "legacyActes": 6779,
+  "resultsLast7Days": 383
 }
