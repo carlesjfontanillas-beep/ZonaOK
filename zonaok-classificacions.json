@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-12T16:47:37.461633+00:00",
+  "capturedAt": "2026-12-12T16:54:26.757472+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -1925,8 +1925,8 @@
       "category": "1ª CATALANA FEMENINA",
       "competition": "1ª CATALANA FEMENINA",
       "leagueId": "4778",
-      "capturedAt": "2026-12-12T15:15:26.992523+00:00",
-      "standingsAt": "2026-12-12T15:15:26.992523+00:00",
+      "capturedAt": "2026-12-12T16:54:26.757472+00:00",
+      "standingsAt": "2026-12-12T16:54:26.757472+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4778&vista=clasificaciones",
       "standings": [
         {
@@ -1977,6 +1977,29 @@
         },
         {
           "pos": "3",
+          "team": "CH MATARÓ",
+          "teamId": "11868",
+          "teamLogo": "/fecapa/images/logos_clubes/263.PNG",
+          "played": "9",
+          "points": "19",
+          "gf": "32",
+          "ga": "26",
+          "difference": "6",
+          "stats": {
+            "PTS": "19",
+            "PJ": "9",
+            "PG": "6",
+            "PE": "1",
+            "PP": "2",
+            "GF": "32",
+            "GC": "26",
+            "DIF": "6"
+          },
+          "shortTeam": "CHM",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "4",
           "team": "CLUB PATI VILAFRANCA AKO",
           "teamId": "12604",
           "teamLogo": "/fecapa/images/logos_clubes/301.png",
@@ -1996,29 +2019,6 @@
             "DIF": "0"
           },
           "shortTeam": "CPV",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "4",
-          "team": "CH MATARÓ",
-          "teamId": "11868",
-          "teamLogo": "/fecapa/images/logos_clubes/263.PNG",
-          "played": "8",
-          "points": "16",
-          "gf": "31",
-          "ga": "26",
-          "difference": "5",
-          "stats": {
-            "PTS": "16",
-            "PJ": "8",
-            "PG": "5",
-            "PE": "1",
-            "PP": "2",
-            "GF": "31",
-            "GC": "26",
-            "DIF": "5"
-          },
-          "shortTeam": "CHM",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -2141,20 +2141,20 @@
           "team": "CP VILANOVA LA DAURADA",
           "teamId": "11484",
           "teamLogo": "/fecapa/images/logos_clubes/302.png",
-          "played": "9",
+          "played": "10",
           "points": "9",
           "gf": "25",
-          "ga": "40",
-          "difference": "-15",
+          "ga": "41",
+          "difference": "-16",
           "stats": {
             "PTS": "9",
-            "PJ": "9",
+            "PJ": "10",
             "PG": "3",
             "PE": "0",
-            "PP": "6",
+            "PP": "7",
             "GF": "25",
-            "GC": "40",
-            "DIF": "-15"
+            "GC": "41",
+            "DIF": "-16"
           },
           "shortTeam": "CPV",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -9280,8 +9280,8 @@
       "category": "JUVENIL",
       "competition": "JUVENIL OR",
       "leagueId": "4784",
-      "capturedAt": "2026-12-06T11:59:37.094738+00:00",
-      "standingsAt": "2026-12-06T11:59:37.094738+00:00",
+      "capturedAt": "2026-12-12T16:54:26.757472+00:00",
+      "standingsAt": "2026-12-12T16:54:26.757472+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=clasificaciones",
       "standings": [
         {
@@ -9289,20 +9289,20 @@
           "team": "IGUALADA HC A",
           "teamId": "12404",
           "teamLogo": "/fecapa/images/logos_clubes/252_1.png",
-          "played": "10",
-          "points": "28",
-          "gf": "61",
+          "played": "11",
+          "points": "31",
+          "gf": "64",
           "ga": "14",
-          "difference": "47",
+          "difference": "50",
           "stats": {
-            "PTS": "28",
-            "PJ": "10",
-            "PG": "9",
+            "PTS": "31",
+            "PJ": "11",
+            "PG": "10",
             "PE": "1",
             "PP": "0",
-            "GF": "61",
+            "GF": "64",
             "GC": "14",
-            "DIF": "47"
+            "DIF": "50"
           },
           "shortTeam": "IHCA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -9335,20 +9335,20 @@
           "team": "AHC ANDORRA",
           "teamId": "11111",
           "teamLogo": "/fecapa/images/logos_clubes/428_1.png",
-          "played": "9",
+          "played": "10",
           "points": "14",
           "gf": "39",
-          "ga": "20",
-          "difference": "19",
+          "ga": "23",
+          "difference": "16",
           "stats": {
             "PTS": "14",
-            "PJ": "9",
+            "PJ": "10",
             "PG": "4",
             "PE": "2",
-            "PP": "3",
+            "PP": "4",
             "GF": "39",
-            "GC": "20",
-            "DIF": "19"
+            "GC": "23",
+            "DIF": "16"
           },
           "shortTeam": "AHC",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -9968,8 +9968,8 @@
       "category": "JUVENIL",
       "competition": "JUVENIL PLATA",
       "leagueId": "4785",
-      "capturedAt": "2026-12-12T13:25:04.276376+00:00",
-      "standingsAt": "2026-12-12T13:25:04.276376+00:00",
+      "capturedAt": "2026-12-12T16:54:26.757472+00:00",
+      "standingsAt": "2026-12-12T16:54:26.757472+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=clasificaciones",
       "standings": [
         {
@@ -10020,6 +10020,29 @@
         },
         {
           "pos": "3",
+          "team": "CLUB PATI CALAFELL C",
+          "teamId": "12514",
+          "teamLogo": "/fecapa/images/logos_clubes/322.png",
+          "played": "10",
+          "points": "20",
+          "gf": "40",
+          "ga": "31",
+          "difference": "9",
+          "stats": {
+            "PTS": "20",
+            "PJ": "10",
+            "PG": "6",
+            "PE": "2",
+            "PP": "2",
+            "GF": "40",
+            "GC": "31",
+            "DIF": "9"
+          },
+          "shortTeam": "CPCC",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "4",
           "team": "IGUALADA HC E",
           "teamId": "12409",
           "teamLogo": "/fecapa/images/logos_clubes/252_1.png",
@@ -10042,47 +10065,24 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "4",
-          "team": "CLUB PATI CALAFELL C",
-          "teamId": "12514",
-          "teamLogo": "/fecapa/images/logos_clubes/322.png",
-          "played": "9",
-          "points": "17",
-          "gf": "36",
-          "ga": "28",
-          "difference": "8",
-          "stats": {
-            "PTS": "17",
-            "PJ": "9",
-            "PG": "5",
-            "PE": "2",
-            "PP": "2",
-            "GF": "36",
-            "GC": "28",
-            "DIF": "8"
-          },
-          "shortTeam": "CPCC",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
           "pos": "5",
           "team": "PONS LLEIDA C",
           "teamId": "12296",
           "teamLogo": "/fecapa/images/logos_clubes/339.png",
-          "played": "9",
+          "played": "10",
           "points": "15",
-          "gf": "45",
-          "ga": "31",
-          "difference": "14",
+          "gf": "48",
+          "ga": "35",
+          "difference": "13",
           "stats": {
             "PTS": "15",
-            "PJ": "9",
+            "PJ": "10",
             "PG": "4",
             "PE": "3",
-            "PP": "2",
-            "GF": "45",
-            "GC": "31",
-            "DIF": "14"
+            "PP": "3",
+            "GF": "48",
+            "GC": "35",
+            "DIF": "13"
           },
           "shortTeam": "LECC",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -10657,8 +10657,8 @@
       "category": "JUVENIL",
       "competition": "JUVENIL PLATA",
       "leagueId": "4785",
-      "capturedAt": "2026-12-12T13:05:00.144295+00:00",
-      "standingsAt": "2026-12-12T13:05:00.144295+00:00",
+      "capturedAt": "2026-12-12T16:54:26.757472+00:00",
+      "standingsAt": "2026-12-12T16:54:26.757472+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=clasificaciones",
       "standings": [
         {
@@ -10781,20 +10781,20 @@
           "team": "ROTOTANK BIGUES I RIELLS",
           "teamId": "11493",
           "teamLogo": "/fecapa/images/logos_clubes/236.gif",
-          "played": "10",
+          "played": "11",
           "points": "18",
-          "gf": "45",
-          "ga": "32",
-          "difference": "13",
+          "gf": "48",
+          "ga": "36",
+          "difference": "12",
           "stats": {
             "PTS": "18",
-            "PJ": "10",
+            "PJ": "11",
             "PG": "5",
             "PE": "3",
-            "PP": "2",
-            "GF": "45",
-            "GC": "32",
-            "DIF": "13"
+            "PP": "3",
+            "GF": "48",
+            "GC": "36",
+            "DIF": "12"
           },
           "shortTeam": "BIR",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -10870,6 +10870,29 @@
         },
         {
           "pos": "10",
+          "team": "FENIE ENERGIA CERDANYOLA CCH C",
+          "teamId": "11945",
+          "teamLogo": "/fecapa/images/logos_clubes/244.png",
+          "played": "11",
+          "points": "12",
+          "gf": "44",
+          "ga": "46",
+          "difference": "-2",
+          "stats": {
+            "PTS": "12",
+            "PJ": "11",
+            "PG": "4",
+            "PE": "0",
+            "PP": "7",
+            "GF": "44",
+            "GC": "46",
+            "DIF": "-2"
+          },
+          "shortTeam": "CCHC",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "11",
           "team": "CLUB HOQUEI VILASSAR",
           "teamId": "11923",
           "teamLogo": "/fecapa/images/logos_clubes/303_1.png",
@@ -10892,7 +10915,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "11",
+          "pos": "12",
           "team": "CH LES FRANQUESES",
           "teamId": "11629",
           "teamLogo": "/fecapa/images/logos_clubes/477.png",
@@ -10915,7 +10938,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "12",
+          "pos": "13",
           "team": "CH MATARÓ C",
           "teamId": "11874",
           "teamLogo": "/fecapa/images/logos_clubes/263.PNG",
@@ -10935,29 +10958,6 @@
             "DIF": "-27"
           },
           "shortTeam": "CHMC",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "13",
-          "team": "FENIE ENERGIA CERDANYOLA CCH C",
-          "teamId": "11945",
-          "teamLogo": "/fecapa/images/logos_clubes/244.png",
-          "played": "10",
-          "points": "9",
-          "gf": "40",
-          "ga": "43",
-          "difference": "-3",
-          "stats": {
-            "PTS": "9",
-            "PJ": "10",
-            "PG": "3",
-            "PE": "0",
-            "PP": "7",
-            "GF": "40",
-            "GC": "43",
-            "DIF": "-3"
-          },
-          "shortTeam": "CCHC",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -29883,11 +29883,35 @@
       "competition": "BCN PREBENJAMI BRONZE",
       "leagueId": "4815",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4815&vista=clasificaciones",
-      "capturedAt": "2026-12-04T05:12:30.278991+00:00",
-      "standingsAt": "2026-12-04T05:12:30.278991+00:00",
+      "capturedAt": "2026-12-12T16:54:26.757472+00:00",
+      "standingsAt": "2026-12-12T16:54:26.757472+00:00",
       "standings": [
         {
           "pos": "1",
+          "team": "HOQUEI PATINS TONA B",
+          "teamId": "12390",
+          "teamLogo": "/fecapa/images/logos_clubes/296.png",
+          "played": "9",
+          "points": "22",
+          "gf": "31",
+          "ga": "12",
+          "difference": "19",
+          "stats": {
+            "PTS": "22",
+            "PJ": "9",
+            "PG": "7",
+            "PE": "1",
+            "PP": "1",
+            "GF": "31",
+            "GC": "12",
+            "DIF": "19",
+            "SAN": "0"
+          },
+          "shortTeam": "HPTB",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "2",
           "team": "CPI LA SAGRERA D",
           "teamId": "11910",
           "teamLogo": "/fecapa/images/logos_clubes/398.png",
@@ -29908,30 +29932,6 @@
             "SAN": "0"
           },
           "shortTeam": "CPID",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "2",
-          "team": "HOQUEI PATINS TONA B",
-          "teamId": "12390",
-          "teamLogo": "/fecapa/images/logos_clubes/296.png",
-          "played": "8",
-          "points": "19",
-          "gf": "27",
-          "ga": "12",
-          "difference": "15",
-          "stats": {
-            "PTS": "19",
-            "PJ": "8",
-            "PG": "6",
-            "PE": "1",
-            "PP": "1",
-            "GF": "27",
-            "GC": "12",
-            "DIF": "15",
-            "SAN": "0"
-          },
-          "shortTeam": "HPTB",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -30011,20 +30011,20 @@
           "team": "CHP SANT FELIU B",
           "teamId": "11967",
           "teamLogo": "/fecapa/images/logos_clubes/283.png",
-          "played": "9",
+          "played": "10",
           "points": "3",
           "gf": "5",
-          "ga": "33",
-          "difference": "-28",
+          "ga": "37",
+          "difference": "-32",
           "stats": {
             "PTS": "3",
-            "PJ": "9",
+            "PJ": "10",
             "PG": "1",
             "PE": "0",
-            "PP": "8",
+            "PP": "9",
             "GF": "5",
-            "GC": "33",
-            "DIF": "-28",
+            "GC": "37",
+            "DIF": "-32",
             "SAN": "0"
           },
           "shortTeam": "SAFB",
@@ -33408,8 +33408,8 @@
       "category": "BENJAMÍ PLATA GIRONA FASE1",
       "competition": "BENJAMÍ PLATA GIRONA FASE1",
       "leagueId": "4823",
-      "capturedAt": "2026-12-12T15:47:41.202232+00:00",
-      "standingsAt": "2026-12-12T15:47:41.202232+00:00",
+      "capturedAt": "2026-12-12T16:54:26.757472+00:00",
+      "standingsAt": "2026-12-12T16:54:26.757472+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4823&vista=clasificaciones",
       "standings": [
         {
@@ -33437,6 +33437,52 @@
         },
         {
           "pos": "2",
+          "team": "OXFORD HC SALT A",
+          "teamId": "11528",
+          "teamLogo": "/fecapa/images/logos_clubes/318_1.png",
+          "played": "10",
+          "points": "18",
+          "gf": "56",
+          "ga": "27",
+          "difference": "29",
+          "stats": {
+            "PTS": "18",
+            "PJ": "10",
+            "PG": "6",
+            "PE": "0",
+            "PP": "4",
+            "GF": "56",
+            "GC": "27",
+            "DIF": "29"
+          },
+          "shortTeam": "HCSA",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "3",
+          "team": "CH PALAFRUGELL D",
+          "teamId": "11234",
+          "teamLogo": "/fecapa/images/logos_clubes/316.png",
+          "played": "9",
+          "points": "18",
+          "gf": "49",
+          "ga": "35",
+          "difference": "14",
+          "stats": {
+            "PTS": "18",
+            "PJ": "9",
+            "PG": "6",
+            "PE": "0",
+            "PP": "3",
+            "GF": "49",
+            "GC": "35",
+            "DIF": "14"
+          },
+          "shortTeam": "CHPD",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "4",
           "team": "CP BLANES",
           "teamId": "11175",
           "teamLogo": "/fecapa/images/logos_clubes/517_1.png",
@@ -33456,52 +33502,6 @@
             "DIF": "14"
           },
           "shortTeam": "CPBA",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "3",
-          "team": "OXFORD HC SALT A",
-          "teamId": "11528",
-          "teamLogo": "/fecapa/images/logos_clubes/318_1.png",
-          "played": "9",
-          "points": "18",
-          "gf": "54",
-          "ga": "21",
-          "difference": "33",
-          "stats": {
-            "PTS": "18",
-            "PJ": "9",
-            "PG": "6",
-            "PE": "0",
-            "PP": "3",
-            "GF": "54",
-            "GC": "21",
-            "DIF": "33"
-          },
-          "shortTeam": "HCSA",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "4",
-          "team": "CH PALAFRUGELL D",
-          "teamId": "11234",
-          "teamLogo": "/fecapa/images/logos_clubes/316.png",
-          "played": "8",
-          "points": "15",
-          "gf": "43",
-          "ga": "33",
-          "difference": "10",
-          "stats": {
-            "PTS": "15",
-            "PJ": "8",
-            "PG": "5",
-            "PE": "0",
-            "PP": "3",
-            "GF": "43",
-            "GC": "33",
-            "DIF": "10"
-          },
-          "shortTeam": "CHPD",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -39763,14 +39763,14 @@
     {
       "leagueId": "4778",
       "group": "1ª CATALANA FEMENINA GRUP B",
-      "team": "CLUB PATI VILAFRANCA AKO",
-      "shortTeam": "CPV"
+      "team": "CH MATARÓ",
+      "shortTeam": "CHM"
     },
     {
       "leagueId": "4778",
       "group": "1ª CATALANA FEMENINA GRUP B",
-      "team": "CH MATARÓ",
-      "shortTeam": "CHM"
+      "team": "CLUB PATI VILAFRANCA AKO",
+      "shortTeam": "CPV"
     },
     {
       "leagueId": "4778",
@@ -41725,14 +41725,14 @@
     {
       "leagueId": "4785",
       "group": "JUVENIL PLATA 1",
-      "team": "IGUALADA HC E",
-      "shortTeam": "IHCE"
+      "team": "CLUB PATI CALAFELL C",
+      "shortTeam": "CPCC"
     },
     {
       "leagueId": "4785",
       "group": "JUVENIL PLATA 1",
-      "team": "CLUB PATI CALAFELL C",
-      "shortTeam": "CPCC"
+      "team": "IGUALADA HC E",
+      "shortTeam": "IHCE"
     },
     {
       "leagueId": "4785",
@@ -41941,6 +41941,12 @@
     {
       "leagueId": "4785",
       "group": "JUVENIL PLATA 3",
+      "team": "FENIE ENERGIA CERDANYOLA CCH C",
+      "shortTeam": "CCHC"
+    },
+    {
+      "leagueId": "4785",
+      "group": "JUVENIL PLATA 3",
       "team": "CLUB HOQUEI VILASSAR",
       "shortTeam": "CHV"
     },
@@ -41955,12 +41961,6 @@
       "group": "JUVENIL PLATA 3",
       "team": "CH MATARÓ C",
       "shortTeam": "CHMC"
-    },
-    {
-      "leagueId": "4785",
-      "group": "JUVENIL PLATA 3",
-      "team": "FENIE ENERGIA CERDANYOLA CCH C",
-      "shortTeam": "CCHC"
     },
     {
       "leagueId": "4785",
@@ -46651,14 +46651,14 @@
     {
       "leagueId": "4815",
       "group": "BCN PREBENJAMI BRONZE 1",
-      "team": "CPI LA SAGRERA D",
-      "shortTeam": "CPID"
+      "team": "HOQUEI PATINS TONA B",
+      "shortTeam": "HPTB"
     },
     {
       "leagueId": "4815",
       "group": "BCN PREBENJAMI BRONZE 1",
-      "team": "HOQUEI PATINS TONA B",
-      "shortTeam": "HPTB"
+      "team": "CPI LA SAGRERA D",
+      "shortTeam": "CPID"
     },
     {
       "leagueId": "4815",
@@ -47521,12 +47521,6 @@
     {
       "leagueId": "4823",
       "group": "BENJAMÍ PLATA GIRONA FASE1 GRUP B",
-      "team": "CP BLANES",
-      "shortTeam": "CPBA"
-    },
-    {
-      "leagueId": "4823",
-      "group": "BENJAMÍ PLATA GIRONA FASE1 GRUP B",
       "team": "OXFORD HC SALT A",
       "shortTeam": "HCSA"
     },
@@ -47535,6 +47529,12 @@
       "group": "BENJAMÍ PLATA GIRONA FASE1 GRUP B",
       "team": "CH PALAFRUGELL D",
       "shortTeam": "CHPD"
+    },
+    {
+      "leagueId": "4823",
+      "group": "BENJAMÍ PLATA GIRONA FASE1 GRUP B",
+      "team": "CP BLANES",
+      "shortTeam": "CPBA"
     },
     {
       "leagueId": "4823",
