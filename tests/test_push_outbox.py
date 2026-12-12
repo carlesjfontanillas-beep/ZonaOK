@@ -25,6 +25,32 @@ class MemoryStore:
         return self.state
 
 class DurablePushTests(unittest.TestCase):
+    def test_backlog_after_successful_slice_is_not_failure(self):
+        for lane in ("hc-events", "he-events", "ws-events"):
+            with self.subTest(lane=lane):
+                s=MemoryStore(lane)
+                ids=[format(i,"064x") for i in range(1,14)]
+                packet=events(*ids)
+                for e in packet["events"]:
+                    e["source"]={"hc-events":"FECAPA","he-events":"RFEP","ws-events":"WSE"}[lane]
+                    if lane == "ws-events":
+                        e["observedAt"]=q.now_iso()
+                def sender(p,t):
+                    rows=p["events"]
+                    response={"ok":True,"accepted":len(rows),"pending":0}
+                    if lane=="ws-events":
+                        response["wsResults"]={e["eventId"]:"accepted" for e in rows}
+                    return 200,response
+                r,ok=q.drain(s,packet,lambda:"fake",event_sender=sender)
+                self.assertTrue(ok)
+                self.assertEqual(r["outboxAcknowledged"],12)
+                self.assertEqual(r["outboxSelectedPending"],0)
+                self.assertEqual(r["outboxBacklog"],1)
+                self.assertEqual(r["outbox"]["pending"],1)
+                r,ok=q.drain(s,events(),lambda:"fake",event_sender=sender)
+                self.assertTrue(ok)
+                self.assertEqual(r["outbox"]["pending"],0)
+
     def test_partial_batch_survives_next_empty_capture(self):
         s=MemoryStore("hc-events")
         def unavailable(p,t):return 503,{"ok":False,"accepted":0,"duplicates":0,"pending":len(p["events"])}
