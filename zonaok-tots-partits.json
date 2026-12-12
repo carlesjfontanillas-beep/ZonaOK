@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-12T20:27:23Z",
+  "updatedAt": "2026-12-12T20:32:17Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-11T08:25:10Z",
@@ -172484,20 +172484,22 @@
       "venue": "MUNICIPAL D ESPORTS SANT CELONI",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "146919",
+      "leagueId": "4776",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4776&vista=calendar&partido=146919",
       "status": "FINAL",
       "round": "",
       "homeScore": 3,
       "awayScore": 1,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-12T20:27:22Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-12T20:29:21.349857+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-12T20:27:22Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-12T20:27:22Z",
-      "lastDirecteAt": "2026-12-12T20:27:22Z"
+      "lastDirecteAt": "2026-12-12T20:27:22Z",
+      "actaCheckedAt": "2026-12-12T20:29:21.349857+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-12-12",
@@ -289764,8 +289766,8 @@
   "stats": {
     "total": 12246,
     "withScores": 7019,
-    "withActaLinks": 6924,
-    "verifiedActes": 6827
+    "withActaLinks": 6925,
+    "verifiedActes": 6828
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",

@@ -523840,6 +523840,79 @@
         }
       },
       "statsRevision": 4
+    },
+    "4776|146919": {
+      "status": "verified",
+      "fingerprint": "[3,1,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4776&vista=calendar&partido=146919\"]",
+      "checkedAt": "2026-12-12T20:29:21.349857+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "3",
+            "away": "1"
+          },
+          "FALTES": {
+            "home": "7",
+            "away": "8"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 7,
+          "away": 8
+        },
+        "header": {
+          "competition": "1ª CATALANA GRUP A",
+          "season": "2026/2027",
+          "venue": "MUNICIPAL D ESPORTS SANT CELONI",
+          "dateTime": "12/12/2026 - 20:00",
+          "round": "JORNADA 13",
+          "referee1": "BASOLS TORRA, JORDI"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "UMBERT MOYA, ISRAEL"
+            },
+            {
+              "role": "Delegat",
+              "name": "GONZALEZ MARTINEZ, OLIVER"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "BATLLE ARNAU, ENRIC"
+            },
+            {
+              "role": "Delegat",
+              "name": "ABAD MOREJON DE GIRON, JAUME"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "3-1",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
     }
   }
 }
