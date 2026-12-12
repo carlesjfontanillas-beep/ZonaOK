@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-12T20:00:42Z",
+  "updatedAt": "2026-12-12T20:04:58Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-11T08:25:10Z",
@@ -314,14 +314,14 @@
       "unresolvedCount": 17
     },
     "directe": {
-      "capturedAt": "2026-12-12T19:49:45Z",
-      "mergedAt": "2026-12-12T19:49:47Z",
+      "capturedAt": "2026-12-12T20:04:57Z",
+      "mergedAt": "2026-12-12T20:04:58Z",
       "new": 0,
-      "updated": 5,
-      "unmatched": 4,
+      "updated": 7,
+      "unmatched": 3,
       "ambiguousOrInvalid": 0,
-      "unchanged": 35,
-      "stateRegistered": 0
+      "unchanged": 26,
+      "stateRegistered": 1
     },
     "actes": {
       "capturedAt": "2026-11-27T06:07:13Z",
@@ -171690,15 +171690,17 @@
       "matchId": "",
       "leagueId": "",
       "actaUrl": "",
-      "status": "",
+      "status": "FINAL",
       "round": "",
-      "homeScore": null,
-      "awayScore": null,
+      "homeScore": 3,
+      "awayScore": 4,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "",
-      "scoreSource": "",
-      "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "scoreUpdatedAt": "2026-12-12T20:04:57Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-12T20:04:57Z",
+      "lastAgendaAt": "2026-11-27T06:12:13Z",
+      "finalDetectedAt": "2026-12-12T20:04:57Z",
+      "lastDirecteAt": "2026-12-12T20:04:57Z"
     },
     {
       "iso": "2026-12-12",
@@ -172189,16 +172191,17 @@
       "matchId": "",
       "leagueId": "",
       "actaUrl": "",
-      "status": "EN JOC",
+      "status": "FINAL",
       "round": "",
       "homeScore": 8,
-      "awayScore": 4,
+      "awayScore": 5,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-12T19:49:45Z",
+      "scoreUpdatedAt": "2026-12-12T20:04:57Z",
       "scoreSource": "En directe",
-      "directeUpdatedAt": "2026-12-12T19:49:45Z",
+      "directeUpdatedAt": "2026-12-12T20:04:57Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
-      "lastDirecteAt": "2026-12-12T19:49:45Z"
+      "lastDirecteAt": "2026-12-12T20:04:57Z",
+      "finalDetectedAt": "2026-12-12T20:04:57Z"
     },
     {
       "iso": "2026-12-12",
@@ -172243,15 +172246,17 @@
       "matchId": "",
       "leagueId": "",
       "actaUrl": "",
-      "status": "",
+      "status": "FINAL",
       "round": "",
-      "homeScore": null,
-      "awayScore": null,
+      "homeScore": 4,
+      "awayScore": 1,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "",
-      "scoreSource": "",
-      "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "scoreUpdatedAt": "2026-12-12T20:04:57Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-12T20:04:57Z",
+      "lastAgendaAt": "2026-11-27T06:12:13Z",
+      "finalDetectedAt": "2026-12-12T20:04:57Z",
+      "lastDirecteAt": "2026-12-12T20:04:57Z"
     },
     {
       "iso": "2026-12-12",
@@ -172287,16 +172292,49 @@
       "matchId": "",
       "leagueId": "",
       "actaUrl": "",
-      "status": "EN JOC",
+      "status": "FINAL",
       "round": "",
       "homeScore": 1,
-      "awayScore": 1,
+      "awayScore": 2,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-12T19:49:45Z",
+      "scoreUpdatedAt": "2026-12-12T20:04:57Z",
       "scoreSource": "En directe",
-      "directeUpdatedAt": "2026-12-12T19:49:45Z",
+      "directeUpdatedAt": "2026-12-12T20:04:57Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
-      "lastDirecteAt": "2026-12-12T19:49:45Z"
+      "lastDirecteAt": "2026-12-12T20:04:57Z",
+      "finalDetectedAt": "2026-12-12T20:04:57Z"
+    },
+    {
+      "iso": "2026-12-12",
+      "time": "19:30",
+      "competition": "OK LIGA PLATA SUR",
+      "home": "VIC",
+      "away": "CHM",
+      "homeLogo": "",
+      "awayLogo": "",
+      "round": "JORNADA 10",
+      "venue": "",
+      "leagueId": "",
+      "matchId": "",
+      "homeScore": 2,
+      "awayScore": 2,
+      "status": "FINAL",
+      "actaUrl": "",
+      "stateFixtureSource": "FECAPA:En directe (competició estatal fora de l’Agenda)",
+      "stateIdentityCandidates": {
+        "home": [
+          "AUTO VIGATANA PATI VIC"
+        ],
+        "away": [
+          "CH MATARO",
+          "PREVINTEGRAL CH MOLLERUSSA"
+        ]
+      },
+      "finalDetectedAt": "2026-12-12T20:04:57Z",
+      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-12T20:04:57Z",
+      "directeUpdatedAt": "2026-12-12T20:04:57Z",
+      "lastDirecteAt": "2026-12-12T20:04:57Z"
     },
     {
       "iso": "2026-12-12",
@@ -172519,11 +172557,11 @@
       "homeScore": 1,
       "awayScore": 2,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-12T19:49:45Z",
+      "scoreUpdatedAt": "2026-12-12T20:04:57Z",
       "scoreSource": "En directe",
-      "directeUpdatedAt": "2026-12-12T19:49:45Z",
+      "directeUpdatedAt": "2026-12-12T20:04:57Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
-      "lastDirecteAt": "2026-12-12T19:49:45Z"
+      "lastDirecteAt": "2026-12-12T20:04:57Z"
     },
     {
       "iso": "2026-12-12",
@@ -172559,15 +172597,16 @@
       "matchId": "",
       "leagueId": "",
       "actaUrl": "",
-      "status": "",
+      "status": "EN JOC",
       "round": "",
-      "homeScore": null,
-      "awayScore": null,
+      "homeScore": 0,
+      "awayScore": 0,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "",
-      "scoreSource": "",
-      "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "scoreUpdatedAt": "2026-12-12T20:04:57Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-12T20:04:57Z",
+      "lastAgendaAt": "2026-11-27T06:12:13Z",
+      "lastDirecteAt": "2026-12-12T20:04:57Z"
     },
     {
       "iso": "2026-12-12",
@@ -289698,8 +289737,8 @@
     }
   ],
   "stats": {
-    "total": 12245,
-    "withScores": 7010,
+    "total": 12246,
+    "withScores": 7014,
     "withActaLinks": 6916,
     "verifiedActes": 6820
   },

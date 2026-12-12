@@ -1,56 +1,10 @@
 {
   "new": 0,
-  "updated": 5,
-  "unmatched": 4,
+  "updated": 7,
+  "unmatched": 3,
   "ambiguousOrInvalid": 0,
-  "unchanged": 35,
+  "unchanged": 26,
   "unmatchedDetails": [
-    {
-      "reason": "no_unique_fixture",
-      "fecapa": {
-        "iso": "2026-12-12",
-        "time": "19:30",
-        "competition": "OK LIGA PLATA SUR",
-        "home": "VIC",
-        "away": "CHM",
-        "homeScore": 2,
-        "awayScore": 2,
-        "homeLogo": "",
-        "awayLogo": "",
-        "leagueId": "",
-        "matchId": "",
-        "status": "EN JOC"
-      },
-      "sameTimeCandidates": [
-        {
-          "iso": "2026-12-12",
-          "time": "19:30",
-          "competition": "2ª CATALANA GRUP D",
-          "home": "CLUB PATÍ RIBES FRESER",
-          "away": "CLUB PATÍ CENTELLES",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-12",
-          "time": "19:30",
-          "competition": "3ª CATALANA GRUP E",
-          "home": "CLUB PATI CALAFELL",
-          "away": "PONS LLEIDA A",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-12",
-          "time": "19:30",
-          "competition": "NACIONAL CATALANA MASCULINA",
-          "home": "HOQUEI CLUB RIPOLL",
-          "away": "CLUB PATÍ VOLTREGÀ - MASIES",
-          "leagueId": "",
-          "matchId": ""
-        }
-      ]
-    },
     {
       "reason": "no_unique_fixture",
       "fecapa": {
@@ -60,7 +14,7 @@
         "home": "CON",
         "away": "CHVS",
         "homeScore": 0,
-        "awayScore": 1,
+        "awayScore": 2,
         "homeLogo": "",
         "awayLogo": "",
         "leagueId": "",
@@ -187,7 +141,7 @@
         "competition": "OK LIGA PLATA SUR",
         "home": "CPV",
         "away": "IHC",
-        "homeScore": 0,
+        "homeScore": 1,
         "awayScore": 1,
         "homeLogo": "",
         "awayLogo": "",
@@ -244,8 +198,21 @@
       ]
     }
   ],
-  "stateRegistered": 0,
-  "stateRegistrationDetails": [],
-  "legacyActes": 6914,
-  "resultsLast7Days": 521
+  "stateRegistered": 1,
+  "stateRegistrationDetails": [
+    {
+      "iso": "2026-12-12",
+      "time": "19:30",
+      "competition": "OK LIGA PLATA SUR",
+      "home": "VIC",
+      "away": "CHM",
+      "homeScore": 2,
+      "awayScore": 2,
+      "identityPending": [
+        "away"
+      ]
+    }
+  ],
+  "legacyActes": 6916,
+  "resultsLast7Days": 526
 }
