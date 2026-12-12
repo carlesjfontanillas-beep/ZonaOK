@@ -499900,10 +499900,10 @@
     "4781|153204": {
       "status": "pending",
       "fingerprint": "[10,0,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153204\"]",
-      "checkedAt": "2026-12-12T10:11:46.874221+00:00",
+      "checkedAt": "2026-12-12T10:19:47.624978+00:00",
       "statsAttemptRevision": 4,
       "partial": false,
-      "incompleteReason": "summary_empty"
+      "incompleteReason": "TimeoutError"
     },
     "5045|163687": {
       "status": "verified",
@@ -503528,6 +503528,225 @@
           {
             "period": "TOTAL",
             "score": "0-2",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4811|154871": {
+      "status": "verified",
+      "fingerprint": "[3,3,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4811&vista=calendar&partido=154871\"]",
+      "checkedAt": "2026-12-12T10:18:52.678457+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "3",
+            "away": "3"
+          },
+          "FALTES": {
+            "home": "2",
+            "away": "11"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 2,
+          "away": 11
+        },
+        "header": {
+          "competition": "BCN BENJAMÍ PLATA 2",
+          "season": "2026/2027",
+          "venue": "PISTA LA CLOTA",
+          "dateTime": "12/12/2026 - 10:00",
+          "round": "JORNADA 11",
+          "referee1": "REDONDO FONTRODONA, EDUARD"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "SABORIT PIÑOL, JAUME"
+            },
+            {
+              "role": "Delegat",
+              "name": "TRILLO ANGUERA, FRANCESC"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "SENSADA CORREAS, ELOI"
+            },
+            {
+              "role": "Delegat",
+              "name": "DORADO, MANEL"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "DOMENE ASCASO, MARTA"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "3-3",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4821|161505": {
+      "status": "verified",
+      "fingerprint": "[3,3,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4821&vista=calendar&partido=161505\"]",
+      "checkedAt": "2026-12-12T10:18:52.666245+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "3",
+            "away": "3"
+          },
+          "FALTES": {
+            "home": "10",
+            "away": "10"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 10,
+          "away": 10
+        },
+        "header": {
+          "competition": "TARRAGONA PREBENJAMI BRONZE",
+          "season": "2026/2027",
+          "venue": "PAVELLO REUS DEPORTIU",
+          "dateTime": "12/12/2026 - 10:15",
+          "round": "JORNADA 9",
+          "referee1": "LOPEZ EXPOSITO, ALBERTO"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Delegat",
+              "name": "MIRÓ NUÑO, PILAR"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "MATILLA VIDAL, SERGI"
+            },
+            {
+              "role": "Delegat",
+              "name": "VIDOSA CALVIN, MANUEL ANTONIO"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "3-3",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4825|161890": {
+      "status": "verified",
+      "fingerprint": "[1,4,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4825&vista=calendar&partido=161890\"]",
+      "checkedAt": "2026-12-12T10:19:47.624935+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "1",
+            "away": "4"
+          },
+          "FALTES": {
+            "home": "2",
+            "away": "1"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 2,
+          "away": 1
+        },
+        "header": {
+          "competition": "PREBENJAMÍ PLATA GIRONA",
+          "season": "2026/2027",
+          "venue": "PAVELLO SANT JORDI DESVALLS",
+          "dateTime": "12/12/2026 - 10:00",
+          "round": "JORNADA 10",
+          "referee1": "ARIZA BURGOS, DAVID"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Delegat",
+              "name": "BARNES QUINTANA, ALBERT"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "PRESAS GELABERT, JOAN"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "BOU CASTILLO, ALBERT"
+            },
+            {
+              "role": "Delegat",
+              "name": "BRIONES JIMENEZ, JUAN JOSE"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "1-4",
             "fouls": "0-0"
           }
         ],

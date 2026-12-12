@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-12T10:13:55Z",
+  "generatedAt": "2026-12-12T10:21:54Z",
   "source": "FECAPA-PLAYWRIGHT",
   "fixtures": [
     {
@@ -59836,6 +59836,15 @@
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4810&vista=calendar&partido=154540"
     },
     {
+      "league": "4811",
+      "id": "154871",
+      "iso": "2026-12-12",
+      "time": "10:00",
+      "home": "FUTBOL CLUB MARTINENC",
+      "away": "CH NAVARCLES",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4811&vista=calendar&partido=154871"
+    },
+    {
       "league": "4815",
       "id": "156789",
       "iso": "2026-12-12",
@@ -59870,6 +59879,24 @@
       "home": "TÀRREGA HOQUEI PATINS CLUB C C",
       "away": "CLUB HOQUEI MOLLERUSSA B",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4834&vista=calendar&partido=163493"
+    },
+    {
+      "league": "4825",
+      "id": "161890",
+      "iso": "2026-12-12",
+      "time": "10:00",
+      "home": "CLUB HOQUEI SANT JORDI",
+      "away": "CH LLORET CAFÈS CORNELLÀ B",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4825&vista=calendar&partido=161890"
+    },
+    {
+      "league": "4821",
+      "id": "161505",
+      "iso": "2026-12-12",
+      "time": "10:15",
+      "home": "REUS DEPORTIU D D",
+      "away": "CP RIUDOMS C",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4821&vista=calendar&partido=161505"
     }
   ]
 }
