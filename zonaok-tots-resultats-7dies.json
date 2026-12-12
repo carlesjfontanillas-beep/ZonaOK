@@ -1,10 +1,10 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-12T15:51:06Z",
+  "publishedAt": "2026-12-12T15:53:16Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "resultats-7dies",
-  "agendaCount": 12237,
+  "agendaCount": 12238,
   "rows": [
     {
       "iso": "2026-12-05",
@@ -10575,6 +10575,30 @@
     {
       "iso": "2026-12-12",
       "time": "15:30",
+      "competition": "ALEVÍ OR 5",
+      "home": "CP SANT CELONI A",
+      "away": "CE ARENYS DE MUNT A",
+      "venue": "MUNICIPAL D ESPORTS SANT CELONI",
+      "homeLogo": "",
+      "awayLogo": "",
+      "matchId": "",
+      "leagueId": "",
+      "actaUrl": "",
+      "status": "FINAL",
+      "round": "",
+      "homeScore": 7,
+      "awayScore": 2,
+      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "scoreUpdatedAt": "2026-12-12T15:53:15Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-12T15:53:15Z",
+      "lastAgendaAt": "2026-11-27T06:12:13Z",
+      "finalDetectedAt": "2026-12-12T15:53:15Z",
+      "lastDirecteAt": "2026-12-12T15:53:15Z"
+    },
+    {
+      "iso": "2026-12-12",
+      "time": "15:30",
       "competition": "ALEVÍ PLATA 7",
       "home": "TRANSLOP ALCAÑIZ CLUB PATIN",
       "away": "CLUB PATÍ VILA-SANA",
@@ -10597,6 +10621,30 @@
       "lastDirecteAt": "2026-12-12T15:47:07Z",
       "actaCheckedAt": "2026-12-12T15:49:22.438002+00:00",
       "actaState": "available"
+    },
+    {
+      "iso": "2026-12-12",
+      "time": "15:30",
+      "competition": "ALEVÍ PLATA 8",
+      "home": "AHC ANDORRA A",
+      "away": "CH MATARÓ C",
+      "venue": "CENTRE ESPORIU LAUESPORT",
+      "homeLogo": "",
+      "awayLogo": "",
+      "matchId": "",
+      "leagueId": "",
+      "actaUrl": "",
+      "status": "FINAL",
+      "round": "",
+      "homeScore": 5,
+      "awayScore": 4,
+      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "scoreUpdatedAt": "2026-12-12T15:53:15Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-12T15:53:15Z",
+      "lastAgendaAt": "2026-11-27T06:12:13Z",
+      "finalDetectedAt": "2026-12-12T15:53:15Z",
+      "lastDirecteAt": "2026-12-12T15:53:15Z"
     },
     {
       "iso": "2026-12-12",
@@ -10675,6 +10723,37 @@
       "lastDirecteAt": "2026-12-12T15:47:07Z",
       "actaCheckedAt": "2026-12-12T15:49:22.446505+00:00",
       "actaState": "available"
+    },
+    {
+      "iso": "2026-12-12",
+      "time": "15:30",
+      "competition": "OK LIGA PLATA NORTE",
+      "home": "CDM",
+      "away": "PHSC",
+      "homeLogo": "",
+      "awayLogo": "",
+      "round": "ROUND 10",
+      "venue": "",
+      "leagueId": "",
+      "matchId": "",
+      "homeScore": 1,
+      "awayScore": 1,
+      "status": "FINAL",
+      "actaUrl": "",
+      "stateFixtureSource": "FECAPA:En directe (competició estatal fora de l’Agenda)",
+      "stateIdentityCandidates": {
+        "home": [
+          "CDM HOCKEY PATINES"
+        ],
+        "away": [
+          "VICIO PHC SANT CUGAT"
+        ]
+      },
+      "finalDetectedAt": "2026-12-12T15:53:15Z",
+      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-12T15:53:15Z",
+      "directeUpdatedAt": "2026-12-12T15:53:15Z",
+      "lastDirecteAt": "2026-12-12T15:53:15Z"
     },
     {
       "iso": "2026-12-12",

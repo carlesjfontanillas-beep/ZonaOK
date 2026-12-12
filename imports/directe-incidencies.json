@@ -1,119 +1,10 @@
 {
   "new": 0,
-  "updated": 4,
-  "unmatched": 4,
+  "updated": 3,
+  "unmatched": 3,
   "ambiguousOrInvalid": 0,
-  "unchanged": 41,
+  "unchanged": 45,
   "unmatchedDetails": [
-    {
-      "reason": "no_unique_fixture",
-      "fecapa": {
-        "iso": "2026-12-12",
-        "time": "15:30",
-        "competition": "OK LIGA PLATA NORTE",
-        "home": "CDM",
-        "away": "PHSC",
-        "homeScore": 1,
-        "awayScore": 1,
-        "homeLogo": "",
-        "awayLogo": "",
-        "leagueId": "",
-        "matchId": "",
-        "status": "PERIOD 2"
-      },
-      "sameTimeCandidates": [
-        {
-          "iso": "2026-12-12",
-          "time": "15:30",
-          "competition": "2ª CATALANA FEMENINA GRUP B",
-          "home": "UEH BARBERÀ",
-          "away": "CLUB HOQUEI CASTELLET",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-12",
-          "time": "15:30",
-          "competition": "ALEVÍ OR 5",
-          "home": "CP SANT CELONI A",
-          "away": "CE ARENYS DE MUNT A",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-12",
-          "time": "15:30",
-          "competition": "ALEVÍ PLATA 7",
-          "home": "TRANSLOP ALCAÑIZ CLUB PATIN",
-          "away": "CLUB PATÍ VILA-SANA",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-12",
-          "time": "15:30",
-          "competition": "ALEVÍ PLATA 8",
-          "home": "AHC ANDORRA A",
-          "away": "CH MATARÓ C",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-12",
-          "time": "15:30",
-          "competition": "BCN PREBENJAMI OR 1",
-          "home": "CLUB HOQUEI VILASSAR A",
-          "away": "CP RIUDEBITLLES A",
-          "leagueId": "4813",
-          "matchId": "158084"
-        },
-        {
-          "iso": "2026-12-12",
-          "time": "15:30",
-          "competition": "BCN PREBENJAMI OR 3",
-          "home": "IGUALADA HC A",
-          "away": "CLUB PATÍ VILAFRANCA AKO A A",
-          "leagueId": "4813",
-          "matchId": "158195"
-        },
-        {
-          "iso": "2026-12-12",
-          "time": "15:30",
-          "competition": "FEM 11 PLATA",
-          "home": "HOQUEI PATINS TONA",
-          "away": "INNOAESTHETICS HC SANT JUST B",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-12",
-          "time": "15:30",
-          "competition": "FEM 17 PLATA",
-          "home": "HOQUEI CLUB ALPICAT",
-          "away": "CH LLORET CAFÈS CORNELLÀ",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-12",
-          "time": "15:30",
-          "competition": "PREBENJAMÍ PLATA GIRONA",
-          "home": "CH OLOT C",
-          "away": "SHUM PINTURAS ROMAN B",
-          "leagueId": "4825",
-          "matchId": "161889"
-        },
-        {
-          "iso": "2026-12-12",
-          "time": "15:30",
-          "competition": "TARRAGONA PREBENJAMI PLATA",
-          "home": "CEH OLÍMPIC REUS E",
-          "away": "CP RIUDOMS B",
-          "leagueId": "4820",
-          "matchId": "161247"
-        }
-      ]
-    },
     {
       "reason": "no_unique_fixture",
       "fecapa": {
@@ -128,7 +19,7 @@
         "awayLogo": "",
         "leagueId": "",
         "matchId": "",
-        "status": "PERIOD 1"
+        "status": "BREAK"
       },
       "sameTimeCandidates": [
         {
@@ -151,7 +42,7 @@
         "home": "CHM",
         "away": "CPA",
         "homeScore": 1,
-        "awayScore": 0,
+        "awayScore": 1,
         "homeLogo": "",
         "awayLogo": "",
         "leagueId": "",
@@ -307,8 +198,19 @@
       ]
     }
   ],
-  "stateRegistered": 0,
-  "stateRegistrationDetails": [],
-  "legacyActes": 6801,
-  "resultsLast7Days": 401
+  "stateRegistered": 1,
+  "stateRegistrationDetails": [
+    {
+      "iso": "2026-12-12",
+      "time": "15:30",
+      "competition": "OK LIGA PLATA NORTE",
+      "home": "CDM",
+      "away": "PHSC",
+      "homeScore": 1,
+      "awayScore": 1,
+      "identityPending": []
+    }
+  ],
+  "legacyActes": 6805,
+  "resultsLast7Days": 404
 }
