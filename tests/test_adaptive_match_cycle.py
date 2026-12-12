@@ -30,7 +30,8 @@ class AdaptiveCycle(unittest.TestCase):
         ordinary = {"iso": day, "time": "20:00", "competition": "ALEVI OR", "status": "PREVIA"}
         nacional = dict(ordinary, leagueId="4774")
         for hour, minute, expected in [(19, 0, (False, False)), (20, 0, (False, False)),
-                                       (20, 44, (False, False)), (20, 45, (True, False)),
+                                       (20, 45, (False, False)), (20, 59, (False, False)),
+                                       (21, 0, (True, False)),
                                        (22, 59, (True, False)), (23, 0, (False, False))]:
             self.assertEqual(cycle.hc_capture_due([ordinary], local(day, hour, minute)), expected)
         self.assertEqual(cycle.hc_capture_due([nacional], local(day, 19)), (True, True))
