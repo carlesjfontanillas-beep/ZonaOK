@@ -1,9 +1,9 @@
 {
   "new": 0,
-  "updated": 1,
+  "updated": 5,
   "unmatched": 4,
   "ambiguousOrInvalid": 0,
-  "unchanged": 47,
+  "unchanged": 46,
   "unmatchedDetails": [
     {
       "reason": "no_unique_fixture",
@@ -13,13 +13,13 @@
         "competition": "OK LIGA PLATA SUR",
         "home": "CPM",
         "away": "CEV",
-        "homeScore": 3,
+        "homeScore": 5,
         "awayScore": 1,
         "homeLogo": "",
         "awayLogo": "",
         "leagueId": "",
         "matchId": "",
-        "status": "EN JOC"
+        "status": "PERIOD 2"
       },
       "sameTimeCandidates": [
         {
@@ -47,7 +47,7 @@
         "awayLogo": "",
         "leagueId": "",
         "matchId": "",
-        "status": "EN JOC"
+        "status": "BREAK"
       },
       "sameTimeCandidates": [
         {
@@ -165,7 +165,7 @@
         "awayLogo": "",
         "leagueId": "",
         "matchId": "",
-        "status": "EN JOC"
+        "status": "PERIOD 1"
       },
       "sameTimeCandidates": [
         {
@@ -211,7 +211,7 @@
         "awayLogo": "",
         "leagueId": "",
         "matchId": "",
-        "status": "EN JOC"
+        "status": "PERIOD 1"
       },
       "sameTimeCandidates": [
         {
@@ -300,6 +300,6 @@
   ],
   "stateRegistered": 0,
   "stateRegistrationDetails": [],
-  "legacyActes": 6809,
-  "resultsLast7Days": 407
+  "legacyActes": 6810,
+  "resultsLast7Days": 412
 }
