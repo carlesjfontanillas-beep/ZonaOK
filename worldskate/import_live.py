@@ -84,7 +84,7 @@ async def run(refresh=False):
 
     now = datetime.now(timezone.utc)
     agenda = read(ROOT / "agenda.json")["rows"]
-    active = {exact(r): r for r in window(agenda, now) if kickoff(r) <= now + timedelta(minutes=10)}
+    active = {exact(r): r for r in window(agenda, now) if kickoff(r) <= now + timedelta(minutes=15)}
     if not active and not refresh:
         return
     results = {exact(r) for r in read(ROOT / "resultats.json")["rows"] if r.get("status") == "FINAL"}
