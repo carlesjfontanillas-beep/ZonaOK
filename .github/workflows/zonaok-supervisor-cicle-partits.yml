@@ -54,7 +54,7 @@ jobs:
           from datetime import datetime, timezone
           import zonaok_match_cycle as cycle
           now = datetime.now(timezone.utc)
-          phases = {cycle.sport_phase(sport, now) for sport in ("hc", "he", "ws")}
+          phases = {cycle.safe_phase(sport, now) for sport in ("hc", "he", "ws")}
           slot = "live" if "live" in phases else "prepare" if "prepare" in phases else "idle"
           minutes = {"live": 10, "prepare": 15, "idle": 120}[slot]
           workflow = "zonaok-live-clock.yml"
