@@ -83,7 +83,7 @@ def clubmap(d,lid):return {norm(r['team']):r for r in league_rows(d,'clubs',lid)
 def competition(d,lid):return next(r['competition'] for r in d['agenda']['rows'] if key(r['leagueId'])==lid)
 def video_url(r):
     value=r.get('videoUrl')
-    return value if isinstance(value,str) and re.fullmatch(r'https://www\.okliga\.tv/player/\d+',value) else ''
+    return value if isinstance(value,str) and re.fullmatch(r'https://www\.(?:okliga\.tv/player/\d+|youtube\.com/watch\?v=[A-Za-z0-9_-]{11})',value) else ''
 
 def final_record(r):
     return {**r,'status':'FINAL','scoreUpdatedAt':STAMP,'scoreSource':'RFEP'}
