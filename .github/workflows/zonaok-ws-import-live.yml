@@ -56,10 +56,25 @@ jobs:
           if [ "$REFRESH_AGENDA" = true ]; then echo 'run=true' >> "$GITHUB_OUTPUT"
           else python worldskate/push_production.py --gate >> "$GITHUB_OUTPUT"
           fi
+      - name: Preparar dependències Python del lector
+        if: steps.window.outputs.run == 'true'
+        id: playwright-version
+        run: |
+          python -m pip install 'playwright>=1.55,<2'
+          echo "version=$(python -m pip show playwright | awk '/^Version:/{print $2}')" >> "$GITHUB_OUTPUT"
+          echo "platform=$( . /etc/os-release; echo "$ID-$VERSION_ID" )" >> "$GITHUB_OUTPUT"
+      - name: Recuperar navegadors Playwright de la memòria cau
+        if: steps.window.outputs.run == 'true'
+        uses: actions/cache@v4
+        continue-on-error: true
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ runner.arch }}-${{ steps.playwright-version.outputs.platform }}-${{ steps.playwright-version.outputs.version }}-webkit-v1
       - name: Preparar WebKit
         if: steps.window.outputs.run == 'true'
         run: |
-          pip install 'playwright>=1.55,<2'
+          # Always verify browser dependencies on the fresh hosted runner.
+          # Playwright only downloads missing browser revisions.
           python -m playwright install --with-deps webkit
       - name: Importar marcadors i incidències oficials WS
         id: capture
