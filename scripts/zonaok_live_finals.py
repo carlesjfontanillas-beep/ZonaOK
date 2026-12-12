@@ -56,7 +56,15 @@ def live_acta_pending(r,now):
 def acta_retry_due(entry,now):
     if entry.get('failures',0)<2:return True
     last=stamp(entry.get('lastAttemptAt'))
-    return not last or now-last>=timedelta(hours=24)
+    failures=entry.get('failures',0)
+    reason=str(entry.get('reason') or '').strip().lower()
+    delay=timedelta(hours=24)
+    if failures<4:
+        if reason in ('timeout','timeouterror','connectionerror','connectionreseterror'):
+            delay=timedelta(minutes=30)
+        elif reason in ('incomplete_or_changed_roster',):
+            delay=timedelta(hours=2)
+    return not last or now-last>=delay
 
 def acta_retry_record(previous,diagnostic,now):
     if diagnostic.get('status')=='verified':return {}
