@@ -262,6 +262,15 @@ def plan(mode,docs,state,now):
     elif mode=='stats-live':
         for l in ACTIVE_LEAGUES:
             if any(recent(r,now.date(),2) and covered(r) for r in byleague[l]) and state['statsFingerprints'].get(l)!=fingerprint(byleague[l]):add('stats',l)
+    elif mode=='recover-pending':
+        for r in agenda:
+            at=time_of(r)
+            if (at and timedelta(hours=3)<=now-at<=timedelta(days=2)
+                    and (not key(r.get('matchId')).isdigit() or match_key(r) not in finalids)
+                    and not CANCEL.search(str(r.get('status') or ''))):
+                add('calendar',key(r['leagueId']))
+                task=state['pending'].get('calendar:'+key(r['leagueId']))
+                if task:task['hourlyRecovery']=True
     elif mode=='agenda':
         for l in ACTIVE_LEAGUES:add('calendar',l)
     elif mode in ('actes','weekend'):
