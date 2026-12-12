@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-12T18:59:29.612679+00:00",
+  "capturedAt": "2026-12-12T19:13:29.363539+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -386,8 +386,8 @@
       "category": "NACIONAL CATALANA FEMENINA",
       "competition": "NACIONAL CATALANA FEMENINA",
       "leagueId": "4775",
-      "capturedAt": "2026-12-12T18:59:29.612679+00:00",
-      "standingsAt": "2026-12-12T18:59:29.612679+00:00",
+      "capturedAt": "2026-12-12T19:13:29.363539+00:00",
+      "standingsAt": "2026-12-12T19:13:29.363539+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4775&vista=clasificaciones",
       "standings": [
         {
@@ -8936,12 +8936,35 @@
       "category": "JUVENIL",
       "competition": "JUVENIL OR",
       "leagueId": "4784",
-      "capturedAt": "2026-12-12T18:43:02.370993+00:00",
-      "standingsAt": "2026-12-12T18:43:02.370993+00:00",
+      "capturedAt": "2026-12-12T19:13:29.363539+00:00",
+      "standingsAt": "2026-12-12T19:13:29.363539+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=clasificaciones",
       "standings": [
         {
           "pos": "1",
+          "team": "CH CALDES RECAM LÀSER A",
+          "teamId": "11981",
+          "teamLogo": "/fecapa/images/logos_clubes/237.png",
+          "played": "11",
+          "points": "30",
+          "gf": "90",
+          "ga": "19",
+          "difference": "71",
+          "stats": {
+            "PTS": "30",
+            "PJ": "11",
+            "PG": "10",
+            "PE": "0",
+            "PP": "1",
+            "GF": "90",
+            "GC": "19",
+            "DIF": "71"
+          },
+          "shortTeam": "CHCA",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "2",
           "team": "UNIÓ ESPORTIVA D'HORTA A",
           "teamId": "11148",
           "teamLogo": "/fecapa/images/logos_clubes/251_1.png",
@@ -8961,29 +8984,6 @@
             "DIF": "45"
           },
           "shortTeam": "EHAA",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "2",
-          "team": "CH CALDES RECAM LÀSER A",
-          "teamId": "11981",
-          "teamLogo": "/fecapa/images/logos_clubes/237.png",
-          "played": "10",
-          "points": "27",
-          "gf": "85",
-          "ga": "18",
-          "difference": "67",
-          "stats": {
-            "PTS": "27",
-            "PJ": "10",
-            "PG": "9",
-            "PE": "0",
-            "PP": "1",
-            "GF": "85",
-            "GC": "18",
-            "DIF": "67"
-          },
-          "shortTeam": "CHCA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -9014,20 +9014,20 @@
           "team": "FARNERS A",
           "teamId": "11995",
           "teamLogo": "/fecapa/images/logos_clubes/310_5.png",
-          "played": "9",
+          "played": "10",
           "points": "9",
-          "gf": "16",
-          "ga": "43",
-          "difference": "-27",
+          "gf": "17",
+          "ga": "48",
+          "difference": "-31",
           "stats": {
             "PTS": "9",
-            "PJ": "9",
+            "PJ": "10",
             "PG": "3",
             "PE": "0",
-            "PP": "6",
-            "GF": "16",
-            "GC": "43",
-            "DIF": "-27"
+            "PP": "7",
+            "GF": "17",
+            "GC": "48",
+            "DIF": "-31"
           },
           "shortTeam": "LUBA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -11013,8 +11013,8 @@
       "category": "JUVENIL",
       "competition": "JUVENIL PLATA",
       "leagueId": "4785",
-      "capturedAt": "2026-12-06T12:53:25.259537+00:00",
-      "standingsAt": "2026-12-06T12:53:25.259537+00:00",
+      "capturedAt": "2026-12-12T19:13:29.363539+00:00",
+      "standingsAt": "2026-12-12T19:13:29.363539+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=clasificaciones",
       "standings": [
         {
@@ -11203,6 +11203,29 @@
         },
         {
           "pos": "9",
+          "team": "CP FOLGUEROLES A",
+          "teamId": "11459",
+          "teamLogo": "/fecapa/images/logos_clubes/250.png",
+          "played": "10",
+          "points": "12",
+          "gf": "54",
+          "ga": "54",
+          "difference": "0",
+          "stats": {
+            "PTS": "12",
+            "PJ": "10",
+            "PG": "4",
+            "PE": "0",
+            "PP": "6",
+            "GF": "54",
+            "GC": "54",
+            "DIF": "0"
+          },
+          "shortTeam": "PFAA",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "10",
           "team": "VIATGES ADÒNIA CASSANENC",
           "teamId": "11404",
           "teamLogo": "/fecapa/images/logos_clubes/309.png",
@@ -11225,7 +11248,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "10",
+          "pos": "11",
           "team": "CP CALDES A",
           "teamId": "11722",
           "teamLogo": "/fecapa/images/logos_clubes/308.png",
@@ -11245,29 +11268,6 @@
             "DIF": "2"
           },
           "shortTeam": "CPCA",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "11",
-          "team": "CP FOLGUEROLES A",
-          "teamId": "11459",
-          "teamLogo": "/fecapa/images/logos_clubes/250.png",
-          "played": "9",
-          "points": "9",
-          "gf": "51",
-          "ga": "53",
-          "difference": "-2",
-          "stats": {
-            "PTS": "9",
-            "PJ": "9",
-            "PG": "3",
-            "PE": "0",
-            "PP": "6",
-            "GF": "51",
-            "GC": "53",
-            "DIF": "-2"
-          },
-          "shortTeam": "PFAA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -11298,20 +11298,20 @@
           "team": "FARNERS B",
           "teamId": "11994",
           "teamLogo": "/fecapa/images/logos_clubes/310_5.png",
-          "played": "9",
+          "played": "10",
           "points": "3",
-          "gf": "18",
-          "ga": "41",
-          "difference": "-23",
+          "gf": "19",
+          "ga": "44",
+          "difference": "-25",
           "stats": {
             "PTS": "3",
-            "PJ": "9",
+            "PJ": "10",
             "PG": "1",
             "PE": "0",
-            "PP": "8",
-            "GF": "18",
-            "GC": "41",
-            "DIF": "-23"
+            "PP": "9",
+            "GF": "19",
+            "GC": "44",
+            "DIF": "-25"
           },
           "shortTeam": "LUBB",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -12103,8 +12103,8 @@
       "category": "INFANTIL",
       "competition": "INFANTIL OR",
       "leagueId": "4786",
-      "capturedAt": "2026-12-12T16:40:41.593421+00:00",
-      "standingsAt": "2026-12-12T16:40:41.593421+00:00",
+      "capturedAt": "2026-12-12T19:13:29.363539+00:00",
+      "standingsAt": "2026-12-12T19:13:29.363539+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=clasificaciones",
       "standings": [
         {
@@ -12112,20 +12112,20 @@
           "team": "CH CALDES RECAM LÀSER A",
           "teamId": "11983",
           "teamLogo": "/fecapa/images/logos_clubes/237.png",
-          "played": "9",
-          "points": "27",
-          "gf": "62",
+          "played": "10",
+          "points": "30",
+          "gf": "80",
           "ga": "6",
-          "difference": "56",
+          "difference": "74",
           "stats": {
-            "PTS": "27",
-            "PJ": "9",
-            "PG": "9",
+            "PTS": "30",
+            "PJ": "10",
+            "PG": "10",
             "PE": "0",
             "PP": "0",
-            "GF": "62",
+            "GF": "80",
             "GC": "6",
-            "DIF": "56"
+            "DIF": "74"
           },
           "shortTeam": "CHCA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -12227,20 +12227,20 @@
           "team": "OXFORD HC SALT A",
           "teamId": "11781",
           "teamLogo": "/fecapa/images/logos_clubes/318_1.png",
-          "played": "10",
+          "played": "11",
           "points": "4",
           "gf": "16",
-          "ga": "61",
-          "difference": "-45",
+          "ga": "79",
+          "difference": "-63",
           "stats": {
             "PTS": "4",
-            "PJ": "10",
+            "PJ": "11",
             "PG": "1",
             "PE": "1",
-            "PP": "8",
+            "PP": "9",
             "GF": "16",
-            "GC": "61",
-            "DIF": "-45"
+            "GC": "79",
+            "DIF": "-63"
           },
           "shortTeam": "HCSA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -12298,8 +12298,8 @@
       "category": "INFANTIL",
       "competition": "INFANTIL OR",
       "leagueId": "4786",
-      "capturedAt": "2026-12-12T17:42:55.900852+00:00",
-      "standingsAt": "2026-12-12T17:42:55.900852+00:00",
+      "capturedAt": "2026-12-12T19:13:29.363539+00:00",
+      "standingsAt": "2026-12-12T19:13:29.363539+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=clasificaciones",
       "standings": [
         {
@@ -12376,19 +12376,19 @@
           "team": "CE NOIA FREIXENET D",
           "teamId": "11798",
           "teamLogo": "/fecapa/images/logos_clubes/269.png",
-          "played": "11",
-          "points": "19",
-          "gf": "36",
-          "ga": "41",
+          "played": "12",
+          "points": "20",
+          "gf": "38",
+          "ga": "43",
           "difference": "-5",
           "stats": {
-            "PTS": "19",
-            "PJ": "11",
+            "PTS": "20",
+            "PJ": "12",
             "PG": "6",
-            "PE": "1",
+            "PE": "2",
             "PP": "4",
-            "GF": "36",
-            "GC": "41",
+            "GF": "38",
+            "GC": "43",
             "DIF": "-5"
           },
           "shortTeam": "OIAD",
@@ -12399,19 +12399,19 @@
           "team": "VICIO PHC SANT CUGAT C",
           "teamId": "12132",
           "teamLogo": "/fecapa/images/logos_clubes/282.png",
-          "played": "11",
-          "points": "10",
-          "gf": "19",
-          "ga": "39",
+          "played": "12",
+          "points": "11",
+          "gf": "21",
+          "ga": "41",
           "difference": "-20",
           "stats": {
-            "PTS": "10",
-            "PJ": "11",
+            "PTS": "11",
+            "PJ": "12",
             "PG": "3",
-            "PE": "1",
+            "PE": "2",
             "PP": "7",
-            "GF": "19",
-            "GC": "39",
+            "GF": "21",
+            "GC": "41",
             "DIF": "-20"
           },
           "shortTeam": "HSCC",
@@ -23346,8 +23346,8 @@
       "competition": "FEM 11 OR",
       "leagueId": "4806",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4806&vista=clasificaciones",
-      "capturedAt": "2026-12-12T15:40:51.963252+00:00",
-      "standingsAt": "2026-12-12T15:40:51.963252+00:00",
+      "capturedAt": "2026-12-12T19:13:29.363539+00:00",
+      "standingsAt": "2026-12-12T19:13:29.363539+00:00",
       "standings": [
         {
           "pos": "1",
@@ -23446,19 +23446,19 @@
           "team": "IGUALADA HC",
           "teamId": "12422",
           "teamLogo": "/fecapa/images/logos_clubes/252_1.png",
-          "played": "10",
-          "points": "17",
-          "gf": "29",
-          "ga": "28",
+          "played": "11",
+          "points": "18",
+          "gf": "30",
+          "ga": "29",
           "difference": "1",
           "stats": {
-            "PTS": "17",
-            "PJ": "10",
+            "PTS": "18",
+            "PJ": "11",
             "PG": "5",
-            "PE": "2",
+            "PE": "3",
             "PP": "3",
-            "GF": "29",
-            "GC": "28",
+            "GF": "30",
+            "GC": "29",
             "DIF": "1"
           },
           "shortTeam": "IHC",
@@ -23469,19 +23469,19 @@
           "team": "VICIO PHC SANT CUGAT",
           "teamId": "12284",
           "teamLogo": "/fecapa/images/logos_clubes/282.png",
-          "played": "9",
-          "points": "14",
-          "gf": "12",
-          "ga": "14",
+          "played": "10",
+          "points": "15",
+          "gf": "13",
+          "ga": "15",
           "difference": "-2",
           "stats": {
-            "PTS": "14",
-            "PJ": "9",
+            "PTS": "15",
+            "PJ": "10",
             "PG": "4",
-            "PE": "2",
+            "PE": "3",
             "PP": "3",
-            "GF": "12",
-            "GC": "14",
+            "GF": "13",
+            "GC": "15",
             "DIF": "-2"
           },
           "shortTeam": "HSCA",
@@ -41461,14 +41461,14 @@
     {
       "leagueId": "4784",
       "group": "JUVENIL OR 4",
-      "team": "UNIÓ ESPORTIVA D'HORTA A",
-      "shortTeam": "EHAA"
+      "team": "CH CALDES RECAM LÀSER A",
+      "shortTeam": "CHCA"
     },
     {
       "leagueId": "4784",
       "group": "JUVENIL OR 4",
-      "team": "CH CALDES RECAM LÀSER A",
-      "shortTeam": "CHCA"
+      "team": "UNIÓ ESPORTIVA D'HORTA A",
+      "shortTeam": "EHAA"
     },
     {
       "leagueId": "4784",
@@ -42025,6 +42025,12 @@
     {
       "leagueId": "4785",
       "group": "JUVENIL PLATA 4",
+      "team": "CP FOLGUEROLES A",
+      "shortTeam": "PFAA"
+    },
+    {
+      "leagueId": "4785",
+      "group": "JUVENIL PLATA 4",
       "team": "VIATGES ADÒNIA CASSANENC",
       "shortTeam": "FDC"
     },
@@ -42033,12 +42039,6 @@
       "group": "JUVENIL PLATA 4",
       "team": "CP CALDES A",
       "shortTeam": "CPCA"
-    },
-    {
-      "leagueId": "4785",
-      "group": "JUVENIL PLATA 4",
-      "team": "CP FOLGUEROLES A",
-      "shortTeam": "PFAA"
     },
     {
       "leagueId": "4785",
