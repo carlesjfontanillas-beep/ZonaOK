@@ -4,6 +4,26 @@ on:
     branches: [main]
   schedule:
     - cron: '1,6,11,16,21,26,31,36,41,46,51,56 * * * *'
+  workflow_run:
+    workflows:
+      - "ZonaOK - HC Import Live"
+      - "ZonaOK - HE Import Live"
+      - "ZonaOK - WS Import Live"
+      - "ZonaOK - HC Dades"
+      - "ZonaOK - HE Dades"
+      - "ZonaOK - Actes i jugadors EN DIRECTE (Safari / WebKit)"
+      - "ZonaOK - Agenda TOTAL AUTO (Safari / WebKit)"
+      - "ZonaOK Nocturn - HC Agenda"
+      - "ZonaOK Nocturn - HC Actes"
+      - "ZonaOK Nocturn - HC Classificacions"
+      - "ZonaOK Nocturn - HC Jugadors"
+      - "ZonaOK Nocturn - HE Agenda"
+      - "ZonaOK Nocturn - HE Actes"
+      - "ZonaOK Nocturn - HE Classificacions"
+      - "ZonaOK Nocturn - HE Jugadors"
+      - "ZonaOK Nocturn - WS Dades"
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
   pull_request:
     paths:
