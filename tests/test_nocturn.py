@@ -37,6 +37,13 @@ class NightTest(unittest.TestCase):
         with patch('zonaok_nocturn.dispatch') as send:
             self.assertEqual(recover(utc('2026-12-09',12)),0)
             send.assert_not_called()
+    def test_ws_deferred_worker_is_not_completed(self):
+        run={'id':1,'conclusion':'success'}
+        for conclusion, expected in [('skipped',False),('success',True)]:
+            jobs=[{'name':'importar / recover','conclusion':'success','steps':[{'name':'Check pending work','conclusion':conclusion}]}]
+            with patch('zonaok_nocturn.api',return_value={'jobs':jobs}):
+                self.assertEqual(child_completed(run),expected)
+
     def test_guard(self):
         no=lambda sport,t:False
         with patch('zonaok_nocturn.Path.exists',return_value=False):
