@@ -303,6 +303,29 @@ class TestBaseCalendarFallback(unittest.TestCase):
         self.assertEqual(m.base_calendar_scores([self.old],[{**self.official,'status':''}],[self.old])[0]['status'],'')
         self.assertEqual(m.base_calendar_scores([self.old],[{**self.official,'status':'EN JOC'}],[self.old]),[])
 
+    def test_reschedule_without_previous_id(self):
+        old={**self.old,'homeScore':None,'awayScore':None,'status':''}
+        official={**old,'iso':'2027-01-09','time':'12:30','leagueId':'4810','matchId':'152346'}
+        found=m.calendar_schedule_changes([old],[official],[old],self.now)
+        self.assertEqual(len(found),1)
+        prev={'schema':'zonaok-partits-total-v1','season':'2026/2027','matches':[old],'sources':{}}
+        got,_=m.merge_unified(packet('directe',found,at='2026-11-28T20:30:00Z'),prev,'directe')
+        self.assertEqual(len(got['matches']),1)
+        changed=got['matches'][0]
+        self.assertEqual((changed['iso'],changed['time'],changed['matchId']),('2027-01-09','12:30','152346'))
+        self.assertEqual(changed['agendaScheduleChange']['previousIso'],old['iso'])
+        self.assertEqual(changed['agendaScheduleChange']['previousTime'],old['time'])
+
+    def test_reschedule_known_id_and_ambiguity(self):
+        old={**self.old,'leagueId':'4810','matchId':'152346','homeScore':None,'awayScore':None,'status':''}
+        official={**old,'iso':'2027-01-09','time':'12:30'}
+        self.assertEqual(len(m.calendar_schedule_changes([old],[official],[old],self.now)),1)
+        self.assertEqual(m.calendar_schedule_changes([old],[official,official],[old],self.now),[])
+        scored={**old,'homeScore':1,'awayScore':2}
+        self.assertEqual(m.calendar_schedule_changes([scored],[official],[scored],self.now),[])
+        anonymous={**old,'matchId':''}
+        self.assertEqual(m.calendar_schedule_changes([anonymous],[official],[anonymous,{**anonymous,'iso':'2026-12-01'}],self.now),[])
+
     def test_fallback_does_not_replace_concurrent_result(self):
         old={**self.old,'homeScore':3,'awayScore':2,'status':'FINAL'}
         prev={'schema':'zonaok-partits-total-v1','season':'2026/2027','matches':[old],'sources':{}}
