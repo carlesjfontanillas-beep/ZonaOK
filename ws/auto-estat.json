@@ -13,9 +13,9 @@
       "kind": "match-probe",
       "league": "351",
       "id": "3445",
-      "attempts": 1,
-      "lastError": "Ambiguous calendar identity",
-      "lastAttemptAt": "2026-12-12T17:46:12.694319+00:00"
+      "attempts": 2,
+      "lastError": "Score differs from calendar",
+      "lastAttemptAt": "2026-12-12T18:04:20.348244+00:00"
     },
     "standings:351:": {
       "kind": "standings",
@@ -2376,5 +2376,5 @@
     }
   },
   "initialized": true,
-  "lastBlockAt": "2026-12-12T17:46:04.973916+00:00"
+  "lastBlockAt": "2026-12-12T18:04:13.361351+00:00"
 }
