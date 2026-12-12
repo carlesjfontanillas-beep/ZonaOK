@@ -224,7 +224,7 @@ def plan(mode,docs,state,now):
         for f in ([] if force else reversed(state.get('failed',[]))):
             if f.get('task')!=k:continue
             try:
-                cooldown=timedelta(hours=24) if kind in ('acta','live-acta') else timedelta(minutes=3) if kind in ('live','standings') else timedelta(hours=6)
+                cooldown=timedelta(hours=24) if kind == 'acta' else timedelta(minutes=3) if kind in ('live','live-acta','standings') else timedelta(hours=6)
                 if now-datetime.fromisoformat(f['at'])<cooldown:return
             except (ValueError,TypeError,KeyError):return
             break
