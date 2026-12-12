@@ -4,7 +4,7 @@
     "to": "2026-12-12"
   },
   "windowLeagueChecks": {
-    "4779": "2026-12-12T20:36:49Z",
+    "4779": "2026-12-12T21:50:03Z",
     "4790": "2026-12-12T19:43:26Z",
     "4789": "2026-12-12T18:26:42Z",
     "4814": "2026-12-12T17:44:30Z",
@@ -33,7 +33,7 @@
     "4804": "2026-12-12T18:52:54Z",
     "4806": "2026-12-12T19:08:46Z",
     "4810": "2026-12-12T18:52:49Z",
-    "4775": "2026-12-12T21:43:24Z",
+    "4775": "2026-12-12T21:50:21Z",
     "4780": "2026-12-12T18:53:05Z",
     "4808": "2026-12-12T18:25:38Z",
     "4816": "2026-12-12T17:15:23Z",
@@ -73,16 +73,16 @@
       "total": 548,
       "catalogTotal": 12249,
       "identified": 290,
-      "actaRequired": 292,
+      "actaRequired": 293,
       "nationalScoreOnly": 27,
       "nationalWithScore": 27,
       "nationalMissingScore": 0,
-      "allWindowMissingScores": 6,
-      "missingHistoricalIDs": 2,
+      "allWindowMissingScores": 5,
+      "missingHistoricalIDs": 3,
       "missingHistoricalScores": 0,
-      "historical": 292,
+      "historical": 293,
       "verified": 287,
-      "historicalUnverified": 5,
+      "historicalUnverified": 6,
       "pendingWithID": 3
     },
     "after": {
@@ -93,34 +93,38 @@
       "total": 548,
       "catalogTotal": 12249,
       "identified": 290,
-      "actaRequired": 292,
+      "actaRequired": 293,
       "nationalScoreOnly": 27,
       "nationalWithScore": 27,
       "nationalMissingScore": 0,
-      "allWindowMissingScores": 6,
-      "missingHistoricalIDs": 2,
+      "allWindowMissingScores": 5,
+      "missingHistoricalIDs": 3,
       "missingHistoricalScores": 0,
-      "historical": 292,
+      "historical": 293,
       "verified": 287,
-      "historicalUnverified": 5,
+      "historicalUnverified": 6,
       "pendingWithID": 3
     },
     "legacyIDs": 0,
     "calendarIDs": 0,
     "checks": [
       {
+        "league": "4779",
+        "error": "TimeoutError"
+      },
+      {
         "league": "4775",
-        "ids": 0,
-        "status": "partial-identifiers",
-        "accepted": 89
+        "error": "TimeoutError"
       }
     ],
     "untriedLeagues": 0,
     "selectedLeagues": [
+      "4779",
       "4775"
     ],
     "priorityLeagues": {
-      "4775": 2
+      "4775": 2,
+      "4779": 1
     },
     "unresolvedWithoutLeague": 0,
     "territorialCandidates": 1
@@ -12220,16 +12224,16 @@
       "total": 548,
       "catalogTotal": 12249,
       "identified": 290,
-      "actaRequired": 292,
+      "actaRequired": 293,
       "nationalScoreOnly": 27,
       "nationalWithScore": 27,
       "nationalMissingScore": 0,
-      "allWindowMissingScores": 6,
-      "missingHistoricalIDs": 2,
+      "allWindowMissingScores": 5,
+      "missingHistoricalIDs": 3,
       "missingHistoricalScores": 0,
-      "historical": 292,
+      "historical": 293,
       "verified": 287,
-      "historicalUnverified": 5,
+      "historicalUnverified": 6,
       "pendingWithID": 3
     },
     "after": {
@@ -12240,16 +12244,16 @@
       "total": 548,
       "catalogTotal": 12249,
       "identified": 290,
-      "actaRequired": 292,
+      "actaRequired": 293,
       "nationalScoreOnly": 27,
       "nationalWithScore": 27,
       "nationalMissingScore": 0,
-      "allWindowMissingScores": 6,
-      "missingHistoricalIDs": 2,
+      "allWindowMissingScores": 5,
+      "missingHistoricalIDs": 3,
       "missingHistoricalScores": 0,
-      "historical": 292,
+      "historical": 293,
       "verified": 287,
-      "historicalUnverified": 5,
+      "historicalUnverified": 6,
       "pendingWithID": 3
     },
     "selected": 0,
@@ -12389,7 +12393,7 @@
         }
       }
     },
-    "pendingWithoutID": 2,
+    "pendingWithoutID": 3,
     "pendingWithoutIDDetails": [
       {
         "iso": "2026-12-12",
@@ -12397,6 +12401,13 @@
         "competition": "NACIONAL CATALANA FEMENINA",
         "home": "IGUALADA FEMENÍ GRUPO GUZMÁN",
         "away": "CLUB PATÍ VILA-SANA"
+      },
+      {
+        "iso": "2026-12-12",
+        "time": "21:00",
+        "competition": "2ª CATALANA GRUP D",
+        "home": "CLUB PATI CALAFELL",
+        "away": "UEH BARBERÀ"
       },
       {
         "iso": "2026-12-12",
@@ -12410,7 +12421,7 @@
     "players": 10003,
     "appearances": 103055
   },
-  "lastActsFinishedAt": "2026-12-12T21:44:51Z",
+  "lastActsFinishedAt": "2026-12-12T21:51:13Z",
   "territorialDiscoveryAt": "2026-12-12T19:29:52Z",
   "territorialCalendarIds": [
     "4817"
