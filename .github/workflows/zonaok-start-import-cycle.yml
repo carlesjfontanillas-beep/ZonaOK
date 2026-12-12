@@ -14,7 +14,7 @@ on:
         type: boolean
         default: false
   workflow_run:
-    workflows: ["ZonaOK - HC Import Live", "ZonaOK - HE Import Live", "ZonaOK - WS Import Live"]
+    workflows: ["ZonaOK - HC Import Live", "ZonaOK - HC Import Live · tick", "ZonaOK - HE Import Live", "ZonaOK - WS Import Live"]
     types: [completed]
     branches: [main]
   schedule:
