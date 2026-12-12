@@ -115,8 +115,21 @@ class AdaptiveCycle(unittest.TestCase):
             cycle.launch("he")
             dispatch.assert_called_once()
     def test_cadence(self):
-        self.assertEqual(cycle.CADENCE["hc"],10)
-        self.assertEqual(cycle.CADENCE["he"],10)
+        self.assertEqual(cycle.CADENCE["hc"],5)
+        self.assertEqual(cycle.CADENCE["he"],5)
+
+    def test_fallback_skips_active_or_recent_turn(self):
+        now = local("2026-12-12", 20)
+        for sport in ("hc", "he", "ws"):
+            for history, expected in [
+                ([{"status": "in_progress", "id": 99}], False),
+                ([{"status": "completed", "conclusion": "success", "id": 99,
+                   "run_started_at": local("2026-12-12", 19, 58).isoformat()}], False),
+                ([{"status": "completed", "conclusion": "success", "id": 99,
+                   "run_started_at": local("2026-12-12", 19, 54).isoformat()}], True),
+            ]:
+                with patch.object(cycle, "runs", return_value=history):
+                    self.assertEqual(cycle.scheduled_fallback_due(sport, now), expected)
 
     def test_stale_successor_does_not_block(self):
         now=local("2026-12-08",20)
