@@ -1,77 +1,23 @@
 {
   "new": 0,
-  "updated": 1,
-  "unmatched": 1,
+  "updated": 3,
+  "unmatched": 0,
   "ambiguousOrInvalid": 0,
-  "unchanged": 45,
-  "unmatchedDetails": [
+  "unchanged": 46,
+  "unmatchedDetails": [],
+  "stateRegistered": 1,
+  "stateRegistrationDetails": [
     {
-      "reason": "no_unique_fixture",
-      "fecapa": {
-        "iso": "2026-12-12",
-        "time": "13:00",
-        "competition": "OK LIGA IBERDROLA",
-        "home": "CCH",
-        "away": "BHC",
-        "homeScore": 2,
-        "awayScore": 2,
-        "homeLogo": "",
-        "awayLogo": "",
-        "leagueId": "",
-        "matchId": "",
-        "status": "PERIOD 2"
-      },
-      "sameTimeCandidates": [
-        {
-          "iso": "2026-12-12",
-          "time": "13:00",
-          "competition": "BCN PREBENJAMI PLATA 4",
-          "home": "JOIERIA MONER SANT RAMON B",
-          "away": "CP RIUDEBITLLES B",
-          "leagueId": "4814",
-          "matchId": "156541"
-        },
-        {
-          "iso": "2026-12-12",
-          "time": "13:00",
-          "competition": "INFANTIL PLATA 2",
-          "home": "CH OLOT C",
-          "away": "CLUB PATÍ VOLTREGÀ D",
-          "leagueId": "4787",
-          "matchId": "149770"
-        },
-        {
-          "iso": "2026-12-12",
-          "time": "13:00",
-          "competition": "JÚNIOR OR 6",
-          "home": "AUTO VIGATANA PATÍ VIC B",
-          "away": "CH JUNEDA",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-12",
-          "time": "13:00",
-          "competition": "JÚNIOR OR 6",
-          "home": "CH CALDES RECAM LÀSER B",
-          "away": "CLUB HOQUEI PRAT",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-12",
-          "time": "13:00",
-          "competition": "TARRAGONA PREBENJAMI BRONZE",
-          "home": "CLUB PATI CALAFELL C",
-          "away": "CHP MCDONALD'S AMPOSTA B",
-          "leagueId": "4821",
-          "matchId": "161504"
-        }
-      ]
+      "iso": "2026-12-12",
+      "time": "13:00",
+      "competition": "OK LIGA IBERDROLA",
+      "home": "CCH",
+      "away": "BHC",
+      "homeScore": 3,
+      "awayScore": 2,
+      "identityPending": []
     }
   ],
-  "stateRegistered": 0,
-  "stateRegistrationDetails": [],
-  "legacyActes": 6742,
-  "resultsLast7Days": 337
+  "legacyActes": 6743,
+  "resultsLast7Days": 340
 }
