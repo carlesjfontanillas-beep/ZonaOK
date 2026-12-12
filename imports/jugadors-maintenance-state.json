@@ -499900,10 +499900,10 @@
     "4781|153204": {
       "status": "pending",
       "fingerprint": "[10,0,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153204\"]",
-      "checkedAt": "2026-12-12T10:19:47.624978+00:00",
+      "checkedAt": "2026-12-12T10:27:13.235700+00:00",
       "statsAttemptRevision": 4,
       "partial": false,
-      "incompleteReason": "TimeoutError"
+      "incompleteReason": "summary_empty"
     },
     "5045|163687": {
       "status": "verified",
@@ -503747,6 +503747,375 @@
           {
             "period": "TOTAL",
             "score": "1-4",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4814|156047": {
+      "status": "verified",
+      "fingerprint": "[3,2,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4814&vista=calendar&partido=156047\"]",
+      "checkedAt": "2026-12-12T10:26:30.944603+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "3",
+            "away": "2"
+          },
+          "FALTES": {
+            "home": "0",
+            "away": "0"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 0,
+          "away": 0
+        },
+        "header": {
+          "competition": "BCN PREBENJAMI PLATA 1",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ HOQUEI SENTMENAT",
+          "dateTime": "12/12/2026 - 10:00",
+          "round": "JORNADA 11",
+          "referee1": "BORRALLO CASALS, FERRAN"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "CORDON CABANYES, BIEL"
+            },
+            {
+              "role": "Delegat",
+              "name": "ALONSO CARBALLO, YESSICA"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "GARCÍA SÁNCHEZ, ADRIÁN"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "BONILLA MARTIN, VICTOR"
+            },
+            {
+              "role": "Delegat",
+              "name": "RIUS COSTA, PERE"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "3-2",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4786|152293": {
+      "status": "verified",
+      "fingerprint": "[4,2,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152293\"]",
+      "checkedAt": "2026-12-12T10:26:23.166621+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "4",
+            "away": "2"
+          },
+          "FALTES": {
+            "home": "5",
+            "away": "6"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "1"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 5,
+          "away": 6
+        },
+        "header": {
+          "competition": "INFANTIL OR 8",
+          "season": "2026/2027",
+          "venue": "MASIES DE VOLTREGA",
+          "dateTime": "12/12/2026 - 10:00",
+          "round": "JORNADA 12",
+          "referee1": "BRAVO ALARCON, HUGO"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "BOSCH MAS, ANNA"
+            },
+            {
+              "role": "Delegat",
+              "name": "ESPINAL NOGUERA, JORDI"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "FAIG PONS, MIQUEL"
+            },
+            {
+              "role": "Delegat",
+              "name": "MARTÍNEZ CEGRÍ, JOSE"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "4-2",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4814|156053": {
+      "status": "verified",
+      "fingerprint": "[3,1,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4814&vista=calendar&partido=156053\"]",
+      "checkedAt": "2026-12-12T10:26:30.950502+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "3",
+            "away": "1"
+          },
+          "FALTES": {
+            "home": "3",
+            "away": "1"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 3,
+          "away": 1
+        },
+        "header": {
+          "competition": "BCN PREBENJAMI PLATA 1",
+          "season": "2026/2027",
+          "venue": "POLIESPORTIU MUNICIPAL CAMP DEL FERRO",
+          "dateTime": "12/12/2026 - 10:00",
+          "round": "JORNADA 11",
+          "referee1": "CASALS FERRES, JOAN"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "SERRALLONGA MERCADER, SUYESH"
+            },
+            {
+              "role": "Delegat",
+              "name": "JACA VIVES, PAU"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "NICOLAS VERASTEGUI, KEHISA"
+            },
+            {
+              "role": "Delegat",
+              "name": "JIMENEZ COROMINAS, SERGIO"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "3-1",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4790|149221": {
+      "status": "verified",
+      "fingerprint": "[2,2,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=calendar&partido=149221\"]",
+      "checkedAt": "2026-12-12T10:26:23.172840+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "2",
+            "away": "2"
+          },
+          "FALTES": {
+            "home": "1",
+            "away": "5"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 1,
+          "away": 5
+        },
+        "header": {
+          "competition": "ALEVÍ PLATA 5",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ MUNICIPAL SALVADOR BOADA",
+          "dateTime": "12/12/2026 - 10:00",
+          "round": "JORNADA 11",
+          "referee1": "TERUEL JIMENEZ, ALEX"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "GRAMUNT PALMERO, ALBERT"
+            },
+            {
+              "role": "Delegat",
+              "name": "SANTIAGO CABALLERO, CARLOS"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "JIMENO TORRES, QUIMA"
+            },
+            {
+              "role": "Delegat",
+              "name": "ESPEJO DOMINGUEZ, ELISABET"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "2-2",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4814|156544": {
+      "status": "verified",
+      "fingerprint": "[0,4,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4814&vista=calendar&partido=156544\"]",
+      "checkedAt": "2026-12-12T10:27:13.235659+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "0",
+            "away": "4"
+          },
+          "FALTES": {
+            "home": "1",
+            "away": "1"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 1,
+          "away": 1
+        },
+        "header": {
+          "competition": "BCN PREBENJAMI PLATA 4",
+          "season": "2026/2027",
+          "venue": "POLIESPORTIU MUNICIPAL SITGES PINS VENS",
+          "dateTime": "12/12/2026 - 10:00",
+          "round": "JORNADA 11",
+          "referee1": "ARIBAU CANO, FRANCESC"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "MONASTERIO PARETAS, ARNAU"
+            },
+            {
+              "role": "Delegat",
+              "name": "RUBIO GAZQUEZ, MARTA"
+            }
+          ],
+          "away": [
+            {
+              "role": "Delegat",
+              "name": "BARTHE FARRELL, MARC"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "PIBERNAT BATET, MATEO"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "0-4",
             "fouls": "0-0"
           }
         ],
