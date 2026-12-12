@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-12T17:01:23.938367+00:00",
+  "capturedAt": "2026-12-12T17:07:02.512492+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -1925,8 +1925,8 @@
       "category": "1ª CATALANA FEMENINA",
       "competition": "1ª CATALANA FEMENINA",
       "leagueId": "4778",
-      "capturedAt": "2026-12-12T16:54:26.757472+00:00",
-      "standingsAt": "2026-12-12T16:54:26.757472+00:00",
+      "capturedAt": "2026-12-12T17:07:02.512492+00:00",
+      "standingsAt": "2026-12-12T17:07:02.512492+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4778&vista=clasificaciones",
       "standings": [
         {
@@ -2023,6 +2023,29 @@
         },
         {
           "pos": "5",
+          "team": "INNOAESTHETICS HC SANT JUST",
+          "teamId": "12159",
+          "teamLogo": "/fecapa/images/logos_clubes/288_1.png",
+          "played": "9",
+          "points": "15",
+          "gf": "34",
+          "ga": "23",
+          "difference": "11",
+          "stats": {
+            "PTS": "15",
+            "PJ": "9",
+            "PG": "4",
+            "PE": "3",
+            "PP": "2",
+            "GF": "34",
+            "GC": "23",
+            "DIF": "11"
+          },
+          "shortTeam": "HCSJ",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "6",
           "team": "CLUB PATÍ VOLTREGÀ",
           "teamId": "12470",
           "teamLogo": "/fecapa/images/logos_clubes/304.png",
@@ -2045,30 +2068,30 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "6",
-          "team": "INNOAESTHETICS HC SANT JUST",
-          "teamId": "12159",
-          "teamLogo": "/fecapa/images/logos_clubes/288_1.png",
-          "played": "8",
-          "points": "14",
-          "gf": "29",
-          "ga": "18",
-          "difference": "11",
+          "pos": "7",
+          "team": "UNIÓ ESPORTIVA D'HORTA",
+          "teamId": "11140",
+          "teamLogo": "/fecapa/images/logos_clubes/251_1.png",
+          "played": "9",
+          "points": "12",
+          "gf": "24",
+          "ga": "28",
+          "difference": "-4",
           "stats": {
-            "PTS": "14",
-            "PJ": "8",
-            "PG": "4",
-            "PE": "2",
-            "PP": "2",
-            "GF": "29",
-            "GC": "18",
-            "DIF": "11"
+            "PTS": "12",
+            "PJ": "9",
+            "PG": "3",
+            "PE": "3",
+            "PP": "3",
+            "GF": "24",
+            "GC": "28",
+            "DIF": "-4"
           },
-          "shortTeam": "HCSJ",
+          "shortTeam": "UEH",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "7",
+          "pos": "8",
           "team": "ROTOTANK BIGUES I RIELLS",
           "teamId": "11490",
           "teamLogo": "/fecapa/images/logos_clubes/236.gif",
@@ -2088,29 +2111,6 @@
             "DIF": "4"
           },
           "shortTeam": "BIR",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "8",
-          "team": "UNIÓ ESPORTIVA D'HORTA",
-          "teamId": "11140",
-          "teamLogo": "/fecapa/images/logos_clubes/251_1.png",
-          "played": "8",
-          "points": "11",
-          "gf": "19",
-          "ga": "23",
-          "difference": "-4",
-          "stats": {
-            "PTS": "11",
-            "PJ": "8",
-            "PG": "3",
-            "PE": "2",
-            "PP": "3",
-            "GF": "19",
-            "GC": "23",
-            "DIF": "-4"
-          },
-          "shortTeam": "UEH",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -7856,8 +7856,8 @@
       "category": "JÚNIOR",
       "competition": "JÚNIOR PLATA",
       "leagueId": "4783",
-      "capturedAt": "2026-12-12T12:09:16.876195+00:00",
-      "standingsAt": "2026-12-12T12:09:16.876195+00:00",
+      "capturedAt": "2026-12-12T17:07:02.512492+00:00",
+      "standingsAt": "2026-12-12T17:07:02.512492+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4783&vista=clasificaciones",
       "standings": [
         {
@@ -7910,6 +7910,30 @@
         },
         {
           "pos": "3",
+          "team": "CH RIPOLLET",
+          "teamId": "12429",
+          "teamLogo": "/fecapa/images/logos_clubes/278.gif",
+          "played": "10",
+          "points": "20",
+          "gf": "71",
+          "ga": "37",
+          "difference": "34",
+          "stats": {
+            "PTS": "20",
+            "PJ": "10",
+            "PG": "6",
+            "PE": "2",
+            "PP": "2",
+            "GF": "71",
+            "GC": "37",
+            "DIF": "34",
+            "SAN": "0"
+          },
+          "shortTeam": "CHR",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "4",
           "team": "CH FIGUERES",
           "teamId": "12578",
           "teamLogo": "/fecapa/images/logos_clubes/518_1.png",
@@ -7930,30 +7954,6 @@
             "SAN": "1"
           },
           "shortTeam": "JUN",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "4",
-          "team": "CH RIPOLLET",
-          "teamId": "12429",
-          "teamLogo": "/fecapa/images/logos_clubes/278.gif",
-          "played": "9",
-          "points": "19",
-          "gf": "68",
-          "ga": "34",
-          "difference": "34",
-          "stats": {
-            "PTS": "19",
-            "PJ": "9",
-            "PG": "6",
-            "PE": "1",
-            "PP": "2",
-            "GF": "68",
-            "GC": "34",
-            "DIF": "34",
-            "SAN": "0"
-          },
-          "shortTeam": "CHR",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -8009,19 +8009,19 @@
           "team": "FENIE ENERGIA CERDANYOLA CCH",
           "teamId": "11943",
           "teamLogo": "/fecapa/images/logos_clubes/244.png",
-          "played": "9",
-          "points": "14",
-          "gf": "50",
-          "ga": "38",
+          "played": "10",
+          "points": "15",
+          "gf": "53",
+          "ga": "41",
           "difference": "12",
           "stats": {
-            "PTS": "14",
-            "PJ": "9",
+            "PTS": "15",
+            "PJ": "10",
             "PG": "4",
-            "PE": "2",
+            "PE": "3",
             "PP": "3",
-            "GF": "50",
-            "GC": "38",
+            "GF": "53",
+            "GC": "41",
             "DIF": "12",
             "SAN": "0"
           },
@@ -39775,26 +39775,26 @@
     {
       "leagueId": "4778",
       "group": "1ª CATALANA FEMENINA GRUP B",
-      "team": "CLUB PATÍ VOLTREGÀ",
-      "shortTeam": "CPV"
-    },
-    {
-      "leagueId": "4778",
-      "group": "1ª CATALANA FEMENINA GRUP B",
       "team": "INNOAESTHETICS HC SANT JUST",
       "shortTeam": "HCSJ"
     },
     {
       "leagueId": "4778",
       "group": "1ª CATALANA FEMENINA GRUP B",
-      "team": "ROTOTANK BIGUES I RIELLS",
-      "shortTeam": "BIR"
+      "team": "CLUB PATÍ VOLTREGÀ",
+      "shortTeam": "CPV"
     },
     {
       "leagueId": "4778",
       "group": "1ª CATALANA FEMENINA GRUP B",
       "team": "UNIÓ ESPORTIVA D'HORTA",
       "shortTeam": "UEH"
+    },
+    {
+      "leagueId": "4778",
+      "group": "1ª CATALANA FEMENINA GRUP B",
+      "team": "ROTOTANK BIGUES I RIELLS",
+      "shortTeam": "BIR"
     },
     {
       "leagueId": "4778",
@@ -41209,14 +41209,14 @@
     {
       "leagueId": "4783",
       "group": "JÚNIOR PLATA 2",
-      "team": "CH FIGUERES",
-      "shortTeam": "JUN"
+      "team": "CH RIPOLLET",
+      "shortTeam": "CHR"
     },
     {
       "leagueId": "4783",
       "group": "JÚNIOR PLATA 2",
-      "team": "CH RIPOLLET",
-      "shortTeam": "CHR"
+      "team": "CH FIGUERES",
+      "shortTeam": "JUN"
     },
     {
       "leagueId": "4783",
