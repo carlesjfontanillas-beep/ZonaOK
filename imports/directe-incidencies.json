@@ -1,9 +1,9 @@
 {
   "new": 0,
-  "updated": 7,
+  "updated": 6,
   "unmatched": 2,
   "ambiguousOrInvalid": 0,
-  "unchanged": 58,
+  "unchanged": 51,
   "unmatchedDetails": [
     {
       "reason": "no_unique_fixture",
@@ -14,7 +14,7 @@
         "home": "CPV",
         "away": "PHSC",
         "homeScore": 1,
-        "awayScore": 0,
+        "awayScore": 1,
         "homeLogo": "",
         "awayLogo": "",
         "leagueId": "",
@@ -73,8 +73,8 @@
           "competition": "BCN BENJAMÍ PLATA 4",
           "home": "CP TARADELL",
           "away": "MARTINELIA MANLLEU B",
-          "leagueId": "",
-          "matchId": ""
+          "leagueId": "4811",
+          "matchId": "155474"
         },
         {
           "iso": "2026-12-12",
@@ -251,19 +251,8 @@
       ]
     }
   ],
-  "stateRegistered": 1,
-  "stateRegistrationDetails": [
-    {
-      "iso": "2026-12-12",
-      "time": "17:00",
-      "competition": "OK LIGA PLATA NORTE",
-      "home": "ACO",
-      "away": "REUS",
-      "homeScore": 1,
-      "awayScore": 5,
-      "identityPending": []
-    }
-  ],
-  "legacyActes": 6850,
-  "resultsLast7Days": 454
+  "stateRegistered": 0,
+  "stateRegistrationDetails": [],
+  "legacyActes": 6853,
+  "resultsLast7Days": 457
 }
