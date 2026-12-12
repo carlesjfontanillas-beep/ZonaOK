@@ -3,6 +3,7 @@ run-name: ZonaOK - HE Import Live
 on:
   schedule:
     - cron: '0,5,10,15,20,25,30,35,40,45,50,55 * * * *'
+    - cron: '44 * * * *'
   push:
     branches: [main]
     paths:
@@ -16,7 +17,7 @@ on:
     inputs:
       mode:
         type: choice
-        options: [cycle, directe, flash, classificacions-live, agenda, actes, classificacions, jugadors, weekend, continue, retry-stats, tick]
+        options: [cycle, directe, flash, classificacions-live, agenda, actes, classificacions, jugadors, weekend, continue, retry-stats, tick, recover-pending]
         default: cycle
       confirm_access_restored:
         description: 'Només marcar si RFEP ha confirmat que l’accés autoritzat torna a estar disponible'
@@ -62,6 +63,7 @@ jobs:
       MATCH_CYCLE_ONLY: ${{ github.event_name == 'schedule' || github.event_name == 'push' || inputs.match_cycle_only || false }}
       ACCESS_RESTORED: ${{ inputs.confirm_access_restored || false }}
       ZONAOK_NIGHT_KINDS: ${{ inputs.nightly && inputs.night_kinds || '' }}
+      ZONAOK_HOURLY_RECOVERY: ${{ (github.event.schedule == '44 * * * *' || inputs.mode == 'recover-pending' || github.event_name == 'push') && '1' || '0' }}
       GH_TOKEN: ${{ github.token }}
     steps:
       - name: Marcar l’inici del bloc d’importació
@@ -101,6 +103,11 @@ jobs:
             PYTHONPATH=scripts:rfep python -c 'import json,os; from auto_he import state; s=state(); assert s.get("accessHold"), "No hi ha pausa pendent"; json.dump({"holdAt":s.get("holdAt"),"request":"operator-"+os.environ["GITHUB_RUN_ID"]},open(".github/zonaok-rfep-access-check.json","w"))'
             echo "mode=access-check" >> "$GITHUB_OUTPUT"
             echo "run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [[ "$ZONAOK_HOURLY_RECOVERY" == 1 ]]; then
+            echo "mode=recover-pending" >> "$GITHUB_OUTPUT"
+            python rfep/auto_he.py gate --mode recover-pending
             exit 0
           fi
           if [[ "$MATCH_CYCLE_ONLY" == true ]]; then
