@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-12T10:39:46Z",
+  "publishedAt": "2026-12-12T10:47:08Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "resultats-7dies",
   "agendaCount": 12251,
@@ -7035,6 +7035,66 @@
       "lastDirecteAt": "2026-12-12T10:16:48Z",
       "actaCheckedAt": "2026-12-12T10:18:52.666245+00:00",
       "actaState": "available"
+    },
+    {
+      "iso": "2026-12-12",
+      "time": "10:45",
+      "competition": "ALEVÍ OR 6",
+      "home": "CLUB HOQUEI SANTA PERPÈTUA A",
+      "away": "OXFORD HC SALT A",
+      "venue": "POLIESPORTIU MUNICIPAL STA PERPETUA",
+      "homeLogo": "",
+      "awayLogo": "",
+      "matchId": "",
+      "leagueId": "",
+      "actaUrl": "",
+      "status": "FINAL",
+      "round": "",
+      "homeScore": 0,
+      "awayScore": 2,
+      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "scoreUpdatedAt": "2026-12-12T10:47:07Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-12T10:47:07Z",
+      "lastAgendaAt": "2026-12-07T08:15:23Z",
+      "agendaScheduleChange": {
+        "previousIso": "2026-12-12",
+        "previousTime": "11:15",
+        "capturedAt": "2026-12-07T08:15:23Z",
+        "proof": "unique-season-pair"
+      },
+      "finalDetectedAt": "2026-12-12T10:47:07Z",
+      "lastDirecteAt": "2026-12-12T10:47:07Z"
+    },
+    {
+      "iso": "2026-12-12",
+      "time": "10:45",
+      "competition": "BCN PREBENJAMI OR 2",
+      "home": "HOQUEI CLARET A",
+      "away": "CP FOLGUEROLES A",
+      "venue": "ESCOLA CLARET",
+      "homeLogo": "",
+      "awayLogo": "",
+      "matchId": "",
+      "leagueId": "",
+      "actaUrl": "",
+      "status": "FINAL",
+      "round": "",
+      "homeScore": 4,
+      "awayScore": 2,
+      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "scoreUpdatedAt": "2026-12-12T10:47:07Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-12T10:47:07Z",
+      "lastAgendaAt": "2026-12-03T08:05:02Z",
+      "agendaScheduleChange": {
+        "previousIso": "2026-12-12",
+        "previousTime": "16:00",
+        "capturedAt": "2026-12-03T08:05:02Z",
+        "proof": "unique-season-pair"
+      },
+      "finalDetectedAt": "2026-12-12T10:47:07Z",
+      "lastDirecteAt": "2026-12-12T10:47:07Z"
     }
   ]
 }
