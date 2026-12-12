@@ -15,6 +15,8 @@ def safe_summary(body):
     out={k:d[k] for k in ('ok','accepted','duplicates','pending','sent','failed','matched','delivered') if type(d.get(k)) in (bool,int)}
     for k in ('error','code','reason'):
         if isinstance(d.get(k),str) and re.fullmatch(r'[A-Za-z0-9_-]{1,100}',d[k]):out[k]=d[k]
+    if isinstance(d.get('results'),list):
+        out['results']=[{'eventId':e['eventId'],'status':e['status']} for e in d['results'] if isinstance(e,dict) and isinstance(e.get('eventId'),str) and re.fullmatch(r'WS:[0-9a-f]{64}',e['eventId']) and e.get('status') in ('accepted','duplicate','pending','unmatched')]
     return out
 
 def send(payload,token,url=URL,attempts=3,timeout_seconds=30):
@@ -47,6 +49,11 @@ def send(payload,token,url=URL,attempts=3,timeout_seconds=30):
 def deliver(batch,token,sender=send):
     events=batch['events'];status,result=sender(batch,token)
     report={'batchSize':len(events),'http':status,'response':result,'rejected':[],'individual':[]}
+    if events and all(e.get('source')=='WSE' for e in events) and status in (200,503) and 'results' in result:
+        confirmed={e['eventId'] for e in result['results'] if e['status'] in ('accepted','duplicate')}
+        report['confirmedIds']=[e['eventId'] for e in events if e['eventId'] in confirmed]
+        report['rejected']=[event_summary(e,status,result) for e in events if e['eventId'] not in confirmed]
+        return report,not report['rejected']
     if 200<=status<300 and result.get('ok') is True:return report,True
     # A partial 503 can hide which event is pending. Reconcile a small batch
     # once using the identical event IDs; the Worker remains the idempotency authority.
