@@ -505925,6 +505925,387 @@
         }
       },
       "statsRevision": 4
+    },
+    "4790|148947": {
+      "status": "verified",
+      "fingerprint": "[5,0,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=calendar&partido=148947\"]",
+      "checkedAt": "2026-12-12T11:46:57.896410+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "5",
+            "away": "0"
+          },
+          "FALTES": {
+            "home": "8",
+            "away": "2"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 8,
+          "away": 2
+        },
+        "header": {
+          "competition": "ALEVÍ PLATA 2",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ ESPORTIU MUNICIPAL CASTELLET",
+          "dateTime": "12/12/2026 - 11:00",
+          "round": "JORNADA 11",
+          "referee1": "CASTELLS LAHOZ, ERIK"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "PARDO RODRIGUEZ, HELENA"
+            },
+            {
+              "role": "Delegat",
+              "name": "AMARGANT BUSQUETS, BERNAT"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "FERNANDEZ REQUENA, PAU"
+            },
+            {
+              "role": "Delegat",
+              "name": "TORRENTS MANJON CABEZA, JOSEP"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "5-0",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4803|157244": {
+      "status": "verified",
+      "fingerprint": "[5,0,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4803&vista=calendar&partido=157244\"]",
+      "checkedAt": "2026-12-12T11:46:48.854545+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "5",
+            "away": "0"
+          },
+          "FALTES": {
+            "home": "4",
+            "away": "1"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 4,
+          "away": 1
+        },
+        "header": {
+          "competition": "FEM 15 PLATA",
+          "season": "2026/2027",
+          "venue": "POLIESPORTIU MUNICIPAL DE VILA-SANA",
+          "dateTime": "12/12/2026 - 11:30",
+          "round": "JORNADA 11",
+          "referee1": "GUASCH CULLARÉ, JOSEP MARIA"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Delegat",
+              "name": "ROSSICH VERDES, MAGDA"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "CERRADA LOPEZ, PAU"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "HERRAULT, HANAÉ"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "GUERRERO OLLÉ, ARNAU"
+            },
+            {
+              "role": "Delegat",
+              "name": "CARRERAS CABALLERO, MONICA"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "FONTANILLES PRAT, CONCEPCIÓ"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "5-0",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4790|148948": {
+      "status": "verified",
+      "fingerprint": "[2,7,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=calendar&partido=148948\"]",
+      "checkedAt": "2026-12-12T11:46:48.843479+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "2",
+            "away": "7"
+          },
+          "FALTES": {
+            "home": "6",
+            "away": "9"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 6,
+          "away": 9
+        },
+        "header": {
+          "competition": "ALEVÍ PLATA 2",
+          "season": "2026/2027",
+          "venue": "POLIESPORTIU MUNICIPAL SITGES PINS VENS",
+          "dateTime": "12/12/2026 - 11:30",
+          "round": "JORNADA 11",
+          "referee1": "ARIBAU CANO, FRANCESC"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "CALDES VINYES, JOAN"
+            },
+            {
+              "role": "Delegat",
+              "name": "CORELLA VIVO, FRANCESC XAVIER"
+            }
+          ],
+          "away": [
+            {
+              "role": "2n entrenador",
+              "name": "VALLS ARAYO, JORDI"
+            },
+            {
+              "role": "Delegat",
+              "name": "PRINCIPAL FERRIS, EVA"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "2-7",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4804|158516": {
+      "status": "verified",
+      "fingerprint": "[5,2,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4804&vista=calendar&partido=158516\"]",
+      "checkedAt": "2026-12-12T11:46:57.882973+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "5",
+            "away": "2"
+          },
+          "FALTES": {
+            "home": "7",
+            "away": "3"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 7,
+          "away": 3
+        },
+        "header": {
+          "competition": "FEM 13 OR",
+          "season": "2026/2027",
+          "venue": "POLIESPORTIU MUNICIPAL DE CALAFELL",
+          "dateTime": "12/12/2026 - 11:30",
+          "round": "JORNADA 10",
+          "referee1": "ROVIRA PENA, ADRIA"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "ESPINOSA REYES, BORJA"
+            },
+            {
+              "role": "Delegat",
+              "name": "VALLS BAUTISTA, CRISTINA"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "COLLADO GARCIA, GERARD"
+            },
+            {
+              "role": "Delegat",
+              "name": "RIVERA MEJUTO, SUSANA"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "PULIDO MARTINEZ, ANA"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "5-2",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4790|159232": {
+      "status": "verified",
+      "fingerprint": "[6,6,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=calendar&partido=159232\"]",
+      "checkedAt": "2026-12-12T11:47:05.836260+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "6",
+            "away": "6"
+          },
+          "FALTES": {
+            "home": "2",
+            "away": "6"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 2,
+          "away": 6
+        },
+        "header": {
+          "competition": "ALEVÍ PLATA 7",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ COL·LEGI SANT JOSEP",
+          "dateTime": "12/12/2026 - 11:15",
+          "round": "JORNADA 11",
+          "referee1": "CASTELLS VILA, NIL"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "PLA CORBELLA, ELOI"
+            },
+            {
+              "role": "Delegat",
+              "name": "VASILEVA GANCHEVA, GERGANA"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "SARRO HUGUET, CARLES"
+            }
+          ],
+          "away": [
+            {
+              "role": "2n entrenador",
+              "name": "SOTORRA MELIC, JACINT"
+            },
+            {
+              "role": "Delegat",
+              "name": "MAS MAGRANÉ, OSCAR"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "6-6",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
     }
   }
 }

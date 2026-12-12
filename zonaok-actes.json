@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-12T11:41:12Z",
+  "generatedAt": "2026-12-12T11:49:17Z",
   "source": "FECAPA-PLAYWRIGHT",
   "fixtures": [
     {
@@ -60034,6 +60034,15 @@
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=152854"
     },
     {
+      "league": "4790",
+      "id": "148947",
+      "iso": "2026-12-12",
+      "time": "11:00",
+      "home": "CLUB HOQUEI CASTELLET",
+      "away": "HC VALLS FM LOGISTIC B",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=calendar&partido=148947"
+    },
+    {
       "league": "4811",
       "id": "154749",
       "iso": "2026-12-12",
@@ -60059,6 +60068,15 @@
       "home": "HOQUEI CASAL ESPLUGA",
       "away": "CLUB PATI CALAFELL B",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4818&vista=calendar&partido=161393"
+    },
+    {
+      "league": "4790",
+      "id": "159232",
+      "iso": "2026-12-12",
+      "time": "11:15",
+      "home": "TÀRREGA HOQUEI PATINS CLUB B",
+      "away": "REUS DEPORTIU E E",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=calendar&partido=159232"
     },
     {
       "league": "4812",
@@ -60158,6 +60176,33 @@
       "home": "INNOAESTHETICS HC SANT JUST",
       "away": "IGUALADA HC D",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151564"
+    },
+    {
+      "league": "4790",
+      "id": "148948",
+      "iso": "2026-12-12",
+      "time": "11:30",
+      "home": "CP SUBUR SITGES",
+      "away": "CP RIUDEBITLLES B",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=calendar&partido=148948"
+    },
+    {
+      "league": "4804",
+      "id": "158516",
+      "iso": "2026-12-12",
+      "time": "11:30",
+      "home": "CLUB PATI CALAFELL",
+      "away": "UNIÓ ESPORTIVA D'HORTA B",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4804&vista=calendar&partido=158516"
+    },
+    {
+      "league": "4803",
+      "id": "157244",
+      "iso": "2026-12-12",
+      "time": "11:30",
+      "home": "CLUB PATÍ VILA-SANA B",
+      "away": "JOIERIA TRIAS IGUALADA FHCP B",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4803&vista=calendar&partido=157244"
     }
   ]
 }
