@@ -16,6 +16,23 @@
       "attempts": 1,
       "lastError": "Incomplete or unstable source"
     },
+    "official-report:342:3340": {
+      "kind": "official-report",
+      "league": "342",
+      "id": "3340",
+      "attempts": 1,
+      "lastError": "Locator.wait_for: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator(\".sidgad-match-modal:visible\") to be visible\n",
+      "readerRevision": "baf2601bf373b4e2961a208e76e3f778eba54e39c39a867134aecf7cb92abd54",
+      "lastAttemptAt": "2026-12-12T21:45:09.438088+00:00"
+    },
+    "match-detail:342:3536": {
+      "kind": "match-detail",
+      "league": "342",
+      "id": "3536",
+      "attempts": 0,
+      "lastError": "",
+      "readerRevision": "2296018acd027fb248938858117690328a78f518f177b4fd3f321e660f5db1de"
+    },
     "roster:339:1191": {
       "kind": "roster",
       "league": "339",
@@ -23,10 +40,10 @@
       "attempts": 2,
       "lastError": "Incomplete or unstable source"
     },
-    "match-detail:342:3536": {
+    "match-detail:351:3447": {
       "kind": "match-detail",
-      "league": "342",
-      "id": "3536",
+      "league": "351",
+      "id": "3447",
       "attempts": 0,
       "lastError": "",
       "readerRevision": "2296018acd027fb248938858117690328a78f518f177b4fd3f321e660f5db1de"
@@ -38,10 +55,10 @@
       "attempts": 2,
       "lastError": "Incomplete or unstable source"
     },
-    "match-detail:351:3447": {
+    "match-detail:351:3448": {
       "kind": "match-detail",
       "league": "351",
-      "id": "3447",
+      "id": "3448",
       "attempts": 0,
       "lastError": "",
       "readerRevision": "2296018acd027fb248938858117690328a78f518f177b4fd3f321e660f5db1de"
@@ -56,10 +73,10 @@
       "priorityRetryDate": "2026-12-12",
       "status": "awaiting-official-act"
     },
-    "match-detail:351:3448": {
+    "match-detail:351:3450": {
       "kind": "match-detail",
       "league": "351",
-      "id": "3448",
+      "id": "3450",
       "attempts": 0,
       "lastError": "",
       "readerRevision": "2296018acd027fb248938858117690328a78f518f177b4fd3f321e660f5db1de"
@@ -2408,5 +2425,5 @@
     }
   },
   "initialized": true,
-  "lastBlockAt": "2026-12-12T21:26:26.894986+00:00"
+  "lastBlockAt": "2026-12-12T21:44:47.372649+00:00"
 }
