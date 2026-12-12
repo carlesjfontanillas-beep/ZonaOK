@@ -911,6 +911,31 @@ def base_calendar_scores(targets,accepted,all_fixtures):
     return out
 
 
+def calendar_schedule_changes(targets, accepted, all_fixtures, now):
+    """Only unplayed, uniquely identified fixtures from a verified calendar."""
+    def pair(r, comp=None):
+        comp=comp or r.get('competition')
+        return (fixture_team_key(r.get('home'),comp),fixture_team_key(r.get('away'),comp))
+    out=[]
+    for old in targets:
+        if score_tuple(old) or old.get('actaState')=='available' or re.search(r'FINAL|ACABAT|ACABADO|FINISHED|EN JOC|EN DIRECT|LIVE|PLAYING',norm(old.get('status'))):continue
+        lid,mid=clean(old.get('leagueId')),clean(old.get('matchId'))
+        candidates=[r for r in accepted if pair(r,old.get('competition'))==pair(old) and (not lid or clean(r.get('leagueId'))==lid) and (not mid or clean(r.get('matchId'))==mid)]
+        if len(candidates)!=1:continue
+        r=candidates[0]
+        if not mid and sum(norm(x.get('competition'))==norm(old.get('competition')) and pair(x)==pair(old) for x in all_fixtures)!=1:continue
+        if not r.get('leagueId') or not r.get('matchId') or score_tuple(r) or r.get('time')=='00:00':continue
+        if re.search(r'AJORN|APLAZ|SUSP|CANCEL|ANUL|FINAL|ACABAT|ACABADO|EN JOC|EN DIRECT|LIVE|PLAYING',norm(r.get('status'))):continue
+        if (r['iso'],r['time'])==(old['iso'],old['time']):continue
+        try:new=datetime.strptime(r['iso']+' '+r['time'],'%Y-%m-%d %H:%M').replace(tzinfo=ZoneInfo('Europe/Madrid'))
+        except (ValueError,TypeError,KeyError):continue
+        if new<=now:continue
+        if any(x is not old and ((clean(x.get('leagueId')),clean(x.get('matchId')))==(clean(r['leagueId']),clean(r['matchId'])) or (base_fixture_key(x)==base_fixture_key(r,old.get('competition')))) for x in all_fixtures):continue
+        out.append({**r,'competition':old['competition'],'home':old['home'],'away':old['away'],
+                    'calendarScheduleChange':{'previousIso':old['iso'],'previousTime':old['time'],'proof':'exact' if mid and lid else 'unique-season-pair'}})
+    return out
+
+
 async def collect_base_calendar_fallback(ctx,diagnostic,primary_rows=()):
     """Bounded rotating calendar scan in the existing En directe cycle.
     Never block a valid general/territorial capture on a calendar error."""
@@ -952,6 +977,8 @@ async def collect_base_calendar_fallback(ctx,diagnostic,primary_rows=()):
             data=await page.evaluate(JS_CALENDAR,lid)
             accepted,meta=verified_league_rows(lid,data['rows'],[])
             recovered=base_calendar_scores(targets[lid],accepted,rows)
+            if meta['verified']:
+                recovered.extend(calendar_schedule_changes(targets[lid],accepted,rows,now))
             reports[lid]={'status':meta['status'],'pending':len(targets[lid]),'officialRows':len(accepted),
                 'rawRows':len(data['rows']),'recovered':len(recovered),'explicitFinals':sum(r['status']=='FINAL' for r in recovered)}
             if not recovered:
@@ -1836,6 +1863,17 @@ def merge_unified(packet,previous,mode):
                 old['actaState']='available' if r.get('actaState')=='available' else 'pending'
             old['actaCheckedAt']=r['actaCheckedAt'];counts['updated']+=1
             continue
+        change=r.get('calendarScheduleChange') if mode=='directe' else None
+        if change:
+            old_slot={**r,'iso':change['previousIso'],'time':change['previousTime']}
+            candidates=[i for i,x in enumerate(rows) if same_fixture(x,old_slot) and all(not clean(x.get(k)) or clean(x.get(k))==clean(r.get(k)) for k in ('leagueId','matchId'))]
+            if len(candidates)!=1:counts['unchanged']+=1;continue
+            idx=candidates[0];old=rows[idx]
+            if score_tuple(old) or old.get('actaState')=='available' or re.search(r'FINAL|ACABAT|ACABADO|FINISHED|EN JOC|EN DIRECT|LIVE|PLAYING',norm(old.get('status'))):counts['unchanged']+=1;continue
+            if any(old.get(k) and check_when(old[k])>timestamp for k in ('lastAgendaAt','lastDirecteAt','directScheduleHoldAt')):counts['unchanged']+=1;continue
+            if len(calendar_schedule_changes([old],[r],rows,timestamp))!=1:counts['unchanged']+=1;continue
+            old.update(iso=r['iso'],time=r['time'],leagueId=r['leagueId'],matchId=r['matchId'],status=clean(r.get('status')),lastAgendaAt=packet['capturedAt'],agendaScheduleChange={**change,'capturedAt':packet['capturedAt']})
+            rows[idx]=canonicalize(old);counts['updated']+=1;continue
         idx=match_index(rows,r,mode,alias_index,standing_aliases)
         if idx is None:
             if mode!='agenda':
