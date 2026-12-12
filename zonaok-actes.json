@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-12T13:43:10Z",
+  "generatedAt": "2026-12-12T13:49:48Z",
   "source": "FECAPA-PLAYWRIGHT",
   "fixtures": [
     {
@@ -60682,6 +60682,15 @@
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4787&vista=calendar&partido=149770"
     },
     {
+      "league": "4782",
+      "id": "151228",
+      "iso": "2026-12-12",
+      "time": "13:00",
+      "home": "CH CALDES RECAM LÀSER B",
+      "away": "CLUB HOQUEI PRAT",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=calendar&partido=151228"
+    },
+    {
       "league": "4821",
       "id": "161504",
       "iso": "2026-12-12",
@@ -60707,6 +60716,24 @@
       "home": "FARNERS A",
       "away": "CLUB PATÍ VOLTREGÀ C",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=152910"
+    },
+    {
+      "league": "4804",
+      "id": "158512",
+      "iso": "2026-12-12",
+      "time": "13:30",
+      "home": "FENIE ENERGIA CERDANYOLA CCH B",
+      "away": "INNOAESTHETICS HC SANT JUST",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4804&vista=calendar&partido=158512"
+    },
+    {
+      "league": "4814",
+      "id": "156421",
+      "iso": "2026-12-12",
+      "time": "13:45",
+      "home": "CH MATARÓ A",
+      "away": "CLUB PATÍ VOLTREGÀ D",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4814&vista=calendar&partido=156421"
     }
   ]
 }
