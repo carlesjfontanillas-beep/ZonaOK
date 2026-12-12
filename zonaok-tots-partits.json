@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-12T17:30:13Z",
+  "updatedAt": "2026-12-12T17:33:20Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-11T08:25:10Z",
@@ -170146,20 +170146,22 @@
       "venue": "PAVELLÓ MUNICIPAL AL TORRENT D EN TERRA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "158514",
+      "leagueId": "4804",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4804&vista=calendar&partido=158514",
       "status": "FINAL",
       "round": "",
       "homeScore": 3,
       "awayScore": 2,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-12T17:30:11Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-12T17:32:06.224498+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-12T17:30:11Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-12T17:30:11Z",
-      "lastDirecteAt": "2026-12-12T17:30:11Z"
+      "lastDirecteAt": "2026-12-12T17:30:11Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-12T17:32:06.224498+00:00"
     },
     {
       "iso": "2026-12-12",
@@ -170409,20 +170411,22 @@
       "venue": "PAVELLÓ DE MASQUEFA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "157577",
+      "leagueId": "4805",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4805&vista=calendar&partido=157577",
       "status": "FINAL",
       "round": "",
       "homeScore": 4,
       "awayScore": 0,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-12T17:30:11Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-12T17:32:13.789949+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-12T17:30:11Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-12T17:30:11Z",
-      "lastDirecteAt": "2026-12-12T17:30:11Z"
+      "lastDirecteAt": "2026-12-12T17:30:11Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-12T17:32:13.789949+00:00"
     },
     {
       "iso": "2026-12-12",
@@ -170433,16 +170437,16 @@
       "venue": "POLIESPORTIU MUNICIPAL LA NORIA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "152126",
+      "leagueId": "4786",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152126",
       "status": "FINAL",
       "round": "",
       "homeScore": 0,
       "awayScore": 11,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-12T17:30:11Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-12T17:32:06.217558+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-12T17:30:11Z",
       "lastAgendaAt": "2026-11-28T09:15:45Z",
       "agendaScheduleChange": {
@@ -170452,7 +170456,9 @@
         "proof": "unique-season-pair"
       },
       "finalDetectedAt": "2026-12-12T17:30:11Z",
-      "lastDirecteAt": "2026-12-12T17:30:11Z"
+      "lastDirecteAt": "2026-12-12T17:30:11Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-12T17:32:06.217558+00:00"
     },
     {
       "iso": "2026-12-12",
@@ -289353,8 +289359,8 @@
   "stats": {
     "total": 12242,
     "withScores": 6945,
-    "withActaLinks": 6853,
-    "verifiedActes": 6758
+    "withActaLinks": 6856,
+    "verifiedActes": 6761
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
