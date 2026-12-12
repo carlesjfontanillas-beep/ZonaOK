@@ -191,7 +191,8 @@ def detect(before, after, *, since, now, source='both'):
     # season-wide pairing. Verify the prior exact fixture before notifying.
     if source in ('both','agenda'):
         for r in current:
-            if all(str(r.get(k) or '') for k in ('leagueId','matchId')):continue
+            stable=(str(r.get('leagueId') or ''),str(r.get('matchId') or ''))
+            if all(stable) and stable in old_ids:continue
             meta=r.get('agendaScheduleChange') or {}
             captured=observed(r,'agenda')
             if not captured or not (since<captured<=now) or meta.get('capturedAt')!=r.get('lastAgendaAt') or meta.get('proof') not in ('exact','unique-season-pair'):continue
@@ -199,6 +200,8 @@ def detect(before, after, *, since, now, source='both'):
             old_key=tuple(norm(v) for v in (meta.get('previousIso'),meta.get('previousTime'),r.get('competition'),r.get('home'),r.get('away')))
             prior=old.get(old_key)
             if not prior or new_counts[identity(r)]!=1 or old_counts[old_key]!=1:continue
+            if any(prior.get(k) and str(prior[k])!=str(r.get(k) or '') for k in ('leagueId','matchId')):continue
+            if all(stable) and stable not in current_ids:continue
             if (prior.get('iso'),prior.get('time'))==(r.get('iso'),r.get('time')):continue
             try:
                 kickoff=datetime.strptime(r['iso']+' '+r['time'],'%Y-%m-%d %H:%M').replace(tzinfo=MADRID)
