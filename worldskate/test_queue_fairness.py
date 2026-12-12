@@ -30,5 +30,26 @@ class QueueFairnessTests(unittest.TestCase):
     def test_priority_complete_returns_to_fair_rotation(self):
         todo=[task(l,i) for l in ("339","351","352") for i in range(4)]
         self.assertEqual(len(select_block(todo,{},5,priority="342")),5)
+    def test_verified_finals_precede_unrelated_player_backlog(self):
+        players=[task("352",i) for i in range(100)]
+        details=[
+            {"league":"351","id":"3447","kind":"match-detail","attempts":0,"lastError":""},
+            {"league":"342","id":"3536","kind":"match-detail","attempts":0,"lastError":""}
+        ]
+        block=select_block(players+details,{},3)
+        self.assertEqual([(t["kind"],t["id"]) for t in block[:2]],
+                         [("match-detail","3536"),("match-detail","3447")])
+        self.assertEqual(block[2]["kind"],"profile")
+        self.assertEqual(len(block),3)
+    def test_match_recovery_does_not_duplicate_and_respects_attempts(self):
+        tasks=[
+            {"league":"351","id":"3447","kind":"official-report","attempts":1,"lastError":""},
+            {"league":"351","id":"3448","kind":"match-detail","attempts":0,"lastError":""},
+            {"league":"339","id":"3000","kind":"profile","attempts":0,"lastError":""}
+        ]
+        selected=select_block(tasks,{},3)
+        self.assertEqual([x["kind"] for x in selected],
+                         ["match-detail","official-report","profile"])
+        self.assertEqual(len({(x["kind"],x["league"],x["id"]) for x in selected}),3)
 if __name__=="__main__":
     unittest.main()
