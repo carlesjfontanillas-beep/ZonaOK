@@ -120,9 +120,9 @@ class AdaptiveCycle(unittest.TestCase):
             self.assertEqual([c.args[0] for c in launch.call_args_list], ["hc", "he", "ws"])
 
     def test_no_import_while_night_worker_active(self):
-        with patch.object(cycle,"sport_phase",return_value="live"), patch.object(cycle,"sport_window",return_value=True), patch.object(cycle,"nocturn_worker_active",return_value=True), patch.object(cycle,"launch") as launch:
+        with patch.object(cycle,"sport_phase",return_value="live"), patch.object(cycle,"sport_window",return_value=True), patch.object(cycle,"nocturn_worker_active",side_effect=lambda now,sport:sport=="hc"), patch.object(cycle,"report_freshness"), patch.object(cycle,"stale_targets",side_effect=lambda windows,now:[k for k,v in windows.items() if v]), patch.object(cycle,"launch") as launch:
             cycle.clock("live",local("2026-12-07",5))
-            launch.assert_not_called()
+            self.assertEqual([c.args[0] for c in launch.call_args_list],["he","ws","push"])
     def test_shared_hold_and_verified_restoration(self):
         hold={"accessHold":True,"holdAt":"2026-12-07T22:28:32+00:00"}
         old={"accessHold":False,"accessRestoredAt":"2026-12-07T22:22:54+00:00"}
