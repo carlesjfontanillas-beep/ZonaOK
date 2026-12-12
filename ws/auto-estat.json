@@ -36,8 +36,8 @@
       "id": "1189",
       "attempts": 1,
       "lastError": "Incomplete or unstable source",
-      "priorityRetryDate": "2026-12-12",
-      "lastAttemptAt": "2026-12-12T08:06:24.884559+00:00"
+      "lastAttemptAt": "2026-12-12T08:06:24.884559+00:00",
+      "priorityRetryDate": "2026-12-12"
     },
     "roster:342:1183": {
       "kind": "roster",
@@ -45,8 +45,8 @@
       "id": "1183",
       "attempts": 1,
       "lastError": "Incomplete or unstable source",
-      "priorityRetryDate": "2026-12-12",
-      "lastAttemptAt": "2026-12-12T08:06:42.113074+00:00"
+      "lastAttemptAt": "2026-12-12T08:06:42.113074+00:00",
+      "priorityRetryDate": "2026-12-12"
     },
     "roster:351:1212": {
       "kind": "roster",
@@ -917,40 +917,13 @@
       "lastError": "Incomplete or unstable source",
       "lastAttemptAt": "2026-12-12T07:32:40.487130+00:00"
     },
-    "profile:342:1182:4277": {
-      "kind": "profile",
-      "league": "342",
-      "id": "1182:4277",
-      "attempts": 0,
-      "lastError": ""
-    },
-    "profile:342:1182:4553": {
-      "kind": "profile",
-      "league": "342",
-      "id": "1182:4553",
-      "attempts": 0,
-      "lastError": ""
-    },
-    "profile:342:1182:4791": {
-      "kind": "profile",
-      "league": "342",
-      "id": "1182:4791",
-      "attempts": 0,
-      "lastError": ""
-    },
-    "profile:342:1182:4793": {
-      "kind": "profile",
-      "league": "342",
-      "id": "1182:4793",
-      "attempts": 0,
-      "lastError": ""
-    },
     "profile:342:1182:7732": {
       "kind": "profile",
       "league": "342",
       "id": "1182:7732",
-      "attempts": 0,
-      "lastError": ""
+      "attempts": 1,
+      "lastError": "Incomplete or unstable source",
+      "lastAttemptAt": "2026-12-12T08:07:38.132036+00:00"
     },
     "profile:342:1182:8212": {
       "kind": "profile",
@@ -2579,5 +2552,5 @@
     }
   },
   "initialized": true,
-  "lastBlockAt": "2026-12-12T08:06:03.592266+00:00"
+  "lastBlockAt": "2026-12-12T08:06:59.728817+00:00"
 }
