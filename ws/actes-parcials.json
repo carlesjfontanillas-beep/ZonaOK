@@ -1,7 +1,7 @@
 {
   "source": "WSE",
   "federation": "WS",
-  "capturedAt": "2026-12-12T20:44:55.937549+00:00",
+  "capturedAt": "2026-12-12T21:26:33.593609+00:00",
   "rows": [
     {
       "leagueId": "339",
@@ -13110,6 +13110,524 @@
           "side": "away",
           "teamName": "NANTES LAV",
           "captainBadge": false
+        }
+      ]
+    },
+    {
+      "leagueId": "342",
+      "matchId": "3340",
+      "source": "WSE",
+      "federation": "WS",
+      "capturedAt": "2026-12-12T21:26:33.593609+00:00",
+      "url": "https://www.wse.sidgad.com/?liga=342&vista=calendar&partido=3340",
+      "status": "partial",
+      "kind": "official-match-summary",
+      "home": "GENERALI HC PALAU I PLEGAMANS",
+      "away": "MARTINELIA MANLLEU",
+      "homeScore": 2,
+      "awayScore": 2,
+      "players": [
+        {
+          "shirtNumber": 88,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "88",
+            "P": "P",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "goalkeeper",
+          "playerId": "876",
+          "name": "LAURA VICENTE NUÑO",
+          "side": "home",
+          "teamName": "GENERALI HC PALAU I PLEGAMANS",
+          "captainBadge": true
+        },
+        {
+          "shirtNumber": 3,
+          "stats": {
+            "goals": 1,
+            "foulsCommitted": 1
+          },
+          "rawFields": {
+            "Núm.": "3",
+            "P": "",
+            "5i": "",
+            "G": "1",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "1",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "878",
+          "name": "LAURA PUIGDUETA CARRERA",
+          "side": "home",
+          "teamName": "GENERALI HC PALAU I PLEGAMANS",
+          "captainBadge": true
+        },
+        {
+          "shirtNumber": 4,
+          "stats": {
+            "assists": 1,
+            "foulsCommitted": 1
+          },
+          "rawFields": {
+            "Núm.": "4",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "1",
+            "PEN": "",
+            "FD": "",
+            "F→": "1",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "3637",
+          "name": "NARA LÓPEZ ANGLADA",
+          "side": "home",
+          "teamName": "GENERALI HC PALAU I PLEGAMANS",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 5,
+          "stats": {
+            "foulsCommitted": 3
+          },
+          "rawFields": {
+            "Núm.": "5",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "3",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "9671",
+          "name": "MARIA SERRA VERT",
+          "side": "home",
+          "teamName": "GENERALI HC PALAU I PLEGAMANS",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 22,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "22",
+            "P": "P",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "goalkeeper",
+          "playerId": "9670",
+          "name": "XANA PUIGDEVALL ROURA",
+          "side": "home",
+          "teamName": "GENERALI HC PALAU I PLEGAMANS",
+          "captainBadge": true
+        },
+        {
+          "shirtNumber": 24,
+          "stats": {
+            "goals": 1
+          },
+          "rawFields": {
+            "Núm.": "24",
+            "P": "",
+            "5i": "",
+            "G": "1",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "7731",
+          "name": "JANA EXPOSITO MARTINEZ",
+          "side": "home",
+          "teamName": "GENERALI HC PALAU I PLEGAMANS",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 37,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "37",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "4790",
+          "name": "JULIA VILA I MASFERRER",
+          "side": "home",
+          "teamName": "GENERALI HC PALAU I PLEGAMANS",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 61,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "61",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "3703",
+          "name": "MARIONA MENDEZ HOMS",
+          "side": "home",
+          "teamName": "GENERALI HC PALAU I PLEGAMANS",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 62,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "62",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "9672",
+          "name": "MARTINA SOLANS NAVARRO",
+          "side": "home",
+          "teamName": "GENERALI HC PALAU I PLEGAMANS",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 64,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "64",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "7373",
+          "name": "ARIADNA MENDEZ HOMS",
+          "side": "home",
+          "teamName": "GENERALI HC PALAU I PLEGAMANS",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 97,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "97",
+            "P": "P",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "goalkeeper",
+          "playerId": "4276",
+          "name": "ABRIL ALONSO CAMPRUBI",
+          "side": "away",
+          "teamName": "MARTINELIA MANLLEU",
+          "captainBadge": true
+        },
+        {
+          "shirtNumber": 2,
+          "stats": {
+            "foulsCommitted": 3
+          },
+          "rawFields": {
+            "Núm.": "2",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "3",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "3644",
+          "name": "NÚRIA GARCIOLO BACH",
+          "side": "away",
+          "teamName": "MARTINELIA MANLLEU",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 3,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "3",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "4553",
+          "name": "SARA PLANELLA ESTOPÁ",
+          "side": "away",
+          "teamName": "MARTINELIA MANLLEU",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 5,
+          "stats": {
+            "foulsCommitted": 1
+          },
+          "rawFields": {
+            "Núm.": "5",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "1",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "3643",
+          "name": "MIREIA CODINACH FREIXA",
+          "side": "away",
+          "teamName": "MARTINELIA MANLLEU",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 7,
+          "stats": {
+            "goals": 1,
+            "foulsCommitted": 1
+          },
+          "rawFields": {
+            "Núm.": "7",
+            "P": "",
+            "5i": "",
+            "G": "1",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "1",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "120",
+          "name": "VALENTINA FERNANDEZ OFFREDI",
+          "side": "away",
+          "teamName": "MARTINELIA MANLLEU",
+          "captainBadge": true
+        },
+        {
+          "shirtNumber": 9,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "9",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "9431",
+          "name": "FLORENCIA FELAMINI LUND",
+          "side": "away",
+          "teamName": "MARTINELIA MANLLEU",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 28,
+          "stats": {
+            "foulsCommitted": 1
+          },
+          "rawFields": {
+            "Núm.": "28",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "1",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "4791",
+          "name": "TANIA PADROSA CENDRÓS",
+          "side": "away",
+          "teamName": "MARTINELIA MANLLEU",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 44,
+          "stats": {
+            "goals": 1,
+            "foulsCommitted": 2
+          },
+          "rawFields": {
+            "Núm.": "44",
+            "P": "",
+            "5i": "",
+            "G": "1",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "2",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "4277",
+          "name": "BLANCA ANGRILL GONZALEZ",
+          "side": "away",
+          "teamName": "MARTINELIA MANLLEU",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 71,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "71",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "8212",
+          "name": "ONA GRAELLS CAMPS",
+          "side": "away",
+          "teamName": "MARTINELIA MANLLEU",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 99,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "99",
+            "P": "P",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "goalkeeper",
+          "playerId": "4793",
+          "name": "JUDIT SERRA MANSILLA",
+          "side": "away",
+          "teamName": "MARTINELIA MANLLEU",
+          "captainBadge": true
         }
       ]
     }
