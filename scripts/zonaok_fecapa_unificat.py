@@ -846,14 +846,14 @@ def base_fixture_key(row):
     return (row.get('iso'),row.get('time'),norm(row.get('home')),norm(row.get('away')))
 
 
-def base_calendar_targets(rows,now,standings=None,days=1):
+def base_calendar_targets(rows,now,standings=None,days=1,*,all_categories=False):
     """Only existing, overdue fixtures; infer a league solely from an exact,
     unique competition-to-official-ID relation in the published catalog."""
     local=now.astimezone(ZoneInfo('Europe/Madrid'))
     by_comp={}
     for r in rows:
         lid=clean(r.get('leagueId'));mid=clean(r.get('matchId'))
-        if lid and mid and base_category(r.get('competition')):
+        if lid and mid and (all_categories or base_category(r.get('competition'))):
             by_comp.setdefault(norm(r.get('competition')),set()).add(lid)
     # Exact official standings group + both teams can identify a missing liga
     # without guessing or treating the route itself as fixture evidence.
@@ -861,11 +861,12 @@ def base_calendar_targets(rows,now,standings=None,days=1):
     known_groups={}
     for g in groups.values():
         lid=clean(g.get('leagueId'))
-        if not re.fullmatch(r'\d{4,6}',lid) or not base_category(g.get('name')):continue
+        if not re.fullmatch(r'\d{4,6}',lid) or not (all_categories or base_category(g.get('name'))):continue
         known_groups.setdefault(norm(g.get('name')),[]).append((lid,{norm(t.get('team')) for t in g.get('standings',[])}))
     pending={}
     for r in rows:
-        if not base_category(r.get('competition')) or score_tuple(r):continue
+        if (not all_categories and not base_category(r.get('competition'))) or score_tuple(r):continue
+        if all_categories and norm(r.get('competition')).startswith('OK LIGA'):continue
         if re.search(r'AJORN|APLAZ|SUSP|CANCEL|ANUL|EN JOC|EN DIRECT|LIVE|PLAYING',norm(r.get('status'))):continue
         try:kickoff=datetime.strptime(r['iso']+' '+r['time'],'%Y-%m-%d %H:%M').replace(tzinfo=ZoneInfo('Europe/Madrid'))
         except (KeyError,ValueError,TypeError):continue
@@ -909,14 +910,19 @@ def base_calendar_scores(targets,accepted,all_fixtures):
     return out
 
 
-async def collect_base_calendar_fallback(ctx,diagnostic):
+async def collect_base_calendar_fallback(ctx,diagnostic,primary_rows=()):
     """Bounded rotating calendar scan in the existing En directe cycle.
     Never block a valid general/territorial capture on a calendar error."""
     rows=load_unified(CANONICAL)['matches']
     now=datetime.now(ZoneInfo('Europe/Madrid'))
     try:standings=json.loads(Path('zonaok-classificacions.json').read_text(encoding='utf-8'))
     except (OSError,ValueError):standings={}
-    targets=base_calendar_targets(rows,now,standings,days=7)
+    urgent=os.environ.get('ZONAOK_URGENT_LIVE')=='1'
+    # Do not revisit a fixture already resolved by this same primary capture.
+    resolved={base_fixture_key(r) for r in primary_rows if score_tuple(r) and re.search(r'\b(FINAL|FINALITZAT|FINALIZADO|ACABAT|ACABADO)\b',norm(r.get('status')))}
+    targets=base_calendar_targets(rows,now,standings,days=0 if urgent else 7,all_categories=True)
+    targets={lid:[r for r in pending if base_fixture_key(r) not in resolved] for lid,pending in targets.items()}
+    targets={lid:pending for lid,pending in targets.items() if pending}
     ids=sorted(targets,key=lambda k:(-len(targets[k]),int(k)))
     if not ids:return []
     # Rotate through all candidate leagues, with at most four requests per
@@ -930,8 +936,9 @@ async def collect_base_calendar_fallback(ctx,diagnostic):
         if not pool:return []
         offset=(int(now.timestamp())//600*max(n,1))%len(pool)
         return (pool+pool)[offset:offset+min(n,len(pool))]
-    selected=rotate(priority,3 if others else 4)
-    selected+=rotate(others,4-len(selected))
+    limit=2 if urgent else 4
+    selected=rotate(priority,limit-1 if others else limit)
+    selected+=rotate(others,limit-len(selected))
     reports={}
     async def read_one(lid):
         page=await ctx.new_page()
@@ -1209,9 +1216,7 @@ async def collect_directe(ctx,args,diagnostic):
         try:
             # Keep the primary capture intact; calendar fallback only fills
             # unresolved exact fixtures and is never allowed to replace a score.
-            if os.environ.get('ZONAOK_URGENT_LIVE')!='1':
-                rows.extend(await asyncio.wait_for(collect_base_calendar_fallback(ctx,diagnostic),timeout=35))
-            else:diagnostic['baseCalendarFallback']={'deferred':'historical_recovery_outside_urgent_cycle'}
+            rows.extend(await asyncio.wait_for(collect_base_calendar_fallback(ctx,diagnostic,rows),timeout=25 if os.environ.get('ZONAOK_URGENT_LIVE')=='1' else 35))
         except Exception as exc:
             diagnostic['warnings'].append('Calendaris base: '+type(exc).__name__)
         require_directe_access(diagnostic)
@@ -1590,7 +1595,7 @@ def urgent_scoreboard_row(r,now):
     if re.search(r'AJORN|APLAZ|SUSP|CANCEL|ANUL',status):return False
     if re.search(r'EN JOC|EN DIRECT|LIVE|PLAYING|PERIODE|PERIODO|DESCANS',status):
         return timedelta(0)<=elapsed<=timedelta(hours=6)
-    return timedelta(0)<=elapsed<=timedelta(minutes=165) and bool(score_tuple(r))
+    return timedelta(0)<=elapsed<=timedelta(minutes=180) and bool(score_tuple(r))
 
 def direct_live_window(r,now=None):
     now=(now or datetime.now(ZoneInfo('Europe/Madrid'))).astimezone(ZoneInfo('Europe/Madrid'))
