@@ -33,7 +33,7 @@
     "4804": "2026-12-12T18:52:54Z",
     "4806": "2026-12-12T19:08:46Z",
     "4810": "2026-12-12T18:52:49Z",
-    "4775": "2026-12-12T21:32:37Z",
+    "4775": "2026-12-12T21:38:08Z",
     "4780": "2026-12-12T18:53:05Z",
     "4808": "2026-12-12T18:25:38Z",
     "4816": "2026-12-12T17:15:23Z",
@@ -73,16 +73,16 @@
       "total": 548,
       "catalogTotal": 12249,
       "identified": 290,
-      "actaRequired": 291,
+      "actaRequired": 292,
       "nationalScoreOnly": 27,
       "nationalWithScore": 27,
       "nationalMissingScore": 0,
       "allWindowMissingScores": 6,
-      "missingHistoricalIDs": 1,
+      "missingHistoricalIDs": 2,
       "missingHistoricalScores": 0,
-      "historical": 291,
+      "historical": 292,
       "verified": 287,
-      "historicalUnverified": 4,
+      "historicalUnverified": 5,
       "pendingWithID": 3
     },
     "after": {
@@ -93,16 +93,16 @@
       "total": 548,
       "catalogTotal": 12249,
       "identified": 290,
-      "actaRequired": 291,
+      "actaRequired": 292,
       "nationalScoreOnly": 27,
       "nationalWithScore": 27,
       "nationalMissingScore": 0,
       "allWindowMissingScores": 6,
-      "missingHistoricalIDs": 1,
+      "missingHistoricalIDs": 2,
       "missingHistoricalScores": 0,
-      "historical": 291,
+      "historical": 292,
       "verified": 287,
-      "historicalUnverified": 4,
+      "historicalUnverified": 5,
       "pendingWithID": 3
     },
     "legacyIDs": 0,
@@ -120,7 +120,7 @@
       "4775"
     ],
     "priorityLeagues": {
-      "4775": 1
+      "4775": 2
     },
     "unresolvedWithoutLeague": 0,
     "territorialCandidates": 1
@@ -12220,16 +12220,16 @@
       "total": 548,
       "catalogTotal": 12249,
       "identified": 290,
-      "actaRequired": 291,
+      "actaRequired": 292,
       "nationalScoreOnly": 27,
       "nationalWithScore": 27,
       "nationalMissingScore": 0,
       "allWindowMissingScores": 6,
-      "missingHistoricalIDs": 1,
+      "missingHistoricalIDs": 2,
       "missingHistoricalScores": 0,
-      "historical": 291,
+      "historical": 292,
       "verified": 287,
-      "historicalUnverified": 4,
+      "historicalUnverified": 5,
       "pendingWithID": 3
     },
     "after": {
@@ -12240,16 +12240,16 @@
       "total": 548,
       "catalogTotal": 12249,
       "identified": 290,
-      "actaRequired": 291,
+      "actaRequired": 292,
       "nationalScoreOnly": 27,
       "nationalWithScore": 27,
       "nationalMissingScore": 0,
       "allWindowMissingScores": 6,
-      "missingHistoricalIDs": 1,
+      "missingHistoricalIDs": 2,
       "missingHistoricalScores": 0,
-      "historical": 291,
+      "historical": 292,
       "verified": 287,
-      "historicalUnverified": 4,
+      "historicalUnverified": 5,
       "pendingWithID": 3
     },
     "selected": 0,
@@ -12389,7 +12389,7 @@
         }
       }
     },
-    "pendingWithoutID": 1,
+    "pendingWithoutID": 2,
     "pendingWithoutIDDetails": [
       {
         "iso": "2026-12-12",
@@ -12397,13 +12397,20 @@
         "competition": "NACIONAL CATALANA FEMENINA",
         "home": "IGUALADA FEMENÍ GRUPO GUZMÁN",
         "away": "CLUB PATÍ VILA-SANA"
+      },
+      {
+        "iso": "2026-12-12",
+        "time": "21:00",
+        "competition": "NACIONAL CATALANA FEMENINA",
+        "home": "ROTOTANK BIGUES I RIELLS",
+        "away": "CH CALDES RECAM LÀSER"
       }
     ],
     "readyNext": 0,
     "players": 10003,
     "appearances": 103055
   },
-  "lastActsFinishedAt": "2026-12-12T21:33:40Z",
+  "lastActsFinishedAt": "2026-12-12T21:39:11Z",
   "territorialDiscoveryAt": "2026-12-12T19:29:52Z",
   "territorialCalendarIds": [
     "4817"
