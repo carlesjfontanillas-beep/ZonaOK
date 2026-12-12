@@ -507413,6 +507413,225 @@
         }
       },
       "statsRevision": 4
+    },
+    "4786|152015": {
+      "status": "verified",
+      "fingerprint": "[5,3,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152015\"]",
+      "checkedAt": "2026-12-12T12:24:53.498559+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "5",
+            "away": "3"
+          },
+          "FALTES": {
+            "home": "4",
+            "away": "9"
+          },
+          "TARGETES BLAVES": {
+            "home": "1",
+            "away": "1"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 4,
+          "away": 9
+        },
+        "header": {
+          "competition": "INFANTIL OR 3",
+          "season": "2026/2027",
+          "venue": "POLIESPORTIU MUNICIPAL STA PERPETUA",
+          "dateTime": "12/12/2026 - 12:00",
+          "round": "JORNADA 12",
+          "referee1": "TARRE ASTA, JAN"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "MARTINEZ PIÑERO, DAVID"
+            },
+            {
+              "role": "Delegat",
+              "name": "ALVAREZ ORTIGOSA, ANAIS"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "ALTARRIBA JIMENEZ, JAUME"
+            },
+            {
+              "role": "Delegat",
+              "name": "CENTELLAS CAPARRÓS, CARLOS"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "5-3",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4802|159462": {
+      "status": "verified",
+      "fingerprint": "[2,3,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4802&vista=calendar&partido=159462\"]",
+      "checkedAt": "2026-12-12T12:24:53.506409+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "2",
+            "away": "3"
+          },
+          "FALTES": {
+            "home": "4",
+            "away": "2"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 4,
+          "away": 2
+        },
+        "header": {
+          "competition": "FEM 15 OR",
+          "season": "2026/2027",
+          "venue": "PAVELLO PALAU PLEGAMANS",
+          "dateTime": "12/12/2026 - 11:30",
+          "round": "JORNADA 12",
+          "referee1": "RAMON SOTIL, OT"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "SANCHEZ MONTESINOS, ALBERT"
+            },
+            {
+              "role": "Delegat",
+              "name": "MALLA PUIGDOMENECH, ESTHER"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "NAVARRO JOSE, IVAN"
+            },
+            {
+              "role": "Delegat",
+              "name": "HUMBERT FARRARONS, JORDI"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "2-3",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4807|159753": {
+      "status": "verified",
+      "fingerprint": "[6,0,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4807&vista=calendar&partido=159753\"]",
+      "checkedAt": "2026-12-12T12:25:01.455273+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "6",
+            "away": "0"
+          },
+          "FALTES": {
+            "home": "2",
+            "away": "3"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 2,
+          "away": 3
+        },
+        "header": {
+          "competition": "FEM 11 PLATA",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ DANI PEDROSA",
+          "dateTime": "12/12/2026 - 11:30",
+          "round": "JORNADA 10",
+          "referee1": "ROJO PEREZ, SERGI"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "COSTA MANENT, PERE"
+            },
+            {
+              "role": "Delegat",
+              "name": "RODRIGUEZ CARBONES, ELENA"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "REVERTÉ NAHARRO, POL"
+            },
+            {
+              "role": "Delegat",
+              "name": "MARTIN CUADRAS, JORDI"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "6-0",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
     }
   }
 }
