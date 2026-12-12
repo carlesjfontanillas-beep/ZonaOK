@@ -2,7 +2,7 @@ name: "ZonaOK - HC Import Live"
 run-name: "ZonaOK - HC Import Live · ${{ (github.event_name == 'schedule' || github.event_name == 'push') && 'tick' || inputs.mode || 'test' }}"
 on:
   schedule:
-    - cron: '3,13,23,33,43,53 * * * *'
+    - cron: '3,8,13,18,23,28,33,38,43,48,53,58 * * * *'
   push:
     branches: [main]
     paths:
@@ -57,7 +57,9 @@ jobs:
           MATCH_CYCLE_ONLY: ${{ github.event_name == 'schedule' || github.event_name == 'push' || inputs.match_cycle_only || false }}
         run: |
           if [[ "$MATCH_CYCLE_ONLY" == true ]]; then
-            python scripts/zonaok_match_cycle.py window --sport hc
+            args=(window --sport hc)
+            if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then args+=(--scheduled-fallback); fi
+            python scripts/zonaok_match_cycle.py "${args[@]}"
           else
             echo 'run=true' >> "$GITHUB_OUTPUT"
           fi
