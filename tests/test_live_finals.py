@@ -4,10 +4,20 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from zonaok_live_finals import targets,recent_acta_final,live_acta_pending,live_acta_priority,just_finished
 class LiveFinals(unittest.TestCase):
+    def test_acta_retry_transient_and_incomplete(self):
+        from zonaok_live_finals import acta_retry_due,acta_retry_record
+        now=datetime(2026,12,12,10,tzinfo=timezone.utc)
+        for reason,minutes in [('timeout',30),('TimeoutError',30),('incomplete_or_changed_roster',120)]:
+            for failures in (2,3,4):
+                entry={'failures':failures,'reason':reason,'lastAttemptAt':now.isoformat()}
+                delay=1440 if failures>=4 else minutes
+                self.assertFalse(acta_retry_due(entry,now+timedelta(minutes=delay-1)))
+                self.assertTrue(acta_retry_due(entry,now+timedelta(minutes=delay)))
+
     def test_acta_retry_daily_after_two_failures(self):
         from zonaok_live_finals import acta_retry_due,acta_retry_record
         now=datetime(2026,12,12,10,tzinfo=timezone.utc)
-        d={'status':'pending','reason':'TimeoutError'}
+        d={'status':'pending','reason':'persistent_source_error'}
         first=acta_retry_record({},d,now)
         self.assertTrue(acta_retry_due(first,now))
         second=acta_retry_record(first,d,now)
