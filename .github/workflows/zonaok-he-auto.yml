@@ -69,13 +69,15 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - name: Validar planificador i lectors RFEP
+      - name: Validar planificador i lectors RFEP després de canvi de codi
+        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && !inputs.match_cycle_only && !inputs.nightly)
         run: |
           python -m py_compile rfep/auto_he_plan.py rfep/auto_he.py rfep/reconstruir_fitxes_he.py
           python rfep/test_auto_he.py
           python rfep/test_estadistiques.py
           python -m unittest discover -s tests -p test_push_direct.py -v
-          python rfep/auto_he.py validate
+      - name: Validar dades HE abans de planificar
+        run: python rfep/auto_he.py validate
       - name: Planificar cicle i comprovar autorització d'accés
         id: gate
         run: |
