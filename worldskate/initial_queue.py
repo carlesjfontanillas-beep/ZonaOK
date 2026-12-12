@@ -16,6 +16,20 @@ from consolidate_finals import verified_final
 
 LIMIT_ATTEMPTS = 2
 
+TOPICS = {
+    "all": None,
+    "jugadors": {"roster","profile"},
+    "actes": {"match-probe","match-detail","official-report"},
+}
+
+def scope_tasks(tasks, topic="all", league=None):
+    if topic not in TOPICS or (league is not None and league not in LEAGUES):
+        raise ValueError("Invalid WS recovery scope")
+    kinds = TOPICS[topic]
+    return [t for t in tasks if (kinds is None or t["kind"] in kinds)
+            and (league is None or t["league"] == league)]
+
+
 def read(name):
     p = ROOT / (name + ".json")
     if not p.exists():
@@ -184,11 +198,11 @@ def store_task(task):
         save(dest,rows,lid,captured)
     return len(rows)
 
-async def run(limit):
+async def run(limit, topic="all", league=None):
     from playwright.async_api import async_playwright
     init()
     state = read("auto-estat")
-    todo = pending_tasks(state,discover())
+    todo = scope_tasks(pending_tasks(state,discover()),topic,league)
     state["initialized"] = True
     state["lastBlockAt"] = stamp()
     write("auto-estat",state)
@@ -237,6 +251,12 @@ if __name__ == "__main__":
     if not (os.environ.get("GITHUB_REF") == "refs/heads/dev/ws-integration" or (os.environ.get("GITHUB_REF") == "refs/heads/main" and os.environ.get("WS_RECOVERY_ENABLED") == "1")):
         raise SystemExit("WS recovery requires an authorized branch and workflow")
     parser = argparse.ArgumentParser()
-    parser.add_argument("--limit",type=int,default=5,choices=range(1,9))
+    parser.add_argument("--limit",type=int,default=5,choices=range(1,17))
+    parser.add_argument("--topic",choices=TOPICS,default="all")
+    parser.add_argument("--league",choices=LEAGUES)
+    parser.add_argument("--check",action="store_true",help="Report eligible scoped work, without writing")
     args = parser.parse_args()
-    asyncio.run(run(args.limit))
+    if args.check:
+        print(len(scope_tasks(pending_tasks(read("auto-estat"),discover()),args.topic,args.league)))
+    else:
+        asyncio.run(run(args.limit,args.topic,args.league))
