@@ -13,7 +13,7 @@ permissions:
 jobs:
   preflight:
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 3
     outputs:
       run: ${{ steps.window.outputs.run }}
@@ -43,7 +43,7 @@ jobs:
       cancel-in-progress: false
     if: github.ref == 'refs/heads/main' && needs.preflight.outputs.run == 'true'
     timeout-minutes: 7
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
         with:
