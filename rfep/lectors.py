@@ -53,6 +53,8 @@ JS_CALENDAR = r"""(league) => {
   const videoFromFixture=el=>{
     const urls=new Set();
     for(const node of [el,...el.querySelectorAll('*')]){
+      const videoId=C(node.getAttribute?.('data-video-url'));
+      if(C(node.getAttribute?.('data-video-type')).toLowerCase()==='youtube' && /^[A-Za-z0-9_-]{11}$/.test(videoId))urls.add('https://www.youtube.com/watch?v='+videoId);
       for(const attr of node.attributes||[]){
         for(const m of attr.value.matchAll(/https?:\/\/(?:www\.)?okliga\.tv\/player\/\d+(?![\w/])/gi)){
           try{const u=new URL(m[0]);if(/^\/player\/\d+$/.test(u.pathname)&&/^(?:www\.)?okliga\.tv$/i.test(u.hostname))urls.add('https://www.okliga.tv'+u.pathname);}catch{}
@@ -83,7 +85,7 @@ JS_CALENDAR = r"""(league) => {
     const homeSide=node.querySelector('.sidgad-col-equipo-home');
     const awaySide=node.querySelector('.sidgad-col-equipo-away');
     const home=T(homeSide), away=T(awaySide);
-    const homeLogo=clubLogo(homeSide), awayLogo=clubLogo(awaySide);
+    const homeLogo=clubLogo(node.querySelector('.sidgad-col-logo-home'))||clubLogo(homeSide), awayLogo=clubLogo(node.querySelector('.sidgad-col-logo-away'))||clubLogo(awaySide);
     const rawDate=T(node.querySelector('.sidgad-col-dia')),rawTime=T(node.querySelector('.sidgad-col-hora'));
     const officialDate=parsed(rawDate),officialTime=clock(rawTime);
     const empty=v=>!v||/^(?:[-–—]+|PENDIENTE|PENDENT|POR CONFIRMAR|A CONFIRMAR)$/i.test(v);
@@ -188,6 +190,8 @@ JS_DIRECTE = r"""(territory) => {
   const videoFromFixture=el=>{
     const urls=new Set();
     for(const node of [el,...el.querySelectorAll('*')]){
+      const videoId=C(node.getAttribute?.('data-video-url'));
+      if(C(node.getAttribute?.('data-video-type')).toLowerCase()==='youtube' && /^[A-Za-z0-9_-]{11}$/.test(videoId))urls.add('https://www.youtube.com/watch?v='+videoId);
       for(const attr of node.attributes||[]){
         for(const m of attr.value.matchAll(/https?:\/\/(?:www\.)?okliga\.tv\/player\/\d+(?![\w/])/gi)){
           try{const u=new URL(m[0]);if(/^\/player\/\d+$/.test(u.pathname)&&/^(?:www\.)?okliga\.tv$/i.test(u.hostname))urls.add('https://www.okliga.tv'+u.pathname);}catch{}
