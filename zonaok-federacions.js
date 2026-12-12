@@ -147,13 +147,20 @@ async function loadWS(kind){
  }catch{wsFailures.add(kind)}
 }
 function wsRows(){
- const finals=new Map((wsCache.get('resultats')?.rows||[]).filter(r=>r.matchId&&finalStatus.test(norm(r.status))).map(r=>[String(r.leagueId)+'|'+String(r.matchId),r]));
+ const agenda=(wsCache.get('agenda')?.rows||[]).filter(r=>wsNames[r.leagueId]&&r.scheduleConfirmed!==false&&/^\d{4}-\d{2}-\d{2}$/.test(r.iso)&&r.home&&r.away);
+ const slot=r=>[String(r.leagueId),r.iso,r.time,norm(r.home),norm(r.away)].join('|');
+ const unique=rows=>{const m=new Map();for(const r of rows){const k=slot(r);m.set(k,m.has(k)?null:r)}return m};
+ const agendaSlots=unique(agenda);
+ const finals=unique((wsCache.get('resultats')?.rows||[]).filter(r=>finalStatus.test(norm(r.status))&&validScore(r)));
+ const live=unique((wsCache.get('directe')?.rows||[]).filter(r=>(finalStatus.test(norm(r.status))||liveStatus.test(norm(r.status)))&&validScore(r)));
  const logos=new Map((wsCache.get('clubs')?.rows||[]).filter(r=>r.teamLogo).map(r=>[String(r.leagueId)+'|'+norm(r.team),r.teamLogo]));
- return (wsCache.get('agenda')?.rows||[]).filter(r=>wsNames[r.leagueId]&&r.scheduleConfirmed!==false&&/^\d{4}-\d{2}-\d{2}$/.test(r.iso)&&r.home&&r.away).map(a=>{
-  const lid=String(a.leagueId),mid=String(a.matchId||''),f=finals.get(lid+'|'+mid);
-  const verified=f&&a.iso===f.iso&&norm(a.home)===norm(f.home)&&norm(a.away)===norm(f.away)?f:null;
-  const id=mid?'WS:'+mid:'';
-  return {...a,...(verified?{status:verified.status,homeScore:verified.homeScore,awayScore:verified.awayScore}: {status:'',homeScore:null,awayScore:null}),competition:wsNames[lid],federation:'WS',source:'WSE',leagueId:'WS:'+lid,league:'WS:'+lid,officialMatchId:mid,matchId:id,id,homeLogo:a.homeLogo||logos.get(lid+'|'+norm(a.home))||'',awayLogo:a.awayLogo||logos.get(lid+'|'+norm(a.away))||'',actaUrl:'',scoreSource:'WS'};
+ return agenda.map(a=>{
+  const lid=String(a.leagueId),key=slot(a),original=String(a.matchId||'');
+  const compatible=r=>r&&agendaSlots.get(key)===a&&(!original||!r.matchId||original===String(r.matchId));
+  const f=finals.get(key),l=live.get(key);
+  const verified=compatible(f)?f:compatible(l)?l:null;
+  const mid=original||String(verified?.matchId||''),id=mid?'WS:'+mid:'';
+  return {...a,...(verified?{status:verified.status,homeScore:Number(verified.homeScore),awayScore:Number(verified.awayScore),scoreCapturedAt:verified.scoreUpdatedAt||verified.capturedAt||'',videoUrl:verified.videoUrl||a.videoUrl}: {status:'',homeScore:null,awayScore:null}),competition:wsNames[lid],federation:'WS',source:'WSE',leagueId:'WS:'+lid,league:'WS:'+lid,officialMatchId:mid,matchId:id,id,homeLogo:a.homeLogo||logos.get(lid+'|'+norm(a.home))||'',awayLogo:a.awayLogo||logos.get(lid+'|'+norm(a.away))||'',actaUrl:'',scoreSource:'WS'};
  });
 }
 function wsStandings(){
