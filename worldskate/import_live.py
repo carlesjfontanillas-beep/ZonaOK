@@ -50,6 +50,16 @@ def observe(packet, fixture):
     return row, parse(data.get("fullText", ""), row, packet["capturedAt"])
 
 
+async def wait_official_sidebar(page, timeout=22000):
+    """Wait for the official JS app to hydrate, not merely for its HTML shell."""
+    await page.wait_for_function(
+        """() => {
+          const s = document.querySelector('#sidgad-season-selector')?.selectedOptions?.[0]?.textContent?.trim() || '';
+          return s.includes('2026') && s.includes('2027') &&
+            document.querySelectorAll('#sidgad-seccion-partidos .sidgad-partido-fila').length > 0;
+        }""", timeout=timeout)
+
+
 async def sidebar_ids(context, league, agenda):
     # The sidebar sometimes exposes the official ID before the calendar's report link.
     from lectors import incident_norm
@@ -64,7 +74,7 @@ async def sidebar_ids(context, league, agenda):
                                    wait_until="domcontentloaded", timeout=20000)
         if response is None or response.status >= 400:
             return {}
-        await page.wait_for_selector("#sidgad-seccion-partidos .sidgad-partido-fila", timeout=10000)
+        await wait_official_sidebar(page)
         data = await page.evaluate(JS_DIRECTE, "")
         if data.get("errors"):
             return {}
@@ -150,7 +160,7 @@ async def sidebar_ids(context, league, agenda):
                 print("WS sidebar click",league,type(exc).__name__,flush=True)
             finally:
                 await page.goto(BASE,wait_until="domcontentloaded",timeout=12000)
-                await page.wait_for_selector("#sidgad-seccion-partidos .sidgad-partido-fila",timeout=8000)
+                await wait_official_sidebar(page, timeout=18000)
         return matches
     finally:
         await page.close()
@@ -230,7 +240,7 @@ async def run(refresh=False, recovery=False):
             try:
                 resp=await page.goto(BASE,wait_until="domcontentloaded",timeout=20000)
                 if resp and resp.status<400:
-                    await page.wait_for_selector("#sidgad-seccion-partidos .sidgad-partido-fila",timeout=10000)
+                    await wait_official_sidebar(page)
                     packet=await page.evaluate(JS_DIRECTE,"")
                     if not packet.get("errors"):
                         for key,fixture in active.items():
