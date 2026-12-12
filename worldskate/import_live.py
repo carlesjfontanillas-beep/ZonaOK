@@ -106,18 +106,39 @@ async def run(refresh=False):
             try:
                 data = await fetch(league, "calendar")
                 rows = [dict(r, federation="WS") for r in data["rows"]]
-                if refresh:
-                    old = [r for r in agenda if str(r.get("leagueId")) == league]
-                    if old != rows:
-                        save_league("agenda", rows, league, datetime.now(timezone.utc).isoformat())
-                    counts["calendar_verified"] += 1
-                elif any(exact(r) in active and not r.get("matchId") for r in rows):
+                if not refresh and any(exact(r) in active and not r.get("matchId") for r in rows):
                     try:
                         recovered = await asyncio.wait_for(sidebar_ids(context, league, rows), timeout=28)
                         rows = [dict(r, matchId=recovered.get(exact(r), "")) if not r.get("matchId")
                                 else r for r in rows]
                     except Exception as exc:
                         print("WS live sidebar", league, type(exc).__name__, flush=True)
+                # During normal live cycles, persist newly observed metadata
+                # only for uniquely identified existing fixtures; full schedule
+                # replacement remains the responsibility of the agenda refresh.
+                old = [r for r in agenda if str(r.get("leagueId")) == league]
+                if refresh:
+                    if old != rows:
+                        save_league("agenda", rows, league, datetime.now(timezone.utc).isoformat())
+                    counts["calendar_verified"] += 1
+                else:
+                    old_counts = Counter(map(exact, old))
+                    new_counts = Counter(map(exact, rows))
+                    fresh = {exact(r): r for r in rows}
+                    enriched = []
+                    for prior in old:
+                        key = exact(prior)
+                        item = fresh.get(key, {})
+                        if (old_counts[key] == new_counts[key] == 1
+                                and not (prior.get("matchId") and item.get("matchId")
+                                         and str(prior["matchId"]) != str(item["matchId"]))):
+                            prior = {**prior, **{k: item[k] for k in
+                                     ("matchId", "videoUrl", "homeLogo", "awayLogo")
+                                     if item.get(k)}}
+                        enriched.append(prior)
+                    if enriched != old:
+                        save_league("agenda", enriched, league, datetime.now(timezone.utc).isoformat())
+                        counts["calendar_metadata_updated"] += 1
                 ids = Counter(str(r.get("matchId") or "") for r in rows)
                 return [r for r in rows if not refresh and exact(r) in active and exact(r) not in results
                         and live.get(exact(r), {}).get("status") != "FINAL"
