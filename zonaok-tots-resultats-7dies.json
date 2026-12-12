@@ -1,10 +1,10 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-12T16:58:30Z",
+  "publishedAt": "2026-12-12T17:00:27Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "resultats-7dies",
-  "agendaCount": 12239,
+  "agendaCount": 12240,
   "rows": [
     {
       "iso": "2026-12-05",
@@ -11162,6 +11162,30 @@
     {
       "iso": "2026-12-12",
       "time": "16:10",
+      "competition": "JÚNIOR PLATA 2",
+      "home": "FENIE ENERGIA CERDANYOLA CCH",
+      "away": "CH RIPOLLET",
+      "venue": "COMPLEX ESPORTIU MUNICIPAL CAN XARAU",
+      "homeLogo": "",
+      "awayLogo": "",
+      "matchId": "",
+      "leagueId": "",
+      "actaUrl": "",
+      "status": "FINAL",
+      "round": "",
+      "homeScore": 3,
+      "awayScore": 3,
+      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "scoreUpdatedAt": "2026-12-12T17:00:26Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-12T17:00:26Z",
+      "lastAgendaAt": "2026-11-27T06:12:13Z",
+      "finalDetectedAt": "2026-12-12T17:00:26Z",
+      "lastDirecteAt": "2026-12-12T17:00:26Z"
+    },
+    {
+      "iso": "2026-12-12",
+      "time": "16:10",
       "competition": "OK LIGA PLATA SUR",
       "home": "CPM",
       "away": "CEV",
@@ -11189,6 +11213,30 @@
       "scoreUpdatedAt": "2026-12-12T16:47:15Z",
       "directeUpdatedAt": "2026-12-12T16:47:15Z",
       "lastDirecteAt": "2026-12-12T16:47:15Z"
+    },
+    {
+      "iso": "2026-12-12",
+      "time": "16:15",
+      "competition": "1ª CATALANA FEMENINA GRUP B",
+      "home": "UNIÓ ESPORTIVA D'HORTA",
+      "away": "INNOAESTHETICS HC SANT JUST",
+      "venue": "PISTA UE HORTA",
+      "homeLogo": "",
+      "awayLogo": "",
+      "matchId": "",
+      "leagueId": "",
+      "actaUrl": "",
+      "status": "FINAL",
+      "round": "",
+      "homeScore": 5,
+      "awayScore": 5,
+      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "scoreUpdatedAt": "2026-12-12T17:00:26Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-12T17:00:26Z",
+      "lastAgendaAt": "2026-11-27T06:12:13Z",
+      "finalDetectedAt": "2026-12-12T17:00:26Z",
+      "lastDirecteAt": "2026-12-12T17:00:26Z"
     },
     {
       "iso": "2026-12-12",
@@ -11709,6 +11757,38 @@
       "lastDirecteAt": "2026-12-12T16:47:15Z",
       "actaState": "available",
       "actaCheckedAt": "2026-12-12T16:49:51.464662+00:00"
+    },
+    {
+      "iso": "2026-12-12",
+      "time": "16:30",
+      "competition": "OK LIGA PLATA SUR",
+      "home": "CHM",
+      "away": "CPA",
+      "homeLogo": "",
+      "awayLogo": "",
+      "round": "JORNADA 10",
+      "venue": "",
+      "leagueId": "",
+      "matchId": "",
+      "homeScore": 1,
+      "awayScore": 1,
+      "status": "FINAL",
+      "actaUrl": "",
+      "stateFixtureSource": "FECAPA:En directe (competició estatal fora de l’Agenda)",
+      "stateIdentityCandidates": {
+        "home": [
+          "CH MATARO",
+          "PREVINTEGRAL CH MOLLERUSSA"
+        ],
+        "away": [
+          "CLUB PATIN ALCOBENDAS"
+        ]
+      },
+      "finalDetectedAt": "2026-12-12T17:00:26Z",
+      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-12T17:00:26Z",
+      "directeUpdatedAt": "2026-12-12T17:00:26Z",
+      "lastDirecteAt": "2026-12-12T17:00:26Z"
     },
     {
       "iso": "2026-12-12",

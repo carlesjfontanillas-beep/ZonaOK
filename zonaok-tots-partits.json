@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-12T16:58:27Z",
+  "updatedAt": "2026-12-12T17:00:27Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-11T08:25:10Z",
@@ -314,14 +314,14 @@
       "unresolvedCount": 17
     },
     "directe": {
-      "capturedAt": "2026-12-12T16:54:05Z",
-      "mergedAt": "2026-12-12T16:54:06Z",
+      "capturedAt": "2026-12-12T17:00:26Z",
+      "mergedAt": "2026-12-12T17:00:27Z",
       "new": 0,
-      "updated": 1,
+      "updated": 4,
       "unmatched": 4,
       "ambiguousOrInvalid": 0,
-      "unchanged": 70,
-      "stateRegistered": 0
+      "unchanged": 52,
+      "stateRegistered": 1
     },
     "actes": {
       "capturedAt": "2026-11-27T06:07:13Z",
@@ -169244,15 +169244,17 @@
       "matchId": "",
       "leagueId": "",
       "actaUrl": "",
-      "status": "",
+      "status": "FINAL",
       "round": "",
-      "homeScore": null,
-      "awayScore": null,
+      "homeScore": 3,
+      "awayScore": 3,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "",
-      "scoreSource": "",
-      "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "scoreUpdatedAt": "2026-12-12T17:00:26Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-12T17:00:26Z",
+      "lastAgendaAt": "2026-11-27T06:12:13Z",
+      "finalDetectedAt": "2026-12-12T17:00:26Z",
+      "lastDirecteAt": "2026-12-12T17:00:26Z"
     },
     {
       "iso": "2026-12-12",
@@ -169297,15 +169299,17 @@
       "matchId": "",
       "leagueId": "",
       "actaUrl": "",
-      "status": "",
+      "status": "FINAL",
       "round": "",
-      "homeScore": null,
-      "awayScore": null,
+      "homeScore": 5,
+      "awayScore": 5,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "",
-      "scoreSource": "",
-      "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "scoreUpdatedAt": "2026-12-12T17:00:26Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-12T17:00:26Z",
+      "lastAgendaAt": "2026-11-27T06:12:13Z",
+      "finalDetectedAt": "2026-12-12T17:00:26Z",
+      "lastDirecteAt": "2026-12-12T17:00:26Z"
     },
     {
       "iso": "2026-12-12",
@@ -169848,6 +169852,38 @@
       "lastDirecteAt": "2026-12-12T16:47:15Z",
       "actaState": "available",
       "actaCheckedAt": "2026-12-12T16:49:51.464662+00:00"
+    },
+    {
+      "iso": "2026-12-12",
+      "time": "16:30",
+      "competition": "OK LIGA PLATA SUR",
+      "home": "CHM",
+      "away": "CPA",
+      "homeLogo": "",
+      "awayLogo": "",
+      "round": "JORNADA 10",
+      "venue": "",
+      "leagueId": "",
+      "matchId": "",
+      "homeScore": 1,
+      "awayScore": 1,
+      "status": "FINAL",
+      "actaUrl": "",
+      "stateFixtureSource": "FECAPA:En directe (competició estatal fora de l’Agenda)",
+      "stateIdentityCandidates": {
+        "home": [
+          "CH MATARO",
+          "PREVINTEGRAL CH MOLLERUSSA"
+        ],
+        "away": [
+          "CLUB PATIN ALCOBENDAS"
+        ]
+      },
+      "finalDetectedAt": "2026-12-12T17:00:26Z",
+      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-12T17:00:26Z",
+      "directeUpdatedAt": "2026-12-12T17:00:26Z",
+      "lastDirecteAt": "2026-12-12T17:00:26Z"
     },
     {
       "iso": "2026-12-12",
@@ -171084,15 +171120,16 @@
       "matchId": "",
       "leagueId": "",
       "actaUrl": "",
-      "status": "",
+      "status": "EN JOC",
       "round": "",
-      "homeScore": null,
-      "awayScore": null,
+      "homeScore": 0,
+      "awayScore": 0,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "",
-      "scoreSource": "",
-      "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "scoreUpdatedAt": "2026-12-12T17:00:26Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-12T17:00:26Z",
+      "lastAgendaAt": "2026-11-27T06:12:13Z",
+      "lastDirecteAt": "2026-12-12T17:00:26Z"
     },
     {
       "iso": "2026-12-12",
@@ -289201,8 +289238,8 @@
     }
   ],
   "stats": {
-    "total": 12239,
-    "withScores": 6925,
+    "total": 12240,
+    "withScores": 6929,
     "withActaLinks": 6841,
     "verifiedActes": 6746
   },
