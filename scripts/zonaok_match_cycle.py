@@ -18,7 +18,9 @@ SLOTS = {
     "*/5 * * * *": "push",
     "2,7,12,17,22,27,32,37,42,47,52,57 * * * *": "push",
     "3,13,23,33,43,53 * * * *": "hc",
+    "3,8,13,18,23,28,33,38,43,48,53,58 * * * *": "hc",
     "8,18,28,38,48,58 * * * *": "he",
+    "0,5,10,15,20,25,30,35,40,45,50,55 * * * *": "he",
 }
 WORKFLOWS = {
     "push": ("zonaok-push-events.yml", {"test_scenario": "scheduled_now", "event_source": "directe", "match_cycle_only": "true"}, 12),
@@ -31,7 +33,7 @@ WORKFLOWS = {
 WAITING = {"queued", "pending", "requested", "waiting"}
 ACTIVE = WAITING | {"in_progress"}
 COORDINATOR = "zonaok-start-import-cycle.yml"
-CADENCE = {"push": 5, "hc": 10, "he": 10, "hc_data": 5, "he_data": 5, "ws": 5}
+CADENCE = {"push": 5, "hc": 5, "he": 5, "hc_data": 5, "he_data": 5, "ws": 5}
 PAUSED_HE = {"3571", "3572", "3573"}
 FAILURES = {"failure", "timed_out", "startup_failure", "action_required"}
 
