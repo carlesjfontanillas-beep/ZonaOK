@@ -5,7 +5,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from types import SimpleNamespace
 from playwright.async_api import async_playwright
-from zonaok_jugadors_incremental import candidates, closed_acta, merge_verified
+from zonaok_jugadors_incremental import candidates, closed_acta, merge_verified, replace_verified_match
 from zonaok_jugadors_auto import collect, empty, enrich_names, load, now, save, verify_master
 from zonaok_jugadors_total_master import read_catalog, link_memberships
 from zonaok_actes_jugadors_probe import ingest_appearances
@@ -117,15 +117,18 @@ async def run_matches(master,state,plan,deadline,report,workers=1):
                     if not error:
                         candidate=empty("41")
                         result=ingest_appearances(candidate,l,m,summary,official,now())
-                        if not result["stored"] or result["stored"]!=len(summary) or result["officialMatched"]!=len(summary) or result["conflicts"] or not old_by_match.get(key,set())<=set(candidate["matchAppearances"]):
+                        if (not result["stored"] or result["stored"]!=len(summary)
+                                or result["officialMatched"]!=len(summary)
+                                or len(official)!=len(summary) or result["conflicts"]):
                             error="incomplete_or_changed_roster"
-                            # Preserve only unambiguous, officially matched partial snapshots.
-                            if result["stored"] and not result["conflicts"] and result["officialMatched"]==result["stored"]:
-                                verify_master(candidate)
-                                merge_verified(master,candidate)
+                            # Never retain an ambiguous or incomplete refreshed acta
+                            # as though it were a complete replacement.
                         else:
-                            verify_master(candidate)
-                            merge_verified(master,candidate)
+                            try:
+                                verify_master(candidate)
+                                replace_verified_match(master,candidate,l,m)
+                            except ValueError:
+                                error="verified_snapshot_conflict"
                     previous=state.get(key,{})
                     state[key]={"status":"pending" if error else "verified","fingerprint":r["fingerprint"],"checkedAt":now(),"statsAttemptRevision":STATS_REVISION}
                     if previous.get("details"):
