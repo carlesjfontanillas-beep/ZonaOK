@@ -44,12 +44,17 @@ def verified_final(packet, agenda):
     date = datetime.strptime(row["iso"],"%Y-%m-%d").strftime("%d/%m/%Y")
     if date + " - " + row["time"] not in lines[:idx]:
         raise ValueError("Date/time mismatch")
-    if (int(score[1]),int(score[2])) != (row.get("homeScore"),row.get("awayScore")):
+    observed_score = (int(score[1]), int(score[2]))
+    calendar_score = (row.get("homeScore"), row.get("awayScore"))
+    # The official FINAL detail is authoritative when the verified calendar
+    # fixture has no score yet. Never override a conflicting recorded score.
+    if calendar_score != (None, None) and observed_score != calendar_score:
         raise ValueError("Score differs from calendar")
     stamp = packet["capturedAt"]
     if datetime.fromisoformat(stamp).utcoffset() is None:
         raise ValueError("Invalid capture timestamp")
-    return {**row,"status":"FINAL","actaUrl":packet["url"],"scoreSource":SOURCE,
+    return {**row,"homeScore":observed_score[0],"awayScore":observed_score[1],
+            "status":"FINAL","actaUrl":packet["url"],"scoreSource":SOURCE,
             "scoreUpdatedAt":stamp,"homeFouls":int(lines[idx-2]),"awayFouls":int(lines[idx+1])}
 
 def main():
