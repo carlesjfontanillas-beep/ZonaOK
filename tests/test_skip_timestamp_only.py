@@ -17,6 +17,15 @@ class TimestampOnlyTest(unittest.TestCase):
         self.assertFalse(equivalent(old, dict(old, matches=[{"score": 1, "updatedAt": "b"}]), FIELDS["zonaok-tots-partits.json"]))
         self.assertFalse(equivalent(old, dict(old, sources={"directe": {"capturedAt": "b"}}), FIELDS["zonaok-tots-partits.json"]))
 
+    def test_he_derived_preserves_provenance(self):
+        old = {"capturedAt":"a","sourceDigest":"hash","sourceCapturedAt":{"actes":"a"},"rows":[{"goals":1}]}
+        for name in ("esp/fitxes-calculades.json","esp/estadistiques-calculades.json"):
+            fields=FIELDS[name]
+            self.assertTrue(equivalent(old,dict(old,capturedAt="b"),fields))
+            self.assertFalse(equivalent(old,dict(old,sourceDigest="new"),fields))
+            self.assertFalse(equivalent(old,dict(old,sourceCapturedAt={"actes":"b"}),fields))
+            self.assertFalse(equivalent(old,dict(old,rows=[{"goals":2}]),fields))
+
     def test_git_preserves_state_and_real_changes(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
