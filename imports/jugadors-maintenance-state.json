@@ -504879,6 +504879,310 @@
         }
       },
       "statsRevision": 4
+    },
+    "4810|154652": {
+      "status": "verified",
+      "fingerprint": "[2,3,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4810&vista=calendar&partido=154652\"]",
+      "checkedAt": "2026-12-12T11:20:17.679733+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "2",
+            "away": "3"
+          },
+          "FALTES": {
+            "home": "5",
+            "away": "7"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 5,
+          "away": 7
+        },
+        "header": {
+          "competition": "BCN BENJAMÍ OR 6",
+          "season": "2026/2027",
+          "venue": "POLIESPORTIU DE VILAFRANCA",
+          "dateTime": "12/12/2026 - 11:15",
+          "round": "JORNADA 11",
+          "referee1": "LACAMBRA BROSSA, CARLES"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "MARTÍNEZ SÁNCHEZ, CARLES"
+            },
+            {
+              "role": "Delegat",
+              "name": "PARADEDA MARTINEZ, JULI"
+            }
+          ],
+          "away": [
+            {
+              "role": "Delegat",
+              "name": "PROS I FURIO, ANIOL"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "ICART FITO, JOAN"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "2-3",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4823|161795": {
+      "status": "verified",
+      "fingerprint": "[3,6,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4823&vista=calendar&partido=161795\"]",
+      "checkedAt": "2026-12-12T11:20:25.474689+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "3",
+            "away": "6"
+          },
+          "FALTES": {
+            "home": "3",
+            "away": "1"
+          },
+          "TARGETES BLAVES": {
+            "home": "1",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 3,
+          "away": 1
+        },
+        "header": {
+          "competition": "BENJAMÍ PLATA GIRONA FASE1 GRUP C",
+          "season": "2026/2027",
+          "venue": "PAVELLO SANT JORDI DESVALLS",
+          "dateTime": "12/12/2026 - 11:00",
+          "round": "JORNADA 10",
+          "referee1": "ARIZA BURGOS, DAVID"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Delegat",
+              "name": "BALLESTE GARCIA, VÍCTOR BALLESTE"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "PRESAS GELABERT, JOAN"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "GONZALEZ BAEZA, JAVIER"
+            },
+            {
+              "role": "Delegat",
+              "name": "BAGUÉ TRIAS, ALBERT"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "3-6",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4811|154749": {
+      "status": "verified",
+      "fingerprint": "[6,0,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4811&vista=calendar&partido=154749\"]",
+      "checkedAt": "2026-12-12T11:20:25.467625+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "6",
+            "away": "0"
+          },
+          "FALTES": {
+            "home": "4",
+            "away": "2"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 4,
+          "away": 2
+        },
+        "header": {
+          "competition": "BCN BENJAMÍ PLATA 1",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ HOQUEI SENTMENAT",
+          "dateTime": "12/12/2026 - 11:00",
+          "round": "JORNADA 11",
+          "referee1": "BORRALLO CASALS, FERRAN"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "LOPEZ RODRIGUEZ, MENNA"
+            },
+            {
+              "role": "2n entrenador",
+              "name": "MEDINA FRUITOS, JORDI"
+            },
+            {
+              "role": "Delegat",
+              "name": "CAPELLA CUENCA, IBAN"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "JUAN SAULA, XAVIER"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "SOLER PALAU, NIL"
+            },
+            {
+              "role": "2n entrenador",
+              "name": "PARDO PASCUAL, XAVIER"
+            },
+            {
+              "role": "Delegat",
+              "name": "PEREZ VALENZUELA, SERGIO"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "6-0",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4810|154653": {
+      "status": "verified",
+      "fingerprint": "[3,3,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4810&vista=calendar&partido=154653\"]",
+      "checkedAt": "2026-12-12T11:20:17.687195+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "3",
+            "away": "3"
+          },
+          "FALTES": {
+            "home": "4",
+            "away": "5"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 4,
+          "away": 5
+        },
+        "header": {
+          "competition": "BCN BENJAMÍ OR 6",
+          "season": "2026/2027",
+          "venue": "CLUB ESPORTIU NOIA",
+          "dateTime": "12/12/2026 - 11:15",
+          "round": "JORNADA 11",
+          "referee1": "INGLES LORENZO, JAN"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "MUÑOZ LINARES, MARIA"
+            },
+            {
+              "role": "Delegat",
+              "name": "GALLARDO CANTARERO, ROSA"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "CAMPOR SEGURA, MANEL"
+            },
+            {
+              "role": "Delegat",
+              "name": "SERRANO, ANDRES"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "3-3",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
     }
   }
 }
