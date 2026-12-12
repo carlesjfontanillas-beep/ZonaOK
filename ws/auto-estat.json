@@ -9,10 +9,10 @@
       "attempts": 1,
       "lastError": "Incomplete or unstable source"
     },
-    "match-probe:342:3338": {
+    "match-probe:342:3340": {
       "kind": "match-probe",
       "league": "342",
-      "id": "3338",
+      "id": "3340",
       "attempts": 0,
       "lastError": "",
       "readerRevision": "7414e47bf7c7cd67366a9fa7eab26508abe11377a267be85c8280d82f936ae84"
@@ -23,6 +23,22 @@
       "id": "",
       "attempts": 1,
       "lastError": "Incomplete or unstable source"
+    },
+    "official-report:351:3444": {
+      "kind": "official-report",
+      "league": "351",
+      "id": "3444",
+      "attempts": 0,
+      "lastError": "",
+      "readerRevision": "baf2601bf373b4e2961a208e76e3f778eba54e39c39a867134aecf7cb92abd54"
+    },
+    "match-detail:342:3536": {
+      "kind": "match-detail",
+      "league": "342",
+      "id": "3536",
+      "attempts": 0,
+      "lastError": "",
+      "readerRevision": "2296018acd027fb248938858117690328a78f518f177b4fd3f321e660f5db1de"
     },
     "roster:339:1191": {
       "kind": "roster",
@@ -2384,5 +2400,5 @@
     }
   },
   "initialized": true,
-  "lastBlockAt": "2026-12-12T19:53:13.580823+00:00"
+  "lastBlockAt": "2026-12-12T20:09:50.841656+00:00"
 }
