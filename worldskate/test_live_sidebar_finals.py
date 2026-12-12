@@ -2,7 +2,7 @@
 import unittest
 from datetime import datetime, timezone
 
-from import_live import recovery_targets, sidebar_score
+from import_live import recovery_targets, retain_recent_final, sidebar_score
 from push_production import exact
 
 
@@ -52,6 +52,17 @@ class SidebarFinalTests(unittest.TestCase):
         verified = dict(final, matchId="3537")
         self.assertNotIn(exact(self.fixture),
                          recovery_targets([self.fixture], [verified], [final], now))
+
+    def test_final_survives_other_matches_but_live_does_not(self):
+        final = sidebar_score({"status": "FINAL", "homeScore": 5, "awayScore": 4},
+                              self.fixture, self.at)
+        playing = sidebar_score({"status": "EN JOC", "homeScore": 5, "awayScore": 4},
+                                self.fixture, self.at)
+        tomorrow = datetime(2026, 12, 13, 20, 0, tzinfo=timezone.utc)
+        self.assertTrue(retain_recent_final(final, tomorrow))
+        self.assertFalse(retain_recent_final(playing, tomorrow))
+        later = datetime(2026, 12, 16, 20, 0, tzinfo=timezone.utc)
+        self.assertFalse(retain_recent_final(final, later))
 
 
 if __name__ == "__main__":
