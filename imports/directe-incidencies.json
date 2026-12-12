@@ -1,7 +1,7 @@
 {
   "new": 0,
-  "updated": 5,
-  "unmatched": 2,
+  "updated": 3,
+  "unmatched": 3,
   "ambiguousOrInvalid": 0,
   "unchanged": 46,
   "unmatchedDetails": [
@@ -64,8 +64,8 @@
           "competition": "BCN PREBENJAMI OR 1",
           "home": "CLUB HOQUEI VILASSAR A",
           "away": "CP RIUDEBITLLES A",
-          "leagueId": "",
-          "matchId": ""
+          "leagueId": "4813",
+          "matchId": "158084"
         },
         {
           "iso": "2026-12-12",
@@ -73,8 +73,8 @@
           "competition": "BCN PREBENJAMI OR 3",
           "home": "IGUALADA HC A",
           "away": "CLUB PATÍ VILAFRANCA AKO A A",
-          "leagueId": "",
-          "matchId": ""
+          "leagueId": "4813",
+          "matchId": "158195"
         },
         {
           "iso": "2026-12-12",
@@ -122,7 +122,7 @@
         "competition": "OK LIGA PLATA SUR",
         "home": "CPM",
         "away": "CEV",
-        "homeScore": 2,
+        "homeScore": 3,
         "awayScore": 0,
         "homeLogo": "",
         "awayLogo": "",
@@ -141,10 +141,128 @@
           "matchId": ""
         }
       ]
+    },
+    {
+      "reason": "no_unique_fixture",
+      "fecapa": {
+        "iso": "2026-12-12",
+        "time": "16:30",
+        "competition": "OK LIGA PLATA SUR",
+        "home": "CHM",
+        "away": "CPA",
+        "homeScore": 0,
+        "awayScore": 0,
+        "homeLogo": "",
+        "awayLogo": "",
+        "leagueId": "",
+        "matchId": "",
+        "status": "EN JOC"
+      },
+      "sameTimeCandidates": [
+        {
+          "iso": "2026-12-12",
+          "time": "16:30",
+          "competition": "BCN BENJAMÍ OR 3",
+          "home": "CLUB PATÍ VOLTREGÀ A",
+          "away": "CP CONGRES B",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-12-12",
+          "time": "16:30",
+          "competition": "BCN BENJAMÍ PLATA 2",
+          "home": "CP FOLGUEROLES B",
+          "away": "MARTINELIA MANLLEU C",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-12-12",
+          "time": "16:30",
+          "competition": "BENJAMÍ PLATA GIRONA FASE1 GRUP B",
+          "home": "CH OLOT D",
+          "away": "CP JONQUERENC",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-12-12",
+          "time": "16:30",
+          "competition": "BENJAMÍ PLATA GIRONA FASE1 GRUP B",
+          "home": "CH PALAFRUGELL D",
+          "away": "OXFORD HC SALT A",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-12-12",
+          "time": "16:30",
+          "competition": "FEM 17 OR",
+          "home": "CHP SANT FELIU A",
+          "away": "CLUB PATÍ RODA",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-12-12",
+          "time": "16:30",
+          "competition": "INFANTIL OR 9",
+          "home": "IGUALADA HC E",
+          "away": "CLUB PATI TORDERA A",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-12-12",
+          "time": "16:30",
+          "competition": "JÚNIOR PLATA 1",
+          "home": "HC VALLS FM LOGISTIC",
+          "away": "HC MONTBUI",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-12-12",
+          "time": "16:30",
+          "competition": "JUVENIL PLATA 2",
+          "home": "CH NAVARCLES",
+          "away": "CLUB ESPORTIU OLESA PATI B",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-12-12",
+          "time": "16:30",
+          "competition": "JUVENIL PLATA 3",
+          "home": "ROTOTANK BIGUES I RIELLS",
+          "away": "FENIE ENERGIA CERDANYOLA CCH C",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-12-12",
+          "time": "16:30",
+          "competition": "PREBENJAMÍ OR LLEIDA F1",
+          "home": "CLUB HOQUEI MOLLERUSSA A",
+          "away": "HOQUEI CLUB ALPICAT A",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-12-12",
+          "time": "16:30",
+          "competition": "TARRAGONA PREBENJAMI OR",
+          "home": "CLUB HOQUEI VILA-SECA B",
+          "away": "CLUB D'ESPORTS VENDRELL A",
+          "leagueId": "",
+          "matchId": ""
+        }
+      ]
     }
   ],
   "stateRegistered": 0,
   "stateRegistrationDetails": [],
-  "legacyActes": 6793,
-  "resultsLast7Days": 394
+  "legacyActes": 6798,
+  "resultsLast7Days": 397
 }
