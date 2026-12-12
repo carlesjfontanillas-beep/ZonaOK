@@ -31,7 +31,15 @@ def merge(base, captured, current, *, master=False, key=""):
         for k in old.keys() | captured.keys():
             b, a, c = old.get(k, MISSING), captured.get(k, MISSING), current.get(k, MISSING)
             if master and a is MISSING:
-                continue  # Never remove existing player records or optional facts.
+                # A freshly validated complete acta may remove a superseded
+                # match appearance (and an orphan player).  Reject concurrent
+                # edits rather than restoring the stale row or losing new data.
+                if key in ("matchAppearances", "players"):
+                    if c is MISSING or c == b:
+                        result.pop(k, None)
+                    else:
+                        raise Conflict("concurrent change in corrected acta")
+                continue  # Other master fields remain add-only.
             value = merge(b, a, c, master=master, key=k)
             if value is MISSING:
                 result.pop(k, None)
