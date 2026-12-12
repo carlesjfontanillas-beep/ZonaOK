@@ -524297,6 +524297,79 @@
         }
       },
       "statsRevision": 4
+    },
+    "4786|152014": {
+      "status": "verified",
+      "fingerprint": "[1,2,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152014\"]",
+      "checkedAt": "2026-12-12T20:57:17.701033+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "1",
+            "away": "2"
+          },
+          "FALTES": {
+            "home": "13",
+            "away": "13"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 13,
+          "away": 13
+        },
+        "header": {
+          "competition": "INFANTIL OR 3",
+          "season": "2026/2027",
+          "venue": "PISTA LA BOINA CERDANYOLA",
+          "dateTime": "12/12/2026 - 19:45",
+          "round": "JORNADA 12",
+          "referee1": "DAUMAL SAURI, ENRIC"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "RIPOLLES PALOMO, AGUSTI"
+            },
+            {
+              "role": "Delegat",
+              "name": "GAVIÑO ORTUÑO, AURORA"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "LLADÓ PONS, XAVIER"
+            },
+            {
+              "role": "Delegat",
+              "name": "GASSÓ CHECA, ALBERT"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "1-2",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
     }
   }
 }
