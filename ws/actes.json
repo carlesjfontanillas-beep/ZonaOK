@@ -1,7 +1,7 @@
 {
   "source": "WSE",
   "federation": "WS",
-  "capturedAt": "2026-12-12T18:58:53.871684+00:00",
+  "capturedAt": "2026-12-12T20:26:02.001977+00:00",
   "rows": [
     {
       "source": "WSE",
@@ -23790,6 +23790,1039 @@
           "home": {
             "teamScore": 1,
             "sumRecordedPlayerGoals": 1,
+            "matches": true
+          },
+          "away": {
+            "teamScore": 4,
+            "sumRecordedPlayerGoals": 4,
+            "matches": true
+          }
+        }
+      }
+    },
+    {
+      "source": "WSE",
+      "federation": "WS",
+      "leagueId": "351",
+      "matchId": "3444",
+      "capturedAt": "2026-12-12T20:26:02.001977+00:00",
+      "url": "https://www.wse.sidgad.com/?liga=351&vista=calendar&partido=3444",
+      "status": "final",
+      "report": {
+        "rows": [
+          {
+            "side": "home",
+            "teamName": "JUVENTUDE PACENSE DES COMPAG",
+            "shirtNumber": 1,
+            "name": "SHEHDA,ALVARO",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "",
+              "goalkeeper": "P",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "position": "goalkeeper",
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "7291"
+          },
+          {
+            "side": "home",
+            "teamName": "JUVENTUDE PACENSE DES COMPAG",
+            "shirtNumber": 10,
+            "name": "COSTA ,GABRIEL",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "5",
+              "goalkeeper": "P",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "startingFive": true,
+            "position": "goalkeeper",
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "7362"
+          },
+          {
+            "side": "home",
+            "teamName": "JUVENTUDE PACENSE DES COMPAG",
+            "shirtNumber": 5,
+            "name": "GONÇALVES,JOSÉ MIGUEL",
+            "stats": {
+              "goals": 1
+            },
+            "rawFields": {
+              "startingFive": "5",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "1",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "startingFive": true,
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "711"
+          },
+          {
+            "side": "home",
+            "teamName": "JUVENTUDE PACENSE DES COMPAG",
+            "shirtNumber": 7,
+            "name": "FLORIDO,FILIPE",
+            "stats": {
+              "goals": 1,
+              "assists": 1
+            },
+            "rawFields": {
+              "startingFive": "5",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "1",
+              "assists": "1",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "startingFive": true,
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "7363"
+          },
+          {
+            "side": "home",
+            "teamName": "JUVENTUDE PACENSE DES COMPAG",
+            "shirtNumber": 9,
+            "name": "PEREIRA ,NUNO",
+            "stats": {
+              "goals": 1
+            },
+            "rawFields": {
+              "startingFive": "",
+              "goalkeeper": "",
+              "captain": "C",
+              "goals": "1",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "captain": true,
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "7364"
+          },
+          {
+            "side": "home",
+            "teamName": "JUVENTUDE PACENSE DES COMPAG",
+            "shirtNumber": 55,
+            "name": "CANCELA,JOSE",
+            "stats": {
+              "assists": 1
+            },
+            "rawFields": {
+              "startingFive": "5",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "",
+              "assists": "1",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "startingFive": true,
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "7367"
+          },
+          {
+            "side": "home",
+            "teamName": "JUVENTUDE PACENSE DES COMPAG",
+            "shirtNumber": 57,
+            "name": "FUNES,EZEQUIEL",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "2826"
+          },
+          {
+            "side": "home",
+            "teamName": "JUVENTUDE PACENSE DES COMPAG",
+            "shirtNumber": 74,
+            "name": "RAMALHO GUIMARAES,JOAO",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "7368"
+          },
+          {
+            "side": "home",
+            "teamName": "JUVENTUDE PACENSE DES COMPAG",
+            "shirtNumber": 77,
+            "name": "FERRUCCIO SERFATY,FRANCO",
+            "stats": {
+              "goals": 1,
+              "blueCards": 1,
+              "redCards": 1
+            },
+            "rawFields": {
+              "startingFive": "",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "1",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "1",
+              "redCards": "1"
+            },
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "367"
+          },
+          {
+            "side": "home",
+            "teamName": "JUVENTUDE PACENSE DES COMPAG",
+            "shirtNumber": 78,
+            "name": "ABREU,DIOGO",
+            "stats": {
+              "assists": 1
+            },
+            "rawFields": {
+              "startingFive": "5",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "",
+              "assists": "1",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "startingFive": true,
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "2415"
+          },
+          {
+            "side": "away",
+            "teamName": "UD OLIVEIRENSE SIMOLDES",
+            "shirtNumber": 47,
+            "name": "FERNANDES,FRANCISCO",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "5",
+              "goalkeeper": "P",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "startingFive": true,
+            "position": "goalkeeper",
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "2917"
+          },
+          {
+            "side": "away",
+            "teamName": "UD OLIVEIRENSE SIMOLDES",
+            "shirtNumber": 3,
+            "name": "DI BENEDETTO,BRUNO",
+            "stats": {
+              "goals": 2,
+              "blueCards": 1
+            },
+            "rawFields": {
+              "startingFive": "5",
+              "goalkeeper": "",
+              "captain": "C",
+              "goals": "2",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "1",
+              "redCards": ""
+            },
+            "startingFive": true,
+            "captain": true,
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "224"
+          },
+          {
+            "side": "away",
+            "teamName": "UD OLIVEIRENSE SIMOLDES",
+            "shirtNumber": 17,
+            "name": "ALMEIDA ,TOMÁS",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "4752"
+          },
+          {
+            "side": "away",
+            "teamName": "UD OLIVEIRENSE SIMOLDES",
+            "shirtNumber": 22,
+            "name": "CASTRO ALBARRACIN,NANU",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "7297"
+          },
+          {
+            "side": "away",
+            "teamName": "UD OLIVEIRENSE SIMOLDES",
+            "shirtNumber": 24,
+            "name": "ALMEIDA,JOAO",
+            "stats": {
+              "goals": 1,
+              "assists": 1
+            },
+            "rawFields": {
+              "startingFive": "5",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "1",
+              "assists": "1",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "startingFive": true,
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "2313"
+          },
+          {
+            "side": "away",
+            "teamName": "UD OLIVEIRENSE SIMOLDES",
+            "shirtNumber": 44,
+            "name": "SOUTO,JOAO",
+            "stats": {
+              "goals": 1,
+              "blueCards": 1
+            },
+            "rawFields": {
+              "startingFive": "",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "1",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "1",
+              "redCards": ""
+            },
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "2268"
+          },
+          {
+            "side": "away",
+            "teamName": "UD OLIVEIRENSE SIMOLDES",
+            "shirtNumber": 55,
+            "name": "GALBAS,JOAN",
+            "stats": {
+              "assists": 1
+            },
+            "rawFields": {
+              "startingFive": "5",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "",
+              "assists": "1",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "startingFive": true,
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "2474"
+          },
+          {
+            "side": "away",
+            "teamName": "UD OLIVEIRENSE SIMOLDES",
+            "shirtNumber": 77,
+            "name": "ROUZÉ,MARC",
+            "stats": {
+              "assists": 1
+            },
+            "rawFields": {
+              "startingFive": "5",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "",
+              "assists": "1",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "startingFive": true,
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "6578"
+          },
+          {
+            "side": "away",
+            "teamName": "UD OLIVEIRENSE SIMOLDES",
+            "shirtNumber": 84,
+            "name": "BATISTA,PEDRO",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "",
+              "goalkeeper": "",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "8202"
+          },
+          {
+            "side": "away",
+            "teamName": "UD OLIVEIRENSE SIMOLDES",
+            "shirtNumber": 12,
+            "name": "MENDES,BERNARDO",
+            "stats": {},
+            "rawFields": {
+              "startingFive": "",
+              "goalkeeper": "P",
+              "captain": "",
+              "goals": "",
+              "assists": "",
+              "yellowCards": "",
+              "blueCards": "",
+              "redCards": ""
+            },
+            "position": "goalkeeper",
+            "powerPlay": [
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "POWER PLAY 2 MIN",
+                "start": "",
+                "end": ""
+              },
+              {
+                "group": "PP 4 MIN",
+                "start": "",
+                "end": ""
+              }
+            ],
+            "playerId": "3810"
+          }
+        ],
+        "teams": {
+          "home": {
+            "name": "JUVENTUDE PACENSE DES COMPAG",
+            "score": 4,
+            "timeoutsP1": "13:14 | 22:17",
+            "timeoutsP2": "11:47 | 17:17"
+          },
+          "away": {
+            "name": "UD OLIVEIRENSE SIMOLDES",
+            "score": 4,
+            "timeoutsP1": "06:33 | 17:39",
+            "timeoutsP2": "02:11 | 09:47"
+          }
+        },
+        "staff": [
+          {
+            "side": "home",
+            "role": "Coach",
+            "name": "AZEVEDO, HUGO"
+          },
+          {
+            "side": "home",
+            "role": "Assistant coach",
+            "name": "SOUSA, TIAGO"
+          },
+          {
+            "side": "home",
+            "role": "Team manager",
+            "name": "BRANDAO, FILIPE"
+          },
+          {
+            "side": "home",
+            "role": "Assistant",
+            "name": "SILVA, DAVID"
+          },
+          {
+            "side": "home",
+            "role": "Assistant",
+            "name": "PACHECO, JOSE"
+          },
+          {
+            "side": "away",
+            "role": "Coach",
+            "name": "LOURENÇO, HUGO"
+          },
+          {
+            "side": "away",
+            "role": "Assistant coach",
+            "name": "GEITOEIRA, RICARDO"
+          },
+          {
+            "side": "away",
+            "role": "Team manager",
+            "name": "PINHO, DOMINGOS"
+          },
+          {
+            "side": "away",
+            "role": "Assistant",
+            "name": "COSTA, JOSÉ"
+          },
+          {
+            "side": "away",
+            "role": "Assistant",
+            "name": "MADAÍL, LUÍS"
+          },
+          {
+            "side": "away",
+            "role": "Assistant",
+            "name": "NÓBREGA, ANDRÉ"
+          }
+        ],
+        "periods": [
+          {
+            "period": "1",
+            "score": "1-4",
+            "fouls": "9-7"
+          },
+          {
+            "period": "2",
+            "score": "3-0",
+            "fouls": "4-5"
+          },
+          {
+            "period": "3",
+            "score": "",
+            "fouls": ""
+          },
+          {
+            "period": "4",
+            "score": "",
+            "fouls": ""
+          },
+          {
+            "period": "Penalties",
+            "score": "",
+            "fouls": ""
+          },
+          {
+            "period": "TOTAL",
+            "score": "4-4",
+            "fouls": "13-12"
+          }
+        ],
+        "metadata": {
+          "COMPETITION": "WSE CUP MEN",
+          "SEASON": "2026/2027",
+          "VENUE": "",
+          "TOWN": "",
+          "DATE - TIME": "12/12/2026 - 17:00",
+          "ROUND": "ROUND OF 16",
+          "REFEREE 1": "VILLAR, DANIEL",
+          "REFEREE 2": "MORANDEIRA SANCHEZ, NICOLAS",
+          "ASSISTANT REFEREE": "",
+          "TIMEKEEPER": "",
+          "VENUE DELEGATE": "",
+          "WSE DELEGATE": "",
+          "REPORT DELEGATE": "",
+          "START TIME": ""
+        },
+        "validated": true,
+        "layoutDiagnostic": [
+          {
+            "row": 8,
+            "kind": "team-heading",
+            "side": "home",
+            "cellCount": 7,
+            "parsed": true
+          },
+          {
+            "row": 9,
+            "kind": "player-header",
+            "side": "home",
+            "columns": [
+              "number",
+              "startingFive",
+              "goalkeeper",
+              "captain",
+              "name",
+              "goals",
+              "assists"
+            ]
+          },
+          {
+            "row": 30,
+            "kind": "team-heading",
+            "side": "away",
+            "cellCount": 7,
+            "parsed": true
+          },
+          {
+            "row": 31,
+            "kind": "player-header",
+            "side": "away",
+            "columns": [
+              "number",
+              "startingFive",
+              "goalkeeper",
+              "captain",
+              "name",
+              "goals",
+              "assists"
+            ]
+          }
+        ],
+        "scoreCheck": {
+          "home": {
+            "teamScore": 4,
+            "sumRecordedPlayerGoals": 4,
             "matches": true
           },
           "away": {
