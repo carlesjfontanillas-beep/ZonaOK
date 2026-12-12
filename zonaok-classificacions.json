@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-12T18:43:02.370993+00:00",
+  "capturedAt": "2026-12-12T18:50:14.482672+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -386,8 +386,8 @@
       "category": "NACIONAL CATALANA FEMENINA",
       "competition": "NACIONAL CATALANA FEMENINA",
       "leagueId": "4775",
-      "capturedAt": "2026-12-11T04:11:47.490374+00:00",
-      "standingsAt": "2026-12-11T04:11:47.490374+00:00",
+      "capturedAt": "2026-12-12T18:50:14.482672+00:00",
+      "standingsAt": "2026-12-12T18:50:14.482672+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4775&vista=clasificaciones",
       "standings": [
         {
@@ -507,6 +507,29 @@
         },
         {
           "pos": "6",
+          "team": "CH OLOT",
+          "teamId": "11845",
+          "teamLogo": "/fecapa/images/logos_clubes/315.png",
+          "played": "12",
+          "points": "19",
+          "gf": "27",
+          "ga": "34",
+          "difference": "-7",
+          "stats": {
+            "PTS": "19",
+            "PJ": "12",
+            "PG": "5",
+            "PE": "4",
+            "PP": "3",
+            "GF": "27",
+            "GC": "34",
+            "DIF": "-7"
+          },
+          "shortTeam": "CHO",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "7",
           "team": "MARTINELIA MANLLEU",
           "teamId": "11291",
           "teamLogo": "/fecapa/images/logos_clubes/259.png",
@@ -529,7 +552,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "7",
+          "pos": "8",
           "team": "GENERALI HC PALAU",
           "teamId": "11206",
           "teamLogo": "/fecapa/images/logos_clubes/271_1.png",
@@ -549,29 +572,6 @@
             "DIF": "7"
           },
           "shortTeam": "PAL",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "8",
-          "team": "CH OLOT",
-          "teamId": "11845",
-          "teamLogo": "/fecapa/images/logos_clubes/315.png",
-          "played": "11",
-          "points": "16",
-          "gf": "26",
-          "ga": "34",
-          "difference": "-8",
-          "stats": {
-            "PTS": "16",
-            "PJ": "11",
-            "PG": "4",
-            "PE": "4",
-            "PP": "3",
-            "GF": "26",
-            "GC": "34",
-            "DIF": "-8"
-          },
-          "shortTeam": "CHO",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -740,20 +740,20 @@
           "team": "CLUB ESPORTIU OLESA PATÍ",
           "teamId": "11534",
           "teamLogo": "/fecapa/images/logos_clubes/270.png",
-          "played": "11",
+          "played": "12",
           "points": "4",
           "gf": "14",
-          "ga": "46",
-          "difference": "-32",
+          "ga": "47",
+          "difference": "-33",
           "stats": {
             "PTS": "4",
-            "PJ": "11",
+            "PJ": "12",
             "PG": "1",
             "PE": "1",
-            "PP": "9",
+            "PP": "10",
             "GF": "14",
-            "GC": "46",
-            "DIF": "-32"
+            "GC": "47",
+            "DIF": "-33"
           },
           "shortTeam": "COP",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -2235,8 +2235,8 @@
       "category": "2ª CATALANA",
       "competition": "2ª CATALANA",
       "leagueId": "4779",
-      "capturedAt": "2026-12-11T22:13:43.531494+00:00",
-      "standingsAt": "2026-12-11T22:13:43.531494+00:00",
+      "capturedAt": "2026-12-12T18:50:14.482672+00:00",
+      "standingsAt": "2026-12-12T18:50:14.482672+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=clasificaciones",
       "standings": [
         {
@@ -2267,20 +2267,20 @@
           "team": "CE NOIA FREIXENET",
           "teamId": "11778",
           "teamLogo": "/fecapa/images/logos_clubes/269.png",
-          "played": "9",
-          "points": "24",
-          "gf": "47",
-          "ga": "16",
-          "difference": "31",
+          "played": "10",
+          "points": "27",
+          "gf": "52",
+          "ga": "18",
+          "difference": "34",
           "stats": {
-            "PTS": "24",
-            "PJ": "9",
-            "PG": "8",
+            "PTS": "27",
+            "PJ": "10",
+            "PG": "9",
             "PE": "0",
             "PP": "1",
-            "GF": "47",
-            "GC": "16",
-            "DIF": "31"
+            "GF": "52",
+            "GC": "18",
+            "DIF": "34"
           },
           "shortTeam": "NOIA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -2543,20 +2543,20 @@
           "team": "CEH OLÍMPIC REUS",
           "teamId": "12446",
           "teamLogo": "/fecapa/images/logos_clubes/638_1.png",
-          "played": "9",
+          "played": "10",
           "points": "3",
-          "gf": "18",
-          "ga": "65",
-          "difference": "-47",
+          "gf": "20",
+          "ga": "70",
+          "difference": "-50",
           "stats": {
             "PTS": "3",
-            "PJ": "9",
+            "PJ": "10",
             "PG": "1",
             "PE": "0",
-            "PP": "8",
-            "GF": "18",
-            "GC": "65",
-            "DIF": "-47"
+            "PP": "9",
+            "GF": "20",
+            "GC": "70",
+            "DIF": "-50"
           },
           "shortTeam": "OLIM",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -3890,8 +3890,8 @@
       "category": "2ª CATALANA FEMENINA",
       "competition": "2ª CATALANA FEMENINA",
       "leagueId": "4780",
-      "capturedAt": "2026-12-12T18:43:02.370993+00:00",
-      "standingsAt": "2026-12-12T18:43:02.370993+00:00",
+      "capturedAt": "2026-12-12T18:50:14.482672+00:00",
+      "standingsAt": "2026-12-12T18:50:14.482672+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4780&vista=clasificaciones",
       "standings": [
         {
@@ -22406,11 +22406,35 @@
       "competition": "FEM 13 OR",
       "leagueId": "4804",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4804&vista=clasificaciones",
-      "capturedAt": "2026-12-12T17:42:55.900852+00:00",
-      "standingsAt": "2026-12-12T17:42:55.900852+00:00",
+      "capturedAt": "2026-12-12T18:50:14.482672+00:00",
+      "standingsAt": "2026-12-12T18:50:14.482672+00:00",
       "standings": [
         {
           "pos": "1",
+          "team": "SANT CELONI",
+          "teamId": "12593",
+          "teamLogo": "/fecapa/images/logos_clubes/281.png",
+          "played": "9",
+          "points": "25",
+          "gf": "107",
+          "ga": "4",
+          "difference": "103",
+          "stats": {
+            "PTS": "25",
+            "PJ": "9",
+            "PG": "8",
+            "PE": "1",
+            "PP": "0",
+            "GF": "107",
+            "GC": "4",
+            "DIF": "103",
+            "SAN": "0"
+          },
+          "shortTeam": "CPSC",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "2",
           "team": "VICIO PHC SANT CUGAT",
           "teamId": "12286",
           "teamLogo": "/fecapa/images/logos_clubes/282.png",
@@ -22434,7 +22458,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "2",
+          "pos": "3",
           "team": "CE ARENYS DE MUNT",
           "teamId": "11255",
           "teamLogo": "/fecapa/images/logos_clubes/232_1.png",
@@ -22455,30 +22479,6 @@
             "SAN": "0"
           },
           "shortTeam": "ADM",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "3",
-          "team": "SANT CELONI",
-          "teamId": "12593",
-          "teamLogo": "/fecapa/images/logos_clubes/281.png",
-          "played": "8",
-          "points": "22",
-          "gf": "88",
-          "ga": "3",
-          "difference": "85",
-          "stats": {
-            "PTS": "22",
-            "PJ": "8",
-            "PG": "7",
-            "PE": "1",
-            "PP": "0",
-            "GF": "88",
-            "GC": "3",
-            "DIF": "85",
-            "SAN": "0"
-          },
-          "shortTeam": "CPSC",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -22774,20 +22774,20 @@
           "team": "UNIÓ ESPORTIVA D'HORTA A",
           "teamId": "11161",
           "teamLogo": "/fecapa/images/logos_clubes/251_1.png",
-          "played": "9",
+          "played": "10",
           "points": "5",
-          "gf": "20",
-          "ga": "50",
-          "difference": "-30",
+          "gf": "21",
+          "ga": "69",
+          "difference": "-48",
           "stats": {
             "PTS": "5",
-            "PJ": "9",
+            "PJ": "10",
             "PG": "1",
             "PE": "3",
-            "PP": "5",
-            "GF": "20",
-            "GC": "50",
-            "DIF": "-30",
+            "PP": "6",
+            "GF": "21",
+            "GC": "69",
+            "DIF": "-48",
             "SAN": "1"
           },
           "shortTeam": "EHAA",
@@ -39391,6 +39391,12 @@
     {
       "leagueId": "4775",
       "group": "NACIONAL CATALANA FEMENINA",
+      "team": "CH OLOT",
+      "shortTeam": "CHO"
+    },
+    {
+      "leagueId": "4775",
+      "group": "NACIONAL CATALANA FEMENINA",
       "team": "MARTINELIA MANLLEU",
       "shortTeam": "CPM"
     },
@@ -39399,12 +39405,6 @@
       "group": "NACIONAL CATALANA FEMENINA",
       "team": "GENERALI HC PALAU",
       "shortTeam": "PAL"
-    },
-    {
-      "leagueId": "4775",
-      "group": "NACIONAL CATALANA FEMENINA",
-      "team": "CH OLOT",
-      "shortTeam": "CHO"
     },
     {
       "leagueId": "4775",
@@ -44797,6 +44797,12 @@
     {
       "leagueId": "4804",
       "group": "FEM 13 OR",
+      "team": "SANT CELONI",
+      "shortTeam": "CPSC"
+    },
+    {
+      "leagueId": "4804",
+      "group": "FEM 13 OR",
       "team": "VICIO PHC SANT CUGAT",
       "shortTeam": "HSCA"
     },
@@ -44805,12 +44811,6 @@
       "group": "FEM 13 OR",
       "team": "CE ARENYS DE MUNT",
       "shortTeam": "ADM"
-    },
-    {
-      "leagueId": "4804",
-      "group": "FEM 13 OR",
-      "team": "SANT CELONI",
-      "shortTeam": "CPSC"
     },
     {
       "leagueId": "4804",
