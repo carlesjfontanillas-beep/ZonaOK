@@ -1,0 +1,95 @@
+name: ZonaOK - Publicació web selectiva
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '1,6,11,16,21,26,31,36,41,46,51,56 * * * *'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/zonaok-pages-selective.yml'
+      - 'scripts/zonaok_pages_filter.py'
+      - 'tests/test_pages_filter.py'
+permissions:
+  contents: read
+concurrency:
+  group: zonaok-pages-selective-${{ github.event_name == 'pull_request' && github.event.pull_request.number || 'production' }}
+  cancel-in-progress: false
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 -m unittest discover -s tests -p test_pages_filter.py -v
+  publicar:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: validar
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+      deployments: read
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Comprovar mode Pages i últim desplegament correcte
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          echo 'run=false' >> "$GITHUB_OUTPUT"
+          mode="$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)"
+          if [[ "$mode" != workflow ]]; then
+            echo "Pages encara usa el mode anterior; no es desplega."
+            exit 0
+          fi
+          # Never publish an older snapshot over a newer successful deployment.
+          head="$(git rev-parse HEAD)"
+          current="$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)"
+          if [[ "$head" != "$current" ]]; then
+            echo "Hi ha un commit posterior; el següent torn revisarà main."
+            exit 0
+          fi
+          previous=""
+          deployments="$(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=20")"
+          for id in $(jq -r '.[].id' <<< "$deployments"); do
+            status="$(gh api "repos/$GITHUB_REPOSITORY/deployments/$id/statuses" --jq '.[0].state // ""')"
+            if [[ "$status" == success ]]; then
+              previous="$(jq -r --argjson id "$id" '.[] | select(.id==$id) | .sha' <<< "$deployments")"
+              break
+            fi
+          done
+          if [[ -n "$previous" && "$previous" == "$head" ]]; then
+            echo "Ja publicat."
+            exit 0
+          fi
+          if [[ -n "$previous" ]] && git fetch --no-tags --depth=1 origin "$previous"; then
+            decision="$(git diff --name-only -z --no-renames "$previous" "$head" | python3 scripts/zonaok_pages_filter.py)"
+            if [[ "$decision" == false ]]; then
+              echo "Només canvis interns revisats."
+              exit 0
+            fi
+          fi
+          echo 'run=true' >> "$GITHUB_OUTPUT"
+      - name: Preparar instantània estàtica completa
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          mkdir -p "$RUNNER_TEMP/zonaok-pages"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/zonaok-pages"
+          test -s "$RUNNER_TEMP/zonaok-pages/index.html"
+          du -sh "$RUNNER_TEMP/zonaok-pages"
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.gate.outputs.run == 'true'
+        with:
+          path: ${{ runner.temp }}/zonaok-pages
+      - uses: actions/deploy-pages@v4
+        id: deployment
+        if: steps.gate.outputs.run == 'true'
