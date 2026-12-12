@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-12T20:21:59.222878+00:00",
+  "capturedAt": "2026-12-12T20:26:41.430855+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -1190,8 +1190,8 @@
       "category": "1ª CATALANA",
       "competition": "1ª CATALANA",
       "leagueId": "4776",
-      "capturedAt": "2026-12-11T22:00:05.533729+00:00",
-      "standingsAt": "2026-12-11T22:00:05.533729+00:00",
+      "capturedAt": "2026-12-12T20:26:41.430855+00:00",
+      "standingsAt": "2026-12-12T20:26:41.430855+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4776&vista=clasificaciones",
       "standings": [
         {
@@ -1426,6 +1426,29 @@
         },
         {
           "pos": "11",
+          "team": "CP RIUDEBITLLES",
+          "teamId": "11427",
+          "teamLogo": "/fecapa/images/logos_clubes/279.png",
+          "played": "13",
+          "points": "17",
+          "gf": "40",
+          "ga": "41",
+          "difference": "-1",
+          "stats": {
+            "PTS": "17",
+            "PJ": "13",
+            "PG": "5",
+            "PE": "2",
+            "PP": "6",
+            "GF": "40",
+            "GC": "41",
+            "DIF": "-1"
+          },
+          "shortTeam": "CPR",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "12",
           "team": "CH VILA-SECA-CEH OLIMPIC",
           "teamId": "12403",
           "teamLogo": "/fecapa/images/logos_clubes/334.png",
@@ -1448,7 +1471,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "12",
+          "pos": "13",
           "team": "CH CALDES RECAM LÀSER",
           "teamId": "11975",
           "teamLogo": "/fecapa/images/logos_clubes/237.png",
@@ -1468,29 +1491,6 @@
             "DIF": "-2"
           },
           "shortTeam": "CHC",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "13",
-          "team": "CP RIUDEBITLLES",
-          "teamId": "11427",
-          "teamLogo": "/fecapa/images/logos_clubes/279.png",
-          "played": "12",
-          "points": "14",
-          "gf": "35",
-          "ga": "38",
-          "difference": "-3",
-          "stats": {
-            "PTS": "14",
-            "PJ": "12",
-            "PG": "4",
-            "PE": "2",
-            "PP": "6",
-            "GF": "35",
-            "GC": "38",
-            "DIF": "-3"
-          },
-          "shortTeam": "CPR",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -1544,20 +1544,20 @@
           "team": "VICIO PHC SANT CUGAT",
           "teamId": "12292",
           "teamLogo": "/fecapa/images/logos_clubes/282.png",
-          "played": "12",
+          "played": "13",
           "points": "4",
-          "gf": "35",
-          "ga": "71",
-          "difference": "-36",
+          "gf": "38",
+          "ga": "76",
+          "difference": "-38",
           "stats": {
             "PTS": "4",
-            "PJ": "12",
+            "PJ": "13",
             "PG": "1",
             "PE": "1",
-            "PP": "10",
-            "GF": "35",
-            "GC": "71",
-            "DIF": "-36"
+            "PP": "11",
+            "GF": "38",
+            "GC": "76",
+            "DIF": "-38"
           },
           "shortTeam": "PHSC",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -39625,6 +39625,12 @@
     {
       "leagueId": "4776",
       "group": "1ª CATALANA GRUP B",
+      "team": "CP RIUDEBITLLES",
+      "shortTeam": "CPR"
+    },
+    {
+      "leagueId": "4776",
+      "group": "1ª CATALANA GRUP B",
       "team": "CH VILA-SECA-CEH OLIMPIC",
       "shortTeam": "V-OL"
     },
@@ -39633,12 +39639,6 @@
       "group": "1ª CATALANA GRUP B",
       "team": "CH CALDES RECAM LÀSER",
       "shortTeam": "CHC"
-    },
-    {
-      "leagueId": "4776",
-      "group": "1ª CATALANA GRUP B",
-      "team": "CP RIUDEBITLLES",
-      "shortTeam": "CPR"
     },
     {
       "leagueId": "4776",
