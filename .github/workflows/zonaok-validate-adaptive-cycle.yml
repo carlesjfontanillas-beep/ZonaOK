@@ -8,6 +8,8 @@ on:
       - 'tests/test_live_finals.py'
       - 'tests/test_nocturn.py'
       - 'scripts/zonaok_nocturn.py'
+      - '.github/workflows/zonaok-ws-dades.yml'
+      - 'worldskate/initial_queue.py'
       - '.github/workflows/zonaok-nocturn-*.yml'
       - 'tests/test_push_outbox.py'
       - 'scripts/zonaok_push_outbox.py'
@@ -31,6 +33,7 @@ jobs:
           sparse-checkout: |
             scripts
             .github/workflows
+            worldskate
             tests/test_nocturn.py
             tests/test_adaptive_match_cycle.py
             tests/test_live_finals.py
