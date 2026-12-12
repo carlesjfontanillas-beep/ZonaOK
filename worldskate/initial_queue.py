@@ -133,6 +133,21 @@ def pending_tasks(state, tasks):
                         "lastError":old.get("lastError","")}
         if old.get("lastAttemptAt"):
             current[key]["lastAttemptAt"] = old["lastAttemptAt"]
+        # Reopen failed tasks once when their actual reader changes.
+        reader_files = {
+            "match-probe": ("consolidate_finals.py", "capture.py", "lectors.py"),
+            "match-detail": ("consolidate_finals.py", "consolidate_details.py", "ws_incidents.py", "capture.py", "lectors.py"),
+            "official-report": ("official_report.py", "report_probe.py"),
+        }
+        if task["kind"] in reader_files:
+            import hashlib
+            digest = hashlib.sha256()
+            for filename in reader_files[task["kind"]]:
+                digest.update(Path(__file__).with_name(filename).read_bytes())
+            revision = digest.hexdigest()
+            current[key]["readerRevision"] = revision
+            if old.get("readerRevision") != revision and current[key]["attempts"] > 0:
+                current[key].update(attempts=0,lastError="")
         if task["kind"] in ("match-probe","match-detail","official-report") and current[key]["attempts"] >= LIMIT_ATTEMPTS:
             try:
                 last = datetime.fromisoformat(old.get("lastAttemptAt",""))
