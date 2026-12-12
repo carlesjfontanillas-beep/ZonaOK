@@ -61,22 +61,37 @@ jobs:
           elif [ "$RECOVER_PENDING" = true ]; then python worldskate/import_live.py --check-pending >> "$GITHUB_OUTPUT"
           else python worldskate/push_production.py --gate >> "$GITHUB_OUTPUT"
           fi
-      - name: Preparar dependències Python del lector
+      - name: Consolidar finals WS verificats sense navegador
+        id: cached_final
         if: steps.window.outputs.run == 'true'
+        run: python worldskate/import_live.py --promote-cached-only
+      - name: Verificar si cal tornar a consultar la web oficial
+        id: browser_required
+        if: steps.window.outputs.run == 'true'
+        env:
+          REFRESH_AGENDA: ${{ github.event.schedule == '25 5 * * *' }}
+          RECOVER_PENDING: ${{ github.event.schedule == '34 * * * *' }}
+        run: |
+          if [ "$REFRESH_AGENDA" = true ]; then echo 'run=true' >> "$GITHUB_OUTPUT"
+          elif [ "$RECOVER_PENDING" = true ]; then python worldskate/import_live.py --check-pending >> "$GITHUB_OUTPUT"
+          else python worldskate/push_production.py --gate >> "$GITHUB_OUTPUT"
+          fi
+      - name: Preparar dependències Python del lector
+        if: steps.browser_required.outputs.run == 'true'
         id: playwright-version
         run: |
           python -m pip install 'playwright>=1.55,<2'
           echo "version=$(python -m pip show playwright | awk '/^Version:/{print $2}')" >> "$GITHUB_OUTPUT"
           echo "platform=$( . /etc/os-release; echo "$ID-$VERSION_ID" )" >> "$GITHUB_OUTPUT"
       - name: Recuperar navegadors Playwright de la memòria cau
-        if: steps.window.outputs.run == 'true'
+        if: steps.browser_required.outputs.run == 'true'
         uses: actions/cache@v4
         continue-on-error: true
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ runner.arch }}-${{ steps.playwright-version.outputs.platform }}-${{ steps.playwright-version.outputs.version }}-webkit-v1
       - name: Preparar WebKit
-        if: steps.window.outputs.run == 'true'
+        if: steps.browser_required.outputs.run == 'true'
         run: |
           # Use cached binaries only after an actual offline launch succeeds.
           if ! timeout 30s python scripts/zonaok_browser_smoke.py webkit; then
@@ -86,7 +101,7 @@ jobs:
           fi
       - name: Importar marcadors i incidències oficials WS
         id: capture
-        if: steps.window.outputs.run == 'true'
+        if: steps.browser_required.outputs.run == 'true'
         env:
           REFRESH_AGENDA: ${{ github.event.schedule == '25 5 * * *' }}
           RECOVER_PENDING: ${{ github.event.schedule == '34 * * * *' }}
@@ -96,7 +111,7 @@ jobs:
           else python worldskate/import_live.py
           fi
       - name: Publicar els JSON WS verificats
-        if: ${{ !cancelled() && (steps.capture.outcome == 'success' || steps.capture.outcome == 'failure') }}
+        if: ${{ !cancelled() && (steps.cached_final.outcome == 'success' || steps.capture.outcome == 'success' || steps.capture.outcome == 'failure') }}
         run: |
           git add ws/agenda.json ws/directe.json ws/incidencies-directe.json ws/resultats.json
           if git diff --cached --quiet; then exit 0; fi
