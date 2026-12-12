@@ -3,7 +3,8 @@ import argparse
 import asyncio
 import json
 import os
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
+from collections import Counter, defaultdict, deque
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -104,12 +105,43 @@ def pending_tasks(state, tasks):
         until = deferred_until(task, agenda, today)
         current[key] = {**task, "attempts":old.get("attempts",0),
                         "lastError":old.get("lastError","")}
+        if old.get("lastAttemptAt"):
+            current[key]["lastAttemptAt"] = old["lastAttemptAt"]
         if until:
             current[key].update(status="not-yet-available", deferredUntil=until, attempts=0, lastError="")
         elif old.get("deferredUntil"):
             current[key].update(attempts=0, lastError="")
     state["pending"] = current
     return [t for t in current.values() if t["attempts"] < LIMIT_ATTEMPTS and not t.get("deferredUntil")]
+
+def select_block(todo, pending, limit):
+    """Fair round-robin across leagues, limiting a repeatedly empty source."""
+    failures = Counter(t["league"] for t in pending.values()
+                       if t.get("lastError") == "Incomplete or unstable source" and t.get("attempts",0)>0)
+    groups = defaultdict(deque)
+    for task in sorted(todo,key=lambda t:t["attempts"]):
+        groups[task["league"]].append(task)
+    # Prefer leagues with established data; still test one item from an
+    # unavailable league in each block. No repeated empty-source monopoly.
+    order = sorted(groups,key=lambda league:(failures[league]>=3, failures[league],league))
+    selected = []
+    counts = Counter()
+    while len(selected)<limit:
+        progressed = False
+        for league in order:
+            if len(selected)>=limit:
+                break
+            if not groups[league]:
+                continue
+            if failures[league]>=3 and counts[league]>=1:
+                continue
+            selected.append(groups[league].popleft())
+            counts[league]+=1
+            progressed=True
+        if not progressed:
+            break
+    return selected
+
 
 def store_task(task):
     kind, league, ident = task["kind"],task["league"],task["id"]
@@ -151,9 +183,9 @@ async def run(limit):
         try:
             es = await browser.new_context(viewport={"width":1360,"height":980},locale="es-ES")
             en = await browser.new_context(viewport={"width":1360,"height":980},locale="en-GB")
-            # Failed tasks go to the end of the next block rather than starving others.
-            todo.sort(key=lambda t:t["attempts"])
-            for task in todo[:limit]:
+            selected = select_block(todo,state["pending"],limit)
+            print("WS_QUEUE_BLOCK",json.dumps(Counter(t["league"] for t in selected)),flush=True)
+            for task in selected:
                 key = task_key(task["kind"],task["league"],task["id"])
                 try:
                     context = en if task["kind"] in ("match-probe","match-detail") else es
