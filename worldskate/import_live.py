@@ -97,6 +97,56 @@ async def sidebar_ids(context, league, agenda):
             if sum(str(x["matchId"])==str(row["matchId"]) for x in rows)!=1:
                 continue
             matches[exact(fixture)]=str(row["matchId"])
+        # Fallback: click a unique visible sidebar row and inspect the
+        # actual official URL, not a guessed ID from a preview.
+        from urllib.parse import parse_qs
+        missing = [f for f in agenda if not f.get("matchId") and exact(f) not in matches]
+        sidebar = page.locator("#sidgad-seccion-partidos .sidgad-partido-fila")
+        for fixture in missing[:4]:
+            candidates = []
+            for item in await sidebar.all():
+                if not await item.is_visible():
+                    continue
+                evidence = await item.evaluate("""e => ({
+                  home: e.querySelector('.sidgad-local .sidgad-equipo-nombre')?.textContent?.trim() || '',
+                  away: e.querySelector('.sidgad-visitante .sidgad-equipo-nombre')?.textContent?.trim() || '',
+                  homeLogo: e.querySelector('.sidgad-local img')?.src || '',
+                  awayLogo: e.querySelector('.sidgad-visitante img')?.src || '',
+                  date: e.querySelector('.sidgad-local .sidgad-equipo-sub')?.textContent?.trim() || ''
+                })""")
+                dt = re.fullmatch(r"(\d{1,2})/(\d{1,2})\s+(\d{1,2}):([0-5]\d)", evidence["date"])
+                if not dt:
+                    continue
+                evidence["iso"] = f"{2026 if int(dt[2])>=7 else 2027}-{int(dt[2]):02d}-{int(dt[1]):02d}"
+                evidence["time"] = f"{int(dt[3]):02d}:{dt[4]}"
+                if same_fixture(evidence, fixture) and sum(same_fixture(evidence,f) for f in agenda)==1:
+                    candidates.append(item)
+            if len(candidates)!=1:
+                continue
+            try:
+                await candidates[0].click(timeout=2500)
+                await page.wait_for_function("() => new URL(location.href).searchParams.has('partido')", timeout=3500)
+                u=urlsplit(page.url)
+                q=parse_qs(u.query)
+                ids=q.get("partido",[])
+                if u.scheme!="https" or u.hostname not in ("www.wse.sidgad.com","wse.sidgad.com") or len(ids)!=1 or not ids[0].isdigit() or q.get("liga",[league])!=[league]:
+                    continue
+                # Check the displayed full team names and scheduled time before
+                # accepting a globally addressed match from the sidebar.
+                modal=page.locator(".sidgad-match-modal:visible")
+                if await modal.count()!=1:
+                    continue
+                body=incident_norm(await modal.inner_text(timeout=2500))
+                date=datetime.strptime(fixture["iso"],"%Y-%m-%d").strftime("%d/%m/%Y")
+                if not all(incident_norm(v) in body for v in (fixture["home"],fixture["away"],date,fixture["time"])):
+                    continue
+                if ids[0] not in matches.values() and not any(str(f.get("matchId") or "")==ids[0] and exact(f)!=exact(fixture) for f in agenda):
+                    matches[exact(fixture)]=ids[0]
+                    print("WS sidebar ID verified",league,ids[0],flush=True)
+            except Exception as exc:
+                print("WS sidebar click",league,type(exc).__name__,flush=True)
+            finally:
+                await page.goto(official_url(league,"calendar"),wait_until="domcontentloaded",timeout=12000)
         return matches
     finally:
         await page.close()
