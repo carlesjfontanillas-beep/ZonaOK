@@ -137,6 +137,8 @@ def daily_window(fixtures, observations, now):
 
 
 def sport_phase(sport, now):
+    if sport == "ws":
+        return "live" if ws_window(now) else "idle"
     if sport == "hc":
         return daily_phase(read_rows("zonaok-tots-partits.json", "matches"), {}, now)
     observations = {key(row): row for row in read_rows("esp/directe.json", "rows")}
@@ -198,7 +200,7 @@ def nocturn_worker_active(now):
 
 def clock(slot, now):
     """Independent GitHub clock; maintenance/preparation never access federations."""
-    phases = {sport: sport_phase(sport, now) for sport in ("hc", "he")}
+    phases = {sport: sport_phase(sport, now) for sport in ("hc", "he", "ws")}
     windows = {}
     for sport, phase in phases.items():
         windows[sport] = phase == "live" and sport_window(sport, now)
@@ -211,7 +213,7 @@ def clock(slot, now):
             if sport == "he":
                 state = document("esp/auto-estat.json")
                 print(f"HE: última captura={state.get('livePollAt')} pendents={len(state.get('pending') or {})} pausa accés={bool(state.get('accessHold'))}", flush=True)
-            else:
+            elif sport == "hc":
                 source = document("zonaok-tots-partits.json").get("sources", {}).get("directe", {})
                 print(f"HC: última captura={source.get('capturedAt')}", flush=True)
     if slot == "live":
