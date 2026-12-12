@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-12T22:56:32Z",
+  "updatedAt": "2026-12-12T23:30:16Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-11T08:25:10Z",
@@ -172726,20 +172726,22 @@
       "venue": "PAVELLÓ CAN BADELL",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "146657",
+      "leagueId": "4775",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4775&vista=calendar&partido=146657",
       "status": "FINAL",
       "round": "",
       "homeScore": 3,
       "awayScore": 5,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-12T22:46:28Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-12T23:28:08.796009+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-12T22:46:28Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-12T22:46:28Z",
-      "finalDetectedAt": "2026-12-12T21:36:57Z"
+      "finalDetectedAt": "2026-12-12T21:36:57Z",
+      "actaCheckedAt": "2026-12-12T23:28:08.796009+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-12-12",
@@ -289912,8 +289914,8 @@
   "stats": {
     "total": 12249,
     "withScores": 7030,
-    "withActaLinks": 6934,
-    "verifiedActes": 6838
+    "withActaLinks": 6935,
+    "verifiedActes": 6839
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",

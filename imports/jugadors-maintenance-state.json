@@ -524682,6 +524682,110 @@
         }
       },
       "statsRevision": 4
+    },
+    "4775|146657": {
+      "status": "verified",
+      "fingerprint": "[3,5,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4775&vista=calendar&partido=146657\"]",
+      "checkedAt": "2026-12-12T23:28:08.796009+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "3",
+            "away": "5"
+          },
+          "FALTES": {
+            "home": "6",
+            "away": "9"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 6,
+          "away": 9
+        },
+        "header": {
+          "competition": "NACIONAL CATALANA FEMENINA",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ CAN BADELL",
+          "dateTime": "12/12/2026 - 21:00",
+          "round": "JORNADA 12",
+          "referee1": "MORISIO, ARIEL OSCAR",
+          "referee2": "MUÑOZ NOVELLAS, MARC"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "BORREGAN RODRIGUEZ, JOSE EMILIO"
+            },
+            {
+              "role": "2n entrenador",
+              "name": "LLOBET VILANOVA, SANTI"
+            },
+            {
+              "role": "Delegat",
+              "name": "GRALLA SERRA, ANTONI"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "RODRIGUEZ MARTINEZ, JOSE MARIA"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "FRANCH CASTELLARNAU, MARC"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "SAPIÑA SACRISTÁN, ORIOL"
+            },
+            {
+              "role": "Delegat",
+              "name": "PUENTES ESTEFANIA, FERRAN"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "PISA CANELLAS, MIREIA"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "COMERMA UREÑA, ANA"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "1",
+            "score": "2-2",
+            "fouls": "5-3"
+          },
+          {
+            "period": "2",
+            "score": "1-3",
+            "fouls": "1-6"
+          },
+          {
+            "period": "TOTAL",
+            "score": "3-5",
+            "fouls": "6-9"
+          }
+        ],
+        "officialFouls": {
+          "home": 6,
+          "away": 9
+        }
+      },
+      "statsRevision": 4
     }
   }
 }
