@@ -1,9 +1,9 @@
 {
   "new": 0,
-  "updated": 4,
+  "updated": 7,
   "unmatched": 4,
   "ambiguousOrInvalid": 0,
-  "unchanged": 52,
+  "unchanged": 54,
   "unmatchedDetails": [
     {
       "reason": "no_unique_fixture",
@@ -159,7 +159,7 @@
         "competition": "OK LIGA IBERDROLA",
         "home": "CPV",
         "away": "PHSC",
-        "homeScore": 0,
+        "homeScore": 1,
         "awayScore": 0,
         "homeLogo": "",
         "awayLogo": "",
@@ -397,21 +397,8 @@
       ]
     }
   ],
-  "stateRegistered": 1,
-  "stateRegistrationDetails": [
-    {
-      "iso": "2026-12-12",
-      "time": "16:30",
-      "competition": "OK LIGA PLATA SUR",
-      "home": "CHM",
-      "away": "CPA",
-      "homeScore": 1,
-      "awayScore": 1,
-      "identityPending": [
-        "home"
-      ]
-    }
-  ],
-  "legacyActes": 6841,
-  "resultsLast7Days": 442
+  "stateRegistered": 0,
+  "stateRegistrationDetails": [],
+  "legacyActes": 6843,
+  "resultsLast7Days": 447
 }
