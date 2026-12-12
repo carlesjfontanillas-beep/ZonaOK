@@ -519087,11 +519087,9 @@
     },
     "4791|159295": {
       "status": "pending",
-      "fingerprint": "[4,4,\"final\",null,\"https://www.hoqueipatins.fecapa.cat/?liga=4791&vista=calendar&partido=159295\"]",
-      "checkedAt": "2026-12-12T17:45:47.547885+00:00",
+      "fingerprint": "[4,4,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4791&vista=calendar&partido=159295\"]",
+      "checkedAt": "2026-12-12T17:53:16.604857+00:00",
       "statsAttemptRevision": 4,
-      "partial": true,
-      "incompleteReason": "incomplete_or_changed_roster",
       "details": {
         "source": "FECAPA",
         "teamStats": {
@@ -519157,7 +519155,459 @@
           "home": 0,
           "away": 0
         }
-      }
+      },
+      "partial": true,
+      "incompleteReason": "incomplete_or_changed_roster"
+    },
+    "4787|150042": {
+      "status": "verified",
+      "fingerprint": "[5,3,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4787&vista=calendar&partido=150042\"]",
+      "checkedAt": "2026-12-12T17:52:58.123931+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "5",
+            "away": "3"
+          },
+          "FALTES": {
+            "home": "8",
+            "away": "9"
+          },
+          "TARGETES BLAVES": {
+            "home": "1",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 8,
+          "away": 9
+        },
+        "header": {
+          "competition": "INFANTIL PLATA 5",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ HOQUEI SENTMENAT",
+          "dateTime": "12/12/2026 - 17:45",
+          "round": "JORNADA 11",
+          "referee1": "FERNANDEZ-LOBBE TALLARICO, FRANCO"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "PEREZ RAMOS, JUAN CARLOS"
+            },
+            {
+              "role": "Delegat",
+              "name": "SALA NAVARRO, ISABEL"
+            }
+          ],
+          "away": [
+            {
+              "role": "Delegat",
+              "name": "SANTANA UNGUETTI, YERAY"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "ROVIRA MARTINEZ, OSCAR"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "CAVERO BERTRAN, ANNA"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "CAVERO BERTRAN, MARIA"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "5-3",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4783|150887": {
+      "status": "verified",
+      "fingerprint": "[4,10,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4783&vista=calendar&partido=150887\"]",
+      "checkedAt": "2026-12-12T17:52:48.408364+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "4",
+            "away": "10"
+          },
+          "FALTES": {
+            "home": "13",
+            "away": "16"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 13,
+          "away": 16
+        },
+        "header": {
+          "competition": "JÚNIOR PLATA 2",
+          "season": "2026/2027",
+          "venue": "ZONA ESPORTIVA MUNICIPAL MARIA REVERTER",
+          "dateTime": "12/12/2026 - 17:00",
+          "round": "JORNADA 11",
+          "referee1": "RIBÓ NAVARRO, JOSEP ANTONI"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "POLO QUINTANS, MARC"
+            },
+            {
+              "role": "Delegat",
+              "name": "AYLLON PEREZ, JUAN MANUEL"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "MARTÍNEZ TORRES, SERGI"
+            },
+            {
+              "role": "Delegat",
+              "name": "BESORA GONZÁLEZ, RAMON"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "4-10",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4789|152573": {
+      "status": "verified",
+      "fingerprint": "[19,0,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=152573\"]",
+      "checkedAt": "2026-12-12T17:52:58.135727+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "19",
+            "away": "0"
+          },
+          "FALTES": {
+            "home": "0",
+            "away": "7"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 0,
+          "away": 7
+        },
+        "header": {
+          "competition": "ALEVÍ OR 3",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ ESPORTIU MUNICIPAL ST CUGAT",
+          "dateTime": "12/12/2026 - 17:30",
+          "round": "JORNADA 12",
+          "referee1": "LUGOSI ENES, FRIDA"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "OLMO CAMPOY, DAVID"
+            },
+            {
+              "role": "2n entrenador",
+              "name": "LLOPART ESTRADA, PERE"
+            },
+            {
+              "role": "Delegat",
+              "name": "MOLERO LOBATO, JORGE"
+            }
+          ],
+          "away": [
+            {
+              "role": "Delegat",
+              "name": "CAÑETE CAVANILLAS, ROSALIA"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "MARIMÓN BERGÉ, ALEIX"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "19-0",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "5027|163353": {
+      "status": "verified",
+      "fingerprint": "[0,10,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=5027&vista=calendar&partido=163353\"]",
+      "checkedAt": "2026-12-12T17:53:08.172138+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "0",
+            "away": "10"
+          },
+          "FALTES": {
+            "home": "1",
+            "away": "4"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 1,
+          "away": 4
+        },
+        "header": {
+          "competition": "BENJAMÍ LLEIDA F1",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ MUNICIPAL MOLLERUSSA",
+          "dateTime": "12/12/2026 - 17:30",
+          "round": "JORNADA 9",
+          "referee1": "ANTOLI CALAF, JORDI"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "MARTINEZ ATERO, SUSANA"
+            },
+            {
+              "role": "Delegat",
+              "name": "MILLAS BERICAT, SHEILA"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "GARCIA FIGUEROLA, ARCADI"
+            }
+          ],
+          "away": [
+            {
+              "role": "Delegat",
+              "name": "LARA SERRADELL, ORIOL"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "0-10",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4790|149313": {
+      "status": "verified",
+      "fingerprint": "[9,1,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=calendar&partido=149313\"]",
+      "checkedAt": "2026-12-12T17:53:08.158739+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "9",
+            "away": "1"
+          },
+          "FALTES": {
+            "home": "3",
+            "away": "5"
+          },
+          "TARGETES BLAVES": {
+            "home": "2",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 3,
+          "away": 5
+        },
+        "header": {
+          "competition": "ALEVÍ PLATA 6",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ MUNICIPAL D ESPORTS DE SALT",
+          "dateTime": "12/12/2026 - 17:30",
+          "round": "JORNADA 11",
+          "referee1": "GARRIGA MAS, ARNAU"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "PUIG HORTOS, JOAQUIN"
+            },
+            {
+              "role": "Delegat",
+              "name": "SERRA PAGÈS, CORINA"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "SALVADÓ NIELL, ALEIX"
+            },
+            {
+              "role": "Delegat",
+              "name": "PEDROSA GAMERO, SUSANA"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "9-1",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4784|151676": {
+      "status": "verified",
+      "fingerprint": "[28,2,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151676\"]",
+      "checkedAt": "2026-12-12T17:52:48.418779+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "28",
+            "away": "2"
+          },
+          "FALTES": {
+            "home": "10",
+            "away": "12"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "1"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 10,
+          "away": 12
+        },
+        "header": {
+          "competition": "JUVENIL OR 7",
+          "season": "2026/2027",
+          "venue": "PAVELLO REUS DEPORTIU",
+          "dateTime": "12/12/2026 - 17:30",
+          "round": "JORNADA 12",
+          "referee1": "SERRA GARCIA, JORDI"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "CHAVALÉS FERNÁNDEZ, ROGER"
+            },
+            {
+              "role": "Delegat",
+              "name": "RIBAS VALLS, ANDREU"
+            }
+          ],
+          "away": [
+            {
+              "role": "Delegat",
+              "name": "SALVADOR JUAN, JOSE MANUEL"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "MIRET MOLINS, PATRICIA"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "28-2",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
     }
   }
 }
