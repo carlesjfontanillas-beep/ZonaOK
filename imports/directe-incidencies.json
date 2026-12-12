@@ -1,110 +1,10 @@
 {
   "new": 0,
-  "updated": 9,
-  "unmatched": 3,
+  "updated": 7,
+  "unmatched": 2,
   "ambiguousOrInvalid": 0,
-  "unchanged": 55,
+  "unchanged": 58,
   "unmatchedDetails": [
-    {
-      "reason": "no_unique_fixture",
-      "fecapa": {
-        "iso": "2026-12-12",
-        "time": "17:00",
-        "competition": "OK LIGA PLATA NORTE",
-        "home": "ACO",
-        "away": "REUS",
-        "homeScore": 1,
-        "awayScore": 4,
-        "homeLogo": "",
-        "awayLogo": "",
-        "leagueId": "",
-        "matchId": "",
-        "status": "EN JOC"
-      },
-      "sameTimeCandidates": [
-        {
-          "iso": "2026-12-12",
-          "time": "17:00",
-          "competition": "1ª CATALANA FEMENINA GRUP B",
-          "home": "CP VILANOVA LA DAURADA",
-          "away": "CH MATARÓ",
-          "leagueId": "4778",
-          "matchId": "147663"
-        },
-        {
-          "iso": "2026-12-12",
-          "time": "17:00",
-          "competition": "ALEVÍ OR 5",
-          "home": "MOLLET HC A",
-          "away": "HOQUEI CASAL ESPLUGA B",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-12",
-          "time": "17:00",
-          "competition": "BCN PB-INICIACIO 2",
-          "home": "CPI SANT IGNASI B",
-          "away": "CE ARENYS DE MUNT",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-12",
-          "time": "17:00",
-          "competition": "FEM 13 OR",
-          "home": "CE ARENYS DE MUNT",
-          "away": "IGUALADA HC",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-12",
-          "time": "17:00",
-          "competition": "JÚNIOR PLATA 1",
-          "home": "TRANSLOP ALCAÑIZ CLUB PATIN",
-          "away": "CHP MARTORELL",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-12",
-          "time": "17:00",
-          "competition": "JÚNIOR PLATA 2",
-          "home": "UEH BARBERÀ B",
-          "away": "CP CONGRÉS B",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-12",
-          "time": "17:00",
-          "competition": "JUVENIL OR 6",
-          "home": "AHC ANDORRA",
-          "away": "IGUALADA HC A",
-          "leagueId": "4784",
-          "matchId": "151622"
-        },
-        {
-          "iso": "2026-12-12",
-          "time": "17:00",
-          "competition": "JUVENIL OR 6",
-          "home": "CP SANT CELONI B",
-          "away": "GEIEG A",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-12",
-          "time": "17:00",
-          "competition": "PREBENJAMÍ PLATA GIRONA",
-          "home": "CP CALDES A",
-          "away": "PÈTALS D’ART FDCASSANENC B",
-          "leagueId": "",
-          "matchId": ""
-        }
-      ]
-    },
     {
       "reason": "no_unique_fixture",
       "fecapa": {
@@ -355,15 +255,15 @@
   "stateRegistrationDetails": [
     {
       "iso": "2026-12-12",
-      "time": "16:45",
-      "competition": "OK LIGA PLATA SUR",
-      "home": "HCSJ",
-      "away": "SHA",
-      "homeScore": 4,
-      "awayScore": 1,
+      "time": "17:00",
+      "competition": "OK LIGA PLATA NORTE",
+      "home": "ACO",
+      "away": "REUS",
+      "homeScore": 1,
+      "awayScore": 5,
       "identityPending": []
     }
   ],
-  "legacyActes": 6843,
-  "resultsLast7Days": 450
+  "legacyActes": 6850,
+  "resultsLast7Days": 454
 }

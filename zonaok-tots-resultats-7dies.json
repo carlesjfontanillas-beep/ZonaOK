@@ -1,10 +1,10 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-12T17:18:57Z",
+  "publishedAt": "2026-12-12T17:22:31Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "resultats-7dies",
-  "agendaCount": 12241,
+  "agendaCount": 12242,
   "rows": [
     {
       "iso": "2026-12-05",
@@ -11976,9 +11976,9 @@
       },
       "finalDetectedAt": "2026-12-12T17:14:12Z",
       "scoreSource": "En directe",
-      "scoreUpdatedAt": "2026-12-12T17:14:12Z",
-      "directeUpdatedAt": "2026-12-12T17:14:12Z",
-      "lastDirecteAt": "2026-12-12T17:14:12Z"
+      "scoreUpdatedAt": "2026-12-12T17:22:30Z",
+      "directeUpdatedAt": "2026-12-12T17:22:30Z",
+      "lastDirecteAt": "2026-12-12T17:22:30Z"
     },
     {
       "iso": "2026-12-12",
@@ -12093,6 +12093,61 @@
     {
       "iso": "2026-12-12",
       "time": "17:00",
+      "competition": "JUVENIL OR 6",
+      "home": "CP SANT CELONI B",
+      "away": "GEIEG A",
+      "venue": "MUNICIPAL D ESPORTS SANT CELONI",
+      "homeLogo": "",
+      "awayLogo": "",
+      "matchId": "",
+      "leagueId": "",
+      "actaUrl": "",
+      "status": "FINAL",
+      "round": "",
+      "homeScore": 8,
+      "awayScore": 8,
+      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "scoreUpdatedAt": "2026-12-12T17:22:30Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-12T17:22:30Z",
+      "lastAgendaAt": "2026-11-27T06:12:13Z",
+      "finalDetectedAt": "2026-12-12T17:22:30Z",
+      "lastDirecteAt": "2026-12-12T17:22:30Z"
+    },
+    {
+      "iso": "2026-12-12",
+      "time": "17:00",
+      "competition": "OK LIGA PLATA NORTE",
+      "home": "ACO",
+      "away": "REUS",
+      "homeLogo": "",
+      "awayLogo": "",
+      "round": "JORNADA 10",
+      "venue": "",
+      "leagueId": "",
+      "matchId": "",
+      "homeScore": 1,
+      "awayScore": 5,
+      "status": "FINAL",
+      "actaUrl": "",
+      "stateFixtureSource": "FECAPA:En directe (competició estatal fora de l’Agenda)",
+      "stateIdentityCandidates": {
+        "home": [
+          "ACORDES"
+        ],
+        "away": [
+          "REUS DEPORTIU BRASILIA"
+        ]
+      },
+      "finalDetectedAt": "2026-12-12T17:22:30Z",
+      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-12T17:22:30Z",
+      "directeUpdatedAt": "2026-12-12T17:22:30Z",
+      "lastDirecteAt": "2026-12-12T17:22:30Z"
+    },
+    {
+      "iso": "2026-12-12",
+      "time": "17:00",
       "competition": "PREBENJAMÍ PLATA GIRONA",
       "home": "CP CALDES A",
       "away": "PÈTALS D’ART FDCASSANENC B",
@@ -12125,6 +12180,36 @@
     {
       "iso": "2026-12-12",
       "time": "17:15",
+      "competition": "BENJAMÍ OR GIRONA",
+      "home": "CH FIGUERES",
+      "away": "GIRONA CLUB HOQUEI A",
+      "venue": "PAVELLÓ ESPORTIU RAFEL MORA",
+      "homeLogo": "",
+      "awayLogo": "",
+      "matchId": "",
+      "leagueId": "",
+      "actaUrl": "",
+      "status": "FINAL",
+      "round": "",
+      "homeScore": 1,
+      "awayScore": 7,
+      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "scoreUpdatedAt": "2026-12-12T17:22:30Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-12T17:22:30Z",
+      "lastAgendaAt": "2026-12-05T07:32:05Z",
+      "agendaScheduleChange": {
+        "previousIso": "2026-12-12",
+        "previousTime": "18:00",
+        "capturedAt": "2026-12-05T07:32:05Z",
+        "proof": "unique-season-pair"
+      },
+      "finalDetectedAt": "2026-12-12T17:22:30Z",
+      "lastDirecteAt": "2026-12-12T17:22:30Z"
+    },
+    {
+      "iso": "2026-12-12",
+      "time": "17:15",
       "competition": "FEM 11 PLATA",
       "home": "HOQUEI CLARET",
       "away": "ROTOTANK BIGUES I RIELLS",
@@ -12147,6 +12232,30 @@
       "lastDirecteAt": "2026-12-12T17:14:12Z",
       "actaState": "available",
       "actaCheckedAt": "2026-12-12T17:17:03.936004+00:00"
+    },
+    {
+      "iso": "2026-12-12",
+      "time": "17:30",
+      "competition": "BCN BENJAMÍ PLATA 4",
+      "home": "CP TARADELL",
+      "away": "MARTINELIA MANLLEU B",
+      "venue": "PAVELLÓ D ESPORTS EL PUJOLÓ",
+      "homeLogo": "",
+      "awayLogo": "",
+      "matchId": "",
+      "leagueId": "",
+      "actaUrl": "",
+      "status": "FINAL",
+      "round": "",
+      "homeScore": 4,
+      "awayScore": 3,
+      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "scoreUpdatedAt": "2026-12-12T17:22:30Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-12T17:22:30Z",
+      "lastAgendaAt": "2026-11-27T06:12:13Z",
+      "finalDetectedAt": "2026-12-12T17:22:30Z",
+      "lastDirecteAt": "2026-12-12T17:22:30Z"
     }
   ]
 }
