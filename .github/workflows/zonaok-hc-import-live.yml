@@ -88,9 +88,12 @@ jobs:
       - name: Preparar els lectors FECAPA una vegada per bloc
         if: steps.window.outputs.run == 'true' && env.MODE != 'plan'
         run: |
-          # Always verify browser dependencies on the fresh hosted runner.
-          # Playwright only downloads missing browser revisions.
-          python -m playwright install --with-deps webkit chromium
+          # Use cached binaries only after an actual offline launch succeeds.
+          if ! timeout 30s python scripts/zonaok_browser_smoke.py webkit chromium; then
+            echo "Browser preflight requires installation; using safe fallback."
+            python -m playwright install --with-deps webkit chromium
+            timeout 30s python scripts/zonaok_browser_smoke.py webkit chromium
+          fi
       - name: Importar HC directament, validar i publicar
         if: steps.window.outputs.run == 'true'
         run: |
