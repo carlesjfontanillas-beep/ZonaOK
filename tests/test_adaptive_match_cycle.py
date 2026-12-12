@@ -34,7 +34,8 @@ class AdaptiveCycle(unittest.TestCase):
                                        (21, 0, (True, False)),
                                        (22, 59, (True, False)), (23, 0, (False, False))]:
             self.assertEqual(cycle.hc_capture_due([ordinary], local(day, hour, minute)), expected)
-        self.assertEqual(cycle.hc_capture_due([nacional], local(day, 19)), (True, True))
+        self.assertEqual(cycle.hc_capture_due([nacional], local(day, 19, 44)), (False, False))
+        self.assertEqual(cycle.hc_capture_due([nacional], local(day, 19, 45)), (True, True))
         self.assertEqual(cycle.hc_capture_due([dict(nacional, status="AJORNAT")], local(day, 20)), (False, False))
         self.assertEqual(cycle.hc_capture_due([dict(ordinary, status="FINAL", homeScore=2, awayScore=1)], local(day, 21)), (False, False))
 
