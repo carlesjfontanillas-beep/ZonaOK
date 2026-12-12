@@ -128,7 +128,7 @@ def hc_capture_due(fixtures, now):
         if FINAL.search(status) and all(type(row.get(k)) is int for k in ("homeScore", "awayScore")):
             continue
         if hc_incident_fixture(row):
-            due = -timedelta(hours=1) <= elapsed and now < tracking_deadline(row, row, interval, now)
+            due = -timedelta(minutes=15) <= elapsed and now < tracking_deadline(row, row, interval, now)
             scoreboard |= due
             incidents |= due
         else:
