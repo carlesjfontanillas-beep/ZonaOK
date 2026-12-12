@@ -414,6 +414,9 @@ def launch(name, *, followup=False):
         if any(run["status"] in ACTIVE for run in runs(WORKFLOWS[other][0])):
             print(f"{workflow}: l'altre carril HE està actiu; es conserva el torn", flush=True)
             return
+    if name == "ws_data" and any(run["status"] in ACTIVE for run in runs(WORKFLOWS["ws"][0])):
+        print(f"{workflow}: WS Live actiu; es conserva el torn de dades", flush=True)
+        return
     dispatch(workflow, inputs)
 
 
