@@ -507928,6 +507928,225 @@
         }
       },
       "statsRevision": 4
+    },
+    "4813|158194": {
+      "status": "verified",
+      "fingerprint": "[2,3,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4813&vista=calendar&partido=158194\"]",
+      "checkedAt": "2026-12-12T12:36:58.359271+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "2",
+            "away": "3"
+          },
+          "FALTES": {
+            "home": "5",
+            "away": "2"
+          },
+          "TARGETES BLAVES": {
+            "home": "1",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 5,
+          "away": 2
+        },
+        "header": {
+          "competition": "BCN PREBENJAMI OR 3",
+          "season": "2026/2027",
+          "venue": "CLUB ESPORTIU NOIA",
+          "dateTime": "12/12/2026 - 12:30",
+          "round": "JORNADA 11",
+          "referee1": "INGLES LORENZO, JAN"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "DASCA MONSERRAT, JORDI"
+            },
+            {
+              "role": "Delegat",
+              "name": "NACHE DACHS, LLUIS"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "SOLER MAS, MIQUEL"
+            },
+            {
+              "role": "Delegat",
+              "name": "AMOROS PUIGMAL, JAUME"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "2-3",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4803|157243": {
+      "status": "verified",
+      "fingerprint": "[1,2,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4803&vista=calendar&partido=157243\"]",
+      "checkedAt": "2026-12-12T12:36:50.338054+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "1",
+            "away": "2"
+          },
+          "FALTES": {
+            "home": "9",
+            "away": "12"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 9,
+          "away": 12
+        },
+        "header": {
+          "competition": "FEM 15 PLATA",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ D ESPORTS LA JONQUERA",
+          "dateTime": "12/12/2026 - 12:15",
+          "round": "JORNADA 11",
+          "referee1": "FAIG SALELLAS, JORDI"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "ARCHE SUÑER, GEMMA"
+            },
+            {
+              "role": "Delegat",
+              "name": "FIGUERAS MASIAS, JORDI"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "SOLE PRATS, JUAN"
+            },
+            {
+              "role": "Delegat",
+              "name": "GARRIDO MORENO, EVA MARÍA"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "1-2",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4804|158518": {
+      "status": "verified",
+      "fingerprint": "[3,0,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4804&vista=calendar&partido=158518\"]",
+      "checkedAt": "2026-12-12T12:36:50.343231+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "3",
+            "away": "0"
+          },
+          "FALTES": {
+            "home": "7",
+            "away": "6"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 7,
+          "away": 6
+        },
+        "header": {
+          "competition": "FEM 13 OR",
+          "season": "2026/2027",
+          "venue": "PISTA LA BOINA CERDANYOLA",
+          "dateTime": "12/12/2026 - 12:15",
+          "round": "JORNADA 10",
+          "referee1": "TIÓ LÓPEZ, FERRAN"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "JIMENO TORRES, QUIMA"
+            },
+            {
+              "role": "Delegat",
+              "name": "CHAVES CALDERERO, VANESSA"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "ROCABRUNA VILARDELL, JOAQUIM"
+            },
+            {
+              "role": "Delegat",
+              "name": "RUZ ALCARAZ, RUBEN"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "3-0",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
     }
   }
 }

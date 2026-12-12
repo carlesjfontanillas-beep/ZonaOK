@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-12T12:34:34Z",
+  "updatedAt": "2026-12-12T12:38:51Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-11T08:25:10Z",
@@ -166490,20 +166490,22 @@
       "venue": "PISTA LA BOINA CERDANYOLA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "158518",
+      "leagueId": "4804",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4804&vista=calendar&partido=158518",
       "status": "FINAL",
       "round": "",
       "homeScore": 3,
       "awayScore": 0,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-12T12:34:33Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-12T12:36:50.343231+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-12T12:34:33Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-12T12:34:33Z",
-      "lastDirecteAt": "2026-12-12T12:34:33Z"
+      "lastDirecteAt": "2026-12-12T12:34:33Z",
+      "actaCheckedAt": "2026-12-12T12:36:50.343231+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-12-12",
@@ -166514,16 +166516,16 @@
       "venue": "PAVELLÓ D ESPORTS LA JONQUERA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "157243",
+      "leagueId": "4803",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4803&vista=calendar&partido=157243",
       "status": "FINAL",
       "round": "",
       "homeScore": 1,
       "awayScore": 2,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-12T12:34:33Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-12T12:36:50.338054+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-12T12:34:33Z",
       "lastAgendaAt": "2026-12-05T07:32:05Z",
       "agendaScheduleChange": {
@@ -166533,7 +166535,9 @@
         "proof": "unique-season-pair"
       },
       "finalDetectedAt": "2026-12-12T12:34:33Z",
-      "lastDirecteAt": "2026-12-12T12:34:33Z"
+      "lastDirecteAt": "2026-12-12T12:34:33Z",
+      "actaCheckedAt": "2026-12-12T12:36:50.338054+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-12-12",
@@ -166774,20 +166778,22 @@
       "venue": "CLUB ESPORTIU NOIA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "158194",
+      "leagueId": "4813",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4813&vista=calendar&partido=158194",
       "status": "FINAL",
       "round": "",
       "homeScore": 2,
       "awayScore": 3,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-12T12:34:33Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-12T12:36:58.359271+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-12T12:34:33Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-12T12:34:33Z",
-      "lastDirecteAt": "2026-12-12T12:34:33Z"
+      "lastDirecteAt": "2026-12-12T12:34:33Z",
+      "actaCheckedAt": "2026-12-12T12:36:58.359271+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-12-12",
@@ -288852,8 +288858,8 @@
   "stats": {
     "total": 12251,
     "withScores": 6800,
-    "withActaLinks": 6711,
-    "verifiedActes": 6617
+    "withActaLinks": 6714,
+    "verifiedActes": 6620
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
