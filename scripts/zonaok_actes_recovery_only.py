@@ -357,7 +357,7 @@ async def acts(doc,root,control):
                                     -int(x[1]["iso"].replace("-","")),x[0]))[:40]
     audit_keys={k for k,_ in audit_pending}
     report={"selected":len(plan),"attempted":0,"verified":0,"pending":0,"reasons":{},"reusedVerified":promoted,"matchDiagnostics":{}}
-    previous_audits={k:copy.deepcopy(matches[k]) for k,_ in plan if k in (audit_keys|review_keys) and k in matches and matches[k].get("status")=="verified"}
+    previous_audits={k:copy.deepcopy(matches[k]) for k,_ in plan if k in (audit_keys|review_keys|periodic_keys) and k in matches and matches[k].get("status")=="verified"}
     await run_matches(master,matches,plan,time.monotonic()+(4*60 if WINDOW_NAME=="live" else int(os.environ.get("ZONAOK_ACTES_BUDGET_SECONDS","120"))),report,workers=2 if WINDOW_NAME=="live" else 1)
     control.setdefault("matchDiagnostics",{}).update(report["matchDiagnostics"])
     for k,diagnostic in report["matchDiagnostics"].items():
@@ -370,7 +370,7 @@ async def acts(doc,root,control):
         if k in matches and str(matches[k].get("checkedAt",""))>=clock.isoformat()[:19]:
             attempts[k]=matches[k]["checkedAt"]
         if verified(k,r) and k in byid:promote(k)
-        if k in (audit_keys|review_keys) and matches.get(k,{}).get("checkedAt") and str(matches[k]["checkedAt"])>=clock.isoformat()[:19]:
+        if k in (audit_keys|review_keys|periodic_keys) and matches.get(k,{}).get("checkedAt") and str(matches[k]["checkedAt"])>=clock.isoformat()[:19]:
             audits[k]=int(audits.get(k,0))+1
             if k in previous_audits and not verified(k,r):
                 matches[k]=previous_audits[k]
