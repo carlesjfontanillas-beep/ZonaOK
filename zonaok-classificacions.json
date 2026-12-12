@@ -1,14 +1,14 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-12T19:58:26.514592+00:00",
+  "capturedAt": "2026-12-12T20:05:16.073283+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
       "category": "NACIONAL CATALANA MASCULINA",
       "competition": "NACIONAL CATALANA MASCULINA",
       "leagueId": "4774",
-      "capturedAt": "2026-12-12T19:58:26.514592+00:00",
-      "standingsAt": "2026-12-12T19:58:26.514592+00:00",
+      "capturedAt": "2026-12-12T20:05:16.073283+00:00",
+      "standingsAt": "2026-12-12T20:05:16.073283+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4774&vista=clasificaciones",
       "standings": [
         {
@@ -39,20 +39,20 @@
           "team": "HOQUEI CLUB RIPOLL",
           "teamId": "11588",
           "teamLogo": "/fecapa/images/logos_clubes/319_4.png",
-          "played": "11",
+          "played": "12",
           "points": "27",
-          "gf": "44",
-          "ga": "25",
-          "difference": "19",
+          "gf": "45",
+          "ga": "27",
+          "difference": "18",
           "stats": {
             "PTS": "27",
-            "PJ": "11",
+            "PJ": "12",
             "PG": "9",
             "PE": "0",
-            "PP": "2",
-            "GF": "44",
-            "GC": "25",
-            "DIF": "19"
+            "PP": "3",
+            "GF": "45",
+            "GC": "27",
+            "DIF": "18"
           },
           "shortTeam": "HCR",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -128,6 +128,29 @@
         },
         {
           "pos": "6",
+          "team": "CLUB PATÍ VOLTREGÀ - MASIES",
+          "teamId": "12467",
+          "teamLogo": "/fecapa/images/logos_clubes/304.png",
+          "played": "12",
+          "points": "19",
+          "gf": "32",
+          "ga": "31",
+          "difference": "1",
+          "stats": {
+            "PTS": "19",
+            "PJ": "12",
+            "PG": "6",
+            "PE": "1",
+            "PP": "5",
+            "GF": "32",
+            "GC": "31",
+            "DIF": "1"
+          },
+          "shortTeam": "CPV",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "7",
           "team": "HOQUEI CLUB CASTELLAR",
           "teamId": "12477",
           "teamLogo": "/fecapa/images/logos_clubes/241_2.png",
@@ -150,7 +173,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "7",
+          "pos": "8",
           "team": "BARÇA",
           "teamId": "11169",
           "teamLogo": "/fecapa/images/logos_clubes/234.png",
@@ -170,29 +193,6 @@
             "DIF": "9"
           },
           "shortTeam": "BAR",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "8",
-          "team": "CLUB PATÍ VOLTREGÀ - MASIES",
-          "teamId": "12467",
-          "teamLogo": "/fecapa/images/logos_clubes/304.png",
-          "played": "11",
-          "points": "16",
-          "gf": "30",
-          "ga": "30",
-          "difference": "0",
-          "stats": {
-            "PTS": "16",
-            "PJ": "11",
-            "PG": "5",
-            "PE": "1",
-            "PP": "5",
-            "GF": "30",
-            "GC": "30",
-            "DIF": "0"
-          },
-          "shortTeam": "CPV",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -39295,6 +39295,12 @@
     {
       "leagueId": "4774",
       "group": "NACIONAL CATALANA MASCULINA",
+      "team": "CLUB PATÍ VOLTREGÀ - MASIES",
+      "shortTeam": "CPV"
+    },
+    {
+      "leagueId": "4774",
+      "group": "NACIONAL CATALANA MASCULINA",
       "team": "HOQUEI CLUB CASTELLAR",
       "shortTeam": "HCC"
     },
@@ -39303,12 +39309,6 @@
       "group": "NACIONAL CATALANA MASCULINA",
       "team": "BARÇA",
       "shortTeam": "BAR"
-    },
-    {
-      "leagueId": "4774",
-      "group": "NACIONAL CATALANA MASCULINA",
-      "team": "CLUB PATÍ VOLTREGÀ - MASIES",
-      "shortTeam": "CPV"
     },
     {
       "leagueId": "4774",
