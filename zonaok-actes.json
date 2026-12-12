@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-12T17:18:57Z",
+  "generatedAt": "2026-12-12T17:27:09Z",
   "source": "FECAPA-PLAYWRIGHT",
   "fixtures": [
     {
@@ -61636,6 +61636,15 @@
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151622"
     },
     {
+      "league": "4784",
+      "id": "151621",
+      "iso": "2026-12-12",
+      "time": "17:00",
+      "home": "CP SANT CELONI B",
+      "away": "GEIEG A",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151621"
+    },
+    {
       "league": "4825",
       "id": "161893",
       "iso": "2026-12-12",
@@ -61645,6 +61654,15 @@
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4825&vista=calendar&partido=161893"
     },
     {
+      "league": "4822",
+      "id": "163016",
+      "iso": "2026-12-12",
+      "time": "17:15",
+      "home": "CH FIGUERES",
+      "away": "GIRONA CLUB HOQUEI A",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4822&vista=calendar&partido=163016"
+    },
+    {
       "league": "4807",
       "id": "159761",
       "iso": "2026-12-12",
@@ -61652,6 +61670,15 @@
       "home": "HOQUEI CLARET",
       "away": "ROTOTANK BIGUES I RIELLS",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4807&vista=calendar&partido=159761"
+    },
+    {
+      "league": "4811",
+      "id": "155474",
+      "iso": "2026-12-12",
+      "time": "17:30",
+      "home": "CP TARADELL",
+      "away": "MARTINELIA MANLLEU B",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4811&vista=calendar&partido=155474"
     }
   ]
 }
