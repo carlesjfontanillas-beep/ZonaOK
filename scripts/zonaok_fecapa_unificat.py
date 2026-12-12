@@ -1850,7 +1850,7 @@ def merge_unified(packet,previous,mode):
             if not just_finished(old,timestamp) and score_tuple(old)==score_tuple(r):
                 counts['unchanged']+=1;continue
         if mode=='directe' and r.get('calendarFallback'):
-            if score_tuple(old) or base_fixture_key(old)!=base_fixture_key(r) or not base_category(old.get('competition')) or not score_tuple(r) or any(clean(old.get(k)) and clean(old.get(k))!=clean(r.get(k)) for k in ('leagueId','matchId')):
+            if score_tuple(old) or base_fixture_key(old)!=base_fixture_key(r) or not score_tuple(r) or any(clean(old.get(k)) and clean(old.get(k))!=clean(r.get(k)) for k in ('leagueId','matchId')):
                 counts['unchanged']+=1;continue
         # A confirmed official acta cannot be overwritten by agenda or live scores.
         if old.get("scoreSource")=="FECAPA:acta_oficial" and old.get("actaState")=="available" and score_tuple(old):
