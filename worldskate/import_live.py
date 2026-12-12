@@ -59,11 +59,12 @@ async def sidebar_ids(context, league, agenda):
 
     page = await context.new_page()
     try:
-        response = await page.goto(official_url(league, "calendar"),
-                                   wait_until="domcontentloaded", timeout=25000)
+        from bootstrap import BASE
+        response = await page.goto(BASE,
+                                   wait_until="domcontentloaded", timeout=20000)
         if response is None or response.status >= 400:
             return {}
-        guard(page, league)
+        await page.wait_for_selector("#sidgad-seccion-partidos .sidgad-partido-fila", timeout=10000)
         data = await page.evaluate(JS_DIRECTE, "")
         if data.get("errors"):
             return {}
@@ -80,7 +81,8 @@ async def sidebar_ids(context, league, agenda):
             if teams(a)==teams(b):
                 return True
             return all(crest(a.get(side+"Logo")) and crest(a.get(side+"Logo"))==crest(b.get(side+"Logo")) for side in ("home","away"))
-        rows = [r for r in data["rows"] if str(r.get("leagueId") or league) == league
+        from push_production import COMPETITIONS
+        rows = [r for r in data["rows"] if incident_norm(r.get("competition","")) == incident_norm(COMPETITIONS[league]) and str(r.get("leagueId") or league) == league
                 and str(r.get("matchId", "")).isdigit()]
         matches = {}
         for fixture in agenda:
@@ -112,6 +114,7 @@ async def sidebar_ids(context, league, agenda):
                   away: e.querySelector('.sidgad-visitante .sidgad-equipo-nombre')?.textContent?.trim() || '',
                   homeLogo: e.querySelector('.sidgad-local img')?.src || '',
                   awayLogo: e.querySelector('.sidgad-visitante img')?.src || '',
+                  competition: [...(e.closest('.sidgad-liga-grupo')?.querySelector('.sidgad-liga-header-separador')?.childNodes || [])].filter(n=>n.nodeType===3).map(n=>n.textContent).join(' ').trim(),
                   date: e.querySelector('.sidgad-local .sidgad-equipo-sub')?.textContent?.trim() || ''
                 })""")
                 dt = re.fullmatch(r"(\d{1,2})/(\d{1,2})\s+(\d{1,2}):([0-5]\d)", evidence["date"])
@@ -119,7 +122,7 @@ async def sidebar_ids(context, league, agenda):
                     continue
                 evidence["iso"] = f"{2026 if int(dt[2])>=7 else 2027}-{int(dt[2]):02d}-{int(dt[1]):02d}"
                 evidence["time"] = f"{int(dt[3]):02d}:{dt[4]}"
-                if same_fixture(evidence, fixture) and sum(same_fixture(evidence,f) for f in agenda)==1:
+                if incident_norm(evidence["competition"]) == incident_norm(COMPETITIONS[league]) and same_fixture(evidence, fixture) and sum(same_fixture(evidence,f) for f in agenda)==1:
                     candidates.append(item)
             if len(candidates)!=1:
                 continue
@@ -146,7 +149,8 @@ async def sidebar_ids(context, league, agenda):
             except Exception as exc:
                 print("WS sidebar click",league,type(exc).__name__,flush=True)
             finally:
-                await page.goto(official_url(league,"calendar"),wait_until="domcontentloaded",timeout=12000)
+                await page.goto(BASE,wait_until="domcontentloaded",timeout=12000)
+                await page.wait_for_selector("#sidgad-seccion-partidos .sidgad-partido-fila",timeout=8000)
         return matches
     finally:
         await page.close()
@@ -235,7 +239,7 @@ async def run(refresh=False, recovery=False):
                 rows = [dict(r, federation="WS") for r in data["rows"]]
                 if any(exact(r) in active and not r.get("matchId") for r in rows):
                     try:
-                        recovered = await asyncio.wait_for(sidebar_ids(context, league, rows), timeout=28)
+                        recovered = await asyncio.wait_for(sidebar_ids(context, league, [r for r in rows if exact(r) in active]), timeout=65)
                         rows = [dict(r, matchId=recovered.get(exact(r), "")) if not r.get("matchId")
                                 else r for r in rows]
                     except Exception as exc:
