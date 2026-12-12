@@ -6,7 +6,7 @@ on:
     - cron: '*/5 * * * *'
   push:
     branches: [main]
-    paths: ['.github/workflows/zonaok-push-events.yml', 'scripts/zonaok_push_transport.py', 'scripts/zonaok_push_outbox.py', 'scripts/zonaok_push_direct.py', 'tests/test_push_transport.py', 'tests/test_push_outbox.py', 'scripts/zonaok_push_incidents_transport.py', 'tests/test_push_incidents_transport.py']
+    paths: ['.github/workflows/zonaok-push-events.yml', 'scripts/zonaok_push_transport.py', 'scripts/zonaok_push_outbox.py', 'scripts/zonaok_push_direct.py', 'tests/test_push_transport.py', 'tests/test_push_outbox.py', 'scripts/zonaok_push_incidents_transport.py', 'tests/test_push_incidents_transport.py', 'tests/test_push_ws.py', 'worldskate/push_production.py']
   workflow_dispatch:
     inputs:
       test_scenario:
