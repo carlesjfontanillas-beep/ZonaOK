@@ -1,7 +1,7 @@
 {
   "source": "WSE",
   "federation": "WS",
-  "capturedAt": "2026-12-12T21:30:46.477437+00:00",
+  "capturedAt": "2026-12-12T22:37:08.286263+00:00",
   "rows": [
     {
       "iso": "2026-11-26",
@@ -1091,6 +1091,38 @@
       "scoreUpdatedAt": "2026-12-12T21:30:46.477437+00:00",
       "homeFouls": 9,
       "awayFouls": 9
+    },
+    {
+      "iso": "2026-12-12",
+      "time": "21:00",
+      "home": "SL BENFICA",
+      "away": "ORKLA BIGUES I RIELLS",
+      "competition": "",
+      "leagueId": "342",
+      "matchId": "3540",
+      "round": "",
+      "officialDate": "2026-12-12",
+      "officialTime": "21:00",
+      "rawDate": "12/12/2026",
+      "rawTime": "21:00",
+      "dateProvisional": false,
+      "timeProvisional": false,
+      "scheduleConfirmed": true,
+      "scheduleIssue": null,
+      "homeScore": 5,
+      "awayScore": 4,
+      "actaUrl": "https://www.wse.sidgad.com/?liga=342&vista=calendar&partido=3540",
+      "status": "FINAL",
+      "videoUrl": "https://www.youtube.com/watch?v=YGezsiHRMqY",
+      "homeLogo": "https://sidgad.cloud/worldskate/images//logos_clubes/5_2.png",
+      "awayLogo": "https://sidgad.cloud/worldskate/images//logos_clubes/169.png",
+      "venue": "",
+      "federation": "WS",
+      "videoFallbackUrl": "https://www.youtube.com/@WSERinkHockey/videos?view=2&sort=dd&live_view=502&shelf_id=2",
+      "scoreSource": "WSE",
+      "scoreUpdatedAt": "2026-12-12T22:37:08.286263+00:00",
+      "homeFouls": 10,
+      "awayFouls": 6
     }
   ],
   "capturedByLeague": {
