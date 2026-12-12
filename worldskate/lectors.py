@@ -145,6 +145,18 @@ JS_CALENDAR = r"""(league) => {
       (meta.leagueId&&linkedLeagues.size===1&&!linkedLeagues.has(meta.leagueId));
     const leagueId=conflict?'':(meta.leagueId||linked||scopedLeague);
     const matchId=!conflict&&matchIds.length===1?matchIds[0]:'';
+    const previewUrls=new Set();
+    for(const a of node.querySelectorAll('a[href],[data-url],[data-href]')){
+      for(const field of ['href','data-url','data-href']){
+        try{
+          const u=new URL(a.getAttribute(field)||'',document.baseURI);
+          const p=u.searchParams.get('previa'),l=u.searchParams.get('liga');
+          if(u.protocol==='https:'&&/^(?:www\.)?wse\.sidgad\.com$/i.test(u.hostname)&&
+             /^\d{1,10}$/.test(p||'')&&(!l||l===leagueId))previewUrls.add(u.href);
+        }catch(_){}
+      }
+    }
+    const previewUrl=previewUrls.size===1?[...previewUrls][0]:'';
     const actaUrls=new Set();
     if(leagueId&&matchId)for(const a of node.querySelectorAll('a[href]')){
       try{const u=new URL(a.getAttribute('href'),document.baseURI);
@@ -158,7 +170,7 @@ JS_CALENDAR = r"""(league) => {
     const competition=phase||T(document.querySelector('.sidgad-calendario-fase'))||T(document.querySelector('h1,h2'))||'';
     const status=T(node.querySelector('.sidgad-status-tag'));
     rows.push({iso:date,time,home,away,competition,leagueId,matchId,round,officialDate:officialDate||null,officialTime:officialTime||null,rawDate,rawTime,dateProvisional,timeProvisional,scheduleConfirmed,scheduleIssue,
-      homeScore:sc[0],awayScore:sc[1],actaUrl,status,videoUrl:videoFromFixture(node),
+      homeScore:sc[0],awayScore:sc[1],actaUrl,previewUrl,status,videoUrl:videoFromFixture(node),
       homeLogo,awayLogo,venue:T(node.querySelector('.sidgad-col-pista'))});
   }
   // Compatibilitat amb calendaris de format antic, només quan no hi ha
@@ -241,7 +253,7 @@ JS_DIRECTE = r"""(territory) => {
     const header=el.closest('.sidgad-liga-grupo')?.querySelector('.sidgad-liga-header-separador');
     const competition=C([...header?.childNodes||[]].filter(n=>n.nodeType===3).map(n=>n.textContent).join(' '))||T(header);
     let matchId='',leagueId='',actaUrl='';
-    const ids=new Set(),leagues=new Set(),urls=new Set();
+    const ids=new Set(),leagues=new Set(),urls=new Set(),previews=new Set();
     for(const node of [el,...el.querySelectorAll('[data-match-id],[data-idp],[data-partido-id],[data-id-partido],[data-liga],[data-league-id],[data-partido],[data-partit-id],[onclick],a[href]')]){
       const ds=node.dataset||{};
       for(const v of [ds.matchId,ds.idp,ds.partidoId,ds.idPartido,ds.partido,ds.partitId])if(/^\d{1,10}$/.test(v||''))ids.add(String(v));
@@ -251,7 +263,8 @@ JS_DIRECTE = r"""(territory) => {
         const m=raw.match(/(?:[?&](?:partido|idp)=|(?:worldskate)_gr_)(\d{1,10})(?:\b|_)/i);
         if(m)ids.add(m[1]);
         try{const u=new URL(raw,location.href);if(u.protocol!=='https:'||!/^(?:www\.)?wse\.sidgad\.com$/i.test(u.hostname))continue;
-          const lid=u.searchParams.get('liga'),mid=u.searchParams.get('partido');
+          const lid=u.searchParams.get('liga'),mid=u.searchParams.get('partido'),pre=u.searchParams.get('previa');
+          if(/^\d{1,10}$/.test(pre||''))previews.add(u.href);
           if(/^\d{3,6}$/.test(lid||''))leagues.add(lid);
           if(/^\d{1,10}$/.test(mid||'')){ids.add(mid);urls.add(u.href);}
         }catch(_){}
@@ -269,7 +282,7 @@ JS_DIRECTE = r"""(territory) => {
     const status=suspended||(/^(PERIODE [12]|PERIODO [12]|DESCANS|DESCANSO)$/.test(N(liveState))?'EN JOC':(tag||liveState));
     rows.push({iso,time:dt[3].padStart(2,'0')+':'+dt[4],competition,home,away,
       homeScore:sm?+sm[1]:null,awayScore:sm?+sm[2]:null,
-      homeLogo:logo(h),awayLogo:logo(a),matchId,leagueId,actaUrl,venue:'',videoUrl:videoFromFixture(el),
+      homeLogo:logo(h),awayLogo:logo(a),matchId,leagueId,actaUrl,previewUrl:previews.size===1?[...previews][0]:'',venue:'',videoUrl:videoFromFixture(el),
       round:T(a?.querySelector('.sidgad-equipo-sub')),status:status});
   }
   return {rows,counts:{examined,invalid,exported:rows.length,territoryMatched},errors,seasonText,headers:[...headers].slice(0,40),scoreFormats:[...scoreFormats]};
