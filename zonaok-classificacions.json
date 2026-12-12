@@ -1,14 +1,14 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-12T19:51:21.523793+00:00",
+  "capturedAt": "2026-12-12T19:58:26.514592+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
       "category": "NACIONAL CATALANA MASCULINA",
       "competition": "NACIONAL CATALANA MASCULINA",
       "leagueId": "4774",
-      "capturedAt": "2026-12-10T22:42:35.883917+00:00",
-      "standingsAt": "2026-12-10T22:42:35.883917+00:00",
+      "capturedAt": "2026-12-12T19:58:26.514592+00:00",
+      "standingsAt": "2026-12-12T19:58:26.514592+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4774&vista=clasificaciones",
       "standings": [
         {
@@ -59,6 +59,29 @@
         },
         {
           "pos": "3",
+          "team": "UEH BARBERÀ",
+          "teamId": "11561",
+          "teamLogo": "/fecapa/images/logos_clubes/233.png",
+          "played": "12",
+          "points": "27",
+          "gf": "50",
+          "ga": "34",
+          "difference": "16",
+          "stats": {
+            "PTS": "27",
+            "PJ": "12",
+            "PG": "9",
+            "PE": "0",
+            "PP": "3",
+            "GF": "50",
+            "GC": "34",
+            "DIF": "16"
+          },
+          "shortTeam": "UEHB",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "4",
           "team": "CH CALDES RECAM LÀSER",
           "teamId": "11973",
           "teamLogo": "/fecapa/images/logos_clubes/237.png",
@@ -81,53 +104,53 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "4",
-          "team": "UEH BARBERÀ",
-          "teamId": "11561",
-          "teamLogo": "/fecapa/images/logos_clubes/233.png",
-          "played": "11",
-          "points": "24",
-          "gf": "42",
-          "ga": "29",
-          "difference": "13",
+          "pos": "5",
+          "team": "CE ARENYS DE MUNT SOLARTRADEX",
+          "teamId": "11244",
+          "teamLogo": "/fecapa/images/logos_clubes/232_1.png",
+          "played": "12",
+          "points": "19",
+          "gf": "45",
+          "ga": "41",
+          "difference": "4",
           "stats": {
-            "PTS": "24",
-            "PJ": "11",
-            "PG": "8",
-            "PE": "0",
-            "PP": "3",
-            "GF": "42",
-            "GC": "29",
-            "DIF": "13"
+            "PTS": "19",
+            "PJ": "12",
+            "PG": "6",
+            "PE": "1",
+            "PP": "5",
+            "GF": "45",
+            "GC": "41",
+            "DIF": "4"
           },
-          "shortTeam": "UEHB",
+          "shortTeam": "ADM",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "5",
+          "pos": "6",
           "team": "HOQUEI CLUB CASTELLAR",
           "teamId": "12477",
           "teamLogo": "/fecapa/images/logos_clubes/241_2.png",
-          "played": "11",
+          "played": "12",
           "points": "17",
           "gf": "34",
-          "ga": "26",
-          "difference": "8",
+          "ga": "28",
+          "difference": "6",
           "stats": {
             "PTS": "17",
-            "PJ": "11",
+            "PJ": "12",
             "PG": "5",
             "PE": "2",
-            "PP": "4",
+            "PP": "5",
             "GF": "34",
-            "GC": "26",
-            "DIF": "8"
+            "GC": "28",
+            "DIF": "6"
           },
           "shortTeam": "HCC",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "6",
+          "pos": "7",
           "team": "BARÇA",
           "teamId": "11169",
           "teamLogo": "/fecapa/images/logos_clubes/234.png",
@@ -150,7 +173,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "7",
+          "pos": "8",
           "team": "CLUB PATÍ VOLTREGÀ - MASIES",
           "teamId": "12467",
           "teamLogo": "/fecapa/images/logos_clubes/304.png",
@@ -173,47 +196,24 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "8",
-          "team": "CE ARENYS DE MUNT SOLARTRADEX",
-          "teamId": "11244",
-          "teamLogo": "/fecapa/images/logos_clubes/232_1.png",
-          "played": "11",
-          "points": "16",
-          "gf": "43",
-          "ga": "41",
-          "difference": "2",
-          "stats": {
-            "PTS": "16",
-            "PJ": "11",
-            "PG": "5",
-            "PE": "1",
-            "PP": "5",
-            "GF": "43",
-            "GC": "41",
-            "DIF": "2"
-          },
-          "shortTeam": "ADM",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
           "pos": "9",
           "team": "CLUB HOQUEI CADÍ",
           "teamId": "11630",
           "teamLogo": "/fecapa/images/logos_clubes/337_2.png",
-          "played": "11",
+          "played": "12",
           "points": "14",
-          "gf": "32",
-          "ga": "46",
-          "difference": "-14",
+          "gf": "37",
+          "ga": "54",
+          "difference": "-17",
           "stats": {
             "PTS": "14",
-            "PJ": "11",
+            "PJ": "12",
             "PG": "4",
             "PE": "2",
-            "PP": "5",
-            "GF": "32",
-            "GC": "46",
-            "DIF": "-14"
+            "PP": "6",
+            "GF": "37",
+            "GC": "54",
+            "DIF": "-17"
           },
           "shortTeam": "CADÍ",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -11013,8 +11013,8 @@
       "category": "JUVENIL",
       "competition": "JUVENIL PLATA",
       "leagueId": "4785",
-      "capturedAt": "2026-12-12T19:13:29.363539+00:00",
-      "standingsAt": "2026-12-12T19:13:29.363539+00:00",
+      "capturedAt": "2026-12-12T19:58:26.514592+00:00",
+      "standingsAt": "2026-12-12T19:58:26.514592+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=clasificaciones",
       "standings": [
         {
@@ -11065,6 +11065,29 @@
         },
         {
           "pos": "3",
+          "team": "MARTINELIA MANLLEU B",
+          "teamId": "11298",
+          "teamLogo": "/fecapa/images/logos_clubes/259.png",
+          "played": "11",
+          "points": "22",
+          "gf": "35",
+          "ga": "27",
+          "difference": "8",
+          "stats": {
+            "PTS": "22",
+            "PJ": "11",
+            "PG": "7",
+            "PE": "1",
+            "PP": "3",
+            "GF": "35",
+            "GC": "27",
+            "DIF": "8"
+          },
+          "shortTeam": "CPMB",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "4",
           "team": "CP BLANES B",
           "teamId": "11182",
           "teamLogo": "/fecapa/images/logos_clubes/517_1.png",
@@ -11087,7 +11110,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "4",
+          "pos": "5",
           "team": "CH MATARÓ B",
           "teamId": "11873",
           "teamLogo": "/fecapa/images/logos_clubes/263.PNG",
@@ -11110,46 +11133,23 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "5",
-          "team": "MARTINELIA MANLLEU B",
-          "teamId": "11298",
-          "teamLogo": "/fecapa/images/logos_clubes/259.png",
-          "played": "10",
-          "points": "21",
-          "gf": "33",
-          "ga": "25",
-          "difference": "8",
-          "stats": {
-            "PTS": "21",
-            "PJ": "10",
-            "PG": "7",
-            "PE": "0",
-            "PP": "3",
-            "GF": "33",
-            "GC": "25",
-            "DIF": "8"
-          },
-          "shortTeam": "CPMB",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
           "pos": "6",
           "team": "OXFORD HC SALT",
           "teamId": "11512",
           "teamLogo": "/fecapa/images/logos_clubes/318_1.png",
-          "played": "9",
-          "points": "16",
-          "gf": "39",
-          "ga": "28",
+          "played": "10",
+          "points": "17",
+          "gf": "41",
+          "ga": "30",
           "difference": "11",
           "stats": {
-            "PTS": "16",
-            "PJ": "9",
+            "PTS": "17",
+            "PJ": "10",
             "PG": "5",
-            "PE": "1",
+            "PE": "2",
             "PP": "3",
-            "GF": "39",
-            "GC": "28",
+            "GF": "41",
+            "GC": "30",
             "DIF": "11"
           },
           "shortTeam": "HCSA",
@@ -39277,14 +39277,20 @@
     {
       "leagueId": "4774",
       "group": "NACIONAL CATALANA MASCULINA",
+      "team": "UEH BARBERÀ",
+      "shortTeam": "UEHB"
+    },
+    {
+      "leagueId": "4774",
+      "group": "NACIONAL CATALANA MASCULINA",
       "team": "CH CALDES RECAM LÀSER",
       "shortTeam": "CHC"
     },
     {
       "leagueId": "4774",
       "group": "NACIONAL CATALANA MASCULINA",
-      "team": "UEH BARBERÀ",
-      "shortTeam": "UEHB"
+      "team": "CE ARENYS DE MUNT SOLARTRADEX",
+      "shortTeam": "ADM"
     },
     {
       "leagueId": "4774",
@@ -39303,12 +39309,6 @@
       "group": "NACIONAL CATALANA MASCULINA",
       "team": "CLUB PATÍ VOLTREGÀ - MASIES",
       "shortTeam": "CPV"
-    },
-    {
-      "leagueId": "4774",
-      "group": "NACIONAL CATALANA MASCULINA",
-      "team": "CE ARENYS DE MUNT SOLARTRADEX",
-      "shortTeam": "ADM"
     },
     {
       "leagueId": "4774",
@@ -41989,6 +41989,12 @@
     {
       "leagueId": "4785",
       "group": "JUVENIL PLATA 4",
+      "team": "MARTINELIA MANLLEU B",
+      "shortTeam": "CPMB"
+    },
+    {
+      "leagueId": "4785",
+      "group": "JUVENIL PLATA 4",
       "team": "CP BLANES B",
       "shortTeam": "PBAB"
     },
@@ -41997,12 +42003,6 @@
       "group": "JUVENIL PLATA 4",
       "team": "CH MATARÓ B",
       "shortTeam": "CHMB"
-    },
-    {
-      "leagueId": "4785",
-      "group": "JUVENIL PLATA 4",
-      "team": "MARTINELIA MANLLEU B",
-      "shortTeam": "CPMB"
     },
     {
       "leagueId": "4785",
