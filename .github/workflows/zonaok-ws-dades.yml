@@ -72,7 +72,8 @@ jobs:
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          blocks='1 2'; limit=5; bulk=0
+          blocks='1 2'; limit=5; bulk=0; topic=all
+          if [ '${{ steps.mode.outputs.live }}' = true ]; then topic=actes; fi
           if [ '${{ steps.mode.outputs.live }}' = true ]; then blocks='1'; limit=2; fi
           if [ '${{ steps.mode.outputs.live }}' != true ] && [ "$(TZ=Europe/Madrid date +%F)" = '2026-12-12' ] && PYTHONPATH=worldskate python -c 'from initial_queue import read, discover, pending_tasks; raise SystemExit(0 if any(t["league"]=="342" for t in pending_tasks(read("auto-estat"),discover())) else 1)'; then
             blocks="$(seq 1 14)"; limit=8; bulk=1
@@ -80,7 +81,7 @@ jobs:
           for block in $blocks; do
             if [ "$bulk" = 1 ] && ! PYTHONPATH=worldskate python -c 'from initial_queue import read, discover, pending_tasks; raise SystemExit(0 if any(t["league"]=="342" for t in pending_tasks(read("auto-estat"),discover())) else 1)'; then break; fi
             git pull --rebase origin main
-            python worldskate/initial_queue.py --limit "$limit"
+            python worldskate/initial_queue.py --limit "$limit" --topic "$topic"
             python worldskate/crest_index.py
             git add ws/
             if ! git diff --cached --quiet; then
