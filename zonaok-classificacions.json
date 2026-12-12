@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-12T13:18:23.523387+00:00",
+  "capturedAt": "2026-12-12T13:25:04.276376+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -6980,8 +6980,8 @@
       "category": "JÚNIOR",
       "competition": "JÚNIOR OR",
       "leagueId": "4782",
-      "capturedAt": "2026-12-12T13:05:00.144295+00:00",
-      "standingsAt": "2026-12-12T13:05:00.144295+00:00",
+      "capturedAt": "2026-12-12T13:25:04.276376+00:00",
+      "standingsAt": "2026-12-12T13:25:04.276376+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=clasificaciones",
       "standings": [
         {
@@ -7010,54 +7010,78 @@
         },
         {
           "pos": "2",
-          "team": "CP VILANOVA A",
-          "teamId": "11480",
-          "teamLogo": "/fecapa/images/logos_clubes/302.png",
-          "played": "10",
-          "points": "18",
-          "gf": "65",
-          "ga": "34",
-          "difference": "31",
-          "stats": {
-            "PTS": "18",
-            "PJ": "10",
-            "PG": "6",
-            "PE": "0",
-            "PP": "4",
-            "GF": "65",
-            "GC": "34",
-            "DIF": "31",
-            "SAN": "0"
-          },
-          "shortTeam": "PVAA",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "3",
           "team": "GEIEG",
           "teamId": "11447",
           "teamLogo": "/fecapa/images/logos_clubes/311.png",
-          "played": "9",
-          "points": "18",
-          "gf": "46",
-          "ga": "23",
-          "difference": "23",
+          "played": "10",
+          "points": "21",
+          "gf": "54",
+          "ga": "24",
+          "difference": "30",
           "stats": {
-            "PTS": "18",
-            "PJ": "9",
-            "PG": "6",
+            "PTS": "21",
+            "PJ": "10",
+            "PG": "7",
             "PE": "0",
             "PP": "3",
-            "GF": "46",
-            "GC": "23",
-            "DIF": "23",
+            "GF": "54",
+            "GC": "24",
+            "DIF": "30",
             "SAN": "0"
           },
           "shortTeam": "GEG",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
+          "pos": "3",
+          "team": "CP VILANOVA A",
+          "teamId": "11480",
+          "teamLogo": "/fecapa/images/logos_clubes/302.png",
+          "played": "11",
+          "points": "18",
+          "gf": "66",
+          "ga": "42",
+          "difference": "24",
+          "stats": {
+            "PTS": "18",
+            "PJ": "11",
+            "PG": "6",
+            "PE": "0",
+            "PP": "5",
+            "GF": "66",
+            "GC": "42",
+            "DIF": "24",
+            "SAN": "0"
+          },
+          "shortTeam": "PVAA",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
           "pos": "4",
+          "team": "CP RIUDOMS B",
+          "teamId": "12556",
+          "teamLogo": "/fecapa/images/logos_clubes/330_4.png",
+          "played": "10",
+          "points": "16",
+          "gf": "50",
+          "ga": "38",
+          "difference": "12",
+          "stats": {
+            "PTS": "16",
+            "PJ": "10",
+            "PG": "5",
+            "PE": "1",
+            "PP": "4",
+            "GF": "50",
+            "GC": "38",
+            "DIF": "12",
+            "SAN": "0"
+          },
+          "shortTeam": "PR B",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "5",
           "team": "CP RIUDEBITLLES",
           "teamId": "11426",
           "teamLogo": "/fecapa/images/logos_clubes/279.png",
@@ -7081,48 +7105,24 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "5",
-          "team": "CP RIUDOMS B",
-          "teamId": "12556",
-          "teamLogo": "/fecapa/images/logos_clubes/330_4.png",
-          "played": "9",
-          "points": "13",
-          "gf": "44",
-          "ga": "34",
-          "difference": "10",
-          "stats": {
-            "PTS": "13",
-            "PJ": "9",
-            "PG": "4",
-            "PE": "1",
-            "PP": "4",
-            "GF": "44",
-            "GC": "34",
-            "DIF": "10",
-            "SAN": "0"
-          },
-          "shortTeam": "PR B",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
           "pos": "6",
           "team": "HOQUEI CLUB ALPICAT",
           "teamId": "12048",
           "teamLogo": "/fecapa/images/logos_clubes/333.png",
-          "played": "10",
+          "played": "11",
           "points": "7",
-          "gf": "28",
-          "ga": "43",
-          "difference": "-15",
+          "gf": "32",
+          "ga": "49",
+          "difference": "-17",
           "stats": {
             "PTS": "7",
-            "PJ": "10",
+            "PJ": "11",
             "PG": "2",
             "PE": "1",
-            "PP": "7",
-            "GF": "28",
-            "GC": "43",
-            "DIF": "-15",
+            "PP": "8",
+            "GF": "32",
+            "GC": "49",
+            "DIF": "-17",
             "SAN": "0"
           },
           "shortTeam": "HCA",
@@ -9961,8 +9961,8 @@
       "category": "JUVENIL",
       "competition": "JUVENIL PLATA",
       "leagueId": "4785",
-      "capturedAt": "2026-12-12T13:18:23.523387+00:00",
-      "standingsAt": "2026-12-12T13:18:23.523387+00:00",
+      "capturedAt": "2026-12-12T13:25:04.276376+00:00",
+      "standingsAt": "2026-12-12T13:25:04.276376+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=clasificaciones",
       "standings": [
         {
@@ -13531,8 +13531,8 @@
       "competition": "INFANTIL PLATA",
       "leagueId": "4787",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4787&vista=clasificaciones",
-      "capturedAt": "2026-12-12T09:49:11.798114+00:00",
-      "standingsAt": "2026-12-12T09:49:11.798114+00:00",
+      "capturedAt": "2026-12-12T13:25:04.276376+00:00",
+      "standingsAt": "2026-12-12T13:25:04.276376+00:00",
       "standings": [
         {
           "pos": "1",
@@ -13582,6 +13582,29 @@
         },
         {
           "pos": "3",
+          "team": "CLUB PATÍ VOLTREGÀ D",
+          "teamId": "12507",
+          "teamLogo": "/fecapa/images/logos_clubes/304.png",
+          "played": "10",
+          "points": "22",
+          "gf": "43",
+          "ga": "25",
+          "difference": "18",
+          "stats": {
+            "PTS": "22",
+            "PJ": "10",
+            "PG": "7",
+            "PE": "1",
+            "PP": "2",
+            "GF": "43",
+            "GC": "25",
+            "DIF": "18"
+          },
+          "shortTeam": "CPVD",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "4",
           "team": "CP RODA",
           "teamId": "12394",
           "teamLogo": "/fecapa/images/logos_clubes/280.png",
@@ -13601,29 +13624,6 @@
             "DIF": "19"
           },
           "shortTeam": "CPR",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "4",
-          "team": "CLUB PATÍ VOLTREGÀ D",
-          "teamId": "12507",
-          "teamLogo": "/fecapa/images/logos_clubes/304.png",
-          "played": "9",
-          "points": "19",
-          "gf": "40",
-          "ga": "23",
-          "difference": "17",
-          "stats": {
-            "PTS": "19",
-            "PJ": "9",
-            "PG": "6",
-            "PE": "1",
-            "PP": "2",
-            "GF": "40",
-            "GC": "23",
-            "DIF": "17"
-          },
-          "shortTeam": "CPVD",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -13792,20 +13792,20 @@
           "team": "CH OLOT C",
           "teamId": "11854",
           "teamLogo": "/fecapa/images/logos_clubes/315.png",
-          "played": "9",
+          "played": "10",
           "points": "3",
-          "gf": "29",
-          "ga": "92",
-          "difference": "-63",
+          "gf": "31",
+          "ga": "95",
+          "difference": "-64",
           "stats": {
             "PTS": "3",
-            "PJ": "9",
+            "PJ": "10",
             "PG": "1",
             "PE": "0",
-            "PP": "8",
-            "GF": "29",
-            "GC": "92",
-            "DIF": "-63"
+            "PP": "9",
+            "GF": "31",
+            "GC": "95",
+            "DIF": "-64"
           },
           "shortTeam": "HOCC",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -40986,26 +40986,26 @@
     {
       "leagueId": "4782",
       "group": "JÚNIOR OR 5",
-      "team": "CP VILANOVA A",
-      "shortTeam": "PVAA"
-    },
-    {
-      "leagueId": "4782",
-      "group": "JÚNIOR OR 5",
       "team": "GEIEG",
       "shortTeam": "GEG"
     },
     {
       "leagueId": "4782",
       "group": "JÚNIOR OR 5",
-      "team": "CP RIUDEBITLLES",
-      "shortTeam": "CPR"
+      "team": "CP VILANOVA A",
+      "shortTeam": "PVAA"
     },
     {
       "leagueId": "4782",
       "group": "JÚNIOR OR 5",
       "team": "CP RIUDOMS B",
       "shortTeam": "PR B"
+    },
+    {
+      "leagueId": "4782",
+      "group": "JÚNIOR OR 5",
+      "team": "CP RIUDEBITLLES",
+      "shortTeam": "CPR"
     },
     {
       "leagueId": "4782",
@@ -42606,14 +42606,14 @@
     {
       "leagueId": "4787",
       "group": "INFANTIL PLATA 2",
-      "team": "CP RODA",
-      "shortTeam": "CPR"
+      "team": "CLUB PATÍ VOLTREGÀ D",
+      "shortTeam": "CPVD"
     },
     {
       "leagueId": "4787",
       "group": "INFANTIL PLATA 2",
-      "team": "CLUB PATÍ VOLTREGÀ D",
-      "shortTeam": "CPVD"
+      "team": "CP RODA",
+      "shortTeam": "CPR"
     },
     {
       "leagueId": "4787",
