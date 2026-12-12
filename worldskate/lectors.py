@@ -47,12 +47,14 @@ JS_CALENDAR = r"""(league) => {
   const clubLogo=side=>{
     const src=side?.querySelector('img[src]')?.getAttribute('src')||'';
     try{const u=new URL(src,location.href);return u.protocol==='https:'&&u.hostname==='sidgad.cloud'&&
-      /^\/(?:worldskate)\/images\/logos_clubes\/[a-z0-9][a-z0-9_-]*\.(?:png|gif|jpe?g|webp|svg)$/i.test(u.pathname)?u.href:'';}catch(_){return '';}
+      /^\/(?:worldskate)\/images\/logos_clubes\/[a-z0-9][a-z0-9_-]*\.(?:png|gif|jpe?g|webp|svg)$/i.test(u.pathname.replace(/\/{2,}/g,'/'))?u.href:'';}catch(_){return '';}
   };
   // Only an explicit, unique OK Liga TV player URL within this fixture.
   const videoFromFixture=el=>{
     const urls=new Set();
     for(const node of [el,...el.querySelectorAll('*')]){
+      const videoId=C(node.getAttribute?.('data-video-url'));
+      if(C(node.getAttribute?.('data-video-type')).toLowerCase()==='youtube' && /^[A-Za-z0-9_-]{11}$/.test(videoId))urls.add('https://www.youtube.com/watch?v='+videoId);
       for(const attr of node.attributes||[]){
         for(const m of attr.value.matchAll(/https:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?[^"' <>\s]+|(?:live|embed)\/[A-Za-z0-9_-]{11})|youtu\.be\/[A-Za-z0-9_-]{11})/gi)){
           try{
@@ -90,7 +92,7 @@ JS_CALENDAR = r"""(league) => {
     const homeSide=node.querySelector('.sidgad-col-equipo-home');
     const awaySide=node.querySelector('.sidgad-col-equipo-away');
     const home=T(homeSide), away=T(awaySide);
-    const homeLogo=clubLogo(homeSide), awayLogo=clubLogo(awaySide);
+    const homeLogo=clubLogo(node.querySelector('.sidgad-col-logo-home'))||clubLogo(homeSide), awayLogo=clubLogo(node.querySelector('.sidgad-col-logo-away'))||clubLogo(awaySide);
     const rawDate=T(node.querySelector('.sidgad-col-dia')),rawTime=T(node.querySelector('.sidgad-col-hora'));
     const officialDate=parsed(rawDate),officialTime=clock(rawTime);
     const empty=v=>!v||/^(?:[-–—]+|PENDIENTE|PENDENT|POR CONFIRMAR|A CONFIRMAR)$/i.test(v);
@@ -191,11 +193,13 @@ JS_DIRECTE = r"""(territory) => {
   const m=seasonText.match(/(20\d{2})\s*[\/-]\s*(20\d{2})/);
   if(!root)return {rows:[],errors:['No apareix la secció En directe'],seasonText};
   if(!m||m[1]!=='2026'||m[2]!=='2027')return {rows:[],errors:['Temporada no verificada: '+seasonText],seasonText};
-  const logo=side=>{const src=side?.querySelector('img[src]')?.getAttribute('src')||'';try{const u=new URL(src,location.href);return u.protocol==='https:'&&u.hostname==='sidgad.cloud'&&/^\/(?:worldskate)\/images\/logos_clubes\/[a-z0-9][a-z0-9_-]*\.(?:png|gif|jpe?g|webp|svg)$/i.test(u.pathname)?u.href:'';}catch(_){return '';}};
+  const logo=side=>{const src=side?.querySelector('img[src]')?.getAttribute('src')||'';try{const u=new URL(src,location.href);return u.protocol==='https:'&&u.hostname==='sidgad.cloud'&&/^\/(?:worldskate)\/images\/logos_clubes\/[a-z0-9][a-z0-9_-]*\.(?:png|gif|jpe?g|webp|svg)$/i.test(u.pathname.replace(/\/{2,}/g,'/'))?u.href:'';}catch(_){return '';}};
   // Only an explicit, unique OK Liga TV player URL within this fixture.
   const videoFromFixture=el=>{
     const urls=new Set();
     for(const node of [el,...el.querySelectorAll('*')]){
+      const videoId=C(node.getAttribute?.('data-video-url'));
+      if(C(node.getAttribute?.('data-video-type')).toLowerCase()==='youtube' && /^[A-Za-z0-9_-]{11}$/.test(videoId))urls.add('https://www.youtube.com/watch?v='+videoId);
       for(const attr of node.attributes||[]){
         for(const m of attr.value.matchAll(/https:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?[^"' <>\s]+|(?:live|embed)\/[A-Za-z0-9_-]{11})|youtu\.be\/[A-Za-z0-9_-]{11})/gi)){
           try{
