@@ -29,6 +29,9 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             scripts/zonaok_match_cycle.py
+            worldskate/bootstrap.py
+            worldskate/push_production.py
+            ws/agenda.json
             scripts/zonaok_live_finals.py
             rfep/auto_he_plan.py
             zonaok-classificacions.json

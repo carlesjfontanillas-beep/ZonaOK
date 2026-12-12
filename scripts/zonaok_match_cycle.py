@@ -24,13 +24,14 @@ WORKFLOWS = {
     "push": ("zonaok-push-events.yml", {"test_scenario": "scheduled_now", "event_source": "directe", "match_cycle_only": "true"}, 12),
     "hc": ("zonaok-hc-import-live.yml", {"mode": "tick", "publish": "true", "match_cycle_only": "true"}, 22),
     "he": ("zonaok-he-auto.yml", {"mode": "directe", "match_cycle_only": "true"}, 22),
+    "ws": ("zonaok-ws-import-live.yml", {}, 7),
     "hc_data": ("zonaok-hc-data.yml", {}, 22),
     "he_data": ("zonaok-he-data.yml", {}, 22),
 }
 WAITING = {"queued", "pending", "requested", "waiting"}
 ACTIVE = WAITING | {"in_progress"}
 COORDINATOR = "zonaok-start-import-cycle.yml"
-CADENCE = {"push": 5, "hc": 10, "he": 10, "hc_data": 5, "he_data": 5}
+CADENCE = {"push": 5, "hc": 10, "he": 10, "hc_data": 5, "he_data": 5, "ws": 5}
 PAUSED_HE = {"3571", "3572", "3573"}
 FAILURES = {"failure", "timed_out", "startup_failure", "action_required"}
 
@@ -171,6 +172,20 @@ def sport_window(sport, now):
     return sport_phase(sport, now) == "live"
 
 
+def ws_window(now):
+    agenda = Path("ws/agenda.json")
+    if not agenda.is_file():
+        return False
+    try:
+        from sys import path as module_path
+        module_path.insert(0, "worldskate")
+        from push_production import read, window
+        return bool(window(read(agenda)["rows"], now))
+    except (ImportError, OSError, ValueError, KeyError) as error:
+        print(f"::warning::WS: finestra no verificable: {error}", flush=True)
+        return False
+
+
 def nocturn_worker_active(now):
     """Avoid a race with bounded nocturnal workers around the night window."""
     if not 1 <= now.astimezone(MADRID).hour < 7:
@@ -290,7 +305,7 @@ def launch(name, *, followup=False):
 def stale_targets(windows, now, primary=None):
     """Evaluate every lane on every wake; a missed cron must not lose a turn."""
     stale = []
-    for name in ("push", "hc", "he", "hc_data", "he_data"):
+    for name in ("push", "hc", "he", "hc_data", "he_data", "ws"):
         if not windows.get(name):
             continue
         workflow, _, _ = WORKFLOWS[name]
@@ -361,7 +376,8 @@ def import_published():
     source = os.environ.get("IMPORT_WORKFLOW", "")
     stamp = timestamp(os.environ.get("IMPORT_STARTED_AT"))
     prefix = {"ZonaOK - HC Import Live": "ZonaOK HC Import Live:",
-              "ZonaOK - HE Import Live": "HE: publish validated automatic refresh block"}.get(source)
+              "ZonaOK - HE Import Live": "HE: publish validated automatic refresh block",
+              "ZonaOK - WS Import Live": "WS: actualitzar el directe i les incidències oficials"}.get(source)
     if not prefix or not stamp:
         return False
     since = stamp.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -384,11 +400,12 @@ def heartbeat():
     Stop outside the match window; allow one queued successor.
     """
     now = datetime.now(timezone.utc)
-    if not any(sport_window(sport, now) for sport in ("hc", "he")):
+    if not any(sport_window(sport, now) for sport in ("hc", "he")) and not ws_window(now):
         print("Finestra tancada: el cicle no es reencadena", flush=True)
         return
     time.sleep(120)
-    if not any(sport_window(sport, datetime.now(timezone.utc)) for sport in ("hc", "he")):
+    now = datetime.now(timezone.utc)
+    if not any(sport_window(sport, now) for sport in ("hc", "he")) and not ws_window(now):
         return
     current = os.environ.get("GITHUB_RUN_ID")
     if not current:
@@ -444,7 +461,8 @@ def main():
         return
     # Push consumes only already validated published data and the agenda.
     # An RFEP capture hold must not suppress existing eligible notifications.
-    windows["push"] = not args.imports_only and (windows["hc"] or sport_phase("he", now) == "live")
+    windows["ws"] = ws_window(now)
+    windows["push"] = not args.imports_only and (windows["hc"] or sport_phase("he", now) == "live" or windows["ws"])
     windows["hc_data"] = False
     windows["he_data"] = False
     if not Path(".github/zonaok-directe-only").exists():
