@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-12T20:32:17Z",
+  "updatedAt": "2026-12-12T20:35:23Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-11T08:25:10Z",
@@ -314,14 +314,14 @@
       "unresolvedCount": 17
     },
     "directe": {
-      "capturedAt": "2026-12-12T20:27:22Z",
-      "mergedAt": "2026-12-12T20:27:23Z",
+      "capturedAt": "2026-12-12T20:35:22Z",
+      "mergedAt": "2026-12-12T20:35:23Z",
       "new": 0,
-      "updated": 3,
-      "unmatched": 3,
+      "updated": 8,
+      "unmatched": 0,
       "ambiguousOrInvalid": 0,
-      "unchanged": 31,
-      "stateRegistered": 0
+      "unchanged": 27,
+      "stateRegistered": 3
     },
     "actes": {
       "capturedAt": "2026-11-27T06:07:13Z",
@@ -172363,15 +172363,17 @@
       "matchId": "",
       "leagueId": "",
       "actaUrl": "",
-      "status": "",
+      "status": "FINAL",
       "round": "",
-      "homeScore": null,
-      "awayScore": null,
+      "homeScore": 3,
+      "awayScore": 3,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "",
-      "scoreSource": "",
-      "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "scoreUpdatedAt": "2026-12-12T20:35:22Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-12T20:35:22Z",
+      "lastAgendaAt": "2026-11-27T06:12:13Z",
+      "finalDetectedAt": "2026-12-12T20:35:22Z",
+      "lastDirecteAt": "2026-12-12T20:35:22Z"
     },
     {
       "iso": "2026-12-12",
@@ -172513,15 +172515,17 @@
       "matchId": "",
       "leagueId": "",
       "actaUrl": "",
-      "status": "",
+      "status": "FINAL",
       "round": "",
-      "homeScore": null,
-      "awayScore": null,
+      "homeScore": 6,
+      "awayScore": 5,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "",
-      "scoreSource": "",
-      "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "scoreUpdatedAt": "2026-12-12T20:35:22Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-12T20:35:22Z",
+      "lastAgendaAt": "2026-11-27T06:12:13Z",
+      "finalDetectedAt": "2026-12-12T20:35:22Z",
+      "lastDirecteAt": "2026-12-12T20:35:22Z"
     },
     {
       "iso": "2026-12-12",
@@ -172557,15 +172561,17 @@
       "matchId": "",
       "leagueId": "",
       "actaUrl": "",
-      "status": "",
+      "status": "FINAL",
       "round": "",
-      "homeScore": null,
-      "awayScore": null,
+      "homeScore": 5,
+      "awayScore": 7,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "",
-      "scoreSource": "",
-      "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "scoreUpdatedAt": "2026-12-12T20:35:22Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-12T20:35:22Z",
+      "lastAgendaAt": "2026-11-27T06:12:13Z",
+      "finalDetectedAt": "2026-12-12T20:35:22Z",
+      "lastDirecteAt": "2026-12-12T20:35:22Z"
     },
     {
       "iso": "2026-12-12",
@@ -172579,16 +172585,110 @@
       "matchId": "",
       "leagueId": "",
       "actaUrl": "",
-      "status": "EN JOC",
+      "status": "FINAL",
       "round": "",
-      "homeScore": 1,
+      "homeScore": 2,
       "awayScore": 6,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-12T20:27:22Z",
+      "scoreUpdatedAt": "2026-12-12T20:35:22Z",
       "scoreSource": "En directe",
-      "directeUpdatedAt": "2026-12-12T20:27:22Z",
+      "directeUpdatedAt": "2026-12-12T20:35:22Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
-      "lastDirecteAt": "2026-12-12T20:27:22Z"
+      "lastDirecteAt": "2026-12-12T20:35:22Z",
+      "finalDetectedAt": "2026-12-12T20:35:22Z"
+    },
+    {
+      "iso": "2026-12-12",
+      "time": "20:00",
+      "competition": "OK LIGA PLATA NORTE",
+      "home": "CON",
+      "away": "CHVS",
+      "homeLogo": "",
+      "awayLogo": "",
+      "round": "JORNADA 10",
+      "venue": "",
+      "leagueId": "",
+      "matchId": "",
+      "homeScore": 1,
+      "awayScore": 2,
+      "status": "FINAL",
+      "actaUrl": "",
+      "stateFixtureSource": "FECAPA:En directe (competició estatal fora de l’Agenda)",
+      "stateIdentityCandidates": {
+        "home": [
+          "CP CONGRES LA SAGRERA ES MOU"
+        ],
+        "away": [
+          "CLUB HOQUEI VILA SECA"
+        ]
+      },
+      "finalDetectedAt": "2026-12-12T20:35:22Z",
+      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-12T20:35:22Z",
+      "directeUpdatedAt": "2026-12-12T20:35:22Z",
+      "lastDirecteAt": "2026-12-12T20:35:22Z"
+    },
+    {
+      "iso": "2026-12-12",
+      "time": "20:00",
+      "competition": "OK LIGA PLATA NORTE",
+      "home": "LUB",
+      "away": "BAR",
+      "homeLogo": "",
+      "awayLogo": "",
+      "round": "JORNADA 10",
+      "venue": "",
+      "leagueId": "",
+      "matchId": "",
+      "homeScore": 2,
+      "awayScore": 4,
+      "status": "FINAL",
+      "actaUrl": "",
+      "stateFixtureSource": "FECAPA:En directe (competició estatal fora de l’Agenda)",
+      "stateIdentityCandidates": {
+        "home": [
+          "CALVO ESCOLA LUBIANS"
+        ],
+        "away": [
+          "BARCA ATLETIC"
+        ]
+      },
+      "finalDetectedAt": "2026-12-12T20:35:22Z",
+      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-12T20:35:22Z",
+      "directeUpdatedAt": "2026-12-12T20:35:22Z",
+      "lastDirecteAt": "2026-12-12T20:35:22Z"
+    },
+    {
+      "iso": "2026-12-12",
+      "time": "20:00",
+      "competition": "OK LIGA PLATA SUR",
+      "home": "CPV",
+      "away": "IHC",
+      "homeLogo": "",
+      "awayLogo": "",
+      "round": "JORNADA 10",
+      "venue": "",
+      "leagueId": "",
+      "matchId": "",
+      "homeScore": 1,
+      "awayScore": 2,
+      "status": "FINAL",
+      "actaUrl": "",
+      "stateFixtureSource": "FECAPA:En directe (competició estatal fora de l’Agenda)",
+      "stateIdentityCandidates": {
+        "home": [
+          "AREA JURIDICA GLOBAL CP VILANO"
+        ],
+        "away": [
+          "SIMAR IGUALADA HC"
+        ]
+      },
+      "finalDetectedAt": "2026-12-12T20:35:22Z",
+      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-12T20:35:22Z",
+      "directeUpdatedAt": "2026-12-12T20:35:22Z",
+      "lastDirecteAt": "2026-12-12T20:35:22Z"
     },
     {
       "iso": "2026-12-12",
@@ -172626,14 +172726,14 @@
       "actaUrl": "",
       "status": "EN JOC",
       "round": "",
-      "homeScore": 1,
-      "awayScore": 0,
+      "homeScore": 2,
+      "awayScore": 1,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-12T20:27:22Z",
+      "scoreUpdatedAt": "2026-12-12T20:35:22Z",
       "scoreSource": "En directe",
-      "directeUpdatedAt": "2026-12-12T20:27:22Z",
+      "directeUpdatedAt": "2026-12-12T20:35:22Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
-      "lastDirecteAt": "2026-12-12T20:27:22Z"
+      "lastDirecteAt": "2026-12-12T20:35:22Z"
     },
     {
       "iso": "2026-12-12",
@@ -289764,8 +289864,8 @@
     }
   ],
   "stats": {
-    "total": 12246,
-    "withScores": 7019,
+    "total": 12249,
+    "withScores": 7025,
     "withActaLinks": 6925,
     "verifiedActes": 6828
   },

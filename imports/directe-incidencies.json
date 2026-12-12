@@ -1,205 +1,43 @@
 {
   "new": 0,
-  "updated": 3,
-  "unmatched": 3,
+  "updated": 8,
+  "unmatched": 0,
   "ambiguousOrInvalid": 0,
-  "unchanged": 31,
-  "unmatchedDetails": [
+  "unchanged": 27,
+  "unmatchedDetails": [],
+  "stateRegistered": 3,
+  "stateRegistrationDetails": [
     {
-      "reason": "no_unique_fixture",
-      "fecapa": {
-        "iso": "2026-12-12",
-        "time": "20:00",
-        "competition": "OK LIGA PLATA NORTE",
-        "home": "CON",
-        "away": "CHVS",
-        "homeScore": 1,
-        "awayScore": 2,
-        "homeLogo": "",
-        "awayLogo": "",
-        "leagueId": "",
-        "matchId": "",
-        "status": "PERIOD 2"
-      },
-      "sameTimeCandidates": [
-        {
-          "iso": "2026-12-12",
-          "time": "20:00",
-          "competition": "1ª CATALANA GRUP A",
-          "home": "CP SANT CELONI",
-          "away": "CLUB HOQUEI VILASSAR",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-12",
-          "time": "20:00",
-          "competition": "2ª CATALANA GRUP C",
-          "home": "CLUB HOQUEI SANTA PERPÈTUA",
-          "away": "HOQUEI BANYOLES",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-12",
-          "time": "20:00",
-          "competition": "3ª CATALANA GRUP B",
-          "home": "VICIO PHC SANT CUGAT",
-          "away": "CP CORBERA",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-12",
-          "time": "20:00",
-          "competition": "3ª CATALANA GRUP F",
-          "home": "INNOAESTHETICS HC SANT JUST B",
-          "away": "CLUB PATÍ BELL-LLOC B",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-12",
-          "time": "20:00",
-          "competition": "NACIONAL CATALANA MASCULINA",
-          "home": "GIRONA CLUB HOQUEI",
-          "away": "CAPELLADES",
-          "leagueId": "",
-          "matchId": ""
-        }
-      ]
+      "iso": "2026-12-12",
+      "time": "20:00",
+      "competition": "OK LIGA PLATA NORTE",
+      "home": "CON",
+      "away": "CHVS",
+      "homeScore": 1,
+      "awayScore": 2,
+      "identityPending": []
     },
     {
-      "reason": "no_unique_fixture",
-      "fecapa": {
-        "iso": "2026-12-12",
-        "time": "20:00",
-        "competition": "OK LIGA PLATA NORTE",
-        "home": "LUB",
-        "away": "BAR",
-        "homeScore": 2,
-        "awayScore": 4,
-        "homeLogo": "",
-        "awayLogo": "",
-        "leagueId": "",
-        "matchId": "",
-        "status": "PERIOD 2"
-      },
-      "sameTimeCandidates": [
-        {
-          "iso": "2026-12-12",
-          "time": "20:00",
-          "competition": "1ª CATALANA GRUP A",
-          "home": "CP SANT CELONI",
-          "away": "CLUB HOQUEI VILASSAR",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-12",
-          "time": "20:00",
-          "competition": "2ª CATALANA GRUP C",
-          "home": "CLUB HOQUEI SANTA PERPÈTUA",
-          "away": "HOQUEI BANYOLES",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-12",
-          "time": "20:00",
-          "competition": "3ª CATALANA GRUP B",
-          "home": "VICIO PHC SANT CUGAT",
-          "away": "CP CORBERA",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-12",
-          "time": "20:00",
-          "competition": "3ª CATALANA GRUP F",
-          "home": "INNOAESTHETICS HC SANT JUST B",
-          "away": "CLUB PATÍ BELL-LLOC B",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-12",
-          "time": "20:00",
-          "competition": "NACIONAL CATALANA MASCULINA",
-          "home": "GIRONA CLUB HOQUEI",
-          "away": "CAPELLADES",
-          "leagueId": "",
-          "matchId": ""
-        }
-      ]
+      "iso": "2026-12-12",
+      "time": "20:00",
+      "competition": "OK LIGA PLATA NORTE",
+      "home": "LUB",
+      "away": "BAR",
+      "homeScore": 2,
+      "awayScore": 4,
+      "identityPending": []
     },
     {
-      "reason": "no_unique_fixture",
-      "fecapa": {
-        "iso": "2026-12-12",
-        "time": "20:00",
-        "competition": "OK LIGA PLATA SUR",
-        "home": "CPV",
-        "away": "IHC",
-        "homeScore": 1,
-        "awayScore": 2,
-        "homeLogo": "",
-        "awayLogo": "",
-        "leagueId": "",
-        "matchId": "",
-        "status": "PERIOD 2"
-      },
-      "sameTimeCandidates": [
-        {
-          "iso": "2026-12-12",
-          "time": "20:00",
-          "competition": "1ª CATALANA GRUP A",
-          "home": "CP SANT CELONI",
-          "away": "CLUB HOQUEI VILASSAR",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-12",
-          "time": "20:00",
-          "competition": "2ª CATALANA GRUP C",
-          "home": "CLUB HOQUEI SANTA PERPÈTUA",
-          "away": "HOQUEI BANYOLES",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-12",
-          "time": "20:00",
-          "competition": "3ª CATALANA GRUP B",
-          "home": "VICIO PHC SANT CUGAT",
-          "away": "CP CORBERA",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-12",
-          "time": "20:00",
-          "competition": "3ª CATALANA GRUP F",
-          "home": "INNOAESTHETICS HC SANT JUST B",
-          "away": "CLUB PATÍ BELL-LLOC B",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-12",
-          "time": "20:00",
-          "competition": "NACIONAL CATALANA MASCULINA",
-          "home": "GIRONA CLUB HOQUEI",
-          "away": "CAPELLADES",
-          "leagueId": "",
-          "matchId": ""
-        }
-      ]
+      "iso": "2026-12-12",
+      "time": "20:00",
+      "competition": "OK LIGA PLATA SUR",
+      "home": "CPV",
+      "away": "IHC",
+      "homeScore": 1,
+      "awayScore": 2,
+      "identityPending": []
     }
   ],
-  "stateRegistered": 0,
-  "stateRegistrationDetails": [],
-  "legacyActes": 6924,
-  "resultsLast7Days": 531
+  "legacyActes": 6925,
+  "resultsLast7Days": 538
 }
