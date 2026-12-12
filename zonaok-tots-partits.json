@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-12T10:02:48Z",
+  "updatedAt": "2026-12-12T10:06:19Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-11T08:25:10Z",
@@ -164620,20 +164620,22 @@
       "venue": "COL·LEGI SANT IGNASI",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "154540",
+      "leagueId": "4810",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4810&vista=calendar&partido=154540",
       "status": "FINAL",
       "round": "",
       "homeScore": 10,
       "awayScore": 0,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-12T10:02:47Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-12T10:04:20.363186+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-12T10:02:47Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-12T10:02:47Z",
-      "lastDirecteAt": "2026-12-12T10:02:47Z"
+      "lastDirecteAt": "2026-12-12T10:02:47Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-12T10:04:20.363186+00:00"
     },
     {
       "iso": "2026-12-12",
@@ -164690,20 +164692,22 @@
       "venue": "POLIESPORTIU DE VILAFRANCA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "158083",
+      "leagueId": "4813",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4813&vista=calendar&partido=158083",
       "status": "FINAL",
       "round": "",
       "homeScore": 3,
       "awayScore": 2,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-12T10:02:47Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-12T10:04:20.368067+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-12T10:02:47Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-12T10:01:17Z",
-      "lastDirecteAt": "2026-12-12T10:02:47Z"
+      "lastDirecteAt": "2026-12-12T10:02:47Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-12T10:04:20.368067+00:00"
     },
     {
       "iso": "2026-12-12",
@@ -164887,20 +164891,22 @@
       "venue": "PISTA THORO",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "162754",
+      "leagueId": "4824",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4824&vista=calendar&partido=162754",
       "status": "FINAL",
       "round": "",
       "homeScore": 1,
       "awayScore": 3,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-12T10:02:47Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-12T10:05:13.352716+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-12T10:02:47Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-12T10:01:17Z",
-      "lastDirecteAt": "2026-12-12T10:02:47Z"
+      "lastDirecteAt": "2026-12-12T10:02:47Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-12T10:05:13.352716+00:00"
     },
     {
       "iso": "2026-12-12",
@@ -288585,8 +288591,8 @@
   "stats": {
     "total": 12251,
     "withScores": 6733,
-    "withActaLinks": 6646,
-    "verifiedActes": 6552
+    "withActaLinks": 6649,
+    "verifiedActes": 6555
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
