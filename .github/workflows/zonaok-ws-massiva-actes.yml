@@ -1,0 +1,23 @@
+name: "ZonaOK - WS Massiva - Actes i incidències"
+on:
+  workflow_dispatch:
+    inputs:
+      league:
+        description: "Competició WSE (all = les quatre lligues)"
+        required: true
+        default: "all"
+        type: choice
+        options:
+          - "all"
+          - "342"
+          - "339"
+          - "351"
+          - "352"
+permissions:
+  contents: write
+jobs:
+  massiva:
+    uses: ./.github/workflows/zonaok-ws-massiva-core.yml
+    with:
+      topic: "actes"
+      league: ${{ inputs.league }}
