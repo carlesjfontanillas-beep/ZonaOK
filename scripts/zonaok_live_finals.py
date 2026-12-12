@@ -53,6 +53,16 @@ def live_acta_eligible(r,now):
 def live_acta_pending(r,now):
     return live_acta_eligible(r,now) and r.get('actaState')!='available'
 
+def acta_retry_due(entry,now):
+    if entry.get('failures',0)<2:return True
+    last=stamp(entry.get('lastAttemptAt'))
+    return not last or now-last>=timedelta(hours=24)
+
+def acta_retry_record(previous,diagnostic,now):
+    if diagnostic.get('status')=='verified':return {}
+    return {'failures':previous.get('failures',0)+1,'lastAttemptAt':now.isoformat(),
+            'reason':diagnostic.get('reason','unverified'),'status':'pending-source'}
+
 def live_acta_priority(r,now,previous_attempt=''):
     # New finals first, then rotate pending work by oldest attempt.
     return (0 if just_finished(r,now) else 1,previous_attempt)
