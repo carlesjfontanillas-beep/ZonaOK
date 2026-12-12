@@ -1,7 +1,7 @@
 {
   "source": "WSE",
   "federation": "WS",
-  "capturedAt": "2026-12-11T15:05:33.123747+00:00",
+  "capturedAt": "2026-12-12T18:32:31.897733+00:00",
   "rows": [
     {
       "leagueId": "339",
@@ -11575,6 +11575,514 @@
           "side": "away",
           "teamName": "ECU ELY RHC",
           "captainBadge": false
+        }
+      ]
+    },
+    {
+      "leagueId": "351",
+      "matchId": "3445",
+      "source": "WSE",
+      "federation": "WS",
+      "capturedAt": "2026-12-12T18:32:31.897733+00:00",
+      "url": "https://www.wse.sidgad.com/?liga=351&vista=calendar&partido=3445",
+      "status": "partial",
+      "kind": "official-match-summary",
+      "home": "RC BIASCA",
+      "away": "HOCKEY SARZANA",
+      "homeScore": 1,
+      "awayScore": 4,
+      "players": [
+        {
+          "shirtNumber": 10,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "10",
+            "P": "P",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "goalkeeper",
+          "playerId": "2954",
+          "name": "FABIAN LEHNHERR",
+          "side": "home",
+          "teamName": "RC BIASCA",
+          "captainBadge": true
+        },
+        {
+          "shirtNumber": 71,
+          "stats": {
+            "yellowCards": 1
+          },
+          "rawFields": {
+            "Núm.": "71",
+            "P": "P",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "1",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "goalkeeper",
+          "playerId": "2891",
+          "name": "JACOPO RAVEGGI",
+          "side": "home",
+          "teamName": "RC BIASCA",
+          "captainBadge": true
+        },
+        {
+          "shirtNumber": 3,
+          "stats": {
+            "goals": 1
+          },
+          "rawFields": {
+            "Núm.": "3",
+            "P": "",
+            "5i": "",
+            "G": "1",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "7568",
+          "name": "IVAN RUGGIERO",
+          "side": "home",
+          "teamName": "RC BIASCA",
+          "captainBadge": true
+        },
+        {
+          "shirtNumber": 9,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "9",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "727",
+          "name": "TIMOTY DEVITTORI",
+          "side": "home",
+          "teamName": "RC BIASCA",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 20,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "20",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "7571",
+          "name": "ELIA GUARISCO",
+          "side": "home",
+          "teamName": "RC BIASCA",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 22,
+          "stats": {
+            "yellowCards": 1
+          },
+          "rawFields": {
+            "Núm.": "22",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "1",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "4679",
+          "name": "GIACOMO SCANAVIN",
+          "side": "home",
+          "teamName": "RC BIASCA",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 29,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "29",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "7569",
+          "name": "LEONARDO LOPREIATO",
+          "side": "home",
+          "teamName": "RC BIASCA",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 33,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "33",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "2950",
+          "name": "MATTIA BIGIOTTI",
+          "side": "home",
+          "teamName": "RC BIASCA",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 46,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "46",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "9778",
+          "name": "MATTEO PASTORE SILVA",
+          "side": "home",
+          "teamName": "RC BIASCA",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 73,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "73",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "591",
+          "name": "CAMILLO BOLL",
+          "side": "home",
+          "teamName": "RC BIASCA",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 10,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "10",
+            "P": "P",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "goalkeeper",
+          "playerId": "236",
+          "name": "SIMONE CORONA",
+          "side": "away",
+          "teamName": "HOCKEY SARZANA",
+          "captainBadge": true
+        },
+        {
+          "shirtNumber": 5,
+          "stats": {
+            "goals": 1
+          },
+          "rawFields": {
+            "Núm.": "5",
+            "P": "",
+            "5i": "",
+            "G": "1",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "5682",
+          "name": "SANTIAGO MANRIQUE ESQUIBEL",
+          "side": "away",
+          "teamName": "HOCKEY SARZANA",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 9,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "9",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "7288",
+          "name": "CARLO VANELLO",
+          "side": "away",
+          "teamName": "HOCKEY SARZANA",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 11,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "11",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "238",
+          "name": "DAVIDE BORSI",
+          "side": "away",
+          "teamName": "HOCKEY SARZANA",
+          "captainBadge": true
+        },
+        {
+          "shirtNumber": 17,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "17",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "2611",
+          "name": "XAVIER RUBIO CIVIT",
+          "side": "away",
+          "teamName": "HOCKEY SARZANA",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 46,
+          "stats": {
+            "goals": 2
+          },
+          "rawFields": {
+            "Núm.": "46",
+            "P": "",
+            "5i": "",
+            "G": "2",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "3682",
+          "name": "LORENZO ANGELETTI",
+          "side": "away",
+          "teamName": "HOCKEY SARZANA",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 54,
+          "stats": {
+            "goals": 1
+          },
+          "rawFields": {
+            "Núm.": "54",
+            "P": "",
+            "5i": "",
+            "G": "1",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "3476",
+          "name": "ANDREA FANTOZZI",
+          "side": "away",
+          "teamName": "HOCKEY SARZANA",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 77,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "77",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "3683",
+          "name": "ALESSIO LAVAGETTI",
+          "side": "away",
+          "teamName": "HOCKEY SARZANA",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 88,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "88",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "3678",
+          "name": "FRANCESCO DE RINALDIS",
+          "side": "away",
+          "teamName": "HOCKEY SARZANA",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 12,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "12",
+            "P": "P",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "goalkeeper",
+          "playerId": "9774",
+          "name": "FEDERICO PEDRONI",
+          "side": "away",
+          "teamName": "HOCKEY SARZANA",
+          "captainBadge": true
         }
       ]
     }
