@@ -1373,9 +1373,17 @@ def score_tuple(r):
     return a is not None and b is not None and all(isinstance(x,int) and not isinstance(x,bool) for x in (a,b))
 
 
+def fixture_team_key(value, competition):
+    """Explicit user-confirmed alias scoped to FEM11 Plata, not other teams."""
+    name=norm(value)
+    if norm(competition)=='FEM 11 PLATA' and name=='ESC IGUALADA FEMENI HCP':
+        return 'IGUALADA FEMENI HCP'
+    return name
+
+
 def same_fixture(a,b):
     return a.get('iso')==b.get('iso') and a.get('time')==b.get('time') and \
-        norm(a.get('home'))==norm(b.get('home')) and norm(a.get('away'))==norm(b.get('away')) and \
+        fixture_team_key(a.get('home'),a.get('competition'))==fixture_team_key(b.get('home'),b.get('competition')) and fixture_team_key(a.get('away'),a.get('competition'))==fixture_team_key(b.get('away'),b.get('competition')) and \
         (not a.get('competition') or not b.get('competition') or norm(a['competition'])==norm(b['competition']))
 
 

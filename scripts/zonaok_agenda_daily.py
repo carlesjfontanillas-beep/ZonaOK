@@ -7,6 +7,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 from zonaok_fecapa_unificat import (CANONICAL, SEASON, load_unified, norm, clean, score_tuple, check_iso, check_time, check_when, utc_now, write_compatibility, canonicalize, chromium_context)
 from zonaok_agenda_dates_review import capture
+from zonaok_fecapa_unificat import fixture_team_key
 from zonaok_fecapa_unificat import invalid_fixture_team, state_competition, state_team_key, state_team_names, validate_row, official_logo_id, build_club_alias_table, load_equivalence_catalog
 
 MADRID=ZoneInfo('Europe/Madrid')
@@ -16,7 +17,7 @@ FINAL=re.compile(r'\b(FINAL|FINALITZAT|FINALIZADO|ACABAT|ACABADO|FINISHED|FULL T
 def pair(r):
     comp=state_competition(r.get('competition'))
     if comp:return (comp,state_team_key(r.get('home'),comp),state_team_key(r.get('away'),comp))
-    return tuple(norm(r.get(k)) for k in ('competition','home','away'))
+    return (norm(r.get('competition')),fixture_team_key(r.get('home'),r.get('competition')),fixture_team_key(r.get('away'),r.get('competition')))
 def slot(r):return (r.get('iso'),r.get('time'))
 def key(r):return (*pair(r),*slot(r))
 def idpair(r):return tuple(clean(r.get(k)) for k in ('leagueId','matchId'))
