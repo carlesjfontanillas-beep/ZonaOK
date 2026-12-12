@@ -133,9 +133,12 @@ jobs:
       - name: Instal·lar Safari / WebKit només si hi ha feina autoritzada
         if: steps.gate.outputs.run == 'true'
         run: |
-          # Always verify browser dependencies on the fresh hosted runner.
-          # Playwright only downloads missing browser revisions.
-          python -m playwright install --with-deps webkit
+          # Use cached binaries only after an actual offline launch succeeds.
+          if ! timeout 30s python scripts/zonaok_browser_smoke.py webkit; then
+            echo "Browser preflight requires installation; using safe fallback."
+            python -m playwright install --with-deps webkit
+            timeout 30s python scripts/zonaok_browser_smoke.py webkit
+          fi
       - name: Executar bloc acotat i desar progrés
         id: capture
         if: steps.gate.outputs.run == 'true'
