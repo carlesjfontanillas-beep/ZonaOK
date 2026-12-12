@@ -12,6 +12,8 @@ FIELDS = {
     "zonaok-tots-partits.json": {"updatedAt"},
     "zonaok-tots-resultats-7dies.json": {"publishedAt"},
     "zonaok-actes.json": {"generatedAt"},
+    "esp/fitxes-calculades.json": {"capturedAt"},
+    "esp/estadistiques-calculades.json": {"capturedAt"},
 }
 
 

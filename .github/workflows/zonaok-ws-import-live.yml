@@ -9,16 +9,42 @@ on:
     paths: ['.github/workflows/zonaok-ws-import-live.yml', 'worldskate/import_live.py']
 permissions:
   contents: write
-concurrency:
-  group: zonaok-ws-import-live
-  cancel-in-progress: false
 jobs:
-  import-live:
+  preflight:
     if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      run: ${{ steps.window.outputs.run }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            worldskate
+            ws/agenda.json
+            ws/resultats.json
+            ws/directe.json
+            ws/incidencies-directe.json
+          sparse-checkout-cone-mode: false
+      - id: window
+        env:
+          REFRESH_AGENDA: ${{ github.event.schedule == '25 5 * * *' }}
+        run: |
+          if [ "$REFRESH_AGENDA" = true ]; then echo 'run=true' >> "$GITHUB_OUTPUT"
+          else python3 worldskate/push_production.py --gate >> "$GITHUB_OUTPUT"
+          fi
+  import-live:
+    needs: preflight
+    concurrency:
+      group: zonaok-ws-production
+      cancel-in-progress: false
+    if: github.ref == 'refs/heads/main' && needs.preflight.outputs.run == 'true'
     timeout-minutes: 7
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: main
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'

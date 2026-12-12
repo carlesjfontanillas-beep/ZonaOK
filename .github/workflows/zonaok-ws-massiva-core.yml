@@ -35,11 +35,25 @@ jobs:
           case "$WS_LEAGUE" in all|339|342|351|352) ;; *) exit 2 ;; esac
           python -m compileall -q worldskate
           python -m unittest discover -s worldskate -p 'test_*.py' -v
+      - name: Protect upcoming WS matches
+        id: guard
+        run: |
+          PYTHONPATH=worldskate python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          from datetime import datetime, timezone, timedelta
+          from pathlib import Path
+          from push_production import read, window
+          now=datetime.now(timezone.utc)
+          rows=read(Path('ws/agenda.json'))['rows']
+          active=any(window(rows,now+timedelta(minutes=m)) for m in range(0,151,5))
+          print('run='+str(not active).lower())
+          PY
       - name: Prepare official reader
+        if: steps.guard.outputs.run == 'true'
         run: |
           pip install 'playwright>=1.55,<2'
           python -m playwright install --with-deps webkit
       - name: Import selected topic
+        if: steps.guard.outputs.run == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -60,6 +74,7 @@ jobs:
             for block in $(seq 1 60); do
               if (( SECONDS > 7200 )); then echo '::warning::Bulk time budget reached; progress saved'; break; fi
               git pull --rebase origin main
+              if ! PYTHONPATH=worldskate python3 -c 'from datetime import datetime,timezone,timedelta; from pathlib import Path; from push_production import read,window; now=datetime.now(timezone.utc); rows=read(Path("ws/agenda.json"))["rows"]; raise SystemExit(1 if any(window(rows,now+timedelta(minutes=m)) for m in range(0,31,5)) else 0)'; then echo '::notice::WS live approaching; recovery checkpoint preserved'; break; fi
               remaining="$(python worldskate/initial_queue.py "${args[@]}" --check)"
               echo "WS MASSIVA $WS_TOPIC: $remaining eligible"
               if [[ "$remaining" = 0 ]]; then break; fi

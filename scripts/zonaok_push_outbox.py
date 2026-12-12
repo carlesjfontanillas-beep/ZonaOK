@@ -409,10 +409,14 @@ def drain(store, payload, token_provider=oidc_token, event_sender=None, incident
             report["stopped"]=True
             report["deferred"]+=len(ids)-processed
             break
-    remaining = report["outbox"]["pending"]
-    if lane == "ws-events":
-        remaining = len(due.intersection(pending_ids(state)))
-    return report, all_ok and remaining == 0
+    # Only the selected slice is required to finish in this invocation.
+    # Remaining unselected events are durable backlog, not transport failures.
+    pending = set(pending_ids(state))
+    selected_pending = pending.intersection(ids)
+    eligible_pending = pending.intersection(due) if lane == "ws-events" else pending
+    report["outboxSelectedPending"] = len(selected_pending)
+    report["outboxBacklog"] = len(eligible_pending.difference(ids))
+    return report, all_ok and not selected_pending
 
 
 def main():

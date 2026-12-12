@@ -3,7 +3,7 @@
 import asyncio, copy, hashlib, json, os, re, sys
 from collections import defaultdict, Counter
 from pathlib import Path
-from playwright.async_api import async_playwright
+from playwright.async_api import async_playwright, TimeoutError as PlaywrightTimeoutError
 from zonaok_fecapa_unificat import (AGENDA_URL, CANONICAL, JS_AGENDA, chromium_context,
     page_ready, next_page, load_unified, norm, check_iso, check_time, score_tuple,
     utc_now, write_compatibility, ROOT, JS_CALENDAR, verified_league_rows, clean)
@@ -154,13 +154,29 @@ def propose(old,incoming):
 def write(path,doc):
     path.write_text(json.dumps(doc,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 
+async def open_agenda(page, report):
+    """Retry a transient missing table on the same official URL, bounded."""
+    for attempt in range(1, 4):
+        try:
+            res = await page.goto(AGENDA_URL, wait_until="domcontentloaded", timeout=60000)
+            if res and res.status >= 400:
+                raise RuntimeError(f"FECAPA HTTP {res.status}")
+            await page.wait_for_selector("table", timeout=30000)
+            report["agendaOpenAttempts"] = attempt
+            return
+        except PlaywrightTimeoutError:
+            report["agendaOpenAttempts"] = attempt
+            if attempt == 3:
+                raise
+            print(f"::warning::Agenda FECAPA: taula no disponible, intent {attempt}/3", flush=True)
+            await asyncio.sleep(5 * attempt)
+
+
 async def capture(ctx,report,old):
     page=await ctx.new_page()
     rows={}
     try:
-        res=await page.goto(AGENDA_URL,wait_until="domcontentloaded",timeout=60000)
-        if res and res.status>=400:raise RuntimeError(f"FECAPA HTTP {res.status}")
-        await page.wait_for_selector("table",timeout=30000)
+        await open_agenda(page, report)
         # Explicitly select the entire season so that moved fixtures can be
         # recognized even when they cross the requested date boundaries.
         selected=False

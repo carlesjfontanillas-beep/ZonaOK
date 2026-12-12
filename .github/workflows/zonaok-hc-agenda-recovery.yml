@@ -1,0 +1,44 @@
+name: ZonaOK - Rescat Agenda HC
+on:
+  schedule:
+    - cron: '21,51 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: zonaok-hc-agenda-recovery
+  cancel-in-progress: false
+jobs:
+  guard:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      run: ${{ steps.gate.outputs.run }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/zonaok_match_cycle.py
+            zonaok-tots-partits.json
+            imports/agenda-daily-report.json
+            .github/zonaok-directe-only
+          sparse-checkout-cone-mode: false
+      - name: Comprovar captura pendent i repòs HC
+        id: gate
+        run: |
+          PYTHONPATH=scripts python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          from datetime import datetime, timezone
+          from zonaok_match_cycle import hc_agenda_recovery_due
+          print("run="+str(hc_agenda_recovery_due(datetime.now(timezone.utc),45)).lower())
+          PY
+  recuperar:
+    needs: guard
+    if: needs.guard.outputs.run == 'true'
+    uses: ./.github/workflows/zonaok-auto-agenda.yml
+    with:
+      scope: daily
+      publish: true
+      recovery: true

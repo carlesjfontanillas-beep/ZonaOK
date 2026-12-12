@@ -13,10 +13,11 @@ TASKS = {
     'he-jugadors': (10, False), 'he-classificacions': (10, False),
     'hc-actes': (15, False), 'hc-jugadors': (23, False),
     'hc-classificacions': (13, False), 'hc-agenda': (41, True),
+    'ws-dades': (50, False),
 }
 EARLY = ('he-agenda','he-actes','he-jugadors','he-classificacions',
-         'hc-actes','hc-jugadors','hc-classificacions')
-LATE = ('hc-agenda','hc-actes','hc-classificacions','hc-jugadors')
+         'hc-actes','hc-jugadors','hc-classificacions','ws-dades')
+LATE = ('hc-agenda','hc-actes','hc-classificacions','hc-jugadors','ws-dades')
 IMPORTS = ('zonaok-hc-import-live.yml','zonaok-he-auto.yml',
            'zonaok-hc-data.yml','zonaok-he-data.yml','zonaok-push-events.yml',
            'zonaok-auto-agenda.yml','zonaok-auto-actes.yml',
@@ -25,7 +26,7 @@ IMPORTS = ('zonaok-hc-import-live.yml','zonaok-he-auto.yml',
 def utcnow():
     return datetime.now(timezone.utc)
 
-def permitted(now, minutes, agenda=False, check_active=False, window=sport_window):
+def permitted(now, minutes, agenda=False, check_active=False, window=sport_window, sport='all'):
     local = now.astimezone(MADRID)
     deadline = local.replace(hour=6, minute=0, second=0, microsecond=0)
     if not 2 <= local.hour < 6 or local + timedelta(minutes=minutes) > deadline:
@@ -35,12 +36,24 @@ def permitted(now, minutes, agenda=False, check_active=False, window=sport_windo
     if Path('.github/zonaok-directe-only').exists():
         return False
     try:
-        # Keep priority for either federation throughout the proposed bounded block.
-        if any(window(sport, t) for sport in ('hc','he')
+        # Only the same federation's live imports share the night worker's data.
+        lanes = ('hc','he','ws') if sport == 'all' else (sport,)
+        imports = IMPORTS if sport == 'all' else tuple(w for w in IMPORTS if w in (
+            ('zonaok-he-auto.yml','zonaok-he-data.yml') if sport == 'he' else
+            ('zonaok-hc-import-live.yml','zonaok-hc-data.yml','zonaok-auto-agenda.yml',
+             'zonaok-auto-actes.yml','zonaok-actes-live.yml','zonaok-classificacions-auto.yml','jugadors-public.yml')))
+        if sport == 'ws':
+            imports = ('zonaok-ws-import-live.yml','zonaok-ws-dades.yml')
+            # Missing or malformed official agenda cannot authorize bulk work.
+            from sys import path as module_path
+            module_path.insert(0,'worldskate')
+            from push_production import read
+            read(Path('ws/agenda.json'))
+        if any(window(lane, t) for lane in lanes
                for t in (now, now + timedelta(minutes=minutes))):
             return False
         if check_active and any(r.get('status') != 'completed'
-                                for w in IMPORTS for r in runs(w)):
+                                for w in imports for r in runs(w)):
             return False
     except Exception as exc:
         print(f'::warning::Nocturn: control no verificable: {exc}', flush=True)
@@ -91,7 +104,17 @@ def child_completed(run):
     if run.get('conclusion')!='success':return False
     # A green guard with the actual worker skipped is not completion.
     jobs=api(f"actions/runs/{run['id']}/jobs?filter=latest&per_page=100")['jobs']
-    return any(j.get('conclusion')=='success' and str(j.get('name','')).lower()!='guard' for j in jobs)
+    for job in jobs:
+        if job.get('conclusion') != 'success' or str(job.get('name','')).lower() == 'guard':
+            continue
+        steps = job.get('steps') or []
+        # WS recovery can legitimately have no eligible work, but a skipped
+        # queue check means that the mode guard deferred the entire turn.
+        checks = [s for s in steps if s.get('name') == 'Check pending work']
+        if checks and not any(s.get('conclusion') == 'success' for s in checks):
+            continue
+        return True
+    return False
 
 def task_state(task,stage,now):
     history=child_history(task,stage,now)
@@ -108,7 +131,7 @@ def fits(task,stage,now):
     local=now.astimezone(MADRID)
     end=local.replace(hour=5 if stage=='early' else 6,minute=0,second=0,microsecond=0)
     minutes,agenda=TASKS[task]
-    return local+timedelta(minutes=minutes)<=end and permitted(now,minutes,agenda,True)
+    return local+timedelta(minutes=minutes)<=end and permitted(now,minutes,agenda,True,sport=task.split('-')[0])
 
 def stage_tasks(stage, sport='all'):
     return tuple(t for t in (EARLY if stage=='early' else LATE) if sport=='all' or t.startswith(sport+'-'))
@@ -161,7 +184,7 @@ def coordinate(stage, sport='all'):
             report[task]=state;failures=True;continue
         if task.startswith('he-') and he_access_held():
             report[task]='access-hold';continue
-        if local + timedelta(minutes=minutes) > end or not permitted(now,minutes,agenda,True):
+        if local + timedelta(minutes=minutes) > end or not permitted(now,minutes,agenda,True,sport=task.split('-')[0]):
             report[task] = 'deferred'
             continue
         workflow = 'zonaok-nocturn-'+task+'.yml'
@@ -210,7 +233,7 @@ def main():
     p.add_argument('--agenda',action='store_true')
     p.add_argument('--stage',choices=['auto','dry-run','early','late','recover'],default='auto')
     p.add_argument('--cron',default='')
-    p.add_argument('--sport',choices=['all','hc','he'],default='all')
+    p.add_argument('--sport',choices=['all','hc','he','ws'],default='all')
     args=p.parse_args()
     if args.action=='recover':return recover(utcnow(),args.sport)
     if args.action=='stage':
@@ -219,7 +242,7 @@ def main():
     if args.action=='coordinate':
         if args.stage not in ('early','late'):return 2
         return coordinate(args.stage,args.sport)
-    ok=permitted(utcnow(),args.minutes,args.agenda,args.action=='gate')
+    ok=permitted(utcnow(),args.minutes,args.agenda,args.action=='gate',sport=args.sport)
     print('Nocturn autoritzat:',ok)
     if args.action=='gate':
         set_output('run',str(ok).lower());return 0

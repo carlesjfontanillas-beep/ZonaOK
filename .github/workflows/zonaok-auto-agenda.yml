@@ -44,6 +44,9 @@ on:
       nightly:
         type: boolean
         default: false
+      recovery:
+        type: boolean
+        default: false
 env:
   ZONAOK_BROWSER: webkit
 
@@ -60,7 +63,7 @@ concurrency:
 jobs:
   importar:
     runs-on: ubuntu-latest
-    timeout-minutes: ${{ inputs.nightly && 38 || 65 }}
+    timeout-minutes: ${{ (inputs.nightly || inputs.recovery) && 38 || 65 }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -79,7 +82,15 @@ jobs:
             echo 'run=false' >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          python scripts/zonaok_schedule_gate.py --mode agenda
+          if [[ "${{ inputs.recovery || false }}" == true ]]; then
+            PYTHONPATH=scripts python - <<'PY' >> "$GITHUB_OUTPUT"
+          from datetime import datetime, timezone
+          from zonaok_match_cycle import hc_agenda_recovery_due
+          print("run="+str(hc_agenda_recovery_due(datetime.now(timezone.utc), 45)).lower())
+          PY
+          else
+            python scripts/zonaok_schedule_gate.py --mode agenda
+          fi
 
       - name: Instal·lar Playwright + WebKit
         if: ${{ steps.schedule_gate.outputs.run == 'true' }}

@@ -1,7 +1,8 @@
 """Offline post-match lane and shared access tests."""
 from datetime import datetime,timedelta
 from auto_he_plan import *
-from auto_he import sync_access
+from auto_he import sync_access, record_denial, selected_task
+from datetime import timezone
 now=datetime(2026,12,6,17,0,tzinfo=MADRID)
 def result(mid,minutes,league="3568"):
     return {"leagueId":league,"matchId":mid,"iso":"2026-12-06","time":"15:30","status":"FINAL",
@@ -21,11 +22,26 @@ assert all(v["kind"] in POSTMATCH_KINDS for v in s["pending"].values())
 plan_postmatch(d,s,now+timedelta(minutes=30))
 assert "acta:3568:12345" in s["pending"]
 hold={"accessHold":True,"holdAt":now.isoformat(),"holdReason":"http-denied"}
-assert sync_access(new_state({}),hold)["accessHold"]
+assert not sync_access(new_state({}),hold)["accessHold"]
 restored={"accessHold":False,"accessRestoredAt":(now+timedelta(minutes=1)).isoformat()}
 assert not sync_access(dict(hold),restored)["accessHold"]
 assert not sync_access(dict(restored),hold)["accessHold"]
-print("HE post-match lane tests passed")
+# A denial stops new requests temporarily without discarding queued work.
+clock=datetime.now(timezone.utc)
+denied=new_state({})
+task={'kind':'acta','id':'3568:12345','attempts':1,'queuedAt':clock.isoformat()}
+denied['pending']['acta:3568:12345']=task
+record_denial(denied,task,[{'status':403}],clock)
+assert task['attempts']==0
+assert denied['requestFailures']==[{'status':403}]
+assert datetime.fromisoformat(denied['requestRetryAfter'])==clock+timedelta(minutes=30)
+peer=sync_access(new_state({}),denied)
+assert peer['requestRetryAfter']==denied['requestRetryAfter']
+assert selected_task(denied,d,clock) is None
+expired=sync_access({'requestRetryAfter':(clock-timedelta(minutes=1)).isoformat()},{})
+assert 'requestRetryAfter' not in expired
+assert denied['pending']['acta:3568:12345'] is task
+print("HE post-match lane and bounded denial cooldown tests passed")
 
 # A fresh timestamp/fingerprint alone must not certify a stale official table.
 fixture={"leagueId":"3568","matchId":"77777","iso":"2026-12-06","time":"15:30","status":"FINAL","home":"TEAM A","away":"TEAM B","homeScore":1,"awayScore":0,"finalDetectedAt":(now-timedelta(minutes=20)).isoformat()}

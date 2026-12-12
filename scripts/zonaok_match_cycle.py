@@ -18,20 +18,23 @@ SLOTS = {
     "*/5 * * * *": "push",
     "2,7,12,17,22,27,32,37,42,47,52,57 * * * *": "push",
     "3,13,23,33,43,53 * * * *": "hc",
+    "3,8,13,18,23,28,33,38,43,48,53,58 * * * *": "hc",
     "8,18,28,38,48,58 * * * *": "he",
+    "0,5,10,15,20,25,30,35,40,45,50,55 * * * *": "he",
 }
 WORKFLOWS = {
     "push": ("zonaok-push-events.yml", {"test_scenario": "scheduled_now", "event_source": "directe", "match_cycle_only": "true"}, 12),
     "hc": ("zonaok-hc-import-live.yml", {"mode": "tick", "publish": "true", "match_cycle_only": "true"}, 22),
     "he": ("zonaok-he-auto.yml", {"mode": "directe", "match_cycle_only": "true"}, 22),
     "ws": ("zonaok-ws-import-live.yml", {}, 7),
+    "ws_data": ("zonaok-ws-dades.yml", {}, 50),
     "hc_data": ("zonaok-hc-data.yml", {}, 22),
     "he_data": ("zonaok-he-data.yml", {}, 22),
 }
 WAITING = {"queued", "pending", "requested", "waiting"}
 ACTIVE = WAITING | {"in_progress"}
 COORDINATOR = "zonaok-start-import-cycle.yml"
-CADENCE = {"push": 5, "hc": 10, "he": 10, "hc_data": 5, "he_data": 5, "ws": 5}
+CADENCE = {"push": 5, "hc": 5, "he": 5, "hc_data": 5, "he_data": 5, "ws": 5, "ws_data": 15}
 PAUSED_HE = {"3571", "3572", "3573"}
 FAILURES = {"failure", "timed_out", "startup_failure", "action_required"}
 
@@ -105,6 +108,68 @@ def eligible(fixture, observation, now):
     return bool(interval and interval[0] - timedelta(hours=1) <= now < tracking_deadline(fixture, observation, interval, now))
 
 
+def hc_incident_fixture(row):
+    """Only verified Nacional Catalana competitions have incident tracking."""
+    return (str(row.get("leagueId") or "") in {"4774", "4775"}
+            or str(row.get("competition") or "").strip().upper() in
+            {"NACIONAL CATALANA MASCULINA", "NACIONAL CATALANA FEMENINA"})
+
+
+def hc_capture_due(fixtures, now):
+    """Separate official capture from offline start notifications and data recovery."""
+    scoreboard = incidents = False
+    for row in fixtures:
+        interval = match_interval(row, row, now)
+        if not interval:
+            continue
+        start, _ = interval
+        elapsed = now - start
+        status = str(row.get("status") or "")
+        if FINAL.search(status) and all(type(row.get(k)) is int for k in ("homeScore", "awayScore")):
+            continue
+        if hc_incident_fixture(row):
+            due = -timedelta(hours=1) <= elapsed and now < tracking_deadline(row, row, interval, now)
+            scoreboard |= due
+            incidents |= due
+        else:
+            # Short youth matches may finish early. Keep a conservative
+            # final-recovery window, without polling before kickoff.
+            scoreboard |= timedelta(minutes=45) <= elapsed < timedelta(hours=3)
+    return scoreboard, incidents
+
+
+def hc_agenda_recovery_due(now, minutes=45):
+    """Retry a missing daily capture only in a verified HC idle interval."""
+    local = now.astimezone(MADRID)
+    if not 6 <= local.hour < 23 or local + timedelta(minutes=minutes) >= local.replace(hour=23, minute=0, second=0, microsecond=0):
+        return False
+    if Path(".github/zonaok-directe-only").exists():
+        return False
+    try:
+        report = document("imports/agenda-daily-report.json")
+        at = timestamp(report.get("capturedAt"))
+        if (report.get("schema") == "zonaok-agenda-daily-report-v1"
+                and report.get("sourceRows", 0) > 0 and at
+                and at.astimezone(MADRID).date() == local.date()):
+            return False
+        fixtures = read_rows("zonaok-tots-partits.json", "matches")
+        if not fixtures:
+            return False
+        # A long recovery must not overlap even the preparation phase.
+        for row in fixtures:
+            interval = match_interval(row, row, now)
+            if not interval:
+                continue
+            start, _ = interval
+            if (start - timedelta(hours=2) <= now + timedelta(minutes=minutes)
+                    and tracking_deadline(row, row, interval, now) > now):
+                return False
+        return True
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        print(f"::warning::HC Agenda: recuperació no verificable: {error}", flush=True)
+        return False
+
+
 def daily_phase(fixtures, observations, now):
     """Choose live (5 min), preparation (15 min), or maintenance (120 min)."""
     local = now.astimezone(MADRID)
@@ -137,6 +202,8 @@ def daily_window(fixtures, observations, now):
 
 
 def sport_phase(sport, now):
+    if sport == "ws":
+        return "live" if ws_window(now) else "idle"
     if sport == "hc":
         return daily_phase(read_rows("zonaok-tots-partits.json", "matches"), {}, now)
     observations = {key(row): row for row in read_rows("esp/directe.json", "rows")}
@@ -186,22 +253,62 @@ def ws_window(now):
         return False
 
 
-def nocturn_worker_active(now):
-    """Avoid a race with bounded nocturnal workers around the night window."""
+def ws_postmatch_due(now):
+    """Wake the data lane for verified recent WS finals not yet consolidated."""
+    try:
+        results = document("ws/resultats.json")["rows"]
+        live = document("ws/directe.json")["rows"]
+        def identity(row):
+            return str(row.get("leagueId") or ""), str(row.get("matchId") or "")
+        known = {identity(row) for row in results if row.get("status") == "FINAL"}
+        for row in live:
+            at = timestamp(row.get("scoreUpdatedAt"))
+            if (row.get("status") == "FINAL" and row.get("scoreSource") == "WSE"
+                    and identity(row)[1].isdigit() and identity(row) not in known
+                    and at and timedelta(0) <= now - at <= timedelta(hours=6)):
+                return True
+    except LANE_ERRORS as error:
+        print(f"::warning::WS Dades: finals no verificables: {error}", flush=True)
+    return False
+
+
+def nocturn_worker_active(now, sport=None):
+    """Only block live imports that share data with an active night worker."""
     if not 1 <= now.astimezone(MADRID).hour < 7:
         return False
     history = api("actions/runs?status=in_progress&per_page=100")["workflow_runs"]
-    return any(str(run.get("path", "")).split("@")[0].startswith(".github/workflows/zonaok-nocturn-")
-               and re.search(r"zonaok-nocturn-(hc|he)-(agenda|actes|jugadors|classificacions)\\.yml(?:@|$)", str(run.get("path", ""))) is not None
-               for run in history)
+    for run in history:
+        match = re.search(r"zonaok-nocturn-(hc|he|ws)-(agenda|actes|jugadors|classificacions|dades)\.yml(?:@|$)", str(run.get("path", "")))
+        if match and (sport is None or match.group(1) == sport):
+            return True
+    return False
+
+
+LANE_ERRORS = (OSError, ValueError, KeyError, TypeError, ImportError, subprocess.SubprocessError)
+
+
+def safe_phase(sport, now):
+    try:
+        return sport_phase(sport, now)
+    except LANE_ERRORS as error:
+        print(f"::warning::{sport}: fase no verificable: {error}", flush=True)
+        return "unknown"
+
+
+def safe_window(sport, now):
+    try:
+        return sport_window(sport, now)
+    except LANE_ERRORS as error:
+        print(f"::warning::{sport}: finestra no verificable: {error}", flush=True)
+        return False
 
 
 def clock(slot, now):
     """Independent GitHub clock; maintenance/preparation never access federations."""
-    phases = {sport: sport_phase(sport, now) for sport in ("hc", "he")}
+    phases = {sport: safe_phase(sport, now) for sport in ("hc", "he", "ws")}
     windows = {}
     for sport, phase in phases.items():
-        windows[sport] = phase == "live" and sport_window(sport, now)
+        windows[sport] = phase == "live" and safe_window(sport, now)
         if phase != slot:
             continue
         if slot != "live":
@@ -211,19 +318,27 @@ def clock(slot, now):
             if sport == "he":
                 state = document("esp/auto-estat.json")
                 print(f"HE: última captura={state.get('livePollAt')} pendents={len(state.get('pending') or {})} pausa accés={bool(state.get('accessHold'))}", flush=True)
-            else:
+            elif sport == "hc":
                 source = document("zonaok-tots-partits.json").get("sources", {}).get("directe", {})
                 print(f"HC: última captura={source.get('capturedAt')}", flush=True)
     if slot == "live":
         windows["push"] = "live" in phases.values()
     if slot != "live" or not any(windows.values()):
         return
-    if nocturn_worker_active(now):
-        print("Bloc nocturn encara actiu; es recupera el torn al següent control", flush=True)
-        return
+    for sport in ("hc", "he", "ws"):
+        if windows[sport] and nocturn_worker_active(now, sport):
+            windows[sport] = False
+            print(f"{sport}: bloc nocturn actiu; les altres vies continuen", flush=True)
     report_freshness(windows, now)
+    errors = []
     for name in stale_targets(windows, now):
-        launch(name)
+        try:
+            launch(name)
+        except LANE_ERRORS as error:
+            errors.append(f"{name}: {error}")
+            print(f"::error::{name}: {error}", flush=True)
+    if errors:
+        raise RuntimeError("; ".join(errors))
 
 
 def report_freshness(windows, now):
@@ -299,13 +414,16 @@ def launch(name, *, followup=False):
         if any(run["status"] in ACTIVE for run in runs(WORKFLOWS[other][0])):
             print(f"{workflow}: l'altre carril HE està actiu; es conserva el torn", flush=True)
             return
+    if name == "ws_data" and any(run["status"] in ACTIVE for run in runs(WORKFLOWS["ws"][0])):
+        print(f"{workflow}: WS Live actiu; es conserva el torn de dades", flush=True)
+        return
     dispatch(workflow, inputs)
 
 
 def stale_targets(windows, now, primary=None):
     """Evaluate every lane on every wake; a missed cron must not lose a turn."""
     stale = []
-    for name in ("push", "hc", "he", "hc_data", "he_data", "ws"):
+    for name in ("push", "hc", "he", "ws", "hc_data", "he_data", "ws_data"):
         if not windows.get(name):
             continue
         workflow, _, _ = WORKFLOWS[name]
@@ -400,12 +518,12 @@ def heartbeat():
     Stop outside the match window; allow one queued successor.
     """
     now = datetime.now(timezone.utc)
-    if not any(sport_window(sport, now) for sport in ("hc", "he")) and not ws_window(now):
+    if not any(safe_window(sport, now) for sport in ("hc", "he", "ws")):
         print("Finestra tancada: el cicle no es reencadena", flush=True)
         return
     time.sleep(120)
     now = datetime.now(timezone.utc)
-    if not any(sport_window(sport, now) for sport in ("hc", "he")) and not ws_window(now):
+    if not any(safe_window(sport, now) for sport in ("hc", "he", "ws")):
         return
     current = os.environ.get("GITHUB_RUN_ID")
     if not current:
@@ -456,15 +574,16 @@ def main():
             windows[sport] = False
             errors.append(f"{sport}: {error}")
         print(f"{sport}: {'finestra oberta' if windows[sport] else 'finestra tancada'}", flush=True)
-    if any(windows.values()) and nocturn_worker_active(now):
-        print("Bloc nocturn encara actiu; es recupera el torn al següent control", flush=True)
-        return
-    # Push consumes only already validated published data and the agenda.
-    # An RFEP capture hold must not suppress existing eligible notifications.
-    windows["ws"] = ws_window(now)
-    windows["push"] = not args.imports_only and (windows["hc"] or sport_phase("he", now) == "live" or windows["ws"])
+    windows["ws"] = safe_window("ws", now)
+    # Push consumes published data even if a same-lane import is blocked.
+    windows["push"] = not args.imports_only and (windows["hc"] or safe_phase("he", now) == "live" or windows["ws"])
+    night_blocked = {sport for sport in ("hc", "he", "ws") if nocturn_worker_active(now, sport)}
+    for sport in night_blocked:
+        windows[sport] = False
+        print(f"{sport}: bloc nocturn actiu; les altres vies continuen", flush=True)
     windows["hc_data"] = False
     windows["he_data"] = False
+    windows["ws_data"] = "ws" not in night_blocked and ws_postmatch_due(now)
     if not Path(".github/zonaok-directe-only").exists():
         try:
             from zonaok_live_finals import live_acta_pending, targets as standings_targets

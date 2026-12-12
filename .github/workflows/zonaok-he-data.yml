@@ -62,6 +62,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -- esp/auto-estat-dades.json esp/actes.json esp/actes-parcials.json esp/incidencies.json esp/classificacions.json esp/clubs.json esp/plantilles.json esp/jugadors-parcial.json esp/estadistiques.json esp/fitxes-calculades.json esp/estadistiques-calculades.json esp/fitxes-calculades-estat.json
+          python3 scripts/zonaok_skip_timestamp_only.py
           if git diff --cached --quiet; then exit 0; fi
           git commit -m 'HE Dades: publish validated post-match data and queue'
           for attempt in 1 2 3 4; do

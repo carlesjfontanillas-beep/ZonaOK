@@ -9,6 +9,7 @@ from tempfile import TemporaryDirectory
 from zonaok_schedule_gate import MADRID, should_run, directe_followup_count
 from zonaok_live_finals import recent_acta_final, targets, just_finished, live_acta_eligible
 from zonaok_score_authority import needs_review
+from zonaok_match_cycle import hc_capture_due
 
 CAT=Path('zonaok-tots-partits.json')
 STAND=Path('zonaok-classificacions.json')
@@ -34,13 +35,17 @@ def timeout_for(kind,state):
 def schedule(doc,standings,now,live_only=False):
     live,reason=should_run('directe','2,12,22,32,42,52 * * * *',now,CAT)
     urgent=os.environ.get('ZONAOK_URGENT_LIVE')=='1'
+    incident_due = True
+    if urgent:
+        live, incident_due = hc_capture_due(doc['matches'], now)
+        reason = "adaptive_hc_capture"
     finished=[r for r in doc['matches'] if just_finished(r,now)] if urgent else doc['matches']
     evidence_path=Path('imports/jugadors-maintenance-state.json')
     evidence=read(evidence_path).get('matches',{}) if evidence_path.exists() else {}
     act_rows=[r for r in doc['matches'] if live_acta_eligible(r,now)] if urgent else doc['matches']
     pending=sum(recent_acta_final(r,now) and needs_review(r,evidence.get(str(r.get('leagueId') or '')+'|'+str(r.get('matchId') or ''),{})) for r in act_rows)
     leagues=targets({**doc,'matches':finished},standings,now,include_yesterday=not urgent)
-    return {'directe':live,'incidencies':urgent or not live_only,'actes':not urgent and not live_only and bool(pending),'classificacions':not urgent and not live_only and bool(leagues)}, {'directeReason':reason,'pendingActs':pending,'standingsLeagues':len(leagues),'urgent':bool(directe_followup_count(CAT,now))}
+    return {'directe':live,'incidencies':incident_due if urgent else not live_only,'actes':not urgent and not live_only and bool(pending),'classificacions':not urgent and not live_only and bool(leagues)}, {'directeReason':reason,'pendingActs':pending,'standingsLeagues':len(leagues),'urgent':bool(directe_followup_count(CAT,now))}
 class StageError(RuntimeError):pass
 def cmd(args,deadline,allowed=(0,),env=None):
     remaining=int(deadline-time.monotonic())

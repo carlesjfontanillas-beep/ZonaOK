@@ -4,6 +4,11 @@ on:
     - cron: '17 * * * *'
     - cron: '47 * * * *' # redundant wake-up while recovery work remains
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      nightly:
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths: ['.github/workflows/zonaok-ws-dades.yml','worldskate/initial_queue.py','worldskate/test_queue_fairness.py']
@@ -28,7 +33,28 @@ jobs:
         run: |
           python -m compileall -q worldskate
           python -m unittest discover -s worldskate -p 'test_*.py' -v
+      - name: Prioritzar el directe i reservar la nit al coordinador WS
+        id: mode
+        env:
+          NIGHTLY: ${{ inputs.nightly || false }}
+        run: |
+          PYTHONPATH=scripts:worldskate python - <<'PY' >> "$GITHUB_OUTPUT"
+          import os
+          from datetime import datetime, timezone, timedelta
+          from zonaok_match_cycle import MADRID, ws_postmatch_due
+          from push_production import read, window
+          from pathlib import Path
+          now=datetime.now(timezone.utc)
+          rows=read(Path('ws/agenda.json'))['rows']
+          night=2 <= now.astimezone(MADRID).hour < 6
+          live=bool(window(rows,now) or window(rows,now+timedelta(minutes=50)))
+          nightly=os.environ['NIGHTLY']=='true'
+          allow=night and not live if nightly else (not night and (not live or ws_postmatch_due(now)))
+          print('run='+str(allow).lower())
+          print('live='+str(live).lower())
+          PY
       - name: Check pending work
+        if: steps.mode.outputs.run == 'true'
         id: queue
         run: |
           PYTHONPATH=worldskate python - <<'PY' >> "$GITHUB_OUTPUT"
@@ -46,14 +72,16 @@ jobs:
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          blocks='1 2'; limit=5; bulk=0
-          if [ "$(TZ=Europe/Madrid date +%F)" = '2026-12-12' ] && PYTHONPATH=worldskate python -c 'from initial_queue import read, discover, pending_tasks; raise SystemExit(0 if any(t["league"]=="342" for t in pending_tasks(read("auto-estat"),discover())) else 1)'; then
+          blocks='1 2'; limit=5; bulk=0; topic=all
+          if [ '${{ steps.mode.outputs.live }}' = true ]; then topic=actes; fi
+          if [ '${{ steps.mode.outputs.live }}' = true ]; then blocks='1'; limit=2; fi
+          if [ '${{ steps.mode.outputs.live }}' != true ] && [ "$(TZ=Europe/Madrid date +%F)" = '2026-12-12' ] && PYTHONPATH=worldskate python -c 'from initial_queue import read, discover, pending_tasks; raise SystemExit(0 if any(t["league"]=="342" for t in pending_tasks(read("auto-estat"),discover())) else 1)'; then
             blocks="$(seq 1 14)"; limit=8; bulk=1
           fi
           for block in $blocks; do
             if [ "$bulk" = 1 ] && ! PYTHONPATH=worldskate python -c 'from initial_queue import read, discover, pending_tasks; raise SystemExit(0 if any(t["league"]=="342" for t in pending_tasks(read("auto-estat"),discover())) else 1)'; then break; fi
             git pull --rebase origin main
-            python worldskate/initial_queue.py --limit "$limit"
+            python worldskate/initial_queue.py --limit "$limit" --topic "$topic"
             python worldskate/crest_index.py
             git add ws/
             if ! git diff --cached --quiet; then

@@ -25,6 +25,47 @@ class AdaptiveCycle(unittest.TestCase):
         self.assertEqual(cycle.daily_phase([match], {}, local("2026-12-08",0,10)), "idle")
         self.assertEqual(cycle.daily_phase([], {}, local(day,20)), "idle")
         self.assertEqual(cycle.daily_phase([{**match,"status":"AJORNAT"}],{},local(day,20)), "idle")
+    def test_hc_capture_by_competition(self):
+        day = "2026-12-12"
+        ordinary = {"iso": day, "time": "20:00", "competition": "ALEVI OR", "status": "PREVIA"}
+        nacional = dict(ordinary, leagueId="4774")
+        for hour, minute, expected in [(19, 0, (False, False)), (20, 0, (False, False)),
+                                       (20, 44, (False, False)), (20, 45, (True, False)),
+                                       (22, 59, (True, False)), (23, 0, (False, False))]:
+            self.assertEqual(cycle.hc_capture_due([ordinary], local(day, hour, minute)), expected)
+        self.assertEqual(cycle.hc_capture_due([nacional], local(day, 19)), (True, True))
+        self.assertEqual(cycle.hc_capture_due([dict(nacional, status="AJORNAT")], local(day, 20)), (False, False))
+        self.assertEqual(cycle.hc_capture_due([dict(ordinary, status="FINAL", homeScore=2, awayScore=1)], local(day, 21)), (False, False))
+
+    def test_hc_agenda_recovery(self):
+        now = local("2026-12-12", 8)
+        report = {"schema": "zonaok-agenda-daily-report-v1", "sourceRows": 100,
+                  "capturedAt": local("2026-12-11", 5).isoformat()}
+        for fixtures, expected in [
+            ([{"iso": "2026-12-12", "time": "13:00"}], True),
+            ([{"iso": "2026-12-12", "time": "10:30"}], False),
+            ([{"iso": "2026-12-12", "time": "08:15"}], False),
+            ([], False),
+        ]:
+            with patch.object(cycle.Path, "exists", return_value=False), patch.object(cycle, "document", return_value=report), patch.object(cycle, "read_rows", return_value=fixtures):
+                self.assertEqual(cycle.hc_agenda_recovery_due(now), expected)
+        with patch.object(cycle.Path, "exists", return_value=False), patch.object(cycle, "document", return_value=dict(report, capturedAt=now.isoformat())):
+            self.assertFalse(cycle.hc_agenda_recovery_due(now))
+
+    def test_ws_postmatch_due(self):
+        now = local("2026-12-12", 20)
+        row = {"leagueId": "342", "matchId": "123", "status": "FINAL",
+               "scoreSource": "WSE", "scoreUpdatedAt": now.isoformat()}
+        for results, live, expected in [([], [row], True), ([row], [row], False),
+                                        ([], [dict(row, status="EN JOC")], False)]:
+            with patch.object(cycle, "document", side_effect=[{"rows": results}, {"rows": live}]):
+                self.assertEqual(cycle.ws_postmatch_due(now), expected)
+
+    def test_ws_phase_uses_official_window(self):
+        for active in (False, True):
+            with patch.object(cycle, "ws_window", return_value=active):
+                self.assertEqual(cycle.sport_phase("ws", local("2026-12-12", 20)), "live" if active else "idle")
+
     def test_access_hold(self):
         with patch.object(cycle,"document",return_value={"accessHold":True}), patch.object(cycle,"sport_phase",return_value="live"):
             self.assertFalse(cycle.sport_window("he",local("2026-12-07",20)))
@@ -35,7 +76,7 @@ class AdaptiveCycle(unittest.TestCase):
                 cycle.clock(slot,local("2026-12-07",17))
                 launch.assert_not_called()
     def test_backup_clock_recovers_push_for_either_sport(self):
-        for active in ("hc", "he"):
+        for active in ("hc", "he", "ws"):
             for held in (False, True):
                 with self.subTest(active=active, held=held), \
                      patch.object(cycle, "sport_phase", side_effect=lambda sport, now: "live" if sport == active else "idle"), \
@@ -47,12 +88,41 @@ class AdaptiveCycle(unittest.TestCase):
                     cycle.clock("live", local("2026-12-07", 20))
                     self.assertTrue(targets.call_args.args[0]["push"])
                     self.assertEqual(targets.call_args.args[0]["he"], active == "he" and not held)
+                    self.assertEqual(targets.call_args.args[0]["ws"], active == "ws")
                     launch.assert_called_once_with("push")
 
+    def test_clock_isolates_broken_agenda(self):
+        def phase(sport, now):
+            if sport == "hc":
+                raise ValueError("invalid HC agenda")
+            return "live"
+        with patch.object(cycle, "sport_phase", side_effect=phase), \
+             patch.object(cycle, "sport_window", return_value=True), \
+             patch.object(cycle, "nocturn_worker_active", return_value=False), \
+             patch.object(cycle, "report_freshness"), \
+             patch.object(cycle, "stale_targets", return_value=["he", "ws"]) as targets, \
+             patch.object(cycle, "launch") as launch:
+            cycle.clock("live", local("2026-12-12", 20))
+            self.assertFalse(targets.call_args.args[0]["hc"])
+            self.assertTrue(targets.call_args.args[0]["he"])
+            self.assertTrue(targets.call_args.args[0]["ws"])
+            self.assertEqual([c.args[0] for c in launch.call_args_list], ["he", "ws"])
+
+    def test_clock_dispatch_failure_does_not_block_other_lanes(self):
+        with patch.object(cycle, "sport_phase", return_value="live"), \
+             patch.object(cycle, "sport_window", return_value=True), \
+             patch.object(cycle, "nocturn_worker_active", return_value=False), \
+             patch.object(cycle, "report_freshness"), \
+             patch.object(cycle, "stale_targets", return_value=["hc", "he", "ws"]), \
+             patch.object(cycle, "launch", side_effect=[OSError("HC dispatch"), None, None]) as launch:
+            with self.assertRaises(RuntimeError):
+                cycle.clock("live", local("2026-12-12", 20))
+            self.assertEqual([c.args[0] for c in launch.call_args_list], ["hc", "he", "ws"])
+
     def test_no_import_while_night_worker_active(self):
-        with patch.object(cycle,"sport_phase",return_value="live"), patch.object(cycle,"sport_window",return_value=True), patch.object(cycle,"nocturn_worker_active",return_value=True), patch.object(cycle,"launch") as launch:
+        with patch.object(cycle,"sport_phase",return_value="live"), patch.object(cycle,"sport_window",return_value=True), patch.object(cycle,"nocturn_worker_active",side_effect=lambda now,sport:sport=="hc"), patch.object(cycle,"report_freshness"), patch.object(cycle,"stale_targets",side_effect=lambda windows,now:[k for k,v in windows.items() if v]), patch.object(cycle,"launch") as launch:
             cycle.clock("live",local("2026-12-07",5))
-            launch.assert_not_called()
+            self.assertEqual([c.args[0] for c in launch.call_args_list],["he","ws","push"])
     def test_shared_hold_and_verified_restoration(self):
         hold={"accessHold":True,"holdAt":"2026-12-07T22:28:32+00:00"}
         old={"accessHold":False,"accessRestoredAt":"2026-12-07T22:22:54+00:00"}
@@ -69,8 +139,21 @@ class AdaptiveCycle(unittest.TestCase):
             cycle.launch("he")
             dispatch.assert_called_once()
     def test_cadence(self):
-        self.assertEqual(cycle.CADENCE["hc"],10)
-        self.assertEqual(cycle.CADENCE["he"],10)
+        self.assertEqual(cycle.CADENCE["hc"],5)
+        self.assertEqual(cycle.CADENCE["he"],5)
+
+    def test_fallback_skips_active_or_recent_turn(self):
+        now = local("2026-12-12", 20)
+        for sport in ("hc", "he", "ws"):
+            for history, expected in [
+                ([{"status": "in_progress", "id": 99}], False),
+                ([{"status": "completed", "conclusion": "success", "id": 99,
+                   "run_started_at": local("2026-12-12", 19, 58).isoformat()}], False),
+                ([{"status": "completed", "conclusion": "success", "id": 99,
+                   "run_started_at": local("2026-12-12", 19, 54).isoformat()}], True),
+            ]:
+                with patch.object(cycle, "runs", return_value=history):
+                    self.assertEqual(cycle.scheduled_fallback_due(sport, now), expected)
 
     def test_stale_successor_does_not_block(self):
         now=local("2026-12-08",20)
