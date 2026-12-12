@@ -105,6 +105,36 @@ def eligible(fixture, observation, now):
     return bool(interval and interval[0] - timedelta(hours=1) <= now < tracking_deadline(fixture, observation, interval, now))
 
 
+def hc_incident_fixture(row):
+    """Only verified Nacional Catalana competitions have incident tracking."""
+    return (str(row.get("leagueId") or "") in {"4774", "4775"}
+            or str(row.get("competition") or "").strip().upper() in
+            {"NACIONAL CATALANA MASCULINA", "NACIONAL CATALANA FEMENINA"})
+
+
+def hc_capture_due(fixtures, now):
+    """Separate official capture from offline start notifications and data recovery."""
+    scoreboard = incidents = False
+    for row in fixtures:
+        interval = match_interval(row, row, now)
+        if not interval:
+            continue
+        start, _ = interval
+        elapsed = now - start
+        status = str(row.get("status") or "")
+        if FINAL.search(status) and all(type(row.get(k)) is int for k in ("homeScore", "awayScore")):
+            continue
+        if hc_incident_fixture(row):
+            due = -timedelta(hours=1) <= elapsed and now < tracking_deadline(row, row, interval, now)
+            scoreboard |= due
+            incidents |= due
+        else:
+            # Short youth matches may finish early. Keep a conservative
+            # final-recovery window, without polling before kickoff.
+            scoreboard |= timedelta(minutes=45) <= elapsed < timedelta(hours=3)
+    return scoreboard, incidents
+
+
 def daily_phase(fixtures, observations, now):
     """Choose live (5 min), preparation (15 min), or maintenance (120 min)."""
     local = now.astimezone(MADRID)
