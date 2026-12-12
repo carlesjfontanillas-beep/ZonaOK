@@ -21,6 +21,21 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: python3 -m unittest discover -s tests -p test_pages_filter.py -v
+      - name: Validar instantània web sense desplegar
+        if: github.event_name == 'pull_request'
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/zonaok-pages-test"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/zonaok-pages-test"
+          for file in index.html app.js style.css zonaok-tots-partits.json zonaok-classificacions.json esp/agenda.json ws/agenda.json; do
+            test -s "$RUNNER_TEMP/zonaok-pages-test/$file"
+          done
+          du -sh "$RUNNER_TEMP/zonaok-pages-test"
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name == 'pull_request'
+        with:
+          name: zonaok-pages-test
+          path: ${{ runner.temp }}/zonaok-pages-test
   publicar:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: validar
@@ -55,8 +70,9 @@ jobs:
           head="$(git rev-parse HEAD)"
           current="$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)"
           if [[ "$head" != "$current" ]]; then
-            echo "Hi ha un commit posterior; el següent torn revisarà main."
-            exit 0
+            git fetch --no-tags --depth=1 origin main
+            git checkout --detach FETCH_HEAD
+            head="$(git rev-parse HEAD)"
           fi
           previous=""
           deployments="$(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=20")"
