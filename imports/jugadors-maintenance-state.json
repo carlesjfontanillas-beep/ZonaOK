@@ -523542,11 +523542,9 @@
     },
     "4781|154034": {
       "status": "pending",
-      "fingerprint": "[7,5,\"final\",null,\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=154034\"]",
-      "checkedAt": "2026-12-12T20:16:03.197659+00:00",
+      "fingerprint": "[7,5,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=154034\"]",
+      "checkedAt": "2026-12-12T20:22:37.334080+00:00",
       "statsAttemptRevision": 4,
-      "partial": true,
-      "incompleteReason": "incomplete_or_changed_roster",
       "details": {
         "source": "FECAPA",
         "teamStats": {
@@ -523612,7 +523610,9 @@
           "home": 0,
           "away": 0
         }
-      }
+      },
+      "partial": true,
+      "incompleteReason": "incomplete_or_changed_roster"
     },
     "4784|151343": {
       "status": "verified",
@@ -523758,6 +523758,79 @@
           {
             "period": "TOTAL",
             "score": "4-1",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4776|147227": {
+      "status": "verified",
+      "fingerprint": "[5,3,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4776&vista=calendar&partido=147227\"]",
+      "checkedAt": "2026-12-12T20:22:37.331022+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "5",
+            "away": "3"
+          },
+          "FALTES": {
+            "home": "7",
+            "away": "9"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "2"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 7,
+          "away": 9
+        },
+        "header": {
+          "competition": "1ª CATALANA GRUP B",
+          "season": "2026/2027",
+          "venue": "PAVELLO RIUDEBITLLES",
+          "dateTime": "12/12/2026 - 19:45",
+          "round": "JORNADA 13",
+          "referee1": "BONASTRE SANZ, POL"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "ESTEVA MUNNE, JORDI"
+            },
+            {
+              "role": "Delegat",
+              "name": "MARTINEZ AMAT, ALFONS"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "SALVATIERRA HERRERO, DAVID"
+            },
+            {
+              "role": "Delegat",
+              "name": "GARCIA FERRI, VANESSA"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "5-3",
             "fouls": "0-0"
           }
         ],
