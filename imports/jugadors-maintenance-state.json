@@ -510385,6 +510385,75 @@
         }
       },
       "statsRevision": 4
+    },
+    "4789|152910": {
+      "status": "verified",
+      "fingerprint": "[5,2,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=152910\"]",
+      "checkedAt": "2026-12-12T13:40:59.488318+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "5",
+            "away": "2"
+          },
+          "FALTES": {
+            "home": "6",
+            "away": "3"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 6,
+          "away": 3
+        },
+        "header": {
+          "competition": "ALEVÍ OR 9",
+          "season": "2026/2027",
+          "venue": "POLIESPORTIU MUNICIPAL LA NORIA",
+          "dateTime": "12/12/2026 - 13:30",
+          "round": "JORNADA 12",
+          "referee1": "MARTI I FERNANDEZ, ORIOL"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "GONZALEZ MONTERO, FRANCISCO ISAAC"
+            },
+            {
+              "role": "Delegat",
+              "name": "GALOFRÉ LEÓN, CRISTINA"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "PANADERO ARBAT, SERGI"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "5-2",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
     }
   }
 }

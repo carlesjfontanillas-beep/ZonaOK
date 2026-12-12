@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-12T13:38:44Z",
+  "publishedAt": "2026-12-12T13:43:10Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "resultats-7dies",
   "agendaCount": 12237,
@@ -9234,16 +9234,16 @@
       "venue": "POLIESPORTIU MUNICIPAL LA NORIA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "152910",
+      "leagueId": "4789",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=152910",
       "status": "FINAL",
       "round": "",
       "homeScore": 5,
       "awayScore": 2,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-12T13:38:42Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-12T13:40:59.488318+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-12T13:38:42Z",
       "lastAgendaAt": "2026-11-28T09:15:45Z",
       "agendaScheduleChange": {
@@ -9253,7 +9253,9 @@
         "proof": "unique-season-pair"
       },
       "finalDetectedAt": "2026-12-12T13:38:42Z",
-      "lastDirecteAt": "2026-12-12T13:38:42Z"
+      "lastDirecteAt": "2026-12-12T13:38:42Z",
+      "actaCheckedAt": "2026-12-12T13:40:59.488318+00:00",
+      "actaState": "available"
     }
   ]
 }

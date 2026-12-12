@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-12T13:38:43Z",
+  "updatedAt": "2026-12-12T13:43:06Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-11T08:25:10Z",
@@ -167329,16 +167329,16 @@
       "venue": "POLIESPORTIU MUNICIPAL LA NORIA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "152910",
+      "leagueId": "4789",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=152910",
       "status": "FINAL",
       "round": "",
       "homeScore": 5,
       "awayScore": 2,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-12T13:38:42Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-12T13:40:59.488318+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-12T13:38:42Z",
       "lastAgendaAt": "2026-11-28T09:15:45Z",
       "agendaScheduleChange": {
@@ -167348,7 +167348,9 @@
         "proof": "unique-season-pair"
       },
       "finalDetectedAt": "2026-12-12T13:38:42Z",
-      "lastDirecteAt": "2026-12-12T13:38:42Z"
+      "lastDirecteAt": "2026-12-12T13:38:42Z",
+      "actaCheckedAt": "2026-12-12T13:40:59.488318+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-12-12",
@@ -288745,8 +288747,8 @@
   "stats": {
     "total": 12237,
     "withScores": 6827,
-    "withActaLinks": 6744,
-    "verifiedActes": 6650
+    "withActaLinks": 6745,
+    "verifiedActes": 6651
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
