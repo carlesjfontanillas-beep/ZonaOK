@@ -197,10 +197,39 @@ def recovery_targets(agenda, results, live, now):
             and exact(r) not in done}
 
 
+def promote_cached_finals(now):
+    """Reuse strictly verified WSE live finals without revisiting the website."""
+    from initial_queue import reuse_verified_final
+    from push_production import has_unconsolidated_final
+    agenda = read(ROOT / "agenda.json")["rows"]
+    results = read(ROOT / "resultats.json")["rows"]
+    live = read(ROOT / "directe.json")["rows"]
+    if not has_unconsolidated_final(agenda, results, live, now):
+        return 0
+    published = {exact(r) for r in results if r.get("status") == "FINAL"}
+    saved = 0
+    for row in live:
+        if (row.get("status") != "FINAL" or row.get("scoreSource") != "WSE"
+                or not str(row.get("matchId") or "").isdigit()
+                or exact(row) in published):
+            continue
+        league, mid = str(row.get("leagueId") or ""), str(row["matchId"])
+        try:
+            if reuse_verified_final({"league": league, "id": mid}):
+                saved += 1
+                published.add(exact(row))
+                print("WS_CACHED_FINAL_SAVED", league, mid, flush=True)
+        except Exception as exc:
+            print("WS cached final remains pending", league, mid,
+                  type(exc).__name__, str(exc)[:160], flush=True)
+    return saved
+
+
 async def run(refresh=False, recovery=False):
     from playwright.async_api import async_playwright
 
     now = datetime.now(timezone.utc)
+    promoted = promote_cached_finals(now)
     agenda = read(ROOT / "agenda.json")["rows"]
     active = {exact(r): r for r in window(agenda, now) if kickoff(r) <= now + timedelta(minutes=15)}
     results = {exact(r) for r in read(ROOT / "resultats.json")["rows"] if r.get("status") == "FINAL"}
@@ -210,12 +239,15 @@ async def run(refresh=False, recovery=False):
         active = recovery_targets(agenda, read(ROOT / "resultats.json")["rows"],
                                   read(ROOT / "directe.json")["rows"], now)
     if not active and not refresh:
+        if promoted:
+            print("WS live: consolidated", promoted, "verified cached finals without browser", flush=True)
         return
     live = {exact(r): r for r in read(ROOT / "directe.json")["rows"]
             if refresh or recovery or exact(r) in active or retain_recent_final(r, now)}
     incidents = {exact(r["fixture"]): r for r in read(ROOT / "incidencies-directe.json")["rows"]
                  if refresh or recovery or exact(r["fixture"]) in active}
     counts = Counter()
+    counts["results_consolidated"] = promoted
     verified_final_ids = set()
 
     async with async_playwright() as p:
