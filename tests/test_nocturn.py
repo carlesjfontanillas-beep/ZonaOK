@@ -5,7 +5,7 @@ from datetime import datetime,timezone
 from unittest.mock import patch
 import yaml
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from zonaok_nocturn import permitted,choose_stage,EARLY,LATE,TASKS,night_prefix,task_state,recover,child_completed
+from zonaok_nocturn import permitted,choose_stage,EARLY,LATE,TASKS,night_prefix,task_state,recover,child_completed,stage_tasks
 
 def utc(day,h,m=0):
     return datetime.fromisoformat(f'{day}T{h:02d}:{m:02d}:00+00:00')
@@ -58,6 +58,18 @@ class NightTest(unittest.TestCase):
             with patch('zonaok_nocturn.runs',side_effect=lambda w:[{'status':'in_progress'}] if w=='zonaok-he-auto.yml' else []):
                 self.assertTrue(permitted(now,10,check_active=True,window=lambda s,t:False,sport='hc'))
                 self.assertFalse(permitted(now,10,check_active=True,window=lambda s,t:False,sport='he'))
+
+    def test_ws_has_independent_stages(self):
+        self.assertEqual(stage_tasks('early','ws'),('ws-dades',))
+        self.assertEqual(stage_tasks('late','ws'),('ws-dades',))
+        self.assertNotIn('ws-dades',stage_tasks('early','hc'))
+        self.assertNotIn('ws-dades',stage_tasks('early','he'))
+        now=utc('2026-12-07',1,5)
+        with patch('zonaok_nocturn.Path.exists',return_value=False), patch.dict(sys.modules,{'push_production': __import__('types').SimpleNamespace(read=lambda p: {'rows':[]})}):
+            self.assertTrue(permitted(now,50,window=lambda s,t:s=='he',sport='ws'))
+            self.assertFalse(permitted(now,50,window=lambda s,t:s=='ws',sport='ws'))
+            with patch('zonaok_nocturn.runs',return_value=[{'status':'in_progress'}]):
+                self.assertFalse(permitted(now,50,check_active=True,window=lambda s,t:False,sport='ws'))
 
     def test_workflow_contracts(self):
         root=Path(__file__).resolve().parents[1]
