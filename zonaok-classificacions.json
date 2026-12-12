@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-12T09:07:54.727517+00:00",
+  "capturedAt": "2026-12-12T09:49:11.798114+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -13517,8 +13517,8 @@
       "competition": "INFANTIL PLATA",
       "leagueId": "4787",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4787&vista=clasificaciones",
-      "capturedAt": "2026-11-29T18:46:55.363310+00:00",
-      "standingsAt": "2026-11-29T18:46:55.363310+00:00",
+      "capturedAt": "2026-12-12T09:49:11.798114+00:00",
+      "standingsAt": "2026-12-12T09:49:11.798114+00:00",
       "standings": [
         {
           "pos": "1",
@@ -13545,6 +13545,29 @@
         },
         {
           "pos": "2",
+          "team": "CLUB HOQUEI ARENYS DE MAR",
+          "teamId": "12462",
+          "teamLogo": "/fecapa/images/logos_clubes/231.png",
+          "played": "10",
+          "points": "22",
+          "gf": "59",
+          "ga": "38",
+          "difference": "21",
+          "stats": {
+            "PTS": "22",
+            "PJ": "10",
+            "PG": "7",
+            "PE": "1",
+            "PP": "2",
+            "GF": "59",
+            "GC": "38",
+            "DIF": "21"
+          },
+          "shortTeam": "CHAM",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "3",
           "team": "CP RODA",
           "teamId": "12394",
           "teamLogo": "/fecapa/images/logos_clubes/280.png",
@@ -13564,29 +13587,6 @@
             "DIF": "19"
           },
           "shortTeam": "CPR",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "3",
-          "team": "CLUB HOQUEI ARENYS DE MAR",
-          "teamId": "12462",
-          "teamLogo": "/fecapa/images/logos_clubes/231.png",
-          "played": "9",
-          "points": "19",
-          "gf": "52",
-          "ga": "35",
-          "difference": "17",
-          "stats": {
-            "PTS": "19",
-            "PJ": "9",
-            "PG": "6",
-            "PE": "1",
-            "PP": "2",
-            "GF": "52",
-            "GC": "35",
-            "DIF": "17"
-          },
-          "shortTeam": "CHAM",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -13732,20 +13732,20 @@
           "team": "CLUB HOQUEI VILASSAR",
           "teamId": "11924",
           "teamLogo": "/fecapa/images/logos_clubes/303_1.png",
-          "played": "9",
+          "played": "10",
           "points": "9",
-          "gf": "46",
-          "ga": "55",
-          "difference": "-9",
+          "gf": "49",
+          "ga": "62",
+          "difference": "-13",
           "stats": {
             "PTS": "9",
-            "PJ": "9",
+            "PJ": "10",
             "PG": "3",
             "PE": "0",
-            "PP": "6",
-            "GF": "46",
-            "GC": "55",
-            "DIF": "-9"
+            "PP": "7",
+            "GF": "49",
+            "GC": "62",
+            "DIF": "-13"
           },
           "shortTeam": "CHV",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -23681,8 +23681,8 @@
       "competition": "FEM 11 PLATA",
       "leagueId": "4807",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4807&vista=clasificaciones",
-      "capturedAt": "2026-12-05T18:17:11.725460+00:00",
-      "standingsAt": "2026-12-05T18:17:11.725460+00:00",
+      "capturedAt": "2026-12-12T09:49:11.798114+00:00",
+      "standingsAt": "2026-12-12T09:49:11.798114+00:00",
       "standings": [
         {
           "pos": "1",
@@ -23709,6 +23709,29 @@
         },
         {
           "pos": "2",
+          "team": "CE NOIA FREIXENET",
+          "teamId": "12186",
+          "teamLogo": "/fecapa/images/logos_clubes/269.png",
+          "played": "10",
+          "points": "27",
+          "gf": "85",
+          "ga": "21",
+          "difference": "64",
+          "stats": {
+            "PTS": "27",
+            "PJ": "10",
+            "PG": "9",
+            "PE": "0",
+            "PP": "1",
+            "GF": "85",
+            "GC": "21",
+            "DIF": "64"
+          },
+          "shortTeam": "NOIA",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "3",
           "team": "AUTO VIGATANA PATÍ VIC",
           "teamId": "12235",
           "teamLogo": "/fecapa/images/logos_clubes/692_2.png",
@@ -23731,7 +23754,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "3",
+          "pos": "4",
           "team": "CLUB PATÍ RODA",
           "teamId": "11647",
           "teamLogo": "/fecapa/images/logos_clubes/280.png",
@@ -23754,31 +23777,8 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "4",
-          "team": "CE NOIA FREIXENET",
-          "teamId": "12186",
-          "teamLogo": "/fecapa/images/logos_clubes/269.png",
-          "played": "9",
-          "points": "24",
-          "gf": "81",
-          "ga": "20",
-          "difference": "61",
-          "stats": {
-            "PTS": "24",
-            "PJ": "9",
-            "PG": "8",
-            "PE": "0",
-            "PP": "1",
-            "GF": "81",
-            "GC": "20",
-            "DIF": "61"
-          },
-          "shortTeam": "NOIA",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
           "pos": "5",
-          "team": "IGUALADA FEMENÍ HCP",
+          "team": "ËSC IGUALADA FEMENÍ HCP",
           "teamId": "11721",
           "teamLogo": "/fecapa/images/logos_clubes/474.png",
           "played": "9",
@@ -23988,20 +23988,20 @@
           "team": "CLUB HOQUEI SANTA PERPÈTUA",
           "teamId": "12374",
           "teamLogo": "/fecapa/images/logos_clubes/291_3.png",
-          "played": "9",
+          "played": "10",
           "points": "15",
-          "gf": "37",
-          "ga": "40",
-          "difference": "-3",
+          "gf": "38",
+          "ga": "44",
+          "difference": "-6",
           "stats": {
             "PTS": "15",
-            "PJ": "9",
+            "PJ": "10",
             "PG": "5",
             "PE": "0",
-            "PP": "4",
-            "GF": "37",
-            "GC": "40",
-            "DIF": "-3"
+            "PP": "5",
+            "GF": "38",
+            "GC": "44",
+            "DIF": "-6"
           },
           "shortTeam": "CHSP",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -24123,29 +24123,6 @@
         },
         {
           "pos": "20",
-          "team": "HOQUEI PATINS TONA",
-          "teamId": "12389",
-          "teamLogo": "/fecapa/images/logos_clubes/296.png",
-          "played": "9",
-          "points": "6",
-          "gf": "32",
-          "ga": "59",
-          "difference": "-27",
-          "stats": {
-            "PTS": "6",
-            "PJ": "9",
-            "PG": "2",
-            "PE": "0",
-            "PP": "7",
-            "GF": "32",
-            "GC": "59",
-            "DIF": "-27"
-          },
-          "shortTeam": "HPT",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "21",
           "team": "CE SAGRERENC",
           "teamId": "12608",
           "teamLogo": "/fecapa/images/logos_clubes/724.png",
@@ -24165,6 +24142,29 @@
             "DIF": "-27"
           },
           "shortTeam": "CES",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "21",
+          "team": "HOQUEI PATINS TONA",
+          "teamId": "12389",
+          "teamLogo": "/fecapa/images/logos_clubes/296.png",
+          "played": "9",
+          "points": "6",
+          "gf": "32",
+          "ga": "59",
+          "difference": "-27",
+          "stats": {
+            "PTS": "6",
+            "PJ": "9",
+            "PG": "2",
+            "PE": "0",
+            "PP": "7",
+            "GF": "32",
+            "GC": "59",
+            "DIF": "-27"
+          },
+          "shortTeam": "HPT",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -42586,14 +42586,14 @@
     {
       "leagueId": "4787",
       "group": "INFANTIL PLATA 2",
-      "team": "CP RODA",
-      "shortTeam": "CPR"
+      "team": "CLUB HOQUEI ARENYS DE MAR",
+      "shortTeam": "CHAM"
     },
     {
       "leagueId": "4787",
       "group": "INFANTIL PLATA 2",
-      "team": "CLUB HOQUEI ARENYS DE MAR",
-      "shortTeam": "CHAM"
+      "team": "CP RODA",
+      "shortTeam": "CPR"
     },
     {
       "leagueId": "4787",
@@ -45106,6 +45106,12 @@
     {
       "leagueId": "4807",
       "group": "FEM 11 PLATA",
+      "team": "CE NOIA FREIXENET",
+      "shortTeam": "NOIA"
+    },
+    {
+      "leagueId": "4807",
+      "group": "FEM 11 PLATA",
       "team": "AUTO VIGATANA PATÍ VIC",
       "shortTeam": "VIC"
     },
@@ -45118,13 +45124,7 @@
     {
       "leagueId": "4807",
       "group": "FEM 11 PLATA",
-      "team": "CE NOIA FREIXENET",
-      "shortTeam": "NOIA"
-    },
-    {
-      "leagueId": "4807",
-      "group": "FEM 11 PLATA",
-      "team": "IGUALADA FEMENÍ HCP",
+      "team": "ËSC IGUALADA FEMENÍ HCP",
       "shortTeam": "IGDF"
     },
     {
@@ -45214,14 +45214,14 @@
     {
       "leagueId": "4807",
       "group": "FEM 11 PLATA",
-      "team": "HOQUEI PATINS TONA",
-      "shortTeam": "HPT"
+      "team": "CE SAGRERENC",
+      "shortTeam": "CES"
     },
     {
       "leagueId": "4807",
       "group": "FEM 11 PLATA",
-      "team": "CE SAGRERENC",
-      "shortTeam": "CES"
+      "team": "HOQUEI PATINS TONA",
+      "shortTeam": "HPT"
     },
     {
       "leagueId": "4807",
