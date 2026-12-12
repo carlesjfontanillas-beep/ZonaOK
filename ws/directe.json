@@ -1,6 +1,38 @@
 {
   "source": "WSE",
   "federation": "WS",
-  "capturedAt": null,
-  "rows": []
+  "capturedAt": "2026-12-12T17:43:51.054201+00:00",
+  "rows": [
+    {
+      "iso": "2026-12-12",
+      "time": "17:00",
+      "home": "RC BIASCA",
+      "away": "HOCKEY SARZANA",
+      "competition": "Match details",
+      "leagueId": "351",
+      "matchId": "3445",
+      "round": "ROUND OF 16",
+      "officialDate": "2026-12-12",
+      "officialTime": "17:00",
+      "rawDate": "12/12/2026",
+      "rawTime": "17:00",
+      "dateProvisional": false,
+      "timeProvisional": false,
+      "scheduleConfirmed": true,
+      "scheduleIssue": null,
+      "homeScore": 1,
+      "awayScore": 4,
+      "actaUrl": "https://www.wse.sidgad.com/?liga=351&vista=calendar&partido=3445",
+      "status": "FINAL",
+      "videoUrl": "",
+      "homeLogo": "",
+      "awayLogo": "",
+      "venue": "",
+      "federation": "WS",
+      "scoreSource": "WSE",
+      "scoreUpdatedAt": "2026-12-12T17:44:01.384786+00:00",
+      "homeFouls": 4,
+      "awayFouls": 7
+    }
+  ]
 }
