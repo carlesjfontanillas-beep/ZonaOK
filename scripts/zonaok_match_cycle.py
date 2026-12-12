@@ -128,13 +128,13 @@ def hc_capture_due(fixtures, now):
         if FINAL.search(status) and all(type(row.get(k)) is int for k in ("homeScore", "awayScore")):
             continue
         if hc_incident_fixture(row):
-            due = -timedelta(hours=1) <= elapsed and now < tracking_deadline(row, row, interval, now)
+            due = -timedelta(minutes=15) <= elapsed and now < tracking_deadline(row, row, interval, now)
             scoreboard |= due
             incidents |= due
         else:
-            # Short youth matches may finish early. Keep a conservative
-            # final-recovery window, without polling before kickoff.
-            scoreboard |= timedelta(minutes=45) <= elapsed < timedelta(hours=3)
+            # Ordinary HC: check final results from 60 minutes after kickoff.
+            # Start notifications remain independent of official capture.
+            scoreboard |= timedelta(minutes=60) <= elapsed < timedelta(hours=3)
     return scoreboard, incidents
 
 
@@ -543,6 +543,7 @@ def main():
     parser.add_argument("--imports-only", action="store_true",
                         help="Recover HC and HE imports without dispatching Push")
     parser.add_argument("--scheduled-fallback", action="store_true")
+    parser.add_argument("--capture-only", action="store_true", help="HC official capture only; retain independent published-data windows")
     parser.add_argument("--published-only", action="store_true", help="Only for offline Push; never grants importer access")
     parser.add_argument("--clock-slot", choices=("live", "prepare", "idle"), default="live")
     args = parser.parse_args()
@@ -558,6 +559,8 @@ def main():
         return
     if args.mode == "window":
         enabled = sport_phase(args.sport, now) == "live" if args.published_only else sport_window(args.sport, now)
+        if enabled and args.capture_only and args.sport == "hc" and not args.published_only:
+            enabled = any(hc_capture_due(read_rows("zonaok-tots-partits.json", "matches"), now))
         if enabled and args.scheduled_fallback:
             enabled = scheduled_fallback_due(args.sport, now)
         with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:

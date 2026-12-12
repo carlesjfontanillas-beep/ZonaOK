@@ -57,7 +57,7 @@ jobs:
           MATCH_CYCLE_ONLY: ${{ github.event_name == 'schedule' || github.event_name == 'push' || inputs.match_cycle_only || false }}
         run: |
           if [[ "$MATCH_CYCLE_ONLY" == true ]]; then
-            args=(window --sport hc)
+            args=(window --sport hc --capture-only)
             if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then args+=(--scheduled-fallback); fi
             python scripts/zonaok_match_cycle.py "${args[@]}"
           else
