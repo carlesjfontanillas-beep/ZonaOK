@@ -71,10 +71,25 @@ jobs:
           python -m unittest discover -s tests -p test_standings_blocks.py -v
           python -m unittest discover -s tests -p test_fecapa_unificat.py -v
           python -m unittest discover -s tests -p test_push_direct.py -v
+      - name: Preparar dependències Python del lector
+        if: steps.window.outputs.run == 'true' && env.MODE != 'plan'
+        id: playwright-version
+        run: |
+          python -m pip install 'playwright>=1.55,<2' 'jsonschema>=4.23,<5'
+          echo "version=$(python -m pip show playwright | awk '/^Version:/{print $2}')" >> "$GITHUB_OUTPUT"
+          echo "platform=$( . /etc/os-release; echo "$ID-$VERSION_ID" )" >> "$GITHUB_OUTPUT"
+      - name: Recuperar navegadors Playwright de la memòria cau
+        if: steps.window.outputs.run == 'true' && env.MODE != 'plan'
+        uses: actions/cache@v4
+        continue-on-error: true
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ runner.arch }}-${{ steps.playwright-version.outputs.platform }}-${{ steps.playwright-version.outputs.version }}-webkit-chromium-v1
       - name: Preparar els lectors FECAPA una vegada per bloc
         if: steps.window.outputs.run == 'true' && env.MODE != 'plan'
         run: |
-          python -m pip install 'playwright>=1.55,<2' 'jsonschema>=4.23,<5'
+          # Always verify browser dependencies on the fresh hosted runner.
+          # Playwright only downloads missing browser revisions.
           python -m playwright install --with-deps webkit chromium
       - name: Importar HC directament, validar i publicar
         if: steps.window.outputs.run == 'true'
