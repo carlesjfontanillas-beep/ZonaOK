@@ -27,11 +27,11 @@ class LiveFinals(unittest.TestCase):
         fresh=dict(missing,finalDetectedAt='2026-12-08T20:18:00Z')
         self.assertLess(live_acta_priority(fresh,clock),live_acta_priority(missing,clock))
         self.assertLess(live_acta_priority(missing,clock,''),live_acta_priority(missing,clock,'2026-12-08T20:10:00Z'))
-    def test_ordinary_acta_waits_45_minutes_after_observed_final(self):
+    def test_ordinary_acta_due_immediately_after_observed_final(self):
         clock=datetime(2026,12,12,12,0,tzinfo=timezone.utc)
         r={'iso':'2026-12-12','time':'10:00','competition':'ALEVI OR','status':'FINAL',
            'homeScore':3,'awayScore':2,'finalDetectedAt':'2026-12-12T11:15:00Z'}
-        self.assertFalse(live_acta_pending(r,clock-timedelta(minutes=1)))
+        self.assertTrue(live_acta_pending(r,clock-timedelta(minutes=45)))
         self.assertTrue(live_acta_pending(r,clock))
         self.assertFalse(live_acta_pending(dict(r,actaState='available'),clock))
         self.assertTrue(live_acta_pending(dict(r,leagueId='4774'),clock-timedelta(minutes=1)))
