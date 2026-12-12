@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-12T17:23:01.800287+00:00",
+  "capturedAt": "2026-12-12T17:30:09.886541+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -9280,8 +9280,8 @@
       "category": "JUVENIL",
       "competition": "JUVENIL OR",
       "leagueId": "4784",
-      "capturedAt": "2026-12-12T16:54:26.757472+00:00",
-      "standingsAt": "2026-12-12T16:54:26.757472+00:00",
+      "capturedAt": "2026-12-12T17:30:09.886541+00:00",
+      "standingsAt": "2026-12-12T17:30:09.886541+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=clasificaciones",
       "standings": [
         {
@@ -9291,18 +9291,18 @@
           "teamLogo": "/fecapa/images/logos_clubes/252_1.png",
           "played": "11",
           "points": "31",
-          "gf": "64",
+          "gf": "66",
           "ga": "14",
-          "difference": "50",
+          "difference": "52",
           "stats": {
             "PTS": "31",
             "PJ": "11",
             "PG": "10",
             "PE": "1",
             "PP": "0",
-            "GF": "64",
+            "GF": "66",
             "GC": "14",
-            "DIF": "50"
+            "DIF": "52"
           },
           "shortTeam": "IHCA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -9338,8 +9338,8 @@
           "played": "10",
           "points": "14",
           "gf": "39",
-          "ga": "23",
-          "difference": "16",
+          "ga": "25",
+          "difference": "14",
           "stats": {
             "PTS": "14",
             "PJ": "10",
@@ -9347,8 +9347,8 @@
             "PE": "2",
             "PP": "4",
             "GF": "39",
-            "GC": "23",
-            "DIF": "16"
+            "GC": "25",
+            "DIF": "14"
           },
           "shortTeam": "AHC",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -9358,19 +9358,19 @@
           "team": "GEIEG A",
           "teamId": "11448",
           "teamLogo": "/fecapa/images/logos_clubes/311.png",
-          "played": "9",
-          "points": "12",
-          "gf": "29",
-          "ga": "43",
+          "played": "10",
+          "points": "13",
+          "gf": "37",
+          "ga": "51",
           "difference": "-14",
           "stats": {
-            "PTS": "12",
-            "PJ": "9",
+            "PTS": "13",
+            "PJ": "10",
             "PG": "4",
-            "PE": "0",
+            "PE": "1",
             "PP": "5",
-            "GF": "29",
-            "GC": "43",
+            "GF": "37",
+            "GC": "51",
             "DIF": "-14"
           },
           "shortTeam": "GEGA",
@@ -9427,19 +9427,19 @@
           "team": "CP SANT CELONI B",
           "teamId": "12589",
           "teamLogo": "/fecapa/images/logos_clubes/281.png",
-          "played": "9",
-          "points": "2",
-          "gf": "20",
-          "ga": "72",
+          "played": "10",
+          "points": "3",
+          "gf": "28",
+          "ga": "80",
           "difference": "-52",
           "stats": {
-            "PTS": "2",
-            "PJ": "9",
+            "PTS": "3",
+            "PJ": "10",
             "PG": "0",
-            "PE": "2",
+            "PE": "3",
             "PP": "7",
-            "GF": "20",
-            "GC": "72",
+            "GF": "28",
+            "GC": "80",
             "DIF": "-52"
           },
           "shortTeam": "CPSC",
@@ -26901,8 +26901,8 @@
       "competition": "BCN BENJAMÍ PLATA",
       "leagueId": "4811",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4811&vista=clasificaciones",
-      "capturedAt": "2026-12-12T12:22:54.177061+00:00",
-      "standingsAt": "2026-12-12T12:22:54.177061+00:00",
+      "capturedAt": "2026-12-12T17:30:09.886541+00:00",
+      "standingsAt": "2026-12-12T17:30:09.886541+00:00",
       "standings": [
         {
           "pos": "1",
@@ -26955,20 +26955,20 @@
           "team": "MARTINELIA MANLLEU B",
           "teamId": "11311",
           "teamLogo": "/fecapa/images/logos_clubes/259.png",
-          "played": "7",
+          "played": "8",
           "points": "18",
-          "gf": "58",
-          "ga": "16",
-          "difference": "42",
+          "gf": "61",
+          "ga": "20",
+          "difference": "41",
           "stats": {
             "PTS": "18",
-            "PJ": "7",
+            "PJ": "8",
             "PG": "6",
             "PE": "0",
-            "PP": "1",
-            "GF": "58",
-            "GC": "16",
-            "DIF": "42"
+            "PP": "2",
+            "GF": "61",
+            "GC": "20",
+            "DIF": "41"
           },
           "shortTeam": "CPMB",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -27021,6 +27021,29 @@
         },
         {
           "pos": "6",
+          "team": "CP TARADELL",
+          "teamId": "11359",
+          "teamLogo": "/fecapa/images/logos_clubes/295.png",
+          "played": "8",
+          "points": "15",
+          "gf": "49",
+          "ga": "43",
+          "difference": "6",
+          "stats": {
+            "PTS": "15",
+            "PJ": "8",
+            "PG": "5",
+            "PE": "0",
+            "PP": "3",
+            "GF": "49",
+            "GC": "43",
+            "DIF": "6"
+          },
+          "shortTeam": "CPT",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "7",
           "team": "SE LA SALLE BONANOVA A",
           "teamId": "11839",
           "teamLogo": "/fecapa/images/logos_clubes/727.png",
@@ -27043,7 +27066,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "7",
+          "pos": "8",
           "team": "CPI SANT IGNASI B",
           "teamId": "11690",
           "teamLogo": "/fecapa/images/logos_clubes/398.png",
@@ -27063,29 +27086,6 @@
             "DIF": "26"
           },
           "shortTeam": "CSIB",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "8",
-          "team": "CP TARADELL",
-          "teamId": "11359",
-          "teamLogo": "/fecapa/images/logos_clubes/295.png",
-          "played": "7",
-          "points": "12",
-          "gf": "45",
-          "ga": "40",
-          "difference": "5",
-          "stats": {
-            "PTS": "12",
-            "PJ": "7",
-            "PG": "4",
-            "PE": "0",
-            "PP": "3",
-            "GF": "45",
-            "GC": "40",
-            "DIF": "5"
-          },
-          "shortTeam": "CPT",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -32777,8 +32777,8 @@
       "category": "BENJAMÍ OR GIRONA",
       "competition": "BENJAMÍ OR GIRONA",
       "leagueId": "4822",
-      "capturedAt": "2026-12-12T12:37:09.784504+00:00",
-      "standingsAt": "2026-12-12T12:37:09.784504+00:00",
+      "capturedAt": "2026-12-12T17:30:09.886541+00:00",
+      "standingsAt": "2026-12-12T17:30:09.886541+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4822&vista=clasificaciones",
       "standings": [
         {
@@ -32855,20 +32855,20 @@
           "team": "GIRONA CLUB HOQUEI A",
           "teamId": "11618",
           "teamLogo": "/fecapa/images/logos_clubes/312_1.png",
-          "played": "8",
-          "points": "14",
-          "gf": "40",
-          "ga": "19",
-          "difference": "21",
+          "played": "9",
+          "points": "17",
+          "gf": "47",
+          "ga": "20",
+          "difference": "27",
           "stats": {
-            "PTS": "14",
-            "PJ": "8",
-            "PG": "4",
+            "PTS": "17",
+            "PJ": "9",
+            "PG": "5",
             "PE": "2",
             "PP": "2",
-            "GF": "40",
-            "GC": "19",
-            "DIF": "21"
+            "GF": "47",
+            "GC": "20",
+            "DIF": "27"
           },
           "shortTeam": "GCHA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -32970,20 +32970,20 @@
           "team": "CH FIGUERES",
           "teamId": "12574",
           "teamLogo": "/fecapa/images/logos_clubes/518_1.png",
-          "played": "8",
+          "played": "9",
           "points": "3",
-          "gf": "15",
-          "ga": "64",
-          "difference": "-49",
+          "gf": "16",
+          "ga": "71",
+          "difference": "-55",
           "stats": {
             "PTS": "3",
-            "PJ": "8",
+            "PJ": "9",
             "PG": "1",
             "PE": "0",
-            "PP": "7",
-            "GF": "15",
-            "GC": "64",
-            "DIF": "-49"
+            "PP": "8",
+            "GF": "16",
+            "GC": "71",
+            "DIF": "-55"
           },
           "shortTeam": "BENJ",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -45943,6 +45943,12 @@
     {
       "leagueId": "4811",
       "group": "BCN BENJAMÍ PLATA 4",
+      "team": "CP TARADELL",
+      "shortTeam": "CPT"
+    },
+    {
+      "leagueId": "4811",
+      "group": "BCN BENJAMÍ PLATA 4",
       "team": "SE LA SALLE BONANOVA A",
       "shortTeam": "LSBA"
     },
@@ -45951,12 +45957,6 @@
       "group": "BCN BENJAMÍ PLATA 4",
       "team": "CPI SANT IGNASI B",
       "shortTeam": "CSIB"
-    },
-    {
-      "leagueId": "4811",
-      "group": "BCN BENJAMÍ PLATA 4",
-      "team": "CP TARADELL",
-      "shortTeam": "CPT"
     },
     {
       "leagueId": "4811",
