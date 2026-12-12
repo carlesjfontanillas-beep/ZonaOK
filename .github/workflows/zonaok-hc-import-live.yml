@@ -63,8 +63,8 @@ jobs:
           else
             echo 'run=true' >> "$GITHUB_OUTPUT"
           fi
-      - name: Validar importador independent
-        if: steps.window.outputs.run == 'true' || github.event_name == 'push'
+      - name: Validar importador independent després de canvi de codi
+        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && !inputs.match_cycle_only)
         run: |
           python -m py_compile scripts/zonaok_hc_import_live.py
           python -m unittest discover -s tests -p test_hc_import_live.py -v
