@@ -553,6 +553,8 @@ def selected_task(s, d, now):
     if retry and now<retry:return None
     if DATA_LANE:
         return next_task({**s,'pending':{k:v for k,v in s['pending'].items() if v['kind'] in POSTMATCH_KINDS}})
+    if os.environ.get('ZONAOK_HOURLY_RECOVERY')=='1':
+        return next_task({**s,'pending':{k:v for k,v in s['pending'].items() if v['kind']=='calendar' and v.get('hourlyRecovery')}})
     if os.environ.get('ZONAOK_DIRECTE_ONLY') != '1':
         kinds = set(os.environ.get('ZONAOK_NIGHT_KINDS', '').split(',')) - {''}
         if kinds:
