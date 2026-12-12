@@ -515168,6 +515168,79 @@
         }
       },
       "statsRevision": 4
+    },
+    "4787|149680": {
+      "status": "verified",
+      "fingerprint": "[4,3,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4787&vista=calendar&partido=149680\"]",
+      "checkedAt": "2026-12-12T16:14:15.855670+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "4",
+            "away": "3"
+          },
+          "FALTES": {
+            "home": "8",
+            "away": "2"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "1"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 8,
+          "away": 2
+        },
+        "header": {
+          "competition": "INFANTIL PLATA 1",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ D ESPORTS LA JONQUERA",
+          "dateTime": "12/12/2026 - 16:00",
+          "round": "JORNADA 11",
+          "referee1": "RAMOS MONTALS, PERE"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "ARCHE SUÑER, GEMMA"
+            },
+            {
+              "role": "Delegat",
+              "name": "FIGUERAS MASIAS, JORDI"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "HORTA VILERT, JORDI"
+            },
+            {
+              "role": "Delegat",
+              "name": "NOGUER FIGUERAS, ENRIC"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "4-3",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
     }
   }
 }
