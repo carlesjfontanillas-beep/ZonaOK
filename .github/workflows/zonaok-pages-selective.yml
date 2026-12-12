@@ -67,6 +67,7 @@ jobs:
       pages: write
       id-token: write
       deployments: read
+      actions: read
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -127,6 +128,24 @@ jobs:
         if: steps.gate.outputs.run == 'true'
         with:
           path: ${{ runner.temp }}/zonaok-pages
+      - name: Esperar la indexació de l'artefacte Pages a GitHub
+        if: steps.gate.outputs.run == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # Upload succeeds before the Actions artifact index becomes visible
+          # on some runs. Deploying immediately returns a false 404.
+          for attempt in 1 2 3 4 5 6 7 8 9 10; do
+            artifact="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" --jq '.artifacts[] | select(.name == "github-pages" and .expired == false) | .id' || true)"
+            if [[ "$artifact" =~ ^[0-9]+$ ]]; then
+              echo "Pages artifact indexed: $artifact"
+              exit 0
+            fi
+            sleep 3
+          done
+          echo "::error::GitHub has not indexed this run's Pages artifact"
+          exit 1
       - uses: actions/deploy-pages@v4
         id: deployment
         if: steps.gate.outputs.run == 'true'
