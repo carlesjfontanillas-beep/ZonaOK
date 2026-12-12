@@ -1,137 +1,10 @@
 {
   "new": 0,
-  "updated": 13,
-  "unmatched": 3,
+  "updated": 17,
+  "unmatched": 2,
   "ambiguousOrInvalid": 0,
-  "unchanged": 56,
+  "unchanged": 50,
   "unmatchedDetails": [
-    {
-      "reason": "no_unique_fixture",
-      "fecapa": {
-        "iso": "2026-12-12",
-        "time": "17:30",
-        "competition": "OK LIGA IBERDROLA",
-        "home": "CPV",
-        "away": "PHSC",
-        "homeScore": 1,
-        "awayScore": 2,
-        "homeLogo": "",
-        "awayLogo": "",
-        "leagueId": "",
-        "matchId": "",
-        "status": "EN JOC"
-      },
-      "sameTimeCandidates": [
-        {
-          "iso": "2026-12-12",
-          "time": "17:30",
-          "competition": "2ª CATALANA GRUP B",
-          "home": "HOQUEI CLARET",
-          "away": "LLISTA-BELL-LLOC",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-12",
-          "time": "17:30",
-          "competition": "2ª CATALANA GRUP C",
-          "home": "CP JONQUERENC",
-          "away": "CPI SANT IGNASI",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-12",
-          "time": "17:30",
-          "competition": "2ª CATALANA GRUP D",
-          "home": "CP CONGRÉS",
-          "away": "CLUB ESPORTIU OLESA PATÍ",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-12",
-          "time": "17:30",
-          "competition": "ALEVÍ OR 3",
-          "home": "VICIO PHC SANT CUGAT A",
-          "away": "CLUB PATI CALAFELL C",
-          "leagueId": "4789",
-          "matchId": "152573"
-        },
-        {
-          "iso": "2026-12-12",
-          "time": "17:30",
-          "competition": "ALEVÍ PLATA 6",
-          "home": "OXFORD HC SALT B",
-          "away": "CH PALAFRUGELL B",
-          "leagueId": "4790",
-          "matchId": "149313"
-        },
-        {
-          "iso": "2026-12-12",
-          "time": "17:30",
-          "competition": "BCN BENJAMÍ PLATA 4",
-          "home": "CP TARADELL",
-          "away": "MARTINELIA MANLLEU B",
-          "leagueId": "4811",
-          "matchId": "155474"
-        },
-        {
-          "iso": "2026-12-12",
-          "time": "17:30",
-          "competition": "BENJAMÍ LLEIDA F1",
-          "home": "CLUB HOQUEI MOLLERUSSA",
-          "away": "CLUB HOQUEI CADÍ A",
-          "leagueId": "5027",
-          "matchId": "163353"
-        },
-        {
-          "iso": "2026-12-12",
-          "time": "17:30",
-          "competition": "FEM 15 PLATA",
-          "home": "PONS LLEIDA",
-          "away": "CH LLORET CAFÈS CORNELLÀ",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-12",
-          "time": "17:30",
-          "competition": "INFANTIL PLATA 6",
-          "home": "CE NOIA FREIXENET C",
-          "away": "CLUB PATI CALAFELL B",
-          "leagueId": "4787",
-          "matchId": "157932"
-        },
-        {
-          "iso": "2026-12-12",
-          "time": "17:30",
-          "competition": "JUVENIL OR 1",
-          "home": "CLUB HOQUEI PRAT A",
-          "away": "SHUM FRIT RAVICH",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-12",
-          "time": "17:30",
-          "competition": "JUVENIL OR 7",
-          "home": "CP RIUDEBITLLES",
-          "away": "UNIÓ ESPORTIVA D'HORTA B",
-          "leagueId": "4784",
-          "matchId": "151677"
-        },
-        {
-          "iso": "2026-12-12",
-          "time": "17:30",
-          "competition": "JUVENIL OR 7",
-          "home": "REUS DEPORTIU A A",
-          "away": "CP MASQUEFA",
-          "leagueId": "4784",
-          "matchId": "151676"
-        }
-      ]
-    },
     {
       "reason": "no_unique_fixture",
       "fecapa": {
@@ -396,8 +269,19 @@
       ]
     }
   ],
-  "stateRegistered": 0,
-  "stateRegistrationDetails": [],
+  "stateRegistered": 1,
+  "stateRegistrationDetails": [
+    {
+      "iso": "2026-12-12",
+      "time": "17:30",
+      "competition": "OK LIGA IBERDROLA",
+      "home": "CPV",
+      "away": "PHSC",
+      "homeScore": 1,
+      "awayScore": 2,
+      "identityPending": []
+    }
+  ],
   "legacyActes": 6868,
-  "resultsLast7Days": 478
+  "resultsLast7Days": 491
 }
