@@ -5,7 +5,7 @@ yet been authorized or verified for WSE. Never send these from this module.
 """
 import re
 from collections import Counter
-from push_prepare import date, LEAGUES
+from push_prepare import date, LEAGUES, agenda_start_identity
 
 SEASON = "2026/2027"
 LIFECYCLE = {"start":"start", "final":"finish", "scheduleChange":"scheduleChange"}
@@ -18,7 +18,7 @@ def adapt(candidate):
         raise ValueError("Not a WSE candidate")
     f = candidate.get("fixture") or {}
     league, match = str(f.get("leagueId","")), str(f.get("matchId",""))
-    if league not in LEAGUES or not match.isdigit():
+    if league not in LEAGUES or (not match.isdigit() and not (candidate.get("event") == "start" and candidate.get("scheduled") is True and match in ("", "None"))):
         raise ValueError("Invalid WS fixture identity")
     if not all(isinstance(f.get(k),str) and f[k].strip() for k in ("iso","time","competition","home","away")):
         raise ValueError("Incomplete WS fixture")
@@ -30,7 +30,7 @@ def adapt(candidate):
     fixture = {k:v for k,v in f.items() if v is not None}
     fixture["category"] = fixture["competition"]
     fixture["group"] = fixture.get("round") or ""
-    fixture["leagueId"], fixture["matchId"] = league,match
+    fixture["leagueId"], fixture["matchId"] = league,match if match.isdigit() else ""
     # Raw IDs match the federation-specific detector convention. A separate
     # source marker prevents accidental HC/HE routing. Hash includes WS.
     fixture["federation"] = "WS"
@@ -73,7 +73,7 @@ def packets(batch):
         try:
             lane,row=adapt(c)
             f=row["fixture"]
-            key=(f["leagueId"],f["matchId"])
+            key=(f["leagueId"],f["matchId"] or agenda_start_identity(f))
             if counts[key]>=2 or c["eventId"] in seen:
                 raise ValueError("Batch cap or duplicate")
             counts[key]+=1
