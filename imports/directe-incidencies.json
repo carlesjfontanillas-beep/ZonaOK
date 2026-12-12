@@ -1,9 +1,9 @@
 {
   "new": 0,
-  "updated": 4,
+  "updated": 6,
   "unmatched": 1,
   "ambiguousOrInvalid": 0,
-  "unchanged": 26,
+  "unchanged": 27,
   "unmatchedDetails": [
     {
       "reason": "no_unique_fixture",
@@ -13,13 +13,13 @@
         "competition": "OK LIGA PLATA NORTE",
         "home": "CDM",
         "away": "PHSC",
-        "homeScore": 0,
+        "homeScore": 1,
         "awayScore": 0,
         "homeLogo": "",
         "awayLogo": "",
         "leagueId": "",
         "matchId": "",
-        "status": "EN JOC"
+        "status": "PERIOD 1"
       },
       "sameTimeCandidates": [
         {
@@ -117,6 +117,6 @@
   ],
   "stateRegistered": 0,
   "stateRegistrationDetails": [],
-  "legacyActes": 6760,
-  "resultsLast7Days": 362
+  "legacyActes": 6767,
+  "resultsLast7Days": 368
 }
