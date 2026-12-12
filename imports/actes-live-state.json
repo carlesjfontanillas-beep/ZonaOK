@@ -72,17 +72,17 @@
       },
       "total": 536,
       "catalogTotal": 12251,
-      "identified": 2,
+      "identified": 3,
       "actaRequired": 3,
       "nationalScoreOnly": 14,
       "nationalWithScore": 14,
       "nationalMissingScore": 0,
       "allWindowMissingScores": 298,
-      "missingHistoricalIDs": 1,
+      "missingHistoricalIDs": 0,
       "missingHistoricalScores": 0,
       "historical": 3,
-      "verified": 1,
-      "historicalUnverified": 2,
+      "verified": 2,
+      "historicalUnverified": 1,
       "pendingWithID": 1
     },
     "after": {
@@ -101,43 +101,14 @@
       "missingHistoricalIDs": 0,
       "missingHistoricalScores": 0,
       "historical": 3,
-      "verified": 1,
-      "historicalUnverified": 2,
-      "pendingWithID": 2
+      "verified": 2,
+      "historicalUnverified": 1,
+      "pendingWithID": 1
     },
     "legacyIDs": 0,
-    "calendarIDs": 1,
-    "checks": [
-      {
-        "league": "4814",
-        "ids": 1,
-        "status": "partial-identifiers",
-        "accepted": 229
-      }
-    ],
-    "untriedLeagues": 0,
-    "territorialDiscovery": {
-      "TARRAGONA": {
-        "status": "control_unavailable"
-      },
-      "LLEIDA": {
-        "status": "control_unavailable"
-      },
-      "BARCELONA": {
-        "status": "control_unavailable"
-      },
-      "GIRONA": {
-        "status": "control_unavailable"
-      }
-    },
-    "selectedLeagues": [
-      "4814"
-    ],
-    "priorityLeagues": {
-      "4814": 1
-    },
-    "unresolvedWithoutLeague": 0,
-    "territorialCandidates": 1
+    "calendarIDs": 0,
+    "checks": [],
+    "untriedLeagues": 0
   },
   "windowFieldAudits": {},
   "windowActAttempts": {
@@ -1021,7 +992,7 @@
     "4775|146650": "2026-12-11T01:19:19.224470+00:00",
     "4775|146651": "2026-12-11T01:19:19.240222+00:00",
     "5045|163687": "2026-12-11T11:46:09.479421+00:00",
-    "4781|153204": "2026-12-12T09:00:41.781409+00:00",
+    "4781|153204": "2026-12-12T09:09:45.758206+00:00",
     "4816|156831": "2026-12-11T17:52:00.198216+00:00",
     "4808|164865": "2026-12-11T18:50:34.234092+00:00",
     "4789|153110": "2026-12-11T19:22:19.003683+00:00",
@@ -8987,7 +8958,7 @@
     "4781|153204": {
       "status": "pending",
       "reason": "TimeoutError",
-      "checkedAt": "2026-12-12T09:00:41.781409+00:00",
+      "checkedAt": "2026-12-12T09:09:45.758206+00:00",
       "staffSides": {
         "home": 0,
         "away": 0
@@ -9372,9 +9343,9 @@
       "missingHistoricalIDs": 0,
       "missingHistoricalScores": 0,
       "historical": 3,
-      "verified": 1,
-      "historicalUnverified": 2,
-      "pendingWithID": 2
+      "verified": 2,
+      "historicalUnverified": 1,
+      "pendingWithID": 1
     },
     "after": {
       "window": {
@@ -9396,39 +9367,24 @@
       "historicalUnverified": 1,
       "pendingWithID": 1
     },
-    "selected": 2,
-    "attempted": 2,
-    "verified": 1,
+    "selected": 1,
+    "attempted": 1,
+    "verified": 0,
     "pending": 1,
     "reasons": {
       "TimeoutError": 1
     },
     "reusedVerified": 0,
     "matchDiagnostics": {
-      "4814|156419": {
-        "status": "verified",
-        "reason": null,
-        "checkedAt": "2026-12-12T09:00:41.781360+00:00",
-        "staffSides": {
-          "home": 3,
-          "away": 2
-        }
-      },
       "4781|153204": {
         "status": "pending",
         "reason": "TimeoutError",
-        "checkedAt": "2026-12-12T09:00:41.781409+00:00",
+        "checkedAt": "2026-12-12T09:09:45.758206+00:00",
         "staffSides": {
           "home": 0,
           "away": 0
         }
       }
-    },
-    "freshOfficialScores": {
-      "4814|156419": [
-        4,
-        1
-      ]
     },
     "remainingEligible": 1,
     "coverage": {
@@ -9511,7 +9467,7 @@
         "lastAttempt": {
           "status": "pending",
           "reason": "TimeoutError",
-          "checkedAt": "2026-12-12T09:00:41.781409+00:00",
+          "checkedAt": "2026-12-12T09:09:45.758206+00:00",
           "staffSides": {
             "home": 0,
             "away": 0
@@ -9519,11 +9475,11 @@
         }
       }
     },
-    "readyNext": 1,
+    "readyNext": 0,
     "players": 9995,
     "appearances": 98902
   },
-  "lastActsFinishedAt": "2026-12-12T09:01:13Z",
+  "lastActsFinishedAt": "2026-12-12T09:10:18Z",
   "territorialDiscoveryAt": "2026-12-12T08:59:14Z",
   "territorialCalendarIds": [
     "4817"
