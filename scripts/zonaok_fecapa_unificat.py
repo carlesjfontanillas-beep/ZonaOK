@@ -894,6 +894,7 @@ def base_calendar_scores(targets,accepted,all_fixtures):
     calendar phase. No final status is fabricated from a numeric score."""
     out=[]
     for old in targets:
+        if score_tuple(old):continue  # a scored fixture needs only its IDP; never overwrite its result
         key=base_fixture_key(old)
         if sum(base_fixture_key(r)==key for r in all_fixtures)!=1:continue
         found=[r for r in accepted if base_fixture_key(r,old.get('competition'))==key and score_tuple(r)
