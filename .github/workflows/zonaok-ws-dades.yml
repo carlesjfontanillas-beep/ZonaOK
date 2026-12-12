@@ -2,6 +2,7 @@ name: "ZonaOK - WS Dades"
 on:
   schedule:
     - cron: '17 * * * *'
+    - cron: '47 * * * *' # redundant wake-up while recovery work remains
   workflow_dispatch:
   push:
     branches: [main]
@@ -55,5 +56,5 @@ jobs:
               git pull --rebase origin main
               git push origin HEAD:main
             fi
-            if ! python -c 'import json; d=json.load(open("ws/auto-estat.json")); raise SystemExit(0 if any(t["attempts"]<2 and not t.get("deferredUntil") for t in d["pending"].values()) else 1)'; then break; fi
+            if ! PYTHONPATH=worldskate python -c 'from initial_queue import read, discover, pending_tasks; raise SystemExit(0 if pending_tasks(read("auto-estat"), discover()) else 1)'; then break; fi
           done
