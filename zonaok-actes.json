@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-12T11:56:02Z",
+  "generatedAt": "2026-12-12T12:06:58Z",
   "source": "FECAPA-PLAYWRIGHT",
   "fixtures": [
     {
@@ -60223,6 +60223,15 @@
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4803&vista=calendar&partido=157244"
     },
     {
+      "league": "4783",
+      "id": "150884",
+      "iso": "2026-12-12",
+      "time": "11:30",
+      "home": "CLUB PATÍ CENTELLES",
+      "away": "CH NAVARCLES",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4783&vista=calendar&partido=150884"
+    },
+    {
       "league": "4822",
       "id": "163014",
       "iso": "2026-12-12",
@@ -60230,6 +60239,24 @@
       "home": "CH OLOT B",
       "away": "CH OLOT A",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4822&vista=calendar&partido=163014"
+    },
+    {
+      "league": "4816",
+      "id": "156956",
+      "iso": "2026-12-12",
+      "time": "11:45",
+      "home": "JOIERIA MONER SANT RAMON",
+      "away": "UEH BARBERÀ",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4816&vista=calendar&partido=156956"
+    },
+    {
+      "league": "4834",
+      "id": "163496",
+      "iso": "2026-12-12",
+      "time": "12:00",
+      "home": "CP ESNECA FRAGA",
+      "away": "CLUB HOQUEI CADÍ B",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4834&vista=calendar&partido=163496"
     }
   ]
 }

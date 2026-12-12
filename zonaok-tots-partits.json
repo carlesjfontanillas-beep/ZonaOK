@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-12T12:02:05Z",
+  "updatedAt": "2026-12-12T12:06:56Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-11T08:25:10Z",
@@ -166087,20 +166087,22 @@
       "venue": "PAVELLÓ D ESPORTS DE CENTELLES",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "150884",
+      "leagueId": "4783",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4783&vista=calendar&partido=150884",
       "status": "FINAL",
       "round": "",
       "homeScore": 8,
       "awayScore": 4,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-12T12:02:03Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-12T12:04:14.097858+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-12T12:02:03Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-12T11:58:13Z",
-      "lastDirecteAt": "2026-12-12T12:02:03Z"
+      "lastDirecteAt": "2026-12-12T12:02:03Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-12T12:04:14.097858+00:00"
     },
     {
       "iso": "2026-12-12",
@@ -166161,20 +166163,22 @@
       "venue": "PISTA COL.LEGI SANT RAMON",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "156956",
+      "leagueId": "4816",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4816&vista=calendar&partido=156956",
       "status": "FINAL",
       "round": "",
       "homeScore": 4,
       "awayScore": 0,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-12T12:02:03Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-12T12:04:14.103489+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-12T12:02:03Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-12T11:58:13Z",
-      "lastDirecteAt": "2026-12-12T12:02:03Z"
+      "lastDirecteAt": "2026-12-12T12:02:03Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-12T12:04:14.103489+00:00"
     },
     {
       "iso": "2026-12-12",
@@ -166331,16 +166335,16 @@
       "venue": "PAVELLO DEL SOTET FRAGA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "163496",
+      "leagueId": "4834",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4834&vista=calendar&partido=163496",
       "status": "FINAL",
       "round": "",
       "homeScore": 2,
       "awayScore": 3,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-12T12:02:03Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-12T12:04:21.934741+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-12T12:02:03Z",
       "lastAgendaAt": "2026-11-28T09:15:45Z",
       "agendaScheduleChange": {
@@ -166350,7 +166354,9 @@
         "proof": "unique-season-pair"
       },
       "finalDetectedAt": "2026-12-12T12:02:03Z",
-      "lastDirecteAt": "2026-12-12T12:02:03Z"
+      "lastDirecteAt": "2026-12-12T12:02:03Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-12T12:04:21.934741+00:00"
     },
     {
       "iso": "2026-12-12",
@@ -288785,8 +288791,8 @@
   "stats": {
     "total": 12251,
     "withScores": 6787,
-    "withActaLinks": 6692,
-    "verifiedActes": 6598
+    "withActaLinks": 6695,
+    "verifiedActes": 6601
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",

@@ -506529,6 +506529,225 @@
         }
       },
       "statsRevision": 4
+    },
+    "4783|150884": {
+      "status": "verified",
+      "fingerprint": "[8,4,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4783&vista=calendar&partido=150884\"]",
+      "checkedAt": "2026-12-12T12:04:14.097858+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "8",
+            "away": "4"
+          },
+          "FALTES": {
+            "home": "7",
+            "away": "7"
+          },
+          "TARGETES BLAVES": {
+            "home": "2",
+            "away": "1"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 7,
+          "away": 7
+        },
+        "header": {
+          "competition": "JÚNIOR PLATA 2",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ D ESPORTS DE CENTELLES",
+          "dateTime": "12/12/2026 - 11:30",
+          "round": "JORNADA 11",
+          "referee1": "LARIBAL ABANTE, RICARD"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "JIMENEZ TARRAZON, CRISTINA"
+            },
+            {
+              "role": "Delegat",
+              "name": "PONT DANES, ELIA"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "FORCADA PRAT, ARNAU"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "SENSADA CORREAS, ELOI"
+            },
+            {
+              "role": "Delegat",
+              "name": "BARCO CEPA, MANU"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "8-4",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4834|163496": {
+      "status": "verified",
+      "fingerprint": "[2,3,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4834&vista=calendar&partido=163496\"]",
+      "checkedAt": "2026-12-12T12:04:21.934741+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "2",
+            "away": "3"
+          },
+          "FALTES": {
+            "home": "0",
+            "away": "0"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 0,
+          "away": 0
+        },
+        "header": {
+          "competition": "PREBENJAMÍ PLATA-BRONZE F1",
+          "season": "2026/2027",
+          "venue": "PAVELLO DEL SOTET FRAGA",
+          "dateTime": "12/12/2026 - 12:00",
+          "round": "JORNADA 7",
+          "referee1": "CASTELLS LAGUARDA, RAFAEL"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "LOPEZ LOPEZ, LEYRE"
+            },
+            {
+              "role": "Delegat",
+              "name": "BETRIAN VILLAS, DAVID"
+            }
+          ],
+          "away": [
+            {
+              "role": "Delegat",
+              "name": "MASOT SOTO, ALEXANDRE"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "2-3",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4816|156956": {
+      "status": "verified",
+      "fingerprint": "[4,0,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4816&vista=calendar&partido=156956\"]",
+      "checkedAt": "2026-12-12T12:04:14.103489+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "4",
+            "away": "0"
+          },
+          "FALTES": {
+            "home": "5",
+            "away": "3"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 5,
+          "away": 3
+        },
+        "header": {
+          "competition": "BCN PB-INICIACIO 3",
+          "season": "2026/2027",
+          "venue": "PISTA COL.LEGI SANT RAMON",
+          "dateTime": "12/12/2026 - 11:45",
+          "round": "JORNADA 11",
+          "referee1": "MARSINYACH GANGONELLS, JULIA"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Delegat",
+              "name": "MIRET ROS, JOAN"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "GARCIA MARTINEZ, ORIOL"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "CUBELES LOPEZ, OSCAR"
+            },
+            {
+              "role": "Delegat",
+              "name": "LOPEZ GARCIA, MARIA TERESA"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "4-0",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
     }
   }
 }
