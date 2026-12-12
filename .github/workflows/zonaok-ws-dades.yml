@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/zonaok-ws-dades.yml']
+    paths: ['.github/workflows/zonaok-ws-dades.yml','worldskate/initial_queue.py','worldskate/test_queue_fairness.py']
 permissions:
   contents: write
 concurrency:
