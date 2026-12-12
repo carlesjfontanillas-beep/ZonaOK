@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-12T12:43:36Z",
+  "updatedAt": "2026-12-12T12:52:09Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-11T08:25:10Z",
@@ -166416,20 +166416,22 @@
       "venue": "PAVELLÓ HOQUEI SENTMENAT",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "159296",
+      "leagueId": "4791",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4791&vista=calendar&partido=159296",
       "status": "FINAL",
       "round": "",
       "homeScore": 3,
       "awayScore": 3,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-12T12:43:36Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-12T12:45:44.293983+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-12T12:43:36Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-12T12:40:55Z",
-      "lastDirecteAt": "2026-12-12T12:43:36Z"
+      "lastDirecteAt": "2026-12-12T12:43:36Z",
+      "actaCheckedAt": "2026-12-12T12:45:44.293983+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-12-12",
@@ -166576,20 +166578,22 @@
       "venue": "PAVELLÓ MUNICIPAL D ESPORTS D AMPOSTA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "161248",
+      "leagueId": "4820",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4820&vista=calendar&partido=161248",
       "status": "FINAL",
       "round": "",
       "homeScore": 3,
       "awayScore": 2,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-12T12:43:36Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-12T12:45:44.303053+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-12T12:43:36Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-12T12:40:55Z",
-      "lastDirecteAt": "2026-12-12T12:43:36Z"
+      "lastDirecteAt": "2026-12-12T12:43:36Z",
+      "actaCheckedAt": "2026-12-12T12:45:44.303053+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-12-12",
@@ -166952,20 +166956,22 @@
       "venue": "PAVELLÓ COL·LEGI SANT JOSEP",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "163433",
+      "leagueId": "4833",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4833&vista=calendar&partido=163433",
       "status": "FINAL",
       "round": "",
       "homeScore": 4,
       "awayScore": 0,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-12T12:43:36Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-12T12:45:51.526948+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-12T12:43:36Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-12T12:40:55Z",
-      "lastDirecteAt": "2026-12-12T12:43:36Z"
+      "lastDirecteAt": "2026-12-12T12:43:36Z",
+      "actaCheckedAt": "2026-12-12T12:45:51.526948+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-12-12",
@@ -288876,8 +288882,8 @@
   "stats": {
     "total": 12251,
     "withScores": 6809,
-    "withActaLinks": 6714,
-    "verifiedActes": 6620
+    "withActaLinks": 6717,
+    "verifiedActes": 6623
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
