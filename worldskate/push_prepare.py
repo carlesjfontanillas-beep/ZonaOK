@@ -58,8 +58,8 @@ def prepare(fixtures, captures, state, now=None):
                 continue
             if when < start-timedelta(hours=1) or when >= end:
                 continue
-            eid = identity(league, match, "scheduled-start" if kind == "start" else "final" if kind == "final" else source_id)
-            if eid in seen:
+            eid = agenda_start_identity(f) if kind == "start" else identity(league, match, "final" if kind == "final" else source_id)
+            if eid in seen or (kind == "start" and identity(league,match,"scheduled-start") in seen):
                 continue
             seen.add(eid)
             if first:
@@ -109,6 +109,13 @@ def acknowledge(state, confirmed_ids):
     return {**state, "queue":[e for e in state.get("queue",[])
                               if e["eventId"] not in ids]}
 
+def agenda_start_identity(f):
+    """Stable agenda identity independent of later official match ID discovery."""
+    import unicodedata
+    def norm(v):
+        return " ".join(unicodedata.normalize("NFKC", str(v or "")).casefold().split())
+    return identity(str(f.get("leagueId")), "|".join(norm(f.get(k)) for k in ("iso","time","home","away")), "agenda-start")
+
 def scheduled_starts(fixtures, state, now=None):
     """Generate an agenda start only for an explicitly verified offset-aware time.
     No replay after a missed polling window; no real delivery here.
@@ -124,14 +131,17 @@ def scheduled_starts(fixtures, state, now=None):
         status = str(f.get("status","")).upper()
         if (f.get("source") != "WSE" or f.get("federation") != "WS"
             or f.get("scheduleConfirmed") is not True or league not in LEAGUES
-            or not match.isdigit() or not start or not f.get("home") or not f.get("away")
+            or not start or not f.get("home") or not f.get("away") or not f.get("iso") or not f.get("time")
             or status in {"FINAL","CANCELADO","CANCELLED","APLAZADO","POSTPONED","SUSPENDIDO","ANULADO"}
             or not start <= now < start + timedelta(minutes=5)):
             continue
-        eid = identity(league,match,"scheduled-start")
-        if eid in seen:
+        eid = agenda_start_identity(f)
+        legacy = identity(league,match,"scheduled-start") if match.isdigit() else None
+        if eid in seen or legacy in seen:
             continue
         seen.add(eid)
+        if legacy:
+            seen.add(legacy)
         queue.append({"eventId":eid,"source":"WSE","federation":"WS","event":"start",
                       "observedAt":start.isoformat(),"scheduled":True,
                       "fixture":{**{k:f.get(k) for k in ("competition","iso","time","home","away")},
