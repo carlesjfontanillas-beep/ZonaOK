@@ -1,9 +1,9 @@
 {
   "new": 0,
-  "updated": 3,
-  "unmatched": 3,
+  "updated": 2,
+  "unmatched": 4,
   "ambiguousOrInvalid": 0,
-  "unchanged": 45,
+  "unchanged": 44,
   "unmatchedDetails": [
     {
       "reason": "no_unique_fixture",
@@ -19,7 +19,7 @@
         "awayLogo": "",
         "leagueId": "",
         "matchId": "",
-        "status": "BREAK"
+        "status": "EN JOC"
       },
       "sameTimeCandidates": [
         {
@@ -47,7 +47,7 @@
         "awayLogo": "",
         "leagueId": "",
         "matchId": "",
-        "status": "PERIOD 1"
+        "status": "EN JOC"
       },
       "sameTimeCandidates": [
         {
@@ -159,13 +159,13 @@
         "competition": "OK LIGA PLATA SUR",
         "home": "HCSJ",
         "away": "SHA",
-        "homeScore": 0,
+        "homeScore": 1,
         "awayScore": 0,
         "homeLogo": "",
         "awayLogo": "",
         "leagueId": "",
         "matchId": "",
-        "status": "PERIOD 1"
+        "status": "EN JOC"
       },
       "sameTimeCandidates": [
         {
@@ -196,21 +196,110 @@
           "matchId": ""
         }
       ]
-    }
-  ],
-  "stateRegistered": 1,
-  "stateRegistrationDetails": [
+    },
     {
-      "iso": "2026-12-12",
-      "time": "15:30",
-      "competition": "OK LIGA PLATA NORTE",
-      "home": "CDM",
-      "away": "PHSC",
-      "homeScore": 1,
-      "awayScore": 1,
-      "identityPending": []
+      "reason": "no_unique_fixture",
+      "fecapa": {
+        "iso": "2026-12-12",
+        "time": "17:00",
+        "competition": "OK LIGA PLATA NORTE",
+        "home": "ACO",
+        "away": "REUS",
+        "homeScore": 0,
+        "awayScore": 0,
+        "homeLogo": "",
+        "awayLogo": "",
+        "leagueId": "",
+        "matchId": "",
+        "status": "EN JOC"
+      },
+      "sameTimeCandidates": [
+        {
+          "iso": "2026-12-12",
+          "time": "17:00",
+          "competition": "1ª CATALANA FEMENINA GRUP B",
+          "home": "CP VILANOVA LA DAURADA",
+          "away": "CH MATARÓ",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-12-12",
+          "time": "17:00",
+          "competition": "ALEVÍ OR 5",
+          "home": "MOLLET HC A",
+          "away": "HOQUEI CASAL ESPLUGA B",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-12-12",
+          "time": "17:00",
+          "competition": "BCN PB-INICIACIO 2",
+          "home": "CPI SANT IGNASI B",
+          "away": "CE ARENYS DE MUNT",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-12-12",
+          "time": "17:00",
+          "competition": "FEM 13 OR",
+          "home": "CE ARENYS DE MUNT",
+          "away": "IGUALADA HC",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-12-12",
+          "time": "17:00",
+          "competition": "JÚNIOR PLATA 1",
+          "home": "TRANSLOP ALCAÑIZ CLUB PATIN",
+          "away": "CHP MARTORELL",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-12-12",
+          "time": "17:00",
+          "competition": "JÚNIOR PLATA 2",
+          "home": "UEH BARBERÀ B",
+          "away": "CP CONGRÉS B",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-12-12",
+          "time": "17:00",
+          "competition": "JUVENIL OR 6",
+          "home": "AHC ANDORRA",
+          "away": "IGUALADA HC A",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-12-12",
+          "time": "17:00",
+          "competition": "JUVENIL OR 6",
+          "home": "CP SANT CELONI B",
+          "away": "GEIEG A",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-12-12",
+          "time": "17:00",
+          "competition": "PREBENJAMÍ PLATA GIRONA",
+          "home": "CP CALDES A",
+          "away": "PÈTALS D’ART FDCASSANENC B",
+          "leagueId": "",
+          "matchId": ""
+        }
+      ]
     }
   ],
-  "legacyActes": 6805,
-  "resultsLast7Days": 404
+  "stateRegistered": 0,
+  "stateRegistrationDetails": [],
+  "legacyActes": 6807,
+  "resultsLast7Days": 405
 }
