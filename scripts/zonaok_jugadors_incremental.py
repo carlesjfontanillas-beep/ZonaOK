@@ -213,6 +213,36 @@ def merge_verified(master,candidate):
             merged["fecapaFields"]={**old.get("fecapaFields",{}),**a.get("fecapaFields",{})}
         master["matchAppearances"][key]=merged
 
+
+def replace_verified_match(master,candidate,league,match):
+    """Replace one complete FECAPA acta, including removed players and corrected stats.
+
+    The caller must have validated every summary row against a unique official
+    row. Never call this for a partial or unavailable official acta.
+    """
+    fresh=candidate.get("matchAppearances",{})
+    if not fresh or any(str(a.get("leagueId"))!=str(league) or str(a.get("matchId"))!=str(match)
+                        for a in fresh.values()):
+        raise ValueError("unscoped_official_acta")
+    existing={k:dict(a) for k,a in master["matchAppearances"].items()
+              if str(a.get("leagueId"))==str(league) and str(a.get("matchId"))==str(match)}
+    merge_verified(master,candidate)
+    for k in existing:
+        if k not in fresh:
+            master["matchAppearances"].pop(k,None)
+    for k,a in fresh.items():
+        updated=dict(a)
+        old=existing.get(k,{})
+        # A team-filter link remains valid only for the same official team.
+        if old.get("teamFilterId") and old.get("teamName")==a.get("teamName"):
+            updated["teamFilterId"]=old["teamFilterId"]
+        master["matchAppearances"][k]=updated
+    referenced={str(m["playerId"]) for m in master["memberships"].values()}
+    referenced.update(str(a["playerId"]) for a in master["matchAppearances"].values())
+    for pid in set(master["players"])-referenced:
+        del master["players"][pid]
+    verify_master(master)
+
 async def maintain(a,rows,leagues):
     target=a.private_dir/"jugadors-master.json"
     state_path=a.private_dir/"jugadors-maintenance-state.json"
