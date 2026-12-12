@@ -11,7 +11,7 @@ permissions:
   actions: write
   id-token: write
 concurrency:
-  group: zonaok-nocturn-worker
+  group: zonaok-nocturn-worker-he
   cancel-in-progress: false
 jobs:
   guard:
@@ -34,11 +34,11 @@ jobs:
             esp/auto-estat.json
             .github/zonaok-directe-only
           sparse-checkout-cone-mode: false
-      - name: Confirmar repòs de HC i HE
+      - name: Confirmar repòs de HE
         id: gate
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/zonaok_nocturn.py gate --minutes 10
+        run: python3 scripts/zonaok_nocturn.py gate --sport he --minutes 10
   importar:
     name: "ZonaOK Nocturn - HE Jugadors"
     needs: guard
