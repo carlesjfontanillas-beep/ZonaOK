@@ -5,11 +5,11 @@ from lectors import incident_id, incident_norm
 
 OFFICIAL_TABLES=r"""() => {
  const vis=e=>!!e&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden';
- const modal=[...document.querySelectorAll('#sidgad-ficha-acta .sidgad-acta-hoja')].filter(e=>/OFFICIAL MATCH REPORT ROLLER HOCKEY/i.test(e.textContent||''));
+ const modal=[...document.querySelectorAll('#sidgad-ficha-acta .sidgad-acta-hoja')].filter(e=>/(?:OFFICIAL MATCH REPORT ROLLER HOCKEY|ACTA OFICIAL(?: DE PARTIDO)?(?: DE HOCKEY PATINES)?|ACTA DEL PARTIDO)/i.test(e.textContent||''));
  if(modal.length!==1)return [];
  const txt=e=>String(e?.textContent||'').trim();
  const norm=s=>String(s||'').normalize('NFD').replace(/\p{M}/gu,'').replace(/\s+/g,' ').toUpperCase().trim();
- const root=modal[0], title=/^OFFICIAL MATCH REPORT ROLLER HOCKEY/i;
+ const root=modal[0], title=/^(?:OFFICIAL MATCH REPORT ROLLER HOCKEY|ACTA OFICIAL(?: DE PARTIDO)?(?: DE HOCKEY PATINES)?|ACTA DEL PARTIDO)/i;
  const titleCells=[...root.querySelectorAll('td,th')].filter(c=>!c.querySelector('table')&&title.test(txt(c)));
  if(!titleCells.length)return [];
  // Some official sheets use a header table followed by independent team tables.
@@ -18,7 +18,7 @@ OFFICIAL_TABLES=r"""() => {
  for(let p=section;p&&root.contains(p);p=p.parentElement){
    section=p;
    const content=norm(txt(p));
-   if(/\bHOME\b/.test(content)&&/\bAWAY\b/.test(content)&&/SURNAME/.test(content)&&/MATCH SUMMARY/.test(content))break;
+   if(/\b(?:HOME|LOCAL)\b/.test(content)&&/\b(?:AWAY|VISITANTE)\b/.test(content)&&/SURNAME|APELLIDOS/.test(content)&&/MATCH SUMMARY|RESUMEN PARTIDO|RESUMEN DEL PARTIDO/.test(content))break;
  }
  // Read leaf rows in document order; avoid counting wrapper cells that contain
  // other tables and duplicate all their player rows.
@@ -70,16 +70,16 @@ def official_tables(tables, expected_teams=None):
         f=norm(first)
         # RFEP may render a team heading as a single cell, or as separate
         # physical cells. Do not require the exact synthetic three-cell layout.
-        heading=re.match(r'^(?:EQUIPO\s+)?(HOME|AWAY)\b\s*[:\-]?\s*(.*)$',first,re.I)
+        heading=re.match(r'^(?:EQUIPO\s+)?(HOME|AWAY|LOCAL|VISITANTE)\b\s*[:\-]?\s*(.*)$',first,re.I)
         if heading:
-            side='home' if norm(heading[1])=='HOME' else 'away'
+            side='home' if norm(heading[1]) in ('HOME','LOCAL') else 'away'
             cols=None;card_cols={};powerplay_cols=[];group_labels=[]
             prefix=next(j for j,v in enumerate(physical) if v)
             tail=[heading[2].strip(),*physical[prefix+1:]]
             tail=[v for v in tail if v]
             team_parts=[]
             for v in tail:
-                if norm(v).startswith('TIMEOUTS'):break
+                if norm(v).startswith(('TIMEOUTS','TPOS MUERTOS','TIEMPOS MUERTOS')):break
                 team_parts.append(v)
             joined=re.split(r'\bTIMEOUTS\b',' '.join(team_parts),maxsplit=1,flags=re.I)[0].strip()
             match=re.fullmatch(r'(.+?)\s+(\d{1,3})',joined)
@@ -96,18 +96,19 @@ def official_tables(tables, expected_teams=None):
                 if re.fullmatch(r'TIMEOUTS PERIOD [12]',norm(v)):
                     out['teams'].setdefault(side,{})['timeoutsP'+norm(v)[-1]]=physical[j+1]
             continue
-        if f.rstrip(':')=='MATCH SUMMARY':
+        if f.rstrip(':') in ('MATCH SUMMARY','RESUMEN PARTIDO','RESUMEN DEL PARTIDO'):
             in_periods=True;side=None;cols=None;continue
         if in_periods:
             if f in ('1','2','3','4','PENALTIES','TOTAL'):
                 out['periods'].append({'period':first,'score':physical[1] if len(physical)>1 else '', 'fouls':physical[2] if len(physical)>2 else ''})
             continue
         for j,v in enumerate(physical[:-1]):
-            if norm(v) in ('COMPETITION','SEASON','VENUE','TOWN','DATE - TIME','ROUND','REFEREE 1','REFEREE 2','ASSISTANT REFEREE','TIMEKEEPER','VENUE DELEGATE','WSE DELEGATE','REPORT DELEGATE','START TIME'):
-                out['metadata'][norm(v)]=physical[j+1]
+            metadata_label={'COMPETICION':'COMPETITION','TEMPORADA':'SEASON','FECHA - HORA':'DATE - TIME','FECHA HORA':'DATE - TIME','JORNADA':'ROUND','ARBITRO 1':'REFEREE 1','ARBITRO 2':'REFEREE 2'}.get(norm(v),norm(v))
+            if metadata_label in ('COMPETITION','SEASON','VENUE','TOWN','DATE - TIME','ROUND','REFEREE 1','REFEREE 2','ASSISTANT REFEREE','TIMEKEEPER','VENUE DELEGATE','WSE DELEGATE','REPORT DELEGATE','START TIME'):
+                out['metadata'][metadata_label]=physical[j+1]
         labels=[norm(v) for v in row]
-        if side and any(re.fullmatch(r'SURNAME\s*,?\s*NAME',norm(v)) for v in physical) and 'G' in labels and 'A' in labels:
-            aliases={'number':('NO.','NO','Nº','NUM'), 'startingFive':('5',),'goalkeeper':('P',),'captain':('C',),'name':('SURNAME, NAME','SURNAME NAME','SURNAME,NAME'),'goals':('G',),'assists':('A',)}
+        if side and any(re.fullmatch(r'(?:SURNAME\s*,?\s*NAME|APELLIDOS\s*,?\s*NOMBRE)',norm(v)) for v in physical) and 'G' in labels and ('A' in labels or 'AS' in labels):
+            aliases={'number':('NO.','NO','Nº','NUM'), 'startingFive':('5',),'goalkeeper':('P',),'captain':('C',),'name':('SURNAME, NAME','SURNAME NAME','SURNAME,NAME','APELLIDOS, NOMBRE','APELLIDOS NOMBRE','APELLIDOS,NOMBRE'),'goals':('G',),'assists':('A','AS')}
             cols={}
             for k,options in aliases.items():
                 indices=[j for j,v in enumerate(labels) if v in options]
