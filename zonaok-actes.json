@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-12T16:44:50Z",
+  "generatedAt": "2026-12-12T16:51:35Z",
   "source": "FECAPA-PLAYWRIGHT",
   "fixtures": [
     {
@@ -61447,6 +61447,15 @@
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4787&vista=calendar&partido=149950"
     },
     {
+      "league": "4785",
+      "id": "150333",
+      "iso": "2026-12-12",
+      "time": "16:15",
+      "home": "PONS LLEIDA C",
+      "away": "CLUB PATI CALAFELL C",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar&partido=150333"
+    },
+    {
       "league": "4810",
       "id": "154483",
       "iso": "2026-12-12",
@@ -61474,6 +61483,15 @@
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4823&vista=calendar&partido=161740"
     },
     {
+      "league": "4823",
+      "id": "161741",
+      "iso": "2026-12-12",
+      "time": "16:30",
+      "home": "CH PALAFRUGELL D",
+      "away": "OXFORD HC SALT A",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4823&vista=calendar&partido=161741"
+    },
+    {
       "league": "4793",
       "id": "158297",
       "iso": "2026-12-12",
@@ -61492,6 +61510,15 @@
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar&partido=150454"
     },
     {
+      "league": "4785",
+      "id": "150575",
+      "iso": "2026-12-12",
+      "time": "16:30",
+      "home": "ROTOTANK BIGUES I RIELLS",
+      "away": "FENIE ENERGIA CERDANYOLA CCH C",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar&partido=150575"
+    },
+    {
       "league": "4833",
       "id": "163432",
       "iso": "2026-12-12",
@@ -61508,6 +61535,33 @@
       "home": "CLUB HOQUEI VILA-SECA B",
       "away": "CLUB D'ESPORTS VENDRELL A",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4819&vista=calendar&partido=161294"
+    },
+    {
+      "league": "4815",
+      "id": "156620",
+      "iso": "2026-12-12",
+      "time": "16:45",
+      "home": "HOQUEI PATINS TONA B",
+      "away": "CHP SANT FELIU B",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4815&vista=calendar&partido=156620"
+    },
+    {
+      "league": "4778",
+      "id": "147663",
+      "iso": "2026-12-12",
+      "time": "17:00",
+      "home": "CP VILANOVA LA DAURADA",
+      "away": "CH MATARÓ",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4778&vista=calendar&partido=147663"
+    },
+    {
+      "league": "4784",
+      "id": "151622",
+      "iso": "2026-12-12",
+      "time": "17:00",
+      "home": "AHC ANDORRA",
+      "away": "IGUALADA HC A",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151622"
     }
   ]
 }
