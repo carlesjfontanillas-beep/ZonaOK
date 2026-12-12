@@ -39,6 +39,11 @@ def schedule(doc,standings,now,live_only=False):
     if urgent:
         live, incident_due = hc_capture_due(doc['matches'], now)
         reason = "adaptive_hc_capture"
+    if os.environ.get('ZONAOK_HOURLY_RECOVERY')=='1':
+        from zonaok_fecapa_unificat import base_calendar_targets
+        missing=base_calendar_targets(doc['matches'],now,standings,days=1,all_categories=True)
+        return {'directe':bool(missing),'incidencies':False,'actes':False,'classificacions':False}, {'directeReason':'hourly_pending_results','pendingLeagues':len(missing),'pendingFixtures':sum(map(len,missing.values()))}
+
     finished=[r for r in doc['matches'] if just_finished(r,now)] if urgent else doc['matches']
     evidence_path=Path('imports/jugadors-maintenance-state.json')
     evidence=read(evidence_path).get('matches',{}) if evidence_path.exists() else {}
