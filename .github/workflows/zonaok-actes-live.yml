@@ -41,13 +41,30 @@ jobs:
         run: |
           python - <<'PY'
           import json,os,sys
-          from datetime import datetime,timezone
+          from datetime import datetime,timezone,timedelta
           sys.path.insert(0,'scripts')
           from zonaok_live_finals import recent_acta_final,live_acta_pending
           from zonaok_nocturn import permitted
           rows=json.load(open('zonaok-tots-partits.json'))['matches']
           now=datetime.now(timezone.utc)
-          pending=[r for r in rows if (live_acta_pending(r,now) if os.environ.get('ZONAOK_URGENT_LIVE')=='1' else recent_acta_final(r,now) and r.get('actaState')!='available')]
+          try:
+            state=json.load(open('imports/jugadors-maintenance-state.json')).get('matches',{})
+          except (OSError,ValueError):
+            state={}
+          def recent_verified_due(r):
+            if r.get('actaState')!='available' or not recent_acta_final(r,now):return False
+            today=now.date().isoformat()
+            yesterday=(now.date()-timedelta(days=1)).isoformat()
+            if r.get('iso') not in (today,yesterday):return False
+            key=str(r.get('leagueId') or '')+'|'+str(r.get('matchId') or '')
+            old=state.get(key,{})
+            if old.get('status')!='verified':return False
+            try:
+              at=datetime.fromisoformat(old['checkedAt'].replace('Z','+00:00'))
+              return at.utcoffset() is not None and now-at>=timedelta(hours=3 if r['iso']==today else 12)
+            except (ValueError,TypeError,KeyError):
+              return False
+          pending=[r for r in rows if (live_acta_pending(r,now) if os.environ.get('ZONAOK_URGENT_LIVE')=='1' else recent_acta_final(r,now) and r.get('actaState')!='available') or recent_verified_due(r)]
           for r in pending:print('Acta pendent:',r.get('iso'),r.get('time'),r.get('competition'),r.get('home'),r.get('away'),'IDP:',r.get('matchId') or 'pendent')
           if '${{ inputs.nightly || false }}' == 'true' and not permitted(datetime.now(timezone.utc),12):pending=[]
           print('Finals pendents:',len(pending))
