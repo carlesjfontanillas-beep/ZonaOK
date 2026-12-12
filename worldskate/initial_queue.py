@@ -60,7 +60,7 @@ def discover():
         if not read("estadistiques").get("capturedByLeague",{}).get(league):
             add("stats",league)
     final_keys = {(str(r["leagueId"]),str(r["matchId"])) for r in read("resultats")["rows"]}
-    for r in read("agenda")["rows"]:
+    for r in read("agenda")["rows"] + [r for r in read("directe")["rows"] if r.get("status") == "FINAL" and r.get("scoreSource") == "WSE"]:
         league, mid = str(r.get("leagueId","")), str(r.get("matchId",""))
         if mid.isdigit() and (league,mid) not in final_keys and all(type(r.get(k)) is int for k in ("homeScore","awayScore")):
             add("match-probe",league,mid)
@@ -92,7 +92,7 @@ def discover():
     for league, team, player in sorted({profile_key(r) for r in read("jugadors-parcial")["rows"]} - completed_profiles):
         if team.isdigit() and player.isdigit():
             add("profile", league, team + ":" + player)
-    return tasks
+    return list({task_key(t["kind"], t["league"], t["id"]): t for t in tasks}.values())
 
 def deferred_until(task, agenda, today):
     # Only defer on positive evidence: confirmed future fixtures and no scores.
