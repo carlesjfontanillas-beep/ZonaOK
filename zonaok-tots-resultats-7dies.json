@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-12T11:00:08Z",
+  "publishedAt": "2026-12-12T11:02:17Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "resultats-7dies",
   "agendaCount": 12251,
@@ -7077,6 +7077,36 @@
     {
       "iso": "2026-12-12",
       "time": "10:45",
+      "competition": "BCN PREBENJAMI BRONZE 2",
+      "home": "VICIO PHC SANT CUGAT E",
+      "away": "CH MATARÓ C",
+      "venue": "PAVELLÓ ESPORTIU MUNICIPAL ST CUGAT",
+      "homeLogo": "",
+      "awayLogo": "",
+      "matchId": "",
+      "leagueId": "",
+      "actaUrl": "",
+      "status": "FINAL",
+      "round": "",
+      "homeScore": 1,
+      "awayScore": 4,
+      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "scoreUpdatedAt": "2026-12-12T11:02:16Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-12T11:02:16Z",
+      "lastAgendaAt": "2026-12-05T07:32:05Z",
+      "agendaScheduleChange": {
+        "previousIso": "2026-12-12",
+        "previousTime": "09:30",
+        "capturedAt": "2026-12-05T07:32:05Z",
+        "proof": "unique-season-pair"
+      },
+      "finalDetectedAt": "2026-12-12T11:02:16Z",
+      "lastDirecteAt": "2026-12-12T11:02:16Z"
+    },
+    {
+      "iso": "2026-12-12",
+      "time": "10:45",
       "competition": "BCN PREBENJAMI OR 2",
       "home": "HOQUEI CLARET A",
       "away": "CP FOLGUEROLES A",
@@ -7105,6 +7135,30 @@
       "lastDirecteAt": "2026-12-12T10:47:07Z",
       "actaState": "available",
       "actaCheckedAt": "2026-12-12T10:49:20.773707+00:00"
+    },
+    {
+      "iso": "2026-12-12",
+      "time": "11:00",
+      "competition": "TARRAGONA BENJAMÍ",
+      "home": "HOQUEI CASAL ESPLUGA",
+      "away": "CLUB PATI CALAFELL B",
+      "venue": "PAVELLÓ MUNICIPAL L ESPLUGA DE FRANCOLÍ",
+      "homeLogo": "",
+      "awayLogo": "",
+      "matchId": "",
+      "leagueId": "",
+      "actaUrl": "",
+      "status": "FINAL",
+      "round": "",
+      "homeScore": 0,
+      "awayScore": 0,
+      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "scoreUpdatedAt": "2026-12-12T11:02:16Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-12T11:02:16Z",
+      "lastAgendaAt": "2026-11-27T06:12:13Z",
+      "finalDetectedAt": "2026-12-12T11:02:16Z",
+      "lastDirecteAt": "2026-12-12T11:02:16Z"
     }
   ]
 }

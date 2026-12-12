@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-12T11:00:04Z",
+  "updatedAt": "2026-12-12T11:02:16Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-11T08:25:10Z",
@@ -314,13 +314,13 @@
       "unresolvedCount": 17
     },
     "directe": {
-      "capturedAt": "2026-12-12T10:47:07Z",
-      "mergedAt": "2026-12-12T10:47:07Z",
+      "capturedAt": "2026-12-12T11:02:16Z",
+      "mergedAt": "2026-12-12T11:02:16Z",
       "new": 0,
       "updated": 2,
       "unmatched": 1,
       "ambiguousOrInvalid": 0,
-      "unchanged": 22,
+      "unchanged": 24,
       "stateRegistered": 0
     },
     "actes": {
@@ -165132,21 +165132,23 @@
       "matchId": "",
       "leagueId": "",
       "actaUrl": "",
-      "status": "",
+      "status": "FINAL",
       "round": "",
-      "homeScore": null,
-      "awayScore": null,
+      "homeScore": 1,
+      "awayScore": 4,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "",
-      "scoreSource": "",
-      "directeUpdatedAt": "",
+      "scoreUpdatedAt": "2026-12-12T11:02:16Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-12T11:02:16Z",
       "lastAgendaAt": "2026-12-05T07:32:05Z",
       "agendaScheduleChange": {
         "previousIso": "2026-12-12",
         "previousTime": "09:30",
         "capturedAt": "2026-12-05T07:32:05Z",
         "proof": "unique-season-pair"
-      }
+      },
+      "finalDetectedAt": "2026-12-12T11:02:16Z",
+      "lastDirecteAt": "2026-12-12T11:02:16Z"
     },
     {
       "iso": "2026-12-12",
@@ -165302,15 +165304,17 @@
       "matchId": "",
       "leagueId": "",
       "actaUrl": "",
-      "status": "",
+      "status": "FINAL",
       "round": "",
-      "homeScore": null,
-      "awayScore": null,
+      "homeScore": 0,
+      "awayScore": 0,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "",
-      "scoreSource": "",
-      "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "scoreUpdatedAt": "2026-12-12T11:02:16Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-12T11:02:16Z",
+      "lastAgendaAt": "2026-11-27T06:12:13Z",
+      "finalDetectedAt": "2026-12-12T11:02:16Z",
+      "lastDirecteAt": "2026-12-12T11:02:16Z"
     },
     {
       "iso": "2026-12-12",
@@ -288658,7 +288662,7 @@
   ],
   "stats": {
     "total": 12251,
-    "withScores": 6748,
+    "withScores": 6750,
     "withActaLinks": 6668,
     "verifiedActes": 6574
   },
