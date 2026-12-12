@@ -1,5 +1,5 @@
-name: ZonaOK - Reinici manual del cicle HC i HE
-run-name: ZonaOK - Reinici manual HC i HE
+name: ZonaOK - Reinici manual del cicle HC, HE i WS
+run-name: ZonaOK - Reinici manual HC, HE i WS
 on:
   workflow_dispatch:
   push:
@@ -24,6 +24,9 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             scripts/zonaok_match_cycle.py
+            worldskate/bootstrap.py
+            worldskate/push_production.py
+            ws/agenda.json
             scripts/zonaok_live_finals.py
             rfep/auto_he_plan.py
             tests/test_adaptive_match_cycle.py
@@ -52,6 +55,8 @@ jobs:
           print("Hora Madrid:", now.astimezone(c.MADRID).isoformat())
           for sport in ("hc", "he"):
               print(sport, "fase:", c.sport_phase(sport, now), "finestra autoritzada:", c.sport_window(sport, now))
+              
+          print("ws", "finestra autoritzada:", c.ws_window(now))
           PY
       - name: Recuperar torns Live, Dades i Push que corresponguin
         env:
