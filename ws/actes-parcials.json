@@ -1,7 +1,7 @@
 {
   "source": "WSE",
   "federation": "WS",
-  "capturedAt": "2026-12-12T19:53:20.136366+00:00",
+  "capturedAt": "2026-12-12T20:44:55.937549+00:00",
   "rows": [
     {
       "leagueId": "339",
@@ -12607,6 +12607,509 @@
           "side": "away",
           "teamName": "UD OLIVEIRENSE SIMOLDES",
           "captainBadge": true
+        }
+      ]
+    },
+    {
+      "leagueId": "342",
+      "matchId": "3338",
+      "source": "WSE",
+      "federation": "WS",
+      "capturedAt": "2026-12-12T20:44:55.937549+00:00",
+      "url": "https://www.wse.sidgad.com/?liga=342&vista=calendar&partido=3338",
+      "status": "partial",
+      "kind": "official-match-summary",
+      "home": "TELECABLE HC",
+      "away": "NANTES LAV",
+      "homeScore": 9,
+      "awayScore": 1,
+      "players": [
+        {
+          "shirtNumber": 21,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "21",
+            "P": "P",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "goalkeeper",
+          "playerId": "853",
+          "name": "VERONICA CARETTA",
+          "side": "home",
+          "teamName": "TELECABLE HC",
+          "captainBadge": true
+        },
+        {
+          "shirtNumber": 6,
+          "stats": {
+            "assists": 1,
+            "foulsCommitted": 1
+          },
+          "rawFields": {
+            "Núm.": "6",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "1",
+            "PEN": "",
+            "FD": "",
+            "F→": "1",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "106",
+          "name": "MARTA GONZÁLEZ PIQUERO",
+          "side": "home",
+          "teamName": "TELECABLE HC",
+          "captainBadge": true
+        },
+        {
+          "shirtNumber": 9,
+          "stats": {
+            "assists": 2,
+            "foulsCommitted": 1
+          },
+          "rawFields": {
+            "Núm.": "9",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "2",
+            "PEN": "",
+            "FD": "",
+            "F→": "1",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "110",
+          "name": "NURIA OBESO ALMEIDA",
+          "side": "home",
+          "teamName": "TELECABLE HC",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 17,
+          "stats": {
+            "goals": 2,
+            "foulsCommitted": 1,
+            "foulsReceived": 2
+          },
+          "rawFields": {
+            "Núm.": "17",
+            "P": "",
+            "5i": "",
+            "G": "2",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "1",
+            "F←": "2",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "3030",
+          "name": "MARIONA COLOMER I GALLARDO",
+          "side": "home",
+          "teamName": "TELECABLE HC",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 18,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "18",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "4400",
+          "name": "CANDELA GALLO GOMEZ",
+          "side": "home",
+          "teamName": "TELECABLE HC",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 26,
+          "stats": {
+            "goals": 3,
+            "foulsCommitted": 2
+          },
+          "rawFields": {
+            "Núm.": "26",
+            "P": "",
+            "5i": "",
+            "G": "3",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "2",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "4403",
+          "name": "ANA CATARINA JESUS FERREIRA",
+          "side": "home",
+          "teamName": "TELECABLE HC",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 43,
+          "stats": {
+            "goals": 1,
+            "blueCards": 1
+          },
+          "rawFields": {
+            "Núm.": "43",
+            "P": "",
+            "5i": "",
+            "G": "1",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "1",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "3705",
+          "name": "LAIA JUAN TORTAJADA",
+          "side": "home",
+          "teamName": "TELECABLE HC",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 66,
+          "stats": {
+            "goals": 1
+          },
+          "rawFields": {
+            "Núm.": "66",
+            "P": "",
+            "5i": "",
+            "G": "1",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "3816",
+          "name": "AINARA ANIDO RODRÍGUEZ",
+          "side": "home",
+          "teamName": "TELECABLE HC",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 96,
+          "stats": {
+            "goals": 2,
+            "blueCards": 1
+          },
+          "rawFields": {
+            "Núm.": "96",
+            "P": "",
+            "5i": "",
+            "G": "2",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "1",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "4402",
+          "name": "MARIA IGUALADA RODRIGUEZ",
+          "side": "home",
+          "teamName": "TELECABLE HC",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 23,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "23",
+            "P": "P",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "goalkeeper",
+          "playerId": "4783",
+          "name": "AINE PEREZ FANJUL",
+          "side": "home",
+          "teamName": "TELECABLE HC",
+          "captainBadge": true
+        },
+        {
+          "shirtNumber": 10,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "10",
+            "P": "P",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "goalkeeper",
+          "playerId": "8154",
+          "name": "INES TRILLARD-TIREL",
+          "side": "away",
+          "teamName": "NANTES LAV",
+          "captainBadge": true
+        },
+        {
+          "shirtNumber": 1,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "1",
+            "P": "P",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "goalkeeper",
+          "playerId": "3785",
+          "name": "GABRIELLE BATISSE",
+          "side": "away",
+          "teamName": "NANTES LAV",
+          "captainBadge": true
+        },
+        {
+          "shirtNumber": 2,
+          "stats": {
+            "foulsReceived": 3
+          },
+          "rawFields": {
+            "Núm.": "2",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "3",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "9751",
+          "name": "CLAIRE FAY",
+          "side": "away",
+          "teamName": "NANTES LAV",
+          "captainBadge": true
+        },
+        {
+          "shirtNumber": 6,
+          "stats": {
+            "blueCards": 1,
+            "foulsCommitted": 2
+          },
+          "rawFields": {
+            "Núm.": "6",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "2",
+            "F←": "",
+            "TA": "",
+            "TB": "1",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "6864",
+          "name": "AXELLE HUSSON",
+          "side": "away",
+          "teamName": "NANTES LAV",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 7,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "7",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "2996",
+          "name": "CYRIELLE LAGROYE",
+          "side": "away",
+          "teamName": "NANTES LAV",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 8,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "8",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "3791",
+          "name": "TIFENN RIOU",
+          "side": "away",
+          "teamName": "NANTES LAV",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 29,
+          "stats": {
+            "foulsReceived": 1
+          },
+          "rawFields": {
+            "Núm.": "29",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "1",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "2994",
+          "name": "NINON DUBOCQUET",
+          "side": "away",
+          "teamName": "NANTES LAV",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 82,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "82",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "2989",
+          "name": "SANDY GEFFLOT",
+          "side": "away",
+          "teamName": "NANTES LAV",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 87,
+          "stats": {
+            "goals": 1,
+            "foulsReceived": 1
+          },
+          "rawFields": {
+            "Núm.": "87",
+            "P": "",
+            "5i": "",
+            "G": "1",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "1",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "4044",
+          "name": "SOLÈNE CAYOL",
+          "side": "away",
+          "teamName": "NANTES LAV",
+          "captainBadge": false
         }
       ]
     }

@@ -16,14 +16,6 @@
       "attempts": 1,
       "lastError": "Incomplete or unstable source"
     },
-    "match-detail:342:3338": {
-      "kind": "match-detail",
-      "league": "342",
-      "id": "3338",
-      "attempts": 0,
-      "lastError": "",
-      "readerRevision": "2296018acd027fb248938858117690328a78f518f177b4fd3f321e660f5db1de"
-    },
     "roster:339:1191": {
       "kind": "roster",
       "league": "339",
@@ -31,10 +23,10 @@
       "attempts": 2,
       "lastError": "Incomplete or unstable source"
     },
-    "match-detail:342:3536": {
+    "match-detail:342:3340": {
       "kind": "match-detail",
       "league": "342",
-      "id": "3536",
+      "id": "3340",
       "attempts": 0,
       "lastError": "",
       "readerRevision": "2296018acd027fb248938858117690328a78f518f177b4fd3f321e660f5db1de"
@@ -46,10 +38,10 @@
       "attempts": 2,
       "lastError": "Incomplete or unstable source"
     },
-    "match-detail:351:3448": {
+    "match-detail:342:3536": {
       "kind": "match-detail",
-      "league": "351",
-      "id": "3448",
+      "league": "342",
+      "id": "3536",
       "attempts": 0,
       "lastError": "",
       "readerRevision": "2296018acd027fb248938858117690328a78f518f177b4fd3f321e660f5db1de"
@@ -64,10 +56,10 @@
       "priorityRetryDate": "2026-12-12",
       "status": "awaiting-official-act"
     },
-    "match-detail:351:3451": {
+    "match-detail:351:3448": {
       "kind": "match-detail",
       "league": "351",
-      "id": "3451",
+      "id": "3448",
       "attempts": 0,
       "lastError": "",
       "readerRevision": "2296018acd027fb248938858117690328a78f518f177b4fd3f321e660f5db1de"
@@ -81,6 +73,14 @@
       "lastAttemptAt": "2026-12-12T08:06:42.113074+00:00",
       "priorityRetryDate": "2026-12-12",
       "status": "awaiting-official-act"
+    },
+    "match-detail:351:3451": {
+      "kind": "match-detail",
+      "league": "351",
+      "id": "3451",
+      "attempts": 0,
+      "lastError": "",
+      "readerRevision": "2296018acd027fb248938858117690328a78f518f177b4fd3f321e660f5db1de"
     },
     "roster:351:1212": {
       "kind": "roster",
@@ -2400,5 +2400,5 @@
     }
   },
   "initialized": true,
-  "lastBlockAt": "2026-12-12T20:25:53.083481+00:00"
+  "lastBlockAt": "2026-12-12T20:44:46.278330+00:00"
 }
