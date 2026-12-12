@@ -1,9 +1,9 @@
 {
   "new": 0,
-  "updated": 7,
+  "updated": 6,
   "unmatched": 3,
   "ambiguousOrInvalid": 0,
-  "unchanged": 26,
+  "unchanged": 29,
   "unmatchedDetails": [
     {
       "reason": "no_unique_fixture",
@@ -19,7 +19,7 @@
         "awayLogo": "",
         "leagueId": "",
         "matchId": "",
-        "status": "EN JOC"
+        "status": "PERIOD 2"
       },
       "sameTimeCandidates": [
         {
@@ -83,7 +83,7 @@
         "awayLogo": "",
         "leagueId": "",
         "matchId": "",
-        "status": "EN JOC"
+        "status": "PERIOD 2"
       },
       "sameTimeCandidates": [
         {
@@ -142,12 +142,12 @@
         "home": "CPV",
         "away": "IHC",
         "homeScore": 1,
-        "awayScore": 1,
+        "awayScore": 2,
         "homeLogo": "",
         "awayLogo": "",
         "leagueId": "",
         "matchId": "",
-        "status": "EN JOC"
+        "status": "PERIOD 2"
       },
       "sameTimeCandidates": [
         {
@@ -198,21 +198,8 @@
       ]
     }
   ],
-  "stateRegistered": 1,
-  "stateRegistrationDetails": [
-    {
-      "iso": "2026-12-12",
-      "time": "19:30",
-      "competition": "OK LIGA PLATA SUR",
-      "home": "VIC",
-      "away": "CHM",
-      "homeScore": 2,
-      "awayScore": 2,
-      "identityPending": [
-        "away"
-      ]
-    }
-  ],
-  "legacyActes": 6916,
-  "resultsLast7Days": 526
+  "stateRegistered": 0,
+  "stateRegistrationDetails": [],
+  "legacyActes": 6920,
+  "resultsLast7Days": 529
 }
