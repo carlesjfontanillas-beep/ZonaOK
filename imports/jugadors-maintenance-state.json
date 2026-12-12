@@ -521828,6 +521828,391 @@
         }
       },
       "statsRevision": 4
+    },
+    "4786|152070": {
+      "status": "verified",
+      "fingerprint": "[0,18,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152070\"]",
+      "checkedAt": "2026-12-12T19:09:50.620698+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "0",
+            "away": "18"
+          },
+          "FALTES": {
+            "home": "1",
+            "away": "3"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 1,
+          "away": 3
+        },
+        "header": {
+          "competition": "INFANTIL OR 4",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ MUNICIPAL D ESPORTS DE SALT",
+          "dateTime": "12/12/2026 - 18:45",
+          "round": "JORNADA 12",
+          "referee1": "MARTI I FERNANDEZ, ORIOL"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "PUIG HORTOS, JOAQUIN"
+            },
+            {
+              "role": "Delegat",
+              "name": "GUTIERREZ SERRAT, JUDITH"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "VAL GANGONELLS, ORIOL"
+            },
+            {
+              "role": "Delegat",
+              "name": "FORNÉ I PUIG, MONTSERRAT"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "REBOLLO REBOLLO, SERGI"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "MATESANZ GONZÁLEZ, JORDI"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "0-18",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4786|152124": {
+      "status": "verified",
+      "fingerprint": "[2,2,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152124\"]",
+      "checkedAt": "2026-12-12T19:09:50.626666+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "2",
+            "away": "2"
+          },
+          "FALTES": {
+            "home": "9",
+            "away": "9"
+          },
+          "TARGETES BLAVES": {
+            "home": "1",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 9,
+          "away": 9
+        },
+        "header": {
+          "competition": "INFANTIL OR 5",
+          "season": "2026/2027",
+          "venue": "CLUB ESPORTIU NOIA",
+          "dateTime": "12/12/2026 - 18:45",
+          "round": "JORNADA 12",
+          "referee1": "BEAL PEREZ, PAU"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "CIRCUNS PUIGRODON, MARC"
+            },
+            {
+              "role": "Delegat",
+              "name": "BERNET PAÑELLA, JORDI"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "RUE CARDUS, ROBERT"
+            },
+            {
+              "role": "Delegat",
+              "name": "GARCIA ESPADA, MARC"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "2-2",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4784|151510": {
+      "status": "verified",
+      "fingerprint": "[1,5,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151510\"]",
+      "checkedAt": "2026-12-12T19:09:42.519732+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "1",
+            "away": "5"
+          },
+          "FALTES": {
+            "home": "7",
+            "away": "8"
+          },
+          "TARGETES BLAVES": {
+            "home": "2",
+            "away": "1"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 7,
+          "away": 8
+        },
+        "header": {
+          "competition": "JUVENIL OR 4",
+          "season": "2026/2027",
+          "venue": "POLIESPORTIU MUNICIPAL LA NORIA",
+          "dateTime": "12/12/2026 - 18:45",
+          "round": "JORNADA 12",
+          "referee1": "GARRIGA MAS, ORIOL"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "GARCIA BALDA, XAVIER"
+            },
+            {
+              "role": "Delegat",
+              "name": "POL SANZ, FEDERICO"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "ZANON PEREZ, ALBERT"
+            },
+            {
+              "role": "Delegat",
+              "name": "BENITEZ BERMUDEZ, LORENA"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "COLLADO GARCIA, OSCAR"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "1-5",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4806|158724": {
+      "status": "verified",
+      "fingerprint": "[1,1,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4806&vista=calendar&partido=158724\"]",
+      "checkedAt": "2026-12-12T19:09:57.175770+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "1",
+            "away": "1"
+          },
+          "FALTES": {
+            "home": "3",
+            "away": "7"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 3,
+          "away": 7
+        },
+        "header": {
+          "competition": "FEM 11 OR",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ ESPORTIU MUNICIPAL ST CUGAT",
+          "dateTime": "12/12/2026 - 18:45",
+          "round": "JORNADA 12",
+          "referee1": "ORDOÑEZ LA MATA, PAU"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "OLMO CAMPOY, DAVID"
+            },
+            {
+              "role": "Delegat",
+              "name": "VILALTA NOVIALS, PAU"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "PROS I FURIO, ANIOL"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "MARSOL TORRAS, MARC"
+            },
+            {
+              "role": "Delegat",
+              "name": "FALCONES FERRER, NURIA"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "COMA MELLADO, RAMON"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "1-1",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4785|150693": {
+      "status": "verified",
+      "fingerprint": "[3,1,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar&partido=150693\"]",
+      "checkedAt": "2026-12-12T19:09:42.524432+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "3",
+            "away": "1"
+          },
+          "FALTES": {
+            "home": "5",
+            "away": "1"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 5,
+          "away": 1
+        },
+        "header": {
+          "competition": "JUVENIL PLATA 4",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ FOLGUEROLES LES ALZINES",
+          "dateTime": "12/12/2026 - 19:00",
+          "round": "JORNADA 12",
+          "referee1": "BONADA MOIX, JORDI"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Delegat",
+              "name": "TORRENTS AUTET, JOAN"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "HOMS SERRABASSA, SANTI"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "GIMENEZ JULIAN, HECTOR"
+            },
+            {
+              "role": "Delegat",
+              "name": "GIRONELL PUIG, SÓNIA"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "3-1",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
     }
   }
 }
