@@ -1,9 +1,20 @@
 import sys,unittest
-from datetime import datetime,timezone
+from datetime import datetime,timezone,timedelta
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from zonaok_live_finals import targets,recent_acta_final,live_acta_pending,live_acta_priority,just_finished
 class LiveFinals(unittest.TestCase):
+    def test_acta_retry_daily_after_two_failures(self):
+        from zonaok_live_finals import acta_retry_due,acta_retry_record
+        now=datetime(2026,12,12,10,tzinfo=timezone.utc)
+        d={'status':'pending','reason':'TimeoutError'}
+        first=acta_retry_record({},d,now)
+        self.assertTrue(acta_retry_due(first,now))
+        second=acta_retry_record(first,d,now)
+        self.assertFalse(acta_retry_due(second,now+timedelta(hours=23)))
+        self.assertTrue(acta_retry_due(second,now+timedelta(hours=24)))
+        self.assertEqual(acta_retry_record(second,{'status':'verified'},now),{})
+
     def test_missed_acta_still_due_after_ten_minutes(self):
         clock=datetime(2026,12,8,20,20,tzinfo=timezone.utc)
         missing={'iso':'2026-12-08','time':'17:00','competition':'INFANTIL OR 6','home':'CE ARENYS DE MUNT A','away':'CP CONGRÉS C','homeScore':5,'awayScore':3,'status':'FINAL','finalDetectedAt':'2026-12-08T18:35:05Z','leagueId':'','matchId':''}
