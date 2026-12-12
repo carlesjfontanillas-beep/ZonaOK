@@ -132,9 +132,9 @@ def hc_capture_due(fixtures, now):
             scoreboard |= due
             incidents |= due
         else:
-            # Ordinary HC: check final results from 60 minutes after kickoff.
+            # Ordinary HC: check final results from 45 minutes after kickoff.
             # Start notifications remain independent of official capture.
-            scoreboard |= timedelta(minutes=60) <= elapsed < timedelta(hours=3)
+            scoreboard |= timedelta(minutes=45) <= elapsed < timedelta(hours=3)
     return scoreboard, incidents
 
 
@@ -494,6 +494,7 @@ def import_published():
     source = os.environ.get("IMPORT_WORKFLOW", "")
     stamp = timestamp(os.environ.get("IMPORT_STARTED_AT"))
     prefix = {"ZonaOK - HC Import Live": "ZonaOK HC Import Live:",
+              "ZonaOK - HC Import Live · tick": "ZonaOK HC Import Live:",
               "ZonaOK - HE Import Live": "HE: publish validated automatic refresh block",
               "ZonaOK - WS Import Live": "WS: actualitzar el directe i les incidències oficials"}.get(source)
     if not prefix or not stamp:
@@ -629,6 +630,18 @@ def main():
                 launch("push", followup=True)
         except (subprocess.SubprocessError, ValueError, KeyError) as error:
             errors.append(f"push posterior a import: {error}")
+    # A newly published HC final wakes the acta lane immediately, even
+    # when its last successful turn was less than five minutes ago.
+    if (args.mode == "coordinate" and os.environ.get("GITHUB_EVENT_NAME") == "workflow_run"
+            and os.environ.get("IMPORT_WORKFLOW", "").startswith("ZonaOK - HC Import Live")
+            and windows["hc_data"] and "hc_data" not in targets):
+        try:
+            if pending_acts and import_published():
+                history = runs(WORKFLOWS["hc_data"][0])
+                if not history or history[0].get("conclusion") not in FAILURES:
+                    launch("hc_data", followup=True)
+        except (subprocess.SubprocessError, OSError, ValueError, KeyError) as error:
+            errors.append(f"HC Dades posterior a import: {error}")
     if errors:
         raise SystemExit("\n".join(errors))
 

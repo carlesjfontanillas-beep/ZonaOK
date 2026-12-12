@@ -47,7 +47,7 @@ def recent_acta_final(r,now):
     return all(type(r.get(k)) is int and r[k]>=0 for k in ('homeScore','awayScore'))
 
 def live_acta_eligible(r,now):
-    """Retry explicit finals of the current match day, even after 10 minutes."""
+    """A verified final is eligible immediately; never delay an acta artificially."""
     return current_final(r,now) and recent_acta_final(r,now)
 
 def live_acta_pending(r,now):

@@ -27,6 +27,17 @@ class LiveFinals(unittest.TestCase):
         fresh=dict(missing,finalDetectedAt='2026-12-08T20:18:00Z')
         self.assertLess(live_acta_priority(fresh,clock),live_acta_priority(missing,clock))
         self.assertLess(live_acta_priority(missing,clock,''),live_acta_priority(missing,clock,'2026-12-08T20:10:00Z'))
+    def test_ordinary_acta_due_immediately_after_observed_final(self):
+        clock=datetime(2026,12,12,12,0,tzinfo=timezone.utc)
+        r={'iso':'2026-12-12','time':'10:00','competition':'ALEVI OR','status':'FINAL',
+           'homeScore':3,'awayScore':2,'finalDetectedAt':'2026-12-12T11:15:00Z'}
+        self.assertTrue(live_acta_pending(r,clock-timedelta(minutes=45)))
+        self.assertTrue(live_acta_pending(r,clock))
+        self.assertFalse(live_acta_pending(dict(r,actaState='available'),clock))
+        self.assertTrue(live_acta_pending(dict(r,leagueId='4774'),clock-timedelta(minutes=1)))
+        self.assertFalse(live_acta_pending(dict(r,status='EN JOC'),clock))
+        self.assertFalse(live_acta_pending(dict(r,homeScore=None),clock))
+
     def test_only_affected_group_and_retry(self):
         clock=datetime(2026,11,28,12,tzinfo=timezone.utc)
         r={'iso':'2026-11-28','time':'10:00','status':'FINAL','homeScore':2,'awayScore':1,'leagueId':'4784','competition':'JUVENIL OR 6','home':'A','away':'B','finalDetectedAt':'2026-11-28T11:00:00Z'}
