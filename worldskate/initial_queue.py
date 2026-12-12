@@ -126,6 +126,13 @@ def pending_tasks(state, tasks):
                         "lastError":old.get("lastError","")}
         if old.get("lastAttemptAt"):
             current[key]["lastAttemptAt"] = old["lastAttemptAt"]
+        if task["kind"] in ("match-detail","official-report") and current[key]["attempts"] >= LIMIT_ATTEMPTS:
+            try:
+                last = datetime.fromisoformat(old.get("lastAttemptAt",""))
+                if datetime.now(timezone.utc)-last >= timedelta(hours=24):
+                    current[key]["attempts"] = LIMIT_ATTEMPTS-1
+            except (ValueError,TypeError):
+                pass
         if old.get("priorityRetryDate"):
             current[key]["priorityRetryDate"] = old["priorityRetryDate"]
         # The user prefers reconstructing incomplete 342 rosters from official acts.
