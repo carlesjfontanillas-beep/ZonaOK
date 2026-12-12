@@ -524224,6 +524224,79 @@
         }
       },
       "statsRevision": 4
+    },
+    "4781|153452": {
+      "status": "verified",
+      "fingerprint": "[5,2,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153452\"]",
+      "checkedAt": "2026-12-12T20:43:24.965144+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "5",
+            "away": "2"
+          },
+          "FALTES": {
+            "home": "8",
+            "away": "11"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 8,
+          "away": 11
+        },
+        "header": {
+          "competition": "3ª CATALANA GRUP B",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ ESPORTIU MUNICIPAL ST CUGAT",
+          "dateTime": "12/12/2026 - 20:00",
+          "round": "JORNADA 12",
+          "referee1": "ORDOÑEZ LA MATA, PAU"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "MUÑOZ PEREZ, ENRIQUE"
+            },
+            {
+              "role": "Delegat",
+              "name": "ADELL ADELL, JAVIER"
+            }
+          ],
+          "away": [
+            {
+              "role": "Delegat",
+              "name": "MANCHEÑO FERRERO, JULIAN"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "MUÑOZ DABAN, MARIO"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "5-2",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
     }
   }
 }

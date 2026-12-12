@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-12T20:41:22Z",
+  "updatedAt": "2026-12-12T20:46:03Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-11T08:25:10Z",
@@ -172540,20 +172540,22 @@
       "venue": "PAVELLÓ ESPORTIU MUNICIPAL ST CUGAT",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "153452",
+      "leagueId": "4781",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153452",
       "status": "FINAL",
       "round": "",
       "homeScore": 5,
       "awayScore": 2,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-12T20:41:21Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-12T20:43:24.965144+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-12T20:41:21Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-12T20:41:21Z",
-      "lastDirecteAt": "2026-12-12T20:41:21Z"
+      "lastDirecteAt": "2026-12-12T20:41:21Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-12T20:43:24.965144+00:00"
     },
     {
       "iso": "2026-12-12",
@@ -289876,8 +289878,8 @@
   "stats": {
     "total": 12249,
     "withScores": 7026,
-    "withActaLinks": 6929,
-    "verifiedActes": 6832
+    "withActaLinks": 6930,
+    "verifiedActes": 6833
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
