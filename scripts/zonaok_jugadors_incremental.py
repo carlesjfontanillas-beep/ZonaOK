@@ -215,10 +215,9 @@ def merge_verified(master,candidate):
 
 
 def replace_verified_match(master,candidate,league,match):
-    """Replace one complete FECAPA acta, including removed players and corrected stats.
+    """Atomically replace a complete, uniquely matched FECAPA acta.
 
-    The caller must have validated every summary row against a unique official
-    row. Never call this for a partial or unavailable official acta.
+    A partial capture must never remove or overwrite existing appearances.
     """
     fresh=candidate.get("matchAppearances",{})
     if not fresh or any(str(a.get("leagueId"))!=str(league) or str(a.get("matchId"))!=str(match)
@@ -226,22 +225,33 @@ def replace_verified_match(master,candidate,league,match):
         raise ValueError("unscoped_official_acta")
     existing={k:dict(a) for k,a in master["matchAppearances"].items()
               if str(a.get("leagueId"))==str(league) and str(a.get("matchId"))==str(match)}
-    merge_verified(master,candidate)
+    new_players=dict(master["players"])
+    new_appearances=dict(master["matchAppearances"])
+    for pid,p in candidate["players"].items():
+        if pid in new_players:
+            old=dict(new_players[pid])
+            old["nameVariants"]=sorted(set(old["nameVariants"]+p["nameVariants"]+[p["name"]]))
+            old["lastSeenAt"]=p["lastSeenAt"]
+            new_players[pid]=old
+        else:
+            new_players[pid]=dict(p)
     for k in existing:
         if k not in fresh:
-            master["matchAppearances"].pop(k,None)
+            new_appearances.pop(k,None)
     for k,a in fresh.items():
         updated=dict(a)
         old=existing.get(k,{})
-        # A team-filter link remains valid only for the same official team.
         if old.get("teamFilterId") and old.get("teamName")==a.get("teamName"):
             updated["teamFilterId"]=old["teamFilterId"]
-        master["matchAppearances"][k]=updated
+        new_appearances[k]=updated  # no retained historical goals or names
     referenced={str(m["playerId"]) for m in master["memberships"].values()}
-    referenced.update(str(a["playerId"]) for a in master["matchAppearances"].values())
-    for pid in set(master["players"])-referenced:
-        del master["players"][pid]
-    verify_master(master)
+    referenced.update(str(a["playerId"]) for a in new_appearances.values())
+    for pid in set(new_players)-referenced:
+        del new_players[pid]
+    replacement={**master,"players":new_players,"matchAppearances":new_appearances}
+    verify_master(replacement)
+    master["players"]=new_players
+    master["matchAppearances"]=new_appearances
 
 async def maintain(a,rows,leagues):
     target=a.private_dir/"jugadors-master.json"
