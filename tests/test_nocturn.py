@@ -50,6 +50,15 @@ class NightTest(unittest.TestCase):
                 self.assertFalse(permitted(utc('2026-12-07',1,5),10,check_active=True,window=no))
         with patch('zonaok_nocturn.Path.exists',return_value=True):
             self.assertFalse(permitted(utc('2026-12-07',1,5),10,window=no))
+    def test_independent_lanes(self):
+        now=utc('2026-12-07',1,5)
+        with patch('zonaok_nocturn.Path.exists',return_value=False):
+            self.assertTrue(permitted(now,10,window=lambda s,t:s=='he',sport='hc'))
+            self.assertFalse(permitted(now,10,window=lambda s,t:s=='he',sport='he'))
+            with patch('zonaok_nocturn.runs',side_effect=lambda w:[{'status':'in_progress'}] if w=='zonaok-he-auto.yml' else []):
+                self.assertTrue(permitted(now,10,check_active=True,window=lambda s,t:False,sport='hc'))
+                self.assertFalse(permitted(now,10,check_active=True,window=lambda s,t:False,sport='he'))
+
     def test_workflow_contracts(self):
         root=Path(__file__).resolve().parents[1]
         for task in set(EARLY+LATE):
