@@ -25,6 +25,11 @@ class AdaptiveCycle(unittest.TestCase):
         self.assertEqual(cycle.daily_phase([match], {}, local("2026-12-08",0,10)), "idle")
         self.assertEqual(cycle.daily_phase([], {}, local(day,20)), "idle")
         self.assertEqual(cycle.daily_phase([{**match,"status":"AJORNAT"}],{},local(day,20)), "idle")
+    def test_ws_phase_uses_official_window(self):
+        for active in (False, True):
+            with patch.object(cycle, "ws_window", return_value=active):
+                self.assertEqual(cycle.sport_phase("ws", local("2026-12-12", 20)), "live" if active else "idle")
+
     def test_access_hold(self):
         with patch.object(cycle,"document",return_value={"accessHold":True}), patch.object(cycle,"sport_phase",return_value="live"):
             self.assertFalse(cycle.sport_window("he",local("2026-12-07",20)))
@@ -35,7 +40,7 @@ class AdaptiveCycle(unittest.TestCase):
                 cycle.clock(slot,local("2026-12-07",17))
                 launch.assert_not_called()
     def test_backup_clock_recovers_push_for_either_sport(self):
-        for active in ("hc", "he"):
+        for active in ("hc", "he", "ws"):
             for held in (False, True):
                 with self.subTest(active=active, held=held), \
                      patch.object(cycle, "sport_phase", side_effect=lambda sport, now: "live" if sport == active else "idle"), \
@@ -47,6 +52,7 @@ class AdaptiveCycle(unittest.TestCase):
                     cycle.clock("live", local("2026-12-07", 20))
                     self.assertTrue(targets.call_args.args[0]["push"])
                     self.assertEqual(targets.call_args.args[0]["he"], active == "he" and not held)
+                    self.assertEqual(targets.call_args.args[0]["ws"], active == "ws")
                     launch.assert_called_once_with("push")
 
     def test_no_import_while_night_worker_active(self):
