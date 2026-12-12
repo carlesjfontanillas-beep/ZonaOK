@@ -221,7 +221,9 @@ def ingest_appearances(doc,league,match,summary,official,stamp):
         p=doc["players"].setdefault(pid,{"playerId":pid,"name":name,"nameVariants":[name],"firstSeenAt":stamp,"lastSeenAt":stamp})
         p["nameVariants"]=sorted(set(p["nameVariants"]+[name]));p["lastSeenAt"]=stamp
         a={"seasonId":doc["seasonId"],"leagueId":league,"matchId":match,"side":side,"playerId":pid,"participation":"listed","actaUrl":BASE+"?"+urlencode({"liga":league,"vista":"calendar","partido":match}),"source":"FECAPA:acta_resum","checkedAt":stamp,"shirtNumber":r["shirtNumber"]}
-        # The match roster is authoritative for the displayed name; a global\n        # profile can be stale or have a conflicting alias after acta edits.\n        a["actaName"]=name\n        if r.get("teamName"):a["teamName"]=r["teamName"]
+        # A match-specific source name takes precedence over a stale profile.
+        a["actaName"] = name
+        if r.get("teamName"): a["teamName"] = r["teamName"]
         if r.get("position") in {"goalkeeper","field"}:a["position"]=r["position"]
         stats=dict(r.get("stats",{}))
         raw={}
