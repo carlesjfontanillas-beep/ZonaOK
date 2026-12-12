@@ -15,6 +15,15 @@ class AgendaChanges(unittest.TestCase):
         self.assertEqual([x['event'] for x in batch['events']],['scheduleChange'])
         self.assertFalse(prepare('HC',doc(old),doc(new),doc(old),NOW)['events'])
         self.assertFalse(prepare('HC',doc(old),doc(new),doc({**new,'status':'AJORNAT'}),NOW)['events'])
+    def test_hc_new_id_with_reschedule(self):
+        old={'iso':'2026-12-12','time':'12:45','home':'CP MONTESQUIU','away':'AHC ANDORRA B','competition':'ALEVI PLATA 1','leagueId':'','matchId':'','lastAgendaAt':'2026-12-05T05:00:00Z'}
+        new={**old,'iso':'2027-01-09','time':'12:30','leagueId':'4807','matchId':'123456','lastAgendaAt':'2026-12-07T08:00:00Z','agendaScheduleChange':{'previousIso':old['iso'],'previousTime':old['time'],'capturedAt':'2026-12-07T08:00:00Z','proof':'unique-season-pair'}}
+        def doc(row):return {'schema':'zonaok-partits-total-v1','season':'2026/2027','sources':{'agenda':{'capturedAt':row['lastAgendaAt']}},'matches':[row]}
+        batch=prepare('HC',doc(old),doc(new),doc(new),NOW)
+        self.assertEqual([x['event'] for x in batch['events']],['scheduleChange'])
+        self.assertFalse(prepare('HC',doc(new),doc(new),doc(new),NOW)['events'])
+        self.assertFalse(prepare('HC',doc(old),doc(new),doc(old),NOW)['events'])
+
     def test_he(self):
         old={'iso':'2026-12-12','time':'10:00','home':'A','away':'B','competition':'OK LIGA MASCULINA','leagueId':'3568','round':'J8','scheduleConfirmed':True}
         new={**old,'time':'11:00'}
