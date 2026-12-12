@@ -39,6 +39,7 @@ def hc_payload(stage, now):
         since=datetime.fromisoformat(raw.replace("Z","+00:00")) if raw else now-timedelta(minutes=30)
         since=max(since,now-timedelta(minutes=30))
         found=revalidate_starts(detect(before,current,since=since,now=now,source="directe"),current,now,plan=plan)
+        found.extend(detect(before,current,since=since,now=now,source="agenda"))
     elif stage=="incidencies":
         path=Path("zonaok-live-incidents.json")
         if path.exists():
