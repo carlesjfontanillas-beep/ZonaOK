@@ -95,6 +95,14 @@ def targets(fixtures,standings,now=None,*,include_yesterday=False):
             eligible=current_final(r,yesterday_end)
         official_update=stamp(r.get('scoreUpdatedAt')) if r.get('scoreSource')=='FECAPA:acta_oficial' else None
         if official_update and timedelta(0)<=now-official_update<=timedelta(days=7) and recent_acta_final(r,now):eligible=True
+        # A confirmed historical final can still prove a table is behind.
+        # Do not broaden ordinary live polling without positive standings evidence.
+        if not eligible and include_yesterday and recent_acta_final(r,now):
+            eligible=any(isinstance(g,dict)
+                and norm(g.get('name'))==norm(r.get('competition'))
+                and (not r.get('leagueId') or str(g.get('leagueId'))==str(r['leagueId']))
+                and group_behind_results(g,fixtures.get('matches',[]))
+                for g in groups.values())
         if not eligible:continue
         observed=official_update or stamp(r.get('finalDetectedAt') or r.get('actaCheckedAt') or r.get('lastDirecteAt') or r.get('scoreUpdatedAt'))
         if not observed or observed>now:continue
