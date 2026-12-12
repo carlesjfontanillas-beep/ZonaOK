@@ -12291,29 +12291,13 @@
       "historicalUnverified": 1,
       "pendingWithID": 1
     },
-    "selected": 1,
-    "attempted": 1,
-    "verified": 1,
+    "selected": 0,
+    "attempted": 0,
+    "verified": 0,
     "pending": 0,
     "reasons": {},
     "reusedVerified": 0,
-    "matchDiagnostics": {
-      "4781|153452": {
-        "status": "verified",
-        "reason": null,
-        "checkedAt": "2026-12-12T23:46:03.705094+00:00",
-        "staffSides": {
-          "home": 2,
-          "away": 2
-        }
-      }
-    },
-    "freshOfficialScores": {
-      "4781|153452": [
-        5,
-        2
-      ]
-    },
+    "matchDiagnostics": {},
     "deferredSourceActs": [
       "4781|153204"
     ],
@@ -12412,7 +12396,7 @@
     "players": 10003,
     "appearances": 103119
   },
-  "lastActsFinishedAt": "2026-12-12T23:46:32Z",
+  "lastActsFinishedAt": "2026-12-12T23:53:24Z",
   "territorialDiscoveryAt": "2026-12-12T19:29:52Z",
   "territorialCalendarIds": [
     "4817"
