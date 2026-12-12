@@ -1,0 +1,75 @@
+name: "ZonaOK - WS Massiva (motor comú)"
+on:
+  workflow_call:
+    inputs:
+      topic:
+        required: true
+        type: string
+      league:
+        required: true
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: zonaok-ws-production
+  cancel-in-progress: false
+jobs:
+  import:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      WS_RECOVERY_ENABLED: '1'
+      WS_TOPIC: ${{ inputs.topic }}
+      WS_LEAGUE: ${{ inputs.league }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Validate scope and code
+        run: |
+          case "$WS_TOPIC" in jugadors|actes|agenda|estadistiques|classificacions|equips) ;; *) exit 2 ;; esac
+          case "$WS_LEAGUE" in all|339|342|351|352) ;; *) exit 2 ;; esac
+          python -m compileall -q worldskate
+          python -m unittest discover -s worldskate -p 'test_*.py' -v
+      - name: Prepare official reader
+        run: |
+          pip install 'playwright>=1.55,<2'
+          python -m playwright install --with-deps webkit
+      - name: Import selected topic
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          publish() {
+            python worldskate/crest_index.py
+            git add ws/
+            if ! git diff --cached --quiet; then
+              git commit -m "WS massiva: $WS_TOPIC ($WS_LEAGUE)"
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          }
+          if [[ "$WS_TOPIC" = jugadors || "$WS_TOPIC" = actes ]]; then
+            args=(--topic "$WS_TOPIC")
+            if [[ "$WS_LEAGUE" != all ]]; then args+=(--league "$WS_LEAGUE"); fi
+            for block in $(seq 1 60); do
+              if (( SECONDS > 7200 )); then echo '::warning::Bulk time budget reached; progress saved'; break; fi
+              git pull --rebase origin main
+              remaining="$(python worldskate/initial_queue.py "${args[@]}" --check)"
+              echo "WS MASSIVA $WS_TOPIC: $remaining eligible"
+              if [[ "$remaining" = 0 ]]; then break; fi
+              python worldskate/initial_queue.py "${args[@]}" --limit 16
+              publish
+            done
+          else
+            git pull --rebase origin main
+            result=0
+            python worldskate/bulk_refresh.py --topic "$WS_TOPIC" --league "$WS_LEAGUE" || result=$?
+            publish
+            exit "$result"
+          fi
