@@ -238,12 +238,12 @@
   let heActaKeys=new Set();
   const heActaKey=row=>String(row.leagueId||row.league||'').replace(/^HE:/,'')+'|'+String(row.officialMatchId||row.matchId||'').replace(/^HE:/,'');
   const recentActaUrl = row => row.federation==='HE'?'':(window.ZonaOKActaLinks?.savedUrl(row)||window.ZonaOKActes?.url(row,row.leagueId||'live')||'');
-  // Match the Acta button for each federation; RFEP/WSE IDs alone are not reports.
+  // Només una acta VALIDADA deixa de ser pendent: IDP o URL sols no acrediten l'acta.
   function missingActa(row, heKeys=heActaKeys, federations=typeof window!=='undefined'?window.ZonaOKFederacions:null, hcUrl=recentActaUrl){
     if(norm(row.actaState)==='ADMINISTRATIVE')return false;
     if(row.federation==='HE')return !heKeys.has(heActaKey(row));
     if(row.federation==='WS')return federations?.hasActa(row)!==true;
-    return !/^OK\s*LIGA(?:\s|$)/.test(norm(row.competition)) && !hcUrl(row) && !/^\d{3,10}$/.test(String(row.matchId||row.idp||'').trim());
+    return !/^OK\s*LIGA(?:\s|$)/.test(norm(row.competition)) && norm(row.actaState)!=='AVAILABLE';
   }
   function syncMissingActa(){
     const enabled = adminAllowed() && activePeriod === 'past';
