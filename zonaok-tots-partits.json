@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-12T11:51:39Z",
+  "updatedAt": "2026-12-12T11:55:59Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-11T08:25:10Z",
@@ -165297,20 +165297,22 @@
       "venue": "PAVELLÓ MUNICIPAL D ESPORTS D AMPOSTA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "161390",
+      "leagueId": "4818",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4818&vista=calendar&partido=161390",
       "status": "FINAL",
       "round": "",
       "homeScore": 8,
       "awayScore": 2,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-12T11:43:14Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-12T11:53:56.796258+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-12T11:43:14Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-12T11:37:36Z",
-      "lastDirecteAt": "2026-12-12T11:43:14Z"
+      "lastDirecteAt": "2026-12-12T11:43:14Z",
+      "actaCheckedAt": "2026-12-12T11:53:56.796258+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-12-12",
@@ -165953,20 +165955,22 @@
       "venue": "PAVELLÓ CAN PASSANALS",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "156543",
+      "leagueId": "4814",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4814&vista=calendar&partido=156543",
       "status": "FINAL",
       "round": "",
       "homeScore": 3,
       "awayScore": 4,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-12T11:37:36Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-12T11:53:48.401686+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-12T11:37:36Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-12T11:30:50Z",
-      "lastDirecteAt": "2026-12-12T11:37:36Z"
+      "lastDirecteAt": "2026-12-12T11:37:36Z",
+      "actaCheckedAt": "2026-12-12T11:53:48.401686+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-12-12",
@@ -166127,20 +166131,22 @@
       "venue": "MUNICIPAL D ESPORTS I LLEURE D OLOT",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "163014",
+      "leagueId": "4822",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4822&vista=calendar&partido=163014",
       "status": "FINAL",
       "round": "",
       "homeScore": 7,
       "awayScore": 1,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-12T11:51:39Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-12T11:53:48.386476+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-12T11:51:39Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-12T11:51:39Z",
-      "lastDirecteAt": "2026-12-12T11:51:39Z"
+      "lastDirecteAt": "2026-12-12T11:51:39Z",
+      "actaCheckedAt": "2026-12-12T11:53:48.386476+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-12-12",
@@ -288771,8 +288777,8 @@
   "stats": {
     "total": 12251,
     "withScores": 6783,
-    "withActaLinks": 6689,
-    "verifiedActes": 6595
+    "withActaLinks": 6692,
+    "verifiedActes": 6598
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",

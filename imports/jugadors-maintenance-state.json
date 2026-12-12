@@ -506306,6 +506306,229 @@
         }
       },
       "statsRevision": 4
+    },
+    "4822|163014": {
+      "status": "verified",
+      "fingerprint": "[7,1,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4822&vista=calendar&partido=163014\"]",
+      "checkedAt": "2026-12-12T11:53:48.386476+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "7",
+            "away": "1"
+          },
+          "FALTES": {
+            "home": "7",
+            "away": "7"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 7,
+          "away": 7
+        },
+        "header": {
+          "competition": "BENJAMÍ OR GIRONA",
+          "season": "2026/2027",
+          "venue": "MUNICIPAL D ESPORTS I LLEURE D OLOT",
+          "dateTime": "12/12/2026 - 11:40",
+          "round": "JORNADA 11",
+          "referee1": "PRIOR MIGUEL, DAVID"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "RÀFOLS MANTERO, MIQUEL"
+            },
+            {
+              "role": "Delegat",
+              "name": "VERGÉS TEJERO, ARNAU"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "BARTÉS QUERALTÓ, JAUME"
+            },
+            {
+              "role": "Delegat",
+              "name": "PAGES FAGEDA, CARLES"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "7-1",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4814|156543": {
+      "status": "verified",
+      "fingerprint": "[3,4,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4814&vista=calendar&partido=156543\"]",
+      "checkedAt": "2026-12-12T11:53:48.401686+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "3",
+            "away": "4"
+          },
+          "FALTES": {
+            "home": "1",
+            "away": "1"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 1,
+          "away": 1
+        },
+        "header": {
+          "competition": "BCN PREBENJAMI PLATA 4",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ CAN PASSANALS",
+          "dateTime": "12/12/2026 - 11:30",
+          "round": "JORNADA 11",
+          "referee1": "RODRIGUEZ URPÍ, MAX"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "GABRIEL PUIGGRÓS, XAVIER"
+            },
+            {
+              "role": "Delegat",
+              "name": "BARALDES DIAZ-GUERRA, DANIEL"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "MILA RAFEL, GUILLEM"
+            },
+            {
+              "role": "Delegat",
+              "name": "PASCUAL ESPADA, LLUIS"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "3-4",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4818|161390": {
+      "status": "verified",
+      "fingerprint": "[8,2,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4818&vista=calendar&partido=161390\"]",
+      "checkedAt": "2026-12-12T11:53:56.796258+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "8",
+            "away": "2"
+          },
+          "FALTES": {
+            "home": "6",
+            "away": "3"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 6,
+          "away": 3
+        },
+        "header": {
+          "competition": "TARRAGONA BENJAMÍ",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ MUNICIPAL D ESPORTS D AMPOSTA",
+          "dateTime": "12/12/2026 - 11:00",
+          "round": "JORNADA 11",
+          "referee1": "TORNÉ MEDARDE, CARLES"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "BELVIS RALLO, JACINTO"
+            },
+            {
+              "role": "Delegat",
+              "name": "VAN SCHOOR ORTIGA, NORBERT"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "BENDICHO MILIAN, JAVIER"
+            },
+            {
+              "role": "Delegat",
+              "name": "BARANDA FERRER, ISAAC"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "MONTSERRAT CALPE, CARLOS"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "8-2",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
     }
   }
 }
