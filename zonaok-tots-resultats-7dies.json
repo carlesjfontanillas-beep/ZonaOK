@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-12T22:46:30Z",
+  "publishedAt": "2026-12-12T22:56:36Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "resultats-7dies",
   "agendaCount": 12249,
@@ -6449,7 +6449,7 @@
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-12T08:57:19Z",
       "lastDirecteAt": "2026-12-12T08:57:19Z",
-      "actaCheckedAt": "2026-12-12T09:00:41.781360+00:00",
+      "actaCheckedAt": "2026-12-12T22:51:28.637852+00:00",
       "actaState": "available"
     },
     {
@@ -6482,7 +6482,7 @@
       "finalDetectedAt": "2026-12-12T09:41:30Z",
       "lastDirecteAt": "2026-12-12T09:41:30Z",
       "actaState": "available",
-      "actaCheckedAt": "2026-12-12T09:43:19.411158+00:00"
+      "actaCheckedAt": "2026-12-12T22:52:44.328932+00:00"
     },
     {
       "iso": "2026-12-12",
@@ -6508,7 +6508,7 @@
       "finalDetectedAt": "2026-12-12T09:41:30Z",
       "lastDirecteAt": "2026-12-12T09:41:30Z",
       "actaState": "available",
-      "actaCheckedAt": "2026-12-12T09:43:19.405331+00:00"
+      "actaCheckedAt": "2026-12-12T22:52:02.079119+00:00"
     },
     {
       "iso": "2026-12-12",
@@ -6644,7 +6644,7 @@
       "finalDetectedAt": "2026-12-12T10:02:47Z",
       "lastDirecteAt": "2026-12-12T10:02:47Z",
       "actaState": "available",
-      "actaCheckedAt": "2026-12-12T10:04:20.363186+00:00"
+      "actaCheckedAt": "2026-12-12T22:53:17.473716+00:00"
     },
     {
       "iso": "2026-12-12",
@@ -6845,13 +6845,14 @@
       "homeScore": 4,
       "awayScore": 2,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-12T22:46:28Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-12T22:54:00.999155+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-12T22:46:28Z",
       "lastAgendaAt": "2026-12-11T08:25:10Z",
       "lastDirecteAt": "2026-12-12T22:46:28Z",
-      "actaState": "pending",
-      "finalDetectedAt": "2026-12-12T22:46:28Z"
+      "actaState": "available",
+      "finalDetectedAt": "2026-12-12T22:46:28Z",
+      "actaCheckedAt": "2026-12-12T22:54:00.999155+00:00"
     },
     {
       "iso": "2026-12-12",
@@ -14675,16 +14676,16 @@
       "venue": "PAVELLÓ ESPORTIU MUNICIPAL ST CUGAT",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "151286",
+      "leagueId": "4782",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=calendar&partido=151286",
       "status": "FINAL",
       "round": "",
       "homeScore": 2,
       "awayScore": 3,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-12T22:46:28Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-12T22:54:34.479529+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-12T22:46:28Z",
       "lastAgendaAt": "2026-11-28T09:15:45Z",
       "agendaScheduleChange": {
@@ -14694,7 +14695,9 @@
         "proof": "unique-season-pair"
       },
       "finalDetectedAt": "2026-12-12T22:39:20Z",
-      "lastDirecteAt": "2026-12-12T22:46:28Z"
+      "lastDirecteAt": "2026-12-12T22:46:28Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-12T22:54:34.479529+00:00"
     }
   ]
 }

@@ -502868,7 +502868,7 @@
     "4814|156419": {
       "status": "verified",
       "fingerprint": "[4,1,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4814&vista=calendar&partido=156419\"]",
-      "checkedAt": "2026-12-12T09:00:41.781360+00:00",
+      "checkedAt": "2026-12-12T22:51:28.637852+00:00",
       "statsAttemptRevision": 4,
       "details": {
         "source": "FECAPA",
@@ -502945,7 +502945,7 @@
     "4807|159751": {
       "status": "verified",
       "fingerprint": "[1,4,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4807&vista=calendar&partido=159751\"]",
-      "checkedAt": "2026-12-12T09:43:19.411158+00:00",
+      "checkedAt": "2026-12-12T22:52:44.328932+00:00",
       "statsAttemptRevision": 4,
       "details": {
         "source": "FECAPA",
@@ -503022,7 +503022,7 @@
     "4787|149766": {
       "status": "verified",
       "fingerprint": "[7,3,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4787&vista=calendar&partido=149766\"]",
-      "checkedAt": "2026-12-12T09:43:19.405331+00:00",
+      "checkedAt": "2026-12-12T22:52:02.079119+00:00",
       "statsAttemptRevision": 4,
       "details": {
         "source": "FECAPA",
@@ -503168,7 +503168,7 @@
     "4810|154540": {
       "status": "verified",
       "fingerprint": "[10,0,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4810&vista=calendar&partido=154540\"]",
-      "checkedAt": "2026-12-12T10:04:20.363186+00:00",
+      "checkedAt": "2026-12-12T22:53:17.473716+00:00",
       "statsAttemptRevision": 4,
       "details": {
         "source": "FECAPA",
@@ -524515,6 +524515,164 @@
           {
             "period": "TOTAL",
             "score": "8-2",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4807|159757": {
+      "status": "verified",
+      "fingerprint": "[4,2,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4807&vista=calendar&partido=159757\"]",
+      "checkedAt": "2026-12-12T22:54:00.999155+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "4",
+            "away": "2"
+          },
+          "FALTES": {
+            "home": "9",
+            "away": "9"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 9,
+          "away": 9
+        },
+        "header": {
+          "competition": "FEM 11 PLATA",
+          "season": "2026/2027",
+          "venue": "POLIESPORTIU MUNICIPAL CUBELLES",
+          "dateTime": "12/12/2026 - 10:00",
+          "round": "JORNADA 10",
+          "referee1": "LORA GRANADOS, GERARD"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "RUIZ NUÑEZ, GEMMA"
+            },
+            {
+              "role": "Delegat",
+              "name": "JIMENEZ PEREZ, MARIONA"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "RUIZ MALLOFRÉ, CARLES"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "TORRENTS CASELLAS, TERESA"
+            },
+            {
+              "role": "Delegat",
+              "name": "MAS CAROL, ANNA"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "DIAZ BALCELLS, JORDI"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "4-2",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4782|151286": {
+      "status": "verified",
+      "fingerprint": "[2,3,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=calendar&partido=151286\"]",
+      "checkedAt": "2026-12-12T22:54:34.479529+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "2",
+            "away": "3"
+          },
+          "FALTES": {
+            "home": "16",
+            "away": "17"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "1"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 16,
+          "away": 17
+        },
+        "header": {
+          "competition": "JÚNIOR OR 7",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ ESPORTIU MUNICIPAL ST CUGAT",
+          "dateTime": "12/12/2026 - 21:30",
+          "round": "JORNADA 12",
+          "referee1": "ORDOÑEZ LA MATA, PAU"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "BATLLE RODRIGUEZ, ALEX"
+            },
+            {
+              "role": "Delegat",
+              "name": "MOLET CANAL, JOAN"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "HURTADO MOGENA, ANGEL"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "CODINACHS FREIXA, ROGER"
+            },
+            {
+              "role": "Delegat",
+              "name": "SALLÉSROCADEMBOSCH, JAUME"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "2-3",
             "fouls": "0-0"
           }
         ],
