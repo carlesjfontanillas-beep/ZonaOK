@@ -499900,10 +499900,10 @@
     "4781|153204": {
       "status": "pending",
       "fingerprint": "[10,0,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153204\"]",
-      "checkedAt": "2026-12-12T09:37:02.601842+00:00",
+      "checkedAt": "2026-12-12T09:44:01.127418+00:00",
       "statsAttemptRevision": 4,
       "partial": false,
-      "incompleteReason": "TimeoutError"
+      "incompleteReason": "summary_empty"
     },
     "5045|163687": {
       "status": "verified",
@@ -502932,6 +502932,156 @@
           {
             "period": "TOTAL",
             "score": "4-1",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4807|159751": {
+      "status": "verified",
+      "fingerprint": "[1,4,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4807&vista=calendar&partido=159751\"]",
+      "checkedAt": "2026-12-12T09:43:19.411158+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "1",
+            "away": "4"
+          },
+          "FALTES": {
+            "home": "3",
+            "away": "3"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 3,
+          "away": 3
+        },
+        "header": {
+          "competition": "FEM 11 PLATA",
+          "season": "2026/2027",
+          "venue": "POLIESPORTIU MUNICIPAL STA PERPETUA",
+          "dateTime": "12/12/2026 - 09:30",
+          "round": "JORNADA 10",
+          "referee1": "TARRE ASTA, JAN"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "MATAS MORA, MARTINA"
+            },
+            {
+              "role": "Delegat",
+              "name": "LUNA RODRIGUEZ, RAUL"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "SALVADOR ALANYA, LAURA"
+            },
+            {
+              "role": "Delegat",
+              "name": "CANO GONZALEZ, LLUIS"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "ROVIRA AMAT, MARTA"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "1-4",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4787|149766": {
+      "status": "verified",
+      "fingerprint": "[7,3,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4787&vista=calendar&partido=149766\"]",
+      "checkedAt": "2026-12-12T09:43:19.405331+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "7",
+            "away": "3"
+          },
+          "FALTES": {
+            "home": "5",
+            "away": "9"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 5,
+          "away": 9
+        },
+        "header": {
+          "competition": "INFANTIL PLATA 2",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ FONS DE LES CREUS",
+          "dateTime": "12/12/2026 - 09:30",
+          "round": "JORNADA 11",
+          "referee1": "CATALAN RIUS, ARNAU"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "OLLER GARCIA, XAVIER"
+            },
+            {
+              "role": "Delegat",
+              "name": "VIÑALS MARCO, PAULA"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "FARRÀS AGUSTÍ, ALEIX"
+            },
+            {
+              "role": "Delegat",
+              "name": "FERNANDEZ NUÑEZ, ERICA"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "7-3",
             "fouls": "0-0"
           }
         ],
