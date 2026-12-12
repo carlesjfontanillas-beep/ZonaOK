@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-12T17:00:27Z",
+  "updatedAt": "2026-12-12T17:03:11Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-11T08:25:10Z",
@@ -169241,20 +169241,22 @@
       "venue": "COMPLEX ESPORTIU MUNICIPAL CAN XARAU",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "150886",
+      "leagueId": "4783",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4783&vista=calendar&partido=150886",
       "status": "FINAL",
       "round": "",
       "homeScore": 3,
       "awayScore": 3,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-12T17:00:26Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-12T17:02:00.926193+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-12T17:00:26Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-12T17:00:26Z",
-      "lastDirecteAt": "2026-12-12T17:00:26Z"
+      "lastDirecteAt": "2026-12-12T17:00:26Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-12T17:02:00.926193+00:00"
     },
     {
       "iso": "2026-12-12",
@@ -169296,20 +169298,22 @@
       "venue": "PISTA UE HORTA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "147666",
+      "leagueId": "4778",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4778&vista=calendar&partido=147666",
       "status": "FINAL",
       "round": "",
       "homeScore": 5,
       "awayScore": 5,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-12T17:00:26Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-12T17:02:00.920398+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-12T17:00:26Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-12T17:00:26Z",
-      "lastDirecteAt": "2026-12-12T17:00:26Z"
+      "lastDirecteAt": "2026-12-12T17:00:26Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-12T17:02:00.920398+00:00"
     },
     {
       "iso": "2026-12-12",
@@ -289240,8 +289244,8 @@
   "stats": {
     "total": 12240,
     "withScores": 6929,
-    "withActaLinks": 6841,
-    "verifiedActes": 6746
+    "withActaLinks": 6843,
+    "verifiedActes": 6748
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",

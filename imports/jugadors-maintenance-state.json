@@ -517576,6 +517576,160 @@
         }
       },
       "statsRevision": 4
+    },
+    "4783|150886": {
+      "status": "verified",
+      "fingerprint": "[3,3,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4783&vista=calendar&partido=150886\"]",
+      "checkedAt": "2026-12-12T17:02:00.926193+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "3",
+            "away": "3"
+          },
+          "FALTES": {
+            "home": "15",
+            "away": "14"
+          },
+          "TARGETES BLAVES": {
+            "home": "1",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 15,
+          "away": 14
+        },
+        "header": {
+          "competition": "JÚNIOR PLATA 2",
+          "season": "2026/2027",
+          "venue": "COMPLEX ESPORTIU MUNICIPAL CAN XARAU",
+          "dateTime": "12/12/2026 - 16:10",
+          "round": "JORNADA 11",
+          "referee1": "VILAMAÑÀ MATEO, ARNAU"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Delegat",
+              "name": "GAVIÑO ORTUÑO, AURORA"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "PUIGVERT PONT, MARC"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "GARCIA GIL, POL SEBASTIÀ"
+            },
+            {
+              "role": "Delegat",
+              "name": "CUEVAS LUJAN, SONIA"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "3-3",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4778|147666": {
+      "status": "verified",
+      "fingerprint": "[5,5,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4778&vista=calendar&partido=147666\"]",
+      "checkedAt": "2026-12-12T17:02:00.920398+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "5",
+            "away": "5"
+          },
+          "FALTES": {
+            "home": "11",
+            "away": "1"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 11,
+          "away": 1
+        },
+        "header": {
+          "competition": "1ª CATALANA FEMENINA GRUP B",
+          "season": "2026/2027",
+          "venue": "PISTA UE HORTA",
+          "dateTime": "12/12/2026 - 16:15",
+          "round": "JORNADA 10",
+          "referee1": "LAPEDRIZA FERRAGUT, MIQUEL"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "COSTA SALVA, JORDI"
+            },
+            {
+              "role": "Delegat",
+              "name": "BARGALLO COROMINAS, ANGELES"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "MARIN AUSIÓ, CARLES"
+            },
+            {
+              "role": "Delegat",
+              "name": "CRESPAN SCOTTO, CARLA"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "LUCIANO RUANO, ROSSEND"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "TRIAS GALLEGO, LAIA"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "5-5",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
     }
   }
 }
