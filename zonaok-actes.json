@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-12T11:28:42Z",
+  "generatedAt": "2026-12-12T11:35:23Z",
   "source": "FECAPA-PLAYWRIGHT",
   "fixtures": [
     {
@@ -60025,6 +60025,15 @@
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4813&vista=calendar&partido=158140"
     },
     {
+      "league": "4789",
+      "id": "152854",
+      "iso": "2026-12-12",
+      "time": "11:00",
+      "home": "CP CORBERA",
+      "away": "IGUALADA HC A",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=152854"
+    },
+    {
       "league": "4811",
       "id": "154749",
       "iso": "2026-12-12",
@@ -60050,6 +60059,15 @@
       "home": "HOQUEI CASAL ESPLUGA",
       "away": "CLUB PATI CALAFELL B",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4818&vista=calendar&partido=161393"
+    },
+    {
+      "league": "4812",
+      "id": "155729",
+      "iso": "2026-12-12",
+      "time": "11:15",
+      "home": "CLUB PATI CUBELLES C C",
+      "away": "CP VILANOVA B",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4812&vista=calendar&partido=155729"
     },
     {
       "league": "4810",
@@ -60095,6 +60113,15 @@
       "home": "SE LA SALLE BONANOVA A",
       "away": "CP RIUDEBITLLES B",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=151956"
+    },
+    {
+      "league": "4784",
+      "id": "151564",
+      "iso": "2026-12-12",
+      "time": "11:15",
+      "home": "INNOAESTHETICS HC SANT JUST",
+      "away": "IGUALADA HC D",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151564"
     }
   ]
 }

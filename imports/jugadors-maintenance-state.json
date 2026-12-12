@@ -505406,6 +505406,233 @@
         }
       },
       "statsRevision": 4
+    },
+    "4812|155729": {
+      "status": "verified",
+      "fingerprint": "[1,11,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4812&vista=calendar&partido=155729\"]",
+      "checkedAt": "2026-12-12T11:33:05.966271+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "1",
+            "away": "11"
+          },
+          "FALTES": {
+            "home": "7",
+            "away": "1"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 7,
+          "away": 1
+        },
+        "header": {
+          "competition": "BCN BENJAMÍ BRONZE 2",
+          "season": "2026/2027",
+          "venue": "POLIESPORTIU MUNICIPAL CUBELLES",
+          "dateTime": "12/12/2026 - 11:15",
+          "round": "JORNADA 11",
+          "referee1": "LORA GRANADOS, GERARD"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "GARCIA ROSELL, ALBA"
+            },
+            {
+              "role": "Delegat",
+              "name": "ROMANO MEJIAS, SONIA"
+            }
+          ],
+          "away": [
+            {
+              "role": "Delegat",
+              "name": "RODRIGUEZ ARTIGAS, CRISTINA"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "VALDEZ MURO, YARA ANGELES"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "GARCIA ALVAREZ, FERNANDO"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "1-11",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4789|152854": {
+      "status": "verified",
+      "fingerprint": "[3,13,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=152854\"]",
+      "checkedAt": "2026-12-12T11:33:15.306959+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "3",
+            "away": "13"
+          },
+          "FALTES": {
+            "home": "4",
+            "away": "7"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "1"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 4,
+          "away": 7
+        },
+        "header": {
+          "competition": "ALEVÍ OR 8",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ MUNICIPAL D ESPORTS CORBERA",
+          "dateTime": "12/12/2026 - 11:00",
+          "round": "JORNADA 12",
+          "referee1": "GONZALEZ SANCHEZ, ARNAU"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "GAY SENTIS, JAUME"
+            },
+            {
+              "role": "Delegat",
+              "name": "PARDO JIMENEZ, BRUNO"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "CARDENAS BERENGUER, ROGER"
+            },
+            {
+              "role": "Delegat",
+              "name": "VIVES ARGELICH, ROGER"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "3-13",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4784|151564": {
+      "status": "verified",
+      "fingerprint": "[0,1,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151564\"]",
+      "checkedAt": "2026-12-12T11:33:05.953495+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "0",
+            "away": "1"
+          },
+          "FALTES": {
+            "home": "9",
+            "away": "6"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 9,
+          "away": 6
+        },
+        "header": {
+          "competition": "JUVENIL OR 5",
+          "season": "2026/2027",
+          "venue": "PAVELLO SANT JUST",
+          "dateTime": "12/12/2026 - 11:15",
+          "round": "JORNADA 12",
+          "referee1": "COSTA QUINTANA, ORIOL"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "CLIMENT FORES, ADRIÀ"
+            },
+            {
+              "role": "Delegat",
+              "name": "CATALAN MARTÍNEZ, MARIA DEL MAR"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "CASTELLS AYNES, ANGEL"
+            },
+            {
+              "role": "Delegat",
+              "name": "MARTÍ ROSELL, MARCEL"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "GARCES RAMON, ANTONIO"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "0-1",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
     }
   }
 }
