@@ -4,7 +4,7 @@ import json
 import re
 from datetime import datetime, timezone
 from bootstrap import official_url
-from capture import guard, stable
+from capture import guard, stable, reveal_match_modal
 from initial_queue import read
 from official_report import OFFICIAL_TABLES, official_tables, norm
 from consolidate_details import upsert
@@ -26,8 +26,8 @@ async def run(league="339", match="3521"):
             if not response or response.status>=400:
                 raise ValueError("Official source unavailable")
             guard(page,league)
+            await reveal_match_modal(page, league, match)
             scope=page.locator(".sidgad-match-modal:visible")
-            await scope.wait_for(timeout=15000)
             tabs=scope.locator('button.sidgad-modal-tab-btn:visible')
             print("WS_MOBILE_TABS",await tabs.evaluate_all("(els)=>els.map(e=>e.dataset.target)"),flush=True)
             tab=scope.locator('button[data-target="sidgad-ficha-acta"]:visible')
