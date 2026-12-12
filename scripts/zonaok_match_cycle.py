@@ -138,6 +138,38 @@ def hc_capture_due(fixtures, now):
     return scoreboard, incidents
 
 
+def hc_agenda_recovery_due(now, minutes=45):
+    """Retry a missing daily capture only in a verified HC idle interval."""
+    local = now.astimezone(MADRID)
+    if not 6 <= local.hour < 23 or local + timedelta(minutes=minutes) >= local.replace(hour=23, minute=0, second=0, microsecond=0):
+        return False
+    if Path(".github/zonaok-directe-only").exists():
+        return False
+    try:
+        report = document("imports/agenda-daily-report.json")
+        at = timestamp(report.get("capturedAt"))
+        if (report.get("schema") == "zonaok-agenda-daily-report-v1"
+                and report.get("sourceRows", 0) > 0 and at
+                and at.astimezone(MADRID).date() == local.date()):
+            return False
+        fixtures = read_rows("zonaok-tots-partits.json", "matches")
+        if not fixtures:
+            return False
+        # A long recovery must not overlap even the preparation phase.
+        for row in fixtures:
+            interval = match_interval(row, row, now)
+            if not interval:
+                continue
+            start, _ = interval
+            if (start - timedelta(hours=2) <= now + timedelta(minutes=minutes)
+                    and tracking_deadline(row, row, interval, now) > now):
+                return False
+        return True
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        print(f"::warning::HC Agenda: recuperació no verificable: {error}", flush=True)
+        return False
+
+
 def daily_phase(fixtures, observations, now):
     """Choose live (5 min), preparation (15 min), or maintenance (120 min)."""
     local = now.astimezone(MADRID)
