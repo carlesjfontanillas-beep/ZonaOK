@@ -1,4 +1,4 @@
-name: ZonaOK - Rellotge adaptatiu HC i HE
+name: ZonaOK - Rellotge adaptatiu HC, HE i WS
 on:
   schedule:
     - cron: '3,8,13,18,23,28,33,38,43,48,53,58 * * * *'
@@ -33,6 +33,9 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             scripts/zonaok_match_cycle.py
+            worldskate/bootstrap.py
+            worldskate/push_production.py
+            ws/agenda.json
             tests/test_adaptive_match_cycle.py
             zonaok-tots-partits.json
             esp/agenda.json
@@ -43,7 +46,7 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Validar finestres i prioritats
         run: python3 -m unittest discover -s tests -p test_adaptive_match_cycle.py -v
-      - name: Comprovar fase HC i HE i recuperar torns
+      - name: Comprovar fase HC, HE i WS i recuperar torns
         env:
           GH_TOKEN: ${{ github.token }}
           CRON: ${{ github.event.schedule }}
