@@ -10,7 +10,11 @@ on:
   push:
     branches: [main]
     paths:
-      - '.github/workflows/zonaok-regressio-importacions.yml'
+      - 'scripts/**'
+      - 'rfep/**'
+      - 'worldskate/**'
+      - 'tests/**'
+      - '.github/workflows/**'
   workflow_dispatch:
 permissions:
   contents: read
@@ -36,9 +40,9 @@ jobs:
           python -m unittest discover -s tests -p 'test_standings_blocks.py' -v
       - name: Instal·lació real de WebKit
         timeout-minutes: 5
-        run: python -m playwright install --with-deps webkit
+        run: python -m playwright install --with-deps webkit chromium
       - name: Comprovar arrencada WebKit
-        run: python -c "from playwright.sync_api import sync_playwright; p=sync_playwright().start(); b=p.webkit.launch(); print(b.version); b.close(); p.stop()"
+        run: python scripts/zonaok_browser_smoke.py webkit chromium
       - name: Suite completa de regressió
         run: python -m unittest discover -s tests -p 'test_*.py' -v
 
@@ -50,6 +54,7 @@ jobs:
         run: |
           python rfep/test_auto_he.py
           python rfep/test_he_data_lane.py
+          python rfep/test_estadistiques.py
           python -m unittest discover -s worldskate -p 'test_*.py' -v
       - name: Validar Node i artefactes
         uses: actions/setup-node@v5
