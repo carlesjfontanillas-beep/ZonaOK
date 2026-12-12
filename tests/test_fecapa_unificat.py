@@ -413,6 +413,26 @@ class TestMissingOfficialIdentityRecovery(unittest.TestCase):
         self.assertEqual(updated['actaUrl'],m.make_match_url('4811','155327'))
         self.assertEqual(diag['updated'],1)
 
+    def test_identity_recovery_does_not_replace_scored_or_invent_unscored_result(self):
+        # The existing live scoreboard is authoritative for its own score.
+        official={**self.official,'homeScore':8,'awayScore':1,'status':'FINAL'}
+        self.assertEqual(m.base_calendar_scores([self.old],[official],[self.old]),[])
+        recovered=m.base_calendar_identities([self.old],[official],[self.old])
+        self.assertEqual(len(recovered),1)
+        self.assertIsNone(recovered[0]['homeScore'])
+        self.assertEqual(recovered[0]['status'],'')
+        # When FECAPA only provides an ID without a score, the result stays
+        # absent; an acta can be looked up later but is not fabricated.
+        blank={**self.old,'homeScore':None,'awayScore':None,'scoreSource':''}
+        unscored={**self.official,'homeScore':None,'awayScore':None}
+        found=m.base_calendar_identities([blank],[unscored],[blank])
+        self.assertEqual(len(found),1)
+        prev={'schema':'zonaok-partits-total-v1','season':'2026/2027',
+              'matches':[blank],'sources':{}}
+        got,_=m.merge_unified(packet('directe',found,at='2026-12-12T22:30:00Z'),prev,'directe')
+        self.assertEqual((got['matches'][0]['homeScore'],got['matches'][0]['awayScore']),(None,None))
+        self.assertEqual(got['matches'][0]['matchId'],'155327')
+
     def test_no_id_attached_when_calendar_or_catalog_is_ambiguous(self):
         self.assertEqual(m.base_calendar_identities([self.old],[self.official,self.official],[self.old]),[])
         self.assertEqual(m.base_calendar_identities([self.old],[self.official],[self.old,dict(self.old)]),[])
