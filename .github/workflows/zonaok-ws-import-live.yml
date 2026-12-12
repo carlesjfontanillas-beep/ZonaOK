@@ -30,7 +30,7 @@ jobs:
       - id: window
         env:
           REFRESH_AGENDA: ${{ github.event.schedule == '25 5 * * *' }}
-          RECOVER_PENDING: ${{ github.event.schedule == '34 * * * *' || github.event_name == 'push' }}
+          RECOVER_PENDING: ${{ github.event.schedule == '34 * * * *' }}
         run: |
           if [ "$REFRESH_AGENDA" = true ]; then echo 'run=true' >> "$GITHUB_OUTPUT"
           elif [ "$RECOVER_PENDING" = true ]; then python3 worldskate/import_live.py --check-pending >> "$GITHUB_OUTPUT"
@@ -55,7 +55,7 @@ jobs:
         id: window
         env:
           REFRESH_AGENDA: ${{ github.event.schedule == '25 5 * * *' }}
-          RECOVER_PENDING: ${{ github.event.schedule == '34 * * * *' || github.event_name == 'push' }}
+          RECOVER_PENDING: ${{ github.event.schedule == '34 * * * *' }}
         run: |
           if [ "$REFRESH_AGENDA" = true ]; then echo 'run=true' >> "$GITHUB_OUTPUT"
           elif [ "$RECOVER_PENDING" = true ]; then python worldskate/import_live.py --check-pending >> "$GITHUB_OUTPUT"
@@ -89,7 +89,7 @@ jobs:
         if: steps.window.outputs.run == 'true'
         env:
           REFRESH_AGENDA: ${{ github.event.schedule == '25 5 * * *' }}
-          RECOVER_PENDING: ${{ github.event.schedule == '34 * * * *' || github.event_name == 'push' }}
+          RECOVER_PENDING: ${{ github.event.schedule == '34 * * * *' }}
         run: |
           if [ "$REFRESH_AGENDA" = true ]; then python worldskate/import_live.py --refresh-agenda
           elif [ "$RECOVER_PENDING" = true ]; then python worldskate/import_live.py --recover-pending
