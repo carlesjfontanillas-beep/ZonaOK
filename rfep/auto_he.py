@@ -33,9 +33,20 @@ def access_time(value):
         return None
 
 def sync_access(s, other):
-    """Keep the legacy pause flag cleared; record request failures without pausing imports."""
+    """Retire the indefinite legacy pause, but share bounded server-denial cooldowns."""
     s.update(accessHold=False,holdReason=None)
+    deadlines=[access_time(x.get('requestRetryAfter')) for x in (s,other)]
+    active=[t for t in deadlines if t and t>datetime.now(timezone.utc)]
+    if active:s['requestRetryAfter']=max(active).isoformat()
+    else:s.pop('requestRetryAfter',None)
     return s
+
+def record_denial(s, task, failures, now):
+    """Stop the current capture block and preserve work for a later ordinary retry."""
+    task['attempts']=max(0,task['attempts']-1)
+    s['requestFailures']=(s.get('requestFailures',[])+failures)[-100:]
+    s['requestRetryAfter']=(now+timedelta(minutes=30)).isoformat()
+    task['retryAfter']=s['requestRetryAfter']
 
 def peer_state():
     other=ROOT/('auto-estat.json' if DATA_LANE else 'auto-estat-dades.json')
@@ -538,6 +549,8 @@ def match_cycle_standings_enabled():
     return False
 
 def selected_task(s, d, now):
+    retry=access_time(s.get('requestRetryAfter'))
+    if retry and now<retry:return None
     if DATA_LANE:
         return next_task({**s,'pending':{k:v for k,v in s['pending'].items() if v['kind'] in POSTMATCH_KINDS}})
     if os.environ.get('ZONAOK_DIRECTE_ONLY') != '1':
@@ -620,10 +633,9 @@ async def run():
                     print('Task pending:',k,type(e).__name__,str(e)[:160],'durationSeconds:',round(time.monotonic()-capture_start,2),'timeoutSeconds:',limit,flush=True)
                     if isinstance(e,TimeoutError):s.setdefault('captureDurations',{}).pop(task['kind'],None)
                     if pilot.blocked:
-                        # Keep request failures visible without pausing other queued work.
-                        task['attempts']=max(0,task['attempts']-1)
-                        s['requestFailures']=(s.get('requestFailures',[])+pilot.blocked)[-100:]
-                        print('::warning::Resposta RFEP denegada; es manté la cua i continuen les altres tasques',flush=True)
+                        record_denial(s,task,pilot.blocked,datetime.now(timezone.utc))
+                        print('::warning::Resposta RFEP denegada; cua conservada, reintent ordinari ajornat 30 minuts',flush=True)
+                        break
                     elif isinstance(e,StandingsNotReady):
                         task.update(attempts=0,retryAfter=(datetime.now(timezone.utc)+timedelta(minutes=3)).isoformat())
                         print('::warning::Classificacio pendent de la federacio; es conserva la cua',flush=True)
