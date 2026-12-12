@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-12T17:40:40Z",
+  "generatedAt": "2026-12-12T17:47:41Z",
   "source": "FECAPA-PLAYWRIGHT",
   "fixtures": [
     {
@@ -61636,6 +61636,15 @@
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4804&vista=calendar&partido=158514"
     },
     {
+      "league": "4783",
+      "id": "150797",
+      "iso": "2026-12-12",
+      "time": "17:00",
+      "home": "TRANSLOP ALCAÑIZ CLUB PATIN",
+      "away": "CHP MARTORELL",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4783&vista=calendar&partido=150797"
+    },
+    {
       "league": "4784",
       "id": "151622",
       "iso": "2026-12-12",
@@ -61661,6 +61670,15 @@
       "home": "CP CALDES A",
       "away": "PÈTALS D’ART FDCASSANENC B",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4825&vista=calendar&partido=161893"
+    },
+    {
+      "league": "4791",
+      "id": "159295",
+      "iso": "2026-12-12",
+      "time": "17:15",
+      "home": "CE CORNELLÀ",
+      "away": "CLUB PATI TORDERA B",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4791&vista=calendar&partido=159295"
     },
     {
       "league": "4822",
@@ -61715,6 +61733,33 @@
       "home": "CP TARADELL",
       "away": "MARTINELIA MANLLEU B",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4811&vista=calendar&partido=155474"
+    },
+    {
+      "league": "4787",
+      "id": "157932",
+      "iso": "2026-12-12",
+      "time": "17:30",
+      "home": "CE NOIA FREIXENET C",
+      "away": "CLUB PATI CALAFELL B",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4787&vista=calendar&partido=157932"
+    },
+    {
+      "league": "4784",
+      "id": "151677",
+      "iso": "2026-12-12",
+      "time": "17:30",
+      "home": "CP RIUDEBITLLES",
+      "away": "UNIÓ ESPORTIVA D'HORTA B",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151677"
+    },
+    {
+      "league": "4814",
+      "id": "156304",
+      "iso": "2026-12-12",
+      "time": "17:45",
+      "home": "CP FOLGUEROLES B",
+      "away": "MOLLET HC A",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4814&vista=calendar&partido=156304"
     }
   ]
 }
