@@ -1,11 +1,72 @@
 {
   "schema": "zonaok-push-plan-v1",
   "season": "2026/2027",
-  "from": "2026-12-11T08:00:00+01:00",
-  "until": "2026-12-12T08:00:00+01:00",
+  "from": "2026-12-12T08:00:00+01:00",
+  "until": "2026-12-13T08:00:00+01:00",
   "agendaCapturedAt": "2026-12-11T08:25:10Z",
-  "eventCount": 0,
-  "scheduledCount": 0,
+  "eventCount": 3,
+  "scheduledCount": 3,
   "liveConfirmationCount": 0,
-  "events": []
+  "events": [
+    {
+      "eventId": "d8c7660c4f5415ff389b1518134be1aec97fe3f1961ae5f7e02cb019068f7be6",
+      "event": "start",
+      "mode": "scheduled",
+      "scheduledAt": "2026-12-12T15:00:00+01:00",
+      "fixture": {
+        "iso": "2026-12-12",
+        "time": "15:00",
+        "competition": "TARRAGONA PREBENJAMI PLATA",
+        "home": "CLUB D'ESPORTS VENDRELL B",
+        "away": "CAMBRILS CH",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": "",
+        "category": "TARRAGONA PREBENJAMI PLATA",
+        "group": ""
+      }
+    },
+    {
+      "eventId": "6bdd7bf66205a2e9b22e984bc17eacc37a5611c5514df85ccbf34300d9a479dd",
+      "event": "start",
+      "mode": "scheduled",
+      "scheduledAt": "2026-12-12T16:00:00+01:00",
+      "fixture": {
+        "iso": "2026-12-12",
+        "time": "16:00",
+        "competition": "BENJAMÍ OR GIRONA",
+        "home": "FD CASSANENC A",
+        "away": "SHUM MEGOCA A",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": "",
+        "category": "BENJAMÍ OR GIRONA",
+        "group": ""
+      }
+    },
+    {
+      "eventId": "594690cf6d04bc842c5208c2131c11fb93e76ac73ae65ea06aaa081b0ff6238c",
+      "event": "start",
+      "mode": "scheduled",
+      "scheduledAt": "2026-12-12T19:00:00+01:00",
+      "fixture": {
+        "iso": "2026-12-12",
+        "time": "19:00",
+        "competition": "JÚNIOR PLATA 1",
+        "home": "CLUB HOQUEI MOLLERUSSA",
+        "away": "CLUB PATI VILAFRANCA AKO",
+        "leagueId": "",
+        "matchId": "",
+        "homeLogo": "",
+        "awayLogo": "",
+        "round": "",
+        "category": "JÚNIOR PLATA 1",
+        "group": ""
+      }
+    }
+  ]
 }
