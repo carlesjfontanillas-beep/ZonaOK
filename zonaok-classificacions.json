@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-12T10:39:23.538665+00:00",
+  "capturedAt": "2026-12-12T10:55:04.323926+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -16765,8 +16765,8 @@
       "category": "ALEVÍ",
       "competition": "ALEVÍ OR",
       "leagueId": "4789",
-      "capturedAt": "2026-12-05T18:17:11.725460+00:00",
-      "standingsAt": "2026-12-05T18:17:11.725460+00:00",
+      "capturedAt": "2026-12-12T10:55:04.323926+00:00",
+      "standingsAt": "2026-12-12T10:55:04.323926+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=clasificaciones",
       "standings": [
         {
@@ -16795,6 +16795,30 @@
         },
         {
           "pos": "2",
+          "team": "OXFORD HC SALT A",
+          "teamId": "11516",
+          "teamLogo": "/fecapa/images/logos_clubes/318_1.png",
+          "played": "12",
+          "points": "28",
+          "gf": "42",
+          "ga": "22",
+          "difference": "20",
+          "stats": {
+            "PTS": "28",
+            "PJ": "12",
+            "PG": "9",
+            "PE": "1",
+            "PP": "2",
+            "GF": "42",
+            "GC": "22",
+            "DIF": "20",
+            "SAN": "0"
+          },
+          "shortTeam": "HCSA",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "3",
           "team": "CP RIUDOMS B",
           "teamId": "12560",
           "teamLogo": "/fecapa/images/logos_clubes/330_4.png",
@@ -16815,30 +16839,6 @@
             "SAN": "0"
           },
           "shortTeam": "PR B",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "3",
-          "team": "OXFORD HC SALT A",
-          "teamId": "11516",
-          "teamLogo": "/fecapa/images/logos_clubes/318_1.png",
-          "played": "11",
-          "points": "25",
-          "gf": "40",
-          "ga": "22",
-          "difference": "18",
-          "stats": {
-            "PTS": "25",
-            "PJ": "11",
-            "PG": "8",
-            "PE": "1",
-            "PP": "2",
-            "GF": "40",
-            "GC": "22",
-            "DIF": "18",
-            "SAN": "0"
-          },
-          "shortTeam": "HCSA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -16918,20 +16918,20 @@
           "team": "CLUB HOQUEI SANTA PERPÈTUA A",
           "teamId": "12378",
           "teamLogo": "/fecapa/images/logos_clubes/291_3.png",
-          "played": "11",
+          "played": "12",
           "points": "4",
           "gf": "29",
-          "ga": "82",
-          "difference": "-53",
+          "ga": "84",
+          "difference": "-55",
           "stats": {
             "PTS": "4",
-            "PJ": "11",
+            "PJ": "12",
             "PG": "1",
             "PE": "1",
-            "PP": "9",
+            "PP": "10",
             "GF": "29",
-            "GC": "82",
-            "DIF": "-53",
+            "GC": "84",
+            "DIF": "-55",
             "SAN": "0"
           },
           "shortTeam": "HSPA",
@@ -18483,8 +18483,8 @@
       "competition": "ALEVÍ PLATA",
       "leagueId": "4790",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=clasificaciones",
-      "capturedAt": "2026-12-12T10:33:11.051741+00:00",
-      "standingsAt": "2026-12-12T10:33:11.051741+00:00",
+      "capturedAt": "2026-12-12T10:55:04.323926+00:00",
+      "standingsAt": "2026-12-12T10:55:04.323926+00:00",
       "standings": [
         {
           "pos": "1",
@@ -28209,28 +28209,28 @@
       "competition": "BCN PREBENJAMI OR",
       "leagueId": "4813",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4813&vista=clasificaciones",
-      "capturedAt": "2026-11-29T17:05:42.981010+00:00",
-      "standingsAt": "2026-11-29T17:05:42.981010+00:00",
+      "capturedAt": "2026-12-12T10:55:04.323926+00:00",
+      "standingsAt": "2026-12-12T10:55:04.323926+00:00",
       "standings": [
         {
           "pos": "1",
           "team": "CP FOLGUEROLES A",
           "teamId": "11467",
           "teamLogo": "/fecapa/images/logos_clubes/250.png",
-          "played": "8",
+          "played": "9",
           "points": "22",
-          "gf": "30",
-          "ga": "10",
-          "difference": "20",
+          "gf": "32",
+          "ga": "14",
+          "difference": "18",
           "stats": {
             "PTS": "22",
-            "PJ": "8",
+            "PJ": "9",
             "PG": "7",
             "PE": "1",
-            "PP": "0",
-            "GF": "30",
-            "GC": "10",
-            "DIF": "20"
+            "PP": "1",
+            "GF": "32",
+            "GC": "14",
+            "DIF": "18"
           },
           "shortTeam": "PFAA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -28260,6 +28260,29 @@
         },
         {
           "pos": "3",
+          "team": "HOQUEI CLARET A",
+          "teamId": "11442",
+          "teamLogo": "/fecapa/images/logos_clubes/443.png",
+          "played": "10",
+          "points": "13",
+          "gf": "25",
+          "ga": "30",
+          "difference": "-5",
+          "stats": {
+            "PTS": "13",
+            "PJ": "10",
+            "PG": "4",
+            "PE": "1",
+            "PP": "5",
+            "GF": "25",
+            "GC": "30",
+            "DIF": "-5"
+          },
+          "shortTeam": "CLAA",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "4",
           "team": "CLUB PATÍ VOLTREGÀ A",
           "teamId": "12548",
           "teamLogo": "/fecapa/images/logos_clubes/304.png",
@@ -28282,7 +28305,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "4",
+          "pos": "5",
           "team": "MARTINELIA MANLLEU A",
           "teamId": "11314",
           "teamLogo": "/fecapa/images/logos_clubes/259.png",
@@ -28302,29 +28325,6 @@
             "DIF": "1"
           },
           "shortTeam": "CPMA",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "5",
-          "team": "HOQUEI CLARET A",
-          "teamId": "11442",
-          "teamLogo": "/fecapa/images/logos_clubes/443.png",
-          "played": "9",
-          "points": "10",
-          "gf": "21",
-          "ga": "28",
-          "difference": "-7",
-          "stats": {
-            "PTS": "10",
-            "PJ": "9",
-            "PG": "3",
-            "PE": "1",
-            "PP": "5",
-            "GF": "21",
-            "GC": "28",
-            "DIF": "-7"
-          },
-          "shortTeam": "CLAA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -28381,8 +28381,8 @@
       "competition": "BCN PREBENJAMI OR",
       "leagueId": "4813",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4813&vista=clasificaciones",
-      "capturedAt": "2026-12-12T10:10:44.173175+00:00",
-      "standingsAt": "2026-12-12T10:10:44.173175+00:00",
+      "capturedAt": "2026-12-12T10:55:04.323926+00:00",
+      "standingsAt": "2026-12-12T10:55:04.323926+00:00",
       "standings": [
         {
           "pos": "1",
@@ -43384,14 +43384,14 @@
     {
       "leagueId": "4789",
       "group": "ALEVÍ OR 6",
-      "team": "CP RIUDOMS B",
-      "shortTeam": "PR B"
+      "team": "OXFORD HC SALT A",
+      "shortTeam": "HCSA"
     },
     {
       "leagueId": "4789",
       "group": "ALEVÍ OR 6",
-      "team": "OXFORD HC SALT A",
-      "shortTeam": "HCSA"
+      "team": "CP RIUDOMS B",
+      "shortTeam": "PR B"
     },
     {
       "leagueId": "4789",
@@ -46228,6 +46228,12 @@
     {
       "leagueId": "4813",
       "group": "BCN PREBENJAMI OR 2",
+      "team": "HOQUEI CLARET A",
+      "shortTeam": "CLAA"
+    },
+    {
+      "leagueId": "4813",
+      "group": "BCN PREBENJAMI OR 2",
       "team": "CLUB PATÍ VOLTREGÀ A",
       "shortTeam": "CPVA"
     },
@@ -46236,12 +46242,6 @@
       "group": "BCN PREBENJAMI OR 2",
       "team": "MARTINELIA MANLLEU A",
       "shortTeam": "CPMA"
-    },
-    {
-      "leagueId": "4813",
-      "group": "BCN PREBENJAMI OR 2",
-      "team": "HOQUEI CLARET A",
-      "shortTeam": "CLAA"
     },
     {
       "leagueId": "4813",
