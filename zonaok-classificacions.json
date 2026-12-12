@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-12T19:13:29.363539+00:00",
+  "capturedAt": "2026-12-12T19:30:08.689672+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -765,8 +765,8 @@
       "category": "1ª CATALANA",
       "competition": "1ª CATALANA",
       "leagueId": "4776",
-      "capturedAt": "2026-12-10T22:11:59.895689+00:00",
-      "standingsAt": "2026-12-10T22:11:59.895689+00:00",
+      "capturedAt": "2026-12-12T19:30:08.689672+00:00",
+      "standingsAt": "2026-12-12T19:30:08.689672+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4776&vista=clasificaciones",
       "standings": [
         {
@@ -820,16 +820,16 @@
           "team": "CH RIPOLLET",
           "teamId": "12115",
           "teamLogo": "/fecapa/images/logos_clubes/278.gif",
-          "played": "12",
-          "points": "27",
+          "played": "13",
+          "points": "28",
           "gf": "37",
           "ga": "25",
           "difference": "12",
           "stats": {
-            "PTS": "27",
-            "PJ": "12",
+            "PTS": "28",
+            "PJ": "13",
             "PG": "9",
-            "PE": "0",
+            "PE": "1",
             "PP": "3",
             "GF": "37",
             "GC": "25",
@@ -886,6 +886,29 @@
         },
         {
           "pos": "6",
+          "team": "UNIÓ ESPORTIVA D'HORTA",
+          "teamId": "11139",
+          "teamLogo": "/fecapa/images/logos_clubes/251_1.png",
+          "played": "13",
+          "points": "22",
+          "gf": "52",
+          "ga": "37",
+          "difference": "15",
+          "stats": {
+            "PTS": "22",
+            "PJ": "13",
+            "PG": "6",
+            "PE": "4",
+            "PP": "3",
+            "GF": "52",
+            "GC": "37",
+            "DIF": "15"
+          },
+          "shortTeam": "UEHA",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "7",
           "team": "CP SANT CELONI",
           "teamId": "12585",
           "teamLogo": "/fecapa/images/logos_clubes/281.png",
@@ -905,29 +928,6 @@
             "DIF": "5"
           },
           "shortTeam": "CPSC",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "7",
-          "team": "UNIÓ ESPORTIVA D'HORTA",
-          "teamId": "11139",
-          "teamLogo": "/fecapa/images/logos_clubes/251_1.png",
-          "played": "12",
-          "points": "21",
-          "gf": "52",
-          "ga": "37",
-          "difference": "15",
-          "stats": {
-            "PTS": "21",
-            "PJ": "12",
-            "PG": "6",
-            "PE": "3",
-            "PP": "3",
-            "GF": "52",
-            "GC": "37",
-            "DIF": "15"
-          },
-          "shortTeam": "UEHA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -5625,8 +5625,8 @@
       "category": "3ª CATALANA",
       "competition": "3ª CATALANA",
       "leagueId": "4781",
-      "capturedAt": "2026-12-11T22:41:11.997006+00:00",
-      "standingsAt": "2026-12-11T22:41:11.997006+00:00",
+      "capturedAt": "2026-12-12T19:30:08.689672+00:00",
+      "standingsAt": "2026-12-12T19:30:08.689672+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=clasificaciones",
       "standings": [
         {
@@ -5634,19 +5634,19 @@
           "team": "CP VILANOVA A",
           "teamId": "11482",
           "teamLogo": "/fecapa/images/logos_clubes/302.png",
-          "played": "9",
-          "points": "19",
-          "gf": "47",
-          "ga": "22",
+          "played": "10",
+          "points": "20",
+          "gf": "54",
+          "ga": "29",
           "difference": "25",
           "stats": {
-            "PTS": "19",
-            "PJ": "9",
+            "PTS": "20",
+            "PJ": "10",
             "PG": "6",
-            "PE": "1",
+            "PE": "2",
             "PP": "2",
-            "GF": "47",
-            "GC": "22",
+            "GF": "54",
+            "GC": "29",
             "DIF": "25",
             "SAN": "0"
           },
@@ -5826,19 +5826,19 @@
           "team": "CP MASQUEFA",
           "teamId": "11257",
           "teamLogo": "/fecapa/images/logos_clubes/262_2.png",
-          "played": "8",
-          "points": "10",
-          "gf": "24",
-          "ga": "32",
+          "played": "9",
+          "points": "11",
+          "gf": "31",
+          "ga": "39",
           "difference": "-8",
           "stats": {
-            "PTS": "10",
-            "PJ": "8",
+            "PTS": "11",
+            "PJ": "9",
             "PG": "3",
-            "PE": "1",
+            "PE": "2",
             "PP": "4",
-            "GF": "24",
-            "GC": "32",
+            "GF": "31",
+            "GC": "39",
             "DIF": "-8",
             "SAN": "0"
           },
@@ -11346,8 +11346,8 @@
       "category": "INFANTIL",
       "competition": "INFANTIL OR",
       "leagueId": "4786",
-      "capturedAt": "2026-12-11T19:34:58.273451+00:00",
-      "standingsAt": "2026-12-11T19:34:58.273451+00:00",
+      "capturedAt": "2026-12-12T19:30:08.689672+00:00",
+      "standingsAt": "2026-12-12T19:30:08.689672+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=clasificaciones",
       "standings": [
         {
@@ -11355,20 +11355,20 @@
           "team": "BARÇA",
           "teamId": "11172",
           "teamLogo": "/fecapa/images/logos_clubes/234.png",
-          "played": "11",
-          "points": "33",
-          "gf": "110",
+          "played": "12",
+          "points": "36",
+          "gf": "118",
           "ga": "4",
-          "difference": "106",
+          "difference": "114",
           "stats": {
-            "PTS": "33",
-            "PJ": "11",
-            "PG": "11",
+            "PTS": "36",
+            "PJ": "12",
+            "PG": "12",
             "PE": "0",
             "PP": "0",
-            "GF": "110",
+            "GF": "118",
             "GC": "4",
-            "DIF": "106"
+            "DIF": "114"
           },
           "shortTeam": "BAR",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -11470,20 +11470,20 @@
           "team": "CH PALAFRUGELL A",
           "teamId": "11224",
           "teamLogo": "/fecapa/images/logos_clubes/316.png",
-          "played": "11",
+          "played": "12",
           "points": "9",
           "gf": "26",
-          "ga": "66",
-          "difference": "-40",
+          "ga": "74",
+          "difference": "-48",
           "stats": {
             "PTS": "9",
-            "PJ": "11",
+            "PJ": "12",
             "PG": "3",
             "PE": "0",
-            "PP": "8",
+            "PP": "9",
             "GF": "26",
-            "GC": "66",
-            "DIF": "-40"
+            "GC": "74",
+            "DIF": "-48"
           },
           "shortTeam": "CHPA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -14158,8 +14158,8 @@
       "competition": "INFANTIL PLATA",
       "leagueId": "4787",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4787&vista=clasificaciones",
-      "capturedAt": "2026-12-12T16:40:41.593421+00:00",
-      "standingsAt": "2026-12-12T16:40:41.593421+00:00",
+      "capturedAt": "2026-12-12T19:30:08.689672+00:00",
+      "standingsAt": "2026-12-12T19:30:08.689672+00:00",
       "standings": [
         {
           "pos": "1",
@@ -14235,20 +14235,20 @@
           "team": "UEH BARBERÀ A",
           "teamId": "11569",
           "teamLogo": "/fecapa/images/logos_clubes/233.png",
-          "played": "10",
-          "points": "24",
-          "gf": "67",
+          "played": "11",
+          "points": "27",
+          "gf": "81",
           "ga": "21",
-          "difference": "46",
+          "difference": "60",
           "stats": {
-            "PTS": "24",
-            "PJ": "10",
-            "PG": "8",
+            "PTS": "27",
+            "PJ": "11",
+            "PG": "9",
             "PE": "0",
             "PP": "2",
-            "GF": "67",
+            "GF": "81",
             "GC": "21",
-            "DIF": "46"
+            "DIF": "60"
           },
           "shortTeam": "EHBA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -14419,20 +14419,20 @@
           "team": "HCSENTMENAT D",
           "teamId": "11706",
           "teamLogo": "/fecapa/images/logos_clubes/292_1.png",
-          "played": "10",
+          "played": "11",
           "points": "4",
           "gf": "8",
-          "ga": "65",
-          "difference": "-57",
+          "ga": "79",
+          "difference": "-71",
           "stats": {
             "PTS": "4",
-            "PJ": "10",
+            "PJ": "11",
             "PG": "1",
             "PE": "1",
-            "PP": "8",
+            "PP": "9",
             "GF": "8",
-            "GC": "65",
-            "DIF": "-57"
+            "GC": "79",
+            "DIF": "-71"
           },
           "shortTeam": "HCSD",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -37001,8 +37001,8 @@
       "competition": "BENJAMÍ LLEIDA F1",
       "leagueId": "5027",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=5027&vista=clasificaciones",
-      "capturedAt": "2026-12-12T18:03:48.232170+00:00",
-      "standingsAt": "2026-12-12T18:03:48.232170+00:00",
+      "capturedAt": "2026-12-12T19:30:08.689672+00:00",
+      "standingsAt": "2026-12-12T19:30:08.689672+00:00",
       "standings": [
         {
           "pos": "1",
@@ -37029,6 +37029,29 @@
         },
         {
           "pos": "2",
+          "team": "CLUB PATÍ BELL-LLOC B",
+          "teamId": "12267",
+          "teamLogo": "/fecapa/images/logos_clubes/335.gif",
+          "played": "8",
+          "points": "21",
+          "gf": "66",
+          "ga": "10",
+          "difference": "56",
+          "stats": {
+            "PTS": "21",
+            "PJ": "8",
+            "PG": "7",
+            "PE": "0",
+            "PP": "1",
+            "GF": "66",
+            "GC": "10",
+            "DIF": "56"
+          },
+          "shortTeam": "CPBB",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "3",
           "team": "CLUB HOQUEI CADÍ A",
           "teamId": "11638",
           "teamLogo": "/fecapa/images/logos_clubes/337_2.png",
@@ -37051,7 +37074,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "3",
+          "pos": "4",
           "team": "CH JUNEDA A",
           "teamId": "12498",
           "teamLogo": "/fecapa/images/logos_clubes/338.png",
@@ -37071,29 +37094,6 @@
             "DIF": "45"
           },
           "shortTeam": "HJAA",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "4",
-          "team": "CLUB PATÍ BELL-LLOC B",
-          "teamId": "12267",
-          "teamLogo": "/fecapa/images/logos_clubes/335.gif",
-          "played": "7",
-          "points": "18",
-          "gf": "55",
-          "ga": "9",
-          "difference": "46",
-          "stats": {
-            "PTS": "18",
-            "PJ": "7",
-            "PG": "6",
-            "PE": "0",
-            "PP": "1",
-            "GF": "55",
-            "GC": "9",
-            "DIF": "46"
-          },
-          "shortTeam": "CPBB",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -37236,29 +37236,6 @@
         },
         {
           "pos": "11",
-          "team": "PONS LLEIDA E",
-          "teamId": "12225",
-          "teamLogo": "/fecapa/images/logos_clubes/339.png",
-          "played": "8",
-          "points": "6",
-          "gf": "28",
-          "ga": "53",
-          "difference": "-25",
-          "stats": {
-            "PTS": "6",
-            "PJ": "8",
-            "PG": "2",
-            "PE": "0",
-            "PP": "6",
-            "GF": "28",
-            "GC": "53",
-            "DIF": "-25"
-          },
-          "shortTeam": "LEBE",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "12",
           "team": "CLUB HOQUEI MOLLERUSSA",
           "teamId": "11672",
           "teamLogo": "/fecapa/images/logos_clubes/340_1.png",
@@ -37278,6 +37255,29 @@
             "DIF": "-29"
           },
           "shortTeam": "CHM",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "12",
+          "team": "PONS LLEIDA E",
+          "teamId": "12225",
+          "teamLogo": "/fecapa/images/logos_clubes/339.png",
+          "played": "9",
+          "points": "6",
+          "gf": "29",
+          "ga": "64",
+          "difference": "-35",
+          "stats": {
+            "PTS": "6",
+            "PJ": "9",
+            "PG": "2",
+            "PE": "0",
+            "PP": "7",
+            "GF": "29",
+            "GC": "64",
+            "DIF": "-35"
+          },
+          "shortTeam": "LEBE",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -39487,14 +39487,14 @@
     {
       "leagueId": "4776",
       "group": "1ª CATALANA GRUP A",
-      "team": "CP SANT CELONI",
-      "shortTeam": "CPSC"
+      "team": "UNIÓ ESPORTIVA D'HORTA",
+      "shortTeam": "UEHA"
     },
     {
       "leagueId": "4776",
       "group": "1ª CATALANA GRUP A",
-      "team": "UNIÓ ESPORTIVA D'HORTA",
-      "shortTeam": "UEHA"
+      "team": "CP SANT CELONI",
+      "shortTeam": "CPSC"
     },
     {
       "leagueId": "4776",
@@ -48403,6 +48403,12 @@
     {
       "leagueId": "5027",
       "group": "BENJAMÍ LLEIDA F1",
+      "team": "CLUB PATÍ BELL-LLOC B",
+      "shortTeam": "CPBB"
+    },
+    {
+      "leagueId": "5027",
+      "group": "BENJAMÍ LLEIDA F1",
       "team": "CLUB HOQUEI CADÍ A",
       "shortTeam": "ADÍA"
     },
@@ -48411,12 +48417,6 @@
       "group": "BENJAMÍ LLEIDA F1",
       "team": "CH JUNEDA A",
       "shortTeam": "HJAA"
-    },
-    {
-      "leagueId": "5027",
-      "group": "BENJAMÍ LLEIDA F1",
-      "team": "CLUB PATÍ BELL-LLOC B",
-      "shortTeam": "CPBB"
     },
     {
       "leagueId": "5027",
@@ -48457,14 +48457,14 @@
     {
       "leagueId": "5027",
       "group": "BENJAMÍ LLEIDA F1",
-      "team": "PONS LLEIDA E",
-      "shortTeam": "LEBE"
+      "team": "CLUB HOQUEI MOLLERUSSA",
+      "shortTeam": "CHM"
     },
     {
       "leagueId": "5027",
       "group": "BENJAMÍ LLEIDA F1",
-      "team": "CLUB HOQUEI MOLLERUSSA",
-      "shortTeam": "CHM"
+      "team": "PONS LLEIDA E",
+      "shortTeam": "LEBE"
     },
     {
       "leagueId": "5027",
