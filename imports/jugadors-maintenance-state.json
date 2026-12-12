@@ -519088,7 +519088,7 @@
     "4791|159295": {
       "status": "pending",
       "fingerprint": "[4,4,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4791&vista=calendar&partido=159295\"]",
-      "checkedAt": "2026-12-12T17:53:16.604857+00:00",
+      "checkedAt": "2026-12-12T19:59:09.337114+00:00",
       "statsAttemptRevision": 4,
       "details": {
         "source": "FECAPA",
@@ -523098,6 +523098,106 @@
         "officialFouls": {
           "home": 0,
           "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4774|146420": {
+      "status": "verified",
+      "fingerprint": "[2,0,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4774&vista=calendar&partido=146420\"]",
+      "checkedAt": "2026-12-12T19:59:09.335394+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "2",
+            "away": "0"
+          },
+          "FALTES": {
+            "home": "11",
+            "away": "14"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "1"
+          },
+          "FALTES DIRECTES": {
+            "home": "1",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 11,
+          "away": 14
+        },
+        "header": {
+          "competition": "NACIONAL CATALANA MASCULINA",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ MUNICIPAL AL TORRENT D EN TERRA",
+          "dateTime": "12/12/2026 - 19:00",
+          "round": "JORNADA 12",
+          "referee1": "ESCOBAR LOPEZ, JOSEP ORIOL",
+          "referee2": "GARCIA FREIXES, JOEL"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "MARTINEZ MATEO, JOSEP ANTONI"
+            },
+            {
+              "role": "2n entrenador",
+              "name": "ALBERT ROIG, EDMON"
+            },
+            {
+              "role": "Delegat",
+              "name": "MORELL CASELLAS, MARIA"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "MORILLAS LÓPEZ, PABLO"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "PEREZ CASANOVAS, JUAN ANTONIO"
+            },
+            {
+              "role": "2n entrenador",
+              "name": "CARRILLO ROCA, CARLES"
+            },
+            {
+              "role": "Delegat",
+              "name": "HOMET SELLES, JAUME"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "RAMIREZ CERON, FULGENCIO"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "1",
+            "score": "0-0",
+            "fouls": "6-6"
+          },
+          {
+            "period": "2",
+            "score": "2-0",
+            "fouls": "5-8"
+          },
+          {
+            "period": "TOTAL",
+            "score": "2-0",
+            "fouls": "11-14"
+          }
+        ],
+        "officialFouls": {
+          "home": 11,
+          "away": 14
         }
       },
       "statsRevision": 4
