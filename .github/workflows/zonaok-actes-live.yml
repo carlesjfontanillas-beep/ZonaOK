@@ -1,6 +1,10 @@
 name: "ZonaOK - Actes i jugadors EN DIRECTE (Safari / WebKit)"
 on:
   workflow_dispatch:
+  # Repairs to the official-acta reader get one gated validation run.
+  push:
+    branches: [main]
+    paths: ['.github/workflows/zonaok-actes-live.yml']
   workflow_call:
     inputs:
       match_cycle_only:
