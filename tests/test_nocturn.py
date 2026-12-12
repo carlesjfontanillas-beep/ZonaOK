@@ -78,6 +78,18 @@ class NightTest(unittest.TestCase):
             with patch('zonaok_nocturn.runs',return_value=[{'status':'in_progress'}]):
                 self.assertFalse(permitted(now,50,check_active=True,window=lambda s,t:False,sport='ws'))
 
+    def test_ws_shared_production_lock(self):
+        root=Path(__file__).resolve().parents[1]/'.github/workflows'
+        def workflow(name):
+            return yaml.load((root/name).read_text(),Loader=yaml.BaseLoader)
+        live=workflow('zonaok-ws-import-live.yml')
+        self.assertEqual(live['jobs']['import-live']['needs'],'preflight')
+        self.assertNotIn('concurrency',live['jobs']['preflight'])
+        for name in ('zonaok-ws-dades.yml','zonaok-ws-massiva-core.yml'):
+            other=workflow(name)
+            self.assertEqual(live['jobs']['import-live']['concurrency']['group'],other['concurrency']['group'])
+            self.assertEqual(other['concurrency']['cancel-in-progress'],'false')
+
     def test_workflow_contracts(self):
         root=Path(__file__).resolve().parents[1]
         for task in set(EARLY+LATE):
