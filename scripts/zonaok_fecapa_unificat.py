@@ -1056,6 +1056,34 @@ def require_directe_access(diagnostic):
                               '; captura aturada sense modificar resultats')
 
 
+REGIONAL_TABS = ('BARCELONA','LLEIDA','TARRAGONA','GIRONA')
+
+def pending_regional_tabs(fixtures, general_rows, now):
+    """Skip a region only when every unresolved target can be safely routed.
+    A verified exact final in the general capture needs no second lookup.
+    Unknown region, ambiguous identity or missing catalogue: retain all tabs.
+    """
+    from zonaok_match_cycle import hc_capture_due
+    if not fixtures:
+        return REGIONAL_TABS
+    due = [r for r in fixtures if hc_capture_due([r],now)[0]]
+    needed = set()
+    for r in due:
+        # Exact official identifiers are the only evidence for skipping a
+        # pending target already satisfied by the general scoreboard.
+        lid,mid=clean(r.get('leagueId')),clean(r.get('matchId'))
+        if lid and mid:
+            found=[v for v in general_rows if clean(v.get('leagueId'))==lid and clean(v.get('matchId'))==mid]
+            if len(found)==1 and re.search(r'\\b(FINAL|FINALITZAT|FINALIZADO|ACABAT|ACABADO)\\b',norm(found[0].get('status'))) and score_tuple(found[0]):
+                continue
+        label=norm(r.get('competition'))
+        regions={region for region in REGIONAL_TABS if re.search(r'\\b'+region+r'\\b',label)}
+        if len(regions)!=1:
+            return REGIONAL_TABS
+        needed.update(regions)
+    return tuple(region for region in REGIONAL_TABS if region in needed)
+
+
 async def collect_directe(ctx,args,diagnostic):
     page=await ctx.new_page()
     try:
@@ -1111,7 +1139,15 @@ async def collect_directe(ctx,args,diagnostic):
         territories={'GENERAL':{'status':'verified',**data['counts']}}
         # One browser and one publication; the four official regional tabs
         # expose Benjamí/Prebenjamí omitted by the general federation tab.
-        for territory in ('BARCELONA','LLEIDA','TARRAGONA','GIRONA'):
+        selected_regions=REGIONAL_TABS
+        if os.environ.get('ZONAOK_URGENT_LIVE')=='1':
+            try:
+                catalog=load_unified(CANONICAL)
+                selected_regions=pending_regional_tabs(catalog['matches'],all_rows,datetime.now(ZoneInfo('Europe/Madrid')))
+            except (OSError,ValueError,TypeError,KeyError,ImportError) as exc:
+                diagnostic['warnings'].append('Filtre territorial: '+type(exc).__name__)
+        diagnostic['regionalSelection']={'selected':list(selected_regions),'skipped':[r for r in REGIONAL_TABS if r not in selected_regions]}
+        for territory in selected_regions:
             try:
                 # Match the visible navigation label, not a badge in the match list.
                 tabs=[]
@@ -1168,7 +1204,7 @@ async def collect_directe(ctx,args,diagnostic):
             rows=[r for r in rows if urgent_scoreboard_row(r,now)]
         diagnostic['selectionWindow']['accepted']=len(rows)
         diagnostic['selectionWindow']['acceptedWithScores']=sum(score_tuple(r) for r in rows)
-        diagnostic['territoriesNeedingRecovery']=[k for k in ('BARCELONA','LLEIDA','TARRAGONA','GIRONA') if territories.get(k,{}).get('status')!='verified']
+        diagnostic['territoriesNeedingRecovery']=[k for k in selected_regions if territories.get(k,{}).get('status')!='verified']
         require_directe_access(diagnostic)
         try:
             # Keep the primary capture intact; calendar fallback only fills
