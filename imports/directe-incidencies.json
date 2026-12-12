@@ -3,7 +3,7 @@
   "updated": 1,
   "unmatched": 4,
   "ambiguousOrInvalid": 0,
-  "unchanged": 46,
+  "unchanged": 47,
   "unmatchedDetails": [
     {
       "reason": "no_unique_fixture",
@@ -14,12 +14,12 @@
         "home": "CPM",
         "away": "CEV",
         "homeScore": 3,
-        "awayScore": 0,
+        "awayScore": 1,
         "homeLogo": "",
         "awayLogo": "",
         "leagueId": "",
         "matchId": "",
-        "status": "PERIOD 2"
+        "status": "EN JOC"
       },
       "sameTimeCandidates": [
         {
@@ -47,7 +47,7 @@
         "awayLogo": "",
         "leagueId": "",
         "matchId": "",
-        "status": "PERIOD 1"
+        "status": "EN JOC"
       },
       "sameTimeCandidates": [
         {
@@ -165,7 +165,7 @@
         "awayLogo": "",
         "leagueId": "",
         "matchId": "",
-        "status": "PERIOD 1"
+        "status": "EN JOC"
       },
       "sameTimeCandidates": [
         {
@@ -211,7 +211,7 @@
         "awayLogo": "",
         "leagueId": "",
         "matchId": "",
-        "status": "PERIOD 1"
+        "status": "EN JOC"
       },
       "sameTimeCandidates": [
         {
@@ -300,6 +300,6 @@
   ],
   "stateRegistered": 0,
   "stateRegistrationDetails": [],
-  "legacyActes": 6808,
-  "resultsLast7Days": 406
+  "legacyActes": 6809,
+  "resultsLast7Days": 407
 }
