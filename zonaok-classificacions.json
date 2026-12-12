@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-12T18:50:14.482672+00:00",
+  "capturedAt": "2026-12-12T18:59:29.612679+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -386,8 +386,8 @@
       "category": "NACIONAL CATALANA FEMENINA",
       "competition": "NACIONAL CATALANA FEMENINA",
       "leagueId": "4775",
-      "capturedAt": "2026-12-12T18:50:14.482672+00:00",
-      "standingsAt": "2026-12-12T18:50:14.482672+00:00",
+      "capturedAt": "2026-12-12T18:59:29.612679+00:00",
+      "standingsAt": "2026-12-12T18:59:29.612679+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4775&vista=clasificaciones",
       "standings": [
         {
@@ -553,6 +553,29 @@
         },
         {
           "pos": "8",
+          "team": "CLUB PATÍ VILA-SANA",
+          "teamId": "11605",
+          "teamLogo": "/fecapa/images/logos_clubes/341_1.png",
+          "played": "12",
+          "points": "17",
+          "gf": "41",
+          "ga": "44",
+          "difference": "-3",
+          "stats": {
+            "PTS": "17",
+            "PJ": "12",
+            "PG": "5",
+            "PE": "2",
+            "PP": "5",
+            "GF": "41",
+            "GC": "44",
+            "DIF": "-3"
+          },
+          "shortTeam": "CPV",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "9",
           "team": "GENERALI HC PALAU",
           "teamId": "11206",
           "teamLogo": "/fecapa/images/logos_clubes/271_1.png",
@@ -575,7 +598,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "9",
+          "pos": "10",
           "team": "FENIE ENERGIA CERDANYOLA CCH",
           "teamId": "11938",
           "teamLogo": "/fecapa/images/logos_clubes/244.png",
@@ -595,29 +618,6 @@
             "DIF": "-5"
           },
           "shortTeam": "CCH",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "10",
-          "team": "CLUB PATÍ VILA-SANA",
-          "teamId": "11605",
-          "teamLogo": "/fecapa/images/logos_clubes/341_1.png",
-          "played": "11",
-          "points": "14",
-          "gf": "38",
-          "ga": "42",
-          "difference": "-4",
-          "stats": {
-            "PTS": "14",
-            "PJ": "11",
-            "PG": "4",
-            "PE": "2",
-            "PP": "5",
-            "GF": "38",
-            "GC": "42",
-            "DIF": "-4"
-          },
-          "shortTeam": "CPV",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -648,20 +648,20 @@
           "team": "IGUALADA FEMENÍ GRUPO GUZMÁN",
           "teamId": "11709",
           "teamLogo": "/fecapa/images/logos_clubes/474.png",
-          "played": "11",
+          "played": "12",
           "points": "12",
-          "gf": "25",
-          "ga": "32",
-          "difference": "-7",
+          "gf": "27",
+          "ga": "35",
+          "difference": "-8",
           "stats": {
             "PTS": "12",
-            "PJ": "11",
+            "PJ": "12",
             "PG": "3",
             "PE": "3",
-            "PP": "5",
-            "GF": "25",
-            "GC": "32",
-            "DIF": "-7"
+            "PP": "6",
+            "GF": "27",
+            "GC": "35",
+            "DIF": "-8"
           },
           "shortTeam": "IGDF",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -2235,8 +2235,8 @@
       "category": "2ª CATALANA",
       "competition": "2ª CATALANA",
       "leagueId": "4779",
-      "capturedAt": "2026-12-12T18:50:14.482672+00:00",
-      "standingsAt": "2026-12-12T18:50:14.482672+00:00",
+      "capturedAt": "2026-12-12T18:59:29.612679+00:00",
+      "standingsAt": "2026-12-12T18:59:29.612679+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=clasificaciones",
       "standings": [
         {
@@ -3890,8 +3890,8 @@
       "category": "2ª CATALANA FEMENINA",
       "competition": "2ª CATALANA FEMENINA",
       "leagueId": "4780",
-      "capturedAt": "2026-12-12T18:50:14.482672+00:00",
-      "standingsAt": "2026-12-12T18:50:14.482672+00:00",
+      "capturedAt": "2026-12-12T18:59:29.612679+00:00",
+      "standingsAt": "2026-12-12T18:59:29.612679+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4780&vista=clasificaciones",
       "standings": [
         {
@@ -22406,8 +22406,8 @@
       "competition": "FEM 13 OR",
       "leagueId": "4804",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4804&vista=clasificaciones",
-      "capturedAt": "2026-12-12T18:50:14.482672+00:00",
-      "standingsAt": "2026-12-12T18:50:14.482672+00:00",
+      "capturedAt": "2026-12-12T18:59:29.612679+00:00",
+      "standingsAt": "2026-12-12T18:59:29.612679+00:00",
       "standings": [
         {
           "pos": "1",
@@ -25019,8 +25019,8 @@
       "competition": "BCN BENJAMÍ OR",
       "leagueId": "4810",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4810&vista=clasificaciones",
-      "capturedAt": "2026-12-12T15:55:00.042082+00:00",
-      "standingsAt": "2026-12-12T15:55:00.042082+00:00",
+      "capturedAt": "2026-12-12T18:59:29.612679+00:00",
+      "standingsAt": "2026-12-12T18:59:29.612679+00:00",
       "standings": [
         {
           "pos": "1",
@@ -25073,20 +25073,20 @@
           "team": "INNOAESTHETICS HC SANT JUST A",
           "teamId": "12178",
           "teamLogo": "/fecapa/images/logos_clubes/288_1.png",
-          "played": "10",
-          "points": "21",
-          "gf": "53",
-          "ga": "23",
-          "difference": "30",
+          "played": "11",
+          "points": "24",
+          "gf": "63",
+          "ga": "25",
+          "difference": "38",
           "stats": {
-            "PTS": "21",
-            "PJ": "10",
-            "PG": "7",
+            "PTS": "24",
+            "PJ": "11",
+            "PG": "8",
             "PE": "0",
             "PP": "3",
-            "GF": "53",
-            "GC": "23",
-            "DIF": "30"
+            "GF": "63",
+            "GC": "25",
+            "DIF": "38"
           },
           "shortTeam": "CSJA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -25142,20 +25142,20 @@
           "team": "UEH BARBERÀ A",
           "teamId": "11574",
           "teamLogo": "/fecapa/images/logos_clubes/233.png",
-          "played": "10",
+          "played": "11",
           "points": "11",
-          "gf": "27",
-          "ga": "50",
-          "difference": "-23",
+          "gf": "29",
+          "ga": "60",
+          "difference": "-31",
           "stats": {
             "PTS": "11",
-            "PJ": "10",
+            "PJ": "11",
             "PG": "3",
             "PE": "2",
-            "PP": "5",
-            "GF": "27",
-            "GC": "50",
-            "DIF": "-23"
+            "PP": "6",
+            "GF": "29",
+            "GC": "60",
+            "DIF": "-31"
           },
           "shortTeam": "EHBA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -39403,6 +39403,12 @@
     {
       "leagueId": "4775",
       "group": "NACIONAL CATALANA FEMENINA",
+      "team": "CLUB PATÍ VILA-SANA",
+      "shortTeam": "CPV"
+    },
+    {
+      "leagueId": "4775",
+      "group": "NACIONAL CATALANA FEMENINA",
       "team": "GENERALI HC PALAU",
       "shortTeam": "PAL"
     },
@@ -39411,12 +39417,6 @@
       "group": "NACIONAL CATALANA FEMENINA",
       "team": "FENIE ENERGIA CERDANYOLA CCH",
       "shortTeam": "CCH"
-    },
-    {
-      "leagueId": "4775",
-      "group": "NACIONAL CATALANA FEMENINA",
-      "team": "CLUB PATÍ VILA-SANA",
-      "shortTeam": "CPV"
     },
     {
       "leagueId": "4775",
