@@ -342,7 +342,8 @@ async def acts(doc,root,control):
     clock=datetime.now(timezone.utc)
     pending=[(k,r) for k,r in rows.items() if not verified(k,r)]
     audit_pending=[(k,r) for k,r in rows.items() if verified(k,r) and missing_before.get(k)]
-    periodic=[(k,r) for k,r in rows.items() if audit_due(k,r,clock)]
+    periodic=sorted(((k,r) for k,r in rows.items() if audit_due(k,r,clock)),
+                    key=lambda item:(matches[item[0]].get("checkedAt",""),item[0]))[:4]
     periodic_keys={k for k,_ in periodic}
     review_keys={k for k in rows if needs_review(byid[k],matches.get(k,{})) and byid[k].get("actaState")=="available"}
     work=list({k:r for k,r in pending+audit_pending+periodic+[(k,rows[k]) for k in review_keys]}.items())
