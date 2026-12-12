@@ -180,7 +180,7 @@ function wsActa(r){if(!ws(r))return null;const lid=String(r.leagueId||'').replac
 function wsPartial(r){
  if(!ws(r))return null;
  const lid=String(r.leagueId||'').replace(/^WS:/,''),mid=String(r.officialMatchId||r.matchId||'').replace(/^WS:/,'');
- if(!/^\\d+$/.test(lid)||!/^\\d+$/.test(mid))return null;
+ if(!/^\d+$/.test(lid)||!/^\d+$/.test(mid))return null;
  return (wsCache.get('actes-parcials')?.rows||[]).find(a=>String(a.leagueId)===lid&&String(a.matchId)===mid&&a.kind==='official-match-summary'&&Array.isArray(a.players)&&a.players.length>=10)||null;
 }
 function wsEvents(r){
@@ -229,9 +229,13 @@ function wsOpenActa(r){
   details.append(list);dlg.append(details);
  }
  const source=full?.url||partial?.url;
- if(/^https:\\/\\/(?:www\\.)?wse\\.sidgad\\.com\\//.test(source||'')){
-  const a=add(dlg,'a','Obre la fitxa oficial WS');a.href=source;a.target='_blank';a.rel='noopener noreferrer';a.style.display='block';a.style.marginTop='16px';
- }
+ try{
+  const u=new URL(source);
+  if(u.protocol==='https:'&&(u.hostname==='www.wse.sidgad.com'||u.hostname==='wse.sidgad.com')){
+   const a=add(dlg,'a','Obre la fitxa oficial WS');a.href=source;a.target='_blank';a.rel='noopener noreferrer';a.style.display='block';a.style.marginTop='16px';
+  }
+ }catch{}
+
  if(dlg.open)dlg.close();
  dlg.showModal();
  return true;
