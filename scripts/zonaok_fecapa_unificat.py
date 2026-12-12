@@ -842,8 +842,9 @@ def base_category(value):
     return bool(re.search(r'\b(?:PREBENJAMI|BENJAMI|PB INICIACIO|PRE BENJAMI)\b',norm(value)))
 
 
-def base_fixture_key(row):
-    return (row.get('iso'),row.get('time'),norm(row.get('home')),norm(row.get('away')))
+def base_fixture_key(row, competition=None):
+    comp=competition or row.get('competition')
+    return (row.get('iso'),row.get('time'),fixture_team_key(row.get('home'),comp),fixture_team_key(row.get('away'),comp))
 
 
 def base_calendar_targets(rows,now,standings=None,days=1,*,all_categories=False):
@@ -862,7 +863,7 @@ def base_calendar_targets(rows,now,standings=None,days=1,*,all_categories=False)
     for g in groups.values():
         lid=clean(g.get('leagueId'))
         if not re.fullmatch(r'\d{4,6}',lid) or not (all_categories or base_category(g.get('name'))):continue
-        known_groups.setdefault(norm(g.get('name')),[]).append((lid,{norm(t.get('team')) for t in g.get('standings',[])}))
+        known_groups.setdefault(norm(g.get('name')),[]).append((lid,{fixture_team_key(t.get('team'),g.get('name')) for t in g.get('standings',[])}))
     pending={}
     for r in rows:
         if (not all_categories and not base_category(r.get('competition'))) or score_tuple(r):continue
@@ -870,11 +871,11 @@ def base_calendar_targets(rows,now,standings=None,days=1,*,all_categories=False)
         if re.search(r'AJORN|APLAZ|SUSP|CANCEL|ANUL|EN JOC|EN DIRECT|LIVE|PLAYING',norm(r.get('status'))):continue
         try:kickoff=datetime.strptime(r['iso']+' '+r['time'],'%Y-%m-%d %H:%M').replace(tzinfo=ZoneInfo('Europe/Madrid'))
         except (KeyError,ValueError,TypeError):continue
-        if not local.date()-timedelta(days=days)<=kickoff.date()<=local.date() or local-kickoff<timedelta(minutes=150):continue
+        if not local.date()-timedelta(days=days)<=kickoff.date()<=local.date() or local-kickoff<timedelta(minutes=120):continue
         name=norm(r.get('competition'))
         lids=by_comp.get(name,set())
         if not lids:
-            teams={norm(r.get('home')),norm(r.get('away'))}
+            teams={fixture_team_key(r.get('home'),r.get('competition')),fixture_team_key(r.get('away'),r.get('competition'))}
             lids={lid for lid,members in known_groups.get(name,[]) if len(teams)==2 and teams<=members}
         lid=clean(r.get('leagueId'))
         if lid and lids and lid not in lids:continue
@@ -894,7 +895,7 @@ def base_calendar_scores(targets,accepted,all_fixtures):
     for old in targets:
         key=base_fixture_key(old)
         if sum(base_fixture_key(r)==key for r in all_fixtures)!=1:continue
-        found=[r for r in accepted if base_fixture_key(r)==key and score_tuple(r)
+        found=[r for r in accepted if base_fixture_key(r,old.get('competition'))==key and score_tuple(r)
                and (not old.get('leagueId') or clean(old['leagueId'])==clean(r.get('leagueId')))
                and (not old.get('matchId') or clean(old['matchId'])==clean(r.get('matchId')))]
         if len(found)!=1:continue
