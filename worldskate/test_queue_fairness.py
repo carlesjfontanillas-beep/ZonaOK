@@ -1,6 +1,6 @@
 import unittest
 from collections import Counter
-from initial_queue import select_block
+from initial_queue import select_block, priority_league
 
 def task(league,ident,attempts=0,error=""):
     return {"league":league,"id":str(ident),"kind":"profile","attempts":attempts,"lastError":error}
@@ -21,5 +21,14 @@ class QueueFairnessTests(unittest.TestCase):
     def test_healthy_league_fills_capacity(self):
         todo=[task("339",i) for i in range(10)]
         self.assertEqual(len(select_block(todo,{},5)),5)
+    def test_match_day_priority(self):
+        todo=[task(l,i) for l in ("339","342","351","352") for i in range(10)]
+        self.assertEqual(len(select_block(todo,{},8,priority="342")),8)
+        self.assertTrue(all(t["league"]=="342" for t in select_block(todo,{},8,priority="342")))
+        self.assertEqual(priority_league("2026-12-12"),"342")
+        self.assertIsNone(priority_league("2026-12-13"))
+    def test_priority_complete_returns_to_fair_rotation(self):
+        todo=[task(l,i) for l in ("339","351","352") for i in range(4)]
+        self.assertEqual(len(select_block(todo,{},5,priority="342")),5)
 if __name__=="__main__":
     unittest.main()
