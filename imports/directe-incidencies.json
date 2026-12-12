@@ -1,9 +1,9 @@
 {
   "new": 0,
-  "updated": 6,
+  "updated": 5,
   "unmatched": 1,
   "ambiguousOrInvalid": 0,
-  "unchanged": 54,
+  "unchanged": 59,
   "unmatchedDetails": [
     {
       "reason": "no_unique_fixture",
@@ -13,7 +13,7 @@
         "competition": "OK LIGA IBERDROLA",
         "home": "CCH",
         "away": "BHC",
-        "homeScore": 0,
+        "homeScore": 1,
         "awayScore": 1,
         "homeLogo": "",
         "awayLogo": "",
@@ -64,14 +64,14 @@
           "competition": "TARRAGONA PREBENJAMI BRONZE",
           "home": "CLUB PATI CALAFELL C",
           "away": "CHP MCDONALD'S AMPOSTA B",
-          "leagueId": "",
-          "matchId": ""
+          "leagueId": "4821",
+          "matchId": "161504"
         }
       ]
     }
   ],
   "stateRegistered": 0,
   "stateRegistrationDetails": [],
-  "legacyActes": 6717,
-  "resultsLast7Days": 329
+  "legacyActes": 6727,
+  "resultsLast7Days": 332
 }
