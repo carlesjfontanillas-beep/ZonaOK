@@ -170,6 +170,14 @@ def sidebar_score(item, fixture, observed_at):
                 scoreSource="WSE", scoreUpdatedAt=observed_at.isoformat())
 
 
+def retain_recent_final(row, now):
+    """Do not drop an unresolved official final at the next match's live tick."""
+    start = kickoff(row)
+    return (row.get("status") == "FINAL" and row.get("scoreSource") == "WSE"
+            and start is not None
+            and timedelta() <= now - start <= timedelta(days=2))
+
+
 def recovery_targets(agenda, results, live, now):
     # A sidebar-only FINAL (especially without a match ID) cannot replace a
     # validated final in resultats.json, so keep trying official recovery.
@@ -193,7 +201,8 @@ async def run(refresh=False, recovery=False):
                                   read(ROOT / "directe.json")["rows"], now)
     if not active and not refresh:
         return
-    live = {exact(r): r for r in read(ROOT / "directe.json")["rows"] if refresh or recovery or exact(r) in active}
+    live = {exact(r): r for r in read(ROOT / "directe.json")["rows"]
+            if refresh or recovery or exact(r) in active or retain_recent_final(r, now)}
     incidents = {exact(r["fixture"]): r for r in read(ROOT / "incidencies-directe.json")["rows"]
                  if refresh or recovery or exact(r["fixture"]) in active}
     counts = Counter()
