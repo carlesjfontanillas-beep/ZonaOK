@@ -325,13 +325,22 @@ async def acts(doc,root,control):
     review_keys={k for k in rows if needs_review(byid[k],matches.get(k,{})) and byid[k].get("actaState")=="available"}
     work=list({k:r for k,r in pending+audit_pending+[(k,rows[k]) for k in review_keys]}.items())
     if WINDOW_NAME=="live":work=[(k,r) for k,r in work if byid[k].get("actaState")!="available" or k in review_keys]
-    from zonaok_live_finals import live_acta_priority
+    from zonaok_live_finals import live_acta_priority,acta_retry_due,acta_retry_record
+    retries=control.setdefault("actaRetries",{})
+    deferred=[k for k,r in work if not acta_retry_due(retries.get(k,{}),clock)]
+    work=[(k,r) for k,r in work if k not in deferred]
     plan=sorted(work,key=lambda x:(*live_acta_priority(byid[x[0]],clock,attempts.get(x[0],"")),-int(x[1]["iso"].replace("-","")),x[0]))[:40]
     audit_keys={k for k,_ in audit_pending}
     report={"selected":len(plan),"attempted":0,"verified":0,"pending":0,"reasons":{},"reusedVerified":promoted,"matchDiagnostics":{}}
     previous_audits={k:copy.deepcopy(matches[k]) for k,_ in plan if k in (audit_keys|review_keys) and k in matches and matches[k].get("status")=="verified"}
     await run_matches(master,matches,plan,time.monotonic()+(4*60 if WINDOW_NAME=="live" else int(os.environ.get("ZONAOK_ACTES_BUDGET_SECONDS","120"))),report,workers=2 if WINDOW_NAME=="live" else 1)
     control.setdefault("matchDiagnostics",{}).update(report["matchDiagnostics"])
+    for k,diagnostic in report["matchDiagnostics"].items():
+        if k in rows and verified(k,rows[k]):
+            retries.pop(k,None)
+        else:
+            retries[k]=acta_retry_record(retries.get(k,{}),diagnostic,datetime.now(timezone.utc))
+    report["deferredSourceActs"]=deferred
     for k,r in plan:
         if k in matches and str(matches[k].get("checkedAt",""))>=clock.isoformat()[:19]:
             attempts[k]=matches[k]["checkedAt"]
