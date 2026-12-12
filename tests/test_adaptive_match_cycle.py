@@ -67,6 +67,34 @@ class AdaptiveCycle(unittest.TestCase):
                     self.assertEqual(targets.call_args.args[0]["ws"], active == "ws")
                     launch.assert_called_once_with("push")
 
+    def test_clock_isolates_broken_agenda(self):
+        def phase(sport, now):
+            if sport == "hc":
+                raise ValueError("invalid HC agenda")
+            return "live"
+        with patch.object(cycle, "sport_phase", side_effect=phase), \
+             patch.object(cycle, "sport_window", return_value=True), \
+             patch.object(cycle, "nocturn_worker_active", return_value=False), \
+             patch.object(cycle, "report_freshness"), \
+             patch.object(cycle, "stale_targets", return_value=["he", "ws"]) as targets, \
+             patch.object(cycle, "launch") as launch:
+            cycle.clock("live", local("2026-12-12", 20))
+            self.assertFalse(targets.call_args.args[0]["hc"])
+            self.assertTrue(targets.call_args.args[0]["he"])
+            self.assertTrue(targets.call_args.args[0]["ws"])
+            self.assertEqual([c.args[0] for c in launch.call_args_list], ["he", "ws"])
+
+    def test_clock_dispatch_failure_does_not_block_other_lanes(self):
+        with patch.object(cycle, "sport_phase", return_value="live"), \
+             patch.object(cycle, "sport_window", return_value=True), \
+             patch.object(cycle, "nocturn_worker_active", return_value=False), \
+             patch.object(cycle, "report_freshness"), \
+             patch.object(cycle, "stale_targets", return_value=["hc", "he", "ws"]), \
+             patch.object(cycle, "launch", side_effect=[OSError("HC dispatch"), None, None]) as launch:
+            with self.assertRaises(RuntimeError):
+                cycle.clock("live", local("2026-12-12", 20))
+            self.assertEqual([c.args[0] for c in launch.call_args_list], ["hc", "he", "ws"])
+
     def test_no_import_while_night_worker_active(self):
         with patch.object(cycle,"sport_phase",return_value="live"), patch.object(cycle,"sport_window",return_value=True), patch.object(cycle,"nocturn_worker_active",return_value=True), patch.object(cycle,"launch") as launch:
             cycle.clock("live",local("2026-12-07",5))
