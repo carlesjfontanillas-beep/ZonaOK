@@ -25,6 +25,18 @@ class AdaptiveCycle(unittest.TestCase):
         self.assertEqual(cycle.daily_phase([match], {}, local("2026-12-08",0,10)), "idle")
         self.assertEqual(cycle.daily_phase([], {}, local(day,20)), "idle")
         self.assertEqual(cycle.daily_phase([{**match,"status":"AJORNAT"}],{},local(day,20)), "idle")
+    def test_hc_capture_by_competition(self):
+        day = "2026-12-12"
+        ordinary = {"iso": day, "time": "20:00", "competition": "ALEVI OR", "status": "PREVIA"}
+        nacional = dict(ordinary, leagueId="4774")
+        for hour, minute, expected in [(19, 0, (False, False)), (20, 0, (False, False)),
+                                       (20, 44, (False, False)), (20, 45, (True, False)),
+                                       (22, 59, (True, False)), (23, 0, (False, False))]:
+            self.assertEqual(cycle.hc_capture_due([ordinary], local(day, hour, minute)), expected)
+        self.assertEqual(cycle.hc_capture_due([nacional], local(day, 19)), (True, True))
+        self.assertEqual(cycle.hc_capture_due([dict(nacional, status="AJORNAT")], local(day, 20)), (False, False))
+        self.assertEqual(cycle.hc_capture_due([dict(ordinary, status="FINAL", homeScore=2, awayScore=1)], local(day, 21)), (False, False))
+
     def test_ws_phase_uses_official_window(self):
         for active in (False, True):
             with patch.object(cycle, "ws_window", return_value=active):
