@@ -1,10 +1,75 @@
 {
   "new": 0,
   "updated": 4,
-  "unmatched": 0,
+  "unmatched": 1,
   "ambiguousOrInvalid": 0,
-  "unchanged": 39,
-  "unmatchedDetails": [],
+  "unchanged": 36,
+  "unmatchedDetails": [
+    {
+      "reason": "no_unique_fixture",
+      "fecapa": {
+        "iso": "2026-12-12",
+        "time": "13:00",
+        "competition": "OK LIGA IBERDROLA",
+        "home": "CCH",
+        "away": "BHC",
+        "homeScore": 0,
+        "awayScore": 0,
+        "homeLogo": "",
+        "awayLogo": "",
+        "leagueId": "",
+        "matchId": "",
+        "status": "EN JOC"
+      },
+      "sameTimeCandidates": [
+        {
+          "iso": "2026-12-12",
+          "time": "13:00",
+          "competition": "BCN PREBENJAMI PLATA 4",
+          "home": "JOIERIA MONER SANT RAMON B",
+          "away": "CP RIUDEBITLLES B",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-12-12",
+          "time": "13:00",
+          "competition": "INFANTIL PLATA 2",
+          "home": "CH OLOT C",
+          "away": "CLUB PATÍ VOLTREGÀ D",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-12-12",
+          "time": "13:00",
+          "competition": "JÚNIOR OR 6",
+          "home": "AUTO VIGATANA PATÍ VIC B",
+          "away": "CH JUNEDA",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-12-12",
+          "time": "13:00",
+          "competition": "JÚNIOR OR 6",
+          "home": "CH CALDES RECAM LÀSER B",
+          "away": "CLUB HOQUEI PRAT",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-12-12",
+          "time": "13:00",
+          "competition": "TARRAGONA PREBENJAMI BRONZE",
+          "home": "CLUB PATI CALAFELL C",
+          "away": "CHP MCDONALD'S AMPOSTA B",
+          "leagueId": "",
+          "matchId": ""
+        }
+      ]
+    }
+  ],
   "stateRegistered": 0,
   "stateRegistrationDetails": [],
   "legacyActes": 6692,
