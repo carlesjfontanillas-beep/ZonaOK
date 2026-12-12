@@ -16,7 +16,7 @@ jobs:
   recover:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 32
+    timeout-minutes: 50
     env:
       WS_RECOVERY_ENABLED: '1'
     steps:
@@ -46,9 +46,12 @@ jobs:
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          blocks='1 2'; limit=5
-          if [ "$(TZ=Europe/Madrid date +%F)" = '2026-12-12' ]; then blocks='1 2 3'; limit=8; fi
+          blocks='1 2'; limit=5; bulk=0
+          if [ "$(TZ=Europe/Madrid date +%F)" = '2026-12-12' ] && PYTHONPATH=worldskate python -c 'from initial_queue import read, discover, pending_tasks; raise SystemExit(0 if any(t["league"]=="342" for t in pending_tasks(read("auto-estat"),discover())) else 1)'; then
+            blocks="$(seq 1 14)"; limit=8; bulk=1
+          fi
           for block in $blocks; do
+            if [ "$bulk" = 1 ] && ! PYTHONPATH=worldskate python -c 'from initial_queue import read, discover, pending_tasks; raise SystemExit(0 if any(t["league"]=="342" for t in pending_tasks(read("auto-estat"),discover())) else 1)'; then break; fi
             git pull --rebase origin main
             python worldskate/initial_queue.py --limit "$limit"
             python worldskate/crest_index.py
