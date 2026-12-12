@@ -5,6 +5,8 @@ on:
       - 'scripts/zonaok_match_cycle.py'
       - 'scripts/zonaok_hc_import_live.py'
       - 'tests/test_adaptive_match_cycle.py'
+      - 'tests/test_live_finals.py'
+      - 'scripts/zonaok_live_finals.py'
       - '.github/workflows/zonaok-validate-adaptive-cycle.yml'
       - '.github/workflows/zonaok-live-clock.yml'
       - '.github/workflows/zonaok-supervisor-cicle-partits.yml'
@@ -22,6 +24,8 @@ jobs:
           sparse-checkout: |
             scripts
             tests/test_adaptive_match_cycle.py
+            tests/test_live_finals.py
           sparse-checkout-cone-mode: false
       - run: python3 -m py_compile scripts/zonaok_match_cycle.py scripts/zonaok_hc_import_live.py
       - run: python3 -m unittest discover -s tests -p test_adaptive_match_cycle.py -v
+      - run: python3 -m unittest discover -s tests -p test_live_finals.py -v
