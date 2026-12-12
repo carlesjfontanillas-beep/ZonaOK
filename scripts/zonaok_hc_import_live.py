@@ -41,7 +41,7 @@ def schedule(doc,standings,now,live_only=False):
         reason = "adaptive_hc_capture"
     if os.environ.get('ZONAOK_HOURLY_RECOVERY')=='1':
         from zonaok_fecapa_unificat import base_calendar_targets
-        missing=base_calendar_targets(doc['matches'],now,standings,days=1,all_categories=True)
+        missing=base_calendar_targets(doc['matches'],now,standings,days=1,all_categories=True,include_scored_identity=True)
         return {'directe':bool(missing),'incidencies':False,'actes':False,'classificacions':False}, {'directeReason':'hourly_pending_results','pendingLeagues':len(missing),'pendingFixtures':sum(map(len,missing.values()))}
 
     finished=[r for r in doc['matches'] if just_finished(r,now)] if urgent else doc['matches']
