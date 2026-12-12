@@ -514872,6 +514872,152 @@
         }
       },
       "statsRevision": 4
+    },
+    "4789|152687": {
+      "status": "verified",
+      "fingerprint": "[7,2,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=152687\"]",
+      "checkedAt": "2026-12-12T15:55:47.891721+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "7",
+            "away": "2"
+          },
+          "FALTES": {
+            "home": "6",
+            "away": "8"
+          },
+          "TARGETES BLAVES": {
+            "home": "1",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 6,
+          "away": 8
+        },
+        "header": {
+          "competition": "ALEVÍ OR 5",
+          "season": "2026/2027",
+          "venue": "MUNICIPAL D ESPORTS SANT CELONI",
+          "dateTime": "12/12/2026 - 15:30",
+          "round": "JORNADA 12",
+          "referee1": "CALONGE BARRIO, DAVID"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "ALBAÑIL ARMADAS, BIEL"
+            },
+            {
+              "role": "Delegat",
+              "name": "CASTAÑO JARAMILLO, HENRY"
+            }
+          ],
+          "away": [
+            {
+              "role": "Delegat",
+              "name": "AGUILERA CARRILLO, LAURA"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "CARRERA PEREZ, RAUL"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "7-2",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4790|149498": {
+      "status": "verified",
+      "fingerprint": "[5,4,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=calendar&partido=149498\"]",
+      "checkedAt": "2026-12-12T15:55:47.901326+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "5",
+            "away": "4"
+          },
+          "FALTES": {
+            "home": "12",
+            "away": "6"
+          },
+          "TARGETES BLAVES": {
+            "home": "1",
+            "away": "1"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 12,
+          "away": 6
+        },
+        "header": {
+          "competition": "ALEVÍ PLATA 8",
+          "season": "2026/2027",
+          "venue": "CENTRE ESPORIU LAUESPORT",
+          "dateTime": "12/12/2026 - 15:30",
+          "round": "JORNADA 11",
+          "referee1": "DE LA FUENTE NOVA, ADRIÀ"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "SANCHEZ VIDAL, ORIOL"
+            },
+            {
+              "role": "Delegat",
+              "name": "MOLINA FUSTE, JOSEP"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "MASCARÓ OLABARRIETA, ALEXANDRE"
+            },
+            {
+              "role": "Delegat",
+              "name": "FELIU TRABAL, MARIA"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "5-4",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
     }
   }
 }
