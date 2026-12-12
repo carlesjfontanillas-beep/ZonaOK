@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-12T11:49:17Z",
+  "publishedAt": "2026-12-12T11:51:40Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "resultats-7dies",
   "agendaCount": 12251,
@@ -7501,6 +7501,36 @@
     {
       "iso": "2026-12-12",
       "time": "11:15",
+      "competition": "BCN BENJAMÍ PLATA 3",
+      "home": "MARISTES SANT JOAN",
+      "away": "CE ARENYS DE MUNT C",
+      "venue": "E MARISTES DE SANT JOAN",
+      "homeLogo": "",
+      "awayLogo": "",
+      "matchId": "",
+      "leagueId": "",
+      "actaUrl": "",
+      "status": "FINAL",
+      "round": "",
+      "homeScore": 4,
+      "awayScore": 14,
+      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "scoreUpdatedAt": "2026-12-12T11:51:39Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-12T11:51:39Z",
+      "lastAgendaAt": "2026-12-05T07:32:05Z",
+      "agendaScheduleChange": {
+        "previousIso": "2026-12-12",
+        "previousTime": "10:15",
+        "capturedAt": "2026-12-05T07:32:05Z",
+        "proof": "unique-season-pair"
+      },
+      "finalDetectedAt": "2026-12-12T11:51:39Z",
+      "lastDirecteAt": "2026-12-12T11:51:39Z"
+    },
+    {
+      "iso": "2026-12-12",
+      "time": "11:15",
       "competition": "BCN BENJAMÍ PLATA 4",
       "home": "CPI SANT IGNASI B",
       "away": "CP FOLGUEROLES A",
@@ -7787,12 +7817,12 @@
       "homeScore": 3,
       "awayScore": 2,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-12T11:43:14Z",
+      "scoreUpdatedAt": "2026-12-12T11:51:39Z",
       "scoreSource": "En directe",
-      "directeUpdatedAt": "2026-12-12T11:43:14Z",
+      "directeUpdatedAt": "2026-12-12T11:51:39Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-12T11:43:14Z",
-      "lastDirecteAt": "2026-12-12T11:43:14Z"
+      "lastDirecteAt": "2026-12-12T11:51:39Z"
     },
     {
       "iso": "2026-12-12",
@@ -7937,9 +7967,9 @@
       "homeScore": 2,
       "awayScore": 3,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-12T11:43:14Z",
+      "scoreUpdatedAt": "2026-12-12T11:51:39Z",
       "scoreSource": "En directe",
-      "directeUpdatedAt": "2026-12-12T11:43:14Z",
+      "directeUpdatedAt": "2026-12-12T11:51:39Z",
       "lastAgendaAt": "2026-12-07T08:15:23Z",
       "agendaScheduleChange": {
         "previousIso": "2026-12-12",
@@ -7948,7 +7978,7 @@
         "proof": "unique-season-pair"
       },
       "finalDetectedAt": "2026-12-12T11:43:14Z",
-      "lastDirecteAt": "2026-12-12T11:43:14Z"
+      "lastDirecteAt": "2026-12-12T11:51:39Z"
     },
     {
       "iso": "2026-12-12",
@@ -7975,6 +8005,30 @@
       "lastDirecteAt": "2026-12-12T11:43:14Z",
       "actaCheckedAt": "2026-12-12T11:46:48.854545+00:00",
       "actaState": "available"
+    },
+    {
+      "iso": "2026-12-12",
+      "time": "11:40",
+      "competition": "BENJAMÍ OR GIRONA",
+      "home": "CH OLOT B",
+      "away": "CH OLOT A",
+      "venue": "MUNICIPAL D ESPORTS I LLEURE D OLOT",
+      "homeLogo": "",
+      "awayLogo": "",
+      "matchId": "",
+      "leagueId": "",
+      "actaUrl": "",
+      "status": "FINAL",
+      "round": "",
+      "homeScore": 7,
+      "awayScore": 1,
+      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "scoreUpdatedAt": "2026-12-12T11:51:39Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-12T11:51:39Z",
+      "lastAgendaAt": "2026-11-27T06:12:13Z",
+      "finalDetectedAt": "2026-12-12T11:51:39Z",
+      "lastDirecteAt": "2026-12-12T11:51:39Z"
     }
   ]
 }
