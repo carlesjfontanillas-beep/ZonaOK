@@ -21,7 +21,7 @@ def guard(page, league):
     if parse_qs(u.query).get("liga") != [league]:
         raise ValueError("Unexpected league context")
 
-async def stable(page, js, arg, valid, league):
+async def stable(page, js, arg, valid, league, *, required_reads=3):
     previous = None
     result = None
     repeats = 0
@@ -36,7 +36,7 @@ async def stable(page, js, arg, valid, league):
         signature = json.dumps(result, sort_keys=True, ensure_ascii=False)
         repeats = repeats + 1 if signature == previous else 1
         previous = signature
-        if repeats >= 3:
+        if repeats >= required_reads:
             return result
     if isinstance(result, dict):
         rows = result.get("rows", [])
@@ -107,15 +107,22 @@ async def capture(context, league, kind, team=None):
             raise ValueError("Missing official match ID")
         view, arg = "calendar", {"league": league, "match": team}
         js = r"""() => {
-          const modal = document.querySelector('.sidgad-match-modal');
-          if (!modal || !modal.getBoundingClientRect().width) return {};
+          const visible = [...document.querySelectorAll('.sidgad-match-modal')].filter(e => e.getBoundingClientRect().width && e.getBoundingClientRect().height && getComputedStyle(e).visibility !== 'hidden');
+          if (visible.length !== 1) return {};
+          const modal = visible[0];
           const text = x => (x.innerText || '').trim();
           return {ready:true, headings:[...modal.querySelectorAll('h1,h2,h3,h4,[class*=status],[class*=estado],[class*=marcador]')].map(e=>({className:String(e.className),text:text(e).slice(0,200)})).filter(e=>e.text).slice(0,40), summary:text(modal).slice(0,1800)};
         }"""
         if kind == "match-detail":
             js = "(" + js + ")"
-            js = "arg => { const probe = (" + js + ")(); if (!probe.ready) return probe; const modal = document.querySelector('.sidgad-match-modal'); return {...probe, fullText: modal.innerText, roster: (" + acta.CAPTURE + ")({league:arg.league,mode:'summary'}), reportButtons:[...modal.querySelectorAll('button,a')].filter(e=>/imprimir acta|print.*report|print.*match/i.test(e.innerText||e.title||'')).map(e=>({text:(e.innerText||e.title||'').trim(),className:String(e.className)}))}; }"
-        valid = lambda x: x.get("ready") is True
+            js = "arg => { const probe = (" + js + ")(); if (!probe.ready) return probe; const modal = [...document.querySelectorAll('.sidgad-match-modal')].find(e => e.getBoundingClientRect().width && e.getBoundingClientRect().height && getComputedStyle(e).visibility !== 'hidden'); return {...probe, fullText: modal.innerText, roster: (" + acta.CAPTURE + ")({league:arg.league,mode:'summary'}), reportButtons:[...modal.querySelectorAll('button,a')].filter(e=>/imprimir acta|print.*report|print.*match/i.test(e.innerText||e.title||'')).map(e=>({text:(e.innerText||e.title||'').trim(),className:String(e.className)}))}; }"
+        def valid(x):
+            if x.get("ready") is not True:
+                return False
+            statuses = [h for h in x.get("headings", [])
+                        if "sidgad-modal-status" in h.get("className", "").split()
+                        and h.get("text")]
+            return len(statuses) == 1 and bool(x.get("summary"))
     else:
         raise ValueError(kind)
     target = official_url(league, view, **({"partido": team} if kind in ("match-probe", "match-detail") else {"filtro": team} if team else {}))
@@ -125,7 +132,8 @@ async def capture(context, league, kind, team=None):
         if response is None or response.status >= 400:
             raise RuntimeError("HTTP " + str(response.status if response else "unknown"))
         guard(page, league)
-        data = await stable(page, js, arg, valid, league)
+        data = await stable(page, js, arg, valid, league,
+                            required_reads=1 if kind in ("match-probe", "match-detail") else 3)
         save(league, kind + ("-" + team if team else ""), data, page.url)
         return data
     finally:
