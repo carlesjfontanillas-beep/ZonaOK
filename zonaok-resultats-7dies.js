@@ -526,8 +526,9 @@
     const actaUrl=recentActaUrl(row)||(liveActa&&nacionalLeague?window.ZonaOKActes?.url(row,nacionalLeague)||'':'');
     const heActa=row.federation==='HE'&&heActaKeys.has(heActaKey(row));
     const wsActa=row.federation==='WS'&&window.ZonaOKFederacions?.hasActa(row)===true;
+    const wsPartial=wsActa&&!window.ZonaOKFederacions?.wsActa(row)&&!!window.ZonaOKFederacions?.wsPartial(row);
     if(wsActa || heLive || heActa || actaUrl || (liveActa&&nacionalLeague)){
-      const acta=make('button','zok-recent-acta'+(liveActa?' zok-recent-acta-live':heActa?' zok-recent-acta-he':''),liveActa?'ACTA':'Acta');
+      const acta=make('button','zok-recent-acta'+(liveActa?' zok-recent-acta-live':heActa?' zok-recent-acta-he':''),wsPartial?'Resum':liveActa?'ACTA':'Acta');
       acta.type='button';
       acta.setAttribute('aria-label',liveActa?'Obrir les incidències del partit a ZonaOK':'Veure la fitxa i l’acta del partit');
       acta.onclick=()=>{if(wsActa){window.ZonaOKWSActa?.open(row);return;}if(heLive){window.ZonaOKLiveIncidents?.open(row,'',row.leagueId);return;}if(heActa){window.ZonaOKActaFitxa?.open(row);return;}if(liveActa){if(!window.ZonaOKLiveIncidents?.open(row,actaUrl,nacionalLeague))alert('No s’ha pogut obrir el registre de ZonaOK. Recarrega l’aplicació i torna-ho a provar.');}else window.ZonaOKActaFitxa.open(row,actaUrl);};
