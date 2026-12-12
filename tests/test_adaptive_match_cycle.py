@@ -37,6 +37,21 @@ class AdaptiveCycle(unittest.TestCase):
         self.assertEqual(cycle.hc_capture_due([dict(nacional, status="AJORNAT")], local(day, 20)), (False, False))
         self.assertEqual(cycle.hc_capture_due([dict(ordinary, status="FINAL", homeScore=2, awayScore=1)], local(day, 21)), (False, False))
 
+    def test_hc_agenda_recovery(self):
+        now = local("2026-12-12", 8)
+        report = {"schema": "zonaok-agenda-daily-report-v1", "sourceRows": 100,
+                  "capturedAt": local("2026-12-11", 5).isoformat()}
+        for fixtures, expected in [
+            ([{"iso": "2026-12-12", "time": "13:00"}], True),
+            ([{"iso": "2026-12-12", "time": "10:30"}], False),
+            ([{"iso": "2026-12-12", "time": "08:15"}], False),
+            ([], False),
+        ]:
+            with patch.object(cycle.Path, "exists", return_value=False), patch.object(cycle, "document", return_value=report), patch.object(cycle, "read_rows", return_value=fixtures):
+                self.assertEqual(cycle.hc_agenda_recovery_due(now), expected)
+        with patch.object(cycle.Path, "exists", return_value=False), patch.object(cycle, "document", return_value=dict(report, capturedAt=now.isoformat())):
+            self.assertFalse(cycle.hc_agenda_recovery_due(now))
+
     def test_ws_postmatch_due(self):
         now = local("2026-12-12", 20)
         row = {"leagueId": "342", "matchId": "123", "status": "FINAL",
