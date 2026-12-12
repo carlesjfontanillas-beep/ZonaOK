@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-12T13:25:04.276376+00:00",
+  "capturedAt": "2026-12-12T13:31:51.386423+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -6980,8 +6980,8 @@
       "category": "JÚNIOR",
       "competition": "JÚNIOR OR",
       "leagueId": "4782",
-      "capturedAt": "2026-12-12T13:25:04.276376+00:00",
-      "standingsAt": "2026-12-12T13:25:04.276376+00:00",
+      "capturedAt": "2026-12-12T13:31:51.386423+00:00",
+      "standingsAt": "2026-12-12T13:31:51.386423+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=clasificaciones",
       "standings": [
         {
@@ -13221,8 +13221,8 @@
       "competition": "INFANTIL PLATA",
       "leagueId": "4787",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4787&vista=clasificaciones",
-      "capturedAt": "2026-12-12T13:18:23.523387+00:00",
-      "standingsAt": "2026-12-12T13:18:23.523387+00:00",
+      "capturedAt": "2026-12-12T13:31:51.386423+00:00",
+      "standingsAt": "2026-12-12T13:31:51.386423+00:00",
       "standings": [
         {
           "pos": "1",
@@ -13249,6 +13249,29 @@
         },
         {
           "pos": "2",
+          "team": "CH FIGUERES",
+          "teamId": "12577",
+          "teamLogo": "/fecapa/images/logos_clubes/518_1.png",
+          "played": "10",
+          "points": "22",
+          "gf": "38",
+          "ga": "16",
+          "difference": "22",
+          "stats": {
+            "PTS": "22",
+            "PJ": "10",
+            "PG": "7",
+            "PE": "1",
+            "PP": "2",
+            "GF": "38",
+            "GC": "16",
+            "DIF": "22"
+          },
+          "shortTeam": "INF",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "3",
           "team": "OXFORD HC SALT B",
           "teamId": "11515",
           "teamLogo": "/fecapa/images/logos_clubes/318_1.png",
@@ -13271,7 +13294,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "3",
+          "pos": "4",
           "team": "CH OLOT B",
           "teamId": "11853",
           "teamLogo": "/fecapa/images/logos_clubes/315.png",
@@ -13294,7 +13317,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "4",
+          "pos": "5",
           "team": "TECMON CASSANENC A",
           "teamId": "11405",
           "teamLogo": "/fecapa/images/logos_clubes/309.png",
@@ -13317,7 +13340,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "5",
+          "pos": "6",
           "team": "CH LLORET CAFÈS CORNELLÀ",
           "teamId": "11196",
           "teamLogo": "/fecapa/images/logos_clubes/313_1.png",
@@ -13337,29 +13360,6 @@
             "DIF": "7"
           },
           "shortTeam": "LLO",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "6",
-          "team": "CH FIGUERES",
-          "teamId": "12577",
-          "teamLogo": "/fecapa/images/logos_clubes/518_1.png",
-          "played": "9",
-          "points": "19",
-          "gf": "33",
-          "ga": "15",
-          "difference": "18",
-          "stats": {
-            "PTS": "19",
-            "PJ": "9",
-            "PG": "6",
-            "PE": "1",
-            "PP": "2",
-            "GF": "33",
-            "GC": "15",
-            "DIF": "18"
-          },
-          "shortTeam": "INF",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -13459,20 +13459,20 @@
           "team": "HOQUEI CLUB RIPOLL",
           "teamId": "11590",
           "teamLogo": "/fecapa/images/logos_clubes/319_4.png",
-          "played": "9",
+          "played": "10",
           "points": "5",
-          "gf": "24",
-          "ga": "42",
-          "difference": "-18",
+          "gf": "25",
+          "ga": "47",
+          "difference": "-22",
           "stats": {
             "PTS": "5",
-            "PJ": "9",
+            "PJ": "10",
             "PG": "1",
             "PE": "2",
-            "PP": "6",
-            "GF": "24",
-            "GC": "42",
-            "DIF": "-18"
+            "PP": "7",
+            "GF": "25",
+            "GC": "47",
+            "DIF": "-22"
           },
           "shortTeam": "HCR",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -42522,6 +42522,12 @@
     {
       "leagueId": "4787",
       "group": "INFANTIL PLATA 1",
+      "team": "CH FIGUERES",
+      "shortTeam": "INF"
+    },
+    {
+      "leagueId": "4787",
+      "group": "INFANTIL PLATA 1",
       "team": "OXFORD HC SALT B",
       "shortTeam": "HCSB"
     },
@@ -42542,12 +42548,6 @@
       "group": "INFANTIL PLATA 1",
       "team": "CH LLORET CAFÈS CORNELLÀ",
       "shortTeam": "LLO"
-    },
-    {
-      "leagueId": "4787",
-      "group": "INFANTIL PLATA 1",
-      "team": "CH FIGUERES",
-      "shortTeam": "INF"
     },
     {
       "leagueId": "4787",
