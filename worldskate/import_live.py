@@ -85,12 +85,20 @@ async def run(refresh=False):
     now = datetime.now(timezone.utc)
     agenda = read(ROOT / "agenda.json")["rows"]
     active = {exact(r): r for r in window(agenda, now) if kickoff(r) <= now + timedelta(minutes=15)}
+    results = {exact(r) for r in read(ROOT / "resultats.json")["rows"] if r.get("status") == "FINAL"}
+    # The existing daily calendar refresh also recovers recent unresolved
+    # fixtures, independently of the live notification window.
+    if refresh:
+        recovered_live = {exact(r) for r in read(ROOT / "directe.json")["rows"]
+                          if r.get("status") == "FINAL"}
+        active = {exact(r): r for r in agenda if kickoff(r)
+                  and timedelta(hours=3) <= now - kickoff(r) <= timedelta(days=7)
+                  and exact(r) not in results and exact(r) not in recovered_live}
     if not active and not refresh:
         return
-    results = {exact(r) for r in read(ROOT / "resultats.json")["rows"] if r.get("status") == "FINAL"}
-    live = {exact(r): r for r in read(ROOT / "directe.json")["rows"] if exact(r) in active}
+    live = {exact(r): r for r in read(ROOT / "directe.json")["rows"] if refresh or exact(r) in active}
     incidents = {exact(r["fixture"]): r for r in read(ROOT / "incidencies-directe.json")["rows"]
-                 if exact(r["fixture"]) in active}
+                 if refresh or exact(r["fixture"]) in active}
     counts = Counter()
 
     async with async_playwright() as p:
@@ -140,7 +148,7 @@ async def run(refresh=False):
                         save_league("agenda", enriched, league, datetime.now(timezone.utc).isoformat())
                         counts["calendar_metadata_updated"] += 1
                 ids = Counter(str(r.get("matchId") or "") for r in rows)
-                return [r for r in rows if not refresh and exact(r) in active and exact(r) not in results
+                return [r for r in rows if exact(r) in active and exact(r) not in results
                         and live.get(exact(r), {}).get("status") != "FINAL"
                         and str(r.get("matchId", "")).isdigit() and ids[str(r["matchId"])] == 1]
             except Exception as exc:
@@ -157,6 +165,8 @@ async def run(refresh=False):
                 if result is None:
                     return
                 row, events = result
+                if refresh and row.get("status") != "FINAL":
+                    return
                 live[key] = row
                 # Preserve the first observation and all previously captured events.
                 old = {e["eventId"]: e for e in incidents.get(key, {}).get("incidents", [])}
@@ -172,6 +182,9 @@ async def run(refresh=False):
         leagues = LEAGUES if refresh else sorted({key[0] for key in active})
         groups = await asyncio.gather(*(league_fixtures(league) for league in leagues))
         fixtures = [f for group in groups for f in group]
+        if refresh:
+            # Bound historical detail reads; the next daily refresh continues.
+            fixtures = sorted(fixtures, key=lambda r: (r["iso"], r["time"]))[:8]
         counts["with_official_id"] = len(fixtures)
         if fixtures:
             await asyncio.gather(*(match(f) for f in fixtures))
