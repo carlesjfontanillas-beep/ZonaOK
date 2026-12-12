@@ -116,10 +116,25 @@ jobs:
           fi
           echo "mode=$mode" >> "$GITHUB_OUTPUT"
           python rfep/auto_he.py gate --mode "$mode"
+      - name: Preparar dependències Python del lector
+        if: steps.gate.outputs.run == 'true'
+        id: playwright-version
+        run: |
+          python -m pip install 'playwright>=1.55,<2' 'jsonschema>=4.23,<5'
+          echo "version=$(python -m pip show playwright | awk '/^Version:/{print $2}')" >> "$GITHUB_OUTPUT"
+          echo "platform=$( . /etc/os-release; echo "$ID-$VERSION_ID" )" >> "$GITHUB_OUTPUT"
+      - name: Recuperar navegadors Playwright de la memòria cau
+        if: steps.gate.outputs.run == 'true'
+        uses: actions/cache@v4
+        continue-on-error: true
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ runner.arch }}-${{ steps.playwright-version.outputs.platform }}-${{ steps.playwright-version.outputs.version }}-webkit-v1
       - name: Instal·lar Safari / WebKit només si hi ha feina autoritzada
         if: steps.gate.outputs.run == 'true'
         run: |
-          python -m pip install 'playwright>=1.55,<2' 'jsonschema>=4.23,<5'
+          # Always verify browser dependencies on the fresh hosted runner.
+          # Playwright only downloads missing browser revisions.
           python -m playwright install --with-deps webkit
       - name: Executar bloc acotat i desar progrés
         id: capture
