@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-12T14:18:18Z",
+  "publishedAt": "2026-12-12T14:20:11Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "resultats-7dies",
   "agendaCount": 12237,
@@ -8740,11 +8740,11 @@
       "homeScore": 1,
       "awayScore": 3,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-12T14:14:19Z",
+      "scoreUpdatedAt": "2026-12-12T14:20:10Z",
       "scoreSource": "En directe",
-      "directeUpdatedAt": "2026-12-12T14:14:19Z",
+      "directeUpdatedAt": "2026-12-12T14:20:10Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
-      "lastDirecteAt": "2026-12-12T14:14:19Z"
+      "lastDirecteAt": "2026-12-12T14:20:10Z"
     },
     {
       "iso": "2026-12-12",
@@ -9652,6 +9652,30 @@
       "lastDirecteAt": "2026-12-12T14:07:19Z",
       "actaState": "available",
       "actaCheckedAt": "2026-12-12T14:09:54.903954+00:00"
+    },
+    {
+      "iso": "2026-12-12",
+      "time": "14:15",
+      "competition": "BCN PREBENJAMI PLATA 3",
+      "home": "HOQUEI PATINS TONA A",
+      "away": "CAPELLADES A",
+      "venue": "PAVELLÓ MUNICIPAL DE TONA",
+      "homeLogo": "",
+      "awayLogo": "",
+      "matchId": "",
+      "leagueId": "",
+      "actaUrl": "",
+      "status": "FINAL",
+      "round": "",
+      "homeScore": 4,
+      "awayScore": 1,
+      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "scoreUpdatedAt": "2026-12-12T14:20:10Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-12T14:20:10Z",
+      "lastAgendaAt": "2026-11-27T06:12:13Z",
+      "finalDetectedAt": "2026-12-12T14:20:10Z",
+      "lastDirecteAt": "2026-12-12T14:20:10Z"
     }
   ]
 }
