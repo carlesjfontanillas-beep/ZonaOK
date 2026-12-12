@@ -1,56 +1,10 @@
 {
   "new": 0,
-  "updated": 7,
-  "unmatched": 4,
+  "updated": 9,
+  "unmatched": 3,
   "ambiguousOrInvalid": 0,
-  "unchanged": 54,
+  "unchanged": 55,
   "unmatchedDetails": [
-    {
-      "reason": "no_unique_fixture",
-      "fecapa": {
-        "iso": "2026-12-12",
-        "time": "16:45",
-        "competition": "OK LIGA PLATA SUR",
-        "home": "HCSJ",
-        "away": "SHA",
-        "homeScore": 3,
-        "awayScore": 0,
-        "homeLogo": "",
-        "awayLogo": "",
-        "leagueId": "",
-        "matchId": "",
-        "status": "EN JOC"
-      },
-      "sameTimeCandidates": [
-        {
-          "iso": "2026-12-12",
-          "time": "16:45",
-          "competition": "3ª CATALANA GRUP C",
-          "home": "SE LA SALLE BONANOVA B",
-          "away": "INNOAESTHETICS HC SANT JUST A",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-12",
-          "time": "16:45",
-          "competition": "ALEVÍ PLATA 2",
-          "home": "CEH OLÍMPIC REUS A",
-          "away": "RIBES CP",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-12",
-          "time": "16:45",
-          "competition": "BCN PREBENJAMI BRONZE 1",
-          "home": "HOQUEI PATINS TONA B",
-          "away": "CHP SANT FELIU B",
-          "leagueId": "4815",
-          "matchId": "156620"
-        }
-      ]
-    },
     {
       "reason": "no_unique_fixture",
       "fecapa": {
@@ -60,7 +14,7 @@
         "home": "ACO",
         "away": "REUS",
         "homeScore": 1,
-        "awayScore": 3,
+        "awayScore": 4,
         "homeLogo": "",
         "awayLogo": "",
         "leagueId": "",
@@ -286,7 +240,7 @@
         "competition": "OK LIGA PLATA NORTE",
         "home": "DOM",
         "away": "CPT",
-        "homeScore": 0,
+        "homeScore": 1,
         "awayScore": 0,
         "homeLogo": "",
         "awayLogo": "",
@@ -397,8 +351,19 @@
       ]
     }
   ],
-  "stateRegistered": 0,
-  "stateRegistrationDetails": [],
+  "stateRegistered": 1,
+  "stateRegistrationDetails": [
+    {
+      "iso": "2026-12-12",
+      "time": "16:45",
+      "competition": "OK LIGA PLATA SUR",
+      "home": "HCSJ",
+      "away": "SHA",
+      "homeScore": 4,
+      "awayScore": 1,
+      "identityPending": []
+    }
+  ],
   "legacyActes": 6843,
-  "resultsLast7Days": 447
+  "resultsLast7Days": 450
 }
