@@ -27,8 +27,10 @@ permissions:
   contents: write
   actions: write
   id-token: write
+# Directe HC no pot quedar en cua darrere una recuperació llarga d'actes.
+# Les publicacions utilitzen fusió/reintents sobre l'últim main.
 concurrency:
-  group: zonaok-import-global-hc-he
+  group: zonaok-hc-live-serial
   cancel-in-progress: false
   queue: max
 jobs:
