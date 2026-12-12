@@ -9,6 +9,14 @@
       "attempts": 1,
       "lastError": "Incomplete or unstable source"
     },
+    "match-probe:351:3445": {
+      "kind": "match-probe",
+      "league": "351",
+      "id": "3445",
+      "attempts": 1,
+      "lastError": "Ambiguous calendar identity",
+      "lastAttemptAt": "2026-12-12T17:46:12.694319+00:00"
+    },
     "standings:351:": {
       "kind": "standings",
       "league": "351",
@@ -947,7 +955,8 @@
       "attempts": 2,
       "lastError": "Incomplete or unstable source",
       "lastAttemptAt": "2026-12-12T12:49:09.248407+00:00",
-      "profileReaderRevision": "stats-overlay-v1"
+      "profileReaderRevision": "stats-overlay-v1",
+      "status": "awaiting-participation"
     },
     "profile:342:1182:7732": {
       "kind": "profile",
@@ -956,7 +965,8 @@
       "attempts": 2,
       "lastError": "Incomplete or unstable source",
       "lastAttemptAt": "2026-12-12T12:49:28.533124+00:00",
-      "profileReaderRevision": "stats-overlay-v1"
+      "profileReaderRevision": "stats-overlay-v1",
+      "status": "awaiting-participation"
     },
     "profile:342:1182:9303": {
       "kind": "profile",
@@ -965,7 +975,8 @@
       "attempts": 2,
       "lastError": "Incomplete or unstable source",
       "lastAttemptAt": "2026-12-12T12:49:45.291362+00:00",
-      "profileReaderRevision": "stats-overlay-v1"
+      "profileReaderRevision": "stats-overlay-v1",
+      "status": "awaiting-participation"
     },
     "profile:342:1182:9749": {
       "kind": "profile",
@@ -974,7 +985,8 @@
       "attempts": 2,
       "lastError": "Incomplete or unstable source",
       "lastAttemptAt": "2026-12-12T12:50:02.239554+00:00",
-      "profileReaderRevision": "stats-overlay-v1"
+      "profileReaderRevision": "stats-overlay-v1",
+      "status": "awaiting-participation"
     },
     "profile:342:1184:4400": {
       "kind": "profile",
@@ -983,7 +995,8 @@
       "attempts": 2,
       "lastError": "Incomplete or unstable source",
       "lastAttemptAt": "2026-12-12T12:50:19.002808+00:00",
-      "profileReaderRevision": "stats-overlay-v1"
+      "profileReaderRevision": "stats-overlay-v1",
+      "status": "awaiting-participation"
     },
     "profile:342:1184:8246": {
       "kind": "profile",
@@ -992,7 +1005,8 @@
       "attempts": 2,
       "lastError": "Incomplete or unstable source",
       "lastAttemptAt": "2026-12-12T12:50:35.744404+00:00",
-      "profileReaderRevision": "stats-overlay-v1"
+      "profileReaderRevision": "stats-overlay-v1",
+      "status": "awaiting-participation"
     },
     "profile:342:1185:3021": {
       "kind": "profile",
@@ -1001,7 +1015,8 @@
       "attempts": 2,
       "lastError": "Incomplete or unstable source",
       "lastAttemptAt": "2026-12-12T12:50:52.712922+00:00",
-      "profileReaderRevision": "stats-overlay-v1"
+      "profileReaderRevision": "stats-overlay-v1",
+      "status": "awaiting-participation"
     },
     "profile:342:1185:4": {
       "kind": "profile",
@@ -1010,7 +1025,8 @@
       "attempts": 2,
       "lastError": "Incomplete or unstable source",
       "lastAttemptAt": "2026-12-12T12:51:09.442937+00:00",
-      "profileReaderRevision": "stats-overlay-v1"
+      "profileReaderRevision": "stats-overlay-v1",
+      "status": "awaiting-participation"
     },
     "profile:342:1185:4554": {
       "kind": "profile",
@@ -1019,7 +1035,8 @@
       "attempts": 2,
       "lastError": "Incomplete or unstable source",
       "lastAttemptAt": "2026-12-12T12:51:26.179153+00:00",
-      "profileReaderRevision": "stats-overlay-v1"
+      "profileReaderRevision": "stats-overlay-v1",
+      "status": "awaiting-participation"
     },
     "profile:342:1185:4792": {
       "kind": "profile",
@@ -1028,7 +1045,8 @@
       "attempts": 2,
       "lastError": "Incomplete or unstable source",
       "lastAttemptAt": "2026-12-12T12:51:45.705377+00:00",
-      "profileReaderRevision": "stats-overlay-v1"
+      "profileReaderRevision": "stats-overlay-v1",
+      "status": "awaiting-participation"
     },
     "profile:342:1185:6861": {
       "kind": "profile",
@@ -1037,7 +1055,8 @@
       "attempts": 2,
       "lastError": "Incomplete or unstable source",
       "lastAttemptAt": "2026-12-12T12:52:02.444423+00:00",
-      "profileReaderRevision": "stats-overlay-v1"
+      "profileReaderRevision": "stats-overlay-v1",
+      "status": "awaiting-participation"
     },
     "profile:342:1185:9748": {
       "kind": "profile",
@@ -1046,7 +1065,8 @@
       "attempts": 2,
       "lastError": "Incomplete or unstable source",
       "lastAttemptAt": "2026-12-12T12:52:19.398065+00:00",
-      "profileReaderRevision": "stats-overlay-v1"
+      "profileReaderRevision": "stats-overlay-v1",
+      "status": "awaiting-participation"
     },
     "profile:342:1188:4814": {
       "kind": "profile",
@@ -1055,7 +1075,8 @@
       "attempts": 2,
       "lastError": "Incomplete or unstable source",
       "lastAttemptAt": "2026-12-12T12:52:36.139082+00:00",
-      "profileReaderRevision": "stats-overlay-v1"
+      "profileReaderRevision": "stats-overlay-v1",
+      "status": "awaiting-participation"
     },
     "profile:342:1188:7350": {
       "kind": "profile",
@@ -1064,7 +1085,8 @@
       "attempts": 2,
       "lastError": "Incomplete or unstable source",
       "lastAttemptAt": "2026-12-12T12:52:52.893880+00:00",
-      "profileReaderRevision": "stats-overlay-v1"
+      "profileReaderRevision": "stats-overlay-v1",
+      "status": "awaiting-participation"
     },
     "profile:342:1188:7353": {
       "kind": "profile",
@@ -1073,7 +1095,8 @@
       "attempts": 2,
       "lastError": "Incomplete or unstable source",
       "lastAttemptAt": "2026-12-12T12:53:09.858089+00:00",
-      "profileReaderRevision": "stats-overlay-v1"
+      "profileReaderRevision": "stats-overlay-v1",
+      "status": "awaiting-participation"
     },
     "profile:342:1188:9752": {
       "kind": "profile",
@@ -1082,7 +1105,8 @@
       "attempts": 2,
       "lastError": "Incomplete or unstable source",
       "lastAttemptAt": "2026-12-12T12:53:26.599986+00:00",
-      "profileReaderRevision": "stats-overlay-v1"
+      "profileReaderRevision": "stats-overlay-v1",
+      "status": "awaiting-participation"
     },
     "profile:352:1214:4736": {
       "kind": "profile",
@@ -2352,5 +2376,5 @@
     }
   },
   "initialized": true,
-  "lastBlockAt": "2026-12-12T12:51:28.375471+00:00"
+  "lastBlockAt": "2026-12-12T17:46:04.973916+00:00"
 }
