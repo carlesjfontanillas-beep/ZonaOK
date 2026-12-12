@@ -79,6 +79,13 @@ async def sidebar_ids(context, league, agenda):
         await page.close()
 
 
+def recovery_targets(agenda, results, live, now):
+    done = {exact(r) for r in results + live if r.get("status") == "FINAL" and r.get("scoreSource") == "WSE"}
+    return {exact(r): r for r in agenda if kickoff(r)
+            and timedelta(hours=3) <= now - kickoff(r) <= timedelta(days=2)
+            and exact(r) not in done}
+
+
 async def run(refresh=False, recovery=False):
     from playwright.async_api import async_playwright
 
@@ -89,16 +96,13 @@ async def run(refresh=False, recovery=False):
     # The existing daily calendar refresh also recovers recent unresolved
     # fixtures, independently of the live notification window.
     if refresh or recovery:
-        recovered_live = {exact(r) for r in read(ROOT / "directe.json")["rows"]
-                          if r.get("status") == "FINAL"}
-        active = {exact(r): r for r in agenda if kickoff(r)
-                  and timedelta(hours=3) <= now - kickoff(r) <= timedelta(days=2)
-                  and exact(r) not in results and exact(r) not in recovered_live}
+        active = recovery_targets(agenda, read(ROOT / "resultats.json")["rows"],
+                                  read(ROOT / "directe.json")["rows"], now)
     if not active and not refresh:
         return
     live = {exact(r): r for r in read(ROOT / "directe.json")["rows"] if refresh or recovery or exact(r) in active}
     incidents = {exact(r["fixture"]): r for r in read(ROOT / "incidencies-directe.json")["rows"]
-                 if refresh or exact(r["fixture"]) in active}
+                 if refresh or recovery or exact(r["fixture"]) in active}
     counts = Counter()
 
     async with async_playwright() as p:
@@ -203,5 +207,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--refresh-agenda", action="store_true")
     parser.add_argument("--recover-pending", action="store_true")
+    parser.add_argument("--check-pending", action="store_true")
     args = parser.parse_args()
-    asyncio.run(run(args.refresh_agenda, args.recover_pending))
+    if args.check_pending:
+        rows = [read(ROOT / (name + ".json"))["rows"] for name in ("agenda", "resultats", "directe")]
+        print("run=" + str(bool(recovery_targets(*rows, datetime.now(timezone.utc)))).lower())
+    else:
+        asyncio.run(run(args.refresh_agenda, args.recover_pending))
