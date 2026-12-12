@@ -118,6 +118,13 @@ def pending_tasks(state, tasks):
     current = {}
     agenda = read("agenda")["rows"]
     today = datetime.now(ZoneInfo("Europe/Madrid")).date().isoformat()
+    appearances = {}
+    for row in read("estadistiques")["rows"]:
+        ident = (str(row.get("leagueId","")),str(row.get("teamId",""))+":"+str(row.get("playerId","")))
+        if ident in appearances:
+            appearances[ident] = None  # conflicting or duplicate evidence: do not infer participation
+        else:
+            appearances[ident] = row.get("played")
     for task in tasks:
         key = task_key(task["kind"],task["league"],task["id"])
         old = pending.get(key,{})
@@ -140,6 +147,23 @@ def pending_tasks(state, tasks):
                 current[key].update(attempts=0,lastError="",profileReaderRevision=revision)
             else:
                 current[key]["profileReaderRevision"] = revision
+        # A failed profile with blank official appearance statistics may not
+        # yet have a complete overlay. Do not retry until new positive evidence.
+        if task["kind"] == "profile":
+            played = appearances.get((task["league"],task["id"]))
+            active = type(played) is int and played > 0
+            known = (task["league"],task["id"]) in appearances
+            if old.get("status") == "awaiting-participation":
+                if active:
+                    current[key].update(attempts=0,lastError="")
+                else:
+                    current[key]["status"] = "awaiting-participation"
+                    continue
+            elif (known and not active and played is None
+                    and current[key]["attempts"] >= LIMIT_ATTEMPTS
+                    and current[key]["lastError"] == "Incomplete or unstable source"):
+                current[key]["status"] = "awaiting-participation"
+                continue
         if old.get("priorityRetryDate"):
             current[key]["priorityRetryDate"] = old["priorityRetryDate"]
         # The user prefers reconstructing incomplete 342 rosters from official acts.
@@ -152,7 +176,7 @@ def pending_tasks(state, tasks):
         elif old.get("deferredUntil"):
             current[key].update(attempts=0, lastError="")
     state["pending"] = current
-    return [t for t in current.values() if t["attempts"] < LIMIT_ATTEMPTS and not t.get("deferredUntil") and t.get("status") != "awaiting-official-act"]
+    return [t for t in current.values() if t["attempts"] < LIMIT_ATTEMPTS and not t.get("deferredUntil") and t.get("status") not in ("awaiting-official-act","awaiting-participation")]
 
 def select_block(todo, pending, limit, priority=None):
     """Fair round-robin across leagues, limiting a repeatedly empty source."""
