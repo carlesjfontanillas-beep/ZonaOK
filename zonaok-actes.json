@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-12T10:37:18Z",
+  "generatedAt": "2026-12-12T10:52:41Z",
   "source": "FECAPA-PLAYWRIGHT",
   "fixtures": [
     {
@@ -59819,6 +59819,15 @@
     },
     {
       "league": "4790",
+      "id": "149129",
+      "iso": "2026-12-12",
+      "time": "10:00",
+      "home": "MARISTES SANT JOAN",
+      "away": "CLUB PATI TORRELLES B",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=calendar&partido=149129"
+    },
+    {
+      "league": "4790",
       "id": "149221",
       "iso": "2026-12-12",
       "time": "10:00",
@@ -59879,6 +59888,15 @@
       "home": "JOIERIA MONER SANT RAMON A",
       "away": "CLUB PATÍ VILAFRANCA AKO B B",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4813&vista=calendar&partido=158083"
+    },
+    {
+      "league": "4813",
+      "id": "158196",
+      "iso": "2026-12-12",
+      "time": "10:00",
+      "home": "CH CALDES RECAM LÀSER A",
+      "away": "CHP SANT FELIU A",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4813&vista=calendar&partido=158196"
     },
     {
       "league": "4814",
@@ -59969,6 +59987,24 @@
       "home": "REUS DEPORTIU D D",
       "away": "CP RIUDOMS C",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4821&vista=calendar&partido=161505"
+    },
+    {
+      "league": "4789",
+      "id": "152742",
+      "iso": "2026-12-12",
+      "time": "10:45",
+      "home": "CLUB HOQUEI SANTA PERPÈTUA A",
+      "away": "OXFORD HC SALT A",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=152742"
+    },
+    {
+      "league": "4813",
+      "id": "158140",
+      "iso": "2026-12-12",
+      "time": "10:45",
+      "home": "HOQUEI CLARET A",
+      "away": "CP FOLGUEROLES A",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4813&vista=calendar&partido=158140"
     }
   ]
 }
