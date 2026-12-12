@@ -37,7 +37,8 @@
       "attempts": 1,
       "lastError": "Incomplete or unstable source",
       "lastAttemptAt": "2026-12-12T08:06:24.884559+00:00",
-      "priorityRetryDate": "2026-12-12"
+      "priorityRetryDate": "2026-12-12",
+      "status": "awaiting-official-act"
     },
     "roster:342:1183": {
       "kind": "roster",
@@ -46,7 +47,8 @@
       "attempts": 1,
       "lastError": "Incomplete or unstable source",
       "lastAttemptAt": "2026-12-12T08:06:42.113074+00:00",
-      "priorityRetryDate": "2026-12-12"
+      "priorityRetryDate": "2026-12-12",
+      "status": "awaiting-official-act"
     },
     "roster:351:1212": {
       "kind": "roster",
@@ -993,57 +995,65 @@
       "kind": "profile",
       "league": "342",
       "id": "1185:6830",
-      "attempts": 0,
-      "lastError": ""
+      "attempts": 1,
+      "lastError": "Incomplete or unstable source",
+      "lastAttemptAt": "2026-12-12T09:15:40.969414+00:00"
     },
     "profile:342:1185:6861": {
       "kind": "profile",
       "league": "342",
       "id": "1185:6861",
-      "attempts": 0,
-      "lastError": ""
+      "attempts": 1,
+      "lastError": "Incomplete or unstable source",
+      "lastAttemptAt": "2026-12-12T09:15:57.914467+00:00"
     },
     "profile:342:1185:6910": {
       "kind": "profile",
       "league": "342",
       "id": "1185:6910",
-      "attempts": 0,
-      "lastError": ""
+      "attempts": 1,
+      "lastError": "Incomplete or unstable source",
+      "lastAttemptAt": "2026-12-12T09:16:15.121594+00:00"
     },
     "profile:342:1185:763": {
       "kind": "profile",
       "league": "342",
       "id": "1185:763",
-      "attempts": 0,
-      "lastError": ""
+      "attempts": 1,
+      "lastError": "Incomplete or unstable source",
+      "lastAttemptAt": "2026-12-12T09:16:32.121481+00:00"
     },
     "profile:342:1185:8224": {
       "kind": "profile",
       "league": "342",
       "id": "1185:8224",
-      "attempts": 0,
-      "lastError": ""
+      "attempts": 1,
+      "lastError": "Incomplete or unstable source",
+      "lastAttemptAt": "2026-12-12T09:16:49.043993+00:00"
     },
     "profile:342:1185:881": {
       "kind": "profile",
       "league": "342",
       "id": "1185:881",
-      "attempts": 0,
-      "lastError": ""
+      "attempts": 1,
+      "lastError": "Incomplete or unstable source",
+      "lastAttemptAt": "2026-12-12T09:17:06.285497+00:00"
     },
     "profile:342:1185:9748": {
       "kind": "profile",
       "league": "342",
       "id": "1185:9748",
-      "attempts": 0,
-      "lastError": ""
+      "attempts": 1,
+      "lastError": "Incomplete or unstable source",
+      "lastAttemptAt": "2026-12-12T09:17:23.369210+00:00"
     },
     "profile:342:1186:3637": {
       "kind": "profile",
       "league": "342",
       "id": "1186:3637",
-      "attempts": 0,
-      "lastError": ""
+      "attempts": 1,
+      "lastError": "Incomplete or unstable source",
+      "lastAttemptAt": "2026-12-12T09:17:40.306821+00:00"
     },
     "profile:342:1186:3703": {
       "kind": "profile",
@@ -2448,5 +2458,5 @@
     }
   },
   "initialized": true,
-  "lastBlockAt": "2026-12-12T08:10:30.924282+00:00"
+  "lastBlockAt": "2026-12-12T09:15:14.339777+00:00"
 }
