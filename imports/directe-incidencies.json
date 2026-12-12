@@ -1,9 +1,9 @@
 {
   "new": 0,
-  "updated": 8,
-  "unmatched": 4,
+  "updated": 14,
+  "unmatched": 5,
   "ambiguousOrInvalid": 0,
-  "unchanged": 51,
+  "unchanged": 46,
   "unmatchedDetails": [
     {
       "reason": "no_unique_fixture",
@@ -205,7 +205,7 @@
         "competition": "OK LIGA PLATA NORTE",
         "home": "ACO",
         "away": "REUS",
-        "homeScore": 0,
+        "homeScore": 1,
         "awayScore": 0,
         "homeLogo": "",
         "awayLogo": "",
@@ -296,10 +296,137 @@
           "matchId": ""
         }
       ]
+    },
+    {
+      "reason": "no_unique_fixture",
+      "fecapa": {
+        "iso": "2026-12-12",
+        "time": "17:30",
+        "competition": "OK LIGA IBERDROLA",
+        "home": "CPV",
+        "away": "PHSC",
+        "homeScore": 0,
+        "awayScore": 0,
+        "homeLogo": "",
+        "awayLogo": "",
+        "leagueId": "",
+        "matchId": "",
+        "status": "EN JOC"
+      },
+      "sameTimeCandidates": [
+        {
+          "iso": "2026-12-12",
+          "time": "17:30",
+          "competition": "2ª CATALANA GRUP B",
+          "home": "HOQUEI CLARET",
+          "away": "LLISTA-BELL-LLOC",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-12-12",
+          "time": "17:30",
+          "competition": "2ª CATALANA GRUP C",
+          "home": "CP JONQUERENC",
+          "away": "CPI SANT IGNASI",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-12-12",
+          "time": "17:30",
+          "competition": "2ª CATALANA GRUP D",
+          "home": "CP CONGRÉS",
+          "away": "CLUB ESPORTIU OLESA PATÍ",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-12-12",
+          "time": "17:30",
+          "competition": "ALEVÍ OR 3",
+          "home": "VICIO PHC SANT CUGAT A",
+          "away": "CLUB PATI CALAFELL C",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-12-12",
+          "time": "17:30",
+          "competition": "ALEVÍ PLATA 6",
+          "home": "OXFORD HC SALT B",
+          "away": "CH PALAFRUGELL B",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-12-12",
+          "time": "17:30",
+          "competition": "BCN BENJAMÍ PLATA 4",
+          "home": "CP TARADELL",
+          "away": "MARTINELIA MANLLEU B",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-12-12",
+          "time": "17:30",
+          "competition": "BENJAMÍ LLEIDA F1",
+          "home": "CLUB HOQUEI MOLLERUSSA",
+          "away": "CLUB HOQUEI CADÍ A",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-12-12",
+          "time": "17:30",
+          "competition": "FEM 15 PLATA",
+          "home": "PONS LLEIDA",
+          "away": "CH LLORET CAFÈS CORNELLÀ",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-12-12",
+          "time": "17:30",
+          "competition": "INFANTIL PLATA 6",
+          "home": "CE NOIA FREIXENET C",
+          "away": "CLUB PATI CALAFELL B",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-12-12",
+          "time": "17:30",
+          "competition": "JUVENIL OR 1",
+          "home": "CLUB HOQUEI PRAT A",
+          "away": "SHUM FRIT RAVICH",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-12-12",
+          "time": "17:30",
+          "competition": "JUVENIL OR 7",
+          "home": "CP RIUDEBITLLES",
+          "away": "UNIÓ ESPORTIVA D'HORTA B",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-12-12",
+          "time": "17:30",
+          "competition": "JUVENIL OR 7",
+          "home": "REUS DEPORTIU A A",
+          "away": "CP MASQUEFA",
+          "leagueId": "",
+          "matchId": ""
+        }
+      ]
     }
   ],
   "stateRegistered": 0,
   "stateRegistrationDetails": [],
   "legacyActes": 6815,
-  "resultsLast7Days": 420
+  "resultsLast7Days": 426
 }
