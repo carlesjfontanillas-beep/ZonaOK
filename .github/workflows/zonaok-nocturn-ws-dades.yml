@@ -1,0 +1,36 @@
+name: "ZonaOK Nocturn - WS Dades"
+run-name: "ZonaOK Nocturn - WS Dades · ${{ inputs.ticket || 'manual' }}"
+on:
+  workflow_dispatch:
+    inputs:
+      ticket:
+        type: string
+        default: ''
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: zonaok-nocturn-worker-ws
+  cancel-in-progress: false
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      run: ${{ steps.gate.outputs.run }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Confirmar repòs de WS
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/zonaok_nocturn.py gate --sport ws --minutes 50
+  importar:
+    needs: guard
+    if: ${{ needs.guard.outputs.run == 'true' }}
+    uses: ./.github/workflows/zonaok-ws-dades.yml
+    with:
+      nightly: true
