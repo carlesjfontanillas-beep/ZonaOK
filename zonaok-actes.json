@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-12T19:46:53Z",
+  "generatedAt": "2026-12-12T19:55:27Z",
   "source": "FECAPA-PLAYWRIGHT",
   "fixtures": [
     {
@@ -62228,6 +62228,15 @@
       "home": "CP FOLGUEROLES A",
       "away": "FARNERS B",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar&partido=150693"
+    },
+    {
+      "league": "4785",
+      "id": "150692",
+      "iso": "2026-12-12",
+      "time": "19:00",
+      "home": "MARTINELIA MANLLEU B",
+      "away": "OXFORD HC SALT",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar&partido=150692"
     }
   ]
 }
