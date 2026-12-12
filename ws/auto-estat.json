@@ -9,12 +9,28 @@
       "attempts": 1,
       "lastError": "Incomplete or unstable source"
     },
+    "match-probe:351:3450": {
+      "kind": "match-probe",
+      "league": "351",
+      "id": "3450",
+      "attempts": 0,
+      "lastError": "",
+      "readerRevision": "7414e47bf7c7cd67366a9fa7eab26508abe11377a267be85c8280d82f936ae84"
+    },
     "standings:351:": {
       "kind": "standings",
       "league": "351",
       "id": "",
       "attempts": 1,
       "lastError": "Incomplete or unstable source"
+    },
+    "match-detail:342:3340": {
+      "kind": "match-detail",
+      "league": "342",
+      "id": "3340",
+      "attempts": 0,
+      "lastError": "",
+      "readerRevision": "2296018acd027fb248938858117690328a78f518f177b4fd3f321e660f5db1de"
     },
     "roster:339:1191": {
       "kind": "roster",
@@ -23,10 +39,10 @@
       "attempts": 2,
       "lastError": "Incomplete or unstable source"
     },
-    "match-detail:342:3340": {
+    "match-detail:342:3536": {
       "kind": "match-detail",
       "league": "342",
-      "id": "3340",
+      "id": "3536",
       "attempts": 0,
       "lastError": "",
       "readerRevision": "2296018acd027fb248938858117690328a78f518f177b4fd3f321e660f5db1de"
@@ -38,10 +54,10 @@
       "attempts": 2,
       "lastError": "Incomplete or unstable source"
     },
-    "match-detail:342:3536": {
+    "match-detail:351:3448": {
       "kind": "match-detail",
-      "league": "342",
-      "id": "3536",
+      "league": "351",
+      "id": "3448",
       "attempts": 0,
       "lastError": "",
       "readerRevision": "2296018acd027fb248938858117690328a78f518f177b4fd3f321e660f5db1de"
@@ -56,10 +72,10 @@
       "priorityRetryDate": "2026-12-12",
       "status": "awaiting-official-act"
     },
-    "match-detail:351:3448": {
+    "match-detail:351:3451": {
       "kind": "match-detail",
       "league": "351",
-      "id": "3448",
+      "id": "3451",
       "attempts": 0,
       "lastError": "",
       "readerRevision": "2296018acd027fb248938858117690328a78f518f177b4fd3f321e660f5db1de"
@@ -74,10 +90,10 @@
       "priorityRetryDate": "2026-12-12",
       "status": "awaiting-official-act"
     },
-    "match-detail:351:3451": {
+    "match-detail:351:3543": {
       "kind": "match-detail",
       "league": "351",
-      "id": "3451",
+      "id": "3543",
       "attempts": 0,
       "lastError": "",
       "readerRevision": "2296018acd027fb248938858117690328a78f518f177b4fd3f321e660f5db1de"
@@ -2400,5 +2416,5 @@
     }
   },
   "initialized": true,
-  "lastBlockAt": "2026-12-12T20:44:46.278330+00:00"
+  "lastBlockAt": "2026-12-12T21:11:02.978048+00:00"
 }

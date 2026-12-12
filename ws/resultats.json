@@ -1,7 +1,7 @@
 {
   "source": "WSE",
   "federation": "WS",
-  "capturedAt": "2026-12-12T20:37:16.587641+00:00",
+  "capturedAt": "2026-12-12T21:09:17.418885+00:00",
   "rows": [
     {
       "iso": "2026-11-26",
@@ -995,6 +995,38 @@
       "scoreUpdatedAt": "2026-12-12T20:37:16.587641+00:00",
       "homeFouls": 1,
       "awayFouls": 0
+    },
+    {
+      "iso": "2026-12-12",
+      "time": "20:30",
+      "home": "LA VENDENNE",
+      "away": "CE NOIA FREIXENET",
+      "competition": "Match details",
+      "leagueId": "351",
+      "matchId": "3447",
+      "round": "ROUND OF 16",
+      "officialDate": "2026-12-12",
+      "officialTime": "20:30",
+      "rawDate": "12/12/2026",
+      "rawTime": "20:30",
+      "dateProvisional": false,
+      "timeProvisional": false,
+      "scheduleConfirmed": true,
+      "scheduleIssue": null,
+      "homeScore": 2,
+      "awayScore": 0,
+      "actaUrl": "https://www.wse.sidgad.com/?liga=351&vista=calendar&partido=3447",
+      "status": "FINAL",
+      "videoUrl": "https://www.youtube.com/watch?v=3naiB_Ym8fE",
+      "homeLogo": "https://sidgad.cloud/worldskate/images//logos_clubes/71_1.png",
+      "awayLogo": "https://sidgad.cloud/worldskate/images//logos_clubes/52_1.png",
+      "venue": "",
+      "federation": "WS",
+      "videoFallbackUrl": "https://www.youtube.com/@WSERinkHockey/videos?view=2&sort=dd&live_view=502&shelf_id=2",
+      "scoreSource": "WSE",
+      "scoreUpdatedAt": "2026-12-12T21:09:17.418885+00:00",
+      "homeFouls": 9,
+      "awayFouls": 14
     }
   ],
   "capturedByLeague": {
