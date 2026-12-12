@@ -156,8 +156,24 @@ async def sidebar_ids(context, league, agenda):
         await page.close()
 
 
+def sidebar_score(item, fixture, observed_at):
+    """Preserve only explicit official live/final scores for a unique matched fixture."""
+    if not all(type(item.get(k)) is int and item[k] >= 0
+               for k in ("homeScore", "awayScore")):
+        return None
+    state = str(item.get("status", "")).strip().upper()
+    if state != "FINAL" and not LIVE.fullmatch(state):
+        return None
+    return dict(fixture, homeScore=item["homeScore"],
+                awayScore=item["awayScore"],
+                status="FINAL" if state == "FINAL" else "EN JOC",
+                scoreSource="WSE", scoreUpdatedAt=observed_at.isoformat())
+
+
 def recovery_targets(agenda, results, live, now):
-    done = {exact(r) for r in results + live if r.get("status") == "FINAL" and r.get("scoreSource") == "WSE"}
+    # A sidebar-only FINAL (especially without a match ID) cannot replace a
+    # validated final in resultats.json, so keep trying official recovery.
+    done = {exact(r) for r in results if r.get("status") == "FINAL" and r.get("scoreSource") == "WSE"}
     return {exact(r): r for r in agenda if kickoff(r)
             and timedelta(hours=3) <= now - kickoff(r) <= timedelta(days=2)
             and exact(r) not in done}
@@ -213,16 +229,17 @@ async def run(refresh=False, recovery=False):
                             if len(found)!=1 or sum(same(found[0],x) for x in agenda)!=1:
                                 continue
                             item=found[0]
-                            if not all(type(item.get(k)) is int and item[k]>=0 for k in ("homeScore","awayScore")):
-                                continue
-                            if not (LIVE.fullmatch(str(item.get("status","")).upper()) or item.get("status")=="EN JOC"):
-                                continue
                             if key in results or live.get(key,{}).get("status")=="FINAL":
                                 continue
                             if item.get("leagueId") and str(item["leagueId"])!=str(fixture["leagueId"]):
                                 continue
-                            live[key]=dict(fixture,homeScore=item["homeScore"],awayScore=item["awayScore"],status="EN JOC",scoreSource="WSE",scoreUpdatedAt=now.isoformat())
-                            counts["sidebar_scores"]+=1
+                            observation = sidebar_score(item, fixture, now)
+                            if observation is None:
+                                continue
+                            live[key] = observation
+                            counts["sidebar_scores"] += 1
+                            if observation["status"] == "FINAL":
+                                counts["sidebar_official_finals"] += 1
             except Exception as exc:
                 print("WS homepage scoreboard",type(exc).__name__,str(exc)[:180],flush=True)
                 try:
@@ -282,7 +299,8 @@ async def run(refresh=False, recovery=False):
                 counts["calendar_metadata_updated"] += 1
             ids = Counter(str(r.get("matchId") or "") for r in enriched)
             return [r for r in enriched if exact(r) in active and exact(r) not in results
-                    and live.get(exact(r), {}).get("status") != "FINAL"
+                    # A sidebar FINAL alone does not provide verified incidents,
+                    # a completed act or a persisted resultats.json final.
                     and str(r.get("matchId", "")).isdigit() and ids[str(r["matchId"])] == 1]
 
         async def match(fixture):
