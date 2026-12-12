@@ -511342,6 +511342,245 @@
         }
       },
       "statsRevision": 4
+    },
+    "4787|158025": {
+      "status": "verified",
+      "fingerprint": "[3,12,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4787&vista=calendar&partido=158025\"]",
+      "checkedAt": "2026-12-12T14:16:10.457857+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "3",
+            "away": "12"
+          },
+          "FALTES": {
+            "home": "5",
+            "away": "6"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "1"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 5,
+          "away": 6
+        },
+        "header": {
+          "competition": "INFANTIL PLATA 7",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ COL·LEGI SANT JOSEP",
+          "dateTime": "12/12/2026 - 13:45",
+          "round": "JORNADA 11",
+          "referee1": "SALVAT SABATÉ, JORDI"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "PLA CORBELLA, ELOI"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "ROMERO SANCHEZ, ARTURO"
+            }
+          ],
+          "away": [
+            {
+              "role": "Delegat",
+              "name": "FORGAS SERRA, DAVID"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "TUL JIMENEZ, ALEX"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "3-12",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4789|152908": {
+      "status": "verified",
+      "fingerprint": "[1,3,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=152908\"]",
+      "checkedAt": "2026-12-12T14:16:18.316987+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "1",
+            "away": "3"
+          },
+          "FALTES": {
+            "home": "6",
+            "away": "10"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 6,
+          "away": 10
+        },
+        "header": {
+          "competition": "ALEVÍ OR 9",
+          "season": "2026/2027",
+          "venue": "COMPLEX ESPORTIU DE LES COMES",
+          "dateTime": "12/12/2026 - 13:45",
+          "round": "JORNADA 12",
+          "referee1": "MILLANES CAMPOREALE, MARC"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "BUSQUETS FORTUNY, JORDI"
+            },
+            {
+              "role": "Delegat",
+              "name": "FONT, NURIA"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "PULIDO SEVILLA, TONI"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "NOGAREDA CARMONA, ROC"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "LOPEZ SANTIAGO, ALEX"
+            },
+            {
+              "role": "Delegat",
+              "name": "FRANCISCO RIBAS, MARTA"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "1-3",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4787|158020": {
+      "status": "verified",
+      "fingerprint": "[7,1,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4787&vista=calendar&partido=158020\"]",
+      "checkedAt": "2026-12-12T14:16:10.452075+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "7",
+            "away": "1"
+          },
+          "FALTES": {
+            "home": "9",
+            "away": "9"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 9,
+          "away": 9
+        },
+        "header": {
+          "competition": "INFANTIL PLATA 7",
+          "season": "2026/2027",
+          "venue": "ALCAÑIZ",
+          "dateTime": "12/12/2026 - 14:00",
+          "round": "JORNADA 11",
+          "referee1": "LECHA EXPOSITO, DANIEL"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "BENDICHO MILIAN, JAVIER"
+            },
+            {
+              "role": "Delegat",
+              "name": "RAMIA TORRES, CRISTINA"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "GIMENEZ GIL, ALONSO"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "ROLDAN PONCE, ANTONIO LUIS"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "LABERNIA CORDOBA, ADRIA"
+            },
+            {
+              "role": "Delegat",
+              "name": "SABAN GOMEZ, SONIA"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "FOLCH DIEZ, FRANCISCO MIGUEL"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "7-1",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
     }
   }
 }
