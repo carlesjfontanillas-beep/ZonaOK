@@ -9,13 +9,14 @@ def packet(rows):return {'source':'RFEP','rows':rows}
 d={n:packet([]) for n in ('agenda','resultats','directe','actes','incidencies','clubs','plantilles','jugadors-parcial','estadistiques')}
 d['agenda']=packet([f]+[{**f,'leagueId':lid,'competition':'League '+lid,'iso':'2026-12-20'} for lid in LEAGUES if lid!='3568'])
 d['clubs']=packet([{'leagueId':'3568','team':'TEAM A','teamId':'1','shortTeam':'AA'},{'leagueId':'3568','team':'TEAM B','teamId':'2','shortTeam':'BB'}])
-assert active_window(f,now)
-assert not active_window(f,now-timedelta(minutes=1))
+assert not active_window(f,now)
+assert not active_window(f,now+timedelta(minutes=14))
+assert active_window(f,now+timedelta(minutes=15))
 assert active_window(f,now+timedelta(minutes=209))
 assert not active_window(f,now+timedelta(minutes=210))
 assert not active_window({**f,'scheduleConfirmed':False},now)
 s=new_state({'deniedResponses':[{'status':403}]})
-plan('directe',d,s,now)
+plan('directe',d,s,now+timedelta(minutes=15))
 assert len(s['pending'])==1 and next_task(s) is None
 s['accessHold']=False
 assert next_task(s)[0]=='live:all'
