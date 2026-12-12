@@ -977,8 +977,14 @@ async def collect_base_calendar_fallback(ctx,diagnostic,primary_rows=()):
             data=await page.evaluate(JS_CALENDAR,lid)
             accepted,meta=verified_league_rows(lid,data['rows'],[])
             recovered=base_calendar_scores(targets[lid],accepted,rows)
-            if meta['verified']:
-                recovered.extend(calendar_schedule_changes(targets[lid],accepted,rows,now))
+            # A stable official ID permits a fixture-level schedule update even
+            # if unrelated rows lack IDs. For anonymous fixtures, require full
+            # calendar coverage or an unambiguous pair among ALL extracted rows.
+            if not meta['foreignRows'] and meta['seenLeagueIds']==[str(lid)]:
+                def pair_key(r, comp):
+                    return (fixture_team_key(r.get('home'),comp),fixture_team_key(r.get('away'),comp))
+                schedule_targets=[old for old in targets[lid] if old.get('matchId') or meta['verified'] or sum(pair_key(raw,old.get('competition'))==pair_key(old,old.get('competition')) for raw in data['rows'])==1]
+                recovered.extend(calendar_schedule_changes(schedule_targets,accepted,rows,now))
             reports[lid]={'status':meta['status'],'pending':len(targets[lid]),'officialRows':len(accepted),
                 'rawRows':len(data['rows']),'recovered':len(recovered),'explicitFinals':sum(r['status']=='FINAL' for r in recovered)}
             if not recovered:
