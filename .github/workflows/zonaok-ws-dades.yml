@@ -11,7 +11,7 @@ on:
         default: false
   push:
     branches: [main]
-    paths: ['.github/workflows/zonaok-ws-dades.yml','worldskate/initial_queue.py','worldskate/test_queue_fairness.py','worldskate/consolidate_finals.py','worldskate/consolidate_details.py','worldskate/official_report.py','worldskate/report_probe.py','worldskate/ws_incidents.py']
+    paths: ['.github/workflows/zonaok-ws-dades.yml','worldskate/initial_queue.py','worldskate/test_queue_fairness.py','worldskate/consolidate_finals.py','worldskate/consolidate_details.py','worldskate/official_report.py','worldskate/report_probe.py','worldskate/ws_incidents.py','worldskate/capture.py']
 permissions:
   contents: write
 concurrency:
