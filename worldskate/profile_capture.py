@@ -15,7 +15,7 @@ PROFILE = r"""() => {
  const t=s=>String(root.querySelector(s)?.textContent||'').trim();
  const img=s=>root.querySelector(s)?.getAttribute('src')||'';
  return {firstName:t('.sidgad-player-pila'),lastName:t('.sidgad-player-apellidos'),
- team:t('#sidgad-player-team-name'),teamLogo:img('#sidgad-player-team-logo'),
+ team:t('#sidgad-player-team-name'),teamHref:root.querySelector('#sidgad-player-team-name a[href]')?.href||'',teamLogo:img('#sidgad-player-team-logo'),
  photo:img('#sidgad-player-avatar'),nationality:t('#sidgad-player-nationality'),
  birth:t('#sidgad-player-birth'),age:t('#sidgad-player-age'),
  ready:!!root.querySelector('#sidgad-player-ficha')};
@@ -25,6 +25,11 @@ def normalize(data,league,player,team,expected_name,url):
     q=parse_qs(urlsplit(url).query)
     if q.get("jugador")!=[player] or q.get("liga")!=[league] or q.get("filtro")!=[team]:
         raise ValueError("Wrong official player context")
+    if data.get("teamHref"):
+        u=urlsplit(data["teamHref"])
+        team_q=parse_qs(u.query)
+        if u.scheme!="https" or u.hostname not in ("www.wse.sidgad.com","wse.sidgad.com") or team_q.get("equipo")!=[team] or team_q.get("liga")!=[league]:
+            raise ValueError("Wrong official team in profile")
     name=(data["firstName"]+" "+data["lastName"]).strip()
     from report_probe import name_key
     if not name or name_key(name)!=name_key(expected_name):
@@ -77,7 +82,7 @@ async def run(league,player,team,context=None):
     matches=[r for r in roster["rows"] if str(r.get("leagueId"))==league and str(r.get("playerId"))==player and str(r.get("teamId"))==team]
     if len(matches)!=1:
         raise ValueError("No unique verified roster identity")
-    url=official_url(league,"plantillas",filtro=team,jugador=player,s="41")
+    url=official_url(league,"estadisticas",filtro=team,jugador=player,s="41")
     if context is not None:
         return await _capture_in_context(context,league,player,team,matches,url)
     from playwright.async_api import async_playwright
