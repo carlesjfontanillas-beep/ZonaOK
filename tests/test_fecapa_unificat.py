@@ -377,4 +377,52 @@ class TestTerritorialCategoryNavigation(unittest.IsolatedAsyncioTestCase):
                          'unchanged_without_territorial_header')
         self.assertEqual(m.sidebar_capture({**after,'errors':['Temporada no verificada']}),([], 'unverified_or_empty'))
 
+
+class TestMissingOfficialIdentityRecovery(unittest.TestCase):
+    def setUp(self):
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+        self.now=datetime(2026,12,12,23,30,tzinfo=ZoneInfo('Europe/Madrid'))
+        self.old={**row(mid='',league='',home='SE LA SALLE BONANOVA B',away='CH MATARÓ B'),
+                  'iso':'2026-12-12','time':'12:30','competition':'BCN BENJAMÍ PLATA 3',
+                  'homeScore':1,'awayScore':3,'scoreSource':'En directe'}
+        self.known={**row(mid='155303',league='4811',home='SE LA SALLE BONANOVA B',away='MOLLET HC B'),
+                    'iso':'2026-10-24','time':'10:00','competition':'BCN BENJAMÍ PLATA 3',
+                    'homeScore':4,'awayScore':9}
+        self.official={**self.old,'leagueId':'4811','matchId':'155327',
+                       'homeScore':1,'awayScore':3}
+
+    def test_scored_fixture_with_missing_id_is_recovered_by_hourly_target(self):
+        self.assertEqual(m.base_calendar_targets([self.known,self.old],self.now,days=1,all_categories=True),{})
+        got=m.base_calendar_targets([self.known,self.old],self.now,days=1,all_categories=True,
+                                    include_scored_identity=True)
+        self.assertEqual(got,{'4811':[self.old]})
+
+    def test_identity_only_keeps_existing_result_and_provides_exact_acta_link(self):
+        found=m.base_calendar_identities([self.old],[self.official],[self.old,self.known])
+        self.assertEqual(len(found),1)
+        self.assertTrue(found[0]['calendarIdentityOnly'])
+        self.assertIsNone(found[0]['homeScore'])
+        prev={'schema':'zonaok-partits-total-v1','season':'2026/2027',
+              'matches':[self.old,self.known],'sources':{}}
+        got,diag=m.merge_unified(packet('directe',found,at='2026-12-12T22:30:00Z'),prev,'directe')
+        updated=next(x for x in got['matches'] if x['home']=='SE LA SALLE BONANOVA B' and x['away']=='CH MATARÓ B')
+        self.assertEqual((updated['leagueId'],updated['matchId']),('4811','155327'))
+        self.assertEqual((updated['homeScore'],updated['awayScore']),(1,3))
+        self.assertEqual(updated['scoreSource'],'En directe')
+        self.assertEqual(updated['actaUrl'],m.make_match_url('4811','155327'))
+        self.assertEqual(diag['updated'],1)
+
+    def test_no_id_attached_when_calendar_or_catalog_is_ambiguous(self):
+        self.assertEqual(m.base_calendar_identities([self.old],[self.official,self.official],[self.old]),[])
+        self.assertEqual(m.base_calendar_identities([self.old],[self.official],[self.old,dict(self.old)]),[])
+        conflicting={**self.known,'leagueId':'4811','matchId':'155327'}
+        self.assertEqual(m.base_calendar_identities([self.old],[self.official],[self.old,conflicting]),[])
+
+    def test_identity_only_never_overwrites_existing_verified_id(self):
+        old={**self.old,'leagueId':'4811','matchId':'155320',
+             'actaState':'available','actaUrl':m.make_match_url('4811','155320')}
+        self.assertEqual(m.base_calendar_identities([old],[self.official],[old]),[])
+
+
 if __name__=='__main__':unittest.main()
