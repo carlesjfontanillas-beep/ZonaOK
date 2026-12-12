@@ -1,7 +1,7 @@
 {
   "source": "WSE",
   "federation": "WS",
-  "capturedAt": "2026-12-12T22:28:59.191149+00:00",
+  "capturedAt": "2026-12-12T22:36:57.786694+00:00",
   "rows": [
     {
       "iso": "2026-12-12",
@@ -106,7 +106,7 @@
       "away": "ORKLA BIGUES I RIELLS",
       "competition": "",
       "leagueId": "342",
-      "matchId": "",
+      "matchId": "3540",
       "round": "",
       "officialDate": "2026-12-12",
       "officialTime": "21:00",
@@ -118,8 +118,8 @@
       "scheduleIssue": null,
       "homeScore": 5,
       "awayScore": 4,
-      "actaUrl": "",
-      "status": "EN JOC",
+      "actaUrl": "https://www.wse.sidgad.com/?liga=342&vista=calendar&partido=3540",
+      "status": "FINAL",
       "videoUrl": "https://www.youtube.com/watch?v=YGezsiHRMqY",
       "homeLogo": "https://sidgad.cloud/worldskate/images//logos_clubes/5_2.png",
       "awayLogo": "https://sidgad.cloud/worldskate/images//logos_clubes/169.png",
@@ -127,7 +127,9 @@
       "federation": "WS",
       "videoFallbackUrl": "https://www.youtube.com/@WSERinkHockey/videos?view=2&sort=dd&live_view=502&shelf_id=2",
       "scoreSource": "WSE",
-      "scoreUpdatedAt": "2026-12-12T22:28:59.191149+00:00"
+      "scoreUpdatedAt": "2026-12-12T22:37:08.286263+00:00",
+      "homeFouls": 10,
+      "awayFouls": 6
     }
   ]
 }
