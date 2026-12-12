@@ -228,12 +228,31 @@ def nocturn_worker_active(now):
                for run in history)
 
 
+LANE_ERRORS = (OSError, ValueError, KeyError, TypeError, ImportError, subprocess.SubprocessError)
+
+
+def safe_phase(sport, now):
+    try:
+        return sport_phase(sport, now)
+    except LANE_ERRORS as error:
+        print(f"::warning::{sport}: fase no verificable: {error}", flush=True)
+        return "unknown"
+
+
+def safe_window(sport, now):
+    try:
+        return sport_window(sport, now)
+    except LANE_ERRORS as error:
+        print(f"::warning::{sport}: finestra no verificable: {error}", flush=True)
+        return False
+
+
 def clock(slot, now):
     """Independent GitHub clock; maintenance/preparation never access federations."""
-    phases = {sport: sport_phase(sport, now) for sport in ("hc", "he", "ws")}
+    phases = {sport: safe_phase(sport, now) for sport in ("hc", "he", "ws")}
     windows = {}
     for sport, phase in phases.items():
-        windows[sport] = phase == "live" and sport_window(sport, now)
+        windows[sport] = phase == "live" and safe_window(sport, now)
         if phase != slot:
             continue
         if slot != "live":
@@ -254,8 +273,15 @@ def clock(slot, now):
         print("Bloc nocturn encara actiu; es recupera el torn al següent control", flush=True)
         return
     report_freshness(windows, now)
+    errors = []
     for name in stale_targets(windows, now):
-        launch(name)
+        try:
+            launch(name)
+        except LANE_ERRORS as error:
+            errors.append(f"{name}: {error}")
+            print(f"::error::{name}: {error}", flush=True)
+    if errors:
+        raise RuntimeError("; ".join(errors))
 
 
 def report_freshness(windows, now):
@@ -432,12 +458,12 @@ def heartbeat():
     Stop outside the match window; allow one queued successor.
     """
     now = datetime.now(timezone.utc)
-    if not any(sport_window(sport, now) for sport in ("hc", "he")) and not ws_window(now):
+    if not any(safe_window(sport, now) for sport in ("hc", "he", "ws")):
         print("Finestra tancada: el cicle no es reencadena", flush=True)
         return
     time.sleep(120)
     now = datetime.now(timezone.utc)
-    if not any(sport_window(sport, now) for sport in ("hc", "he")) and not ws_window(now):
+    if not any(safe_window(sport, now) for sport in ("hc", "he", "ws")):
         return
     current = os.environ.get("GITHUB_RUN_ID")
     if not current:
@@ -494,7 +520,7 @@ def main():
     # Push consumes only already validated published data and the agenda.
     # An RFEP capture hold must not suppress existing eligible notifications.
     windows["ws"] = ws_window(now)
-    windows["push"] = not args.imports_only and (windows["hc"] or sport_phase("he", now) == "live" or windows["ws"])
+    windows["push"] = not args.imports_only and (windows["hc"] or safe_phase("he", now) == "live" or windows["ws"])
     windows["hc_data"] = False
     windows["he_data"] = False
     if not Path(".github/zonaok-directe-only").exists():
