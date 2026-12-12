@@ -1,7 +1,7 @@
 {
   "source": "WSE",
   "federation": "WS",
-  "capturedAt": "2026-12-12T19:31:54.109955+00:00",
+  "capturedAt": "2026-12-12T19:43:56.209483+00:00",
   "rows": [
     {
       "iso": "2026-11-26",
@@ -835,6 +835,38 @@
       "scoreUpdatedAt": "2026-12-12T19:31:54.109955+00:00",
       "homeFouls": 11,
       "awayFouls": 10
+    },
+    {
+      "iso": "2026-12-12",
+      "time": "19:00",
+      "home": "CP VILA-SANA",
+      "away": "CP ESNECA FRAGA",
+      "competition": "",
+      "leagueId": "342",
+      "matchId": "3536",
+      "round": "",
+      "officialDate": "2026-12-12",
+      "officialTime": "19:00",
+      "rawDate": "12/12/2026",
+      "rawTime": "19:00",
+      "dateProvisional": false,
+      "timeProvisional": false,
+      "scheduleConfirmed": true,
+      "scheduleIssue": null,
+      "homeScore": 4,
+      "awayScore": 2,
+      "actaUrl": "https://www.wse.sidgad.com/?liga=342&vista=calendar&partido=3536",
+      "status": "FINAL",
+      "videoUrl": "https://www.youtube.com/watch?v=oGYuk3g653M",
+      "homeLogo": "https://sidgad.cloud/worldskate/images//logos_clubes/89_1.png",
+      "awayLogo": "https://sidgad.cloud/worldskate/images//logos_clubes/102.png",
+      "venue": "",
+      "federation": "WS",
+      "videoFallbackUrl": "https://www.youtube.com/@WSERinkHockey/videos?view=2&sort=dd&live_view=502&shelf_id=2",
+      "scoreSource": "WSE",
+      "scoreUpdatedAt": "2026-12-12T19:43:56.209483+00:00",
+      "homeFouls": 9,
+      "awayFouls": 11
     }
   ],
   "capturedByLeague": {

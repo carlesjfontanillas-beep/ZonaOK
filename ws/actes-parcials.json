@@ -1,7 +1,7 @@
 {
   "source": "WSE",
   "federation": "WS",
-  "capturedAt": "2026-12-12T18:32:31.897733+00:00",
+  "capturedAt": "2026-12-12T19:53:20.136366+00:00",
   "rows": [
     {
       "leagueId": "339",
@@ -12082,6 +12082,530 @@
           "name": "FEDERICO PEDRONI",
           "side": "away",
           "teamName": "HOCKEY SARZANA",
+          "captainBadge": true
+        }
+      ]
+    },
+    {
+      "leagueId": "351",
+      "matchId": "3444",
+      "source": "WSE",
+      "federation": "WS",
+      "capturedAt": "2026-12-12T19:53:20.136366+00:00",
+      "url": "https://www.wse.sidgad.com/?liga=351&vista=calendar&partido=3444",
+      "status": "partial",
+      "kind": "official-match-summary",
+      "home": "JUVENTUDE PACENSE DES COMPAG",
+      "away": "UD OLIVEIRENSE SIMOLDES",
+      "homeScore": 4,
+      "awayScore": 4,
+      "players": [
+        {
+          "shirtNumber": 1,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "1",
+            "P": "P",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "goalkeeper",
+          "playerId": "7291",
+          "name": "ALVARO SHEHDA",
+          "side": "home",
+          "teamName": "JUVENTUDE PACENSE DES COMPAG",
+          "captainBadge": true
+        },
+        {
+          "shirtNumber": 10,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "10",
+            "P": "P",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "goalkeeper",
+          "playerId": "7362",
+          "name": "GABRIEL COSTA",
+          "side": "home",
+          "teamName": "JUVENTUDE PACENSE DES COMPAG",
+          "captainBadge": true
+        },
+        {
+          "shirtNumber": 5,
+          "stats": {
+            "goals": 1
+          },
+          "rawFields": {
+            "Núm.": "5",
+            "P": "",
+            "5i": "",
+            "G": "1",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "711",
+          "name": "JOSÉ MIGUEL GONÇALVES",
+          "side": "home",
+          "teamName": "JUVENTUDE PACENSE DES COMPAG",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 7,
+          "stats": {
+            "goals": 1,
+            "assists": 1
+          },
+          "rawFields": {
+            "Núm.": "7",
+            "P": "",
+            "5i": "",
+            "G": "1",
+            "As": "1",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "7363",
+          "name": "FILIPE FLORIDO",
+          "side": "home",
+          "teamName": "JUVENTUDE PACENSE DES COMPAG",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 9,
+          "stats": {
+            "goals": 1
+          },
+          "rawFields": {
+            "Núm.": "9",
+            "P": "",
+            "5i": "",
+            "G": "1",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "7364",
+          "name": "NUNO PEREIRA",
+          "side": "home",
+          "teamName": "JUVENTUDE PACENSE DES COMPAG",
+          "captainBadge": true
+        },
+        {
+          "shirtNumber": 55,
+          "stats": {
+            "assists": 1
+          },
+          "rawFields": {
+            "Núm.": "55",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "1",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "7367",
+          "name": "JOSE CANCELA",
+          "side": "home",
+          "teamName": "JUVENTUDE PACENSE DES COMPAG",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 57,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "57",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "2826",
+          "name": "EZEQUIEL FUNES",
+          "side": "home",
+          "teamName": "JUVENTUDE PACENSE DES COMPAG",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 74,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "74",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "7368",
+          "name": "JOAO RAMALHO GUIMARAES",
+          "side": "home",
+          "teamName": "JUVENTUDE PACENSE DES COMPAG",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 77,
+          "stats": {
+            "goals": 1,
+            "blueCards": 1,
+            "redCards": 1
+          },
+          "rawFields": {
+            "Núm.": "77",
+            "P": "",
+            "5i": "",
+            "G": "1",
+            "As": "",
+            "PEN": "1/1",
+            "FD": "0/1",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "1",
+            "TR": "1"
+          },
+          "position": "field",
+          "playerId": "367",
+          "name": "FRANCO FERRUCCIO SERFATY",
+          "side": "home",
+          "teamName": "JUVENTUDE PACENSE DES COMPAG",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 78,
+          "stats": {
+            "assists": 1
+          },
+          "rawFields": {
+            "Núm.": "78",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "1",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "2415",
+          "name": "DIOGO ABREU",
+          "side": "home",
+          "teamName": "JUVENTUDE PACENSE DES COMPAG",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 47,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "47",
+            "P": "P",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "goalkeeper",
+          "playerId": "2917",
+          "name": "FRANCISCO FERNANDES",
+          "side": "away",
+          "teamName": "UD OLIVEIRENSE SIMOLDES",
+          "captainBadge": true
+        },
+        {
+          "shirtNumber": 3,
+          "stats": {
+            "goals": 2,
+            "blueCards": 1
+          },
+          "rawFields": {
+            "Núm.": "3",
+            "P": "",
+            "5i": "",
+            "G": "2",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "1",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "224",
+          "name": "BRUNO DI BENEDETTO",
+          "side": "away",
+          "teamName": "UD OLIVEIRENSE SIMOLDES",
+          "captainBadge": true
+        },
+        {
+          "shirtNumber": 17,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "17",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "4752",
+          "name": "TOMÁS ALMEIDA",
+          "side": "away",
+          "teamName": "UD OLIVEIRENSE SIMOLDES",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 22,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "22",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "7297",
+          "name": "NANU CASTRO ALBARRACIN",
+          "side": "away",
+          "teamName": "UD OLIVEIRENSE SIMOLDES",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 24,
+          "stats": {
+            "goals": 1,
+            "assists": 1
+          },
+          "rawFields": {
+            "Núm.": "24",
+            "P": "",
+            "5i": "",
+            "G": "1",
+            "As": "1",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "2313",
+          "name": "JOAO ALMEIDA",
+          "side": "away",
+          "teamName": "UD OLIVEIRENSE SIMOLDES",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 44,
+          "stats": {
+            "goals": 1,
+            "blueCards": 1
+          },
+          "rawFields": {
+            "Núm.": "44",
+            "P": "",
+            "5i": "",
+            "G": "1",
+            "As": "",
+            "PEN": "",
+            "FD": "1/2",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "1",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "2268",
+          "name": "JOAO SOUTO",
+          "side": "away",
+          "teamName": "UD OLIVEIRENSE SIMOLDES",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 55,
+          "stats": {
+            "assists": 1
+          },
+          "rawFields": {
+            "Núm.": "55",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "1",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "2474",
+          "name": "JOAN GALBAS",
+          "side": "away",
+          "teamName": "UD OLIVEIRENSE SIMOLDES",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 77,
+          "stats": {
+            "assists": 1
+          },
+          "rawFields": {
+            "Núm.": "77",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "1",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "6578",
+          "name": "MARC ROUZÉ",
+          "side": "away",
+          "teamName": "UD OLIVEIRENSE SIMOLDES",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 84,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "84",
+            "P": "",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "field",
+          "playerId": "8202",
+          "name": "PEDRO BATISTA",
+          "side": "away",
+          "teamName": "UD OLIVEIRENSE SIMOLDES",
+          "captainBadge": false
+        },
+        {
+          "shirtNumber": 12,
+          "stats": {},
+          "rawFields": {
+            "Núm.": "12",
+            "P": "P",
+            "5i": "",
+            "G": "",
+            "As": "",
+            "PEN": "",
+            "FD": "",
+            "F→": "",
+            "F←": "",
+            "TA": "",
+            "TB": "",
+            "TR": ""
+          },
+          "position": "goalkeeper",
+          "playerId": "3810",
+          "name": "BERNARDO MENDES",
+          "side": "away",
+          "teamName": "UD OLIVEIRENSE SIMOLDES",
           "captainBadge": true
         }
       ]
