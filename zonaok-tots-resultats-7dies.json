@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-12T20:46:06Z",
+  "publishedAt": "2026-12-12T20:53:23Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "resultats-7dies",
   "agendaCount": 12249,
@@ -14333,6 +14333,36 @@
       "lastDirecteAt": "2026-12-12T20:13:31Z",
       "actaCheckedAt": "2026-12-12T20:16:03.196132+00:00",
       "actaState": "available"
+    },
+    {
+      "iso": "2026-12-12",
+      "time": "19:45",
+      "competition": "INFANTIL OR 3",
+      "home": "FENIE ENERGIA CERDANYOLA CCH A",
+      "away": "CP BLANES A",
+      "venue": "PISTA LA BOINA CERDANYOLA",
+      "homeLogo": "",
+      "awayLogo": "",
+      "matchId": "",
+      "leagueId": "",
+      "actaUrl": "",
+      "status": "FINAL",
+      "round": "",
+      "homeScore": 1,
+      "awayScore": 2,
+      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "scoreUpdatedAt": "2026-12-12T20:53:22Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-12T20:53:22Z",
+      "lastAgendaAt": "2026-11-28T09:15:45Z",
+      "agendaScheduleChange": {
+        "previousIso": "2026-12-12",
+        "previousTime": "17:45",
+        "capturedAt": "2026-11-28T09:15:45Z",
+        "proof": "unique-season-pair"
+      },
+      "finalDetectedAt": "2026-12-12T20:53:22Z",
+      "lastDirecteAt": "2026-12-12T20:53:22Z"
     },
     {
       "iso": "2026-12-12",
