@@ -137,7 +137,7 @@
 </main>
 
 <script type="module">
-  import { pushStatus, enablePush, testPush, disablePush, syncPushPreferences, restorePushPreferences } from './zonaok-push-client.js?v=20261125-serverprefs1';
+  import { pushStatus, enablePush, testPush, disablePush, syncPushPreferences, restorePushPreferences } from './zonaok-push-client.js?v=20261213-prefs-safe2';
   const config = {
     api: 'https://zonaok-push.carles-j-fontanillas.workers.dev',
     publicKey: 'BOCyjlpx0e7o6RNcjowDmf5ceBwoO4shUh0JcmIYxCruRzauTVwMOhANs8puiJ0YaW50_gxUMbqynarl71YyT5s'
@@ -148,16 +148,20 @@
   const test = root.querySelector('[data-push-test]');
   const disable = root.querySelector('[data-push-disable]');
   const prefKey = 'ZONAOK_PUSH_PREFS_V1';
+  const backupKey = 'ZONAOK_PUSH_PREFS_BACKUP_V1';
   function validPreferences(value) {
     return value && Array.isArray(value.events) && Array.isArray(value.targets) &&
       value.events.every(v => ['start','goal','card','directFoul','finish','scheduleChange'].includes(v)) &&
       value.targets.every(v => typeof v === 'string');
   }
   function readLocal() {
-    try {
-      const value = JSON.parse(localStorage.getItem(prefKey) || 'null');
-      return validPreferences(value) ? value : null;
-    } catch (_) { return null; }
+    for (const key of [prefKey, backupKey]) {
+      try {
+        const value = JSON.parse(localStorage.getItem(key) || 'null');
+        if (validPreferences(value)) return value;
+      } catch (_) {}
+    }
+    return null;
   }
   let latest = readLocal();
   function preferences(value = latest) {
@@ -182,6 +186,9 @@
     latest = value;
     let stored = true;
     try { localStorage.setItem(prefKey, JSON.stringify(value)); } catch (_) { stored = false; }
+    // Keep an independent last-known-good local copy; never store defaults
+    // just because the page was opened or recovery failed.
+    try { localStorage.setItem(backupKey, JSON.stringify(value)); } catch (_) {}
     if (show) window.dispatchEvent(new CustomEvent('zonaok:push-preferences-restored', {detail:value}));
     return stored;
   }
@@ -286,7 +293,7 @@
   enable.addEventListener('click', () => {
     if (restoringPreferences) { render('Recuperant les preferències d’aquest dispositiu.'); return; }
     void run(enable, async () => {
-      await enablePush(config, latest ? preferences() : undefined);
+      await enablePush(config, latest ? preferences() : undefined, Boolean(latest?.pendingSync));
       await restorePreferences();
     }, 'Dispositiu activat. Comprova la recepció amb la notificació de prova.');
   });
