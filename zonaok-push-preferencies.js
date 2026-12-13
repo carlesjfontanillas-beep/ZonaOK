@@ -10,7 +10,9 @@
   const host = root.querySelector('[data-push-targets]');
   function read(key) { try { return JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch (_) { return {}; } }
   function defaults() {
-    const p = read(key);
+    const primary = read(key);
+    const p = Array.isArray(primary.events) && Array.isArray(primary.targets)
+      ? primary : read('ZONAOK_PUSH_PREFS_BACKUP_V1');
     return {events: Array.isArray(p.events) ? p.events.filter(v => events.includes(v)) : ['start','finish'],
       targets: Array.isArray(p.targets) ? p.targets.filter(v => typeof v === 'string') : []};
   }
