@@ -40,7 +40,10 @@ def merge(base, captured, current, *, master=False, key=""):
                     else:
                         raise Conflict("concurrent change in corrected acta")
                 continue  # Other master fields remain add-only.
-            value = merge(b, a, c, master=master, key=k)
+            try:
+                value = merge(b, a, c, master=master, key=k)
+            except Conflict as exc:
+                raise Conflict(f"{k}: {exc}") from exc
             if value is MISSING:
                 result.pop(k, None)
             else:
@@ -63,7 +66,7 @@ def merge(base, captured, current, *, master=False, key=""):
         if all(re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|\+00:00)", v) for v in (captured, current)):
             from datetime import datetime
             return (min if key == "firstSeenAt" else max)((captured, current), key=lambda v: datetime.fromisoformat(v.replace("Z", "+00:00")))
-    raise Conflict("overlapping edits in captured data")
+    raise Conflict("overlapping edits in captured data" + (f" ({key})" if key else ""))
 
 def merge_acta_snapshot(old, new, latest):
     """Allow concurrent checks of identical evidence; never blend different statistics."""
