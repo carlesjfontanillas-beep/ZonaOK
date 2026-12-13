@@ -524973,14 +524973,14 @@
     },
     "4824|162753": {
       "status": "verified",
-      "fingerprint": "[2,0,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4824&vista=calendar&partido=162753\"]",
-      "checkedAt": "2026-12-13T09:24:05.735405+00:00",
+      "fingerprint": "[4,0,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4824&vista=calendar&partido=162753\"]",
+      "checkedAt": "2026-12-13T13:33:58.555632+00:00",
       "statsAttemptRevision": 4,
       "details": {
         "source": "FECAPA",
         "teamStats": {
           "GOLS": {
-            "home": "2",
+            "home": "4",
             "away": "0"
           },
           "FALTES": {
@@ -525033,7 +525033,7 @@
         "periods": [
           {
             "period": "TOTAL",
-            "score": "2-0",
+            "score": "4-0",
             "fouls": "0-0"
           }
         ],
@@ -525784,6 +525784,390 @@
           {
             "period": "TOTAL",
             "score": "10-0",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4781|154217": {
+      "status": "verified",
+      "fingerprint": "[4,6,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=154217\"]",
+      "checkedAt": "2026-12-13T13:37:15.079663+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "4",
+            "away": "6"
+          },
+          "FALTES": {
+            "home": "13",
+            "away": "13"
+          },
+          "TARGETES BLAVES": {
+            "home": "1",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 13,
+          "away": 13
+        },
+        "header": {
+          "competition": "3ª CATALANA GRUP F",
+          "season": "2026/2027",
+          "venue": "PAVELLO ESPORTIU CP VIC",
+          "dateTime": "13/12/2026 - 12:00",
+          "round": "JORNADA 10",
+          "referee1": "RIVERO ALONSO, NATAN"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "RUEDA DIAZ, SERGI"
+            },
+            {
+              "role": "Delegat",
+              "name": "BALASCH SANUY, MÒNICA"
+            }
+          ],
+          "away": [
+            {
+              "role": "Delegat",
+              "name": "MARTINEZ MARTINEZ, ALVARO"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "4-6",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4774|146415": {
+      "status": "verified",
+      "fingerprint": "[1,3,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4774&vista=calendar&partido=146415\"]",
+      "checkedAt": "2026-12-13T13:34:33.694857+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "1",
+            "away": "3"
+          },
+          "FALTES": {
+            "home": "7",
+            "away": "9"
+          },
+          "TARGETES BLAVES": {
+            "home": "1",
+            "away": "1"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 7,
+          "away": 9
+        },
+        "header": {
+          "competition": "NACIONAL CATALANA MASCULINA",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ ESPORTIU MUNICIPAL ST CUGAT",
+          "dateTime": "13/12/2026 - 12:00",
+          "round": "JORNADA 12",
+          "referee1": "PEREZ CLARAMUNT, ORIOL",
+          "referee2": "RAMON FUENTES, ERIC"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "GONZALEZ RAFEGAS, OSCAR"
+            },
+            {
+              "role": "Delegat",
+              "name": "ARRABAL RODRIGUEZ, TONI"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "FREIXEDES VALVERDE, CARLES"
+            },
+            {
+              "role": "2n entrenador",
+              "name": "HILL PLANAS, LLUIS"
+            },
+            {
+              "role": "Delegat",
+              "name": "VALLÈS ESTEVE, TON"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "MARTINEZ BERNUS, JOAN"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "1",
+            "score": "0-2",
+            "fouls": "2-3"
+          },
+          {
+            "period": "2",
+            "score": "1-1",
+            "fouls": "5-6"
+          },
+          {
+            "period": "TOTAL",
+            "score": "1-3",
+            "fouls": "7-9"
+          }
+        ],
+        "officialFouls": {
+          "home": 7,
+          "away": 9
+        }
+      },
+      "statsRevision": 4
+    },
+    "4779|148214": {
+      "status": "verified",
+      "fingerprint": "[5,3,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148214\"]",
+      "checkedAt": "2026-12-13T13:35:53.980535+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "5",
+            "away": "3"
+          },
+          "FALTES": {
+            "home": "0",
+            "away": "0"
+          },
+          "TARGETES BLAVES": {
+            "home": "1",
+            "away": "2"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 0,
+          "away": 0
+        },
+        "header": {
+          "competition": "2ª CATALANA GRUP C",
+          "season": "2026/2027",
+          "venue": "CN REUS PLOMS",
+          "dateTime": "13/12/2026 - 12:00",
+          "round": "JORNADA 10",
+          "referee1": "LOPEZ EXPOSITO, ALBERTO"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "PUJOL LLORENS, MIQUEL"
+            },
+            {
+              "role": "Delegat",
+              "name": "MOLERO LABRADOR, SARAY"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "PEREIRA GOMES, LUIS MIGUEL"
+            },
+            {
+              "role": "Delegat",
+              "name": "CARRASCAL GUILLEN, OLGA"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "MARSIÑACH BORRAS, MARC"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "5-3",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4778|147665": {
+      "status": "verified",
+      "fingerprint": "[8,2,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4778&vista=calendar&partido=147665\"]",
+      "checkedAt": "2026-12-13T13:35:18.952527+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "8",
+            "away": "2"
+          },
+          "FALTES": {
+            "home": "6",
+            "away": "8"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 6,
+          "away": 8
+        },
+        "header": {
+          "competition": "1ª CATALANA FEMENINA GRUP B",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ CAN BADELL",
+          "dateTime": "13/12/2026 - 12:30",
+          "round": "JORNADA 10",
+          "referee1": "MUÑOZ CAMPS, DIDAC"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "NAVARRO JOSE, IVAN"
+            },
+            {
+              "role": "Delegat",
+              "name": "MONSERRAT PERICAS, NEUS"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "MARTÍNEZ FRANSOY, GENÍS"
+            },
+            {
+              "role": "Delegat",
+              "name": "ALONSO MARQUEZ, JOSE LUIS"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "8-2",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4780|155157": {
+      "status": "verified",
+      "fingerprint": "[1,4,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4780&vista=calendar&partido=155157\"]",
+      "checkedAt": "2026-12-13T13:36:39.924525+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "1",
+            "away": "4"
+          },
+          "FALTES": {
+            "home": "7",
+            "away": "4"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 7,
+          "away": 4
+        },
+        "header": {
+          "competition": "2ª CATALANA FEMENINA GRUP B",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ MUNICIPAL PUJOLET",
+          "dateTime": "13/12/2026 - 12:30",
+          "round": "JORNADA 10",
+          "referee1": "CASTAÑO RUBIO, NIL"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "ROSSINYOL ARMENGOU, ADRIA"
+            },
+            {
+              "role": "Delegat",
+              "name": "MORA IBÁÑEZ, NOEMÍ"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "FIGUEROLA MARTÍNEZ, MARCEL"
+            },
+            {
+              "role": "Delegat",
+              "name": "MONTURIOL BALAGUER, JOSEP"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "1-4",
             "fouls": "0-0"
           }
         ],
