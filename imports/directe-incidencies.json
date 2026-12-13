@@ -1,9 +1,9 @@
 {
   "new": 0,
-  "updated": 8,
+  "updated": 13,
   "unmatched": 3,
   "ambiguousOrInvalid": 0,
-  "unchanged": 64,
+  "unchanged": 60,
   "unmatchedDetails": [
     {
       "reason": "no_unique_fixture",
@@ -13,7 +13,7 @@
         "competition": "OK LIGA MASCULINA",
         "home": "BAR",
         "away": "CPV",
-        "homeScore": 4,
+        "homeScore": 6,
         "awayScore": 0,
         "homeLogo": "",
         "awayLogo": "",
@@ -141,7 +141,7 @@
         "home": "ESP",
         "away": "CHP",
         "homeScore": 3,
-        "awayScore": 2,
+        "awayScore": 3,
         "homeLogo": "",
         "awayLogo": "",
         "leagueId": "",
@@ -515,6 +515,6 @@
   ],
   "stateRegistered": 0,
   "stateRegistrationDetails": [],
-  "legacyActes": 7001,
-  "resultsLast7Days": 517
+  "legacyActes": 7006,
+  "resultsLast7Days": 519
 }
