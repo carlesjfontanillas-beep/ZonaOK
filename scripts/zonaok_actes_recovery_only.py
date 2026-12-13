@@ -347,7 +347,9 @@ async def acts(doc,root,control):
     periodic_keys={k for k,_ in periodic}
     review_keys={k for k in rows if needs_review(byid[k],matches.get(k,{})) and byid[k].get("actaState")=="available"}
     work=list({k:r for k,r in pending+audit_pending+periodic+[(k,rows[k]) for k in review_keys]}.items())
-    if WINDOW_NAME=="live":work=[(k,r) for k,r in work if byid[k].get("actaState")!="available" or k in review_keys or k in periodic_keys]
+    # Availability is not completeness: retain unverified and field-gap
+    # candidates even if an earlier import already exposed the acta link.
+    # The existing retry policy and bounded plan still govern all candidates.
     from zonaok_live_finals import live_acta_priority,acta_retry_due,acta_retry_record
     retries=control.setdefault("actaRetries",{})
     deferred=[k for k,r in work if not acta_retry_due(retries.get(k,{}),clock)]
