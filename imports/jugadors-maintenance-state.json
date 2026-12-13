@@ -229,7 +229,7 @@
       "checkedAt": "2026-11-27T05:41:08.660329+00:00"
     }
   },
-  "blockCursor": 1,
+  "blockCursor": 2,
   "matches": {
     "4782|151057": {
       "status": "pending",
@@ -524886,6 +524886,90 @@
       "statsAttemptRevision": 4,
       "partial": false,
       "incompleteReason": "summary_empty"
+    },
+    "4774|146403": {
+      "status": "verified",
+      "fingerprint": "[2,6,\"final\",null,\"https://www.hoqueipatins.fecapa.cat/?liga=4774&vista=calendar&partido=146403\"]",
+      "checkedAt": "2026-12-13T01:14:30.865252+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "2",
+            "away": "6"
+          },
+          "FALTES": {
+            "home": "11",
+            "away": "9"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 11,
+          "away": 9
+        },
+        "header": {
+          "competition": "NACIONAL CATALANA MASCULINA",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ MUNICIPAL PALAU 2",
+          "dateTime": "10/12/2026 - 21:45",
+          "round": "JORNADA 10",
+          "referee1": "GARRIGA MAS, ORIOL",
+          "referee2": "REVERTER GARCIA, JORDI"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "MONTEJO BORRÀS, FRANCESC XAVIER"
+            },
+            {
+              "role": "Delegat",
+              "name": "TALLADA GINÉS, MANEL"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "CARRILLO ROCA, CARLES"
+            },
+            {
+              "role": "Delegat",
+              "name": "HOMET SELLES, JAUME"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "1",
+            "score": "2-1",
+            "fouls": "3-6"
+          },
+          {
+            "period": "2",
+            "score": "0-5",
+            "fouls": "8-3"
+          },
+          {
+            "period": "TOTAL",
+            "score": "2-6",
+            "fouls": "11-9"
+          }
+        ],
+        "officialFouls": {
+          "home": 11,
+          "away": 9
+        }
+      },
+      "statsRevision": 4
     }
   }
 }
