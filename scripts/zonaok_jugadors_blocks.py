@@ -121,8 +121,16 @@ async def run_matches(master,state,plan,deadline,report,workers=1):
                                 or result["officialMatched"]!=len(summary)
                                 or len(official)!=len(summary) or result["conflicts"]):
                             error="incomplete_or_changed_roster"
-                            # Never retain an ambiguous or incomplete refreshed acta
-                            # as though it were a complete replacement.
+                            # Restore safe partial recovery: add uniquely matched
+                            # appearances, but never overwrite an existing row
+                            # or mark the incomplete capture as verified.
+                            if (result["stored"] and not result["conflicts"]
+                                    and result["officialMatched"] == result["stored"]):
+                                verify_master(candidate)
+                                for pid, player in candidate["players"].items():
+                                    master["players"].setdefault(pid, player)
+                                for appearance_key, appearance in candidate["matchAppearances"].items():
+                                    master["matchAppearances"].setdefault(appearance_key, appearance)
                         else:
                             try:
                                 verify_master(candidate)
