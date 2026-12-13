@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-13T10:36:19Z",
+  "publishedAt": "2026-12-13T10:43:12Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "resultats-7dies",
   "agendaCount": 12248,
@@ -11052,9 +11052,9 @@
       "venue": "PAVELLÓ FONS DE LES CREUS",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "156302",
+      "leagueId": "4814",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4814&vista=calendar&partido=156302",
       "status": "FINAL",
       "round": "",
       "homeScore": 4,
@@ -11064,8 +11064,9 @@
       "scoreSource": "En directe",
       "directeUpdatedAt": "2026-12-13T09:43:42Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
-      "lastDirecteAt": "2026-12-13T09:43:42Z",
-      "finalDetectedAt": "2026-12-13T09:36:46Z"
+      "lastDirecteAt": "2026-12-13T10:43:11Z",
+      "finalDetectedAt": "2026-12-13T09:36:46Z",
+      "actaState": "pending"
     },
     {
       "iso": "2026-12-13",
@@ -11101,9 +11102,9 @@
       "venue": "PISTA MANLLEU",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "158304",
+      "leagueId": "4793",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4793&vista=calendar&partido=158304",
       "status": "FINAL",
       "round": "",
       "homeScore": 2,
@@ -11119,8 +11120,9 @@
         "capturedAt": "2026-12-05T07:32:05Z",
         "proof": "unique-season-pair"
       },
-      "lastDirecteAt": "2026-12-13T09:43:42Z",
-      "finalDetectedAt": "2026-12-13T09:36:46Z"
+      "lastDirecteAt": "2026-12-13T10:43:11Z",
+      "finalDetectedAt": "2026-12-13T09:36:46Z",
+      "actaState": "pending"
     },
     {
       "iso": "2026-12-13",
@@ -11874,12 +11876,12 @@
       "homeScore": 0,
       "awayScore": 6,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-13T10:36:18Z",
+      "scoreUpdatedAt": "2026-12-13T10:43:11Z",
       "scoreSource": "En directe",
-      "directeUpdatedAt": "2026-12-13T10:36:18Z",
+      "directeUpdatedAt": "2026-12-13T10:43:11Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T10:36:18Z",
-      "lastDirecteAt": "2026-12-13T10:36:18Z"
+      "lastDirecteAt": "2026-12-13T10:43:11Z"
     },
     {
       "iso": "2026-12-13",
@@ -12048,12 +12050,12 @@
       "homeScore": 2,
       "awayScore": 1,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-13T10:36:18Z",
+      "scoreUpdatedAt": "2026-12-13T10:43:11Z",
       "scoreSource": "En directe",
-      "directeUpdatedAt": "2026-12-13T10:36:18Z",
+      "directeUpdatedAt": "2026-12-13T10:43:11Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T10:36:18Z",
-      "lastDirecteAt": "2026-12-13T10:36:18Z"
+      "lastDirecteAt": "2026-12-13T10:43:11Z"
     },
     {
       "iso": "2026-12-13",
@@ -12072,12 +12074,12 @@
       "homeScore": 9,
       "awayScore": 2,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-13T10:36:18Z",
+      "scoreUpdatedAt": "2026-12-13T10:43:11Z",
       "scoreSource": "En directe",
-      "directeUpdatedAt": "2026-12-13T10:36:18Z",
+      "directeUpdatedAt": "2026-12-13T10:43:11Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T10:36:18Z",
-      "lastDirecteAt": "2026-12-13T10:36:18Z"
+      "lastDirecteAt": "2026-12-13T10:43:11Z"
     },
     {
       "iso": "2026-12-13",
@@ -12156,6 +12158,30 @@
       },
       "finalDetectedAt": "2026-12-13T10:29:15Z",
       "lastDirecteAt": "2026-12-13T10:36:18Z"
+    },
+    {
+      "iso": "2026-12-13",
+      "time": "10:30",
+      "competition": "PREBENJAMÍ PLATA-BRONZE F1",
+      "home": "CLUB PATÍ BELL-LLOC C",
+      "away": "HOQUEI CLUB ALPICAT B",
+      "venue": "PAVELLÓ POLIESPORTIU DE BELL-LLOC",
+      "homeLogo": "",
+      "awayLogo": "",
+      "matchId": "",
+      "leagueId": "",
+      "actaUrl": "",
+      "status": "FINAL",
+      "round": "",
+      "homeScore": 4,
+      "awayScore": 0,
+      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "scoreUpdatedAt": "2026-12-13T10:43:11Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-13T10:43:11Z",
+      "lastAgendaAt": "2026-11-27T06:12:13Z",
+      "finalDetectedAt": "2026-12-13T10:43:11Z",
+      "lastDirecteAt": "2026-12-13T10:43:11Z"
     },
     {
       "iso": "2026-12-13",
