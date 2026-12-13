@@ -25,3 +25,23 @@ class TestMaintenance(unittest.TestCase):
         merge_verified(master,candidate)
         self.assertEqual(master["matchAppearances"]["k"]["stats"],{"goals":3,"assists":2})
         self.assertEqual(master["matchAppearances"]["k"]["shirtNumber"],5)
+
+    def test_batch_replacement_same_data_as_standalone(self):
+        from copy import deepcopy
+        from unittest.mock import patch
+        from zonaok_jugadors_incremental import replace_verified_match
+        master={"players":{"1":{"name":"A","nameVariants":["A"],"lastSeenAt":"old"}},
+                "memberships":{},"matchAppearances":{"old":{"leagueId":"1","matchId":"2","playerId":"1"}}}
+        candidate={"players":{"2":{"name":"B","nameVariants":["B"],"lastSeenAt":"new"}},
+                   "matchAppearances":{"new":{"leagueId":"1","matchId":"2","playerId":"2"}}}
+        standalone, batch=deepcopy(master),deepcopy(master)
+        with patch("zonaok_jugadors_incremental.verify_master") as validate:
+            replace_verified_match(standalone,candidate,"1","2")
+            validate.assert_called_once()
+            validate.reset_mock()
+            replace_verified_match(batch,candidate,"1","2",validate_full=False)
+            validate.assert_not_called()
+        self.assertEqual(standalone,batch)
+        self.assertEqual(set(batch["matchAppearances"]),{"new"})
+        with self.assertRaises(ValueError):
+            replace_verified_match(batch,candidate,"1","3",validate_full=False)
