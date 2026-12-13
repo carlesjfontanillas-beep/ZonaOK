@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-13T13:27:56Z",
+  "publishedAt": "2026-12-13T13:34:37Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "resultats-7dies",
   "agendaCount": 12251,
@@ -14623,12 +14623,12 @@
       "homeScore": 4,
       "awayScore": 5,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-13T13:27:54Z",
+      "scoreUpdatedAt": "2026-12-13T13:34:36Z",
       "scoreSource": "En directe",
-      "directeUpdatedAt": "2026-12-13T13:27:54Z",
+      "directeUpdatedAt": "2026-12-13T13:34:36Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T13:27:54Z",
-      "lastDirecteAt": "2026-12-13T13:27:54Z"
+      "lastDirecteAt": "2026-12-13T13:34:36Z"
     },
     {
       "iso": "2026-12-13",
@@ -14639,9 +14639,9 @@
       "venue": "PAVELLÓ MUNICIPAL D ESPORTS CORBERA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "150792",
+      "leagueId": "4783",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4783&vista=calendar&partido=150792",
       "status": "FINAL",
       "round": "",
       "homeScore": 1,
@@ -14652,7 +14652,8 @@
       "directeUpdatedAt": "2026-12-13T13:20:54Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T13:15:11Z",
-      "lastDirecteAt": "2026-12-13T13:20:54Z"
+      "lastDirecteAt": "2026-12-13T13:34:36Z",
+      "actaState": "pending"
     },
     {
       "iso": "2026-12-13",
@@ -14948,12 +14949,12 @@
       "homeScore": 6,
       "awayScore": 2,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-13T13:27:54Z",
+      "scoreUpdatedAt": "2026-12-13T13:34:36Z",
       "scoreSource": "En directe",
-      "directeUpdatedAt": "2026-12-13T13:27:54Z",
+      "directeUpdatedAt": "2026-12-13T13:34:36Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T13:27:54Z",
-      "lastDirecteAt": "2026-12-13T13:27:54Z"
+      "lastDirecteAt": "2026-12-13T13:34:36Z"
     },
     {
       "iso": "2026-12-13",
@@ -15054,6 +15055,36 @@
     {
       "iso": "2026-12-13",
       "time": "13:00",
+      "competition": "JUVENIL OR 2",
+      "home": "MARTINELIA MANLLEU A",
+      "away": "CP CONGRÉS A",
+      "venue": "PISTA MANLLEU",
+      "homeLogo": "",
+      "awayLogo": "",
+      "matchId": "",
+      "leagueId": "",
+      "actaUrl": "",
+      "status": "FINAL",
+      "round": "",
+      "homeScore": 2,
+      "awayScore": 6,
+      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "scoreUpdatedAt": "2026-12-13T13:34:36Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-13T13:34:36Z",
+      "lastAgendaAt": "2026-12-05T07:32:05Z",
+      "agendaScheduleChange": {
+        "previousIso": "2026-12-13",
+        "previousTime": "12:30",
+        "capturedAt": "2026-12-05T07:32:05Z",
+        "proof": "unique-season-pair"
+      },
+      "finalDetectedAt": "2026-12-13T13:34:36Z",
+      "lastDirecteAt": "2026-12-13T13:34:36Z"
+    },
+    {
+      "iso": "2026-12-13",
+      "time": "13:00",
       "competition": "JUVENIL OR 9",
       "home": "CLUB PATI TORRELLES",
       "away": "CE NOIA FREIXENET D",
@@ -15098,6 +15129,30 @@
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T13:20:54Z",
       "lastDirecteAt": "2026-12-13T13:27:54Z"
+    },
+    {
+      "iso": "2026-12-13",
+      "time": "13:30",
+      "competition": "ALEVÍ PLATA 8",
+      "home": "AUTO VIGATANA PATÍ VIC B",
+      "away": "GENERALI HC PALAU D",
+      "venue": "PISTA 2 CP VIC",
+      "homeLogo": "",
+      "awayLogo": "",
+      "matchId": "",
+      "leagueId": "",
+      "actaUrl": "",
+      "status": "FINAL",
+      "round": "",
+      "homeScore": 6,
+      "awayScore": 1,
+      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "scoreUpdatedAt": "2026-12-13T13:34:36Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-13T13:34:36Z",
+      "lastAgendaAt": "2026-11-27T06:12:13Z",
+      "finalDetectedAt": "2026-12-13T13:34:36Z",
+      "lastDirecteAt": "2026-12-13T13:34:36Z"
     }
   ]
 }
