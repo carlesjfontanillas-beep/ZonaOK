@@ -530510,7 +530510,7 @@
     "4784|151678": {
       "status": "verified",
       "fingerprint": "[4,2,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151678\"]",
-      "checkedAt": "2026-12-13T17:36:37.770243+00:00",
+      "checkedAt": "2026-12-13T21:40:27.170798+00:00",
       "statsAttemptRevision": 4,
       "details": {
         "source": "FECAPA",
@@ -530664,7 +530664,7 @@
     "4784|151565": {
       "status": "verified",
       "fingerprint": "[1,2,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151565\"]",
-      "checkedAt": "2026-12-13T17:36:10.891841+00:00",
+      "checkedAt": "2026-12-13T21:40:27.099965+00:00",
       "statsAttemptRevision": 4,
       "details": {
         "source": "FECAPA",
@@ -530818,7 +530818,7 @@
     "4803|157247": {
       "status": "verified",
       "fingerprint": "[0,5,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4803&vista=calendar&partido=157247\"]",
-      "checkedAt": "2026-12-13T17:35:34.726943+00:00",
+      "checkedAt": "2026-12-13T21:40:18.249050+00:00",
       "statsAttemptRevision": 4,
       "details": {
         "source": "FECAPA",
@@ -530964,7 +530964,7 @@
     "4787|158024": {
       "status": "verified",
       "fingerprint": "[2,17,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4787&vista=calendar&partido=158024\"]",
-      "checkedAt": "2026-12-13T17:35:08.577310+00:00",
+      "checkedAt": "2026-12-13T21:40:18.174757+00:00",
       "statsAttemptRevision": 4,
       "details": {
         "source": "FECAPA",
@@ -548215,6 +548215,152 @@
           {
             "period": "TOTAL",
             "score": "5-2",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4778|147483": {
+      "status": "verified",
+      "fingerprint": "[1,5,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4778&vista=calendar&partido=147483\"]",
+      "checkedAt": "2026-12-13T21:40:09.645652+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "1",
+            "away": "5"
+          },
+          "FALTES": {
+            "home": "11",
+            "away": "9"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 11,
+          "away": 9
+        },
+        "header": {
+          "competition": "1ª CATALANA FEMENINA GRUP A",
+          "season": "2026/2027",
+          "venue": "CENTRO DEPORTIVO MUNICIPAL DEL GUINARDÓ",
+          "dateTime": "13/12/2026 - 20:30",
+          "round": "JORNADA 10",
+          "referee1": "CABEZAS MARCÈ, GERARD"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "ROS GARCIA, DAVID"
+            },
+            {
+              "role": "Delegat",
+              "name": "VALERO MESTRE, CARLES"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "CANAL AMADO, BERTA"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "ALTAYO RIPOLL, JOSEP RAMON"
+            },
+            {
+              "role": "Delegat",
+              "name": "GOMEZ MENESES, ALBERTO GONZALO"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "1-5",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4781|154031": {
+      "status": "verified",
+      "fingerprint": "[4,6,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=154031\"]",
+      "checkedAt": "2026-12-13T21:40:09.716253+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "4",
+            "away": "6"
+          },
+          "FALTES": {
+            "home": "17",
+            "away": "15"
+          },
+          "TARGETES BLAVES": {
+            "home": "1",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 17,
+          "away": 15
+        },
+        "header": {
+          "competition": "3ª CATALANA GRUP E",
+          "season": "2026/2027",
+          "venue": "PAVELLO RIBES",
+          "dateTime": "13/12/2026 - 20:15",
+          "round": "JORNADA 10",
+          "referee1": "PICÓ RAMOS, DANIEL"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "FONTANILLES GODIA, ENRIC"
+            },
+            {
+              "role": "Delegat",
+              "name": "MESTRE CASAS, NURIA"
+            }
+          ],
+          "away": [
+            {
+              "role": "Delegat",
+              "name": "FERNANDEZ REQUENA, PAU"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "4-6",
             "fouls": "0-0"
           }
         ],

@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-13T21:34:47Z",
+  "updatedAt": "2026-12-13T21:42:29Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-13T04:05:58Z",
@@ -178053,7 +178053,7 @@
       "finalDetectedAt": "2026-12-13T15:19:51Z",
       "lastDirecteAt": "2026-12-13T15:26:35Z",
       "actaState": "available",
-      "actaCheckedAt": "2026-12-13T17:36:37.770243+00:00"
+      "actaCheckedAt": "2026-12-13T21:40:27.170798+00:00"
     },
     {
       "iso": "2026-12-13",
@@ -178455,7 +178455,7 @@
       "finalDetectedAt": "2026-12-13T15:52:31Z",
       "lastDirecteAt": "2026-12-13T15:57:28Z",
       "actaState": "available",
-      "actaCheckedAt": "2026-12-13T17:36:10.891841+00:00"
+      "actaCheckedAt": "2026-12-13T21:40:27.099965+00:00"
     },
     {
       "iso": "2026-12-13",
@@ -179500,7 +179500,7 @@
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T17:27:53Z",
       "lastDirecteAt": "2026-12-13T17:34:38Z",
-      "actaCheckedAt": "2026-12-13T17:35:34.726943+00:00",
+      "actaCheckedAt": "2026-12-13T21:40:18.249050+00:00",
       "actaState": "available"
     },
     {
@@ -179578,7 +179578,7 @@
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T17:27:53Z",
       "lastDirecteAt": "2026-12-13T17:34:38Z",
-      "actaCheckedAt": "2026-12-13T17:35:08.577310+00:00",
+      "actaCheckedAt": "2026-12-13T21:40:18.174757+00:00",
       "actaState": "available"
     },
     {
@@ -181293,20 +181293,22 @@
       "venue": "PAVELLO RIBES",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "154031",
+      "leagueId": "4781",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=154031",
       "status": "FINAL",
       "round": "",
       "homeScore": 4,
       "awayScore": 6,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-13T21:33:03Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-13T21:40:09.716253+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-13T21:33:03Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T21:33:03Z",
-      "lastDirecteAt": "2026-12-13T21:33:03Z"
+      "lastDirecteAt": "2026-12-13T21:33:03Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-13T21:40:09.716253+00:00"
     },
     {
       "iso": "2026-12-13",
@@ -181317,20 +181319,22 @@
       "venue": "CENTRO DEPORTIVO MUNICIPAL DEL GUINARDÓ",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "147483",
+      "leagueId": "4778",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4778&vista=calendar&partido=147483",
       "status": "FINAL",
       "round": "",
       "homeScore": 1,
       "awayScore": 5,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-13T21:33:03Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-13T21:40:09.645652+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-13T21:33:03Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T21:33:03Z",
-      "lastDirecteAt": "2026-12-13T21:33:03Z"
+      "lastDirecteAt": "2026-12-13T21:33:03Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-13T21:40:09.645652+00:00"
     },
     {
       "iso": "2026-12-14",
@@ -291773,8 +291777,8 @@
   "stats": {
     "total": 12253,
     "withScores": 7349,
-    "withActaLinks": 7247,
-    "verifiedActes": 7148
+    "withActaLinks": 7249,
+    "verifiedActes": 7150
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
