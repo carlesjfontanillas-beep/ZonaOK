@@ -250,11 +250,14 @@
   const heActaKey=row=>String(row.leagueId||row.league||'').replace(/^HE:/,'')+'|'+String(row.officialMatchId||row.matchId||'').replace(/^HE:/,'');
   const recentActaUrl = row => row.federation==='HE'?'':(window.ZonaOKActaLinks?.savedUrl(row)||window.ZonaOKActes?.url(row,row.leagueId||'live')||'');
   // Només una acta VALIDADA deixa de ser pendent: IDP o URL sols no acrediten l'acta.
-  function missingActa(row, heKeys=heActaKeys, federations=typeof window!=='undefined'?window.ZonaOKFederacions:null, hcUrl=recentActaUrl){
+  function missingActa(row, heComplete=heCompleteActaKeys, federations=typeof window!=='undefined'?window.ZonaOKFederacions:null, hcState=hcActaVerification){
     if(norm(row.actaState)==='ADMINISTRATIVE')return false;
-    if(row.federation==='HE')return !heKeys.has(heActaKey(row));
-    if(row.federation==='WS')return federations?.hasActa(row)!==true;
-    return !/^OK\s*LIGA(?:\s|$)/.test(norm(row.competition)) && norm(row.actaState)!=='AVAILABLE';
+    if(row.federation==='HE'||row.federation==='WS')return !completeActa(row,heComplete,federations,hcState);
+    if(/^OK\s*LIGA(?:\s|$)/.test(norm(row.competition)))return false;
+    // Until the independent HC verification index arrives, use the published
+    // availability flag. Once loaded, apply the same check as the Acta button.
+    if(hcState===null)return norm(row.actaState)!=='AVAILABLE';
+    return !completeActa(row,heComplete,federations,hcState);
   }
   // A link or partial summary is not proof of a complete imported report.
   function completeActa(row, heComplete=heCompleteActaKeys, federations=typeof window!=='undefined'?window.ZonaOKFederacions:null, hcState=hcActaVerification){
