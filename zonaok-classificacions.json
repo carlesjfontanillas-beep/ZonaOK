@@ -1,14 +1,14 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-13T19:37:39.884326+00:00",
+  "capturedAt": "2026-12-13T19:54:07.605336+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
       "category": "NACIONAL CATALANA MASCULINA",
       "competition": "NACIONAL CATALANA MASCULINA",
       "leagueId": "4774",
-      "capturedAt": "2026-12-13T19:37:39.884326+00:00",
-      "standingsAt": "2026-12-13T19:37:39.884326+00:00",
+      "capturedAt": "2026-12-13T19:54:07.605336+00:00",
+      "standingsAt": "2026-12-13T19:54:07.605336+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4774&vista=clasificaciones",
       "standings": [
         {
@@ -765,8 +765,8 @@
       "category": "1ª CATALANA",
       "competition": "1ª CATALANA",
       "leagueId": "4776",
-      "capturedAt": "2026-12-13T15:17:37.336856+00:00",
-      "standingsAt": "2026-12-13T15:17:37.336856+00:00",
+      "capturedAt": "2026-12-13T19:54:07.605336+00:00",
+      "standingsAt": "2026-12-13T19:54:07.605336+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4776&vista=clasificaciones",
       "standings": [
         {
@@ -955,6 +955,29 @@
         },
         {
           "pos": "9",
+          "team": "CP CONGRÉS",
+          "teamId": "12012",
+          "teamLogo": "/fecapa/images/logos_clubes/246_1.png",
+          "played": "13",
+          "points": "19",
+          "gf": "35",
+          "ga": "35",
+          "difference": "0",
+          "stats": {
+            "PTS": "19",
+            "PJ": "13",
+            "PG": "6",
+            "PE": "1",
+            "PP": "6",
+            "GF": "35",
+            "GC": "35",
+            "DIF": "0"
+          },
+          "shortTeam": "CPC",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "10",
           "team": "CE TORRELAVIT FONT PACKAGING",
           "teamId": "11844",
           "teamLogo": "/fecapa/images/logos_clubes/298_1.png",
@@ -974,29 +997,6 @@
             "DIF": "-1"
           },
           "shortTeam": "CET",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "10",
-          "team": "CP CONGRÉS",
-          "teamId": "12012",
-          "teamLogo": "/fecapa/images/logos_clubes/246_1.png",
-          "played": "12",
-          "points": "18",
-          "gf": "32",
-          "ga": "32",
-          "difference": "0",
-          "stats": {
-            "PTS": "18",
-            "PJ": "12",
-            "PG": "6",
-            "PE": "0",
-            "PP": "6",
-            "GF": "32",
-            "GC": "32",
-            "DIF": "0"
-          },
-          "shortTeam": "CPC",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -1096,19 +1096,19 @@
           "team": "CLUB PATI CUBELLES",
           "teamId": "11401",
           "teamLogo": "/fecapa/images/logos_clubes/360_1.png",
-          "played": "12",
-          "points": "10",
-          "gf": "39",
-          "ga": "48",
+          "played": "13",
+          "points": "11",
+          "gf": "42",
+          "ga": "51",
           "difference": "-9",
           "stats": {
-            "PTS": "10",
-            "PJ": "12",
+            "PTS": "11",
+            "PJ": "13",
             "PG": "3",
-            "PE": "1",
+            "PE": "2",
             "PP": "8",
-            "GF": "39",
-            "GC": "48",
+            "GF": "42",
+            "GC": "51",
             "DIF": "-9"
           },
           "shortTeam": "CPC",
@@ -1925,12 +1925,35 @@
       "category": "1ª CATALANA FEMENINA",
       "competition": "1ª CATALANA FEMENINA",
       "leagueId": "4778",
-      "capturedAt": "2026-12-13T17:52:50.521556+00:00",
-      "standingsAt": "2026-12-13T17:52:50.521556+00:00",
+      "capturedAt": "2026-12-13T19:54:07.605336+00:00",
+      "standingsAt": "2026-12-13T19:54:07.605336+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4778&vista=clasificaciones",
       "standings": [
         {
           "pos": "1",
+          "team": "CP SANT CELONI",
+          "teamId": "12583",
+          "teamLogo": "/fecapa/images/logos_clubes/281.png",
+          "played": "9",
+          "points": "22",
+          "gf": "31",
+          "ga": "18",
+          "difference": "13",
+          "stats": {
+            "PTS": "22",
+            "PJ": "9",
+            "PG": "7",
+            "PE": "1",
+            "PP": "1",
+            "GF": "31",
+            "GC": "18",
+            "DIF": "13"
+          },
+          "shortTeam": "CPSC",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "2",
           "team": "HOQUEI CLUB ALPICAT",
           "teamId": "12040",
           "teamLogo": "/fecapa/images/logos_clubes/333.png",
@@ -1950,29 +1973,6 @@
             "DIF": "20"
           },
           "shortTeam": "HCA",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "2",
-          "team": "CP SANT CELONI",
-          "teamId": "12583",
-          "teamLogo": "/fecapa/images/logos_clubes/281.png",
-          "played": "8",
-          "points": "19",
-          "gf": "28",
-          "ga": "17",
-          "difference": "11",
-          "stats": {
-            "PTS": "19",
-            "PJ": "8",
-            "PG": "6",
-            "PE": "1",
-            "PP": "1",
-            "GF": "28",
-            "GC": "17",
-            "DIF": "11"
-          },
-          "shortTeam": "CPSC",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -2164,20 +2164,20 @@
           "team": "GENERALI HC PALAU",
           "teamId": "11207",
           "teamLogo": "/fecapa/images/logos_clubes/271_1.png",
-          "played": "8",
+          "played": "9",
           "points": "8",
-          "gf": "25",
-          "ga": "26",
-          "difference": "-1",
+          "gf": "26",
+          "ga": "29",
+          "difference": "-3",
           "stats": {
             "PTS": "8",
-            "PJ": "8",
+            "PJ": "9",
             "PG": "2",
             "PE": "2",
-            "PP": "4",
-            "GF": "25",
-            "GC": "26",
-            "DIF": "-1"
+            "PP": "5",
+            "GF": "26",
+            "GC": "29",
+            "DIF": "-3"
           },
           "shortTeam": "PAL",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -4189,8 +4189,8 @@
       "category": "3ª CATALANA",
       "competition": "3ª CATALANA",
       "leagueId": "4781",
-      "capturedAt": "2026-12-13T19:37:39.884326+00:00",
-      "standingsAt": "2026-12-13T19:37:39.884326+00:00",
+      "capturedAt": "2026-12-13T19:54:07.605336+00:00",
+      "standingsAt": "2026-12-13T19:54:07.605336+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=clasificaciones",
       "standings": [
         {
@@ -4584,8 +4584,8 @@
       "category": "3ª CATALANA",
       "competition": "3ª CATALANA",
       "leagueId": "4781",
-      "capturedAt": "2026-12-13T19:37:39.884326+00:00",
-      "standingsAt": "2026-12-13T19:37:39.884326+00:00",
+      "capturedAt": "2026-12-13T19:54:07.605336+00:00",
+      "standingsAt": "2026-12-13T19:54:07.605336+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=clasificaciones",
       "standings": [
         {
@@ -5948,8 +5948,8 @@
       "category": "3ª CATALANA",
       "competition": "3ª CATALANA",
       "leagueId": "4781",
-      "capturedAt": "2026-12-13T13:54:49.525269+00:00",
-      "standingsAt": "2026-12-13T13:54:49.525269+00:00",
+      "capturedAt": "2026-12-13T19:54:07.605336+00:00",
+      "standingsAt": "2026-12-13T19:54:07.605336+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=clasificaciones",
       "standings": [
         {
@@ -5957,19 +5957,19 @@
           "team": "IGUALADA HC A",
           "teamId": "12079",
           "teamLogo": "/fecapa/images/logos_clubes/252_1.png",
-          "played": "8",
-          "points": "24",
-          "gf": "48",
-          "ga": "21",
+          "played": "9",
+          "points": "25",
+          "gf": "51",
+          "ga": "24",
           "difference": "27",
           "stats": {
-            "PTS": "24",
-            "PJ": "8",
+            "PTS": "25",
+            "PJ": "9",
             "PG": "8",
-            "PE": "0",
+            "PE": "1",
             "PP": "0",
-            "GF": "48",
-            "GC": "21",
+            "GF": "51",
+            "GC": "24",
             "DIF": "27",
             "SAN": "0"
           },
@@ -5978,26 +5978,26 @@
         },
         {
           "pos": "2",
-          "team": "AUTO VIGATANA PATÍ VIC B",
-          "teamId": "12220",
-          "teamLogo": "/fecapa/images/logos_clubes/692_2.png",
+          "team": "CP RODA",
+          "teamId": "12047",
+          "teamLogo": "/fecapa/images/logos_clubes/280.png",
           "played": "9",
-          "points": "18",
-          "gf": "39",
-          "ga": "24",
-          "difference": "15",
+          "points": "19",
+          "gf": "51",
+          "ga": "41",
+          "difference": "10",
           "stats": {
-            "PTS": "18",
+            "PTS": "19",
             "PJ": "9",
             "PG": "6",
-            "PE": "0",
-            "PP": "3",
-            "GF": "39",
-            "GC": "24",
-            "DIF": "15",
+            "PE": "1",
+            "PP": "2",
+            "GF": "51",
+            "GC": "41",
+            "DIF": "10",
             "SAN": "0"
           },
-          "shortTeam": "VICB",
+          "shortTeam": "CPR",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -6026,30 +6026,6 @@
         },
         {
           "pos": "4",
-          "team": "CP RODA",
-          "teamId": "12047",
-          "teamLogo": "/fecapa/images/logos_clubes/280.png",
-          "played": "8",
-          "points": "18",
-          "gf": "48",
-          "ga": "38",
-          "difference": "10",
-          "stats": {
-            "PTS": "18",
-            "PJ": "8",
-            "PG": "6",
-            "PE": "0",
-            "PP": "2",
-            "GF": "48",
-            "GC": "38",
-            "DIF": "10",
-            "SAN": "0"
-          },
-          "shortTeam": "CPR",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "5",
           "team": "SFERIC",
           "teamId": "11351",
           "teamLogo": "/fecapa/images/logos_clubes/551.png",
@@ -6070,6 +6046,30 @@
             "SAN": "0"
           },
           "shortTeam": "SFC",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "5",
+          "team": "AUTO VIGATANA PATÍ VIC B",
+          "teamId": "12220",
+          "teamLogo": "/fecapa/images/logos_clubes/692_2.png",
+          "played": "9",
+          "points": "18",
+          "gf": "39",
+          "ga": "24",
+          "difference": "15",
+          "stats": {
+            "PTS": "18",
+            "PJ": "9",
+            "PG": "6",
+            "PE": "0",
+            "PP": "3",
+            "GF": "39",
+            "GC": "24",
+            "DIF": "15",
+            "SAN": "0"
+          },
+          "shortTeam": "VICB",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -8756,8 +8756,8 @@
       "category": "JUVENIL",
       "competition": "JUVENIL OR",
       "leagueId": "4784",
-      "capturedAt": "2026-12-13T19:37:39.884326+00:00",
-      "standingsAt": "2026-12-13T19:37:39.884326+00:00",
+      "capturedAt": "2026-12-13T19:54:07.605336+00:00",
+      "standingsAt": "2026-12-13T19:54:07.605336+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=clasificaciones",
       "standings": [
         {
@@ -15607,8 +15607,8 @@
       "category": "ALEVÍ",
       "competition": "ALEVÍ OR",
       "leagueId": "4789",
-      "capturedAt": "2026-12-13T19:37:39.884326+00:00",
-      "standingsAt": "2026-12-13T19:37:39.884326+00:00",
+      "capturedAt": "2026-12-13T19:54:07.605336+00:00",
+      "standingsAt": "2026-12-13T19:54:07.605336+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=clasificaciones",
       "standings": [
         {
@@ -15810,8 +15810,8 @@
       "category": "ALEVÍ",
       "competition": "ALEVÍ OR",
       "leagueId": "4789",
-      "capturedAt": "2026-12-13T19:37:39.884326+00:00",
-      "standingsAt": "2026-12-13T19:37:39.884326+00:00",
+      "capturedAt": "2026-12-13T19:54:07.605336+00:00",
+      "standingsAt": "2026-12-13T19:54:07.605336+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=clasificaciones",
       "standings": [
         {
@@ -17566,8 +17566,8 @@
       "competition": "ALEVÍ PLATA",
       "leagueId": "4790",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=clasificaciones",
-      "capturedAt": "2026-12-13T12:29:12.251692+00:00",
-      "standingsAt": "2026-12-13T12:29:12.251692+00:00",
+      "capturedAt": "2026-12-13T19:54:07.605336+00:00",
+      "standingsAt": "2026-12-13T19:54:07.605336+00:00",
       "standings": [
         {
           "pos": "1",
@@ -17876,8 +17876,8 @@
       "competition": "ALEVÍ PLATA",
       "leagueId": "4790",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=clasificaciones",
-      "capturedAt": "2026-12-13T16:08:22.252041+00:00",
-      "standingsAt": "2026-12-13T16:08:22.252041+00:00",
+      "capturedAt": "2026-12-13T19:54:07.605336+00:00",
+      "standingsAt": "2026-12-13T19:54:07.605336+00:00",
       "standings": [
         {
           "pos": "1",
@@ -18186,8 +18186,8 @@
       "competition": "ALEVÍ PLATA",
       "leagueId": "4790",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=clasificaciones",
-      "capturedAt": "2026-12-13T17:33:39.169768+00:00",
-      "standingsAt": "2026-12-13T17:33:39.169768+00:00",
+      "capturedAt": "2026-12-13T19:54:07.605336+00:00",
+      "standingsAt": "2026-12-13T19:54:07.605336+00:00",
       "standings": [
         {
           "pos": "1",
@@ -18519,8 +18519,8 @@
       "competition": "ALEVÍ PLATA",
       "leagueId": "4790",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=clasificaciones",
-      "capturedAt": "2026-12-13T15:38:35.452385+00:00",
-      "standingsAt": "2026-12-13T15:38:35.452385+00:00",
+      "capturedAt": "2026-12-13T19:54:07.605336+00:00",
+      "standingsAt": "2026-12-13T19:54:07.605336+00:00",
       "standings": [
         {
           "pos": "1",
@@ -18829,8 +18829,8 @@
       "competition": "ALEVÍ PLATA",
       "leagueId": "4790",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=clasificaciones",
-      "capturedAt": "2026-12-13T16:27:45.871222+00:00",
-      "standingsAt": "2026-12-13T16:27:45.871222+00:00",
+      "capturedAt": "2026-12-13T19:54:07.605336+00:00",
+      "standingsAt": "2026-12-13T19:54:07.605336+00:00",
       "standings": [
         {
           "pos": "1",
@@ -19139,8 +19139,8 @@
       "competition": "ALEVÍ PLATA",
       "leagueId": "4790",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=clasificaciones",
-      "capturedAt": "2026-12-13T12:39:43.023224+00:00",
-      "standingsAt": "2026-12-13T12:39:43.023224+00:00",
+      "capturedAt": "2026-12-13T19:54:07.605336+00:00",
+      "standingsAt": "2026-12-13T19:54:07.605336+00:00",
       "standings": [
         {
           "pos": "1",
@@ -19426,8 +19426,8 @@
       "competition": "ALEVÍ PLATA",
       "leagueId": "4790",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=clasificaciones",
-      "capturedAt": "2026-12-13T10:25:49.627603+00:00",
-      "standingsAt": "2026-12-13T10:25:49.627603+00:00",
+      "capturedAt": "2026-12-13T19:54:07.605336+00:00",
+      "standingsAt": "2026-12-13T19:54:07.605336+00:00",
       "standings": [
         {
           "pos": "1",
@@ -19759,8 +19759,8 @@
       "competition": "ALEVÍ PLATA",
       "leagueId": "4790",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=clasificaciones",
-      "capturedAt": "2026-12-13T17:25:12.127701+00:00",
-      "standingsAt": "2026-12-13T17:25:12.127701+00:00",
+      "capturedAt": "2026-12-13T19:54:07.605336+00:00",
+      "standingsAt": "2026-12-13T19:54:07.605336+00:00",
       "standings": [
         {
           "pos": "1",
@@ -20069,8 +20069,8 @@
       "competition": "ALEVÍ BRONZE",
       "leagueId": "4791",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4791&vista=clasificaciones",
-      "capturedAt": "2026-12-13T09:36:38.227128+00:00",
-      "standingsAt": "2026-12-13T09:36:38.227128+00:00",
+      "capturedAt": "2026-12-13T19:54:07.605336+00:00",
+      "standingsAt": "2026-12-13T19:54:07.605336+00:00",
       "standings": [
         {
           "pos": "1",
@@ -20264,8 +20264,8 @@
       "competition": "FEM 19",
       "leagueId": "4792",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4792&vista=clasificaciones",
-      "capturedAt": "2026-12-13T18:32:00.618971+00:00",
-      "standingsAt": "2026-12-13T18:32:00.618971+00:00",
+      "capturedAt": "2026-12-13T19:54:07.605336+00:00",
+      "standingsAt": "2026-12-13T19:54:07.605336+00:00",
       "standings": [
         {
           "pos": "1",
@@ -20551,8 +20551,8 @@
       "competition": "FEM 17 OR",
       "leagueId": "4793",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4793&vista=clasificaciones",
-      "capturedAt": "2026-12-13T18:32:00.618971+00:00",
-      "standingsAt": "2026-12-13T18:32:00.618971+00:00",
+      "capturedAt": "2026-12-13T19:54:07.605336+00:00",
+      "standingsAt": "2026-12-13T19:54:07.605336+00:00",
       "standings": [
         {
           "pos": "1",
@@ -21045,8 +21045,8 @@
       "competition": "FEM 17 PLATA",
       "leagueId": "4794",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4794&vista=clasificaciones",
-      "capturedAt": "2026-12-13T18:32:00.618971+00:00",
-      "standingsAt": "2026-12-13T18:32:00.618971+00:00",
+      "capturedAt": "2026-12-13T19:54:07.605336+00:00",
+      "standingsAt": "2026-12-13T19:54:07.605336+00:00",
       "standings": [
         {
           "pos": "1",
@@ -21122,6 +21122,30 @@
         },
         {
           "pos": "4",
+          "team": "HOQUEI CASAL ESPLUGA",
+          "teamId": "11766",
+          "teamLogo": "/fecapa/images/logos_clubes/324.gif",
+          "played": "10",
+          "points": "18",
+          "gf": "35",
+          "ga": "17",
+          "difference": "18",
+          "stats": {
+            "PTS": "18",
+            "PJ": "10",
+            "PG": "6",
+            "PE": "0",
+            "PP": "4",
+            "GF": "35",
+            "GC": "17",
+            "DIF": "18",
+            "SAN": "0"
+          },
+          "shortTeam": "HCE",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "5",
           "team": "HOQUEI CLUB ALPICAT",
           "teamId": "12057",
           "teamLogo": "/fecapa/images/logos_clubes/333.png",
@@ -21145,7 +21169,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "5",
+          "pos": "6",
           "team": "CLUB HOQUEI SANTA PERPÈTUA",
           "teamId": "12368",
           "teamLogo": "/fecapa/images/logos_clubes/291_3.png",
@@ -21166,30 +21190,6 @@
             "SAN": "0"
           },
           "shortTeam": "CHSP",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "6",
-          "team": "HOQUEI CASAL ESPLUGA",
-          "teamId": "11766",
-          "teamLogo": "/fecapa/images/logos_clubes/324.gif",
-          "played": "9",
-          "points": "15",
-          "gf": "33",
-          "ga": "16",
-          "difference": "17",
-          "stats": {
-            "PTS": "15",
-            "PJ": "9",
-            "PG": "5",
-            "PE": "0",
-            "PP": "4",
-            "GF": "33",
-            "GC": "16",
-            "DIF": "17",
-            "SAN": "0"
-          },
-          "shortTeam": "HCE",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -21269,20 +21269,20 @@
           "team": "FUTBOL CLUB MARTINENC",
           "teamId": "11272",
           "teamLogo": "/fecapa/images/logos_clubes/261_1.png",
-          "played": "9",
+          "played": "10",
           "points": "10",
-          "gf": "21",
-          "ga": "22",
-          "difference": "-1",
+          "gf": "22",
+          "ga": "24",
+          "difference": "-2",
           "stats": {
             "PTS": "10",
-            "PJ": "9",
+            "PJ": "10",
             "PG": "3",
             "PE": "1",
-            "PP": "5",
-            "GF": "21",
-            "GC": "22",
-            "DIF": "-1",
+            "PP": "6",
+            "GF": "22",
+            "GC": "24",
+            "DIF": "-2",
             "SAN": "0"
           },
           "shortTeam": "FCM",
@@ -21392,8 +21392,8 @@
       "competition": "FEM 15 OR",
       "leagueId": "4802",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4802&vista=clasificaciones",
-      "capturedAt": "2026-12-13T17:05:18.438842+00:00",
-      "standingsAt": "2026-12-13T17:05:18.438842+00:00",
+      "capturedAt": "2026-12-13T19:54:07.605336+00:00",
+      "standingsAt": "2026-12-13T19:54:07.605336+00:00",
       "standings": [
         {
           "pos": "1",
@@ -21978,8 +21978,8 @@
       "competition": "FEM 15 PLATA",
       "leagueId": "4803",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4803&vista=clasificaciones",
-      "capturedAt": "2026-12-13T17:52:50.521556+00:00",
-      "standingsAt": "2026-12-13T17:52:50.521556+00:00",
+      "capturedAt": "2026-12-13T19:54:07.605336+00:00",
+      "standingsAt": "2026-12-13T19:54:07.605336+00:00",
       "standings": [
         {
           "pos": "1",
@@ -22421,8 +22421,8 @@
       "competition": "FEM 13 OR",
       "leagueId": "4804",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4804&vista=clasificaciones",
-      "capturedAt": "2026-12-13T17:52:50.521556+00:00",
-      "standingsAt": "2026-12-13T17:52:50.521556+00:00",
+      "capturedAt": "2026-12-13T19:54:07.605336+00:00",
+      "standingsAt": "2026-12-13T19:54:07.605336+00:00",
       "standings": [
         {
           "pos": "1",
@@ -22936,8 +22936,8 @@
       "competition": "FEM 13 PLATA",
       "leagueId": "4805",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4805&vista=clasificaciones",
-      "capturedAt": "2026-12-13T16:08:22.252041+00:00",
-      "standingsAt": "2026-12-13T16:08:22.252041+00:00",
+      "capturedAt": "2026-12-13T19:54:07.605336+00:00",
+      "standingsAt": "2026-12-13T19:54:07.605336+00:00",
       "standings": [
         {
           "pos": "1",
@@ -23361,8 +23361,8 @@
       "competition": "FEM 11 OR",
       "leagueId": "4806",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4806&vista=clasificaciones",
-      "capturedAt": "2026-12-13T19:11:02.588500+00:00",
-      "standingsAt": "2026-12-13T19:11:02.588500+00:00",
+      "capturedAt": "2026-12-13T19:54:07.605336+00:00",
+      "standingsAt": "2026-12-13T19:54:07.605336+00:00",
       "standings": [
         {
           "pos": "1",
@@ -23717,8 +23717,8 @@
       "competition": "FEM 11 PLATA",
       "leagueId": "4807",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4807&vista=clasificaciones",
-      "capturedAt": "2026-12-13T17:13:04.568838+00:00",
-      "standingsAt": "2026-12-13T17:13:04.568838+00:00",
+      "capturedAt": "2026-12-13T19:54:07.605336+00:00",
+      "standingsAt": "2026-12-13T19:54:07.605336+00:00",
       "standings": [
         {
           "pos": "1",
@@ -24325,8 +24325,8 @@
       "category": "MINIFEM 2ª FASE",
       "competition": "MINIFEM 2ª FASE",
       "leagueId": "4808",
-      "capturedAt": "2026-12-13T17:05:18.438842+00:00",
-      "standingsAt": "2026-12-13T17:05:18.438842+00:00",
+      "capturedAt": "2026-12-13T19:54:07.605336+00:00",
+      "standingsAt": "2026-12-13T19:54:07.605336+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4808&vista=clasificaciones",
       "standings": [
         {
@@ -24839,8 +24839,8 @@
       "competition": "BCN BENJAMÍ OR",
       "leagueId": "4810",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4810&vista=clasificaciones",
-      "capturedAt": "2026-12-13T10:25:49.627603+00:00",
-      "standingsAt": "2026-12-13T10:25:49.627603+00:00",
+      "capturedAt": "2026-12-13T19:54:07.605336+00:00",
+      "standingsAt": "2026-12-13T19:54:07.605336+00:00",
       "standings": [
         {
           "pos": "1",
@@ -25034,8 +25034,8 @@
       "competition": "BCN BENJAMÍ OR",
       "leagueId": "4810",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4810&vista=clasificaciones",
-      "capturedAt": "2026-12-13T13:54:49.525269+00:00",
-      "standingsAt": "2026-12-13T13:54:49.525269+00:00",
+      "capturedAt": "2026-12-13T19:54:07.605336+00:00",
+      "standingsAt": "2026-12-13T19:54:07.605336+00:00",
       "standings": [
         {
           "pos": "1",
@@ -25229,8 +25229,8 @@
       "competition": "BCN BENJAMÍ OR",
       "leagueId": "4810",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4810&vista=clasificaciones",
-      "capturedAt": "2026-12-13T12:09:34.795422+00:00",
-      "standingsAt": "2026-12-13T12:09:34.795422+00:00",
+      "capturedAt": "2026-12-13T19:54:07.605336+00:00",
+      "standingsAt": "2026-12-13T19:54:07.605336+00:00",
       "standings": [
         {
           "pos": "1",
@@ -25619,8 +25619,8 @@
       "competition": "BCN BENJAMÍ OR",
       "leagueId": "4810",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4810&vista=clasificaciones",
-      "capturedAt": "2026-12-13T13:54:49.525269+00:00",
-      "standingsAt": "2026-12-13T13:54:49.525269+00:00",
+      "capturedAt": "2026-12-13T19:54:07.605336+00:00",
+      "standingsAt": "2026-12-13T19:54:07.605336+00:00",
       "standings": [
         {
           "pos": "1",
@@ -25791,8 +25791,8 @@
       "competition": "BCN BENJAMÍ OR",
       "leagueId": "4810",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4810&vista=clasificaciones",
-      "capturedAt": "2026-12-13T14:14:33.666653+00:00",
-      "standingsAt": "2026-12-13T14:14:33.666653+00:00",
+      "capturedAt": "2026-12-13T19:54:07.605336+00:00",
+      "standingsAt": "2026-12-13T19:54:07.605336+00:00",
       "standings": [
         {
           "pos": "1",
@@ -25963,8 +25963,8 @@
       "competition": "BCN BENJAMÍ PLATA",
       "leagueId": "4811",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4811&vista=clasificaciones",
-      "capturedAt": "2026-12-13T14:14:33.666653+00:00",
-      "standingsAt": "2026-12-13T14:14:33.666653+00:00",
+      "capturedAt": "2026-12-13T19:54:07.605336+00:00",
+      "standingsAt": "2026-12-13T19:54:07.605336+00:00",
       "standings": [
         {
           "pos": "1",
@@ -26296,8 +26296,8 @@
       "competition": "BCN BENJAMÍ PLATA",
       "leagueId": "4811",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4811&vista=clasificaciones",
-      "capturedAt": "2026-12-13T12:39:43.023224+00:00",
-      "standingsAt": "2026-12-13T12:39:43.023224+00:00",
+      "capturedAt": "2026-12-13T19:54:07.605336+00:00",
+      "standingsAt": "2026-12-13T19:54:07.605336+00:00",
       "standings": [
         {
           "pos": "1",
@@ -26606,8 +26606,8 @@
       "competition": "BCN BENJAMÍ PLATA",
       "leagueId": "4811",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4811&vista=clasificaciones",
-      "capturedAt": "2026-12-13T13:54:49.525269+00:00",
-      "standingsAt": "2026-12-13T13:54:49.525269+00:00",
+      "capturedAt": "2026-12-13T19:54:07.605336+00:00",
+      "standingsAt": "2026-12-13T19:54:07.605336+00:00",
       "standings": [
         {
           "pos": "1",
@@ -26916,8 +26916,8 @@
       "competition": "BCN BENJAMÍ PLATA",
       "leagueId": "4811",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4811&vista=clasificaciones",
-      "capturedAt": "2026-12-13T11:27:34.525057+00:00",
-      "standingsAt": "2026-12-13T11:27:34.525057+00:00",
+      "capturedAt": "2026-12-13T19:54:07.605336+00:00",
+      "standingsAt": "2026-12-13T19:54:07.605336+00:00",
       "standings": [
         {
           "pos": "1",
@@ -39520,14 +39520,14 @@
     {
       "leagueId": "4776",
       "group": "1ª CATALANA GRUP A",
-      "team": "CE TORRELAVIT FONT PACKAGING",
-      "shortTeam": "CET"
+      "team": "CP CONGRÉS",
+      "shortTeam": "CPC"
     },
     {
       "leagueId": "4776",
       "group": "1ª CATALANA GRUP A",
-      "team": "CP CONGRÉS",
-      "shortTeam": "CPC"
+      "team": "CE TORRELAVIT FONT PACKAGING",
+      "shortTeam": "CET"
     },
     {
       "leagueId": "4776",
@@ -39766,14 +39766,14 @@
     {
       "leagueId": "4778",
       "group": "1ª CATALANA FEMENINA GRUP B",
-      "team": "HOQUEI CLUB ALPICAT",
-      "shortTeam": "HCA"
+      "team": "CP SANT CELONI",
+      "shortTeam": "CPSC"
     },
     {
       "leagueId": "4778",
       "group": "1ª CATALANA FEMENINA GRUP B",
-      "team": "CP SANT CELONI",
-      "shortTeam": "CPSC"
+      "team": "HOQUEI CLUB ALPICAT",
+      "shortTeam": "HCA"
     },
     {
       "leagueId": "4778",
@@ -40762,8 +40762,8 @@
     {
       "leagueId": "4781",
       "group": "3ª CATALANA GRUP F",
-      "team": "AUTO VIGATANA PATÍ VIC B",
-      "shortTeam": "VICB"
+      "team": "CP RODA",
+      "shortTeam": "CPR"
     },
     {
       "leagueId": "4781",
@@ -40774,14 +40774,14 @@
     {
       "leagueId": "4781",
       "group": "3ª CATALANA GRUP F",
-      "team": "CP RODA",
-      "shortTeam": "CPR"
+      "team": "SFERIC",
+      "shortTeam": "SFC"
     },
     {
       "leagueId": "4781",
       "group": "3ª CATALANA GRUP F",
-      "team": "SFERIC",
-      "shortTeam": "SFC"
+      "team": "AUTO VIGATANA PATÍ VIC B",
+      "shortTeam": "VICB"
     },
     {
       "leagueId": "4781",
@@ -44488,6 +44488,12 @@
     {
       "leagueId": "4794",
       "group": "FEM 17 PLATA",
+      "team": "HOQUEI CASAL ESPLUGA",
+      "shortTeam": "HCE"
+    },
+    {
+      "leagueId": "4794",
+      "group": "FEM 17 PLATA",
       "team": "HOQUEI CLUB ALPICAT",
       "shortTeam": "HCA"
     },
@@ -44496,12 +44502,6 @@
       "group": "FEM 17 PLATA",
       "team": "CLUB HOQUEI SANTA PERPÈTUA",
       "shortTeam": "CHSP"
-    },
-    {
-      "leagueId": "4794",
-      "group": "FEM 17 PLATA",
-      "team": "HOQUEI CASAL ESPLUGA",
-      "shortTeam": "HCE"
     },
     {
       "leagueId": "4794",
