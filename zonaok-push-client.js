@@ -5,6 +5,7 @@ let recoveredDevice = null;
 // A saved token can outlive browser permissions or the Push subscription.
 let registered = false;
 let revision = 0;
+let recoveryController;
 
 function bounded(promise, message, ms = 15000) {
   let timer;
@@ -42,26 +43,31 @@ function rememberDevice(api, token) {
   recoveredDevice = { api, token };
   try { localStorage.setItem(KEY, JSON.stringify(recoveredDevice)); } catch (_) {}
 }
-async function request(api, path, {method = 'POST', body, token} = {}) {
+async function request(api, path, {method = 'POST', body, token, recovery = false, timeoutMs = 15000} = {}) {
   const headers = {};
   if (body !== undefined) headers['Content-Type'] = 'application/json';
   if (token) headers.Authorization = 'Bearer ' + token;
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 15000);
+  if (recovery) recoveryController = controller;
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
   let response;
   try { response = await fetch(api + path, {
     method, headers, body: body === undefined ? undefined : JSON.stringify(body),
     cache: 'no-store', credentials: 'omit', signal: controller.signal
-  }); } catch (error) {
+  });
+    if (!response.ok) {
+      const error = new Error('Servidor push: ' + response.status);
+      error.status = response.status;
+      throw error;
+    }
+    return response.status === 204 ? null : await response.json();
+  } catch (error) {
     if (error.name === 'AbortError') { const timeout = new Error('El servidor Push no respon (' + path + '). Torna-ho a provar.'); timeout.uncertain = true; throw timeout; }
     throw error;
-  } finally { clearTimeout(timer); }
-  if (!response.ok) {
-    const error = new Error('Servidor push: ' + response.status);
-    error.status = response.status;
-    throw error;
+  } finally {
+    clearTimeout(timer);
+    if (recoveryController === controller) recoveryController = null;
   }
-  return response.status === 204 ? null : response.json();
 }
 async function post(api, path, body, token) {
   return request(api, path, {method: 'POST', body, token});
@@ -94,7 +100,7 @@ export async function restorePushPreferences(config) {
   const current = device();
   if (current?.api === api && current.token) {
     try {
-      const result = await request(api, '/preferences', {method: 'GET', token: current.token});
+      const result = await request(api, '/preferences', {method: 'GET', token: current.token, recovery:true});
       if (attempt !== revision) return null;
       registered = true;
       return result?.preferences && typeof result.preferences === 'object' ? result.preferences : {};
@@ -107,7 +113,7 @@ export async function restorePushPreferences(config) {
 
   // No local token (or an expired one): exact Push keys let the server safely
   // recover the device and return its saved preferences without overwriting them.
-  const result = await post(api, '/subscriptions', {subscription: subscription.toJSON()}, current?.api === api ? current.token : null);
+  const result = await request(api, '/subscriptions', {body:{subscription: subscription.toJSON()}, recovery:true});
   if (attempt !== revision) return null;
   if (!result || typeof result.token !== 'string' || !result.token) throw new Error('No s’ha pogut recuperar el registre d’aquest dispositiu.');
   rememberDevice(api, result.token);
@@ -115,10 +121,11 @@ export async function restorePushPreferences(config) {
 }
 
 /* Call directly from an explicit button click. Never requests permission at page load. */
-export async function enablePush(config, preferences, explicitEdit = false) {
+export async function enablePush(config, preferences, explicitEdit = false, onRetry = () => {}) {
   ensureSupport();
   const {api, publicKey} = getConfig(config);
   revision++;
+  recoveryController?.abort();
   const permission = Notification.permission === 'granted' ? 'granted' : await Notification.requestPermission();
   if (permission !== 'granted') throw new Error('Permís de notificacions no concedit.');
   await bounded(navigator.serviceWorker.register(SW, {scope: './'}), 'No s’ha pogut registrar el servei de notificacions.');
@@ -133,14 +140,28 @@ export async function enablePush(config, preferences, explicitEdit = false) {
     // unless the user explicitly changed them. The server retains its record.
     const payload = {subscription: subscription.toJSON()};
     if (preferences && (created || explicitEdit)) payload.preferences = preferences;
-    const result = await post(api, '/subscriptions', payload, token);
+    let result;
+    try {
+      result = await post(api, '/subscriptions', payload, token);
+    } catch (error) {
+      if (!error.uncertain && !(error instanceof TypeError) && ![408,502,503,504].includes(error.status)) throw error;
+      // The first request may have committed. Reuse the same browser keys.
+      onRetry();
+      try {
+        result = await request(api, '/subscriptions', {body:payload, token, timeoutMs:30000});
+      } catch (retryError) {
+        retryError.uncertain = true;
+        if (!retryError.status) throw new Error('No s’ha pogut confirmar l’alta després de dos intents. Prova una altra xarxa (Wi-Fi o dades mòbils) i torna a activar les notificacions.');
+        throw retryError;
+      }
+    }
     if (!result || typeof result.token !== 'string' || !result.token) throw new Error('Resposta de subscripció invàlida.');
     rememberDevice(api, result.token);
     return pushStatus();
   } catch (error) {
     // A timeout may occur after the server has already saved the device.
     // Preserve its browser subscription so the next attempt uses the same keys.
-    if (created && error.status >= 400 && error.status < 500 && error.status !== 408 && error.status !== 429) await subscription.unsubscribe().catch(() => {});
+    if (created && !error.uncertain && error.status >= 400 && error.status < 500 && error.status !== 408 && error.status !== 429) await subscription.unsubscribe().catch(() => {});
     throw error;
   }
 }

@@ -36,3 +36,39 @@ test('Recover activation when a token outlives the subscription', async () => {
   await restorePushPreferences(config);
   assert.equal(pushStatus().configuredDevice, false);
 });
+
+test('Manual activation cancels recovery and retries a timeout with identical keys', async () => {
+  const config = {api:'https://retry.example', publicKey:'AQ'};
+  const subscription = {toJSON:()=>({endpoint:'https://example.test/ios'})};
+  const registration = {pushManager:{getSubscription:async()=>subscription}};
+  globalThis.window = globalThis;
+  globalThis.isSecureContext = true;
+  globalThis.PushManager = class {};
+  globalThis.Notification = {permission:'granted'};
+  navigator.serviceWorker = {getRegistration:async()=>registration, register:async()=>registration, ready:Promise.resolve(registration)};
+  const started = Promise.withResolvers();
+  let attempts = 0, retries = 0, body;
+  globalThis.fetch = async (url, options) => {
+    assert.equal(url, config.api + '/subscriptions');
+    if (++attempts === 1) {
+      started.resolve();
+      return new Promise((_, reject) => options.signal.addEventListener('abort',()=>reject(options.signal.reason)));
+    }
+    if (attempts === 2) {
+      body = options.body;
+      throw new DOMException('timeout','AbortError');
+    }
+    assert.equal(options.body, body);
+    return Response.json({token:'retry'});
+  };
+  const recovery = assert.rejects(restorePushPreferences(config), /no respon/);
+  await started.promise;
+  const state = await enablePush(config, {events:['goal'],targets:['team']}, true, ()=>retries++);
+  await recovery;
+  assert.equal(state.configuredDevice, true);
+  assert.equal(attempts, 3);
+  assert.equal(retries, 1);
+  globalThis.fetch = async () => new Response(null,{status:400});
+  await assert.rejects(enablePush(config, undefined, false, ()=>retries++), /400/);
+  assert.equal(retries, 1);
+});

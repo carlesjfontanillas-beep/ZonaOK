@@ -137,7 +137,7 @@
 </main>
 
 <script type="module">
-  import { pushStatus, enablePush, testPush, disablePush, syncPushPreferences, restorePushPreferences } from './zonaok-push-client.js?v=20261213-activation-retry3';
+  import { pushStatus, enablePush, testPush, disablePush, syncPushPreferences, restorePushPreferences } from './zonaok-push-client.js?v=20261213-activation-retry4';
   const config = {
     api: 'https://zonaok-push.carles-j-fontanillas.workers.dev',
     publicKey: 'BOCyjlpx0e7o6RNcjowDmf5ceBwoO4shUh0JcmIYxCruRzauTVwMOhANs8puiJ0YaW50_gxUMbqynarl71YyT5s'
@@ -213,6 +213,7 @@
   let preferenceSync = null;
   let restoringPreferences = false;
   let activating = false;
+  let activationVersion = 0;
   let changedDuringRestore = false;
   function syncLatestPreferences() {
     if (!pushStatus().configuredDevice || !latest?.pendingSync) return Promise.resolve();
@@ -236,10 +237,12 @@
   }
   async function restorePreferences() {
     if (restoringPreferences || activating) return;
+    const version = activationVersion;
     restoringPreferences = true;
     changedDuringRestore = false;
     try {
       const saved = await restorePushPreferences(config);
+      if (version !== activationVersion) return;
       if (changedDuringRestore || latest?.pendingSync) {
         if (saved !== null) await syncLatestPreferences();
         else render('Preferències conservades en aquest dispositiu.');
@@ -266,6 +269,7 @@
         render('Preferències locals conservades; la còpia del servidor és diferent.');
       }
     } catch (_) {
+      if (version !== activationVersion) return;
       render('No s’han pogut recuperar les preferències del servidor. Les opcions locals es mantenen.');
     } finally {
       restoringPreferences = false;
@@ -296,8 +300,11 @@
     // Activation must remain a direct user gesture, even during restoration.
     void run(enable, async () => {
       activating = true;
+      activationVersion++;
+      render('Activant les notificacions en aquest dispositiu…');
       try {
-        await enablePush(config, latest ? preferences() : undefined, Boolean(latest?.pendingSync));
+        await enablePush(config, latest ? preferences() : undefined, Boolean(latest?.pendingSync),
+          () => render('El servidor no ha confirmat l’alta. Ho tornem a provar automàticament…'));
       } finally { activating = false; }
       render();
       void restorePreferences();
