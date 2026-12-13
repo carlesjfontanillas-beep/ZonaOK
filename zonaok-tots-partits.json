@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-13T15:12:32Z",
+  "updatedAt": "2026-12-13T15:19:52Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-13T04:05:58Z",
@@ -314,13 +314,13 @@
       "unresolvedCount": 3
     },
     "directe": {
-      "capturedAt": "2026-12-13T15:12:31Z",
-      "mergedAt": "2026-12-13T15:12:32Z",
+      "capturedAt": "2026-12-13T15:19:51Z",
+      "mergedAt": "2026-12-13T15:19:52Z",
       "new": 0,
-      "updated": 3,
+      "updated": 7,
       "unmatched": 1,
       "ambiguousOrInvalid": 0,
-      "unchanged": 28,
+      "unchanged": 27,
       "stateRegistered": 0
     },
     "actes": {
@@ -177283,9 +177283,9 @@
       "venue": "CLUB ESPORTIU NOIA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "156305",
+      "leagueId": "4814",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4814&vista=calendar&partido=156305",
       "status": "FINAL",
       "round": "",
       "homeScore": 2,
@@ -177302,7 +177302,8 @@
         "proof": "unique-season-pair"
       },
       "finalDetectedAt": "2026-12-13T13:47:49Z",
-      "lastDirecteAt": "2026-12-13T13:53:48Z"
+      "lastDirecteAt": "2026-12-13T15:19:51Z",
+      "actaState": "pending"
     },
     {
       "iso": "2026-12-13",
@@ -177313,9 +177314,9 @@
       "venue": "PAVELLÓ MUNICIPAL PUJOLET",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "156423",
+      "leagueId": "4814",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4814&vista=calendar&partido=156423",
       "status": "FINAL",
       "round": "",
       "homeScore": 1,
@@ -177326,7 +177327,8 @@
       "directeUpdatedAt": "2026-12-13T14:14:58Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T14:07:39Z",
-      "lastDirecteAt": "2026-12-13T14:14:58Z"
+      "lastDirecteAt": "2026-12-13T15:19:51Z",
+      "actaState": "pending"
     },
     {
       "iso": "2026-12-13",
@@ -177514,9 +177516,9 @@
       "venue": "TORDERA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "146921",
+      "leagueId": "4776",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4776&vista=calendar&partido=146921",
       "status": "FINAL",
       "round": "",
       "homeScore": 3,
@@ -177527,7 +177529,8 @@
       "directeUpdatedAt": "2026-12-13T15:00:43Z",
       "lastAgendaAt": "2026-11-28T09:35:02Z",
       "finalDetectedAt": "2026-12-13T15:00:43Z",
-      "lastDirecteAt": "2026-12-13T15:00:43Z"
+      "lastDirecteAt": "2026-12-13T15:19:51Z",
+      "actaState": "pending"
     },
     {
       "iso": "2026-12-13",
@@ -177765,12 +177768,12 @@
       "homeScore": 5,
       "awayScore": 1,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-13T15:12:31Z",
+      "scoreUpdatedAt": "2026-12-13T15:19:51Z",
       "scoreSource": "En directe",
-      "directeUpdatedAt": "2026-12-13T15:12:31Z",
+      "directeUpdatedAt": "2026-12-13T15:19:51Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T15:12:31Z",
-      "lastDirecteAt": "2026-12-13T15:12:31Z"
+      "lastDirecteAt": "2026-12-13T15:19:51Z"
     },
     {
       "iso": "2026-12-13",
@@ -177808,21 +177811,23 @@
       "matchId": "",
       "leagueId": "",
       "actaUrl": "",
-      "status": "",
+      "status": "FINAL",
       "round": "",
-      "homeScore": null,
-      "awayScore": null,
+      "homeScore": 2,
+      "awayScore": 1,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "",
-      "scoreSource": "",
-      "directeUpdatedAt": "",
+      "scoreUpdatedAt": "2026-12-13T15:19:51Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-13T15:19:51Z",
       "lastAgendaAt": "2026-12-11T08:25:10Z",
       "agendaScheduleChange": {
         "previousIso": "2026-12-13",
         "previousTime": "16:15",
         "capturedAt": "2026-12-11T08:25:10Z",
         "proof": "unique-season-pair"
-      }
+      },
+      "finalDetectedAt": "2026-12-13T15:19:51Z",
+      "lastDirecteAt": "2026-12-13T15:19:51Z"
     },
     {
       "iso": "2026-12-13",
@@ -177836,15 +177841,17 @@
       "matchId": "",
       "leagueId": "",
       "actaUrl": "",
-      "status": "",
+      "status": "FINAL",
       "round": "",
-      "homeScore": null,
-      "awayScore": null,
+      "homeScore": 4,
+      "awayScore": 2,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "",
-      "scoreSource": "",
-      "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "scoreUpdatedAt": "2026-12-13T15:19:51Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-13T15:19:51Z",
+      "lastAgendaAt": "2026-11-27T06:12:13Z",
+      "finalDetectedAt": "2026-12-13T15:19:51Z",
+      "lastDirecteAt": "2026-12-13T15:19:51Z"
     },
     {
       "iso": "2026-12-13",
@@ -177880,15 +177887,17 @@
       "matchId": "",
       "leagueId": "",
       "actaUrl": "",
-      "status": "",
+      "status": "FINAL",
       "round": "",
-      "homeScore": null,
-      "awayScore": null,
+      "homeScore": 6,
+      "awayScore": 6,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "",
-      "scoreSource": "",
-      "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "scoreUpdatedAt": "2026-12-13T15:19:51Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-13T15:19:51Z",
+      "lastAgendaAt": "2026-11-27T06:12:13Z",
+      "finalDetectedAt": "2026-12-13T15:19:51Z",
+      "lastDirecteAt": "2026-12-13T15:19:51Z"
     },
     {
       "iso": "2026-12-13",
@@ -291030,8 +291039,8 @@
   ],
   "stats": {
     "total": 12251,
-    "withScores": 7224,
-    "withActaLinks": 7110,
+    "withScores": 7227,
+    "withActaLinks": 7113,
     "verifiedActes": 6857
   },
   "clubLogos": {

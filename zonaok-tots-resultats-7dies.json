@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-13T15:12:32Z",
+  "publishedAt": "2026-12-13T15:19:52Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "resultats-7dies",
   "agendaCount": 12251,
@@ -15539,9 +15539,9 @@
       "venue": "CLUB ESPORTIU NOIA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "156305",
+      "leagueId": "4814",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4814&vista=calendar&partido=156305",
       "status": "FINAL",
       "round": "",
       "homeScore": 2,
@@ -15558,7 +15558,8 @@
         "proof": "unique-season-pair"
       },
       "finalDetectedAt": "2026-12-13T13:47:49Z",
-      "lastDirecteAt": "2026-12-13T13:53:48Z"
+      "lastDirecteAt": "2026-12-13T15:19:51Z",
+      "actaState": "pending"
     },
     {
       "iso": "2026-12-13",
@@ -15569,9 +15570,9 @@
       "venue": "PAVELLÓ MUNICIPAL PUJOLET",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "156423",
+      "leagueId": "4814",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4814&vista=calendar&partido=156423",
       "status": "FINAL",
       "round": "",
       "homeScore": 1,
@@ -15582,7 +15583,8 @@
       "directeUpdatedAt": "2026-12-13T14:14:58Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T14:07:39Z",
-      "lastDirecteAt": "2026-12-13T14:14:58Z"
+      "lastDirecteAt": "2026-12-13T15:19:51Z",
+      "actaState": "pending"
     },
     {
       "iso": "2026-12-13",
@@ -15770,9 +15772,9 @@
       "venue": "TORDERA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "146921",
+      "leagueId": "4776",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4776&vista=calendar&partido=146921",
       "status": "FINAL",
       "round": "",
       "homeScore": 3,
@@ -15783,7 +15785,8 @@
       "directeUpdatedAt": "2026-12-13T15:00:43Z",
       "lastAgendaAt": "2026-11-28T09:35:02Z",
       "finalDetectedAt": "2026-12-13T15:00:43Z",
-      "lastDirecteAt": "2026-12-13T15:00:43Z"
+      "lastDirecteAt": "2026-12-13T15:19:51Z",
+      "actaState": "pending"
     },
     {
       "iso": "2026-12-13",
@@ -15977,12 +15980,12 @@
       "homeScore": 5,
       "awayScore": 1,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-13T15:12:31Z",
+      "scoreUpdatedAt": "2026-12-13T15:19:51Z",
       "scoreSource": "En directe",
-      "directeUpdatedAt": "2026-12-13T15:12:31Z",
+      "directeUpdatedAt": "2026-12-13T15:19:51Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T15:12:31Z",
-      "lastDirecteAt": "2026-12-13T15:12:31Z"
+      "lastDirecteAt": "2026-12-13T15:19:51Z"
     },
     {
       "iso": "2026-12-13",
@@ -16007,6 +16010,84 @@
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T15:00:43Z",
       "lastDirecteAt": "2026-12-13T15:00:43Z"
+    },
+    {
+      "iso": "2026-12-13",
+      "time": "15:00",
+      "competition": "FEM 15 OR",
+      "home": "MOLLET HC B",
+      "away": "INNOAESTHETICS HC SANT JUST",
+      "venue": "PAVELLO MOLLET",
+      "homeLogo": "",
+      "awayLogo": "",
+      "matchId": "",
+      "leagueId": "",
+      "actaUrl": "",
+      "status": "FINAL",
+      "round": "",
+      "homeScore": 2,
+      "awayScore": 1,
+      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "scoreUpdatedAt": "2026-12-13T15:19:51Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-13T15:19:51Z",
+      "lastAgendaAt": "2026-12-11T08:25:10Z",
+      "agendaScheduleChange": {
+        "previousIso": "2026-12-13",
+        "previousTime": "16:15",
+        "capturedAt": "2026-12-11T08:25:10Z",
+        "proof": "unique-season-pair"
+      },
+      "finalDetectedAt": "2026-12-13T15:19:51Z",
+      "lastDirecteAt": "2026-12-13T15:19:51Z"
+    },
+    {
+      "iso": "2026-12-13",
+      "time": "15:00",
+      "competition": "JUVENIL OR 7",
+      "home": "PONS LLEIDA A",
+      "away": "FENIE ENERGIA CERDANYOLA CCH A",
+      "venue": "PAVELLO MUNICIPAL ONZE DE SETEMBRE",
+      "homeLogo": "",
+      "awayLogo": "",
+      "matchId": "",
+      "leagueId": "",
+      "actaUrl": "",
+      "status": "FINAL",
+      "round": "",
+      "homeScore": 4,
+      "awayScore": 2,
+      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "scoreUpdatedAt": "2026-12-13T15:19:51Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-13T15:19:51Z",
+      "lastAgendaAt": "2026-11-27T06:12:13Z",
+      "finalDetectedAt": "2026-12-13T15:19:51Z",
+      "lastDirecteAt": "2026-12-13T15:19:51Z"
+    },
+    {
+      "iso": "2026-12-13",
+      "time": "15:00",
+      "competition": "JUVENIL PLATA 4",
+      "home": "CH LLORET CAFÈS CORNELLÀ",
+      "away": "VIATGES ADÒNIA CASSANENC",
+      "venue": "PAVELLÓ MUNICIPAL D ESPORTS LLORET",
+      "homeLogo": "",
+      "awayLogo": "",
+      "matchId": "",
+      "leagueId": "",
+      "actaUrl": "",
+      "status": "FINAL",
+      "round": "",
+      "homeScore": 6,
+      "awayScore": 6,
+      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "scoreUpdatedAt": "2026-12-13T15:19:51Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-13T15:19:51Z",
+      "lastAgendaAt": "2026-11-27T06:12:13Z",
+      "finalDetectedAt": "2026-12-13T15:19:51Z",
+      "lastDirecteAt": "2026-12-13T15:19:51Z"
     }
   ]
 }
