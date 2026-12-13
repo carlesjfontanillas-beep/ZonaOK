@@ -47,7 +47,7 @@ async function request(api, path, {method = 'POST', body, token} = {}) {
     method, headers, body: body === undefined ? undefined : JSON.stringify(body),
     cache: 'no-store', credentials: 'omit', signal: controller.signal
   }); } catch (error) {
-    if (error.name === 'AbortError') throw new Error('El servidor Push no respon. Torna-ho a provar.');
+    if (error.name === 'AbortError') { const timeout = new Error('El servidor Push no respon (' + path + '). Torna-ho a provar.'); timeout.uncertain = true; throw timeout; }
     throw error;
   } finally { clearTimeout(timer); }
   if (!response.ok) {
@@ -118,7 +118,9 @@ export async function enablePush(config, preferences, explicitEdit = false) {
     rememberDevice(api, result.token);
     return pushStatus();
   } catch (error) {
-    if (created) await subscription.unsubscribe().catch(() => {});
+    // A timeout may occur after the server has already saved the device.
+    // Preserve its browser subscription so the next attempt uses the same keys.
+    if (created && error.status >= 400 && error.status < 500 && error.status !== 408 && error.status !== 429) await subscription.unsubscribe().catch(() => {});
     throw error;
   }
 }
