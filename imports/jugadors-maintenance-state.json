@@ -526257,6 +526257,54 @@
       "statsAttemptRevision": 4,
       "partial": false,
       "incompleteReason": "TimeoutError"
+    },
+    "4775|146655": {
+      "status": "pending",
+      "fingerprint": "[0,2,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4775&vista=calendar&partido=146655\"]",
+      "checkedAt": "2026-12-13T16:09:19.043073+00:00",
+      "statsAttemptRevision": 4,
+      "partial": false,
+      "incompleteReason": "TimeoutError"
+    },
+    "4781|153215": {
+      "status": "pending",
+      "fingerprint": "[3,1,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153215\"]",
+      "checkedAt": "2026-12-13T16:09:58.069485+00:00",
+      "statsAttemptRevision": 4,
+      "partial": false,
+      "incompleteReason": "timeout"
+    },
+    "4776|146921": {
+      "status": "pending",
+      "fingerprint": "[3,5,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4776&vista=calendar&partido=146921\"]",
+      "checkedAt": "2026-12-13T16:09:52.427471+00:00",
+      "statsAttemptRevision": 4,
+      "partial": false,
+      "incompleteReason": "TimeoutError"
+    },
+    "4779|147845": {
+      "status": "pending",
+      "fingerprint": "[1,3,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=147845\"]",
+      "checkedAt": "2026-12-13T16:09:58.069458+00:00",
+      "statsAttemptRevision": 4,
+      "partial": false,
+      "incompleteReason": "timeout"
+    },
+    "4776|146914": {
+      "status": "pending",
+      "fingerprint": "[2,1,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4776&vista=calendar&partido=146914\"]",
+      "checkedAt": "2026-12-13T16:09:52.427444+00:00",
+      "statsAttemptRevision": 4,
+      "partial": false,
+      "incompleteReason": "TimeoutError"
+    },
+    "4775|146653": {
+      "status": "pending",
+      "fingerprint": "[3,4,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4775&vista=calendar&partido=146653\"]",
+      "checkedAt": "2026-12-13T16:09:19.043043+00:00",
+      "statsAttemptRevision": 4,
+      "partial": false,
+      "incompleteReason": "TimeoutError"
     }
   }
 }

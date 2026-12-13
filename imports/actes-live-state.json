@@ -10,9 +10,9 @@
     "4814": "2026-12-13T12:30:25Z",
     "4787": "2026-12-13T13:32:08Z",
     "4781": "2026-12-13T13:53:14Z",
-    "4815": "2026-12-13T12:04:07Z",
+    "4815": "2026-12-13T16:05:33Z",
     "4785": "2026-12-13T13:32:32Z",
-    "4782": "2026-12-12T22:50:00Z",
+    "4782": "2026-12-13T16:04:40Z",
     "4786": "2026-12-13T13:53:32Z",
     "4807": "2026-12-13T12:30:19Z",
     "4784": "2026-12-13T13:52:56Z",
@@ -22,7 +22,7 @@
     "4774": "2026-12-13T01:02:34Z",
     "4776": "2026-12-13T13:53:49Z",
     "4788": "2026-12-02T22:02:31Z",
-    "4793": "2026-12-13T12:04:02Z",
+    "4793": "2026-12-13T16:05:15Z",
     "4805": "2026-12-13T12:30:35Z",
     "5045": "2026-12-11T22:35:09Z",
     "4783": "2026-12-13T13:31:48Z",
@@ -41,7 +41,7 @@
     "4817": "2026-12-04T19:53:33Z",
     "4823": "2026-12-13T12:04:12Z",
     "4812": "2026-12-13T12:03:58Z",
-    "4811": "2026-12-13T01:02:28Z",
+    "4811": "2026-12-13T16:04:57Z",
     "4818": "2026-12-13T12:03:53Z",
     "4821": "2026-12-13T12:03:44Z",
     "4825": "2026-12-13T12:30:14Z",
@@ -72,18 +72,18 @@
       },
       "total": 727,
       "catalogTotal": 12251,
-      "identified": 137,
-      "actaRequired": 168,
+      "identified": 576,
+      "actaRequired": 599,
       "nationalScoreOnly": 20,
       "nationalWithScore": 20,
       "nationalMissingScore": 0,
-      "allWindowMissingScores": 150,
-      "missingHistoricalIDs": 31,
+      "allWindowMissingScores": 108,
+      "missingHistoricalIDs": 23,
       "missingHistoricalScores": 0,
-      "historical": 168,
-      "verified": 17,
-      "historicalUnverified": 151,
-      "pendingWithID": 120
+      "historical": 599,
+      "verified": 396,
+      "historicalUnverified": 203,
+      "pendingWithID": 180
     },
     "after": {
       "window": {
@@ -92,70 +92,80 @@
       },
       "total": 727,
       "catalogTotal": 12251,
-      "identified": 137,
-      "actaRequired": 168,
+      "identified": 576,
+      "actaRequired": 599,
       "nationalScoreOnly": 20,
       "nationalWithScore": 20,
       "nationalMissingScore": 0,
-      "allWindowMissingScores": 150,
-      "missingHistoricalIDs": 31,
+      "allWindowMissingScores": 108,
+      "missingHistoricalIDs": 23,
       "missingHistoricalScores": 0,
-      "historical": 168,
-      "verified": 17,
-      "historicalUnverified": 151,
-      "pendingWithID": 120
+      "historical": 599,
+      "verified": 396,
+      "historicalUnverified": 203,
+      "pendingWithID": 180
     },
     "legacyIDs": 0,
     "calendarIDs": 0,
     "checks": [
       {
-        "league": "4784",
+        "league": "4782",
         "error": "TimeoutError"
       },
       {
-        "league": "4781",
+        "league": "4811",
         "error": "TimeoutError"
       },
       {
-        "league": "4786",
+        "league": "4793",
         "error": "TimeoutError"
       },
       {
-        "league": "4776",
+        "league": "4815",
         "error": "TimeoutError"
       }
     ],
     "untriedLeagues": 0,
+    "territorialDiscovery": {
+      "TARRAGONA": {
+        "status": "control_unavailable"
+      },
+      "LLEIDA": {
+        "status": "control_unavailable"
+      },
+      "BARCELONA": {
+        "status": "control_unavailable"
+      },
+      "GIRONA": {
+        "status": "control_unavailable"
+      }
+    },
     "selectedLeagues": [
-      "4784",
-      "4781",
-      "4786",
-      "4776",
-      "4779",
       "4782",
       "4811",
-      "4824",
-      "4812",
-      "4814",
+      "4793",
+      "4815",
       "4805",
-      "4810"
+      "4789",
+      "4810",
+      "4806"
     ],
     "priorityLeagues": {
-      "4782": 7,
-      "4779": 1,
-      "4781": 1,
-      "4810": 2,
-      "4811": 3,
-      "4804": 1,
-      "4805": 1,
-      "4786": 2,
-      "4783": 1,
-      "4784": 7,
-      "4824": 1,
-      "4776": 1,
-      "4790": 1,
-      "4812": 1,
-      "4814": 1
+      "4810": 1,
+      "4811": 1,
+      "4781": 2,
+      "4806": 2,
+      "4802": 1,
+      "4784": 2,
+      "4785": 3,
+      "4789": 3,
+      "4790": 2,
+      "4815": 1,
+      "4782": 1,
+      "4793": 1,
+      "4786": 1,
+      "4787": 1,
+      "4805": 1
     },
     "unresolvedWithoutLeague": 0,
     "territorialCandidates": 1
@@ -194,7 +204,11 @@
     "4813|158140": 1,
     "4790|149129": 1,
     "4813|158196": 1,
-    "4824|162753": 1
+    "4824|162753": 1,
+    "4814|156298": 1,
+    "4815|156678": 1,
+    "4818|161393": 1,
+    "4810|154652": 1
   },
   "windowActAttempts": {
     "4789|152510": "2026-11-28T12:49:37.624649+00:00",
@@ -1141,10 +1155,10 @@
     "4813|158140": "2026-12-13T12:32:24.405477+00:00",
     "4790|149129": "2026-12-13T12:32:59.321125+00:00",
     "4813|158196": "2026-12-13T12:33:24.746671+00:00",
-    "4814|156298": "2026-12-12T10:56:07.027968+00:00",
-    "4815|156678": "2026-12-12T11:12:46.283827+00:00",
-    "4818|161393": "2026-12-12T11:12:46.297438+00:00",
-    "4810|154652": "2026-12-12T11:20:17.679733+00:00",
+    "4814|156298": "2026-12-13T16:07:04.807924+00:00",
+    "4815|156678": "2026-12-13T16:07:04.807950+00:00",
+    "4818|161393": "2026-12-13T16:08:12.052611+00:00",
+    "4810|154652": "2026-12-13T16:08:12.052637+00:00",
     "4810|154653": "2026-12-12T11:20:17.687195+00:00",
     "4811|154749": "2026-12-12T11:20:25.467625+00:00",
     "4823|161795": "2026-12-12T11:20:25.474689+00:00",
@@ -1436,7 +1450,13 @@
     "4784|151620": "2026-12-13T13:58:09.034163+00:00",
     "4784|151733": "2026-12-13T13:58:09.034193+00:00",
     "4784|151788": "2026-12-13T13:58:14.739366+00:00",
-    "4785|150455": "2026-12-13T13:58:14.739410+00:00"
+    "4785|150455": "2026-12-13T13:58:14.739410+00:00",
+    "4775|146653": "2026-12-13T16:09:19.043043+00:00",
+    "4775|146655": "2026-12-13T16:09:19.043073+00:00",
+    "4776|146914": "2026-12-13T16:09:52.427444+00:00",
+    "4776|146921": "2026-12-13T16:09:52.427471+00:00",
+    "4779|147845": "2026-12-13T16:09:58.069458+00:00",
+    "4781|153215": "2026-12-13T16:09:58.069485+00:00"
   },
   "matchDiagnostics": {
     "4789|152510": {
@@ -9936,36 +9956,36 @@
       }
     },
     "4814|156298": {
-      "status": "verified",
-      "reason": null,
-      "checkedAt": "2026-12-12T10:56:07.027968+00:00",
+      "status": "pending",
+      "reason": "TimeoutError",
+      "checkedAt": "2026-12-13T16:07:04.807924+00:00",
       "staffSides": {
         "home": 2,
         "away": 2
       }
     },
     "4815|156678": {
-      "status": "verified",
-      "reason": null,
-      "checkedAt": "2026-12-12T11:12:46.283827+00:00",
+      "status": "pending",
+      "reason": "TimeoutError",
+      "checkedAt": "2026-12-13T16:07:04.807950+00:00",
       "staffSides": {
         "home": 2,
         "away": 1
       }
     },
     "4818|161393": {
-      "status": "verified",
-      "reason": null,
-      "checkedAt": "2026-12-12T11:12:46.297438+00:00",
+      "status": "pending",
+      "reason": "TimeoutError",
+      "checkedAt": "2026-12-13T16:08:12.052611+00:00",
       "staffSides": {
         "home": 3,
         "away": 2
       }
     },
     "4810|154652": {
-      "status": "verified",
-      "reason": null,
-      "checkedAt": "2026-12-12T11:20:17.679733+00:00",
+      "status": "pending",
+      "reason": "TimeoutError",
+      "checkedAt": "2026-12-13T16:08:12.052637+00:00",
       "staffSides": {
         "home": 2,
         "away": 2
@@ -12598,6 +12618,60 @@
         "home": 0,
         "away": 0
       }
+    },
+    "4775|146653": {
+      "status": "pending",
+      "reason": "TimeoutError",
+      "checkedAt": "2026-12-13T16:09:19.043043+00:00",
+      "staffSides": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    "4775|146655": {
+      "status": "pending",
+      "reason": "TimeoutError",
+      "checkedAt": "2026-12-13T16:09:19.043073+00:00",
+      "staffSides": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    "4776|146914": {
+      "status": "pending",
+      "reason": "TimeoutError",
+      "checkedAt": "2026-12-13T16:09:52.427444+00:00",
+      "staffSides": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    "4776|146921": {
+      "status": "pending",
+      "reason": "TimeoutError",
+      "checkedAt": "2026-12-13T16:09:52.427471+00:00",
+      "staffSides": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    "4779|147845": {
+      "status": "pending",
+      "reason": "timeout",
+      "checkedAt": "2026-12-13T16:09:58.069458+00:00",
+      "staffSides": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    "4781|153215": {
+      "status": "pending",
+      "reason": "timeout",
+      "checkedAt": "2026-12-13T16:09:58.069485+00:00",
+      "staffSides": {
+        "home": 0,
+        "away": 0
+      }
     }
   },
   "lastActs": {
@@ -12609,18 +12683,18 @@
       },
       "total": 727,
       "catalogTotal": 12251,
-      "identified": 137,
-      "actaRequired": 168,
+      "identified": 576,
+      "actaRequired": 599,
       "nationalScoreOnly": 20,
       "nationalWithScore": 20,
       "nationalMissingScore": 0,
-      "allWindowMissingScores": 150,
-      "missingHistoricalIDs": 31,
+      "allWindowMissingScores": 108,
+      "missingHistoricalIDs": 23,
       "missingHistoricalScores": 0,
-      "historical": 168,
-      "verified": 17,
-      "historicalUnverified": 151,
-      "pendingWithID": 120
+      "historical": 599,
+      "verified": 396,
+      "historicalUnverified": 203,
+      "pendingWithID": 180
     },
     "after": {
       "window": {
@@ -12629,18 +12703,18 @@
       },
       "total": 727,
       "catalogTotal": 12251,
-      "identified": 137,
-      "actaRequired": 168,
+      "identified": 576,
+      "actaRequired": 599,
       "nationalScoreOnly": 20,
       "nationalWithScore": 20,
       "nationalMissingScore": 0,
-      "allWindowMissingScores": 150,
-      "missingHistoricalIDs": 31,
+      "allWindowMissingScores": 108,
+      "missingHistoricalIDs": 23,
       "missingHistoricalScores": 0,
-      "historical": 168,
-      "verified": 17,
-      "historicalUnverified": 151,
-      "pendingWithID": 120
+      "historical": 599,
+      "verified": 396,
+      "historicalUnverified": 203,
+      "pendingWithID": 180
     },
     "selected": 40,
     "attempted": 10,
@@ -12652,91 +12726,91 @@
     },
     "reusedVerified": 0,
     "matchDiagnostics": {
-      "4779|148208": {
+      "4814|156298": {
         "status": "pending",
         "reason": "TimeoutError",
-        "checkedAt": "2026-12-13T13:55:21.148959+00:00",
+        "checkedAt": "2026-12-13T16:07:04.807924+00:00",
+        "staffSides": {
+          "home": 2,
+          "away": 2
+        }
+      },
+      "4815|156678": {
+        "status": "pending",
+        "reason": "TimeoutError",
+        "checkedAt": "2026-12-13T16:07:04.807950+00:00",
+        "staffSides": {
+          "home": 2,
+          "away": 1
+        }
+      },
+      "4818|161393": {
+        "status": "pending",
+        "reason": "TimeoutError",
+        "checkedAt": "2026-12-13T16:08:12.052611+00:00",
+        "staffSides": {
+          "home": 3,
+          "away": 2
+        }
+      },
+      "4810|154652": {
+        "status": "pending",
+        "reason": "TimeoutError",
+        "checkedAt": "2026-12-13T16:08:12.052637+00:00",
+        "staffSides": {
+          "home": 2,
+          "away": 2
+        }
+      },
+      "4775|146653": {
+        "status": "pending",
+        "reason": "TimeoutError",
+        "checkedAt": "2026-12-13T16:09:19.043043+00:00",
         "staffSides": {
           "home": 0,
           "away": 0
         }
       },
-      "4783|150792": {
+      "4775|146655": {
         "status": "pending",
         "reason": "TimeoutError",
-        "checkedAt": "2026-12-13T13:55:21.148988+00:00",
+        "checkedAt": "2026-12-13T16:09:19.043073+00:00",
         "staffSides": {
           "home": 0,
           "away": 0
         }
       },
-      "4784|151396": {
+      "4776|146914": {
         "status": "pending",
         "reason": "TimeoutError",
-        "checkedAt": "2026-12-13T13:56:28.375759+00:00",
+        "checkedAt": "2026-12-13T16:09:52.427444+00:00",
         "staffSides": {
           "home": 0,
           "away": 0
         }
       },
-      "4784|151452": {
+      "4776|146921": {
         "status": "pending",
         "reason": "TimeoutError",
-        "checkedAt": "2026-12-13T13:56:28.375787+00:00",
+        "checkedAt": "2026-12-13T16:09:52.427471+00:00",
         "staffSides": {
           "home": 0,
           "away": 0
         }
       },
-      "4784|151453": {
-        "status": "pending",
-        "reason": "TimeoutError",
-        "checkedAt": "2026-12-13T13:57:35.653099+00:00",
-        "staffSides": {
-          "home": 0,
-          "away": 0
-        }
-      },
-      "4784|151566": {
-        "status": "pending",
-        "reason": "TimeoutError",
-        "checkedAt": "2026-12-13T13:57:35.653121+00:00",
-        "staffSides": {
-          "home": 0,
-          "away": 0
-        }
-      },
-      "4784|151620": {
-        "status": "pending",
-        "reason": "TimeoutError",
-        "checkedAt": "2026-12-13T13:58:09.034163+00:00",
-        "staffSides": {
-          "home": 0,
-          "away": 0
-        }
-      },
-      "4784|151733": {
-        "status": "pending",
-        "reason": "TimeoutError",
-        "checkedAt": "2026-12-13T13:58:09.034193+00:00",
-        "staffSides": {
-          "home": 0,
-          "away": 0
-        }
-      },
-      "4784|151788": {
+      "4779|147845": {
         "status": "pending",
         "reason": "timeout",
-        "checkedAt": "2026-12-13T13:58:14.739366+00:00",
+        "checkedAt": "2026-12-13T16:09:58.069458+00:00",
         "staffSides": {
           "home": 0,
           "away": 0
         }
       },
-      "4785|150455": {
+      "4781|153215": {
         "status": "pending",
         "reason": "timeout",
-        "checkedAt": "2026-12-13T13:58:14.739410+00:00",
+        "checkedAt": "2026-12-13T16:09:58.069485+00:00",
         "staffSides": {
           "home": 0,
           "away": 0
@@ -12744,63 +12818,68 @@
       }
     },
     "deferredSourceActs": [
-      "4781|153204"
+      "4781|153204",
+      "4776|146912",
+      "4789|152962",
+      "4811|155354",
+      "4791|159295",
+      "4781|154034"
     ],
-    "remainingEligible": 120,
+    "remainingEligible": 180,
     "coverage": {
-      "verifiedWithAllTrackedFields": 17,
+      "verifiedWithAllTrackedFields": 396,
       "verifiedWithGaps": 0,
       "playerFields": {
         "Núm.": {
-          "present": 252,
+          "present": 5895,
           "missing": 0
         },
         "P": {
-          "present": 252,
+          "present": 5895,
           "missing": 0
         },
         "C": {
-          "present": 252,
+          "present": 5895,
           "missing": 0
         },
         "5i": {
-          "present": 252,
+          "present": 5895,
           "missing": 0
         },
         "G": {
-          "present": 252,
+          "present": 5895,
           "missing": 0
         },
         "As": {
-          "present": 252,
+          "present": 5895,
           "missing": 0
         },
         "PEN": {
-          "present": 252,
+          "present": 5895,
           "missing": 0
         },
         "FD": {
-          "present": 252,
+          "present": 5895,
           "missing": 0
         },
         "F→": {
-          "present": 252,
+          "present": 5895,
           "missing": 0
         },
         "F←": {
-          "present": 252,
+          "present": 5895,
           "missing": 0
         },
         "TA": {
-          "present": 252,
+          "present": 5895,
           "missing": 0
         },
         "TB": {
-          "present": 252,
+          "present": 5895,
           "missing": 0
         },
         "TR": {
-          "present": 252,
+          "present": 5895,
           "missing": 0
         }
       },
@@ -12814,8 +12893,116 @@
       "unconfirmedGapsByMatch": {}
     },
     "remainingAudit": 0,
-    "pendingCompleteActs": 120,
+    "pendingCompleteActs": 180,
     "pendingByMatch": {
+      "4775|146653": {
+        "iso": "2026-12-13",
+        "competition": "NACIONAL CATALANA FEMENINA",
+        "home": "VICIO PHC SANT CUGAT",
+        "away": "GENERALI HC PALAU",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4775&vista=calendar&partido=146653",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {
+          "status": "pending",
+          "reason": "TimeoutError",
+          "checkedAt": "2026-12-13T16:09:19.043043+00:00",
+          "staffSides": {
+            "home": 0,
+            "away": 0
+          }
+        }
+      },
+      "4775|146655": {
+        "iso": "2026-12-13",
+        "competition": "NACIONAL CATALANA FEMENINA",
+        "home": "FENIE ENERGIA CERDANYOLA CCH",
+        "away": "OXFORD HC SALT",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4775&vista=calendar&partido=146655",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {
+          "status": "pending",
+          "reason": "TimeoutError",
+          "checkedAt": "2026-12-13T16:09:19.043073+00:00",
+          "staffSides": {
+            "home": 0,
+            "away": 0
+          }
+        }
+      },
+      "4776|146912": {
+        "iso": "2026-12-06",
+        "competition": "1ª CATALANA GRUP A",
+        "home": "CPI ESPANYOL",
+        "away": "GENERALI HC PALAU",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4776&vista=calendar&partido=146912",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {
+          "status": "pending",
+          "reason": "summary_empty",
+          "checkedAt": "2026-12-13T04:11:20.388869+00:00",
+          "staffSides": {
+            "home": 0,
+            "away": 0
+          }
+        }
+      },
+      "4776|146914": {
+        "iso": "2026-12-13",
+        "competition": "1ª CATALANA GRUP A",
+        "home": "CH OLOT A",
+        "away": "ANDBANK- ANDORRA HOQUEI CLUB",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4776&vista=calendar&partido=146914",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {
+          "status": "pending",
+          "reason": "TimeoutError",
+          "checkedAt": "2026-12-13T16:09:52.427444+00:00",
+          "staffSides": {
+            "home": 0,
+            "away": 0
+          }
+        }
+      },
+      "4776|146921": {
+        "iso": "2026-12-13",
+        "competition": "1ª CATALANA GRUP A",
+        "home": "CLUB PATI TORDERA",
+        "away": "GENERALI HC PALAU",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4776&vista=calendar&partido=146921",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {
+          "status": "pending",
+          "reason": "TimeoutError",
+          "checkedAt": "2026-12-13T16:09:52.427471+00:00",
+          "staffSides": {
+            "home": 0,
+            "away": 0
+          }
+        }
+      },
+      "4779|147845": {
+        "iso": "2026-12-13",
+        "competition": "2ª CATALANA GRUP A",
+        "home": "UNIÓ ESPORTIVA D'HORTA",
+        "away": "HC VALLS INTEC ENGINYERIA",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=147845",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {
+          "status": "pending",
+          "reason": "timeout",
+          "checkedAt": "2026-12-13T16:09:58.069458+00:00",
+          "staffSides": {
+            "home": 0,
+            "away": 0
+          }
+        }
+      },
       "4779|148208": {
         "iso": "2026-12-13",
         "competition": "2ª CATALANA GRUP C",
@@ -12831,6 +13018,24 @@
           "staffSides": {
             "home": 0,
             "away": 0
+          }
+        }
+      },
+      "4779|148211": {
+        "iso": "2026-12-11",
+        "competition": "2ª CATALANA GRUP C",
+        "home": "CP SUBUR SITGES",
+        "away": "SE LA SALLE BONANOVA A",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148211",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {
+          "status": "pending",
+          "reason": "incomplete_or_changed_roster",
+          "checkedAt": "2026-12-13T08:12:43.066368+00:00",
+          "staffSides": {
+            "home": 1,
+            "away": 1
           }
         }
       },
@@ -12852,6 +13057,152 @@
           }
         }
       },
+      "4781|153215": {
+        "iso": "2026-12-13",
+        "competition": "3ª CATALANA GRUP A",
+        "home": "AUTO VIGATANA PATÍ VIC A",
+        "away": "CP FOLGUEROLES",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153215",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {
+          "status": "pending",
+          "reason": "timeout",
+          "checkedAt": "2026-12-13T16:09:58.069485+00:00",
+          "staffSides": {
+            "home": 0,
+            "away": 0
+          }
+        }
+      },
+      "4781|153457": {
+        "iso": "2026-12-13",
+        "competition": "3ª CATALANA GRUP B",
+        "home": "CLUB PATÍ MONJOS A",
+        "away": "CAMBRILS CH",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153457",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
+      "4781|153668": {
+        "iso": "2026-12-13",
+        "competition": "3ª CATALANA GRUP C",
+        "home": "CH MATARÓ",
+        "away": "CLUB PATI TORRELLES B",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153668",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
+      "4781|153850": {
+        "iso": "2026-12-13",
+        "competition": "3ª CATALANA GRUP D",
+        "home": "SHUM ALEA",
+        "away": "CHAM MARISTES-SAGRERENC",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153850",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
+      "4781|153854": {
+        "iso": "2026-12-13",
+        "competition": "3ª CATALANA GRUP D",
+        "home": "CP BLANES",
+        "away": "GEIEG",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153854",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
+      "4781|154034": {
+        "iso": "2026-12-12",
+        "competition": "3ª CATALANA GRUP E",
+        "home": "CLUB PATI CALAFELL",
+        "away": "PONS LLEIDA A",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=154034",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {
+          "status": "pending",
+          "reason": "incomplete_or_changed_roster",
+          "checkedAt": "2026-12-13T04:12:24.231411+00:00",
+          "staffSides": {
+            "home": 2,
+            "away": 2
+          }
+        }
+      },
+      "4782|150948": {
+        "iso": "2026-12-13",
+        "competition": "JÚNIOR OR 1",
+        "home": "CHP SANT FELIU",
+        "away": "CLUB PATI CALAFELL",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=calendar&partido=150948",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
+      "4782|150949": {
+        "iso": "2026-12-13",
+        "competition": "JÚNIOR OR 1",
+        "home": "HOQUEI CLUB RIPOLL",
+        "away": "IGUALADA HC C",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=calendar&partido=150949",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
+      "4782|150950": {
+        "iso": "2026-12-13",
+        "competition": "JÚNIOR OR 1",
+        "home": "CH OLOT",
+        "away": "CLUB PATÍ VOLTREGÀ",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=calendar&partido=150950",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
+      "4782|151005": {
+        "iso": "2026-12-13",
+        "competition": "JÚNIOR OR 2",
+        "home": "CP VILANOVA B",
+        "away": "GIRONA CLUB HOQUEI",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=calendar&partido=151005",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
+      "4782|151060": {
+        "iso": "2026-12-13",
+        "competition": "JÚNIOR OR 3",
+        "home": "CPI ESPANYOL",
+        "away": "VICIO PHC SANT CUGAT B",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=calendar&partido=151060",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
+      "4782|151230": {
+        "iso": "2026-12-13",
+        "competition": "JÚNIOR OR 6",
+        "home": "CE ARENYS DE MUNT",
+        "away": "CLUB PATI TORDERA",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=calendar&partido=151230",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
+      "4782|151285": {
+        "iso": "2026-12-13",
+        "competition": "JÚNIOR OR 7",
+        "home": "CH CALDES RECAM LÀSER C",
+        "away": "MARTINELIA MANLLEU B",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=calendar&partido=151285",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
       "4783|150792": {
         "iso": "2026-12-13",
         "competition": "JÚNIOR PLATA 1",
@@ -12870,6 +13221,36 @@
           }
         }
       },
+      "4783|150885": {
+        "iso": "2026-12-13",
+        "competition": "JÚNIOR PLATA 2",
+        "home": "HOQUEI CLARET",
+        "away": "SE LA SALLE BONANOVA",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4783&vista=calendar&partido=150885",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
+      "4784|151341": {
+        "iso": "2026-12-13",
+        "competition": "JUVENIL OR 1",
+        "home": "HOQUEI CLUB CASTELLAR",
+        "away": "CE NOIA FREIXENET C",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151341",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
+      "4784|151342": {
+        "iso": "2026-12-13",
+        "competition": "JUVENIL OR 1",
+        "home": "IGUALADA HC B",
+        "away": "BARÇA",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151342",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
       "4784|151396": {
         "iso": "2026-12-13",
         "competition": "JUVENIL OR 2",
@@ -12887,6 +13268,26 @@
             "away": 0
           }
         }
+      },
+      "4784|151397": {
+        "iso": "2026-12-13",
+        "competition": "JUVENIL OR 2",
+        "home": "CH MATARÓ A",
+        "away": "CP CONGRÉS B",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151397",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
+      "4784|151398": {
+        "iso": "2026-12-13",
+        "competition": "JUVENIL OR 2",
+        "home": "MARTINELIA MANLLEU A",
+        "away": "CP CONGRÉS A",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151398",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
       },
       "4784|151452": {
         "iso": "2026-12-13",
@@ -12996,6 +13397,54 @@
           }
         }
       },
+      "4784|151790": {
+        "iso": "2026-12-13",
+        "competition": "JUVENIL OR 9",
+        "home": "CLUB PATI TORRELLES",
+        "away": "CE NOIA FREIXENET D",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151790",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
+      "4784|151843": {
+        "iso": "2026-12-06",
+        "competition": "JUVENIL OR 10",
+        "home": "CLUB PATI CALAFELL B",
+        "away": "CLUB PATI TORDERA D",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151843",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {
+          "status": "pending",
+          "reason": "incomplete_or_changed_roster",
+          "checkedAt": "2026-12-13T08:12:34.040908+00:00",
+          "staffSides": {
+            "home": 2,
+            "away": 2
+          }
+        }
+      },
+      "4784|151844": {
+        "iso": "2026-12-13",
+        "competition": "JUVENIL OR 10",
+        "home": "CLUB D'ESPORTS VENDRELL B",
+        "away": "CHP SANT FELIU A",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151844",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
+      "4784|151846": {
+        "iso": "2026-12-13",
+        "competition": "JUVENIL OR 10",
+        "home": "CLUB PATI TORDERA D",
+        "away": "REUS DEPORTIU C C",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151846",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
       "4785|150455": {
         "iso": "2026-12-13",
         "competition": "JUVENIL PLATA 2",
@@ -13054,6 +13503,16 @@
         "missingFields": [],
         "lastAttempt": {}
       },
+      "4786|151900": {
+        "iso": "2026-12-13",
+        "competition": "INFANTIL OR 1",
+        "home": "GENERALI HC PALAU C",
+        "away": "CLUB HOQUEI VILA-SECA C",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=151900",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
       "4786|151901": {
         "iso": "2026-12-13",
         "competition": "INFANTIL OR 1",
@@ -13063,6 +13522,34 @@
         "verified": false,
         "missingFields": [],
         "lastAttempt": {}
+      },
+      "4786|152181": {
+        "iso": "2026-12-13",
+        "competition": "INFANTIL OR 6",
+        "home": "CP CONGRÉS C",
+        "away": "INNOAESTHETICS HC SANT JUST B",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152181",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
+      "4786|152232": {
+        "iso": "2026-12-11",
+        "competition": "INFANTIL OR 7",
+        "home": "CH RIPOLLET A",
+        "away": "CLUB PATI CALAFELL A",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152232",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {
+          "status": "pending",
+          "reason": "incomplete_or_changed_roster",
+          "checkedAt": "2026-12-13T08:12:43.067639+00:00",
+          "staffSides": {
+            "home": 2,
+            "away": 2
+          }
+        }
       },
       "4786|152238": {
         "iso": "2026-12-13",
@@ -13094,6 +13581,16 @@
         "missingFields": [],
         "lastAttempt": {}
       },
+      "4786|152406": {
+        "iso": "2026-12-13",
+        "competition": "INFANTIL OR 10",
+        "home": "PONS LLEIDA A",
+        "away": "ROTOTANK BIGUES I RIELLS A",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152406",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
       "4787|149760": {
         "iso": "2026-12-13",
         "competition": "INFANTIL PLATA 2",
@@ -13110,6 +13607,16 @@
         "home": "FENIE ENERGIA CERDANYOLA CCH D",
         "away": "AUTO VIGATANA PATÍ VIC C",
         "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4787&vista=calendar&partido=149861",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
+      "4787|149949": {
+        "iso": "2026-12-13",
+        "competition": "INFANTIL PLATA 4",
+        "home": "CLUB HOQUEI MOLINS DE REI",
+        "away": "HOQUEI CLARET B",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4787&vista=calendar&partido=149949",
         "verified": false,
         "missingFields": [],
         "lastAttempt": {}
@@ -13134,6 +13641,16 @@
         "missingFields": [],
         "lastAttempt": {}
       },
+      "4787|150044": {
+        "iso": "2026-12-13",
+        "competition": "INFANTIL PLATA 5",
+        "home": "FUTBOL CLUB MARTINENC C C",
+        "away": "CLUB ESPORTIU OLESA PATI A",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4787&vista=calendar&partido=150044",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
       "4787|157929": {
         "iso": "2026-12-13",
         "competition": "INFANTIL PLATA 6",
@@ -13150,6 +13667,16 @@
         "home": "CEH OLÍMPIC REUS D",
         "away": "CLUB ESPORTIU OLESA PATI B",
         "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4787&vista=calendar&partido=158022",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
+      "4788|158827": {
+        "iso": "2026-12-13",
+        "competition": "INFANTIL BRONZE",
+        "home": "CP CORBERA B",
+        "away": "CP BLANES B",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4788&vista=calendar&partido=158827",
         "verified": false,
         "missingFields": [],
         "lastAttempt": {}
@@ -13184,6 +13711,16 @@
         "missingFields": [],
         "lastAttempt": {}
       },
+      "4789|152631": {
+        "iso": "2026-12-13",
+        "competition": "ALEVÍ OR 4",
+        "home": "CLUB PATÍ VILAFRANCA AKO A A",
+        "away": "HCSENTMENAT A",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=152631",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
       "4789|152685": {
         "iso": "2026-12-13",
         "competition": "ALEVÍ OR 5",
@@ -13213,6 +13750,34 @@
         "verified": false,
         "missingFields": [],
         "lastAttempt": {}
+      },
+      "4789|152853": {
+        "iso": "2026-12-13",
+        "competition": "ALEVÍ OR 8",
+        "home": "CP VILANOVA A",
+        "away": "IGUALADA HC C",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=152853",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
+      "4789|152962": {
+        "iso": "2026-12-08",
+        "competition": "ALEVÍ OR 10",
+        "home": "CE ARENYS DE MUNT C",
+        "away": "REUS DEPORTIU C C",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=152962",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {
+          "status": "pending",
+          "reason": "summary_empty",
+          "checkedAt": "2026-12-13T08:12:34.040951+00:00",
+          "staffSides": {
+            "home": 0,
+            "away": 0
+          }
+        }
       },
       "4789|153112": {
         "iso": "2026-12-13",
@@ -13274,6 +13839,16 @@
         "missingFields": [],
         "lastAttempt": {}
       },
+      "4790|148951": {
+        "iso": "2026-12-13",
+        "competition": "ALEVÍ PLATA 2",
+        "home": "CLUB HOQUEI VILA-SECA C",
+        "away": "CLUB PATI CALAFELL D",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=calendar&partido=148951",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
       "4790|149042": {
         "iso": "2026-12-13",
         "competition": "ALEVÍ PLATA 3",
@@ -13290,6 +13865,16 @@
         "home": "FUTBOL CLUB MARTINENC A A",
         "away": "HOQUEI CLARET C",
         "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=calendar&partido=149132",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
+      "4790|149222": {
+        "iso": "2026-12-13",
+        "competition": "ALEVÍ PLATA 5",
+        "home": "INNOAESTHETICS HC SANT JUST C",
+        "away": "SE LA SALLE BONANOVA C",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=calendar&partido=149222",
         "verified": false,
         "missingFields": [],
         "lastAttempt": {}
@@ -13334,6 +13919,16 @@
         "missingFields": [],
         "lastAttempt": {}
       },
+      "4790|149493": {
+        "iso": "2026-12-13",
+        "competition": "ALEVÍ PLATA 8",
+        "home": "AUTO VIGATANA PATÍ VIC B",
+        "away": "GENERALI HC PALAU D",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=calendar&partido=149493",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
       "4790|149496": {
         "iso": "2026-12-13",
         "competition": "ALEVÍ PLATA 8",
@@ -13374,6 +13969,24 @@
         "missingFields": [],
         "lastAttempt": {}
       },
+      "4791|159295": {
+        "iso": "2026-12-12",
+        "competition": "ALEVÍ BRONZE",
+        "home": "CE CORNELLÀ",
+        "away": "CLUB PATI TORDERA B",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4791&vista=calendar&partido=159295",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {
+          "status": "pending",
+          "reason": "incomplete_or_changed_roster",
+          "checkedAt": "2026-12-12T22:05:44.977818+00:00",
+          "staffSides": {
+            "home": 2,
+            "away": 2
+          }
+        }
+      },
       "4791|159298": {
         "iso": "2026-12-13",
         "competition": "ALEVÍ BRONZE",
@@ -13400,6 +14013,16 @@
         "home": "MASCOTAS MIL IGUALADA FHCP",
         "away": "OXFORD HC SALT",
         "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4792&vista=calendar&partido=156144",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
+      "4792|156146": {
+        "iso": "2026-12-13",
+        "competition": "FEM 19",
+        "home": "CLUB PATI VILAFRANCA AKO",
+        "away": "GENERALI HC PALAU B",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4792&vista=calendar&partido=156146",
         "verified": false,
         "missingFields": [],
         "lastAttempt": {}
@@ -13484,6 +14107,16 @@
         "missingFields": [],
         "lastAttempt": {}
       },
+      "4803|157245": {
+        "iso": "2026-12-13",
+        "competition": "FEM 15 PLATA",
+        "home": "CEH SABADELL",
+        "away": "HOQUEI CLUB RIPOLL",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4803&vista=calendar&partido=157245",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
       "4803|157249": {
         "iso": "2026-12-13",
         "competition": "FEM 15 PLATA",
@@ -13504,6 +14137,16 @@
         "missingFields": [],
         "lastAttempt": {}
       },
+      "4804|158509": {
+        "iso": "2026-12-13",
+        "competition": "FEM 13 OR",
+        "home": "CLUB PATI CUBELLES",
+        "away": "OXFORD HC SALT",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4804&vista=calendar&partido=158509",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
       "4804|158511": {
         "iso": "2026-12-13",
         "competition": "FEM 13 OR",
@@ -13520,6 +14163,16 @@
         "home": "CP CONGRES",
         "away": "FITONATUR IGUALADA FEMENÍ HCP",
         "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4805&vista=calendar&partido=157579",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
+      "4805|157580": {
+        "iso": "2026-12-13",
+        "competition": "FEM 13 PLATA",
+        "home": "CLUB HOQUEI MOLINS DE REI",
+        "away": "HCSENTMENAT",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4805&vista=calendar&partido=157580",
         "verified": false,
         "missingFields": [],
         "lastAttempt": {}
@@ -13624,6 +14277,16 @@
         "missingFields": [],
         "lastAttempt": {}
       },
+      "4810|154427": {
+        "iso": "2026-12-13",
+        "competition": "BCN BENJAMÍ OR 2",
+        "home": "CH RIPOLLET A",
+        "away": "CH CALDES RECAM LÀSER B",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4810&vista=calendar&partido=154427",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
       "4810|154485": {
         "iso": "2026-12-13",
         "competition": "BCN BENJAMÍ OR 3",
@@ -13644,6 +14307,16 @@
         "missingFields": [],
         "lastAttempt": {}
       },
+      "4810|154598": {
+        "iso": "2026-12-13",
+        "competition": "BCN BENJAMÍ OR 5",
+        "home": "CLUB PATÍ VOLTREGÀ B",
+        "away": "VICIO PHC SANT CUGAT C",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4810&vista=calendar&partido=154598",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
       "4810|154647": {
         "iso": "2026-12-13",
         "competition": "BCN BENJAMÍ OR 6",
@@ -13654,12 +14327,50 @@
         "missingFields": [],
         "lastAttempt": {}
       },
+      "4811|154867": {
+        "iso": "2026-12-13",
+        "competition": "BCN BENJAMÍ PLATA 2",
+        "home": "SFERIC",
+        "away": "CPI SANT IGNASI C",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4811&vista=calendar&partido=154867",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
       "4811|154869": {
         "iso": "2026-12-13",
         "competition": "BCN BENJAMÍ PLATA 2",
         "home": "CLUB HOQUEI CASTELLET",
         "away": "UNIÓ ESPORTIVA D'HORTA C",
         "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4811&vista=calendar&partido=154869",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
+      "4811|155354": {
+        "iso": "2026-12-12",
+        "competition": "BCN BENJAMÍ PLATA 3",
+        "home": "SE LA SALLE BONANOVA B",
+        "away": "CH MATARÓ B",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4811&vista=calendar&partido=155354",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {
+          "status": "pending",
+          "reason": "summary_empty",
+          "checkedAt": "2026-12-13T08:13:04.113232+00:00",
+          "staffSides": {
+            "home": 0,
+            "away": 0
+          }
+        }
+      },
+      "4811|155356": {
+        "iso": "2026-12-13",
+        "competition": "BCN BENJAMÍ PLATA 3",
+        "home": "CLUB HOQUEI ARENYS DE MAR",
+        "away": "CE SAGRERENC",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4811&vista=calendar&partido=155356",
         "verified": false,
         "missingFields": [],
         "lastAttempt": {}
@@ -13694,6 +14405,16 @@
         "missingFields": [],
         "lastAttempt": {}
       },
+      "4811|155595": {
+        "iso": "2026-12-13",
+        "competition": "BCN BENJAMÍ PLATA 5",
+        "home": "RIBES CP B B",
+        "away": "CHP MARTORELL",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4811&vista=calendar&partido=155595",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
       "4811|155596": {
         "iso": "2026-12-13",
         "competition": "BCN BENJAMÍ PLATA 5",
@@ -13720,6 +14441,16 @@
         "home": "INNOAESTHETICS HC SANT JUST D",
         "away": "CP SUBUR SITGES B",
         "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4812&vista=calendar&partido=155730",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
+      "4812|155784": {
+        "iso": "2026-12-13",
+        "competition": "BCN BENJAMÍ BRONZE 3",
+        "home": "CEH SABADELL",
+        "away": "CPI LA SAGRERA F",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4812&vista=calendar&partido=155784",
         "verified": false,
         "missingFields": [],
         "lastAttempt": {}
@@ -13804,12 +14535,32 @@
         "missingFields": [],
         "lastAttempt": {}
       },
+      "4814|156305": {
+        "iso": "2026-12-13",
+        "competition": "BCN PREBENJAMI PLATA 2",
+        "home": "HF SANT JOSEP SANT SADURNÍ C",
+        "away": "HOQUEI CLUB CASTELLAR A",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4814&vista=calendar&partido=156305",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
       "4814|156407": {
         "iso": "2026-12-13",
         "competition": "BCN PREBENJAMI PLATA 3",
         "home": "HOQUEI PATINS TONA A",
         "away": "CLUB ESPORTIU OLESA PATI",
         "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4814&vista=calendar&partido=156407",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
+      "4814|156423": {
+        "iso": "2026-12-13",
+        "competition": "BCN PREBENJAMI PLATA 3",
+        "home": "CP MANRESA",
+        "away": "CLUB PATÍ MALGRAT GRUP ESCOBAR",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4814&vista=calendar&partido=156423",
         "verified": false,
         "missingFields": [],
         "lastAttempt": {}
@@ -13830,6 +14581,16 @@
         "home": "ROTOTANK CHP BIGUES I RIELLS B",
         "away": "MARTINELIA MANLLEU B",
         "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4815&vista=calendar&partido=156622",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
+      "4815|156677": {
+        "iso": "2026-12-13",
+        "competition": "BCN PREBENJAMI BRONZE 2",
+        "home": "CPI LA SAGRERA E",
+        "away": "CLUB PATI TORDERA B",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4815&vista=calendar&partido=156677",
         "verified": false,
         "missingFields": [],
         "lastAttempt": {}
@@ -14004,12 +14765,32 @@
         "missingFields": [],
         "lastAttempt": {}
       },
+      "4823|161709": {
+        "iso": "2026-12-13",
+        "competition": "BENJAMÍ PLATA GIRONA FASE1 GRUP B",
+        "home": "CH OLOT D",
+        "away": "CH PALAFRUGELL D",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4823&vista=calendar&partido=161709",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
       "4823|161739": {
         "iso": "2026-12-13",
         "competition": "BENJAMÍ PLATA GIRONA FASE1 GRUP B",
         "home": "CH LLORET CAFÈS CORNELLÀ A",
         "away": "CP CALDES E",
         "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4823&vista=calendar&partido=161739",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
+      "4824|162755": {
+        "iso": "2026-12-13",
+        "competition": "PREBENJAMÍ OR GIRONA",
+        "home": "SHUM METALL·LÒGIC A",
+        "away": "OXFORD HC SALT A",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4824&vista=calendar&partido=162755",
         "verified": false,
         "missingFields": [],
         "lastAttempt": {}
@@ -14064,6 +14845,16 @@
         "missingFields": [],
         "lastAttempt": {}
       },
+      "5027|163350": {
+        "iso": "2026-12-13",
+        "competition": "BENJAMÍ LLEIDA F1",
+        "home": "PONS LLEIDA D",
+        "away": "CLUB PATÍ BELL-LLOC C",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=5027&vista=calendar&partido=163350",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
       "5027|163351": {
         "iso": "2026-12-13",
         "competition": "BENJAMÍ LLEIDA F1",
@@ -14105,232 +14896,176 @@
         "lastAttempt": {}
       }
     },
-    "pendingWithoutID": 31,
+    "pendingWithoutID": 23,
     "pendingWithoutIDDetails": [
       {
         "iso": "2026-12-13",
-        "time": "11:30",
-        "competition": "JÚNIOR OR 1",
-        "home": "CH OLOT",
-        "away": "CLUB PATÍ VOLTREGÀ"
-      },
-      {
-        "iso": "2026-12-13",
-        "time": "11:30",
-        "competition": "JÚNIOR OR 2",
-        "home": "CP VILANOVA B",
-        "away": "GIRONA CLUB HOQUEI"
-      },
-      {
-        "iso": "2026-12-13",
-        "time": "12:00",
-        "competition": "JÚNIOR OR 3",
-        "home": "CPI ESPANYOL",
-        "away": "VICIO PHC SANT CUGAT B"
-      },
-      {
-        "iso": "2026-12-13",
-        "time": "12:20",
-        "competition": "JÚNIOR OR 1",
-        "home": "HOQUEI CLUB RIPOLL",
-        "away": "IGUALADA HC C"
-      },
-      {
-        "iso": "2026-12-13",
-        "time": "12:30",
-        "competition": "2ª CATALANA GRUP A",
-        "home": "UNIÓ ESPORTIVA D'HORTA",
-        "away": "HC VALLS INTEC ENGINYERIA"
-      },
-      {
-        "iso": "2026-12-13",
-        "time": "12:30",
-        "competition": "3ª CATALANA GRUP D",
-        "home": "CP BLANES",
-        "away": "GEIEG"
-      },
-      {
-        "iso": "2026-12-13",
-        "time": "12:30",
-        "competition": "BCN BENJAMÍ OR 2",
-        "home": "CH RIPOLLET A",
-        "away": "CH CALDES RECAM LÀSER B"
-      },
-      {
-        "iso": "2026-12-13",
-        "time": "12:30",
-        "competition": "BCN BENJAMÍ OR 5",
-        "home": "CLUB PATÍ VOLTREGÀ B",
-        "away": "VICIO PHC SANT CUGAT C"
-      },
-      {
-        "iso": "2026-12-13",
-        "time": "12:30",
-        "competition": "BCN BENJAMÍ PLATA 2",
-        "home": "SFERIC",
-        "away": "CPI SANT IGNASI C"
-      },
-      {
-        "iso": "2026-12-13",
-        "time": "12:30",
-        "competition": "FEM 13 OR",
-        "home": "CLUB PATI CUBELLES",
-        "away": "OXFORD HC SALT"
-      },
-      {
-        "iso": "2026-12-13",
-        "time": "12:30",
-        "competition": "FEM 13 PLATA",
-        "home": "CLUB HOQUEI MOLINS DE REI",
-        "away": "HCSENTMENAT"
-      },
-      {
-        "iso": "2026-12-13",
-        "time": "12:30",
-        "competition": "INFANTIL OR 10",
-        "home": "PONS LLEIDA A",
-        "away": "ROTOTANK BIGUES I RIELLS A"
-      },
-      {
-        "iso": "2026-12-13",
-        "time": "12:30",
-        "competition": "INFANTIL OR 6",
-        "home": "CP CONGRÉS C",
-        "away": "INNOAESTHETICS HC SANT JUST B"
-      },
-      {
-        "iso": "2026-12-13",
-        "time": "12:30",
-        "competition": "JÚNIOR OR 6",
-        "home": "CE ARENYS DE MUNT",
-        "away": "CLUB PATI TORDERA"
-      },
-      {
-        "iso": "2026-12-13",
-        "time": "12:30",
-        "competition": "JÚNIOR PLATA 2",
-        "home": "HOQUEI CLARET",
-        "away": "SE LA SALLE BONANOVA"
-      },
-      {
-        "iso": "2026-12-13",
-        "time": "12:30",
-        "competition": "JUVENIL OR 10",
-        "home": "CLUB PATI TORDERA D",
-        "away": "REUS DEPORTIU C C"
-      },
-      {
-        "iso": "2026-12-13",
-        "time": "12:30",
-        "competition": "JUVENIL OR 2",
-        "home": "CH MATARÓ A",
-        "away": "CP CONGRÉS B"
-      },
-      {
-        "iso": "2026-12-13",
-        "time": "12:30",
-        "competition": "PREBENJAMÍ OR GIRONA",
-        "home": "SHUM METALL·LÒGIC A",
-        "away": "OXFORD HC SALT A"
-      },
-      {
-        "iso": "2026-12-13",
-        "time": "12:45",
-        "competition": "BCN BENJAMÍ PLATA 5",
-        "home": "RIBES CP B B",
-        "away": "CHP MARTORELL"
-      },
-      {
-        "iso": "2026-12-13",
-        "time": "12:45",
-        "competition": "JÚNIOR OR 1",
-        "home": "CHP SANT FELIU",
-        "away": "CLUB PATI CALAFELL"
-      },
-      {
-        "iso": "2026-12-13",
-        "time": "12:45",
-        "competition": "JÚNIOR OR 7",
-        "home": "CH CALDES RECAM LÀSER C",
-        "away": "MARTINELIA MANLLEU B"
-      },
-      {
-        "iso": "2026-12-13",
-        "time": "12:45",
-        "competition": "JUVENIL OR 1",
-        "home": "HOQUEI CLUB CASTELLAR",
-        "away": "CE NOIA FREIXENET C"
-      },
-      {
-        "iso": "2026-12-13",
-        "time": "12:45",
-        "competition": "JUVENIL OR 10",
-        "home": "CLUB D'ESPORTS VENDRELL B",
-        "away": "CHP SANT FELIU A"
-      },
-      {
-        "iso": "2026-12-13",
-        "time": "13:00",
-        "competition": "1ª CATALANA GRUP A",
-        "home": "CH OLOT A",
-        "away": "ANDBANK- ANDORRA HOQUEI CLUB"
-      },
-      {
-        "iso": "2026-12-13",
-        "time": "13:00",
-        "competition": "JUVENIL OR 2",
-        "home": "MARTINELIA MANLLEU A",
-        "away": "CP CONGRÉS A"
-      },
-      {
-        "iso": "2026-12-13",
-        "time": "13:00",
-        "competition": "JUVENIL OR 9",
-        "home": "CLUB PATI TORRELLES",
-        "away": "CE NOIA FREIXENET D"
-      },
-      {
-        "iso": "2026-12-13",
-        "time": "13:15",
-        "competition": "BCN BENJAMÍ PLATA 3",
-        "home": "CLUB HOQUEI ARENYS DE MAR",
-        "away": "CE SAGRERENC"
-      },
-      {
-        "iso": "2026-12-13",
-        "time": "13:30",
-        "competition": "ALEVÍ PLATA 8",
-        "home": "AUTO VIGATANA PATÍ VIC B",
-        "away": "GENERALI HC PALAU D"
-      },
-      {
-        "iso": "2026-12-13",
-        "time": "13:30",
-        "competition": "BCN BENJAMÍ BRONZE 3",
-        "home": "CEH SABADELL",
-        "away": "CPI LA SAGRERA F"
-      },
-      {
-        "iso": "2026-12-13",
-        "time": "13:30",
-        "competition": "JUVENIL OR 1",
-        "home": "IGUALADA HC B",
-        "away": "BARÇA"
+        "time": "13:45",
+        "competition": "BCN BENJAMÍ OR 6",
+        "home": "CLUB PATÍ VOLTREGÀ C",
+        "away": "CP SUBUR SITGES A"
       },
       {
         "iso": "2026-12-13",
         "time": "13:45",
-        "competition": "BCN PREBENJAMI PLATA 2",
-        "home": "HF SANT JOSEP SANT SADURNÍ C",
-        "away": "HOQUEI CLUB CASTELLAR A"
+        "competition": "BCN BENJAMÍ PLATA 1",
+        "home": "CPI LA SAGRERA D",
+        "away": "HOQUEI CLARET"
+      },
+      {
+        "iso": "2026-12-13",
+        "time": "15:00",
+        "competition": "3ª CATALANA GRUP B",
+        "home": "CP MANRESA",
+        "away": "JOIERIA MONER SANT RAMON A"
+      },
+      {
+        "iso": "2026-12-13",
+        "time": "15:00",
+        "competition": "3ª CATALANA GRUP C",
+        "home": "CHP MARTORELL",
+        "away": "CLUB HOQUEI PRAT"
+      },
+      {
+        "iso": "2026-12-13",
+        "time": "15:00",
+        "competition": "FEM 11 OR",
+        "home": "CE ARENYS DE MUNT",
+        "away": "INNOAESTHETICS HC SANT JUST A"
+      },
+      {
+        "iso": "2026-12-13",
+        "time": "15:00",
+        "competition": "FEM 11 OR",
+        "home": "OXFORD HC SALT",
+        "away": "CH MATARÓ"
+      },
+      {
+        "iso": "2026-12-13",
+        "time": "15:00",
+        "competition": "FEM 15 OR",
+        "home": "MOLLET HC B",
+        "away": "INNOAESTHETICS HC SANT JUST"
+      },
+      {
+        "iso": "2026-12-13",
+        "time": "15:00",
+        "competition": "JUVENIL OR 7",
+        "home": "PONS LLEIDA A",
+        "away": "FENIE ENERGIA CERDANYOLA CCH A"
+      },
+      {
+        "iso": "2026-12-13",
+        "time": "15:00",
+        "competition": "JUVENIL PLATA 3",
+        "home": "GENERALI HC PALAU C",
+        "away": "CLUB HOQUEI SANTA PERPÈTUA"
+      },
+      {
+        "iso": "2026-12-13",
+        "time": "15:00",
+        "competition": "JUVENIL PLATA 4",
+        "home": "CH LLORET CAFÈS CORNELLÀ",
+        "away": "VIATGES ADÒNIA CASSANENC"
+      },
+      {
+        "iso": "2026-12-13",
+        "time": "15:15",
+        "competition": "ALEVÍ OR 1",
+        "home": "INNOAESTHETICS HC SANT JUST A",
+        "away": "CP RIUDEBITLLES A"
+      },
+      {
+        "iso": "2026-12-13",
+        "time": "15:15",
+        "competition": "ALEVÍ OR 10",
+        "home": "CLUB PATÍ VOLTREGÀ D",
+        "away": "CE ARENYS DE MUNT C"
+      },
+      {
+        "iso": "2026-12-13",
+        "time": "15:15",
+        "competition": "ALEVÍ OR 4",
+        "home": "CLUB PATÍ RODA A",
+        "away": "CP SANT CELONI B"
+      },
+      {
+        "iso": "2026-12-13",
+        "time": "15:15",
+        "competition": "ALEVÍ PLATA 4",
+        "home": "CLUB HOQUEI PRAT B",
+        "away": "UNIÓ ESPORTIVA D'HORTA B"
+      },
+      {
+        "iso": "2026-12-13",
+        "time": "15:15",
+        "competition": "BCN PREBENJAMI BRONZE 3",
+        "home": "CPI LA SAGRERA F",
+        "away": "SANT JOSEP DE BADALONA"
+      },
+      {
+        "iso": "2026-12-13",
+        "time": "15:15",
+        "competition": "JÚNIOR OR 3",
+        "home": "IGUALADA HC B",
+        "away": "GENERALI HC PALAU"
+      },
+      {
+        "iso": "2026-12-13",
+        "time": "15:15",
+        "competition": "JUVENIL PLATA 1",
+        "home": "CHP MCDONALD'S AMPOSTA",
+        "away": "IGUALADA HC E"
+      },
+      {
+        "iso": "2026-12-13",
+        "time": "15:30",
+        "competition": "FEM 17 OR",
+        "home": "CH MATARÓ",
+        "away": "UDL IGUALADA FEMENÍ HCP A"
+      },
+      {
+        "iso": "2026-12-13",
+        "time": "15:30",
+        "competition": "INFANTIL OR 6",
+        "home": "FUTBOL CLUB MARTINENC A",
+        "away": "CE ARENYS DE MUNT A"
+      },
+      {
+        "iso": "2026-12-13",
+        "time": "15:30",
+        "competition": "INFANTIL PLATA 4",
+        "home": "CEH SABADELL",
+        "away": "CH RIPOLLET B"
+      },
+      {
+        "iso": "2026-12-13",
+        "time": "15:30",
+        "competition": "JUVENIL OR 5",
+        "home": "CH JUNEDA",
+        "away": "MOLLET HC A"
+      },
+      {
+        "iso": "2026-12-13",
+        "time": "15:45",
+        "competition": "ALEVÍ PLATA 2",
+        "home": "CLUB PATI CUBELLES B B",
+        "away": "HCPIERA B"
+      },
+      {
+        "iso": "2026-12-13",
+        "time": "15:45",
+        "competition": "FEM 13 PLATA",
+        "home": "CLUB PATI TORRELLES",
+        "away": "CLUB PATÍ RODA-FOLGUEROLES"
       }
     ],
-    "readyNext": 109,
+    "readyNext": 155,
     "players": 10003,
     "appearances": 103393
   },
-  "lastActsFinishedAt": "2026-12-13T13:58:42Z",
-  "territorialDiscoveryAt": "2026-12-13T13:31:23Z",
+  "lastActsFinishedAt": "2026-12-13T16:10:25Z",
+  "territorialDiscoveryAt": "2026-12-13T16:04:24Z",
   "territorialCalendarIds": [
     "4817"
   ],
@@ -14472,12 +15207,76 @@
       "lastAttemptAt": "2026-12-13T13:58:14.828846+00:00",
       "reason": "timeout",
       "status": "pending-source"
+    },
+    "4814|156298": {
+      "failures": 1,
+      "lastAttemptAt": "2026-12-13T16:09:58.149417+00:00",
+      "reason": "TimeoutError",
+      "status": "pending-source"
+    },
+    "4815|156678": {
+      "failures": 1,
+      "lastAttemptAt": "2026-12-13T16:09:58.149440+00:00",
+      "reason": "TimeoutError",
+      "status": "pending-source"
+    },
+    "4818|161393": {
+      "failures": 1,
+      "lastAttemptAt": "2026-12-13T16:09:58.149444+00:00",
+      "reason": "TimeoutError",
+      "status": "pending-source"
+    },
+    "4810|154652": {
+      "failures": 1,
+      "lastAttemptAt": "2026-12-13T16:09:58.149447+00:00",
+      "reason": "TimeoutError",
+      "status": "pending-source"
+    },
+    "4775|146653": {
+      "failures": 1,
+      "lastAttemptAt": "2026-12-13T16:09:58.149450+00:00",
+      "reason": "TimeoutError",
+      "status": "pending-source"
+    },
+    "4775|146655": {
+      "failures": 1,
+      "lastAttemptAt": "2026-12-13T16:09:58.149454+00:00",
+      "reason": "TimeoutError",
+      "status": "pending-source"
+    },
+    "4776|146914": {
+      "failures": 1,
+      "lastAttemptAt": "2026-12-13T16:09:58.149457+00:00",
+      "reason": "TimeoutError",
+      "status": "pending-source"
+    },
+    "4776|146921": {
+      "failures": 1,
+      "lastAttemptAt": "2026-12-13T16:09:58.149461+00:00",
+      "reason": "TimeoutError",
+      "status": "pending-source"
+    },
+    "4779|147845": {
+      "failures": 1,
+      "lastAttemptAt": "2026-12-13T16:09:58.149464+00:00",
+      "reason": "timeout",
+      "status": "pending-source"
+    },
+    "4781|153215": {
+      "failures": 1,
+      "lastAttemptAt": "2026-12-13T16:09:58.149467+00:00",
+      "reason": "timeout",
+      "status": "pending-source"
     }
   },
   "windowAuditFailures": {
     "4816|156831": "2026-12-12T22:43:45Z",
     "4808|164865": "2026-12-12T22:43:45Z",
     "4789|153110": "2026-12-12T22:43:45Z",
-    "4811|154735": "2026-12-12T22:43:45Z"
+    "4811|154735": "2026-12-12T22:43:45Z",
+    "4814|156298": "2026-12-13T16:09:58Z",
+    "4815|156678": "2026-12-13T16:09:58Z",
+    "4818|161393": "2026-12-13T16:09:58Z",
+    "4810|154652": "2026-12-13T16:09:58Z"
   }
 }
