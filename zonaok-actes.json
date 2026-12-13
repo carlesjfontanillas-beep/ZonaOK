@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-13T14:21:38Z",
+  "generatedAt": "2026-12-13T14:27:36Z",
   "source": "FECAPA-PLAYWRIGHT",
   "fixtures": [
     {
@@ -63652,6 +63652,15 @@
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4806&vista=calendar&partido=158723"
     },
     {
+      "league": "4804",
+      "id": "158509",
+      "iso": "2026-12-13",
+      "time": "12:30",
+      "home": "CLUB PATI CUBELLES",
+      "away": "OXFORD HC SALT",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4804&vista=calendar&partido=158509"
+    },
+    {
       "league": "4805",
       "id": "157580",
       "iso": "2026-12-13",
@@ -63893,6 +63902,15 @@
       "home": "CLUB PATI TORRELLES",
       "away": "CE NOIA FREIXENET D",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151790"
+    },
+    {
+      "league": "4811",
+      "id": "155356",
+      "iso": "2026-12-13",
+      "time": "13:15",
+      "home": "CLUB HOQUEI ARENYS DE MAR",
+      "away": "CE SAGRERENC",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4811&vista=calendar&partido=155356"
     }
   ]
 }

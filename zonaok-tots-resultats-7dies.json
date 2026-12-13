@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-13T14:21:38Z",
+  "publishedAt": "2026-12-13T14:27:36Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "resultats-7dies",
   "agendaCount": 12251,
@@ -14520,9 +14520,9 @@
       "venue": "POLIESPORTIU MUNICIPAL CUBELLES",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "158509",
+      "leagueId": "4804",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4804&vista=calendar&partido=158509",
       "status": "FINAL",
       "round": "",
       "homeScore": 1,
@@ -14533,7 +14533,8 @@
       "directeUpdatedAt": "2026-12-13T13:15:11Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T13:07:14Z",
-      "lastDirecteAt": "2026-12-13T13:15:11Z"
+      "lastDirecteAt": "2026-12-13T14:27:35Z",
+      "actaState": "pending"
     },
     {
       "iso": "2026-12-13",
@@ -15268,9 +15269,9 @@
       "venue": "PAVELLÓ FONS DE LES CREUS",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "155356",
+      "leagueId": "4811",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4811&vista=calendar&partido=155356",
       "status": "FINAL",
       "round": "",
       "homeScore": 12,
@@ -15281,7 +15282,8 @@
       "directeUpdatedAt": "2026-12-13T13:27:54Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T13:20:54Z",
-      "lastDirecteAt": "2026-12-13T13:27:54Z"
+      "lastDirecteAt": "2026-12-13T14:27:35Z",
+      "actaState": "pending"
     },
     {
       "iso": "2026-12-13",
@@ -15550,6 +15552,30 @@
     {
       "iso": "2026-12-13",
       "time": "13:45",
+      "competition": "FEM 19",
+      "home": "CLUB PATI VILAFRANCA AKO",
+      "away": "GENERALI HC PALAU B",
+      "venue": "POLIESPORTIU DE VILAFRANCA",
+      "homeLogo": "",
+      "awayLogo": "",
+      "matchId": "",
+      "leagueId": "",
+      "actaUrl": "",
+      "status": "FINAL",
+      "round": "",
+      "homeScore": 1,
+      "awayScore": 4,
+      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "scoreUpdatedAt": "2026-12-13T14:27:35Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-13T14:27:35Z",
+      "lastAgendaAt": "2026-11-27T06:12:13Z",
+      "finalDetectedAt": "2026-12-13T14:27:35Z",
+      "lastDirecteAt": "2026-12-13T14:27:35Z"
+    },
+    {
+      "iso": "2026-12-13",
+      "time": "13:45",
       "competition": "INFANTIL OR 1",
       "home": "GENERALI HC PALAU C",
       "away": "CLUB HOQUEI VILA-SECA C",
@@ -15598,6 +15624,30 @@
     {
       "iso": "2026-12-13",
       "time": "14:00",
+      "competition": "3ª CATALANA GRUP C",
+      "home": "CH MATARÓ",
+      "away": "CLUB PATI TORRELLES B",
+      "venue": "CH MATARO",
+      "homeLogo": "",
+      "awayLogo": "",
+      "matchId": "",
+      "leagueId": "",
+      "actaUrl": "",
+      "status": "FINAL",
+      "round": "",
+      "homeScore": 3,
+      "awayScore": 0,
+      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "scoreUpdatedAt": "2026-12-13T14:27:35Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-13T14:27:35Z",
+      "lastAgendaAt": "2026-11-27T06:12:13Z",
+      "finalDetectedAt": "2026-12-13T14:27:35Z",
+      "lastDirecteAt": "2026-12-13T14:27:35Z"
+    },
+    {
+      "iso": "2026-12-13",
+      "time": "14:00",
       "competition": "ALEVÍ PLATA 2",
       "home": "CLUB HOQUEI VILA-SECA C",
       "away": "CLUB PATI CALAFELL D",
@@ -15612,9 +15662,9 @@
       "homeScore": 3,
       "awayScore": 1,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-13T14:21:37Z",
+      "scoreUpdatedAt": "2026-12-13T14:27:35Z",
       "scoreSource": "En directe",
-      "directeUpdatedAt": "2026-12-13T14:21:37Z",
+      "directeUpdatedAt": "2026-12-13T14:27:35Z",
       "lastAgendaAt": "2026-12-11T08:25:10Z",
       "agendaScheduleChange": {
         "previousIso": "2026-12-13",
@@ -15623,7 +15673,7 @@
         "proof": "unique-season-pair"
       },
       "finalDetectedAt": "2026-12-13T14:21:37Z",
-      "lastDirecteAt": "2026-12-13T14:21:37Z"
+      "lastDirecteAt": "2026-12-13T14:27:35Z"
     },
     {
       "iso": "2026-12-13",
@@ -15642,12 +15692,12 @@
       "homeScore": 3,
       "awayScore": 2,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-13T14:21:37Z",
+      "scoreUpdatedAt": "2026-12-13T14:27:35Z",
       "scoreSource": "En directe",
-      "directeUpdatedAt": "2026-12-13T14:21:37Z",
+      "directeUpdatedAt": "2026-12-13T14:27:35Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T14:21:37Z",
-      "lastDirecteAt": "2026-12-13T14:21:37Z"
+      "lastDirecteAt": "2026-12-13T14:27:35Z"
     },
     {
       "iso": "2026-12-13",
@@ -15666,12 +15716,12 @@
       "homeScore": 3,
       "awayScore": 2,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-13T14:21:37Z",
+      "scoreUpdatedAt": "2026-12-13T14:27:35Z",
       "scoreSource": "En directe",
-      "directeUpdatedAt": "2026-12-13T14:21:37Z",
+      "directeUpdatedAt": "2026-12-13T14:27:35Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T14:21:37Z",
-      "lastDirecteAt": "2026-12-13T14:21:37Z"
+      "lastDirecteAt": "2026-12-13T14:27:35Z"
     }
   ]
 }
