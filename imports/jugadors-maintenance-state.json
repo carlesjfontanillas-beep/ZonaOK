@@ -525047,7 +525047,7 @@
     "4789|152574": {
       "status": "verified",
       "fingerprint": "[4,2,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=152574\"]",
-      "checkedAt": "2026-12-13T12:08:43.632476+00:00",
+      "checkedAt": "2026-12-13T16:29:46.804666+00:00",
       "statsAttemptRevision": 4,
       "details": {
         "source": "FECAPA",
@@ -525120,7 +525120,7 @@
     "4786|152405": {
       "status": "verified",
       "fingerprint": "[1,2,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152405\"]",
-      "checkedAt": "2026-12-13T12:08:22.972924+00:00",
+      "checkedAt": "2026-12-13T16:29:10.308575+00:00",
       "statsAttemptRevision": 4,
       "details": {
         "source": "FECAPA",
@@ -525497,7 +525497,7 @@
     "4782|151062": {
       "status": "verified",
       "fingerprint": "[2,15,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=calendar&partido=151062\"]",
-      "checkedAt": "2026-12-13T12:34:00.219411+00:00",
+      "checkedAt": "2026-12-13T16:30:32.874210+00:00",
       "statsAttemptRevision": 4,
       "details": {
         "source": "FECAPA",
@@ -525574,7 +525574,7 @@
     "4782|151287": {
       "status": "verified",
       "fingerprint": "[3,1,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=calendar&partido=151287\"]",
-      "checkedAt": "2026-12-13T12:34:26.533231+00:00",
+      "checkedAt": "2026-12-13T16:31:08.953788+00:00",
       "statsAttemptRevision": 4,
       "details": {
         "source": "FECAPA",
@@ -526596,6 +526596,164 @@
           {
             "period": "TOTAL",
             "score": "7-4",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4781|153458": {
+      "status": "verified",
+      "fingerprint": "[2,1,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153458\"]",
+      "checkedAt": "2026-12-13T16:31:55.182493+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "2",
+            "away": "1"
+          },
+          "FALTES": {
+            "home": "19",
+            "away": "19"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "1"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 19,
+          "away": 19
+        },
+        "header": {
+          "competition": "3ª CATALANA GRUP B",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ MUNICIPAL PUJOLET",
+          "dateTime": "13/12/2026 - 15:00",
+          "round": "JORNADA 12",
+          "referee1": "BAÑOS FUERTES, SAUL"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "TENESA BOSCH, JAN"
+            },
+            {
+              "role": "Delegat",
+              "name": "PARÉ LEZCANO, RICARD"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "TRAPÉ VIVES, NIL"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "ONTIVEROS TORRES, JOAN"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "MACIA PUEYO, OSCAR"
+            },
+            {
+              "role": "Delegat",
+              "name": "HUGUET MIRÓ, JOAN"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "2-1",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4781|153668": {
+      "status": "verified",
+      "fingerprint": "[3,1,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153668\"]",
+      "checkedAt": "2026-12-13T16:32:31.464611+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "3",
+            "away": "1"
+          },
+          "FALTES": {
+            "home": "4",
+            "away": "15"
+          },
+          "TARGETES BLAVES": {
+            "home": "1",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 4,
+          "away": 15
+        },
+        "header": {
+          "competition": "3ª CATALANA GRUP C",
+          "season": "2026/2027",
+          "venue": "CH MATARO",
+          "dateTime": "13/12/2026 - 14:00",
+          "round": "JORNADA 10",
+          "referee1": "LARIBAL ABANTE, RICARD"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "GARRO PARERA, GERARD"
+            },
+            {
+              "role": "Delegat",
+              "name": "TORRENT DOMINGO, JOAN"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "ESTOPAÑAN LOPEZ, MIGUEL"
+            },
+            {
+              "role": "Delegat",
+              "name": "FERNANDEZ RUEDA, PEDRO"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "SANCHO BERGA, SALVADOR"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "3-1",
             "fouls": "0-0"
           }
         ],
