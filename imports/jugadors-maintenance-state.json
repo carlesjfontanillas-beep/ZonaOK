@@ -525797,7 +525797,7 @@
     "4781|154217": {
       "status": "verified",
       "fingerprint": "[4,6,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=154217\"]",
-      "checkedAt": "2026-12-13T16:53:06.450848+00:00",
+      "checkedAt": "2026-12-13T20:49:54.045500+00:00",
       "statsAttemptRevision": 4,
       "details": {
         "source": "FECAPA",
@@ -525958,7 +525958,7 @@
     "4779|148214": {
       "status": "verified",
       "fingerprint": "[5,3,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148214\"]",
-      "checkedAt": "2026-12-13T16:51:42.153013+00:00",
+      "checkedAt": "2026-12-13T20:49:44.938869+00:00",
       "statsAttemptRevision": 4,
       "details": {
         "source": "FECAPA",
@@ -526035,7 +526035,7 @@
     "4778|147665": {
       "status": "verified",
       "fingerprint": "[8,2,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4778&vista=calendar&partido=147665\"]",
-      "checkedAt": "2026-12-13T16:51:05.291481+00:00",
+      "checkedAt": "2026-12-13T20:49:44.870768+00:00",
       "statsAttemptRevision": 4,
       "details": {
         "source": "FECAPA",
@@ -526108,7 +526108,7 @@
     "4780|155157": {
       "status": "verified",
       "fingerprint": "[1,4,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4780&vista=calendar&partido=155157\"]",
-      "checkedAt": "2026-12-13T16:52:29.946134+00:00",
+      "checkedAt": "2026-12-13T20:49:53.990098+00:00",
       "statsAttemptRevision": 4,
       "details": {
         "source": "FECAPA",
@@ -548069,6 +548069,152 @@
           {
             "period": "TOTAL",
             "score": "10-6",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4776|146915": {
+      "status": "verified",
+      "fingerprint": "[5,3,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4776&vista=calendar&partido=146915\"]",
+      "checkedAt": "2026-12-13T20:49:36.602601+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "5",
+            "away": "3"
+          },
+          "FALTES": {
+            "home": "9",
+            "away": "8"
+          },
+          "TARGETES BLAVES": {
+            "home": "1",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 9,
+          "away": 8
+        },
+        "header": {
+          "competition": "1ª CATALANA GRUP A",
+          "season": "2026/2027",
+          "venue": "PISTA MANLLEU",
+          "dateTime": "13/12/2026 - 19:45",
+          "round": "JORNADA 13",
+          "referee1": "CAPDEVILA JULIÀ, EDUARD JOSEP"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "GINEBRA DEVESA, DAVID"
+            },
+            {
+              "role": "Delegat",
+              "name": "COSTA FERNÀNDEZ, ALBERT"
+            }
+          ],
+          "away": [
+            {
+              "role": "Delegat",
+              "name": "BERTOLÍN FUENTES, ADRIÀ"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "PAPIOL BERMEJO, MARC"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "5-3",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4781|154036": {
+      "status": "verified",
+      "fingerprint": "[5,2,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=154036\"]",
+      "checkedAt": "2026-12-13T20:49:36.660500+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "5",
+            "away": "2"
+          },
+          "FALTES": {
+            "home": "8",
+            "away": "9"
+          },
+          "TARGETES BLAVES": {
+            "home": "2",
+            "away": "1"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 8,
+          "away": 9
+        },
+        "header": {
+          "competition": "3ª CATALANA GRUP E",
+          "season": "2026/2027",
+          "venue": "POLIESPORTIU MUNICIPAL DE VILA-SANA",
+          "dateTime": "13/12/2026 - 20:00",
+          "round": "JORNADA 10",
+          "referee1": "LECHA EXPOSITO, DANIEL"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Delegat",
+              "name": "MARTORELL CARNÉ, TONI"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "VIDAL CARNERO, ARNAU"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "GALLART GODOY, SERGI"
+            },
+            {
+              "role": "Delegat",
+              "name": "MUNNE ESCLASANS, JUAN SALVADOR"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "5-2",
             "fouls": "0-0"
           }
         ],
