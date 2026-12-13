@@ -4,7 +4,7 @@ on:
   # Repairs to the official-acta reader get one gated validation run.
   push:
     branches: [main]
-    paths: ['.github/workflows/zonaok-actes-live.yml', 'scripts/zonaok_actes_live_publish.py', 'tests/test_actes_live_publish.py', 'scripts/zonaok_actes_recovery_only.py']
+    paths: ['.github/workflows/zonaok-actes-live.yml', 'scripts/zonaok_actes_live_publish.py', 'tests/test_actes_live_publish.py', 'scripts/zonaok_actes_recovery_only.py', 'scripts/zonaok_jugadors_incremental.py', 'scripts/zonaok_jugadors_blocks.py', 'tests/test_jugadors_incremental.py', 'tests/test_jugadors_blocks.py']
   workflow_call:
     inputs:
       match_cycle_only:
@@ -46,6 +46,8 @@ jobs:
         run: |
           python -m pip install 'playwright>=1.55,<2' 'jsonschema>=4.23,<5'
           python -m unittest discover -s tests -p test_actes_live_publish.py -v
+          python -m unittest discover -s tests -p 'test_jugadors_incremental.py' -v
+          python -m unittest discover -s tests -p 'test_jugadors_blocks.py' -v
       - name: Seleccionar actes incompletes dels darrers set dies
         id: gate
         run: |
