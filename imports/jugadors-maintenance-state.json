@@ -503095,7 +503095,7 @@
     "4824|162754": {
       "status": "verified",
       "fingerprint": "[1,3,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4824&vista=calendar&partido=162754\"]",
-      "checkedAt": "2026-12-12T10:05:13.352716+00:00",
+      "checkedAt": "2026-12-13T01:04:46.312001+00:00",
       "statsAttemptRevision": 4,
       "details": {
         "source": "FECAPA",
@@ -503241,7 +503241,7 @@
     "4813|158083": {
       "status": "verified",
       "fingerprint": "[3,2,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4813&vista=calendar&partido=158083\"]",
-      "checkedAt": "2026-12-12T10:04:20.368067+00:00",
+      "checkedAt": "2026-12-13T01:04:08.941041+00:00",
       "statsAttemptRevision": 4,
       "details": {
         "source": "FECAPA",
@@ -503318,7 +503318,7 @@
     "4812|155672": {
       "status": "verified",
       "fingerprint": "[8,2,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4812&vista=calendar&partido=155672\"]",
-      "checkedAt": "2026-12-12T10:11:03.200926+00:00",
+      "checkedAt": "2026-12-13T01:05:32.224472+00:00",
       "statsAttemptRevision": 4,
       "details": {
         "source": "FECAPA",
@@ -503391,7 +503391,7 @@
     "4815|156789": {
       "status": "verified",
       "fingerprint": "[3,3,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4815&vista=calendar&partido=156789\"]",
-      "checkedAt": "2026-12-12T10:11:03.213860+00:00",
+      "checkedAt": "2026-12-13T01:06:08.710500+00:00",
       "statsAttemptRevision": 4,
       "details": {
         "source": "FECAPA",
@@ -524786,6 +524786,106 @@
         }
       },
       "statsRevision": 4
+    },
+    "4775|146659": {
+      "status": "verified",
+      "fingerprint": "[2,3,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4775&vista=calendar&partido=146659\"]",
+      "checkedAt": "2026-12-13T01:07:29.280142+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "2",
+            "away": "3"
+          },
+          "FALTES": {
+            "home": "10",
+            "away": "7"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "1"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 10,
+          "away": 7
+        },
+        "header": {
+          "competition": "NACIONAL CATALANA FEMENINA",
+          "season": "2026/2027",
+          "venue": "COMPLEX ESPORTIU DE LES COMES",
+          "dateTime": "12/12/2026 - 18:15",
+          "round": "JORNADA 12",
+          "referee1": "GRASES BUNDÓ, RAIMON",
+          "referee2": "PASCUAL BATLLORI, BERNAT"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "PIERNAS FELIU, CARLES"
+            },
+            {
+              "role": "Delegat",
+              "name": "FREIXAS MARIN, RAMON"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "DALMAU PALET, ALBERT"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "LLANES GALITO, ARNAU"
+            },
+            {
+              "role": "2n entrenador",
+              "name": "ARNAU DOMINGUEZ, ALBERT"
+            },
+            {
+              "role": "Delegat",
+              "name": "ORTEGA LUQUE, DANI"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "1",
+            "score": "1-2",
+            "fouls": "6-5"
+          },
+          {
+            "period": "2",
+            "score": "1-1",
+            "fouls": "4-2"
+          },
+          {
+            "period": "TOTAL",
+            "score": "2-3",
+            "fouls": "10-7"
+          }
+        ],
+        "officialFouls": {
+          "home": 10,
+          "away": 7
+        }
+      },
+      "statsRevision": 4
+    },
+    "4811|155354": {
+      "status": "pending",
+      "fingerprint": "[1,3,\"\",null,\"https://www.hoqueipatins.fecapa.cat/?liga=4811&vista=calendar&partido=155354\"]",
+      "checkedAt": "2026-12-13T01:07:29.280217+00:00",
+      "statsAttemptRevision": 4,
+      "partial": false,
+      "incompleteReason": "summary_empty"
     }
   }
 }
