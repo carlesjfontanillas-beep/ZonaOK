@@ -72,17 +72,17 @@
       },
       "total": 724,
       "catalogTotal": 12248,
-      "identified": 2,
+      "identified": 3,
       "actaRequired": 3,
       "nationalScoreOnly": 17,
       "nationalWithScore": 17,
       "nationalMissingScore": 0,
       "allWindowMissingScores": 317,
-      "missingHistoricalIDs": 1,
+      "missingHistoricalIDs": 0,
       "missingHistoricalScores": 0,
       "historical": 3,
-      "verified": 1,
-      "historicalUnverified": 2,
+      "verified": 2,
+      "historicalUnverified": 1,
       "pendingWithID": 1
     },
     "after": {
@@ -101,43 +101,14 @@
       "missingHistoricalIDs": 0,
       "missingHistoricalScores": 0,
       "historical": 3,
-      "verified": 1,
-      "historicalUnverified": 2,
-      "pendingWithID": 2
+      "verified": 2,
+      "historicalUnverified": 1,
+      "pendingWithID": 1
     },
     "legacyIDs": 0,
-    "calendarIDs": 1,
-    "checks": [
-      {
-        "league": "4824",
-        "ids": 1,
-        "status": "partial-identifiers",
-        "accepted": 28
-      }
-    ],
-    "untriedLeagues": 0,
-    "territorialDiscovery": {
-      "TARRAGONA": {
-        "status": "control_unavailable"
-      },
-      "LLEIDA": {
-        "status": "control_unavailable"
-      },
-      "BARCELONA": {
-        "status": "control_unavailable"
-      },
-      "GIRONA": {
-        "status": "control_unavailable"
-      }
-    },
-    "selectedLeagues": [
-      "4824"
-    ],
-    "priorityLeagues": {
-      "4824": 1
-    },
-    "unresolvedWithoutLeague": 0,
-    "territorialCandidates": 1
+    "calendarIDs": 0,
+    "checks": [],
+    "untriedLeagues": 0
   },
   "windowFieldAudits": {
     "4816|156831": 1,
@@ -12338,9 +12309,9 @@
       "missingHistoricalIDs": 0,
       "missingHistoricalScores": 0,
       "historical": 3,
-      "verified": 1,
-      "historicalUnverified": 2,
-      "pendingWithID": 2
+      "verified": 2,
+      "historicalUnverified": 1,
+      "pendingWithID": 1
     },
     "after": {
       "window": {
@@ -12362,29 +12333,13 @@
       "historicalUnverified": 1,
       "pendingWithID": 1
     },
-    "selected": 1,
-    "attempted": 1,
-    "verified": 1,
+    "selected": 0,
+    "attempted": 0,
+    "verified": 0,
     "pending": 0,
     "reasons": {},
     "reusedVerified": 0,
-    "matchDiagnostics": {
-      "4824|162753": {
-        "status": "verified",
-        "reason": null,
-        "checkedAt": "2026-12-13T09:24:05.735405+00:00",
-        "staffSides": {
-          "home": 2,
-          "away": 2
-        }
-      }
-    },
-    "freshOfficialScores": {
-      "4824|162753": [
-        2,
-        0
-      ]
-    },
+    "matchDiagnostics": {},
     "deferredSourceActs": [
       "4781|153204"
     ],
@@ -12483,7 +12438,7 @@
     "players": 10003,
     "appearances": 103166
   },
-  "lastActsFinishedAt": "2026-12-13T09:24:40Z",
+  "lastActsFinishedAt": "2026-12-13T09:30:45Z",
   "territorialDiscoveryAt": "2026-12-13T09:22:54Z",
   "territorialCalendarIds": [
     "4817"
