@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-13T17:27:54Z",
+  "updatedAt": "2026-12-13T17:30:48Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-13T04:05:58Z",
@@ -176975,8 +176975,8 @@
       "homeScore": 2,
       "awayScore": 6,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-13T13:41:59Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-13T17:28:39.986684+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-13T13:41:59Z",
       "lastAgendaAt": "2026-12-05T07:32:05Z",
       "agendaScheduleChange": {
@@ -176987,7 +176987,8 @@
       },
       "finalDetectedAt": "2026-12-13T13:34:36Z",
       "lastDirecteAt": "2026-12-13T14:09:40Z",
-      "actaState": "pending"
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-13T17:28:39.986684+00:00"
     },
     {
       "iso": "2026-12-13",
@@ -178724,20 +178725,22 @@
       "venue": "PAVELLO SANT JUST",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "154976",
+      "leagueId": "4780",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4780&vista=calendar&partido=154976",
       "status": "FINAL",
       "round": "",
       "homeScore": 0,
       "awayScore": 0,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-13T17:27:53Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-13T17:25:16.394846+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-13T17:27:53Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T17:18:50Z",
-      "lastDirecteAt": "2026-12-13T17:27:53Z"
+      "lastDirecteAt": "2026-12-13T17:27:53Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-13T17:25:16.394846+00:00"
     },
     {
       "iso": "2026-12-13",
@@ -178851,20 +178854,22 @@
       "venue": "MUNICIPAL D ESPORTS I LLEURE D OLOT",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "158307",
+      "leagueId": "4793",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4793&vista=calendar&partido=158307",
       "status": "FINAL",
       "round": "",
       "homeScore": 0,
       "awayScore": 4,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-13T17:27:53Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-13T17:28:03.525683+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-13T17:27:53Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T17:18:50Z",
-      "lastDirecteAt": "2026-12-13T17:27:53Z"
+      "lastDirecteAt": "2026-12-13T17:27:53Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-13T17:28:03.525683+00:00"
     },
     {
       "iso": "2026-12-13",
@@ -179081,20 +179086,22 @@
       "venue": "PAVELLÓ ESPORTIU MUNICIPAL ST CUGAT",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "152740",
+      "leagueId": "4789",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=152740",
       "status": "FINAL",
       "round": "",
       "homeScore": 2,
       "awayScore": 5,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-13T17:27:53Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-13T17:26:40.273211+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-13T17:27:53Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T17:18:50Z",
-      "lastDirecteAt": "2026-12-13T17:27:53Z"
+      "lastDirecteAt": "2026-12-13T17:27:53Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-13T17:26:40.273211+00:00"
     },
     {
       "iso": "2026-12-13",
@@ -179224,16 +179231,16 @@
       "venue": "LES FRANQUESES",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "149040",
+      "leagueId": "4790",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=calendar&partido=149040",
       "status": "FINAL",
       "round": "",
       "homeScore": 2,
       "awayScore": 12,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-13T17:27:53Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-13T17:27:16.794164+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-13T17:27:53Z",
       "lastAgendaAt": "2026-12-11T08:25:10Z",
       "agendaScheduleChange": {
@@ -179243,7 +179250,9 @@
         "proof": "unique-season-pair"
       },
       "finalDetectedAt": "2026-12-13T17:18:50Z",
-      "lastDirecteAt": "2026-12-13T17:27:53Z"
+      "lastDirecteAt": "2026-12-13T17:27:53Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-13T17:27:16.794164+00:00"
     },
     {
       "iso": "2026-12-13",
@@ -179300,20 +179309,22 @@
       "venue": "POLIESPORTIU MUNICIPAL CUBELLES",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "157933",
+      "leagueId": "4787",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4787&vista=calendar&partido=157933",
       "status": "FINAL",
       "round": "",
       "homeScore": 1,
       "awayScore": 12,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-13T17:27:53Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-13T17:25:52.568434+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-13T17:27:53Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T17:18:50Z",
-      "lastDirecteAt": "2026-12-13T17:27:53Z"
+      "lastDirecteAt": "2026-12-13T17:27:53Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-13T17:25:52.568434+00:00"
     },
     {
       "iso": "2026-12-13",
@@ -291278,8 +291289,8 @@
   "stats": {
     "total": 12252,
     "withScores": 7284,
-    "withActaLinks": 7176,
-    "verifiedActes": 6889
+    "withActaLinks": 7181,
+    "verifiedActes": 6895
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
