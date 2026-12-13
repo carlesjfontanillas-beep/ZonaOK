@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-13T20:43:01.011776+00:00",
+  "capturedAt": "2026-12-13T20:49:54.725417+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -765,8 +765,8 @@
       "category": "1ª CATALANA",
       "competition": "1ª CATALANA",
       "leagueId": "4776",
-      "capturedAt": "2026-12-13T20:43:01.011776+00:00",
-      "standingsAt": "2026-12-13T20:43:01.011776+00:00",
+      "capturedAt": "2026-12-13T20:49:54.725417+00:00",
+      "standingsAt": "2026-12-13T20:49:54.725417+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4776&vista=clasificaciones",
       "standings": [
         {
@@ -5625,8 +5625,8 @@
       "category": "3ª CATALANA",
       "competition": "3ª CATALANA",
       "leagueId": "4781",
-      "capturedAt": "2026-12-12T20:21:59.222878+00:00",
-      "standingsAt": "2026-12-12T20:21:59.222878+00:00",
+      "capturedAt": "2026-12-13T20:49:54.725417+00:00",
+      "standingsAt": "2026-12-13T20:49:54.725417+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=clasificaciones",
       "standings": [
         {
@@ -5682,20 +5682,20 @@
           "team": "JOIERIA MONER SANT RAMON B",
           "teamId": "11819",
           "teamLogo": "/fecapa/images/logos_clubes/289.png",
-          "played": "9",
+          "played": "10",
           "points": "18",
-          "gf": "45",
-          "ga": "30",
-          "difference": "15",
+          "gf": "47",
+          "ga": "35",
+          "difference": "12",
           "stats": {
             "PTS": "18",
-            "PJ": "9",
+            "PJ": "10",
             "PG": "5",
             "PE": "3",
-            "PP": "1",
-            "GF": "45",
-            "GC": "30",
-            "DIF": "15",
+            "PP": "2",
+            "GF": "47",
+            "GC": "35",
+            "DIF": "12",
             "SAN": "0"
           },
           "shortTeam": "PSRB",
@@ -5727,6 +5727,30 @@
         },
         {
           "pos": "5",
+          "team": "HC VILA-SANA ALPICAT",
+          "teamId": "12062",
+          "teamLogo": "/fecapa/images/logos_clubes/333.png",
+          "played": "9",
+          "points": "16",
+          "gf": "37",
+          "ga": "23",
+          "difference": "14",
+          "stats": {
+            "PTS": "16",
+            "PJ": "9",
+            "PG": "5",
+            "PE": "1",
+            "PP": "3",
+            "GF": "37",
+            "GC": "23",
+            "DIF": "14",
+            "SAN": "0"
+          },
+          "shortTeam": "HCA",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "6",
           "team": "CE NOIA FREIXENET",
           "teamId": "11779",
           "teamLogo": "/fecapa/images/logos_clubes/269.png",
@@ -5750,7 +5774,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "6",
+          "pos": "7",
           "team": "PONS LLEIDA A",
           "teamId": "12300",
           "teamLogo": "/fecapa/images/logos_clubes/339.png",
@@ -5774,7 +5798,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "7",
+          "pos": "8",
           "team": "IGUALADA HC B",
           "teamId": "12080",
           "teamLogo": "/fecapa/images/logos_clubes/252_1.png",
@@ -5795,30 +5819,6 @@
             "SAN": "0"
           },
           "shortTeam": "IHCB",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "8",
-          "team": "HC VILA-SANA ALPICAT",
-          "teamId": "12062",
-          "teamLogo": "/fecapa/images/logos_clubes/333.png",
-          "played": "8",
-          "points": "13",
-          "gf": "32",
-          "ga": "21",
-          "difference": "11",
-          "stats": {
-            "PTS": "13",
-            "PJ": "8",
-            "PG": "4",
-            "PE": "1",
-            "PP": "3",
-            "GF": "32",
-            "GC": "21",
-            "DIF": "11",
-            "SAN": "0"
-          },
-          "shortTeam": "HCA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -40702,6 +40702,12 @@
     {
       "leagueId": "4781",
       "group": "3ª CATALANA GRUP E",
+      "team": "HC VILA-SANA ALPICAT",
+      "shortTeam": "HCA"
+    },
+    {
+      "leagueId": "4781",
+      "group": "3ª CATALANA GRUP E",
       "team": "CE NOIA FREIXENET",
       "shortTeam": "NOIA"
     },
@@ -40716,12 +40722,6 @@
       "group": "3ª CATALANA GRUP E",
       "team": "IGUALADA HC B",
       "shortTeam": "IHCB"
-    },
-    {
-      "leagueId": "4781",
-      "group": "3ª CATALANA GRUP E",
-      "team": "HC VILA-SANA ALPICAT",
-      "shortTeam": "HCA"
     },
     {
       "leagueId": "4781",
