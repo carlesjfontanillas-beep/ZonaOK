@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-13T11:05:06Z",
+  "generatedAt": "2026-12-13T11:10:48Z",
   "source": "FECAPA-PLAYWRIGHT",
   "fixtures": [
     {
@@ -62536,6 +62536,15 @@
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4815&vista=calendar&partido=156734"
     },
     {
+      "league": "4834",
+      "id": "163495",
+      "iso": "2026-12-13",
+      "time": "10:00",
+      "home": "PONS LLEIDA D",
+      "away": "CLUB PATÍ VILA-SANA",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4834&vista=calendar&partido=163495"
+    },
+    {
       "league": "4821",
       "id": "161502",
       "iso": "2026-12-13",
@@ -62552,6 +62561,15 @@
       "home": "HOQUEI CLUB EL PLA",
       "away": "CEH OLÍMPIC REUS F",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4821&vista=calendar&partido=161500"
+    },
+    {
+      "league": "4819",
+      "id": "161293",
+      "iso": "2026-12-13",
+      "time": "10:00",
+      "home": "REUS DEPORTIU A A",
+      "away": "CLUB PATI CALAFELL A",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4819&vista=calendar&partido=161293"
     }
   ]
 }
