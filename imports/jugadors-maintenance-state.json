@@ -525201,7 +525201,7 @@
     "4785|150694": {
       "status": "verified",
       "fingerprint": "[3,2,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar&partido=150694\"]",
-      "checkedAt": "2026-12-13T16:15:14.762423+00:00",
+      "checkedAt": "2026-12-13T20:08:24.674563+00:00",
       "statsAttemptRevision": 4,
       "details": {
         "source": "FECAPA",
@@ -525274,7 +525274,7 @@
     "4786|151902": {
       "status": "verified",
       "fingerprint": "[2,1,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=151902\"]",
-      "checkedAt": "2026-12-13T16:15:51.423192+00:00",
+      "checkedAt": "2026-12-13T20:08:24.746087+00:00",
       "statsAttemptRevision": 4,
       "details": {
         "source": "FECAPA",
@@ -525351,7 +525351,7 @@
     "4815|156621": {
       "status": "verified",
       "fingerprint": "[4,1,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4815&vista=calendar&partido=156621\"]",
-      "checkedAt": "2026-12-13T16:14:48.854900+00:00",
+      "checkedAt": "2026-12-13T20:08:15.630678+00:00",
       "statsAttemptRevision": 4,
       "details": {
         "source": "FECAPA",
@@ -525424,7 +525424,7 @@
     "4786|152350": {
       "status": "verified",
       "fingerprint": "[0,6,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152350\"]",
-      "checkedAt": "2026-12-13T16:16:17.258809+00:00",
+      "checkedAt": "2026-12-13T20:08:33.053925+00:00",
       "statsAttemptRevision": 4,
       "details": {
         "source": "FECAPA",
@@ -547226,6 +547226,395 @@
           {
             "period": "TOTAL",
             "score": "1-8",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4776|147224": {
+      "status": "verified",
+      "fingerprint": "[4,5,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4776&vista=calendar&partido=147224\"]",
+      "checkedAt": "2026-12-13T20:07:57.098767+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "4",
+            "away": "5"
+          },
+          "FALTES": {
+            "home": "9",
+            "away": "13"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "1"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 9,
+          "away": 13
+        },
+        "header": {
+          "competition": "1ª CATALANA GRUP B",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ MUNICIPAL RODA DE TER",
+          "dateTime": "13/12/2026 - 19:15",
+          "round": "JORNADA 13",
+          "referee1": "NICOLÀS ABELLAN, JOAN"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "CANAL TRUY, ARNAU"
+            },
+            {
+              "role": "Delegat",
+              "name": "BOIXEDA SORINAS, JORDI"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "PLANÀS VALERO, ORIOL"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "CAMPOR SEGURA, CESC"
+            },
+            {
+              "role": "Delegat",
+              "name": "CIRERA PLANAS, RAMON"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "BARTOMEU PONS, JAUME"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "FONT MORERA, WENCESLAO"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "4-5",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4776|146920": {
+      "status": "verified",
+      "fingerprint": "[7,5,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4776&vista=calendar&partido=146920\"]",
+      "checkedAt": "2026-12-13T20:07:57.023723+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "7",
+            "away": "5"
+          },
+          "FALTES": {
+            "home": "5",
+            "away": "12"
+          },
+          "TARGETES BLAVES": {
+            "home": "1",
+            "away": "2"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 5,
+          "away": 12
+        },
+        "header": {
+          "competition": "1ª CATALANA GRUP A",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ ST.HIPÒLIT DE VOLTREGÀ",
+          "dateTime": "13/12/2026 - 19:00",
+          "round": "JORNADA 13",
+          "referee1": "BUIXEDA GALLART, XAVIER"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "PALMAROLA ANGLADA, JORDI"
+            },
+            {
+              "role": "Delegat",
+              "name": "SERRA MOLAS, RICARD"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "BATLLE ARNAU, JOSEP"
+            },
+            {
+              "role": "Delegat",
+              "name": "SITJÀ CATEVILLA, VÍCTOR"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "CASTILLO ACHA, RICARDO"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "7-5",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4783|150888": {
+      "status": "verified",
+      "fingerprint": "[6,1,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4783&vista=calendar&partido=150888\"]",
+      "checkedAt": "2026-12-13T20:08:15.556593+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "6",
+            "away": "1"
+          },
+          "FALTES": {
+            "home": "7",
+            "away": "11"
+          },
+          "TARGETES BLAVES": {
+            "home": "3",
+            "away": "1"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 7,
+          "away": 11
+        },
+        "header": {
+          "competition": "JÚNIOR PLATA 2",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ MUNICIPAL PUJOLET",
+          "dateTime": "13/12/2026 - 19:00",
+          "round": "JORNADA 11",
+          "referee1": "BOIX MANENT, GENIS"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "ROSSINYOL ARMENGOU, ADRIA"
+            },
+            {
+              "role": "Delegat",
+              "name": "ARBOIX PUIGVÍ, FORTIÀ"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "BORDANOVE RIERA, MARCEL"
+            },
+            {
+              "role": "2n entrenador",
+              "name": "PANIAGUA NUÑEZ, CARLES"
+            },
+            {
+              "role": "Delegat",
+              "name": "GARCIA ALTÉS, CARLES"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "6-1",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4781|153216": {
+      "status": "verified",
+      "fingerprint": "[3,1,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153216\"]",
+      "checkedAt": "2026-12-13T20:08:06.798340+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "3",
+            "away": "1"
+          },
+          "FALTES": {
+            "home": "8",
+            "away": "9"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "1"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 8,
+          "away": 9
+        },
+        "header": {
+          "competition": "3ª CATALANA GRUP A",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ FOMENT DEPORTIU CASSANENC",
+          "dateTime": "13/12/2026 - 19:30",
+          "round": "JORNADA 12",
+          "referee1": "ORTELLS ALVAREZ, MARC"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "CASADEMONT ULLÉS, MARC"
+            },
+            {
+              "role": "Delegat",
+              "name": "LAROMAINE SAGUÉ, JORDI"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "SALA VILAMALA, ROGER"
+            },
+            {
+              "role": "Delegat",
+              "name": "ALBERT NEBOT, FRANCESC XAVIER"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "3-1",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
+    },
+    "4779|148396": {
+      "status": "verified",
+      "fingerprint": "[5,4,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148396\"]",
+      "checkedAt": "2026-12-13T20:08:06.728036+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "5",
+            "away": "4"
+          },
+          "FALTES": {
+            "home": "5",
+            "away": "11"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "1"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 5,
+          "away": 11
+        },
+        "header": {
+          "competition": "2ª CATALANA GRUP D",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ LLUÍS BACHS",
+          "dateTime": "13/12/2026 - 19:30",
+          "round": "JORNADA 10",
+          "referee1": "CHICO HERNANDEZ, ADRIÀ"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "FERNÁNDEZ GARCÍA, FRANCISCO"
+            },
+            {
+              "role": "Delegat",
+              "name": "SERRA GIL, JORDI"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "FONOLLOSA ASTIAZARAN, AITOR"
+            },
+            {
+              "role": "Delegat",
+              "name": "ROMERA GIMENEZ, ALBERT"
+            },
+            {
+              "role": "Auxiliar",
+              "name": "PEINADO CANSINO, PACO"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "5-4",
             "fouls": "0-0"
           }
         ],
