@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-13T09:17:03Z",
+  "updatedAt": "2026-12-13T09:25:43Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-13T04:05:58Z",
@@ -172912,20 +172912,22 @@
       "venue": "PAVELLÓ FOMENT DEPORTIU CASSANENC",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "162753",
+      "leagueId": "4824",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4824&vista=calendar&partido=162753",
       "status": "FINAL",
       "round": "",
       "homeScore": 2,
       "awayScore": 0,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-13T09:17:03Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-13T09:24:05.735405+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-13T09:17:03Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T09:12:02Z",
-      "lastDirecteAt": "2026-12-13T09:17:03Z"
+      "lastDirecteAt": "2026-12-13T09:17:03Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-13T09:24:05.735405+00:00"
     },
     {
       "iso": "2026-12-13",
@@ -290363,8 +290365,8 @@
   "stats": {
     "total": 12248,
     "withScores": 7031,
-    "withActaLinks": 6938,
-    "verifiedActes": 6841
+    "withActaLinks": 6939,
+    "verifiedActes": 6842
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",

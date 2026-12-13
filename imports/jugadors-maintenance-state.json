@@ -524970,6 +524970,79 @@
         }
       },
       "statsRevision": 4
+    },
+    "4824|162753": {
+      "status": "verified",
+      "fingerprint": "[2,0,\"final\",\"available\",\"https://www.hoqueipatins.fecapa.cat/?liga=4824&vista=calendar&partido=162753\"]",
+      "checkedAt": "2026-12-13T09:24:05.735405+00:00",
+      "statsAttemptRevision": 4,
+      "details": {
+        "source": "FECAPA",
+        "teamStats": {
+          "GOLS": {
+            "home": "2",
+            "away": "0"
+          },
+          "FALTES": {
+            "home": "1",
+            "away": "0"
+          },
+          "TARGETES BLAVES": {
+            "home": "0",
+            "away": "0"
+          },
+          "FALTES DIRECTES": {
+            "home": "0",
+            "away": "0"
+          }
+        },
+        "fouls": {
+          "home": 1,
+          "away": 0
+        },
+        "header": {
+          "competition": "PREBENJAMÍ OR GIRONA",
+          "season": "2026/2027",
+          "venue": "PAVELLÓ FOMENT DEPORTIU CASSANENC",
+          "dateTime": "13/12/2026 - 09:45",
+          "round": "JORNADA 10",
+          "referee1": "BUCH OLIVERAS, ALBERT"
+        },
+        "staff": {
+          "home": [
+            {
+              "role": "Entrenador",
+              "name": "MARTI CIURANA, FRANCESC"
+            },
+            {
+              "role": "Delegat",
+              "name": "ORTEGA TRIGUERO, CRISTINA"
+            }
+          ],
+          "away": [
+            {
+              "role": "Entrenador",
+              "name": "GIRONES DANES, JORDI"
+            },
+            {
+              "role": "Delegat",
+              "name": "BONAMAISON SOLER, GERARD"
+            }
+          ]
+        },
+        "periods": [
+          {
+            "period": "TOTAL",
+            "score": "2-0",
+            "fouls": "0-0"
+          }
+        ],
+        "officialFouls": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "statsRevision": 4
     }
   }
 }
