@@ -66,6 +66,18 @@ class LivePublishTest(unittest.TestCase):
             result,_=merge_catalog({"matches":[b]},{"matches":[captured]},{"matches":[current]})
             self.assertEqual(result["matches"][0],a)
 
+    def test_official_acta_over_provisional_concurrent_status(self):
+        b=row(actaState="pending",scoreSource="calendar",scoreUpdatedAt="2026-11-28T10:00:00Z")
+        a={**b,"actaState":"available","scoreSource":"FECAPA:acta_oficial","scoreUpdatedAt":"2026-11-28T11:00:00Z"}
+        c={**b,"actaState":"missing","scoreSource":"live","scoreUpdatedAt":"2026-11-28T12:00:00Z"}
+        for captured,current in ((a,c),(c,a)):
+            result,_=merge_catalog({"matches":[b]},{"matches":[captured]},{"matches":[current]})
+            self.assertEqual(result["matches"][0],a)
+        with self.assertRaises(Conflict):
+            merge_catalog({"matches":[b]},{"matches":[a]},{"matches":[{**c,"homeScore":3}]})
+        with self.assertRaises(Conflict):
+            merge_catalog({"matches":[b]},{"matches":[a]},{"matches":[{**c,"actaState":"administrative"}]})
+
     def test_reject_score_conflict(self):
         b=row()
         a={**b,"actaState":"available"}
