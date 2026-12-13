@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-13T15:17:37.336856+00:00",
+  "capturedAt": "2026-12-13T15:25:00.943655+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -9467,8 +9467,8 @@
       "category": "JUVENIL",
       "competition": "JUVENIL OR",
       "leagueId": "4784",
-      "capturedAt": "2026-12-12T18:03:48.232170+00:00",
-      "standingsAt": "2026-12-12T18:03:48.232170+00:00",
+      "capturedAt": "2026-12-13T15:25:00.943655+00:00",
+      "standingsAt": "2026-12-13T15:25:00.943655+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=clasificaciones",
       "standings": [
         {
@@ -9545,20 +9545,20 @@
           "team": "FENIE ENERGIA CERDANYOLA CCH A",
           "teamId": "11944",
           "teamLogo": "/fecapa/images/logos_clubes/244.png",
-          "played": "10",
+          "played": "11",
           "points": "16",
-          "gf": "49",
-          "ga": "18",
-          "difference": "31",
+          "gf": "51",
+          "ga": "22",
+          "difference": "29",
           "stats": {
             "PTS": "16",
-            "PJ": "10",
+            "PJ": "11",
             "PG": "5",
             "PE": "1",
-            "PP": "4",
-            "GF": "49",
-            "GC": "18",
-            "DIF": "31"
+            "PP": "5",
+            "GF": "51",
+            "GC": "22",
+            "DIF": "29"
           },
           "shortTeam": "CCHA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -9568,20 +9568,20 @@
           "team": "PONS LLEIDA A",
           "teamId": "12298",
           "teamLogo": "/fecapa/images/logos_clubes/339.png",
-          "played": "9",
-          "points": "11",
-          "gf": "39",
-          "ga": "28",
-          "difference": "11",
+          "played": "10",
+          "points": "14",
+          "gf": "43",
+          "ga": "30",
+          "difference": "13",
           "stats": {
-            "PTS": "11",
-            "PJ": "9",
-            "PG": "3",
+            "PTS": "14",
+            "PJ": "10",
+            "PG": "4",
             "PE": "2",
             "PP": "4",
-            "GF": "39",
-            "GC": "28",
-            "DIF": "11"
+            "GF": "43",
+            "GC": "30",
+            "DIF": "13"
           },
           "shortTeam": "LEAA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -11028,8 +11028,8 @@
       "category": "JUVENIL",
       "competition": "JUVENIL PLATA",
       "leagueId": "4785",
-      "capturedAt": "2026-12-13T12:09:34.795422+00:00",
-      "standingsAt": "2026-12-13T12:09:34.795422+00:00",
+      "capturedAt": "2026-12-13T15:25:00.943655+00:00",
+      "standingsAt": "2026-12-13T15:25:00.943655+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=clasificaciones",
       "standings": [
         {
@@ -11198,19 +11198,19 @@
           "team": "CH LLORET CAFÈS CORNELLÀ",
           "teamId": "11195",
           "teamLogo": "/fecapa/images/logos_clubes/313_1.png",
-          "played": "9",
-          "points": "13",
-          "gf": "30",
-          "ga": "35",
+          "played": "10",
+          "points": "14",
+          "gf": "36",
+          "ga": "41",
           "difference": "-5",
           "stats": {
-            "PTS": "13",
-            "PJ": "9",
+            "PTS": "14",
+            "PJ": "10",
             "PG": "4",
-            "PE": "1",
+            "PE": "2",
             "PP": "4",
-            "GF": "30",
-            "GC": "35",
+            "GF": "36",
+            "GC": "41",
             "DIF": "-5"
           },
           "shortTeam": "LLO",
@@ -11218,6 +11218,29 @@
         },
         {
           "pos": "9",
+          "team": "VIATGES ADÒNIA CASSANENC",
+          "teamId": "11404",
+          "teamLogo": "/fecapa/images/logos_clubes/309.png",
+          "played": "11",
+          "points": "13",
+          "gf": "34",
+          "ga": "57",
+          "difference": "-23",
+          "stats": {
+            "PTS": "13",
+            "PJ": "11",
+            "PG": "4",
+            "PE": "1",
+            "PP": "6",
+            "GF": "34",
+            "GC": "57",
+            "DIF": "-23"
+          },
+          "shortTeam": "FDC",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "10",
           "team": "CP FOLGUEROLES A",
           "teamId": "11459",
           "teamLogo": "/fecapa/images/logos_clubes/250.png",
@@ -11237,29 +11260,6 @@
             "DIF": "0"
           },
           "shortTeam": "PFAA",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "10",
-          "team": "VIATGES ADÒNIA CASSANENC",
-          "teamId": "11404",
-          "teamLogo": "/fecapa/images/logos_clubes/309.png",
-          "played": "10",
-          "points": "12",
-          "gf": "28",
-          "ga": "51",
-          "difference": "-23",
-          "stats": {
-            "PTS": "12",
-            "PJ": "10",
-            "PG": "4",
-            "PE": "0",
-            "PP": "6",
-            "GF": "28",
-            "GC": "51",
-            "DIF": "-23"
-          },
-          "shortTeam": "FDC",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -21392,8 +21392,8 @@
       "competition": "FEM 15 OR",
       "leagueId": "4802",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4802&vista=clasificaciones",
-      "capturedAt": "2026-12-13T14:05:12.288897+00:00",
-      "standingsAt": "2026-12-13T14:05:12.288897+00:00",
+      "capturedAt": "2026-12-13T15:25:00.943655+00:00",
+      "standingsAt": "2026-12-13T15:25:00.943655+00:00",
       "standings": [
         {
           "pos": "1",
@@ -21745,20 +21745,20 @@
           "team": "INNOAESTHETICS HC SANT JUST",
           "teamId": "12174",
           "teamLogo": "/fecapa/images/logos_clubes/288_1.png",
-          "played": "10",
+          "played": "11",
           "points": "14",
-          "gf": "23",
-          "ga": "23",
-          "difference": "0",
+          "gf": "24",
+          "ga": "25",
+          "difference": "-1",
           "stats": {
             "PTS": "14",
-            "PJ": "10",
+            "PJ": "11",
             "PG": "4",
             "PE": "2",
-            "PP": "4",
-            "GF": "23",
-            "GC": "23",
-            "DIF": "0"
+            "PP": "5",
+            "GF": "24",
+            "GC": "25",
+            "DIF": "-1"
           },
           "shortTeam": "HCSJ",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -21834,6 +21834,29 @@
         },
         {
           "pos": "20",
+          "team": "MOLLET HC B",
+          "teamId": "12210",
+          "teamLogo": "/fecapa/images/logos_clubes/266_1.png",
+          "played": "12",
+          "points": "6",
+          "gf": "21",
+          "ga": "44",
+          "difference": "-23",
+          "stats": {
+            "PTS": "6",
+            "PJ": "12",
+            "PG": "2",
+            "PE": "0",
+            "PP": "10",
+            "GF": "21",
+            "GC": "44",
+            "DIF": "-23"
+          },
+          "shortTeam": "MHCB",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "21",
           "team": "HOQUEI CLUB CASTELLAR",
           "teamId": "12520",
           "teamLogo": "/fecapa/images/logos_clubes/241_2.png",
@@ -21856,7 +21879,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "21",
+          "pos": "22",
           "team": "MARTINELIA MANLLEU B",
           "teamId": "11301",
           "teamLogo": "/fecapa/images/logos_clubes/259.png",
@@ -21876,29 +21899,6 @@
             "DIF": "-34"
           },
           "shortTeam": "CPMB",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "22",
-          "team": "MOLLET HC B",
-          "teamId": "12210",
-          "teamLogo": "/fecapa/images/logos_clubes/266_1.png",
-          "played": "11",
-          "points": "3",
-          "gf": "19",
-          "ga": "43",
-          "difference": "-24",
-          "stats": {
-            "PTS": "3",
-            "PJ": "11",
-            "PG": "1",
-            "PE": "0",
-            "PP": "10",
-            "GF": "19",
-            "GC": "43",
-            "DIF": "-24"
-          },
-          "shortTeam": "MHCB",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -42040,14 +42040,14 @@
     {
       "leagueId": "4785",
       "group": "JUVENIL PLATA 4",
-      "team": "CP FOLGUEROLES A",
-      "shortTeam": "PFAA"
+      "team": "VIATGES ADÒNIA CASSANENC",
+      "shortTeam": "FDC"
     },
     {
       "leagueId": "4785",
       "group": "JUVENIL PLATA 4",
-      "team": "VIATGES ADÒNIA CASSANENC",
-      "shortTeam": "FDC"
+      "team": "CP FOLGUEROLES A",
+      "shortTeam": "PFAA"
     },
     {
       "leagueId": "4785",
@@ -44668,6 +44668,12 @@
     {
       "leagueId": "4802",
       "group": "FEM 15 OR",
+      "team": "MOLLET HC B",
+      "shortTeam": "MHCB"
+    },
+    {
+      "leagueId": "4802",
+      "group": "FEM 15 OR",
       "team": "HOQUEI CLUB CASTELLAR",
       "shortTeam": "HCC"
     },
@@ -44676,12 +44682,6 @@
       "group": "FEM 15 OR",
       "team": "MARTINELIA MANLLEU B",
       "shortTeam": "CPMB"
-    },
-    {
-      "leagueId": "4802",
-      "group": "FEM 15 OR",
-      "team": "MOLLET HC B",
-      "shortTeam": "MHCB"
     },
     {
       "leagueId": "4802",
