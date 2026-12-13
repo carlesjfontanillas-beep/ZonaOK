@@ -139,7 +139,7 @@
 </main>
 
 <script type="module">
-  import { checkPushConnection, pushStatus, enablePush, testPush, disablePush, syncPushPreferences, restorePushPreferences } from './zonaok-push-client.js?v=20261213-connect5';
+  import { checkPushConnection, preparePush, pushStatus, enablePush, testPush, disablePush, syncPushPreferences, restorePushPreferences } from './zonaok-push-client.js?v=20261213-iphone6';
   const config = {
     api: 'https://zonaok-push.carles-j-fontanillas.workers.dev',
     publicKey: 'BOCyjlpx0e7o6RNcjowDmf5ceBwoO4shUh0JcmIYxCruRzauTVwMOhANs8puiJ0YaW50_gxUMbqynarl71YyT5s'
@@ -159,7 +159,7 @@
     try {
       const {web,server,post} = await checkPushConnection(config);
       const mode = navigator.standalone || matchMedia('(display-mode: standalone)').matches ? 'app' : 'navegador';
-      report.textContent = `V5 · ${mode} · Web ${web} · Servidor ${server} · Enviament ${post}. Aquesta prova no activa els avisos.`;
+      report.textContent = `V6 · ${mode} · Web ${web} · Servidor ${server} · Enviament ${post}. Aquesta prova no activa els avisos.`;
     } catch (_) {
       report.textContent = 'No s’ha pogut completar la comprovació.';
     } finally { check.disabled = false; }
@@ -177,14 +177,17 @@
       value.events.every(v => ['start','goal','card','directFoul','finish','scheduleChange'].includes(v)) &&
       value.targets.every(v => typeof v === 'string');
   }
+  function localCopy(key) {
+    try {
+      const value = JSON.parse(localStorage.getItem(key) || 'null');
+      return validPreferences(value) ? value : null;
+    } catch (_) { return null; }
+  }
   function readLocal() {
-    for (const key of [prefKey, backupKey]) {
-      try {
-        const value = JSON.parse(localStorage.getItem(key) || 'null');
-        if (validPreferences(value)) return value;
-      } catch (_) {}
-    }
-    return null;
+    const current = localCopy(prefKey);
+    const backup = localCopy(backupKey);
+    if (current?.targets.length || current?.explicitEdit || !backup?.targets.length) return current || backup;
+    return backup;
   }
   let latest = readLocal();
   function preferences(value = latest) {
@@ -211,7 +214,9 @@
     try { localStorage.setItem(prefKey, JSON.stringify(value)); } catch (_) { stored = false; }
     // Keep an independent last-known-good local copy; never store defaults
     // just because the page was opened or recovery failed.
-    try { localStorage.setItem(backupKey, JSON.stringify(value)); } catch (_) {}
+    if (value.targets.length || value.explicitEdit) {
+      try { localStorage.setItem(backupKey, JSON.stringify(value)); } catch (_) {}
+    }
     if (show) window.dispatchEvent(new CustomEvent('zonaok:push-preferences-restored', {detail:value}));
     return stored;
   }
@@ -221,9 +226,11 @@
     else if (!state.supported) status.textContent = 'Aquest navegador no admet Web Push. A l’iPhone/iPad, instal·la ZonaOK a la pantalla d’inici i obre-la des d’allà.';
     else if (state.configuredDevice) status.textContent = 'Aquest dispositiu està registrat. La prova s’enviarà només aquí. Els avisos esportius depenen de les preferències seleccionades.';
     else if (state.permission === 'denied') status.textContent = 'El permís està bloquejat als ajustos del navegador.';
+    else if (preparing) status.textContent = 'Preparant les notificacions d’aquest dispositiu…';
     else if (state.permission === "granted") status.textContent = "Ja tens permís. Prem «Activar notificacions» per registrar aquest dispositiu.";
     else status.textContent = 'Encara no està activat. En prémer “Activar notificacions”, el navegador et demanarà permís.';
     enable.hidden = !state.supported || state.configuredDevice || state.permission === 'denied';
+    enable.disabled = preparing || activating;
     test.hidden = !state.configuredDevice;
     disable.hidden = !state.configuredDevice;
   }
@@ -236,6 +243,7 @@
   let preferenceSync = null;
   let restoringPreferences = false;
   let activating = false;
+  let preparing = false;
   let activationVersion = 0;
   let changedDuringRestore = false;
   function syncLatestPreferences() {
@@ -247,7 +255,7 @@
         try {
           await syncPushPreferences(config, preferences(snapshot));
           if (latest === snapshot) {
-            const stored = persist({...snapshot,pendingSync:false});
+            const stored = persist({...snapshot,pendingSync:false,explicitEdit:Boolean(snapshot.explicitEdit && !snapshot.targets.length)});
             render(stored ? 'Preferències desades i sincronitzades amb el servidor.' : 'Preferències sincronitzades amb el servidor; no s’han pogut desar localment.');
           }
         } catch (_) {
@@ -258,6 +266,25 @@
     })().finally(() => { preferenceSync = null; });
     return preferenceSync;
   }
+  async function recoverSelections(saved) {
+    if (validPreferences(saved) && saved.targets.length && !latest?.explicitEdit &&
+        (!latest || !latest.targets.length || samePreferences(latest,saved))) {
+      const enriched = preferences(saved);
+      const pendingSync = !samePreferences(saved,enriched);
+      persist({...enriched,pendingSync},true);
+      if (pendingSync) await syncLatestPreferences();
+      return true;
+    }
+    if (latest?.pendingSync && (latest.targets.length || latest.explicitEdit)) {
+      await syncLatestPreferences();
+      return false;
+    }
+    if (validPreferences(saved) && !saved.targets.length && latest?.targets.length && pushStatus().configuredDevice) {
+      persist({...latest,pendingSync:true},true);
+      await syncLatestPreferences();
+    }
+    return false;
+  }
   async function restorePreferences() {
     if (restoringPreferences || activating) return;
     const version = activationVersion;
@@ -266,30 +293,12 @@
     try {
       const saved = await restorePushPreferences(config);
       if (version !== activationVersion) return;
-      if (changedDuringRestore || latest?.pendingSync) {
-        if (saved !== null) await syncLatestPreferences();
-        else render('Preferències conservades en aquest dispositiu.');
-        return;
-      }
-      if (!validPreferences(saved)) {
-        render(latest ? 'Preferències locals conservades; no hi ha una còpia vàlida al servidor.' : undefined);
-        return;
-      }
-      // Never replace a known local selection with a stale or empty server copy.
-      // An old, unversioned local default may be repaired from a nonempty server copy.
-      // A synchronized or legacy empty local snapshot is not an explicit
-      // unsent deletion. Recover the nonempty server profile instead.
-      const emptyLocal = latest && !latest.pendingSync && latest.targets.length === 0;
-      if (!latest || (emptyLocal && saved.targets.length > 0) || samePreferences(latest,saved)) {
-        const enriched = preferences(saved);
-        const pendingSync = !samePreferences(saved,enriched);
-        const stored = persist({...enriched,pendingSync},true);
-        if (pendingSync) await syncLatestPreferences();
-        render(stored ? 'Preferències recuperades d’aquest dispositiu.' : 'Preferències recuperades; no s’han pogut desar localment.');
+      if (await recoverSelections(saved)) {
+        render('Preferències recuperades d’aquest dispositiu.');
+      } else if (changedDuringRestore || latest?.pendingSync) {
+        render('Preferències conservades en aquest dispositiu.');
       } else {
-        // A disagreement without a pending local edit is not consent to
-        // overwrite the server. Keep both copies until the user edits.
-        render('Preferències locals conservades; la còpia del servidor és diferent.');
+        render();
       }
     } catch (_) {
       if (version !== activationVersion) return;
@@ -309,29 +318,39 @@
   root.addEventListener('zonaok:push-preferences-changed', event => {
     if (!validPreferences(event.detail)) return;
     changedDuringRestore = true;
-    persist({...preferences({...event.detail,leagueIds:latest?.leagueIds}),pendingSync:true});
+    persist({...preferences({...event.detail,leagueIds:latest?.leagueIds}),pendingSync:true,explicitEdit:true});
     if (!restoringPreferences) void syncLatestPreferences();
   });
   window.addEventListener('zonaok:push-catalog-ready', () => {
     if (!latest || restoringPreferences) return;
     const enriched = preferences();
     if (samePreferences(latest,enriched)) return;
-    persist({...enriched,pendingSync:true});
-    void syncLatestPreferences();
+    if (latest.explicitEdit || latest.pendingSync) {
+      persist({...enriched,pendingSync:true});
+      void syncLatestPreferences();
+    }
   });
+  async function prepareActivation() {
+    if (!pushStatus().supported || pushStatus().ready || preparing) return;
+    preparing = true;
+    render();
+    let failure;
+    try { await preparePush(); }
+    catch (error) { failure = error.message; }
+    finally { preparing = false; render(failure); }
+  }
   enable.addEventListener('click', () => {
-    // Activation must remain a direct user gesture, even during restoration.
-    void run(enable, async () => {
-      activating = true;
-      activationVersion++;
-      render('Activant les notificacions en aquest dispositiu…');
-      try {
-        await enablePush(config, latest ? preferences() : undefined, Boolean(latest?.pendingSync),
-          () => render('El servidor no ha confirmat l’alta. Ho tornem a provar automàticament…'));
-      } finally { activating = false; }
-      render();
-      void restorePreferences();
-    }, 'Dispositiu activat. Comprova la recepció amb la notificació de prova.');
+    if (!pushStatus().ready) { void prepareActivation(); return; }
+    activating = true;
+    activationVersion++;
+    render('Activant les notificacions en aquest dispositiu…');
+    // Call directly from the click so the iPhone can show its permission prompt.
+    void enablePush(config,
+      () => render('El servidor no ha confirmat l’alta. Ho tornem a provar automàticament…'))
+      .then(recoverSelections)
+      .then(restored => render(restored ? 'Dispositiu activat i preferències recuperades.' : undefined))
+      .catch(error => render(error?.message || 'No s’ha pogut activar la subscripció.'))
+      .finally(() => { activating = false; enable.disabled = false; });
   });
   test.addEventListener('click', () => run(test, () => testPush(config), 'Petició de prova acceptada. Comprova el centre de notificacions d’aquest dispositiu.'));
   disable.addEventListener('click', () => {
@@ -345,6 +364,8 @@
   if (!diagnosticOnly) {
     window.addEventListener('online', () => { void restorePreferences(); });
     window.addEventListener('pageshow', () => { void restorePreferences(); });
+    if (latest?.targets.length) persist(latest,true);
+    void prepareActivation();
     void restorePreferences();
   }
   render();

@@ -6,6 +6,8 @@ let recoveredDevice = null;
 let registered = false;
 let revision = 0;
 let recoveryController;
+let pushRegistration;
+let preparation;
 
 function bounded(promise, message, ms = 15000) {
   let timer;
@@ -72,10 +74,26 @@ async function request(api, path, {method = 'POST', body, token, recovery = fals
 async function post(api, path, body, token) {
   return request(api, path, {method: 'POST', body, token});
 }
+export function preparePush() {
+  ensureSupport();
+  if (pushRegistration) return Promise.resolve(pushRegistration);
+  if (!preparation) {
+    preparation = bounded((async () => {
+      await navigator.serviceWorker.register(SW, {scope: './'});
+      return navigator.serviceWorker.ready;
+    })(), 'El servei de notificacions encara no està preparat.').then(registration => {
+      pushRegistration = registration;
+      return registration;
+    }).finally(() => { preparation = null; });
+  }
+  return preparation;
+}
+
 export function pushStatus() {
   return {
     supported: window.isSecureContext && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window,
     permission: 'Notification' in window ? Notification.permission : 'unsupported',
+    ready: Boolean(pushRegistration),
     configuredDevice: registered && window.Notification?.permission === 'granted' && Boolean(device()?.token)
   };
 }
@@ -89,26 +107,27 @@ export async function restorePushPreferences(config) {
     return null;
   }
   const {api} = getConfig(config);
-  const registration = await navigator.serviceWorker.getRegistration(SW);
-  const subscription = await registration?.pushManager.getSubscription();
+  const registration = pushRegistration || await bounded(navigator.serviceWorker.getRegistration(SW),
+    'No s’ha pogut comprovar la subscripció del dispositiu.');
+  const subscription = registration ? await bounded(registration.pushManager.getSubscription(),
+    'No s’ha pogut comprovar la subscripció del dispositiu.') : null;
   if (attempt !== revision) return null;
-  if (!subscription) {
-    registered = false;
-    return null;
-  }
-
   const current = device();
   if (current?.api === api && current.token) {
     try {
       const result = await request(api, '/preferences', {method: 'GET', token: current.token, recovery:true});
       if (attempt !== revision) return null;
-      registered = true;
-      return result?.preferences && typeof result.preferences === 'object' ? result.preferences : {};
+      registered = Boolean(subscription);
+      return result?.preferences ?? null;
     } catch (error) {
       if (attempt !== revision) return null;
       if (error.status !== 401) throw error;
       registered = false;
     }
+  }
+  if (!subscription) {
+    registered = false;
+    return null;
   }
 
   // No local token (or an expired one): exact Push keys let the server safely
@@ -121,49 +140,32 @@ export async function restorePushPreferences(config) {
 }
 
 /* Call directly from an explicit button click. Never requests permission at page load. */
-export async function enablePush(config, preferences, explicitEdit = false, onRetry = () => {}) {
+export async function enablePush(config, onRetry = () => {}) {
   ensureSupport();
   const {api, publicKey} = getConfig(config);
+  if (!pushRegistration) throw new Error('El servei de notificacions s’està preparant. Torna a prémer el botó quan estigui disponible.');
   revision++;
   recoveryController?.abort();
-  const permission = Notification.permission === 'granted' ? 'granted' : await Notification.requestPermission();
-  if (permission !== 'granted') throw new Error('Permís de notificacions no concedit.');
-  await bounded(navigator.serviceWorker.register(SW, {scope: './'}), 'No s’ha pogut registrar el servei de notificacions.');
-  const registration = await bounded(navigator.serviceWorker.ready, 'El servei de notificacions encara no està preparat. Torna-ho a provar.');
-  let subscription = await registration.pushManager.getSubscription();
-  const created = !subscription;
-  if (!subscription) subscription = await bounded(registration.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: keyBytes(publicKey)}), 'No s’ha pogut completar la subscripció Push. Torna-ho a provar.');
+  // WebKit requires subscribe() itself to run inside the tap, before any await.
+  const subscription = await bounded(pushRegistration.pushManager.subscribe({
+    userVisibleOnly: true, applicationServerKey: keyBytes(publicKey)
+  }), 'L’iPhone no ha confirmat la subscripció. Torna-ho a provar.');
+  const previous = device();
+  const token = previous?.api === api ? previous.token : null;
+  // Restore before publishing preferences. A cached empty selection must never
+  // be sent as part of activation or a retry.
+  const payload = {subscription: subscription.toJSON()};
+  let result;
   try {
-    const previous = device();
-    const token = previous?.api === api ? previous.token : null;
-    // An existing subscription must not receive cached or default preferences
-    // unless the user explicitly changed them. The server retains its record.
-    const payload = {subscription: subscription.toJSON()};
-    if (preferences && (created || explicitEdit)) payload.preferences = preferences;
-    let result;
-    try {
-      result = await post(api, '/subscriptions', payload, token);
-    } catch (error) {
-      if (!error.uncertain && !(error instanceof TypeError) && ![408,502,503,504].includes(error.status)) throw error;
-      // The first request may have committed. Reuse the same browser keys.
-      onRetry();
-      try {
-        result = await request(api, '/subscriptions', {body:payload, token, timeoutMs:30000});
-      } catch (retryError) {
-        retryError.uncertain = true;
-        if (!retryError.status) throw new Error('No s’ha pogut confirmar l’alta després de dos intents. Prova una altra xarxa (Wi-Fi o dades mòbils) i torna a activar les notificacions.');
-        throw retryError;
-      }
-    }
-    if (!result || typeof result.token !== 'string' || !result.token) throw new Error('Resposta de subscripció invàlida.');
-    rememberDevice(api, result.token);
-    return pushStatus();
+    result = await post(api, '/subscriptions', payload, token);
   } catch (error) {
-    // A timeout may occur after the server has already saved the device.
-    // Preserve its browser subscription so the next attempt uses the same keys.
-    if (created && !error.uncertain && error.status >= 400 && error.status < 500 && error.status !== 408 && error.status !== 429) await subscription.unsubscribe().catch(() => {});
-    throw error;
+    if (!error.uncertain && !(error instanceof TypeError) && ![408,502,503,504].includes(error.status)) throw error;
+    onRetry();
+    result = await request(api, '/subscriptions', {body:payload, token, timeoutMs:25000});
   }
+  if (!result || typeof result.token !== 'string' || !result.token) throw new Error('Resposta de subscripció invàlida.');
+  rememberDevice(api, result.token);
+  return result.preferences ?? null;
 }
 export async function syncPushPreferences(config, preferences) {
   const {api} = getConfig(config);
