@@ -48,8 +48,23 @@ class LivePublishTest(unittest.TestCase):
         c={**b,"actaCheckedAt":"2026-11-28T12:00:00Z"}
         result,_=merge_catalog({"matches":[b]},{"matches":[a]},{"matches":[c]})
         self.assertEqual(result["matches"][0]["actaCheckedAt"],c["actaCheckedAt"])
+        # A concurrent evidence update supersedes a timestamp-only refresh.
+        latest={**c,"actaUrl":"official"}
+        result,_=merge_catalog({"matches":[b]},{"matches":[a]},{"matches":[latest]})
+        self.assertEqual(result["matches"][0],latest)
+        result,_=merge_catalog({"matches":[b]},{"matches":[latest]},{"matches":[a]})
+        self.assertEqual(result["matches"][0],latest)
+        # Genuinely different evidence is still rejected.
         with self.assertRaises(Conflict):
-            merge_catalog({"matches":[b]},{"matches":[a]},{"matches":[{**c,"actaUrl":"different"}]})
+            merge_catalog({"matches":[b]},{"matches":[{**a,"actaUrl":"other"}]},{"matches":[latest]})
+
+    def test_score_source_update_survives_timestamp_only_refresh(self):
+        b=row(scoreSource="calendar",scoreUpdatedAt="2026-11-28T10:00:00Z")
+        a={**b,"scoreSource":"FECAPA:acta_oficial","scoreUpdatedAt":"2026-11-28T11:00:00Z"}
+        c={**b,"scoreUpdatedAt":"2026-11-28T12:00:00Z"}
+        for captured,current in ((a,c),(c,a)):
+            result,_=merge_catalog({"matches":[b]},{"matches":[captured]},{"matches":[current]})
+            self.assertEqual(result["matches"][0],a)
 
     def test_reject_score_conflict(self):
         b=row()
