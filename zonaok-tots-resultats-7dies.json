@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-13T18:41:38Z",
+  "publishedAt": "2026-12-13T18:48:05Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "resultats-7dies",
   "agendaCount": 12252,
@@ -17960,6 +17960,30 @@
     {
       "iso": "2026-12-13",
       "time": "17:45",
+      "competition": "3ª CATALANA GRUP C",
+      "home": "CPI LA SAGRERA",
+      "away": "CP CONGRÉS A",
+      "venue": "PEGASO PISTA COBERTA ESCOLA",
+      "homeLogo": "",
+      "awayLogo": "",
+      "matchId": "",
+      "leagueId": "",
+      "actaUrl": "",
+      "status": "FINAL",
+      "round": "",
+      "homeScore": 4,
+      "awayScore": 4,
+      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "scoreUpdatedAt": "2026-12-13T18:48:04Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-13T18:48:04Z",
+      "lastAgendaAt": "2026-11-27T06:12:13Z",
+      "finalDetectedAt": "2026-12-13T18:48:04Z",
+      "lastDirecteAt": "2026-12-13T18:48:04Z"
+    },
+    {
+      "iso": "2026-12-13",
+      "time": "17:45",
       "competition": "ALEVÍ OR 10",
       "home": "PONS LLEIDA A",
       "away": "CH CALDES RECAM LÀSER B",
@@ -18207,12 +18231,12 @@
       "homeScore": 3,
       "awayScore": 6,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-13T18:41:37Z",
+      "scoreUpdatedAt": "2026-12-13T18:48:04Z",
       "scoreSource": "En directe",
-      "directeUpdatedAt": "2026-12-13T18:41:37Z",
+      "directeUpdatedAt": "2026-12-13T18:48:04Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T18:41:37Z",
-      "lastDirecteAt": "2026-12-13T18:41:37Z"
+      "lastDirecteAt": "2026-12-13T18:48:04Z"
     },
     {
       "iso": "2026-12-13",
@@ -18393,6 +18417,30 @@
       "lastDirecteAt": "2026-12-13T18:02:01Z",
       "actaState": "available",
       "actaCheckedAt": "2026-12-13T18:11:37.670942+00:00"
+    },
+    {
+      "iso": "2026-12-13",
+      "time": "18:15",
+      "competition": "NACIONAL CATALANA FEMENINA",
+      "home": "MARTINELIA MANLLEU",
+      "away": "CP VILANOVA LA DAURADA",
+      "venue": "PISTA MANLLEU",
+      "homeLogo": "",
+      "awayLogo": "",
+      "matchId": "",
+      "leagueId": "",
+      "actaUrl": "",
+      "status": "FINAL",
+      "round": "",
+      "homeScore": 3,
+      "awayScore": 2,
+      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "scoreUpdatedAt": "2026-12-13T18:48:04Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-13T18:48:04Z",
+      "lastAgendaAt": "2026-11-27T06:12:13Z",
+      "lastDirecteAt": "2026-12-13T18:48:04Z",
+      "finalDetectedAt": "2026-12-13T18:48:04Z"
     }
   ]
 }
