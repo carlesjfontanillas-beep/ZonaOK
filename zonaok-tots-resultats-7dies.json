@@ -1,10 +1,10 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-13T18:57:45Z",
+  "publishedAt": "2026-12-13T19:04:36Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "resultats-7dies",
-  "agendaCount": 12252,
+  "agendaCount": 12253,
   "rows": [
     {
       "iso": "2026-12-06",
@@ -18272,9 +18272,9 @@
       "venue": "PAVELLÓ ESPORTIU RAFEL MORA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "153851",
+      "leagueId": "4781",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153851",
       "status": "FINAL",
       "round": "",
       "homeScore": 6,
@@ -18285,7 +18285,8 @@
       "directeUpdatedAt": "2026-12-13T18:41:37Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T18:34:30Z",
-      "lastDirecteAt": "2026-12-13T18:41:37Z"
+      "lastDirecteAt": "2026-12-13T19:04:35Z",
+      "actaState": "pending"
     },
     {
       "iso": "2026-12-13",
@@ -18452,6 +18453,30 @@
     {
       "iso": "2026-12-13",
       "time": "18:15",
+      "competition": "2ª CATALANA GRUP A",
+      "home": "INNOAESTHETICS HC SANT JUST",
+      "away": "CE ARENYS DE MUNT",
+      "venue": "PAVELLO SANT JUST",
+      "homeLogo": "",
+      "awayLogo": "",
+      "matchId": "",
+      "leagueId": "",
+      "actaUrl": "",
+      "status": "FINAL",
+      "round": "",
+      "homeScore": 4,
+      "awayScore": 2,
+      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "scoreUpdatedAt": "2026-12-13T19:04:35Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-13T19:04:35Z",
+      "lastAgendaAt": "2026-11-27T06:12:13Z",
+      "finalDetectedAt": "2026-12-13T19:04:35Z",
+      "lastDirecteAt": "2026-12-13T19:04:35Z"
+    },
+    {
+      "iso": "2026-12-13",
+      "time": "18:15",
       "competition": "NACIONAL CATALANA FEMENINA",
       "home": "MARTINELIA MANLLEU",
       "away": "CP VILANOVA LA DAURADA",
@@ -18475,6 +18500,37 @@
     },
     {
       "iso": "2026-12-13",
+      "time": "18:30",
+      "competition": "OK LIGA PLATA SUR",
+      "home": "NOIA",
+      "away": "CCH",
+      "homeLogo": "",
+      "awayLogo": "",
+      "round": "ROUND 10",
+      "venue": "",
+      "leagueId": "",
+      "matchId": "",
+      "homeScore": 6,
+      "awayScore": 4,
+      "status": "FINAL",
+      "actaUrl": "",
+      "stateFixtureSource": "FECAPA:En directe (competició estatal fora de l’Agenda)",
+      "stateIdentityCandidates": {
+        "home": [
+          "CE NOIA FREIXENET"
+        ],
+        "away": [
+          "FENIE ENERGIA CERDANYOLA CCH"
+        ]
+      },
+      "finalDetectedAt": "2026-12-13T19:04:35Z",
+      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-13T19:04:35Z",
+      "directeUpdatedAt": "2026-12-13T19:04:35Z",
+      "lastDirecteAt": "2026-12-13T19:04:35Z"
+    },
+    {
+      "iso": "2026-12-13",
       "time": "18:45",
       "competition": "FEM 11 OR",
       "home": "CLUB PATÍ VILA-SANA",
@@ -18490,9 +18546,9 @@
       "homeScore": 2,
       "awayScore": 2,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-13T18:57:44Z",
+      "scoreUpdatedAt": "2026-12-13T19:04:35Z",
       "scoreSource": "En directe",
-      "directeUpdatedAt": "2026-12-13T18:57:44Z",
+      "directeUpdatedAt": "2026-12-13T19:04:35Z",
       "lastAgendaAt": "2026-12-11T08:25:10Z",
       "agendaScheduleChange": {
         "previousIso": "2026-12-13",
@@ -18501,7 +18557,31 @@
         "proof": "unique-season-pair"
       },
       "finalDetectedAt": "2026-12-13T18:57:44Z",
-      "lastDirecteAt": "2026-12-13T18:57:44Z"
+      "lastDirecteAt": "2026-12-13T19:04:35Z"
+    },
+    {
+      "iso": "2026-12-13",
+      "time": "18:45",
+      "competition": "INFANTIL OR 4",
+      "home": "HOQUEI CLUB ALPICAT A",
+      "away": "IGUALADA HC D",
+      "venue": "PAVELLÓ MUNICIPAL D ESPORTS ANTONI ROURE",
+      "homeLogo": "",
+      "awayLogo": "",
+      "matchId": "",
+      "leagueId": "",
+      "actaUrl": "",
+      "status": "FINAL",
+      "round": "",
+      "homeScore": 5,
+      "awayScore": 1,
+      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "scoreUpdatedAt": "2026-12-13T19:04:35Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-13T19:04:35Z",
+      "lastAgendaAt": "2026-11-27T06:12:13Z",
+      "finalDetectedAt": "2026-12-13T19:04:35Z",
+      "lastDirecteAt": "2026-12-13T19:04:35Z"
     },
     {
       "iso": "2026-12-13",
