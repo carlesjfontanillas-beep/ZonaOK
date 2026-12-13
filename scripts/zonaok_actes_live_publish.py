@@ -120,7 +120,28 @@ def merge_catalog(base, captured, current):
             if c.get(f) and a.get(f) and str(c[f]) != str(a[f]):
                 raise Conflict("official fixture ID changed")
         row = dict(c)
+        # A verified closed acta outranks a concurrent provisional live state.
+        # Never choose between differing scores or IDs (guards above).
+        official_source = "FECAPA:acta_oficial"
+        same_score = tuple(a.get(f) for f in SCORES) == tuple(c.get(f) for f in SCORES)
+        captured_official = a.get("actaState") == "available" and a.get("scoreSource") == official_source
+        current_official = c.get("actaState") == "available" and c.get("scoreSource") == official_source
+        authoritative = None
+        if same_score and captured_official != current_official:
+            authoritative = a if captured_official else c
+        # Administrative decisions are not provisional and must never be overridden.
+        if "administrative" in (a.get("actaState"), c.get("actaState")):
+            authoritative = None
         for f in delta:
+            if authoritative is not None and f in ("scoreSource", "scoreUpdatedAt", "actaState", "actaCheckedAt"):
+                if f in authoritative:
+                    row[f] = authoritative[f]
+                continue
+            if (f == "actaState" and a.get(f) == "available"
+                    and c.get(f) in (None, "", "pending", "missing", "unknown", "unavailable")
+                    and same_score):
+                row[f] = "available"
+                continue
             if f in ("actaCheckedAt", "scoreUpdatedAt") and b.get(f) != c.get(f) and a.get(f) != c.get(f):
                 evidence = ("actaState", "actaUrl", "leagueId", "matchId") if f == "actaCheckedAt" else ("homeScore", "awayScore", "scoreSource")
                 before_evidence = tuple(b.get(k) for k in evidence)
