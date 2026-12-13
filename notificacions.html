@@ -242,17 +242,19 @@
       }
       // Never replace a known local selection with a stale or empty server copy.
       // An old, unversioned local default may be repaired from a nonempty server copy.
-      const legacyEmpty = latest && latest.pendingSync === undefined &&
-        latest.targets.length === 0 && samePreferences(latest,{events:['start','finish'],targets:[]});
-      if (!latest || (legacyEmpty && saved.targets.length > 0) || samePreferences(latest,saved)) {
+      // A synchronized or legacy empty local snapshot is not an explicit
+      // unsent deletion. Recover the nonempty server profile instead.
+      const emptyLocal = latest && !latest.pendingSync && latest.targets.length === 0;
+      if (!latest || (emptyLocal && saved.targets.length > 0) || samePreferences(latest,saved)) {
         const enriched = preferences(saved);
         const pendingSync = !samePreferences(saved,enriched);
         const stored = persist({...enriched,pendingSync},true);
         if (pendingSync) await syncLatestPreferences();
         render(stored ? 'Preferències recuperades d’aquest dispositiu.' : 'Preferències recuperades; no s’han pogut desar localment.');
       } else {
-        persist({...preferences(),pendingSync:true});
-        await syncLatestPreferences();
+        // A disagreement without a pending local edit is not consent to
+        // overwrite the server. Keep both copies until the user edits.
+        render('Preferències locals conservades; la còpia del servidor és diferent.');
       }
     } catch (_) {
       render('No s’han pogut recuperar les preferències del servidor. Les opcions locals es mantenen.');
