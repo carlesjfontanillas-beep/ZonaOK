@@ -72,3 +72,21 @@ test('Manual activation cancels recovery and retries a timeout with identical ke
   await assert.rejects(enablePush(config, undefined, false, ()=>retries++), /400/);
   assert.equal(retries, 1);
 });
+
+test('Connection check uses no credentials and isolates a blocked POST', async () => {
+  const {checkPushConnection} = await import('../zonaok-push-client.js');
+  const config = {api:'https://push.example',publicKey:'AQ'};
+  let blocked = false;
+  globalThis.fetch = async (url, options) => {
+    assert.equal(options.credentials,'omit');
+    assert.equal(options.headers?.Authorization, undefined);
+    if (url.endsWith('.js')) return new Response('');
+    if (url.endsWith('/preferences')) return Response.json({error:'unauthorized'},{status:401});
+    assert.equal(options.body,'{}');
+    if (blocked) throw new DOMException('timeout','AbortError');
+    return Response.json({error:'invalid_subscription'},{status:400});
+  };
+  assert.deepEqual(await checkPushConnection(config), {web:'OK',server:'OK',post:'OK'});
+  blocked = true;
+  assert.deepEqual(await checkPushConnection(config), {web:'OK',server:'OK',post:'temps esgotat'});
+});

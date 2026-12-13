@@ -190,3 +190,28 @@ export async function testPush(config) {
   if (!current?.token || current.api !== api) throw new Error('Dispositiu no registrat.');
   return post(api, '/test', {}, current.token);
 }
+
+// No device keys, cookies or token. An empty subscription must be rejected.
+export async function checkPushConnection(config) {
+  const {api} = getConfig(config);
+  async function probe(url, options, expected, code) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 8000);
+    try {
+      const response = await fetch(url, {
+        credentials:'omit', cache:'no-store', signal:controller.signal, ...options
+      });
+      if (response.status !== expected) return 'HTTP ' + response.status;
+      if (code && (await response.json()).error !== code) return 'resposta inesperada';
+      return 'OK';
+    } catch (error) {
+      return error.name === 'AbortError' ? 'temps esgotat' : 'error de connexió';
+    } finally { clearTimeout(timer); }
+  }
+  const [web, server, post] = await Promise.all([
+    probe(SW, {}, 200),
+    probe(api + '/preferences', {}, 401, 'unauthorized'),
+    probe(api + '/subscriptions', {method:'POST', headers:{'Content-Type':'application/json'}, body:'{}'}, 400, 'invalid_subscription')
+  ]);
+  return {web, server, post};
+}

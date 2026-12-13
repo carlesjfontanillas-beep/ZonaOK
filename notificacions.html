@@ -127,6 +127,8 @@
               <button class="secondary" type="button" data-push-test hidden>Notificació de prova</button>
               <button class="secondary" type="button" data-push-disable hidden>Desactivar aquest dispositiu</button>
             </div>
+            <button type="button" class="secondary" data-check-connection>Comprovar connexió</button>
+            <p role="status" data-check-result hidden></p>
             <p role="status" aria-live="polite" data-push-status>Activa-les només en aquest dispositiu; el permís es demana quan prems el botó. La notificació de prova verifica aquest dispositiu, independentment dels avisos esportius.</p>
           </div>
         </section>
@@ -137,7 +139,7 @@
 </main>
 
 <script type="module">
-  import { pushStatus, enablePush, testPush, disablePush, syncPushPreferences, restorePushPreferences } from './zonaok-push-client.js?v=20261213-activation-retry4';
+  import { checkPushConnection, pushStatus, enablePush, testPush, disablePush, syncPushPreferences, restorePushPreferences } from './zonaok-push-client.js?v=20261213-connect5';
   const config = {
     api: 'https://zonaok-push.carles-j-fontanillas.workers.dev',
     publicKey: 'BOCyjlpx0e7o6RNcjowDmf5ceBwoO4shUh0JcmIYxCruRzauTVwMOhANs8puiJ0YaW50_gxUMbqynarl71YyT5s'
@@ -147,6 +149,27 @@
   const enable = root.querySelector('[data-push-enable]');
   const test = root.querySelector('[data-push-test]');
   const disable = root.querySelector('[data-push-disable]');
+  const check = root.querySelector('[data-check-connection]');
+  const report = root.querySelector('[data-check-result]');
+  async function diagnose() {
+    if (check.disabled) return;
+    check.disabled = true;
+    report.hidden = false;
+    report.textContent = 'Comprovant la connexió…';
+    try {
+      const {web,server,post} = await checkPushConnection(config);
+      const mode = navigator.standalone || matchMedia('(display-mode: standalone)').matches ? 'app' : 'navegador';
+      report.textContent = `V5 · ${mode} · Web ${web} · Servidor ${server} · Enviament ${post}. Aquesta prova no activa els avisos.`;
+    } catch (_) {
+      report.textContent = 'No s’ha pogut completar la comprovació.';
+    } finally { check.disabled = false; }
+  }
+  check.addEventListener('click', diagnose);
+  const diagnosticOnly = new URLSearchParams(location.search).has('diagnostic');
+  if (diagnosticOnly) {
+    check.scrollIntoView({block:'center'});
+    void diagnose();
+  }
   const prefKey = 'ZONAOK_PUSH_PREFS_V1';
   const backupKey = 'ZONAOK_PUSH_PREFS_BACKUP_V1';
   function validPreferences(value) {
@@ -319,9 +342,11 @@
       await disablePush(config);
     }, 'Notificacions desactivades. Les preferències locals es conserven.');
   });
-  window.addEventListener('online', () => { void restorePreferences(); });
-  window.addEventListener('pageshow', () => { void restorePreferences(); });
-  void restorePreferences();
+  if (!diagnosticOnly) {
+    window.addEventListener('online', () => { void restorePreferences(); });
+    window.addEventListener('pageshow', () => { void restorePreferences(); });
+    void restorePreferences();
+  }
   render();
 </script>
 <script defer src="zonaok-promocions.js?v=20261205-ajuda-icones2"></script>
