@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-13T11:27:34Z",
+  "generatedAt": "2026-12-13T11:34:05Z",
   "source": "FECAPA-PLAYWRIGHT",
   "fixtures": [
     {
@@ -62608,6 +62608,15 @@
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4834&vista=calendar&partido=163495"
     },
     {
+      "league": "4818",
+      "id": "161392",
+      "iso": "2026-12-13",
+      "time": "10:00",
+      "home": "CLUB DESPORTS VENDRELL",
+      "away": "CLUB HOQUEI VILA-SECA A",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4818&vista=calendar&partido=161392"
+    },
+    {
       "league": "4821",
       "id": "161502",
       "iso": "2026-12-13",
@@ -62660,6 +62669,15 @@
       "home": "CH OLOT B",
       "away": "CH MATARÓ B",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar&partido=150694"
+    },
+    {
+      "league": "4834",
+      "id": "163494",
+      "iso": "2026-12-13",
+      "time": "10:30",
+      "home": "CLUB PATÍ BELL-LLOC C",
+      "away": "HOQUEI CLUB ALPICAT B",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4834&vista=calendar&partido=163494"
     }
   ]
 }
