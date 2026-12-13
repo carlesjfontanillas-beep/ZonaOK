@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-13T20:22:02.303565+00:00",
+  "capturedAt": "2026-12-13T20:43:01.011776+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -765,8 +765,8 @@
       "category": "1ª CATALANA",
       "competition": "1ª CATALANA",
       "leagueId": "4776",
-      "capturedAt": "2026-12-13T20:08:56.385162+00:00",
-      "standingsAt": "2026-12-13T20:08:56.385162+00:00",
+      "capturedAt": "2026-12-13T20:43:01.011776+00:00",
+      "standingsAt": "2026-12-13T20:43:01.011776+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4776&vista=clasificaciones",
       "standings": [
         {
@@ -840,6 +840,29 @@
         },
         {
           "pos": "4",
+          "team": "MARTINELIA MANLLEU",
+          "teamId": "11292",
+          "teamLogo": "/fecapa/images/logos_clubes/259.png",
+          "played": "13",
+          "points": "26",
+          "gf": "40",
+          "ga": "33",
+          "difference": "7",
+          "stats": {
+            "PTS": "26",
+            "PJ": "13",
+            "PG": "8",
+            "PE": "2",
+            "PP": "3",
+            "GF": "40",
+            "GC": "33",
+            "DIF": "7"
+          },
+          "shortTeam": "CPM",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "5",
           "team": "CP SANT CELONI",
           "teamId": "12585",
           "teamLogo": "/fecapa/images/logos_clubes/281.png",
@@ -862,7 +885,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "5",
+          "pos": "6",
           "team": "UNIÓ ESPORTIVA D'HORTA",
           "teamId": "11139",
           "teamLogo": "/fecapa/images/logos_clubes/251_1.png",
@@ -885,7 +908,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "6",
+          "pos": "7",
           "team": "CPI ESPANYOL",
           "teamId": "11457",
           "teamLogo": "/fecapa/images/logos_clubes/398.png",
@@ -905,29 +928,6 @@
             "DIF": "11"
           },
           "shortTeam": "SDEC",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "7",
-          "team": "MARTINELIA MANLLEU",
-          "teamId": "11292",
-          "teamLogo": "/fecapa/images/logos_clubes/259.png",
-          "played": "12",
-          "points": "23",
-          "gf": "35",
-          "ga": "30",
-          "difference": "5",
-          "stats": {
-            "PTS": "23",
-            "PJ": "12",
-            "PG": "7",
-            "PE": "2",
-            "PP": "3",
-            "GF": "35",
-            "GC": "30",
-            "DIF": "5"
-          },
-          "shortTeam": "CPM",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -981,20 +981,20 @@
           "team": "CE TORRELAVIT FONT PACKAGING",
           "teamId": "11844",
           "teamLogo": "/fecapa/images/logos_clubes/298_1.png",
-          "played": "12",
+          "played": "13",
           "points": "19",
-          "gf": "45",
-          "ga": "46",
-          "difference": "-1",
+          "gf": "48",
+          "ga": "51",
+          "difference": "-3",
           "stats": {
             "PTS": "19",
-            "PJ": "12",
+            "PJ": "13",
             "PG": "6",
             "PE": "1",
-            "PP": "5",
-            "GF": "45",
-            "GC": "46",
-            "DIF": "-1"
+            "PP": "6",
+            "GF": "48",
+            "GC": "51",
+            "DIF": "-3"
           },
           "shortTeam": "CET",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -1047,6 +1047,29 @@
         },
         {
           "pos": "13",
+          "team": "ROTOTANK BIGUES I RIELLS",
+          "teamId": "11489",
+          "teamLogo": "/fecapa/images/logos_clubes/236.gif",
+          "played": "13",
+          "points": "13",
+          "gf": "41",
+          "ga": "53",
+          "difference": "-12",
+          "stats": {
+            "PTS": "13",
+            "PJ": "13",
+            "PG": "4",
+            "PE": "1",
+            "PP": "8",
+            "GF": "41",
+            "GC": "53",
+            "DIF": "-12"
+          },
+          "shortTeam": "BIR",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "14",
           "team": "CLUB PATI TORDERA",
           "teamId": "11371",
           "teamLogo": "/fecapa/images/logos_clubes/297_1.png",
@@ -1069,7 +1092,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "14",
+          "pos": "15",
           "team": "ANDBANK- ANDORRA HOQUEI CLUB",
           "teamId": "11110",
           "teamLogo": "/fecapa/images/logos_clubes/428_1.png",
@@ -1092,7 +1115,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "15",
+          "pos": "16",
           "team": "CLUB PATI CUBELLES",
           "teamId": "11401",
           "teamLogo": "/fecapa/images/logos_clubes/360_1.png",
@@ -1115,47 +1138,24 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "16",
-          "team": "ROTOTANK BIGUES I RIELLS",
-          "teamId": "11489",
-          "teamLogo": "/fecapa/images/logos_clubes/236.gif",
-          "played": "12",
-          "points": "10",
-          "gf": "33",
-          "ga": "53",
-          "difference": "-20",
-          "stats": {
-            "PTS": "10",
-            "PJ": "12",
-            "PG": "3",
-            "PE": "1",
-            "PP": "8",
-            "GF": "33",
-            "GC": "53",
-            "DIF": "-20"
-          },
-          "shortTeam": "BIR",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
           "pos": "17",
           "team": "HOQUEI CLUB CASTELLAR",
           "teamId": "12479",
           "teamLogo": "/fecapa/images/logos_clubes/241_2.png",
-          "played": "12",
+          "played": "13",
           "points": "4",
           "gf": "28",
-          "ga": "57",
-          "difference": "-29",
+          "ga": "65",
+          "difference": "-37",
           "stats": {
             "PTS": "4",
-            "PJ": "12",
+            "PJ": "13",
             "PG": "1",
             "PE": "1",
-            "PP": "10",
+            "PP": "11",
             "GF": "28",
-            "GC": "57",
-            "DIF": "-29"
+            "GC": "65",
+            "DIF": "-37"
           },
           "shortTeam": "HCC",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -2901,8 +2901,8 @@
       "category": "2ª CATALANA",
       "competition": "2ª CATALANA",
       "leagueId": "4779",
-      "capturedAt": "2026-12-13T20:08:56.385162+00:00",
-      "standingsAt": "2026-12-13T20:08:56.385162+00:00",
+      "capturedAt": "2026-12-13T20:43:01.011776+00:00",
+      "standingsAt": "2026-12-13T20:43:01.011776+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=clasificaciones",
       "standings": [
         {
@@ -3068,6 +3068,29 @@
         },
         {
           "pos": "8",
+          "team": "CH FIGUERES",
+          "teamId": "12580",
+          "teamLogo": "/fecapa/images/logos_clubes/518_1.png",
+          "played": "9",
+          "points": "13",
+          "gf": "45",
+          "ga": "40",
+          "difference": "5",
+          "stats": {
+            "PTS": "13",
+            "PJ": "9",
+            "PG": "4",
+            "PE": "1",
+            "PP": "4",
+            "GF": "45",
+            "GC": "40",
+            "DIF": "5"
+          },
+          "shortTeam": "2CAT",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "9",
           "team": "CPI SANT IGNASI",
           "teamId": "11687",
           "teamLogo": "/fecapa/images/logos_clubes/398.png",
@@ -3090,7 +3113,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "9",
+          "pos": "10",
           "team": "HCSENTMENAT",
           "teamId": "11707",
           "teamLogo": "/fecapa/images/logos_clubes/292_1.png",
@@ -3113,7 +3136,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "10",
+          "pos": "11",
           "team": "CP JONQUERENC",
           "teamId": "11123",
           "teamLogo": "/fecapa/images/logos_clubes/314_1.gif",
@@ -3136,47 +3159,24 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "11",
-          "team": "CH FIGUERES",
-          "teamId": "12580",
-          "teamLogo": "/fecapa/images/logos_clubes/518_1.png",
-          "played": "8",
-          "points": "10",
-          "gf": "35",
-          "ga": "34",
-          "difference": "1",
-          "stats": {
-            "PTS": "10",
-            "PJ": "8",
-            "PG": "3",
-            "PE": "1",
-            "PP": "4",
-            "GF": "35",
-            "GC": "34",
-            "DIF": "1"
-          },
-          "shortTeam": "2CAT",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
           "pos": "12",
           "team": "CLUB PATÍ VILAFRANCA AKO",
           "teamId": "12095",
           "teamLogo": "/fecapa/images/logos_clubes/301.png",
-          "played": "9",
+          "played": "10",
           "points": "9",
-          "gf": "36",
-          "ga": "54",
-          "difference": "-18",
+          "gf": "42",
+          "ga": "64",
+          "difference": "-22",
           "stats": {
             "PTS": "9",
-            "PJ": "9",
+            "PJ": "10",
             "PG": "3",
             "PE": "0",
-            "PP": "6",
-            "GF": "36",
-            "GC": "54",
-            "DIF": "-18"
+            "PP": "7",
+            "GF": "42",
+            "GC": "64",
+            "DIF": "-22"
           },
           "shortTeam": "CPV",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -10672,8 +10672,8 @@
       "category": "JUVENIL",
       "competition": "JUVENIL PLATA",
       "leagueId": "4785",
-      "capturedAt": "2026-12-13T18:01:33.182345+00:00",
-      "standingsAt": "2026-12-13T18:01:33.182345+00:00",
+      "capturedAt": "2026-12-13T20:43:01.011776+00:00",
+      "standingsAt": "2026-12-13T20:43:01.011776+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=clasificaciones",
       "standings": [
         {
@@ -39490,6 +39490,12 @@
     {
       "leagueId": "4776",
       "group": "1ª CATALANA GRUP A",
+      "team": "MARTINELIA MANLLEU",
+      "shortTeam": "CPM"
+    },
+    {
+      "leagueId": "4776",
+      "group": "1ª CATALANA GRUP A",
       "team": "CP SANT CELONI",
       "shortTeam": "CPSC"
     },
@@ -39504,12 +39510,6 @@
       "group": "1ª CATALANA GRUP A",
       "team": "CPI ESPANYOL",
       "shortTeam": "SDEC"
-    },
-    {
-      "leagueId": "4776",
-      "group": "1ª CATALANA GRUP A",
-      "team": "MARTINELIA MANLLEU",
-      "shortTeam": "CPM"
     },
     {
       "leagueId": "4776",
@@ -39544,6 +39544,12 @@
     {
       "leagueId": "4776",
       "group": "1ª CATALANA GRUP A",
+      "team": "ROTOTANK BIGUES I RIELLS",
+      "shortTeam": "BIR"
+    },
+    {
+      "leagueId": "4776",
+      "group": "1ª CATALANA GRUP A",
       "team": "CLUB PATI TORDERA",
       "shortTeam": "CPT"
     },
@@ -39558,12 +39564,6 @@
       "group": "1ª CATALANA GRUP A",
       "team": "CLUB PATI CUBELLES",
       "shortTeam": "CPC"
-    },
-    {
-      "leagueId": "4776",
-      "group": "1ª CATALANA GRUP A",
-      "team": "ROTOTANK BIGUES I RIELLS",
-      "shortTeam": "BIR"
     },
     {
       "leagueId": "4776",
@@ -40054,6 +40054,12 @@
     {
       "leagueId": "4779",
       "group": "2ª CATALANA GRUP C",
+      "team": "CH FIGUERES",
+      "shortTeam": "2CAT"
+    },
+    {
+      "leagueId": "4779",
+      "group": "2ª CATALANA GRUP C",
       "team": "CPI SANT IGNASI",
       "shortTeam": "CSI"
     },
@@ -40068,12 +40074,6 @@
       "group": "2ª CATALANA GRUP C",
       "team": "CP JONQUERENC",
       "shortTeam": "CPJ"
-    },
-    {
-      "leagueId": "4779",
-      "group": "2ª CATALANA GRUP C",
-      "team": "CH FIGUERES",
-      "shortTeam": "2CAT"
     },
     {
       "leagueId": "4779",
