@@ -83,7 +83,7 @@ export async function restorePushPreferences(config) {
 }
 
 /* Call directly from an explicit button click. Never requests permission at page load. */
-export async function enablePush(config, preferences) {
+export async function enablePush(config, preferences, explicitEdit = false) {
   ensureSupport();
   const {api, publicKey} = getConfig(config);
   const permission = await Notification.requestPermission();
@@ -96,7 +96,11 @@ export async function enablePush(config, preferences) {
   try {
     const previous = device();
     const token = previous?.api === api ? previous.token : null;
-    const result = await post(api, '/subscriptions', {subscription: subscription.toJSON(), preferences}, token);
+    // An existing subscription must not receive cached or default preferences
+    // unless the user explicitly changed them. The server retains its record.
+    const payload = {subscription: subscription.toJSON()};
+    if (preferences && (created || explicitEdit)) payload.preferences = preferences;
+    const result = await post(api, '/subscriptions', payload, token);
     if (!result || typeof result.token !== 'string' || !result.token) throw new Error('Resposta de subscripció invàlida.');
     rememberDevice(api, result.token);
     return pushStatus();
