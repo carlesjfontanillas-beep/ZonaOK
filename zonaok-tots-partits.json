@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-13T16:27:10Z",
+  "updatedAt": "2026-12-13T16:36:18Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-13T04:05:58Z",
@@ -314,13 +314,13 @@
       "unresolvedCount": 3
     },
     "directe": {
-      "capturedAt": "2026-12-13T16:27:09Z",
-      "mergedAt": "2026-12-13T16:27:10Z",
+      "capturedAt": "2026-12-13T16:36:18Z",
+      "mergedAt": "2026-12-13T16:36:18Z",
       "new": 0,
-      "updated": 3,
+      "updated": 4,
       "unmatched": 1,
       "ambiguousOrInvalid": 0,
-      "unchanged": 29,
+      "unchanged": 28,
       "stateRegistered": 0
     },
     "actes": {
@@ -178199,9 +178199,9 @@
       "venue": "CENTRO DEPORTIVO MUNICIPAL DEL GUINARDÓ",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "152182",
+      "leagueId": "4786",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152182",
       "status": "FINAL",
       "round": "",
       "homeScore": 5,
@@ -178212,7 +178212,8 @@
       "directeUpdatedAt": "2026-12-13T15:57:28Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T15:52:31Z",
-      "lastDirecteAt": "2026-12-13T15:57:28Z"
+      "lastDirecteAt": "2026-12-13T16:36:18Z",
+      "actaState": "pending"
     },
     {
       "iso": "2026-12-13",
@@ -178407,12 +178408,12 @@
       "homeScore": 5,
       "awayScore": 4,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-13T16:27:09Z",
+      "scoreUpdatedAt": "2026-12-13T16:36:18Z",
       "scoreSource": "En directe",
-      "directeUpdatedAt": "2026-12-13T16:27:09Z",
+      "directeUpdatedAt": "2026-12-13T16:36:18Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T16:27:09Z",
-      "lastDirecteAt": "2026-12-13T16:27:09Z"
+      "lastDirecteAt": "2026-12-13T16:36:18Z"
     },
     {
       "iso": "2026-12-13",
@@ -178500,15 +178501,17 @@
       "matchId": "",
       "leagueId": "",
       "actaUrl": "",
-      "status": "",
+      "status": "FINAL",
       "round": "",
-      "homeScore": null,
-      "awayScore": null,
+      "homeScore": 6,
+      "awayScore": 2,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "",
-      "scoreSource": "",
-      "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "scoreUpdatedAt": "2026-12-13T16:36:18Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-13T16:36:18Z",
+      "lastAgendaAt": "2026-11-27T06:12:13Z",
+      "finalDetectedAt": "2026-12-13T16:36:18Z",
+      "lastDirecteAt": "2026-12-13T16:36:18Z"
     },
     {
       "iso": "2026-12-13",
@@ -178800,15 +178803,17 @@
       "matchId": "",
       "leagueId": "",
       "actaUrl": "",
-      "status": "",
+      "status": "FINAL",
       "round": "",
-      "homeScore": null,
-      "awayScore": null,
+      "homeScore": 0,
+      "awayScore": 4,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "",
-      "scoreSource": "",
-      "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "scoreUpdatedAt": "2026-12-13T16:36:18Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-13T16:36:18Z",
+      "lastAgendaAt": "2026-11-27T06:12:13Z",
+      "finalDetectedAt": "2026-12-13T16:36:18Z",
+      "lastDirecteAt": "2026-12-13T16:36:18Z"
     },
     {
       "iso": "2026-12-13",
@@ -291126,8 +291131,8 @@
   ],
   "stats": {
     "total": 12251,
-    "withScores": 7251,
-    "withActaLinks": 7148,
+    "withScores": 7253,
+    "withActaLinks": 7149,
     "verifiedActes": 6861
   },
   "clubLogos": {
