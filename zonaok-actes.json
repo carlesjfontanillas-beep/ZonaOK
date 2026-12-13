@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-13T13:20:56Z",
+  "generatedAt": "2026-12-13T13:27:56Z",
   "source": "FECAPA-PLAYWRIGHT",
   "fixtures": [
     {
@@ -63418,6 +63418,15 @@
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4823&vista=calendar&partido=161685"
     },
     {
+      "league": "4786",
+      "id": "152349",
+      "iso": "2026-12-13",
+      "time": "12:00",
+      "home": "CLUB PATÍ BELL-LLOC B",
+      "away": "GENERALI HC PALAU D",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=152349"
+    },
+    {
       "league": "4784",
       "id": "151396",
       "iso": "2026-12-13",
@@ -63452,6 +63461,15 @@
       "home": "FENIE ENERGIA CERDANYOLA CCH D",
       "away": "AUTO VIGATANA PATÍ VIC C",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4787&vista=calendar&partido=149861"
+    },
+    {
+      "league": "4785",
+      "id": "150571",
+      "iso": "2026-12-13",
+      "time": "12:15",
+      "home": "CP CALDES B",
+      "away": "CP FOLGUEROLES B",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar&partido=150571"
     }
   ]
 }
