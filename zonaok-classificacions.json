@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-13T09:30:06.354982+00:00",
+  "capturedAt": "2026-12-13T09:36:38.227128+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -20062,8 +20062,8 @@
       "competition": "ALEVÍ BRONZE",
       "leagueId": "4791",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4791&vista=clasificaciones",
-      "capturedAt": "2026-12-12T17:52:01.691825+00:00",
-      "standingsAt": "2026-12-12T17:52:01.691825+00:00",
+      "capturedAt": "2026-12-13T09:36:38.227128+00:00",
+      "standingsAt": "2026-12-13T09:36:38.227128+00:00",
       "standings": [
         {
           "pos": "1",
@@ -20113,6 +20113,29 @@
         },
         {
           "pos": "3",
+          "team": "CE SAGRERENC",
+          "teamId": "12610",
+          "teamLogo": "/fecapa/images/logos_clubes/724.png",
+          "played": "11",
+          "points": "19",
+          "gf": "69",
+          "ga": "65",
+          "difference": "4",
+          "stats": {
+            "PTS": "19",
+            "PJ": "11",
+            "PG": "6",
+            "PE": "1",
+            "PP": "4",
+            "GF": "69",
+            "GC": "65",
+            "DIF": "4"
+          },
+          "shortTeam": "CES",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "4",
           "team": "CP FOLGUEROLES C",
           "teamId": "11464",
           "teamLogo": "/fecapa/images/logos_clubes/250.png",
@@ -20135,47 +20158,24 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "4",
-          "team": "CE SAGRERENC",
-          "teamId": "12610",
-          "teamLogo": "/fecapa/images/logos_clubes/724.png",
-          "played": "10",
-          "points": "16",
-          "gf": "60",
-          "ga": "60",
-          "difference": "0",
-          "stats": {
-            "PTS": "16",
-            "PJ": "10",
-            "PG": "5",
-            "PE": "1",
-            "PP": "4",
-            "GF": "60",
-            "GC": "60",
-            "DIF": "0"
-          },
-          "shortTeam": "CES",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
           "pos": "5",
           "team": "CE ARENYS DE MUNT D",
           "teamId": "11245",
           "teamLogo": "/fecapa/images/logos_clubes/232_1.png",
-          "played": "11",
+          "played": "12",
           "points": "14",
-          "gf": "55",
-          "ga": "65",
-          "difference": "-10",
+          "gf": "60",
+          "ga": "74",
+          "difference": "-14",
           "stats": {
             "PTS": "14",
-            "PJ": "11",
+            "PJ": "12",
             "PG": "4",
             "PE": "2",
-            "PP": "5",
-            "GF": "55",
-            "GC": "65",
-            "DIF": "-10"
+            "PP": "6",
+            "GF": "60",
+            "GC": "74",
+            "DIF": "-14"
           },
           "shortTeam": "DMDD",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -23710,28 +23710,28 @@
       "competition": "FEM 11 PLATA",
       "leagueId": "4807",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4807&vista=clasificaciones",
-      "capturedAt": "2026-12-12T22:59:46.263631+00:00",
-      "standingsAt": "2026-12-12T22:59:46.263631+00:00",
+      "capturedAt": "2026-12-13T09:36:38.227128+00:00",
+      "standingsAt": "2026-12-13T09:36:38.227128+00:00",
       "standings": [
         {
           "pos": "1",
           "team": "UNIÓ ESPORTIVA D'HORTA",
           "teamId": "12606",
           "teamLogo": "/fecapa/images/logos_clubes/251_1.png",
-          "played": "9",
-          "points": "27",
-          "gf": "69",
-          "ga": "4",
-          "difference": "65",
+          "played": "10",
+          "points": "30",
+          "gf": "81",
+          "ga": "6",
+          "difference": "75",
           "stats": {
-            "PTS": "27",
-            "PJ": "9",
-            "PG": "9",
+            "PTS": "30",
+            "PJ": "10",
+            "PG": "10",
             "PE": "0",
             "PP": "0",
-            "GF": "69",
-            "GC": "4",
-            "DIF": "65"
+            "GF": "81",
+            "GC": "6",
+            "DIF": "75"
           },
           "shortTeam": "UEH",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -24201,20 +24201,20 @@
           "team": "CLUB HOQUEI VILASSAR",
           "teamId": "11928",
           "teamLogo": "/fecapa/images/logos_clubes/303_1.png",
-          "played": "9",
+          "played": "10",
           "points": "3",
-          "gf": "51",
-          "ga": "96",
-          "difference": "-45",
+          "gf": "53",
+          "ga": "108",
+          "difference": "-55",
           "stats": {
             "PTS": "3",
-            "PJ": "9",
+            "PJ": "10",
             "PG": "1",
             "PE": "0",
-            "PP": "8",
-            "GF": "51",
-            "GC": "96",
-            "DIF": "-45"
+            "PP": "9",
+            "GF": "53",
+            "GC": "108",
+            "DIF": "-55"
           },
           "shortTeam": "CHV",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -44229,14 +44229,14 @@
     {
       "leagueId": "4791",
       "group": "ALEVÍ BRONZE",
-      "team": "CP FOLGUEROLES C",
-      "shortTeam": "PFCC"
+      "team": "CE SAGRERENC",
+      "shortTeam": "CES"
     },
     {
       "leagueId": "4791",
       "group": "ALEVÍ BRONZE",
-      "team": "CE SAGRERENC",
-      "shortTeam": "CES"
+      "team": "CP FOLGUEROLES C",
+      "shortTeam": "PFCC"
     },
     {
       "leagueId": "4791",
