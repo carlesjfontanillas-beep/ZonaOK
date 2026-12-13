@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-13T01:19:46.633841+00:00",
+  "capturedAt": "2026-12-13T09:16:32.751908+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -34495,8 +34495,8 @@
       "category": "PREBENJAMÍ OR GIRONA",
       "competition": "PREBENJAMÍ OR GIRONA",
       "leagueId": "4824",
-      "capturedAt": "2026-12-12T10:10:44.173175+00:00",
-      "standingsAt": "2026-12-12T10:10:44.173175+00:00",
+      "capturedAt": "2026-12-13T09:16:32.751908+00:00",
+      "standingsAt": "2026-12-13T09:16:32.751908+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4824&vista=clasificaciones",
       "standings": [
         {
@@ -34547,6 +34547,29 @@
         },
         {
           "pos": "3",
+          "team": "CASSANENC A",
+          "teamId": "11410",
+          "teamLogo": "/fecapa/images/logos_clubes/309.png",
+          "played": "8",
+          "points": "13",
+          "gf": "16",
+          "ga": "15",
+          "difference": "1",
+          "stats": {
+            "PTS": "13",
+            "PJ": "8",
+            "PG": "4",
+            "PE": "1",
+            "PP": "3",
+            "GF": "16",
+            "GC": "15",
+            "DIF": "1"
+          },
+          "shortTeam": "FDCA",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "4",
           "team": "GEIEG",
           "teamId": "11455",
           "teamLogo": "/fecapa/images/logos_clubes/311.png",
@@ -34566,29 +34589,6 @@
             "DIF": "-5"
           },
           "shortTeam": "GEG",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "4",
-          "team": "CASSANENC A",
-          "teamId": "11410",
-          "teamLogo": "/fecapa/images/logos_clubes/309.png",
-          "played": "7",
-          "points": "10",
-          "gf": "14",
-          "ga": "15",
-          "difference": "-1",
-          "stats": {
-            "PTS": "10",
-            "PJ": "7",
-            "PG": "3",
-            "PE": "1",
-            "PP": "3",
-            "GF": "14",
-            "GC": "15",
-            "DIF": "-1"
-          },
-          "shortTeam": "FDCA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -34642,20 +34642,20 @@
           "team": "CH OLOT B",
           "teamId": "11863",
           "teamLogo": "/fecapa/images/logos_clubes/315.png",
-          "played": "7",
+          "played": "8",
           "points": "0",
           "gf": "5",
-          "ga": "27",
-          "difference": "-22",
+          "ga": "29",
+          "difference": "-24",
           "stats": {
             "PTS": "0",
-            "PJ": "7",
+            "PJ": "8",
             "PG": "0",
             "PE": "0",
-            "PP": "7",
+            "PP": "8",
             "GF": "5",
-            "GC": "27",
-            "DIF": "-22"
+            "GC": "29",
+            "DIF": "-24"
           },
           "shortTeam": "HOBB",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -47805,14 +47805,14 @@
     {
       "leagueId": "4824",
       "group": "PREBENJAMÍ OR GIRONA",
-      "team": "GEIEG",
-      "shortTeam": "GEG"
+      "team": "CASSANENC A",
+      "shortTeam": "FDCA"
     },
     {
       "leagueId": "4824",
       "group": "PREBENJAMÍ OR GIRONA",
-      "team": "CASSANENC A",
-      "shortTeam": "FDCA"
+      "team": "GEIEG",
+      "shortTeam": "GEG"
     },
     {
       "leagueId": "4824",
