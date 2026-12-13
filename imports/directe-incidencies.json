@@ -1,9 +1,9 @@
 {
   "new": 0,
-  "updated": 17,
+  "updated": 8,
   "unmatched": 3,
   "ambiguousOrInvalid": 0,
-  "unchanged": 59,
+  "unchanged": 64,
   "unmatchedDetails": [
     {
       "reason": "no_unique_fixture",
@@ -13,7 +13,7 @@
         "competition": "OK LIGA MASCULINA",
         "home": "BAR",
         "away": "CPV",
-        "homeScore": 3,
+        "homeScore": 4,
         "awayScore": 0,
         "homeLogo": "",
         "awayLogo": "",
@@ -127,8 +127,8 @@
           "competition": "VETERANS TARRAGONA",
           "home": "TRANSLOP ALCAÑIZ CLUB PATIN",
           "away": "CAMBRILS CH",
-          "leagueId": "",
-          "matchId": ""
+          "leagueId": "5082",
+          "matchId": "164788"
         }
       ]
     },
@@ -141,7 +141,7 @@
         "home": "ESP",
         "away": "CHP",
         "homeScore": 3,
-        "awayScore": 1,
+        "awayScore": 2,
         "homeLogo": "",
         "awayLogo": "",
         "leagueId": "",
@@ -254,8 +254,8 @@
           "competition": "VETERANS TARRAGONA",
           "home": "TRANSLOP ALCAÑIZ CLUB PATIN",
           "away": "CAMBRILS CH",
-          "leagueId": "",
-          "matchId": ""
+          "leagueId": "5082",
+          "matchId": "164788"
         }
       ]
     },
@@ -515,6 +515,6 @@
   ],
   "stateRegistered": 0,
   "stateRegistrationDetails": [],
-  "legacyActes": 6986,
-  "resultsLast7Days": 512
+  "legacyActes": 7001,
+  "resultsLast7Days": 517
 }
