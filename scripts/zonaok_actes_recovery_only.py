@@ -354,7 +354,7 @@ async def acts(doc,root,control):
     retries=control.setdefault("actaRetries",{})
     deferred=[k for k,r in work if not acta_retry_due(retries.get(k,{}),clock)]
     work=[(k,r) for k,r in work if k not in deferred]
-    plan=sorted(work,key=lambda x:(0 if x[0] in periodic_keys else 1,
+    plan=sorted(work,key=lambda x:(1 if x[0] in periodic_keys and not missing_before.get(x[0]) else 0,
                                     *live_acta_priority(byid[x[0]],clock,attempts.get(x[0],"")),
                                     -int(x[1]["iso"].replace("-","")),x[0]))[:40]
     audit_keys={k for k,_ in audit_pending}
