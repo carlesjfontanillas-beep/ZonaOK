@@ -1,146 +1,10 @@
 {
   "new": 0,
-  "updated": 16,
-  "unmatched": 2,
+  "updated": 14,
+  "unmatched": 1,
   "ambiguousOrInvalid": 0,
-  "unchanged": 70,
+  "unchanged": 73,
   "unmatchedDetails": [
-    {
-      "reason": "no_unique_fixture",
-      "fecapa": {
-        "iso": "2026-12-13",
-        "time": "12:00",
-        "competition": "OK LIGA PLATA SUR",
-        "home": "ESP",
-        "away": "CHP",
-        "homeScore": 4,
-        "awayScore": 8,
-        "homeLogo": "",
-        "awayLogo": "",
-        "leagueId": "",
-        "matchId": "",
-        "status": "EN JOC"
-      },
-      "sameTimeCandidates": [
-        {
-          "iso": "2026-12-13",
-          "time": "12:00",
-          "competition": "2ª CATALANA GRUP C",
-          "home": "CN REUS PLOMS A",
-          "away": "FENIE ENERGIA CERDANYOLA CCH",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-13",
-          "time": "12:00",
-          "competition": "3ª CATALANA GRUP F",
-          "home": "AUTO VIGATANA PATÍ VIC B",
-          "away": "CP VILANOVA B",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-13",
-          "time": "12:00",
-          "competition": "ALEVÍ OR 2",
-          "home": "HOQUEI MOLLERUSSA-TÀRREGA A",
-          "away": "JOIERIA MONER SANT RAMON A",
-          "leagueId": "4789",
-          "matchId": "152519"
-        },
-        {
-          "iso": "2026-12-13",
-          "time": "12:00",
-          "competition": "ALEVÍ PLATA 1",
-          "home": "AUTO VIGATANA PATÍ VIC C",
-          "away": "CH PALAFRUGELL C",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-13",
-          "time": "12:00",
-          "competition": "ALEVÍ PLATA 6",
-          "home": "HOQUEI BANYOLES",
-          "away": "HOQUEI CLUB RIPOLL A",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-13",
-          "time": "12:00",
-          "competition": "BCN PREBENJAMI PLATA 1",
-          "home": "CLUB HOQUEI ARENYS DE MAR B",
-          "away": "CLUB PATÍ VOLTREGÀ B",
-          "leagueId": "4814",
-          "matchId": "156050"
-        },
-        {
-          "iso": "2026-12-13",
-          "time": "12:00",
-          "competition": "BENJAMÍ PLATA GIRONA FASE 1 GRUP A",
-          "home": "CLUB PATÍ BREDA",
-          "away": "GEIEG",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-13",
-          "time": "12:00",
-          "competition": "INFANTIL OR 9",
-          "home": "CLUB PATÍ BELL-LLOC B",
-          "away": "GENERALI HC PALAU D",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-13",
-          "time": "12:00",
-          "competition": "JÚNIOR OR 3",
-          "home": "CPI ESPANYOL",
-          "away": "VICIO PHC SANT CUGAT B",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-13",
-          "time": "12:00",
-          "competition": "JUVENIL OR 2",
-          "home": "CLUB PATÍ MONJOS A",
-          "away": "CE NOIA FREIXENET A",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-13",
-          "time": "12:00",
-          "competition": "NACIONAL CATALANA MASCULINA",
-          "home": "VICIO PHC SANT CUGAT",
-          "away": "JOIERIA MONER SANT RAMON",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-13",
-          "time": "12:00",
-          "competition": "OK LIGA MASCULINA",
-          "home": "BAR",
-          "away": "CPV",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-13",
-          "time": "12:00",
-          "competition": "VETERANS TARRAGONA",
-          "home": "TRANSLOP ALCAÑIZ CLUB PATIN",
-          "away": "CAMBRILS CH",
-          "leagueId": "5082",
-          "matchId": "164788"
-        }
-      ]
-    },
     {
       "reason": "no_unique_fixture",
       "fecapa": {
@@ -395,8 +259,19 @@
       ]
     }
   ],
-  "stateRegistered": 0,
-  "stateRegistrationDetails": [],
-  "legacyActes": 7044,
-  "resultsLast7Days": 543
+  "stateRegistered": 1,
+  "stateRegistrationDetails": [
+    {
+      "iso": "2026-12-13",
+      "time": "12:00",
+      "competition": "OK LIGA PLATA SUR",
+      "home": "ESP",
+      "away": "CHP",
+      "homeScore": 4,
+      "awayScore": 8,
+      "identityPending": []
+    }
+  ],
+  "legacyActes": 7046,
+  "resultsLast7Days": 553
 }
