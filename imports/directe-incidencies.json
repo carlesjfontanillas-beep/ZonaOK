@@ -1,12 +1,41 @@
 {
   "new": 0,
   "updated": 12,
-  "unmatched": 0,
+  "unmatched": 1,
   "ambiguousOrInvalid": 0,
-  "unchanged": 35,
-  "unmatchedDetails": [],
+  "unchanged": 34,
+  "unmatchedDetails": [
+    {
+      "reason": "no_unique_fixture",
+      "fecapa": {
+        "iso": "2026-12-13",
+        "time": "18:30",
+        "competition": "OK LIGA PLATA SUR",
+        "home": "NOIA",
+        "away": "CCH",
+        "homeScore": 0,
+        "awayScore": 0,
+        "homeLogo": "",
+        "awayLogo": "",
+        "leagueId": "",
+        "matchId": "",
+        "status": "EN JOC"
+      },
+      "sameTimeCandidates": [
+        {
+          "iso": "2026-12-13",
+          "time": "18:30",
+          "competition": "3ª CATALANA GRUP D",
+          "home": "CLUB PATÍ BREDA B",
+          "away": "CP CALDES C",
+          "leagueId": "",
+          "matchId": ""
+        }
+      ]
+    }
+  ],
   "stateRegistered": 0,
   "stateRegistrationDetails": [],
-  "legacyActes": 7176,
-  "resultsLast7Days": 657
+  "legacyActes": 7181,
+  "resultsLast7Days": 662
 }
