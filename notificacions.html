@@ -137,7 +137,7 @@
 </main>
 
 <script type="module">
-  import { pushStatus, enablePush, testPush, disablePush, syncPushPreferences, restorePushPreferences } from './zonaok-push-client.js?v=20261213-activation-retry1';
+  import { pushStatus, enablePush, testPush, disablePush, syncPushPreferences, restorePushPreferences } from './zonaok-push-client.js?v=20261213-activation-retry2';
   const config = {
     api: 'https://zonaok-push.carles-j-fontanillas.workers.dev',
     publicKey: 'BOCyjlpx0e7o6RNcjowDmf5ceBwoO4shUh0JcmIYxCruRzauTVwMOhANs8puiJ0YaW50_gxUMbqynarl71YyT5s'
@@ -211,6 +211,7 @@
   }
   let preferenceSync = null;
   let restoringPreferences = false;
+  let activating = false;
   let changedDuringRestore = false;
   function syncLatestPreferences() {
     if (!pushStatus().configuredDevice || !latest?.pendingSync) return Promise.resolve();
@@ -233,7 +234,7 @@
     return preferenceSync;
   }
   async function restorePreferences() {
-    if (restoringPreferences) return;
+    if (restoringPreferences || activating) return;
     restoringPreferences = true;
     changedDuringRestore = false;
     try {
@@ -293,8 +294,12 @@
   enable.addEventListener('click', () => {
     // Activation must remain a direct user gesture, even during restoration.
     void run(enable, async () => {
-      await enablePush(config, latest ? preferences() : undefined, Boolean(latest?.pendingSync));
-      await restorePreferences();
+      activating = true;
+      try {
+        await enablePush(config, latest ? preferences() : undefined, Boolean(latest?.pendingSync));
+      } finally { activating = false; }
+      render();
+      void restorePreferences();
     }, 'Dispositiu activat. Comprova la recepció amb la notificació de prova.');
   });
   test.addEventListener('click', () => run(test, () => testPush(config), 'Petició de prova acceptada. Comprova el centre de notificacions d’aquest dispositiu.'));
