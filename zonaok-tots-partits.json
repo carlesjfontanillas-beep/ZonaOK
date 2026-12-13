@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-13T10:43:12Z",
+  "updatedAt": "2026-12-13T10:50:11Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-13T04:05:58Z",
@@ -314,13 +314,13 @@
       "unresolvedCount": 3
     },
     "directe": {
-      "capturedAt": "2026-12-13T10:43:11Z",
-      "mergedAt": "2026-12-13T10:43:12Z",
+      "capturedAt": "2026-12-13T10:50:09Z",
+      "mergedAt": "2026-12-13T10:50:11Z",
       "new": 0,
-      "updated": 6,
+      "updated": 2,
       "unmatched": 0,
       "ambiguousOrInvalid": 0,
-      "unchanged": 46,
+      "unchanged": 49,
       "stateRegistered": 0
     },
     "actes": {
@@ -172902,9 +172902,9 @@
       "venue": "COMPLEX ESPORTIU MUNICIPAL ESPRONCEDA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "153113",
+      "leagueId": "4789",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=153113",
       "status": "FINAL",
       "round": "",
       "homeScore": 1,
@@ -172915,7 +172915,8 @@
       "directeUpdatedAt": "2026-12-13T10:10:44Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T10:04:01Z",
-      "lastDirecteAt": "2026-12-13T10:10:44Z"
+      "lastDirecteAt": "2026-12-13T10:50:09Z",
+      "actaState": "pending"
     },
     {
       "iso": "2026-12-13",
@@ -173964,12 +173965,12 @@
       "homeScore": 4,
       "awayScore": 0,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-13T10:43:11Z",
+      "scoreUpdatedAt": "2026-12-13T10:50:09Z",
       "scoreSource": "En directe",
-      "directeUpdatedAt": "2026-12-13T10:43:11Z",
+      "directeUpdatedAt": "2026-12-13T10:50:09Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T10:43:11Z",
-      "lastDirecteAt": "2026-12-13T10:43:11Z"
+      "lastDirecteAt": "2026-12-13T10:50:09Z"
     },
     {
       "iso": "2026-12-13",
@@ -290466,7 +290467,7 @@
   "stats": {
     "total": 12248,
     "withScores": 7080,
-    "withActaLinks": 6945,
+    "withActaLinks": 6946,
     "verifiedActes": 6842
   },
   "clubLogos": {
