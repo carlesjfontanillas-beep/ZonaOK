@@ -2,6 +2,9 @@
 const SW = './zonaok-push-sw.js';
 const KEY = 'ZONAOK_PUSH_DEVICE_V1';
 let recoveredDevice = null;
+// A saved token can outlive browser permissions or the Push subscription.
+let registered = false;
+let revision = 0;
 
 function bounded(promise, message, ms = 15000) {
   let timer;
@@ -26,6 +29,7 @@ function keyBytes(key) {
   return Uint8Array.from(raw, c => c.charCodeAt(0));
 }
 function device() {
+  if (recoveredDevice) return recoveredDevice;
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (saved?.token) return saved;
@@ -33,6 +37,8 @@ function device() {
   return recoveredDevice;
 }
 function rememberDevice(api, token) {
+  revision++;
+  registered = true;
   recoveredDevice = { api, token };
   try { localStorage.setItem(KEY, JSON.stringify(recoveredDevice)); } catch (_) {}
 }
@@ -64,32 +70,45 @@ export function pushStatus() {
   return {
     supported: window.isSecureContext && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window,
     permission: 'Notification' in window ? Notification.permission : 'unsupported',
-    configuredDevice: Boolean(device()?.token)
+    configuredDevice: registered && window.Notification?.permission === 'granted' && Boolean(device()?.token)
   };
 }
 
 /* Recover this browser's server record from its existing Push subscription.
    This also handles iOS Safari/PWA storage separation and cleared localStorage. */
 export async function restorePushPreferences(config) {
-  if (!window.isSecureContext || !('serviceWorker' in navigator) || !('PushManager' in window)) return null;
+  const attempt = ++revision;
+  if (!pushStatus().supported || Notification.permission !== 'granted') {
+    registered = false;
+    return null;
+  }
   const {api} = getConfig(config);
   const registration = await navigator.serviceWorker.getRegistration(SW);
   const subscription = await registration?.pushManager.getSubscription();
-  if (!subscription) return null;
+  if (attempt !== revision) return null;
+  if (!subscription) {
+    registered = false;
+    return null;
+  }
 
   const current = device();
   if (current?.api === api && current.token) {
     try {
       const result = await request(api, '/preferences', {method: 'GET', token: current.token});
+      if (attempt !== revision) return null;
+      registered = true;
       return result?.preferences && typeof result.preferences === 'object' ? result.preferences : {};
     } catch (error) {
+      if (attempt !== revision) return null;
       if (error.status !== 401) throw error;
+      registered = false;
     }
   }
 
   // No local token (or an expired one): exact Push keys let the server safely
   // recover the device and return its saved preferences without overwriting them.
   const result = await post(api, '/subscriptions', {subscription: subscription.toJSON()}, current?.api === api ? current.token : null);
+  if (attempt !== revision) return null;
   if (!result || typeof result.token !== 'string' || !result.token) throw new Error('No s’ha pogut recuperar el registre d’aquest dispositiu.');
   rememberDevice(api, result.token);
   return result.preferences && typeof result.preferences === 'object' ? result.preferences : {};
@@ -99,7 +118,8 @@ export async function restorePushPreferences(config) {
 export async function enablePush(config, preferences, explicitEdit = false) {
   ensureSupport();
   const {api, publicKey} = getConfig(config);
-  const permission = await Notification.requestPermission();
+  revision++;
+  const permission = Notification.permission === 'granted' ? 'granted' : await Notification.requestPermission();
   if (permission !== 'granted') throw new Error('Permís de notificacions no concedit.');
   await bounded(navigator.serviceWorker.register(SW, {scope: './'}), 'No s’ha pogut registrar el servei de notificacions.');
   const registration = await bounded(navigator.serviceWorker.ready, 'El servei de notificacions encara no està preparat. Torna-ho a provar.');
@@ -138,6 +158,8 @@ export async function disablePush(config) {
   if (current?.api === api && current.token) await post(api, '/unsubscribe', {}, current.token);
   if (subscription) await subscription.unsubscribe();
   try { localStorage.removeItem(KEY); } catch (_) {}
+  revision++;
+  registered = false;
   recoveredDevice = null;
   return pushStatus();
 }

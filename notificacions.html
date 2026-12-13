@@ -47,7 +47,7 @@
     #zok-push-settings .zok-push-search::placeholder{color:#9eb8cc;font-size:12px}
     #zok-push-settings .zok-push-search:focus{outline:2px solid #ffbb79;outline-offset:1px}
     #zok-push-settings .zok-push-search-count{color:#a9c3d7;font-size:10px;white-space:nowrap;flex:none;font-variant-numeric:tabular-nums}
-    #zok-push-settings .zok-push-targets [hidden]{display:none!important}
+    #zok-push-settings [hidden]{display:none!important}
     #zok-push-settings .zok-push-targets{display:grid;gap:10px;min-width:0}
     #zok-push-settings .zok-push-subheading{font-size:13px;font-weight:800;color:#c7dbea;padding:3px 2px 0}
     #zok-push-settings .zok-push-intro,#zok-push-settings .zok-push-activation p,#zok-push-settings .zok-push-targets>p{margin:0;font-size:11px;line-height:1.5;color:#b9d3e5}
@@ -137,7 +137,7 @@
 </main>
 
 <script type="module">
-  import { pushStatus, enablePush, testPush, disablePush, syncPushPreferences, restorePushPreferences } from './zonaok-push-client.js?v=20261213-activation-retry2';
+  import { pushStatus, enablePush, testPush, disablePush, syncPushPreferences, restorePushPreferences } from './zonaok-push-client.js?v=20261213-activation-retry3';
   const config = {
     api: 'https://zonaok-push.carles-j-fontanillas.workers.dev',
     publicKey: 'BOCyjlpx0e7o6RNcjowDmf5ceBwoO4shUh0JcmIYxCruRzauTVwMOhANs8puiJ0YaW50_gxUMbqynarl71YyT5s'
@@ -198,6 +198,7 @@
     else if (!state.supported) status.textContent = 'Aquest navegador no admet Web Push. A l’iPhone/iPad, instal·la ZonaOK a la pantalla d’inici i obre-la des d’allà.';
     else if (state.configuredDevice) status.textContent = 'Aquest dispositiu està registrat. La prova s’enviarà només aquí. Els avisos esportius depenen de les preferències seleccionades.';
     else if (state.permission === 'denied') status.textContent = 'El permís està bloquejat als ajustos del navegador.';
+    else if (state.permission === "granted") status.textContent = "Ja tens permís. Prem «Activar notificacions» per registrar aquest dispositiu.";
     else status.textContent = 'Encara no està activat. En prémer “Activar notificacions”, el navegador et demanarà permís.';
     enable.hidden = !state.supported || state.configuredDevice || state.permission === 'denied';
     test.hidden = !state.configuredDevice;
