@@ -58,12 +58,13 @@ def acta_retry_due(entry,now):
     last=stamp(entry.get('lastAttemptAt'))
     failures=entry.get('failures',0)
     reason=str(entry.get('reason') or '').strip().lower()
+    # Keep recoverable source failures eligible during the seven-day window.
+    # After repeated failures back off, but do not defer these until tomorrow.
     delay=timedelta(hours=24)
-    if failures<4:
-        if reason in ('timeout','timeouterror','connectionerror','connectionreseterror'):
-            delay=timedelta(minutes=30)
-        elif reason in ('incomplete_or_changed_roster',):
-            delay=timedelta(hours=2)
+    if reason in ('timeout','timeouterror','connectionerror','connectionreseterror'):
+        delay=timedelta(minutes=30) if failures<4 else timedelta(hours=2)
+    elif reason in ('incomplete_or_changed_roster','summary_empty','official_empty','official_unavailable'):
+        delay=timedelta(hours=2 if failures<4 else 4)
     return not last or now-last>=delay
 
 def acta_retry_record(previous,diagnostic,now):
