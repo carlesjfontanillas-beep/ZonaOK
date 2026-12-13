@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-13T15:19:52Z",
+  "publishedAt": "2026-12-13T15:26:36Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "resultats-7dies",
   "agendaCount": 12251,
@@ -15619,9 +15619,9 @@
       "venue": "POLIESPORTIU DE VILAFRANCA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "156146",
+      "leagueId": "4792",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4792&vista=calendar&partido=156146",
       "status": "FINAL",
       "round": "",
       "homeScore": 1,
@@ -15632,7 +15632,8 @@
       "directeUpdatedAt": "2026-12-13T14:33:14Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T14:27:35Z",
-      "lastDirecteAt": "2026-12-13T14:33:14Z"
+      "lastDirecteAt": "2026-12-13T15:26:35Z",
+      "actaState": "pending"
     },
     {
       "iso": "2026-12-13",
@@ -15668,9 +15669,9 @@
       "venue": "PAVELLO PALAU PLEGAMANS",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "151900",
+      "leagueId": "4786",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=151900",
       "status": "FINAL",
       "round": "",
       "homeScore": 3,
@@ -15681,7 +15682,8 @@
       "directeUpdatedAt": "2026-12-13T14:09:40Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T14:00:06Z",
-      "lastDirecteAt": "2026-12-13T14:09:40Z"
+      "lastDirecteAt": "2026-12-13T15:26:35Z",
+      "actaState": "pending"
     },
     {
       "iso": "2026-12-13",
@@ -16028,9 +16030,9 @@
       "homeScore": 2,
       "awayScore": 1,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-13T15:19:51Z",
+      "scoreUpdatedAt": "2026-12-13T15:26:35Z",
       "scoreSource": "En directe",
-      "directeUpdatedAt": "2026-12-13T15:19:51Z",
+      "directeUpdatedAt": "2026-12-13T15:26:35Z",
       "lastAgendaAt": "2026-12-11T08:25:10Z",
       "agendaScheduleChange": {
         "previousIso": "2026-12-13",
@@ -16039,7 +16041,7 @@
         "proof": "unique-season-pair"
       },
       "finalDetectedAt": "2026-12-13T15:19:51Z",
-      "lastDirecteAt": "2026-12-13T15:19:51Z"
+      "lastDirecteAt": "2026-12-13T15:26:35Z"
     },
     {
       "iso": "2026-12-13",
@@ -16058,12 +16060,36 @@
       "homeScore": 4,
       "awayScore": 2,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-13T15:19:51Z",
+      "scoreUpdatedAt": "2026-12-13T15:26:35Z",
       "scoreSource": "En directe",
-      "directeUpdatedAt": "2026-12-13T15:19:51Z",
+      "directeUpdatedAt": "2026-12-13T15:26:35Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T15:19:51Z",
-      "lastDirecteAt": "2026-12-13T15:19:51Z"
+      "lastDirecteAt": "2026-12-13T15:26:35Z"
+    },
+    {
+      "iso": "2026-12-13",
+      "time": "15:00",
+      "competition": "JUVENIL PLATA 3",
+      "home": "GENERALI HC PALAU C",
+      "away": "CLUB HOQUEI SANTA PERPÈTUA",
+      "venue": "PAVELLO PALAU PLEGAMANS",
+      "homeLogo": "",
+      "awayLogo": "",
+      "matchId": "",
+      "leagueId": "",
+      "actaUrl": "",
+      "status": "FINAL",
+      "round": "",
+      "homeScore": 4,
+      "awayScore": 5,
+      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "scoreUpdatedAt": "2026-12-13T15:26:35Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-13T15:26:35Z",
+      "lastAgendaAt": "2026-11-27T06:12:13Z",
+      "finalDetectedAt": "2026-12-13T15:26:35Z",
+      "lastDirecteAt": "2026-12-13T15:26:35Z"
     },
     {
       "iso": "2026-12-13",
@@ -16082,12 +16108,36 @@
       "homeScore": 6,
       "awayScore": 6,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-13T15:19:51Z",
+      "scoreUpdatedAt": "2026-12-13T15:26:35Z",
       "scoreSource": "En directe",
-      "directeUpdatedAt": "2026-12-13T15:19:51Z",
+      "directeUpdatedAt": "2026-12-13T15:26:35Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T15:19:51Z",
-      "lastDirecteAt": "2026-12-13T15:19:51Z"
+      "lastDirecteAt": "2026-12-13T15:26:35Z"
+    },
+    {
+      "iso": "2026-12-13",
+      "time": "15:15",
+      "competition": "ALEVÍ PLATA 4",
+      "home": "CLUB HOQUEI PRAT B",
+      "away": "UNIÓ ESPORTIVA D'HORTA B",
+      "venue": "CEM SAGNIER",
+      "homeLogo": "",
+      "awayLogo": "",
+      "matchId": "",
+      "leagueId": "",
+      "actaUrl": "",
+      "status": "FINAL",
+      "round": "",
+      "homeScore": 2,
+      "awayScore": 12,
+      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "scoreUpdatedAt": "2026-12-13T15:26:35Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-13T15:26:35Z",
+      "lastAgendaAt": "2026-11-27T06:12:13Z",
+      "finalDetectedAt": "2026-12-13T15:26:35Z",
+      "lastDirecteAt": "2026-12-13T15:26:35Z"
     }
   ]
 }
