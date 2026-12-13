@@ -7,10 +7,10 @@ class LiveFinals(unittest.TestCase):
     def test_acta_retry_transient_and_incomplete(self):
         from zonaok_live_finals import acta_retry_due,acta_retry_record
         now=datetime(2026,12,12,10,tzinfo=timezone.utc)
-        for reason,minutes in [('timeout',30),('TimeoutError',30),('incomplete_or_changed_roster',120)]:
+        for reason,minutes,backoff in [('timeout',30,120),('TimeoutError',30,120),('incomplete_or_changed_roster',120,240),('summary_empty',120,240),('official_empty',120,240),('official_unavailable',120,240)]:
             for failures in (2,3,4):
                 entry={'failures':failures,'reason':reason,'lastAttemptAt':now.isoformat()}
-                delay=1440 if failures>=4 else minutes
+                delay=backoff if failures>=4 else minutes
                 self.assertFalse(acta_retry_due(entry,now+timedelta(minutes=delay-1)))
                 self.assertTrue(acta_retry_due(entry,now+timedelta(minutes=delay)))
 
