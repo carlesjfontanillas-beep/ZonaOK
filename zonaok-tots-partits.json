@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-13T10:50:11Z",
+  "updatedAt": "2026-12-13T11:05:06Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-13T04:05:58Z",
@@ -314,13 +314,13 @@
       "unresolvedCount": 3
     },
     "directe": {
-      "capturedAt": "2026-12-13T10:50:09Z",
-      "mergedAt": "2026-12-13T10:50:11Z",
+      "capturedAt": "2026-12-13T11:05:05Z",
+      "mergedAt": "2026-12-13T11:05:06Z",
       "new": 0,
-      "updated": 2,
-      "unmatched": 0,
+      "updated": 9,
+      "unmatched": 2,
       "ambiguousOrInvalid": 0,
-      "unchanged": 49,
+      "unchanged": 48,
       "stateRegistered": 0
     },
     "actes": {
@@ -173367,9 +173367,9 @@
       "venue": "PAVELLÓ CAN BADELL",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "156622",
+      "leagueId": "4815",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4815&vista=calendar&partido=156622",
       "status": "FINAL",
       "round": "",
       "homeScore": 3,
@@ -173386,7 +173386,8 @@
         "proof": "unique-season-pair"
       },
       "finalDetectedAt": "2026-12-13T10:04:01Z",
-      "lastDirecteAt": "2026-12-13T10:10:44Z"
+      "lastDirecteAt": "2026-12-13T11:05:05Z",
+      "actaState": "pending"
     },
     {
       "iso": "2026-12-13",
@@ -173397,9 +173398,9 @@
       "venue": "POLIESPORTIU MUNICIPAL DE MOLINS DE REI",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "156734",
+      "leagueId": "4815",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4815&vista=calendar&partido=156734",
       "status": "FINAL",
       "round": "",
       "homeScore": 4,
@@ -173410,7 +173411,8 @@
       "directeUpdatedAt": "2026-12-13T10:17:06Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T10:10:44Z",
-      "lastDirecteAt": "2026-12-13T10:17:06Z"
+      "lastDirecteAt": "2026-12-13T11:05:05Z",
+      "actaState": "pending"
     },
     {
       "iso": "2026-12-13",
@@ -173709,9 +173711,9 @@
       "venue": "PAVELLÓ MUNICIPAL D ESPORTS DE VILA-SECA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "161502",
+      "leagueId": "4821",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4821&vista=calendar&partido=161502",
       "status": "FINAL",
       "round": "",
       "homeScore": 0,
@@ -173722,7 +173724,8 @@
       "directeUpdatedAt": "2026-12-13T10:17:06Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T10:10:44Z",
-      "lastDirecteAt": "2026-12-13T10:17:06Z"
+      "lastDirecteAt": "2026-12-13T11:05:05Z",
+      "actaState": "pending"
     },
     {
       "iso": "2026-12-13",
@@ -173733,9 +173736,9 @@
       "venue": "PAVELLÓ ESPORTIU PLA DE STA MARIA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "161500",
+      "leagueId": "4821",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4821&vista=calendar&partido=161500",
       "status": "FINAL",
       "round": "",
       "homeScore": 2,
@@ -173752,7 +173755,8 @@
         "proof": "unique-season-pair"
       },
       "finalDetectedAt": "2026-12-13T09:58:27Z",
-      "lastDirecteAt": "2026-12-13T10:04:01Z"
+      "lastDirecteAt": "2026-12-13T11:05:05Z",
+      "actaState": "pending"
     },
     {
       "iso": "2026-12-13",
@@ -173938,15 +173942,17 @@
       "matchId": "",
       "leagueId": "",
       "actaUrl": "",
-      "status": "",
+      "status": "FINAL",
       "round": "",
-      "homeScore": null,
-      "awayScore": null,
+      "homeScore": 3,
+      "awayScore": 1,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "",
-      "scoreSource": "",
-      "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "scoreUpdatedAt": "2026-12-13T11:05:05Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-13T11:05:05Z",
+      "lastAgendaAt": "2026-11-27T06:12:13Z",
+      "finalDetectedAt": "2026-12-13T11:05:05Z",
+      "lastDirecteAt": "2026-12-13T11:05:05Z"
     },
     {
       "iso": "2026-12-13",
@@ -174006,15 +174012,17 @@
       "matchId": "",
       "leagueId": "",
       "actaUrl": "",
-      "status": "",
+      "status": "FINAL",
       "round": "",
-      "homeScore": null,
-      "awayScore": null,
+      "homeScore": 8,
+      "awayScore": 3,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "",
-      "scoreSource": "",
-      "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-28T09:35:02Z"
+      "scoreUpdatedAt": "2026-12-13T11:05:05Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-13T11:05:05Z",
+      "lastAgendaAt": "2026-11-28T09:35:02Z",
+      "finalDetectedAt": "2026-12-13T11:05:05Z",
+      "lastDirecteAt": "2026-12-13T11:05:05Z"
     },
     {
       "iso": "2026-12-13",
@@ -174052,21 +174060,23 @@
       "matchId": "",
       "leagueId": "",
       "actaUrl": "",
-      "status": "",
+      "status": "FINAL",
       "round": "",
-      "homeScore": null,
-      "awayScore": null,
+      "homeScore": 11,
+      "awayScore": 0,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "",
-      "scoreSource": "",
-      "directeUpdatedAt": "",
+      "scoreUpdatedAt": "2026-12-13T11:05:05Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-13T11:05:05Z",
       "lastAgendaAt": "2026-12-05T07:32:05Z",
       "agendaScheduleChange": {
         "previousIso": "2026-12-13",
         "previousTime": "10:00",
         "capturedAt": "2026-12-05T07:32:05Z",
         "proof": "unique-season-pair"
-      }
+      },
+      "finalDetectedAt": "2026-12-13T11:05:05Z",
+      "lastDirecteAt": "2026-12-13T11:05:05Z"
     },
     {
       "iso": "2026-12-13",
@@ -174966,16 +174976,21 @@
       "competition": "VETERANS TARRAGONA",
       "home": "CLUB PATI CALAFELL",
       "away": "TRANSLOP ALCAÑIZ CLUB PATIN",
-      "homeScore": null,
-      "awayScore": null,
+      "homeScore": 1,
+      "awayScore": 1,
       "venue": "POLIESPORTIU MUNICIPAL DE CALAFELL",
       "homeLogo": "",
       "awayLogo": "",
       "leagueId": "",
       "matchId": "",
       "actaUrl": "",
-      "status": "",
-      "lastAgendaAt": "2026-12-11T08:25:10Z"
+      "status": "FINAL",
+      "lastAgendaAt": "2026-12-11T08:25:10Z",
+      "finalDetectedAt": "2026-12-13T11:05:05Z",
+      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-13T11:05:05Z",
+      "directeUpdatedAt": "2026-12-13T11:05:05Z",
+      "lastDirecteAt": "2026-12-13T11:05:05Z"
     },
     {
       "iso": "2026-12-13",
@@ -175521,15 +175536,16 @@
       "matchId": "",
       "leagueId": "",
       "actaUrl": "",
-      "status": "",
+      "status": "EN JOC",
       "round": "",
-      "homeScore": null,
-      "awayScore": null,
+      "homeScore": 0,
+      "awayScore": 0,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "",
-      "scoreSource": "",
-      "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "scoreUpdatedAt": "2026-12-13T11:05:05Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-13T11:05:05Z",
+      "lastAgendaAt": "2026-11-27T06:12:13Z",
+      "lastDirecteAt": "2026-12-13T11:05:05Z"
     },
     {
       "iso": "2026-12-13",
@@ -290466,8 +290482,8 @@
   ],
   "stats": {
     "total": 12248,
-    "withScores": 7080,
-    "withActaLinks": 6946,
+    "withScores": 7085,
+    "withActaLinks": 6950,
     "verifiedActes": 6842
   },
   "clubLogos": {
