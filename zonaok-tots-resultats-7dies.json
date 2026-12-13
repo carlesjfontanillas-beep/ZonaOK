@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-13T20:34:17Z",
+  "publishedAt": "2026-12-13T20:40:15Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "resultats-7dies",
   "agendaCount": 12253,
@@ -11205,7 +11205,7 @@
       "finalDetectedAt": "2026-12-13T09:12:02Z",
       "lastDirecteAt": "2026-12-13T09:17:03Z",
       "actaState": "available",
-      "actaCheckedAt": "2026-12-13T16:41:52.731075+00:00"
+      "actaCheckedAt": "2026-12-13T20:37:51.161658+00:00"
     },
     {
       "iso": "2026-12-13",
@@ -14158,7 +14158,7 @@
       "lastDirecteAt": "2026-12-13T13:07:14Z",
       "finalDetectedAt": "2026-12-13T12:40:52Z",
       "actaState": "available",
-      "actaCheckedAt": "2026-12-13T16:42:11.649119+00:00"
+      "actaCheckedAt": "2026-12-13T20:38:00.789365+00:00"
     },
     {
       "iso": "2026-12-13",
@@ -14290,13 +14290,14 @@
       "homeScore": 6,
       "awayScore": 4,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-13T12:55:34Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-13T20:37:51.094830+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-13T12:55:34Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T12:50:38Z",
       "lastDirecteAt": "2026-12-13T13:27:54Z",
-      "actaState": "pending"
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-13T20:37:51.094830+00:00"
     },
     {
       "iso": "2026-12-13",
@@ -16198,7 +16199,7 @@
       "finalDetectedAt": "2026-12-13T15:33:34Z",
       "lastDirecteAt": "2026-12-13T16:07:07Z",
       "actaState": "available",
-      "actaCheckedAt": "2026-12-13T16:43:05.245968+00:00"
+      "actaCheckedAt": "2026-12-13T20:38:09.293413+00:00"
     },
     {
       "iso": "2026-12-13",
@@ -16981,7 +16982,7 @@
       "finalDetectedAt": "2026-12-13T16:36:18Z",
       "lastDirecteAt": "2026-12-13T16:43:09Z",
       "actaState": "available",
-      "actaCheckedAt": "2026-12-13T16:42:38.032697+00:00"
+      "actaCheckedAt": "2026-12-13T20:38:00.864959+00:00"
     },
     {
       "iso": "2026-12-13",
@@ -19394,20 +19395,22 @@
       "venue": "PAVELLÓ CAN BADELL",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "146916",
+      "leagueId": "4776",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4776&vista=calendar&partido=146916",
       "status": "FINAL",
       "round": "",
       "homeScore": 8,
       "awayScore": 0,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-13T20:33:22Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-13T20:37:43.223368+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-13T20:33:22Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T20:26:33Z",
-      "lastDirecteAt": "2026-12-13T20:33:22Z"
+      "lastDirecteAt": "2026-12-13T20:33:22Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-13T20:37:43.223368+00:00"
     },
     {
       "iso": "2026-12-13",
@@ -19418,20 +19421,22 @@
       "venue": "PAVELLÓ ESPORTIU RAFEL MORA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "148212",
+      "leagueId": "4779",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148212",
       "status": "FINAL",
       "round": "",
       "homeScore": 10,
       "awayScore": 6,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-13T20:33:22Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-13T20:37:43.290390+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-13T20:33:22Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T20:26:33Z",
-      "lastDirecteAt": "2026-12-13T20:33:22Z"
+      "lastDirecteAt": "2026-12-13T20:33:22Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-13T20:37:43.290390+00:00"
     }
   ]
 }
