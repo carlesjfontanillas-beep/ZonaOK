@@ -49,6 +49,15 @@ def merge(base, captured, current, *, master=False, key=""):
     if master and key == "nameVariants" and isinstance(captured, list) and isinstance(current, list):
         if all(isinstance(v, str) for v in captured + current):
             return sorted(set(captured + current))
+    if key in ("actaCheckedAt", "scoreUpdatedAt") and all(isinstance(v, str) for v in (captured, current)):
+        # Concurrent checks can advance timestamps without changing evidence.
+        # Actual score, ID and acta-state disagreements still fail closed.
+        from datetime import datetime
+        if all(re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|\+00:00)", v) for v in (captured, current)):
+            try:
+                return max((captured, current), key=lambda v: datetime.fromisoformat(v.replace("Z", "+00:00")))
+            except ValueError:
+                pass
     if master and key in ("firstSeenAt", "lastSeenAt") and all(isinstance(v, str) for v in (captured, current)):
         # Both producers use ISO UTC timestamps.
         if all(re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|\+00:00)", v) for v in (captured, current)):
@@ -109,7 +118,11 @@ def merge_catalog(base, captured, current):
                 raise Conflict("official fixture ID changed")
         row = dict(c)
         for f in delta:
-            value = merge(b.get(f, MISSING), a.get(f, MISSING), c.get(f, MISSING))
+            if f in ("actaCheckedAt", "scoreUpdatedAt") and b.get(f) != c.get(f) and a.get(f) != c.get(f):
+                evidence = ("actaState", "actaUrl", "leagueId", "matchId") if f == "actaCheckedAt" else ("homeScore", "awayScore", "scoreSource")
+                if any(a.get(k) != c.get(k) for k in evidence):
+                    raise Conflict("concurrent timestamp for different evidence")
+            value = merge(b.get(f, MISSING), a.get(f, MISSING), c.get(f, MISSING), key=f)
             if value is MISSING:
                 raise Conflict("capture removed fixture field")
             row[f] = value
