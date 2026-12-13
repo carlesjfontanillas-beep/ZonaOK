@@ -1,77 +1,23 @@
 {
   "new": 0,
-  "updated": 6,
-  "unmatched": 1,
+  "updated": 11,
+  "unmatched": 0,
   "ambiguousOrInvalid": 0,
-  "unchanged": 29,
-  "unmatchedDetails": [
+  "unchanged": 31,
+  "unmatchedDetails": [],
+  "stateRegistered": 1,
+  "stateRegistrationDetails": [
     {
-      "reason": "no_unique_fixture",
-      "fecapa": {
-        "iso": "2026-12-13",
-        "time": "16:00",
-        "competition": "OK LIGA MASCULINA",
-        "home": "CPC",
-        "away": "RIV",
-        "homeScore": 9,
-        "awayScore": 2,
-        "homeLogo": "",
-        "awayLogo": "",
-        "leagueId": "",
-        "matchId": "",
-        "status": "EN JOC"
-      },
-      "sameTimeCandidates": [
-        {
-          "iso": "2026-12-13",
-          "time": "16:00",
-          "competition": "ALEVÍ OR 4",
-          "home": "CLUB PATÍ BREDA",
-          "away": "CLUB PATÍ VOLTREGÀ A",
-          "leagueId": "4789",
-          "matchId": "152630"
-        },
-        {
-          "iso": "2026-12-13",
-          "time": "16:00",
-          "competition": "FEM 15 PLATA",
-          "home": "AUTO VIGATANA PATÍ VIC",
-          "away": "CP ESNECA FRAGA",
-          "leagueId": "4803",
-          "matchId": "157246"
-        },
-        {
-          "iso": "2026-12-13",
-          "time": "16:00",
-          "competition": "INFANTIL PLATA 2",
-          "home": "AUTO VIGATANA PATÍ VIC B",
-          "away": "MARTINELIA MANLLEU B",
-          "leagueId": "",
-          "matchId": ""
-        },
-        {
-          "iso": "2026-12-13",
-          "time": "16:00",
-          "competition": "INFANTIL PLATA 5",
-          "home": "HOQUEI CLUB CASTELLAR C",
-          "away": "UEH BARBERÀ B",
-          "leagueId": "4787",
-          "matchId": "150041"
-        },
-        {
-          "iso": "2026-12-13",
-          "time": "16:00",
-          "competition": "JÚNIOR OR 7",
-          "home": "CE NOIA FREIXENET B",
-          "away": "CH PALAFRUGELL",
-          "leagueId": "",
-          "matchId": ""
-        }
-      ]
+      "iso": "2026-12-13",
+      "time": "16:00",
+      "competition": "OK LIGA MASCULINA",
+      "home": "CPC",
+      "away": "RIV",
+      "homeScore": 9,
+      "awayScore": 2,
+      "identityPending": []
     }
   ],
-  "stateRegistered": 0,
-  "stateRegistrationDetails": [],
-  "legacyActes": 7155,
-  "resultsLast7Days": 633
+  "legacyActes": 7158,
+  "resultsLast7Days": 639
 }
