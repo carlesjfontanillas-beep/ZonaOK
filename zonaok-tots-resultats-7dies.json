@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-13T14:47:05Z",
+  "publishedAt": "2026-12-13T14:54:16Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "resultats-7dies",
   "agendaCount": 12251,
@@ -15624,12 +15624,12 @@
       "homeScore": 1,
       "awayScore": 8,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-13T14:47:04Z",
+      "scoreUpdatedAt": "2026-12-13T14:54:15Z",
       "scoreSource": "En directe",
-      "directeUpdatedAt": "2026-12-13T14:47:04Z",
+      "directeUpdatedAt": "2026-12-13T14:54:15Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T14:47:04Z",
-      "lastDirecteAt": "2026-12-13T14:47:04Z"
+      "lastDirecteAt": "2026-12-13T14:54:15Z"
     },
     {
       "iso": "2026-12-13",
@@ -15688,9 +15688,9 @@
       "venue": "COMPLEX ESPORTIU MUNICIPAL CAN XARAU",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "146655",
+      "leagueId": "4775",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4775&vista=calendar&partido=146655",
       "status": "FINAL",
       "round": "",
       "homeScore": 0,
@@ -15706,8 +15706,9 @@
         "capturedAt": "2026-12-11T08:25:10Z",
         "proof": "unique-season-pair"
       },
-      "lastDirecteAt": "2026-12-13T14:47:04Z",
-      "finalDetectedAt": "2026-12-13T14:40:16Z"
+      "lastDirecteAt": "2026-12-13T14:54:15Z",
+      "finalDetectedAt": "2026-12-13T14:40:16Z",
+      "actaState": "pending"
     },
     {
       "iso": "2026-12-13",
@@ -15718,9 +15719,9 @@
       "venue": "PAVELLÓ ESPORTIU MUNICIPAL ST CUGAT",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "146653",
+      "leagueId": "4775",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4775&vista=calendar&partido=146653",
       "status": "FINAL",
       "round": "",
       "homeScore": 3,
@@ -15730,8 +15731,9 @@
       "scoreSource": "En directe",
       "directeUpdatedAt": "2026-12-13T14:47:04Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
-      "lastDirecteAt": "2026-12-13T14:47:04Z",
-      "finalDetectedAt": "2026-12-13T14:40:16Z"
+      "lastDirecteAt": "2026-12-13T14:54:15Z",
+      "finalDetectedAt": "2026-12-13T14:40:16Z",
+      "actaState": "pending"
     },
     {
       "iso": "2026-12-13",
@@ -15882,6 +15884,30 @@
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T14:33:14Z",
       "lastDirecteAt": "2026-12-13T14:40:16Z"
+    },
+    {
+      "iso": "2026-12-13",
+      "time": "14:30",
+      "competition": "BENJAMÍ PLATA GIRONA FASE1 GRUP B",
+      "home": "CH OLOT D",
+      "away": "CH PALAFRUGELL D",
+      "venue": "MUNICIPAL D ESPORTS I LLEURE D OLOT",
+      "homeLogo": "",
+      "awayLogo": "",
+      "matchId": "",
+      "leagueId": "",
+      "actaUrl": "",
+      "status": "FINAL",
+      "round": "",
+      "homeScore": 1,
+      "awayScore": 11,
+      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "scoreUpdatedAt": "2026-12-13T14:54:15Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-13T14:54:15Z",
+      "lastAgendaAt": "2026-11-27T06:12:13Z",
+      "finalDetectedAt": "2026-12-13T14:54:15Z",
+      "lastDirecteAt": "2026-12-13T14:54:15Z"
     }
   ]
 }
