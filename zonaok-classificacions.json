@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-13T17:52:50.521556+00:00",
+  "capturedAt": "2026-12-13T18:01:33.182345+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -9639,8 +9639,8 @@
       "category": "JUVENIL",
       "competition": "JUVENIL OR",
       "leagueId": "4784",
-      "capturedAt": "2026-12-13T12:09:34.795422+00:00",
-      "standingsAt": "2026-12-13T12:09:34.795422+00:00",
+      "capturedAt": "2026-12-13T18:01:33.182345+00:00",
+      "standingsAt": "2026-12-13T18:01:33.182345+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=clasificaciones",
       "standings": [
         {
@@ -9648,20 +9648,20 @@
           "team": "CLUB PATÍ RODA A",
           "teamId": "11654",
           "teamLogo": "/fecapa/images/logos_clubes/280.png",
-          "played": "10",
-          "points": "26",
-          "gf": "49",
-          "ga": "26",
-          "difference": "23",
+          "played": "11",
+          "points": "29",
+          "gf": "51",
+          "ga": "27",
+          "difference": "24",
           "stats": {
-            "PTS": "26",
-            "PJ": "10",
-            "PG": "8",
+            "PTS": "29",
+            "PJ": "11",
+            "PG": "9",
             "PE": "2",
             "PP": "0",
-            "GF": "49",
-            "GC": "26",
-            "DIF": "23"
+            "GF": "51",
+            "GC": "27",
+            "DIF": "24"
           },
           "shortTeam": "PRAA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -9694,20 +9694,20 @@
           "team": "CP SANT CELONI A",
           "teamId": "12588",
           "teamLogo": "/fecapa/images/logos_clubes/281.png",
-          "played": "9",
+          "played": "10",
           "points": "16",
-          "gf": "19",
-          "ga": "16",
-          "difference": "3",
+          "gf": "20",
+          "ga": "18",
+          "difference": "2",
           "stats": {
             "PTS": "16",
-            "PJ": "9",
+            "PJ": "10",
             "PG": "5",
             "PE": "1",
-            "PP": "3",
-            "GF": "19",
-            "GC": "16",
-            "DIF": "3"
+            "PP": "4",
+            "GF": "20",
+            "GC": "18",
+            "DIF": "2"
           },
           "shortTeam": "CPSC",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -10672,8 +10672,8 @@
       "category": "JUVENIL",
       "competition": "JUVENIL PLATA",
       "leagueId": "4785",
-      "capturedAt": "2026-12-13T15:38:35.452385+00:00",
-      "standingsAt": "2026-12-13T15:38:35.452385+00:00",
+      "capturedAt": "2026-12-13T18:01:33.182345+00:00",
+      "standingsAt": "2026-12-13T18:01:33.182345+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=clasificaciones",
       "standings": [
         {
@@ -11028,12 +11028,35 @@
       "category": "JUVENIL",
       "competition": "JUVENIL PLATA",
       "leagueId": "4785",
-      "capturedAt": "2026-12-13T17:25:12.127701+00:00",
-      "standingsAt": "2026-12-13T17:25:12.127701+00:00",
+      "capturedAt": "2026-12-13T18:01:33.182345+00:00",
+      "standingsAt": "2026-12-13T18:01:33.182345+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=clasificaciones",
       "standings": [
         {
           "pos": "1",
+          "team": "AUTO VIGATANA PATÍ VIC D",
+          "teamId": "12227",
+          "teamLogo": "/fecapa/images/logos_clubes/692_2.png",
+          "played": "11",
+          "points": "27",
+          "gf": "60",
+          "ga": "39",
+          "difference": "21",
+          "stats": {
+            "PTS": "27",
+            "PJ": "11",
+            "PG": "9",
+            "PE": "0",
+            "PP": "2",
+            "GF": "60",
+            "GC": "39",
+            "DIF": "21"
+          },
+          "shortTeam": "VICD",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "2",
           "team": "CLUB PATÍ RODA B",
           "teamId": "11653",
           "teamLogo": "/fecapa/images/logos_clubes/280.png",
@@ -11053,29 +11076,6 @@
             "DIF": "44"
           },
           "shortTeam": "PRBB",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "2",
-          "team": "AUTO VIGATANA PATÍ VIC D",
-          "teamId": "12227",
-          "teamLogo": "/fecapa/images/logos_clubes/692_2.png",
-          "played": "11",
-          "points": "25",
-          "gf": "52",
-          "ga": "35",
-          "difference": "17",
-          "stats": {
-            "PTS": "25",
-            "PJ": "11",
-            "PG": "8",
-            "PE": "1",
-            "PP": "2",
-            "GF": "52",
-            "GC": "35",
-            "DIF": "17"
-          },
-          "shortTeam": "VICD",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -11241,29 +11241,6 @@
         },
         {
           "pos": "10",
-          "team": "CP CALDES A",
-          "teamId": "11722",
-          "teamLogo": "/fecapa/images/logos_clubes/308.png",
-          "played": "10",
-          "points": "12",
-          "gf": "36",
-          "ga": "34",
-          "difference": "2",
-          "stats": {
-            "PTS": "12",
-            "PJ": "10",
-            "PG": "3",
-            "PE": "3",
-            "PP": "4",
-            "GF": "36",
-            "GC": "34",
-            "DIF": "2"
-          },
-          "shortTeam": "CPCA",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "11",
           "team": "CP FOLGUEROLES A",
           "teamId": "11459",
           "teamLogo": "/fecapa/images/logos_clubes/250.png",
@@ -11283,6 +11260,29 @@
             "DIF": "0"
           },
           "shortTeam": "PFAA",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "11",
+          "team": "CP CALDES A",
+          "teamId": "11722",
+          "teamLogo": "/fecapa/images/logos_clubes/308.png",
+          "played": "10",
+          "points": "11",
+          "gf": "40",
+          "ga": "42",
+          "difference": "-2",
+          "stats": {
+            "PTS": "11",
+            "PJ": "10",
+            "PG": "3",
+            "PE": "2",
+            "PP": "5",
+            "GF": "40",
+            "GC": "42",
+            "DIF": "-2"
+          },
+          "shortTeam": "CPCA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -11361,8 +11361,8 @@
       "category": "INFANTIL",
       "competition": "INFANTIL OR",
       "leagueId": "4786",
-      "capturedAt": "2026-12-13T14:05:12.288897+00:00",
-      "standingsAt": "2026-12-13T14:05:12.288897+00:00",
+      "capturedAt": "2026-12-13T18:01:33.182345+00:00",
+      "standingsAt": "2026-12-13T18:01:33.182345+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=clasificaciones",
       "standings": [
         {
@@ -12508,8 +12508,8 @@
       "category": "INFANTIL",
       "competition": "INFANTIL OR",
       "leagueId": "4786",
-      "capturedAt": "2026-12-13T16:08:22.252041+00:00",
-      "standingsAt": "2026-12-13T16:08:22.252041+00:00",
+      "capturedAt": "2026-12-13T18:01:33.182345+00:00",
+      "standingsAt": "2026-12-13T18:01:33.182345+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=clasificaciones",
       "standings": [
         {
@@ -12703,8 +12703,8 @@
       "category": "INFANTIL",
       "competition": "INFANTIL OR",
       "leagueId": "4786",
-      "capturedAt": "2026-12-13T17:05:18.438842+00:00",
-      "standingsAt": "2026-12-13T17:05:18.438842+00:00",
+      "capturedAt": "2026-12-13T18:01:33.182345+00:00",
+      "standingsAt": "2026-12-13T18:01:33.182345+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=clasificaciones",
       "standings": [
         {
@@ -12898,8 +12898,8 @@
       "category": "INFANTIL",
       "competition": "INFANTIL OR",
       "leagueId": "4786",
-      "capturedAt": "2026-12-13T11:27:34.525057+00:00",
-      "standingsAt": "2026-12-13T11:27:34.525057+00:00",
+      "capturedAt": "2026-12-13T18:01:33.182345+00:00",
+      "standingsAt": "2026-12-13T18:01:33.182345+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=clasificaciones",
       "standings": [
         {
@@ -14173,8 +14173,8 @@
       "competition": "INFANTIL PLATA",
       "leagueId": "4787",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4787&vista=clasificaciones",
-      "capturedAt": "2026-12-13T16:08:22.252041+00:00",
-      "standingsAt": "2026-12-13T16:08:22.252041+00:00",
+      "capturedAt": "2026-12-13T18:01:33.182345+00:00",
+      "standingsAt": "2026-12-13T18:01:33.182345+00:00",
       "standings": [
         {
           "pos": "1",
@@ -14365,20 +14365,20 @@
           "team": "CP CONGRES D",
           "teamId": "12024",
           "teamLogo": "/fecapa/images/logos_clubes/246_1.png",
-          "played": "10",
-          "points": "8",
-          "gf": "25",
-          "ga": "40",
-          "difference": "-15",
+          "played": "11",
+          "points": "11",
+          "gf": "34",
+          "ga": "42",
+          "difference": "-8",
           "stats": {
-            "PTS": "8",
-            "PJ": "10",
-            "PG": "2",
+            "PTS": "11",
+            "PJ": "11",
+            "PG": "3",
             "PE": "2",
             "PP": "6",
-            "GF": "25",
-            "GC": "40",
-            "DIF": "-15"
+            "GF": "34",
+            "GC": "42",
+            "DIF": "-8"
           },
           "shortTeam": "PCDD",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -14411,20 +14411,20 @@
           "team": "SANT JOSEP DE BADALONA",
           "teamId": "11388",
           "teamLogo": "/fecapa/images/logos_clubes/286_1.png",
-          "played": "10",
+          "played": "11",
           "points": "6",
-          "gf": "10",
-          "ga": "39",
-          "difference": "-29",
+          "gf": "12",
+          "ga": "48",
+          "difference": "-36",
           "stats": {
             "PTS": "6",
-            "PJ": "10",
+            "PJ": "11",
             "PG": "2",
             "PE": "0",
-            "PP": "8",
-            "GF": "10",
-            "GC": "39",
-            "DIF": "-29"
+            "PP": "9",
+            "GF": "12",
+            "GC": "48",
+            "DIF": "-36"
           },
           "shortTeam": "SJB",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -29255,8 +29255,8 @@
       "competition": "BCN PREBENJAMI PLATA",
       "leagueId": "4814",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4814&vista=clasificaciones",
-      "capturedAt": "2026-12-13T14:14:33.666653+00:00",
-      "standingsAt": "2026-12-13T14:14:33.666653+00:00",
+      "capturedAt": "2026-12-13T18:01:33.182345+00:00",
+      "standingsAt": "2026-12-13T18:01:33.182345+00:00",
       "standings": [
         {
           "pos": "1",
@@ -29332,49 +29332,26 @@
           "team": "CLUB PATI TORDERA A",
           "teamId": "11376",
           "teamLogo": "/fecapa/images/logos_clubes/297_1.png",
-          "played": "8",
-          "points": "18",
-          "gf": "25",
-          "ga": "9",
-          "difference": "16",
+          "played": "9",
+          "points": "21",
+          "gf": "29",
+          "ga": "10",
+          "difference": "19",
           "stats": {
-            "PTS": "18",
-            "PJ": "8",
-            "PG": "6",
+            "PTS": "21",
+            "PJ": "9",
+            "PG": "7",
             "PE": "0",
             "PP": "2",
-            "GF": "25",
-            "GC": "9",
-            "DIF": "16"
+            "GF": "29",
+            "GC": "10",
+            "DIF": "19"
           },
           "shortTeam": "CPT",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
           "pos": "5",
-          "team": "CAPELLADES A",
-          "teamId": "12333",
-          "teamLogo": "/fecapa/images/logos_clubes/239.png",
-          "played": "9",
-          "points": "18",
-          "gf": "27",
-          "ga": "13",
-          "difference": "14",
-          "stats": {
-            "PTS": "18",
-            "PJ": "9",
-            "PG": "6",
-            "PE": "0",
-            "PP": "3",
-            "GF": "27",
-            "GC": "13",
-            "DIF": "14"
-          },
-          "shortTeam": "PREA",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "6",
           "team": "CH MATARÓ A",
           "teamId": "11888",
           "teamLogo": "/fecapa/images/logos_clubes/263.PNG",
@@ -29394,6 +29371,29 @@
             "DIF": "17"
           },
           "shortTeam": "CHM",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "6",
+          "team": "CAPELLADES A",
+          "teamId": "12333",
+          "teamLogo": "/fecapa/images/logos_clubes/239.png",
+          "played": "9",
+          "points": "18",
+          "gf": "27",
+          "ga": "13",
+          "difference": "14",
+          "stats": {
+            "PTS": "18",
+            "PJ": "9",
+            "PG": "6",
+            "PE": "0",
+            "PP": "3",
+            "GF": "27",
+            "GC": "13",
+            "DIF": "14"
+          },
+          "shortTeam": "PREA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -29493,20 +29493,20 @@
           "team": "CLUB ESPORTIU OLESA PATI",
           "teamId": "11547",
           "teamLogo": "/fecapa/images/logos_clubes/270.png",
-          "played": "8",
+          "played": "9",
           "points": "5",
-          "gf": "15",
-          "ga": "24",
-          "difference": "-9",
+          "gf": "16",
+          "ga": "28",
+          "difference": "-12",
           "stats": {
             "PTS": "5",
-            "PJ": "8",
+            "PJ": "9",
             "PG": "1",
             "PE": "2",
-            "PP": "5",
-            "GF": "15",
-            "GC": "24",
-            "DIF": "-9"
+            "PP": "6",
+            "GF": "16",
+            "GC": "28",
+            "DIF": "-12"
           },
           "shortTeam": "COP",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -41992,14 +41992,14 @@
     {
       "leagueId": "4785",
       "group": "JUVENIL PLATA 4",
-      "team": "CLUB PATÍ RODA B",
-      "shortTeam": "PRBB"
+      "team": "AUTO VIGATANA PATÍ VIC D",
+      "shortTeam": "VICD"
     },
     {
       "leagueId": "4785",
       "group": "JUVENIL PLATA 4",
-      "team": "AUTO VIGATANA PATÍ VIC D",
-      "shortTeam": "VICD"
+      "team": "CLUB PATÍ RODA B",
+      "shortTeam": "PRBB"
     },
     {
       "leagueId": "4785",
@@ -42046,14 +42046,14 @@
     {
       "leagueId": "4785",
       "group": "JUVENIL PLATA 4",
-      "team": "CP CALDES A",
-      "shortTeam": "CPCA"
+      "team": "CP FOLGUEROLES A",
+      "shortTeam": "PFAA"
     },
     {
       "leagueId": "4785",
       "group": "JUVENIL PLATA 4",
-      "team": "CP FOLGUEROLES A",
-      "shortTeam": "PFAA"
+      "team": "CP CALDES A",
+      "shortTeam": "CPCA"
     },
     {
       "leagueId": "4785",
@@ -46528,14 +46528,14 @@
     {
       "leagueId": "4814",
       "group": "BCN PREBENJAMI PLATA 3",
-      "team": "CAPELLADES A",
-      "shortTeam": "PREA"
+      "team": "CH MATARÓ A",
+      "shortTeam": "CHM"
     },
     {
       "leagueId": "4814",
       "group": "BCN PREBENJAMI PLATA 3",
-      "team": "CH MATARÓ A",
-      "shortTeam": "CHM"
+      "team": "CAPELLADES A",
+      "shortTeam": "PREA"
     },
     {
       "leagueId": "4814",
