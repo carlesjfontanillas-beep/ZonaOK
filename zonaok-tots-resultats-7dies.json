@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-13T17:39:17Z",
+  "publishedAt": "2026-12-13T17:41:09Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "resultats-7dies",
   "agendaCount": 12252,
@@ -17304,12 +17304,12 @@
       "homeScore": 5,
       "awayScore": 5,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-13T17:34:38Z",
+      "scoreUpdatedAt": "2026-12-13T17:41:08Z",
       "scoreSource": "En directe",
-      "directeUpdatedAt": "2026-12-13T17:34:38Z",
+      "directeUpdatedAt": "2026-12-13T17:41:08Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T17:34:38Z",
-      "lastDirecteAt": "2026-12-13T17:34:38Z"
+      "lastDirecteAt": "2026-12-13T17:41:08Z"
     },
     {
       "iso": "2026-12-13",
@@ -17429,14 +17429,14 @@
       "status": "FINAL",
       "round": "",
       "homeScore": 0,
-      "awayScore": 0,
+      "awayScore": 6,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-13T17:34:38Z",
+      "scoreUpdatedAt": "2026-12-13T17:41:08Z",
       "scoreSource": "En directe",
-      "directeUpdatedAt": "2026-12-13T17:34:38Z",
+      "directeUpdatedAt": "2026-12-13T17:41:08Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T17:34:38Z",
-      "lastDirecteAt": "2026-12-13T17:34:38Z"
+      "lastDirecteAt": "2026-12-13T17:41:08Z"
     },
     {
       "iso": "2026-12-13",
@@ -17539,12 +17539,12 @@
       "homeScore": 5,
       "awayScore": 7,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-13T17:34:38Z",
+      "scoreUpdatedAt": "2026-12-13T17:41:08Z",
       "scoreSource": "En directe",
-      "directeUpdatedAt": "2026-12-13T17:34:38Z",
+      "directeUpdatedAt": "2026-12-13T17:41:08Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T17:34:38Z",
-      "lastDirecteAt": "2026-12-13T17:34:38Z"
+      "lastDirecteAt": "2026-12-13T17:41:08Z"
     },
     {
       "iso": "2026-12-13",
@@ -17589,12 +17589,12 @@
       "homeScore": 2,
       "awayScore": 2,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-13T17:34:38Z",
+      "scoreUpdatedAt": "2026-12-13T17:41:08Z",
       "scoreSource": "En directe",
-      "directeUpdatedAt": "2026-12-13T17:34:38Z",
+      "directeUpdatedAt": "2026-12-13T17:41:08Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T17:34:38Z",
-      "lastDirecteAt": "2026-12-13T17:34:38Z"
+      "lastDirecteAt": "2026-12-13T17:41:08Z"
     },
     {
       "iso": "2026-12-13",
@@ -17613,12 +17613,72 @@
       "homeScore": 0,
       "awayScore": 0,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-13T17:34:38Z",
+      "scoreUpdatedAt": "2026-12-13T17:41:08Z",
       "scoreSource": "En directe",
-      "directeUpdatedAt": "2026-12-13T17:34:38Z",
+      "directeUpdatedAt": "2026-12-13T17:41:08Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T17:34:38Z",
-      "lastDirecteAt": "2026-12-13T17:34:38Z"
+      "lastDirecteAt": "2026-12-13T17:41:08Z"
+    },
+    {
+      "iso": "2026-12-13",
+      "time": "17:30",
+      "competition": "BCN PB-INICIACIO 1",
+      "home": "CPI SANT IGNASI A",
+      "away": "JESUS MARIA I JOSEP",
+      "venue": "COL·LEGI SANT IGNASI",
+      "homeLogo": "",
+      "awayLogo": "",
+      "matchId": "",
+      "leagueId": "",
+      "actaUrl": "",
+      "status": "FINAL",
+      "round": "",
+      "homeScore": 4,
+      "awayScore": 0,
+      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "scoreUpdatedAt": "2026-12-13T17:41:08Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-13T17:41:08Z",
+      "lastAgendaAt": "2026-12-11T08:25:10Z",
+      "agendaScheduleChange": {
+        "previousIso": "2026-12-13",
+        "previousTime": "12:30",
+        "capturedAt": "2026-12-11T08:25:10Z",
+        "proof": "unique-season-pair"
+      },
+      "finalDetectedAt": "2026-12-13T17:41:08Z",
+      "lastDirecteAt": "2026-12-13T17:41:08Z"
+    },
+    {
+      "iso": "2026-12-13",
+      "time": "17:30",
+      "competition": "FEM 13 OR",
+      "home": "CLUB PATÍ VILA-SANA B",
+      "away": "VICIO PHC SANT CUGAT",
+      "venue": "POLIESPORTIU MUNICIPAL DE VILA-SANA",
+      "homeLogo": "",
+      "awayLogo": "",
+      "matchId": "",
+      "leagueId": "",
+      "actaUrl": "",
+      "status": "FINAL",
+      "round": "",
+      "homeScore": 0,
+      "awayScore": 4,
+      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "scoreUpdatedAt": "2026-12-13T17:41:08Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-13T17:41:08Z",
+      "lastAgendaAt": "2026-12-11T08:25:10Z",
+      "agendaScheduleChange": {
+        "previousIso": "2026-12-13",
+        "previousTime": "18:45",
+        "capturedAt": "2026-12-11T08:25:10Z",
+        "proof": "unique-season-pair"
+      },
+      "finalDetectedAt": "2026-12-13T17:41:08Z",
+      "lastDirecteAt": "2026-12-13T17:41:08Z"
     },
     {
       "iso": "2026-12-13",
