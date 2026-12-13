@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-13T13:47:50Z",
+  "publishedAt": "2026-12-13T13:53:49Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "resultats-7dies",
   "agendaCount": 12251,
@@ -14287,12 +14287,12 @@
       "homeScore": 1,
       "awayScore": 3,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-13T13:47:49Z",
+      "scoreUpdatedAt": "2026-12-13T13:53:48Z",
       "scoreSource": "En directe",
-      "directeUpdatedAt": "2026-12-13T13:47:49Z",
+      "directeUpdatedAt": "2026-12-13T13:53:48Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T13:47:49Z",
-      "lastDirecteAt": "2026-12-13T13:47:49Z"
+      "lastDirecteAt": "2026-12-13T13:53:48Z"
     },
     {
       "iso": "2026-12-13",
@@ -14535,9 +14535,9 @@
       "venue": "POLIESPORTIU MUNICIPAL DE MOLINS DE REI",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "157580",
+      "leagueId": "4805",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4805&vista=calendar&partido=157580",
       "status": "FINAL",
       "round": "",
       "homeScore": 0,
@@ -14548,7 +14548,8 @@
       "directeUpdatedAt": "2026-12-13T12:55:34Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T12:50:38Z",
-      "lastDirecteAt": "2026-12-13T12:55:34Z"
+      "lastDirecteAt": "2026-12-13T13:53:48Z",
+      "actaState": "pending"
     },
     {
       "iso": "2026-12-13",
@@ -14859,9 +14860,9 @@
       "venue": "PAVELLO SHUM",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "162755",
+      "leagueId": "4824",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4824&vista=calendar&partido=162755",
       "status": "FINAL",
       "round": "",
       "homeScore": 2,
@@ -14878,7 +14879,8 @@
         "proof": "unique-season-pair"
       },
       "finalDetectedAt": "2026-12-13T12:33:55Z",
-      "lastDirecteAt": "2026-12-13T12:40:52Z"
+      "lastDirecteAt": "2026-12-13T13:53:48Z",
+      "actaState": "pending"
     },
     {
       "iso": "2026-12-13",
@@ -15127,6 +15129,36 @@
     {
       "iso": "2026-12-13",
       "time": "13:00",
+      "competition": "ALEVÍ OR 8",
+      "home": "CP VILANOVA A",
+      "away": "IGUALADA HC C",
+      "venue": "PAVELLÓ DE LES CASERNES",
+      "homeLogo": "",
+      "awayLogo": "",
+      "matchId": "",
+      "leagueId": "",
+      "actaUrl": "",
+      "status": "FINAL",
+      "round": "",
+      "homeScore": 0,
+      "awayScore": 1,
+      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "scoreUpdatedAt": "2026-12-13T13:53:48Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-13T13:53:48Z",
+      "lastAgendaAt": "2026-12-11T08:25:10Z",
+      "agendaScheduleChange": {
+        "previousIso": "2026-12-13",
+        "previousTime": "11:30",
+        "capturedAt": "2026-12-11T08:25:10Z",
+        "proof": "unique-season-pair"
+      },
+      "finalDetectedAt": "2026-12-13T13:53:48Z",
+      "lastDirecteAt": "2026-12-13T13:53:48Z"
+    },
+    {
+      "iso": "2026-12-13",
+      "time": "13:00",
       "competition": "FEM 15 OR",
       "home": "FUTBOL CLUB MARTINENC",
       "away": "CH MATARÓ",
@@ -15322,9 +15354,9 @@
       "homeScore": 2,
       "awayScore": 4,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-13T13:47:49Z",
+      "scoreUpdatedAt": "2026-12-13T13:53:48Z",
       "scoreSource": "En directe",
-      "directeUpdatedAt": "2026-12-13T13:47:49Z",
+      "directeUpdatedAt": "2026-12-13T13:53:48Z",
       "lastAgendaAt": "2026-12-03T08:05:02Z",
       "agendaScheduleChange": {
         "previousIso": "2026-12-13",
@@ -15333,7 +15365,31 @@
         "proof": "unique-season-pair"
       },
       "finalDetectedAt": "2026-12-13T13:47:49Z",
-      "lastDirecteAt": "2026-12-13T13:47:49Z"
+      "lastDirecteAt": "2026-12-13T13:53:48Z"
+    },
+    {
+      "iso": "2026-12-13",
+      "time": "13:45",
+      "competition": "BENJAMÍ LLEIDA F1",
+      "home": "PONS LLEIDA D",
+      "away": "CLUB PATÍ BELL-LLOC C",
+      "venue": "PAVELLO MUNICIPAL ONZE DE SETEMBRE",
+      "homeLogo": "",
+      "awayLogo": "",
+      "matchId": "",
+      "leagueId": "",
+      "actaUrl": "",
+      "status": "FINAL",
+      "round": "",
+      "homeScore": 2,
+      "awayScore": 6,
+      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "scoreUpdatedAt": "2026-12-13T13:53:48Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-13T13:53:48Z",
+      "lastAgendaAt": "2026-11-27T06:12:13Z",
+      "finalDetectedAt": "2026-12-13T13:53:48Z",
+      "lastDirecteAt": "2026-12-13T13:53:48Z"
     }
   ]
 }
