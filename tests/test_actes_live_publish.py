@@ -42,6 +42,15 @@ class LivePublishTest(unittest.TestCase):
         self.assertEqual(n,1)
         self.assertEqual(d["matches"],[new,{**c,"leagueId":"4781","matchId":"123456","actaState":"available"}])
         self.assertEqual(d["sources"],{"directe":1})
+    def test_concurrent_fixture_check_timestamps(self):
+        b=row(actaState="available",actaCheckedAt="2026-11-28T10:00:00Z")
+        a={**b,"actaCheckedAt":"2026-11-28T11:00:00Z"}
+        c={**b,"actaCheckedAt":"2026-11-28T12:00:00Z"}
+        result,_=merge_catalog({"matches":[b]},{"matches":[a]},{"matches":[c]})
+        self.assertEqual(result["matches"][0]["actaCheckedAt"],c["actaCheckedAt"])
+        with self.assertRaises(Conflict):
+            merge_catalog({"matches":[b]},{"matches":[a]},{"matches":[{**c,"actaUrl":"different"}]})
+
     def test_reject_score_conflict(self):
         b=row()
         a={**b,"actaState":"available"}
