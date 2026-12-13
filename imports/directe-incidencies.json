@@ -1,9 +1,9 @@
 {
   "new": 0,
-  "updated": 11,
+  "updated": 12,
   "unmatched": 1,
   "ambiguousOrInvalid": 0,
-  "unchanged": 37,
+  "unchanged": 42,
   "unmatchedDetails": [
     {
       "reason": "no_unique_fixture",
@@ -14,12 +14,12 @@
         "home": "NOIA",
         "away": "CCH",
         "homeScore": 2,
-        "awayScore": 0,
+        "awayScore": 1,
         "homeLogo": "",
         "awayLogo": "",
         "leagueId": "",
         "matchId": "",
-        "status": "PERIOD 1"
+        "status": "EN JOC"
       },
       "sameTimeCandidates": [
         {
@@ -36,6 +36,6 @@
   ],
   "stateRegistered": 0,
   "stateRegistrationDetails": [],
-  "legacyActes": 7192,
-  "resultsLast7Days": 669
+  "legacyActes": 7195,
+  "resultsLast7Days": 675
 }
