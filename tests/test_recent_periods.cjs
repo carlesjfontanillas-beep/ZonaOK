@@ -40,3 +40,22 @@ for(const federation of ['HC','HE']){
  assert.equal(rowsInPeriod([{...p,status:'AJORNAT'}],'past',edge).length,0);
  assert.equal(p.status,'');
 }
+
+{
+  const {missingActa,completeActa}=require('../zonaok-resultats-7dies.js');
+  const hc={federation:'HC',competition:'INFANTIL OR 7',leagueId:'4786',matchId:'152236',actaState:'available',homeScore:0,awayScore:4};
+  const verified={'4786|152236':{status:'verified',fingerprint:'[0,4]'}};
+  assert.equal(missingActa(hc,new Set(),null,verified),false);
+  assert.equal(missingActa(hc,new Set(),null,{'4786|152236':{status:'pending'}}),true);
+  assert.equal(missingActa({...hc,actaState:'pending'},new Set(),null,verified),true);
+  assert.equal(missingActa(hc,new Set(),null,null),false);
+  assert.equal(missingActa({...hc,competition:'OK LIGA'},new Set(),null,{}),false);
+  assert.equal(missingActa({...hc,actaState:'administrative'},new Set(),null,{}),false);
+  const he={...hc,federation:'HE',leagueId:'HE:3574',matchId:'1234'};
+  assert.equal(missingActa(he,new Set(['3574|1234']),null,null),false);
+  assert.equal(missingActa(he,new Set(),null,null),true);
+  const ws={...hc,federation:'WS'};
+  assert.equal(missingActa(ws,new Set(),{hasActa:()=>true,wsActa:()=>null},null),true);
+  assert.equal(missingActa(ws,new Set(),{wsActa:()=>({})},null),false);
+  assert.equal(completeActa(hc,new Set(),null,verified),true);
+}
