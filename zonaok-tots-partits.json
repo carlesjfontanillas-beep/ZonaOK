@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-13T17:34:40Z",
+  "updatedAt": "2026-12-13T17:39:14Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-13T04:05:58Z",
@@ -176844,13 +176844,14 @@
       "homeScore": 3,
       "awayScore": 2,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-13T13:15:11Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-13T17:37:38.925280+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-13T13:15:11Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T13:07:14Z",
       "lastDirecteAt": "2026-12-13T14:09:40Z",
-      "actaState": "pending"
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-13T17:37:38.925280+00:00"
     },
     {
       "iso": "2026-12-13",
@@ -177007,13 +177008,14 @@
       "homeScore": 6,
       "awayScore": 3,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-13T13:20:54Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-13T17:37:13.028881+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-13T13:20:54Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T13:15:11Z",
       "lastDirecteAt": "2026-12-13T14:09:40Z",
-      "actaState": "pending"
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-13T17:37:13.028881+00:00"
     },
     {
       "iso": "2026-12-13",
@@ -177886,13 +177888,14 @@
       "homeScore": 4,
       "awayScore": 2,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-13T15:26:35Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-13T17:36:37.770243+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-13T15:26:35Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T15:19:51Z",
       "lastDirecteAt": "2026-12-13T15:26:35Z",
-      "actaState": "pending"
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-13T17:36:37.770243+00:00"
     },
     {
       "iso": "2026-12-13",
@@ -178276,13 +178279,14 @@
       "homeScore": 1,
       "awayScore": 2,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-13T15:57:28Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-13T17:36:10.891841+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-13T15:57:28Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T15:52:31Z",
       "lastDirecteAt": "2026-12-13T15:57:28Z",
-      "actaState": "pending"
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-13T17:36:10.891841+00:00"
     },
     {
       "iso": "2026-12-13",
@@ -179165,20 +179169,22 @@
       "venue": "PAVELLÓ FRANCESC CASSART",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "147668",
+      "leagueId": "4778",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4778&vista=calendar&partido=147668",
       "status": "FINAL",
       "round": "",
       "homeScore": 0,
       "awayScore": 8,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-13T17:34:38Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-13T17:34:06.272959+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-13T17:34:38Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T17:27:53Z",
-      "lastDirecteAt": "2026-12-13T17:34:38Z"
+      "lastDirecteAt": "2026-12-13T17:34:38Z",
+      "actaCheckedAt": "2026-12-13T17:34:06.272959+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-12-13",
@@ -179289,20 +179295,22 @@
       "venue": "PISTA TORRELLES",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "157247",
+      "leagueId": "4803",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4803&vista=calendar&partido=157247",
       "status": "FINAL",
       "round": "",
       "homeScore": 0,
       "awayScore": 5,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-13T17:34:38Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-13T17:35:34.726943+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-13T17:34:38Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T17:27:53Z",
-      "lastDirecteAt": "2026-12-13T17:34:38Z"
+      "lastDirecteAt": "2026-12-13T17:34:38Z",
+      "actaCheckedAt": "2026-12-13T17:35:34.726943+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-12-13",
@@ -179363,20 +179371,22 @@
       "venue": "PAVELLÓ MUNICIPAL MOLLERUSSA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "158024",
+      "leagueId": "4787",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4787&vista=calendar&partido=158024",
       "status": "FINAL",
       "round": "",
       "homeScore": 2,
       "awayScore": 17,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-13T17:34:38Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-13T17:35:08.577310+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-13T17:34:38Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T17:27:53Z",
-      "lastDirecteAt": "2026-12-13T17:34:38Z"
+      "lastDirecteAt": "2026-12-13T17:34:38Z",
+      "actaCheckedAt": "2026-12-13T17:35:08.577310+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-12-13",
@@ -179559,17 +179569,19 @@
       "venue": "PAVELLÓ MUNICIPAL D ESPORTS ANTONI ROURE",
       "homeLogo": "",
       "awayLogo": "",
-      "leagueId": "",
-      "matchId": "",
-      "actaUrl": "",
+      "leagueId": "4787",
+      "matchId": "157935",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4787&vista=calendar&partido=157935",
       "status": "FINAL",
       "lastAgendaAt": "2026-11-28T09:35:02Z",
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
       "finalDetectedAt": "2026-12-13T17:27:53Z",
-      "scoreSource": "En directe",
-      "scoreUpdatedAt": "2026-12-13T17:34:38Z",
+      "scoreSource": "FECAPA:acta_oficial",
+      "scoreUpdatedAt": "2026-12-13T17:34:33.085081+00:00",
       "directeUpdatedAt": "2026-12-13T17:34:38Z",
-      "lastDirecteAt": "2026-12-13T17:34:38Z"
+      "lastDirecteAt": "2026-12-13T17:34:38Z",
+      "actaCheckedAt": "2026-12-13T17:34:33.085081+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-12-13",
@@ -291299,8 +291311,8 @@
   "stats": {
     "total": 12252,
     "withScores": 7289,
-    "withActaLinks": 7181,
-    "verifiedActes": 6895
+    "withActaLinks": 7185,
+    "verifiedActes": 6903
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
