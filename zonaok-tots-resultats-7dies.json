@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-13T16:57:00Z",
+  "publishedAt": "2026-12-13T16:59:41Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "resultats-7dies",
   "agendaCount": 12252,
@@ -13802,7 +13802,7 @@
       "finalDetectedAt": "2026-12-13T12:40:52Z",
       "lastDirecteAt": "2026-12-13T13:07:14Z",
       "actaState": "available",
-      "actaCheckedAt": "2026-12-13T13:35:53.980535+00:00"
+      "actaCheckedAt": "2026-12-13T16:51:42.153013+00:00"
     },
     {
       "iso": "2026-12-13",
@@ -13828,7 +13828,7 @@
       "finalDetectedAt": "2026-12-13T12:50:38Z",
       "lastDirecteAt": "2026-12-13T13:20:54Z",
       "actaState": "available",
-      "actaCheckedAt": "2026-12-13T13:37:15.079663+00:00"
+      "actaCheckedAt": "2026-12-13T16:53:06.450848+00:00"
     },
     {
       "iso": "2026-12-13",
@@ -14247,7 +14247,7 @@
       },
       "finalDetectedAt": "2026-12-13T13:07:14Z",
       "lastDirecteAt": "2026-12-13T13:15:11Z",
-      "actaCheckedAt": "2026-12-13T13:35:18.952527+00:00",
+      "actaCheckedAt": "2026-12-13T16:51:05.291481+00:00",
       "actaState": "available"
     },
     {
@@ -14273,7 +14273,7 @@
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T13:15:11Z",
       "lastDirecteAt": "2026-12-13T13:20:54Z",
-      "actaCheckedAt": "2026-12-13T13:36:39.924525+00:00",
+      "actaCheckedAt": "2026-12-13T16:52:29.946134+00:00",
       "actaState": "available"
     },
     {
@@ -16689,16 +16689,16 @@
       "venue": "CLUB ESPORTIU NOIA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "151284",
+      "leagueId": "4782",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=calendar&partido=151284",
       "status": "FINAL",
       "round": "",
       "homeScore": 4,
       "awayScore": 2,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-13T16:50:59Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-13T16:53:52.869243+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-13T16:50:59Z",
       "lastAgendaAt": "2026-12-05T07:32:05Z",
       "agendaScheduleChange": {
@@ -16708,7 +16708,9 @@
         "proof": "unique-season-pair"
       },
       "finalDetectedAt": "2026-12-13T16:43:09Z",
-      "lastDirecteAt": "2026-12-13T16:50:59Z"
+      "lastDirecteAt": "2026-12-13T16:50:59Z",
+      "actaCheckedAt": "2026-12-13T16:53:52.869243+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-12-13",
@@ -16800,9 +16802,9 @@
       "venue": "PAVELLO PALAU PLEGAMANS",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "159452",
+      "leagueId": "4802",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4802&vista=calendar&partido=159452",
       "status": "FINAL",
       "round": "",
       "homeScore": 1,
@@ -16824,9 +16826,9 @@
       "venue": "PAVELLO MOLLET",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "159460",
+      "leagueId": "4802",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4802&vista=calendar&partido=159460",
       "status": "FINAL",
       "round": "",
       "homeScore": 4,
@@ -17006,20 +17008,22 @@
       "venue": "PAVELLÓ CAN BADELL",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "149862",
+      "leagueId": "4787",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4787&vista=calendar&partido=149862",
       "status": "FINAL",
       "round": "",
       "homeScore": 21,
       "awayScore": 1,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-13T16:50:59Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-13T16:54:29.203053+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-13T16:50:59Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T16:43:09Z",
-      "lastDirecteAt": "2026-12-13T16:50:59Z"
+      "lastDirecteAt": "2026-12-13T16:50:59Z",
+      "actaCheckedAt": "2026-12-13T16:54:29.203053+00:00",
+      "actaState": "available"
     },
     {
       "iso": "2026-12-13",
