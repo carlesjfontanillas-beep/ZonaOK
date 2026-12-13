@@ -134,7 +134,7 @@ async def run_matches(master,state,plan,deadline,report,workers=1):
                         else:
                             try:
                                 verify_master(candidate)
-                                replace_verified_match(master,candidate,l,m)
+                                replace_verified_match(master,candidate,l,m,validate_full=False)
                             except ValueError:
                                 error="verified_snapshot_conflict"
                     previous=state.get(key,{})
@@ -168,6 +168,8 @@ async def run_matches(master,state,plan,deadline,report,workers=1):
 
         finally:
             await ctx.close();await browser.close()
+    # Fail closed before returning the batch to any persistence caller.
+    verify_master(master)
 
 async def run_rosters(master,state,plan,deadline,report):
     args=SimpleNamespace(seed=[],only_seed=False,season="41",max_teams=None,inspect_profiles=False,profiles_per_team=1)
