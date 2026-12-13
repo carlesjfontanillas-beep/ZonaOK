@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-13T13:07:16Z",
+  "generatedAt": "2026-12-13T13:15:12Z",
   "source": "FECAPA-PLAYWRIGHT",
   "fixtures": [
     {
@@ -63400,6 +63400,15 @@
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4814&vista=calendar&partido=156050"
     },
     {
+      "league": "4823",
+      "id": "161685",
+      "iso": "2026-12-13",
+      "time": "12:00",
+      "home": "CLUB PATÍ BREDA",
+      "away": "GEIEG",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4823&vista=calendar&partido=161685"
+    },
+    {
       "league": "4774",
       "id": "146415",
       "iso": "2026-12-13",
@@ -63416,6 +63425,15 @@
       "home": "TRANSLOP ALCAÑIZ CLUB PATIN",
       "away": "CAMBRILS CH",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=5082&vista=calendar&partido=164788"
+    },
+    {
+      "league": "4787",
+      "id": "149861",
+      "iso": "2026-12-13",
+      "time": "12:15",
+      "home": "FENIE ENERGIA CERDANYOLA CCH D",
+      "away": "AUTO VIGATANA PATÍ VIC C",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4787&vista=calendar&partido=149861"
     }
   ]
 }

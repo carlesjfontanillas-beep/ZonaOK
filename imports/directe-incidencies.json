@@ -1,9 +1,9 @@
 {
   "new": 0,
-  "updated": 14,
+  "updated": 20,
   "unmatched": 1,
   "ambiguousOrInvalid": 0,
-  "unchanged": 73,
+  "unchanged": 42,
   "unmatchedDetails": [
     {
       "reason": "no_unique_fixture",
@@ -13,8 +13,8 @@
         "competition": "OK LIGA MASCULINA",
         "home": "LLO",
         "away": "IHC",
-        "homeScore": 0,
-        "awayScore": 0,
+        "homeScore": 1,
+        "awayScore": 1,
         "homeLogo": "",
         "awayLogo": "",
         "leagueId": "",
@@ -259,19 +259,8 @@
       ]
     }
   ],
-  "stateRegistered": 1,
-  "stateRegistrationDetails": [
-    {
-      "iso": "2026-12-13",
-      "time": "12:00",
-      "competition": "OK LIGA PLATA SUR",
-      "home": "ESP",
-      "away": "CHP",
-      "homeScore": 4,
-      "awayScore": 8,
-      "identityPending": []
-    }
-  ],
-  "legacyActes": 7046,
-  "resultsLast7Days": 553
+  "stateRegistered": 0,
+  "stateRegistrationDetails": [],
+  "legacyActes": 7048,
+  "resultsLast7Days": 559
 }
