@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-13T16:07:08Z",
+  "generatedAt": "2026-12-13T16:17:07Z",
   "source": "FECAPA-PLAYWRIGHT",
   "fixtures": [
     {
@@ -64147,6 +64147,24 @@
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153669"
     },
     {
+      "league": "4806",
+      "id": "158719",
+      "iso": "2026-12-13",
+      "time": "15:00",
+      "home": "CE ARENYS DE MUNT",
+      "away": "INNOAESTHETICS HC SANT JUST A",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4806&vista=calendar&partido=158719"
+    },
+    {
+      "league": "4806",
+      "id": "158720",
+      "iso": "2026-12-13",
+      "time": "15:00",
+      "home": "OXFORD HC SALT",
+      "away": "CH MATARÓ",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4806&vista=calendar&partido=158720"
+    },
+    {
       "league": "4785",
       "id": "150574",
       "iso": "2026-12-13",
@@ -64163,6 +64181,33 @@
       "home": "CH LLORET CAFÈS CORNELLÀ",
       "away": "VIATGES ADÒNIA CASSANENC",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar&partido=150697"
+    },
+    {
+      "league": "4789",
+      "id": "153111",
+      "iso": "2026-12-13",
+      "time": "15:15",
+      "home": "INNOAESTHETICS HC SANT JUST A",
+      "away": "CP RIUDEBITLLES A",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=153111"
+    },
+    {
+      "league": "4789",
+      "id": "152966",
+      "iso": "2026-12-13",
+      "time": "15:15",
+      "home": "CLUB PATÍ VOLTREGÀ D",
+      "away": "CE ARENYS DE MUNT C",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=152966"
+    },
+    {
+      "league": "4789",
+      "id": "152628",
+      "iso": "2026-12-13",
+      "time": "15:15",
+      "home": "CLUB PATÍ RODA A",
+      "away": "CP SANT CELONI B",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=152628"
     }
   ]
 }
