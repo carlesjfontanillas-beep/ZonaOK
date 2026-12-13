@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-13T11:17:22Z",
+  "generatedAt": "2026-12-13T11:22:11Z",
   "source": "FECAPA-PLAYWRIGHT",
   "fixtures": [
     {
@@ -62518,6 +62518,24 @@
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4824&vista=calendar&partido=162753"
     },
     {
+      "league": "4812",
+      "id": "155730",
+      "iso": "2026-12-13",
+      "time": "10:00",
+      "home": "INNOAESTHETICS HC SANT JUST D",
+      "away": "CP SUBUR SITGES B",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4812&vista=calendar&partido=155730"
+    },
+    {
+      "league": "4812",
+      "id": "155786",
+      "iso": "2026-12-13",
+      "time": "10:00",
+      "home": "CLUB HOQUEI SANTA PERPÈTUA C",
+      "away": "CHP SANT FELIU A",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4812&vista=calendar&partido=155786"
+    },
+    {
       "league": "4815",
       "id": "156622",
       "iso": "2026-12-13",
@@ -62588,6 +62606,15 @@
       "home": "REUS DEPORTIU A A",
       "away": "CLUB PATI CALAFELL A",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4819&vista=calendar&partido=161293"
+    },
+    {
+      "league": "4785",
+      "id": "150694",
+      "iso": "2026-12-13",
+      "time": "10:15",
+      "home": "CH OLOT B",
+      "away": "CH MATARÓ B",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar&partido=150694"
     }
   ]
 }
