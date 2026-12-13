@@ -214,7 +214,7 @@ def merge_verified(master,candidate):
         master["matchAppearances"][key]=merged
 
 
-def replace_verified_match(master,candidate,league,match):
+def replace_verified_match(master,candidate,league,match,*,validate_full=True):
     """Atomically replace a complete, uniquely matched FECAPA acta.
 
     A partial capture must never remove or overwrite existing appearances.
@@ -249,7 +249,10 @@ def replace_verified_match(master,candidate,league,match):
     for pid in set(new_players)-referenced:
         del new_players[pid]
     replacement={**master,"players":new_players,"matchAppearances":new_appearances}
-    verify_master(replacement)
+    # Batch callers validate each candidate and the full master before saving.
+    # Standalone callers retain atomic full validation by default.
+    if validate_full:
+        verify_master(replacement)
     master["players"]=new_players
     master["matchAppearances"]=new_appearances
 
