@@ -6,33 +6,33 @@
   "windowLeagueChecks": {
     "4779": "2026-12-12T21:56:18Z",
     "4790": "2026-12-12T19:43:26Z",
-    "4789": "2026-12-12T18:26:42Z",
-    "4814": "2026-12-12T17:44:30Z",
+    "4789": "2026-12-13T12:30:43Z",
+    "4814": "2026-12-13T12:30:25Z",
     "4787": "2026-12-12T19:30:41Z",
     "4781": "2026-12-12T20:42:41Z",
     "4815": "2026-12-13T12:04:07Z",
     "4785": "2026-12-12T19:50:58Z",
     "4782": "2026-12-12T22:50:00Z",
     "4786": "2026-12-12T20:56:40Z",
-    "4807": "2026-12-12T17:15:46Z",
+    "4807": "2026-12-13T12:30:19Z",
     "4784": "2026-12-12T20:15:02Z",
     "4802": "2026-12-12T19:36:50Z",
-    "4803": "2026-12-12T18:25:50Z",
+    "4803": "2026-12-13T12:30:30Z",
     "5082": "2026-12-13T12:03:40Z",
     "4774": "2026-12-13T01:02:34Z",
     "4776": "2026-12-12T21:23:38Z",
     "4788": "2026-12-02T22:02:31Z",
     "4793": "2026-12-13T12:04:02Z",
-    "4805": "2026-12-12T18:26:26Z",
+    "4805": "2026-12-13T12:30:35Z",
     "5045": "2026-12-11T22:35:09Z",
     "4783": "2026-12-12T18:35:07Z",
     "4778": "2026-12-12T18:26:07Z",
     "4791": "2026-12-12T17:44:35Z",
     "4792": "2026-12-13T12:03:49Z",
     "4794": "2026-12-12T19:29:54Z",
-    "4804": "2026-12-12T18:52:54Z",
+    "4804": "2026-12-13T12:30:54Z",
     "4806": "2026-12-12T19:08:46Z",
-    "4810": "2026-12-12T18:52:49Z",
+    "4810": "2026-12-13T12:30:49Z",
     "4775": "2026-12-13T01:02:39Z",
     "4780": "2026-12-12T18:53:05Z",
     "4808": "2026-12-12T18:25:38Z",
@@ -44,7 +44,7 @@
     "4811": "2026-12-13T01:02:28Z",
     "4818": "2026-12-13T12:03:53Z",
     "4821": "2026-12-13T12:03:44Z",
-    "4825": "2026-12-12T17:15:41Z",
+    "4825": "2026-12-13T12:30:14Z",
     "4820": "2026-12-12T15:42:40Z",
     "4834": "2026-12-12T12:03:35Z",
     "4824": "2026-12-13T09:22:57Z",
@@ -72,18 +72,18 @@
       },
       "total": 724,
       "catalogTotal": 12248,
-      "identified": 437,
-      "actaRequired": 495,
+      "identified": 459,
+      "actaRequired": 503,
       "nationalScoreOnly": 17,
       "nationalWithScore": 17,
       "nationalMissingScore": 0,
-      "allWindowMissingScores": 211,
-      "missingHistoricalIDs": 58,
+      "allWindowMissingScores": 203,
+      "missingHistoricalIDs": 44,
       "missingHistoricalScores": 0,
-      "historical": 495,
-      "verified": 381,
-      "historicalUnverified": 114,
-      "pendingWithID": 56
+      "historical": 503,
+      "verified": 387,
+      "historicalUnverified": 116,
+      "pendingWithID": 72
     },
     "after": {
       "window": {
@@ -92,122 +92,99 @@
       },
       "total": 724,
       "catalogTotal": 12248,
-      "identified": 450,
-      "actaRequired": 495,
+      "identified": 479,
+      "actaRequired": 503,
       "nationalScoreOnly": 17,
       "nationalWithScore": 17,
       "nationalMissingScore": 0,
-      "allWindowMissingScores": 211,
-      "missingHistoricalIDs": 45,
+      "allWindowMissingScores": 203,
+      "missingHistoricalIDs": 24,
       "missingHistoricalScores": 0,
-      "historical": 495,
-      "verified": 381,
-      "historicalUnverified": 114,
-      "pendingWithID": 69
+      "historical": 503,
+      "verified": 387,
+      "historicalUnverified": 116,
+      "pendingWithID": 92
     },
     "legacyIDs": 0,
-    "calendarIDs": 13,
+    "calendarIDs": 20,
     "checks": [
       {
-        "league": "5082",
+        "league": "4825",
+        "ids": 1,
+        "status": "partial-identifiers",
+        "accepted": 63
+      },
+      {
+        "league": "4807",
+        "ids": 1,
+        "status": "partial-identifiers",
+        "accepted": 128
+      },
+      {
+        "league": "4814",
+        "ids": 6,
+        "status": "partial-identifiers",
+        "accepted": 249
+      },
+      {
+        "league": "4803",
+        "ids": 2,
+        "status": "partial-identifiers",
+        "accepted": 85
+      },
+      {
+        "league": "4805",
+        "ids": 1,
+        "status": "partial-identifiers",
+        "accepted": 95
+      },
+      {
+        "league": "4789",
+        "ids": 5,
+        "status": "partial-identifiers",
+        "accepted": 432
+      },
+      {
+        "league": "4810",
         "ids": 3,
         "status": "partial-identifiers",
-        "accepted": 21
+        "accepted": 239
       },
       {
-        "league": "4821",
+        "league": "4804",
         "ids": 1,
-        "status": "partial-identifiers",
-        "accepted": 52
-      },
-      {
-        "league": "4792",
-        "ids": 2,
-        "status": "partial-identifiers",
-        "accepted": 58
-      },
-      {
-        "league": "4818",
-        "ids": 2,
-        "status": "partial-identifiers",
-        "accepted": 82
-      },
-      {
-        "league": "4812",
-        "ids": 1,
-        "status": "partial-identifiers",
-        "accepted": 96
-      },
-      {
-        "league": "4793",
-        "ids": 1,
-        "status": "partial-identifiers",
-        "accepted": 96
-      },
-      {
-        "league": "4815",
-        "ids": 1,
-        "status": "partial-identifiers",
-        "accepted": 120
-      },
-      {
-        "league": "4823",
-        "ids": 2,
         "status": "partial-identifiers",
         "accepted": 96
       }
     ],
     "untriedLeagues": 0,
-    "territorialDiscovery": {
-      "TARRAGONA": {
-        "status": "control_unavailable"
-      },
-      "LLEIDA": {
-        "status": "control_unavailable"
-      },
-      "BARCELONA": {
-        "status": "control_unavailable"
-      },
-      "GIRONA": {
-        "status": "control_unavailable"
-      }
-    },
     "selectedLeagues": [
-      "5082",
-      "4821",
-      "4792",
-      "4818",
-      "4812",
-      "4793",
-      "4815",
-      "4823"
+      "4825",
+      "4807",
+      "4814",
+      "4803",
+      "4805",
+      "4789",
+      "4810",
+      "4804"
     ],
     "priorityLeagues": {
-      "4814": 5,
-      "4782": 3,
-      "5082": 3,
-      "4823": 2,
+      "4814": 6,
       "4804": 1,
-      "4789": 5,
-      "4802": 2,
-      "4792": 2,
-      "4786": 3,
+      "4786": 4,
       "4784": 6,
-      "4825": 2,
-      "4818": 2,
-      "4790": 2,
-      "4812": 1,
+      "4789": 5,
+      "4790": 4,
       "4810": 3,
       "4811": 2,
-      "5027": 1,
       "4807": 1,
       "4805": 1,
+      "4802": 2,
       "4803": 2,
-      "4793": 1,
-      "4787": 4,
       "4785": 2,
-      "4815": 1,
-      "4821": 1
+      "4787": 1,
+      "4782": 3,
+      "4825": 1
     },
     "unresolvedWithoutLeague": 0,
     "territorialCandidates": 1
@@ -241,7 +218,11 @@
     "4814|156544": 1,
     "4784|151509": 1,
     "4787|149952": 1,
-    "4810|154541": 1
+    "4810|154541": 1,
+    "4789|152742": 1,
+    "4813|158140": 1,
+    "4790|149129": 1,
+    "4813|158196": 1
   },
   "windowActAttempts": {
     "4789|152510": "2026-11-28T12:49:37.624649+00:00",
@@ -1184,10 +1165,10 @@
     "4784|151509": "2026-12-13T12:05:25.683888+00:00",
     "4787|149952": "2026-12-13T12:05:55.071546+00:00",
     "4810|154541": "2026-12-13T12:06:14.899890+00:00",
-    "4789|152742": "2026-12-12T10:49:20.763293+00:00",
-    "4813|158140": "2026-12-12T10:49:20.773707+00:00",
-    "4790|149129": "2026-12-12T10:49:29.375655+00:00",
-    "4813|158196": "2026-12-12T10:49:29.387204+00:00",
+    "4789|152742": "2026-12-13T12:31:58.850108+00:00",
+    "4813|158140": "2026-12-13T12:32:24.405477+00:00",
+    "4790|149129": "2026-12-13T12:32:59.321125+00:00",
+    "4813|158196": "2026-12-13T12:33:24.746671+00:00",
     "4814|156298": "2026-12-12T10:56:07.027968+00:00",
     "4815|156678": "2026-12-12T11:12:46.283827+00:00",
     "4818|161393": "2026-12-12T11:12:46.297438+00:00",
@@ -1464,7 +1445,11 @@
     "4786|151902": "2026-12-13T12:07:33.521086+00:00",
     "4786|152350": "2026-12-13T12:07:53.970995+00:00",
     "4786|152405": "2026-12-13T12:08:22.972924+00:00",
-    "4789|152574": "2026-12-13T12:08:43.632476+00:00"
+    "4789|152574": "2026-12-13T12:08:43.632476+00:00",
+    "4782|151062": "2026-12-13T12:34:00.219411+00:00",
+    "4782|151287": "2026-12-13T12:34:26.533231+00:00",
+    "4787|149857": "2026-12-13T12:35:01.286560+00:00",
+    "4787|150040": "2026-12-13T12:35:27.032266+00:00"
   },
   "matchDiagnostics": {
     "4789|152510": {
@@ -9930,7 +9915,7 @@
     "4789|152742": {
       "status": "verified",
       "reason": null,
-      "checkedAt": "2026-12-12T10:49:20.763293+00:00",
+      "checkedAt": "2026-12-13T12:31:58.850108+00:00",
       "staffSides": {
         "home": 2,
         "away": 2
@@ -9939,7 +9924,7 @@
     "4813|158140": {
       "status": "verified",
       "reason": null,
-      "checkedAt": "2026-12-12T10:49:20.773707+00:00",
+      "checkedAt": "2026-12-13T12:32:24.405477+00:00",
       "staffSides": {
         "home": 2,
         "away": 3
@@ -9948,7 +9933,7 @@
     "4790|149129": {
       "status": "verified",
       "reason": null,
-      "checkedAt": "2026-12-12T10:49:29.375655+00:00",
+      "checkedAt": "2026-12-13T12:32:59.321125+00:00",
       "staffSides": {
         "home": 2,
         "away": 3
@@ -9957,7 +9942,7 @@
     "4813|158196": {
       "status": "verified",
       "reason": null,
-      "checkedAt": "2026-12-12T10:49:29.387204+00:00",
+      "checkedAt": "2026-12-13T12:33:24.746671+00:00",
       "staffSides": {
         "home": 2,
         "away": 2
@@ -12455,6 +12440,42 @@
         "home": 2,
         "away": 2
       }
+    },
+    "4782|151062": {
+      "status": "verified",
+      "reason": null,
+      "checkedAt": "2026-12-13T12:34:00.219411+00:00",
+      "staffSides": {
+        "home": 3,
+        "away": 2
+      }
+    },
+    "4782|151287": {
+      "status": "verified",
+      "reason": null,
+      "checkedAt": "2026-12-13T12:34:26.533231+00:00",
+      "staffSides": {
+        "home": 2,
+        "away": 3
+      }
+    },
+    "4787|149857": {
+      "status": "verified",
+      "reason": null,
+      "checkedAt": "2026-12-13T12:35:01.286560+00:00",
+      "staffSides": {
+        "home": 2,
+        "away": 2
+      }
+    },
+    "4787|150040": {
+      "status": "verified",
+      "reason": null,
+      "checkedAt": "2026-12-13T12:35:27.032266+00:00",
+      "staffSides": {
+        "home": 2,
+        "away": 2
+      }
     }
   },
   "lastActs": {
@@ -12466,18 +12487,18 @@
       },
       "total": 724,
       "catalogTotal": 12248,
-      "identified": 450,
-      "actaRequired": 495,
+      "identified": 479,
+      "actaRequired": 503,
       "nationalScoreOnly": 17,
       "nationalWithScore": 17,
       "nationalMissingScore": 0,
-      "allWindowMissingScores": 211,
-      "missingHistoricalIDs": 45,
+      "allWindowMissingScores": 203,
+      "missingHistoricalIDs": 24,
       "missingHistoricalScores": 0,
-      "historical": 495,
-      "verified": 381,
-      "historicalUnverified": 114,
-      "pendingWithID": 69
+      "historical": 503,
+      "verified": 387,
+      "historicalUnverified": 116,
+      "pendingWithID": 92
     },
     "after": {
       "window": {
@@ -12486,111 +12507,93 @@
       },
       "total": 724,
       "catalogTotal": 12248,
-      "identified": 450,
-      "actaRequired": 495,
+      "identified": 479,
+      "actaRequired": 503,
       "nationalScoreOnly": 17,
       "nationalWithScore": 17,
       "nationalMissingScore": 0,
-      "allWindowMissingScores": 211,
-      "missingHistoricalIDs": 45,
+      "allWindowMissingScores": 203,
+      "missingHistoricalIDs": 24,
       "missingHistoricalScores": 0,
-      "historical": 495,
-      "verified": 387,
-      "historicalUnverified": 108,
-      "pendingWithID": 63
+      "historical": 503,
+      "verified": 391,
+      "historicalUnverified": 112,
+      "pendingWithID": 88
     },
     "selected": 40,
-    "attempted": 10,
-    "verified": 10,
+    "attempted": 8,
+    "verified": 8,
     "pending": 0,
     "reasons": {},
     "reusedVerified": 0,
     "matchDiagnostics": {
-      "4814|156544": {
+      "4789|152742": {
         "status": "verified",
         "reason": null,
-        "checkedAt": "2026-12-13T12:05:05.177781+00:00",
+        "checkedAt": "2026-12-13T12:31:58.850108+00:00",
         "staffSides": {
           "home": 2,
           "away": 2
         }
       },
-      "4784|151509": {
+      "4813|158140": {
         "status": "verified",
         "reason": null,
-        "checkedAt": "2026-12-13T12:05:25.683888+00:00",
+        "checkedAt": "2026-12-13T12:32:24.405477+00:00",
         "staffSides": {
           "home": 2,
           "away": 3
         }
       },
-      "4787|149952": {
+      "4790|149129": {
         "status": "verified",
         "reason": null,
-        "checkedAt": "2026-12-13T12:05:55.071546+00:00",
+        "checkedAt": "2026-12-13T12:32:59.321125+00:00",
+        "staffSides": {
+          "home": 2,
+          "away": 3
+        }
+      },
+      "4813|158196": {
+        "status": "verified",
+        "reason": null,
+        "checkedAt": "2026-12-13T12:33:24.746671+00:00",
+        "staffSides": {
+          "home": 2,
+          "away": 2
+        }
+      },
+      "4782|151062": {
+        "status": "verified",
+        "reason": null,
+        "checkedAt": "2026-12-13T12:34:00.219411+00:00",
         "staffSides": {
           "home": 3,
-          "away": 3
+          "away": 2
         }
       },
-      "4810|154541": {
+      "4782|151287": {
         "status": "verified",
         "reason": null,
-        "checkedAt": "2026-12-13T12:06:14.899890+00:00",
+        "checkedAt": "2026-12-13T12:34:26.533231+00:00",
         "staffSides": {
           "home": 2,
           "away": 3
         }
       },
-      "4815|156621": {
+      "4787|149857": {
         "status": "verified",
         "reason": null,
-        "checkedAt": "2026-12-13T12:06:43.545669+00:00",
+        "checkedAt": "2026-12-13T12:35:01.286560+00:00",
         "staffSides": {
           "home": 2,
           "away": 2
         }
       },
-      "4785|150694": {
+      "4787|150040": {
         "status": "verified",
         "reason": null,
-        "checkedAt": "2026-12-13T12:07:03.975462+00:00",
-        "staffSides": {
-          "home": 2,
-          "away": 2
-        }
-      },
-      "4786|151902": {
-        "status": "verified",
-        "reason": null,
-        "checkedAt": "2026-12-13T12:07:33.521086+00:00",
-        "staffSides": {
-          "home": 2,
-          "away": 3
-        }
-      },
-      "4786|152350": {
-        "status": "verified",
-        "reason": null,
-        "checkedAt": "2026-12-13T12:07:53.970995+00:00",
-        "staffSides": {
-          "home": 2,
-          "away": 2
-        }
-      },
-      "4786|152405": {
-        "status": "verified",
-        "reason": null,
-        "checkedAt": "2026-12-13T12:08:22.972924+00:00",
-        "staffSides": {
-          "home": 3,
-          "away": 3
-        }
-      },
-      "4789|152574": {
-        "status": "verified",
-        "reason": null,
-        "checkedAt": "2026-12-13T12:08:43.632476+00:00",
+        "checkedAt": "2026-12-13T12:35:27.032266+00:00",
         "staffSides": {
           "home": 2,
           "away": 2
@@ -12598,45 +12601,37 @@
       }
     },
     "freshOfficialScores": {
-      "4814|156544": [
+      "4789|152742": [
         0,
-        4
-      ],
-      "4784|151509": [
-        8,
-        4
-      ],
-      "4787|149952": [
-        7,
-        1
-      ],
-      "4810|154541": [
-        4,
-        12
-      ],
-      "4815|156621": [
-        4,
-        1
-      ],
-      "4785|150694": [
-        3,
         2
       ],
-      "4786|151902": [
+      "4813|158140": [
+        4,
+        2
+      ],
+      "4790|149129": [
+        5,
+        15
+      ],
+      "4813|158196": [
+        4,
+        1
+      ],
+      "4782|151062": [
         2,
+        15
+      ],
+      "4782|151287": [
+        3,
         1
       ],
-      "4786|152350": [
-        0,
-        6
+      "4787|149857": [
+        5,
+        0
       ],
-      "4786|152405": [
-        1,
-        2
-      ],
-      "4789|152574": [
-        4,
-        2
+      "4787|150040": [
+        10,
+        0
       ]
     },
     "deferredSourceActs": [
@@ -12647,74 +12642,61 @@
       "4791|159295",
       "4781|154034"
     ],
-    "scoreCorrections": [
-      {
-        "match": "4786|151902",
-        "previous": [
-          0,
-          1
-        ],
-        "official": [
-          2,
-          1
-        ]
-      }
-    ],
-    "remainingEligible": 63,
+    "remainingEligible": 88,
     "coverage": {
-      "verifiedWithAllTrackedFields": 387,
+      "verifiedWithAllTrackedFields": 391,
       "verifiedWithGaps": 0,
       "playerFields": {
         "Núm.": {
-          "present": 5755,
+          "present": 5816,
           "missing": 0
         },
         "P": {
-          "present": 5755,
+          "present": 5816,
           "missing": 0
         },
         "C": {
-          "present": 5755,
+          "present": 5816,
           "missing": 0
         },
         "5i": {
-          "present": 5755,
+          "present": 5816,
           "missing": 0
         },
         "G": {
-          "present": 5755,
+          "present": 5816,
           "missing": 0
         },
         "As": {
-          "present": 5755,
+          "present": 5816,
           "missing": 0
         },
         "PEN": {
-          "present": 5755,
+          "present": 5816,
           "missing": 0
         },
         "FD": {
-          "present": 5755,
+          "present": 5816,
           "missing": 0
         },
         "F→": {
-          "present": 5755,
+          "present": 5816,
           "missing": 0
         },
         "F←": {
-          "present": 5755,
+          "present": 5816,
           "missing": 0
         },
         "TA": {
-          "present": 5755,
+          "present": 5816,
           "missing": 0
         },
         "TB": {
-          "present": 5755,
+          "present": 5816,
           "missing": 0
         },
         "TR": {
-          "present": 5755,
+          "present": 5816,
           "missing": 0
         }
       },
@@ -12728,7 +12710,7 @@
       "unconfirmedGapsByMatch": {}
     },
     "remainingAudit": 0,
-    "pendingCompleteActs": 63,
+    "pendingCompleteActs": 88,
     "pendingByMatch": {
       "4776|146912": {
         "iso": "2026-12-06",
@@ -12838,12 +12820,72 @@
           }
         }
       },
+      "4787|158022": {
+        "iso": "2026-12-13",
+        "competition": "INFANTIL PLATA 7",
+        "home": "CEH OLÍMPIC REUS D",
+        "away": "CLUB ESPORTIU OLESA PATI B",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4787&vista=calendar&partido=158022",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
+      "4789|152519": {
+        "iso": "2026-12-13",
+        "competition": "ALEVÍ OR 2",
+        "home": "HOQUEI MOLLERUSSA-TÀRREGA A",
+        "away": "JOIERIA MONER SANT RAMON A",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=152519",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
+      "4789|152575": {
+        "iso": "2026-12-13",
+        "competition": "ALEVÍ OR 3",
+        "home": "UEH BARBERÀ A",
+        "away": "CE NOIA FREIXENET A",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=152575",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
       "4789|152629": {
         "iso": "2026-12-13",
         "competition": "ALEVÍ OR 4",
         "home": "CP VILANOVA B",
         "away": "HOQUEI CLARET B",
         "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=152629",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
+      "4789|152685": {
+        "iso": "2026-12-13",
+        "competition": "ALEVÍ OR 5",
+        "home": "CH CALDES RECAM LÀSER A",
+        "away": "HOQUEI CASAL ESPLUGA A",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=152685",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
+      "4789|152796": {
+        "iso": "2026-12-13",
+        "competition": "ALEVÍ OR 7",
+        "home": "CLUB PATI CUBELLES A A",
+        "away": "CE NOIA FREIXENET C",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=152796",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
+      "4789|152852": {
+        "iso": "2026-12-13",
+        "competition": "ALEVÍ OR 8",
+        "home": "CLUB D'ESPORTS VENDRELL",
+        "away": "CLUB HOQUEI VILASSAR",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=152852",
         "verified": false,
         "missingFields": [],
         "lastAttempt": {}
@@ -12865,6 +12907,16 @@
             "away": 0
           }
         }
+      },
+      "4789|153112": {
+        "iso": "2026-12-13",
+        "competition": "ALEVÍ OR 1",
+        "home": "GEIEG A",
+        "away": "GENERALI HC PALAU A",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=153112",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
       },
       "4789|153113": {
         "iso": "2026-12-13",
@@ -13034,12 +13086,62 @@
         "missingFields": [],
         "lastAttempt": {}
       },
+      "4802|159455": {
+        "iso": "2026-12-13",
+        "competition": "FEM 15 OR",
+        "home": "FENIE ENERGIA CERDANYOLA CCH B",
+        "away": "HOQUEI CLUB ALPICAT",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4802&vista=calendar&partido=159455",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
       "4802|159461": {
         "iso": "2026-12-13",
         "competition": "FEM 15 OR",
         "home": "CLUB PATÍ VOLTREGÀ A",
         "away": "OXFORD HC SALT",
         "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4802&vista=calendar&partido=159461",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
+      "4803|157249": {
+        "iso": "2026-12-13",
+        "competition": "FEM 15 PLATA",
+        "home": "CLUB PATI VILAFRANCA AKO",
+        "away": "UNIÓ ESPORTIVA D'HORTA",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4803&vista=calendar&partido=157249",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
+      "4803|157251": {
+        "iso": "2026-12-13",
+        "competition": "FEM 15 PLATA",
+        "home": "CLUB HOQUEI SANTA PERPÈTUA",
+        "away": "CP RIUDOMS",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4803&vista=calendar&partido=157251",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
+      "4804|158511": {
+        "iso": "2026-12-13",
+        "competition": "FEM 13 OR",
+        "home": "MARTINELIA MANLLEU",
+        "away": "FARNERS",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4804&vista=calendar&partido=158511",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
+      "4805|157579": {
+        "iso": "2026-12-13",
+        "competition": "FEM 13 PLATA",
+        "home": "CP CONGRES",
+        "away": "FITONATUR IGUALADA FEMENÍ HCP",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4805&vista=calendar&partido=157579",
         "verified": false,
         "missingFields": [],
         "lastAttempt": {}
@@ -13094,6 +13196,16 @@
         "missingFields": [],
         "lastAttempt": {}
       },
+      "4807|159758": {
+        "iso": "2026-12-13",
+        "competition": "FEM 11 PLATA",
+        "home": "GENERALI HC PALAU B",
+        "away": "CLUB HOQUEI MOLLERUSSA",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4807&vista=calendar&partido=159758",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
       "4808|164863": {
         "iso": "2026-12-13",
         "competition": "MINIFEM 2ª FASE",
@@ -13120,6 +13232,36 @@
         "home": "CH CALDES RECAM LÀSER A",
         "away": "CP RIUDEBITLLES A",
         "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4810&vista=calendar&partido=154374",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
+      "4810|154485": {
+        "iso": "2026-12-13",
+        "competition": "BCN BENJAMÍ OR 3",
+        "home": "CP CORBERA A",
+        "away": "MARTINELIA MANLLEU A",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4810&vista=calendar&partido=154485",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
+      "4810|154596": {
+        "iso": "2026-12-13",
+        "competition": "BCN BENJAMÍ OR 5",
+        "home": "RIBES CP A A",
+        "away": "SANT CELONI",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4810&vista=calendar&partido=154596",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
+      "4810|154647": {
+        "iso": "2026-12-13",
+        "competition": "BCN BENJAMÍ OR 6",
+        "home": "HOQUEI CLUB CASTELLAR A",
+        "away": "JOIERIA MONER SANT RAMON",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4810&vista=calendar&partido=154647",
         "verified": false,
         "missingFields": [],
         "lastAttempt": {}
@@ -13202,12 +13344,72 @@
         "missingFields": [],
         "lastAttempt": {}
       },
+      "4814|156050": {
+        "iso": "2026-12-13",
+        "competition": "BCN PREBENJAMI PLATA 1",
+        "home": "CLUB HOQUEI ARENYS DE MAR B",
+        "away": "CLUB PATÍ VOLTREGÀ B",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4814&vista=calendar&partido=156050",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
+      "4814|156052": {
+        "iso": "2026-12-13",
+        "competition": "BCN PREBENJAMI PLATA 1",
+        "home": "CPI SANT IGNASI B",
+        "away": "HOQUEI CLARET B",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4814&vista=calendar&partido=156052",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
+      "4814|156299": {
+        "iso": "2026-12-13",
+        "competition": "BCN PREBENJAMI PLATA 2",
+        "home": "CP MASQUEFA",
+        "away": "RIBES CP A",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4814&vista=calendar&partido=156299",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
+      "4814|156301": {
+        "iso": "2026-12-13",
+        "competition": "BCN PREBENJAMI PLATA 2",
+        "home": "ROTOTANK BIGUES I RIELLS A",
+        "away": "AUTO VIGATANA PATÍ VIC A",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4814&vista=calendar&partido=156301",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
       "4814|156302": {
         "iso": "2026-12-13",
         "competition": "BCN PREBENJAMI PLATA 2",
         "home": "CLUB HOQUEI ARENYS DE MAR A",
         "away": "CH MATARÓ B",
         "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4814&vista=calendar&partido=156302",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
+      "4814|156407": {
+        "iso": "2026-12-13",
+        "competition": "BCN PREBENJAMI PLATA 3",
+        "home": "HOQUEI PATINS TONA A",
+        "away": "CLUB ESPORTIU OLESA PATI",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4814&vista=calendar&partido=156407",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
+      "4814|156542": {
+        "iso": "2026-12-13",
+        "competition": "BCN PREBENJAMI PLATA 4",
+        "home": "HF SANT JOSEP SANT SADURNÍ D",
+        "away": "CP VILANOVA A",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4814&vista=calendar&partido=156542",
         "verified": false,
         "missingFields": [],
         "lastAttempt": {}
@@ -13382,6 +13584,26 @@
         "missingFields": [],
         "lastAttempt": {}
       },
+      "4825|161888": {
+        "iso": "2026-12-13",
+        "competition": "PREBENJAMÍ PLATA GIRONA",
+        "home": "GIRONA CLUB HOQUEI B",
+        "away": "PÈTALS D’ART FDCASSANENC C",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4825&vista=calendar&partido=161888",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
+      "4825|161892": {
+        "iso": "2026-12-13",
+        "competition": "PREBENJAMÍ PLATA GIRONA",
+        "home": "CLUB PATÍ BREDA",
+        "away": "SHUM GRUES VIÑOLAS C",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4825&vista=calendar&partido=161892",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
       "4834|163494": {
         "iso": "2026-12-13",
         "competition": "PREBENJAMÍ PLATA-BRONZE F1",
@@ -13398,6 +13620,16 @@
         "home": "PONS LLEIDA D",
         "away": "CLUB PATÍ VILA-SANA",
         "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4834&vista=calendar&partido=163495",
+        "verified": false,
+        "missingFields": [],
+        "lastAttempt": {}
+      },
+      "5027|163351": {
+        "iso": "2026-12-13",
+        "competition": "BENJAMÍ LLEIDA F1",
+        "home": "PONS LLEIDA A",
+        "away": "HOQUEI CLUB ALPICAT A",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=5027&vista=calendar&partido=163351",
         "verified": false,
         "missingFields": [],
         "lastAttempt": {}
@@ -13433,57 +13665,8 @@
         "lastAttempt": {}
       }
     },
-    "pendingWithoutID": 45,
+    "pendingWithoutID": 24,
     "pendingWithoutIDDetails": [
-      {
-        "iso": "2026-12-13",
-        "time": "10:00",
-        "competition": "BCN PREBENJAMI PLATA 2",
-        "home": "CP MASQUEFA",
-        "away": "RIBES CP A"
-      },
-      {
-        "iso": "2026-12-13",
-        "time": "10:30",
-        "competition": "BCN PREBENJAMI PLATA 1",
-        "home": "CPI SANT IGNASI B",
-        "away": "HOQUEI CLARET B"
-      },
-      {
-        "iso": "2026-12-13",
-        "time": "10:30",
-        "competition": "JÚNIOR OR 3",
-        "home": "CLUB PATÍ MONJOS",
-        "away": "REUS DEPORTIU A A"
-      },
-      {
-        "iso": "2026-12-13",
-        "time": "10:30",
-        "competition": "JÚNIOR OR 7",
-        "home": "AUTO VIGATANA PATÍ VIC A",
-        "away": "UNIÓ ESPORTIVA D'HORTA B"
-      },
-      {
-        "iso": "2026-12-13",
-        "time": "10:45",
-        "competition": "FEM 13 OR",
-        "home": "MARTINELIA MANLLEU",
-        "away": "FARNERS"
-      },
-      {
-        "iso": "2026-12-13",
-        "time": "11:00",
-        "competition": "ALEVÍ OR 1",
-        "home": "GEIEG A",
-        "away": "GENERALI HC PALAU A"
-      },
-      {
-        "iso": "2026-12-13",
-        "time": "11:00",
-        "competition": "FEM 15 OR",
-        "home": "FENIE ENERGIA CERDANYOLA CCH B",
-        "away": "HOQUEI CLUB ALPICAT"
-      },
       {
         "iso": "2026-12-13",
         "time": "11:00",
@@ -13507,41 +13690,6 @@
       },
       {
         "iso": "2026-12-13",
-        "time": "11:00",
-        "competition": "PREBENJAMÍ PLATA GIRONA",
-        "home": "CLUB PATÍ BREDA",
-        "away": "SHUM GRUES VIÑOLAS C"
-      },
-      {
-        "iso": "2026-12-13",
-        "time": "11:15",
-        "competition": "ALEVÍ OR 3",
-        "home": "UEH BARBERÀ A",
-        "away": "CE NOIA FREIXENET A"
-      },
-      {
-        "iso": "2026-12-13",
-        "time": "11:15",
-        "competition": "ALEVÍ OR 5",
-        "home": "CH CALDES RECAM LÀSER A",
-        "away": "HOQUEI CASAL ESPLUGA A"
-      },
-      {
-        "iso": "2026-12-13",
-        "time": "11:15",
-        "competition": "ALEVÍ OR 7",
-        "home": "CLUB PATI CUBELLES A A",
-        "away": "CE NOIA FREIXENET C"
-      },
-      {
-        "iso": "2026-12-13",
-        "time": "11:15",
-        "competition": "ALEVÍ OR 8",
-        "home": "CLUB D'ESPORTS VENDRELL",
-        "away": "CLUB HOQUEI VILASSAR"
-      },
-      {
-        "iso": "2026-12-13",
         "time": "11:15",
         "competition": "ALEVÍ PLATA 1",
         "home": "SHUM FRIT RAVICH B",
@@ -13557,51 +13705,9 @@
       {
         "iso": "2026-12-13",
         "time": "11:15",
-        "competition": "BCN BENJAMÍ OR 3",
-        "home": "CP CORBERA A",
-        "away": "MARTINELIA MANLLEU A"
-      },
-      {
-        "iso": "2026-12-13",
-        "time": "11:15",
         "competition": "BCN BENJAMÍ PLATA 4",
         "home": "MOLLET HC C",
         "away": "SE LA SALLE BONANOVA A"
-      },
-      {
-        "iso": "2026-12-13",
-        "time": "11:15",
-        "competition": "BCN PREBENJAMI PLATA 2",
-        "home": "ROTOTANK BIGUES I RIELLS A",
-        "away": "AUTO VIGATANA PATÍ VIC A"
-      },
-      {
-        "iso": "2026-12-13",
-        "time": "11:15",
-        "competition": "BCN PREBENJAMI PLATA 4",
-        "home": "HF SANT JOSEP SANT SADURNÍ D",
-        "away": "CP VILANOVA A"
-      },
-      {
-        "iso": "2026-12-13",
-        "time": "11:15",
-        "competition": "BENJAMÍ LLEIDA F1",
-        "home": "PONS LLEIDA A",
-        "away": "HOQUEI CLUB ALPICAT A"
-      },
-      {
-        "iso": "2026-12-13",
-        "time": "11:15",
-        "competition": "FEM 11 PLATA",
-        "home": "GENERALI HC PALAU B",
-        "away": "CLUB HOQUEI MOLLERUSSA"
-      },
-      {
-        "iso": "2026-12-13",
-        "time": "11:15",
-        "competition": "FEM 13 PLATA",
-        "home": "CP CONGRES",
-        "away": "FITONATUR IGUALADA FEMENÍ HCP"
       },
       {
         "iso": "2026-12-13",
@@ -13613,44 +13719,9 @@
       {
         "iso": "2026-12-13",
         "time": "11:15",
-        "competition": "FEM 15 PLATA",
-        "home": "CLUB HOQUEI SANTA PERPÈTUA",
-        "away": "CP RIUDOMS"
-      },
-      {
-        "iso": "2026-12-13",
-        "time": "11:15",
-        "competition": "FEM 15 PLATA",
-        "home": "CLUB PATI VILAFRANCA AKO",
-        "away": "UNIÓ ESPORTIVA D'HORTA"
-      },
-      {
-        "iso": "2026-12-13",
-        "time": "11:15",
         "competition": "INFANTIL OR 7",
         "home": "UNIÓ ESPORTIVA D'HORTA A",
         "away": "CE NOIA FREIXENET A"
-      },
-      {
-        "iso": "2026-12-13",
-        "time": "11:15",
-        "competition": "INFANTIL PLATA 3",
-        "home": "CP MANRESA",
-        "away": "CLUB HOQUEI CASTELLET"
-      },
-      {
-        "iso": "2026-12-13",
-        "time": "11:15",
-        "competition": "INFANTIL PLATA 5",
-        "home": "CHP MARTORELL",
-        "away": "SE LA SALLE BONANOVA C"
-      },
-      {
-        "iso": "2026-12-13",
-        "time": "11:15",
-        "competition": "INFANTIL PLATA 7",
-        "home": "CEH OLÍMPIC REUS D",
-        "away": "CLUB ESPORTIU OLESA PATI B"
       },
       {
         "iso": "2026-12-13",
@@ -13704,27 +13775,6 @@
       {
         "iso": "2026-12-13",
         "time": "11:30",
-        "competition": "BCN BENJAMÍ OR 5",
-        "home": "RIBES CP A A",
-        "away": "SANT CELONI"
-      },
-      {
-        "iso": "2026-12-13",
-        "time": "11:30",
-        "competition": "BCN BENJAMÍ OR 6",
-        "home": "HOQUEI CLUB CASTELLAR A",
-        "away": "JOIERIA MONER SANT RAMON"
-      },
-      {
-        "iso": "2026-12-13",
-        "time": "11:30",
-        "competition": "BCN PREBENJAMI PLATA 3",
-        "home": "HOQUEI PATINS TONA A",
-        "away": "CLUB ESPORTIU OLESA PATI"
-      },
-      {
-        "iso": "2026-12-13",
-        "time": "11:30",
         "competition": "INFANTIL PLATA 2",
         "home": "CLUB HOQUEI VILASSAR",
         "away": "HOQUEI PATINS TONA"
@@ -13739,9 +13789,16 @@
       {
         "iso": "2026-12-13",
         "time": "11:30",
-        "competition": "PREBENJAMÍ PLATA GIRONA",
-        "home": "GIRONA CLUB HOQUEI B",
-        "away": "PÈTALS D’ART FDCASSANENC C"
+        "competition": "JÚNIOR OR 2",
+        "home": "CP VILANOVA B",
+        "away": "GIRONA CLUB HOQUEI"
+      },
+      {
+        "iso": "2026-12-13",
+        "time": "11:45",
+        "competition": "ALEVÍ PLATA 4",
+        "home": "FUTBOL CLUB MARTINENC A A",
+        "away": "HOQUEI CLARET C"
       },
       {
         "iso": "2026-12-13",
@@ -13749,13 +13806,41 @@
         "competition": "BCN BENJAMÍ PLATA 2",
         "home": "CLUB HOQUEI CASTELLET",
         "away": "UNIÓ ESPORTIVA D'HORTA C"
+      },
+      {
+        "iso": "2026-12-13",
+        "time": "11:45",
+        "competition": "FEM 15 OR",
+        "home": "MARTINELIA MANLLEU B",
+        "away": "FARNERS"
+      },
+      {
+        "iso": "2026-12-13",
+        "time": "12:00",
+        "competition": "ALEVÍ PLATA 1",
+        "home": "AUTO VIGATANA PATÍ VIC C",
+        "away": "CH PALAFRUGELL C"
+      },
+      {
+        "iso": "2026-12-13",
+        "time": "12:00",
+        "competition": "INFANTIL OR 9",
+        "home": "CLUB PATÍ BELL-LLOC B",
+        "away": "GENERALI HC PALAU D"
+      },
+      {
+        "iso": "2026-12-13",
+        "time": "12:00",
+        "competition": "JÚNIOR OR 3",
+        "home": "CPI ESPANYOL",
+        "away": "VICIO PHC SANT CUGAT B"
       }
     ],
-    "readyNext": 63,
+    "readyNext": 88,
     "players": 10003,
-    "appearances": 103253
+    "appearances": 103314
   },
-  "lastActsFinishedAt": "2026-12-13T12:09:10Z",
+  "lastActsFinishedAt": "2026-12-13T12:36:00Z",
   "territorialDiscoveryAt": "2026-12-13T12:03:37Z",
   "territorialCalendarIds": [
     "4817"
