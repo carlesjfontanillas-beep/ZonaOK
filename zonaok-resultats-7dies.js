@@ -235,7 +235,18 @@
   let availableCategories=[], selectedCategory=null;
   let onlyMissingActa = false;
   const adminAllowed = () => window.ZonaOKAdminDevice?.allowed() === true;
-  let heActaKeys=new Set();
+  let heActaKeys=new Set(), heCompleteActaKeys=new Set();
+  let hcActaVerification=null,hcActaVerificationAt=0,hcActaVerificationPromise=null;
+  function loadHCActaVerification(){
+    if(hcActaVerificationPromise)return hcActaVerificationPromise;
+    if(Date.now()-hcActaVerificationAt<300000)return Promise.resolve(hcActaVerification);
+    hcActaVerificationAt=Date.now();
+    hcActaVerificationPromise=optionalJson('imports/jugadors-maintenance-state.json').then(packet=>{
+      if(packet?.matches&&typeof packet.matches==='object')hcActaVerification=packet.matches;
+      return hcActaVerification;
+    }).finally(()=>{hcActaVerificationPromise=null});
+    return hcActaVerificationPromise;
+  }
   const heActaKey=row=>String(row.leagueId||row.league||'').replace(/^HE:/,'')+'|'+String(row.officialMatchId||row.matchId||'').replace(/^HE:/,'');
   const recentActaUrl = row => row.federation==='HE'?'':(window.ZonaOKActaLinks?.savedUrl(row)||window.ZonaOKActes?.url(row,row.leagueId||'live')||'');
   // Només una acta VALIDADA deixa de ser pendent: IDP o URL sols no acrediten l'acta.
@@ -244,6 +255,18 @@
     if(row.federation==='HE')return !heKeys.has(heActaKey(row));
     if(row.federation==='WS')return federations?.hasActa(row)!==true;
     return !/^OK\s*LIGA(?:\s|$)/.test(norm(row.competition)) && norm(row.actaState)!=='AVAILABLE';
+  }
+  // A link or partial summary is not proof of a complete imported report.
+  function completeActa(row, heComplete=heCompleteActaKeys, federations=typeof window!=='undefined'?window.ZonaOKFederacions:null, hcState=hcActaVerification){
+    if(row.federation==='WS')return !!federations?.wsActa(row);
+    if(row.federation==='HE')return heComplete.has(heActaKey(row));
+    const key=String(row.leagueId||row.league||'')+'|'+String(row.matchId||row.idp||'');
+    const entry=hcState?.[key];
+    if(norm(row.actaState)!=='AVAILABLE'||entry?.status!=='verified')return false;
+    if(key==='4789|152687'&&!(Date.parse(entry.checkedAt)>Date.parse('2026-12-12T20:15:00Z')))return false;
+    // Reject a verified snapshot whose recorded score no longer agrees.
+    if(entry.fingerprint){try{const f=JSON.parse(entry.fingerprint);if(Array.isArray(f)&&validResult(row)&&(Number(f[0])!==Number(row.homeScore)||Number(f[1])!==Number(row.awayScore)))return false;}catch{return false;}}
+    return true;
   }
   function syncMissingActa(){
     const enabled = adminAllowed() && activePeriod === 'past';
@@ -530,7 +553,9 @@
     if(wsActa || heLive || heActa || actaUrl || (liveActa&&nacionalLeague)){
       const acta=make('button','zok-recent-acta'+(liveActa?' zok-recent-acta-live':heActa?' zok-recent-acta-he':''),wsPartial?'Resum':liveActa?'ACTA':'Acta');
       acta.type='button';
-      acta.setAttribute('aria-label',liveActa?'Obrir les incidències del partit a ZonaOK':'Veure la fitxa i l’acta del partit');
+      const incomplete=activePeriod==='past'&&!completeActa(row);
+      if(incomplete){acta.classList.add('zok-recent-acta-incomplete');acta.title='Acta parcial o pendent de verificació completa';}
+      acta.setAttribute('aria-label',incomplete?'Obrir l’acta · parcial o pendent de verificació':liveActa?'Obrir les incidències del partit a ZonaOK':'Veure la fitxa i l’acta del partit');
       acta.onclick=()=>{if(wsActa){window.ZonaOKWSActa?.open(row);return;}if(heLive){window.ZonaOKLiveIncidents?.open(row,'',row.leagueId);return;}if(heActa){window.ZonaOKActaFitxa?.open(row);return;}if(liveActa){if(!window.ZonaOKLiveIncidents?.open(row,actaUrl,nacionalLeague))alert('No s’ha pogut obrir el registre de ZonaOK. Recarrega l’aplicació i torna-ho a provar.');}else window.ZonaOKActaFitxa.open(row,actaUrl);};
       top.append(acta);
     }
@@ -760,7 +785,11 @@
       try {
         const mode=resultsMode(),onlyHE=mode==='esp';
         const [data,actes,liveIds,heIndex]=await Promise.all([loadData(preserve),onlyHE?null:optionalJson('zonaok-tots-actes.json'),onlyHE?null:optionalJson('zonaok-live-idp.json'),mode==='cat'?null:window.ZonaOKFederacions?.load('actes-parcials',preserve)]);
-        if(heIndex?.rows)heActaKeys=new Set(heIndex.rows.filter(a=>a.summaryRowCount>0||a.officialValidated===true).map(heActaKey));
+        if(heIndex?.rows){
+          heActaKeys=new Set(heIndex.rows.filter(a=>a.summaryRowCount>0||a.officialValidated===true).map(heActaKey));
+          heCompleteActaKeys=new Set(heIndex.rows.filter(a=>a.officialValidated===true).map(heActaKey));
+        }
+        if(mode==='cat'||mode==='all')void loadHCActaVerification().then(()=>{if(periodLoaded&&activePeriod==='past'&&!panel.hidden)renderCards()});
         // Mateix ordre de conciliació; lectures de xarxa simultànies.
         const combined=mergeLiveIds(enrichActes(data.rows,actes),liveIds);
         loadedRows=combined;
@@ -906,6 +935,8 @@
       #${ID} .zok-video-actions{box-sizing:border-box;display:flex;gap:0;width:88%;align-self:center;margin:3px auto 0;border:2px solid #fff;border-radius:99px;overflow:hidden;box-shadow:0 2px 5px #0002}
       body main.app #${ID} .zok-video-actions > :is(a,button){box-sizing:border-box;flex:1;min-width:0;width:auto;height:28px;min-height:28px;align-self:stretch;border-radius:0!important;display:flex;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:850;margin:0;padding:3px 6px;box-shadow:none;border:0!important}
       body main.app #${ID} .zok-video-actions .zok-recent-acta{background:#123d60!important;color:#fff!important}
+      body main.app #${ID} .zok-recent-card .zok-recent-acta.zok-recent-acta-incomplete,
+      body main.app #${ID} .zok-video-actions .zok-recent-acta.zok-recent-acta-incomplete{background:linear-gradient(115deg,#123d60 0%,#123d60 45%,#876020 78%,#a66e16 100%)!important;color:#fff!important;border-color:#a66e16!important}
       body main.app #${ID} .zok-video-actions .zok-recent-acta + .zok-video-link{border-left:2px solid #fff!important}
       #${ID} .zok-video-actions svg{width:15px;height:15px;margin:0;flex:none}
       #${ID} .zok-next-fixture{display:grid;gap:10px;margin-top:14px;font-size:13px}
@@ -1041,7 +1072,7 @@
     if (route) void followNotification(route);
   }
 
-  if(typeof module!=='undefined'&&module.exports){module.exports={sharedMatchLiveLabel,missingActa,rowsInPeriod,mergeHELive,mergeHEPublished,mergeLiveIds,categoryChoices,categoryMatches,notificationRoute,notificationMatch,notificationPeriod};return}
+  if(typeof module!=='undefined'&&module.exports){module.exports={completeActa,sharedMatchLiveLabel,missingActa,rowsInPeriod,mergeHELive,mergeHEPublished,mergeLiveIds,categoryChoices,categoryMatches,notificationRoute,notificationMatch,notificationPeriod};return}
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', install, {once: true});
   else install();
 })();
