@@ -137,7 +137,7 @@
 </main>
 
 <script type="module">
-  import { pushStatus, enablePush, testPush, disablePush, syncPushPreferences, restorePushPreferences } from './zonaok-push-client.js?v=20261213-prefs-safe2';
+  import { pushStatus, enablePush, testPush, disablePush, syncPushPreferences, restorePushPreferences } from './zonaok-push-client.js?v=20261213-activation-retry1';
   const config = {
     api: 'https://zonaok-push.carles-j-fontanillas.workers.dev',
     publicKey: 'BOCyjlpx0e7o6RNcjowDmf5ceBwoO4shUh0JcmIYxCruRzauTVwMOhANs8puiJ0YaW50_gxUMbqynarl71YyT5s'
@@ -291,7 +291,7 @@
     void syncLatestPreferences();
   });
   enable.addEventListener('click', () => {
-    if (restoringPreferences) { render('Recuperant les preferències d’aquest dispositiu.'); return; }
+    // Activation must remain a direct user gesture, even during restoration.
     void run(enable, async () => {
       await enablePush(config, latest ? preferences() : undefined, Boolean(latest?.pendingSync));
       await restorePreferences();
