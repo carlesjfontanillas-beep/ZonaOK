@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-13T15:33:35Z",
+  "generatedAt": "2026-12-13T15:40:40Z",
   "source": "FECAPA-PLAYWRIGHT",
   "fixtures": [
     {
@@ -64012,6 +64012,15 @@
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&partido=151900"
     },
     {
+      "league": "4787",
+      "id": "149949",
+      "iso": "2026-12-13",
+      "time": "13:45",
+      "home": "CLUB HOQUEI MOLINS DE REI",
+      "away": "HOQUEI CLARET B",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4787&vista=calendar&partido=149949"
+    },
+    {
       "league": "4775",
       "id": "146655",
       "iso": "2026-12-13",
@@ -64048,6 +64057,24 @@
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153668"
     },
     {
+      "league": "4790",
+      "id": "148951",
+      "iso": "2026-12-13",
+      "time": "14:00",
+      "home": "CLUB HOQUEI VILA-SECA C",
+      "away": "CLUB PATI CALAFELL D",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=calendar&partido=148951"
+    },
+    {
+      "league": "4790",
+      "id": "149222",
+      "iso": "2026-12-13",
+      "time": "14:00",
+      "home": "INNOAESTHETICS HC SANT JUST C",
+      "away": "SE LA SALLE BONANOVA C",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=calendar&partido=149222"
+    },
+    {
       "league": "4803",
       "id": "157245",
       "iso": "2026-12-13",
@@ -64055,6 +64082,15 @@
       "home": "CEH SABADELL",
       "away": "HOQUEI CLUB RIPOLL",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4803&vista=calendar&partido=157245"
+    },
+    {
+      "league": "4787",
+      "id": "150044",
+      "iso": "2026-12-13",
+      "time": "14:15",
+      "home": "FUTBOL CLUB MARTINENC C C",
+      "away": "CLUB ESPORTIU OLESA PATI A",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4787&vista=calendar&partido=150044"
     }
   ]
 }
