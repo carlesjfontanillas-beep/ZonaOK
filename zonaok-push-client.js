@@ -3,6 +3,13 @@ const SW = './zonaok-push-sw.js';
 const KEY = 'ZONAOK_PUSH_DEVICE_V1';
 let recoveredDevice = null;
 
+function bounded(promise, message, ms = 15000) {
+  let timer;
+  return Promise.race([promise, new Promise((_, reject) => {
+    timer = setTimeout(() => reject(new Error(message)), ms);
+  })]).finally(() => clearTimeout(timer));
+}
+
 function ensureSupport() {
   if (!window.isSecureContext || !('serviceWorker' in navigator) ||
       !('PushManager' in window) || !('Notification' in window)) {
@@ -33,10 +40,16 @@ async function request(api, path, {method = 'POST', body, token} = {}) {
   const headers = {};
   if (body !== undefined) headers['Content-Type'] = 'application/json';
   if (token) headers.Authorization = 'Bearer ' + token;
-  const response = await fetch(api + path, {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 15000);
+  let response;
+  try { response = await fetch(api + path, {
     method, headers, body: body === undefined ? undefined : JSON.stringify(body),
-    cache: 'no-store', credentials: 'omit'
-  });
+    cache: 'no-store', credentials: 'omit', signal: controller.signal
+  }); } catch (error) {
+    if (error.name === 'AbortError') throw new Error('El servidor Push no respon. Torna-ho a provar.');
+    throw error;
+  } finally { clearTimeout(timer); }
   if (!response.ok) {
     const error = new Error('Servidor push: ' + response.status);
     error.status = response.status;
@@ -88,11 +101,11 @@ export async function enablePush(config, preferences, explicitEdit = false) {
   const {api, publicKey} = getConfig(config);
   const permission = await Notification.requestPermission();
   if (permission !== 'granted') throw new Error('Permís de notificacions no concedit.');
-  await navigator.serviceWorker.register(SW, {scope: './'});
-  const registration = await navigator.serviceWorker.ready;
+  await bounded(navigator.serviceWorker.register(SW, {scope: './'}), 'No s’ha pogut registrar el servei de notificacions.');
+  const registration = await bounded(navigator.serviceWorker.ready, 'El servei de notificacions encara no està preparat. Torna-ho a provar.');
   let subscription = await registration.pushManager.getSubscription();
   const created = !subscription;
-  if (!subscription) subscription = await registration.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: keyBytes(publicKey)});
+  if (!subscription) subscription = await bounded(registration.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: keyBytes(publicKey)}), 'No s’ha pogut completar la subscripció Push. Torna-ho a provar.');
   try {
     const previous = device();
     const token = previous?.api === api ? previous.token : null;
