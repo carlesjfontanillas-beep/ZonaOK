@@ -1,9 +1,9 @@
 {
   "new": 0,
-  "updated": 17,
+  "updated": 16,
   "unmatched": 2,
   "ambiguousOrInvalid": 0,
-  "unchanged": 66,
+  "unchanged": 70,
   "unmatchedDetails": [
     {
       "reason": "no_unique_fixture",
@@ -13,13 +13,13 @@
         "competition": "OK LIGA PLATA SUR",
         "home": "ESP",
         "away": "CHP",
-        "homeScore": 3,
+        "homeScore": 4,
         "awayScore": 8,
         "homeLogo": "",
         "awayLogo": "",
         "leagueId": "",
         "matchId": "",
-        "status": "PERIOD 2"
+        "status": "EN JOC"
       },
       "sameTimeCandidates": [
         {
@@ -155,7 +155,7 @@
         "awayLogo": "",
         "leagueId": "",
         "matchId": "",
-        "status": "PERIOD 2"
+        "status": "EN JOC"
       },
       "sameTimeCandidates": [
         {
@@ -397,6 +397,6 @@
   ],
   "stateRegistered": 0,
   "stateRegistrationDetails": [],
-  "legacyActes": 7041,
-  "resultsLast7Days": 539
+  "legacyActes": 7044,
+  "resultsLast7Days": 543
 }
