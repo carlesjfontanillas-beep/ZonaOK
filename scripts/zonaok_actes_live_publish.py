@@ -123,8 +123,19 @@ def merge_catalog(base, captured, current):
         for f in delta:
             if f in ("actaCheckedAt", "scoreUpdatedAt") and b.get(f) != c.get(f) and a.get(f) != c.get(f):
                 evidence = ("actaState", "actaUrl", "leagueId", "matchId") if f == "actaCheckedAt" else ("homeScore", "awayScore", "scoreSource")
-                if any(a.get(k) != c.get(k) for k in evidence):
-                    raise Conflict("concurrent timestamp for different evidence")
+                before_evidence = tuple(b.get(k) for k in evidence)
+                captured_evidence = tuple(a.get(k) for k in evidence)
+                current_evidence = tuple(c.get(k) for k in evidence)
+                if captured_evidence != current_evidence:
+                    # A timestamp-only refresh must not veto an actual evidence
+                    # update on the other side. Keep the timestamp belonging
+                    # to the evidence that will survive the three-way merge.
+                    if current_evidence == before_evidence:
+                        row[f] = a[f]
+                        continue
+                    if captured_evidence == before_evidence:
+                        continue
+                    raise Conflict(f"concurrent timestamp for different evidence ({f})")
             value = merge(b.get(f, MISSING), a.get(f, MISSING), c.get(f, MISSING), key=f)
             if value is MISSING:
                 raise Conflict("capture removed fixture field")
