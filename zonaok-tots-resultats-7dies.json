@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-13T14:27:36Z",
+  "publishedAt": "2026-12-13T14:33:14Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "resultats-7dies",
   "agendaCount": 12251,
@@ -15294,9 +15294,9 @@
       "venue": "PAVELLO SHUM",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "153850",
+      "leagueId": "4781",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153850",
       "status": "FINAL",
       "round": "",
       "homeScore": 9,
@@ -15313,7 +15313,8 @@
         "proof": "unique-season-pair"
       },
       "finalDetectedAt": "2026-12-13T14:09:40Z",
-      "lastDirecteAt": "2026-12-13T14:14:58Z"
+      "lastDirecteAt": "2026-12-13T14:33:14Z",
+      "actaState": "pending"
     },
     {
       "iso": "2026-12-13",
@@ -15372,9 +15373,9 @@
       "venue": "COMPLEX ESPORTIU DE LES COMES",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "151342",
+      "leagueId": "4784",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151342",
       "status": "FINAL",
       "round": "",
       "homeScore": 0,
@@ -15391,7 +15392,8 @@
         "proof": "unique-season-pair"
       },
       "finalDetectedAt": "2026-12-13T13:41:59Z",
-      "lastDirecteAt": "2026-12-13T13:47:49Z"
+      "lastDirecteAt": "2026-12-13T14:33:14Z",
+      "actaState": "pending"
     },
     {
       "iso": "2026-12-13",
@@ -15566,12 +15568,12 @@
       "homeScore": 1,
       "awayScore": 4,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-13T14:27:35Z",
+      "scoreUpdatedAt": "2026-12-13T14:33:14Z",
       "scoreSource": "En directe",
-      "directeUpdatedAt": "2026-12-13T14:27:35Z",
+      "directeUpdatedAt": "2026-12-13T14:33:14Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T14:27:35Z",
-      "lastDirecteAt": "2026-12-13T14:27:35Z"
+      "lastDirecteAt": "2026-12-13T14:33:14Z"
     },
     {
       "iso": "2026-12-13",
@@ -15638,12 +15640,12 @@
       "homeScore": 3,
       "awayScore": 0,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-13T14:27:35Z",
+      "scoreUpdatedAt": "2026-12-13T14:33:14Z",
       "scoreSource": "En directe",
-      "directeUpdatedAt": "2026-12-13T14:27:35Z",
+      "directeUpdatedAt": "2026-12-13T14:33:14Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T14:27:35Z",
-      "lastDirecteAt": "2026-12-13T14:27:35Z"
+      "lastDirecteAt": "2026-12-13T14:33:14Z"
     },
     {
       "iso": "2026-12-13",
@@ -15722,6 +15724,30 @@
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T14:21:37Z",
       "lastDirecteAt": "2026-12-13T14:27:35Z"
+    },
+    {
+      "iso": "2026-12-13",
+      "time": "14:15",
+      "competition": "INFANTIL PLATA 5",
+      "home": "FUTBOL CLUB MARTINENC C C",
+      "away": "CLUB ESPORTIU OLESA PATI A",
+      "venue": "CENTRO DEPORTIVO MUNICIPAL DEL GUINARDÓ",
+      "homeLogo": "",
+      "awayLogo": "",
+      "matchId": "",
+      "leagueId": "",
+      "actaUrl": "",
+      "status": "FINAL",
+      "round": "",
+      "homeScore": 0,
+      "awayScore": 8,
+      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "scoreUpdatedAt": "2026-12-13T14:33:14Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-13T14:33:14Z",
+      "lastAgendaAt": "2026-11-27T06:12:13Z",
+      "finalDetectedAt": "2026-12-13T14:33:14Z",
+      "lastDirecteAt": "2026-12-13T14:33:14Z"
     }
   ]
 }
