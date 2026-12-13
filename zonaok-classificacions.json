@@ -1,14 +1,14 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-13T19:11:02.588500+00:00",
+  "capturedAt": "2026-12-13T19:20:29.390879+00:00",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
       "category": "NACIONAL CATALANA MASCULINA",
       "competition": "NACIONAL CATALANA MASCULINA",
       "leagueId": "4774",
-      "capturedAt": "2026-12-13T18:41:22.017353+00:00",
-      "standingsAt": "2026-12-13T18:41:22.017353+00:00",
+      "capturedAt": "2026-12-13T19:20:29.390879+00:00",
+      "standingsAt": "2026-12-13T19:20:29.390879+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4774&vista=clasificaciones",
       "standings": [
         {
@@ -36,6 +36,29 @@
         },
         {
           "pos": "2",
+          "team": "CH CALDES RECAM LÀSER",
+          "teamId": "11973",
+          "teamLogo": "/fecapa/images/logos_clubes/237.png",
+          "played": "12",
+          "points": "27",
+          "gf": "47",
+          "ga": "29",
+          "difference": "18",
+          "stats": {
+            "PTS": "27",
+            "PJ": "12",
+            "PG": "8",
+            "PE": "3",
+            "PP": "1",
+            "GF": "47",
+            "GC": "29",
+            "DIF": "18"
+          },
+          "shortTeam": "CHC",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "3",
           "team": "HOQUEI CLUB RIPOLL",
           "teamId": "11588",
           "teamLogo": "/fecapa/images/logos_clubes/319_4.png",
@@ -58,7 +81,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "3",
+          "pos": "4",
           "team": "UEH BARBERÀ",
           "teamId": "11561",
           "teamLogo": "/fecapa/images/logos_clubes/233.png",
@@ -78,29 +101,6 @@
             "DIF": "16"
           },
           "shortTeam": "UEHB",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "4",
-          "team": "CH CALDES RECAM LÀSER",
-          "teamId": "11973",
-          "teamLogo": "/fecapa/images/logos_clubes/237.png",
-          "played": "11",
-          "points": "24",
-          "gf": "41",
-          "ga": "27",
-          "difference": "14",
-          "stats": {
-            "PTS": "24",
-            "PJ": "11",
-            "PG": "7",
-            "PE": "3",
-            "PP": "1",
-            "GF": "41",
-            "GC": "27",
-            "DIF": "14"
-          },
-          "shortTeam": "CHC",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -338,20 +338,20 @@
           "team": "IGUALADA HC",
           "teamId": "12077",
           "teamLogo": "/fecapa/images/logos_clubes/252_1.png",
-          "played": "11",
+          "played": "12",
           "points": "7",
-          "gf": "25",
-          "ga": "44",
-          "difference": "-19",
+          "gf": "27",
+          "ga": "50",
+          "difference": "-23",
           "stats": {
             "PTS": "7",
-            "PJ": "11",
+            "PJ": "12",
             "PG": "2",
             "PE": "1",
-            "PP": "8",
-            "GF": "25",
-            "GC": "44",
-            "DIF": "-19"
+            "PP": "9",
+            "GF": "27",
+            "GC": "50",
+            "DIF": "-23"
           },
           "shortTeam": "IHC",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -2235,8 +2235,8 @@
       "category": "2ª CATALANA",
       "competition": "2ª CATALANA",
       "leagueId": "4779",
-      "capturedAt": "2026-12-13T19:11:02.588500+00:00",
-      "standingsAt": "2026-12-13T19:11:02.588500+00:00",
+      "capturedAt": "2026-12-13T19:20:29.390879+00:00",
+      "standingsAt": "2026-12-13T19:20:29.390879+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=clasificaciones",
       "standings": [
         {
@@ -2568,8 +2568,8 @@
       "category": "2ª CATALANA",
       "competition": "2ª CATALANA",
       "leagueId": "4779",
-      "capturedAt": "2026-12-13T18:49:53.061103+00:00",
-      "standingsAt": "2026-12-13T18:49:53.061103+00:00",
+      "capturedAt": "2026-12-13T19:20:29.390879+00:00",
+      "standingsAt": "2026-12-13T19:20:29.390879+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=clasificaciones",
       "standings": [
         {
@@ -3234,8 +3234,8 @@
       "category": "2ª CATALANA",
       "competition": "2ª CATALANA",
       "leagueId": "4779",
-      "capturedAt": "2026-12-13T18:41:22.017353+00:00",
-      "standingsAt": "2026-12-13T18:41:22.017353+00:00",
+      "capturedAt": "2026-12-13T19:20:29.390879+00:00",
+      "standingsAt": "2026-12-13T19:20:29.390879+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=clasificaciones",
       "standings": [
         {
@@ -3567,8 +3567,8 @@
       "category": "2ª CATALANA FEMENINA",
       "competition": "2ª CATALANA FEMENINA",
       "leagueId": "4780",
-      "capturedAt": "2026-12-13T19:11:02.588500+00:00",
-      "standingsAt": "2026-12-13T19:11:02.588500+00:00",
+      "capturedAt": "2026-12-13T19:20:29.390879+00:00",
+      "standingsAt": "2026-12-13T19:20:29.390879+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4780&vista=clasificaciones",
       "standings": [
         {
@@ -4979,8 +4979,8 @@
       "category": "3ª CATALANA",
       "competition": "3ª CATALANA",
       "leagueId": "4781",
-      "capturedAt": "2026-12-13T18:49:53.061103+00:00",
-      "standingsAt": "2026-12-13T18:49:53.061103+00:00",
+      "capturedAt": "2026-12-13T19:20:29.390879+00:00",
+      "standingsAt": "2026-12-13T19:20:29.390879+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=clasificaciones",
       "standings": [
         {
@@ -5302,8 +5302,8 @@
       "category": "3ª CATALANA",
       "competition": "3ª CATALANA",
       "leagueId": "4781",
-      "capturedAt": "2026-12-13T18:41:22.017353+00:00",
-      "standingsAt": "2026-12-13T18:41:22.017353+00:00",
+      "capturedAt": "2026-12-13T19:20:29.390879+00:00",
+      "standingsAt": "2026-12-13T19:20:29.390879+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=clasificaciones",
       "standings": [
         {
@@ -5548,50 +5548,50 @@
         },
         {
           "pos": "11",
-          "team": "CP CALDES C",
-          "teamId": "11720",
-          "teamLogo": "/fecapa/images/logos_clubes/308.png",
+          "team": "CLUB PATÍ BREDA B",
+          "teamId": "11149",
+          "teamLogo": "/fecapa/images/logos_clubes/307.png",
           "played": "8",
-          "points": "2",
-          "gf": "26",
-          "ga": "51",
-          "difference": "-25",
+          "points": "3",
+          "gf": "14",
+          "ga": "78",
+          "difference": "-64",
           "stats": {
-            "PTS": "2",
+            "PTS": "3",
             "PJ": "8",
-            "PG": "0",
-            "PE": "2",
-            "PP": "6",
-            "GF": "26",
-            "GC": "51",
-            "DIF": "-25",
+            "PG": "1",
+            "PE": "0",
+            "PP": "7",
+            "GF": "14",
+            "GC": "78",
+            "DIF": "-64",
             "SAN": "0"
           },
-          "shortTeam": "CPCC",
+          "shortTeam": "PBBB",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
           "pos": "12",
-          "team": "CLUB PATÍ BREDA B",
-          "teamId": "11149",
-          "teamLogo": "/fecapa/images/logos_clubes/307.png",
-          "played": "7",
-          "points": "0",
-          "gf": "10",
-          "ga": "77",
-          "difference": "-67",
+          "team": "CP CALDES C",
+          "teamId": "11720",
+          "teamLogo": "/fecapa/images/logos_clubes/308.png",
+          "played": "9",
+          "points": "2",
+          "gf": "27",
+          "ga": "55",
+          "difference": "-28",
           "stats": {
-            "PTS": "0",
-            "PJ": "7",
+            "PTS": "2",
+            "PJ": "9",
             "PG": "0",
-            "PE": "0",
+            "PE": "2",
             "PP": "7",
-            "GF": "10",
-            "GC": "77",
-            "DIF": "-67",
+            "GF": "27",
+            "GC": "55",
+            "DIF": "-28",
             "SAN": "0"
           },
-          "shortTeam": "PBBB",
+          "shortTeam": "CPCC",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -10316,8 +10316,8 @@
       "category": "JUVENIL",
       "competition": "JUVENIL PLATA",
       "leagueId": "4785",
-      "capturedAt": "2026-12-13T19:11:02.588500+00:00",
-      "standingsAt": "2026-12-13T19:11:02.588500+00:00",
+      "capturedAt": "2026-12-13T19:20:29.390879+00:00",
+      "standingsAt": "2026-12-13T19:20:29.390879+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=clasificaciones",
       "standings": [
         {
@@ -11728,8 +11728,8 @@
       "category": "INFANTIL",
       "competition": "INFANTIL OR",
       "leagueId": "4786",
-      "capturedAt": "2026-12-13T18:41:22.017353+00:00",
-      "standingsAt": "2026-12-13T18:41:22.017353+00:00",
+      "capturedAt": "2026-12-13T19:20:29.390879+00:00",
+      "standingsAt": "2026-12-13T19:20:29.390879+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=clasificaciones",
       "standings": [
         {
@@ -12118,8 +12118,8 @@
       "category": "INFANTIL",
       "competition": "INFANTIL OR",
       "leagueId": "4786",
-      "capturedAt": "2026-12-13T19:11:02.588500+00:00",
-      "standingsAt": "2026-12-13T19:11:02.588500+00:00",
+      "capturedAt": "2026-12-13T19:20:29.390879+00:00",
+      "standingsAt": "2026-12-13T19:20:29.390879+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=clasificaciones",
       "standings": [
         {
@@ -12703,8 +12703,8 @@
       "category": "INFANTIL",
       "competition": "INFANTIL OR",
       "leagueId": "4786",
-      "capturedAt": "2026-12-13T18:41:22.017353+00:00",
-      "standingsAt": "2026-12-13T18:41:22.017353+00:00",
+      "capturedAt": "2026-12-13T19:20:29.390879+00:00",
+      "standingsAt": "2026-12-13T19:20:29.390879+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=clasificaciones",
       "standings": [
         {
@@ -16192,8 +16192,8 @@
       "category": "ALEVÍ",
       "competition": "ALEVÍ OR",
       "leagueId": "4789",
-      "capturedAt": "2026-12-13T12:09:34.795422+00:00",
-      "standingsAt": "2026-12-13T12:09:34.795422+00:00",
+      "capturedAt": "2026-12-13T19:20:29.390879+00:00",
+      "standingsAt": "2026-12-13T19:20:29.390879+00:00",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=clasificaciones",
       "standings": [
         {
@@ -39286,6 +39286,12 @@
     {
       "leagueId": "4774",
       "group": "NACIONAL CATALANA MASCULINA",
+      "team": "CH CALDES RECAM LÀSER",
+      "shortTeam": "CHC"
+    },
+    {
+      "leagueId": "4774",
+      "group": "NACIONAL CATALANA MASCULINA",
       "team": "HOQUEI CLUB RIPOLL",
       "shortTeam": "HCR"
     },
@@ -39294,12 +39300,6 @@
       "group": "NACIONAL CATALANA MASCULINA",
       "team": "UEH BARBERÀ",
       "shortTeam": "UEHB"
-    },
-    {
-      "leagueId": "4774",
-      "group": "NACIONAL CATALANA MASCULINA",
-      "team": "CH CALDES RECAM LÀSER",
-      "shortTeam": "CHC"
     },
     {
       "leagueId": "4774",
@@ -40660,14 +40660,14 @@
     {
       "leagueId": "4781",
       "group": "3ª CATALANA GRUP D",
-      "team": "CP CALDES C",
-      "shortTeam": "CPCC"
+      "team": "CLUB PATÍ BREDA B",
+      "shortTeam": "PBBB"
     },
     {
       "leagueId": "4781",
       "group": "3ª CATALANA GRUP D",
-      "team": "CLUB PATÍ BREDA B",
-      "shortTeam": "PBBB"
+      "team": "CP CALDES C",
+      "shortTeam": "CPCC"
     },
     {
       "leagueId": "4781",
