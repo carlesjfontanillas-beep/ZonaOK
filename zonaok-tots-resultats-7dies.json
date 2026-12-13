@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-13T12:19:37Z",
+  "publishedAt": "2026-12-13T12:26:40Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "resultats-7dies",
   "agendaCount": 12248,
@@ -12586,9 +12586,9 @@
       "venue": "POLIESPORTIU MUNICIPAL BREDA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "161892",
+      "leagueId": "4825",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4825&vista=calendar&partido=161892",
       "status": "FINAL",
       "round": "",
       "homeScore": 4,
@@ -12599,7 +12599,8 @@
       "directeUpdatedAt": "2026-12-13T11:22:10Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T11:17:21Z",
-      "lastDirecteAt": "2026-12-13T11:22:10Z"
+      "lastDirecteAt": "2026-12-13T12:26:39Z",
+      "actaState": "pending"
     },
     {
       "iso": "2026-12-13",
@@ -12906,9 +12907,9 @@
       "venue": "PAVELLO MUNICIPAL ONZE DE SETEMBRE",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "163351",
+      "leagueId": "5027",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=5027&vista=calendar&partido=163351",
       "status": "FINAL",
       "round": "",
       "homeScore": 11,
@@ -12919,7 +12920,8 @@
       "directeUpdatedAt": "2026-12-13T11:34:04Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T11:27:32Z",
-      "lastDirecteAt": "2026-12-13T11:34:04Z"
+      "lastDirecteAt": "2026-12-13T12:26:39Z",
+      "actaState": "pending"
     },
     {
       "iso": "2026-12-13",
@@ -13555,9 +13557,9 @@
       "homeScore": 5,
       "awayScore": 4,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-13T12:19:36Z",
+      "scoreUpdatedAt": "2026-12-13T12:26:39Z",
       "scoreSource": "En directe",
-      "directeUpdatedAt": "2026-12-13T12:19:36Z",
+      "directeUpdatedAt": "2026-12-13T12:26:39Z",
       "lastAgendaAt": "2026-12-05T07:32:05Z",
       "agendaScheduleChange": {
         "previousIso": "2026-12-13",
@@ -13566,7 +13568,7 @@
         "proof": "unique-season-pair"
       },
       "finalDetectedAt": "2026-12-13T12:19:36Z",
-      "lastDirecteAt": "2026-12-13T12:19:36Z"
+      "lastDirecteAt": "2026-12-13T12:26:39Z"
     },
     {
       "iso": "2026-12-13",
@@ -13749,12 +13751,12 @@
       "homeScore": 5,
       "awayScore": 2,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-13T12:19:36Z",
+      "scoreUpdatedAt": "2026-12-13T12:26:39Z",
       "scoreSource": "En directe",
-      "directeUpdatedAt": "2026-12-13T12:19:36Z",
+      "directeUpdatedAt": "2026-12-13T12:26:39Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T12:19:36Z",
-      "lastDirecteAt": "2026-12-13T12:19:36Z"
+      "lastDirecteAt": "2026-12-13T12:26:39Z"
     },
     {
       "iso": "2026-12-13",
@@ -13827,6 +13829,30 @@
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T12:12:56Z",
       "lastDirecteAt": "2026-12-13T12:19:36Z"
+    },
+    {
+      "iso": "2026-12-13",
+      "time": "12:00",
+      "competition": "JÚNIOR OR 3",
+      "home": "CPI ESPANYOL",
+      "away": "VICIO PHC SANT CUGAT B",
+      "venue": "COL·LEGI SANT IGNASI",
+      "homeLogo": "",
+      "awayLogo": "",
+      "matchId": "",
+      "leagueId": "",
+      "actaUrl": "",
+      "status": "FINAL",
+      "round": "",
+      "homeScore": 5,
+      "awayScore": 1,
+      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "scoreUpdatedAt": "2026-12-13T12:26:39Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-13T12:26:39Z",
+      "lastAgendaAt": "2026-11-27T06:12:13Z",
+      "finalDetectedAt": "2026-12-13T12:26:39Z",
+      "lastDirecteAt": "2026-12-13T12:26:39Z"
     },
     {
       "iso": "2026-12-13",
