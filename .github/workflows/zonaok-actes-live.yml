@@ -4,7 +4,7 @@ on:
   # Repairs to the official-acta reader get one gated validation run.
   push:
     branches: [main]
-    paths: ['.github/workflows/zonaok-actes-live.yml']
+    paths: ['.github/workflows/zonaok-actes-live.yml', 'scripts/zonaok_actes_live_publish.py', 'tests/test_actes_live_publish.py']
   workflow_call:
     inputs:
       match_cycle_only:
@@ -42,6 +42,10 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+      - name: Validar fusió d'actes abans de la captura
+        run: |
+          python -m pip install 'playwright>=1.55,<2' 'jsonschema>=4.23,<5'
+          python -m unittest discover -s tests -p test_actes_live_publish.py -v
       - name: Seleccionar finals pendents d'avui i d'ahir
         id: gate
         run: |
