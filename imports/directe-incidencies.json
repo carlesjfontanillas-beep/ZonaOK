@@ -1,9 +1,9 @@
 {
   "new": 0,
-  "updated": 11,
+  "updated": 5,
   "unmatched": 1,
   "ambiguousOrInvalid": 0,
-  "unchanged": 28,
+  "unchanged": 22,
   "unmatchedDetails": [
     {
       "reason": "no_unique_fixture",
@@ -13,13 +13,13 @@
         "competition": "OK LIGA MASCULINA",
         "home": "CPC",
         "away": "RIV",
-        "homeScore": 2,
-        "awayScore": 1,
+        "homeScore": 3,
+        "awayScore": 2,
         "homeLogo": "",
         "awayLogo": "",
         "leagueId": "",
         "matchId": "",
-        "status": "PERIOD 1"
+        "status": "EN JOC"
       },
       "sameTimeCandidates": [
         {
@@ -72,6 +72,6 @@
   ],
   "stateRegistered": 0,
   "stateRegistrationDetails": [],
-  "legacyActes": 7121,
-  "resultsLast7Days": 612
+  "legacyActes": 7123,
+  "resultsLast7Days": 615
 }
