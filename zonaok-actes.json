@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-13T19:48:52Z",
+  "generatedAt": "2026-12-13T19:56:48Z",
   "source": "FECAPA-PLAYWRIGHT",
   "fixtures": [
     {
@@ -65083,6 +65083,15 @@
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4776&vista=calendar&partido=146913"
     },
     {
+      "league": "4781",
+      "id": "154214",
+      "iso": "2026-12-13",
+      "time": "19:00",
+      "home": "IGUALADA HC A",
+      "away": "CP RODA",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=154214"
+    },
+    {
       "league": "4786",
       "id": "152125",
       "iso": "2026-12-13",
@@ -65099,6 +65108,15 @@
       "home": "PONS LLEIDA B",
       "away": "CLUB PATÍ VOLTREGÀ A",
       "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151454"
+    },
+    {
+      "league": "4794",
+      "id": "157036",
+      "iso": "2026-12-13",
+      "time": "19:15",
+      "home": "FUTBOL CLUB MARTINENC",
+      "away": "HOQUEI CASAL ESPLUGA",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4794&vista=calendar&partido=157036"
     }
   ]
 }
