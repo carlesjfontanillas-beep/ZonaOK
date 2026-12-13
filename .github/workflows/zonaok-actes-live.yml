@@ -4,7 +4,7 @@ on:
   # Repairs to the official-acta reader get one gated validation run.
   push:
     branches: [main]
-    paths: ['.github/workflows/zonaok-actes-live.yml', 'scripts/zonaok_actes_live_publish.py', 'tests/test_actes_live_publish.py']
+    paths: ['.github/workflows/zonaok-actes-live.yml', 'scripts/zonaok_actes_live_publish.py', 'tests/test_actes_live_publish.py', 'scripts/zonaok_actes_recovery_only.py']
   workflow_call:
     inputs:
       match_cycle_only:
@@ -46,14 +46,14 @@ jobs:
         run: |
           python -m pip install 'playwright>=1.55,<2' 'jsonschema>=4.23,<5'
           python -m unittest discover -s tests -p test_actes_live_publish.py -v
-      - name: Seleccionar finals pendents d'avui i d'ahir
+      - name: Seleccionar actes incompletes dels darrers set dies
         id: gate
         run: |
           python - <<'PY'
           import json,os,sys
           from datetime import datetime,timezone,timedelta
           sys.path.insert(0,'scripts')
-          from zonaok_live_finals import recent_acta_final,live_acta_pending
+          from zonaok_live_finals import recent_acta_final
           from zonaok_nocturn import permitted
           rows=json.load(open('zonaok-tots-partits.json'))['matches']
           now=datetime.now(timezone.utc)
@@ -74,7 +74,19 @@ jobs:
               return at.utcoffset() is not None and now-at>=timedelta(hours=3 if r['iso']==today else 12)
             except (ValueError,TypeError,KeyError):
               return False
-          pending=[r for r in rows if (live_acta_pending(r,now) if os.environ.get('ZONAOK_URGENT_LIVE')=='1' else recent_acta_final(r,now) and r.get('actaState')!='available') or recent_verified_due(r)]
+          # An available acta is not necessarily complete. Check the same
+          # coverage criteria as the recovery reader, including player rows.
+          import gzip
+          from zonaok_actes_recovery_only import coverage, ids
+          with gzip.open('imports/jugadors-master.json.gz','rt',encoding='utf-8') as f:
+            master=json.load(f)
+          byid={'|'.join(ids(r)):r for r in rows if all(ids(r))}
+          gaps,_=coverage(master,state,byid)
+          def incomplete(r):
+            if not recent_acta_final(r,now):return False
+            key='|'.join(ids(r))
+            return r.get('actaState')!='available' or state.get(key,{}).get('status')!='verified' or bool(gaps.get(key))
+          pending=[r for r in rows if incomplete(r) or recent_verified_due(r)]
           for r in pending:print('Acta pendent:',r.get('iso'),r.get('time'),r.get('competition'),r.get('home'),r.get('away'),'IDP:',r.get('matchId') or 'pendent')
           if '${{ inputs.nightly || false }}' == 'true' and not permitted(datetime.now(timezone.utc),12):pending=[]
           print('Finals pendents:',len(pending))
