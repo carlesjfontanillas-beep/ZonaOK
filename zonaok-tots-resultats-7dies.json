@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-13T15:00:44Z",
+  "publishedAt": "2026-12-13T15:12:32Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "resultats-7dies",
   "agendaCount": 12251,
@@ -15460,9 +15460,9 @@
       "venue": "POLIESPORTIU DE VILAFRANCA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "152631",
+      "leagueId": "4789",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&partido=152631",
       "status": "FINAL",
       "round": "",
       "homeScore": 1,
@@ -15479,7 +15479,8 @@
         "proof": "unique-season-pair"
       },
       "finalDetectedAt": "2026-12-13T14:07:39Z",
-      "lastDirecteAt": "2026-12-13T14:14:58Z"
+      "lastDirecteAt": "2026-12-13T15:12:31Z",
+      "actaState": "pending"
     },
     {
       "iso": "2026-12-13",
@@ -15640,9 +15641,9 @@
       "venue": "PAVELLÓ MUNICIPAL D ESPORTS CORBERA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "158827",
+      "leagueId": "4788",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4788&vista=calendar&partido=158827",
       "status": "FINAL",
       "round": "",
       "homeScore": 1,
@@ -15653,7 +15654,8 @@
       "directeUpdatedAt": "2026-12-13T14:54:15Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T14:47:04Z",
-      "lastDirecteAt": "2026-12-13T14:54:15Z"
+      "lastDirecteAt": "2026-12-13T15:12:31Z",
+      "actaState": "pending"
     },
     {
       "iso": "2026-12-13",
@@ -15957,6 +15959,30 @@
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T14:54:15Z",
       "lastDirecteAt": "2026-12-13T15:00:43Z"
+    },
+    {
+      "iso": "2026-12-13",
+      "time": "15:00",
+      "competition": "FEM 11 OR",
+      "home": "CE ARENYS DE MUNT",
+      "away": "INNOAESTHETICS HC SANT JUST A",
+      "venue": "PAVELLÓ MUNICIPAL AL TORRENT D EN TERRA",
+      "homeLogo": "",
+      "awayLogo": "",
+      "matchId": "",
+      "leagueId": "",
+      "actaUrl": "",
+      "status": "FINAL",
+      "round": "",
+      "homeScore": 5,
+      "awayScore": 1,
+      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "scoreUpdatedAt": "2026-12-13T15:12:31Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-13T15:12:31Z",
+      "lastAgendaAt": "2026-11-27T06:12:13Z",
+      "finalDetectedAt": "2026-12-13T15:12:31Z",
+      "lastDirecteAt": "2026-12-13T15:12:31Z"
     },
     {
       "iso": "2026-12-13",

@@ -1,12 +1,77 @@
 {
   "new": 0,
-  "updated": 5,
-  "unmatched": 0,
+  "updated": 3,
+  "unmatched": 1,
   "ambiguousOrInvalid": 0,
-  "unchanged": 26,
-  "unmatchedDetails": [],
+  "unchanged": 28,
+  "unmatchedDetails": [
+    {
+      "reason": "no_unique_fixture",
+      "fecapa": {
+        "iso": "2026-12-13",
+        "time": "16:00",
+        "competition": "OK LIGA MASCULINA",
+        "home": "CPC",
+        "away": "RIV",
+        "homeScore": 1,
+        "awayScore": 0,
+        "homeLogo": "",
+        "awayLogo": "",
+        "leagueId": "",
+        "matchId": "",
+        "status": "EN JOC"
+      },
+      "sameTimeCandidates": [
+        {
+          "iso": "2026-12-13",
+          "time": "16:00",
+          "competition": "ALEVÍ OR 4",
+          "home": "CLUB PATÍ BREDA",
+          "away": "CLUB PATÍ VOLTREGÀ A",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-12-13",
+          "time": "16:00",
+          "competition": "FEM 15 PLATA",
+          "home": "AUTO VIGATANA PATÍ VIC",
+          "away": "CP ESNECA FRAGA",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-12-13",
+          "time": "16:00",
+          "competition": "INFANTIL PLATA 2",
+          "home": "AUTO VIGATANA PATÍ VIC B",
+          "away": "MARTINELIA MANLLEU B",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-12-13",
+          "time": "16:00",
+          "competition": "INFANTIL PLATA 5",
+          "home": "HOQUEI CLUB CASTELLAR C",
+          "away": "UEH BARBERÀ B",
+          "leagueId": "",
+          "matchId": ""
+        },
+        {
+          "iso": "2026-12-13",
+          "time": "16:00",
+          "competition": "JÚNIOR OR 7",
+          "home": "CE NOIA FREIXENET B",
+          "away": "CH PALAFRUGELL",
+          "leagueId": "",
+          "matchId": ""
+        }
+      ]
+    }
+  ],
   "stateRegistered": 0,
   "stateRegistrationDetails": [],
-  "legacyActes": 7108,
-  "resultsLast7Days": 599
+  "legacyActes": 7110,
+  "resultsLast7Days": 600
 }
