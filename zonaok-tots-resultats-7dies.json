@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-13T19:34:10Z",
+  "publishedAt": "2026-12-13T19:35:02Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "resultats-7dies",
   "agendaCount": 12253,
@@ -12403,13 +12403,14 @@
       "homeScore": 12,
       "awayScore": 0,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-13T11:40:55Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-13T19:33:24.862556+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-13T11:40:55Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T11:34:04Z",
       "lastDirecteAt": "2026-12-13T12:12:56Z",
-      "actaState": "pending"
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-13T19:33:24.862556+00:00"
     },
     {
       "iso": "2026-12-13",
@@ -12707,13 +12708,14 @@
       "homeScore": 4,
       "awayScore": 2,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-13T11:47:40Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-13T19:30:52.447403+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-13T11:47:40Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T11:47:40Z",
       "lastDirecteAt": "2026-12-13T11:47:40Z",
-      "actaState": "pending"
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-13T19:30:52.447403+00:00"
     },
     {
       "iso": "2026-12-13",
@@ -12732,13 +12734,14 @@
       "homeScore": 8,
       "awayScore": 1,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-13T11:34:04Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-13T19:31:18.898222+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-13T11:34:04Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T11:27:32Z",
       "lastDirecteAt": "2026-12-13T11:34:04Z",
-      "actaState": "pending"
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-13T19:31:18.898222+00:00"
     },
     {
       "iso": "2026-12-13",
@@ -15195,8 +15198,8 @@
       "homeScore": 10,
       "awayScore": 3,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-13T14:00:06Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-13T19:31:54.745146+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-13T14:00:06Z",
       "lastAgendaAt": "2026-12-11T08:25:10Z",
       "agendaScheduleChange": {
@@ -15207,7 +15210,8 @@
       },
       "finalDetectedAt": "2026-12-13T13:53:48Z",
       "lastDirecteAt": "2026-12-13T14:21:37Z",
-      "actaState": "pending"
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-13T19:31:54.745146+00:00"
     },
     {
       "iso": "2026-12-13",
@@ -16246,13 +16250,14 @@
       "homeScore": 3,
       "awayScore": 6,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-13T15:40:39Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-13T19:32:57.993792+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-13T15:40:39Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T15:40:39Z",
       "lastDirecteAt": "2026-12-13T16:17:06Z",
-      "actaState": "pending"
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-13T19:32:57.993792+00:00"
     },
     {
       "iso": "2026-12-13",
@@ -16271,13 +16276,14 @@
       "homeScore": 4,
       "awayScore": 1,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-13T15:40:39Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-13T19:32:21.150939+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-13T15:40:39Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T15:33:34Z",
       "lastDirecteAt": "2026-12-13T16:17:06Z",
-      "actaState": "pending"
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-13T19:32:21.150939+00:00"
     },
     {
       "iso": "2026-12-13",
@@ -18612,20 +18618,22 @@
       "venue": "PAVELLÓ FRANCESC CASSART",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "153217",
+      "leagueId": "4781",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=153217",
       "status": "FINAL",
       "round": "",
       "homeScore": 4,
       "awayScore": 1,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-13T19:22:56Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-13T19:30:15.993326+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-13T19:22:56Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "finalDetectedAt": "2026-12-13T19:22:56Z",
-      "lastDirecteAt": "2026-12-13T19:22:56Z"
+      "lastDirecteAt": "2026-12-13T19:22:56Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-13T19:30:15.993326+00:00"
     },
     {
       "iso": "2026-12-13",
@@ -18791,20 +18799,22 @@
       "venue": "PAVELLÓ MUNICIPAL D HOQUEI TORRE ROJA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "146413",
+      "leagueId": "4774",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4774&vista=calendar&partido=146413",
       "status": "FINAL",
       "round": "",
       "homeScore": 6,
       "awayScore": 2,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-13T19:22:56Z",
-      "scoreSource": "En directe",
+      "scoreUpdatedAt": "2026-12-13T19:29:50.044563+00:00",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "2026-12-13T19:22:56Z",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
       "lastDirecteAt": "2026-12-13T19:22:56Z",
-      "finalDetectedAt": "2026-12-13T19:22:56Z"
+      "finalDetectedAt": "2026-12-13T19:22:56Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-13T19:29:50.044563+00:00"
     },
     {
       "iso": "2026-12-13",
