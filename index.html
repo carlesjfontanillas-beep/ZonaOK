@@ -493,7 +493,7 @@ body.zok-ui-home main.app > .keyline > #data-label{display:none}
 <script src="zonaok-standing-scope.js?v=20261126-favorits2"></script>
 <script src="zonaok-ranking.js?v=20261210-pronostic-he3"></script>
 <link rel="stylesheet" href="zonaok-push-header.css?v=20261125-push6-page">
-<link rel="stylesheet" href="zonaok-disseny.css?v=20261210-espai-7px1">
+<link rel="stylesheet" href="zonaok-disseny.css?v=20261214-admin-peu-mobil1">
 <script defer src="zonaok-disseny.js?v=20261210-nav-lletres2"></script><script defer src="zonaok-equips.js?v=20261210-escut-hoquei22"></script><script src="zonaok-federacions.js?v=20261212-ws-acta-inapp4"></script><style>.zok-fed-edge[data-zok-federation="WS"]{border-left-color:#42c9a5!important}.zok-fed-label[data-zok-federation="WS"]{background:#42c9a5!important;color:#10283c!important}#results-list h3.zok-standing-ranking-heading[data-zok-federation="WS"]{background:#42c9a5!important;color:#10283c!important}.zok-fed-switch button[data-federation="ws"][aria-pressed="true"]{background:#42c9a5!important;color:#10283c!important}</style>
 <link rel="stylesheet" href="zonaok-acta-fitxa.css?v=20261130-incidencies-equips1"><script defer src="zonaok-acta-fitxa.js?v=20261212-hc-official-player-names"></script>
 
@@ -527,14 +527,14 @@ body.zok-recent-mode main.app #zok-resultats-7dies .zok-recent-filters{row-gap:7
 .match .zok-shared-match-live.is-live{background:#e2f5e8;border-radius:4px;padding:2px 3px}
 </style>
 </head>
-<body>
+<body class="zok-home-shell">
 <main class="app">
   <header class="mast">
     <div>
       <a class="brand zok-brand-home" href="index.html?v=20261126-logo-home1" aria-label="ZONAOK · Inici" title="Inici" style="display:block;color:inherit;text-decoration:none">ZONA<span>OK</span></a>
       <div class="strap">ELS TEUS PARTITS &#xB7; EL TEU HOQUEI</div>
     </div>
-    <div class="zok-header-actions"><a class="zok-favorites-top" href="favorits.html?v=20261204-cerca-boxes2" aria-label="Obrir Favorits" title="Favorits"><span aria-hidden="true">☆</span><strong>Favorits</strong></a><a class="zok-push-top" href="notificacions.html?v=20261213-iphone6" aria-label="Obrir Notificacions" title="Notificacions"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg></a><button type="button" class="zok-home-top" data-tab="home" aria-label="Inici" title="Inici"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v12h14V9M9 21v-7h6v7"/></svg></button><button id="refresh-home" data-public-refresh type="button" class="primary" title="Actualitzar dades publicades" aria-label="Actualitzar dades">&#x21BB;</button></div>
+    <div class="zok-header-actions"><a class="zok-favorites-top" href="favorits.html?v=20261204-cerca-boxes2" aria-label="Obrir Favorits" title="Favorits"><span aria-hidden="true">☆</span><strong>Favorits</strong></a><a class="zok-push-top" href="notificacions.html?v=20261213-iphone6" aria-label="Obrir Notificacions" title="Notificacions"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg></a><button type="button" class="zok-home-top" data-tab="home" aria-label="Inici" title="Inici"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v12h14V9M9 21v-7h6v7"/></svg></button><button id="refresh-home" hidden type="button" class="primary" title="Obrir eines d’actualització" aria-label="Obrir eines d’actualització">&#x21BB;</button></div>
   </header>
   <section class="zok-home-heading" aria-label="Agenda dels favorits">
     <div class="section-head">
@@ -3601,20 +3601,11 @@ window.ZonaOKRefreshMatches=window.ZonaOKRefreshSources=async function(){
      window.requestAnimationFrame(()=>window.scrollTo({top:0,behavior:'instant'}));
    }
    mode('home','home');
-   const syncRefreshLabel=()=>{const admin=window.ZonaOKAdminDevice?.allowed();yellow.title=admin?'Obrir eines d’actualització':'Actualitzar dades publicades';yellow.setAttribute('aria-label',yellow.title);};
-   syncRefreshLabel();new MutationObserver(syncRefreshLabel).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+   const syncRefreshVisibility=()=>{yellow.hidden=!window.ZonaOKAdminDevice?.allowed();};
+   syncRefreshVisibility();new MutationObserver(syncRefreshVisibility).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
    let previousState='home',previousTab='home';
-   yellow.onclick=async()=>{
-     if(!window.ZonaOKAdminDevice?.allowed()){
-       if(yellow.disabled)return;
-       yellow.disabled=true;yellow.setAttribute('aria-busy','true');
-       try{
-         if(typeof window.ZonaOKPullRefresh==='function')await window.ZonaOKPullRefresh();
-         else if(document.body.classList.contains('zok-recent-mode'))await window.ZonaOKRefreshRecent?.();
-         else await window.ZonaOKRefreshSources?.();
-       }finally{yellow.disabled=false;yellow.removeAttribute('aria-busy');}
-       return;
-     }
+   yellow.onclick=()=>{
+     if(!window.ZonaOKAdminDevice?.allowed())return;
      if(document.body.classList.contains('zok-ui-import')){
        mode(previousState,previousTab);
      }else{

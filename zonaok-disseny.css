@@ -26,7 +26,7 @@ body main.app > .mast .zok-favorites-top strong{font-size:13px}
 body main.app > .mast :is(.zok-push-top,.zok-home-top){width:40px;min-width:40px;flex:0 0 40px;padding:0!important;color:#ffc17c}
 body main.app > .mast :is(.zok-push-top,.zok-home-top) svg{width:21px;height:21px;flex:none}
 body main.app > .mast :is(.zok-favorites-top,.zok-push-top)[aria-current="page"]{border-color:#ffc17c;background:#305a77}
-body main.app > .mast #refresh-home{display:inline-grid!important;place-items:center;width:29px;min-width:29px;height:40px;min-height:40px;flex:0 0 29px;padding:0!important;background:transparent;color:#c1daec;border:0;border-radius:9px;font-size:25px;line-height:1;text-decoration:none}
+html.zok-admin-device body main.app > .mast #refresh-home{display:inline-grid!important;place-items:center;width:29px;min-width:29px;height:40px;min-height:40px;flex:0 0 29px;padding:0!important;background:transparent;color:#c1daec;border:0;border-radius:9px;font-size:25px;line-height:1;text-decoration:none}
 body main.app > .mast #refresh-home::after{content:none!important}
 body main.app > .mast :is(a,button){touch-action:manipulation}
 body main.app .section-head h2,body main.app .zok-page-heading h1,body main.app .zok-jp-hero h2{
@@ -64,7 +64,7 @@ body .zok-nav-divider{width:1px!important;flex:0 0 1px!important;align-self:stre
 @media(max-width:400px){body main.app > .mast,body main.app > .mast.zok-notifications-mast{padding-inline:10px!important;gap:3px!important}body main.app > .mast > .zok-header-actions{gap:3px!important}body main.app > .mast .zok-favorites-top{padding-inline:6px!important;font-size:12px}body main.app > .mast .zok-favorites-top strong{font-size:12px}body main.app > .mast :is(.zok-push-top,.zok-home-top){width:34px;min-width:34px;flex-basis:34px}body main.app > .mast #refresh-home{width:25px;min-width:25px;flex-basis:25px}}
 
 body.zok-ui-home main.app .zok-ui-home-section .section-head h2{font-size:var(--zok-ui-title)!important}
-body.zok-recent-mode main.app > .mast #refresh-home{display:inline-grid!important}
+/* El botó no es fa visible en canviar de pestanya si el dispositiu no és administrador. */
 
 /* Inici: títol dels favorits per damunt del selector de setmana. */
 body main.app > .zok-home-heading{display:none}
@@ -173,3 +173,19 @@ body main.app #jp-list .zok-jp-row{margin:0 0 var(--zok-vertical-space)!importan
 body main.app #jp-list .zok-jp-row:last-child{margin-bottom:0!important}
 body main.app #jp-profile .zok-jp-match-card{margin:0 0 var(--zok-vertical-space)!important}
 body main.app #jp-profile .zok-jp-upcoming{margin:0 0 var(--zok-vertical-space)!important}
+
+/* El botó d'encapçalament és d'administració; la recàrrega automàtica segueix sent pública. */
+html:not(.zok-admin-device) body main.app > .mast #refresh-home,
+body main.app > .mast #refresh-home[hidden]{display:none!important}
+
+/* La barra inferior ocupa només la seva alçada i la zona de gestos del telèfon. */
+@media(max-width:480px){
+  body.zok-home-shell{--zok-home-bottom-safe:env(safe-area-inset-bottom,0px);--zok-home-bottom-bar:54px}
+  body.zok-home-shell main.app{padding-bottom:calc(var(--zok-home-bottom-safe) + var(--zok-home-bottom-bar) + 7px)!important}
+  body.zok-home-shell .bottom.zok-bottom-nav{
+    bottom:0!important;padding:3px 6px var(--zok-home-bottom-safe)!important;
+  }
+}
+@media(min-width:401px) and (max-width:430px){
+  html.zok-admin-device body.zok-home-shell main.app > .mast.zok-fed-preview{padding-inline:10px!important}
+}
