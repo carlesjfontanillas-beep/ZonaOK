@@ -86,14 +86,14 @@ function keeperEditor(model,id,scope){
      seen.add(pid);return true;
    }).map(a=>({id:K.playerKey(scope,a.playerId),name:a.name}));
  }
- if(!roster.home.length&&!roster.away.length)return null;
+ if(roster.home.length<2&&roster.away.length<2)return null;
  const box=el('details','zok-af-keepers'),summary=el('summary','','Gols encaixats per porter');
  function paintNote(open){
    const old=K.stored()[key],fields={},groups=el('div','zok-af-keeper-groups'),hint=el('p','zok-af-muted');
    hint.setAttribute('role','status');
    if(old&&(!Array.isArray(old.scores)||scores[0]!==old.scores[0]||scores[1]!==old.scores[1]))hint.textContent='El marcador ha canviat. Les anotacions anteriors no es compten.';
    for(const [i,side] of ['home','away'].entries()){
-     if(!roster[side].length)continue;
+     if(roster[side].length<2)continue;
      const goalCount=scores[1-i],prev=K.teamNote(old,scores,side),group=el('fieldset','zok-af-keeper-side');
      group.append(el('legend','',(f[side]||(i?'Visitant':'Local'))+' · '+goalCount+' GC equip'));
      const goalFields=[],playedFields=[];

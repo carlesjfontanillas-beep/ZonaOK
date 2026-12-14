@@ -56,14 +56,19 @@ function summary(scope,id,acts,db=stored()){
  }
  return ans;
 }
+function mergeNotes(previous,scores,data,scope,roster){
+ const note=makeRecord(scores,data,scope,roster);
+ for(const side of SIDES)if(!Object.hasOwn(data,side))note[side]=teamNote(previous,scores,side);
+ return note;
+}
 function setNote(scope,key,scores,data,roster){
  if(!key)throw Error('Falta l’identificador del partit.');
- const old=read(root.localStorage), note=makeRecord(scores,data,scope,roster);
+ const old=read(root.localStorage), note=mergeNotes(old[key],scores,data,scope,roster);
  if(!note.home&&!note.away)delete old[key];else old[key]=note;
  root.localStorage.setItem(KEY,JSON.stringify(old));
  root.dispatchEvent(new Event('zonaok:porters-canvi'));
  return note;
 }
-if(typeof module!=='undefined'&&module.exports){module.exports={playerKey,recordKey,makeRecord,teamNote,individual,matchNote,summary};return;}
+if(typeof module!=='undefined'&&module.exports){module.exports={playerKey,recordKey,makeRecord,mergeNotes,teamNote,individual,matchNote,summary};return;}
 root.ZonaOKKeepers={playerKey,recordKey,stored,teamNote,individual,matchNote,summary,setNote,EMPTY};
 })(typeof window==='undefined'?null:window);

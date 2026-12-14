@@ -30,3 +30,11 @@ test('entrenament de tot el dia: sense hora inventada i compatible amb l’anter
  const hour=Z.cleanTraining({...base,time:'00:00'});
  assert.equal(hour.time,'00:00');assert.equal(hour.allDay,undefined);
 });
+
+test('una banda amb un sol porter queda amagada i no perd anotacions anteriors',()=>{
+ const old=K.makeRecord(scores,{away:{goals:['P17','P17','',''],played:[]}},'HC',roster);
+ const n=K.mergeNotes(old,scores,{home:{goals:['P21','P89'],played:[]}},'HC',roster);
+ assert.deepEqual(n.away,old.away);
+ assert.deepEqual(K.individual(n,scores,'away','P17'),{goals:2,unassigned:2});
+ assert.equal(K.mergeNotes(old,[5,2],{home:{goals:['P21','P89'],played:[]}},'HC',roster).away,null);
+});
