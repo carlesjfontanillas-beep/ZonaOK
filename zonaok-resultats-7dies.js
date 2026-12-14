@@ -532,7 +532,7 @@
     const link=make('a','zok-video-link');const camera=document.createElementNS('http://www.w3.org/2000/svg','svg');camera.setAttribute('viewBox','0 0 24 24');camera.setAttribute('fill','currentColor');camera.setAttribute('aria-hidden','true');camera.innerHTML='<rect x="2" y="5" width="14" height="14" rx="3"/><path d="M17 9l5-3v12l-5-3z"/>';link.append(camera,document.createTextNode('Vídeo'));link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.title=ws?'Veure el partit a WSE Rink Hockey TV':'Veure el partit a OK Liga TV';link.setAttribute('aria-label',link.title);
     return link;
   }
-  function buildCard(row) {
+  function buildCard(row, friendlyBadge, friendlyMore) {
     if(activePeriod==='live')row=window.ZonaOKLiveIncidents?.overlayScore(row)||row;
     const card = make('article', 'match gray');
     card.classList.add('zok-recent-card');
@@ -546,6 +546,14 @@
     const time = make('strong', 'zok-recent-time', row.time);
     const date = make('small', 'zok-recent-day', prettyDate(row.iso));
     top.append(category, time, date);
+    if(friendlyBadge){
+      card.classList.add('zok-friendly-card','zok-friendly-results-card');
+      const extra=make('div','zok-friendly-header-extra');extra.append(friendlyBadge,friendlyMore);top.append(extra);
+      const teams=make('div','teams'),center=make('div','middle');
+      center.append(make('strong','score',validResult(row)?Number(row.homeScore)+' : '+Number(row.awayScore):'– : –'));
+      teams.append(buildTeam(row.home,row.homeLogo,row,'home'),center,buildTeam(row.away,row.awayLogo,row,'away'));
+      card.append(top,teams);return card;
+    }
     const heLive=activePeriod==='live'&&row.federation==='HE';
     const liveActa=activePeriod==='live' && (isNacional(row)||heLive);
     const nacionalLeague=norm(row.competition)==='NACIONAL CATALANA MASCULINA'?'4774':norm(row.competition)==='NACIONAL CATALANA FEMENINA'?'4775':'';
@@ -679,7 +687,7 @@
   }
 
   function renderFriendlies(officialCount=null){
-    if(content)window.ZonaOKFriendlies?.renderResults(content,{counter,officialCount,period:activePeriod,missing:onlyMissingActa,club:clubFilter.value,category:categoryFilter.value});
+    if(content)window.ZonaOKFriendlies?.renderResults(content,{counter,officialCount,period:activePeriod,missing:onlyMissingActa,renderCard:buildCard,matches:r=>clubMatches(r,clubFilter.value)&&categoryMatches(r,categoryFilter.value,availableCategories,selectedCategory)});
   }
   function renderCards(focusRow) {
     const club = clubFilter.value, category = categoryFilter.value;

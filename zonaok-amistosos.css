@@ -123,3 +123,26 @@ body main.app .zok-home-heading .zok-home-heading-side{
 .zok-friendly-dialog .zok-friendly-stats-opt-in[hidden]{display:none}
 .zok-friendly-dialog .zok-friendly-stats-opt-in > input[type=checkbox]{flex:0 0 auto;width:17px;min-height:17px;height:17px;margin:0;accent-color:#fbc252}
 @media (max-width:460px){.zok-friendly-stat-groups{grid-template-columns:minmax(0,1fr)}}
+
+/* Estil de les llistes de partits: es conserva el format de la pantalla. */
+.zok-friendly-player-card{border-left:5px solid #8653bd!important}
+.zok-friendly-player-heading,.zok-friendly-header-extra{display:flex;align-items:center;gap:4px;min-width:0}
+.zok-friendly-player-heading{flex-wrap:wrap}
+:is(.zok-friendly-player-card,.zok-friendly-results-card,.zok-friendly-compact) .zok-friendly-label{display:inline-flex;align-items:center;min-height:0;padding:3px 4px;box-sizing:border-box;border:0;border-radius:4px;background:#5b2b84;color:white;font-size:9px;font-weight:850;line-height:1;letter-spacing:0;text-transform:uppercase;white-space:nowrap}
+.zok-friendly-more{cursor:pointer}
+.zok-friendly-player-card .zok-friendly-more{font:inherit;font-size:12px;padding:5px 8px;min-height:28px;border:1px solid #52738a;border-radius:9px;background:#173650;color:#edf6ff}
+.zok-friendly-header-extra .zok-friendly-more{display:inline-grid;place-items:center;min-height:23px;min-width:23px;width:23px;height:23px;padding:0;border:1px solid #173a5733;border-radius:6px;background:#ffffff55;color:#173a57;font-size:15px;line-height:1}
+.zok-friendly-detail-actions{margin-top:8px}
+.match.zok-friendly-compact{width:100%;min-width:0;box-sizing:border-box;padding:5px 8px;border-radius:12px;display:flex;flex-direction:column;gap:3px}
+.match.zok-friendly-compact .match-top{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:4px;align-items:center;margin:0;padding:0}
+.match.zok-friendly-compact .pill{padding:3px 6px;font-size:9px;line-height:1.15}
+.match.zok-friendly-compact .zok-recent-time{font-size:12px;white-space:nowrap;color:#17324a}
+.match.zok-friendly-compact .zok-recent-day{font-size:10px;white-space:nowrap;color:#526d85}
+.match.zok-friendly-compact .teams{display:grid;grid-template-columns:minmax(0,1fr) 52px minmax(0,1fr);align-items:center;margin:0;min-height:32px;gap:4px}
+.match.zok-friendly-compact .side{display:flex;flex-direction:row;align-items:center;gap:4px;min-width:0;text-align:left}
+.match.zok-friendly-compact .side:last-child{flex-direction:row-reverse;text-align:right}
+.match.zok-friendly-compact .side strong{min-width:0;font-size:10px;overflow-wrap:anywhere;line-height:1.12}
+.match.zok-friendly-compact .crest{flex:0 0 26px;width:26px;height:26px;border-radius:7px}
+.match.zok-friendly-compact .crest img{width:23px;height:23px;object-fit:contain}
+.match.zok-friendly-compact .score{font-size:19px;white-space:nowrap;line-height:1.1}
+.match.zok-friendly-compact .score-note{display:none}
