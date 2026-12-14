@@ -1,11 +1,12 @@
 import {error,uuid} from './engine.mjs';
+import {snapshot,snapshotAt} from './keeper-snapshot.mjs';
 // Verified FECAPA acta 4789/152574. Community notes never change federation data.
 export const keeperFixtures=Object.freeze({
   'HC|4789|152574':{scores:[4,2],roster:{home:['70071','66705']}}
 });
 const matchKey=/^(HC|HE|WS)\|[0-9]{1,12}\|[0-9]{1,12}$/;
 const playerId=/^[A-Za-z0-9][A-Za-z0-9_-]{0,80}$/;
-let cache,reading;
+let cache;
 function valid(config){
   if(!config||!Array.isArray(config.scores)||config.scores.length!==2||
      !config.scores.every(n=>Number.isSafeInteger(n)&&n>=0&&n<=99)||
@@ -20,22 +21,23 @@ function valid(config){
 async function catalogue(env){
   if(env.KEEPER_CATALOG_ENABLED!=='yes')return keeperFixtures;
   if(cache&&Date.now()-cache.at<60000)return cache.matches;
-  if(reading)return reading;
-  reading=(async()=>{
-    try{
-      const r=await fetch('https://carlesjfontanillas-beep.github.io/ZonaOK/zonaok-porters-editables.json',
-        {redirect:'error',headers:{'Cache-Control':'no-cache'},signal:AbortSignal.timeout(6000)});
-      if(!r.ok)throw error(503,'catalog_unavailable');
-      const body=await r.text();
-      if(body.length>2000000)throw error(503,'catalog_unavailable');
-      const data=JSON.parse(body);
-      if(data?.schema!=='zonaok-editable-keepers-v1'||!data.matches||Array.isArray(data.matches))
-        throw error(503,'catalog_unavailable');
-      cache={at:Date.now(),matches:data.matches};
-      return cache.matches;
-    }finally{reading=null;}
-  })();
-  return reading;
+  try {
+    const url=new URL('https://carlesjfontanillas-beep.github.io/ZonaOK/zonaok-porters-editables.json');
+    url.searchParams.set('v',String(Math.floor(Date.now()/60000)));
+    const r=await fetch(url,{redirect:'error',headers:{'Cache-Control':'no-cache'},signal:AbortSignal.timeout(4500)});
+    if(!r.ok)throw error(503,'catalog_unavailable');
+    const body=await r.text();
+    if(body.length>2000000)throw error(503,'catalog_unavailable');
+    const data=JSON.parse(body);
+    if(data?.schema!=='zonaok-editable-keepers-v1'||!data.matches||Array.isArray(data.matches))
+      throw error(503,'catalog_unavailable');
+    cache={at:Date.now(),matches:data.matches};
+    return cache.matches;
+  }catch{
+    if(cache&&Date.now()-cache.at<3600000)return cache.matches;
+    if(Date.now()-snapshotAt<86400000)return snapshot;
+    throw error(503,'catalog_unavailable');
+  }
 }
 export async function keeperFixture(id,env){
   if(!matchKey.test(id))throw error(404,'unknown_match');
