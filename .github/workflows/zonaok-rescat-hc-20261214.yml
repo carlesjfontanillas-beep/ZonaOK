@@ -1,8 +1,5 @@
 name: ZonaOK - Correcció puntual HC 12 i 13 de desembre
 on:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/zonaok-rescat-hc-20261214.yml']
   workflow_dispatch:
 permissions:
   contents: write
