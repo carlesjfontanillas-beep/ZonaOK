@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-14T04:05:02Z",
+  "updatedAt": "2026-12-14T07:25:36Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-14T04:04:51Z",
@@ -168441,7 +168441,7 @@
       "matchId": "",
       "leagueId": "",
       "actaUrl": "",
-      "status": "",
+      "status": "AJORNAT",
       "round": "",
       "homeScore": null,
       "awayScore": null,
@@ -168449,7 +168449,14 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-14T07:25:36Z",
+      "agendaScheduleHold": {
+        "previousIso": "2026-12-12",
+        "previousTime": "15:00",
+        "source": "FECAPA",
+        "officialUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4820&vista=calendar",
+        "reason": "official_slot_unassigned"
+      }
     },
     {
       "iso": "2026-12-12",
