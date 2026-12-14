@@ -17,7 +17,10 @@ dialog::backdrop{background:#010a15bb} fieldset{margin:9px 0;padding:0;border:0;
 #feedback{min-height:1.3em;font-size:.82rem;color:#c3e9ee}.log{list-style:none;padding:0;margin:10px 0 0}.log li{display:flex;align-items:center;justify-content:space-between;gap:6px;border-top:1px solid #365573;padding:5px 0;font-size:.83rem}.log button{padding:0 6px}
 .hint{font-size:.78rem;color:#bed3e4;margin-top:6px}.demo{display:block;margin-bottom:8px}
 .history{margin-top:10px;border-top:1px solid #365573}.history summary{padding:9px 5px;min-height:44px;cursor:pointer;font-size:.88rem;font-weight:750}.history .log{margin-top:0;max-height:28dvh;overflow-y:auto;overscroll-behavior:contain}
-.log button{color:#ffd7ce;flex:0 0 auto}.empty{padding:4px 5px;color:#bed3e4;font-size:.78rem}
+.log button{color:#ffd7ce;flex:0 0 auto}
+.player{display:grid;grid-template-columns:1fr;gap:4px;padding-top:5px;font-size:.81rem}
+.player select{max-width:100%;width:100%;min-height:44px;background:var(--blue);color:inherit;border:1px solid var(--border);border-radius:11px;padding:4px 8px;font:inherit}
+.player select:disabled{opacity:.57}.player small{font-size:.77rem}.empty{padding:4px 5px;color:#bed3e4;font-size:.78rem}
 </style>
 <body><header><h1>ZonaOK · En directe</h1></header>
 <small class="demo">Prova interactiva · Partit fictici. Les anotacions no es comparteixen i es perden en recarregar.</small>
@@ -31,6 +34,9 @@ dialog::backdrop{background:#010a15bb} fieldset{margin:9px 0;padding:0;border:0;
 <header><h2 id="sheet-title">Afegeix una incidència</h2><button id="close" type="button">Tanca</button></header>
 <fieldset><legend>Estat del partit</legend><div class="stages" id="stages"></div></fieldset>
 <fieldset><legend>1 · Tria l’equip</legend><div class="row"><button id="home" type="button" aria-pressed="false">Local</button><button id="away" type="button" aria-pressed="false">Visitant</button></div></fieldset>
+<label class="player">Jugador (opcional)
+<select id="player" aria-describedby="roster-note" disabled><option value="">Sense jugador</option></select>
+<small id="roster-note">Tria l’equip per veure els jugadors de les actes anteriors (dades de prova).</small></label>
 <fieldset><legend>2 · Què ha passat?</legend><div id="actions" class="tiles"></div></fieldset>
 <label class="clock">Minut (opcional) <input id="minute" type="number" inputmode="numeric" min="0" max="120" placeholder="—"></label>
 <p id="feedback" role="status"></p><p class="hint">Només «Gol» suma al marcador. Pots eliminar qualsevol entrada de l’historial.</p>
@@ -41,8 +47,36 @@ dialog::backdrop{background:#010a15bb} fieldset{margin:9px 0;padding:0;border:0;
 const phases={start:['▶','Inici'],first:['①','1a part'],break:['Ⅱ','Descans'],second:['②','2a part'],final:['■','Final']};
 const actions={goal:['⚽','Gol'],foul:['✋','Falta'],direct:['➜','F. directa','Falta directa'],penalty:['◎','Penal'],blue:['▣','Blava','Targeta blava'],red:['🟥','Vermella','Targeta vermella']};
 const $=s=>document.getElementById(s),sheet=$('sheet'),log=$('log'),recent=$('recent'),feedback=$('feedback');
-const events=[];let team='',seq=0;
-function title(e){const a=(phases[e.kind]||actions[e.kind]);return (e.minute==null?'':e.minute+'′ · ')+a[0]+' '+(a[2]||a[1])+(e.team==='home'?' · Local':e.team==='away'?' · Visitant':'');}
+// Fictitious matches with player appearances. They never use real names or feeds.
+const pastActs=[
+ {id:'demo-new',played:'2026-12-12',closed:true,teams:{
+  home:[{id:'home-a',name:'Local A',number:8},{id:'home-b',name:'Local B',number:14}],
+  away:[{id:'away-a',name:'Visitant A',number:8},{id:'away-b',name:'Visitant B',number:11}]}},
+ {id:'demo-old',played:'2026-12-05',closed:true,teams:{
+  home:[{id:'home-a',name:'Local A',number:4},{id:'home-c',name:'Local C',number:5}],
+  away:[{id:'away-a',name:'Visitant A',number:6},{id:'away-c',name:'Visitant C',number:19}]}},
+ {id:'demo-future',played:'2026-12-21',closed:false,teams:{home:[{id:'wrong',name:'No disponible',number:1}],away:[]}}
+];
+const events=[];let team='',seq=0,roster=[];
+function fromPreviousActs(side,fixtureDate){
+ const seen=new Set(),out=[];
+ const acts=pastActs.filter(a=>a.closed===true&&a.played<fixtureDate).sort((a,b)=>b.played.localeCompare(a.played));
+ for(const act of acts){
+  for(const p of act.teams[side]||[]){
+   if(!p.id||!p.name||seen.has(p.id))continue;
+   seen.add(p.id);out.push(p);
+  }
+ }
+ return out;
+}
+function renderRoster(side){
+ const field=$('player');roster=fromPreviousActs(side,'2026-12-20');
+ field.replaceChildren(new Option('Sense jugador',''));
+ for(const p of roster)field.add(new Option((Number.isInteger(p.number)?'#'+p.number+' · ':'')+p.name,p.id));
+ field.disabled=roster.length===0;
+ $('roster-note').textContent=roster.length?'Darreres actes disponibles · Dades de prova.':'No hi ha jugadors en actes anteriors per a aquest equip.';
+}
+function title(e){const a=(phases[e.kind]||actions[e.kind]);return (e.minute==null?'':e.minute+'′ · ')+a[0]+' '+(a[2]||a[1])+(e.team==='home'?' · Local':e.team==='away'?' · Visitant':'')+(e.player?' · '+e.player.name:'');}
 function remove(id,button){
  const i=events.findIndex(e=>e.id===id);if(i<0)return;
  const entryTitle=title(events[i]);
@@ -68,7 +102,7 @@ function paint(){
  $('history-empty').hidden=events.length>0;
  for(const b of $('stages').children)b.setAttribute('aria-pressed',String(b.dataset.kind===state?.kind));
 }
-function pick(t){team=t;for(const side of ['home','away'])$(side).setAttribute('aria-pressed',String(side===t));feedback.textContent='';}
+function pick(t){if(team!==t){team=t;renderRoster(t);}for(const side of ['home','away'])$(side).setAttribute('aria-pressed',String(side===t));feedback.textContent='';}
 function record(kind){
  const phase=kind in phases;
  const state=events.findLast(e=>e.kind in phases)?.kind;
@@ -78,7 +112,12 @@ function record(kind){
  if(kind==='final'&&!window.confirm('Marcar el partit com a final provisional?'))return;
  const n=$('minute'),minute=n.value===''?null:Number(n.value);
  if(n.validity.badInput||minute!==null&&(!Number.isInteger(minute)||minute<0||minute>120)){feedback.textContent='Indica un minut vàlid o deixa’l en blanc.';n.focus();return;}
- const item={id:++seq,kind,team:phase?'':team,minute};events.push(item);feedback.textContent='Anotat · '+title(item);paint();
+ const player=phase?null:roster.find(p=>p.id===$('player').value);
+ const item={id:++seq,kind,team:phase?'':team,minute,...(player?{player:{id:player.id,name:player.name}}:{})};
+ events.push(item);
+ // A selection concerns one play only so a quick next tap won't attribute it accidentally.
+ if(!phase)$('player').value='';
+ feedback.textContent='Anotat · '+title(item);paint();
 }
 for(const [target,definitions] of [['stages',phases],['actions',actions]])for(const [kind,[icon,label,full]] of Object.entries(definitions)){
  const button=document.createElement('button'),em=document.createElement('span');button.type='button';button.dataset.kind=kind;em.className='tileicon';em.setAttribute('aria-hidden','true');em.textContent=icon;button.append(em,label);button.setAttribute('aria-label',full||label);button.onclick=()=>record(kind);$(target).append(button);
