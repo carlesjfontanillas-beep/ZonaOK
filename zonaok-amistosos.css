@@ -152,6 +152,24 @@ body main.app .zok-home-heading .zok-home-heading-side{
 .zok-friendly-dialog .zok-friendly-clock input::-webkit-date-and-time-value{display:grid;place-items:center;min-height:30px;line-height:30px;margin:0;padding:0}
 .zok-friendly-dialog .zok-friendly-clock input::-webkit-datetime-edit{display:flex;align-items:center;justify-content:center;height:30px;line-height:30px;margin:0;padding:0}
 .zok-friendly-clock-all-day{grid-template-columns:repeat(2,minmax(0,1fr)) auto;align-items:end}
-.zok-friendly-dialog .zok-friendly-all-day{display:flex;align-items:center;justify-content:center;gap:4px;padding:0 3px 0 0;min-height:34px;white-space:nowrap}
-.zok-friendly-dialog .zok-friendly-all-day input[type=checkbox]{width:15px;min-width:15px;height:15px;min-height:15px;padding:0;margin:0;accent-color:#ffc35d}
+/* El commutador comparteix la caixa de Data i Hora, amb l’accent daurat quan és actiu. */
+.zok-friendly-dialog .zok-friendly-all-day{
+ box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:5px;
+ height:34px;min-height:34px;padding:0 7px;border:1px solid #719cba;border-radius:8px;
+ background:#153955;color:#ecf5ff;font-size:12px;font-weight:650;white-space:nowrap;cursor:pointer
+}
+.zok-friendly-dialog .zok-friendly-all-day input[type=checkbox]{
+ -webkit-appearance:none;appearance:none;box-sizing:border-box;display:grid;place-items:center;
+ flex:0 0 13px;width:13px;min-width:13px;height:13px;min-height:13px;padding:0;margin:0;
+ border:1px solid #a9c5d8;border-radius:4px;background:transparent;color:inherit;cursor:inherit
+}
+.zok-friendly-dialog .zok-all-day-selected .zok-friendly-all-day{
+ border-color:#fbc252;background:#fbc252;color:#10283c
+}
+.zok-friendly-dialog .zok-friendly-all-day input:checked{border-color:currentColor}
+.zok-friendly-dialog .zok-friendly-all-day input:checked::after{
+ content:"";width:6px;height:3px;border:solid currentColor;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)
+}
+.zok-friendly-dialog .zok-friendly-all-day:has(input:focus-visible){outline:2px solid #fff;outline-offset:2px}
+.zok-friendly-dialog .zok-friendly-all-day:has(input:focus-visible) input{outline:none}
 .zok-friendly-dialog .zok-all-day-selected input[type=time]{opacity:.38;cursor:not-allowed}
