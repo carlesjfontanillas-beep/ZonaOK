@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   corregir:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 13
     env:
       ZONAOK_BROWSER: webkit
@@ -54,7 +54,7 @@ jobs:
           from zonaok_fecapa_unificat import write_compatibility,utc_now
           root=Path(".")
           wanted={}
-          keys=["4811|155354","4791|159295","4781|154034","4782|150948","4786|152236"]
+          keys=["4811|155354","4791|159295","4781|154034","4782|150948","4786|152236","4779|148211","4786|152232","4789|152962"]
           working={}
           packet=Path("imports/jugadors-maintenance-state.json")
           state=json.loads(packet.read_text())
@@ -73,7 +73,7 @@ jobs:
               r.update(leagueId=l,matchId=m,actaUrl=f"https://www.hoqueipatins.fecapa.cat/?liga={l}&vista=calendar&partido={m}")
           for key in keys:
               l,m=key.split("|")
-              hits=[r for r in rows if str(r.get("leagueId"))==l and str(r.get("matchId"))==m and r.get("iso") in ("2026-12-12","2026-12-13")]
+              hits=[r for r in rows if str(r.get("leagueId"))==l and str(r.get("matchId"))==m and r.get("iso") in ("2026-12-08","2026-12-11","2026-12-12","2026-12-13")]
               if len(hits)==1:
                   working[key]=(hits[0],copy.deepcopy(hits[0]))
           save_doc()
@@ -125,7 +125,7 @@ jobs:
           python -m pip install 'playwright>=1.55,<2' 'jsonschema>=4.23,<5'
           python -m playwright install --with-deps webkit
           python -m unittest discover -s tests -p test_jugadors_acta_names.py -v
-      - name: Revalidar només les cinc actes pendents
+      - name: Revalidar només les vuit actes pendents
         run: |
           set -euo pipefail
           git pull --ff-only origin main
