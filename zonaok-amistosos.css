@@ -232,3 +232,7 @@ body main.app .zok-home-heading .zok-home-heading-side{
 .zok-entry-editor .zok-friendly-stats-opt-in[hidden]{display:none}
 
 .zok-friendly-stats-list .zok-friendly-keeper-name{color:#fbc252}
+
+.match.zok-friendly-compact .zok-friendly-compact-head{display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-start;gap:4px 7px;margin:0 0 3px;padding:0}
+.zok-friendly-compact-head .zok-friendly-header-extra{order:2;margin-left:auto}
+.zok-friendly-compact-head .zok-friendly-label{font-size:11px;padding:4px 7px;border-radius:6px 6px 6px 2px}

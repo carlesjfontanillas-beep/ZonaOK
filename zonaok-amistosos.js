@@ -229,9 +229,10 @@ function drawCard(r,compact=false){
  teams.append(side(r.home,'home'),middle,side(r.away,'away'));
  if(compact){
    card.classList.add('zok-friendly-compact');
-   const head=make('div','match-top'),extra=make('div','zok-friendly-header-extra');
+   // La temporada amaga .match-top; el distintiu ha d'anar a la capçalera visible.
+   const head=make('div','match-date zok-friendly-compact-head'),extra=make('div','zok-friendly-header-extra');
    extra.append(friendlyBadge(),friendlyMore(r));
-   head.append(make('span','pill',r.category),make('strong','zok-recent-time',r.time),make('small','zok-recent-day',shortDay.format(new Date(r.date+'T12:00:00Z'))),extra);
+   head.append(make('small','zok-recent-day',shortDay.format(new Date(r.date+'T12:00:00Z'))),make('strong','zok-recent-time',r.time),extra);
    card.append(head,teams);return card;
  }
  card.append(top,date,teams);
