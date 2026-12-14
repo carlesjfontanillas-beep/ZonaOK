@@ -26,10 +26,16 @@ const mount=()=>{
  const css=document.createElement('style');css.textContent=`
  #zok-pull-status{position:fixed;top:max(9px,env(safe-area-inset-top));left:50%;transform:translate(-50%,-150%);z-index:9999;background:#06243e;color:#f6fbff;border:1px solid #6e9db6;border-radius:22px;padding:9px 15px;font-size:13px;font-weight:700;transition:transform .12s ease;max-width:92vw;text-align:center;pointer-events:none}
  #zok-pull-status.zok-visible{transform:translate(-50%,0)}
+ html.zok-week-swipe-active,html.zok-week-swipe-active body{overscroll-behavior-x:none}
+ html.zok-week-swipe-active :is(#home-cards,#results-list){touch-action:pan-y pinch-zoom}
  .zok-nav-scroll{touch-action:pan-x!important}
  main.app button,main.app a{touch-action:manipulation}
  `;document.head.append(css);document.body.append(status);
  let gesture=null,refreshing=false,timer=0,blockedUntil=0,blockedPoint=null;
+ const weekEnabled=()=>!!root.ZonaOKWeekGesture?.enabled()&&!document.body.classList.contains('zok-eq-mode');
+ const syncWeek=()=>document.documentElement.classList.toggle('zok-week-swipe-active',weekEnabled());
+ new MutationObserver(syncWeek).observe(document.body,{attributes:true,attributeFilter:['class','data-zok-ui-tab']});
+ root.addEventListener('pageshow',syncWeek);syncWeek();
  const show=msg=>{if(status.textContent!==msg)status.textContent=msg;status.classList.add('zok-visible')};
  const hide=()=>{if(!refreshing)status.classList.remove('zok-visible')};
  async function refresh(){
@@ -46,9 +52,10 @@ const mount=()=>{
  const nestedScroll=target=>{for(let n=target;n&&n!==main;n=n.parentElement){const c=getComputedStyle(n);if((/(auto|scroll)/.test(c.overflowX)&&n.scrollWidth>n.clientWidth+2)||(/(auto|scroll)/.test(c.overflowY)&&n.scrollHeight>n.clientHeight+2))return true}return false};
  main.addEventListener('touchstart',e=>{
   gesture=null;if(e.touches.length!==1||document.querySelector('dialog[open]')||e.target.closest?.(ignore)||nestedScroll(e.target))return;
-  const t=e.touches[0];if(t.clientX<20||t.clientX>innerWidth-20)return;
+  const t=e.touches[0];
   const control=e.target.closest?.('a,button,[role="button"]:not(.match),.zok-week-nav');
-  const week=!control&&root.ZonaOKWeekGesture?.enabled(),pull=!control&&!refreshing&&top();
+  const week=!control&&weekEnabled()&&t.clientX>=10&&t.clientX<=innerWidth-10;
+  const pull=!control&&!refreshing&&top()&&t.clientX>=20&&t.clientX<=innerWidth-20;
   if(week||pull)gesture={id:t.identifier,x:t.clientX,y:t.clientY,week,pull,kind:''};
  },{passive:true});
  main.addEventListener('touchmove',e=>{
@@ -68,7 +75,7 @@ const mount=()=>{
   const dx=t.clientX-g.x,dy=t.clientY-g.y,kind=g.kind||axis(dx,dy,g.week,g.pull&&top()),result=action(kind,dx,dy);
   if(result==='refresh'&&!top()){hide();return}
   if(!result){hide();return}
-  if((result==='next'||result==='previous')&&!root.ZonaOKWeekGesture?.enabled()){hide();return}
+  if((result==='next'||result==='previous')&&!weekEnabled()){hide();return}
   if(e.cancelable)e.preventDefault();blockedUntil=performance.now()+350;blockedPoint={x:t.clientX,y:t.clientY};
   if(result==='refresh')void refresh();else{hide();requestAnimationFrame(()=>root.ZonaOKWeekGesture.change(result==='next'?1:-1))}
  },{passive:false});
