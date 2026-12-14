@@ -102,7 +102,7 @@ function exactLinkedTeam(row,side,label){
  if(exact&&candidates.length===0&&league(exact))return exact;
  return null;
 }
-function bindTeamLink(node,row,side,label=row?.[side]){
+function bindTeamLink(node,row,side,label=row?.[side],fallback){
  if(!node||!String(row?.[side]||'').trim()||!['home','away'].includes(side)||node.dataset.zokTeamLink)return node;
  node.dataset.zokTeamLink='1';node.classList.add('zok-team-link');node.tabIndex=0;
  node.setAttribute('role','button');node.setAttribute('aria-haspopup','dialog');node.setAttribute('aria-label','Obrir fitxa de '+(label||row[side]));
@@ -120,7 +120,7 @@ function bindTeamLink(node,row,side,label=row?.[side]){
      let team=exactLinkedTeam(row,side,label);
      if(!team&&failures.length){await load();team=exactLinkedTeam(row,side,label);}
      if(!ui.d.open)return;
-     if(!team){hint.textContent='No he pogut identificar aquest equip i categoria al catàleg d’Equips.';return;}
+     if(!team){if(typeof fallback==='function'){ui.d.close();fallback();return;}hint.textContent='No he pogut identificar aquest equip i categoria al catàleg d’Equips.';return;}
      openTeam(team,ui);
    }catch{if(ui.d.open)hint.textContent='No s’ha pogut carregar la fitxa. Tanca-la i torna-ho a provar.';}
  };
