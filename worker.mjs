@@ -1,6 +1,7 @@
 import {DurableObject} from 'cloudflare:workers';
 import {change,empty,error,parse,ready,view} from './engine.mjs';
 import {fixture,visible} from './fixtures.mjs';
+import {keeperChange,keeperFixture,keeperIntent,keeperView} from './keepers.mjs';
 const origin='https://carlesjfontanillas-beep.github.io';
 const identity = /^[a-f0-9]{64}$/;
 function respond(body,status=200) {return Response.json(body,{status,headers:{
@@ -34,6 +35,26 @@ export default {async fetch(req,env) {
     const url=new URL(req.url);
     if(url.pathname==='/health' && req.method==='GET') return respond({service:'zonaok-community'});
     if(url.pathname==='/v1/matches' && req.method==='GET') return respond({matches:visible(env,Date.now())});
+    if(url.pathname.startsWith('/v1/keepers/')){
+      let id;try{id=decodeURIComponent(url.pathname.slice('/v1/keepers/'.length));}catch{throw error(404,'unknown_match');}
+      const config=keeperFixture(id),stub=env.MATCH_EVENTS.getByName('keepers:'+id);
+      if(req.method==='GET')return respond(await stub.readKeepers(id));
+      if(req.headers.get('Origin')!==origin) return respond({error:'origin_not_allowed'},403);
+      if(req.method==='OPTIONS')return new Response(null,{status:204,headers:{
+        'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Methods':'GET,POST,OPTIONS',
+        'Access-Control-Allow-Headers':'Content-Type,X-ZonaOK-Editor','Vary':'Origin'
+      }});
+      if(req.method!=='POST')return respond({error:'method'},405);
+      if(!/^application\/json(?:\s*;|$)/i.test(req.headers.get('Content-Type')??''))return respond({error:'content_type'},415);
+      const raw=req.headers.get('X-ZonaOK-Editor')??'',ip=req.headers.get('CF-Connecting-IP');
+      if(!identity.test(raw))return respond({error:'editor_missing'},400);
+      if(!ip||!env.EDITOR_HMAC||env.EDITOR_HMAC.length<32)return respond({error:'unavailable'},503);
+      const data=await smallJson(req);keeperIntent(data,config);
+      const key=await crypto.subtle.importKey('raw',enc.encode(env.EDITOR_HMAC),{name:'HMAC',hash:'SHA-256'},false,['sign']);
+      const [actor,network]=await Promise.all([hmac(key,'keepers:'+id+':editor:'+raw),hmac(key,'keepers:'+id+':network:'+ip)]);
+      const result=await stub.writeKeepers(id,data,actor,network);
+      return result.error?respond({error:result.error},result.status):respond(result);
+    }
     const match=url.pathname.match(/^\/v1\/matches\/([A-Za-z0-9:_%-]{1,90})$/);
     if(!match) return respond({error:'unknown_match'},404);
     let id; try{id=decodeURIComponent(match[1]);}catch(_){return respond({error:'unknown_match'},404);}
@@ -60,6 +81,18 @@ export default {async fetch(req,env) {
   } catch(e) {return reject(e);}
 }};
 export class MatchEvents extends DurableObject {
+  readKeepers(id){return keeperView(this.ctx.storage.kv.get('keepers'),keeperFixture(id));}
+  writeKeepers(id,data,actor,network){
+    try{
+      const fixture=keeperFixture(id), intent=keeperIntent(data,fixture);
+      return this.ctx.storage.transactionSync(()=>{
+        const state=this.ctx.storage.kv.get('keepers');
+        const next=keeperChange(state,intent,actor,network,Date.now());
+        if(next!==state)this.ctx.storage.kv.put('keepers',next);
+        return keeperView(next,fixture);
+      });
+    }catch(e){return {error:e.status?e.message:'unavailable',status:e.status??503};}
+  }
   read(id) {const config=fixture(id,this.env);return view(this.ctx.storage.kv.get('feed')??empty(),config,Date.now());}
   write(id,intent,actor,network) {
     try {

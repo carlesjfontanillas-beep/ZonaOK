@@ -69,3 +69,26 @@ test('a configured real fixture requires explicit opt-in and keeps the demo univ
     assert.equal(v.rosters.home['fake-a'],'Jugador A');
   } finally {await mf.dispose();}
 });
+test('verified keeper annotations: anonymous browser edit, shared read, conflicts and singleton protection',async()=>{
+ const mf=instance({WRITES_ENABLED:'no'});
+ const path='https://worker.test/v1/keepers/HC%7C4789%7C152574';
+ const post=(body,from=origin,editor='a')=>mf.dispatchFetch(path,{method:'POST',
+  headers:{Origin:from,'Content-Type':'application/json','CF-Connecting-IP':'192.0.2.1','X-ZonaOK-Editor':editor.repeat(64)},
+  body:JSON.stringify(body)});
+ try{
+  const snapshot=await (await mf.dispatchFetch(path)).json();
+  assert.deepEqual(snapshot,{scores:[4,2],sides:['home'],revision:0,notes:{}});
+  const base={requestId:randomUUID(),revision:0,scores:[4,2]};
+  assert.equal((await post({...base,sides:{away:{goals:['74912','74912','74912','74912'],played:['74912']}}})).status,400);
+  assert.equal((await post({...base,sides:{home:{goals:['70071','74912'],played:['70071']}}})).status,400);
+  const input={...base,sides:{home:{goals:['70071','66705'],played:['70071','66705']}}};
+  assert.equal((await post(input,'https://unrelated.test')).status,403);
+  assert.equal((await post(input)).status,200);
+  assert.equal((await post(input)).status,200);
+  assert.equal((await post({...input,requestId:randomUUID()},origin,'b')).status,409);
+  const read=await (await mf.dispatchFetch(path)).json();assert.deepEqual(read.notes,input.sides);
+  const next=await post({...input,requestId:randomUUID(),revision:1,sides:{home:{goals:['66705','66705'],played:['66705']}}},origin,'b');
+  assert.equal(next.status,200);assert.equal((await next.json()).revision,2);
+  assert.equal((await mf.dispatchFetch(path.replace('152574','152546'))).status,404);
+ }finally{await mf.dispose();}
+});
