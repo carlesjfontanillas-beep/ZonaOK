@@ -239,10 +239,12 @@ function drawCard(r,compact=false){
 function statsSummary(r){
  const detail=make('details','zok-friendly-stats-summary');detail.append(make('summary','',r.statsOnDevice?'Detall de gols · Només en aquest dispositiu':'Detall de gols'));
  const list=make('div','zok-friendly-stats-list');
- for(const [key,label] of STAT_GROUPS){
+ for(const [key,label,,keeper] of STAT_GROUPS){
    if(!r.playerStats[key]?.length)continue;
    const block=make('div','');block.append(make('strong','',label));
-   const ul=make('ul','');for(const p of r.playerStats[key])ul.append(make('li','',p.name+' · '+p.goals));
+   const ul=make('ul','');for(const p of r.playerStats[key]){
+     const li=make('li','');li.append(make('span',keeper?'zok-friendly-keeper-name':'',p.name),document.createTextNode(' · '+p.goals));ul.append(li);
+   }
    block.append(ul);list.append(block);
  }
  detail.append(list);return detail;

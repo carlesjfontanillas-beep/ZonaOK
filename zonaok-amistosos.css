@@ -230,3 +230,5 @@ body main.app .zok-home-heading .zok-home-heading-side{
 }
 .zok-entry-editor .zok-entry-modes label:has(input:focus-visible){outline:2px solid #fff;outline-offset:2px}
 .zok-entry-editor .zok-friendly-stats-opt-in[hidden]{display:none}
+
+.zok-friendly-stats-list .zok-friendly-keeper-name{color:#fbc252}
