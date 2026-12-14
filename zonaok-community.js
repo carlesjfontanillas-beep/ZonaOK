@@ -19,6 +19,13 @@ function keyFor(row){
  const id=scope+':'+identity(row.leagueId||row.league)+':'+identity(row.officialMatchId||row.matchId||row.id);
  return keyRe.test(id)?id:'';
 }
+const madrile = new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid',hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
+function nearKickoff(row,now=Date.now()){
+  const kickoff=String(row.iso||'').slice(0,10)+' '+String(row.time||'').slice(0,5);
+  if(!/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(kickoff))return false;
+  const midnightSafe=t=>madrile.format(new Date(t));
+  return kickoff>=midnightSafe(now-3*3600e3)&&kickoff<=midnightSafe(now+2*60e3);
+}
 let listings=new Map(),loadedAt=0,inflight=null,dialog;
 const mounted=new WeakMap();
 function updateButtons(){
@@ -42,7 +49,7 @@ function discover(){
  return inflight;
 }
 function attach(container,row){
- const id=keyFor(row);if(!container||!id)return;
+ const id=keyFor(row);if(!container||!id||!nearKickoff(row))return;
  const n=button('⋯',()=>open(row,id),'light zok-community-trigger');n.hidden=true;n.style.setProperty('display','none','important');n.dataset.id=id;
  n.setAttribute('aria-label','Anota incidències del partit');n.setAttribute('aria-haspopup','dialog');
  mounted.set(n,row);container.append(n);queueMicrotask(updateButtons);void discover();
@@ -131,5 +138,5 @@ function open(row,id){
  d.addEventListener('close',()=>{clearInterval(loop);d.remove();if(dialog===d)dialog=null;},{once:true});
 }
 window.ZonaOKCommunity={attach};
-setInterval(()=>void discover(),30000);
+setInterval(()=>{if(document.querySelector('.zok-community-trigger'))void discover();},30000);
 })();
