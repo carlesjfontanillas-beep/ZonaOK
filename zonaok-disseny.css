@@ -68,8 +68,10 @@ body.zok-ui-home main.app .zok-ui-home-section .section-head h2{font-size:var(--
 
 /* Inici: títol dels favorits per damunt del selector de setmana. */
 body main.app > .zok-home-heading{display:none}
-body.zok-ui-home:not(.zok-recent-mode) main.app > .zok-home-heading{display:block;margin:10px 0 9px}
-body main.app .zok-home-heading .section-head{align-items:center;margin:0}
+body.zok-home-shell.zok-ui-home:not(.zok-recent-mode){padding-top:0}
+body.zok-ui-home:not(.zok-recent-mode) main.app > .zok-home-heading{display:block;margin:0 0 9px}
+body main.app .zok-home-heading .section-head{align-items:flex-start;margin:0}
+body main.app .zok-home-heading .overline{display:block;line-height:1.2}
 body main.app .zok-home-heading #home-favorites-title{font-size:var(--zok-ui-title)!important;color:var(--zok-ui-gold)!important;text-transform:uppercase}
 body.zok-ui-home main.app > #zok-week-hero{margin-top:0!important}
 
@@ -98,6 +100,7 @@ body main.app #jp-search-panel .section-head .overline{color:#ecf5ff}
 body main.app > .mast.zok-fed-preview .zok-fed-switch{display:inline-flex;align-items:center;gap:2px;flex:none;white-space:nowrap;margin-right:1px}
 body main.app > .mast.zok-fed-preview .zok-fed-switch button{appearance:none;display:inline-grid;place-items:center;box-sizing:border-box;min-width:28px;height:29px;min-height:29px;padding:0 4px;border:1px solid #7597b0;border-radius:6px;background:#183d5b;color:#ecf5ff;font:inherit;font-size:10px;font-weight:800;line-height:1;cursor:pointer}
 body main.app > .mast.zok-fed-preview .zok-fed-switch button[aria-pressed="true"]{background:#fbc252;border-color:#fbc252;color:#10283c}
+body main.app > .mast.zok-fed-preview .zok-fed-switch button[data-federation="cat"][aria-pressed="true"]{background:#4cc5ee;border-color:#4cc5ee;color:#10283c}
 body main.app > .mast.zok-fed-preview .zok-fed-switch button:focus-visible{outline:2px solid #fff;outline-offset:1px}
 .zok-fed-preview-note[hidden]{display:none!important}
 body main.app > .zok-fed-preview-note:not([hidden]){margin:0 0 8px;padding:7px 9px;border:1px solid #b68b49;border-radius:8px;color:#ffe1a1;background:#3a3325;font-size:11px;line-height:1.35}
