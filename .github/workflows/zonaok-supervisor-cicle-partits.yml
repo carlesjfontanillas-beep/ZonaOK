@@ -40,6 +40,7 @@ jobs:
             .github/zonaok-directe-only
             esp/auto-estat-dades.json
             zonaok-tots-partits.json
+            imports/agenda-daily-report.json
             esp/agenda.json
             esp/classificacions.json
             esp/directe.json
@@ -82,3 +83,15 @@ jobs:
             args+=(--imports-only)
           fi
           python3 scripts/zonaok_match_cycle.py "${args[@]}"
+      - name: Recuperar el repàs d’Agenda HC si falta el torn
+        if: ${{ always() && !cancelled() }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          PYTHONPATH=scripts python3 - <<'PYTHON'
+          from datetime import datetime, timezone
+          from zonaok_match_cycle import recover_hc_agenda
+          if not recover_hc_agenda(datetime.now(timezone.utc)):
+              print("Sense repàs addicional pendent o no és una finestra segura.")
+          PYTHON

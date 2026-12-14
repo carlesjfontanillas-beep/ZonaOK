@@ -54,6 +54,46 @@ class AdaptiveCycle(unittest.TestCase):
         with patch.object(cycle.Path, "exists", return_value=False), patch.object(cycle, "document", return_value=dict(report, capturedAt=now.isoformat())):
             self.assertFalse(cycle.hc_agenda_recovery_due(now))
 
+    def test_hc_agenda_rechecks_stale_daily_capture_before_matches(self):
+        day = "2026-12-14"
+        old = {"schema": "zonaok-agenda-daily-report-v1", "sourceRows": 12148,
+               "capturedAt": local(day, 5, 4).isoformat()}
+        vet = {"iso": day, "time": "18:30", "competition": "LCV GRUP A"}
+        with patch.object(cycle.Path, "exists", return_value=False), patch.object(cycle, "document", return_value=old):
+            with patch.object(cycle, "read_rows", return_value=[vet]):
+                self.assertFalse(cycle.hc_agenda_recovery_due(local(day, 12)))
+                self.assertTrue(cycle.hc_agenda_recovery_due(local(day, 14, 51)))
+                self.assertFalse(cycle.hc_agenda_recovery_due(local(day, 15, 51)))
+                self.assertFalse(cycle.hc_agenda_recovery_due(local(day, 20)))
+            with patch.object(cycle, "read_rows", return_value=[dict(vet, status="AJORNAT")]):
+                self.assertFalse(cycle.hc_agenda_recovery_due(local(day, 14, 51)))
+            active={"iso": day, "time": "14:00"}
+            with patch.object(cycle, "read_rows", return_value=[vet,active]):
+                self.assertFalse(cycle.hc_agenda_recovery_due(local(day, 14, 51)))
+        fresh=dict(old,capturedAt=local(day,14,40).isoformat())
+        with patch.object(cycle.Path, "exists", return_value=False), patch.object(cycle, "document", return_value=fresh), patch.object(cycle, "read_rows", return_value=[vet]):
+            self.assertFalse(cycle.hc_agenda_recovery_due(local(day, 14, 51)))
+        with patch.object(cycle.Path, "exists", return_value=True):
+            self.assertFalse(cycle.hc_agenda_recovery_due(local(day, 14, 51)))
+
+    def test_supervisor_recovers_agenda_only_without_active_or_recent_run(self):
+        day = "2026-12-14"
+        now = local(day, 14, 51)
+        pending = {"status": "in_progress", "event":"schedule",
+                   "created_at": local(day,14,20).isoformat()}
+        recent = {"status":"completed","event":"workflow_dispatch",
+                  "created_at":local(day,14,10).isoformat()}
+        for history, expected in (([],True),([pending],False),([recent],False)):
+            with patch.object(cycle,"hc_agenda_recovery_due",return_value=True), patch.object(cycle,"runs",return_value=history), patch.object(cycle,"dispatch") as dispatch:
+                self.assertEqual(cycle.recover_hc_agenda(now),expected)
+                if expected:
+                    dispatch.assert_called_once_with("zonaok-hc-agenda-recovery.yml")
+                else:
+                    dispatch.assert_not_called()
+        with patch.object(cycle,"hc_agenda_recovery_due",return_value=False), patch.object(cycle,"runs") as runs:
+            self.assertFalse(cycle.recover_hc_agenda(now))
+            runs.assert_not_called()
+
     def test_ws_postmatch_due(self):
         now = local("2026-12-12", 20)
         row = {"leagueId": "342", "matchId": "123", "status": "FINAL",

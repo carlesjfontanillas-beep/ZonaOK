@@ -139,32 +139,44 @@ def hc_capture_due(fixtures, now):
 
 
 def hc_agenda_recovery_due(now, minutes=45):
-    """Retry a missing daily capture only in a verified HC idle interval."""
+    """Recover a missing capture or recheck a stale morning agenda before play."""
     local = now.astimezone(MADRID)
-    if not 6 <= local.hour < 23 or local + timedelta(minutes=minutes) >= local.replace(hour=23, minute=0, second=0, microsecond=0):
+    horizon = now + timedelta(minutes=minutes)
+    if not 6 <= local.hour < 23 or horizon >= local.replace(hour=23, minute=0, second=0, microsecond=0):
         return False
     if Path(".github/zonaok-directe-only").exists():
         return False
     try:
-        report = document("imports/agenda-daily-report.json")
+        try:
+            report = document("imports/agenda-daily-report.json")
+        except FileNotFoundError:
+            report = {}
         at = timestamp(report.get("capturedAt"))
-        if (report.get("schema") == "zonaok-agenda-daily-report-v1"
-                and report.get("sourceRows", 0) > 0 and at
-                and at.astimezone(MADRID).date() == local.date()):
+        captured_today = (report.get("schema") == "zonaok-agenda-daily-report-v1"
+                          and report.get("sourceRows", 0) > 0 and at
+                          and at.astimezone(MADRID).date() == local.date())
+        if captured_today and now - at < timedelta(hours=3):
             return False
         fixtures = read_rows("zonaok-tots-partits.json", "matches")
         if not fixtures:
             return False
-        # A long recovery must not overlap even the preparation phase.
+        upcoming = False
+        # Reserve the original idle interval, even before the preparation phase.
         for row in fixtures:
             interval = match_interval(row, row, now)
             if not interval:
                 continue
             start, _ = interval
-            if (start - timedelta(hours=2) <= now + timedelta(minutes=minutes)
+            if (start - timedelta(hours=2) <= horizon
                     and tracking_deadline(row, row, interval, now) > now):
                 return False
-        return True
+            if (start.date() == local.date()
+                    and now < start <= now + timedelta(hours=4)
+                    and not FINAL.search(str(row.get("status") or ""))
+                    and not all(type(row.get(field)) is int for field in ("homeScore", "awayScore"))):
+                upcoming = True
+        # Preserve missing-capture recovery; a same-day recheck needs an actual fixture.
+        return not captured_today or upcoming
     except (OSError, ValueError, KeyError, TypeError) as error:
         print(f"::warning::HC Agenda: recuperació no verificable: {error}", flush=True)
         return False
@@ -397,6 +409,24 @@ def dispatch(workflow, inputs=None):
             if attempt == 2:
                 raise
             print(f"::warning::{workflow}: error transitori GitHub; reintent {attempt+2}/3", flush=True)
+
+
+def recover_hc_agenda(now):
+    """Supervisor fallback for delayed or omitted GitHub cron slots."""
+    if not hc_agenda_recovery_due(now):
+        return False
+    recovery = "zonaok-hc-agenda-recovery.yml"
+    for workflow in (recovery, "zonaok-auto-agenda.yml", "zonaok-nocturn-hc-agenda.yml"):
+        for run in runs(workflow):
+            if run.get("status") in ACTIVE:
+                print(f"{workflow}: agenda activa o en cua; no es duplica", flush=True)
+                return False
+            at = timestamp(run.get("created_at"))
+            if run.get("event") == "workflow_dispatch" and at and now - at < timedelta(minutes=45):
+                print(f"{workflow}: petició d’agenda recent; no es duplica", flush=True)
+                return False
+    dispatch(recovery)
+    return True
 
 
 def launch(name, *, followup=False):

@@ -249,11 +249,12 @@ def validate_publication(before,after,packet,report):
     return removed
 
 def write(p,d):Path(p).write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-async def recover_calendar_schedules(ctx,report,old,rows):
+async def recover_calendar_schedules(ctx,report,old,rows,*,today=None):
     """Confirm missing/stale HC slots against the official competition calendar."""
     from zonaok_agenda_dates_review import calendar_check
-    today=datetime.now(MADRID).date()
+    today=today or datetime.now(MADRID).date()
     cut=(today-timedelta(days=7)).isoformat()
+    verify_through=(today+timedelta(days=1)).isoformat()
     incoming=index(rows,pair,range(len(rows)))
     existing=index(old,pair,range(len(old)))
     unresolved=[]
@@ -262,7 +263,8 @@ async def recover_calendar_schedules(ctx,report,old,rows):
         if score_tuple(a) or a.get('actaState')=='available' or FINAL.search(clean(a.get('status'))) or LIVE.search(clean(a.get('status'))):continue
         candidates=incoming.get(pair(a),[])
         if len(existing[pair(a)])!=1:continue
-        if len(candidates)==1 and slot(rows[candidates[0]])==slot(a) and a['iso']>today.isoformat():continue
+        # The general list can still repeat the old date for imminent fixtures.
+        if len(candidates)==1 and slot(rows[candidates[0]])==slot(a) and a['iso']>verify_through:continue
         if len(candidates)>1:continue
         unresolved.append((i,'Verify missing or stale Agenda slot',[slot(rows[j]) for j in candidates]))
     report['dailyCalendarCandidates']=len(unresolved)
