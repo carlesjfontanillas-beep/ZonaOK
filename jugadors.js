@@ -717,6 +717,8 @@ function heMatches(rows){
 function heSum(a,k){const v=a.map(x=>x.stats?.[k]).filter(x=>Number.isInteger(x)&&x>=0);return v.length?v.reduce((s,n)=>s+n,0):null}
 function heKeeper(a){const acts=a.filter(x=>x.position==='goalkeeper'),m=acts.filter(x=>['home','away'].includes(x.side)&&Number.isInteger(x.homeScore)&&Number.isInteger(x.awayScore)),gc=m.reduce((s,x)=>s+(x.side==='home'?x.awayScore:x.homeScore),0),gf=m.reduce((s,x)=>s+(x.side==='home'?x.homeScore:x.awayScore),0);return {acts:acts.length,n:m.length,gc:m.length?gc:null,gf:m.length?gf:null,avg:m.length?gc/m.length:null}}
 function appendPlayerUpcoming(host,members,federation){
+ const friendlies=el('div','zok-friendly-list');friendlies.hidden=true;host.append(friendlies);
+ window.ZonaOKFriendlies?.playerMatches(friendlies,members,federation);
  const details=el('details','zok-jp-upcoming'),summary=el('summary','zok-jp-btn','↑ Pròxims partits'),list=el('div','');details.style.cssText='margin:10px 0';summary.style.cssText='cursor:pointer;display:block;text-align:center;width:100%;box-sizing:border-box;padding:12px;font-weight:800';details.append(summary,list);host.append(details);
  let loaded=false;
  details.addEventListener('toggle',async()=>{if(!details.open||loaded)return;loaded=true;list.replaceChildren(el('p','zok-jp-note','Carregant pròxims partits…'));

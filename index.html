@@ -494,7 +494,7 @@ body.zok-ui-home main.app > .keyline > #data-label{display:none}
 <script src="zonaok-ranking.js?v=20261210-pronostic-he3"></script>
 <link rel="stylesheet" href="zonaok-push-header.css?v=20261125-push6-page">
 <link rel="stylesheet" href="zonaok-disseny.css?v=20261214-admin-peu-mobil1">
-<link rel="stylesheet" href="zonaok-amistosos.css?v=20261214-privats1">
+<link rel="stylesheet" href="zonaok-amistosos.css?v=20261214-integrats2">
 <script defer src="zonaok-disseny.js?v=20261210-nav-lletres2"></script><script defer src="zonaok-equips.js?v=20261210-escut-hoquei22"></script><script src="zonaok-federacions.js?v=20261212-ws-acta-inapp4"></script><style>.zok-fed-edge[data-zok-federation="WS"]{border-left-color:#42c9a5!important}.zok-fed-label[data-zok-federation="WS"]{background:#42c9a5!important;color:#10283c!important}#results-list h3.zok-standing-ranking-heading[data-zok-federation="WS"]{background:#42c9a5!important;color:#10283c!important}.zok-fed-switch button[data-federation="ws"][aria-pressed="true"]{background:#42c9a5!important;color:#10283c!important}</style>
 <link rel="stylesheet" href="zonaok-acta-fitxa.css?v=20261130-incidencies-equips1"><script defer src="zonaok-acta-fitxa.js?v=20261212-hc-official-player-names"></script>
 
@@ -568,7 +568,6 @@ body.zok-recent-mode main.app #zok-resultats-7dies .zok-recent-filters{row-gap:7
 
   <section class="section">
     <div id="zok-friendly-controls" class="zok-friendly-controls"><p id="zok-friendly-feedback" role="status"></p></div>
-    <div id="zok-friendly-week" class="zok-friendly-list" hidden></div>
     <div id="home-cards" class="cards"></div>
   </section>
   <section class="section hide" id="results-section">
@@ -2545,7 +2544,10 @@ function zonaokHomeFavoriteTitle(teamFavorites,clubFavorites){
  return clubFavorites.map(x=>x.name).join(' · ')||teamFavorites.map(x=>x.team.name||x.team.team).join(' · ')||'Els meus favorits';
 }
 function renderHome(){
- window.ZonaOKFriendlies?.renderWeek(chosenWeek());
+ renderHomeCards();
+ window.ZonaOKFriendlies?.renderWeek(chosenWeek(),exportICS);
+}
+function renderHomeCards(){
  const box=$$('#home-cards');box.replaceChildren();const state=zonaokFavoriteState(),{teamFavorites,clubFavorites}=zonaokHomeFavorites(state);
  $$('#home-favorites-title').textContent=zonaokHomeFavoriteTitle(teamFavorites,clubFavorites);
  const hasClubs=clubFavorites.length>0,hasTeams=teamFavorites.length>0;
@@ -2575,7 +2577,7 @@ function renderHome(){
  }
  const rows=[...found.values()].filter(r=>window.ZonaOKFederacions?.allowRow(r)!==false&&(window.ZonaOKFederacions?.federationCode(r)!=='WS'||teamFavorites.some(({team})=>window.ZonaOKFederacions?.teamAllowed(team.id,'ws')===true&&zonaokFavoriteTeamMatches(r,team,state.teamLeagueIds?.[team.id]||'')))).sort((a,b)=>String(a.iso||'').localeCompare(String(b.iso||''))||String(a.time||'99:99').localeCompare(String(b.time||'99:99')));
  for(const row of rows){
-   box.append(createCard(row,'live'));
+   const card=createCard(row,'live');card.dataset.zokAgendaTime=row.iso+'T'+(row.time||'99:99');box.append(card);
    zonaokPaintResult(box.lastElementChild,row,()=>['home','away'].map(side=>teamFavorites.length?teamFavorites.some(({team})=>zonaokScoreTeamSide(row,team,side)):clubFavorites.some(({name})=>zonaokScoreClubSide(row,name,side))));
  }
  if(!rows.length)box.append(mk('div','empty','Els teus favorits no tenen partits aquesta setmana.'));
@@ -3079,7 +3081,7 @@ function setFavoriteTitle(name,suffix='',highlight=true){
   if(suffix)title.append(mk('span','zok-title-subtitle',suffix));
 }
 window.ZonaOKSetFavoriteTitle=setFavoriteTitle;
-function renderSection(key){const section=SECTIONS[key]||({name:/^favclub\d+$/.test(key)?((zonaokFavoriteClub(Number(key.replace('favclub',''))-1)||'Club favorit')+' · Setmana'):/^favteam\d+$/.test(key)?(()=>{const f=zonaokFavoriteTeam(Number(key.replace('favteam',''))-1);return f?(f.name||f.team)+' · '+f.category:'Equip favorit'})():key,msg:'Partits del favorit',source:BASE,ids:[]});if(!section)return;const standingsFilters=$$('#standings-filters');if(standingsFilters)standingsFilters.hidden=key!=='classificacions';const classStatus=$$('#zonaok-classificacions-status');if(classStatus)classStatus.hidden=key!=='classificacions';weekText();const seasonToggle=$$('#season-toggle');if(seasonToggle){seasonToggle.hidden=['classificacions','barca','celoni','grupalevi','grupinfantil'].includes(key)||/^favclub\d+$/.test(key)||/^favteam\d+$/.test(key);seasonToggle.textContent=showSeason?'Veure setmana':'Tota la temporada';}$$('#results-title').textContent=section.name;$$('#results-eyebrow').textContent='CONSULTA · '+(window.ZonaOKFederacions?.mode==='ws'?'WS':window.ZonaOKFederacions?.mode==='esp'?'HE':window.ZonaOKFederacions?.mode==='cat'?'HC':'HC · HE · WS');$$('#results-note').textContent=section.msg;const box=$$('#results-list');box.replaceChildren();const {start,end}=chosenWeek();if(key==='classificacions'){renderClassificationSection(box);return;}
+function renderSection(key){const section=SECTIONS[key]||({name:/^favclub\d+$/.test(key)?((zonaokFavoriteClub(Number(key.replace('favclub',''))-1)||'Club favorit')+' · Setmana'):/^favteam\d+$/.test(key)?(()=>{const f=zonaokFavoriteTeam(Number(key.replace('favteam',''))-1);return f?(f.name||f.team)+' · '+f.category:'Equip favorit'})():key,msg:'Partits del favorit',source:BASE,ids:[]});if(!section)return;const standingsFilters=$$('#standings-filters');if(standingsFilters)standingsFilters.hidden=key!=='classificacions';const classStatus=$$('#zonaok-classificacions-status');if(classStatus)classStatus.hidden=key!=='classificacions';weekText();const seasonToggle=$$('#season-toggle');if(seasonToggle){seasonToggle.hidden=['classificacions','barca','celoni','grupalevi','grupinfantil'].includes(key)||/^favclub\d+$/.test(key)||/^favteam\d+$/.test(key);seasonToggle.textContent=showSeason?'Veure setmana':'Tota la temporada';}$$('#results-title').textContent=section.name;$$('#results-eyebrow').textContent='CONSULTA · '+(window.ZonaOKFederacions?.mode==='ws'?'WS':window.ZonaOKFederacions?.mode==='esp'?'HE':window.ZonaOKFederacions?.mode==='cat'?'HC':'HC · HE · WS');$$('#results-note').textContent=section.msg;const box=$('#results-list');window.ZonaOKFriendlies?.clearClub(box);box.replaceChildren();const {start,end}=chosenWeek();if(key==='classificacions'){renderClassificationSection(box);return;}
 if(/^favteam\d+$/.test(key)){
  const i=Number(key.replace('favteam',''))-1,fav=zonaokFavoriteTeam(i);
  window.ZonaOKAppendFavoriteTeamActions?.(key,box);
@@ -3089,16 +3091,18 @@ if(/^favteam\d+$/.test(key)){
    .sort((a,b)=>(b.iso+' '+b.time).localeCompare(a.iso+' '+a.time)):[];
  setFavoriteTitle(fav?(fav.name||fav.team):'Equip favorit '+(i+1),fav?.category||'',!!fav?.name);
  $$('#results-note').textContent=rows.length+' partits · '+nom+' · Temporada completa';
- for(const r of rows){box.append(createCard(r,r.league||'live'));zonaokPaintResult(box.lastElementChild,r,()=>['home','away'].map(side=>zonaokScoreTeamSide(r,fav,side)));}
+ for(const r of rows){const c=createCard(r,r.league||'live');c.dataset.zokAgendaTime=r.iso+'T'+(r.time||'99:99');box.append(c);zonaokPaintResult(c,r,()=>['home','away'].map(side=>zonaokScoreTeamSide(r,fav,side)));}
  if(!rows.length)emptyResults(fav?'Cap partit importat d’aquest equip i categoria durant la temporada.':'Selecciona un equip a Favorits per omplir aquest accés.');
+ if(fav)window.ZonaOKFriendlies?.renderClub(box,{start:inici,end:fi,descending:true,matches:r=>[r.home,r.away].some(t=>normalize(t.category)===fav.category&&zonaokFavoriteTeamKey(t.name)===zonaokFavoriteTeamKey(fav.team)),update:n=>{$('#results-note').textContent=(rows.length+n)+' partits · '+nom+' · Temporada completa';}});
  return;
 }
 if(/^favclub\d+$/.test(key)){
  const i=Number(key.replace('favclub',''))-1,name=zonaokFavoriteClub(i),rows=zonaokFavoriteClubRows(i);
  setFavoriteTitle(name||'Club favorit '+(i+1),'Setmana');
  $$('#results-note').textContent=rows.length+' partits del club aquesta setmana.';
- for(const r of rows){box.append(createCard(r,'live'));zonaokPaintResult(box.lastElementChild,r,()=>['home','away'].map(side=>zonaokScoreClubSide(r,name,side)));}
+ for(const r of rows){const c=createCard(r,'live');c.dataset.zokAgendaTime=r.iso+'T'+(r.time||'99:99');box.append(c);zonaokPaintResult(c,r,()=>['home','away'].map(side=>zonaokScoreClubSide(r,name,side)));}
  if(!rows.length)emptyResults(name?'Cap partit importat d’aquest club aquesta setmana.':'Selecciona un club a Favorits per omplir aquest accés.');
+ if(name)window.ZonaOKFriendlies?.renderClub(box,{start,end,matches:r=>[r.home,r.away].some(t=>zonaokFavoriteClubMatches({home:t.name,away:''},name)),update:n=>{$('#results-note').textContent=(rows.length+n)+' partits del club aquesta setmana.';}});
  return;
 }
 if(key==='grupalevi'||key==='grupinfantil'){if(window.ZonaOKFederacions?.mode==='esp'){emptyResults('Aquest equip no participa en les competicions HE publicades.');return;}mostrarTemporadaJugador(key,box);return;}
@@ -3109,8 +3113,9 @@ if(key==='celoni'||key==='barca'){
   const clubName=key==='celoni'?'CP Sant Celoni':'Bar\u00E7a';
   setFavoriteTitle(clubName,'Setmana');
   $$('#results-note').textContent=rows.length+' partits del club aquesta setmana.';
-  for(const r of rows){box.append(createCard(r,'live'));zonaokPaintResult(box.lastElementChild,r,()=>['home','away'].map(side=>zonaokScoreClubSide(r,clubName,side)));}
+  for(const r of rows){const c=createCard(r,'live');c.dataset.zokAgendaTime=r.iso+'T'+(r.time||'99:99');box.append(c);zonaokPaintResult(c,r,()=>['home','away'].map(side=>zonaokScoreClubSide(r,clubName,side)));}
   if(!rows.length)emptyResults('Cap partit importat d\u2019aquest club aquesta setmana.');
+  window.ZonaOKFriendlies?.renderClub(box,{start,end,descending:showSeason,matches:r=>[r.home,r.away].some(t=>clubOf(t.name)===club),update:n=>{$('#results-note').textContent=(rows.length+n)+' partits del club aquesta setmana.';}});
   return;
 }
 emptyResults('No hi ha partits disponibles per a aquesta secci\u00F3.',section.ids);}
@@ -3764,8 +3769,8 @@ window.ZonaOKRefreshMatches=window.ZonaOKRefreshSources=async function(){
 </script>
 <script defer src="zonaok-gestos.js?v=20261125-relectura1"></script>
   <script defer src="zonaok-live-incidents.js?v=20261211-ws2"></script>
-  <script defer src="zonaok-amistosos.js?v=20261214-privats1"></script>
-  <script defer src="zonaok-resultats-7dies.js?v=20261214-amistosos1"></script>
+  <script defer src="zonaok-amistosos.js?v=20261214-integrats2"></script>
+  <script defer src="zonaok-resultats-7dies.js?v=20261214-integrats2"></script>
   <script defer src="zonaok-golejadors.js?v=20261128-incidencies2"></script>
 
   <script defer src="jugadors-nav.js?v=20261209-icones-directes4"></script>
