@@ -2,7 +2,26 @@
   "name": "zonaok-community",
   "main": "worker.mjs",
   "compatibility_date": "2026-07-30",
-  "vars": { "WRITES_ENABLED": "no" },
-  "durable_objects": { "bindings": [{ "name": "MATCH_EVENTS", "class_name": "MatchEvents" }] },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["MatchEvents"] }]
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": {
+    "WRITES_ENABLED": "yes",
+    "DEMO_EXPIRES_AT": "2026-12-14T16:50:00Z"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "MATCH_EVENTS",
+        "class_name": "MatchEvents"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "MatchEvents"
+      ]
+    }
+  ]
 }
