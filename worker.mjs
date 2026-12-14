@@ -1,13 +1,8 @@
 import {DurableObject} from 'cloudflare:workers';
 import {change,empty,error,parse,ready,view} from './engine.mjs';
+import {fixture,visible} from './fixtures.mjs';
 const origin='https://carlesjfontanillas-beep.github.io';
-const readonlyFixture={id:'demo',rosters:{home:{'demo-home':'Jugador fictici A'},away:{'demo-away':'Jugador fictici B'}}};
 const identity = /^[a-f0-9]{64}$/;
-function fixture(id,env) {
-  if(id!=='demo') throw error(404,'unknown_match');
-  const close=Date.parse(env.DEMO_EXPIRES_AT??'');
-  return {...readonlyFixture,enabled:env.WRITES_ENABLED==='yes',open:0,close};
-}
 function respond(body,status=200) {return Response.json(body,{status,headers:{
   'Cache-Control':'no-store','Access-Control-Allow-Origin':origin,'Vary':'Origin','X-Content-Type-Options':'nosniff'
 }});}
@@ -38,8 +33,12 @@ export default {async fetch(req,env) {
   try {
     const url=new URL(req.url);
     if(url.pathname==='/health' && req.method==='GET') return respond({service:'zonaok-community'});
-    if(url.pathname!=='/v1/matches/demo') return respond({error:'unknown_match'},404);
-    const config=fixture('demo',env);
+    if(url.pathname==='/v1/matches' && req.method==='GET') return respond({matches:visible(env,Date.now())});
+    const match=url.pathname.match(/^\/v1\/matches\/([A-Za-z0-9:_%-]{1,90})$/);
+    if(!match) return respond({error:'unknown_match'},404);
+    let id; try{id=decodeURIComponent(match[1]);}catch(_){return respond({error:'unknown_match'},404);}
+    const config=fixture(id,env);
+    if(id!=='demo' && Date.now()<config.open) return respond({error:'unknown_match'},404);
     const stub=env.MATCH_EVENTS.getByName(config.id);
     if(req.method==='GET') return respond(await stub.read(config.id));
     if(req.headers.get('Origin')!==origin) return respond({error:'origin_not_allowed'},403);

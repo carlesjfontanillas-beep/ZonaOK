@@ -50,3 +50,22 @@ test('default configuration fails closed',async()=>{
     assert.equal((await write(mf,action())).status,409);
   } finally {await mf.dispose();}
 });
+test('a configured real fixture requires explicit opt-in and keeps the demo universe separate',async()=>{
+  const now=Date.now();
+  const id='HC:4776:123456';
+  const registration={id,home:'Local fictici',away:'Visitant fictici',enabled:true,opens:new Date(now-3000).toISOString(),
+    closes:new Date(now+5*60000).toISOString(),rosters:{home:{'fake-a':'Jugador A'},away:{'fake-b':'Jugador B'}}};
+  const mf=instance({WRITES_ENABLED:'no',REAL_WRITES_ENABLED:'yes',REAL_FIXTURES_JSON:JSON.stringify([registration])});
+  try {
+    const index=await (await mf.dispatchFetch('https://worker.test/v1/matches')).json();
+    assert.deepEqual(index.matches.map(x=>x.id),[id]);
+    assert.ok(!JSON.stringify(index).includes('Jugador'));
+    assert.equal((await (await mf.dispatchFetch(url)).json()).writable,false);
+    const real=await mf.dispatchFetch('https://worker.test/v1/matches/'+encodeURIComponent(id));
+    const v=await real.json();
+    assert.equal(real.status,200);
+    assert.equal(v.writable,true);
+    assert.equal(v.matchId,id);
+    assert.equal(v.rosters.home['fake-a'],'Jugador A');
+  } finally {await mf.dispose();}
+});
