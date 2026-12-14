@@ -1,0 +1,42 @@
+name: ZonaOK - Correcció puntual calendari Veterans 14-12
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/zonaok-corregir-veterans-20261214.yml']
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: zonaok-calendar-correction-20261214
+  cancel-in-progress: false
+jobs:
+  corregir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Corregir només les dues dates contrastades amb FECAPA
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(TZ=Europe/Madrid date +%F)" = '2026-12-14'
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            python3 scripts/zonaok_fix_veterans_20261214.py
+            git add -- zonaok-tots-partits.json zonaok-data.json
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m 'ZonaOK: sincronitzar els ajornaments de Barça Veterans'
+            if git push origin HEAD:main; then
+              gh workflow run zonaok-pages-selective.yml --ref main
+              exit 0
+            fi
+            sleep 2
+          done
+          exit 1
