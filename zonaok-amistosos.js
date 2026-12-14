@@ -70,27 +70,46 @@ function scopeOf(row){
  if(Object.hasOwn(MODE,direct))return direct;
  return row.federation==='WS'||row.source==='WSE'?'WS':row.federation==='HE'||/^(OK LIGA|IBERDROLA)\b/i.test(row.competition||'')?'HE':'HC';
 }
+const CATEGORY_RULES=[["Prebenjamí",/\b(prebenjami|pb iniciacio)\b/],["Benjamí",/\bbenjami\b/],["Aleví",/\balevi\b/],["Infantil",/\binfantil\b/],["Juvenil",/\bjuvenil\b/],["Júnior",/\bjunior\b/],["MiniFem",/\bmini\s?fem\b/],["FEM 13",/\bfem\s?13\b/],["FEM 15",/\bfem\s?15\b/],["FEM 17",/\bfem\s?17\b/],["FEM 19",/\bfem\s?19\b/],["Veterans",/\b(veterans?|lcv|masters?)\b/],["Sènior",/\b(senior|nacional catalana|[123](?:a)? catalana|ok liga|iberdrola|lliga catalana|supercopa catalana|wse |golden cat (masculina|femenina))/]];
+function categoryFamily(value){const key=norm(value);return CATEGORY_RULES.find(([,re])=>re.test(key))?.[0]||'';}
+function clubLabel(row,side){
+ const explicit=text(row[side+'ClubName'],120);
+ if(explicit)return explicit;
+ const name=text(row[side],120).replace(/\s+[A-Z]$/,'').trim();
+ if(/^(bar|barca|fc barcelona|fcb|fcbetrans|fcbeterans)$/.test(norm(name)))return 'Barça';
+ if(/^(?:(?:cp|club pati) )?sant celoni$|^cpsc[a-d]?$/.test(norm(name)))return 'CP Sant Celoni';
+ return name;
+}
 function catalogFrom(rows){
- const teams=new Map(), categories=new Map(), venues=new Map();
+ const teams=new Map(), categories=new Map(), venues=new Map(), families=new Set();
  for(const row of rows){
    const category=text(row?.competition||row?.category,100);
    const v=text(row?.venue||row?.rink||row?.pista,160);
-   if(norm(v)&&!/^(?:sense pista|pendent|per confirmar|no informat)/.test(norm(v)))venues.set(norm(v),v);
+   if(norm(v)&&!/^(?:sense pista|pendent|per confirmar|no informat)/.test(norm(v))){
+     const key=norm(v);if(!venues.has(key))venues.set(key,{venue:v,clubs:new Map()});
+     const cl=clubLabel(row,'home'), entries=venues.get(key).clubs,k=norm(cl);
+     if(k){const prior=entries.get(k);entries.set(k,{label:prior?.label||cl,count:(prior?.count||0)+1});}
+   }
    if(!norm(category))continue;
    categories.set(norm(category),category);
-   for(const name of [row.home,row.away]){
-     const t=validSide({name,category,scope:scopeOf(row)});
-     if(t)teams.set(teamKey(t),t);
+   const family=categoryFamily(category);if(family)families.add(family);
+   for(const side of ['home','away']){
+     const t=validSide({name:row[side],category,scope:scopeOf(row)});
+     if(t)teams.set(teamKey(t),{team:t,club:clubLabel(row,side),family});
    }
  }
- const cmp=(a,b)=>a.localeCompare(b,'ca',{sensitivity:'base'});
+ const cmp=(a,b)=>a.localeCompare(b,'ca',{sensitivity:'base',numeric:true});
  return {
-    teams:[...teams].map(([id,t])=>({id,label:t.name+' · '+t.category,team:t})).sort((a,b)=>cmp(a.label,b.label)),
+    teams:[...teams].map(([id,t])=>({id,label:t.team.name+(t.family?' · '+t.family:'')+' · '+t.team.scope,...t,search:t.club})).sort((a,b)=>cmp(a.label,b.label)),
     categories:[...categories].map(([id,label])=>({id,label})).sort((a,b)=>cmp(a.label,b.label)),
-    venues:[...venues].map(([id,label])=>({id,label})).sort((a,b)=>cmp(a.label,b.label)),
+    families:CATEGORY_RULES.map(([label])=>label).filter(l=>families.has(l)).map(label=>({id:norm(label),label})),
+    venues:[...venues].map(([id,{venue,clubs}])=>{
+      const list=[...clubs.values()].sort((a,b)=>b.count-a.count||cmp(a.label,b.label));
+      return {id,venue,label:list.length?list[0].label+' · '+venue:venue,search:list.map(x=>x.label).join(' ')};
+    }).sort((a,b)=>cmp(a.label,b.label)),
  };
 }
-if(typeof module!=='undefined'&&module.exports){module.exports={cleanRow,decode,encode,mergeRows,inPeriod,catalogFrom,teamKey,isDay,localNow,cleanTraining,decodeTraining,encodeTraining,trainingKey,withoutDuplicates,TRAIN_TYPES};return;}
+if(typeof module!=='undefined'&&module.exports){module.exports={cleanRow,decode,encode,mergeRows,inPeriod,catalogFrom,categoryFamily,teamKey,isDay,localNow,cleanTraining,decodeTraining,encodeTraining,trainingKey,withoutDuplicates,TRAIN_TYPES};return;}
 const document=root.document;
 const make=(tag,cls,label)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(label!=null)e.textContent=label;return e;};
 const button=(label,cls='')=>{const b=make('button',cls,label);b.type='button';return b;};
@@ -222,22 +241,57 @@ function favorites(){
   return (s.teams||[]).filter(x=>typeof x==='string').map(id=>norm(s.teamNames?.[id]||id.split('|')[1]));
  }catch{return [];}
 }
-function picker(label,items,selected='',rank=()=>0,placeholder='Tria…'){
- const box=make('div','zok-friendly-picker'),wrap=make('label','',label);
- const search=make('input');search.type='search';search.placeholder='Cerca '+label.toLowerCase()+'…';search.setAttribute('aria-label','Cerca: '+label);
- const select=make('select'),help=make('small','zok-friendly-picker-help');wrap.append(select);
- const by=new Map(items.map(v=>[v.id,v]));
- function fill(current){
-  const words=norm(search.value).split(' ').filter(Boolean);
-  const hits=items.filter(v=>words.every(w=>norm(v.label).includes(w))).sort((a,b)=>rank(b)-rank(a));
-  const options=hits.slice(0,60);if(current&&by.has(current)&&!options.some(x=>x.id===current))options.unshift(by.get(current));
-  select.replaceChildren(new Option(placeholder,''),...options.map(v=>new Option(v.label,v.id)));select.value=current;
-  help.textContent=hits.length>60?'Es mostren 60 opcions. Escriu per afinar la cerca.':(!hits.length?'No hi ha coincidències.':'');
+let pickerSerial=0;
+function picker(label,items,selected='',rank=()=>0,placeholder='Tria…',optional=false){
+ const box=make('div','zok-friendly-picker zok-eq-field'),caption=make('label','',label),shell=make('div','zok-eq-input-shell');
+ const input=make('input'),clear=make('button','zok-eq-clear','×'),menu=make('div','zok-eq-options');
+ const key='zok-agenda-picker-'+(++pickerSerial), by=new Map(items.map(v=>[v.id,v]));
+ input.type='search';input.id=key;input.autocomplete='off';input.setAttribute('role','combobox');input.setAttribute('aria-autocomplete','list');input.setAttribute('aria-controls',key+'-options');caption.htmlFor=key;
+ clear.type='button';clear.setAttribute('aria-label','Esborra '+label.toLowerCase());
+ menu.id=key+'-options';menu.setAttribute('role','listbox');menu.setAttribute('aria-label',label);
+ let value=by.has(selected)?selected:'', active=-1, options=[], onPick;
+ const paint=()=>{input.placeholder=by.get(value)?.label||placeholder;clear.hidden=!value&&!input.value;};
+ const close=()=>{menu.hidden=true;input.setAttribute('aria-expanded','false');input.removeAttribute('aria-activedescendant');active=-1;};
+ const choose=id=>{value=id;input.value='';paint();close();onPick?.();};
+ function draw(){
+  const words=norm(input.value).split(' ').filter(Boolean);
+  const hits=items.filter(v=>words.every(w=>norm(v.label+' '+(v.search||'')).includes(w))).sort((a,b)=>rank(b)-rank(a));
+  options=[...(optional?[{id:'',label:placeholder}]:[]),...hits];
+  menu.replaceChildren();
+  if(!hits.length)menu.append(make('p','zok-friendly-picker-help','No hi ha coincidències.'));
+  for(const [index,opt] of options.entries()){
+    const btn=make('button','',opt.label);btn.type='button';btn.id=key+'-option-'+index;btn.tabIndex=-1;
+    btn.setAttribute('role','option');btn.setAttribute('aria-selected',String(opt.id===value));btn.onclick=()=>choose(opt.id);menu.append(btn);
+  }
+  menu.scrollTop=0;menu.hidden=false;input.setAttribute('aria-expanded','true');active=-1;input.removeAttribute('aria-activedescendant');paint();
  }
- search.addEventListener('input',()=>fill(select.value));fill(selected);
- box.append(search,wrap,help);
- return {box,select,by,fill:()=>fill(select.value)};
+ clear.onclick=()=>{choose('');input.focus();draw();};
+ input.addEventListener('focus',draw);
+ input.addEventListener('click',()=>{if(menu.hidden)draw();});
+ input.addEventListener('input',draw);
+ input.addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==input){input.value='';paint();close();}},180));
+ menu.addEventListener('mousedown',e=>e.preventDefault());
+ input.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&!menu.hidden){e.preventDefault();e.stopPropagation();input.value='';paint();close();return;}
+   if(e.key==='Enter'&&!menu.hidden){e.preventDefault();if(active>=0)choose(options[active].id);return;}
+   if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;
+   e.preventDefault();if(menu.hidden)draw();if(!options.length)return;
+   active=active<0?(e.key==='ArrowDown'?0:options.length-1):(active+(e.key==='ArrowDown'?1:-1)+options.length)%options.length;
+   for(const node of menu.querySelectorAll('.zok-agenda-option-active'))node.classList.remove('zok-agenda-option-active');
+   const node=document.getElementById(key+'-option-'+active);if(node){input.setAttribute('aria-activedescendant',node.id);node.classList.add('zok-agenda-option-active');node.scrollIntoView({block:'nearest'});}
+ });
+ shell.append(input,clear);box.append(caption,shell,menu);paint();close();
+ return {box,by,get value(){return value;},set onPick(fn){onPick=fn;},fill:()=>{if(!menu.hidden)draw();}};
 }
+function dateTimeFields(record){
+ const date=make('input');date.type='date';date.required=true;date.min='2000-01-01';date.max='2099-12-31';
+ const today=localNow().slice(0,10),w=week||range();date.value=record?.date||(today>=w.start&&today<=w.end?today:w.start);
+ const time=make('input');time.type='time';time.required=true;time.step='60';time.value=record?.time||'';
+ const d=make('label','','Data'),t=make('label','','Hora');d.append(date);t.append(time);
+ const line=make('div','zok-friendly-clock');line.append(d,t);
+ return {line,date,time};
+}
+function venueChoices(items,id,old){return known(items,id,old,{venue:old});}
 function simple(label,options,value,required=true){
  const wrapper=make('label','',label),select=make('select');select.required=required;
  select.add(new Option('—',''));for(const option of options)select.add(new Option(String(option),String(option)));
@@ -264,18 +318,19 @@ async function openEditor(record=null,draft=false){
    if(draft&&(!c.teams.some(x=>x.id===hId)||!c.teams.some(x=>x.id===aId)||!c.categories.some(x=>x.id===cId)||vId&&!c.venues.some(x=>x.id===vId)))throw Error('Alguna selecció de l’enllaç ja no es troba al catàleg. Tanca’l i torna a triar-la.');
    const form=make('form','zok-friendly-form'),fav=favorites(),shared=record?.visibility==='public';
    if(shared&&!canManage())throw Error('Només l’administrador pot editar un amistós públic.');
-   const cat=picker('Categoria',known(c.categories,cId,record?.category),cId);cat.select.required=true;
-   const rank=x=>(norm(x.team?.category)===cat.select.value?2:0)+(fav.includes(norm(x.team?.name))?1:0);
-   const pickerTeams=known(known(c.teams,hId,hb?.name+' · '+hb?.category,{team:hb}),aId,ab?.name+' · '+ab?.category,{team:ab});
-   const home=picker('Equip local',pickerTeams,hId,rank),away=picker('Equip visitant',pickerTeams,aId,rank);
-   home.select.required=true;away.select.required=true;cat.select.onchange=()=>{home.fill();away.fill();};
-   const venue=picker('Pista (opcional)',known(c.venues,vId,record?.venue),vId,()=>0,'Sense pista assignada');
-   const date=make('input');date.type='date';date.required=true;date.min='2000-01-01';date.max='2099-12-31';const today=localNow().slice(0,10),w=week||range();date.value=record?.date||(today>=w.start&&today<=w.end?today:w.start);
-   const dateLabel=make('label','','Data');dateLabel.append(date);
-   const [h,m]=(record?.time||'').split(':');
-   const hours=simple('Hora',Array.from({length:24},(_,i)=>pad(i)),h), mins=simple('Minuts',Array.from({length:60},(_,i)=>pad(i)),m||'00');
+   const cat=picker('Categoria',c.families,norm(categoryFamily(record?.category)),()=>0,'Filtre per categoria…');
+   const rank=x=>(norm(x.family)===cat.value?2:0)+(fav.includes(norm(x.team?.name))?1:0);
+   const usableTeams=new Map();
+   for(const x of c.teams){
+     const key=x.team.scope+'|'+norm(x.team.name)+'|'+norm(x.family||x.team.category);
+     if(!usableTeams.has(key)||x.id===hId||x.id===aId)usableTeams.set(key,x);
+   }
+   const pickerTeams=known(known([...usableTeams.values()],hId,hb?.name,{team:hb}),aId,ab?.name,{team:ab});
+   const home=picker('Equip local',pickerTeams,hId,rank,'Filtre per club o equip…'),away=picker('Equip visitant',pickerTeams,aId,rank,'Filtre per club o equip…');
+   cat.onPick=()=>{home.fill();away.fill();};
+   const venue=picker('Pista (opcional)',venueChoices(c.venues,vId,record?.venue),vId,()=>0,'Sense pista assignada',true);
+   const {line:clockLine,date,time}=dateTimeFields(record);
    const scoreH=simple('Gols local',Array.from({length:100},(_,i)=>i),record?.homeScore,false),scoreA=simple('Gols visitant',Array.from({length:100},(_,i)=>i),record?.awayScore,false);
-   const clockLine=make('div','zok-friendly-clock');clockLine.append(dateLabel,hours.wrapper,mins.wrapper);
    const scoreLine=make('div','zok-friendly-scoreline');scoreLine.append(scoreH.wrapper,scoreA.wrapper);
    const save=make('button','zok-friendly-primary','Desa l’amistós');save.type='submit';
    const actions=make('div','zok-friendly-line');actions.append(save);
@@ -296,7 +351,7 @@ async function openEditor(record=null,draft=false){
      event.preventDefault();
      try{
        const state=read();if(state.error)throw Error(state.error);
-       const row=cleanRow({id:record?.id||root.crypto.randomUUID(),category:cat.by.get(cat.select.value)?.label,home:home.by.get(home.select.value)?.team,away:away.by.get(away.select.value)?.team,venue:venue.by.get(venue.select.value)?.label||'',date:date.value,time:hours.select.value+':'+mins.select.value,homeScore:scoreH.select.value===''?null:Number(scoreH.select.value),awayScore:scoreA.select.value===''?null:Number(scoreA.select.value)});
+       const row=cleanRow({id:record?.id||root.crypto.randomUUID(),category:cat.by.get(cat.value)?.label,home:home.by.get(home.value)?.team,away:away.by.get(away.value)?.team,venue:venue.by.get(venue.value)?.venue||'',date:date.value,time:time.value,homeScore:scoreH.select.value===''?null:Number(scoreH.select.value),awayScore:scoreA.select.value===''?null:Number(scoreA.select.value)});
        if(row.homeScore!==null&&row.date+'T'+row.time>localNow())throw Error('Podràs afegir el marcador quan hagi passat l’hora del partit.');
        if(state.rows.some(r=>r.id!==row.id&&r.date===row.date&&r.time===row.time&&teamKey(r.home)===teamKey(row.home)&&teamKey(r.away)===teamKey(row.away)))throw Error('Aquest amistós ja està desat.');
        if(visibility?.select.value==='Públic'){
@@ -322,15 +377,10 @@ async function openTraining(record=null){
    if(shared&&!canManage())throw Error('Només l’administrador pot editar un entrenament públic.');
    if(!c.venues.length&&!record?.venue)throw Error('Ara no hi ha pistes disponibles al catàleg.');
    const form=make('form','zok-friendly-form');
-   const type=simple('Tipus d’entrenament',TRAIN_TYPES,record?.type), catKey=norm(record?.category),venueKey=norm(record?.venue);
-   const venue=picker('Pista',known(c.venues,venueKey,record?.venue),venueKey);venue.select.required=true;
-   const category=picker('Categoria (opcional)',known(c.categories,catKey,record?.category),catKey,()=>0,'Sense categoria');
-   const date=make('input');date.type='date';date.required=true;date.min='2000-01-01';date.max='2099-12-31';
-   const today=localNow().slice(0,10),w=week||range();date.value=record?.date||(today>=w.start&&today<=w.end?today:w.start);
-   const dateLabel=make('label','','Data');dateLabel.append(date);
-   const [h,m]=(record?.time||'').split(':');
-   const hours=simple('Hora',Array.from({length:24},(_,i)=>pad(i)),h), mins=simple('Minuts',Array.from({length:60},(_,i)=>pad(i)),m||'00');
-   const clockLine=make('div','zok-friendly-clock');clockLine.append(dateLabel,hours.wrapper,mins.wrapper);
+   const type=picker('Tipus d’entrenament',TRAIN_TYPES.map(label=>({id:label,label})),record?.type,()=>0,'Tria el tipus…');
+   const venueKey=norm(record?.venue),venue=picker('Pista',venueChoices(c.venues,venueKey,record?.venue),venueKey,()=>0,'Filtre per club o pista…');
+   const category=picker('Categoria (opcional)',c.families,norm(categoryFamily(record?.category)),()=>0,'Sense categoria',true);
+   const {line:clockLine,date,time}=dateTimeFields(record);
    const save=make('button','zok-friendly-primary','Desa l’entrenament');save.type='submit';
    const actions=make('div','zok-friendly-line');actions.append(save);
    const visibility=canManage()?simple('Visibilitat',['Privat','Públic'],shared?'Públic':'Privat'):null;
@@ -344,13 +394,13 @@ async function openTraining(record=null){
      };actions.append(del);
    }
    status.textContent='';
-   form.append(type.wrapper,clockLine,venue.box,category.box);if(visibility)form.append(visibility.wrapper);
+   form.append(type.box,clockLine,venue.box,category.box);if(visibility)form.append(visibility.wrapper);
    form.append(status,actions);
    form.onsubmit=(event)=>{
      event.preventDefault();
      try{
        const state=readTrainings();if(state.error)throw Error(state.error);
-       const row=cleanTraining({id:record?.id||root.crypto.randomUUID(),type:type.select.value,date:date.value,time:hours.select.value+':'+mins.select.value,venue:venue.by.get(venue.select.value)?.label,category:category.by.get(category.select.value)?.label||''});
+       const row=cleanTraining({id:record?.id||root.crypto.randomUUID(),type:type.value,date:date.value,time:time.value,venue:venue.by.get(venue.value)?.venue,category:category.by.get(category.value)?.label||''});
        if([...state.rows,...publicTrainings].some(r=>r.id!==row.id&&trainingKey(r)===trainingKey(row)))throw Error('Aquest entrenament ja consta a l’agenda.');
        if(visibility?.select.value==='Públic'){
          if(!shared)writeTrainings([...state.rows.filter(r=>r.id!==row.id),row]);

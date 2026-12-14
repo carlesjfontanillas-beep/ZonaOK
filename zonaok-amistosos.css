@@ -16,13 +16,24 @@
 .zok-friendly-dialog h2{color:#fbc252;font-size:19px;margin:0}
 .zok-friendly-form,.zok-friendly-picker,.zok-friendly-dialog label{display:grid;gap:3px;min-width:0}
 .zok-friendly-form{gap:9px}
-.zok-friendly-picker{padding:5px 0;border-bottom:1px solid #719cba44}
+.zok-friendly-picker{padding:0}
+.zok-friendly-dialog .zok-eq-input-shell{margin-top:0}
+.zok-friendly-dialog .zok-eq-input-shell input,.zok-friendly-clock input:not([type=file]){box-sizing:border-box;height:44px;min-height:44px;padding:8px 10px;border:1px solid #7597b0;border-radius:10px;background:#183d5b;color:#edf6ff}
+.zok-friendly-dialog .zok-eq-input-shell input{padding-right:33px}
+.zok-friendly-dialog .zok-eq-clear{min-height:27px;width:27px;line-height:24px}
+.zok-friendly-dialog .zok-eq-clear[hidden]{display:none}
+.zok-friendly-dialog .zok-eq-options{max-height:min(225px,37dvh);overscroll-behavior:contain}
+.zok-friendly-dialog .zok-eq-options button{min-height:36px;background:#173b55;font-size:14px}
+.zok-friendly-dialog .zok-eq-options button:hover,.zok-friendly-dialog .zok-eq-options .zok-agenda-option-active{background:#285b7d}
+.zok-friendly-dialog .zok-eq-options button[aria-selected=true]{color:#ffcf77}
+.zok-friendly-dialog .zok-eq-options p{padding:4px 8px}
+.zok-friendly-clock input::-webkit-date-and-time-value{text-align:left}
 .zok-friendly-dialog label{font-size:12px;color:#d7eaf6}
 .zok-friendly-dialog input:not([type=file]),.zok-friendly-dialog select{display:block;width:100%;min-width:0;max-width:100%;min-height:44px;padding:4px 7px;border:1px solid #719cba;border-radius:8px;background:#153955;color:#ecf5ff;color-scheme:dark;font:inherit;font-size:16px}
 .zok-friendly-picker-help,.zok-friendly-note,.zok-friendly-status{font-size:12px;color:#c4dae9;margin:5px 0}
 .zok-friendly-form .zok-friendly-status:not(:empty){color:#ffd58a}
 .zok-friendly-status:empty,.zok-friendly-picker-help:empty{display:none}
-.zok-friendly-clock{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr) minmax(0,1fr);gap:5px}
+.zok-friendly-clock{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
 .zok-friendly-scoreline{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
 .zok-friendly-dialog button:focus-visible,.zok-friendly-controls button:focus-visible,.zok-friendly-card button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 

@@ -18,6 +18,10 @@ def norm(s):
     if not isinstance(s, str):return ""
     a=unicodedata.normalize("NFD",s).encode("ascii","ignore").decode("ascii").lower()
     return re.sub(r"[^a-z0-9]+"," ",a).strip()
+CATEGORY_RULES = [("Prebenjamí", r"\b(prebenjami|pb iniciacio)\b"), ("Benjamí", r"\bbenjami\b"), ("Aleví", r"\balevi\b"), ("Infantil", r"\binfantil\b"), ("Juvenil", r"\bjuvenil\b"), ("Júnior", r"\bjunior\b"), ("MiniFem", r"\bmini\s?fem\b"), ("FEM 13", r"\bfem\s?13\b"), ("FEM 15", r"\bfem\s?15\b"), ("FEM 17", r"\bfem\s?17\b"), ("FEM 19", r"\bfem\s?19\b"), ("Veterans", r"\b(veterans?|lcv|masters?)\b"), ("Sènior", r"\b(senior|nacional catalana|[123](?:a)? catalana|ok liga|iberdrola|lliga catalana|supercopa catalana|wse |golden cat (masculina|femenina))")]
+def category_family(value):
+    key=norm(value)
+    return next((label for label,pat in CATEGORY_RULES if re.search(pat,key)), "")
 def field(s, n, optional=False):
     if not isinstance(s,str) or len(s)>n or any(ord(c)<32 for c in s):raise ValueError("Camp invàlid")
     s=s.strip()
@@ -43,6 +47,8 @@ def catalog(packets):
             if source=="HC" and re.match(r"^(ok liga|iberdrola|copa (del rey|del rei|de la reina))\b",norm(cat)):scope="HE"
             if norm(cat):
                 categories.add(norm(cat))
+                family=category_family(cat)
+                if family:categories.add(norm(family))
                 for side in ("home","away"):
                     if norm(r.get(side)):teams.add((scope,norm(cat),norm(r[side])))
             v=r.get("venue") or r.get("rink") or r.get("pista") or ""

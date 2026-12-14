@@ -16,3 +16,11 @@ test('publicar no duplica una còpia del mateix dispositiu',()=>{
  const publicRow={...t,id:'training-example-02',visibility:'public'};
  assert.deepEqual(api.withoutDuplicates([publicRow],[t,{...t,id:'training-example-03',time:'18:00'}],api.trainingKey),[publicRow,{...t,id:'training-example-03',time:'18:00'}]);
 });
+
+test('famílies sense fase i pistes cercables per club, sense canviar el valor desat',()=>{
+ const rows=[{competition:'PREBENJAMÍ OR LLEIDA F1',home:'CP Prova A',venue:'Pavelló Municipal'},{competition:'ALEVÍ OR 10',home:'CP Sant Celoni B',venue:'Pista 2'},{competition:'ALEVÍ PLATA 3',home:'CP Sant Celoni A',venue:'Pista 2'},{competition:'FEM15 GRUP A',home:'CP Prova B',venue:'Pavelló Municipal'}];
+ const c=api.catalogFrom(rows);
+ assert.deepEqual(c.families.map(x=>x.label),['Prebenjamí','Aleví','FEM 15']);
+ const venue=c.venues.find(x=>x.id==='pista 2');assert.equal(venue.label,'CP Sant Celoni · Pista 2');assert.equal(venue.venue,'Pista 2');
+ assert.ok(c.teams.some(x=>x.team.category==='ALEVÍ OR 10'&&!x.label.includes('OR 10')));
+});

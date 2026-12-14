@@ -21,3 +21,9 @@ class TrainingsTest(unittest.TestCase):
             with self.assertRaises(ValueError):apply(e,self.store,self.known)
     def test_cannot_mix_storage_domains(self):
         with self.assertRaises(ValueError):apply(self.event("upsert",training=self.row),{"schema":SCHEMA,"rows":[],"revisions":{}},self.known)
+
+    def test_generic_category_allowed_without_accepting_unknown_categories(self):
+        broad={**self.row,"category":"Infantil"}
+        self.assertEqual(apply(self.event("upsert",training=broad),self.store,self.known)["rows"],[broad])
+        with self.assertRaises(ValueError):
+            apply(self.event("upsert",training={**self.row,"category":"Aleví"}),self.store,self.known)
