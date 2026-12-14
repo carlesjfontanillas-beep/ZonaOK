@@ -124,6 +124,8 @@ jobs:
           mkdir -p "$RUNNER_TEMP/zonaok-pages"
           git archive HEAD | tar -x -C "$RUNNER_TEMP/zonaok-pages"
           test -s "$RUNNER_TEMP/zonaok-pages/index.html"
+          # Rebuild verified keeper eligibility for every public snapshot.
+          python3 scripts/zonaok_keeper_catalogue.py --output "$RUNNER_TEMP/zonaok-pages/zonaok-porters-editables.json"
           du -sh "$RUNNER_TEMP/zonaok-pages"
       - uses: actions/upload-pages-artifact@v3
         if: steps.gate.outputs.run == 'true'

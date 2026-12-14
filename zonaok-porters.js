@@ -17,31 +17,68 @@ function recordKey(scope,league,match){
 }
 const isScore=n=>Number.isInteger(n)&&n>=0&&n<=99;
 function read(store){const raw=store.getItem(KEY);if(!raw)return {};const doc=JSON.parse(raw);if(!doc||typeof doc!=='object'||Array.isArray(doc))throw Error('No s’han pogut llegir les anotacions.');return doc;}
-let publicNotes={}, sharedNotes={}, loadedAt=0, inflight, sharedAt=0, sharedInflight;
-const sharedKey='HC|4789|152574';
-const sharedURL='https://zonaok-community.carles-j-fontanillas.workers.dev/v1/keepers/'+encodeURIComponent(sharedKey);
+let publicNotes={}, sharedNotes={}, loadedAt=0, inflight;
+const sharedURL='https://zonaok-community.carles-j-fontanillas.workers.dev/v1/keepers/';
+const sharedTimes=new Map(), sharedReads=new Map();
 function stored(){return {...publicNotes,...sharedNotes};}
 function sharedMatch(key,scores,side){
  const m=sharedNotes[key];
- return key===sharedKey&&m&&m.scores.every((n,i)=>n===scores[i])&&m.editableSides.includes(side);
+ return m&&m.scores.every((n,i)=>n===scores[i])&&m.editableSides.includes(side);
 }
-function acceptShared(packet){
+function acceptShared(key,packet){
  if(!packet||!Array.isArray(packet.scores)||packet.scores.length!==2||!packet.scores.every(isScore)||
     !Number.isSafeInteger(packet.revision)||!Array.isArray(packet.sides)||!packet.notes||Array.isArray(packet.notes))
    throw Error('Resposta del servidor no vàlida.');
- // Preserve curated notes unless this side has an explicit community value.
- sharedNotes[sharedKey]={...publicNotes[sharedKey],...packet.notes,scores:packet.scores,
+ sharedNotes[key]={...publicNotes[key],...packet.notes,scores:packet.scores,
    revision:packet.revision,editableSides:packet.sides};
- sharedAt=Date.now();
+ sharedTimes.set(key,Date.now());
 }
-async function loadShared(){
- if(Date.now()-sharedAt<15000)return;
- if(sharedInflight)return sharedInflight;
- sharedInflight=(async()=>{
-   try{const r=await root.fetch(sharedURL,{cache:'no-store'});if(r.ok)acceptShared(await r.json());}
-   finally{sharedInflight=null;}
+async function loadShared(key){
+ if(!key||Date.now()-(sharedTimes.get(key)||0)<15000)return;
+ if(sharedReads.has(key))return sharedReads.get(key);
+ const pending=(async()=>{
+   try{
+    const r=await root.fetch(sharedURL+encodeURIComponent(key),{cache:'no-store'});
+    if(r.ok)acceptShared(key,await r.json());
+    else if(r.status===404){delete sharedNotes[key];sharedTimes.set(key,Date.now());}
+   }finally{sharedReads.delete(key);}
  })();
- return sharedInflight;
+ sharedReads.set(key,pending);
+ return pending;
+}
+const queued=new Map();
+let queueTimer;
+function queueMatch(key){
+ if(!key||Date.now()-(sharedTimes.get(key)||0)<15000)return Promise.resolve();
+ if(sharedReads.has(key))return sharedReads.get(key);
+ return new Promise(resolve=>{
+   if(!queued.has(key))queued.set(key,[]);
+   queued.get(key).push(resolve);
+   if(!queueTimer)queueTimer=root.setTimeout(flushQueued,10);
+ });
+}
+async function flushQueued(){
+ queueTimer=null;
+ const keys=[...queued.keys()];
+ for(let i=0;i<keys.length;i+=18){
+   const slice=keys.slice(i,i+18),done=slice.map(k=>[k,queued.get(k)||[]]);
+   for(const k of slice)queued.delete(k);
+   try{
+     const r=await root.fetch(sharedURL.slice(0,-1)+'?keys='+encodeURIComponent(slice.join(',')),{cache:'no-store'});
+     if(r.ok){
+       const packet=await r.json();
+       for(const k of slice){
+         if(Object.hasOwn(packet.matches??{},k))acceptShared(k,packet.matches[k]);
+         else{delete sharedNotes[k];sharedTimes.set(k,Date.now());}
+       }
+     }
+   }catch{}
+   finally{for(const [,resolvers] of done)for(const resolve of resolvers)resolve();}
+ }
+}
+async function loadForMatches(scope,matches){
+ await loadCurated().catch(()=>{});
+ await Promise.all([...new Set((matches||[]).filter(a=>a.position==='goalkeeper').map(a=>matchKey(scope,a)))].map(queueMatch));
 }
 async function saveShared(scope,key,scores,data,roster){
  const m=sharedNotes[key];
@@ -52,17 +89,17 @@ async function saveShared(scope,key,scores,data,roster){
    try{root.localStorage.setItem('ZONAOK_KEEPER_EDITOR_V1',editor);}catch{}
  }
  const body=publicationPayload(scope,key,scores,data,roster,m);
- const response=await root.fetch(sharedURL,{method:'POST',headers:{'Content-Type':'application/json','X-ZonaOK-Editor':editor},body:JSON.stringify({requestId:crypto.randomUUID(),...body})});
- if(response.status===409){sharedAt=0;await loadShared().catch(()=>{});throw Error('Algú ha canviat l’assignació. Tanca i torna a obrir l’acta abans de desar.');}
+ const response=await root.fetch(sharedURL+encodeURIComponent(key),{method:'POST',headers:{'Content-Type':'application/json','X-ZonaOK-Editor':editor},body:JSON.stringify({requestId:crypto.randomUUID(),...body})});
+ if(response.status===409){sharedTimes.delete(key);await loadShared(key).catch(()=>{});throw Error('Algú ha canviat l’assignació. Tanca i torna a obrir l’acta abans de desar.');}
  if(response.status===429)throw Error('Massa canvis seguits. Torna-ho a provar d’aquí a un minut.');
  if(!response.ok)throw Error('No s’ha pogut publicar. No s’ha desat cap canvi.');
- acceptShared(await response.json());
+ acceptShared(key,await response.json());
 }
 
 function legacy(key){try{return read(root.localStorage)[key];}catch{return undefined;}}
-async function loadPublic(){
+async function loadPublic(key=''){
  await loadCurated().catch(()=>{});
- await loadShared().catch(()=>{});
+ await loadShared(key||'HC|4789|152574').catch(()=>{});
  return stored();
 }
 async function loadCurated(){
@@ -164,5 +201,5 @@ function publishURL(scope,key,scores,data,roster){
 }
 const isAdmin=()=>root?.ZonaOKAdminDevice?.allowed?.()===true;
 if(typeof module!=='undefined'&&module.exports){module.exports={playerKey,recordKey,makeRecord,mergeNotes,teamNote,individual,automatic,attributed,useDefaults,matchNote,summary,displayGoalkeeper,publicationPayload};return;}
-root.ZonaOKKeepers={playerKey,recordKey,stored,legacy,teamNote,individual,automatic,attributed,useDefaults,matchNote,summary,displayGoalkeeper,loadPublic,publishURL,sharedMatch,saveShared,isAdmin,EMPTY};
+root.ZonaOKKeepers={playerKey,recordKey,stored,legacy,teamNote,individual,automatic,attributed,useDefaults,matchNote,summary,displayGoalkeeper,loadPublic,loadForMatches,publishURL,sharedMatch,saveShared,isAdmin,EMPTY};
 })(typeof window==='undefined'?null:window);

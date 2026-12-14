@@ -544,15 +544,15 @@ function playerTeamGoalLabel(member,acts,totals){
  return {label:(totals.sp.goals??'—')+' gols'+(totals.partial.includes('goals')&&Number.isInteger(totals.sp.goals)?'*':''),description:''};
 }
 const decimal=n=>n==null?null:n.toLocaleString('ca',{minimumFractionDigits:2,maximumFractionDigits:2});
-function loadKeeperCounts(scope){
- return Promise.allSettled([window.ZonaOKKeepers?.loadPublic(),window.ZonaOKActaFitxa?.loadKeeperDefaults(scope)]);
+function loadKeeperCounts(scope,matches){
+ return Promise.allSettled([matches?window.ZonaOKKeepers?.loadForMatches(scope,matches):window.ZonaOKKeepers?.loadPublic(),window.ZonaOKActaFitxa?.loadKeeperDefaults(scope)]);
 }
 function individualKeeperBlocks(host,id,name,scope,members,matches){
  const box=el('section','zok-jp-individual-keepers'),line=el('p','zok-jp-note');
  const update=()=>{const t=window.ZonaOKKeepers?.summary(scope,id,matches);line.textContent=t?.matches
    ?'Oficials · '+t.goals+' GC en '+t.matches+' '+(t.matches===1?'partit':'partits')+' ('+t.complete+' amb atribució completa). Porter únic a l’acta verificada o assignació publicada.'
    :'Oficials · Encara no hi ha atribucions individuals disponibles.';};
- box.append(el('h3','zok-jp-gold','Gols encaixats individuals'),line);update();host.append(box);loadKeeperCounts(scope).then(update);
+ box.append(el('h3','zok-jp-gold','Gols encaixats individuals'),line);update();host.append(box);loadKeeperCounts(scope,matches).then(update);
  const local=el('p','zok-jp-note','Amistosos · Carregant les anotacions…');box.append(local);
  const read=()=>Promise.resolve(window.ZonaOKFriendlies?.keeperLog(members,scope,id,name)).then(rows=>{
    if(!box.isConnected)return;
@@ -566,7 +566,7 @@ function individualMatchNote(scope,id,match){
  const k=window.ZonaOKKeepers;if(!k||match.position!=='goalkeeper')return null;
  const n=el('span','zok-jp-gold');n.hidden=true;
  const update=()=>{const v=k.matchNote(scope,id,match);n.hidden=!v;if(v)n.textContent=v.goals+' GC porter'+(v.automatic?' · porter únic':v.unassigned?' · anotació parcial':' · anotació ZonaOK');};
- update();loadKeeperCounts(scope).then(update);return n;
+ update();loadKeeperCounts(scope,[match]).then(update);return n;
 }
 function keeperBlock(matches,sp,detail){
  const k=keeperStats(matches);root.append(el('h3','zok-jp-gold','🥅 Estadístiques de porter'));
