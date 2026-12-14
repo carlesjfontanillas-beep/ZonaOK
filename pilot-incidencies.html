@@ -16,6 +16,8 @@ dialog::backdrop{background:#010a15bb} fieldset{margin:9px 0;padding:0;border:0;
 [aria-pressed=true]{background:var(--gold);color:#082239;border-color:var(--gold);font-weight:750}.clock{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:.84rem;margin-top:8px}.clock input{width:62px;min-height:32px;background:var(--blue);color:inherit;border:1px solid var(--border);border-radius:8px}
 #feedback{min-height:1.3em;font-size:.82rem;color:#c3e9ee}.log{list-style:none;padding:0;margin:10px 0 0}.log li{display:flex;align-items:center;justify-content:space-between;gap:6px;border-top:1px solid #365573;padding:5px 0;font-size:.83rem}.log button{padding:0 6px}
 .hint{font-size:.78rem;color:#bed3e4;margin-top:6px}.demo{display:block;margin-bottom:8px}
+.history{margin-top:10px;border-top:1px solid #365573}.history summary{padding:9px 5px;min-height:44px;cursor:pointer;font-size:.88rem;font-weight:750}.history .log{margin-top:0;max-height:28dvh;overflow-y:auto;overscroll-behavior:contain}
+.log button{color:#ffd7ce;flex:0 0 auto}.empty{padding:4px 5px;color:#bed3e4;font-size:.78rem}
 </style>
 <body><header><h1>ZonaOK · En directe</h1></header>
 <small class="demo">Prova interactiva · Partit fictici. Les anotacions no es comparteixen i es perden en recarregar.</small>
@@ -31,8 +33,8 @@ dialog::backdrop{background:#010a15bb} fieldset{margin:9px 0;padding:0;border:0;
 <fieldset><legend>1 · Tria l’equip</legend><div class="row"><button id="home" type="button" aria-pressed="false">Local</button><button id="away" type="button" aria-pressed="false">Visitant</button></div></fieldset>
 <fieldset><legend>2 · Què ha passat?</legend><div id="actions" class="tiles"></div></fieldset>
 <label class="clock">Minut (opcional) <input id="minute" type="number" inputmode="numeric" min="0" max="120" placeholder="—"></label>
-<p id="feedback" role="status"></p><p class="hint">Només «Gol» suma al marcador. Pots desfer una incidència teva.</p>
-<ol id="recent" class="log" aria-label="Última incidència"></ol>
+<p id="feedback" role="status"></p><p class="hint">Només «Gol» suma al marcador. Pots eliminar qualsevol entrada de l’historial.</p>
+<details class="history" open><summary id="history-title">Historial (0)</summary><p id="history-empty" class="empty">Encara no hi ha incidències.</p><ol id="recent" class="log" aria-label="Historial d’incidències"></ol></details>
 </dialog>
 <script>
 'use strict';
@@ -41,14 +43,29 @@ const actions={goal:['⚽','Gol'],foul:['✋','Falta'],direct:['➜','F. directa
 const $=s=>document.getElementById(s),sheet=$('sheet'),log=$('log'),recent=$('recent'),feedback=$('feedback');
 const events=[];let team='',seq=0;
 function title(e){const a=(phases[e.kind]||actions[e.kind]);return (e.minute==null?'':e.minute+'′ · ')+a[0]+' '+(a[2]||a[1])+(e.team==='home'?' · Local':e.team==='away'?' · Visitant':'');}
-function remove(id){const i=events.findIndex(e=>e.id===id);if(i<0)return;events.splice(i,1);feedback.textContent='Incidència desfeta.';paint();}
-function entry(e){const el=document.createElement('li'),label=document.createElement('span'),del=document.createElement('button');label.textContent=title(e);del.type='button';del.textContent='Desfés';del.setAttribute('aria-label','Desfés: '+label.textContent);del.onclick=()=>remove(e.id);el.append(label,del);return el;}
+function remove(id,button){
+ const i=events.findIndex(e=>e.id===id);if(i<0)return;
+ const entryTitle=title(events[i]);
+ if(!window.confirm('Vols eliminar aquesta incidència?\n'+entryTitle))return;
+ const list=button.closest('ol'),target=button.closest('li');
+ const next=(target.nextElementSibling||target.previousElementSibling)?.dataset.id;
+ events.splice(i,1);feedback.textContent='Incidència eliminada: '+entryTitle;paint();
+ (next&&list.querySelector('[data-id="'+next+'"] button')||$(sheet.open?'history-title':'menu')).focus();
+}
+function entry(e){
+ const el=document.createElement('li'),label=document.createElement('span'),del=document.createElement('button');
+ el.dataset.id=e.id;label.textContent=title(e);del.type='button';del.textContent='Elimina';
+ del.setAttribute('aria-label','Elimina: '+label.textContent);del.onclick=()=>remove(e.id,del);
+ el.append(label,del);return el;
+}
 function paint(){
  const state=events.findLast(e=>e.kind in phases);
  $('phase').textContent=state?phases[state.kind][1]+' · Comunitat':'Pendent d’inici';
  $('score').textContent=['home','away'].map(t=>events.filter(e=>e.kind==='goal'&&e.team===t).length).join(' – ');
  log.replaceChildren(...events.toReversed().map(entry));
- recent.replaceChildren(...events.slice(-1).map(entry));
+ recent.replaceChildren(...events.toReversed().map(entry));
+ $('history-title').textContent='Historial ('+events.length+')';
+ $('history-empty').hidden=events.length>0;
  for(const b of $('stages').children)b.setAttribute('aria-pressed',String(b.dataset.kind===state?.kind));
 }
 function pick(t){team=t;for(const side of ['home','away'])$(side).setAttribute('aria-pressed',String(side===t));feedback.textContent='';}
