@@ -173,3 +173,46 @@ body main.app .zok-home-heading .zok-home-heading-side{
 .zok-friendly-dialog .zok-friendly-all-day:has(input:focus-visible){outline:2px solid #fff;outline-offset:2px}
 .zok-friendly-dialog .zok-friendly-all-day:has(input:focus-visible) input{outline:none}
 .zok-friendly-dialog .zok-all-day-selected input[type=time]{opacity:.38;cursor:not-allowed}
+
+/* Entrenaments: una pantalla de formulari i una de cerca sense desplegables retallats. */
+.zok-training-field{display:grid;min-width:0;gap:3px}
+.zok-training-label{font-size:12px;color:#d7eaf6}
+.zok-training-dialog .zok-training-choice{
+ display:flex;align-items:center;justify-content:space-between;gap:8px;
+ text-align:left;min-width:0;padding:5px 9px;border-radius:8px;background:#153955;font-size:16px;font-weight:450
+}
+.zok-training-choice span:first-child{min-width:0;overflow-wrap:anywhere;white-space:normal}
+.zok-training-choice span:last-child{font-size:22px;line-height:1;color:#b9cddd}
+.zok-training-dialog .zok-friendly-clock{column-gap:7px;min-width:0}
+.zok-training-dialog .zok-friendly-clock label{min-width:0;max-width:100%}
+.zok-training-dialog .zok-friendly-clock input:is([type=date],[type=time]){
+ -webkit-appearance:none;appearance:none;box-sizing:border-box;display:block;
+ width:100%;min-width:0;max-width:100%;margin:0;padding-inline:4px;
+}
+.zok-training-search[open]{display:flex;flex-direction:column;gap:9px;height:min(75dvh,580px);overflow:hidden}
+.zok-training-search .zok-friendly-picker{display:flex;flex:1;min-height:0;flex-direction:column;gap:6px}
+.zok-training-search .zok-eq-input-shell{flex:none}
+.zok-training-search .zok-eq-options{
+ position:static;inset:auto;box-sizing:border-box;width:100%;max-width:100%;max-height:none;min-height:0;
+ flex:1;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;
+}
+.zok-training-search .zok-eq-options button{
+ display:block;width:100%;white-space:normal;overflow-wrap:anywhere;min-height:44px;text-align:left;
+}
+.zok-training-search .zok-eq-options[hidden]{display:none}
+.zok-training-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:3px}
+.zok-training-actions :is(a,button){
+ display:grid;place-items:center;box-sizing:border-box;min-height:32px;padding:3px 6px;border:1px solid #79b8ae;
+ border-radius:9px;background:#e4f7f3;color:#12333d;font:inherit;font-size:11px;font-weight:800;text-decoration:none;cursor:pointer
+}
+.zok-training-actions button{background:#07595a;border-color:#07595a;color:#fff}
+.zok-training-actions :is(a,button):focus-visible{outline:2px solid #114a49;outline-offset:2px}
+@media(max-width:680px){
+ .zok-friendly-dialog.zok-training-dialog[open],.zok-friendly-dialog.zok-training-search[open]{
+  position:fixed;inset:var(--zok-visible-top,0px) 0 auto;margin:0;
+  width:100%;max-width:none;height:var(--zok-visible-height,100dvh);max-height:none;border:0;border-radius:0;
+  padding:max(12px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px))
+    max(12px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));
+ }
+}
+.zok-training-search input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display:none}

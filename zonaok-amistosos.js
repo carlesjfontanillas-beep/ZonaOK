@@ -146,7 +146,27 @@ function catalogFrom(rows){
     }).sort((a,b)=>cmp(a.label,b.label)),
  };
 }
-if(typeof module!=='undefined'&&module.exports){module.exports={cleanRow,decode,encode,mergeRows,inPeriod,catalogFrom,categoryFamily,teamKey,scoresOnDevice,publicationMatch,isDay,localNow,cleanTraining,decodeTraining,encodeTraining,trainingKey,withoutDuplicates,TRAIN_TYPES};return;}
+function trainingCalendar(r,now=new Date()){
+ const row=cleanTraining(r),compact=d=>d.toISOString().slice(0,19).replace(/[-:]/g,'')+'Z';
+ const esc=v=>String(v).replace(/\\/g,'\\\\').replace(/\r\n|\n|\r/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;');
+ let start;
+ if(row.allDay)start='DTSTART;VALUE=DATE:'+row.date.replace(/-/g,'');
+ else{
+   const wanted=Date.parse(row.date+'T'+row.time+':00Z');
+   const fmt=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+   const offset=ms=>Date.parse(fmt.format(new Date(ms)).replace(' ','T')+':00Z')-ms;
+   const near=wanted-offset(wanted);
+   const actual=new Date(wanted-offset(near));
+   if(fmt.format(actual)!==row.date+' '+row.time)throw Error('Aquesta hora no existeix pel canvi d’hora. Tria’n una altra.');
+   start='DTSTART:'+compact(actual);
+ }
+ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ZonaOK//Entrenaments//CA','CALSCALE:GREGORIAN','BEGIN:VEVENT',
+  'UID:zonaok-entrenament-'+row.id+'@zonaok.local','DTSTAMP:'+compact(now),start,'SUMMARY:'+esc('Entrenament · '+row.type),
+  'LOCATION:'+esc(row.venue),...(row.category?['DESCRIPTION:'+esc('Categoria: '+row.category)]:[]),'END:VEVENT','END:VCALENDAR'];
+ const encoder=new TextEncoder();
+ return lines.map(line=>{let out='',bytes=0;for(const c of line){const n=encoder.encode(c).length;if(bytes+n>75){out+='\r\n ';bytes=1;}out+=c;bytes+=n;}return out;}).join('\r\n')+'\r\n';
+}
+if(typeof module!=='undefined'&&module.exports){module.exports={cleanRow,decode,encode,mergeRows,inPeriod,catalogFrom,categoryFamily,teamKey,scoresOnDevice,publicationMatch,isDay,localNow,cleanTraining,decodeTraining,encodeTraining,trainingKey,withoutDuplicates,TRAIN_TYPES,trainingCalendar};return;}
 const document=root.document;
 const make=(tag,cls,label)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(label!=null)e.textContent=label;return e;};
 const button=(label,cls='')=>{const b=make('button',cls,label);b.type='button';return b;};
@@ -227,6 +247,13 @@ function statsSummary(r){
  }
  detail.append(list);return detail;
 }
+function downloadTraining(r){
+ try{
+   const link=make('a'),url=URL.createObjectURL(new Blob([trainingCalendar(r)],{type:'text/calendar;charset=utf-8'}));
+   link.href=url;link.download='ZonaOK-entrenament-'+r.date+'.ics';
+   document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+ }catch(e){if(homeStatus)homeStatus.textContent=e.message||'No s’ha pogut preparar el calendari.';}
+}
 function drawTraining(r){
  const shared=r.visibility==='public', card=make('article','zok-training-card');
  card.dataset.friendlyId=r.id;card.dataset.zokAgendaTime=r.date+'T'+r.time;
@@ -237,7 +264,11 @@ function drawTraining(r){
    top.append(edit);
  }
  const row=make('div','zok-training-main');row.append(make('strong','',r.type),make('span','',r.venue+(r.category?' · '+r.category:'')));
- card.append(top,row);return card;
+ const actions=make('div','zok-training-actions'),maps=make('a','','↗ Ubicació'),calendar=button('▦ Calendari');
+ maps.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(r.venue);maps.target='_blank';maps.rel='noopener';
+ maps.setAttribute('aria-label','Ubicació: '+r.venue);calendar.setAttribute('aria-label','Afegir al calendari: '+r.type);
+ calendar.onclick=()=>downloadTraining(r);actions.append(maps,calendar);
+ card.append(top,row,actions);return card;
 }
 function integrate(host,rows,descending=false,counter=null,season=false,officialCount=null,render=drawCard){
  if(!host)return;
@@ -346,7 +377,7 @@ function favorites(){
  }catch{return [];}
 }
 let pickerSerial=0;
-function picker(label,items,selected='',rank=()=>0,placeholder='Tria…',optional=false){
+function picker(label,items,selected='',rank=()=>0,placeholder='Tria…',optional=false,standalone=false){
  const box=make('div','zok-friendly-picker zok-eq-field'),caption=make('label','',label),shell=make('div','zok-eq-input-shell');
  const input=make('input'),clear=make('button','zok-eq-clear','×'),menu=make('div','zok-eq-options');
  const key='zok-agenda-picker-'+(++pickerSerial), by=new Map(items.map(v=>[v.id,v]));
@@ -354,7 +385,7 @@ function picker(label,items,selected='',rank=()=>0,placeholder='Tria…',optiona
  clear.type='button';clear.setAttribute('aria-label','Esborra '+label.toLowerCase());
  menu.id=key+'-options';menu.setAttribute('role','listbox');menu.setAttribute('aria-label',label);
  let value=by.has(selected)?selected:'', active=-1, options=[], onPick;
- const paint=()=>{input.placeholder=by.get(value)?.label||placeholder;clear.hidden=!value&&!input.value;};
+ const paint=()=>{input.placeholder=standalone?(input.dataset.searchHint||'Cerca…'):(by.get(value)?.label||placeholder);clear.hidden=standalone?!input.value:!value&&!input.value;};
  const close=()=>{menu.hidden=true;input.setAttribute('aria-expanded','false');input.removeAttribute('aria-activedescendant');active=-1;};
  const choose=id=>{value=id;input.value='';paint();close();onPick?.();};
  function draw(){
@@ -369,14 +400,14 @@ function picker(label,items,selected='',rank=()=>0,placeholder='Tria…',optiona
   }
   menu.scrollTop=0;menu.hidden=false;input.setAttribute('aria-expanded','true');active=-1;input.removeAttribute('aria-activedescendant');paint();
  }
- clear.onclick=()=>{choose('');input.focus();draw();};
+ clear.onclick=()=>{if(standalone)input.value='';else choose('');input.focus();draw();};
  input.addEventListener('focus',draw);
  input.addEventListener('click',()=>{if(menu.hidden)draw();});
  input.addEventListener('input',draw);
- input.addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==input){input.value='';paint();close();}},180));
+ input.addEventListener('blur',()=>setTimeout(()=>{if(!standalone&&document.activeElement!==input){input.value='';paint();close();}},180));
  menu.addEventListener('mousedown',e=>e.preventDefault());
  input.addEventListener('keydown',e=>{
-   if(e.key==='Escape'&&!menu.hidden){e.preventDefault();e.stopPropagation();input.value='';paint();close();return;}
+   if(!standalone&&e.key==='Escape'&&!menu.hidden){e.preventDefault();e.stopPropagation();input.value='';paint();close();return;}
    if(e.key==='Enter'&&!menu.hidden){e.preventDefault();if(active>=0)choose(options[active].id);return;}
    if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;
    e.preventDefault();if(menu.hidden)draw();if(!options.length)return;
@@ -385,7 +416,33 @@ function picker(label,items,selected='',rank=()=>0,placeholder='Tria…',optiona
    const node=document.getElementById(key+'-option-'+active);if(node){input.setAttribute('aria-activedescendant',node.id);node.classList.add('zok-agenda-option-active');node.scrollIntoView({block:'nearest'});}
  });
  shell.append(input,clear);box.append(caption,shell,menu);paint();close();
- return {box,by,get value(){return value;},set onPick(fn){onPick=fn;},fill:()=>{if(!menu.hidden)draw();}};
+ return {box,by,input,byLabel:()=>by.get(value)?.label||placeholder,resetSearch:()=>{input.value='';draw();},get value(){return value;},set onPick(fn){onPick=fn;},fill:()=>{if(!menu.hidden)draw();}};
+}
+function syncTrainingViewport(){
+ const v=root.visualViewport;
+ for(const d of document.querySelectorAll('.zok-training-dialog[open],.zok-training-search[open]')){
+   d.style.setProperty('--zok-visible-height',(v?.height||root.innerHeight)+'px');
+   d.style.setProperty('--zok-visible-top',(v?.offsetTop||0)+'px');
+ }
+}
+root.visualViewport?.addEventListener('resize',syncTrainingViewport);
+root.visualViewport?.addEventListener('scroll',syncTrainingViewport);
+function trainingPicker(label,items,selected,placeholder,searchHint,optional=false){
+ const control=picker(label,items,selected,()=>0,placeholder,optional,true);
+ const box=make('div','zok-training-field'),labelText=make('span','zok-training-label',label);
+ const trigger=button('','zok-training-choice'),chosen=make('span'),chevron=make('span','','›');
+ chevron.setAttribute('aria-hidden','true');trigger.setAttribute('aria-haspopup','dialog');trigger.append(chosen,chevron);box.append(labelText,trigger);
+ const paint=()=>{chosen.textContent=control.byLabel();trigger.setAttribute('aria-label',label+': '+chosen.textContent);};paint();
+ trigger.onclick=()=>{
+   const pane=make('dialog','zok-friendly-dialog zok-training-search'),head=make('div','zok-friendly-line'),back=button('‹ Enrere');
+   pane.setAttribute('aria-label','Tria: '+label);back.autofocus=true;back.onclick=()=>pane.close();
+   head.append(make('h2','',label),back);pane.append(head,control.box);
+   control.box.querySelector('label').textContent=searchHint;control.input.dataset.searchHint=searchHint;
+   document.body.append(pane);pane.showModal();syncTrainingViewport();control.resetSearch();
+   control.onPick=()=>{paint();pane.close();};
+   pane.addEventListener('close',()=>{pane.remove();if(trigger.isConnected)trigger.focus({preventScroll:true});},{once:true});
+ };
+ return {box,by:control.by,get value(){return control.value;}};
 }
 function statsEditor(record,getTeam){
  const box=make('details','zok-friendly-stat-editor');box.open=!!record?.playerStats;
@@ -471,9 +528,10 @@ function simple(label,options,value,required=true){
 function known(items,id,label,extra={}){
  return !id||items.some(x=>x.id===id)?items:[{id,label,...extra},...items];
 }
-function ensureDialog(){
- if(dialog)return dialog;
- dialog=make('dialog','zok-friendly-dialog');dialog.setAttribute('aria-label','Amistosos privats');document.body.append(dialog);return dialog;
+function ensureDialog(training=false){
+ if(!dialog){dialog=make('dialog','zok-friendly-dialog');document.body.append(dialog);}
+ dialog.classList.toggle('zok-training-dialog',training);
+ dialog.setAttribute('aria-label',training?'Entrenament':'Partit amistós');return dialog;
 }
 function titleBar(title){
  const header=make('div','zok-friendly-line');const x=button('Tanca');x.onclick=()=>dialog.close();
@@ -550,17 +608,17 @@ async function openEditor(record=null,draft=false){
  }catch(error){if(token===openingId)status.textContent=error.message||'No s’ha pogut obrir el catàleg.';}
 }
 async function openTraining(record=null){
- const token=++openingId,d=ensureDialog(), status=make('p','zok-friendly-status','Carregant les pistes…');status.setAttribute('role','status');
- d.replaceChildren(titleBar(record?'Edita l’entrenament':'Afegeix un entrenament'),status);if(!d.open)d.showModal();
+ const token=++openingId,d=ensureDialog(true), status=make('p','zok-friendly-status','Carregant les pistes…');status.setAttribute('role','status');
+ d.replaceChildren(titleBar(record?'Edita l’entrenament':'Afegeix un entrenament'),status);if(!d.open)d.showModal();d.scrollTop=0;syncTrainingViewport();
  try{
    const c=await choices();if(token!==openingId||!d.open)return;
    const shared=record?.visibility==='public';
    if(shared&&!canManage())throw Error('Només l’administrador pot editar un entrenament públic.');
    if(!c.venues.length&&!record?.venue)throw Error('Ara no hi ha pistes disponibles al catàleg.');
    const form=make('form','zok-friendly-form');
-   const type=picker('Tipus d’entrenament',TRAIN_TYPES.map(label=>({id:label,label})),record?.type,()=>0,'Tria el tipus…');
-   const venueKey=norm(record?.venue),venue=picker('Pista',venueChoices(c.venues,venueKey,record?.venue),venueKey,()=>0,'Filtre per club o pista…');
-   const category=picker('Categoria (opcional)',c.families,norm(categoryFamily(record?.category)),()=>0,'Sense categoria',true);
+   const type=trainingPicker('Tipus d’entrenament',TRAIN_TYPES.map(label=>({id:label,label})),record?.type,'Tria el tipus…','Cerca un tipus…');
+   const venueKey=norm(record?.venue),venue=trainingPicker('Pista',venueChoices(c.venues,venueKey,record?.venue),venueKey,'Tria el club o la pista…','Cerca per club o pista…');
+   const category=trainingPicker('Categoria (opcional)',c.families,norm(categoryFamily(record?.category)),'Sense categoria','Cerca una categoria…',true);
    const {line:clockLine,date,time,allDay}=dateTimeFields(record,true);
    const save=make('button','zok-friendly-primary','Desa l’entrenament');save.type='submit';
    const actions=make('div','zok-friendly-line');actions.append(save);
