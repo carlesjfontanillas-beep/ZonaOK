@@ -1,4 +1,4 @@
-/* Atribucions locals de ZonaOK; no modifiquen actes federatives. */
+/* Atribucions públiques de ZonaOK; no modifiquen actes federatives. */
 (function(root){
 'use strict';
 const KEY='ZONAOK_PORTERS_ACTES_V1',EMPTY='@empty';
@@ -17,7 +17,21 @@ function recordKey(scope,league,match){
 }
 const isScore=n=>Number.isInteger(n)&&n>=0&&n<=99;
 function read(store){const raw=store.getItem(KEY);if(!raw)return {};const doc=JSON.parse(raw);if(!doc||typeof doc!=='object'||Array.isArray(doc))throw Error('No s’han pogut llegir les anotacions.');return doc;}
-function stored(){try{return read(root.localStorage);}catch{return {};}}
+let publicNotes={}, loadedAt=0, inflight;
+function stored(){return publicNotes;}
+function legacy(key){try{return read(root.localStorage)[key];}catch{return undefined;}}
+async function loadPublic(){
+ if(Date.now()-loadedAt<30000)return publicNotes;
+ if(inflight)return inflight;
+ inflight=(async()=>{
+   try{
+     const r=await root.fetch('zonaok-porters-publics.json',{cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status);
+     const packet=await r.json();if(packet?.schema!=='zonaok-porters-publics-v1'||!packet.matches||Array.isArray(packet.matches)||typeof packet.matches!=='object')throw Error('Registre públic invàlid');
+     publicNotes=packet.matches;loadedAt=Date.now();return publicNotes;
+   }finally{inflight=null;}
+ })();
+ return inflight;
+}
 function makeRecord(scores,notes,scope,roster){
  if(!Array.isArray(scores)||scores.length!==2||!scores.every(isScore))throw Error('Falta el marcador del partit.');
  const result={scores:[...scores],home:null,away:null};
@@ -61,14 +75,24 @@ function mergeNotes(previous,scores,data,scope,roster){
  for(const side of SIDES)if(!Object.hasOwn(data,side))note[side]=teamNote(previous,scores,side);
  return note;
 }
-function setNote(scope,key,scores,data,roster){
- if(!key)throw Error('Falta l’identificador del partit.');
- const old=read(root.localStorage), note=mergeNotes(old[key],scores,data,scope,roster);
- if(!note.home&&!note.away)delete old[key];else old[key]=note;
- root.localStorage.setItem(KEY,JSON.stringify(old));
- root.dispatchEvent(new Event('zonaok:porters-canvi'));
- return note;
+function publicationPayload(scope,key,scores,data,roster,previous){
+ if(!key||!key.startsWith(scope+'|'))throw Error('Falta l’identificador del partit.');
+ const result=makeRecord(scores,data,scope,roster),sides={};
+ for(const side of SIDES)if(Object.hasOwn(data,side))sides[side]=result[side];
+ if(!Object.keys(sides).length)throw Error('No hi ha anotacions per publicar.');
+ return {match:key,scores,revision:previous?.revision||0,sides};
 }
-if(typeof module!=='undefined'&&module.exports){module.exports={playerKey,recordKey,makeRecord,mergeNotes,teamNote,individual,matchNote,summary};return;}
-root.ZonaOKKeepers={playerKey,recordKey,stored,teamNote,individual,matchNote,summary,setNote,EMPTY};
+function publishURL(scope,key,scores,data,roster){
+ if(!isAdmin())throw Error('Només l’administrador pot publicar.');
+ if(!loadedAt)throw Error('No s’ha pogut llegir el registre públic. Torna a obrir l’acta.');
+ const body=publicationPayload(scope,key,scores,data,roster,publicNotes[key]);
+ const url=new URL('https://github.com/carlesjfontanillas-beep/ZonaOK/issues/new');
+ url.searchParams.set('title','ZonaOK porters: publicar');
+ url.searchParams.set('body',JSON.stringify(body));
+ if(url.href.length>7600)throw Error('L’atribució és massa llarga per publicar-la.');
+ return url.href;
+}
+const isAdmin=()=>root?.ZonaOKAdminDevice?.allowed?.()===true;
+if(typeof module!=='undefined'&&module.exports){module.exports={playerKey,recordKey,makeRecord,mergeNotes,teamNote,individual,matchNote,summary,publicationPayload};return;}
+root.ZonaOKKeepers={playerKey,recordKey,stored,legacy,teamNote,individual,matchNote,summary,loadPublic,publishURL,isAdmin,EMPTY};
 })(typeof window==='undefined'?null:window);

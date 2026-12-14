@@ -86,23 +86,26 @@ function keeperEditor(model,id,scope){
      seen.add(pid);return true;
    }).map(a=>({id:K.playerKey(scope,a.playerId),name:a.name}));
  }
- if(roster.home.length<2&&roster.away.length<2)return null;
+ const editable=K.isAdmin(), published=K.stored()[key];
+ if(!['home','away'].some(side=>(editable&&roster[side].length>=2)||K.teamNote(published,scores,side)))return null;
  const box=el('details','zok-af-keepers'),summary=el('summary','','Gols encaixats per porter');
  function paintNote(open){
-   const old=K.stored()[key],fields={},groups=el('div','zok-af-keeper-groups'),hint=el('p','zok-af-muted');
+   const publicEntry=K.stored()[key],draft=editable&&!publicEntry?K.legacy(key):null,old=publicEntry||draft,fields={},groups=el('div','zok-af-keeper-groups'),hint=el('p','zok-af-muted');
    hint.setAttribute('role','status');
    if(old&&(!Array.isArray(old.scores)||scores[0]!==old.scores[0]||scores[1]!==old.scores[1]))hint.textContent='El marcador ha canviat. Les anotacions anteriors no es compten.';
    for(const [i,side] of ['home','away'].entries()){
-     if(roster[side].length<2)continue;
-     const goalCount=scores[1-i],prev=K.teamNote(old,scores,side),group=el('fieldset','zok-af-keeper-side');
+     const canEdit=editable&&roster[side].length>=2,goalCount=scores[1-i],prev=K.teamNote(old,scores,side),group=el('fieldset','zok-af-keeper-side');
+     if(!canEdit&&!K.teamNote(publicEntry,scores,side))continue;
      group.append(el('legend','',(f[side]||(i?'Visitant':'Local'))+' · '+goalCount+' GC equip'));
      const goalFields=[],playedFields=[];
      const keepers=new Set(roster[side].map(p=>p.id));
      for(const a of roster[side]){
-       const label=el('label','zok-af-keeper-check'),check=el('input');check.type='checkbox';check.checked=!!prev?.played.includes(a.id);
        const n=K.individual(old,scores,side,a.id);
+       if(!canEdit){if(n)group.append(el('p','zok-af-muted',a.name+' · '+n.goals+' GC anotats'+(n.unassigned?' (parcial)':'')));continue;}
+       const label=el('label','zok-af-keeper-check'),check=el('input');check.type='checkbox';check.checked=!!prev?.played.includes(a.id);
        label.append(check,el('span','',a.name+(n?' · '+n.goals+' GC anotats'+(n.unassigned?' (parcial)':''):'')));group.append(label);playedFields.push([a.id,check]);
      }
+     if(!canEdit){if(prev)group.append(el('p','zok-af-muted',prev.goals.filter(Boolean).length+' de '+goalCount+' gols classificats'));groups.append(group);continue;}
      group.append(el('p','zok-af-muted','Marca qui va jugar, també si no va encaixar cap gol.'));
      for(let k=0;k<goalCount;k++){
        const label=el('label','zok-af-keeper-goal'),sel=el('select');
@@ -115,12 +118,18 @@ function keeperEditor(model,id,scope){
      if(prev)group.append(el('p','zok-af-muted',prev.goals.filter(Boolean).length+' de '+goalCount+' gols classificats'));
      fields[side]={goalFields,playedFields};groups.append(group);
    }
-   const save=button('Desa les anotacions',()=>{
+   const save=button('Continua per publicar',()=>{
      const data={};for(const [side,v] of Object.entries(fields))data[side]={goals:v.goalFields.map(x=>x.value),played:v.playedFields.filter(([,x])=>x.checked).map(([id])=>id)};
-     try{K.setNote(scope,key,scores,data,roster);paintNote(true);box.querySelector('[role=status]').textContent='Anotacions desades en aquest dispositiu.';}
-     catch(e){hint.textContent=e.message||'No s’han pogut desar les anotacions.';}
+     try{
+       const url=K.publishURL(scope,key,scores,data,roster);
+       const link=el('a','zok-af-official','Obre GitHub per confirmar');link.href=url;
+       hint.replaceChildren(el('span','','Amb el compte administrador, prem «Submit new issue». Fins llavors no es publica res. '),link);
+     }catch(e){hint.textContent=e.message||'No s’ha pogut preparar la publicació.';}
    },'zok-af-keeper-save');
-   box.replaceChildren(summary,el('p','zok-af-muted','Anotacions de ZonaOK, només en aquest dispositiu. No canvien l’acta oficial. Deixa sense atribuir el que no sàpigues.'),groups,save,hint);
+   box.replaceChildren(summary,el('p','zok-af-muted','Anotacions públiques de ZonaOK, separades de l’acta federativa. Deixa sense atribuir el que no sàpigues.'),groups);
+   if(draft)box.append(el('p','zok-af-muted','Hem recuperat les anotacions antigues d’aquest dispositiu. Revisa-les i confirma la publicació.'));
+   if(Object.keys(fields).length)box.append(save);
+   box.append(hint);
    if(open)box.open=true;
  }
  paintNote(false);return box;
@@ -190,7 +199,7 @@ function open(row,url,initialTab='Resum'){
   if(!loading)content.append(el('p','zok-af-muted',(isWS?'Font: WSE':isHE?'Font: RFEP':'Font: FECAPA')+' · Dades publicades a ZonaOK. Les dades poden ser parcials.'));
  }
  d.addEventListener('close',()=>{d.remove();if(active===d){active=null;requestAnimationFrame(()=>scrollTo(pos.x,pos.y))}},{once:true});
- render();d.showModal();if(current==='Incidències')loadTimeline();if(isWS)return;if(isHE){heData().then(packet=>{if(!d.open)return;model=heMatchData(id,row,packet);loading=false;render();if(!packet)content.prepend(el('p','zok-af-muted','No s’han pogut carregar les actes HE.'));});return;}data().then(([catalog,master,state])=>{if(!d.open)return;model=matchData(id,row,catalog,master,state);loading=false;render()});
+ render();d.showModal();root.ZonaOKKeepers?.loadPublic().then(()=>{if(d.open&&current==='Jugadors')render()}).catch(()=>{});if(current==='Incidències')loadTimeline();if(isWS)return;if(isHE){heData().then(packet=>{if(!d.open)return;model=heMatchData(id,row,packet);loading=false;render();if(!packet)content.prepend(el('p','zok-af-muted','No s’han pogut carregar les actes HE.'));});return;}data().then(([catalog,master,state])=>{if(!d.open)return;model=matchData(id,row,catalog,master,state);loading=false;render()});
 }
 root.ZonaOKActaFitxa={open};root.ZonaOKWSActa={open};
 })(typeof window!=='undefined'?window:globalThis);

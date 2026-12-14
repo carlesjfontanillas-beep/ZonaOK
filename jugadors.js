@@ -546,9 +546,9 @@ const decimal=n=>n==null?null:n.toLocaleString('ca',{minimumFractionDigits:2,max
 function individualKeeperBlocks(host,id,name,scope,members,matches){
  const box=el('section','zok-jp-individual-keepers'),line=el('p','zok-jp-note');
  const update=()=>{const t=window.ZonaOKKeepers?.summary(scope,id,matches);line.textContent=t?.matches
-   ?'Oficials · '+t.goals+' GC anotats en '+t.matches+' '+(t.matches===1?'partit':'partits')+' ('+t.complete+' amb atribució completa). Només en aquest dispositiu.'
-   :'Oficials · Encara no hi ha gols atribuïts individualment en aquest dispositiu.';};
- box.append(el('h3','zok-jp-gold','Gols encaixats individuals'),line);update();host.append(box);
+   ?'Oficials · '+t.goals+' GC anotats en '+t.matches+' '+(t.matches===1?'partit':'partits')+' ('+t.complete+' amb atribució completa). Anotacions públiques de ZonaOK.'
+   :'Oficials · Encara no hi ha atribucions individuals publicades a ZonaOK.';};
+ box.append(el('h3','zok-jp-gold','Gols encaixats individuals'),line);update();host.append(box);window.ZonaOKKeepers?.loadPublic().then(update).catch(()=>{line.textContent='No s’han pogut carregar les atribucions públiques.';});
  const local=el('p','zok-jp-note','Amistosos · Carregant les anotacions…');box.append(local);
  const read=()=>Promise.resolve(window.ZonaOKFriendlies?.keeperLog(members,scope,id,name)).then(rows=>{
    if(!box.isConnected)return;
@@ -559,8 +559,10 @@ function individualKeeperBlocks(host,id,name,scope,members,matches){
  read();const sync=()=>{if(!box.isConnected){window.removeEventListener('zonaok:porters-canvi',sync);return;}update();read();};window.addEventListener('zonaok:porters-canvi',sync);
 }
 function individualMatchNote(scope,id,match){
- const n=window.ZonaOKKeepers?.matchNote(scope,id,match);
- return n?el('span','zok-jp-gold',n.goals+' GC porter'+(n.unassigned?' · anotació parcial':' · anotació ZonaOK')):null;
+ const k=window.ZonaOKKeepers;if(!k||match.position!=='goalkeeper')return null;
+ const n=el('span','zok-jp-gold');n.hidden=true;
+ const update=()=>{const v=k.matchNote(scope,id,match);n.hidden=!v;if(v)n.textContent=v.goals+' GC porter'+(v.unassigned?' · anotació parcial':' · anotació ZonaOK');};
+ update();k.loadPublic().then(update).catch(()=>{});return n;
 }
 function keeperBlock(matches,sp,detail){
  const k=keeperStats(matches);root.append(el('h3','zok-jp-gold','🥅 Estadístiques de porter'));

@@ -38,3 +38,8 @@ test('una banda amb un sol porter queda amagada i no perd anotacions anteriors',
  assert.deepEqual(K.individual(n,scores,'away','P17'),{goals:2,unassigned:2});
  assert.equal(K.mergeNotes(old,[5,2],{home:{goals:['P21','P89'],played:[]}},'HC',roster).away,null);
 });
+
+test('la publicació conté només identificadors dels porters, resultat i revisió',()=>{
+ const p=K.publicationPayload('HC','HC|4789|152206',scores,{home:{goals:['P21','P89'],played:[]}},roster,{revision:14});
+ assert.deepEqual(p,{match:'HC|4789|152206',scores:[4,2],revision:14,sides:{home:{goals:['P21','P89'],played:['P21','P89']}}});
+});
