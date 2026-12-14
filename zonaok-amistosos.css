@@ -64,10 +64,11 @@ body main.app .zok-home-heading .zok-home-heading-side{
 .zok-home-heading-actions{display:flex;gap:5px;align-items:center}
 .zok-home-heading-actions .zok-friendly-controls{display:block;margin:0}
 .zok-home-heading-actions .zok-friendly-menu > summary{
- width:35px;height:35px;min-width:35px;min-height:35px;border-radius:50%;
- border:1px solid #ffc96a;background:#fbc252;color:#10283c;
- font-weight:850;font-size:23px;touch-action:manipulation
+ box-sizing:border-box;width:35px;height:35px;min-width:35px;min-height:35px;padding:0;
+ border:0;border-radius:50%;background:radial-gradient(circle at center,#fbc252 13px,transparent 13.5px);color:#10283c;
+ font-weight:850;font-size:18px;line-height:1;touch-action:manipulation
 }
+.zok-home-heading-actions > button{box-sizing:border-box;display:grid;place-items:center;width:35px;height:35px}
 .zok-home-heading-actions .zok-friendly-menu > summary:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .zok-home-heading-actions .zok-friendly-menu-actions{z-index:16;min-width:180px}
 .zok-friendly-feedback{color:#c4dae9;font-size:12px;margin:0 0 5px}
