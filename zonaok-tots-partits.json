@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-14T07:54:52Z",
+  "updatedAt": "2026-12-14T20:03:40Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-14T04:04:51Z",
@@ -181356,7 +181356,7 @@
       "actaCheckedAt": "2026-12-13T21:40:09.645652+00:00"
     },
     {
-      "iso": "2026-12-14",
+      "iso": "2027-02-01",
       "time": "18:30",
       "competition": "LCV GRUP A",
       "home": "FCBETERANS",
@@ -181375,7 +181375,14 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-14T20:03:40Z",
+      "agendaScheduleChange": {
+        "previousIso": "2026-12-14",
+        "previousTime": "18:30",
+        "capturedAt": "2026-12-14T20:03:40Z",
+        "proof": "official-calendar-unique-season-pair",
+        "sourceURL": "https://www.hoqueipatins.fecapa.cat/?liga=5045&vista=calendar"
+      }
     },
     {
       "iso": "2026-12-14",
