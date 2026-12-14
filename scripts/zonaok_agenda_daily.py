@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Daily FECAPA Agenda: capture once, reapply on latest main, preserve existing scores."""
-import argparse, asyncio, copy, json, os, re
+import argparse, asyncio, copy, json, os, re, time
 from collections import defaultdict, Counter
 from datetime import datetime,timedelta
 from pathlib import Path
@@ -211,6 +211,8 @@ def merge(doc,packet):
     if any(n>max(1,prior_counts[k]) for k,n in counts.items()):raise ValueError('new duplicate fixtures')
     rows.sort(key=lambda r:(r.get('iso',''),r.get('time',''),norm(r.get('competition')),norm(r.get('home'))))
     report={'schema':'zonaok-agenda-daily-report-v1','capturedAt':captured,'windowFrom':cut,'sourceRows':len(incoming),'catalogBefore':original_count,'catalogAfter':len(rows),'duplicateRepairs':duplicate_repairs,'duplicateReviews':duplicate_reviews,'duplicatesRemoved':sum(r['removed'] for r in duplicate_repairs),'scheduleChanges':changes,'recoveredResults':recovered,'newFixtures':new,'conflicts':conflicts,'scheduleChangeCount':len(changes),'recoveredResultCount':len(recovered),'newFixtureCount':len(new),'unresolvedCount':len(conflicts),'stateAcceptedCount':len(state_accepted),'stateAccepted':state_accepted,'stateLogoResolutions':logo_resolutions,'stateLogoFallbacks':logo_fallbacks,'yesterdayMissingResults':[key(r) for r in rows if r.get('iso')==(today-timedelta(days=1)).isoformat() and not score_tuple(r) and not EXCLUDED.search(clean(r.get('status')))]}
+    if packet.get('captureReport',{}).get('nightlyCalendar') is not None:
+        report['nightlyCalendar']=packet['captureReport']['nightlyCalendar']
     result={**doc,'matches':rows,'updatedAt':utc_now(),'sources':{**doc.get('sources',{}),'agenda':{**doc.get('sources',{}).get('agenda',{}),'capturedAt':captured,'mergedAt':utc_now(),'scope':'daily',**{k:report[k] for k in ('scheduleChangeCount','recoveredResultCount','newFixtureCount','unresolvedCount')}}}}
     result['stats']={**doc.get('stats',{}),'total':len(rows),'withScores':sum(score_tuple(r) for r in rows),'withActaLinks':sum(bool(r.get('actaUrl')) for r in rows),'verifiedActes':sum(r.get('actaState')=='available' for r in rows)}
     return result,report
@@ -249,7 +251,7 @@ def validate_publication(before,after,packet,report):
     return removed
 
 def write(p,d):Path(p).write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-async def recover_calendar_schedules(ctx,report,old,rows,*,today=None):
+async def recover_calendar_schedules(ctx,report,old,rows,*,today=None,full_audit=False,deadline=None):
     """Confirm missing/stale HC slots against the official competition calendar."""
     from zonaok_agenda_dates_review import calendar_check
     today=today or datetime.now(MADRID).date()
@@ -258,22 +260,31 @@ async def recover_calendar_schedules(ctx,report,old,rows,*,today=None):
     incoming=index(rows,pair,range(len(rows)))
     existing=index(old,pair,range(len(old)))
     unresolved=[]
+    nightly_indices=set()
+    yesterday=(today-timedelta(days=1)).isoformat()
     for i,a in enumerate(old):
-        if state_competition(a.get('competition')) or clean(a.get('source')).upper() in ('HE','WS') or not recent(a,cut):continue
+        if state_competition(a.get('competition')) or clean(a.get('source')).upper() in ('HE','WS') or (not full_audit and not recent(a,cut)):continue
         if score_tuple(a) or a.get('actaState')=='available' or FINAL.search(clean(a.get('status'))) or LIVE.search(clean(a.get('status'))):continue
         candidates=incoming.get(pair(a),[])
+        in_nightly=full_audit and (a['iso']>=yesterday or any(rows[j]['iso']>=yesterday for j in candidates))
+        if full_audit and not in_nightly:continue
+        if in_nightly:nightly_indices.add(i)
         if len(existing[pair(a)])!=1:continue
-        # The general list can still repeat the old date for imminent fixtures.
-        if len(candidates)==1 and slot(rows[candidates[0]])==slot(a) and a['iso']>verify_through:continue
+        # The nightly pass checks the whole remaining calendar, even unchanged general rows.
+        if not in_nightly and len(candidates)==1 and slot(rows[candidates[0]])==slot(a) and a['iso']>verify_through:continue
         if len(candidates)>1:continue
         unresolved.append((i,'Verify missing or stale Agenda slot',[slot(rows[j]) for j in candidates]))
     report['dailyCalendarCandidates']=len(unresolved)
-    if not unresolved:return rows
-    accepted, rejected, remaining, unchanged=await calendar_check(ctx,old,[],unresolved,report)
+    options={'full_audit':True,'deadline':deadline} if full_audit else {}
+    if unresolved:
+        accepted, rejected, remaining, unchanged=await calendar_check(ctx,old,[],unresolved,report,**options)
+    else:
+        accepted,rejected,remaining,unchanged=[],[],[],0
     report['dailyCalendarUnresolved']=len(remaining)+len(rejected)
     result=list(rows)
     by_old=defaultdict(list)
     for i,b,proof in accepted:by_old[i].append((b,proof))
+    verified=set()
     for i,confirmed in by_old.items():
         a=old[i]
         if len({slot(b) for b,_ in confirmed})!=1:continue
@@ -285,26 +296,49 @@ async def recover_calendar_schedules(ctx,report,old,rows,*,today=None):
         if score_tuple(base):continue
         corrected={**base,'iso':b['iso'],'time':b['time']}
         if clean(b.get('status')):corrected['status']=b['status']
+        elif full_audit and slot(a)!=slot(b) and b['time']!='00:00' and EXCLUDED.search(clean(a.get('status'))):
+            corrected['status']='PREVIA'
         if not safe(corrected):continue
+        verified.add(i)
         if candidates:result[candidates[0]]=corrected
         else:result.append(corrected)
-        report.setdefault('dailyCalendarCorrections',[]).append({'fixture':key(a),'officialSlot':slot(b),'proof':proof})
+        if slot(a)!=slot(b) or (candidates and slot(base)!=slot(b)):
+            report.setdefault('dailyCalendarCorrections',[]).append({'fixture':key(a),'officialSlot':slot(b),'proof':proof})
+    if full_audit:
+        deferred=[]
+        for i in sorted(nightly_indices-verified):
+            a=old[i]
+            candidates=incoming.get(pair(a),[])
+            if len(existing[pair(a)])!=1 or len(candidates)!=1:continue
+            j=candidates[0]
+            if slot(rows[j])!=slot(a) and safe(a):
+                result[j]=a
+                deferred.append({'fixture':key(a),'unconfirmedSlot':slot(rows[j])})
+        league_checks=report.get('leagueChecks',[])
+        report['nightlyCalendar']={
+            'from':yesterday,'through':'end-of-season','fixtures':len(nightly_indices),
+            'verified':len(verified&nightly_indices),'unresolved':len(nightly_indices-verified),
+            'leaguePagesVerified':sum(c.get('status')=='official-calendar-rows' for c in league_checks),
+            'leaguePagesFailed':sum('error' in c for c in league_checks),
+            'stop':report.get('calendarStop'),'deferredChanges':deferred,
+        }
     return result
 
-async def collect():
+async def collect(*,nightly_calendar=False):
     from playwright.async_api import async_playwright
     doc=load_unified(CANONICAL); report={}
+    deadline=time.monotonic()+22*60 if nightly_calendar else None
     async with async_playwright() as pw:
         browser,ctx=await chromium_context(pw)
         try:
             rows=await capture(ctx,report,doc['matches'])
-            rows=await recover_calendar_schedules(ctx,report,doc['matches'],rows)
+            rows=await recover_calendar_schedules(ctx,report,doc['matches'],rows,full_audit=nightly_calendar,deadline=deadline)
         finally:await ctx.close();await browser.close()
     packet={'kind':'agenda-daily','season':SEASON,'capturedAt':utc_now(),'rows':[r for r in rows if safe(r)],'captureReport':report}
     write('captura-agenda-auto.json',packet);write('diagnostic-agenda-auto.json',report)
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('command',choices=['collect','merge','validate']);args=parser.parse_args()
-    if args.command=='collect':asyncio.run(collect());return
+    parser=argparse.ArgumentParser();parser.add_argument('command',choices=['collect','merge','validate']);parser.add_argument('--nightly-calendar',action='store_true');args=parser.parse_args()
+    if args.command=='collect':asyncio.run(collect(nightly_calendar=args.nightly_calendar));return
     packet=json.loads(Path('captura-agenda-auto.json').read_text())
     if args.command=='validate':
         import subprocess

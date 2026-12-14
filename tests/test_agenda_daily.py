@@ -135,6 +135,40 @@ class DailyAgenda(unittest.TestCase):
         events=detect(doc,out,since=datetime(2026,12,13,9,tzinfo=timezone.utc),now=datetime(2026,12,13,10,1,tzinfo=timezone.utc),source="agenda")
         self.assertEqual([e["event"] for e in events],["scheduleChange","scheduleChange"])
 
+    def test_nightly_reviews_future_through_end_of_season_and_notifies_only_confirmed(self):
+        def fixture(away,day):
+            return dict(self.row(iso=day,home="FCBETERANS",away=away),
+                        competition="LCV GRUP A",time="18:30",venue="PALAU BLAUGRANA")
+        yesterday=fixture("CP CORBERA","2026-12-13")
+        later=fixture("CE ARENYS DE MUNT","2027-01-18")
+        beyond=fixture("CP BELL-LLOC","2027-05-01")
+        unavailable=fixture("CP VOLTREGA","2027-02-04")
+        old=[yesterday,later,beyond,unavailable]
+        incoming=[yesterday,later,dict(beyond,iso="2027-05-03"),dict(unavailable,iso="2027-02-05")]
+        confirmed=[(0,dict(yesterday,iso="2027-02-01"),"IDP"),
+                   (1,dict(later,iso="2027-01-21"),"IDP"),(2,beyond,"IDP")]
+        report={}
+        with patch("zonaok_agenda_dates_review.calendar_check",new_callable=AsyncMock) as check:
+            check.return_value=(confirmed,[],[(3,"Source not verified",[])],1)
+            rows=asyncio.run(recover_calendar_schedules(None,report,old,incoming,today=date(2026,12,14),full_audit=True))
+        self.assertTrue(check.call_args.kwargs["full_audit"])
+        self.assertEqual([x[0] for x in check.call_args.args[3]],[0,1,2,3])
+        self.assertEqual(report["nightlyCalendar"]["fixtures"],4)
+        self.assertEqual(report["nightlyCalendar"]["verified"],3)
+        self.assertEqual(report["nightlyCalendar"]["unresolved"],1)
+        self.assertEqual(len(report["nightlyCalendar"]["deferredChanges"]),1)
+        self.assertEqual([r["iso"] for r in rows],["2027-02-01","2027-01-21","2027-05-01","2027-02-04"])
+        doc={"schema":"zonaok-partits-total-v1","season":"2026/2027","matches":old}
+        packet={"kind":"agenda-daily","season":"2026/2027","capturedAt":"2026-12-14T04:05:00Z","rows":rows,"captureReport":report}
+        out,audit=merge(doc,packet)
+        self.assertEqual(audit["scheduleChangeCount"],2)
+        self.assertEqual(audit["nightlyCalendar"]["unresolved"],1)
+        self.assertEqual(validate_publication(doc,out,packet,audit),0)
+        events=detect(doc,out,since=datetime(2026,12,14,4,tzinfo=timezone.utc),now=datetime(2026,12,14,4,6,tzinfo=timezone.utc),source="agenda")
+        self.assertEqual([e["event"] for e in events],["scheduleChange","scheduleChange"])
+        _,repeat=merge(out,packet)
+        self.assertEqual(repeat["scheduleChangeCount"],0)
+
     def test_daily_madrid_dst(self):
         # The timezone-aware workflow runs at 05:00 Madrid all year.
         for month,utc_hour in [(1,4),(7,3)]:

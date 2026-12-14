@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """One-shot FECAPA Agenda schedule audit; only existing fixture iso/time may change."""
-import asyncio, copy, hashlib, json, os, re, sys
+import asyncio, copy, hashlib, json, os, re, sys, time
 from collections import defaultdict, Counter
 from pathlib import Path
 from playwright.async_api import async_playwright, TimeoutError as PlaywrightTimeoutError
@@ -217,7 +217,7 @@ async def capture(ctx,report,old):
     finally:
         await page.close()
 
-async def calendar_check(ctx, old, proposals, unresolved, report, extra_candidates=()):
+async def calendar_check(ctx, old, proposals, unresolved, report, extra_candidates=(), *, full_audit=False, deadline=None):
     # Use the official competition catalogue to recover a calendar IDP even
     # when a fixture row has no reliable leagueId or matchId.
     comp_ids=league_ids_by_competition()
@@ -226,6 +226,7 @@ async def calendar_check(ctx, old, proposals, unresolved, report, extra_candidat
     def target_leagues(row):
         mapped=comp_ids.get(norm(row.get("competition")),[])
         lid,mid=matchid(row)
+        if full_audit and lid:return [lid]
         if mapped:return mapped
         return [lid] if lid else []
     for i,n in proposals:
@@ -243,7 +244,7 @@ async def calendar_check(ctx, old, proposals, unresolved, report, extra_candidat
     # Prioritza els partits sense resultat, sense IDP i amb data ja passada:
     # Agenda pot conservar la data antiga, així que cal consultar l'IDP encara
     # que la comparació d'Agenda indiqui la mateixa data.
-    already_reviewed={i for i,_,_ in proposals}|{item[0] for item in unresolved}
+    already_reviewed={i for i,_ in proposals}|{item[0] for item in unresolved}
     for i in extra_candidates:
         if i in already_reviewed:continue
         item=(i,"Partit sense resultat, sense IDP i amb data anterior a avui",[])
@@ -254,15 +255,29 @@ async def calendar_check(ctx, old, proposals, unresolved, report, extra_candidat
             unresolved_without_league.append(item)
 
     resolved=set();calendar_unchanged=0
+    def priority(item):
+        lid,items=item
+        return (min(old[i]['iso'] for _,i,_ in items),int(lid)) if full_audit else ('',int(lid))
+
     page=await ctx.new_page()
     try:
-        for lid,items in sorted(work.items(),key=lambda pair:int(pair[0])):
+        for lid,items in sorted(work.items(),key=priority):
+            if full_audit and (report.get("calendarStop") or (deadline is not None and time.monotonic()>=deadline)):
+                report.setdefault("calendarStop","time_budget")
+                unresolved_without_league.extend(payload for kind,_,payload in items if kind!="proposal")
+                rejected.extend((i,"Calendari oficial no comprovat",[]) for kind,i,_ in items if kind=="proposal")
+                continue
+            def limit(ms):
+                return ms if deadline is None else max(1,min(ms,int((deadline-time.monotonic())*1000)))
             official=defaultdict(list)
             error=""
             try:
-                res=await page.goto(ROOT+f"?liga={lid}&vista=calendar",wait_until="domcontentloaded",timeout=35000)
-                if res and res.status>=400:raise RuntimeError(f"HTTP {res.status}")
-                await page.wait_for_selector("tr.sidgad-calendario-partido:visible",timeout=18000)
+                res=await page.goto(ROOT+f"?liga={lid}&vista=calendar",wait_until="domcontentloaded",timeout=limit(35000))
+                if res and res.status>=400:
+                    if full_audit and res.status in (403,429):
+                        report["calendarStop"]=f"HTTP {res.status}"
+                    raise RuntimeError(f"HTTP {res.status}")
+                await page.wait_for_selector("tr.sidgad-calendario-partido:visible",timeout=limit(18000))
                 data=await page.evaluate(JS_CALENDAR,lid)
                 # La vista calendar?liga=IDP és el calendari oficial de la competició.
                 # verified_league_rows exigeix leagueId i matchId a cada fila; molts
@@ -273,7 +288,17 @@ async def calendar_check(ctx, old, proposals, unresolved, report, extra_candidat
                       if isinstance(row,dict)
                       and clean(row.get("home")) and clean(row.get("away"))
                       and check_iso(row.get("iso")) and check_time(row.get("time"))]
+                if full_audit:
+                    rows=[r for r in rows if not matchid(r)[0] or matchid(r)[0]==lid]
+                    if not rows:raise RuntimeError("Calendari oficial sense files verificables")
                 for row in rows:official[matchid(row)].append(row)
+                search_rows=[r for group in official.values() for r in group]
+                by_names=defaultdict(list)
+                by_id=defaultdict(list)
+                if full_audit:
+                    for row in search_rows:
+                        by_names[identity(row)[1:]].append(row)
+                        if matchid(row)[1]:by_id[matchid(row)[1]].append(row)
                 report.setdefault("leagueChecks",[]).append({
                     "leagueId":lid,"status":"official-calendar-rows",
                     "rows":len(rows),"rowsWithIDs":sum(bool(matchid(row)[1]) for row in rows),
@@ -290,15 +315,14 @@ async def calendar_check(ctx, old, proposals, unresolved, report, extra_candidat
                     else:unresolved_without_league.append(payload)
                     continue
                 if old_mid:
-                    candidates=[r for group in official.values() for r in group
-                                if matchid(r)[1]==old_mid]
+                    candidates=by_id.get(old_mid,[]) if full_audit else [r for r in search_rows if matchid(r)[1]==old_mid]
                 else:
-                    candidates=[r for group in official.values() for r in group if same_calendar_fixture(old_row,r)]
+                    candidates=by_names.get(identity(old_row)[1:],[]) if full_audit else [r for r in search_rows if same_calendar_fixture(old_row,r)]
                     same_comp=[r for r in candidates if norm(r.get("competition"))==norm(old_row.get("competition"))]
                     if same_comp:candidates=same_comp
                 if len(candidates)!=1:
                     slots=[when(r) for r in candidates]
-                    if kind=="unresolved" and not candidates and not score_tuple(old_row):
+                    if not full_audit and kind=="unresolved" and not candidates and not score_tuple(old_row):
                         target_tokens=set(norm(old_row.get("home")).split())
                         pool=[r for group in official.values() for r in group]
                         related=[]
@@ -332,10 +356,9 @@ async def calendar_check(ctx, old, proposals, unresolved, report, extra_candidat
                         rejected.append((i,"IDP no confirma la data/hora de l'Agenda",[when(official_row)]))
                 else:
                     if when(old_row)==when(official_row):
-                        if kind=="heuristic":
-                            resolved.add(i);calendar_unchanged+=1
-                        else:
-                            resolved.add(i);calendar_unchanged+=1
+                        resolved.add(i);calendar_unchanged+=1
+                        if full_audit:
+                            accepted.append((i,official_row,"Calendari oficial FECAPA per IDP"))
                     else:
                         accepted.append((i,official_row,"Calendari oficial FECAPA per IDP"))
                         resolved.add(i)

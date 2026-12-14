@@ -110,10 +110,13 @@ jobs:
           LIMIT: ${{ inputs.limit || '20' }}
           SCOPE: ${{ inputs.scope || 'daily' }}
           OFFSET: ${{ inputs.offset || 'auto' }}
+          NIGHTLY_CALENDAR: ${{ inputs.nightly || false }}
         run: |
           set -euo pipefail
           if [ "$SCOPE" = daily ]; then
-            xvfb-run -a python scripts/zonaok_agenda_daily.py collect
+            args=(collect)
+            if [[ "$NIGHTLY_CALENDAR" == true ]]; then args+=(--nightly-calendar); fi
+            xvfb-run -a python scripts/zonaok_agenda_daily.py "${args[@]}"
           else
             xvfb-run -a python scripts/zonaok_fecapa_unificat.py collect \
               --mode agenda --scope "$SCOPE" --offset "$OFFSET" --limit "$LIMIT" \
