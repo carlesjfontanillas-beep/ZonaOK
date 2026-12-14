@@ -83,6 +83,25 @@ function decodeTraining(raw){
 }
 const encodeTraining=rows=>JSON.stringify({schema:TRAIN_SCHEMA,rows:rows.map(cleanTraining)});
 const trainingKey=r=>[r.type,r.date,r.time,norm(r.venue),norm(r.category)].join('|');
+const trainingWriteUrl='https://zonaok-trainings.carles-j-fontanillas.workers.dev/v1/trainings';
+const trainingWriteKey='zonaok.training.publisher.v1';
+const trainingKeyPattern=/^[A-Za-z0-9_-]{43}$/;
+async function savePublicTraining(fetcher,key,row){
+ if(!trainingKeyPattern.test(key||''))throw Error('Aquest dispositiu encara no té activada la publicació d’entrenaments.');
+ const expected=cleanTraining(row);
+ const res=await fetcher(trainingWriteUrl,{method:'POST',credentials:'omit',cache:'no-store',redirect:'error',
+   headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json'},
+   body:JSON.stringify({action:'upsert',training:expected})});
+ if(res.status===401||res.status===403)throw Error('El permís per publicar no és vàlid en aquest dispositiu.');
+ if(res.status===409)throw Error('L’entrenament ja és a l’agenda o el registre públic és ple.');
+ if(!res.ok)throw Error('El servidor no ha confirmat la publicació. El formulari continua obert.');
+ const p=await res.json(), confirmed=cleanTraining(p?.training);
+ if(p?.action!=='upsert'||p.confirmed!==true||p.id!==expected.id||confirmed.id!==expected.id||
+    trainingKey(confirmed)!==trainingKey(expected)||!!confirmed.allDay!==!!expected.allDay)
+   throw Error('El servidor no ha confirmat aquest entrenament.');
+ return confirmed;
+}
+
 function withoutDuplicates(shared,local,key){
  const ids=new Set(shared.map(r=>r.id)),keys=new Set(shared.map(key));
  return [...shared,...local.filter(r=>!ids.has(r.id)&&!keys.has(key(r)))];
@@ -166,11 +185,12 @@ function trainingCalendar(r,now=new Date()){
  const encoder=new TextEncoder();
  return lines.map(line=>{let out='',bytes=0;for(const c of line){const n=encoder.encode(c).length;if(bytes+n>75){out+='\r\n ';bytes=1;}out+=c;bytes+=n;}return out;}).join('\r\n')+'\r\n';
 }
-if(typeof module!=='undefined'&&module.exports){module.exports={cleanRow,decode,encode,mergeRows,inPeriod,catalogFrom,categoryFamily,teamKey,scoresOnDevice,publicationMatch,isDay,localNow,cleanTraining,decodeTraining,encodeTraining,trainingKey,withoutDuplicates,TRAIN_TYPES,trainingCalendar};return;}
+if(typeof module!=='undefined'&&module.exports){module.exports={cleanRow,decode,encode,mergeRows,inPeriod,catalogFrom,categoryFamily,teamKey,scoresOnDevice,publicationMatch,isDay,localNow,cleanTraining,decodeTraining,encodeTraining,trainingKey,withoutDuplicates,TRAIN_TYPES,trainingCalendar,savePublicTraining};return;}
 const document=root.document;
 const make=(tag,cls,label)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(label!=null)e.textContent=label;return e;};
 const button=(label,cls='')=>{const b=make('button',cls,label);b.type='button';return b;};
 let week,resultsView,homeHost,homeStatus,dialog,openingId=0,catalog,catalogLoad,publicRows=[],publicTrainings=[],publicRead=null,homeCount,saveICS;
+let trainingRevision=0, uploadedTrainings=[], legacyTrainings=[];
 const PUBLIC='zonaok-amistosos-publics.json';
 const canManage=()=>root.ZonaOKAdminDevice?.allowed()===true;
 const attached=new Map();
@@ -297,9 +317,14 @@ async function refreshPublic(){
  if(publicRead)return publicRead;
  async function fetchRows(path,decodeRows){const response=await root.fetch(path,{cache:'no-cache'});if(!response.ok)throw Error('Catàleg no disponible');return decodeRows(await response.text()).map(r=>({...r,visibility:'public'}));}
  publicRead=(async()=>{try{
-   const results=await Promise.allSettled([fetchRows(PUBLIC,decode),homeHost?fetchRows(TRAIN_PUBLIC,decodeTraining):Promise.resolve([])]);
+   const revision=trainingRevision;
+   const results=await Promise.allSettled([fetchRows(PUBLIC,decode),
+     homeHost?fetchRows(TRAIN_PUBLIC,decodeTraining):Promise.resolve([]),
+     homeHost?fetchRows(trainingWriteUrl,decodeTraining):Promise.resolve([])]);
    if(results[0].status==='fulfilled')publicRows=results[0].value;
-   if(results[1].status==='fulfilled')publicTrainings=results[1].value;
+   if(results[1].status==='fulfilled')legacyTrainings=results[1].value;
+   if(results[2].status==='fulfilled'&&revision===trainingRevision)uploadedTrainings=results[2].value;
+   publicTrainings=withoutDuplicates(uploadedTrainings,legacyTrainings,trainingKey);
    paint();
  }finally{publicRead=null;}})();return publicRead;
 }
@@ -650,17 +675,30 @@ async function openTraining(record=null){
    status.textContent='';
    form.append(type.box,clockLine,venue.box,category.box,visibility.box);
    form.append(status,actions);
-   form.onsubmit=(event)=>{
+   form.onsubmit=async(event)=>{
      event.preventDefault();
+     if(save.disabled)return;
+     save.disabled=true;
      try{
        const state=readTrainings();if(state.error)throw Error(state.error);
        const row=cleanTraining({id:draftId||(draftId=root.crypto.randomUUID()),type:type.value,date:date.value,time:allDay.checked?'':time.value,allDay:allDay.checked,venue:venue.by.get(venue.value)?.venue,category:category.by.get(category.value)?.label||''});
        if([...state.rows,...publicTrainings].some(r=>r.id!==row.id&&trainingKey(r)===trainingKey(row)))throw Error('Aquest entrenament ja consta a l’agenda.');
-       if(shared||visibility.isPublic)throw Error('No s’ha pogut publicar. No s’ha modificat cap entrenament. Pots mantenir el formulari obert o triar «Privat» per desar-lo només en aquest dispositiu.');
-       writeTrainings([...state.rows.filter(r=>r.id!==row.id),row]);
-       if(homeStatus)homeStatus.textContent='Entrenament privat desat en aquest dispositiu.';
-       d.close();
+       if(shared&&!visibility.isPublic)throw Error('No s’ha modificat l’entrenament públic. No es pot convertir en privat des d’aquí.');
+       if(visibility.isPublic){
+         status.textContent='Publicant a l’agenda compartida…';
+         const saved=await savePublicTraining(root.fetch.bind(root),root.localStorage.getItem(trainingWriteKey),row);
+         trainingRevision++;
+         uploadedTrainings=[...uploadedTrainings.filter(r=>r.id!==saved.id),{...saved,visibility:'public'}];
+         publicTrainings=withoutDuplicates(uploadedTrainings,legacyTrainings,trainingKey);
+         paint();
+         if(homeStatus)homeStatus.textContent='Entrenament publicat a l’agenda compartida.';
+       }else{
+         writeTrainings([...state.rows.filter(r=>r.id!==row.id),row]);
+         if(homeStatus)homeStatus.textContent='Entrenament privat desat en aquest dispositiu.';
+       }
+       if(token===openingId&&d.open)d.close();
      }catch(error){status.textContent=error.message||'No s’ha pogut desar l’entrenament.';}
+     finally{save.disabled=false;}
    };
    d.replaceChildren(titleBar(record?'Edita l’entrenament':'Afegeix un entrenament'),form);
  }catch(error){if(token===openingId)status.textContent=error.message||'No s’han pogut obrir les pistes.';}
@@ -715,3 +753,4 @@ root.addEventListener('zonaok:federacio-canvi',paint);
 root.addEventListener('hashchange',maybeDraft);
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
 })(typeof window==='undefined'?null:window);
+
