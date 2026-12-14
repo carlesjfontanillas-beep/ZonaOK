@@ -1,0 +1,35 @@
+/* Amistosos privats: selectors i targetes no federatives. */
+.zok-friendly-controls,.zok-friendly-line{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.zok-friendly-controls{margin:0 0 7px}
+.zok-friendly-controls [role=status]{flex-basis:100%;margin:0;color:#b9cddd;font-size:12px}
+.zok-friendly-controls [role=status]:empty{display:none}
+.zok-friendly-line{justify-content:space-between}
+.zok-friendly-line>*{min-width:0}
+.zok-friendly-list[hidden]{display:none!important}
+.zok-friendly-list{display:grid;gap:7px;margin:0 0 7px;color:#ecf5ff}
+.zok-friendly-list h3{margin:0;font-size:13px;color:#b9cddd}
+.zok-friendly-card{padding:9px 11px;background:#153955;border:1px solid #719cba66;border-radius:12px}
+.zok-friendly-card .zok-friendly-line{font-size:12px;color:#c5dbea}
+.zok-friendly-card small{overflow-wrap:anywhere}
+.zok-friendly-badge{padding:4px 7px;border-radius:7px;background:#fbc252;color:#112c45;font-size:11px}
+.zok-friendly-teams{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;margin:8px 0}
+.zok-friendly-teams strong{min-width:0;overflow-wrap:anywhere}
+.zok-friendly-teams strong:last-child{text-align:right}
+.zok-friendly-score{font-variant-numeric:tabular-nums;font-size:18px}
+.zok-friendly-controls button,.zok-friendly-card button,.zok-friendly-dialog button{appearance:none;min-height:44px;padding:5px 10px;border:1px solid #719cba;border-radius:9px;background:#214969;color:#ecf5ff;font:inherit;font-weight:750;cursor:pointer;touch-action:manipulation}
+.zok-friendly-controls button,.zok-friendly-card button{font-size:12px}
+.zok-friendly-controls .zok-friendly-primary,.zok-friendly-dialog .zok-friendly-primary{background:#fbc252;color:#10283c;border-color:#fbc252}
+.zok-friendly-dialog{box-sizing:border-box;width:min(94vw,480px);max-width:94vw;max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 24px);margin:auto;padding:13px;border:1px solid #719cba;border-radius:14px;background:#102e48;color:#ecf5ff;overflow:auto}
+.zok-friendly-dialog::backdrop{background:#051726b8}
+.zok-friendly-dialog h2{color:#fbc252;font-size:19px;margin:0}
+.zok-friendly-form,.zok-friendly-picker,.zok-friendly-dialog label{display:grid;gap:3px;min-width:0}
+.zok-friendly-form{gap:9px}
+.zok-friendly-picker{padding:5px 0;border-bottom:1px solid #719cba44}
+.zok-friendly-dialog label{font-size:12px;color:#d7eaf6}
+.zok-friendly-dialog input:not([type=file]),.zok-friendly-dialog select{display:block;width:100%;min-width:0;max-width:100%;min-height:44px;padding:4px 7px;border:1px solid #719cba;border-radius:8px;background:#153955;color:#ecf5ff;color-scheme:dark;font:inherit;font-size:16px}
+.zok-friendly-picker-help,.zok-friendly-note,.zok-friendly-status{font-size:12px;color:#c4dae9;margin:5px 0}
+.zok-friendly-form .zok-friendly-status:not(:empty){color:#ffd58a}
+.zok-friendly-status:empty,.zok-friendly-picker-help:empty{display:none}
+.zok-friendly-clock{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr) minmax(0,1fr);gap:5px}
+.zok-friendly-scoreline{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.zok-friendly-dialog button:focus-visible,.zok-friendly-controls button:focus-visible,.zok-friendly-card button:focus-visible{outline:2px solid #fff;outline-offset:2px}

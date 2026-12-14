@@ -231,7 +231,7 @@
 
   let matches = [], loadedRows = [], activePeriod = 'past', periodLoaded = false;
   let publishedAt = '', pendingLoad = null, periodTitle, periodNote, pastButton, liveButton, upcomingButton, seasonButton; let seasonJump=false, seasonLimit=100, seasonStart=0;
-  let panel, navButton, clubFilter, categoryFilter, content, counter, status, missingActaButton;
+  let panel, navButton, clubFilter, categoryFilter, content, counter, status, missingActaButton, friendlies;
   let availableCategories=[], selectedCategory=null;
   let onlyMissingActa = false;
   const adminAllowed = () => window.ZonaOKAdminDevice?.allowed() === true;
@@ -387,6 +387,7 @@
       live ? 'Partits en curs i pendents de resultat oficial' :
       'Darrers 7 dies · Partits finalitzats i sense resultat';
     syncMissingActa();
+    renderFriendlies();
     if(!periodLoaded)return;
     matches = rowsInPeriod(loadedRows.filter(r=>allowResult(r)), activePeriod);
     updateClubOptions();
@@ -678,7 +679,11 @@
     categoryFilter._zokDraw?.();
   }
 
+  function renderFriendlies(){
+    if(friendlies)window.ZonaOKFriendlies?.renderResults(friendlies,{period:activePeriod,missing:onlyMissingActa,club:clubFilter.value,category:categoryFilter.value});
+  }
   function renderCards(focusRow) {
+    renderFriendlies();
     const club = clubFilter.value, category = categoryFilter.value;
     syncMissingActa();
     const selected = matches.filter(r =>
@@ -1016,6 +1021,7 @@
     filterRow.append(clubLabel, categoryLabel, missingActaButton);
     new MutationObserver(()=>{const was=onlyMissingActa;syncMissingActa();if(was!==onlyMissingActa&&periodLoaded)renderCards();}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
     content = make('div', 'cards');
+    friendlies=make('div','zok-friendly-list');friendlies.hidden=true;
     const statusRow=make('div','zok-recent-status-row');
     status = make('p', 'zok-recent-stamp', '');
     const federationLinks=make('span','zok-week-federation-links');
@@ -1035,7 +1041,7 @@
     pastButton.onclick=()=>selectPeriod('past');liveButton.onclick=()=>{selectPeriod('live');void openResults(true);};upcomingButton.onclick=()=>selectPeriod('upcoming');
     seasonButton.onclick=()=>{seasonJump=true;selectPeriod('season')};tabs.append(pastButton,liveButton,upcomingButton,seasonButton);
     periodNote=make('p','zok-recent-period');
-    panel.append(header,tabs,filterRow,statusRow,content);
+    panel.append(header,tabs,filterRow,statusRow,friendlies,content);
     selectPeriod('past');
     const footer = main.querySelector('.footer');
     main.insertBefore(panel, footer || null);
