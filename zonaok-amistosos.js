@@ -585,7 +585,7 @@ async function openEditor(record=null,draft=false){
    const actions=make('div','zok-friendly-line');actions.append(save);
    const visibility=visibilityField(shared,isPublic=>{
      publicDetail.hidden=!isPublic||!canManage();status.textContent='';
-     save.textContent=isPublic?'Continua per publicar':shared?'Continua per retirar':'Desa l’amistós';
+     save.textContent=isPublic?'Confirma a GitHub ↗':shared?'Continua per retirar':'Desa l’amistós';
    });
    let draftId=record?.id;
    if(record&&!draft){
@@ -621,7 +621,7 @@ async function openEditor(record=null,draft=false){
        d.close();
      }catch(error){status.textContent=error.message||'No s’ha pogut desar l’amistós.';}
    };
-   d.replaceChildren(titleBar(record&&!draft?'Edita l’amistós':'Afegeix un amistós'),make('p','zok-friendly-note','Privat: només en aquest dispositiu. Públic: a tots els dispositius, amb confirmació de l’administrador. Mai s’envia a les federacions.'),form);
+   d.replaceChildren(titleBar(record&&!draft?'Edita l’amistós':'Afegeix un amistós'),form);
  }catch(error){if(token===openingId)status.textContent=error.message||'No s’ha pogut obrir el catàleg.';}
 }
 async function openTraining(record=null){
@@ -640,7 +640,7 @@ async function openTraining(record=null){
    const save=make('button','zok-friendly-primary','Desa l’entrenament');save.type='submit';
    const actions=make('div','zok-friendly-line');actions.append(save);
    const visibility=visibilityField(shared,isPublic=>{
-     status.textContent='';save.textContent=isPublic?'Continua per publicar':shared?'Continua per retirar':'Desa l’entrenament';
+     status.textContent='';save.textContent=isPublic?'Confirma a GitHub ↗':shared?'Continua per retirar':'Desa l’entrenament';
    });
    let draftId=record?.id;
    if(record){
@@ -670,7 +670,7 @@ async function openTraining(record=null){
        d.close();
      }catch(error){status.textContent=error.message||'No s’ha pogut desar l’entrenament.';}
    };
-   d.replaceChildren(titleBar(record?'Edita l’entrenament':'Afegeix un entrenament'),make('p','zok-friendly-note','Privat: només en aquest dispositiu. Públic: cal la confirmació de l’administrador a GitHub.'),form);
+   d.replaceChildren(titleBar(record?'Edita l’entrenament':'Afegeix un entrenament'),form);
  }catch(error){if(token===openingId)status.textContent=error.message||'No s’han pogut obrir les pistes.';}
 }
 function publication(row,action,status,training=false,request=false){
@@ -682,8 +682,11 @@ function publication(row,action,status,training=false,request=false){
  const payload=action==='remove'?{action,id:value.id}:training?{action,training:value}:{action,match:value};
  const url=new URL(ISSUE);url.searchParams.set('title',title);url.searchParams.set('body',JSON.stringify(payload));
  if(url.href.length>7600)throw Error('El detall s’ha desat al dispositiu, però és massa llarg per publicar-lo pel formulari. Pots publicar només el marcador.');
- const link=make('a','zok-friendly-publish-link','Obre GitHub per confirmar');link.href=url.href;
- status.replaceChildren(make('span','',action==='remove'?'L’entrada continua pública fins que enviïs la petició de retirada amb el compte administrador de GitHub. ':'Obre GitHub amb el compte administrador i prem «Submit new issue». L’entrada no serà pública fins que enviïs aquesta sol·licitud i es publiqui l’actualització. '),link);
+ const link=make('a','zok-friendly-publish-link',action==='remove'?'Confirma la retirada a GitHub ↗':'Obre GitHub ↗');link.href=url.href;
+ status.replaceChildren(link);
+ // Navigate in the same click and tab, instead of leaving a second CTA or opening a popup.
+ // A removal still needs the explicit second action before leaving ZonaOK.
+ if(action==='upsert')root.location.assign(url.href);
 }
 function maybeDraft(){
  const hash=root.location.hash;if(!hash.startsWith('#amistos=')||hash.length>2400)return;
