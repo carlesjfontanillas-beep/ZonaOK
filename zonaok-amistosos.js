@@ -16,6 +16,7 @@ function validSide(side){
  return {name,category,scope};
 }
 const teamKey=t=>[t.scope,norm(t.category),norm(t.name)].join('|');
+const fixtureKey=r=>[teamKey(r.home),teamKey(r.away),r.date,r.time,norm(r.category)].join('|');
 function cleanRow(r){
  const id=r?.id,category=text(r?.category,100),home=validSide(r?.home),away=validSide(r?.away),venue=text(r?.venue,160);
  if(typeof id!=='string'||!/^[a-zA-Z0-9-]{12,60}$/.test(id)||!home||!away||teamKey(home)===teamKey(away)||!norm(category)||!isDay(r.date)||!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(r.time))throw Error('Hi ha un amistós amb dades no vàlides.');
@@ -144,8 +145,8 @@ function sameTeamName(a,b){const key=x=>norm(x).replace(/^(?:fc barcelona|barca)
 function paint(){
  const state=read(),now=localNow(),w=week||range();
  const mode=root.ZonaOKFederacions?.mode||'all';
- const publicIds=new Set(publicRows.map(r=>r.id));
- const rows=[...publicRows,...state.rows.filter(r=>!publicIds.has(r.id))].filter(r=>visibleMode(r,mode));
+ const publicIds=new Set(publicRows.map(r=>r.id)),publicKeys=new Set(publicRows.map(fixtureKey));
+ const rows=[...publicRows,...state.rows.filter(r=>!publicIds.has(r.id)&&!publicKeys.has(fixtureKey(r)))].filter(r=>visibleMode(r,mode));
  integrate(homeHost,rows.filter(r=>r.date>=w.start&&r.date<=w.end).sort(order),false,homeCount);
  if(resultsView){
    const {host,period,missing,club,category}=resultsView,clubKey=norm(club),catKey=norm(category);
@@ -282,8 +283,8 @@ function publication(row,action,status){
  const match=cleanRow(row), title=action==='remove'?'ZonaOK amistós: retirar':'ZonaOK amistós: publicar';
  const payload=action==='remove'?{action,id:match.id}:{action,match};
  const url=new URL(ISSUE);url.searchParams.set('title',title);url.searchParams.set('body',JSON.stringify(payload,null,2));
- const link=make('a','zok-friendly-publish-link','Confirma a GitHub');link.href=url.href;link.target='_blank';link.rel='noopener';
- status.replaceChildren(make('span','',action==='remove'?'Encara és públic fins que confirmis la retirada a GitHub. ':'Confirma a GitHub amb el compte administrador. El partit serà públic quan finalitzi el desplegament. '),link);
+ const link=make('a','zok-friendly-publish-link','Obre GitHub per confirmar');link.href=url.href;
+ status.replaceChildren(make('span','',action==='remove'?'L’entrada continua pública fins que enviïs la petició de retirada amb el compte administrador de GitHub. ':'Obre GitHub amb el compte administrador i prem «Submit new issue». L’amistós no serà públic fins que enviïs aquesta sol·licitud i es publiqui l’actualització. '),link);
 }
 function backup(){
  ++openingId;
