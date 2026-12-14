@@ -656,10 +656,9 @@ async function openTraining(record=null){
        const state=readTrainings();if(state.error)throw Error(state.error);
        const row=cleanTraining({id:draftId||(draftId=root.crypto.randomUUID()),type:type.value,date:date.value,time:allDay.checked?'':time.value,allDay:allDay.checked,venue:venue.by.get(venue.value)?.venue,category:category.by.get(category.value)?.label||''});
        if([...state.rows,...publicTrainings].some(r=>r.id!==row.id&&trainingKey(r)===trainingKey(row)))throw Error('Aquest entrenament ja consta a l’agenda.');
+       if(shared||visibility.isPublic)throw Error('No s’ha pogut publicar. No s’ha modificat cap entrenament. Pots mantenir el formulari obert o triar «Privat» per desar-lo només en aquest dispositiu.');
        writeTrainings([...state.rows.filter(r=>r.id!==row.id),row]);
-       if(homeStatus)homeStatus.textContent=shared
-         ?'Canvis desats en aquest dispositiu. La versió pública no ha canviat.'
-         :visibility.isPublic?'Desat en aquest dispositiu. No s’ha publicat.':'Entrenament desat en aquest dispositiu.';
+       if(homeStatus)homeStatus.textContent='Entrenament privat desat en aquest dispositiu.';
        d.close();
      }catch(error){status.textContent=error.message||'No s’ha pogut desar l’entrenament.';}
    };
