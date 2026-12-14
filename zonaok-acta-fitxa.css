@@ -71,3 +71,7 @@
 .zok-af-gc-badge{display:inline-flex;align-items:center;margin-inline-start:5px;border-radius:4px;padding:1px 4px;background:#ffc75b;color:#10283c;font-weight:850;font-size:10px;line-height:1.2;white-space:nowrap;vertical-align:baseline}
 .zok-af-gc-badge.zok-af-gc-empty{background:#1b3d56;color:#b9cddd}
 @media(max-width:480px){.zok-af-gc-badge{font-size:9px;margin-inline-start:3px}}
+
+/* El recompte no queda fora de la pantalla en actes estretes. */
+.zok-af-table .zok-af-player-cell-keeper,
+.zok-af-table .zok-af-player-cell-keeper .zok-af-player{white-space:normal;overflow-wrap:anywhere}

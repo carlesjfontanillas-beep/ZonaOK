@@ -55,15 +55,36 @@ function individual(entry,scores,side,id){
  const goals=n.goals.filter(x=>x===id).length,unassigned=n.goals.filter(x=>!x).length;
  return {goals,unassigned};
 }
+// A single named keeper may be attributed the final GC of that side. A
+// disputed/unidentified keeper or a player on both sides blocks inference.
+function automatic(scope,scores,sides){
+ if(!scores.every(isScore))return null;
+ const roster=Object.fromEntries(SIDES.map(side=>[side,(sides[side]||[]).filter(p=>p.position==='goalkeeper')]));
+ const result={scores:[...scores],home:null,away:null,automatic:true};
+ for(const [i,side] of SIDES.entries()){
+   const [keeper]=roster[side],id=playerKey(scope,keeper?.playerId);
+   if(roster[side].length!==1||!id||keeper.identityDisputed||keeper.participation==='did_not_play'||roster[SIDES[1-i]].some(p=>playerKey(scope,p.playerId)===id))continue;
+   result[side]={goals:Array(scores[1-i]).fill(id),played:[id]};
+ }
+ return result.home||result.away?result:null;
+}
+function attributed(entry,auto,scores,side,id){
+ if(teamNote(entry,scores,side))return individual(entry,scores,side,id);
+ const n=individual(auto,scores,side,id);
+ return n?{...n,automatic:true}:null;
+}
+let defaults={};
+function useDefaults(scope,index){defaults[scope]=index;}
 function displayGoalkeeper(note){
  if(!note)return {value:'—',label:'Sense atribució individual publicada'};
- return {value:String(note.goals)+(note.unassigned?'*':''),label:note.goals+' gols encaixats atribuïts'+(note.unassigned?' · atribució parcial':'')};
+ return {value:String(note.goals)+(note.unassigned?'*':''),label:note.goals+' gols encaixats'+(note.automatic?' · atribuïts al porter únic de l’acta':note.unassigned?' · atribució parcial':' · atribució publicada')};
 }
 function matchKey(scope,a){const f=a.fixture||{};return recordKey(scope,a.leagueId||f.leagueId,a.officialMatchId||a.matchId||f.officialMatchId||f.matchId);}
 function matchNote(scope,id,a,db=stored()){
  if(a.position!=='goalkeeper'||!SIDES.includes(a.side)||!playerKey(scope,id))return null;
  const f=a.fixture||a,scores=[f.homeScore??a.homeScore,f.awayScore??a.awayScore];
- return individual(db[matchKey(scope,a)],scores,a.side,playerKey(scope,id));
+ const key=matchKey(scope,a);
+ return attributed(db[key],defaults[scope]?.get(key),scores,a.side,playerKey(scope,id));
 }
 function summary(scope,id,acts,db=stored()){
  const counted=new Set(),ans={goals:0,matches:0,complete:0};
@@ -97,6 +118,6 @@ function publishURL(scope,key,scores,data,roster){
  return url.href;
 }
 const isAdmin=()=>root?.ZonaOKAdminDevice?.allowed?.()===true;
-if(typeof module!=='undefined'&&module.exports){module.exports={playerKey,recordKey,makeRecord,mergeNotes,teamNote,individual,matchNote,summary,displayGoalkeeper,publicationPayload};return;}
-root.ZonaOKKeepers={playerKey,recordKey,stored,legacy,teamNote,individual,matchNote,summary,displayGoalkeeper,loadPublic,publishURL,isAdmin,EMPTY};
+if(typeof module!=='undefined'&&module.exports){module.exports={playerKey,recordKey,makeRecord,mergeNotes,teamNote,individual,automatic,attributed,useDefaults,matchNote,summary,displayGoalkeeper,publicationPayload};return;}
+root.ZonaOKKeepers={playerKey,recordKey,stored,legacy,teamNote,individual,automatic,attributed,useDefaults,matchNote,summary,displayGoalkeeper,loadPublic,publishURL,isAdmin,EMPTY};
 })(typeof window==='undefined'?null:window);

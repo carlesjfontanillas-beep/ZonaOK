@@ -7,12 +7,63 @@ function identity(url){try{const u=new URL(url);if(u.protocol!=='https:'||!['www
 // Confirmed user-reported source discrepancy: do not show a stale roster until
 // a full official acta snapshot is newer than the discrepancy report.
 const reportedActaConflicts=Object.freeze({'4789|152687':'2026-12-12T20:15:00Z'});
+function hcKeeperVerified(f,entry,id){
+ const scores=[f?.homeScore,f?.awayScore];
+ if(entry?.status!=='verified'||entry.details?.source!=='FECAPA'||!scores.every(int)||!/^(final|finalitzat|acabat)$/i.test(str(f.status)))return false;
+ if(reportedActaConflicts[id.key]&&!(Date.parse(entry.checkedAt)>Date.parse(reportedActaConflicts[id.key])))return false;
+ try{const a=JSON.parse(entry.fingerprint);return a[0]===scores[0]&&a[1]===scores[1]&&a[2]==='final'&&a[3]==='available';}catch{return false;}
+}
+function officialKeeperScores(report){
+ if(report?.validated!==true)return null;
+ const scores=['home','away'].map(side=>{const c=report.scoreCheck?.[side];return c?.matches===true?c.teamScore:null;});
+ return scores.every(int)?scores:null;
+}
+function reportSides(report){
+ const r=report?.rows||[];
+ return {home:r.filter(p=>p.side==='home'),away:r.filter(p=>p.side==='away')};
+}
+function verifiedReportRoster(f,report){
+ const pair=officialKeeperScores(report);
+ return pair&&pair[0]===f.homeScore&&pair[1]===f.awayScore?reportSides(report):null;
+}
+function buildKeeperIndex(K,scope,catalog,master,state){
+ const index=new Map(),add=(l,m,sides,scores)=>{
+   const key=K.recordKey(scope,l,m);
+   if(!key)return;
+   if(index.has(key)){index.set(key,null);return;}
+   index.set(key,K.automatic(scope,scores,sides));
+ };
+ if(scope==='HC'){
+   if(!master||!(master.source==='FECAPA'||master.trusted===true))return index;
+   const byMatch=new Map();
+   for(const a of Object.values(master.matchAppearances||{})){
+     if(a.position!=='goalkeeper'||!['home','away'].includes(a.side))continue;
+     const key=a.leagueId+'|'+a.matchId,person=master.players?.[a.playerId];
+     if(!byMatch.has(key))byMatch.set(key,{home:[],away:[]});
+     const disputed=!str(person?.name)||(!!str(a.actaName)&&normName(a.actaName)!==normName(person.name));
+     const conflict=reportedActaConflicts[key];
+     byMatch.get(key)[a.side].push({...a,identityDisputed:disputed||!!(conflict&&!(Date.parse(a.checkedAt)>Date.parse(conflict)&&str(a.actaName)))});
+   }
+   for(const r of catalog?.matches||[]){
+     const id=identity(r.actaUrl);if(!id||!byMatch.has(id.key)||!hcKeeperVerified(r,state?.matches?.[id.key],id))continue;
+     add(id.leagueId,id.matchId,byMatch.get(id.key),[r.homeScore,r.awayScore]);
+   }
+ }else if(catalog?.source===(scope==='HE'?'RFEP':'WSE')){
+   for(const r of catalog.rows||[]){
+     const report=scope==='HE'?(r.officialValidated===true?r.official:null):r.report,pair=officialKeeperScores(report);
+     if(pair)add(r.leagueId,r.officialMatchId||r.matchId,reportSides(report),pair);
+   }
+ }
+ return index;
+}
 function matchData(id,row,catalog,master,state){
  const matches=(catalog?.matches||[]).filter(r=>{const linked=identity(r.actaUrl);return linked?linked.key===id.key:String(r.leagueId||r.league)===id.leagueId&&String(r.matchId||r.id)===id.matchId});
  const fixture=matches.length===1?{...row,...matches[0]}:row;
- const people=master?.players||{},seen=new Set(),sides={home:[],away:[]};
+ const people=master?.players||{},seen=new Set(),sides={home:[],away:[]},keeperRoster={home:[],away:[]};
  if(master?.source==='FECAPA'||master?.trusted===true)for(const a of Object.values(master.matchAppearances||{})){
-  if(String(a.leagueId)!==id.leagueId||String(a.matchId)!==id.matchId||!sides[a.side]||seen.has(String(a.playerId)))continue;
+  if(String(a.leagueId)!==id.leagueId||String(a.matchId)!==id.matchId||!sides[a.side])continue;
+  if(a.position==='goalkeeper'){const person=people[a.playerId],name=str(person?.name);keeperRoster[a.side].push({...a,identityDisputed:!name||!!str(a.actaName)&&normName(a.actaName)!==normName(name)});}
+  if(seen.has(String(a.playerId)))continue;
   const person=people[a.playerId];if(!person||!str(person.name))continue;const matchName=str(a.actaName)||str(person.name);if(!matchName)continue;seen.add(String(a.playerId));sides[a.side].push({...a,name:matchName,identityDisputed:!!str(a.actaName)&&normName(a.actaName)!==normName(person.name)});
  }
  for(const side of Object.values(sides))side.sort((a,b)=>(a.shirtNumber??999)-(b.shirtNumber??999)||a.name.localeCompare(b.name,'ca'));
@@ -25,7 +76,7 @@ function matchData(id,row,catalog,master,state){
    appearances.every(a=>str(a.actaName)&&Date.parse(a.checkedAt)>reportedAt);
   if(!fresh){sides.home.length=0;sides.away.length=0;integrityPending=true}
  }
- return {fixture,sides,details,integrityPending};
+ return {fixture,sides,details,integrityPending,keeperRoster:!integrityPending&&matches.length===1&&hcKeeperVerified(fixture,entry,id)?keeperRoster:null};
 }
 function heIdentity(row){
  const leagueId=String(row.leagueId||row.league||'').replace(/^HE:/,''),matchId=String(row.officialMatchId||row.matchId||'').replace(/^HE:/,'');
@@ -45,7 +96,7 @@ function heMatchData(id,row,packet){
  for(const p of people.values())sides[p.side].push(p);
  for(const side of Object.values(sides))side.sort((a,b)=>(a.shirtNumber??999)-(b.shirtNumber??999)||a.name.localeCompare(b.name,'ca'));
  if(official){details.periods=Array.isArray(official.periods)?official.periods:[];const total=details.periods.find(p=>String(p.period).toUpperCase()==='TOTAL');const fouls=String(total?.fouls||'').match(/^(\d+)\s*[-:]\s*(\d+)$/);if(fouls)details.fouls={home:Number(fouls[1]),away:Number(fouls[2])};}
- return {fixture,sides,details};
+ return {fixture,sides,details,keeperRoster:verifiedReportRoster(fixture,official)};
 }
 function wsMatchData(row,entry){
  const sides={home:[],away:[]},details={},fixture=row;
@@ -56,9 +107,9 @@ function wsMatchData(row,entry){
  if(fouls)details.fouls={home:Number(fouls[1]),away:Number(fouls[2])};
  details.header={competition:m.COMPETITION,season:m.SEASON,venue:m.VENUE,town:m.TOWN,round:m.ROUND,referee1:m['REFEREE 1'],referee2:m['REFEREE 2'],timekeeper:m.TIMEKEEPER,assistantReferee:m['ASSISTANT REFEREE'],startTime:m['START TIME']};
  details.staff={home:[],away:[]};for(const p of r.staff||[])if(details.staff[p.side])details.staff[p.side].push(p);
- return {fixture,sides,details};
+ return {fixture,sides,details,keeperRoster:verifiedReportRoster(fixture,r)};
 }
-if(typeof module!=='undefined'&&module.exports){module.exports={identity,matchData,heIdentity,heMatchData,wsMatchData};return}
+if(typeof module!=='undefined'&&module.exports){module.exports={identity,matchData,heIdentity,heMatchData,wsMatchData,buildKeeperIndex};return}
 const el=(tag,cls,value)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(value!==undefined)e.textContent=value;return e};
 const button=(label,fn,cls)=>{const b=el('button',cls,label);b.type='button';b.onclick=fn;return b};
 let active=null,cache=null,heCache=null;
@@ -66,6 +117,19 @@ async function json(path,gz=false){const r=await fetch(path,{cache:'no-cache',cr
 function loadedPlayers(){const d=root.ZonaOKJugadors;if(!d?.loaded||d.preview)return null;return {trusted:true,players:Object.fromEntries(d.players.map(p=>[p.playerId,p])),matchAppearances:d.appearances}}
 function data(){if(!cache){cache=Promise.allSettled([json('zonaok-tots-partits.json'),loadedPlayers()||json('imports/jugadors-master.json.gz',true),json('imports/jugadors-maintenance-state.json')]).then(xs=>xs.map(x=>x.status==='fulfilled'?x.value:null));setTimeout(()=>{cache=null},60000)}return cache}
 function heData(){if(!heCache){heCache=json('esp/actes.json').catch(()=>null);setTimeout(()=>{heCache=null},60000)}return heCache}
+const keeperIndexes=new Map();
+function loadKeeperDefaults(scope){
+ const K=root.ZonaOKKeepers;if(!K)return Promise.resolve();
+ if(!keeperIndexes.has(scope)){
+   const packets=scope==='HC'?data():scope==='HE'?heData().then(r=>[r]):json('ws/actes.json').then(r=>[r]);
+   const lookup=packets.then(args=>{
+     if(!args[0]||(scope==='HC'&&(!args[1]||!args[2])))throw Error('Actes no disponibles');
+     K.useDefaults(scope,buildKeeperIndex(K,scope,...args));
+   }).catch(()=>{keeperIndexes.delete(scope);});
+   keeperIndexes.set(scope,lookup);
+ }
+ return keeperIndexes.get(scope);
+}
 const colors={yellowCards:'#fbc252',blueCards:'#3893f5',redCards:'#ed5353'};
 function icon(k){const n=el('span','zok-af-card');n.style.background=colors[k];n.setAttribute('aria-label',({yellowCards:'Grogues',blueCards:'Blaves',redCards:'Vermelles'})[k]);return n}
 function metric(label,value){const n=el('div','zok-af-metric');n.append(el('b','',fmt(value)),el('small','',label));return n}
@@ -174,15 +238,15 @@ function open(row,url,initialTab='Resum'){
    if(!isWS&&root.ZonaOKPrediction&&int(f.homeScore)&&int(f.awayScore)&&f.iso){content.append(button('▥ Comparar amb estimació prèvia',()=>root.ZonaOKPrediction.show(f,true),'zok-pred-retro'));}
    if(details.periods?.some(p=>p.period.toLowerCase()!=='total'&&p.score))addFacts(content,'Parcials',details.periods.filter(p=>p.period.toLowerCase()!=='total').map(p=>['Període '+p.period,p.score]));
   }else if(current==='Jugadors'){
-   const K=root.ZonaOKKeepers,scope=isWS?'WS':isHE?'HE':'HC',scores=[f.homeScore,f.awayScore],entry=K?.stored()[K.recordKey(scope,id.leagueId,id.matchId)];let hasKeepers=false;
+   const K=root.ZonaOKKeepers,scope=isWS?'WS':isHE?'HE':'HC',scores=[f.homeScore,f.awayScore],entry=K?.stored()[K.recordKey(scope,id.leagueId,id.matchId)],auto=model.keeperRoster?K?.automatic(scope,scores,model.keeperRoster):null;let hasKeepers=false;
    if(model.integrityPending){content.append(el('p','zok-af-muted','Acta en revisió: s’ha detectat una discrepància amb FECAPA. Es mostraran els jugadors i golejadors quan la nova captura oficial estigui verificada. Mentrestant, consulta Acta FECAPA.'));}
    else for(const side of ['home','away']){
     content.append(el('h3','',side==='home'?home:away));
     if(!sides[side].length){content.append(el('p','zok-af-muted','Encara no hi ha alineació importada.'));continue}
     const t=el('table','zok-af-table'),head=el('tr');const extra=[['assists','As'],['penalties','PEN'],['directFreeHits','FD'],['foulsCommitted','F→'],['foulsReceived','F←']].filter(([k])=>sides[side].some(a=>int(a.stats?.[k])));for(const k of ['D.','Cat.','Jugador','G',...Object.keys(colors),...extra.map(x=>x[1])]){const th=el('th');if(colors[k])th.append(icon(k));else th.textContent=k;head.append(th)}const thead=el('thead');thead.append(head);t.append(thead);const tb=el('tbody');
-    for(const a of sides[side]){const tr=el('tr'),name=el('td','zok-af-player-cell'),category=el('td','zok-af-category',a.playerCategory||'');name.append(playerLink(a));const tags=[[a.position==='goalkeeper','P','Porter'],[a.captain,'C','Capità'],[a.startingFive,'5i','Cinc inicial']].filter(x=>x[0]);if(tags.length){const flags=el('span','zok-af-player-flags',tags.map(x=>x[1]).join(' · '));flags.title=tags.map(x=>x[2]).join(' · ');flags.setAttribute('aria-label',flags.title);name.append(flags)}if(K&&a.position==='goalkeeper'){hasKeepers=true;const note=!a.identityDisputed?K.individual(entry,scores,side,K.playerKey(scope,a.playerId)):null,v=K.displayGoalkeeper(note),badge=el('span','zok-af-gc-badge'+(!note?' zok-af-gc-empty':''),'GC '+v.value);badge.title=v.label;badge.setAttribute('aria-label',v.label);name.append(badge)}tr.append(el('td','',fmt(a.shirtNumber)),category,name,el('td','',fmt(a.stats?.goals)));for(const k of [...Object.keys(colors),...extra.map(x=>x[0])])tr.append(el('td','',fmt(a.stats?.[k])));tb.append(tr)}t.append(tb);const wrap=el('div','zok-af-table-scroll');wrap.append(t);content.append(wrap)
+    for(const a of sides[side]){const tr=el('tr'),name=el('td','zok-af-player-cell'),category=el('td','zok-af-category',a.playerCategory||'');name.append(playerLink(a));const tags=[[a.position==='goalkeeper','P','Porter'],[a.captain,'C','Capità'],[a.startingFive,'5i','Cinc inicial']].filter(x=>x[0]);if(tags.length){const flags=el('span','zok-af-player-flags',tags.map(x=>x[1]).join(' · '));flags.title=tags.map(x=>x[2]).join(' · ');flags.setAttribute('aria-label',flags.title);name.append(flags)}if(K&&a.position==='goalkeeper'){name.classList.add('zok-af-player-cell-keeper');hasKeepers=true;const note=!a.identityDisputed?K.attributed(entry,auto,scores,side,K.playerKey(scope,a.playerId)):null,v=K.displayGoalkeeper(note),badge=el('span','zok-af-gc-badge'+(!note?' zok-af-gc-empty':''),'GC '+v.value);badge.title=v.label;badge.setAttribute('aria-label',v.label);name.append(badge)}tr.append(el('td','',fmt(a.shirtNumber)),category,name,el('td','',fmt(a.stats?.goals)));for(const k of [...Object.keys(colors),...extra.map(x=>x[0])])tr.append(el('td','',fmt(a.stats?.[k])));tb.append(tr)}t.append(tb);const wrap=el('div','zok-af-table-scroll');wrap.append(t);content.append(wrap)
    }
-   if(hasKeepers)content.append(el('p','zok-af-muted','GC: gols encaixats atribuïts a cada porter. — sense atribució publicada. * Recompte parcial.'));
+   if(hasKeepers)content.append(el('p','zok-af-muted','GC: gols encaixats. Amb un sol porter a l’acta verificada, rep els gols de l’equip si no hi ha una assignació publicada. — Sense atribució. * Recompte parcial.'));
    if(!loading){const gcs=keeperEditor(model,id,scope);if(gcs)content.append(gcs);}
   }else if(current==='Incidències'){
    if(hasTimeline){
@@ -203,5 +267,5 @@ function open(row,url,initialTab='Resum'){
  d.addEventListener('close',()=>{d.remove();if(active===d){active=null;requestAnimationFrame(()=>scrollTo(pos.x,pos.y))}},{once:true});
  render();d.showModal();root.ZonaOKKeepers?.loadPublic().then(()=>{if(d.open&&current==='Jugadors')render()}).catch(()=>{});if(current==='Incidències')loadTimeline();if(isWS)return;if(isHE){heData().then(packet=>{if(!d.open)return;model=heMatchData(id,row,packet);loading=false;render();if(!packet)content.prepend(el('p','zok-af-muted','No s’han pogut carregar les actes HE.'));});return;}data().then(([catalog,master,state])=>{if(!d.open)return;model=matchData(id,row,catalog,master,state);loading=false;render()});
 }
-root.ZonaOKActaFitxa={open};root.ZonaOKWSActa={open};
+root.ZonaOKActaFitxa={open,loadKeeperDefaults};root.ZonaOKWSActa={open};
 })(typeof window!=='undefined'?window:globalThis);

@@ -544,12 +544,15 @@ function playerTeamGoalLabel(member,acts,totals){
  return {label:(totals.sp.goals??'—')+' gols'+(totals.partial.includes('goals')&&Number.isInteger(totals.sp.goals)?'*':''),description:''};
 }
 const decimal=n=>n==null?null:n.toLocaleString('ca',{minimumFractionDigits:2,maximumFractionDigits:2});
+function loadKeeperCounts(scope){
+ return Promise.allSettled([window.ZonaOKKeepers?.loadPublic(),window.ZonaOKActaFitxa?.loadKeeperDefaults(scope)]);
+}
 function individualKeeperBlocks(host,id,name,scope,members,matches){
  const box=el('section','zok-jp-individual-keepers'),line=el('p','zok-jp-note');
  const update=()=>{const t=window.ZonaOKKeepers?.summary(scope,id,matches);line.textContent=t?.matches
-   ?'Oficials · '+t.goals+' GC anotats en '+t.matches+' '+(t.matches===1?'partit':'partits')+' ('+t.complete+' amb atribució completa). Anotacions públiques de ZonaOK.'
-   :'Oficials · Encara no hi ha atribucions individuals publicades a ZonaOK.';};
- box.append(el('h3','zok-jp-gold','Gols encaixats individuals'),line);update();host.append(box);window.ZonaOKKeepers?.loadPublic().then(update).catch(()=>{line.textContent='No s’han pogut carregar les atribucions públiques.';});
+   ?'Oficials · '+t.goals+' GC en '+t.matches+' '+(t.matches===1?'partit':'partits')+' ('+t.complete+' amb atribució completa). Porter únic a l’acta verificada o assignació publicada.'
+   :'Oficials · Encara no hi ha atribucions individuals disponibles.';};
+ box.append(el('h3','zok-jp-gold','Gols encaixats individuals'),line);update();host.append(box);loadKeeperCounts(scope).then(update);
  const local=el('p','zok-jp-note','Amistosos · Carregant les anotacions…');box.append(local);
  const read=()=>Promise.resolve(window.ZonaOKFriendlies?.keeperLog(members,scope,id,name)).then(rows=>{
    if(!box.isConnected)return;
@@ -562,8 +565,8 @@ function individualKeeperBlocks(host,id,name,scope,members,matches){
 function individualMatchNote(scope,id,match){
  const k=window.ZonaOKKeepers;if(!k||match.position!=='goalkeeper')return null;
  const n=el('span','zok-jp-gold');n.hidden=true;
- const update=()=>{const v=k.matchNote(scope,id,match);n.hidden=!v;if(v)n.textContent=v.goals+' GC porter'+(v.unassigned?' · anotació parcial':' · anotació ZonaOK');};
- update();k.loadPublic().then(update).catch(()=>{});return n;
+ const update=()=>{const v=k.matchNote(scope,id,match);n.hidden=!v;if(v)n.textContent=v.goals+' GC porter'+(v.automatic?' · porter únic':v.unassigned?' · anotació parcial':' · anotació ZonaOK');};
+ update();loadKeeperCounts(scope).then(update);return n;
 }
 function keeperBlock(matches,sp,detail){
  const k=keeperStats(matches);root.append(el('h3','zok-jp-gold','🥅 Estadístiques de porter'));
@@ -574,16 +577,16 @@ function keeperBlock(matches,sp,detail){
  root.append(el('p','zok-jp-note','Cobertura: '+k.n+' de '+k.acts+' actes amb resultat. GF i GC són els de l’equip en partits on el porter consta a l’acta, no gols individuals encaixats. Les mitjanes divideixen pels partits amb resultat.'));
  if(detail)root.append(card(el('p','zok-jp-note','Aturades, minuts i percentatge d’aturades: — (no verificats). No s’infereixen del marcador.')));
 }
-const keeperRankHelp='GC porter · Assignacions públiques de ZonaOK. El segon nombre indica els partits amb anotació. * Parcial o amb partits encara sense atribució. — Sense dades; no és zero.';
+const keeperRankHelp='GC porter · Porter únic a l’acta verificada o assignació publicada. El segon nombre indica els partits amb atribució. * Parcial o amb partits encara sense atribució. — Sense dades; no és zero.';
 function keeperRankValue({scope,id,matches}){
  const n=el('span','','—'),K=window.ZonaOKKeepers;if(!K)return n;
  const paint=()=>{
    const v=K.summary(scope,id,matches),coverage=new Set(matches.filter(r=>r.position==='goalkeeper').map(r=>[r.leagueId||r.fixture?.leagueId,r.matchId||r.officialMatchId||r.fixture?.matchId].join('|'))).size;
-   if(!v.matches){n.textContent='—';n.title='Sense atribucions públiques';return;}
+   if(!v.matches){n.textContent='—';n.title='Sense atribució individual';return;}
    n.textContent=v.goals+(v.complete<v.matches||v.matches<coverage?'*':'')+' · '+v.matches;
    n.title=v.goals+' GC individuals en '+v.matches+' de '+coverage+' actes de porter; '+v.complete+' amb atribució completa.';
  };
- paint();K.loadPublic().then(paint).catch(()=>{});return n;
+ paint();loadKeeperCounts(scope).then(paint);return n;
 }
 function keeperRanking(peers,id){
  root.append(window.ZonaOKSetRankingLabel(el('h3','zok-jp-gold'),'Rànquing de porters',20),el('p','zok-jp-note','Ordenat per GC de l’equip / partit amb resultat. No és un rànquing d’aturades ni de rendiment individual. Es mostra la cobertura.'));
