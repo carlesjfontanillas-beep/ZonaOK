@@ -1,0 +1,70 @@
+<!doctype html><html lang="ca"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><title>ZonaOK · Pilot d’incidències</title>
+<style>
+:root{color-scheme:dark;font:16px/1.35 system-ui;color:#eef8ff;background:#061d33;--blue:#123955;--border:#547891;--gold:#ffca68}
+*{box-sizing:border-box} body{margin:0 auto;width:min(100%,580px);padding:14px}
+h1,h2,p{margin:0} header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+h1,h2{color:var(--gold);font-size:1.2rem} small{color:#bbd4e5} button{font:inherit;color:inherit;background:var(--blue);border:1px solid var(--border);border-radius:11px;min-height:44px;cursor:pointer}
+button:focus-visible,select:focus-visible{outline:2px solid #8ad1ff;outline-offset:2px} button:disabled{opacity:.55}
+.card{margin-top:12px;padding:14px;background:#102e47;border:1px solid #416480;border-radius:16px}
+.score{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;text-align:center;margin:9px 0}
+output{font-size:1.5rem;font-weight:800;font-variant-numeric:tabular-nums} .pill{color:#b5eddb;background:#164640;border-radius:20px;padding:4px 8px;font-size:.78rem}
+#menu{min-width:44px;font-weight:800} .sheet{margin:auto 0 0;width:100%;max-width:580px;max-height:91dvh;overflow:auto;border:1px solid var(--border);border-radius:18px 18px 0 0;padding:13px 12px max(16px,env(safe-area-inset-bottom));background:#0e2d46;margin-inline:auto}
+dialog::backdrop{background:#010a15bb} fieldset{margin:9px 0;padding:0;border:0;min-width:0} legend{font-size:.77rem;letter-spacing:.025em;font-weight:700;color:#bdd7e5;margin-bottom:4px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:6px}.stages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.tiles button,.stages button{padding:4px 1px;font-size:.77rem;font-weight:720;line-height:1.12}.tiles button{min-height:55px}.tileicon{display:block;font-size:1.2rem;line-height:1.1;margin-bottom:2px}
+[aria-pressed=true]{background:var(--gold);color:#082239;border-color:var(--gold);font-weight:750}.clock{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:.84rem;margin-top:8px}.clock input{width:62px;min-height:32px;background:var(--blue);color:inherit;border:1px solid var(--border);border-radius:8px}
+#feedback{min-height:1.3em;font-size:.82rem;color:#c3e9ee}.log{list-style:none;padding:0;margin:10px 0 0}.log li{display:flex;align-items:center;justify-content:space-between;gap:6px;border-top:1px solid #365573;padding:5px 0;font-size:.83rem}.log button{padding:0 6px}
+.hint{font-size:.78rem;color:#bed3e4;margin-top:6px}.demo{display:block;margin-bottom:8px}
+</style>
+<body><header><h1>ZonaOK · En directe</h1></header>
+<small class="demo">Prova interactiva · Partit fictici. Les anotacions no es comparteixen i es perden en recarregar.</small>
+<section class="card" aria-label="Partit de prova">
+<header><span class="pill">Comunitat · Provisional</span><button id="menu" aria-label="Afegeix una incidència" aria-haspopup="dialog">⋯</button></header>
+<div class="score"><strong>Equip local</strong><output id="score">0 – 0</output><strong>Equip visitant</strong></div>
+<p id="phase">Pendent d’inici</p>
+<ol id="log" class="log" aria-label="Incidències comunitàries"></ol>
+</section>
+<dialog id="sheet" class="sheet" aria-labelledby="sheet-title">
+<header><h2 id="sheet-title">Afegeix una incidència</h2><button id="close" type="button">Tanca</button></header>
+<fieldset><legend>Estat del partit</legend><div class="stages" id="stages"></div></fieldset>
+<fieldset><legend>1 · Tria l’equip</legend><div class="row"><button id="home" type="button" aria-pressed="false">Local</button><button id="away" type="button" aria-pressed="false">Visitant</button></div></fieldset>
+<fieldset><legend>2 · Què ha passat?</legend><div id="actions" class="tiles"></div></fieldset>
+<label class="clock">Minut (opcional) <input id="minute" type="number" inputmode="numeric" min="0" max="120" placeholder="—"></label>
+<p id="feedback" role="status"></p><p class="hint">Només «Gol» suma al marcador. Pots desfer una incidència teva.</p>
+<ol id="recent" class="log" aria-label="Última incidència"></ol>
+</dialog>
+<script>
+'use strict';
+const phases={start:['▶','Inici'],first:['①','1a part'],break:['Ⅱ','Descans'],second:['②','2a part'],final:['■','Final']};
+const actions={goal:['⚽','Gol'],foul:['✋','Falta'],direct:['➜','F. directa','Falta directa'],penalty:['◎','Penal'],blue:['▣','Blava','Targeta blava'],red:['🟥','Vermella','Targeta vermella']};
+const $=s=>document.getElementById(s),sheet=$('sheet'),log=$('log'),recent=$('recent'),feedback=$('feedback');
+const events=[];let team='',seq=0;
+function title(e){const a=(phases[e.kind]||actions[e.kind]);return (e.minute==null?'':e.minute+'′ · ')+a[0]+' '+(a[2]||a[1])+(e.team==='home'?' · Local':e.team==='away'?' · Visitant':'');}
+function remove(id){const i=events.findIndex(e=>e.id===id);if(i<0)return;events.splice(i,1);feedback.textContent='Incidència desfeta.';paint();}
+function entry(e){const el=document.createElement('li'),label=document.createElement('span'),del=document.createElement('button');label.textContent=title(e);del.type='button';del.textContent='Desfés';del.setAttribute('aria-label','Desfés: '+label.textContent);del.onclick=()=>remove(e.id);el.append(label,del);return el;}
+function paint(){
+ const state=events.findLast(e=>e.kind in phases);
+ $('phase').textContent=state?phases[state.kind][1]+' · Comunitat':'Pendent d’inici';
+ $('score').textContent=['home','away'].map(t=>events.filter(e=>e.kind==='goal'&&e.team===t).length).join(' – ');
+ log.replaceChildren(...events.toReversed().map(entry));
+ recent.replaceChildren(...events.slice(-1).map(entry));
+ for(const b of $('stages').children)b.setAttribute('aria-pressed',String(b.dataset.kind===state?.kind));
+}
+function pick(t){team=t;for(const side of ['home','away'])$(side).setAttribute('aria-pressed',String(side===t));feedback.textContent='';}
+function record(kind){
+ const phase=kind in phases;
+ const state=events.findLast(e=>e.kind in phases)?.kind;
+ if(!phase&&!team){feedback.textContent='Tria primer Local o Visitant.';$('home').focus();return;}
+ if(!phase&&state==='final'){feedback.textContent='El partit ja s’ha marcat com a final.';return;}
+ if(phase&&state===kind){feedback.textContent='Aquest estat ja està indicat.';return;}
+ if(kind==='final'&&!window.confirm('Marcar el partit com a final provisional?'))return;
+ const n=$('minute'),minute=n.value===''?null:Number(n.value);
+ if(n.validity.badInput||minute!==null&&(!Number.isInteger(minute)||minute<0||minute>120)){feedback.textContent='Indica un minut vàlid o deixa’l en blanc.';n.focus();return;}
+ const item={id:++seq,kind,team:phase?'':team,minute};events.push(item);feedback.textContent='Anotat · '+title(item);paint();
+}
+for(const [target,definitions] of [['stages',phases],['actions',actions]])for(const [kind,[icon,label,full]] of Object.entries(definitions)){
+ const button=document.createElement('button'),em=document.createElement('span');button.type='button';button.dataset.kind=kind;em.className='tileicon';em.setAttribute('aria-hidden','true');em.textContent=icon;button.append(em,label);button.setAttribute('aria-label',full||label);button.onclick=()=>record(kind);$(target).append(button);
+}
+$('home').onclick=()=>pick('home');$('away').onclick=()=>pick('away');$('menu').onclick=()=>{sheet.showModal();$('close').focus();};$('close').onclick=()=>{sheet.close();$('menu').focus();};paint();
+</script></body></html>
