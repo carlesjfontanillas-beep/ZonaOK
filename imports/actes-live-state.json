@@ -33,7 +33,7 @@
     "4804": "2026-12-13T17:42:29Z",
     "4806": "2026-12-13T19:10:07Z",
     "4810": "2026-12-13T16:13:00Z",
-    "4775": "2026-12-14T01:03:08Z",
+    "4775": "2026-12-14T04:07:28Z",
     "4780": "2026-12-13T19:10:12Z",
     "4808": "2026-12-13T17:03:14Z",
     "4816": "2026-12-13T17:42:13Z",
@@ -1128,7 +1128,7 @@
     "4774|146405": "2026-12-08T18:58:48.329867+00:00",
     "4774|146412": "2026-12-08T18:58:48.339331+00:00",
     "4789|152680": "2026-12-08T18:59:29.563720+00:00",
-    "4789|152962": "2026-12-14T00:05:48.152798+00:00",
+    "4789|152962": "2026-12-14T04:10:08.526647+00:00",
     "4786|152178": "2026-12-08T20:22:51.223075+00:00",
     "4784|151729": "2026-12-09T20:46:08.111062+00:00",
     "5045|164009": "2026-12-09T21:45:54.942465+00:00",
@@ -1171,7 +1171,7 @@
     "4793|158301": "2026-12-11T21:48:13.608497+00:00",
     "4776|147223": "2026-12-11T21:54:39.593609+00:00",
     "4781|153456": "2026-12-11T21:54:39.602838+00:00",
-    "4786|152232": "2026-12-14T00:05:56.352605+00:00",
+    "4786|152232": "2026-12-14T04:11:15.878629+00:00",
     "4779|147849": "2026-12-11T22:07:38.685829+00:00",
     "4781|154033": "2026-12-11T22:07:38.699043+00:00",
     "4779|148210": "2026-12-11T22:14:56.972162+00:00",
@@ -1181,7 +1181,7 @@
     "4781|154218": "2026-12-11T22:36:13.150378+00:00",
     "5045|163676": "2026-12-11T22:36:23.147496+00:00",
     "5045|164253": "2026-12-11T22:36:23.154988+00:00",
-    "4779|148211": "2026-12-14T00:05:48.155549+00:00",
+    "4779|148211": "2026-12-14T04:10:08.526681+00:00",
     "4780|154975": "2026-12-11T22:55:14.074837+00:00",
     "4814|156419": "2026-12-12T22:51:28.637852+00:00",
     "4787|149766": "2026-12-12T22:52:02.079119+00:00",
@@ -1399,7 +1399,7 @@
     "4783|150797": "2026-12-12T17:45:39.095250+00:00",
     "4784|151677": "2026-12-12T17:45:39.105399+00:00",
     "4787|157932": "2026-12-12T17:45:47.545535+00:00",
-    "4791|159295": "2026-12-14T00:04:53.767815+00:00",
+    "4791|159295": "2026-12-14T04:09:01.173881+00:00",
     "4814|156304": "2026-12-12T17:45:54.946557+00:00",
     "4783|150887": "2026-12-12T17:52:48.408364+00:00",
     "4784|151676": "2026-12-12T17:52:48.418779+00:00",
@@ -1460,7 +1460,7 @@
     "4779|147850": "2026-12-12T20:06:44.556966+00:00",
     "4779|148390": "2026-12-12T20:06:44.561464+00:00",
     "4779|147846": "2026-12-12T20:16:03.196132+00:00",
-    "4781|154034": "2026-12-14T00:04:53.769950+00:00",
+    "4781|154034": "2026-12-14T04:09:01.173916+00:00",
     "4784|151343": "2026-12-12T20:16:11.447346+00:00",
     "4776|147227": "2026-12-12T20:22:37.331022+00:00",
     "4776|146919": "2026-12-12T23:33:20.007815+00:00",
@@ -1515,12 +1515,12 @@
     "4781|153457": "2026-12-13T20:16:18.729550+00:00",
     "4781|153458": "2026-12-13T20:27:26.716654+00:00",
     "4781|153668": "2026-12-13T20:27:26.810517+00:00",
-    "4786|152236": "2026-12-14T01:04:40.799259+00:00",
+    "4786|152236": "2026-12-14T04:11:15.878658+00:00",
     "4789|152741": "2026-12-13T20:38:00.864959+00:00",
     "4781|153669": "2026-12-13T20:38:09.293413+00:00",
     "4781|153850": "2026-12-13T20:42:38.048964+00:00",
     "4781|153854": "2026-12-13T20:42:38.113503+00:00",
-    "4782|150948": "2026-12-14T01:04:40.799292+00:00",
+    "4782|150948": "2026-12-14T04:11:48.874943+00:00",
     "4782|150949": "2026-12-13T20:42:46.531277+00:00",
     "4782|150950": "2026-12-13T20:42:46.599733+00:00",
     "4782|151284": "2026-12-13T20:56:28.075237+00:00",
@@ -9578,7 +9578,7 @@
     "4789|152962": {
       "status": "pending",
       "reason": "TimeoutError",
-      "checkedAt": "2026-12-14T00:05:48.152798+00:00",
+      "checkedAt": "2026-12-14T04:10:08.526647+00:00",
       "staffSides": {
         "home": 0,
         "away": 0
@@ -9964,8 +9964,8 @@
     },
     "4786|152232": {
       "status": "pending",
-      "reason": "incomplete_or_changed_roster",
-      "checkedAt": "2026-12-14T00:05:56.352605+00:00",
+      "reason": "TimeoutError",
+      "checkedAt": "2026-12-14T04:11:15.878629+00:00",
       "staffSides": {
         "home": 2,
         "away": 2
@@ -10054,8 +10054,8 @@
     },
     "4779|148211": {
       "status": "pending",
-      "reason": "incomplete_or_changed_roster",
-      "checkedAt": "2026-12-14T00:05:48.155549+00:00",
+      "reason": "TimeoutError",
+      "checkedAt": "2026-12-14T04:10:08.526681+00:00",
       "staffSides": {
         "home": 1,
         "away": 1
@@ -12016,8 +12016,8 @@
     },
     "4791|159295": {
       "status": "pending",
-      "reason": "incomplete_or_changed_roster",
-      "checkedAt": "2026-12-14T00:04:53.767815+00:00",
+      "reason": "TimeoutError",
+      "checkedAt": "2026-12-14T04:09:01.173881+00:00",
       "staffSides": {
         "home": 2,
         "away": 2
@@ -12565,8 +12565,8 @@
     },
     "4781|154034": {
       "status": "pending",
-      "reason": "incomplete_or_changed_roster",
-      "checkedAt": "2026-12-14T00:04:53.769950+00:00",
+      "reason": "TimeoutError",
+      "checkedAt": "2026-12-14T04:09:01.173916+00:00",
       "staffSides": {
         "home": 2,
         "away": 2
@@ -13061,7 +13061,7 @@
     "4786|152236": {
       "status": "pending",
       "reason": "TimeoutError",
-      "checkedAt": "2026-12-14T01:04:40.799259+00:00",
+      "checkedAt": "2026-12-14T04:11:15.878658+00:00",
       "staffSides": {
         "home": 2,
         "away": 2
@@ -13106,7 +13106,7 @@
     "4782|150948": {
       "status": "pending",
       "reason": "TimeoutError",
-      "checkedAt": "2026-12-14T01:04:40.799292+00:00",
+      "checkedAt": "2026-12-14T04:11:48.874943+00:00",
       "staffSides": {
         "home": 3,
         "away": 2
@@ -15558,19 +15558,64 @@
       "historicalUnverified": 10,
       "pendingWithID": 7
     },
-    "selected": 2,
-    "attempted": 2,
+    "selected": 7,
+    "attempted": 7,
     "verified": 0,
-    "pending": 2,
+    "pending": 7,
     "reasons": {
-      "TimeoutError": 2
+      "TimeoutError": 7
     },
     "reusedVerified": 0,
     "matchDiagnostics": {
+      "4791|159295": {
+        "status": "pending",
+        "reason": "TimeoutError",
+        "checkedAt": "2026-12-14T04:09:01.173881+00:00",
+        "staffSides": {
+          "home": 2,
+          "away": 2
+        }
+      },
+      "4781|154034": {
+        "status": "pending",
+        "reason": "TimeoutError",
+        "checkedAt": "2026-12-14T04:09:01.173916+00:00",
+        "staffSides": {
+          "home": 2,
+          "away": 2
+        }
+      },
+      "4789|152962": {
+        "status": "pending",
+        "reason": "TimeoutError",
+        "checkedAt": "2026-12-14T04:10:08.526647+00:00",
+        "staffSides": {
+          "home": 0,
+          "away": 0
+        }
+      },
+      "4779|148211": {
+        "status": "pending",
+        "reason": "TimeoutError",
+        "checkedAt": "2026-12-14T04:10:08.526681+00:00",
+        "staffSides": {
+          "home": 1,
+          "away": 1
+        }
+      },
+      "4786|152232": {
+        "status": "pending",
+        "reason": "TimeoutError",
+        "checkedAt": "2026-12-14T04:11:15.878629+00:00",
+        "staffSides": {
+          "home": 2,
+          "away": 2
+        }
+      },
       "4786|152236": {
         "status": "pending",
         "reason": "TimeoutError",
-        "checkedAt": "2026-12-14T01:04:40.799259+00:00",
+        "checkedAt": "2026-12-14T04:11:15.878658+00:00",
         "staffSides": {
           "home": 2,
           "away": 2
@@ -15579,7 +15624,7 @@
       "4782|150948": {
         "status": "pending",
         "reason": "TimeoutError",
-        "checkedAt": "2026-12-14T01:04:40.799292+00:00",
+        "checkedAt": "2026-12-14T04:11:48.874943+00:00",
         "staffSides": {
           "home": 3,
           "away": 2
@@ -15587,21 +15632,15 @@
       }
     },
     "performance": {
-      "batches": 1,
+      "batches": 4,
       "workers": 2,
-      "readWallSeconds": 65.664,
+      "readWallSeconds": 233.761,
       "ingestSeconds": 0.0,
-      "fullValidationSeconds": 22.86,
-      "totalSeconds": 89.088,
+      "fullValidationSeconds": 22.129,
+      "totalSeconds": 256.448,
       "verifiedPerMinute": 0.0
     },
-    "deferredSourceActs": [
-      "4789|152962",
-      "4786|152232",
-      "4779|148211",
-      "4791|159295",
-      "4781|154034"
-    ],
+    "deferredSourceActs": [],
     "remainingEligible": 7,
     "coverage": {
       "verifiedWithAllTrackedFields": 653,
@@ -15682,8 +15721,8 @@
         "missingFields": [],
         "lastAttempt": {
           "status": "pending",
-          "reason": "incomplete_or_changed_roster",
-          "checkedAt": "2026-12-14T00:05:48.155549+00:00",
+          "reason": "TimeoutError",
+          "checkedAt": "2026-12-14T04:10:08.526681+00:00",
           "staffSides": {
             "home": 1,
             "away": 1
@@ -15700,8 +15739,8 @@
         "missingFields": [],
         "lastAttempt": {
           "status": "pending",
-          "reason": "incomplete_or_changed_roster",
-          "checkedAt": "2026-12-14T00:04:53.769950+00:00",
+          "reason": "TimeoutError",
+          "checkedAt": "2026-12-14T04:09:01.173916+00:00",
           "staffSides": {
             "home": 2,
             "away": 2
@@ -15719,7 +15758,7 @@
         "lastAttempt": {
           "status": "pending",
           "reason": "TimeoutError",
-          "checkedAt": "2026-12-14T01:04:40.799292+00:00",
+          "checkedAt": "2026-12-14T04:11:48.874943+00:00",
           "staffSides": {
             "home": 3,
             "away": 2
@@ -15736,8 +15775,8 @@
         "missingFields": [],
         "lastAttempt": {
           "status": "pending",
-          "reason": "incomplete_or_changed_roster",
-          "checkedAt": "2026-12-14T00:05:56.352605+00:00",
+          "reason": "TimeoutError",
+          "checkedAt": "2026-12-14T04:11:15.878629+00:00",
           "staffSides": {
             "home": 2,
             "away": 2
@@ -15755,7 +15794,7 @@
         "lastAttempt": {
           "status": "pending",
           "reason": "TimeoutError",
-          "checkedAt": "2026-12-14T01:04:40.799259+00:00",
+          "checkedAt": "2026-12-14T04:11:15.878658+00:00",
           "staffSides": {
             "home": 2,
             "away": 2
@@ -15773,7 +15812,7 @@
         "lastAttempt": {
           "status": "pending",
           "reason": "TimeoutError",
-          "checkedAt": "2026-12-14T00:05:48.152798+00:00",
+          "checkedAt": "2026-12-14T04:10:08.526647+00:00",
           "staffSides": {
             "home": 0,
             "away": 0
@@ -15790,8 +15829,8 @@
         "missingFields": [],
         "lastAttempt": {
           "status": "pending",
-          "reason": "incomplete_or_changed_roster",
-          "checkedAt": "2026-12-14T00:04:53.767815+00:00",
+          "reason": "TimeoutError",
+          "checkedAt": "2026-12-14T04:09:01.173881+00:00",
           "staffSides": {
             "home": 2,
             "away": 2
@@ -15827,7 +15866,7 @@
     "players": 10004,
     "appearances": 107764
   },
-  "lastActsFinishedAt": "2026-12-14T01:05:32Z",
+  "lastActsFinishedAt": "2026-12-14T04:12:39Z",
   "territorialDiscoveryAt": "2026-12-13T17:42:09Z",
   "territorialCalendarIds": [
     "4817"
@@ -15840,15 +15879,15 @@
       "status": "pending-source"
     },
     "4791|159295": {
-      "failures": 5,
-      "lastAttemptAt": "2026-12-14T00:06:26.966847+00:00",
-      "reason": "incomplete_or_changed_roster",
+      "failures": 6,
+      "lastAttemptAt": "2026-12-14T04:12:11.075051+00:00",
+      "reason": "TimeoutError",
       "status": "pending-source"
     },
     "4781|154034": {
-      "failures": 5,
-      "lastAttemptAt": "2026-12-14T00:06:26.966876+00:00",
-      "reason": "incomplete_or_changed_roster",
+      "failures": 6,
+      "lastAttemptAt": "2026-12-14T04:12:11.075079+00:00",
+      "reason": "TimeoutError",
       "status": "pending-source"
     },
     "4816|156831": {
@@ -15888,21 +15927,21 @@
       "status": "pending-source"
     },
     "4789|152962": {
-      "failures": 4,
-      "lastAttemptAt": "2026-12-14T00:06:26.966883+00:00",
+      "failures": 5,
+      "lastAttemptAt": "2026-12-14T04:12:11.075085+00:00",
       "reason": "TimeoutError",
       "status": "pending-source"
     },
     "4779|148211": {
-      "failures": 5,
-      "lastAttemptAt": "2026-12-14T00:06:26.966888+00:00",
-      "reason": "incomplete_or_changed_roster",
+      "failures": 6,
+      "lastAttemptAt": "2026-12-14T04:12:11.075089+00:00",
+      "reason": "TimeoutError",
       "status": "pending-source"
     },
     "4786|152232": {
-      "failures": 5,
-      "lastAttemptAt": "2026-12-14T00:06:26.966891+00:00",
-      "reason": "incomplete_or_changed_roster",
+      "failures": 6,
+      "lastAttemptAt": "2026-12-14T04:12:11.075093+00:00",
+      "reason": "TimeoutError",
       "status": "pending-source"
     },
     "4811|155354": {
@@ -15936,14 +15975,14 @@
       "status": "pending-source"
     },
     "4786|152236": {
-      "failures": 4,
-      "lastAttemptAt": "2026-12-14T01:05:03.728725+00:00",
+      "failures": 5,
+      "lastAttemptAt": "2026-12-14T04:12:11.075096+00:00",
       "reason": "TimeoutError",
       "status": "pending-source"
     },
     "4782|150948": {
-      "failures": 4,
-      "lastAttemptAt": "2026-12-14T01:05:03.728752+00:00",
+      "failures": 5,
+      "lastAttemptAt": "2026-12-14T04:12:11.075099+00:00",
       "reason": "TimeoutError",
       "status": "pending-source"
     }
