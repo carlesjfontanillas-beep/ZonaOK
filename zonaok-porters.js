@@ -17,10 +17,55 @@ function recordKey(scope,league,match){
 }
 const isScore=n=>Number.isInteger(n)&&n>=0&&n<=99;
 function read(store){const raw=store.getItem(KEY);if(!raw)return {};const doc=JSON.parse(raw);if(!doc||typeof doc!=='object'||Array.isArray(doc))throw Error('No s’han pogut llegir les anotacions.');return doc;}
-let publicNotes={}, loadedAt=0, inflight;
-function stored(){return publicNotes;}
+let publicNotes={}, sharedNotes={}, loadedAt=0, inflight, sharedAt=0, sharedInflight;
+const sharedKey='HC|4789|152574';
+const sharedURL='https://zonaok-community.carles-j-fontanillas.workers.dev/v1/keepers/'+encodeURIComponent(sharedKey);
+function stored(){return {...publicNotes,...sharedNotes};}
+function sharedMatch(key,scores,side){
+ const m=sharedNotes[key];
+ return key===sharedKey&&m&&m.scores.every((n,i)=>n===scores[i])&&m.editableSides.includes(side);
+}
+function acceptShared(packet){
+ if(!packet||!Array.isArray(packet.scores)||packet.scores.length!==2||!packet.scores.every(isScore)||
+    !Number.isSafeInteger(packet.revision)||!Array.isArray(packet.sides)||!packet.notes||Array.isArray(packet.notes))
+   throw Error('Resposta del servidor no vàlida.');
+ // Preserve curated notes unless this side has an explicit community value.
+ sharedNotes[sharedKey]={...publicNotes[sharedKey],...packet.notes,scores:packet.scores,
+   revision:packet.revision,editableSides:packet.sides};
+ sharedAt=Date.now();
+}
+async function loadShared(){
+ if(Date.now()-sharedAt<15000)return;
+ if(sharedInflight)return sharedInflight;
+ sharedInflight=(async()=>{
+   try{const r=await root.fetch(sharedURL,{cache:'no-store'});if(r.ok)acceptShared(await r.json());}
+   finally{sharedInflight=null;}
+ })();
+ return sharedInflight;
+}
+async function saveShared(scope,key,scores,data,roster){
+ const m=sharedNotes[key];
+ if(!m||!Object.keys(data).every(side=>sharedMatch(key,scores,side)))throw Error('L’edició compartida no està disponible.');
+ let editor;try{editor=root.localStorage.getItem('ZONAOK_KEEPER_EDITOR_V1');}catch{}
+ if(!/^[a-f0-9]{64}$/.test(editor||'')){
+   editor=Array.from(crypto.getRandomValues(new Uint8Array(32)),n=>n.toString(16).padStart(2,'0')).join('');
+   try{root.localStorage.setItem('ZONAOK_KEEPER_EDITOR_V1',editor);}catch{}
+ }
+ const body=publicationPayload(scope,key,scores,data,roster,m);
+ const response=await root.fetch(sharedURL,{method:'POST',headers:{'Content-Type':'application/json','X-ZonaOK-Editor':editor},body:JSON.stringify({requestId:crypto.randomUUID(),...body})});
+ if(response.status===409){sharedAt=0;await loadShared().catch(()=>{});throw Error('Algú ha canviat l’assignació. Tanca i torna a obrir l’acta abans de desar.');}
+ if(response.status===429)throw Error('Massa canvis seguits. Torna-ho a provar d’aquí a un minut.');
+ if(!response.ok)throw Error('No s’ha pogut publicar. No s’ha desat cap canvi.');
+ acceptShared(await response.json());
+}
+
 function legacy(key){try{return read(root.localStorage)[key];}catch{return undefined;}}
 async function loadPublic(){
+ await loadCurated().catch(()=>{});
+ await loadShared().catch(()=>{});
+ return stored();
+}
+async function loadCurated(){
  if(Date.now()-loadedAt<30000)return publicNotes;
  if(inflight)return inflight;
  inflight=(async()=>{
@@ -119,5 +164,5 @@ function publishURL(scope,key,scores,data,roster){
 }
 const isAdmin=()=>root?.ZonaOKAdminDevice?.allowed?.()===true;
 if(typeof module!=='undefined'&&module.exports){module.exports={playerKey,recordKey,makeRecord,mergeNotes,teamNote,individual,automatic,attributed,useDefaults,matchNote,summary,displayGoalkeeper,publicationPayload};return;}
-root.ZonaOKKeepers={playerKey,recordKey,stored,legacy,teamNote,individual,automatic,attributed,useDefaults,matchNote,summary,displayGoalkeeper,loadPublic,publishURL,isAdmin,EMPTY};
+root.ZonaOKKeepers={playerKey,recordKey,stored,legacy,teamNote,individual,automatic,attributed,useDefaults,matchNote,summary,displayGoalkeeper,loadPublic,publishURL,sharedMatch,saveShared,isAdmin,EMPTY};
 })(typeof window==='undefined'?null:window);
