@@ -631,6 +631,7 @@ async function openTraining(record=null){
    const c=await choices();if(token!==openingId||!d.open)return;
    const shared=record?.visibility==='public';
    if(shared&&!canManage())throw Error('Només l’administrador pot editar un entrenament públic.');
+   if(shared){const local=readTrainings().rows.find(row=>row.id===record.id);if(local)record={...record,...local};}
    if(!c.venues.length&&!record?.venue)throw Error('Ara no hi ha pistes disponibles al catàleg.');
    const form=make('form','zok-friendly-form');
    const type=entryPicker('Tipus d’entrenament',TRAIN_TYPES.map(label=>({id:label,label})),record?.type,'Tria el tipus…','Cerca un tipus…');
@@ -639,13 +640,11 @@ async function openTraining(record=null){
    const {line:clockLine,date,time,allDay}=dateTimeFields(record,true);
    const save=make('button','zok-friendly-primary','Desa l’entrenament');save.type='submit';
    const actions=make('div','zok-friendly-line');actions.append(save);
-   const visibility=visibilityField(shared,isPublic=>{
-     status.textContent='';save.textContent=isPublic?'Confirma a GitHub ↗':shared?'Continua per retirar':'Desa l’entrenament';
-   });
+   const visibility=visibilityField(shared,()=>{status.textContent='';});
    let draftId=record?.id;
    if(record){
      const del=button('Elimina');del.onclick=()=>{
-       if(shared){publication(record,'remove',status,true);return;}
+       if(shared){status.textContent='No s’ha retirat l’entrenament públic. La retirada no està disponible des de ZonaOK.';return;}
        if(!root.confirm('Vols eliminar aquest entrenament privat?'))return;
        try{const state=readTrainings();if(state.error)throw Error(state.error);writeTrainings(state.rows.filter(r=>r.id!==record.id));if(homeStatus)homeStatus.textContent='Entrenament eliminat.';d.close();}
        catch(error){status.textContent=error.message||'No s’ha pogut eliminar.';}
@@ -660,13 +659,10 @@ async function openTraining(record=null){
        const state=readTrainings();if(state.error)throw Error(state.error);
        const row=cleanTraining({id:draftId||(draftId=root.crypto.randomUUID()),type:type.value,date:date.value,time:allDay.checked?'':time.value,allDay:allDay.checked,venue:venue.by.get(venue.value)?.venue,category:category.by.get(category.value)?.label||''});
        if([...state.rows,...publicTrainings].some(r=>r.id!==row.id&&trainingKey(r)===trainingKey(row)))throw Error('Aquest entrenament ja consta a l’agenda.');
-       if(visibility.isPublic){
-         if(!shared)writeTrainings([...state.rows.filter(r=>r.id!==row.id),row]);
-         publication(row,'upsert',status,true,!shared);return;
-       }
        writeTrainings([...state.rows.filter(r=>r.id!==row.id),row]);
-       if(shared){publication(row,'remove',status,true);return;}
-       if(homeStatus)homeStatus.textContent='Entrenament desat en aquest dispositiu.';
+       if(homeStatus)homeStatus.textContent=shared
+         ?'Canvis desats en aquest dispositiu. La versió pública no ha canviat.'
+         :visibility.isPublic?'Desat en aquest dispositiu. No s’ha publicat.':'Entrenament desat en aquest dispositiu.';
        d.close();
      }catch(error){status.textContent=error.message||'No s’ha pogut desar l’entrenament.';}
    };
