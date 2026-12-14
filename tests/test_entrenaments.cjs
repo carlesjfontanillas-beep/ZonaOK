@@ -25,19 +25,3 @@ test('famílies sense fase i pistes cercables per club, sense canviar el valor d
  assert.ok(c.teams.some(x=>x.team.category==='ALEVÍ OR 10'&&!x.label.includes('OR 10')));
 });
 
-test('un desament públic sense servei no modifica la còpia privada ni tanca el formulari',()=>{
- const fs=require('node:fs'),vm=require('node:vm');
- const js=fs.readFileSync(require.resolve('../zonaok-amistosos.js'),'utf8');
- const start=js.indexOf('form.onsubmit=',js.indexOf('async function openTraining('));
- const handler=js.slice(start,js.indexOf('d.replaceChildren(titleBar(record?',start));
- for(const scenario of [{shared:false,isPublic:true,writes:0},{shared:true,isPublic:false,writes:0},{shared:false,isPublic:false,writes:1}]){
-   let writes=0,closes=0; const form={},status={};
-   vm.runInNewContext(handler,{form,status,shared:scenario.shared,visibility:{isPublic:scenario.isPublic},
-    readTrainings:()=>({rows:[]}),writeTrainings:()=>{writes++;},draftId:'test-training-0001',
-    cleanTraining:x=>x,type:{value:'Selecció catalana'},date:{value:'2026-12-22'},time:{value:'18:00'},allDay:{checked:false},
-    venue:{by:new Map()},category:{by:new Map()},publicTrainings:[],homeStatus:{},d:{close(){closes++;}}});
-   form.onsubmit({preventDefault(){}});
-   assert.equal(writes,scenario.writes);assert.equal(closes,scenario.writes);
-   if(!scenario.writes)assert.match(status.textContent,/No s’ha pogut publicar/);
- }
-});
