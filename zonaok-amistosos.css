@@ -41,7 +41,13 @@
 .zok-friendly-menu:not([open]) .zok-friendly-menu-actions{display:none}
 .zok-friendly-menu-actions button{text-align:left}
 .zok-friendly-present > .empty{display:none}
-.zok-friendly-card .zok-friendly-label{font-size:10px;font-weight:850;padding:3px 6px;border-radius:7px;background:#fbc252;color:#112c45;white-space:nowrap}
+.match.zok-friendly-card{border-left:5px solid #8653bd!important}
+.zok-friendly-card .zok-friendly-label{
+ display:inline-flex;align-items:center;flex:none;min-height:23px;padding:3px 8px;
+ border:1px solid #7543a2;border-radius:8px 8px 8px 3px;background:#5b2b84;color:#fff;
+ font-size:11px;font-weight:900;line-height:1;text-transform:uppercase;letter-spacing:.045em;white-space:nowrap
+}
+@media(max-width:350px){.zok-friendly-card .zok-friendly-label{font-size:10px;padding-inline:5px}}
 .zok-friendly-card .zok-friendly-scope{font-weight:750;font-size:9px;white-space:nowrap;margin-left:auto}
 .zok-friendly-card .zok-friendly-edit{
  min-height:34px;min-width:34px;padding:0;border:0;border-radius:7px;
