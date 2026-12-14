@@ -203,7 +203,7 @@ body.zok-ui-detail[data-zok-ui-tab="classificacions"] .zok-week-nav{display:none
 #home-cards .match > .helper{display:none!important}
 #home-cards .match .match-actions{margin:1px 0 0!important;gap:4px!important}
 #home-cards .match .match-actions:empty{display:none!important}
-#home-cards .match .match-actions .light{font-size:10px!important;padding:3px 6px!important;min-height:0!important}
+#home-cards :is(.match,.zok-training-card) .match-actions .light{font-size:10px!important;padding:3px 6px!important;min-height:0!important}
 /* Conservar els recomptes útils de les temporades/club als detalls. */
 body.zok-ui-detail:not([data-zok-ui-tab="classificacions"]) #results-note{
  display:block!important;
@@ -456,7 +456,7 @@ body.zok-ui-home main.app > .keyline > #data-label{display:none}
 <style id="zonaok-home-action-buttons-20261124">
 /* Inici: Acta i Calendari amb la mateixa geometria que Google Maps.
    No es modifica cap fons, color, icona, acció ni cap altre menú. */
-#home-cards .match .match-actions > :is(.zok-acta-action,.zok-home-acta,.zok-calendar-btn){
+#home-cards :is(.match,.zok-training-card) .match-actions > :is(.zok-acta-action,.zok-home-acta,.zok-calendar-btn){
   box-sizing:border-box;
   display:inline-flex;align-items:center;justify-content:center;
   flex:1 1 0%;min-width:0;
@@ -494,7 +494,7 @@ body.zok-ui-home main.app > .keyline > #data-label{display:none}
 <script src="zonaok-ranking.js?v=20261210-pronostic-he3"></script>
 <link rel="stylesheet" href="zonaok-push-header.css?v=20261125-push6-page">
 <link rel="stylesheet" href="zonaok-disseny.css?v=20261214-agenda-hc1">
-<link rel="stylesheet" href="zonaok-amistosos.css?v=20261214-entrenament-pantalla1">
+<link rel="stylesheet" href="zonaok-amistosos.css?v=20261214-entrenament-targeta1">
 <script defer src="zonaok-disseny.js?v=20261210-nav-lletres2"></script><script defer src="zonaok-equips.js?v=20261214-gc1"></script><script src="zonaok-federacions.js?v=20261212-ws-acta-inapp4"></script><style>.zok-fed-edge[data-zok-federation="WS"]{border-left-color:#42c9a5!important}.zok-fed-label[data-zok-federation="WS"]{background:#42c9a5!important;color:#10283c!important}#results-list h3.zok-standing-ranking-heading[data-zok-federation="WS"]{background:#42c9a5!important;color:#10283c!important}.zok-fed-switch button[data-federation="ws"][aria-pressed="true"]{background:#42c9a5!important;color:#10283c!important}</style>
 <link rel="stylesheet" href="zonaok-acta-fitxa.css?v=20261214-porter-unic1"><script defer src="zonaok-porters.js?v=20261214-porter-unic1"></script><script defer src="zonaok-acta-fitxa.js?v=20261214-porter-unic1"></script>
 
@@ -3769,7 +3769,7 @@ window.ZonaOKRefreshMatches=window.ZonaOKRefreshSources=async function(){
 </script>
 <script defer src="zonaok-gestos.js?v=20261125-relectura1"></script>
   <script defer src="zonaok-live-incidents.js?v=20261211-ws2"></script>
-  <script defer src="zonaok-amistosos.js?v=20261214-entrenament-pantalla1"></script>
+  <script defer src="zonaok-amistosos.js?v=20261214-entrenament-targeta1"></script>
   <script defer src="zonaok-resultats-7dies.js?v=20261214-targetes1"></script>
   <script defer src="zonaok-golejadors.js?v=20261128-incidencies2"></script>
 
