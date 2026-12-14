@@ -54,3 +54,16 @@
 .zok-af-incident-team[data-side=home] .zok-af-event{background:#173c57;border-left:3px solid #83bdea}
 .zok-af-incident-team[data-side=away] .zok-af-event{background:#38372f;border-right:3px solid #e8bb73}
 .zok-af-incident-team .zok-af-player{min-width:0}
+
+/* Anotacions de GC, independents de la taula federativa. */
+.zok-af-keepers{margin:9px 0;border:1px solid #719cba66;border-radius:10px;padding:8px 11px}
+.zok-af-keepers > summary{cursor:pointer;color:#ffca68;font-weight:800}
+.zok-af-keeper-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:6px 0}
+.zok-af-keeper-side{margin:0;min-width:0;border:1px solid #719cba66;border-radius:8px;display:grid;gap:6px;padding:7px;font-size:13px}
+.zok-af-keeper-side legend{color:#ffca68}
+.zok-af-keeper-check,.zok-af-keeper-goal{display:flex;align-items:center;gap:7px}
+.zok-af-keeper-check input{flex:0 0 auto;accent-color:#ffc35d}
+.zok-af-keeper-goal{justify-content:space-between}
+.zok-af-keeper-goal select{min-width:0;max-width:70%;color:#eaf5ff;background:#173650;border:1px solid #719cba;padding:6px;border-radius:7px}
+.zok-af-keeper-save{color:#10283c;background:#ffc35d;border:0;border-radius:8px;padding:8px 10px;font-weight:800;cursor:pointer}
+@media(max-width:620px){.zok-af-keeper-groups{grid-template-columns:minmax(0,1fr)}}

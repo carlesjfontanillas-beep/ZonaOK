@@ -27,3 +27,9 @@ class TrainingsTest(unittest.TestCase):
         self.assertEqual(apply(self.event("upsert",training=broad),self.store,self.known)["rows"],[broad])
         with self.assertRaises(ValueError):
             apply(self.event("upsert",training={**self.row,"category":"Aleví"}),self.store,self.known)
+
+    def test_all_day_has_no_fictitious_kickoff(self):
+        day={**self.row,"time":"","allDay":True}
+        self.assertEqual(apply(self.event("upsert",training=day),self.store,self.known)["rows"],[day])
+        for bad in ({**day,"time":"18:00"},{**self.row,"time":""}):
+            with self.assertRaises(ValueError):apply(self.event("upsert",training=bad),self.store,self.known)

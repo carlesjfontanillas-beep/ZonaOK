@@ -146,3 +146,12 @@ body main.app .zok-home-heading .zok-home-heading-side{
 .match.zok-friendly-compact .crest img{width:23px;height:23px;object-fit:contain}
 .match.zok-friendly-compact .score{font-size:19px;white-space:nowrap;line-height:1.1}
 .match.zok-friendly-compact .score-note{display:none}
+
+/* Camps més baixos, amb el valor natiu centrat també a Safari. */
+.zok-friendly-dialog .zok-friendly-clock input:is([type=date],[type=time]){display:block;width:100%;height:34px;min-height:34px;line-height:30px;padding:0 6px}
+.zok-friendly-dialog .zok-friendly-clock input::-webkit-date-and-time-value{display:grid;place-items:center;min-height:30px;line-height:30px;margin:0;padding:0}
+.zok-friendly-dialog .zok-friendly-clock input::-webkit-datetime-edit{display:flex;align-items:center;justify-content:center;height:30px;line-height:30px;margin:0;padding:0}
+.zok-friendly-clock-all-day{grid-template-columns:repeat(2,minmax(0,1fr)) auto;align-items:end}
+.zok-friendly-dialog .zok-friendly-all-day{display:flex;align-items:center;justify-content:center;gap:4px;padding:0 3px 0 0;min-height:34px;white-space:nowrap}
+.zok-friendly-dialog .zok-friendly-all-day input[type=checkbox]{width:15px;min-width:15px;height:15px;min-height:15px;padding:0;margin:0;accent-color:#ffc35d}
+.zok-friendly-dialog .zok-all-day-selected input[type=time]{opacity:.38;cursor:not-allowed}

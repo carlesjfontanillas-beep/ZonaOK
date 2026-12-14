@@ -34,7 +34,8 @@ function cleanPlayerStats(stats,h,a){
      const name=typeof item?.name==='string'?item.name.trim():'',gols=item?.goals,k=typeof name==='string'?name.normalize('NFC').toLocaleLowerCase('ca').replace(/\s+/g,' '):'';
      if(!/[\p{L}\p{N}]/u.test(k)||name.length>80||/[\u0000-\u001f]/.test(name)||!Number.isInteger(gols)||gols<(keeper?0:1)||gols>99)throw Error(label+': indica un nom i un nombre de gols vàlid.');
      if(seen.has(k))throw Error(label+': hi ha un nom repetit.');
-     seen.add(k);sum+=gols;(detail[key]??=[]).push({name,goals:gols});
+     const playerId=keeper&&typeof item.playerId==='string'&&/^(?:(?:HC|HE|WS):)?[a-zA-Z0-9][a-zA-Z0-9_-]{0,80}$/.test(item.playerId)?item.playerId:'';
+     seen.add(k);sum+=gols;(detail[key]??=[]).push({name,goals:gols,...(playerId?{playerId}:{})});
    }
    if(items.length&&limit==null)throw Error('Posa el marcador abans de desar el detall de gols.');
    if(sum>limit&&items.length)throw Error(label+': la suma no pot superar els gols del marcador.');
@@ -70,9 +71,9 @@ function publicationMatch(row,includeDetail){
  return value;
 }
 function cleanTraining(r){
- const id=r?.id,type=r?.type,venue=text(r?.venue,160),category=text(r?.category,100);
- if(typeof id!=='string'||!/^[a-zA-Z0-9-]{12,60}$/.test(id)||!TRAIN_TYPES.includes(type)||!norm(venue)||!isDay(r.date)||!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(r.time))throw Error('Tria un tipus, una data, una hora i una pista vàlids.');
- return {id,type,date:r.date,time:r.time,venue,category};
+ const id=r?.id,type=r?.type,venue=text(r?.venue,160),category=text(r?.category,100),allDay=r?.allDay===true;
+ if(typeof id!=='string'||!/^[a-zA-Z0-9-]{12,60}$/.test(id)||!TRAIN_TYPES.includes(type)||!norm(venue)||!isDay(r.date)||(allDay?r.time!=='':!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(r.time)))throw Error('Tria un tipus, una data, una hora i una pista vàlids.');
+ return {id,type,date:r.date,time:r.time,venue,category,...(allDay?{allDay:true}:{})};
 }
 function decodeTraining(raw){
  const packet=JSON.parse(raw);
@@ -230,7 +231,7 @@ function drawTraining(r){
  const shared=r.visibility==='public', card=make('article','zok-training-card');
  card.dataset.friendlyId=r.id;card.dataset.zokAgendaTime=r.date+'T'+r.time;
  const top=make('div','zok-training-top'),badge=make('strong','zok-training-badge','Entrenament'),scope=make('small','zok-training-scope',shared?'Públic':'Privat');
- top.append(badge,make('time','',longDate.format(new Date(r.date+'T12:00:00Z'))+' · '+r.time+' h'),scope);
+ top.append(badge,make('time','',longDate.format(new Date(r.date+'T12:00:00Z'))+' · '+(r.allDay?'Tot el dia':r.time+' h')),scope);
  if(!shared||canManage()){
    const edit=button('⋯','zok-training-edit');edit.setAttribute('aria-label','Edita l’entrenament: '+r.type);edit.title='Edita l’entrenament';edit.onclick=()=>void openTraining(r);
    top.append(edit);
@@ -393,7 +394,7 @@ function statsEditor(record,getTeam){
  const groups=make('div','zok-friendly-stat-groups'),hint=make('p','zok-friendly-note');
  hint.setAttribute('role','status');
  const load=button('Carrega les plantilles');
- let loaded=0;const lists={};
+ let loaded=0;const lists={},keeperIds={home:new Map(),away:new Map()};
  for(const [key,label,side,keeper] of STAT_GROUPS){
    const group=make('fieldset','zok-friendly-stat-group'),list=make('datalist');
    list.id='zok-stat-list-'+(++pickerSerial);lists[key]=list;
@@ -405,7 +406,11 @@ function statsEditor(record,getTeam){
      const name=make('input','');name.type='text';name.maxLength=80;name.autocomplete='off';name.placeholder=keeper?'Porter':'Jugador';name.setAttribute('list',list.id);name.setAttribute('aria-label',keeper?'Nom del porter':'Nom del golejador');name.value=v.name||'';
      const goals=make('input','');goals.type='number';goals.inputMode='numeric';goals.min=keeper?'0':'1';goals.max='99';goals.step='1';goals.placeholder='Gols';goals.setAttribute('aria-label',keeper?'Gols encaixats':'Gols marcats');goals.value=v.goals??(keeper?0:1);
      row.append(name,goals);const drop=button('×');drop.setAttribute('aria-label','Treu aquesta entrada');drop.onclick=()=>row.remove();row.append(drop);
-     row.collect=()=>({name:name.value,goals:goals.value===''?null:Number(goals.value)});
+     row.collect=()=>{
+       const key=norm(name.value),selected=keeperIds[side].get(key),t=getTeam(side),sameTeam=record?.[side]&&t&&teamKey(record[side])===teamKey(t);
+       const playerId=keeper&&(selected?.length===1?selected[0]:(sameTeam&&key===norm(v.name)?v.playerId:''));
+       return {name:name.value,goals:goals.value===''?null:Number(goals.value),...(playerId?{playerId}:{})};
+     };
      entries.append(row);return name;
    }
    for(const v of record?.playerStats?.[key]||[])append(v);
@@ -420,25 +425,42 @@ function statsEditor(record,getTeam){
    try{
      const rosters=await Promise.all(['home','away'].map(side=>{const t=getTeam(side);return t?root.ZonaOKFriendlyRoster(t).catch(()=>[]):[];}));
      if(rev!==loaded)return;
+     for(const [i,side] of ['home','away'].entries()){
+       keeperIds[side].clear();
+       for(const p of rosters[i]){
+         if(!p.goalkeeper||!p.playerId||!norm(p.name))continue;
+         const name=norm(p.name),ids=keeperIds[side].get(name)||[];
+         if(!ids.includes(p.playerId))ids.push(p.playerId);
+         keeperIds[side].set(name,ids);
+       }
+     }
      for(const [key,,side,keeper] of STAT_GROUPS){
        const players=rosters[side==='home'?0:1]||[],keep=players.filter(p=>p.goalkeeper),names=keeper&&keep.length?keep:players;
        lists[key].replaceChildren(...names.map(p=>new Option(p.name,p.name)));
      }
-     hint.textContent=rosters.some(x=>x.length)?'Tria un nom quan aparegui o escriu-lo si no és a la plantilla.':'No hi ha noms disponibles per a aquests equips. Pots escriure’ls.';
+     hint.textContent=rosters.some(x=>x.length)?'Tria el porter de la plantilla perquè els gols quedin vinculats a la seva fitxa. Els noms escrits sense plantilla queden només al detall del partit.':'No hi ha noms disponibles per a aquests equips. Pots escriure’ls.';
    }finally{if(rev===loaded)load.disabled=false;}
  };
  box.append(load,hint,groups);
  return {box,collect:()=>Object.fromEntries(Array.from(groups.children,g=>[g.dataset.statsKey,g.collect()])),resetRoster:()=>{
-   loaded++;load.disabled=false;for(const list of Object.values(lists))list.replaceChildren();hint.textContent='';
+   loaded++;load.disabled=false;keeperIds.home.clear();keeperIds.away.clear();for(const list of Object.values(lists))list.replaceChildren();hint.textContent='';
  }};
 }
-function dateTimeFields(record){
+function dateTimeFields(record,allowAllDay=false){
  const date=make('input');date.type='date';date.required=true;date.min='2000-01-01';date.max='2099-12-31';
  const today=localNow().slice(0,10),w=week||range();date.value=record?.date||(today>=w.start&&today<=w.end?today:w.start);
  const time=make('input');time.type='time';time.required=true;time.step='60';time.value=record?.time||'';
  const d=make('label','','Data'),t=make('label','','Hora');d.append(date);t.append(time);
- const line=make('div','zok-friendly-clock');line.append(d,t);
- return {line,date,time};
+ const line=make('div','zok-friendly-clock'),allDay=make('input');allDay.type='checkbox';
+ line.append(d,t);
+ if(allowAllDay){
+   line.classList.add('zok-friendly-clock-all-day');
+   const label=make('label','zok-friendly-all-day');label.append(allDay,make('span','','Tot el dia'));line.append(label);
+   allDay.checked=record?.allDay===true;
+   const update=()=>{time.disabled=allDay.checked;time.required=!allDay.checked;line.classList.toggle('zok-all-day-selected',allDay.checked);};
+   allDay.addEventListener('change',update);update();
+ }
+ return {line,date,time,allDay};
 }
 function venueChoices(items,id,old){return known(items,id,old,{venue:old});}
 function simple(label,options,value,required=true){
@@ -539,7 +561,7 @@ async function openTraining(record=null){
    const type=picker('Tipus d’entrenament',TRAIN_TYPES.map(label=>({id:label,label})),record?.type,()=>0,'Tria el tipus…');
    const venueKey=norm(record?.venue),venue=picker('Pista',venueChoices(c.venues,venueKey,record?.venue),venueKey,()=>0,'Filtre per club o pista…');
    const category=picker('Categoria (opcional)',c.families,norm(categoryFamily(record?.category)),()=>0,'Sense categoria',true);
-   const {line:clockLine,date,time}=dateTimeFields(record);
+   const {line:clockLine,date,time,allDay}=dateTimeFields(record,true);
    const save=make('button','zok-friendly-primary','Desa l’entrenament');save.type='submit';
    const actions=make('div','zok-friendly-line');actions.append(save);
    const visibility=canManage()?simple('Visibilitat',['Privat','Públic'],shared?'Públic':'Privat'):null;
@@ -559,7 +581,7 @@ async function openTraining(record=null){
      event.preventDefault();
      try{
        const state=readTrainings();if(state.error)throw Error(state.error);
-       const row=cleanTraining({id:record?.id||root.crypto.randomUUID(),type:type.value,date:date.value,time:time.value,venue:venue.by.get(venue.value)?.venue,category:category.by.get(category.value)?.label||''});
+       const row=cleanTraining({id:record?.id||root.crypto.randomUUID(),type:type.value,date:date.value,time:allDay.checked?'':time.value,allDay:allDay.checked,venue:venue.by.get(venue.value)?.venue,category:category.by.get(category.value)?.label||''});
        if([...state.rows,...publicTrainings].some(r=>r.id!==row.id&&trainingKey(r)===trainingKey(row)))throw Error('Aquest entrenament ja consta a l’agenda.');
        if(visibility?.select.value==='Públic'){
          if(!shared)writeTrainings([...state.rows.filter(r=>r.id!==row.id),row]);
@@ -602,7 +624,25 @@ function mount(){
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)void refreshPublic();});
  paint();void refreshPublic();maybeDraft();
 }
+function friendlyKeeperLog(rows,members,scope,id,name,now){
+ const K=root.ZonaOKKeepers, pid=K?.playerKey(scope,id);
+ if(!pid||!norm(name))return [];
+ const entries=[];
+ for(const r of rows){
+   if(r.homeScore===null||r.date+'T'+r.time>now||!inPeriod(r,'season',now))continue;
+   const picks=[];
+   for(const [side,opp] of [['home','away'],['away','home']]){
+     if(!matchesPlayerSide(r[side],members,scope))continue;
+     const list=r.playerStats?.[side+'Keepers']||[];
+     const matching=list.filter(p=>K.playerKey(scope,p.playerId)===pid&&norm(p.name)===norm(name));
+     if(matching.length===1)picks.push({goals:matching[0].goals,partial:list.reduce((n,x)=>n+x.goals,0)<r[opp+'Score']});
+   }
+   if(picks.length===1)entries.push({id:r.id,date:r.date,...picks[0]});
+ }
+ return entries;
+}
 root.ZonaOKFriendlies={
+ async keeperLog(members,scope,id,name){await refreshPublic();return friendlyKeeperLog(scoresOnDevice(publicRows,read().rows),members,scope,id,name,localNow());},
  renderWeek(w,calendar){week=w;saveICS=calendar;paint();},
  renderResults(host,options){resultsView={host,...options};paint();},
  clearClub(host){attached.delete(host);host.classList.remove('zok-friendly-present');},

@@ -68,7 +68,11 @@ def player_stats(raw, scores):
             name=field(item.get("name"),80);goals=item.get("goals")
             k=" ".join(unicodedata.normalize("NFC",name).lower().split())
             if k in seen or type(goals) is not int or not floor<=goals<=99:raise ValueError("Nom repetit o gols invàlids")
-            seen.add(k);total+=goals;items.append({"name":name,"goals":goals})
+            seen.add(k);total+=goals
+            value={"name":name,"goals":goals}
+            pid=item.get("playerId")
+            if floor==0 and isinstance(pid,str) and re.fullmatch(r"(?:(?:HC|HE|WS):)?[a-zA-Z0-9][a-zA-Z0-9_-]{0,80}",pid):value["playerId"]=pid
+            items.append(value)
         if items:
             if scores[side] is None or total>scores[side]:raise ValueError("El detall de gols no quadra amb el marcador")
             clean[key]=items
@@ -101,12 +105,14 @@ def parse_match(r, known):
 def parse_training(r, known):
     _, venues, categories = known
     if not isinstance(r,dict):raise ValueError("Entrenament invàlid")
-    rid=identity(r.get("id"));day=field(r.get("date"),10);kickoff=field(r.get("time"),5)
+    rid=identity(r.get("id"));day=field(r.get("date"),10);all_day=r.get("allDay") is True;kickoff=field(r.get("time"),5,all_day)
     if not re.fullmatch(r"20\d{2}-\d{2}-\d{2}",day) or date.fromisoformat(day).isoformat()!=day:raise ValueError("Data invàlida")
-    if not re.fullmatch(r"(?:[01]\d|2[0-3]):[0-5]\d",kickoff):raise ValueError("Hora invàlida")
+    if (all_day and kickoff) or (not all_day and not re.fullmatch(r"(?:[01]\d|2[0-3]):[0-5]\d",kickoff)):raise ValueError("Hora invàlida")
     kind=field(r.get("type"),60);venue=field(r.get("venue"),160);category=field(r.get("category",""),100,True)
     if kind not in TRAIN_TYPES or norm(venue) not in venues or (category and norm(category) not in categories):raise ValueError("Tipus, categoria o pista fora del catàleg")
-    return {"id":rid,"type":kind,"date":day,"time":kickoff,"venue":venue,"category":category}
+    value={"id":rid,"type":kind,"date":day,"time":kickoff,"venue":venue,"category":category}
+    if all_day:value["allDay"]=True
+    return value
 def apply(e, manifest, known):
     if not authorized(e):raise ValueError("Sol·licitud no autoritzada")
     issue=e["issue"];body=issue.get("body")
