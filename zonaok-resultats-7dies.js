@@ -522,7 +522,9 @@
       image.onerror = () => crest.replaceChildren(make('span', 'crest-fallback', name.charAt(0)));
       crest.append(image);
     } else crest.append(make('span', 'crest-fallback', String(name).charAt(0).toUpperCase()));
-    team.append(crest, make('strong', '', displayTeamName(name, row, side)));
+    const label=displayTeamName(name,row,side);
+    team.append(crest,make('strong','',label));
+    window.ZonaOKTeamLink?.bind(team,row,side,label);
     return team;
   }
 

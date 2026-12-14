@@ -190,8 +190,14 @@ function friendlyMore(r,text='⋯'){
 }
 function openFriendlyDetails(r){
  const d=ensureDialog(), fixture=friendlyFixture(r), score=r.homeScore===null?'Sense resultat':r.homeScore+' : '+r.awayScore;
- d.replaceChildren(titleBar('Partit amistós'),make('p','zok-friendly-note',r.category+' · '+longDate.format(new Date(r.date+'T12:00:00Z'))+' · '+r.time),
-   make('p','',''+r.home.name+' – '+r.away.name),make('strong','zok-friendly-summary-score',score));
+ const names=make('p','');
+ for(const key of ['home','away']){
+   const t=r[key],label=make('span','',t.name);
+   if(names.childNodes.length)names.append(document.createTextNode(' – '));
+   root.ZonaOKTeamLink?.bind(label,{...fixture,competition:t.category||r.category,federation:t.scope},key,t.name);
+   names.append(label);
+ }
+ d.replaceChildren(titleBar('Partit amistós'),make('p','zok-friendly-note',r.category+' · '+longDate.format(new Date(r.date+'T12:00:00Z'))+' · '+r.time),names,make('strong','zok-friendly-summary-score',score));
  if(r.playerStats){const stats=statsSummary(r);stats.open=true;d.append(stats);}
  const actions=make('div','zok-friendly-line zok-friendly-detail-actions');
  if(r.venue){d.append(make('p','zok-friendly-note','📍 '+r.venue));const map=make('a','zok-friendly-publish-link','Google Maps');map.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(r.venue);map.target='_blank';map.rel='noopener';actions.append(map);}
@@ -212,15 +218,15 @@ function drawCard(r,compact=false){
    edit.onclick=()=>void openEditor(r);top.append(edit);
  }
  const date=make('div','match-date');date.append(make('strong','',r.time),make('small','',longDate.format(new Date(r.date+'T12:00:00Z'))));
- const teams=make('div','teams'),side=(t)=>{
+ const teams=make('div','teams'),side=(t,key)=>{
   const d=make('div','side'),crest=make('div','crest');
   const src=root.ZonaOKFavoriteLogoFor?.(t.name);
   if(typeof src==='string'&&/^https?:\/\//i.test(src)){const img=make('img');img.src=src;img.alt='';img.loading='lazy';img.onerror=()=>{crest.replaceChildren(make('span','crest-fallback',t.name[0]));};crest.append(img);}
   else crest.append(make('span','crest-fallback',t.name[0]));
-  d.append(crest,make('strong','',t.name));return d;
+  d.append(crest,make('strong','',t.name));root.ZonaOKTeamLink?.bind(d,{...fixture,competition:t.category||r.category,federation:t.scope},key,t.name);return d;
  };
  const middle=make('div','middle');middle.append(make('div','score',r.homeScore===null?'– : –':r.homeScore+' : '+r.awayScore),make('small','score-note',r.homeScore===null?'Pendent':'Resultat'));
- teams.append(side(r.home),middle,side(r.away));
+ teams.append(side(r.home,'home'),middle,side(r.away,'away'));
  if(compact){
    card.classList.add('zok-friendly-compact');
    const head=make('div','match-top'),extra=make('div','zok-friendly-header-extra');

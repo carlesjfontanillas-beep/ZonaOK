@@ -136,7 +136,7 @@ function icon(k){const n=el('span','zok-af-card');n.style.background=colors[k];n
 function metric(label,value){const n=el('div','zok-af-metric');n.append(el('b','',fmt(value)),el('small','',label));return n}
 function addFacts(parent,heading,items){const known=items.filter(([_,v])=>str(v)||int(v));if(!known.length)return;if(heading)parent.append(el('h3','',heading));for(const [k,v] of known){const line=el('div','zok-af-event');line.append(el('span','zok-af-muted',k),el('strong','',String(v)));parent.append(line)}}
 function addStaff(parent,details,home,away){for(const [side,name] of [['home',home],['away',away]]){addFacts(parent,'Cos tècnic · '+name,(details.staff?.[side]||[]).map(p=>[p.role,p.name]))}}
-function team(name,logo){const n=el('div','zok-af-team');if(/^https:\/\/sidgad\.cloud\/(?:fecapa|rfep|fep|worldskate)\/images\/logos_clubes\/[a-z0-9][a-z0-9_-]*\.(?:png|gif)$/i.test(str(logo))){const img=el('img');img.src=logo;img.alt='';n.append(img)}n.append(el('strong','',name||'—'));return n}
+function team(name,logo,row,side){const n=el('div','zok-af-team');if(/^https:\/\/sidgad\.cloud\/(?:fecapa|rfep|fep|worldskate)\/images\/logos_clubes\/[a-z0-9][a-z0-9_-]*\.(?:png|gif)$/i.test(str(logo))){const img=el('img');img.src=logo;img.alt='';n.append(img)}n.append(el('strong','',name||'—'));window.ZonaOKTeamLink?.bind(n,row,side,name);return n}
 function playerLink(a){if(a.identityDisputed){const v=el('span','zok-af-player',a.name);v.title='Identitat del partit FECAPA diferent de la fitxa general; enllaç desactivat';return v}const l=el('a','zok-af-player',a.name);l.href='jugadors.html?playerId='+encodeURIComponent(a.playerId);l.onclick=e=>{if(root.ZonaOKOpenActaPlayer){e.preventDefault();const dialog=active;active=null;dialog?.close();if(!root.ZonaOKOpenActaPlayer(a.playerId))location.href=l.href}};return l}
 function keeperEditor(model,id,scope,onSaved){
  const K=root.ZonaOKKeepers, f=model.fixture;
@@ -227,7 +227,7 @@ function open(row,url,initialTab='Resum'){
   const {fixture:f,sides,details}=model,home=f.home||'Local',away=f.away||'Visitant';
   const h=details.header||{};
   top.replaceChildren(el('h2','',h.competition||f.competition||f.category||'Acta del partit'),el('p','zok-af-muted',[h.round||f.round,[f.iso,f.time].filter(Boolean).join(' · ')||h.dateTime].filter(Boolean).join(' · ')));
-  const score=el('div','zok-af-score');score.append(team(home,f.homeLogo),el('b','',fmt(f.homeScore)+' : '+fmt(f.awayScore)),team(away,f.awayLogo));top.append(score);
+  const score=el('div','zok-af-score');score.append(team(home,f.homeLogo,f,'home'),el('b','',fmt(f.homeScore)+' : '+fmt(f.awayScore)),team(away,f.awayLogo,f,'away'));top.append(score);
   if(h.venue||f.venue)top.append(el('p','zok-af-muted','📍 '+(h.venue||f.venue)));
   const fouls=el('div','zok-af-fouls');if(int(details.fouls?.home))fouls.append(metric('Faltes local',details.fouls.home));if(int(details.fouls?.away))fouls.append(metric('Faltes visitant',details.fouls.away));if(fouls.children.length)top.append(fouls);
   controls.forEach((b,i)=>b.setAttribute('aria-pressed',String(names[i]===current)));content.replaceChildren();
