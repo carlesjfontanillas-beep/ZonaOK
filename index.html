@@ -489,7 +489,7 @@ body.zok-ui-home main.app > .keyline > #data-label{display:none}
 }
 </style>
 <script src="zonaok-acta-links.js?v=20261125-acta1"></script>
-<script src="zonaok-nav-shared.js?v=20261210-inicials-alineades1"></script>
+<script src="zonaok-nav-shared.js?v=20261214-agenda-setmanes1"></script>
 <script src="zonaok-standing-scope.js?v=20261126-favorits2"></script>
 <script src="zonaok-ranking.js?v=20261210-pronostic-he3"></script>
 <link rel="stylesheet" href="zonaok-push-header.css?v=20261125-push6-page">
@@ -2549,12 +2549,12 @@ function renderHome(){
  window.ZonaOKFriendlies?.renderWeek(chosenWeek(),exportICS);
 }
 function renderHomeCards(){
- const box=$$('#home-cards');box.replaceChildren();const state=zonaokFavoriteState(),{teamFavorites,clubFavorites}=zonaokHomeFavorites(state);
+ const box=$$('#home-cards');box.replaceChildren();if(section==='home'&&holdAgendaView('home',box))return;const state=zonaokFavoriteState(),{teamFavorites,clubFavorites}=zonaokHomeFavorites(state);
  $$('#home-favorites-title').textContent=zonaokHomeFavoriteTitle(teamFavorites,clubFavorites);
  const hasClubs=clubFavorites.length>0,hasTeams=teamFavorites.length>0;
  if(!hasClubs&&!hasTeams){
    box.classList.add('zok-home-no-favorites');
-   if(window.ZonaOKFederacions?.mode==='ws'){box.append(favoriteHelpCard('Cap equip WS favorit','Selecciona un equip de World Skate Europe a Favorits per veure els seus partits aquí.'));$('#home-count').textContent='0 partits';return;}
+   if(window.ZonaOKFederacions?.mode==='ws'){box.append(favoriteHelpCard('Cap equip WS favorit','Selecciona un equip de World Skate Europe a Favorits per veure els seus partits aquí.'));$$('#home-count').textContent='0 partits';return;}
    box.append(
      favoriteHelpCard('Encara no has triat cap club','Selecciona fins a dos clubs per veure aquí els partits de cada setmana.'),
      favoriteHelpCard('Segueix un equip concret','Pots afegir equips favorits per consultar-ne tota la temporada, a més dels teus clubs.')
@@ -2952,7 +2952,7 @@ async function zonaokOpenStandingTeamMatches(entry,row,display){
   title.append(mk('strong','',display),mk('small','',entry.name+' · Temporada '+temporadaActual().nom));close.type='button';close.setAttribute('aria-label','Tancar els partits');close.onclick=()=>d.close();standings.type='button';standings.title='Classificació · '+entry.name;standings.setAttribute('aria-label','Veure la classificació de '+entry.name);standings.onclick=()=>{d.close();if(window.ZonaOKRankingDialog?.open)window.ZonaOKRankingDialog.close();const nav=document.querySelector('.zok-bottom-nav [data-tab="classificacions"]');if(nav)nav.click();else selectSection('classificacions');setStandingScope('all',true);standingDirectGroupId=String(entry.id||'');document.getElementById('standing-category-filter').value=entry.name;renderSection('classificacions');};actions.append(standings,close);header.append(title,actions);d.append(header,body);d.setAttribute('aria-label','Partits de '+display);body.append(mk('p','zok-standing-history-summary','Carregant partits…'));document.body.append(d);d.addEventListener('close',()=>d.remove(),{once:true});d.showModal();
   try{
     let source=agendaRows();
-    if(!source.length){const data=await window.ZonaOKReadAgendaPacket();if(!Array.isArray(data.rows))throw Error('Agenda no disponible.');source=window.ZonaOKFederacions?.agendaRows(data.rows)||data.rows;}
+    if(!agendaCoverage?.full||!source.length){const data=await window.ZonaOKReadAgendaPacket();if(!Array.isArray(data.rows))throw Error('Agenda no disponible.');source=window.ZonaOKFederacions?.agendaRows(data.rows)||data.rows;}
     if(!d.open)return;
     const matches=zonaokStandingMatchRows(source,entry,row,display);body.replaceChildren(mk('p','zok-standing-history-summary',matches.length+' partits amb resultat · Més recents primer'));
     if(!matches.length){body.append(mk('p','helper','No hi ha partits amb resultat identificats per a aquest equip i grup.'));return;}
@@ -3060,7 +3060,7 @@ function zonaokFavoriteTeamFromId(id,state=zonaokFavoriteState()){if(typeof id!=
 function zonaokFavoriteTeam(i){const state=zonaokFavoriteState();return zonaokFavoriteTeamFromId(state.teams?.[i]||'',state)}
 function zonaokFavoriteTeamKey(value){const n=normalize(value);const celoni=n.match(/^(?:CP )?SANT CELONI(?: ([A-Z]))?$/)||n.match(/^CPSC(?: ([A-Z]))?$/);if(celoni)return 'CP SANT CELONI'+(celoni[1]?' '+celoni[1]:'');return n==='BAR'?'BARCA':n}
 function zonaokFavoriteTeamMatches(row,f,leagueId=''){if(!row||!f)return false;const comp=normalize(row.competition||row.category||''),teams=[row.home,row.away].map(zonaokFavoriteTeamKey),rowLeague=String(row.leagueId||row.league||'');const leagueMatch=leagueId&&rowLeague===String(leagueId);return teams.includes(zonaokFavoriteTeamKey(f.team))&&(comp===f.category||(!comp&&leagueMatch)||leagueMatch)}
-function zonaokFavoriteTeamRows(f,range){if(!f)return [];const rows=new Map();for(const raw of clubRows()){const row=parseRow(raw);if(row&&(!range||row.iso>=range.start&&row.iso<=range.end)&&zonaokFavoriteTeamMatches(row,f)){const key=[row.iso,row.time,normalize(row.home),normalize(row.away)].join('|');const old=rows.get(key);rows.set(key,old?{...old,...row,venue:row.venue||old.venue,id:row.id||old.id,matchId:row.matchId||old.matchId,actaUrl:row.actaUrl||old.actaUrl,homeLogo:row.homeLogo||old.homeLogo,awayLogo:row.awayLogo||old.awayLogo,homeScore:row.homeScore===null?old.homeScore:row.homeScore,awayScore:row.awayScore===null?old.awayScore:row.awayScore}:row)}}return [...rows.values()]}
+function zonaokFavoriteTeamRows(f,range){if(!f)return [];const rows=new Map();for(const raw of clubRows()){if(range){const iso=String(raw?.iso||'').slice(0,10);if(iso<range.start||iso>range.end)continue;}const row=parseRow(raw);if(row&&(!range||row.iso>=range.start&&row.iso<=range.end)&&zonaokFavoriteTeamMatches(row,f)){const key=[row.iso,row.time,normalize(row.home),normalize(row.away)].join('|');const old=rows.get(key);rows.set(key,old?{...old,...row,venue:row.venue||old.venue,id:row.id||old.id,matchId:row.matchId||old.matchId,actaUrl:row.actaUrl||old.actaUrl,homeLogo:row.homeLogo||old.homeLogo,awayLogo:row.awayLogo||old.awayLogo,homeScore:row.homeScore===null?old.homeScore:row.homeScore,awayScore:row.awayScore===null?old.awayScore:row.awayScore}:row)}}return [...rows.values()]}
 window.ZonaOKLookupTeamLeague=id=>{const state=zonaokFavoriteState(),fav=zonaokFavoriteTeamFromId(id,state);if(!fav)return '';const row=clubRows().find(r=>normalize(r.competition||r.category||'')===fav.category&&[r.home,r.away].some(team=>normalize(team)===fav.team));return String(state.teamLeagueIds?.[id]||row?.leagueId||row?.league||'')};
 function zonaokFavoriteTeamWeekRows(i){const f=zonaokFavoriteTeam(i);const {start,end}=chosenWeek();return zonaokFavoriteTeamRows(f,{start,end}).sort((a,b)=>(a.iso+a.time).localeCompare(b.iso+b.time))}
 function zonaokFavoriteRowsForTeam(i){const f=zonaokFavoriteTeam(i);const period=temporadaActual();return zonaokFavoriteTeamRows(f,{start:period.inici,end:period.fi}).sort((a,b)=>(b.iso+' '+b.time).localeCompare(a.iso+' '+a.time))}
@@ -3086,6 +3086,7 @@ function setFavoriteTitle(name,suffix='',highlight=true){
 }
 window.ZonaOKSetFavoriteTitle=setFavoriteTitle;
 function renderSection(key){const section=SECTIONS[key]||({name:/^favclub\d+$/.test(key)?((zonaokFavoriteClub(Number(key.replace('favclub',''))-1)||'Club favorit')+' · Setmana'):/^favteam\d+$/.test(key)?(()=>{const f=zonaokFavoriteTeam(Number(key.replace('favteam',''))-1);return f?(f.name||f.team)+' · '+f.category:'Equip favorit'})():key,msg:'Partits del favorit',source:BASE,ids:[]});if(!section)return;const standingsFilters=$$('#standings-filters');if(standingsFilters)standingsFilters.hidden=key!=='classificacions';const classStatus=$$('#zonaok-classificacions-status');if(classStatus)classStatus.hidden=key!=='classificacions';weekText();const seasonToggle=$$('#season-toggle');if(seasonToggle){seasonToggle.hidden=['classificacions','barca','celoni','grupalevi','grupinfantil'].includes(key)||/^favclub\d+$/.test(key)||/^favteam\d+$/.test(key);seasonToggle.textContent=showSeason?'Veure setmana':'Tota la temporada';}$$('#results-title').textContent=section.name;$$('#results-eyebrow').textContent='CONSULTA · '+(window.ZonaOKFederacions?.mode==='ws'?'WS':window.ZonaOKFederacions?.mode==='esp'?'HE':window.ZonaOKFederacions?.mode==='cat'?'HC':'HC · HE · WS');$$('#results-note').textContent=section.msg;const box=$$('#results-list');window.ZonaOKFriendlies?.clearClub(box);box.replaceChildren();const {start,end}=chosenWeek();if(key==='classificacions'){renderClassificationSection(box);return;}
+if(holdAgendaView(key,box))return;
 if(/^favteam\d+$/.test(key)){
  const i=Number(key.replace('favteam',''))-1,fav=zonaokFavoriteTeam(i);
  window.ZonaOKAppendFavoriteTeamActions?.(key,box);
@@ -3506,9 +3507,56 @@ async function loadActesJSON(){
   }catch(_){/* Offline: les actes locals continuen disponibles. */return false;}
 }
 
-function downloadShared(){const packet={version:3,publishedAt:new Date().toISOString(),data:load()};const a=mk('a');const url=URL.createObjectURL(new Blob([JSON.stringify(packet,null,2)],{type:'application/json'}));a.href=url;a.download='zonaok-data.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);toast('Fitxer preparat. Puja zonaok-data.json a l\u2019arrel del repositori i confirma el commit.');}
+async function downloadShared(){if(!await ensureFullAgenda()){toast('No s’ha pogut preparar la temporada completa.');return;}const packet={version:3,publishedAt:new Date().toISOString(),data:load()};const a=mk('a');const url=URL.createObjectURL(new Blob([JSON.stringify(packet,null,2)],{type:'application/json'}));a.href=url;a.download='zonaok-data.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);toast('Fitxer preparat. Puja zonaok-data.json a l\u2019arrel del repositori i confirma el commit.');}
 /* Una sola lectura de l'Agenda quan Inici i Resultats la demanen alhora. */
 let sharedAgendaRead=null,sharedAgendaPacket=null,sharedAgendaAt=0;
+let agendaCoverage=null,agendaFullPending=null,agendaWindowPending=null,agendaRenderPending=null,agendaFailedScope='';
+function agendaCovers(coverage,range){
+ return !!coverage&&(coverage.full||coverage.start<=range.start&&range.end<=coverage.end);
+}
+function agendaViewScope(key){return key+'|'+chosenWeek().start;}
+function holdAgendaView(key,host){
+ const needSeason=isSeasonMenu(key),range=chosenWeek();
+ if(agendaCoverage?.full||(!needSeason&&(!agendaCoverage||agendaCovers(agendaCoverage,range))))return false;
+ const scope=agendaViewScope(key);
+ if(agendaFailedScope===scope){
+   const retry=mk('button','light','Torna-ho a provar');retry.type='button';
+   retry.onclick=()=>{agendaFailedScope='';render();};
+   const notice=mk('p','helper','No s’ha pogut carregar la resta de la temporada. Les setmanes ja carregades es conserven.');
+   notice.append(' ',retry);host.append(notice);return true;
+ }
+ const status=mk('p','helper',needSeason?'Carregant la temporada completa…':'Carregant els partits d’aquesta setmana…');
+ status.setAttribute('role','status');host.append(status);
+ if(agendaRenderPending?.scope!==scope){
+   const pending={scope};agendaRenderPending=pending;
+   ensureFullAgenda().then(ok=>{
+     if(agendaRenderPending!==pending)return;
+     agendaRenderPending=null;
+     if(!ok)agendaFailedScope=scope;
+     if(agendaViewScope(section)===scope)render();
+   });
+ }
+ return true;
+}
+function ensureFullAgenda(){
+ if(agendaCoverage?.full)return Promise.resolve(true);
+ if(!agendaFullPending)agendaFullPending=loadShared(true).finally(()=>{agendaFullPending=null});
+ return agendaFullPending;
+}
+function readAgendaWindow(){
+ if(agendaWindowPending)return agendaWindowPending;
+ agendaWindowPending=fetch('zonaok-agenda-setmanes.json',{cache:'no-cache'}).then(async response=>{
+   if(!response.ok)throw Error('Agenda setmanal no disponible');
+   const raw=await response.json(),coverage=raw?.coverage;
+   const validIso=x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x);
+   if(raw?.schema!=='zonaok-partits-total-v1'||!Array.isArray(raw.matches)||
+     !validIso(coverage?.start)||!validIso(coverage?.end)||coverage.start>coverage.end||
+     raw.matches.some(row=>!row||String(row.iso||'').slice(0,10)<coverage.start||String(row.iso||'').slice(0,10)>coverage.end))
+     throw Error('Agenda setmanal invàlida');
+   return {...raw,schema:'zonaok-all-v1',kind:'agenda',rows:raw.matches,capturedAt:raw.updatedAt,publishedAt:raw.updatedAt};
+ }).finally(()=>{agendaWindowPending=null;});
+ return agendaWindowPending;
+}
 window.ZonaOKReadAgendaPacket=function(force=false){
  if(sharedAgendaRead)return sharedAgendaRead;
  if(!force&&sharedAgendaPacket&&Date.now()-sharedAgendaAt<5000)return Promise.resolve(sharedAgendaPacket);
@@ -3523,12 +3571,29 @@ window.ZonaOKReadAgendaPacket=function(force=false){
  }).finally(()=>{sharedAgendaRead=null});
  return sharedAgendaRead;
 };
-async function loadShared(){
+async function loadShared(full=false){
  try {
-  const packet=await window.ZonaOKReadAgendaPacket(true);
-  if(packet?.schema!=='zonaok-all-v1'||packet?.kind!=='agenda'||!Array.isArray(packet.rows)||!packet.rows.length||packet.rows.length>30000)throw Error('L’agenda total no conté partits vàlids');
-  const rows=packet.rows.map(parseRow);
-  if(rows.some(r=>!r))throw Error('Hi ha partits incorrectes a l’agenda total');
+  let packet=null,rows=null;
+  if(!full&&!agendaCoverage?.full){
+    try{
+      const windowPacket=await readAgendaWindow();
+      if(agendaCovers(windowPacket.coverage,chosenWeek())){
+        const parsed=windowPacket.rows.map(parseRow);
+        if(parsed.every(Boolean)){packet=windowPacket;rows=parsed;}
+      }
+    }catch{/* La còpia completa és el camí de reserva. */}
+  }
+  if(packet?.coverage&&agendaCoverage?.full)return true;
+  if(!packet){
+    packet=await window.ZonaOKReadAgendaPacket(true);
+    rows=packet.rows.map(parseRow);
+    if(rows.some(r=>!r))throw Error('Hi ha partits incorrectes a l’agenda total');
+  }
+  if(agendaCoverage?.capturedAt&&String(packet.capturedAt||'')<agendaCoverage.capturedAt)return !!agendaCoverage.full||!full;
+  agendaCoverage={...(packet.coverage||{}),full:!packet.coverage,capturedAt:String(packet.capturedAt||'')};
+  agendaFailedScope='';
+  window.ZonaOKAgendaCoverage=agendaCoverage;
+  window.ZonaOKClubScopeRows=Array.isArray(packet.hcTeamNames)?packet.hcTeamNames.filter(n=>typeof n==='string').map(n=>({home:n,away:'',federation:'HC'})):null;
   window.ZonaOKFullAgendaClubLogos=packet.clubLogos&&typeof packet.clubLogos==='object'?packet.clubLogos:{};
   window.ZonaOKFullAgendaClubAliases=packet.clubAliases&&typeof packet.clubAliases==='object'?packet.clubAliases:{}
   totalAgendaRows=rows.map(r=>({...r,homeClub:clubOf(r.home),awayClub:clubOf(r.away)}));
@@ -3577,7 +3642,7 @@ window.ZonaOKRefreshMatches=window.ZonaOKRefreshSources=async function(){
      store=load();render();
      if(!agenda){
        const label=document.getElementById('data-age');
-       if(label)label.textContent=(totalAgendaRows.length?'No s’ha pogut actualitzar · Dades anteriors conservades':'Error carregant l’Agenda: '+(window.ZonaOKAgendaError||'connexió'));
+       if(label)label.textContent=(agendaCoverage?'No s’ha pogut actualitzar · Dades anteriors conservades':'Error carregant l’Agenda: '+(window.ZonaOKAgendaError||'connexió'));
      }
      return Boolean(agenda);
    })();

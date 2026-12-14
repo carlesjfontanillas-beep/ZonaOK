@@ -124,6 +124,10 @@ jobs:
           mkdir -p "$RUNNER_TEMP/zonaok-pages"
           git archive HEAD | tar -x -C "$RUNNER_TEMP/zonaok-pages"
           test -s "$RUNNER_TEMP/zonaok-pages/index.html"
+          if ! python3 scripts/zonaok_agenda_window.py --output "$RUNNER_TEMP/zonaok-pages/zonaok-agenda-setmanes.json"; then
+            rm -f "$RUNNER_TEMP/zonaok-pages/zonaok-agenda-setmanes.json"
+            echo "::warning::Compact agenda unavailable; the web falls back to the full catalogue."
+          fi
           # Rebuild verified keeper eligibility for every public snapshot.
           python3 scripts/zonaok_keeper_catalogue.py --output "$RUNNER_TEMP/zonaok-pages/zonaok-porters-editables.json"
           du -sh "$RUNNER_TEMP/zonaok-pages"

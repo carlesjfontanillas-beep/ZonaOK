@@ -112,7 +112,7 @@ function render(host,s=state()){
   const small=document.createElement('small');small.textContent=sub;
   b.append(icon,strong,small);host.append(b);
  };
- const F=window.ZonaOKFederacions,scope=F?.mode||'all',raw=window.ZonaOKFullAgendaRows||rows;
+ const F=window.ZonaOKFederacions,scope=F?.mode||'all',raw=window.ZonaOKClubScopeRows||window.ZonaOKFullAgendaRows||rows;
  (s.clubs||[]).forEach((name,i)=>{if(F?.clubAllowed(name,scope,raw)===false)return;add('favclub'+(i+1),name,'Setmana',logoFor(name)||'',false,'','','club:'+name)});
  (s.teams||[]).forEach((id,i)=>{const f=teamFromId(id,s);if(!f||F?.teamAllowed(id,scope)===false)return;const child=String(s.teamNames?.[id]||'').trim(),playerName=child||String(f.name||f.team).trim(),initial=Array.from(playerName)[0]?.toLocaleUpperCase('ca')||'';add('favteam'+(i+1),playerName||((f.name||f.team)+' · '+f.category),child?'Temporada':f.category,'',true,initial,s.teamColors?.[id]||'','team:'+id)});
  applyOrder(host);
