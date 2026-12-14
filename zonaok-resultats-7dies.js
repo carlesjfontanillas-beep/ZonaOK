@@ -605,6 +605,7 @@
       if(acta){acta.textContent='';const doc=document.createElementNS('http://www.w3.org/2000/svg','svg');doc.setAttribute('viewBox','0 0 24 24');doc.setAttribute('fill','none');doc.setAttribute('stroke','currentColor');doc.setAttribute('stroke-width','1.8');doc.setAttribute('aria-hidden','true');doc.innerHTML='<path d="M5 2h9l5 5v15H5z"/><path d="M14 2v6h5M8 12h8M8 16h8"/>';acta.append(doc,document.createTextNode('Acta'));actions.append(acta);}
       if(video)actions.append(video);card.append(actions);
     }
+    if(activePeriod==='live')window.ZonaOKCommunity?.attach(top,row);
     window.ZonaOKFederacions?.markMatch(card,row,top);
     return card;
   }
