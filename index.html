@@ -494,7 +494,7 @@ body.zok-ui-home main.app > .keyline > #data-label{display:none}
 <script src="zonaok-ranking.js?v=20261210-pronostic-he3"></script>
 <link rel="stylesheet" href="zonaok-push-header.css?v=20261125-push6-page">
 <link rel="stylesheet" href="zonaok-disseny.css?v=20261214-admin-peu-mobil1">
-<link rel="stylesheet" href="zonaok-amistosos.css?v=20261214-pestanya-lila1">
+<link rel="stylesheet" href="zonaok-amistosos.css?v=20261214-entrenaments1">
 <script defer src="zonaok-disseny.js?v=20261210-nav-lletres2"></script><script defer src="zonaok-equips.js?v=20261210-escut-hoquei22"></script><script src="zonaok-federacions.js?v=20261212-ws-acta-inapp4"></script><style>.zok-fed-edge[data-zok-federation="WS"]{border-left-color:#42c9a5!important}.zok-fed-label[data-zok-federation="WS"]{background:#42c9a5!important;color:#10283c!important}#results-list h3.zok-standing-ranking-heading[data-zok-federation="WS"]{background:#42c9a5!important;color:#10283c!important}.zok-fed-switch button[data-federation="ws"][aria-pressed="true"]{background:#42c9a5!important;color:#10283c!important}</style>
 <link rel="stylesheet" href="zonaok-acta-fitxa.css?v=20261130-incidencies-equips1"><script defer src="zonaok-acta-fitxa.js?v=20261212-hc-official-player-names"></script>
 
@@ -540,7 +540,7 @@ body.zok-recent-mode main.app #zok-resultats-7dies .zok-recent-filters{row-gap:7
   <section class="zok-home-heading" aria-label="Agenda dels favorits">
     <div class="section-head">
       <div><span class="overline">DILLUNS &#x2192; DIUMENGE</span><h2 id="home-favorites-title">Els meus favorits</h2></div>
-      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0"><button type="button" aria-label="Informació sobre ZonaOK" title="Què és ZonaOK?" onclick="document.getElementById('zok-about').showModal()" style="background:transparent;color:#b6d2e5;border:0;padding:2px 6px;font-size:19px;line-height:1;cursor:pointer">ⓘ</button><span class="section-tag" id="home-count">0 partits</span></div>
+      <div class="zok-home-heading-side"><div class="zok-home-heading-actions"><div id="zok-friendly-controls" class="zok-friendly-controls"></div><button type="button" aria-label="Informació sobre ZonaOK" title="Què és ZonaOK?" onclick="document.getElementById('zok-about').showModal()" style="background:transparent;color:#b6d2e5;border:0;padding:2px 6px;font-size:19px;line-height:1;cursor:pointer">ⓘ</button></div><span class="section-tag" id="home-count">0 partits</span></div>
     </div>
   </section>
   <section class="hero" id="zok-week-hero">
@@ -567,7 +567,7 @@ body.zok-recent-mode main.app #zok-resultats-7dies .zok-recent-filters{row-gap:7
   </section>
 
   <section class="section">
-    <div id="zok-friendly-controls" class="zok-friendly-controls"><p id="zok-friendly-feedback" role="status"></p></div>
+    <p id="zok-friendly-feedback" class="zok-friendly-feedback" role="status"></p>
     <div id="home-cards" class="cards"></div>
   </section>
   <section class="section hide" id="results-section">
@@ -3769,7 +3769,7 @@ window.ZonaOKRefreshMatches=window.ZonaOKRefreshSources=async function(){
 </script>
 <script defer src="zonaok-gestos.js?v=20261125-relectura1"></script>
   <script defer src="zonaok-live-incidents.js?v=20261211-ws2"></script>
-  <script defer src="zonaok-amistosos.js?v=20261214-menu-simple1"></script>
+  <script defer src="zonaok-amistosos.js?v=20261214-entrenaments1"></script>
   <script defer src="zonaok-resultats-7dies.js?v=20261214-integrats2"></script>
   <script defer src="zonaok-golejadors.js?v=20261128-incidencies2"></script>
 

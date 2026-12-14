@@ -56,3 +56,39 @@
 .zok-friendly-card .zok-friendly-edit:hover,.zok-friendly-card .zok-friendly-edit:focus-visible{opacity:1;background:#173a5724}
 .zok-friendly-card .match-top .pill{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .zok-friendly-dialog .zok-friendly-publish-link{display:inline-block;margin:4px 0;color:#ffe1a3;font-weight:800;text-decoration:underline}
+
+/* El menú d'Agenda no ocupa una fila pròpia. */
+body main.app .zok-home-heading .zok-home-heading-side{
+ display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:0 0 auto
+}
+.zok-home-heading-actions{display:flex;gap:5px;align-items:center}
+.zok-home-heading-actions .zok-friendly-controls{display:block;margin:0}
+.zok-home-heading-actions .zok-friendly-menu > summary{
+ width:35px;height:35px;min-width:35px;min-height:35px;border-radius:50%;
+ border:1px solid #ffc96a;background:#fbc252;color:#10283c;
+ font-weight:850;font-size:23px;touch-action:manipulation
+}
+.zok-home-heading-actions .zok-friendly-menu > summary:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.zok-home-heading-actions .zok-friendly-menu-actions{z-index:16;min-width:180px}
+.zok-friendly-feedback{color:#c4dae9;font-size:12px;margin:0 0 5px}
+.zok-friendly-feedback:empty{display:none}
+
+/* Entrenament: targeta baixa, de color propi i sense cap marcador. */
+.zok-training-card{
+ background:#d0f0e9;color:#12333d;border:1px solid #74b6ad;
+ border-inline-start:5px solid #148479;border-radius:13px;
+ padding:6px 9px;min-width:0;display:grid;gap:3px
+}
+.zok-training-top{display:flex;gap:6px;align-items:center;min-width:0}
+.zok-training-badge{background:#07595a;color:#fff;border-radius:6px;padding:4px 6px;font-size:9px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;line-height:1}
+.zok-training-top time{min-width:0;flex:1;font-size:11px;font-weight:780;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.zok-training-scope{font-size:9px;font-weight:700;flex:none}
+.zok-training-edit{
+ min-height:32px;min-width:28px;padding:0;border:0;border-radius:8px;
+ background:transparent;color:#12333d;font-size:20px;line-height:1;cursor:pointer
+}
+.zok-training-edit:hover,.zok-training-edit:focus-visible{background:#98d7cc}
+.zok-training-main{display:flex;align-items:baseline;gap:2px 9px;flex-wrap:wrap}
+.zok-training-main strong{font-size:13px;font-weight:900}
+.zok-training-main span{font-size:11px;overflow-wrap:anywhere}
+@media(max-width:350px){.zok-training-card{padding-inline:7px}.zok-training-top{gap:4px}.zok-training-badge{font-size:8px}}

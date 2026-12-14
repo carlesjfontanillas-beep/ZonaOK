@@ -9,6 +9,10 @@ OWNER_ID = 333012327
 SCHEMA = "zonaok-amistosos-v1"
 TITLE = {"upsert": "ZonaOK amistós: publicar", "remove": "ZonaOK amistós: retirar"}
 MANIFEST = Path("zonaok-amistosos-publics.json")
+TRAIN_MANIFEST = Path("zonaok-entrenaments-publics.json")
+TRAIN_SCHEMA = "zonaok-entrenaments-v1"
+TRAIN_TITLE = {"upsert": "ZonaOK entrenament: publicar", "remove": "ZonaOK entrenament: retirar"}
+TRAIN_TYPES = {"Club o equip", "Selecció catalana", "Selecció espanyola", "Selecció territorial", "Tecnificació", "Altres entrenaments"}
 WS = {"339":"WSE CHAMPIONS LEAGUE MEN","342":"WSE CHAMPIONS LEAGUE WOMEN","351":"WSE CUP MEN","352":"WSE CUP WOMEN"}
 def norm(s):
     if not isinstance(s, str):return ""
@@ -28,7 +32,7 @@ def authorized(e):
             and e.get("repository",{}).get("owner",{}).get("id")==OWNER_ID
             and e.get("sender",{}).get("id")==OWNER_ID and issue.get("user",{}).get("id")==OWNER_ID
             and type(issue.get("number")) is int and issue["number"]>0
-            and issue.get("title") in TITLE.values())
+            and issue.get("title") in (*TITLE.values(), *TRAIN_TITLE.values()))
 def catalog(packets):
     teams=set();venues=set();categories=set()
     for source,rows in packets:
@@ -66,6 +70,15 @@ def parse_match(r, known):
         from zoneinfo import ZoneInfo
         if datetime.fromisoformat(day+"T"+kickoff).replace(tzinfo=ZoneInfo("Europe/Madrid"))>datetime.now(ZoneInfo("Europe/Madrid")):raise ValueError("El partit encara no s’ha jugat")
     return {"id":rid,"date":day,"time":kickoff,"category":category,"home":home,"away":away,"venue":venue,"homeScore":hs,"awayScore":as_}
+def parse_training(r, known):
+    _, venues, categories = known
+    if not isinstance(r,dict):raise ValueError("Entrenament invàlid")
+    rid=identity(r.get("id"));day=field(r.get("date"),10);kickoff=field(r.get("time"),5)
+    if not re.fullmatch(r"20\d{2}-\d{2}-\d{2}",day) or date.fromisoformat(day).isoformat()!=day:raise ValueError("Data invàlida")
+    if not re.fullmatch(r"(?:[01]\d|2[0-3]):[0-5]\d",kickoff):raise ValueError("Hora invàlida")
+    kind=field(r.get("type"),60);venue=field(r.get("venue"),160);category=field(r.get("category",""),100,True)
+    if kind not in TRAIN_TYPES or norm(venue) not in venues or (category and norm(category) not in categories):raise ValueError("Tipus, categoria o pista fora del catàleg")
+    return {"id":rid,"type":kind,"date":day,"time":kickoff,"venue":venue,"category":category}
 def apply(e, manifest, known):
     if not authorized(e):raise ValueError("Sol·licitud no autoritzada")
     issue=e["issue"];body=issue.get("body")
@@ -73,27 +86,31 @@ def apply(e, manifest, known):
     cmd=json.loads(body)
     if not isinstance(cmd,dict):raise ValueError("Sol·licitud invàlida")
     action=cmd.get("action")
-    if not isinstance(action,str) or TITLE.get(action)!=issue.get("title"):raise ValueError("Acció invàlida")
-    if manifest.get("schema")!=SCHEMA or not isinstance(manifest.get("rows"),list):raise ValueError("Catàleg públic invàlid")
+    training=issue["title"] in TRAIN_TITLE.values()
+    titles=TRAIN_TITLE if training else TITLE
+    schema=TRAIN_SCHEMA if training else SCHEMA
+    if not isinstance(action,str) or titles.get(action)!=issue.get("title"):raise ValueError("Acció invàlida")
+    if manifest.get("schema")!=schema or not isinstance(manifest.get("rows"),list):raise ValueError("Catàleg públic invàlid")
     rows={identity(r["id"]):r for r in manifest["rows"]};rev=dict(manifest.get("revisions",{}))
     if len(rows)!=len(manifest["rows"]):raise ValueError("Catàleg duplicat")
-    row=parse_match(cmd.get("match"),known) if action=="upsert" else None
+    row=(parse_training(cmd.get("training"),known) if training else parse_match(cmd.get("match"),known)) if action=="upsert" else None
     rid=row["id"] if row else identity(cmd.get("id"))
     if issue["number"]<=rev.get(rid,0):return manifest
     if row:rows[rid]=row
     else:rows.pop(rid,None)
     rev[rid]=issue["number"]
     if len(rows)>500 or len(rev)>4000:raise ValueError("Límit del catàleg d’amistosos")
-    return {"schema":SCHEMA,"rows":sorted(rows.values(),key=lambda m:(m["date"],m["time"],m["id"])),"revisions":rev}
+    return {"schema":schema,"rows":sorted(rows.values(),key=lambda m:(m["date"],m["time"],m["id"])),"revisions":rev}
 def main():
     e=json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
     packets=[]
     for scope,path,key in (("HC","zonaok-tots-partits.json","matches"),("HE","esp/agenda.json","rows"),("WS","ws/agenda.json","rows")):
         file=Path(path)
         if file.is_file():packets.append((scope,json.loads(file.read_text())[key]))
-    prev=json.loads(MANIFEST.read_text())
+    target=TRAIN_MANIFEST if e.get("issue",{}).get("title") in TRAIN_TITLE.values() else MANIFEST
+    prev=json.loads(target.read_text())
     new=apply(e,prev,catalog(packets))
-    if prev!=new:MANIFEST.write_text(json.dumps(new,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    if prev!=new:target.write_text(json.dumps(new,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print("Catàleg d’amistosos públics validat.")
 if __name__=="__main__":
     try:main()
