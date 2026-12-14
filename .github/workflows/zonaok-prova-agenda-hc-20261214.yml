@@ -27,42 +27,40 @@ jobs:
         run: |
           python -m pip install 'playwright>=1.55,<2' 'jsonschema>=4.23,<5' 'PyYAML>=6,<7'
           python -m playwright install --with-deps webkit
-      - name: Captura nocturna en una còpia sense publicació
-        run: xvfb-run -a python scripts/zonaok_agenda_daily.py collect --nightly-calendar
-      - name: Validar canvis i simular avisos reals sense activar Push
+      - name: Diagnòstic de càrrega del calendari oficial
         run: |
-          set -euo pipefail
-          python scripts/zonaok_agenda_daily.py merge
-          python scripts/zonaok_agenda_daily.py validate
-          python - <<'PYTHON'
-          import json,os,subprocess
-          from pathlib import Path
-          from datetime import datetime,timezone
-          from zonaok_push_agenda_changes import prepare
-          f='zonaok-tots-partits.json'
-          before=json.loads(subprocess.check_output(['git','show','HEAD:'+f]))
-          after=json.loads(Path(f).read_text())
-          report=json.loads(Path('fusio-agenda-auto.json').read_text())
-          batch=prepare('HC',before,after,after,datetime.now(timezone.utc))
-          summary={
-              'capturedAt':report['capturedAt'],'sourceRows':report['sourceRows'],
-              'nightlyCalendar':report.get('nightlyCalendar'),
-              'scheduleChangeCount':report['scheduleChangeCount'],
-              'eligibleNotificationEvents':len(batch['events']),
-              'sent':0,'scheduleChanges':report['scheduleChanges'],'preview':batch['events'][:8],
-          }
-          Path('resum-prova-agenda-hc.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2))
-          print(json.dumps(summary,ensure_ascii=False))
-          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
-              f.write('### Prova Agenda HC · cap publicació ni enviament\n')
-              f.write('Canvis: '+str(summary['scheduleChangeCount'])+' · Avisos elegibles: '+str(summary['eligibleNotificationEvents'])+' · Enviats: 0\n')
-          PYTHON
-      - uses: actions/upload-artifact@v6
-        if: always()
-        with:
-          name: zonaok-prova-agenda-hc-20261214
-          if-no-files-found: ignore
-          path: |
-            resum-prova-agenda-hc.json
-            diagnostic-agenda-auto.json
-            fusio-agenda-auto.json
+          python - <<'PY'
+          import asyncio, time, json
+          from urllib.parse import urlparse
+          from playwright.async_api import async_playwright
+          from zonaok_fecapa_unificat import ROOT,AGENDA_URL,chromium_context,JS_CALENDAR
+          async def main():
+              async with async_playwright() as pw:
+                  b,ctx=await chromium_context(pw)
+                  blocked=[]
+                  def response(r):
+                      host=urlparse(r.url).hostname or ''
+                      if r.status in (403,429) and (host.endswith('.fecapa.cat') or host=='sidgad.cloud') and r.request.resource_type in ('document','xhr','fetch','script'):
+                          blocked.append((host,r.request.resource_type,r.status))
+                  for label,url in [('agenda',AGENDA_URL),('calendar',ROOT+'?liga=5045&vista=calendar')]:
+                      p=await ctx.new_page()
+                      p.on('response',response)
+                      ts=time.monotonic()
+                      nav=None
+                      stage='navigate'
+                      err=''
+                      try:
+                          nav=(await p.goto(url,wait_until='domcontentloaded',timeout=35000)).status
+                          stage='selector'
+                          if not blocked:
+                              await p.wait_for_selector('table' if label=='agenda' else 'table.sidgad-calendario-table tr.sidgad-calendario-partido:visible, table.sidgad-calendario-table button.sidgad-calendario-action-details:visible',timeout=30000)
+                          stage='inspect'
+                      except Exception as x:
+                          err=str(x).splitlines()[0][:240]
+                      print(json.dumps({'label':label,'nav':nav,'stage':stage,'error':err,'elapsed':round(time.monotonic()-ts,1),'blocked':blocked,'dom':await p.evaluate("""()=>({title:document.title,tables:[...document.querySelectorAll('table')].map(t=>[t.className,t.rows.length]).slice(0,8),loading:!!document.querySelector('#sidgad-loading-overlay:not([style*="display: none"])'),ready:document.readyState})"""),'parsed':len((await p.evaluate(JS_CALENDAR,'5045')).get('rows',[])) if label=='calendar' and not blocked else None}),flush=True)
+                      await p.close()
+                      if blocked:break
+                  await ctx.close()
+                  await b.close()
+          asyncio.run(main())
+          PY
