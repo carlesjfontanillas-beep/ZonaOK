@@ -496,7 +496,7 @@ body.zok-ui-home main.app > .keyline > #data-label{display:none}
 <link rel="stylesheet" href="zonaok-disseny.css?v=20261214-agenda-hc1">
 <link rel="stylesheet" href="zonaok-amistosos.css?v=20261214-amistos-visible1">
 <script defer src="zonaok-disseny.js?v=20261214-botonera-estable1"></script><script defer src="zonaok-equips.js?v=20261214-fitxa-equip-directa2"></script><script src="zonaok-federacions.js?v=20261212-ws-acta-inapp4"></script><style>.zok-fed-edge[data-zok-federation="WS"]{border-left-color:#42c9a5!important}.zok-fed-label[data-zok-federation="WS"]{background:#42c9a5!important;color:#10283c!important}#results-list h3.zok-standing-ranking-heading[data-zok-federation="WS"]{background:#42c9a5!important;color:#10283c!important}.zok-fed-switch button[data-federation="ws"][aria-pressed="true"]{background:#42c9a5!important;color:#10283c!important}</style>
-<link rel="stylesheet" href="zonaok-acta-fitxa.css?v=20261214-porters-daurats1"><script defer src="zonaok-porters.js?v=20261214-edicio-general1"></script><script defer src="zonaok-acta-fitxa.js?v=20261214-fitxa-equip-directa1"></script>
+<link rel="stylesheet" href="zonaok-acta-fitxa.css?v=20261214-porters-daurats1"><script defer src="zonaok-porters.js?v=20261214-edicio-general1"></script><script defer src="zonaok-acta-fitxa.js?v=20261214-mitjanes-i-zeros1"></script>
 
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -2008,7 +2008,7 @@ window.ZonaOKStateTeamName=(function makeResolver(table,preferred,fixtures){
     head.append(title,close);d.append(head);
     if(playerId){
       const frame=el('iframe');frame.title='Fitxa de '+playerName;
-      const url=new URL('jugadors.html',document.baseURI);url.searchParams.set('v','20261214-gols-i-mitjana1');url.searchParams.set('playerId',playerId);url.searchParams.set('playerFrame','1');frame.src=url.href;d.append(frame);
+      const url=new URL('jugadors.html',document.baseURI);url.searchParams.set('v','20261214-mitjanes-i-zeros1');url.searchParams.set('playerId',playerId);url.searchParams.set('playerFrame','1');frame.src=url.href;d.append(frame);
     }else{const note=el('p','helper','Selecciona un jugador per a aquest equip a Favorits.');note.style.padding='12px';d.append(note);}
     document.body.append(d);
     if(!document.getElementById('zok-scorers-style')){const style=el('style');style.id='zok-scorers-style';style.textContent='.zok-scorers-dialog{box-sizing:border-box;width:min(96vw,640px);max-width:96vw;height:min(calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px),780px);max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px);padding:0;margin:auto;overflow:hidden;border:1px solid #52738a;border-radius:16px;background:#102e47;color:#edf5fc}.zok-scorers-dialog[open]{display:flex;flex-direction:column}.zok-scorers-dialog::backdrop{background:#031321bc}.zok-scorers-head{display:flex;align-items:center;justify-content:space-between;padding:6px 10px;border-bottom:1px solid #35516b;color:#fbc252;flex:none}.zok-scorers-head button{width:36px;height:36px;border:1px solid #52738a;border-radius:10px;background:#214762;color:#fff;font-size:23px;padding:0}.zok-scorers-dialog iframe{display:block;width:100%;min-height:0;flex:1;border:0;background:#102e47}';document.head.append(style);}

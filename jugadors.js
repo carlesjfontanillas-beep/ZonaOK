@@ -547,9 +547,12 @@ const decimal=n=>n==null?null:n.toLocaleString('ca',{minimumFractionDigits:2,max
 function loadKeeperCounts(scope,matches){
  return Promise.allSettled([matches?window.ZonaOKKeepers?.loadForMatches(scope,matches):window.ZonaOKKeepers?.loadPublic(),window.ZonaOKActaFitxa?.loadKeeperDefaults(scope)]);
 }
-function individualKeeperBlocks(host,grid,id,name,scope,members,matches,teamGoals){
+function individualKeeperBlocks(host,grid,id,name,scope,members,matches,team){
+ const {gc:teamGoals,n:teamMatches}=team;
  const tile=stat('Gols encaixats',null),value=tile.querySelector('b');
  const avgTile=stat('GC porter / partit',null),avgValue=avgTile.querySelector('b');
+ const teamAvgTile=stat('GC equip / partit',teamMatches?decimal(teamGoals/teamMatches):null);
+ teamAvgTile.title=teamMatches?teamGoals+' gols de l’equip en '+teamMatches+' partits amb resultat.':'No hi ha partits amb resultat.';
  const line=el('p','zok-jp-note'),box=el('section','zok-jp-individual-keepers');
  const K=window.ZonaOKKeepers;
  const expected=new Set(matches.filter(a=>a.position==='goalkeeper').map(a=>{
@@ -571,7 +574,7 @@ function individualKeeperBlocks(host,grid,id,name,scope,members,matches,teamGoal
    avgTile.title=line.textContent;
  };
  line.setAttribute('aria-live','polite');
- grid.prepend(tile,avgTile);host.append(line,box);update();loadKeeperCounts(scope,matches).then(update);
+ grid.prepend(tile,avgTile,teamAvgTile);host.append(line,box);update();loadKeeperCounts(scope,matches).then(update);
  box.append(el('h3','zok-jp-gold','Gols encaixats en amistosos'));
  const local=el('p','zok-jp-note','Amistosos · Carregant les anotacions…');box.append(local);
  const read=()=>Promise.resolve(window.ZonaOKFriendlies?.keeperLog(members,scope,id,name)).then(rows=>{
@@ -585,7 +588,7 @@ function individualKeeperBlocks(host,grid,id,name,scope,members,matches,teamGoal
 function individualMatchNote(scope,id,match){
  const k=window.ZonaOKKeepers;if(!k||match.position!=='goalkeeper')return null;
  const n=el('span','zok-jp-gold');n.hidden=true;
- const update=()=>{const v=k.matchNote(scope,id,match);n.hidden=!v;if(v)n.textContent=v.goals+' GC porter'+(v.automatic?' · porter únic':v.unassigned?' · anotació parcial':' · anotació ZonaOK');};
+ const update=()=>{const v=k.matchNote(scope,id,match);n.hidden=!v;if(v)n.textContent=v.goals+' GC porter'+(v.automatic?(v.goals===0?' · zero gols encaixats':' · porter únic'):v.unassigned?' · anotació parcial':' · anotació ZonaOK');};
  update();loadKeeperCounts(scope,[match]).then(update);return n;
 }
 function keeperBlock(matches,sp,detail){
@@ -596,7 +599,7 @@ function keeperBlock(matches,sp,detail){
  stats.forEach(x=>grid.append(stat(...x)));root.append(grid);
  root.append(el('p','zok-jp-note','Cobertura: '+k.n+' de '+k.acts+' actes amb resultat. GF i GC són els de l’equip en partits on el porter consta a l’acta, no gols individuals encaixats. La mitjana de GF es calcula amb els partits amb resultat.'));
  if(detail)root.append(card(el('p','zok-jp-note','Aturades, minuts i percentatge d’aturades: — (no verificats). No s’infereixen del marcador.')));
- return {grid,teamGoals:k.gc};
+ return {grid,team:k};
 }
 const keeperRankHelp='GC porter · Porter únic a l’acta verificada o assignació publicada. El segon nombre indica els partits amb atribució. * Parcial o amb partits encara sense atribució. — Sense dades; no és zero.';
 function keeperRankValue({scope,id,matches}){
@@ -825,7 +828,7 @@ async function renderHEProfile(){
   const fields=keeper?[['Actes com a porter',k.acts],['Amb resultat',k.n],['GF equip',k.gf],['GC equip',k.gc]]:field?[['Consta a l’acta',pj],['Gols',goals],['Gols/acta',pj&&goals!=null?decimal(goals/pj):null],['Assist.',calc('assists')]]:[['Consta a l’acta',pj]];
   for(const x of [...fields,['Grogues',calc('yellowCards')],['Blaves',calc('blueCards')],['Vermelles',calc('redCards')],['Faltes comeses',calc('foulsCommitted')],['Faltes rebudes',calc('foulsReceived')]])grid.append(stat(...x));body.append(grid);
   if(keeper)body.append(el('p','zok-jp-note','GC i GF són els gols de l’equip als partits en què consta com a porter, no individuals.'));
-  if(keeper)individualKeeperBlocks(body,grid,id,p.name,'HE',selected,matches,k.gc);
+  if(keeper)individualKeeperBlocks(body,grid,id,p.name,'HE',selected,matches,k);
  }else if(tab==='Partits'){
   appendPlayerUpcoming(body,selected,'HE');
   for(const a of matches){const c=card(),main=el('div','zok-jp-match-content'),side=el('div','zok-jp-match-side'),valid=Number.isInteger(a.homeScore)&&Number.isInteger(a.awayScore),own=a.side==='home'?a.homeScore:a.awayScore,opp=a.side==='home'?a.awayScore:a.homeScore,kind=valid?(own>opp?'win':own<opp?'loss':'draw'):'unknown';
@@ -928,7 +931,7 @@ async function renderWSProfile(){
   const fields=keeper?[['Actes com a porter',k.acts],['Amb resultat',k.n],['GF equip',k.gf],['GC equip',k.gc]]:field?[['PJ',pj],['Gols',goals],['Gols/acta',pj&&goals!=null?decimal(goals/pj):null],['Assist.',calc('assists')]]:[['Consta a l’acta',pj]];
   for(const x of [...fields,['Grogues',calc('yellowCards')],['Blaves',calc('blueCards')],['Vermelles',calc('redCards')],['Faltes comeses',calc('foulsCommitted')],['Faltes rebudes',calc('foulsReceived')]])grid.append(stat(...x));body.append(grid);
   if(keeper)body.append(el('p','zok-jp-note','GC i GF són els gols de l’equip als partits en què consta com a porter, no individuals.'));
-  if(keeper)individualKeeperBlocks(body,grid,id,p.name,'WS',selected,matches,k.gc);
+  if(keeper)individualKeeperBlocks(body,grid,id,p.name,'WS',selected,matches,k);
  }else if(tab==='Partits'){
   appendPlayerUpcoming(body,selected,'WS');
   for(const a of matches){const c=card(),main=el('div','zok-jp-match-content'),side=el('div','zok-jp-match-side'),valid=Number.isInteger(a.homeScore)&&Number.isInteger(a.awayScore),own=a.side==='home'?a.homeScore:a.awayScore,opp=a.side==='home'?a.awayScore:a.homeScore,kind=valid?(own>opp?'win':own<opp?'loss':'draw'):'unknown';
@@ -964,8 +967,8 @@ const controls=el('div','zok-jp-photo-controls'),input=el('input');input.type='f
 const label=el('label','','Equip i competició'),sel=el('select');sel.id='jp-membership';const totalOption=el('option','','Tots els equips');totalOption.value=ALL;sel.append(totalOption);[...rows].sort(comparePlayerMembershipAge).forEach(x=>{const o=el('option','',x.teamName+' · '+x.groupName);o.value=key(x);sel.append(o)});sel.value=membershipKey;sel.onchange=()=>{membershipKey=sel.value;rankingCategory='';renderProfile()};label.append(sel);root.append(label);
 const nav=el('div','zok-jp-segment zok-jp-profile-tabs');['Resum','Partits','Equips','Classificacions','Rànquings'].forEach(t=>{const b=btn(t==='Rànquings'?(rankingKeeper?'Porters':'Golejadors'):t,()=>{tab=t;renderProfile()});b.setAttribute('aria-pressed',String(t===tab));nav.append(b)});root.append(nav);
 if(tab==='Resum'&&keeper){
- const {grid,teamGoals}=keeperBlock(match,profileTotals(keeperRows,uniqueMatches(keeperRows,id)).sp,true);
- individualKeeperBlocks(root,grid,id,p.name,'HC',selected,match,teamGoals);
+ const {grid,team}=keeperBlock(match,profileTotals(keeperRows,uniqueMatches(keeperRows,id)).sp,true);
+ individualKeeperBlocks(root,grid,id,p.name,'HC',selected,match,team);
  if(fieldRows.length){root.append(el('h3','','Jugador de pista'));const fs=profileTotals(fieldRows,uniqueMatches(fieldRows,id)).sp,g=el('div','zok-jp-grid');[['PJ',fs.played],['Gols',fs.goals],['Assist.',fs.assists]].forEach(x=>g.append(stat(...x)));root.append(g)}
 }
 else if(tab==='Resum'){const grid=el('div','zok-jp-grid');const ratio=sp.played>0&&Number.isInteger(sp.goals)?(sp.goals/sp.played).toLocaleString('ca',{minimumFractionDigits:2,maximumFractionDigits:2}):undefined;[[totals.partial.includes('played')&&Number.isInteger(sp.played)?'PJ*':'PJ',sp.played],['Gols',sp.goals],[(totals.partial.includes('played')||totals.partial.includes('goals'))&&ratio!==undefined?'Gols/PJ*':'Gols/PJ',ratio],['Assist.',sp.assists],['Grogues',sp.yellowCards],['Blaves',sp.blueCards],['Vermelles',sp.redCards],['Capità (actes)',match.filter(a=>a.captain).length],['Consta a l’acta',match.length]].forEach(x=>grid.append(stat(...x)));root.append(grid);if(tab==='Resum'&&match.some(a=>Number.isInteger(a.stats.goals))){root.append(el('h3','','Evolució golejadora · actes disponibles'));const spark=el('div','zok-jp-spark');for(const a of [...match].reverse().filter(a=>Number.isInteger(a.stats.goals))){const col=el('div','',String(a.stats.goals));col.style.height=Math.max(12,Math.min(100,a.stats.goals*24))+'%';spark.append(col)}root.append(spark)}root.append(card(el('p','zok-jp-note','Penals, faltes directes, aturades i minuts: — (no verificats).')))}

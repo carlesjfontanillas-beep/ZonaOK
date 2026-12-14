@@ -32,7 +32,19 @@ function buildKeeperIndex(K,scope,catalog,master,state){
    const key=K.recordKey(scope,l,m);
    if(!key)return;
    if(index.has(key)){index.set(key,null);return;}
-   index.set(key,K.automatic(scope,scores,sides));
+   const record=K.automatic(scope,scores,sides)||{scores:[...scores],home:null,away:null,automatic:true};
+   // A verified scoreboard with no goals against needs no split, even with multiple listed keepers.
+   // Keep the existing identity and participation checks; this index does not establish minutes played.
+   for(const [i,side] of ['home','away'].entries()){
+     if(scores[1-i]!==0||record[side])continue;
+     const played=new Set();
+     for(const keeper of sides[side]||[]){
+       const single=K.automatic(scope,scores,{...sides,[side]:[keeper]});
+       for(const id of single?.[side]?.played||[])played.add(id);
+     }
+     if(played.size)record[side]={goals:[],played:[...played]};
+   }
+   index.set(key,record.home||record.away?record:null);
  };
  if(scope==='HC'){
    if(!master||!(master.source==='FECAPA'||master.trusted===true))return index;
