@@ -43,3 +43,9 @@ test('la publicació conté només identificadors dels porters, resultat i revis
  const p=K.publicationPayload('HC','HC|4789|152206',scores,{home:{goals:['P21','P89'],played:[]}},roster,{revision:14});
  assert.deepEqual(p,{match:'HC|4789|152206',scores:[4,2],revision:14,sides:{home:{goals:['P21','P89'],played:['P21','P89']}}});
 });
+
+test('la visualització diferencia zero confirmat, partial i absència de publicació',()=>{
+ assert.equal(K.displayGoalkeeper({goals:0,unassigned:0}).value,'0');
+ assert.equal(K.displayGoalkeeper({goals:2,unassigned:1}).value,'2*');
+ assert.equal(K.displayGoalkeeper(null).value,'—');
+});
