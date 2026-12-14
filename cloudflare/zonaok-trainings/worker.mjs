@@ -38,17 +38,25 @@ function friendly(input){
  return {id,category,home:{name:home.name,category:home.category,scope:home.scope},
    away:{name:away.name,category:away.category,scope:away.scope},venue,date,time,homeScore,awayScore};
 }
+const signedToken=/^z1\.([A-Za-z0-9_-]{43})\.(\d{10})\.([A-Za-z0-9_-]{43})$/;
+const enc=new TextEncoder();
+const encode64=bytes=>btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/g,'');
+const decode64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0));
+async function importKey(secret){return crypto.subtle.importKey('raw',enc.encode(secret),{name:'HMAC',hash:'SHA-256'},false,['sign','verify']);}
 async function authenticate(req,env){
  const secret=env.TRAINING_PUBLISH_KEY;
  const auth=req.headers.get('authorization')||'';
  if(typeof secret!=='string'||!keyRe.test(secret)||!auth.startsWith('Bearer '))return false;
  const supplied=auth.slice(7);
+ const key=await importKey(secret);
+ const m=signedToken.exec(supplied);
+ if(m){
+   if(Number(m[2])<=Math.floor(Date.now()/1000))return false;
+   return await crypto.subtle.verify('HMAC',key,decode64(m[3]),enc.encode('ZonaOK organizer:v1:'+m[1]+'.'+m[2]))?{role:'creator',owner:m[1]}:false;
+ }
  if(!keyRe.test(supplied))return false;
- const encoder=new TextEncoder();
- const key=await crypto.subtle.importKey('raw',encoder.encode(secret),{name:'HMAC',hash:'SHA-256'},false,['sign','verify']);
- const challenge=encoder.encode('ZonaOK:public-training:v1');
- const otherKey=await crypto.subtle.importKey('raw',encoder.encode(supplied),{name:'HMAC',hash:'SHA-256'},false,['sign']);
- return await crypto.subtle.verify('HMAC',key,await crypto.subtle.sign('HMAC',otherKey,challenge),challenge);
+ const challenge=enc.encode('ZonaOK:public-training:v1');
+ return await crypto.subtle.verify('HMAC',key,await crypto.subtle.sign('HMAC',await importKey(supplied),challenge),challenge)?{role:'admin',owner:'admin'}:false;
 }
 async function body(req){
  const reader=req.body?.getReader();if(!reader)return null;
@@ -66,27 +74,46 @@ export default {async fetch(req,env){
  if(req.method==='OPTIONS')return origins.has(origin)?new Response(null,{status:204,headers:headersFor(origin)}):err('origin',403);
  if(req.method==='POST'&&!origins.has(origin))return err('origin',403);
  if(!['GET','POST'].includes(req.method))return err('method',405);
- if(req.method==='POST'&&!await authenticate(req,env))return err('permission',401);
+ const auth=req.method==='POST'?await authenticate(req,env):null;
+ if(req.method==='POST'&&!auth)return err('permission',401);
  if(!env.TRAININGS)return err('storage',503);
  try{
    if(req.method==='GET'){
-     const {results}=await env.TRAININGS.prepare("SELECT data FROM public_trainings WHERE (substr(id,1,7)='friend:')=? ORDER BY day,time,id LIMIT 500").bind(+match).all();
-     return reply({schema,rows:results.map(r=>JSON.parse(r.data))},200,origin);
+     const {results}=await env.TRAININGS.prepare("SELECT id,data FROM public_trainings WHERE (substr(id,1,7)='friend:')=? ORDER BY day,time,id LIMIT 1500").bind(+match).all();
+     const rows=[],removed=[];
+     for(const r of results){const data=JSON.parse(r.data);if(data?.deleted)removed.push(match?r.id.slice(7):r.id);else rows.push(data?.record||data);}
+     return reply({schema,rows,removed},200,origin);
    }
    if((req.headers.get('content-type')||'').split(';')[0]!=='application/json')return err('content_type',415);
    const payload=await body(req);
    if(!payload||typeof payload!=='object'||Array.isArray(payload))return err('payload',400);
-   if(payload.action==='verify'&&Object.keys(payload).length===1)return reply({confirmed:true,action:'verify'},200,origin);
+   if(payload.action==='verify'&&Object.keys(payload).length===1)return reply({confirmed:true,action:'verify',role:auth.role},200,origin);
+   if(payload.action==='invite'&&Object.keys(payload).length===1){
+     if(auth.role!=='admin')return err('permission',403);
+     const owner=encode64(crypto.getRandomValues(new Uint8Array(32))),expires=Math.floor(Date.now()/1000)+180*86400;
+     const proof=await crypto.subtle.sign('HMAC',await importKey(env.TRAINING_PUBLISH_KEY),enc.encode('ZonaOK organizer:v1:'+owner+'.'+expires));
+     return reply({confirmed:true,action:'invite',token:'z1.'+owner+'.'+expires+'.'+encode64(proof)},200,origin);
+   }
+   if(payload.action==='mine'&&Object.keys(payload).length===1){
+     const x=await env.TRAININGS.prepare("SELECT id FROM public_trainings WHERE json_extract(data,'$.owner')=? AND json_extract(data,'$.deleted') IS NULL LIMIT 1000").bind(auth.owner).all();
+     return reply({confirmed:true,action:'mine',role:auth.role,trainingIds:x.results.map(r=>r.id).filter(id=>!id.startsWith('friend:')),friendlyIds:x.results.map(r=>r.id).filter(id=>id.startsWith('friend:')).map(id=>id.slice(7))},200,origin);
+   }
+   if(payload.action==='remove'&&Object.keys(payload).length===2&&typeof payload.id==='string'&&idRe.test(payload.id)){
+     const id=(match?'friend:':'')+payload.id;
+     const result=await env.TRAININGS.prepare("UPDATE public_trainings SET signature='removed:'||id,data=json_object('deleted',1,'owner',json_extract(data,'$.owner')) WHERE id=? AND (?=1 OR json_extract(data,'$.owner')=?) RETURNING id").bind(id,+(auth.role==='admin'),auth.owner).first();
+     if(!result)return err('permission_or_missing',403);
+     return reply({confirmed:true,action:'remove',id:payload.id},200,origin);
+   }
    if(payload.action!=='upsert'||Object.keys(payload).length!==2)return err('action',400);
    const event=match?friendly(payload.match):training(payload.training);
    if(!event)return err(match?'friendly':'training',422);
    const sideKey=t=>[t.scope,normalize(t.category),normalize(t.name)].join('|');
    const signature=match?['friend:',sideKey(event.home),sideKey(event.away),event.date,event.time,normalize(event.category)].join('|'):
      [event.type,event.date,event.time,normalize(event.venue),normalize(event.category)].join('|');
-   const data=JSON.stringify(event), storageId=(match?'friend:':'')+event.id;
-   const result=await env.TRAININGS.prepare("INSERT INTO public_trainings (id,signature,day,time,data) SELECT ?,?,?,?,? WHERE EXISTS(SELECT 1 FROM public_trainings WHERE id=?) OR (SELECT COUNT(*) FROM public_trainings WHERE (substr(id,1,7)='friend:')=?)<500 ON CONFLICT(id) DO UPDATE SET signature=excluded.signature,day=excluded.day,time=excluded.time,data=excluded.data RETURNING data").bind(storageId,signature,event.date,event.time,data,storageId,+match).first();
-   if(!result)return err('capacity',409);
-   return reply({confirmed:true,action:'upsert',id:event.id,[match?'match':'training']:JSON.parse(result.data)},200,origin);
+   const storageId=(match?'friend:':'')+event.id;
+   const result=await env.TRAININGS.prepare("INSERT INTO public_trainings (id,signature,day,time,data) SELECT ?,?,?,?,json_object('owner',?,'record',json(?)) WHERE EXISTS(SELECT 1 FROM public_trainings WHERE id=?) OR ((SELECT COUNT(*) FROM public_trainings WHERE (substr(id,1,7)='friend:')=? AND json_extract(data,'$.deleted') IS NULL)<500 AND (SELECT COUNT(*) FROM public_trainings WHERE (substr(id,1,7)='friend:')=?)<1500) ON CONFLICT(id) DO UPDATE SET signature=excluded.signature,day=excluded.day,time=excluded.time,data=json_object('owner',COALESCE(json_extract(public_trainings.data,'$.owner'),'admin'),'record',json(?)) WHERE json_extract(public_trainings.data,'$.deleted') IS NULL AND (?=1 OR json_extract(public_trainings.data,'$.owner')=?) RETURNING data").bind(storageId,signature,event.date,event.time,auth.owner,JSON.stringify(event),storageId,+match,+match,JSON.stringify(event),+(auth.role==='admin'),auth.owner).first();
+   if(!result)return err('permission_or_capacity',403);
+   return reply({confirmed:true,action:'upsert',id:event.id,[match?'match':'training']:JSON.parse(result.data).record},200,origin);
  }catch(e){if(String(e?.message).includes('UNIQUE constraint failed'))return err('duplicate',409);return err('storage',503);}
 }};
 

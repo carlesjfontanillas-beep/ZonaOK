@@ -51,8 +51,37 @@ test('friendlies and training are publicly readable and stay in separate lists',
  assert.equal((await post(env,{action:'upsert',training:row})).status,200);
  const res=await postMatch(match);
  assert.equal(res.status,200);assert.deepEqual((await res.json()).match,match);
- assert.deepEqual(await (await readMatches()).json(),{schema:'zonaok-amistosos-v1',rows:[match]});
+ assert.deepEqual(await (await readMatches()).json(),{schema:'zonaok-amistosos-v1',rows:[match],removed:[]});
  assert.deepEqual((await (await get(env)).json()).rows,[row]);
  assert.equal((await postMatch(match)).status,200);
  assert.equal((await postMatch({...match,id:'different-match-01'})).status,409);
+});
+test('a creator can change and remove their own record only; admin can remove any public record',async()=>{
+ const env=setup();
+ const creator=(await (await post(env,{action:'invite'})).json()).token;
+ const other=(await (await post(env,{action:'invite'})).json()).token;
+ assert.ok(creator&&other&&creator!==other);
+ assert.equal((await post(env,{action:'invite'},creator)).status,403);
+ assert.equal((await post(env,{action:'upsert',training:row},creator)).status,200);
+ assert.equal((await post(env,{action:'upsert',training:{...row,time:'19:01'}},other)).status,403);
+ assert.equal((await post(env,{action:'remove',id:row.id},other)).status,403);
+ assert.equal((await post(env,{action:'upsert',training:{...row,time:'18:30'}},creator)).status,200);
+ const list=await (await get(env)).json();
+ assert.deepEqual(list.rows,[{...row,time:'18:30'}]);assert.ok(!JSON.stringify(list).includes('owner'));
+ assert.deepEqual((await (await post(env,{action:'mine'},creator)).json()).trainingIds,[row.id]);
+ assert.deepEqual((await (await post(env,{action:'mine'},other)).json()).trainingIds,[]);
+ assert.equal((await post(env,{action:'remove',id:row.id},credentials)).status,200);
+ assert.deepEqual((await (await get(env)).json()).removed,[row.id]);
+ assert.equal((await post(env,{action:'upsert',training:row},creator)).status,403);
+});
+test('public deletion uses the kind namespace and creator proof',async()=>{
+ const env=setup(), creator=(await (await post(env,{action:'invite'})).json()).token;
+ const path='https://test.invalid/v1/friendlies';
+ const match={id:row.id,category:'Aleví',home:{name:'Local A',category:'Aleví',scope:'HC'},away:{name:'Visitant B',category:'Infantil',scope:'HC'},venue:'Pista sintètica',date:'2026-12-22',time:'18:00',homeScore:null,awayScore:null};
+ const send=body=>worker.fetch(new Request(path,{method:'POST',headers:{origin,authorization:'Bearer '+creator,'content-type':'application/json'},body:JSON.stringify(body)}),env);
+ assert.equal((await post(env,{action:'upsert',training:row})).status,200);
+ assert.equal((await send({action:'upsert',match})).status,200);
+ assert.equal((await send({action:'remove',id:row.id})).status,200);
+ assert.deepEqual((await (await get(env)).json()).rows,[row]);
+ assert.deepEqual((await (await worker.fetch(new Request(path),env)).json()).removed,[row.id]);
 });

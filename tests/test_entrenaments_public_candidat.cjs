@@ -21,7 +21,7 @@ test('public form waits, keeps failed form open, and never writes a local privat
  for(const scenario of [{pub:true,ok:true,closed:1,writes:0},{pub:true,ok:false,closed:0,writes:0},{pub:false,ok:true,closed:1,writes:1}]){
    const form={}, status={}, save={}, homeStatus={}; let writes=0,closes=0,publishes=0;
    vm.runInNewContext(handler,{form,status,save,homeStatus,shared:false,visibility:{isPublic:scenario.pub},token:1,openingId:1,
-     draftId:id, publicTrainings:[], uploadedTrainings:[], legacyTrainings:[], trainingRevision:0, trainingWriteKey:'scoped',
+     draftId:id, publicTrainings:[], uploadedTrainings:[], legacyTrainings:[], trainingRevision:0, editorState:{training:new Set()}, trainingWriteKey:'scoped',
      root:{fetch(){},localStorage:{getItem:()=>key}},readTrainings:()=>({rows:[]}),writeTrainings:()=>{writes++;},
      cleanTraining:()=>row,type:{value:row.type},date:{value:row.date},time:{value:row.time},allDay:{checked:false},
      venue:{by:new Map()},category:{by:new Map()},withoutDuplicates:(a,b)=>a.concat(b),trainingKey:r=>r.id,paint(){},d:{open:true,close(){closes++;}},
