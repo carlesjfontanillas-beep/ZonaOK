@@ -3,10 +3,54 @@ import {error,uuid} from './engine.mjs';
 export const keeperFixtures=Object.freeze({
   'HC|4789|152574':{scores:[4,2],roster:{home:['70071','66705']}}
 });
-export function keeperFixture(id) {
-  const match=Object.hasOwn(keeperFixtures,id)?keeperFixtures[id]:null;
-  if(!match) throw error(404,'unknown_match');
-  return match;
+const matchKey=/^(HC|HE|WS)\|[0-9]{1,12}\|[0-9]{1,12}$/;
+const playerId=/^[A-Za-z0-9][A-Za-z0-9_-]{0,80}$/;
+let cache,reading;
+function valid(config){
+  if(!config||!Array.isArray(config.scores)||config.scores.length!==2||
+     !config.scores.every(n=>Number.isSafeInteger(n)&&n>=0&&n<=99)||
+     !config.roster||Array.isArray(config.roster))return false;
+  const keys=Object.keys(config.roster);
+  return keys.length>0&&keys.every(side=>['home','away'].includes(side)&&
+    Array.isArray(config.roster[side])&&config.roster[side].length>=2&&config.roster[side].length<=8&&
+    config.roster[side].every(id=>typeof id==='string'&&playerId.test(id))&&
+    new Set(config.roster[side]).size===config.roster[side].length)&&
+    !(config.roster.home??[]).some(id=>(config.roster.away??[]).includes(id));
+}
+async function catalogue(env){
+  if(env.KEEPER_CATALOG_ENABLED!=='yes')return keeperFixtures;
+  if(cache&&Date.now()-cache.at<60000)return cache.matches;
+  if(reading)return reading;
+  reading=(async()=>{
+    try{
+      const r=await fetch('https://carlesjfontanillas-beep.github.io/ZonaOK/zonaok-porters-editables.json',
+        {redirect:'error',headers:{'Cache-Control':'no-cache'},signal:AbortSignal.timeout(6000)});
+      if(!r.ok)throw error(503,'catalog_unavailable');
+      const body=await r.text();
+      if(body.length>2000000)throw error(503,'catalog_unavailable');
+      const data=JSON.parse(body);
+      if(data?.schema!=='zonaok-editable-keepers-v1'||!data.matches||Array.isArray(data.matches))
+        throw error(503,'catalog_unavailable');
+      cache={at:Date.now(),matches:data.matches};
+      return cache.matches;
+    }finally{reading=null;}
+  })();
+  return reading;
+}
+export async function keeperFixture(id,env){
+  if(!matchKey.test(id))throw error(404,'unknown_match');
+  const matches=await catalogue(env), config=Object.hasOwn(matches,id)?matches[id]:null;
+  if(!valid(config))throw error(404,'unknown_match');
+  return config;
+}
+export function legacyState(state,id,config){
+  // Preserve the pilot's existing notes. Newly written notes always carry a roster signature.
+  if(!state||state.signature)return state;
+  if(id==='HC|4789|152574'&&keeperSignature(config)===keeperSignature(keeperFixtures[id]))return state;
+  return {...state,notes:{},signature:'legacy-invalid'};
+}
+export function keeperSignature(match){
+  return JSON.stringify([match.scores,...['home','away'].map(side=>[...(match.roster[side]??[])].sort())]);
 }
 const sides=['home','away'];
 const has=(x,k)=>x&&typeof x==='object'&&Object.hasOwn(x,k);
@@ -34,9 +78,9 @@ export function keeperIntent(data,match) {
   return {requestId:data.requestId,revision:data.revision,sides:notes};
 }
 export function keeperView(state,match){
-  return {scores:match.scores,sides:Object.keys(match.roster),revision:state?.revision??0,notes:state?.notes??{}};
+  return {scores:match.scores,sides:Object.keys(match.roster),revision:state?.revision??0,notes:(!state?.signature||state.signature===keeperSignature(match))?(state?.notes??{}):{}};
 }
-export function keeperChange(state,intent,actor,network,now) {
+export function keeperChange(state,intent,actor,network,now,config) {
   const writes=(state?.writes??[]).filter(x=>x.at>now-86400000);
   const old=writes.find(x=>x.id===intent.requestId);
   if(old){
@@ -47,6 +91,8 @@ export function keeperChange(state,intent,actor,network,now) {
   if(writes.length>=180||writes.filter(x=>x.at>now-60000).length>=12||
      writes.filter(x=>x.net===network&&x.at>now-60000).length>=5)
     throw error(429,'limit');
-  return {revision:intent.revision+1,notes:{...state?.notes,...intent.sides},
+  const signature=keeperSignature(config);
+  const previous=!state?.signature||state.signature===signature?state?.notes:{};
+  return {revision:intent.revision+1,signature,notes:{...previous,...intent.sides},
     writes:[...writes,{id:intent.requestId,actor,net:network,at:now,payload:JSON.stringify(intent)}]};
 }
