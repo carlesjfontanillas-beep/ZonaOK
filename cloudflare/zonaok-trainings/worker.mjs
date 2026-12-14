@@ -1,5 +1,6 @@
 const origins=new Set(['https://carlesjfontanillas-beep.github.io','https://zonaok.github.io']);
-const schema='zonaok-entrenaments-v1', route='/v1/trainings';
+const trainingsSchema='zonaok-entrenaments-v1';
+const friendlySchema='zonaok-amistosos-v1';
 const types=new Set(['Club o equip','Selecció catalana','Selecció espanyola','Selecció territorial','Tecnificació','Altres entrenaments']);
 const cats=new Set(['','Prebenjamí','Benjamí','Aleví','Infantil','Juvenil','Júnior','MiniFem','FEM 13','FEM 15','FEM 17','FEM 19','Veterans','Sènior']);
 const keyRe=/^[A-Za-z0-9_-]{43}$/;
@@ -20,6 +21,22 @@ function training(input){
  if(allDay!==undefined&&typeof allDay!=='boolean')return null;
  if(typeof venue!=='string'||venue.length>160||/[<>\p{Cc}\p{Cf}]/u.test(venue)||!normalize(venue))return null;
  return {id,type,date,time,venue:venue.trim(),category,...(allDay===true?{allDay:true}:{})};
+}
+function friendly(input){
+ if(!input||typeof input!=='object'||Array.isArray(input))return null;
+ const {id,category,home,away,venue,date,time,homeScore,awayScore}=input;
+ if(Object.keys(input).some(k=>!['id','category','home','away','venue','date','time','homeScore','awayScore'].includes(k)))return null;
+ const label=(value,length,optional=false)=>typeof value==='string'&&value.length<=length&&!/[<>\p{Cc}\p{Cf}]/u.test(value)&&(optional||!!normalize(value));
+ const side=t=>t&&typeof t==='object'&&!Array.isArray(t)&&Object.keys(t).length===3&&['HC','HE','WS'].includes(t.scope)&&label(t.name,120)&&label(t.category,100);
+ const tkey=t=>[t.scope,normalize(t.category),normalize(t.name)].join('|');
+ if(typeof id!=='string'||!idRe.test(id)||!label(category,100)||!side(home)||!side(away)||tkey(home)===tkey(away)||!label(venue,160,true))return null;
+ if(typeof date!=='string'||!/^20\d\d-\d\d-\d\d$/.test(date)||typeof time!=='string'||!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(time))return null;
+ const d=new Date(date+'T12:00:00Z');
+ if(!Number.isFinite(+d)||d.toISOString().slice(0,10)!==date)return null;
+ if(!(homeScore===null&&awayScore===null)&&![homeScore,awayScore].every(s=>Number.isInteger(s)&&s>=0&&s<=99))return null;
+ if(homeScore!==null&&date+' '+time>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid',dateStyle:'short',timeStyle:'short',hourCycle:'h23'}).format(new Date()))return null;
+ return {id,category,home:{name:home.name,category:home.category,scope:home.scope},
+   away:{name:away.name,category:away.category,scope:away.scope},venue,date,time,homeScore,awayScore};
 }
 async function authenticate(req,env){
  const secret=env.TRAINING_PUBLISH_KEY;
@@ -43,7 +60,9 @@ async function body(req){
 export default {async fetch(req,env){
  const origin=req.headers.get('origin')||'', url=new URL(req.url);
  const err=(error,status)=>reply({error},status,origin);
- if(url.pathname!==route||url.search)return err('not_found',404);
+ const match=url.pathname==='/v1/friendlies';
+ if((!match&&url.pathname!=='/v1/trainings')||url.search)return err('not_found',404);
+ const schema=match?friendlySchema:trainingsSchema;
  if(req.method==='OPTIONS')return origins.has(origin)?new Response(null,{status:204,headers:headersFor(origin)}):err('origin',403);
  if(req.method==='POST'&&!origins.has(origin))return err('origin',403);
  if(!['GET','POST'].includes(req.method))return err('method',405);
@@ -51,7 +70,7 @@ export default {async fetch(req,env){
  if(!env.TRAININGS)return err('storage',503);
  try{
    if(req.method==='GET'){
-     const {results}=await env.TRAININGS.prepare('SELECT data FROM public_trainings ORDER BY day,time,id LIMIT 500').all();
+     const {results}=await env.TRAININGS.prepare("SELECT data FROM public_trainings WHERE (substr(id,1,7)='friend:')=? ORDER BY day,time,id LIMIT 500").bind(+match).all();
      return reply({schema,rows:results.map(r=>JSON.parse(r.data))},200,origin);
    }
    if((req.headers.get('content-type')||'').split(';')[0]!=='application/json')return err('content_type',415);
@@ -59,12 +78,15 @@ export default {async fetch(req,env){
    if(!payload||typeof payload!=='object'||Array.isArray(payload))return err('payload',400);
    if(payload.action==='verify'&&Object.keys(payload).length===1)return reply({confirmed:true,action:'verify'},200,origin);
    if(payload.action!=='upsert'||Object.keys(payload).length!==2)return err('action',400);
-   const event=training(payload.training);
-   if(!event)return err('training',422);
-   const signature=[event.type,event.date,event.time,normalize(event.venue),normalize(event.category)].join('|');
-   const data=JSON.stringify(event);
-   const result=await env.TRAININGS.prepare('INSERT INTO public_trainings (id,signature,day,time,data) SELECT ?,?,?,?,? WHERE EXISTS(SELECT 1 FROM public_trainings WHERE id=?) OR (SELECT COUNT(*) FROM public_trainings)<500 ON CONFLICT(id) DO UPDATE SET signature=excluded.signature,day=excluded.day,time=excluded.time,data=excluded.data RETURNING data').bind(event.id,signature,event.date,event.time,data,event.id).first();
+   const event=match?friendly(payload.match):training(payload.training);
+   if(!event)return err(match?'friendly':'training',422);
+   const sideKey=t=>[t.scope,normalize(t.category),normalize(t.name)].join('|');
+   const signature=match?['friend:',sideKey(event.home),sideKey(event.away),event.date,event.time,normalize(event.category)].join('|'):
+     [event.type,event.date,event.time,normalize(event.venue),normalize(event.category)].join('|');
+   const data=JSON.stringify(event), storageId=(match?'friend:':'')+event.id;
+   const result=await env.TRAININGS.prepare("INSERT INTO public_trainings (id,signature,day,time,data) SELECT ?,?,?,?,? WHERE EXISTS(SELECT 1 FROM public_trainings WHERE id=?) OR (SELECT COUNT(*) FROM public_trainings WHERE (substr(id,1,7)='friend:')=?)<500 ON CONFLICT(id) DO UPDATE SET signature=excluded.signature,day=excluded.day,time=excluded.time,data=excluded.data RETURNING data").bind(storageId,signature,event.date,event.time,data,storageId,+match).first();
    if(!result)return err('capacity',409);
-   return reply({confirmed:true,action:'upsert',id:event.id,training:JSON.parse(result.data)},200,origin);
+   return reply({confirmed:true,action:'upsert',id:event.id,[match?'match':'training']:JSON.parse(result.data)},200,origin);
  }catch(e){if(String(e?.message).includes('UNIQUE constraint failed'))return err('duplicate',409);return err('storage',503);}
 }};
+

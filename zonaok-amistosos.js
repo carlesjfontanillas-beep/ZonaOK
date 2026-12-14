@@ -85,7 +85,23 @@ const encodeTraining=rows=>JSON.stringify({schema:TRAIN_SCHEMA,rows:rows.map(cle
 const trainingKey=r=>[r.type,r.date,r.time,norm(r.venue),norm(r.category)].join('|');
 const trainingWriteUrl='https://zonaok-trainings.carles-j-fontanillas.workers.dev/v1/trainings';
 const trainingWriteKey='zonaok.training.publisher.v1';
+const friendlyWriteUrl=trainingWriteUrl.replace(/\/trainings$/,'/friendlies');
 const trainingKeyPattern=/^[A-Za-z0-9_-]{43}$/;
+async function savePublicFriendly(fetcher,key,row){
+ if(!trainingKeyPattern.test(key||''))throw Error('Activa un cop el permís de publicació de ZonaOK en aquest dispositiu.');
+ const expected=publicationMatch(row,false);
+ const res=await fetcher(friendlyWriteUrl,{method:'POST',credentials:'omit',cache:'no-store',redirect:'error',
+   headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json'},
+   body:JSON.stringify({action:'upsert',match:expected})});
+ if(res.status===401||res.status===403)throw Error('El permís per publicar no és vàlid en aquest dispositiu.');
+ if(res.status===409)throw Error('Aquest amistós ja consta a l’agenda o el registre és ple.');
+ if(!res.ok)throw Error('No s’ha confirmat la publicació. El formulari continua obert.');
+ const p=await res.json(), confirmed=publicationMatch(p?.match,false);
+ if(p?.action!=='upsert'||p.confirmed!==true||p.id!==expected.id||
+    JSON.stringify(confirmed)!==JSON.stringify(expected))
+   throw Error('El servidor no ha confirmat aquest amistós.');
+ return confirmed;
+}
 async function savePublicTraining(fetcher,key,row){
  if(!trainingKeyPattern.test(key||''))throw Error('Aquest dispositiu encara no té activada la publicació d’entrenaments.');
  const expected=cleanTraining(row);
@@ -185,12 +201,13 @@ function trainingCalendar(r,now=new Date()){
  const encoder=new TextEncoder();
  return lines.map(line=>{let out='',bytes=0;for(const c of line){const n=encoder.encode(c).length;if(bytes+n>75){out+='\r\n ';bytes=1;}out+=c;bytes+=n;}return out;}).join('\r\n')+'\r\n';
 }
-if(typeof module!=='undefined'&&module.exports){module.exports={cleanRow,decode,encode,mergeRows,inPeriod,catalogFrom,categoryFamily,teamKey,scoresOnDevice,publicationMatch,isDay,localNow,cleanTraining,decodeTraining,encodeTraining,trainingKey,withoutDuplicates,TRAIN_TYPES,trainingCalendar,savePublicTraining};return;}
+if(typeof module!=='undefined'&&module.exports){module.exports={cleanRow,decode,encode,mergeRows,inPeriod,catalogFrom,categoryFamily,teamKey,scoresOnDevice,publicationMatch,isDay,localNow,cleanTraining,decodeTraining,encodeTraining,trainingKey,withoutDuplicates,TRAIN_TYPES,trainingCalendar,savePublicTraining,savePublicFriendly};return;}
 const document=root.document;
 const make=(tag,cls,label)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(label!=null)e.textContent=label;return e;};
 const button=(label,cls='')=>{const b=make('button',cls,label);b.type='button';return b;};
 let week,resultsView,homeHost,homeStatus,dialog,openingId=0,catalog,catalogLoad,publicRows=[],publicTrainings=[],publicRead=null,homeCount,saveICS;
 let trainingRevision=0, uploadedTrainings=[], legacyTrainings=[];
+let friendlyRevision=0, uploadedFriendlies=[], legacyFriendlies=[];
 const PUBLIC='zonaok-amistosos-publics.json';
 const canManage=()=>root.ZonaOKAdminDevice?.allowed()===true;
 const attached=new Map();
@@ -317,11 +334,14 @@ async function refreshPublic(){
  if(publicRead)return publicRead;
  async function fetchRows(path,decodeRows){const response=await root.fetch(path,{cache:'no-cache'});if(!response.ok)throw Error('Catàleg no disponible');return decodeRows(await response.text()).map(r=>({...r,visibility:'public'}));}
  publicRead=(async()=>{try{
-   const revision=trainingRevision;
+   const revision=trainingRevision,fRevision=friendlyRevision;
    const results=await Promise.allSettled([fetchRows(PUBLIC,decode),
      homeHost?fetchRows(TRAIN_PUBLIC,decodeTraining):Promise.resolve([]),
-     homeHost?fetchRows(trainingWriteUrl,decodeTraining):Promise.resolve([])]);
-   if(results[0].status==='fulfilled')publicRows=results[0].value;
+     homeHost?fetchRows(trainingWriteUrl,decodeTraining):Promise.resolve([]),
+     fetchRows(friendlyWriteUrl,decode)]);
+   if(results[0].status==='fulfilled')legacyFriendlies=results[0].value;
+   if(results[3].status==='fulfilled'&&fRevision===friendlyRevision)uploadedFriendlies=results[3].value;
+   publicRows=withoutDuplicates(uploadedFriendlies,legacyFriendlies,fixtureKey);
    if(results[1].status==='fulfilled')legacyTrainings=results[1].value;
    if(results[2].status==='fulfilled'&&revision===trainingRevision)uploadedTrainings=results[2].value;
    publicTrainings=withoutDuplicates(uploadedTrainings,legacyTrainings,trainingKey);
@@ -627,21 +647,39 @@ async function openEditor(record=null,draft=false){
    }
    status.textContent='';
    form.append(cat.box,home.box,away.box,venue.box,clockLine,visibility.box);
-   form.append(make('p','zok-friendly-note','El marcador és opcional. Afegeix-lo quan s’hagi jugat.'),scoreLine,stats.box,status,actions);
-   form.onsubmit=(event)=>{
+   form.append(make('p','zok-friendly-note','El marcador és opcional. En publicar, el detall individual de gols queda només en aquest dispositiu.'),scoreLine,stats.box,status,actions);
+   form.onsubmit=async(event)=>{
      event.preventDefault();
+     if(save.disabled)return;
+     save.disabled=true;
      try{
        const state=read();if(state.error)throw Error(state.error);
        const row=cleanRow({id:draftId||(draftId=root.crypto.randomUUID()),category:cat.by.get(cat.value)?.label,home:home.by.get(home.value)?.team,away:away.by.get(away.value)?.team,venue:venue.by.get(venue.value)?.venue||'',date:date.value,time:time.value,homeScore:scoreH.select.value===''?null:Number(scoreH.select.value),awayScore:scoreA.select.value===''?null:Number(scoreA.select.value),playerStats:stats.collect()});
        if(row.homeScore!==null&&row.date+'T'+row.time>localNow())throw Error('Podràs afegir el marcador quan hagi passat l’hora del partit.');
        if(state.rows.some(r=>r.id!==row.id&&r.date===row.date&&r.time===row.time&&teamKey(r.home)===teamKey(row.home)&&teamKey(r.away)===teamKey(row.away)))throw Error('Aquest amistós ja està desat.');
-       write([...state.rows.filter(r=>r.id!==row.id),row]);
-       if(homeStatus)homeStatus.textContent=shared
-         ?'Canvis desats en aquest dispositiu. La versió pública no ha canviat.'
-         :visibility.isPublic?'Desat en aquest dispositiu. No s’ha publicat.':'Amistós desat en aquest dispositiu.';
-       if(draft&&root.location.hash.startsWith('#amistos='))root.history.replaceState(null,'',root.location.pathname+root.location.search);
-       d.close();
+       if(shared&&!visibility.isPublic)throw Error('Aquest amistós és públic. No s’ha convertit en privat.');
+       if(visibility.isPublic){
+         if(publicRows.some(r=>r.id!==row.id&&fixtureKey(r)===fixtureKey(row)))throw Error('Aquest amistós ja és públic.');
+         status.textContent='Publicant l’amistós a l’agenda compartida…';
+         const saved=await savePublicFriendly(root.fetch.bind(root),root.localStorage.getItem(trainingWriteKey),row);
+         friendlyRevision++;
+         uploadedFriendlies=[...uploadedFriendlies.filter(r=>r.id!==saved.id),{...saved,visibility:'public'}];
+         publicRows=withoutDuplicates(uploadedFriendlies,legacyFriendlies,fixtureKey);
+         let privateStatsLost=false;
+         if(row.playerStats)try{const current=read();if(current.error)throw Error(current.error);write([...current.rows.filter(r=>r.id!==row.id),row]);}catch{privateStatsLost=true;}
+         paint();
+         if(homeStatus)homeStatus.textContent=privateStatsLost?'Amistós publicat. No s’ha pogut desar el detall privat de gols.':
+           row.playerStats?'Amistós publicat. El detall de gols és privat en aquest dispositiu.':'Amistós publicat a l’agenda compartida.';
+       }else{
+         write([...state.rows.filter(r=>r.id!==row.id),row]);
+         if(homeStatus)homeStatus.textContent='Amistós privat desat en aquest dispositiu.';
+       }
+       if(token===openingId&&d.open){
+         if(draft&&root.location.hash.startsWith('#amistos='))root.history.replaceState(null,'',root.location.pathname+root.location.search);
+         d.close();
+       }
      }catch(error){status.textContent=error.message||'No s’ha pogut desar l’amistós.';}
+     finally{save.disabled=false;}
    };
    d.replaceChildren(titleBar(record&&!draft?'Edita l’amistós':'Afegeix un amistós'),form);
  }catch(error){if(token===openingId)status.textContent=error.message||'No s’ha pogut obrir el catàleg.';}
@@ -753,4 +791,5 @@ root.addEventListener('zonaok:federacio-canvi',paint);
 root.addEventListener('hashchange',maybeDraft);
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
 })(typeof window==='undefined'?null:window);
+
 
