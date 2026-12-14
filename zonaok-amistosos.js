@@ -286,28 +286,6 @@ function publication(row,action,status){
  const link=make('a','zok-friendly-publish-link','Obre GitHub per confirmar');link.href=url.href;
  status.replaceChildren(make('span','',action==='remove'?'L’entrada continua pública fins que enviïs la petició de retirada amb el compte administrador de GitHub. ':'Obre GitHub amb el compte administrador i prem «Submit new issue». L’amistós no serà públic fins que enviïs aquesta sol·licitud i es publiqui l’actualització. '),link);
 }
-function backup(){
- ++openingId;
- const d=ensureDialog(),status=make('p','zok-friendly-status');status.setAttribute('role','status');
- const download=button('Descarrega la còpia'),pick=make('input');pick.type='file';pick.accept='.json,application/json';
- const label=make('label','','Restaura una còpia');label.append(pick);
- download.onclick=()=>{
-   try{const state=read();if(state.error)throw Error(state.error);
-    const url=URL.createObjectURL(new Blob([encode(state.rows)],{type:'application/json'})),a=make('a');
-    a.href=url;a.download='zonaok-amistosos.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
-    status.textContent='Còpia preparada.';
-   }catch(error){status.textContent=error.message;}
- };
- pick.onchange=async()=>{
-   const file=pick.files?.[0];if(!file)return;
-   try{if(file.size>550000)throw Error('La còpia és massa gran.');
-     const incoming=decode(await file.text()),state=read();if(state.error)throw Error(state.error);
-     const merged=mergeRows(state.rows,incoming),n=merged.length-state.rows.length;write(merged);
-     status.textContent=n?'S’han afegit '+n+' amistosos de la còpia.':'No hi ha amistosos nous a la còpia.';
-   }catch(error){status.textContent=error.message||'No s’ha pogut restaurar la còpia.';}finally{pick.value='';}
- };
- d.replaceChildren(titleBar('Còpia dels amistosos'),make('p','zok-friendly-note','Desa el fitxer si vols conservar els partits en canviar de mòbil o esborrar les dades. Restaurar-lo no substitueix els partits que ja tens.'),download,label,status);if(!d.open)d.showModal();
-}
 function maybeDraft(){
  const hash=root.location.hash;if(!hash.startsWith('#amistos=')||hash.length>2400)return;
  try{const fields=JSON.parse(decodeURIComponent(hash.slice(9)));void openEditor(cleanRow({...fields,homeScore:null,awayScore:null}),true);}
@@ -317,9 +295,9 @@ function mount(){
  const controls=document.querySelector('#zok-friendly-controls');if(!controls){void refreshPublic();return;}
  homeHost=document.querySelector('#home-cards');homeCount=document.querySelector('#home-count');homeStatus=document.querySelector('#zok-friendly-feedback');
  const menu=make('details','zok-friendly-menu'),plus=make('summary','','+');plus.setAttribute('aria-label','Opcions d’amistosos');plus.title='Opcions d’amistosos';
- const actions=make('div','zok-friendly-menu-actions'),add=button('Afegeix partit'),copy=button('Còpia de seguretat');
- add.onclick=()=>{menu.open=false;void openEditor();};copy.onclick=()=>{menu.open=false;backup();};
- actions.append(add,copy);menu.append(plus,actions);controls.prepend(menu);
+ const actions=make('div','zok-friendly-menu-actions'),add=button('+ Afegir partit amistós');
+ add.onclick=()=>{menu.open=false;void openEditor();};
+ actions.append(add);menu.append(plus,actions);controls.prepend(menu);
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;plus.focus();}});
  document.addEventListener('click',e=>{if(menu.open&&!menu.contains(e.target))menu.open=false;});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)void refreshPublic();});
