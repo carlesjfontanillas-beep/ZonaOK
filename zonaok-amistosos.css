@@ -27,7 +27,10 @@
 .zok-friendly-dialog .zok-eq-options button:hover,.zok-friendly-dialog .zok-eq-options .zok-agenda-option-active{background:#285b7d}
 .zok-friendly-dialog .zok-eq-options button[aria-selected=true]{color:#ffcf77}
 .zok-friendly-dialog .zok-eq-options p{padding:4px 8px}
-.zok-friendly-clock input::-webkit-date-and-time-value{text-align:left}
+.zok-friendly-dialog .zok-friendly-clock input:is([type=date],[type=time]){position:relative;text-align:center;padding-block:0;line-height:normal;font-variant-numeric:tabular-nums}
+.zok-friendly-clock input::-webkit-date-and-time-value{text-align:center;width:100%;margin:0}
+.zok-friendly-clock input::-webkit-datetime-edit{display:flex;justify-content:center;align-items:center;padding:0;width:100%}
+.zok-friendly-clock input::-webkit-calendar-picker-indicator{position:absolute;inset-inline-end:7px;top:50%;transform:translateY(-50%);margin:0;padding:0}
 .zok-friendly-dialog label{font-size:12px;color:#d7eaf6}
 .zok-friendly-dialog input:not([type=file]),.zok-friendly-dialog select{display:block;width:100%;min-width:0;max-width:100%;min-height:44px;padding:4px 7px;border:1px solid #719cba;border-radius:8px;background:#153955;color:#ecf5ff;color-scheme:dark;font:inherit;font-size:16px}
 .zok-friendly-picker-help,.zok-friendly-note,.zok-friendly-status{font-size:12px;color:#c4dae9;margin:5px 0}
@@ -104,3 +107,19 @@ body main.app .zok-home-heading .zok-home-heading-side{
 .zok-training-main strong{font-size:13px;font-weight:900}
 .zok-training-main span{font-size:11px;overflow-wrap:anywhere}
 @media(max-width:350px){.zok-training-card{padding-inline:7px}.zok-training-top{gap:4px}.zok-training-badge{font-size:8px}}
+
+/* Detall opcional dels amistosos. */
+.zok-friendly-stat-editor,.zok-friendly-stats-summary{border:1px solid #719cba66;border-radius:9px;padding:8px 10px}
+.zok-friendly-stat-editor > summary,.zok-friendly-stats-summary > summary{cursor:pointer;font-size:13px;font-weight:800}
+.zok-friendly-card .zok-friendly-stats-summary{background:#102e48;color:#eaf5ff;margin:8px 0 0}
+.zok-friendly-stat-groups,.zok-friendly-stats-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:8px}
+.zok-friendly-stat-group{min-width:0;margin:0;display:grid;gap:4px;padding:5px;border:1px solid #719cba55;border-radius:8px;font-size:12px}
+.zok-friendly-stat-group legend{color:#ffd58a}
+.zok-friendly-stat-row{display:grid;grid-template-columns:minmax(0,1fr) 49px 32px;gap:3px;align-items:center;margin-bottom:4px}
+.zok-friendly-stat-row > button{padding:3px;min-height:44px}
+.zok-friendly-dialog .zok-friendly-stat-row > input{box-sizing:border-box}
+.zok-friendly-stats-list ul{margin:3px 0;padding-left:17px;font-size:12px}
+.zok-friendly-dialog .zok-friendly-stats-opt-in{display:flex;gap:7px;align-items:center}
+.zok-friendly-dialog .zok-friendly-stats-opt-in[hidden]{display:none}
+.zok-friendly-dialog .zok-friendly-stats-opt-in > input[type=checkbox]{flex:0 0 auto;width:17px;min-height:17px;height:17px;margin:0;accent-color:#fbc252}
+@media (max-width:460px){.zok-friendly-stat-groups{grid-template-columns:minmax(0,1fr)}}

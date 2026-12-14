@@ -54,6 +54,25 @@ def catalog(packets):
             v=r.get("venue") or r.get("rink") or r.get("pista") or ""
             if norm(v):venues.add(norm(v))
     return teams,venues,categories
+STAT_GROUPS = {"homeScorers": (0, 1), "awayScorers": (1, 1), "homeKeepers": (1, 0), "awayKeepers": (0, 0)}
+def player_stats(raw, scores):
+    if raw is None:return {}
+    if not isinstance(raw,dict):raise ValueError("Detall de gols invàlid")
+    clean={}
+    for key,(side,floor) in STAT_GROUPS.items():
+        values=raw.get(key,[])
+        if not isinstance(values,list) or len(values)>20:raise ValueError("Llista de gols invàlida")
+        seen=set();items=[];total=0
+        for item in values:
+            if not isinstance(item,dict):raise ValueError("Entrada de gols invàlida")
+            name=field(item.get("name"),80);goals=item.get("goals")
+            k=" ".join(unicodedata.normalize("NFC",name).lower().split())
+            if k in seen or type(goals) is not int or not floor<=goals<=99:raise ValueError("Nom repetit o gols invàlids")
+            seen.add(k);total+=goals;items.append({"name":name,"goals":goals})
+        if items:
+            if scores[side] is None or total>scores[side]:raise ValueError("El detall de gols no quadra amb el marcador")
+            clean[key]=items
+    return clean
 def parse_match(r, known):
     teams,venues,categories=known
     if not isinstance(r,dict):raise ValueError("Partit invàlid")
@@ -75,7 +94,10 @@ def parse_match(r, known):
         from datetime import datetime
         from zoneinfo import ZoneInfo
         if datetime.fromisoformat(day+"T"+kickoff).replace(tzinfo=ZoneInfo("Europe/Madrid"))>datetime.now(ZoneInfo("Europe/Madrid")):raise ValueError("El partit encara no s’ha jugat")
-    return {"id":rid,"date":day,"time":kickoff,"category":category,"home":home,"away":away,"venue":venue,"homeScore":hs,"awayScore":as_}
+    value={"id":rid,"date":day,"time":kickoff,"category":category,"home":home,"away":away,"venue":venue,"homeScore":hs,"awayScore":as_}
+    details=player_stats(r.get("playerStats"),(hs,as_))
+    if details:value["playerStats"]=details
+    return value
 def parse_training(r, known):
     _, venues, categories = known
     if not isinstance(r,dict):raise ValueError("Entrenament invàlid")

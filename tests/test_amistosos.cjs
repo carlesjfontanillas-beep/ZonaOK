@@ -44,3 +44,21 @@ test('les hores del dia es comparen en horari peninsular',()=>{
  assert.equal(localNow(new Date('2026-12-20T16:00:00Z')),'2026-12-20T17:00');
  assert.equal(localNow(new Date('2026-06-20T15:00:00Z')),'2026-06-20T17:00');
 });
+
+const {scoresOnDevice,publicationMatch}=require('../zonaok-amistosos.js');
+const detail={homeScorers:[{name:'Golejador Exemple',goals:2}],homeKeepers:[{name:'Porter Exemple A',goals:0},{name:'Porter Exemple B',goals:1}],awayKeepers:[{name:'Porter Exemple C',goals:2}]};
+test('desa el detall parcial i reparteix gols encaixats entre porters',()=>{
+ const r=cleanRow({...fixture,homeScore:3,awayScore:1,playerStats:detail});
+ assert.deepEqual(decode(encode([r]))[0].playerStats,detail);
+ assert.throws(()=>cleanRow({...fixture,playerStats:detail}),/marcador/);
+ assert.throws(()=>cleanRow({...r,awayScore:0}),/Porters locals/);
+ assert.throws(()=>cleanRow({...r,homeScore:1}),/Golejadors locals/);
+ assert.throws(()=>cleanRow({...r,playerStats:{homeKeepers:[{name:'Porter',goals:0},{name:'porter',goals:0}]}}),/repetit/);
+});
+test('el detall d’un amistós públic pot quedar només al dispositiu',()=>{
+ const r=cleanRow({...fixture,homeScore:3,awayScore:1,playerStats:detail});const pub=publicationMatch(r,false);
+ assert.equal(pub.playerStats,undefined);
+ assert.deepEqual(publicationMatch(r,true).playerStats,detail);
+ assert.equal(scoresOnDevice([pub],[r])[0].statsOnDevice,true);
+ assert.equal(scoresOnDevice([{...pub,homeScore:4}],[r])[0].playerStats,undefined);
+});

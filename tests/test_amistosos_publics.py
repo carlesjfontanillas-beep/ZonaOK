@@ -35,3 +35,13 @@ class PublicFriendlyTest(unittest.TestCase):
     def test_only_whitelisted_match_fields_reach_the_manifest(self):
         event=self.event({"action":"upsert","match":{**self.match,"notes":"not published","playerList":[123]}})
         self.assertEqual(apply(event,self.base,self.catalog)["rows"],[self.match])
+
+    def test_partial_goal_details_and_goalkeepers_use_opposing_score(self):
+        record={**self.match,"date":"2020-12-20","homeScore":2,"awayScore":1,
+                "playerStats":{"homeScorers":[{"name":"Jugador Prova","goals":1}],
+                               "homeKeepers":[{"name":"Porter Zero","goals":0},{"name":"Porter Un","goals":1}],
+                               "awayKeepers":[{"name":"Porter Dos","goals":2}]}}
+        e=self.event({"action":"upsert","match":record})
+        self.assertEqual(apply(e,self.base,self.catalog)["rows"],[record])
+        for bad in ({"awayScore":0},{"homeScore":1},{"homeScore":None,"awayScore":None}):
+            with self.assertRaises(ValueError):apply(self.event({"action":"upsert","match":{**record,**bad}}),self.base,self.catalog)
