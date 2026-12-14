@@ -137,7 +137,14 @@ CAPTURE=r"""({league,mode})=>{
    if(!cols.includes('number')||!cols.includes('goalkeeper'))continue;
    const binding=mode==='summary'?sideFor(tb):{side:null,method:'official'};
    bump(sideEvidence,binding.method);
+   let officialSide=null;
    for(const row of [...tb.rows].filter(r=>r!==h&&vis(r)&&[...r.cells].some(c=>c.tagName==='TD'))){
+     if(mode!=='summary'&&row.classList.contains('sidgad-acta-fila-equipo')){
+       const label=norm(text(row.cells[0]));
+       const declared=/^(local|home)$/.test(label)?'home':/^(visitant|visitante|visit|away|visitor)$/.test(label)?'away':null;
+       officialSide=declared&&teams[declared]&&norm(text(row.cells[1]))===norm(teams[declared])?declared:null;
+       continue;
+     }
      const cells=expand(row,c=>c);
      bump(shape,cols.length+':'+cells.length);
      if(cells.length!==cols.length||[...row.cells].some(c=>c.rowSpan!==1))continue;
@@ -166,14 +173,20 @@ CAPTURE=r"""({league,mode})=>{
        }).filter(Boolean);
        if(links.length!==1)continue;
        const {id,a}=links[0],last=text(a.querySelector('.sidgad-player-last')),first=text(a.querySelector('.sidgad-player-first'));
-       r.playerId=id;r.name=first&&last?first+' '+last:text(a);
+       r.playerId=id;r.name=first&&last?first+' '+last:text(a);if(first&&last)r.nameParts=[first,last];
        r.nameKeys=[...new Set([norm(r.name),norm(text(a)),norm(last+' '+first),norm(first+' '+last),norm(a.querySelector('.sidgad-player-first')?.textContent+' '+a.querySelector('.sidgad-player-last')?.textContent)].filter(x=>x&&!x.includes('undefined')))];
        r.side=binding.side;r.teamName=binding.side?teams[binding.side]:null;
        // Captain badge is structural evidence only until its P/C meaning is confirmed.
        r.captainBadge=!!row.querySelector('.sidgad-captain-badge');
        out.push(r);
      }else{
-       // Official acta has no IDs. Only match exact name cell + shirt number.
+       // This report layout has no player IDs. Require a verified team
+       // header before using the dedicated official-name cell.
+       if(officialSide){
+         r.side=officialSide;
+         if(row.cells.length===19&&integer(row.cells[1])===shirt&&/\p{L}/u.test(text(row.cells[5])))r.officialName=text(row.cells[5]);
+       }
+       // Keep legacy exact evidence for report layouts without side headers.
        r.nameKeys=[...new Set([...row.cells].flatMap(x=>[norm(text(x)),norm(x.textContent),norm([...x.childNodes].map(n=>n.textContent).join(' '))]).filter(x=>x&&/[a-z]/.test(x)))];
        out.push(r);
      }
@@ -203,10 +216,49 @@ def name_evidence(row,summary=False):
         if ":" not in value:forms.update(full_name_forms(value))
     return keys,forms
 
-def same_player_name(s,o):
-    if s.get("shirtNumber")!=o.get("shirtNumber"):return False
+def name_tokens(value):
+    raw="".join(c for c in unicodedata.normalize("NFKD",str(value or "").casefold()) if not unicodedata.combining(c))
+    if any(c.isdigit() for c in raw):return ()
+    return tuple(re.findall(r"[^\W\d_]+",raw,flags=re.UNICODE))
+
+def abbreviated_name(s,o):
+    parts=s.get("nameParts")
+    if not isinstance(parts,list) or len(parts)!=2:return False
+    first,last=(name_tokens(v) for v in parts)
+    short=name_tokens(s.get("name"));full=name_tokens(o.get("officialName"))
+    if not first or not last or first+last!=short or not 2<=len(short)<len(full)<=len(short)+2:return False
+    particles={"de","del","d","la","las","los","i","da","do","dos","van","von"}
+    if not any(len(t)>=2 and t not in particles for t in first):return False
+    if not any(len(t)>=2 and t not in particles and t not in first for t in last):return False
+    return all(full.count(t)>=short.count(t) for t in set(short))
+
+def exact_player_name(s,o):
     sk,sf=name_evidence(s,True);ok,of=name_evidence(o)
     return bool(sk&ok or sf&of)
+
+def same_player_name(s,o):
+    same_shirt=s.get("shirtNumber") is not None and s.get("shirtNumber")==o.get("shirtNumber")
+    side=o.get("side")
+    if side and side!=s.get("side"):return False
+    if same_shirt:
+        if o.get("officialName"):
+            if full_name_forms(o["officialName"])&full_name_forms(s.get("name")):return True
+            return bool(side and abbreviated_name(s,o))
+        return exact_player_name(s,o)
+    if not side:return False
+    # A changed dorsal requires a confirmed team and the complete name.
+    return bool(full_name_forms(o.get("officialName"))&full_name_forms(s.get("name")))
+
+def unique_player_pair(s,o,summary,official):
+    if sum(same_player_name(x,o) for x in summary)!=1:return False
+    if o.get("side") and o.get("officialName"):
+        # Never use the jersey to resolve an ambiguous abbreviated match.
+        if s.get("shirtNumber")!=o.get("shirtNumber") or not (full_name_forms(o["officialName"])&full_name_forms(s.get("name"))):
+            def plausible(a,b):
+                return bool(full_name_forms(a.get("name"))&full_name_forms(b.get("officialName"))) or abbreviated_name(a,b)
+            if sum(p.get("side")==o["side"] and plausible(s,p) for p in official)!=1:return False
+            if sum(p.get("side")==o["side"] and plausible(p,o) for p in summary)!=1:return False
+    return True
 
 def ingest_appearances(doc,league,match,summary,official,stamp):
     report={"summaryRows":len(summary),"officialRows":len(official),"sideResolved":0,"officialMatched":0,"captainsMarked":0,"conflicts":0,"stored":0}
@@ -234,9 +286,9 @@ def ingest_appearances(doc,league,match,summary,official,stamp):
         # Reject ambiguous matches in either direction.
         if len(matches)==1:
             o=matches[0]
-            reverse=[x for x in summary if same_player_name(x,o)]
-            if len(reverse)==1:
+            if unique_player_pair(r,o,summary,official):
                 report["officialMatched"]+=1
+                a["shirtNumber"]=o["shirtNumber"]
                 if "captain" in o:a["captain"]=o["captain"];report["captainsMarked"]+=int(o["captain"])
                 if o.get("rawFields"):raw["official"]=o["rawFields"]
                 for k in ("startingFive","playerCategory"):

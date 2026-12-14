@@ -68,3 +68,35 @@ class TestFullNames(unittest.TestCase):
         o=official("ANDRE RENE");o["stats"]["goals"]=2
         result=ingest_appearances(empty("41"),"1","2",[s],[o],"2026-12-01T10:00:00Z")
         self.assertEqual(result["conflicts"],1)
+
+
+class TestDorsalAsSupportingEvidence(unittest.TestCase):
+    def s(self,given="Anna",family="Serra",shirt=12,side="home",pid="123"):
+        r=summary(pid,given+" "+family,shirt,side)
+        r["nameParts"]=[given,family]
+        return r
+    def o(self,name="SERRA VILA, ANNA",shirt=12,side="home"):
+        return {**official(name,shirt),"officialName":name,"side":side}
+    def test_abbreviated_name_with_same_team_and_shirt(self):
+        self.assertTrue(same_player_name(self.s(),self.o()))
+        for candidate in (self.o("SERRA VILA, NÚRIA"),self.o(side="away"),self.o(shirt=13),self.o(side=None)):
+            self.assertFalse(same_player_name(self.s(),candidate))
+        self.assertFalse(same_player_name(self.s(given="A"),self.o("SERRA VILA, A")))
+    def test_new_shirt_requires_full_name_and_uses_report_shirt(self):
+        s=self.s(family="Serra Vila")
+        o=self.o(shirt=31)
+        self.assertTrue(same_player_name(s,o))
+        doc=empty("41")
+        result=ingest_appearances(doc,"1","2",[s],[o],"2026-12-01T10:00:00Z")
+        self.assertEqual(result["officialMatched"],1)
+        self.assertEqual(doc["matchAppearances"]["41|1|2|home|123"]["shirtNumber"],31)
+    def test_ambiguous_names_do_not_get_resolved_by_shirt(self):
+        cases=[([self.s()],[self.o(),self.o("SERRA FONT, ANNA",31)]),
+               ([self.s(),self.s(shirt=31,pid="124")],[self.o()])]
+        for ss,oo in cases:
+            result=ingest_appearances(empty("41"),"1","2",ss,oo,"2026-12-01T10:00:00Z")
+            self.assertEqual(result["officialMatched"],0)
+    def test_unrelated_name_cell_cannot_override_official_name(self):
+        o=self.o("PONS RIUS, JOANA")
+        o["nameKeys"].append("Anna Serra")
+        self.assertFalse(same_player_name(self.s(),o))

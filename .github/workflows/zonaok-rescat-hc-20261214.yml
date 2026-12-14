@@ -1,5 +1,8 @@
 name: ZonaOK - Correcció puntual HC 12 i 13 de desembre
 on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/zonaok-rescat-hc-20261214.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -44,35 +47,14 @@ jobs:
           rows=doc["matches"]
           def save_doc():
               C.write_text(json.dumps(doc,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-          if sys.argv[1]=="agenda":
-              from datetime import datetime, timezone
-              hits=[r for r in rows if (r.get("competition"),r.get("home"),r.get("away"))==("TARRAGONA PREBENJAMI PLATA","CLUB D'ESPORTS VENDRELL B","CAMBRILS CH")]
-              assert len(hits)==1
-              r=hits[0]
-              if (r.get("iso"),r.get("time"),r.get("homeScore"),r.get("awayScore"),r.get("status"))==("2026-12-12","15:00",None,None,"") and not r.get("actaUrl"):
-                  ts=datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00","Z")
-                  r.update(status="AJORNAT",lastAgendaAt=ts)
-                  r["agendaScheduleHold"]={"previousIso":"2026-12-12","previousTime":"15:00","source":"FECAPA","officialUrl":"https://www.hoqueipatins.fecapa.cat/?liga=4820&vista=calendar","reason":"official_slot_unassigned"}
-                  doc["updatedAt"]=ts
-                  save_doc()
-                  print("Vendrell B–Cambrils: ajornat, sense nova data.")
-              else:
-                  print("La fila ja ha canviat: es conserva.")
-              raise SystemExit(0)
-          
           from zonaok_jugadors_blocks import run_matches
           from zonaok_jugadors_incremental import candidates
           from zonaok_jugadors_auto import load,save,verify_master,enrich_names
           from zonaok_jugadors_total_master import link_memberships
           from zonaok_fecapa_unificat import write_compatibility,utc_now
           root=Path(".")
-          wanted={
-           "4775|146660":("2026-12-13","18:00","PATÍ VIC","CLUB PATÍ VOLTREGÀ",3,1),
-           "4775|146656":("2026-12-13","18:15","MARTINELIA MANLLEU","CP VILANOVA LA DAURADA",3,2),
-           "4775|146658":("2026-12-13","18:45","CLUB PATI TORRELLES","AMETLLER ORIGEN CP VILAFRANCA",0,1),
-          }
-          fields=("iso","time","home","away","homeScore","awayScore")
-          keys=["4811|155354","4791|159295","4781|154034","4782|150948","4786|152236","4789|152687"]
+          wanted={}
+          keys=["4811|155354","4791|159295","4781|154034","4782|150948","4786|152236"]
           working={}
           packet=Path("imports/jugadors-maintenance-state.json")
           state=json.loads(packet.read_text())
@@ -138,20 +120,12 @@ jobs:
           python -m py_compile "$RUNNER_TEMP/rescat_hc.py"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-      - name: Marcar el Vendrell B–Cambrils sense data
-        run: |
-          set -euo pipefail
-          python "$RUNNER_TEMP/rescat_hc.py" agenda
-          if git diff --quiet -- zonaok-tots-partits.json; then exit 0; fi
-          python scripts/zonaok_fecapa_unificat.py validate
-          git add -- zonaok-tots-partits.json
-          git commit -m 'ZonaOK: el Vendrell B–Cambrils queda sense data confirmada'
-          git push origin HEAD:main
       - name: Instal·lar lector oficial WebKit
         run: |
           python -m pip install 'playwright>=1.55,<2' 'jsonschema>=4.23,<5'
           python -m playwright install --with-deps webkit
-      - name: Revalidar només les nou actes afectades
+          python -m unittest discover -s tests -p test_jugadors_acta_names.py -v
+      - name: Revalidar només les cinc actes pendents
         run: |
           set -euo pipefail
           git pull --ff-only origin main
