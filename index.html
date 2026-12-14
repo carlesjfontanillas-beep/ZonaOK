@@ -2136,6 +2136,7 @@ window.ZonaOKStateTeamName=(function makeResolver(table,preferred,fixtures){
     if(prediction){actions.append(window.ZonaOKPrediction.button(r));actions.classList.add('zok-has-acta');}
     const calendar=el('button','zok-calendar-btn','▦ Calendari');calendar.type='button';calendar.title='Afegir al calendari';
     calendar.setAttribute('aria-label','Afegir al calendari: '+r.home+' contra '+r.away);calendar.addEventListener('click',()=>addCalendar(r));actions.append(calendar);const video=zokVideoLink(r);if(video)actions.append(video);
+    window.ZonaOKCommunity?.attach(actions,r);
     if(actions.childNodes.length)c.append(actions);
     return c;
   }
@@ -3768,9 +3769,10 @@ window.ZonaOKRefreshMatches=window.ZonaOKRefreshSources=async function(){
 })();
 </script>
 <script defer src="zonaok-gestos.js?v=20261125-relectura1"></script>
+  <script defer src="zonaok-community.js?v=20261214-stage1"></script>
   <script defer src="zonaok-live-incidents.js?v=20261211-ws2"></script>
   <script defer src="zonaok-amistosos.js?v=20261214-desa-zonaok1"></script>
-  <script defer src="zonaok-resultats-7dies.js?v=20261214-targetes1"></script>
+  <script defer src="zonaok-resultats-7dies.js?v=20261214-community-stage1"></script>
   <script defer src="zonaok-golejadors.js?v=20261128-incidencies2"></script>
 
   <script defer src="jugadors-nav.js?v=20261209-icones-directes4"></script>
