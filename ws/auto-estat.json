@@ -16,7 +16,7 @@
       "finalObservedAt": "2026-12-11T14:38:02.139843+00:00",
       "attempts": 2,
       "lastError": "Incomplete or unstable source",
-      "lastAttemptAt": "2026-12-15T11:46:05.524665+00:00"
+      "lastAttemptAt": "2026-12-15T14:28:52.735597+00:00"
     },
     "standings:342:": {
       "kind": "standings",
@@ -25,7 +25,7 @@
       "finalObservedAt": "2026-12-12T22:37:08.286263+00:00",
       "attempts": 2,
       "lastError": "Incomplete or unstable source",
-      "lastAttemptAt": "2026-12-15T11:46:22.800322+00:00"
+      "lastAttemptAt": "2026-12-15T14:29:09.569735+00:00"
     },
     "standings:351:": {
       "kind": "standings",
@@ -34,7 +34,7 @@
       "finalObservedAt": "2026-12-12T21:30:46.477437+00:00",
       "attempts": 2,
       "lastError": "Incomplete or unstable source",
-      "lastAttemptAt": "2026-12-15T11:46:39.983586+00:00"
+      "lastAttemptAt": "2026-12-15T14:29:26.488500+00:00"
     },
     "standings:352:": {
       "kind": "standings",
@@ -43,7 +43,7 @@
       "finalObservedAt": "2026-12-11T14:01:47.581002+00:00",
       "attempts": 2,
       "lastError": "Incomplete or unstable source",
-      "lastAttemptAt": "2026-12-15T11:46:57.198051+00:00"
+      "lastAttemptAt": "2026-12-15T14:29:43.419360+00:00"
     },
     "roster:339:1191": {
       "kind": "roster",
@@ -255,8 +255,8 @@
       "id": "1175:9335",
       "attempts": 1,
       "lastError": "Incomplete or unstable source",
-      "profileReaderRevision": "stats-overlay-v1",
-      "lastAttemptAt": "2026-12-15T11:47:14.774403+00:00"
+      "lastAttemptAt": "2026-12-15T11:47:14.774403+00:00",
+      "profileReaderRevision": "stats-overlay-v1"
     },
     "profile:339:1175:9721": {
       "kind": "profile",
@@ -1274,9 +1274,10 @@
       "kind": "profile",
       "league": "352",
       "id": "1216:9858",
-      "attempts": 0,
-      "lastError": "",
-      "profileReaderRevision": "stats-overlay-v1"
+      "attempts": 1,
+      "lastError": "Incomplete or unstable source",
+      "profileReaderRevision": "stats-overlay-v1",
+      "lastAttemptAt": "2026-12-15T14:30:00.530011+00:00"
     },
     "profile:352:1216:9859": {
       "kind": "profile",
@@ -2440,5 +2441,5 @@
     }
   },
   "initialized": true,
-  "lastBlockAt": "2026-12-15T11:45:47.492383+00:00"
+  "lastBlockAt": "2026-12-15T14:28:32.932847+00:00"
 }
