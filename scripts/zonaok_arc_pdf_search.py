@@ -36,7 +36,7 @@ def main():
     data=json.loads(Path('zonaok-circulars.json').read_text())
     content=data['sections']['calendari']['docs']
     docs=[r for r in content if r.get('season')=='2026-2027']+[{'url':TECH}]
-    if len(docs)!=18:
+    if len(docs)!=28:
         raise ValueError('Revisa les posicions dels PDF abans de generar l’índex.')
     events=data['sessions']+json.loads(Path('zonaok-arc-sessions.json').read_text())
     index={}
@@ -51,7 +51,7 @@ def main():
         for session in events:
             if session['url']!=url: continue
             y,m,d=map(int,session['date'].split('-'))
-            verified.extend([session['title'],session['category'],session['area'],session['place'],
+            verified.extend([session['title'], *session.get('categories',[session['category']]), session['area'],session['place'],
                              f'{d} {MONTHS[m-1]} {y}',session['start'],session.get('end','')])
         schedule=EXTRA.get(url.rsplit('/',1)[1],'')
         # Structured match metadata is added only after direct review of the PDFs.

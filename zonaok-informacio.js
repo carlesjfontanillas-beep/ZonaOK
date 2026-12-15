@@ -192,8 +192,8 @@
       const saved = localStorage.getItem(storageKey);
       if (zoneButtons.some((b) => b.dataset.arcZone === saved)) zone = saved;
     } catch {}
-    const selected = (zones, group) => (zone === 'all' || zones.includes(zone)) &&
-      (!category.value || category.value === group);
+    const selected = (zones, row) => (zone === 'all' || zones.includes(zone)) &&
+      (!category.value || (row.categories || [row.category]).includes(category.value));
     function drawDocuments(query, index = {}, unavailable = false) {
       const docs = listed.docs.filter(currentSeason).map((r) => {
         const label = normalize(r.label);
@@ -204,7 +204,7 @@
           : /\b(barcelona nord|barcelona sud|girona|lleida|tarragona)\b/.test(heading) ? [zoneOf(heading)]
           : ['territorial'];
         return {...r,zones};
-      }).filter((r) => selected(r.zones,r.category));
+      }).filter((r) => selected(r.zones,r));
       if (territorialPDF && ['all','nord','sud'].includes(zone) && category.value !== 'Altres') {
         docs.push({title:'Tecnificació ARC · Barcelona Nord i Sud',label:'Calendari de tecnificació ARC · Barcelona Nord i Sud',
           season:'2026-2027', zones:['nord','sud'], category:'Aleví, Infantil, FEM13 i FEM15',url:territorialPDF});
@@ -214,7 +214,7 @@
       for (const row of docs.sort(recentFirst)) {
         const meta = index[row.url] || {};
         const inside = normalize(meta.terms || '');
-        const title = normalize([row.label,row.category,row.season,row.zones.map(z=>zoneLabels[z]).join(' '),row.date].filter(Boolean).join(' '));
+        const title = normalize([row.label,(row.categories || [row.category]).join(' '),row.season,row.zones.map(z=>zoneLabels[z]).join(' '),row.date].filter(Boolean).join(' '));
         if (words.length && !words.every(w => title.includes(w) || inside.includes(w))) continue;
         const pdfMatch = words.some(w => !title.includes(w) && inside.includes(w));
         const detail = [row.zones.map((z)=>zoneLabels[z]).join(' i '),row.category !== 'Altres' ? row.category : '',
@@ -252,12 +252,12 @@
         if (focusDirection === change) requestAnimationFrame(() => b.focus());
       }
       content.append(controls);
-      const matching = rows.filter((r) => r.date.startsWith(month) && selected([zoneOf(r.area)],r.category));
+      const matching = rows.filter((r) => r.date.startsWith(month) && selected([zoneOf(r.area)],r));
       if (!matching.length) content.append(el('p','','No hi ha sessions confirmades al llistat per a aquest mes i filtres.'));
       for (const item of matching) {
         const interval = item.start + (item.end ? '–' + item.end : '');
         const title = item.title === 'Control de preselecció' ? item.category + ' · ' + item.title : item.title;
-        content.append(card(title,[interval,item.place,item.area].filter(Boolean).join(' · '),item.url,item.area === 'Catalunya' ? 'convocatoria' : 'tecnificacio',item.date));
+        content.append(card(title,[interval,item.place,item.area].filter(Boolean).join(' · '),item.url,item.area === 'Catalunya' || /^preselecció/i.test(item.title) ? 'convocatoria' : 'tecnificacio',item.date));
       }
     }
     function render(focusDirection) {
@@ -270,7 +270,7 @@
       if (!query) drawMonth(focusDirection);
       // Start with titles and catalogue metadata, then add public PDF keywords.
       drawDocuments(query);
-      if (!arcIndex) arcIndex = read('zonaok-arc-pdf-search.json').then((index) => index.docs);
+      if (!arcIndex) arcIndex = read('zonaok-arc-pdf-search.json?v=2').then((index) => index.docs);
       arcIndex.then(index => {
         if (id !== latestRender) return;
         content.querySelector('.zok-info-arc-docs')?.remove();
@@ -293,7 +293,7 @@
   (async () => {
     try {
       if (page === 'arc') {
-        const [catalog, extra] = await Promise.all([read('zonaok-circulars.json'),read('zonaok-arc-sessions.json')]);
+        const [catalog, extra] = await Promise.all([read('zonaok-circulars.json?v=arc-territoris1'),read('zonaok-arc-sessions.json?v=arc-territoris1')]);
         renderArc(catalog,extra);
       } else {
         const isRfep = page === 'rfep';
