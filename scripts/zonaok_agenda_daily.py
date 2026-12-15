@@ -211,7 +211,7 @@ def merge(doc,packet):
     if any(n>max(1,prior_counts[k]) for k,n in counts.items()):raise ValueError('new duplicate fixtures')
     rows.sort(key=lambda r:(r.get('iso',''),r.get('time',''),norm(r.get('competition')),norm(r.get('home'))))
     report={'schema':'zonaok-agenda-daily-report-v1','capturedAt':captured,'windowFrom':cut,'sourceRows':len(incoming),'catalogBefore':original_count,'catalogAfter':len(rows),'duplicateRepairs':duplicate_repairs,'duplicateReviews':duplicate_reviews,'duplicatesRemoved':sum(r['removed'] for r in duplicate_repairs),'scheduleChanges':changes,'recoveredResults':recovered,'newFixtures':new,'conflicts':conflicts,'scheduleChangeCount':len(changes),'recoveredResultCount':len(recovered),'newFixtureCount':len(new),'unresolvedCount':len(conflicts),'stateAcceptedCount':len(state_accepted),'stateAccepted':state_accepted,'stateLogoResolutions':logo_resolutions,'stateLogoFallbacks':logo_fallbacks,'yesterdayMissingResults':[key(r) for r in rows if r.get('iso')==(today-timedelta(days=1)).isoformat() and not score_tuple(r) and not EXCLUDED.search(clean(r.get('status')))]}
-    if packet.get('captureReport',{}).get('agendaFormat')=='cards':
+    if packet.get('captureReport',{}).get('agendaFormat') in ('cards','json'):
         report['agendaViews']=packet['captureReport']['agendaViews']
         report['unconfirmedCardScheduleChanges']=packet['captureReport'].get('unconfirmedCardScheduleChanges',0)
     if packet.get('captureReport',{}).get('nightlyCalendar') is not None:
@@ -323,7 +323,7 @@ async def recover_calendar_schedules(ctx,report,old,rows,*,today=None,full_audit
         else:result.append(corrected)
         if slot(a)!=slot(b) or (candidates and slot(base)!=slot(b)):
             report.setdefault('dailyCalendarCorrections',[]).append({'fixture':key(a),'officialSlot':slot(b),'proof':proof})
-    cards=report.get('agendaFormat')=='cards'
+    cards=report.get('agendaFormat') in ('cards','json')
     deferred=[]
     if full_audit or cards:
         targets=nightly_indices if full_audit else {i for i,*_ in unresolved}

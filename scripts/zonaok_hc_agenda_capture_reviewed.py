@@ -57,7 +57,7 @@ async def run(output, budget):
         browser,context=await chromium_context(pw)
         try:
             rows=await capture(context,report,doc['matches'])
-            if report.get('agendaFormat')!='cards':
+            if report.get('agendaFormat') not in ('cards','json'):
                 raise RuntimeError('No verified split FECAPA views')
             # Keep original Results evidence separate from the calendar-derived schedule rows.
             await recover_calendar_schedules(context,report,doc['matches'],rows,full_audit=True,deadline=time.monotonic()+budget)
