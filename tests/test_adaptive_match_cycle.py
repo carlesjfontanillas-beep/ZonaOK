@@ -104,6 +104,19 @@ class AdaptiveCycle(unittest.TestCase):
             with patch.object(cycle, "document", side_effect=[{"rows": results}, {"rows": live}]):
                 self.assertEqual(cycle.ws_postmatch_due(now), expected)
 
+    def test_ws_data_wakes_for_a_consolidated_final_until_its_table_is_refreshed(self):
+        now = local("2026-12-12", 20)
+        row = {"leagueId": "342", "matchId": "123", "status": "FINAL",
+               "homeScore": 4, "awayScore": 2, "scoreSource": "WSE",
+               "scoreUpdatedAt": now.isoformat()}
+        for captured, expected in [("2026-12-12T10:00:00+00:00", True), (now.isoformat(), False)]:
+            docs = {"ws/resultats.json": {"rows": [row]}, "ws/directe.json": {"rows": [row]},
+                    Path("ws/classificacions.json"): {"capturedByLeague": {"342": captured}},
+                    Path("ws/auto-estat.json"): {}}
+            with patch.object(cycle.Path, "is_file", return_value=True), \
+                    patch.object(cycle, "document", side_effect=docs.__getitem__):
+                self.assertEqual(cycle.ws_postmatch_due(now), expected)
+
     def test_ws_phase_uses_official_window(self):
         for active in (False, True):
             with patch.object(cycle, "ws_window", return_value=active):

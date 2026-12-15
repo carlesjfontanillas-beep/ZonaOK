@@ -10,6 +10,33 @@ def row(**kw):
             "status":"FINAL", **kw}
 
 class LivePublishTest(unittest.TestCase):
+    def test_isolated_publisher_keeps_full_catalog_with_existing_match_state(self):
+        from tempfile import TemporaryDirectory
+        import zonaok_actes_live_publish as publisher
+        from zonaok_hc_actes_lane import FEED
+
+        with TemporaryDirectory() as work:
+            base, capture, current = [Path(work) / label for label in ("b", "a", "c")]
+            original = row(leagueId="4781", matchId="123456")
+            states = {"matches": {"4781|123456": {"status": "verified"}}}
+            master = {"players": {"1": {}}, "memberships": {},
+                      "matchAppearances": {"41|4781|123456|home|1": {}}}
+            for location in (base, capture, current):
+                candidate = {**original, "actaState": "available",
+                    "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&partido=123456"}
+                publisher.write(location, publisher.CATALOG,
+                    {"season": "41", "matches": [candidate if location == capture else original]})
+                publisher.write(location, publisher.STATE, states)
+                publisher.write(location, publisher.MASTER, master)
+            before = (current / publisher.CATALOG).read_bytes()
+            from unittest.mock import patch
+            with patch("zonaok_jugadors_auto.verify_master"):
+                publisher.main(base, capture, current, isolated=True)
+            self.assertEqual((current / publisher.CATALOG).read_bytes(), before)
+            data = publisher.read(current, FEED)
+            self.assertEqual(len(data["fixtures"]), 1)
+            self.assertEqual(publisher.read(current, publisher.STATE), states)
+
     def test_unrelated_player_and_timestamp_updates(self):
         b={"players":{"1":{"lastSeenAt":"2026-11-28T11:00:00Z","nameVariants":["A"]}}}
         a={"players":{"1":{"lastSeenAt":"2026-11-28T12:00:00Z","nameVariants":["A","B"]},"2":{"name":"X"}}}

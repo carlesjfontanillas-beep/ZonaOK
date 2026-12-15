@@ -36,6 +36,11 @@ jobs:
             worldskate/bootstrap.py
             worldskate/push_production.py
             ws/agenda.json
+            ws/directe.json
+            ws/resultats.json
+            ws/classificacions.json
+            ws/auto-estat.json
+            worldskate/postmatch.py
             tests/test_adaptive_match_cycle.py
             zonaok-tots-partits.json
             esp/agenda.json

@@ -13,6 +13,7 @@ from capture import capture, OUT
 from consolidate_blocks import normalized, save_roster
 from consolidate import save
 from consolidate_finals import verified_final
+from postmatch import stale_tables, retry_available, timestamp
 
 LIMIT_ATTEMPTS = 2
 
@@ -22,12 +23,15 @@ TOPICS = {
     "actes": {"match-probe","match-detail","official-report"},
 }
 
+TOPICS["postpartit"] = TOPICS["actes"] | {"standings"}
+
 def scope_tasks(tasks, topic="all", league=None):
     if topic not in TOPICS or (league is not None and league not in LEAGUES):
         raise ValueError("Invalid WS recovery scope")
     kinds = TOPICS[topic]
     return [t for t in tasks if (kinds is None or t["kind"] in kinds)
-            and (league is None or t["league"] == league)]
+            and (league is None or t["league"] == league)
+            and (topic != "postpartit" or t["kind"] != "standings" or t.get("finalObservedAt"))]
 
 
 def read(name):
@@ -59,14 +63,19 @@ def discover():
     for league in LEAGUES:
         if not read("estadistiques").get("capturedByLeague",{}).get(league):
             add("stats",league)
-    final_keys = {(str(r["leagueId"]),str(r["matchId"])) for r in read("resultats")["rows"]}
+    results = read("resultats")
+    final_keys = {(str(r["leagueId"]),str(r["matchId"])) for r in results["rows"]}
     for r in read("agenda")["rows"] + [r for r in read("directe")["rows"] if r.get("status") == "FINAL" and r.get("scoreSource") == "WSE"]:
         league, mid = str(r.get("leagueId","")), str(r.get("matchId",""))
         if mid.isdigit() and (league,mid) not in final_keys and all(type(r.get(k)) is int for k in ("homeScore","awayScore")):
             add("match-probe",league,mid)
+    standings = read("classificacions")
+    outdated = stale_tables(results, standings)
     for league in LEAGUES:
-        if not read("classificacions").get("capturedByLeague",{}).get(league):
-            add("standings",league)
+        if league in outdated or not standings.get("capturedByLeague", {}).get(league):
+            add("standings", league)
+            if league in outdated:
+                tasks[-1]["finalObservedAt"] = outdated[league].isoformat()
     # Alternate unfinished match summaries and rosters to advance both datasets.
     def match_keys(name):
         return {(str(r["leagueId"]),str(r["matchId"])) for r in read(name)["rows"]}
@@ -117,7 +126,8 @@ def pending_tasks(state, tasks):
     pending = state.setdefault("pending", {})
     current = {}
     agenda = read("agenda")["rows"]
-    today = datetime.now(ZoneInfo("Europe/Madrid")).date().isoformat()
+    now = datetime.now(timezone.utc)
+    today = now.astimezone(ZoneInfo("Europe/Madrid")).date().isoformat()
     appearances = {}
     for row in read("estadistiques")["rows"]:
         ident = (str(row.get("leagueId","")),str(row.get("teamId",""))+":"+str(row.get("playerId","")))
@@ -133,6 +143,12 @@ def pending_tasks(state, tasks):
                         "lastError":old.get("lastError","")}
         if old.get("lastAttemptAt"):
             current[key]["lastAttemptAt"] = old["lastAttemptAt"]
+        evidence = task.get("finalObservedAt")
+        if evidence and retry_available(old, evidence, now):
+            if old.get("finalObservedAt") != evidence:
+                current[key].update(attempts=0, lastError="")
+            elif current[key]["attempts"] >= LIMIT_ATTEMPTS:
+                current[key]["attempts"] = LIMIT_ATTEMPTS - 1
         # Reopen failed tasks once when their actual reader changes.
         reader_files = {
             "match-probe": ("consolidate_finals.py", "capture.py", "lectors.py"),
@@ -204,12 +220,21 @@ def select_block(todo, pending, limit, priority=None):
                     key=lambda t: (t["attempts"], match_kinds[t["kind"]],
                                    t["league"], t["id"]))
     if urgent:
-        first = urgent[:limit]
+        # Reserve one slot for a table invalidated by an official final.
+        refresh = [t for t in todo if t.get("finalObservedAt")]
+        refresh.sort(key=lambda t: (t["attempts"], t["league"]))
+        first = urgent[:limit - 1] + refresh[:1] if refresh and limit > 1 else urgent[:limit]
         if len(first) == limit:
             return first
         chosen = {task_key(t["kind"], t["league"], t["id"]) for t in first}
         remaining = [t for t in todo if task_key(t["kind"], t["league"], t["id"]) not in chosen]
         return first + select_block(remaining, pending, limit - len(first), priority)
+    refresh = sorted((t for t in todo if t.get("finalObservedAt")),
+                     key=lambda t: (t["attempts"], t["league"]))
+    if refresh:
+        selected = refresh[:limit]
+        return selected + (select_block([t for t in todo if t not in selected], pending,
+                                        limit - len(selected), priority) if len(selected) < limit else [])
     preferred = [t for t in todo if t["league"] == priority]
     if preferred:
         # Finish eligible match-day work before using slots for other leagues.
@@ -298,6 +323,14 @@ def store_task(task):
             write("resultats",doc)
         return 1
     dest, rows, lid, captured = normalized(packet,kind)
+    if kind == "standings":
+        from bulk_refresh import ensure_complete
+        standings = read(dest)
+        previous = [r for r in standings["rows"] if str(r.get("leagueId")) == lid]
+        ensure_complete(kind, previous, rows)
+        evidence = timestamp(task.get("finalObservedAt"))
+        if evidence and timestamp(captured) < evidence:
+            raise ValueError("Standings capture predates the verified final")
     if kind == "roster":
         save_roster(rows,lid,captured)
     else:

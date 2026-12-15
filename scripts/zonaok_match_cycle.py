@@ -266,7 +266,7 @@ def ws_window(now):
 
 
 def ws_postmatch_due(now):
-    """Wake the data lane for verified recent WS finals not yet consolidated."""
+    """Wake WS recovery for new finals and tables not refreshed after them."""
     try:
         results = document("ws/resultats.json")["rows"]
         live = document("ws/directe.json")["rows"]
@@ -279,6 +279,15 @@ def ws_postmatch_due(now):
                     and identity(row)[1].isdigit() and identity(row) not in known
                     and at and timedelta(0) <= now - at <= timedelta(hours=6)):
                 return True
+        from sys import path as module_path
+        module_path.insert(0, "worldskate")
+        from postmatch import stale_tables, retry_available
+        tables = Path("ws/classificacions.json")
+        if tables.is_file():
+            queue = Path("ws/auto-estat.json")
+            pending = document(queue).get("pending", {}) if queue.is_file() else {}
+            return any(retry_available(pending.get(f"standings:{league}:", {}), at.isoformat(), now)
+                       for league, at in stale_tables({"rows": results}, document(tables), now).items())
     except LANE_ERRORS as error:
         print(f"::warning::WS Dades: finals no verificables: {error}", flush=True)
     return False

@@ -212,10 +212,10 @@ def main(base, captured, current, *, isolated=False):
     bm, am, cm = (d.get("matches", {}) for d in states)
     matches = dict(cm)
     for k in bm.keys() | am.keys():
-        old, new, latest = bm.get(k, MISSING), am.get(k, MISSING), cm.get(k, MISSING)
+        old, new, current_match = bm.get(k, MISSING), am.get(k, MISSING), cm.get(k, MISSING)
         if new == old:
             continue
-        matches[k] = merge_acta_snapshot(old, new, latest)
+        matches[k] = merge_acta_snapshot(old, new, current_match)
     state["matches"] = matches
     control = merge(*(read(root, CONTROL) for root in (base, captured, current)))
     verify_master(master)
