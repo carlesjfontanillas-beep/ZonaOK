@@ -103,9 +103,11 @@ body main.app .zok-home-heading .zok-home-heading-side{
  background:transparent;color:#12333d;font-size:20px;line-height:1;cursor:pointer
 }
 .zok-training-edit:hover,.zok-training-edit:focus-visible{background:#98d7cc}
-.zok-training-main{display:flex;align-items:baseline;gap:2px 9px;flex-wrap:wrap}
-.zok-training-main strong{font-size:13px;font-weight:900}
-.zok-training-main span{font-size:11px;overflow-wrap:anywhere}
+.zok-training-main{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px}
+.zok-training-info{display:flex;align-items:baseline;gap:2px 9px;flex-wrap:wrap;min-width:0;overflow-wrap:anywhere}
+.zok-training-info strong{font-size:13px;font-weight:900}
+.zok-training-info span{font-size:11px}
+.zok-training-duration{justify-self:end;padding:2px 6px;border:1px solid rgba(16,40,60,.23);border-radius:6px;background:rgba(255,255,255,.55);font-size:11px;font-weight:750;line-height:1.2;white-space:nowrap}
 @media(max-width:350px){.zok-training-card{padding-inline:7px}.zok-training-top{gap:4px}.zok-training-badge{font-size:8px}}
 
 /* Detall opcional dels amistosos. */
