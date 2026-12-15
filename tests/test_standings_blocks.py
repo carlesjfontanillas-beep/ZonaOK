@@ -23,4 +23,62 @@ class Blocks(unittest.TestCase):
         with patch('zonaok_live_finals.read_targets',return_value={'4784':{'JUVENIL OR 6'},'4786':None,'4774':None}) as read:
             self.assertEqual(select_live_targets(SimpleNamespace(include_yesterday=True,league_ids='4786,4784',limit=1)),{'4786':None})
             read.assert_called_once_with(include_yesterday=True)
+class SidgadDom(unittest.TestCase):
+    def read_groups(self, invalid=False, english=True):
+        import json, shutil, subprocess
+        from zonaok_classificacions_auto import JS_EXTRACT
+        if not shutil.which("node"):
+            self.skipTest("Node required to execute the real browser reader")
+        # Same shape as the official renderer: one phase, two group-labelled
+        # tables, a colspan=2 heading, and an optional bonus between PTS/PJ.
+        fixture = r"""
+const english = LANG;
+const invalid = INVALID;
+const names = english
+  ? [['PTS','Points'],['BON','Bonus points'],['GP','Games played'],['W','Games won'],
+     ['D','Games drawn'],['L','Games lost'],['GF','Goals for'],['GA','Goals against'],['GD','Goal difference']]
+  : [['PTS','Punts'],['BON','Punts de bonus'],['PJ','Partits jugats'],['PG','Partits guanyats'],
+     ['PE','Partits empatats'],['PP','Partits perduts'],['GF','Gols a favor'],['GC','Gols en contra'],['DIF','Diferència de gols']];
+const cell = (text, title='') => ({innerText: text, textContent: text,
+  getAttribute: name => name === 'title' ? title : null, querySelectorAll: () => [], querySelector: () => null});
+const title = cell('2ª CATALANA');
+const block = {querySelector: () => title};
+const table = (name, reverse, broken) => {
+ const th = cell(name);
+ const makeRow = (pos, team, id, nums) => ({
+   cells: [cell(pos), cell(team), ...nums.map(String).map(s => cell(s))],
+   attributes: [{name:'data-team-id',value:id}],querySelector: () => null
+ });
+ const rows = [
+   makeRow('1', reverse?'Equip C':'Vilanova', reverse?'3':'1', [20,1,broken?9:10,6,2,2,39,20,19]),
+   makeRow('2', reverse?'Equip D':'Claret', reverse?'4':'2', [19,0,10,6,1,3,38,21,17])
+ ];
+ return {closest: () => block, querySelector: () => th,
+   querySelectorAll: selector => selector === 'thead th' ? [th, ...names.map(args => cell(...args))] : rows};
+};
+const tables = [table('GRUP A', true, false),table('2ª CATALANA GRUP B', false, invalid)];
+globalThis.location = {href:'https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=clasificaciones'};
+globalThis.document = {querySelector:()=>tables[0], querySelectorAll: selector =>
+ selector === 'table.sidgad-clasif-tabla' ? tables : []};
+console.log(JSON.stringify((EXTRACT)()));
+"""
+        result = subprocess.run(["node", "-e", fixture.replace("INVALID",json.dumps(invalid))
+            .replace("LANG",json.dumps(english)).replace("EXTRACT", JS_EXTRACT)], check=True,
+            text=True,capture_output=True)
+        return json.loads(result.stdout)
+
+    def test_reads_each_group_and_translates_column_keys(self):
+        from zonaok_classificacions_auto import check_row
+        results = [self.read_groups(), self.read_groups(english=False)]
+        self.assertEqual(results[0], results[1])
+        self.assertEqual([g['name'] for g in results[0]['groups']],['2ª CATALANA GRUP A','2ª CATALANA GRUP B'])
+        row = results[0]["groups"][1]["rows"][0]
+        self.assertEqual((row["teamId"],row["points"],row["played"]),("1","20","10"))
+        check_row(row)
+
+    def test_rejects_inconsistent_group_without_discarding_other_groups(self):
+        result = self.read_groups(invalid=True)
+        self.assertEqual([g["name"] for g in result["groups"]],["2ª CATALANA GRUP A"])
+        self.assertIn("Vilanova",result["errors"][0])
+
 if __name__=='__main__':unittest.main()

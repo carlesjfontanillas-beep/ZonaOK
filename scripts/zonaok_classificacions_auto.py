@@ -98,6 +98,20 @@ JS_EXTRACT = r"""(mobile=false) => {
   }
   const special=['4858','4860'].includes(new URL(location.href).searchParams.get('liga'));
   const tablePairs=[];
+  const owned = new Set();
+  // SIDGAD may render several groups under a single phase heading.
+  // Read each table's own label before considering legacy adjacent headings.
+  for (const table of document.querySelectorAll('table.sidgad-clasif-tabla')) {
+    const block = table.closest('.sidgad-clasif-bloque');
+    if (!block) continue;
+    const heading = clean(block.querySelector('.sidgad-clasif-titulo')?.textContent);
+    const group = clean(table.querySelector('thead .sidgad-clasif-grupo')?.textContent);
+    const shortGroup = norm(group).match(/^(?:GRUP|GRUPO|GROUP) ([A-Z0-9]+)$/);
+    const name = shortGroup && heading && !norm(heading).endsWith('GRUP '+shortGroup[1])
+      ? heading+' GRUP '+shortGroup[1] : group || heading;
+    owned.add(table);
+    if (name && name.length <= 100) tablePairs.push({name,table});
+  }
   for (const h of document.querySelectorAll('h1,h2,h3,h4')) {
     const name = clean(h.innerText || h.textContent);
     if (!name || name.length > 100 || name.includes('|') ||
@@ -108,7 +122,7 @@ JS_EXTRACT = r"""(mobile=false) => {
         node.querySelector?.('table.sidgad-clasif-tabla,table');
     }
     if (!table) table = h.parentElement?.querySelector('table.sidgad-clasif-tabla');
-    if (!table) continue;
+    if (!table || owned.has(table)) continue;
     tablePairs.push({name,table});
   }
   if(special) {
@@ -130,8 +144,22 @@ JS_EXTRACT = r"""(mobile=false) => {
     }
   }
   for(const {name,table} of tablePairs) {
-    const headers = [...table.querySelectorAll('thead th')]
-      .map(c => norm(c.innerText || c.textContent));
+    const aliases = {
+      PTS:['PTS','PUNTS','PUNTO','PUNTOS','POINTS'],
+      PJ:['PJ','GP','PARTITS JUGATS','PARTIDOS JUGADOS','GAMES PLAYED'],
+      PG:['PG','W','PARTITS GUANYATS','PARTIDOS GANADOS','GAMES WON'],
+      PE:['PE','D','PARTITS EMPATATS','PARTIDOS EMPATADOS','GAMES DRAWN'],
+      PP:['PP','L','PARTITS PERDUTS','PARTIDOS PERDIDOS','GAMES LOST'],
+      GF:['GF','GOLS A FAVOR','GOLES A FAVOR','GOALS FOR'],
+      GC:['GC','GA','GOLS EN CONTRA','GOLES EN CONTRA','GOALS AGAINST'],
+      DIF:['DIF','GD','DIFF','DIFERENCIA','DIFERENCIA DE GOLS','DIFERENCIA DE GOLES','AVG','GOAL DIFFERENCE','GOALS DIFFERENCE'],
+      SAN:['SAN','PUNTS DE SANCIO','PUNTOS DE SANCION','PENALTY POINTS']
+    };
+    const canonical = new Map(Object.entries(aliases).flatMap(([key, labels]) => labels.map(label => [label,key])));
+    const headers = [...table.querySelectorAll('thead th')].map(c => {
+      const shown = norm(c.innerText || c.textContent);
+      return canonical.get(shown) || canonical.get(norm(c.getAttribute('title'))) || shown;
+    });
     const idx = (...keys) => headers.findIndex(v => keys.includes(v));
     const col = {
       pts: idx('PTS','PUNTS'), pj: idx('PJ','PARTITS JUGATS'),
