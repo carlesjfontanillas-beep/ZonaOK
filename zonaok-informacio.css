@@ -96,3 +96,8 @@ body.zok-info-page{padding-top:0!important}
 }
 .zok-info .zok-info-date-label{margin-block:var(--zok-vertical-space,7px) 4px;font-weight:700}
 .zok-info .zok-info-doc-date{display:block;margin-block-start:4px;font-weight:600}
+
+.zok-info .zok-info-heading .zok-info-official-stack{
+ display:grid;justify-items:stretch;gap:var(--zok-vertical-space,7px)
+}
+.zok-info .zok-info-official-stack a{justify-content:center}
