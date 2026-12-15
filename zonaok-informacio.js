@@ -107,7 +107,8 @@
       const q = normalize(search.value.trim());
       const rows = section.docs.filter((r) => currentSeason(r) && normalize(r.title + ' ' + r.label + ' ' + (r.season || '')).includes(q)).sort(recentFirst);
       content.replaceChildren();
-      status.textContent = rows.length ? rows.length + ' PDF disponibles al llistat'
+      status.hidden = rows.length > 0;
+      status.textContent = rows.length ? ''
         : q ? 'No hi ha coincidències.' : 'No hi ha documents de la temporada 2026/27 confirmats en aquest àmbit.';
       for (const row of rows) {
         const heading = row.title === row.label ? row.title : row.title + ' · ' + row.label;

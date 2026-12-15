@@ -118,3 +118,16 @@ body main.app .zok-info[data-info="arc"] .zok-info-category-field select{
 
 body main.app .zok-info[data-info="arc"] #info-content{display:grid;row-gap:var(--zok-vertical-space,7px)}
 body main.app .zok-info[data-info="arc"] #info-content > :is(.zok-info-month,.zok-info-doc,p){margin-block:0}
+
+.zok-info[data-info="fecapa"] .zok-info-inside-field{position:relative;display:block;min-width:0}
+.zok-info[data-info="fecapa"] .zok-info-inside-label{
+ position:absolute;inset-block-start:5px;inset-inline-start:10px;z-index:1;
+ pointer-events:none;font-size:10px;line-height:1.1
+}
+body main.app .zok-info[data-info="fecapa"] .zok-info-inside-field :is(select,input[type="search"]){
+ margin:0;padding-block-start:10px;padding-block-end:0
+}
+body main.app .zok-info[data-info="fecapa"] #info-content{
+ display:grid;row-gap:var(--zok-vertical-space,7px)
+}
+body main.app .zok-info[data-info="fecapa"] #info-content > .zok-info-doc{margin-block:0}
