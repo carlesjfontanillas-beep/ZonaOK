@@ -2,11 +2,13 @@
 """One-shot FECAPA Agenda schedule audit; only existing fixture iso/time may change."""
 import asyncio, copy, hashlib, json, os, re, sys, time
 from collections import defaultdict, Counter
+from datetime import datetime
+from zoneinfo import ZoneInfo
 from pathlib import Path
 from playwright.async_api import async_playwright, TimeoutError as PlaywrightTimeoutError
 from zonaok_fecapa_unificat import (AGENDA_URL, CANONICAL, JS_AGENDA, chromium_context,
     page_ready, next_page, load_unified, norm, check_iso, check_time, score_tuple,
-    utc_now, write_compatibility, ROOT, JS_CALENDAR, verified_league_rows, clean)
+    utc_now, write_compatibility, ROOT, JS_CALENDAR, verified_league_rows, clean, state_competition)
 START, END = "2026-11-01", "2026-12-31"
 REPORT=Path("imports/agenda-revisio-20261101-1231.json")
 SCRIPT_SHA=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
@@ -172,7 +174,7 @@ async def open_agenda(page, report):
             await asyncio.sleep(5 * attempt)
 
 
-async def capture(ctx,report,old):
+async def capture_legacy(ctx,report,old):
     page=await ctx.new_page()
     rows={}
     try:
@@ -213,6 +215,116 @@ async def capture(ctx,report,old):
         # Fail closed if FECAPA returned a partial / empty listing.
         if len(incoming)<0.80*len(old) or report["sourceRowsWindow"]<0.80*sum(inside(r) for r in old):
             raise RuntimeError("Cobertura Agenda insuficient; no es publiquen canvis")
+        return incoming
+    finally:
+        await page.close()
+
+
+CARD_SELECTOR = '#sidgad-agenda-lista a.sidgad-ag-partido'
+JS_AGENDA_CARDS = r"""(period) => {
+  const clean=x=>String(x??'').replace(/\s+/g,' ').trim();
+  const normalized=x=>clean(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const months=[
+    'gener enero january','febrer febrero february','marc marzo march',
+    'abril april','maig mayo may','juny junio june','juliol julio july',
+    'agost agosto august','setembre septiembre setiembre september',
+    'octubre october','novembre noviembre november','desembre diciembre december'
+  ].map(s=>s.split(' '));
+  const names={temporada:/^(whole season|tota la temporada|toda la temporada|temporada completa|temporada)$/,
+               jugados:/^(results|resultats|resultados|jugados|jugats)$/};
+  const active=[...document.querySelectorAll('#sidgad-agenda-filtros button[aria-pressed="true"]')];
+  const selected=active.some(btn=>names[period].test(normalized(btn.textContent)));
+  const date=x=>{
+    const m=normalized(x).match(/\b(\d{1,2})\s+(?:de\s+|d['’])?([a-z]+)(?:\s+del?)?\s+(20\d{2})\b/);
+    if(!m)return '';
+    const n=months.findIndex(names=>names.includes(m[2]));
+    if(n<0)return '';
+    const iso=m[3]+'-'+String(n+1).padStart(2,'0')+'-'+m[1].padStart(2,'0');
+    const d=new Date(iso+'T12:00:00Z');
+    return !Number.isNaN(+d)&&d.toISOString().slice(0,10)===iso?iso:'';
+  };
+  const rows=[]; let current='', found=0, excludedDates=0, invalid=0;
+  const logo=(card,sel)=>{
+    const src=card.querySelector(sel+' img[src]')?.getAttribute('src')||'';
+    try {
+      const u=new URL(src,location.href);
+      return u.origin==='https://sidgad.cloud'&&/^\/fecapa\/images\/logos_clubes\/\d+(?:_\d+)?\.(?:png|gif)$/i.test(u.pathname)?u.href:'';
+    } catch {return '';}
+  };
+  for(const block of document.querySelectorAll('#sidgad-agenda-lista > *')){
+    if(block.matches('h2.sidgad-ag-dia')){current=date(block.textContent);continue;}
+    if(!block.matches('.sidgad-ag-bloque'))continue;
+    for(const card of block.querySelectorAll('a.sidgad-ag-partido.sidgad-ag-m-hp')){
+      found++;
+      if(!current){invalid++;continue;}
+      if(current<'2026-07-01' || (current>'2027-06-30' && current!=='2027-10-08')){excludedDates++;continue;}
+      const field=cls=>clean(card.querySelector('.sidgad-ag-'+cls)?.textContent);
+      const time=field('hora'), competition=field('comp'), home=field('local'), away=field('visitante');
+      if(!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(time)||!competition||!home||!away||normalized(home)===normalized(away)){invalid++;continue;}
+      const score=field('resultado').match(/^(\d{1,3})\s*[-–:]\s*(\d{1,3})$/);
+      if(period==='jugados'&&!score){invalid++;continue;}
+      const gs=period==='jugados'&&score?[Number(score[1]),Number(score[2])]:[null,null];
+      if(gs.some(g=>g>199)){invalid++;continue;}
+      rows.push({iso:current,time,competition,home,away,venue:field('pista'),homeScore:gs[0],awayScore:gs[1],
+        homeLogo:logo(card,'.sidgad-ag-local'),awayLogo:logo(card,'.sidgad-ag-visitante'),
+        leagueId:'',matchId:'',actaUrl:'',status:period==='jugados'?'FINAL':''});
+    }
+  }
+  return {rows,selected,found,invalid,excludedDates};
+}"""
+
+def combine_agenda_cards(views, old, today):
+    expected=[r for r in old if clean(r.get("source")).upper() not in ("HE","WS")
+              and not state_competition(r.get("competition"))
+              and check_iso(r.get("iso")) and check_time(r.get("time"))]
+    for period, pred in (
+        ("temporada", lambda r:r["iso"]>=today and not score_tuple(r)),
+        ("jugados", lambda r:r["iso"]<today and score_tuple(r))):
+        view=views[period]
+        if not view["selected"] or not view["rows"]:
+            raise RuntimeError(f"No s'ha pogut verificar la vista FECAPA {period}")
+        if view["invalid"]>0.10*view["found"]:
+            raise RuntimeError(f"Massa targetes no interpretables a FECAPA {period}")
+        n=sum(pred(r) for r in view["rows"])
+        if n<0.80*sum(pred(r) for r in expected):
+            raise RuntimeError(f"Cobertura FECAPA insuficient a {period}: {n} partits")
+    rows={}
+    for period in ("temporada","jugados"):
+        for r in views[period]["rows"]:
+            key=identity(r),when(r)
+            previous=rows.get(key)
+            if previous and not score_compatible(previous,r):
+                raise RuntimeError("Resultats contradictoris entre targetes FECAPA")
+            if previous is None or period=="jugados":
+                rows[key]=r
+    return list(rows.values())
+
+async def capture(ctx,report,old):
+    """Use only the rendered official views; never treat an empty page as a calendar."""
+    page=await ctx.new_page()
+    views={}
+    try:
+        for period in ("temporada","jugados"):
+            url=AGENDA_URL+"?periodo="+period
+            response=await page.goto(url,wait_until="domcontentloaded",timeout=60000)
+            if response and response.status>=400:
+                raise RuntimeError(f"FECAPA HTTP {response.status} a {period}")
+            try:
+                await page.wait_for_selector(CARD_SELECTOR,timeout=45000)
+            except PlaywrightTimeoutError:
+                # The exact previous table selector is still supported during a rollback.
+                if period=="temporada" and (await page.evaluate(JS_AGENDA))["rows"]:
+                    return await capture_legacy(ctx,report,old)
+                raise RuntimeError(f"FECAPA no ha mostrat les targetes de {period}") from None
+            views[period]=await page.evaluate(JS_AGENDA_CARDS,period)
+        today=datetime.now(ZoneInfo("Europe/Madrid")).date().isoformat()
+        report["agendaFormat"]="cards"
+        report["agendaViews"]={p:{**{k:v for k,v in x.items() if k!="rows"},
+                                  "accepted":len(x["rows"])} for p,x in views.items()}
+        incoming=combine_agenda_cards(views,old,today)
+        report["sourceRowsSeason"]=len(incoming)
+        report["sourceRowsWindow"]=sum(inside(r) for r in incoming)
+        report["sourcePages"]=2
         return incoming
     finally:
         await page.close()
@@ -450,3 +562,4 @@ async def main():
         print(json.dumps({k:v for k,v in report.items() if k not in ("changes","unresolved","leagueChecks")},ensure_ascii=False),flush=True)
 
 if __name__=="__main__":sys.exit(asyncio.run(main()))
+

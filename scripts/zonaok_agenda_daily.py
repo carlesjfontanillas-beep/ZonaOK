@@ -211,6 +211,9 @@ def merge(doc,packet):
     if any(n>max(1,prior_counts[k]) for k,n in counts.items()):raise ValueError('new duplicate fixtures')
     rows.sort(key=lambda r:(r.get('iso',''),r.get('time',''),norm(r.get('competition')),norm(r.get('home'))))
     report={'schema':'zonaok-agenda-daily-report-v1','capturedAt':captured,'windowFrom':cut,'sourceRows':len(incoming),'catalogBefore':original_count,'catalogAfter':len(rows),'duplicateRepairs':duplicate_repairs,'duplicateReviews':duplicate_reviews,'duplicatesRemoved':sum(r['removed'] for r in duplicate_repairs),'scheduleChanges':changes,'recoveredResults':recovered,'newFixtures':new,'conflicts':conflicts,'scheduleChangeCount':len(changes),'recoveredResultCount':len(recovered),'newFixtureCount':len(new),'unresolvedCount':len(conflicts),'stateAcceptedCount':len(state_accepted),'stateAccepted':state_accepted,'stateLogoResolutions':logo_resolutions,'stateLogoFallbacks':logo_fallbacks,'yesterdayMissingResults':[key(r) for r in rows if r.get('iso')==(today-timedelta(days=1)).isoformat() and not score_tuple(r) and not EXCLUDED.search(clean(r.get('status')))]}
+    if packet.get('captureReport',{}).get('agendaFormat')=='cards':
+        report['agendaViews']=packet['captureReport']['agendaViews']
+        report['unconfirmedCardScheduleChanges']=packet['captureReport'].get('unconfirmedCardScheduleChanges',0)
     if packet.get('captureReport',{}).get('nightlyCalendar') is not None:
         report['nightlyCalendar']=packet['captureReport']['nightlyCalendar']
     result={**doc,'matches':rows,'updatedAt':utc_now(),'sources':{**doc.get('sources',{}),'agenda':{**doc.get('sources',{}).get('agenda',{}),'capturedAt':captured,'mergedAt':utc_now(),'scope':'daily',**{k:report[k] for k in ('scheduleChangeCount','recoveredResultCount','newFixtureCount','unresolvedCount')}}}}
@@ -304,9 +307,11 @@ async def recover_calendar_schedules(ctx,report,old,rows,*,today=None,full_audit
         else:result.append(corrected)
         if slot(a)!=slot(b) or (candidates and slot(base)!=slot(b)):
             report.setdefault('dailyCalendarCorrections',[]).append({'fixture':key(a),'officialSlot':slot(b),'proof':proof})
-    if full_audit:
-        deferred=[]
-        for i in sorted(nightly_indices-verified):
+    cards=report.get('agendaFormat')=='cards'
+    deferred=[]
+    if full_audit or cards:
+        targets=nightly_indices if full_audit else {i for i,*_ in unresolved}
+        for i in sorted(targets-verified):
             a=old[i]
             candidates=incoming.get(pair(a),[])
             if len(existing[pair(a)])!=1 or len(candidates)!=1:continue
@@ -314,6 +319,9 @@ async def recover_calendar_schedules(ctx,report,old,rows,*,today=None,full_audit
             if slot(rows[j])!=slot(a) and safe(a):
                 result[j]=a
                 deferred.append({'fixture':key(a),'unconfirmedSlot':slot(rows[j])})
+    if cards:
+        report['unconfirmedCardScheduleChanges']=len(deferred)
+    if full_audit:
         league_checks=report.get('leagueChecks',[])
         report['nightlyCalendar']={
             'from':yesterday,'through':'end-of-season','fixtures':len(nightly_indices),
