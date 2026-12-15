@@ -1,5 +1,7 @@
 """Guard the fast path without reaching FECAPA or writing production data."""
 import sys
+from copy import deepcopy
+from datetime import datetime, timedelta, timezone
 import unittest
 from pathlib import Path
 from unittest.mock import AsyncMock, Mock, patch
@@ -30,7 +32,7 @@ class AgendaPageReuse(unittest.IsolatedAsyncioTestCase):
     async def test_captures_both_views_after_one_navigation(self):
         report={}
         with patch.object(agenda,"open_card_view",AsyncMock(return_value=self.temps)) as open_view:
-            rows=await agenda.capture(self.ctx,report,[])
+            rows=await agenda.capture(self.ctx,report,[],prefer_json=False)
         open_view.assert_awaited_once_with(self.page,"temporada")
         self.click.assert_awaited_once()
         self.assertEqual(len(rows),2)
@@ -43,7 +45,7 @@ class AgendaPageReuse(unittest.IsolatedAsyncioTestCase):
         report={}
         self.click.side_effect=agenda.PlaywrightTimeoutError("control no disponible")
         with patch.object(agenda,"open_card_view",AsyncMock(side_effect=[self.temps,self.results])) as open_view:
-            rows=await agenda.capture(self.ctx,report,[])
+            rows=await agenda.capture(self.ctx,report,[],prefer_json=False)
         self.assertEqual([x.args[1] for x in open_view.await_args_list],["temporada","jugados"])
         self.assertEqual(len(rows),2)
         self.assertEqual(report["sourcePages"],2)
@@ -54,12 +56,66 @@ class AgendaPageReuse(unittest.IsolatedAsyncioTestCase):
         self.page.evaluate.return_value=view(selected=False)
         with patch.object(agenda,"open_card_view",AsyncMock(side_effect=[self.temps,view(selected=False)])):
             with self.assertRaisesRegex(RuntimeError,"verificar la vista FECAPA jugados"):
-                await agenda.capture(self.ctx,report,[])
+                await agenda.capture(self.ctx,report,[],prefer_json=False)
         self.page.close.assert_awaited_once()
 
     async def test_initial_access_denial_does_not_retry(self):
         with patch.object(agenda,"open_card_view",AsyncMock(side_effect=RuntimeError("FECAPA HTTP 403 a temporada"))) as open_view:
             with self.assertRaisesRegex(RuntimeError,"403"):
-                await agenda.capture(self.ctx,{},[])
+                await agenda.capture(self.ctx,{},[],prefer_json=False)
         open_view.assert_awaited_once()
         self.click.assert_not_awaited()
+
+class AgendaJson(unittest.IsolatedAsyncioTestCase):
+    def setUp(self):
+        self.now=datetime.now(timezone.utc)
+        self.packet={
+            "actualizado":self.now.isoformat(),
+            "modalidades":{"hp":{"nombre_temp":"2026/2027","n":3}},
+            "clubes":{},"pistas":{"10":{"nombre":"Pavelló"}},
+            "partidos":[
+                {"m":"hp","id":11,"liga":4786,"f":"2026-12-01","h":"17:00","comp":"INFANTIL OR",
+                 "fase":"INFANTIL OR 10","l":"Equip A","v":"Equip B","p":10,"r":["0","0"]},
+                {"m":"hp","id":12,"liga":4786,"f":"2027-01-03","h":"18:00","comp":"INFANTIL OR",
+                 "fase":"INFANTIL OR 10","l":"Equip A","v":"Equip C","r":None},
+                {"m":"hp","id":13,"liga":4786,"f":"2026-12-01","h":"18:00","comp":"INFANTIL OR",
+                 "fase":"INFANTIL OR 10","l":"Equip C","v":"Equip B","r":None},
+            ],
+        }
+        self.page=Mock(close=AsyncMock(),wait_for_selector=AsyncMock())
+        self.ctx=Mock(new_page=AsyncMock(return_value=self.page))
+
+    def test_accepts_zero_and_does_not_invent_an_unplayed_score(self):
+        now=datetime(2026,12,15,tzinfo=timezone.utc)
+        self.packet["actualizado"]=now.isoformat()
+        result=agenda.validate_agenda_json(self.packet,now)
+        self.assertEqual(len(result["jugados"]["rows"]),1)
+        self.assertEqual(result["jugados"]["rows"][0]["homeScore"],0)
+        self.assertEqual(result["jugados"]["rows"][0]["venue"],"Pavelló")
+        self.assertIsNone(result["temporada"]["rows"][0]["homeScore"])
+
+    def test_refuses_stale_incomplete_or_duplicate_packets(self):
+        for kind in ("stale","incomplete","duplicate","wrong season"):
+            with self.subTest(kind=kind):
+                packet=deepcopy(self.packet)
+                if kind=="stale":packet["actualizado"]=(self.now-timedelta(hours=7)).isoformat()
+                if kind=="incomplete":packet["partidos"].pop()
+                if kind=="duplicate":packet["partidos"][1]["id"]=11
+                if kind=="wrong season":packet["modalidades"]["hp"]["nombre_temp"]="2025/2026"
+                with self.assertRaises(ValueError):agenda.validate_agenda_json(packet,self.now)
+
+    async def test_invalid_packet_reuses_rendered_page(self):
+        self.page.evaluate=AsyncMock(side_effect=[view(card()),view(card((0,0)))])
+        self.page.locator.return_value.get_by_role.return_value.click=AsyncMock()
+        report={}
+        with patch.object(agenda,"seasonal_json",AsyncMock(return_value={})) as observe:
+            rows=await agenda.capture(self.ctx,report,[])
+        observe.assert_awaited_once()
+        self.assertEqual(len(rows),2)
+        self.assertEqual(report["agendaFormat"],"cards")
+        self.assertIn("agendaJsonFallback",report)
+
+    async def test_denial_at_navigation_is_not_retried(self):
+        with patch.object(agenda,"seasonal_json",AsyncMock(side_effect=RuntimeError("FECAPA HTTP 403 a temporada"))):
+            with self.assertRaisesRegex(RuntimeError,"403"):await agenda.capture(self.ctx,{},[])
+        self.page.wait_for_selector.assert_not_awaited()
