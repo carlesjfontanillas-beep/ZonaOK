@@ -144,7 +144,6 @@
         currentSeason(r) || (page === 'rfep' && area.value === 'rules' && r.general));
       const inTitle = (r) => normalize(r.title + ' ' + r.label + ' ' + (r.season || '')).includes(q);
       const titleMatches = documents.filter(inTitle).sort(recentFirst);
-      search.placeholder = area.value === 'rules' ? 'Títol o text del PDF' : 'Títol o paraula clau';
       const words = q.length >= 3 && area.value === 'rules' ? tokenise(q).slice(0,20) : [];
       if (!words.length) {
         draw(titleMatches,q);

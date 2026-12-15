@@ -175,3 +175,6 @@ body main.app .zok-info[data-info="arc"] .zok-info-inside-field input[type="sear
 .zok-info[data-info="arc"] .zok-info-arc-doc-list{display:grid;row-gap:var(--zok-vertical-space,7px)}
 .zok-info[data-info="arc"] .zok-info-arc-doc-list>.zok-info-doc,.zok-info[data-info="arc"] .zok-info-arc-docs>p{margin-block:0}
 @media(max-width:380px){body main.app .zok-info[data-info="arc"] .zok-info-inside-field input[type="search"]{font-size:clamp(12px,3.8vw,15px)!important}}
+
+/* Search uses one visible prompt; keep it vertically centred like the category selector. */
+body main.app .zok-info:is([data-info="arc"],[data-info="fecapa"],[data-info="rfep"]) #info-search{padding-block:0}
