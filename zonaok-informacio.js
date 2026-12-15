@@ -96,11 +96,6 @@
     if (!response.ok) throw new Error('No es pot llegir el catàleg');
     return await response.json();
   };
-  const more = (url, label = 'Consulta la font oficial de la FECAPA ↗') => {
-    const wrap = el('div','zok-info-sources');
-    wrap.append(link(url,label));
-    content.append(wrap);
-  };
   function renderFecapa(sections) {
     for (const key of ['cat','bcn','girona','lleida','tgn','rules']) {
       const o = el('option','',sections[key].title);
@@ -118,7 +113,6 @@
         const heading = row.title === row.label ? row.title : row.title + ' · ' + row.label;
         content.append(card(heading, row.season || '', row.url,theme(row, area.value),row.date));
       }
-      more(section.url);
     }
     search.addEventListener('input',render);
     area.addEventListener('change',render);
@@ -172,7 +166,6 @@
       docs.sort(recentFirst);
       status.textContent = docs.length ? 'Convocatòries i documents publicats per la FECAPA.' : 'Cap document de la temporada 2026/27 amb aquests filtres.';
       for (const doc of docs) content.append(card(doc.title,doc.detail,doc.url,doc.topic));
-      more(listed.url,'Consulta la font oficial ↗');
     }
     function drawMonth(focusDirection) {
       status.textContent = 'Sessions amb data publicada. Consulta el PDF oficial abans d’anar-hi.';
