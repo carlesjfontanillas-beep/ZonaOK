@@ -3,6 +3,15 @@ const trainingsSchema='zonaok-entrenaments-v1';
 const friendlySchema='zonaok-amistosos-v1';
 const types=new Set(['Club o equip','Selecció catalana','Selecció espanyola','Selecció territorial','Tecnificació','Altres entrenaments']);
 const cats=new Set(['','Prebenjamí','Benjamí','Aleví','Infantil','Juvenil','Júnior','MiniFem','FEM 13','FEM 15','FEM 17','FEM 19','Veterans','Sènior']);
+const cardColors=new Set(['default','blue','green','purple','rose','amber','slate']);
+function options(input){
+ const {cardColor,durationMinutes}=input;
+ if(cardColor!==undefined&&!cardColors.has(cardColor))return null;
+ if(durationMinutes!==undefined&&durationMinutes!==null&&
+    (!Number.isInteger(durationMinutes)||durationMinutes<30||durationMinutes>720||durationMinutes%30!==0))return null;
+ if(input.allDay===true&&durationMinutes!=null)return null;
+ return {...(cardColor!==undefined?{cardColor}:{}),...(durationMinutes!==undefined?{durationMinutes}:{})};
+}
 const keyRe=/^[A-Za-z0-9_-]{43}$/;
 const idRe=/^[a-zA-Z0-9-]{12,60}$/;
 const normalize=s=>s.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
@@ -12,7 +21,8 @@ function reply(data,status,origin){return new Response(JSON.stringify(data),{sta
 function training(input){
  if(!input||typeof input!=='object'||Array.isArray(input))return null;
  const {id,type,date,time,category='',venue,allDay}=input;
- if(Object.keys(input).some(k=>!['id','type','date','time','category','venue','allDay'].includes(k)))return null;
+ if(Object.keys(input).some(k=>!['id','type','date','time','category','venue','allDay','cardColor','durationMinutes'].includes(k)))return null;
+ const extra=options(input);if(!extra)return null;
  if(typeof id!=='string'||!idRe.test(id)||!types.has(type)||!cats.has(category))return null;
  if(typeof date!=='string'||!/^20\d\d-\d\d-\d\d$/.test(date))return null;
  const d=new Date(date+'T12:00:00Z');
@@ -20,12 +30,13 @@ function training(input){
  if(typeof time!=='string'||(allDay===true?time!=='':!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(time)))return null;
  if(allDay!==undefined&&typeof allDay!=='boolean')return null;
  if(typeof venue!=='string'||venue.length>160||/[<>\p{Cc}\p{Cf}]/u.test(venue)||!normalize(venue))return null;
- return {id,type,date,time,venue:venue.trim(),category,...(allDay===true?{allDay:true}:{})};
+ return {id,type,date,time,venue:venue.trim(),category,...(allDay===true?{allDay:true}:{}),...extra};
 }
 function friendly(input){
  if(!input||typeof input!=='object'||Array.isArray(input))return null;
  const {id,category,home,away,venue,date,time,homeScore,awayScore}=input;
- if(Object.keys(input).some(k=>!['id','category','home','away','venue','date','time','homeScore','awayScore'].includes(k)))return null;
+ if(Object.keys(input).some(k=>!['id','category','home','away','venue','date','time','homeScore','awayScore','cardColor','durationMinutes'].includes(k)))return null;
+ const extra=options(input);if(!extra)return null;
  const label=(value,length,optional=false)=>typeof value==='string'&&value.length<=length&&!/[<>\p{Cc}\p{Cf}]/u.test(value)&&(optional||!!normalize(value));
  const side=t=>t&&typeof t==='object'&&!Array.isArray(t)&&Object.keys(t).length===3&&['HC','HE','WS'].includes(t.scope)&&label(t.name,120)&&label(t.category,100);
  const tkey=t=>[t.scope,normalize(t.category),normalize(t.name)].join('|');
@@ -36,7 +47,7 @@ function friendly(input){
  if(!(homeScore===null&&awayScore===null)&&![homeScore,awayScore].every(s=>Number.isInteger(s)&&s>=0&&s<=99))return null;
  if(homeScore!==null&&date+' '+time>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid',dateStyle:'short',timeStyle:'short',hourCycle:'h23'}).format(new Date()))return null;
  return {id,category,home:{name:home.name,category:home.category,scope:home.scope},
-   away:{name:away.name,category:away.category,scope:away.scope},venue,date,time,homeScore,awayScore};
+   away:{name:away.name,category:away.category,scope:away.scope},venue,date,time,homeScore,awayScore,...extra};
 }
 const signedToken=/^z1\.([A-Za-z0-9_-]{43})\.(\d{10})\.([A-Za-z0-9_-]{43})$/;
 const enc=new TextEncoder();
@@ -82,7 +93,7 @@ export default {async fetch(req,env){
      const {results}=await env.TRAININGS.prepare("SELECT id,data FROM public_trainings WHERE (substr(id,1,7)='friend:')=? ORDER BY day,time,id LIMIT 1500").bind(+match).all();
      const rows=[],removed=[];
      for(const r of results){const data=JSON.parse(r.data);if(data?.deleted)removed.push(match?r.id.slice(7):r.id);else rows.push(data?.record||data);}
-     return reply({schema,rows,removed},200,origin);
+     return reply({schema,rows,removed,capabilities:{cardDetails:true}},200,origin);
    }
    if((req.headers.get('content-type')||'').split(';')[0]!=='application/json')return err('content_type',415);
    const payload=await body(req);
@@ -111,7 +122,10 @@ export default {async fetch(req,env){
    const signature=match?['friend:',sideKey(event.home),sideKey(event.away),event.date,event.time,normalize(event.category)].join('|'):
      [event.type,event.date,event.time,normalize(event.venue),normalize(event.category)].join('|');
    const storageId=(match?'friend:':'')+event.id;
-   const result=await env.TRAININGS.prepare("INSERT INTO public_trainings (id,signature,day,time,data) SELECT ?,?,?,?,json_object('owner',?,'record',json(?)) WHERE EXISTS(SELECT 1 FROM public_trainings WHERE id=?) OR ((SELECT COUNT(*) FROM public_trainings WHERE (substr(id,1,7)='friend:')=? AND json_extract(data,'$.deleted') IS NULL)<500 AND (SELECT COUNT(*) FROM public_trainings WHERE (substr(id,1,7)='friend:')=?)<1500) ON CONFLICT(id) DO UPDATE SET signature=excluded.signature,day=excluded.day,time=excluded.time,data=json_object('owner',COALESCE(json_extract(public_trainings.data,'$.owner'),'admin'),'record',json(?)) WHERE json_extract(public_trainings.data,'$.deleted') IS NULL AND (?=1 OR json_extract(public_trainings.data,'$.owner')=?) RETURNING data").bind(storageId,signature,event.date,event.time,auth.owner,JSON.stringify(event),storageId,+match,+match,JSON.stringify(event),+(auth.role==='admin'),auth.owner).first();
+   const result=await env.TRAININGS.prepare(`INSERT INTO public_trainings (id,signature,day,time,data) SELECT ?,?,?,?,json_object('owner',?,'record',json(?)) WHERE EXISTS(SELECT 1 FROM public_trainings WHERE id=?) OR ((SELECT COUNT(*) FROM public_trainings WHERE (substr(id,1,7)='friend:')=? AND json_extract(data,'$.deleted') IS NULL)<500 AND (SELECT COUNT(*) FROM public_trainings WHERE (substr(id,1,7)='friend:')=?)<1500) ON CONFLICT(id) DO UPDATE SET signature=excluded.signature,day=excluded.day,time=excluded.time,data=json_object('owner',COALESCE(json_extract(public_trainings.data,'$.owner'),'admin'),'record',json_patch(json(?),json_patch(
+   CASE WHEN json_type(excluded.data,'$.record.cardColor') IS NULL AND json_type(public_trainings.data,'$.record.cardColor')='text' THEN json_object('cardColor',json_extract(public_trainings.data,'$.record.cardColor')) ELSE '{}' END,
+   CASE WHEN COALESCE(json_extract(excluded.data,'$.record.allDay'),0)=0 AND json_type(excluded.data,'$.record.durationMinutes') IS NULL AND json_type(public_trainings.data,'$.record.durationMinutes')='integer' THEN json_object('durationMinutes',json_extract(public_trainings.data,'$.record.durationMinutes')) ELSE '{}' END
+ ))) WHERE json_extract(public_trainings.data,'$.deleted') IS NULL AND (?=1 OR json_extract(public_trainings.data,'$.owner')=?) RETURNING data`).bind(storageId,signature,event.date,event.time,auth.owner,JSON.stringify(event),storageId,+match,+match,JSON.stringify(event),+(auth.role==='admin'),auth.owner).first();
    if(!result)return err('permission_or_capacity',403);
    return reply({confirmed:true,action:'upsert',id:event.id,[match?'match':'training']:JSON.parse(result.data).record},200,origin);
  }catch(e){if(String(e?.message).includes('UNIQUE constraint failed'))return err('duplicate',409);return err('storage',503);}

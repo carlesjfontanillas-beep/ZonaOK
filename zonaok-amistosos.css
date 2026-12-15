@@ -151,29 +151,6 @@ body main.app .zok-home-heading .zok-home-heading-side{
 .zok-friendly-dialog .zok-friendly-clock input:is([type=date],[type=time]){display:block;width:100%;height:34px;min-height:34px;line-height:30px;padding:0 6px}
 .zok-friendly-dialog .zok-friendly-clock input::-webkit-date-and-time-value{display:grid;place-items:center;min-height:30px;line-height:30px;margin:0;padding:0}
 .zok-friendly-dialog .zok-friendly-clock input::-webkit-datetime-edit{display:flex;align-items:center;justify-content:center;height:30px;line-height:30px;margin:0;padding:0}
-.zok-friendly-clock-all-day{grid-template-columns:repeat(2,minmax(0,1fr)) auto;align-items:end}
-/* El commutador comparteix la caixa de Data i Hora, amb l’accent daurat quan és actiu. */
-.zok-friendly-dialog .zok-friendly-all-day{
- box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:5px;
- height:34px;min-height:34px;padding:0 7px;border:1px solid #719cba;border-radius:8px;
- background:#153955;color:#ecf5ff;font-size:12px;font-weight:650;white-space:nowrap;cursor:pointer
-}
-.zok-friendly-dialog .zok-friendly-all-day input[type=checkbox]{
- -webkit-appearance:none;appearance:none;box-sizing:border-box;display:grid;place-items:center;
- flex:0 0 13px;width:13px;min-width:13px;height:13px;min-height:13px;padding:0;margin:0;
- border:1px solid #a9c5d8;border-radius:4px;background:transparent;color:inherit;cursor:inherit
-}
-.zok-friendly-dialog .zok-all-day-selected .zok-friendly-all-day{
- border-color:#fbc252;background:#fbc252;color:#10283c
-}
-.zok-friendly-dialog .zok-friendly-all-day input:checked{border-color:currentColor}
-.zok-friendly-dialog .zok-friendly-all-day input:checked::after{
- content:"";width:6px;height:3px;border:solid currentColor;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)
-}
-.zok-friendly-dialog .zok-friendly-all-day:has(input:focus-visible){outline:2px solid #fff;outline-offset:2px}
-.zok-friendly-dialog .zok-friendly-all-day:has(input:focus-visible) input{outline:none}
-.zok-friendly-dialog .zok-all-day-selected input[type=time]{opacity:.38;cursor:not-allowed}
-
 /* Entrenaments: una pantalla de formulari i una de cerca sense desplegables retallats. */
 .zok-training-field{display:grid;min-width:0;gap:3px}
 .zok-training-label{font-size:12px;color:#d7eaf6}
@@ -236,3 +213,26 @@ body main.app .zok-home-heading .zok-home-heading-side{
 .match.zok-friendly-compact .zok-friendly-compact-head{display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-start;gap:4px 7px;margin:0 0 3px;padding:0}
 .zok-friendly-compact-head .zok-friendly-header-extra{order:2;margin-left:auto}
 .zok-friendly-compact-head .zok-friendly-label{font-size:11px;padding:4px 7px;border-radius:6px 6px 6px 2px}
+
+/* Colors opcionals: si no se'n tria cap es conserva l'estil original. */
+.zok-friendly-clock.zok-friendly-clock-duration{grid-template-columns:minmax(0,1.14fr) minmax(0,.86fr) minmax(0,1fr);align-items:end}
+.zok-friendly-dialog .zok-friendly-clock .zok-duration-select,.zok-friendly-dialog .zok-entry-color-select{
+ box-sizing:border-box;display:block;width:100%;min-width:0;height:34px;min-height:34px;
+ padding:0 6px;border:1px solid #7597b0;border-radius:9px;background:#183d5b;color:#edf6ff;font:inherit;color-scheme:dark
+}
+.zok-friendly-dialog .zok-friendly-clock .zok-duration-select{text-align:center}
+.zok-friendly-clock-duration input:disabled{opacity:.42}
+.zok-friendly-color{display:grid;gap:4px;min-width:0}
+.zok-entry-color-line,.zok-combined-badge{display:flex;align-items:center;gap:7px;min-width:0}
+.zok-combined-badge{gap:4px;flex-wrap:wrap}
+.zok-entry-swatch{display:block;width:25px;height:25px;flex:none;border:1px solid #8eafc5;border-radius:6px;background:var(--zok-entry-light,#cdd6e2)}
+.zok-duration-chip{font-size:10px;font-weight:750;white-space:nowrap}
+[data-zok-entry-color=blue]{--zok-entry-light:#dbefff;--zok-entry-dark:#163c61}
+[data-zok-entry-color=green]{--zok-entry-light:#d6f1dc;--zok-entry-dark:#154237}
+[data-zok-entry-color=purple]{--zok-entry-light:#ede1fc;--zok-entry-dark:#392854}
+[data-zok-entry-color=rose]{--zok-entry-light:#f9e1eb;--zok-entry-dark:#512943}
+[data-zok-entry-color=amber]{--zok-entry-light:#fff0cc;--zok-entry-dark:#4f3924}
+[data-zok-entry-color=slate]{--zok-entry-light:#e4ebf1;--zok-entry-dark:#304557}
+:is(.match,.zok-friendly-results-card,.zok-training-card)[data-zok-entry-color]{background:var(--zok-entry-light)!important}
+.zok-friendly-player-card[data-zok-entry-color]{background:var(--zok-entry-dark)!important}
+@media(max-width:359px){.zok-friendly-dialog .zok-friendly-clock .zok-duration-select,.zok-friendly-dialog .zok-friendly-clock input:is([type=date],[type=time]){font-size:14px;padding-inline:3px}}

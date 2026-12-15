@@ -51,7 +51,7 @@ test('friendlies and training are publicly readable and stay in separate lists',
  assert.equal((await post(env,{action:'upsert',training:row})).status,200);
  const res=await postMatch(match);
  assert.equal(res.status,200);assert.deepEqual((await res.json()).match,match);
- assert.deepEqual(await (await readMatches()).json(),{schema:'zonaok-amistosos-v1',rows:[match],removed:[]});
+ assert.deepEqual(await (await readMatches()).json(),{schema:'zonaok-amistosos-v1',rows:[match],removed:[],capabilities:{cardDetails:true}});
  assert.deepEqual((await (await get(env)).json()).rows,[row]);
  assert.equal((await postMatch(match)).status,200);
  assert.equal((await postMatch({...match,id:'different-match-01'})).status,409);
@@ -84,4 +84,25 @@ test('public deletion uses the kind namespace and creator proof',async()=>{
  assert.equal((await send({action:'remove',id:row.id})).status,200);
  assert.deepEqual((await (await get(env)).json()).rows,[row]);
  assert.deepEqual((await (await worker.fetch(new Request(path),env)).json()).removed,[row.id]);
+});
+
+test('card options persist across public sessions and are not lost on older edits',async()=>{
+ const env=setup();
+ const detailed={...row,cardColor:'purple',durationMinutes:90};
+ assert.equal((await post(env,{action:'upsert',training:detailed})).status,200);
+ assert.deepEqual((await (await get(env)).json()).rows,[detailed]);
+ assert.equal((await post(env,{action:'upsert',training:{...row,time:'18:30'}})).status,200);
+ assert.deepEqual((await (await get(env)).json()).rows,[{...detailed,time:'18:30'}]);
+ const reset={...row,cardColor:'default',durationMinutes:null};
+ assert.equal((await post(env,{action:'upsert',training:reset})).status,200);
+ assert.deepEqual((await (await get(env)).json()).rows,[reset]);
+ for(const bad of [{...row,cardColor:'url(other)'},{...row,durationMinutes:45},{...row,time:'',allDay:true,durationMinutes:90}])
+  assert.equal((await post(env,{action:'upsert',training:bad})).status,422);
+});
+test('friendlies preserve color and 30-minute options on the shared record',async()=>{
+ const env=setup(), fmUrl='https://test.invalid/v1/friendlies';
+ const match={id:'friendly-pref-01',category:'Aleví',home:{name:'Local A',category:'Aleví',scope:'HC'},away:{name:'Visitant B',category:'Infantil',scope:'HC'},venue:'Pista sintètica',date:'2026-12-22',time:'18:00',homeScore:null,awayScore:null,cardColor:'blue',durationMinutes:150};
+ const request=new Request(fmUrl,{method:'POST',headers:{origin,authorization:'Bearer '+credentials,'content-type':'application/json'},body:JSON.stringify({action:'upsert',match})});
+ assert.equal((await worker.fetch(request,env)).status,200);
+ assert.deepEqual((await (await worker.fetch(new Request(fmUrl),env)).json()).rows,[match]);
 });
