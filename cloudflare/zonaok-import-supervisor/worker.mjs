@@ -72,6 +72,7 @@ export default {
     if (!env.ZONAOK_ACTIONS_TOKEN) {
       throw new Error("Missing ZONAOK_ACTIONS_TOKEN");
     }
+    /** @type {Array<[string, Record<string, string>, number]>} */
     const targets = [[LIVE, { imports_only: "true" }, 7 * MINUTE]];
     const hour = Number(MADRID_HOUR.format(now));
     if (hour >= 2 && hour < 6) {
