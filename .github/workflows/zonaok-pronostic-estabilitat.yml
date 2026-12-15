@@ -1,0 +1,28 @@
+name: ZonaOK - Estabilitat del pronòstic
+on:
+  push:
+    branches: [main]
+    paths:
+      - zonaok-ranking.js
+      - tests/test_pronostic_estabilitat.cjs
+      - .github/workflows/zonaok-pronostic-estabilitat.yml
+  pull_request:
+    paths:
+      - zonaok-ranking.js
+      - tests/test_pronostic_estabilitat.cjs
+      - .github/workflows/zonaok-pronostic-estabilitat.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pronostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - run: node --test tests/test_pronostic_estabilitat.cjs
