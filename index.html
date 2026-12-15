@@ -595,7 +595,7 @@ body.zok-recent-mode main.app #zok-resultats-7dies .zok-recent-filters{row-gap:7
   </section>
   <section class="section">
     <div class="section-head">
-      <div><span class="overline">ACTUALITZACI&#xD3; &#xB7; HC &#xB7; HE</span><h2>Actualitzar dades</h2></div>
+      <div><span class="overline">ACTUALITZACI&#xD3; &#xB7; HC &#xB7; HE &#xB7; WS</span><h2>Actualitzar dades</h2></div>
       <span class="section-tag" id="zok-dashboard-total">— partits</span><span id="total-count" hidden style="display:none!important"></span>
     </div>
     <div class="import-card zok-dashboard">
@@ -607,16 +607,21 @@ body.zok-recent-mode main.app #zok-resultats-7dies .zok-recent-filters{row-gap:7
       .zok-dashboard-box[open]>summary::after{transform:rotate(180deg)}
       .zok-dashboard-box[data-fed="HC"]>summary{border-left:4px solid #29b6e4}
       .zok-dashboard-box[data-fed="HE"]>summary{border-left:4px solid #fbc252}
+      .zok-dashboard-box[data-fed="WS"]>summary{border-left:4px solid #42c9a5}
+      .zok-dashboard-cycle{font-size:.92rem;margin:14px 0 2px;color:#b9d8ec}
+      .zok-dashboard-cycle:first-child{margin-top:0}
       .zok-dashboard-box-body{padding:10px;min-width:0;overflow-x:auto}
       .zok-dashboard-box>summary:focus-visible{outline:2px solid #fbc252;outline-offset:-3px}
       </style>
       <div class="zok-dashboard-heading"><strong>Estat de les dades</strong><button id="zok-dashboard-refresh" type="button" class="secondary">↻ Recarregar resum</button></div>
+      <p class="zok-dashboard-hint">Els enllaços obren l’historial a GitHub Actions; no inicien cap execució.</p>
       <p id="zok-dashboard-status" class="helper" role="status" aria-live="polite">Carregant el resum…</p>
       <details class="zok-dashboard-box" data-fed="HC" open><summary>HC · Estat de les dades FECAPA</summary><div class="zok-dashboard-box-body">
       <div id="zok-dashboard-sources" class="zok-dashboard-sources"></div>
-      <p class="zok-dashboard-hint">Els botons obren les execucions actuals a GitHub Actions. Prem Run workflow i selecciona el mode indicat.<strong>Run workflow</strong> amb l'opció ràpida preseleccionada.</p>
       <div id="zok-dashboard-overview" class="zok-dashboard-overview"></div></div></details>
       <details class="zok-dashboard-box" data-fed="HE"><summary>HE · Estat de les dades RFEP</summary><div class="zok-dashboard-box-body"><div id="zok-dashboard-he" class="zok-dashboard-sources"></div></div></details>
+      <details class="zok-dashboard-box" data-fed="WS"><summary>WS · Execucions World Skate</summary><div class="zok-dashboard-box-body"><div id="zok-dashboard-ws" class="zok-dashboard-sources"></div></div></details>
+      <details class="zok-dashboard-box"><summary>Coordinació del cicle de partits</summary><div class="zok-dashboard-box-body"><div id="zok-dashboard-tools" class="zok-dashboard-sources"></div></div></details>
       <details class="zok-dashboard-box" data-fed="HC"><summary>HC · Partits per categoria</summary><div class="zok-dashboard-box-body" id="zok-dashboard-categories"></div></details>
       <details class="zok-dashboard-box" data-fed="HE"><summary>HE · Partits per competició</summary><div class="zok-dashboard-box-body" id="zok-dashboard-he-categories"></div></details>
       <!-- Compatibilitat interna: controls antics retirats de la interfície. -->
@@ -3864,7 +3869,7 @@ window.ZonaOKRefreshMatches=window.ZonaOKRefreshSources=async function(){
 
   <script defer src="jugadors-nav.js?v=20261209-icones-directes4"></script>
   <link rel="stylesheet" href="zonaok-actualitzacions.css?v=20261125-dashboard1">
-  <script defer src="zonaok-actualitzacions.js?v=20261209-push-estat1"></script>
+  <script defer src="zonaok-actualitzacions.js?v=20261215-workflows1"></script>
 <script defer src="zonaok-promocions.js?v=20261205-ajuda-icones2"></script>
 <style>
 #zok-about:not([open]){display:none!important}
