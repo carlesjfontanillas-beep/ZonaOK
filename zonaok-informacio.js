@@ -30,7 +30,6 @@
   const status = $('#info-status');
   const area = $('#info-area');
   const category = $('#info-category');
-  const view = $('#info-view');
   const search = $('#info-search');
   const docDate = new Intl.DateTimeFormat('ca-ES', { dateStyle: 'long', timeZone: 'UTC' });
   const monthDate = new Intl.DateTimeFormat('ca-ES', { month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -39,6 +38,24 @@
   let month = current.year + '-' + current.month;
   const dayText = (date) => docDate.format(new Date(date + 'T12:00:00Z'));
   const normalize = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  // Prefer official dates. When only the PDF upload month is known, use it for
+  // ordering within the catalogue, never as a displayed publication date.
+  const recency = (row) => row.date || (row.url.match(/\/uploads\/(20\d{2})\/(\d{2})\//)?.slice(1).join('-') || '') + '-00';
+  const recentFirst = (a,b) => recency(b).localeCompare(recency(a));
+  const topics = {
+    normativa:'Normativa', competicio:'Competició', convocatoria:'Convocatòria',
+    tecnificacio:'Tecnificació ARC', circular:'Circular', comunicat:'Comunicat',
+    calendari:'Calendari i horaris'
+  };
+  function theme(row, section) {
+    const words = normalize(row.title + ' ' + row.label);
+    if (section === 'rules' || /reglament|protocol|normativa|especificacions a les bases/.test(words)) return 'normativa';
+    if (/tecnificacio/.test(words)) return 'tecnificacio';
+    if (/convocatoria|pre.?seleccio/.test(words)) return 'convocatoria';
+    if (/calendari|pauta horaria|programa horari/.test(words)) return 'calendari';
+    if (/campionat|sistema de competicio|eliminator|ascens|descens|supercopa|copa|lliga/.test(words)) return 'competicio';
+    return /comunicat|nota informativa/.test(words) ? 'comunicat' : 'circular';
+  }
   const link = (href, label) => {
     const u = new URL(href);
     if (u.origin !== 'https://www.fcpatinatge.cat') throw new Error('Font no vàlida');
@@ -48,9 +65,10 @@
     a.rel = 'noopener noreferrer';
     return a;
   };
-  const card = (title, detail, href, label) => {
+  const card = (title, detail, href, label, topic) => {
     const box = el('article','zok-info-doc');
-    box.append(el('h3','',title));
+    box.dataset.topic = topic;
+    box.append(el('span','zok-info-topic',topics[topic]),el('h3','',title));
     if (detail) box.append(el('p','',detail));
     box.append(link(href,label));
     return box;
@@ -74,13 +92,13 @@
     function render() {
       const section = sections[area.value];
       const q = normalize(search.value.trim());
-      const rows = section.docs.filter((r) => normalize(r.title + ' ' + r.label + ' ' + (r.season || '')).includes(q));
+      const rows = section.docs.filter((r) => normalize(r.title + ' ' + r.label + ' ' + (r.season || '')).includes(q)).sort(recentFirst);
       content.replaceChildren();
       status.textContent = rows.length ? rows.length + ' PDF disponibles al llistat'
         : q ? 'No hi ha coincidències.' : 'La pàgina oficial no mostra cap PDF al seu llistat inicial.';
       for (const row of rows) {
         const heading = row.title === row.label ? row.title : row.title + ' · ' + row.label;
-        content.append(card(heading, [row.date ? dayText(row.date) : '', row.season || ''].filter(Boolean).join(' · '), row.url, 'Obre el PDF ↗'));
+        content.append(card(heading, [row.date ? dayText(row.date) : '', row.season || ''].filter(Boolean).join(' · '), row.url, 'Obre el PDF ↗',theme(row, area.value)));
       }
       more(section.url);
     }
@@ -90,20 +108,52 @@
   }
   function renderArc(data, extra) {
     const listed = data.sections.calendari;
-    const rows = data.sessions.concat(extra).sort((a,b) => (a.date+a.start).localeCompare(b.date+b.start));
-    const territorialPDF = extra.find((r) => r.area === 'Barcelona Nord').url;
-    const selected = (scope, group) => (!area.value || area.value === scope) &&
+    const rows = data.sessions.concat(extra).sort((a,b) => b.date.localeCompare(a.date) || b.start.localeCompare(a.start));
+    const territorialPDF = extra.find((r) => r.area === 'Barcelona Nord')?.url;
+    const zoneButtons = [...document.querySelectorAll('[data-arc-zone]')];
+    const viewButtons = [...document.querySelectorAll('[data-arc-view]')];
+    const zoneLabels = {nord:'Barcelona Nord',sud:'Barcelona Sud',cat:'Catalunya',girona:'Girona',lleida:'Lleida',tgn:'Tarragona',territorial:'Territorials'};
+    const zoneOf = (value) => {
+      const t = normalize(value);
+      if (/\bbarcelona nord\b/.test(t)) return 'nord';
+      if (/\bbarcelona sud\b/.test(t)) return 'sud';
+      if (/\bgirona\b/.test(t)) return 'girona';
+      if (/\blleida\b/.test(t)) return 'lleida';
+      if (/\btarragona\b/.test(t)) return 'tgn';
+      if (t === 'catalunya') return 'cat';
+      return 'territorial';
+    };
+    const storageKey = 'zonaok_arc_zona_v1';
+    let zone = 'all';
+    let view = 'calendar';
+    try {
+      const saved = localStorage.getItem(storageKey);
+      if (zoneButtons.some((b) => b.dataset.arcZone === saved)) zone = saved;
+    } catch {}
+    const selected = (zones, group) => (zone === 'all' || zones.includes(zone)) &&
       (!category.value || category.value === group);
     function drawDocs() {
-      const docs = listed.docs.filter((r) => selected(r.territorial ? 'Territorials' : 'Catalunya',r.category))
-        .sort((a,b) => (b.date || '').localeCompare(a.date || ''));
+      const docs = listed.docs.map((r) => {
+        const label = normalize(r.label);
+        const seasonTitle = normalize(r.title);
+        const zones = !r.territorial ? ['cat']
+          : /\bbarcelona nord i sud\b/.test(label) ? ['nord','sud']
+          : /\b(barcelona nord|barcelona sud|girona|lleida|tarragona)\b/.test(label) ? [zoneOf(label)]
+          : /\b(barcelona nord|barcelona sud|girona|lleida|tarragona)\b/.test(seasonTitle) ? [zoneOf(seasonTitle)]
+          : ['territorial'];
+        return {...r,zones};
+      }).filter((r) => selected(r.zones,r.category)).map((r) => ({
+        ...r, title:r.label, topic:theme(r,'calendari'), linkLabel:'Obre el PDF ↗',
+        detail:[r.zones.map((z) => zoneLabels[z]).join(' i '),r.season,r.category !== 'Altres' ? r.category : ''].filter(Boolean).join(' · ')
+      }));
+      if (territorialPDF && ['all','nord','sud'].includes(zone) && category.value !== 'Altres') {
+        docs.push({title:'Tecnificació ARC · Barcelona Nord i Sud',season:'2026-2027',
+          detail:'Calendari territorial 2026–27 · Aleví, Infantil, FEM13 i FEM15',
+          url:territorialPDF,linkLabel:'Obre el calendari (PDF) ↗',topic:'tecnificacio'});
+      }
+      docs.sort(recentFirst);
       status.textContent = docs.length ? 'Convocatòries i documents publicats per la FECAPA.' : 'Cap document amb aquests filtres.';
-      if (['','Territorials'].includes(area.value) && category.value !== 'Altres') {
-        content.append(card('Tecnificació ARC · Barcelona Nord i Sud','Calendari territorial 2026–27 · Aleví, Infantil, FEM13 i FEM15',territorialPDF,'Obre el calendari (PDF) ↗'));
-      }
-      for (const doc of docs) {
-        content.append(card(doc.label,[doc.territorial ? 'Territorials' : 'Catalunya', doc.season, doc.category !== 'Altres' ? doc.category : ''].filter(Boolean).join(' · '),doc.url,'Obre el PDF ↗'));
-      }
+      for (const doc of docs) content.append(card(doc.title,doc.detail,doc.url,doc.linkLabel,doc.topic));
       more(listed.url,'Consulta l’arxiu oficial complet ↗');
     }
     function drawMonth(focusDirection) {
@@ -129,7 +179,7 @@
         if (focusDirection === change) requestAnimationFrame(() => b.focus());
       }
       content.append(controls);
-      const matching = rows.filter((r) => r.date.startsWith(month) && selected(r.area === 'Catalunya' ? 'Catalunya' : 'Territorials',r.category));
+      const matching = rows.filter((r) => r.date.startsWith(month) && selected([zoneOf(r.area)],r.category));
       if (!matching.length) content.append(el('p','','No hi ha sessions confirmades al llistat per a aquest mes i filtres.'));
       let previous;
       for (const item of matching) {
@@ -139,15 +189,23 @@
         }
         const interval = item.start + (item.end ? '–' + item.end : '');
         const title = item.title === 'Control de preselecció' ? item.category + ' · ' + item.title : item.title;
-        content.append(card(title,[interval,item.place,item.area].filter(Boolean).join(' · '),item.url,item.area === 'Catalunya' ? 'Obre la convocatòria (PDF) ↗' : 'Obre el calendari (PDF) ↗'));
+        content.append(card(title,[interval,item.place,item.area].filter(Boolean).join(' · '),item.url,item.area === 'Catalunya' ? 'Obre la convocatòria (PDF) ↗' : 'Obre el calendari (PDF) ↗',item.area === 'Catalunya' ? 'convocatoria' : 'tecnificacio'));
       }
     }
     function render(focusDirection) {
       content.replaceChildren();
-      if (view.value === 'docs') drawDocs();
+      viewButtons.forEach((b) => b.setAttribute('aria-pressed',String(b.dataset.arcView === view)));
+      zoneButtons.forEach((b) => b.setAttribute('aria-pressed',String(b.dataset.arcZone === zone)));
+      if (view === 'docs') drawDocs();
       else drawMonth(focusDirection);
     }
-    [area,category,view].forEach((control) => control.addEventListener('change',() => render()));
+    zoneButtons.forEach((b) => b.addEventListener('click',() => {
+      zone = b.dataset.arcZone;
+      try { localStorage.setItem(storageKey,zone); } catch {}
+      render();
+    }));
+    viewButtons.forEach((b) => b.addEventListener('click',() => { view = b.dataset.arcView; render(); }));
+    category.addEventListener('change',() => render());
     render();
   }
   (async () => {

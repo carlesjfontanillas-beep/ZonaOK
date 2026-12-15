@@ -30,3 +30,27 @@
 .zok-about-footer{text-align:center;color:#c2d7e8;font-weight:700;font-size:.86rem}
 .zok-info-app > .mast a.zok-home-top{display:inline-grid;place-items:center;text-decoration:none}
 @media(max-width:360px){.zok-info-controls.zok-info-arc-controls:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Botons oficials i filtres ARC; els rètols de tema no depenen del color. */
+.zok-info .zok-info-official{gap:8px}
+.zok-info .zok-info-official a{display:inline-flex;align-items:center;padding:6px 11px;min-height:36px;border:1px solid #35c5ef;border-radius:10px;background:#173a57;color:#a7e4ff;text-decoration:none;line-height:1.15}
+.zok-info .zok-info-official a+a{border-color:#fbc252;color:#ffce72}
+.zok-info-controls.zok-info-arc-controls:not([hidden]){grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:end}
+.zok-info-arc-view{display:flex;gap:4px;min-width:0}
+.zok-info-arc-view button,.zok-info-zone-buttons button{font-family:inherit;font-weight:700;font-size:.88rem;line-height:1.15;cursor:pointer;background:#183c58;color:#eef8ff;border:1px solid #6d8ca5;border-radius:8px;padding:6px 8px;min-height:38px}
+.zok-info-arc-view button{flex:1}
+.zok-info :is(.zok-info-arc-view,.zok-info-zone-buttons) button[aria-pressed="true"]{background:#ffcb6b;border-color:#ffcb6b;color:#10273c}
+.zok-info-zones{grid-column:1/-1;min-width:0;margin:0;padding:0;border:0}
+.zok-info-zones legend{margin:0 0 5px;padding:0;font-size:.87rem;font-weight:700}
+.zok-info-zone-buttons{display:flex;flex-wrap:wrap;gap:5px}
+.zok-info-zone-buttons button{min-height:36px}
+.zok-info-doc[data-topic]{--topic:#e1c4ff;border-inline-start:3px solid var(--topic)}
+.zok-info-doc[data-topic="normativa"]{--topic:#ffcf80}
+.zok-info-doc[data-topic="competicio"]{--topic:#9cddff}
+.zok-info-doc[data-topic="convocatoria"]{--topic:#a8eac7}
+.zok-info-doc[data-topic="tecnificacio"]{--topic:#e1c4ff}
+.zok-info-doc[data-topic="circular"]{--topic:#ffbb9b}
+.zok-info-doc[data-topic="comunicat"]{--topic:#f7bce3}
+.zok-info-doc[data-topic="calendari"]{--topic:#a2e8e1}
+.zok-info-topic{display:inline-flex;max-width:100%;margin-bottom:5px;padding:2px 6px;border:1px solid var(--topic);border-radius:5px;color:var(--topic);font-size:.72rem;font-weight:800;line-height:1.2}
+@media(max-width:350px){.zok-info-arc-view button{font-size:.77rem;padding-inline:4px}.zok-info .zok-info-official a{font-size:.86rem;padding-inline:7px}}

@@ -9,12 +9,12 @@
 <link rel="stylesheet" href="zonaok-push-header.css?v=20261125-push6-page">
 <link rel="stylesheet" href="zonaok-disseny.css?v=20261214-agenda-hc1">
 <link rel="stylesheet" href="zonaok-profile.css?v=20261215-perfil2">
-<link rel="stylesheet" href="zonaok-informacio.css?v=1">
+<link rel="stylesheet" href="zonaok-informacio.css?v=2">
 <script src="zonaok-admin-device.js?v=20261126-admin-device1" defer></script>
 <script src="zonaok-nav-shared.js?v=20261210-inicials-alineades1" defer></script>
 <script src="jugadors-nav.js?v=20261209-icones-directes4" defer></script>
 <script src="zonaok-profile.js?v=20261215-perfil1" defer></script>
-<script src="zonaok-informacio.js?v=1" defer></script>
+<script src="zonaok-informacio.js?v=2" defer></script>
 </head><body>
 <main class="app zok-info-app">
 <header class="mast">
@@ -40,11 +40,26 @@
 <section class="section zok-info" data-info="arc" aria-labelledby="info-title">
 <div class="section-head"><div><span class="overline">ALT RENDIMENT · HOQUEI PATINS</span><h1 id="info-title">Circulars ARC</h1></div></div>
 <p>Calendari, convocatòries i jornades de tecnificació del Programa ARC d’hoquei patins.</p>
-<div class="zok-info-sources"><a href="https://www.fcpatinatge.cat/alt-rendiment/programes-oficials/hoquei-patins/" target="_blank" rel="noopener noreferrer">Programa ARC ↗</a><a href="https://www.fcpatinatge.cat/alt-rendiment/programes-oficials/hoquei-patins/calendari/" target="_blank" rel="noopener noreferrer">Calendari oficial ↗</a></div>
+<div class="zok-info-sources zok-info-official" role="group" aria-label="Enllaços oficials"><a href="https://www.fcpatinatge.cat/alt-rendiment/programes-oficials/hoquei-patins/" target="_blank" rel="noopener noreferrer">Programa ARC ↗</a><a href="https://www.fcpatinatge.cat/alt-rendiment/programes-oficials/hoquei-patins/calendari/" target="_blank" rel="noopener noreferrer">Calendari oficial ↗</a></div>
 <div class="zok-info-controls zok-info-arc-controls" hidden>
-<label>Vista <select id="info-view"><option value="calendar">Calendari</option><option value="docs">Documents</option></select></label>
-<label>Àmbit <select id="info-area"><option value="">Tots</option><option>Catalunya</option><option>Territorials</option></select></label>
+<div class="zok-info-arc-view" role="group" aria-label="Vista">
+<button type="button" data-arc-view="calendar" aria-pressed="true">Calendari</button>
+<button type="button" data-arc-view="docs" aria-pressed="false">Documents</button>
+</div>
 <label>Categoria <select id="info-category"><option value="">Totes</option><option>Aleví</option><option>Infantil</option><option>FEM13</option><option>FEM15</option><option>Altres</option></select></label>
+<fieldset id="info-zones" class="zok-info-zones">
+<legend>Zona</legend>
+<div class="zok-info-zone-buttons">
+<button type="button" data-arc-zone="all" aria-pressed="true">Totes</button>
+<button type="button" data-arc-zone="nord" aria-pressed="false">Barcelona Nord</button>
+<button type="button" data-arc-zone="sud" aria-pressed="false">Barcelona Sud</button>
+<button type="button" data-arc-zone="cat" aria-pressed="false">Catalunya</button>
+<button type="button" data-arc-zone="girona" aria-pressed="false">Girona</button>
+<button type="button" data-arc-zone="lleida" aria-pressed="false">Lleida</button>
+<button type="button" data-arc-zone="tgn" aria-pressed="false">Tarragona</button>
+<button type="button" data-arc-zone="territorial" aria-pressed="false">Altres territorials</button>
+</div>
+</fieldset>
 </div>
 <p id="info-status" role="status">Carregant el calendari…</p>
 <div id="info-content"></div>
