@@ -71,6 +71,7 @@
     const name = norm(value);
     return clean(value);
   }
+  const isVenue = name => /^(?:PAVELLO|POLIESPORTIU|PISTA\s+\d|MUNICIPAL D ESPORTS)/.test(norm(name));
   const clubCatalog = () => import('./zonaok-club-catalog.mjs?v=20261215-club-id1');
   function buildCatalog(agenda, classifications, clubLogos = {}, makeClubResolver) {
     const teamRecords = new Map();
