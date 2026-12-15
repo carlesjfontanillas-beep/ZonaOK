@@ -24,11 +24,15 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+      - run: python -m pip install 'playwright==1.62.0'
+      - run: python -m unittest discover -s tests -p test_hc_agenda_replay.py -q
       - name: Validar i publicar només la captura aprovada a main
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          packet="$RUNNER_TEMP/agenda-hc-verificada-delta.json"
+          git show "$GITHUB_SHA:imports/agenda-hc-verificada-delta.json" > "$packet"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           for i in 1 2 3; do
@@ -43,7 +47,7 @@ jobs:
               echo 'No es publica: fora de la finestra de recuperació HC.'
               exit 0
             fi
-            python scripts/zonaok_hc_agenda_replay.py imports/agenda-hc-verificada-delta.json
+            python scripts/zonaok_hc_agenda_replay.py "$packet"
             git add -- zonaok-tots-partits.json zonaok-tots-resultats-7dies.json zonaok-actes.json
             if git diff --cached --quiet; then
               echo 'Cap dada nova aplicable.'
@@ -53,6 +57,12 @@ jobs:
             git commit -m 'HC: publicar dades FECAPA verificades amb WebKit'
             if git push origin HEAD:main; then
               gh workflow run zonaok-pages-selective.yml --repo "$GITHUB_REPOSITORY" --ref main
+              if python scripts/zonaok_push_agenda_changes.py --federation HC --before "$(git rev-parse HEAD^)" --after "$(git rev-parse HEAD)" --output "$RUNNER_TEMP/agenda-push.json" --has-events; then
+                gh workflow run zonaok-push-events.yml --repo "$GITHUB_REPOSITORY" --ref main -f test_scenario=agenda_changes -f federation=HC -f event_source=agenda -f before_sha="$(git rev-parse HEAD^)" -f after_sha="$(git rev-parse HEAD)"
+              else
+                rc=$?
+                if [[ "$rc" != 3 ]]; then exit "$rc"; fi
+              fi
               exit 0
             fi
             sleep 2
