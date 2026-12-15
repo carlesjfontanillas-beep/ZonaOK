@@ -172,7 +172,8 @@
   function renderArc(data, extra) {
     const listed = data.sections.calendari;
     const rows = data.sessions.concat(extra).filter((r) => r.date >= '2026-07-01' && r.date < '2027-07-01').sort((a,b) => b.date.localeCompare(a.date) || b.start.localeCompare(a.start));
-    const scheduledDocs = new Set(rows.map((r) => r.url));
+    const territorialPDF = extra.find((r) => r.area === 'Barcelona Nord')?.url;
+    let arcIndex, latestRender = 0;
     const zoneButtons = [...document.querySelectorAll('[data-arc-zone]')];
     const zoneLabels = {nord:'Barcelona Nord',sud:'Barcelona Sud',cat:'Catalunya',girona:'Girona',lleida:'Lleida',tgn:'Tarragona',territorial:'Territorials'};
     const zoneOf = (value) => {
@@ -187,36 +188,44 @@
     };
     const storageKey = 'zonaok_arc_zona_v1';
     let zone = 'all';
-    let extrasOpen = false;
     try {
       const saved = localStorage.getItem(storageKey);
       if (zoneButtons.some((b) => b.dataset.arcZone === saved)) zone = saved;
     } catch {}
     const selected = (zones, group) => (zone === 'all' || zones.includes(zone)) &&
       (!category.value || category.value === group);
-    function drawOtherDocuments() {
-      const docs = listed.docs.filter((r) => currentSeason(r) && !scheduledDocs.has(r.url)).map((r) => {
+    function drawDocuments(query, index = {}, unavailable = false) {
+      const docs = listed.docs.filter(currentSeason).map((r) => {
         const label = normalize(r.label);
-        const seasonTitle = normalize(r.title);
+        const heading = normalize(r.title);
         const zones = !r.territorial ? ['cat']
           : /\bbarcelona nord i sud\b/.test(label) ? ['nord','sud']
           : /\b(barcelona nord|barcelona sud|girona|lleida|tarragona)\b/.test(label) ? [zoneOf(label)]
-          : /\b(barcelona nord|barcelona sud|girona|lleida|tarragona)\b/.test(seasonTitle) ? [zoneOf(seasonTitle)]
+          : /\b(barcelona nord|barcelona sud|girona|lleida|tarragona)\b/.test(heading) ? [zoneOf(heading)]
           : ['territorial'];
         return {...r,zones};
-      }).filter((r) => selected(r.zones,r.category)).map((r) => ({
-        ...r, title:r.label, topic:theme(r,'calendari'),
-        detail:[r.zones.map((z) => zoneLabels[z]).join(' i '),r.season,r.category !== 'Altres' ? r.category : ''].filter(Boolean).join(' · ')
-      }));
-      docs.sort(recentFirst);
-      if (!docs.length) return;
-      const panel = el('details','zok-info-extra');
-      panel.open = extrasOpen;
-      const toggle = el('summary','','Altres documents de la temporada');
-      const list = el('div','zok-info-extra-list');
-      for (const doc of docs) list.append(card(doc.title,doc.detail,doc.url,doc.topic));
-      panel.append(toggle,list);
-      panel.addEventListener('toggle',() => { extrasOpen = panel.open; });
+      }).filter((r) => selected(r.zones,r.category));
+      if (territorialPDF && ['all','nord','sud'].includes(zone) && category.value !== 'Altres') {
+        docs.push({title:'Tecnificació ARC · Barcelona Nord i Sud',label:'Calendari de tecnificació ARC · Barcelona Nord i Sud',
+          season:'2026-2027', zones:['nord','sud'], category:'Aleví, Infantil, FEM13 i FEM15',url:territorialPDF});
+      }
+      const words = query.match(/[a-z0-9]+/g) || [];
+      const list = el('div','zok-info-arc-doc-list');
+      for (const row of docs.sort(recentFirst)) {
+        const meta = index[row.url] || {};
+        const inside = normalize(meta.terms || '');
+        const title = normalize([row.label,row.category,row.season,row.zones.map(z=>zoneLabels[z]).join(' '),row.date].filter(Boolean).join(' '));
+        if (words.length && !words.every(w => title.includes(w) || inside.includes(w))) continue;
+        const pdfMatch = words.some(w => !title.includes(w) && inside.includes(w));
+        const detail = [row.zones.map((z)=>zoneLabels[z]).join(' i '),row.category !== 'Altres' ? row.category : '',
+          meta.schedule, pdfMatch ? 'Trobat dins del PDF' : ''].filter(Boolean).join(' · ');
+        list.append(card(row.label,detail,row.url,theme(row,'calendari'),row.date));
+      }
+      const panel = el('section','zok-info-arc-docs');
+      panel.append(el('h2','zok-info-arc-doc-title','Documents 2026/27'));
+      if (list.childElementCount) panel.append(list);
+      else panel.append(el('p','',words.length ? 'No hi ha coincidències.' : 'No he trobat documents d’aquesta zona i categoria per al 2026/27.'));
+      if (unavailable) panel.append(el('p','','No s’ha pogut carregar la cerca dins dels PDF. Els títols es poden cercar igualment.'));
       content.append(panel);
     }
     function drawMonth(focusDirection) {
@@ -252,10 +261,25 @@
       }
     }
     function render(focusDirection) {
+      const id = ++latestRender;
+      const query = normalize(search.value.trim());
       content.replaceChildren();
       zoneButtons.forEach((b) => b.setAttribute('aria-pressed',String(b.dataset.arcZone === zone)));
-      drawMonth(focusDirection);
-      drawOtherDocuments();
+      status.hidden = true;
+      status.textContent = '';
+      if (!query) drawMonth(focusDirection);
+      // Start with titles and catalogue metadata, then add public PDF keywords.
+      drawDocuments(query);
+      if (!arcIndex) arcIndex = read('zonaok-arc-pdf-search.json').then((index) => index.docs);
+      arcIndex.then(index => {
+        if (id !== latestRender) return;
+        content.querySelector('.zok-info-arc-docs')?.remove();
+        drawDocuments(query,index);
+      }).catch(() => {
+        if (id !== latestRender || !query) return;
+        content.querySelector('.zok-info-arc-docs')?.remove();
+        drawDocuments(query,{},true);
+      });
     }
     zoneButtons.forEach((b) => b.addEventListener('click',() => {
       zone = b.dataset.arcZone;
@@ -263,6 +287,7 @@
       render();
     }));
     category.addEventListener('change',() => render());
+    search.addEventListener('input',() => render());
     render();
   }
   (async () => {
