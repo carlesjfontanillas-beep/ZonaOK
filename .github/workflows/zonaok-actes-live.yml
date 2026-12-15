@@ -1,7 +1,5 @@
 name: "ZonaOK - Actes i jugadors EN DIRECTE (Safari / WebKit)"
 on:
-  schedule:
-    - cron: '12,42 * * * *'
   workflow_dispatch:
   # Repairs to the official-acta reader get one gated validation run.
   push:
@@ -13,6 +11,9 @@ on:
         type: boolean
         default: false
       nightly:
+        type: boolean
+        default: false
+      recovery_only:
         type: boolean
         default: false
 env:
@@ -31,7 +32,7 @@ concurrency:
 jobs:
   recent:
     runs-on: ubuntu-latest
-    timeout-minutes: ${{ (inputs.nightly || github.event_name == 'schedule') && 14 || 35 }}
+    timeout-minutes: ${{ (inputs.nightly || inputs.recovery_only) && 14 || 35 }}
     env:
       ZONAOK_ACTES_WINDOW: live
       GH_TOKEN: ${{ github.token }}
@@ -156,7 +157,7 @@ jobs:
           done
           if [ "$published" != true ]; then exit 1; fi
           # The HC Dades wrapper runs standings even when no acta was needed.
-          if [[ "$ZONAOK_URGENT_LIVE" == 1 || "${{ inputs.nightly || false }}" == true ]]; then exit 0; fi
+          if [[ "$ZONAOK_URGENT_LIVE" == 1 || "${{ inputs.nightly || false }}" == true || "${{ inputs.recovery_only || false }}" == true ]]; then exit 0; fi
           # Si s'acaba de recuperar l'IDP, Classificacions ja pot resoldre el grup.
           # Skip redundant refreshes: no active/queued run and at least 8 min since the last dispatch.
           if waiting=$(gh run list --workflow zonaok-classificacions-auto.yml --repo "$GITHUB_REPOSITORY" --branch main --limit 30 --json status,createdAt --jq '[.[] | select(.status != "completed" or ((.createdAt | fromdateiso8601) > (now - 480)))] | length') && [ "$waiting" = 0 ]; then

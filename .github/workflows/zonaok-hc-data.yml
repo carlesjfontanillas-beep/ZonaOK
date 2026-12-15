@@ -1,7 +1,7 @@
 name: "ZonaOK - HC Dades"
 on:
   schedule:
-    - cron: '37 * * * *'
+    - cron: '7,37 * * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -10,11 +10,79 @@ concurrency:
   group: zonaok-hc-data
   cancel-in-progress: false
 jobs:
+  postpartit:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.gate.outputs.run }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONPATH: scripts
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            scripts
+            zonaok-tots-partits.json
+            imports/actes-live-state.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - id: gate
+        name: Obrir només el torn postpartit sense altres importacions actives
+        run: |
+          python - <<'PY'
+          import json,os,subprocess
+          from datetime import datetime,timezone
+          from zonaok_live_finals import postmatch_recovery_window,recent_acta_final
+          from zonaok_match_cycle import ACTIVE,hc_capture_due, sport_phase,runs
+          now=datetime.now(timezone.utc)
+          rows=json.load(open('zonaok-tots-partits.json'))['matches']
+          hc=[r for r in rows if str(r.get('source') or '').strip().upper() not in ('HE','WS')]
+          try:
+            last=json.load(open('imports/actes-live-state.json')).get('lastActs',{})
+          except (OSError,ValueError):
+            last={}
+          reason=''
+          if not postmatch_recovery_window(hc,now):
+            reason='Fora de la finestra postpartit HC'
+          elif sport_phase('hc',now) in ('live','prepare') or any(hc_capture_due(hc,now)):
+            reason='Torn prioritari de marcadors HC'
+          elif not last.get('pendingCompleteActs') and not any(recent_acta_final(r,now) and r.get('actaState')!='available' for r in hc):
+            reason='Sense actes pendents; es manté el repàs habitual d’actes incompletes'
+          else:
+            workflows=[
+              'zonaok-hc-import-live.yml','zonaok-he-auto.yml','zonaok-he-data.yml',
+              'zonaok-ws-import-live.yml','zonaok-ws-dades.yml',
+              'zonaok-actes-live.yml','zonaok-nocturn-hc-actes.yml',
+              'zonaok-classificacions-auto.yml','zonaok-hc-agenda-fecapa.yml',
+              'zonaok-hc-agenda-recovery.yml','zonaok-auto-agenda.yml',
+              'zonaok-nocturn-hc-agenda.yml','zonaok-hc-agenda-replay.yml',
+            ]
+            try:
+              for workflow in workflows:
+                if any(r['status'] in ACTIVE for r in runs(workflow)):
+                  reason='Importació activa o en cua: '+workflow
+                  break
+            except (subprocess.SubprocessError,KeyError,ValueError):
+              reason='Cua no verificable; es conserva el proper torn'
+          print(reason or 'Torn postpartit HC lliure')
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:print('run='+str(not reason).lower(),file=f)
+          PY
   actes:
+    needs: postpartit
+    if: ${{ always() && (github.event_name != 'schedule' || needs.postpartit.outputs.run == 'true') }}
     uses: ./.github/workflows/zonaok-actes-live.yml
     with:
       match_cycle_only: ${{ github.event_name != 'schedule' }}
+      recovery_only: ${{ github.event_name == 'schedule' }}
   classificacions:
+    needs: actes
+    if: ${{ always() && !cancelled() }}
     uses: ./.github/workflows/zonaok-classificacions-auto.yml
     with:
       scope: live

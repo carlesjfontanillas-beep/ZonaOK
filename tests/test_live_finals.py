@@ -94,3 +94,22 @@ class LiveFinals(unittest.TestCase):
         groups['competitions']['4784:a']['standingsAt']='2026-11-29T12:10:00Z'
         self.assertEqual(targets({'matches':[r]},groups,clock,include_yesterday=True),{})
 if __name__=='__main__':unittest.main()
+
+class PostmatchActaWindow(unittest.TestCase):
+    def test_runs_in_daytime_after_a_recent_hc_final_only(self):
+        from zonaok_live_finals import postmatch_recovery_window
+        now=datetime(2026,12,15,10,30,tzinfo=timezone.utc)
+        r={'iso':'2026-12-14','time':'22:00','homeScore':2,'awayScore':2,'status':'FINAL','competition':'2ª CATALANA'}
+        self.assertTrue(postmatch_recovery_window([r],now))
+        self.assertFalse(postmatch_recovery_window([dict(r, source='HE')],now))
+        self.assertFalse(postmatch_recovery_window([dict(r, status='EN JOC')],now))
+        self.assertFalse(postmatch_recovery_window([r],now+timedelta(hours=6)))
+        self.assertFalse(postmatch_recovery_window([r],datetime(2026,12,14,22,30,tzinfo=timezone.utc)))
+
+    def test_recently_imported_late_final_opens_a_bounded_window(self):
+        from zonaok_live_finals import postmatch_recovery_window
+        now=datetime(2026,12,15,10,30,tzinfo=timezone.utc)
+        r={'iso':'2026-12-14','time':'12:00','homeScore':3,'awayScore':1,'status':'FINAL',
+           'competition':'INFANTIL OR','finalDetectedAt':'2026-12-15T10:00:00Z'}
+        self.assertTrue(postmatch_recovery_window([r],now))
+        self.assertFalse(postmatch_recovery_window([r],now+timedelta(hours=3)))
