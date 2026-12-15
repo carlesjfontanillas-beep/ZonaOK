@@ -153,3 +153,14 @@ body main.app .zok-info:is([data-info="fecapa"],[data-info="rfep"]) #info-conten
   padding-inline:7px 23px;background-position:right 6px center;background-size:12px 12px
  }
 }
+
+.zok-info[data-info="arc"] .zok-info-arc-controls:not([hidden]){grid-template-columns:minmax(0,1fr)}
+.zok-info[data-info="arc"] .zok-info-extra{min-width:0}
+.zok-info[data-info="arc"] .zok-info-extra summary{
+ padding:8px 10px;border:1px solid #6d8ca560;border-radius:10px;background:#173a57;
+ color:#ffcf80;font-size:.88rem;font-weight:750;cursor:pointer
+}
+.zok-info[data-info="arc"] .zok-info-extra-list{
+ display:grid;row-gap:var(--zok-vertical-space,7px);margin-top:var(--zok-vertical-space,7px)
+}
+.zok-info[data-info="arc"] .zok-info-extra-list>.zok-info-doc{margin-block:0}

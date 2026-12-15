@@ -172,9 +172,8 @@
   function renderArc(data, extra) {
     const listed = data.sections.calendari;
     const rows = data.sessions.concat(extra).filter((r) => r.date >= '2026-07-01' && r.date < '2027-07-01').sort((a,b) => b.date.localeCompare(a.date) || b.start.localeCompare(a.start));
-    const territorialPDF = extra.find((r) => r.area === 'Barcelona Nord')?.url;
+    const scheduledDocs = new Set(rows.map((r) => r.url));
     const zoneButtons = [...document.querySelectorAll('[data-arc-zone]')];
-    const viewButtons = [...document.querySelectorAll('[data-arc-view]')];
     const zoneLabels = {nord:'Barcelona Nord',sud:'Barcelona Sud',cat:'Catalunya',girona:'Girona',lleida:'Lleida',tgn:'Tarragona',territorial:'Territorials'};
     const zoneOf = (value) => {
       const t = normalize(value);
@@ -188,16 +187,15 @@
     };
     const storageKey = 'zonaok_arc_zona_v1';
     let zone = 'all';
-    let view = 'calendar';
+    let extrasOpen = false;
     try {
       const saved = localStorage.getItem(storageKey);
       if (zoneButtons.some((b) => b.dataset.arcZone === saved)) zone = saved;
     } catch {}
     const selected = (zones, group) => (zone === 'all' || zones.includes(zone)) &&
       (!category.value || category.value === group);
-    function drawDocs() {
-      status.hidden = false;
-      const docs = listed.docs.filter(currentSeason).map((r) => {
+    function drawOtherDocuments() {
+      const docs = listed.docs.filter((r) => currentSeason(r) && !scheduledDocs.has(r.url)).map((r) => {
         const label = normalize(r.label);
         const seasonTitle = normalize(r.title);
         const zones = !r.territorial ? ['cat']
@@ -210,14 +208,16 @@
         ...r, title:r.label, topic:theme(r,'calendari'),
         detail:[r.zones.map((z) => zoneLabels[z]).join(' i '),r.season,r.category !== 'Altres' ? r.category : ''].filter(Boolean).join(' · ')
       }));
-      if (territorialPDF && ['all','nord','sud'].includes(zone) && category.value !== 'Altres') {
-        docs.push({title:'Tecnificació ARC · Barcelona Nord i Sud',season:'2026-2027',
-          detail:'Calendari territorial 2026–27 · Aleví, Infantil, FEM13 i FEM15',
-          url:territorialPDF,topic:'tecnificacio'});
-      }
       docs.sort(recentFirst);
-      status.textContent = docs.length ? 'Convocatòries i documents publicats per la FECAPA.' : 'Cap document de la temporada 2026/27 amb aquests filtres.';
-      for (const doc of docs) content.append(card(doc.title,doc.detail,doc.url,doc.topic));
+      if (!docs.length) return;
+      const panel = el('details','zok-info-extra');
+      panel.open = extrasOpen;
+      const toggle = el('summary','','Altres documents de la temporada');
+      const list = el('div','zok-info-extra-list');
+      for (const doc of docs) list.append(card(doc.title,doc.detail,doc.url,doc.topic));
+      panel.append(toggle,list);
+      panel.addEventListener('toggle',() => { extrasOpen = panel.open; });
+      content.append(panel);
     }
     function drawMonth(focusDirection) {
       status.hidden = true;
@@ -253,17 +253,15 @@
     }
     function render(focusDirection) {
       content.replaceChildren();
-      viewButtons.forEach((b) => b.setAttribute('aria-pressed',String(b.dataset.arcView === view)));
       zoneButtons.forEach((b) => b.setAttribute('aria-pressed',String(b.dataset.arcZone === zone)));
-      if (view === 'docs') drawDocs();
-      else drawMonth(focusDirection);
+      drawMonth(focusDirection);
+      drawOtherDocuments();
     }
     zoneButtons.forEach((b) => b.addEventListener('click',() => {
       zone = b.dataset.arcZone;
       try { localStorage.setItem(storageKey,zone); } catch {}
       render();
     }));
-    viewButtons.forEach((b) => b.addEventListener('click',() => { view = b.dataset.arcView; render(); }));
     category.addEventListener('change',() => render());
     render();
   }
