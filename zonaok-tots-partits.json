@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-15T07:30:01Z",
+  "updatedAt": "2026-12-15T07:48:44Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-14T04:04:51Z",
@@ -211100,28 +211100,6 @@
     {
       "iso": "2027-01-10",
       "time": "15:45",
-      "competition": "FEM 11 PLATA",
-      "home": "CP CORBERA",
-      "away": "IGUALADA FEMENÍ HCP",
-      "venue": "PAVELLÓ MUNICIPAL D ESPORTS CORBERA",
-      "homeLogo": "",
-      "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
-      "status": "",
-      "round": "",
-      "homeScore": null,
-      "awayScore": null,
-      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "",
-      "scoreSource": "",
-      "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
-    },
-    {
-      "iso": "2027-01-10",
-      "time": "15:45",
       "competition": "INFANTIL OR 8",
       "home": "INNOAESTHETICS HC SANT JUST A",
       "away": "CH MATARÓ A",
@@ -219405,7 +219383,7 @@
       "lastAgendaAt": "2026-11-27T06:12:13Z"
     },
     {
-      "iso": "2027-01-17",
+      "iso": "2027-01-31",
       "time": "10:00",
       "competition": "MINIFEM 2ª FASE",
       "home": "CPI LA SAGRERA",
@@ -219424,7 +219402,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:45:55Z",
+      "agendaScheduleChange": {
+        "previousIso": "2027-01-17",
+        "previousTime": "10:00",
+        "capturedAt": "2026-12-15T07:45:55Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2027-01-17",
@@ -292265,7 +292249,7 @@
     }
   ],
   "stats": {
-    "total": 12253,
+    "total": 12252,
     "withScores": 7353,
     "withActaLinks": 7252,
     "verifiedActes": 7159
