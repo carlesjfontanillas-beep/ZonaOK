@@ -145,6 +145,7 @@
     const selected = (zones, group) => (zone === 'all' || zones.includes(zone)) &&
       (!category.value || category.value === group);
     function drawDocs() {
+      status.hidden = false;
       const docs = listed.docs.filter(currentSeason).map((r) => {
         const label = normalize(r.label);
         const seasonTitle = normalize(r.title);
@@ -168,7 +169,8 @@
       for (const doc of docs) content.append(card(doc.title,doc.detail,doc.url,doc.topic));
     }
     function drawMonth(focusDirection) {
-      status.textContent = 'Sessions amb data publicada. Consulta el PDF oficial abans d’anar-hi.';
+      status.hidden = true;
+      status.textContent = '';
       const controls = el('div','zok-info-month');
       for (const change of [-1,0,1]) {
         if (!change) {
@@ -234,6 +236,7 @@
       }
       $('.zok-info-controls').hidden = false;
     } catch (error) {
+      status.hidden = false;
       content.replaceChildren();
       status.textContent = 'No s’ha pogut carregar el llistat. Els enllaços oficials de dalt continuen disponibles.';
       console.warn('ZonaOK informació:',error);
