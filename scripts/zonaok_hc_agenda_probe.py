@@ -2,6 +2,7 @@
 """Read-only check of the public, rendered FECAPA Agenda with production WebKit."""
 import asyncio
 import json
+import re
 from collections import Counter
 from urllib.parse import urlparse
 from playwright.async_api import async_playwright
@@ -13,15 +14,45 @@ async def run():
     report={}
     resources=Counter()
     errors=Counter()
+    dom=[]
+    runtime=Counter()
+    polling=set()
     async with async_playwright() as pw:
         browser,context=await chromium_context(pw)
+        async def sample(page):
+            for delay in (2,18):
+                await asyncio.sleep(delay)
+                if page.is_closed():
+                    return
+                try:
+                    state=await page.evaluate("""() => ({
+                      loading: !!document.querySelector('#sidgad-loading-overlay')?.getClientRects().length,
+                      filters: document.querySelectorAll('#sidgad-agenda-filtros button').length,
+                      cards: document.querySelectorAll('#sidgad-agenda-lista a.sidgad-ag-partido').length,
+                      tables: document.querySelectorAll('table').length,
+                      hasAgendaSetup: typeof SIDGAD_AGENDA === 'object'
+                    })""")
+                    dom.append(state)
+                except Exception:
+                    return
+
         def observe(page):
+            def start_sample():
+                task=asyncio.create_task(sample(page))
+                polling.add(task)
+                task.add_done_callback(polling.discard)
+            page.on('domcontentloaded',start_sample)
+            def pageerror(error):
+                runtime[re.sub(r'https?://\S+','[url]',str(error))[:150]]+=1
+            page.on('pageerror',pageerror)
+
             def response(res):
                 host=urlparse(res.url).hostname or ''
                 if host.endswith(('.fecapa.cat','.sidgad.es','.sidgad.cloud')):
                     path=urlparse(res.url).path
-                    if res.status>=400 or 'sidgad-agenda.js' in path or res.request.resource_type=='document':
-                        resources[(res.status,res.request.resource_type,host)]+=1
+                    if res.status>=400 or res.request.resource_type in ('document','script','fetch','xhr'):
+                        clean_path=re.sub(r'[0-9A-Za-z._-]{28,}','[redacted]',path)[:120]
+                        resources[(res.status,res.request.resource_type,host,clean_path,res.headers.get('content-type','')[:64])]+=1
             def failed(req):
                 host=urlparse(req.url).hostname or ''
                 if host.endswith(('.fecapa.cat','.sidgad.es','.sidgad.cloud')):
@@ -37,8 +68,11 @@ async def run():
         finally:
             print(json.dumps({'coverage':report,
                               'responses':[[*k,count] for k,count in resources.items()],
-                              'failedRequests':[[*k,count] for k,count in errors.items()]},
+                              'failedRequests':[[*k,count] for k,count in errors.items()],
+                              'domSamples':dom,'pageErrors':dict(runtime)},
                              ensure_ascii=False),flush=True)
+            for task in polling:
+                task.cancel()
             await context.close()
             await browser.close()
 
