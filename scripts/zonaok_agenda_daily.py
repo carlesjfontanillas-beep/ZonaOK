@@ -388,6 +388,13 @@ async def collect(*,nightly_calendar=False):
         try:
             rows=await capture(ctx,report,doc['matches'])
             rows=await recover_calendar_schedules(ctx,report,doc['matches'],rows,full_audit=nightly_calendar,deadline=deadline)
+        except Exception as error:
+            # This diagnostic is not an agenda capture and cannot trigger publication.
+            report.update(status='error', errorType=type(error).__name__)
+            write('diagnostic-agenda-auto.json',report)
+            fields=('agendaStage','agendaPageHttp','agendaJsonHttp','agendaDependencies','errorType')
+            print('Diagnòstic Agenda:',json.dumps({k:report[k] for k in fields if k in report},ensure_ascii=False),flush=True)
+            raise
         finally:await ctx.close();await browser.close()
     packet={'kind':'agenda-daily','season':SEASON,'capturedAt':utc_now(),'rows':[r for r in rows if safe(r)],'captureReport':report}
     write('captura-agenda-auto.json',packet);write('diagnostic-agenda-auto.json',report)

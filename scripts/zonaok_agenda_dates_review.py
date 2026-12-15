@@ -342,7 +342,8 @@ def validate_agenda_json(packet, now):
         valid_score=isinstance(score,list) and len(score)==2 and all(
             re.fullmatch(r"[0-9]{1,3}",str(x)) and int(x)<=199 for x in score)
         for period in ("temporada","jugados"):
-            if period=="temporada" and day<today or period=="jugados" and day>=today and not score:
+            if (period=="temporada" and day<today
+                    or period=="jugados" and (score is None or score==[])):
                 continue
             view=views[period]
             view["found"]+=1
@@ -368,31 +369,36 @@ def is_agenda_packet(response):
     return (response.request.method=="GET" and url.scheme=="https" and url.netloc=="api.sidgad.com"
             and url.path.rstrip("/") in ("/fecapa/v1/hp/agenda","/fecapa/v2/ag/agenda"))
 
-async def seasonal_json(page,report):
-    packet=asyncio.get_running_loop().create_future()
-    def observe(response):
-        if not packet.done() and is_agenda_packet(response):
-            packet.set_result(response)
-    page.on("response",observe)
+async def read_agenda_packet(packet, report, timeout):
     try:
-        # A navigation denial is not a reason to try another source.
-        result=await page.goto(AGENDA_URL+"?periodo=temporada",wait_until="domcontentloaded",timeout=60000)
-        if result and result.status>=400:
+        # Keep observing the very same navigation during the visible-card wait.
+        response = await asyncio.wait_for(asyncio.shield(packet), timeout=timeout)
+    except asyncio.TimeoutError:
+        report["agendaJsonFallback"] = "La navegació encara no ha rebut el JSON d’agenda"
+        return None
+    report["agendaJsonHttp"] = response.status
+    if response.status in (401, 403, 429):
+        raise RuntimeError(f"FECAPA HTTP {response.status} al JSON d’agenda")
+    if not response.ok:
+        report["agendaJsonFallback"] = f"HTTP {response.status}"
+        return None
+    try:
+        return await asyncio.wait_for(response.json(), timeout=8)
+    except (asyncio.TimeoutError, PlaywrightError, ValueError):
+        report["agendaJsonFallback"] = "Resposta JSON no llegible"
+        return None
+
+
+async def seasonal_json(page, report, packet):
+    report["agendaStage"] = "temporada-navigation"
+    result = await page.goto(AGENDA_URL+"?periodo=temporada", wait_until="domcontentloaded", timeout=60000)
+    if result:
+        report["agendaPageHttp"] = result.status
+        if result.status >= 400:
             raise RuntimeError(f"FECAPA HTTP {result.status} a temporada")
-        try:
-            response=await asyncio.wait_for(packet,timeout=12)
-            if not response.ok:
-                report["agendaJsonFallback"]=f"HTTP {response.status}"
-                return None
-            data=await asyncio.wait_for(response.json(),timeout=8)
-        except (asyncio.TimeoutError,PlaywrightError,ValueError):
-            report["agendaJsonFallback"]="Resposta absent o no llegible"
-            return None
-        return data
-    finally:
-        page.remove_listener("response",observe)
-        if not packet.done():
-            packet.cancel()
+    report["agendaStage"] = "temporada-json"
+    return await read_agenda_packet(packet, report, timeout=12)
+
 
 def record_agenda_read(report,views,incoming,format_):
     report["agendaFormat"]=format_
@@ -416,27 +422,61 @@ async def capture(ctx,report,old,*,prefer_json=True):
     page=await ctx.new_page()
     views={}
     today=datetime.now(ZoneInfo("Europe/Madrid")).date().isoformat()
+    packet = asyncio.get_running_loop().create_future()
+    dependencies = {}
+    def observe(response):
+        url = urlsplit(response.url)
+        name = url.path.rsplit("/", 1)[-1]
+        if (url.hostname == "www.server2.sidgad.es"
+                and name in ("sidgad-core.js", "sidgad-agenda.js", "ca.js")):
+            mime = response.headers.get("content-type", "").split(";", 1)[0].strip().lower()
+            dependencies[name] = {"http": response.status,
+                                  "format": "js" if "javascript" in mime else ("html" if mime == "text/html" else "other")}
+        if not packet.done() and is_agenda_packet(response):
+            packet.set_result(response)
+
+    def verify_json(data):
+        if data is None:
+            return None
+        try:
+            verified = validate_agenda_json(data, datetime.now(timezone.utc))
+            incoming = combine_agenda_cards(verified, old, today)
+        except (ValueError, RuntimeError) as error:
+            report["agendaJsonFallback"] = str(error).partition("\n")[0][:200]
+            return None
+        report.update(sourcePages=1, agendaNavigation="browser-json", agendaStage="validated")
+        report.pop("agendaJsonFallback", None)
+        return record_agenda_read(report, verified, incoming, "json")
+
+    if prefer_json:
+        page.on("response", observe)
+        report["agendaDependencies"] = dependencies
     try:
         if prefer_json:
-            packet=await seasonal_json(page,report)
-            if packet is not None:
-                try:
-                    views=validate_agenda_json(packet,datetime.now(timezone.utc))
-                    incoming=combine_agenda_cards(views,old,today)
-                except (ValueError,RuntimeError) as error:
-                    report["agendaJsonFallback"]=str(error).partition("\n")[0][:200]
-                else:
-                    report["sourcePages"]=1
-                    report["agendaNavigation"]="browser-json"
-                    return record_agenda_read(report,views,incoming,"json")
+            verified = verify_json(await seasonal_json(page, report, packet))
+            if verified is not None:
+                return verified
+        report["agendaStage"] = "temporada-cards"
         try:
             if prefer_json:
                 # The public page is already open from the JSON attempt.
-                await page.wait_for_selector(CARD_SELECTOR,timeout=45000)
-                views["temporada"]=await page.evaluate(JS_AGENDA_CARDS,"temporada")
+                await page.wait_for_selector(CARD_SELECTOR, timeout=45000)
+                if packet.done() and "agendaJsonHttp" not in report:
+                    verified = verify_json(await read_agenda_packet(packet, report, timeout=1))
+                    if verified is not None:
+                        return verified
+                views["temporada"] = await page.evaluate(JS_AGENDA_CARDS, "temporada")
             else:
-                views["temporada"]=await open_card_view(page,"temporada")
+                views["temporada"] = await open_card_view(page, "temporada")
         except PlaywrightTimeoutError:
+            if prefer_json and packet.done() and "agendaJsonHttp" not in report:
+                verified = verify_json(await read_agenda_packet(packet, report, timeout=1))
+                if verified is not None:
+                    return verified
+            denied = {name: info["http"] for name, info in dependencies.items()
+                      if info["http"] in (401, 403, 429)}
+            if denied:
+                raise RuntimeError(f"FECAPA: recursos d’agenda denegats o limitats: {denied}") from None
             # The exact previous table selector is still supported during a rollback.
             if (await page.evaluate(JS_AGENDA))["rows"]:
                 return await capture_legacy(ctx,report,old)
@@ -458,8 +498,13 @@ async def capture(ctx,report,old,*,prefer_json=True):
             except PlaywrightTimeoutError:
                 raise RuntimeError("FECAPA no ha mostrat les targetes de jugados") from None
             incoming=combine_agenda_cards(views,old,today)
+        report["agendaStage"] = "validated"
         return record_agenda_read(report,views,incoming,"cards")
     finally:
+        if prefer_json:
+            page.remove_listener("response", observe)
+        if not packet.done():
+            packet.cancel()
         await page.close()
 
 async def calendar_check(ctx, old, proposals, unresolved, report, extra_candidates=(), *, full_audit=False, deadline=None, exact_only_indices=()):
