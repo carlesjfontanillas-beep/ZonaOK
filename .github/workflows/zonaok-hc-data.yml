@@ -7,6 +7,9 @@ on:
       fresh_only:
         type: boolean
         default: false
+      repair_only:
+        type: boolean
+        default: false
 permissions:
   contents: write
   actions: write
@@ -15,7 +18,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   postpartit:
-    if: github.event_name == 'schedule' || inputs.fresh_only
+    if: github.event_name == 'schedule' || inputs.fresh_only || inputs.repair_only
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
@@ -93,11 +96,11 @@ jobs:
           PY
   actes:
     needs: postpartit
-    if: ${{ always() && ((github.event_name == 'workflow_dispatch' && !inputs.fresh_only) || needs.postpartit.outputs.run == 'true') }}
+    if: ${{ always() && ((github.event_name == 'workflow_dispatch' && !inputs.fresh_only && !inputs.repair_only) || needs.postpartit.outputs.run == 'true') }}
     uses: ./.github/workflows/zonaok-actes-live.yml
     with:
-      match_cycle_only: ${{ github.event_name == 'workflow_dispatch' && !inputs.fresh_only }}
-      recovery_only: ${{ github.event_name == 'schedule' || inputs.fresh_only }}
+      match_cycle_only: ${{ github.event_name == 'workflow_dispatch' && !inputs.fresh_only && !inputs.repair_only }}
+      recovery_only: ${{ github.event_name == 'schedule' || inputs.fresh_only || inputs.repair_only }}
       fresh_only: ${{ inputs.fresh_only || false }}
   classificacions:
     needs: actes

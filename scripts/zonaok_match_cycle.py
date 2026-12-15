@@ -28,13 +28,13 @@ WORKFLOWS = {
     "he": ("zonaok-he-auto.yml", {"mode": "directe", "match_cycle_only": "true"}, 22),
     "ws": ("zonaok-ws-import-live.yml", {}, 7),
     "ws_data": ("zonaok-ws-dades.yml", {}, 50),
-    "hc_data": ("zonaok-hc-data.yml", {}, 22),
+    "hc_data": ("zonaok-hc-data.yml", {"repair_only": "true"}, 22),
     "he_data": ("zonaok-he-data.yml", {}, 22),
 }
 WAITING = {"queued", "pending", "requested", "waiting"}
 ACTIVE = WAITING | {"in_progress"}
 COORDINATOR = "zonaok-start-import-cycle.yml"
-CADENCE = {"push": 5, "hc": 5, "he": 5, "hc_data": 5, "he_data": 5, "ws": 5, "ws_data": 15}
+CADENCE = {"push": 5, "hc": 5, "he": 5, "hc_data": 15, "he_data": 5, "ws": 5, "ws_data": 15}
 PAUSED_HE = {"3571", "3572", "3573"}
 FAILURES = {"failure", "timed_out", "startup_failure", "action_required"}
 
@@ -315,6 +315,31 @@ def safe_window(sport, now):
         return False
 
 
+def hc_score_capture_due(now):
+    """Keep the wider match window for Push, but only launch a needed capture."""
+    try:
+        return any(hc_capture_due(read_rows("zonaok-tots-partits.json", "matches"), now))
+    except LANE_ERRORS as error:
+        print(f"::warning::HC: no es pot verificar si cal llegir el marcador: {error}",flush=True)
+        return False
+
+
+def hc_postmatch_work(now):
+    """The supervisor is a watchdog, not the normal trigger for a new final."""
+    from zonaok_hc_actes_lane import apply, load_feed
+    from zonaok_live_finals import acta_retry_due, live_acta_pending, targets
+    catalog = document("zonaok-tots-partits.json")
+    catalog, _ = apply(catalog, load_feed(Path("."), catalog["season"]))
+    try:
+        retries = document("imports/actes-live-state.json").get("actaRetries", {})
+    except FileNotFoundError:
+        retries = {}
+    pending = [row for row in catalog["matches"] if live_acta_pending(row,now)
+              and acta_retry_due(retries.get(str(row.get("leagueId") or "")+"|"+str(row.get("matchId") or ""),{}),now)]
+    print(f"HC Dades: {len(pending)} actes pendents i sense espera de reintent",flush=True)
+    return bool(pending or targets(catalog,document("zonaok-classificacions.json"),now,include_yesterday=True))
+
+
 def clock(slot, now):
     """Independent GitHub clock; maintenance/preparation never access federations."""
     phases = {sport: safe_phase(sport, now) for sport in ("hc", "he", "ws")}
@@ -335,6 +360,8 @@ def clock(slot, now):
                 print(f"HC: última captura={source.get('capturedAt')}", flush=True)
     if slot == "live":
         windows["push"] = "live" in phases.values()
+        if windows["hc"]:
+            windows["hc"] = hc_score_capture_due(now)
     if slot != "live" or not any(windows.values()):
         return
     for sport in ("hc", "he", "ws"):
@@ -615,16 +642,15 @@ def main():
     for sport in night_blocked:
         windows[sport] = False
         print(f"{sport}: bloc nocturn actiu; les altres vies continuen", flush=True)
+    hc_match_window = windows["hc"]
+    if windows["hc"]:
+        windows["hc"] = hc_score_capture_due(now)
     windows["hc_data"] = False
     windows["he_data"] = False
     windows["ws_data"] = "ws" not in night_blocked and ws_postmatch_due(now)
     if not Path(".github/zonaok-directe-only").exists():
         try:
-            from zonaok_live_finals import live_acta_pending, targets as standings_targets
-            catalog = document("zonaok-tots-partits.json")
-            pending_acts = [row for row in catalog["matches"] if live_acta_pending(row,now)]
-            print(f"HC Dades: {len(pending_acts)} actes pendents del dia (inclosos els finals fora dels primers 10 minuts)",flush=True)
-            windows["hc_data"] = windows["hc"] and bool(pending_acts or standings_targets(catalog,document("zonaok-classificacions.json"),now,include_yesterday=True))
+            windows["hc_data"] = hc_match_window and hc_postmatch_work(now)
         except (OSError, ValueError, KeyError, TypeError, ImportError) as error:
             print(f"::warning::HC Dades: no es pot planificar: {error}",flush=True)
         try:
@@ -660,18 +686,8 @@ def main():
                 launch("push", followup=True)
         except (subprocess.SubprocessError, ValueError, KeyError) as error:
             errors.append(f"push posterior a import: {error}")
-    # A newly published HC final wakes the acta lane immediately, even
-    # when its last successful turn was less than five minutes ago.
-    if (args.mode == "coordinate" and os.environ.get("GITHUB_EVENT_NAME") == "workflow_run"
-            and os.environ.get("IMPORT_WORKFLOW", "").startswith("ZonaOK - HC Import Live")
-            and windows["hc_data"] and "hc_data" not in targets):
-        try:
-            if pending_acts and import_published():
-                history = runs(WORKFLOWS["hc_data"][0])
-                if not history or history[0].get("conclusion") not in FAILURES:
-                    launch("hc_data", followup=True)
-        except (subprocess.SubprocessError, OSError, ValueError, KeyError) as error:
-            errors.append(f"HC Dades posterior a import: {error}")
+    # HC Live itself requests the rapid acta turn after a new final. Do not
+    # issue a second priority request on workflow_run; only recover a stale lane.
     if errors:
         raise SystemExit("\n".join(errors))
 

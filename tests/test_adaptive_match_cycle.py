@@ -1,3 +1,4 @@
+import os
 import sys
 import unittest
 from datetime import datetime
@@ -117,6 +118,42 @@ class AdaptiveCycle(unittest.TestCase):
             with patch.object(cycle,"sport_phase",return_value=slot), patch.object(cycle,"runs",return_value=[]), patch.object(cycle,"document",return_value={}), patch.object(cycle,"launch") as launch:
                 cycle.clock(slot,local("2026-12-07",17))
                 launch.assert_not_called()
+    def test_clock_ordinary_hc_waits_for_score_without_delaying_push(self):
+        day="2026-12-15"
+        row={"iso":day,"time":"20:00","competition":"ALEVI OR","status":"PREVIA"}
+        with patch.object(cycle,"safe_phase",side_effect=lambda sport, now: "live" if sport=="hc" else "idle"), \
+             patch.object(cycle,"safe_window",return_value=True), patch.object(cycle,"read_rows",return_value=[row]), \
+             patch.object(cycle,"nocturn_worker_active",return_value=False), patch.object(cycle,"report_freshness"), \
+             patch.object(cycle,"stale_targets",side_effect=lambda windows,now:[k for k,v in windows.items() if v]), \
+             patch.object(cycle,"launch") as launch:
+            cycle.clock("live",local(day,20,44))
+            launch.assert_called_once_with("push")
+            launch.reset_mock()
+            cycle.clock("live",local(day,20,45))
+            self.assertEqual({call.args[0] for call in launch.call_args_list},{"hc","push"})
+
+    def test_completed_live_run_does_not_repeat_the_priority_acta_request(self):
+        with patch.object(sys,"argv",["match_cycle","coordinate","--imports-only"]), \
+             patch.dict(os.environ,{"GITHUB_EVENT_NAME":"workflow_run","IMPORT_WORKFLOW":"ZonaOK - HC Import Live"}), \
+             patch.object(cycle,"sport_window",side_effect=lambda sport,now:sport=="hc"), \
+             patch.object(cycle,"safe_window",return_value=False), patch.object(cycle,"nocturn_worker_active",return_value=False), \
+             patch.object(cycle,"hc_score_capture_due",return_value=False), patch.object(cycle,"hc_postmatch_work",return_value=True), \
+             patch.object(cycle,"ws_postmatch_due",return_value=False), patch.object(cycle.Path,"exists",return_value=False), \
+             patch.object(cycle,"report_freshness"), patch.object(cycle,"document",return_value={}), \
+             patch.object(cycle,"stale_targets",return_value=[]) as stale, patch.object(cycle,"launch") as launch:
+            cycle.main()
+        self.assertTrue(stale.call_args.args[0]["hc_data"])
+        launch.assert_not_called()
+
+    def test_supervisor_does_not_queue_an_acta_worker_alongside_active_hc_data(self):
+        for history in ([{"status":"in_progress"}], [{"status":"queued"}], []):
+            with patch.object(cycle,"runs",return_value=history), patch.object(cycle,"dispatch") as dispatch:
+                cycle.launch("hc_data")
+                if history:
+                    dispatch.assert_not_called()
+                else:
+                    dispatch.assert_called_once_with("zonaok-hc-data.yml",{"repair_only":"true"})
+
     def test_backup_clock_recovers_push_for_either_sport(self):
         for active in ("hc", "he", "ws"):
             for held in (False, True):

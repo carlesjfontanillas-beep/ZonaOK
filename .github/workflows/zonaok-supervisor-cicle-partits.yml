@@ -35,6 +35,10 @@ jobs:
             ws/directe.json
             ws/resultats.json
             scripts/zonaok_live_finals.py
+            scripts/zonaok_hc_actes_lane.py
+            scripts/zonaok_actes_live_publish.py
+            zonaok-actes-verificades-hc.json
+            imports/actes-live-state.json
             rfep/auto_he_plan.py
             zonaok-classificacions.json
             .github/zonaok-directe-only

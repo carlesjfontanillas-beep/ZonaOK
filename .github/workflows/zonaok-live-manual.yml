@@ -28,6 +28,10 @@ jobs:
             worldskate/push_production.py
             ws/agenda.json
             scripts/zonaok_live_finals.py
+            scripts/zonaok_hc_actes_lane.py
+            scripts/zonaok_actes_live_publish.py
+            zonaok-actes-verificades-hc.json
+            imports/actes-live-state.json
             rfep/auto_he_plan.py
             tests/test_adaptive_match_cycle.py
             .github/zonaok-live-manual.json
