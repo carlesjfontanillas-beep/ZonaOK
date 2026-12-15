@@ -1,10 +1,15 @@
 const REPO = "https://api.github.com/repos/carlesjfontanillas-beep/ZonaOK";
 const LIVE = "zonaok-supervisor-cicle-partits.yml";
-const NIGHT = ["zonaok-nocturn-hc-rescat.yml", "zonaok-nocturn-he-rescat.yml"];
+const NIGHT = [
+  "zonaok-nocturn-hc-rescat.yml",
+  "zonaok-nocturn-he-rescat.yml",
+  "zonaok-nocturn-ws-rescat.yml",
+];
 const WORKFLOW_IDS = {
   [LIVE]: 443023735,
   [NIGHT[0]]: 446564275,
   [NIGHT[1]]: 446564297,
+  [NIGHT[2]]: 451026495,
 };
 const MINUTE = 60_000;
 const MADRID_HOUR = new Intl.DateTimeFormat("en-GB", {
