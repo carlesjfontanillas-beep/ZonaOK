@@ -447,6 +447,30 @@ async def read_mobile_names(page,groups,warnings):
         if count:warnings.append(f'Sigles comprovades per capçalera i escut: {count}')
 
 
+def is_standings_response(url):
+    """Recognize the standings resource already requested by the official page."""
+    try:
+        p = urlparse(url)
+        return (p.scheme == "https"
+                and p.hostname in ALLOWED_HOSTS | {"sidgad.cloud", "www.sidgad.cloud"}
+                and p.path.rstrip("/").rsplit("/", 1)[-1].lower() == "standing")
+    except (ValueError, TypeError):
+        return False
+
+
+JS_SOURCE_STATE = r"""() => {
+  const tables = [...document.querySelectorAll('table.sidgad-clasif-tabla')];
+  const overlay = document.querySelector('#sidgad-loading-overlay');
+  return {
+    loading: !!overlay?.getClientRects().length,
+    tables: tables.length,
+    rows: tables.reduce((n, table) => n + table.querySelectorAll('tbody tr').length, 0),
+    headers: [...(tables[0]?.querySelectorAll('thead th') || [])]
+      .slice(0, 15).map(th => th.textContent.trim().slice(0, 32))
+  };
+}"""
+
+
 async def read_league(context, league: str, expected_groups: int, max_tries: int = 3) -> tuple[list, list, list]:
     """One fresh tab per attempt prevents stale DOM from the previous league.
 
@@ -460,6 +484,11 @@ async def read_league(context, league: str, expected_groups: int, max_tries: int
     for attempt in range(1,max_tries+1):
         page=await context.new_page()
         page.set_default_timeout(12000)
+        statuses = []
+        def observe(response):
+            if is_standings_response(response.url) and len(statuses) < 12:
+                statuses.append(response.status)
+        page.on("response", observe)
         try:
             response=await page.goto(url,wait_until="domcontentloaded",timeout=30000)
             if response and response.status in (403,429,503):return [],[f'http_{response.status}'],warnings
@@ -482,9 +511,15 @@ async def read_league(context, league: str, expected_groups: int, max_tries: int
                     if len(groups)>=max(1,expected_groups) and stable>=3:
                         await read_mobile_names(page,groups,warnings)
                         return groups, errors, warnings+err[:5]
+                denied = next((status for status in reversed(statuses) if status in (403,429,503)), None)
+                if denied and not groups:
+                    return [], [f"http_{denied}", "Resposta de classificacions de la font oficial"], warnings
                 if poll==23:
+                    state=await page.evaluate(JS_SOURCE_STATE)
+                    details=json.dumps({"http":response.status if response else None,
+                                        "standing":statuses, **state},ensure_ascii=False)
                     errors.append(f"Intent {attempt}: {len(groups)} grups; esperats >= {max(1,expected_groups)}"+
-                                  ("; "+"; ".join(err[:2]) if err else ""))
+                                  ("; "+"; ".join(err[:2]) if err else "")+"; estat "+details)
             # On a newly discovered league, a single valid group can be genuine.
             if latest and not expected_groups and stable>=3:
                 await read_mobile_names(page,latest,warnings)
@@ -502,10 +537,10 @@ async def read_league(context, league: str, expected_groups: int, max_tries: int
     return [],errors,warnings
 
 
-async def bounded_league(context,league,expected,deadline):
+async def bounded_league(context,league,expected,deadline,*,max_tries=3):
     remaining=deadline-time.monotonic()
     if remaining<8:return None
-    try:return await asyncio.wait_for(read_league(context,league,expected),timeout=min(remaining,90))
+    try:return await asyncio.wait_for(read_league(context,league,expected,max_tries=max_tries),timeout=min(remaining,90))
     except asyncio.TimeoutError:
         return ([],['Temps màxim de lectura del bloc'],[]) if remaining>=90 else None
 
@@ -719,7 +754,7 @@ async def collect_live(args,existing_groups,diag,deadline):
             try:
                 for league in ids:
                     expected=sum(str(g.get('leagueId'))==league for g in existing_groups.values() if isinstance(g,dict))
-                    outcome=await bounded_league(context,league,expected,deadline)
+                    outcome=await bounded_league(context,league,expected,deadline,max_tries=1)
                     if outcome is None:break
                     groups,errors,warnings=outcome
                     if any(e in ('http_403','http_429','http_503') for e in errors):

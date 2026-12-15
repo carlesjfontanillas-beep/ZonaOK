@@ -17,6 +17,15 @@ class Blocks(unittest.TestCase):
         with patch('zonaok_classificacions_auto.read_league',new_callable=AsyncMock) as read:
             self.assertIsNone(asyncio.run(bounded_league(None,'4774',1,time.monotonic())))
             read.assert_not_called()
+    def test_block_can_budget_one_attempt_for_live(self):
+        with patch('zonaok_classificacions_auto.read_league',new_callable=AsyncMock) as read:
+            asyncio.run(bounded_league(None,'4774',1,time.monotonic()+15,max_tries=1))
+            read.assert_awaited_once_with(None,'4774',1,max_tries=1)
+    def test_observe_only_official_standings_responses(self):
+        from zonaok_classificacions_auto import is_standings_response
+        self.assertTrue(is_standings_response('https://sidgad.cloud/fecapa/standing/?id=4779'))
+        self.assertFalse(is_standings_response('https://unknown.example/standing/'))
+        self.assertFalse(is_standings_response('https://sidgad.cloud/fecapa/calendar/?id=4779'))
     def test_explicit_live_targets_include_yesterday(self):
         from types import SimpleNamespace
         from zonaok_classificacions_auto import select_live_targets
