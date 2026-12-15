@@ -33,3 +33,16 @@ class Replay(unittest.TestCase):
         self.assertEqual((d['matches'][0]['iso'],d['matches'][0]['time'],r['schedules']),('2026-12-17','18:00',1))
         with self.assertRaisesRegex(ValueError,'duplicate'):
             apply(dict(self.doc,matches=[future,dict(future,iso='2026-12-17',time='18:00')]),p,self.now)
+
+    def test_only_confirmed_alias_and_preserve_distinct_data(self):
+        old=dict(self.r,competition='FEM 11 PLATA',home='CP CORBERA',away='IGUALADA FEMENÍ HCP',
+                 iso='2027-01-10',time='15:45')
+        winner=dict(old,away='ËSC IGUALADA FEMENÍ HCP',iso='2027-01-09',time='13:15')
+        packet=dict(self.packet,changes=[{'kind':'duplicate','key':list(fixture(old)),
+                                         'keepIso':winner['iso'],'keepTime':winner['time']}])
+        out,report=apply(dict(self.doc,matches=[winner,old]),packet,self.now)
+        self.assertEqual((out['matches'],report['duplicates']),([winner],1))
+        for prior in (dict(old,matchId='159123'),dict(old,venue='Una altra pista')):
+            out,report=apply(dict(self.doc,matches=[winner,prior]),packet,self.now)
+            self.assertEqual(len(out['matches']),2)
+            self.assertEqual(report['duplicates'],0)

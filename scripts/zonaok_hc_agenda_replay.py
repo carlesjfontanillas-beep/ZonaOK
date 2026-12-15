@@ -8,11 +8,11 @@ from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
-from zonaok_fecapa_unificat import CANONICAL, SEASON, check_iso, check_time, load_unified, score_tuple, write_compatibility, clean, state_competition, utc_now
+from zonaok_fecapa_unificat import CANONICAL, SEASON, check_iso, check_time, load_unified, score_tuple, write_compatibility, clean, norm, state_competition, utc_now
 from zonaok_agenda_daily import pair, slot, FINAL, LIVE, EXCLUDED
 
 REPORT=Path('imports/agenda-hc-verificada-report.json')
-MODES={'results':'FECAPA Resultats','schedule':'FECAPA calendari de competició'}
+MODES={'results':'FECAPA Resultats','schedule':'FECAPA calendari de competició','duplicate':'FECAPA fitxa única i àlies confirmat'}
 MADRID=ZoneInfo('Europe/Madrid')
 
 def fixture(r):
@@ -34,7 +34,7 @@ def apply(doc,packet,now):
     for i,r in enumerate(before):
         if clean(r.get('source')).upper() not in ('HE','WS') and not state_competition(r.get('competition')):
             index[fixture(r)].append(i)
-    applied=[]; held=[]; seen=set()
+    applied=[]; held=[]; seen=set(); removed=set()
     for e in entries:
         k=tuple(e['key'])
         mode=e['kind']
@@ -50,6 +50,22 @@ def apply(doc,packet,now):
             held.append({'key':k,'reason':'newer observation or hold'});continue
         if score_tuple(row) or LIVE.search(status) or EXCLUDED.search(status):
             held.append({'key':k,'reason':'existing score, live or schedule hold'});continue
+        if mode=='duplicate':
+            keep=(*k[:3],e['keepIso'],e['keepTime'])
+            dest=index[keep]
+            active=rows[dest[0]] if len(dest)==1 else None
+            optional={'iso','time','away','agendaUpdatedAt','lastAgendaAt'}
+            safe_fields=active is not None and all(not value or active.get(field)==value
+                                                    for field,value in row.items() if field not in optional)
+            if (k[0]!='FEM 11 PLATA' or keep==k or not check_iso(keep[-2]) or not check_time(keep[-1])
+                    or (active and {norm(row['away']),norm(active['away'])}
+                        != {'IGUALADA FEMENI HCP','ESC IGUALADA FEMENI HCP'})):
+                raise ValueError('duplicate proof is not the reviewed FEM 11 Plata alias')
+            if (not safe_fields or (dest and dest[0] in removed) or row.get('matchId')
+                    or row.get('leagueId') or row.get('actaUrl') or row.get('actaState')
+                    or row.get('directScheduleHoldAt') or score_tuple(active or {})):
+                held.append({'key':k,'reason':'distinct information, official ID, hold or no unique canonical entry'});continue
+            removed.add(matches[0]);applied.append(e);continue
         if mode=='results':
             goals=e['score']
             if k[-2]!=yesterday or not isinstance(goals,list) or len(goals)!=2 or not all(type(v) is int and 0<=v<=199 for v in goals):
@@ -66,15 +82,16 @@ def apply(doc,packet,now):
             row.update(iso=dest[0],time=dest[1],agendaScheduleChange={'previousIso':k[-2],'previousTime':k[-1],'capturedAt':packet['capturedAt'],'proof':MODES[mode]})
         row['lastAgendaAt']=packet['capturedAt']
         applied.append(e)
+    rows=[row for i,row in enumerate(rows) if i not in removed]
     pre,post=Counter(map(fixture,before)),Counter(map(fixture,rows))
-    if len(before)!=len(rows) or any(v>max(1,pre[k]) for k,v in post.items()):
+    if len(before)-len(removed)!=len(rows) or any(v>max(1,pre[k]) for k,v in post.items()):
         raise ValueError('would create duplicate or change fixture count')
     doc={**doc,'matches':rows}
     if applied:
         doc['updatedAt']=utc_now()
-        doc['stats']={**doc.get('stats',{}),'withScores':sum(score_tuple(r) for r in rows)}
+        doc['stats']={**doc.get('stats',{}),'total':len(rows),'withScores':sum(score_tuple(r) for r in rows)}
     return doc,{'capturedAt':packet['capturedAt'],'changes':applied,'held':held,
-                'results':sum(e['kind']=='results' for e in applied),'schedules':sum(e['kind']=='schedule' for e in applied)}
+                'results':sum(e['kind']=='results' for e in applied),'schedules':sum(e['kind']=='schedule' for e in applied),'duplicates':len(removed)}
 
 if __name__=='__main__':
     packet=json.loads(Path(sys.argv[1]).read_text())
