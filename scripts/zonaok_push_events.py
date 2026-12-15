@@ -195,7 +195,7 @@ def detect(before, after, *, since, now, source='both'):
             if all(stable) and stable in old_ids:continue
             meta=r.get('agendaScheduleChange') or {}
             captured=observed(r,'agenda')
-            if not captured or not (since<captured<=now) or meta.get('capturedAt')!=r.get('lastAgendaAt') or meta.get('proof') not in ('exact','unique-season-pair','unique-official-calendar-pair-no-idp'):continue
+            if not captured or not (since<captured<=now) or meta.get('capturedAt')!=r.get('lastAgendaAt') or meta.get('proof') not in ('exact','unique-season-pair','unique-official-calendar-pair-no-idp','FECAPA calendari de competició'):continue
             if norm(r.get('status')) in FINAL|LIVE or EXCLUDED.search(norm(r.get('status'))):continue
             old_key=tuple(norm(v) for v in (meta.get('previousIso'),meta.get('previousTime'),r.get('competition'),r.get('home'),r.get('away')))
             prior=old.get(old_key)

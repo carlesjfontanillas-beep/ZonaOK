@@ -2,7 +2,7 @@ name: "ZonaOK - Publicar captura verificada de l’Agenda HC"
 on:
   push:
     branches: [main]
-    paths: ['imports/agenda-hc-verificada-delta.json']
+    paths: ['imports/agenda-hc-verificada-delta.json', 'imports/agenda-hc-verificada-push.json']
   workflow_dispatch:
 permissions:
   contents: write
@@ -31,6 +31,20 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == push ]] && git diff-tree --no-commit-id --name-only -r "$GITHUB_SHA" | grep -Fxq 'imports/agenda-hc-verificada-push.json'; then
+            git fetch --no-tags origin main
+            ref=$(git show "$GITHUB_SHA:imports/agenda-hc-verificada-push.json" | jq -er '.publishedCommit | select(test("^[0-9a-f]{40}$"))')
+            prev=$(git rev-parse "$ref^")
+            # Only the actual verified replay commit can release notifications.
+            git diff-tree --no-commit-id --name-only -r "$ref" | grep -Fxq 'imports/agenda-hc-verificada-report.json'
+            if python scripts/zonaok_push_agenda_changes.py --federation HC --before "$prev" --after "$ref" --output "$RUNNER_TEMP/agenda-push.json" --has-events; then
+              gh workflow run zonaok-push-events.yml --repo "$GITHUB_REPOSITORY" --ref main -f test_scenario=agenda_changes -f federation=HC -f event_source=agenda -f before_sha="$prev" -f after_sha="$ref"
+            else
+              rc=$?
+              if [[ "$rc" != 3 ]]; then exit "$rc"; fi
+            fi
+            exit 0
+          fi
           packet="$RUNNER_TEMP/agenda-hc-verificada-delta.json"
           git show "$GITHUB_SHA:imports/agenda-hc-verificada-delta.json" > "$packet"
           git config user.name 'github-actions[bot]'
