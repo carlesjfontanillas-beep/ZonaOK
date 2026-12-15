@@ -738,13 +738,22 @@ function titleBar(title){
  const header=make('div','zok-friendly-line');const x=button('Tanca');x.onclick=()=>dialog.close();
  header.append(make('h2','',title),x);return header;
 }
-async function openEditor(record=null,draft=false){
+function duplicateAction(open,save){
+ const copy=button('Duplica');copy.onclick=()=>{if(!save.disabled)void open();};return copy;
+}
+function eventCategory(picker,record,duplicate){
+ const selected=picker.by.get(picker.value)?.label;
+ return duplicate&&picker.value===norm(categoryFamily(record?.category))?record.category:selected;
+}
+async function openEditor(record=null,draft=false,duplicate=false){
+ const title=duplicate?'Duplica l’amistós':record&&!draft?'Edita l’amistós':'Afegeix un amistós';
+ if(duplicate)record={...record,homeScore:null,awayScore:null,playerStats:null};
  const token=++openingId,d=ensureDialog('friendly'), status=make('p','zok-friendly-status','Carregant equips, categories i pistes…');status.setAttribute('role','status');
- d.replaceChildren(titleBar(record&&!draft?'Edita l’amistós':'Afegeix un amistós'),status);if(!d.open)d.showModal();d.scrollTop=0;syncEntryViewport();
+ d.replaceChildren(titleBar(title),status);if(!d.open)d.showModal();d.scrollTop=0;syncEntryViewport();
  try{
    const c=await choices();if(token!==openingId||!d.open)return;
    if(!c.teams.length||!c.categories.length)throw Error('Ara no hi ha equips o categories disponibles al catàleg.');
-   const shared=record?.visibility==='public';
+   const shared=!duplicate&&record?.visibility==='public';
    if(shared&&!canManage(record))throw Error('Només el creador o l’administrador pot editar un amistós públic.');
    if(shared){const local=read().rows.find(row=>row.id===record.id);if(local?.playerStats&&record.homeScore===local.homeScore&&record.awayScore===local.awayScore)record={...record,playerStats:local.playerStats};}
    const hb=record?.home,ab=record?.away,hId=hb?teamKey(hb):'',aId=ab?teamKey(ab):'',cId=norm(record?.category),vId=norm(record?.venue);
@@ -767,9 +776,10 @@ async function openEditor(record=null,draft=false){
    home.onPick=stats.resetRoster;away.onPick=stats.resetRoster;
    const save=make('button','zok-friendly-primary','Desa');save.type='submit';
    const actions=make('div','zok-friendly-line');actions.append(save);
-   const visibility=visibilityField(shared,()=>{status.textContent='';});
-   let draftId=record?.id;
-   if(record&&!draft){
+   const visibility=visibilityField(record?.visibility==='public',()=>{status.textContent='';});
+   let draftId=duplicate?null:record?.id;
+   if(record&&!draft&&!duplicate){
+     actions.append(duplicateAction(()=>openEditor(record,false,true),save));
      const del=button('Elimina');del.onclick=async()=>{
        if(save.disabled||!root.confirm(shared?'Vols eliminar aquest amistós de l’agenda de tothom?':'Vols eliminar aquest amistós privat?'))return;
        del.disabled=save.disabled=true;
@@ -783,16 +793,19 @@ async function openEditor(record=null,draft=false){
    }
    status.textContent='';
    form.append(cat.box,home.box,away.box,venue.box,clockLine,color.wrap,visibility.box);
-   form.append(make('p','zok-friendly-note','El marcador és opcional. En publicar, el detall individual de gols queda només en aquest dispositiu.'),scoreLine,stats.box,status,actions);
+   if(duplicate)form.append(make('p','zok-friendly-note','La còpia no inclou el marcador ni els gols de l’original.'));
+    form.append(make('p','zok-friendly-note','El marcador és opcional. En publicar, el detall individual de gols queda només en aquest dispositiu.'),scoreLine,stats.box,status,actions);
    form.onsubmit=async(event)=>{
      event.preventDefault();
      if(save.disabled)return;
      save.disabled=true;
      try{
        const state=read();if(state.error)throw Error(state.error);
-       const row=cleanRow({id:draftId||(draftId=root.crypto.randomUUID()),category:cat.by.get(cat.value)?.label,home:home.by.get(home.value)?.team,away:away.by.get(away.value)?.team,venue:venue.by.get(venue.value)?.venue||'',date:date.value,time:time.value,cardColor:color.value,durationMinutes:duration.value?Number(duration.value):null,homeScore:scoreH.select.value===''?null:Number(scoreH.select.value),awayScore:scoreA.select.value===''?null:Number(scoreA.select.value),playerStats:stats.collect()});
+       const row=cleanRow({id:draftId||(draftId=root.crypto.randomUUID()),category:eventCategory(cat,record,duplicate),home:home.by.get(home.value)?.team,away:away.by.get(away.value)?.team,venue:venue.by.get(venue.value)?.venue||'',date:date.value,time:time.value,cardColor:color.value,durationMinutes:duration.value?Number(duration.value):null,homeScore:scoreH.select.value===''?null:Number(scoreH.select.value),awayScore:scoreA.select.value===''?null:Number(scoreA.select.value),playerStats:stats.collect()});
        if(row.homeScore!==null&&row.date+'T'+row.time>localNow())throw Error('Podràs afegir el marcador quan hagi passat l’hora del partit.');
-       if(state.rows.some(r=>r.id!==row.id&&r.date===row.date&&r.time===row.time&&teamKey(r.home)===teamKey(row.home)&&teamKey(r.away)===teamKey(row.away)))throw Error('Aquest amistós ja està desat.');
+       const sameMeeting=r=>r.id!==row.id&&r.date===row.date&&r.time===row.time&&teamKey(r.home)===teamKey(row.home)&&teamKey(r.away)===teamKey(row.away);
+        if(duplicate&&sameMeeting(record))throw Error('Canvia la data, l’hora o algun equip perquè no coincideixi amb l’original.');
+        if(state.rows.some(sameMeeting)||duplicate&&publicRows.some(sameMeeting))throw Error('Aquest amistós ja està desat.');
        if(shared&&!visibility.isPublic)throw Error('Aquest amistós és públic. No s’ha convertit en privat.');
        if(visibility.isPublic){
          if(publicRows.some(r=>r.id!==row.id&&fixtureKey(r)===fixtureKey(row)))throw Error('Aquest amistós ja és públic.');
@@ -817,15 +830,16 @@ async function openEditor(record=null,draft=false){
      }catch(error){status.textContent=error.message||'No s’ha pogut desar l’amistós.';}
      finally{save.disabled=false;}
    };
-   d.replaceChildren(titleBar(record&&!draft?'Edita l’amistós':'Afegeix un amistós'),form);
+   d.replaceChildren(titleBar(title),form);
  }catch(error){if(token===openingId)status.textContent=error.message||'No s’ha pogut obrir el catàleg.';}
 }
-async function openTraining(record=null){
+async function openTraining(record=null,duplicate=false){
+ const title=duplicate?'Duplica l’entrenament':record?'Edita l’entrenament':'Afegeix un entrenament';
  const token=++openingId,d=ensureDialog('training'), status=make('p','zok-friendly-status','Carregant les pistes…');status.setAttribute('role','status');
- d.replaceChildren(titleBar(record?'Edita l’entrenament':'Afegeix un entrenament'),status);if(!d.open)d.showModal();d.scrollTop=0;syncEntryViewport();
+ d.replaceChildren(titleBar(title),status);if(!d.open)d.showModal();d.scrollTop=0;syncEntryViewport();
  try{
    const c=await choices();if(token!==openingId||!d.open)return;
-   const shared=record?.visibility==='public';
+   const shared=!duplicate&&record?.visibility==='public';
    if(shared&&!canManage(record,'training'))throw Error('Només el creador o l’administrador pot editar un entrenament públic.');
    if(!c.venues.length&&!record?.venue)throw Error('Ara no hi ha pistes disponibles al catàleg.');
    const form=make('form','zok-friendly-form');
@@ -835,9 +849,10 @@ async function openTraining(record=null){
    const {line:clockLine,date,time,duration}=dateTimeFields(record,'training'),color=colorField(record,'training');
    const save=make('button','zok-friendly-primary','Desa');save.type='submit';
    const actions=make('div','zok-friendly-line');actions.append(save);
-   const visibility=visibilityField(shared,()=>{status.textContent='';});
-   let draftId=record?.id;
-   if(record){
+   const visibility=visibilityField(record?.visibility==='public',()=>{status.textContent='';});
+   let draftId=duplicate?null:record?.id;
+   if(record&&!duplicate){
+     actions.append(duplicateAction(()=>openTraining(record,true),save));
      const del=button('Elimina');del.onclick=async()=>{
        if(save.disabled||!root.confirm(shared?'Vols eliminar aquest entrenament de l’agenda de tothom?':'Vols eliminar aquest entrenament privat?'))return;
        del.disabled=save.disabled=true;
@@ -858,8 +873,9 @@ async function openTraining(record=null){
      save.disabled=true;
      try{
        const state=readTrainings();if(state.error)throw Error(state.error);
-       const row=cleanTraining({id:draftId||(draftId=root.crypto.randomUUID()),type:type.value,date:date.value,time:duration.value==='legacy'?'':time.value,allDay:duration.value==='legacy',cardColor:color.value,durationMinutes:duration.value&&duration.value!=='legacy'?Number(duration.value):null,venue:venue.by.get(venue.value)?.venue,category:category.by.get(category.value)?.label||''});
-       if([...state.rows,...publicTrainings].some(r=>r.id!==row.id&&trainingKey(r)===trainingKey(row)))throw Error('Aquest entrenament ja consta a l’agenda.');
+       const row=cleanTraining({id:draftId||(draftId=root.crypto.randomUUID()),type:type.value,date:date.value,time:duration.value==='legacy'?'':time.value,allDay:duration.value==='legacy',cardColor:color.value,durationMinutes:duration.value&&duration.value!=='legacy'?Number(duration.value):null,venue:venue.by.get(venue.value)?.venue,category:eventCategory(category,record,duplicate)||''});
+       if(duplicate&&trainingKey(row)===trainingKey(record))throw Error('Canvia la data, l’hora, la pista, el tipus o la categoria perquè no coincideixi amb l’original.');
+        if([...state.rows,...publicTrainings].some(r=>r.id!==row.id&&trainingKey(r)===trainingKey(row)))throw Error('Aquest entrenament ja consta a l’agenda.');
        if(shared&&!visibility.isPublic)throw Error('No s’ha modificat l’entrenament públic. No es pot convertir en privat des d’aquí.');
        if(visibility.isPublic){
          status.textContent='Publicant a l’agenda compartida…';
@@ -877,7 +893,7 @@ async function openTraining(record=null){
      }catch(error){status.textContent=error.message||'No s’ha pogut desar l’entrenament.';}
      finally{save.disabled=false;}
    };
-   d.replaceChildren(titleBar(record?'Edita l’entrenament':'Afegeix un entrenament'),form);
+   d.replaceChildren(titleBar(title),form);
  }catch(error){if(token===openingId)status.textContent=error.message||'No s’han pogut obrir les pistes.';}
 }
 function maybeDraft(){
