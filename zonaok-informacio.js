@@ -194,19 +194,10 @@
       content.append(controls);
       const matching = rows.filter((r) => r.date.startsWith(month) && selected([zoneOf(r.area)],r.category));
       if (!matching.length) content.append(el('p','','No hi ha sessions confirmades al llistat per a aquest mes i filtres.'));
-      let previous;
       for (const item of matching) {
-        if (item.date !== previous) {
-          previous = item.date;
-          const label = el('h3','zok-info-date-label');
-          const time = el('time','',dayText(item.date));
-          time.dateTime = item.date;
-          label.append(time);
-          content.append(label);
-        }
         const interval = item.start + (item.end ? '–' + item.end : '');
         const title = item.title === 'Control de preselecció' ? item.category + ' · ' + item.title : item.title;
-        content.append(card(title,[interval,item.place,item.area].filter(Boolean).join(' · '),item.url,item.area === 'Catalunya' ? 'convocatoria' : 'tecnificacio'));
+        content.append(card(title,[interval,item.place,item.area].filter(Boolean).join(' · '),item.url,item.area === 'Catalunya' ? 'convocatoria' : 'tecnificacio',item.date));
       }
     }
     function render(focusDirection) {

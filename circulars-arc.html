@@ -9,12 +9,12 @@
 <link rel="stylesheet" href="zonaok-push-header.css?v=20261125-push6-page">
 <link rel="stylesheet" href="zonaok-disseny.css?v=20261214-agenda-hc1">
 <link rel="stylesheet" href="zonaok-profile.css?v=20261215-perfil2">
-<link rel="stylesheet" href="zonaok-informacio.css?v=8">
+<link rel="stylesheet" href="zonaok-informacio.css?v=9">
 <script src="zonaok-admin-device.js?v=20261126-admin-device1" defer></script>
 <script src="zonaok-nav-shared.js?v=20261210-inicials-alineades1" defer></script>
 <script src="jugadors-nav.js?v=20261209-icones-directes4" defer></script>
 <script src="zonaok-profile.js?v=20261215-perfil1" defer></script>
-<script src="zonaok-informacio.js?v=7" defer></script>
+<script src="zonaok-informacio.js?v=8" defer></script>
 </head><body class="zok-info-page">
 <main class="app zok-info-app">
 <header class="mast">
@@ -38,25 +38,25 @@
     </div>
   </header>
 <section class="section zok-info" data-info="arc" aria-labelledby="info-title">
-<div class="section-head zok-info-heading"><div><span class="overline">ALT RENDIMENT · 2026/27</span><h1 id="info-title">Circulars ARC</h1></div><div class="zok-info-official zok-info-official-stack"><a href="https://www.fcpatinatge.cat/alt-rendiment/programes-oficials/hoquei-patins/calendari/" target="_blank" rel="noopener noreferrer" aria-label="Obre el calendari oficial ARC">ARC ↗</a><a href="https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari_ARC_BCN_NiS.pdf" target="_blank" rel="noopener noreferrer" aria-label="Obre el PDF de tecnificació ARC de Barcelona Nord i Sud">Calendari ↗</a></div></div>
-<p>Calendari, convocatòries i jornades de tecnificació del Programa ARC d’hoquei patins.</p>
+<div class="section-head zok-info-heading"><div><span class="overline">ALT RENDIMENT · 2026/27</span><h1 id="info-title">Circulars ARC</h1>
+<p class="zok-info-arc-intro">Calendari, convocatòries i jornades de tecnificació del Programa ARC d’hoquei patins.</p></div><div class="zok-info-official zok-info-official-stack"><a href="https://www.fcpatinatge.cat/alt-rendiment/programes-oficials/hoquei-patins/calendari/" target="_blank" rel="noopener noreferrer" aria-label="Obre el calendari oficial ARC">ARC ↗</a><a href="https://www.fcpatinatge.cat/wp-content/uploads/2026/10/Calendari_ARC_BCN_NiS.pdf" target="_blank" rel="noopener noreferrer" aria-label="Obre el PDF de tecnificació ARC de Barcelona Nord i Sud">Calendari ↗</a></div></div>
+
 <div class="zok-info-controls zok-info-arc-controls" hidden>
 <div class="zok-info-arc-view" role="group" aria-label="Vista">
 <button type="button" data-arc-view="calendar" aria-pressed="true">Calendari</button>
 <button type="button" data-arc-view="docs" aria-pressed="false">Documents</button>
 </div>
-<label>Categoria <select id="info-category"><option value="">Totes</option><option>Aleví</option><option>Infantil</option><option>FEM13</option><option>FEM15</option><option>Altres</option></select></label>
-<fieldset id="info-zones" class="zok-info-zones">
-<legend>Zona</legend>
+<label class="zok-info-category-field"><span class="zok-info-category-label">Categoria</span><select id="info-category" aria-label="Categoria"><option value="">Totes</option><option>Aleví</option><option>Infantil</option><option>FEM13</option><option>FEM15</option><option>Altres</option></select></label>
+<fieldset id="info-zones" class="zok-info-zones" aria-label="Zona">
 <div class="zok-info-zone-buttons">
 <button type="button" data-arc-zone="all" aria-pressed="true">Totes</button>
-<button type="button" data-arc-zone="nord" aria-pressed="false">Barcelona Nord</button>
-<button type="button" data-arc-zone="sud" aria-pressed="false">Barcelona Sud</button>
+<button type="button" data-arc-zone="nord" aria-pressed="false" aria-label="Barcelona Nord">BCN Nord</button>
+<button type="button" data-arc-zone="sud" aria-pressed="false" aria-label="Barcelona Sud">BCN Sud</button>
 <button type="button" data-arc-zone="cat" aria-pressed="false">Catalunya</button>
 <button type="button" data-arc-zone="girona" aria-pressed="false">Girona</button>
 <button type="button" data-arc-zone="lleida" aria-pressed="false">Lleida</button>
 <button type="button" data-arc-zone="tgn" aria-pressed="false">Tarragona</button>
-<button type="button" data-arc-zone="territorial" aria-pressed="false">Altres territorials</button>
+<button type="button" data-arc-zone="territorial" aria-pressed="false" aria-label="Altres territorials">Altres</button>
 </div>
 </fieldset>
 </div>
