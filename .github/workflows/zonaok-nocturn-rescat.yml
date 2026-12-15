@@ -17,7 +17,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        sport: [hc, he]
+        sport: [hc, he, ws]
+    # Shared with each federation's scheduled rescue: never dispatch twice.
+    concurrency:
+      group: zonaok-nocturn-rescat-${{ matrix.sport }}
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

@@ -90,6 +90,29 @@ class NightTest(unittest.TestCase):
             self.assertEqual(live['jobs']['import-live']['concurrency']['group'],other['concurrency']['group'])
             self.assertEqual(other['concurrency']['cancel-in-progress'],'false')
 
+    def test_manual_rescue_is_serialized_with_all_periodic_rescues(self):
+        root=Path(__file__).resolve().parents[1]/'.github/workflows'
+        manual=yaml.load((root/'zonaok-nocturn-rescat.yml').read_text(),Loader=yaml.BaseLoader)
+        job=manual['jobs']['rescat']
+        self.assertEqual(set(job['strategy']['matrix']['sport']), {'hc','he','ws'})
+        self.assertEqual(job['concurrency']['cancel-in-progress'],'false')
+        for sport in ('hc','he','ws'):
+            periodic=yaml.load((root/f'zonaok-nocturn-{sport}-rescat.yml').read_text(),Loader=yaml.BaseLoader)
+            self.assertEqual(job['concurrency']['group'].replace('${{ matrix.sport }}',sport),periodic['concurrency']['group'])
+        self.assertFalse(manual['concurrency']['group'].endswith('-ws'))
+
+    def test_ws_rescue_dispatches_only_ws_and_never_while_active(self):
+        now=utc('2026-12-15',1,12)
+        with patch('zonaok_nocturn.runs',return_value=[]), patch('zonaok_nocturn.task_state',return_value='due'), patch('zonaok_nocturn.fits',return_value=True), patch('zonaok_nocturn.dispatch') as send:
+            self.assertEqual(recover(now,'ws'),0)
+            send.assert_called_once_with('zonaok-nocturn-ws-coordinador.yml',{'stage':'early'})
+        with patch('zonaok_nocturn.runs',return_value=[{'status':'in_progress'}]), patch('zonaok_nocturn.dispatch') as send:
+            self.assertEqual(recover(now,'ws'),0)
+            send.assert_not_called()
+        with patch('zonaok_nocturn.dispatch') as send:
+            self.assertEqual(recover(utc('2026-12-15',12),'ws'),0)
+            send.assert_not_called()
+
     def test_workflow_contracts(self):
         root=Path(__file__).resolve().parents[1]
         for task in set(EARLY+LATE):
