@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ca"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#061d33"><title>Circulars FECAPA · ZonaOK</title>
+<link rel="manifest" href="manifest.webmanifest?v=20261126-ios-icon1">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=20261118-season">
+<link rel="stylesheet" href="zonaok-nav-shared.css?v=20261126-nav-fit5">
+<link rel="stylesheet" href="zonaok-push-header.css?v=20261125-push6-page">
+<link rel="stylesheet" href="zonaok-disseny.css?v=20261214-agenda-hc1">
+<link rel="stylesheet" href="zonaok-profile.css?v=20261215-perfil2">
+<link rel="stylesheet" href="zonaok-informacio.css?v=1">
+<script src="zonaok-admin-device.js?v=20261126-admin-device1" defer></script>
+<script src="zonaok-nav-shared.js?v=20261210-inicials-alineades1" defer></script>
+<script src="jugadors-nav.js?v=20261209-icones-directes4" defer></script>
+<script src="zonaok-profile.js?v=20261215-perfil1" defer></script>
+<script src="zonaok-informacio.js?v=1" defer></script>
+</head><body>
+<main class="app zok-info-app">
+<header class="mast">
+    <div>
+      <a class="brand zok-brand-home" href="index.html?v=20261126-logo-home1" aria-label="ZONAOK · Inici" title="Inici" style="display:block;color:inherit;text-decoration:none">ZONA<span>OK</span></a>
+      <div class="strap">ELS TEUS PARTITS &#xB7; EL TEU HOQUEI</div>
+    </div>
+    <div class="zok-header-actions">
+      <a class="zok-home-top" href="index.html" aria-label="Inici" title="Inici"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v12h14V9M9 21v-7h6v7"/></svg></a>
+      <details class="zok-profile">
+        <summary aria-label="Perfil d’usuari" title="Perfil d’usuari"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.2"/><path d="M5 20v-1a7 7 0 0 1 14 0v1"/></svg></summary>
+        <div class="zok-profile-panel" role="group" aria-label="Accessos del perfil">
+          <a class="zok-profile-action" href="favorits.html?v=20261204-cerca-boxes2" aria-label="Obrir Favorits" title="Favorits"><span aria-hidden="true">☆</span>Favorits</a>
+          <a class="zok-profile-action" href="notificacions.html?v=20261125-push6-page" aria-label="Obrir Notificacions" title="Notificacions"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg>Notificacions</a>
+          <a class="zok-profile-action" href="circulars-fecapa.html" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h6"/></svg>Circulars FECAPA</a>
+          <a class="zok-profile-action" href="circulars-arc.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="16" height="15" rx="2"/><path d="M8 3v6m8-6v6M4 11h16m-11 5h6"/></svg>Circulars ARC</a>
+          <a class="zok-profile-action" href="que-es-zonaok.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.01"/></svg>Què és ZonaOK?</a>
+          <a id="refresh-home" hidden class="zok-profile-action" href="index.html?tab=import"><span aria-hidden="true">↻</span>Actualitzar</a>
+        </div>
+      </details>
+    </div>
+  </header>
+<section class="section zok-info" data-info="fecapa" aria-labelledby="info-title">
+<div class="section-head"><div><span class="overline">DOCUMENTACIÓ OFICIAL</span><h1 id="info-title">Circulars FECAPA</h1></div></div>
+<p>Circulars, comunicats i normativa oficial d’hoquei patins.</p>
+<div class="zok-info-sources"><a href="https://www.fcpatinatge.cat/disciplines/hoquei-patins/" target="_blank" rel="noopener noreferrer">Web oficial d’hoquei patins ↗</a></div>
+<div class="zok-info-controls" hidden><label>Àmbit <select id="info-area"></select></label><label>Cerca <input type="search" id="info-search" placeholder="Títol o paraula clau"></label></div>
+<p id="info-status" role="status">Carregant les circulars…</p>
+<div id="info-content"></div>
+<noscript><a href="https://www.fcpatinatge.cat/disciplines/hoquei-patins/catalunya/circulars-i-comunicats/">Circulars i comunicats de Catalunya</a></noscript>
+</section>
+</main>
+<nav class="bottom zok-bottom-nav" aria-label="Consultes ràpides">
+  <div class="bottom-title">CONSULTES RÀPIDES</div><div class="zok-nav-scroll" aria-label="Clubs i equips favorits"><div class="navgrid" id="zok-nav-favorites"></div></div>
+  <span class="zok-nav-divider" aria-hidden="true"></span>
+  <div class="zok-nav-fixed">
+    <button type="button" class="navbtn" data-tab="classificacions" aria-label="Classificacions"><span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="32" height="32" style="display:block;margin:auto" aria-hidden="true"><g fill="#fbc252" font-size="12" font-weight="bold" font-family="system-ui,sans-serif"><text x="8" y="13">1</text><text x="8" y="27">2</text><text x="8" y="41">3</text></g><path d="M20 9h20M20 23h20M20 37h20" stroke="#b6d2e5" stroke-width="4" stroke-linecap="round" fill="none"/></svg></span><strong>Classificacions</strong></button>
+    <button type="button" class="navbtn" id="zok-nav-resultats-7dies" data-destination="resultats" aria-label="Resultats dels darrers set dies"><span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="32" height="32" style="display:block;margin:auto" fill="none" aria-hidden="true"><rect x="8" y="6" width="48" height="52" rx="6" stroke="#fbc252" stroke-width="3"/><path d="M15 19l4 4 7-8M33 19h15" stroke="#9ab6cf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="33" r="5" fill="#52cf85"/><path d="M33 33h15" stroke="#52cf85" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="47" r="5" stroke="#fbc252" stroke-width="2"/><path d="M20 43v4l3 2M33 47h15" stroke="#fbc252" stroke-width="2.5" stroke-linecap="round"/></svg></span><strong>Resultats</strong></button>
+  </div>
+</nav>
+</body></html>

@@ -527,7 +527,7 @@ body.zok-recent-mode main.app #zok-resultats-7dies .zok-recent-filters{row-gap:7
 .match .zok-shared-match-live.is-pending-result::before{background:#d99a25}
 .match .zok-shared-match-live.is-live{background:#e2f5e8;border-radius:4px;padding:2px 3px}
 </style>
-<link rel="stylesheet" href="zonaok-profile.css?v=20261215-perfil1">
+<link rel="stylesheet" href="zonaok-profile.css?v=20261215-perfil2">
 <script src="zonaok-profile.js?v=20261215-perfil1" defer></script>
 </head>
 <body class="zok-home-shell">
@@ -544,6 +544,9 @@ body.zok-recent-mode main.app #zok-resultats-7dies .zok-recent-filters{row-gap:7
         <div class="zok-profile-panel" role="group" aria-label="Accessos del perfil">
           <a class="zok-profile-action" href="favorits.html?v=20261204-cerca-boxes2" aria-label="Obrir Favorits" title="Favorits"><span aria-hidden="true">☆</span>Favorits</a>
           <a class="zok-profile-action" href="notificacions.html?v=20261213-iphone6" aria-label="Obrir Notificacions" title="Notificacions"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg>Notificacions</a>
+          <a class="zok-profile-action" href="circulars-fecapa.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h6"/></svg>Circulars FECAPA</a>
+          <a class="zok-profile-action" href="circulars-arc.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="16" height="15" rx="2"/><path d="M8 3v6m8-6v6M4 11h16m-11 5h6"/></svg>Circulars ARC</a>
+          <a class="zok-profile-action" href="que-es-zonaok.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.01"/></svg>Què és ZonaOK?</a>
           <button id="refresh-home" hidden type="button" class="zok-profile-action" title="Obrir eines d’actualització" aria-label="Obrir eines d’actualització"><span aria-hidden="true">↻</span>Actualitzar</button>
         </div>
       </details>
@@ -552,7 +555,7 @@ body.zok-recent-mode main.app #zok-resultats-7dies .zok-recent-filters{row-gap:7
   <section class="zok-home-heading" aria-label="Agenda dels favorits">
     <div class="section-head">
       <div><span class="overline">DILLUNS &#x2192; DIUMENGE</span><h2 id="home-favorites-title">Els meus favorits</h2></div>
-      <div class="zok-home-heading-side"><div class="zok-home-heading-actions"><div id="zok-friendly-controls" class="zok-friendly-controls"></div><button type="button" aria-label="Informació sobre ZonaOK" title="Què és ZonaOK?" onclick="document.getElementById('zok-about').showModal()" style="background:transparent;color:#b6d2e5;border:0;padding:2px 6px;font-size:19px;line-height:1;cursor:pointer">ⓘ</button></div><span class="section-tag" id="home-count">0 partits</span></div>
+      <div class="zok-home-heading-side"><div class="zok-home-heading-actions"><div id="zok-friendly-controls" class="zok-friendly-controls"></div><a href="que-es-zonaok.html" aria-label="Informació sobre ZonaOK" title="Què és ZonaOK?" style="background:transparent;color:#b6d2e5;border:0;padding:2px 6px;font-size:19px;line-height:1;cursor:pointer">ⓘ</a></div><span class="section-tag" id="home-count">0 partits</span></div>
     </div>
   </section>
   <section class="hero" id="zok-week-hero">
@@ -3883,46 +3886,5 @@ window.ZonaOKRefreshMatches=window.ZonaOKRefreshSources=async function(){
   <link rel="stylesheet" href="zonaok-actualitzacions.css?v=20261125-dashboard1">
   <script defer src="zonaok-actualitzacions.js?v=20261215-workflows1"></script>
 <script defer src="zonaok-promocions.js?v=20261205-ajuda-icones2"></script>
-<style>
-#zok-about:not([open]){display:none!important}
-#zok-about[open]{display:flex!important;flex-direction:column}
-#zok-about{position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(100vw,520px);max-width:100vw;height:100vh;height:100dvh;max-height:100dvh;padding:max(12px,env(safe-area-inset-top)) 16px max(12px,env(safe-area-inset-bottom));background:#0d2e43;color:#eaf5ff;border:0;border-radius:0;overflow:auto;font-size:clamp(12px,3.65vw,16px);line-height:1.28}
-#zok-about::backdrop{background:#031321dd}
-#zok-about .zok-about-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex:none}
-#zok-about h2{color:#fbc252;font-size:1.55em;margin:0}
-#zok-about form{margin:0}
-#zok-about .zok-about-close{width:36px;height:36px;min-height:0;padding:0;border:1px solid #52738a;border-radius:10px;background:#173a57;color:white;font-size:20px;line-height:1}
-#zok-about .zok-about-body{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:8px;min-height:0}
-#zok-about p{margin:0;font-size:inherit;line-height:inherit;color:inherit}
-#zok-about .zok-about-intro{padding:9px 0}
-#zok-about .zok-about-features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-#zok-about .zok-about-tile{background:#173a57;border:1px solid #34546c;border-radius:10px;padding:8px;display:flex;align-items:center;gap:7px;font-weight:650}
-#zok-about .zok-about-icon{font-size:1.65em;line-height:1;flex:none}
-#zok-about .zok-about-note{background:#173a57;border-radius:10px;padding:9px 10px;display:flex;align-items:flex-start;gap:9px}
-#zok-about .zok-about-note strong{display:block;color:#fbc252;margin-bottom:3px}
-#zok-about .zok-about-favs{border:1px solid #e5a331}
-#zok-about .zok-about-links{display:flex;gap:7px;margin-top:5px}
-#zok-about .zok-about-links a{font-size:.87em;font-weight:800;text-decoration:none;padding:3px 8px;border:1px solid currentColor;border-radius:6px;color:#9ce1ff}
-#zok-about .zok-about-links a:last-child{color:#fbc252}
-#zok-about .zok-about-footer{text-align:center;color:#b6d2e5;font-size:.86em;font-weight:700}
-@media(max-height:700px){#zok-about{padding-left:12px;padding-right:12px;font-size:clamp(12px,3.4vw,14px)}#zok-about .zok-about-body{gap:5px}#zok-about .zok-about-intro{padding:3px 0}#zok-about .zok-about-tile,#zok-about .zok-about-note{padding:6px 8px}}
-@media(orientation:landscape) and (max-height:550px){#zok-about{width:100vw;font-size:12px}#zok-about .zok-about-body{display:grid;grid-template-columns:1fr 1fr;align-content:space-evenly;align-items:center;gap:5px 12px}#zok-about .zok-about-footer{grid-column:1/-1}}
-</style>
-<dialog id="zok-about" aria-labelledby="zok-about-title">
-<div class="zok-about-head"><h2 id="zok-about-title">🏑 Què és ZonaOK?</h2><form method="dialog"><button type="submit" class="zok-about-close" aria-label="Tancar">✕</button></form></div>
-<div class="zok-about-body">
-<p class="zok-about-intro"><strong>ZonaOK</strong> és una app creada per un pare de dos nens que juguen a hoquei patins, per organitzar els seus partits i seguir l’hoquei català i espanyol.</p>
-<div class="zok-about-features">
-<div class="zok-about-tile"><span class="zok-about-icon" aria-hidden="true">📅</span>Partits al calendari</div>
-<div class="zok-about-tile"><span class="zok-about-icon" aria-hidden="true">📍</span>Ubicació dels pavellons</div>
-<div class="zok-about-tile"><span class="zok-about-icon" aria-hidden="true">📊</span>Resultats i classificacions</div>
-<div class="zok-about-tile"><span class="zok-about-icon" aria-hidden="true">🗓️</span>Planifica el cap de setmana</div>
-</div>
-<div class="zok-about-note zok-about-favs"><span class="zok-about-icon" aria-hidden="true">⭐</span><div><strong>Personalitza ZonaOK</strong><p>Escull els teus clubs, equips o jugadors favorits i tindràs a mà la informació que més t’interessa.</p></div></div>
-<div class="zok-about-note"><span class="zok-about-icon" aria-hidden="true">💙</span><div><strong>Sense ànim de lucre</strong><p>Una iniciativa independent per ajudar les famílies a organitzar els partits dels seus fills.</p></div></div>
-<div class="zok-about-note"><span class="zok-about-icon" aria-hidden="true">🔗</span><div><strong>Informació de FECAPA i RFEP</strong><p>Tota la informació prové de les webs oficials de FECAPA i RFEP, titulars dels drets que els corresponen. ZonaOK només la presenta d’una manera diferent. Consulta i contrasta les dades als enllaços oficials.</p><div class="zok-about-links"><a href="https://www.hoqueipatins.fecapa.cat/" target="_blank" rel="noopener noreferrer">FECAPA ↗</a><a href="https://www.hockeypatines.fep.es/" target="_blank" rel="noopener noreferrer">RFEP ↗</a></div></div></div>
-<div class="zok-about-footer">Feta per un pare d’hoquei, per a tota la família de l’hoquei.</div>
-</div>
-</dialog>
 </body>
 </html>

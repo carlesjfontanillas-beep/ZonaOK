@@ -1,0 +1,31 @@
+name: ZonaOK - Circulars FECAPA i ARC
+on:
+  schedule:
+    - cron: '43 6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: zonaok-circulars
+  cancel-in-progress: false
+jobs:
+  indexar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - name: Llegir el catàleg oficial
+        run: python3 scripts/zonaok_circulars.py
+      - name: Desar només si el catàleg ha canviat
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- zonaok-circulars.json; then
+            echo "Cap document nou ni modificat."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- zonaok-circulars.json
+          git commit -m "Actualitza el catàleg oficial de circulars"
+          git push origin HEAD:main

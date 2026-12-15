@@ -27,3 +27,10 @@ main.app > .mast .zok-profile-panel .zok-profile-action[aria-current="page"]{bac
 .zok-profile-action span{font-size:21px;line-height:1}
 main.app > .mast .zok-profile-panel #refresh-home::after{content:none!important}
 @media(max-width:400px){.zok-profile summary{width:34px;height:36px}}
+/* El botó d'administració hereta l'estil antic de la capçalera: al desplegable és una fila. */
+main.app > .mast .zok-profile-panel .zok-profile-action{white-space:nowrap}
+html.zok-admin-device body main.app > .mast .zok-profile-panel #refresh-home.zok-profile-action:not([hidden]){
+ display:flex!important;align-items:center;justify-content:flex-start;gap:8px;
+ width:100%;min-width:0;height:auto;min-height:40px;padding:7px 9px!important;
+ flex:none;font-family:inherit;font-weight:700;font-size:14px;line-height:1.25;color:#f3f8ff;text-align:start
+}
