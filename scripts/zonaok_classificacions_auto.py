@@ -471,6 +471,17 @@ def dependency_label(url):
     return None
 
 
+def dependency_access_denial(standing_statuses, resources):
+    """Stop when the official page is denied a required resource."""
+    for name,value in reversed(list(resources.items())):
+        if value in (403,429,503):
+            return f"http_{value}", f"Recurs oficial sense accés: {name}"
+    for code in reversed(standing_statuses):
+        if code in (403,429,503):
+            return f"http_{code}", "Resposta de classificacions de la font oficial"
+    return None
+
+
 JS_SOURCE_STATE = r"""() => {
   const tables = [...document.querySelectorAll('table.sidgad-clasif-tabla')];
   const overlay = document.querySelector('#sidgad-loading-overlay');
@@ -537,9 +548,9 @@ async def read_league(context, league: str, expected_groups: int, max_tries: int
                     if len(groups)>=max(1,expected_groups) and stable>=3:
                         await read_mobile_names(page,groups,warnings)
                         return groups, errors, warnings+err[:5]
-                denied = next((status for status in reversed(statuses) if status in (403,429,503)), None)
+                denied = dependency_access_denial(statuses,resources)
                 if denied and not groups:
-                    return [], [f"http_{denied}", "Resposta de classificacions de la font oficial"], warnings
+                    return [], list(denied), warnings
                 if poll==max_polls-1:
                     state=await page.evaluate(JS_SOURCE_STATE)
                     details=json.dumps({"http":response.status if response else None,

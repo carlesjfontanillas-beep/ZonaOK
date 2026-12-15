@@ -51,6 +51,11 @@ class Blocks(unittest.TestCase):
         self.assertEqual(r,[('1',([],['http_403'],[]))])
         mock.assert_awaited_once()
 
+    def test_webkit_stops_if_official_script_is_denied(self):
+        from zonaok_classificacions_auto import dependency_access_denial
+        self.assertEqual(dependency_access_denial([], {"sidgad-core.js":403}),
+                         ("http_403","Recurs oficial sense accés: sidgad-core.js"))
+        self.assertIsNone(dependency_access_denial([200], {"sidgad-core.js":200,"sidgad-router.js":"pending"}))
     def test_explicit_live_targets_include_yesterday(self):
         from types import SimpleNamespace
         from zonaok_classificacions_auto import select_live_targets
