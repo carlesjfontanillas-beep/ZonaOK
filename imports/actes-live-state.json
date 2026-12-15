@@ -15549,35 +15549,16 @@
       "historicalUnverified": 1,
       "pendingWithID": 1
     },
-    "selected": 1,
-    "attempted": 1,
+    "selected": 0,
+    "attempted": 0,
     "verified": 0,
-    "pending": 1,
-    "reasons": {
-      "summary_empty": 1
-    },
+    "pending": 0,
+    "reasons": {},
     "reusedVerified": 0,
-    "matchDiagnostics": {
-      "4789|152962": {
-        "status": "pending",
-        "reason": "summary_empty",
-        "checkedAt": "2026-12-15T01:03:44.607870+00:00",
-        "staffSides": {
-          "home": 0,
-          "away": 0
-        }
-      }
-    },
-    "performance": {
-      "batches": 1,
-      "workers": 2,
-      "readWallSeconds": 52.121,
-      "ingestSeconds": 0.0,
-      "fullValidationSeconds": 26.819,
-      "totalSeconds": 80.327,
-      "verifiedPerMinute": 0.0
-    },
-    "deferredSourceActs": [],
+    "matchDiagnostics": {},
+    "deferredSourceActs": [
+      "4789|152962"
+    ],
     "remainingEligible": 1,
     "coverage": {
       "verifiedWithAllTrackedFields": 662,
@@ -15673,7 +15654,7 @@
     "players": 10004,
     "appearances": 107916
   },
-  "lastActsFinishedAt": "2026-12-15T01:04:46Z",
+  "lastActsFinishedAt": "2026-12-15T04:08:26Z",
   "territorialDiscoveryAt": "2026-12-13T17:42:09Z",
   "territorialCalendarIds": [
     "4817"
