@@ -12,7 +12,7 @@ from zonaok_fecapa_unificat import CANONICAL, SEASON, check_iso, check_time, loa
 from zonaok_agenda_daily import pair, slot, FINAL, LIVE, EXCLUDED
 
 REPORT=Path('imports/agenda-hc-verificada-report.json')
-MODES={'results':'FECAPA Resultats','schedule':'FECAPA calendari de competició','duplicate':'FECAPA fitxa única i àlies confirmat'}
+MODES={'results':'FECAPA Resultats','schedule':'FECAPA calendari de competició','duplicate':'FECAPA fitxa única i àlies confirmat','retire':'No consta a les dues vistes oficials'}
 MADRID=ZoneInfo('Europe/Madrid')
 
 def fixture(r):
@@ -34,7 +34,7 @@ def apply(doc,packet,now):
     for i,r in enumerate(before):
         if clean(r.get('source')).upper() not in ('HE','WS') and not state_competition(r.get('competition')):
             index[fixture(r)].append(i)
-    applied=[]; held=[]; seen=set(); removed=set()
+    applied=[]; held=[]; seen=set(); removed=set(); retired=[]
     for e in entries:
         k=tuple(e['key'])
         mode=e['kind']
@@ -50,6 +50,18 @@ def apply(doc,packet,now):
             held.append({'key':k,'reason':'newer observation or hold'});continue
         if score_tuple(row) or LIVE.search(status) or EXCLUDED.search(status):
             held.append({'key':k,'reason':'existing score, live or schedule hold'});continue
+        if mode=='retire':
+            lid=e['leagueId']
+            if (not re.fullmatch(r'\d{4,6}',lid) or k[-2]<today.isoformat()
+                    or e.get('evidence')!='absent-in-season-and-league-calendar'):
+                raise ValueError('invalid official absence evidence')
+            if (status or any(row.get(field) for field in ('leagueId','matchId','actaUrl','actaState',
+                    'round','directScheduleHoldAt','lastDirecteAt','directeUpdatedAt',
+                    'scoreUpdatedAt','events','incidents','incidencies'))
+                    or sum(1 for other in before if pair(other)==k[:3])!=1):
+                held.append({'key':k,'reason':'protected history or repeated fixture'});continue
+            retired.append({'leagueId':lid,'prior':copy.deepcopy(row),'reason':MODES[mode]})
+            removed.add(matches[0]);applied.append(e);continue
         if mode=='duplicate':
             keep=(*k[:3],e['keepIso'],e['keepTime'])
             dest=index[keep]
@@ -91,7 +103,7 @@ def apply(doc,packet,now):
         doc['updatedAt']=utc_now()
         doc['stats']={**doc.get('stats',{}),'total':len(rows),'withScores':sum(score_tuple(r) for r in rows)}
     return doc,{'capturedAt':packet['capturedAt'],'changes':applied,'held':held,
-                'results':sum(e['kind']=='results' for e in applied),'schedules':sum(e['kind']=='schedule' for e in applied),'duplicates':len(removed)}
+                'results':sum(e['kind']=='results' for e in applied),'schedules':sum(e['kind']=='schedule' for e in applied),'duplicates':len(removed)-len(retired),'retired':retired}
 
 if __name__=='__main__':
     packet=json.loads(Path(sys.argv[1]).read_text())

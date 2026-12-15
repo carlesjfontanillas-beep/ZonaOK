@@ -46,3 +46,19 @@ class Replay(unittest.TestCase):
             out,report=apply(dict(self.doc,matches=[winner,prior]),packet,self.now)
             self.assertEqual(len(out['matches']),2)
             self.assertEqual(report['duplicates'],0)
+
+    def test_retire_only_unique_unplayed_future_slot_and_keep_history(self):
+        old=dict(self.r,iso='2026-12-19')
+        e={'kind':'retire','key':list(fixture(old)),'leagueId':'4789',
+           'evidence':'absent-in-season-and-league-calendar'}
+        packet=dict(self.packet,changes=[e])
+        out,report=apply(dict(self.doc,matches=[old]),packet,self.now)
+        self.assertEqual(out['matches'],[])
+        self.assertEqual(report['retired'][0]['prior'],old)
+        self.assertEqual(report['duplicates'],0)
+        for prior in (dict(old,matchId='159123'),dict(old,homeScore=2,awayScore=1),dict(old,status='AJORNAT')):
+            out,report=apply(dict(self.doc,matches=[prior]),packet,self.now)
+            self.assertEqual(out['matches'],[prior])
+            self.assertEqual(report['retired'],[])
+        with self.assertRaisesRegex(ValueError,'absence'):
+            apply(dict(self.doc,matches=[old]),dict(packet,changes=[dict(e,evidence='only-one-source')]),self.now)
