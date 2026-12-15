@@ -192,10 +192,15 @@ def write(root, name, value):
     else:
         p.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-def main(base, captured, current):
+def main(base, captured, current, *, isolated=False):
     from zonaok_fecapa_unificat import score_tuple, utc_now, write_compatibility
     from zonaok_jugadors_auto import verify_master
-    catalog, changed = merge_catalog(*(read(root, CATALOG) for root in (base, captured, current)))
+    latest = read(current, CATALOG)
+    if isolated:
+        from zonaok_hc_actes_lane import FEED, apply, capture, load_feed
+        feed = load_feed(current, latest["season"])
+        latest, _ = apply(latest, feed)
+    catalog, changed = merge_catalog(read(base, CATALOG), read(captured, CATALOG), latest)
     master = merge(*(read(root, MASTER) for root in (base, captured, current)), master=True)
     # Maintenance match snapshots are atomic: do not mix two different
     # fingerprints, statuses or statistic revisions of the same official acta.
@@ -226,15 +231,24 @@ def main(base, captured, current):
         "withScores": sum(bool(score_tuple(r)) for r in rows),
         "withActaLinks": sum(bool(r.get("actaUrl")) for r in rows),
         "verifiedActes": sum(r.get("actaState") == "available" for r in rows)}
-    write(current, CATALOG, catalog)
+    if isolated:
+        feed, pushed, waiting_score = capture(latest, catalog, feed)
+        if pushed:
+            write(current, FEED, feed)
+        print(f"Actes HC al fitxer propi: {pushed}; esperen un marcador coincident: {waiting_score}")
+    else:
+        write(current, CATALOG, catalog)
     write(current, MASTER, master)
     write(current, STATE, state)
     write(current, CONTROL, control)
-    write_compatibility(catalog)
+    if not isolated:
+        write_compatibility(catalog)
     print("Actes live: captura reutilitzada; partits modificats:", changed)
 
 if __name__ == "__main__":
     try:
-        main(*(Path(p) for p in sys.argv[1:]))
+        args = sys.argv[1:]
+        isolated = "--isolated" in args
+        main(*(Path(p) for p in args if p != "--isolated"), isolated=isolated)
     except Conflict as exc:
         sys.exit("Publicació conservadora: " + str(exc))

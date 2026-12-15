@@ -198,7 +198,8 @@ async def discover(doc,state):
     base_pending=any(base_category(r.get("competition")) for r in pending)
     checks=state.setdefault("windowLeagueChecks",{})
     report={"legacyIDs":added,"agendaIDs":agenda_ids,"calendarIDs":0,"checks":[],"untriedLeagues":0}
-    if not pending:return report
+    if not pending or os.environ.get("ZONAOK_HC_ACTS_FRESH")=="1":
+        return report
     async with async_playwright() as pw:
         browser,ctx=await chromium_context(pw)
         try:
@@ -377,6 +378,11 @@ async def acts(doc,root,control):
     retries=control.setdefault("actaRetries",{})
     deferred=[k for k,r in work if not acta_retry_due(retries.get(k,{}),clock)]
     work=[(k,r) for k,r in work if k not in deferred]
+    if os.environ.get("ZONAOK_HC_ACTS_FRESH")=="1":
+        from zonaok_live_finals import stamp
+        work=[(k,r) for k,r in work if k not in periodic_keys and not verified(k,r)
+              and (finished:=stamp(byid[k].get("finalDetectedAt") or byid[k].get("scoreUpdatedAt")))
+              and timedelta(0)<=clock-finished<=timedelta(minutes=30)]
     plan=sorted(work,key=lambda x:(1 if x[0] in periodic_keys and not missing_before.get(x[0]) else 0,
                                     *live_acta_priority(byid[x[0]],clock,attempts.get(x[0],"")),
                                     -int(x[1]["iso"].replace("-","")),x[0]))[:40]

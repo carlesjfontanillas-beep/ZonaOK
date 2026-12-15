@@ -43,6 +43,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: python3 -m unittest discover -s tests -p test_pages_filter.py -v
+      - run: PYTHONPATH=scripts python3 -m unittest discover -s tests -p test_hc_actes_lane.py -v
       - name: Validar instantània web sense desplegar
         if: github.event_name == 'pull_request'
         run: |
@@ -124,12 +125,13 @@ jobs:
           mkdir -p "$RUNNER_TEMP/zonaok-pages"
           git archive HEAD | tar -x -C "$RUNNER_TEMP/zonaok-pages"
           test -s "$RUNNER_TEMP/zonaok-pages/index.html"
-          if ! python3 scripts/zonaok_agenda_window.py --output "$RUNNER_TEMP/zonaok-pages/zonaok-agenda-setmanes.json"; then
+          python3 scripts/zonaok_hc_actes_lane.py --root "$RUNNER_TEMP/zonaok-pages" --compat
+          if ! python3 scripts/zonaok_agenda_window.py --source "$RUNNER_TEMP/zonaok-pages/zonaok-tots-partits.json" --output "$RUNNER_TEMP/zonaok-pages/zonaok-agenda-setmanes.json"; then
             rm -f "$RUNNER_TEMP/zonaok-pages/zonaok-agenda-setmanes.json"
             echo "::warning::Compact agenda unavailable; the web falls back to the full catalogue."
           fi
           # Rebuild verified keeper eligibility for every public snapshot.
-          python3 scripts/zonaok_keeper_catalogue.py --output "$RUNNER_TEMP/zonaok-pages/zonaok-porters-editables.json"
+          python3 scripts/zonaok_keeper_catalogue.py --root "$RUNNER_TEMP/zonaok-pages" --output "$RUNNER_TEMP/zonaok-pages/zonaok-porters-editables.json"
           du -sh "$RUNNER_TEMP/zonaok-pages"
       - uses: actions/upload-pages-artifact@v3
         if: steps.gate.outputs.run == 'true'

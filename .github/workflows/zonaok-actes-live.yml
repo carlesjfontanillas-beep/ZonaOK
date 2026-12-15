@@ -4,7 +4,7 @@ on:
   # Repairs to the official-acta reader get one gated validation run.
   push:
     branches: [main]
-    paths: ['.github/workflows/zonaok-actes-live.yml', 'scripts/zonaok_actes_live_publish.py', 'tests/test_actes_live_publish.py', 'scripts/zonaok_actes_recovery_only.py', 'scripts/zonaok_jugadors_incremental.py', 'scripts/zonaok_jugadors_blocks.py', 'tests/test_jugadors_incremental.py', 'tests/test_jugadors_blocks.py']
+    paths: ['.github/workflows/zonaok-actes-live.yml', 'scripts/zonaok_actes_live_publish.py', 'scripts/zonaok_hc_actes_lane.py', 'tests/test_hc_actes_lane.py', 'tests/test_actes_live_publish.py', 'scripts/zonaok_actes_recovery_only.py', 'scripts/zonaok_jugadors_incremental.py', 'scripts/zonaok_jugadors_blocks.py', 'tests/test_jugadors_incremental.py', 'tests/test_jugadors_blocks.py']
   workflow_call:
     inputs:
       match_cycle_only:
@@ -16,8 +16,12 @@ on:
       recovery_only:
         type: boolean
         default: false
+      fresh_only:
+        type: boolean
+        default: false
 env:
   ZONAOK_BROWSER: webkit
+  ZONAOK_HC_ACTS_FRESH: ${{ inputs.fresh_only && '1' || '0' }}
   ZONAOK_URGENT_LIVE: ${{ inputs.match_cycle_only && '1' || '0' }}
 
 permissions:
@@ -48,6 +52,7 @@ jobs:
       - name: Validar fusió d'actes abans de la captura
         run: |
           python -m pip install 'playwright>=1.55,<2' 'jsonschema>=4.23,<5'
+          python -m unittest discover -s tests -p 'test_hc_actes_lane.py' -v
           python -m unittest discover -s tests -p test_actes_live_publish.py -v
           python -m unittest discover -s tests -p 'test_jugadors_incremental.py' -v
           python -m unittest discover -s tests -p 'test_jugadors_blocks.py' -v
@@ -61,7 +66,10 @@ jobs:
           sys.path.insert(0,'scripts')
           from zonaok_live_finals import recent_acta_final, acta_retry_due
           from zonaok_nocturn import permitted
-          rows=json.load(open('zonaok-tots-partits.json'))['matches']
+          from pathlib import Path
+          from zonaok_hc_actes_lane import load_feed,apply
+          raw=json.load(open('zonaok-tots-partits.json'))
+          rows=apply(raw,load_feed(Path('.'),raw['season']))[0]['matches']
           now=datetime.now(timezone.utc)
           try:
             state=json.load(open('imports/jugadors-maintenance-state.json')).get('matches',{})
@@ -99,6 +107,10 @@ jobs:
           pending=[r for r in rows if str(r.get('source') or '').upper() not in ('HE','WS')
                    and (incomplete(r) or recent_verified_due(r))
                    and acta_retry_due(retries.get('|'.join(ids(r)),{}),now)]
+          if os.environ.get('ZONAOK_HC_ACTS_FRESH')=='1':
+            from zonaok_live_finals import stamp
+            pending=[r for r in pending if (finished:=stamp(r.get('finalDetectedAt') or r.get('scoreUpdatedAt')))
+                     and timedelta(0)<=now-finished<=timedelta(minutes=30)]
           for r in pending:print('Acta pendent:',r.get('iso'),r.get('time'),r.get('competition'),r.get('home'),r.get('away'),'IDP:',r.get('matchId') or 'pendent')
           if '${{ inputs.nightly || false }}' == 'true' and not permitted(datetime.now(timezone.utc),12):pending=[]
           print('Finals pendents:',len(pending))
@@ -123,6 +135,8 @@ jobs:
           trap 'rm -rf data "$work"' EXIT
           git fetch --depth=1 origin main
           git reset --hard origin/main
+          # Each job can compose its private checkout without writing the shared JSON to Git.
+          python scripts/zonaok_hc_actes_lane.py
           for p in zonaok-tots-partits.json imports/jugadors-master.json.gz imports/jugadors-maintenance-state.json imports/actes-live-state.json; do
             if [ -f "$p" ]; then cp "$p" "$work/base/$p"; fi
           done
@@ -140,22 +154,32 @@ jobs:
             cp "$p" "$work/captured/$p"
           done
           published=false
+          publish_acta=false
           for attempt in 1 2 3 4 5 6 7 8; do
             git fetch --depth=1 origin main
             git reset --hard origin/main
-            python scripts/zonaok_actes_live_publish.py "$work/base" "$work/captured" "$PWD"
+            python scripts/zonaok_actes_live_publish.py "$work/base" "$work/captured" "$PWD" --isolated
             gzip -dc imports/jugadors-master.json.gz > data/jugadors-master.json
             python scripts/verify_public_master.py data/jugadors-master.json
             python scripts/zonaok_fecapa_unificat.py validate
-            git add -- zonaok-tots-partits.json zonaok-tots-resultats-7dies.json zonaok-actes.json imports/actes-live-state.json imports/jugadors-master.json.gz imports/jugadors-maintenance-state.json
+            git add -- imports/actes-live-state.json imports/jugadors-master.json.gz imports/jugadors-maintenance-state.json
+            if [ -f zonaok-actes-verificades-hc.json ]; then git add -- zonaok-actes-verificades-hc.json; fi
             python scripts/zonaok_skip_timestamp_only.py
             if git diff --cached --quiet; then exit 0; fi
+            publish_acta=false
+            if ! git diff --cached --quiet -- zonaok-actes-verificades-hc.json; then publish_acta=true; fi
             git commit -m 'ZonaOK: actes finals i jugadors del moment'
             if git push origin HEAD:main; then published=true; break; fi
             echo "Canvi concurrent a main, reintent només de la fusió: $attempt"
             sleep 2
           done
           if [ "$published" != true ]; then exit 1; fi
+          # Request the web snapshot as soon as acta data reaches main; the
+          # standings job does not need to finish before the acta is visible.
+          if [ "$publish_acta" = true ]; then
+            timeout 10s gh workflow run zonaok-pages-selective.yml --repo "$GITHUB_REPOSITORY" --ref main \
+              || echo '::warning::Publicació immediata de l’acta no confirmada; Pages té el torn periòdic.'
+          fi
           # The HC Dades wrapper runs standings even when no acta was needed.
           if [[ "$ZONAOK_URGENT_LIVE" == 1 || "${{ inputs.nightly || false }}" == true || "${{ inputs.recovery_only || false }}" == true ]]; then exit 0; fi
           # Si s'acaba de recuperar l'IDP, Classificacions ja pot resoldre el grup.

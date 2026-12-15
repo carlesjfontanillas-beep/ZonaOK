@@ -69,6 +69,20 @@ class IdpBudgetTests(unittest.TestCase):
         self.assertTrue(report['postmatchDeferred'])
         due.assert_called_once()
 
+    def test_only_new_hc_finals_request_acta_lane(self):
+        from datetime import datetime, timedelta, timezone
+        clock=datetime(2026,12,15,20,8,tzinfo=timezone.utc)
+        row={'iso':'2026-12-15','time':'19:00','home':'A','away':'B','competition':'INFANTIL OR','homeScore':2,'awayScore':1,'status':'FINAL','finalDetectedAt':clock.isoformat()}
+        old={**row,'finalDetectedAt':(clock-timedelta(minutes=40)).isoformat()}
+        visiting={**row,'leagueId':'HE:3568'}
+        import os
+        with patch.dict(os.environ,{'GITHUB_REPOSITORY':'owner/repo','GH_TOKEN':'test'}), patch.object(h,'read',return_value={'matches':[row,old,visiting]}), patch.object(h,'utc',return_value=clock), patch.object(h,'cmd') as command:
+            self.assertEqual(h.request_postmatch(time.monotonic()+15,clock-timedelta(seconds=10)),1)
+            command.assert_called_once()
+            self.assertIn('fresh_only=true',command.call_args.args[0])
+            self.assertEqual(h.request_postmatch(time.monotonic()+15,clock+timedelta(seconds=5)),0)
+            command.assert_called_once()
+
     def test_other_errors_never_swallowed(self):
         _,py,mods=self.fixture(count=1,failure='return_code_3: xvfb-run')
         with tempfile.TemporaryDirectory() as tmp, patch.dict(sys.modules,mods), patch.object(h,'py',py):
