@@ -2,34 +2,86 @@
   "capturedAt": "2026-12-15T07:45:55Z",
   "changes": [
     {
-      "kind": "schedule",
+      "kind": "retire",
       "key": [
-        "MINIFEM 2 FASE",
-        "CPI LA SAGRERA",
-        "CE NOIA FREIXENET",
-        "2027-01-17",
+        "BCN PREBENJAMI BRONZE 3",
+        "SANT JOSEP DE BADALONA",
+        "CLUB PATI MONJOS",
+        "2026-12-19",
         "10:00"
       ],
-      "newIso": "2027-01-31",
-      "newTime": "10:00",
-      "leagueId": "4808"
+      "leagueId": "4815",
+      "evidence": "absent-in-season-and-league-calendar"
     },
     {
-      "kind": "duplicate",
+      "kind": "retire",
       "key": [
-        "FEM 11 PLATA",
-        "CP CORBERA",
-        "IGUALADA FEMENI HCP",
-        "2027-01-10",
-        "15:45"
+        "JUVENIL OR 8",
+        "CLUB PATI RODA A",
+        "AUTO VIGATANA PATI VIC A",
+        "2026-12-20",
+        "18:55"
       ],
-      "keepIso": "2027-01-09",
-      "keepTime": "13:15",
-      "leagueId": "4807"
+      "leagueId": "4784",
+      "evidence": "absent-in-season-and-league-calendar"
     }
   ],
   "held": [],
   "results": 0,
-  "schedules": 1,
-  "duplicates": 1
+  "schedules": 0,
+  "duplicates": 0,
+  "retired": [
+    {
+      "leagueId": "4815",
+      "prior": {
+        "iso": "2026-12-19",
+        "time": "10:00",
+        "competition": "BCN PREBENJAMI BRONZE 3",
+        "home": "SANT JOSEP DE BADALONA",
+        "away": "CLUB PATÍ MONJOS",
+        "venue": "BADALONA",
+        "homeLogo": "",
+        "awayLogo": "",
+        "matchId": "",
+        "leagueId": "",
+        "actaUrl": "",
+        "status": "",
+        "round": "",
+        "homeScore": null,
+        "awayScore": null,
+        "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+        "scoreUpdatedAt": "",
+        "scoreSource": "",
+        "directeUpdatedAt": "",
+        "lastAgendaAt": "2026-11-27T06:12:13Z"
+      },
+      "reason": "No consta a les dues vistes oficials"
+    },
+    {
+      "leagueId": "4784",
+      "prior": {
+        "iso": "2026-12-20",
+        "time": "18:55",
+        "competition": "JUVENIL OR 8",
+        "home": "CLUB PATÍ RODA A",
+        "away": "AUTO VIGATANA PATÍ VIC A",
+        "venue": "PAVELLÓ MUNICIPAL RODA DE TER",
+        "homeLogo": "",
+        "awayLogo": "",
+        "matchId": "",
+        "leagueId": "",
+        "actaUrl": "",
+        "status": "",
+        "round": "",
+        "homeScore": null,
+        "awayScore": null,
+        "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+        "scoreUpdatedAt": "",
+        "scoreSource": "",
+        "directeUpdatedAt": "",
+        "lastAgendaAt": "2026-11-27T06:12:13Z"
+      },
+      "reason": "No consta a les dues vistes oficials"
+    }
+  ]
 }
