@@ -53,8 +53,21 @@ class IdpBudgetTests(unittest.TestCase):
                 h.main()
             self.assertEqual(exc.exception.code,1)
             report=h.read(h.REPORT)
-        self.assertEqual([(x['kind'],x['status']) for x in report['results']],[('incidencies','skipped'),('directe','verified')])
-        self.assertEqual(report['results'][0]['unresolvedIds'],2)
+        self.assertEqual([(x['kind'],x['status']) for x in report['results']],[('directe','verified'),('incidencies','skipped')])
+        self.assertEqual(report['results'][1]['unresolvedIds'],2)
+
+    def test_score_is_published_before_an_incident_capture_even_if_final(self):
+        operations=[]
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ,{'ZONAOK_URGENT_LIVE':'1'}), patch.object(h,'py'), patch.object(h,'git'), patch.object(h,'clean_snapshot'), patch.object(h,'save',wraps=h.save), patch.object(h,'STATE',Path(tmp)/'state'), patch.object(h,'REPORT',Path(tmp)/'report'), patch.object(h,'read',side_effect=lambda p:__import__('json').loads(Path(p).read_text()) if Path(p).exists() and p==h.REPORT else {}), patch.object(h,'stage',side_effect=lambda k,*a:operations.append('capture:'+k) or {}), patch.object(h,'publish',side_effect=lambda k,*a:operations.append('publish:'+k) or 'published'), patch.object(h,'schedule',side_effect=[({'directe':True,'incidencies':True},{}),({'directe':False,'incidencies':False},{})]), patch.object(sys,'argv',['import','--mode','tick','--publish']):
+            h.main()
+        self.assertEqual(operations,['capture:directe','publish:directe','capture:incidencies','publish:incidencies'])
+
+    def test_urgent_schedule_does_not_consult_postmatch_or_read_calendar(self):
+        with patch.dict(os.environ,{'ZONAOK_URGENT_LIVE':'1','ZONAOK_HOURLY_RECOVERY':'0'}), patch.object(h,'hc_capture_due',return_value=(True,False)) as due, patch.object(h,'should_run',side_effect=AssertionError), patch.object(h,'targets',side_effect=AssertionError), patch.object(h,'read',side_effect=AssertionError):
+            stages,report=h.schedule({'matches':[]},{},h.utc())
+        self.assertEqual(stages,{'directe':True,'incidencies':False,'actes':False,'classificacions':False})
+        self.assertTrue(report['postmatchDeferred'])
+        due.assert_called_once()
 
     def test_other_errors_never_swallowed(self):
         _,py,mods=self.fixture(count=1,failure='return_code_3: xvfb-run')

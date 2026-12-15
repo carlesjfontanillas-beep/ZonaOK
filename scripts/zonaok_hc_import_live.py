@@ -33,24 +33,23 @@ def timeout_for(kind,state):
     samples=[x for x in state.get('durations',{}).get(kind,[]) if isinstance(x,(int,float)) and 0<x<=hi][-10:]
     return hi if len(samples)<3 else int(max(lo,min(hi,median(samples)*2+35)))
 def schedule(doc,standings,now,live_only=False):
-    live,reason=should_run('directe','2,12,22,32,42,52 * * * *',now,CAT)
-    urgent=os.environ.get('ZONAOK_URGENT_LIVE')=='1'
-    incident_due = True
-    if urgent:
-        live, incident_due = hc_capture_due(doc['matches'], now)
-        reason = "adaptive_hc_capture"
     if os.environ.get('ZONAOK_HOURLY_RECOVERY')=='1':
         from zonaok_fecapa_unificat import base_calendar_targets
         missing=base_calendar_targets(doc['matches'],now,standings,days=1,all_categories=True,include_scored_identity=True)
         return {'directe':bool(missing),'incidencies':False,'actes':False,'classificacions':False}, {'directeReason':'hourly_pending_results','pendingLeagues':len(missing),'pendingFixtures':sum(map(len,missing.values()))}
 
-    finished=[r for r in doc['matches'] if just_finished(r,now)] if urgent else doc['matches']
+    if os.environ.get('ZONAOK_URGENT_LIVE')=='1':
+        # The live lane never runs act/standings stages. Don't scan their
+        # backlog or read their evidence before the time-sensitive scoreboard.
+        live,incident_due=hc_capture_due(doc['matches'],now)
+        return {'directe':live,'incidencies':incident_due,'actes':False,'classificacions':False}, {'directeReason':'adaptive_hc_capture','postmatchDeferred':True}
+    live,reason=should_run('directe','2,12,22,32,42,52 * * * *',now,CAT)
     evidence_path=Path('imports/jugadors-maintenance-state.json')
     evidence=read(evidence_path).get('matches',{}) if evidence_path.exists() else {}
-    act_rows=[r for r in doc['matches'] if live_acta_eligible(r,now)] if urgent else doc['matches']
+    act_rows=doc['matches']
     pending=sum(recent_acta_final(r,now) and needs_review(r,evidence.get(str(r.get('leagueId') or '')+'|'+str(r.get('matchId') or ''),{})) for r in act_rows)
-    leagues=targets({**doc,'matches':finished},standings,now,include_yesterday=not urgent)
-    return {'directe':live,'incidencies':incident_due if urgent else not live_only,'actes':not urgent and not live_only and bool(pending),'classificacions':not urgent and not live_only and bool(leagues)}, {'directeReason':reason,'pendingActs':pending,'standingsLeagues':len(leagues),'urgent':bool(directe_followup_count(CAT,now))}
+    leagues=targets(doc,standings,now,include_yesterday=True)
+    return {'directe':live,'incidencies':not live_only,'actes':not live_only and bool(pending),'classificacions':not live_only and bool(leagues)}, {'directeReason':reason,'pendingActs':pending,'standingsLeagues':len(leagues),'urgent':bool(directe_followup_count(CAT,now))}
 class StageError(RuntimeError):pass
 def cmd(args,deadline,allowed=(0,),env=None):
     remaining=int(deadline-time.monotonic())
@@ -212,7 +211,7 @@ def main():
         git('config','user.name','github-actions[bot]',deadline=deadline)
         git('config','user.email','41898282+github-actions[bot]@users.noreply.github.com',deadline=deadline)
         with TemporaryDirectory() as tmp:
-            for kind in (('incidencies','directe','actes','classificacions') if os.environ.get('ZONAOK_URGENT_LIVE')=='1' else BOUNDS):
+            for kind in BOUNDS:  # Scoreboard first, then incidents; post-match stages only when due.
                 if not due.get(kind):continue
                 if deadline-time.monotonic()<85:
                     report.setdefault('deferred',[]).append(kind)
@@ -250,7 +249,11 @@ def main():
                                 try:py('zonaok_match_cycle.py','notify',deadline=min(deadline,time.monotonic()+8))
                                 except (StageError, OSError):pass
                     report['results'].append({'kind':kind,'status':'partial' if partial else 'verified','seconds':seconds,'publication':publication,**result})
-                    due,_=schedule(read(CAT),read(STAND),utc(),live_only)
+                    if os.environ.get('ZONAOK_URGENT_LIVE')!='1':
+                        due,_=schedule(read(CAT),read(STAND),utc(),live_only)
+                    # In Live, retain the turn's due incident pass even if the
+                    # just-published scoreboard now marks that fixture FINAL.
+                    # Its own capture still checks the current allowed window.
                 except (StageError,ValueError,OSError) as exc:
                     report['results'].append({'kind':kind,'status':'failed','error':str(exc)[:1400]})
                     failure=True
