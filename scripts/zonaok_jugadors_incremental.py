@@ -5,13 +5,14 @@ import argparse,asyncio,collections,json,os,re,time,unicodedata
 from datetime import datetime,timedelta,timezone
 from pathlib import Path
 from types import SimpleNamespace
-from urllib.parse import urlencode
+from urllib.parse import urlencode,urlsplit
 from zoneinfo import ZoneInfo
 from zonaok_jugadors_auto import BASE,collect,empty,enrich_names,load,now,numeric,save,verify_master
 from zonaok_jugadors_total_master import read_catalog,stable_rows,link_memberships,all_rosters,official_tab
 from zonaok_actes_jugadors_probe import ingest_appearances
 from zonaok_fecapa_players import chromium_context
-from playwright.async_api import async_playwright
+from zonaok_score_authority import report_score
+from playwright.async_api import async_playwright, Error as PlaywrightError
 
 def norm(v):
     return " ".join("".join(c for c in unicodedata.normalize("NFKD",str(v or "")) if not unicodedata.combining(c)).lower().split())
@@ -132,6 +133,16 @@ OFFICIAL_DETAILS_CAPTURE=r"""()=>{
 
 async def closed_acta(ctx,league,match,details=None):
     page=await ctx.new_page()
+    # Observe the ordinary report response already used by the public page.
+    # Do not log, store, or replay the URL's session parameters or roster payload.
+    responses=[]
+    def on_response(response):
+        url=urlsplit(response.url)
+        if (response.ok and response.request.method=="GET" and url.scheme=="https"
+                and url.netloc=="api.sidgad.com" and url.path.rstrip("/")=="/fecapa/v1/hp/report"
+                and len(responses)<6):
+            responses.append(response)
+    if details is not None:page.on("response",on_response)
     phase='navigation'
     def failure(reason):
         print(json.dumps({'actaPhase':phase,'leagueId':league,'matchId':match,'reason':reason}),flush=True)
@@ -154,6 +165,20 @@ async def closed_acta(ctx,league,match,details=None):
             if attempt<4:await page.wait_for_timeout(1200)
         else:return failure("closure_unverified")
         if details is not None:
+            async def verified_report_total():
+                totals=set()
+                for response in responses:
+                    try:
+                        score=report_score(await response.json(),match)
+                        if score is not None:totals.add(score)
+                    except (ValueError,TypeError,PlaywrightError):
+                        continue
+                return next(iter(totals)) if len(totals)==1 else None
+            try:
+                score=await asyncio.wait_for(verified_report_total(),timeout=2)
+                if score is not None:details.update(source="FECAPA",officialReportScore=list(score))
+            except asyncio.TimeoutError:
+                pass
             try:
                 fouls=await page.evaluate(FOULS_CAPTURE)
                 if fouls:details.update(source="FECAPA",fouls=fouls)
