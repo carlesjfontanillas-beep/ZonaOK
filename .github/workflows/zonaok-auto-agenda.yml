@@ -47,6 +47,10 @@ on:
       recovery:
         type: boolean
         default: false
+      verified_webkit_profile:
+        description: 'Perfil WebKit validat amb les noves fitxes FECAPA.'
+        type: boolean
+        default: false
 env:
   ZONAOK_BROWSER: webkit
 
@@ -62,7 +66,7 @@ concurrency:
 
 jobs:
   importar:
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.verified_webkit_profile && 'ubuntu-24.04' || 'ubuntu-latest' }}
     timeout-minutes: ${{ (inputs.nightly || inputs.recovery) && 38 || 65 }}
     steps:
       - uses: actions/checkout@v5
@@ -97,7 +101,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python -m pip install 'playwright>=1.55,<2' 'jsonschema>=4.23,<5' 'PyYAML>=6,<7'
+          if [[ "${{ inputs.verified_webkit_profile || false }}" == true ]]; then
+            python -m pip install 'playwright==1.62.0' 'jsonschema>=4.23,<5' 'PyYAML>=6,<7'
+          else
+            python -m pip install 'playwright>=1.55,<2' 'jsonschema>=4.23,<5' 'PyYAML>=6,<7'
+          fi
           python -m playwright install --with-deps webkit
       - name: Proves de fusió conservadora
         if: ${{ steps.schedule_gate.outputs.run == 'true' }}
