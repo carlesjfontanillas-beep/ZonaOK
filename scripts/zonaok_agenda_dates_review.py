@@ -357,7 +357,8 @@ def validate_agenda_json(packet, now):
             view["rows"].append({"iso":day,"time":time_,"competition":competition,"home":home,"away":away,
                 "venue":lookup("pistas",p.get("p"),"nombre"),"homeScore":int(score[0]) if played else None,
                 "awayScore":int(score[1]) if played else None,"homeLogo":logo(p.get("c1")),"awayLogo":logo(p.get("c2")),
-                "leagueId":"","matchId":"","actaUrl":"","status":"FINAL" if played else ""})
+                "leagueId":"","matchId":"","actaUrl":"","status":"FINAL" if played else "",
+                "agendaOfficialLeagueId":str(p["liga"]),"agendaOfficialMatchId":str(p["id"])})
     return views
 
 

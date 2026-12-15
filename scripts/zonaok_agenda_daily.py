@@ -21,9 +21,27 @@ def pair(r):
 def slot(r):return (r.get('iso'),r.get('time'))
 def key(r):return (*pair(r),*slot(r))
 def idpair(r):return tuple(clean(r.get(k)) for k in ('leagueId','matchId'))
+def agenda_idpair(r):
+    # An agenda ID is not a closed acta or a confirmed live result.
+    values=tuple(clean(r.get(k)) for k in ('agendaOfficialLeagueId','agendaOfficialMatchId'))
+    return values if all(re.fullmatch(r'[1-9]\d{0,8}',v) for v in values) else ('','')
+def trusted_agenda_id(r):
+    return tuple(direct or observed for direct,observed in zip(idpair(r),agenda_idpair(r)))
+def attach_agenda_id(old,new,dest,prior_ids):
+    incoming=agenda_idpair(new)
+    if (state_competition(new.get('competition')) or not all(incoming)
+            or pair(old)!=pair(new) or slot(old)!=slot(new)):
+        return
+    if idpair(old)==incoming:
+        return
+    if any(prior and prior!=fresh for prior,fresh in zip(trusted_agenda_id(old),incoming)):
+        return
+    if any(other is not old for other in prior_ids.get(incoming,())):
+        return
+    dest['agendaOfficialLeagueId'],dest['agendaOfficialMatchId']=incoming
 def safe(r):return not invalid_fixture_team(r) and all(pair(r)) and check_iso(r.get('iso')) and check_time(r.get('time')) and (not score_tuple(r) or all(0<=r[k]<=199 for k in ('homeScore','awayScore')))
 def no_conflict(a,b):
-    return not any(x and y and x!=y for x,y in zip(idpair(a),idpair(b)))
+    return not any(x and y and x!=y for x,y in zip(trusted_agenda_id(a),trusted_agenda_id(b)))
 def recent(r,cut):return clean(r.get('iso'))>=cut
 def index(rows,fn,indices):
     out=defaultdict(list)
@@ -134,15 +152,20 @@ def merge(doc,packet):
     old=doc['matches']
     all_incoming_pairs=index(incoming,pair,range(len(incoming)))
     old_keys={key(a) for a in old}
+    old_ids=defaultdict(list)
+    for r in old:
+        if all(trusted_agenda_id(r)):old_ids[trusted_agenda_id(r)].append(r)
     rows=copy.deepcopy(old); used_old=set();used_new=set(); links=[]
     # Stable official ID when available; the general Agenda normally has none.
-    for fn,require in ((idpair,lambda k:all(k)),(key,lambda k:all(k))):
+    for fn,require in ((trusted_agenda_id,lambda k:all(k)),(key,lambda k:all(k))):
         oi=index(old,fn,(i for i in range(len(old)) if i not in used_old))
         ni=index(incoming,fn,(j for j in range(len(incoming)) if j not in used_new))
         for k,os in oi.items():
             ns=ni.get(k,[])
             if require(k) and len(os)==len(ns)==1 and no_conflict(old[os[0]],incoming[ns[0]]):
-                i,j=os[0],ns[0];links.append((i,j,'exact'));used_old.add(i);used_new.add(j)
+                i,j=os[0],ns[0]
+                if pair(old[i])!=pair(incoming[j]):continue
+                links.append((i,j,'exact'));used_old.add(i);used_new.add(j)
     # Match the entire season before deciding which changed fixtures are in scope.
     # An ordered pair must be unique in both directions after exact matches.
     oi=index(old,pair,(i for i in range(len(old)) if i not in used_old))
@@ -182,19 +205,24 @@ def merge(doc,packet):
                 recovered.append({'iso':r['iso'],'time':r['time'],'competition':r['competition'],'home':r['home'],'away':r['away'],'homeScore':r['homeScore'],'awayScore':r['awayScore'],'leagueId':r.get('leagueId'),'matchId':r.get('matchId')})
             elif (a['homeScore'],a['awayScore'])!=(b['homeScore'],b['awayScore']):
                 conflicts.append({'reason':'existing_score_differs','fixture':key(a),'existing':[a['homeScore'],a['awayScore']],'agenda':[b['homeScore'],b['awayScore']]})
+        attach_agenda_id(a,b,r,old_ids)
         if r!=a:r['lastAgendaAt']=captured
     # New fixtures only if there is no unresolved old fixture with same teams/category.
     for j,b in enumerate(incoming):
         if j in used_new or not recent(b,cut):continue
         if any(i not in used_old for i in oi.get(pair(b),[])) or key(b) in old_keys:
             conflicts.append({'reason':'ambiguous_or_duplicate','incoming':key(b)});continue
-        r=canonicalize(b);r['lastAgendaAt']=captured
+        if all(agenda_idpair(b)) and old_ids.get(agenda_idpair(b)):
+            conflicts.append({'reason':'agenda_id_already_used','incoming':key(b)});continue
+        r=canonicalize({k:v for k,v in b.items() if k not in ('agendaOfficialLeagueId','agendaOfficialMatchId')})
+        r['lastAgendaAt']=captured
         if r.get('time')=='00:00' and not score_tuple(r) and not clean(r.get('status')):r['status']='HORARI PENDENT'
         if r['iso']<today.isoformat() and score_tuple(r) and not EXCLUDED.search(clean(r.get('status'))) and not LIVE.search(clean(r.get('status'))):
             r.update(status='FINAL',scoreSource='Agenda',scoreUpdatedAt=captured,finalDetectedAt=captured,agendaRecoveredAt=captured)
         elif r['iso']>=today.isoformat() and score_tuple(r):
             # Never accept a speculative future score.
             r['homeScore']=r['awayScore']=None
+        attach_agenda_id(b,b,r,old_ids)
         rows.append(r);new.append(key(r))
     for i,a in enumerate(old):
         if state_competition(a.get('competition')):continue

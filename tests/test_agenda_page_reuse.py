@@ -119,3 +119,25 @@ class AgendaJson(unittest.IsolatedAsyncioTestCase):
         with patch.object(agenda,"seasonal_json",AsyncMock(side_effect=RuntimeError("FECAPA HTTP 403 a temporada"))):
             with self.assertRaisesRegex(RuntimeError,"403"):await agenda.capture(self.ctx,{},[])
         self.page.wait_for_selector.assert_not_awaited()
+
+class AgendaOfficialIdentity(unittest.TestCase):
+    def test_exact_identity_is_saved_without_marking_match_played(self):
+        from zonaok_agenda_daily import attach_agenda_id, trusted_agenda_id
+        a={**card(),"homeScore":None,"awayScore":None}
+        b={**a,"agendaOfficialLeagueId":"4786","agendaOfficialMatchId":"151960"}
+        dest=dict(a)
+        attach_agenda_id(a,b,dest,{})
+        self.assertEqual(trusted_agenda_id(dest),("4786","151960"))
+        self.assertIsNone(dest["homeScore"])
+        self.assertNotIn("actaUrl",dest)
+        self.assertNotIn("matchId",dest)
+
+    def test_no_attachment_on_changed_slot_teams_or_taken_id(self):
+        from zonaok_agenda_daily import attach_agenda_id, no_conflict
+        a=card()
+        b={**a,"agendaOfficialLeagueId":"4786","agendaOfficialMatchId":"151960"}
+        for incoming,existing in (({**b,"time":"19:00"},{}),({**b,"away":"Equip C"},{}),
+                                  (b,{("4786","151960"):[dict(a)]})):
+            dest=dict(a);attach_agenda_id(a,incoming,dest,existing)
+            self.assertEqual(dest,a)
+        self.assertFalse(no_conflict(b,{**b,"agendaOfficialMatchId":"151961"}))
