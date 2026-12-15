@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-14T20:03:40Z",
+  "updatedAt": "2026-12-15T07:30:01Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-14T04:04:51Z",
@@ -181396,15 +181396,17 @@
       "matchId": "",
       "leagueId": "",
       "actaUrl": "",
-      "status": "",
+      "status": "FINAL",
       "round": "",
-      "homeScore": null,
-      "awayScore": null,
+      "homeScore": 9,
+      "awayScore": 5,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "",
-      "scoreSource": "",
+      "scoreUpdatedAt": "2026-12-15T07:24:57Z",
+      "scoreSource": "FECAPA Resultats",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "finalDetectedAt": "2026-12-15T07:24:57Z",
+      "agendaRecoveredAt": "2026-12-15T07:24:57Z"
     },
     {
       "iso": "2026-12-14",
@@ -181418,15 +181420,17 @@
       "matchId": "",
       "leagueId": "",
       "actaUrl": "",
-      "status": "",
+      "status": "FINAL",
       "round": "",
-      "homeScore": null,
-      "awayScore": null,
+      "homeScore": 0,
+      "awayScore": 6,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "",
-      "scoreSource": "",
+      "scoreUpdatedAt": "2026-12-15T07:24:57Z",
+      "scoreSource": "FECAPA Resultats",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "finalDetectedAt": "2026-12-15T07:24:57Z",
+      "agendaRecoveredAt": "2026-12-15T07:24:57Z"
     },
     {
       "iso": "2026-12-14",
@@ -181440,15 +181444,17 @@
       "matchId": "",
       "leagueId": "",
       "actaUrl": "",
-      "status": "",
+      "status": "FINAL",
       "round": "",
-      "homeScore": null,
-      "awayScore": null,
+      "homeScore": 2,
+      "awayScore": 2,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "",
-      "scoreSource": "",
+      "scoreUpdatedAt": "2026-12-15T07:24:57Z",
+      "scoreSource": "FECAPA Resultats",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "finalDetectedAt": "2026-12-15T07:24:57Z",
+      "agendaRecoveredAt": "2026-12-15T07:24:57Z"
     },
     {
       "iso": "2026-12-14",
@@ -181462,24 +181468,26 @@
       "matchId": "",
       "leagueId": "",
       "actaUrl": "",
-      "status": "",
+      "status": "FINAL",
       "round": "",
-      "homeScore": null,
-      "awayScore": null,
+      "homeScore": 4,
+      "awayScore": 4,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "",
-      "scoreSource": "",
+      "scoreUpdatedAt": "2026-12-15T07:24:57Z",
+      "scoreSource": "FECAPA Resultats",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-12-01T08:15:52Z",
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
       "agendaScheduleChange": {
         "previousIso": "2027-04-19",
         "previousTime": "22:00",
         "capturedAt": "2026-12-01T08:15:52Z",
         "proof": "unique-season-pair"
-      }
+      },
+      "finalDetectedAt": "2026-12-15T07:24:57Z",
+      "agendaRecoveredAt": "2026-12-15T07:24:57Z"
     },
     {
-      "iso": "2026-12-15",
+      "iso": "2027-03-05",
       "time": "21:30",
       "competition": "LCV GRUP B",
       "home": "HCSENTMENAT",
@@ -181498,7 +181506,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2026-12-15",
+        "previousTime": "21:30",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2026-12-15",
@@ -181545,7 +181559,7 @@
       "lastAgendaAt": "2026-11-27T06:12:13Z"
     },
     {
-      "iso": "2026-12-15",
+      "iso": "2027-01-19",
       "time": "22:15",
       "competition": "LCV GRUP C",
       "home": "CH RIPOLLET",
@@ -181564,7 +181578,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2026-12-15",
+        "previousTime": "22:15",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2026-12-15",
@@ -181771,7 +181791,7 @@
       "lastAgendaAt": "2026-11-27T06:12:13Z"
     },
     {
-      "iso": "2026-12-17",
+      "iso": "2027-01-19",
       "time": "22:00",
       "competition": "LCV GRUP A",
       "home": "CP CORBERA",
@@ -181790,7 +181810,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2026-12-17",
+        "previousTime": "22:00",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2026-12-17",
@@ -182074,7 +182100,7 @@
     },
     {
       "iso": "2026-12-18",
-      "time": "21:00",
+      "time": "20:00",
       "competition": "2ª CATALANA GRUP C",
       "home": "CPI SANT IGNASI",
       "away": "HCSENTMENAT",
@@ -182092,7 +182118,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2026-12-18",
+        "previousTime": "21:00",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2026-12-18",
@@ -185188,7 +185220,7 @@
     },
     {
       "iso": "2026-12-19",
-      "time": "13:45",
+      "time": "12:45",
       "competition": "JUVENIL OR 2",
       "home": "CE NOIA FREIXENET A",
       "away": "CH MATARÓ A",
@@ -185206,11 +185238,17 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2026-12-19",
+        "previousTime": "13:45",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2026-12-19",
-      "time": "14:00",
+      "time": "14:15",
       "competition": "BCN PB-INICIACIO 3",
       "home": "IGUALADA HC A",
       "away": "JOIERIA MONER SANT RAMON",
@@ -185228,7 +185266,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2026-12-19",
+        "previousTime": "14:00",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2026-12-19",
@@ -185554,7 +185598,7 @@
     },
     {
       "iso": "2026-12-19",
-      "time": "15:00",
+      "time": "19:00",
       "competition": "ALEVÍ PLATA 6",
       "home": "SHUM MUGADAS A",
       "away": "HOQUEI BANYOLES",
@@ -185572,7 +185616,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2026-12-19",
+        "previousTime": "15:00",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2026-12-19",
@@ -185729,8 +185779,8 @@
       "lastAgendaAt": "2026-11-27T06:12:13Z"
     },
     {
-      "iso": "2026-12-19",
-      "time": "15:00",
+      "iso": "2026-12-20",
+      "time": "13:30",
       "competition": "BENJAMÍ PLATA GIRONA FASE1 GRUP B",
       "home": "OXFORD HC SALT A",
       "away": "CP BLANES",
@@ -185748,7 +185798,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2026-12-19",
+        "previousTime": "15:00",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2026-12-19",
@@ -186868,7 +186924,7 @@
     },
     {
       "iso": "2026-12-19",
-      "time": "16:15",
+      "time": "18:30",
       "competition": "BENJAMÍ PLATA GIRONA FASE 1 GRUP A",
       "home": "FD CASSANENC B",
       "away": "CP CALDES C",
@@ -186886,7 +186942,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2026-12-19",
+        "previousTime": "16:15",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2026-12-19",
@@ -187203,8 +187265,8 @@
       "lastAgendaAt": "2026-11-27T06:12:13Z"
     },
     {
-      "iso": "2026-12-19",
-      "time": "16:30",
+      "iso": "2026-12-20",
+      "time": "17:30",
       "competition": "INFANTIL OR 8",
       "home": "SHUM FRIT RAVICH",
       "away": "CH MATARÓ A",
@@ -187222,7 +187284,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2026-12-19",
+        "previousTime": "16:30",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2026-12-19",
@@ -187562,7 +187630,7 @@
     },
     {
       "iso": "2026-12-19",
-      "time": "17:15",
+      "time": "12:30",
       "competition": "BCN PREBENJAMI BRONZE 1",
       "home": "CHP SANT FELIU B",
       "away": "CLUB PATÍ CENTELLES",
@@ -187580,7 +187648,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2026-12-19",
+        "previousTime": "17:15",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2026-12-19",
@@ -187672,7 +187746,7 @@
     },
     {
       "iso": "2026-12-19",
-      "time": "17:15",
+      "time": "16:30",
       "competition": "JUVENIL OR 5",
       "home": "CLUB PATI TORDERA A",
       "away": "CLUB PATI CALAFELL A",
@@ -187690,7 +187764,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2026-12-19",
+        "previousTime": "17:15",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2026-12-19",
@@ -188691,8 +188771,8 @@
       }
     },
     {
-      "iso": "2026-12-19",
-      "time": "18:30",
+      "iso": "2026-12-18",
+      "time": "21:35",
       "competition": "INFANTIL OR 1",
       "home": "IGUALADA HC C",
       "away": "CH PALAFRUGELL A",
@@ -188710,7 +188790,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2026-12-19",
+        "previousTime": "18:30",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2026-12-19",
@@ -188846,7 +188932,7 @@
     },
     {
       "iso": "2026-12-19",
-      "time": "18:45",
+      "time": "16:15",
       "competition": "INFANTIL PLATA 2",
       "home": "TAN-LUX CASSANENC B",
       "away": "CLUB HOQUEI ARENYS DE MAR",
@@ -188864,7 +188950,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2026-12-19",
+        "previousTime": "18:45",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2026-12-19",
@@ -190509,8 +190601,8 @@
       "lastAgendaAt": "2026-11-27T06:12:13Z"
     },
     {
-      "iso": "2026-12-20",
-      "time": "10:00",
+      "iso": "2026-12-22",
+      "time": "21:55",
       "competition": "JÚNIOR PLATA 1",
       "home": "CLUB PATI VILAFRANCA AKO",
       "away": "HC VALLS FM LOGISTIC",
@@ -190528,7 +190620,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2026-12-20",
+        "previousTime": "10:00",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2026-12-20",
@@ -190576,7 +190674,7 @@
     },
     {
       "iso": "2026-12-20",
-      "time": "10:00",
+      "time": "15:00",
       "competition": "MINIFEM 2ª FASE",
       "home": "CE NOIA FREIXENET",
       "away": "OXFORD HC SALT",
@@ -190594,7 +190692,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2026-12-20",
+        "previousTime": "10:00",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2026-12-20",
@@ -190978,7 +191082,7 @@
     },
     {
       "iso": "2026-12-20",
-      "time": "10:30",
+      "time": "15:00",
       "competition": "JUVENIL OR 7",
       "home": "FENIE ENERGIA CERDANYOLA CCH A",
       "away": "CLUB PATÍ VOLTREGÀ B",
@@ -190996,7 +191100,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2026-12-20",
+        "previousTime": "10:30",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2026-12-20",
@@ -191115,8 +191225,8 @@
       "lastAgendaAt": "2026-11-27T06:12:13Z"
     },
     {
-      "iso": "2026-12-20",
-      "time": "11:00",
+      "iso": "2026-12-18",
+      "time": "20:30",
       "competition": "BCN BENJAMÍ OR 2",
       "home": "UEH BARBERÀ A",
       "away": "CE ARENYS DE MUNT B",
@@ -191134,7 +191244,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2026-12-20",
+        "previousTime": "11:00",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2026-12-20",
@@ -191160,7 +191276,7 @@
     },
     {
       "iso": "2026-12-20",
-      "time": "11:00",
+      "time": "15:30",
       "competition": "FEM 11 OR",
       "home": "BELL-LLOC LLISTA",
       "away": "CE ARENYS DE MUNT",
@@ -191178,7 +191294,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2026-12-20",
+        "previousTime": "11:00",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2026-12-20",
@@ -191353,7 +191475,7 @@
       "lastAgendaAt": "2026-11-27T06:12:13Z"
     },
     {
-      "iso": "2026-12-20",
+      "iso": "2026-12-19",
       "time": "11:15",
       "competition": "ALEVÍ PLATA 4",
       "home": "CPI SANT IGNASI C",
@@ -191372,7 +191494,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2026-12-20",
+        "previousTime": "11:15",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2026-12-20",
@@ -191464,7 +191592,7 @@
     },
     {
       "iso": "2026-12-20",
-      "time": "11:15",
+      "time": "10:45",
       "competition": "BCN PREBENJAMI BRONZE 2",
       "home": "SFERIC",
       "away": "FENIE ENERGIA CERDANYOLA C",
@@ -191482,7 +191610,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2026-12-20",
+        "previousTime": "11:15",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2026-12-20",
@@ -192044,7 +192178,7 @@
     },
     {
       "iso": "2026-12-20",
-      "time": "11:30",
+      "time": "16:30",
       "competition": "ALEVÍ OR 9",
       "home": "PONS LLEIDA B",
       "away": "FARNERS A",
@@ -192062,7 +192196,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2026-12-20",
+        "previousTime": "11:30",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2026-12-20",
@@ -192292,7 +192432,7 @@
     },
     {
       "iso": "2026-12-20",
-      "time": "12:00",
+      "time": "13:30",
       "competition": "2ª CATALANA FEMENINA GRUP A",
       "home": "FENIE ENERGIA CERDANYOLA CCH",
       "away": "OXFORD HC SALT",
@@ -192310,7 +192450,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2026-12-20",
+        "previousTime": "12:00",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2026-12-20",
@@ -193370,7 +193516,7 @@
     },
     {
       "iso": "2026-12-20",
-      "time": "13:00",
+      "time": "13:30",
       "competition": "JÚNIOR OR 2",
       "home": "GIRONA CLUB HOQUEI",
       "away": "IGUALADA HC A",
@@ -193388,12 +193534,12 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-12-11T08:25:10Z",
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
       "agendaScheduleChange": {
         "previousIso": "2026-12-20",
-        "previousTime": "19:00",
-        "capturedAt": "2026-12-11T08:25:10Z",
-        "proof": "unique-season-pair"
+        "previousTime": "13:00",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
       }
     },
     {
@@ -193464,7 +193610,7 @@
     },
     {
       "iso": "2026-12-20",
-      "time": "13:30",
+      "time": "12:00",
       "competition": "1ª CATALANA FEMENINA GRUP A",
       "home": "FENIE ENERGIA CERDANYOLA CCH",
       "away": "SHUM SELVAFIL",
@@ -193482,7 +193628,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2026-12-20",
+        "previousTime": "13:30",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2026-12-20",
@@ -193800,7 +193952,7 @@
     },
     {
       "iso": "2026-12-20",
-      "time": "14:15",
+      "time": "14:45",
       "competition": "ALEVÍ PLATA 3",
       "home": "FUTBOL CLUB MARTINENC B B",
       "away": "CH MATARÓ B",
@@ -193818,7 +193970,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2026-12-20",
+        "previousTime": "14:15",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2026-12-20",
@@ -194056,7 +194214,7 @@
     },
     {
       "iso": "2026-12-20",
-      "time": "15:15",
+      "time": "16:30",
       "competition": "ALEVÍ BRONZE",
       "home": "MOLLET HC C",
       "away": "CE SAGRERENC",
@@ -194074,7 +194232,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2026-12-20",
+        "previousTime": "15:15",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2026-12-20",
@@ -194465,8 +194629,8 @@
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z"
     },
     {
-      "iso": "2026-12-20",
-      "time": "16:15",
+      "iso": "2027-01-08",
+      "time": "21:00",
       "competition": "3ª CATALANA GRUP A",
       "home": "CH RIPOLLET",
       "away": "CP CALDES A",
@@ -194484,7 +194648,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2026-12-20",
+        "previousTime": "16:15",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2026-12-20",
@@ -195083,8 +195253,8 @@
       }
     },
     {
-      "iso": "2026-12-20",
-      "time": "17:15",
+      "iso": "2027-01-15",
+      "time": "21:00",
       "competition": "1ª CATALANA FEMENINA GRUP B",
       "home": "CP SANT CELONI",
       "away": "ROTOTANK BIGUES I RIELLS",
@@ -195102,7 +195272,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2026-12-20",
+        "previousTime": "17:15",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2026-12-20",
@@ -195454,7 +195630,7 @@
     },
     {
       "iso": "2026-12-20",
-      "time": "17:30",
+      "time": "12:30",
       "competition": "JUVENIL OR 1",
       "home": "SHUM FRIT RAVICH",
       "away": "HOQUEI CLUB CASTELLAR",
@@ -195472,7 +195648,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2026-12-20",
+        "previousTime": "17:30",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2026-12-20",
@@ -195586,7 +195768,7 @@
     },
     {
       "iso": "2026-12-20",
-      "time": "18:00",
+      "time": "18:30",
       "competition": "1ª CATALANA FEMENINA GRUP A",
       "home": "CLUB PATÍ VILA-SANA",
       "away": "FARNERS",
@@ -195604,7 +195786,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2026-12-20",
+        "previousTime": "18:00",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2026-12-20",
@@ -197643,7 +197831,7 @@
     },
     {
       "iso": "2027-01-09",
-      "time": "10:00",
+      "time": "09:30",
       "competition": "BCN PREBENJAMI PLATA 4",
       "home": "VICIO PHC SANT CUGAT D",
       "away": "CP RIUDEBITLLES B",
@@ -197661,7 +197849,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-28T09:35:02Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2027-01-09",
+        "previousTime": "10:00",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2027-01-09",
@@ -200974,7 +201168,7 @@
     },
     {
       "iso": "2027-01-09",
-      "time": "14:30",
+      "time": "19:45",
       "competition": "BCN BENJAMÍ PLATA 2",
       "home": "VICIO PHC SANT CUGAT F",
       "away": "MARTINELIA MANLLEU C",
@@ -200992,12 +201186,12 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-12-13T04:05:58Z",
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
       "agendaScheduleChange": {
         "previousIso": "2027-01-09",
-        "previousTime": "15:15",
-        "capturedAt": "2026-12-13T04:05:58Z",
-        "proof": "unique-season-pair"
+        "previousTime": "14:30",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
       }
     },
     {
@@ -202166,7 +202360,7 @@
     },
     {
       "iso": "2027-01-09",
-      "time": "16:00",
+      "time": "15:30",
       "competition": "2ª CATALANA GRUP D",
       "home": "CLUB PATÍ CENTELLES",
       "away": "MARTINELIA MANLLEU",
@@ -202184,12 +202378,12 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-12-07T08:15:23Z",
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
       "agendaScheduleChange": {
         "previousIso": "2027-01-09",
-        "previousTime": "18:00",
-        "capturedAt": "2026-12-07T08:15:23Z",
-        "proof": "unique-season-pair"
+        "previousTime": "16:00",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
       }
     },
     {
@@ -203038,7 +203232,7 @@
     },
     {
       "iso": "2027-01-09",
-      "time": "16:15",
+      "time": "15:30",
       "competition": "PREBENJAMÍ PLATA GIRONA",
       "home": "CLUB PATÍ BREDA",
       "away": "CH LLORET CAFÈS CORNELLÀ B",
@@ -203056,12 +203250,12 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-12-05T07:32:05Z",
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
       "agendaScheduleChange": {
-        "previousIso": "2027-01-10",
-        "previousTime": "11:00",
-        "capturedAt": "2026-12-05T07:32:05Z",
-        "proof": "unique-season-pair"
+        "previousIso": "2027-01-09",
+        "previousTime": "16:15",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
       }
     },
     {
@@ -209257,7 +209451,7 @@
     },
     {
       "iso": "2027-01-10",
-      "time": "12:30",
+      "time": "10:00",
       "competition": "INFANTIL OR 2",
       "home": "CE NOIA FREIXENET B",
       "away": "CLUB HOQUEI VILA-SECA A",
@@ -209275,12 +209469,12 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-12-11T08:25:10Z",
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
       "agendaScheduleChange": {
-        "previousIso": "2027-01-09",
-        "previousTime": "18:30",
-        "capturedAt": "2026-12-11T08:25:10Z",
-        "proof": "unique-season-pair"
+        "previousIso": "2027-01-10",
+        "previousTime": "12:30",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
       }
     },
     {
@@ -212930,8 +213124,8 @@
       "lastAgendaAt": "2026-11-27T06:12:13Z"
     },
     {
-      "iso": "2027-01-10",
-      "time": "19:00",
+      "iso": "2027-01-09",
+      "time": "20:00",
       "competition": "1ª CATALANA GRUP A",
       "home": "CP SANT CELONI",
       "away": "GENERALI HC PALAU",
@@ -212949,12 +213143,12 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-12-13T04:05:58Z",
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
       "agendaScheduleChange": {
-        "previousIso": "2027-01-09",
-        "previousTime": "20:00",
-        "capturedAt": "2026-12-13T04:05:58Z",
-        "proof": "unique-season-pair"
+        "previousIso": "2027-01-10",
+        "previousTime": "19:00",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
       }
     },
     {
@@ -213193,7 +213387,7 @@
     },
     {
       "iso": "2027-01-10",
-      "time": "19:55",
+      "time": "12:45",
       "competition": "2ª CATALANA GRUP B",
       "home": "CHP MCDONALD'S AMPOSTA",
       "away": "SHUM ALEA",
@@ -213211,7 +213405,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2027-01-10",
+        "previousTime": "19:55",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2027-01-10",
@@ -214001,8 +214201,8 @@
       "lastAgendaAt": "2026-11-27T06:12:13Z"
     },
     {
-      "iso": "2027-01-15",
-      "time": "21:55",
+      "iso": "2027-01-16",
+      "time": "17:45",
       "competition": "3ª CATALANA GRUP C",
       "home": "CH CALDES RECAM LÀSER",
       "away": "INNOAESTHETICS HC SANT JUST A",
@@ -214020,7 +214220,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2027-01-15",
+        "previousTime": "21:55",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2027-01-15",
@@ -214636,7 +214842,7 @@
     },
     {
       "iso": "2027-01-16",
-      "time": "10:00",
+      "time": "16:00",
       "competition": "TARRAGONA BENJAMÍ",
       "home": "CP RIUDOMS D",
       "away": "CHP MCDONALDS AMPOSTA",
@@ -214654,7 +214860,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2027-01-16",
+        "previousTime": "10:00",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2027-01-16",
@@ -214680,7 +214892,7 @@
     },
     {
       "iso": "2027-01-16",
-      "time": "10:00",
+      "time": "15:00",
       "competition": "TARRAGONA PREBENJAMI PLATA",
       "home": "CP RIUDOMS B",
       "away": "CAMBRILS CH",
@@ -214698,7 +214910,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2027-01-16",
+        "previousTime": "10:00",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2027-01-16",
@@ -215046,7 +215264,7 @@
     },
     {
       "iso": "2027-01-16",
-      "time": "11:15",
+      "time": "10:15",
       "competition": "BCN PREBENJAMI PLATA 4",
       "home": "CP VILANOVA A",
       "away": "VICIO PHC SANT CUGAT D",
@@ -215064,7 +215282,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2027-01-16",
+        "previousTime": "11:15",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2027-01-16",
@@ -215284,7 +215508,7 @@
     },
     {
       "iso": "2027-01-16",
-      "time": "12:00",
+      "time": "11:00",
       "competition": "BCN BENJAMÍ PLATA 5",
       "home": "HC MONTBUI",
       "away": "CP MASQUEFA B",
@@ -215302,7 +215526,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2027-01-16",
+        "previousTime": "12:00",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2027-01-16",
@@ -215839,8 +216069,8 @@
       "lastAgendaAt": "2026-11-27T06:12:13Z"
     },
     {
-      "iso": "2027-01-16",
-      "time": "15:00",
+      "iso": "2027-01-17",
+      "time": "10:00",
       "competition": "BCN BENJAMÍ OR 4",
       "home": "CH RIPOLLET B",
       "away": "CLUB PATÍ MONJOS A",
@@ -215858,7 +216088,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2027-01-16",
+        "previousTime": "15:00",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2027-01-16",
@@ -215972,7 +216208,7 @@
     },
     {
       "iso": "2027-01-16",
-      "time": "15:00",
+      "time": "10:00",
       "competition": "BCN PREBENJAMI OR 3",
       "home": "CH CALDES RECAM LÀSER A",
       "away": "HF SANT JOSEP SANT SADURNÍ A",
@@ -215990,7 +216226,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2027-01-16",
+        "previousTime": "15:00",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2027-01-16",
@@ -216277,8 +216519,8 @@
       }
     },
     {
-      "iso": "2027-01-16",
-      "time": "16:00",
+      "iso": "2027-01-17",
+      "time": "12:30",
       "competition": "1ª CATALANA FEMENINA GRUP B",
       "home": "CP VILANOVA LA DAURADA",
       "away": "GENERALI HC PALAU",
@@ -216296,7 +216538,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2027-01-16",
+        "previousTime": "16:00",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2027-01-16",
@@ -216394,7 +216642,7 @@
     },
     {
       "iso": "2027-01-16",
-      "time": "16:00",
+      "time": "17:00",
       "competition": "BCN BENJAMÍ OR 2",
       "home": "CP MASQUEFA A",
       "away": "AUTO VIGATANA PATÍ VIC A",
@@ -216412,7 +216660,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2027-01-16",
+        "previousTime": "16:00",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2027-01-16",
@@ -216680,7 +216934,7 @@
     },
     {
       "iso": "2027-01-16",
-      "time": "16:15",
+      "time": "11:15",
       "competition": "BCN BENJAMÍ OR 1",
       "home": "CH CALDES RECAM LÀSER A",
       "away": "GENERALI HC PALAU A",
@@ -216698,7 +216952,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2027-01-16",
+        "previousTime": "16:15",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2027-01-16",
@@ -216724,7 +216984,7 @@
     },
     {
       "iso": "2027-01-16",
-      "time": "16:15",
+      "time": "16:00",
       "competition": "BENJAMÍ LLEIDA F1",
       "home": "CLUB PATÍ BELL-LLOC C",
       "away": "HOQUEI CLUB ALPICAT A",
@@ -216742,7 +217002,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2027-01-16",
+        "previousTime": "16:15",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2027-01-16",
@@ -216892,7 +217158,7 @@
     },
     {
       "iso": "2027-01-16",
-      "time": "16:45",
+      "time": "15:30",
       "competition": "BCN BENJAMÍ BRONZE 1",
       "home": "HOQUEI PATINS TONA",
       "away": "CLUB PATÍ RODA B",
@@ -216910,12 +217176,12 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-12-11T08:25:10Z",
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
       "agendaScheduleChange": {
-        "previousIso": "2027-01-17",
+        "previousIso": "2027-01-16",
         "previousTime": "16:45",
-        "capturedAt": "2026-12-11T08:25:10Z",
-        "proof": "unique-season-pair"
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
       }
     },
     {
@@ -217320,7 +217586,7 @@
     },
     {
       "iso": "2027-01-16",
-      "time": "18:00",
+      "time": "18:30",
       "competition": "1ª CATALANA GRUP B",
       "home": "HOQUEI PATINS TONA",
       "away": "CP RIUDOMS",
@@ -217338,7 +217604,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2027-01-16",
+        "previousTime": "18:00",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2027-01-16",
@@ -217962,7 +218234,7 @@
     },
     {
       "iso": "2027-01-16",
-      "time": "19:45",
+      "time": "16:45",
       "competition": "2ª CATALANA GRUP B",
       "home": "HOQUEI PATINS TONA",
       "away": "ELECTRO AD CP MASQUEFA",
@@ -217980,7 +218252,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2027-01-16",
+        "previousTime": "19:45",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2027-01-16",
@@ -218337,8 +218615,8 @@
       "lastAgendaAt": "2026-11-27T06:12:13Z"
     },
     {
-      "iso": "2027-01-17",
-      "time": "10:00",
+      "iso": "2027-01-16",
+      "time": "12:45",
       "competition": "BCN BENJAMÍ BRONZE 2",
       "home": "CP VILANOVA B",
       "away": "AE CASP",
@@ -218356,7 +218634,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2027-01-17",
+        "previousTime": "10:00",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2027-01-17",
@@ -218559,8 +218843,8 @@
       "lastAgendaAt": "2026-11-27T06:12:13Z"
     },
     {
-      "iso": "2027-01-17",
-      "time": "10:00",
+      "iso": "2027-01-16",
+      "time": "12:30",
       "competition": "BCN BENJAMÍ PLATA 3",
       "home": "CH CALDES RECAM LÀSER D",
       "away": "SE LA SALLE BONANOVA B",
@@ -218578,7 +218862,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2027-01-17",
+        "previousTime": "10:00",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2027-01-17",
@@ -219591,8 +219881,8 @@
       "lastAgendaAt": "2026-11-27T06:12:13Z"
     },
     {
-      "iso": "2027-01-17",
-      "time": "11:00",
+      "iso": "2027-01-16",
+      "time": "15:00",
       "competition": "FEM 11 PLATA",
       "home": "CLUB PATI TORRELLES",
       "away": "HOQUEI PATINS TONA",
@@ -219610,7 +219900,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2027-01-17",
+        "previousTime": "11:00",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2027-01-17",
@@ -219851,8 +220147,8 @@
       }
     },
     {
-      "iso": "2027-01-17",
-      "time": "11:15",
+      "iso": "2027-01-16",
+      "time": "11:30",
       "competition": "BCN BENJAMÍ PLATA 5",
       "home": "CP VILANOVA A",
       "away": "CP CONGRES E",
@@ -219870,7 +220166,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2027-01-17",
+        "previousTime": "11:15",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2027-01-17",
@@ -220324,7 +220626,7 @@
     },
     {
       "iso": "2027-01-17",
-      "time": "12:00",
+      "time": "11:00",
       "competition": "BENJAMÍ PLATA GIRONA FASE1 GRUP B",
       "home": "CP CALDES E",
       "away": "CP JONQUERENC",
@@ -220342,7 +220644,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2027-01-17",
+        "previousTime": "12:00",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2027-01-17",
@@ -220649,8 +220957,8 @@
       }
     },
     {
-      "iso": "2027-01-17",
-      "time": "12:30",
+      "iso": "2027-01-16",
+      "time": "17:30",
       "competition": "BCN BENJAMÍ OR 2",
       "home": "CH RIPOLLET A",
       "away": "CE ARENYS DE MUNT B",
@@ -220668,7 +220976,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2027-01-17",
+        "previousTime": "12:30",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2027-01-17",
@@ -220916,7 +221230,7 @@
     },
     {
       "iso": "2027-01-17",
-      "time": "13:00",
+      "time": "12:00",
       "competition": "1ª CATALANA GRUP A",
       "home": "CPI ESPANYOL",
       "away": "FARNERS",
@@ -220934,7 +221248,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2027-01-17",
+        "previousTime": "13:00",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2027-01-17",
@@ -221026,7 +221346,7 @@
     },
     {
       "iso": "2027-01-17",
-      "time": "13:15",
+      "time": "12:15",
       "competition": "JUVENIL PLATA 3",
       "home": "CP CALDES B",
       "away": "UEH BARBERÀ B",
@@ -221044,7 +221364,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2027-01-17",
+        "previousTime": "13:15",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2027-01-17",
@@ -221435,8 +221761,8 @@
       "lastAgendaAt": "2026-11-27T06:12:13Z"
     },
     {
-      "iso": "2027-01-17",
-      "time": "15:45",
+      "iso": "2027-01-16",
+      "time": "17:30",
       "competition": "3ª CATALANA GRUP F",
       "home": "CLUB PATÍ BELL-LLOC B",
       "away": "UEH BARBERÀ",
@@ -221454,7 +221780,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2027-01-17",
+        "previousTime": "15:45",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2027-01-17",
@@ -221546,7 +221878,7 @@
     },
     {
       "iso": "2027-01-17",
-      "time": "16:00",
+      "time": "11:45",
       "competition": "JUVENIL PLATA 2",
       "home": "FUTBOL CLUB MARTINENC A A",
       "away": "CLUB HOQUEI MOLLERUSSA A",
@@ -221564,7 +221896,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2027-01-17",
+        "previousTime": "16:00",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2027-01-17",
@@ -221711,8 +222049,8 @@
       }
     },
     {
-      "iso": "2027-01-17",
-      "time": "16:30",
+      "iso": "2027-01-16",
+      "time": "19:30",
       "competition": "1ª CATALANA GRUP B",
       "home": "CH CALDES RECAM LÀSER",
       "away": "CH LLORET FITEL NETWORK",
@@ -221730,7 +222068,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2027-01-17",
+        "previousTime": "16:30",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2027-01-17",
@@ -222531,8 +222875,8 @@
       "lastAgendaAt": "2026-11-27T06:12:13Z"
     },
     {
-      "iso": "2027-01-17",
-      "time": "18:45",
+      "iso": "2027-01-16",
+      "time": "16:15",
       "competition": "3ª CATALANA GRUP C",
       "home": "CLUB PATI TORRELLES B",
       "away": "CPI LA SAGRERA",
@@ -222550,7 +222894,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2027-01-17",
+        "previousTime": "18:45",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2027-01-17",
@@ -222663,8 +223013,8 @@
       "lastAgendaAt": "2026-11-27T06:12:13Z"
     },
     {
-      "iso": "2027-01-17",
-      "time": "19:00",
+      "iso": "2027-01-16",
+      "time": "17:15",
       "competition": "FEM 13 PLATA",
       "home": "CP RIUDOMS",
       "away": "CLUB HOQUEI MOLINS DE REI",
@@ -222682,11 +223032,17 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2027-01-17",
+        "previousTime": "19:00",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
-      "iso": "2027-01-17",
-      "time": "19:00",
+      "iso": "2027-01-16",
+      "time": "18:30",
       "competition": "FEM 15 PLATA",
       "home": "CP RIUDOMS",
       "away": "CEH SABADELL",
@@ -222704,7 +223060,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2027-01-17",
+        "previousTime": "19:00",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2027-01-17",
@@ -222774,7 +223136,7 @@
     },
     {
       "iso": "2027-01-17",
-      "time": "20:00",
+      "time": "11:30",
       "competition": "2ª CATALANA FEMENINA GRUP A",
       "home": "CLUB PATI TORRELLES",
       "away": "CH LES FRANQUESES",
@@ -222792,7 +223154,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2027-01-17",
+        "previousTime": "20:00",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2027-01-17",
@@ -223517,8 +223885,8 @@
       "lastAgendaAt": "2026-11-27T06:12:13Z"
     },
     {
-      "iso": "2027-01-22",
-      "time": "21:45",
+      "iso": "2027-01-23",
+      "time": "18:15",
       "competition": "2ª CATALANA GRUP D",
       "home": "MARTINELIA MANLLEU",
       "away": "CP SANT CELONI",
@@ -223536,7 +223904,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2027-01-22",
+        "previousTime": "21:45",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2027-01-22",
@@ -226775,8 +227149,8 @@
       "lastAgendaAt": "2026-11-27T06:12:13Z"
     },
     {
-      "iso": "2027-01-24",
-      "time": "10:00",
+      "iso": "2027-01-23",
+      "time": "13:45",
       "competition": "BCN BENJAMÍ PLATA 5",
       "home": "CP CORBERA B",
       "away": "HC MONTBUI",
@@ -226794,7 +227168,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2027-01-24",
+        "previousTime": "10:00",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2027-01-24",
@@ -226863,8 +227243,8 @@
       "lastAgendaAt": "2026-11-27T06:12:13Z"
     },
     {
-      "iso": "2027-01-24",
-      "time": "10:00",
+      "iso": "2027-01-23",
+      "time": "12:30",
       "competition": "BCN PREBENJAMI PLATA 4",
       "home": "CP CORBERA",
       "away": "UNIÓ ESPORTIVA D'HORTA A",
@@ -226882,7 +227262,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2027-01-24",
+        "previousTime": "10:00",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2027-01-24",
@@ -227237,8 +227623,8 @@
       "lastAgendaAt": "2026-11-27T06:12:13Z"
     },
     {
-      "iso": "2027-01-24",
-      "time": "10:00",
+      "iso": "2027-01-23",
+      "time": "11:15",
       "competition": "FEM 17 OR",
       "home": "INNOAESTHETICS HC SANT JUST",
       "away": "MOLLET HC A",
@@ -227256,7 +227642,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2027-01-24",
+        "previousTime": "10:00",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2027-01-24",
@@ -228378,7 +228770,7 @@
     },
     {
       "iso": "2027-01-24",
-      "time": "13:00",
+      "time": "12:15",
       "competition": "3ª CATALANA GRUP B",
       "home": "CP CORBERA",
       "away": "CLUB HOQUEI CASTELLET",
@@ -228396,7 +228788,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2027-01-24",
+        "previousTime": "13:00",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2027-01-24",
@@ -235684,8 +236082,8 @@
       "lastAgendaAt": "2026-11-27T06:12:13Z"
     },
     {
-      "iso": "2027-01-31",
-      "time": "19:55",
+      "iso": "2027-01-30",
+      "time": "20:00",
       "competition": "2ª CATALANA GRUP B",
       "home": "CHP MCDONALD'S AMPOSTA",
       "away": "LLISTA-BELL-LLOC",
@@ -235703,7 +236101,13 @@
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-15T07:24:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2027-01-31",
+        "previousTime": "19:55",
+        "capturedAt": "2026-12-15T07:24:57Z",
+        "proof": "FECAPA calendari de competició"
+      }
     },
     {
       "iso": "2027-01-31",
@@ -291862,7 +292266,7 @@
   ],
   "stats": {
     "total": 12253,
-    "withScores": 7349,
+    "withScores": 7353,
     "withActaLinks": 7252,
     "verifiedActes": 7159
   },
