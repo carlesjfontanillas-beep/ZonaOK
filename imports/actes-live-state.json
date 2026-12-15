@@ -106,34 +106,12 @@
       "pendingWithID": 1
     },
     "legacyIDs": 0,
+    "agendaIDs": 0,
     "calendarIDs": 0,
-    "checks": [
-      {
-        "league": "5046",
-        "error": "TimeoutError"
-      },
-      {
-        "league": "5045",
-        "error": "TimeoutError"
-      },
-      {
-        "league": "4779",
-        "error": "TimeoutError"
-      }
-    ],
+    "checks": [],
     "untriedLeagues": 0,
-    "selectedLeagues": [
-      "5046",
-      "5045",
-      "4779"
-    ],
-    "priorityLeagues": {
-      "5046": 2,
-      "4779": 1,
-      "5045": 1
-    },
-    "unresolvedWithoutLeague": 0,
-    "territorialCandidates": 1
+    "agendaJsonFallback": "HTTP 403",
+    "blocked": "HTTP 403"
   },
   "windowFieldAudits": {
     "4816|156831": 1,
@@ -15574,35 +15552,16 @@
       "historicalUnverified": 5,
       "pendingWithID": 1
     },
-    "selected": 1,
-    "attempted": 1,
+    "selected": 0,
+    "attempted": 0,
     "verified": 0,
-    "pending": 1,
-    "reasons": {
-      "summary_empty": 1
-    },
+    "pending": 0,
+    "reasons": {},
     "reusedVerified": 0,
-    "matchDiagnostics": {
-      "4789|152962": {
-        "status": "pending",
-        "reason": "summary_empty",
-        "checkedAt": "2026-12-15T10:13:16.163764+00:00",
-        "staffSides": {
-          "home": 0,
-          "away": 0
-        }
-      }
-    },
-    "performance": {
-      "batches": 1,
-      "workers": 2,
-      "readWallSeconds": 37.682,
-      "ingestSeconds": 0.0,
-      "fullValidationSeconds": 27.977,
-      "totalSeconds": 66.322,
-      "verifiedPerMinute": 0.0
-    },
-    "deferredSourceActs": [],
+    "matchDiagnostics": {},
+    "deferredSourceActs": [
+      "4789|152962"
+    ],
     "remainingEligible": 1,
     "coverage": {
       "verifiedWithAllTrackedFields": 662,
@@ -15727,7 +15686,7 @@
     "players": 10004,
     "appearances": 107916
   },
-  "lastActsFinishedAt": "2026-12-15T10:14:19Z",
+  "lastActsFinishedAt": "2026-12-15T10:23:30Z",
   "territorialDiscoveryAt": "2026-12-13T17:42:09Z",
   "territorialCalendarIds": [
     "4817"
