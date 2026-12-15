@@ -101,7 +101,8 @@ class AdaptiveCycle(unittest.TestCase):
                "scoreSource": "WSE", "scoreUpdatedAt": now.isoformat()}
         for results, live, expected in [([], [row], True), ([row], [row], False),
                                         ([], [dict(row, status="EN JOC")], False)]:
-            with patch.object(cycle, "document", side_effect=[{"rows": results}, {"rows": live}]):
+            with patch.object(cycle.Path, "is_file", return_value=False), \
+                 patch.object(cycle, "document", side_effect=[{"rows": results}, {"rows": live}]):
                 self.assertEqual(cycle.ws_postmatch_due(now), expected)
 
     def test_ws_data_wakes_for_a_consolidated_final_until_its_table_is_refreshed(self):
