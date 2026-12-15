@@ -1,5 +1,5 @@
 name: "ZonaOK - Classificacions AUTO (Safari / WebKit)"
-run-name: ${{ github.event_name == 'schedule' && github.event.schedule == '0 4 * * *' && 'Classificacions repàs nocturn' || format('Classificacions {0}', inputs.scope || 'live') }}
+run-name: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[prova-classificacions-chromium]') && 'Classificacions HC · Prova Chromium' || github.event_name == 'schedule' && github.event.schedule == '0 4 * * *' && 'Classificacions repàs nocturn' || format('Classificacions {0}', inputs.scope || 'live') }}
 
 on:
   push:
@@ -59,7 +59,8 @@ on:
         type: boolean
         default: false
 env:
-  ZONAOK_BROWSER: webkit
+  ZONAOK_BROWSER: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[prova-classificacions-chromium]') && 'chromium' || 'webkit' }}
+  CHROMIUM_PILOT: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[prova-classificacions-chromium]') && '1' || '0' }}
   ZONAOK_URGENT_LIVE: ${{ (inputs.match_cycle_only || github.event_name == 'push') && '1' || '0' }}
 
 permissions:
@@ -116,14 +117,14 @@ jobs:
               print('ids='+','.join(ids),file=f)
           PY
 
-      - name: Instal·lar navegador Safari / WebKit
+      - name: Instal·lar el navegador de classificacions
         timeout-minutes: 5
         if: ${{ steps.schedule_gate.outputs.run == 'true' }}
         shell: bash
         run: |
           set -euo pipefail
           python -m pip install 'playwright>=1.55,<2' 'jsonschema>=4.23,<5'
-          python -m playwright install --with-deps webkit
+          python -m playwright install --with-deps "$ZONAOK_BROWSER"
 
       - name: Proves de regressio de classificacions i partits
         timeout-minutes: 1
@@ -146,6 +147,7 @@ jobs:
         run: |
           set -euo pipefail
           rc=0
+          if [ "$CHROMIUM_PILOT" = 1 ]; then LEAGUE_IDS=4779,5045,5046; fi
           extra=()
           if [ "$ZONAOK_URGENT_LIVE" = 1 ]; then extra+=(--include-yesterday); fi
           xvfb-run -a python scripts/zonaok_classificacions_auto.py collect \
@@ -200,6 +202,37 @@ jobs:
             diagnostic-classificacions.json
           if-no-files-found: warn
           retention-days: 14
+
+      - name: Validar els tres grups de la prova Chromium abans de publicar
+        if: steps.schedule_gate.outputs.run == 'true' && env.CHROMIUM_PILOT == '1'
+        run: |
+          PYTHONPATH=scripts python - <<'PYTHON'
+          import json
+          from zonaok_classificacions_auto import check_row, norm
+          from pathlib import Path
+          capture=json.loads(Path('captura-classificacions.json').read_text())
+          previous=json.loads(Path('zonaok-classificacions.json').read_text())
+          expected={
+              "4779:2-catalana-grup-b": {"CP VILANOVA":10,"HOQUEI CLARET":10},
+              "5045:lcv-grup-b": {"FUTBOL CLUB CUATRO VIENTOS":6,"UEH VETERANS":5},
+              "5046:lcv-master-50": {"CE CORNELLA":8,"CLUB PATI CALAFELL":9,
+                                    "FENIE ENERGIA CERDANYOLA CCH":7,"CLUB HOQUEI PREMIA B":8},
+          }
+          groups=capture.get('competitions',{})
+          if set(groups)!=set(expected):
+              raise SystemExit(f"Prova incompleta: rebuts {sorted(groups)}. No es publica res.")
+          for key, teams in expected.items():
+              rows=groups[key]['rows']
+              for row in rows:
+                  check_row(row)
+              names={norm(row['team']):row for row in rows}
+              old={norm(row['team']) for row in previous['competitions'][key]['standings']}
+              if len(names)!=len(rows) or not old.issubset(names):
+                  raise SystemExit(f"Classificació incompleta: {key}. No es publica res.")
+              if any(int(names[team]['played'])<played for team,played in teams.items()):
+                  raise SystemExit(f"Falten partits verificats a {key}. No es publica res.")
+              print(f"Chromium: {key}, {len(rows)} equips verificats")
+          PYTHON
 
       - name: Fusionar i publicar (només amb publish=true)
         if: ${{ ((github.event_name != 'workflow_dispatch') || (inputs.publish == true)) && (steps.schedule_gate.outputs.run == 'true') }}

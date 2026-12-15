@@ -20,12 +20,37 @@ class Blocks(unittest.TestCase):
     def test_block_can_budget_one_attempt_for_live(self):
         with patch('zonaok_classificacions_auto.read_league',new_callable=AsyncMock) as read:
             asyncio.run(bounded_league(None,'4774',1,time.monotonic()+15,max_tries=1))
-            read.assert_awaited_once_with(None,'4774',1,max_tries=1)
+            read.assert_awaited_once_with(None,'4774',1,max_tries=1,max_polls=24)
     def test_observe_only_official_standings_responses(self):
         from zonaok_classificacions_auto import is_standings_response
         self.assertTrue(is_standings_response('https://sidgad.cloud/fecapa/standing/?id=4779'))
         self.assertFalse(is_standings_response('https://unknown.example/standing/'))
         self.assertFalse(is_standings_response('https://sidgad.cloud/fecapa/calendar/?id=4779'))
+    def test_captures_public_loader_but_never_its_query_string(self):
+        from zonaok_classificacions_auto import dependency_label
+        self.assertEqual(dependency_label('https://www.server2.sidgad.es/new_portal/assets/js/sidgad-core.js?v=ignored'),
+                         'sidgad-core.js')
+        self.assertEqual(dependency_label('https://www.server2.sidgad.es/new_portal/standing/?id=4779'),
+                         'standing')
+        self.assertIsNone(dependency_label('https://www.server2.sidgad.es/new_portal/session/?secret=never'))
+
+    def test_live_batch_keeps_longer_wait_and_checks_both_leagues(self):
+        from zonaok_classificacions_auto import read_live_batch
+        async def fake(context,league,expected,deadline,**kwargs):
+            self.assertEqual(kwargs,{'max_tries':1,'max_polls':72})
+            return ([{'name': league}],[],[])
+        with patch('zonaok_classificacions_auto.bounded_league',side_effect=fake):
+            r=asyncio.run(read_live_batch(None,['1','2'],{'1':1,'2':1},time.monotonic()+80))
+        self.assertEqual({q[0] for q in r},{'1','2'})
+
+    def test_live_batch_stops_on_explicit_access_denial(self):
+        from zonaok_classificacions_auto import read_live_batch
+        mock=AsyncMock(return_value=([],['http_403'],[]))
+        with patch('zonaok_classificacions_auto.bounded_league',mock):
+            r=asyncio.run(read_live_batch(None,['1','2'],{'1':1,'2':1},time.monotonic()+80))
+        self.assertEqual(r,[('1',([],['http_403'],[]))])
+        mock.assert_awaited_once()
+
     def test_explicit_live_targets_include_yesterday(self):
         from types import SimpleNamespace
         from zonaok_classificacions_auto import select_live_targets
