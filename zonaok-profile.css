@@ -1,0 +1,29 @@
+.zok-profile{position:relative;flex:0 0 auto;color:#ffc17c}
+.zok-profile summary{
+ display:grid;place-items:center;width:38px;height:38px;
+ border:1px solid #91b7d155;border-radius:12px;
+ background:linear-gradient(145deg,#214d6d,#14344e);cursor:pointer;list-style:none
+}
+.zok-profile summary::-webkit-details-marker{display:none}
+.zok-profile summary::marker{content:""}
+.zok-profile[open] summary,.zok-profile summary:hover{border-color:#ffc17c;background:#214969}
+.zok-profile :is(summary,.zok-profile-action):focus-visible{outline:2px solid #ffd58a;outline-offset:2px}
+.zok-profile-panel{
+ position:absolute;z-index:60;inset-block-start:calc(100% + 6px);inset-inline-end:0;
+ width:max-content;min-width:166px;max-width:calc(100vw - 24px);
+ padding:4px;border:1px solid #91b7d166;border-radius:13px;
+ background:#102f49;box-shadow:0 8px 20px #0007
+}
+.zok-profile:not([open]) .zok-profile-panel,.zok-profile-panel [hidden]{display:none!important}
+main.app > .mast .zok-profile-panel :is(.zok-profile-action,#refresh-home):not([hidden]){
+ display:flex;align-items:center;gap:8px;width:100%;min-height:40px;height:auto;
+ padding:7px 9px;border:0;border-radius:8px;background:transparent;
+ color:#f3f8ff;text-decoration:none;text-align:start;
+ font-family:inherit;font-size:14px;font-weight:700;line-height:1.25;cursor:pointer
+}
+main.app > .mast .zok-profile-panel .zok-profile-action:hover,
+main.app > .mast .zok-profile-panel .zok-profile-action[aria-current="page"]{background:#214969}
+.zok-profile-action :is(span,svg){color:#ffc17c;width:20px;flex:0 0 20px;text-align:center}
+.zok-profile-action span{font-size:21px;line-height:1}
+main.app > .mast .zok-profile-panel #refresh-home::after{content:none!important}
+@media(max-width:400px){.zok-profile summary{width:34px;height:36px}}
