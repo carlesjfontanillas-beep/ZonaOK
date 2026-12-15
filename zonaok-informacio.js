@@ -41,6 +41,15 @@
   // Prefer official dates. When only the PDF upload month is known, use it for
   // ordering within the catalogue, never as a displayed publication date.
   const recency = (row) => row.date || (row.url.match(/\/uploads\/(20\d{2})\/(\d{2})\//)?.slice(1).join('-') || '') + '-00';
+  function currentSeason(row) {
+    if (row.season) return row.season === '2026-2027';
+    const title = normalize(row.title + ' ' + row.label);
+    // Explicit season in official titles takes precedence over upload metadata.
+    if (/\b(?:2026|26)\s*[-_–/]\s*(?:2027|27)\b/.test(title)) return true;
+    if (/\b(?:20)?2[0-9]\s*[-_–/]\s*(?:20)?2[0-9]\b/.test(title)) return false;
+    const date = recency(row);
+    return date >= '2026-07' && date < '2027-07';
+  }
   const recentFirst = (a,b) => recency(b).localeCompare(recency(a));
   const topics = {
     normativa:'Normativa', competicio:'Competició', convocatoria:'Convocatòria',
@@ -78,7 +87,7 @@
     if (!response.ok) throw new Error('No es pot llegir el catàleg');
     return await response.json();
   };
-  const more = (url, label = 'Consulta totes les publicacions a la FECAPA ↗') => {
+  const more = (url, label = 'Consulta la font oficial de la FECAPA ↗') => {
     const wrap = el('div','zok-info-sources');
     wrap.append(link(url,label));
     content.append(wrap);
@@ -92,10 +101,10 @@
     function render() {
       const section = sections[area.value];
       const q = normalize(search.value.trim());
-      const rows = section.docs.filter((r) => normalize(r.title + ' ' + r.label + ' ' + (r.season || '')).includes(q)).sort(recentFirst);
+      const rows = section.docs.filter((r) => currentSeason(r) && normalize(r.title + ' ' + r.label + ' ' + (r.season || '')).includes(q)).sort(recentFirst);
       content.replaceChildren();
       status.textContent = rows.length ? rows.length + ' PDF disponibles al llistat'
-        : q ? 'No hi ha coincidències.' : 'La pàgina oficial no mostra cap PDF al seu llistat inicial.';
+        : q ? 'No hi ha coincidències.' : 'No hi ha documents de la temporada 2026/27 confirmats en aquest àmbit.';
       for (const row of rows) {
         const heading = row.title === row.label ? row.title : row.title + ' · ' + row.label;
         content.append(card(heading, [row.date ? dayText(row.date) : '', row.season || ''].filter(Boolean).join(' · '), row.url, 'Obre el PDF ↗',theme(row, area.value)));
@@ -108,7 +117,7 @@
   }
   function renderArc(data, extra) {
     const listed = data.sections.calendari;
-    const rows = data.sessions.concat(extra).sort((a,b) => b.date.localeCompare(a.date) || b.start.localeCompare(a.start));
+    const rows = data.sessions.concat(extra).filter((r) => r.date >= '2026-07-01' && r.date < '2027-07-01').sort((a,b) => b.date.localeCompare(a.date) || b.start.localeCompare(a.start));
     const territorialPDF = extra.find((r) => r.area === 'Barcelona Nord')?.url;
     const zoneButtons = [...document.querySelectorAll('[data-arc-zone]')];
     const viewButtons = [...document.querySelectorAll('[data-arc-view]')];
@@ -133,7 +142,7 @@
     const selected = (zones, group) => (zone === 'all' || zones.includes(zone)) &&
       (!category.value || category.value === group);
     function drawDocs() {
-      const docs = listed.docs.map((r) => {
+      const docs = listed.docs.filter(currentSeason).map((r) => {
         const label = normalize(r.label);
         const seasonTitle = normalize(r.title);
         const zones = !r.territorial ? ['cat']
@@ -152,9 +161,9 @@
           url:territorialPDF,linkLabel:'Obre el calendari (PDF) ↗',topic:'tecnificacio'});
       }
       docs.sort(recentFirst);
-      status.textContent = docs.length ? 'Convocatòries i documents publicats per la FECAPA.' : 'Cap document amb aquests filtres.';
+      status.textContent = docs.length ? 'Convocatòries i documents publicats per la FECAPA.' : 'Cap document de la temporada 2026/27 amb aquests filtres.';
       for (const doc of docs) content.append(card(doc.title,doc.detail,doc.url,doc.linkLabel,doc.topic));
-      more(listed.url,'Consulta l’arxiu oficial complet ↗');
+      more(listed.url,'Consulta la font oficial ↗');
     }
     function drawMonth(focusDirection) {
       status.textContent = 'Sessions amb data publicada. Consulta el PDF oficial abans d’anar-hi.';
