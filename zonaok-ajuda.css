@@ -11,7 +11,7 @@ body main.app .zok-help{display:grid;gap:14px;margin-block-start:0;padding-block
 .zok-help-card[open]>summary::after{transform:rotate(225deg)}
 .zok-help-card[open]>summary{color:#ffdb93}
 .zok-help-card>summary:focus-visible,.zok-help-answer a:focus-visible{outline:2px solid #70d6ff;outline-offset:2px;border-radius:7px}
-.zok-help-icon{width:24px;text-align:center;color:#ffcf80;font-size:16px}
+.zok-help-icon{display:block;width:20px;height:20px;justify-self:center;color:#ffc17c}
 .zok-help-answer{margin:0 11px;padding:8px 0 11px;border-top:1px solid #6d8ca578;color:#dcebf5;font-size:.92rem;line-height:1.5;overflow-wrap:anywhere}
 .zok-help-answer p{margin:0}
 .zok-help-answer :is(p,ul,ol)+p{margin-top:7px}
