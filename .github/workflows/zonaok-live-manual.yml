@@ -27,6 +27,11 @@ jobs:
             worldskate/bootstrap.py
             worldskate/push_production.py
             ws/agenda.json
+            ws/directe.json
+            ws/resultats.json
+            ws/classificacions.json
+            ws/auto-estat.json
+            worldskate/postmatch.py
             scripts/zonaok_live_finals.py
             scripts/zonaok_hc_actes_lane.py
             scripts/zonaok_actes_live_publish.py
