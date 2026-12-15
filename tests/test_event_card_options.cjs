@@ -21,3 +21,10 @@ test('calendar uses duration across midnight in Spain, and old all-day training 
  assert.match(trainingCalendar({...training,time:'',allDay:true}),/DTSTART;VALUE=DATE:20261222/);
  assert.doesNotMatch(trainingCalendar(training),/DTEND/);
 });
+test('native custom colors normalize and keep the Favorite light tint',()=>{
+ const {cardTones}=require('../zonaok-amistosos.js');
+ assert.equal(cleanTraining({...training,cardColor:'#Af005D'}).cardColor,'#af005d');
+ assert.equal(cleanRow({...friendly,cardColor:'#000000'}).cardColor,'#000000');
+ assert.equal(cardTones('#000000').light,'#adadad');
+ assert.throws(()=>cleanTraining({...training,cardColor:'#000; background:red'}));
+});

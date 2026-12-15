@@ -25,12 +25,19 @@ function validSide(side){
 const teamKey=t=>[t.scope,norm(t.category),norm(t.name)].join('|');
 const fixtureKey=r=>[teamKey(r.home),teamKey(r.away),r.date,r.time,norm(r.category)].join('|');
 const ENTRY_COLORS={default:'Per defecte',blue:'Blau cel',green:'Verd',purple:'Lila',rose:'Rosa',amber:'Ambre',slate:'Gris'};
+const ENTRY_COLOR_HEX=/^#[0-9a-f]{6}$/i;
+const ENTRY_PRESETS={blue:'#dbefff',green:'#d6f1dc',purple:'#ede1fc',rose:'#f9e1eb',amber:'#fff0cc',slate:'#e4ebf1'};
+function cardTones(hex){
+ const n=parseInt(hex.slice(1),16),rgb=[n>>16,n>>8&255,n&255];
+ const mix=(base,weight)=>'#'+rgb.map((v,i)=>Math.round(v*weight+base[i]*(1-weight)).toString(16).padStart(2,'0')).join('');
+ return {light:mix([255,255,255],.32),dark:mix([18,37,56],.3)};
+}
 const DURATION_STEPS=Array.from({length:24},(_,i)=>(i+1)*30);
 function entryDetails(row){
  const {cardColor,durationMinutes}=row;
- if(cardColor!==undefined&&!Object.hasOwn(ENTRY_COLORS,cardColor))throw Error('Tria un color de la llista.');
+ if(cardColor!==undefined&&!(typeof cardColor==='string'&&(Object.hasOwn(ENTRY_COLORS,cardColor)||ENTRY_COLOR_HEX.test(cardColor))))throw Error('Tria un color de la llista.');
  if(durationMinutes!==undefined&&durationMinutes!==null&&!DURATION_STEPS.includes(durationMinutes))throw Error('Tria una durada de la llista.');
- return {...(cardColor!==undefined?{cardColor}:{}),...(durationMinutes!==undefined?{durationMinutes}:{})};
+ return {...(cardColor!==undefined?{cardColor:cardColor.toLowerCase()}:{}),...(durationMinutes!==undefined?{durationMinutes}:{})};
 }
 const durationLabel=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'');
 const durationSuffix=row=>row.durationMinutes?' · '+durationLabel(row.durationMinutes):'';
@@ -230,10 +237,22 @@ function entryCalendar(r,kind,now=new Date()){
 }
 const trainingCalendar=(r,now)=>entryCalendar(r,'training',now);
 const friendlyCalendar=(r,now)=>entryCalendar(r,'friendly',now);
-if(typeof module!=='undefined'&&module.exports){module.exports={trainingTypeChoices,friendlyCalendar,entryDetails,cleanRow,decode,encode,mergeRows,inPeriod,catalogFrom,categoryFamily,teamKey,scoresOnDevice,publicationMatch,isDay,localNow,cleanTraining,decodeTraining,encodeTraining,trainingKey,withoutDuplicates,TRAIN_TYPES,trainingCalendar,savePublicTraining,savePublicFriendly,publisherKeyFromInput};return;}
+if(typeof module!=='undefined'&&module.exports){module.exports={cardTones,trainingTypeChoices,friendlyCalendar,entryDetails,cleanRow,decode,encode,mergeRows,inPeriod,catalogFrom,categoryFamily,teamKey,scoresOnDevice,publicationMatch,isDay,localNow,cleanTraining,decodeTraining,encodeTraining,trainingKey,withoutDuplicates,TRAIN_TYPES,trainingCalendar,savePublicTraining,savePublicFriendly,publisherKeyFromInput};return;}
 const document=root.document;
 const make=(tag,cls,label)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(label!=null)e.textContent=label;return e;};
-const applyEntryColor=(card,row)=>{if(row.cardColor&&row.cardColor!=='default')card.dataset.zokEntryColor=row.cardColor;return card;};
+const applyEntryColor=(card,row)=>{
+ const c=row.cardColor;
+ if(!c||c==='default')return card;
+ card.dataset.zokEntryColor=c;
+ if(ENTRY_COLOR_HEX.test(c)){
+   const {light,dark}=cardTones(c),bg=card.classList.contains('zok-friendly-player-card')?dark:light;
+   card.style.setProperty('--zok-entry-light',light);
+   card.style.setProperty('--zok-entry-dark',dark);
+   card.style.setProperty('--tint',bg,'important');
+   card.style.setProperty('background-color',bg,'important');
+ }
+ return card;
+};
 const button=(label,cls='')=>{const b=make('button',cls,label);b.type='button';return b;};
 let week,resultsView,homeHost,homeStatus,dialog,openingId=0,catalog,catalogLoad,publicRows=[],publicTrainings=[],publicRead=null,homeCount,saveICS;
 let trainingRevision=0, uploadedTrainings=[], legacyTrainings=[];
@@ -688,13 +707,18 @@ function dateTimeFields(record,kind){
  duration.addEventListener('change',sync);sync();
  return {line,date,time,duration};
 }
-function colorField(record){
- const wrap=make('label','zok-friendly-color','Color de la targeta'),select=make('select','zok-entry-color-select'),swatch=make('span','zok-entry-swatch');
- for(const [key,label] of Object.entries(ENTRY_COLORS))select.append(new Option(label,key));
- select.value=record?.cardColor||'default';swatch.setAttribute('aria-hidden','true');
- const update=()=>{swatch.dataset.zokEntryColor=select.value;};select.onchange=update;update();
- const inner=make('span','zok-entry-color-line');inner.append(swatch,select);wrap.append(inner);
- return {wrap,select};
+function colorField(record,kind){
+ const wrap=make('div','zok-friendly-color'),label=make('span','','Color de la targeta'),
+   picker=make('input','zok-favorite-color zok-entry-color-picker'),reset=button('Per defecte','zok-entry-reset-color');
+ picker.type='color';picker.setAttribute('aria-label','Color de la targeta');picker.title='Color de la targeta';
+ const base=kind==='training'?'#d0f0e9':'#ffffff';
+ let value=record?.cardColor||'default';
+ const refresh=()=>{picker.value=ENTRY_COLOR_HEX.test(value)?value:ENTRY_PRESETS[value]||base;reset.disabled=value==='default';};
+ picker.addEventListener('input',()=>{value=picker.value;reset.disabled=false;});
+ picker.addEventListener('change',()=>{value=picker.value;reset.disabled=false;});
+ reset.onclick=()=>{value='default';refresh();};refresh();
+ const inner=make('div','zok-entry-color-line');inner.append(picker,reset);wrap.append(label,inner);
+ return {wrap,get value(){return value;}};
 }
 function venueChoices(items,id,old){return known(items,id,old,{venue:old});}
 function simple(label,options,value,required=true){
@@ -736,7 +760,7 @@ async function openEditor(record=null,draft=false){
    const pickerTeams=known(known([...usableTeams.values()],hId,hb?.name,{team:hb}),aId,ab?.name,{team:ab});
    const home=entryPicker('Equip local',pickerTeams,hId,'Tria l’equip local…','Cerca per club o equip…',false,rank),away=entryPicker('Equip visitant',pickerTeams,aId,'Tria l’equip visitant…','Cerca per club o equip…',false,rank);
    const venue=entryPicker('Pista (opcional)',venueChoices(c.venues,vId,record?.venue),vId,'Sense pista assignada','Cerca per club o pista…',true);
-   const {line:clockLine,date,time,duration}=dateTimeFields(record,'friendly'),color=colorField(record);
+   const {line:clockLine,date,time,duration}=dateTimeFields(record,'friendly'),color=colorField(record,'friendly');
    const scoreH=simple('Gols local',Array.from({length:100},(_,i)=>i),record?.homeScore,false),scoreA=simple('Gols visitant',Array.from({length:100},(_,i)=>i),record?.awayScore,false);
    const scoreLine=make('div','zok-friendly-scoreline');scoreLine.append(scoreH.wrapper,scoreA.wrapper);
    const stats=statsEditor(record,side=>(side==='home'?home:away).by.get(side==='home'?home.value:away.value)?.team);
@@ -766,7 +790,7 @@ async function openEditor(record=null,draft=false){
      save.disabled=true;
      try{
        const state=read();if(state.error)throw Error(state.error);
-       const row=cleanRow({id:draftId||(draftId=root.crypto.randomUUID()),category:cat.by.get(cat.value)?.label,home:home.by.get(home.value)?.team,away:away.by.get(away.value)?.team,venue:venue.by.get(venue.value)?.venue||'',date:date.value,time:time.value,cardColor:color.select.value,durationMinutes:duration.value?Number(duration.value):null,homeScore:scoreH.select.value===''?null:Number(scoreH.select.value),awayScore:scoreA.select.value===''?null:Number(scoreA.select.value),playerStats:stats.collect()});
+       const row=cleanRow({id:draftId||(draftId=root.crypto.randomUUID()),category:cat.by.get(cat.value)?.label,home:home.by.get(home.value)?.team,away:away.by.get(away.value)?.team,venue:venue.by.get(venue.value)?.venue||'',date:date.value,time:time.value,cardColor:color.value,durationMinutes:duration.value?Number(duration.value):null,homeScore:scoreH.select.value===''?null:Number(scoreH.select.value),awayScore:scoreA.select.value===''?null:Number(scoreA.select.value),playerStats:stats.collect()});
        if(row.homeScore!==null&&row.date+'T'+row.time>localNow())throw Error('Podràs afegir el marcador quan hagi passat l’hora del partit.');
        if(state.rows.some(r=>r.id!==row.id&&r.date===row.date&&r.time===row.time&&teamKey(r.home)===teamKey(row.home)&&teamKey(r.away)===teamKey(row.away)))throw Error('Aquest amistós ja està desat.');
        if(shared&&!visibility.isPublic)throw Error('Aquest amistós és públic. No s’ha convertit en privat.');
@@ -808,7 +832,7 @@ async function openTraining(record=null){
    const type=entryPicker('Tipus d’entrenament',trainingTypeChoices(),record?.type,'Tria el tipus…','Cerca un tipus…');
    const venueKey=norm(record?.venue),venue=entryPicker('Pista',venueChoices(c.venues,venueKey,record?.venue),venueKey,'Tria el club o la pista…','Cerca per club o pista…');
    const category=entryPicker('Categoria (opcional)',c.families,norm(categoryFamily(record?.category)),'Sense categoria','Cerca una categoria…',true);
-   const {line:clockLine,date,time,duration}=dateTimeFields(record,'training'),color=colorField(record);
+   const {line:clockLine,date,time,duration}=dateTimeFields(record,'training'),color=colorField(record,'training');
    const save=make('button','zok-friendly-primary','Desa');save.type='submit';
    const actions=make('div','zok-friendly-line');actions.append(save);
    const visibility=visibilityField(shared,()=>{status.textContent='';});
@@ -834,7 +858,7 @@ async function openTraining(record=null){
      save.disabled=true;
      try{
        const state=readTrainings();if(state.error)throw Error(state.error);
-       const row=cleanTraining({id:draftId||(draftId=root.crypto.randomUUID()),type:type.value,date:date.value,time:duration.value==='legacy'?'':time.value,allDay:duration.value==='legacy',cardColor:color.select.value,durationMinutes:duration.value&&duration.value!=='legacy'?Number(duration.value):null,venue:venue.by.get(venue.value)?.venue,category:category.by.get(category.value)?.label||''});
+       const row=cleanTraining({id:draftId||(draftId=root.crypto.randomUUID()),type:type.value,date:date.value,time:duration.value==='legacy'?'':time.value,allDay:duration.value==='legacy',cardColor:color.value,durationMinutes:duration.value&&duration.value!=='legacy'?Number(duration.value):null,venue:venue.by.get(venue.value)?.venue,category:category.by.get(category.value)?.label||''});
        if([...state.rows,...publicTrainings].some(r=>r.id!==row.id&&trainingKey(r)===trainingKey(row)))throw Error('Aquest entrenament ja consta a l’agenda.');
        if(shared&&!visibility.isPublic)throw Error('No s’ha modificat l’entrenament públic. No es pot convertir en privat des d’aquí.');
        if(visibility.isPublic){

@@ -23,7 +23,7 @@ test('public form waits, keeps failed form open, and never writes a local privat
    vm.runInNewContext(handler,{form,status,save,homeStatus,shared:false,visibility:{isPublic:scenario.pub},token:1,openingId:1,
      draftId:id, publicTrainings:[], uploadedTrainings:[], legacyTrainings:[], trainingRevision:0, editorState:{training:new Set()}, trainingWriteKey:'scoped',
      root:{fetch(){},localStorage:{getItem:()=>key}},readTrainings:()=>({rows:[]}),writeTrainings:()=>{writes++;},
-     cleanTraining:()=>row,type:{value:row.type},date:{value:row.date},time:{value:row.time},duration:{value:"90"},color:{select:{value:"purple"}},
+     cleanTraining:()=>row,type:{value:row.type},date:{value:row.date},time:{value:row.time},duration:{value:"90"},color:{value:"purple"},
      venue:{by:new Map()},category:{by:new Map()},withoutDuplicates:(a,b)=>a.concat(b),trainingKey:r=>r.id,paint(){},d:{open:true,close(){closes++;}},
      savePublicTraining:async()=>{publishes++;assert.equal(closes,0);if(!scenario.ok)throw Error('server error');return row;}});
    await form.onsubmit({preventDefault(){}});

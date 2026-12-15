@@ -116,3 +116,13 @@ test('Jornada 3x3 can be saved publicly without migrating selection types',async
  assert.equal(data.capabilities.training3x3,true);
  assert.deepEqual(data.rows,[row,three]);
 });
+
+test('custom native favorite colors persist for trainings',async()=>{
+ const env=setup();
+ const detailed={...row,cardColor:'#1e90FF',durationMinutes:60};
+ assert.equal((await post(env,{action:'upsert',training:detailed})).status,200);
+ const data=await (await get(env)).json();
+ assert.equal(data.capabilities.customCardColors,true);
+ assert.deepEqual(data.rows,[{...detailed,cardColor:'#1e90ff'}]);
+ assert.equal((await post(env,{action:'upsert',training:{...row,cardColor:'#33x055'}})).status,422);
+});

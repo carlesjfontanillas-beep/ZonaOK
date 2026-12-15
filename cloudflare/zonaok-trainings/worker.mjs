@@ -6,11 +6,11 @@ const cats=new Set(['','Prebenjamí','Benjamí','Aleví','Infantil','Juvenil','J
 const cardColors=new Set(['default','blue','green','purple','rose','amber','slate']);
 function options(input){
  const {cardColor,durationMinutes}=input;
- if(cardColor!==undefined&&!cardColors.has(cardColor))return null;
+ if(cardColor!==undefined&&!(typeof cardColor==='string'&&(cardColors.has(cardColor)||/^#[0-9a-f]{6}$/i.test(cardColor))))return null;
  if(durationMinutes!==undefined&&durationMinutes!==null&&
     (!Number.isInteger(durationMinutes)||durationMinutes<30||durationMinutes>720||durationMinutes%30!==0))return null;
  if(input.allDay===true&&durationMinutes!=null)return null;
- return {...(cardColor!==undefined?{cardColor}:{}),...(durationMinutes!==undefined?{durationMinutes}:{})};
+ return {...(cardColor!==undefined?{cardColor:cardColor.toLowerCase()}:{}),...(durationMinutes!==undefined?{durationMinutes}:{})};
 }
 const keyRe=/^[A-Za-z0-9_-]{43}$/;
 const idRe=/^[a-zA-Z0-9-]{12,60}$/;
@@ -93,7 +93,7 @@ export default {async fetch(req,env){
      const {results}=await env.TRAININGS.prepare("SELECT id,data FROM public_trainings WHERE (substr(id,1,7)='friend:')=? ORDER BY day,time,id LIMIT 1500").bind(+match).all();
      const rows=[],removed=[];
      for(const r of results){const data=JSON.parse(r.data);if(data?.deleted)removed.push(match?r.id.slice(7):r.id);else rows.push(data?.record||data);}
-     return reply({schema,rows,removed,capabilities:{cardDetails:true,...(!match?{training3x3:true}:{})}},200,origin);
+     return reply({schema,rows,removed,capabilities:{cardDetails:true,...(!match?{training3x3:true,customCardColors:true}:{})}},200,origin);
    }
    if((req.headers.get('content-type')||'').split(';')[0]!=='application/json')return err('content_type',415);
    const payload=await body(req);
