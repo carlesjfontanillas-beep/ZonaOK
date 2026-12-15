@@ -74,12 +74,16 @@
     a.rel = 'noopener noreferrer';
     return a;
   };
-  const card = (title, detail, href, label, topic) => {
+  const card = (title, detail, href, topic) => {
     const box = el('article','zok-info-doc');
     box.dataset.topic = topic;
-    box.append(el('span','zok-info-topic',topics[topic]),el('h3','',title));
+    const top = el('div','zok-info-doc-top');
+    const open = link(href,'Obrir');
+    open.className = 'zok-info-doc-open';
+    open.setAttribute('aria-label','Obrir PDF: ' + title);
+    top.append(el('span','zok-info-topic',topics[topic]),open);
+    box.append(top,el('h3','',title));
     if (detail) box.append(el('p','',detail));
-    box.append(link(href,label));
     return box;
   };
   const read = async (path) => {
@@ -107,7 +111,7 @@
         : q ? 'No hi ha coincidències.' : 'No hi ha documents de la temporada 2026/27 confirmats en aquest àmbit.';
       for (const row of rows) {
         const heading = row.title === row.label ? row.title : row.title + ' · ' + row.label;
-        content.append(card(heading, [row.date ? dayText(row.date) : '', row.season || ''].filter(Boolean).join(' · '), row.url, 'Obre el PDF ↗',theme(row, area.value)));
+        content.append(card(heading, [row.date ? dayText(row.date) : '', row.season || ''].filter(Boolean).join(' · '), row.url,theme(row, area.value)));
       }
       more(section.url);
     }
@@ -152,17 +156,17 @@
           : ['territorial'];
         return {...r,zones};
       }).filter((r) => selected(r.zones,r.category)).map((r) => ({
-        ...r, title:r.label, topic:theme(r,'calendari'), linkLabel:'Obre el PDF ↗',
+        ...r, title:r.label, topic:theme(r,'calendari'),
         detail:[r.zones.map((z) => zoneLabels[z]).join(' i '),r.season,r.category !== 'Altres' ? r.category : ''].filter(Boolean).join(' · ')
       }));
       if (territorialPDF && ['all','nord','sud'].includes(zone) && category.value !== 'Altres') {
         docs.push({title:'Tecnificació ARC · Barcelona Nord i Sud',season:'2026-2027',
           detail:'Calendari territorial 2026–27 · Aleví, Infantil, FEM13 i FEM15',
-          url:territorialPDF,linkLabel:'Obre el calendari (PDF) ↗',topic:'tecnificacio'});
+          url:territorialPDF,topic:'tecnificacio'});
       }
       docs.sort(recentFirst);
       status.textContent = docs.length ? 'Convocatòries i documents publicats per la FECAPA.' : 'Cap document de la temporada 2026/27 amb aquests filtres.';
-      for (const doc of docs) content.append(card(doc.title,doc.detail,doc.url,doc.linkLabel,doc.topic));
+      for (const doc of docs) content.append(card(doc.title,doc.detail,doc.url,doc.topic));
       more(listed.url,'Consulta la font oficial ↗');
     }
     function drawMonth(focusDirection) {
@@ -198,7 +202,7 @@
         }
         const interval = item.start + (item.end ? '–' + item.end : '');
         const title = item.title === 'Control de preselecció' ? item.category + ' · ' + item.title : item.title;
-        content.append(card(title,[interval,item.place,item.area].filter(Boolean).join(' · '),item.url,item.area === 'Catalunya' ? 'Obre la convocatòria (PDF) ↗' : 'Obre el calendari (PDF) ↗',item.area === 'Catalunya' ? 'convocatoria' : 'tecnificacio'));
+        content.append(card(title,[interval,item.place,item.area].filter(Boolean).join(' · '),item.url,item.area === 'Catalunya' ? 'convocatoria' : 'tecnificacio'));
       }
     }
     function render(focusDirection) {

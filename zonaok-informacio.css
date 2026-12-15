@@ -79,3 +79,14 @@ body main.app .zok-info[data-info="arc"] #info-category{
  background-repeat:no-repeat;background-position:right 9px center;background-size:14px 14px
 }
 body main.app .zok-info[data-info="arc"] #info-content > .zok-info-month{margin-block:0 var(--zok-vertical-space,7px)}
+
+/* El cos de les pàgines amb capçalera fixa no ha de sumar 20px al marge compartit. */
+body.zok-info-page{padding-top:0!important}
+.zok-info-doc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-block-end:6px}
+.zok-info-doc-top .zok-info-topic{margin-block:0;min-width:0}
+.zok-info-doc .zok-info-doc-open{
+ display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:32px;
+ padding:4px 10px;border:1px solid #35c5ef;border-radius:8px;background:#183d5b;color:#a7e4ff;
+ font-size:13px;font-weight:800;line-height:1;text-decoration:none
+}
+.zok-info-doc .zok-info-doc-open:hover{background:#214969}
