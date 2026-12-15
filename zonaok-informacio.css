@@ -146,3 +146,10 @@ body main.app .zok-info:is([data-info="fecapa"],[data-info="rfep"]) #info-conten
  content:"";position:absolute;inset-inline:0;inset-block-start:-4px;
  block-size:1px;background:#fbc252;opacity:.72;pointer-events:none
 }
+
+@media (max-width:380px){
+ body main.app .zok-info[data-info="arc"] .zok-info-category-field select{
+  font-size:clamp(12px,3.8vw,15px)!important;
+  padding-inline:7px 23px;background-position:right 6px center;background-size:12px 12px
+ }
+}
