@@ -1,5 +1,7 @@
 name: "ZonaOK - Actes i jugadors EN DIRECTE (Safari / WebKit)"
 on:
+  schedule:
+    - cron: '12,42 * * * *'
   workflow_dispatch:
   # Repairs to the official-acta reader get one gated validation run.
   push:
@@ -29,7 +31,7 @@ concurrency:
 jobs:
   recent:
     runs-on: ubuntu-latest
-    timeout-minutes: ${{ inputs.nightly && 12 || 35 }}
+    timeout-minutes: ${{ (inputs.nightly || github.event_name == 'schedule') && 14 || 35 }}
     env:
       ZONAOK_ACTES_WINDOW: live
       GH_TOKEN: ${{ github.token }}
@@ -48,6 +50,7 @@ jobs:
           python -m unittest discover -s tests -p test_actes_live_publish.py -v
           python -m unittest discover -s tests -p 'test_jugadors_incremental.py' -v
           python -m unittest discover -s tests -p 'test_jugadors_blocks.py' -v
+          python -m unittest discover -s tests -p 'test_acta_agenda_ids.py' -v
       - name: Seleccionar actes incompletes dels darrers set dies
         id: gate
         run: |
@@ -55,7 +58,7 @@ jobs:
           import json,os,sys
           from datetime import datetime,timezone,timedelta
           sys.path.insert(0,'scripts')
-          from zonaok_live_finals import recent_acta_final
+          from zonaok_live_finals import recent_acta_final, acta_retry_due
           from zonaok_nocturn import permitted
           rows=json.load(open('zonaok-tots-partits.json'))['matches']
           now=datetime.now(timezone.utc)
@@ -88,7 +91,13 @@ jobs:
             if not recent_acta_final(r,now):return False
             key='|'.join(ids(r))
             return r.get('actaState')!='available' or state.get(key,{}).get('status')!='verified' or bool(gaps.get(key))
-          pending=[r for r in rows if incomplete(r) or recent_verified_due(r)]
+          try:
+            retries=json.load(open('imports/actes-live-state.json')).get('actaRetries',{})
+          except (OSError,ValueError):
+            retries={}
+          pending=[r for r in rows if str(r.get('source') or '').upper() not in ('HE','WS')
+                   and (incomplete(r) or recent_verified_due(r))
+                   and acta_retry_due(retries.get('|'.join(ids(r)),{}),now)]
           for r in pending:print('Acta pendent:',r.get('iso'),r.get('time'),r.get('competition'),r.get('home'),r.get('away'),'IDP:',r.get('matchId') or 'pendent')
           if '${{ inputs.nightly || false }}' == 'true' and not permitted(datetime.now(timezone.utc),12):pending=[]
           print('Finals pendents:',len(pending))

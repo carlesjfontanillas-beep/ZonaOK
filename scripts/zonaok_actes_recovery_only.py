@@ -13,6 +13,8 @@ from zonaok_fecapa_unificat import (CANONICAL, ROOT, JS_CALENDAR, league_ids_fro
 from zonaok_jugadors_incremental import candidates, norm
 from zonaok_jugadors_blocks import run_matches, STATS_REVISION
 from zonaok_score_authority import SOURCE, needs_review, protected
+from zonaok_acta_agenda_ids import link_final_agenda_ids
+from zonaok_agenda_dates_review import seasonal_json, validate_agenda_json, combine_agenda_cards
 from zonaok_jugadors_auto import load, save, verify_master, enrich_names
 from zonaok_jugadors_total_master import link_memberships
 
@@ -69,7 +71,8 @@ def state_league(r):
     return name.startswith('ok liga')
 
 def requires_acta(r):
-    if not historical(r) or state_league(r) or r.get('actaState')=='administrative':return False
+    if (not historical(r) or state_league(r) or r.get('actaState')=='administrative'
+            or clean(r.get("source")).upper() in ("HE","WS")):return False
     if WINDOW_NAME!='live':return True
     from zonaok_live_finals import recent_acta_final,live_acta_eligible
     now=datetime.now(timezone.utc)
@@ -184,6 +187,8 @@ async def discover(doc,state):
                 if len(parts)==5:raw.update(zip(("iso","time","competition","home","away"),parts))
             if requires_acta(raw):added+=attach(rows,raw)
     pending=[r for r in rows if requires_acta(r) and r.get("actaState")!="available" and not valid(r)]
+    agenda_ids=link_final_agenda_ids(rows,pending) if WINDOW_NAME=="live" else 0
+    pending=[r for r in pending if not valid(r)]
     league_ids=set(league_ids_from_files())
     # Calendar supplied by the user is a discovery seed, NOT an assignment
     # of a fixture to that league. Every individual ID still needs DOM proof.
@@ -192,12 +197,30 @@ async def discover(doc,state):
     territorial={str(x) for x in saved if re.fullmatch(r'\d{4,6}',str(x))}|seeds
     base_pending=any(base_category(r.get("competition")) for r in pending)
     checks=state.setdefault("windowLeagueChecks",{})
-    report={"legacyIDs":added,"calendarIDs":0,"checks":[],"untriedLeagues":0}
+    report={"legacyIDs":added,"agendaIDs":agenda_ids,"calendarIDs":0,"checks":[],"untriedLeagues":0}
     if not pending:return report
     async with async_playwright() as pw:
         browser,ctx=await chromium_context(pw)
         try:
             page=await ctx.new_page()
+            if WINDOW_NAME=="live" and deadline-time.monotonic()>25:
+                try:
+                    packet=await asyncio.wait_for(seasonal_json(page,report),timeout=23)
+                    if packet:
+                        clock=datetime.now(timezone.utc)
+                        views=validate_agenda_json(packet,clock)
+                        combine_agenda_cards(views,rows,local_today().isoformat())
+                        report["agendaIDs"]+=link_final_agenda_ids(rows,pending,views["jugados"]["rows"])
+                        pending=[r for r in pending if not valid(r)]
+                        if not pending:return report
+                except (RuntimeError, ValueError, asyncio.TimeoutError) as error:
+                    if re.search(r"HTTP (403|429|503)",str(error)):
+                        report["blocked"]=str(error).partition("\n")[0]
+                        return report
+                    report["agendaLookup"]=type(error).__name__
+                if re.fullmatch(r"HTTP (403|429|503)",str(report.get("agendaJsonFallback") or "")):
+                    report["blocked"]=report["agendaJsonFallback"]
+                    return report
             # Enumerate links exposed by each territorial LLIGUES tab.
             # Refresh no more often than hourly; on a failure retain the
             # already known candidates, and do not interrupt acta recovery.
