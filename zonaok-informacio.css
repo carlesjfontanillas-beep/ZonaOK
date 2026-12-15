@@ -6,8 +6,18 @@
 .zok-info-sources a,.zok-info-doc a,.zok-about-links a{color:#a7e4ff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .zok-info-controls:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .zok-info-controls.zok-info-arc-controls:not([hidden]){grid-template-columns:repeat(3,minmax(0,1fr))}
-.zok-info-controls label{font-size:.87rem;font-weight:700;min-width:0}
-.zok-info-controls :is(input,select){display:block;width:100%;margin-top:4px;box-sizing:border-box;min-height:40px;padding:5px 7px;border:1px solid #6d8ca5;border-radius:9px;background:#183c58;color:#eef8ff;font-size:16px}
+.zok-info-controls label,.zok-info-zones legend{font-family:inherit;font-size:12px;font-weight:750;color:#b9dbec;min-width:0}
+/* Mateixa tipografia, geometria i paleta que els filtres de Classificacions i Favorits. */
+body main.app .zok-info-controls :is(input[type="search"],select){
+ display:block;box-sizing:border-box;width:100%;height:42px;min-height:42px;margin:4px 0 0;
+ padding:0 10px;font-family:inherit;font-size:16px!important;line-height:normal;
+ border:1px solid #7597b0;border-radius:11px;background:#183d5b;color:var(--zok-ui-text,#ecf5ff)
+}
+body main.app .zok-info-controls input[type="search"]::placeholder{color:#b9cddd;opacity:1}
+.zok-info .zok-info-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.zok-info-heading>div:first-child{min-width:0}
+.zok-info .zok-info-heading .zok-info-official{flex:0 0 auto;margin-left:auto}
+.zok-info .zok-info-heading .zok-info-official a{white-space:nowrap}
 #info-status{font-size:.86rem;color:#c2d7e8}
 .zok-info-doc{border:1px solid #6d8ca560;border-radius:10px;background:#173a57;padding:10px 12px;margin:6px 0}
 .zok-info-doc h3{margin:0 0 5px;color:#ffcf80;font-size:1rem}
@@ -37,13 +47,13 @@
 .zok-info .zok-info-official a+a{border-color:#fbc252;color:#ffce72}
 .zok-info-controls.zok-info-arc-controls:not([hidden]){grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:end}
 .zok-info-arc-view{display:flex;gap:4px;min-width:0}
-.zok-info-arc-view button,.zok-info-zone-buttons button{font-family:inherit;font-weight:700;font-size:.88rem;line-height:1.15;cursor:pointer;background:#183c58;color:#eef8ff;border:1px solid #6d8ca5;border-radius:8px;padding:6px 8px;min-height:38px}
+.zok-info-arc-view button,.zok-info-zone-buttons button{font-family:inherit;font-weight:700;font-size:.88rem;line-height:1.15;cursor:pointer;background:#183c58;color:#eef8ff;border:1px solid #6d8ca5;border-radius:8px;padding:6px 8px;min-height:42px}
 .zok-info-arc-view button{flex:1}
 .zok-info :is(.zok-info-arc-view,.zok-info-zone-buttons) button[aria-pressed="true"]{background:#ffcb6b;border-color:#ffcb6b;color:#10273c}
 .zok-info-zones{grid-column:1/-1;min-width:0;margin:0;padding:0;border:0}
-.zok-info-zones legend{margin:0 0 5px;padding:0;font-size:.87rem;font-weight:700}
+.zok-info-zones legend{margin:0 0 5px;padding:0}
 .zok-info-zone-buttons{display:flex;flex-wrap:wrap;gap:5px}
-.zok-info-zone-buttons button{min-height:36px}
+.zok-info-zone-buttons button{min-height:36px;background:#183d5b;border-color:#7597b0}
 .zok-info-doc[data-topic]{--topic:#e1c4ff;border-inline-start:3px solid var(--topic)}
 .zok-info-doc[data-topic="normativa"]{--topic:#ffcf80}
 .zok-info-doc[data-topic="competicio"]{--topic:#9cddff}
