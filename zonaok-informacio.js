@@ -60,14 +60,14 @@
     const words = normalize(row.title + ' ' + row.label);
     if (section === 'rules' || /reglament|protocol|normativa|especificacions a les bases/.test(words)) return 'normativa';
     if (/tecnificacio/.test(words)) return 'tecnificacio';
-    if (/convocatoria|pre.?seleccio/.test(words)) return 'convocatoria';
+    if (/convocatoria|pre.?seleccio|\bconv\./.test(words)) return 'convocatoria';
     if (/calendari|pauta horaria|programa horari/.test(words)) return 'calendari';
     if (/campionat|sistema de competicio|eliminator|ascens|descens|supercopa|copa|lliga/.test(words)) return 'competicio';
     return /comunicat|nota informativa/.test(words) ? 'comunicat' : 'circular';
   }
   const link = (href, label) => {
     const u = new URL(href);
-    if (u.origin !== 'https://www.fcpatinatge.cat') throw new Error('Font no vàlida');
+    if (!['https://www.fcpatinatge.cat','https://fep.es'].includes(u.origin)) throw new Error('Font no vàlida');
     const a = el('a', '', label);
     a.href = u.href;
     a.target = '_blank';
@@ -96,8 +96,8 @@
     if (!response.ok) throw new Error('No es pot llegir el catàleg');
     return await response.json();
   };
-  function renderFecapa(sections) {
-    for (const key of ['cat','bcn','girona','lleida','tgn','rules']) {
+  function renderCirculars(sections, keys) {
+    for (const key of keys) {
       const o = el('option','',sections[key].title);
       o.value = key;
       area.append(o);
@@ -105,7 +105,7 @@
     function render() {
       const section = sections[area.value];
       const q = normalize(search.value.trim());
-      const rows = section.docs.filter((r) => currentSeason(r) && normalize(r.title + ' ' + r.label + ' ' + (r.season || '')).includes(q)).sort(recentFirst);
+      const rows = section.docs.filter((r) => (currentSeason(r) || (page === 'rfep' && area.value === 'rules' && r.general)) && normalize(r.title + ' ' + r.label + ' ' + (r.season || '')).includes(q)).sort(recentFirst);
       content.replaceChildren();
       status.hidden = rows.length > 0;
       status.textContent = rows.length ? ''
@@ -223,8 +223,9 @@
         const [catalog, extra] = await Promise.all([read('zonaok-circulars.json'),read('zonaok-arc-sessions.json')]);
         renderArc(catalog,extra);
       } else {
-        const catalog = await read('zonaok-circulars.json');
-        renderFecapa(catalog.sections);
+        const isRfep = page === 'rfep';
+        const catalog = await read(isRfep ? 'zonaok-circulars-rfep.json' : 'zonaok-circulars.json');
+        renderCirculars(catalog.sections,isRfep ? ['rf-circulars','rules'] : ['cat','bcn','girona','lleida','tgn','rules']);
       }
       $('.zok-info-controls').hidden = false;
     } catch (error) {
