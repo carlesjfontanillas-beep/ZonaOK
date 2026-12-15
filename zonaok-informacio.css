@@ -140,10 +140,11 @@ body main.app .zok-info:is([data-info="fecapa"],[data-info="rfep"]) #info-conten
 .zok-info[data-info="rfep"] .zok-info-tv a:nth-child(2){border-color:#fbc252;color:#ffcf80}
 .zok-info[data-info="rfep"] .zok-info-tv a:nth-child(3){border-color:#66d7a2;color:#ade9c8}
 
-/* Separador de la zona ARC dins dels 7px de marge existents. */
+/* Línia d’1 px entre dues separacions de 7 px a Circulars ARC. */
+body main.app .zok-info[data-info="arc"] .zok-info-arc-controls:not([hidden]){row-gap:15px}
 .zok-info[data-info="arc"] .zok-info-zones{position:relative}
 .zok-info[data-info="arc"] .zok-info-zones::before{
- content:"";position:absolute;inset-inline:0;inset-block-start:-4px;
+ content:"";position:absolute;inset-inline:0;inset-block-start:-8px;
  block-size:1px;background:#fbc252;opacity:.72;pointer-events:none
 }
 
