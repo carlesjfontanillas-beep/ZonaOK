@@ -264,6 +264,8 @@ async def recover_calendar_schedules(ctx,report,old,rows,*,today=None,full_audit
     existing=index(old,pair,range(len(old)))
     unresolved=[]
     nightly_indices=set()
+    exact_only=set()
+    old_slots=Counter(key(row) for row in old) if full_audit else {}
     yesterday=(today-timedelta(days=1)).isoformat()
     for i,a in enumerate(old):
         if state_competition(a.get('competition')) or clean(a.get('source')).upper() in ('HE','WS') or (not full_audit and not recent(a,cut)):continue
@@ -272,13 +274,24 @@ async def recover_calendar_schedules(ctx,report,old,rows,*,today=None,full_audit
         in_nightly=full_audit and (a['iso']>=yesterday or any(rows[j]['iso']>=yesterday for j in candidates))
         if full_audit and not in_nightly:continue
         if in_nightly:nightly_indices.add(i)
-        if len(existing[pair(a)])!=1:continue
+        # FECAPA Agenda labels these fixtures MiniFem 2a Fase, while the
+        # mapped league page (4808) renders MiniFem Grup B. Confirm only
+        # when both public views already agree on this exact slot.
+        if in_nightly and norm(a.get('competition'))=='MINIFEM 2 FASE' and len(candidates)==1 and old_slots[key(a)]==1 and slot(rows[candidates[0]])==slot(a):
+            exact_only.add(i)
+            unresolved.append((i,'MiniFem: verificar la mateixa data en les dues vistes oficials',[]))
+            continue
+        if len(existing[pair(a)])!=1 or len(candidates)>1:
+            if in_nightly and old_slots[key(a)]==1:
+                exact_only.add(i)
+                unresolved.append((i,'Parella repetida: només es confirma una coincidència exacta',[]))
+            continue
         # The nightly pass checks the whole remaining calendar, even unchanged general rows.
         if not in_nightly and len(candidates)==1 and slot(rows[candidates[0]])==slot(a) and a['iso']>verify_through:continue
-        if len(candidates)>1:continue
         unresolved.append((i,'Verify missing or stale Agenda slot',[slot(rows[j]) for j in candidates]))
     report['dailyCalendarCandidates']=len(unresolved)
     options={'full_audit':True,'deadline':deadline} if full_audit else {}
+    if exact_only:options['exact_only_indices']=exact_only
     if unresolved:
         accepted, rejected, remaining, unchanged=await calendar_check(ctx,old,[],unresolved,report,**options)
     else:
@@ -293,6 +306,9 @@ async def recover_calendar_schedules(ctx,report,old,rows,*,today=None,full_audit
         if len({slot(b) for b,_ in confirmed})!=1:continue
         b,proof=confirmed[0]
         if not no_conflict(a,b):continue
+        if i in exact_only:
+            if slot(a)==slot(b) and safe(a):verified.add(i)
+            continue
         candidates=incoming.get(pair(a),[])
         if len(candidates)>1:continue
         base=rows[candidates[0]] if candidates else a
@@ -329,6 +345,9 @@ async def recover_calendar_schedules(ctx,report,old,rows,*,today=None,full_audit
             'leaguePagesVerified':sum(c.get('status')=='official-calendar-rows' for c in league_checks),
             'leaguePagesFailed':sum('error' in c for c in league_checks),
             'stop':report.get('calendarStop'),'deferredChanges':deferred,
+            'exactRepeatedFixturesVerified':len(verified&exact_only),
+            'pendingFixtures':[{'fixture':key(old[i]),'leagueId':clean(old[i].get('leagueId')),
+                                'matchId':clean(old[i].get('matchId'))} for i in sorted(nightly_indices-verified)],
         }
     return result
 

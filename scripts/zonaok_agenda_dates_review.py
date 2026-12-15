@@ -8,7 +8,7 @@ from pathlib import Path
 from playwright.async_api import async_playwright, TimeoutError as PlaywrightTimeoutError
 from zonaok_fecapa_unificat import (AGENDA_URL, CANONICAL, JS_AGENDA, chromium_context,
     page_ready, next_page, load_unified, norm, check_iso, check_time, score_tuple,
-    utc_now, write_compatibility, ROOT, JS_CALENDAR, verified_league_rows, clean, state_competition)
+    utc_now, write_compatibility, ROOT, JS_CALENDAR, verified_league_rows, clean, state_competition, fixture_team_key)
 START, END = "2026-11-01", "2026-12-31"
 REPORT=Path("imports/agenda-revisio-20261101-1231.json")
 SCRIPT_SHA=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
@@ -329,7 +329,7 @@ async def capture(ctx,report,old):
     finally:
         await page.close()
 
-async def calendar_check(ctx, old, proposals, unresolved, report, extra_candidates=(), *, full_audit=False, deadline=None):
+async def calendar_check(ctx, old, proposals, unresolved, report, extra_candidates=(), *, full_audit=False, deadline=None, exact_only_indices=()):
     # Use the official competition catalogue to recover a calendar IDP even
     # when a fixture row has no reliable leagueId or matchId.
     comp_ids=league_ids_by_competition()
@@ -367,6 +367,9 @@ async def calendar_check(ctx, old, proposals, unresolved, report, extra_candidat
             unresolved_without_league.append(item)
 
     resolved=set();calendar_unchanged=0
+    def calendar_team_names(row):
+        comp=row.get('competition')
+        return tuple(fixture_team_key(row.get(side),comp) for side in ('home','away'))
     def priority(item):
         lid,items=item
         return (min(old[i]['iso'] for _,i,_ in items),int(lid)) if full_audit else ('',int(lid))
@@ -409,7 +412,7 @@ async def calendar_check(ctx, old, proposals, unresolved, report, extra_candidat
                 by_id=defaultdict(list)
                 if full_audit:
                     for row in search_rows:
-                        by_names[identity(row)[1:]].append(row)
+                        by_names[calendar_team_names(row)].append(row)
                         if matchid(row)[1]:by_id[matchid(row)[1]].append(row)
                 report.setdefault("leagueChecks",[]).append({
                     "leagueId":lid,"status":"official-calendar-rows",
@@ -426,10 +429,20 @@ async def calendar_check(ctx, old, proposals, unresolved, report, extra_candidat
                         rejected.append((i,"No s'ha pogut consultar el calendari oficial IDP",[]))
                     else:unresolved_without_league.append(payload)
                     continue
-                if old_mid:
+                if i in exact_only_indices:
+                    # Repeated home/away pairing across rounds: exact time can confirm an unchanged fixture,
+                    # but must never choose a new slot without a distinct identity.
+                    old_comp=identity(old_row)[0]
+                    allowed={old_comp}
+                    if lid=='4808' and old_comp=='MINIFEM 2 FASE':
+                        allowed.add('MINIFEM GRUP B')
+                    candidates=[r for r in by_names.get(calendar_team_names(old_row),[])
+                                if identity(r)[0] in allowed and when(r)==when(old_row)
+                                and (not old_mid or matchid(r)[1]==old_mid)]
+                elif old_mid:
                     candidates=by_id.get(old_mid,[]) if full_audit else [r for r in search_rows if matchid(r)[1]==old_mid]
                 else:
-                    candidates=by_names.get(identity(old_row)[1:],[]) if full_audit else [r for r in search_rows if same_calendar_fixture(old_row,r)]
+                    candidates=by_names.get(calendar_team_names(old_row),[]) if full_audit else [r for r in search_rows if same_calendar_fixture(old_row,r)]
                     same_comp=[r for r in candidates if norm(r.get("competition"))==norm(old_row.get("competition"))]
                     if same_comp:candidates=same_comp
                 if len(candidates)!=1:
