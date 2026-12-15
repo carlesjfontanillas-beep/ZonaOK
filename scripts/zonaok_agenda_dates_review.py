@@ -299,32 +299,50 @@ def combine_agenda_cards(views, old, today):
                 rows[key]=r
     return list(rows.values())
 
+RESULTS_BUTTON = re.compile(r"^(results|resultats|resultados|jugados|jugats)$",re.I)
+
+async def open_card_view(page,period):
+    response=await page.goto(AGENDA_URL+"?periodo="+period,wait_until="domcontentloaded",timeout=60000)
+    if response and response.status>=400:
+        raise RuntimeError(f"FECAPA HTTP {response.status} a {period}")
+    await page.wait_for_selector(CARD_SELECTOR,timeout=45000)
+    return await page.evaluate(JS_AGENDA_CARDS,period)
+
 async def capture(ctx,report,old):
-    """Use only the rendered official views; never treat an empty page as a calendar."""
+    """Reuse the public page's period filter; fall back to the public Results URL."""
     page=await ctx.new_page()
     views={}
     try:
-        for period in ("temporada","jugados"):
-            url=AGENDA_URL+"?periodo="+period
-            response=await page.goto(url,wait_until="domcontentloaded",timeout=60000)
-            if response and response.status>=400:
-                raise RuntimeError(f"FECAPA HTTP {response.status} a {period}")
-            try:
-                await page.wait_for_selector(CARD_SELECTOR,timeout=45000)
-            except PlaywrightTimeoutError:
-                # The exact previous table selector is still supported during a rollback.
-                if period=="temporada" and (await page.evaluate(JS_AGENDA))["rows"]:
-                    return await capture_legacy(ctx,report,old)
-                raise RuntimeError(f"FECAPA no ha mostrat les targetes de {period}") from None
-            views[period]=await page.evaluate(JS_AGENDA_CARDS,period)
+        try:
+            views["temporada"]=await open_card_view(page,"temporada")
+        except PlaywrightTimeoutError:
+            # The exact previous table selector is still supported during a rollback.
+            if (await page.evaluate(JS_AGENDA))["rows"]:
+                return await capture_legacy(ctx,report,old)
+            raise RuntimeError("FECAPA no ha mostrat les targetes de temporada") from None
         today=datetime.now(ZoneInfo("Europe/Madrid")).date().isoformat()
+        report["sourcePages"]=1
+        report["agendaNavigation"]="period-filter"
+        try:
+            await page.locator("#sidgad-agenda-filtros .sidgad-ag-periodos").get_by_role(
+                "button",name=RESULTS_BUTTON).click(timeout=5000)
+            await page.wait_for_selector(CARD_SELECTOR,timeout=5000)
+            views["jugados"]=await page.evaluate(JS_AGENDA_CARDS,"jugados")
+            incoming=combine_agenda_cards(views,old,today)
+        except (PlaywrightTimeoutError,RuntimeError) as error:
+            report["agendaNavigation"]="results-url-fallback"
+            report["agendaNavigationReason"]=str(error).partition("\n")[0][:200]
+            report["sourcePages"]=2
+            try:
+                views["jugados"]=await open_card_view(page,"jugados")
+            except PlaywrightTimeoutError:
+                raise RuntimeError("FECAPA no ha mostrat les targetes de jugados") from None
+            incoming=combine_agenda_cards(views,old,today)
         report["agendaFormat"]="cards"
         report["agendaViews"]={p:{**{k:v for k,v in x.items() if k!="rows"},
                                   "accepted":len(x["rows"])} for p,x in views.items()}
-        incoming=combine_agenda_cards(views,old,today)
         report["sourceRowsSeason"]=len(incoming)
         report["sourceRowsWindow"]=sum(inside(r) for r in incoming)
-        report["sourcePages"]=2
         return incoming
     finally:
         await page.close()
