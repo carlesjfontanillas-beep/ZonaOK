@@ -3129,7 +3129,27 @@ emptyResults('No hi ha partits disponibles per a aquesta secci\u00F3.',section.i
 window.ZonaOKRenderStandingStats=function(content,g,id,isHE,displayName=(name)=>name){
     const rows=g.standings||[];if(!rows.length)return;
     const lid=v=>String(v||'').replace(/^HE:/,'').split(':')[0];
-    if(!document.getElementById('zok-shared-standing-stats-style')){const style=mk('style');style.id='zok-shared-standing-stats-style';style.textContent="";document.head.append(style)}
+    // The team sheet and the favorite standing popup share this renderer.
+    if(!document.getElementById('zok-shared-standing-stats-style')){
+      const style=mk('style');style.id='zok-shared-standing-stats-style';style.textContent=`
+      .zok-fav-standing-stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;margin-top:14px}
+      .zok-fss-panel{grid-column:span 2;min-width:0;border:1px solid #3986aa;border-radius:12px;background:#123950;overflow:hidden;padding:0 10px 10px}
+      .zok-fss-panel:nth-child(-n+2){grid-column:span 3}
+      .zok-fss-panel h4{display:flex;align-items:center;gap:6px;color:#edf6ff;font-size:12px;margin:0 -10px 7px;padding:10px;border-bottom:1px solid #31556e}
+      .zok-fss-icon{color:#fbc252;font-size:19px}
+      .zok-fss-line{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 0;border-bottom:1px solid #31556e;color:#b6d2e5;font-size:12px}
+      .zok-fss-line strong{color:#fbc252;white-space:nowrap}
+      .zok-fss-team{text-align:center;font-size:13px;font-weight:800;margin:12px 0 5px;overflow-wrap:anywhere}
+      .zok-fss-big{text-align:center;color:#fbc252;font-weight:850;font-size:23px}
+      .zok-fss-note{grid-column:1/-1;color:#b6d2e5;font-size:10px}
+      .zok-fss-scorer{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:6px;padding:7px 0;border-bottom:1px solid #31556e;font-size:11px;overflow-wrap:anywhere}
+      .zok-fss-scorer small{display:block;color:#b6d2e5;font-size:10px}
+      .zok-fss-rank{background:#fbc252;color:#10283c;border-radius:7px;text-align:center;padding:4px;font-weight:800}
+      .zok-fss-scorers{font-size:12px;color:#b6d2e5}
+      @media(max-width:500px){.zok-fss-panel,.zok-fss-panel:nth-child(-n+2){grid-column:span 6}
+      .zok-fss-panel:nth-child(3),.zok-fss-panel:nth-child(4){grid-column:span 3}}
+      `;document.head.append(style);
+    }
     const dashboard=mk('div','zok-fav-standing-stats');content.append(dashboard);
     const num=(v)=>v==null||v===''||!Number.isFinite(Number(v))?null:Number(v);
     const stat=(row,k,alt)=>num(row.stats?.[k]??row[alt]);
@@ -3176,7 +3196,6 @@ window.ZonaOKOpenFavoriteStanding=async(fav,league='')=>{
     .zok-fav-standing-content table.standings :is(th,td):nth-child(2){min-width:112px;width:34vw;max-width:175px;white-space:normal;overflow-wrap:anywhere;text-align:left}
     .zok-fav-standing-content .zok-standing-team-link{text-decoration:none!important}
     .zok-fav-standing-content .highlight,.zok-fav-standing-content .zok-standing-points{font-weight:850}
-    .zok-fav-standing-stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;margin-top:14px}.zok-fss-panel{grid-column:span 2;min-width:0;border:1px solid #3986aa;border-radius:12px;background:#123950;overflow:hidden;padding:0 10px 10px}.zok-fss-panel:nth-child(-n+2){grid-column:span 3}.zok-fss-panel h4{display:flex;align-items:center;gap:6px;color:#edf6ff;font-size:12px;margin:0 -10px 7px;padding:10px;border-bottom:1px solid #31556e}.zok-fss-icon{color:#fbc252;font-size:19px}.zok-fss-line{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 0;border-bottom:1px solid #31556e;color:#b6d2e5;font-size:12px}.zok-fss-line strong{color:#fbc252;white-space:nowrap}.zok-fss-team{text-align:center;font-size:13px;font-weight:800;margin:12px 0 5px}.zok-fss-big{text-align:center;color:#fbc252;font-weight:850;font-size:23px}.zok-fss-note{grid-column:1/-1;color:#b6d2e5;font-size:10px}.zok-fss-scorer{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:6px;padding:7px 0;border-bottom:1px solid #31556e;font-size:11px}.zok-fss-scorer small{display:block;color:#b6d2e5;font-size:10px}.zok-fss-rank{background:#fbc252;color:#10283c;border-radius:7px;text-align:center;padding:4px;font-weight:800}.zok-fss-scorers{font-size:12px;color:#b6d2e5}@media(max-width:500px){.zok-fss-panel,.zok-fss-panel:nth-child(-n+2){grid-column:span 6}.zok-fss-panel:nth-child(3),.zok-fss-panel:nth-child(4){grid-column:span 3}}
     @media(max-width:440px){.zok-fav-standing-content table.standings{font-size:11px}.zok-fav-standing-content table.standings :is(th,td){padding:6px 4px}}
     `;document.head.append(style);
   }
