@@ -74,7 +74,7 @@
     a.rel = 'noopener noreferrer';
     return a;
   };
-  const card = (title, detail, href, topic) => {
+  const card = (title, detail, href, topic, date) => {
     const box = el('article','zok-info-doc');
     box.dataset.topic = topic;
     const top = el('div','zok-info-doc-top');
@@ -84,6 +84,11 @@
     top.append(el('span','zok-info-topic',topics[topic]),open);
     box.append(top,el('h3','',title));
     if (detail) box.append(el('p','',detail));
+    if (date) {
+      const time = el('time','zok-info-doc-date',dayText(date));
+      time.dateTime = date;
+      box.append(time);
+    }
     return box;
   };
   const read = async (path) => {
@@ -111,7 +116,7 @@
         : q ? 'No hi ha coincidències.' : 'No hi ha documents de la temporada 2026/27 confirmats en aquest àmbit.';
       for (const row of rows) {
         const heading = row.title === row.label ? row.title : row.title + ' · ' + row.label;
-        content.append(card(heading, [row.date ? dayText(row.date) : '', row.season || ''].filter(Boolean).join(' · '), row.url,theme(row, area.value)));
+        content.append(card(heading, row.season || '', row.url,theme(row, area.value),row.date));
       }
       more(section.url);
     }
@@ -198,7 +203,11 @@
       for (const item of matching) {
         if (item.date !== previous) {
           previous = item.date;
-          content.append(el('h3','zok-info-date-label',dayText(item.date)));
+          const label = el('h3','zok-info-date-label');
+          const time = el('time','',dayText(item.date));
+          time.dateTime = item.date;
+          label.append(time);
+          content.append(label);
         }
         const interval = item.start + (item.end ? '–' + item.end : '');
         const title = item.title === 'Control de preselecció' ? item.category + ' · ' + item.title : item.title;

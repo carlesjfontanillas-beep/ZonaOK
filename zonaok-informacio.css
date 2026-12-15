@@ -90,3 +90,9 @@ body.zok-info-page{padding-top:0!important}
  font-size:13px;font-weight:800;line-height:1;text-decoration:none
 }
 .zok-info-doc .zok-info-doc-open:hover{background:#214969}
+
+.zok-info .zok-info-date-label,.zok-info .zok-info-doc-date{
+ color:#c3dfef;font-size:.78rem;line-height:1.3;text-align:end
+}
+.zok-info .zok-info-date-label{margin-block:var(--zok-vertical-space,7px) 4px;font-weight:700}
+.zok-info .zok-info-doc-date{display:block;margin-block-start:4px;font-weight:600}
