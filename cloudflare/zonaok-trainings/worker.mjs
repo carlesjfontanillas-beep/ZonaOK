@@ -1,7 +1,7 @@
 const origins=new Set(['https://carlesjfontanillas-beep.github.io','https://zonaok.github.io']);
 const trainingsSchema='zonaok-entrenaments-v1';
 const friendlySchema='zonaok-amistosos-v1';
-const types=new Set(['Club o equip','Selecció catalana','Selecció espanyola','Selecció territorial','Tecnificació','Altres entrenaments']);
+const types=new Set(['Club o equip','Selecció catalana','Selecció espanyola','Selecció territorial','Tecnificació','Jornada 3x3','Altres entrenaments']);
 const cats=new Set(['','Prebenjamí','Benjamí','Aleví','Infantil','Juvenil','Júnior','MiniFem','FEM 13','FEM 15','FEM 17','FEM 19','Veterans','Sènior']);
 const cardColors=new Set(['default','blue','green','purple','rose','amber','slate']);
 function options(input){
@@ -93,7 +93,7 @@ export default {async fetch(req,env){
      const {results}=await env.TRAININGS.prepare("SELECT id,data FROM public_trainings WHERE (substr(id,1,7)='friend:')=? ORDER BY day,time,id LIMIT 1500").bind(+match).all();
      const rows=[],removed=[];
      for(const r of results){const data=JSON.parse(r.data);if(data?.deleted)removed.push(match?r.id.slice(7):r.id);else rows.push(data?.record||data);}
-     return reply({schema,rows,removed,capabilities:{cardDetails:true}},200,origin);
+     return reply({schema,rows,removed,capabilities:{cardDetails:true,...(!match?{training3x3:true}:{})}},200,origin);
    }
    if((req.headers.get('content-type')||'').split(';')[0]!=='application/json')return err('content_type',415);
    const payload=await body(req);

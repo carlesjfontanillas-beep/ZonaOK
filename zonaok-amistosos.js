@@ -3,7 +3,11 @@
 'use strict';
 const KEY='ZONAOK_AMISTOSOS_V1', SCHEMA='zonaok-amistosos-v1', MAX=500, MODE={HC:'cat',HE:'esp',WS:'ws'};
 const TRAIN_KEY='ZONAOK_ENTRENAMENTS_V1', TRAIN_SCHEMA='zonaok-entrenaments-v1', TRAIN_PUBLIC='zonaok-entrenaments-publics.json';
-const TRAIN_TYPES=['Club o equip','Selecció catalana','Selecció espanyola','Selecció territorial','Tecnificació','Altres entrenaments'];
+const TRAIN_TYPES=['Club o equip','Selecció catalana','Selecció espanyola','Selecció territorial','Tecnificació','Jornada 3x3','Altres entrenaments'];
+// Keep the stored identifiers so existing public and private entries retain their identity.
+const TRAIN_LABELS={'Selecció catalana':'FECAPA - Selecció Catalana','Selecció espanyola':'RFEP - Selecció Espanyola','Selecció territorial':'FECAPA - Selecció territorial'};
+const trainingLabel=type=>Object.hasOwn(TRAIN_LABELS,type)?TRAIN_LABELS[type]:type;
+const trainingTypeChoices=()=>TRAIN_TYPES.map(id=>({id,label:trainingLabel(id)}));
 const text=(s,n)=>typeof s==='string'?s.trim().slice(0,n):'';
 const norm=s=>text(s,240).normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const pad=n=>String(n).padStart(2,'0');
@@ -217,7 +221,7 @@ function entryCalendar(r,kind,now=new Date()){
    if(minutes)end='DTEND:'+compact(new Date(actual.getTime()+minutes*60000));
  }
  const label=kind==='training'?'entrenament':'amistos';
- const title=kind==='training'?'Entrenament · '+row.type:'Amistós · '+row.home.name+' – '+row.away.name;
+ const title=kind==='training'?'Entrenament · '+trainingLabel(row.type):'Amistós · '+row.home.name+' – '+row.away.name;
  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ZonaOK//Agenda//CA','CALSCALE:GREGORIAN','BEGIN:VEVENT',
   'UID:zonaok-'+label+'-'+row.id+'@zonaok.local','DTSTAMP:'+compact(now),start,...(end?[end]:[]),'SUMMARY:'+esc(title),
   'LOCATION:'+esc(row.venue),...(row.category?['DESCRIPTION:'+esc('Categoria: '+row.category)]:[]),'END:VEVENT','END:VCALENDAR'];
@@ -226,7 +230,7 @@ function entryCalendar(r,kind,now=new Date()){
 }
 const trainingCalendar=(r,now)=>entryCalendar(r,'training',now);
 const friendlyCalendar=(r,now)=>entryCalendar(r,'friendly',now);
-if(typeof module!=='undefined'&&module.exports){module.exports={friendlyCalendar,entryDetails,cleanRow,decode,encode,mergeRows,inPeriod,catalogFrom,categoryFamily,teamKey,scoresOnDevice,publicationMatch,isDay,localNow,cleanTraining,decodeTraining,encodeTraining,trainingKey,withoutDuplicates,TRAIN_TYPES,trainingCalendar,savePublicTraining,savePublicFriendly,publisherKeyFromInput};return;}
+if(typeof module!=='undefined'&&module.exports){module.exports={trainingTypeChoices,friendlyCalendar,entryDetails,cleanRow,decode,encode,mergeRows,inPeriod,catalogFrom,categoryFamily,teamKey,scoresOnDevice,publicationMatch,isDay,localNow,cleanTraining,decodeTraining,encodeTraining,trainingKey,withoutDuplicates,TRAIN_TYPES,trainingCalendar,savePublicTraining,savePublicFriendly,publisherKeyFromInput};return;}
 const document=root.document;
 const make=(tag,cls,label)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(label!=null)e.textContent=label;return e;};
 const applyEntryColor=(card,row)=>{if(row.cardColor&&row.cardColor!=='default')card.dataset.zokEntryColor=row.cardColor;return card;};
@@ -397,13 +401,13 @@ function drawTraining(r){
  card.dataset.friendlyId=r.id;card.dataset.zokAgendaTime=r.date+'T'+r.time;
  const top=make('div','zok-training-top'),badge=make('strong','zok-training-badge','Entrenament'),scope=make('small','zok-training-scope',shared?'Públic':'Privat');
  top.append(badge,make('time','',longDate.format(new Date(r.date+'T12:00:00Z'))+' · '+(r.allDay?'Tot el dia':r.time+' h'+durationSuffix(r))),scope);
- const edit=button('⋯','zok-training-edit');edit.setAttribute('aria-label','Opcions de l’entrenament: '+r.type);edit.title='Opcions de l’entrenament';edit.onclick=()=>void eventMenu('training',r);
+ const edit=button('⋯','zok-training-edit');edit.setAttribute('aria-label','Opcions de l’entrenament: '+trainingLabel(r.type));edit.title='Opcions de l’entrenament';edit.onclick=()=>void eventMenu('training',r);
  top.append(edit);
- const row=make('div','zok-training-main');row.append(make('strong','',r.type));if(r.category)row.append(make('span','',r.category));
+ const row=make('div','zok-training-main');row.append(make('strong','',trainingLabel(r.type)));if(r.category)row.append(make('span','',r.category));
  const venue=make('div','zok-training-venue');venue.append(make('strong','','📍 '+r.venue));
  const actions=make('div','match-actions zok-training-actions'),maps=make('a','light','↗ Google Maps'),calendar=button('▦ Calendari','zok-calendar-btn');
  maps.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(r.venue);maps.target='_blank';maps.rel='noopener';
- maps.setAttribute('aria-label','Google Maps: '+r.venue);calendar.setAttribute('aria-label','Afegir al calendari: '+r.type);
+ maps.setAttribute('aria-label','Google Maps: '+r.venue);calendar.setAttribute('aria-label','Afegir al calendari: '+trainingLabel(r.type));
  calendar.onclick=()=>downloadEntryCalendar(r,'training');actions.append(maps,calendar);
  card.append(top,row,venue,actions);return card;
 }
@@ -801,7 +805,7 @@ async function openTraining(record=null){
    if(shared&&!canManage(record,'training'))throw Error('Només el creador o l’administrador pot editar un entrenament públic.');
    if(!c.venues.length&&!record?.venue)throw Error('Ara no hi ha pistes disponibles al catàleg.');
    const form=make('form','zok-friendly-form');
-   const type=entryPicker('Tipus d’entrenament',TRAIN_TYPES.map(label=>({id:label,label})),record?.type,'Tria el tipus…','Cerca un tipus…');
+   const type=entryPicker('Tipus d’entrenament',trainingTypeChoices(),record?.type,'Tria el tipus…','Cerca un tipus…');
    const venueKey=norm(record?.venue),venue=entryPicker('Pista',venueChoices(c.venues,venueKey,record?.venue),venueKey,'Tria el club o la pista…','Cerca per club o pista…');
    const category=entryPicker('Categoria (opcional)',c.families,norm(categoryFamily(record?.category)),'Sense categoria','Cerca una categoria…',true);
    const {line:clockLine,date,time,duration}=dateTimeFields(record,'training'),color=colorField(record);

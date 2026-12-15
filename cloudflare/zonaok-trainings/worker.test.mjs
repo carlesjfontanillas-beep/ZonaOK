@@ -106,3 +106,13 @@ test('friendlies preserve color and 30-minute options on the shared record',asyn
  assert.equal((await worker.fetch(request,env)).status,200);
  assert.deepEqual((await (await worker.fetch(new Request(fmUrl),env)).json()).rows,[match]);
 });
+
+test('Jornada 3x3 can be saved publicly without migrating selection types',async()=>{
+ const env=setup();
+ const three={...row,id:'training-three-01',type:'Jornada 3x3'};
+ assert.equal((await post(env,{action:'upsert',training:row})).status,200);
+ assert.equal((await post(env,{action:'upsert',training:three})).status,200);
+ const data=await (await get(env)).json();
+ assert.equal(data.capabilities.training3x3,true);
+ assert.deepEqual(data.rows,[row,three]);
+});

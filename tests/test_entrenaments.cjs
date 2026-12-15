@@ -25,3 +25,10 @@ test('famílies sense fase i pistes cercables per club, sense canviar el valor d
  assert.ok(c.teams.some(x=>x.team.category==='ALEVÍ OR 10'&&!x.label.includes('OR 10')));
 });
 
+
+test('els tipus nous mantenen l’ordre i les claus de les seleccions ja desades',()=>{
+ const {trainingTypeChoices}=require('../zonaok-amistosos.js');
+ const choices=trainingTypeChoices();
+ assert.deepEqual(choices.map(i=>i.label),['Club o equip','FECAPA - Selecció Catalana','RFEP - Selecció Espanyola','FECAPA - Selecció territorial','Tecnificació','Jornada 3x3','Altres entrenaments']);
+ assert.deepEqual(choices.slice(1,4).map(i=>i.id),['Selecció catalana','Selecció espanyola','Selecció territorial']);
+});
