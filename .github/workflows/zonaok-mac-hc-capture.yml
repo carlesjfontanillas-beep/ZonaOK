@@ -6,6 +6,7 @@ on:
       - '.github/workflows/zonaok-mac-hc-capture.yml'
       - 'scripts/zonaok_mac_hc_capture.py'
       - 'imports/mac-hc/capture.json'
+      - 'tests/fixtures/zonaok_mac_hc_real_20261216.json'
 permissions:
   contents: read
 jobs:
@@ -26,3 +27,39 @@ jobs:
           else
             echo "Encara no ha arribat cap fitxer del Mac." >> "$GITHUB_STEP_SUMMARY"
           fi
+      - name: Recuperar la còpia de ZonaOK anterior als tres marcadors
+        uses: actions/checkout@v5
+        with:
+          ref: 37b00de6a523f1826f70a40347b363aa864aff43
+          path: .replay-hc
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /zonaok-tots-partits.json
+            /zonaok-tots-resultats-7dies.json
+      - name: Provar la captura real contra les dades anteriors i actuals
+        run: |
+          python3 - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          import datetime as dt, json
+          from pathlib import Path
+          from scripts.zonaok_mac_hc_capture import plan, stage
+          def read(p): return json.loads(Path(p).read_text(encoding="utf-8"))
+          payload = read("tests/fixtures/zonaok_mac_hc_real_20261216.json")
+          now = dt.datetime.fromisoformat(payload["capturedAt"].replace("Z","+00:00"))
+          old = read(".replay-hc/zonaok-tots-partits.json")
+          old_mirror = read(".replay-hc/zonaok-tots-resultats-7dies.json")
+          current = read("zonaok-tots-partits.json")
+          report = plan(payload, old, now)
+          updated, mirror, positions = stage(report, old, old_mirror, now.isoformat())
+          expected = [(3,7),(5,1),(2,7)]
+          assert sorted((c["homeScore"],c["awayScore"]) for c in report["changes"]) == sorted(expected), report
+          assert len(positions) == 3
+          assert [i for i,(before,after) in enumerate(zip(old["matches"],updated["matches"])) if before != after] == positions
+          assert len(old["matches"]) == len(updated["matches"])
+          assert mirror["rows"][:-3] == old_mirror["rows"]
+          assert len(mirror["rows"])-len(old_mirror["rows"]) == 3
+          live = plan(payload,current,now)
+          assert not live["changes"] and live["rejected"].get("already_scored_or_not_scheduled") == 3, live
+          assert not plan(payload,updated,now)["changes"]
+          print(f"3 finals identificats sense ID; {len(old['matches'])-3} altres partits intactes; 0 reescriptures sobre la versió actual.")
+          PY
