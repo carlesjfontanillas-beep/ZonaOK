@@ -9,6 +9,13 @@ import unicodedata
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+# Reuse the production Live matcher and its single shared equivalence catalogue.
+# Importing this module does not launch a browser or request FECAPA.
+from zonaok_fecapa_unificat import (
+    build_club_alias_table, club_alias_index, competition_compatible,
+    load_equivalence_catalog, load_standings_aliases, match_index, state_competition,
+)
+
 FIELDS = ("iso", "time", "competition", "home", "away")
 # Labels observed in the Mac capture and independently checked against the three
 # official FECAPA fixtures 163862, 163865 and 163866. Never infer a code or reuse
@@ -37,7 +44,7 @@ def key(row):
 
 
 def is_hc(row):
-    return str(row.get("matchId") or "").split(":")[0].upper() not in ("HE", "WS") and all(
+    return not state_competition(row.get("competition") or "") and str(row.get("matchId") or "").split(":")[0].upper() not in ("HE", "WS") and all(
         str(row.get(f) or "HC").upper() in ("HC", "FECAPA", "FCP") for f in ("sport", "federation")
     )
 
@@ -56,10 +63,14 @@ def plan(payload, catalog, now):
     if not isinstance(rows, list) or len(rows) > 3000:
         raise ValueError("Lot incorrecte")
     by_key, by_code, by_id = collections.defaultdict(list), collections.defaultdict(list), collections.defaultdict(list)
+    by_kickoff = collections.defaultdict(list)
+    live_alias_index = club_alias_index(build_club_alias_table(catalog, {}))
+    standings_aliases = load_standings_aliases(Path(__file__).resolve().parents[1] / "zonaok-classificacions.json")
     for i, t in enumerate(catalog["matches"]):
         if not is_hc(t):
             continue
         by_key[key(t)].append(i)
+        by_kickoff[(t.get("iso"), t.get("time"))].append(i)
         trusted = VERIFIED_CODES.get(norm(t.get("competition")), {})
         hcode = t.get("homeCode") or trusted.get(norm(t.get("home")))
         acode = t.get("awayCode") or trusted.get(norm(t.get("away")))
@@ -100,6 +111,17 @@ def plan(payload, catalog, now):
                 continue
         elif len(exact) == 1 and not ids and (not mid or not catalog["matches"][exact[0]].get("matchId")):
             i = exact[0]
+        elif not exact and not ids:
+            # Don't permit Live's different-time or different-category fallbacks.
+            # Score-only import: same date, time and compatible competition.
+            eligible = [n for n in by_kickoff[(r["iso"], r["time"])]
+                        if competition_compatible(key(catalog["matches"][n])[2], key(r)[2])]
+            at = match_index([catalog["matches"][n] for n in eligible], r, "directe",
+                             alias_index=live_alias_index, standing_aliases=standings_aliases)
+            if at is None:
+                rejected["unmatched_or_ambiguous"] += 1
+                continue
+            i = eligible[at]
         else:
             rejected["unmatched_or_ambiguous"] += 1
             continue
@@ -168,7 +190,16 @@ def self_test():
     assert not plan(p, {**c, "matches": [x, x]}, now)["changes"]
     assert not plan(p, {**c, "matches": [{**x, "homeScore": 2, "awayScore": 1}]}, now)["changes"]
     assert not plan({**p, "rows": [new, {**new, "awayScore": 1}]}, c, now)["changes"]
-    print("OK: 0–0 sense ID, històric, RFEP, directe, ambigüitat, conflictes i marcadors existents")
+    shared = load_equivalence_catalog()
+    assert shared.get("teamAliases") and shared.get("manualAliases"), "Catàleg Live absent"
+    # Real catalogue aliases, not a local hard-coded team map.
+    cx = {**x, "home": "CP SANT CELONI B", "away": "FC BARCELONA"}
+    rx = {**new, "home": "CPSCB", "away": "FCB"}
+    assert len(plan({**p, "rows": [rx]}, {**c, "matches": [cx]}, now)["changes"]) == 1
+    assert not plan({**p, "rows": [rx]}, {**c, "matches": [cx, cx]}, now)["changes"]
+    assert not plan({**p, "rows": [{**rx, "time": "09:05"}]}, {**c, "matches": [cx]}, now)["changes"]
+    assert not plan({**p, "rows": [{**rx, "competition": "OK LIGA"}]}, {**c, "matches": [{**cx, "competition": "OK LIGA"}]}, now)["changes"]
+    print(f"Motor Live compartit: {len(shared['teamAliases'])} equivalències oficials de grup i {len(shared['manualAliases'])} entrades revisades; controls de duplicats, horari i RFEP correctes.")
 
 
 if __name__ == "__main__":
