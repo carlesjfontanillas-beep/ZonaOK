@@ -745,7 +745,7 @@ function keeperTeamFields(season){
  return [
   ['GC equip / partit',decimal(season.avgGC)],['Partits d’equip amb resultat',season.n||null],['GF / partit',decimal(season.avgGF)],
   ['GC equip',season.gc],['GF equip',season.gf],['Diferència',season.diff],
-  ['Victòries equip',season.wins],['Empats equip',season.draws],['Derrotes equip',season.losses],
+  ['Derrotes equip',season.losses],['Victòries equip',season.wins],['Empats equip',season.draws],
   ['Porteria a zero equip',season.clean,true]
  ];
 }
