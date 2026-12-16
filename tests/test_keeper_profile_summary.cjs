@@ -27,3 +27,24 @@ test('partial goals remain visible and complete zero remains a real zero',()=>{
   assert.deepEqual(run({goals:0,matches:1,complete:1},[0]),['0/0','0,00','0,00']);
 });
 test('keeper summary no longer renders confirmed participation',()=>assert.doesNotMatch(read('function keeperBlock(', 'const keeperRankHelp='),/Participació confirmada/));
+test('team season includes matches without the keeper but not other teams, groups or live matches',()=>{
+ const context={};vm.runInNewContext(read('function teamScore(', 'function playerTeamGoalLabel(')+'; this.season=keeperTeamSeason;',context);
+ const base={leagueId:'4789',competition:'Aleví OR 3',iso:'2026-10-10',status:'FINAL',homeScore:3,awayScore:1,home:'Barça',away:'Rival'};
+ const members=[{leagueId:'4789',teamFilterId:'11173',teamName:'BARÇA',groupName:'ALEVÍ OR 3'}];
+ const fixtures=[
+  {...base,matchId:'1'},{...base,matchId:'1'},{...base,matchId:'2',home:'Rival',away:'BARÇA',homeScore:0,awayScore:7},
+  {...base,matchId:'3',competition:'Aleví OR 4'},{...base,matchId:'4',status:'En joc'},
+  {...base,matchId:'5',competition:'Amistós'},{...base,matchId:'7',home:'Barça B'},
+  {...base,matchId:'8',homeTeamId:'11174'}, {...base,matchId:'9',status:'Ajornat',homeScore:0,awayScore:0},
+  {...base,matchId:'10',status:'',scoreSource:'Agenda',scoreUpdatedAt:'2026-10-10T12:00:00Z'},
+ ];
+ const x=context.season('HC',members,fixtures,'2026-12-16');
+ assert.deepEqual([x.n,x.gf,x.gc,x.diff,x.clean],[3,13,2,11,1]);
+});
+test('HE and WS season use scoped team IDs without requiring an acta',()=>{
+ const context={};vm.runInNewContext(read('function teamScore(', 'function playerTeamGoalLabel(')+'; this.season=keeperTeamSeason;',context);
+ for(const scope of ['HE','WS']){
+  const x=context.season(scope,[{leagueId:'11',teamId:'12',teamName:'Nom curt'}],[{leagueId:scope+':11',iso:'2026-10-10',status:'FINAL',matchId:'9',homeTeamId:scope+':12',home:'Nom oficial',away:'Rival',homeScore:4,awayScore:0}],'2026-12-16');
+  assert.deepEqual([x.n,x.gf,x.gc],[1,4,0]);
+ }
+});

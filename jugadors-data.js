@@ -10,7 +10,7 @@ function read(){if(preview)return demo.read();try{const v=JSON.parse(localStorag
 function write(v){if(preview)return demo.write(v);localStorage.setItem(KEY,JSON.stringify(v));window.dispatchEvent(new Event('zonaok:jugadors-preferences'))}
 function fav(pid,on){const s=read();s.favorites=on?[...new Set([...s.favorites,pid])]:s.favorites.filter(x=>x!==pid);write(s)}
 function assign(team,pid){const s=read();if(pid){s.teamPlayers[team]=pid;s.favorites=[...new Set([...s.favorites,pid])]}else delete s.teamPlayers[team];write(s);if(!preview)window.dispatchEvent(new CustomEvent('zonaok:jugador-equip',{detail:{teamId:team,playerId:pid,name:players.find(p=>p.playerId===pid)?.name||''}}))}
-let membershipIndex=new Map(),appearanceIndex=new Map();const list=pid=>membershipIndex.get(pid)||[],matchesFor=pid=>appearanceIndex.get(pid)||[];
+let membershipIndex=new Map(),appearanceIndex=new Map();let seasonFixtures=[];const list=pid=>membershipIndex.get(pid)||[],matchesFor=pid=>appearanceIndex.get(pid)||[];
 function teamMatches(m,teamId){return demo.teamMatches(m,teamId)}
 function officialUrl(v,league,match){try{const u=new URL(v);return u.origin==='https://www.hoqueipatins.fecapa.cat'&&u.searchParams.get('liga')===league&&(!match||u.searchParams.get('partido')===match)?u.href:''}catch{return ''}}
 function ingest(master,catalog,birthYears={}){
@@ -91,9 +91,9 @@ function ingest(master,catalog,birthYears={}){
  }
  // Derive position only when the appearances in that exact membership agree.
  for(const m of ms.values()){if(m.position)continue;const positions=positionsByMember.get(m.playerId+'|'+m.leagueId+'|'+m.teamFilterId)||new Set();if(positions.size===1)m.position=[...positions][0]}
- const memberIds=new Set([...ms.values()].map(m=>m.playerId));players.splice(0,players.length,...[...pmap.values()].filter(p=>memberIds.has(p.playerId)));memberships.splice(0,memberships.length,...ms.values());membershipIndex=new Map();for(const m of memberships){if(!membershipIndex.has(m.playerId))membershipIndex.set(m.playerId,[]);membershipIndex.get(m.playerId).push(m)}appearances.length=0;appearanceIndex=new Map();for(const a of as.values()){appearances.push(a);if(!appearanceIndex.has(a.playerId))appearanceIndex.set(a.playerId,[]);appearanceIndex.get(a.playerId).push(a)}loaded=true;window.dispatchEvent(new Event('zonaok:jugadors-loaded'));return {players:players.length,memberships:memberships.length,appearances:appearances.length,coverageVerified:master.coverageVerified===true};
+ const memberIds=new Set([...ms.values()].map(m=>m.playerId));players.splice(0,players.length,...[...pmap.values()].filter(p=>memberIds.has(p.playerId)));memberships.splice(0,memberships.length,...ms.values());membershipIndex=new Map();for(const m of memberships){if(!membershipIndex.has(m.playerId))membershipIndex.set(m.playerId,[]);membershipIndex.get(m.playerId).push(m)}appearances.length=0;appearanceIndex=new Map();for(const a of as.values()){appearances.push(a);if(!appearanceIndex.has(a.playerId))appearanceIndex.set(a.playerId,[]);appearanceIndex.get(a.playerId).push(a)}seasonFixtures=Array.isArray(catalog?.matches)?catalog.matches:(Array.isArray(catalog?.rows)?catalog.rows:[]);loaded=true;window.dispatchEvent(new Event('zonaok:jugadors-loaded'));return {players:players.length,memberships:memberships.length,appearances:appearances.length,coverageVerified:master.coverageVerified===true};
 }
-const api=preview?{...demo,preview:true,get loaded(){return true}}:{players,memberships,appearances,norm,read,write,fav,assign,list,matchesFor,teamMatches,ingest,preview:false,get loaded(){return loaded}};
+const api=preview?{...demo,preview:true,get loaded(){return true}}:{players,memberships,appearances,norm,read,write,fav,assign,list,matchesFor,teamMatches,ingest,get seasonFixtures(){return seasonFixtures},preview:false,get loaded(){return loaded}};
 window.ZonaOKJugadors=api;
 function mount(){
  const host=document.getElementById('jp-data-status');if(!host)return;
