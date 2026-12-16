@@ -1,14 +1,15 @@
 {
-  "schema": "zonaok-mac-hc-v1",
-  "source": "FECAPA:Marcador FCP",
-  "capturedAt": "2026-12-16T09:38:43.751Z",
+  "schema": "zonaok-fcp-marker-preview-v1",
+  "source": "https://www.hoqueipatins.fecapa.cat/",
+  "capturedAt": "2026-12-16T09:50:45.736Z",
   "rows": [
     {
-      "iso": "2026-12-15",
-      "time": "21:40",
       "competition": "LCV MÀSTER 50",
-      "home": "HCSENTMENAT",
-      "away": "GEIEG",
+      "day": 15,
+      "month": 12,
+      "time": "21:40",
+      "homeCode": "HCSENTMENAT",
+      "awayCode": "GEIEG",
       "homeScore": 3,
       "awayScore": 7,
       "status": "FINAL"
