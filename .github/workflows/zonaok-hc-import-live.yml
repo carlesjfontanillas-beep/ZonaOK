@@ -1,132 +1,39 @@
 name: "ZonaOK - HC Import Live"
-run-name: "ZonaOK - HC Import Live · ${{ (github.event_name == 'schedule' || github.event_name == 'push') && 'tick' || inputs.mode || 'test' }}"
+run-name: "ZonaOK - HC Import Live · prova WebKit sense publicar"
 on:
-  schedule:
-    - cron: '3,8,13,18,23,28,33,38,43,48,53,58 * * * *'
-    - cron: '27 * * * *'
   push:
-    branches: [main]
-    paths:
-      - '.github/workflows/zonaok-hc-import-live.yml'
-      - 'scripts/zonaok_hc_import_live.py'
-      - 'tests/test_hc_import_live.py'
-  workflow_dispatch:
-    inputs:
-      mode:
-        type: choice
-        options: [test, tick, plan]
-        default: tick
-      publish:
-        type: boolean
-        default: true
-      match_cycle_only:
-        description: Aplicar la finestra del cicle de partits
-        type: boolean
-        default: false
+    branches: [diag/hc-live-webkit-20261216]
+    paths: ['.github/workflows/zonaok-hc-import-live.yml']
 permissions:
-  contents: write
-  actions: write
-  id-token: write
-# Directe HC no pot quedar en cua darrere una recuperació llarga d'actes.
-# Les publicacions utilitzen fusió/reintents sobre l'últim main.
-concurrency:
-  group: zonaok-hc-live-serial
-  cancel-in-progress: false
-  queue: max
+  contents: read
 jobs:
   importar:
+    if: github.ref == 'refs/heads/diag/hc-live-webkit-20261216'
     runs-on: ubuntu-latest
     timeout-minutes: 9
     env:
-      MODE: ${{ (github.event_name == 'schedule' || github.event_name == 'push') && 'tick' || inputs.mode || 'test' }}
-      PUBLISH: ${{ github.event_name == 'push' || github.event_name == 'schedule' || inputs.publish }}
       PYTHONPATH: scripts
       ZONAOK_BROWSER: webkit
-      ZONAOK_URGENT_LIVE: ${{ (github.event_name == 'schedule' || github.event_name == 'push' || inputs.match_cycle_only || inputs.mode == 'tick') && '1' || '0' }}
-      ZONAOK_HOURLY_RECOVERY: ${{ (github.event.schedule == '27 * * * *' || github.event_name == 'push') && '1' || '0' }}
-      GH_TOKEN: ${{ github.token }}
+      ZONAOK_URGENT_LIVE: '1'
+      ZONAOK_HOURLY_RECOVERY: '0'
     steps:
-      - name: Marcar l’inici del bloc d’importació
-        run: echo "IMPORT_DEADLINE=$(( $(date +%s) + 540 ))" >> "$GITHUB_ENV"
       - uses: actions/checkout@v5
         with:
-          ref: main
-          fetch-depth: 1
+          persist-credentials: false
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - name: Revalidar la finestra HC
-        id: window
-        env:
-          MATCH_CYCLE_ONLY: ${{ github.event_name == 'schedule' || github.event_name == 'push' || inputs.match_cycle_only || false }}
-        run: |
-          if [[ "$ZONAOK_HOURLY_RECOVERY" == 1 ]]; then
-            export ZONAOK_URGENT_LIVE=0
-            echo "ZONAOK_URGENT_LIVE=0" >> "$GITHUB_ENV"
-            python - <<'PY'
-          import json,os
-          from datetime import datetime,timezone
-          from zonaok_fecapa_unificat import base_calendar_targets
-          rows=json.load(open('zonaok-tots-partits.json'))['matches']
-          standings=json.load(open('zonaok-classificacions.json'))
-          missing=base_calendar_targets(rows,datetime.now(timezone.utc),standings,days=1,all_categories=True,include_scored_identity=True)
-          print("HC recuperació horària:",sum(map(len,missing.values())))
-          with open(os.environ['GITHUB_OUTPUT'],'a') as f:print('run='+str(bool(missing)).lower(),file=f)
-          PY
-          elif [[ "$MATCH_CYCLE_ONLY" == true ]]; then
-            args=(window --sport hc --capture-only)
-            if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then args+=(--scheduled-fallback); fi
-            python scripts/zonaok_match_cycle.py "${args[@]}"
-          else
-            echo 'run=true' >> "$GITHUB_OUTPUT"
-          fi
-      - name: Validar importador independent després de canvi de codi
-        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && !inputs.match_cycle_only)
-        run: |
-          python -m py_compile scripts/zonaok_hc_import_live.py
-          python -m unittest discover -s tests -p test_hc_import_live.py -v
-          python -m unittest discover -s tests -p test_standings_blocks.py -v
-          python -m unittest discover -s tests -p test_fecapa_unificat.py -v
-          python -m unittest discover -s tests -p test_push_direct.py -v
-      - name: Preparar dependències Python del lector
-        if: steps.window.outputs.run == 'true' && env.MODE != 'plan'
-        id: playwright-version
+      - name: Preparar WebKit com a HC Import Live
         run: |
           python -m pip install 'playwright>=1.55,<2' 'jsonschema>=4.23,<5'
-          echo "version=$(python -m pip show playwright | awk '/^Version:/{print $2}')" >> "$GITHUB_OUTPUT"
-          echo "platform=$( . /etc/os-release; echo "$ID-$VERSION_ID" )" >> "$GITHUB_OUTPUT"
-      - name: Recuperar navegadors Playwright de la memòria cau
-        if: steps.window.outputs.run == 'true' && env.MODE != 'plan'
-        uses: actions/cache@v4
-        continue-on-error: true
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ runner.arch }}-${{ steps.playwright-version.outputs.platform }}-${{ steps.playwright-version.outputs.version }}-webkit-chromium-v1
-      - name: Preparar els lectors FECAPA una vegada per bloc
-        if: steps.window.outputs.run == 'true' && env.MODE != 'plan'
-        run: |
-          # Use cached binaries only after an actual offline launch succeeds.
-          if ! timeout 30s python scripts/zonaok_browser_smoke.py webkit chromium; then
-            echo "Browser preflight requires installation; using safe fallback."
-            python -m playwright install --with-deps webkit chromium
-            timeout 30s python scripts/zonaok_browser_smoke.py webkit chromium
-          fi
-      - name: Importar HC directament, validar i publicar
-        if: steps.window.outputs.run == 'true'
-        run: |
-          args=()
-          if [ "$PUBLISH" = true ]; then args+=(--publish); fi
-          budget=$(( IMPORT_DEADLINE - $(date +%s) - 25 ))
-          if (( budget < 85 )); then
-            echo "::error::Falta temps per fer una captura HC abans del límit del bloc."
-            exit 1
-          fi
-          python scripts/zonaok_hc_import_live.py --mode "$MODE" --budget-seconds "$budget" "${args[@]}"
+          python -m playwright install --with-deps webkit
+          timeout 30s python scripts/zonaok_browser_smoke.py webkit
+      - name: Llegir la portada En directe i validar (sense publicar)
+        run: python scripts/zonaok_hc_import_live.py --mode test --budget-seconds 220
       - name: Desar diagnòstic independent
-        if: always() && steps.window.outputs.run == 'true'
+        if: always()
         uses: actions/upload-artifact@v6
         with:
           name: zonaok-hc-import-live-report
           path: hc-import-live-report.json
           if-no-files-found: warn
-          retention-days: 14
