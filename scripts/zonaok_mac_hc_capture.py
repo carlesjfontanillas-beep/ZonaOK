@@ -1,6 +1,7 @@
 """Plan HC score updates from a Mac file. Never contacts a federation or writes production."""
 import argparse
 import collections
+import copy
 import datetime as dt
 import json
 import re
@@ -100,6 +101,33 @@ def plan(payload, catalog, now):
     return {"received": len(rows), "changes": changes, "rejected": dict(rejected), "published": False}
 
 
+def stage(report, catalog, mirror, stamp):
+    """Build two candidate documents; do not write to the checkout or publish."""
+    if mirror.get("schema") != "zonaok-all-v1" or mirror.get("kind") != "resultats-7dies" or not isinstance(mirror.get("rows"), list):
+        raise ValueError("Fitxer de resultats públics incorrecte")
+    main, recent = copy.deepcopy(catalog), copy.deepcopy(mirror)
+    seen = {key(r) for r in recent["rows"]}
+    ids = {str(r["matchId"]) for r in recent["rows"] if r.get("matchId")}
+    staged = []
+    for c in report["changes"]:
+        t = main["matches"][c["index"]]
+        mid = str(t.get("matchId") or "")
+        if key(t) in seen or (mid and mid in ids):
+            continue  # never overwrite or duplicate the mirror
+        assert t.get("homeScore") is None and t.get("awayScore") is None
+        t.update(homeScore=c["homeScore"], awayScore=c["awayScore"], status="FINAL",
+                 scoreSource="FECAPA:Marcador FCP (Drecera Mac)", scoreUpdatedAt=stamp, finalDetectedAt=stamp)
+        recent["rows"].append(copy.deepcopy(t))
+        seen.add(key(t))
+        if mid:
+            ids.add(mid)
+        staged.append(c["index"])
+    if staged:
+        main["updatedAt"] = stamp
+        recent["publishedAt"] = stamp
+    return main, recent, staged
+
+
 def self_test():
     now = dt.datetime(2026, 12, 16, 10, tzinfo=dt.timezone.utc)
     x = dict(iso="2026-12-16", time="09:00", competition="ALEVÍ OR 1", home="A Club", away="B Club")
@@ -109,6 +137,13 @@ def self_test():
     c = dict(schema="zonaok-partits-total-v1", matches=[x])
     assert len(plan(p, c, now)["changes"]) == 1
     assert x.get("homeScore") is None
+    mirror = dict(schema="zonaok-all-v1", kind="resultats-7dies", rows=[{**x, "iso": "2026-12-12", "homeScore": 4, "awayScore": 1}])
+    report = plan(p, c, now)
+    m2, r2, changed = stage(report, c, mirror, now.isoformat())
+    assert changed == [0] and m2["matches"][0]["homeScore"] == 0
+    assert r2["rows"][:-1] == mirror["rows"] and r2["rows"][-1] == m2["matches"][0]
+    assert not stage(report, c, r2, now.isoformat())[2]
+    assert not plan(p, m2, now)["changes"]
     original = dict(schema="zonaok-fcp-marker-preview-v1", source="https://www.hoqueipatins.fecapa.cat/",
                     capturedAt=now.isoformat(), rows=[{**new, "day": 16, "month": 12, "homeCode": "AC", "awayCode": "BC"}])
     assert not plan(original, c, now)["changes"]
@@ -124,11 +159,27 @@ if __name__ == "__main__":
     cli.add_argument("--self-test", action="store_true")
     cli.add_argument("--input", type=Path)
     cli.add_argument("--catalog", type=Path, default=Path("zonaok-tots-partits.json"))
+    cli.add_argument("--mirror", type=Path, default=Path("zonaok-tots-resultats-7dies.json"))
+    cli.add_argument("--stage-dir", type=Path)
     args = cli.parse_args()
     if args.self_test:
         self_test()
     else:
         if not args.input or args.input.stat().st_size > 2_000_000:
             cli.error("Cal un fitxer de captura (màxim 2 MB)")
-        report = plan(json.loads(args.input.read_text()), json.loads(args.catalog.read_text()), dt.datetime.now(dt.timezone.utc))
+        now = dt.datetime.now(dt.timezone.utc)
+        catalog = json.loads(args.catalog.read_text())
+        report = plan(json.loads(args.input.read_text()), catalog, now)
+        if args.stage_dir:
+            main, mirror, changed = stage(report, catalog, json.loads(args.mirror.read_text()), now.isoformat())
+            report["staged"] = len(changed)
+            if changed:
+                root = args.stage_dir.resolve()
+                files = ("zonaok-tots-partits.json", "zonaok-tots-resultats-7dies.json")
+                if any((root / n).resolve() in (args.catalog.resolve(), args.mirror.resolve()) for n in files):
+                    cli.error("La carpeta de prova no pot ser la de les dades d’entrada")
+                root.mkdir(parents=True, exist_ok=True)
+                for name, value in zip(files, (main, mirror)):
+                    with (root / name).open("x", encoding="utf-8") as fh:
+                        fh.write(json.dumps(value, ensure_ascii=False, indent=2) + "\n")
         print(json.dumps(report, ensure_ascii=False, indent=2))
