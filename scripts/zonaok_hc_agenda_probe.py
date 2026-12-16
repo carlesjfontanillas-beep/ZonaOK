@@ -7,12 +7,13 @@ from collections import Counter
 from urllib.parse import urlparse
 from playwright.async_api import async_playwright
 from zonaok_fecapa_unificat import AGENDA_URL, CANONICAL, chromium_context, load_unified
-from zonaok_agenda_dates_review import capture
+from zonaok_agenda_dates_review import capture, is_agenda_packet
 
 
 async def run():
     report={}
     resources=Counter()
+    agenda_transport=[]
     errors=Counter()
     dom=[]
     runtime=Counter()
@@ -48,7 +49,10 @@ async def run():
 
             def response(res):
                 host=urlparse(res.url).hostname or ''
-                if host.endswith(('.fecapa.cat','.sidgad.es','.sidgad.cloud')):
+                if is_agenda_packet(res):
+                    # Observe the site’s own request for diagnostics; never read its body.
+                    agenda_transport.append((res.status,urlparse(res.url).path))
+                if host.endswith(('.fecapa.cat','.sidgad.es','.sidgad.cloud','.sidgad.com')):
                     path=urlparse(res.url).path
                     if res.status>=400 or res.request.resource_type in ('document','script','fetch','xhr'):
                         clean_path=re.sub(r'[0-9A-Za-z._-]{28,}','[redacted]',path)[:120]
@@ -61,7 +65,9 @@ async def run():
             page.on('requestfailed',failed)
         context.on('page',observe)
         try:
-            rows=await capture(context,report,load_unified(CANONICAL)['matches'])
+            rows=await capture(context,report,load_unified(CANONICAL)['matches'],prefer_json=False)
+            if any(status in (401,403,429) for status,_ in agenda_transport):
+                raise RuntimeError('FECAPA ha denegat o limitat el recurs de l’agenda')
             if report.get('agendaFormat')!='cards':
                 raise RuntimeError('No s’ha validat el format nou a les dues vistes')
             print(f'Fitxes vàlides al DOM de FECAPA: {len(rows)}',flush=True)
@@ -69,7 +75,7 @@ async def run():
             print(json.dumps({'coverage':report,
                               'responses':[[*k,count] for k,count in resources.items()],
                               'failedRequests':[[*k,count] for k,count in errors.items()],
-                              'domSamples':dom,'pageErrors':dict(runtime)},
+                              'agendaTransport':agenda_transport,'domSamples':dom,'pageErrors':dict(runtime)},
                              ensure_ascii=False),flush=True)
             for task in polling:
                 task.cancel()
