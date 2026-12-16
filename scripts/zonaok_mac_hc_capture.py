@@ -10,6 +10,16 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 FIELDS = ("iso", "time", "competition", "home", "away")
+# Labels observed in the Mac capture and independently checked against the three
+# official FECAPA fixtures 163862, 163865 and 163866. Never infer a code or reuse
+# it in another competition. Canonical matching below must still be unique.
+VERIFIED_CODES = {
+    "LCV MASTER 50": {
+        "HCSENTMENAT": "HCS", "GEIEG": "GEG",
+        "CLUB HOQUEI PREMIA A": "HPMA", "UNIO ESPORTIVA LA GARRIGA 50": "UELG",
+        "UEH VETERANS 50": "UEH5", "CLUB HOQUEI LES FRANQUESES": "CHLF",
+    }
+}
 
 
 def norm(value):
@@ -46,8 +56,11 @@ def plan(payload, catalog, now):
         if not is_hc(t):
             continue
         by_key[key(t)].append(i)
-        if norm(t.get("homeCode")) and norm(t.get("awayCode")):
-            by_code[key({**t, "home": t["homeCode"], "away": t["awayCode"]})].append(i)
+        trusted = VERIFIED_CODES.get(norm(t.get("competition")), {})
+        hcode = t.get("homeCode") or trusted.get(norm(t.get("home")))
+        acode = t.get("awayCode") or trusted.get(norm(t.get("away")))
+        if norm(hcode) and norm(acode):
+            by_code[key({**t, "home": hcode, "away": acode})].append(i)
         mid = str(t.get("matchId") or "")
         if mid.isdecimal():
             by_id[mid].append(i)
