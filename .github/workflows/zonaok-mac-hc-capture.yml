@@ -1,0 +1,28 @@
+name: "ZonaOK - Prova fitxer HC de la drecera"
+on:
+  push:
+    branches: [prova/drecera-hc-captura]
+    paths:
+      - '.github/workflows/zonaok-mac-hc-capture.yml'
+      - 'scripts/zonaok_mac_hc_capture.py'
+      - 'imports/mac-hc/capture.json'
+permissions:
+  contents: read
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Provar el lector sense contactar FECAPA
+        run: python3 scripts/zonaok_mac_hc_capture.py --self-test
+      - name: Llegir el fitxer que ha enviat el Mac (sense publicar)
+        run: |
+          if [ -f imports/mac-hc/capture.json ]; then
+            python3 scripts/zonaok_mac_hc_capture.py --input imports/mac-hc/capture.json > report-mac-hc.json
+            cat report-mac-hc.json >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Encara no ha arribat cap fitxer del Mac." >> "$GITHUB_STEP_SUMMARY"
+          fi
