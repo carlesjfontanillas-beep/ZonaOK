@@ -1,5 +1,8 @@
 name: "ZonaOK - Publicar fitxer local HC"
 on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/zonaok-mac-hc-publish.yml']
   workflow_run:
     workflows: ["ZonaOK - Prova fitxer HC de la drecera"]
     types: [completed]
