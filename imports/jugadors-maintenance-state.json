@@ -229,7 +229,7 @@
       "checkedAt": "2026-11-27T05:41:08.660329+00:00"
     }
   },
-  "blockCursor": 0,
+  "blockCursor": 1,
   "matches": {
     "4782|151057": {
       "status": "pending",
@@ -34381,10 +34381,8 @@
     "4784|151810": {
       "status": "pending",
       "fingerprint": "[4,4,\"\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151810\"]",
-      "checkedAt": "2026-12-14T04:17:44.605120+00:00",
+      "checkedAt": "2026-12-16T01:07:01.953544+00:00",
       "statsAttemptRevision": 4,
-      "partial": true,
-      "incompleteReason": "incomplete_or_changed_roster",
       "details": {
         "source": "FECAPA",
         "teamStats": {
@@ -34452,7 +34450,9 @@
           "home": 0,
           "away": 0
         }
-      }
+      },
+      "partial": true,
+      "incompleteReason": "summary_empty"
     },
     "4784|151830": {
       "status": "verified",
@@ -79874,7 +79874,7 @@
     "4782|150937": {
       "status": "pending",
       "fingerprint": "[2,9,\"\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4782&vista=calendar&partido=150937\"]",
-      "checkedAt": "2026-12-14T04:18:14.810967+00:00",
+      "checkedAt": "2026-12-16T01:09:01.121939+00:00",
       "statsAttemptRevision": 4,
       "details": {
         "source": "FECAPA",
@@ -79945,7 +79945,7 @@
         }
       },
       "partial": true,
-      "incompleteReason": "incomplete_or_changed_roster"
+      "incompleteReason": "summary_empty"
     },
     "4781|154202": {
       "status": "verified",
@@ -166173,10 +166173,8 @@
     "4784|151823": {
       "status": "pending",
       "fingerprint": "[2,4,\"\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151823\"]",
-      "checkedAt": "2026-12-14T04:17:59.603828+00:00",
+      "checkedAt": "2026-12-16T01:08:22.424203+00:00",
       "statsAttemptRevision": 4,
-      "partial": true,
-      "incompleteReason": "incomplete_or_changed_roster",
       "details": {
         "source": "FECAPA",
         "teamStats": {
@@ -166247,7 +166245,9 @@
           "home": 0,
           "away": 0
         }
-      }
+      },
+      "partial": true,
+      "incompleteReason": "summary_empty"
     },
     "4786|151877": {
       "status": "verified",
@@ -180220,10 +180220,8 @@
     "4784|151826": {
       "status": "pending",
       "fingerprint": "[2,2,\"\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151826\"]",
-      "checkedAt": "2026-12-14T04:17:51.864812+00:00",
+      "checkedAt": "2026-12-16T01:07:42.628930+00:00",
       "statsAttemptRevision": 4,
-      "partial": true,
-      "incompleteReason": "incomplete_or_changed_roster",
       "details": {
         "source": "FECAPA",
         "teamStats": {
@@ -180294,7 +180292,9 @@
           "home": 0,
           "away": 0
         }
-      }
+      },
+      "partial": true,
+      "incompleteReason": "summary_empty"
     },
     "4786|151880": {
       "status": "verified",
@@ -221417,7 +221417,7 @@
     "4784|151829": {
       "status": "pending",
       "fingerprint": "[5,1,\"\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151829\"]",
-      "checkedAt": "2026-12-14T04:18:21.544080+00:00",
+      "checkedAt": "2026-12-16T01:09:06.116054+00:00",
       "statsAttemptRevision": 4,
       "details": {
         "source": "FECAPA",
@@ -221487,7 +221487,7 @@
         }
       },
       "partial": true,
-      "incompleteReason": "incomplete_or_changed_roster"
+      "incompleteReason": "timeout"
     },
     "4785|150300": {
       "status": "verified",
@@ -434977,7 +434977,7 @@
     "4779|148204": {
       "status": "pending",
       "fingerprint": "[1,10,\"final\",\"pending\",\"https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&partido=148204\"]",
-      "checkedAt": "2026-12-14T04:18:06.979897+00:00",
+      "checkedAt": "2026-12-16T01:08:41.757364+00:00",
       "statsAttemptRevision": 4,
       "details": {
         "source": "FECAPA",
@@ -435044,7 +435044,7 @@
         }
       },
       "partial": true,
-      "incompleteReason": "incomplete_or_changed_roster"
+      "incompleteReason": "summary_empty"
     },
     "4779|148383": {
       "status": "verified",
