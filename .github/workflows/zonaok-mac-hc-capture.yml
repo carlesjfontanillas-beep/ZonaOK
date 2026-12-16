@@ -39,6 +39,7 @@ jobs:
             /zonaok-tots-resultats-7dies.json
       - name: Provar la captura real contra les dades anteriors i actuals
         run: |
+          set -o pipefail
           python3 - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
           import datetime as dt, json
           from pathlib import Path
