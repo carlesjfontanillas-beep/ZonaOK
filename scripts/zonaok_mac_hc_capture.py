@@ -11,10 +11,16 @@ from zoneinfo import ZoneInfo
 
 # Reuse the production Live matcher and its single shared equivalence catalogue.
 # Importing this module does not launch a browser or request FECAPA.
-from zonaok_fecapa_unificat import (
-    build_club_alias_table, club_alias_index, competition_compatible,
-    load_equivalence_catalog, load_standings_aliases, match_index, state_competition,
-)
+from importlib import import_module
+
+live = import_module(f"{__package__ + '.' if __package__ else ''}zonaok_fecapa_unificat")
+build_club_alias_table = live.build_club_alias_table
+club_alias_index = live.club_alias_index
+competition_compatible = live.competition_compatible
+load_equivalence_catalog = live.load_equivalence_catalog
+load_standings_aliases = live.load_standings_aliases
+match_index = live.match_index
+state_competition = live.state_competition
 
 FIELDS = ("iso", "time", "competition", "home", "away")
 # Labels observed in the Mac capture and independently checked against the three
