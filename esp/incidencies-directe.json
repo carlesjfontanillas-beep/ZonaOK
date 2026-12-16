@@ -1,6 +1,6 @@
 {
   "source": "RFEP",
-  "capturedAt": "2026-12-16T20:02:55.000Z",
+  "capturedAt": "2026-12-16T20:33:00.000Z",
   "rows": [
     {
       "leagueId": "3569",
@@ -16064,11 +16064,11 @@
         "competition": "OK LIGA MASCULINA",
         "home": "PONS LLEIDA",
         "away": "CH CALDES RECAM LÀSER",
-        "homeScore": 1,
+        "homeScore": 4,
         "awayScore": 1,
         "leagueId": "3568",
         "matchId": "34490",
-        "status": "PRIMERA PART",
+        "status": "SEGONA PART",
         "homeTeamId": "3747",
         "awayTeamId": "3680",
         "homeLogo": "/rfep/images/logos_clubes/lleida.png",
@@ -16082,11 +16082,144 @@
         "scheduleConfirmed": true,
         "scheduleIssue": null,
         "videoUrl": "https://www.okliga.tv/player/2274",
-        "capturedAt": "2026-12-16T20:02:55.000Z",
-        "scoreUpdatedAt": "2026-12-16T20:02:55.000Z",
+        "capturedAt": "2026-12-16T20:33:00.000Z",
+        "scoreUpdatedAt": "2026-12-16T20:33:00.000Z",
         "internalId": "rfep:2026/2027:3568:e64a43490944f5cb53869e51b8abd504398a47c490f2dfd5efc011a2ffc2d5b4"
       },
       "incidents": [
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "19:48",
+          "team": "CH CALDES RECAM LÀSER",
+          "player": "",
+          "score": "",
+          "description": "FALTA CH CALDES RECAM LÀSER",
+          "details": [
+            "4",
+            "FALTA CH CALDES RECAM LÀSER"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "b3ebe278184ccca0c9eaf0e8ec6a1b94026d1c2746b7dc18e62229cce8b74e9a"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "20:05",
+          "team": "PONS LLEIDA",
+          "player": "#55 MONCUSÍ LÁZARO, SEBASTIÀ",
+          "score": "4-1",
+          "description": "GOL PONS LLEIDA",
+          "details": [
+            "4 - 1",
+            "GOL PONS LLEIDA",
+            "#55 MONCUSÍ LÁZARO, SEBASTIÀ"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "3129bb2ae812ebd4ee8ed80b60c2a36d2ba4a910c77757de83c9265765388639"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "22:42",
+          "team": "CH CALDES RECAM LÀSER",
+          "player": "",
+          "score": "",
+          "description": "FALTA CH CALDES RECAM LÀSER",
+          "details": [
+            "3",
+            "FALTA CH CALDES RECAM LÀSER"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "4de0e5a86e35f1eddf828ef9f5968ca94b304b1e81b1ceb1dd399bbe8711767b"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "04:05",
+          "team": "PONS LLEIDA",
+          "player": "",
+          "score": "",
+          "description": "FALTA PONS LLEIDA",
+          "details": [
+            "5",
+            "FALTA PONS LLEIDA"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "201c7ea33685dcad9cae9b3668a0103cb7ef940311b33aa0601d5c7e1e8f59af"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "04:12",
+          "team": "PONS LLEIDA",
+          "player": "",
+          "score": "",
+          "description": "FALTA PONS LLEIDA",
+          "details": [
+            "4",
+            "FALTA PONS LLEIDA"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "63721bd7458a140b4cf704804947647d97cb7ec6b8f85d7039af294af5edce86"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "04:40",
+          "team": "CH CALDES RECAM LÀSER",
+          "player": "",
+          "score": "",
+          "description": "TIEMPO MUERTO",
+          "details": [
+            "TIEMPO MUERTO",
+            "CH CALDES RECAM LÀSER"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "7060c24f98e9fc6734368f84d524814e6ed9c6b741a9dccf383f4cfed880ad3b"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "04:40",
+          "team": "PONS LLEIDA",
+          "player": "#55 MONCUSÍ LÁZARO, SEBASTIÀ",
+          "score": "3-1",
+          "description": "GOL PONS LLEIDA",
+          "details": [
+            "3 - 1",
+            "GOL PONS LLEIDA",
+            "#55 MONCUSÍ LÁZARO, SEBASTIÀ",
+            "Ast: #6 GIMENEZ FERNANDEZ,DARIO JAVIER"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "f835b468c22bb96807aae662caf78e63ddb4b969ab7013432db0dba32ddaf22c"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "04:52",
+          "team": "PONS LLEIDA",
+          "player": "#6 GIMENEZ FERNANDEZ, DARIO JAVIER",
+          "score": "2-1",
+          "description": "GOL PONS LLEIDA",
+          "details": [
+            "2 - 1",
+            "GOL PONS LLEIDA",
+            "#6 GIMENEZ FERNANDEZ, DARIO JAVIER",
+            "Ast: #55 MONCUSÍ LÁZARO,SEBASTIÀ"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "0dd5299326255ae7cc53462630314f7218455409b8b1f6785727080d87719d60"
+        },
         {
           "event": "card",
           "period": "P1",
@@ -16195,7 +16328,7 @@
           "ordinal": 1,
           "description": "FALTA PONS LLEIDA",
           "details": [
-            "4",
+            "3",
             "FALTA PONS LLEIDA"
           ],
           "observedAt": "2026-12-16T20:02:55.000Z",
@@ -16216,22 +16349,6 @@
           ],
           "observedAt": "2026-12-16T20:02:55.000Z",
           "eventId": "ecb5a2362342d19a52f8d87c9a7b4aa2ecb54ed24b40d88e7e168271c156e78a"
-        },
-        {
-          "event": "foul",
-          "period": "P1",
-          "matchClock": "14:47",
-          "team": "PONS LLEIDA",
-          "player": "",
-          "score": "",
-          "ordinal": 1,
-          "description": "FALTA PONS LLEIDA",
-          "details": [
-            "2",
-            "FALTA PONS LLEIDA"
-          ],
-          "observedAt": "2026-12-16T20:02:55.000Z",
-          "eventId": "dbdd182bbef8422fad66771107b41a569109e5f9e6590293c9fd3e346f4921f8"
         },
         {
           "event": "goal",
@@ -16267,20 +16384,22 @@
           "eventId": "42e68b3a79cf98f81fc632281a2fd31cbc139a7824a27a0ea9a16f242558ff2e"
         }
       ],
-      "capturedAt": "2026-12-16T20:02:55.000Z",
+      "capturedAt": "2026-12-16T20:33:00.000Z",
       "validated": true,
       "headerVerified": true,
       "teamFouls": {
-        "home": 4,
-        "away": 2
+        "home": 5,
+        "away": 4
       },
-      "teamFoulsObservedAt": "2026-12-16T20:02:55.000Z",
-      "homeScore": 1,
+      "teamFoulsObservedAt": "2026-12-16T20:33:00.000Z",
+      "homeScore": 4,
       "awayScore": 1,
       "matchStatus": "EN JOC",
       "startConfirmed": true,
-      "officialPeriod": 1,
-      "periodObservedAt": "2026-12-16T20:02:55.000Z"
+      "officialPeriod": 2,
+      "periodObservedAt": "2026-12-16T20:33:00.000Z",
+      "halfTimeConfirmed": true,
+      "secondPartStarted": true
     },
     {
       "leagueId": "3569",
@@ -16291,9 +16410,9 @@
         "home": "ORKLA BIGUES I RIELLS",
         "away": "GENERALI HC PALAU",
         "homeScore": 1,
-        "awayScore": 4,
+        "awayScore": 5,
         "matchId": "34667",
-        "status": "SEGONA PART",
+        "status": "FINAL",
         "homeTeamId": "3760",
         "awayTeamId": "3675",
         "venue": "POLIESPORTIU MUNICIPAL BIGUES I RIELLS",
@@ -16309,11 +16428,176 @@
         "awayLogo": "/rfep/images/logos_clubes/101_2.png",
         "scheduleIssue": null,
         "videoUrl": "https://www.okliga.tv/player/2430",
-        "capturedAt": "2026-12-16T20:02:55.000Z",
-        "scoreUpdatedAt": "2026-12-16T20:02:55.000Z",
+        "capturedAt": "2026-12-16T20:33:00.000Z",
+        "scoreUpdatedAt": "2026-12-16T20:33:00.000Z",
         "internalId": "rfep:2026/2027:3569:3f081c2d6b3c8f4c27087eee8a36d04215fea096a176a3fda5f78f5c8e704731"
       },
       "incidents": [
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "02:57",
+          "team": "GENERALI HC PALAU",
+          "player": "#3 PUIGDUETA CARRERA, LAURA",
+          "score": "1-5",
+          "description": "GOL GENERALI HC PALAU",
+          "details": [
+            "1 - 5",
+            "GOL GENERALI HC PALAU",
+            "#3 PUIGDUETA CARRERA, LAURA",
+            "Ast: #37 VILA I MASFERRER,JULIA"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "15ef68e37f1f4bbc78afdb7975b9740f37c44c9eea9233c42611244600f570e9"
+        },
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "04:37",
+          "team": "ORKLA BIGUES I RIELLS",
+          "player": "#9 BORRAS ARGEMI, MARTA",
+          "score": "",
+          "description": "TARJETA AZUL ORKLA BIGUES I RIELLS",
+          "details": [
+            "TARJETA AZUL ORKLA BIGUES I RIELLS",
+            "#9 BORRAS ARGEMI, MARTA"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "cardType": "blue",
+          "ordinal": 1,
+          "eventId": "49f0bc1cb4cb2ce2cd7c0df89a35f652f1c94c74d9d48fd07ff613948e933f8e"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "07:02",
+          "team": "ORKLA BIGUES I RIELLS",
+          "player": "",
+          "score": "",
+          "description": "FALTA ORKLA BIGUES I RIELLS",
+          "details": [
+            "11",
+            "FALTA ORKLA BIGUES I RIELLS"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "918e9906b11402c27ee8d15b2327218dc4d81a618adf10888cf5607abebcae0d"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "08:12",
+          "team": "GENERALI HC PALAU",
+          "player": "",
+          "score": "",
+          "description": "FALTA GENERALI HC PALAU",
+          "details": [
+            "6",
+            "FALTA GENERALI HC PALAU"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "e0a938256c302c2d5567417b507661c9a0f29fddc17a8430385229c7109c112e"
+        },
+        {
+          "event": "timeout",
+          "period": "P2",
+          "matchClock": "08:27",
+          "team": "ORKLA BIGUES I RIELLS",
+          "player": "",
+          "score": "",
+          "description": "TIEMPO MUERTO",
+          "details": [
+            "TIEMPO MUERTO",
+            "ORKLA BIGUES I RIELLS"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "09b2369de807f4b1adc8059d113fc705709f6f46ebb31e90240e01a6c6ccf3b6"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "09:32",
+          "team": "GENERALI HC PALAU",
+          "player": "",
+          "score": "",
+          "description": "FALTA GENERALI HC PALAU",
+          "details": [
+            "5",
+            "FALTA GENERALI HC PALAU"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "669627b36afe0b775907a115588faf1781e6700ab55839143f2188c0a487ae81"
+        },
+        {
+          "event": "directFoul",
+          "period": "P2",
+          "matchClock": "13:19",
+          "team": "GENERALI HC PALAU",
+          "player": "#4 LÓPEZ ANGLADA, NARA",
+          "score": "",
+          "description": "FALTA DIRECTA PARA GENERALI HC PALAU",
+          "details": [
+            "FALTA DIRECTA PARA GENERALI HC PALAU",
+            "Lanzando...",
+            "#4 LÓPEZ ANGLADA, NARA",
+            "NO GOL"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "f073e0ecdd05f8cb3ac8268382f5c9625728f96cdea3413d406e0bbf54b737da"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "13:19",
+          "team": "ORKLA BIGUES I RIELLS",
+          "player": "",
+          "score": "",
+          "description": "FALTA ORKLA BIGUES I RIELLS",
+          "details": [
+            "10",
+            "FALTA ORKLA BIGUES I RIELLS"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "07143b66ddcbe4d15b16d332fd964b1592284c96d231348886745b445083fad3"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "13:46",
+          "team": "ORKLA BIGUES I RIELLS",
+          "player": "",
+          "score": "",
+          "description": "FALTA ORKLA BIGUES I RIELLS",
+          "details": [
+            "9",
+            "FALTA ORKLA BIGUES I RIELLS"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "4e4fcd296c279b306e974b6bcd546d144984e6395a67c20c47eda35876d4694c"
+        },
+        {
+          "event": "timeout",
+          "period": "P2",
+          "matchClock": "14:14",
+          "team": "ORKLA BIGUES I RIELLS",
+          "player": "",
+          "score": "",
+          "description": "TIEMPO MUERTO",
+          "details": [
+            "TIEMPO MUERTO",
+            "ORKLA BIGUES I RIELLS"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "94121261736c9a61053eb6582bb53935fbcb5efed51c5f0fd5df2aa42a388f69"
+        },
         {
           "event": "goal",
           "period": "P2",
@@ -16644,22 +16928,2034 @@
           "eventId": "6d36aedacc20a713e35605bb35d8385d513d6fccc1ee6b4756dd0612e32568fc"
         }
       ],
-      "capturedAt": "2026-12-16T20:02:55.000Z",
+      "capturedAt": "2026-12-16T20:33:00.000Z",
       "validated": true,
       "headerVerified": true,
       "teamFouls": {
-        "home": 8,
-        "away": 4
+        "home": 11,
+        "away": 6
       },
-      "teamFoulsObservedAt": "2026-12-16T20:02:55.000Z",
+      "teamFoulsObservedAt": "2026-12-16T20:33:00.000Z",
       "homeScore": 1,
-      "awayScore": 4,
-      "matchStatus": "EN JOC",
+      "awayScore": 5,
+      "matchStatus": "FINAL",
       "startConfirmed": true,
       "halfTimeConfirmed": true,
       "officialPeriod": 2,
-      "periodObservedAt": "2026-12-16T20:02:55.000Z",
-      "secondPartStarted": true
+      "periodObservedAt": "2026-12-16T20:33:00.000Z",
+      "secondPartStarted": true,
+      "finalDetectedAt": "2026-12-16T20:33:00.000Z"
+    },
+    {
+      "leagueId": "3568",
+      "matchId": "34484",
+      "fixture": {
+        "iso": "2026-12-16",
+        "time": "21:00",
+        "competition": "OK LIGA MASCULINA",
+        "home": "AMETLLER ORIGEN CP VILAFRANCA",
+        "away": "REUS DEPORTIU BRASILIA",
+        "homeScore": 0,
+        "awayScore": 1,
+        "leagueId": "3568",
+        "matchId": "34484",
+        "status": "PRIMERA PART",
+        "homeTeamId": "3671",
+        "awayTeamId": "3711",
+        "homeLogo": "/rfep/images/logos_clubes/vilafranca.png",
+        "awayLogo": "/rfep/images/logos_clubes/reusdep.png",
+        "venue": "CLUB PATÍ VILAFRANCA CAPITAL DEL VI",
+        "round": "8",
+        "officialDate": "2026-12-16",
+        "officialTime": "21:00",
+        "dateProvisional": false,
+        "timeProvisional": false,
+        "scheduleConfirmed": true,
+        "scheduleIssue": null,
+        "videoUrl": "https://www.okliga.tv/player/2268",
+        "capturedAt": "2026-12-16T20:33:00.000Z",
+        "scoreUpdatedAt": "2026-12-16T20:33:00.000Z",
+        "internalId": "rfep:2026/2027:3568:da282418851740c6eb222161f7cc70ecab036b662a7a13dbc8666f8c03080b37"
+      },
+      "incidents": [
+        {
+          "event": "card",
+          "period": "P1",
+          "matchClock": "04:24",
+          "team": "AMETLLER ORIGEN CP VILAFRANCA",
+          "player": "#7 VÁZQUEZ COMPTE, MARC",
+          "score": "",
+          "description": "TARJETA AMARILLA AMETLLER ORIGEN CP VILAFRANCA",
+          "details": [
+            "TARJETA AMARILLA AMETLLER ORIGEN CP VILAFRANCA",
+            "#7 VÁZQUEZ COMPTE, MARC"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "cardType": "yellow",
+          "ordinal": 1,
+          "eventId": "b53d4e581e09f3b40b4c48d5b7c80c705f107c4a17761405d906cbcb48839220"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "04:24",
+          "team": "AMETLLER ORIGEN CP VILAFRANCA",
+          "player": "",
+          "score": "",
+          "description": "FALTA AMETLLER ORIGEN CP VILAFRANCA",
+          "details": [
+            "9",
+            "FALTA AMETLLER ORIGEN CP VILAFRANCA"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "8708d4cfb0f82ea83ec93d51058de7bbaeb3cff8d7ba46edee81bd8cf71298d7"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "05:25",
+          "team": "REUS DEPORTIU BRASILIA",
+          "player": "",
+          "score": "",
+          "description": "FALTA REUS DEPORTIU BRASILIA",
+          "details": [
+            "9",
+            "FALTA REUS DEPORTIU BRASILIA"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "8fb0710acfd51a2e2a55e205c7a35429ee63c1e51495a92b8db965a301c6fad8"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "05:25",
+          "team": "REUS DEPORTIU BRASILIA",
+          "player": "",
+          "score": "",
+          "description": "TIEMPO MUERTO",
+          "details": [
+            "TIEMPO MUERTO",
+            "REUS DEPORTIU BRASILIA"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "81382be8e30d2d7530329f317b6a43262d1899dda45b18e6ae3e14eff8d855dc"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "05:25",
+          "team": "REUS DEPORTIU BRASILIA",
+          "player": "",
+          "score": "",
+          "description": "FALTA REUS DEPORTIU BRASILIA",
+          "details": [
+            "8",
+            "FALTA REUS DEPORTIU BRASILIA"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 2,
+          "eventId": "33ead282d2ac9db240ff502b33a10ce4183035ac4c46845866633362e1a06b9e"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "06:28",
+          "team": "REUS DEPORTIU BRASILIA",
+          "player": "",
+          "score": "",
+          "description": "FALTA REUS DEPORTIU BRASILIA",
+          "details": [
+            "7",
+            "FALTA REUS DEPORTIU BRASILIA"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "3f7a76484c5e031472a5f664b57b0b6a4ae8bfd792dc31659bd8f3db26019252"
+        },
+        {
+          "event": "card",
+          "period": "P1",
+          "matchClock": "06:55",
+          "team": "REUS DEPORTIU BRASILIA",
+          "player": "#29 PUJADAS COLOMER, ROC",
+          "score": "",
+          "description": "TARJETA AMARILLA REUS DEPORTIU BRASILIA",
+          "details": [
+            "TARJETA AMARILLA REUS DEPORTIU BRASILIA",
+            "#29 PUJADAS COLOMER, ROC"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "cardType": "yellow",
+          "ordinal": 1,
+          "eventId": "435a4ac17620ceee27c457cbeff17d79d1929918b8e6da7f3708cc34091f1b86"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "08:17",
+          "team": "AMETLLER ORIGEN CP VILAFRANCA",
+          "player": "",
+          "score": "",
+          "description": "FALTA AMETLLER ORIGEN CP VILAFRANCA",
+          "details": [
+            "8",
+            "FALTA AMETLLER ORIGEN CP VILAFRANCA"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "f40021a633c222f57ab648b0bd42b8a712e1a7347d193916c25a7970c0b3b7b3"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "08:24",
+          "team": "REUS DEPORTIU BRASILIA",
+          "player": "",
+          "score": "",
+          "description": "FALTA REUS DEPORTIU BRASILIA",
+          "details": [
+            "6",
+            "FALTA REUS DEPORTIU BRASILIA"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "4189a6b3abb01749770f7fb39cb3829d1e2176621eb2f4dd32056ca67b129f5f"
+        },
+        {
+          "event": "card",
+          "period": "P1",
+          "matchClock": "08:56",
+          "team": "AMETLLER ORIGEN CP VILAFRANCA",
+          "player": "#22 ORDÓÑEZ LA MATA, ALEIX",
+          "score": "",
+          "description": "TARJETA AMARILLA AMETLLER ORIGEN CP VILAFRANCA",
+          "details": [
+            "TARJETA AMARILLA AMETLLER ORIGEN CP VILAFRANCA",
+            "#22 ORDÓÑEZ LA MATA, ALEIX"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "cardType": "yellow",
+          "ordinal": 1,
+          "eventId": "e14c547170248a5035e17ad735a326ba01696404c9757f997150439a822b93a8"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "09:46",
+          "team": "AMETLLER ORIGEN CP VILAFRANCA",
+          "player": "",
+          "score": "",
+          "description": "FALTA AMETLLER ORIGEN CP VILAFRANCA",
+          "details": [
+            "7",
+            "FALTA AMETLLER ORIGEN CP VILAFRANCA"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "1155bf7dddf10abf1e9f0b27bbee1d2d331bda1ce243582f0d62c472e10e0659"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "10:15",
+          "team": "AMETLLER ORIGEN CP VILAFRANCA",
+          "player": "",
+          "score": "",
+          "description": "FALTA AMETLLER ORIGEN CP VILAFRANCA",
+          "details": [
+            "6",
+            "FALTA AMETLLER ORIGEN CP VILAFRANCA"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "1f51cec87c274831654754663217023943e2cbcde8f96675470c7857f8d681fe"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "11:03",
+          "team": "REUS DEPORTIU BRASILIA",
+          "player": "",
+          "score": "",
+          "description": "FALTA REUS DEPORTIU BRASILIA",
+          "details": [
+            "5",
+            "FALTA REUS DEPORTIU BRASILIA"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "de811ece4007585e93db9f9e46bec06591baeee4e96aefa4c19e35b13db74dd2"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "11:27",
+          "team": "REUS DEPORTIU BRASILIA",
+          "player": "",
+          "score": "",
+          "description": "TIEMPO MUERTO",
+          "details": [
+            "TIEMPO MUERTO",
+            "REUS DEPORTIU BRASILIA"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "efbfecbd548ca1394b36a0ff330f8ff8d9cf7da8fce661d724820eea8be37c6e"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "11:27",
+          "team": "AMETLLER ORIGEN CP VILAFRANCA",
+          "player": "",
+          "score": "",
+          "description": "FALTA AMETLLER ORIGEN CP VILAFRANCA",
+          "details": [
+            "5",
+            "FALTA AMETLLER ORIGEN CP VILAFRANCA"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "ba4f45c5e576f1887113c6ecc63774280e5a322111e571aa24fbad0077c89b9f"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "13:43",
+          "team": "AMETLLER ORIGEN CP VILAFRANCA",
+          "player": "",
+          "score": "",
+          "description": "TIEMPO MUERTO",
+          "details": [
+            "TIEMPO MUERTO",
+            "AMETLLER ORIGEN CP VILAFRANCA"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "1ad62b993daf5aadb090c444cb43a3d0b0c58df4f606fd7b5c31d052243bd119"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "13:43",
+          "team": "REUS DEPORTIU BRASILIA",
+          "player": "",
+          "score": "",
+          "description": "FALTA REUS DEPORTIU BRASILIA",
+          "details": [
+            "4",
+            "FALTA REUS DEPORTIU BRASILIA"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "c9001d906e96e3d6011b8ae1f18cde4c151d45858880d62f579e2c78094f5f70"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "15:42",
+          "team": "AMETLLER ORIGEN CP VILAFRANCA",
+          "player": "",
+          "score": "",
+          "description": "FALTA AMETLLER ORIGEN CP VILAFRANCA",
+          "details": [
+            "4",
+            "FALTA AMETLLER ORIGEN CP VILAFRANCA"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "8e5cfc8c811e312d0e53ef6fde53e86443052e3df17150c5b3b23eb2ea5ebd17"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "16:11",
+          "team": "AMETLLER ORIGEN CP VILAFRANCA",
+          "player": "",
+          "score": "",
+          "description": "FALTA AMETLLER ORIGEN CP VILAFRANCA",
+          "details": [
+            "3",
+            "FALTA AMETLLER ORIGEN CP VILAFRANCA"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "e8aa09e3b5152bdc2f84b3a7ce47093a578d5bd3303f8f4b7ffe07df2b8dff66"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "18:21",
+          "team": "REUS DEPORTIU BRASILIA",
+          "player": "",
+          "score": "",
+          "description": "FALTA REUS DEPORTIU BRASILIA",
+          "details": [
+            "3",
+            "FALTA REUS DEPORTIU BRASILIA"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "9924b27c0ff82ccd53c221b799cfbe6dff4d5bcbbeba856c5fa6d136a38a1a16"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "19:39",
+          "team": "REUS DEPORTIU BRASILIA",
+          "player": "",
+          "score": "",
+          "description": "FALTA REUS DEPORTIU BRASILIA",
+          "details": [
+            "2",
+            "FALTA REUS DEPORTIU BRASILIA"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "8a6fac99f8b284e048405b8cf53a581cbf2f76f546c77172f47408f410edb377"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "19:49",
+          "team": "REUS DEPORTIU BRASILIA",
+          "player": "#15 JULIÀ SOLER, MARC",
+          "score": "0-1",
+          "description": "GOL REUS DEPORTIU BRASILIA",
+          "details": [
+            "0 - 1",
+            "GOL REUS DEPORTIU BRASILIA",
+            "#15 JULIÀ SOLER, MARC"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "29e8a8ab30838cee53c4a487947d9540e7f8440abab65bea9eca1ea0d0d8ef3a"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "20:56",
+          "team": "AMETLLER ORIGEN CP VILAFRANCA",
+          "player": "",
+          "score": "",
+          "description": "FALTA AMETLLER ORIGEN CP VILAFRANCA",
+          "details": [
+            "2",
+            "FALTA AMETLLER ORIGEN CP VILAFRANCA"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "0781f6c53c50448cb70ae40eda6915b56f35e1272ef79b33c8107259d2e33a22"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "22:19",
+          "team": "AMETLLER ORIGEN CP VILAFRANCA",
+          "player": "",
+          "score": "",
+          "description": "FALTA AMETLLER ORIGEN CP VILAFRANCA",
+          "details": [
+            "1",
+            "FALTA AMETLLER ORIGEN CP VILAFRANCA"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "8c1742581205dd55be218d54fff3f986be146f18338a5fb19f317f1da7915c98"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "24:53",
+          "team": "REUS DEPORTIU BRASILIA",
+          "player": "",
+          "score": "",
+          "description": "FALTA REUS DEPORTIU BRASILIA",
+          "details": [
+            "1",
+            "FALTA REUS DEPORTIU BRASILIA"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "368549e749c5bf36763a329aef27d18b7ecea5585bc93e639ce3036ecbbf8457"
+        }
+      ],
+      "capturedAt": "2026-12-16T20:33:00.000Z",
+      "validated": true,
+      "headerVerified": true,
+      "officialPeriod": 1,
+      "periodObservedAt": "2026-12-16T20:33:00.000Z",
+      "teamFouls": {
+        "home": 9,
+        "away": 9
+      },
+      "teamFoulsObservedAt": "2026-12-16T20:33:00.000Z",
+      "homeScore": 0,
+      "awayScore": 1,
+      "matchStatus": "EN JOC",
+      "startConfirmed": true
+    },
+    {
+      "leagueId": "3568",
+      "matchId": "34485",
+      "fixture": {
+        "iso": "2026-12-16",
+        "time": "21:00",
+        "competition": "OK LIGA MASCULINA",
+        "home": "AITEX PAS ALCOI",
+        "away": "HOCKEY CLUB LICEO",
+        "homeScore": 0,
+        "awayScore": 1,
+        "leagueId": "3568",
+        "matchId": "34485",
+        "status": "PRIMERA PART",
+        "homeTeamId": "3716",
+        "awayTeamId": "3741",
+        "homeLogo": "/rfep/images/logos_clubes/66_1.png",
+        "awayLogo": "/rfep/images/logos_clubes/44_4.png",
+        "venue": "POLIDEPORTIVO FRANCISCO LAPORTA",
+        "round": "8",
+        "officialDate": "2026-12-16",
+        "officialTime": "21:00",
+        "dateProvisional": false,
+        "timeProvisional": false,
+        "scheduleConfirmed": true,
+        "scheduleIssue": null,
+        "videoUrl": "https://www.okliga.tv/player/2269",
+        "capturedAt": "2026-12-16T20:33:00.000Z",
+        "scoreUpdatedAt": "2026-12-16T20:33:00.000Z",
+        "internalId": "rfep:2026/2027:3568:3585e08c7283a89f80b5c7359b30767bb7ce4c9f8b6ae12d8929cc112a04dded"
+      },
+      "incidents": [
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "08:55",
+          "team": "AITEX PAS ALCOI",
+          "player": "",
+          "score": "",
+          "description": "TIEMPO MUERTO",
+          "details": [
+            "TIEMPO MUERTO",
+            "AITEX PAS ALCOI"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "93f686d1f007967af8169e628ac1b8be6a428a624427d43361ce1f533a326ff5"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "11:02",
+          "team": "HOCKEY CLUB LICEO",
+          "player": "",
+          "score": "",
+          "description": "FALTA HOCKEY CLUB LICEO",
+          "details": [
+            "6",
+            "FALTA HOCKEY CLUB LICEO"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "3a47cc1797337256bee3271583f12ccb36272513e1cd70b3a86b4b549e44c772"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "12:05",
+          "team": "HOCKEY CLUB LICEO",
+          "player": "",
+          "score": "",
+          "description": "FALTA HOCKEY CLUB LICEO",
+          "details": [
+            "5",
+            "FALTA HOCKEY CLUB LICEO"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "c6c289ba9afd267d4478381e6fe507a9ccaa9e15d983870a6bad639e556ee201"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "12:33",
+          "team": "AITEX PAS ALCOI",
+          "player": "",
+          "score": "",
+          "description": "FALTA AITEX PAS ALCOI",
+          "details": [
+            "3",
+            "FALTA AITEX PAS ALCOI"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "57dd5daa2af639be9316693b9da85801138208a9ff7ed4fd6ae2b4febdf21e53"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "14:33",
+          "team": "AITEX PAS ALCOI",
+          "player": "",
+          "score": "",
+          "description": "TIEMPO MUERTO",
+          "details": [
+            "TIEMPO MUERTO",
+            "AITEX PAS ALCOI"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "2fd1d4da50b0c75eefc76c0adf7c2dd691f1e16b0cfbc6d2c5682931360ffb06"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "16:08",
+          "team": "HOCKEY CLUB LICEO",
+          "player": "",
+          "score": "",
+          "description": "FALTA HOCKEY CLUB LICEO",
+          "details": [
+            "4",
+            "FALTA HOCKEY CLUB LICEO"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "01d2374e311185670c8fc87b34a3172ae99bd8d548bc946e42e39067849200c3"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "16:20",
+          "team": "HOCKEY CLUB LICEO",
+          "player": "",
+          "score": "",
+          "description": "FALTA HOCKEY CLUB LICEO",
+          "details": [
+            "3",
+            "FALTA HOCKEY CLUB LICEO"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "9eb931dbfd4c9e34fabab48a93851d6cf954c225a124baa4775b18723a6d90d7"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "19:35",
+          "team": "AITEX PAS ALCOI",
+          "player": "",
+          "score": "",
+          "description": "FALTA AITEX PAS ALCOI",
+          "details": [
+            "2",
+            "FALTA AITEX PAS ALCOI"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "4b04c33ebb608eeb1bae975b732dfbb086b6bc8c152f3920fa92b56320b7a2c3"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "19:58",
+          "team": "HOCKEY CLUB LICEO",
+          "player": "#6 LAMAS ALSINA, EDUARDO",
+          "score": "0-1",
+          "description": "GOL HOCKEY CLUB LICEO",
+          "details": [
+            "0 - 1",
+            "GOL HOCKEY CLUB LICEO",
+            "#6 LAMAS ALSINA, EDUARDO"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "3ada047f375bdef3cb68263ace881526bbfed8ba318c93a81a7c550d7679dcaf"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "20:46",
+          "team": "HOCKEY CLUB LICEO",
+          "player": "",
+          "score": "",
+          "description": "FALTA HOCKEY CLUB LICEO",
+          "details": [
+            "2",
+            "FALTA HOCKEY CLUB LICEO"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "a7a25db8f8a66af85c5f3b82c8e6dc9ea574f0cf64749272aa0d75889b73757b"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "22:27",
+          "team": "AITEX PAS ALCOI",
+          "player": "",
+          "score": "",
+          "description": "FALTA AITEX PAS ALCOI",
+          "details": [
+            "1",
+            "FALTA AITEX PAS ALCOI"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "601ba03ca8c9d47841175035159b23266a3ee38b9f84776de5f1af5470e5f9a1"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "22:36",
+          "team": "HOCKEY CLUB LICEO",
+          "player": "",
+          "score": "",
+          "description": "TIEMPO MUERTO",
+          "details": [
+            "TIEMPO MUERTO",
+            "HOCKEY CLUB LICEO"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "6124af4acd070593fdb7a3d7d5067386db609a37a1b4f9b7697c1ac01ee1af49"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "23:57",
+          "team": "HOCKEY CLUB LICEO",
+          "player": "",
+          "score": "",
+          "description": "FALTA HOCKEY CLUB LICEO",
+          "details": [
+            "1",
+            "FALTA HOCKEY CLUB LICEO"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "9041f0511ea3bd80c9324059940779ddf110d7d5f6f3a351f77080138f6a6dfc"
+        }
+      ],
+      "capturedAt": "2026-12-16T20:33:00.000Z",
+      "validated": true,
+      "headerVerified": true,
+      "officialPeriod": 1,
+      "periodObservedAt": "2026-12-16T20:33:00.000Z",
+      "teamFouls": {
+        "home": 3,
+        "away": 6
+      },
+      "teamFoulsObservedAt": "2026-12-16T20:33:00.000Z",
+      "homeScore": 0,
+      "awayScore": 1,
+      "matchStatus": "EN JOC",
+      "startConfirmed": true
+    },
+    {
+      "leagueId": "3568",
+      "matchId": "34488",
+      "fixture": {
+        "iso": "2026-12-16",
+        "time": "21:00",
+        "competition": "OK LIGA MASCULINA",
+        "home": "CE NOIA FREIXENET",
+        "away": "SHUM FRIT RAVICH",
+        "homeScore": 1,
+        "awayScore": 3,
+        "leagueId": "3568",
+        "matchId": "34488",
+        "status": "PRIMERA PART",
+        "homeTeamId": "3684",
+        "awayTeamId": "3692",
+        "homeLogo": "/rfep/images/logos_clubes/71.png",
+        "awayLogo": "/rfep/images/logos_clubes/shum.png",
+        "venue": "PAVELLÓ OLIMPIC DE L'ATENEU",
+        "round": "8",
+        "officialDate": "2026-12-16",
+        "officialTime": "21:00",
+        "dateProvisional": false,
+        "timeProvisional": false,
+        "scheduleConfirmed": true,
+        "scheduleIssue": null,
+        "videoUrl": "https://www.okliga.tv/player/2272",
+        "capturedAt": "2026-12-16T20:33:00.000Z",
+        "scoreUpdatedAt": "2026-12-16T20:33:00.000Z",
+        "internalId": "rfep:2026/2027:3568:f09338024369eadb1f21a9556db07eb07e0fc062e5fe4bd11c8e1da879b76ac9"
+      },
+      "incidents": [
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "06:06",
+          "team": "CE NOIA FREIXENET",
+          "player": "",
+          "score": "",
+          "description": "TIEMPO MUERTO",
+          "details": [
+            "TIEMPO MUERTO",
+            "CE NOIA FREIXENET"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "020d7657a311a1c7d71de9e274e4eb6a3f4a8f44d69657934cd249a6adc73c86"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "06:06",
+          "team": "CE NOIA FREIXENET",
+          "player": "",
+          "score": "",
+          "description": "FALTA CE NOIA FREIXENET",
+          "details": [
+            "8",
+            "FALTA CE NOIA FREIXENET"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "0b11643785aee0a333aa2e41184fac4b422bd2e399e0904e844b37e8e942140e"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "07:33",
+          "team": "SHUM FRIT RAVICH",
+          "player": "#21 SITJA MORETA, LLUC",
+          "score": "1-3",
+          "description": "GOL SHUM FRIT RAVICH",
+          "details": [
+            "1 - 3",
+            "GOL SHUM FRIT RAVICH",
+            "#21 SITJA MORETA, LLUC",
+            "Ast: #5 PICART CABEZAS,JOAN"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "35faae9ce6bb57e84d15970edeebfa6e68312b31ffcffd4bcd3ee1d6fb4127d3"
+        },
+        {
+          "event": "card",
+          "period": "P1",
+          "matchClock": "09:01",
+          "team": "CE NOIA FREIXENET",
+          "player": "#27 LLORENS MANZANO, GUILLEM",
+          "score": "",
+          "description": "TARJETA AZUL CE NOIA FREIXENET",
+          "details": [
+            "TARJETA AZUL CE NOIA FREIXENET",
+            "#27 LLORENS MANZANO, GUILLEM"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "cardType": "blue",
+          "ordinal": 1,
+          "eventId": "397486e662a9114a709710a6c59985a7ca15ec883667b838e7574bc9fc75011b"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "09:08",
+          "team": "CE NOIA FREIXENET",
+          "player": "",
+          "score": "",
+          "description": "FALTA CE NOIA FREIXENET",
+          "details": [
+            "7",
+            "FALTA CE NOIA FREIXENET"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "0fa85a7159d92fb977700f0179fb51e8f25403a28dc04dd0df7f0e4e30e03caf"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "09:20",
+          "team": "CE NOIA FREIXENET",
+          "player": "#6 COSTA FERRE, XAVIER",
+          "score": "",
+          "description": "FALTA CE NOIA FREIXENET",
+          "details": [
+            "6",
+            "FALTA CE NOIA FREIXENET",
+            "#6 COSTA FERRE, XAVIER"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "71fd4100db1a97b222867d9b467b6c5acc28b0b06bdb94d355f8ae9eb552bab9"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "10:37",
+          "team": "SHUM FRIT RAVICH",
+          "player": "#11 MIR REINOSO, BIEL",
+          "score": "1-2",
+          "description": "GOL SHUM FRIT RAVICH",
+          "details": [
+            "1 - 2",
+            "GOL SHUM FRIT RAVICH",
+            "#11 MIR REINOSO, BIEL"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "b99ebe219d8db9a29956c3713a2d28426008ea96c29d1cc5e93c8493eff785c2"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "10:52",
+          "team": "CE NOIA FREIXENET",
+          "player": "#32 MENDES, HUMBERTO DA SILVA",
+          "score": "",
+          "description": "FALTA CE NOIA FREIXENET",
+          "details": [
+            "5",
+            "FALTA CE NOIA FREIXENET",
+            "#32 MENDES, HUMBERTO DA SILVA"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "47f09bbcc610afbc0e81bd0d2871f64fbb087660646bedd1b3d462192824394f"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "11:50",
+          "team": "CE NOIA FREIXENET",
+          "player": "",
+          "score": "",
+          "description": "TIEMPO MUERTO",
+          "details": [
+            "TIEMPO MUERTO",
+            "CE NOIA FREIXENET"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "71ee70cd0f77a4b2c968e04a13138a60960298cbdd5b4d46009279869193508e"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "12:17",
+          "team": "SHUM FRIT RAVICH",
+          "player": "",
+          "score": "",
+          "description": "FALTA SHUM FRIT RAVICH",
+          "details": [
+            "7",
+            "FALTA SHUM FRIT RAVICH"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "6b01599a8f41e1c0a201b7560784702d68616060d1e4ca891d44b70e0b5ff24b"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "12:23",
+          "team": "CE NOIA FREIXENET",
+          "player": "",
+          "score": "",
+          "description": "FALTA CE NOIA FREIXENET",
+          "details": [
+            "4",
+            "FALTA CE NOIA FREIXENET"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "603168c9fd890f74b0f3382e4deaa887da38398e8cbd7e194dcdbdd0759f2009"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "13:19",
+          "team": "CE NOIA FREIXENET",
+          "player": "",
+          "score": "",
+          "description": "FALTA CE NOIA FREIXENET",
+          "details": [
+            "3",
+            "FALTA CE NOIA FREIXENET"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "335da6063ab6d9634d347dddb9f6a0020d822b81b31f43bb508191bc9637082e"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "13:33",
+          "team": "SHUM FRIT RAVICH",
+          "player": "",
+          "score": "",
+          "description": "FALTA SHUM FRIT RAVICH",
+          "details": [
+            "6",
+            "FALTA SHUM FRIT RAVICH"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "8c366b2a500446c5d0e5dc52ba3bb631a48119a87a33b42bc445b74d28877e34"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "14:36",
+          "team": "SHUM FRIT RAVICH",
+          "player": "",
+          "score": "",
+          "description": "FALTA SHUM FRIT RAVICH",
+          "details": [
+            "5",
+            "FALTA SHUM FRIT RAVICH"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "7acf685fbfacbfc3ff3c455818edbf6a4829e21f5c8516f54b92171cf5c22fa7"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "15:05",
+          "team": "CE NOIA FREIXENET",
+          "player": "",
+          "score": "",
+          "description": "FALTA CE NOIA FREIXENET",
+          "details": [
+            "2",
+            "FALTA CE NOIA FREIXENET"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "8b1ed8bddaf68bceab47650f9c28ccc36abdd6c0e2b974ff70a2a6fd426cb9a4"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "16:17",
+          "team": "SHUM FRIT RAVICH",
+          "player": "",
+          "score": "",
+          "description": "FALTA SHUM FRIT RAVICH",
+          "details": [
+            "4",
+            "FALTA SHUM FRIT RAVICH"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "afdd46373acebc7237a09305412e3b5e08175459b684af4ad1b267580d260ef6"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "16:32",
+          "team": "SHUM FRIT RAVICH",
+          "player": "#5 PICART CABEZAS, JOAN",
+          "score": "",
+          "description": "FALTA SHUM FRIT RAVICH",
+          "details": [
+            "3",
+            "FALTA SHUM FRIT RAVICH",
+            "#5 PICART CABEZAS, JOAN"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "c9a502acce2752e89a6f3b8ff5984e2bd7e71f390a743195685f2c68ba46d8f0"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "17:08",
+          "team": "SHUM FRIT RAVICH",
+          "player": "",
+          "score": "",
+          "description": "TIEMPO MUERTO",
+          "details": [
+            "TIEMPO MUERTO",
+            "SHUM FRIT RAVICH"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "102e90af015456c1f354829c37894441305f9e0d7b19cd26bb901a09e8fa6514"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "17:36",
+          "team": "SHUM FRIT RAVICH",
+          "player": "",
+          "score": "",
+          "description": "FALTA SHUM FRIT RAVICH",
+          "details": [
+            "2",
+            "FALTA SHUM FRIT RAVICH"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "4b563213d4f19b647c6b881c91f07982c63b3a5a98c29f6f9e724014bf4b7f99"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "18:05",
+          "team": "SHUM FRIT RAVICH",
+          "player": "#4 GRAU TALLADA, ALEX",
+          "score": "",
+          "description": "FALTA SHUM FRIT RAVICH",
+          "details": [
+            "1",
+            "FALTA SHUM FRIT RAVICH",
+            "#4 GRAU TALLADA, ALEX"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "ff0c3ecc3fc81448c3b9f839faa3ccbefc43eeac4659b91ac0c0621d37fe272a"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "20:32",
+          "team": "SHUM FRIT RAVICH",
+          "player": "#5 PICART CABEZAS, JOAN",
+          "score": "1-1",
+          "description": "GOL SHUM FRIT RAVICH",
+          "details": [
+            "1 - 1",
+            "GOL SHUM FRIT RAVICH",
+            "#5 PICART CABEZAS, JOAN"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "a77aee02a4923209a05f76e2e25132fe7e8ba44023fd38962050aee09db247d2"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "21:27",
+          "team": "CE NOIA FREIXENET",
+          "player": "#66 ZANON MATARRODONA, MARC",
+          "score": "",
+          "description": "FALTA CE NOIA FREIXENET",
+          "details": [
+            "1",
+            "FALTA CE NOIA FREIXENET",
+            "#66 ZANON MATARRODONA, MARC"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "91518727816cb5b8a1560718ed4a97793eddabf377971d95ffbef33e4189c101"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "22:20",
+          "team": "CE NOIA FREIXENET",
+          "player": "#96 GELMÀ PAZ, DAVID",
+          "score": "1-0",
+          "description": "GOL CE NOIA FREIXENET",
+          "details": [
+            "1 - 0",
+            "GOL CE NOIA FREIXENET",
+            "#96 GELMÀ PAZ, DAVID"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "e8c46391e560eaa3f8395cd5c30eaac014862265b933167fd4baa84eab18fd1b"
+        }
+      ],
+      "capturedAt": "2026-12-16T20:33:00.000Z",
+      "validated": true,
+      "headerVerified": true,
+      "officialPeriod": 1,
+      "periodObservedAt": "2026-12-16T20:33:00.000Z",
+      "teamFouls": {
+        "home": 8,
+        "away": 7
+      },
+      "teamFoulsObservedAt": "2026-12-16T20:33:00.000Z",
+      "homeScore": 1,
+      "awayScore": 3,
+      "matchStatus": "EN JOC",
+      "startConfirmed": true
+    },
+    {
+      "leagueId": "3568",
+      "matchId": "34489",
+      "fixture": {
+        "iso": "2026-12-16",
+        "time": "21:00",
+        "competition": "OK LIGA MASCULINA",
+        "home": "CP VOLTREGA MOVENTO STERN",
+        "away": "BARÇA",
+        "homeScore": 0,
+        "awayScore": 1,
+        "leagueId": "3568",
+        "matchId": "34489",
+        "status": "PRIMERA PART",
+        "homeTeamId": "3686",
+        "awayTeamId": "3688",
+        "homeLogo": "/rfep/images/logos_clubes/78_2.png",
+        "awayLogo": "/rfep/images/logos_clubes/fcbarcelona.png",
+        "venue": "PABELLÓ MUNICIPAL OLIVERAS DE LA RIVA",
+        "round": "8",
+        "officialDate": "2026-12-16",
+        "officialTime": "21:00",
+        "dateProvisional": false,
+        "timeProvisional": false,
+        "scheduleConfirmed": true,
+        "scheduleIssue": null,
+        "videoUrl": "https://www.okliga.tv/player/2273",
+        "capturedAt": "2026-12-16T20:33:00.000Z",
+        "scoreUpdatedAt": "2026-12-16T20:33:00.000Z",
+        "internalId": "rfep:2026/2027:3568:04887dd8ebbd01dc5241a3e6d71e83c8ec8056639cf20ef7cd69b87a25f5b083"
+      },
+      "incidents": [
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "06:03",
+          "team": "CP VOLTREGA MOVENTO STERN",
+          "player": "",
+          "score": "",
+          "description": "TIEMPO MUERTO",
+          "details": [
+            "TIEMPO MUERTO",
+            "CP VOLTREGA MOVENTO STERN"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "c97faf7837d91f9f95aee2891682eb1aa4ea822db666f1e064359bb3261898e7"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "06:13",
+          "team": "BARÇA",
+          "player": "",
+          "score": "",
+          "description": "FALTA BARÇA",
+          "details": [
+            "5",
+            "FALTA BARÇA"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "a342f4771ec444a9de2ecc36352eb10fa05f9c9f46c265cadb3366d64904fab5"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "09:50",
+          "team": "BARÇA",
+          "player": "",
+          "score": "",
+          "description": "TIEMPO MUERTO",
+          "details": [
+            "TIEMPO MUERTO",
+            "BARÇA"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "a5729465af09448a8580509a78b2b9da0b7b9dff4f9c392ed7b9e7fc0fcbc52a"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "09:50",
+          "team": "BARÇA",
+          "player": "#18 CASAS LOZANO, MARTÍ",
+          "score": "0-1",
+          "description": "GOL BARÇA",
+          "details": [
+            "0 - 1",
+            "GOL BARÇA",
+            "#18 CASAS LOZANO, MARTÍ"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "82a16a10cbff84b4595176952aad951c71109d17d0d3fab842e11502e4d409bd"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "10:06",
+          "team": "CP VOLTREGA MOVENTO STERN",
+          "player": "",
+          "score": "",
+          "description": "FALTA CP VOLTREGA MOVENTO STERN",
+          "details": [
+            "6",
+            "FALTA CP VOLTREGA MOVENTO STERN"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "0b8c217c6ec8ddbede69f918fb709fb94406d8aabf719d6c729d51335aee30bf"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "10:55",
+          "team": "BARÇA",
+          "player": "",
+          "score": "",
+          "description": "FALTA BARÇA",
+          "details": [
+            "4",
+            "FALTA BARÇA"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "82c77a1678b2db067d49469b5c96f5533cc0da382e366efc21cd275bdf6d09ee"
+        },
+        {
+          "event": "directFoul",
+          "period": "P1",
+          "matchClock": "13:17",
+          "team": "CP VOLTREGA MOVENTO STERN",
+          "player": "#4 FONT SÁNCHEZ, FERRAN",
+          "score": "",
+          "description": "FALTA DIRECTA PARA CP VOLTREGA MOVENTO STERN",
+          "details": [
+            "FALTA DIRECTA PARA CP VOLTREGA MOVENTO STERN",
+            "Lanzando...",
+            "#4 FONT SÁNCHEZ, FERRAN",
+            "NO GOL"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "8269344624193f81c6775cd3b1a7c762d073b1eb2e21bc1363329abcbef5a383"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "13:37",
+          "team": "BARÇA",
+          "player": "",
+          "score": "",
+          "description": "TIEMPO MUERTO",
+          "details": [
+            "TIEMPO MUERTO",
+            "BARÇA"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "041c35403caed81e1bffde968648f2ab998ab8f705baaf3b526adf5f901fb3a5"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "13:37",
+          "team": "CP VOLTREGA MOVENTO STERN",
+          "player": "",
+          "score": "",
+          "description": "FALTA CP VOLTREGA MOVENTO STERN",
+          "details": [
+            "5",
+            "FALTA CP VOLTREGA MOVENTO STERN"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "7cc1284e712c793071c138bbe1048f3e706707524534d3d1151fd84bd1e7b233"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "15:31",
+          "team": "CP VOLTREGA MOVENTO STERN",
+          "player": "",
+          "score": "",
+          "description": "FALTA CP VOLTREGA MOVENTO STERN",
+          "details": [
+            "4",
+            "FALTA CP VOLTREGA MOVENTO STERN"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "5a8c0d6d938e638f49f30cc81b4f44264bf7fdb162c7e1a224a1bb64d72a80f4"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "16:12",
+          "team": "CP VOLTREGA MOVENTO STERN",
+          "player": "",
+          "score": "",
+          "description": "TIEMPO MUERTO",
+          "details": [
+            "TIEMPO MUERTO",
+            "CP VOLTREGA MOVENTO STERN"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "ab2e3f00ecbb98d9ffd7b63cb956aaac70701f7c3e547d48500642ff27be46c1"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "18:36",
+          "team": "CP VOLTREGA MOVENTO STERN",
+          "player": "",
+          "score": "",
+          "description": "FALTA CP VOLTREGA MOVENTO STERN",
+          "details": [
+            "3",
+            "FALTA CP VOLTREGA MOVENTO STERN"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "2c77e25f813d699ac79242833e133a9ded870b4150e9d6d03b4d448dab66920c"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "21:14",
+          "team": "BARÇA",
+          "player": "",
+          "score": "",
+          "description": "FALTA BARÇA",
+          "details": [
+            "3",
+            "FALTA BARÇA"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "d5cbf7846fae15ca244ec99d514fe5db3fc017d72bca19dd3c5b3652cee0ea41"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "21:14",
+          "team": "BARÇA",
+          "player": "",
+          "score": "",
+          "description": "FALTA BARÇA",
+          "details": [
+            "2",
+            "FALTA BARÇA"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 2,
+          "eventId": "58257585aa21d25e96d7e37302bf967446a2c1e187fe292058ece9a36235a8c9"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "21:47",
+          "team": "BARÇA",
+          "player": "",
+          "score": "",
+          "description": "FALTA BARÇA",
+          "details": [
+            "1",
+            "FALTA BARÇA"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "85d4e04fc59a4979fb9af52e369984140d4fb654f2a9913931151e073b2a5a6d"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "22:29",
+          "team": "CP VOLTREGA MOVENTO STERN",
+          "player": "",
+          "score": "",
+          "description": "FALTA CP VOLTREGA MOVENTO STERN",
+          "details": [
+            "2",
+            "FALTA CP VOLTREGA MOVENTO STERN"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "efd0534ba669eb0b44f025f8cbfe443d4fb88796b2f7eac6ab6dec7bb7b1e849"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "24:27",
+          "team": "CP VOLTREGA MOVENTO STERN",
+          "player": "",
+          "score": "",
+          "description": "FALTA CP VOLTREGA MOVENTO STERN",
+          "details": [
+            "1",
+            "FALTA CP VOLTREGA MOVENTO STERN"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "0ad44d883e97c8f9fa0f231bde439cc12ea82e8cabcce7923bdde04597361e5d"
+        }
+      ],
+      "capturedAt": "2026-12-16T20:33:00.000Z",
+      "validated": true,
+      "headerVerified": true,
+      "officialPeriod": 1,
+      "periodObservedAt": "2026-12-16T20:33:00.000Z",
+      "teamFouls": {
+        "home": 6,
+        "away": 5
+      },
+      "teamFoulsObservedAt": "2026-12-16T20:33:00.000Z",
+      "homeScore": 0,
+      "awayScore": 1,
+      "matchStatus": "EN JOC",
+      "startConfirmed": true
+    },
+    {
+      "leagueId": "3569",
+      "matchId": "34666",
+      "fixture": {
+        "iso": "2026-12-16",
+        "time": "21:00",
+        "home": "MARTINELIA MANLLEU",
+        "away": "LLEIDANET HC ALPICAT",
+        "homeScore": 0,
+        "awayScore": 2,
+        "matchId": "34666",
+        "status": "PRIMERA PART",
+        "homeTeamId": "3758",
+        "awayTeamId": "3736",
+        "venue": "PAVELLÓ MUNICIPAL DE MANLLEU",
+        "round": "8",
+        "officialDate": "2026-12-16",
+        "officialTime": "21:00",
+        "dateProvisional": false,
+        "timeProvisional": false,
+        "scheduleConfirmed": true,
+        "leagueId": "3569",
+        "competition": "OK LIGA IBERDROLA",
+        "homeLogo": "/rfep/images/logos_clubes/manlleu.png",
+        "awayLogo": "/rfep/images/logos_clubes/297.png",
+        "scheduleIssue": null,
+        "videoUrl": "https://www.okliga.tv/player/2429",
+        "capturedAt": "2026-12-16T20:33:00.000Z",
+        "scoreUpdatedAt": "2026-12-16T20:33:00.000Z",
+        "internalId": "rfep:2026/2027:3569:2263378947eded19b8c74882963ccdb444f8404941585e0ac7bce26421cdbe40"
+      },
+      "incidents": [
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "05:07",
+          "team": "LLEIDANET HC ALPICAT",
+          "player": "",
+          "score": "",
+          "description": "TIEMPO MUERTO",
+          "details": [
+            "TIEMPO MUERTO",
+            "LLEIDANET HC ALPICAT"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "1967359cbc2876066aedcb3de6ca1d1bab765452533cc8942110bae7c123d8c5"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "07:43",
+          "team": "MARTINELIA MANLLEU",
+          "player": "#9 FELAMINI LUND, MARIA FLORENCIA",
+          "score": "",
+          "description": "FALTA MARTINELIA MANLLEU",
+          "details": [
+            "1",
+            "FALTA MARTINELIA MANLLEU",
+            "#9 FELAMINI LUND, MARIA FLORENCIA"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "00b0f1566ad10cf41883136084ee1a65c0b62fbb34451c06863ab723fe283690"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "09:10",
+          "team": "MARTINELIA MANLLEU",
+          "player": "",
+          "score": "",
+          "description": "TIEMPO MUERTO",
+          "details": [
+            "TIEMPO MUERTO",
+            "MARTINELIA MANLLEU"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "c8c9d97e054375064263c0545f29ae5a8ba632abc285ed99540b2ff5318319e1"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "09:10",
+          "team": "LLEIDANET HC ALPICAT",
+          "player": "#27 SANTÓ SOLER, MAURA",
+          "score": "0-2",
+          "description": "GOL LLEIDANET HC ALPICAT",
+          "details": [
+            "0 - 2",
+            "GOL LLEIDANET HC ALPICAT",
+            "#27 SANTÓ SOLER, MAURA"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "4bd0e9c81f7072b79185228147a396812723f99b7abbf75a7cca189d7b512e1b"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "16:51",
+          "team": "LLEIDANET HC ALPICAT",
+          "player": "",
+          "score": "",
+          "description": "TIEMPO MUERTO",
+          "details": [
+            "TIEMPO MUERTO",
+            "LLEIDANET HC ALPICAT"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "6427c183d1d6ac800bb34639d8397df2945d46577f94b66a75a56ccea45626d9"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "22:26",
+          "team": "LLEIDANET HC ALPICAT",
+          "player": "#9 GONZÁLEZ VIZCAÍNO, ARANTXA",
+          "score": "0-1",
+          "description": "GOL LLEIDANET HC ALPICAT",
+          "details": [
+            "0 - 1",
+            "GOL LLEIDANET HC ALPICAT",
+            "#9 GONZÁLEZ VIZCAÍNO, ARANTXA"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "8e236355fc600cd5ab525b398dad7d1b28c083f64180b405c34c784239974f94"
+        }
+      ],
+      "capturedAt": "2026-12-16T20:33:00.000Z",
+      "validated": true,
+      "headerVerified": true,
+      "officialPeriod": 1,
+      "periodObservedAt": "2026-12-16T20:33:00.000Z",
+      "teamFouls": {
+        "home": 1,
+        "away": 0
+      },
+      "teamFoulsObservedAt": "2026-12-16T20:33:00.000Z",
+      "homeScore": 0,
+      "awayScore": 2,
+      "matchStatus": "EN JOC",
+      "startConfirmed": true
+    },
+    {
+      "leagueId": "3569",
+      "matchId": "34669",
+      "fixture": {
+        "iso": "2026-12-16",
+        "time": "21:00",
+        "home": "CH MATARÓ",
+        "away": "CP VILA-SANA COOP D'IVARS",
+        "homeScore": 0,
+        "awayScore": 2,
+        "matchId": "34669",
+        "status": "PRIMERA PART",
+        "homeTeamId": "3726",
+        "awayTeamId": "3743",
+        "venue": "PAVELLO MUNICIPAL JAUME PARERA I LEÓN",
+        "round": "8",
+        "officialDate": "2026-12-16",
+        "officialTime": "21:00",
+        "dateProvisional": false,
+        "timeProvisional": false,
+        "scheduleConfirmed": true,
+        "leagueId": "3569",
+        "competition": "OK LIGA IBERDROLA",
+        "homeLogo": "/rfep/images/logos_clubes/chmataro.png",
+        "awayLogo": "/rfep/images/logos_clubes/360_1.png",
+        "scheduleIssue": null,
+        "videoUrl": "https://www.okliga.tv/player/2432",
+        "capturedAt": "2026-12-16T20:33:00.000Z",
+        "scoreUpdatedAt": "2026-12-16T20:33:00.000Z",
+        "internalId": "rfep:2026/2027:3569:96b09b28ca8fff830fec42a5ce09be3c8992694ac8197b1ec9f3bb3bb26a7216"
+      },
+      "incidents": [
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "02:15",
+          "team": "CP VILA-SANA COOP D'IVARS",
+          "player": "#22 ROCES VILA, SARA",
+          "score": "0-2",
+          "description": "GOL CP VILA-SANA COOP D'IVARS",
+          "details": [
+            "0 - 2",
+            "GOL CP VILA-SANA COOP D'IVARS",
+            "#22 ROCES VILA, SARA"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "ee5a7d47be836b8439e120c819dc90c19f48b224c30bfec13c7deeb559ece420"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "03:54",
+          "team": "CP VILA-SANA COOP D'IVARS",
+          "player": "",
+          "score": "",
+          "description": "TIEMPO MUERTO",
+          "details": [
+            "TIEMPO MUERTO",
+            "CP VILA-SANA COOP D'IVARS"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "af1445a8c19101cd96f11b2d6a6eab78cda01435b515dc32b32bdfea30bf83df"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "05:23",
+          "team": "CH MATARÓ",
+          "player": "",
+          "score": "",
+          "description": "FALTA CH MATARÓ",
+          "details": [
+            "3",
+            "FALTA CH MATARÓ"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "6c8558ca4df23c6b63e12318e3fd940c5afd84321e780e6ffe5b3de3bce42c40"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "07:02",
+          "team": "CH MATARÓ",
+          "player": "",
+          "score": "",
+          "description": "FALTA CH MATARÓ",
+          "details": [
+            "2",
+            "FALTA CH MATARÓ"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "31099c9347bd083a39d2bd8f1c119fee10e536d85a1e4f6d48b2423b991e2f8a"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "07:36",
+          "team": "CP VILA-SANA COOP D'IVARS",
+          "player": "",
+          "score": "",
+          "description": "TIEMPO MUERTO",
+          "details": [
+            "TIEMPO MUERTO",
+            "CP VILA-SANA COOP D'IVARS"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "9ebecb70239c24e898a72f08f9e642734491cd042aa27a4168cf1661829464dc"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "10:30",
+          "team": "CP VILA-SANA COOP D'IVARS",
+          "player": "",
+          "score": "",
+          "description": "FALTA CP VILA-SANA COOP D'IVARS",
+          "details": [
+            "2",
+            "FALTA CP VILA-SANA COOP D'IVARS"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "394e0568f9ed5ce523e10c8274bf1d98e4f2851c3ea088a08a49c438f2629ba0"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "16:27",
+          "team": "CP VILA-SANA COOP D'IVARS",
+          "player": "",
+          "score": "",
+          "description": "FALTA CP VILA-SANA COOP D'IVARS",
+          "details": [
+            "1",
+            "FALTA CP VILA-SANA COOP D'IVARS"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "81f8965483edcf6ce1d8e3d22c020fb220453977c2027950522f469b8c149f3a"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "16:27",
+          "team": "CH MATARÓ",
+          "player": "",
+          "score": "",
+          "description": "TIEMPO MUERTO",
+          "details": [
+            "TIEMPO MUERTO",
+            "CH MATARÓ"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "6625a99d04428865cd906575a03416d975edb33f9f7a857a0380b53f6b424992"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "16:48",
+          "team": "CH MATARÓ",
+          "player": "",
+          "score": "",
+          "description": "FALTA CH MATARÓ",
+          "details": [
+            "1",
+            "FALTA CH MATARÓ"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "c26d37ade34a1ccc88a694fee763fc9608a4a652a8978094021e7829a019ab36"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "25:00",
+          "team": "CP VILA-SANA COOP D'IVARS",
+          "player": "#8 GOMEZ PUJADO, GIMENA AYLEN",
+          "score": "0-1",
+          "description": "GOL CP VILA-SANA COOP D'IVARS",
+          "details": [
+            "0 - 1",
+            "GOL CP VILA-SANA COOP D'IVARS",
+            "#8 GOMEZ PUJADO, GIMENA AYLEN"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "eca46e71efe7498247371caef8216b28b396379697474415574b4efc38b2d842"
+        }
+      ],
+      "capturedAt": "2026-12-16T20:33:00.000Z",
+      "validated": true,
+      "headerVerified": true,
+      "officialPeriod": 1,
+      "periodObservedAt": "2026-12-16T20:33:00.000Z",
+      "teamFouls": {
+        "home": 3,
+        "away": 2
+      },
+      "teamFoulsObservedAt": "2026-12-16T20:33:00.000Z",
+      "homeScore": 0,
+      "awayScore": 2,
+      "matchStatus": "EN JOC",
+      "startConfirmed": true
+    },
+    {
+      "leagueId": "3569",
+      "matchId": "34670",
+      "fixture": {
+        "iso": "2026-12-16",
+        "time": "21:00",
+        "home": "UNIKAL HC RAXOI",
+        "away": "ESNECA FRAGA",
+        "homeScore": 0,
+        "awayScore": 2,
+        "matchId": "34670",
+        "status": "PRIMERA PART",
+        "homeTeamId": "3761",
+        "awayTeamId": "3728",
+        "venue": "PABELLON SANTIAGO VITE",
+        "round": "8",
+        "officialDate": "2026-12-16",
+        "officialTime": "21:00",
+        "dateProvisional": false,
+        "timeProvisional": false,
+        "scheduleConfirmed": true,
+        "leagueId": "3569",
+        "competition": "OK LIGA IBERDROLA",
+        "homeLogo": "/rfep/images/logos_clubes/338.png",
+        "awayLogo": "/rfep/images/logos_clubes/537_1.png",
+        "scheduleIssue": null,
+        "videoUrl": "https://www.okliga.tv/player/2433",
+        "capturedAt": "2026-12-16T20:33:00.000Z",
+        "scoreUpdatedAt": "2026-12-16T20:33:00.000Z",
+        "internalId": "rfep:2026/2027:3569:49f4bb9fb5bcf9c6745121ba1c53ebfc1821524e1f39b1ae377a33fa03c80b03"
+      },
+      "incidents": [
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "06:55",
+          "team": "ESNECA FRAGA",
+          "player": "",
+          "score": "",
+          "description": "TIEMPO MUERTO",
+          "details": [
+            "TIEMPO MUERTO",
+            "ESNECA FRAGA"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "0350b47b8c199398730cb6b9fa25a5f6612fab589ee147076734ae0a8428128d"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "06:55",
+          "team": "UNIKAL HC RAXOI",
+          "player": "",
+          "score": "",
+          "description": "FALTA UNIKAL HC RAXOI",
+          "details": [
+            "3",
+            "FALTA UNIKAL HC RAXOI"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "a68b9c452dcf503d5d068653ab0c3ce5d9a98061322fc1369529a7346ad6a49e"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "10:13",
+          "team": "ESNECA FRAGA",
+          "player": "",
+          "score": "",
+          "description": "TIEMPO MUERTO",
+          "details": [
+            "TIEMPO MUERTO",
+            "ESNECA FRAGA"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "27cb9009aec4407fb297a7102d7e5897b96458a08dcb3811362873d176ce6f3c"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "12:22",
+          "team": "ESNECA FRAGA",
+          "player": "",
+          "score": "",
+          "description": "FALTA ESNECA FRAGA",
+          "details": [
+            "1",
+            "FALTA ESNECA FRAGA"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "88e29105c0900b6f19ea8977bfd2899f8d69c90c97a2db4b12d3347073a75a2c"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "14:40",
+          "team": "ESNECA FRAGA",
+          "player": "#28 SOTO, ADRIANA ANGELA ESTEFANIA",
+          "score": "0-2",
+          "description": "GOL ESNECA FRAGA",
+          "details": [
+            "0 - 2",
+            "GOL ESNECA FRAGA",
+            "#28 SOTO, ADRIANA ANGELA ESTEFANIA",
+            "Ast: #19 RUBIO RAMON,MARLENA"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "c04acf8e90ae6320b99c6983c378fb7d17763a109ef967a15dfc81a7233ea000"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "16:59",
+          "team": "UNIKAL HC RAXOI",
+          "player": "",
+          "score": "",
+          "description": "TIEMPO MUERTO",
+          "details": [
+            "TIEMPO MUERTO",
+            "UNIKAL HC RAXOI"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "3ba5fa5d2c848f3196fa8e57058dace6098b22d6eba0f234da90ab9499abdeb4"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "19:45",
+          "team": "UNIKAL HC RAXOI",
+          "player": "",
+          "score": "",
+          "description": "FALTA UNIKAL HC RAXOI",
+          "details": [
+            "2",
+            "FALTA UNIKAL HC RAXOI"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "604e5610358fc6a0f55a853bb294b2ec83f12c29944ca593ffeec362b5e18d99"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "20:17",
+          "team": "UNIKAL HC RAXOI",
+          "player": "",
+          "score": "",
+          "description": "FALTA UNIKAL HC RAXOI",
+          "details": [
+            "1",
+            "FALTA UNIKAL HC RAXOI"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "5fa5ae81c008cdef20927eacd7d1db3046474ee3d08e564a6e46a2e19ae49eae"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "23:08",
+          "team": "ESNECA FRAGA",
+          "player": "#19 RUBIO RAMON, MARLENA",
+          "score": "0-1",
+          "description": "GOL ESNECA FRAGA",
+          "details": [
+            "0 - 1",
+            "GOL ESNECA FRAGA",
+            "#19 RUBIO RAMON, MARLENA"
+          ],
+          "observedAt": "2026-12-16T20:33:00.000Z",
+          "ordinal": 1,
+          "eventId": "d490f306787df596dacf233b03b3e22004a0dada613e3d4b1907938fe124c9bc"
+        }
+      ],
+      "capturedAt": "2026-12-16T20:33:00.000Z",
+      "validated": true,
+      "headerVerified": true,
+      "officialPeriod": 1,
+      "periodObservedAt": "2026-12-16T20:33:00.000Z",
+      "teamFouls": {
+        "home": 3,
+        "away": 1
+      },
+      "teamFoulsObservedAt": "2026-12-16T20:33:00.000Z",
+      "homeScore": 0,
+      "awayScore": 2,
+      "matchStatus": "EN JOC",
+      "startConfirmed": true
     }
   ]
 }
