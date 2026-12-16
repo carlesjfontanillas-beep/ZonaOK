@@ -28,7 +28,8 @@ def is_hc(row):
 
 
 def plan(payload, catalog, now):
-    if payload.get("schema") != "zonaok-mac-hc-v1" or payload.get("source") != "FECAPA:Marcador FCP":
+    preview = payload.get("schema") == "zonaok-fcp-marker-preview-v1" and payload.get("source") == "https://www.hoqueipatins.fecapa.cat/"
+    if not preview and (payload.get("schema") != "zonaok-mac-hc-v1" or payload.get("source") != "FECAPA:Marcador FCP"):
         raise ValueError("Format o font incorrectes")
     if catalog.get("schema") != "zonaok-partits-total-v1" or not isinstance(catalog.get("matches"), list):
         raise ValueError("Catàleg incorrecte")
@@ -39,17 +40,23 @@ def plan(payload, catalog, now):
     rows = payload.get("rows")
     if not isinstance(rows, list) or len(rows) > 3000:
         raise ValueError("Lot incorrecte")
-    by_key, by_id = collections.defaultdict(list), collections.defaultdict(list)
+    by_key, by_code, by_id = collections.defaultdict(list), collections.defaultdict(list), collections.defaultdict(list)
     for i, t in enumerate(catalog["matches"]):
         if not is_hc(t):
             continue
         by_key[key(t)].append(i)
+        if norm(t.get("homeCode")) and norm(t.get("awayCode")):
+            by_code[key({**t, "home": t["homeCode"], "away": t["awayCode"]})].append(i)
         mid = str(t.get("matchId") or "")
         if mid.isdecimal():
             by_id[mid].append(i)
     proposed, rejected = collections.defaultdict(list), collections.Counter()
     for r in rows:
         try:
+            if preview and isinstance(r, dict):
+                recent = [local.date() - dt.timedelta(days=i) for i in range(2)]
+                iso = next((d.isoformat() for d in recent if (d.day, d.month) == (r.get("day"), r.get("month"))), "")
+                r = {**r, "iso": iso, "home": r.get("homeCode"), "away": r.get("awayCode")}
             if not isinstance(r, dict) or not is_hc(r) or r.get("status") != "FINAL":
                 raise ValueError
             h, a = r.get("homeScore"), r.get("awayScore")
@@ -65,7 +72,7 @@ def plan(payload, catalog, now):
             continue
         mid = str(r.get("matchId") or "")
         ids = by_id[mid] if mid.isdecimal() else []
-        exact = by_key[key(r)]
+        exact = list(set(by_key[key(r)] + (by_code[key(r)] if preview else [])))
         # ID optional: exact date, time, competition and both teams, with no guessing.
         if len(ids) == 1 and (not exact or ids[0] in exact):
             i = ids[0]
@@ -102,6 +109,10 @@ def self_test():
     c = dict(schema="zonaok-partits-total-v1", matches=[x])
     assert len(plan(p, c, now)["changes"]) == 1
     assert x.get("homeScore") is None
+    original = dict(schema="zonaok-fcp-marker-preview-v1", source="https://www.hoqueipatins.fecapa.cat/",
+                    capturedAt=now.isoformat(), rows=[{**new, "day": 16, "month": 12, "homeCode": "AC", "awayCode": "BC"}])
+    assert not plan(original, c, now)["changes"]
+    assert len(plan(original, {**c, "matches": [{**x, "homeCode": "AC", "awayCode": "BC"}]}, now)["changes"]) == 1
     assert not plan(p, {**c, "matches": [x, x]}, now)["changes"]
     assert not plan(p, {**c, "matches": [{**x, "homeScore": 2, "awayScore": 1}]}, now)["changes"]
     assert not plan({**p, "rows": [new, {**new, "awayScore": 1}]}, c, now)["changes"]
