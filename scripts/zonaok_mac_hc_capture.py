@@ -1,0 +1,123 @@
+"""Plan HC score updates from a Mac file. Never contacts a federation or writes production."""
+import argparse
+import collections
+import datetime as dt
+import json
+import re
+import unicodedata
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+FIELDS = ("iso", "time", "competition", "home", "away")
+
+
+def norm(value):
+    if not isinstance(value, str) or len(value) > 200:
+        return ""
+    return " ".join(re.findall(r"[A-Z0-9]+", unicodedata.normalize("NFKD", value).encode("ascii", "ignore").decode().upper()))
+
+
+def key(row):
+    return tuple(norm(row.get(f)) for f in FIELDS)
+
+
+def is_hc(row):
+    return str(row.get("matchId") or "").split(":")[0].upper() not in ("HE", "WS") and all(
+        str(row.get(f) or "HC").upper() in ("HC", "FECAPA", "FCP") for f in ("sport", "federation")
+    )
+
+
+def plan(payload, catalog, now):
+    if payload.get("schema") != "zonaok-mac-hc-v1" or payload.get("source") != "FECAPA:Marcador FCP":
+        raise ValueError("Format o font incorrectes")
+    if catalog.get("schema") != "zonaok-partits-total-v1" or not isinstance(catalog.get("matches"), list):
+        raise ValueError("Catàleg incorrecte")
+    captured = dt.datetime.fromisoformat(payload["capturedAt"].replace("Z", "+00:00"))
+    if captured.tzinfo is None or not -300 <= (now - captured).total_seconds() <= 86400:
+        raise ValueError("Captura fora de la finestra autoritzada")
+    local = captured.astimezone(ZoneInfo("Europe/Madrid"))
+    rows = payload.get("rows")
+    if not isinstance(rows, list) or len(rows) > 3000:
+        raise ValueError("Lot incorrecte")
+    by_key, by_id = collections.defaultdict(list), collections.defaultdict(list)
+    for i, t in enumerate(catalog["matches"]):
+        if not is_hc(t):
+            continue
+        by_key[key(t)].append(i)
+        mid = str(t.get("matchId") or "")
+        if mid.isdecimal():
+            by_id[mid].append(i)
+    proposed, rejected = collections.defaultdict(list), collections.Counter()
+    for r in rows:
+        try:
+            if not isinstance(r, dict) or not is_hc(r) or r.get("status") != "FINAL":
+                raise ValueError
+            h, a = r.get("homeScore"), r.get("awayScore")
+            if any(type(x) is not int or not 0 <= x <= 100 for x in (h, a)):
+                raise ValueError
+            if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", r["iso"]) or not re.fullmatch(r"\d{2}:\d{2}", r["time"]):
+                raise ValueError
+            kickoff = dt.datetime.fromisoformat(r["iso"] + "T" + r["time"]).replace(tzinfo=local.tzinfo)
+            if not all(key(r)) or kickoff > local or not 0 <= (local.date() - kickoff.date()).days <= 1:
+                raise ValueError
+        except (ValueError, KeyError, TypeError):
+            rejected["invalid_or_outside_window"] += 1
+            continue
+        mid = str(r.get("matchId") or "")
+        ids = by_id[mid] if mid.isdecimal() else []
+        exact = by_key[key(r)]
+        # ID optional: exact date, time, competition and both teams, with no guessing.
+        if len(ids) == 1 and (not exact or ids[0] in exact):
+            i = ids[0]
+            target = catalog["matches"][i]
+            if tuple(target.get(f) for f in ("iso", "time")) != (r["iso"], r["time"]):
+                rejected["id_conflict"] += 1
+                continue
+        elif len(exact) == 1 and not ids and (not mid or not catalog["matches"][exact[0]].get("matchId")):
+            i = exact[0]
+        else:
+            rejected["unmatched_or_ambiguous"] += 1
+            continue
+        proposed[i].append((h, a))
+    changes = []
+    for i, scores in sorted(proposed.items()):
+        t = catalog["matches"][i]
+        if len(set(scores)) != 1:
+            rejected["conflicting_results"] += 1
+            continue
+        if t.get("homeScore") is not None or t.get("awayScore") is not None or norm(t.get("status")) not in ("", "PREVIA", "PROGRAMAT", "PENDENT"):
+            rejected["already_scored_or_not_scheduled"] += 1
+            continue
+        h, a = scores[0]
+        changes.append({"index": i, **{f: t.get(f) for f in FIELDS}, "matchId": t.get("matchId"), "homeScore": h, "awayScore": a})
+    return {"received": len(rows), "changes": changes, "rejected": dict(rejected), "published": False}
+
+
+def self_test():
+    now = dt.datetime(2026, 12, 16, 10, tzinfo=dt.timezone.utc)
+    x = dict(iso="2026-12-16", time="09:00", competition="ALEVÍ OR 1", home="A Club", away="B Club")
+    new = {**x, "status": "FINAL", "homeScore": 0, "awayScore": 0}
+    p = dict(schema="zonaok-mac-hc-v1", source="FECAPA:Marcador FCP", capturedAt=now.isoformat(),
+             rows=[new, {**new, "sport": "HE"}, {**new, "iso": "2026-12-12"}, {**new, "away": "Unknown"}, {**new, "status": "LIVE"}])
+    c = dict(schema="zonaok-partits-total-v1", matches=[x])
+    assert len(plan(p, c, now)["changes"]) == 1
+    assert x.get("homeScore") is None
+    assert not plan(p, {**c, "matches": [x, x]}, now)["changes"]
+    assert not plan(p, {**c, "matches": [{**x, "homeScore": 2, "awayScore": 1}]}, now)["changes"]
+    assert not plan({**p, "rows": [new, {**new, "awayScore": 1}]}, c, now)["changes"]
+    print("OK: 0–0 sense ID, històric, RFEP, directe, ambigüitat, conflictes i marcadors existents")
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser()
+    cli.add_argument("--self-test", action="store_true")
+    cli.add_argument("--input", type=Path)
+    cli.add_argument("--catalog", type=Path, default=Path("zonaok-tots-partits.json"))
+    args = cli.parse_args()
+    if args.self_test:
+        self_test()
+    else:
+        if not args.input or args.input.stat().st_size > 2_000_000:
+            cli.error("Cal un fitxer de captura (màxim 2 MB)")
+        report = plan(json.loads(args.input.read_text()), json.loads(args.catalog.read_text()), dt.datetime.now(dt.timezone.utc))
+        print(json.dumps(report, ensure_ascii=False, indent=2))
