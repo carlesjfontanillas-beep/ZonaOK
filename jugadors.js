@@ -381,7 +381,7 @@ async function openRankPlayer(id){
 }
 function backToRanking(){const prev=rankHistory.pop();if(!prev||!byId(prev.id))return;active=prev.id;tab=prev.tab;membershipKey=prev.membershipKey;rankingCategory=prev.rankingCategory;renderProfile();requestAnimationFrame(()=>window.scrollTo(0,prev.scroll))}
 function back(){if(embeddedCategory){renderEmbeddedScorers();return}rankHistory=[];active=null;profile.hidden=true;search.hidden=false;renderList();window.scrollTo(0,0)}
-const key=m=>m.leagueId+'|'+m.teamFilterId;
+const key=m=>(m.statsLeagueId||m.leagueId)+'|'+m.teamFilterId;
 const ALL='all';
 const Totals=window.ZonaOKPlayerTotals;
 function profileTotals(rows,matches,universe,allMatches){

@@ -3,7 +3,7 @@
 'use strict';
 const fields=['played','goals','assists','yellowCards','blueCards','redCards'];
 const num=x=>Number.isInteger(x)&&x>=0;
-const memberKey=m=>m.leagueId+'|'+m.teamFilterId;
+const memberKey=m=>(m.statsLeagueId||m.leagueId)+'|'+m.teamFilterId;
 const category=m=>{
  const raw=String(m.groupName||m.leagueName||'').trim();
  const label=raw.replace(/\s+(?:GRUP|GRUPO|GROUP)\s+[A-Z0-9]+$/i,'').replace(/(\b(?:OR|PLATA|BRONZE|BRONCE|GOLD|SILVER))\s+\d+$/i,'$1').trim();
