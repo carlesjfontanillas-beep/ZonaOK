@@ -205,6 +205,11 @@ def self_test():
     assert not plan({**p, "rows": [rx]}, {**c, "matches": [cx, cx]}, now)["changes"]
     assert not plan({**p, "rows": [{**rx, "time": "09:05"}]}, {**c, "matches": [cx]}, now)["changes"]
     assert not plan({**p, "rows": [{**rx, "competition": "OK LIGA"}]}, {**c, "matches": [{**cx, "competition": "OK LIGA"}]}, now)["changes"]
+    official_x = {**x, "competition": "NACIONAL CATALANA MASCULINA", "leagueId": "4774",
+                  "home": "CAPELLADES", "away": "CE ARENYS DE MUNT SOLARTRADEX"}
+    official_r = {**new, "competition": official_x["competition"], "home": "NAC", "away": "ADM"}
+    assert len(plan({**p, "rows": [official_r]}, {**c, "matches": [official_x]}, now)["changes"]) == 1
+    assert not plan({**p, "rows": [{**official_r, "home": "ADM", "away": "NAC"}]}, {**c, "matches": [official_x]}, now)["changes"]
     print(f"Motor Live compartit: {len(shared['teamAliases'])} equivalències oficials de grup i {len(shared['manualAliases'])} entrades revisades; controls de duplicats, horari i RFEP correctes.")
 
 
