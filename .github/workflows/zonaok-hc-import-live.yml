@@ -1,5 +1,5 @@
 name: "ZonaOK - HC Import Live"
-run-name: "ZonaOK - HC Import Live · calendari 4774 amb WebKit (només lectura)"
+run-name: "ZonaOK - HC Import Live · origen del 403 de FECAPA (només lectura)"
 on:
   push:
     branches: [diag/hc-live-webkit-20261216]
@@ -28,61 +28,67 @@ jobs:
           python -m pip install 'playwright>=1.55,<2' 'jsonschema>=4.23,<5'
           python -m playwright install --with-deps webkit
           timeout 30s python scripts/zonaok_browser_smoke.py webkit
-      - name: Llegir la taula del calendari 4774
+      - name: Identificar el servidor que emet el 403
         run: |
           python - <<'PY'
           from collections import Counter
           import json
+          import re
           from urllib.parse import urlsplit
-          from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeout
+          from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeout, Error as PlaywrightError
           
           url = 'https://www.hoqueipatins.fecapa.cat/?liga=4774&vista=calendar'
-          seen, failed, errors = [], [], []
-          def label(raw):
-              p = urlsplit(raw)
-              return (p.hostname or '') + p.path
-          def response(r):
-              if r.request.resource_type not in {'document','script','fetch','xhr','stylesheet'}:
-                  return
-              h = r.headers
-              seen.append({'route':label(r.url),'status':r.status,'kind':r.request.resource_type,
-                           'mime':h.get('content-type','').split(';')[0],
-                           **({'ray':h['cf-ray']} if r.status >= 400 and 'cf-ray' in h else {})})
-          with sync_playwright() as p:
-              browser = p.webkit.launch(headless=True)
-              print('WebKit:', browser.version, flush=True)
-              page = browser.new_page()
-              page.on('response', response)
-              page.on('requestfailed', lambda r: failed.append({'route':label(r.url),'type':r.resource_type}) if r.resource_type in {'document','script','fetch','xhr'} else None)
-              page.on('pageerror', lambda e: errors.append(e.name))
+          denials = []
+          def observe(r):
+              u = urlsplit(r.url)
+              if r.status == 403 and u.hostname in ('api.sidgad.com','www.server2.sidgad.es','www.hoqueipatins.fecapa.cat'):
+                  denials.append(r)
+          
+          def summarize(r):
+              u = urlsplit(r.url)
+              h = r.all_headers()
+              # Do not log request headers, cookies, tokens, queries or the raw body.
+              allow = ('server','via','cf-ray','cf-mitigated','x-request-id','x-correlation-id',
+                       'x-mitmproxy-blocked-reason','x-envoy-upstream-service-time','x-cache','x-amz-cf-id',
+                       'x-azure-ref','x-sucuri-id','retry-after','content-type')
+              headers = {k:re.sub(r'[^a-zA-Z0-9 ._:;=,+/()@-]','',h[k])[:160] for k in allow if k in h}
               try:
-                  page.goto(url, wait_until='domcontentloaded', timeout=25000)
-                  page.wait_for_function("""() => [...document.querySelectorAll('table tr')].some(r => {
-                    const s=r.innerText; return /\\d{2}\\/\\d{2}\\/2026/.test(s) && /\\d{2}:\\d{2}/.test(s)
-                      && r.querySelectorAll('td').length>=5;
-                  })""", timeout=25000)
+                  body = r.body()[:16384].decode('utf-8','replace')
+              except PlaywrightError:
+                  body = ''
+              signatures = {label:pattern for label,pattern in [
+                    ('cloudflare',r'cloudflare'),('cloudflare_block',r'you have been blocked|attention required|cf-error-details'),
+                    ('challenge',r'just a moment|cf-chl|challenge-platform'),
+                    ('access_denied',r'access denied|request (?:is )?blocked'),('forbidden',r'forbidden'),
+                    ('token_rejected',r'(?:invalid|expired|missing|invalidated) (?:access |auth )?token|token (?:is )?(?:invalid|expired|required)'),
+                    ('robots_denied',r'robots[_ ]denied'),('network_policy',r'network policy|egress policy|url.*not allowed|proxy blocked'),
+                    ('mitmproxy',r'mitmproxy'),('envoy',r'envoy'),('nginx',r'nginx'),
+                    ('akamai',r'akamai|errors\.edgesuite\.net'),('imperva',r'incapsula|imperva'),
+                    ('sucuri',r'sucuri'),('modsecurity',r'modsecurity'),('azure',r'azure front door'),
+                    ('vercel',r'vercel'),('fastly',r'fastly'),('haproxy',r'haproxy'),('squid',r'squid'),
+                    ('webcache',r'webcache'),('openai',r'openai'),('sidgad',r'sidgad'),
+                    ('request_blocked_by_client_policy',r'client policy|blocked by policy|administrative rules'),
+                    ('federation',r'fecapa|fcpatinatge')]}
+              hits=[k for k,p in signatures.items() if re.search(p, body,re.I)]
+              cf_code=re.search(r'(?:error\s*(?:code)?\s*[:#]?\s*|class="cf-error-code">\s*)(10(?:06|07|08|09|10|12|15|20))\b',body,re.I)
+              title=re.search(r'<title[^>]*>([^<]{1,120})</title>',body,re.I)
+              safe_title=[k for k,p in signatures.items() if title and re.search(p,title.group(1),re.I)]
+              return dict(host=u.hostname,path=u.path,method=r.request.method,status=r.status,headers=headers,
+                          body_markers=hits,title_markers=safe_title,cloudflare_error=cf_code.group(1) if cf_code and 'cloudflare' in hits else None)
+          
+          with sync_playwright() as p:
+              browser=p.webkit.launch()
+              page=browser.new_page()
+              page.on('response', observe)
+              try:
+                  nav=page.goto(url,wait_until='domcontentloaded',timeout=20000)
+                  print('Pàgina:', nav.status if nav else None, 'WebKit:', browser.version,flush=True)
+                  page.wait_for_load_state('networkidle',timeout=9000)
               except PlaywrightTimeout:
-                  print('Temps d’espera esgotat abans de veure files de partit.', flush=True)
-              dom = page.evaluate("""() => {
-                const rows = [...document.querySelectorAll('table tr')].map(r=>r.innerText);
-                const games = rows.filter(r=>/\\d{2}\\/\\d{2}\\/20\\d{2}/.test(r));
-                return {tableCount:document.querySelectorAll('table').length,matchRows:games.length,
-                  example:games.find(r=>r.includes('SOLARTRADEX') && r.includes('VOLTREGÀ') && /2\\s*:\\s*2/.test(r))?.replace(/\\s+/g,' ').slice(0,230) ?? null,
-                  loading:[...document.querySelectorAll('body *')].some(e=>e.childElementCount===0 &&
-                    ['Carregant','Cargando','Loading'].some(s=>e.textContent.trim().startsWith(s)) && e.getClientRects().length)};
-              }""")
+                  pass
+              report=[summarize(r) for r in denials[:8]]
+              print(json.dumps(report,ensure_ascii=False),flush=True)
               browser.close()
-          report = {'dom':dom,'responses':seen,'failed':failed,'exceptionTypes':dict(Counter(errors))}
-          with open('hc-calendar-4774-report.json','w') as f:
-              json.dump(report,f,ensure_ascii=False,indent=2)
-          print(json.dumps(report,ensure_ascii=False),flush=True)
-          if not (dom['matchRows'] and dom['example']):
-              raise SystemExit('Taula o marcador de contrast no verificat.')
+          if not report:
+              raise SystemExit('Aquesta navegació no ha reproduït el 403.')
           PY
-      - name: Desar diagnòstic del calendari
-        if: always()
-        uses: actions/upload-artifact@v6
-        with:
-          name: hc-calendar-4774-report
-          path: hc-calendar-4774-report.json
-          if-no-files-found: warn
