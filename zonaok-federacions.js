@@ -252,7 +252,7 @@ function announce(){
 }
 function emit(changed=false){if(changed)window.dispatchEvent(new CustomEvent('zonaok:federacio-canvi',{detail:current}));announce();window.dispatchEvent(new CustomEvent('zonaok:federacio-dades',{detail:current}))}
 let seq=0;
-function refresh(changed=false,force=false){const token=++seq;emit(changed);return ready(force).then(()=>{if(token===seq)emit(false)})}
+function refresh(changed=false,force=false){const token=++seq;emit(changed);if(window.ZonaOKPlayersLazy)return Promise.resolve();return ready(force).then(()=>{if(token===seq)emit(false)})}
 function select(v){if(!valid(v))return;const changed=v!==current;current=v;try{localStorage.setItem(KEY,v)}catch{}update();refresh(changed)}
 function update(){
  if(!bar)return;for(const b of bar.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.federation===current));
