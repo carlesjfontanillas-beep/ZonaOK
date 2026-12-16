@@ -157,7 +157,7 @@ async function loadPlayer(pid){
  }catch{return false;}
 }
 
-const api=preview?{...demo,preview:true,get loaded(){return true}}:{players,memberships,appearances,norm,read,write,fav,assign,list,matchesFor,teamMatches,ingest,loadIndex,loadPlayer,detailReady:pid=>loaded||details.has(pid),get indexReady(){return !!slim||loaded},get seasonFixtures(){return seasonFixtures},preview:false,get loaded(){return loaded}};
+const api=preview?{...demo,preview:true,get loaded(){return true}}:{players,memberships,appearances,norm,read,write,fav,assign,list,matchesFor,teamMatches,ingest,loadIndex,loadPlayer,readBlock:readPlayerBlock,detailReady:pid=>loaded||details.has(pid),get indexReady(){return !!slim||loaded},get seasonFixtures(){return seasonFixtures},preview:false,get loaded(){return loaded}};
 window.ZonaOKJugadors=api;
 function mount(){
  const host=document.getElementById('jp-data-status');if(!host)return;

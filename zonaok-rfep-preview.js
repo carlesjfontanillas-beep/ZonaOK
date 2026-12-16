@@ -57,7 +57,10 @@ function filterPlayers(players,filters,query,favorites,scope,order){
 const PREF_KEY='zonaok.jugadors.preferences.v1';
 function readFav(){try{const a=JSON.parse(localStorage.getItem(KEY)||'[]');const p=JSON.parse(localStorage.getItem(PREF_KEY)||'{}');return new Set([...(Array.isArray(a)?a:[]),...(Array.isArray(p.favorites)?p.favorites:[])].filter(x=>typeof x==='string'&&x.startsWith('HE:')))}catch{return new Set()}}
 
-let players=[],memberships=[],index=new Map(),loaded=false,failed=false,pending=null;
+let players=[],memberships=[],index=new Map(),loaded=false,failed=false,pending=null,slim=null,indexRead=null;
+function installPlayers(rows){players=rows;memberships=players.flatMap(p=>p.memberships);index=new Map(players.map(p=>[p.playerId,p.memberships]));}
+function loadIndex(){if(loaded||slim)return Promise.resolve(true);if(!indexRead)indexRead=Promise.resolve(window.ZonaOKJugadors?.readBlock?.('he-index.json')).then(p=>{if(p?.schema!=='zonaok-jugadors-federats-v1'||!p.players?.length)throw Error('Índex HE no disponible');slim=p.snapshot;if(!loaded)installPlayers(p.players);return true;}).catch(()=>load()).finally(()=>{indexRead=null;window.dispatchEvent(new Event('zonaok:he-jugadors-loaded'));});return indexRead;}
+async function profileFor(id){if(slim){try{const key=String(Number(id.split(':')[1])%64).padStart(2,'0'),packet=await window.ZonaOKJugadors.readBlock('he-'+key+'.json');if(packet.snapshot===slim&&Array.isArray(packet.players?.[id]))return packet.players[id];}catch{}}return (await profiles()).filter(r=>'HE:'+r.playerId===id);}
 function publish(p,c,r){
  players=normalizePlayers(p,c,r).map(p=>({...p,playerId:p.id,federation:'HE'}));
  memberships=players.flatMap(p=>p.memberships.map(m=>({...m,playerId:p.id,clubName:m.club,teamName:m.team,groupName:m.competition,leagueName:m.competition})));
@@ -80,12 +83,12 @@ function load(force=false){
 }
 let profileCache=null;
 async function profiles(force=false){if(!profileCache||force)profileCache=fetch('esp/fitxes-calculades.json',{cache:'no-cache'}).then(async r=>{if(!r.ok)throw Error('HTTP '+r.status);const p=await r.json();if(!Array.isArray(p.rows)||!(p.source==='RFEP-actes-calculat'||(p.source==='RFEP'&&p.derivedBy==='ZonaOK'&&p.schema==='zonaok-he-reconstructed-v1')))throw Error('Format HE incorrecte');return p.rows.filter(r=>!F.hiddenCompetition(r))}).catch(e=>{profileCache=null;throw e});return profileCache;}
-const api={normalizePlayers,keeperTotals,filterPlayers,profiles,readFav,toggle,load,get players(){return players},get memberships(){return memberships},get loaded(){return loaded},get failed(){return failed},list:id=>index.get(id)||[]};
+const api={normalizePlayers,keeperTotals,filterPlayers,profiles,profileFor,readFav,toggle,load,loadIndex,get indexReady(){return !!slim||loaded},get players(){return players},get memberships(){return memberships},get loaded(){return loaded},get failed(){return failed},list:id=>index.get(id)||[]};
 window.ZonaOKHEJugadors=api;
 if(typeof module!=='undefined'&&module.exports){module.exports=api;return}
 function mount(){
  const params=new URLSearchParams(location.search);
- if(params.get('playerFrame')==='1'&&/^HE:\d+$/.test(params.get('playerId')||'')){load();return}
+ if(params.get('playerFrame')==='1'&&/^HE:\d+$/.test(params.get('playerId')||'')){loadIndex();return}
  if(!document.getElementById('jp-search-panel')||document.documentElement.classList.contains('zok-scorers-frame')||params.get('golejadors'))return;
  const sync=()=>{if(!window.ZonaOKPlayersLazy&&F.mode!=='cat')load()};
  window.addEventListener('zonaok:federacio-canvi',sync);

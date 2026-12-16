@@ -8,7 +8,11 @@ const masterRaw=source('imports/jugadors-master.json.gz'),fixturesRaw=source('zo
 let yearsRaw=Buffer.from('{}');try{yearsRaw=source('imports/jugadors-anys.json')}catch{}
 const master=JSON.parse(zlib.gunzipSync(masterRaw)), catalog=JSON.parse(fixturesRaw), years=JSON.parse(yearsRaw);
 if(!Array.isArray(catalog.matches)||!catalog.matches.length)throw Error('Missing season fixtures');
-const window={}, ctx=vm.createContext({window,module:{exports:{}},localStorage:{getItem:()=>null},location:{search:''},URL,URLSearchParams,document:{readyState:'loading',getElementById:()=>null,addEventListener(){}},Event:class{}});
+const window={}, ctx=vm.createContext({window,module:{exports:{}},fetch:async url=>{
+ const file=new URL(String(url),'https://local.invalid/').pathname.slice(1);
+ const clean=path.resolve(root,file);if(!clean.startsWith(root+path.sep))throw Error('Invalid local asset');
+ return {ok:true,json:async()=>JSON.parse(fs.readFileSync(clean,'utf8'))};
+},localStorage:{getItem:()=>null},location:{search:''},URL,URLSearchParams,document:{baseURI:'https://local.invalid/',readyState:'loading',getElementById:()=>null,addEventListener(){}},Event:class{}});
 window.dispatchEvent=()=>{};
 for(const p of ['jugadors-dades-prova.js','zonaok-federacions.js','jugadors-data.js'])vm.runInContext(String(source(p)),ctx,{filename:p});
 const D=window.ZonaOKJugadors;
@@ -46,3 +50,52 @@ for(const [k,players] of buckets)write('p-'+k+'.json',{players});
 for(const [k,matches] of fixtureGroups)write('l-'+k+'.json',{matches});
 write('index.json',{schema:'zonaok-jugadors-blocs-v1',seasonId:master.seasonId,teams,players:index,leagues:[...fixtureGroups.keys()]});
 console.log('Jugadors:',index.length,'· blocs:',buckets.size,'· lligues:',fixtureGroups.size);
+
+function readRows(file){const p=JSON.parse(source(file));if(!Array.isArray(p.rows))throw Error('Invalid '+file);return p.rows;}
+function writeFederation(prefix,players,data,rev){
+ const rows=new Map();
+ for(const p of players){
+  const block=String(Number(p.playerId.split(':')[1])%64).padStart(2,'0');
+  if(!rows.has(block))rows.set(block,{});
+  rows.get(block)[p.playerId]=data(p);
+ }
+ for(const [block,values] of rows)write(prefix+'-'+block+'.json',{snapshot:rev,players:values});
+ write(prefix+'-index.json',{schema:'zonaok-jugadors-federats-v1',snapshot:rev,players});
+}
+async function extra(){
+ const F=window.ZonaOKFederacions;
+ try{
+  vm.runInContext(String(source('zonaok-rfep-preview.js')),ctx);
+  const a=JSON.parse(source('esp/jugadors-parcial.json')),league=JSON.parse(source('esp/classificacions.json'));
+  const detail=readRows('esp/fitxes-calculades.json'),byId=new Map();
+  for(const row of detail){const id='HE:'+row.playerId;if(!byId.has(id))byId.set(id,[]);byId.get(id).push(row);}
+  const raw=ctx.module.exports.normalizePlayers(a,league,null);
+  const players=raw.map(p=>({playerId:p.id,id:p.id,name:p.name,federation:'HE',memberships:p.memberships.map(m=>{
+   const {matches,keeperMatches,...info}=m;
+   return {...info,playerId:p.id,clubName:m.club,teamName:m.team,groupName:m.competition,leagueName:m.competition};
+  })}));
+  const rev=crypto.createHash('sha256').update(source('esp/fitxes-calculades.json')).update(source('esp/jugadors-parcial.json')).digest('hex').slice(0,20);
+  if(players.length&&detail.length)writeFederation('he',players,p=>byId.get(p.playerId)||[],rev);
+ }catch(e){console.warn('HE blocks unavailable:',e.message);}
+ try{
+  vm.runInContext(String(source('zonaok-ws-jugadors.js')),ctx);
+  const roster=readRows('ws/jugadors-parcial.json'),stats=readRows('ws/estadistiques.json'),profiles=readRows('ws/fitxes.json');
+  const players=ctx.module.exports.normalize(roster,stats,profiles);
+  for(const f of ['agenda','resultats','actes'])readRows('ws/'+f+'.json');
+  await Promise.all(['agenda','resultats','actes'].map(F.loadWS));
+  const fixtures=F.wsRows(),apps=new Map(),normal=D.norm;
+  for(const row of fixtures){
+   for(const p of F.wsActa(row)?.report?.rows||[]){
+    const id='WS:'+p.playerId;if(!apps.has(id))apps.set(id,[]);
+    apps.get(id).push({...p,...row,date:row.iso,opponent:p.side==='home'?row.away:row.home,matchId:row.officialMatchId,leagueId:row.leagueId});
+   }
+  }
+  const rev=crypto.createHash('sha256');
+  for(const f of ['agenda','resultats','actes','jugadors-parcial','estadistiques','fitxes'])rev.update(source('ws/'+f+'.json'));
+  if(players.length&&fixtures.length)writeFederation('ws',players,p=>({
+   matches:(apps.get(p.playerId)||[]).filter(a=>p.memberships.some(m=>a.leagueId==='WS:'+m.leagueId&&normal(a.teamName)===normal(m.teamName))),
+   fixtures:fixtures.filter(r=>p.memberships.some(m=>r.leagueId==='WS:'+m.leagueId&&['home','away'].some(side=>r[side+'TeamId']&&m.teamId?String(r[side+'TeamId'])===String(m.teamId):normal(r[side])===normal(m.teamName))))
+  }),rev.digest('hex').slice(0,20));
+ }catch(e){console.warn('WS blocks unavailable:',e.message);}
+}
+extra().catch(e=>{console.error(e);process.exitCode=1;});
