@@ -93,7 +93,71 @@ function ingest(master,catalog,birthYears={}){
  for(const m of ms.values()){if(m.position)continue;const positions=positionsByMember.get(m.playerId+'|'+m.leagueId+'|'+m.teamFilterId)||new Set();if(positions.size===1)m.position=[...positions][0]}
  const memberIds=new Set([...ms.values()].map(m=>m.playerId));players.splice(0,players.length,...[...pmap.values()].filter(p=>memberIds.has(p.playerId)));memberships.splice(0,memberships.length,...ms.values());membershipIndex=new Map();for(const m of memberships){if(!membershipIndex.has(m.playerId))membershipIndex.set(m.playerId,[]);membershipIndex.get(m.playerId).push(m)}appearances.length=0;appearanceIndex=new Map();for(const a of as.values()){appearances.push(a);if(!appearanceIndex.has(a.playerId))appearanceIndex.set(a.playerId,[]);appearanceIndex.get(a.playerId).push(a)}seasonFixtures=Array.isArray(catalog?.matches)?catalog.matches:(Array.isArray(catalog?.rows)?catalog.rows:[]);loaded=true;window.dispatchEvent(new Event('zonaok:jugadors-loaded'));return {players:players.length,memberships:memberships.length,appearances:appearances.length,coverageVerified:master.coverageVerified===true};
 }
-const api=preview?{...demo,preview:true,get loaded(){return true}}:{players,memberships,appearances,norm,read,write,fav,assign,list,matchesFor,teamMatches,ingest,get seasonFixtures(){return seasonFixtures},preview:false,get loaded(){return loaded}};
+let slim=null,slimPending=null;
+const details=new Set(),seasonBlocks=new Map(),blockReads=new Map();
+function readPlayerBlock(file,revision){
+ const request=file+'?v='+encodeURIComponent(revision||'current');
+ if(blockReads.has(request))return blockReads.get(request);
+ const get=(url,gzip=false)=>fetch('jugadors-blocs/'+url,{cache:'no-cache'}).then(r=>{
+  if(!r.ok)throw Error('HTTP '+r.status);
+  return gzip?new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).json():r.json();
+ });
+ const read=(typeof DecompressionStream!=='undefined'
+  ?get(request.replace('.json?','.json.gz?'),true).catch(()=>get(request)):get(request)).then(data=>{if(revision&&data.revision!==revision)throw Error('Versió de jugadors incoherent');return data;}).catch(e=>{blockReads.delete(request);throw e});
+ blockReads.set(request,read);return read;
+}
+function loadIndex(){
+ if(loaded||slim)return Promise.resolve(true);
+ if(slimPending)return slimPending;
+ slimPending=readPlayerBlock('index.json').then(packet=>{
+  if(packet.schema!=='zonaok-jugadors-blocs-v1'||!Array.isArray(packet.players)||!packet.players.length||!Array.isArray(packet.teams)||!Array.isArray(packet.leagues)||!packet.revision)throw Error('Índex de jugadors no vàlid');
+  if(loaded)return true;
+  const nextPlayers=[],nextMembers=[],nextIndex=new Map();
+  for(const [pid,name,birthYear,refs] of packet.players){
+   if(!id(pid)||!name||!Array.isArray(refs))continue;
+   const ms=refs.flatMap(i=>{const t=packet.teams[i];if(!Array.isArray(t))return [];
+    const [leagueId,teamFilterId,teamName,clubName,leagueName,groupName,seasonName,position]=t;
+    return [{playerId:pid,leagueId,teamFilterId,teamName,clubName,leagueName,groupName,seasonName,position:position||undefined,seasonId:packet.seasonId,sports:{}}];});
+   if(!ms.length)continue;
+   nextPlayers.push({playerId:pid,name,birthYear});nextMembers.push(...ms);nextIndex.set(pid,ms);
+  }
+  if(!nextPlayers.length)throw Error('Índex buit');
+  for(const p of nextPlayers)players.push(p);
+  for(const m of nextMembers)memberships.push(m);
+  membershipIndex=nextIndex;
+  slim={revision:packet.revision,leagues:new Set(packet.leagues)};
+  window.dispatchEvent(new Event('zonaok:jugadors-index'));return true;
+ }).catch(()=>false).finally(()=>{slimPending=null});
+ return slimPending;
+}
+async function loadPlayer(pid){
+ if(loaded||details.has(pid))return list(pid).length>0;
+ if(!id(pid)||!await loadIndex()||!list(pid).length)return false;
+ if(loaded)return list(pid).length>0;
+ const revision=slim.revision,idBlock=String(Number(pid)%256).padStart(3,'0');
+ try{
+  const bundle=await readPlayerBlock('p-'+idBlock+'.json',revision);
+  const [person,ms,apps]=bundle.players?.[pid]||[];
+  if(person?.playerId!==pid||!Array.isArray(ms)||!ms.length||!Array.isArray(apps))return false;
+  const leagues=[...new Set(ms.map(m=>m.leagueId))].filter(l=>slim.leagues.has(l));
+  const datasets=await Promise.all(leagues.map(l=>readPlayerBlock('l-'+l+'.json',revision)));
+  if(loaded)return list(pid).length>0;
+  if(details.has(pid))return true;
+  for(let i=0;i<leagues.length;i++)if(Array.isArray(datasets[i].matches))seasonBlocks.set(leagues[i],datasets[i].matches);
+  const unique=new Set();
+  seasonFixtures=[...seasonBlocks.values()].flat().filter(f=>{
+   const k=[f.leagueId||f.league,f.officialMatchId||f.matchId,f.iso,f.time,f.home,f.away,f.homeScore,f.awayScore].join('|');
+   if(unique.has(k))return false;unique.add(k);return true;
+  });
+  const personAt=players.findIndex(p=>p.playerId===pid);if(personAt>=0)players[personAt]=person;
+  const msAt=new Map(ms.map(m=>[m.leagueId+'|'+m.teamFilterId,m]));
+  for(let i=0;i<memberships.length;i++)if(memberships[i].playerId===pid){const m=memberships[i];memberships[i]=msAt.get(m.leagueId+'|'+m.teamFilterId)||m;}
+  membershipIndex.set(pid,ms);appearanceIndex.set(pid,apps);
+  details.add(pid);return true;
+ }catch{return false;}
+}
+
+const api=preview?{...demo,preview:true,get loaded(){return true}}:{players,memberships,appearances,norm,read,write,fav,assign,list,matchesFor,teamMatches,ingest,loadIndex,loadPlayer,detailReady:pid=>loaded||details.has(pid),get indexReady(){return !!slim||loaded},get seasonFixtures(){return seasonFixtures},preview:false,get loaded(){return loaded}};
 window.ZonaOKJugadors=api;
 function mount(){
  const host=document.getElementById('jp-data-status');if(!host)return;

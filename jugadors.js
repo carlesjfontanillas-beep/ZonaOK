@@ -63,7 +63,7 @@ function needsCatalog(codes){
   favoriteCatalogStarts.add(code);
   if(code==='HE')return HE()?.load();
   if(code==='WS')return WS()?.load();
-  return D.loaded?true:window.ZonaOKEnsureFullPlayers?.();
+  return D.indexReady||D.loaded?true:Promise.resolve(D.loadIndex?.()).then(ok=>ok||window.ZonaOKEnsureFullPlayers?.());
  }));
 }
 function catalogForMode(){const m=mode();return m==='all'?['HC','HE','WS']:[m==='ws'?'WS':m==='esp'?'HE':'HC']}
@@ -78,13 +78,17 @@ function warmCatalog(codes){
 }
 let pendingFavorite='';
 async function openSavedFavorite(id,hint){
- if(byId(id)&&listMemberships(id).length){open(id);return;}
+ if(canOpenPlayer(id)){open(id);return;}
  pendingFavorite=id;
  const status=$('jp-unified-status');if(status)status.textContent='Carregant la fitxa de '+(hint?.name||'jugador')+'…';
- await needsCatalog([fed(id)]);
+ if(!isHE(id)&&!isWS(id)&&D.loadPlayer){
+  await D.loadPlayer(id);
+  if(!D.detailReady(id)&&(!D.indexReady||D.list(id).length))await window.ZonaOKEnsureFullPlayers?.();
+  const person=D.players.find(p=>p.playerId===id);if(person)playerIndex.set(id,person);
+ }else await needsCatalog([fed(id)]);
  if(pendingFavorite!==id)return;
  pendingFavorite='';
- if(byId(id)&&listMemberships(id).length){open(id);return;}
+ if(canOpenPlayer(id)){open(id);return;}
  if(status)status.textContent='No s’ha pogut obrir aquesta fitxa. Torna a provar-ho.';
 }
 function drawSavedFavorites(favs,modeKey,list,count,status){
@@ -97,7 +101,7 @@ function drawSavedFavorites(favs,modeKey,list,count,status){
  for(const p of rows){
   if(!p.name)continue;
   const row=el('article','zok-jp-row'),b=btn('',()=>openSavedFavorite(p.playerId,p),'zok-jp-row-main'),ms=listMemberships(p.playerId);
-  if(ms.length&&byId(p.playerId))appendListPlayerInfo(row,b,p,ms);
+  if(ms.length&&canOpenPlayer(p.playerId))appendListPlayerInfo(row,b,p,ms);
   else{
    b.classList.add('zok-jp-list-info');
    const name=el('strong','zok-jp-list-name',p.name);window.ZonaOKFederacions?.markFederation(row,fed(p.playerId),name);
@@ -418,7 +422,7 @@ function appendListPlayerInfo(row,b,p,ms){
  const line=el('span','zok-jp-list-statline');
  const position=el('span','zok-jp-list-position',mixed?'Posició a revisar':keeper?'🥅 Porter':ms.some(x=>x.position==='field')?'Pista':'Posició no verificada');
  line.append(position);
- for(const item of listGoalSummary(p.playerId,ms)){
+ for(const item of (isHE(p.playerId)||isWS(p.playerId)||D.preview||D.loaded||D.detailReady?.(p.playerId)?listGoalSummary(p.playerId,ms):[])){
   const label=item.kind==='field'?item.label+' · '+(item.average==null?'—':decimal(item.average)+(item.averagePartial?'*':''))+'/PJ':item.kind==='keeper'&&(isHE(p.playerId)||listOrder==='stats')?item.label+' · '+(item.value==null?'—':decimal(item.value))+'/PJ':item.label;
   const badge=el('span','zok-jp-keeper zok-jp-goal-total',label);
   badge.title=item.description;badge.setAttribute('aria-label',label+' · '+item.description);line.append(badge);
@@ -435,6 +439,7 @@ function renderSuggestions(rows){
  if(!rows.length)suggestions.append(el('p','zok-jp-note','Cap jugador coincideix amb la cerca i els filtres.'));
  else if(rows.length>8)suggestions.append(el('p','zok-jp-note','Escriu més lletres per afinar la cerca.'));
 }
+let failedStatsLoad=false;
 async function renderList(){
  const token=++renderToken,q=D.norm(searchInput.value),favs=visibleFavorites(),list=$('jp-list'),count=$('jp-count'),pool=visiblePlayers();
  cancelListInput();filteredMembershipCache=new Map();
@@ -450,9 +455,13 @@ async function renderList(){
   return;
  }
  warmCatalog(catalogForMode());
- const ready=mode()==='ws'?WS()?.loaded:mode()==='esp'?HE()?.loaded:mode()==='cat'?D.loaded:D.loaded||HE()?.loaded||WS()?.loaded;orderBar.hidden=!ready;
+ const ready=mode()==='ws'?WS()?.loaded:mode()==='esp'?HE()?.loaded:mode()==='cat'?(D.indexReady||D.loaded):D.indexReady||D.loaded||HE()?.loaded||WS()?.loaded;orderBar.hidden=!ready;
  const status=$('jp-unified-status');if(status){const loading=(mode()!=='esp'&&!D.loaded)||(mode()!=='cat'&&!HE()?.loaded&&!HE()?.failed);status.textContent=pool.length+' jugadors disponibles · Cobertura parcial'+(loading?' · Carregant dades…':mode()!=='cat'&&HE()?.failed?' · Error de lectura HE':'');}
  if(!ready){count.textContent='';list.append(el('p','zok-jp-note',mode()==='esp'&&HE()?.failed?'No s’han pogut llegir els jugadors HE.':'Carregant el catàleg…'));return}
+ if(listOrder==='stats'&&!D.loaded&&['all','cat'].includes(mode())&&window.ZonaOKEnsureFullPlayers&&!failedStatsLoad){
+  count.textContent='';list.append(el('p','zok-jp-note','Carregant les estadístiques per ordenar…'));
+  window.ZonaOKEnsureFullPlayers().then(ok=>{if(!ok)failedStatsLoad=true;if(token===renderToken)renderList();});return;
+ }
  if(q){
   const words=q.split(/\s+/),rows=sortListPlayers(pool.filter(p=>{let name=normalizedPlayerNames.get(p.playerId);if(name===undefined){name=D.norm(p.name);normalizedPlayerNames.set(p.playerId,name)}return (words.length===1?name.includes(q):words.every(w=>name.split(/\s+/).some(n=>n.startsWith(w))))&&filteredMemberships(p.playerId).length}));
   list.hidden=true;count.textContent=rows.length+' coincidències';renderSuggestions(rows);return;
@@ -471,7 +480,8 @@ function stat(label,v){const n=el('div','zok-jp-stat'),shown=v===undefined||v===
 }
 function cardCount(label,color,value,partial=false){const item=el('span','zok-jp-team-card-count'),shown=(value??'—')+(partial?'*':'');item.setAttribute('aria-label',label+': '+shown);item.title=label+': '+shown;item.append(cardSymbol(color),el('span','zok-jp-team-card-value',shown));return item}
 function card(...nodes){const n=el('article','zok-jp-card');n.append(...nodes);return n}
-function open(id,fromRanking=false){if(!byId(id))return;pendingFavorite='';if(!fromRanking)rankHistory=[];active=id;tab='Resum';membershipKey=ALL;rankingCategory='';search.hidden=true;profile.hidden=false;renderProfile();window.scrollTo(0,0)}
+function canOpenPlayer(id){return !!(byId(id)&&listMemberships(id).length&&(isHE(id)||isWS(id)||D.preview||D.loaded||D.detailReady?.(id)));}
+function open(id,fromRanking=false){if(!canOpenPlayer(id)){if(byId(id)&&pendingFavorite!==id)void openSavedFavorite(id,byId(id));return;}pendingFavorite='';if(!fromRanking)rankHistory=[];active=id;tab='Resum';membershipKey=ALL;rankingCategory='';search.hidden=true;profile.hidden=false;renderProfile();window.scrollTo(0,0)}
 let openingRankPlayer=false;
 async function openRankPlayer(id){
  if(!byId(id)||openingRankPlayer)return;
@@ -962,7 +972,8 @@ function appendPlayerUpcoming(host,members,federation){
  let loaded=false;
  details.addEventListener('toggle',async()=>{if(!details.open||loaded)return;loaded=true;list.replaceChildren(el('p','zok-jp-note','Carregant pròxims partits…'));
  try{
- const ws=federation==='WS',he=federation==='HE',path=ws?'ws/agenda.json':he?'esp/agenda.json':'zonaok-tots-partits.json',response=await fetch(new URL(path,document.baseURI),{cache:'no-cache'});if(!response.ok)throw Error('HTTP '+response.status);const packet=await response.json();if((he&&packet.source!=='RFEP')||(ws&&packet.source!=='WSE'))throw Error('Font incorrecta');const data=packet.matches||packet.rows;if(!Array.isArray(data))throw Error('Agenda no disponible');
+ const ws=federation==='WS',he=federation==='HE',path=ws?'ws/agenda.json':he?'esp/agenda.json':'zonaok-tots-partits.json';
+ const packet=!ws&&!he&&D.seasonFixtures?.length?{matches:D.seasonFixtures}:await fetch(new URL(path,document.baseURI),{cache:'no-cache'}).then(response=>{if(!response.ok)throw Error('HTTP '+response.status);return response.json()});if((he&&packet.source!=='RFEP')||(ws&&packet.source!=='WSE'))throw Error('Font incorrecta');const data=packet.matches||packet.rows;if(!Array.isArray(data))throw Error('Agenda no disponible');
  const norm=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]+/g,' ').trim(),lid=v=>String(v||'').replace(/^(HE|WS):/,'').split(':')[0],now=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date()),seen=new Set();
  const fixtures=data.filter(r=>{if(!r.home||!r.away||!/^\d{4}-\d{2}-\d{2}$/.test(r.iso||'')||String(r.iso)+' '+String(r.time||'23:59')<now||/cancel|anul|final|acab|susp[eè]s/i.test(String(r.status||''))||[r.homeScore,r.awayScore].every(v=>v!==null&&v!==undefined&&v!==''&&Number.isInteger(Number(v)))||window.ZonaOKFederacions?.hiddenCompetition(r))return false;
  if(!members.some(m=>{if(!lid(m.leagueId)||lid(m.leagueId)!==lid(r.leagueId||r.league))return false;const id=String(he||ws?m.teamId:m.teamFilterId||''),name=norm(m.teamName);return ['home','away'].some(side=>{const rid=String(r[side+'TeamId']||r[side+'FilterId']||'');if(id&&rid&&id===rid)return true;if(he&&id&&rid)return false;return !!name&&name===norm(r[side]);});}))return false;
@@ -1210,11 +1221,20 @@ else if(tab==='Equips'){
  }
 }
 else if(tab==='Classificacions')renderPlayerStandings(selected,id);
-else if(tab==='Rànquings')renderCategoryRanking(selected,id)}
+else if(tab==='Rànquings'){
+ if(D.loaded||D.preview||!window.ZonaOKEnsureFullPlayers){renderCategoryRanking(selected,id);return;}
+ const wait=el('p','zok-jp-note','Carregant les dades de la categoria…');
+ root.append(wait);window.ZonaOKEnsureFullPlayers().then(ok=>{
+  if(!wait.isConnected||active!==id||tab!=='Rànquings')return;
+  if(ok){wait.remove();renderCategoryRanking(selected,id);}
+  else wait.textContent='No s’ha pogut carregar el rànquing. Torna a obrir la pestanya per reintentar.';
+ });
+}}
 $('jp-favs').onclick=()=>{scope='favorites';searchInput.value='';renderList()};$('jp-all').onclick=()=>{scope='all';searchInput.value='';renderList()};searchInput.oninput=()=>{if(searchInput.value.trim())warmCatalog(catalogForMode());scheduleListInput(true)};searchInput.addEventListener('keydown',e=>{if(e.key==='Escape'){searchInput.value='';renderList()}else if(e.key==='Enter'){if(listInputTimer!==null){cancelListInput();filterOptions();renderList()}if(suggestions.hidden)return;const first=suggestions.querySelector('button.zok-jp-row-main');if(first){e.preventDefault();first.click()}}});if(!embeddedCategory){mountFilters();filterOptions();renderList();for(const state of filterUI.values())state.input.addEventListener('focus',()=>warmCatalog(catalogForMode()));}
-function openRequestedPlayer(){const id=new URLSearchParams(location.search).get('playerId');if(id&&byId(id)&&!active&&(embeddedPlayer||embeddedCategory||mode()==='all'||(isWS(id)?mode()==='ws':isHE(id)?mode()==='esp':mode()==='cat'))){open(id);return true}return false}
+function openRequestedPlayer(){const id=new URLSearchParams(location.search).get('playerId');if(id&&byId(id)&&!active&&(embeddedPlayer||embeddedCategory||mode()==='all'||(isWS(id)?mode()==='ws':isHE(id)?mode()==='esp':mode()==='cat'))){if(canOpenPlayer(id)){open(id);return true}}return false}
 window.ZonaOKOpenActaPlayer=id=>{if(!byId(id))return false;open(id);return true};
-if(embeddedCategory){document.body.classList.add('zok-jp-embedded-scorers');renderEmbeddedScorers();const check=()=>window.ZonaOKRefreshPlayers?.().then(ok=>{if(!ok&&!D.loaded&&!active)root.replaceChildren(el('p','zok-jp-note','No s’han pogut carregar els golejadors. Tanca la finestra i torna-ho a provar.'))});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',check,{once:true});else check()}else {const requested=embeddedParams.get('playerId');if(requested&&!openRequestedPlayer())warmCatalog([fed(requested)]);}
+if(embeddedCategory){document.body.classList.add('zok-jp-embedded-scorers');renderEmbeddedScorers();const check=()=>window.ZonaOKRefreshPlayers?.().then(ok=>{if(!ok&&!D.loaded&&!active)root.replaceChildren(el('p','zok-jp-note','No s’han pogut carregar els golejadors. Tanca la finestra i torna-ho a provar.'))});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',check,{once:true});else check()}else {const requested=embeddedParams.get('playerId');if(requested&&!openRequestedPlayer())document.addEventListener('DOMContentLoaded',()=>{if(!active&&!pendingFavorite){const actualMode=mode();if(embeddedPlayer||favoriteVisible(requested,actualMode))void openSavedFavorite(requested,byId(requested)||favoriteCards.get(requested));}},{once:true});}
+window.addEventListener('zonaok:jugadors-index',()=>{playerIndex=new Map(D.players.map(p=>[p.playerId,p]));listSummaryCache.clear();ownCategoryCache.clear();refreshUnified();});
 window.addEventListener('zonaok:jugadors-loaded',()=>{rebuildIdentityPairs();catalogFilterReady=false;filterMemo.clear();listSummaryCache.clear();ownCategoryCache.clear();normalizedPlayerNames.clear();filteredMembershipCache.clear();playerIndex=new Map(D.players.map(p=>[p.playerId,p]));if(!embeddedCategory)filterOptions();if(embeddedCategory&&!active){renderEmbeddedScorers();return}if(openRequestedPlayer())return;if(active&&byId(active)&&listMemberships(active).length){renderProfile();return}rankHistory=[];active=null;profile.hidden=true;search.hidden=false;renderList()});
 function refreshUnified(reset=false){
  rebuildIdentityPairs();
