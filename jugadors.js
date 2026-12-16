@@ -694,6 +694,21 @@ const decimal=n=>n==null?null:n.toLocaleString('ca',{minimumFractionDigits:2,max
 function loadKeeperCounts(scope,matches){
  return Promise.allSettled([matches?window.ZonaOKKeepers?.loadForMatches(scope,matches):window.ZonaOKKeepers?.loadPublic(),window.ZonaOKActaFitxa?.loadKeeperDefaults(scope)]);
 }
+function personalCleanSheets(K,scope,id,matches){
+ const noted=new Set(),verified=new Set();let clean=0;
+ const db=K?.stored?.();
+ for(const a of matches){
+  if(a.position!=='goalkeeper')continue;
+  const f=a.fixture||{};
+  const key=K?.recordKey(scope,a.leagueId||f.leagueId,a.officialMatchId||a.matchId||f.officialMatchId||f.matchId);
+  noted.add(key||a);
+  if(!key||verified.has(key))continue;
+  const n=K.matchNote(scope,id,a,db);
+  if(!n||n.unassigned!==0||!Number.isInteger(n.goals)||n.goals<0)continue;
+  verified.add(key);if(n.goals===0)clean++;
+ }
+ return {clean,expected:noted.size,verified:verified.size};
+}
 function keeperSummary(host,id,name,scope,members,matches,appearanceTeam,season,personalFields,cards,teamFields){
  const section=el('section','zok-jp-keeper-summary');
  const personal=el('section','zok-jp-keeper-personal'),team=el('section','zok-jp-keeper-team');
@@ -704,6 +719,8 @@ function keeperSummary(host,id,name,scope,members,matches,appearanceTeam,season,
  grid.append(tile,avgTile,...personalFields.map(x=>stat(...x)));personal.append(grid);
  const cardRow=el('div','zok-jp-grid zok-jp-keeper-cards');cardRow.setAttribute('role','group');cardRow.setAttribute('aria-label','Targetes del porter');
  cardRow.append(...cards.map(x=>stat(...x)));personal.append(cardRow);
+ const cleanTile=stat('Porteries a zero del porter',null),cleanValue=cleanTile.querySelector('b');
+ cleanTile.classList.add('zok-jp-keeper-wide','zok-jp-personal-clean');cleanValue.setAttribute('aria-live','polite');personal.append(cleanTile);
  team.append(el('h3','','Estadístiques de l’equip'));
  for(const [label,amount,wide] of teamFields){
   const cell=stat(label,amount);
@@ -728,6 +745,10 @@ function keeperSummary(host,id,name,scope,members,matches,appearanceTeam,season,
    const explanation=complete?'Porter/equip en els partits de les seves actes. Atribució completa en '+expected+' actes.'
      :expected?'Atribució completa en '+(t?.complete??0)+' de '+expected+' actes.':'Sense actes oficials d’aquest porter.';
    tile.title=avgTile.title=explanation;
+   const shutouts=personalCleanSheets(K,scope,id,matches);
+   const all=shutouts.expected>0&&shutouts.verified===shutouts.expected;
+   cleanValue.textContent=all?String(shutouts.clean):shutouts.clean>0?shutouts.clean+'*':'—';
+   cleanTile.title='Porteries a zero amb participació i gols encaixats atribuïts. '+shutouts.verified+' de '+shutouts.expected+' actes verificades.';
  };
  update();loadKeeperCounts(scope,matches).then(update);
  const read=()=>Promise.resolve(window.ZonaOKFriendlies?.keeperLog(members,scope,id,name)).then(rows=>{
@@ -743,9 +764,9 @@ function keeperSummary(host,id,name,scope,members,matches,appearanceTeam,season,
 }
 function keeperTeamFields(season){
  return [
-  ['GF / partit',decimal(season.avgGF)],['GC / partit',decimal(season.avgGC)],['Diferència',season.diff],
+  ['GF / partit',decimal(season.avgGF)],['GC / partit',decimal(season.avgGC)],['Partits amb resultat',season.n||null],
   ['Victòries equip',season.wins],['Empats equip',season.draws],['Derrotes equip',season.losses],
-  ['GF equip',season.gf],['GC equip',season.gc],['Partits amb resultat',season.n||null],
+  ['GF equip',season.gf],['GC equip',season.gc],['Diferència',season.diff],
   ['Porteria a zero equip',season.clean,true]
  ];
 }
