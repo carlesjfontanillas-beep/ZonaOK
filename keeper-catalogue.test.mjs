@@ -5,7 +5,12 @@ import {keeperFixture,keeperIntent,keeperView,keeperChange,legacyState} from './
 test('historic verified match edits only the multi-keeper side; score corrections invalidate old notes',async()=>{
  const originalFetch=globalThis.fetch;
  const id='HC|4789|150960',config={scores:[2,1],roster:{away:['11','12']}};
- globalThis.fetch=async()=>Response.json({schema:'zonaok-editable-keepers-v1',matches:{[id]:config}});
+ globalThis.fetch=async(url,options)=>{
+  assert.equal(url,'https://carlesjfontanillas-beep.github.io/ZonaOK/zonaok-porters-editables.json');
+  assert.equal(options.redirect,'error');
+  assert.ok(options.signal instanceof AbortSignal);
+  return Response.json({schema:'zonaok-editable-keepers-v1',matches:{[id]:config}});
+ };
  try{
   const c=await keeperFixture(id,{KEEPER_CATALOG_ENABLED:'yes'});
   assert.deepEqual(c,config);

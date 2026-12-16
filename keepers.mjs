@@ -22,18 +22,24 @@ async function catalogue(env){
   if(env.KEEPER_CATALOG_ENABLED!=='yes')return keeperFixtures;
   if(cache&&Date.now()-cache.at<60000)return cache.matches;
   try {
-    const url=new URL('https://carlesjfontanillas-beep.github.io/ZonaOK/zonaok-porters-editables.json');
-    url.searchParams.set('v',String(Math.floor(Date.now()/60000)));
-    const r=await fetch(url,{redirect:'error',headers:{'Cache-Control':'no-cache'},signal:AbortSignal.timeout(4500)});
-    if(!r.ok)throw error(503,'catalog_unavailable');
-    const body=await r.text();
-    if(body.length>2000000)throw error(503,'catalog_unavailable');
-    const data=JSON.parse(body);
-    if(data?.schema!=='zonaok-editable-keepers-v1'||!data.matches||Array.isArray(data.matches))
-      throw error(503,'catalog_unavailable');
+    const url='https://carlesjfontanillas-beep.github.io/ZonaOK/zonaok-porters-editables.json';
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),8000);
+    let data;
+    try {
+      const r=await fetch(url,{redirect:'error',signal:controller.signal});
+      if(!r.ok)throw error(503,'catalog_http_'+r.status);
+      const body=await r.text();
+      if(body.length>2000000)throw error(503,'catalog_oversize');
+      data=JSON.parse(body);
+      if(data?.schema!=='zonaok-editable-keepers-v1'||!data.matches||
+         typeof data.matches!=='object'||Array.isArray(data.matches))
+        throw error(503,'catalog_invalid');
+    }finally{clearTimeout(timeout);}
     cache={at:Date.now(),matches:data.matches};
     return cache.matches;
-  }catch{
+  }catch(e){
+    console.warn('Keeper catalogue refresh failed:',e?.status===503?e.message:e?.name||'fetch_error');
     if(cache&&Date.now()-cache.at<3600000)return cache.matches;
     if(Date.now()-snapshotAt<86400000)return snapshot;
     throw error(503,'catalog_unavailable');
