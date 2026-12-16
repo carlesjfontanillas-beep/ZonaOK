@@ -69,7 +69,7 @@ jobs:
       pages: write
       id-token: write
       deployments: read
-      actions: read
+      actions: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -112,6 +112,7 @@ jobs:
             exit 0
           fi
           if [[ -n "$previous" ]] && git fetch --no-tags --depth=1 origin "$previous"; then
+            echo "previous=$previous" >> "$GITHUB_OUTPUT"
             decision="$(git diff --name-only -z --no-renames "$previous" "$head" | python3 scripts/zonaok_pages_filter.py)"
             if [[ "$decision" == false ]]; then
               echo "Només canvis interns revisats."
@@ -162,3 +163,27 @@ jobs:
         if: steps.gate.outputs.run == 'true'
         with:
           artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Actualitzar només les classificacions dels finals publicats
+        if: steps.deployment.outcome == 'success' && steps.gate.outputs.previous != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREVIOUS: ${{ steps.gate.outputs.previous }}
+        run: |
+          set -euo pipefail
+          before="$RUNNER_TEMP/zonaok-previous-fixtures.json"
+          snapshot="$RUNNER_TEMP/zonaok-pages"
+          if ! git show "$PREVIOUS:zonaok-tots-partits.json" > "$before"; then
+            echo '::warning::No hi ha una instantània anterior comparable.'
+            exit 0
+          fi
+          groups="$(PYTHONPATH=scripts python3 scripts/zonaok_standings_on_publication.py select "$before" "$snapshot/zonaok-tots-partits.json" "$snapshot/zonaok-classificacions.json")"
+          if [[ "$groups" == '[]' ]]; then
+            echo 'Cap marcador final nou amb un grup inequívoc.'
+            exit 0
+          fi
+          leagues="$(jq -r 'map(split(":")[0]) | unique | join(",")' <<< "$groups")"
+          limit="$(jq -r 'split(",") | length' <<< "$leagues")"
+          echo "Classificacions pendents: $groups"
+          gh workflow run zonaok-classificacions-auto.yml --ref main \
+            -f scope=live -f limit="$limit" -f league_ids="$leagues" -f published_groups="$groups" -f publish=true

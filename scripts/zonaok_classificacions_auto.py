@@ -768,6 +768,10 @@ async def collect(args) -> dict:
 
 def select_live_targets(args):
     from zonaok_live_finals import read_targets
+    from os import environ
+    if published := environ.get('PUBLISHED_GROUPS'):
+        from zonaok_standings_on_publication import group_targets
+        return group_targets(json.loads(published),json.loads(Path(args.existing).read_text()))
     target_map=read_targets(include_yesterday=getattr(args,'include_yesterday',False))
     explicit=getattr(args,'league_ids','')
     if explicit:

@@ -30,6 +30,10 @@ on:
         description: 'Continuació del lot (IDs pendents)'
         type: string
         default: ''
+      published_groups:
+        description: 'Claus exactes dels grups amb un final acabat de publicar'
+        type: string
+        default: ''
       publish:
         description: 'Publicar les dades verificades un cop validades.'
         required: true
@@ -93,6 +97,7 @@ jobs:
       - name: Decidir si hi ha classificacions de finals pendents
         id: schedule_gate
         env:
+          PUBLISHED_GROUPS: ${{ inputs.published_groups }}
           REQUEST_SCOPE: ${{ github.event_name == 'push' && (contains(github.event.head_commit.message, '[recuperar-lliga-catalana]') && 'fast' || 'live') || github.event_name == 'schedule' && (github.event.schedule == '0 4 * * *' && 'fast' || 'live') || inputs.scope }}
         run: |
           python - <<'PY'
@@ -101,7 +106,11 @@ jobs:
           from zonaok_live_finals import read_targets,just_finished,targets
           import json
           from datetime import datetime,timezone
-          if os.environ.get('ZONAOK_URGENT_LIVE')=='1':
+          if raw:=os.environ.get('PUBLISHED_GROUPS'):
+              from zonaok_standings_on_publication import group_targets
+              ids=group_targets(json.loads(raw),json.load(open('zonaok-classificacions.json')))
+              run=bool(ids)
+          elif os.environ.get('ZONAOK_URGENT_LIVE')=='1':
               now=datetime.now(timezone.utc)
               catalog=json.load(open('zonaok-tots-partits.json'))
               ids=targets(catalog,json.load(open('zonaok-classificacions.json')),now,include_yesterday=True)
@@ -140,6 +149,7 @@ jobs:
         if: ${{ steps.schedule_gate.outputs.run == 'true' }}
         env:
           LEAGUE_IDS: ${{ steps.schedule_gate.outputs.ids || (github.event_name == 'push' && contains(github.event.head_commit.message, '[recuperar-lliga-catalana]') && '4858,4860' || inputs.league_ids || '') }}
+          PUBLISHED_GROUPS: ${{ inputs.published_groups }}
           LIMIT: ${{ github.event_name == 'push' && '50' || github.event_name == 'schedule' && (github.event.schedule == '0 4 * * *' && '50' || '20') || inputs.limit }}
           SCOPE: ${{ github.event_name == 'push' && (contains(github.event.head_commit.message, '[recuperar-lliga-catalana]') && 'fast' || 'live') || github.event_name == 'schedule' && (github.event.schedule == '0 4 * * *' && 'fast' || 'live') || inputs.scope }}
           OFFSET: ${{ github.event_name == 'schedule' && '0' || inputs.offset }}
@@ -149,7 +159,7 @@ jobs:
           rc=0
           if [ "$WEBKIT_RECOVERY" = 1 ]; then LEAGUE_IDS=4779,5045,5046; fi
           extra=()
-          if [ "$ZONAOK_URGENT_LIVE" = 1 ]; then extra+=(--include-yesterday); fi
+          if [ "$ZONAOK_URGENT_LIVE" = 1 ] || [ -n "$PUBLISHED_GROUPS" ]; then extra+=(--include-yesterday); fi
           xvfb-run -a python scripts/zonaok_classificacions_auto.py collect \
             --scope "$SCOPE" "${extra[@]}" --offset "${OFFSET:-0}" --limit "$LIMIT" --league-ids "$LEAGUE_IDS" --budget-seconds 180 \
             --existing zonaok-classificacions.json \
@@ -158,6 +168,15 @@ jobs:
           if [ "$rc" != 0 ] && [ "$rc" != 2 ]; then exit "$rc"; fi
           test -f diagnostic-classificacions.json
           python -m json.tool diagnostic-classificacions.json
+
+      - name: Validar només els grups de la publicació de finals
+        id: published_scope
+        if: steps.schedule_gate.outputs.run == 'true' && inputs.published_groups != ''
+        env:
+          PUBLISHED_GROUPS: ${{ inputs.published_groups }}
+        run: |
+          PYTHONPATH=scripts python scripts/zonaok_standings_on_publication.py filter \
+            captura-classificacions.json "$PUBLISHED_GROUPS" zonaok-tots-partits.json zonaok-classificacions.json
 
       - name: Informar dels grups i errors trobats
         if: always()
@@ -235,7 +254,9 @@ jobs:
           PYTHON
 
       - name: Fusionar i publicar (només amb publish=true)
-        if: ${{ ((github.event_name != 'workflow_dispatch') || (inputs.publish == true)) && (steps.schedule_gate.outputs.run == 'true') }}
+        if: ${{ success() && ((github.event_name != 'workflow_dispatch') || (inputs.publish == true)) && (steps.schedule_gate.outputs.run == 'true') && (inputs.published_groups == '' || steps.published_scope.outputs.ready == 'true') }}
+        env:
+          EXACT_PUBLISHED_GROUPS: ${{ inputs.published_groups }}
         shell: bash
         run: |
           set -euo pipefail
@@ -250,8 +271,11 @@ jobs:
                 --existing zonaok-classificacions.json \
                 --output zonaok-classificacions.json \
                 --report diagnostic-fusio.json
-              python scripts/zonaok_equivalencies.py --standings zonaok-classificacions.json
+              if [ -z "$EXACT_PUBLISHED_GROUPS" ]; then
+                python scripts/zonaok_equivalencies.py --standings zonaok-classificacions.json
+              fi
             fi
+            if [ -z "$EXACT_PUBLISHED_GROUPS" ]; then
             python - <<'PY'
           import json
           from pathlib import Path
@@ -276,6 +300,9 @@ jobs:
           PY
             git add -- zonaok-classificacions.json zonaok-equivalencies-equips.json
             if [ -f imports/classificacions-block-state.json ]; then git add -- imports/classificacions-block-state.json; fi
+            else
+              git add -- zonaok-classificacions.json
+            fi
             if git diff --cached --quiet; then
               echo 'Sense canvis de classificacio.'
               exit 0
