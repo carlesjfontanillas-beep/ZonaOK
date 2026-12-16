@@ -29,7 +29,11 @@ def norm(value):
 
 
 def key(row):
-    return tuple(norm(row.get(f)) for f in FIELDS)
+    v = [norm(row.get(f)) for f in FIELDS]
+    # The official live scoreboard and the calendar use different labels.
+    if v[2] == "MASTER 50 LLIGA CATALANA DE VETERANS":
+        v[2] = "LCV MASTER 50"
+    return tuple(v)
 
 
 def is_hc(row):
