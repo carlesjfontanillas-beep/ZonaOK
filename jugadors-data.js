@@ -149,7 +149,7 @@ function mount(){
   if(pending)return pending.then(ok=>ok?window.ZonaOKEnsureFullPlayers():false);
   pending=loadPublished(true).finally(()=>{pending=null});return pending;
  };
- window.ZonaOKRefreshPlayers();
+ if(!window.ZonaOKPlayersLazy||params.get('golejadors'))window.ZonaOKRefreshPlayers();
 }
 if(document.readyState==='complete')mount();else document.addEventListener('DOMContentLoaded',mount,{once:true});
 })();

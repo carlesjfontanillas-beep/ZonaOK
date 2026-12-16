@@ -20,6 +20,17 @@ function heTeamMatches(m,id,leagueId){
  return ids.size===1?ids.has(String(m.teamId)):D.norm(m.teamName)===D.norm(team);
 }
 function wsTeamMatches(m,id,leagueId){const [,team,...parts]=String(id).split('|'),lid=String(leagueId||'').replace(/^WS:/,'');return !!team&&(lid?String(m.leagueId)===lid:D.norm(m.groupName)===D.norm(parts.join('|')))&&D.norm(m.teamName)===D.norm(team);}
+function cacheFavoriteCards(selected,pool){
+ try{
+  const k='zonaok.jugadors.targetes-favorits.v1',saved=JSON.parse(localStorage.getItem(k)||'{}');
+  let changed=false;
+  for(const p of pool){if(!selected.has(p.playerId))continue;
+   const card={name:p.name,subtitle:[...new Set(listFor(p.playerId).map(m=>[m.clubName,m.groupName].filter(Boolean).join(' · ')).filter(Boolean))].slice(0,2).join(' / ').slice(0,320)};
+   if(saved[p.playerId]?.name!==card.name||saved[p.playerId]?.subtitle!==card.subtitle){saved[p.playerId]=card;changed=true;}
+  }
+  if(changed)localStorage.setItem(k,JSON.stringify(saved));
+ }catch{}
+}
 function setFavorite(id,on){if(isWS(id)){const api=WS();if(!api)throw Error('WS no disponible');if(api.readFav().has(id)!==on)api.toggle(id)}else if(isHE(id)){const api=HE();if(!api)throw Error('HE no disponible');if(api.readFav().has(id)!==on)api.toggle(id)}else D.fav(id,on)}
 function assignTeam(id,p,state){
  if(!state){D.assign(id,p?.playerId||'');return}
@@ -36,6 +47,7 @@ heading.append(amount);searchLine.append(input);if(importHost)searchLine.append(
 let limit=40,lastQuery='';
 function render(){
  const selected=visibleSelected(),pool=visiblePlayers(),ready=mode()==='ws'?WS()?.loaded:mode()==='esp'?HE()?.loaded:mode()==='cat'?D.loaded:D.loaded&&HE()?.loaded&&WS()?.loaded;
+ cacheFavoriteCards(selected,pool);
  amount.textContent=`${selected.size} / ${ready?pool.length:'—'}`;
  const q=D.norm(input.value);if(q!==lastQuery){limit=40;lastQuery=q}results.replaceChildren();
  if(!pool.length&&!ready){results.append(el('p','zok-jp-note',HE()?.failed?'Catàleg de jugadors no disponible.':'Carregant catàleg de jugadors…'));return}

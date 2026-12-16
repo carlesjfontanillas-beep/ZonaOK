@@ -118,6 +118,6 @@ function render(host,s=state()){
  applyOrder(host);
 
 }
-async function loadLogos(){try{const r=await fetch('zonaok-tots-partits.json',{cache:'no-store'});if(!r.ok)return;const d=await r.json();if(d?.schema!=='zonaok-partits-total-v1'||!Array.isArray(d.matches))return;logos=d.clubLogos||{};rows=d.matches}catch{}}
+async function loadLogos(light=false){try{const r=await fetch(light?'zonaok-agenda-setmanes.json':'zonaok-tots-partits.json',{cache:light?'default':'no-store'});if(!r.ok)return;const d=await r.json();if(d?.schema!=='zonaok-partits-total-v1'||!Array.isArray(d.matches))return;logos=d.clubLogos||{};rows=d.matches}catch{}}
 window.ZonaOKSharedNav={render,state,loadLogos};
 })();

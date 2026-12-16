@@ -87,7 +87,7 @@ function mount(){
  const params=new URLSearchParams(location.search);
  if(params.get('playerFrame')==='1'&&/^HE:\d+$/.test(params.get('playerId')||'')){load();return}
  if(!document.getElementById('jp-search-panel')||document.documentElement.classList.contains('zok-scorers-frame')||params.get('golejadors'))return;
- const sync=()=>{if(F.mode!=='cat')load()};
+ const sync=()=>{if(!window.ZonaOKPlayersLazy&&F.mode!=='cat')load()};
  window.addEventListener('zonaok:federacio-canvi',sync);
  window.addEventListener('storage',e=>{if(e.key===KEY)window.dispatchEvent(new Event('zonaok:he-jugadors-loaded'))});
  const refresh=window.ZonaOKRefreshPlayers;
