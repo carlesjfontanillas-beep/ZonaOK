@@ -1,0 +1,88 @@
+name: "ZonaOK - Publicar fitxer local HC"
+on:
+  workflow_run:
+    workflows: ["ZonaOK - Prova fitxer HC de la drecera"]
+    types: [completed]
+    branches: [prova/drecera-hc-captura]
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: zonaok-mac-hc-publish-main
+  cancel-in-progress: false
+jobs:
+  publicar:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - name: Llegir exclusivament el codi de la branca principal
+        uses: actions/checkout@v5
+        with:
+          ref: main
+      - name: Validar el fitxer i preparar només els finals nous
+        id: stage
+        shell: bash
+        env:
+          CHECKED_SHA: ${{ github.event.workflow_run.head_sha }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin refs/heads/prova/drecera-hc-captura
+          tip="$(git rev-parse FETCH_HEAD)"
+          if [[ "$EVENT" == workflow_run && "$tip" != "$CHECKED_SHA" ]]; then
+            echo "Ja hi ha una captura posterior; es deixa per al seu torn." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          object="$tip:imports/mac-hc/capture.json"
+          if ! git cat-file -e "$object" 2>/dev/null; then
+            echo "Encara no ha arribat cap fitxer." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          [[ "$(git cat-file -t "$object")" == blob ]]
+          [[ "$(git cat-file -s "$object")" -le 2000000 ]]
+          input="$RUNNER_TEMP/capture-mac-hc.json"
+          git show "$object" > "$input"
+          if ! python3 - "$input" <<'PY'
+          import datetime as dt, json, sys
+          try:
+              packet = json.load(open(sys.argv[1], encoding="utf-8"))
+              stamp = dt.datetime.fromisoformat(packet["capturedAt"].replace("Z","+00:00"))
+              seconds = (dt.datetime.now(dt.timezone.utc) - stamp).total_seconds()
+          except (ValueError, KeyError, TypeError, AttributeError):
+              raise SystemExit("Fitxer o hora de captura invàlids")
+          raise SystemExit(0 if -300 <= seconds <= 86400 else 1)
+          PY
+          then
+            echo "Fitxer invàlid o sense cap captura recent; no es publica." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          python3 scripts/zonaok_mac_hc_capture.py --self-test
+          stage="$RUNNER_TEMP/stage-mac-hc"
+          report="$RUNNER_TEMP/report-mac-hc.json"
+          python3 scripts/zonaok_mac_hc_capture.py --input "$input" --stage-dir "$stage" > "$report"
+          jq -c '{received, staged, rejected}' "$report" >> "$GITHUB_STEP_SUMMARY"
+          [[ "$(jq -r '.staged' "$report")" -gt 0 ]] || exit 0
+          for name in zonaok-tots-partits.json zonaok-tots-resultats-7dies.json; do
+            test -s "$stage/$name"
+            cp "$stage/$name" "$name"
+          done
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+      - name: Publicar els dos JSON junts sense sobreescriure altres execucions
+        if: steps.stage.outputs.ready == 'true'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git add -- zonaok-tots-partits.json zonaok-tots-resultats-7dies.json
+          [[ "$(git diff --cached --name-only | wc -l | tr -d ' ')" == 2 ]]
+          git -c user.name='ZonaOK Drecera' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publica finals HC validats del fitxer local del Mac'
+          git push origin HEAD:refs/heads/main
+          echo "Els JSON s’han desat a main; el desplegament es comprova per separat." >> "$GITHUB_STEP_SUMMARY"
+          gh workflow run zonaok-pages-selective.yml --repo "$GITHUB_REPOSITORY" --ref main
