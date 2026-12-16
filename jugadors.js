@@ -560,16 +560,18 @@ function individualKeeperBlocks(host,grid,id,name,scope,members,matches,team){
  })).size;
  const update=()=>{
    const t=K?.summary(scope,id,matches);
-   const full=t?.complete?(t.complete===t.matches?t:K.summary(scope,id,matches.filter(a=>{
-     const note=K.matchNote(scope,id,a);return note&&!note.unassigned;
-   }))):null;
-   const partial=t?.matches&&t.complete<expected;
-   value.textContent=t?.matches?(t.goals+'/'+(teamGoals??'—')+(partial?'*':'')):'—';
-   avgValue.textContent=full?.matches?decimal(full.goals/full.matches)+(partial?'*':''):'—';
-   line.textContent=t?.matches
-     ?(partial?'* Recompte parcial. ':'')+'Gols encaixats: porter/equip en partits oficials. '
-       +(full?.matches?'Mitjana del porter: '+full.goals+' gols en '+full.matches+' de '+expected+' actes amb atribució completa.':'Sense actes amb atribució completa per calcular la mitjana.')
-     : '— Sense atribució individual als partits oficials. No vol dir zero gols.';
+   const complete=expected>0&&t?.complete===expected;
+   const partial=expected>0&&!complete;
+   // A confirmed clean sheet is a real zero, but it does not turn other
+   // matches with missing allocations into zero-conceded appearances.
+   value.textContent=complete||t?.goals>0
+     ?t.goals+'/'+(teamGoals??'—')+(partial?'*':'')
+     :(teamGoals==null?'—':'—/'+teamGoals+(partial?'*':''));
+   avgValue.textContent=complete?decimal(t.goals/expected):'—';
+   line.textContent=complete
+     ?'Gols encaixats: porter/equip en partits oficials. Mitjana del porter: '+t.goals+' gols en '+expected+' actes amb atribució completa.'
+     :expected?'* Atribució completa en '+(t?.complete??0)+' de '+expected+' actes. No es pot calcular encara la mitjana personal de tots els partits.'
+     :'— Sense actes oficials d’aquest porter.';
    tile.title=line.textContent;
    avgTile.title=line.textContent;
  };
@@ -594,7 +596,7 @@ function individualMatchNote(scope,id,match){
 function keeperBlock(matches,sp,detail){
  const k=keeperStats(matches);root.append(el('h3','zok-jp-gold','🥅 Estadístiques de porter'));
  const grid=el('div','zok-jp-grid');
- const stats=[['PJ',sp.played],['Actes com a porter',k.acts],['Amb resultat',k.n],['GF equip',k.gf],['GC equip',k.gc],['Diferència',k.diff],['GF / partit',decimal(k.avgGF)],['Porteria a zero equip',k.clean],['Victòries',k.wins],['Empats',k.draws],['Derrotes',k.losses],['Victòries %',k.winPct==null?null:decimal(k.winPct)+'%'],['Participació confirmada',k.confirmed]];
+ const stats=[['PJ',sp.played],['Actes com a porter',k.acts],['Amb resultat',k.n],['GF equip',k.gf],['GC equip',k.gc],['Diferència',k.diff],['GF / partit',decimal(k.avgGF)],['Porteria a zero equip',k.clean],['Victòries',k.wins],['Empats',k.draws],['Derrotes',k.losses],['Victòries %',k.winPct==null?null:decimal(k.winPct)+'%']];
  if(detail)stats.push(['Grogues',sp.yellowCards],['Blaves',sp.blueCards],['Vermelles',sp.redCards]);
  stats.forEach(x=>grid.append(stat(...x)));root.append(grid);
  root.append(el('p','zok-jp-note','Cobertura: '+k.n+' de '+k.acts+' actes amb resultat. GF i GC són els de l’equip en partits on el porter consta a l’acta, no gols individuals encaixats. La mitjana de GF es calcula amb els partits amb resultat.'));
