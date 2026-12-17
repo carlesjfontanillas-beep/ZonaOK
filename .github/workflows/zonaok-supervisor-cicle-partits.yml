@@ -115,7 +115,8 @@ jobs:
           now = datetime.now(timezone.utc)
           due = any(cycle.safe_phase(sport, now) == "live" for sport in ("hc", "he", "ws"))
           targets = cycle.stale_targets({"push": due}, now)
-          print("Push extern:", "pendent" if "push" in targets else "cap torn pendent", flush=True)
-          if "push" in targets:
-              cycle.launch("push")
+          target = next((name for name in targets if name in ("push", "push_hc")), None)
+          print("Push extern:", "pendent" if target else "cap torn pendent", flush=True)
+          if target:
+              cycle.launch(target)
           PY

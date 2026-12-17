@@ -40,6 +40,10 @@ on:
         type: choice
         options: [directe, agenda]
         default: directe
+      hc_only:
+        description: Rescat d’avisos d’HC sense executar HE ni WS
+        type: boolean
+        default: false
       federation:
         type: choice
         options: [HC, HE]
@@ -273,7 +277,7 @@ jobs:
           fi
       - name: Revalidar la finestra HE
         id: gate_he
-        if: ${{ always() && !cancelled() && (github.event_name == 'schedule' || inputs.test_scenario == 'scheduled_now' || (inputs.test_scenario == 'production' && inputs.event_source == 'directe')) }}
+        if: ${{ always() && !cancelled() && !inputs.hc_only && (github.event_name == 'schedule' || inputs.test_scenario == 'scheduled_now' || (inputs.test_scenario == 'production' && inputs.event_source == 'directe')) }}
         env:
           MATCH_CYCLE_ONLY: ${{ github.event_name == 'schedule' || inputs.match_cycle_only || false }}
         run: |
@@ -536,10 +540,10 @@ jobs:
           print('Incidències fictícies parsejades:', len(matches[0]['incidents']) if matches else 0)
           PY
       - name: Preparar incidències HC publicades
-        if: ${{ (success() || steps.send_sports_events.outcome == 'failure') && (github.event_name == 'schedule' || inputs.test_scenario == 'scheduled_now' || (inputs.test_scenario == 'production' && inputs.event_source == 'directe')) }}
+        if: ${{ !inputs.hc_only && (success() || steps.send_sports_events.outcome == 'failure') && (github.event_name == 'schedule' || inputs.test_scenario == 'scheduled_now' || (inputs.test_scenario == 'production' && inputs.event_source == 'directe')) }}
         run: python scripts/zonaok_push_published.py hc --output push-live-incidents.json
       - name: Enviar incidències detectades pel canal habitual
-        if: ${{ (success() || steps.send_sports_events.outcome == 'failure') && ((github.event_name == 'schedule' || github.event_name == 'push') || inputs.test_scenario == 'scheduled_now' || inputs.test_scenario == 'barca_nc' || inputs.test_scenario == 'semireal_barca_voltrega' || (inputs.test_scenario == 'production' && inputs.event_source == 'directe')) }}
+        if: ${{ !inputs.hc_only && (success() || steps.send_sports_events.outcome == 'failure') && ((github.event_name == 'schedule' || github.event_name == 'push') || inputs.test_scenario == 'scheduled_now' || inputs.test_scenario == 'barca_nc' || inputs.test_scenario == 'semireal_barca_voltrega' || (inputs.test_scenario == 'production' && inputs.event_source == 'directe')) }}
         shell: bash
         run: |
           set -euo pipefail
@@ -685,7 +689,7 @@ jobs:
 
   avisos-ws:
     name: ZonaOK Push WS
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (inputs.test_scenario == 'scheduled_now' && inputs.match_cycle_only) || inputs.test_scenario == 'ws_smoke' || inputs.test_scenario == 'ws_verify' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[verificar-ws-push]')))
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (inputs.test_scenario == 'scheduled_now' && inputs.match_cycle_only && !inputs.hc_only) || inputs.test_scenario == 'ws_smoke' || inputs.test_scenario == 'ws_verify' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[verificar-ws-push]')))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:

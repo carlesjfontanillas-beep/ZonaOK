@@ -6,7 +6,7 @@ from zonaok_push_transport import send
 
 URL='https://zonaok-push.carles-j-fontanillas.workers.dev/sports-incidents'
 
-def transport(packet,token,sender=None,max_requests=24):
+def transport(packet,token,sender=None,max_requests=24, *, continue_unconfirmed=False):
     if sender is None:
         sender=lambda payload,auth:send(payload,auth,url=URL)
     report={'requests':0,'accepted':0,'duplicates':0,'rejected':[],'deferred':0,'stopped':False,'acknowledgedIds':[]}
@@ -17,14 +17,24 @@ def transport(packet,token,sender=None,max_requests=24):
             return False
         report['requests']+=1
         status,result=sender({**packet,'matches':matches},token)
-        if 200<=status<300 and result.get('ok') is True and not result.get('pending',0) and not result.get('failed',0):
-            for k in ('accepted','duplicates'):
-                if type(result.get(k)) is int:report[k]+=result[k]
-            if result.get('accepted',0)+result.get('duplicates',0)==size:
+        if not isinstance(result,dict):
+            result={'error':'invalid_worker_response'}
+        if 200<=status<300 and result.get('ok') is True:
+            accepted,duplicates=result.get('accepted',0),result.get('duplicates',0)
+            if (not result.get('pending',0) and not result.get('failed',0)
+                    and type(accepted) is int and type(duplicates) is int
+                    and accepted>=0 and duplicates>=0 and accepted+duplicates==size):
+                report['accepted']+=accepted
+                report['duplicates']+=duplicates
                 report['acknowledgedIds'].extend(e.get('eventId') for m in matches for e in m.get('incidents',[]))
                 return True
-            # A bare OK is not proof every incident was accepted.
-            report['stopped']=True
+            if continue_unconfirmed:
+                # A partial aggregate cannot identify any acknowledged event. Keep this
+                # batch pending, but don't prevent independent batches from progressing.
+                report['rejected'].append({'http':status,'response':result,
+                                           'reason':'incident_confirmation_missing',
+                                           'eventIds':[e.get('eventId') for m in matches for e in m.get('incidents',[])]})
+                return False
         isolatable=(status==400 and result.get('error')=='invalid_incident') or (status==422 and result.get('error')=='incident_outside_window')
         if isolatable:
             # Split by fixture first, then by incident. Preserve actual IDs

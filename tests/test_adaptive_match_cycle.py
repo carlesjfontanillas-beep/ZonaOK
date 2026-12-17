@@ -256,5 +256,54 @@ class AdaptiveCycle(unittest.TestCase):
         self.assertTrue(cycle.fresh_successor(fresh, "3", now))
         self.assertFalse(cycle.fresh_successor(fresh, "2", now))
 
+class IsolatedHcPush(unittest.TestCase):
+    def setUp(self):
+        self.now=datetime.fromisoformat("2026-12-16T21:01:16+00:00")
+        self.fixture={"iso":"2026-12-16","time":"22:00","status":"Programat"}
+        self.history=[{"id":49901884086,"run_attempt":1,"status":"completed","conclusion":"failure",
+                       "run_started_at":"2026-12-16T20:51:25+00:00"},
+                      {"id":49899871768,"run_attempt":1,"status":"completed","conclusion":"failure",
+                       "run_started_at":"2026-12-16T20:41:17+00:00"}]
+        self.jobs=[{"name":"avisos","conclusion":"success"},
+                   {"name":"ZonaOK Push WS","conclusion":"success"},
+                   {"name":"avisos-he","conclusion":"failure","steps":[
+                    {"name":"Enviar avisos RFEP pel Worker compartit","conclusion":"success"},
+                    {"name":"Enviar incidències HE pel Worker compartit","conclusion":"failure"}]}]
+
+    def targets(self, fixtures=None):
+        with patch.object(cycle,"runs",return_value=self.history), patch.object(cycle,"read_rows",return_value=fixtures or [self.fixture]), patch.object(cycle,"api",return_value={"jobs":self.jobs}) as api:
+            return cycle.stale_targets({"push":True},self.now),api.call_count
+
+    def test_dec16_replay_is_hc_only(self):
+        self.assertEqual(self.targets(),(["push_hc"],2))
+        with patch.object(cycle,"runs",return_value=[]), patch.object(cycle,"dispatch") as dispatch:
+            cycle.launch("push_hc")
+            dispatch.assert_called_once_with("zonaok-push-events.yml",{
+                "test_scenario":"scheduled_now","event_source":"directe",
+                "match_cycle_only":"true","hc_only":"true"})
+
+    def test_keeps_cooldown_without_fresh_eligible_kickoff(self):
+        for changed in ({"time":"21:50"},{"time":"22:05"},{"status":"AJORNAT"},
+                        {"status":"FINAL"},{"scheduleConfirmed":False}):
+            with self.subTest(changed=changed):
+                self.assertEqual(self.targets([{**self.fixture,**changed}]),([],0))
+
+    def test_does_not_override_hc_ws_or_other_he_failure(self):
+        for index in (0,1):
+            with self.subTest(index=index):
+                self.jobs[index]["conclusion"]="failure"
+                self.assertEqual(self.targets(),([],1))
+                self.jobs[index]["conclusion"]="success"
+        self.jobs[2]["steps"][0]["conclusion"]="failure"
+        self.assertEqual(self.targets(),([],1))
+
+    def test_active_shared_run_is_never_duplicated(self):
+        self.history.insert(0,{"id":1,"status":"queued"})
+        self.assertEqual(self.targets(),([],0))
+
+    def test_cannot_bypass_cooldown_without_job_evidence(self):
+        with patch.object(cycle,"runs",return_value=self.history), patch.object(cycle,"read_rows",return_value=[self.fixture]), patch.object(cycle,"api",side_effect=OSError):
+            self.assertEqual(cycle.stale_targets({"push":True},self.now),[])
+
 if __name__ == "__main__":
     unittest.main()

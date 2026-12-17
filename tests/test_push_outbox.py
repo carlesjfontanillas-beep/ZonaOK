@@ -86,6 +86,36 @@ class DurablePushTests(unittest.TestCase):
         self.assertTrue(ok)
         self.assertEqual(calls,[ids[2:4],ids[4:6],ids[6:8],ids[8:]])
         self.assertEqual(q.counts(s.state)["done"],9)
+    def test_he_ambiguous_ok_does_not_stop_later_batches(self):
+        for first in ({"ok":True,"accepted":0,"duplicates":0,"pending":0},
+                      {"ok":True,"accepted":1,"duplicates":0,"pending":1}):
+            s=MemoryStore("he-incidents")
+            ids=[format(i,"064x") for i in range(1,7)]
+            calls=[]
+            def sender(p,t):
+                got=[e["eventId"] for m in p["matches"] for e in m["incidents"]]
+                calls.append(got)
+                return 200,first if len(calls)==1 else {"ok":True,"accepted":len(got)}
+            r,ok=q.drain(s,incidents(*ids),lambda:"fake",incident_sender=sender)
+            self.assertFalse(ok)
+            self.assertFalse(r["stopped"])
+            self.assertEqual(calls,[ids[:2],ids[2:4],ids[4:]])
+            self.assertEqual(q.pending_ids(s.state),ids[:2])
+            self.assertEqual(r["outboxAcknowledged"],4)
+            self.assertEqual(r["rejected"][0]["eventIds"],ids[:2])
+
+    def test_he_still_stops_on_global_denial(self):
+        for status in (401,403,429,503):
+            with self.subTest(status=status):
+                s=MemoryStore("he-incidents")
+                ids=[format(i,"064x") for i in range(1,5)]
+                r,ok=q.drain(s,incidents(*ids),lambda:"fake",
+                             incident_sender=lambda p,t:(status,{"error":"unavailable"}))
+                self.assertFalse(ok)
+                self.assertTrue(r["stopped"])
+                self.assertEqual(r["requests"],1)
+                self.assertEqual(q.pending_ids(s.state),ids)
+
     def test_two_per_fixture_and_clock_order(self):
         s=MemoryStore("hc-incidents")
         ids=[format(i,"064x") for i in range(1,8)]

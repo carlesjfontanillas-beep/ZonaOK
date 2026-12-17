@@ -377,7 +377,8 @@ def drain(store, payload, token_provider=oidc_token, event_sender=None, incident
         packet=packet_for(lane,state,chunk)
         if incident:
             result,ok=transport(packet,token,sender=incident_sender or
-                (lambda p,t:bounded_send(p,t,INCIDENT_URL)),max_requests=7)
+                (lambda p,t:bounded_send(p,t,INCIDENT_URL)),max_requests=7,
+                continue_unconfirmed=lane=="he-incidents")
             ack,blocked=incidence_outcomes(result,ok,chunk)
             stopped=result.get("stopped",False)
         else:

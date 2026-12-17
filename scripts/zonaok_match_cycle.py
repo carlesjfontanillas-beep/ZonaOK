@@ -24,6 +24,7 @@ SLOTS = {
 }
 WORKFLOWS = {
     "push": ("zonaok-push-events.yml", {"test_scenario": "scheduled_now", "event_source": "directe", "match_cycle_only": "true"}, 12),
+    "push_hc": ("zonaok-push-events.yml", {"test_scenario": "scheduled_now", "event_source": "directe", "match_cycle_only": "true", "hc_only": "true"}, 12),
     "hc": ("zonaok-hc-import-live.yml", {"mode": "tick", "publish": "true", "match_cycle_only": "true"}, 22),
     "he": ("zonaok-he-auto.yml", {"mode": "directe", "match_cycle_only": "true"}, 22),
     "ws": ("zonaok-ws-import-live.yml", {}, 7),
@@ -486,6 +487,42 @@ def launch(name, *, followup=False):
     dispatch(workflow, inputs)
 
 
+def hc_start_needs_isolated_push(history, previous, now):
+    """Use the short HC start window only when HE incidents alone failed."""
+    if previous is None:
+        return False
+    try:
+        for row in read_rows("zonaok-tots-partits.json", "matches"):
+            if row.get("iso") != now.astimezone(MADRID).date().isoformat():
+                continue
+            if FINAL.search(str(row.get("status") or "")):
+                continue
+            interval = match_interval(row, row, now)
+            if interval and previous < interval[0] <= now and now - interval[0] <= timedelta(minutes=10):
+                break
+        else:
+            return False
+        for run in history[:2]:
+            if run.get("conclusion") != "failure" or run.get("run_attempt") is None:
+                return False
+            jobs = api(f"actions/runs/{run['id']}/attempts/{run['run_attempt']}/jobs?per_page=100")["jobs"]
+            by_name = {job["name"]: job for job in jobs}
+            if len(by_name)!=len(jobs) or by_name.get("avisos", {}).get("conclusion")!="success":
+                return False
+            he = by_name.get("avisos-he", {})
+            if he.get("conclusion")!="failure" or any(job.get("conclusion") not in ("success","skipped")
+                                                      for name,job in by_name.items() if name!="avisos-he"):
+                return False
+            steps = {step["name"]: step["conclusion"] for step in he["steps"]}
+            if (steps.get("Enviar avisos RFEP pel Worker compartit")!="success"
+                    or {name for name,status in steps.items() if status=="failure"}
+                    != {"Enviar incidències HE pel Worker compartit"}):
+                return False
+        return True
+    except (subprocess.SubprocessError, OSError, ValueError, KeyError, TypeError, AttributeError):
+        return False
+
+
 def stale_targets(windows, now, primary=None):
     """Evaluate every lane on every wake; a missed cron must not lose a turn."""
     stale = []
@@ -517,6 +554,10 @@ def stale_targets(windows, now, primary=None):
             continue
         failures = len(history) >= 2 and all(r.get("conclusion") in FAILURES for r in history[:2])
         if failures and age is not None and age < timedelta(minutes=10 if name == "push" else 20):
+            if name == "push" and hc_start_needs_isolated_push(history, stamp, now):
+                print("Push HC: inici en termini; es conserva la pausa d’incidències HE", flush=True)
+                stale.append("push_hc")
+                continue
             print(f"::warning::{workflow}: dues fallades recents; reintent amb marge limitat", flush=True)
             continue
         stale.append(name)
@@ -688,7 +729,7 @@ def main():
     # Imports also wake this coordinator. A verified publication can trigger
     # a priority push, but never a duplicate or an automatic structural retry.
     if (args.mode == "coordinate" and os.environ.get("GITHUB_EVENT_NAME") == "workflow_run"
-            and windows["push"] and "push" not in targets and import_published()):
+            and windows["push"] and not {"push","push_hc"}.intersection(targets) and import_published()):
         try:
             history = runs(WORKFLOWS["push"][0])
             if not history or history[0].get("conclusion") not in FAILURES:
