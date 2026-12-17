@@ -168,12 +168,12 @@ function renderPlan(){
   const snap=state.saved[weekKey()];if(snap){dialog.append(paragraph(savedNotice||'Guardat: '+new Date(snap.at).toLocaleString('ca-ES')),btn('Recupera selecció guardada',restorePlanning));}else if(savedNotice)dialog.append(paragraph(savedNotice,'zpl-warning'));
   if(sharePreview){
    const box=el('div','zpl-box');box.id='zpl-share';const l=el('label','zpl-check');const c=el('input');c.type='checkbox';c.checked=includeHome;c.onchange=()=>{includeHome=c.checked;render();};l.append(c,el('span','','Inclou les adreces privades de casa i retorn'));box.append(l);
-   const msg=shareText(plan,includeHome),ta=el('textarea');ta.readOnly=true;ta.value=msg;ta.hidden=true;
+   const msg=shareText(plan,includeHome),formatted=shareHTML(plan,includeHome),ta=el('textarea');ta.readOnly=true;ta.value=msg;ta.hidden=true;
    const pic=el('img','zpl-preview');pic.alt='Planning familiar en format esquemàtic';box.append(pic);
    const actions=el('div','zpl-actions'),status=paragraph('Preparant la imatge…');
    let file=null;const shareImage=btn('Compartir imatge',async()=>{if(!file)return;try{if(navigator.canShare?.({files:[file]})&&navigator.share){await navigator.share({files:[file],title:'Planning ZonaOK'});}else{downloadImage(file);status.textContent='Imatge preparada. Comparteix-la des de Fitxers o Fotos.';}}catch(e){if(e.name!=='AbortError')status.textContent='No s’ha pogut compartir: prova Descarregar.';}},'zpl-primary');
    const dl=btn('Descarregar PNG',()=>{if(file)downloadImage(file);});shareImage.disabled=dl.disabled=true;
-   actions.append(shareImage,dl);box.append(actions,status,btn('Veure text',()=>{ta.hidden=!ta.hidden;}),ta,btn('Compartir text',async()=>{try{if(navigator.share){await navigator.share({title:'Planning ZonaOK',text:msg});}else if(navigator.clipboard){await navigator.clipboard.writeText(msg);status.textContent='Text copiat.';}else{ta.hidden=false;ta.focus();ta.select();}}catch(e){if(e.name!=='AbortError'){ta.hidden=false;ta.focus();ta.select();}}}));
+   actions.append(shareImage,dl);box.append(actions,status,btn('Copia text amb format',async()=>{try{await copyFormattedPlanning(msg,formatted);status.textContent='Text copiat.';}catch(_){ta.hidden=false;ta.focus();ta.select();}}),btn('Veure text',()=>{ta.hidden=!ta.hidden;}),ta,btn('Compartir text',async()=>{try{if(navigator.share){await navigator.share({title:'Planning ZonaOK',text:msg});}else if(navigator.clipboard){await copyFormattedPlanning(msg,formatted);status.textContent='Text copiat.';}else{ta.hidden=false;ta.focus();ta.select();}}catch(e){if(e.name!=='AbortError'){ta.hidden=false;ta.focus();ta.select();}}}));
    dialog.append(box);
    makePlanningImage(plan,includeHome).then(blob=>{if(!box.isConnected)return;file=new File([blob],'ZonaOK-Planning-'+weekKey()+'.png',{type:'image/png'});imageURL=URL.createObjectURL(blob);pic.src=imageURL;shareImage.disabled=dl.disabled=false;status.textContent='';}).catch(()=>{if(box.isConnected)status.textContent='No s’ha pogut generar la imatge. Pots compartir el text.';});
   }
@@ -185,21 +185,74 @@ function routeField(from,to,val){
  if(!from||!to||norm(from)===norm(to))input.querySelector('input').disabled=true;
  row.append(input);const meta=state.routeMeta[routeKey(from,to)];if(meta&&Number.isFinite(meta.km))input.append(paragraph(meta.km.toFixed(1)+' km · estimat'));const a=link(from,to);if(a&&norm(from)!==norm(to))row.append(a);return row;
 }
+function townLabel(name,privatePoint=false){
+ const cached=state.geo[norm(name)];
+ if(cached?.town)return cached.town;
+ if(cached&&['city','town','village','municipality','locality'].includes(cached.kind))return clean(cached.label.split(',')[0]);
+ if(!privatePoint){
+  const alias=venueAliases.find(a=>a[0].some(v=>venueFold(v)===venueFold(name)));if(alias)return alias[3].split(', ').at(-1);
+  if(cached?.source==='catalogue'){
+   if(cached.label.includes(' · '))return clean(cached.label.split(' · ')[1]);
+   if(cached.label.includes(', '))return clean(cached.label.split(', ').at(-1));
+  }
+  return window.ZonaOKVenueLabel?.(name)||name||'Pavelló pendent';
+ }
+ // Never expose a street/house number unless the user explicitly includes private addresses.
+ return 'Casa';
+}
+function publicRoute(l,first=false,returning=false){
+ return townLabel(l.from,first)+' → '+townLabel(l.to,returning);
+}
+function displayVenue(name){return window.ZonaOKVenueLabel?.(name)||name||'Pavelló pendent';}
+function travelLabel(l){const m=state.routeMeta[routeKey(l.from,l.to)];return l.travel==null?'Trajecte pendent':l.travel+' min'+(Number.isFinite(m?.km)?' · '+m.km.toFixed(1)+' km':'');}
 function shareText(plan,privateAddresses){
- const lines=['🏑 Planning ZonaOK'];
+ const lines=['🏑 *PLANNING ZONAOK*'];
  if(plan.unassigned.length)lines.push('⚠ '+plan.unassigned.length+' activitat(s) sense assignar');
  for(const d of plan.days){
-  lines.push('',dateLabel(d.date)+' — '+state.people[d.p]);
+  lines.push('','━━━━━━━━━━━━━━━━━━','📅 *'+dateLabel(d.date).toLocaleUpperCase('ca')+' · '+state.people[d.p]+'*');
   for(let i=0;i<d.legs.length;i++){
-   const l=d.legs[i];lines.push('Sortida '+hhmm(l.depart)+(privateAddresses&&i===0&&l.from?' des de '+l.from:''),'Convocatòria '+hhmm(l.call)+' · Inici '+hhmm(l.start)+' · Final estimat '+hhmm(l.end),l.r.title,(l.to||'Pavelló pendent'));
+   const l=d.legs[i];lines.push('','🚗 *'+publicRoute(l,i===0)+'*','_'+l.r.title+'_','📍 '+displayVenue(l.to),'🏠 Sortida *'+hhmm(l.depart)+'*  ·  ⏱ '+travelLabel(l),'🏑 Convocatòria *'+hhmm(l.call)+'*  ·  Partit *'+hhmm(l.start)+'*','🏁 Final estimat *'+hhmm(l.end)+'*');
+   if(privateAddresses&&i===0&&l.from)lines.push('Adreça de sortida: '+l.from);
    if(l.from&&l.to&&(i>0||privateAddresses)&&norm(l.from)!==norm(l.to))lines.push(mapURL(l.from,l.to));
   }
-  const ret=d.returnLeg;lines.push('Retorn '+hhmm(ret.arrival)+(privateAddresses&&ret.to?' · '+ret.to:''));if(privateAddresses&&ret.from&&ret.to&&norm(ret.from)!==norm(ret.to))lines.push(mapURL(ret.from,ret.to));
-  if(d.lunch)lines.push('Dinar '+hhmm(d.lunch[0])+'–'+hhmm(d.lunch[1]));
-  else lines.push('Dinar: '+(d.unknown?'trajectes pendents':'sense marge suficient'));
+  const ret=d.returnLeg;lines.push('','🏠 *Retorn: '+publicRoute(ret,false,true)+'*','Sortida '+hhmm(ret.depart)+' · Arribada *'+hhmm(ret.arrival)+'* · '+travelLabel(ret));
+  if(privateAddresses&&ret.to)lines.push('Adreça d’arribada: '+ret.to);
+  if(privateAddresses&&ret.from&&ret.to&&norm(ret.from)!==norm(ret.to))lines.push(mapURL(ret.from,ret.to));
+  if(d.lunch)lines.push('🍽 *Dinar: '+hhmm(d.lunch[0])+'–'+hhmm(d.lunch[1])+'*');
+  else lines.push('⚠ *Dinar: '+(d.unknown?'trajectes pendents':'sense marge suficient')+'*');
   d.issues.forEach(i=>lines.push('⚠ '+i));if(d.unknown)lines.push('⚠ Horari parcial: falta durada de trajecte.');
  }
  return lines.join('\n');
+}
+function shareHTML(plan,privateAddresses){
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const bold=v=>'<strong>'+esc(v)+'</strong>';
+ const heading=(v,color='#19537a')=>'<p style="font-size:19px;color:'+color+';margin:12px 0 4px"><strong><u>'+esc(v)+'</u></strong></p>';
+ const p=v=>'<p style="margin:3px 0">'+v+'</p>';
+ const link=(a,b)=>'<a href="'+esc(mapURL(a,b))+'">Obrir ruta al mapa</a>';
+ let html='<div style="font-family:Arial,sans-serif;font-size:14px;color:#16334c"><h1 style="font-size:24px;color:#16334c">🏑 Planning <span style="color:#c68a18">ZonaOK</span></h1>';
+ if(plan.unassigned.length)html+=p('⚠ '+esc(plan.unassigned.length+' activitat(s) sense assignar'));
+ for(const d of plan.days){
+  html+='<hr>'+heading('📅 '+dateLabel(d.date)+' · '+state.people[d.p]);
+  d.legs.forEach((l,i)=>{
+   html+=heading('🚗 '+publicRoute(l,i===0),'#865900')+p('<em>'+esc(l.r.title)+'</em>')+p('<span style="color:#627489">📍 '+esc(displayVenue(l.to))+'</span>')+p('Sortida '+bold(hhmm(l.depart))+' · '+esc(travelLabel(l)))+p('Convocatòria '+bold(hhmm(l.call))+' · Partit '+bold(hhmm(l.start))+' · Final '+bold(hhmm(l.end)));
+   if(privateAddresses&&i===0&&l.from)html+=p(esc('Adreça de sortida: '+l.from));
+   if(l.from&&l.to&&(i>0||privateAddresses)&&norm(l.from)!==norm(l.to))html+=p(link(l.from,l.to));
+  });
+  const r=d.returnLeg;html+=heading('🏠 Retorn: '+publicRoute(r,false,true),'#19537a')+p('Sortida '+bold(hhmm(r.depart))+' · Arribada '+bold(hhmm(r.arrival))+' · '+esc(travelLabel(r)));
+  if(privateAddresses&&r.to)html+=p(esc('Adreça d’arribada: '+r.to));
+  if(privateAddresses&&r.from&&r.to&&norm(r.from)!==norm(r.to))html+=p(link(r.from,r.to));
+  html+=p('<strong style="color:'+(d.lunch?'#147348':'#a66b08')+'">🍽 '+esc(d.lunch?'Dinar '+hhmm(d.lunch[0])+'–'+hhmm(d.lunch[1]):'Dinar: '+(d.unknown?'trajectes pendents':'sense marge suficient'))+'</strong>');
+  for(const issue of d.issues)html+=p('⚠ '+esc(issue));if(d.unknown)html+=p('⚠ Horari parcial: falta durada de trajecte.');
+ }
+ return html+'</div>';
+}
+async function copyFormattedPlanning(msg,html){
+ if(navigator.clipboard?.write&&typeof ClipboardItem!=='undefined'){
+  try{await navigator.clipboard.write([new ClipboardItem({'text/plain':new Blob([msg],{type:'text/plain'}),'text/html':new Blob([html],{type:'text/html'})})]);return;}catch(_){}
+ }
+ if(!navigator.clipboard?.writeText)throw Error('Clipboard unavailable');
+ await navigator.clipboard.writeText(msg);
 }
 
 function weekKey(){return window.ZonaOKCurrentWeek?.()||items[0]?.date||new Date().toISOString().slice(0,10);}
@@ -236,7 +289,7 @@ function renderGeoOptions(plan){
  const needed=new Set([...pairsFor(plan).values()].flat().map(norm));
  const entries=[...geoOptions.entries()].filter(([k])=>needed.has(k)&&!coordsOK(state.geo[k]));
  if(!entries.length)return;
- const box=el('section','zpl-box');box.append(el('strong','','Comprova les ubicacions'),paragraph('Tria una ubicació si el cercador no la pot identificar amb prou confiança. No cal introduir els minuts.'));
+ const box=el('section','zpl-box');box.append(el('strong','','Comprova les ubicacions'),paragraph('Només cal confirmar les ubicacions que no s’han pogut identificar amb prou confiança. Cerca el pavelló al mapa i copia’n l’adreça si cal.'));
  for(const [k,{name,candidates}] of entries){
   const fieldset=el('div','zpl-field');fieldset.append(el('span','',window.ZonaOKVenueLabel?.(name)||name));
   const select=el('select');select.setAttribute('aria-label','Ubicació de '+name);
@@ -245,7 +298,7 @@ function renderGeoOptions(plan){
   const current=state.geo[k];const idx=candidates.findIndex(c=>current&&c.lat===current.lat&&c.lon===current.lon);
   select.value=idx>=0?String(idx):'';select.disabled=calculating;
   select.onchange=()=>{if(select.value!=='')setGeo(name,{...candidates[Number(select.value)],manual:true});sharePreview=false;render();};
-  fieldset.append(select);box.append(fieldset);
+  fieldset.append(select);const search=el('a','','Cerca al mapa ↗');search.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(name);search.target='_blank';search.rel='noopener';fieldset.append(search);box.append(fieldset);
   {
    const f=field('Cerca més concreta (població i carrer)','text',state.geoOverride[k]||name,v=>{state.geoOverride[k]=clean(v);delete state.geo[k];for(const key of Object.keys(state.routeMeta)){try{if(JSON.parse(key).includes(k)){delete state.routes[key];delete state.routeMeta[key];}}catch(_){}}save();});
    box.append(f);
@@ -279,8 +332,8 @@ async function getVenueCatalogue(){
 function venueCatalogueMatches(name,rows){
  const n=venueFold(name),tokens=venueTokens(name);
  const known=venueAliases.find(a=>a[0].some(alias=>venueFold(alias)===n));
- if(known)return [{lat:known[1],lon:known[2],label:known[3],source:'catalogue',kind:'venue',confidence:1,score:100}];
- const alias=agendaAliases[n];if(alias&&coordsOK({lat:alias[0],lon:alias[1]}))return [{lat:alias[0],lon:alias[1],label:alias[2],source:'catalogue',kind:'venue',confidence:1,score:100}];
+ if(known)return [{lat:known[1],lon:known[2],label:known[3],town:known[3].split(', ').at(-1),source:'catalogue',kind:'venue',confidence:1,score:100}];
+ const alias=agendaAliases[n];if(alias&&coordsOK({lat:alias[0],lon:alias[1]}))return [{lat:alias[0],lon:alias[1],label:alias[2],town:alias[3]||alias[2].split(' · ').at(-1),source:'catalogue',kind:'venue',confidence:1,score:100}];
  if(!tokens.length)return [];
  const type=/pista/i.test(n)?'Pista':/pavello|poliesportiu|palau/.test(n)?'Pavelló':'';
  const result=[];
@@ -294,7 +347,7 @@ function venueCatalogueMatches(name,rows){
   // Pure locality names never resolve to a venue automatically unless a suitable hockey facility is identified.
   if(type&&type!==kind&&!hockey&&!exact)continue;
   const score=(exact&&distinctive.length?12:0)+distinctive.length*5+(type===kind?2:0)+(hockey?3:0)+(tokens.every(t=>townTokens.includes(t))?1:0);
-  result.push({lat,lon,label:label+' · '+town+(address?' · '+address:''),source:'catalogue',kind:'venue',confidence:1,score,distinctive:distinctive.length,hockey:!!hockey,exact});
+  result.push({lat,lon,label:label+' · '+town+(address?' · '+address:''),town,source:'catalogue',kind:'venue',confidence:1,score,distinctive:distinctive.length,hockey:!!hockey,exact});
  }
  result.sort((a,b)=>b.score-a.score);
  return result.filter((c,i)=>!result.slice(0,i).some(p=>Math.hypot(c.lat-p.lat,c.lon-p.lon)<0.0015)).slice(0,8);
@@ -309,18 +362,18 @@ function chooseCatalogue(c){
  return null;
 }
 function candidateFrom(r,name){
- return {lat:r.lat==null?NaN:Number(r.lat),lon:r.lon==null?NaN:Number(r.lon),label:clean(r.formatted||r.name||name),confidence:Number(r.rank?.confidence),kind:clean(r.result_type),source:'geoapify',matchName:clean(r.name||r.formatted||'')};
+ return {lat:r.lat==null?NaN:Number(r.lat),lon:r.lon==null?NaN:Number(r.lon),label:clean(r.formatted||r.name||name),confidence:Number(r.rank?.confidence),kind:clean(r.result_type),town:clean(r.city||r.town||r.village||r.municipality||''),source:'geoapify',matchName:clean(r.name||'')};
 }
 function chooseGeocode(candidates,query,venue){
  const broad=['country','state','county','city','postcode','district','suburb','locality'];
  const tokens=venueTokens(query);
  const ranked=candidates.filter(c=>!['country','state','county'].includes(c.kind)&&(!venue||!broad.includes(c.kind))).map(c=>{
   const labelTokens=new Set(venueTokens(c.label+' '+c.matchName));
-  const match=tokens.length>0&&tokens.every(t=>labelTokens.has(t));
-  return {...c,match,score:(Number.isFinite(c.confidence)?c.confidence:0)+(match?0.35:0)};
+  const ownTokens=new Set(venueTokens(c.matchName));const match=tokens.length>0&&tokens.every(t=>labelTokens.has(t));const venueMatch=match&&tokens.some(t=>ownTokens.has(t))&&(tokens.length>1||venueFold(c.matchName)===venueFold(query));
+  return {...c,match,venueMatch,score:(Number.isFinite(c.confidence)?c.confidence:0)+(match?0.35:0)};
  }).sort((a,b)=>b.score-a.score);
  const first=ranked[0],second=ranked.find(c=>first&&Math.hypot(first.lat-c.lat,first.lon-c.lon)>=0.002);
- if(first&&((first.confidence>=0.95)||first.match&&first.confidence>=0.65)&&(!second||first.score-second.score>=0.08))return first;
+ if(first&&(venue?(first.venueMatch&&first.confidence>=0.75):(first.confidence>=0.95||first.match&&first.confidence>=0.65))&&(!second||first.score-second.score>=0.08))return first;
  return null;
 }
 async function lookupGeo(name,key,venueNames=new Set()){
@@ -328,7 +381,7 @@ async function lookupGeo(name,key,venueNames=new Set()){
  if(coordsOK(cached)&&cached.manual)return cached;
  if(venue&&!override){
   const catalogue=venueCatalogueMatches(name,await getVenueCatalogue()),selected=chooseCatalogue(catalogue);
-  if(selected){if(!coordsOK(cached)||cached.lat!==selected.lat||cached.lon!==selected.lon)setGeo(name,selected);return selected;}
+  if(selected){if(!coordsOK(cached)||cached.lat!==selected.lat||cached.lon!==selected.lon)setGeo(name,selected);else if(!cached.town&&selected.town){state.geo[k]={...cached,town:selected.town};save();}return selected;}
   if(catalogue.length)geoOptions.set(k,{name,candidates:catalogue});
  }
  if(coordsOK(cached))return cached;
@@ -342,7 +395,7 @@ async function lookupGeo(name,key,venueNames=new Set()){
   const response=await callGeo('geocode/search',{text:variant,format:'json',limit:8,lang:'ca'},key);
   const candidates=(response.results||[]).map(r=>candidateFrom(r,name)).filter(coordsOK);
   for(const c of candidates)if(!found.some(a=>Math.hypot(a.lat-c.lat,a.lon-c.lon)<0.0005))found.push(c);
-  const chosen=chooseGeocode(candidates,query,venue);
+  const explicitAddress=override&&/\d|carrer|avinguda|passeig|calle|avenida/i.test(override);const chosen=explicitAddress?chooseGeocode(candidates.filter(c=>['building','amenity','street'].includes(c.kind)),query,false):chooseGeocode(candidates,query,venue);
   if(chosen){setGeo(name,chosen);return chosen;}
  }
  geoOptions.set(k,{name,candidates:found});
@@ -390,13 +443,13 @@ function makePlanningImage(plan,privateAddresses){
     if(ctx.measureText(line).width>max){let part='';for(const c of line){if(part&&ctx.measureText(part+c).width>max){lines.push(part);part=c;}else part+=c;}line=part;}
    }if(line)lines.push(line);return lines.length?lines:[''];};
    const blocks=[];for(const d of plan.days){
-    const events=d.legs.map(l=>({l,title:wrap(l.r.title,cardW-84,31,true),venue:wrap(l.to||'Pavelló pendent',cardW-84,25,false),origin:privateAddresses&&l===d.legs[0]?wrap('Sortida: '+(l.from||'Casa'),cardW-84,23,false):[]}));
+    const events=d.legs.map((l,i)=>({l,route:wrap(publicRoute(l,i===0),cardW-84,38,true),title:wrap(l.r.title,cardW-84,25,false),venue:wrap(displayVenue(l.to),cardW-84,23,false),origin:privateAddresses&&i===0?wrap('Adreça de sortida: '+(l.from||'Casa'),cardW-84,23,false):[]}));
     const notices=[...(d.issues||[]),...(d.unknown?['Trajectes pendents: horari provisional.']:[])].flatMap(t=>wrap(t,cardW-84,23,false));
     const lunch=d.lunch?'Dinar '+hhmm(d.lunch[0])+' – '+hhmm(d.lunch[1]):d.unknown?'Dinar pendent de calcular':'Sense marge de dinar suficient';
-    const ret=privateAddresses?wrap(d.returnLeg.to||'Retorn a casa',cardW-84,23,false):[];
+    const ret=wrap(publicRoute(d.returnLeg,false,true),cardW-124,29,true),retAddress=privateAddresses?wrap(d.returnLeg.to||'Retorn a casa',cardW-84,23,false):[];
     const heading=wrap(dateLabel(d.date)+' · '+state.people[d.p],cardW-84,32,true);
-    const h=32+heading.length*40+16+events.reduce((sum,e)=>sum+28+e.title.length*38+e.venue.length*30+e.origin.length*28+90+18,0)+88+ret.length*28+notices.length*31+20;
-    blocks.push({d,events,notices,lunch,ret,h,heading});
+    const h=27+heading.length*40+12+events.reduce((sum,e)=>sum+15+e.route.length*46+e.title.length*31+e.venue.length*29+e.origin.length*28+105+10,0)+ret.length*36+retAddress.length*28+80+notices.length*31+24;
+    blocks.push({d,events,notices,lunch,ret,retAddress,h,heading});
    }
    const extra=plan.unassigned.length?52:0,total=150+extra+blocks.reduce((sum,b)=>sum+b.h+22,0)+72;
    if(total>14000)throw Error('Planning massa llarg per a una imatge.');
@@ -419,20 +472,22 @@ function makePlanningImage(plan,privateAddresses){
    let y=150;if(plan.unassigned.length){text('⚠ '+plan.unassigned.length+' activitat(s) sense assignar',pad,y,24,'#fbc252',true);y+=extra;}
    const colors=['#73b8ff','#f4a8d1','#fbc252','#70d6b3'];
    for(const b of blocks){
-    const {d,events,notices,lunch,ret}=b,col=colors[d.p%colors.length],x=pad+30,inner=cardW-60;
+    const {d,events,notices,lunch,ret,retAddress}=b,col=colors[d.p%colors.length],x=pad+30,inner=cardW-60;
     rect(pad,y,cardW,b.h,22,'#102e48');rect(pad,y,9,b.h,4,col);
     let at=y+27;for(const l of b.heading){text(l,x,at,32,col,true);at+=40;}at+=12;
     for(const e of events){
      const l=e.l;g.fillStyle='#53738c';g.fillRect(x,at,inner,1);at+=15;
-     for(const line of e.title){text(line,x,at,31,'#eef7ff',true);at+=38;}
-     for(const line of e.venue){text(line,x,at,25,'#bcd2e2');at+=30;}
+     for(const line of e.route){text(line,x,at,38,'#fbc252',true);at+=46;}
+     for(const line of e.title){text(line,x,at,25,'#eef7ff');at+=31;}
+     for(const line of e.venue){text(line,x,at,23,'#bcd2e2');at+=29;}
      for(const line of e.origin){text(line,x,at,23,'#bcd2e2');at+=28;}
      const cols=[['SORTIDA',hhmm(l.depart)],['CONVOCATÒRIA',hhmm(l.call)],['INICI',hhmm(l.start)],['FINAL EST.',hhmm(l.end)]];
      cols.forEach(([label,val],i)=>{const xx=x+i*inner/4;text(label,xx,at+6,17,'#bcd2e2',true);text(val,xx,at+29,val.length>8?22:30,'#ffffff',true);});
-     at+=87;pictogram('car',x,at-19,25,'#fbc252');text(l.travel==null?'Trajecte pendent':l.travel+' min de cotxe',x+35,at-17,21,'#bcd2e2');at+=18;
+     at+=87;pictogram('car',x,at-19,25,'#fbc252');text(travelLabel(l)+' de cotxe',x+35,at-17,21,'#bcd2e2');at+=28;
     }
-    pictogram('home',x,at,29,'#fbc252');text('RETORN  '+hhmm(d.returnLeg.arrival),x+40,at,29,'#eef7ff',true);at+=37;
-    for(const line of ret){text(line,x,at,23,'#bcd2e2');at+=28;}
+    pictogram('home',x,at,29,'#fbc252');for(const line of ret){text(line,x+40,at,29,'#fbc252',true);at+=36;}
+    text('RETORN '+hhmm(d.returnLeg.arrival)+' · '+travelLabel(d.returnLeg),x+40,at,24,'#eef7ff',true);at+=35;
+    for(const line of retAddress){text(line,x,at,23,'#bcd2e2');at+=28;}
     pictogram('meal',x,at,27,d.lunch?'#8ad6b6':'#fbc252');text(lunch,x+40,at,25,d.lunch?'#8ad6b6':'#fbc252',true);at+=36;
     for(const line of notices){text(line,x,at,23,'#ffcd79');at+=31;}
     y+=b.h+22;
@@ -444,7 +499,12 @@ function makePlanningImage(plan,privateAddresses){
 }
 
 function init(){
- ensure();dialog.addEventListener('close',()=>{if(imageURL){URL.revokeObjectURL(imageURL);imageURL='';}});
+ ensure();
+ const count=document.getElementById('home-count');
+ if(count){
+  const syncCount=()=>{const digits=count.textContent.match(/\d+/)?.[0]||'0';count.dataset.count=digits;count.setAttribute('aria-label',digits+' partits');count.title=digits+' partits';};
+  syncCount();new MutationObserver(syncCount).observe(count,{childList:true,characterData:true,subtree:true});
+ }dialog.addEventListener('close',()=>{if(imageURL){URL.revokeObjectURL(imageURL);imageURL='';}});
  document.getElementById('zok-planning-open')?.addEventListener('click',()=>open('plan'));
  document.getElementById('zok-planning-prefs')?.addEventListener('click',()=>open('prefs'));
 }
