@@ -176,7 +176,7 @@ function renderPlan(){
  const status=paragraph(calcStatus,calcStatus?'zpl-status':'zpl-muted');status.id='zpl-calc-status';dialog.append(status);
  if(geoOptions.size)renderGeoOptions(plan);
  for(const [idx,d] of plan.days.entries()){
-  const ret=d.returnLeg,first=d.legs[0];const day=foldBox('day-'+d.date+'-'+d.p,dateLabel(d.date)+' · '+state.people[d.p],idx===0,'zpl-box zpl-day');
+  const ret=d.returnLeg,first=d.legs[0];const day=foldBox('day-'+d.date+'-'+d.p,dateLabel(d.date)+' · '+state.people[d.p],false,'zpl-box zpl-day');
   const summary=el('div','zpl-day-summary');summary.append(el('span','',d.legs.length+' '+(d.legs.length===1?'partit':'partits')+' · '+hhmm(first.depart)+'–'+hhmm(ret.arrival)),el('span',d.unknown||d.issues.length?'zpl-warning':'zpl-ok',d.unknown?'Pendent':d.issues.length?'⚠ Conflicte':'✓ Compatible'));day.summary.append(summary);
   const box=day.box;
   for(const [i,leg] of d.legs.entries()){
