@@ -108,7 +108,7 @@ function ensure(){
  css.textContent+=' .zpl-dialog .zpl-download{display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}';
  css.textContent+=".zpl-title-group{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0}.zpl-beta{font-size:10px;font-weight:700;letter-spacing:.03em;color:#fbc252;background:#fbc25214;border:1px solid #fbc25277;border-radius:6px;padding:3px 6px;white-space:nowrap;line-height:1}.zpl-route-heading{display:flex;align-items:center;justify-content:space-between;gap:4px 7px;flex-wrap:wrap;margin:0 0 2px}.zpl-route-heading h3{flex:1 1 112px;min-width:0;font-size:15px;line-height:1.13;margin:0}.zpl-dialog .zpl-route-heading .zpl-route-inline{flex:0 0 auto;justify-content:flex-end;gap:5px;margin:0;max-width:100%}.zpl-route-heading .zpl-drive{font-size:11px;gap:3px;white-space:nowrap}.zpl-dialog .zpl-route-heading .zpl-drive input{width:43px;min-height:28px;padding:3px 2px;font-size:13px;-moz-appearance:textfield;appearance:textfield}.zpl-route-heading input::-webkit-inner-spin-button,.zpl-route-heading input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.zpl-dialog .zpl-route-heading .zpl-map{min-height:28px;padding:4px 6px;font-size:11px;line-height:1.2}.zpl-leg .zpl-times{margin:5px 0 2px}.zpl-leg{padding:5px 0 1px}";
  css.textContent+=".zpl-prefs{display:grid;gap:4px;padding-top:4px}.zpl-prefs h3{margin:5px 0 0;font-size:14px;line-height:1.15}.zpl-prefs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 7px}.zpl-prefs .zpl-field{margin:0;gap:2px;min-width:0;font-size:11px;line-height:1.2}.zpl-dialog .zpl-prefs input:not([type=checkbox]){min-height:32px;height:32px;padding:4px 7px;font-size:16px;border-radius:7px}.zpl-prefs-section-head{display:flex;justify-content:space-between;align-items:baseline;gap:4px}.zpl-prefs-help{font-size:11px;color:#bdd1e1;line-height:1.3;margin:1px 0}.zpl-prefs-help summary{cursor:pointer;color:#bdd1e1;padding:2px 0}.zpl-prefs-help p{font-size:11px;margin:2px 0}.zpl-dialog .zpl-prefs-save{justify-self:start;margin-top:3px;min-height:34px;padding:5px 9px;font-size:13px}";
- css.textContent+=' .zpl-dialog .zpl-share-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;flex-wrap:nowrap}.zpl-dialog .zpl-share-actions>button{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:0;padding:4px 3px;white-space:nowrap;font-size:12px;min-height:34px}.zpl-share-actions svg{flex:0 0 16px;width:16px;height:16px}';
+ css.textContent+=' .zpl-dialog .zpl-share-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;flex-wrap:nowrap}.zpl-dialog .zpl-share-actions>button{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:0;padding:4px 3px;white-space:nowrap;font-size:12px;min-height:34px}.zpl-share-actions svg{flex:0 0 16px;width:16px;height:16px}';
  css.textContent+=' @media(min-width:701px) and (min-height:501px){.zpl-dialog{--zpl-safe-top:max(24px,calc(env(safe-area-inset-top,0px) + 12px));--zpl-safe-bottom:max(24px,env(safe-area-inset-bottom,0px))}}@media(max-height:500px) and (orientation:landscape){.zpl-dialog{--zpl-safe-top:max(18px,calc(env(safe-area-inset-top,0px) + 10px));--zpl-safe-bottom:max(12px,env(safe-area-inset-bottom,0px))}}';
  document.head.append(css);
 }
@@ -200,18 +200,23 @@ function renderPlan(){
    const box=el('div','zpl-box');box.id='zpl-share';const l=el('label','zpl-check');const c=el('input');c.type='checkbox';c.checked=includeHome;c.onchange=()=>{includeHome=c.checked;render();};l.append(c,el('span','','Inclou les adreces privades de casa i retorn'));box.append(l);
    const msg=shareText(plan,includeHome),formatted=shareHTML(plan,includeHome),ta=el('textarea');ta.readOnly=true;ta.value=msg;ta.hidden=true;
    const pic=el('img','zpl-preview');pic.alt='Planning familiar en format esquemàtic';box.append(pic);
-   const actions=el('div','zpl-actions zpl-share-actions'),status=paragraph('Preparant la imatge…');
-   let file=null;const shareImage=shareBtn('Foto','Compartir foto',async()=>{if(!file)return;try{if(navigator.canShare?.({files:[file]})&&navigator.share){await navigator.share({files:[file],title:'Planning ZonaOK'});}else{downloadImage(file);status.textContent='Imatge preparada. Comparteix-la des de Fitxers o Fotos.';}}catch(e){if(e.name!=='AbortError')status.textContent='No s’ha pogut compartir: prova Descarregar.';}},'zpl-primary');
-   const dl=downloadBtn('PNG',()=>{if(file)downloadImage(file);});const pdf=downloadBtn('PDF',async()=>{pdf.disabled=true;status.textContent='Preparant PDF…';try{const doc=await makePlanningPDF(plan,includeHome);downloadImage(doc);status.textContent='PDF preparat.';}catch(_){status.textContent='No s’ha pogut generar el PDF.';}finally{pdf.disabled=false;}});shareImage.disabled=dl.disabled=true;
-   const shareFormatted=shareBtn('','Compartir text amb format',async()=>{
+   const actions=el('div','zpl-actions zpl-share-actions'),status=paragraph('Preparant la foto i el PDF…');
+   let file=null,pdfFile=null;
+   const shareFile=async(doc,label)=>{if(!doc)return;try{if(navigator.share&&(!navigator.canShare||navigator.canShare({files:[doc]}))){await navigator.share({files:[doc],title:'Planning ZonaOK'});return;}}catch(e){if(e.name==='AbortError')return;}try{downloadImage(doc);status.textContent=label+' desat. Comparteix-lo des de Fitxers.';}catch(_){status.textContent='No s’ha pogut compartir '+label+'.';}};
+   const shareImage=shareBtn('Foto','Compartir foto',()=>shareFile(file,'Imatge'),'zpl-primary');
+   const pdf=shareBtn('PDF','Compartir PDF',()=>shareFile(pdfFile,'PDF'));shareImage.disabled=pdf.disabled=true;
+   const shareFormatted=shareBtn('Text','Compartir text amb format',async()=>{
     try{
      if(navigator.share){await navigator.share({title:'Planning ZonaOK',text:msg});}
      else {await copyFormattedPlanning(msg,formatted);status.textContent='Text amb format copiat.';}
     }catch(e){if(e.name!=='AbortError'){try{await copyFormattedPlanning(msg,formatted);status.textContent='Text amb format copiat.';}catch(_){ta.hidden=false;ta.focus();ta.select();}}}
    });
-   actions.append(shareImage,dl,pdf,shareFormatted);box.append(actions,status,ta);
+   actions.append(shareImage,pdf,shareFormatted);box.append(actions,status,ta);
    dialog.append(box);
-   makePlanningImage(plan,includeHome).then(blob=>{if(!box.isConnected)return;file=new File([blob],'ZonaOK-Planning-'+weekKey()+'.png',{type:'image/png'});imageURL=URL.createObjectURL(blob);pic.src=imageURL;shareImage.disabled=dl.disabled=false;status.textContent='';}).catch(()=>{if(box.isConnected)status.textContent='No s’ha pogut generar la imatge. Pots compartir el text.';});
+   Promise.allSettled([
+    makePlanningImage(plan,includeHome).then(blob=>{if(!box.isConnected)return;file=new File([blob],'ZonaOK-Planning-'+weekKey()+'.png',{type:'image/png'});imageURL=URL.createObjectURL(blob);pic.src=imageURL;shareImage.disabled=false;}),
+    makePlanningPDF(plan,includeHome).then(doc=>{if(!box.isConnected)return;pdfFile=doc;pdf.disabled=false;})
+   ]).then(results=>{if(!box.isConnected)return;const errors=results.map((r,i)=>r.status==='rejected'?(i===0?'Foto':'PDF'):'').filter(Boolean);status.textContent=errors.length?'No s’ha pogut preparar: '+errors.join(', ')+'.':'';});
   }
  }
 }
