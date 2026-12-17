@@ -19426,8 +19426,8 @@
       "competition": "ALEVÍ PLATA",
       "leagueId": "4790",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=clasificaciones",
-      "capturedAt": "2026-12-13T19:54:07.605336+00:00",
-      "standingsAt": "2026-12-13T19:54:07.605336+00:00",
+      "capturedAt": "2026-12-17T20:27:51.748839+00:00",
+      "standingsAt": "2026-12-17T20:27:51.748839+00:00",
       "standings": [
         {
           "pos": "1",
@@ -19454,6 +19454,29 @@
         },
         {
           "pos": "2",
+          "team": "HC VALLS FM LOGISTIC A",
+          "teamId": "12069",
+          "teamLogo": "/fecapa/images/logos_clubes/493.png",
+          "played": "11",
+          "points": "27",
+          "gf": "69",
+          "ga": "26",
+          "difference": "43",
+          "stats": {
+            "PTS": "27",
+            "PJ": "11",
+            "PG": "9",
+            "PE": "0",
+            "PP": "2",
+            "GF": "69",
+            "GC": "26",
+            "DIF": "43"
+          },
+          "shortTeam": "HCVA",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "3",
           "team": "CP MANRESA A",
           "teamId": "11743",
           "teamLogo": "/fecapa/images/logos_clubes/260.png",
@@ -19476,7 +19499,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "3",
+          "pos": "4",
           "team": "CLUB PATÍ VILA-SANA",
           "teamId": "11607",
           "teamLogo": "/fecapa/images/logos_clubes/341_1.png",
@@ -19496,29 +19519,6 @@
             "DIF": "43"
           },
           "shortTeam": "CPV",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "4",
-          "team": "HC VALLS FM LOGISTIC A",
-          "teamId": "12069",
-          "teamLogo": "/fecapa/images/logos_clubes/493.png",
-          "played": "10",
-          "points": "24",
-          "gf": "58",
-          "ga": "23",
-          "difference": "35",
-          "stats": {
-            "PTS": "24",
-            "PJ": "10",
-            "PG": "8",
-            "PE": "0",
-            "PP": "2",
-            "GF": "58",
-            "GC": "23",
-            "DIF": "35"
-          },
-          "shortTeam": "HCVA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -19572,20 +19572,20 @@
           "team": "CEH OLÍMPIC REUS B",
           "teamId": "12450",
           "teamLogo": "/fecapa/images/logos_clubes/638_1.png",
-          "played": "10",
+          "played": "11",
           "points": "13",
-          "gf": "66",
-          "ga": "71",
-          "difference": "-5",
+          "gf": "69",
+          "ga": "82",
+          "difference": "-13",
           "stats": {
             "PTS": "13",
-            "PJ": "10",
+            "PJ": "11",
             "PG": "4",
             "PE": "1",
-            "PP": "5",
-            "GF": "66",
-            "GC": "71",
-            "DIF": "-5"
+            "PP": "6",
+            "GF": "69",
+            "GC": "82",
+            "DIF": "-13"
           },
           "shortTeam": "LIMB",
           "shortTeamSource": "FECAPA-classificacions-vertical"
