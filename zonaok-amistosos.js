@@ -389,7 +389,7 @@ function drawCard(r,compact=false){
  }
  card.append(top,date,teams);
  if(r.playerStats)card.append(statsSummary(r));
- if(r.venue){const venue=make('div','venue');venue.append(make('strong','','📍 '+r.venue));card.append(venue);}
+ if(r.venue){const venue=make('div','venue');venue.append(make('strong','','📍 '+(root.ZonaOKVenueLabel?.(r.venue)??r.venue)));card.append(venue);}
  const actions=make('div','match-actions');
  if(r.venue){const maps=make('a','light','↗ Google Maps');maps.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(r.venue);maps.target='_blank';maps.rel='noopener';actions.append(maps);}
  {const cal=button('▦ Calendari','zok-calendar-btn');cal.onclick=()=>downloadEntryCalendar(r,'friendly');actions.append(cal);}
