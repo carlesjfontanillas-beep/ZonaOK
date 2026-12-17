@@ -566,14 +566,14 @@ body main.app #home-cards > .match .venue {padding-top:4px!important}
 </style>
 <style id="zonaok-home-compact-planning">
 .zok-home-heading .section-head{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"period actions" "title title"!important;gap:3px 8px!important;align-items:center!important}
-.zok-home-heading .section-head>div:first-child{display:contents!important}
+.zok-home-heading .zok-home-title-row{grid-area:title!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:7px!important;min-width:0!important;margin:0!important;padding:0!important}
 .zok-home-heading .section-head .overline{grid-area:period!important;align-self:center;white-space:nowrap;font-size:clamp(10px,2.7vw,13px)!important;margin:0!important}
-.zok-home-heading #home-favorites-title{grid-area:title!important;margin:0!important;line-height:1.08!important;min-width:0}
+.zok-home-heading #home-favorites-title{margin:0!important;line-height:1.08!important;min-width:0}
 .zok-home-heading .zok-home-heading-side{grid-area:actions!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-end!important;gap:4px!important;margin:0!important;padding:0!important;min-width:0!important}
 .zok-home-heading .zok-home-heading-actions{display:flex!important;align-items:center!important;justify-content:flex-end!important;flex-wrap:nowrap!important;gap:5px!important;margin:0!important}
 .zok-home-heading #zok-planning-open{display:grid!important;place-items:center!important;width:34px!important;height:34px!important;min-height:34px!important;padding:0!important;border-radius:10px!important;flex:none!important;color:#fbc252!important}
-.zok-home-heading #home-count{display:grid!important;place-items:center!important;width:34px!important;height:34px!important;min-width:34px!important;max-width:34px!important;padding:0!important;margin:0!important;box-sizing:border-box!important;border-radius:50%!important;font-size:0!important;line-height:1!important;flex:none!important}
-.zok-home-heading #home-count::after{content:attr(data-count);font-size:15px;font-weight:800;line-height:1;color:#e5f1fb}
+.zok-home-heading #home-count{display:block!important;position:relative!important;width:34px!important;height:34px!important;min-width:34px!important;max-width:34px!important;padding:0!important;margin:0!important;box-sizing:border-box!important;border-radius:50%!important;font-size:0!important;line-height:1!important;flex:none!important}
+.zok-home-heading #home-count::after{content:attr(data-count);position:absolute;inset:0;display:grid;place-items:center;font-size:15px;font-weight:800;line-height:1;color:#e5f1fb}
 .zok-home-heading #zok-friendly-controls{display:flex!important;align-items:center!important;margin:0!important}
 @media(max-width:350px){.zok-home-heading .section-head .overline{font-size:10px!important;letter-spacing:1px!important}.zok-home-heading .zok-home-heading-actions{gap:3px!important}}
 </style>
@@ -605,8 +605,8 @@ body main.app #home-cards > .match .venue {padding-top:4px!important}
   </header>
   <section class="zok-home-heading" aria-label="Agenda dels favorits">
     <div class="section-head">
-      <div><span class="overline">DILLUNS &#x2192; DIUMENGE</span><h2 id="home-favorites-title">Els meus favorits</h2></div>
-      <div class="zok-home-heading-side"><div class="zok-home-heading-actions"><div id="zok-friendly-controls" class="zok-friendly-controls"></div><button type="button" class="zpl-plan-trigger" id="zok-planning-open" aria-label="Obrir planning familiar" title="Planning familiar"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 19 3 21V5l6-3 6 3 6-3v11M9 2v12M15 5v4"/><circle cx="10" cy="17" r="2"/><circle cx="20" cy="19" r="2"/><path d="M12 17h3a2 2 0 0 1 2 2h1"/></svg></button><span class="section-tag" id="home-count" data-count="0" aria-label="0 partits">0 partits</span></div></div>
+      <span class="overline">DILLUNS &#x2192; DIUMENGE</span><div class="zok-home-title-row"><h2 id="home-favorites-title">Els meus favorits</h2><span class="section-tag" id="home-count" data-count="0" aria-label="0 partits">0 partits</span></div>
+      <div class="zok-home-heading-side"><div class="zok-home-heading-actions"><div id="zok-friendly-controls" class="zok-friendly-controls"></div><button type="button" class="zpl-plan-trigger" id="zok-planning-open" aria-label="Obrir planning familiar" title="Planning familiar"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 19 3 21V5l6-3 6 3 6-3v11M9 2v12M15 5v4"/><circle cx="10" cy="17" r="2"/><circle cx="20" cy="19" r="2"/><path d="M12 17h3a2 2 0 0 1 2 2h1"/></svg></button></div></div>
     </div>
   </section>
   <section class="hero" id="zok-week-hero">
