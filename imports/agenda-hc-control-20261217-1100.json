@@ -1,0 +1,161 @@
+{
+  "schema": "zonaok-hc-agenda-control-v1",
+  "season": "2026/2027",
+  "capturedAt": "2026-12-17T10:13:48.748157+00:00",
+  "scheduledCheck": "2026-12-17T11:00:00+01:00",
+  "scheduleChanges": [
+    {
+      "competition": "PREBENJAMÍ PLATA GIRONA",
+      "home": "HOQUEI CLUB RIPOLL",
+      "away": "CH FIGUERES",
+      "before": {
+        "iso": "2026-12-20",
+        "time": "15:30",
+        "venue": "POLIESPORTIU RIPOLL"
+      },
+      "after": {
+        "iso": "2026-12-20",
+        "time": "16:35",
+        "venue": "POLIESPORTIU RIPOLL"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4825&vista=calendar"
+    },
+    {
+      "competition": "LCV MÀSTER 50",
+      "home": "UEH VETERANS 50",
+      "away": "GEIEG",
+      "before": {
+        "iso": "2026-12-22",
+        "time": "22:30",
+        "venue": "PISTA UE HORTA"
+      },
+      "after": {
+        "iso": "2026-12-22",
+        "time": "21:30",
+        "venue": "PISTA UE HORTA"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=5046&vista=calendar"
+    },
+    {
+      "competition": "3ª CATALANA GRUP D",
+      "home": "GIRONA CLUB HOQUEI B",
+      "away": "CP BLANES",
+      "before": {
+        "iso": "2027-05-14",
+        "time": "20:50",
+        "venue": "PAVELLÓ MUNICIPAL PALAU 2"
+      },
+      "after": {
+        "iso": "2027-01-10",
+        "time": "17:30",
+        "venue": "PAVELLÓ MUNICIPAL PALAU 2"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar"
+    },
+    {
+      "competition": "FEM 15 PLATA",
+      "home": "CH OLOT",
+      "away": "CLUB PATI TORRELLES",
+      "before": {
+        "iso": "2027-01-17",
+        "time": "11:00",
+        "venue": "MUNICIPAL D ESPORTS I LLEURE D OLOT"
+      },
+      "after": {
+        "iso": "2027-01-16",
+        "time": "16:00",
+        "venue": "MUNICIPAL D ESPORTS I LLEURE D OLOT"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4803&vista=calendar"
+    },
+    {
+      "competition": "1ª CATALANA GRUP A",
+      "home": "CH RIPOLLET",
+      "away": "MARTINELIA MANLLEU",
+      "before": {
+        "iso": "2027-01-17",
+        "time": "12:30",
+        "venue": "PAVELLÓ RIPOLLET"
+      },
+      "after": {
+        "iso": "2027-01-16",
+        "time": "19:00",
+        "venue": "PAVELLÓ RIPOLLET"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4776&vista=calendar"
+    },
+    {
+      "competition": "BCN BENJAMÍ PLATA 4",
+      "home": "CP FOLGUEROLES A",
+      "away": "CLUB HOQUEI SANTA PERPÈTUA B",
+      "before": {
+        "iso": "2027-01-17",
+        "time": "14:00",
+        "venue": "PAVELLÓ FOLGUEROLES LES ALZINES"
+      },
+      "after": {
+        "iso": "2027-01-17",
+        "time": "11:00",
+        "venue": "PISTA MUNICIPAL FOLGUEROLES"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4811&vista=calendar"
+    },
+    {
+      "competition": "JUVENIL PLATA 4",
+      "home": "GEIEG B",
+      "away": "CH OLOT B",
+      "before": {
+        "iso": "2027-01-17",
+        "time": "12:30",
+        "venue": "PISTA THORO"
+      },
+      "after": {
+        "iso": "2027-01-17",
+        "time": "19:30",
+        "venue": "PISTA THORO"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar"
+    },
+    {
+      "competition": "3ª CATALANA GRUP D",
+      "home": "CP BLANES",
+      "away": "GIRONA CLUB HOQUEI B",
+      "before": {
+        "iso": "2027-01-09",
+        "time": "12:00",
+        "venue": "CIUTAT ESPORTIVA BLANES VERMELLA"
+      },
+      "after": {
+        "iso": "2027-05-14",
+        "time": "12:00",
+        "venue": "CIUTAT ESPORTIVA BLANES VERMELLA"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar"
+    }
+  ],
+  "administrativeResults": [
+    {
+      "matchId": "163854",
+      "competition": "LCV MÀSTER 50",
+      "home": "GEIEG",
+      "away": "CLUB PATI CALAFELL",
+      "iso": "2026-12-01",
+      "before": "SUSPÈS",
+      "after": "10-0",
+      "verified": "https://www.hoqueipatins.fecapa.cat/?partido=163854",
+      "officialReport": "Plantilles i parcials buits; sense estadístiques individuals"
+    }
+  ],
+  "coverage": {
+    "temporadaCards": 4937,
+    "sameSlots": 4845,
+    "confirmedChanges": 8,
+    "noUniqueScheduleMatch": 19,
+    "unusableSchedules": 65,
+    "venueLabelDifferencesNotVerified": 19,
+    "jugatsCards": 7304,
+    "matchingResults": 7265,
+    "correctedResults": 1,
+    "unusableOrOutOfSeasonResults": 38
+  }
+}

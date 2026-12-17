@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-17T09:07:55.766353+00:00",
+  "updatedAt": "2026-12-17T10:13:48.748157+00:00",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-14T04:04:51Z",
@@ -155759,16 +155759,16 @@
       "venue": "PISTA THORO",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
+      "matchId": "163854",
       "leagueId": "",
       "actaUrl": "",
-      "status": "SUSPÈS",
+      "status": "FINAL",
       "round": "",
-      "homeScore": null,
-      "awayScore": null,
+      "homeScore": 10,
+      "awayScore": 0,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "",
-      "scoreSource": "",
+      "scoreUpdatedAt": "2026-12-17T10:13:48.748157+00:00",
+      "scoreSource": "FECAPA:agenda_jugats_resultat_administratiu",
       "directeUpdatedAt": "2026-12-02T22:04:21Z",
       "lastAgendaAt": "2026-12-02T06:29:29Z",
       "agendaScheduleChange": {
@@ -155778,7 +155778,8 @@
         "proof": "unique-season-pair"
       },
       "lastDirecteAt": "2026-12-02T22:04:21Z",
-      "directScheduleHoldAt": "2026-12-02T22:04:21Z"
+      "directScheduleHoldAt": "2026-12-02T22:04:21Z",
+      "actaState": "administrative"
     },
     {
       "iso": "2026-12-01",
@@ -194563,7 +194564,7 @@
     },
     {
       "iso": "2026-12-20",
-      "time": "15:30",
+      "time": "16:35",
       "competition": "PREBENJAMÍ PLATA GIRONA",
       "home": "HOQUEI CLUB RIPOLL",
       "away": "CH FIGUERES",
@@ -194577,11 +194578,17 @@
       "round": "",
       "homeScore": null,
       "awayScore": null,
-      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "agendaUpdatedAt": "2026-12-17T10:13:48.748157+00:00",
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-17T10:13:48.748157+00:00",
+      "agendaScheduleChange": {
+        "previousIso": "2026-12-20",
+        "previousTime": "15:30",
+        "capturedAt": "2026-12-17T10:13:48.748157+00:00",
+        "proof": "official-calendar-and-agenda"
+      }
     },
     {
       "iso": "2026-12-20",
@@ -196898,7 +196905,7 @@
     },
     {
       "iso": "2026-12-22",
-      "time": "22:30",
+      "time": "21:30",
       "competition": "LCV MÀSTER 50",
       "home": "UEH VETERANS 50",
       "away": "GEIEG",
@@ -196912,11 +196919,17 @@
       "round": "",
       "homeScore": null,
       "awayScore": null,
-      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "agendaUpdatedAt": "2026-12-17T10:13:48.748157+00:00",
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-17T10:13:48.748157+00:00",
+      "agendaScheduleChange": {
+        "previousIso": "2026-12-22",
+        "previousTime": "22:30",
+        "capturedAt": "2026-12-17T10:13:48.748157+00:00",
+        "proof": "official-calendar-and-agenda"
+      }
     },
     {
       "iso": "2027-01-04",
@@ -199669,7 +199682,7 @@
       "lastAgendaAt": "2026-11-27T06:12:13Z"
     },
     {
-      "iso": "2027-01-09",
+      "iso": "2027-05-14",
       "time": "12:00",
       "competition": "3ª CATALANA GRUP D",
       "home": "CP BLANES",
@@ -199684,16 +199697,16 @@
       "round": "",
       "homeScore": null,
       "awayScore": null,
-      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "agendaUpdatedAt": "2026-12-17T10:13:48.748157+00:00",
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-12-05T07:32:05Z",
+      "lastAgendaAt": "2026-12-17T10:13:48.748157+00:00",
       "agendaScheduleChange": {
-        "previousIso": "2027-01-10",
-        "previousTime": "12:30",
-        "capturedAt": "2026-12-05T07:32:05Z",
-        "proof": "unique-season-pair"
+        "previousIso": "2027-01-09",
+        "previousTime": "12:00",
+        "capturedAt": "2026-12-17T10:13:48.748157+00:00",
+        "proof": "official-calendar-and-agenda"
       }
     },
     {
@@ -220380,8 +220393,8 @@
       "lastAgendaAt": "2026-11-27T06:12:13Z"
     },
     {
-      "iso": "2027-01-17",
-      "time": "11:00",
+      "iso": "2027-01-16",
+      "time": "16:00",
       "competition": "FEM 15 PLATA",
       "home": "CH OLOT",
       "away": "CLUB PATI TORRELLES",
@@ -220395,11 +220408,17 @@
       "round": "",
       "homeScore": null,
       "awayScore": null,
-      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "agendaUpdatedAt": "2026-12-17T10:13:48.748157+00:00",
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-17T10:13:48.748157+00:00",
+      "agendaScheduleChange": {
+        "previousIso": "2027-01-17",
+        "previousTime": "11:00",
+        "capturedAt": "2026-12-17T10:13:48.748157+00:00",
+        "proof": "official-calendar-and-agenda"
+      }
     },
     {
       "iso": "2027-01-17",
@@ -221242,8 +221261,8 @@
       "lastAgendaAt": "2026-11-27T06:12:13Z"
     },
     {
-      "iso": "2027-01-17",
-      "time": "12:30",
+      "iso": "2027-01-16",
+      "time": "19:00",
       "competition": "1ª CATALANA GRUP A",
       "home": "CH RIPOLLET",
       "away": "MARTINELIA MANLLEU",
@@ -221257,11 +221276,17 @@
       "round": "",
       "homeScore": null,
       "awayScore": null,
-      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "agendaUpdatedAt": "2026-12-17T10:13:48.748157+00:00",
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-17T10:13:48.748157+00:00",
+      "agendaScheduleChange": {
+        "previousIso": "2027-01-17",
+        "previousTime": "12:30",
+        "capturedAt": "2026-12-17T10:13:48.748157+00:00",
+        "proof": "official-calendar-and-agenda"
+      }
     },
     {
       "iso": "2027-01-17",
@@ -221605,7 +221630,7 @@
     },
     {
       "iso": "2027-01-17",
-      "time": "12:30",
+      "time": "19:30",
       "competition": "JUVENIL PLATA 4",
       "home": "GEIEG B",
       "away": "CH OLOT B",
@@ -221619,11 +221644,17 @@
       "round": "",
       "homeScore": null,
       "awayScore": null,
-      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "agendaUpdatedAt": "2026-12-17T10:13:48.748157+00:00",
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-17T10:13:48.748157+00:00",
+      "agendaScheduleChange": {
+        "previousIso": "2027-01-17",
+        "previousTime": "12:30",
+        "capturedAt": "2026-12-17T10:13:48.748157+00:00",
+        "proof": "official-calendar-and-agenda"
+      }
     },
     {
       "iso": "2027-01-17",
@@ -221987,11 +222018,11 @@
     },
     {
       "iso": "2027-01-17",
-      "time": "14:00",
+      "time": "11:00",
       "competition": "BCN BENJAMÍ PLATA 4",
       "home": "CP FOLGUEROLES A",
       "away": "CLUB HOQUEI SANTA PERPÈTUA B",
-      "venue": "PAVELLÓ FOLGUEROLES LES ALZINES",
+      "venue": "PISTA MUNICIPAL FOLGUEROLES",
       "homeLogo": "",
       "awayLogo": "",
       "matchId": "",
@@ -222001,11 +222032,17 @@
       "round": "",
       "homeScore": null,
       "awayScore": null,
-      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "agendaUpdatedAt": "2026-12-17T10:13:48.748157+00:00",
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-17T10:13:48.748157+00:00",
+      "agendaScheduleChange": {
+        "previousIso": "2027-01-17",
+        "previousTime": "14:00",
+        "capturedAt": "2026-12-17T10:13:48.748157+00:00",
+        "proof": "official-calendar-and-agenda"
+      }
     },
     {
       "iso": "2027-01-17",
@@ -286410,8 +286447,8 @@
       "lastAgendaAt": "2026-11-27T06:12:13Z"
     },
     {
-      "iso": "2027-05-14",
-      "time": "20:50",
+      "iso": "2027-01-10",
+      "time": "17:30",
       "competition": "3ª CATALANA GRUP D",
       "home": "GIRONA CLUB HOQUEI B",
       "away": "CP BLANES",
@@ -286425,11 +286462,17 @@
       "round": "",
       "homeScore": null,
       "awayScore": null,
-      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "agendaUpdatedAt": "2026-12-17T10:13:48.748157+00:00",
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-17T10:13:48.748157+00:00",
+      "agendaScheduleChange": {
+        "previousIso": "2027-05-14",
+        "previousTime": "20:50",
+        "capturedAt": "2026-12-17T10:13:48.748157+00:00",
+        "proof": "official-calendar-and-agenda"
+      }
     },
     {
       "iso": "2027-05-14",
