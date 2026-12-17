@@ -111,6 +111,7 @@ function ensure(){
  css.textContent+=' .zpl-dialog .zpl-share-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;flex-wrap:nowrap}.zpl-dialog .zpl-share-actions>button{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:0;padding:4px 3px;white-space:nowrap;font-size:12px;min-height:34px}.zpl-share-actions svg{flex:0 0 16px;width:16px;height:16px}';
  css.textContent+=' @media(min-width:701px) and (min-height:501px){.zpl-dialog{--zpl-safe-top:max(24px,calc(env(safe-area-inset-top,0px) + 12px));--zpl-safe-bottom:max(24px,env(safe-area-inset-bottom,0px))}}@media(max-height:500px) and (orientation:landscape){.zpl-dialog{--zpl-safe-top:max(18px,calc(env(safe-area-inset-top,0px) + 10px));--zpl-safe-bottom:max(12px,env(safe-area-inset-bottom,0px))}}';
  css.textContent+=' .zpl-dialog .zpl-share-back{font-size:25px;line-height:1;min-width:34px;padding:3px 7px}.zpl-share-preview{margin-top:8px}.zpl-share-preview summary{cursor:pointer}.zpl-share-preview .zpl-preview{display:block;width:100%;margin-top:8px}.zpl-dialog #zpl-share .zpl-share-actions{margin-top:9px}.zpl-dialog #zpl-share p:empty{display:none}';
+ css.textContent+=' .zpl-share-map-layer{position:relative;margin-top:8px}.zpl-share-preview .zpl-share-map-layer img{margin:0}.zpl-share-map-pin{position:absolute;display:block;box-sizing:border-box;border-radius:6px;touch-action:manipulation}.zpl-share-map-pin:focus-visible{outline:2px solid #fbc252;outline-offset:2px}';
  document.head.append(css);
 }
 const foldState=new Map();let planScroll=0;
@@ -206,7 +207,7 @@ function renderPlan(){
 function renderShare(plan){
    const box=el('div','zpl-box');box.id='zpl-share';const l=el('label','zpl-check');const c=el('input');c.type='checkbox';c.checked=includeHome;c.onchange=()=>{includeHome=c.checked;render();};l.append(c,el('span','','Inclou les adreces privades de casa i retorn'));box.append(l);
    const msg=shareText(plan,includeHome),formatted=shareHTML(plan,includeHome),ta=el('textarea');ta.readOnly=true;ta.value=msg;ta.hidden=true;
-   const pic=el('img','zpl-preview');pic.alt='Planning familiar en format esquemàtic';const preview=foldBox('share-image','Veure previsualització',false,'zpl-share-preview');preview.box.append(pic);
+   const pic=el('img','zpl-preview');pic.alt='Planning familiar en format esquemàtic';const preview=foldBox('share-image','Veure previsualització',false,'zpl-share-preview'),figure=el('div','zpl-share-map-layer');figure.append(pic);preview.box.append(figure);
    const actions=el('div','zpl-actions zpl-share-actions'),status=paragraph('Preparant la foto i el PDF…');
    let file=null,pdfFile=null;
    const shareFile=async(doc,label)=>{if(!doc)return;try{if(navigator.share&&(!navigator.canShare||navigator.canShare({files:[doc]}))){await navigator.share({files:[doc],title:'Planning ZonaOK'});return;}}catch(e){if(e.name==='AbortError')return;}try{downloadImage(doc);status.textContent=label+' desat. Comparteix-lo des de Fitxers.';}catch(_){status.textContent='No s’ha pogut compartir '+label+'.';}};
@@ -221,7 +222,19 @@ function renderShare(plan){
    actions.append(shareImage,pdf,shareFormatted);box.append(actions,status,ta,preview.box);
    dialog.append(box);
    Promise.allSettled([
-    makePlanningImage(plan,includeHome).then(blob=>{if(!box.isConnected)return;file=new File([blob],'ZonaOK-Planning-'+weekKey()+'.png',{type:'image/png'});imageURL=URL.createObjectURL(blob);pic.src=imageURL;shareImage.disabled=false;}),
+    makePlanningImage(plan,includeHome,true).then(async canvas=>{
+     const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('Imatge no disponible')),'image/png'));
+     if(!box.isConnected)return;file=new File([blob],'ZonaOK-Planning-'+weekKey()+'.png',{type:'image/png'});imageURL=URL.createObjectURL(blob);
+     pic.addEventListener('load',()=>{
+      for(const pin of canvas.zplLinks||[]){
+       const a=el('a','zpl-share-map-pin');a.href=pin.url;a.target='_blank';a.rel='noopener noreferrer';
+       a.setAttribute('aria-label','Obre a Google Maps: '+pin.label);
+       Object.assign(a.style,{left:pin.x/canvas.width*100+'%',top:pin.y/canvas.height*100+'%',width:pin.w/canvas.width*100+'%',height:pin.h/canvas.height*100+'%'});
+       figure.append(a);
+      }
+     },{once:true});
+     pic.src=imageURL;shareImage.disabled=false;
+    }),
     makePlanningPDF(plan,includeHome).then(doc=>{if(!box.isConnected)return;pdfFile=doc;pdf.disabled=false;})
    ]).then(results=>{if(!box.isConnected)return;const errors=results.map((r,i)=>r.status==='rejected'?(i===0?'Foto':'PDF'):'').filter(Boolean);status.textContent=errors.length?'No s’ha pogut preparar: '+errors.join(', ')+'.':'';});
 }
@@ -495,22 +508,24 @@ function makePlanningImage(plan,privateAddresses,returnCanvas=false){
     const tryLine=line?line+' '+word:word;if(ctx.measureText(tryLine).width>max&&line){lines.push(line);line=word;}else line=tryLine;
     if(ctx.measureText(line).width>max){let part='';for(const c of line){if(part&&ctx.measureText(part+c).width>max){lines.push(part);part=c;}else part+=c;}line=part;}
    }if(line)lines.push(line);return lines.length?lines:[''];};
-   const inner=cardW-64,returnTimeW=184;
+   const inner=cardW-64,pinSize=96;
    const blocks=plan.days.map(d=>{
     const heading=wrap(dateLabel(d.date),inner,28,true),person=wrap(String(state.people[d.p]||'').toUpperCase(),inner-30,22,true);
     const events=d.legs.map((l,i)=>{
-     const route=wrap(publicRoute(l,i===0),inner-50,39,true),title=wrap(l.r.title,inner,29,true);
-     const venue=wrap(displayVenue(l.to),inner-34,26,false),travel=wrap(travelLabel(l),inner-34,24,false);
+     const label=String(l.r.venue||l.to||'').trim();
+     const maps=label&&!/^(pavell[oó] pendent|sense pista|pendent|per confirmar|no informat)/i.test(label)?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(label):'';
+     const space=maps?pinSize+14:0,route=wrap(publicRoute(l,i===0),inner-50-space,39,true),title=wrap(l.r.title,inner-space,29,true);
+     const travel=wrap(travelLabel(l),inner-34-space,24,false);
      const origin=privateAddresses&&i===0?wrap('Adreça de sortida: '+(l.from||'Casa'),inner,24,false):[];
-     return {l,route,title,venue,travel,origin,h:14+route.length*48+title.length*36+venue.length*32+travel.length*31+origin.length*32+116};
+     const lead=Math.max(route.length*48+title.length*36+travel.length*31,maps?pinSize:0);
+     return {l,route,title,travel,origin,lead,maps,label,last:i===d.legs.length-1,h:14+lead+origin.length*32+116};
     });
     const notices=[...(d.issues||[]),...(d.unknown?['Trajectes pendents: horari provisional.']:[])].flatMap(t=>wrap(t,inner-36,24,false));
-    const r=d.returnLeg,retWidth=inner-returnTimeW-82;
-    const ret=wrap(publicRoute(r,false,true),retWidth,28,true),retTravel=wrap(travelLabel(r),retWidth,24,false);
-    const retAddress=privateAddresses?wrap(r.to||'Retorn a casa',retWidth,23,false):[];
-    const returnH=Math.max(121,64+ret.length*34+retTravel.length*30+retAddress.length*29);
+    const r=d.returnLeg,retTravel=wrap(travelLabel(r),inner-186,25,false);
+    const retAddress=privateAddresses?wrap(r.to||'Retorn a casa',inner-54,23,false):[];
+    const returnH=26+retTravel.length*31+retAddress.length*29;
     const h=57+heading.length*35+person.length*30+events.reduce((sum,e)=>sum+e.h,0)+returnH+(notices.length?18+notices.length*31:0);
-    return {d,events,notices,ret,retTravel,retAddress,returnH,h,heading,person};
+    return {d,events,notices,retTravel,retAddress,returnH,h,heading,person};
    });
    const extra=plan.unassigned.length?52:0,total=150+extra+blocks.reduce((sum,b)=>sum+b.h+22,0)+72;
    if(total>14000)throw Error('Planning massa llarg per a una imatge.');
@@ -530,7 +545,7 @@ function makePlanningImage(plan,privateAddresses,returnCanvas=false){
    g.fillStyle='#061d33';g.fillRect(0,0,width,total);
    text('ZONA',pad,34,41,'#ffffff',true);g.font=font(41,true);text('OK',pad+g.measureText('ZONA').width,34,41,'#fbc252',true);
    text('Planning familiar',pad,93,30,'#d7e9f4',true);rect(width-pad-104,24,104,104,25,'#173b58');pictogram('route',width-pad-82,45,60,'#fbc252');
-   const breaks=[];let y=150;if(plan.unassigned.length){text('⚠ '+plan.unassigned.length+' activitat(s) sense assignar',pad,y,24,'#fbc252',true);y+=extra;}
+   const breaks=[],links=[];let y=150;if(plan.unassigned.length){text('⚠ '+plan.unassigned.length+' activitat(s) sense assignar',pad,y,24,'#fbc252',true);y+=extra;}
    const colors=['#86c7ff','#f4a8d1','#fbc252','#70d6b3'],gold='#fbc252',white='#f3f8ff',muted='#c5d8e8',x=pad+32;
    const time=(value,left,top,w,accent)=>{
     const [main,...qualifier]=hhmm(value).split(' ');
@@ -539,7 +554,7 @@ function makePlanningImage(plan,privateAddresses,returnCanvas=false){
     if(qualifier.length)centered(qualifier.join(' '),top+43,17,muted,false);
    };
    for(const b of blocks){
-    const {d,events,notices,ret,retTravel,retAddress}=b,col=colors[d.p%colors.length];
+    const {d,events,notices,retTravel,retAddress}=b,col=colors[d.p%colors.length];
     rect(pad,y,cardW,b.h,24,'#102e48');rect(pad,y,8,b.h,4,col);
     let at=y+19;
     for(const l of b.heading){text(l,x,at,28,white,true);at+=35;}
@@ -551,40 +566,43 @@ function makePlanningImage(plan,privateAddresses,returnCanvas=false){
     at+=9;
     for(const e of events){
      const l=e.l;g.fillStyle='#426580';g.fillRect(x,at,inner,1);at+=14;
+     const eventTop=at;
+     if(e.maps){
+      const pinX=x+inner-pinSize;rect(pinX,at,pinSize,pinSize,16,'#214963');
+      pictogram('pin',pinX+23,at+23,50,gold);
+      links.push({x:pinX,y:at,w:pinSize,h:pinSize,url:e.maps,label:e.label});
+     }
      pictogram('route',x,at+8,33,gold);
      for(const line of e.route){text(line,x+48,at,39,white,true);at+=48;}
      for(const line of e.title){text(line,x,at,29,white,true);at+=36;}
-     pictogram('pin',x,at+3,24,col);
-     for(const line of e.venue){text(line,x+34,at,26,muted);at+=32;}
      pictogram('car',x,at+3,23,col);
      for(const line of e.travel){text(line,x+34,at,24,muted);at+=31;}
+     at=eventTop+e.lead;
      for(const line of e.origin){text(line,x,at,24,muted);at+=32;}
-     const cols=[['SORTIDA',l.depart],['CONVOCATÒRIA',l.call],['INICI',l.start],['FINAL EST.',l.end]],gap=10,w=(inner-3*gap)/4;
+     const cols=[['SORTIDA',l.depart],['CONVOCATÒRIA',l.call],['INICI',l.start],['FINAL EST.',l.end]];
+     if(e.last)cols.push(['ARRIBADA EST.',d.returnLeg.arrival]);
+     const gap=8,w=(inner-gap*(cols.length-1))/cols.length;
      cols.forEach(([label,value],i)=>{
-      const left=x+i*(w+gap),accent=i===0||i===2;
+      const left=x+i*(w+gap),accent=i===0||i===2||i===4;
       rect(left,at+7,w,96,12,accent?'#233e54':'#173950');
-      g.font=font(19,true);text(label,left+(w-g.measureText(label).width)/2,at+18,19,muted,true);
+      let size=19;g.font=font(size,true);
+      while(size>14&&g.measureText(label).width>w-14)g.font=font(--size,true);
+      text(label,left+(w-g.measureText(label).width)/2,at+18,size,muted,true);
       time(value,left,at+41,w,accent);
      });
      at+=116;
     }
-    const r=d.returnLeg,arrivalX=x+inner-returnTimeW-8;
     rect(x,at,inner,b.returnH,14,'#0a253c');
-    rect(arrivalX,at+8,returnTimeW,b.returnH-16,11,'#193d57');
-    const arrivalLabel='ARRIBADA EST.';g.font=font(19,true);
-    text(arrivalLabel,arrivalX+(returnTimeW-g.measureText(arrivalLabel).width)/2,at+21,19,muted,true);
-    time(r.arrival,arrivalX,at+48,returnTimeW,true);
-    pictogram('home',x+14,at+22,28,col);text('RETORN',x+54,at+13,20,col,true);
-    let ry=at+42;
-    for(const line of ret){text(line,x+54,ry,28,white,true);ry+=34;}
-    for(const line of retTravel){text(line,x+54,ry,24,muted);ry+=30;}
+    pictogram('home',x+14,at+13,26,col);text('RETORN',x+54,at+12,23,col,true);
+    let ry=at+12;
+    for(const line of retTravel){text(line,x+164,ry,25,muted);ry+=31;}
     for(const line of retAddress){text(line,x+54,ry,23,muted);ry+=29;}
     at+=b.returnH;
     if(notices.length){at+=12;text('!',x+6,at,24,gold,true);for(const line of notices){text(line,x+36,at,24,gold);at+=31;}}
     y+=b.h+22;breaks.push(y);
    }
    text('Temps estimats · Geoapify / © OpenStreetMap contributors',pad,y+15,18,'#bcd2e2');
-   if(returnCanvas){canvas.zplBreaks=breaks;resolve(canvas);return;}
+   if(returnCanvas){canvas.zplBreaks=breaks;canvas.zplLinks=links;resolve(canvas);return;}
    canvas.toBlob(b=>b?resolve(b):reject(Error('Imatge no disponible')),'image/png');
   }catch(e){reject(e);}
  });
@@ -602,7 +620,8 @@ async function makePlanningPDF(plan,privateAddresses){
   const part=document.createElement('canvas');part.width=canvas.width;part.height=end-start;const g=part.getContext('2d');if(!g)throw Error('Canvas no disponible');
   g.drawImage(canvas,0,start,canvas.width,part.height,0,0,part.width,part.height);
   const image=await new Promise((resolve,reject)=>part.toBlob(b=>b?resolve(b):reject(Error('PDF no disponible')),'image/jpeg',0.94));
-  pages.push({width:part.width,height:part.height,jpeg:new Uint8Array(await image.arrayBuffer())});start=end;
+  const links=(canvas.zplLinks||[]).filter(p=>p.y<end&&p.y+p.h>start).map(p=>({...p,top:Math.max(p.y,start)-start,bottom:Math.min(p.y+p.h,end)-start}));
+  pages.push({width:part.width,height:part.height,jpeg:new Uint8Array(await image.arrayBuffer()),links});start=end;
  }
  // Minimal PDF 1.4 writer: JPEG XObjects, page tree and byte-accurate xref.
  const chunks=[],offsets=[0],encoder=new TextEncoder();let length=0;
@@ -611,9 +630,16 @@ async function makePlanningPDF(plan,privateAddresses){
  const obj=(n,body)=>{offsets[n]=length;append(n+' 0 obj\n');for(const v of body)append(v);append('\nendobj\n');};
  append('%PDF-1.4\n%');append(new Uint8Array([0xe2,0xe3,0xcf,0xd3]));append('\n');
  obj(1,['<< /Type /Catalog /Pages 2 0 R >>']);obj(2,['<< /Type /Pages /Count '+pages.length+' /Kids ['+pages.map((_,i)=>(3+i*3)+' 0 R').join(' ')+'] >>']);
+ let nextObject=3+3*pages.length;
+ const pdfString=s=>String(s).replace(/[\\()]/g,ch=>'\\'+ch);
  pages.forEach((p,i)=>{
   const page=3+i*3,image=page+1,content=page+2,drawH=(p.height*scale).toFixed(3);
-  obj(page,['<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+pw+' '+ph+'] /Resources << /XObject << /Im0 '+image+' 0 R >> >> /Contents '+content+' 0 R >>']);
+  const annotations=p.links.map(()=>nextObject++);
+  obj(page,['<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+pw+' '+ph+'] /Resources << /XObject << /Im0 '+image+' 0 R >> >> /Contents '+content+' 0 R'+(annotations.length?' /Annots ['+annotations.map(n=>n+' 0 R').join(' ')+']':'')+' >>']);
+  p.links.forEach((l,j)=>{
+   const bounds=[margin+l.x*scale,ph-margin-l.bottom*scale,margin+(l.x+l.w)*scale,ph-margin-l.top*scale].map(n=>n.toFixed(3));
+   obj(annotations[j],['<< /Type /Annot /Subtype /Link /Rect ['+bounds.join(' ')+'] /Border [0 0 0] /A << /S /URI /URI ('+pdfString(l.url)+') >> >>']);
+  });
   obj(image,['<< /Type /XObject /Subtype /Image /Width '+p.width+' /Height '+p.height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+p.jpeg.length+' >>\nstream\n',p.jpeg,'\nendstream']);
   const draw='q\n'+usableW.toFixed(3)+' 0 0 '+drawH+' '+margin+' '+(ph-margin-Number(drawH)).toFixed(3)+' cm\n/Im0 Do\nQ\n';
   obj(content,['<< /Length '+bytes(draw).length+' >>\nstream\n',draw,'endstream']);
