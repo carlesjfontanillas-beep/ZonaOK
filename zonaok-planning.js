@@ -91,9 +91,12 @@ function ensure(){
  dialog=el('dialog','zpl-dialog');dialog.setAttribute('aria-labelledby','zpl-title');document.body.append(dialog);
  const css=el('style');css.textContent=
  '.zpl-dialog{width:min(94vw,540px);max-width:94vw;max-height:88dvh;box-sizing:border-box;overflow:auto;padding:14px;border:1px solid #6b92ad;border-radius:18px;background:#102e48;color:#eaf5ff;box-shadow:0 12px 40px #0008;font:inherit}.zpl-dialog::backdrop{background:#041323b5}.zpl-head,.zpl-row{display:flex;align-items:center;justify-content:space-between;gap:8px}.zpl-head{position:sticky;top:-14px;background:#102e48;z-index:2;padding:8px 0;border-bottom:1px solid #6b92ad66}.zpl-head h2{color:#fbc252;font-size:21px;margin:0}.zpl-dialog button,.zpl-map{border:1px solid #719cba;border-radius:9px;background:#214969;color:#ecf5ff;padding:7px 10px;min-height:36px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;box-sizing:border-box}.zpl-dialog .zpl-primary{background:#fbc252;color:#102e48;border-color:#fbc252}.zpl-dialog .zpl-close{font-size:20px;min-width:36px}.zpl-dialog h3{font-size:15px;color:#fbc252;margin:14px 0 6px}.zpl-dialog p{margin:5px 0;line-height:1.35}.zpl-muted{color:#bdd1e1;font-size:12px}.zpl-warning{color:#fed28a;font-size:13px;font-weight:700}.zpl-box{border:1px solid #719cba55;background:#163b57;border-radius:10px;padding:9px;margin:6px 0;overflow-wrap:anywhere}.zpl-field{display:flex;flex-direction:column;gap:3px;margin:6px 0;font-size:12px;color:#dbe9f5}.zpl-dialog input:not([type=checkbox]),.zpl-dialog select,.zpl-dialog textarea{display:block;width:100%;min-width:0;box-sizing:border-box;border:1px solid #719cba;border-radius:8px;background:#0d263e;color:#eff8ff;padding:8px;font:inherit;font-size:16px;min-height:38px}.zpl-dialog input[type=checkbox]{width:19px;height:19px;accent-color:#fbc252;flex:none}.zpl-check{display:flex;gap:8px;align-items:center;font-size:14px}.zpl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.zpl-route{display:grid;grid-template-columns:minmax(0,1fr) 76px auto;gap:6px;align-items:end;margin:7px 0}.zpl-route .zpl-field{margin:0}.zpl-route .zpl-map{min-height:38px;text-align:center;padding:8px 5px;font-size:12px}.zpl-actions{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.zpl-actions>*{flex:1}.zpl-dialog textarea{font-size:13px;min-height:145px}.zpl-preview{display:block;width:100%;height:auto;border-radius:8px;margin:6px 0}.zpl-dialog button:disabled{opacity:.5;cursor:default}.zpl-dialog a{color:#fbc252}.zpl-dialog [hidden]{display:none!important}.zpl-plan-trigger{appearance:none;display:inline-grid;place-items:center;min-height:35px;padding:5px 8px;border:1px solid #fbc25299;border-radius:9px;background:#143d5b;color:#fbc252;font:inherit;font-size:12px;font-weight:800;white-space:nowrap;cursor:pointer}';
+ css.textContent+=".zpl-dialog{padding:10px;font-size:14px}.zpl-head{top:-10px;padding:5px 0}.zpl-dialog h3{margin:5px 0;font-size:15px}.zpl-dialog p{margin:3px 0}.zpl-dialog .zpl-box{padding:7px;margin:5px 0}.zpl-summary{cursor:pointer;list-style:none;position:relative;padding:3px 23px 3px 2px;min-height:23px}.zpl-summary::-webkit-details-marker{display:none}.zpl-summary::after{content:\"▾\";position:absolute;right:2px;top:3px;color:#fbc252;font-size:17px}.zpl-dialog details[open]>.zpl-summary::after{transform:rotate(180deg)}.zpl-summary strong{font-size:14px}.zpl-day-summary{display:flex;justify-content:space-between;align-items:center;gap:4px;color:#bfd6e7;font-size:12px;margin-top:3px}.zpl-ok{color:#8ad6b6;font-size:12px;font-weight:700}.zpl-day-summary .zpl-warning{font-size:12px}.zpl-leg{border-top:1px solid #719cba55;padding:6px 0 2px;margin-top:4px}.zpl-leg h3{font-size:17px;margin:0 0 2px}.zpl-match-title{font-size:12px;color:#eef6ff;font-weight:600;line-height:1.2}.zpl-leg .zpl-muted{font-size:11px;line-height:1.2}.zpl-times{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:6px 0 3px}.zpl-times>div{display:flex;flex-direction:column;gap:1px;min-width:0}.zpl-times span{font-size:10px;color:#bcd2e2;line-height:1.1}.zpl-times strong{font-size:17px;font-variant-numeric:tabular-nums;line-height:1.1}.zpl-ret-times{grid-template-columns:repeat(2,minmax(0,1fr))}.zpl-dialog .zpl-route-inline{display:flex;justify-content:space-between;align-items:center;margin:3px 0;gap:5px}.zpl-drive{display:flex;gap:4px;align-items:center;min-width:0;color:#bfd6e7;font-size:12px}.zpl-dialog .zpl-drive input{width:53px;min-height:30px;padding:3px 4px;font-size:14px;text-align:center}.zpl-dialog .zpl-route-inline .zpl-map{min-height:30px;padding:4px 8px;white-space:nowrap}.zpl-plan-bar{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-top:7px}.zpl-plan-bar h3{margin:0}.zpl-plan-bar button{min-height:34px;padding:5px 8px;font-size:13px}.zpl-status{color:#8ad6b6;font-size:12px;font-weight:700}.zpl-provider{display:flex;gap:6px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;font-size:11px}.zpl-info{flex:1;min-width:120px;color:#bdd1e1;font-size:11px}.zpl-info .zpl-summary strong{font-size:11px;font-weight:500}.zpl-info .zpl-summary{min-height:auto;padding:2px 20px 2px 0}.zpl-provider p{font-size:11px}.zpl-compact-actions{margin:5px 0}.zpl-compact-actions button{min-height:32px;padding:4px 6px;font-size:12px}.zpl-select-row{display:flex;align-items:center;justify-content:space-between;gap:5px;border-top:1px solid #719cba44;padding:5px 0}.zpl-select-row .zpl-check{min-width:0;gap:5px;flex:1}.zpl-select-label{min-width:0;display:grid;gap:2px;font-size:12px}.zpl-select-label .zpl-muted{font-size:10px;line-height:1.15}.zpl-dialog .zpl-assign select{width:100px;min-height:32px;padding:3px;font-size:12px}.zpl-dialog .zpl-select-row input[type=checkbox]{width:17px;height:17px}.zpl-selection h3{font-size:12px;margin:6px 0 2px}.zpl-dialog .zpl-actions{margin:6px 0}.zpl-dialog .zpl-actions button{padding:5px 7px;min-height:35px;font-size:13px}";
  document.head.append(css);
 }
-function open(mode){ensure();if(!calculating)state=read();items=collect();view=mode;sharePreview=false;includeHome=false;savedNotice='';render();if(!dialog.open)dialog.showModal();}
+const foldState=new Map();
+function foldBox(key,label,defaultOpen=false,cls='zpl-box'){const box=el('details',cls);box.open=foldState.has(key)?foldState.get(key):defaultOpen;box.addEventListener('toggle',()=>{if(box.isConnected)foldState.set(key,box.open);});const summary=el('summary','zpl-summary');summary.append(el('strong','',label));box.append(summary);return {box,summary};}
+function open(mode){ensure();foldState.clear();if(!calculating)state=read();items=collect();view=mode;sharePreview=false;includeHome=false;savedNotice='';render();if(!dialog.open)dialog.showModal();}
 function render(){
  if(imageURL){URL.revokeObjectURL(imageURL);imageURL='';}
  dialog.replaceChildren();const head=el('div','zpl-head');const title=el('h2','',view==='prefs'?'Preferències':'Planning familiar');title.id='zpl-title';head.append(title,btn('✕',()=>dialog.close(),'zpl-close'));dialog.append(head);
@@ -120,49 +123,52 @@ function renderPrefs(){
 function selected(r){return state.assign[r.id]?.selected===true;}
 function update(r,patch){const old=state.assign[r.id]||{selected:false,people:[]};state.assign[r.id]={...old,...patch};save();}
 function renderPlan(){
- const tools=el('div','zpl-actions');tools.append(btn('⚙ Preferències',()=>{view='prefs';render();}),btn('Actualitza partits',()=>{items=collect();render();}));dialog.append(tools);
- dialog.append(paragraph('Marca només els partits o entrenaments convocats. El llistat correspon als favorits visibles de la setmana seleccionada.'));
- if(!items.length)dialog.append(paragraph('No hi ha activitats amb hora confirmada als favorits visibles.','zpl-warning'));
+ const tools=el('div','zpl-actions zpl-compact-actions');tools.append(btn('⚙ Preferències',()=>{view='prefs';render();}),btn('↻ Actualitza partits',()=>{items=collect();render();}));dialog.append(tools);
+ const selectedCount=items.filter(selected).length;const selection=foldBox('selection','Partits convocats · '+selectedCount+'/'+items.length,!selectedCount,'zpl-box zpl-selection');dialog.append(selection.box);
+ if(!items.length)selection.box.append(paragraph('No hi ha partits dels favorits aquesta setmana.','zpl-warning'));
  let date='';
  for(const r of items){
-  if(date!==r.date){date=r.date;dialog.append(el('h3','',dateLabel(date)));}
-  const box=el('div','zpl-box');const l=el('label','zpl-check');const check=el('input');check.type='checkbox';check.checked=selected(r);
+  if(date!==r.date){date=r.date;selection.box.append(el('h3','',dateLabel(date)));}
+  const box=el('div','zpl-select-row');const l=el('label','zpl-check');const check=el('input');check.type='checkbox';check.checked=selected(r);
   check.onchange=()=>{update(r,{selected:check.checked});sharePreview=false;render();};
-  l.append(check,el('strong','',r.time+' · '+r.title));box.append(l,paragraph([r.category,r.venue].filter(Boolean).join(' · ')));
+  const label=el('div','zpl-select-label');label.append(el('strong','',r.time+' · '+r.title),el('span','zpl-muted',displayVenue(r.venue)));l.append(check,label);box.append(l);
   if(selected(r)){
-   const line=el('div','zpl-field');line.append(el('span','','Qui hi va?'));const select=el('select');select.setAttribute('aria-label','Persona assignada a '+r.title);
+   const line=el('div','zpl-assign');const select=el('select');select.setAttribute('aria-label','Persona assignada a '+r.title);
    const options=[['','Per assignar'],...state.people.map((p,i)=>[String(i),p]).filter(x=>x[1]),['all','Totes les persones']];
    for(const [val,label] of options){const o=el('option','',label);o.value=val;select.append(o);}
    const p=(state.assign[r.id]?.people||[]).filter(i=>state.people[i]);select.value=p.length>1?'all':p.length===1?String(p[0]):'';
    select.onchange=()=>{update(r,{people:select.value==='all'?state.people.map((name,i)=>name?i:-1).filter(i=>i>=0):select.value===''?[]:[Number(select.value)]});sharePreview=false;render();};
    line.append(select);box.append(line);
   }
-  dialog.append(box);
+  selection.box.append(box);
  }
  const plan=calculate(items,state),count=items.filter(selected).length;
  if(!count){dialog.append(paragraph('Selecciona com a mínim una activitat per veure el planning.'));if(state.saved[weekKey()])dialog.append(btn('Recupera selecció guardada',restorePlanning));return;}
- dialog.append(el('h3','','Horaris i recorregut'));
- if(plan.unassigned.length)dialog.append(paragraph(plan.unassigned.length+' activitat(s) encara sense persona assignada.','zpl-warning'));
- if(!state.origin)dialog.append(paragraph('Indica el punt de sortida a Preferències per calcular el primer trajecte.','zpl-warning'));
- const calc=btn(calculating?'Calculant…':'Calcular trajectes',()=>void calculateRoutes(),'zpl-primary');calc.disabled=calculating;dialog.append(calc);
- dialog.append(paragraph('Temps estimats per carretera, sense trànsit en directe. En calcular, s’envien les ubicacions a Geoapify (no els noms de les persones ni els horaris). Preferències i planning privats al dispositiu.'));
- const status=paragraph(calcStatus,calcStatus?'zpl-warning':'zpl-muted');status.id='zpl-calc-status';dialog.append(status);
+ const heading=el('div','zpl-plan-bar');heading.append(el('h3','','Horaris i recorregut'));
+ const calc=btn(calculating?'Calculant…':'Calcular trajectes',()=>void calculateRoutes(),'zpl-primary');calc.disabled=calculating;heading.append(calc);dialog.append(heading);
+ if(plan.unassigned.length)dialog.append(paragraph(plan.unassigned.length+' activitat(s) sense persona assignada.','zpl-warning'));
+ if(!state.origin)dialog.append(paragraph('Indica el punt de sortida a Preferències.','zpl-warning'));
+ const info=foldBox('route-info','Ubicacions a Geoapify · Privadesa',false,'zpl-info');info.box.append(paragraph('Temps estimats per carretera, sense trànsit en directe. En calcular, només s’envien les ubicacions a Geoapify; les preferències i el planning es desen al dispositiu.'));
+ const status=paragraph(calcStatus,calcStatus?'zpl-status':'zpl-muted');status.id='zpl-calc-status';dialog.append(status);
  if(geoOptions.size)renderGeoOptions(plan);
- const attr=el('p','zpl-muted');const a=el('a','','Geoapify');a.href='https://www.geoapify.com/';a.target='_blank';a.rel='noopener';const osm=el('a','','© OpenStreetMap contributors');osm.href='https://www.openstreetmap.org/copyright';osm.target='_blank';osm.rel='noopener';attr.append('Rutes: ',a,' · ',osm);dialog.append(attr);
- for(const d of plan.days){
-  const box=el('section','zpl-box');box.append(el('strong','',dateLabel(d.date)+' · '+state.people[d.p]));
-  for(const leg of d.legs){
-   box.append(el('h3','',leg.r.title),paragraph('Sortida '+hhmm(leg.depart)+' · '+(leg.r.kind==='training'?'Inici ':'Convocatòria ')+hhmm(leg.call)+' · Partit '+hhmm(leg.start)+' · Final estimat '+hhmm(leg.end),''));
-   box.append(routeField(leg.from,leg.to,leg.travel));
+ for(const [idx,d] of plan.days.entries()){
+  const ret=d.returnLeg,first=d.legs[0];const day=foldBox('day-'+d.date+'-'+d.p,dateLabel(d.date)+' · '+state.people[d.p],idx===0,'zpl-box zpl-day');
+  const summary=el('div','zpl-day-summary');summary.append(el('span','',d.legs.length+' '+(d.legs.length===1?'partit':'partits')+' · '+hhmm(first.depart)+'–'+hhmm(ret.arrival)),el('span',d.unknown||d.issues.length?'zpl-warning':'zpl-ok',d.unknown?'Pendent':d.issues.length?'⚠ Conflicte':'✓ Compatible'));day.summary.append(summary);
+  const box=day.box;
+  for(const [i,leg] of d.legs.entries()){
+   const event=el('div','zpl-leg');event.append(el('h3','',publicRoute(leg,i===0)),el('div','zpl-match-title',leg.r.title),el('div','zpl-muted',displayVenue(leg.to)));
+   const times=el('div','zpl-times');
+   for(const [label,value] of [['Sortida',leg.depart],[leg.r.kind==='training'?'Inici':'Convocatòria',leg.call],['Partit',leg.start],['Final est.',leg.end]]){const cell=el('div');cell.append(el('span','',label),el('strong','',hhmm(value)));times.append(cell);}
+   event.append(times,routeField(leg.from,leg.to,leg.travel));box.append(event);
   }
-  const ret=d.returnLeg;box.append(el('h3','','Retorn'),paragraph('Sortida '+hhmm(ret.depart)+' · Arribada '+hhmm(ret.arrival),''),routeField(ret.from,ret.to,ret.travel));
+  const returning=el('div','zpl-leg');returning.append(el('h3','','↩ '+publicRoute(ret,false,true)));const times=el('div','zpl-times zpl-ret-times');for(const [label,value] of [['Sortida',ret.depart],['Arribada',ret.arrival]]){const cell=el('div');cell.append(el('span','',label),el('strong','',hhmm(value)));times.append(cell);}returning.append(times,routeField(ret.from,ret.to,ret.travel));box.append(returning);
   for(const issue of d.issues)box.append(paragraph('⚠ '+issue,'zpl-warning'));
-  if(d.lunch)box.append(paragraph('🍽 Dinar possible: '+hhmm(d.lunch[0])+'–'+hhmm(d.lunch[1]),''));
-  else box.append(paragraph(d.unknown?'🍽 Dinar: falta completar els trajectes.':'🍽 No hi ha una franja de dinar de '+state.lunch+' min entre 12:00 i 16:00.','zpl-warning'));
-  if(d.unknown)box.append(paragraph('Hi ha trajectes pendents. No es pot confirmar la viabilitat.'));
-  else if(!d.issues.length)box.append(paragraph('✓ Horaris compatibles amb els temps indicats.'));
+  if(d.lunch)box.append(paragraph('🍽 Dinar '+hhmm(d.lunch[0])+'–'+hhmm(d.lunch[1]),'zpl-ok'));
+  else box.append(paragraph(d.unknown?'🍽 Dinar pendent':'🍽 Sense marge de dinar de '+state.lunch+' min','zpl-warning'));
   dialog.append(box);
  }
+ const small=el('div','zpl-provider');small.append(info.box);
+ const attr=el('p','zpl-muted');const a=el('a','','Geoapify');a.href='https://www.geoapify.com/';a.target='_blank';a.rel='noopener';const osm=el('a','','© OpenStreetMap');osm.href='https://www.openstreetmap.org/copyright';osm.target='_blank';osm.rel='noopener';attr.append(a,' · ',osm);small.append(attr);dialog.append(small);
  if(count){
   const actions=el('div','zpl-actions');actions.append(btn('Guardar',()=>savePlanning(plan),'zpl-primary'),btn('Compartir planning',()=>{sharePreview=!sharePreview;render();if(sharePreview)dialog.querySelector('#zpl-share')?.scrollIntoView({block:'end'});},'zpl-primary'));dialog.append(actions);
   const snap=state.saved[weekKey()];if(snap){dialog.append(paragraph(savedNotice||'Guardat: '+new Date(snap.at).toLocaleString('ca-ES')),btn('Recupera selecció guardada',restorePlanning));}else if(savedNotice)dialog.append(paragraph(savedNotice,'zpl-warning'));
@@ -180,10 +186,12 @@ function renderPlan(){
  }
 }
 function routeField(from,to,val){
- const row=el('div','zpl-route');row.append(paragraph((from||'Sortida no definida')+' → '+(to||'Pavelló no indicat')));
- const input=field('Minuts (ajust)','number',val,v=>{if(!from||!to||norm(from)===norm(to))return;const key=routeKey(from,to);const n=limit(v,0,1440,null);if(n==null)delete state.routes[key];else state.routes[key]=n;delete state.routeMeta[key];save();render();},0,1440);
- if(!from||!to||norm(from)===norm(to))input.querySelector('input').disabled=true;
- row.append(input);const meta=state.routeMeta[routeKey(from,to)];if(meta&&Number.isFinite(meta.km))input.append(paragraph(meta.km.toFixed(1)+' km · estimat'));const a=link(from,to);if(a&&norm(from)!==norm(to))row.append(a);return row;
+ const row=el('div','zpl-route zpl-route-inline');const key=routeKey(from,to),meta=state.routeMeta[key];
+ const first=el('div','zpl-drive');first.append(el('span','','🚗'));
+ const input=el('input');input.type='number';input.min=0;input.max=1440;input.value=val??'';input.setAttribute('aria-label','Ajusta minuts del trajecte');input.title='Ajusta minuts';
+ input.disabled=!from||!to||norm(from)===norm(to);
+ input.addEventListener('change',()=>{const n=limit(input.value,0,1440,null);if(n==null)delete state.routes[key];else state.routes[key]=n;delete state.routeMeta[key];save();render();});
+ first.append(input,el('span','','min'+(meta&&Number.isFinite(meta.km)?' · '+meta.km.toFixed(1)+' km':'')));row.append(first);const a=link(from,to);if(a&&norm(from)!==norm(to))row.append(a);return row;
 }
 function townLabel(name,privatePoint=false){
  const cached=state.geo[norm(name)];
