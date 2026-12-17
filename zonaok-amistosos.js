@@ -644,22 +644,46 @@ function statsEditor(record,getTeam){
  box.append(make('p','zok-friendly-note','Opcional. Afegeix qui ha marcat i quants gols ha encaixat cada porter, encara que n’hagi encaixat 0. No entra a les estadístiques oficials.'));
  const groups=make('div','zok-friendly-stat-groups'),hint=make('p','zok-friendly-note');
  hint.setAttribute('role','status');
- const load=button('Carrega les plantilles');
- let loaded=0;const lists={},keeperIds={home:new Map(),away:new Map()};
+ const load=button('Torna a carregar les plantilles');load.hidden=true;
+ const sides=['home','away'],rosters={home:[],away:[]},refreshRows=[];
+ let generation=0,attempted=false;
  for(const [key,label,side,keeper] of STAT_GROUPS){
-   const group=make('fieldset','zok-friendly-stat-group'),list=make('datalist');
-   list.id='zok-stat-list-'+(++pickerSerial);lists[key]=list;
+   const group=make('fieldset','zok-friendly-stat-group');
    const entries=make('div','zok-friendly-stat-entries'),add=button(keeper?'+ Afegir porter':'+ Afegir golejador');
-   group.append(make('legend','',label),list,entries,add);
+   group.append(make('legend','',label),entries,add);
    function append(v={}){
      if(entries.childElementCount>=20)return;
      const row=make('div','zok-friendly-stat-row');
-     const name=make('input','');name.type='text';name.maxLength=80;name.autocomplete='off';name.placeholder=keeper?'Porter':'Jugador';name.setAttribute('list',list.id);name.setAttribute('aria-label',keeper?'Nom del porter':'Nom del golejador');name.value=v.name||'';
+     const name=make('input','');name.type='text';name.maxLength=80;name.autocomplete='off';name.placeholder=keeper?'Porter':'Jugador';name.setAttribute('aria-label',keeper?'Nom del porter':'Nom del golejador');name.value=v.name||'';
      const goals=make('input','');goals.type='number';goals.inputMode='numeric';goals.min=keeper?'0':'1';goals.max='99';goals.step='1';goals.placeholder='Gols';goals.setAttribute('aria-label',keeper?'Gols encaixats':'Gols marcats');goals.value=v.goals??(keeper?0:1);
-     row.append(name,goals);const drop=button('×');drop.setAttribute('aria-label','Treu aquesta entrada');drop.onclick=()=>row.remove();row.append(drop);
+     row.append(name,goals);const drop=button('×');drop.setAttribute('aria-label','Treu aquesta entrada');row.append(drop);
+     const suggestions=make('div','zok-friendly-stat-suggestions');
+     suggestions.setAttribute('role','group');suggestions.setAttribute('aria-label',keeper?'Porters de la plantilla':'Jugadors de la plantilla');suggestions.hidden=true;row.append(suggestions);
+     let selected=null,show=false;
+     const close=()=>{show=false;suggestions.hidden=true;};
+     const refresh=()=>{
+       if(!show||!row.isConnected)return;
+       const terms=norm(name.value).split(' ').filter(Boolean);
+       const matches=rosters[side].filter(p=>(!keeper||p.goalkeeper)&&terms.every(term=>norm(p.name).includes(term))).slice(0,8);
+       suggestions.replaceChildren(...matches.map(p=>{
+         const choice=button(p.name);
+         choice.addEventListener('pointerdown',e=>e.preventDefault());
+         choice.onclick=()=>{name.value=p.name;selected=p;close();goals.focus();};
+         return choice;
+       }));
+       suggestions.hidden=!matches.length;
+     };
+     refreshRows.push(refresh);
+     name.addEventListener('focus',()=>{show=true;refresh();});
+     name.addEventListener('input',()=>{selected=null;show=true;refresh();});
+     row.addEventListener('focusout',e=>{if(!row.contains(e.relatedTarget)||e.relatedTarget===goals||e.relatedTarget===drop)close();});
+     row.addEventListener('keydown',e=>{if(e.key==='Escape'&&!suggestions.hidden){e.preventDefault();e.stopPropagation();close();name.focus();close();}});
+     drop.onclick=()=>{refreshRows.splice(refreshRows.indexOf(refresh),1);row.remove();};
      row.collect=()=>{
-       const key=norm(name.value),selected=keeperIds[side].get(key),t=getTeam(side),sameTeam=record?.[side]&&t&&teamKey(record[side])===teamKey(t);
-       const playerId=keeper&&(selected?.length===1?selected[0]:(sameTeam&&key===norm(v.name)?v.playerId:''));
+       const key=norm(name.value),t=getTeam(side),sameTeam=record?.[side]&&t&&teamKey(record[side])===teamKey(t);
+       const exact=keeper?rosters[side].filter(p=>p.goalkeeper&&p.playerId&&norm(p.name)===key):[];
+       const ids=[...new Set(exact.map(p=>p.playerId))];
+       const playerId=keeper&&((selected&&exact.includes(selected)&&selected.playerId)||(ids.length===1?ids[0]:(sameTeam&&key===norm(v.name)?v.playerId:'')));
        return {name:name.value,goals:goals.value===''?null:Number(goals.value),...(playerId?{playerId}:{})};
      };
      entries.append(row);return name;
@@ -669,32 +693,31 @@ function statsEditor(record,getTeam){
    group.collect=()=>Array.from(entries.children,r=>r.collect());
    group.dataset.statsKey=key;groups.append(group);
  }
- load.onclick=async()=>{
-   if(!getTeam('home')&&!getTeam('away')){hint.textContent='Tria els equips abans de carregar les plantilles.';return;}
-   if(typeof root.ZonaOKFriendlyRoster!=='function'){hint.textContent='No s’ha pogut obrir la plantilla. Pots escriure els noms.';return;}
-   const rev=++loaded;load.disabled=true;hint.textContent='Carregant les plantilles…';
-   try{
-     const rosters=await Promise.all(['home','away'].map(side=>{const t=getTeam(side);return t?root.ZonaOKFriendlyRoster(t).catch(()=>[]):[];}));
-     if(rev!==loaded)return;
-     for(const [i,side] of ['home','away'].entries()){
-       keeperIds[side].clear();
-       for(const p of rosters[i]){
-         if(!p.goalkeeper||!p.playerId||!norm(p.name))continue;
-         const name=norm(p.name),ids=keeperIds[side].get(name)||[];
-         if(!ids.includes(p.playerId))ids.push(p.playerId);
-         keeperIds[side].set(name,ids);
-       }
-     }
-     for(const [key,,side,keeper] of STAT_GROUPS){
-       const players=rosters[side==='home'?0:1]||[],keep=players.filter(p=>p.goalkeeper),names=keeper&&keep.length?keep:players;
-       lists[key].replaceChildren(...names.map(p=>new Option(p.name,p.name)));
-     }
-     hint.textContent=rosters.some(x=>x.length)?'Tria el porter de la plantilla perquè els gols quedin vinculats a la seva fitxa. Els noms escrits sense plantilla queden només al detall del partit.':'No hi ha noms disponibles per a aquests equips. Pots escriure’ls.';
-   }finally{if(rev===loaded)load.disabled=false;}
- };
+ async function loadRosters(){
+   const rev=++generation,teams=sides.map(getTeam);
+   attempted=true;load.hidden=true;
+   if(teams.every(t=>!t)){hint.textContent='Tria els equips per veure les plantilles.';return;}
+   hint.textContent='Carregant les plantilles…';
+   const results=await Promise.allSettled(teams.map(async t=>{
+     if(!t)return [];
+     if(typeof root.ZonaOKFriendlyRoster!=='function')throw Error('Plantilla no disponible');
+     return root.ZonaOKFriendlyRoster(t);
+   }));
+   if(rev!==generation)return;
+   for(const [i,side] of sides.entries())rosters[side]=results[i].status==='fulfilled'&&Array.isArray(results[i].value)?results[i].value:[];
+   const failed=results.flatMap((r,i)=>r.status==='rejected'?[i===0?'local':'visitant']:[]);
+   load.hidden=!failed.length;
+   hint.textContent=failed.length?'No s’ha pogut carregar la plantilla '+failed.join(' ni la ')+'. Pots tornar-ho a provar o escriure els noms.':
+     rosters.home.length||rosters.away.length?'Escriu el nom i tria’l entre els suggeriments de l’equip.':'No hi ha noms disponibles per a aquests equips. Pots escriure’ls.';
+   for(const refresh of refreshRows)refresh();
+ }
+ load.onclick=()=>void loadRosters();
+ box.addEventListener('toggle',()=>{if(box.open&&!attempted)void loadRosters();});
  box.append(load,hint,groups);
  return {box,collect:()=>Object.fromEntries(Array.from(groups.children,g=>[g.dataset.statsKey,g.collect()])),resetRoster:()=>{
-   loaded++;load.disabled=false;keeperIds.home.clear();keeperIds.away.clear();for(const list of Object.values(lists))list.replaceChildren();hint.textContent='';
+   generation++;attempted=false;load.hidden=true;rosters.home=[];rosters.away=[];hint.textContent='';
+   for(const refresh of refreshRows)refresh();
+   if(box.open)void loadRosters();
  }};
 }
 function dateTimeFields(record,kind){
