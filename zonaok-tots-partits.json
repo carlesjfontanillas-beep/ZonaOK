@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-17T20:27:51.748839+00:00",
+  "updatedAt": "2026-12-17T22:47:21.176Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-14T04:04:51Z",
@@ -181751,16 +181751,16 @@
       "venue": "PAVELLÓ MUNICIPAL AL TORRENT D EN TERRA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
-      "status": "",
-      "round": "",
-      "homeScore": null,
-      "awayScore": null,
+      "matchId": "146547",
+      "leagueId": "4774",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4774&vista=calendar&partido=146547",
+      "status": "FINAL",
+      "round": "JORNADA 13",
+      "homeScore": 4,
+      "awayScore": 0,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "",
-      "scoreSource": "",
+      "scoreUpdatedAt": "2026-12-17T22:47:21.176Z",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "",
       "lastAgendaAt": "2026-11-28T09:15:45Z",
       "agendaScheduleChange": {
@@ -181768,7 +181768,10 @@
         "previousTime": "12:30",
         "capturedAt": "2026-11-28T09:15:45Z",
         "proof": "unique-season-pair"
-      }
+      },
+      "finalDetectedAt": "2026-12-17T22:47:21.176Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-17T22:47:21.176Z"
     },
     {
       "iso": "2027-01-08",
@@ -181807,18 +181810,21 @@
       "venue": "POLIESPORTIU MUNICIPAL CAMP DEL FERRO",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
-      "status": "",
-      "round": "",
-      "homeScore": null,
-      "awayScore": null,
+      "matchId": "163716",
+      "leagueId": "5045",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=5045&vista=calendar&partido=163716",
+      "status": "FINAL",
+      "round": "JORNADA 9",
+      "homeScore": 4,
+      "awayScore": 3,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "",
-      "scoreSource": "",
+      "scoreUpdatedAt": "2026-12-17T22:47:21.176Z",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-11-27T06:12:13Z",
+      "finalDetectedAt": "2026-12-17T22:47:21.176Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-17T22:47:21.176Z"
     },
     {
       "iso": "2027-01-19",
@@ -181857,18 +181863,21 @@
       "venue": "ANNEX POLIESPORTIU VILAFRANCA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
-      "status": "",
-      "round": "",
-      "homeScore": null,
-      "awayScore": null,
+      "matchId": "163863",
+      "leagueId": "5046",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=5046&vista=calendar&partido=163863",
+      "status": "FINAL",
+      "round": "JORNADA 10",
+      "homeScore": 2,
+      "awayScore": 5,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "",
-      "scoreSource": "",
+      "scoreUpdatedAt": "2026-12-17T22:47:21.176Z",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-11-27T06:12:13Z",
+      "finalDetectedAt": "2026-12-17T22:47:21.176Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-17T22:47:21.176Z"
     },
     {
       "iso": "2026-12-18",
@@ -293114,9 +293123,9 @@
   ],
   "stats": {
     "total": 12254,
-    "withScores": 7363,
-    "withActaLinks": 7253,
-    "verifiedActes": 7158
+    "withScores": 7366,
+    "withActaLinks": 7256,
+    "verifiedActes": 7161
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
