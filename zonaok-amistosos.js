@@ -162,7 +162,8 @@ function mergeRows(local,incoming){
 }
 function inPeriod(r,period,now){
  const key=r.date+'T'+r.time,day=now.slice(0,10);
- if(period==='past')return r.homeScore!==null&&key<=now&&key>=dayShift(day,-7)+now.slice(10);
+ // A local friendly without a score is still editable after kick-off.
+ if(period==='past')return (r.homeScore!=null||r.visibility!=='public')&&key<=now&&key>=dayShift(day,-7)+now.slice(10);
  if(period==='upcoming')return r.homeScore===null&&key>now&&key<=dayShift(day,7)+now.slice(10);
  if(period==='season'){const yr=Number(day.slice(0,4))-(day.slice(5,7)<'07'?1:0);return r.date>=yr+'-07-01'&&r.date<=(yr+1)+'-06-30';}
  return false;
@@ -943,6 +944,24 @@ function maybeDraft(){
  try{const fields=JSON.parse(decodeURIComponent(hash.slice(9)));void openEditor(cleanRow({...fields,homeScore:null,awayScore:null}),true);}
  catch{if(homeStatus)homeStatus.textContent='No s’ha pogut llegir l’enllaç de l’amistós.';}
 }
+function openPrivateFriendlies(){
+ const d=ensureDialog(),state=read();
+ ++openingId;
+ d.setAttribute('aria-label','Amistosos privats');
+ d.replaceChildren(titleBar('Amistosos privats'));
+ const sharedIds=new Set(publicRows.map(r=>r.id));
+ const rows=state.rows.filter(r=>!sharedIds.has(r.id)&&!removedFriendly.has(r.id)).sort((a,b)=>order(b,a));
+ if(state.error||!rows.length){
+   const note=make('p','zok-friendly-note',state.error||'No hi ha amistosos privats desats en aquesta app. Si els vas crear en un altre navegador, obre ZonaOK des d’allà.');
+   note.setAttribute('role','status');d.append(note);
+ }else{
+   const list=make('div','cards');
+   for(const row of rows)list.append(applyEntryColor(drawCard(row),row));
+   d.append(list);
+ }
+ if(!d.open)d.showModal();
+ d.scrollTop=0;
+}
 function mount(){
  const controls=document.querySelector('#zok-friendly-controls');if(!controls){void refreshPublic();return;}
  homeHost=document.querySelector('#home-cards');homeCount=document.querySelector('#home-count');homeStatus=document.querySelector('#zok-friendly-feedback');
@@ -950,7 +969,9 @@ function mount(){
  const actions=make('div','zok-friendly-menu-actions'),add=button('+ Afegir partit amistós'),training=button('+ Afegir entrenament');
  add.onclick=()=>{menu.open=false;void openEditor();};
  training.onclick=()=>{menu.open=false;void openTraining();};
- actions.append(add,training);menu.append(plus,actions);controls.prepend(menu);
+ const privateList=button('Amistosos privats');
+ privateList.onclick=()=>{menu.open=false;openPrivateFriendlies();};
+ actions.append(add,training,privateList);menu.append(plus,actions);controls.prepend(menu);
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;plus.focus();}});
  document.addEventListener('click',e=>{if(menu.open&&!menu.contains(e.target))menu.open=false;});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){void refreshPublic();void refreshEditorState();}});
