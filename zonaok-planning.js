@@ -142,19 +142,19 @@ function renderPrefs(){
  const grid=el('div','zpl-grid zpl-prefs-grid zpl-prefs-numbers');
  for(const [label,k,min,max,base] of [['Convocatòria (min)','call',0,180,75],['Durada partit (min)','duration',30,240,120],['Marge trajecte (min)','margin',0,60,10],['Temps per dinar (min)','lunch',15,180,60]]){const input=field(label,'number',state[k],v=>{state[k]=limit(v,min,max,base);save();},min,max);input.querySelector('input').inputMode='numeric';grid.append(input);}
  const details=el('details','zpl-prefs-help');details.append(el('summary','','Com es calculen els horaris?'),paragraph('El punt d’arribada buit equival al de sortida. Els entrenaments comencen a l’hora indicada, sense convocatòria addicional.'));
- panel.append(grid,details,btn('Desa i obre Planning',()=>{save();items=collect();view='plan';render();},'zpl-primary zpl-prefs-save'));
+ panel.append(grid,details,btn('Desa i obre Planning',()=>{save();items=collect();foldState.set('selection',true);view='plan';render();},'zpl-primary zpl-prefs-save'));
 }
 function selected(r){return state.assign[r.id]?.selected===true;}
 function update(r,patch){const old=state.assign[r.id]||{selected:false,people:[]};state.assign[r.id]={...old,...patch};save();}
 function renderPlan(){
  const tools=el('div','zpl-actions zpl-compact-actions');tools.append(btn('⚙ Preferències',()=>{view='prefs';render();}),btn('↻ Actualitza partits',()=>{items=collect();render();}));dialog.append(tools);
- const selectedCount=items.filter(selected).length;const selection=foldBox('selection','Partits convocats · '+selectedCount+'/'+items.length,!selectedCount,'zpl-box zpl-selection');dialog.append(selection.box);
+ const selectedCount=items.filter(selected).length;const selection=foldBox('selection','Partits convocats · '+selectedCount+'/'+items.length,true,'zpl-box zpl-selection');dialog.append(selection.box);
  if(!items.length)selection.box.append(paragraph('No hi ha partits dels favorits aquesta setmana.','zpl-warning'));
  let date='';
  for(const r of items){
   if(date!==r.date){date=r.date;selection.box.append(el('h3','',dateLabel(date)));}
   const box=el('div','zpl-select-row');const l=el('label','zpl-check');const check=el('input');check.type='checkbox';check.checked=selected(r);
-  check.onchange=()=>{update(r,{selected:check.checked});sharePreview=false;render();};
+  check.onchange=()=>{foldState.set('selection',true);update(r,{selected:check.checked});sharePreview=false;render();};
   const label=el('div','zpl-select-label');label.append(el('strong','',r.time+' · '+r.title),el('span','zpl-muted',[r.category,displayVenue(r.venue)].filter(Boolean).join(' · ')));l.append(check,label);box.append(l);
   if(selected(r)){
    const line=el('div','zpl-assign');const select=el('select');select.setAttribute('aria-label','Persona assignada a '+r.title);select.title='Qui hi va?';
