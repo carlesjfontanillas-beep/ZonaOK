@@ -14,7 +14,7 @@ on:
         type: boolean
         default: false
   workflow_run:
-    workflows: ["ZonaOK - HC Import Live", "ZonaOK - HC Import Live · tick", "ZonaOK - HE Import Live", "ZonaOK - WS Import Live", "ZonaOK - Supervisor del cicle de partits"]
+    workflows: ["ZonaOK - HC Import Live", "ZonaOK - HC Import Live · tick", "ZonaOK - HE Import Live", "ZonaOK - WS Import Live"]
     types: [completed]
     branches: [main]
   schedule:
@@ -26,10 +26,7 @@ permissions:
 
 jobs:
   iniciar:
-    if: >-
-      github.ref == 'refs/heads/main' &&
-      (github.event.workflow_run.name != 'ZonaOK - Supervisor del cicle de partits' ||
-       (github.event.workflow_run.event == 'workflow_dispatch' && github.event.workflow_run.conclusion == 'success'))
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     concurrency:
@@ -66,25 +63,7 @@ jobs:
             esp/resultats.json
             esp/auto-estat.json
           sparse-checkout-cone-mode: false
-      - name: Recuperar només Push després del supervisor extern
-        if: ${{ github.event.workflow_run.name == 'ZonaOK - Supervisor del cicle de partits' }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PYTHONPATH: scripts
-        run: |
-          python3 - <<'PY'
-          from datetime import datetime, timezone
-          import zonaok_match_cycle as cycle
-
-          now = datetime.now(timezone.utc)
-          due = any(cycle.safe_phase(sport, now) == "live" for sport in ("hc", "he", "ws"))
-          targets = cycle.stale_targets({"push": due}, now)
-          print("Push extern:", "pendent" if "push" in targets else "cap torn pendent", flush=True)
-          if "push" in targets:
-              cycle.launch("push")
-          PY
       - name: Coordinar els imports i els avisos segons l’agenda
-        if: ${{ github.event.workflow_run.name != 'ZonaOK - Supervisor del cicle de partits' }}
         env:
           GH_TOKEN: ${{ github.token }}
           CRON: ${{ github.event.schedule }}
@@ -93,7 +72,7 @@ jobs:
           IMPORT_STARTED_AT: ${{ github.event.workflow_run.run_started_at }}
         run: python3 scripts/zonaok_match_cycle.py coordinate
       - name: Mantenir el cicle actiu amb reactivació explícita de GitHub
-        if: ${{ !cancelled() && github.event.workflow_run.name != 'ZonaOK - Supervisor del cicle de partits' }}
+        if: ${{ !cancelled() }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/zonaok_match_cycle.py heartbeat

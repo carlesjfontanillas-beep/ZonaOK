@@ -102,3 +102,20 @@ jobs:
           if not recover_hc_agenda(datetime.now(timezone.utc)):
               print("Sense repàs addicional pendent o no és una finestra segura.")
           PYTHON
+      - name: Recuperar només Push després del supervisor extern
+        if: ${{ success() && github.event_name == 'workflow_dispatch' && inputs.imports_only }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: scripts
+        run: |
+          python3 - <<'PY'
+          from datetime import datetime, timezone
+          import zonaok_match_cycle as cycle
+
+          now = datetime.now(timezone.utc)
+          due = any(cycle.safe_phase(sport, now) == "live" for sport in ("hc", "he", "ws"))
+          targets = cycle.stale_targets({"push": due}, now)
+          print("Push extern:", "pendent" if "push" in targets else "cap torn pendent", flush=True)
+          if "push" in targets:
+              cycle.launch("push")
+          PY
