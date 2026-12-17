@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-17T08:49:12.843593+00:00",
+  "updatedAt": "2026-12-17T09:07:55.766353+00:00",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-14T04:04:51Z",
@@ -60528,17 +60528,18 @@
       "awayLogo": "",
       "matchId": "155976",
       "leagueId": "4814",
-      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4814&vista=calendar&partido=155976",
-      "status": "",
+      "actaUrl": "",
+      "status": "FINAL",
       "round": "",
-      "homeScore": null,
-      "awayScore": null,
+      "homeScore": 4,
+      "awayScore": 0,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "",
-      "scoreSource": "",
+      "scoreUpdatedAt": "2026-12-17T09:07:55.766353+00:00",
+      "scoreSource": "FECAPA:agenda_jugats_resultat_administratiu",
       "directeUpdatedAt": "",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
-      "actaState": "pending"
+      "actaState": "administrative",
+      "finalDetectedAt": "2026-12-17T09:07:55.766353+00:00"
     },
     {
       "iso": "2026-10-24",
@@ -109872,18 +109873,20 @@
       "venue": "PAVELLÓ FRANCESC CASSART",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
+      "matchId": "150934",
+      "leagueId": "4782",
       "actaUrl": "",
-      "status": "",
+      "status": "FINAL",
       "round": "",
-      "homeScore": null,
-      "awayScore": null,
+      "homeScore": 0,
+      "awayScore": 10,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "",
-      "scoreSource": "",
+      "scoreUpdatedAt": "2026-12-17T09:07:55.766353+00:00",
+      "scoreSource": "FECAPA:agenda_jugats_resultat_administratiu",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-11-27T06:12:13Z",
+      "actaState": "administrative",
+      "finalDetectedAt": "2026-12-17T09:07:55.766353+00:00"
     },
     {
       "iso": "2026-11-14",
@@ -125341,18 +125344,20 @@
       "venue": "PISTA THORO",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
+      "matchId": "151163",
+      "leagueId": "4782",
       "actaUrl": "",
-      "status": "",
+      "status": "FINAL",
       "round": "",
-      "homeScore": null,
-      "awayScore": null,
+      "homeScore": 10,
+      "awayScore": 0,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "",
-      "scoreSource": "",
+      "scoreUpdatedAt": "2026-12-17T09:07:55.766353+00:00",
+      "scoreSource": "FECAPA:agenda_jugats_resultat_administratiu",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-11-27T06:12:13Z",
+      "actaState": "administrative",
+      "finalDetectedAt": "2026-12-17T09:07:55.766353+00:00"
     },
     {
       "iso": "2026-11-21",
@@ -148165,8 +148170,8 @@
       "actaCheckedAt": "2026-11-28T23:59:23.285432+00:00"
     },
     {
-      "iso": "2026-11-28",
-      "time": "20:00",
+      "iso": "2027-01-09",
+      "time": "13:15",
       "competition": "2ª CATALANA GRUP C",
       "home": "HOQUEI BANYOLES",
       "away": "CH FIGUERES",
@@ -148180,12 +148185,19 @@
       "round": "",
       "homeScore": null,
       "awayScore": null,
-      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "agendaUpdatedAt": "2026-12-17T09:07:55.766353+00:00",
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "2026-11-28T23:57:57Z",
-      "lastAgendaAt": "2026-11-27T06:12:13Z",
-      "lastDirecteAt": "2026-11-28T23:57:57Z"
+      "lastAgendaAt": "2026-12-17T09:07:55.766353+00:00",
+      "lastDirecteAt": "2026-11-28T23:57:57Z",
+      "agendaScheduleChange": {
+        "previousIso": "2026-11-28",
+        "previousTime": "20:00",
+        "previousVenue": "PAVELLÓ DEL PLA DE L AMETLLER",
+        "capturedAt": "2026-12-17T09:07:55.766353+00:00",
+        "proof": "FECAPA Agenda Temporada; competició i equips en el mateix ordre"
+      }
     },
     {
       "iso": "2026-11-28",
@@ -172721,8 +172733,8 @@
       "actaCheckedAt": "2026-12-12T22:54:34.479529+00:00"
     },
     {
-      "iso": "2026-12-13",
-      "time": "00:00",
+      "iso": "2027-01-17",
+      "time": "13:45",
       "competition": "BCN BENJAMÍ PLATA 5",
       "home": "CP CORBERA B",
       "away": "CP VILANOVA A",
@@ -172732,20 +172744,21 @@
       "matchId": "",
       "leagueId": "",
       "actaUrl": "",
-      "status": "SUSPÈS",
+      "status": "PREVIA",
       "round": "",
       "homeScore": null,
       "awayScore": null,
-      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "agendaUpdatedAt": "2026-12-17T09:07:55.766353+00:00",
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "2026-12-14T00:00:06Z",
-      "lastAgendaAt": "2026-12-13T04:05:58Z",
+      "lastAgendaAt": "2026-12-17T09:07:55.766353+00:00",
       "agendaScheduleChange": {
         "previousIso": "2026-12-13",
-        "previousTime": "10:00",
-        "capturedAt": "2026-12-13T04:05:58Z",
-        "proof": "unique-season-pair"
+        "previousTime": "00:00",
+        "previousVenue": "PAVELLÓ MUNICIPAL D ESPORTS CORBERA",
+        "capturedAt": "2026-12-17T09:07:55.766353+00:00",
+        "proof": "FECAPA Agenda Temporada; competició i equips en el mateix ordre"
       },
       "lastDirecteAt": "2026-12-14T00:00:06Z",
       "directScheduleHoldAt": "2026-12-14T00:00:06Z"
@@ -186235,8 +186248,8 @@
       "lastAgendaAt": "2026-11-27T06:12:13Z"
     },
     {
-      "iso": "2026-12-19",
-      "time": "15:15",
+      "iso": "2027-01-17",
+      "time": "10:00",
       "competition": "MINIFEM 2ª FASE",
       "home": "CLUB HOQUEI VILASSAR",
       "away": "AUTO VIGATANA PATÍ VIC",
@@ -186250,11 +186263,18 @@
       "round": "",
       "homeScore": null,
       "awayScore": null,
-      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "agendaUpdatedAt": "2026-12-17T09:07:55.766353+00:00",
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-17T09:07:55.766353+00:00",
+      "agendaScheduleChange": {
+        "previousIso": "2026-12-19",
+        "previousTime": "15:15",
+        "previousVenue": "PAVELLÓ MUNICIPAL DE VILASSAR DE MAR",
+        "capturedAt": "2026-12-17T09:07:55.766353+00:00",
+        "proof": "FECAPA Agenda Temporada; competició i equips en el mateix ordre"
+      }
     },
     {
       "iso": "2026-12-19",
@@ -189287,7 +189307,7 @@
       "lastAgendaAt": "2026-11-27T06:12:13Z"
     },
     {
-      "iso": "2026-12-19",
+      "iso": "2027-05-01",
       "time": "19:00",
       "competition": "3ª CATALANA GRUP B",
       "home": "TRANSLOP ALCAÑIZ CLUB PATIN",
@@ -189302,11 +189322,18 @@
       "round": "",
       "homeScore": null,
       "awayScore": null,
-      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "agendaUpdatedAt": "2026-12-17T09:07:55.766353+00:00",
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-17T09:07:55.766353+00:00",
+      "agendaScheduleChange": {
+        "previousIso": "2026-12-19",
+        "previousTime": "19:00",
+        "previousVenue": "ALCAÑIZ",
+        "capturedAt": "2026-12-17T09:07:55.766353+00:00",
+        "proof": "FECAPA Agenda Temporada; competició i equips en el mateix ordre"
+      }
     },
     {
       "iso": "2026-12-19",
@@ -192885,8 +192912,8 @@
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z"
     },
     {
-      "iso": "2026-12-20",
-      "time": "12:30",
+      "iso": "2027-01-23",
+      "time": "18:45",
       "competition": "1ª CATALANA GRUP A",
       "home": "CH RIPOLLET",
       "away": "FARNERS",
@@ -192900,11 +192927,18 @@
       "round": "",
       "homeScore": null,
       "awayScore": null,
-      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "agendaUpdatedAt": "2026-12-17T09:07:55.766353+00:00",
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-17T09:07:55.766353+00:00",
+      "agendaScheduleChange": {
+        "previousIso": "2026-12-20",
+        "previousTime": "12:30",
+        "previousVenue": "PAVELLÓ RIPOLLET",
+        "capturedAt": "2026-12-17T09:07:55.766353+00:00",
+        "proof": "FECAPA Agenda Temporada; competició i equips en el mateix ordre"
+      }
     },
     {
       "iso": "2026-12-20",
@@ -193801,8 +193835,8 @@
       }
     },
     {
-      "iso": "2026-12-20",
-      "time": "13:30",
+      "iso": "2027-01-16",
+      "time": "19:45",
       "competition": "JUVENIL PLATA 1",
       "home": "CP RIUDOMS D",
       "away": "CP SUBUR SITGES",
@@ -193816,11 +193850,18 @@
       "round": "",
       "homeScore": null,
       "awayScore": null,
-      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "agendaUpdatedAt": "2026-12-17T09:07:55.766353+00:00",
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-17T09:07:55.766353+00:00",
+      "agendaScheduleChange": {
+        "previousIso": "2026-12-20",
+        "previousTime": "13:30",
+        "previousVenue": "PAVELLO MUNICIPAL RIUDOMS",
+        "capturedAt": "2026-12-17T09:07:55.766353+00:00",
+        "proof": "FECAPA Agenda Temporada; competició i equips en el mateix ordre"
+      }
     },
     {
       "iso": "2026-12-20",
@@ -195131,7 +195172,7 @@
       "lastAgendaAt": "2026-11-27T06:12:13Z"
     },
     {
-      "iso": "2026-12-20",
+      "iso": "2027-07-30",
       "time": "16:45",
       "competition": "BENJAMÍ OR GIRONA",
       "home": "HOQUEI CLUB RIPOLL",
@@ -195146,11 +195187,18 @@
       "round": "",
       "homeScore": null,
       "awayScore": null,
-      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "agendaUpdatedAt": "2026-12-17T09:07:55.766353+00:00",
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-17T09:07:55.766353+00:00",
+      "agendaScheduleChange": {
+        "previousIso": "2026-12-20",
+        "previousTime": "16:45",
+        "previousVenue": "POLIESPORTIU RIPOLL",
+        "capturedAt": "2026-12-17T09:07:55.766353+00:00",
+        "proof": "FECAPA Agenda Temporada; competició i equips en el mateix ordre"
+      }
     },
     {
       "iso": "2026-12-20",
@@ -196742,7 +196790,7 @@
       }
     },
     {
-      "iso": "2026-12-21",
+      "iso": "2027-02-08",
       "time": "21:30",
       "competition": "LCV MÀSTER 50",
       "home": "CE CORNELLÀ",
@@ -196757,11 +196805,18 @@
       "round": "",
       "homeScore": null,
       "awayScore": null,
-      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "agendaUpdatedAt": "2026-12-17T09:07:55.766353+00:00",
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-17T09:07:55.766353+00:00",
+      "agendaScheduleChange": {
+        "previousIso": "2026-12-21",
+        "previousTime": "21:30",
+        "previousVenue": "ESPAI ESPORTIU SANT ILDEFONS",
+        "capturedAt": "2026-12-17T09:07:55.766353+00:00",
+        "proof": "FECAPA Agenda Temporada; competició i equips en el mateix ordre"
+      }
     },
     {
       "iso": "2026-12-21",
@@ -284544,8 +284599,8 @@
       }
     },
     {
-      "iso": "2027-05-02",
-      "time": "20:00",
+      "iso": "2026-12-19",
+      "time": "12:30",
       "competition": "3ª CATALANA GRUP B",
       "home": "JOIERIA MONER SANT RAMON A",
       "away": "TRANSLOP ALCAÑIZ CLUB PATIN",
@@ -284559,11 +284614,18 @@
       "round": "",
       "homeScore": null,
       "awayScore": null,
-      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "agendaUpdatedAt": "2026-12-17T09:07:55.766353+00:00",
       "scoreUpdatedAt": "",
       "scoreSource": "",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-12-17T09:07:55.766353+00:00",
+      "agendaScheduleChange": {
+        "previousIso": "2027-05-02",
+        "previousTime": "20:00",
+        "previousVenue": "POLIESPORTIU DE VILAFRANCA",
+        "capturedAt": "2026-12-17T09:07:55.766353+00:00",
+        "proof": "FECAPA Agenda Temporada; competició i equips en el mateix ordre"
+      }
     },
     {
       "iso": "2027-05-02",
@@ -292914,12 +292976,34 @@
       "scoreSource": "",
       "directeUpdatedAt": "",
       "lastAgendaAt": "2026-11-27T06:12:13Z"
+    },
+    {
+      "iso": "2027-07-30",
+      "time": "16:00",
+      "competition": "BENJAMÍ OR GIRONA",
+      "home": "FD CASSANENC A",
+      "away": "SHUM MEGOCA A",
+      "venue": "PAVELLÓ FOMENT DEPORTIU CASSANENC",
+      "homeLogo": "",
+      "awayLogo": "",
+      "matchId": "",
+      "leagueId": "4822",
+      "actaUrl": "",
+      "status": "PREVIA",
+      "round": "9",
+      "homeScore": null,
+      "awayScore": null,
+      "agendaUpdatedAt": "2026-12-17T09:07:55.766353+00:00",
+      "scoreUpdatedAt": "",
+      "scoreSource": "",
+      "directeUpdatedAt": "",
+      "lastAgendaAt": "2026-12-17T09:07:55.766353+00:00"
     }
   ],
   "stats": {
-    "total": 12250,
-    "withScores": 7360,
-    "withActaLinks": 7254,
+    "total": 12251,
+    "withScores": 7363,
+    "withActaLinks": 7253,
     "verifiedActes": 7158
   },
   "clubLogos": {
