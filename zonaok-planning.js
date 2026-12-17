@@ -83,6 +83,12 @@ function downloadBtn(format,action){
  for(const [k,v] of Object.entries({width:'18',height:'18',viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.9','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'}))icon.setAttribute(k,v);
  const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d','M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5');icon.append(path);b.prepend(icon);return b;
 }
+function shareBtn(label,description,action,cls=''){
+ const b=btn(label,action,'zpl-share-control '+cls);b.setAttribute('aria-label',description);b.title=description;
+ const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ for(const [k,v] of Object.entries({width:'18',height:'18',viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.9','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'}))icon.setAttribute(k,v);
+ const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d','M12 16V3m-5 5 5-5 5 5M6 11H4v10h16V11h-2');icon.append(path);b.prepend(icon);return b;
+}
 function link(a,b){
  if(!a||!b)return null;
  const l=el('a','zpl-map','Maps ↗');l.href=mapURL(a,b);l.target='_blank';l.rel='noopener noreferrer';l.setAttribute('aria-label','Consultar trajecte a Google Maps');return l;
@@ -102,6 +108,7 @@ function ensure(){
  css.textContent+=' .zpl-dialog .zpl-download{display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}';
  css.textContent+=".zpl-title-group{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0}.zpl-beta{font-size:10px;font-weight:700;letter-spacing:.03em;color:#fbc252;background:#fbc25214;border:1px solid #fbc25277;border-radius:6px;padding:3px 6px;white-space:nowrap;line-height:1}.zpl-route-heading{display:flex;align-items:center;justify-content:space-between;gap:4px 7px;flex-wrap:wrap;margin:0 0 2px}.zpl-route-heading h3{flex:1 1 112px;min-width:0;font-size:15px;line-height:1.13;margin:0}.zpl-dialog .zpl-route-heading .zpl-route-inline{flex:0 0 auto;justify-content:flex-end;gap:5px;margin:0;max-width:100%}.zpl-route-heading .zpl-drive{font-size:11px;gap:3px;white-space:nowrap}.zpl-dialog .zpl-route-heading .zpl-drive input{width:43px;min-height:28px;padding:3px 2px;font-size:13px;-moz-appearance:textfield;appearance:textfield}.zpl-route-heading input::-webkit-inner-spin-button,.zpl-route-heading input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.zpl-dialog .zpl-route-heading .zpl-map{min-height:28px;padding:4px 6px;font-size:11px;line-height:1.2}.zpl-leg .zpl-times{margin:5px 0 2px}.zpl-leg{padding:5px 0 1px}";
  css.textContent+=".zpl-prefs{display:grid;gap:4px;padding-top:4px}.zpl-prefs h3{margin:5px 0 0;font-size:14px;line-height:1.15}.zpl-prefs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 7px}.zpl-prefs .zpl-field{margin:0;gap:2px;min-width:0;font-size:11px;line-height:1.2}.zpl-dialog .zpl-prefs input:not([type=checkbox]){min-height:32px;height:32px;padding:4px 7px;font-size:16px;border-radius:7px}.zpl-prefs-section-head{display:flex;justify-content:space-between;align-items:baseline;gap:4px}.zpl-prefs-help{font-size:11px;color:#bdd1e1;line-height:1.3;margin:1px 0}.zpl-prefs-help summary{cursor:pointer;color:#bdd1e1;padding:2px 0}.zpl-prefs-help p{font-size:11px;margin:2px 0}.zpl-dialog .zpl-prefs-save{justify-self:start;margin-top:3px;min-height:34px;padding:5px 9px;font-size:13px}";
+ css.textContent+=' .zpl-dialog .zpl-share-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;flex-wrap:nowrap}.zpl-dialog .zpl-share-actions>button{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:0;padding:4px 3px;white-space:nowrap;font-size:12px;min-height:34px}.zpl-share-actions svg{flex:0 0 16px;width:16px;height:16px}';
  document.head.append(css);
 }
 const foldState=new Map();
@@ -192,10 +199,16 @@ function renderPlan(){
    const box=el('div','zpl-box');box.id='zpl-share';const l=el('label','zpl-check');const c=el('input');c.type='checkbox';c.checked=includeHome;c.onchange=()=>{includeHome=c.checked;render();};l.append(c,el('span','','Inclou les adreces privades de casa i retorn'));box.append(l);
    const msg=shareText(plan,includeHome),formatted=shareHTML(plan,includeHome),ta=el('textarea');ta.readOnly=true;ta.value=msg;ta.hidden=true;
    const pic=el('img','zpl-preview');pic.alt='Planning familiar en format esquemàtic';box.append(pic);
-   const actions=el('div','zpl-actions'),status=paragraph('Preparant la imatge…');
-   let file=null;const shareImage=btn('Compartir imatge',async()=>{if(!file)return;try{if(navigator.canShare?.({files:[file]})&&navigator.share){await navigator.share({files:[file],title:'Planning ZonaOK'});}else{downloadImage(file);status.textContent='Imatge preparada. Comparteix-la des de Fitxers o Fotos.';}}catch(e){if(e.name!=='AbortError')status.textContent='No s’ha pogut compartir: prova Descarregar.';}},'zpl-primary');
+   const actions=el('div','zpl-actions zpl-share-actions'),status=paragraph('Preparant la imatge…');
+   let file=null;const shareImage=shareBtn('Foto','Compartir foto',async()=>{if(!file)return;try{if(navigator.canShare?.({files:[file]})&&navigator.share){await navigator.share({files:[file],title:'Planning ZonaOK'});}else{downloadImage(file);status.textContent='Imatge preparada. Comparteix-la des de Fitxers o Fotos.';}}catch(e){if(e.name!=='AbortError')status.textContent='No s’ha pogut compartir: prova Descarregar.';}},'zpl-primary');
    const dl=downloadBtn('PNG',()=>{if(file)downloadImage(file);});const pdf=downloadBtn('PDF',async()=>{pdf.disabled=true;status.textContent='Preparant PDF…';try{const doc=await makePlanningPDF(plan,includeHome);downloadImage(doc);status.textContent='PDF preparat.';}catch(_){status.textContent='No s’ha pogut generar el PDF.';}finally{pdf.disabled=false;}});shareImage.disabled=dl.disabled=true;
-   actions.append(shareImage,dl,pdf);box.append(actions,status,btn('Copia text amb format',async()=>{try{await copyFormattedPlanning(msg,formatted);status.textContent='Text copiat.';}catch(_){ta.hidden=false;ta.focus();ta.select();}}),btn('Veure text',()=>{ta.hidden=!ta.hidden;}),ta,btn('Compartir text',async()=>{try{if(navigator.share){await navigator.share({title:'Planning ZonaOK',text:msg});}else if(navigator.clipboard){await copyFormattedPlanning(msg,formatted);status.textContent='Text copiat.';}else{ta.hidden=false;ta.focus();ta.select();}}catch(e){if(e.name!=='AbortError'){ta.hidden=false;ta.focus();ta.select();}}}));
+   const shareFormatted=shareBtn('','Compartir text amb format',async()=>{
+    try{
+     if(navigator.share){await navigator.share({title:'Planning ZonaOK',text:msg});}
+     else {await copyFormattedPlanning(msg,formatted);status.textContent='Text amb format copiat.';}
+    }catch(e){if(e.name!=='AbortError'){try{await copyFormattedPlanning(msg,formatted);status.textContent='Text amb format copiat.';}catch(_){ta.hidden=false;ta.focus();ta.select();}}}
+   });
+   actions.append(shareImage,dl,pdf,shareFormatted);box.append(actions,status,ta);
    dialog.append(box);
    makePlanningImage(plan,includeHome).then(blob=>{if(!box.isConnected)return;file=new File([blob],'ZonaOK-Planning-'+weekKey()+'.png',{type:'image/png'});imageURL=URL.createObjectURL(blob);pic.src=imageURL;shareImage.disabled=dl.disabled=false;status.textContent='';}).catch(()=>{if(box.isConnected)status.textContent='No s’ha pogut generar la imatge. Pots compartir el text.';});
   }
@@ -323,8 +336,9 @@ function renderGeoOptions(plan){
   const current=state.geo[k];const idx=candidates.findIndex(c=>current&&c.lat===current.lat&&c.lon===current.lon);
   select.value=idx>=0?String(idx):'';select.disabled=calculating;
   select.onchange=()=>{if(select.value!=='')setGeo(name,{...candidates[Number(select.value)],manual:true});sharePreview=false;render();};
-  fieldset.append(select);const search=el('a','','Cerca al mapa ↗');search.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(name);search.target='_blank';search.rel='noopener';fieldset.append(search);box.append(fieldset);
+  fieldset.append(select);const search=el('a','','Cerca al mapa ↗');search.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([name,venueAddressHints[venueFold(name)]].filter(Boolean).join(', '));search.target='_blank';search.rel='noopener';fieldset.append(search);box.append(fieldset);
   {
+   const hint=venueAddressHints[venueFold(name)];if(hint)box.append(paragraph('Adreça de referència: '+hint));
    const f=field('Cerca més concreta (població i carrer)','text',state.geoOverride[k]||name,v=>{state.geoOverride[k]=clean(v);delete state.geo[k];for(const key of Object.keys(state.routeMeta)){try{if(JSON.parse(key).includes(k)){delete state.routes[key];delete state.routeMeta[key];}}catch(_){}}save();});
    box.append(f);
   }
@@ -349,9 +363,9 @@ const venueAliases=[
  [['PAVELLO RIUDEBITLLES','PAVELLÓ MUNICIPAL RIUDEBITLLES'],41.449016,1.699663,'Pavelló Municipal, Sant Pere de Riudebitlles'],
  [['PAVELLÓ CAN BADELL','POLIESPORTIU MUNICIPAL BIGUES I RIELLS'],41.675334,2.211774,'Pavelló Municipal Can Badell, Bigues i Riells del Fai']
 ];
-let cataloguePromise,agendaAliases={};
+let cataloguePromise,agendaAliases={},venueAddressHints={};
 async function getVenueCatalogue(){
- if(!cataloguePromise)cataloguePromise=fetch('zonaok-planning-venues.json?v=20261217-hc2',{credentials:'same-origin'}).then(r=>{if(!r.ok)throw Error('catalogue');return r.json();}).then(r=>{agendaAliases=Object.fromEntries(Object.entries(r.agendaAliases||{}).map(([k,v])=>[venueFold(k),v]));return Array.isArray(r.venues)?r.venues:[];}).catch(()=>{cataloguePromise=null;return [];});
+ if(!cataloguePromise)cataloguePromise=fetch('zonaok-planning-venues.json?v=20261217-hc3',{credentials:'same-origin'}).then(r=>{if(!r.ok)throw Error('catalogue');return r.json();}).then(r=>{agendaAliases=Object.fromEntries(Object.entries(r.agendaAliases||{}).map(([k,v])=>[venueFold(k),v]));venueAddressHints=Object.fromEntries(Object.entries(r.venueAddressHints||{}).map(([k,v])=>[venueFold(k),v[0]]));return Array.isArray(r.venues)?r.venues:[];}).catch(()=>{cataloguePromise=null;return [];});
  return cataloguePromise;
 }
 function venueCatalogueMatches(name,rows){
@@ -392,7 +406,7 @@ function candidateFrom(r,name){
 function chooseGeocode(candidates,query,venue){
  const broad=['country','state','county','city','postcode','district','suburb','locality'];
  const tokens=venueTokens(query);
- const ranked=candidates.filter(c=>!['country','state','county'].includes(c.kind)&&(!venue||!broad.includes(c.kind))).map(c=>{
+ const ranked=candidates.filter(c=>!['country','state','county'].includes(c.kind)&&(!venue||!broad.includes(c.kind)&&c.kind!=='street')).map(c=>{
   const labelTokens=new Set(venueTokens(c.label+' '+c.matchName));
   const ownTokens=new Set(venueTokens(c.matchName));const match=tokens.length>0&&tokens.every(t=>labelTokens.has(t));const venueMatch=match&&tokens.some(t=>ownTokens.has(t))&&(tokens.length>1||venueFold(c.matchName)===venueFold(query));
   return {...c,match,venueMatch,score:(Number.isFinite(c.confidence)?c.confidence:0)+(match?0.35:0)};
@@ -404,6 +418,7 @@ function chooseGeocode(candidates,query,venue){
 async function lookupGeo(name,key,venueNames=new Set()){
  const k=norm(name),override=state.geoOverride[k],cached=state.geo[k],venue=venueNames.has(k)||isVenue(name);
  if(coordsOK(cached)&&cached.manual)return cached;
+ if(venue&&!override&&!cached){const equivalent=Object.entries(state.geo).find(([other,g])=>venueFold(other)===venueFold(name)&&g.manual&&coordsOK(g));if(equivalent){setGeo(name,{...equivalent[1]});return equivalent[1];}}
  if(venue&&!override){
   const catalogue=venueCatalogueMatches(name,await getVenueCatalogue()),selected=chooseCatalogue(catalogue);
   if(selected){if(!coordsOK(cached)||cached.lat!==selected.lat||cached.lon!==selected.lon)setGeo(name,selected);else if(!cached.town&&selected.town){state.geo[k]={...cached,town:selected.town};save();}return selected;}
@@ -414,7 +429,8 @@ async function lookupGeo(name,key,venueNames=new Set()){
  const shown=window.ZonaOKVenueLabel?.(query)||query;
  const expanded=shown.replace(/\bST\.?\s+/gi,'Sant ').replace(/\bSTA\.?\s+/gi,'Santa ').replace(/\bMPAL\.?\b/gi,'Municipal');
  const spanish=expanded.replace(/pavell[oó]/gi,'Pabellón').replace(/poliesportiu/gi,'Polideportivo');
- const variants=[...new Set([query,expanded,spanish].map(clean).filter(Boolean))].filter((v,i,a)=>a.findIndex(x=>norm(x)===norm(v))===i);
+ const hint=venue&&!override?venueAddressHints[venueFold(name)]:'';
+ const variants=[...new Set([hint?expanded+', '+hint:'',query,expanded,spanish].map(clean).filter(Boolean))].filter((v,i,a)=>a.findIndex(x=>norm(x)===norm(v))===i);
  let found=geoOptions.get(k)?.candidates||[];
  for(const variant of variants){
   const response=await callGeo('geocode/search',{text:variant,format:'json',limit:8,lang:'ca'},key);
