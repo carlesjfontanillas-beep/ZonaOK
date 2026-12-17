@@ -243,6 +243,8 @@ body main.app .zok-home-heading .zok-home-heading-side{
 .zok-friendly-dialog .zok-entry-reset-color{min-height:34px;padding:3px 8px;font-size:12px}
 .zok-friendly-dialog .zok-entry-reset-color:disabled{opacity:.55;cursor:default}
 
-.zok-friendly-stat-suggestions{grid-column:1/-1;display:grid;gap:3px;margin:2px 0 4px;max-height:172px;overflow:auto}
-.zok-friendly-stat-suggestions[hidden]{display:none}
-.zok-friendly-dialog .zok-friendly-stat-suggestions button{min-height:44px;text-align:left;padding:5px 8px;white-space:normal}
+
+.zok-friendly-stat-name{display:grid;min-width:0;gap:4px}
+.zok-friendly-dialog .zok-friendly-stat-name>input,.zok-friendly-dialog .zok-friendly-stat-name>select{box-sizing:border-box;width:100%;min-width:0;min-height:44px;font-size:16px}
+.zok-friendly-dialog .zok-friendly-stat-name>[hidden]{display:none!important}
+.zok-friendly-stat-group>small[hidden]{display:none}

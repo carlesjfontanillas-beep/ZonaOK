@@ -645,52 +645,64 @@ function statsEditor(record,getTeam){
  const groups=make('div','zok-friendly-stat-groups'),hint=make('p','zok-friendly-note');
  hint.setAttribute('role','status');
  const load=button('Torna a carregar les plantilles');load.hidden=true;
- const sides=['home','away'],rosters={home:[],away:[]},refreshRows=[];
+ const sides=['home','away'],rosters={home:[],away:[]},refreshRows=new Set(),refreshLabels=[];
  let generation=0,attempted=false;
  for(const [key,label,side,keeper] of STAT_GROUPS){
-   const group=make('fieldset','zok-friendly-stat-group');
+   const group=make('fieldset','zok-friendly-stat-group'),title=make('legend','',label),note=make('small','zok-friendly-note');note.hidden=true;
    const entries=make('div','zok-friendly-stat-entries'),add=button(keeper?'+ Afegir porter':'+ Afegir golejador');
-   group.append(make('legend','',label),entries,add);
+   group.append(title,note,entries,add);
+   const candidates=()=>rosters[side].filter(p=>norm(p.name)&&(!keeper||p.goalkeeper));
+   const syncLabel=(ready=false)=>{
+     const team=getTeam(side);
+     title.textContent=label+(team?.name?' · '+team.name:'');
+     note.hidden=!(ready&&keeper&&team&&!candidates().length);
+     note.textContent='No consta cap porter d’aquest equip. Pots escriure’n el nom.';
+   };
+   refreshLabels.push(syncLabel);syncLabel();
    function append(v={}){
      if(entries.childElementCount>=20)return;
-     const row=make('div','zok-friendly-stat-row');
-     const name=make('input','');name.type='text';name.maxLength=80;name.autocomplete='off';name.placeholder=keeper?'Porter':'Jugador';name.setAttribute('aria-label',keeper?'Nom del porter':'Nom del golejador');name.value=v.name||'';
-     const goals=make('input','');goals.type='number';goals.inputMode='numeric';goals.min=keeper?'0':'1';goals.max='99';goals.step='1';goals.placeholder='Gols';goals.setAttribute('aria-label',keeper?'Gols encaixats':'Gols marcats');goals.value=v.goals??(keeper?0:1);
-     row.append(name,goals);const drop=button('×');drop.setAttribute('aria-label','Treu aquesta entrada');row.append(drop);
-     const suggestions=make('div','zok-friendly-stat-suggestions');
-     suggestions.setAttribute('role','group');suggestions.setAttribute('aria-label',keeper?'Porters de la plantilla':'Jugadors de la plantilla');suggestions.hidden=true;row.append(suggestions);
-     let selected=null,show=false;
-     const close=()=>{show=false;suggestions.hidden=true;};
-     const refresh=()=>{
-       if(!show||!row.isConnected)return;
-       const terms=norm(name.value).split(' ').filter(Boolean);
-       const matches=rosters[side].filter(p=>(!keeper||p.goalkeeper)&&terms.every(term=>norm(p.name).includes(term))).slice(0,8);
-       suggestions.replaceChildren(...matches.map(p=>{
-         const choice=button(p.name);
-         choice.addEventListener('pointerdown',e=>e.preventDefault());
-         choice.onclick=()=>{name.value=p.name;selected=p;close();goals.focus();};
-         return choice;
-       }));
-       suggestions.hidden=!matches.length;
+     const row=make('div','zok-friendly-stat-row'),names=make('div','zok-friendly-stat-name');
+     const picker=make('select','zok-friendly-stat-pick');
+     picker.setAttribute('aria-label',(keeper?'Tria un porter':'Tria un golejador')+(getTeam(side)?.name?' · '+getTeam(side).name:''));
+     const name=make('input','');name.type='text';name.maxLength=80;name.autocomplete='off';name.placeholder=keeper?'Nom del porter':'Nom del golejador';
+     name.setAttribute('aria-label',name.placeholder);name.value=v.name||'';
+     const initial=keeper?0:1,goals=make('input','');goals.type='number';goals.inputMode='numeric';goals.min=String(initial);goals.max='99';goals.step='1';goals.placeholder='Gols';goals.setAttribute('aria-label',keeper?'Gols encaixats':'Gols marcats');goals.value=v.goals??initial;
+     const drop=button('×');drop.setAttribute('aria-label','Treu aquesta entrada');
+     names.append(picker,name);row.append(names,goals,drop);
+     let selected=null,manual=false,choices=[];
+     const sync=()=>{
+       const t=getTeam(side),sameTeam=record?.[side]&&t&&teamKey(record[side])===teamKey(t);
+       choices=candidates();
+       const key=norm(name.value),matches=key?choices.filter(p=>norm(p.name)===key):[];
+       const current=selected&&choices.includes(selected)?selected:null;
+       selected=manual?null:current||(sameTeam&&v.playerId&&matches.find(p=>String(p.playerId)===String(v.playerId)))||null;
+       picker.replaceChildren(new Option(keeper?'Tria un porter…':'Tria un golejador…',''),...choices.map((p,i)=>new Option(p.name,String(i))),new Option('Escriu un altre nom…','manual'));
+       picker.value=selected?String(choices.indexOf(selected)):(manual||key?'manual':'');
+       picker.hidden=!choices.length;
+       name.hidden=!picker.hidden&&picker.value!=='manual';
+       picker.setAttribute('aria-label',(keeper?'Tria un porter':'Tria un golejador')+(t?.name?' · '+t.name:''));
      };
-     refreshRows.push(refresh);
-     name.addEventListener('focus',()=>{show=true;refresh();});
-     name.addEventListener('input',()=>{selected=null;show=true;refresh();});
-     row.addEventListener('focusout',e=>{if(!row.contains(e.relatedTarget)||e.relatedTarget===goals||e.relatedTarget===drop)close();});
-     row.addEventListener('keydown',e=>{if(e.key==='Escape'&&!suggestions.hidden){e.preventDefault();e.stopPropagation();close();name.focus();close();}});
-     drop.onclick=()=>{refreshRows.splice(refreshRows.indexOf(refresh),1);row.remove();};
+     picker.addEventListener('change',()=>{
+       manual=picker.value==='manual';
+       selected=!manual&&picker.value!==''?choices[Number(picker.value)]||null:null;
+       name.value=selected?.name||'';
+       name.hidden=!manual;
+       if(manual)name.focus();
+     });
+     name.addEventListener('input',()=>{selected=null;manual=true;});
+     refreshRows.add(sync);drop.onclick=()=>{refreshRows.delete(sync);row.remove();};
      row.collect=()=>{
        const key=norm(name.value),t=getTeam(side),sameTeam=record?.[side]&&t&&teamKey(record[side])===teamKey(t);
-       const exact=keeper?rosters[side].filter(p=>p.goalkeeper&&p.playerId&&norm(p.name)===key):[];
-       const ids=[...new Set(exact.map(p=>p.playerId))];
-       const playerId=keeper&&((selected&&exact.includes(selected)&&selected.playerId)||(ids.length===1?ids[0]:(sameTeam&&key===norm(v.name)?v.playerId:'')));
-       return {name:name.value,goals:goals.value===''?null:Number(goals.value),...(playerId?{playerId}:{})};
+       const goalValue=goals.value===''?null:Number(goals.value);
+       if(!name.value.trim()&&(!goals.value||goalValue===initial)&&!goals.validity?.badInput)return null;
+       const playerId=keeper&&((selected&&candidates().includes(selected)&&String(selected.playerId||''))||(sameTeam&&key===norm(v.name)?v.playerId:''));
+       return {name:name.value,goals:goalValue,...(playerId?{playerId}:{})};
      };
-     entries.append(row);return name;
+     entries.append(row);sync();return picker.hidden?name:picker;
    }
    for(const v of record?.playerStats?.[key]||[])append(v);
    add.onclick=()=>append()?.focus();
-   group.collect=()=>Array.from(entries.children,r=>r.collect());
+   group.collect=()=>Array.from(entries.children,r=>r.collect()).filter(Boolean);
    group.dataset.statsKey=key;groups.append(group);
  }
  async function loadRosters(){
@@ -708,7 +720,8 @@ function statsEditor(record,getTeam){
    const failed=results.flatMap((r,i)=>r.status==='rejected'?[i===0?'local':'visitant']:[]);
    load.hidden=!failed.length;
    hint.textContent=failed.length?'No s’ha pogut carregar la plantilla '+failed.join(' ni la ')+'. Pots tornar-ho a provar o escriure els noms.':
-     rosters.home.length||rosters.away.length?'Escriu el nom i tria’l entre els suggeriments de l’equip.':'No hi ha noms disponibles per a aquests equips. Pots escriure’ls.';
+     rosters.home.length||rosters.away.length?'Afegeix una fila i tria el nom al desplegable de l’equip.':'No hi ha noms disponibles per a aquests equips. Pots escriure’ls.';
+   for(const label of refreshLabels)label(true);
    for(const refresh of refreshRows)refresh();
  }
  load.onclick=()=>void loadRosters();
@@ -716,6 +729,7 @@ function statsEditor(record,getTeam){
  box.append(load,hint,groups);
  return {box,collect:()=>Object.fromEntries(Array.from(groups.children,g=>[g.dataset.statsKey,g.collect()])),resetRoster:()=>{
    generation++;attempted=false;load.hidden=true;rosters.home=[];rosters.away=[];hint.textContent='';
+   for(const label of refreshLabels)label();
    for(const refresh of refreshRows)refresh();
    if(box.open)void loadRosters();
  }};
