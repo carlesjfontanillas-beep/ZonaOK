@@ -727,7 +727,7 @@
           center.append(make('strong','','– : –'),make('small','','Programat'));
           teams.append(buildTeam(next.home,next.homeLogo,next,'home'),center,buildTeam(next.away,next.awayLogo,next,'away'));
           card.append(top,schedule,teams);
-          if(next.venue)card.append(make('div','zok-next-venue','📍 '+next.venue));
+          if(next.venue)card.append(make('div','zok-next-venue','📍 '+(window.ZonaOKVenueLabel?.(next.venue)??next.venue)));
           const video=videoLink(next);if(video)card.append(video);
           info.append(heading,card);
           box.append(info);
@@ -977,7 +977,7 @@
       #${ID} .zok-next-center{display:grid;justify-items:center;gap:3px;text-align:center}
       #${ID} .zok-next-center strong{font-size:23px;white-space:nowrap;color:#16334b}
       #${ID} .zok-next-center small{font-size:10px;color:#526d85}
-      #${ID} .zok-next-venue{border-top:1px solid #16334b30;padding-top:9px;font-size:11px;font-weight:750;overflow-wrap:anywhere}
+      #${ID} .zok-next-venue{border-top:1px solid #16334b30;padding-top:4px;font-size:10px;font-weight:400;color:#526a7d;text-transform:none;overflow-wrap:anywhere}
       #${ID} .zok-recent-stamp{font-size:11px;color:#b6d2e5;margin:0;line-height:1.35;flex:1;min-width:0}
       @media(max-width:370px){
         #${ID} .zok-recent-card{padding:4px 6px}
