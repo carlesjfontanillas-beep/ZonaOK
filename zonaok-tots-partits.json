@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-16T08:40:14Z",
+  "updatedAt": "2026-12-17T07:55:09Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-14T04:04:51Z",
@@ -181648,15 +181648,16 @@
       "matchId": "",
       "leagueId": "",
       "actaUrl": "",
-      "status": "",
-      "round": "",
-      "homeScore": null,
-      "awayScore": null,
+      "status": "FINAL",
+      "round": "9",
+      "homeScore": 7,
+      "awayScore": 3,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "",
-      "scoreSource": "",
+      "scoreUpdatedAt": "2026-12-17T07:55:09Z",
+      "scoreSource": "FECAPA:marcador_fcp",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-11-27T06:12:13Z",
+      "finalDetectedAt": "2026-12-17T07:55:09Z"
     },
     {
       "iso": "2026-12-16",
@@ -181670,15 +181671,16 @@
       "matchId": "",
       "leagueId": "",
       "actaUrl": "",
-      "status": "",
-      "round": "",
-      "homeScore": null,
-      "awayScore": null,
+      "status": "FINAL",
+      "round": "13",
+      "homeScore": 4,
+      "awayScore": 1,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "",
-      "scoreSource": "",
+      "scoreUpdatedAt": "2026-12-17T07:55:09Z",
+      "scoreSource": "FECAPA:marcador_fcp",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-11-27T06:12:13Z",
+      "finalDetectedAt": "2026-12-17T07:55:09Z"
     },
     {
       "iso": "2026-12-16",
@@ -181692,15 +181694,16 @@
       "matchId": "",
       "leagueId": "",
       "actaUrl": "",
-      "status": "",
-      "round": "",
-      "homeScore": null,
-      "awayScore": null,
+      "status": "FINAL",
+      "round": "7",
+      "homeScore": 1,
+      "awayScore": 2,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "",
-      "scoreSource": "",
+      "scoreUpdatedAt": "2026-12-17T07:55:09Z",
+      "scoreSource": "FECAPA:marcador_fcp",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-11-27T06:12:13Z",
+      "finalDetectedAt": "2026-12-17T07:55:09Z"
     },
     {
       "iso": "2026-12-16",
@@ -181714,15 +181717,16 @@
       "matchId": "",
       "leagueId": "",
       "actaUrl": "",
-      "status": "",
-      "round": "",
-      "homeScore": null,
-      "awayScore": null,
+      "status": "FINAL",
+      "round": "6",
+      "homeScore": 14,
+      "awayScore": 0,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "",
-      "scoreSource": "",
+      "scoreUpdatedAt": "2026-12-17T07:55:09Z",
+      "scoreSource": "FECAPA:marcador_fcp",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-11-27T06:12:13Z",
+      "finalDetectedAt": "2026-12-17T07:55:09Z"
     },
     {
       "iso": "2026-12-17",
@@ -292326,7 +292330,7 @@
   ],
   "stats": {
     "total": 12250,
-    "withScores": 7356,
+    "withScores": 7360,
     "withActaLinks": 7254,
     "verifiedActes": 7158
   },
