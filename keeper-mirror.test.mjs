@@ -6,9 +6,10 @@ test('uses fresh verified mirror on Pages failure; rejects expired mirror and sn
  const config={scores:[2,1],roster:{away:['11','12']}}, k='HC|4789|150960';
  const calls=[];
  let expired=false;
- globalThis.fetch=async url=>{
+ globalThis.fetch=async (url,options)=>{
+   assert.equal(options.redirect,'manual');
    calls.push(url);
-   if(url.includes('github.io'))throw new TypeError('Pages unavailable');
+   if(url.includes('github.io'))return new Response(null,{status:302,headers:{Location:'https://example.com/'}});
    return Response.json({schema:'zonaok-editable-keepers-v1',verifiedAt:Date.now()-(expired?86400001:2000),matches:{[k]:config}});
  };
  try{

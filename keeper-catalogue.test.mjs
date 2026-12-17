@@ -7,7 +7,7 @@ test('historic verified match edits only the multi-keeper side; score correction
  const id='HC|4789|150960',config={scores:[2,1],roster:{away:['11','12']}};
  globalThis.fetch=async(url,options)=>{
   assert.equal(url,'https://carlesjfontanillas-beep.github.io/ZonaOK/zonaok-porters-editables.json');
-  assert.equal(options.redirect,'error');
+  assert.equal(options.redirect,'manual');
   assert.ok(options.signal instanceof AbortSignal);
   return Response.json({schema:'zonaok-editable-keepers-v1',matches:{[id]:config}});
  };

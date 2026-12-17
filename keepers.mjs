@@ -24,7 +24,8 @@ async function readCatalogue(url,mirror=false){
   const controller=new AbortController();
   const timeout=setTimeout(()=>controller.abort(),3500);
   try{
-    const r=await fetch(url,{redirect:'error',signal:controller.signal});
+    const r=await fetch(url,{redirect:'manual',signal:controller.signal});
+    if(r.status>=300&&r.status<400)throw error(503,'catalog_redirect');
     if(!r.ok)throw error(503,'catalog_http_'+r.status);
     const body=await r.text();
     if(body.length>2000000)throw error(503,'catalog_oversize');
@@ -43,6 +44,7 @@ async function catalogue(env){
   try {
     const matches=await readCatalogue(pagesURL);
     cache={at:Date.now(),matches};
+    console.info('Keeper catalogue loaded from Pages:',Object.keys(matches).length);
     return matches;
   }catch(e){
     console.warn('Pages keeper catalogue failed:',e?.message||'fetch_error');
