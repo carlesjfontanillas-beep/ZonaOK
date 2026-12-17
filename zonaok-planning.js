@@ -178,8 +178,8 @@ function renderPlan(){
    const pic=el('img','zpl-preview');pic.alt='Planning familiar en format esquemàtic';box.append(pic);
    const actions=el('div','zpl-actions'),status=paragraph('Preparant la imatge…');
    let file=null;const shareImage=btn('Compartir imatge',async()=>{if(!file)return;try{if(navigator.canShare?.({files:[file]})&&navigator.share){await navigator.share({files:[file],title:'Planning ZonaOK'});}else{downloadImage(file);status.textContent='Imatge preparada. Comparteix-la des de Fitxers o Fotos.';}}catch(e){if(e.name!=='AbortError')status.textContent='No s’ha pogut compartir: prova Descarregar.';}},'zpl-primary');
-   const dl=btn('Descarregar PNG',()=>{if(file)downloadImage(file);});shareImage.disabled=dl.disabled=true;
-   actions.append(shareImage,dl);box.append(actions,status,btn('Copia text amb format',async()=>{try{await copyFormattedPlanning(msg,formatted);status.textContent='Text copiat.';}catch(_){ta.hidden=false;ta.focus();ta.select();}}),btn('Veure text',()=>{ta.hidden=!ta.hidden;}),ta,btn('Compartir text',async()=>{try{if(navigator.share){await navigator.share({title:'Planning ZonaOK',text:msg});}else if(navigator.clipboard){await copyFormattedPlanning(msg,formatted);status.textContent='Text copiat.';}else{ta.hidden=false;ta.focus();ta.select();}}catch(e){if(e.name!=='AbortError'){ta.hidden=false;ta.focus();ta.select();}}}));
+   const dl=btn('Descarregar PNG',()=>{if(file)downloadImage(file);});const pdf=btn('Descarregar PDF',async()=>{pdf.disabled=true;status.textContent='Preparant PDF…';try{const doc=await makePlanningPDF(plan,includeHome);downloadImage(doc);status.textContent='PDF preparat.';}catch(_){status.textContent='No s’ha pogut generar el PDF.';}finally{pdf.disabled=false;}});shareImage.disabled=dl.disabled=true;
+   actions.append(shareImage,dl,pdf);box.append(actions,status,btn('Copia text amb format',async()=>{try{await copyFormattedPlanning(msg,formatted);status.textContent='Text copiat.';}catch(_){ta.hidden=false;ta.focus();ta.select();}}),btn('Veure text',()=>{ta.hidden=!ta.hidden;}),ta,btn('Compartir text',async()=>{try{if(navigator.share){await navigator.share({title:'Planning ZonaOK',text:msg});}else if(navigator.clipboard){await copyFormattedPlanning(msg,formatted);status.textContent='Text copiat.';}else{ta.hidden=false;ta.focus();ta.select();}}catch(e){if(e.name!=='AbortError'){ta.hidden=false;ta.focus();ta.select();}}}));
    dialog.append(box);
    makePlanningImage(plan,includeHome).then(blob=>{if(!box.isConnected)return;file=new File([blob],'ZonaOK-Planning-'+weekKey()+'.png',{type:'image/png'});imageURL=URL.createObjectURL(blob);pic.src=imageURL;shareImage.disabled=dl.disabled=false;status.textContent='';}).catch(()=>{if(box.isConnected)status.textContent='No s’ha pogut generar la imatge. Pots compartir el text.';});
   }
@@ -441,7 +441,7 @@ async function calculateRoutes(){
 function downloadImage(file){
  const url=URL.createObjectURL(file),a=el('a');a.href=url;a.download=file.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
 }
-function makePlanningImage(plan,privateAddresses){
+function makePlanningImage(plan,privateAddresses,returnCanvas=false){
  return new Promise((resolve,reject)=>{
   try{
    const width=960,pad=44,cardW=width-pad*2,canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');if(!ctx)throw Error('Canvas no disponible');
@@ -477,7 +477,7 @@ function makePlanningImage(plan,privateAddresses){
    g.fillStyle='#061d33';g.fillRect(0,0,width,total);
    text('ZONA',pad,34,41,'#ffffff',true);g.font=font(41,true);text('OK',pad+g.measureText('ZONA').width,34,41,'#fbc252',true);
    text('Planning familiar',pad,93,30,'#d7e9f4',true);rect(width-pad-104,24,104,104,25,'#173b58');pictogram('route',width-pad-82,45,60,'#fbc252');
-   let y=150;if(plan.unassigned.length){text('⚠ '+plan.unassigned.length+' activitat(s) sense assignar',pad,y,24,'#fbc252',true);y+=extra;}
+   const breaks=[];let y=150;if(plan.unassigned.length){text('⚠ '+plan.unassigned.length+' activitat(s) sense assignar',pad,y,24,'#fbc252',true);y+=extra;}
    const colors=['#73b8ff','#f4a8d1','#fbc252','#70d6b3'];
    for(const b of blocks){
     const {d,events,notices,lunch,ret,retAddress}=b,col=colors[d.p%colors.length],x=pad+30,inner=cardW-60;
@@ -498,12 +498,47 @@ function makePlanningImage(plan,privateAddresses){
     for(const line of retAddress){text(line,x,at,23,'#bcd2e2');at+=28;}
     pictogram('meal',x,at,27,d.lunch?'#8ad6b6':'#fbc252');text(lunch,x+40,at,25,d.lunch?'#8ad6b6':'#fbc252',true);at+=36;
     for(const line of notices){text(line,x,at,23,'#ffcd79');at+=31;}
-    y+=b.h+22;
+    y+=b.h+22;breaks.push(y);
    }
    text('Temps estimats · Geoapify / © OpenStreetMap contributors',pad,y+15,18,'#bcd2e2');
+   if(returnCanvas){canvas.zplBreaks=breaks;resolve(canvas);return;}
    canvas.toBlob(b=>b?resolve(b):reject(Error('Imatge no disponible')),'image/png');
   }catch(e){reject(e);}
  });
+}
+
+// Create a local A4 PDF from the same visual plan. No third-party PDF service.
+async function makePlanningPDF(plan,privateAddresses){
+ const canvas=await makePlanningImage(plan,privateAddresses,true),pw=595.28,ph=841.89,margin=24,usableW=pw-2*margin,scale=usableW/canvas.width,maxHeight=Math.floor((ph-2*margin)/scale);
+ const bounds=canvas.zplBreaks||[],pages=[];
+ let start=0;
+ while(start<canvas.height){
+  const limit=Math.min(start+maxHeight,canvas.height);
+  const fitting=bounds.filter(b=>b>start+250&&b<=limit-40);
+  const end=limit===canvas.height?limit:(fitting.length?fitting.at(-1):limit);
+  const part=document.createElement('canvas');part.width=canvas.width;part.height=end-start;const g=part.getContext('2d');if(!g)throw Error('Canvas no disponible');
+  g.drawImage(canvas,0,start,canvas.width,part.height,0,0,part.width,part.height);
+  const image=await new Promise((resolve,reject)=>part.toBlob(b=>b?resolve(b):reject(Error('PDF no disponible')),'image/jpeg',0.94));
+  pages.push({width:part.width,height:part.height,jpeg:new Uint8Array(await image.arrayBuffer())});start=end;
+ }
+ // Minimal PDF 1.4 writer: JPEG XObjects, page tree and byte-accurate xref.
+ const chunks=[],offsets=[0],encoder=new TextEncoder();let length=0;
+ const bytes=v=>typeof v==='string'?encoder.encode(v):v;
+ const append=v=>{const b=bytes(v);chunks.push(b);length+=b.length;};
+ const obj=(n,body)=>{offsets[n]=length;append(n+' 0 obj\n');for(const v of body)append(v);append('\nendobj\n');};
+ append('%PDF-1.4\n%');append(new Uint8Array([0xe2,0xe3,0xcf,0xd3]));append('\n');
+ obj(1,['<< /Type /Catalog /Pages 2 0 R >>']);obj(2,['<< /Type /Pages /Count '+pages.length+' /Kids ['+pages.map((_,i)=>(3+i*3)+' 0 R').join(' ')+'] >>']);
+ pages.forEach((p,i)=>{
+  const page=3+i*3,image=page+1,content=page+2,drawH=(p.height*scale).toFixed(3);
+  obj(page,['<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+pw+' '+ph+'] /Resources << /XObject << /Im0 '+image+' 0 R >> >> /Contents '+content+' 0 R >>']);
+  obj(image,['<< /Type /XObject /Subtype /Image /Width '+p.width+' /Height '+p.height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+p.jpeg.length+' >>\nstream\n',p.jpeg,'\nendstream']);
+  const draw='q\n'+usableW.toFixed(3)+' 0 0 '+drawH+' '+margin+' '+(ph-margin-Number(drawH)).toFixed(3)+' cm\n/Im0 Do\nQ\n';
+  obj(content,['<< /Length '+bytes(draw).length+' >>\nstream\n',draw,'endstream']);
+ });
+ const xref=length;append('xref\n0 '+offsets.length+'\n0000000000 65535 f \n');
+ for(let i=1;i<offsets.length;i++)append(String(offsets[i]).padStart(10,'0')+' 00000 n \n');
+ append('trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF\n');
+ return new File(chunks,'ZonaOK-Planning-'+weekKey()+'.pdf',{type:'application/pdf'});
 }
 
 function init(){
