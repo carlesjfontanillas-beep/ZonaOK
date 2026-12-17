@@ -538,6 +538,32 @@ body main.app #home-cards > .match .teams{min-height:40px!important;margin-block
 body main.app #home-cards > .match .venue{min-height:0!important;margin-top:1px!important;padding-top:3px!important;padding-bottom:0!important}
 body main.app #home-cards > .match .match-actions{margin-block:1px 0!important;gap:4px!important}
 </style>
+<script>
+/* Nom del pavelló només per a la presentació: no modifica les dades ni els enllaços. */
+window.ZonaOKVenueLabel=function(value){
+  const name=String(value||'');
+  if(name!==name.toLocaleUpperCase('ca')||name===name.toLocaleLowerCase('ca'))return name;
+  const small=new Set(['a','al','als','de','del','dels','el','els','la','les','i','en','da','das','do','dos','y','e']);
+  const acronyms=new Set(['CP','CH','HC','HP','FC','CE','CD','CB','UE','UD','CEM','PAV','RFEP','FECAPA','WSE']);
+  return name.replace(/\p{L}+(?:['’]\p{L}+)?/gu,(word,offset)=>{
+    if(acronyms.has(word))return word;
+    const lower=word.toLocaleLowerCase('ca');
+    if(offset>0&&small.has(lower))return lower;
+    if(/^[dl]['’]/.test(lower)){const prefix=offset===0?lower[0].toLocaleUpperCase('ca'):lower[0];return prefix+lower[1]+lower[2].toLocaleUpperCase('ca')+lower.slice(3);}
+    return lower[0].toLocaleUpperCase('ca')+lower.slice(1);
+  });
+};
+</script>
+<style id="zonaok-venue-label">
+.match .venue, .match .venue strong, .match .venue .zok-map-link {
+  color:#526a7d!important;font-size:10px!important;font-weight:400!important;text-transform:none!important;
+}
+.match .venue {padding-top:4px!important}
+#home-cards .match .venue, #home-cards .match .venue strong, #home-cards .match .venue .zok-map-link {
+  color:#526a7d!important;font-size:9px!important;font-weight:400!important;text-transform:none!important;line-height:1.15!important;
+}
+body main.app #home-cards > .match .venue {padding-top:4px!important}
+</style>
 </head>
 <body class="zok-home-shell">
 <main class="app">
@@ -2153,7 +2179,7 @@ window.ZonaOKStateTeamName=(function makeResolver(table,preferred,fixtures){
     teams.append(teamSide(r.home,r,'home'),middle,teamSide(r.away,r,'away'));c.append(teams);
     if(!compact){
       const venue=el('div','venue');
-      venue.append(el('strong','','\uD83D\uDCCD '+(r.venue||'Pista no indicada a Agenda')));
+      venue.append(el('strong','','\uD83D\uDCCD '+(window.ZonaOKVenueLabel(r.venue)||'Pista no indicada a Agenda')));
       c.append(venue);
     }
     const actions=el('div','match-actions');
@@ -2539,7 +2565,7 @@ const top=mk('div','match-top'),pill=mk('span','pill',r.competition||LEAGUES[id]
 const dt=mk('div','match-date');dt.append(mk('strong','',r.time||'Hora pendent'),mk('small','',niceDate(r.iso)));c.append(dt);window.ZonaOKFederacions?.markMatch(c,r,top,dt);
 const teams=mk('div','teams');const side=(name,logo,key)=>{name=name==='BAR'?'BAR\u00C7A':name==='CPSC'?'CP SANT CELONI':name;logo=logo||window.ZonaOKFavoriteLogoFor?.(name)||'';const d=mk('div','side'),crest=mk('div','crest');if(safeImage(logo)){const img=mk('img');img.src=safeImage(logo);img.alt='Escut de '+name;img.loading='lazy';img.onerror=()=>{crest.replaceChildren(mk('span','crest-fallback','\u{1F3D2}'))};crest.append(img)}else crest.append(mk('span','crest-fallback',name?name.trim().charAt(0).toUpperCase():'\u{1F3D2}'));d.append(crest,mk('strong','',name||'Equip no identificat'));window.ZonaOKTeamLink?.bind(d,r,key,name);return d};
 const mid=mk('div','middle');mid.append(mk('div','score',r.homeScore!==null&&r.awayScore!==null?`${r.homeScore} : ${r.awayScore}`:'\u2014 : \u2014'));mid.append(mk('small','score-note',r.homeScore!==null?'Resultat':'Pendent'));const liveNote=mk('small','zok-shared-match-live');liveNote.hidden=true;mid.append(liveNote);c.dataset.zokSharedLive='1';zonaokCardLiveRows.set(c,r);zonaokRefreshCardLive(c,r);teams.append(side(r.federation==='HE'?r.home:(window.ZonaOKStateTeamName?.(r.home,r,'home')??r.home),r.homeLogo,'home'),mid,side(r.federation==='HE'?r.away:(window.ZonaOKStateTeamName?.(r.away,r,'away')??r.away),r.awayLogo,'away'));c.append(teams);
-const loc=mk('div','venue');loc.append(mk('strong','','\u{1F4CD} '+(r.venue||'Pista pendent de verificar')));if(!r.venue)loc.append(mk('div','', 'No s\u2019ha llegit cap pista per a aquest partit'));c.append(loc);
+const loc=mk('div','venue');loc.append(mk('strong','','\u{1F4CD} '+(window.ZonaOKVenueLabel(r.venue)||'Pista pendent de verificar')));if(!r.venue)loc.append(mk('div','', 'No s\u2019ha llegit cap pista per a aquest partit'));c.append(loc);
 const buttons=mk('div','match-actions');const maps=mk('a','light','↗ Google Maps');maps.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(r.venue||((r.home||'')+' '+(r.away||'')));maps.target='_blank';maps.rel='noopener';buttons.append(maps);if(hasActa){const acta=mk('button','zok-acta-action'+(heLive?' zok-he-acta-live':he?' zok-he-acta':''),heLive?'ACTA':'⌕ Acta');acta.type='button';acta.onclick=()=>openActaDialog(r,id);acta.setAttribute('aria-label','Obrir l’acta del partit sense sortir de ZonaOK');buttons.append(acta);buttons.classList.add('zok-has-acta')}if(prediction&&!hasActa){buttons.append(window.ZonaOKPrediction.button(r));buttons.classList.add('zok-has-acta')}const cal=mk('button','zok-calendar-btn','▦ Calendari');cal.disabled=!r.iso||!r.time;cal.onclick=()=>exportICS(r);buttons.append(cal);const video=zokVideoLink(r);if(video)buttons.append(video);c.append(buttons);if(r.capturedAt)c.append(mk('small','helper','Lectura: '+formatTimestamp(r.capturedAt)));if(hasActa){c.classList.add('zok-acta-available');c.tabIndex=0;c.setAttribute('role','button');c.setAttribute('aria-label','Obrir fitxa del partit '+r.home+' - '+r.away);c.addEventListener('click',e=>{if(e.target.closest?.('button,a,input,select,textarea'))return;openActaDialog(r,id)});c.addEventListener('keydown',e=>{if(e.target!==c||(e.key!=='Enter'&&e.key!==' '))return;e.preventDefault();openActaDialog(r,id)})}return c}
 function zonaokFavoriteTeamWeekRows(i){const f=zonaokFavoriteTeam(i);if(!f)return [];const {start,end}=chosenWeek();return clubRows().filter(r=>r.iso>=start&&r.iso<=end&&normalize(r.competition)===f.category&&(normalize(r.home)===f.team||normalize(r.away)===f.team)).sort((a,b)=>(a.iso+a.time).localeCompare(b.iso+b.time))}
 function favoriteHelpCard(title,message){const card=mk('article','zok-favorite-empty-card');card.append(mk('h3','',title),mk('p','',message));const link=mk('a','','Configura Favorits');link.href='favorits.html';card.append(link);return card}
@@ -3889,8 +3915,8 @@ window.ZonaOKRefreshMatches=window.ZonaOKRefreshSources=async function(){
 <script defer src="zonaok-gestos.js?v=20261214-gest-setmana2"></script>
   <script defer src="zonaok-community.js?v=20261214-stage1"></script>
   <script defer src="zonaok-live-incidents.js?v=20261211-ws2"></script>
-  <script defer src="zonaok-amistosos.js?v=20261215-durada-targeta1"></script>
-  <script defer src="zonaok-resultats-7dies.js?v=20261214-fitxa-equip-directa1"></script>
+  <script defer src="zonaok-amistosos.js?v=20261217-ubicacio-gris1"></script>
+  <script defer src="zonaok-resultats-7dies.js?v=20261217-ubicacio-gris1"></script>
   <script defer src="zonaok-golejadors.js?v=20261128-incidencies2"></script>
 
   <script defer src="jugadors-nav.js?v=20261209-icones-directes4"></script>
