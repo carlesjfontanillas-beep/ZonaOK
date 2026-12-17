@@ -577,6 +577,7 @@ body main.app #home-cards > .match .venue {padding-top:4px!important}
       <details class="zok-profile">
         <summary aria-label="Perfil d’usuari" title="Perfil d’usuari"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.2"/><path d="M5 20v-1a7 7 0 0 1 14 0v1"/></svg></summary>
         <div class="zok-profile-panel" role="group" aria-label="Accessos del perfil">
+          <button type="button" class="zok-profile-action" id="zok-planning-prefs"><span aria-hidden="true">⚙</span>Preferències</button>
           <a class="zok-profile-action" href="favorits.html?v=20261204-cerca-boxes2" aria-label="Obrir Favorits" title="Favorits"><span aria-hidden="true">☆</span>Favorits</a>
           <a class="zok-profile-action" href="notificacions.html?v=20261213-iphone6" aria-label="Obrir Notificacions" title="Notificacions"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg>Notificacions</a>
           <a class="zok-profile-action" href="circulars-fecapa.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h6"/></svg>Circulars FECAPA</a>
@@ -592,7 +593,7 @@ body main.app #home-cards > .match .venue {padding-top:4px!important}
   <section class="zok-home-heading" aria-label="Agenda dels favorits">
     <div class="section-head">
       <div><span class="overline">DILLUNS &#x2192; DIUMENGE</span><h2 id="home-favorites-title">Els meus favorits</h2></div>
-      <div class="zok-home-heading-side"><div class="zok-home-heading-actions"><div id="zok-friendly-controls" class="zok-friendly-controls"></div><a href="que-es-zonaok.html" aria-label="Informació sobre ZonaOK" title="Què és ZonaOK?" style="background:transparent;color:#b6d2e5;border:0;padding:2px 6px;font-size:19px;line-height:1;cursor:pointer">ⓘ</a></div><span class="section-tag" id="home-count">0 partits</span></div>
+      <div class="zok-home-heading-side"><div class="zok-home-heading-actions"><div id="zok-friendly-controls" class="zok-friendly-controls"></div><a href="que-es-zonaok.html" aria-label="Informació sobre ZonaOK" title="Què és ZonaOK?" style="background:transparent;color:#b6d2e5;border:0;padding:2px 6px;font-size:19px;line-height:1;cursor:pointer">ⓘ</a></div><span class="section-tag" id="home-count">0 partits</span><button type="button" class="zpl-plan-trigger" id="zok-planning-open" aria-label="Obrir planning familiar">▦ Planning</button></div>
     </div>
   </section>
   <section class="hero" id="zok-week-hero">
@@ -2166,6 +2167,7 @@ window.ZonaOKStateTeamName=(function makeResolver(table,preferred,fixtures){
     const c=el('article','match zok-v5 zok-v5-neutral'+(compact?' zok-compact':''));
     applyFavoriteCardColor(c,r);
     c.dataset.zokV5='1';
+    c.dataset.zokPlanning=JSON.stringify({id:(r.officialMatchId||r.matchId||r.id)?(r.federation||'HC')+':'+String(r.officialMatchId||r.matchId||r.id):'',date:r.iso,time:r.time,title:(r.home||'')+' – '+(r.away||''),category:r.competition,venue:r.venue,kind:'match'});
     const top=el('div','match-top'),scoreLabel=validScore(r.homeScore)&&validScore(r.awayScore)?(r.scoreSource==='En directe'?'En directe':'Resultat \u00B7 FECAPA'):'Agenda \u00B7 FECAPA';top.append(el('span','pill',r.competition||'Categoria no indicada'),el('span','tag',scoreLabel));c.append(top);
     const dt=el('div','match-date');dt.append(el('strong','',r.time),el('small','',nice(r.iso)));if(compact)dt.dataset.zokCategoria=r.competition||'Categoria';c.append(dt);window.ZonaOKFederacions?.markMatch(c,r,top,dt);
     const teams=el('div','teams'),middle=el('div','middle');middle.append(el('div','score',validScore(r.homeScore)&&validScore(r.awayScore)?`${r.homeScore} : ${r.awayScore}`:'\u2014 : \u2014'),el('small','score-note',validScore(r.homeScore)&&validScore(r.awayScore)?scoreLabel:'Pendent'));
@@ -2560,7 +2562,7 @@ const zonaokCardLiveRows=new WeakMap();
 function zonaokRefreshVisibleMatchStates(){document.querySelectorAll('.match[data-zok-shared-live]').forEach(card=>{const row=zonaokCardLiveRows.get(card);if(row)zonaokRefreshCardLive(card,row)});}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)zonaokRefreshVisibleMatchStates()});
 setInterval(()=>{if(!document.hidden)zonaokRefreshVisibleMatchStates()},10000);
-function createCard(r,id){r=window.ZonaOKLiveIncidents?.overlayScore(r)||r;const he=r.federation==='HE',ws=r.federation==='WS',heLive=heLiveCard(r),prediction=!ws&&!heLive&&window.ZonaOKPrediction?.pending(r),actaUrl=he?'':prediction?'':savedActaLink(r,id),hasActa=ws?!!window.ZonaOKFederacions?.hasActa(r):he?(heLive||window.ZonaOKFederacions?.hasActa(r)):!!actaUrl;const c=mk('article','match gray');window.ZonaOKApplyFavoriteCardColor?.(c,r);
+function createCard(r,id){r=window.ZonaOKLiveIncidents?.overlayScore(r)||r;const he=r.federation==='HE',ws=r.federation==='WS',heLive=heLiveCard(r),prediction=!ws&&!heLive&&window.ZonaOKPrediction?.pending(r),actaUrl=he?'':prediction?'':savedActaLink(r,id),hasActa=ws?!!window.ZonaOKFederacions?.hasActa(r):he?(heLive||window.ZonaOKFederacions?.hasActa(r)):!!actaUrl;const c=mk('article','match gray');window.ZonaOKApplyFavoriteCardColor?.(c,r);c.dataset.zokPlanning=JSON.stringify({id:(r.officialMatchId||r.matchId||r.id)?(r.federation||'HC')+':'+String(r.officialMatchId||r.matchId||r.id):'',date:r.iso,time:r.time,title:(r.home||'')+' – '+(r.away||''),category:r.competition,venue:r.venue,kind:'match'});
 const top=mk('div','match-top'),pill=mk('span','pill',r.competition||LEAGUES[id]?.name||'FECAPA'),statusLabel=dateStatus(r),tag=mk('span','tag',/^Programat(?:\s*·\s*(?:HE|lectura Safari))?$/i.test(statusLabel.trim())?'':statusLabel);top.append(pill,tag);c.append(top);
 const dt=mk('div','match-date');dt.append(mk('strong','',r.time||'Hora pendent'),mk('small','',niceDate(r.iso)));c.append(dt);window.ZonaOKFederacions?.markMatch(c,r,top,dt);
 const teams=mk('div','teams');const side=(name,logo,key)=>{name=name==='BAR'?'BAR\u00C7A':name==='CPSC'?'CP SANT CELONI':name;logo=logo||window.ZonaOKFavoriteLogoFor?.(name)||'';const d=mk('div','side'),crest=mk('div','crest');if(safeImage(logo)){const img=mk('img');img.src=safeImage(logo);img.alt='Escut de '+name;img.loading='lazy';img.onerror=()=>{crest.replaceChildren(mk('span','crest-fallback','\u{1F3D2}'))};crest.append(img)}else crest.append(mk('span','crest-fallback',name?name.trim().charAt(0).toUpperCase():'\u{1F3D2}'));d.append(crest,mk('strong','',name||'Equip no identificat'));window.ZonaOKTeamLink?.bind(d,r,key,name);return d};
@@ -3915,7 +3917,7 @@ window.ZonaOKRefreshMatches=window.ZonaOKRefreshSources=async function(){
 <script defer src="zonaok-gestos.js?v=20261214-gest-setmana2"></script>
   <script defer src="zonaok-community.js?v=20261214-stage1"></script>
   <script defer src="zonaok-live-incidents.js?v=20261211-ws2"></script>
-  <script defer src="zonaok-amistosos.js?v=20261217-ubicacio-gris1"></script>
+  <script defer src="zonaok-amistosos.js?v=20261217-planning1"></script>
   <script defer src="zonaok-resultats-7dies.js?v=20261217-ubicacio-gris1"></script>
   <script defer src="zonaok-golejadors.js?v=20261128-incidencies2"></script>
 
@@ -3923,5 +3925,6 @@ window.ZonaOKRefreshMatches=window.ZonaOKRefreshSources=async function(){
   <link rel="stylesheet" href="zonaok-actualitzacions.css?v=20261125-dashboard1">
   <script defer src="zonaok-actualitzacions.js?v=20261215-workflows1"></script>
 <script defer src="zonaok-promocions.js?v=20261205-ajuda-icones2"></script>
+<script defer src="zonaok-planning.js?v=20261217-private1"></script>
 </body>
 </html>
