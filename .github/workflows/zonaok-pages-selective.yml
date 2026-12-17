@@ -138,6 +138,28 @@ jobs:
             echo '::warning::Player blocks unavailable; the web falls back to the full catalogue.'
           fi
           du -sh "$RUNNER_TEMP/zonaok-pages"
+      - name: Configurar la clau pública de rutes (Geoapify)
+        if: steps.gate.outputs.run == 'true'
+        env:
+          ZONAOK_GEOAPIFY_KEY: ${{ secrets.ZONAOK_GEOAPIFY_KEY }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, pathlib, re
+          key = os.environ.get("ZONAOK_GEOAPIFY_KEY", "").strip()
+          # Browser keys are public by design; the provider must restrict the allowed origin.
+          # Never commit the key or write it to the Actions log.
+          if not re.fullmatch(r"[A-Za-z0-9_-]{1,200}", key):
+              print("::warning::Geoapify: clau compartida absent o invàlida; es manté l'alternativa local.")
+              key = ""
+          root = pathlib.Path(os.environ["RUNNER_TEMP"]) / "zonaok-pages"
+          config = {"geoapifyKey": key}
+          (root / "zonaok-planning-config.js").write_text(
+              "window.ZonaOKPlanningConfig=Object.freeze(" + json.dumps(config, ensure_ascii=True) + ");\n",
+              encoding="utf-8"
+          )
+          print("Geoapify: configuració web generada." if key else "Geoapify: configuració local.")
+          PY
       - uses: actions/upload-pages-artifact@v3
         if: steps.gate.outputs.run == 'true'
         with:
