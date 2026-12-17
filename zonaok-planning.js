@@ -101,6 +101,7 @@ function ensure(){
  css.textContent+=' .zpl-dialog .zpl-select-row{padding:4px 0;gap:6px}.zpl-dialog .zpl-select-label strong{font-size:12px;line-height:1.15}.zpl-dialog .zpl-select-label .zpl-muted{font-size:10px;line-height:1.1}.zpl-dialog .zpl-assign{flex:0 0 96px;align-self:center}.zpl-dialog .zpl-assign select{width:100%;min-height:29px;font-size:12px;line-height:1;padding:3px 4px}.zpl-dialog .zpl-selection{padding:6px}.zpl-dialog .zpl-selection .zpl-check{gap:5px}.zpl-dialog .zpl-selection input[type=checkbox]{width:16px;height:16px}';
  css.textContent+=' .zpl-dialog .zpl-download{display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}';
  css.textContent+=".zpl-title-group{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0}.zpl-beta{font-size:10px;font-weight:700;letter-spacing:.03em;color:#fbc252;background:#fbc25214;border:1px solid #fbc25277;border-radius:6px;padding:3px 6px;white-space:nowrap;line-height:1}.zpl-route-heading{display:flex;align-items:center;justify-content:space-between;gap:4px 7px;flex-wrap:wrap;margin:0 0 2px}.zpl-route-heading h3{flex:1 1 112px;min-width:0;font-size:15px;line-height:1.13;margin:0}.zpl-dialog .zpl-route-heading .zpl-route-inline{flex:0 0 auto;justify-content:flex-end;gap:5px;margin:0;max-width:100%}.zpl-route-heading .zpl-drive{font-size:11px;gap:3px;white-space:nowrap}.zpl-dialog .zpl-route-heading .zpl-drive input{width:43px;min-height:28px;padding:3px 2px;font-size:13px;-moz-appearance:textfield;appearance:textfield}.zpl-route-heading input::-webkit-inner-spin-button,.zpl-route-heading input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.zpl-dialog .zpl-route-heading .zpl-map{min-height:28px;padding:4px 6px;font-size:11px;line-height:1.2}.zpl-leg .zpl-times{margin:5px 0 2px}.zpl-leg{padding:5px 0 1px}";
+ css.textContent+=".zpl-prefs{display:grid;gap:4px;padding-top:4px}.zpl-prefs h3{margin:5px 0 0;font-size:14px;line-height:1.15}.zpl-prefs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 7px}.zpl-prefs .zpl-field{margin:0;gap:2px;min-width:0;font-size:11px;line-height:1.2}.zpl-dialog .zpl-prefs input:not([type=checkbox]){min-height:32px;height:32px;padding:4px 7px;font-size:16px;border-radius:7px}.zpl-prefs-section-head{display:flex;justify-content:space-between;align-items:baseline;gap:4px}.zpl-prefs-help{font-size:11px;color:#bdd1e1;line-height:1.3;margin:1px 0}.zpl-prefs-help summary{cursor:pointer;color:#bdd1e1;padding:2px 0}.zpl-prefs-help p{font-size:11px;margin:2px 0}.zpl-dialog .zpl-prefs-save{justify-self:start;margin-top:3px;min-height:34px;padding:5px 9px;font-size:13px}";
  document.head.append(css);
 }
 const foldState=new Map();
@@ -114,20 +115,26 @@ function render(){
  renderPlan();
 }
 function renderPrefs(){
- dialog.append(paragraph('Privat: aquestes dades es guarden únicament en aquest navegador o instal·lació de ZonaOK. No es publiquen ni es sincronitzen. En prémer Calcular, les ubicacions necessàries s’envien a Geoapify; els noms de les persones i convocatòries no.'));
- dialog.append(el('h3','','Persones'));
- for(let i=0;i<4;i++)dialog.append(field('Nom '+(i+1)+(i>=2?' (opcional)':''),'text',state.people[i],v=>{state.people[i]=clean(v)||(i===0?'Pare':i===1?'Mare':'');save();}));
- dialog.append(el('h3','','Desplaçaments'),field('Punt de sortida de casa','text',state.origin,v=>{state.origin=clean(v);save();}),field('Punt d’arribada (si és diferent)','text',state.destination,v=>{state.destination=clean(v);save();}));
- dialog.append(el('h3','','Càlcul automàtic de rutes'));
- if(sharedGeoKey()){
-  dialog.append(paragraph('✓ Càlcul de rutes de ZonaOK disponible. No necessites una clau pròpia.'));
- }else{
- const keyField=field('Clau Geoapify (gratuïta)','password',state.geoKey,v=>{state.geoKey=clean(v);save();});keyField.querySelector('input').autocomplete='off';dialog.append(keyField);
- const signup=el('a','zpl-map','Obtén una clau gratuïta ↗');signup.href='https://myprojects.geoapify.com/';signup.target='_blank';signup.rel='noopener noreferrer';dialog.append(signup,paragraph('Configura-la una vegada al dispositiu. Limita la clau a l’origen d’aquesta web a MyProjects. No es desa a GitHub. Pots utilitzar una plaça o el centre del poble en comptes de la teva adreça.'));
+ const panel=el('div','zpl-prefs');dialog.append(panel);
+ const privacy=el('details','zpl-prefs-help');privacy.append(el('summary','','Privat al dispositiu · Ubicacions a Geoapify'),paragraph('No es publiquen ni es sincronitzen les preferències. En prémer Calcular, les ubicacions necessàries s’envien a Geoapify; els noms de les persones i convocatòries no.'));panel.append(privacy);
+ panel.append(el('h3','','Persones'));
+ const people=el('div','zpl-grid zpl-prefs-grid');
+ for(let i=0;i<4;i++){const nameField=field('Nom '+(i+1)+(i>=2?' (opcional)':''),'text',state.people[i],v=>{state.people[i]=clean(v)||(i===0?'Pare':i===1?'Mare':'');save();});people.append(nameField);}
+ panel.append(people,el('h3','','Desplaçaments'));
+ const places=el('div','zpl-grid zpl-prefs-grid');
+ const origin=field('Sortida de casa','text',state.origin,v=>{state.origin=clean(v);save();});
+ const destination=field('Arribada (si canvia)','text',state.destination,v=>{state.destination=clean(v);save();});destination.querySelector('input').placeholder='Igual que la sortida';places.append(origin,destination);panel.append(places);
+ const routesHead=el('div','zpl-prefs-section-head');routesHead.append(el('h3','','Càlcul de rutes'));
+ if(sharedGeoKey())routesHead.append(el('span','zpl-ok','✓ Disponible'));
+ panel.append(routesHead);
+ if(!sharedGeoKey()){
+ const keyField=field('Clau Geoapify (gratuïta)','password',state.geoKey,v=>{state.geoKey=clean(v);save();});keyField.querySelector('input').autocomplete='off';panel.append(keyField);
+ const signup=el('a','zpl-map','Obtén una clau gratuïta ↗');signup.href='https://myprojects.geoapify.com/';signup.target='_blank';signup.rel='noopener noreferrer';const keyHelp=el('details','zpl-prefs-help');keyHelp.append(el('summary','','Com configurar la clau'),paragraph('Configura-la una vegada al dispositiu. Limita la clau a l’origen d’aquesta web a MyProjects. No es desa a GitHub. Pots utilitzar una plaça o el centre del poble en comptes de la teva adreça.'));panel.append(signup,keyHelp);
  }
- const grid=el('div','zpl-grid');
- for(const [label,k,min,max,base] of [['Convocatòria (min)','call',0,180,75],['Durada partit (min)','duration',30,240,120],['Marge trajecte (min)','margin',0,60,10],['Temps per dinar (min)','lunch',15,180,60]])grid.append(field(label,'number',state[k],v=>{state[k]=limit(v,min,max,base);save();},min,max));
- dialog.append(grid,paragraph('El punt d’arribada buit equival al de sortida. Els entrenaments comencen a l’hora indicada, sense convocatòria addicional.'),btn('Desa i obre Planning',()=>{save();items=collect();view='plan';render();},'zpl-primary'));
+ const grid=el('div','zpl-grid zpl-prefs-grid zpl-prefs-numbers');
+ for(const [label,k,min,max,base] of [['Convocatòria (min)','call',0,180,75],['Durada partit (min)','duration',30,240,120],['Marge trajecte (min)','margin',0,60,10],['Temps per dinar (min)','lunch',15,180,60]]){const input=field(label,'number',state[k],v=>{state[k]=limit(v,min,max,base);save();},min,max);input.querySelector('input').inputMode='numeric';grid.append(input);}
+ const details=el('details','zpl-prefs-help');details.append(el('summary','','Com es calculen els horaris?'),paragraph('El punt d’arribada buit equival al de sortida. Els entrenaments comencen a l’hora indicada, sense convocatòria addicional.'));
+ panel.append(grid,details,btn('Desa i obre Planning',()=>{save();items=collect();view='plan';render();},'zpl-primary zpl-prefs-save'));
 }
 function selected(r){return state.assign[r.id]?.selected===true;}
 function update(r,patch){const old=state.assign[r.id]||{selected:false,people:[]};state.assign[r.id]={...old,...patch};save();}
