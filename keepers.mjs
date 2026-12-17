@@ -18,32 +18,44 @@ function valid(config){
     new Set(config.roster[side]).size===config.roster[side].length)&&
     !(config.roster.home??[]).some(id=>(config.roster.away??[]).includes(id));
 }
+const pagesURL='https://carlesjfontanillas-beep.github.io/ZonaOK/zonaok-porters-editables.json';
+const mirrorURL='https://raw.githubusercontent.com/carlesjfontanillas-beep/ZonaOK/zonaok-community-staging/keeper-catalogue-mirror.json';
+async function readCatalogue(url,mirror=false){
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),3500);
+  try{
+    const r=await fetch(url,{redirect:'error',signal:controller.signal});
+    if(!r.ok)throw error(503,'catalog_http_'+r.status);
+    const body=await r.text();
+    if(body.length>2000000)throw error(503,'catalog_oversize');
+    const data=JSON.parse(body);
+    if(data?.schema!=='zonaok-editable-keepers-v1'||!data.matches||
+       typeof data.matches!=='object'||Array.isArray(data.matches))
+      throw error(503,'catalog_invalid');
+    if(mirror&&(!Number.isSafeInteger(data.verifiedAt)||Date.now()-data.verifiedAt>=86400000||data.verifiedAt>Date.now()+60000))
+      throw error(503,'catalog_stale_mirror');
+    return data.matches;
+  }finally{clearTimeout(timeout);}
+}
 async function catalogue(env){
   if(env.KEEPER_CATALOG_ENABLED!=='yes')return keeperFixtures;
   if(cache&&Date.now()-cache.at<60000)return cache.matches;
   try {
-    const url='https://carlesjfontanillas-beep.github.io/ZonaOK/zonaok-porters-editables.json';
-    const controller=new AbortController();
-    const timeout=setTimeout(()=>controller.abort(),8000);
-    let data;
-    try {
-      const r=await fetch(url,{redirect:'error',signal:controller.signal});
-      if(!r.ok)throw error(503,'catalog_http_'+r.status);
-      const body=await r.text();
-      if(body.length>2000000)throw error(503,'catalog_oversize');
-      data=JSON.parse(body);
-      if(data?.schema!=='zonaok-editable-keepers-v1'||!data.matches||
-         typeof data.matches!=='object'||Array.isArray(data.matches))
-        throw error(503,'catalog_invalid');
-    }finally{clearTimeout(timeout);}
-    cache={at:Date.now(),matches:data.matches};
-    return cache.matches;
+    const matches=await readCatalogue(pagesURL);
+    cache={at:Date.now(),matches};
+    return matches;
   }catch(e){
-    console.warn('Keeper catalogue refresh failed:',e?.status===503?e.message:e?.name||'fetch_error');
-    if(cache&&Date.now()-cache.at<3600000)return cache.matches;
-    if(Date.now()-snapshotAt<86400000)return snapshot;
-    throw error(503,'catalog_unavailable');
+    console.warn('Pages keeper catalogue failed:',e?.message||'fetch_error');
   }
+  try{
+    // Do not renew an old mirror by caching it past its verification time.
+    return await readCatalogue(mirrorURL,true);
+  }catch(e){
+    console.warn('Mirror keeper catalogue failed:',e?.message||'fetch_error');
+  }
+  if(cache&&Date.now()-cache.at<3600000)return cache.matches;
+  if(Date.now()-snapshotAt<86400000)return snapshot;
+  throw error(503,'catalog_unavailable');
 }
 export async function keeperFixture(id,env){
   if(!matchKey.test(id))throw error(404,'unknown_match');
