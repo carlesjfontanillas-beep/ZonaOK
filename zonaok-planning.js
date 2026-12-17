@@ -495,15 +495,23 @@ function makePlanningImage(plan,privateAddresses,returnCanvas=false){
     const tryLine=line?line+' '+word:word;if(ctx.measureText(tryLine).width>max&&line){lines.push(line);line=word;}else line=tryLine;
     if(ctx.measureText(line).width>max){let part='';for(const c of line){if(part&&ctx.measureText(part+c).width>max){lines.push(part);part=c;}else part+=c;}line=part;}
    }if(line)lines.push(line);return lines.length?lines:[''];};
-   const blocks=[];for(const d of plan.days){
-    const events=d.legs.map((l,i)=>({l,route:wrap(publicRoute(l,i===0),cardW-84,38,true),title:wrap(l.r.title,cardW-84,25,false),venue:wrap(displayVenue(l.to),cardW-84,23,false),origin:privateAddresses&&i===0?wrap('Adreça de sortida: '+(l.from||'Casa'),cardW-84,23,false):[]}));
-    const notices=[...(d.issues||[]),...(d.unknown?['Trajectes pendents: horari provisional.']:[])].flatMap(t=>wrap(t,cardW-84,23,false));
-    const lunch=d.lunch?'Dinar '+hhmm(d.lunch[0])+' – '+hhmm(d.lunch[1]):d.unknown?'Dinar pendent de calcular':'Sense marge de dinar suficient';
-    const ret=wrap(publicRoute(d.returnLeg,false,true),cardW-124,29,true),retAddress=privateAddresses?wrap(d.returnLeg.to||'Retorn a casa',cardW-84,23,false):[];
-    const heading=wrap(dateLabel(d.date)+' · '+state.people[d.p],cardW-84,32,true);
-    const h=27+heading.length*40+12+events.reduce((sum,e)=>sum+15+e.route.length*46+e.title.length*31+e.venue.length*29+e.origin.length*28+105+10,0)+ret.length*36+retAddress.length*28+80+notices.length*31+24;
-    blocks.push({d,events,notices,lunch,ret,retAddress,h,heading});
-   }
+   const inner=cardW-64,returnTimeW=184;
+   const blocks=plan.days.map(d=>{
+    const heading=wrap(dateLabel(d.date),inner,28,true),person=wrap(String(state.people[d.p]||'').toUpperCase(),inner-30,22,true);
+    const events=d.legs.map((l,i)=>{
+     const route=wrap(publicRoute(l,i===0),inner-50,39,true),title=wrap(l.r.title,inner,29,true);
+     const venue=wrap(displayVenue(l.to),inner-34,26,false),travel=wrap(travelLabel(l),inner-34,24,false);
+     const origin=privateAddresses&&i===0?wrap('Adreça de sortida: '+(l.from||'Casa'),inner,24,false):[];
+     return {l,route,title,venue,travel,origin,h:14+route.length*48+title.length*36+venue.length*32+travel.length*31+origin.length*32+116};
+    });
+    const notices=[...(d.issues||[]),...(d.unknown?['Trajectes pendents: horari provisional.']:[])].flatMap(t=>wrap(t,inner-36,24,false));
+    const r=d.returnLeg,retWidth=inner-returnTimeW-82;
+    const ret=wrap(publicRoute(r,false,true),retWidth,28,true),retTravel=wrap(travelLabel(r),retWidth,24,false);
+    const retAddress=privateAddresses?wrap(r.to||'Retorn a casa',retWidth,23,false):[];
+    const returnH=Math.max(121,64+ret.length*34+retTravel.length*30+retAddress.length*29);
+    const h=57+heading.length*35+person.length*30+events.reduce((sum,e)=>sum+e.h,0)+returnH+(notices.length?18+notices.length*31:0);
+    return {d,events,notices,ret,retTravel,retAddress,returnH,h,heading,person};
+   });
    const extra=plan.unassigned.length?52:0,total=150+extra+blocks.reduce((sum,b)=>sum+b.h+22,0)+72;
    if(total>14000)throw Error('Planning massa llarg per a una imatge.');
    canvas.width=width;canvas.height=total;const g=canvas.getContext('2d');
@@ -516,33 +524,63 @@ function makePlanningImage(plan,privateAddresses,returnCanvas=false){
     if(kind==='route'){circle(5,5,3);circle(19,19,3);g.beginPath();g.moveTo(8,5);g.lineTo(17,5);g.quadraticCurveTo(23,5,23,10);g.quadraticCurveTo(23,14,17,14);g.lineTo(7,14);g.quadraticCurveTo(1,14,1,18);g.quadraticCurveTo(1,20,7,20);g.lineTo(15,20);g.stroke();}
     if(kind==='car'){line(3,10,5,5,19,5,21,10,23,12,23,18,1,18,1,12,3,10,21,10);line(4,18,4,21,7,21,7,18);line(17,18,17,21,20,21,20,18);line(5,14,8,14);line(16,14,19,14);}
     if(kind==='home'){line(2,11,12,2,22,11);line(5,10,5,22,19,22,19,10);line(10,22,10,15,14,15,14,22);}
-    if(kind==='meal'){circle(12,12,6);line(2,3,2,11,5,11,5,3);line(3.5,11,3.5,22);line(22,3,19,10,19,13,22,13,22,22);}
+    if(kind==='pin'){circle(12,9,3);g.beginPath();g.moveTo(12,23);g.quadraticCurveTo(4,15,4,9);g.arc(12,9,8,Math.PI,0);g.quadraticCurveTo(20,15,12,23);g.stroke();}
     g.restore();
    }
    g.fillStyle='#061d33';g.fillRect(0,0,width,total);
    text('ZONA',pad,34,41,'#ffffff',true);g.font=font(41,true);text('OK',pad+g.measureText('ZONA').width,34,41,'#fbc252',true);
    text('Planning familiar',pad,93,30,'#d7e9f4',true);rect(width-pad-104,24,104,104,25,'#173b58');pictogram('route',width-pad-82,45,60,'#fbc252');
    const breaks=[];let y=150;if(plan.unassigned.length){text('⚠ '+plan.unassigned.length+' activitat(s) sense assignar',pad,y,24,'#fbc252',true);y+=extra;}
-   const colors=['#73b8ff','#f4a8d1','#fbc252','#70d6b3'];
+   const colors=['#86c7ff','#f4a8d1','#fbc252','#70d6b3'],gold='#fbc252',white='#f3f8ff',muted='#c5d8e8',x=pad+32;
+   const time=(value,left,top,w,accent)=>{
+    const [main,...qualifier]=hhmm(value).split(' ');
+    const centered=(v,top,size,color,bold)=>{g.font=font(size,bold);text(v,left+(w-g.measureText(v).width)/2,top,size,color,bold);};
+    centered(main,top,main==='Pendent'?27:39,accent?gold:white,true);
+    if(qualifier.length)centered(qualifier.join(' '),top+43,17,muted,false);
+   };
    for(const b of blocks){
-    const {d,events,notices,lunch,ret,retAddress}=b,col=colors[d.p%colors.length],x=pad+30,inner=cardW-60;
-    rect(pad,y,cardW,b.h,22,'#102e48');rect(pad,y,9,b.h,4,col);
-    let at=y+27;for(const l of b.heading){text(l,x,at,32,col,true);at+=40;}at+=12;
+    const {d,events,notices,ret,retTravel,retAddress}=b,col=colors[d.p%colors.length];
+    rect(pad,y,cardW,b.h,24,'#102e48');rect(pad,y,8,b.h,4,col);
+    let at=y+19;
+    for(const l of b.heading){text(l,x,at,28,white,true);at+=35;}
+    if(b.person.some(Boolean)){
+     const chipW=Math.max(...b.person.map(l=>{g.font=font(22,true);return g.measureText(l).width;}))+26;
+     rect(x,at,chipW,b.person.length*30,11,'#1c425d');
+     for(const l of b.person){text(l,x+13,at+4,22,col,true);at+=30;}
+    }else at+=b.person.length*30;
+    at+=9;
     for(const e of events){
-     const l=e.l;g.fillStyle='#53738c';g.fillRect(x,at,inner,1);at+=15;
-     for(const line of e.route){text(line,x,at,38,'#fbc252',true);at+=46;}
-     for(const line of e.title){text(line,x,at,25,'#eef7ff');at+=31;}
-     for(const line of e.venue){text(line,x,at,23,'#bcd2e2');at+=29;}
-     for(const line of e.origin){text(line,x,at,23,'#bcd2e2');at+=28;}
-     const cols=[['SORTIDA',hhmm(l.depart)],['CONVOCATÒRIA',hhmm(l.call)],['INICI',hhmm(l.start)],['FINAL EST.',hhmm(l.end)]];
-     cols.forEach(([label,val],i)=>{const xx=x+i*inner/4;text(label,xx,at+6,17,'#bcd2e2',true);text(val,xx,at+29,val.length>8?22:30,'#ffffff',true);});
-     at+=87;pictogram('car',x,at-19,25,'#fbc252');text(travelLabel(l)+' de cotxe',x+35,at-17,21,'#bcd2e2');at+=28;
+     const l=e.l;g.fillStyle='#426580';g.fillRect(x,at,inner,1);at+=14;
+     pictogram('route',x,at+8,33,gold);
+     for(const line of e.route){text(line,x+48,at,39,white,true);at+=48;}
+     for(const line of e.title){text(line,x,at,29,white,true);at+=36;}
+     pictogram('pin',x,at+3,24,col);
+     for(const line of e.venue){text(line,x+34,at,26,muted);at+=32;}
+     pictogram('car',x,at+3,23,col);
+     for(const line of e.travel){text(line,x+34,at,24,muted);at+=31;}
+     for(const line of e.origin){text(line,x,at,24,muted);at+=32;}
+     const cols=[['SORTIDA',l.depart],['CONVOCATÒRIA',l.call],['INICI',l.start],['FINAL EST.',l.end]],gap=10,w=(inner-3*gap)/4;
+     cols.forEach(([label,value],i)=>{
+      const left=x+i*(w+gap),accent=i===0||i===2;
+      rect(left,at+7,w,96,12,accent?'#233e54':'#173950');
+      g.font=font(19,true);text(label,left+(w-g.measureText(label).width)/2,at+18,19,muted,true);
+      time(value,left,at+41,w,accent);
+     });
+     at+=116;
     }
-    pictogram('home',x,at,29,'#fbc252');for(const line of ret){text(line,x+40,at,29,'#fbc252',true);at+=36;}
-    text('RETORN '+hhmm(d.returnLeg.arrival)+' · '+travelLabel(d.returnLeg),x+40,at,24,'#eef7ff',true);at+=35;
-    for(const line of retAddress){text(line,x,at,23,'#bcd2e2');at+=28;}
-    pictogram('meal',x,at,27,d.lunch?'#8ad6b6':'#fbc252');text(lunch,x+40,at,25,d.lunch?'#8ad6b6':'#fbc252',true);at+=36;
-    for(const line of notices){text(line,x,at,23,'#ffcd79');at+=31;}
+    const r=d.returnLeg,arrivalX=x+inner-returnTimeW-8;
+    rect(x,at,inner,b.returnH,14,'#0a253c');
+    rect(arrivalX,at+8,returnTimeW,b.returnH-16,11,'#193d57');
+    const arrivalLabel='ARRIBADA EST.';g.font=font(19,true);
+    text(arrivalLabel,arrivalX+(returnTimeW-g.measureText(arrivalLabel).width)/2,at+21,19,muted,true);
+    time(r.arrival,arrivalX,at+48,returnTimeW,true);
+    pictogram('home',x+14,at+22,28,col);text('RETORN',x+54,at+13,20,col,true);
+    let ry=at+42;
+    for(const line of ret){text(line,x+54,ry,28,white,true);ry+=34;}
+    for(const line of retTravel){text(line,x+54,ry,24,muted);ry+=30;}
+    for(const line of retAddress){text(line,x+54,ry,23,muted);ry+=29;}
+    at+=b.returnH;
+    if(notices.length){at+=12;text('!',x+6,at,24,gold,true);for(const line of notices){text(line,x+36,at,24,gold);at+=31;}}
     y+=b.h+22;breaks.push(y);
    }
    text('Temps estimats · Geoapify / © OpenStreetMap contributors',pad,y+15,18,'#bcd2e2');
