@@ -363,6 +363,7 @@ function openFriendlyDetails(r){
 function drawCard(r,compact=false){
  const shared=r.visibility==='public', card=make('article','match gray zok-friendly-card');card.dataset.friendlyId=r.id;
  card.dataset.zokAgendaTime=r.date+'T'+r.time;
+ card.dataset.zokPlanning=JSON.stringify({id:'friendly:'+r.id,date:r.date,time:r.time,title:r.home.name+' – '+r.away.name,category:r.category,venue:r.venue,duration:r.durationMinutes,kind:'friendly'});
  const fixture=friendlyFixture(r);
  root.ZonaOKApplyFavoriteCardColor?.(card,fixture);
  const top=make('div','match-top'),scope=make('small','zok-friendly-scope',shared?'Públic':'Privat');
@@ -418,6 +419,7 @@ function downloadEntryCalendar(r,kind){
 function drawTraining(r){
  const shared=r.visibility==='public', card=make('article','zok-training-card');
  card.dataset.friendlyId=r.id;card.dataset.zokAgendaTime=r.date+'T'+r.time;
+ card.dataset.zokPlanning=JSON.stringify({id:'training:'+r.id,date:r.date,time:r.time,title:trainingLabel(r.type),category:r.category,venue:r.venue,duration:r.durationMinutes,kind:'training'});
  const top=make('div','zok-training-top'),badge=make('strong','zok-training-badge','Entrenament'),scope=make('small','zok-training-scope',shared?'Públic':'Privat');
  top.append(badge,make('time','',longDate.format(new Date(r.date+'T12:00:00Z'))+' · '+(r.allDay?'Tot el dia':r.time+' h')),scope);
  const edit=button('⋯','zok-training-edit');edit.setAttribute('aria-label','Opcions de l’entrenament: '+trainingLabel(r.type));edit.title='Opcions de l’entrenament';edit.onclick=()=>void eventMenu('training',r);
