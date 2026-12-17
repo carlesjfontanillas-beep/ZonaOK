@@ -571,10 +571,15 @@ body main.app #home-cards > .match .venue {padding-top:4px!important}
 .zok-home-heading #home-favorites-title{margin:0!important;line-height:1.08!important;min-width:0}
 .zok-home-heading .zok-home-heading-side{grid-area:actions!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-end!important;gap:4px!important;margin:0!important;padding:0!important;min-width:0!important}
 .zok-home-heading .zok-home-heading-actions{display:flex!important;align-items:center!important;justify-content:flex-end!important;flex-wrap:nowrap!important;gap:5px!important;margin:0!important}
-.zok-home-heading #zok-planning-open{display:grid!important;place-items:center!important;width:34px!important;height:34px!important;min-height:34px!important;padding:0!important;border-radius:10px!important;flex:none!important;color:#fbc252!important}
-.zok-home-heading #home-count{display:block!important;position:relative!important;width:34px!important;height:34px!important;min-width:34px!important;max-width:34px!important;padding:0!important;margin:0 0 0 auto!important;border:1px solid #fbc252!important;box-sizing:border-box!important;border-radius:50%!important;font-size:0!important;line-height:1!important;flex:none!important}
+.zok-home-heading #zok-planning-open{display:grid!important;place-items:center!important;width:34px!important;height:34px!important;min-height:34px!important;padding:0!important;border-radius:50%!important;flex:none!important;color:#fbc252!important;border:1px solid #fbc252!important;background:#143d5b!important;cursor:pointer!important}
+.zok-home-heading #home-count{display:block!important;position:relative!important;width:34px!important;height:34px!important;min-width:34px!important;max-width:34px!important;padding:0!important;margin:0 0 0 auto!important;border:1px solid #fbc252!important;background:transparent!important;cursor:default!important;box-shadow:none!important;box-sizing:border-box!important;border-radius:50%!important;font-size:0!important;line-height:1!important;flex:none!important}
 .zok-home-heading #home-count::after{content:attr(data-count);position:absolute;inset:0;display:grid;place-items:center;font-size:15px;font-weight:800;line-height:1;color:#fbc252}
 .zok-home-heading #zok-friendly-controls{display:flex!important;align-items:center!important;margin:0!important}
+.zok-home-heading #zok-friendly-controls .zok-friendly-menu>summary{display:grid!important;place-items:center!important;box-sizing:border-box!important;width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;padding:0!important;margin:0!important;border-radius:50%!important;border:1px solid #fbc252!important;line-height:1!important;cursor:pointer!important}
+.zok-home-heading #zok-planning-open svg{width:22px!important;height:22px!important}
+.zok-home-heading #home-count::after{pointer-events:none}
+.zok-home-heading #zok-planning-open:hover,.zok-home-heading #zok-planning-open:focus-visible{background:#21516e!important}
+.zok-home-heading #zok-friendly-controls .zok-friendly-menu>summary:hover,.zok-home-heading #zok-friendly-controls .zok-friendly-menu>summary:focus-visible{filter:brightness(1.13)}
 @media(max-width:350px){.zok-home-heading .section-head .overline{font-size:10px!important;letter-spacing:1px!important}.zok-home-heading .zok-home-heading-actions{gap:3px!important}}
 </style>
 </head>
