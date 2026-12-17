@@ -106,9 +106,9 @@
       "kind": "roster",
       "league": "351",
       "id": "1203",
-      "attempts": 1,
+      "attempts": 2,
       "lastError": "Incomplete or unstable source",
-      "lastAttemptAt": "2026-12-12T07:07:37.819361+00:00"
+      "lastAttemptAt": "2026-12-17T23:08:57.491936+00:00"
     },
     "roster:351:1210": {
       "kind": "roster",
@@ -511,16 +511,17 @@
       "id": "1177:8195",
       "attempts": 1,
       "lastError": "Incomplete or unstable source",
-      "profileReaderRevision": "stats-overlay-v1",
-      "lastAttemptAt": "2026-12-17T23:07:29.146078+00:00"
+      "lastAttemptAt": "2026-12-17T23:07:29.146078+00:00",
+      "profileReaderRevision": "stats-overlay-v1"
     },
     "profile:339:1177:9737": {
       "kind": "profile",
       "league": "339",
       "id": "1177:9737",
-      "attempts": 0,
-      "lastError": "",
-      "profileReaderRevision": "stats-overlay-v1"
+      "attempts": 1,
+      "lastError": "Incomplete or unstable source",
+      "profileReaderRevision": "stats-overlay-v1",
+      "lastAttemptAt": "2026-12-17T23:08:23.289239+00:00"
     },
     "profile:339:1178:223": {
       "kind": "profile",
@@ -1584,16 +1585,17 @@
       "id": "1219:7541",
       "attempts": 1,
       "lastError": "Incomplete or unstable source",
-      "profileReaderRevision": "stats-overlay-v1",
-      "lastAttemptAt": "2026-12-17T23:07:46.078379+00:00"
+      "lastAttemptAt": "2026-12-17T23:07:46.078379+00:00",
+      "profileReaderRevision": "stats-overlay-v1"
     },
     "profile:352:1219:7542": {
       "kind": "profile",
       "league": "352",
       "id": "1219:7542",
-      "attempts": 0,
-      "lastError": "",
-      "profileReaderRevision": "stats-overlay-v1"
+      "attempts": 1,
+      "lastError": "Incomplete or unstable source",
+      "profileReaderRevision": "stats-overlay-v1",
+      "lastAttemptAt": "2026-12-17T23:08:40.213636+00:00"
     },
     "profile:352:1219:7543": {
       "kind": "profile",
@@ -2509,5 +2511,5 @@
     }
   },
   "initialized": true,
-  "lastBlockAt": "2026-12-17T23:06:29.805842+00:00"
+  "lastBlockAt": "2026-12-17T23:08:05.688268+00:00"
 }
