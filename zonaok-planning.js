@@ -110,15 +110,19 @@ function ensure(){
  css.textContent+=".zpl-prefs{display:grid;gap:4px;padding-top:4px}.zpl-prefs h3{margin:5px 0 0;font-size:14px;line-height:1.15}.zpl-prefs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 7px}.zpl-prefs .zpl-field{margin:0;gap:2px;min-width:0;font-size:11px;line-height:1.2}.zpl-dialog .zpl-prefs input:not([type=checkbox]){min-height:32px;height:32px;padding:4px 7px;font-size:16px;border-radius:7px}.zpl-prefs-section-head{display:flex;justify-content:space-between;align-items:baseline;gap:4px}.zpl-prefs-help{font-size:11px;color:#bdd1e1;line-height:1.3;margin:1px 0}.zpl-prefs-help summary{cursor:pointer;color:#bdd1e1;padding:2px 0}.zpl-prefs-help p{font-size:11px;margin:2px 0}.zpl-dialog .zpl-prefs-save{justify-self:start;margin-top:3px;min-height:34px;padding:5px 9px;font-size:13px}";
  css.textContent+=' .zpl-dialog .zpl-share-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;flex-wrap:nowrap}.zpl-dialog .zpl-share-actions>button{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:0;padding:4px 3px;white-space:nowrap;font-size:12px;min-height:34px}.zpl-share-actions svg{flex:0 0 16px;width:16px;height:16px}';
  css.textContent+=' @media(min-width:701px) and (min-height:501px){.zpl-dialog{--zpl-safe-top:max(24px,calc(env(safe-area-inset-top,0px) + 12px));--zpl-safe-bottom:max(24px,env(safe-area-inset-bottom,0px))}}@media(max-height:500px) and (orientation:landscape){.zpl-dialog{--zpl-safe-top:max(18px,calc(env(safe-area-inset-top,0px) + 10px));--zpl-safe-bottom:max(12px,env(safe-area-inset-bottom,0px))}}';
+ css.textContent+=' .zpl-dialog .zpl-share-back{font-size:25px;line-height:1;min-width:34px;padding:3px 7px}.zpl-share-preview{margin-top:8px}.zpl-share-preview summary{cursor:pointer}.zpl-share-preview .zpl-preview{display:block;width:100%;margin-top:8px}.zpl-dialog #zpl-share .zpl-share-actions{margin-top:9px}.zpl-dialog #zpl-share p:empty{display:none}';
  document.head.append(css);
 }
-const foldState=new Map();
+const foldState=new Map();let planScroll=0;
+function openShare(){planScroll=dialog.scrollTop;foldState.delete('share-image');includeHome=false;sharePreview=true;render();dialog.scrollTop=0;}
+function backToPlan(){sharePreview=false;includeHome=false;render();dialog.scrollTop=planScroll;}
 function foldBox(key,label,defaultOpen=false,cls='zpl-box'){const box=el('details',cls);box.open=foldState.has(key)?foldState.get(key):defaultOpen;box.addEventListener('toggle',()=>{if(box.isConnected)foldState.set(key,box.open);});const summary=el('summary','zpl-summary');summary.append(el('strong','',label));box.append(summary);return {box,summary};}
 function open(mode){ensure();foldState.clear();if(!calculating)state=read();items=collect();view=mode;sharePreview=false;includeHome=false;savedNotice='';render();if(!dialog.open)dialog.showModal();}
 function render(){
  if(imageURL){URL.revokeObjectURL(imageURL);imageURL='';}
- dialog.replaceChildren();const head=el('div','zpl-head');const title=el('h2','',view==='prefs'?'Preferències':'Planning familiar');title.id='zpl-title';const titleGroup=el('div','zpl-title-group');titleGroup.append(title,el('span','zpl-beta','En proves'));head.append(titleGroup,btn('✕',()=>dialog.close(),'zpl-close'));dialog.append(head);
+ dialog.replaceChildren();const head=el('div','zpl-head');const title=el('h2','',sharePreview?'Compartir planning':view==='prefs'?'Preferències':'Planning familiar');title.id='zpl-title';const titleGroup=el('div','zpl-title-group');if(sharePreview){const back=btn('←',backToPlan,'zpl-share-back');back.title='Torna al planning';back.setAttribute('aria-label','Torna al planning');titleGroup.append(back,title);}else titleGroup.append(title,el('span','zpl-beta','En proves'));head.append(titleGroup,btn('✕',()=>dialog.close(),'zpl-close'));dialog.append(head);
  if(storageError)dialog.append(paragraph('No s’han pogut desar les dades al dispositiu.','zpl-warning'));
+ if(sharePreview){renderShare(calculate(items,state));return;}
  if(view==='prefs'){renderPrefs();return;}
  renderPlan();
 }
@@ -194,12 +198,15 @@ function renderPlan(){
  const small=el('div','zpl-provider');small.append(info.box);
  const attr=el('p','zpl-muted');const a=el('a','','Geoapify');a.href='https://www.geoapify.com/';a.target='_blank';a.rel='noopener';const osm=el('a','','© OpenStreetMap');osm.href='https://www.openstreetmap.org/copyright';osm.target='_blank';osm.rel='noopener';attr.append(a,' · ',osm);small.append(attr);dialog.append(small);
  if(count){
-  const actions=el('div','zpl-actions');actions.append(btn('Guardar',()=>savePlanning(plan),'zpl-primary'),btn('Compartir planning',()=>{sharePreview=!sharePreview;render();if(sharePreview)dialog.querySelector('#zpl-share')?.scrollIntoView({block:'end'});},'zpl-primary'));dialog.append(actions);
+  const actions=el('div','zpl-actions');actions.append(btn('Guardar',()=>savePlanning(plan),'zpl-primary'),btn('Compartir planning',openShare,'zpl-primary'));dialog.append(actions);
   const snap=state.saved[weekKey()];if(snap){dialog.append(paragraph(savedNotice||'Guardat: '+new Date(snap.at).toLocaleString('ca-ES')),btn('Recupera selecció guardada',restorePlanning));}else if(savedNotice)dialog.append(paragraph(savedNotice,'zpl-warning'));
-  if(sharePreview){
+
+ }
+}
+function renderShare(plan){
    const box=el('div','zpl-box');box.id='zpl-share';const l=el('label','zpl-check');const c=el('input');c.type='checkbox';c.checked=includeHome;c.onchange=()=>{includeHome=c.checked;render();};l.append(c,el('span','','Inclou les adreces privades de casa i retorn'));box.append(l);
    const msg=shareText(plan,includeHome),formatted=shareHTML(plan,includeHome),ta=el('textarea');ta.readOnly=true;ta.value=msg;ta.hidden=true;
-   const pic=el('img','zpl-preview');pic.alt='Planning familiar en format esquemàtic';box.append(pic);
+   const pic=el('img','zpl-preview');pic.alt='Planning familiar en format esquemàtic';const preview=foldBox('share-image','Veure previsualització',false,'zpl-share-preview');preview.box.append(pic);
    const actions=el('div','zpl-actions zpl-share-actions'),status=paragraph('Preparant la foto i el PDF…');
    let file=null,pdfFile=null;
    const shareFile=async(doc,label)=>{if(!doc)return;try{if(navigator.share&&(!navigator.canShare||navigator.canShare({files:[doc]}))){await navigator.share({files:[doc],title:'Planning ZonaOK'});return;}}catch(e){if(e.name==='AbortError')return;}try{downloadImage(doc);status.textContent=label+' desat. Comparteix-lo des de Fitxers.';}catch(_){status.textContent='No s’ha pogut compartir '+label+'.';}};
@@ -211,14 +218,12 @@ function renderPlan(){
      else {await copyFormattedPlanning(msg,formatted);status.textContent='Text amb format copiat.';}
     }catch(e){if(e.name!=='AbortError'){try{await copyFormattedPlanning(msg,formatted);status.textContent='Text amb format copiat.';}catch(_){ta.hidden=false;ta.focus();ta.select();}}}
    });
-   actions.append(shareImage,pdf,shareFormatted);box.append(actions,status,ta);
+   actions.append(shareImage,pdf,shareFormatted);box.append(actions,status,ta,preview.box);
    dialog.append(box);
    Promise.allSettled([
     makePlanningImage(plan,includeHome).then(blob=>{if(!box.isConnected)return;file=new File([blob],'ZonaOK-Planning-'+weekKey()+'.png',{type:'image/png'});imageURL=URL.createObjectURL(blob);pic.src=imageURL;shareImage.disabled=false;}),
     makePlanningPDF(plan,includeHome).then(doc=>{if(!box.isConnected)return;pdfFile=doc;pdf.disabled=false;})
    ]).then(results=>{if(!box.isConnected)return;const errors=results.map((r,i)=>r.status==='rejected'?(i===0?'Foto':'PDF'):'').filter(Boolean);status.textContent=errors.length?'No s’ha pogut preparar: '+errors.join(', ')+'.':'';});
-  }
- }
 }
 function routeHeading(label,from,to,val){const head=el('div','zpl-route-heading');head.append(el('h3','',label),routeField(from,to,val));return head;}
 function routeField(from,to,val){
