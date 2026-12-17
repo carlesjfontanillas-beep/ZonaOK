@@ -18,6 +18,83 @@ const MADRID_HOUR = new Intl.DateTimeFormat("en-GB", {
   hourCycle: "h23",
 });
 
+const PAGES = "https://carlesjfontanillas-beep.github.io/ZonaOK/";
+const AGENDA = [
+  ["HC", "zonaok-agenda-setmanes.json", "matches"],
+  ["HE", "esp/agenda.json", "rows"],
+  ["WS", "ws/agenda.json", "rows"],
+];
+const STOP = /AJORN|APLAZ|SUSP|CANCEL|ANUL|HORARI PENDENT|POSTPON|TIME PENDING/i;
+const FINAL = /\b(FINAL|FINALITZAT|FINALIZADO|ACABAT|ACABADO|FINISHED|FULL TIME)\b/i;
+const WALL = new Intl.DateTimeFormat("sv-SE", {
+  timeZone: "Europe/Madrid", year: "numeric", month: "2-digit", day: "2-digit",
+  hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23",
+});
+function wallTime(now) {
+  return Date.parse(WALL.format(now).replace(" ", "T") + "Z");
+}
+
+function inMatchWindow(doc, sport, field, now) {
+  const local = wallTime(now);
+  if (!Number.isFinite(local)) throw new Error("invalid Madrid time");
+  const civilDay = ms => new Date(ms).toISOString().slice(0, 10);
+  if (!Array.isArray(doc[field]) || !doc[field].length ||
+      (sport === "HC" && (doc.schema !== "zonaok-partits-total-v1" ||
+          typeof doc.coverage?.start !== "string" || typeof doc.coverage?.end !== "string" ||
+          doc.coverage.start > civilDay(local - 864e5) || doc.coverage.end < civilDay(local + 864e5))) ||
+      (sport === "HE" && doc.source !== "RFEP") ||
+      (sport === "WS" && doc.source !== "WSE")) throw new Error("invalid or incomplete " + sport + " agenda");
+  const byDay = new Map();
+  for (const row of doc[field]) {
+    if (!row || typeof row !== "object") throw new Error("invalid agenda row");
+    if (row.scheduleConfirmed === false || row.dateProvisional || row.timeProvisional || STOP.test(row.status || "")) continue;
+    if (sport === "HE" && ["3571", "3572", "3573"].includes(String(row.leagueId))) continue;
+    if (sport === "WS" && (row.federation !== "WS" || row.scheduleConfirmed !== true)) continue;
+    const validTime = /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(row.time || "");
+    const start = sport === "WS" && row.startAt
+      ? wallTime(Date.parse(row.startAt))
+      : validTime && row.time !== "00:00" ? Date.parse(row.iso + "T" + row.time + ":00Z") : NaN;
+    if (!Number.isFinite(start) || Math.abs(start - local) > 2 * 864e5) continue;
+    let end = start + 180 * MINUTE;
+    if (sport !== "WS" && FINAL.test(row.status || "")) {
+      let observed = NaN;
+      for (const field of ["finalDetectedAt", "scoreUpdatedAt", "capturedAt", "lastDirecteAt"]) {
+        const value = Date.parse(row[field] || "");
+        if (!Number.isFinite(value)) continue;
+        const seen = wallTime(value);
+        if (start <= seen && seen <= local && seen - start <= 360 * MINUTE) {
+          observed = seen;
+          break;
+        }
+      }
+      end = Math.max(end, (Number.isFinite(observed) ? observed : start + 105 * MINUTE) + 120 * MINUTE);
+    }
+    if (sport === "WS") {
+      if (start - 60 * MINUTE <= local && local < end) return true;
+    } else {
+      const day = civilDay(start), interval = byDay.get(day) || [start, end];
+      byDay.set(day, [Math.min(interval[0], start), Math.max(interval[1], end)]);
+    }
+  }
+  return [...byDay.values()].some(([start, end]) => start - 60 * MINUTE <= local && local < end);
+}
+
+async function liveWindow(now) {
+  const results = await Promise.allSettled(AGENDA.map(async ([sport, file, field]) => {
+    const response = await fetch(PAGES + file, {
+      redirect: "manual", signal: AbortSignal.timeout(8_000),
+    });
+    if (!response.ok) throw new Error(sport + " agenda HTTP " + response.status);
+    return inMatchWindow(await response.json(), sport, field, now);
+  }));
+  const failed = results.filter(result => result.status === "rejected");
+  if (failed.length) {
+    console.warn("Agenda unavailable; retaining supervisor fallback:", failed.map(result => result.reason.message).join(" | "));
+    return true;
+  }
+  return results.some(result => result.value === true);
+}
+
 async function github(path, token, body) {
   const response = await fetch(REPO + path, {
     method: body ? "POST" : "GET",
@@ -73,9 +150,17 @@ export default {
       throw new Error("Missing ZONAOK_ACTIONS_TOKEN");
     }
     /** @type {Array<[string, Record<string, string>, number]>} */
-    const targets = [[LIVE, { imports_only: "true" }, 7 * MINUTE]];
+    const targets = [];
     const hour = Number(MADRID_HOUR.format(now));
-    if (hour >= 2 && hour < 6) {
+    const night = hour >= 2 && hour < 6;
+    // Keep an hourly safety check for late changes, post-match recovery and other edge cases.
+    const hourly = new Date(event.scheduledTime).getUTCMinutes() < 10;
+    if (night || hourly || await liveWindow(now)) {
+      targets.push([LIVE, { imports_only: "true" }, 7 * MINUTE]);
+    } else {
+      console.log("Outside match and night windows; no GitHub dispatch");
+    }
+    if (night) {
       for (const workflow of NIGHT) {
         targets.push([workflow, {}, 4.5 * MINUTE]);
       }
