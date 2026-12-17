@@ -249,47 +249,48 @@ function publicRoute(l,first=false,returning=false){
 }
 function displayVenue(name){return window.ZonaOKVenueLabel?.(name)||name||'Pavelló pendent';}
 function travelLabel(l){const m=state.routeMeta[routeKey(l.from,l.to)];return l.travel==null?'Trajecte pendent':l.travel+' min'+(Number.isFinite(m?.km)?' · '+m.km.toFixed(1)+' km':'');}
-function shareText(plan,privateAddresses){
- const lines=['🏑 *PLANNING ZONAOK*'];
- if(plan.unassigned.length)lines.push('⚠ '+plan.unassigned.length+' activitat(s) sense assignar');
+function sharePlanningRows(plan,privateAddresses){
+ const rows=[],add=(kind,text,value='')=>rows.push({kind,text,value}),gap=()=>add('gap','');
+ const compactDate=d=>{const x=new Date(d+'T12:00:00Z');return ['Dg.','Dl.','Dt.','Dc.','Dj.','Dv.','Ds.'][x.getUTCDay()]+' '+x.getUTCDate()+'/'+(x.getUTCMonth()+1);};
+ add('heading','🏑 PLANNING ZONAOK');
+ if(plan.unassigned.length)add('warning','⚠ '+plan.unassigned.length+' sense assignar');
  for(const d of plan.days){
-  lines.push('','━━━━━━━━━━━━━━━━━━','📅 *'+dateLabel(d.date).toLocaleUpperCase('ca')+' · '+state.people[d.p]+'*');
+  gap();add('day','📅 '+compactDate(d.date)+' · '+state.people[d.p]);
   for(let i=0;i<d.legs.length;i++){
-   const l=d.legs[i];lines.push('','🚗 *'+publicRoute(l,i===0)+'*','_'+l.r.title+'_','📍 '+displayVenue(l.to),'🏠 Sortida *'+hhmm(l.depart)+'*  ·  ⏱ '+travelLabel(l),'🏑 Convocatòria *'+hhmm(l.call)+'*  ·  Partit *'+hhmm(l.start)+'*','🏁 Final estimat *'+hhmm(l.end)+'*');
-   if(privateAddresses&&i===0&&l.from)lines.push('Adreça de sortida: '+l.from);
-   if(l.from&&l.to&&(i>0||privateAddresses)&&norm(l.from)!==norm(l.to))lines.push(mapURL(l.from,l.to));
+   const l=d.legs[i];gap();add('route','🚗 '+publicRoute(l,i===0));add('muted',travelLabel(l));
+   add('match',l.r.title);add('muted','📍 '+displayVenue(l.to));
+   if(privateAddresses&&i===0&&l.from)add('muted','Sortida des de: '+l.from);
+   add('time','Sortida',hhmm(l.depart));add('time','Convocatòria',hhmm(l.call));add('time',l.r.kind==='training'?'Entrenament':'Partit',hhmm(l.start));add('time','Final est.',hhmm(l.end));
   }
-  const ret=d.returnLeg;lines.push('','🏠 *Retorn: '+publicRoute(ret,false,true)+'*','Sortida '+hhmm(ret.depart)+' · Arribada *'+hhmm(ret.arrival)+'* · '+travelLabel(ret));
-  if(privateAddresses&&ret.to)lines.push('Adreça d’arribada: '+ret.to);
-  if(privateAddresses&&ret.from&&ret.to&&norm(ret.from)!==norm(ret.to))lines.push(mapURL(ret.from,ret.to));
-  if(d.lunch)lines.push('🍽 *Dinar: '+hhmm(d.lunch[0])+'–'+hhmm(d.lunch[1])+'*');
-  else lines.push('⚠ *Dinar: '+(d.unknown?'trajectes pendents':'sense marge suficient')+'*');
-  d.issues.forEach(i=>lines.push('⚠ '+i));if(d.unknown)lines.push('⚠ Horari parcial: falta durada de trajecte.');
+  const r=d.returnLeg;gap();add('route','🏠 Retorn a '+townLabel(r.to,true));add('muted',travelLabel(r));
+  if(privateAddresses&&r.to)add('muted','Adreça: '+r.to);
+  add('time','Sortida',hhmm(r.depart));add('time','Arribada',hhmm(r.arrival));
+  if(d.lunch)add('lunch','🍽 Dinar',hhmm(d.lunch[0])+'–'+hhmm(d.lunch[1]));
+  else add('warning','⚠ Dinar: '+(d.unknown?'pendent':'sense marge'));
+  for(const issue of d.issues)add('warning','⚠ '+issue);
+  if(d.unknown)add('warning','⚠ Trajectes pendents');
  }
- return lines.join('\n');
+ return rows;
+}
+function shareText(plan,privateAddresses){
+ return sharePlanningRows(plan,privateAddresses).map(({kind,text,value})=>{
+  if(kind==='gap')return '';
+  if(kind==='time'||kind==='lunch')return text+' *'+value+'*';
+  if(['heading','day','route','warning'].includes(kind))return '*'+text+'*';
+  if(kind==='match')return '_'+text+'_';
+  return text;
+ }).join('\n');
 }
 function shareHTML(plan,privateAddresses){
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const bold=v=>'<strong>'+esc(v)+'</strong>';
- const heading=(v,color='#19537a')=>'<p style="font-size:19px;color:'+color+';margin:12px 0 4px"><strong><u>'+esc(v)+'</u></strong></p>';
- const p=v=>'<p style="margin:3px 0">'+v+'</p>';
- const link=(a,b)=>'<a href="'+esc(mapURL(a,b))+'">Obrir ruta al mapa</a>';
- let html='<div style="font-family:Arial,sans-serif;font-size:14px;color:#16334c"><h1 style="font-size:24px;color:#16334c">🏑 Planning <span style="color:#c68a18">ZonaOK</span></h1>';
- if(plan.unassigned.length)html+=p('⚠ '+esc(plan.unassigned.length+' activitat(s) sense assignar'));
- for(const d of plan.days){
-  html+='<hr>'+heading('📅 '+dateLabel(d.date)+' · '+state.people[d.p]);
-  d.legs.forEach((l,i)=>{
-   html+=heading('🚗 '+publicRoute(l,i===0),'#865900')+p('<em>'+esc(l.r.title)+'</em>')+p('<span style="color:#627489">📍 '+esc(displayVenue(l.to))+'</span>')+p('Sortida '+bold(hhmm(l.depart))+' · '+esc(travelLabel(l)))+p('Convocatòria '+bold(hhmm(l.call))+' · Partit '+bold(hhmm(l.start))+' · Final '+bold(hhmm(l.end)));
-   if(privateAddresses&&i===0&&l.from)html+=p(esc('Adreça de sortida: '+l.from));
-   if(l.from&&l.to&&(i>0||privateAddresses)&&norm(l.from)!==norm(l.to))html+=p(link(l.from,l.to));
-  });
-  const r=d.returnLeg;html+=heading('🏠 Retorn: '+publicRoute(r,false,true),'#19537a')+p('Sortida '+bold(hhmm(r.depart))+' · Arribada '+bold(hhmm(r.arrival))+' · '+esc(travelLabel(r)));
-  if(privateAddresses&&r.to)html+=p(esc('Adreça d’arribada: '+r.to));
-  if(privateAddresses&&r.from&&r.to&&norm(r.from)!==norm(r.to))html+=p(link(r.from,r.to));
-  html+=p('<strong style="color:'+(d.lunch?'#147348':'#a66b08')+'">🍽 '+esc(d.lunch?'Dinar '+hhmm(d.lunch[0])+'–'+hhmm(d.lunch[1]):'Dinar: '+(d.unknown?'trajectes pendents':'sense marge suficient'))+'</strong>');
-  for(const issue of d.issues)html+=p('⚠ '+esc(issue));if(d.unknown)html+=p('⚠ Horari parcial: falta durada de trajecte.');
- }
- return html+'</div>';
+ const colors={heading:'#16334c',day:'#19537a',route:'#865900',warning:'#a66b08',lunch:'#147348',muted:'#627489'};
+ return '<div style="font-family:Arial,sans-serif;font-size:14px;color:#16334c">'+sharePlanningRows(plan,privateAddresses).map(({kind,text,value})=>{
+  if(kind==='gap')return '<p style="margin:5px 0">&nbsp;</p>';
+  const content=esc(text),time=value?' <strong>'+esc(value)+'</strong>':'';
+  const inner=['heading','day','route','warning'].includes(kind)?'<strong>'+content+'</strong>':kind==='match'?'<em>'+content+'</em>':content+time;
+  const size=kind==='heading'?'20px':kind==='day'||kind==='route'?'16px':'14px';
+  return '<p style="margin:2px 0;font-size:'+size+';color:'+(colors[kind]||'#16334c')+'">'+inner+'</p>';
+ }).join('')+'</div>';
 }
 async function copyFormattedPlanning(msg,html){
  if(navigator.clipboard?.write&&typeof ClipboardItem!=='undefined'){
