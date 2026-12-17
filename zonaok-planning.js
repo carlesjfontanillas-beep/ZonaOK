@@ -145,7 +145,7 @@ function renderPlan(){
  if(plan.unassigned.length)dialog.append(paragraph(plan.unassigned.length+' activitat(s) encara sense persona assignada.','zpl-warning'));
  if(!state.origin)dialog.append(paragraph('Indica el punt de sortida a Preferències per calcular el primer trajecte.','zpl-warning'));
  const calc=btn(calculating?'Calculant…':'Calcular trajectes',()=>void calculateRoutes(),'zpl-primary');calc.disabled=calculating;dialog.append(calc);
- dialog.append(paragraph('Temps estimats per carretera, sense trànsit en directe. Les ubicacions s’envien a Geoapify només en calcular; les preferències i el planning es desen al dispositiu.'));
+ dialog.append(paragraph('Temps estimats per carretera, sense trànsit en directe. En calcular, s’envien les ubicacions a Geoapify (no els noms de les persones ni els horaris). Preferències i planning privats al dispositiu.'));
  const status=paragraph(calcStatus,calcStatus?'zpl-warning':'zpl-muted');status.id='zpl-calc-status';dialog.append(status);
  if(geoOptions.size)renderGeoOptions(plan);
  const attr=el('p','zpl-muted');const a=el('a','','Geoapify');a.href='https://www.geoapify.com/';a.target='_blank';a.rel='noopener';const osm=el('a','','© OpenStreetMap contributors');osm.href='https://www.openstreetmap.org/copyright';osm.target='_blank';osm.rel='noopener';attr.append('Rutes: ',a,' · ',osm);dialog.append(attr);
@@ -234,7 +234,7 @@ function setGeo(name,value){
 }
 function renderGeoOptions(plan){
  const needed=new Set([...pairsFor(plan).values()].flat().map(norm));
- const entries=[...geoOptions.entries()].filter(([k])=>needed.has(k));
+ const entries=[...geoOptions.entries()].filter(([k])=>needed.has(k)&&!coordsOK(state.geo[k]));
  if(!entries.length)return;
  const box=el('section','zpl-box');box.append(el('strong','','Comprova les ubicacions'),paragraph('Tria una ubicació si el cercador no la pot identificar amb prou confiança. No cal introduir els minuts.'));
  for(const [k,{name,candidates}] of entries){
@@ -244,7 +244,7 @@ function renderGeoOptions(plan){
   candidates.forEach((c,i)=>{const o=el('option','',c.label);o.value=String(i);select.append(o);});
   const current=state.geo[k];const idx=candidates.findIndex(c=>current&&c.lat===current.lat&&c.lon===current.lon);
   select.value=idx>=0?String(idx):'';select.disabled=calculating;
-  select.onchange=()=>{if(select.value!=='')setGeo(name,candidates[Number(select.value)]);sharePreview=false;render();};
+  select.onchange=()=>{if(select.value!=='')setGeo(name,{...candidates[Number(select.value)],manual:true});sharePreview=false;render();};
   fieldset.append(select);box.append(fieldset);
   {
    const f=field('Cerca més concreta (població i carrer)','text',state.geoOverride[k]||name,v=>{state.geoOverride[k]=clean(v);delete state.geo[k];for(const key of Object.keys(state.routeMeta)){try{if(JSON.parse(key).includes(k)){delete state.routes[key];delete state.routeMeta[key];}}catch(_){}}save();});
@@ -260,17 +260,92 @@ async function callGeo(path,params,key){
  if(!response.ok){if(response.status===401||response.status===403)throw Error('Clau Geoapify no vàlida o origen no autoritzat.');if(response.status===429)throw Error('Límit de consultes assolit. Torna-ho a provar més tard.');throw Error('El servei de rutes no ha pogut respondre ('+response.status+').');}
  return await response.json();}finally{clearTimeout(timer);}
 }
-async function lookupGeo(name,key){
- const k=norm(name);if(coordsOK(state.geo[k])){const cached=state.geo[k];if(!geoOptions.has(k))geoOptions.set(k,{name,candidates:[cached]});return cached;}
- const response=await callGeo('geocode/search',{text:state.geoOverride[k]||name,format:'json',limit:5,lang:'ca'},key);
- const candidates=(response.results||[]).map(r=>({lat:r.lat==null?NaN:Number(r.lat),lon:r.lon==null?NaN:Number(r.lon),label:clean(r.formatted||r.name||name),confidence:Number(r.rank?.confidence),kind:clean(r.result_type)})).filter(coordsOK);
- geoOptions.set(k,{name,candidates});
- // Auto-accept only precise high-confidence geocodes. Otherwise the user confirms a candidate.
- const first=candidates[0];
- const second=candidates[1],venueName=/pavell|poliesport|pista|arena|pabell|stadium|hall|palau/i.test(state.geoOverride[k]||name);const broad=['country','state','county','city','postcode','district','suburb'];
- if(first&&first.confidence>=0.95&&!['country','state','county'].includes(first.kind)&&(!venueName||!broad.includes(first.kind))&&(!second||first.confidence-second.confidence>=0.05||Math.hypot(first.lat-second.lat,first.lon-second.lon)<0.002)){
-  setGeo(name,first);return first;
+// Public sports venue catalogue; never stores home addresses or family data.
+const venueFold=v=>norm(v).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\bst\.?\b/g,'sant').replace(/\bsta\.?\b/g,'santa').replace(/\bmpal\b/g,'municipal').replace(/\bpabell[oó]n\b/g,'pavello').replace(/\bpolideportivo\b/g,'poliesportiu').replace(/[^a-z0-9]+/g,' ').trim();
+const genericVenueWords=new Set('pavello pavelo pabelo poliesportiu poliesportiva esportiu esportiva esports esport sport municipal complex centre centro deportivo deportiva pista pistes camp zona ze de del dels d la les el els l i y en a hoquei hockey patins club cp ch ce c p pav cem'.split(' '));
+const venueTokens=v=>venueFold(v).split(' ').filter(x=>x&&!genericVenueWords.has(x));
+const isVenue=v=>/pavell?|pabel|poliesport|polideport|pista|arena|stadium|hall|palau|esportiu|deportivo|patinatge|patinaje/i.test(v);
+const venueAliases=[
+ [['POLIESPORTIU MUNICIPAL DE CALAFELL','PAVELLÓ MUNICIPAL JOAN ORTOLL'],41.194059,1.570363,'Pavelló Municipal Joan Ortoll, Calafell'],
+ [['PAVELLÓ MUNICIPAL CAPELLADES','PAVELLÓ POLIESPORTIU DE CAPELLADES'],41.527294,1.684324,'Pavelló Poliesportiu, Capellades'],
+ [['PAVELLO RIUDEBITLLES','PAVELLÓ MUNICIPAL RIUDEBITLLES'],41.449016,1.699663,'Pavelló Municipal, Sant Pere de Riudebitlles'],
+ [['PAVELLÓ CAN BADELL','POLIESPORTIU MUNICIPAL BIGUES I RIELLS'],41.675334,2.211774,'Pavelló Municipal Can Badell, Bigues i Riells del Fai']
+];
+let cataloguePromise,agendaAliases={};
+async function getVenueCatalogue(){
+ if(!cataloguePromise)cataloguePromise=fetch('zonaok-planning-venues.json?v=20261217-hc2',{credentials:'same-origin'}).then(r=>{if(!r.ok)throw Error('catalogue');return r.json();}).then(r=>{agendaAliases=Object.fromEntries(Object.entries(r.agendaAliases||{}).map(([k,v])=>[venueFold(k),v]));return Array.isArray(r.venues)?r.venues:[];}).catch(()=>{cataloguePromise=null;return [];});
+ return cataloguePromise;
+}
+function venueCatalogueMatches(name,rows){
+ const n=venueFold(name),tokens=venueTokens(name);
+ const known=venueAliases.find(a=>a[0].some(alias=>venueFold(alias)===n));
+ if(known)return [{lat:known[1],lon:known[2],label:known[3],source:'catalogue',kind:'venue',confidence:1,score:100}];
+ const alias=agendaAliases[n];if(alias&&coordsOK({lat:alias[0],lon:alias[1]}))return [{lat:alias[0],lon:alias[1],label:alias[2],source:'catalogue',kind:'venue',confidence:1,score:100}];
+ if(!tokens.length)return [];
+ const type=/pista/i.test(n)?'Pista':/pavello|poliesportiu|palau/.test(n)?'Pavelló':'';
+ const result=[];
+ for(const a of rows){
+  const [label,town,address,lat,lon,kind,hockey]=a;
+  if(!coordsOK({lat,lon}))continue;
+  const named=venueTokens(label),townTokens=venueTokens(town),all=new Set([...named,...townTokens]);
+  if(!tokens.every(t=>all.has(t)))continue;
+  const distinctive=tokens.filter(t=>named.includes(t)&&!townTokens.includes(t));
+  const exact=venueFold(label)===n;
+  // Pure locality names never resolve to a venue automatically unless a suitable hockey facility is identified.
+  if(type&&type!==kind&&!hockey&&!exact)continue;
+  const score=(exact&&distinctive.length?12:0)+distinctive.length*5+(type===kind?2:0)+(hockey?3:0)+(tokens.every(t=>townTokens.includes(t))?1:0);
+  result.push({lat,lon,label:label+' · '+town+(address?' · '+address:''),source:'catalogue',kind:'venue',confidence:1,score,distinctive:distinctive.length,hockey:!!hockey,exact});
  }
+ result.sort((a,b)=>b.score-a.score);
+ return result.filter((c,i)=>!result.slice(0,i).some(p=>Math.hypot(c.lat-p.lat,c.lon-p.lon)<0.0015)).slice(0,8);
+}
+function chooseCatalogue(c){
+ const a=c[0],b=c[1];
+ if(!a)return null;
+ // A municipality alone can have multiple venues; don't silently pick one.
+ if(a.score===100)return a;
+ if(!a.hockey&&(!a.distinctive||(!a.exact&&a.distinctive<2)))return null;
+ if(!b||a.score-b.score>=5)return a;
+ return null;
+}
+function candidateFrom(r,name){
+ return {lat:r.lat==null?NaN:Number(r.lat),lon:r.lon==null?NaN:Number(r.lon),label:clean(r.formatted||r.name||name),confidence:Number(r.rank?.confidence),kind:clean(r.result_type),source:'geoapify',matchName:clean(r.name||r.formatted||'')};
+}
+function chooseGeocode(candidates,query,venue){
+ const broad=['country','state','county','city','postcode','district','suburb','locality'];
+ const tokens=venueTokens(query);
+ const ranked=candidates.filter(c=>!['country','state','county'].includes(c.kind)&&(!venue||!broad.includes(c.kind))).map(c=>{
+  const labelTokens=new Set(venueTokens(c.label+' '+c.matchName));
+  const match=tokens.length>0&&tokens.every(t=>labelTokens.has(t));
+  return {...c,match,score:(Number.isFinite(c.confidence)?c.confidence:0)+(match?0.35:0)};
+ }).sort((a,b)=>b.score-a.score);
+ const first=ranked[0],second=ranked.find(c=>first&&Math.hypot(first.lat-c.lat,first.lon-c.lon)>=0.002);
+ if(first&&((first.confidence>=0.95)||first.match&&first.confidence>=0.65)&&(!second||first.score-second.score>=0.08))return first;
+ return null;
+}
+async function lookupGeo(name,key,venueNames=new Set()){
+ const k=norm(name),override=state.geoOverride[k],cached=state.geo[k],venue=venueNames.has(k)||isVenue(name);
+ if(coordsOK(cached)&&cached.manual)return cached;
+ if(venue&&!override){
+  const catalogue=venueCatalogueMatches(name,await getVenueCatalogue()),selected=chooseCatalogue(catalogue);
+  if(selected){if(!coordsOK(cached)||cached.lat!==selected.lat||cached.lon!==selected.lon)setGeo(name,selected);return selected;}
+  if(catalogue.length)geoOptions.set(k,{name,candidates:catalogue});
+ }
+ if(coordsOK(cached))return cached;
+ const query=override||name;
+ const shown=window.ZonaOKVenueLabel?.(query)||query;
+ const expanded=shown.replace(/\bST\.?\s+/gi,'Sant ').replace(/\bSTA\.?\s+/gi,'Santa ').replace(/\bMPAL\.?\b/gi,'Municipal');
+ const spanish=expanded.replace(/pavell[oó]/gi,'Pabellón').replace(/poliesportiu/gi,'Polideportivo');
+ const variants=[...new Set([query,expanded,spanish].map(clean).filter(Boolean))].filter((v,i,a)=>a.findIndex(x=>norm(x)===norm(v))===i);
+ let found=geoOptions.get(k)?.candidates||[];
+ for(const variant of variants){
+  const response=await callGeo('geocode/search',{text:variant,format:'json',limit:8,lang:'ca'},key);
+  const candidates=(response.results||[]).map(r=>candidateFrom(r,name)).filter(coordsOK);
+  for(const c of candidates)if(!found.some(a=>Math.hypot(a.lat-c.lat,a.lon-c.lon)<0.0005))found.push(c);
+  const chosen=chooseGeocode(candidates,query,venue);
+  if(chosen){setGeo(name,chosen);return chosen;}
+ }
+ geoOptions.set(k,{name,candidates:found});
  return null;
 }
 async function calculateRoutes(){
@@ -278,14 +353,13 @@ async function calculateRoutes(){
  const key=effectiveGeoKey();if(!key){view='prefs';render();return;}
  const plan=calculate(items,state),pairs=pairsFor(plan);
  if(!pairs.size){calcMessage('Assigna els partits i indica el punt de sortida i els pavellons.');return;}
- if(!window.confirm('Calcular els trajectes amb Geoapify? S’enviaran les ubicacions necessàries al proveïdor extern, que registra peticions tècniques. Els noms de les persones i els horaris dels partits no s’hi envien.'))return;
  calculating=true;sharePreview=false;calcStatus='Preparant ubicacions…';render();
  const failed=[],locations=new Map();
  try{
-  let done=0;const unique=new Map([...pairs.values()].flat().map(n=>[norm(n),n]));
+  let done=0;const venueNames=new Set(items.map(r=>norm(r.venue)));const unique=new Map([...pairs.values()].flat().map(n=>[norm(n),n]));
   for(const [k,name] of unique){
    calcMessage('Buscant ubicacions '+(++done)+' / '+unique.size+'…');
-   locations.set(k,await lookupGeo(name,key));
+   try{locations.set(k,await lookupGeo(name,key,venueNames));}catch(e){if(/Clau|Límit/.test(e.message))throw e;locations.set(k,null);geoOptions.set(k,{name,candidates:geoOptions.get(k)?.candidates||[]});failed.push('cerca no disponible');}
   }
   let n=0,ok=0;
   for(const [rk,[from,to]] of pairs){
@@ -299,7 +373,7 @@ async function calculateRoutes(){
     state.routes[rk]=Math.ceil(p.time/60);state.routeMeta[rk]={km:p.distance/1000,at:new Date().toISOString(),provider:'Geoapify'};save();ok++;
    }catch(e){failed.push(e.message||'Trajecte no disponible');if(/Clau|Límit/.test(e.message))throw e;}
   }
-  calcStatus=ok+' de '+pairs.size+' trajectes calculats.'+(failed.length?' Revisa les ubicacions pendents o torna a calcular.':'');
+  const pending=[...locations].filter(([k,v])=>!v).length;calcStatus=ok+' de '+pairs.size+' trajectes calculats.'+(pending?' '+pending+' ubicació(ns) pendent(s) de confirmar.':'')+(failed.some(x=>x!=='ubicació pendent')?' Alguns càlculs no han respost; pots tornar-ho a provar.':'');
  }catch(e){calcStatus=e.name==='AbortError'?'Temps d’espera esgotat. Torna-ho a provar.':e.message||'No s’ha pogut contactar amb Geoapify.';}
  finally{calculating=false;save();if(dialog?.open)render();}
 }
@@ -329,9 +403,19 @@ function makePlanningImage(plan,privateAddresses){
    canvas.width=width;canvas.height=total;const g=canvas.getContext('2d');
    const rect=(x,y,w,h,r,color)=>{g.fillStyle=color;g.beginPath();if(g.roundRect)g.roundRect(x,y,w,h,r);else g.rect(x,y,w,h);g.fill();};
    const text=(v,x,y,size,color,bold=false)=>{g.font=font(size,bold);g.fillStyle=color;g.textBaseline='top';g.fillText(String(v),x,y);};
+   function pictogram(kind,x,y,size,color){
+    g.save();g.translate(x,y);g.scale(size/24,size/24);g.strokeStyle=color;g.fillStyle=color;g.lineWidth=1.8;g.lineCap='round';g.lineJoin='round';
+    const line=(...p)=>{g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.stroke();};
+    const circle=(a,b,r)=>{g.beginPath();g.arc(a,b,r,0,Math.PI*2);g.stroke();};
+    if(kind==='route'){circle(5,5,3);circle(19,19,3);g.beginPath();g.moveTo(8,5);g.lineTo(17,5);g.quadraticCurveTo(23,5,23,10);g.quadraticCurveTo(23,14,17,14);g.lineTo(7,14);g.quadraticCurveTo(1,14,1,18);g.quadraticCurveTo(1,20,7,20);g.lineTo(15,20);g.stroke();}
+    if(kind==='car'){line(3,10,5,5,19,5,21,10,23,12,23,18,1,18,1,12,3,10,21,10);line(4,18,4,21,7,21,7,18);line(17,18,17,21,20,21,20,18);line(5,14,8,14);line(16,14,19,14);}
+    if(kind==='home'){line(2,11,12,2,22,11);line(5,10,5,22,19,22,19,10);line(10,22,10,15,14,15,14,22);}
+    if(kind==='meal'){circle(12,12,6);line(2,3,2,11,5,11,5,3);line(3.5,11,3.5,22);line(22,3,19,10,19,13,22,13,22,22);}
+    g.restore();
+   }
    g.fillStyle='#061d33';g.fillRect(0,0,width,total);
    text('ZONA',pad,34,41,'#ffffff',true);g.font=font(41,true);text('OK',pad+g.measureText('ZONA').width,34,41,'#fbc252',true);
-   text('Planning familiar',pad,93,30,'#d7e9f4',true);
+   text('Planning familiar',pad,93,30,'#d7e9f4',true);rect(width-pad-104,24,104,104,25,'#173b58');pictogram('route',width-pad-82,45,60,'#fbc252');
    let y=150;if(plan.unassigned.length){text('⚠ '+plan.unassigned.length+' activitat(s) sense assignar',pad,y,24,'#fbc252',true);y+=extra;}
    const colors=['#73b8ff','#f4a8d1','#fbc252','#70d6b3'];
    for(const b of blocks){
@@ -345,11 +429,11 @@ function makePlanningImage(plan,privateAddresses){
      for(const line of e.origin){text(line,x,at,23,'#bcd2e2');at+=28;}
      const cols=[['SORTIDA',hhmm(l.depart)],['CONVOCATÒRIA',hhmm(l.call)],['INICI',hhmm(l.start)],['FINAL EST.',hhmm(l.end)]];
      cols.forEach(([label,val],i)=>{const xx=x+i*inner/4;text(label,xx,at+6,17,'#bcd2e2',true);text(val,xx,at+29,val.length>8?22:30,'#ffffff',true);});
-     at+=87;text(l.travel==null?'Trajecte pendent':l.travel+' min de cotxe',x,at-17,21,'#bcd2e2');at+=18;
+     at+=87;pictogram('car',x,at-19,25,'#fbc252');text(l.travel==null?'Trajecte pendent':l.travel+' min de cotxe',x+35,at-17,21,'#bcd2e2');at+=18;
     }
-    text('RETORN  '+hhmm(d.returnLeg.arrival),x,at,29,'#eef7ff',true);at+=37;
+    pictogram('home',x,at,29,'#fbc252');text('RETORN  '+hhmm(d.returnLeg.arrival),x+40,at,29,'#eef7ff',true);at+=37;
     for(const line of ret){text(line,x,at,23,'#bcd2e2');at+=28;}
-    text(lunch,x,at,25,d.lunch?'#8ad6b6':'#fbc252',true);at+=36;
+    pictogram('meal',x,at,27,d.lunch?'#8ad6b6':'#fbc252');text(lunch,x+40,at,25,d.lunch?'#8ad6b6':'#fbc252',true);at+=36;
     for(const line of notices){text(line,x,at,23,'#ffcd79');at+=31;}
     y+=b.h+22;
    }
