@@ -13,6 +13,8 @@ function read(){
  call:limit(x.call,0,180,75),duration:limit(x.duration,30,240,120),margin:limit(x.margin,0,60,10),lunch:limit(x.lunch,15,180,60),assign:object(x.assign),routes:object(x.routes),routeMeta:object(x.routeMeta),geo:object(x.geo),geoOverride:object(x.geoOverride),saved:object(x.saved),geoKey:clean(x.geoKey)};
  }catch(_){return {...defaults,people:[...defaults.people,'',''],assign:{},routes:{},routeMeta:{},geo:{},geoOverride:{},saved:{},geoKey:''};}
 }
+function sharedGeoKey(){return clean(window.ZonaOKPlanningConfig?.geoapifyKey);}
+function effectiveGeoKey(){return sharedGeoKey()||state.geoKey;}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));storageError=false;}catch(_){storageError=true;}}
 const norm=v=>clean(v).toLocaleLowerCase('ca').replace(/\s+/g,' ');
 const routeKey=(a,b)=>JSON.stringify([norm(a),norm(b)]);
@@ -105,8 +107,12 @@ function renderPrefs(){
  for(let i=0;i<4;i++)dialog.append(field('Nom '+(i+1)+(i>=2?' (opcional)':''),'text',state.people[i],v=>{state.people[i]=clean(v)||(i===0?'Pare':i===1?'Mare':'');save();}));
  dialog.append(el('h3','','Desplaçaments'),field('Punt de sortida de casa','text',state.origin,v=>{state.origin=clean(v);save();}),field('Punt d’arribada (si és diferent)','text',state.destination,v=>{state.destination=clean(v);save();}));
  dialog.append(el('h3','','Càlcul automàtic de rutes'));
+ if(sharedGeoKey()){
+  dialog.append(paragraph('✓ Càlcul de rutes de ZonaOK disponible. No necessites una clau pròpia.'));
+ }else{
  const keyField=field('Clau Geoapify (gratuïta)','password',state.geoKey,v=>{state.geoKey=clean(v);save();});keyField.querySelector('input').autocomplete='off';dialog.append(keyField);
  const signup=el('a','zpl-map','Obtén una clau gratuïta ↗');signup.href='https://myprojects.geoapify.com/';signup.target='_blank';signup.rel='noopener noreferrer';dialog.append(signup,paragraph('Configura-la una vegada al dispositiu. Limita la clau a l’origen d’aquesta web a MyProjects. No es desa a GitHub. Pots utilitzar una plaça o el centre del poble en comptes de la teva adreça.'));
+ }
  const grid=el('div','zpl-grid');
  for(const [label,k,min,max,base] of [['Convocatòria (min)','call',0,180,75],['Durada partit (min)','duration',30,240,120],['Marge trajecte (min)','margin',0,60,10],['Temps per dinar (min)','lunch',15,180,60]])grid.append(field(label,'number',state[k],v=>{state[k]=limit(v,min,max,base);save();},min,max));
  dialog.append(grid,paragraph('El punt d’arribada buit equival al de sortida. Els entrenaments comencen a l’hora indicada, sense convocatòria addicional.'),btn('Desa i obre Planning',()=>{save();items=collect();view='plan';render();},'zpl-primary'));
@@ -269,12 +275,12 @@ async function lookupGeo(name,key){
 }
 async function calculateRoutes(){
  if(calculating)return;
- if(!state.geoKey){view='prefs';render();return;}
+ const key=effectiveGeoKey();if(!key){view='prefs';render();return;}
  const plan=calculate(items,state),pairs=pairsFor(plan);
  if(!pairs.size){calcMessage('Assigna els partits i indica el punt de sortida i els pavellons.');return;}
  if(!window.confirm('Calcular els trajectes amb Geoapify? S’enviaran les ubicacions necessàries al proveïdor extern, que registra peticions tècniques. Els noms de les persones i els horaris dels partits no s’hi envien.'))return;
  calculating=true;sharePreview=false;calcStatus='Preparant ubicacions…';render();
- const key=state.geoKey,failed=[],locations=new Map();
+ const failed=[],locations=new Map();
  try{
   let done=0;const unique=new Map([...pairs.values()].flat().map(n=>[norm(n),n]));
   for(const [k,name] of unique){
