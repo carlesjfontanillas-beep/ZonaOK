@@ -207,7 +207,7 @@ function renderPlan(){
 function renderShare(plan){
    const box=el('div','zpl-box');box.id='zpl-share';const l=el('label','zpl-check');const c=el('input');c.type='checkbox';c.checked=includeHome;c.onchange=()=>{includeHome=c.checked;render();};l.append(c,el('span','','Inclou les adreces privades de casa i retorn'));box.append(l);
    const msg=shareText(plan,includeHome),formatted=shareHTML(plan,includeHome),ta=el('textarea');ta.readOnly=true;ta.value=msg;ta.hidden=true;
-   const pic=el('img','zpl-preview');pic.alt='Planning familiar en format esquemàtic';const preview=foldBox('share-image','Veure previsualització',false,'zpl-share-preview'),figure=el('div','zpl-share-map-layer');figure.append(pic);preview.box.append(figure);
+   const pic=el('img','zpl-preview');pic.alt='Planning familiar en format esquemàtic';const preview=foldBox('share-image','Veure previsualització',true,'zpl-share-preview'),figure=el('div','zpl-share-map-layer');figure.append(pic);preview.box.append(figure);
    const actions=el('div','zpl-actions zpl-share-actions'),status=paragraph('Preparant la foto i el PDF…');
    let file=null,pdfFile=null;
    const shareFile=async(doc,label)=>{if(!doc)return;try{if(navigator.share&&(!navigator.canShare||navigator.canShare({files:[doc]}))){await navigator.share({files:[doc],title:'Planning ZonaOK'});return;}}catch(e){if(e.name==='AbortError')return;}try{downloadImage(doc);status.textContent=label+' desat. Comparteix-lo des de Fitxers.';}catch(_){status.textContent='No s’ha pogut compartir '+label+'.';}};
