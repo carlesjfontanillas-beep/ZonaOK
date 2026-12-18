@@ -1,14 +1,14 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-18T21:13:43.278Z",
+  "capturedAt": "2026-12-18T21:17:58.509Z",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
       "category": "NACIONAL CATALANA MASCULINA",
       "competition": "NACIONAL CATALANA MASCULINA",
       "leagueId": "4774",
-      "capturedAt": "2026-12-17T22:47:21.176Z",
-      "standingsAt": "2026-12-17T22:47:21.176Z",
+      "capturedAt": "2026-12-18T21:17:58.509Z",
+      "standingsAt": "2026-12-18T21:17:58.509Z",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4774&vista=clasificaciones",
       "standings": [
         {
@@ -16,20 +16,20 @@
           "team": "CLUB PATÍ BELL-LLOC",
           "teamId": "12250",
           "teamLogo": "/fecapa/images/logos_clubes/335.gif",
-          "played": "12",
-          "points": "30",
-          "gf": "68",
-          "ga": "31",
-          "difference": "37",
+          "played": "13",
+          "points": "33",
+          "gf": "74",
+          "ga": "32",
+          "difference": "42",
           "stats": {
-            "PTS": "30",
-            "PJ": "12",
-            "PG": "9",
+            "PTS": "33",
+            "PJ": "13",
+            "PG": "10",
             "PE": "3",
             "PP": "0",
-            "GF": "68",
-            "GC": "31",
-            "DIF": "37"
+            "GF": "74",
+            "GC": "32",
+            "DIF": "42"
           },
           "shortTeam": "CPB",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -315,20 +315,20 @@
           "team": "VICIO PHC SANT CUGAT",
           "teamId": "12570",
           "teamLogo": "/fecapa/images/logos_clubes/282.png",
-          "played": "12",
+          "played": "13",
           "points": "11",
-          "gf": "33",
-          "ga": "49",
-          "difference": "-16",
+          "gf": "34",
+          "ga": "55",
+          "difference": "-21",
           "stats": {
             "PTS": "11",
-            "PJ": "12",
+            "PJ": "13",
             "PG": "3",
             "PE": "2",
-            "PP": "7",
-            "GF": "33",
-            "GC": "49",
-            "DIF": "-16"
+            "PP": "8",
+            "GF": "34",
+            "GC": "55",
+            "DIF": "-21"
           },
           "shortTeam": "PHSC",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -10316,8 +10316,8 @@
       "category": "JUVENIL",
       "competition": "JUVENIL PLATA",
       "leagueId": "4785",
-      "capturedAt": "2026-12-13T20:08:56.385162+00:00",
-      "standingsAt": "2026-12-13T20:08:56.385162+00:00",
+      "capturedAt": "2026-12-18T21:17:58.509Z",
+      "standingsAt": "2026-12-18T21:17:58.509Z",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=clasificaciones",
       "standings": [
         {
@@ -10486,19 +10486,19 @@
           "team": "VICIO PHC SANT CUGAT B",
           "teamId": "12135",
           "teamLogo": "/fecapa/images/logos_clubes/282.png",
-          "played": "10",
-          "points": "12",
-          "gf": "24",
-          "ga": "43",
+          "played": "11",
+          "points": "13",
+          "gf": "25",
+          "ga": "44",
           "difference": "-19",
           "stats": {
-            "PTS": "12",
-            "PJ": "10",
+            "PTS": "13",
+            "PJ": "11",
             "PG": "4",
-            "PE": "0",
+            "PE": "1",
             "PP": "6",
-            "GF": "24",
-            "GC": "43",
+            "GF": "25",
+            "GC": "44",
             "DIF": "-19"
           },
           "shortTeam": "HSCB",
@@ -10506,6 +10506,29 @@
         },
         {
           "pos": "9",
+          "team": "FUTBOL CLUB MARTINENC A A",
+          "teamId": "11270",
+          "teamLogo": "/fecapa/images/logos_clubes/261_1.png",
+          "played": "12",
+          "points": "11",
+          "gf": "28",
+          "ga": "59",
+          "difference": "-31",
+          "stats": {
+            "PTS": "11",
+            "PJ": "12",
+            "PG": "3",
+            "PE": "2",
+            "PP": "7",
+            "GF": "28",
+            "GC": "59",
+            "DIF": "-31"
+          },
+          "shortTeam": "FCMA",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "10",
           "team": "PONS LLEIDA D",
           "teamId": "12295",
           "teamLogo": "/fecapa/images/logos_clubes/339.png",
@@ -10528,7 +10551,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "10",
+          "pos": "11",
           "team": "HOQUEI CLARET",
           "teamId": "11640",
           "teamLogo": "/fecapa/images/logos_clubes/443.png",
@@ -10548,29 +10571,6 @@
             "DIF": "-4"
           },
           "shortTeam": "HCL",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "11",
-          "team": "FUTBOL CLUB MARTINENC A A",
-          "teamId": "11270",
-          "teamLogo": "/fecapa/images/logos_clubes/261_1.png",
-          "played": "11",
-          "points": "10",
-          "gf": "27",
-          "ga": "58",
-          "difference": "-31",
-          "stats": {
-            "PTS": "10",
-            "PJ": "11",
-            "PG": "3",
-            "PE": "1",
-            "PP": "7",
-            "GF": "27",
-            "GC": "58",
-            "DIF": "-31"
-          },
-          "shortTeam": "FCMA",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
