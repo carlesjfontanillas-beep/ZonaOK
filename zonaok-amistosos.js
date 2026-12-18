@@ -1247,10 +1247,8 @@ async function openFriendlyLive(requested){
    eventButtons.append(control);
   }
   paintLog();
-  const footer=make('div','zok-friendly-live-actions'),save=make('button','zok-friendly-primary','Desa el partit');save.type='submit';
-  const details=button('Dades i jugadors');
-  details.onclick=()=>{if(busy)return;if(dirty&&!root.confirm('Vols obrir les dades del partit sense desar aquests canvis?'))return;void openEditor(record);};
-  footer.append(details,save);
+  const footer=make('div','zok-friendly-live-actions zok-friendly-live-actions-single'),save=make('button','zok-friendly-primary','Desa el partit');save.type='submit';
+  footer.append(save);
   form.append(board,phaseControls,mode,playerLabel,eventArea,detailFields,counters,ledger,
     make('p','zok-friendly-note',shared?'El marcador es publica. Les incidències i els noms que anotis queden a la còpia privada.':'El marcador i les incidències es desen a la còpia privada.'),status,footer);
   form.onsubmit=async e=>{
