@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-18T19:28:00.000Z",
+  "capturedAt": "2026-12-18T20:19:43.982Z",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -9983,8 +9983,8 @@
       "category": "JUVENIL",
       "competition": "JUVENIL PLATA",
       "leagueId": "4785",
-      "capturedAt": "2026-12-13T20:22:02.303565+00:00",
-      "standingsAt": "2026-12-13T20:22:02.303565+00:00",
+      "capturedAt": "2026-12-18T20:19:43.982Z",
+      "standingsAt": "2026-12-18T20:19:43.982Z",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=clasificaciones",
       "standings": [
         {
@@ -10015,20 +10015,20 @@
           "team": "CHP MCDONALD'S AMPOSTA",
           "teamId": "12106",
           "teamLogo": "/fecapa/images/logos_clubes/321.png",
-          "played": "10",
-          "points": "27",
-          "gf": "53",
+          "played": "11",
+          "points": "30",
+          "gf": "66",
           "ga": "16",
-          "difference": "37",
+          "difference": "50",
           "stats": {
-            "PTS": "27",
-            "PJ": "10",
-            "PG": "9",
+            "PTS": "30",
+            "PJ": "11",
+            "PG": "10",
             "PE": "0",
             "PP": "1",
-            "GF": "53",
+            "GF": "66",
             "GC": "16",
-            "DIF": "37"
+            "DIF": "50"
           },
           "shortTeam": "AMP",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -10291,20 +10291,20 @@
           "team": "CLUB HOQUEI MOLLERUSSA B",
           "teamId": "11681",
           "teamLogo": "/fecapa/images/logos_clubes/340_1.png",
-          "played": "9",
+          "played": "10",
           "points": "0",
           "gf": "12",
-          "ga": "86",
-          "difference": "-74",
+          "ga": "99",
+          "difference": "-87",
           "stats": {
             "PTS": "0",
-            "PJ": "9",
+            "PJ": "10",
             "PG": "0",
             "PE": "0",
-            "PP": "9",
+            "PP": "10",
             "GF": "12",
-            "GC": "86",
-            "DIF": "-74"
+            "GC": "99",
+            "DIF": "-87"
           },
           "shortTeam": "HMBB",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -11028,8 +11028,8 @@
       "category": "JUVENIL",
       "competition": "JUVENIL PLATA",
       "leagueId": "4785",
-      "capturedAt": "2026-12-13T21:21:16.199337+00:00",
-      "standingsAt": "2026-12-13T21:21:16.199337+00:00",
+      "capturedAt": "2026-12-18T20:19:43.982Z",
+      "standingsAt": "2026-12-18T20:19:43.982Z",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=clasificaciones",
       "standings": [
         {
@@ -11149,6 +11149,29 @@
         },
         {
           "pos": "6",
+          "team": "CH OLOT B",
+          "teamId": "11851",
+          "teamLogo": "/fecapa/images/logos_clubes/315.png",
+          "played": "11",
+          "points": "17",
+          "gf": "48",
+          "ga": "32",
+          "difference": "16",
+          "stats": {
+            "PTS": "17",
+            "PJ": "11",
+            "PG": "5",
+            "PE": "2",
+            "PP": "4",
+            "GF": "48",
+            "GC": "32",
+            "DIF": "16"
+          },
+          "shortTeam": "HOBB",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "7",
           "team": "OXFORD HC SALT",
           "teamId": "11512",
           "teamLogo": "/fecapa/images/logos_clubes/318_1.png",
@@ -11168,29 +11191,6 @@
             "DIF": "11"
           },
           "shortTeam": "HCSA",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "7",
-          "team": "CH OLOT B",
-          "teamId": "11851",
-          "teamLogo": "/fecapa/images/logos_clubes/315.png",
-          "played": "10",
-          "points": "16",
-          "gf": "46",
-          "ga": "30",
-          "difference": "16",
-          "stats": {
-            "PTS": "16",
-            "PJ": "10",
-            "PG": "5",
-            "PE": "1",
-            "PP": "4",
-            "GF": "46",
-            "GC": "30",
-            "DIF": "16"
-          },
-          "shortTeam": "HOBB",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -11313,19 +11313,19 @@
           "team": "FARNERS B",
           "teamId": "11994",
           "teamLogo": "/fecapa/images/logos_clubes/310_5.png",
-          "played": "10",
-          "points": "3",
-          "gf": "19",
-          "ga": "44",
+          "played": "11",
+          "points": "4",
+          "gf": "21",
+          "ga": "46",
           "difference": "-25",
           "stats": {
-            "PTS": "3",
-            "PJ": "10",
+            "PTS": "4",
+            "PJ": "11",
             "PG": "1",
-            "PE": "0",
+            "PE": "1",
             "PP": "9",
-            "GF": "19",
-            "GC": "44",
+            "GF": "21",
+            "GC": "46",
             "DIF": "-25"
           },
           "shortTeam": "LUBB",
