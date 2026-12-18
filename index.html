@@ -498,7 +498,7 @@ body.zok-ui-home main.app > .keyline > #data-label{display:none}
 <link rel="stylesheet" href="zonaok-push-header.css?v=20261125-push6-page">
 <link rel="stylesheet" href="zonaok-disseny.css?v=20261214-agenda-hc1">
 <link rel="stylesheet" href="zonaok-amistosos.css?v=20261217-tria-porters1">
-<script defer src="zonaok-disseny.js?v=20261214-botonera-estable1"></script><script defer src="zonaok-equips.js?v=20261218-classificacio-equip1"></script><script src="zonaok-federacions.js?v=20261212-ws-acta-inapp4"></script><style>.zok-fed-edge[data-zok-federation="WS"]{border-left-color:#42c9a5!important}.zok-fed-label[data-zok-federation="WS"]{background:#42c9a5!important;color:#10283c!important}#results-list h3.zok-standing-ranking-heading[data-zok-federation="WS"]{background:#42c9a5!important;color:#10283c!important}.zok-fed-switch button[data-federation="ws"][aria-pressed="true"]{background:#42c9a5!important;color:#10283c!important}</style>
+<script defer src="zonaok-disseny.js?v=20261214-botonera-estable1"></script><script defer src="zonaok-equips.js?v=20261218-enllacos-ordre1"></script><script src="zonaok-federacions.js?v=20261212-ws-acta-inapp4"></script><style>.zok-fed-edge[data-zok-federation="WS"]{border-left-color:#42c9a5!important}.zok-fed-label[data-zok-federation="WS"]{background:#42c9a5!important;color:#10283c!important}#results-list h3.zok-standing-ranking-heading[data-zok-federation="WS"]{background:#42c9a5!important;color:#10283c!important}.zok-fed-switch button[data-federation="ws"][aria-pressed="true"]{background:#42c9a5!important;color:#10283c!important}</style>
 <link rel="stylesheet" href="zonaok-acta-fitxa.css?v=20261214-porters-daurats1"><script defer src="zonaok-porters.js?v=20261214-edicio-general1"></script><script defer src="zonaok-acta-fitxa.js?v=20261214-mitjanes-i-zeros1"></script>
 
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3671,7 +3671,7 @@ function zokGroupScorers(master,group,league,totals,teamRow=null){
     const goals=teamRow?teamActs.reduce((n,a)=>n+(Number.isInteger(a.stats?.goals)&&a.stats.goals>=0?a.stats.goals:0),0):t.sp.goals;
     const played=teamRow?teamActs.length:t.sp.played;
     if(!Number.isInteger(goals)||goals<=0)continue;
-    ranked.push({name:master.players[id].name,team:[...new Set(members.map(m=>m.teamName||m.clubName||'').filter(Boolean))].join(' / '),goals,rate:Number.isInteger(played)&&played>0?goals/played:-1,partial:!teamRow&&t.partial.includes('goals')});
+    ranked.push({id:String(id),name:master.players[id].name,team:[...new Set(members.map(m=>m.teamName||m.clubName||'').filter(Boolean))].join(' / '),goals,rate:Number.isInteger(played)&&played>0?goals/played:-1,partial:!teamRow&&t.partial.includes('goals')});
   }
   return ranked.sort((a,b)=>b.goals-a.goals||b.rate-a.rate||a.name.localeCompare(b.name,'ca'));
 }
@@ -3790,7 +3790,11 @@ window.ZonaOKRenderStandingStats=function(content,g,id,isHE,displayName=(name)=>
           if(!last||last.goals!==p.goals||last.rate!==p.rate)rank=i+1;
           last=p;
           const line=mk('div','zok-fss-scorer'),name=mk('div');
-          name.append(mk('strong','',p.name),mk('small','',p.team));
+          const link=mk('button','zok-fss-player-link',p.name);link.type='button';
+          link.setAttribute('aria-label','Obrir fitxa de '+p.name);
+          link.style.cssText='appearance:none;background:none;border:0;padding:0;color:inherit;font:inherit;font-weight:800;text-align:left;text-decoration:underline;text-underline-offset:2px;cursor:pointer;overflow-wrap:anywhere;white-space:normal';
+          link.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();window.ZonaOKOpenFavoritePlayer(p.id,p.name);});
+          name.append(link,mk('small','',p.team));
           line.append(mk('span','zok-fss-rank',rank),name,mk('strong','',String(p.goals)+(p.partial?'*':'')));scorerBody.append(line)
         });
         if(teamRow)scorerBody.append(mk('small','zok-fss-note','Segons les actes disponibles d’aquest equip.'));
