@@ -422,7 +422,7 @@ async function removeSharedTrainingOrMatch(kind,id){
 let backupRun=null,backupAgain=false,backupStatus='';
 const backupApi=trainingWriteUrl.replace(/\/trainings$/,'/private-backups');
 function privateBackupNotice(){
- if(homeStatus&&backupStatus)homeStatus.textContent=backupStatus;
+ // La còpia privada continua funcionant; no mostrem l’estat tècnic a la portada.
 }
 // Existing key and permanent event snapshots share the per-installation database.
 const privateSpecs={
