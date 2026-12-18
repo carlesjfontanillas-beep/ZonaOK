@@ -556,6 +556,9 @@
       teams.append(buildTeam(row.home,row.homeLogo,row,'home'),center,buildTeam(row.away,row.awayLogo,row,'away'));
       card.append(top,teams);return card;
     }
+    const primary=make('div','zok-recent-primary');
+    top.append(primary);
+    const hc=row.federation!=='HE'&&row.federation!=='WS';
     const heLive=activePeriod==='live'&&row.federation==='HE';
     const liveActa=activePeriod==='live' && (isNacional(row)||heLive);
     const nacionalLeague=norm(row.competition)==='NACIONAL CATALANA MASCULINA'?'4774':norm(row.competition)==='NACIONAL CATALANA FEMENINA'?'4775':'';
@@ -570,7 +573,7 @@
       if(incomplete){acta.classList.add('zok-recent-acta-incomplete');acta.title='Acta parcial o pendent de verificació completa';}
       acta.setAttribute('aria-label',incomplete?'Obrir l’acta · parcial o pendent de verificació':liveActa?'Obrir les incidències del partit a ZonaOK':'Veure la fitxa i l’acta del partit');
       acta.onclick=()=>{if(wsActa){window.ZonaOKWSActa?.open(row);return;}if(heLive){window.ZonaOKLiveIncidents?.open(row,'',row.leagueId);return;}if(heActa){window.ZonaOKActaFitxa?.open(row);return;}if(liveActa){if(!window.ZonaOKLiveIncidents?.open(row,actaUrl,nacionalLeague))alert('No s’ha pogut obrir el registre de ZonaOK. Recarrega l’aplicació i torna-ho a provar.');}else window.ZonaOKActaFitxa.open(row,actaUrl);};
-      top.append(acta);
+      primary.append(acta);
     }
 
     // Segona línia: escuts (inclosos els clubs nous), equips i marcador.
@@ -600,14 +603,16 @@
     card.append(top, teams);
     const nacional=row.federation!=='HE'&&isNacional(row);
     const video=nacional?null:videoLink(row);
-    const acta=top.querySelector('.zok-recent-acta');
-    if(video||((nacional||wsActa)&&acta)){
+    const acta=primary.querySelector('.zok-recent-acta');
+    if(activePeriod==='live')window.ZonaOKCommunity?.attach(primary,row);
+    const annotation=primary.querySelector('.zok-community-trigger');
+    const moveActa=Boolean(acta&&(wsActa||(!hc&&video)||(hc&&activePeriod==='live'&&(nacional||annotation))));
+    if(video||moveActa){
       card.classList.add('zok-with-video');
       const actions=make('div','zok-video-actions');
-      if(acta){acta.textContent='';const doc=document.createElementNS('http://www.w3.org/2000/svg','svg');doc.setAttribute('viewBox','0 0 24 24');doc.setAttribute('fill','none');doc.setAttribute('stroke','currentColor');doc.setAttribute('stroke-width','1.8');doc.setAttribute('aria-hidden','true');doc.innerHTML='<path d="M5 2h9l5 5v15H5z"/><path d="M14 2v6h5M8 12h8M8 16h8"/>';acta.append(doc,document.createTextNode('Acta'));actions.append(acta);}
+      if(moveActa){acta.textContent='';const doc=document.createElementNS('http://www.w3.org/2000/svg','svg');doc.setAttribute('viewBox','0 0 24 24');doc.setAttribute('fill','none');doc.setAttribute('stroke','currentColor');doc.setAttribute('stroke-width','1.8');doc.setAttribute('aria-hidden','true');doc.innerHTML='<path d="M5 2h9l5 5v15H5z"/><path d="M14 2v6h5M8 12h8M8 16h8"/>';acta.append(doc,document.createTextNode('Acta'));actions.append(acta);}
       if(video)actions.append(video);card.append(actions);
     }
-    if(activePeriod==='live')window.ZonaOKCommunity?.attach(top,row);
     window.ZonaOKFederacions?.markMatch(card,row,top);
     return card;
   }
@@ -913,6 +918,10 @@
       #${ID} .zok-recent-card{width:100%;min-width:0;max-width:100%;min-height:0;height:auto;box-sizing:border-box;padding:5px 8px;border-radius:12px;display:flex;flex-direction:column;gap:3px}
       #${ID} .zok-recent-card::before{pointer-events:none}
       #${ID} .zok-recent-card .match-top{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:center;column-gap:6px;min-width:0;min-height:0;margin:0;padding:0;flex-wrap:nowrap}
+      body main.app #${ID} .zok-recent-card:not(.zok-friendly-results-card) .match-top{grid-template-columns:minmax(0,1fr) max-content max-content max-content max-content}
+      body main.app #${ID} .zok-recent-card .match-top>.zok-recent-primary{grid-column:4;grid-row:1;display:flex;align-items:center;justify-content:flex-end;min-width:0;gap:4px;}
+      body main.app #${ID} .zok-recent-card:not(.zok-friendly-results-card) .match-top>.zok-fed-label{position:static!important;grid-column:5;grid-row:1;justify-self:end;width:auto!important;min-width:27px!important;max-width:none!important;margin:0!important;text-align:center;padding:3px 4px!important;line-height:1!important;white-space:nowrap;}
+      body main.app #${ID} .zok-recent-primary>.zok-community-trigger{align-items:center;justify-content:center;height:24px;min-height:24px;padding:3px 7px;font-size:10px;font-weight:800;line-height:1;border:1px solid #163e5d;border-radius:7px;white-space:nowrap;background:#163e5d;color:#fff;}
       #${ID} .zok-recent-card .pill{display:block;min-width:0;max-width:100%;padding:3px 6px;font-size:9px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
       #${ID} .zok-recent-card .zok-recent-time{font-size:12px;line-height:1.1;white-space:nowrap;color:#17324a}
       #${ID} .zok-recent-card .zok-recent-day{font-size:10px;line-height:1.1;white-space:nowrap;color:#526d85}
