@@ -112,6 +112,7 @@ function ensure(){
  css.textContent+=' @media(min-width:701px) and (min-height:501px){.zpl-dialog{--zpl-safe-top:max(24px,calc(env(safe-area-inset-top,0px) + 12px));--zpl-safe-bottom:max(24px,env(safe-area-inset-bottom,0px))}}@media(max-height:500px) and (orientation:landscape){.zpl-dialog{--zpl-safe-top:max(18px,calc(env(safe-area-inset-top,0px) + 10px));--zpl-safe-bottom:max(12px,env(safe-area-inset-bottom,0px))}}';
  css.textContent+=' .zpl-dialog .zpl-share-back{font-size:25px;line-height:1;min-width:34px;padding:3px 7px}.zpl-share-preview{margin-top:8px}.zpl-share-preview summary{cursor:pointer}.zpl-share-preview .zpl-preview{display:block;width:100%;margin-top:8px}.zpl-dialog #zpl-share .zpl-share-actions{margin-top:9px}.zpl-dialog #zpl-share p:empty{display:none}';
  css.textContent+=' .zpl-share-map-layer{position:relative;margin-top:8px}.zpl-share-preview .zpl-share-map-layer img{margin:0}.zpl-share-map-pin{position:absolute;display:block;box-sizing:border-box;border-radius:6px;touch-action:manipulation}.zpl-share-map-pin:focus-visible{outline:2px solid #fbc252;outline-offset:2px}';
+ css.textContent+=' .zpl-dialog .zpl-plan-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.zpl-dialog .zpl-plan-actions button{min-width:0;padding:5px 3px;font-size:clamp(11px,3vw,13px);white-space:nowrap}.zpl-dialog .zpl-plan-actions button:disabled{opacity:.45;cursor:default}';
  document.head.append(css);
 }
 const foldState=new Map();let planScroll=0;
@@ -199,8 +200,11 @@ function renderPlan(){
  const small=el('div','zpl-provider');small.append(info.box);
  const attr=el('p','zpl-muted');const a=el('a','','Geoapify');a.href='https://www.geoapify.com/';a.target='_blank';a.rel='noopener';const osm=el('a','','© OpenStreetMap');osm.href='https://www.openstreetmap.org/copyright';osm.target='_blank';osm.rel='noopener';attr.append(a,' · ',osm);small.append(attr);dialog.append(small);
  if(count){
-  const actions=el('div','zpl-actions');actions.append(btn('Guardar',()=>savePlanning(plan),'zpl-primary'),btn('Compartir planning',openShare,'zpl-primary'));dialog.append(actions);
-  const snap=state.saved[weekKey()];if(snap){dialog.append(paragraph(savedNotice||'Guardat: '+new Date(snap.at).toLocaleString('ca-ES')),btn('Recupera selecció guardada',restorePlanning));}else if(savedNotice)dialog.append(paragraph(savedNotice,'zpl-warning'));
+  const snap=state.saved[weekKey()],actions=el('div','zpl-actions zpl-plan-actions');
+  const share=btn('Compartir',openShare,'zpl-primary');share.title='Compartir planning';share.setAttribute('aria-label','Compartir planning');
+  const restore=btn('Recuperar',restorePlanning);restore.title='Recupera selecció guardada';restore.setAttribute('aria-label','Recupera selecció guardada');restore.disabled=!snap;
+  actions.append(btn('Guardar',()=>savePlanning(plan),'zpl-primary'),share,restore);dialog.append(actions);
+  if(snap)dialog.append(paragraph(savedNotice||'Guardat: '+new Date(snap.at).toLocaleString('ca-ES')));else if(savedNotice)dialog.append(paragraph(savedNotice,'zpl-warning'));
 
  }
 }
