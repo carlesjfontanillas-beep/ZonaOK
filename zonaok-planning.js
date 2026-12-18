@@ -6,7 +6,7 @@ const defaults={people:['Pare','Mare'],origin:'',destination:'',call:75,duration
 const limit=(v,min,max,base)=>v!==''&&v!=null&&Number.isFinite(Number(v))?Math.min(max,Math.max(min,Math.round(Number(v)))):base;
 const clean=v=>String(v??'').trim().slice(0,200);
 const object=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};
-let state=read(),storageError=false,dialog,items=[],view='plan',pickerQuery='',pickerDay='',pickerLimit=40,pickerLoading=false,pickerNotice='',pickerEpoch=0,sharePreview=false,includeHome=false,calculating=false,calcStatus='',geoOptions=new Map(),imageURL='',savedNotice='';
+let state=read(),storageError=false,dialog,items=[],view='plan',pickerQuery='',pickerDay='',pickerShowExisting=false,pickerLimit=40,pickerLoading=false,pickerNotice='',pickerEpoch=0,sharePreview=false,includeHome=false,calculating=false,calcStatus='',geoOptions=new Map(),imageURL='',savedNotice='';
 function read(){
  try{const x=JSON.parse(localStorage.getItem(KEY)||'{}');
  return {...defaults,people:[clean(x.people?.[0])||'Pare',clean(x.people?.[1])||'Mare',clean(x.people?.[2]),clean(x.people?.[3])],origin:clean(x.origin),destination:clean(x.destination),
@@ -32,10 +32,10 @@ function normalizeRow(r){
  const id=clean(r.id)||[r.kind,r.date,r.time,r.title,r.category].map(clean).join('|');
  return {id,date:r.date,time:r.time,title:clean(r.title)||'Partit',category:clean(r.category),venue:clean(r.venue),duration:limit(r.duration,15,480,null),kind:clean(r.kind)};
 }
-function favoriteRows(){
+function favoriteRows(includeHidden=false){
  const result=new Map();
  for(const card of document.querySelectorAll('#home-cards > [data-zok-planning]')){
-  if(card.hidden||card.classList.contains('hide'))continue;
+  if(!includeHidden&&(card.hidden||card.classList.contains('hide')))continue;
   try{const r=normalizeRow(JSON.parse(card.dataset.zokPlanning));if(r)result.set(r.id,r);}catch(_){}
  }
  return [...result.values()].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
@@ -184,7 +184,7 @@ function ensure(){
  css.textContent+=' .zpl-dialog .zpl-gap-choice{margin:4px 0;gap:4px;color:#fbc252;font-weight:700;font-size:12px}.zpl-dialog .zpl-gap .zpl-gap-choice select{background:#fbc252;color:#102e48;border:2px solid #ffd98b;border-radius:8px;font-size:14px;font-weight:800;min-height:36px;padding:5px 8px;color-scheme:light;box-shadow:0 0 0 1px #fbc25244}.zpl-dialog .zpl-gap-choice select:focus-visible{outline:2px solid #fff;outline-offset:2px}.zpl-dialog .zpl-gap-choice select option{background:#fff8e6;color:#102e48}';
  css.textContent+=' .zpl-review-strip{display:flex;align-items:center;justify-content:space-between;gap:6px;border:1px solid #fbc252;background:#fbc25219;color:#fbc252;font-size:12px;font-weight:700;border-radius:7px;padding:5px 6px;margin-top:6px}.zpl-dialog .zpl-review-strip button{background:#fbc252;color:#102e48;border:1px solid #fbc252;border-radius:6px;min-height:27px;padding:3px 7px;font-size:11px;white-space:nowrap}.zpl-gap-review{scroll-margin-top:65px}.zpl-dialog .zpl-confirm-home{background:#fbc252;color:#102e48;border-color:#fbc252;min-height:32px;font-size:13px}.zpl-home-confirmed{color:#fbc252;font-size:11px;font-weight:700;margin-top:3px}.zpl-day-summary .zpl-day-home{display:inline-flex;align-items:center;margin-left:4px;color:#fbc252}.zpl-day-summary .zpl-compatible{display:inline-flex;align-items:center;justify-content:center;flex:none;color:#8ad6b6}.zpl-dialog .zpl-compatible .zpl-pref-icon{width:24px;height:24px;margin:0;color:inherit;vertical-align:middle}.zpl-dialog .zpl-home-confirmed .zpl-pref-icon,.zpl-dialog .zpl-day-home .zpl-pref-icon,.zpl-dialog .zpl-review-strip .zpl-pref-icon,.zpl-dialog .zpl-day .zpl-ok .zpl-pref-icon,.zpl-dialog .zpl-day .zpl-warning .zpl-pref-icon{color:inherit}';
  css.textContent+=' .zpl-dialog .zpl-prefs{gap:7px}.zpl-prefs h3{margin-top:8px}.zpl-dialog .zpl-prefs-grid{gap:10px 8px}.zpl-prefs .zpl-field{gap:4px}.zpl-pref-icon{display:inline-block;vertical-align:-3px;margin-right:5px;color:#fbc252;flex:none}.zpl-prefs h3 .zpl-pref-icon{width:17px;height:17px;vertical-align:-3px}.zpl-dialog .zpl-prefs-min-help{align-self:center;color:#bdd1e1;font-size:11px;line-height:1.35;margin:0;padding:2px 0}.zpl-prefs-help summary .zpl-pref-icon{width:13px;height:13px;vertical-align:-2px}';
- css.textContent+=' .zpl-dialog .zpl-add-match{display:block;margin:6px 0 5px auto;min-height:30px;color:#fbc252;border-color:#fbc25299}.zpl-dialog .zpl-remove-extra{flex:0 0 28px;width:28px;min-height:28px;padding:2px;color:#fbc252;font-size:17px}.zpl-picker-filters{display:grid;gap:7px;margin-bottom:8px}.zpl-dialog .zpl-picker-row .zpl-select-label{min-width:0}.zpl-dialog .zpl-picker-add,.zpl-dialog .zpl-picker-added{flex:0 0 34px;width:34px;min-height:34px;padding:3px;font-size:20px}.zpl-dialog .zpl-picker-added{opacity:1;color:#8ad6b6;background:transparent;border-color:transparent}.zpl-picker-added .zpl-pref-icon{color:inherit;margin:0;width:21px;height:21px}.zpl-dialog .zpl-picker-more{width:100%;margin-top:8px}';
+ css.textContent+=' .zpl-dialog .zpl-add-match{display:block;margin:6px 0 5px auto;min-height:30px;color:#fbc252;border-color:#fbc25299}.zpl-dialog .zpl-remove-extra{flex:0 0 28px;width:28px;min-height:28px;padding:2px;color:#fbc252;font-size:17px}.zpl-picker-filters{display:grid;gap:7px;margin-bottom:8px}.zpl-dialog .zpl-picker-row .zpl-select-label{min-width:0}.zpl-dialog .zpl-picker-add,.zpl-dialog .zpl-picker-added{flex:0 0 34px;width:34px;min-height:34px;padding:3px;font-size:20px}.zpl-dialog .zpl-picker-added{opacity:1;color:#8ad6b6;background:transparent;border-color:transparent}.zpl-picker-added .zpl-pref-icon{color:inherit;margin:0;width:21px;height:21px}.zpl-dialog .zpl-picker-added:disabled{opacity:1}.zpl-picker-existing-toggle{color:#bdd1e1;font-size:12px}.zpl-dialog .zpl-picker-more{width:100%;margin-top:8px}';
  document.head.append(css);
 }
 const foldState=new Map();let planScroll=0;
@@ -233,7 +233,7 @@ function selected(r){return state.assign[r.id]?.selected===true;}
 function update(r,patch){const old=state.assign[r.id]||{selected:false,people:[]};state.assign[r.id]={...old,...patch};save();}
 function openPicker(){
  if(calculating)return;
- planScroll=dialog.scrollTop;pickerQuery='';pickerDay='';pickerLimit=40;pickerNotice='';pickerLoading=true;view='picker';const epoch=++pickerEpoch;
+ planScroll=dialog.scrollTop;pickerQuery='';pickerDay='';pickerShowExisting=false;pickerLimit=40;pickerNotice='';pickerLoading=true;view='picker';const epoch=++pickerEpoch;
  render();dialog.scrollTop=0;
  Promise.resolve().then(()=>window.ZonaOKLoadPlanningAgenda?.()).then(ok=>{if(epoch===pickerEpoch&&ok===false)pickerNotice='No s’ha pogut carregar tota l’agenda. Es mostren els partits disponibles.';}).catch(()=>{if(epoch===pickerEpoch)pickerNotice='No s’ha pogut carregar tota l’agenda.';}).finally(()=>{if(epoch!==pickerEpoch||view!=='picker'||!dialog.open)return;pickerLoading=false;items=collect();refreshPicker();});
 }
@@ -244,23 +244,27 @@ function renderPicker(){
  search.addEventListener('input',()=>{pickerQuery=search.value;pickerLimit=40;refreshPicker();});
  const day=el('select');day.setAttribute('aria-label','Dia del partit');const all=el('option','','Tots els dies');all.value='';day.append(all);
  const range=planningWeek();for(let i=0;i<7;i++){const d=new Date(range.start+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+i);const iso=d.toISOString().slice(0,10),o=el('option','',dateLabel(iso));o.value=iso;day.append(o);}
- day.value=pickerDay;day.onchange=()=>{pickerDay=day.value;pickerLimit=40;refreshPicker();};filter.append(search,day);
+ day.value=pickerDay;day.onchange=()=>{pickerDay=day.value;pickerLimit=40;refreshPicker();};const show=el('label','zpl-check zpl-picker-existing-toggle'),check=el('input');check.type='checkbox';check.checked=pickerShowExisting;check.onchange=()=>{pickerShowExisting=check.checked;pickerLimit=40;refreshPicker();};show.append(check,el('span','','Mostra els partits ja inclosos'));filter.append(search,day,show);
  const status=el('p','zpl-muted');status.id='zpl-picker-status';status.setAttribute('role','status');
  const list=el('div');list.id='zpl-picker-results';box.append(filter,status,list);dialog.append(box);refreshPicker();
 }
+function pickerAvailability(rows,existing=[...items,...favoriteRows(true)]){
+ const ids=new Set(existing.map(r=>r.id)),keys=new Set(existing.map(matchKey));
+ return rows.map(r=>({r,exists:ids.has(r.id)||keys.has(matchKey(r))||selected(r)}));
+}
 function refreshPicker(){
  const host=document.getElementById('zpl-picker-results'),status=document.getElementById('zpl-picker-status');if(!host||!status)return;
- const q=searchKey(pickerQuery).split(/\s+/).filter(Boolean),rows=agendaCatalog().filter(r=>(!pickerDay||r.date===pickerDay)&&q.every(w=>searchKey([r.title,r.category,r.venue,r.federation].join(' ')).includes(w)));
+ const q=searchKey(pickerQuery).split(/\s+/).filter(Boolean),matches=pickerAvailability(agendaCatalog().filter(r=>(!pickerDay||r.date===pickerDay)&&q.every(w=>searchKey([r.title,r.category,r.venue,r.federation].join(' ')).includes(w)))),rows=pickerShowExisting?matches:matches.filter(x=>!x.exists);
  status.textContent=pickerLoading?'Carregant l’agenda…':(pickerNotice?pickerNotice+' · ':'')+rows.length+' partits';
  host.replaceChildren();let date='';
- for(const r of rows.slice(0,pickerLimit)){
+ for(const {r,exists} of rows.slice(0,pickerLimit)){
   if(r.date!==date){date=r.date;host.append(el('h3','',dateLabel(date)));}
   const row=el('div','zpl-select-row zpl-picker-row'),label=el('div','zpl-select-label'),title=el('strong','',r.time+' · '+r.title);title.title=title.textContent;
   label.append(title,el('span','zpl-muted',[r.federation,r.category,displayVenue(r.venue)].filter(Boolean).join(' · ')));
-  const existing=items.find(i=>sameMatch(i,r)),exists=!!existing&&selected(existing),add=btn(exists?'':'＋',()=>{if(existing)update(existing,{selected:true});else appendExtra(r);refreshPicker();},exists?'zpl-picker-added':'zpl-primary zpl-picker-add');
-  if(exists)prefIcon(add,'check');add.disabled=exists;add.title=exists?'Ja és al planning':'Afegir al planning';add.setAttribute('aria-label',add.title+': '+r.title);row.append(label,add);host.append(row);
+  const add=btn(exists?'':'＋',()=>{if(!exists&&appendExtra(r))refreshPicker();},exists?'zpl-picker-added':'zpl-primary zpl-picker-add');
+  if(exists)prefIcon(add,'check');add.disabled=exists;add.title=exists?'Ja inclòs al planning o a favorits':'Afegir al planning';add.setAttribute('aria-label',add.title+': '+r.title);row.append(label,add);host.append(row);
  }
- if(!rows.length&&!pickerLoading)host.append(paragraph('No s’han trobat partits amb aquests filtres.'));
+ if(!rows.length&&!pickerLoading)host.append(paragraph(matches.length?'Tots aquests partits ja són al planning o a favorits.':'No s’han trobat partits amb aquests filtres.'));
  if(rows.length>pickerLimit)host.append(btn('Mostra més partits',()=>{pickerLimit+=40;refreshPicker();},'zpl-picker-more'));
 }
 function renderPlan(){
