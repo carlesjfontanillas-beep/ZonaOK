@@ -199,6 +199,7 @@ function ensure(){
  css.textContent+=' .zpl-dialog .zpl-add-match{display:block;margin:6px 0 5px auto;min-height:30px;color:#fbc252;border-color:#fbc25299}.zpl-dialog .zpl-remove-extra{flex:0 0 28px;width:28px;min-height:28px;padding:2px;color:#fbc252;font-size:17px}.zpl-picker-filters{display:grid;gap:7px;margin-bottom:8px}.zpl-dialog .zpl-picker-row .zpl-select-label{min-width:0}.zpl-dialog .zpl-picker-add,.zpl-dialog .zpl-picker-added{flex:0 0 34px;width:34px;min-height:34px;padding:3px;font-size:20px}.zpl-dialog .zpl-picker-added{opacity:1;color:#8ad6b6;background:transparent;border-color:transparent}.zpl-picker-added .zpl-pref-icon{color:inherit;margin:0;width:21px;height:21px}.zpl-dialog .zpl-picker-added:disabled{opacity:1}.zpl-picker-existing-toggle{color:#bdd1e1;font-size:12px}.zpl-dialog .zpl-picker-more{width:100%;margin-top:8px}';
  css.textContent+=' .zpl-dialog .zpl-prefs-privacy,.zpl-prefs-role{margin:0;padding:10px;border-color:#719cba66}.zpl-prefs-role{display:grid;gap:8px}.zpl-prefs-privacy summary{padding:0}.zpl-dialog .zpl-prefs-role h3{margin:0;color:#fbc252}.zpl-prefs-role .zpl-prefs-grid{align-items:stretch}.zpl-prefs-role .zpl-field{justify-content:space-between}.zpl-dialog .zpl-prefs-common-help{margin:0;font-size:11px}';
  css.textContent+=' .zpl-dialog.zpl-day-dialog{height:fit-content;max-height:calc(100dvh - var(--zpl-safe-top) - var(--zpl-safe-bottom));overflow-y:auto}.zpl-day-dialog::backdrop{background:#07192ad4}.zpl-day-dialog .zpl-head{position:sticky;z-index:2}.zpl-dialog .zpl-day-launch{display:block;width:100%;text-align:left;background:transparent;border:0;padding:2px 19px 2px 0;position:relative;font-size:inherit;color:inherit}.zpl-day-launch::after{content:"›";position:absolute;inset-inline-end:1px;top:3px;font-size:20px;color:#fbc252}.zpl-day-dialog-body{margin:0!important;padding:1px!important}.zpl-day .zpl-review-strip{margin-bottom:3px}';
+ css.textContent+="\n .zpl-dialog.zpl-day-dialog{box-sizing:border-box;width:min(96vw,690px);height:calc(100vh - var(--zpl-safe-top) - var(--zpl-safe-bottom));height:calc(100dvh - var(--zpl-safe-top) - var(--zpl-safe-bottom));max-height:none;padding:0;overscroll-behavior:contain;scrollbar-gutter:stable;font-size:15px;}\n .zpl-day-dialog>.zpl-head{top:0;margin:0;padding:12px clamp(12px,4vw,25px);background:#102e48;align-items:flex-start;}\n .zpl-day-dialog .zpl-head h2{color:#ffcb6b;font-size:clamp(20px,5.6vw,27px);line-height:1.13;text-wrap:pretty;}\n .zpl-day-dialog .zpl-day-person{display:block;color:#e5f3ff;font-size:.73em;letter-spacing:.04em;margin-top:3px;}\n .zpl-day-dialog .zpl-close{flex:none;min-inline-size:42px;min-block-size:42px;border-radius:10px;font-size:22px;}\n .zpl-day-dialog .zpl-day-dialog-body{display:grid;align-content:start;gap:12px;padding:13px clamp(10px,4vw,24px) 20px!important;}\n .zpl-day-dialog :is(.zpl-day-leg,.zpl-day-between){--zpl-leg-bg:#163b57;--zpl-leg-accent:#7ec3e9;background:var(--zpl-leg-bg);border:1px solid var(--zpl-leg-accent);border-inline-start-width:4px;border-radius:13px;margin:0!important;padding:clamp(10px,3vw,16px)!important;}\n .zpl-day-dialog .zpl-day-leg[data-tone=\"1\"]{--zpl-leg-bg:#153f42;--zpl-leg-accent:#7ed4b9;}\n .zpl-day-dialog .zpl-day-leg[data-tone=\"2\"]{--zpl-leg-bg:#403252;--zpl-leg-accent:#c7a6eb;}\n .zpl-day-dialog .zpl-day-leg[data-tone=\"3\"]{--zpl-leg-bg:#3e374a;--zpl-leg-accent:#c7b3db;}\n .zpl-day-dialog .zpl-day-leg.is-return{--zpl-leg-bg:#493a2b;--zpl-leg-accent:#e9bd7d;}\n .zpl-day-dialog .zpl-day-leg.is-stop{--zpl-leg-bg:#22485b;--zpl-leg-accent:#98ccd4;margin-top:8px!important;}\n .zpl-day-dialog .zpl-day-between{--zpl-leg-bg:#132e46;--zpl-leg-accent:#557b94;gap:8px;}\n .zpl-day-dialog .zpl-route-label{color:var(--zpl-leg-accent);font-size:11px;font-weight:840;letter-spacing:.045em;text-transform:uppercase;margin-bottom:5px;line-height:1.2}\n .zpl-day-dialog .zpl-route-heading{margin:0 0 7px;column-gap:12px;row-gap:7px;}\n .zpl-day-dialog .zpl-route-heading h3{line-height:1.17;color:#ffe1a4;font-size:clamp(17px,4.7vw,22px);flex-basis:160px;}\n .zpl-day-dialog .zpl-match-title{font-size:clamp(14px,3.8vw,16px);line-height:1.24;font-weight:780;color:#f2f8ff;}\n .zpl-day-dialog :is(.zpl-leg,.zpl-gap) .zpl-muted{font-size:13px;color:#c9deed;line-height:1.25;}\n .zpl-day-dialog .zpl-route-heading .zpl-drive{font-size:13px;gap:5px;}\n .zpl-day-dialog .zpl-route-heading .zpl-drive input{width:53px;min-height:38px;font-size:16px;}\n .zpl-day-dialog .zpl-route-heading .zpl-map{min-height:38px;font-size:13px;padding:5px 9px;}\n .zpl-day-dialog :is(.zpl-leg,.zpl-gap) .zpl-times{margin:10px 0 0;gap:clamp(5px,1.8vw,14px);}\n .zpl-day-dialog .zpl-times>div{background:#071d304d;border-radius:7px;padding:6px;gap:3px;}\n .zpl-day-dialog .zpl-times span{font-size:clamp(10px,2.8vw,13px);line-height:1.1;overflow-wrap:normal;}\n .zpl-day-dialog .zpl-times strong{font-size:clamp(17px,5vw,25px);color:#f4f9ff;}\n .zpl-day-dialog .zpl-gap-options>div{padding:8px;font-size:14px;}\n .zpl-day-dialog .zpl-gap-choice select{min-height:42px;font-size:16px;}\n .zpl-day-dialog .zpl-pref-icon{width:18px;height:18px;vertical-align:-4px;}\n @media(max-width:440px){.zpl-day-dialog .zpl-route-heading{display:grid;justify-items:start;grid-template-columns:minmax(0,1fr);}\n .zpl-day-dialog .zpl-route-heading .zpl-route-inline{justify-self:stretch;width:100%;justify-content:space-between;margin-bottom:2px;}}\n @media(max-width:385px){.zpl-day-dialog .zpl-times:not(.zpl-ret-times){grid-template-columns:repeat(2,minmax(0,1fr));}}\n";
  document.head.append(css);
 }
 const foldState=new Map();let planScroll=0,routeDialog=null,routeDay=null,restoreRouteScroll=0;
@@ -212,8 +213,8 @@ function openRouteDay(key,review=false){
  routeDay=key;render();if(!routeDialog.open)routeDialog.showModal();routeDialog.scrollTop=0;
  if(review)requestAnimationFrame(()=>routeDialog.querySelector('.zpl-gap-review')?.scrollIntoView({block:'nearest'}));
 }
-function mountRouteDay(heading,body){
- const previousScroll=routeDialog.scrollTop,title=el('h2','',heading);title.id='zpl-day-title';
+function mountRouteDay(day,person,body){
+ const previousScroll=routeDialog.scrollTop,title=el('h2','',day);title.id='zpl-day-title';title.append(el('span','zpl-day-person',person));
  const close=btn('✕',()=>routeDialog.close(),'zpl-close');close.setAttribute('aria-label','Tanca el trajecte');close.autofocus=true;
  const head=el('div','zpl-head');head.append(title,close);routeDialog.replaceChildren(head,body);routeDialog.scrollTop=previousScroll;
 }
@@ -361,16 +362,16 @@ function renderPlan(){
   if(routeDay!==key||!routeDialog)continue;
   for(const [i,leg] of d.legs.entries()){
    if(leg.gap)box.append(renderBetween(leg));
-   const event=el('div','zpl-leg');event.append(routeHeading(publicRoute(leg,i===0),leg.from,leg.to,leg.travel),el('div','zpl-match-title',leg.r.title),el('div','zpl-muted',displayVenue(leg.to)));
+   const event=el('section','zpl-leg zpl-day-leg');event.dataset.tone=String(i%4);event.append(el('div','zpl-route-label','Trajecte '+(i+1)),routeHeading(publicRoute(leg,i===0),leg.from,leg.to,leg.travel),el('div','zpl-match-title',leg.r.title),el('div','zpl-muted',displayVenue(leg.to)));
    const times=el('div','zpl-times');
    for(const [label,value] of [['Sortida',leg.depart],[attendanceLabel(leg),leg.call],['Partit',leg.start],['Final est.',leg.end]]){const cell=el('div');cell.append(el('span','',label),el('strong','',hhmm(value)));times.append(cell);}
    event.append(times);box.append(event);
   }
-  const returning=el('div','zpl-leg');returning.append(routeHeading('↩ '+publicRoute(ret,false,true),ret.from,ret.to,ret.travel));const times=el('div','zpl-times zpl-ret-times');for(const [label,value] of [['Sortida',ret.depart],['Arribada',ret.arrival]]){const cell=el('div');cell.append(el('span','',label),el('strong','',hhmm(value)));times.append(cell);}returning.append(times);box.append(returning);
+  const returning=el('section','zpl-leg zpl-day-leg is-return');returning.append(el('div','zpl-route-label','Retorn'),routeHeading('↩ '+publicRoute(ret,false,true),ret.from,ret.to,ret.travel));const times=el('div','zpl-times zpl-ret-times');for(const [label,value] of [['Sortida',ret.depart],['Arribada',ret.arrival]]){const cell=el('div');cell.append(el('span','',label),el('strong','',hhmm(value)));times.append(cell);}returning.append(times);box.append(returning);
   for(const issue of d.issues)box.append(prefIcon(paragraph(issue,'zpl-warning'),'warning'));
   if(d.lunch)box.append(prefIcon(paragraph('Dinar '+hhmm(d.lunch[0])+'–'+hhmm(d.lunch[1]),'zpl-ok'),'meal'));
   else box.append(prefIcon(paragraph(d.unknown?'Dinar pendent':'Sense marge de dinar de '+state.lunch+' min','zpl-warning'),'meal'));
-  mountRouteDay(dayTitle,box);
+  mountRouteDay(dateLabel(d.date),state.people[d.p],box);
  }
  const small=el('div','zpl-provider');small.append(info.box);
  const attr=el('p','zpl-muted');const a=el('a','','Geoapify');a.href='https://www.geoapify.com/';a.target='_blank';a.rel='noopener';const osm=el('a','','© OpenStreetMap');osm.href='https://www.openstreetmap.org/copyright';osm.target='_blank';osm.rel='noopener';attr.append(a,' · ',osm);small.append(attr);dialog.append(small);
@@ -427,7 +428,7 @@ function gapLabel(o){
  return o.free+' min lliures';
 }
 function renderBetween(leg){
- const gap=leg.gap,review=gap.mode==='auto'&&gap.recommended==='home',box=el('div','zpl-gap'+(review?' zpl-gap-review':'')),options=el('div','zpl-gap-options');
+ const gap=leg.gap,review=gap.mode==='auto'&&gap.recommended==='home',box=el('div','zpl-gap zpl-day-between'+(review?' zpl-gap-review':'')),options=el('div','zpl-gap-options');
  for(const [mode,label] of [['direct','Directe'],['home','Passar per casa'],...(gap.other?[['other','Altra parada']]:[])]){
   const opt=gap.options[mode],card=el('div');card.append(el('strong','',label),el('span',opt.free==null||opt.free<0?'zpl-warning':'zpl-ok',gapLabel(opt)));
   const total=opt.stop?(opt.stop.travel==null||opt.travel==null?null:opt.stop.travel+opt.travel):opt.travel;
@@ -449,10 +450,10 @@ function renderBetween(leg){
  if(gap.options.direct.free==null||gap.options.home.free==null||(gap.mode==='other'&&gap.options.other.free==null)){const calc=btn('↻ Calcula alternatives',()=>void calculateRoutes());calc.disabled=calculating;box.append(calc);}
  if(leg.stop){
   const stop=leg.stop;
-  box.append(routeHeading('↩ '+publicRoute(stop,false,true),stop.from,stop.to,stop.travel));
+  const stopCard=el('section','zpl-leg zpl-day-leg is-stop');stopCard.append(el('div','zpl-route-label','Pas intermedi'),routeHeading(publicRoute(stop,false,true),stop.from,stop.to,stop.travel));
   const times=el('div','zpl-times zpl-ret-times');
   for(const [label,value] of [['Arribada a la parada',stop.arrival],['Sortida de la parada',stop.leave]]){const cell=el('div');cell.append(el('span','',label),el('strong','',hhmm(value)));times.append(cell);}
-  box.append(times,paragraph(gapLabel(gap.selected),stop.free==null||stop.free<0?'zpl-warning':'zpl-ok'));
+  stopCard.append(times,paragraph(gapLabel(gap.selected),stop.free==null||stop.free<0?'zpl-warning':'zpl-ok'));box.append(stopCard);
  }
  return box;
 }
