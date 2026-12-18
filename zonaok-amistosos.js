@@ -25,6 +25,8 @@ function validSide(side){
 const teamKey=t=>[t.scope,norm(t.category),norm(t.name)].join('|');
 const fixtureKey=r=>[teamKey(r.home),teamKey(r.away),r.date,r.time,norm(r.category)].join('|');
 const ENTRY_COLORS={default:'Per defecte',blue:'Blau cel',green:'Verd',purple:'Lila',rose:'Rosa',amber:'Ambre',slate:'Gris'};
+const FRIENDLY_DEFAULT_COLOR='#444444';
+const entryColor=(row)=>row.cardColor&&row.cardColor!=='default'?row.cardColor:row.kind==='training'?'default':FRIENDLY_DEFAULT_COLOR;
 const ENTRY_COLOR_HEX=/^#[0-9a-f]{6}$/i;
 const ENTRY_PRESETS={blue:'#dbefff',green:'#d6f1dc',purple:'#ede1fc',rose:'#f9e1eb',amber:'#fff0cc',slate:'#e4ebf1'};
 function cardTones(hex){
@@ -363,12 +365,12 @@ async function syncPrivateSnapshot(client,spec,record,secret,api){
  return {snapshot,error};
 }
 
-if(typeof module!=='undefined'&&module.exports){module.exports={privateDeviceRecord,privateLocalSnapshot,privateEditedSnapshot,samePrivateSnapshot,syncPrivateSnapshot,privateBackupKeys,encryptPrivateBackup,decryptPrivateBackup,privateBackupSync,cardTones,trainingTypeChoices,friendlyCalendar,entryDetails,cleanRow,decode,encode,mergeRows,inPeriod,catalogFrom,categoryFamily,teamKey,scoresOnDevice,publicationMatch,isDay,localNow,cleanTraining,decodeTraining,encodeTraining,trainingKey,withoutDuplicates,TRAIN_TYPES,trainingCalendar,savePublicTraining,savePublicFriendly,publisherKeyFromInput};return;}
+if(typeof module!=='undefined'&&module.exports){module.exports={privateDeviceRecord,privateLocalSnapshot,privateEditedSnapshot,samePrivateSnapshot,syncPrivateSnapshot,privateBackupKeys,encryptPrivateBackup,decryptPrivateBackup,privateBackupSync,entryColor,cardTones,trainingTypeChoices,friendlyCalendar,entryDetails,cleanRow,decode,encode,mergeRows,inPeriod,catalogFrom,categoryFamily,teamKey,scoresOnDevice,publicationMatch,isDay,localNow,cleanTraining,decodeTraining,encodeTraining,trainingKey,withoutDuplicates,TRAIN_TYPES,trainingCalendar,savePublicTraining,savePublicFriendly,publisherKeyFromInput};return;}
 const document=root.document;
 const make=(tag,cls,label)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(label!=null)e.textContent=label;return e;};
 const applyEntryColor=(card,row)=>{
- const c=row.cardColor;
- if(!c||c==='default')return card;
+ const c=entryColor(row);
+ if(c==='default')return card;
  card.dataset.zokEntryColor=c;
  if(ENTRY_COLOR_HEX.test(c)){
    const {light,dark}=cardTones(c),bg=card.classList.contains('zok-friendly-player-card')?dark:light;
@@ -1000,10 +1002,10 @@ function dateTimeFields(record,kind){
  return {line,date,time,duration};
 }
 function colorField(record,kind){
- const wrap=make('div','zok-friendly-color'),label=make('span','','Color de la targeta'),
+ const wrap=make('div','zok-friendly-color'),label=make('span','','Color de fons'),
    picker=make('input','zok-favorite-color zok-entry-color-picker'),reset=button('Per defecte','zok-entry-reset-color');
- picker.type='color';picker.setAttribute('aria-label','Color de la targeta');picker.title='Color de la targeta';
- const base=kind==='training'?'#d0f0e9':'#ffffff';
+ picker.type='color';picker.setAttribute('aria-label','Color de fons');picker.title='Color de fons';
+ const base=kind==='training'?'#d0f0e9':FRIENDLY_DEFAULT_COLOR;
  let value=record?.cardColor||'default';
  const refresh=()=>{picker.value=ENTRY_COLOR_HEX.test(value)?value:ENTRY_PRESETS[value]||base;reset.disabled=value==='default';};
  picker.addEventListener('input',()=>{value=picker.value;reset.disabled=false;});
