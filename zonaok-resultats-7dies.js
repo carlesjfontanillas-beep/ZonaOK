@@ -580,7 +580,8 @@
     const teams = make('div', 'teams');
     const center = make('div', 'middle');
     const score = activePeriod !== 'upcoming' && (activePeriod!=='season'||rowDateKey(row)<=madridTimeKey(new Date())) && validResult(row) ? `${Number(row.homeScore)} : ${Number(row.awayScore)}` : '– : –';
-    center.append(make('strong', 'score', score));
+    const community=activePeriod==='live'&&!validResult(row)?window.ZonaOKCommunity?.communityScore?.(row):null;
+    center.append(make('strong', 'score', community?community.home+' : '+community.away:score));
     if(activePeriod==='live'){
       const liveScore=validResult(row);
       const confirmed=liveStatus.test(norm(row.status)) || (isNacional(row)&&liveScore);
@@ -593,6 +594,7 @@
       label.append(dot,make('span','',confirmed?'LIVE':overdue?'Pendent de resultat':'En joc'));
       label.title=confirmed?(liveScore?'Marcador provisional de '+(row.federation==='HE'?'RFEP':'FECAPA'):'Partit en directe'):overdue?'Hora prevista superada · pendent de resultat oficial':'Hora d’inici prevista · pendent de confirmar';
       label.setAttribute('aria-label',label.title);
+      if(community){label.className='zok-recent-live is-community';label.replaceChildren(make('span','','Usuaris · prov.'));label.title='Marcador provisional anotat pels usuaris; no és oficial de FECAPA';label.setAttribute('aria-label',label.title);}
       center.append(label);
     } else if((activePeriod==='past'||activePeriod==='season'&&rowDateKey(row)<madridTimeKey(new Date())&&confirmedFinish(row,madridTimeKey(new Date()))) && !validResult(row)){
       const label=make('small','zok-recent-live is-pending-result','Sense resultat');
@@ -942,6 +944,7 @@
       #${ID} .zok-recent-card .zok-recent-live.is-live{background:#e2f5e8;border-radius:4px;padding:2px 3px;letter-spacing:.3px}
       #${ID} .zok-recent-card .zok-live-dot{display:inline-block;flex:0 0 6px;width:6px;height:6px;border-radius:50%;background:#159447}
       #${ID} .zok-recent-card .zok-recent-live.is-estimated{font-size:8px;color:#087b3b}
+      #${ID} .zok-recent-card .zok-recent-live.is-community{color:#7a4c00;white-space:normal;line-height:1.04;}
       #${ID} .zok-recent-card .zok-recent-live.is-pending-result{color:#946000;font-size:9px;white-space:normal;text-align:center;line-height:1.15}
       #${ID} .zok-recent-card .is-pending-result .zok-live-dot{background:#d99a25}
       #${ID} .zok-recent-card .is-estimated .zok-live-dot{background:#159447}
@@ -1068,6 +1071,8 @@
     // El botó nou no té data-tab: no interfereix amb el selectSection d'app.js.
     window.ZonaOKRefreshRecent=()=>openResults(true);
     window.addEventListener('zonaok:incident-scores',()=>{if(!panel.hidden&&periodLoaded)selectPeriod(activePeriod)});
+    let communityFrame=0;
+    window.addEventListener('zonaok:community-score',()=>{if(!panel.hidden&&periodLoaded&&activePeriod==='live'&&!communityFrame)communityFrame=requestAnimationFrame(()=>{communityFrame=0;if(!panel.hidden&&activePeriod==='live')renderCards();});});
     window.addEventListener('zonaok:federacio-canvi',async()=>{if(!document.body.classList.contains('zok-recent-mode')||panel.hidden)return;clubFilter.value='';categoryFilter.value='';onlyMissingActa=false;matches=[];loadedRows=[];periodLoaded=false;content.replaceChildren();if(pendingLoad)await pendingLoad;if(document.body.classList.contains('zok-recent-mode')&&!panel.hidden)await openResults(true)});
     // Reclassificació local mentre el menú és visible, sense activar importacions.
     let lastMinute = '', lastRead = Date.now();

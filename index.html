@@ -3476,7 +3476,9 @@ function zonaokDuelEnhance(card,row){
  zonaokRefreshCardLive(card,row);
 }
 function zonaokDuelSync(card,row,liveLabel){
- const [state,long,short]=zonaokDuelState(row,liveLabel,localDate());
+ let [state,long,short]=zonaokDuelState(row,liveLabel,localDate());
+ const community=!scorePresent(row)?window.ZonaOKCommunity?.communityScore?.(row):null;
+ if(community){state='live';long='Usuaris · Provisional';short='Usuaris';}
  card.dataset.zokDuelState=state;
  card.querySelector('.zok-duel-status-long').textContent=long;
  card.querySelector('.zok-duel-status-short').textContent=short;
@@ -3486,7 +3488,7 @@ function zonaokDuelSync(card,row,liveLabel){
  if(camera)camera.hidden=state!=='live';
  if(acta)acta.hidden=state!=='final';
  const score=card.querySelector('.score');
- if(score){const val=scorePresent(row)?row.homeScore+' : '+row.awayScore:'— : —';if(score.textContent!==val)score.textContent=val}
+ if(score){const val=scorePresent(row)?row.homeScore+' : '+row.awayScore:community?community.home+' : '+community.away:'— : —';if(score.textContent!==val)score.textContent=val;if(community)score.title='Marcador provisional aportat pels usuaris; no és oficial de FECAPA';else if(score.title==='Marcador provisional aportat pels usuaris; no és oficial de FECAPA')score.removeAttribute('title');}
 }
 function zonaokRefreshCardLive(card,row){
  const note=card.querySelector('.zok-shared-match-live');if(!note)return;
@@ -3503,6 +3505,7 @@ function zonaokRefreshCardLive(card,row){
 const zonaokCardLiveRows=new WeakMap();
 function zonaokRefreshVisibleMatchStates(){document.querySelectorAll('.match[data-zok-shared-live]').forEach(card=>{const row=zonaokCardLiveRows.get(card);if(row)zonaokRefreshCardLive(card,row)});}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)zonaokRefreshVisibleMatchStates()});
+window.addEventListener('zonaok:community-score',zonaokRefreshVisibleMatchStates);
 setInterval(()=>{if(!document.hidden)zonaokRefreshVisibleMatchStates()},10000);
 function createCard(r,id){r=window.ZonaOKLiveIncidents?.overlayScore(r)||r;const he=r.federation==='HE',ws=r.federation==='WS',heLive=heLiveCard(r),prediction=!ws&&!heLive&&window.ZonaOKPrediction?.pending(r),actaUrl=he?'':prediction?'':savedActaLink(r,id),hasActa=ws?!!window.ZonaOKFederacions?.hasActa(r):he?(heLive||window.ZonaOKFederacions?.hasActa(r)):!!actaUrl;const c=mk('article','match gray');window.ZonaOKApplyFavoriteCardColor?.(c,r);c.dataset.zokPlanning=JSON.stringify({id:(r.officialMatchId||r.matchId||r.id)?(r.federation||'HC')+':'+String(r.officialMatchId||r.matchId||r.id):'',date:r.iso,time:r.time,title:(r.home||'')+' – '+(r.away||''),category:r.competition,venue:r.venue,kind:'match'});
 const top=mk('div','match-top'),pill=mk('span','pill',r.competition||LEAGUES[id]?.name||'FECAPA'),statusLabel=dateStatus(r),tag=mk('span','tag',/^Programat(?:\s*·\s*(?:HE|lectura Safari))?$/i.test(statusLabel.trim())?'':statusLabel);top.append(pill,tag);c.append(top);
@@ -5142,10 +5145,10 @@ window.ZonaOKRefreshMatches=window.ZonaOKRefreshSources=async function(){
 })();
 </script>
 <script defer src="zonaok-gestos.js?v=20261218-lliscar-setmanes2"></script>
-  <script defer src="zonaok-community.js?v=20261218-incidencies-en-joc18"></script>
+  <script defer src="zonaok-community.js?v=20261218-acta-usuaris1"></script>
   <script defer src="zonaok-live-incidents.js?v=20261218-home-visors1"></script>
   <script defer src="zonaok-amistosos.js?v=20261218-incidencies-en-joc18"></script>
-  <script defer src="zonaok-resultats-7dies.js?v=20261218-hc-anota-acta2"></script>
+  <script defer src="zonaok-resultats-7dies.js?v=20261218-acta-usuaris1"></script>
   <script defer src="zonaok-player-totals.js?v=20261216-actes-fitxes1"></script>
   <script defer src="zonaok-golejadors.js?v=20261128-incidencies2"></script>
 

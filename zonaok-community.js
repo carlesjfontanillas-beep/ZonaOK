@@ -28,6 +28,8 @@ function nearKickoff(row,now=Date.now()){
 }
 let listings=new Map(),loadedAt=0,inflight=null,dialog;
 const mounted=new WeakMap(), latestOfficial=new Map(), personalPrefix='zonaok.official-notes.v1:';
+const scores=new Map(),scorePoll=new Map();let scoreInflight=0;
+function eligible(row){return !!row&&(row.federation||'HC')==='HC'&&!row.friendly&&!row.isFriendly&&!/NACIONAL CATALANA/.test(norm(row.competition));}
 let buttonsScheduled=false;
 function scheduleButtons(){if(buttonsScheduled)return;buttonsScheduled=true;queueMicrotask(()=>{buttonsScheduled=false;updateButtons();});}
 const finalStatus=/FINAL|ACABAT|TERMINAT|FINISHED|FINALIZAD/;
@@ -36,7 +38,7 @@ const inPlay=/EN JOC|EN JUEGO|EN DIRECTE|LIVE|PLAYING|IN PROGRESS|EN CURS|DESCAN
 const officialRow=row=>window.ZonaOKLiveIncidents?.overlayScore?.(row)||row;
 function officialNumbers(row){const r=officialRow(row);return Number.isInteger(r.homeScore)&&Number.isInteger(r.awayScore)?[r.homeScore,r.awayScore]:[null,null];}
 function personalKey(row){
- if(!row||row.friendly||row.isFriendly||(row.federation||'HC')!=='HC'||!norm(row.home)||!norm(row.away)||norm(row.home)===norm(row.away))return '';
+ if(!eligible(row)||!norm(row.home)||!norm(row.away)||norm(row.home)===norm(row.away))return '';
  const iso=String(row.iso||'').slice(0,10),time=String(row.time||'').slice(0,5),group=norm(row.competition);
  if(!/^\d{4}-\d{2}-\d{2}$/.test(iso)||!/^\d\d:\d\d$/.test(time)||!group)return '';
  // Keep private notes on the same scheduled fixture when an official ID is added mid-match.
@@ -65,7 +67,34 @@ function rememberOfficial(row){
 }
 function getShared(row){
  const key=keyFor(row),m=listings.get(key);
- return m&&Date.now()<m.close&&norm(row.home)===norm(m.home)&&norm(row.away)===norm(m.away)?m:null;
+ return eligible(row)&&m&&Date.now()<m.close&&norm(row.home)===norm(m.home)&&norm(row.away)===norm(m.away)?m:null;
+}
+function acceptScore(id,feed){
+ if(!listings.has(id)||feed?.source!=='community'||feed.matchId!==id||!Array.isArray(feed.events)||!Number.isInteger(feed.revision))return;
+ const prev=scores.get(id);if(prev&&feed.revision<prev.revision)return;
+ let home=0,away=0;const seen=new Set();
+ for(const event of feed.events){
+  if(event?.kind!=='goal'||!uuid.test(event.id)||seen.has(event.id))continue;
+  if(event.side==='home'){home++;seen.add(event.id);}
+  if(event.side==='away'){away++;seen.add(event.id);}
+ }
+ scores.set(id,{home,away,revision:feed.revision,hasGoals:seen.size>0});
+ if((home||away||prev?.hasGoals)&&(home!==prev?.home||away!==prev?.away))
+  window.dispatchEvent(new CustomEvent('zonaok:community-score',{detail:{id}}));
+}
+function pollScore(match){
+ if(document.hidden||scoreInflight>=3||Date.now()-12000<(scorePoll.get(match.id)||0))return;
+ scorePoll.set(match.id,Date.now());scoreInflight++;
+ void call(match.id).then(feed=>acceptScore(match.id,feed)).catch(()=>{}).finally(()=>{scoreInflight--;});
+}
+function communityScore(row){
+ if(!eligible(row)||!localOpen(row)||officialNumbers(row)[0]!==null)return null;
+ const match=getShared(row),score=match&&scores.get(match.id);
+ return score?.hasGoals?{home:score.home,away:score.away}:null;
+}
+function openPreferred(row){
+ if(!localOpen(row))return;
+ const shared=getShared(row);if(shared)open(row,shared.id);else openPersonal(row);
 }
 function makeOfficialNotes(row){
  const key=personalKey(row),storageKey=personalPrefix+key;
@@ -97,7 +126,12 @@ function updateButtons(){
  for(const n of document.querySelectorAll('.zok-community-trigger')){
   const row=mounted.get(n),key=personalKey(row),current=key?latestOfficial.get(key)||row:row;
   const local=key&&localOpen(current)&&typeof window.ZonaOKOfficialIncidentEditor==='function';
-  n.hidden=!current||!(key?local:getShared(current));
+  const shared=current&&localOpen(current)&&getShared(current);
+  n.hidden=!current||!(local||shared);
+  n.textContent='Acta';
+  n.title=shared?'Acta en directe · Anotacions dels usuaris':'Acta en directe · Notes privades en aquest dispositiu';
+  n.setAttribute('aria-label',n.title);
+  if(shared&&officialNumbers(current)[0]===null)pollScore(shared);
   n.style.setProperty('display',n.hidden?'none':'',n.hidden?'important':'');
  }
 }
@@ -111,13 +145,14 @@ function discover(){
  if(inflight||document.hidden||Date.now()-loadedAt<30000)return inflight;
  inflight=call('').then(data=>{
    listings=new Map((Array.isArray(data.matches)?data.matches:[]).filter(x=>keyRe.test(x.id)&&Number.isFinite(x.close)).map(x=>[x.id,x]));
- }).catch(()=>{listings=new Map();}).finally(()=>{loadedAt=Date.now();inflight=null;updateButtons();});
+  for(const id of scores.keys())if(!listings.has(id)){const prev=scores.get(id);scores.delete(id);scorePoll.delete(id);if(prev?.hasGoals)window.dispatchEvent(new CustomEvent('zonaok:community-score',{detail:{id}}));}
+ }).catch(()=>{}).finally(()=>{loadedAt=Date.now();inflight=null;updateButtons();});
  return inflight;
 }
 function attach(container,row){
- if(!container||!row)return;
+ if(!container||!eligible(row))return;
  const personal=personalKey(row),id=keyFor(row);
- if(!personal&&(!id||!nearKickoff(row)))return;
+ if(!personal)return;
  if(personal){
   const kickoff=String(row.iso).slice(0,10)+' '+String(row.time).slice(0,5);
   if(kickoff<madrile.format(new Date(Date.now()-3*3600e3))||kickoff>madrile.format(new Date(Date.now()+24*3600e3)))return;
@@ -125,13 +160,13 @@ function attach(container,row){
  }
  const existing=Array.from(container.children).find(n=>n.classList.contains('zok-community-trigger'));
  if(existing){mounted.set(existing,row);scheduleButtons();return;}
- const n=button('Anota',()=>personal?openPersonal(row):open(row,id),'light zok-community-trigger');n.hidden=true;n.style.setProperty('display','none','important');n.dataset.id=id;
+ const n=button('Acta',()=>{const r=mounted.get(n)||row;openPreferred(latestOfficial.get(personalKey(r))||r);},'light zok-community-trigger');n.hidden=true;n.style.setProperty('display','none','important');n.dataset.id=id;
  n.setAttribute('aria-label','Anota incidències del partit');n.title='Anota incidències del partit';n.setAttribute('aria-haspopup','dialog');
  mounted.set(n,row);container.append(n);scheduleButtons();if(id&&nearKickoff(row))void discover();
 }
 function style(){
  if(document.getElementById('zok-community-style'))return;
- const s=make('style');s.id='zok-community-style';s.textContent='.zok-community-trigger[hidden]{display:none!important}.zok-community-dialog{width:min(94vw,560px);max-height:88dvh;overflow:auto;background:#102842;color:#fff;border:1px solid #395e7b;border-radius:16px;padding:14px}.zok-community-dialog::backdrop{background:#021020ba}.zok-community-dialog h2{color:#fbc252;margin:4px 0}.zok-community-dialog button,.zok-community-dialog select,.zok-community-dialog input{min-height:44px;font:inherit;border:1px solid #5e87a1;border-radius:8px;color:#fff;background:#1f4865;padding:6px;max-width:100%}.zok-community-dialog button[aria-pressed=true]{background:#8ad6f8;color:#11243c}.zok-community-dialog button:disabled{opacity:.55}.zok-community-dialog .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:6px 0}.zok-community-dialog .row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.zok-community-dialog [role=status]{min-height:1.6em}.zok-community-dialog li{margin:4px 0}.zok-community-dialog li button{margin-left:8px}';
+ const s=make('style');s.id='zok-community-style';s.textContent='.zok-community-trigger[hidden]{display:none!important}.zok-community-trigger:not([hidden]){background:#08743a!important;color:#fff!important;border-color:#08743a!important;font-weight:850}.zok-community-dialog .user-notes{color:#ffdc91;font-weight:750}.zok-community-dialog .zok-community-official{color:#c3d9e8}.zok-community-dialog{width:min(94vw,560px);max-height:88dvh;overflow:auto;background:#102842;color:#fff;border:1px solid #395e7b;border-radius:16px;padding:14px}.zok-community-dialog::backdrop{background:#021020ba}.zok-community-dialog h2{color:#fbc252;margin:4px 0}.zok-community-dialog button,.zok-community-dialog select,.zok-community-dialog input{min-height:44px;font:inherit;border:1px solid #5e87a1;border-radius:8px;color:#fff;background:#1f4865;padding:6px;max-width:100%}.zok-community-dialog button[aria-pressed=true]{background:#8ad6f8;color:#11243c}.zok-community-dialog button:disabled{opacity:.55}.zok-community-dialog .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:6px 0}.zok-community-dialog .row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.zok-community-dialog [role=status]{min-height:1.6em}.zok-community-dialog li{margin:4px 0}.zok-community-dialog li button{margin-left:8px}';
  document.head.append(s);
 }
 function getEditor(){
@@ -147,15 +182,40 @@ function open(row,id){
  style();if(dialog?.open)dialog.close();
  const d=make('dialog','', 'zok-community-dialog');dialog=d;d.setAttribute('aria-label','Incidències comunitàries');
  const messages=make('p','Carregant les incidències…');messages.setAttribute('role','status');
- const info=make('p','Provisional · Aquest marcador no modifica el resultat oficial.');
- const official=make('p','Marcador oficial · —'),score=make('h3','—'),teamBar=make('div','','row'),form=make('div','','row'),tiles=make('div','','tiles');
+ const info=make('p','Anotacions dels usuaris · No són dades oficials de FECAPA.','user-notes');
+ const official=make('p','Marcador oficial FECAPA · —','zok-community-official'),score=make('h3','—'),teamBar=make('div','','row'),form=make('div','','row'),tiles=make('div','','tiles');
  const minute=make('input');minute.type='number';minute.min='0';minute.max='120';minute.placeholder='Minut';minute.setAttribute('aria-label','Minut opcional');
  const person=make('select');person.setAttribute('aria-label','Jugador opcional');
- const history=make('ol');history.setAttribute('aria-label','Historial d’incidències');
+ const history=make('ol');history.setAttribute('aria-label','Incidències anotades pels usuaris');
  const editor=getEditor(),ownershipKey=root+'.'+id;
  let own=new Set();try{const saved=JSON.parse(localStorage.getItem(ownershipKey)||'[]');if(Array.isArray(saved))own=new Set(saved.filter(x=>typeof x==='string'&&uuid.test(x)));}catch(_){}
  const saveOwn=()=>{try{localStorage.setItem(ownershipKey,JSON.stringify([...own]));}catch(_){}};
  let snapshot=null,side='',busy=false,reading=false;const team={};
+ const current=()=>latestOfficial.get(personalKey(row))||row;
+ const privateNotes=()=>{try{return makeOfficialNotes(current()).load().events.filter(e=>['goal','foul','direct','penalty','blue','red'].includes(e?.kind)&&['home','away'].includes(e.team)&& (e.minute==null||Number.isInteger(e.minute)&&e.minute>=0&&e.minute<=120));}catch(_){return [];}};
+ const privateButton=button('Notes privades',()=>{d.close();openPersonal(current());});
+ const shareNotes=button('Comparteix notes privades',()=>void publishPrivate());shareNotes.disabled=true;
+ async function noteId(e,i){
+  const hex=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify([editor,id,i,e.kind,e.team,e.minute??null]))))].slice(0,16).map(n=>n.toString(16).padStart(2,'0')).join('');
+  return hex.slice(0,8)+'-'+hex.slice(8,12)+'-4'+hex.slice(13,16)+'-a'+hex.slice(17,20)+'-'+hex.slice(20,32);
+ }
+ async function publishPrivate(){
+  const notes=privateNotes().slice(0,40);
+  if(busy||!snapshot?.writable||!editor||!notes.length||!localOpen(current()))return;
+  if(!confirm('Compartir '+notes.length+' anotacions d’aquest partit amb els usuaris de ZonaOK? No es copiaran noms ni fases.'))return;
+  busy=true;shareNotes.disabled=true;messages.textContent='Compartint…';let sent=0;
+  try{
+   for(let i=0;i<notes.length;i++){
+    if(!d.open||!localOpen(current())||!snapshot?.writable)break;
+    const e=notes[i],requestId=await noteId(e,i);
+    if(snapshot.events.some(x=>x.id===requestId))continue;
+    const data=await call(id,{op:'add',requestId,kind:e.kind,side:e.team,minute:e.minute??null,playerId:null},editor);
+    own.add(requestId);saveOwn();sent++;if(d.open)draw(data);
+   }
+   if(d.open)messages.textContent=sent?sent+' anotacions compartides.':'No hi ha anotacions noves per compartir.';
+  }catch(_){if(d.open)messages.textContent=sent+' anotacions compartides. Torna-ho a provar per continuar sense duplicar-les.';}
+  finally{busy=false;if(d.open)shareNotes.disabled=!snapshot?.writable||!privateNotes().length;}
+ }
  const teamLabel=x=>x==='home'?m.home:m.away;
  for(const x of ['home','away']){
   team[x]=button(teamLabel(x),()=>{side=x;for(const k of Object.keys(team))team[k].setAttribute('aria-pressed',String(k===x));drawRoster(true);});
@@ -170,13 +230,14 @@ function open(row,id){
  function draw(feed){
   if(!d.open||feed.source!=='community'||feed.matchId!==id||!Array.isArray(feed.events)||!Number.isInteger(feed.revision))throw Error('wrong');
   if(snapshot&&feed.revision<snapshot.revision)return;
-  snapshot={...feed,events:feed.events.filter(e=>ow(labels,e.kind)&&uuid.test(e.id))};
+  snapshot={...feed,events:feed.events.filter(e=>e&&ow(labels,e.kind)&&uuid.test(e.id))};
+  acceptScore(id,feed);shareNotes.disabled=busy||!feed.writable||!editor||!privateNotes().length;
   const eventList=snapshot.events;
   const phase=eventList.findLast(e=>phases.includes(e.kind))?.kind;
   const tally=x=>eventList.filter(e=>e.kind==='goal'&&e.side===x).length;
   const officialMatch=latestOfficial.get(personalKey(row))||row,[homeScore,awayScore]=officialNumbers(officialMatch);
-  official.textContent='Marcador oficial · '+(homeScore===null?'—':homeScore+' – '+awayScore);
-  score.textContent='Comunitat · '+(phase?labels[phase]+' · ':'')+tally('home')+' – '+tally('away');
+  official.textContent='Marcador oficial FECAPA · '+(homeScore===null?'—':homeScore+' – '+awayScore);
+  score.textContent='Marcador provisional · '+(phase?labels[phase]+' · ':'')+tally('home')+' – '+tally('away');
   drawRoster(false);
   for(const b of tiles.children)b.disabled=!feed.writable||!editor;
   history.replaceChildren(...eventList.toReversed().map(e=>{
@@ -193,9 +254,9 @@ function open(row,id){
   finally{reading=false;}
  }
  async function change(intent){
-  if(busy||!snapshot?.writable||!editor)return;busy=true;messages.textContent='Desant…';
+  if(busy||!snapshot?.writable||!editor||!localOpen(current()))return;busy=true;messages.textContent='Desant…';
   try{
-   const data=await call(id,intent,editor);
+   const data=await call(id,intent,editor);acceptScore(id,data);
    if(intent.op==='add')own.add(intent.requestId);else own.delete(intent.eventId);saveOwn();
    if(d.open){draw(data);messages.textContent=intent.op==='add'?'Incidència compartida.':'Incidència eliminada.';if(intent.op==='add')person.value='';}
   } catch(e){if(d.open)messages.textContent=e.message==='429'?'Massa canvis seguits. Espera un moment.':e.message==='409'?'Ja no es poden desar canvis.':'No s’ha pogut confirmar el canvi. Comprova l’historial.';}
@@ -210,10 +271,10 @@ function open(row,id){
  }
  for(const [k,v] of Object.entries(labels)){const b=button(v,()=>add(k));b.disabled=true;tiles.append(b);}
  form.append(minute,person);
- d.append(button('Tanca',()=>d.close()),make('h2',m.home+' – '+m.away),info,official,score,teamBar,form,tiles,messages,history);
+ d.append(button('Tanca',()=>d.close()),make('h2',m.home+' – '+m.away),info,official,score,teamBar,form,tiles,messages,make('h3','Incidències · Anotacions dels usuaris'),history,privateButton,shareNotes);
  document.body.append(d);d.showModal();void refresh();const loop=setInterval(refresh,5000);
  d.addEventListener('close',()=>{clearInterval(loop);d.remove();if(dialog===d)dialog=null;},{once:true});
 }
-window.ZonaOKCommunity={attach,refresh:row=>{rememberOfficial(row);scheduleButtons();}};
-setInterval(()=>{if(document.querySelector('.zok-community-trigger')){updateButtons();void discover();}},30000);
+window.ZonaOKCommunity={attach,communityScore,refresh:row=>{rememberOfficial(row);scheduleButtons();}};
+setInterval(()=>{if(!document.hidden&&document.querySelector('.zok-community-trigger')){updateButtons();void discover();}},6000);
 })();
