@@ -262,7 +262,7 @@ async function decryptPrivateBackup(crypto,key,kind,packet){
  const plaintext=await crypto.subtle.decrypt({name:'AES-GCM',iv,additionalData:new TextEncoder().encode(PRIVATE_BACKUP_SCHEMA+':'+kind)},key,backupFromB64(packet.ciphertext));
  return new TextDecoder('utf-8',{fatal:true}).decode(plaintext);
 }
-function privateBackupSync(client,{kind,storageKey,decodeRows,encodeRows,secret,api,restore}){
+function privateBackupSync(client,{kind,storageKey,decodeRows,encodeRows,secret,api,restore,deletedIds=[]}){
  const storage=client.localStorage,crypto=client.crypto,ack='zonaok.private.backup.ack.v1.'+kind;
  const digest=async raw=>backupHex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw)));
  return (async()=>{
@@ -290,7 +290,8 @@ function privateBackupSync(client,{kind,storageKey,decodeRows,encodeRows,secret,
    let raw=before;
    if(last===null&&remoteRaw!==null){
      // First migration, or a lost sync marker: preserve all existing entries; local edits win.
-     const rows=new Map(decodeRows(remoteRaw).map(r=>[r.id,r]));
+     const deleted=new Set(deletedIds);
+     const rows=new Map(decodeRows(remoteRaw).filter(r=>!deleted.has(r.id)).map(r=>[r.id,r]));
      for(const row of decodeRows(before))rows.set(row.id,row);
      raw=encodeRows([...rows.values()]);decodeRows(raw);
      if(raw!==before){storage.setItem(storageKey,raw);restore();}
@@ -306,7 +307,63 @@ function privateBackupSync(client,{kind,storageKey,decodeRows,encodeRows,secret,
  })();
 }
 
-if(typeof module!=='undefined'&&module.exports){module.exports={privateBackupKeys,encryptPrivateBackup,decryptPrivateBackup,privateBackupSync,cardTones,trainingTypeChoices,friendlyCalendar,entryDetails,cleanRow,decode,encode,mergeRows,inPeriod,catalogFrom,categoryFamily,teamKey,scoresOnDevice,publicationMatch,isDay,localNow,cleanTraining,decodeTraining,encodeTraining,trainingKey,withoutDuplicates,TRAIN_TYPES,trainingCalendar,savePublicTraining,savePublicFriendly,publisherKeyFromInput};return;}
+
+// The same per-installation IndexedDB stores an independent complete snapshot, not
+// only the cloud key. A transaction makes every local edit durable before UI success.
+function privateDeviceRecord(indexedDB,field,change){
+ return new Promise((resolve,reject)=>{
+   const open=indexedDB.open('zonaok-private-backup-v1',1);
+   open.onupgradeneeded=()=>{if(!open.result.objectStoreNames.contains('device'))open.result.createObjectStore('device');};
+   open.onerror=()=>reject(Error('Magatzem privat no disponible.'));
+   open.onblocked=()=>reject(Error('Magatzem privat bloquejat.'));
+   open.onsuccess=()=>{
+     const db=open.result;let result,failed;
+     try{
+       const tx=db.transaction('device',change?'readwrite':'readonly'),store=tx.objectStore('device'),req=store.get(field);
+       req.onsuccess=()=>{try{
+         const current=req.result??null;
+         if(!change){result=current;return;}
+         const next=change(current);result=next===undefined?current:next;
+         if(next!==undefined)store.put(next,field);
+       }catch(e){failed=e;tx.abort();}};
+       tx.oncomplete=()=>{db.close();resolve(result??null);};
+       tx.onabort=tx.onerror=()=>{db.close();reject(failed||Error('No s’ha pogut desar el registre privat.'));};
+     }catch(e){db.close();reject(e);}
+   };
+ });
+}
+function privateLocalSnapshot(raw,decodeRows){
+ try{if(raw!==null)decodeRows(raw);}catch{raw=null;}
+ return {raw,ack:null,deleted:[]};
+}
+function privateEditedSnapshot(current,expectedRaw,raw,decodeRows){
+ if(!current||current.raw!==expectedRaw)throw Error('El registre ha canviat en una altra finestra. Torna a provar-ho.');
+ const previous=current.raw===null?[]:decodeRows(current.raw),next=decodeRows(raw),ids=new Set(next.map(r=>r.id));
+ const deleted=new Set(current.deleted||[]);
+ for(const row of previous)if(!ids.has(row.id))deleted.add(row.id);
+ for(const id of ids)deleted.delete(id);
+ return {raw,ack:current.ack??null,deleted:[...deleted]};
+}
+function samePrivateSnapshot(a,b){
+ return !!a&&!!b&&a.raw===b.raw&&a.ack===b.ack&&JSON.stringify(a.deleted||[])===JSON.stringify(b.deleted||[]);
+}
+async function syncPrivateSnapshot(client,spec,record,secret,api){
+ // Work against an isolated snapshot: localStorage may disappear or change while
+ // the request is in flight, and must never become the source of a destructive PUT.
+ const ack='zonaok.private.backup.ack.v1.'+spec.kind;
+ const snapshot={...record,deleted:[...(record.deleted||[])]};
+ const storage={getItem:k=>k===spec.storageKey?snapshot.raw:k===ack?snapshot.ack:null,
+   setItem(k,v){if(k===spec.storageKey)snapshot.raw=v;else if(k===ack)snapshot.ack=v;}};
+ let error=null;
+ try{
+   await privateBackupSync({localStorage:storage,crypto:client.crypto,fetch:client.fetch.bind(client)},
+     {...spec,secret,api,restore(){},deletedIds:snapshot.deleted});
+   snapshot.deleted=[];
+ }catch(e){error=e;}
+ return {snapshot,error};
+}
+
+if(typeof module!=='undefined'&&module.exports){module.exports={privateDeviceRecord,privateLocalSnapshot,privateEditedSnapshot,samePrivateSnapshot,syncPrivateSnapshot,privateBackupKeys,encryptPrivateBackup,decryptPrivateBackup,privateBackupSync,cardTones,trainingTypeChoices,friendlyCalendar,entryDetails,cleanRow,decode,encode,mergeRows,inPeriod,catalogFrom,categoryFamily,teamKey,scoresOnDevice,publicationMatch,isDay,localNow,cleanTraining,decodeTraining,encodeTraining,trainingKey,withoutDuplicates,TRAIN_TYPES,trainingCalendar,savePublicTraining,savePublicFriendly,publisherKeyFromInput};return;}
 const document=root.document;
 const make=(tag,cls,label)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(label!=null)e.textContent=label;return e;};
 const applyEntryColor=(card,row)=>{
@@ -365,49 +422,89 @@ const backupApi=trainingWriteUrl.replace(/\/trainings$/,'/private-backups');
 function privateBackupNotice(){
  if(homeStatus&&backupStatus)homeStatus.textContent=backupStatus;
 }
-// Separate IndexedDB copy of the key survives loss of only localStorage.
+// Existing key and permanent event snapshots share the per-installation database.
+const privateSpecs={
+ friendlies:{kind:'friendlies',storageKey:KEY,decodeRows:decode,encodeRows:encode},
+ trainings:{kind:'trainings',storageKey:TRAIN_KEY,decodeRows:decodeTraining,encodeRows:encodeTraining}
+};
+const privateRecords={};
+const privateRecordField=kind=>'events:'+kind;
+function legacyItem(key){try{return root.localStorage.getItem(key);}catch{return null;}}
+function mirrorPrivate(spec,record){
+ try{
+   if(record.raw!==null&&legacyItem(spec.storageKey)!==record.raw)root.localStorage.setItem(spec.storageKey,record.raw);
+   const ackKey='zonaok.private.backup.ack.v1.'+spec.kind;
+   if(record.ack&&legacyItem(ackKey)!==record.ack)root.localStorage.setItem(ackKey,record.ack);
+   else if(!record.ack&&legacyItem(ackKey)!==null)root.localStorage.removeItem(ackKey);
+ }catch{/* IndexedDB remains the authoritative copy. */}
+}
+async function loadPrivateRecord(spec){
+ const kind=spec.kind;
+ if(root.indexedDB){
+   const record=await privateDeviceRecord(root.indexedDB,privateRecordField(kind),current=>{
+     if(current&&Object.hasOwn(current,'raw')){try{if(current.raw!==null)spec.decodeRows(current.raw);return undefined;}catch{}}
+     return privateLocalSnapshot(legacyItem(spec.storageKey),spec.decodeRows);
+   });
+   if(record.raw!==null)spec.decodeRows(record.raw);
+   privateRecords[kind]=record;mirrorPrivate(spec,record);return record;
+ }
+ if(!privateRecords[kind])privateRecords[kind]={...privateLocalSnapshot(legacyItem(spec.storageKey),spec.decodeRows),ack:legacyItem('zonaok.private.backup.ack.v1.'+kind)};
+ return privateRecords[kind];
+}
+async function refreshPrivateRecords(){
+ await Promise.all(Object.values(privateSpecs).map(loadPrivateRecord));paint();
+}
+async function savePrivateRecord(spec,raw,expected){
+ if(root.indexedDB){
+   const record=await privateDeviceRecord(root.indexedDB,privateRecordField(spec.kind),
+     current=>privateEditedSnapshot(current,expected,raw,spec.decodeRows));
+   privateRecords[spec.kind]=record;mirrorPrivate(spec,record);
+ }else{
+   const current=privateRecords[spec.kind]||await loadPrivateRecord(spec);
+   const record=privateEditedSnapshot(current,expected,raw,spec.decodeRows);
+   root.localStorage.setItem(spec.storageKey,raw);privateRecords[spec.kind]=record;
+ }
+ backupStatus='Desat al dispositiu · Còpia GitHub pendent de confirmació.';privateBackupNotice();
+ paint();void syncPrivateEvents();
+}
 async function backupKeyDB(value){
  if(!root.indexedDB)return null;
- return new Promise((resolve,reject)=>{
-   const open=root.indexedDB.open('zonaok-private-backup-v1',1);
-   open.onupgradeneeded=()=>open.result.createObjectStore('device');
-   open.onerror=()=>reject(Error('No s’ha pogut obrir la clau privada.'));
-   open.onblocked=()=>reject(Error('Clau privada bloquejada.'));
-   open.onsuccess=()=>{
-     const db=open.result;
-     let result;
-     try{
-       const tx=db.transaction('device',value?'readwrite':'readonly');
-       const store=tx.objectStore('device'),req=value?store.put(value,'key'):store.get('key');
-       req.onsuccess=()=>{result=req.result;};
-       tx.oncomplete=()=>{db.close();resolve(result??null);};
-       tx.onabort=tx.onerror=()=>{db.close();reject(Error('Clau privada no disponible.'));};
-     }catch(e){db.close();reject(e);}
-   };
- });
+ return privateDeviceRecord(root.indexedDB,'key',value?()=>value:undefined);
 }
 function syncPrivateEvents(){
  if(!root.crypto?.subtle||!root.fetch)return;
  if(backupRun){backupAgain=true;return backupRun;}
  const run=async()=>{
    try{
-     const storage=root.localStorage;
-     let secret=storage.getItem(PRIVATE_BACKUP_KEY);
-     const dbSecret=await backupKeyDB().catch(()=>null);
-     if(!secret&&/^[a-f0-9]{64}$/.test(dbSecret||'')){secret=dbSecret;storage.setItem(PRIVATE_BACKUP_KEY,secret);}
+     await refreshPrivateRecords();
+     let secret=legacyItem(PRIVATE_BACKUP_KEY);
+     const dbSecret=await backupKeyDB();
+     if(!secret&&/^[a-f0-9]{64}$/.test(dbSecret||'')){secret=dbSecret;try{root.localStorage.setItem(PRIVATE_BACKUP_KEY,secret);}catch{}}
      if(secret&&dbSecret&&secret!==dbSecret)throw Error('Claus privades diferents; còpia pausada.');
      if(!secret){
-       if(!storage.getItem(KEY)&&!storage.getItem(TRAIN_KEY))return;
-       secret=backupHex(root.crypto.getRandomValues(new Uint8Array(32)));storage.setItem(PRIVATE_BACKUP_KEY,secret);
+       if(!Object.values(privateRecords).some(r=>r.raw!==null))return;
+       secret=backupHex(root.crypto.getRandomValues(new Uint8Array(32)));
+       if(root.indexedDB)await backupKeyDB(secret);
+       try{root.localStorage.setItem(PRIVATE_BACKUP_KEY,secret);}catch{if(!root.indexedDB)throw Error('Clau local no desada.');}
      }
      if(!/^[a-f0-9]{64}$/.test(secret))throw Error('Clau de còpia no vàlida.');
-     if(!dbSecret)await backupKeyDB(secret).catch(()=>null);
-     const work=async()=>Promise.allSettled([
-       privateBackupSync(root,{kind:'friendlies',storageKey:KEY,decodeRows:decode,encodeRows:encode,secret,api:backupApi,restore:paint}),
-       privateBackupSync(root,{kind:'trainings',storageKey:TRAIN_KEY,decodeRows:decodeTraining,encodeRows:encodeTraining,secret,api:backupApi,restore:paint})
-     ]);
-     const results=await work();
-     const next=results.some(r=>r.status==='rejected')?'Desat al dispositiu · Còpia GitHub pendent de confirmació.':'Còpia privada a GitHub sincronitzada.';
+     if(!dbSecret&&root.indexedDB)await backupKeyDB(secret);
+     const results=await Promise.allSettled(Object.values(privateSpecs).map(async spec=>{
+       const before=privateRecords[spec.kind],result=await syncPrivateSnapshot(root,spec,before,secret,backupApi);
+       if(root.indexedDB){
+         const record=await privateDeviceRecord(root.indexedDB,privateRecordField(spec.kind),current=>{
+           if(!samePrivateSnapshot(current,before)){backupAgain=true;return undefined;}
+           return samePrivateSnapshot(current,result.snapshot)?undefined:result.snapshot;
+         });
+         privateRecords[spec.kind]=record;mirrorPrivate(spec,record);
+       }else if(samePrivateSnapshot(privateRecords[spec.kind],before)){
+         privateRecords[spec.kind]=result.snapshot;mirrorPrivate(spec,result.snapshot);
+       }else backupAgain=true;
+       if(result.error)throw result.error;
+     }));
+     paint();
+     const failed=results.some(r=>r.status==='rejected');
+     const next=failed?'Desat al dispositiu · Còpia GitHub pendent de confirmació.':'Còpia privada a GitHub sincronitzada.';
      if(next!==backupStatus){backupStatus=next;privateBackupNotice();}
    }catch{backupStatus='Còpia privada GitHub pendent; es mantenen les dades locals.';privateBackupNotice();}
  };
@@ -416,10 +513,23 @@ function syncPrivateEvents(){
 }
 
 const attached=new Map();
-const read=()=>{try{const raw=root.localStorage.getItem(KEY);return {rows:raw?decode(raw):[],error:''};}catch{return {rows:[],error:'No s’han pogut llegir els amistosos d’aquest dispositiu.'};}};
-function write(rows){if(rows.length>MAX)throw Error('Ja tens 500 amistosos desats.');root.localStorage.setItem(KEY,encode(rows));paint();void syncPrivateEvents();}
-const readTrainings=()=>{try{const raw=root.localStorage.getItem(TRAIN_KEY);return {rows:raw?decodeTraining(raw):[],error:''};}catch{return {rows:[],error:'No s’han pogut llegir els entrenaments d’aquest dispositiu.'};}};
-function writeTrainings(rows){if(rows.length>MAX)throw Error('Ja tens 500 entrenaments desats.');root.localStorage.setItem(TRAIN_KEY,encodeTraining(rows));paint();void syncPrivateEvents();}
+function readPrivate(spec,label){
+ try{const raw=privateRecords[spec.kind]?privateRecords[spec.kind].raw:legacyItem(spec.storageKey);
+   return {rows:raw?spec.decodeRows(raw):[],raw,error:''};
+ }catch{return {rows:[],raw:null,error:'No s’han pogut llegir els '+label+' d’aquest dispositiu.'};}
+}
+const read=()=>readPrivate(privateSpecs.friendlies,'amistosos');
+const readTrainings=()=>readPrivate(privateSpecs.trainings,'entrenaments');
+async function write(rows,expected=read().raw){
+ if(rows.length>MAX)throw Error('Ja tens 500 amistosos desats.');
+ if(!privateRecords.friendlies)await loadPrivateRecord(privateSpecs.friendlies);
+ await savePrivateRecord(privateSpecs.friendlies,encode(rows),expected);
+}
+async function writeTrainings(rows,expected=readTrainings().raw){
+ if(rows.length>MAX)throw Error('Ja tens 500 entrenaments desats.');
+ if(!privateRecords.trainings)await loadPrivateRecord(privateSpecs.trainings);
+ await savePrivateRecord(privateSpecs.trainings,encodeTraining(rows),expected);
+}
 const range=()=>{const today=localNow().slice(0,10),dow=new Date(today+'T12:00:00Z').getUTCDay();const start=dayShift(today,-(dow+6)%7);return {start,end:dayShift(start,6)};};
 const order=(a,b)=>(a.date+'T'+a.time).localeCompare(b.date+'T'+b.time);
 const visibleMode=(r,mode)=>!mode||mode==='all'||[r.home,r.away].some(t=>MODE[t.scope]===mode);
@@ -933,6 +1043,7 @@ async function openEditor(record=null,draft=false,duplicate=false){
  const token=++openingId,d=ensureDialog('friendly'), status=make('p','zok-friendly-status','Carregant equips, categories i pistes…');status.setAttribute('role','status');
  d.replaceChildren(titleBar(title),status);if(!d.open)d.showModal();d.scrollTop=0;syncEntryViewport();
  try{
+   if(root.indexedDB)await refreshPrivateRecords();
    const c=await choices();if(token!==openingId||!d.open)return;
    if(!c.teams.length||!c.categories.length)throw Error('Ara no hi ha equips o categories disponibles al catàleg.');
    const shared=!duplicate&&record?.visibility==='public';
@@ -967,7 +1078,7 @@ async function openEditor(record=null,draft=false,duplicate=false){
        del.disabled=save.disabled=true;
        try{
          if(shared)await removeSharedTrainingOrMatch('friendly',record.id);
-         const state=read();if(!state.error)write(state.rows.filter(r=>r.id!==record.id));else if(!shared)throw Error(state.error);
+         const state=read();if(!state.error)await write(state.rows.filter(r=>r.id!==record.id),state.raw);else if(!shared)throw Error(state.error);
          if(homeStatus)homeStatus.textContent='Amistós eliminat.';if(token===openingId&&d.open)d.close();
        }catch(error){status.textContent=error.message||'No s’ha pogut eliminar.';}
        finally{del.disabled=save.disabled=false;}
@@ -997,12 +1108,12 @@ async function openEditor(record=null,draft=false,duplicate=false){
          uploadedFriendlies=[...uploadedFriendlies.filter(r=>r.id!==saved.id),{...saved,visibility:'public'}];
          publicRows=withoutDuplicates(uploadedFriendlies,legacyFriendlies,fixtureKey);
          let privateStatsLost=false;
-         try{const current=read();if(current.error)throw Error(current.error);write([...current.rows.filter(r=>r.id!==row.id),...(row.playerStats?[row]:[])]);}catch{privateStatsLost=!!row.playerStats;}
+         try{const current=read();if(current.error)throw Error(current.error);await write([...current.rows.filter(r=>r.id!==row.id),...(row.playerStats?[row]:[])],current.raw);}catch{privateStatsLost=!!row.playerStats;}
          paint();
          if(homeStatus)homeStatus.textContent=privateStatsLost?'Amistós publicat. No s’ha pogut desar el detall privat de gols.':
            row.playerStats?'Amistós publicat. El detall de gols és privat en aquest dispositiu.':'Amistós publicat a l’agenda compartida.';
        }else{
-         write([...state.rows.filter(r=>r.id!==row.id),row]);
+         await write([...state.rows.filter(r=>r.id!==row.id),row],state.raw);
          if(homeStatus)homeStatus.textContent='Amistós privat desat en aquest dispositiu.';
        }
        if(token===openingId&&d.open){
@@ -1020,6 +1131,7 @@ async function openTraining(record=null,duplicate=false){
  const token=++openingId,d=ensureDialog('training'), status=make('p','zok-friendly-status','Carregant les pistes…');status.setAttribute('role','status');
  d.replaceChildren(titleBar(title),status);if(!d.open)d.showModal();d.scrollTop=0;syncEntryViewport();
  try{
+   if(root.indexedDB)await refreshPrivateRecords();
    const c=await choices();if(token!==openingId||!d.open)return;
    const shared=!duplicate&&record?.visibility==='public';
    if(shared&&!canManage(record,'training'))throw Error('Només el creador o l’administrador pot editar un entrenament públic.');
@@ -1040,7 +1152,7 @@ async function openTraining(record=null,duplicate=false){
        del.disabled=save.disabled=true;
        try{
          if(shared)await removeSharedTrainingOrMatch('training',record.id);
-         const state=readTrainings();if(!state.error)writeTrainings(state.rows.filter(r=>r.id!==record.id));else if(!shared)throw Error(state.error);
+         const state=readTrainings();if(!state.error)await writeTrainings(state.rows.filter(r=>r.id!==record.id),state.raw);else if(!shared)throw Error(state.error);
          if(homeStatus)homeStatus.textContent='Entrenament eliminat.';if(token===openingId&&d.open)d.close();
        }catch(error){status.textContent=error.message||'No s’ha pogut eliminar.';}
        finally{del.disabled=save.disabled=false;}
@@ -1065,11 +1177,11 @@ async function openTraining(record=null,duplicate=false){
          trainingRevision++;editorState.training.add(saved.id);
          uploadedTrainings=[...uploadedTrainings.filter(r=>r.id!==saved.id),{...saved,visibility:'public'}];
          publicTrainings=withoutDuplicates(uploadedTrainings,legacyTrainings,trainingKey);
-         try{const current=readTrainings();if(!current.error)writeTrainings(current.rows.filter(r=>r.id!==row.id));}catch{}
+         try{const current=readTrainings();if(!current.error)await writeTrainings(current.rows.filter(r=>r.id!==row.id),current.raw);}catch{}
          paint();
          if(homeStatus)homeStatus.textContent='Entrenament publicat a l’agenda compartida.';
        }else{
-         writeTrainings([...state.rows.filter(r=>r.id!==row.id),row]);
+         await writeTrainings([...state.rows.filter(r=>r.id!==row.id),row],state.raw);
          if(homeStatus)homeStatus.textContent='Entrenament privat desat en aquest dispositiu.';
        }
        if(token===openingId&&d.open)d.close();
