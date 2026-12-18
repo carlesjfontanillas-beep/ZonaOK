@@ -1003,13 +1003,13 @@ body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="2"]>.zok-
 
 /* The compact duel is centred as a block; the score sits on the crest centreline. */
 body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="2"]>.zok-home-official{
- --zok-duel-two-crest:calc(var(--zok-visor-crest,42px) * 1.15);
+ --zok-duel-two-crest:clamp(23px,calc(var(--zok-visor-crest,42px) * .9),58px);
 }
 body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="2"]>.zok-home-official.zok-visor-tight{
- --zok-duel-two-crest:var(--zok-visor-crest,42px);
+ --zok-duel-two-crest:clamp(20px,calc(var(--zok-visor-crest,42px) * .85),40px);
 }
 body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="2"]>.zok-home-official > .teams{
- align-content:center!important;align-items:start!important;min-height:0!important;
+ align-content:start!important;align-content:safe center!important;align-items:start!important;min-height:0!important;
 }
 body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="2"]>.zok-home-official > .teams .side .crest{
  width:var(--zok-duel-two-crest)!important;height:var(--zok-duel-two-crest)!important;
