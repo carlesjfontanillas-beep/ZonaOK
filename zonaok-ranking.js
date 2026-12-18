@@ -774,9 +774,10 @@ function filterTeamForecast(panel,result){
  if(!panel.querySelector('.zok-phase-box'))panel.append(el('div','zok-pref-note','No hi ha cap destinació de fase identificada per a aquest equip amb les dades actuals.'));
 }
 function makeMatchSimulator(result){
+ const key=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]+/g,' ').trim();
  const box=el('section','zok-match-sim'),form=el('form','zok-match-sim-form'),fields=el('div','zok-match-sim-fields'),output=el('div','zok-match-sim-output');
  output.setAttribute('aria-live','polite');output.setAttribute('aria-atomic','true');
- const choices=[...new Map(result.rows.filter(x=>x.team&&x.group).map(r=>[norm(r.team)+'|'+norm(r.group),r])).values()].sort((a,b)=>a.team.localeCompare(b.team,'ca',{numeric:true})||a.group.localeCompare(b.group,'ca',{numeric:true}));
+ const choices=[...new Map(result.rows.filter(x=>x.team&&x.group).map(r=>[key(r.team)+'|'+key(r.group),r])).values()].sort((a,b)=>a.team.localeCompare(b.team,'ca',{numeric:true})||a.group.localeCompare(b.group,'ca',{numeric:true}));
  const select=(label,items)=>{
   const wrap=el('label','zok-match-sim-field'),control=el('select');wrap.append(el('span','',label),control);
   for(const [value,name] of items){const option=el('option','',name);option.value=value;control.append(option);}
@@ -795,7 +796,7 @@ function makeMatchSimulator(result){
  form.addEventListener('submit',async e=>{
   e.preventDefault();const token=++serial;
   const h=home.value!==''?choices[Number(home.value)]:null,a=away.value!==''?choices[Number(away.value)]:null;
-  if(!h||!a||norm(h.team)===norm(a.team)){output.replaceChildren(note('Tria dos equips diferents.'));return;}
+  if(!h||!a||key(h.team)===key(a.team)){output.replaceChildren(note('Tria dos equips diferents.'));return;}
   if(typeof window.ZonaOKPrediction?.simulateMatch!=='function'){output.replaceChildren(note('El simulador no està disponible. Recarrega ZonaOK i torna-ho a provar.'));return;}
   run.disabled=true;output.replaceChildren(note('Carregant l’històric i calculant el pronòstic…'));
   try{
