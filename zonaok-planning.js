@@ -197,7 +197,7 @@ function ensure(){
  css.textContent+=' .zpl-review-strip{display:flex;align-items:center;justify-content:space-between;gap:6px;border:1px solid #fbc252;background:#fbc25219;color:#fbc252;font-size:12px;font-weight:700;border-radius:7px;padding:5px 6px;margin-top:6px}.zpl-dialog .zpl-review-strip button{background:#fbc252;color:#102e48;border:1px solid #fbc252;border-radius:6px;min-height:27px;padding:3px 7px;font-size:11px;white-space:nowrap}.zpl-gap-review{scroll-margin-top:65px}.zpl-dialog .zpl-confirm-home{background:#fbc252;color:#102e48;border-color:#fbc252;min-height:32px;font-size:13px}.zpl-home-confirmed{color:#fbc252;font-size:11px;font-weight:700;margin-top:3px}.zpl-day-summary .zpl-day-home{display:inline-flex;align-items:center;margin-left:4px;color:#fbc252}.zpl-day-summary .zpl-compatible{display:inline-flex;align-items:center;justify-content:center;flex:none;color:#8ad6b6}.zpl-dialog .zpl-compatible .zpl-pref-icon{width:24px;height:24px;margin:0;color:inherit;vertical-align:middle}.zpl-dialog .zpl-home-confirmed .zpl-pref-icon,.zpl-dialog .zpl-day-home .zpl-pref-icon,.zpl-dialog .zpl-review-strip .zpl-pref-icon,.zpl-dialog .zpl-day .zpl-ok .zpl-pref-icon,.zpl-dialog .zpl-day .zpl-warning .zpl-pref-icon{color:inherit}';
  css.textContent+=' .zpl-dialog .zpl-prefs{gap:7px}.zpl-prefs h3{margin-top:8px}.zpl-dialog .zpl-prefs-grid{gap:10px 8px}.zpl-prefs .zpl-field{gap:4px}.zpl-pref-icon{display:inline-block;vertical-align:-3px;margin-right:5px;color:#fbc252;flex:none}.zpl-prefs h3 .zpl-pref-icon{width:17px;height:17px;vertical-align:-3px}.zpl-dialog .zpl-prefs-min-help{align-self:center;color:#bdd1e1;font-size:11px;line-height:1.35;margin:0;padding:2px 0}.zpl-prefs-help summary .zpl-pref-icon{width:13px;height:13px;vertical-align:-2px}';
  css.textContent+=' .zpl-dialog .zpl-add-match{display:block;margin:6px 0 5px auto;min-height:30px;color:#fbc252;border-color:#fbc25299}.zpl-dialog .zpl-remove-extra{flex:0 0 28px;width:28px;min-height:28px;padding:2px;color:#fbc252;font-size:17px}.zpl-picker-filters{display:grid;gap:7px;margin-bottom:8px}.zpl-dialog .zpl-picker-row .zpl-select-label{min-width:0}.zpl-dialog .zpl-picker-add,.zpl-dialog .zpl-picker-added{flex:0 0 34px;width:34px;min-height:34px;padding:3px;font-size:20px}.zpl-dialog .zpl-picker-added{opacity:1;color:#8ad6b6;background:transparent;border-color:transparent}.zpl-picker-added .zpl-pref-icon{color:inherit;margin:0;width:21px;height:21px}.zpl-dialog .zpl-picker-added:disabled{opacity:1}.zpl-picker-existing-toggle{color:#bdd1e1;font-size:12px}.zpl-dialog .zpl-picker-more{width:100%;margin-top:8px}';
- css.textContent+=' .zpl-dialog .zpl-prefs-role{display:grid;gap:8px;margin:0;padding:10px;border-color:#719cba66}.zpl-dialog .zpl-prefs-role h3{margin:0;color:#fbc252}.zpl-prefs-role .zpl-prefs-grid{align-items:stretch}.zpl-prefs-role .zpl-field{justify-content:space-between}.zpl-dialog .zpl-prefs-common-help{margin:0;font-size:11px}';
+ css.textContent+=' .zpl-dialog .zpl-prefs-privacy,.zpl-prefs-role{margin:0;padding:10px;border-color:#719cba66}.zpl-prefs-role{display:grid;gap:8px}.zpl-prefs-privacy summary{padding:0}.zpl-dialog .zpl-prefs-role h3{margin:0;color:#fbc252}.zpl-prefs-role .zpl-prefs-grid{align-items:stretch}.zpl-prefs-role .zpl-field{justify-content:space-between}.zpl-dialog .zpl-prefs-common-help{margin:0;font-size:11px}';
  document.head.append(css);
 }
 const foldState=new Map();let planScroll=0;
@@ -222,14 +222,17 @@ function prefIcon(node,kind){
 }
 function renderPrefs(){
  const panel=el('div','zpl-prefs');dialog.append(panel);
- const privacy=el('details','zpl-prefs-help');privacy.append(prefIcon(el('summary','','Privadesa'),'lock'),paragraph('No es publiquen ni es sincronitzen les preferències. En prémer Calcular, les ubicacions necessàries s’envien a Geoapify; els noms de les persones i convocatòries no.'));panel.append(privacy);
- panel.append(prefIcon(el('h3','','Persones'),'person'));
+ const privacy=el('details','zpl-box zpl-prefs-help zpl-prefs-privacy');privacy.append(prefIcon(el('summary','','Privadesa'),'lock'),paragraph('No es publiquen ni es sincronitzen les preferències. En prémer Calcular, les ubicacions necessàries s’envien a Geoapify; els noms de les persones i convocatòries no.'));panel.append(privacy);
+ const peopleBox=el('section','zpl-box zpl-prefs-role');
+ peopleBox.append(prefIcon(el('h3','','Persones'),'person'));
  const people=el('div','zpl-grid zpl-prefs-grid');
  for(let i=0;i<4;i++){const nameField=field('Nom '+(i+1)+(i>=2?' (opcional)':''),'text',state.people[i],v=>{state.people[i]=clean(v)||(i===0?'Pare':i===1?'Mare':'');save();});people.append(nameField);}
- panel.append(people,prefIcon(el('h3','','Desplaçaments'),'route'));
+ peopleBox.append(people);panel.append(peopleBox);
+ const placesBox=el('section','zpl-box zpl-prefs-role');
+ placesBox.append(prefIcon(el('h3','','Desplaçaments'),'route'));
  const places=el('div','zpl-grid zpl-prefs-grid');
  const origin=field('Ubicació de casa','text',state.origin,v=>{state.origin=clean(v);save();});prefIcon(origin.querySelector('span'),'home');origin.querySelector('input').placeholder='Ex. Sant Celoni, carrer Major…';
- const destination=field('Retorn (opcional)','text',state.destination,v=>{state.destination=clean(v);save();});prefIcon(destination.querySelector('span'),'pin');destination.querySelector('input').placeholder='Igual que casa';places.append(origin,destination);panel.append(places);
+ const destination=field('Retorn (opcional)','text',state.destination,v=>{state.destination=clean(v);save();});prefIcon(destination.querySelector('span'),'pin');destination.querySelector('input').placeholder='Igual que casa';places.append(origin,destination);placesBox.append(places);panel.append(placesBox);
  const routesHead=el('div','zpl-prefs-section-head');routesHead.append(prefIcon(el('h3','','Horaris i rutes'),'car'));
  if(sharedGeoKey())routesHead.append(el('span','zpl-ok','✓ Disponible'));
  panel.append(routesHead);
