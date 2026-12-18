@@ -1,6 +1,8 @@
 const test=require('node:test');
 const assert=require('node:assert/strict');
 const {webcrypto}=require('node:crypto');
+const {DatabaseSync}=require('node:sqlite');
+function quotaDB(){const db=new DatabaseSync(':memory:');return {prepare(sql){const stmt=db.prepare(sql);let params=[];return {bind(...v){params=v;return this;},async run(){return stmt.run(...params);},async first(){return stmt.get(...params)||null;}};}};}
 const {privateBackupKeys,encryptPrivateBackup,decryptPrivateBackup,privateBackupSync}=require('../zonaok-amistosos.js');
 const secret='a'.repeat(64),other='b'.repeat(64),kind='friendlies',storageKey='local';
 const row={id:'private-example',venue:'PRIVATE VENUE',date:'2026-12-20'};
@@ -58,7 +60,7 @@ test('worker routes device backups to separate private GitHub paths; no public r
    return new Response('',{status:201});
  };
  try{
-   const env={PRIVATE_BACKUP_GITHUB_TOKEN:'server-test-token'},origin='https://carlesjfontanillas-beep.github.io';
+   const env={PRIVATE_BACKUP_GITHUB_TOKEN:'server-test-token',TRAININGS:quotaDB()},origin='https://carlesjfontanillas-beep.github.io';
    const accessA=(await privateBackupKeys(webcrypto,secret)).access,accessB=(await privateBackupKeys(webcrypto,other)).access;
    const packet=await encryptPrivateBackup(webcrypto,(await privateBackupKeys(webcrypto,secret)).key,kind,encodeRows([row]));
    const call=(access,method,body,site=origin)=>worker.fetch(new Request('https://worker.test/v1/private-backups/friendlies',{method,headers:{origin:site,Authorization:'Bearer '+access,'Content-Type':'application/json'},...(body?{body:JSON.stringify(body)}:{})}),env);
@@ -69,5 +71,7 @@ test('worker routes device backups to separate private GitHub paths; no public r
    assert.equal((await call(accessA,'GET',null,'https://evil.test')).status,403);
    assert.ok(calls.every(c=>c.url.startsWith('https://api.github.com/repos/carlesjfontanillas-beep/ZonaOK-Dades/contents/private-event-backups/v1/')));
    assert.equal(JSON.stringify([...files.values()]).includes(row.venue),false);
+   for(let i=0;i<26;i++)await call(accessA,'GET');
+   assert.equal((await call(accessA,'GET')).status,429);
  }finally{global.fetch=original;}
 });
