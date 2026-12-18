@@ -1287,6 +1287,31 @@ body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="2"]>.zok-
 body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="2"]>.zok-training-home > .zok-training-venue{margin-block:0 6px!important;padding-top:4px!important;flex:none!important}
 body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="2"]>.zok-training-home:not(.zok-visor-tight) > .zok-training-actions > .zok-duel-button-layout{min-height:38px!important;font-size:clamp(10px,3.366vw,13.86px)!important}
 
+
+/* Four-card training: reserve real rows for the venue and controls, just like match cards. */
+body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="4"]>.zok-training-home{
+ display:grid!important;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(17px,1fr) auto auto;
+ box-sizing:border-box;gap:2px!important;padding:4px 8px!important;align-content:stretch!important;
+}
+body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="4"]>.zok-training-home>.zok-training-top{grid-row:1;align-items:center!important;min-height:0!important;margin:0!important}
+body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="4"]>.zok-training-home .zok-training-badge{font-size:9px!important;line-height:1!important;padding:3px 6px!important}
+body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="4"]>.zok-training-home .zok-training-edit{height:20px!important;min-height:20px!important;width:29px!important;padding:0!important;line-height:1!important}
+body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="4"]>.zok-training-home>.zok-training-when{grid-row:2;display:grid!important;grid-template-columns:minmax(0,1fr) max-content max-content;align-items:center!important;gap:5px!important;margin:0!important;line-height:1!important}
+body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="4"]>.zok-training-home .zok-training-day{font-size:10px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="4"]>.zok-training-home .zok-training-clock{grid-column:3;grid-row:1;font-size:13px!important;line-height:1!important}
+body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="4"]>.zok-training-home>.zok-training-when>.zok-home-event-duration{grid-column:2;grid-row:1;font-size:9px!important;white-space:nowrap}
+body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="4"]>.zok-training-home>.zok-training-main{grid-row:3;display:grid!important;align-content:center!important;align-content:safe center!important;margin:0!important;padding:0!important;min-height:0!important}
+body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="4"]>.zok-training-home .zok-training-info{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:center!important;gap:5px!important;min-inline-size:0;max-inline-size:100%;margin:0!important;padding:0!important}
+body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="4"]>.zok-training-home .zok-training-info>strong{font-size:clamp(10px,3vw,13px)!important;font-weight:800;line-height:1.04!important;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="4"]>.zok-training-home .zok-training-category-text{display:none!important}
+body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="4"]>.zok-training-home>.zok-training-top>.zok-training-category-pill{display:inline-flex!important;background:#075a60;color:#fff;border-radius:999px;padding:3px 6px!important;font-size:9px!important;font-weight:850;line-height:1;text-transform:uppercase}
+body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="4"]>.zok-training-home.zok-training-has-category .zok-training-badge{display:none!important}
+body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="4"]>.zok-training-home>.zok-training-venue{grid-row:4;display:block;margin:0!important;padding:2px 0 0!important;min-height:0!important;line-height:1.1!important;font-size:10px!important}
+body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="4"]>.zok-training-home.zok-visor-ultra>.zok-training-venue{display:none!important}
+body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="4"]>.zok-training-home>.zok-training-actions{grid-row:5;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px!important;align-self:end;margin:0!important;padding:0!important}
+body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="4"]>.zok-training-home>.zok-training-actions>*{height:23px!important;min-height:23px!important;min-width:0!important;padding:1px 3px!important;font-size:10px!important;line-height:1!important;white-space:nowrap}
+body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="4"]>.zok-training-home.zok-visor-ultra>.zok-training-actions>*{height:18px!important;min-height:18px!important}
+
 .zok-friendly-live .zok-friendly-live-actions-single{grid-template-columns:1fr}
 .zok-friendly-live .zok-friendly-field > input[hidden]{display:none!important}
 
