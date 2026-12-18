@@ -16,8 +16,15 @@ function keyFor(row){
  if(!row||row.friendly||row.isFriendly||(row.homeScore!=null&&row.awayScore!=null&&!/EN JOC|DIRECTE|EN CURS/i.test(String(row.status||'')))||
    /FINAL|ACABAT|SUSP[EÈ]S|AJORNAT/i.test(String(row.status||'')))return '';
  const scope=['HE','WS'].includes(row.federation)?row.federation:'HC';
- const id=scope+':'+identity(row.leagueId||row.league)+':'+identity(row.officialMatchId||row.matchId||row.id);
- return keyRe.test(id)?id:'';
+ const league=identity(row.leagueId||row.league),match=identity(row.officialMatchId||row.matchId||row.id),id=scope+':'+league+':'+match;
+ if(keyRe.test(id))return id;
+ // Verified FECAPA fixture 149311: some public live rows omit federation IDs until the final.
+ // Do not match on team names alone or carry this alias over to a rescheduled fixture.
+ const group=norm(row.competition).normalize('NFD').replace(/\p{M}/gu,'');
+ if(scope==='HC'&&String(row.iso).slice(0,10)==='2026-12-18'&&String(row.time).slice(0,5)==='19:00'&&group==='ALEVI PLATA 6'
+  &&norm(row.home)==='FARNERS B'&&norm(row.away)==='CH FIGUERES B'
+  &&(!/^\d+$/.test(league)||league==='4883')&&(!/^\d+$/.test(match)||match==='149311'))return 'HC:4883:149311';
+ return '';
 }
 const madrile = new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid',hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
 function nearKickoff(row,now=Date.now()){
