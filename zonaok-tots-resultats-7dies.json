@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-18T19:16:00.000Z",
+  "publishedAt": "2026-12-18T19:53:21.986Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "resultats-7dies",
   "agendaCount": 12250,
@@ -18832,6 +18832,37 @@
       "finalDetectedAt": "2026-12-18T19:16:00.000Z",
       "actaState": "available",
       "actaCheckedAt": "2026-12-18T19:16:00.000Z"
+    },
+    {
+      "iso": "2026-12-18",
+      "time": "19:30",
+      "competition": "BCN BENJAMÍ BRONZE 2",
+      "home": "AE CASP",
+      "away": "CLUB HOQUEI PRAT",
+      "venue": "JESUITES CASP",
+      "homeLogo": "",
+      "awayLogo": "",
+      "matchId": "155731",
+      "leagueId": "4959",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4959&vista=calendar&partido=155731",
+      "status": "FINAL",
+      "round": "JORNADA 12",
+      "homeScore": 10,
+      "awayScore": 10,
+      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "scoreUpdatedAt": "2026-12-18T19:53:21.986Z",
+      "scoreSource": "FECAPA:acta_oficial",
+      "directeUpdatedAt": "",
+      "lastAgendaAt": "2026-12-14T04:04:51Z",
+      "agendaScheduleChange": {
+        "previousIso": "2026-12-19",
+        "previousTime": "09:30",
+        "capturedAt": "2026-12-14T04:04:51Z",
+        "proof": "unique-season-pair"
+      },
+      "finalDetectedAt": "2026-12-18T19:53:21.986Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-18T19:53:21.986Z"
     }
   ]
 }

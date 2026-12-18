@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-18T19:16:00.000Z",
+  "updatedAt": "2026-12-18T19:53:21.986Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-14T04:04:51Z",
@@ -181919,16 +181919,16 @@
       "venue": "JESUITES CASP",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
-      "status": "",
-      "round": "",
-      "homeScore": null,
-      "awayScore": null,
+      "matchId": "155731",
+      "leagueId": "4959",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4959&vista=calendar&partido=155731",
+      "status": "FINAL",
+      "round": "JORNADA 12",
+      "homeScore": 10,
+      "awayScore": 10,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "",
-      "scoreSource": "",
+      "scoreUpdatedAt": "2026-12-18T19:53:21.986Z",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "",
       "lastAgendaAt": "2026-12-14T04:04:51Z",
       "agendaScheduleChange": {
@@ -181936,7 +181936,10 @@
         "previousTime": "09:30",
         "capturedAt": "2026-12-14T04:04:51Z",
         "proof": "unique-season-pair"
-      }
+      },
+      "finalDetectedAt": "2026-12-18T19:53:21.986Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-18T19:53:21.986Z"
     },
     {
       "iso": "2026-12-18",
