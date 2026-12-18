@@ -75,7 +75,8 @@ const matchModule = fs.readFileSync(require.resolve('../zonaok-pronostic.js'), '
 const upcoming = {iso:'2026-12-19',time:'13:00',competition:'ALEVÍ OR 3',home:'CALAFELL C',away:'BARÇA'};
 const historyRows = Array.from({length:6},(_,i)=>({iso:'2026-11-0'+(i+1),time:'13:00',competition:upcoming.competition,home:i<3?'CALAFELL C':'BARÇA',away:'EQUIP '+i,homeScore:i,awayScore:1}));
 function matchRuntime(window, fetch=()=>{throw Error('unexpected network')}) {
-  const script=matchModule.replace('root.ZonaOKPrediction={...api,show,button};','root.ZonaOKPrediction={...api,show,button,data};');
+  const script=matchModule.replace(/(root\.ZonaOKPrediction=\{[^}]+)(\};)/, (_, fields, end)=>fields+',data'+end);
+  assert.notEqual(script,matchModule,'El test ha de trobar l’export del model');
   vm.runInNewContext(script,{window,fetch});
   return window.ZonaOKPrediction;
 }

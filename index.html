@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#061d33">
-  <meta name="zonaok-app-shell" content="20261218-duel-space3">
+  <meta name="zonaok-app-shell" content="20261218-duel-mini4">
   <style>html{background:#061d33}</style>
   <script defer src="zonaok-app-resume.js?v=20261218-represa1"></script>
   
@@ -1043,6 +1043,50 @@ body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="4"]>.zok-
 body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="4"]>.zok-home-official .zok-duel-rail > :is(.zok-fed-label,.zok-duel-action){
  box-sizing:border-box;inline-size:24px!important;block-size:21px!important;min-inline-size:0!important;max-inline-size:none!important;
  position:static!important;margin:0!important;flex:none;justify-content:center;text-align:center;padding:0!important;
+}
+/* Compact 2-column match card: date and status precede the duel, not the score. */
+#home-cards>.zok-home-official .zok-duel-mini-state{display:none!important}
+body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="8"]>.zok-home-official{
+ --zok-mini-crest:var(--zok-visor-crest,23px);--zok-mini-rail:23px;position:relative;
+}
+body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="8"]>.zok-home-official > .match-top{
+ position:relative;padding-inline-end:calc(var(--zok-mini-rail) + 4px)!important;
+}
+body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="8"]>.zok-home-official > .match-top > .zok-duel-rail{
+ position:absolute;display:grid;grid-template-columns:var(--zok-mini-rail);justify-items:center;gap:2px;inset:0 0 auto auto;
+}
+body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="8"]>.zok-home-official .zok-duel-rail > :is(.zok-fed-label,.zok-duel-action){
+ box-sizing:border-box;position:static!important;inline-size:var(--zok-mini-rail)!important;min-inline-size:0!important;max-inline-size:none!important;
+ margin:0!important;padding:0!important;text-align:center;justify-content:center;font-size:9px!important;
+}
+body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="8"]>.zok-home-official .zok-duel-rail > .zok-duel-action{height:19px!important}
+body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="8"]>.zok-home-official > .match-date{
+ display:grid!important;grid-template-columns:auto auto;justify-content:center!important;align-items:center!important;text-align:center;gap:1px 3px!important;
+ margin:0 var(--zok-mini-rail)!important;min-width:0!important;flex:none!important;
+}
+body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="8"]>.zok-home-official > .match-date > :is(strong,.zok-duel-short-date){white-space:nowrap;line-height:1!important}
+body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="8"]>.zok-home-official .zok-duel-mini-state{
+ display:block!important;grid-column:1/-1;justify-self:center;line-height:1!important;padding:2px 4px;font-size:8px!important;
+}
+body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="8"]>.zok-home-official .middle .zok-duel-state{display:none!important}
+body main.app #home-cards.zok-home-paged[data-visors="8"]>.zok-home-official > .teams,
+body main.app #home-cards[data-visors="8"]>.zok-home-official > .teams{
+ grid-template-columns:minmax(0,1fr) clamp(30px,10vw,62px) minmax(0,1fr)!important;grid-template-areas:"home score away"!important;
+ align-items:start!important;align-content:center!important;gap:2px!important;
+}
+body main.app #home-cards.zok-home-paged[data-visors="8"]>.zok-home-official > .teams > .middle,
+body main.app #home-cards[data-visors="8"]>.zok-home-official > .teams > .middle{
+ display:grid!important;place-items:center;align-self:start;min-width:0;height:var(--zok-mini-crest);padding:0!important;
+}
+body main.app #home-cards.zok-home-paged[data-visors="8"]>.zok-home-official > .teams .score,
+body main.app #home-cards[data-visors="8"]>.zok-home-official > .teams .score{
+ font-size:clamp(12px,4.1vw,24px)!important;line-height:1!important;letter-spacing:-.04em;white-space:nowrap;margin:0!important;padding:0!important;
+}
+body main.app #home-cards.zok-home-paged[data-visors="8"]>.zok-home-official > .teams .side strong,
+body main.app #home-cards[data-visors="8"]>.zok-home-official > .teams .side strong{font-size:clamp(7px,2.25vw,11px)!important;font-weight:700}
+body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="8"]>.zok-home-official > .zok-home-detail-btn{
+ flex:none;justify-self:center;align-self:center;width:auto!important;min-width:56px;box-sizing:border-box;padding-inline:8px!important;
+ background:#fff6!important;color:#143d5b!important;border:1px solid #143d5b45!important;font-weight:700;
 }
 </style>
 
@@ -3091,7 +3135,8 @@ function zonaokDuelEnhance(card,row){
  const initial=text=>text.charAt(0).toLocaleUpperCase('ca-ES')+text.slice(1);
  const mediumMonth=month.replace(/(\p{L}+)$/u,initial);
  for(const [text,kind] of [[initial(day),'weekday'],[mediumMonth,'date']])if(text)medium.append(mk('span','zok-duel-'+kind+'-line',text));
- date.append(full,medium);
+ const mini=mk('small','zok-duel-state zok-duel-mini-state');
+ date.append(full,medium,mini);
  const top=card.querySelector('.match-top'),rail=mk('div','zok-duel-rail'),state=mk('small','zok-duel-state');
  const fed=top.querySelector('.zok-fed-label');if(fed)rail.append(fed);top.append(rail);
  state.append(mk('span','zok-duel-status-long'),mk('span','zok-duel-status-short'));card.querySelector('.middle').append(state);
@@ -3116,6 +3161,7 @@ function zonaokDuelSync(card,row,liveLabel){
  card.dataset.zokDuelState=state;
  card.querySelector('.zok-duel-status-long').textContent=long;
  card.querySelector('.zok-duel-status-short').textContent=short;
+ card.querySelector('.zok-duel-mini-state').textContent=short;
  const bell=card.querySelector('.zok-duel-bell'),camera=card.querySelector('.zok-duel-camera'),acta=card.querySelector('.zok-duel-acta');
  if(bell)bell.hidden=state!=='scheduled';
  if(camera)camera.hidden=state!=='live';
