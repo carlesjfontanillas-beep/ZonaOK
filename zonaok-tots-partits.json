@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-18T22:07:22.463Z",
+  "updatedAt": "2026-12-18T22:20:47.707Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-14T04:04:51Z",
@@ -182369,17 +182369,25 @@
       "competition": "3ª CATALANA GRUP B",
       "home": "CAMBRILS CH",
       "away": "CLUB HOQUEI CASTELLET",
-      "homeScore": null,
-      "awayScore": null,
+      "homeScore": 2,
+      "awayScore": 4,
       "venue": "CAMBRILS ESPORT",
       "homeLogo": "",
       "awayLogo": "",
-      "leagueId": "",
-      "matchId": "",
-      "actaUrl": "",
-      "status": "",
+      "leagueId": "4940",
+      "matchId": "153448",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4940&vista=calendar&partido=153448",
+      "status": "FINAL",
       "lastAgendaAt": "2026-11-28T09:35:02Z",
-      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z"
+      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "round": "JORNADA 11",
+      "scoreUpdatedAt": "2026-12-18T22:20:47.707Z",
+      "scoreSource": "En directe",
+      "directeUpdatedAt": "2026-12-18T22:20:47.707Z",
+      "lastDirecteAt": "2026-12-18T22:20:47.707Z",
+      "finalDetectedAt": "2026-12-18T22:20:47.707Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-18T22:20:47.707Z"
     },
     {
       "iso": "2026-12-18",
