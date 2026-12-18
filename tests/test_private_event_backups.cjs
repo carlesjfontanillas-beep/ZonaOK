@@ -53,14 +53,14 @@ test('worker routes device backups to separate private GitHub paths; no public r
  const original=global.fetch,files=new Map(),calls=[];
  global.fetch=async(url,options)=>{
    calls.push({url,method:options.method});
-   assert.equal(options.headers.Authorization,'Bearer server-test-token');
+   assert.equal(options.headers.Authorization,'Bearer github_pat_server_test_token');
    if(options.method==='GET')return files.has(url)?Response.json(files.get(url)):new Response('',{status:404});
    const p=JSON.parse(options.body);
    files.set(url,{sha:'c'.repeat(40),content:p.content,encoding:'base64'});
    return new Response('',{status:201});
  };
  try{
-   const env={PRIVATE_BACKUP_GITHUB_TOKEN:'server-test-token',TRAININGS:quotaDB()},origin='https://carlesjfontanillas-beep.github.io';
+   const env={PRIVATE_BACKUP_GITHUB_TOKEN:'github_pat_server_test_token',TRAININGS:quotaDB()},origin='https://carlesjfontanillas-beep.github.io';
    const accessA=(await privateBackupKeys(webcrypto,secret)).access,accessB=(await privateBackupKeys(webcrypto,other)).access;
    const packet=await encryptPrivateBackup(webcrypto,(await privateBackupKeys(webcrypto,secret)).key,kind,encodeRows([row]));
    const call=(access,method,body,site=origin)=>worker.fetch(new Request('https://worker.test/v1/private-backups/friendlies',{method,headers:{origin:site,Authorization:'Bearer '+access,'Content-Type':'application/json'},...(body?{body:JSON.stringify(body)}:{})}),env);
