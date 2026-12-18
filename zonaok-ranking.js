@@ -1148,6 +1148,19 @@ function ensureRankingStyle(){
 .zok-ranking-dialog .zok-ranking-table tbody tr.zok-ranking-first td{background:#302e23;color:#fff4d8;border-bottom-color:#6e592d}
 .zok-ranking-dialog .zok-ranking-table tbody tr.zok-ranking-second td{background:#13364c;color:#e5f7ff;border-bottom-color:#356782}
 .zok-ranking-dialog .zok-ranking-table tbody tr.zok-ranking-third td{background:#382b35;color:#ffe9df;border-bottom-color:#79514c}
+/* HC rank bands are legible in the chips and numerals, not painted across the whole row. */
+.zok-ranking-table-hc tr.zok-ranking-first{--zok-hc-rank-accent:#ffe084}
+.zok-ranking-table-hc tr.zok-ranking-second{--zok-hc-rank-accent:#9beaff}
+.zok-ranking-table-hc tr.zok-ranking-third{--zok-hc-rank-accent:#ffd2b8}
+.zok-ranking-dialog .zok-ranking-table.zok-ranking-table-hc tbody tr:is(.zok-ranking-first,.zok-ranking-second,.zok-ranking-third) td{
+ background:#0e2b40;color:#ecf5ff;border-bottom-color:#2b4d65;
+}
+.zok-ranking-dialog .zok-ranking-table.zok-ranking-table-hc tbody tr:is(.zok-ranking-first,.zok-ranking-second,.zok-ranking-third):nth-child(even) td{background:#12344a}
+.zok-ranking-dialog .zok-ranking-table.zok-ranking-table-hc tbody tr:is(.zok-ranking-first,.zok-ranking-second,.zok-ranking-third) td:nth-child(n+3){color:var(--zok-hc-rank-accent)}
+.zok-ranking-dialog .zok-ranking-table.zok-ranking-table-hc tbody tr:is(.zok-ranking-first,.zok-ranking-second,.zok-ranking-third) .zok-ranking-group{color:#a9c5d8;opacity:1}
+.zok-ranking-table.zok-ranking-table-hc tr:is(.zok-ranking-first,.zok-ranking-second,.zok-ranking-third) :is(.zok-ranking-rank-badge,.zok-ranking-points){
+ background:transparent;color:var(--zok-hc-rank-accent);border-color:currentColor;
+}
 .zok-ranking-dialog .zok-ranking-table td:first-child{padding:4px 3px}
 .zok-ranking-rank-badge,.zok-ranking-points{display:inline-flex;align-items:center;justify-content:center;min-width:24px;padding:4px 5px;border-radius:7px;border:1px solid #486b84;background:#214861;color:#e5f3fc;font-weight:850;font-variant-numeric:tabular-nums;line-height:1.2}
 .zok-ranking-first :is(.zok-ranking-rank-badge,.zok-ranking-points){background:linear-gradient(145deg,#665225,#392f17);border-color:#d4ad4b;color:#ffe084}
@@ -1205,7 +1218,7 @@ function ensureRankingStyle(){
   if(favorite){const rank=el('span','zok-rank-position',favorite.rank===null?'Sense posició':favorite.rank+'a posició');rank.prepend(rankingVisualIcon('cup'));selected.append(rank)}
   source.append(rankingVisualIcon('calendar'),el('span','','Dades '+fed+' · '+stamp));source.title='Cobertura segons l’última importació; pot ser parcial.';
   meta.replaceChildren(stats,selected,source);
-  const table=el('table','zok-ranking-table'),thead=el('thead'),header=el('tr'),body=el('tbody');
+  const table=el('table','zok-ranking-table zok-ranking-table-hc'),thead=el('thead'),header=el('tr'),body=el('tbody');
   ['#','Equip / grup','Coef.','GF/GC','PJ','PG','PE','PP','PTS','GF','GC','DG'].forEach(v=>{const th=el('th','',v);th.scope='col';header.append(th)});thead.append(header);
   const fmt=(v,digits=0)=>v===null?'—':v===Infinity?'∞':v.toLocaleString('ca-ES',{minimumFractionDigits:digits,maximumFractionDigits:digits});
   result.rows.forEach(r=>{const tr=el('tr');window.ZonaOKFederacions?.markFederation(tr,data.competitions?.[r.groupId]||{id:r.groupId,name:r.group},null,false);if(r.tier)tr.classList.add('zok-ranking-'+r.tier);if(r.favorite)tr.classList.add('zok-ranking-favorite');const rankCell=el('td'),rankBadge=el('span','zok-ranking-rank-badge',r.rank===null?'—':String(r.rank));rankCell.append(rankBadge);tr.append(rankCell);const name=el('td'),hasHistory=typeof window.ZonaOKOpenRankingTeamHistory==='function',teamButton=el(hasHistory?'button':'span',hasHistory?'zok-ranking-team-link':'',r.team);if(hasHistory){teamButton.type='button';teamButton.setAttribute('aria-label','Veure els partits de '+r.team+' · '+r.group);teamButton.addEventListener('click',()=>{const g=data.competitions?.[r.groupId],row=g?.standings?.find(x=>x.team===r.team);if(g&&row)window.ZonaOKOpenRankingTeamHistory?.({id:r.groupId,name:g.name,competition:g.competition,category:g.category,rows:g.standings},row);});}const groupLabel=el('span','zok-ranking-group',r.group+(r.position===null?'':' · '+r.position+'è'));name.append(teamButton,groupLabel);tr.append(name);[fmt(r.coef,3),fmt(r.goalCoef,3),fmt(r.pj),fmt(r.pg),fmt(r.pe),fmt(r.pp),fmt(r.pts),fmt(r.gf),fmt(r.gc),fmt(r.dg)].forEach((v,i)=>{const td=el('td');if(i===0||i===1)td.append(el('span','zok-ranking-points',v));else td.textContent=v;tr.append(td)});body.append(tr)});
