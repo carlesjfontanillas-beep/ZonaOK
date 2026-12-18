@@ -1,4 +1,4 @@
-/* Amistosos privats. Només llegeix el catàleg públic; mai escriu a cap font federativa. */
+/* Amistosos i entrenaments: còpia privada xifrada, separada de les fonts federatives. */
 ((root)=>{
 'use strict';
 const KEY='ZONAOK_AMISTOSOS_V1', SCHEMA='zonaok-amistosos-v1', MAX=500, MODE={HC:'cat',HE:'esp',WS:'ws'};
@@ -238,7 +238,75 @@ function entryCalendar(r,kind,now=new Date()){
 }
 const trainingCalendar=(r,now)=>entryCalendar(r,'training',now);
 const friendlyCalendar=(r,now)=>entryCalendar(r,'friendly',now);
-if(typeof module!=='undefined'&&module.exports){module.exports={cardTones,trainingTypeChoices,friendlyCalendar,entryDetails,cleanRow,decode,encode,mergeRows,inPeriod,catalogFrom,categoryFamily,teamKey,scoresOnDevice,publicationMatch,isDay,localNow,cleanTraining,decodeTraining,encodeTraining,trainingKey,withoutDuplicates,TRAIN_TYPES,trainingCalendar,savePublicTraining,savePublicFriendly,publisherKeyFromInput};return;}
+
+// Private backup: a random installation secret never leaves this client. Derive separate
+// AES and access keys (the server sees only the access key, not the encryption key).
+const PRIVATE_BACKUP_KEY='zonaok.private.backup.key.v1';
+const PRIVATE_BACKUP_SCHEMA='zonaok-private-backup-v1';
+const backupHex=bytes=>Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');
+const backupB64=bytes=>{let s='';const b=new Uint8Array(bytes);for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(s);};
+const backupFromB64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function privateBackupKeys(crypto,secret){
+ if(!/^[a-f0-9]{64}$/.test(secret))throw Error('Clau privada no vàlida.');
+ const derive=label=>crypto.subtle.digest('SHA-256',new TextEncoder().encode('ZonaOK private v1:'+label+':'+secret));
+ return {access:backupHex(await derive('access')),key:await crypto.subtle.importKey('raw',await derive('encryption'),'AES-GCM',false,['encrypt','decrypt'])};
+}
+async function encryptPrivateBackup(crypto,key,kind,raw){
+ const iv=crypto.getRandomValues(new Uint8Array(12)),aad=new TextEncoder().encode(PRIVATE_BACKUP_SCHEMA+':'+kind);
+ const ciphertext=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:aad},key,new TextEncoder().encode(raw));
+ return {schema:PRIVATE_BACKUP_SCHEMA,iv:backupB64(iv),ciphertext:backupB64(ciphertext)};
+}
+async function decryptPrivateBackup(crypto,key,kind,packet){
+ if(packet?.schema!==PRIVATE_BACKUP_SCHEMA)throw Error('Format de còpia no vàlid.');
+ const iv=backupFromB64(packet.iv);if(iv.length!==12)throw Error('Còpia no vàlida.');
+ const plaintext=await crypto.subtle.decrypt({name:'AES-GCM',iv,additionalData:new TextEncoder().encode(PRIVATE_BACKUP_SCHEMA+':'+kind)},key,backupFromB64(packet.ciphertext));
+ return new TextDecoder('utf-8',{fatal:true}).decode(plaintext);
+}
+function privateBackupSync(client,{kind,storageKey,decodeRows,encodeRows,secret,api,restore}){
+ const storage=client.localStorage,crypto=client.crypto,ack='zonaok.private.backup.ack.v1.'+kind;
+ const digest=async raw=>backupHex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw)));
+ return (async()=>{
+   const before=storage.getItem(storageKey),last=storage.getItem(ack);
+   if(before!==null)decodeRows(before);
+   const {access,key}=await privateBackupKeys(crypto,secret);
+   const headers={Authorization:'Bearer '+access,'Content-Type':'application/json'};
+   const url=api+'/'+kind;
+   const call=(method,body)=>client.fetch(url,{method,headers,credentials:'omit',cache:'no-store',redirect:'error',...(body?{body:JSON.stringify(body)}:{})});
+   const hash=before===null?null:await digest(before);
+   if(before!==null&&hash===last)return 'saved';
+   const response=await call('GET');
+   if(!response.ok&&response.status!==404)throw Error('Còpia remota no disponible.');
+   const remote=response.ok?await response.json():null;
+   let remoteRaw=null;
+   if(remote){
+     if(!/^[a-f0-9]{40}$/.test(remote.sha))throw Error('Versió de còpia no vàlida.');
+     remoteRaw=encodeRows(decodeRows(await decryptPrivateBackup(crypto,key,kind,remote.packet)));
+   }
+   if(storage.getItem(storageKey)!==before)throw Error('Canvi local pendent.');
+   if(before===null){
+     if(remoteRaw===null)return 'empty';
+     storage.setItem(storageKey,remoteRaw);storage.setItem(ack,await digest(remoteRaw));restore();return 'saved';
+   }
+   let raw=before;
+   if(last===null&&remoteRaw!==null){
+     // First migration, or a lost sync marker: preserve all existing entries; local edits win.
+     const rows=new Map(decodeRows(remoteRaw).map(r=>[r.id,r]));
+     for(const row of decodeRows(before))rows.set(row.id,row);
+     raw=encodeRows([...rows.values()]);decodeRows(raw);
+     if(raw!==before){storage.setItem(storageKey,raw);restore();}
+   }
+   if(raw===remoteRaw){if(storage.getItem(storageKey)===raw)storage.setItem(ack,await digest(raw));return 'saved';}
+   const packet=await encryptPrivateBackup(crypto,key,kind,raw);
+   if(storage.getItem(storageKey)!==raw)throw Error('Canvi local pendent.');
+   const write=await call('POST',{sha:remote?.sha||null,packet});
+   if(!write.ok)throw Error('GitHub no ha confirmat la còpia.');
+   const confirmed=await write.json();if(confirmed.confirmed!==true)throw Error('Còpia no confirmada.');
+   if(storage.getItem(storageKey)===raw)storage.setItem(ack,await digest(raw));
+   return 'saved';
+ })();
+}
+
+if(typeof module!=='undefined'&&module.exports){module.exports={privateBackupKeys,encryptPrivateBackup,decryptPrivateBackup,privateBackupSync,cardTones,trainingTypeChoices,friendlyCalendar,entryDetails,cleanRow,decode,encode,mergeRows,inPeriod,catalogFrom,categoryFamily,teamKey,scoresOnDevice,publicationMatch,isDay,localNow,cleanTraining,decodeTraining,encodeTraining,trainingKey,withoutDuplicates,TRAIN_TYPES,trainingCalendar,savePublicTraining,savePublicFriendly,publisherKeyFromInput};return;}
 const document=root.document;
 const make=(tag,cls,label)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(label!=null)e.textContent=label;return e;};
 const applyEntryColor=(card,row)=>{
@@ -291,11 +359,67 @@ async function removeSharedTrainingOrMatch(kind,id){
  else{trainingRevision++;removedTraining.add(id);uploadedTrainings=uploadedTrainings.filter(o=>o.id!==id);publicTrainings=publicTrainings.filter(o=>o.id!==id);}
  editorState[kind].delete(id);paint();
 }
+
+let backupRun=null,backupAgain=false,backupStatus='';
+const backupApi=trainingWriteUrl.replace(/\/trainings$/,'/private-backups');
+function privateBackupNotice(){
+ if(homeStatus&&backupStatus)homeStatus.textContent=backupStatus;
+}
+// Separate IndexedDB copy of the key survives loss of only localStorage.
+async function backupKeyDB(value){
+ if(!root.indexedDB)return null;
+ return new Promise((resolve,reject)=>{
+   const open=root.indexedDB.open('zonaok-private-backup-v1',1);
+   open.onupgradeneeded=()=>open.result.createObjectStore('device');
+   open.onerror=()=>reject(Error('No s’ha pogut obrir la clau privada.'));
+   open.onblocked=()=>reject(Error('Clau privada bloquejada.'));
+   open.onsuccess=()=>{
+     const db=open.result;
+     let result;
+     try{
+       const tx=db.transaction('device',value?'readwrite':'readonly');
+       const store=tx.objectStore('device'),req=value?store.put(value,'key'):store.get('key');
+       req.onsuccess=()=>{result=req.result;};
+       tx.oncomplete=()=>{db.close();resolve(result??null);};
+       tx.onabort=tx.onerror=()=>{db.close();reject(Error('Clau privada no disponible.'));};
+     }catch(e){db.close();reject(e);}
+   };
+ });
+}
+function syncPrivateEvents(){
+ if(!root.crypto?.subtle||!root.fetch)return;
+ if(backupRun){backupAgain=true;return backupRun;}
+ const run=async()=>{
+   try{
+     const storage=root.localStorage;
+     let secret=storage.getItem(PRIVATE_BACKUP_KEY);
+     const dbSecret=await backupKeyDB().catch(()=>null);
+     if(!secret&&/^[a-f0-9]{64}$/.test(dbSecret||'')){secret=dbSecret;storage.setItem(PRIVATE_BACKUP_KEY,secret);}
+     if(secret&&dbSecret&&secret!==dbSecret)throw Error('Claus privades diferents; còpia pausada.');
+     if(!secret){
+       if(!storage.getItem(KEY)&&!storage.getItem(TRAIN_KEY))return;
+       secret=backupHex(root.crypto.getRandomValues(new Uint8Array(32)));storage.setItem(PRIVATE_BACKUP_KEY,secret);
+     }
+     if(!/^[a-f0-9]{64}$/.test(secret))throw Error('Clau de còpia no vàlida.');
+     if(!dbSecret)await backupKeyDB(secret).catch(()=>null);
+     const work=async()=>Promise.allSettled([
+       privateBackupSync(root,{kind:'friendlies',storageKey:KEY,decodeRows:decode,encodeRows:encode,secret,api:backupApi,restore:paint}),
+       privateBackupSync(root,{kind:'trainings',storageKey:TRAIN_KEY,decodeRows:decodeTraining,encodeRows:encodeTraining,secret,api:backupApi,restore:paint})
+     ]);
+     const results=await work();
+     const next=results.some(r=>r.status==='rejected')?'Desat al dispositiu · Còpia GitHub pendent de confirmació.':'Còpia privada a GitHub sincronitzada.';
+     if(next!==backupStatus){backupStatus=next;privateBackupNotice();}
+   }catch{backupStatus='Còpia privada GitHub pendent; es mantenen les dades locals.';privateBackupNotice();}
+ };
+ backupRun=(root.navigator?.locks?root.navigator.locks.request('zonaok-private-backup-v1',run):run()).catch(()=>{backupStatus='Còpia privada GitHub pendent; es mantenen les dades locals.';privateBackupNotice();}).finally(()=>{backupRun=null;if(backupAgain){backupAgain=false;void syncPrivateEvents();}});
+ return backupRun;
+}
+
 const attached=new Map();
 const read=()=>{try{const raw=root.localStorage.getItem(KEY);return {rows:raw?decode(raw):[],error:''};}catch{return {rows:[],error:'No s’han pogut llegir els amistosos d’aquest dispositiu.'};}};
-function write(rows){if(rows.length>MAX)throw Error('Ja tens 500 amistosos desats.');root.localStorage.setItem(KEY,encode(rows));paint();}
+function write(rows){if(rows.length>MAX)throw Error('Ja tens 500 amistosos desats.');root.localStorage.setItem(KEY,encode(rows));paint();void syncPrivateEvents();}
 const readTrainings=()=>{try{const raw=root.localStorage.getItem(TRAIN_KEY);return {rows:raw?decodeTraining(raw):[],error:''};}catch{return {rows:[],error:'No s’han pogut llegir els entrenaments d’aquest dispositiu.'};}};
-function writeTrainings(rows){if(rows.length>MAX)throw Error('Ja tens 500 entrenaments desats.');root.localStorage.setItem(TRAIN_KEY,encodeTraining(rows));paint();}
+function writeTrainings(rows){if(rows.length>MAX)throw Error('Ja tens 500 entrenaments desats.');root.localStorage.setItem(TRAIN_KEY,encodeTraining(rows));paint();void syncPrivateEvents();}
 const range=()=>{const today=localNow().slice(0,10),dow=new Date(today+'T12:00:00Z').getUTCDay();const start=dayShift(today,-(dow+6)%7);return {start,end:dayShift(start,6)};};
 const order=(a,b)=>(a.date+'T'+a.time).localeCompare(b.date+'T'+b.time);
 const visibleMode=(r,mode)=>!mode||mode==='all'||[r.home,r.away].some(t=>MODE[t.scope]===mode);
@@ -858,7 +982,7 @@ async function openEditor(record=null,draft=false,duplicate=false){
          uploadedFriendlies=[...uploadedFriendlies.filter(r=>r.id!==saved.id),{...saved,visibility:'public'}];
          publicRows=withoutDuplicates(uploadedFriendlies,legacyFriendlies,fixtureKey);
          let privateStatsLost=false;
-         if(row.playerStats)try{const current=read();if(current.error)throw Error(current.error);write([...current.rows.filter(r=>r.id!==row.id),row]);}catch{privateStatsLost=true;}
+         try{const current=read();if(current.error)throw Error(current.error);write([...current.rows.filter(r=>r.id!==row.id),...(row.playerStats?[row]:[])]);}catch{privateStatsLost=!!row.playerStats;}
          paint();
          if(homeStatus)homeStatus.textContent=privateStatsLost?'Amistós publicat. No s’ha pogut desar el detall privat de gols.':
            row.playerStats?'Amistós publicat. El detall de gols és privat en aquest dispositiu.':'Amistós publicat a l’agenda compartida.';
@@ -926,6 +1050,7 @@ async function openTraining(record=null,duplicate=false){
          trainingRevision++;editorState.training.add(saved.id);
          uploadedTrainings=[...uploadedTrainings.filter(r=>r.id!==saved.id),{...saved,visibility:'public'}];
          publicTrainings=withoutDuplicates(uploadedTrainings,legacyTrainings,trainingKey);
+         try{const current=readTrainings();if(!current.error)writeTrainings(current.rows.filter(r=>r.id!==row.id));}catch{}
          paint();
          if(homeStatus)homeStatus.textContent='Entrenament publicat a l’agenda compartida.';
        }else{
@@ -959,6 +1084,7 @@ function openPrivateFriendlies(){
    for(const row of rows)list.append(applyEntryColor(drawCard(row),row));
    d.append(list);
  }
+ if(backupStatus)d.append(make('p','zok-friendly-note',backupStatus));
  if(!d.open)d.showModal();
  d.scrollTop=0;
 }
@@ -974,8 +1100,8 @@ function mount(){
  actions.append(add,training,privateList);menu.append(plus,actions);controls.prepend(menu);
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;plus.focus();}});
  document.addEventListener('click',e=>{if(menu.open&&!menu.contains(e.target))menu.open=false;});
- document.addEventListener('visibilitychange',()=>{if(!document.hidden){void refreshPublic();void refreshEditorState();}});
- paint();void refreshPublic();maybeDraft();
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden){void refreshPublic();void refreshEditorState();void syncPrivateEvents();}});
+ paint();void refreshPublic();void syncPrivateEvents();maybeDraft();
 }
 function friendlyKeeperLog(rows,members,scope,id,name,now){
  const K=root.ZonaOKKeepers, pid=K?.playerKey(scope,id);
@@ -1002,10 +1128,11 @@ root.ZonaOKFriendlies={
  renderClub(host,options){attached.set(host,{kind:'club',...options});paint();},
  playerMatches(host,members,scope,before){attached.set(host,{kind:'player',members,scope,before});queueMicrotask(paint);}
 };
-root.addEventListener('focus',()=>{void refreshPublic();void refreshEditorState();});
+root.addEventListener('focus',()=>{void refreshPublic();void refreshEditorState();void syncPrivateEvents();});
+root.addEventListener('online',()=>void syncPrivateEvents());
 void refreshEditorState();
-root.setInterval(()=>{if(!document.hidden)void refreshPublic();},90000);
-root.addEventListener('storage',e=>{if(e.key===KEY||e.key===TRAIN_KEY||e.key===null)paint();});
+root.setInterval(()=>{if(!document.hidden){void refreshPublic();void syncPrivateEvents();}},90000);
+root.addEventListener('storage',e=>{if(e.key===KEY||e.key===TRAIN_KEY||e.key===null){paint();void syncPrivateEvents();}});
 root.addEventListener('zonaok:federacio-canvi',paint);
 root.addEventListener('hashchange',maybeDraft);
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();

@@ -76,9 +76,90 @@ async function body(req){
    const raw=new Uint8Array(total);let at=0;for(const c of chunks){raw.set(c,at);at+=c.length;}
    return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(raw));}catch{return null;}
 }
+
+// Encrypted device snapshots, deliberately separate from public D1 rows.
+// The credential is a Worker secret scoped to Contents read/write of ZonaOK-Dades.
+const backupRepo='carlesjfontanillas-beep/ZonaOK-Dades';
+const backupSchema='zonaok-private-backup-v1';
+const backupLimit=700000;
+const backupHash=async s=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(s))),b=>b.toString(16).padStart(2,'0')).join('');
+const backupPacket=p=>p&&Object.keys(p).length===3&&p.schema===backupSchema&&typeof p.iv==='string'&&/^[A-Za-z0-9+/]{16}$/.test(p.iv)&&typeof p.ciphertext==='string'&&p.ciphertext.length>=24&&p.ciphertext.length<=backupLimit&&p.ciphertext.length%4===0&&/^[A-Za-z0-9+/]+={0,2}$/.test(p.ciphertext);
+
+// Bound the cost of the unauthenticated device-registration surface.
+// The existing D1 binding stores only expiring counters, not event contents.
+async function privateBackupQuota(req,env){
+ const db=env.TRAININGS;
+ if(!db)return false;
+ const now=Date.now(),minute=Math.floor(now/60000),day=Math.floor(now/86400000);
+ const ip=req.headers.get('CF-Connecting-IP')||'unknown';
+ const ipKey=await backupHash('ZonaOK quota v1:'+env.PRIVATE_BACKUP_GITHUB_TOKEN+':'+ip);
+ await db.prepare('CREATE TABLE IF NOT EXISTS private_backup_quota (bucket TEXT PRIMARY KEY, expires INTEGER NOT NULL, hits INTEGER NOT NULL)').run();
+ // The conditional update is atomic, including concurrent invocations.
+ async function use(bucket,expires,limit){
+   const result=await db.prepare('INSERT INTO private_backup_quota (bucket,expires,hits) VALUES (?,?,1) ON CONFLICT(bucket) DO UPDATE SET hits=hits+1 WHERE hits<?').bind(bucket,expires,limit).run();
+   return result.meta?.changes>0;
+ }
+ if(!await use('ip:'+minute+':'+ipKey,(minute+2)*60000,30))return false;
+ if(!await use('global:'+minute,(minute+2)*60000,120))return false;
+ if(!await use('day:'+day,(day+2)*86400000,1500))return false;
+ await db.prepare('DELETE FROM private_backup_quota WHERE expires<?').bind(now).run();
+ return true;
+}
+
+async function privateBackup(req,env,origin,kind){
+ const err=(error,status)=>reply({error},status,origin);
+ if(!origins.has(origin))return err('origin',403);
+ if(req.method==='OPTIONS')return new Response(null,{status:204,headers:headersFor(origin)});
+ if(!['GET','POST'].includes(req.method))return err('method',405);
+ const m=/^Bearer ([a-f0-9]{64})$/.exec(req.headers.get('authorization')||'');
+ if(!m)return err('permission',401);
+ const token=String(env.PRIVATE_BACKUP_GITHUB_TOKEN||'').trim();
+ if(!token)return err('backup_not_configured',503);
+ if(!/^github_pat_[A-Za-z0-9_]+$/.test(token))return err('backup_token_format',503);
+ let stage='quota';
+ try{
+   if(!await privateBackupQuota(req,env))return err('backup_rate_limited',429);
+   stage='device_hash';
+   const device=await backupHash('ZonaOK storage v1:'+m[1]);
+   const path='private-event-backups/v1/'+device+'/'+kind+'.json';
+   const url='https://api.github.com/repos/'+backupRepo+'/contents/'+path;
+   const headers={'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','User-Agent':'ZonaOK-private-backup'};
+   const gh=(method,body)=>fetch(url,{method,headers:{...headers,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined,redirect:'manual',signal:AbortSignal.timeout(10000)});
+   // Read first for both methods. A caller cannot supply a path or write another installation's file.
+   stage='github_fetch';
+   const get=await gh('GET');
+   stage='github_response';
+   if(get.status!==404&&!get.ok)return reply({error:'backup_github_read_failed',upstreamStatus:get.status},503,origin);
+   const current=get.ok?await get.json():null;
+   if(current&&(!/^[a-f0-9]{40}$/.test(current.sha)||current.encoding!=='base64'))return err('backup_github_response',503);
+   if(req.method==='GET'){
+     if(!current)return err('not_found',404);
+     const packet=JSON.parse(atob(current.content.replace(/\s/g,'')));
+     if(!backupPacket(packet))return err('backup_invalid',503);
+     return reply({sha:current.sha,packet},200,origin);
+   }
+   if((req.headers.get('content-type')||'').split(';')[0]!=='application/json')return err('content_type',415);
+   const reader=req.body?.getReader();if(!reader)return err('payload',400);
+   const chunks=[];let total=0;
+   for(;;){const {done,value}=await reader.read();if(done)break;total+=value.length;if(total>backupLimit+1024){await reader.cancel();return err('too_large',413);}chunks.push(value);}
+   const raw=new Uint8Array(total);let at=0;for(const c of chunks){raw.set(c,at);at+=c.length;}
+   let p;try{p=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(raw));}catch{return err('payload',400);}
+   if(!p||Object.keys(p).length!==2||!backupPacket(p.packet)||!(p.sha===null||typeof p.sha==='string'&&/^[a-f0-9]{40}$/.test(p.sha)))return err('payload',400);
+   if(p.sha!==(current?.sha||null))return err('conflict',409);
+   const data=JSON.stringify(p.packet);
+   stage='github_write';
+   const result=await gh('PUT',{message:'Update encrypted ZonaOK device backup',content:btoa(data),...(current?{sha:current.sha}:{})});
+   if(result.status===409||result.status===422)return err('conflict',409);
+   if(!result.ok)return reply({error:'backup_github_write_failed',upstreamStatus:result.status},503,origin);
+   return reply({confirmed:true},200,origin);
+ }catch(e){const msg=String(e?.message||'');const reason=/redirect/i.test(msg)?'redirect':/header/i.test(msg)?'header':/timeout|abort/i.test(msg)?'timeout':/network|fetch|connection/i.test(msg)?'network':/not supported|unsupported/i.test(msg)?'unsupported':/not defined/i.test(msg)?'not_defined':'other';return reply({error:'backup_'+stage+'_unavailable',reason},503,origin);}
+}
+
 export default {async fetch(req,env){
  const origin=req.headers.get('origin')||'', url=new URL(req.url);
  const err=(error,status)=>reply({error},status,origin);
+ const privateMatch=/^\/v1\/private-backups\/(friendlies|trainings)$/.exec(url.pathname);
+ if(privateMatch&&!url.search)return privateBackup(req,env,origin,privateMatch[1]);
  const match=url.pathname==='/v1/friendlies';
  if((!match&&url.pathname!=='/v1/trainings')||url.search)return err('not_found',404);
  const schema=match?friendlySchema:trainingsSchema;
