@@ -259,16 +259,46 @@
     if(hcState===null)return norm(row.actaState)!=='AVAILABLE';
     return !completeActa(row,heComplete,federations,hcState);
   }
+  const hcActasByMatch = new WeakMap();
+  function hcActaFingerprint(entry){
+    try{const f=JSON.parse(entry?.fingerprint);return Array.isArray(f)?f:null;}catch{return null;}
+  }
+  function hcActaAgrees(f,row){
+    return !!f&&validResult(row)&&f[0]!=null&&f[1]!=null&&Number(f[0])===Number(row.homeScore)&&Number(f[1])===Number(row.awayScore);
+  }
+  // An official group can differ from the parent used to display the match.
+  function hcActaAlias(state,id,row){
+    if(!state||!/^\d+$/.test(id)||!row.actaUrl||norm(row.status)!=='FINAL')return false;
+    let index=hcActasByMatch.get(state);
+    if(!index){
+      index=new Map();
+      for(const [key,entry] of Object.entries(state)){
+        const match=/^\d+\|(\d+)$/.exec(key);
+        if(!match||entry?.status!=='verified'||entry.partial!==false)continue;
+        const f=hcActaFingerprint(entry);
+        if(!f||norm(f[2])!=='FINAL'||norm(f[3])!=='AVAILABLE'||typeof f[4]!=='string'||!f[4])continue;
+        let entries=index.get(match[1]);if(!entries)index.set(match[1],entries=[]);
+        entries.push(f);
+      }
+      hcActasByMatch.set(state,index);
+    }
+    return (index.get(id)||[]).filter(f=>f[4]===row.actaUrl&&hcActaAgrees(f,row)).length===1;
+  }
   // A link or partial summary is not proof of a complete imported report.
   function completeActa(row, heComplete=heCompleteActaKeys, federations=typeof window!=='undefined'?window.ZonaOKFederacions:null, hcState=hcActaVerification){
     if(row.federation==='WS')return !!federations?.wsActa(row);
     if(row.federation==='HE')return heComplete.has(heActaKey(row));
-    const key=String(row.leagueId||row.league||'')+'|'+String(row.matchId||row.idp||'');
+    if(norm(row.actaState)!=='AVAILABLE')return false;
+    const id=String(row.matchId||row.idp||'');
+    const key=String(row.leagueId||row.league||'')+'|'+id;
     const entry=hcState?.[key];
-    if(norm(row.actaState)!=='AVAILABLE'||entry?.status!=='verified')return false;
+    if(!entry)return key!=='4789|152687'&&hcActaAlias(hcState,id,row);
+    if(entry.status!=='verified'||entry.partial===true)return false;
     if(key==='4789|152687'&&!(Date.parse(entry.checkedAt)>Date.parse('2026-12-12T20:15:00Z')))return false;
-    // Reject a verified snapshot whose recorded score no longer agrees.
-    if(entry.fingerprint){try{const f=JSON.parse(entry.fingerprint);if(Array.isArray(f)&&validResult(row)&&(Number(f[0])!==Number(row.homeScore)||Number(f[1])!==Number(row.awayScore)))return false;}catch{return false;}}
+    if(entry.fingerprint){
+      const f=hcActaFingerprint(entry);
+      if(!f||(validResult(row)&&!hcActaAgrees(f,row))||(f[4]&&f[4]!==row.actaUrl))return false;
+    }
     return true;
   }
   function syncMissingActa(){
