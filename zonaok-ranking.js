@@ -895,18 +895,25 @@ function makeMatchSimulator(result,data){
  return box;
 }
 function mountPreferentTabs(d,scroll,foot,pdfButton,result,fmt,data,initialTab=0){
- const tabs=el('div','zok-pref-tabs'),panel=el('div','zok-ranking-scroll zok-pref-panel'),notice=el('div','zok-pref-warning',result.girRule?'AVÍS: Circular territorial '+result.girRule.territory+' 2026/2027 no localitzada. Ordre provisional; fases següents pendents de normativa.':result.tgnRule?'Circular núm. 1/HP Tarragona 2026/2027 · Pronòstic provisional.':preferentSourceWarning(result.prefRule||result.plataRule||result.femRule||result.seniorRule||result.bcnRule||result.tgnRule||result.girRule));tabs.setAttribute('role','tablist');d.insertBefore(tabs,scroll);d.insertBefore(notice,scroll);d.insertBefore(panel,foot);panel.hidden=true;panel.style.display='none';
+ const tabs=el('div','zok-pref-tabs'),panel=el('div','zok-ranking-scroll zok-pref-panel'),notice=el('div','zok-pref-warning',result.girRule?'AVÍS: Circular territorial '+result.girRule.territory+' 2026/2027 no localitzada. Ordre provisional; fases següents pendents de normativa.':result.tgnRule?'Circular núm. 1/HP Tarragona 2026/2027 · Pronòstic provisional.':preferentSourceWarning(result.prefRule||result.plataRule||result.femRule||result.seniorRule||result.bcnRule||result.tgnRule||result.girRule));tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','Vistes de la competició');
+ d.classList.add('zok-ranking-tabs-fixed');d.insertBefore(tabs,scroll);d.insertBefore(panel,foot);
+ // Move ranking-only context below the tabs into its own scrolling content.
+ const meta=d.querySelector('.zok-ranking-meta'),bands=d.querySelector('.zok-ranking-bands');
+ if(bands)scroll.prepend(bands);
+ if(meta){
+  const favorite=result.rows.find(r=>r.favorite),details=el('details','zok-ranking-list-context');
+  const label=favorite?favorite.team+(Number.isInteger(favorite.rank)?' · '+favorite.rank+'a posició':''):'Dades del rànquing';
+  details.append(el('summary','',label),meta);scroll.prepend(details);
+ }
+ panel.hidden=true;panel.style.display='none';
  tabs.classList.add('zok-match-tabs');
- const labels=['Rànquing','Pronòstic nova fase','Pronòstic partit','Normativa'],buttons=[],baseFoot=foot.textContent;let simulator=null;
+ const labels=['Rànquing','Pronòstic nova fase','Pronòstic partit','Normativa'],buttons=[];let simulator=null;
  function select(index){
   d.classList.toggle('zok-match-sim-active',index===2);
   d.classList.toggle('zok-ranking-list-active',index===0);
   buttons.forEach((b,j)=>{b.setAttribute('aria-selected',String(index===j));b.classList.toggle('active',index===j);});
-  scroll.hidden=index!==0;scroll.style.display=index===0?'':'none';panel.hidden=index===0;panel.style.display=index===0?'none':'block';pdfButton.hidden=index!==0;pdfButton.style.display=index===0?'':'none';
-  notice.hidden=index!==3;notice.style.display=notice.hidden?'none':'';
-  const bands=d.querySelector('.zok-ranking-bands');if(bands)bands.style.display=index===0?'':'none';
-  foot.textContent=index===0?baseFoot:index===1?'Simulació no oficial · temporada '+currentSeason+'.':index===2?'Simulació no oficial basada en resultats importats.':'Documents FECAPA · temporada de cada document identificada.';
-  try{if(index===1)(result.prefRule?renderPreferent:result.femRule?renderFemForecast:result.seniorRule?renderSeniorForecast:result.bcnRule?renderBcnForecast:result.tgnRule?renderTgnForecast:result.girRule?renderGirForecast:renderPlataForecast)(panel,result,fmt,data);if(index===1){filterTeamForecast(panel,result);styleForecastPanel(panel);}if(index===2||index===3)panel.classList.remove('zok-forecast-visual');if(index===2){if(!simulator)simulator=makeMatchSimulator(result,data);panel.replaceChildren(simulator);}if(index===3)(result.prefRule?renderNormativa:result.femRule?renderFemNormativa:result.seniorRule?renderSeniorNormativa:result.bcnRule?renderBcnNormativa:result.tgnRule?renderTgnNormativa:result.girRule?renderGirNormativa:renderPlataNormativa)(panel,result);}catch(error){console.error('ZonaOK: error en pronòstic',error);panel.replaceChildren(el('div','zok-pref-note','No s’ha pogut generar aquesta consulta. Torna a obrir la finestra per reintentar-ho.'));}panel.scrollTop=0;
+  scroll.hidden=index!==0;scroll.style.display=index===0?'':'none';panel.hidden=index===0;panel.style.display=index===0?'none':'block';
+  try{if(index===1)(result.prefRule?renderPreferent:result.femRule?renderFemForecast:result.seniorRule?renderSeniorForecast:result.bcnRule?renderBcnForecast:result.tgnRule?renderTgnForecast:result.girRule?renderGirForecast:renderPlataForecast)(panel,result,fmt,data);if(index===1){filterTeamForecast(panel,result);styleForecastPanel(panel);}if(index===2||index===3)panel.classList.remove('zok-forecast-visual');if(index===2){if(!simulator)simulator=makeMatchSimulator(result,data);panel.replaceChildren(simulator);}if(index===3)(result.prefRule?renderNormativa:result.femRule?renderFemNormativa:result.seniorRule?renderSeniorNormativa:result.bcnRule?renderBcnNormativa:result.tgnRule?renderTgnNormativa:result.girRule?renderGirNormativa:renderPlataNormativa)(panel,result);if(index===3&&notice.textContent)panel.prepend(notice);}catch(error){console.error('ZonaOK: error en pronòstic',error);panel.replaceChildren(el('div','zok-pref-note','No s’ha pogut generar aquesta consulta. Torna a obrir la finestra per reintentar-ho.'));}panel.scrollTop=0;
  }
  labels.forEach((label,index)=>{const b=el('button','',label);b.type='button';b.setAttribute('role','tab');b.addEventListener('click',()=>select(index));buttons.push(b);tabs.append(b);});select(initialTab===1?1:0);
 }
@@ -1025,7 +1032,14 @@ function ensureRankingStyle(){
 .zok-match-sim .zok-match-sim-result>.zok-match-sim-heading{margin-top:2px}
 /* Simulator is a single screen: the ranking summary stays on the ranking tabs. */
 .zok-ranking-dialog.zok-match-sim-active .zok-ranking-meta{display:none!important}
-.zok-ranking-dialog.zok-match-sim-active .zok-pref-tabs{margin-block:5px}
+.zok-ranking-dialog.zok-ranking-tabs-fixed .zok-pref-tabs{margin-block:5px;flex:none}
+.zok-ranking-dialog.zok-ranking-tabs-fixed .zok-ranking-foot{display:none!important}
+.zok-ranking-dialog.zok-ranking-tabs-fixed .zok-ranking-scroll{margin-block-end:6px}
+.zok-ranking-list-context{margin:4px 5px 5px;border:1px solid #337c9b;border-radius:8px;background:#102f46;color:#dcebf5}
+.zok-ranking-list-context>summary{cursor:pointer;padding:5px 7px;font-size:12px;line-height:1.15;font-weight:720;overflow-wrap:normal}
+.zok-ranking-list-context>.zok-ranking-meta{margin:1px 5px 5px!important}
+.zok-ranking-dialog.zok-ranking-tabs-fixed .zok-ranking-bands{margin-inline:5px}
+.zok-ranking-dialog.zok-ranking-tabs-fixed .zok-pref-warning{margin:0 0 7px}
 .zok-ranking-dialog.zok-match-sim-active .zok-pref-panel{padding:7px}
 .zok-match-sim{gap:6px}
 .zok-match-sim>h3{display:none}
@@ -1074,7 +1088,7 @@ function ensureRankingStyle(){
 }
 
 @media(max-height:680px){
- .zok-ranking-dialog.zok-match-sim-active{--zok-rank-safe-top:max(12px,env(safe-area-inset-top,0px));--zok-rank-safe-bottom:max(10px,env(safe-area-inset-bottom,0px))}
+ .zok-ranking-dialog.zok-ranking-tabs-fixed{--zok-rank-safe-top:max(12px,env(safe-area-inset-top,0px));--zok-rank-safe-bottom:max(10px,env(safe-area-inset-bottom,0px))}
  .zok-ranking-dialog.zok-match-sim-active .zok-ranking-foot{display:none}
  .zok-match-sim-duel{--zok-sim-crest:clamp(30px,6dvh,49px)}
  .zok-match-sim .zok-match-sim-field :is(input,select){height:44px;min-height:44px}
