@@ -653,6 +653,18 @@ function downloadEntryCalendar(r,kind){
    document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
  }catch(e){if(homeStatus)homeStatus.textContent=e.message||'No s’ha pogut preparar el calendari.';}
 }
+function homeDuration(minutes){
+ return minutes?make('small','zok-home-event-duration','(Durada: '+durationLabel(minutes).replace(/\s+h\b/,'h')+')'):null;
+}
+function styleHomeFriendly(card,r){
+ const date=card.querySelector('.match-date');
+ if(!date)return;
+ const time=date.querySelector('strong');
+ if(time)time.textContent=r.time;
+ root.ZonaOKHomeEntryDate?.(date,r.date);
+ const duration=homeDuration(r.durationMinutes);if(duration)date.append(duration);
+ root.ZonaOKHomeEntryButtons?.(card);
+}
 function drawTraining(r,home=false){
  const shared=r.visibility==='public', card=make('article','zok-training-card');
  card.dataset.friendlyId=r.id;card.dataset.zokAgendaTime=r.date+'T'+r.time;
@@ -662,7 +674,8 @@ function drawTraining(r,home=false){
  if(home){
   card.classList.add('zok-training-home');
   const short=make('span','zok-training-day',shortDay.format(day)),full=make('span','zok-training-day-long',longDate.format(day)),clock=make('strong','zok-training-clock',r.allDay?hour:r.time);
-  time.classList.add('zok-training-when');time.dateTime=r.allDay?r.date:r.date+'T'+r.time;time.title=longDate.format(day)+' · '+hour;time.replaceChildren(short,full,clock);
+  time.classList.add('zok-training-when');time.dateTime=r.allDay?r.date:r.date+'T'+r.time;time.title=longDate.format(day)+' · '+hour;time.replaceChildren(short,full,clock);root.ZonaOKHomeEntryDate?.(time,r.date);
+  const duration=homeDuration(r.durationMinutes);if(duration)time.append(duration);
   top.append(badge,scope);
  }else top.append(badge,time,scope);
  const edit=button('⋯','zok-training-edit');edit.setAttribute('aria-label','Opcions de l’entrenament: '+trainingLabel(r.type));edit.title='Opcions de l’entrenament';edit.onclick=()=>void eventMenu('training',r);
@@ -674,13 +687,12 @@ function drawTraining(r,home=false){
  }
  info.append(make('strong','',trainingLabel(r.type)));if(r.category)info.append(make('span','',r.category));
  row.append(info);
- if(r.durationMinutes){
+ if(r.durationMinutes&&!home){
   const duration=durationLabel(r.durationMinutes).replace(' h','h');
-  const chip=make('span','zok-training-duration',home?duration:'Durada: '+duration);
-  if(home){chip.title='Durada: '+duration;chip.setAttribute('aria-label',chip.title);}
+  const chip=make('span','zok-training-duration','Durada: '+duration);
   row.append(chip);
  }
- const venue=make('div','zok-training-venue');venue.append(make('strong','','📍 '+r.venue));
+ const venue=make('div','zok-training-venue');const place=make('strong','','📍 '+r.venue);place.title=r.venue;venue.append(place);
  const actions=make('div','match-actions zok-training-actions'),maps=make('a','light','↗ Google Maps'),calendar=button('▦ Calendari','zok-calendar-btn');
  maps.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(r.venue);maps.target='_blank';maps.rel='noopener';
  maps.setAttribute('aria-label','Google Maps: '+r.venue);calendar.setAttribute('aria-label','Afegir al calendari: '+trainingLabel(r.type));
@@ -708,6 +720,10 @@ function integrate(host,rows,descending=false,counter=null,season=null,officialC
      host.insertBefore(heading,next||tail||null);headings.set(row.date,heading);
    }
    const card=applyEntryColor(row.kind==='training'?drawTraining(row,host.id==='home-cards'):render(row),row);
+   if(host.id==='home-cards'){
+     if(row.kind==='training')root.ZonaOKHomeEntryButtons?.(card);
+     else styleHomeFriendly(card,row);
+   }
    // Also tag cards made by the results renderer; refreshes replace rather than duplicate them.
    card.dataset.friendlyId=row.id;card.dataset.zokAgendaTime=key;
    host.insertBefore(card,next||tail||null);
