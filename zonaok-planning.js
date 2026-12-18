@@ -2,7 +2,7 @@
 (() => {
 'use strict';
 const KEY='ZONAOK_PLANNING_PRIVATE_V1';
-const defaults={people:['Pare','Mare'],origin:'',destination:'',call:75,duration:120,spectatorCall:30,spectatorDuration:90,spectatorDefaultsV2:true,coachCall:45,coachDuration:90,coachMargin:15,margin:15,lunch:60,homeMin:45,extra:{},stops:{},assign:{},routes:{},routeMeta:{},geo:{},geoOverride:{},saved:{},geoKey:''};
+const defaults={people:['Pare','Mare'],origin:'',destination:'',call:75,duration:120,spectatorCall:30,spectatorDuration:90,spectatorMargin:15,spectatorDefaultsV2:true,coachCall:45,coachDuration:90,coachMargin:15,margin:15,lunch:60,homeMin:45,extra:{},stops:{},assign:{},routes:{},routeMeta:{},geo:{},geoOverride:{},saved:{},geoKey:''};
 const limit=(v,min,max,base)=>v!==''&&v!=null&&Number.isFinite(Number(v))?Math.min(max,Math.max(min,Math.round(Number(v)))):base;
 const clean=v=>String(v??'').trim().slice(0,200);
 const object=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};
@@ -10,7 +10,7 @@ let state=read(),storageError=false,dialog,items=[],view='plan',pickerQuery='',p
 function read(){
  try{const x=JSON.parse(localStorage.getItem(KEY)||'{}');
  return {...defaults,people:[clean(x.people?.[0])||'Pare',clean(x.people?.[1])||'Mare',clean(x.people?.[2]),clean(x.people?.[3])],origin:clean(x.origin),destination:clean(x.destination),
- call:limit(x.call,0,180,75),duration:limit(x.duration,30,240,120),spectatorCall:!x.spectatorDefaultsV2&&Number(x.spectatorCall)===10?30:limit(x.spectatorCall,0,60,30),spectatorDuration:limit(x.spectatorDuration,30,240,90),spectatorDefaultsV2:true,coachCall:limit(x.coachCall,0,180,45),coachDuration:limit(x.coachDuration,30,240,90),coachMargin:limit(x.coachMargin,0,60,15),margin:limit(x.margin,0,60,defaults.margin),lunch:limit(x.lunch,15,180,60),homeMin:limit(x.homeMin,0,240,45),extra:object(x.extra),stops:object(x.stops),assign:object(x.assign),routes:object(x.routes),routeMeta:object(x.routeMeta),geo:object(x.geo),geoOverride:object(x.geoOverride),saved:object(x.saved),geoKey:clean(x.geoKey)};
+ call:limit(x.call,0,180,75),duration:limit(x.duration,30,240,120),spectatorCall:!x.spectatorDefaultsV2&&Number(x.spectatorCall)===10?30:limit(x.spectatorCall,0,60,30),spectatorDuration:limit(x.spectatorDuration,30,240,90),spectatorMargin:limit(x.spectatorMargin,0,60,limit(x.margin,0,60,15)),spectatorDefaultsV2:true,coachCall:limit(x.coachCall,0,180,45),coachDuration:limit(x.coachDuration,30,240,90),coachMargin:limit(x.coachMargin,0,60,15),margin:limit(x.margin,0,60,defaults.margin),lunch:limit(x.lunch,15,180,60),homeMin:limit(x.homeMin,0,240,45),extra:object(x.extra),stops:object(x.stops),assign:object(x.assign),routes:object(x.routes),routeMeta:object(x.routeMeta),geo:object(x.geo),geoOverride:object(x.geoOverride),saved:object(x.saved),geoKey:clean(x.geoKey)};
  }catch(_){return {...defaults,people:[...defaults.people,'',''],assign:{},stops:{},routes:{},routeMeta:{},geo:{},geoOverride:{},saved:{},geoKey:''};}
 }
 function sharedGeoKey(){return clean(window.ZonaOKPlanningConfig?.geoapifyKey);}
@@ -85,7 +85,7 @@ function removeExtra(r){
 }
 const searchKey=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 const stopKey=(date,p,fromId,toId)=>JSON.stringify([date,p,fromId,toId]);
-const travelMargin=(s,t,mode)=>t===0?0:mode==='coach'?(s.coachMargin??15):s.margin;
+const travelMargin=(s,t,mode)=>t===0?0:mode==='coach'?(s.coachMargin??15):mode==='spectator'?(s.spectatorMargin??s.margin):s.margin;
 // Keep the full travel buffer: departures earlier, arrivals later, in five-minute steps.
 const departureTime=m=>Math.floor(m/5)*5;
 const arrivalTime=m=>Math.ceil(m/5)*5;
@@ -197,6 +197,7 @@ function ensure(){
  css.textContent+=' .zpl-review-strip{display:flex;align-items:center;justify-content:space-between;gap:6px;border:1px solid #fbc252;background:#fbc25219;color:#fbc252;font-size:12px;font-weight:700;border-radius:7px;padding:5px 6px;margin-top:6px}.zpl-dialog .zpl-review-strip button{background:#fbc252;color:#102e48;border:1px solid #fbc252;border-radius:6px;min-height:27px;padding:3px 7px;font-size:11px;white-space:nowrap}.zpl-gap-review{scroll-margin-top:65px}.zpl-dialog .zpl-confirm-home{background:#fbc252;color:#102e48;border-color:#fbc252;min-height:32px;font-size:13px}.zpl-home-confirmed{color:#fbc252;font-size:11px;font-weight:700;margin-top:3px}.zpl-day-summary .zpl-day-home{display:inline-flex;align-items:center;margin-left:4px;color:#fbc252}.zpl-day-summary .zpl-compatible{display:inline-flex;align-items:center;justify-content:center;flex:none;color:#8ad6b6}.zpl-dialog .zpl-compatible .zpl-pref-icon{width:24px;height:24px;margin:0;color:inherit;vertical-align:middle}.zpl-dialog .zpl-home-confirmed .zpl-pref-icon,.zpl-dialog .zpl-day-home .zpl-pref-icon,.zpl-dialog .zpl-review-strip .zpl-pref-icon,.zpl-dialog .zpl-day .zpl-ok .zpl-pref-icon,.zpl-dialog .zpl-day .zpl-warning .zpl-pref-icon{color:inherit}';
  css.textContent+=' .zpl-dialog .zpl-prefs{gap:7px}.zpl-prefs h3{margin-top:8px}.zpl-dialog .zpl-prefs-grid{gap:10px 8px}.zpl-prefs .zpl-field{gap:4px}.zpl-pref-icon{display:inline-block;vertical-align:-3px;margin-right:5px;color:#fbc252;flex:none}.zpl-prefs h3 .zpl-pref-icon{width:17px;height:17px;vertical-align:-3px}.zpl-dialog .zpl-prefs-min-help{align-self:center;color:#bdd1e1;font-size:11px;line-height:1.35;margin:0;padding:2px 0}.zpl-prefs-help summary .zpl-pref-icon{width:13px;height:13px;vertical-align:-2px}';
  css.textContent+=' .zpl-dialog .zpl-add-match{display:block;margin:6px 0 5px auto;min-height:30px;color:#fbc252;border-color:#fbc25299}.zpl-dialog .zpl-remove-extra{flex:0 0 28px;width:28px;min-height:28px;padding:2px;color:#fbc252;font-size:17px}.zpl-picker-filters{display:grid;gap:7px;margin-bottom:8px}.zpl-dialog .zpl-picker-row .zpl-select-label{min-width:0}.zpl-dialog .zpl-picker-add,.zpl-dialog .zpl-picker-added{flex:0 0 34px;width:34px;min-height:34px;padding:3px;font-size:20px}.zpl-dialog .zpl-picker-added{opacity:1;color:#8ad6b6;background:transparent;border-color:transparent}.zpl-picker-added .zpl-pref-icon{color:inherit;margin:0;width:21px;height:21px}.zpl-dialog .zpl-picker-added:disabled{opacity:1}.zpl-picker-existing-toggle{color:#bdd1e1;font-size:12px}.zpl-dialog .zpl-picker-more{width:100%;margin-top:8px}';
+ css.textContent+=' .zpl-dialog .zpl-prefs-role{display:grid;gap:8px;margin:0;padding:10px;border-color:#719cba66}.zpl-dialog .zpl-prefs-role h3{margin:0;color:#fbc252}.zpl-prefs-role .zpl-prefs-grid{align-items:stretch}.zpl-prefs-role .zpl-field{justify-content:space-between}.zpl-dialog .zpl-prefs-common-help{margin:0;font-size:11px}';
  document.head.append(css);
 }
 const foldState=new Map();let planScroll=0;
@@ -236,14 +237,19 @@ function renderPrefs(){
  const keyField=field('Clau Geoapify (gratuïta)','password',state.geoKey,v=>{state.geoKey=clean(v);save();});keyField.querySelector('input').autocomplete='off';panel.append(keyField);
  const signup=el('a','zpl-map','Obtén una clau gratuïta ↗');signup.href='https://myprojects.geoapify.com/';signup.target='_blank';signup.rel='noopener noreferrer';const keyHelp=el('details','zpl-prefs-help');keyHelp.append(el('summary','','Com configurar la clau'),paragraph('Configura-la una vegada al dispositiu. Limita la clau a l’origen d’aquesta web a MyProjects. No es desa a GitHub. Pots utilitzar una plaça o el centre del poble en comptes de la teva adreça.'));panel.append(signup,keyHelp);
  }
- const grid=el('div','zpl-grid zpl-prefs-grid zpl-prefs-numbers');
- for(const [label,k,min,max,base,icon] of [['Convocatòria (min)','call',0,180,75,'clock'],['Durada partit + dutxa (min)','duration',30,240,120,'shower'],['Marge trajecte (min)','margin',0,60,defaults.margin,'car'],['Dinar (min)','lunch',15,180,60,'meal'],['Temps lliure a casa (min)','homeMin',0,240,45,'home']]){const input=field(label,'number',state[k],v=>{state[k]=limit(v,min,max,base);save();},min,max);prefIcon(input.querySelector('span'),icon);input.querySelector('input').inputMode='numeric';grid.append(input);if(k==='homeMin'){const help=el('p','zpl-prefs-min-help','Si entre dos partits tens com a mínim aquest temps lliure a casa, ZonaOK et proposa tornar-hi.');help.id='zpl-home-min-help';input.querySelector('input').setAttribute('aria-describedby',help.id);grid.append(help);}}
- const spectatorGrid=el('div','zpl-grid zpl-prefs-grid zpl-prefs-numbers');
- for(const [label,k,min,max,base,icon] of [['Antelació (min)','spectatorCall',0,60,30,'clock'],['Durada partit (min)','spectatorDuration',30,240,90,'clock']]){const input=field(label,'number',state[k],v=>{state[k]=limit(v,min,max,base);save();},min,max);prefIcon(input.querySelector('span'),icon);input.querySelector('input').inputMode='numeric';spectatorGrid.append(input);}
- const coachGrid=el('div','zpl-grid zpl-prefs-grid zpl-prefs-numbers');
- for(const [label,k,min,max,base,icon] of [['Antelació (min)','coachCall',0,180,45,'clock'],['Durada partit (min)','coachDuration',30,240,90,'clock'],['Marge trajecte (min)','coachMargin',0,60,15,'car']]){const input=field(label,'number',state[k],v=>{state[k]=limit(v,min,max,base);save();},min,max);prefIcon(input.querySelector('span'),icon);input.querySelector('input').inputMode='numeric';coachGrid.append(input);}
+ const roleBox=(title,icon,fields)=>{
+  const box=el('section','zpl-box zpl-prefs-role'),grid=el('div','zpl-grid zpl-prefs-grid zpl-prefs-numbers');
+  box.append(prefIcon(el('h3','',title),icon));
+  for(const [label,k,min,max,base,fieldIcon] of fields){const input=field(label,'number',state[k],v=>{state[k]=limit(v,min,max,base);save();},min,max);prefIcon(input.querySelector('span'),fieldIcon);input.querySelector('input').inputMode='numeric';grid.append(input);}
+  box.append(grid);return box;
+ };
+ const playerBox=roleBox('Com a jugador','person',[['Convocatòria (min)','call',0,180,75,'clock'],['Durada partit + dutxa (min)','duration',30,240,120,'shower'],['Marge trajecte (min)','margin',0,60,15,'car']]);
+ const coachBox=roleBox('Com a entrenador','person',[['Antelació (min)','coachCall',0,180,45,'clock'],['Durada partit (min)','coachDuration',30,240,90,'clock'],['Marge trajecte (min)','coachMargin',0,60,15,'car']]);
+ const spectatorBox=roleBox('Com a espectador','eye',[['Antelació (min)','spectatorCall',0,60,30,'clock'],['Durada partit (min)','spectatorDuration',30,240,90,'clock'],['Marge trajecte (min)','spectatorMargin',0,60,15,'car']]);
+ const commonBox=roleBox('Organització familiar','home',[['Dinar (min)','lunch',15,180,60,'meal'],['Temps lliure a casa (min)','homeMin',0,240,45,'home']]);
+ const help=el('p','zpl-prefs-min-help zpl-prefs-common-help','Si entre dos partits tens com a mínim aquest temps lliure a casa, ZonaOK et proposa tornar-hi.');help.id='zpl-home-min-help';commonBox.querySelectorAll('input')[1].setAttribute('aria-describedby',help.id);commonBox.append(help);
  const details=el('details','zpl-prefs-help');details.append(el('summary','','Com es calculen els horaris?'),paragraph('El punt d’arribada buit equival al de sortida. La durada del jugador inclou la dutxa. L’espectador i l’entrenador arriben amb l’antelació indicada, sense afegir dutxa. Els entrenaments comencen a l’hora indicada, sense convocatòria addicional. El mínim a casa determina quan es recomana tornar-hi entre partits.'));
- panel.append(grid,prefIcon(el('h3','','Com a espectador'),'eye'),spectatorGrid,prefIcon(el('h3','','Com a entrenador'),'person'),coachGrid,details,btn('Desa i obre Planning',()=>{save();items=collect();foldState.set('selection',true);view='plan';render();},'zpl-primary zpl-prefs-save'));
+ panel.append(playerBox,coachBox,spectatorBox,commonBox,details,btn('Desa i obre Planning',()=>{save();items=collect();foldState.set('selection',true);view='plan';render();},'zpl-primary zpl-prefs-save'));
 }
 function selected(r){return state.assign[r.id]?.selected===true;}
 function update(r,patch){const old=state.assign[r.id]||{selected:false,people:[]};state.assign[r.id]={...old,...patch};save();}
