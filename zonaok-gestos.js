@@ -50,13 +50,24 @@ const mount=()=>{
  }
  const ignore='input,textarea,select,summary,[contenteditable],dialog,.standings-wrap,.zok-ranking-scroll,.zok-nav-scroll,.zok-suggest-wrap';
  const top=()=>Math.max(0,window.scrollY||0,document.scrollingElement?.scrollTop||0)<=8;
- const nestedScroll=target=>{for(let n=target;n&&n!==main;n=n.parentElement){const c=getComputedStyle(n);if((/(auto|scroll)/.test(c.overflowX)&&n.scrollWidth>n.clientWidth+2)||(/(auto|scroll)/.test(c.overflowY)&&n.scrollHeight>n.clientHeight+2))return true}return false};
+ // The Home pager owns vertical scrolling, not horizontal week changes.
+ const scrollContext=target=>{
+  let homeY=false,other=false;
+  for(let n=target;n&&n!==main;n=n.parentElement){
+   const c=getComputedStyle(n),home=n.matches?.('#home-cards.zok-home-paged');
+   if(/(auto|scroll)/.test(c.overflowX)&&n.scrollWidth>n.clientWidth+2)other=true;
+   if(/(auto|scroll)/.test(c.overflowY)&&n.scrollHeight>n.clientHeight+2){if(home)homeY=true;else other=true;}
+  }
+  return {homeY,other};
+ };
  main.addEventListener('touchstart',e=>{
-  gesture=null;if(teamsOpen()||e.touches.length!==1||document.querySelector('dialog[open]')||e.target.closest?.(ignore)||nestedScroll(e.target))return;
+  gesture=null;if(teamsOpen()||e.touches.length!==1||document.querySelector('dialog[open]')||e.target.closest?.(ignore))return;
+  const scroll=scrollContext(e.target);if(scroll.other)return;
   const t=e.touches[0];
   const control=e.target.closest?.('a,button,[role="button"]:not(.match),.zok-week-nav');
-  const week=!control&&weekEnabled()&&t.clientX>=10&&t.clientX<=innerWidth-10;
-  const pull=!control&&!refreshing&&top()&&t.clientX>=20&&t.clientX<=innerWidth-20;
+  const homeCard=e.target.closest?.('#home-cards > [data-zok-agenda-time]');
+  const week=(!control||!!homeCard)&&weekEnabled()&&t.clientX>=10&&t.clientX<=innerWidth-10;
+  const pull=!control&&!scroll.homeY&&!refreshing&&top()&&t.clientX>=20&&t.clientX<=innerWidth-20;
   if(week||pull)gesture={id:t.identifier,x:t.clientX,y:t.clientY,week,pull,kind:''};
  },{passive:true});
  main.addEventListener('touchmove',e=>{
