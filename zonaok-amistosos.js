@@ -1187,6 +1187,11 @@ async function openFriendlyLive(requested,official=null){
    const writable=!official||official.open();
    if(official){
     const [h,a]=official.score();inputs.home.value=h??'';inputs.away.value=a??'';
+    const hasOfficialScore=Number.isInteger(h)&&Number.isInteger(a);
+    const homeGoals=count('home','goal'),awayGoals=count('away','goal');
+    provisional.hidden=hasOfficialScore||homeGoals+awayGoals===0;
+    provisional.textContent=provisional.hidden?'':'Gols anotats · '+homeGoals+' – '+awayGoals+(online?' (provisional)':' (notes privades)');
+    counters.textContent=(hasOfficialScore?'':'Gols anotats: '+homeGoals+' – '+awayGoals+' · ')+'Faltes anotades: '+count('home','foul')+' – '+count('away','foul');
     for(const node of eventButtons.children)node.disabled=!writable;
     if(!writable)phaseState.textContent=online?'El registre compartit és només de lectura.':'FECAPA ja no mostra el partit en joc.';
    }
@@ -1237,8 +1242,7 @@ async function openFriendlyLive(requested,official=null){
   const counters=make('p','zok-friendly-live-counters');counters.setAttribute('aria-live','polite');
   function paintLog(){
    updateClock();summary.textContent='Incidències · '+log.length;
-   if(provisional){const h=count('home','goal'),a=count('away','goal');provisional.hidden=h+a===0;provisional.textContent='Gols anotats · '+h+' – '+a+(online?' (provisional)':' (notes privades)');}
-   counters.textContent=(official?'Gols anotats: '+count('home','goal')+' – '+count('away','goal')+' · Faltes anotades: ':'Faltes: ')+count('home','foul')+' – '+count('away','foul');
+   if(!official)counters.textContent='Faltes: '+count('home','foul')+' – '+count('away','foul');
    if(!log.length){entries.replaceChildren(make('li','zok-friendly-note','Encara no hi ha incidències.'));return;}
    entries.replaceChildren(...log.map((event,index)=>{
     const phase=friendlyPhase(event.kind),title=phase?FRIENDLY_PHASES[event.kind]:FRIENDLY_EVENTS[event.kind]+' · '+record[event.team].name;
