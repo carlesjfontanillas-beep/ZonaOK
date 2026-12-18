@@ -135,6 +135,7 @@ function ensure(){
  css.textContent+=' .zpl-dialog .zpl-plan-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.zpl-dialog .zpl-plan-actions button{min-width:0;padding:5px 3px;font-size:clamp(11px,3vw,13px);white-space:nowrap}.zpl-dialog .zpl-plan-actions button:disabled{opacity:.45;cursor:default}';
  css.textContent+=' .zpl-gap{background:#102e48;border:1px solid #719cba66;border-radius:9px;padding:7px;margin:9px 0 4px;display:grid;gap:4px}.zpl-gap label{margin:0}.zpl-dialog .zpl-gap select{font-size:13px;min-height:32px;padding:4px 6px}.zpl-gap .zpl-gap-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.zpl-gap .zpl-gap-options>div{background:#1b405b;border-radius:6px;padding:5px;font-size:12px}.zpl-gap .zpl-gap-options strong{display:block;color:#fbc252}.zpl-gap .zpl-muted{font-size:11px}.zpl-gap .zpl-ok,.zpl-gap .zpl-warning{margin:0}';
  css.textContent+=' .zpl-dialog .zpl-gap-choice{margin:4px 0;gap:4px;color:#fbc252;font-weight:700;font-size:12px}.zpl-dialog .zpl-gap .zpl-gap-choice select{background:#fbc252;color:#102e48;border:2px solid #ffd98b;border-radius:8px;font-size:14px;font-weight:800;min-height:36px;padding:5px 8px;color-scheme:light;box-shadow:0 0 0 1px #fbc25244}.zpl-dialog .zpl-gap-choice select:focus-visible{outline:2px solid #fff;outline-offset:2px}.zpl-dialog .zpl-gap-choice select option{background:#fff8e6;color:#102e48}';
+ css.textContent+=' .zpl-review-strip{display:flex;align-items:center;justify-content:space-between;gap:6px;border:1px solid #fbc252;background:#fbc25219;color:#fbc252;font-size:12px;font-weight:700;border-radius:7px;padding:5px 6px;margin-top:6px}.zpl-dialog .zpl-review-strip button{background:#fbc252;color:#102e48;border:1px solid #fbc252;border-radius:6px;min-height:27px;padding:3px 7px;font-size:11px;white-space:nowrap}.zpl-gap-review{scroll-margin-top:65px}.zpl-dialog .zpl-confirm-home{background:#fbc252;color:#102e48;border-color:#fbc252;min-height:32px;font-size:13px}.zpl-home-confirmed{color:#8ad6b6;font-size:11px;font-weight:700;margin-top:3px}';
  document.head.append(css);
 }
 const foldState=new Map();let planScroll=0;
@@ -207,6 +208,13 @@ function renderPlan(){
   const ret=d.returnLeg,first=d.legs[0];const day=foldBox('day-'+d.date+'-'+d.p,dateLabel(d.date)+' · '+state.people[d.p],false,'zpl-box zpl-day');
   const summary=el('div','zpl-day-summary');summary.append(el('span','',d.legs.length+' '+(d.legs.length===1?'partit':'partits')+' · '+hhmm(first.depart)+'–'+hhmm(ret.arrival)+(d.legs.some(l=>l.stop?.kind==='home')?' · 🏠':'')),el('span',d.unknown||d.issues.length?'zpl-warning':'zpl-ok',d.unknown?'Pendent':d.issues.length?'⚠ Conflicte':'✓ Compatible'));day.summary.append(summary);
   const box=day.box;
+  const proposals=d.legs.filter(l=>l.gap?.mode==='auto'&&l.gap.recommended==='home');
+  if(proposals.length){
+   const review=el('div','zpl-review-strip'),label=proposals.length===1?'🏠 Proposta: passar per casa · '+proposals[0].stop.free+' min': '🏠 '+proposals.length+' propostes de pas per casa';
+   const openReview=btn('Revisa / confirma',()=>{});openReview.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();box.open=true;foldState.set('day-'+d.date+'-'+d.p,true);requestAnimationFrame(()=>box.querySelector('.zpl-gap-review')?.scrollIntoView({block:'nearest',behavior:'smooth'}));});
+   openReview.setAttribute('aria-label','Revisa, confirma o canvia la proposta de passar per casa');
+   review.append(el('span','',label),openReview);day.summary.append(review);
+  }else if(d.legs.some(l=>l.gap?.mode==='home'))day.summary.append(el('div','zpl-home-confirmed','🏠 Pas per casa seleccionat'));
   for(const [i,leg] of d.legs.entries()){
    if(leg.gap)box.append(renderBetween(leg));
    const event=el('div','zpl-leg');event.append(routeHeading(publicRoute(leg,i===0),leg.from,leg.to,leg.travel),el('div','zpl-match-title',leg.r.title),el('div','zpl-muted',displayVenue(leg.to)));
@@ -271,7 +279,7 @@ function gapLabel(o){
  return o.free+' min lliures';
 }
 function renderBetween(leg){
- const gap=leg.gap,box=el('div','zpl-gap'),options=el('div','zpl-gap-options');
+ const gap=leg.gap,review=gap.mode==='auto'&&gap.recommended==='home',box=el('div','zpl-gap'+(review?' zpl-gap-review':'')),options=el('div','zpl-gap-options');
  for(const [mode,label] of [['direct','Directe'],['home','Passar per casa'],...(gap.other?[['other','Altra parada']]:[])]){
   const opt=gap.options[mode],card=el('div');card.append(el('strong','',label),el('span',opt.free==null||opt.free<0?'zpl-warning':'zpl-ok',gapLabel(opt)));
   const total=opt.stop?(opt.stop.travel==null||opt.travel==null?null:opt.stop.travel+opt.travel):opt.travel;
@@ -286,6 +294,7 @@ function renderBetween(leg){
   const o=el('option','',label);o.value=value;select.append(o);
  }
  select.value=gap.mode;select.onchange=()=>{state.stops[gap.key]={mode:select.value,other:gap.other};save();render();};selector.append(select);box.append(selector);
+ if(review){const confirm=btn('✓ Confirma pas per casa',()=>{state.stops[gap.key]={mode:'home',other:gap.other};save();render();},'zpl-confirm-home');confirm.disabled=calculating;box.append(confirm);}
  if(gap.mode==='other'){
   const f=field('Població o adreça de la parada','text',gap.other,v=>{state.stops[gap.key]={mode:'other',other:clean(v)};save();render();});f.querySelector('input').disabled=calculating;box.append(f);
  }
