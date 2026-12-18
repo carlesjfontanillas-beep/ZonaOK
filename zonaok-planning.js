@@ -526,8 +526,9 @@ function makePlanningImage(plan,privateAddresses,returnCanvas=false){
     const r=d.returnLeg,retTravel=wrap(travelLabel(r),inner-186,25,false);
     const retAddress=privateAddresses?wrap(r.to||'Retorn a casa',inner-54,23,false):[];
     const returnH=26+retTravel.length*31+retAddress.length*29;
-    const h=57+heading.length*35+person.length*30+events.reduce((sum,e)=>sum+e.h,0)+returnH+(notices.length?18+notices.length*31:0);
-    return {d,events,notices,retTravel,retAddress,returnH,h,heading,person};
+    const meal=d.lunch?{kind:'meal',label:'Hi ha temps per dinar',color:'#8ad6b6'}:d.unknown?{kind:'clock',label:'Dinar pendent de calcular',color:'#c5d8e8'}:{kind:'sandwich',label:'Avui toca bocata al cotxe!',color:'#fbc252'};
+    const h=57+heading.length*35+person.length*30+events.reduce((sum,e)=>sum+e.h,0)+returnH+42+(notices.length?18+notices.length*31:0);
+    return {d,events,notices,retTravel,retAddress,returnH,h,heading,person,meal};
    });
    const extra=plan.unassigned.length?52:0,total=150+extra+blocks.reduce((sum,b)=>sum+b.h+22,0)+72;
    if(total>14000)throw Error('Planning massa llarg per a una imatge.');
@@ -541,6 +542,9 @@ function makePlanningImage(plan,privateAddresses,returnCanvas=false){
     if(kind==='route'){circle(5,5,3);circle(19,19,3);g.beginPath();g.moveTo(8,5);g.lineTo(17,5);g.quadraticCurveTo(23,5,23,10);g.quadraticCurveTo(23,14,17,14);g.lineTo(7,14);g.quadraticCurveTo(1,14,1,18);g.quadraticCurveTo(1,20,7,20);g.lineTo(15,20);g.stroke();}
     if(kind==='car'){line(3,10,5,5,19,5,21,10,23,12,23,18,1,18,1,12,3,10,21,10);line(4,18,4,21,7,21,7,18);line(17,18,17,21,20,21,20,18);line(5,14,8,14);line(16,14,19,14);}
     if(kind==='home'){line(2,11,12,2,22,11);line(5,10,5,22,19,22,19,10);line(10,22,10,15,14,15,14,22);}
+    if(kind==='meal'){circle(12,12,6);line(2,3,2,10,5,10,5,3);line(3.5,10,3.5,22);line(22,3,19,10,19,13,22,13,22,22);}
+    if(kind==='sandwich'){g.beginPath();g.moveTo(2,10);g.quadraticCurveTo(2,3,12,3);g.quadraticCurveTo(22,3,22,10);g.lineTo(2,10);g.stroke();line(2,14,5,12,8,14,11,12,14,14,17,12,20,14,22,12);line(2,18,3,21,21,21,22,18,2,18);line(9,6,9,7);line(15,6,15,7);}
+    if(kind==='clock'){circle(12,12,9);line(12,6,12,12,16,14);}
     if(kind==='pin'){circle(12,9,3);g.beginPath();g.moveTo(12,23);g.quadraticCurveTo(4,15,4,9);g.arc(12,9,8,Math.PI,0);g.quadraticCurveTo(20,15,12,23);g.stroke();}
     g.restore();
    }
@@ -556,7 +560,7 @@ function makePlanningImage(plan,privateAddresses,returnCanvas=false){
     if(qualifier.length)centered(qualifier.join(' '),top+43,17,muted,false);
    };
    for(const b of blocks){
-    const {d,events,notices,retTravel,retAddress}=b,col=colors[d.p%colors.length];
+    const {d,events,notices,retTravel,retAddress,meal}=b,col=colors[d.p%colors.length];
     rect(pad,y,cardW,b.h,24,'#102e48');rect(pad,y,8,b.h,4,col);
     let at=y+19;
     for(const l of b.heading){text(l,x,at,28,white,true);at+=35;}
@@ -602,6 +606,10 @@ function makePlanningImage(plan,privateAddresses,returnCanvas=false){
     for(const line of retTravel){text(line,x+164,ry,25,muted);ry+=31;}
     for(const line of retAddress){text(line,x+54,ry,23,muted);ry+=29;}
     at+=b.returnH;
+    pictogram(meal.kind,x+14,at+10,26,meal.color);
+    if(meal.kind==='sandwich'){pictogram('car',x+47,at+10,26,meal.color);text(meal.label,x+84,at+11,24,meal.color,true);}
+    else text(meal.label,x+54,at+11,24,meal.color,true);
+    at+=42;
     if(notices.length){at+=12;text('!',x+6,at,24,gold,true);for(const line of notices){text(line,x+36,at,24,gold);at+=31;}}
     y+=b.h+22;breaks.push(y);
    }
