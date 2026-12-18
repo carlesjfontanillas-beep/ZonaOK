@@ -773,13 +773,15 @@ function paintPlayerMatches(host,v,rows,now){
    host.insertBefore(drawPlayerCard(r,ownSide),next||null);
  }
 }
+let homeMatchFilter=null;
 function paint(){
  const state=read(),now=localNow(),w=week||range();
  const mode=root.ZonaOKFederacions?.mode||'all';
  const rows=scoresOnDevice(publicRows,state.rows).filter(r=>!removedFriendly.has(r.id)&&visibleMode(r,mode));
  const trainings=homeHost?readTrainings():{rows:[],error:''};
  const weekTrainings=withoutDuplicates(publicTrainings,trainings.rows,trainingKey).filter(r=>!removedTraining.has(r.id)).map(r=>({...r,kind:'training'}));
- integrate(homeHost,[...rows,...weekTrainings].filter(r=>r.date>=w.start&&r.date<=w.end).sort(order),false,homeCount);
+ const homeRows=homeMatchFilter?rows.filter(homeMatchFilter):rows;
+ integrate(homeHost,[...homeRows,...weekTrainings].filter(r=>r.date>=w.start&&r.date<=w.end).sort(order),false,homeCount);
  if(resultsView){
    const {host,period,missing,club,category,renderCard,matches}=resultsView,clubKey=norm(club),catKey=norm(category);
    const chosen=missing?[]:rows.filter(r=>inPeriod(r,period,now)&&(matches?matches(friendlyFixture(r)):(!clubKey||[r.home,r.away].some(t=>norm(t.name).includes(clubKey)))&&(!catKey||norm('Amistós '+r.category).includes(catKey)))).sort(period==='past'?(a,b)=>order(b,a):order);
@@ -1245,7 +1247,7 @@ function friendlyKeeperLog(rows,members,scope,id,name,now){
 }
 root.ZonaOKFriendlies={
  async keeperLog(members,scope,id,name){await refreshPublic();return friendlyKeeperLog(scoresOnDevice(publicRows,read().rows).filter(r=>!removedFriendly.has(r.id)),members,scope,id,name,localNow());},
- renderWeek(w,calendar){week=w;saveICS=calendar;paint();},
+ renderWeek(w,calendar,matchFilter=null){week=w;saveICS=calendar;homeMatchFilter=typeof matchFilter==='function'?matchFilter:null;paint();},
  renderResults(host,options){resultsView={host,...options};paint();},
  clearClub(host){attached.delete(host);host.classList.remove('zok-friendly-present');},
  renderClub(host,options){attached.set(host,{kind:'club',...options});paint();},
