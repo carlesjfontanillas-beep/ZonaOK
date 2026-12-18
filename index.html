@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#061d33">
-  <meta name="zonaok-app-shell" content="20261218-home-entrenaments1">
+  <meta name="zonaok-app-shell" content="20261218-duel1">
   <style>html{background:#061d33}</style>
   <script defer src="zonaok-app-resume.js?v=20261218-represa1"></script>
   
@@ -867,7 +867,73 @@ body main.app #home-cards.zok-home-paged[data-visors="1"]>.zok-friendly-card > .
 body main.app #home-cards.zok-home-paged[data-visors="2"]>.zok-friendly-card.zok-visor-tight > .zok-home-detail-btn{
  display:block!important;align-self:stretch;min-height:22px;border:1px solid #ffffff85;border-radius:7px;background:#163d5a;color:#fff;font-size:11px;font-weight:800;
 }
+
+/* Large training cards use the same time and action hierarchy as official fixtures. */
+#home-cards>.zok-training-home .zok-training-day-long,#home-cards>.zok-training-home .zok-training-drill{display:none}
+#home-cards:is([data-visors="1"],[data-visors="2"])>.zok-training-home{justify-content:space-between!important;gap:6px;min-height:0}
+#home-cards:is([data-visors="1"],[data-visors="2"])>.zok-training-home>.zok-training-main{flex:1 1 auto;min-height:0;align-content:center;align-items:center}
+#home-cards:is([data-visors="1"],[data-visors="2"])>.zok-training-home>.zok-training-actions{margin-top:0!important;flex:none}
+#home-cards[data-visors="1"]>.zok-training-home>.zok-training-when{background:transparent!important;border-radius:0;padding:5px 0 9px;border-bottom:1px solid #42617633;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:2px}
+#home-cards[data-visors="1"]>.zok-training-home .zok-training-day{display:none}
+#home-cards[data-visors="1"]>.zok-training-home .zok-training-day-long{display:block;font-size:clamp(15px,4.7vw,21px);font-weight:770}
+#home-cards[data-visors="1"]>.zok-training-home .zok-training-clock{font-size:clamp(34px,10vw,53px);line-height:1.04}
+#home-cards[data-visors="1"]>.zok-training-home>.zok-training-main{flex-direction:column;justify-content:center;gap:6px;text-align:center}
+#home-cards[data-visors="1"]>.zok-training-home .zok-training-info{align-items:center;gap:4px;padding:0 6px}
+#home-cards[data-visors="1"]>.zok-training-home .zok-training-info>strong{font-size:clamp(17px,5.5vw,25px);line-height:1.15}
+#home-cards[data-visors="1"]>.zok-training-home .zok-training-drill{display:grid;place-items:center;flex:none;width:clamp(33px,12vw,53px);height:clamp(33px,12vw,53px);border:1px solid #ffffff85;border-radius:13px;background:#ffffff75;color:#174e59;margin-bottom:3px}
+#home-cards[data-visors="1"]>.zok-training-home .zok-training-drill svg{width:63%;height:63%}
+#home-cards[data-visors="1"]>.zok-training-home .zok-training-duration{font-size:13px;padding:4px 8px;align-self:center}
+#home-cards[data-visors="1"]>.zok-training-home .zok-training-venue{white-space:normal;overflow-wrap:anywhere;font-size:clamp(12px,3.8vw,16px)}
+#home-cards[data-visors="1"]>.zok-training-home>.zok-training-actions>*{min-height:44px!important;font-size:clamp(11px,3.5vw,15px)!important}
+#home-cards[data-visors="1"]>.zok-training-home.zok-duel-short .zok-training-drill{display:none}
+#home-cards[data-visors="1"]>.zok-training-home.zok-duel-short .zok-training-clock{font-size:clamp(28px,8vw,39px)}
+#home-cards[data-visors="1"]>.zok-training-home.zok-duel-short>.zok-training-actions>*{min-height:34px!important}
+#home-cards[data-visors="2"]>.zok-training-home:not(.zok-visor-tight) .zok-training-clock{font-size:clamp(21px,6.6vw,32px);line-height:1}
+#home-cards[data-visors="2"]>.zok-training-home:not(.zok-visor-tight) .zok-training-day{font-size:clamp(13px,4vw,16px);font-weight:730}
+#home-cards[data-visors="2"]>.zok-training-home:not(.zok-visor-tight) .zok-training-info{font-size:clamp(12px,3.8vw,17px)}
+#home-cards[data-visors="2"]>.zok-training-home:not(.zok-visor-tight)>.zok-training-actions>*{min-height:33px!important;font-size:clamp(10px,3.4vw,14px)!important}
 </style>
+<style id="zok-home-duel-style">
+#home-cards>.zok-home-official .zok-duel-state{display:inline-flex!important;justify-content:center;align-items:center;text-align:center;max-width:100%;border-radius:999px;background:#fff0f4;color:#16344b;padding:3px 7px;font-size:11px;font-weight:800;line-height:1.15}
+#home-cards>.zok-home-official .zok-duel-state[hidden],#home-cards>.zok-home-official .zok-duel-action[hidden],#home-cards>.zok-home-official .zok-shared-match-live,#home-cards>.zok-home-official .score-note,#home-cards>.zok-home-official .match-top .tag{display:none!important}
+#home-cards>.zok-home-official[data-zok-duel-state="live"] .zok-duel-state{color:#fff;background:#a32742}
+#home-cards>.zok-home-official[data-zok-duel-state="final"] .zok-duel-state{color:#fff;background:#234c64}
+#home-cards>.zok-home-official[data-zok-duel-state="pending"] .zok-duel-state{background:#ffefd0;color:#633f00}
+#home-cards>.zok-home-official .zok-duel-full-date{display:none!important}
+#home-cards>.zok-home-official .zok-duel-action{display:inline-grid!important;place-items:center;flex:none;width:30px;height:28px;min-height:0!important;padding:0!important;margin:0!important;border:1px solid #234f67!important;border-radius:8px;background:#153d57!important;color:#fff!important}
+#home-cards>.zok-home-official .zok-duel-action svg{width:16px;height:16px}
+#home-cards>.zok-home-official .zok-duel-camera{background:#a32742!important;border-color:#a32742!important}
+#home-cards>.zok-home-official :is(.zok-duel-acta,.zok-duel-status-short){display:none!important}
+#home-cards[data-visors="8"]>.zok-home-official .zok-duel-acta:not([hidden]){display:inline-grid!important}
+#home-cards[data-visors="8"]>.zok-home-official .zok-duel-status-short{display:inline!important}
+#home-cards[data-visors="8"]>.zok-home-official .zok-duel-status-long{display:none!important}
+#home-cards[data-visors="4"]>.zok-home-official .zok-duel-state,#home-cards[data-visors="8"]>.zok-home-official .zok-duel-state{font-size:9px;padding:2px 4px}
+#home-cards[data-visors="4"]>.zok-home-official .zok-duel-action,#home-cards[data-visors="8"]>.zok-home-official .zok-duel-action{width:22px;height:21px;border-radius:6px}
+#home-cards[data-visors="4"]>.zok-home-official .zok-duel-action svg,#home-cards[data-visors="8"]>.zok-home-official .zok-duel-action svg{width:13px;height:13px}
+body main.app #home-cards[data-visors="1"]>.zok-home-official .match-top{position:relative;display:flex!important;align-items:center;gap:6px}
+body main.app #home-cards[data-visors="1"]>.zok-home-official .match-top .pill{font-size:clamp(13px,3.8vw,17px)!important;line-height:1.12;padding:7px 10px!important}
+body main.app #home-cards[data-visors="1"]>.zok-home-official .match-date{display:flex!important;flex-direction:column!important;gap:2px!important;text-align:center;align-items:center!important;justify-content:center!important;margin:3px 0!important;padding:5px 0 9px!important;border-bottom:1px solid #42617633;flex:none!important}
+body main.app #home-cards[data-visors="1"]>.zok-home-official .match-date strong{font-size:clamp(36px,10vw,54px)!important;line-height:1.02!important}
+body main.app #home-cards[data-visors="1"]>.zok-home-official .match-date .zok-duel-full-date{display:block!important;order:-1;font-size:clamp(15px,4.7vw,21px)!important;line-height:1.1!important;font-weight:770}
+body main.app #home-cards[data-visors="1"]>.zok-home-official .match-date .zok-duel-short-date{display:none!important}
+body main.app #home-cards[data-visors="1"]>.zok-home-official .teams{flex:1 1 0%!important;min-height:122px!important;align-items:center!important}
+body main.app #home-cards[data-visors="1"]>.zok-home-official .middle .score{font-size:clamp(28px,8.5vw,50px)!important;line-height:1!important;white-space:nowrap;margin-bottom:4px}
+body main.app #home-cards[data-visors="1"]>.zok-home-official .side .crest{width:clamp(58px,21vw,100px)!important;height:clamp(58px,21vw,100px)!important}
+body main.app #home-cards[data-visors="1"]>.zok-home-official .side strong{font-size:clamp(13px,4vw,18px)!important;line-height:1.10!important}
+body main.app #home-cards[data-visors="1"]>.zok-home-official .venue strong{font-size:clamp(12px,3.7vw,17px)!important}
+body main.app #home-cards[data-visors="1"]>.zok-home-official .match-actions>*{min-height:44px!important;font-size:clamp(10px,3.35vw,15px)!important;padding:4px 3px!important;line-height:1.13!important}
+body main.app #home-cards[data-visors="1"]>.zok-home-official .zok-duel-action{width:38px;height:35px}
+body main.app #home-cards[data-visors="1"]>.zok-home-official .zok-duel-action svg{width:19px;height:19px}
+body main.app #home-cards[data-visors="2"]>.zok-home-official:not(.zok-visor-tight) .match-date strong{font-size:clamp(21px,6.6vw,32px)!important;line-height:1!important}
+body main.app #home-cards[data-visors="2"]>.zok-home-official:not(.zok-visor-tight) .match-date .zok-duel-short-date{font-size:clamp(13px,4.1vw,17px)!important;font-weight:730}
+body main.app #home-cards[data-visors="2"]>.zok-home-official:not(.zok-visor-tight) .match-actions>*{min-height:33px!important;font-size:clamp(10px,3.4vw,14px)!important}
+body main.app #home-cards[data-visors="1"]>.zok-home-official.zok-duel-short .match-date{padding:1px 0 5px!important}
+body main.app #home-cards[data-visors="1"]>.zok-home-official.zok-duel-short .match-date strong{font-size:clamp(28px,8.5vw,39px)!important}
+body main.app #home-cards[data-visors="1"]>.zok-home-official.zok-duel-short .side .crest{width:clamp(42px,16vw,65px)!important;height:clamp(42px,16vw,65px)!important}
+body main.app #home-cards[data-visors="1"]>.zok-home-official.zok-duel-short .teams{min-height:84px!important}
+body main.app #home-cards[data-visors="1"]>.zok-home-official.zok-duel-short .match-actions>*{min-height:34px!important}
+</style>
+
 </head>
 <body class="zok-home-shell">
 <main class="app">
@@ -2859,6 +2925,65 @@ function formatTimestamp(iso){try{return new Intl.DateTimeFormat('ca-ES',{dateSt
 function safeImage(src){try{const u=new URL(src);return u.protocol==='https:'&&(/(^|\.)hoqueipatins\.fecapa\.cat$/i.test(u.hostname)||(u.hostname==='sidgad.cloud'&&(u.pathname.startsWith('/fecapa/images/logos_clubes/')||/^\/worldskate\/images\/logos_clubes\/[a-z0-9][a-z0-9_-]*\.(?:png|gif|jpe?g|webp)$/i.test(u.pathname)||/^\/(?:rfep|fep)\/images\/logos_clubes\/[a-z0-9][a-z0-9_-]*\.(?:png|gif)$/i.test(u.pathname))))?u.href:''}catch(_){return ''}}
 function dateStatus(r){const now=localDate();if(r.federation==='WS')return /FINAL/i.test(r.status||'')?'Final':r.status|| (r.iso>=now?'Programat':'Sense resultat confirmat');if(r.federation==='HE')return scorePresent(r)?'Marcador HE · Captura':r.iso>now?'Programat · HE':'Sense resultat confirmat';if(r.status)return r.status+' \u00B7 lectura Safari';if(r.homeScore!==null&&r.awayScore!==null)return 'Marcador FECAPA';return r.iso>now?'Programat':'Sense resultat confirmat'}
 function heLiveCard(r){if(r.federation!=='HE')return false;const state=normalize(r.status||'');if(/FINAL|ACABAT|TERMINAT|AJORN|APLAZ|CANCEL|SUSP/.test(state))return false;if(/EN JOC|EN DIRECTE|LIVE|PLAYING|IN PROGRESS|EN JUEGO|EN CURSO|DESCANS|PRIMER TIEMPO|SEGUNDO TIEMPO/.test(state))return true;if(scorePresent(r)||window.ZonaOKFederacions?.hasActa(r)||!r.iso||!r.time)return false;const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));const elapsed=(Date.parse(p.year+'-'+p.month+'-'+p.day+'T'+p.hour+':'+p.minute+'Z')-Date.parse(r.iso+'T'+r.time+'Z'))/60000;return elapsed>=0&&elapsed<90;}
+function zonaokDuelState(row,liveLabel,now){
+ const status=normalize(row.status);
+ if(/AJORN|APLAZ|POSTPON/.test(status))return ['special','Ajornat','Ajornat'];
+ if(/CANCEL|ANUL/.test(status))return ['special','Anul·lat','Anul·lat'];
+ if(/SUSP|ABANDON/.test(status))return ['special','Suspès','Suspès'];
+ if(/FINAL|ACABAT|TERMINAT|FINISHED|FINALIZAD/.test(status))return ['final','Final','Final'];
+ if(liveLabel==='LIVE'||/EN JOC|EN JUEGO|EN DIRECTE|LIVE|PLAYING|IN PROGRESS|EN CURS|DESCANS|PRIMER TIEMPO|SEGUNDO TIEMPO/.test(status))return ['live','En joc','En joc'];
+ if(scorePresent(row))return ['final','Final','Final'];
+ if(liveLabel==='Pendent de resultat'||row.iso&&row.iso<now)return ['pending','Pendent de resultat','Pendent'];
+ return ['scheduled','Programat','Prog.'];
+}
+const zokDuelIcons={
+ bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/>',
+ camera:'<rect x="3" y="6" width="12" height="12" rx="2"/><path d="m15 10 5-3v10l-5-3"/>',
+ acta:'<path d="M7 3h7l4 4v14H7zM14 3v5h5M10 12h5m-5 4h5"/>'
+};
+function zonaokDuelAction(type,kind,label){
+ const node=mk(type,'zok-duel-action zok-duel-'+kind);
+ node.title=label;node.setAttribute('aria-label',label);
+ node.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+zokDuelIcons[kind]+'</svg>';
+ return node;
+}
+function zonaokDuelEnhance(card,row){
+ const date=card.querySelector('.match-date'),short=date.querySelector('small');
+ if(short)short.classList.add('zok-duel-short-date');
+ let full=niceDate(row.iso);
+ if(/^\d{4}-\d{2}-\d{2}$/.test(row.iso||'')){
+  const value=new Date(row.iso+'T12:00:00Z');
+  if(Number.isFinite(value.getTime()))full=new Intl.DateTimeFormat('ca-ES',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}).format(value).replace(',','');
+ }
+ date.append(mk('small','zok-duel-full-date',full.charAt(0).toUpperCase()+full.slice(1)));
+ const top=card.querySelector('.match-top'),state=mk('small','zok-duel-state');
+ state.append(mk('span','zok-duel-status-long'),mk('span','zok-duel-status-short'));card.querySelector('.middle').append(state);
+ const prefs=document.querySelector('.zok-profile-action[href^="notificacions.html"]')?.getAttribute('href');
+ if(prefs){const b=zonaokDuelAction('a','bell','Configurar notificacions');b.href=prefs;b.hidden=true;top.append(b)}
+ const oldVideo=card.querySelector('.match-actions a[title*="OK Liga TV"],.match-actions a[title*="WSE Rink Hockey TV"]');
+ if(oldVideo){
+  // A channel page is not proof of an actual transmission for this match.
+  if(row.videoUrl&&oldVideo.getAttribute('href')===row.videoUrl){
+   const b=zonaokDuelAction('a','camera','Veure el partit en directe');b.href=oldVideo.href;b.target='_blank';b.rel='noopener noreferrer';b.hidden=true;top.append(b);
+  }
+  oldVideo.remove();
+ }
+ const acta=card.querySelector('.match-actions .zok-acta-action');
+ if(acta){const b=zonaokDuelAction('button','acta','Obrir l’acta del partit');b.type='button';b.hidden=true;b.onclick=e=>{e.stopPropagation();acta.click()};top.append(b)}
+ zonaokRefreshCardLive(card,row);
+}
+function zonaokDuelSync(card,row,liveLabel){
+ const [state,long,short]=zonaokDuelState(row,liveLabel,localDate());
+ card.dataset.zokDuelState=state;
+ card.querySelector('.zok-duel-status-long').textContent=long;
+ card.querySelector('.zok-duel-status-short').textContent=short;
+ const bell=card.querySelector('.zok-duel-bell'),camera=card.querySelector('.zok-duel-camera'),acta=card.querySelector('.zok-duel-acta');
+ if(bell)bell.hidden=state!=='scheduled';
+ if(camera)camera.hidden=state!=='live';
+ if(acta)acta.hidden=state!=='final';
+ const score=card.querySelector('.score');
+ if(score){const val=scorePresent(row)?row.homeScore+' : '+row.awayScore:'— : —';if(score.textContent!==val)score.textContent=val}
+}
 function zonaokRefreshCardLive(card,row){
  const note=card.querySelector('.zok-shared-match-live');if(!note)return;
  const current=window.ZonaOKLiveIncidents?.overlayScore(row)||row;
@@ -2867,6 +2992,7 @@ function zonaokRefreshCardLive(card,row){
  note.textContent=label;
  note.classList.toggle('is-pending-result',label==='Pendent de resultat');
  note.classList.toggle('is-live',label==='LIVE');
+ if(card.querySelector('.zok-duel-state'))zonaokDuelSync(card,current,label);
 }
 const zonaokCardLiveRows=new WeakMap();
 function zonaokRefreshVisibleMatchStates(){document.querySelectorAll('.match[data-zok-shared-live]').forEach(card=>{const row=zonaokCardLiveRows.get(card);if(row)zonaokRefreshCardLive(card,row)});}
@@ -2956,7 +3082,7 @@ function zonaokVisorLayout(){
  const bottom=Math.min(vh,nav.getBoundingClientRect().top);
  const height=Math.floor(bottom-top-4);
  // Tiny landscape windows must still allow the document to scroll instead of trapping inaccessible cards.
- if(height<Math.max(145,mode===8?4*78:mode===4?4*82:mode===2?2*85:145)&&height<Math.min(300,Math.ceil(cards.length/cols)*86)){
+ if((mode===1&&height<264)||(height<Math.max(145,mode===8?4*78:mode===4?4*82:mode===2?2*85:145)&&height<Math.min(300,Math.ceil(cards.length/cols)*86))){
   document.body.classList.remove('zok-home-paging-active');box.classList.remove('zok-home-paged');
   zokVisorPages=0;zokVisorHeight=0;zonaokVisorPageControls();return;
  }
@@ -2971,6 +3097,7 @@ function zonaokVisorLayout(){
   for(let i=0;i<n;i++){
    const card=cards[first+i];
    card.toggleAttribute('data-zok-page-start',i===0);
+   card.classList.toggle('zok-duel-short',mode===1&&rowH<370);
    card.classList.toggle('zok-visor-tight',rowH<(mode===8?133:mode===4?125:185));
    card.classList.toggle('zok-visor-ultra',mode===4&&rowH<108);
    card.classList.toggle('zok-visor-roomy',mode===8&&rowH>=185);
@@ -3106,7 +3233,7 @@ function renderHomeCards(){
  }
  const rows=[...found.values()].filter(r=>window.ZonaOKFederacions?.allowRow(r)!==false&&(window.ZonaOKFederacions?.federationCode(r)!=='WS'||teamFavorites.some(({team})=>window.ZonaOKFederacions?.teamAllowed(team.id,'ws')===true&&zonaokFavoriteTeamMatches(r,team,state.teamLeagueIds?.[team.id]||'')))).sort((a,b)=>String(a.iso||'').localeCompare(String(b.iso||''))||String(a.time||'99:99').localeCompare(String(b.time||'99:99')));
  for(const row of rows){
-   const card=createCard(row,'live');card.classList.add('zok-home-official');card.dataset.zokAgendaTime=row.iso+'T'+(row.time||'99:99');zonaokHomeIncident(card,row);const detail=mk('button','zok-home-detail-btn','Detall');detail.type='button';detail.onclick=e=>{e.stopPropagation();zonaokHomeDetail(row)};card.append(detail);box.append(card);
+   const card=createCard(row,'live');card.classList.add('zok-home-official');card.dataset.zokAgendaTime=row.iso+'T'+(row.time||'99:99');zonaokDuelEnhance(card,zonaokCardLiveRows.get(card)||row);zonaokHomeIncident(card,row);const detail=mk('button','zok-home-detail-btn','Detall');detail.type='button';detail.onclick=e=>{e.stopPropagation();zonaokHomeDetail(row)};card.append(detail);box.append(card);
    zonaokPaintResult(box.lastElementChild,row,()=>['home','away'].map(side=>teamFavorites.length?teamFavorites.some(({team})=>zonaokScoreTeamSide(row,team,side)):clubFavorites.some(({name})=>zonaokScoreClubSide(row,name,side))));
  }
  if(!rows.length)box.append(mk('div','empty','Els teus favorits no tenen partits aquesta setmana.'));
@@ -4489,7 +4616,7 @@ window.ZonaOKRefreshMatches=window.ZonaOKRefreshSources=async function(){
 <script defer src="zonaok-gestos.js?v=20261218-scroll-equips1"></script>
   <script defer src="zonaok-community.js?v=20261214-stage1"></script>
   <script defer src="zonaok-live-incidents.js?v=20261218-home-visors1"></script>
-  <script defer src="zonaok-amistosos.js?v=20261218-home-entrenaments1"></script>
+  <script defer src="zonaok-amistosos.js?v=20261218-duel1"></script>
   <script defer src="zonaok-resultats-7dies.js?v=20261218-ordre-amistosos1"></script>
   <script defer src="zonaok-player-totals.js?v=20261216-actes-fitxes1"></script>
   <script defer src="zonaok-golejadors.js?v=20261128-incidencies2"></script>

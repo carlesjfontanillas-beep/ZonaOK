@@ -661,13 +661,17 @@ function drawTraining(r,home=false){
  const day=new Date(r.date+'T12:00:00Z'),hour=r.allDay?'Tot el dia':r.time+' h',time=make('time','',longDate.format(day)+' · '+hour);
  if(home){
   card.classList.add('zok-training-home');
-  const short=make('span','zok-training-day',shortDay.format(day)),clock=make('strong','zok-training-clock',hour);
-  time.classList.add('zok-training-when');time.dateTime=r.allDay?r.date:r.date+'T'+r.time;time.title=longDate.format(day)+' · '+hour;time.replaceChildren(short,clock);
+  const short=make('span','zok-training-day',shortDay.format(day)),full=make('span','zok-training-day-long',longDate.format(day)),clock=make('strong','zok-training-clock',r.allDay?hour:r.time);
+  time.classList.add('zok-training-when');time.dateTime=r.allDay?r.date:r.date+'T'+r.time;time.title=longDate.format(day)+' · '+hour;time.replaceChildren(short,full,clock);
   top.append(badge,scope);
  }else top.append(badge,time,scope);
  const edit=button('⋯','zok-training-edit');edit.setAttribute('aria-label','Opcions de l’entrenament: '+trainingLabel(r.type));edit.title='Opcions de l’entrenament';edit.onclick=()=>void eventMenu('training',r);
  top.append(edit);
  const row=make('div','zok-training-main'), info=make('div','zok-training-info');
+ if(home){
+  const icon=make('span','zok-training-drill');icon.setAttribute('aria-hidden','true');
+  icon.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 3-10h2l3 10m-9 0h10l2 4H3l2-4zm1-3h7m5 7h3m-2-2v4"/></svg>';info.append(icon);
+ }
  info.append(make('strong','',trainingLabel(r.type)));if(r.category)info.append(make('span','',r.category));
  row.append(info);
  if(r.durationMinutes){
