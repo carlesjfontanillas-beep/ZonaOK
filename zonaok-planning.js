@@ -136,6 +136,7 @@ function ensure(){
  css.textContent+=' .zpl-gap{background:#102e48;border:1px solid #719cba66;border-radius:9px;padding:7px;margin:9px 0 4px;display:grid;gap:4px}.zpl-gap label{margin:0}.zpl-dialog .zpl-gap select{font-size:13px;min-height:32px;padding:4px 6px}.zpl-gap .zpl-gap-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.zpl-gap .zpl-gap-options>div{background:#1b405b;border-radius:6px;padding:5px;font-size:12px}.zpl-gap .zpl-gap-options strong{display:block;color:#fbc252}.zpl-gap .zpl-muted{font-size:11px}.zpl-gap .zpl-ok,.zpl-gap .zpl-warning{margin:0}';
  css.textContent+=' .zpl-dialog .zpl-gap-choice{margin:4px 0;gap:4px;color:#fbc252;font-weight:700;font-size:12px}.zpl-dialog .zpl-gap .zpl-gap-choice select{background:#fbc252;color:#102e48;border:2px solid #ffd98b;border-radius:8px;font-size:14px;font-weight:800;min-height:36px;padding:5px 8px;color-scheme:light;box-shadow:0 0 0 1px #fbc25244}.zpl-dialog .zpl-gap-choice select:focus-visible{outline:2px solid #fff;outline-offset:2px}.zpl-dialog .zpl-gap-choice select option{background:#fff8e6;color:#102e48}';
  css.textContent+=' .zpl-review-strip{display:flex;align-items:center;justify-content:space-between;gap:6px;border:1px solid #fbc252;background:#fbc25219;color:#fbc252;font-size:12px;font-weight:700;border-radius:7px;padding:5px 6px;margin-top:6px}.zpl-dialog .zpl-review-strip button{background:#fbc252;color:#102e48;border:1px solid #fbc252;border-radius:6px;min-height:27px;padding:3px 7px;font-size:11px;white-space:nowrap}.zpl-gap-review{scroll-margin-top:65px}.zpl-dialog .zpl-confirm-home{background:#fbc252;color:#102e48;border-color:#fbc252;min-height:32px;font-size:13px}.zpl-home-confirmed{color:#8ad6b6;font-size:11px;font-weight:700;margin-top:3px}';
+ css.textContent+=' .zpl-dialog .zpl-prefs{gap:7px}.zpl-prefs h3{margin-top:8px}.zpl-dialog .zpl-prefs-grid{gap:10px 8px}.zpl-prefs .zpl-field{gap:4px}.zpl-pref-icon{display:inline-block;vertical-align:-3px;margin-right:5px;color:#fbc252;flex:none}.zpl-prefs h3 .zpl-pref-icon{width:17px;height:17px;vertical-align:-3px}.zpl-dialog .zpl-prefs-min-help{align-self:center;color:#bdd1e1;font-size:11px;line-height:1.35;margin:0;padding:2px 0}.zpl-prefs-help summary .zpl-pref-icon{width:13px;height:13px;vertical-align:-2px}';
  document.head.append(css);
 }
 const foldState=new Map();let planScroll=0;
@@ -151,17 +152,23 @@ function render(){
  if(view==='prefs'){renderPrefs();return;}
  renderPlan();
 }
+function prefIcon(node,kind){
+ const paths={lock:'M6 11h12v10H6z M8 11V7a4 4 0 0 1 8 0v4 M12 15v2',person:'M4 21v-2a8 8 0 0 1 16 0v2 M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8',route:'M4 5h12a4 4 0 0 1 0 8H8a3 3 0 0 0 0 6h12 M16 15l4 4-4 4 M4 2v3l3 3',home:'M3 11 12 3l9 8 M5 10v11h14V10 M10 21v-7h4v7',pin:'M12 22S4 14 4 9a8 8 0 0 1 16 0c0 5-8 13-8 13z M12 6a3 3 0 1 0 0 6 3 3 0 0 0 0-6',car:'M3 10l2-5h14l2 5 M2 10h20v8H2z M5 18v3 M19 18v3 M5 14h3 M16 14h3',clock:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18 M12 7v5l4 2',shower:'M3 7l4-4 5 5 M8 12l8-8 4 4-8 8z M13 19l-1 1 M17 15l-1 1 M20 12l-1 1 M19 21l-1 1 M22 17l-1 1',meal:'M12 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12 M2 3v7h4V3 M4 10v11 M22 3l-2 7h2v11'};
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ for(const [k,v] of Object.entries({width:'15',height:'15',viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.8','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true',class:'zpl-pref-icon'}))svg.setAttribute(k,v);
+ const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d',paths[kind]);svg.append(path);node.prepend(svg);return node;
+}
 function renderPrefs(){
  const panel=el('div','zpl-prefs');dialog.append(panel);
- const privacy=el('details','zpl-prefs-help');privacy.append(el('summary','','🔒 Privadesa'),paragraph('No es publiquen ni es sincronitzen les preferències. En prémer Calcular, les ubicacions necessàries s’envien a Geoapify; els noms de les persones i convocatòries no.'));panel.append(privacy);
- panel.append(el('h3','','👤 Persones'));
+ const privacy=el('details','zpl-prefs-help');privacy.append(prefIcon(el('summary','','Privadesa'),'lock'),paragraph('No es publiquen ni es sincronitzen les preferències. En prémer Calcular, les ubicacions necessàries s’envien a Geoapify; els noms de les persones i convocatòries no.'));panel.append(privacy);
+ panel.append(prefIcon(el('h3','','Persones'),'person'));
  const people=el('div','zpl-grid zpl-prefs-grid');
  for(let i=0;i<4;i++){const nameField=field('Nom '+(i+1)+(i>=2?' (opcional)':''),'text',state.people[i],v=>{state.people[i]=clean(v)||(i===0?'Pare':i===1?'Mare':'');save();});people.append(nameField);}
- panel.append(people,el('h3','','↔ Desplaçaments'));
+ panel.append(people,prefIcon(el('h3','','Desplaçaments'),'route'));
  const places=el('div','zpl-grid zpl-prefs-grid');
- const origin=field('🏠 Ubicació de casa','text',state.origin,v=>{state.origin=clean(v);save();});origin.querySelector('input').placeholder='Ex. Sant Celoni, carrer Major…';
- const destination=field('📍 Retorn (opcional)','text',state.destination,v=>{state.destination=clean(v);save();});destination.querySelector('input').placeholder='Igual que casa';places.append(origin,destination);panel.append(places);
- const routesHead=el('div','zpl-prefs-section-head');routesHead.append(el('h3','','🚗 Horaris i rutes'));
+ const origin=field('Ubicació de casa','text',state.origin,v=>{state.origin=clean(v);save();});prefIcon(origin.querySelector('span'),'home');origin.querySelector('input').placeholder='Ex. Sant Celoni, carrer Major…';
+ const destination=field('Retorn (opcional)','text',state.destination,v=>{state.destination=clean(v);save();});prefIcon(destination.querySelector('span'),'pin');destination.querySelector('input').placeholder='Igual que casa';places.append(origin,destination);panel.append(places);
+ const routesHead=el('div','zpl-prefs-section-head');routesHead.append(prefIcon(el('h3','','Horaris i rutes'),'car'));
  if(sharedGeoKey())routesHead.append(el('span','zpl-ok','✓ Disponible'));
  panel.append(routesHead);
  if(!sharedGeoKey()){
@@ -169,7 +176,7 @@ function renderPrefs(){
  const signup=el('a','zpl-map','Obtén una clau gratuïta ↗');signup.href='https://myprojects.geoapify.com/';signup.target='_blank';signup.rel='noopener noreferrer';const keyHelp=el('details','zpl-prefs-help');keyHelp.append(el('summary','','Com configurar la clau'),paragraph('Configura-la una vegada al dispositiu. Limita la clau a l’origen d’aquesta web a MyProjects. No es desa a GitHub. Pots utilitzar una plaça o el centre del poble en comptes de la teva adreça.'));panel.append(signup,keyHelp);
  }
  const grid=el('div','zpl-grid zpl-prefs-grid zpl-prefs-numbers');
- for(const [label,k,min,max,base] of [['🏑 Convocatòria (min)','call',0,180,75],['🚿 Durada partit + dutxa (min)','duration',30,240,120],['🚗 Marge trajecte (min)','margin',0,60,10],['🍽 Dinar (min)','lunch',15,180,60],['🏠 Mínim a casa (min)','homeMin',0,240,45]]){const input=field(label,'number',state[k],v=>{state[k]=limit(v,min,max,base);save();},min,max);input.querySelector('input').inputMode='numeric';grid.append(input);}
+ for(const [label,k,min,max,base,icon] of [['Convocatòria (min)','call',0,180,75,'clock'],['Durada partit + dutxa (min)','duration',30,240,120,'shower'],['Marge trajecte (min)','margin',0,60,10,'car'],['Dinar (min)','lunch',15,180,60,'meal'],['Temps lliure a casa (min)','homeMin',0,240,45,'home']]){const input=field(label,'number',state[k],v=>{state[k]=limit(v,min,max,base);save();},min,max);prefIcon(input.querySelector('span'),icon);input.querySelector('input').inputMode='numeric';grid.append(input);if(k==='homeMin'){const help=el('p','zpl-prefs-min-help','Si entre dos partits tens com a mínim aquest temps lliure a casa, ZonaOK et proposa tornar-hi.');help.id='zpl-home-min-help';input.querySelector('input').setAttribute('aria-describedby',help.id);grid.append(help);}}
  const details=el('details','zpl-prefs-help');details.append(el('summary','','Com es calculen els horaris?'),paragraph('El punt d’arribada buit equival al de sortida. La durada predeterminada del partit inclou la dutxa. Els entrenaments comencen a l’hora indicada, sense convocatòria addicional. El mínim a casa determina quan es recomana tornar-hi entre partits.'));
  panel.append(grid,details,btn('Desa i obre Planning',()=>{save();items=collect();foldState.set('selection',true);view='plan';render();},'zpl-primary zpl-prefs-save'));
 }
