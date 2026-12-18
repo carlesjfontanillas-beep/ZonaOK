@@ -587,8 +587,8 @@ function makePlanningImage(plan,privateAddresses,returnCanvas=false){
      pictogram('car',x+14,at+13,26,col);text('ANADA',x+54,at+12,23,col,true);
      let ty=at+12;for(const line of e.travel){text(line,x+164,ty,25,muted);ty+=31;}
      at+=e.travelH;
-     const cols=[['SORTIDA',l.depart],['CONVOCATÒRIA',l.call],['INICI',l.start],['FINAL EST.',l.end]];
-     if(e.last)cols.push(['ARRIBADA EST.',d.returnLeg.arrival]);
+     const cols=[['SORTIDA',l.depart],['CONVOCATÒRIA',l.call],[l.r.kind==='training'?'ENTRENAMENT':'PARTIT',l.start],['SORTIDA',l.end]];
+     if(e.last)cols.push(['CASA',d.returnLeg.arrival]);
      const gap=8,w=(inner-gap*(cols.length-1))/cols.length;
      cols.forEach(([label,value],i)=>{
       const left=x+i*(w+gap),accent=i===0||i===2||i===4;
