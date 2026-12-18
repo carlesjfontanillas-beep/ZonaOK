@@ -363,18 +363,22 @@ function renderPlan(){
 }
 function renderShare(plan){
    const box=el('div','zpl-box');box.id='zpl-share';const l=el('label','zpl-check');const c=el('input');c.type='checkbox';c.checked=includeHome;c.onchange=()=>{includeHome=c.checked;render();};l.append(c,el('span','','Inclou les adreces privades de casa i retorn'));box.append(l);
-   const msg=shareText(plan,includeHome),formatted=shareHTML(plan,includeHome),ta=el('textarea');ta.readOnly=true;ta.value=msg;ta.hidden=true;
+   const msg=shareText(plan,includeHome),ta=el('textarea');ta.readOnly=true;ta.value=msg;ta.hidden=true;ta.setAttribute('aria-label','Text del planning per a WhatsApp');
    const pic=el('img','zpl-preview');pic.alt='Planning familiar en format esquemàtic';const preview=foldBox('share-image','Veure previsualització',true,'zpl-share-preview'),figure=el('div','zpl-share-map-layer');figure.append(pic);preview.box.append(figure);
    const actions=el('div','zpl-actions zpl-share-actions'),status=paragraph('Preparant la foto i el PDF…');
    let file=null,pdfFile=null;
    const shareFile=async(doc,label)=>{if(!doc)return;try{if(navigator.share&&(!navigator.canShare||navigator.canShare({files:[doc]}))){await navigator.share({files:[doc],title:'Planning ZonaOK'});return;}}catch(e){if(e.name==='AbortError')return;}try{downloadImage(doc);status.textContent=label+' desat. Comparteix-lo des de Fitxers.';}catch(_){status.textContent='No s’ha pogut compartir '+label+'.';}};
    const shareImage=shareBtn('Foto','Compartir foto',()=>shareFile(file,'Imatge'),'zpl-primary');
    const pdf=shareBtn('PDF','Compartir PDF',()=>shareFile(pdfFile,'PDF'));shareImage.disabled=pdf.disabled=true;
-   const shareFormatted=shareBtn('Text','Compartir text amb format',async()=>{
+   const shareFormatted=shareBtn('Text','Copia el planning per a WhatsApp',async()=>{
     try{
-     if(navigator.share){await navigator.share({title:'Planning ZonaOK',text:msg});}
-     else {await copyFormattedPlanning(msg,formatted);status.textContent='Text amb format copiat.';}
-    }catch(e){if(e.name!=='AbortError'){try{await copyFormattedPlanning(msg,formatted);status.textContent='Text amb format copiat.';}catch(_){ta.hidden=false;ta.focus();ta.select();}}}
+     if(!navigator.clipboard?.writeText)throw Error('Clipboard unavailable');
+     await navigator.clipboard.writeText(msg);
+     status.textContent='Text copiat. Ja el pots enganxar a WhatsApp.';
+    }catch(_){
+     ta.hidden=false;ta.focus();ta.select();ta.setSelectionRange(0,ta.value.length);
+     status.textContent='Copia el text seleccionat i enganxa’l a WhatsApp.';
+    }
    });
    actions.append(shareImage,pdf,shareFormatted);box.append(actions,status,ta,preview.box);
    dialog.append(box);
@@ -464,57 +468,51 @@ function publicRoute(l,first=false,returning=false){
 }
 function displayVenue(name){return window.ZonaOKVenueLabel?.(name)||name||'Pavelló pendent';}
 function travelLabel(l){const m=state.routeMeta[routeKey(l.from,l.to)];return l.travel==null?'Trajecte pendent':l.travel+' min'+(Number.isFinite(m?.km)?' · '+m.km.toFixed(1)+' km':'');}
-function sharePlanningRows(plan,privateAddresses){
- const rows=[],add=(kind,text,value='')=>rows.push({kind,text,value}),gap=()=>add('gap','');
- const compactDate=d=>{const x=new Date(d+'T12:00:00Z');return ['Dg.','Dl.','Dt.','Dc.','Dj.','Dv.','Ds.'][x.getUTCDay()]+' '+x.getUTCDate()+'/'+(x.getUTCMonth()+1);};
- add('heading','🏑 PLANNING ZONAOK');
- if(plan.unassigned.length)add('warning','⚠ '+plan.unassigned.length+' sense assignar');
- for(const d of plan.days){
-  gap();add('day','📅 '+compactDate(d.date)+' · '+state.people[d.p]);
-  for(let i=0;i<d.legs.length;i++){
-   const l=d.legs[i];gap();
-   if(l.stop){const stop=l.stop;add('route',(stop.kind==='home'?'🏠 Pas per casa':'📍 Parada')+' · '+stopPlace(stop,privateAddresses));add('muted',publicRoute(stop,false,true));add('muted',travelLabel(stop));add('time','Arribada',hhmm(stop.arrival));add('time','Sortida',hhmm(stop.leave));add(stop.free!=null&&stop.free<0?'warning':'muted',stop.free==null?'Temps pendent':stop.free<0?'Falten '+(-stop.free)+' min':stop.free+' min a la parada');gap();}
-   add('route','🚗 '+publicRoute(l,i===0));add('muted',travelLabel(l));
-   add('match',l.r.title+(l.mode==='spectator'?' · Espectador':l.mode==='coach'?' · Entrenador':''));add('muted','📍 '+displayVenue(l.to));
-   if(privateAddresses&&i===0&&l.from)add('muted','Sortida des de: '+l.from);
-   add('time','Sortida',hhmm(l.depart));add('time',attendanceLabel(l),hhmm(l.call));add('time',l.r.kind==='training'?'Entrenament':'Partit',hhmm(l.start));add('time','Final est.',hhmm(l.end));
-  }
-  const r=d.returnLeg;gap();add('route','🏠 Retorn a '+townLabel(r.to,true));add('muted',travelLabel(r));
-  if(privateAddresses&&r.to)add('muted','Adreça: '+r.to);
-  add('time','Sortida',hhmm(r.depart));add('time','Arribada',hhmm(r.arrival));
-  if(d.lunch)add('lunch','🍽 Dinar',hhmm(d.lunch[0])+'–'+hhmm(d.lunch[1]));
-  else add('warning','⚠ Dinar: '+(d.unknown?'pendent':'sense marge'));
-  for(const issue of d.issues)add('warning','⚠ '+issue);
-  if(d.unknown)add('warning','⚠ Trajectes pendents');
- }
- return rows;
-}
 function shareText(plan,privateAddresses){
- return sharePlanningRows(plan,privateAddresses).map(({kind,text,value})=>{
-  if(kind==='gap')return '';
-  if(kind==='time'||kind==='lunch')return text+' *'+value+'*';
-  if(['heading','day','route','warning'].includes(kind))return '*'+text+'*';
-  if(kind==='match')return '_'+text+'_';
-  return text;
- }).join('\n');
-}
-function shareHTML(plan,privateAddresses){
- const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const colors={heading:'#16334c',day:'#19537a',route:'#865900',warning:'#a66b08',lunch:'#147348',muted:'#627489'};
- return '<div style="font-family:Arial,sans-serif;font-size:14px;color:#16334c">'+sharePlanningRows(plan,privateAddresses).map(({kind,text,value})=>{
-  if(kind==='gap')return '<p style="margin:5px 0">&nbsp;</p>';
-  const content=esc(text),time=value?' <strong>'+esc(value)+'</strong>':'';
-  const inner=['heading','day','route','warning'].includes(kind)?'<strong>'+content+'</strong>':kind==='match'?'<em>'+content+'</em>':content+time;
-  const size=kind==='heading'?'20px':kind==='day'||kind==='route'?'16px':'14px';
-  return '<p style="margin:2px 0;font-size:'+size+';color:'+(colors[kind]||'#16334c')+'">'+inner+'</p>';
- }).join('')+'</div>';
-}
-async function copyFormattedPlanning(msg,html){
- if(navigator.clipboard?.write&&typeof ClipboardItem!=='undefined'){
-  try{await navigator.clipboard.write([new ClipboardItem({'text/plain':new Blob([msg],{type:'text/plain'}),'text/html':new Blob([html],{type:'text/html'})})]);return;}catch(_){}
+ const lines=['🏑 *PLANNING ZONAOK*'];
+ const indent='   ',divider='─────────────────';
+ // Keep user text on one line and neutralize WhatsApp delimiter characters.
+ const plain=v=>String(v??'').replace(/\s+/g,' ').replace(/[*_~`]/g,c=>({'*':'∗','_':'＿','~':'∼','`':'ʼ'}[c])).trim();
+ const bold=v=>'*'+plain(v)+'*',italic=v=>'_'+plain(v)+'_';
+ const sub=v=>lines.push(indent+plain(v));
+ const time=(label,value)=>lines.push(indent+bold(label+':')+' '+hhmm(value));
+ const weekdays=['DIUMENGE','DILLUNS','DIMARTS','DIMECRES','DIJOUS','DIVENDRES','DISSABTE'];
+ const dateLabel=date=>{const d=new Date(date+'T12:00:00Z');return weekdays[d.getUTCDay()]+' '+date.slice(8,10)+'/'+date.slice(5,7);};
+ if(plan.unassigned.length)lines.push('','⚠️ '+bold(plan.unassigned.length+' sense assignar'));
+ for(const d of plan.days){
+  const person=plain(state.people[d.p]).toLocaleUpperCase('ca');
+  if(person)lines.push('',bold(person));
+  lines.push('','📅 '+bold(dateLabel(d.date)));
+  for(let i=0;i<d.legs.length;i++){
+   const l=d.legs[i];
+   if(i)lines.push('');
+   if(l.stop){
+    const stop=l.stop;
+    lines.push((stop.kind==='home'?'🏠 ':'📍 ')+bold((stop.kind==='home'?'Pas per casa':'Parada')+' · '+stopPlace(stop,privateAddresses)));
+    sub(publicRoute(stop,false,true));sub(travelLabel(stop));time('Arribada',stop.arrival);time('Sortida',stop.leave);
+    sub(stop.free==null?'Temps pendent':stop.free<0?'⚠️ Falten '+(-stop.free)+' min':stop.free+' min a la parada');
+    lines.push('');
+   }
+   lines.push(bold(plain(l.r.title).toLocaleUpperCase('ca')));
+   if(l.mode==='spectator'||l.mode==='coach')lines.push(indent+italic(l.mode==='spectator'?'Espectador':'Entrenador'));
+   lines.push('🚗 '+bold(publicRoute(l,i===0)));sub(travelLabel(l));
+   lines.push('📍 '+italic(displayVenue(l.to)));
+   if(privateAddresses&&i===0&&l.from)sub('Sortida des de: '+l.from);
+   lines.push('');
+   time('Sortida',l.depart);time(attendanceLabel(l),l.call);
+   time(l.r.kind==='training'?'Entrenament':'Partit',l.start);time('Final previst',l.end);
+  }
+  const r=d.returnLeg;
+  lines.push('','🏠 '+bold('Retorn a '+townLabel(r.to,true)));sub(travelLabel(r));
+  if(privateAddresses&&r.to)sub('Adreça: '+r.to);
+  time('Sortida',r.depart);time('Arribada',r.arrival);
+  if(d.lunch)lines.push('','🍽️ '+bold('Dinar:')+' '+italic(hhmm(d.lunch[0])+'–'+hhmm(d.lunch[1])));
+  else lines.push('','⚠️ '+bold('Dinar:')+' '+italic(d.unknown?'pendent':'sense marge'));
+  for(const issue of d.issues)lines.push('⚠️ '+plain(issue));
+  if(d.unknown)lines.push('⚠️ Trajectes pendents');
+  lines.push('',divider);
  }
- if(!navigator.clipboard?.writeText)throw Error('Clipboard unavailable');
- await navigator.clipboard.writeText(msg);
+ return lines.join('\n');
 }
 
 function weekKey(){return window.ZonaOKCurrentWeek?.()||items[0]?.date||new Date().toISOString().slice(0,10);}
