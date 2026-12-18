@@ -508,7 +508,7 @@ function makePlanningImage(plan,privateAddresses,returnCanvas=false){
     const tryLine=line?line+' '+word:word;if(ctx.measureText(tryLine).width>max&&line){lines.push(line);line=word;}else line=tryLine;
     if(ctx.measureText(line).width>max){let part='';for(const c of line){if(part&&ctx.measureText(part+c).width>max){lines.push(part);part=c;}else part+=c;}line=part;}
    }if(line)lines.push(line);return lines.length?lines:[''];};
-   const inner=cardW-64,pinSize=96;
+   const inner=cardW-64,pinSize=70;
    const blocks=plan.days.map(d=>{
     const personMax=Math.floor(inner*0.34),person=wrap(String(state.people[d.p]||'').toLocaleUpperCase('ca'),personMax-26,22,true);
     ctx.font=font(22,true);const chipW=person.some(Boolean)?Math.max(...person.map(l=>ctx.measureText(l).width))+26:0;
@@ -574,7 +574,7 @@ function makePlanningImage(plan,privateAddresses,returnCanvas=false){
      const eventTop=at;
      if(e.maps){
       const pinX=x+inner-pinSize;rect(pinX,at,pinSize,pinSize,16,'#214963');
-      pictogram('pin',pinX+23,at+23,50,gold);
+      pictogram('pin',pinX+17,at+17,36,gold);
       links.push({x:pinX,y:at,w:pinSize,h:pinSize,url:e.maps,label:e.label});
      }
      pictogram('route',x,at+8,33,gold);
