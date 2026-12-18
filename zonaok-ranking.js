@@ -995,13 +995,15 @@ function ensureRankingStyle(){
 .zok-match-sim .zok-match-sim-field :is(input,select){
  box-sizing:border-box;width:100%;min-width:0;height:52px;min-height:52px;min-inline-size:0;
  border:1px solid #60839a;border-radius:9px;background:#173950;color:#eff8ff;padding:0 10px;
- font:400 16px/1.2 system-ui,sans-serif;
+ font:400 13px/1.2 system-ui,sans-serif;
 }
+/* Preserve the iOS keyboard zoom threshold during text entry only. */
+@supports (-webkit-touch-callout:none){.zok-match-sim .zok-match-sim-field input:focus{font-size:16px}}
 .zok-match-sim .zok-match-sim-field input::placeholder{color:#bbcedd;opacity:1}
 .zok-match-sim .zok-match-sim-field :is(input,select):focus-visible{outline:2px solid #ffc252;outline-offset:1px}
 .zok-match-picker-list,.zok-match-picker-empty{position:absolute;z-index:2;inset:100% 0 auto;min-width:0;margin:3px 0 0;padding:4px;background:#102e43;border:1px solid #60839a;border-radius:8px;box-shadow:0 7px 16px #04142270}
 .zok-match-picker-list{max-height:min(230px,35dvh);overflow-y:auto;overscroll-behavior:contain;list-style:none;touch-action:pan-y}
-.zok-match-picker-option{display:grid;align-content:center;min-height:46px;padding:5px 7px;border-radius:5px;font:400 13px/1.2 system-ui,sans-serif;color:#f0f7ff;overflow-wrap:anywhere;cursor:pointer}
+.zok-match-picker-option{display:grid;align-content:center;min-height:46px;padding:5px 7px;border-radius:5px;font:400 12px/1.2 system-ui,sans-serif;color:#f0f7ff;overflow-wrap:anywhere;cursor:pointer}
 .zok-match-picker-option+li{border-top:1px solid #3e6178}
 .zok-match-picker-option small,.zok-match-picker-empty{color:#c3d6e5;font:400 11px/1.3 system-ui,sans-serif}
 .zok-match-picker-option:hover,.zok-match-picker-option[aria-selected="true"]{background:#265472}
