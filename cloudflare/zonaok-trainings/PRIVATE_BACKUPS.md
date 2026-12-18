@@ -13,3 +13,7 @@ No es publiquen dades en clar ni identificadors d'esdeveniments al repositori p�
 Proves: node --test tests/test_private_event_backups.cjs tests/test_amistosos_privats.cjs.
 
 Verificació del 18/12/2026: Worker en producció; GET inicial 404, POST 200, recuperació i desxifratge correctes, 404 amb una altra clau de dispositiu per als dos tipus de còpia (amistosos i entrenaments). Les dues còpies de proves només contenen llistes buides xifrades. Token configurat amb caducitat el 18/03/2027.
+
+
+## Persistència local reforçada (18/12/2026)
+IndexedDB és el magatzem principal dels registres privats i la clau. Cada edició es confirma en una transacció abans de tancar el formulari. localStorage es manté com a mirall i font de migració, no com a autoritat destructiva. En migrar, una llista local buida o corrupta no substitueix la còpia remota: es recupera i es fusiona per ID; les eliminacions explícites queden anotades fins que la còpia remota les confirma. El núvol continua xifrat amb la mateixa clau. Si s'esborren tots els magatzems del navegador, inclosa la clau, no es pot recuperar la còpia anterior automàticament. Les proves de persistència local simulen IndexedDB; cal validar la recàrrega real a iOS.
