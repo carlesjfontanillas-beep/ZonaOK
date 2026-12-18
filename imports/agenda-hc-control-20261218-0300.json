@@ -1,0 +1,1169 @@
+{
+  "schema": "zonaok-hc-agenda-control-v1",
+  "season": "2026/2027",
+  "capturedAt": "2026-12-18T02:03:23.397836+00:00",
+  "scheduledCheck": "2026-12-18T03:00:00+01:00",
+  "coverage": {
+    "temporadaCards": 4919,
+    "temporadaEligible": 4854,
+    "temporadaExcludedIncomplete": 65,
+    "jugatsCards": 7308,
+    "jugatsNumericMatched": 7262,
+    "jugatsNonNumeric": 46
+  },
+  "scheduleChanges": [
+    {
+      "competition": "BCN BENJAMÍ OR 6",
+      "home": "FENIE ENERGIA CERDANYOLA CCH A",
+      "away": "JOIERIA MONER SANT RAMON",
+      "before": {
+        "iso": "2026-12-19",
+        "time": "10:00",
+        "venue": "COMPLEX ESPORTIU MUNICIPAL CAN XARAU"
+      },
+      "after": {
+        "iso": "2026-12-19",
+        "time": "10:00",
+        "venue": "PISTA LA BOINA CERDANYOLA"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4810&vista=calendar&filtro=4950"
+    },
+    {
+      "competition": "ALEVÍ PLATA 5",
+      "home": "FENIE ENERGIA CERDANYOLA CCH C",
+      "away": "CAPELLADES",
+      "before": {
+        "iso": "2026-12-19",
+        "time": "11:00",
+        "venue": "COMPLEX ESPORTIU MUNICIPAL CAN XARAU"
+      },
+      "after": {
+        "iso": "2026-12-19",
+        "time": "11:00",
+        "venue": "PISTA LA BOINA CERDANYOLA"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=calendar&filtro=4882"
+    },
+    {
+      "competition": "ALEVÍ PLATA 3",
+      "home": "FENIE ENERGIA CERDANYOLA CCH B",
+      "away": "CH RIPOLLET B",
+      "before": {
+        "iso": "2026-12-19",
+        "time": "12:15",
+        "venue": "COMPLEX ESPORTIU MUNICIPAL CAN XARAU"
+      },
+      "after": {
+        "iso": "2026-12-19",
+        "time": "12:15",
+        "venue": "PISTA LA BOINA CERDANYOLA"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=calendar&filtro=4880"
+    },
+    {
+      "competition": "BCN PREBENJAMI PLATA 3",
+      "home": "UNIÓ ESPORTIVA D'HORTA B",
+      "away": "HOQUEI PATINS TONA A",
+      "before": {
+        "iso": "2026-12-19",
+        "time": "14:00",
+        "venue": "PISTA LA CLOTA"
+      },
+      "after": {
+        "iso": "2026-12-19",
+        "time": "14:00",
+        "venue": "PISTA UE HORTA"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4814&vista=calendar&filtro=4967"
+    },
+    {
+      "competition": "BCN PREBENJAMI PLATA 4",
+      "home": "UNIÓ ESPORTIVA D'HORTA A",
+      "away": "HC MONTBUI",
+      "before": {
+        "iso": "2026-12-19",
+        "time": "15:00",
+        "venue": "PISTA LA CLOTA"
+      },
+      "after": {
+        "iso": "2026-12-19",
+        "time": "15:00",
+        "venue": "PISTA UE HORTA"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4814&vista=calendar&filtro=4968"
+    },
+    {
+      "competition": "BCN BENJAMÍ PLATA 5",
+      "home": "CLUB PATÍ VILAFRANCA AKO B B",
+      "away": "CP CORBERA B",
+      "before": {
+        "iso": "2026-12-19",
+        "time": "17:30",
+        "venue": "POLIESPORTIU DE VILAFRANCA"
+      },
+      "after": {
+        "iso": "2026-12-19",
+        "time": "17:30",
+        "venue": "ANNEX POLIESPORTIU VILAFRANCA"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4811&vista=calendar&filtro=4957"
+    },
+    {
+      "competition": "JUVENIL PLATA 1",
+      "home": "CLUB PATI VILAFRANCA AKO",
+      "away": "CHP MCDONALD'S AMPOSTA",
+      "before": {
+        "iso": "2026-12-19",
+        "time": "18:45",
+        "venue": "POLIESPORTIU DE VILAFRANCA"
+      },
+      "after": {
+        "iso": "2026-12-19",
+        "time": "18:45",
+        "venue": "ANNEX POLIESPORTIU VILAFRANCA"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar&filtro=4894"
+    },
+    {
+      "competition": "1ª CATALANA GRUP B",
+      "home": "HCSENTMENAT",
+      "away": "CAPELLADES",
+      "before": {
+        "iso": "2026-12-19",
+        "time": "19:00",
+        "venue": "PAVELLÓ HOQUEI SENTMENAT"
+      },
+      "after": {
+        "iso": "2026-12-19",
+        "time": "19:00",
+        "venue": "PAVELLÓ PRIMER DE MAIG SENTMENAT"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4776&vista=calendar&filtro=4867"
+    },
+    {
+      "competition": "TARRAGONA PREBENJAMI OR",
+      "home": "CLUB PATI CALAFELL A",
+      "away": "CLUB HOQUEI VILA-SECA A",
+      "before": {
+        "iso": "2026-12-20",
+        "time": "10:00",
+        "venue": "POLIESPORTIU MUNICIPAL DE CALAFELL"
+      },
+      "after": {
+        "iso": "2026-12-20",
+        "time": "09:30",
+        "venue": "POLIESPORTIU MUNICIPAL DE CALAFELL"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4819&vista=calendar&filtro=5042"
+    },
+    {
+      "competition": "BCN BENJAMÍ OR 3",
+      "home": "CLUB PATÍ VILAFRANCA AKO A A",
+      "away": "CP CORBERA A",
+      "before": {
+        "iso": "2026-12-20",
+        "time": "10:00",
+        "venue": "ANNEX POLIESPORTIU VILAFRANCA"
+      },
+      "after": {
+        "iso": "2026-12-20",
+        "time": "10:00",
+        "venue": "POLIESPORTIU DE VILAFRANCA"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4810&vista=calendar&filtro=4947"
+    },
+    {
+      "competition": "TARRAGONA BENJAMÍ",
+      "home": "CLUB PATI CALAFELL C",
+      "away": "CP RIUDOMS B",
+      "before": {
+        "iso": "2026-12-20",
+        "time": "11:30",
+        "venue": "POLIESPORTIU MUNICIPAL DE CALAFELL"
+      },
+      "after": {
+        "iso": "2026-12-20",
+        "time": "10:30",
+        "venue": "POLIESPORTIU MUNICIPAL DE CALAFELL"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4818&vista=calendar&filtro=5043"
+    },
+    {
+      "competition": "FEM 11 PLATA",
+      "home": "GIRONA CLUB HOQUEI",
+      "away": "HOQUEI CLARET",
+      "before": {
+        "iso": "2026-12-20",
+        "time": "15:00",
+        "venue": "PAVELLÓ MUNICIPAL CALDES DE MALAVELLA"
+      },
+      "after": {
+        "iso": "2026-12-20",
+        "time": "15:00",
+        "venue": "PAVELLÓ MUNICIPAL PALAU 2"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4807&vista=calendar&filtro=5011"
+    },
+    {
+      "competition": "JUVENIL OR 7",
+      "home": "FENIE ENERGIA CERDANYOLA CCH A",
+      "away": "CLUB PATÍ VOLTREGÀ B",
+      "before": {
+        "iso": "2026-12-20",
+        "time": "15:00",
+        "venue": "COMPLEX ESPORTIU MUNICIPAL CAN XARAU"
+      },
+      "after": {
+        "iso": "2026-12-20",
+        "time": "15:00",
+        "venue": "PISTA LA BOINA CERDANYOLA"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&filtro=4913"
+    },
+    {
+      "competition": "ALEVÍ PLATA 7",
+      "home": "HOQUEI CLUB ALPICAT B",
+      "away": "TRANSLOP ALCAÑIZ CLUB PATIN",
+      "before": {
+        "iso": "2026-12-20",
+        "time": "16:00",
+        "venue": "PAVELLÓ MUNICIPAL D ESPORTS ANTONI ROURE"
+      },
+      "after": {
+        "iso": "2026-12-20",
+        "time": "16:00",
+        "venue": "PAVELLÓ POLIVALENT ALPICAT"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4790&vista=calendar&filtro=5008"
+    },
+    {
+      "competition": "ALEVÍ OR 9",
+      "home": "PONS LLEIDA B",
+      "away": "FARNERS A",
+      "before": {
+        "iso": "2026-12-20",
+        "time": "16:30",
+        "venue": "PAVELLO MUNICIPAL ONZE DE SETEMBRE"
+      },
+      "after": {
+        "iso": "2026-12-20",
+        "time": "16:30",
+        "venue": "PAVELLÓ DE LA BORDETA"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&filtro=4935"
+    },
+    {
+      "competition": "INFANTIL OR 3",
+      "home": "HOQUEI CLUB ALPICAT B",
+      "away": "FENIE ENERGIA CERDANYOLA CCH A",
+      "before": {
+        "iso": "2026-12-20",
+        "time": "17:15",
+        "venue": "PAVELLÓ MUNICIPAL D ESPORTS ANTONI ROURE"
+      },
+      "after": {
+        "iso": "2026-12-20",
+        "time": "17:15",
+        "venue": "PAVELLÓ POLIVALENT ALPICAT"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4786&vista=calendar&filtro=4919"
+    },
+    {
+      "competition": "ALEVÍ OR 4",
+      "home": "HOQUEI CLARET B",
+      "away": "CLUB PATÍ BREDA",
+      "before": {
+        "iso": "2026-12-20",
+        "time": "17:30",
+        "venue": "PISTA LA CLOTA"
+      },
+      "after": {
+        "iso": "2026-12-20",
+        "time": "17:30",
+        "venue": "POLIESPORTIU MUNICIPAL CAMP DEL FERRO"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4789&vista=calendar&filtro=4930"
+    },
+    {
+      "competition": "INFANTIL PLATA 7",
+      "home": "HOQUEI CLUB ALPICAT C",
+      "away": "HOQUEI MOLLERUSSA-TÀRREGA B",
+      "before": {
+        "iso": "2026-12-20",
+        "time": "18:30",
+        "venue": "PAVELLÓ MUNICIPAL D ESPORTS ANTONI ROURE"
+      },
+      "after": {
+        "iso": "2026-12-20",
+        "time": "18:30",
+        "venue": "PAVELLÓ POLIVALENT ALPICAT"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4787&vista=calendar&filtro=4992"
+    },
+    {
+      "competition": "LCV GRUP A",
+      "home": "FCBETERANS",
+      "away": "HOQUEI PATINS TONA",
+      "before": {
+        "iso": "2026-12-21",
+        "time": "18:30",
+        "venue": "POLIESPORTIU MUNICIPAL CAMP DEL FERRO"
+      },
+      "after": {
+        "iso": "2026-12-21",
+        "time": "18:30",
+        "venue": "PALAU BLAUGRANA"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=5045&vista=calendar&filtro=5085"
+    },
+    {
+      "competition": "3ª CATALANA GRUP D",
+      "home": "CLUB PATÍ BREDA B",
+      "away": "CE ARENYS DE MUNT",
+      "before": {
+        "iso": "2027-01-09",
+        "time": "17:30",
+        "venue": "POLIESPORTIU MUNICIPAL BREDA"
+      },
+      "after": {
+        "iso": "2027-01-09",
+        "time": "16:30",
+        "venue": "POLIESPORTIU MUNICIPAL BREDA"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&filtro=4942"
+    },
+    {
+      "competition": "FEM 17 OR",
+      "home": "REUS DEPORTIU",
+      "away": "MARTINELIA MANLLEU",
+      "before": {
+        "iso": "2027-01-09",
+        "time": "18:30",
+        "venue": "PAVELLO REUS DEPORTIU"
+      },
+      "after": {
+        "iso": "2027-01-09",
+        "time": "18:30",
+        "venue": "PAVELLO MUNICIPAL RIUDOMS"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4793&vista=calendar&filtro=5000"
+    },
+    {
+      "competition": "JUVENIL PLATA 1",
+      "home": "REUS DEPORTIU E E",
+      "away": "CP CORBERA B",
+      "before": {
+        "iso": "2027-01-16",
+        "time": "16:15",
+        "venue": "PAVELLO REUS DEPORTIU"
+      },
+      "after": {
+        "iso": "2027-01-16",
+        "time": "10:00",
+        "venue": "PAVELLO REUS DEPORTIU"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar&filtro=4894"
+    },
+    {
+      "competition": "FEM 17 OR",
+      "home": "REUS DEPORTIU",
+      "away": "CLUB PATÍ VILA-SANA",
+      "before": {
+        "iso": "2027-01-17",
+        "time": "16:15",
+        "venue": "PAVELLO REUS DEPORTIU"
+      },
+      "after": {
+        "iso": "2027-01-16",
+        "time": "11:15",
+        "venue": "PAVELLO REUS DEPORTIU"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4793&vista=calendar&filtro=5000"
+    },
+    {
+      "competition": "TARRAGONA BENJAMÍ",
+      "home": "CLUB PATI CALAFELL A",
+      "away": "CEH OLÍMPIC REUS C",
+      "before": {
+        "iso": "2027-01-16",
+        "time": "11:30",
+        "venue": "POLIESPORTIU MUNICIPAL DE CALAFELL"
+      },
+      "after": {
+        "iso": "2027-01-16",
+        "time": "15:00",
+        "venue": "POLIESPORTIU MUNICIPAL DE CALAFELL"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4818&vista=calendar&filtro=5043"
+    },
+    {
+      "competition": "BCN PREBENJAMI PLATA 1",
+      "home": "CLUB HOQUEI CASTELLET",
+      "away": "FUTBOL CLUB MARTINENC",
+      "before": {
+        "iso": "2027-01-17",
+        "time": "11:00",
+        "venue": "PAVELLÓ ESPORTIU MUNICIPAL CASTELLET"
+      },
+      "after": {
+        "iso": "2027-01-16",
+        "time": "15:15",
+        "venue": "PAVELLÓ ESPORTIU MUNICIPAL CASTELLET"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4814&vista=calendar&filtro=4964"
+    },
+    {
+      "competition": "BCN BENJAMÍ PLATA 3",
+      "home": "CP CONGRES D",
+      "away": "UNIÓ ESPORTIVA D'HORTA B",
+      "before": {
+        "iso": "2027-01-16",
+        "time": "11:15",
+        "venue": "POLIESPORTIU MUNICIPAL CAMP DEL FERRO"
+      },
+      "after": {
+        "iso": "2027-01-16",
+        "time": "16:00",
+        "venue": "POLIESPORTIU MUNICIPAL CAMP DEL FERRO"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4811&vista=calendar&filtro=4955"
+    },
+    {
+      "competition": "BCN BENJAMÍ PLATA 2",
+      "home": "ROTOTANK BIGUES I RIELLS A",
+      "away": "FUTBOL CLUB MARTINENC",
+      "before": {
+        "iso": "2027-01-17",
+        "time": "11:15",
+        "venue": "PAVELLÓ CAN BADELL"
+      },
+      "after": {
+        "iso": "2027-01-16",
+        "time": "16:30",
+        "venue": "PAVELLÓ CAN BADELL"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4811&vista=calendar&filtro=4952"
+    },
+    {
+      "competition": "FEM 13 PLATA",
+      "home": "CLUB PATÍ RODA-FOLGUEROLES",
+      "away": "CP CALDES",
+      "before": {
+        "iso": "2027-01-17",
+        "time": "10:00",
+        "venue": "PAVELLÓ FOLGUEROLES LES ALZINES"
+      },
+      "after": {
+        "iso": "2027-01-16",
+        "time": "16:30",
+        "venue": "PAVELLÓ FOLGUEROLES LES ALZINES"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4805&vista=calendar&filtro=4985"
+    },
+    {
+      "competition": "JUVENIL PLATA 4",
+      "home": "CLUB PATÍ RODA B",
+      "away": "VIATGES ADÒNIA CASSANENC",
+      "before": {
+        "iso": "2027-01-16",
+        "time": "17:30",
+        "venue": "PAVELLÓ MUNICIPAL RODA DE TER"
+      },
+      "after": {
+        "iso": "2027-01-16",
+        "time": "16:30",
+        "venue": "PAVELLÓ MUNICIPAL RODA DE TER"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar&filtro=4897"
+    },
+    {
+      "competition": "BCN PREBENJAMI PLATA 1",
+      "home": "CP CONGRES C",
+      "away": "CPI SANT IGNASI B",
+      "before": {
+        "iso": "2027-01-16",
+        "time": "10:00",
+        "venue": "POLIESPORTIU MUNICIPAL CAMP DEL FERRO"
+      },
+      "after": {
+        "iso": "2027-01-16",
+        "time": "17:15",
+        "venue": "POLIESPORTIU MUNICIPAL CAMP DEL FERRO"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4814&vista=calendar&filtro=4964"
+    },
+    {
+      "competition": "BENJAMÍ LLEIDA F1",
+      "home": "CLUB HOQUEI MOLLERUSSA",
+      "away": "HOQUEI CLUB ALPICAT B",
+      "before": {
+        "iso": "2027-01-17",
+        "time": "17:15",
+        "venue": "PAVELLÓ MUNICIPAL MOLLERUSSA"
+      },
+      "after": {
+        "iso": "2027-01-16",
+        "time": "17:45",
+        "venue": "PAVELLÓ MUNICIPAL MOLLERUSSA"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=5027&vista=calendar&filtro=5079"
+    },
+    {
+      "competition": "BCN PREBENJAMI BRONZE 1",
+      "home": "ROTOTANK CHP BIGUES I RIELLS B",
+      "away": "HOQUEI PATINS TONA B",
+      "before": {
+        "iso": "2027-01-17",
+        "time": "10:00",
+        "venue": "PAVELLÓ CAN BADELL"
+      },
+      "after": {
+        "iso": "2027-01-16",
+        "time": "17:45",
+        "venue": "PAVELLÓ CAN BADELL"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4815&vista=calendar&filtro=4969"
+    },
+    {
+      "competition": "2ª CATALANA FEMENINA GRUP A",
+      "home": "CLUB PATI TORRELLES",
+      "away": "CH LES FRANQUESES",
+      "before": {
+        "iso": "2027-01-17",
+        "time": "11:30",
+        "venue": "PISTA TORRELLES"
+      },
+      "after": {
+        "iso": "2027-01-16",
+        "time": "18:00",
+        "venue": "PISTA TORRELLES"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4780&vista=calendar&filtro=4953"
+    },
+    {
+      "competition": "2ª CATALANA GRUP C",
+      "home": "CLUB PATÍ RODA",
+      "away": "CP SUBUR SITGES",
+      "before": {
+        "iso": "2027-01-16",
+        "time": "19:00",
+        "venue": "PAVELLÓ MUNICIPAL RODA DE TER"
+      },
+      "after": {
+        "iso": "2027-01-16",
+        "time": "18:00",
+        "venue": "PAVELLÓ MUNICIPAL RODA DE TER"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&filtro=4872"
+    },
+    {
+      "competition": "FEM 11 PLATA",
+      "home": "CP CONGRES",
+      "away": "CLUB PATI CUBELLES",
+      "before": {
+        "iso": "2027-01-16",
+        "time": "12:30",
+        "venue": "POLIESPORTIU MUNICIPAL CAMP DEL FERRO"
+      },
+      "after": {
+        "iso": "2027-01-16",
+        "time": "18:30",
+        "venue": "POLIESPORTIU MUNICIPAL CAMP DEL FERRO"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4807&vista=calendar&filtro=5011"
+    },
+    {
+      "competition": "JUVENIL PLATA 1",
+      "home": "CLUB HOQUEI MOLLERUSSA B",
+      "away": "CP SUBUR SITGES",
+      "before": {
+        "iso": "2027-01-17",
+        "time": "18:30",
+        "venue": "PAVELLÓ MUNICIPAL MOLLERUSSA"
+      },
+      "after": {
+        "iso": "2027-01-16",
+        "time": "18:55",
+        "venue": "PAVELLÓ MUNICIPAL MOLLERUSSA"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar&filtro=4894"
+    },
+    {
+      "competition": "BCN BENJAMÍ PLATA 4",
+      "home": "ROTOTANK BIGUES I RIELLS B",
+      "away": "CPI SANT IGNASI B",
+      "before": {
+        "iso": "2027-01-17",
+        "time": "12:30",
+        "venue": "PAVELLÓ CAN BADELL"
+      },
+      "after": {
+        "iso": "2027-01-16",
+        "time": "19:00",
+        "venue": "PAVELLÓ CAN BADELL"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4811&vista=calendar&filtro=4956"
+    },
+    {
+      "competition": "2ª CATALANA GRUP A",
+      "home": "HOQUEI CLUB ALPICAT",
+      "away": "CLUB HOQUEI MOLLERUSSA",
+      "before": {
+        "iso": "2027-01-17",
+        "time": "20:00",
+        "venue": "PAVELLÓ MUNICIPAL D ESPORTS ANTONI ROURE"
+      },
+      "after": {
+        "iso": "2027-01-16",
+        "time": "20:30",
+        "venue": "PAVELLÓ MUNICIPAL D ESPORTS ANTONI ROURE"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&filtro=4870"
+    },
+    {
+      "competition": "BENJAMÍ PLATA GIRONA FASE1 GRUP C",
+      "home": "OXFORD HC SALT B",
+      "away": "HOQUEI BANYOLES B",
+      "before": {
+        "iso": "2027-01-17",
+        "time": "10:30",
+        "venue": "PAVELLÓ MUNICIPAL D ESPORTS DE SALT"
+      },
+      "after": {
+        "iso": "2027-01-17",
+        "time": "10:00",
+        "venue": "PAVELLÓ MUNICIPAL D ESPORTS DE SALT"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4823&vista=calendar&filtro=5051"
+    },
+    {
+      "competition": "TARRAGONA BENJAMÍ",
+      "home": "REUS DEPORTIU C C",
+      "away": "CLUB HOQUEI VILA-SECA B",
+      "before": {
+        "iso": "2027-01-17",
+        "time": "11:00",
+        "venue": "PAVELLO REUS DEPORTIU"
+      },
+      "after": {
+        "iso": "2027-01-17",
+        "time": "10:00",
+        "venue": "PAVELLO REUS DEPORTIU"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4818&vista=calendar&filtro=5043"
+    },
+    {
+      "competition": "FEM 11 PLATA",
+      "home": "CE NOIA FREIXENET",
+      "away": "CLUB PATI CALAFELL",
+      "before": {
+        "iso": "2027-01-17",
+        "time": "11:00",
+        "venue": "CLUB ESPORTIU NOIA"
+      },
+      "after": {
+        "iso": "2027-01-17",
+        "time": "10:00",
+        "venue": "CLUB ESPORTIU NOIA"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4807&vista=calendar&filtro=5011"
+    },
+    {
+      "competition": "FEM 17 OR",
+      "home": "ROTOTANK BIGUES I RIELLS",
+      "away": "MOLLET HC B",
+      "before": {
+        "iso": "2027-01-17",
+        "time": "16:30",
+        "venue": "PAVELLÓ CAN BADELL"
+      },
+      "after": {
+        "iso": "2027-01-17",
+        "time": "10:00",
+        "venue": "PAVELLÓ CAN BADELL"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4793&vista=calendar&filtro=5000"
+    },
+    {
+      "competition": "BCN BENJAMÍ PLATA 4",
+      "home": "CP FOLGUEROLES A",
+      "away": "CLUB HOQUEI SANTA PERPÈTUA B",
+      "before": {
+        "iso": "2027-01-17",
+        "time": "11:00",
+        "venue": "PISTA MUNICIPAL FOLGUEROLES"
+      },
+      "after": {
+        "iso": "2027-01-17",
+        "time": "10:15",
+        "venue": "PISTA MUNICIPAL FOLGUEROLES"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4811&vista=calendar&filtro=4956"
+    },
+    {
+      "competition": "FEM 17 PLATA",
+      "home": "CLUB HOQUEI CASTELLET",
+      "away": "CLUB HOQUEI SANTA PERPÈTUA",
+      "before": {
+        "iso": "2027-01-17",
+        "time": "12:15",
+        "venue": "PAVELLÓ ESPORTIU MUNICIPAL CASTELLET"
+      },
+      "after": {
+        "iso": "2027-01-17",
+        "time": "11:00",
+        "venue": "PAVELLÓ ESPORTIU MUNICIPAL CASTELLET"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4794&vista=calendar&filtro=4976"
+    },
+    {
+      "competition": "FEM 17 OR",
+      "home": "OXFORD HC SALT A",
+      "away": "FARNERS",
+      "before": {
+        "iso": "2027-01-17",
+        "time": "17:30",
+        "venue": "PAVELLÓ MUNICIPAL D ESPORTS DE SALT"
+      },
+      "after": {
+        "iso": "2027-01-17",
+        "time": "11:15",
+        "venue": "PAVELLÓ MUNICIPAL D ESPORTS DE SALT"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4793&vista=calendar&filtro=5000"
+    },
+    {
+      "competition": "JUVENIL PLATA 2",
+      "home": "CE NOIA FREIXENET B",
+      "away": "CPI LA SAGRERA",
+      "before": {
+        "iso": "2027-01-17",
+        "time": "13:45",
+        "venue": "CLUB ESPORTIU NOIA"
+      },
+      "after": {
+        "iso": "2027-01-17",
+        "time": "11:15",
+        "venue": "CLUB ESPORTIU NOIA"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar&filtro=4895"
+    },
+    {
+      "competition": "FEM 13 PLATA",
+      "home": "CLUB HOQUEI MOLLERUSSA",
+      "away": "FITONATUR IGUALADA FEMENÍ HCP",
+      "before": {
+        "iso": "2027-01-17",
+        "time": "12:45",
+        "venue": "PAVELLÓ MUNICIPAL MOLLERUSSA"
+      },
+      "after": {
+        "iso": "2027-01-17",
+        "time": "11:30",
+        "venue": "PAVELLÓ MUNICIPAL MOLLERUSSA"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4805&vista=calendar&filtro=4985"
+    },
+    {
+      "competition": "FEM 15 OR",
+      "home": "CLUB PATÍ RODA",
+      "away": "GENERALI HC PALAU A",
+      "before": {
+        "iso": "2027-01-16",
+        "time": "16:15",
+        "venue": "PAVELLÓ MUNICIPAL RODA DE TER"
+      },
+      "after": {
+        "iso": "2027-01-17",
+        "time": "11:30",
+        "venue": "PAVELLÓ MUNICIPAL RODA DE TER"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4802&vista=calendar&filtro=5010"
+    },
+    {
+      "competition": "JUVENIL PLATA 1",
+      "home": "CLUB PATI CALAFELL C",
+      "away": "CLUB PATÍ MONJOS B",
+      "before": {
+        "iso": "2027-01-17",
+        "time": "10:00",
+        "venue": "POLIESPORTIU MUNICIPAL DE CALAFELL"
+      },
+      "after": {
+        "iso": "2027-01-17",
+        "time": "11:30",
+        "venue": "POLIESPORTIU MUNICIPAL DE CALAFELL"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4785&vista=calendar&filtro=4894"
+    },
+    {
+      "competition": "FEM 13 PLATA",
+      "home": "VICIO PHC SANT CUGAT",
+      "away": "CLUB PATI VILAFRANCA AKO",
+      "before": {
+        "iso": "2027-01-17",
+        "time": "14:00",
+        "venue": "PAVELLÓ ESPORTIU MUNICIPAL ST CUGAT"
+      },
+      "after": {
+        "iso": "2027-01-17",
+        "time": "12:00",
+        "venue": "PAVELLÓ ESPORTIU MUNICIPAL ST CUGAT"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4805&vista=calendar&filtro=4985"
+    },
+    {
+      "competition": "FEM 11 PLATA",
+      "home": "CLUB PATÍ RODA",
+      "away": "ROTOTANK BIGUES I RIELLS",
+      "before": {
+        "iso": "2027-01-17",
+        "time": "14:00",
+        "venue": "PAVELLÓ MUNICIPAL RODA DE TER"
+      },
+      "after": {
+        "iso": "2027-01-17",
+        "time": "12:45",
+        "venue": "PAVELLÓ MUNICIPAL RODA DE TER"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4807&vista=calendar&filtro=5011"
+    },
+    {
+      "competition": "TARRAGONA BENJAMÍ",
+      "home": "CLUB PATI CALAFELL C",
+      "away": "HOQUEI CASAL ESPLUGA",
+      "before": {
+        "iso": "2027-01-17",
+        "time": "10:00",
+        "venue": "POLIESPORTIU MUNICIPAL DE CALAFELL"
+      },
+      "after": {
+        "iso": "2027-01-17",
+        "time": "13:00",
+        "venue": "POLIESPORTIU MUNICIPAL DE CALAFELL"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4818&vista=calendar&filtro=5043"
+    },
+    {
+      "competition": "FEM 13 PLATA",
+      "home": "FUTBOL CLUB MARTINENC",
+      "away": "CH MATARÓ",
+      "before": {
+        "iso": "2027-01-17",
+        "time": "13:00",
+        "venue": "PISTA LA CLOTA"
+      },
+      "after": {
+        "iso": "2027-01-17",
+        "time": "13:00",
+        "venue": "CENTRO DEPORTIVO MUNICIPAL DEL GUINARDÓ"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4805&vista=calendar&filtro=4985"
+    },
+    {
+      "competition": "FEM 15 OR",
+      "home": "VICIO PHC SANT CUGAT",
+      "away": "MARTINELIA MANLLEU B",
+      "before": {
+        "iso": "2027-01-17",
+        "time": "16:30",
+        "venue": "PAVELLÓ ESPORTIU MUNICIPAL ST CUGAT"
+      },
+      "after": {
+        "iso": "2027-01-17",
+        "time": "13:15",
+        "venue": "PAVELLÓ ESPORTIU MUNICIPAL ST CUGAT"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4802&vista=calendar&filtro=5010"
+    },
+    {
+      "competition": "3ª CATALANA GRUP F",
+      "home": "CP RODA",
+      "away": "AUTO VIGATANA PATÍ VIC B",
+      "before": {
+        "iso": "2027-01-17",
+        "time": "17:15",
+        "venue": "PAVELLÓ MUNICIPAL RODA DE TER"
+      },
+      "after": {
+        "iso": "2027-01-17",
+        "time": "16:30",
+        "venue": "PAVELLÓ MUNICIPAL RODA DE TER"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&filtro=4944"
+    },
+    {
+      "competition": "FEM 11 PLATA",
+      "home": "CLUB HOQUEI MOLLERUSSA",
+      "away": "HOQUEI CLARET",
+      "before": {
+        "iso": "2027-01-17",
+        "time": "11:30",
+        "venue": "PAVELLÓ MUNICIPAL MOLLERUSSA"
+      },
+      "after": {
+        "iso": "2027-01-17",
+        "time": "17:15",
+        "venue": "PAVELLÓ MUNICIPAL MOLLERUSSA"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4807&vista=calendar&filtro=5011"
+    },
+    {
+      "competition": "FEM 13 OR",
+      "home": "VICIO PHC SANT CUGAT",
+      "away": "FENIE ENERGIA CERDANYOLA CCH A",
+      "before": {
+        "iso": "2027-01-17",
+        "time": "15:15",
+        "venue": "PAVELLÓ ESPORTIU MUNICIPAL ST CUGAT"
+      },
+      "after": {
+        "iso": "2027-01-17",
+        "time": "17:30",
+        "venue": "PAVELLÓ ESPORTIU MUNICIPAL ST CUGAT"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4804&vista=calendar&filtro=5001"
+    },
+    {
+      "competition": "2ª CATALANA GRUP B",
+      "home": "OXFORD HC SALT",
+      "away": "CHP MCDONALD'S AMPOSTA",
+      "before": {
+        "iso": "2027-01-17",
+        "time": "17:00",
+        "venue": "PAVELLÓ MUNICIPAL D ESPORTS DE SALT"
+      },
+      "after": {
+        "iso": "2027-01-17",
+        "time": "17:45",
+        "venue": "PAVELLÓ MUNICIPAL D ESPORTS DE SALT"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&filtro=4871"
+    },
+    {
+      "competition": "2ª CATALANA FEMENINA GRUP A",
+      "home": "CLUB PATÍ RODA",
+      "away": "CLUB HOQUEI SANTA PERPÈTUA",
+      "before": {
+        "iso": "2027-01-17",
+        "time": "18:45",
+        "venue": "PAVELLÓ MUNICIPAL RODA DE TER"
+      },
+      "after": {
+        "iso": "2027-01-17",
+        "time": "18:15",
+        "venue": "PAVELLÓ MUNICIPAL RODA DE TER"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4780&vista=calendar&filtro=4953"
+    },
+    {
+      "competition": "3ª CATALANA GRUP B",
+      "home": "VICIO PHC SANT CUGAT",
+      "away": "CH JUNEDA A",
+      "before": {
+        "iso": "2027-01-17",
+        "time": "17:45",
+        "venue": "PAVELLÓ ESPORTIU MUNICIPAL ST CUGAT"
+      },
+      "after": {
+        "iso": "2027-01-17",
+        "time": "18:45",
+        "venue": "PAVELLÓ ESPORTIU MUNICIPAL ST CUGAT"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&filtro=4940"
+    },
+    {
+      "competition": "FEM 19",
+      "home": "GENERALI HC PALAU B",
+      "away": "OXFORD HC SALT",
+      "before": {
+        "iso": "2027-01-23",
+        "time": "12:30",
+        "venue": "PAVELLO PALAU PLEGAMANS"
+      },
+      "after": {
+        "iso": "2027-01-23",
+        "time": "10:00",
+        "venue": "PAVELLO PALAU PLEGAMANS"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4792&vista=calendar&filtro=4965"
+    },
+    {
+      "competition": "BCN PREBENJAMI PLATA 4",
+      "home": "VICIO PHC SANT CUGAT D",
+      "away": "RIBES CP B",
+      "before": {
+        "iso": "2027-01-23",
+        "time": "15:00",
+        "venue": "PAVELLÓ ESPORTIU MUNICIPAL ST CUGAT"
+      },
+      "after": {
+        "iso": "2027-01-23",
+        "time": "15:00",
+        "venue": "CEM JAUME TUBAU SANT CUGAT"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4814&vista=calendar&filtro=4968"
+    },
+    {
+      "competition": "2ª CATALANA GRUP B",
+      "home": "GENERALI HC PALAU",
+      "away": "CLUB HOQUEI ARENYS DE MAR",
+      "before": {
+        "iso": "2027-01-24",
+        "time": "18:30",
+        "venue": "PAVELLO PALAU PLEGAMANS"
+      },
+      "after": {
+        "iso": "2027-01-23",
+        "time": "19:45",
+        "venue": "PAVELLO PALAU PLEGAMANS"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=calendar&filtro=4871"
+    },
+    {
+      "competition": "3ª CATALANA GRUP C",
+      "home": "CH CALDES RECAM LÀSER",
+      "away": "CP CONGRÉS A",
+      "before": {
+        "iso": "2027-01-22",
+        "time": "21:55",
+        "venue": "PAVELLÓ MUNICIPAL D HOQUEI TORRE ROJA"
+      },
+      "after": {
+        "iso": "2027-01-23",
+        "time": "20:00",
+        "venue": "PAVELLÓ MUNICIPAL D HOQUEI TORRE ROJA"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&filtro=4941"
+    },
+    {
+      "competition": "BCN BENJAMÍ PLATA 1",
+      "home": "CPI LA SAGRERA D",
+      "away": "CLUB PATI CUBELLES B B",
+      "before": {
+        "iso": "2027-01-24",
+        "time": "10:15",
+        "venue": "COMPLEX ESPORTIU MUNICIPAL ESPRONCEDA"
+      },
+      "after": {
+        "iso": "2027-01-24",
+        "time": "10:00",
+        "venue": "COMPLEX ESPORTIU MUNICIPAL ESPRONCEDA"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4811&vista=calendar&filtro=4951"
+    },
+    {
+      "competition": "BCN PREBENJAMI PLATA 1",
+      "home": "FUTBOL CLUB MARTINENC",
+      "away": "HOQUEI CLARET B",
+      "before": {
+        "iso": "2027-01-24",
+        "time": "11:45",
+        "venue": "PISTA LA CLOTA"
+      },
+      "after": {
+        "iso": "2027-01-24",
+        "time": "11:45",
+        "venue": "CENTRO DEPORTIVO MUNICIPAL DEL GUINARDÓ"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4814&vista=calendar&filtro=4964"
+    },
+    {
+      "competition": "FEM 15 OR",
+      "home": "FUTBOL CLUB MARTINENC",
+      "away": "VICIO PHC SANT CUGAT",
+      "before": {
+        "iso": "2027-01-24",
+        "time": "14:30",
+        "venue": "CENTRO DEPORTIVO MUNICIPAL DEL GUINARDÓ"
+      },
+      "after": {
+        "iso": "2027-01-24",
+        "time": "13:00",
+        "venue": "CENTRO DEPORTIVO MUNICIPAL DEL GUINARDÓ"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4802&vista=calendar&filtro=5010"
+    },
+    {
+      "competition": "FEM 17 PLATA",
+      "home": "FUTBOL CLUB MARTINENC",
+      "away": "CLUB PATI CALAFELL",
+      "before": {
+        "iso": "2027-01-24",
+        "time": "16:00",
+        "venue": "CENTRO DEPORTIVO MUNICIPAL DEL GUINARDÓ"
+      },
+      "after": {
+        "iso": "2027-01-24",
+        "time": "14:15",
+        "venue": "CENTRO DEPORTIVO MUNICIPAL DEL GUINARDÓ"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4794&vista=calendar&filtro=4976"
+    },
+    {
+      "competition": "FEM 11 PLATA",
+      "home": "FUTBOL CLUB MARTINENC",
+      "away": "CLUB HOQUEI VILASSAR",
+      "before": {
+        "iso": "2027-01-24",
+        "time": "11:45",
+        "venue": "PISTA LA CLOTA"
+      },
+      "after": {
+        "iso": "2027-01-24",
+        "time": "15:30",
+        "venue": "CENTRO DEPORTIVO MUNICIPAL DEL GUINARDÓ"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4807&vista=calendar&filtro=5011"
+    },
+    {
+      "competition": "3ª CATALANA GRUP F",
+      "home": "GENERALI HC PALAU",
+      "away": "INNOAESTHETICS HC SANT JUST B",
+      "before": {
+        "iso": "2027-01-24",
+        "time": "18:30",
+        "venue": "PAVELLO PALAU PLEGAMANS"
+      },
+      "after": {
+        "iso": "2027-01-24",
+        "time": "18:45",
+        "venue": "PAVELLO PALAU PLEGAMANS"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&filtro=4944"
+    },
+    {
+      "competition": "3ª CATALANA GRUP B",
+      "home": "VICIO PHC SANT CUGAT",
+      "away": "CLUB PATI TORRELLES A",
+      "before": {
+        "iso": "2027-01-23",
+        "time": "13:55",
+        "venue": "PAVELLÓ ESPORTIU MUNICIPAL ST CUGAT"
+      },
+      "after": {
+        "iso": "2027-01-24",
+        "time": "20:00",
+        "venue": "PAVELLÓ ESPORTIU MUNICIPAL ST CUGAT"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=calendar&filtro=4940"
+    },
+    {
+      "competition": "FEM 11 PLATA",
+      "home": "CE NOIA FREIXENET",
+      "away": "UNIÓ ESPORTIVA D'HORTA",
+      "before": {
+        "iso": "2027-01-31",
+        "time": "11:00",
+        "venue": "CLUB ESPORTIU NOIA"
+      },
+      "after": {
+        "iso": "2027-01-31",
+        "time": "10:00",
+        "venue": "CLUB ESPORTIU NOIA"
+      },
+      "officialCalendar": "https://www.hoqueipatins.fecapa.cat/?liga=4807&vista=calendar&filtro=5011"
+    }
+  ],
+  "scoreChanges": []
+}
