@@ -528,11 +528,14 @@ function embeddedSelectedPlayer(peers){
  return matches.length===1?matches[0].playerId:null;
 }
 function goalRecords(peers){
-  const ranked=rankGroups(peers.filter(m=>m.position==='field'||(!m.position&&Number.isInteger(m.sports?.goals))));
-  ranked.sort((a,b)=>(b.goals??-1)-(a.goals??-1)||byId(a.playerId).name.localeCompare(byId(b.playerId).name,'ca'));
-  let rank=0,last;return ranked.map((x,i)=>{
-   if(x.goals!==last)rank=i+1;last=x.goals;
-   const rate=fieldGoalAverage(x.goals,x.played,[...(x.partialPlayed?['played']:[]),...(x.partialGoals?['goals']:[])]);
+  const ranked=rankGroups(peers.filter(m=>m.position==='field'||(!m.position&&Number.isInteger(m.sports?.goals)))).map(x=>({
+   ...x,rate:fieldGoalAverage(x.goals,x.played,[...(x.partialPlayed?['played']:[]),...(x.partialGoals?['goals']:[])])
+  }));
+  ranked.sort((a,b)=>(b.goals??-1)-(a.goals??-1)||(b.rate.average??-1)-(a.rate.average??-1)||byId(a.playerId).name.localeCompare(byId(b.playerId).name,'ca'));
+  let rank=0,lastGoals,lastAverage;return ranked.map((x,i)=>{
+   const rate=x.rate;
+   if(x.goals!==lastGoals||rate.average!==lastAverage)rank=i+1;
+   lastGoals=x.goals;lastAverage=rate.average;
    const average=rate.average==null?'—':decimal(rate.average)+(rate.averagePartial?'*':'');
    return {playerId:x.playerId,cells:[Number.isInteger(x.goals)?rank:'—',byId(x.playerId).name,x.club,x.goals,x.partialPlayed&&Number.isInteger(x.played)?x.played+'*':x.played,average]};
   });
