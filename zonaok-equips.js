@@ -86,9 +86,9 @@ function star(type,item,after){const b=button('',()=>{let a=read();const i=a.fin
 function modal(title){const d=el('dialog','zok-eq-dialog'),head=el('header','zok-eq-head'),body=el('div','zok-eq-body');head.append(el('strong','',title),button('×',()=>d.close(),'zok-eq-close'));d.append(head,body);document.body.append(d);d.addEventListener('close',()=>d.remove(),{once:true});d.showModal();return {d,body}}
 function phase(r){const c=String(r.competition||r.name||''),n=norm(c),m=n.match(/\bFASE\s*(\d+)\b/);return m?'FASE '+m[1]:/CAMPIONAT|CAMPEONATO|COPA ELIT|PLAY OFF|PLAYOFF|FINAL/.test(n)?'COMPETICIONS FINALS':/PREFERENT|COPA CATALANA|GRUPS RANQUING/.test(n)?'NOVA FASE':'LLIGA / FASE REGULAR'}
 const rosterCache=new Map();
-async function rosterFor(t){
+async function rosterFor(t, onlyLeague=''){
  const f=t.federation;let p=rosterCache.get(f);if(!p){p=(async()=>{const r=await fetch(f==='WS'?'ws/jugadors-parcial.json':f==='HE'?'esp/plantilles.json':'imports/jugadors-master.json.gz',{cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status);if(f==='HE'||f==='WS')return r.json();if(!window.DecompressionStream)throw Error('Descompressió no disponible');return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).json()})();rosterCache.set(f,p);p.catch(()=>rosterCache.delete(f))}
- const data=await p,leagues=new Map();for(const {group,row} of t.groups){const id=String(group.leagueId||group.id).replace(/^WS:/,'').split(':')[0];if(!leagues.has(id))leagues.set(id,new Set());if(row.teamId)leagues.get(id).add(String(row.teamId))}
+ const data=await p,leagues=new Map();for(const {group,row} of t.groups){const id=String(group.leagueId||group.id).replace(/^WS:/,'').split(':')[0];if(onlyLeague&&id!==onlyLeague)continue;if(!leagues.has(id))leagues.set(id,new Set());if(row.teamId)leagues.get(id).add(String(row.teamId))}
  const exact=(lid,tid,name)=>leagues.has(String(lid))&&(leagues.get(String(lid)).size?leagues.get(String(lid)).has(String(tid)):norm(name)===norm(t.name));
  const players=new Map(),fields=['played','goals','yellowCards','blueCards','redCards'];const add=(id,name,position,stats,group)=>{if(!id||!name)return;id=String(id);if(!players.has(id))players.set(id,{id,name,position,groups:new Map(),acts:new Map(),numbers:new Set()});const p=players.get(id);if(position&&!p.position)p.position=position;if(group&&!p.groups.has(group))p.groups.set(group,stats||{})};
  if(f==='WS'){
@@ -108,12 +108,13 @@ async function rosterFor(t){
  for(const p of players.values()){p.stats={};p.partial=f==='WS'&&p.groups.size===0;const gs=[...p.groups.values()],acts=[...p.acts.values()];for(const k of fields){const vals=gs.map(s=>s[k]);if(gs.length&&vals.every(Number.isInteger)){p.stats[k]=vals.reduce((a,b)=>a+b,0);continue}if(k==='played'){const played=acts.filter(a=>a.participation==='played');if(played.length){p.stats[k]=played.length;p.partial=true}}else{const known=acts.map(a=>a.stats?.[k]).filter(Number.isInteger);if(known.length){p.stats[k]=known.reduce((a,b)=>a+b,0);p.partial=true}}}p.dorsal=p.numbers.size===1?[...p.numbers][0]:'—'}
  return [...players.values()].sort((a,b)=>(a.position==='goalkeeper'?0:1)-(b.position==='goalkeeper'?0:1)||a.name.localeCompare(b.name,'ca'));
 }
-window.ZonaOKFriendlyRoster=async t=>{
+window.ZonaOKFriendlyRoster=async (t,{exactLeague=false}={})=>{
  if(!t?.name||!t?.category||!['HC','HE','WS'].includes(t.scope))return [];
  if(!cache)await load();
  const team=teams.get(teamKey(t.name,t.category,t.scope));
  if(!team||!team.groups.length)return [];
- return (await rosterFor(team)).map(p=>({name:p.name,playerId:p.id,goalkeeper:p.position==='goalkeeper'}));
+ const league=String(t.leagueId||'').replace(/^(HC|HE|WS):/,'').split(':')[0];
+ return (await rosterFor(team,exactLeague?league:'')).map(p=>({name:p.name,playerId:p.id,goalkeeper:p.position==='goalkeeper'}));
 };
 function exactLinkedTeam(row,side,label){
  const raw=String(row?.[side]||'').trim();

@@ -147,7 +147,7 @@ function openPersonal(row,shared=null){
  const key=personalKey(row),current=latestOfficial.get(key)||row;
  if(!localOpen(current)||typeof window.ZonaOKOfficialIncidentEditor!=='function')return;
  const [homeScore,awayScore]=officialNumbers(current);
- const sides=k=>({scope:'HC',name:current[k],category:current.competition,leagueId:identity(current.leagueId||current.league),teamId:String(current[k+'TeamId']||'')});
+ const sides=k=>({scope:'HC',name:current[k],category:current.competition,leagueId:fixtureIdentity(current)?.leagueId||identity(current.leagueId||current.league),teamId:String(current[k+'TeamId']||'')});
  void window.ZonaOKOfficialIncidentEditor({id:key,visibility:'official',date:String(current.iso).slice(0,10),time:String(current.time).slice(0,5),category:current.competition,
   home:sides('home'),away:sides('away'),homeScore,awayScore},shared?makeSharedNotes(current,shared):makeOfficialNotes(current));
 }
@@ -214,7 +214,10 @@ function getEditor(){
 }
 function makeSharedNotes(row,match){
  const id=match.id,editor=getEditor(),ownershipKey=root+'.'+id,priv=makeOfficialNotes(row);
- let snapshot=null,own=new Set(),pending=new WeakMap(),removals=new Map();
+ let snapshot=null,own=new Set(),pending=new WeakMap(),removals=new Map(),localCredits={};
+ const creditKey=ownershipKey+'.private-players';
+ try{const saved=JSON.parse(localStorage.getItem(creditKey)||'{}');if(saved&&typeof saved==='object'&&!Array.isArray(saved))localCredits=saved;}catch(_){}
+ const saveCredits=()=>{try{localStorage.setItem(creditKey,JSON.stringify(localCredits));}catch(_){}};
  try{const saved=JSON.parse(localStorage.getItem(ownershipKey)||'[]');if(Array.isArray(saved))own=new Set(saved.filter(x=>typeof x==='string'&&uuid.test(x)));}catch(_){}
  const keep=()=>{try{localStorage.setItem(ownershipKey,JSON.stringify([...own]));}catch(_){}};
  const open=()=>!!editor&&!!snapshot?.writable&&priv.open()&&getShared(latestOfficial.get(personalKey(row))||row)?.id===id;
@@ -227,7 +230,7 @@ function makeSharedNotes(row,match){
  async function send(intent){
   if(!open())throw Error('Ja no es poden desar incidències en aquest partit.');
   const result=validate(await call(id,intent,editor));
-  if(intent.op==='add')own.add(intent.requestId);else own.delete(intent.eventId);
+  if(intent.op==='add')own.add(intent.requestId);else{own.delete(intent.eventId);delete localCredits[intent.eventId];saveCredits();}
   keep();return result;
  }
  return {isShared:true,open,score:priv.score,canRemove:event=>!event.sharedId||own.has(event.sharedId),
@@ -240,7 +243,7 @@ function makeSharedNotes(row,match){
     seen.add(e.id);
     const minute=Number.isInteger(e.minute)&&e.minute>=0&&e.minute<=120?e.minute:null;
     if(phases.includes(e.kind))events.push({team:null,kind:e.kind==='end'?'final':e.kind,minute:minute??0,at:0,sharedId:e.id,displayMinute:minute});
-    else if(['home','away'].includes(e.side))events.push({team:e.side,kind:e.kind,minute,player:ow(feed.rosters?.[e.side],e.playerId)?String(feed.rosters[e.side][e.playerId]):'',sharedId:e.id});
+    else if(['home','away'].includes(e.side))events.push({team:e.side,kind:e.kind,minute,player:ow(feed.rosters?.[e.side],e.playerId)?String(feed.rosters[e.side][e.playerId]):String(localCredits[e.id]||'').slice(0,80),sharedId:e.id});
    }
    return {events,revision:feed.revision};
   },
@@ -259,7 +262,9 @@ function makeSharedNotes(row,match){
     if(!phase&&!canPublish(event))throw Error('Aquesta incidència no es pot compartir.');
     if(!pending.has(event))pending.set(event,crypto.randomUUID());
     const names=Object.entries(snapshot?.rosters?.[event.team]||{}).filter(([,name])=>name===event.player);
-    await send({op:'add',requestId:pending.get(event),kind,side:phase?null:event.team,minute:event.minute,playerId:!phase&&names.length===1?names[0][0]:null});
+    const requestId=pending.get(event),playerId=!phase&&names.length===1?names[0][0]:null;
+    await send({op:'add',requestId,kind,side:phase?null:event.team,minute:event.minute,playerId});
+    if(!phase&&!playerId&&event.player){localCredits[requestId]=event.player.slice(0,80);saveCredits();}
    }
   },
   privateCount:()=>privateNotes().length,
