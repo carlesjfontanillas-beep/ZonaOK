@@ -679,7 +679,14 @@ function drawTraining(r,home=false){
   const short=make('span','zok-training-day',shortDay.format(day)),full=make('span','zok-training-day-long',longDate.format(day)),clock=make('strong','zok-training-clock',r.allDay?hour:r.time);
   time.classList.add('zok-training-when');time.dateTime=r.allDay?r.date:r.date+'T'+r.time;time.title=longDate.format(day)+' · '+hour;time.replaceChildren(short,full,clock);root.ZonaOKHomeEntryDate?.(time,r.date);
   const duration=homeDuration(r.durationMinutes);if(duration)time.append(duration);
-  top.append(badge,scope);
+  top.append(badge);
+  if(r.category){
+   card.classList.add('zok-training-has-category');
+   const category=make('span','pill zok-training-category-pill',r.category);
+   category.setAttribute('aria-label','Entrenament · '+r.category);
+   top.append(category);
+  }
+  top.append(scope);
  }else top.append(badge,time,scope);
  const edit=button('⋯','zok-training-edit');edit.setAttribute('aria-label','Opcions de l’entrenament: '+trainingLabel(r.type));edit.title='Opcions de l’entrenament';edit.onclick=()=>void eventMenu('training',r);
  top.append(edit);
@@ -688,7 +695,7 @@ function drawTraining(r,home=false){
   const icon=make('span','zok-training-drill');icon.setAttribute('aria-hidden','true');
   icon.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 3-10h2l3 10m-9 0h10l2 4H3l2-4zm1-3h7m5 7h3m-2-2v4"/></svg>';info.append(icon);
  }
- info.append(make('strong','',trainingLabel(r.type)));if(r.category)info.append(make('span','',r.category));
+ info.append(make('strong','',trainingLabel(r.type)));if(r.category)info.append(make('span','zok-training-category-text',r.category));
  row.append(info);
  if(r.durationMinutes&&!home){
   const duration=durationLabel(r.durationMinutes).replace(' h','h');
