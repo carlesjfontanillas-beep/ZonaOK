@@ -419,7 +419,20 @@ def runs(workflow):
     return api(f"actions/workflows/{workflow}/runs?branch=main&per_page=30")["workflow_runs"]
 
 
+# Pausa operativa: no demanis execucions de fluxos HC desactivats a Actions.
+# Retira només l'entrada corresponent quan es decideixi reactivar el flux.
+PAUSED_HC_DISPATCHES = frozenset({
+    "zonaok-hc-import-live.yml",
+    "zonaok-hc-agenda-recovery.yml",
+    "zonaok-hc-data.yml",
+    "zonaok-nocturn-hc-agenda.yml",
+})
+
+
 def dispatch(workflow, inputs=None):
+    if workflow in PAUSED_HC_DISPATCHES:
+        print(f"{workflow}: en pausa; no es demana cap execució", flush=True)
+        return False
     command = ["gh", "workflow", "run", workflow, "--repo", os.environ["GITHUB_REPOSITORY"], "--ref", "main"]
     for field, value in (inputs or {}).items():
         command.extend(["-f", f"{field}={value}"])
@@ -462,8 +475,7 @@ def recover_hc_agenda(now):
             if run.get("event") == "workflow_dispatch" and at and now - at < timedelta(minutes=45):
                 print(f"{workflow}: petició d’agenda recent; no es duplica", flush=True)
                 return False
-    dispatch(recovery)
-    return True
+    return dispatch(recovery) is not False
 
 
 def launch(name, *, followup=False):

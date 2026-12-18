@@ -191,7 +191,7 @@ jobs:
           artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Actualitzar només les classificacions dels finals publicats
-        if: steps.deployment.outcome == 'success' && steps.gate.outputs.previous != ''
+        if: vars.ZONAOK_RESUME_PAGES_CLASSIFICATIONS == 'true' && steps.deployment.outcome == 'success' && steps.gate.outputs.previous != ''
         env:
           GH_TOKEN: ${{ github.token }}
           PREVIOUS: ${{ steps.gate.outputs.previous }}
