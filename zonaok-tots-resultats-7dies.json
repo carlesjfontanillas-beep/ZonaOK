@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-all-v1",
   "season": "2026/2027",
-  "publishedAt": "2026-12-17T22:47:21.176Z",
+  "publishedAt": "2026-12-18T19:16:00.000Z",
   "source": "FECAPA-PLAYWRIGHT",
   "kind": "resultats-7dies",
   "agendaCount": 12250,
@@ -18801,6 +18801,37 @@
       "finalDetectedAt": "2026-12-17T22:47:21.176Z",
       "actaState": "available",
       "actaCheckedAt": "2026-12-17T22:47:21.176Z"
+    },
+    {
+      "iso": "2026-12-18",
+      "time": "19:00",
+      "competition": "ALEVÍ PLATA 6",
+      "home": "FARNERS B",
+      "away": "CH FIGUERES B",
+      "homeScore": 10,
+      "awayScore": 4,
+      "venue": "POLIESPORTIU MUNICIPAL LA NORIA",
+      "homeLogo": "",
+      "awayLogo": "",
+      "leagueId": "4883",
+      "matchId": "149311",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4883&vista=calendar&partido=149311",
+      "status": "FINAL",
+      "lastAgendaAt": "2026-12-11T08:25:10Z",
+      "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
+      "agendaScheduleChange": {
+        "previousIso": "2026-12-12",
+        "previousTime": "18:45",
+        "capturedAt": "2026-12-11T08:25:10Z",
+        "proof": "unique-season-pair"
+      },
+      "round": "JORNADA 11",
+      "scoreUpdatedAt": "2026-12-18T19:16:00.000Z",
+      "scoreSource": "FECAPA:acta_oficial",
+      "directeUpdatedAt": "",
+      "finalDetectedAt": "2026-12-18T19:16:00.000Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-18T19:16:00.000Z"
     }
   ]
 }
