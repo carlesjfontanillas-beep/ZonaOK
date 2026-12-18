@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#061d33">
-  <meta name="zonaok-app-shell" content="20261218-home-pages2">
+  <meta name="zonaok-app-shell" content="20261218-home-pages4visor1">
   <style>html{background:#061d33}</style>
   <script defer src="zonaok-app-resume.js?v=20261218-represa1"></script>
   
@@ -634,7 +634,7 @@ body main.app #home-cards[data-visors="8"]>.zok-home-official .teams>.side{displ
 </style>
 
 <style id="zok-home-viewport-pages">
-/* Only the 1/2/8 layouts use an independent, vertically snapped viewport. */
+/* All visor layouts use an independent, vertically snapped viewport. */
 html:has(body.zok-home-paging-active),body.zok-home-paging-active{overflow:hidden!important;overscroll-behavior-y:none}
 body.zok-home-paging-active main.app{padding-bottom:0!important}
 body.zok-home-paging-active main.app #home-cards.zok-home-paged{
@@ -658,6 +658,37 @@ body.zok-home-paging-active #zok-home-page-nav:not([hidden]){display:flex;align-
 #zok-home-page-nav button:disabled{opacity:.3;cursor:default}
 #zok-home-page-nav svg{width:17px;height:17px}
 #zok-home-page-number{font-variant-numeric:tabular-nums;font-size:11px;font-weight:700;min-width:38px;text-align:center}
+
+/* Four matches remain in the familiar one-column format, with smaller spacing only when necessary. */
+body main.app #home-cards.zok-home-paged[data-visors="4"]>.zok-home-official{
+ display:flex!important;flex-direction:column!important;justify-content:space-between!important;padding:5px 8px!important;gap:0!important;
+}
+body main.app #home-cards.zok-home-paged[data-visors="4"]>.zok-home-official .teams{
+ flex:1 1 0%!important;min-height:0!important;align-items:center!important;margin:1px 0!important;
+}
+body main.app #home-cards.zok-home-paged[data-visors="4"]>.zok-home-official :is(.match-top,.match-date,.venue,.match-actions){flex:none!important}
+body main.app #home-cards.zok-home-paged[data-visors="4"]>.zok-home-official .side strong{
+ display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+body main.app #home-cards.zok-home-paged[data-visors="4"]>.zok-home-official.zok-visor-tight{padding:3px 6px!important}
+body main.app #home-cards.zok-home-paged[data-visors="4"]>.zok-home-official.zok-visor-tight .match-top{min-height:0!important;gap:3px!important;margin:0!important}
+body main.app #home-cards.zok-home-paged[data-visors="4"]>.zok-home-official.zok-visor-tight .match-top .pill{font-size:9px!important;padding:3px 5px!important}
+body main.app #home-cards.zok-home-paged[data-visors="4"]>.zok-home-official.zok-visor-tight .match-date :is(strong,small){font-size:12px!important;line-height:1!important}
+body main.app #home-cards.zok-home-paged[data-visors="4"]>.zok-home-official.zok-visor-tight .teams{grid-template-columns:minmax(0,1fr) clamp(55px,17vw,74px) minmax(0,1fr)!important;gap:3px!important}
+body main.app #home-cards.zok-home-paged[data-visors="4"]>.zok-home-official.zok-visor-tight .side strong{font-size:10px!important;line-height:1.04!important}
+body main.app #home-cards.zok-home-paged[data-visors="4"]>.zok-home-official.zok-visor-tight .score{font-size:clamp(20px,5.8vw,25px)!important}
+body main.app #home-cards.zok-home-paged[data-visors="4"]>.zok-home-official.zok-visor-tight .score-note{font-size:8px!important}
+body main.app #home-cards.zok-home-paged[data-visors="4"]>.zok-home-official.zok-visor-tight .crest{width:24px!important;height:24px!important;min-width:24px!important;max-width:24px!important;flex:0 0 24px!important}
+body main.app #home-cards.zok-home-paged[data-visors="4"]>.zok-home-official.zok-visor-tight .crest img{width:100%!important;height:100%!important;object-fit:contain!important}
+body main.app #home-cards.zok-home-paged[data-visors="4"]>.zok-home-official.zok-visor-tight .venue{padding:1px 0 0!important;margin:0!important;min-height:0!important}
+body main.app #home-cards.zok-home-paged[data-visors="4"]>.zok-home-official.zok-visor-tight .venue strong{font-size:9px!important;line-height:1.05!important}
+body main.app #home-cards.zok-home-paged[data-visors="4"]>.zok-home-official.zok-visor-tight .match-actions>*{min-height:17px!important;height:17px!important;padding:1px 4px!important;font-size:9px!important;line-height:1!important}
+body main.app #home-cards.zok-home-paged[data-visors="4"]>.zok-home-official.zok-visor-ultra .venue{display:none!important}
+body main.app #home-cards.zok-home-paged[data-visors="4"]>.zok-home-official.zok-visor-tight .zok-friendly-stats-summary{display:none!important}
+body main.app #home-cards.zok-home-paged[data-visors="4"]>.zok-training-card{display:flex!important;flex-direction:column!important;justify-content:space-between!important;gap:2px!important}
+body main.app #home-cards.zok-home-paged[data-visors="4"]>.zok-training-card.zok-visor-tight{padding:4px 7px!important}
+body main.app #home-cards.zok-home-paged[data-visors="4"]>.zok-training-card.zok-visor-tight .zok-training-main{min-height:0!important;overflow:hidden}
+body main.app #home-cards.zok-home-paged[data-visors="4"]>.zok-training-card.zok-visor-ultra .zok-training-venue{display:none!important}
 /* Large/medium cards: stack crests above the names, no overlapping names or cropped crests. */
 body main.app #home-cards.zok-home-paged:is([data-visors="1"],[data-visors="2"])>.zok-home-official{
  display:flex!important;flex-direction:column!important;justify-content:space-between!important;gap:4px!important;
@@ -2806,7 +2837,7 @@ function zonaokVisorSchedule(){
 function zonaokVisorLayout(){
  const box=document.getElementById('home-cards'),nav=document.querySelector('.zok-bottom-nav'),mode=Number(box.dataset.visors);
  const cards=Array.from(box.children).filter(el=>el.hasAttribute('data-zok-agenda-time'));
- const enabled=document.body.classList.contains('zok-ui-home')&&[1,2,8].includes(mode)&&cards.length>0&&!!nav;
+ const enabled=document.body.classList.contains('zok-ui-home')&&[1,2,4,8].includes(mode)&&cards.length>0&&!!nav;
  const scope=mode+'|'+chosenWeek().start+'|'+(window.ZonaOKFederacions?.mode||'all');
  if(scope!==zokVisorScope){zokVisorScope=scope;zokVisorPage=0}
  if(!enabled){
@@ -2820,7 +2851,7 @@ function zonaokVisorLayout(){
  const bottom=Math.min(vh,nav.getBoundingClientRect().top);
  const height=Math.floor(bottom-top-(pages>1?36:4));
  // Tiny landscape windows must still allow the document to scroll instead of trapping inaccessible cards.
- if(height<Math.max(145,mode===8?4*78:mode===2?2*85:145)&&height<Math.min(300,Math.ceil(cards.length/cols)*86)){
+ if(height<Math.max(145,mode===8?4*78:mode===4?4*82:mode===2?2*85:145)&&height<Math.min(300,Math.ceil(cards.length/cols)*86)){
   document.body.classList.remove('zok-home-paging-active');box.classList.remove('zok-home-paged');
   zokVisorPages=0;zokVisorHeight=0;zonaokVisorPageControls();return;
  }
@@ -2834,7 +2865,8 @@ function zonaokVisorLayout(){
   for(let i=0;i<n;i++){
    const card=cards[first+i];
    card.toggleAttribute('data-zok-page-start',i===0);
-   card.classList.toggle('zok-visor-tight',rowH<(mode===8?133:185));
+   card.classList.toggle('zok-visor-tight',rowH<(mode===8?133:mode===4?125:185));
+   card.classList.toggle('zok-visor-ultra',mode===4&&rowH<108);
    card.classList.toggle('zok-visor-roomy',mode===8&&rowH>=185);
    card.classList.toggle('zok-visor-last-wide',mode===8&&n%2===1&&i===n-1);
    const crest=mode===8?Math.max(17,Math.min(48,rowH*(rowH<133?.19:.25))):Math.max(26,Math.min(mode===1?116:65,rowH*(mode===1?.26:.27)));
