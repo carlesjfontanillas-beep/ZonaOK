@@ -33,7 +33,7 @@ function nearKickoff(row,now=Date.now()){
   const midnightSafe=t=>madrile.format(new Date(t));
   return kickoff>=midnightSafe(now-3*3600e3)&&kickoff<=midnightSafe(now+2*60e3);
 }
-let listings=new Map(),loadedAt=0,inflight=null,dialog;
+let listings=new Map(),loadedAt=0,inflight=null;
 const mounted=new WeakMap(), latestOfficial=new Map(), personalPrefix='zonaok.official-notes.v1:';
 const scores=new Map(),scorePoll=new Map();let scoreInflight=0;
 function eligible(row){return !!row&&(row.federation||'HC')==='HC'&&!row.friendly&&!row.isFriendly&&!/NACIONAL CATALANA/.test(norm(row.competition));}
@@ -125,7 +125,7 @@ function openReader(row){
 }
 function openPreferred(row){
  if(!localOpen(row))return;
- const shared=getShared(row);if(shared)open(row,shared.id);else openPersonal(row);
+ openPersonal(row,getShared(row));
 }
 function makeOfficialNotes(row){
  const key=personalKey(row),storageKey=personalPrefix+key;
@@ -137,21 +137,19 @@ function makeOfficialNotes(row){
   return {events:x?.events||[],revision:raw};
  }
  return {load,open:()=>localOpen(current()),score:()=>officialNumbers(current()),
-  shared:()=>{const r=current(),m=getShared(r);if(m&&localOpen(r))open(r,m.id);},
-  hasShared:()=>!!getShared(current()),
   save(events,expected){
    if(!localOpen(current()))throw Error('El partit ja no està en joc. No s’ha modificat cap dada de FECAPA.');
    if(load().revision!==expected)throw Error('S’han desat altres anotacions. Reobre l’editor abans de desar.');
    if(events.length)localStorage.setItem(storageKey,JSON.stringify({events,updatedAt:Date.now()}));else localStorage.removeItem(storageKey);
   }};
 }
-function openPersonal(row){
+function openPersonal(row,shared=null){
  const key=personalKey(row),current=latestOfficial.get(key)||row;
  if(!localOpen(current)||typeof window.ZonaOKOfficialIncidentEditor!=='function')return;
  const [homeScore,awayScore]=officialNumbers(current);
  const sides=k=>({scope:'HC',name:current[k],category:current.competition,leagueId:identity(current.leagueId||current.league),teamId:String(current[k+'TeamId']||'')});
- void window.ZonaOKOfficialIncidentEditor({id:key,visibility:'official',date:current.iso,time:current.time,category:current.competition,
-  home:sides('home'),away:sides('away'),homeScore,awayScore},makeOfficialNotes(current));
+ void window.ZonaOKOfficialIncidentEditor({id:key,visibility:'official',date:String(current.iso).slice(0,10),time:String(current.time).slice(0,5),category:current.competition,
+  home:sides('home'),away:sides('away'),homeScore,awayScore},shared?makeSharedNotes(current,shared):makeOfficialNotes(current));
 }
 function updateButtons(){
  for(const n of document.querySelectorAll('.zok-community-trigger,.zok-community-edit')){
@@ -159,7 +157,7 @@ function updateButtons(){
   const local=key&&localOpen(current)&&typeof window.ZonaOKOfficialIncidentEditor==='function';
   const shared=current&&localOpen(current)&&getShared(current);
   const edit=n.classList.contains('zok-community-edit');
-  n.hidden=!current||!(edit?(local||shared):(localOpen(current)&&window.ZonaOKActaFitxa?.open));
+  n.hidden=!current||!(edit?local:(localOpen(current)&&window.ZonaOKActaFitxa?.open));
   n.title=edit?(shared?'Edita les incidències dels usuaris':'Edita les notes privades del partit'):'Consulta l’acta i les incidències del partit';
   n.setAttribute('aria-label',n.title);
   if(!edit&&shared&&officialNumbers(current)[0]===null)pollScore(shared);
@@ -203,7 +201,7 @@ function attach(container,row){
 }
 function style(){
  if(document.getElementById('zok-community-style'))return;
- const s=make('style');s.id='zok-community-style';s.textContent='.zok-community-trigger[hidden]{display:none!important}.zok-community-trigger:not([hidden]){background:#08743a!important;color:#fff!important;border-color:#08743a!important;font-weight:850}.zok-community-dialog .user-notes{color:#ffdc91;font-weight:750}.zok-community-dialog .zok-community-official{color:#c3d9e8}.zok-community-dialog{width:min(94vw,560px);max-height:88dvh;overflow:auto;background:#102842;color:#fff;border:1px solid #395e7b;border-radius:16px;padding:14px}.zok-community-dialog::backdrop{background:#021020ba}.zok-community-dialog h2{color:#fbc252;margin:4px 0}.zok-community-dialog button,.zok-community-dialog select,.zok-community-dialog input{min-height:44px;font:inherit;border:1px solid #5e87a1;border-radius:8px;color:#fff;background:#1f4865;padding:6px;max-width:100%}.zok-community-dialog button[aria-pressed=true]{background:#8ad6f8;color:#11243c}.zok-community-dialog button:disabled{opacity:.55}.zok-community-dialog .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:6px 0}.zok-community-dialog .row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.zok-community-dialog [role=status]{min-height:1.6em}.zok-community-dialog li{margin:4px 0}.zok-community-dialog li button{margin-left:8px}';
+ const s=make('style');s.id='zok-community-style';s.textContent='.zok-community-trigger[hidden]{display:none!important}.zok-community-trigger:not([hidden]){background:#08743a!important;color:#fff!important;border-color:#08743a!important;font-weight:850}';
  document.head.append(s);
 }
 function getEditor(){
@@ -214,104 +212,70 @@ function getEditor(){
   return id;
  }catch(_){return '';}
 }
-function open(row,id){
- const m=listings.get(id);if(!m||Date.now()>=m.close)return;
- style();if(dialog?.open)dialog.close();
- const d=make('dialog','', 'zok-community-dialog');dialog=d;d.setAttribute('aria-label','Edita les incidències comunitàries');
- const messages=make('p','Carregant les incidències…');messages.setAttribute('role','status');
- const info=make('p','Anotacions dels usuaris · No són dades oficials de FECAPA.','user-notes');
- const official=make('p','Marcador oficial FECAPA · —','zok-community-official'),score=make('h3','—'),teamBar=make('div','','row'),form=make('div','','row'),tiles=make('div','','tiles');
- const minute=make('input');minute.type='number';minute.min='0';minute.max='120';minute.placeholder='Minut';minute.setAttribute('aria-label','Minut opcional');
- const person=make('select');person.setAttribute('aria-label','Jugador opcional');
- const history=make('ol');history.setAttribute('aria-label','Incidències anotades pels usuaris');
- const editor=getEditor(),ownershipKey=root+'.'+id;
- let own=new Set();try{const saved=JSON.parse(localStorage.getItem(ownershipKey)||'[]');if(Array.isArray(saved))own=new Set(saved.filter(x=>typeof x==='string'&&uuid.test(x)));}catch(_){}
- const saveOwn=()=>{try{localStorage.setItem(ownershipKey,JSON.stringify([...own]));}catch(_){}};
- let snapshot=null,side='',busy=false,reading=false;const team={};
- const current=()=>latestOfficial.get(personalKey(row))||row;
- const privateNotes=()=>{try{return makeOfficialNotes(current()).load().events.filter(e=>['goal','foul','direct','penalty','blue','red'].includes(e?.kind)&&['home','away'].includes(e.team)&& (e.minute==null||Number.isInteger(e.minute)&&e.minute>=0&&e.minute<=120));}catch(_){return [];}};
- const privateButton=button('Notes privades',()=>{d.close();openPersonal(current());});
- const shareNotes=button('Comparteix notes privades',()=>void publishPrivate());shareNotes.disabled=true;
- async function noteId(e,i){
-  const hex=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify([editor,id,i,e.kind,e.team,e.minute??null]))))].slice(0,16).map(n=>n.toString(16).padStart(2,'0')).join('');
-  return hex.slice(0,8)+'-'+hex.slice(8,12)+'-4'+hex.slice(13,16)+'-a'+hex.slice(17,20)+'-'+hex.slice(20,32);
+function makeSharedNotes(row,match){
+ const id=match.id,editor=getEditor(),ownershipKey=root+'.'+id,priv=makeOfficialNotes(row);
+ let snapshot=null,own=new Set(),pending=new WeakMap(),removals=new Map();
+ try{const saved=JSON.parse(localStorage.getItem(ownershipKey)||'[]');if(Array.isArray(saved))own=new Set(saved.filter(x=>typeof x==='string'&&uuid.test(x)));}catch(_){}
+ const keep=()=>{try{localStorage.setItem(ownershipKey,JSON.stringify([...own]));}catch(_){}};
+ const open=()=>!!editor&&!!snapshot?.writable&&priv.open()&&getShared(latestOfficial.get(personalKey(row))||row)?.id===id;
+ function validate(feed){
+  if(feed?.source!=='community'||feed.matchId!==id||!Number.isInteger(feed.revision)||!Array.isArray(feed.events))throw Error('No s’han pogut llegir les incidències compartides.');
+  acceptScore(id,feed);snapshot=feed;return feed;
  }
- async function publishPrivate(){
-  const notes=privateNotes().slice(0,40);
-  if(busy||!snapshot?.writable||!editor||!notes.length||!localOpen(current()))return;
-  if(!confirm('Compartir '+notes.length+' anotacions d’aquest partit amb els usuaris de ZonaOK? No es copiaran noms ni fases.'))return;
-  busy=true;shareNotes.disabled=true;messages.textContent='Compartint…';let sent=0;
-  try{
-   for(let i=0;i<notes.length;i++){
-    if(!d.open||!localOpen(current())||!snapshot?.writable)break;
-    const e=notes[i],requestId=await noteId(e,i);
-    if(snapshot.events.some(x=>x.id===requestId))continue;
-    const data=await call(id,{op:'add',requestId,kind:e.kind,side:e.team,minute:e.minute??null,playerId:null},editor);
-    own.add(requestId);saveOwn();sent++;if(d.open)draw(data);
+ const canPublish=e=>['goal','foul','direct','penalty','blue','red'].includes(e?.kind)&&['home','away'].includes(e.team)&& (e.minute==null||Number.isInteger(e.minute)&&e.minute>=0&&e.minute<=120);
+ const privateNotes=()=>{try{return priv.load().events.filter(canPublish).slice(0,40);}catch(_){return [];}};
+ async function send(intent){
+  if(!open())throw Error('Ja no es poden desar incidències en aquest partit.');
+  const result=validate(await call(id,intent,editor));
+  if(intent.op==='add')own.add(intent.requestId);else own.delete(intent.eventId);
+  keep();return result;
+ }
+ return {isShared:true,open,score:priv.score,canRemove:event=>!event.sharedId||own.has(event.sharedId),
+  roster:side=>Object.values(snapshot?.rosters?.[side]||{}).map(name=>({name})),
+  async load(){
+   const feed=validate(await call(id)),seen=new Set();
+   const events=[];
+   for(const e of feed.events){
+    if(!e||!uuid.test(e.id)||seen.has(e.id)||!ow(labels,e.kind))continue;
+    seen.add(e.id);
+    const minute=Number.isInteger(e.minute)&&e.minute>=0&&e.minute<=120?e.minute:null;
+    if(phases.includes(e.kind))events.push({team:null,kind:e.kind==='end'?'final':e.kind,minute:minute??0,at:0,sharedId:e.id,displayMinute:minute});
+    else if(['home','away'].includes(e.side))events.push({team:e.side,kind:e.kind,minute,player:ow(feed.rosters?.[e.side],e.playerId)?String(feed.rosters[e.side][e.playerId]):'',sharedId:e.id});
    }
-   if(d.open)messages.textContent=sent?sent+' anotacions compartides.':'No hi ha anotacions noves per compartir.';
-  }catch(_){if(d.open)messages.textContent=sent+' anotacions compartides. Torna-ho a provar per continuar sense duplicar-les.';}
-  finally{busy=false;if(d.open)shareNotes.disabled=!snapshot?.writable||!privateNotes().length;}
- }
- const teamLabel=x=>x==='home'?m.home:m.away;
- for(const x of ['home','away']){
-  team[x]=button(teamLabel(x),()=>{side=x;for(const k of Object.keys(team))team[k].setAttribute('aria-pressed',String(k===x));drawRoster(true);});
-  team[x].setAttribute('aria-pressed','false');teamBar.append(team[x]);
- }
- function drawRoster(reset){
-  const was=reset?'':person.value;
-  person.replaceChildren(new Option('Sense jugador',''));
-  for(const [id,label] of Object.entries(snapshot?.rosters?.[side]||{}))person.add(new Option(String(label),id));
-  person.value=was;if(person.selectedIndex<0)person.selectedIndex=0;
- }
- function draw(feed){
-  if(!d.open||feed.source!=='community'||feed.matchId!==id||!Array.isArray(feed.events)||!Number.isInteger(feed.revision))throw Error('wrong');
-  if(snapshot&&feed.revision<snapshot.revision)return;
-  snapshot={...feed,events:feed.events.filter(e=>e&&ow(labels,e.kind)&&uuid.test(e.id))};
-  acceptScore(id,feed);shareNotes.disabled=busy||!feed.writable||!editor||!privateNotes().length;
-  const eventList=snapshot.events;
-  const phase=eventList.findLast(e=>phases.includes(e.kind))?.kind;
-  const tally=x=>eventList.filter(e=>e.kind==='goal'&&e.side===x).length;
-  const officialMatch=latestOfficial.get(personalKey(row))||row,[homeScore,awayScore]=officialNumbers(officialMatch);
-  official.textContent='Marcador oficial FECAPA · '+(homeScore===null?'—':homeScore+' – '+awayScore);
-  const hasGoals=tally('home')+tally('away')>0;
-  score.textContent='Marcador provisional · '+(phase?labels[phase]+' · ':'')+(phase||hasGoals?tally('home')+' – '+tally('away'):'—');
-  drawRoster(false);
-  for(const b of tiles.children)b.disabled=!feed.writable||!editor;
-  history.replaceChildren(...eventList.toReversed().map(e=>{
-   const player=e.side&&ow(feed.rosters?.[e.side],e.playerId)?feed.rosters[e.side][e.playerId]:'';
-   const li=make('li',[Number.isInteger(e.minute)?e.minute+'′':'',labels[e.kind],e.side?teamLabel(e.side):'',player].filter(Boolean).join(' · '));
-   if(feed.writable&&own.has(e.id))li.append(button('Elimina',()=>{if(confirm('Vols eliminar aquesta incidència?'))void change({op:'remove',eventId:e.id,requestId:crypto.randomUUID()});}));
-   return li;
-  }));
- }
- async function refresh(){
-  if(!d.open||busy||reading)return;reading=true;
-  try{const first=!snapshot;const data=await call(id);if(!d.open)return;draw(data);if(first)messages.textContent=data.writable?'':'El partit és només de lectura.';}
-  catch(_){if(d.open)messages.textContent='No s’han pogut actualitzar les incidències.';}
-  finally{reading=false;}
- }
- async function change(intent){
-  if(busy||!snapshot?.writable||!editor||!localOpen(current()))return;busy=true;messages.textContent='Desant…';
-  try{
-   const data=await call(id,intent,editor);acceptScore(id,data);
-   if(intent.op==='add')own.add(intent.requestId);else own.delete(intent.eventId);saveOwn();
-   if(d.open){draw(data);messages.textContent=intent.op==='add'?'Incidència compartida.':'Incidència eliminada.';if(intent.op==='add')person.value='';}
-  } catch(e){if(d.open)messages.textContent=e.message==='429'?'Massa canvis seguits. Espera un moment.':e.message==='409'?'Ja no es poden desar canvis.':'No s’ha pogut confirmar el canvi. Comprova l’historial.';}
-  finally{busy=false;}
- }
- function add(kind){
-  if(!phases.includes(kind)&&!side){messages.textContent='Tria primer un equip.';team.home.focus();return;}
-  if(minute.validity.badInput||minute.value!==''&&!minute.validity.valid){messages.textContent='Indica un minut vàlid.';return;}
-  if(kind==='end'&&!confirm('Marcar el final provisional?'))return;
-  void change({op:'add',requestId:crypto.randomUUID(),kind,side:phases.includes(kind)?null:side,
-    minute:minute.value===''?null:Number(minute.value),playerId:phases.includes(kind)?null:person.value||null});
- }
- for(const [k,v] of Object.entries(labels)){const b=button(v,()=>add(k));b.disabled=true;tiles.append(b);}
- form.append(minute,person);
- d.append(button('Tanca',()=>d.close()),make('h2',m.home+' – '+m.away),info,official,score,teamBar,form,tiles,messages,make('h3','Incidències · Anotacions dels usuaris'),history,privateButton,shareNotes);
- document.body.append(d);d.showModal();void refresh();const loop=setInterval(refresh,5000);
- d.addEventListener('close',()=>{clearInterval(loop);d.remove();if(dialog===d)dialog=null;},{once:true});
+   return {events,revision:feed.revision};
+  },
+  async save(events,baseline){
+   if(!open())throw Error('Ja no es poden desar incidències en aquest partit.');
+   const ids=new Set(events.map(e=>e.sharedId).filter(Boolean));
+   const added=events.filter(e=>!e.sharedId);
+   if(added.some(e=>e.minute!=null&&(!Number.isInteger(e.minute)||e.minute<0||e.minute>120)))throw Error('Indica un minut entre 0 i 120.');
+   for(const e of baseline){
+    if(!e.sharedId||ids.has(e.sharedId)||!own.has(e.sharedId))continue;
+    if(!removals.has(e.sharedId))removals.set(e.sharedId,crypto.randomUUID());
+    await send({op:'remove',eventId:e.sharedId,requestId:removals.get(e.sharedId)});
+   }
+   for(const event of added){
+    const kind=event.kind==='final'?'end':event.kind,phase=phases.includes(kind);
+    if(!phase&&!canPublish(event))throw Error('Aquesta incidència no es pot compartir.');
+    if(!pending.has(event))pending.set(event,crypto.randomUUID());
+    const names=Object.entries(snapshot?.rosters?.[event.team]||{}).filter(([,name])=>name===event.player);
+    await send({op:'add',requestId:pending.get(event),kind,side:phase?null:event.team,minute:event.minute,playerId:!phase&&names.length===1?names[0][0]:null});
+   }
+  },
+  privateCount:()=>privateNotes().length,
+  async publishPrivate(){
+   const notes=privateNotes();
+   if(!notes.length||!open()||!confirm('Compartir '+notes.length+' anotacions d’aquest partit amb els usuaris de ZonaOK? No es copiaran noms ni fases.'))return null;
+   let sent=0;
+   for(let index=0;index<notes.length;index++){
+    const e=notes[index];
+    const hex=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify([editor,id,index,e.kind,e.team,e.minute??null]))))].map(n=>n.toString(16).padStart(2,'0')).join('');
+    const requestId=hex.slice(0,8)+'-'+hex.slice(8,12)+'-4'+hex.slice(13,16)+'-a'+hex.slice(17,20)+'-'+hex.slice(20,32);
+    if(snapshot.events.some(x=>x.id===requestId))continue;
+    await send({op:'add',requestId,kind:e.kind,side:e.team,minute:e.minute??null,playerId:null});sent++;
+   }
+   return sent;
+  }};
 }
 window.ZonaOKCommunity={attach,communityScore,eligible,fixtureIdentity,readPublic,refresh:row=>{rememberOfficial(row);scheduleButtons();}};
 setInterval(()=>{if(!document.hidden&&document.querySelector('.zok-community-trigger')){updateButtons();void discover();}},6000);

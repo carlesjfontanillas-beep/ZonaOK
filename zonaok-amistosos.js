@@ -1127,17 +1127,22 @@ function liveFingerprint(row){return JSON.stringify(cleanRow(row));}
 async function openFriendlyLive(requested,official=null){
  const token=++openingId,d=ensureDialog('friendly'),status=make('p','zok-friendly-status');status.setAttribute('role','status');
  const dialogTitle=official?'Anota incidències':'Edita partit';
+ const online=official?.isShared===true;
+ if(online)status.textContent='Carregant les incidències compartides…';
  d.replaceChildren(titleBar(dialogTitle),status);
  if(!d.open)d.showModal();d.scrollTop=0;syncEntryViewport();
  try{
   if(!official&&root.indexedDB)await refreshPrivateRecords();
   if(token!==openingId||!d.open)return;
-  const initial=official?official.load():read();if(initial.error)throw Error(initial.error);
+  const initial=official?await official.load():read();if(initial.error)throw Error(initial.error);
+  if(token!==openingId||!d.open)return;status.textContent='';
   let record=official?{...requested,matchLog:initial.events}:friendlyEditRecord(requested,initial),fingerprint=official?null:liveFingerprint(record);
   const shared=!official&&record.visibility==='public';
   if(shared&&!canManage(record))throw Error('Només el creador o l’administrador pot editar un amistós públic.');
   const form=make('form','zok-friendly-live'),board=make('div','zok-friendly-live-board'),mode=make('fieldset','zok-friendly-live-mode');
   const log=cleanFriendlyLog(record.matchLog),sides=['home','away'],inputs={},teamButtons={};
+  if(online)log.forEach((event,index)=>{const prior=initial.events[index];event.sharedId=prior.sharedId;event.displayMinute=prior.displayMinute;});
+  const baseline=online?log.slice():[];
   let team='',dirty=false,busy=false;
   const validScoreValue=raw=>raw===''?null:/^\d{1,2}$/.test(raw)?Number(raw):NaN;
   const count=(side,kind)=>log.filter(e=>e.team===side&&e.kind===kind).length;
@@ -1160,15 +1165,20 @@ async function openFriendlyLive(requested,official=null){
   for(const k of sides)teamButtons[k].setAttribute('aria-pressed','false');
   const detailFields=make('div','zok-friendly-live-fields');
   const minute=make('input'),minuteLabel=make('label','zok-friendly-field','Minut');
-  minute.type='number';minute.inputMode='numeric';minute.min='0';minute.max='199';minute.step='1';minute.placeholder='—';minuteLabel.append(minute);
+  minute.type='number';minute.inputMode='numeric';minute.min='0';minute.max=online?'120':'199';minute.step='1';minute.placeholder='—';minuteLabel.append(minute);
   let manualMinute=false;
   minute.addEventListener('input',()=>{manualMinute=true;});
   minute.addEventListener('blur',()=>{if(minute.value===''){manualMinute=false;updateClock();}});
   const phaseControls=make('fieldset','zok-friendly-live-phase'),phaseRow=make('div','zok-friendly-live-stage-buttons'),phaseButtons={};
   const phaseState=make('p','zok-friendly-live-phase-status');
   phaseControls.append(make('legend','','Estat del partit'),phaseState,phaseRow);
+  function minuteNow(){
+   const last=latestFriendlyPhase(log);
+   const minutes=online&&last?.sharedId?(['break','final'].includes(last.kind)?last.displayMinute:friendlyMatchMinute(record,log.filter(e=>!e.sharedId))):friendlyMatchMinute(record,log);
+   return online&&minutes!==null?Math.min(minutes,120):minutes;
+  }
   function updateClock(){
-   const phase=latestFriendlyPhase(log),value=friendlyMatchMinute(record,log);
+   const phase=latestFriendlyPhase(log),value=minuteNow();
    if(!manualMinute)minute.value=value??'';
    const label=phase?({start:'Inici',first:'1a part',break:'Mitja part',second:'2a part',final:'Final'})[phase.kind]:(localNow()<record.date+'T'+record.time?'Pendent d’inici':'Segons l’horari previst');
    phaseState.textContent=label+(value!==null?' · '+value+'′':'');
@@ -1176,7 +1186,7 @@ async function openFriendlyLive(requested,official=null){
    if(official){
     const [h,a]=official.score();inputs.home.value=h??'';inputs.away.value=a??'';
     for(const node of eventButtons.children)node.disabled=!writable;
-    if(!writable)phaseState.textContent='FECAPA ja no mostra el partit en joc.';
+    if(!writable)phaseState.textContent=online?'El registre compartit és només de lectura.':'FECAPA ja no mostra el partit en joc.';
    }
    for(const [kind,b] of Object.entries(phaseButtons)){b.disabled=!writable||!friendlyPhaseAvailable(phase,kind);b.setAttribute('aria-pressed',String(phase?.kind===kind));}
   }
@@ -1192,9 +1202,9 @@ async function openFriendlyLive(requested,official=null){
     if(localNow()<record.date+'T'+record.time){status.textContent='Encara no ha arribat l’hora del partit.';return;}
     if(log.length>=400){status.textContent='L’historial ja té 400 incidències.';return;}
     const latest=latestFriendlyPhase(log),now=Date.now();
-    const m=manualMinute&&minute.value!==''?Number(minute.value):friendlyMatchMinute(record,log,now);
-    const value=kind==='start'||(kind==='first'&&!latest)?0:kind==='second'?latest.minute:m;
-    if(!Number.isInteger(value)||value<0||value>199){status.textContent='Indica el minut per registrar aquesta fase.';return;}
+    const m=manualMinute&&minute.value!==''?Number(minute.value):minuteNow();
+    const value=kind==='start'||(kind==='first'&&!latest)?0:kind==='second'?(latest.sharedId?m:latest.minute):m;
+    if(!Number.isInteger(value)||value<0||value>(online?120:199)){status.textContent='Indica el minut per registrar aquesta fase.';return;}
     log.push({team:null,kind,minute:value,at:now});manualMinute=false;dirty=true;status.textContent='';paintLog();
    };
   }
@@ -1207,12 +1217,12 @@ async function openFriendlyLive(requested,official=null){
    player.hidden=true;player.value='';picker.disabled=true;picker.replaceChildren(make('option','','Carregant plantilla…'));rosterHint.textContent='';
    try{
     loadedRosters[side]??=typeof root.ZonaOKFriendlyRoster==='function'?Promise.resolve().then(()=>root.ZonaOKFriendlyRoster(record[side])).catch(()=>[]):Promise.resolve([]);
-    const names=await loadedRosters[side];if(team!==side||token!==openingId||!d.open)return;
+    const names=online?official.roster(side):await loadedRosters[side];if(team!==side||token!==openingId||!d.open)return;
     const none=make('option','','Sense jugador/a');none.value='';
     const custom=make('option','','Escriu un altre nom…');custom.value='manual';
     const list=[...new Set((Array.isArray(names)?names:[]).map(x=>text(x?.name,80)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ca'));
-    picker.replaceChildren(none,...list.map(n=>{const opt=make('option','',n);opt.value=n;return opt;}),custom);picker.value='';picker.disabled=false;
-    if(!list.length)rosterHint.textContent='Plantilla no disponible. Pots escriure el nom.';
+    picker.replaceChildren(none,...list.map(n=>{const opt=make('option','',n);opt.value=n;return opt;}),...(online?[]:[custom]));picker.value='';picker.disabled=online&&!list.length;
+    if(!list.length)rosterHint.textContent=online?'No hi ha una plantilla confirmada per a aquest partit.':'Plantilla no disponible. Pots escriure el nom.';
    }catch{if(team===side){player.hidden=false;rosterHint.textContent='Pots escriure el nom.';}}
   }
   picker.addEventListener('change',()=>{player.value=picker.value==='manual'?'':picker.value;player.hidden=picker.value!=='manual';if(!player.hidden)player.focus();});
@@ -1226,17 +1236,18 @@ async function openFriendlyLive(requested,official=null){
    if(!log.length){entries.replaceChildren(make('li','zok-friendly-note','Encara no hi ha incidències.'));return;}
    entries.replaceChildren(...log.map((event,index)=>{
     const phase=friendlyPhase(event.kind),title=phase?FRIENDLY_PHASES[event.kind]:FRIENDLY_EVENTS[event.kind]+' · '+record[event.team].name;
-    const item=make('li'),label=make('span','',(event.minute===null?'':event.minute+'′ · ')+title+(event.player?' · '+event.player:''));
+    const item=make('li'),label=make('span','',((event.displayMinute===null||event.minute===null)?'':event.minute+'′ · ')+title+(event.player?' · '+event.player:''));
     const remove=button('Treu');remove.setAttribute('aria-label','Treu '+label.textContent);
-    remove.onclick=()=>{if(busy)return;
+    remove.onclick=()=>{if(busy||(online&&!official.open()))return;
      if(!official&&event.kind==='goal'){const input=inputs[event.team],score=validScoreValue(input.value);if(Number.isInteger(score)&&score>0)input.value=String(score-1);}
      log.splice(index,1);if(phase)manualMinute=false;dirty=true;status.textContent='';paintLog();
     };
-    item.append(label,remove);return item;
+    item.append(label);if(!online||official.canRemove(event))item.append(remove);return item;
    }).reverse());
   }
   eventArea.append(make('legend','','2 · Què ha passat?'),eventButtons);
   for(const [kind,label] of Object.entries(FRIENDLY_EVENTS)){
+   if(online&&kind==='timeout')continue;
    const control=pilotTile(...FRIENDLY_EVENT_TILES[kind],label);if(kind==='goal')control.classList.add('zok-friendly-live-goal');
    control.onclick=()=>{
     if(busy||(official&&!official.open()))return;
@@ -1244,7 +1255,8 @@ async function openFriendlyLive(requested,official=null){
     if(latestFriendlyPhase(log)?.kind==='final'){status.textContent='El partit està marcat com a final. Treu aquesta incidència per continuar anotant.';return;}
     try{
      if(log.length>=400)throw Error('L’historial ja té 400 incidències.');
-     const m=manualMinute&&minute.value!==''?Number(minute.value):friendlyMatchMinute(record,log),name=player.value.trim();
+     const m=manualMinute&&minute.value!==''?Number(minute.value):minuteNow(),name=player.value.trim();
+     if(online&&m!==null&&(!Number.isInteger(m)||m<0||m>120))throw Error('Indica un minut entre 0 i 120.');
      const [event]=cleanFriendlyLog([{team,kind,minute:m,player:name}]);
      if(!official&&kind==='goal'){
       const input=inputs[team],other=inputs[team==='home'?'away':'home'];
@@ -1258,21 +1270,30 @@ async function openFriendlyLive(requested,official=null){
    eventButtons.append(control);
   }
   paintLog();
-  const footer=make('div','zok-friendly-live-actions zok-friendly-live-actions-single'),save=make('button','zok-friendly-primary',official?'Desa les anotacions':'Desa el partit');save.type='submit';
-  if(official?.hasShared()){
-   const share=button('Registre compartit');share.onclick=()=>{if(busy)return;if(dirty&&!root.confirm('Vols obrir el registre compartit sense desar aquestes anotacions privades?'))return;d.close();official.shared();};
+  const footer=make('div','zok-friendly-live-actions zok-friendly-live-actions-single'),save=make('button','zok-friendly-primary',online?'Publica les anotacions':official?'Desa les anotacions':'Desa el partit');save.type='submit';
+  if(online&&official.privateCount()){
+   const share=button('Comparteix notes privades');share.onclick=async()=>{
+    if(busy||!official.open())return;
+    if(dirty){status.textContent='Desa primer els canvis del registre compartit.';return;}
+    busy=true;save.disabled=true;share.disabled=true;
+    try{const count=await official.publishPrivate();if(count!==null&&token===openingId&&d.open){await openFriendlyLive(requested,official);if(d.open)d.querySelector('.zok-friendly-status').textContent=count?count+' anotacions compartides.':'No hi ha anotacions noves per compartir.';}}
+    catch{status.textContent='No s’han pogut confirmar totes les notes. Pots reintentar-ho sense duplicar-les.';}
+    finally{busy=false;save.disabled=false;share.disabled=false;}
+   };
    footer.classList.remove('zok-friendly-live-actions-single');footer.append(share);
   }
   footer.append(save);
   if(official)form.append(make('strong','zok-friendly-official-source','Marcador oficial · FECAPA'));
+  if(online)form.append(make('p','zok-friendly-note','Anotacions dels usuaris · No són dades oficials de FECAPA.'));
   form.append(board,phaseControls,mode,playerLabel,eventArea,detailFields,counters,ledger,
-    make('p','zok-friendly-note',official?'Les anotacions es desen en aquest dispositiu. No canvien el marcador, l’acta ni les estadístiques oficials.':shared?'El marcador es publica. Les incidències i els noms que anotis queden a la còpia privada.':'El marcador i les incidències es desen a la còpia privada.'),status,footer);
+    make('p','zok-friendly-note',online?'Les anotacions són públiques a ZonaOK. No canvien el marcador, l’acta ni les estadístiques oficials.':official?'Les anotacions es desen en aquest dispositiu. No canvien el marcador, l’acta ni les estadístiques oficials.':shared?'El marcador es publica. Les incidències i els noms que anotis queden a la còpia privada.':'El marcador i les incidències es desen a la còpia privada.'),status,footer);
   form.onsubmit=async e=>{
    e.preventDefault();if(busy)return;
    busy=true;save.disabled=true;
    try{
     if(official){
-     official.save(cleanFriendlyLog(log),initial.revision);
+     cleanFriendlyLog(log);
+     if(online)await official.save(log,baseline);else await official.save(cleanFriendlyLog(log),initial.revision);
      if(token===openingId&&d.open)d.close();
      return;
     }
