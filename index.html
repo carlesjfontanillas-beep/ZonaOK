@@ -635,7 +635,8 @@ body main.app #home-cards[data-visors="8"]>.zok-home-official .teams>.side{displ
 
 <style id="zok-home-viewport-pages">
 /* All visor layouts use an independent, vertically snapped viewport. */
-html:has(body.zok-home-paging-active),body.zok-home-paging-active{overflow:hidden!important;overscroll-behavior-y:none}
+html:has(body.zok-home-paging-active.zok-ui-home:not(.zok-eq-mode)),body.zok-home-paging-active.zok-ui-home:not(.zok-eq-mode){overflow:hidden!important;overscroll-behavior-y:none}
+html:has(body.zok-eq-mode),body.zok-eq-mode{overscroll-behavior-y:none}
 body.zok-home-shell.zok-home-paging-active main.app{padding-bottom:0!important}
 body.zok-home-shell .bottom.zok-bottom-nav{
  position:fixed!important;inset:auto 0 0!important;transform:none!important;
@@ -650,7 +651,7 @@ body.zok-home-shell:not(.zok-home-paging-active) main.app{
  body.zok-home-shell .bottom.zok-bottom-nav .navbtn{height:42px!important;min-height:42px!important}
 }
 body.zok-ui-home #home-cards{touch-action:pan-y}
-body.zok-home-paging-active main.app #home-cards.zok-home-paged{
+body.zok-home-paging-active:not(.zok-eq-mode) main.app #home-cards.zok-home-paged{
  height:var(--zok-visor-height)!important;max-height:var(--zok-visor-height)!important;min-height:0!important;
  display:grid!important;grid-template-columns:repeat(var(--zok-visor-cols),minmax(0,1fr))!important;
  grid-template-rows:var(--zok-visor-rows)!important;grid-auto-rows:0;gap:6px!important;
@@ -2933,11 +2934,15 @@ function zonaokVisorSchedule(){
  if(zokVisorFrame)return;
  zokVisorFrame=requestAnimationFrame(()=>{zokVisorFrame=0;zonaokVisorLayout()});
 }
+function zonaokVisorIsHome(){
+ const c=document.body.classList;
+ return c.contains('zok-ui-home')&&!c.contains('zok-eq-mode');
+}
 function zonaokVisorLayout(){
  const box=document.getElementById('home-cards'),nav=document.querySelector('.zok-bottom-nav'),mode=Number(box.dataset.visors);
  const cards=Array.from(box.children).filter(el=>el.hasAttribute('data-zok-agenda-time'));
  if(nav)document.body.style.setProperty('--zok-bottom-measured',Math.ceil(nav.getBoundingClientRect().height)+'px');
- const enabled=document.body.classList.contains('zok-ui-home')&&[1,2,4,8].includes(mode)&&cards.length>0&&!!nav;
+ const enabled=zonaokVisorIsHome()&&[1,2,4,8].includes(mode)&&cards.length>0&&!!nav;
  const scope=mode+'|'+chosenWeek().start+'|'+(window.ZonaOKFederacions?.mode||'all');
  if(scope!==zokVisorScope){zokVisorScope=scope;zokVisorPage=0}
  if(!enabled){
@@ -2983,11 +2988,11 @@ function zonaokVisorInitPinch(box){
  const distance=touches=>Math.hypot(touches[0].clientX-touches[1].clientX,touches[0].clientY-touches[1].clientY);
  const reset=()=>{start=0;handled=false};
  box.addEventListener('touchstart',e=>{
-  if(e.touches.length!==2||!document.body.classList.contains('zok-ui-home')){reset();return;}
+  if(e.touches.length!==2||!zonaokVisorIsHome()){reset();return;}
   start=Math.max(1,distance(e.touches));handled=false;
  },{passive:true});
  box.addEventListener('touchmove',e=>{
-  if(!start||e.touches.length!==2)return;
+  if(!start||!zonaokVisorIsHome()||e.touches.length!==2)return;
   if(e.cancelable)e.preventDefault();
   if(handled)return;
   const delta=distance(e.touches)-start;
@@ -3017,8 +3022,8 @@ function zonaokVisorInitPaging(){
   }});
  },{passive:true});
  new MutationObserver(zonaokVisorSchedule).observe(box,{childList:true});
- let lastHome=document.body.classList.contains('zok-ui-home');
- new MutationObserver(()=>{const home=document.body.classList.contains('zok-ui-home');if(home!==lastHome){lastHome=home;zonaokVisorSchedule()}}).observe(document.body,{attributes:true,attributeFilter:['class']});
+ let lastHome=zonaokVisorIsHome();
+ new MutationObserver(()=>{const home=zonaokVisorIsHome();if(home!==lastHome){lastHome=home;zonaokVisorSchedule()}}).observe(document.body,{attributes:true,attributeFilter:['class']});
  if(typeof ResizeObserver==='function'){const observer=new ResizeObserver(zonaokVisorSchedule);
   for(const node of document.querySelectorAll('main.app>.mast,main.app>.zok-home-heading,main.app>#zok-week-hero,main.app>.keyline,.zok-bottom-nav,#zok-friendly-feedback'))observer.observe(node);
  }
@@ -4436,7 +4441,7 @@ window.ZonaOKRefreshMatches=window.ZonaOKRefreshSources=async function(){
   },{once:true});
 })();
 </script>
-<script defer src="zonaok-gestos.js?v=20261214-gest-setmana2"></script>
+<script defer src="zonaok-gestos.js?v=20261218-scroll-equips1"></script>
   <script defer src="zonaok-community.js?v=20261214-stage1"></script>
   <script defer src="zonaok-live-incidents.js?v=20261218-home-visors1"></script>
   <script defer src="zonaok-amistosos.js?v=20261218-home-entrenaments1"></script>

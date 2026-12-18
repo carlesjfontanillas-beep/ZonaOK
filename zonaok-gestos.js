@@ -32,7 +32,8 @@ const mount=()=>{
  main.app button,main.app a{touch-action:manipulation}
  `;document.head.append(css);document.body.append(status);
  let gesture=null,refreshing=false,timer=0,blockedUntil=0,blockedPoint=null;
- const weekEnabled=()=>!!root.ZonaOKWeekGesture?.enabled()&&!document.body.classList.contains('zok-eq-mode');
+ const teamsOpen=()=>document.body.classList.contains('zok-eq-mode');
+ const weekEnabled=()=>!teamsOpen()&&!!root.ZonaOKWeekGesture?.enabled();
  const syncWeek=()=>document.documentElement.classList.toggle('zok-week-swipe-active',weekEnabled());
  new MutationObserver(syncWeek).observe(document.body,{attributes:true,attributeFilter:['class','data-zok-ui-tab']});
  root.addEventListener('pageshow',syncWeek);syncWeek();
@@ -51,7 +52,7 @@ const mount=()=>{
  const top=()=>Math.max(0,window.scrollY||0,document.scrollingElement?.scrollTop||0)<=8;
  const nestedScroll=target=>{for(let n=target;n&&n!==main;n=n.parentElement){const c=getComputedStyle(n);if((/(auto|scroll)/.test(c.overflowX)&&n.scrollWidth>n.clientWidth+2)||(/(auto|scroll)/.test(c.overflowY)&&n.scrollHeight>n.clientHeight+2))return true}return false};
  main.addEventListener('touchstart',e=>{
-  gesture=null;if(e.touches.length!==1||document.querySelector('dialog[open]')||e.target.closest?.(ignore)||nestedScroll(e.target))return;
+  gesture=null;if(teamsOpen()||e.touches.length!==1||document.querySelector('dialog[open]')||e.target.closest?.(ignore)||nestedScroll(e.target))return;
   const t=e.touches[0];
   const control=e.target.closest?.('a,button,[role="button"]:not(.match),.zok-week-nav');
   const week=!control&&weekEnabled()&&t.clientX>=10&&t.clientX<=innerWidth-10;
@@ -59,7 +60,7 @@ const mount=()=>{
   if(week||pull)gesture={id:t.identifier,x:t.clientX,y:t.clientY,week,pull,kind:''};
  },{passive:true});
  main.addEventListener('touchmove',e=>{
-  if(!gesture)return;if(e.touches.length!==1){gesture=null;hide();return}
+  if(!gesture)return;if(teamsOpen()||e.touches.length!==1){gesture=null;hide();return}
   const t=e.touches[0];if(t.identifier!==gesture.id){gesture=null;hide();return}
   const dx=t.clientX-gesture.x,dy=t.clientY-gesture.y;
   if(!gesture.kind)gesture.kind=axis(dx,dy,gesture.week,gesture.pull&&top());
@@ -70,7 +71,7 @@ const mount=()=>{
   }else if(gesture.kind==='week'&&e.cancelable)e.preventDefault();
  },{passive:false});
  main.addEventListener('touchend',e=>{
-  const g=gesture;gesture=null;if(!g)return;
+  const g=gesture;gesture=null;if(!g)return;if(teamsOpen()){hide();return}
   const t=Array.from(e.changedTouches).find(x=>x.identifier===g.id);if(!t||e.touches.length){hide();return}
   const dx=t.clientX-g.x,dy=t.clientY-g.y,kind=g.kind||axis(dx,dy,g.week,g.pull&&top()),result=action(kind,dx,dy);
   if(result==='refresh'&&!top()){hide();return}
@@ -80,7 +81,7 @@ const mount=()=>{
   if(result==='refresh')void refresh();else{hide();requestAnimationFrame(()=>root.ZonaOKWeekGesture.change(result==='next'?1:-1))}
  },{passive:false});
  main.addEventListener('touchcancel',()=>{gesture=null;hide()},{passive:true});
- main.addEventListener('click',e=>{if(e.detail&&blockedPoint&&performance.now()<blockedUntil&&Math.hypot(e.clientX-blockedPoint.x,e.clientY-blockedPoint.y)<35){e.preventDefault();e.stopImmediatePropagation()}},true);
+ main.addEventListener('click',e=>{if(!teamsOpen()&&e.detail&&blockedPoint&&performance.now()<blockedUntil&&Math.hypot(e.clientX-blockedPoint.x,e.clientY-blockedPoint.y)<35){e.preventDefault();e.stopImmediatePropagation()}},true);
  root.ZonaOKPullRefresh=refresh;
 };
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
