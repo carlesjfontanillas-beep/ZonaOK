@@ -42,13 +42,16 @@ function collect(){
 }
 const stopKey=(date,p,fromId,toId)=>JSON.stringify([date,p,fromId,toId]);
 const travelMargin=(s,t)=>t===0?0:s.margin;
+// Keep the full travel buffer: departures earlier, arrivals later, in five-minute steps.
+const departureTime=m=>Math.floor(m/5)*5;
+const arrivalTime=m=>Math.ceil(m/5)*5;
 function betweenOptions(s,d,previous,r,call){
  const key=stopKey(d.date,d.p,previous.r.id,r.id),pref=object(s.stops?.[key]),mode=['direct','home','other'].includes(pref.mode)?pref.mode:'auto';
  const other=clean(pref.other),from=previous.to,end=previous.end,to=r.venue;
- const directTravel=routeMinutes(s,from,to),directDepart=directTravel==null?null:call-directTravel-travelMargin(s,directTravel);
+ const directTravel=routeMinutes(s,from,to),directDepart=directTravel==null?null:departureTime(call-directTravel-travelMargin(s,directTravel));
  const direct={mode:'direct',from,to,travel:directTravel,depart:directDepart,free:directDepart==null?null:directDepart-end,stop:null};
  const via=(kind,point)=>{
-  const there=routeMinutes(s,from,point),onward=routeMinutes(s,point,to),arrival=there==null?null:end+there+travelMargin(s,there),depart=onward==null?null:call-onward-travelMargin(s,onward);
+  const there=routeMinutes(s,from,point),onward=routeMinutes(s,point,to),arrival=there==null?null:arrivalTime(end+there+travelMargin(s,there)),depart=onward==null?null:departureTime(call-onward-travelMargin(s,onward));
   const free=arrival==null||depart==null?null:depart-arrival;
   return {mode:kind,from:point,to,travel:onward,depart,free,stop:{kind,from,to:point,travel:there,depart:end,arrival,leave:depart,free}};
  };
@@ -75,7 +78,7 @@ function calculate(rows,s){
   for(const r of d.events){
    const start=minute(r.time),call=start-(r.kind==='training'?0:s.call),end=start+(r.duration||s.duration);
    const gap=previousEnd==null?null:betweenOptions(s,d,d.legs.at(-1),r,call);
-   const from=gap?gap.selected.from:prev,travel=gap?gap.selected.travel:routeMinutes(s,from,r.venue),depart=travel==null?null:call-travel-travelMargin(s,travel);
+   const from=gap?gap.selected.from:prev,travel=gap?gap.selected.travel:routeMinutes(s,from,r.venue),depart=travel==null?null:departureTime(call-travel-travelMargin(s,travel));
    const stop=gap?.selected.stop||null;
    const leg={from,to:r.venue,travel,depart,call,start,end,r,gap,stop};
    if(previousEnd!=null){
@@ -87,7 +90,7 @@ function calculate(rows,s){
    d.legs.push(leg);prev=r.venue;previousEnd=end;
   }
   const to=s.destination||s.origin,travel=routeMinutes(s,prev,to);
-  const arrival=travel==null?null:previousEnd+travel+(travel===0?0:s.margin);
+  const arrival=travel==null?null:arrivalTime(previousEnd+travel+travelMargin(s,travel));
   d.returnLeg={from:prev,to,travel,depart:previousEnd,arrival};
   if(arrival==null)d.unknown=true;else d.free.push([arrival,1440]);
   d.lunch=d.free.map(([a,b])=>[Math.max(a,720),Math.min(b,960)]).filter(([a,b])=>b-a>=s.lunch).sort((a,b)=>(b[1]-b[0])-(a[1]-a[0]))[0]||null;
@@ -693,7 +696,7 @@ function makePlanningImage(plan,privateAddresses,returnCanvas=false){
      travelRow('car','ANADA',e.travel,at,col);
      at+=e.travelH;
      const cols=[['SORTIDA',l.depart],['CONVOCATÒRIA',l.call],[l.r.kind==='training'?'ENTRENAMENT':'PARTIT',l.start],['SORTIDA',l.end]];
-     if(e.last)cols.push(['CASA',d.returnLeg.arrival]);
+     if(e.last)cols.push(['ARRIBADA',d.returnLeg.arrival]);
      const gap=8,w=(inner-gap*(cols.length-1))/cols.length;
      cols.forEach(([label,value],i)=>{
       const left=x+i*(w+gap),accent=i===0||i===2||i===4;
