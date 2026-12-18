@@ -66,11 +66,44 @@ function cleanPlayerStats(stats,h,a){
  return Object.keys(detail).length?detail:null;
 }
 const FRIENDLY_EVENTS={goal:'Gol',foul:'Falta',direct:'Falta directa',penalty:'Penal',blue:'Targeta blava',red:'Targeta vermella',timeout:'Temps mort'};
+// Controls and order from the En joc incidence sheet, using the friendly's private record.
+const FRIENDLY_PHASES={start:'Inici del partit',first:'1a part',break:'Mitja part',second:'2a part',final:'Final del partit'};
+const FRIENDLY_PHASE_TILES={start:['▶','Inici'],first:['①','1a part'],break:['Ⅱ','Mitja part'],second:['②','2a part'],final:['■','Final']};
+const FRIENDLY_EVENT_TILES={goal:['⚽','Gol'],foul:['✋','Falta'],direct:['➜','F. directa'],penalty:['◎','Penal'],blue:['▣','Blava'],red:['🟥','Vermella'],timeout:['◷','Temps mort']};
+const friendlyPhase=kind=>Object.hasOwn(FRIENDLY_PHASES,kind);
+function latestFriendlyPhase(log){return log.slice().reverse().find(e=>friendlyPhase(e.kind));}
+function friendlyMatchMinute(record,log,now=Date.now()){
+ const phase=latestFriendlyPhase(log);
+ if(phase){
+  if(phase.kind==='break'||phase.kind==='final')return phase.minute;
+  const delta=Math.max(0,Math.floor((now-phase.at)/60000));
+  return Math.min(199,phase.minute+delta);
+ }
+ // Treat the stored kickoff and "now" as Madrid wall-clock labels, not the device timezone.
+ const nowLabel=localNow(new Date(now)),kickoff=record.date+'T'+record.time;
+ const elapsed=Math.floor((Date.parse(nowLabel+'Z')-Date.parse(kickoff+'Z'))/60000);
+ if(!Number.isFinite(elapsed))return null;
+ if(elapsed<0)return 0;
+ return elapsed<=Math.max(90,record.durationMinutes||120)?elapsed:null;
+}
+function friendlyPhaseAvailable(phase,kind){
+ if(kind==='start')return !phase;
+ if(kind==='first')return !phase||phase.kind==='start';
+ if(kind==='break')return !phase||phase.kind==='start'||phase.kind==='first';
+ if(kind==='second')return phase?.kind==='break';
+ if(kind==='final')return phase?.kind!=='final';
+ return false;
+}
 function cleanFriendlyLog(log){
  if(log==null)return [];
  if(!Array.isArray(log)||log.length>400)throw Error('L’historial admet fins a 400 incidències.');
  return log.map(event=>{
   const team=event?.team,kind=event?.kind,minute=event?.minute??null,player=text(event?.player,80);
+  if(friendlyPhase(kind)){
+   const at=event.at;
+   if(team!==null||!Number.isInteger(at)||at<0||at>8640000000000000||!Number.isInteger(minute)||minute<0||minute>199)throw Error('Hi ha una fase del partit no vàlida.');
+   return {team:null,kind,minute,at};
+  }
   if(!['home','away'].includes(team)||!Object.hasOwn(FRIENDLY_EVENTS,kind)||(minute!==null&&(!Number.isInteger(minute)||minute<0||minute>199)))throw Error('Hi ha una incidència no vàlida.');
   return {team,kind,minute,...(player?{player}:{})};
  });
@@ -1102,11 +1135,11 @@ async function openFriendlyLive(requested){
   if(shared&&!canManage(record))throw Error('Només el creador o l’administrador pot editar un amistós públic.');
   const form=make('form','zok-friendly-live'),board=make('div','zok-friendly-live-board'),mode=make('fieldset','zok-friendly-live-mode');
   const log=cleanFriendlyLog(record.matchLog),sides=['home','away'],inputs={},teamButtons={};
-  let team='home',dirty=false,busy=false;
+  let team='',dirty=false,busy=false;
   const validScoreValue=raw=>raw===''?null:/^\d{1,2}$/.test(raw)?Number(raw):NaN;
   const count=(side,kind)=>log.filter(e=>e.team===side&&e.kind===kind).length;
-  const selectTeam=side=>{team=side;for(const k of sides)teamButtons[k]?.setAttribute('aria-pressed',String(k===team));};
-  const legend=make('legend','','Equip de la incidència'),choices=make('div','zok-friendly-live-select');
+  const selectTeam=side=>{team=side;for(const k of sides)teamButtons[k]?.setAttribute('aria-pressed',String(k===team));void loadLiveRoster(side);};
+  const legend=make('legend','','1 · Tria l’equip'),choices=make('div','zok-friendly-live-select');
   mode.append(legend,choices);
   for(const side of sides){
    const teamData=record[side],cell=make('label','zok-friendly-live-side'),caption=make('strong','',teamData.name),input=make('input');
@@ -1119,37 +1152,88 @@ async function openFriendlyLive(requested){
    const pick=button(side==='home'?'Local':'Visitant');pick.setAttribute('aria-label',pick.textContent+': '+teamData.name);
    teamButtons[side]=pick;pick.onclick=()=>selectTeam(side);choices.append(pick);
   }
-  selectTeam('home');
+  for(const k of sides)teamButtons[k].setAttribute('aria-pressed','false');
   const detailFields=make('div','zok-friendly-live-fields');
-  const minute=make('input'),minuteLabel=make('label','zok-friendly-field','Minut (opcional)');
-  minute.type='number';minute.inputMode='numeric';minute.min='0';minute.max='199';minute.step='1';minuteLabel.append(minute);
-  const player=make('input'),playerLabel=make('label','zok-friendly-field','Jugador/a (opcional)');
-  player.type='text';player.maxLength=80;player.autocomplete='off';playerLabel.append(player);
-  detailFields.append(minuteLabel,playerLabel);
-  const eventButtons=make('div','zok-friendly-live-events'),ledger=make('details','zok-friendly-live-history'),summary=make('summary'),entries=make('ol');
+  const minute=make('input'),minuteLabel=make('label','zok-friendly-field','Minut');
+  minute.type='number';minute.inputMode='numeric';minute.min='0';minute.max='199';minute.step='1';minute.placeholder='—';minuteLabel.append(minute);
+  let manualMinute=false;
+  minute.addEventListener('input',()=>{manualMinute=true;});
+  minute.addEventListener('blur',()=>{if(minute.value===''){manualMinute=false;updateClock();}});
+  const phaseControls=make('fieldset','zok-friendly-live-phase'),phaseRow=make('div','zok-friendly-live-stage-buttons'),phaseButtons={};
+  const phaseState=make('p','zok-friendly-live-phase-status');
+  phaseControls.append(make('legend','','Estat del partit'),phaseState,phaseRow);
+  function updateClock(){
+   const phase=latestFriendlyPhase(log),value=friendlyMatchMinute(record,log);
+   if(!manualMinute)minute.value=value??'';
+   const label=phase?({start:'Inici',first:'1a part',break:'Mitja part',second:'2a part',final:'Final'})[phase.kind]:(localNow()<record.date+'T'+record.time?'Pendent d’inici':'Segons l’horari previst');
+   phaseState.textContent=label+(value!==null?' · '+value+'′':'');
+   for(const [kind,b] of Object.entries(phaseButtons)){b.disabled=!friendlyPhaseAvailable(phase,kind);b.setAttribute('aria-pressed',String(phase?.kind===kind));}
+  }
+  function pilotTile(icon,caption,label){
+   const b=button('');b.setAttribute('aria-label',label);
+   const glyph=make('span','zok-friendly-live-glyph',icon);glyph.setAttribute('aria-hidden','true');
+   b.append(glyph,make('span','',caption));return b;
+  }
+  for(const [kind,label] of Object.entries(FRIENDLY_PHASES)){
+   const b=pilotTile(...FRIENDLY_PHASE_TILES[kind],label);phaseButtons[kind]=b;phaseRow.append(b);
+   b.onclick=()=>{
+    if(busy||!friendlyPhaseAvailable(latestFriendlyPhase(log),kind))return;
+    if(localNow()<record.date+'T'+record.time){status.textContent='Encara no ha arribat l’hora del partit.';return;}
+    if(log.length>=400){status.textContent='L’historial ja té 400 incidències.';return;}
+    const latest=latestFriendlyPhase(log),now=Date.now();
+    const m=manualMinute&&minute.value!==''?Number(minute.value):friendlyMatchMinute(record,log,now);
+    const value=kind==='start'||(kind==='first'&&!latest)?0:kind==='second'?latest.minute:m;
+    if(!Number.isInteger(value)||value<0||value>199){status.textContent='Indica el minut per registrar aquesta fase.';return;}
+    log.push({team:null,kind,minute:value,at:now});manualMinute=false;dirty=true;status.textContent='';paintLog();
+   };
+  }
+  const player=make('input'),playerLabel=make('label','zok-friendly-field','Jugador/a (opcional)'),picker=make('select'),rosterHint=make('small','zok-friendly-note','Tria primer un equip.');
+  player.type='text';player.maxLength=80;player.autocomplete='off';player.placeholder='Escriu el nom';player.hidden=true;
+  picker.disabled=true;picker.append(make('option','','Sense jugador/a'));playerLabel.append(picker,player,rosterHint);
+  const loadedRosters={};
+  async function loadLiveRoster(side){
+   if(!side)return;
+   player.hidden=true;player.value='';picker.disabled=true;picker.replaceChildren(make('option','','Carregant plantilla…'));rosterHint.textContent='';
+   try{
+    loadedRosters[side]??=typeof root.ZonaOKFriendlyRoster==='function'?Promise.resolve().then(()=>root.ZonaOKFriendlyRoster(record[side])).catch(()=>[]):Promise.resolve([]);
+    const names=await loadedRosters[side];if(team!==side||token!==openingId||!d.open)return;
+    const none=make('option','','Sense jugador/a');none.value='';
+    const custom=make('option','','Escriu un altre nom…');custom.value='manual';
+    const list=[...new Set((Array.isArray(names)?names:[]).map(x=>text(x?.name,80)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ca'));
+    picker.replaceChildren(none,...list.map(n=>{const opt=make('option','',n);opt.value=n;return opt;}),custom);picker.value='';picker.disabled=false;
+    if(!list.length)rosterHint.textContent='Plantilla no disponible. Pots escriure el nom.';
+   }catch{if(team===side){player.hidden=false;rosterHint.textContent='Pots escriure el nom.';}}
+  }
+  picker.addEventListener('change',()=>{player.value=picker.value==='manual'?'':picker.value;player.hidden=picker.value!=='manual';if(!player.hidden)player.focus();});
+  detailFields.append(minuteLabel);
+  const eventArea=make('fieldset','zok-friendly-live-mode'),eventButtons=make('div','zok-friendly-live-events'),ledger=make('details','zok-friendly-live-history'),summary=make('summary'),entries=make('ol');
   ledger.open=true;ledger.append(summary,entries);
   const counters=make('p','zok-friendly-live-counters');counters.setAttribute('aria-live','polite');
   function paintLog(){
-   summary.textContent='Incidències · '+log.length;
+   updateClock();summary.textContent='Incidències · '+log.length;
    counters.textContent='Faltes: '+count('home','foul')+' – '+count('away','foul');
    if(!log.length){entries.replaceChildren(make('li','zok-friendly-note','Encara no hi ha incidències.'));return;}
    entries.replaceChildren(...log.map((event,index)=>{
-    const item=make('li'),label=make('span','',(event.minute===null?'':event.minute+'′ · ')+FRIENDLY_EVENTS[event.kind]+' · '+record[event.team].name+(event.player?' · '+event.player:''));
+    const phase=friendlyPhase(event.kind),title=phase?FRIENDLY_PHASES[event.kind]:FRIENDLY_EVENTS[event.kind]+' · '+record[event.team].name;
+    const item=make('li'),label=make('span','',(event.minute===null?'':event.minute+'′ · ')+title+(event.player?' · '+event.player:''));
     const remove=button('Treu');remove.setAttribute('aria-label','Treu '+label.textContent);
-    remove.onclick=()=>{if(busy)return;const input=inputs[event.team],score=validScoreValue(input.value);
-     if(event.kind==='goal'&&Number.isInteger(score)&&score>0)input.value=String(score-1);
-     log.splice(index,1);dirty=true;status.textContent='';paintLog();
+    remove.onclick=()=>{if(busy)return;
+     if(event.kind==='goal'){const input=inputs[event.team],score=validScoreValue(input.value);if(Number.isInteger(score)&&score>0)input.value=String(score-1);}
+     log.splice(index,1);if(phase)manualMinute=false;dirty=true;status.textContent='';paintLog();
     };
     item.append(label,remove);return item;
    }).reverse());
   }
+  eventArea.append(make('legend','','2 · Què ha passat?'),eventButtons);
   for(const [kind,label] of Object.entries(FRIENDLY_EVENTS)){
-   const control=button(kind==='goal'?'+ Gol':label);if(kind==='goal')control.classList.add('zok-friendly-live-goal');
+   const control=pilotTile(...FRIENDLY_EVENT_TILES[kind],label);if(kind==='goal')control.classList.add('zok-friendly-live-goal');
    control.onclick=()=>{
     if(busy)return;
+    if(!team){status.textContent='Tria primer Local o Visitant.';teamButtons.home.focus();return;}
+    if(latestFriendlyPhase(log)?.kind==='final'){status.textContent='El partit està marcat com a final. Treu aquesta incidència per continuar anotant.';return;}
     try{
      if(log.length>=400)throw Error('L’historial ja té 400 incidències.');
-     const m=minute.value===''?null:Number(minute.value),name=player.value.trim();
+     const m=manualMinute&&minute.value!==''?Number(minute.value):friendlyMatchMinute(record,log),name=player.value.trim();
      const [event]=cleanFriendlyLog([{team,kind,minute:m,player:name}]);
      if(kind==='goal'){
       const input=inputs[team],other=inputs[team==='home'?'away':'home'];
@@ -1157,7 +1241,7 @@ async function openFriendlyLive(requested){
       if(Number.isNaN(value)||Number.isNaN(opponent)||value>=99)throw Error('Revisa el marcador abans d’afegir el gol.');
       input.value=String((value??0)+1);if(opponent===null)other.value='0';
      }
-     log.push(event);player.value='';dirty=true;status.textContent='';paintLog();
+     log.push(event);player.value='';player.hidden=true;if(!picker.disabled)picker.value='';manualMinute=false;dirty=true;status.textContent='';paintLog();
     }catch(error){status.textContent=error.message;}
    };
    eventButtons.append(control);
@@ -1167,7 +1251,7 @@ async function openFriendlyLive(requested){
   const details=button('Dades i jugadors');
   details.onclick=()=>{if(busy)return;if(dirty&&!root.confirm('Vols obrir les dades del partit sense desar aquests canvis?'))return;void openEditor(record);};
   footer.append(details,save);
-  form.append(board,mode,detailFields,eventButtons,counters,ledger,
+  form.append(board,phaseControls,mode,playerLabel,eventArea,detailFields,counters,ledger,
     make('p','zok-friendly-note',shared?'El marcador es publica. Les incidències i els noms que anotis queden a la còpia privada.':'El marcador i les incidències es desen a la còpia privada.'),status,footer);
   form.onsubmit=async e=>{
    e.preventDefault();if(busy)return;
@@ -1204,6 +1288,7 @@ async function openFriendlyLive(requested){
    finally{busy=false;save.disabled=false;}
   };
   d.replaceChildren(titleBar('Edita partit'),make('p','zok-friendly-note',record.category+' · '+longDate.format(new Date(record.date+'T12:00:00Z'))+' · '+record.time),form);
+  const timer=setInterval(()=>{if(token!==openingId||!d.open){clearInterval(timer);return;}updateClock();},1000);
  }catch(error){status.textContent=error.message||'No s’ha pogut obrir aquest amistós.';}
 }
 async function openEditor(record=null,draft=false,duplicate=false){
