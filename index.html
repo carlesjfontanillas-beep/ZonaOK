@@ -645,16 +645,16 @@ body main.app #home-cards[data-visors="8"]>.zok-home-official .teams>.side{displ
 
 <style id="zok-home-viewport-pages">
 /* All visor layouts use an independent, vertically snapped viewport. */
-html:has(body.zok-home-paging-active.zok-ui-home:not(.zok-eq-mode)),body.zok-home-paging-active.zok-ui-home:not(.zok-eq-mode){overflow:hidden!important;overscroll-behavior-y:none}
+html:has(body.zok-home-paging-active.zok-ui-home:not(.zok-eq-mode):not(.zok-recent-mode)),body.zok-home-paging-active.zok-ui-home:not(.zok-eq-mode):not(.zok-recent-mode){overflow:hidden!important;overscroll-behavior-y:none}
 html:has(body.zok-eq-mode),body.zok-eq-mode{overscroll-behavior-y:none}
-body.zok-home-shell.zok-home-paging-active main.app{padding-bottom:0!important}
+body.zok-home-shell.zok-home-paging-active:not(.zok-recent-mode) main.app{padding-bottom:0!important}
 body.zok-home-shell .bottom.zok-bottom-nav{
  position:fixed!important;inset:auto 0 0!important;transform:none!important;
  width:min(100%,480px)!important;box-sizing:border-box;margin:0 auto!important;
  padding:2px max(6px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(6px,env(safe-area-inset-left,0px))!important;
 }
 body.zok-home-shell .bottom.zok-bottom-nav .navbtn{margin-bottom:0!important}
-body.zok-home-shell:not(.zok-home-paging-active) main.app{
+body.zok-home-shell:is(:not(.zok-home-paging-active),.zok-recent-mode) main.app{
  padding-bottom:calc(var(--zok-bottom-measured,calc(54px + env(safe-area-inset-bottom,0px))) + 7px)!important;
 }
 @media (max-height:450px) and (orientation:landscape){
