@@ -1,6 +1,7 @@
 (()=>{
 'use strict';
 const D=window.ZonaOKJugadors,host=document.getElementById('jugadors-favorits');if(!D||!host)return;
+host.querySelector('[data-zok-player-placeholder]')?.remove();
 const el=(t,c,s)=>{const n=document.createElement(t);if(c)n.className=c;if(s!==undefined)n.textContent=s;return n};
 const btn=(s,f)=>{const b=el('button','zok-jp-btn',s);b.type='button';b.onclick=f;return b};
 const byName=(a,b)=>a.name.localeCompare(b.name,'ca',{sensitivity:'base'});
@@ -91,8 +92,10 @@ window.addEventListener('zonaok:jugadors-loaded',reloadPickers);
 window.addEventListener('zonaok:he-jugadors-loaded',reloadPickers);
 window.addEventListener('zonaok:ws-jugadors-loaded',reloadPickers);
 function loadHE(){if(['all','esp'].includes(mode()))HE()?.load();if(['all','ws'].includes(mode()))WS()?.load();}
-window.addEventListener('zonaok:federacio-canvi',loadHE);
-loadHE();
+let extraPlayersStarted=!window.ZonaOKDeferFavoritesPlayers;
+window.addEventListener('zonaok:favorites-load-player-catalog',()=>{extraPlayersStarted=true;loadHE()});
+window.addEventListener('zonaok:federacio-canvi',()=>{if(extraPlayersStarted)loadHE()});
+if(extraPlayersStarted)loadHE();
 input.oninput=render;input.addEventListener('keydown',e=>{if(e.key==='Escape'){input.value='';render()}});
 window.addEventListener('pageshow',e=>{if(e.persisted)render()});
 window.addEventListener('storage',e=>{if(e.key==='zonaok.jugadors.preferences.v1'||e.key==='ZONAOK_HE_JUGADORS_FAVORITS_V1'||e.key==='ZONAOK_WS_JUGADORS_FAVORITS_V1'||e.key===null)render()});

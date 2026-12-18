@@ -26,6 +26,9 @@
   const catalogOnly = !nodes.groups && !!document.getElementById('zok-push-settings');
   let catalog = {clubs: [], teams: [], categories: [], competitions: [], teamRecords: [], agendaRows: [], clubLogos: {}, clubNameLookup: new Map()};
   let fullCatalog=null;
+  const emptyCatalog=catalog;
+  const clubsEarly=new Map(),clubsRequest=new Map();
+  let standingsRequest=null,catalogFailed=false,playersActivated=false,hcStarted=false;
   const persistentPlayerSection=document.getElementById('jugadors-favorits');
   const federationMode=()=>window.ZonaOKFederacions?.mode||'all';
   let selected = readSelection();
@@ -73,6 +76,49 @@
   }
   const isVenue = name => /^(?:PAVELLO|POLIESPORTIU|PISTA\s+\d|MUNICIPAL D ESPORTS)/.test(norm(name));
   const clubCatalog = () => import('./zonaok-club-catalog.mjs?v=20261215-club-id1');
+  function hcStandings(){
+    if(!standingsRequest)standingsRequest=fetch('zonaok-classificacions.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({}));
+    return standingsRequest;
+  }
+  async function primeClubs(mode){
+    if(fullCatalog)return;
+    const F=window.ZonaOKFederacions;
+    const modes=mode==='all'?['cat','esp','ws']:[mode];
+    await Promise.allSettled(modes.map(which=>{
+      if(!clubsRequest.has(which))clubsRequest.set(which,(async()=>{
+        const [packet,{makeClubResolver}]=await Promise.all([
+          which==='esp'?F?.load('classificacions'):which==='ws'?F?.loadWS('classificacions'):hcStandings(),clubCatalog()
+        ]);
+        if(fullCatalog)return;
+        const groups=which==='ws'?F?.wsStandings():packet?.competitions||packet?.leagues;
+        const records=Object.values(groups||{}).flatMap(g=>(Array.isArray(g.standings)?g.standings:[]).filter(r=>r?.team&&!isVenue(r.team)).map(r=>({team:r.team,category:g.name||g.category,competition:g.competition||g.name,leagueId:g.leagueId})));
+        if(!records.length)return;
+        const logos=which==='cat'?Object.fromEntries(Object.values(groups||{}).flatMap(g=>(Array.isArray(g.standings)?g.standings:[]).filter(r=>r?.team&&/\/fecapa\/images\/logos_clubes\//i.test(String(r.teamLogo||''))).map(r=>[r.team,r.teamLogo]))):{};
+        const resolve=makeClubResolver(records,logos),clubs=sorted(records.map(resolve));
+        clubsEarly.set(which,clubs);
+        if(federationMode()===which||federationMode()==='all'){
+          render();
+          if(!catalogFailed&&nodes.status)nodes.status.textContent='Carregant la resta d’opcions…';
+        }
+      })().catch(()=>{}));
+      return clubsRequest.get(which);
+    }));
+  }
+  function progressiveCatalog(){
+    const mode=federationMode();
+    const available=mode==='all'?[...selected.clubs,...[...clubsEarly.values()].flat()]:clubsEarly.get(mode)||[];
+    const clubs=sorted(available);return {...emptyCatalog,clubs,clubNameLookup:new Map(clubs.map(c=>[norm(c),c]))};
+  }
+  function activatePlayers(){
+    playersActivated=true;
+    const mode=federationMode();
+    if((mode==='all'||mode==='cat')&&!hcStarted){
+      const refresh=window.ZonaOKRefreshPlayers;
+      if(typeof refresh==='function'){hcStarted=true;void Promise.resolve(refresh()).then(ok=>{if(!ok)hcStarted=false},()=>{hcStarted=false});}
+    }
+    window.dispatchEvent(new Event('zonaok:favorites-load-player-catalog'));
+  }
+  const afterPaint=handler=>requestAnimationFrame(()=>requestAnimationFrame(handler));
   function buildCatalog(agenda, classifications, clubLogos = {}, makeClubResolver) {
     const teamRecords = new Map();
     const categories = [];
@@ -337,7 +383,7 @@
       list.replaceChildren(fragment);
     }
     input.addEventListener('input',()=>{categorySearch=input.value;draw();});
-    draw();return section;
+    section.addEventListener('zonaok:favorite-fold-open',draw,{once:true});return section;
   }
   function renderCount() {
     const mode=federationMode(),F=window.ZonaOKFederacions,inMode=v=>!F.hiddenCompetition(v)&&(mode==='all'||(mode==='ws'?F.isWSName(v):mode==='esp'?F.isState(v):!F.isState(v)&&!F.isWSName(v)));
@@ -345,7 +391,8 @@
     nodes.count.textContent = `${count} ${count === 1 ? 'seleccionat' : 'seleccionats'}`;
   }
   function render() {
-    if(fullCatalog)catalog=projectCatalog(fullCatalog,federationMode());
+    catalog=fullCatalog?projectCatalog(fullCatalog,federationMode()):progressiveCatalog();
+    nodes.clear.disabled=!fullCatalog&&federationMode()!=='all';
     const query='';const matchingClubs=new Set();
     const hasClubScope = selected.clubs.some(club => catalog.clubs.includes(club));
     const allActive = showAllOptions || !hasClubScope;
@@ -389,6 +436,7 @@
       });
       const availableIds = new Set(options.map(optionId));
       amount.textContent = `${selected[key].filter(id => availableIds.has(id)).length} / ${options.length}`;
+      function paintOptions(){
       for (const option of options) {
         const id = optionId(option);
         const label = optionLabel(option);
@@ -448,10 +496,15 @@
       if (!catalog[key].length) {
         const empty = document.createElement('p');
         empty.className = 'zok-favorite-empty';
-        empty.textContent = 'No hi ha dades disponibles en els JSON publicats.';
+        empty.textContent = !fullCatalog&&!catalogFailed?'Carregant opcions…':'No hi ha dades disponibles en els JSON publicats.';
         list.append(empty);
       }
-      filterBox();section.append(list);
+      filterBox();
+      if(key==='teams')window.dispatchEvent(new CustomEvent('zonaok:team-pickers-rendered'));
+      }
+      section.append(list);
+      if(key==='clubs')paintOptions();
+      else section.addEventListener('zonaok:favorite-fold-open',paintOptions,{once:true});
       nextGroups.append(section);
     }
     // Keep the mounted player section alive until the new catalog is ready.
@@ -498,9 +551,8 @@
   }
   async function load() {
     try {
-      const [agendaResponse, standingsResponse, {makeClubResolver}] = await Promise.all([
-        fetch(`zonaok-tots-partits.json?favorits=${Date.now()}`, {cache: 'no-store'}),
-        fetch(`zonaok-classificacions.json?favorits=${Date.now()}`, {cache: 'no-store'}).catch(() => null),clubCatalog()
+      const [agendaResponse, standings, {makeClubResolver}] = await Promise.all([
+        fetch('zonaok-tots-partits.json', {cache: 'no-cache'}),hcStandings(),clubCatalog()
       ]);
       if (!agendaResponse.ok) throw new Error(`Agenda total: ${agendaResponse.status}`);
       const raw = await agendaResponse.json();
@@ -508,11 +560,6 @@
       const packet = {...raw,schema:'zonaok-all-v1',kind:'agenda',rows:raw.matches,capturedAt:raw.updatedAt,publishedAt:raw.updatedAt};
       if (packet?.schema !== 'zonaok-all-v1' || packet?.kind !== 'agenda' || !Array.isArray(packet.rows) || !packet.rows.length)
         throw new Error('L’agenda total està buida o té un format incorrecte.');
-      let standings = {};
-      if (standingsResponse?.ok) {
-        try { standings = await standingsResponse.json(); }
-        catch (error) { console.warn('Favorits: classificacions no disponibles', error); }
-      }
       // Catàleg compartit HC/HE; la vista filtra sense eliminar preferències.
       if(window.ZonaOKFederacions){const F=window.ZonaOKFederacions;await Promise.all([F.load('agenda'),F.load('classificacions'),...['agenda','resultats','classificacions','clubs'].map(k=>F.loadWS(k))]);const rows=F.agendaRows(packet.rows,'all');const groups=F.standings(standings.competitions||standings.leagues||{},'all');buildCatalog(rows,{...standings,competitions:groups},packet.clubLogos||{},makeClubResolver);}else buildCatalog(packet.rows,standings,packet.clubLogos||{},makeClubResolver);
       if (catalogOnly) return;
@@ -526,14 +573,11 @@
         window.dispatchEvent(new CustomEvent('zonaok:push-catalog-error'));
         return;
       }
-      nodes.status.textContent = 'No s’ha pogut carregar l’agenda total. Revisa zonaok-tots-partits.json i torna-ho a provar.';
-      const playerSection = persistentPlayerSection;
-      nodes.groups.replaceChildren();
-      if (playerSection) nodes.groups.append(playerSection);
-      const message = document.createElement('p');
-      message.className = 'empty';
-      message.textContent = 'Els clubs, equips, partits i escuts es carreguen de zonaok-tots-partits.json.';
-      nodes.groups.append(message);
+      catalogFailed=true;
+      nodes.status.textContent = 'No s’ha pogut completar el catàleg. Es mantenen els clubs disponibles i les seleccions desades.';
+      render();
+    } finally {
+      if(!catalogOnly)afterPaint(()=>window.requestIdleCallback?window.requestIdleCallback(activatePlayers,{timeout:1200}):setTimeout(activatePlayers,150));
     }
   }
   if (catalogOnly) {
@@ -565,8 +609,14 @@
     selected = readSelection();
     render();
   });
-  window.addEventListener('zonaok:federacio-canvi',()=>{clearSearchAfterSelection();render();});
+  window.addEventListener('zonaok:federacio-canvi',()=>{clearSearchAfterSelection();render();if(!fullCatalog)void primeClubs(federationMode());if(playersActivated)activatePlayers();});
+  nodes.groups.addEventListener('zonaok:favorite-fold-open',e=>{if(['Jugadors','Equips'].includes(e.detail))activatePlayers();});
   window.addEventListener('zonaok:jugadors-loaded',render);
   window.addEventListener('zonaok:jugador-equip',e=>{const {teamId,playerId,name}=e.detail||{};if(!selected.teams.includes(teamId))return;if(playerId){selected.playerIds[teamId]=playerId;selected.teamNames[teamId]=String(name).slice(0,80)}else{delete selected.playerIds[teamId];delete selected.teamNames[teamId]}save();render()});
-  load();
+  render();
+  afterPaint(()=>{
+    const early=primeClubs(federationMode());
+    // The full agenda must not block first paint or wait forever for a small preview.
+    Promise.race([early,new Promise(resolve=>setTimeout(resolve,900))]).then(()=>afterPaint(load));
+  });
 })();

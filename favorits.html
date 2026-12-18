@@ -8,12 +8,12 @@
   <title>Favorits · ZonaOK</title>
   <link rel="stylesheet" href="style.css?v=20261118-season">
   <link rel="stylesheet" href="favorits.css?v=20261130-favorits-3botons1">
-  <script defer src="favorits.js?v=20261215-club-id2"></script>
+  <script>window.ZonaOKPlayersLazy=true;window.ZonaOKDeferFavoritesPlayers=true;</script><script defer src="favorits.js?v=20261218-favorits-progressius1"></script>
   <link rel="stylesheet" href="jugadors.css?v=20261125-selector1">
   <script defer src="jugadors-dades-prova.js?v=20261125-cerca-nav2"></script>
   <script defer src="jugadors-data.js?v=20261202-hc-he-filtres3"></script>
   <script defer src="zonaok-rfep-preview.js?v=20261206-he-scope1"></script>
-  <script defer src="zonaok-ws-jugadors.js?v=20261211-ws3"></script><script defer src="jugadors-favorits.js?v=20261216-favorits-rapids1"></script>
+  <script defer src="zonaok-ws-jugadors.js?v=20261211-ws3"></script><script defer src="jugadors-favorits.js?v=20261218-favorits-progressius1"></script>
 <link rel="stylesheet" href="zonaok-push-header.css?v=20261125-push6-page">
 <script src="zonaok-nav-shared.js?v=20261210-inicials-alineades1"></script>
 <link rel="stylesheet" href="zonaok-disseny.css?v=20261214-agenda-hc1">
@@ -93,6 +93,7 @@
         const expanded=open.has(key);
         section.classList.toggle('zok-folded',!expanded);
         button.setAttribute('aria-expanded',String(expanded));
+        if(expanded&&section.isConnected)section.dispatchEvent(new CustomEvent('zonaok:favorite-fold-open',{bubbles:true,detail:key}));
       }
       section.classList.add('zok-foldable');apply();
       if(open.has(key))section.scrollTop=positions.get(key)||0;
@@ -157,7 +158,12 @@
     </div>
     <p id="favorites-scope-note" class="zok-favorites-scope-note" role="status" aria-live="polite"></p>
   </section>
-  <div id="favorites-groups" class="zok-favorites-groups" aria-live="polite"><section id="jugadors-favorits" class="zok-favorite-group"><div id="jp-data-status" class="zok-jp-import"></div></section></div>
+  <div id="favorites-groups" class="zok-favorites-groups" aria-live="polite">
+    <section class="zok-favorite-group"><h2>Clubs</h2></section>
+    <section class="zok-favorite-group"><h2>Equips</h2></section>
+    <section id="jugadors-favorits" class="zok-favorite-group"><h2 data-zok-player-placeholder>Jugadors</h2><div id="jp-data-status" class="zok-jp-import"></div></section>
+    <section class="zok-favorite-group"><h2>Competició/Categories</h2></section>
+  </div>
   <p class="footer">Les seleccions es desen en aquest navegador. No cal crear cap compte.</p>
 </main>
 <script defer src="zonaok-promocions.js?v=20261205-ajuda-icones2"></script>
