@@ -690,7 +690,7 @@
   }
 
   function renderFriendlies(officialCount=null){
-    if(content)window.ZonaOKFriendlies?.renderResults(content,{counter,officialCount,period:activePeriod,missing:onlyMissingActa,renderCard:buildCard,matches:r=>clubMatches(r,clubFilter.value)&&categoryMatches(r,categoryFilter.value,availableCategories,selectedCategory)});
+    if(content)window.ZonaOKFriendlies?.renderResults(content,{counter,officialCount,period:activePeriod,seasonWindow:activePeriod==='season'?{hasPrevious:seasonStart>0,hasNext:seasonStart+seasonLimit<officialCount}:null,missing:onlyMissingActa,renderCard:buildCard,matches:r=>clubMatches(r,clubFilter.value)&&categoryMatches(r,categoryFilter.value,availableCategories,selectedCategory)});
   }
   function renderCards(focusRow) {
     const club = clubFilter.value, category = categoryFilter.value;
@@ -743,7 +743,7 @@
     } else {
     if(activePeriod==='season'){const now=madridTimeKey(new Date()),today=now.slice(0,10);if(seasonJump){const i=selected.findIndex(r=>r.iso>=today);const pivot=i<0?selected.length-1:i;seasonStart=Math.max(0,pivot-1);seasonLimit=100;seasonJump=false}seasonStart=Math.min(seasonStart,Math.max(0,selected.length-1));if(seasonStart>0){const prev=make('button','zok-season-more','↑ Partits anteriors ('+seasonStart+')');prev.type='button';prev.onclick=()=>{const n=Math.min(100,seasonStart);seasonStart-=n;seasonLimit+=n;renderCards()};content.append(prev)}}
     const shown=activePeriod==='season'?selected.slice(seasonStart,seasonStart+seasonLimit):selected;let lastDay='';for (const row of shown) {
-      if(activePeriod==='season'&&row.iso!==lastDay){lastDay=row.iso;content.append(make('h3','zok-season-day',prettyDate(row.iso)+(row.iso===madridTimeKey(new Date()).slice(0,10)?' · Avui':'')))}
+      if(activePeriod==='season'&&row.iso!==lastDay){lastDay=row.iso;const heading=make('h3','zok-season-day',prettyDate(row.iso)+(row.iso===madridTimeKey(new Date()).slice(0,10)?' · Avui':''));heading.dataset.zokSeasonDay=row.iso;content.append(heading)}
       const card = buildCard(row);
       card.dataset.zokAgendaTime=rowDateKey(row);
       if (row === visibleMatch) focusCard = card;
@@ -753,7 +753,7 @@
         return ['home','away'].map(side=>norm(teamLabel(row[side],teamKey(row[side],row[side+'Logo'],row,side),row,side))===norm(club));
       });
     }
-    if(activePeriod==='season'&&seasonStart+seasonLimit<selected.length){const more=make('button','zok-season-more','Més partits ↓');more.type='button';more.onclick=()=>{seasonLimit+=100;renderCards()};content.append(more)}
+    if(activePeriod==='season'&&seasonStart+seasonLimit<selected.length){const more=make('button','zok-season-more','Més partits ↓');more.type='button';more.dataset.zokSeasonNext='1';more.onclick=()=>{seasonLimit+=100;renderCards()};content.append(more)}
     }
     renderFriendlies(selected.length);
     if (publishedAt) {

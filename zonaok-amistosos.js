@@ -560,15 +560,30 @@ function drawTraining(r){
  calendar.onclick=()=>downloadEntryCalendar(r,'training');actions.append(maps,calendar);
  card.append(top,row,venue,actions);return card;
 }
-function integrate(host,rows,descending=false,counter=null,season=false,officialCount=null,render=drawCard){
+function integrate(host,rows,descending=false,counter=null,season=null,officialCount=null,render=drawCard){
  if(!host)return;
- for(const n of host.querySelectorAll(':scope > [data-friendly-id]'))n.remove();
+ for(const n of host.querySelectorAll(':scope > [data-friendly-id], :scope > [data-friendly-day]'))n.remove();
  const official=[...host.children].filter(x=>x.dataset.zokAgendaTime);
+ const headings=new Map([...host.children].filter(n=>n.dataset.zokSeasonDay).map(n=>[n.dataset.zokSeasonDay,n]));
+ const tail=season?host.querySelector(':scope > [data-zok-season-next]'):null;
+ if(season){
+   const start=season.hasPrevious?official[0]?.dataset.zokAgendaTime.slice(0,10):null;
+   const end=season.hasNext?official.at(-1)?.dataset.zokAgendaTime.slice(0,10):null;
+   rows=rows.filter(r=>(!start||r.date>=start)&&(!end||r.date<=end));
+ }
  for(const row of rows){
    const key=row.date+'T'+row.time;
    let next=official.find(x=>descending?x.dataset.zokAgendaTime<key:x.dataset.zokAgendaTime>key);
-   if(season&&next&&next.dataset.zokAgendaTime.slice(0,10)!==row.date&&next.previousElementSibling?.classList.contains('zok-season-day'))next=next.previousElementSibling;
-   host.insertBefore(applyEntryColor(row.kind==='training'?drawTraining(row):render(row),row),next||null);
+   if(season&&next&&next.dataset.zokAgendaTime.slice(0,10)!==row.date)next=headings.get(next.dataset.zokAgendaTime.slice(0,10))||next;
+   if(season&&!headings.has(row.date)){
+     const label=shortDay.format(new Date(row.date+'T12:00:00Z'))+(row.date===localNow().slice(0,10)?' · Avui':'');
+     const heading=make('h3','zok-season-day',label);heading.dataset.friendlyDay=row.date;
+     host.insertBefore(heading,next||tail||null);headings.set(row.date,heading);
+   }
+   const card=applyEntryColor(row.kind==='training'?drawTraining(row):render(row),row);
+   // Also tag cards made by the results renderer; refreshes replace rather than duplicate them.
+   card.dataset.friendlyId=row.id;card.dataset.zokAgendaTime=key;
+   host.insertBefore(card,next||tail||null);
  }
  host.classList.toggle('zok-friendly-present',rows.length>0);
  if(counter){const total=(officialCount??official.length)+rows.filter(r=>r.kind!=='training').length;counter.textContent=total+(total===1?' partit':' partits');}
@@ -641,7 +656,7 @@ function paint(){
  if(resultsView){
    const {host,period,missing,club,category,renderCard,matches}=resultsView,clubKey=norm(club),catKey=norm(category);
    const chosen=missing?[]:rows.filter(r=>inPeriod(r,period,now)&&(matches?matches(friendlyFixture(r)):(!clubKey||[r.home,r.away].some(t=>norm(t.name).includes(clubKey)))&&(!catKey||norm('Amistós '+r.category).includes(catKey)))).sort(period==='past'?(a,b)=>order(b,a):order);
-   integrate(host,chosen,period==='past',resultsView.counter,period==='season',resultsView.officialCount,r=>{
+   integrate(host,chosen,period==='past',resultsView.counter,period==='season'?(resultsView.seasonWindow||{}):null,resultsView.officialCount,r=>{
      if(!renderCard)return drawCard(r,true);
      const badge=friendlyBadge();
      if(r.durationMinutes){const label=make('span','zok-combined-badge');label.append(badge,make('small','zok-duration-chip',durationLabel(r.durationMinutes)));return renderCard(friendlyFixture(r),label,friendlyMore(r));}
