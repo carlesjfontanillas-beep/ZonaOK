@@ -1345,7 +1345,7 @@ body main.app #home-cards.zok-home-paged[data-visors="2"]>.zok-home-official>.ma
 body main.app #home-cards.zok-home-paged[data-visors="2"]>.zok-home-official>.match-date, body main.app #home-cards.zok-home-paged[data-visors="2"]>.zok-training-home>.zok-training-when{margin:0!important;padding-block:0!important;flex:none!important;gap:1px 5px!important;}
 body main.app #home-cards.zok-home-paged[data-visors="2"]>.zok-home-official .zok-duel-medium-date, body main.app #home-cards.zok-home-paged[data-visors="2"]>.zok-training-home .zok-duel-medium-date{font-size:clamp(10px,3.2vw,14px)!important;line-height:1!important;}
 body main.app #home-cards.zok-home-paged[data-visors="2"]>.zok-home-official > .match-date > strong, body main.app #home-cards.zok-home-paged[data-visors="2"]>.zok-training-home .zok-training-clock{font-size:clamp(19px,6.1vw,27px)!important;line-height:1!important;}
-body main.app #home-cards.zok-home-paged[data-visors="2"]>.zok-home-official{--zok-duel-two-crest:clamp(23px,calc(var(--zok-visor-crest,42px) * .79),48px)!important;}
+body main.app #home-cards.zok-home-paged[data-visors="2"]>.zok-home-official{--zok-duel-two-crest:clamp(23px,calc(var(--zok-visor-crest,42px) * .74),46px)!important;}
 body main.app #home-cards.zok-home-paged[data-visors="2"]>.zok-home-official.zok-visor-tight{--zok-duel-two-crest:clamp(21px,calc(var(--zok-visor-crest,42px) * .69),37px)!important;}
 body main.app #home-cards.zok-home-paged[data-visors="2"]>.zok-home-official>.teams .side strong{font-size:clamp(10px,2.85vw,13px)!important;line-height:1.04!important;}
 body main.app #home-cards.zok-home-paged[data-visors="2"]>.zok-home-official>.teams>.side{gap:3px!important;}
@@ -1363,6 +1363,13 @@ body main.app #home-cards.zok-home-paged[data-visors="2"]>.zok-home-official.zok
 body main.app #home-cards.zok-home-paged[data-visors="8"]>.zok-home-official[data-zok-duel-state="final"] > .teams{grid-template-columns:minmax(0,1fr) clamp(36px,12vw,70px) minmax(0,1fr)!important}
 body main.app #home-cards.zok-home-paged[data-visors="8"]>.zok-home-official[data-zok-duel-state="final"] > .teams .score{font-size:clamp(14px,4.7vw,27px)!important}
 
+
+/* Keep the friendly duration with the clock instead of stealing the team-name row. */
+body main.app #home-cards.zok-home-paged[data-visors="2"]>.zok-friendly-card.zok-home-official>.match-date>strong{grid-column:1;grid-row:1;justify-self:start;align-self:end}
+body main.app #home-cards.zok-home-paged[data-visors="2"]>.zok-friendly-card.zok-home-official>.match-date>.zok-home-event-duration{grid-column:1;grid-row:2;justify-self:start;align-self:start;font-size:clamp(8px,2.4vw,11px)!important}
+body main.app #home-cards.zok-home-paged[data-visors="2"]>.zok-friendly-card.zok-home-official>.match-date>.zok-duel-medium-date{grid-column:2;grid-row:1/3;align-self:center}
+body main.app #home-cards.zok-home-paged[data-visors="2"]>.zok-friendly-card.zok-home-official>.match-date>:not(strong):not(.zok-home-event-duration):not(.zok-duel-medium-date){display:none!important}
+body main.app #home-cards.zok-home-paged[data-visors="2"]>.zok-friendly-card.zok-home-official>.teams .side .crest{max-inline-size:40px!important;max-block-size:40px!important;}
 .zok-friendly-live .zok-friendly-live-actions-single{grid-template-columns:1fr}
 .zok-friendly-live .zok-friendly-field > input[hidden]{display:none!important}
 
