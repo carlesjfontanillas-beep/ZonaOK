@@ -12,9 +12,9 @@ const norm=x=>String(x||'').trim().normalize('NFC').replace(/\s+/g,' ').toUpperC
 const button=(text,action,klass)=>{const n=make('button',text,klass);n.type='button';n.onclick=action;return n;};
 const ow=(obj,key)=>Object.hasOwn(obj??{},key);
 const identity=x=>String(x??'').replace(/^(HC|HE|WS):/,'');
-function keyFor(row){
- if(!row||row.friendly||row.isFriendly||(row.homeScore!=null&&row.awayScore!=null&&!/EN JOC|DIRECTE|EN CURS/i.test(String(row.status||'')))||
-   /FINAL|ACABAT|SUSP[EÈ]S|AJORNAT/i.test(String(row.status||'')))return '';
+function keyFor(row,allowFinished=false){
+ if(!row||row.friendly||row.isFriendly||(!allowFinished&&((row.homeScore!=null&&row.awayScore!=null&&!/EN JOC|DIRECTE|EN CURS/i.test(String(row.status||'')))||
+   /FINAL|ACABAT|SUSP[EÈ]S|AJORNAT/i.test(String(row.status||'')))))return '';
  const scope=['HE','WS'].includes(row.federation)?row.federation:'HC';
  const league=identity(row.leagueId||row.league),match=identity(row.officialMatchId||row.matchId||row.id),id=scope+':'+league+':'+match;
  if(keyRe.test(id))return id;
@@ -99,6 +99,30 @@ function communityScore(row){
  const match=getShared(row),score=match&&scores.get(match.id);
  return score?.hasGoals?{home:score.home,away:score.away}:null;
 }
+function fixtureIdentity(row){
+ const key=eligible(row)?keyFor(row,true):'';
+ if(!key)return null;
+ const [,leagueId,matchId]=key.split(':');return {key:leagueId+'|'+matchId,leagueId,matchId,url:''};
+}
+async function readPublic(row){
+ const id=eligible(row)?keyFor(row,true):'';
+ if(!id)return null;
+ let feed;
+ try{feed=await call(id);}catch(error){if(error.message==='404')return null;throw error;}
+ if(feed?.source!=='community'||feed.matchId!==id||!Number.isInteger(feed.revision)||!Array.isArray(feed.events))throw Error('invalid community feed');
+ const seen=new Set(),events=[];
+ for(const x of feed.events.slice(0,400)){
+  if(!x||!uuid.test(x.id)||seen.has(x.id)||!ow(labels,x.kind))continue;seen.add(x.id);
+  const side=['home','away'].includes(x.side)?x.side:'',player=side&&ow(feed.rosters?.[side],x.playerId)?String(feed.rosters[side][x.playerId]).slice(0,140):'';
+  events.push({label:labels[x.kind],side,minute:Number.isInteger(x.minute)&&x.minute>=0&&x.minute<=120?x.minute:null,player});
+ }
+ return {events,revision:feed.revision};
+}
+function openReader(row){
+ if(!eligible(row))return;
+ const official=window.ZonaOKActaLinks?.savedUrl?.(row)||'';
+ window.ZonaOKActaFitxa?.open(row,official,'Incidències',{community:true});
+}
 function openPreferred(row){
  if(!localOpen(row))return;
  const shared=getShared(row);if(shared)open(row,shared.id);else openPersonal(row);
@@ -130,15 +154,15 @@ function openPersonal(row){
   home:sides('home'),away:sides('away'),homeScore,awayScore},makeOfficialNotes(current));
 }
 function updateButtons(){
- for(const n of document.querySelectorAll('.zok-community-trigger')){
+ for(const n of document.querySelectorAll('.zok-community-trigger,.zok-community-edit')){
   const row=mounted.get(n),key=personalKey(row),current=key?latestOfficial.get(key)||row:row;
   const local=key&&localOpen(current)&&typeof window.ZonaOKOfficialIncidentEditor==='function';
   const shared=current&&localOpen(current)&&getShared(current);
-  n.hidden=!current||!(local||shared);
-  n.textContent='Acta';
-  n.title=shared?'Acta en directe · Anotacions dels usuaris':'Acta en directe · Notes privades en aquest dispositiu';
+  const edit=n.classList.contains('zok-community-edit');
+  n.hidden=!current||!(edit?(local||shared):(localOpen(current)&&window.ZonaOKActaFitxa?.open));
+  n.title=edit?(shared?'Edita les incidències dels usuaris':'Edita les notes privades del partit'):'Consulta l’acta i les incidències del partit';
   n.setAttribute('aria-label',n.title);
-  if(shared&&officialNumbers(current)[0]===null)pollScore(shared);
+  if(!edit&&shared&&officialNumbers(current)[0]===null)pollScore(shared);
   n.style.setProperty('display',n.hidden?'none':'',n.hidden?'important':'');
  }
 }
@@ -165,11 +189,17 @@ function attach(container,row){
   if(kickoff<madrile.format(new Date(Date.now()-3*3600e3))||kickoff>madrile.format(new Date(Date.now()+24*3600e3)))return;
   rememberOfficial(row);
  }
- const existing=Array.from(container.children).find(n=>n.classList.contains('zok-community-trigger'));
- if(existing){mounted.set(existing,row);scheduleButtons();return;}
- const n=button('Acta',()=>{const r=mounted.get(n)||row;openPreferred(latestOfficial.get(personalKey(r))||r);},'light zok-community-trigger');n.hidden=true;n.style.setProperty('display','none','important');n.dataset.id=id;
- n.setAttribute('aria-label','Anota incidències del partit');n.title='Anota incidències del partit';n.setAttribute('aria-haspopup','dialog');
- mounted.set(n,row);container.append(n);scheduleButtons();if(id&&nearKickoff(row))void discover();
+ if(!personal)return;
+ const existing=Array.from(container.children).filter(n=>n.classList.contains('zok-community-trigger')||n.classList.contains('zok-community-edit'));
+ if(existing.length){for(const node of existing)mounted.set(node,row);scheduleButtons();return;}
+ function makeControl(label,mode,action){
+  const n=button(label,()=>{const r=mounted.get(n)||row;action(latestOfficial.get(personalKey(r))||r);},'light '+mode);
+  n.hidden=true;n.style.setProperty('display','none','important');n.dataset.id=id;n.setAttribute('aria-haspopup','dialog');mounted.set(n,row);return n;
+ }
+ const acta=makeControl('Acta','zok-community-trigger',openReader);
+ const pencil=makeControl('','zok-community-edit',openPreferred);
+ pencil.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 16 11-11 4 4L8 20H4zM13 7l4 4"/></svg>';
+ container.append(acta,pencil);scheduleButtons();if(id&&nearKickoff(row))void discover();
 }
 function style(){
  if(document.getElementById('zok-community-style'))return;
@@ -187,7 +217,7 @@ function getEditor(){
 function open(row,id){
  const m=listings.get(id);if(!m||Date.now()>=m.close)return;
  style();if(dialog?.open)dialog.close();
- const d=make('dialog','', 'zok-community-dialog');dialog=d;d.setAttribute('aria-label','Incidències comunitàries');
+ const d=make('dialog','', 'zok-community-dialog');dialog=d;d.setAttribute('aria-label','Edita les incidències comunitàries');
  const messages=make('p','Carregant les incidències…');messages.setAttribute('role','status');
  const info=make('p','Anotacions dels usuaris · No són dades oficials de FECAPA.','user-notes');
  const official=make('p','Marcador oficial FECAPA · —','zok-community-official'),score=make('h3','—'),teamBar=make('div','','row'),form=make('div','','row'),tiles=make('div','','tiles');
@@ -283,6 +313,6 @@ function open(row,id){
  document.body.append(d);d.showModal();void refresh();const loop=setInterval(refresh,5000);
  d.addEventListener('close',()=>{clearInterval(loop);d.remove();if(dialog===d)dialog=null;},{once:true});
 }
-window.ZonaOKCommunity={attach,communityScore,refresh:row=>{rememberOfficial(row);scheduleButtons();}};
+window.ZonaOKCommunity={attach,communityScore,eligible,fixtureIdentity,readPublic,refresh:row=>{rememberOfficial(row);scheduleButtons();}};
 setInterval(()=>{if(!document.hidden&&document.querySelector('.zok-community-trigger')){updateButtons();void discover();}},6000);
 })();

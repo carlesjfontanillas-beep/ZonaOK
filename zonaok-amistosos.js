@@ -622,8 +622,10 @@ async function eventMenu(kind,r,live=false){
  };
  d.append(form);
 }
-function friendlyMore(r){
- const b=button('Edita partit','zok-friendly-more');b.title='Edita partit';
+function friendlyMore(r,iconOnly=false){
+ const icon=iconOnly===true;
+ const b=button(icon?'':'Edita partit','zok-friendly-more'+(icon?' zok-friendly-more-icon':''));b.title='Edita partit';
+ if(icon)b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 16 11-11 4 4L8 20H4zM13 7l4 4"/></svg>';
  b.setAttribute('aria-label','Edita partit: '+r.home.name+' – '+r.away.name);
  b.onclick=()=>void eventMenu('friendly',r,true);return b;
 }
@@ -651,7 +653,7 @@ function drawCard(r,compact=false){
    card.classList.add('zok-friendly-compact');
    // La temporada amaga .match-top; el distintiu ha d'anar a la capçalera visible.
    const head=make('div','match-date zok-friendly-compact-head'),extra=make('div','zok-friendly-header-extra');
-   extra.append(friendlyBadge(),friendlyMore(r));if(r.durationMinutes)extra.append(make('small','zok-duration-chip',durationLabel(r.durationMinutes)));
+   extra.append(friendlyBadge(),friendlyMore(r,true));if(r.durationMinutes)extra.append(make('small','zok-duration-chip',durationLabel(r.durationMinutes)));
    head.append(make('small','zok-recent-day',shortDay.format(new Date(r.date+'T12:00:00Z'))),make('strong','zok-recent-time',r.time),extra);
    card.append(head,teams);return card;
  }
@@ -844,8 +846,8 @@ function paint(){
    integrate(host,chosen,period==='past',resultsView.counter,period==='season'?(resultsView.seasonWindow||{}):null,resultsView.officialCount,r=>{
      if(!renderCard)return drawCard(r,true);
      const badge=friendlyBadge();
-     if(r.durationMinutes){const label=make('span','zok-combined-badge');label.append(badge,make('small','zok-duration-chip',durationLabel(r.durationMinutes)));return renderCard(friendlyFixture(r),label,friendlyMore(r));}
-     return renderCard(friendlyFixture(r),badge,friendlyMore(r));
+     if(r.durationMinutes){const label=make('span','zok-combined-badge');label.append(badge,make('small','zok-duration-chip',durationLabel(r.durationMinutes)));return renderCard(friendlyFixture(r),label,friendlyMore(r,true));}
+     return renderCard(friendlyFixture(r),badge,friendlyMore(r,true));
    });
  }
  for(const [host,v] of attached){

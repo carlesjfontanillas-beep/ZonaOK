@@ -220,20 +220,47 @@ function keeperEditor(model,id,scope,onSaved){
  }
  paintNote(false);return box;
 }
-function open(row,url,initialTab='Resum'){
+function open(row,url,initialTab='Resum',options={}){
  if(root.ZonaOKFederacions?.hiddenCompetition(row))return;
- const isWS=row?.federation==='WS',isHE=row?.federation==='HE',id=isWS?{leagueId:String(row.leagueId||'').replace(/^WS:/,''),matchId:String(row.officialMatchId||row.matchId||'').replace(/^WS:/,'')}:isHE?heIdentity(row):identity(url);if(!id||(!isWS&&!isHE&&root.ZonaOKActaLinks?.savedUrl({actaUrl:url,leagueId:id.leagueId,matchId:id.matchId})===''))return;
+ const isWS=row?.federation==='WS',isHE=row?.federation==='HE',community=root.ZonaOKCommunity;
+ const communityEligible=community?.eligible?.(row)===true,communityReader=communityEligible&&options.community===true;
+ const hcIdentity=identity(url);
+ const id=isWS?{leagueId:String(row.leagueId||'').replace(/^WS:/,''),matchId:String(row.officialMatchId||row.matchId||'').replace(/^WS:/,'')}:isHE?heIdentity(row):hcIdentity||(communityReader?(community.fixtureIdentity(row)||{leagueId:'',matchId:'',key:'',url:''}):null);
+ if(!id||(!isWS&&!isHE&&!communityReader&&root.ZonaOKActaLinks?.savedUrl({actaUrl:url,leagueId:id.leagueId,matchId:id.matchId})===''))return;
  if(active?.open)active.close();
  const pos={x:scrollX,y:scrollY},d=el('dialog','zok-af-dialog');d.setAttribute('aria-label','Acta del partit');active=d;
  const head=el('header','zok-af-header'),label=el('div','');label.append(el('small','',isWS?'ZONAOK · WS':isHE?'ZONAOK · HE':'ZONAOK · FECAPA'),el('strong','','ACTA DEL PARTIT'));root.ZonaOKFederacions?.markFederation(d,row,label.querySelector('small'));
- const official=el('a','zok-af-official','Acta FECAPA ↗');official.href=id.url;official.target='_blank';official.rel='noopener noreferrer';
- const close=button('×',()=>d.close(),'zok-af-close');close.setAttribute('aria-label','Tancar acta');head.append(label);if(!isWS&&!isHE)head.append(official);head.append(close);
+ const official=el('a','zok-af-official','Acta FECAPA ↗');if(id.url)official.href=id.url;official.target='_blank';official.rel='noopener noreferrer';
+ const close=button('×',()=>d.close(),'zok-af-close');close.setAttribute('aria-label','Tancar acta');head.append(label);if(!isWS&&!isHE&&id.url)head.append(official);head.append(close);
  const body=el('div','zok-af-body'),top=el('div','zok-af-top'),tabs=el('div','zok-af-tabs'),content=el('div','zok-af-content');body.append(top,tabs,content);d.append(head,body);document.body.append(d);
- let current='Resum',loading=!isWS,model=isWS?wsMatchData(row,root.ZonaOKFederacions?.wsActa(row)):isHE?heMatchData(id,row,null):matchData(id,row,null,null,null),archive=null,archiveState='idle';
+ let current='Resum',loading=!isWS&&!!id.matchId,model=isWS?wsMatchData(row,root.ZonaOKFederacions?.wsActa(row)):isHE?heMatchData(id,row,null):matchData(id,row,null,null,null),archive=null,archiveState='idle';
  const hasTimeline=isWS||isHE||['4774','4775'].includes(id.leagueId);
- if(hasTimeline && initialTab==='Incidències')current=initialTab;
+ if((hasTimeline||communityReader)&&initialTab==='Incidències')current=initialTab;
+ let communityArchive=null,communityState='idle',communityBusy=false;
+ async function loadCommunity(){
+  if(!communityEligible||communityBusy||!community?.readPublic||!d.open)return;
+  communityBusy=true;const was=communityState,revision=communityArchive?.revision;
+  if(was==='idle'){communityState='loading';render();}
+  try{communityArchive=await community.readPublic(row);communityState='ready';}
+  catch(_){communityState='error';}
+  finally{communityBusy=false;if(d.open&&current==='Incidències'&&(was!==communityState||revision!==communityArchive?.revision))render();}
+ }
+ function showCommunity(){
+  if(!communityEligible||(!communityReader&&!communityArchive))return;
+  const section=el('section','zok-af-community');
+  section.append(el('h3','','Anotacions dels usuaris'),el('p','zok-af-muted','No són dades oficials de FECAPA.'));
+  if(communityArchive?.events?.length){
+   const list=el('ul','zok-af-community-list');
+   for(const e of communityArchive.events){
+    const who=e.side==='home'?row.home:e.side==='away'?row.away:'';
+    list.append(el('li','zok-af-event',[e.minute===null?'':e.minute+'′',e.label,who,e.player].filter(Boolean).join(' · ')));
+   }
+   section.append(list);
+  }else section.append(el('p','zok-af-muted',communityState==='loading'?'Carregant les anotacions…':communityState==='error'?'No s’han pogut llegir les anotacions.':'No hi ha anotacions compartides per a aquest partit.'));
+  content.append(section);
+ }
  function loadTimeline(){if(!hasTimeline||archiveState==='loading'||archiveState==='ready'||!root.ZonaOKLiveIncidents?.readArchive)return;archiveState='loading';root.ZonaOKLiveIncidents.readArchive(model.fixture,id.leagueId,id.matchId).then(result=>{archive=result;archiveState='ready';}).catch(()=>{archiveState='error';}).finally(()=>{if(d.open&&current==='Incidències')render()});}
- const names=['Resum','Jugadors','Incidències','Arbitratge'];const controls=names.map(n=>button(n,()=>{current=n;if(n==='Incidències')loadTimeline();render()},''));
+ const names=['Resum','Jugadors','Incidències','Arbitratge'];const controls=names.map(n=>button(n,()=>{current=n;if(n==='Incidències'){loadTimeline();void loadCommunity();}render()},''));
  tabs.append(...controls);
  function render(){
   const {fixture:f,sides,details}=model,home=f.home||'Local',away=f.away||'Visitant';
@@ -279,12 +306,13 @@ function open(row,url,initialTab='Resum'){
     if(gcs)content.prepend(gcs);
    }
   }else if(current==='Incidències'){
+   showCommunity();
    if(hasTimeline){
     const title=el('h3','','Cronologia del partit');content.append(title);
     if(archive){const at=new Date(archive.observedAt);content.append(el('p','zok-af-muted','Última lectura '+(isWS?'WSE':isHE?'RFEP':'FECAPA')+': '+(isNaN(at.getTime())?'—':at.toLocaleString('ca-ES',{timeZone:'Europe/Madrid',dateStyle:'short',timeStyle:'short'}))+' · '+(archive.incidents?.length||0)+' incidències registrades.'));const timeline=el('div','zok-li-list');content.append(timeline);root.ZonaOKLiveIncidents?.renderTimeline(timeline,archive,f);if(!archive.incidents?.length)content.append(el('p','zok-af-muted','No hi ha incidències detallades en la lectura conservada.'));}
     else content.append(el('p','zok-af-muted',archiveState==='loading'?'Carregant l’historial del directe…':archiveState==='error'?'No s’ha pogut llegir l’historial del directe.':'No hi ha historial del directe guardat per a aquest partit.'));
    }
-   content.append(el('h3','',hasTimeline?'Resum de l’acta oficial':'Gols, targetes i faltes'));
+   content.append(el('h3','',(hasTimeline||communityReader||communityArchive)?'Resum de l’acta oficial':'Gols, targetes i faltes'));
    let count=0;
    for(const side of ['home','away']){const list=sides[side].filter(a=>['goals',...Object.keys(colors)].some(k=>int(a.stats?.[k])&&a.stats[k]>0));if(!list.length)continue;count+=list.length;const section=el('div','zok-af-incident-team');section.dataset.side=side;section.append(el('h4','',(side==='home'?'LOCAL · ':'VISITANT · ')+(side==='home'?home:away)));for(const a of list){const r=el('div','zok-af-event'),vals=el('div','');r.append(playerLink(a));if(a.stats.goals>0)vals.append(el('b','',a.stats.goals+(a.stats.goals===1?' gol':' gols')));for(const k of Object.keys(colors))if(a.stats[k]>0){vals.append(icon(k),el('span','',fmt(a.stats[k])))}r.append(vals);section.append(r)}content.append(section)}
    if(!count)content.append(el('p','zok-af-muted','No hi ha incidències individuals importades.'));
@@ -294,8 +322,9 @@ function open(row,url,initialTab='Resum'){
   }
   if(!loading)content.append(el('p','zok-af-muted',(isWS?'Font: WSE':isHE?'Font: RFEP':'Font: FECAPA')+' · Dades publicades a ZonaOK. Les dades poden ser parcials.'));
  }
- d.addEventListener('close',()=>{d.remove();if(active===d){active=null;requestAnimationFrame(()=>scrollTo(pos.x,pos.y))}},{once:true});
- render();d.showModal();root.ZonaOKKeepers?.loadPublic(root.ZonaOKKeepers.recordKey(isWS?'WS':isHE?'HE':'HC',id.leagueId,id.matchId)).then(()=>{if(d.open&&current==='Jugadors')render()}).catch(()=>{});if(current==='Incidències')loadTimeline();if(isWS)return;if(isHE){heData().then(packet=>{if(!d.open)return;model=heMatchData(id,row,packet);loading=false;render();if(!packet)content.prepend(el('p','zok-af-muted','No s’han pogut carregar les actes HE.'));});return;}data().then(([catalog,master,state])=>{if(!d.open)return;model=matchData(id,row,catalog,master,state);loading=false;render()});
+ const timer=communityReader?setInterval(()=>{if(current==='Incidències')void loadCommunity();},12000):0;
+ d.addEventListener('close',()=>{if(timer)clearInterval(timer);d.remove();if(active===d){active=null;requestAnimationFrame(()=>scrollTo(pos.x,pos.y))}},{once:true});
+ render();d.showModal();if(current==='Incidències')void loadCommunity();if(!id.matchId&&!isHE&&!isWS)return;root.ZonaOKKeepers?.loadPublic(root.ZonaOKKeepers.recordKey(isWS?'WS':isHE?'HE':'HC',id.leagueId,id.matchId)).then(()=>{if(d.open&&current==='Jugadors')render()}).catch(()=>{});if(current==='Incidències')loadTimeline();if(isWS)return;if(isHE){heData().then(packet=>{if(!d.open)return;model=heMatchData(id,row,packet);loading=false;render();if(!packet)content.prepend(el('p','zok-af-muted','No s’han pogut carregar les actes HE.'));});return;}data().then(([catalog,master,state])=>{if(!d.open)return;model=matchData(id,row,catalog,master,state);loading=false;render()});
 }
 root.ZonaOKActaFitxa={open,loadKeeperDefaults};root.ZonaOKWSActa={open};
 })(typeof window!=='undefined'?window:globalThis);
