@@ -559,7 +559,7 @@ function makePlanningImage(plan,privateAddresses,returnCanvas=false){
    text('ZONA',pad,34,41,'#ffffff',true);g.font=font(41,true);text('OK',pad+g.measureText('ZONA').width,34,41,'#fbc252',true);
    text('Planning familiar',pad,93,30,'#d7e9f4',true);rect(width-pad-104,24,104,104,25,'#173b58');pictogram('route',width-pad-82,45,60,'#fbc252');
    const breaks=[],links=[];let y=150;if(plan.unassigned.length){text('⚠ '+plan.unassigned.length+' activitat(s) sense assignar',pad,y,24,'#fbc252',true);y+=extra;}
-   const colors=['#24618c','#a13f6c','#895f13','#176e51'],chipColors=['#d9eafb','#fbe2ec','#ffedbe','#d5f0e5'],ink='#102e48',muted='#48566a',routeInk='#24618c',warning='#965a0b',x=pad+32;
+   const colors=['#24618c','#a13f6c','#895f13','#176e51'],chipColors=['#bad6ee','#fbe2ec','#ffedbe','#d5f0e5'],ink='#102e48',muted='#48566a',routeInk='#24618c',warning='#965a0b',x=pad+32;
    const time=(value,left,top,w,accent)=>{
     const [main,...qualifier]=hhmm(value).split(' ');
     const centered=(v,top,size,color,bold)=>{g.font=font(size,bold);text(v,left+(w-g.measureText(v).width)/2,top,size,color,bold);};
@@ -568,7 +568,7 @@ function makePlanningImage(plan,privateAddresses,returnCanvas=false){
    };
    for(const b of blocks){
     const {d,events,notices,retTravel,retAddress,meal}=b,col=colors[d.p%colors.length],chip=chipColors[d.p%chipColors.length];
-    rect(pad,y,cardW,b.h,24,'#edf2f6');
+    rect(pad,y,cardW,b.h,24,'#e0e7ed');
     g.save();g.beginPath();if(g.roundRect)g.roundRect(pad,y,cardW,b.h,24);else g.rect(pad,y,cardW,b.h);g.clip();g.fillStyle=chip;g.fillRect(pad,y,cardW,b.headingH+32);g.restore();
     rect(pad,y,8,b.h,4,col);
     let at=y+19;
@@ -579,7 +579,7 @@ function makePlanningImage(plan,privateAddresses,returnCanvas=false){
      const l=e.l;at+=e.eventGap/2;if(e.eventGap){g.fillStyle=col;g.fillRect(x,at,inner,4);}at+=14+e.eventGap/2;
      const eventTop=at;
      if(e.maps){
-      const pinX=x+inner-pinSize;rect(pinX,at,pinSize,pinSize,16,'#dcebf6');
+      const pinX=x+inner-pinSize;rect(pinX,at,pinSize,pinSize,16,'#c2d9ea');
       pictogram('pin',pinX+17,at+17,36,routeInk);
       links.push({x:pinX,y:at,w:pinSize,h:pinSize,url:e.maps,label:e.label});
      }
@@ -588,7 +588,7 @@ function makePlanningImage(plan,privateAddresses,returnCanvas=false){
      for(const line of e.title){text(line,x,at,29,'#41576b',false);at+=36;}
      at=eventTop+e.lead;
      for(const line of e.origin){text(line,x,at,24,muted);at+=32;}
-     rect(x,at,inner,e.travelH,14,'#e6eef5');
+     rect(x,at,inner,e.travelH,14,'#cdd9e3');
      pictogram('car',x+14,at+13,26,col);text('ANADA',x+54,at+12,23,col,true);
      let ty=at+12;for(const line of e.travel){text(line,x+180,ty,25,muted);ty+=31;}
      at+=e.travelH;
@@ -597,7 +597,7 @@ function makePlanningImage(plan,privateAddresses,returnCanvas=false){
      const gap=8,w=(inner-gap*(cols.length-1))/cols.length;
      cols.forEach(([label,value],i)=>{
       const left=x+i*(w+gap),accent=i===0||i===2||i===4;
-      rect(left,at+7,w,e.timeH,12,accent?'#ffe2a1':'#e3edf6');
+      rect(left,at+7,w,e.timeH,12,accent?'#ffe2a1':'#cbd9e5');
       let size=19;g.font=font(size,true);
       while(size>14&&g.measureText(label).width>w-14)g.font=font(--size,true);
       text(label,left+(w-g.measureText(label).width)/2,at+15,size,muted,true);
@@ -605,7 +605,7 @@ function makePlanningImage(plan,privateAddresses,returnCanvas=false){
      });
      at+=e.timeH+19;
     }
-    rect(x,at,inner,b.returnH,14,'#e6eef5');
+    rect(x,at,inner,b.returnH,14,'#cdd9e3');
     pictogram('home',x+14,at+13,26,col);text('RETORN',x+54,at+12,23,col,true);
     let ry=at+12;
     for(const line of retTravel){text(line,x+180,ry,25,muted);ry+=31;}
