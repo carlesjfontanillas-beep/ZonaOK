@@ -631,7 +631,7 @@ function drawCard(r,compact=false){
  const actions=make('div','match-actions');
  if(r.venue){const maps=make('a','light','↗ Google Maps');maps.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(r.venue);maps.target='_blank';maps.rel='noopener';actions.append(maps);}
  {const cal=button('▦ Calendari','zok-calendar-btn');cal.onclick=()=>downloadEntryCalendar(r,'friendly');actions.append(cal);}
- if(actions.childElementCount)card.append(actions);return card;
+ if(actions.childElementCount)card.append(actions);const detail=button('Detall','zok-home-detail-btn');detail.onclick=()=>openFriendlyDetails(r);card.classList.add('zok-home-official');card.append(detail);return card;
 }
 function statsSummary(r){
  const detail=make('details','zok-friendly-stats-summary');detail.append(make('summary','',r.statsOnDevice?'Detall de gols · Només en aquest dispositiu':'Detall de gols'));
