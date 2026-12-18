@@ -111,10 +111,15 @@ async function rosterFor(t, onlyLeague=''){
 window.ZonaOKFriendlyRoster=async (t,{exactLeague=false}={})=>{
  if(!t?.name||!t?.category||!['HC','HE','WS'].includes(t.scope))return [];
  if(!cache)await load();
- const team=teams.get(teamKey(t.name,t.category,t.scope));
- if(!team||!team.groups.length)return [];
  const league=String(t.leagueId||'').replace(/^(HC|HE|WS):/,'').split(':')[0];
- return (await rosterFor(team,exactLeague?league:'')).map(p=>({name:p.name,playerId:p.id,goalkeeper:p.position==='goalkeeper'}));
+ const team=exactLeague
+  ?exactLinkedTeam({home:t.name,homeTeamId:t.teamId,leagueId:league,competition:t.category,federation:t.scope},'home',t.name)
+  :teams.get(teamKey(t.name,t.category,t.scope));
+ if(!team||!team.groups.length)return [];
+ // Some groups have no memberships yet; the exact team's season roster is still useful.
+ // The incident editor labels these as team candidates, never a confirmed match lineup.
+ const specific=exactLeague?await rosterFor(team,league):[];
+ return (specific.length?specific:await rosterFor(team)).map(p=>({name:p.name,playerId:p.id,goalkeeper:p.position==='goalkeeper'}));
 };
 function exactLinkedTeam(row,side,label){
  const raw=String(row?.[side]||'').trim();
