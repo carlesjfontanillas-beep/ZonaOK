@@ -732,7 +732,7 @@ function drawTraining(r,home=false){
   const chip=make('span','zok-training-duration','Durada: '+duration);
   row.append(chip);
  }
- const venue=make('div','zok-training-venue');const place=make('strong','','📍 '+r.venue);place.title=r.venue;venue.append(place);
+ const venue=make('div','zok-training-venue');const place=make('strong','','📍 '+(root.ZonaOKVenueLabel?.(r.venue)||r.venue));place.title=r.venue;venue.append(place);
  const actions=make('div','match-actions zok-training-actions'),maps=make('a','light','↗ Google Maps'),calendar=button('▦ Calendari','zok-calendar-btn');
  maps.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(r.venue);maps.target='_blank';maps.rel='noopener';
  maps.setAttribute('aria-label','Google Maps: '+r.venue);calendar.setAttribute('aria-label','Afegir al calendari: '+trainingLabel(r.type));
