@@ -2,7 +2,7 @@
 (() => {
 'use strict';
 const KEY='ZONAOK_PLANNING_PRIVATE_V1';
-const defaults={people:['Pare','Mare'],origin:'',destination:'',call:75,duration:120,margin:10,lunch:60,assign:{},routes:{},routeMeta:{},geo:{},geoOverride:{},saved:{},geoKey:''};
+const defaults={people:['Pare','Mare'],origin:'',destination:'',call:75,duration:120,margin:10,lunch:60,homeMin:45,stops:{},assign:{},routes:{},routeMeta:{},geo:{},geoOverride:{},saved:{},geoKey:''};
 const limit=(v,min,max,base)=>v!==''&&v!=null&&Number.isFinite(Number(v))?Math.min(max,Math.max(min,Math.round(Number(v)))):base;
 const clean=v=>String(v??'').trim().slice(0,200);
 const object=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};
@@ -10,8 +10,8 @@ let state=read(),storageError=false,dialog,items=[],view='plan',sharePreview=fal
 function read(){
  try{const x=JSON.parse(localStorage.getItem(KEY)||'{}');
  return {...defaults,people:[clean(x.people?.[0])||'Pare',clean(x.people?.[1])||'Mare',clean(x.people?.[2]),clean(x.people?.[3])],origin:clean(x.origin),destination:clean(x.destination),
- call:limit(x.call,0,180,75),duration:limit(x.duration,30,240,120),margin:limit(x.margin,0,60,10),lunch:limit(x.lunch,15,180,60),assign:object(x.assign),routes:object(x.routes),routeMeta:object(x.routeMeta),geo:object(x.geo),geoOverride:object(x.geoOverride),saved:object(x.saved),geoKey:clean(x.geoKey)};
- }catch(_){return {...defaults,people:[...defaults.people,'',''],assign:{},routes:{},routeMeta:{},geo:{},geoOverride:{},saved:{},geoKey:''};}
+ call:limit(x.call,0,180,75),duration:limit(x.duration,30,240,120),margin:limit(x.margin,0,60,10),lunch:limit(x.lunch,15,180,60),homeMin:limit(x.homeMin,0,240,45),stops:object(x.stops),assign:object(x.assign),routes:object(x.routes),routeMeta:object(x.routeMeta),geo:object(x.geo),geoOverride:object(x.geoOverride),saved:object(x.saved),geoKey:clean(x.geoKey)};
+ }catch(_){return {...defaults,people:[...defaults.people,'',''],assign:{},stops:{},routes:{},routeMeta:{},geo:{},geoOverride:{},saved:{},geoKey:''};}
 }
 function sharedGeoKey(){return clean(window.ZonaOKPlanningConfig?.geoapifyKey);}
 function effectiveGeoKey(){return sharedGeoKey()||state.geoKey;}
@@ -40,6 +40,23 @@ function collect(){
  }
  return [...result.values()].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
 }
+const stopKey=(date,p,fromId,toId)=>JSON.stringify([date,p,fromId,toId]);
+const travelMargin=(s,t)=>t===0?0:s.margin;
+function betweenOptions(s,d,previous,r,call){
+ const key=stopKey(d.date,d.p,previous.r.id,r.id),pref=object(s.stops?.[key]),mode=['direct','home','other'].includes(pref.mode)?pref.mode:'auto';
+ const other=clean(pref.other),from=previous.to,end=previous.end,to=r.venue;
+ const directTravel=routeMinutes(s,from,to),directDepart=directTravel==null?null:call-directTravel-travelMargin(s,directTravel);
+ const direct={mode:'direct',from,to,travel:directTravel,depart:directDepart,free:directDepart==null?null:directDepart-end,stop:null};
+ const via=(kind,point)=>{
+  const there=routeMinutes(s,from,point),onward=routeMinutes(s,point,to),arrival=there==null?null:end+there+travelMargin(s,there),depart=onward==null?null:call-onward-travelMargin(s,onward);
+  const free=arrival==null||depart==null?null:depart-arrival;
+  return {mode:kind,from:point,to,travel:onward,depart,free,stop:{kind,from,to:point,travel:there,depart:end,arrival,leave:depart,free}};
+ };
+ const home=via('home',s.origin),custom=via('other',other);
+ const recommended=home.free!=null&&home.free>=0&&(home.free>=s.homeMin||direct.free==null||direct.free<0)?'home':'direct';
+ const options={direct,home,other:custom},choice=mode==='auto'?recommended:mode;
+ return {key,mode,other,recommended,choice,options,selected:options[choice]};
+}
 function calculate(rows,s){
  const days=new Map(),unassigned=[];
  for(const r of rows){
@@ -57,13 +74,16 @@ function calculate(rows,s){
   let prev=s.origin,previousEnd=null;d.legs=[];d.issues=[];d.free=[];d.unknown=false;
   for(const r of d.events){
    const start=minute(r.time),call=start-(r.kind==='training'?0:s.call),end=start+(r.duration||s.duration);
-   const travel=routeMinutes(s,prev,r.venue),depart=travel==null?null:call-travel-(travel===0?0:s.margin);
-   const leg={from:prev,to:r.venue,travel,depart,call,start,end,r};
+   const gap=previousEnd==null?null:betweenOptions(s,d,d.legs.at(-1),r,call);
+   const from=gap?gap.selected.from:prev,travel=gap?gap.selected.travel:routeMinutes(s,from,r.venue),depart=travel==null?null:call-travel-travelMargin(s,travel);
+   const stop=gap?.selected.stop||null;
+   const leg={from,to:r.venue,travel,depart,call,start,end,r,gap,stop};
    if(previousEnd!=null){
-    if(previousEnd>call||(depart!=null&&previousEnd>depart))d.issues.push('No s’arriba a la convocatòria de '+r.title+' ('+hhmm(call)+').');
-    else if(depart!=null)d.free.push([previousEnd,depart]);
+    const freeStart=stop?stop.arrival:previousEnd;
+    if(previousEnd>call||(freeStart!=null&&depart!=null&&freeStart>depart))d.issues.push('No s’arriba a la convocatòria de '+r.title+' ('+hhmm(call)+').');
+    else if(freeStart!=null&&depart!=null)d.free.push([freeStart,depart]);
    }else if(depart!=null)d.free.push([0,depart]);
-   if(travel==null)d.unknown=true;
+   if(travel==null||(stop&&stop.arrival==null))d.unknown=true;
    d.legs.push(leg);prev=r.venue;previousEnd=end;
   }
   const to=s.destination||s.origin,travel=routeMinutes(s,prev,to);
@@ -113,6 +133,7 @@ function ensure(){
  css.textContent+=' .zpl-dialog .zpl-share-back{font-size:25px;line-height:1;min-width:34px;padding:3px 7px}.zpl-share-preview{margin-top:8px}.zpl-share-preview summary{cursor:pointer}.zpl-share-preview .zpl-preview{display:block;width:100%;margin-top:8px}.zpl-dialog #zpl-share .zpl-share-actions{margin-top:9px}.zpl-dialog #zpl-share p:empty{display:none}';
  css.textContent+=' .zpl-share-map-layer{position:relative;margin-top:8px}.zpl-share-preview .zpl-share-map-layer img{margin:0}.zpl-share-map-pin{position:absolute;display:block;box-sizing:border-box;border-radius:6px;touch-action:manipulation}.zpl-share-map-pin:focus-visible{outline:2px solid #fbc252;outline-offset:2px}';
  css.textContent+=' .zpl-dialog .zpl-plan-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.zpl-dialog .zpl-plan-actions button{min-width:0;padding:5px 3px;font-size:clamp(11px,3vw,13px);white-space:nowrap}.zpl-dialog .zpl-plan-actions button:disabled{opacity:.45;cursor:default}';
+ css.textContent+=' .zpl-gap{background:#102e48;border:1px solid #719cba66;border-radius:9px;padding:7px;margin:9px 0 4px;display:grid;gap:4px}.zpl-gap label{margin:0}.zpl-dialog .zpl-gap select{font-size:13px;min-height:32px;padding:4px 6px}.zpl-gap .zpl-gap-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.zpl-gap .zpl-gap-options>div{background:#1b405b;border-radius:6px;padding:5px;font-size:12px}.zpl-gap .zpl-gap-options strong{display:block;color:#fbc252}.zpl-gap .zpl-muted{font-size:11px}.zpl-gap .zpl-ok,.zpl-gap .zpl-warning{margin:0}';
  document.head.append(css);
 }
 const foldState=new Map();let planScroll=0;
@@ -130,15 +151,15 @@ function render(){
 }
 function renderPrefs(){
  const panel=el('div','zpl-prefs');dialog.append(panel);
- const privacy=el('details','zpl-prefs-help');privacy.append(el('summary','','Privat al dispositiu · Ubicacions a Geoapify'),paragraph('No es publiquen ni es sincronitzen les preferències. En prémer Calcular, les ubicacions necessàries s’envien a Geoapify; els noms de les persones i convocatòries no.'));panel.append(privacy);
- panel.append(el('h3','','Persones'));
+ const privacy=el('details','zpl-prefs-help');privacy.append(el('summary','','🔒 Privadesa'),paragraph('No es publiquen ni es sincronitzen les preferències. En prémer Calcular, les ubicacions necessàries s’envien a Geoapify; els noms de les persones i convocatòries no.'));panel.append(privacy);
+ panel.append(el('h3','','👤 Persones'));
  const people=el('div','zpl-grid zpl-prefs-grid');
  for(let i=0;i<4;i++){const nameField=field('Nom '+(i+1)+(i>=2?' (opcional)':''),'text',state.people[i],v=>{state.people[i]=clean(v)||(i===0?'Pare':i===1?'Mare':'');save();});people.append(nameField);}
- panel.append(people,el('h3','','Desplaçaments'));
+ panel.append(people,el('h3','','↔ Desplaçaments'));
  const places=el('div','zpl-grid zpl-prefs-grid');
- const origin=field('Sortida de casa','text',state.origin,v=>{state.origin=clean(v);save();});
- const destination=field('Arribada (si canvia)','text',state.destination,v=>{state.destination=clean(v);save();});destination.querySelector('input').placeholder='Igual que la sortida';places.append(origin,destination);panel.append(places);
- const routesHead=el('div','zpl-prefs-section-head');routesHead.append(el('h3','','Càlcul de rutes'));
+ const origin=field('🏠 Ubicació de casa','text',state.origin,v=>{state.origin=clean(v);save();});origin.querySelector('input').placeholder='Ex. Sant Celoni, carrer Major…';
+ const destination=field('📍 Retorn (opcional)','text',state.destination,v=>{state.destination=clean(v);save();});destination.querySelector('input').placeholder='Igual que casa';places.append(origin,destination);panel.append(places);
+ const routesHead=el('div','zpl-prefs-section-head');routesHead.append(el('h3','','🚗 Horaris i rutes'));
  if(sharedGeoKey())routesHead.append(el('span','zpl-ok','✓ Disponible'));
  panel.append(routesHead);
  if(!sharedGeoKey()){
@@ -146,8 +167,8 @@ function renderPrefs(){
  const signup=el('a','zpl-map','Obtén una clau gratuïta ↗');signup.href='https://myprojects.geoapify.com/';signup.target='_blank';signup.rel='noopener noreferrer';const keyHelp=el('details','zpl-prefs-help');keyHelp.append(el('summary','','Com configurar la clau'),paragraph('Configura-la una vegada al dispositiu. Limita la clau a l’origen d’aquesta web a MyProjects. No es desa a GitHub. Pots utilitzar una plaça o el centre del poble en comptes de la teva adreça.'));panel.append(signup,keyHelp);
  }
  const grid=el('div','zpl-grid zpl-prefs-grid zpl-prefs-numbers');
- for(const [label,k,min,max,base] of [['Convocatòria (min)','call',0,180,75],['Durada partit (min)','duration',30,240,120],['Marge trajecte (min)','margin',0,60,10],['Temps per dinar (min)','lunch',15,180,60]]){const input=field(label,'number',state[k],v=>{state[k]=limit(v,min,max,base);save();},min,max);input.querySelector('input').inputMode='numeric';grid.append(input);}
- const details=el('details','zpl-prefs-help');details.append(el('summary','','Com es calculen els horaris?'),paragraph('El punt d’arribada buit equival al de sortida. Els entrenaments comencen a l’hora indicada, sense convocatòria addicional.'));
+ for(const [label,k,min,max,base] of [['🏑 Convocatòria (min)','call',0,180,75],['🚿 Durada partit + dutxa (min)','duration',30,240,120],['🚗 Marge trajecte (min)','margin',0,60,10],['🍽 Dinar (min)','lunch',15,180,60],['🏠 Mínim a casa (min)','homeMin',0,240,45]]){const input=field(label,'number',state[k],v=>{state[k]=limit(v,min,max,base);save();},min,max);input.querySelector('input').inputMode='numeric';grid.append(input);}
+ const details=el('details','zpl-prefs-help');details.append(el('summary','','Com es calculen els horaris?'),paragraph('El punt d’arribada buit equival al de sortida. La durada predeterminada del partit inclou la dutxa. Els entrenaments comencen a l’hora indicada, sense convocatòria addicional. El mínim a casa determina quan es recomana tornar-hi entre partits.'));
  panel.append(grid,details,btn('Desa i obre Planning',()=>{save();items=collect();foldState.set('selection',true);view='plan';render();},'zpl-primary zpl-prefs-save'));
 }
 function selected(r){return state.assign[r.id]?.selected===true;}
@@ -183,9 +204,10 @@ function renderPlan(){
  if(geoOptions.size)renderGeoOptions(plan);
  for(const [idx,d] of plan.days.entries()){
   const ret=d.returnLeg,first=d.legs[0];const day=foldBox('day-'+d.date+'-'+d.p,dateLabel(d.date)+' · '+state.people[d.p],false,'zpl-box zpl-day');
-  const summary=el('div','zpl-day-summary');summary.append(el('span','',d.legs.length+' '+(d.legs.length===1?'partit':'partits')+' · '+hhmm(first.depart)+'–'+hhmm(ret.arrival)),el('span',d.unknown||d.issues.length?'zpl-warning':'zpl-ok',d.unknown?'Pendent':d.issues.length?'⚠ Conflicte':'✓ Compatible'));day.summary.append(summary);
+  const summary=el('div','zpl-day-summary');summary.append(el('span','',d.legs.length+' '+(d.legs.length===1?'partit':'partits')+' · '+hhmm(first.depart)+'–'+hhmm(ret.arrival)+(d.legs.some(l=>l.stop?.kind==='home')?' · 🏠':'')),el('span',d.unknown||d.issues.length?'zpl-warning':'zpl-ok',d.unknown?'Pendent':d.issues.length?'⚠ Conflicte':'✓ Compatible'));day.summary.append(summary);
   const box=day.box;
   for(const [i,leg] of d.legs.entries()){
+   if(leg.gap)box.append(renderBetween(leg));
    const event=el('div','zpl-leg');event.append(routeHeading(publicRoute(leg,i===0),leg.from,leg.to,leg.travel),el('div','zpl-match-title',leg.r.title),el('div','zpl-muted',displayVenue(leg.to)));
    const times=el('div','zpl-times');
    for(const [label,value] of [['Sortida',leg.depart],[leg.r.kind==='training'?'Inici':'Convocatòria',leg.call],['Partit',leg.start],['Final est.',leg.end]]){const cell=el('div');cell.append(el('span','',label),el('strong','',hhmm(value)));times.append(cell);}
@@ -242,13 +264,47 @@ function renderShare(plan){
     makePlanningPDF(plan,includeHome).then(doc=>{if(!box.isConnected)return;pdfFile=doc;pdf.disabled=false;})
    ]).then(results=>{if(!box.isConnected)return;const errors=results.map((r,i)=>r.status==='rejected'?(i===0?'Foto':'PDF'):'').filter(Boolean);status.textContent=errors.length?'No s’ha pogut preparar: '+errors.join(', ')+'.':'';});
 }
+function gapLabel(o){
+ if(o.free==null)return 'Pendent de calcular';
+ if(o.free<0)return 'Falten '+(-o.free)+' min';
+ return o.free+' min lliures';
+}
+function renderBetween(leg){
+ const gap=leg.gap,box=el('div','zpl-gap'),options=el('div','zpl-gap-options');
+ for(const [mode,label] of [['direct','Directe'],['home','Passar per casa'],...(gap.other?[['other','Altra parada']]:[])]){
+  const opt=gap.options[mode],card=el('div');card.append(el('strong','',label),el('span',opt.free==null||opt.free<0?'zpl-warning':'zpl-ok',gapLabel(opt)));
+  const total=opt.stop?(opt.stop.travel==null||opt.travel==null?null:opt.stop.travel+opt.travel):opt.travel;
+  if(total!=null)card.append(el('div','zpl-muted',total+' min de cotxe'));
+  options.append(card);
+ }
+ box.append(el('strong','','Entre partits'),options);
+ const selector=el('label','zpl-field');selector.append(el('span','','Recorregut'));
+ const select=el('select');select.disabled=calculating;
+ const recommendation=gap.recommended==='home'?'🏠 Casa':gap.options.direct.free==null||gap.options.home.free==null?'🚗 Directe (provisional)':'🚗 Directe';
+ for(const [value,label] of [['auto','Automàtic · '+recommendation],['direct','🚗 Directe'],['home','🏠 Passar per casa'],['other','📍 Altra parada']]){
+  const o=el('option','',label);o.value=value;select.append(o);
+ }
+ select.value=gap.mode;select.onchange=()=>{state.stops[gap.key]={mode:select.value,other:gap.other};save();render();};selector.append(select);box.append(selector);
+ if(gap.mode==='other'){
+  const f=field('Població o adreça de la parada','text',gap.other,v=>{state.stops[gap.key]={mode:'other',other:clean(v)};save();render();});f.querySelector('input').disabled=calculating;box.append(f);
+ }
+ if(gap.options.direct.free==null||gap.options.home.free==null||(gap.mode==='other'&&gap.options.other.free==null)){const calc=btn('↻ Calcula alternatives',()=>void calculateRoutes());calc.disabled=calculating;box.append(calc);}
+ if(leg.stop){
+  const stop=leg.stop;
+  box.append(routeHeading('↩ '+publicRoute(stop,false,true),stop.from,stop.to,stop.travel));
+  const times=el('div','zpl-times zpl-ret-times');
+  for(const [label,value] of [['Arribada a la parada',stop.arrival],['Sortida de la parada',stop.leave]]){const cell=el('div');cell.append(el('span','',label),el('strong','',hhmm(value)));times.append(cell);}
+  box.append(times,paragraph(gapLabel(gap.selected),stop.free==null||stop.free<0?'zpl-warning':'zpl-ok'));
+ }
+ return box;
+}
 function routeHeading(label,from,to,val){const head=el('div','zpl-route-heading');head.append(el('h3','',label),routeField(from,to,val));return head;}
 function routeField(from,to,val){
  const row=el('div','zpl-route zpl-route-inline');const key=routeKey(from,to),meta=state.routeMeta[key];
  const first=el('div','zpl-drive');
  const input=el('input');input.type='number';input.inputMode='numeric';input.min=0;input.max=1440;input.value=val??'';input.setAttribute('aria-label','Ajusta minuts del trajecte');input.title='Ajusta minuts';
  input.disabled=!from||!to||norm(from)===norm(to);
- input.addEventListener('change',()=>{const n=limit(input.value,0,1440,null);if(n==null)delete state.routes[key];else state.routes[key]=n;delete state.routeMeta[key];save();render();});
+ input.addEventListener('change',()=>{const n=limit(input.value,0,1440,null);if(n==null)delete state.routes[key];else state.routes[key]=n;if(n==null)delete state.routeMeta[key];else state.routeMeta[key]={provider:'manual'};save();render();});
  first.append(input,el('span','','min'+(meta&&Number.isFinite(meta.km)?' · '+meta.km.toFixed(1)+' km':'')));row.append(first);const a=link(from,to);if(a&&norm(from)!==norm(to))row.append(a);return row;
 }
 function townLabel(name,privatePoint=false){
@@ -266,8 +322,13 @@ function townLabel(name,privatePoint=false){
  // Never expose a street/house number unless the user explicitly includes private addresses.
  return 'Casa';
 }
+function stopPlace(stop,privateAddresses=false){
+ if(privateAddresses)return stop.to||'Parada';
+ if(stop.kind==='home')return townLabel(stop.to,true);
+ return clean(state.geo[norm(stop.to)]?.town)||'Parada';
+}
 function publicRoute(l,first=false,returning=false){
- return townLabel(l.from,first)+' → '+townLabel(l.to,returning);
+ return (l.stop?stopPlace(l.stop):townLabel(l.from,first))+' → '+(l.kind==='other'?stopPlace(l):townLabel(l.to,returning));
 }
 function displayVenue(name){return window.ZonaOKVenueLabel?.(name)||name||'Pavelló pendent';}
 function travelLabel(l){const m=state.routeMeta[routeKey(l.from,l.to)];return l.travel==null?'Trajecte pendent':l.travel+' min'+(Number.isFinite(m?.km)?' · '+m.km.toFixed(1)+' km':'');}
@@ -279,7 +340,9 @@ function sharePlanningRows(plan,privateAddresses){
  for(const d of plan.days){
   gap();add('day','📅 '+compactDate(d.date)+' · '+state.people[d.p]);
   for(let i=0;i<d.legs.length;i++){
-   const l=d.legs[i];gap();add('route','🚗 '+publicRoute(l,i===0));add('muted',travelLabel(l));
+   const l=d.legs[i];gap();
+   if(l.stop){const stop=l.stop;add('route',(stop.kind==='home'?'🏠 Pas per casa':'📍 Parada')+' · '+stopPlace(stop,privateAddresses));add('muted',publicRoute(stop,false,true));add('muted',travelLabel(stop));add('time','Arribada',hhmm(stop.arrival));add('time','Sortida',hhmm(stop.leave));add(stop.free!=null&&stop.free<0?'warning':'muted',stop.free==null?'Temps pendent':stop.free<0?'Falten '+(-stop.free)+' min':stop.free+' min a la parada');gap();}
+   add('route','🚗 '+publicRoute(l,i===0));add('muted',travelLabel(l));
    add('match',l.r.title);add('muted','📍 '+displayVenue(l.to));
    if(privateAddresses&&i===0&&l.from)add('muted','Sortida des de: '+l.from);
    add('time','Sortida',hhmm(l.depart));add('time','Convocatòria',hhmm(l.call));add('time',l.r.kind==='training'?'Entrenament':'Partit',hhmm(l.start));add('time','Final est.',hhmm(l.end));
@@ -324,26 +387,27 @@ async function copyFormattedPlanning(msg,html){
 
 function weekKey(){return window.ZonaOKCurrentWeek?.()||items[0]?.date||new Date().toISOString().slice(0,10);}
 function savePlanning(plan){
- const rows=items.filter(selected),assign={},routes={},routeMeta={};
+ const rows=items.filter(selected),assign={},routes={},routeMeta={},stops={};
  for(const r of rows)assign[r.id]=JSON.parse(JSON.stringify(state.assign[r.id]));
- for(const d of plan.days)for(const l of [...d.legs,d.returnLeg]){
-  const key=routeKey(l.from,l.to);if(l.travel!=null)routes[key]=l.travel;
-  if(state.routeMeta[key])routeMeta[key]=state.routeMeta[key];
- }
- state.saved[weekKey()]={at:new Date().toISOString(),rows,assign,routes,routeMeta};
+ for(const d of plan.days)for(const l of d.legs)if(l.gap)stops[l.gap.key]={mode:l.gap.mode,other:l.gap.other};
+ for(const [key,[from,to]] of pairsFor(plan)){const travel=routeMinutes(state,from,to);if(travel!=null)routes[key]=travel;if(state.routeMeta[key])routeMeta[key]=state.routeMeta[key];}
+ state.saved[weekKey()]={at:new Date().toISOString(),rows,assign,routes,routeMeta,stops};
  const keys=Object.keys(state.saved).sort();while(keys.length>52)delete state.saved[keys.shift()];
  save();savedNotice=storageError?'No s’ha pogut guardar el planning.':'Planning guardat al dispositiu · '+new Date().toLocaleTimeString('ca-ES',{hour:'2-digit',minute:'2-digit'});render();
 }
 function restorePlanning(){
  const snap=state.saved[weekKey()];if(!snap)return;
  for(const r of items){if(snap.assign[r.id])state.assign[r.id]=JSON.parse(JSON.stringify(snap.assign[r.id]));else if(state.assign[r.id])state.assign[r.id].selected=false;}
+ for(const d of calculate(items,state).days)for(const l of d.legs)if(l.gap)delete state.stops[l.gap.key];
+ Object.assign(state.stops,snap.stops||{});
  Object.assign(state.routes,snap.routes||{});Object.assign(state.routeMeta,snap.routeMeta||{});
  const missing=(snap.rows||[]).filter(r=>!items.some(i=>i.id===r.id)).length;
  save();sharePreview=false;savedNotice='Selecció recuperada amb els horaris actuals.'+(missing?' '+missing+' activitat(s) ja no es mostren als favorits.':'');render();
 }
 function calcMessage(text){calcStatus=text;const p=document.getElementById('zpl-calc-status');if(p)p.textContent=text;}
 function pairsFor(plan){
- const pairs=new Map();for(const d of plan.days)for(const l of [...d.legs,d.returnLeg])if(l.from&&l.to&&norm(l.from)!==norm(l.to))pairs.set(routeKey(l.from,l.to),[l.from,l.to]);
+ const pairs=new Map(),add=l=>{if(l?.from&&l.to&&norm(l.from)!==norm(l.to))pairs.set(routeKey(l.from,l.to),[l.from,l.to]);};
+ for(const d of plan.days)for(const l of [...d.legs,d.returnLeg]){add(l);if(l.gap){for(const mode of ['direct','home',...(l.gap.other?['other']:[])]){const opt=l.gap.options[mode];add(opt);add(opt.stop);}}}
  return pairs;
 }
 const coordsOK=x=>x&&Number.isFinite(x.lat)&&Number.isFinite(x.lon)&&Math.abs(x.lat)<=90&&Math.abs(x.lon)<=180;
@@ -487,6 +551,7 @@ async function calculateRoutes(){
   let n=0,ok=0;
   for(const [rk,[from,to]] of pairs){
    calcMessage('Calculant trajecte '+(++n)+' / '+pairs.size+'…');
+   if(state.routeMeta[rk]?.provider==='manual'&&routeMinutes(state,from,to)!=null){ok++;continue;}
    const a=locations.get(norm(from)),b=locations.get(norm(to));
    if(!a||!b){failed.push('ubicació pendent');continue;}
    try{
@@ -527,8 +592,12 @@ function makePlanningImage(plan,privateAddresses,returnCanvas=false){
      const lead=Math.max(43+title.length*36,maps?pinSize:0),last=i===d.legs.length-1;
      const travelH=26+travel.length*31;
      const timeH=[l.depart,l.call,l.start,l.end,...(last?[d.returnLeg.arrival]:[])].some(v=>hhmm(v).includes(' '))?84:66;
-     const eventGap=i>0?40:0;
-     return {l,route,title,travel,origin,lead,maps,label,last,travelH,timeH,eventGap,h:14+eventGap+lead+origin.length*32+travelH+timeH+19};
+     const eventGap=i>0?40:0,stop=l.stop;
+     const stopTitle=stop?wrap((stop.kind==='home'?'PAS PER CASA':'PARADA')+' · '+stopPlace(stop,privateAddresses),inner-74,26,true):[];
+     const stopDetails=stop?wrap(publicRoute(stop,false,true)+' · '+travelLabel(stop),inner-28,24,false):[];
+     const stopTimes=stop?wrap('Arribada '+hhmm(stop.arrival)+' · Sortida '+hhmm(stop.leave)+' · '+(stop.free==null?'Pendent':stop.free<0?'Falten '+(-stop.free)+' min':stop.free+' min lliures'),inner-28,24,true):[];
+     const stopH=stop?24+stopTitle.length*33+(stopDetails.length+stopTimes.length)*30+12:0;
+     return {l,route,title,travel,origin,lead,maps,label,last,travelH,timeH,eventGap,stopTitle,stopDetails,stopTimes,stopH,h:14+eventGap+stopH+lead+origin.length*32+travelH+timeH+19};
     });
     const notices=[...(d.issues||[]),...(d.unknown?['Trajectes pendents: horari provisional.']:[])].flatMap(t=>wrap(t,inner-36,24,false));
     const r=d.returnLeg,retTravel=wrap(travelLabel(r),inner-202,25,false);
@@ -585,6 +654,13 @@ function makePlanningImage(plan,privateAddresses,returnCanvas=false){
     at+=b.headingH+9;
     for(const e of events){
      const l=e.l;at+=e.eventGap/2;if(e.eventGap){g.fillStyle=col;g.fillRect(x,at,inner,4);}at+=14+e.eventGap/2;
+     if(l.stop){
+      rect(x,at,inner,e.stopH-12,12,chip);pictogram(l.stop.kind==='home'?'home':'pin',x+14,at+11,30,col);
+      let sy=at+10;for(const line of e.stopTitle){text(line,x+54,sy,26,col,true);sy+=33;}
+      for(const line of e.stopDetails){text(line,x+14,sy,24,ink);sy+=30;}
+      for(const line of e.stopTimes){text(line,x+14,sy,24,l.stop.free==null?muted:l.stop.free<0?'#ad2836':'#176e51',true);sy+=30;}
+      at+=e.stopH;
+     }
      const eventTop=at;
      if(e.maps){
       const pinX=x+inner-pinSize;rect(pinX,at,pinSize,pinSize,16,'#c2d9ea');
