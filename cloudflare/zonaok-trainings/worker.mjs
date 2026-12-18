@@ -96,8 +96,8 @@ async function privateBackupQuota(req,env){
  await db.prepare('CREATE TABLE IF NOT EXISTS private_backup_quota (bucket TEXT PRIMARY KEY, expires INTEGER NOT NULL, hits INTEGER NOT NULL)').run();
  // The conditional update is atomic, including concurrent invocations.
  async function use(bucket,expires,limit){
-   const result=await db.prepare('INSERT INTO private_backup_quota (bucket,expires,hits) VALUES (?,?,1) ON CONFLICT(bucket) DO UPDATE SET hits=hits+1 WHERE hits<? RETURNING hits').bind(bucket,expires,limit).first();
-   return !!result;
+   const result=await db.prepare('INSERT INTO private_backup_quota (bucket,expires,hits) VALUES (?,?,1) ON CONFLICT(bucket) DO UPDATE SET hits=hits+1 WHERE hits<?').bind(bucket,expires,limit).run();
+   return result.meta?.changes>0;
  }
  if(!await use('ip:'+minute+':'+ipKey,(minute+2)*60000,30))return false;
  if(!await use('global:'+minute,(minute+2)*60000,120))return false;
@@ -113,19 +113,22 @@ async function privateBackup(req,env,origin,kind){
  if(!['GET','POST'].includes(req.method))return err('method',405);
  const m=/^Bearer ([a-f0-9]{64})$/.exec(req.headers.get('authorization')||'');
  if(!m)return err('permission',401);
- if(!env.PRIVATE_BACKUP_GITHUB_TOKEN)return err('backup_not_configured',503);
+ const token=String(env.PRIVATE_BACKUP_GITHUB_TOKEN||'').trim();
+ if(!token)return err('backup_not_configured',503);
+ let stage='quota';
  try{
    if(!await privateBackupQuota(req,env))return err('backup_rate_limited',429);
+   stage='github_read';
    const device=await backupHash('ZonaOK storage v1:'+m[1]);
    const path='private-event-backups/v1/'+device+'/'+kind+'.json';
    const url='https://api.github.com/repos/'+backupRepo+'/contents/'+path;
-   const headers={'Authorization':'Bearer '+env.PRIVATE_BACKUP_GITHUB_TOKEN,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','User-Agent':'ZonaOK-private-backup'};
+   const headers={'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','User-Agent':'ZonaOK-private-backup'};
    const gh=(method,body)=>fetch(url,{method,headers:{...headers,...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{}),redirect:'error'});
    // Read first for both methods. A caller cannot supply a path or write another installation's file.
    const get=await gh('GET');
-   if(get.status!==404&&!get.ok)return err('backup_unavailable',503);
+   if(get.status!==404&&!get.ok)return reply({error:'backup_github_read_failed',upstreamStatus:get.status},503,origin);
    const current=get.ok?await get.json():null;
-   if(current&&(!/^[a-f0-9]{40}$/.test(current.sha)||current.encoding!=='base64'))return err('backup_unavailable',503);
+   if(current&&(!/^[a-f0-9]{40}$/.test(current.sha)||current.encoding!=='base64'))return err('backup_github_response',503);
    if(req.method==='GET'){
      if(!current)return err('not_found',404);
      const packet=JSON.parse(atob(current.content.replace(/\s/g,'')));
@@ -141,11 +144,12 @@ async function privateBackup(req,env,origin,kind){
    if(!p||Object.keys(p).length!==2||!backupPacket(p.packet)||!(p.sha===null||typeof p.sha==='string'&&/^[a-f0-9]{40}$/.test(p.sha)))return err('payload',400);
    if(p.sha!==(current?.sha||null))return err('conflict',409);
    const data=JSON.stringify(p.packet);
+   stage='github_write';
    const result=await gh('PUT',{message:'Update encrypted ZonaOK device backup',content:btoa(data),...(current?{sha:current.sha}:{})});
    if(result.status===409||result.status===422)return err('conflict',409);
-   if(!result.ok)return err('backup_unavailable',503);
+   if(!result.ok)return reply({error:'backup_github_write_failed',upstreamStatus:result.status},503,origin);
    return reply({confirmed:true},200,origin);
- }catch{return err('backup_unavailable',503);}
+ }catch{return err('backup_'+stage+'_unavailable',503);}
 }
 
 export default {async fetch(req,env){
