@@ -176,7 +176,18 @@ async function simulateMatch({home,away,homeGroup,awayGroup,venue='home'}){
  const asOf=todayTime().slice(0,10),row={home,away,competition:homeGroup,iso:asOf};
  const rows=await data(row);
  const p=predict(row,rows,asOf,{homeGroup,awayGroup,venue});
- return {...p,crossGroup:norm(homeGroup)!==norm(awayGroup),neutral:venue==='neutral'};
+ const crest=(team,competition)=>{
+  const t=norm(team),g=norm(competition),exact=new Set(),other=new Set();
+  for(const match of rows){
+   if(!match||match.federation==='HE'||match.federation==='WS')continue;
+   for(const side of ['home','away']){
+    if(norm(match[side])!==t||!match[side+'Logo'])continue;
+    (group(match)===g?exact:other).add(match[side+'Logo']);
+   }
+  }
+  return exact.size===1?[...exact][0]:!exact.size&&other.size===1?[...other][0]:'';
+ };
+ return {...p,homeLogo:p.ok?crest(home,homeGroup):'',awayLogo:p.ok?crest(away,awayGroup):'',crossGroup:norm(homeGroup)!==norm(awayGroup),neutral:venue==='neutral'};
 }
 function pct(p){return (p*100).toLocaleString('ca-ES',{maximumFractionDigits:1})+'%'}
 function line(parent,label,value){const n=el('div','zok-af-event');n.append(el('span','zok-af-muted',label),el('strong','',value));parent.append(n)}
