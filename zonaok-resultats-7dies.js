@@ -923,7 +923,7 @@
       body main.app #${ID} .zok-recent-card:not(.zok-friendly-results-card) .match-top{grid-template-columns:minmax(0,1fr) max-content max-content max-content max-content}
       body main.app #${ID} .zok-recent-card .match-top>.zok-recent-primary{grid-column:4;grid-row:1;display:flex;align-items:center;justify-content:flex-end;min-width:0;gap:4px;}
       body main.app #${ID} .zok-recent-card:not(.zok-friendly-results-card) .match-top>.zok-fed-label{position:static!important;grid-column:5;grid-row:1;justify-self:end;width:auto!important;min-width:27px!important;max-width:none!important;margin:0!important;text-align:center;padding:3px 4px!important;line-height:1!important;white-space:nowrap;}
-      body main.app #${ID} .zok-recent-primary>.zok-community-trigger{align-items:center;justify-content:center;height:24px;min-height:24px;padding:3px 7px;font-size:10px;font-weight:800;line-height:1;border:1px solid #163e5d;border-radius:7px;white-space:nowrap;background:#163e5d;color:#fff;}
+      body main.app #${ID} .zok-recent-primary>.zok-community-trigger{align-items:center;justify-content:center;height:24px;min-height:24px;padding:3px 7px;font-size:10px;font-weight:800;line-height:1;border:1px solid #163e5d;border-radius:7px;white-space:nowrap;background:#08743a!important;color:#fff!important;border-color:#08743a!important;}
       #${ID} .zok-recent-card .pill{display:block;min-width:0;max-width:100%;padding:3px 6px;font-size:9px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
       #${ID} .zok-recent-card .zok-recent-time{font-size:12px;line-height:1.1;white-space:nowrap;color:#17324a}
       #${ID} .zok-recent-card .zok-recent-day{font-size:10px;line-height:1.1;white-space:nowrap;color:#526d85}

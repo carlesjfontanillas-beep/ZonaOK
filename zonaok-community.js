@@ -244,7 +244,8 @@ function open(row,id){
   const tally=x=>eventList.filter(e=>e.kind==='goal'&&e.side===x).length;
   const officialMatch=latestOfficial.get(personalKey(row))||row,[homeScore,awayScore]=officialNumbers(officialMatch);
   official.textContent='Marcador oficial FECAPA · '+(homeScore===null?'—':homeScore+' – '+awayScore);
-  score.textContent='Marcador provisional · '+(phase?labels[phase]+' · ':'')+tally('home')+' – '+tally('away');
+  const hasGoals=tally('home')+tally('away')>0;
+  score.textContent='Marcador provisional · '+(phase?labels[phase]+' · ':'')+(phase||hasGoals?tally('home')+' – '+tally('away'):'—');
   drawRoster(false);
   for(const b of tiles.children)b.disabled=!feed.writable||!editor;
   history.replaceChildren(...eventList.toReversed().map(e=>{
