@@ -514,11 +514,13 @@ function makePlanningImage(plan,privateAddresses,returnCanvas=false){
     const events=d.legs.map((l,i)=>{
      const label=String(l.r.venue||l.to||'').trim();
      const maps=label&&!/^(pavell[oó] pendent|sense pista|pendent|per confirmar|no informat)/i.test(label)?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(label):'';
-     const space=maps?pinSize+14:0,route=wrap(publicRoute(l,i===0),inner-50-space,39,true),title=wrap(l.r.title,inner-space,29,true);
-     const travel=wrap(travelLabel(l),inner-34-space,24,false);
+     const space=maps?pinSize+14:0,route=wrap(publicRoute(l,i===0),inner-50-space,39,true),title=wrap(l.r.title,inner-space,29,false);
+     const travel=wrap(travelLabel(l),inner-186,25,false);
      const origin=privateAddresses&&i===0?wrap('Adreça de sortida: '+(l.from||'Casa'),inner,24,false):[];
-     const lead=Math.max(route.length*48+title.length*36+travel.length*31,maps?pinSize:0);
-     return {l,route,title,travel,origin,lead,maps,label,last:i===d.legs.length-1,h:14+lead+origin.length*32+116};
+     const lead=Math.max(route.length*48+title.length*36,maps?pinSize:0),last=i===d.legs.length-1;
+     const travelH=26+travel.length*31;
+     const timeH=[l.depart,l.call,l.start,l.end,...(last?[d.returnLeg.arrival]:[])].some(v=>hhmm(v).includes(' '))?99:78;
+     return {l,route,title,travel,origin,lead,maps,label,last,travelH,timeH,h:14+lead+origin.length*32+travelH+timeH+19};
     });
     const notices=[...(d.issues||[]),...(d.unknown?['Trajectes pendents: horari provisional.']:[])].flatMap(t=>wrap(t,inner-36,24,false));
     const r=d.returnLeg,retTravel=wrap(travelLabel(r),inner-186,25,false);
@@ -574,23 +576,25 @@ function makePlanningImage(plan,privateAddresses,returnCanvas=false){
      }
      pictogram('route',x,at+8,33,gold);
      for(const line of e.route){text(line,x+48,at,39,white,true);at+=48;}
-     for(const line of e.title){text(line,x,at,29,white,true);at+=36;}
-     pictogram('car',x,at+3,23,col);
-     for(const line of e.travel){text(line,x+34,at,24,muted);at+=31;}
+     for(const line of e.title){text(line,x,at,29,white,false);at+=36;}
      at=eventTop+e.lead;
      for(const line of e.origin){text(line,x,at,24,muted);at+=32;}
+     rect(x,at,inner,e.travelH,14,'#0a253c');
+     pictogram('car',x+14,at+13,26,col);text('ANADA',x+54,at+12,23,col,true);
+     let ty=at+12;for(const line of e.travel){text(line,x+164,ty,25,muted);ty+=31;}
+     at+=e.travelH;
      const cols=[['SORTIDA',l.depart],['CONVOCATÒRIA',l.call],['INICI',l.start],['FINAL EST.',l.end]];
      if(e.last)cols.push(['ARRIBADA EST.',d.returnLeg.arrival]);
      const gap=8,w=(inner-gap*(cols.length-1))/cols.length;
      cols.forEach(([label,value],i)=>{
       const left=x+i*(w+gap),accent=i===0||i===2||i===4;
-      rect(left,at+7,w,96,12,accent?'#233e54':'#173950');
+      rect(left,at+7,w,e.timeH,12,accent?'#233e54':'#173950');
       let size=19;g.font=font(size,true);
       while(size>14&&g.measureText(label).width>w-14)g.font=font(--size,true);
-      text(label,left+(w-g.measureText(label).width)/2,at+18,size,muted,true);
-      time(value,left,at+41,w,accent);
+      text(label,left+(w-g.measureText(label).width)/2,at+15,size,muted,true);
+      time(value,left,at+34,w,accent);
      });
-     at+=116;
+     at+=e.timeH+19;
     }
     rect(x,at,inner,b.returnH,14,'#0a253c');
     pictogram('home',x+14,at+13,26,col);text('RETORN',x+54,at+12,23,col,true);
