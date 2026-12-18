@@ -662,6 +662,9 @@ function styleHomeFriendly(card,r){
  const time=date.querySelector('strong');
  if(time)time.textContent=r.time;
  root.ZonaOKHomeEntryDate?.(date,r.date);
+ const badge=make('div','zok-friendly-center-badge'),measure=make('span','zok-friendly-hour-width',r.time);
+ measure.setAttribute('aria-hidden','true');
+ badge.append(measure,make('span','zok-friendly-label','Amistós'));date.append(badge);
  const duration=homeDuration(r.durationMinutes);if(duration)date.append(duration);
  root.ZonaOKHomeEntryButtons?.(card);
 }
