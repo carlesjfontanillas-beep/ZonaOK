@@ -35,7 +35,7 @@ def transport(packet,token,sender=None,max_requests=24, *, continue_unconfirmed=
                                            'reason':'incident_confirmation_missing',
                                            'eventIds':[e.get('eventId') for m in matches for e in m.get('incidents',[])]})
                 return False
-        isolatable=(status==400 and result.get('error')=='invalid_incident') or (status==422 and result.get('error')=='incident_outside_window')
+        isolatable=(status==400 and result.get('error') in ('invalid_incident', 'invalid_incident_id')) or (status==422 and result.get('error')=='incident_outside_window')
         if isolatable:
             # Split by fixture first, then by incident. Preserve actual IDs
             # and metadata so the Worker's deduplication remains effective.

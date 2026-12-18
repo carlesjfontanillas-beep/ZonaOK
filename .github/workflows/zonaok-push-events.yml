@@ -117,7 +117,6 @@ jobs:
         with:
           python-version: '3.12'
       - name: Recuperar exclusivament avisos persistents, sense consultar federacions
-        if: matrix.lane != 'hc-incidents' || vars.ZONAOK_RESUME_HC_INCIDENT_PUSH == 'true'
         run: |
           python - <<'PY'
           import json,os
@@ -541,10 +540,10 @@ jobs:
           print('Incidències fictícies parsejades:', len(matches[0]['incidents']) if matches else 0)
           PY
       - name: Preparar incidències HC publicades
-        if: ${{ vars.ZONAOK_RESUME_HC_INCIDENT_PUSH == 'true' && !inputs.hc_only && (success() || steps.send_sports_events.outcome == 'failure') && (github.event_name == 'schedule' || inputs.test_scenario == 'scheduled_now' || (inputs.test_scenario == 'production' && inputs.event_source == 'directe')) }}
+        if: ${{ !inputs.hc_only && (success() || steps.send_sports_events.outcome == 'failure') && (github.event_name == 'schedule' || inputs.test_scenario == 'scheduled_now' || (inputs.test_scenario == 'production' && inputs.event_source == 'directe')) }}
         run: python scripts/zonaok_push_published.py hc --output push-live-incidents.json
       - name: Enviar incidències detectades pel canal habitual
-        if: ${{ vars.ZONAOK_RESUME_HC_INCIDENT_PUSH == 'true' && !inputs.hc_only && (success() || steps.send_sports_events.outcome == 'failure') && ((github.event_name == 'schedule' || github.event_name == 'push') || inputs.test_scenario == 'scheduled_now' || inputs.test_scenario == 'barca_nc' || inputs.test_scenario == 'semireal_barca_voltrega' || (inputs.test_scenario == 'production' && inputs.event_source == 'directe')) }}
+        if: ${{ !inputs.hc_only && (success() || steps.send_sports_events.outcome == 'failure') && ((github.event_name == 'schedule' || github.event_name == 'push') || inputs.test_scenario == 'scheduled_now' || inputs.test_scenario == 'barca_nc' || inputs.test_scenario == 'semireal_barca_voltrega' || (inputs.test_scenario == 'production' && inputs.event_source == 'directe')) }}
         shell: bash
         run: |
           set -euo pipefail

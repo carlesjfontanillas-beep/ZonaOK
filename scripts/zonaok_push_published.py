@@ -58,7 +58,10 @@ def hc_incidents(archive, detection, catalog, now):
         identity = internal_match_id(SEASON, fixture)
         if not identity or identity not in active:
             continue
-        fixture.update(internalId=identity, category=fixture.get("category") or fixture["competition"],
+        # The lookup identity is not part of this archive envelope unless it
+        # was present when eventId was signed. Preserve the original identity
+        # namespace and existing IDs so Worker deduplication remains stable.
+        fixture.update(category=fixture.get("category") or fixture["competition"],
                        group=fixture.get("group") or fixture.get("round") or "")
         incidents = [e for e in row["incidents"] if e["event"] in PUSH_EVENTS]
         if incidents:

@@ -322,10 +322,10 @@ def incidence_outcomes(report, ok, ids):
             for m in failure.get("matches", []):
                 for e in m.get("events", []):
                     if e.get("eventId") in ids:blocked[e["eventId"]]="incident_outside_window"
-        elif failure.get("http") == 400 and failure.get("response", {}).get("error") == "invalid_incident":
+        elif failure.get("http") == 400 and failure.get("response", {}).get("error") in ("invalid_incident", "invalid_incident_id"):
             events = [e for m in failure.get("matches", []) for e in m.get("events", [])]
             if len(events) == 1 and events[0].get("eventId") in ids:
-                blocked[events[0]["eventId"]] = "invalid_incident"
+                blocked[events[0]["eventId"]] = failure["response"]["error"]
     return ack, blocked
 
 
