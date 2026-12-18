@@ -17,7 +17,7 @@
       "finalObservedAt": "2026-12-11T14:38:02.139843+00:00",
       "attempts": 2,
       "lastError": "Incomplete or unstable source",
-      "lastAttemptAt": "2026-12-18T08:52:35.041705+00:00"
+      "lastAttemptAt": "2026-12-18T13:56:18.055239+00:00"
     },
     "standings:352:": {
       "kind": "standings",
@@ -26,7 +26,7 @@
       "finalObservedAt": "2026-12-11T14:01:47.581002+00:00",
       "attempts": 2,
       "lastError": "Incomplete or unstable source",
-      "lastAttemptAt": "2026-12-18T08:52:52.395278+00:00"
+      "lastAttemptAt": "2026-12-18T13:56:34.850919+00:00"
     },
     "roster:339:1191": {
       "kind": "roster",
@@ -610,16 +610,17 @@
       "id": "1178:7267",
       "attempts": 1,
       "lastError": "Incomplete or unstable source",
-      "profileReaderRevision": "stats-overlay-v1",
-      "lastAttemptAt": "2026-12-18T08:54:21.720709+00:00"
+      "lastAttemptAt": "2026-12-18T08:54:21.720709+00:00",
+      "profileReaderRevision": "stats-overlay-v1"
     },
     "profile:339:1178:7343": {
       "kind": "profile",
       "league": "339",
       "id": "1178:7343",
-      "attempts": 0,
-      "lastError": "",
-      "profileReaderRevision": "stats-overlay-v1"
+      "attempts": 1,
+      "lastError": "Incomplete or unstable source",
+      "profileReaderRevision": "stats-overlay-v1",
+      "lastAttemptAt": "2026-12-18T13:57:08.709954+00:00"
     },
     "profile:339:1178:9714": {
       "kind": "profile",
@@ -1035,9 +1036,9 @@
       "kind": "profile",
       "league": "351",
       "id": "1199:2917",
-      "attempts": 1,
+      "attempts": 2,
       "lastError": "Incomplete or unstable source",
-      "lastAttemptAt": "2026-12-14T18:02:53.551990+00:00",
+      "lastAttemptAt": "2026-12-18T13:56:51.890577+00:00",
       "profileReaderRevision": "stats-overlay-v1"
     },
     "profile:351:1199:2925": {
@@ -1694,16 +1695,17 @@
       "id": "1220:4138",
       "attempts": 1,
       "lastError": "Incomplete or unstable source",
-      "profileReaderRevision": "stats-overlay-v1",
-      "lastAttemptAt": "2026-12-18T08:54:39.034171+00:00"
+      "lastAttemptAt": "2026-12-18T08:54:39.034171+00:00",
+      "profileReaderRevision": "stats-overlay-v1"
     },
     "profile:352:1220:9802": {
       "kind": "profile",
       "league": "352",
       "id": "1220:9802",
-      "attempts": 0,
-      "lastError": "",
-      "profileReaderRevision": "stats-overlay-v1"
+      "attempts": 1,
+      "lastError": "Incomplete or unstable source",
+      "profileReaderRevision": "stats-overlay-v1",
+      "lastAttemptAt": "2026-12-18T13:57:25.709720+00:00"
     },
     "profile:352:1220:9803": {
       "kind": "profile",
@@ -2531,5 +2533,5 @@
     }
   },
   "initialized": true,
-  "lastBlockAt": "2026-12-18T08:53:46.310551+00:00"
+  "lastBlockAt": "2026-12-18T13:55:52.231158+00:00"
 }
