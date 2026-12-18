@@ -2591,6 +2591,12 @@ function allRows(id){const rows=Array.isArray(store[id]?.rows)?store[id].rows:[]
 function liveRows(){return []}
 function agendaRows(){return window.ZonaOKFederacions?.agendaRows(totalAgendaRows)||totalAgendaRows}
 function clubRows(){return agendaRows()}
+window.ZonaOKPlanningAgendaRows=()=>window.ZonaOKFederacions?.agendaRows(totalAgendaRows,'all')||totalAgendaRows;
+window.ZonaOKLoadPlanningAgenda=async()=>{
+ const fed=window.ZonaOKFederacions, hc=agendaCovers(agendaCoverage,chosenWeek())?Promise.resolve(true):ensureFullAgenda();
+ const results=await Promise.allSettled([hc,fed?.load('agenda'),fed?.loadWS('agenda')]);
+ return results[0].status==='fulfilled'&&results[0].value===true&&(!fed||results[1].status==='fulfilled'&&!!results[1].value);
+};
 
 function render(){weekText();renderSources();renderHome();if(section!=='home')renderSection(section)}
 function renderSources(){const list=$$('#import-summary');list.replaceChildren();let total=liveRows().length+(store.agenda?.rows?.length||0),latest=[store.live?.capturedAt,store.agenda?.capturedAt,store.agenda?.directeImport?.capturedAt].filter(Boolean).sort().pop()||'';if(store.agenda){const r=mk('div','source-row');r.append(mk('strong','','Agenda \u00B7 Temporada '+(store.agenda.season||'')),mk('small','',agendaRows().length+' partits \u00B7 Bar\u00E7a '+(store.agenda.counts?.barca??'\u2014')+' \u00B7 Sant Celoni '+(store.agenda.counts?.celoni??'\u2014')+' \u00B7 '+formatTimestamp(store.agenda.capturedAt)));list.append(r);}if(store.agenda){
@@ -4033,6 +4039,6 @@ window.ZonaOKRefreshMatches=window.ZonaOKRefreshSources=async function(){
   <script defer src="zonaok-actualitzacions.js?v=20261215-workflows1"></script>
 <script defer src="zonaok-promocions.js?v=20261205-ajuda-icones2"></script>
 <script defer src="zonaok-planning-config.js?v=20261217-shared1"></script>
-<script defer src="zonaok-planning.js?v=20261218-statusicons1"></script>
+<script defer src="zonaok-planning.js?v=20261218-addmatches1"></script>
 </body>
 </html>

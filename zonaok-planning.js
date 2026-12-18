@@ -2,15 +2,15 @@
 (() => {
 'use strict';
 const KEY='ZONAOK_PLANNING_PRIVATE_V1';
-const defaults={people:['Pare','Mare'],origin:'',destination:'',call:75,duration:120,margin:15,lunch:60,homeMin:45,stops:{},assign:{},routes:{},routeMeta:{},geo:{},geoOverride:{},saved:{},geoKey:''};
+const defaults={people:['Pare','Mare'],origin:'',destination:'',call:75,duration:120,margin:15,lunch:60,homeMin:45,extra:{},stops:{},assign:{},routes:{},routeMeta:{},geo:{},geoOverride:{},saved:{},geoKey:''};
 const limit=(v,min,max,base)=>v!==''&&v!=null&&Number.isFinite(Number(v))?Math.min(max,Math.max(min,Math.round(Number(v)))):base;
 const clean=v=>String(v??'').trim().slice(0,200);
 const object=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};
-let state=read(),storageError=false,dialog,items=[],view='plan',sharePreview=false,includeHome=false,calculating=false,calcStatus='',geoOptions=new Map(),imageURL='',savedNotice='';
+let state=read(),storageError=false,dialog,items=[],view='plan',pickerQuery='',pickerDay='',pickerLimit=40,pickerLoading=false,pickerNotice='',pickerEpoch=0,sharePreview=false,includeHome=false,calculating=false,calcStatus='',geoOptions=new Map(),imageURL='',savedNotice='';
 function read(){
  try{const x=JSON.parse(localStorage.getItem(KEY)||'{}');
  return {...defaults,people:[clean(x.people?.[0])||'Pare',clean(x.people?.[1])||'Mare',clean(x.people?.[2]),clean(x.people?.[3])],origin:clean(x.origin),destination:clean(x.destination),
- call:limit(x.call,0,180,75),duration:limit(x.duration,30,240,120),margin:limit(x.margin,0,60,defaults.margin),lunch:limit(x.lunch,15,180,60),homeMin:limit(x.homeMin,0,240,45),stops:object(x.stops),assign:object(x.assign),routes:object(x.routes),routeMeta:object(x.routeMeta),geo:object(x.geo),geoOverride:object(x.geoOverride),saved:object(x.saved),geoKey:clean(x.geoKey)};
+ call:limit(x.call,0,180,75),duration:limit(x.duration,30,240,120),margin:limit(x.margin,0,60,defaults.margin),lunch:limit(x.lunch,15,180,60),homeMin:limit(x.homeMin,0,240,45),extra:object(x.extra),stops:object(x.stops),assign:object(x.assign),routes:object(x.routes),routeMeta:object(x.routeMeta),geo:object(x.geo),geoOverride:object(x.geoOverride),saved:object(x.saved),geoKey:clean(x.geoKey)};
  }catch(_){return {...defaults,people:[...defaults.people,'',''],assign:{},stops:{},routes:{},routeMeta:{},geo:{},geoOverride:{},saved:{},geoKey:''};}
 }
 function sharedGeoKey(){return clean(window.ZonaOKPlanningConfig?.geoapifyKey);}
@@ -32,7 +32,7 @@ function normalizeRow(r){
  const id=clean(r.id)||[r.kind,r.date,r.time,r.title,r.category].map(clean).join('|');
  return {id,date:r.date,time:r.time,title:clean(r.title)||'Partit',category:clean(r.category),venue:clean(r.venue),duration:limit(r.duration,15,480,null),kind:clean(r.kind)};
 }
-function collect(){
+function favoriteRows(){
  const result=new Map();
  for(const card of document.querySelectorAll('#home-cards > [data-zok-planning]')){
   if(card.hidden||card.classList.contains('hide'))continue;
@@ -40,6 +40,50 @@ function collect(){
  }
  return [...result.values()].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
 }
+function planningWeek(){
+ const start=window.ZonaOKCurrentWeek?.()||new Date().toISOString().slice(0,10),end=new Date(start+'T12:00:00Z');end.setUTCDate(end.getUTCDate()+6);
+ return {start,end:end.toISOString().slice(0,10)};
+}
+function extrasForWeek(s=state){return object(s.extra?.[planningWeek().start]);}
+function matchKey(r){return [r.date,r.time,norm(r.title),norm(r.category)].join('|');}
+function sameMatch(a,b){return a.id===b.id||matchKey(a)===matchKey(b);}
+function agendaCatalog(allDates=false){
+ const range=planningWeek(),source=window.ZonaOKPlanningAgendaRows?.()||window.ZonaOKFullAgendaRows||[],result=new Map(),slots=new Set();
+ for(const raw of source){
+  if(!raw?.home||!raw?.away||/AJORN|APLAZ|CANCEL|SUSP/i.test(String(raw.status||'')))continue;
+  const id=raw.officialMatchId||raw.matchId||raw.id, federation=raw.federation||'HC';
+  const r=normalizeRow({id:id?federation+':'+String(id):'',date:String(raw.iso||'').slice(0,10),time:String(raw.time||'').slice(0,5),title:raw.home+' – '+raw.away,category:raw.competition||raw.category,venue:raw.venue,kind:'match'});
+  if(!r||(!allDates&&(r.date<range.start||r.date>range.end)))continue;
+  const key=federation+'|'+matchKey(r);
+  if(result.has(r.id)||slots.has(key))continue;slots.add(key);result.set(r.id,{...r,federation});
+ }
+ return [...result.values()].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+}
+function collect(){
+ const result=favoriteRows(),extras=extrasForWeek(),catalog=Object.keys(extras).length?agendaCatalog(true):[],byId=new Map(catalog.map(r=>[r.id,r])),range=planningWeek();
+ for(const stored of Object.values(extras)){
+  const old=normalizeRow(stored);if(!old)continue;
+  const current=byId.get(old.id)||catalog.find(r=>sameMatch(r,old));
+  if(current&&(current.date<range.start||current.date>range.end))continue;
+  const r={...(current||old),id:old.id,extra:true,stale:!current};
+  if(result.some(i=>sameMatch(i,r)))continue;
+  result.push(r);
+ }
+ return result.sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+}
+function appendExtra(r){
+ if(items.some(i=>sameMatch(i,r)))return false;
+ const week=planningWeek().start;
+ state.extra[week]={...extrasForWeek(),[r.id]:r};
+ state.assign[r.id]={selected:true,people:[]};save();items=collect();return true;
+}
+function removeExtra(r){
+ const week=planningWeek().start,next={...extrasForWeek()};
+ for(const [id,row] of Object.entries(next))if(sameMatch(row,r)){delete next[id];if(state.assign[id])state.assign[id].selected=false;}
+ if(state.assign[r.id])state.assign[r.id].selected=false;
+ if(Object.keys(next).length)state.extra[week]=next;else delete state.extra[week];save();items=collect();render();
+}
+const searchKey=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 const stopKey=(date,p,fromId,toId)=>JSON.stringify([date,p,fromId,toId]);
 const travelMargin=(s,t)=>t===0?0:s.margin;
 // Keep the full travel buffer: departures earlier, arrivals later, in five-minute steps.
@@ -140,19 +184,21 @@ function ensure(){
  css.textContent+=' .zpl-dialog .zpl-gap-choice{margin:4px 0;gap:4px;color:#fbc252;font-weight:700;font-size:12px}.zpl-dialog .zpl-gap .zpl-gap-choice select{background:#fbc252;color:#102e48;border:2px solid #ffd98b;border-radius:8px;font-size:14px;font-weight:800;min-height:36px;padding:5px 8px;color-scheme:light;box-shadow:0 0 0 1px #fbc25244}.zpl-dialog .zpl-gap-choice select:focus-visible{outline:2px solid #fff;outline-offset:2px}.zpl-dialog .zpl-gap-choice select option{background:#fff8e6;color:#102e48}';
  css.textContent+=' .zpl-review-strip{display:flex;align-items:center;justify-content:space-between;gap:6px;border:1px solid #fbc252;background:#fbc25219;color:#fbc252;font-size:12px;font-weight:700;border-radius:7px;padding:5px 6px;margin-top:6px}.zpl-dialog .zpl-review-strip button{background:#fbc252;color:#102e48;border:1px solid #fbc252;border-radius:6px;min-height:27px;padding:3px 7px;font-size:11px;white-space:nowrap}.zpl-gap-review{scroll-margin-top:65px}.zpl-dialog .zpl-confirm-home{background:#fbc252;color:#102e48;border-color:#fbc252;min-height:32px;font-size:13px}.zpl-home-confirmed{color:#fbc252;font-size:11px;font-weight:700;margin-top:3px}.zpl-day-summary .zpl-day-home{display:inline-flex;align-items:center;margin-left:4px;color:#fbc252}.zpl-day-summary .zpl-compatible{display:inline-flex;align-items:center;justify-content:center;flex:none;color:#8ad6b6}.zpl-dialog .zpl-compatible .zpl-pref-icon{width:24px;height:24px;margin:0;color:inherit;vertical-align:middle}.zpl-dialog .zpl-home-confirmed .zpl-pref-icon,.zpl-dialog .zpl-day-home .zpl-pref-icon,.zpl-dialog .zpl-review-strip .zpl-pref-icon,.zpl-dialog .zpl-day .zpl-ok .zpl-pref-icon,.zpl-dialog .zpl-day .zpl-warning .zpl-pref-icon{color:inherit}';
  css.textContent+=' .zpl-dialog .zpl-prefs{gap:7px}.zpl-prefs h3{margin-top:8px}.zpl-dialog .zpl-prefs-grid{gap:10px 8px}.zpl-prefs .zpl-field{gap:4px}.zpl-pref-icon{display:inline-block;vertical-align:-3px;margin-right:5px;color:#fbc252;flex:none}.zpl-prefs h3 .zpl-pref-icon{width:17px;height:17px;vertical-align:-3px}.zpl-dialog .zpl-prefs-min-help{align-self:center;color:#bdd1e1;font-size:11px;line-height:1.35;margin:0;padding:2px 0}.zpl-prefs-help summary .zpl-pref-icon{width:13px;height:13px;vertical-align:-2px}';
+ css.textContent+=' .zpl-dialog .zpl-add-match{display:block;margin:6px 0 5px auto;min-height:30px;color:#fbc252;border-color:#fbc25299}.zpl-dialog .zpl-remove-extra{flex:0 0 28px;width:28px;min-height:28px;padding:2px;color:#fbc252;font-size:17px}.zpl-picker-filters{display:grid;gap:7px;margin-bottom:8px}.zpl-dialog .zpl-picker-row .zpl-select-label{min-width:0}.zpl-dialog .zpl-picker-add,.zpl-dialog .zpl-picker-added{flex:0 0 34px;width:34px;min-height:34px;padding:3px;font-size:20px}.zpl-dialog .zpl-picker-added{opacity:1;color:#8ad6b6;background:transparent;border-color:transparent}.zpl-picker-added .zpl-pref-icon{color:inherit;margin:0;width:21px;height:21px}.zpl-dialog .zpl-picker-more{width:100%;margin-top:8px}';
  document.head.append(css);
 }
 const foldState=new Map();let planScroll=0;
 function openShare(){planScroll=dialog.scrollTop;foldState.delete('share-image');includeHome=false;sharePreview=true;render();dialog.scrollTop=0;}
 function backToPlan(){sharePreview=false;includeHome=false;render();dialog.scrollTop=planScroll;}
 function foldBox(key,label,defaultOpen=false,cls='zpl-box'){const box=el('details',cls);box.open=foldState.has(key)?foldState.get(key):defaultOpen;box.addEventListener('toggle',()=>{if(box.isConnected)foldState.set(key,box.open);});const summary=el('summary','zpl-summary');summary.append(el('strong','',label));box.append(summary);return {box,summary};}
-function open(mode){ensure();foldState.clear();if(!calculating)state=read();items=collect();view=mode;sharePreview=false;includeHome=false;savedNotice='';render();if(!dialog.open)dialog.showModal();}
+function open(mode){ensure();pickerEpoch++;foldState.clear();if(!calculating)state=read();items=collect();view=mode;sharePreview=false;includeHome=false;savedNotice='';render();if(!dialog.open)dialog.showModal();}
 function render(){
  if(imageURL){URL.revokeObjectURL(imageURL);imageURL='';}
- dialog.replaceChildren();const head=el('div','zpl-head');const title=el('h2','',sharePreview?'Compartir planning':view==='prefs'?'Preferències':'Planning familiar');title.id='zpl-title';const titleGroup=el('div','zpl-title-group');if(sharePreview){const back=btn('←',backToPlan,'zpl-share-back');back.title='Torna al planning';back.setAttribute('aria-label','Torna al planning');titleGroup.append(back,title);}else titleGroup.append(title,el('span','zpl-beta','En proves'));head.append(titleGroup,btn('✕',()=>dialog.close(),'zpl-close'));dialog.append(head);
+ dialog.replaceChildren();const head=el('div','zpl-head');const title=el('h2','',sharePreview?'Compartir planning':view==='prefs'?'Preferències':view==='picker'?'Afegir partits':'Planning familiar');title.id='zpl-title';const titleGroup=el('div','zpl-title-group');if(sharePreview||view==='picker'){const back=btn('←',view==='picker'?closePicker:backToPlan,'zpl-share-back');back.title='Torna al planning';back.setAttribute('aria-label','Torna al planning');titleGroup.append(back,title);}else titleGroup.append(title,el('span','zpl-beta','En proves'));head.append(titleGroup,btn('✕',()=>dialog.close(),'zpl-close'));dialog.append(head);
  if(storageError)dialog.append(paragraph('No s’han pogut desar les dades al dispositiu.','zpl-warning'));
  if(sharePreview){renderShare(calculate(items,state));return;}
  if(view==='prefs'){renderPrefs();return;}
+ if(view==='picker'){renderPicker();return;}
  renderPlan();
 }
 function prefIcon(node,kind){
@@ -185,16 +231,49 @@ function renderPrefs(){
 }
 function selected(r){return state.assign[r.id]?.selected===true;}
 function update(r,patch){const old=state.assign[r.id]||{selected:false,people:[]};state.assign[r.id]={...old,...patch};save();}
+function openPicker(){
+ if(calculating)return;
+ planScroll=dialog.scrollTop;pickerQuery='';pickerDay='';pickerLimit=40;pickerNotice='';pickerLoading=true;view='picker';const epoch=++pickerEpoch;
+ render();dialog.scrollTop=0;
+ Promise.resolve().then(()=>window.ZonaOKLoadPlanningAgenda?.()).then(ok=>{if(epoch===pickerEpoch&&ok===false)pickerNotice='No s’ha pogut carregar tota l’agenda. Es mostren els partits disponibles.';}).catch(()=>{if(epoch===pickerEpoch)pickerNotice='No s’ha pogut carregar tota l’agenda.';}).finally(()=>{if(epoch!==pickerEpoch||view!=='picker'||!dialog.open)return;pickerLoading=false;items=collect();refreshPicker();});
+}
+function closePicker(){pickerEpoch++;pickerLoading=false;view='plan';foldState.set('selection',true);items=collect();render();dialog.scrollTop=planScroll;}
+function renderPicker(){
+ const box=el('div','zpl-box zpl-picker'),filter=el('div','zpl-picker-filters');
+ const search=el('input');search.type='search';search.placeholder='Cerca equip, categoria o pavelló';search.setAttribute('aria-label','Cerca partits');search.value=pickerQuery;
+ search.addEventListener('input',()=>{pickerQuery=search.value;pickerLimit=40;refreshPicker();});
+ const day=el('select');day.setAttribute('aria-label','Dia del partit');const all=el('option','','Tots els dies');all.value='';day.append(all);
+ const range=planningWeek();for(let i=0;i<7;i++){const d=new Date(range.start+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+i);const iso=d.toISOString().slice(0,10),o=el('option','',dateLabel(iso));o.value=iso;day.append(o);}
+ day.value=pickerDay;day.onchange=()=>{pickerDay=day.value;pickerLimit=40;refreshPicker();};filter.append(search,day);
+ const status=el('p','zpl-muted');status.id='zpl-picker-status';status.setAttribute('role','status');
+ const list=el('div');list.id='zpl-picker-results';box.append(filter,status,list);dialog.append(box);refreshPicker();
+}
+function refreshPicker(){
+ const host=document.getElementById('zpl-picker-results'),status=document.getElementById('zpl-picker-status');if(!host||!status)return;
+ const q=searchKey(pickerQuery).split(/\s+/).filter(Boolean),rows=agendaCatalog().filter(r=>(!pickerDay||r.date===pickerDay)&&q.every(w=>searchKey([r.title,r.category,r.venue,r.federation].join(' ')).includes(w)));
+ status.textContent=pickerLoading?'Carregant l’agenda…':(pickerNotice?pickerNotice+' · ':'')+rows.length+' partits';
+ host.replaceChildren();let date='';
+ for(const r of rows.slice(0,pickerLimit)){
+  if(r.date!==date){date=r.date;host.append(el('h3','',dateLabel(date)));}
+  const row=el('div','zpl-select-row zpl-picker-row'),label=el('div','zpl-select-label'),title=el('strong','',r.time+' · '+r.title);title.title=title.textContent;
+  label.append(title,el('span','zpl-muted',[r.federation,r.category,displayVenue(r.venue)].filter(Boolean).join(' · ')));
+  const existing=items.find(i=>sameMatch(i,r)),exists=!!existing&&selected(existing),add=btn(exists?'':'＋',()=>{if(existing)update(existing,{selected:true});else appendExtra(r);refreshPicker();},exists?'zpl-picker-added':'zpl-primary zpl-picker-add');
+  if(exists)prefIcon(add,'check');add.disabled=exists;add.title=exists?'Ja és al planning':'Afegir al planning';add.setAttribute('aria-label',add.title+': '+r.title);row.append(label,add);host.append(row);
+ }
+ if(!rows.length&&!pickerLoading)host.append(paragraph('No s’han trobat partits amb aquests filtres.'));
+ if(rows.length>pickerLimit)host.append(btn('Mostra més partits',()=>{pickerLimit+=40;refreshPicker();},'zpl-picker-more'));
+}
 function renderPlan(){
  const tools=el('div','zpl-actions zpl-compact-actions');tools.append(btn('⚙ Preferències',()=>{view='prefs';render();}),btn('↻ Actualitza partits',()=>{items=collect();render();}));dialog.append(tools);
  const selectedCount=items.filter(selected).length;const selection=foldBox('selection','Partits convocats · '+selectedCount+'/'+items.length,true,'zpl-box zpl-selection');dialog.append(selection.box);
- if(!items.length)selection.box.append(paragraph('No hi ha partits dels favorits aquesta setmana.','zpl-warning'));
+ const addMatch=btn('＋ Afegir partit',openPicker,'zpl-add-match');addMatch.disabled=calculating;selection.box.append(addMatch);
+ if(!items.length)selection.box.append(paragraph('No hi ha partits seleccionables aquesta setmana.','zpl-warning'));
  let date='';
  for(const r of items){
   if(date!==r.date){date=r.date;selection.box.append(el('h3','',dateLabel(date)));}
   const box=el('div','zpl-select-row');const l=el('label','zpl-check');const check=el('input');check.type='checkbox';check.checked=selected(r);
   check.onchange=()=>{foldState.set('selection',true);update(r,{selected:check.checked});sharePreview=false;render();};
-  const label=el('div','zpl-select-label');const title=el('strong','',r.time+' · '+r.title);title.title=title.textContent;label.append(title,el('span','zpl-muted',[r.category,displayVenue(r.venue)].filter(Boolean).join(' · ')));l.append(check,label);box.append(l);
+  const label=el('div','zpl-select-label');const title=el('strong','',r.time+' · '+r.title);title.title=title.textContent;label.append(title,el('span','zpl-muted',[r.category,displayVenue(r.venue),r.stale?'Horari desat · comprova l’agenda':''].filter(Boolean).join(' · ')));l.append(check,label);box.append(l);
   if(selected(r)){
    const line=el('div','zpl-assign');const select=el('select');select.setAttribute('aria-label','Persona assignada a '+r.title);select.title='Qui hi va?';
    const options=[['','Qui hi va?'],...state.people.map((p,i)=>[String(i),p]).filter(x=>x[1]),['all','Totes les persones']];
@@ -203,6 +282,7 @@ function renderPlan(){
    select.onchange=()=>{update(r,{people:select.value==='all'?state.people.map((name,i)=>name?i:-1).filter(i=>i>=0):select.value===''?[]:[Number(select.value)]});sharePreview=false;render();};
    line.append(select);box.append(line);
   }
+  if(r.extra){const remove=btn('×',()=>removeExtra(r),'zpl-remove-extra');remove.disabled=calculating;remove.title='Treu el partit afegit';remove.setAttribute('aria-label','Treu '+r.title+' del planning');box.append(remove);}
   selection.box.append(box);
  }
  const plan=calculate(items,state),count=items.filter(selected).length;
@@ -415,18 +495,19 @@ function savePlanning(plan){
  for(const r of rows)assign[r.id]=JSON.parse(JSON.stringify(state.assign[r.id]));
  for(const d of plan.days)for(const l of d.legs)if(l.gap)stops[l.gap.key]={mode:l.gap.mode,other:l.gap.other};
  for(const [key,[from,to]] of pairsFor(plan)){const travel=routeMinutes(state,from,to);if(travel!=null)routes[key]=travel;if(state.routeMeta[key])routeMeta[key]=state.routeMeta[key];}
- state.saved[weekKey()]={at:new Date().toISOString(),rows,assign,routes,routeMeta,stops};
+ state.saved[weekKey()]={at:new Date().toISOString(),rows,assign,routes,routeMeta,stops,extra:JSON.parse(JSON.stringify(extrasForWeek()))};
  const keys=Object.keys(state.saved).sort();while(keys.length>52)delete state.saved[keys.shift()];
  save();savedNotice=storageError?'No s’ha pogut guardar el planning.':'Planning guardat al dispositiu · '+new Date().toLocaleTimeString('ca-ES',{hour:'2-digit',minute:'2-digit'});render();
 }
 function restorePlanning(){
  const snap=state.saved[weekKey()];if(!snap)return;
+ if(snap.extra){state.extra[planningWeek().start]=JSON.parse(JSON.stringify(snap.extra));items=collect();}
  for(const r of items){if(snap.assign[r.id])state.assign[r.id]=JSON.parse(JSON.stringify(snap.assign[r.id]));else if(state.assign[r.id])state.assign[r.id].selected=false;}
  for(const d of calculate(items,state).days)for(const l of d.legs)if(l.gap)delete state.stops[l.gap.key];
  Object.assign(state.stops,snap.stops||{});
  Object.assign(state.routes,snap.routes||{});Object.assign(state.routeMeta,snap.routeMeta||{});
  const missing=(snap.rows||[]).filter(r=>!items.some(i=>i.id===r.id)).length;
- save();sharePreview=false;savedNotice='Selecció recuperada amb els horaris actuals.'+(missing?' '+missing+' activitat(s) ja no es mostren als favorits.':'');render();
+ save();sharePreview=false;savedNotice='Selecció recuperada amb els horaris actuals.'+(missing?' '+missing+' activitat(s) ja no es mostren al planning.':'');render();
 }
 function calcMessage(text){calcStatus=text;const p=document.getElementById('zpl-calc-status');if(p)p.textContent=text;}
 function pairsFor(plan){
