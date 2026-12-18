@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-18T22:55:50.581Z",
+  "updatedAt": "2026-12-18T23:17:54.389Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-14T04:04:51Z",
@@ -182473,18 +182473,21 @@
       "venue": "PAVELLÓ POLIESPORTIU DE BELL-LLOC",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
-      "status": "",
-      "round": "",
-      "homeScore": null,
-      "awayScore": null,
+      "matchId": "148034",
+      "leagueId": "4871",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4871&vista=calendar&partido=148034",
+      "status": "FINAL",
+      "round": "JORNADA 11",
+      "homeScore": 3,
+      "awayScore": 2,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "",
-      "scoreSource": "",
+      "scoreUpdatedAt": "2026-12-18T23:15:37.642Z",
+      "scoreSource": "FECAPA:marcador_fcp",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-11-27T06:12:13Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-18T23:15:37.642Z",
+      "finalDetectedAt": "2026-12-18T23:15:37.642Z"
     },
     {
       "iso": "2026-12-18",
