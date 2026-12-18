@@ -115,17 +115,20 @@ async function privateBackup(req,env,origin,kind){
  if(!m)return err('permission',401);
  const token=String(env.PRIVATE_BACKUP_GITHUB_TOKEN||'').trim();
  if(!token)return err('backup_not_configured',503);
+ if(!/^github_pat_[A-Za-z0-9_]+$/.test(token))return err('backup_token_format',503);
  let stage='quota';
  try{
    if(!await privateBackupQuota(req,env))return err('backup_rate_limited',429);
-   stage='github_read';
+   stage='device_hash';
    const device=await backupHash('ZonaOK storage v1:'+m[1]);
    const path='private-event-backups/v1/'+device+'/'+kind+'.json';
    const url='https://api.github.com/repos/'+backupRepo+'/contents/'+path;
    const headers={'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','User-Agent':'ZonaOK-private-backup'};
-   const gh=(method,body)=>fetch(url,{method,headers:{...headers,...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{}),redirect:'error'});
+   const gh=(method,body)=>fetch(url,{method,headers:{...headers,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined,redirect:'manual',signal:AbortSignal.timeout(10000)});
    // Read first for both methods. A caller cannot supply a path or write another installation's file.
+   stage='github_fetch';
    const get=await gh('GET');
+   stage='github_response';
    if(get.status!==404&&!get.ok)return reply({error:'backup_github_read_failed',upstreamStatus:get.status},503,origin);
    const current=get.ok?await get.json():null;
    if(current&&(!/^[a-f0-9]{40}$/.test(current.sha)||current.encoding!=='base64'))return err('backup_github_response',503);
@@ -149,7 +152,7 @@ async function privateBackup(req,env,origin,kind){
    if(result.status===409||result.status===422)return err('conflict',409);
    if(!result.ok)return reply({error:'backup_github_write_failed',upstreamStatus:result.status},503,origin);
    return reply({confirmed:true},200,origin);
- }catch{return err('backup_'+stage+'_unavailable',503);}
+ }catch(e){const msg=String(e?.message||'');const reason=/redirect/i.test(msg)?'redirect':/header/i.test(msg)?'header':/timeout|abort/i.test(msg)?'timeout':/network|fetch|connection/i.test(msg)?'network':/not supported|unsupported/i.test(msg)?'unsupported':/not defined/i.test(msg)?'not_defined':'other';return reply({error:'backup_'+stage+'_unavailable',reason},503,origin);}
 }
 
 export default {async fetch(req,env){
