@@ -17,7 +17,7 @@ test('els amistosos privats sense marcador són consultables després de l’hor
  assert.equal(inPeriod(old,'past',now),false);
  assert.equal(inPeriod(upcoming,'upcoming',now),true);
 });
-test('el menú + obre els amistosos locals sense filtres i no escriu ni publica res',async()=>{
+test('el menú + només permet afegir amistosos i entrenaments, sense modificar les dades locals',async()=>{
  class Node{
    constructor(tag){this.tagName=tag;this.children=[];this.dataset={};this.style={setProperty(){}};this.classList={toggle(){},add(){}};}
    get childElementCount(){return this.children.length;}
@@ -36,9 +36,8 @@ test('el menú + obre els amistosos locals sense filtres i no escriu ni publica 
   async fetch(u,o){if(o.method&&o.method!=='GET')writes++;loads++;return {ok:true,text:async()=>encode([publicCopy])};}};
  vm.runInNewContext(fs.readFileSync(require.resolve('../zonaok-amistosos.js'),'utf8'),{window,document,Intl,Date});
  await new Promise(resolve=>setImmediate(resolve));
- const button=controls.children[0].children[1].children.find(n=>n.textContent==='Amistosos privats');
- assert(button);button.onclick();
- const modal=body.children[0];assert(modal.open);
- assert.deepEqual(modal.children[1].children.map(n=>n.dataset.friendlyId),[upcoming.id,recent.id,old.id]);
+ const buttons=controls.children[0].children[1].children;
+ assert.deepEqual(buttons.map(n=>n.textContent),['+ Afegir partit amistós','+ Afegir entrenament']);
+ assert.equal(body.children.length,0);
  assert(loads>0);assert.equal(writes,0);
 });
