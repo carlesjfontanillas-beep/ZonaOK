@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#061d33">
-  <meta name="zonaok-app-shell" content="20261218-amistos-centrat11">
+  <meta name="zonaok-app-shell" content="20261218-amistos-capcalera12">
   <style>html{background:#061d33}</style>
   <script defer src="zonaok-app-resume.js?v=20261218-represa1"></script>
   
@@ -1220,6 +1220,23 @@ body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="1"]>.zok-
 body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="1"]>.zok-friendly-card > .match-date > .zok-duel-full-date{grid-row:2}
 body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="1"]>.zok-friendly-card > .match-date > strong{grid-row:3;padding:0!important}
 body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="1"]>.zok-friendly-card .zok-home-event-duration{grid-row:4}
+
+/* Friendly header: visibility and edit form one right-aligned group. */
+body main.app :is(#home-cards.zok-home-paged,#home-cards):is([data-visors="1"],[data-visors="2"],[data-visors="4"])>.zok-friendly-card > .match-top > .zok-friendly-scope{
+ margin-inline-start:auto!important;align-self:center;white-space:nowrap;line-height:1!important;
+}
+body main.app :is(#home-cards.zok-home-paged,#home-cards):is([data-visors="1"],[data-visors="2"],[data-visors="4"])>.zok-friendly-card > .match-top > .zok-friendly-edit{
+ margin-inline-start:0!important;align-self:center;box-sizing:border-box;min-inline-size:0!important;inline-size:36px!important;
+ flex:0 0 36px!important;padding-inline:0!important;justify-content:center;text-align:center;
+}
+body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="1"]>.zok-friendly-card > .match-top{padding-inline-end:0!important}
+body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="2"]>.zok-friendly-card > .match-top{padding-inline-end:0!important}
+body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="1"]>.zok-home-official > .match-top > .pill{
+ font-size:clamp(13px,3.8vw,17px)!important;font-weight:850!important;line-height:1.12!important;padding:7px 10px!important;
+}
+body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="2"]>.zok-home-official > .match-top > .pill{
+ font-size:10px!important;font-weight:850!important;line-height:1!important;padding:4px 7px!important;
+}
 </style>
 
 </head>
