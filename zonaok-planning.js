@@ -521,7 +521,7 @@ function makePlanningImage(plan,privateAddresses,returnCanvas=false){
     const events=d.legs.map((l,i)=>{
      const label=String(l.r.venue||l.to||'').trim();
      const maps=label&&!/^(pavell[oó] pendent|sense pista|pendent|per confirmar|no informat)/i.test(label)?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(label):'';
-     const space=maps?pinSize+14:0,route=fitRoute(publicRoute(l,i===0),inner-50-space),title=wrap(l.r.title,inner-space,21,false);
+     const space=maps?pinSize+14:0,route=fitRoute(publicRoute(l,i===0),inner-50-space),title=wrap(l.r.title,inner-48-space,21,false);
      const travel=wrap(travelLabel(l),inner-202,25,false);
      const origin=privateAddresses&&i===0?wrap('Adreça de sortida: '+(l.from||'Casa'),inner,24,false):[];
      const lead=Math.max(43+title.length*36,maps?pinSize:0),last=i===d.legs.length-1;
@@ -593,7 +593,7 @@ function makePlanningImage(plan,privateAddresses,returnCanvas=false){
      }
      pictogram('route',x,at+8,33,routeInk);
      text(e.route.label,x+48,at,e.route.size,ink,true);at+=43;
-     for(const line of e.title){text(line,x,at+4,21,'#41576b',false);at+=36;}
+     for(const line of e.title){text(line,x+48,at+4,21,'#41576b',false);at+=36;}
      at=eventTop+e.lead;
      for(const line of e.origin){text(line,x,at,24,muted);at+=32;}
      rect(x,at,inner,e.travelH,14,'#cdd9e3');
