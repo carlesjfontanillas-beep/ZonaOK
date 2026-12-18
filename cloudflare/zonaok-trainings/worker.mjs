@@ -84,6 +84,28 @@ const backupSchema='zonaok-private-backup-v1';
 const backupLimit=700000;
 const backupHash=async s=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(s))),b=>b.toString(16).padStart(2,'0')).join('');
 const backupPacket=p=>p&&Object.keys(p).length===3&&p.schema===backupSchema&&typeof p.iv==='string'&&/^[A-Za-z0-9+/]{16}$/.test(p.iv)&&typeof p.ciphertext==='string'&&p.ciphertext.length>=24&&p.ciphertext.length<=backupLimit&&p.ciphertext.length%4===0&&/^[A-Za-z0-9+/]+={0,2}$/.test(p.ciphertext);
+
+// Bound the cost of the unauthenticated device-registration surface.
+// The existing D1 binding stores only expiring counters, not event contents.
+async function privateBackupQuota(req,env){
+ const db=env.TRAININGS;
+ if(!db)return false;
+ const now=Date.now(),minute=Math.floor(now/60000),day=Math.floor(now/86400000);
+ const ip=req.headers.get('CF-Connecting-IP')||'unknown';
+ const ipKey=await backupHash('ZonaOK quota v1:'+env.PRIVATE_BACKUP_GITHUB_TOKEN+':'+ip);
+ await db.prepare('CREATE TABLE IF NOT EXISTS private_backup_quota (bucket TEXT PRIMARY KEY, expires INTEGER NOT NULL, hits INTEGER NOT NULL)').run();
+ // The conditional update is atomic, including concurrent invocations.
+ async function use(bucket,expires,limit){
+   const result=await db.prepare('INSERT INTO private_backup_quota (bucket,expires,hits) VALUES (?,?,1) ON CONFLICT(bucket) DO UPDATE SET hits=hits+1 WHERE hits<? RETURNING hits').bind(bucket,expires,limit).first();
+   return !!result;
+ }
+ if(!await use('ip:'+minute+':'+ipKey,(minute+2)*60000,30))return false;
+ if(!await use('global:'+minute,(minute+2)*60000,120))return false;
+ if(!await use('day:'+day,(day+2)*86400000,1500))return false;
+ await db.prepare('DELETE FROM private_backup_quota WHERE expires<?').bind(now).run();
+ return true;
+}
+
 async function privateBackup(req,env,origin,kind){
  const err=(error,status)=>reply({error},status,origin);
  if(!origins.has(origin))return err('origin',403);
@@ -93,6 +115,7 @@ async function privateBackup(req,env,origin,kind){
  if(!m)return err('permission',401);
  if(!env.PRIVATE_BACKUP_GITHUB_TOKEN)return err('backup_not_configured',503);
  try{
+   if(!await privateBackupQuota(req,env))return err('backup_rate_limited',429);
    const device=await backupHash('ZonaOK storage v1:'+m[1]);
    const path='private-event-backups/v1/'+device+'/'+kind+'.json';
    const url='https://api.github.com/repos/'+backupRepo+'/contents/'+path;
