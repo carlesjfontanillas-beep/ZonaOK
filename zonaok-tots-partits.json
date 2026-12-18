@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-18T19:53:21.986Z",
+  "updatedAt": "2026-12-18T20:17:49.797Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-14T04:04:51Z",
@@ -181978,16 +181978,16 @@
       "venue": "PAVELLÓ MUNICIPAL D ESPORTS D AMPOSTA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
-      "status": "",
-      "round": "",
-      "homeScore": null,
-      "awayScore": null,
+      "matchId": "150317",
+      "leagueId": "4894",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4894&vista=calendar&partido=150317",
+      "status": "FINAL",
+      "round": "JORNADA 10",
+      "homeScore": 13,
+      "awayScore": 0,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "",
-      "scoreSource": "",
+      "scoreUpdatedAt": "2026-12-18T20:17:49.797Z",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "",
       "lastAgendaAt": "2026-12-03T08:05:02Z",
       "agendaScheduleChange": {
@@ -181995,7 +181995,10 @@
         "previousTime": "00:00",
         "capturedAt": "2026-12-03T08:05:02Z",
         "proof": "unique-season-pair"
-      }
+      },
+      "finalDetectedAt": "2026-12-18T20:17:49.797Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-18T20:17:49.797Z"
     },
     {
       "iso": "2026-12-18",
@@ -182006,18 +182009,21 @@
       "venue": "POLIESPORTIU MUNICIPAL LA NORIA",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
-      "status": "",
-      "round": "",
-      "homeScore": null,
-      "awayScore": null,
+      "matchId": "150701",
+      "leagueId": "4897",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4897&vista=calendar&partido=150701",
+      "status": "FINAL",
+      "round": "JORNADA 13",
+      "homeScore": 2,
+      "awayScore": 2,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "",
-      "scoreSource": "",
+      "scoreUpdatedAt": "2026-12-18T20:17:49.797Z",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "",
-      "lastAgendaAt": "2026-11-27T06:12:13Z"
+      "lastAgendaAt": "2026-11-27T06:12:13Z",
+      "finalDetectedAt": "2026-12-18T20:17:49.797Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-18T20:17:49.797Z"
     },
     {
       "iso": "2026-12-18",
