@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#061d33">
-  <meta name="zonaok-app-shell" content="20261218-home-retocs1">
+  <meta name="zonaok-app-shell" content="20261218-home-visor-uniforme1">
   <style>html{background:#061d33}</style>
   <script defer src="zonaok-app-resume.js?v=20261218-represa1"></script>
   
@@ -765,13 +765,11 @@ body main.app #home-cards.zok-home-paged[data-visors="8"]>.zok-home-official.zok
 body main.app #home-cards.zok-home-paged[data-visors="8"]>.zok-home-official.zok-visor-tight .match-date :is(strong,small){font-size:9px!important;line-height:1!important}
 body main.app #home-cards.zok-home-paged[data-visors="8"]>.zok-home-official.zok-visor-tight .zok-home-detail-btn{height:16px!important;min-height:16px!important;font-size:9px!important}
 body main.app #home-cards.zok-home-paged[data-visors="8"]>.zok-home-official.zok-visor-tight .zok-home-incidence{width:19px!important;height:19px!important}
-body.zok-home-paging-active main.app #home-cards.zok-home-paged[data-visors="8"]>.zok-visor-last-wide{grid-column:1/-1!important}
 body main.app #home-cards.zok-home-paged[data-visors="8"]>.zok-home-official.zok-visor-roomy .side strong{font-size:clamp(11px,3vw,14px)!important}
 body main.app #home-cards.zok-home-paged[data-visors="8"]>.zok-home-official.zok-visor-roomy .score{font-size:clamp(25px,6.6vw,34px)!important}
 body main.app #home-cards.zok-home-paged[data-visors="8"]>.zok-home-official.zok-visor-roomy .match-date :is(strong,small){font-size:clamp(10px,2.7vw,12px)!important}
 body main.app #home-cards.zok-home-paged[data-visors="8"]>.zok-home-official.zok-visor-roomy .match-top .pill{font-size:11px!important}
 body main.app #home-cards.zok-home-paged[data-visors="8"]>.zok-home-official.zok-visor-roomy .zok-home-detail-btn{height:25px!important;min-height:25px!important;font-size:11px!important}
-body main.app #home-cards.zok-home-paged[data-visors="8"]>.zok-visor-last-wide.zok-home-official .teams{grid-template-columns:minmax(0,1fr) minmax(65px,.65fr) minmax(0,1fr)!important;grid-template-areas:"home score away"!important;align-items:center!important}
 body main.app #home-cards.zok-home-paged[data-visors="8"]>.zok-training-card{display:flex!important;flex-direction:column!important;justify-content:space-between!important;padding:5px!important;gap:2px!important}
 body main.app #home-cards.zok-home-paged[data-visors="8"]>.zok-training-card .zok-training-top{flex-wrap:wrap!important;gap:2px!important}
 body main.app #home-cards.zok-home-paged[data-visors="8"]>.zok-training-card .zok-training-top time{font-size:9px!important}
@@ -2922,17 +2920,17 @@ function zonaokVisorLayout(){
  document.body.classList.add('zok-home-paging-active');
  box.classList.add('zok-home-paged');
  const h=Math.max(100,height);
- const sizes=[];
+ // Keep empty slots on a partial last page so card size and snap offsets stay the same.
+ const rows=Math.ceil(mode/cols),rowH=(h-6*(rows-1))/rows;
+ const sizes=Array(pages*rows).fill(rowH+'px');
  for(let page=0;page<pages;page++){
-  const first=page*mode,n=Math.min(mode,cards.length-first),rows=Math.ceil(n/cols),rowH=(h-6*(rows-1))/rows;
-  for(let row=0;row<rows;row++)sizes.push(rowH+'px');
+  const first=page*mode,n=Math.min(mode,cards.length-first);
   for(let i=0;i<n;i++){
    const card=cards[first+i];
    card.toggleAttribute('data-zok-page-start',i===0);
    card.classList.toggle('zok-visor-tight',rowH<(mode===8?133:mode===4?125:185));
    card.classList.toggle('zok-visor-ultra',mode===4&&rowH<108);
    card.classList.toggle('zok-visor-roomy',mode===8&&rowH>=185);
-   card.classList.toggle('zok-visor-last-wide',mode===8&&n%2===1&&i===n-1);
    const crest=mode===8?Math.max(17,Math.min(48,rowH*(rowH<133?.19:.25))):Math.max(26,Math.min(mode===1?116:65,rowH*(mode===1?.26:.27)));
    card.style.setProperty('--zok-visor-crest',Math.round(crest)+'px');
   }
