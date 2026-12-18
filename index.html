@@ -1167,8 +1167,11 @@ body main.app :is(#home-cards.zok-home-paged,#home-cards)>:is(.zok-training-home
 body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="1"]>:is(.zok-training-home,.zok-friendly-card) .zok-home-event-duration{
  grid-row:3;font-size:clamp(13px,3.8vw,18px)!important;
 }
+body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="1"]>.zok-friendly-card{
+ grid-template-rows:auto minmax(min-content,1fr) auto minmax(36px,max-content) auto auto!important;
+}
 body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="1"]>.zok-friendly-card > .zok-home-detail-btn{
- grid-row:4!important;place-self:center!important;flex:none!important;inline-size:auto!important;min-inline-size:65px;
+ grid-row:4!important;margin-block:4px!important;place-self:center!important;flex:none!important;inline-size:auto!important;min-inline-size:65px;
  block-size:28px!important;min-block-size:28px!important;padding:2px 9px!important;border:1px solid #143d5b45!important;background:#fff6!important;color:#143d5b!important;
 }
 body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="1"]>.zok-friendly-card > .match-date,
