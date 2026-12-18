@@ -2,7 +2,7 @@
 (() => {
 'use strict';
 const KEY='ZONAOK_PLANNING_PRIVATE_V1';
-const defaults={people:['Pare','Mare'],origin:'',destination:'',call:75,duration:120,margin:10,lunch:60,homeMin:45,stops:{},assign:{},routes:{},routeMeta:{},geo:{},geoOverride:{},saved:{},geoKey:''};
+const defaults={people:['Pare','Mare'],origin:'',destination:'',call:75,duration:120,margin:15,lunch:60,homeMin:45,stops:{},assign:{},routes:{},routeMeta:{},geo:{},geoOverride:{},saved:{},geoKey:''};
 const limit=(v,min,max,base)=>v!==''&&v!=null&&Number.isFinite(Number(v))?Math.min(max,Math.max(min,Math.round(Number(v)))):base;
 const clean=v=>String(v??'').trim().slice(0,200);
 const object=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};
@@ -10,7 +10,7 @@ let state=read(),storageError=false,dialog,items=[],view='plan',sharePreview=fal
 function read(){
  try{const x=JSON.parse(localStorage.getItem(KEY)||'{}');
  return {...defaults,people:[clean(x.people?.[0])||'Pare',clean(x.people?.[1])||'Mare',clean(x.people?.[2]),clean(x.people?.[3])],origin:clean(x.origin),destination:clean(x.destination),
- call:limit(x.call,0,180,75),duration:limit(x.duration,30,240,120),margin:limit(x.margin,0,60,10),lunch:limit(x.lunch,15,180,60),homeMin:limit(x.homeMin,0,240,45),stops:object(x.stops),assign:object(x.assign),routes:object(x.routes),routeMeta:object(x.routeMeta),geo:object(x.geo),geoOverride:object(x.geoOverride),saved:object(x.saved),geoKey:clean(x.geoKey)};
+ call:limit(x.call,0,180,75),duration:limit(x.duration,30,240,120),margin:limit(x.margin,0,60,defaults.margin),lunch:limit(x.lunch,15,180,60),homeMin:limit(x.homeMin,0,240,45),stops:object(x.stops),assign:object(x.assign),routes:object(x.routes),routeMeta:object(x.routeMeta),geo:object(x.geo),geoOverride:object(x.geoOverride),saved:object(x.saved),geoKey:clean(x.geoKey)};
  }catch(_){return {...defaults,people:[...defaults.people,'',''],assign:{},stops:{},routes:{},routeMeta:{},geo:{},geoOverride:{},saved:{},geoKey:''};}
 }
 function sharedGeoKey(){return clean(window.ZonaOKPlanningConfig?.geoapifyKey);}
@@ -176,7 +176,7 @@ function renderPrefs(){
  const signup=el('a','zpl-map','Obtén una clau gratuïta ↗');signup.href='https://myprojects.geoapify.com/';signup.target='_blank';signup.rel='noopener noreferrer';const keyHelp=el('details','zpl-prefs-help');keyHelp.append(el('summary','','Com configurar la clau'),paragraph('Configura-la una vegada al dispositiu. Limita la clau a l’origen d’aquesta web a MyProjects. No es desa a GitHub. Pots utilitzar una plaça o el centre del poble en comptes de la teva adreça.'));panel.append(signup,keyHelp);
  }
  const grid=el('div','zpl-grid zpl-prefs-grid zpl-prefs-numbers');
- for(const [label,k,min,max,base,icon] of [['Convocatòria (min)','call',0,180,75,'clock'],['Durada partit + dutxa (min)','duration',30,240,120,'shower'],['Marge trajecte (min)','margin',0,60,10,'car'],['Dinar (min)','lunch',15,180,60,'meal'],['Temps lliure a casa (min)','homeMin',0,240,45,'home']]){const input=field(label,'number',state[k],v=>{state[k]=limit(v,min,max,base);save();},min,max);prefIcon(input.querySelector('span'),icon);input.querySelector('input').inputMode='numeric';grid.append(input);if(k==='homeMin'){const help=el('p','zpl-prefs-min-help','Si entre dos partits tens com a mínim aquest temps lliure a casa, ZonaOK et proposa tornar-hi.');help.id='zpl-home-min-help';input.querySelector('input').setAttribute('aria-describedby',help.id);grid.append(help);}}
+ for(const [label,k,min,max,base,icon] of [['Convocatòria (min)','call',0,180,75,'clock'],['Durada partit + dutxa (min)','duration',30,240,120,'shower'],['Marge trajecte (min)','margin',0,60,defaults.margin,'car'],['Dinar (min)','lunch',15,180,60,'meal'],['Temps lliure a casa (min)','homeMin',0,240,45,'home']]){const input=field(label,'number',state[k],v=>{state[k]=limit(v,min,max,base);save();},min,max);prefIcon(input.querySelector('span'),icon);input.querySelector('input').inputMode='numeric';grid.append(input);if(k==='homeMin'){const help=el('p','zpl-prefs-min-help','Si entre dos partits tens com a mínim aquest temps lliure a casa, ZonaOK et proposa tornar-hi.');help.id='zpl-home-min-help';input.querySelector('input').setAttribute('aria-describedby',help.id);grid.append(help);}}
  const details=el('details','zpl-prefs-help');details.append(el('summary','','Com es calculen els horaris?'),paragraph('El punt d’arribada buit equival al de sortida. La durada predeterminada del partit inclou la dutxa. Els entrenaments comencen a l’hora indicada, sense convocatòria addicional. El mínim a casa determina quan es recomana tornar-hi entre partits.'));
  panel.append(grid,details,btn('Desa i obre Planning',()=>{save();items=collect();foldState.set('selection',true);view='plan';render();},'zpl-primary zpl-prefs-save'));
 }
