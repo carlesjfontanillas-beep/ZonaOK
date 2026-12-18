@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#061d33">
-  <meta name="zonaok-app-shell" content="20261218-duel1">
+  <meta name="zonaok-app-shell" content="20261218-favorits-linia1">
   <style>html{background:#061d33}</style>
   <script defer src="zonaok-app-resume.js?v=20261218-represa1"></script>
   
@@ -571,7 +571,8 @@ body main.app #home-cards > .match .venue {padding-top:4px!important}
 .zok-home-heading .section-head{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"period actions" "title title"!important;gap:3px 8px!important;align-items:center!important}
 .zok-home-heading .zok-home-title-row{grid-area:title!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:7px!important;min-width:0!important;margin:0!important;padding:0!important}
 .zok-home-heading .section-head .overline{grid-area:period!important;align-self:center;white-space:nowrap;font-size:clamp(10px,2.7vw,13px)!important;margin:0!important}
-.zok-home-heading #home-favorites-title{margin:0!important;line-height:1.08!important;min-width:0}
+.zok-home-heading #home-favorites-title{margin:0!important;padding-block:2px;line-height:1.1!important;min-width:0;flex:1 1 0;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis}
+.zok-home-heading #home-favorites-title[data-many="1"]{font-size:clamp(16px,4.2vw,24px)!important}
 .zok-home-heading .zok-home-heading-side{grid-area:actions!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-end!important;gap:4px!important;margin:0!important;padding:0!important;min-width:0!important}
 .zok-home-heading .zok-home-heading-actions{display:flex!important;align-items:center!important;justify-content:flex-end!important;flex-wrap:nowrap!important;gap:5px!important;margin:0!important}
 .zok-home-heading #zok-planning-open{display:grid!important;place-items:center!important;width:34px!important;height:34px!important;min-height:34px!important;padding:0!important;border-radius:50%!important;flex:none!important;color:#fbc252!important;border:1px solid #fbc252!important;background:#143d5b!important;cursor:pointer!important}
@@ -3037,7 +3038,19 @@ function zonaokHomeFavorites(state=zonaokFavoriteState()){
  return {teamFavorites,clubFavorites};
 }
 function zonaokHomeFavoriteTitle(teamFavorites,clubFavorites){
- return clubFavorites.map(x=>x.name).join(' · ')||teamFavorites.map(x=>x.team.name||x.team.team).join(' · ')||'Els meus favorits';
+ const names=(clubFavorites.length?clubFavorites.map(x=>x.name):teamFavorites.map(x=>x.team.name||x.team.team)).map(n=>String(n||'').trim()).filter(Boolean);
+ const full=names.join(' · ')||'Els meus favorits',many=names.length>2;
+ if(!many)return {full,visible:full,many};
+ const labels=names.map(n=>n.replace(/^(?:(?:club\s+pat[ií]|club\s+hoquei|hoquei\s+club|CP|CH|HC)\s+)(?=\S)/i,'')||n);
+ const keys=labels.map(normalize);
+ return {full,visible:labels.map((n,i)=>keys.indexOf(keys[i])===keys.lastIndexOf(keys[i])?n:names[i]).join(' · '),many};
+}
+function zonaokSetHomeFavoriteTitle(title,teamFavorites,clubFavorites){
+ const {full,visible,many}=zonaokHomeFavoriteTitle(teamFavorites,clubFavorites);
+ title.dataset.many=many?'1':'0';
+ title.textContent=visible;
+ title.title=full;
+ title.setAttribute('aria-label',full);
 }
 
 
@@ -3205,7 +3218,7 @@ function renderHome(){
 }
 function renderHomeCards(){
  const box=$$('#home-cards');box.replaceChildren();if(section==='home'&&holdAgendaView('home',box))return;const state=zonaokFavoriteState(),{teamFavorites,clubFavorites}=zonaokHomeFavorites(state);
- $$('#home-favorites-title').textContent=zonaokHomeFavoriteTitle(teamFavorites,clubFavorites);
+ zonaokSetHomeFavoriteTitle($('#home-favorites-title'),teamFavorites,clubFavorites);
  const hasClubs=clubFavorites.length>0,hasTeams=teamFavorites.length>0;
  if(!hasClubs&&!hasTeams){
    box.classList.add('zok-home-no-favorites');
@@ -3725,7 +3738,7 @@ function zonaokFavoriteClubRows(i){const name=zonaokFavoriteClub(i);if(!name)ret
 function zonaokConfigureFavoriteNav(){
  const s=zonaokFavoriteState(),host=document.getElementById('zok-nav-favorites');
  const homeTitle=document.getElementById('home-favorites-title');
- if(homeTitle){const {teamFavorites,clubFavorites}=zonaokHomeFavorites(s);homeTitle.textContent=zonaokHomeFavoriteTitle(teamFavorites,clubFavorites);}
+ if(homeTitle){const {teamFavorites,clubFavorites}=zonaokHomeFavorites(s);zonaokSetHomeFavoriteTitle(homeTitle,teamFavorites,clubFavorites);}
  if(!host)return;
  window.ZonaOKSharedNav.render(host,s);
 }
