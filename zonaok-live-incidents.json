@@ -19341,8 +19341,61 @@
         "away": "VICIO PHC SANT CUGAT",
         "actaUrl": "https://www.hoqueipatins.fecapa.cat/?partido=146422"
       },
-      "observedAt": "2026-12-18T20:18:03Z",
+      "observedAt": "2026-12-18T20:40:02Z",
       "incidents": [
+        {
+          "eventId": "846a3a9bc71cde00e6747085e8378f794b8f5114c8bb3c5a2d54f2149a912e02",
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "18:20",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "observedAt": "2026-12-18T20:40:02Z",
+          "description": "FALTA VICIO PHC SANT CUGAT",
+          "details": [
+            "5",
+            "FALTA VICIO PHC SANT CUGAT",
+            "P2"
+          ]
+        },
+        {
+          "eventId": "2f58dae2b6921c30571bb9e86ce7dcf7559996bbf8945c80f7ea45ef302a67c1",
+          "event": "directFoul",
+          "period": "P2",
+          "matchClock": "19:07",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "#33 GARCES QUERALT, GERARD",
+          "score": "",
+          "ordinal": 1,
+          "observedAt": "2026-12-18T20:40:02Z",
+          "description": "FALTA DIRECTA PER A VICIO PHC SANT CUGAT",
+          "details": [
+            "FALTA DIRECTA PER A VICIO PHC SANT CUGAT",
+            "Al llançament...",
+            "#33 GARCES QUERALT, GERARD",
+            "NO HI HA GOL",
+            "P2"
+          ]
+        },
+        {
+          "eventId": "4b2436568966e464f26aa91c4176360ddbf887b8f285205e1b8f56cb21b1a41c",
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "20:31",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "observedAt": "2026-12-18T20:40:02Z",
+          "description": "FALTA VICIO PHC SANT CUGAT",
+          "details": [
+            "4",
+            "FALTA VICIO PHC SANT CUGAT",
+            "P2"
+          ]
+        },
         {
           "eventId": "ca7c2cd16c747b64176c579c32a6c8192a824497688a1698326f0badf46405fa",
           "event": "foul",
@@ -19675,9 +19728,9 @@
       "matchStatus": "LIVE",
       "teamFouls": {
         "home": 9,
-        "away": 3
+        "away": 5
       },
-      "teamFoulsObservedAt": "2026-12-18T20:18:03Z"
+      "teamFoulsObservedAt": "2026-12-18T20:40:02Z"
     }
   }
 }
