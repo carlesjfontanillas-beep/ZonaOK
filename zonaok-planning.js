@@ -134,6 +134,7 @@ function ensure(){
  css.textContent+=' .zpl-share-map-layer{position:relative;margin-top:8px}.zpl-share-preview .zpl-share-map-layer img{margin:0}.zpl-share-map-pin{position:absolute;display:block;box-sizing:border-box;border-radius:6px;touch-action:manipulation}.zpl-share-map-pin:focus-visible{outline:2px solid #fbc252;outline-offset:2px}';
  css.textContent+=' .zpl-dialog .zpl-plan-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.zpl-dialog .zpl-plan-actions button{min-width:0;padding:5px 3px;font-size:clamp(11px,3vw,13px);white-space:nowrap}.zpl-dialog .zpl-plan-actions button:disabled{opacity:.45;cursor:default}';
  css.textContent+=' .zpl-gap{background:#102e48;border:1px solid #719cba66;border-radius:9px;padding:7px;margin:9px 0 4px;display:grid;gap:4px}.zpl-gap label{margin:0}.zpl-dialog .zpl-gap select{font-size:13px;min-height:32px;padding:4px 6px}.zpl-gap .zpl-gap-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.zpl-gap .zpl-gap-options>div{background:#1b405b;border-radius:6px;padding:5px;font-size:12px}.zpl-gap .zpl-gap-options strong{display:block;color:#fbc252}.zpl-gap .zpl-muted{font-size:11px}.zpl-gap .zpl-ok,.zpl-gap .zpl-warning{margin:0}';
+ css.textContent+=' .zpl-dialog .zpl-gap-choice{margin:4px 0;gap:4px;color:#fbc252;font-weight:700;font-size:12px}.zpl-dialog .zpl-gap .zpl-gap-choice select{background:#fbc252;color:#102e48;border:2px solid #ffd98b;border-radius:8px;font-size:14px;font-weight:800;min-height:36px;padding:5px 8px;color-scheme:light;box-shadow:0 0 0 1px #fbc25244}.zpl-dialog .zpl-gap-choice select:focus-visible{outline:2px solid #fff;outline-offset:2px}.zpl-dialog .zpl-gap-choice select option{background:#fff8e6;color:#102e48}';
  document.head.append(css);
 }
 const foldState=new Map();let planScroll=0;
@@ -278,7 +279,7 @@ function renderBetween(leg){
   options.append(card);
  }
  box.append(el('strong','','Entre partits'),options);
- const selector=el('label','zpl-field');selector.append(el('span','','Recorregut'));
+ const selector=el('label','zpl-field zpl-gap-choice');selector.append(el('span','','Recorregut'));
  const select=el('select');select.disabled=calculating;
  const recommendation=gap.recommended==='home'?'🏠 Casa':gap.options.direct.free==null||gap.options.home.free==null?'🚗 Directe (provisional)':'🚗 Directe';
  for(const [value,label] of [['auto','Automàtic · '+recommendation],['direct','🚗 Directe'],['home','🏠 Passar per casa'],['other','📍 Altra parada']]){
