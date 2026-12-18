@@ -1,6 +1,6 @@
 {
   "schema": "zonaok-classificacions-v2",
-  "capturedAt": "2026-12-18T21:17:58.509Z",
+  "capturedAt": "2026-12-18T21:34:41.813Z",
   "competitions": {
     "4774:nacional-catalana-masculina": {
       "name": "NACIONAL CATALANA MASCULINA",
@@ -2901,8 +2901,8 @@
       "category": "2ª CATALANA",
       "competition": "2ª CATALANA",
       "leagueId": "4779",
-      "capturedAt": "2026-12-18T20:49:54.234Z",
-      "standingsAt": "2026-12-18T20:49:54.234Z",
+      "capturedAt": "2026-12-18T21:34:41.813Z",
+      "standingsAt": "2026-12-18T21:34:41.813Z",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4779&vista=clasificaciones",
       "standings": [
         {
@@ -2999,6 +2999,29 @@
         },
         {
           "pos": "5",
+          "team": "CP SUBUR SITGES",
+          "teamId": "12361",
+          "teamLogo": "/fecapa/images/logos_clubes/521.png",
+          "played": "11",
+          "points": "17",
+          "gf": "55",
+          "ga": "30",
+          "difference": "25",
+          "stats": {
+            "PTS": "17",
+            "PJ": "11",
+            "PG": "5",
+            "PE": "2",
+            "PP": "4",
+            "GF": "55",
+            "GC": "30",
+            "DIF": "25"
+          },
+          "shortTeam": "CPSS",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "6",
           "team": "CLUB HOQUEI SANTA PERPÈTUA",
           "teamId": "12324",
           "teamLogo": "/fecapa/images/logos_clubes/291_3.png",
@@ -3021,7 +3044,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "6",
+          "pos": "7",
           "team": "CLUB PATÍ RODA",
           "teamId": "11657",
           "teamLogo": "/fecapa/images/logos_clubes/280.png",
@@ -3044,7 +3067,7 @@
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
-          "pos": "7",
+          "pos": "8",
           "team": "CPI SANT IGNASI",
           "teamId": "11687",
           "teamLogo": "/fecapa/images/logos_clubes/398.png",
@@ -3064,29 +3087,6 @@
             "DIF": "-6"
           },
           "shortTeam": "CSI",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "8",
-          "team": "CP SUBUR SITGES",
-          "teamId": "12361",
-          "teamLogo": "/fecapa/images/logos_clubes/521.png",
-          "played": "10",
-          "points": "14",
-          "gf": "49",
-          "ga": "27",
-          "difference": "22",
-          "stats": {
-            "PTS": "14",
-            "PJ": "10",
-            "PG": "4",
-            "PE": "2",
-            "PP": "4",
-            "GF": "49",
-            "GC": "27",
-            "DIF": "22"
-          },
-          "shortTeam": "CPSS",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -3209,20 +3209,20 @@
           "team": "CAPELLADES",
           "teamId": "12328",
           "teamLogo": "/fecapa/images/logos_clubes/239.png",
-          "played": "10",
+          "played": "11",
           "points": "4",
-          "gf": "24",
-          "ga": "55",
-          "difference": "-31",
+          "gf": "27",
+          "ga": "61",
+          "difference": "-34",
           "stats": {
             "PTS": "4",
-            "PJ": "10",
+            "PJ": "11",
             "PG": "1",
             "PE": "1",
-            "PP": "8",
-            "GF": "24",
-            "GC": "55",
-            "DIF": "-31"
+            "PP": "9",
+            "GF": "27",
+            "GC": "61",
+            "DIF": "-34"
           },
           "shortTeam": "SEG",
           "shortTeamSource": "FECAPA-classificacions-vertical"
@@ -4584,8 +4584,8 @@
       "category": "3ª CATALANA",
       "competition": "3ª CATALANA",
       "leagueId": "4781",
-      "capturedAt": "2026-12-13T19:54:07.605336+00:00",
-      "standingsAt": "2026-12-13T19:54:07.605336+00:00",
+      "capturedAt": "2026-12-18T21:34:41.813Z",
+      "standingsAt": "2026-12-18T21:34:41.813Z",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=clasificaciones",
       "standings": [
         {
@@ -4665,20 +4665,20 @@
           "team": "CP RIUDOMS",
           "teamId": "12555",
           "teamLogo": "/fecapa/images/logos_clubes/330_4.png",
-          "played": "12",
-          "points": "24",
-          "gf": "65",
+          "played": "13",
+          "points": "27",
+          "gf": "66",
           "ga": "50",
-          "difference": "15",
+          "difference": "16",
           "stats": {
-            "PTS": "24",
-            "PJ": "12",
-            "PG": "8",
+            "PTS": "27",
+            "PJ": "13",
+            "PG": "9",
             "PE": "0",
             "PP": "4",
-            "GF": "65",
+            "GF": "66",
             "GC": "50",
-            "DIF": "15",
+            "DIF": "16",
             "SAN": "0"
           },
           "shortTeam": "CPR",
@@ -4689,20 +4689,20 @@
           "team": "VICIO PHC SANT CUGAT",
           "teamId": "12291",
           "teamLogo": "/fecapa/images/logos_clubes/282.png",
-          "played": "12",
+          "played": "13",
           "points": "22",
           "gf": "43",
-          "ga": "46",
-          "difference": "-3",
+          "ga": "47",
+          "difference": "-4",
           "stats": {
             "PTS": "22",
-            "PJ": "12",
+            "PJ": "13",
             "PG": "7",
             "PE": "1",
-            "PP": "4",
+            "PP": "5",
             "GF": "43",
-            "GC": "46",
-            "DIF": "-3",
+            "GC": "47",
+            "DIF": "-4",
             "SAN": "0"
           },
           "shortTeam": "PHSC",
@@ -5625,8 +5625,8 @@
       "category": "3ª CATALANA",
       "competition": "3ª CATALANA",
       "leagueId": "4781",
-      "capturedAt": "2026-12-13T21:46:52.224563+00:00",
-      "standingsAt": "2026-12-13T21:46:52.224563+00:00",
+      "capturedAt": "2026-12-18T21:34:41.813Z",
+      "standingsAt": "2026-12-18T21:34:41.813Z",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4781&vista=clasificaciones",
       "standings": [
         {
@@ -5802,19 +5802,19 @@
           "team": "IGUALADA HC B",
           "teamId": "12080",
           "teamLogo": "/fecapa/images/logos_clubes/252_1.png",
-          "played": "9",
-          "points": "14",
-          "gf": "39",
-          "ga": "36",
+          "played": "10",
+          "points": "15",
+          "gf": "43",
+          "ga": "40",
           "difference": "3",
           "stats": {
-            "PTS": "14",
-            "PJ": "9",
+            "PTS": "15",
+            "PJ": "10",
             "PG": "4",
-            "PE": "2",
+            "PE": "3",
             "PP": "3",
-            "GF": "39",
-            "GC": "36",
+            "GF": "43",
+            "GC": "40",
             "DIF": "3",
             "SAN": "0"
           },
@@ -5823,6 +5823,30 @@
         },
         {
           "pos": "9",
+          "team": "HC VALLS",
+          "teamId": "12065",
+          "teamLogo": "/fecapa/images/logos_clubes/493.png",
+          "played": "10",
+          "points": "12",
+          "gf": "36",
+          "ga": "40",
+          "difference": "-4",
+          "stats": {
+            "PTS": "12",
+            "PJ": "10",
+            "PG": "3",
+            "PE": "3",
+            "PP": "4",
+            "GF": "36",
+            "GC": "40",
+            "DIF": "-4",
+            "SAN": "0"
+          },
+          "shortTeam": "HCV",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "10",
           "team": "CP MASQUEFA",
           "teamId": "11257",
           "teamLogo": "/fecapa/images/logos_clubes/262_2.png",
@@ -5843,30 +5867,6 @@
             "SAN": "0"
           },
           "shortTeam": "CPM",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "10",
-          "team": "HC VALLS",
-          "teamId": "12065",
-          "teamLogo": "/fecapa/images/logos_clubes/493.png",
-          "played": "9",
-          "points": "11",
-          "gf": "32",
-          "ga": "36",
-          "difference": "-4",
-          "stats": {
-            "PTS": "11",
-            "PJ": "9",
-            "PG": "3",
-            "PE": "2",
-            "PP": "4",
-            "GF": "32",
-            "GC": "36",
-            "DIF": "-4",
-            "SAN": "0"
-          },
-          "shortTeam": "HCV",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
