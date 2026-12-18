@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#061d33">
-  <meta name="zonaok-app-shell" content="20261218-amistosos-gris1">
+  <meta name="zonaok-app-shell" content="20261218-home-visors1">
   <style>html{background:#061d33}</style>
   <script defer src="zonaok-app-resume.js?v=20261218-represa1"></script>
   
@@ -585,6 +585,53 @@ body main.app #home-cards > .match .venue {padding-top:4px!important}
 .zok-home-heading #zok-friendly-controls .zok-friendly-menu>summary:hover,.zok-home-heading #zok-friendly-controls .zok-friendly-menu>summary:focus-visible{filter:brightness(1.13)}
 @media(max-width:350px){.zok-home-heading .section-head .overline{font-size:10px!important;letter-spacing:1px!important}.zok-home-heading .zok-home-heading-actions{gap:3px!important}}
 </style>
+
+<style id="zok-home-visors-style">
+body.zok-ui-home main.app > .keyline{justify-content:space-between!important;gap:4px;white-space:nowrap;margin-block:4px!important}
+#data-age{min-width:0;font-size:clamp(9px,2.7vw,12px);overflow:hidden;text-overflow:ellipsis}
+#zok-home-visors{display:none;align-items:center;gap:3px;flex:none}
+body.zok-ui-home #zok-home-visors{display:flex}
+#zok-home-visors button{display:grid;place-items:center;width:27px;height:26px;padding:2px;min-height:0;border:1px solid #668da9;background:#123e60;color:#b9d1e4;border-radius:6px;cursor:pointer}
+#zok-home-visors button[aria-pressed="true"]{border-color:#fbc252;background:#fbc252;color:#10283c}
+#zok-home-visors svg{width:17px;height:17px;display:block}
+#zok-friendly-feedback:empty{display:none!important}
+.zok-home-incidence{position:relative;display:inline-grid!important;place-items:center;flex:none!important;width:26px!important;height:24px!important;padding:2px!important;min-height:0!important;margin:0!important;border:1px solid #244e68!important;border-radius:7px;background:#133d5b;color:#fff;cursor:pointer}
+.zok-home-incidence svg{width:16px;height:16px;display:block}
+.zok-home-incidence.is-new::after{content:"";position:absolute;right:1px;top:1px;width:7px;height:7px;border-radius:50%;background:#fbc252;box-shadow:0 0 0 1px #133d5b}
+body main.app #home-cards[data-visors="1"]>.zok-home-official{min-height:clamp(280px,49dvh,520px)!important;display:flex!important;flex-direction:column;justify-content:space-evenly;padding:16px!important}
+body main.app #home-cards[data-visors="2"]>.zok-home-official{min-height:clamp(190px,29dvh,310px)!important;display:flex!important;flex-direction:column;justify-content:space-evenly;padding:10px!important}
+#home-cards:is([data-visors="1"],[data-visors="2"])>.zok-home-official .teams{flex:1;align-items:center!important}
+#home-cards[data-visors="1"]>.zok-home-official .teams{grid-template-columns:minmax(0,1fr) minmax(78px,108px) minmax(0,1fr)!important}
+#home-cards[data-visors="1"]>.zok-home-official .crest,#home-cards[data-visors="1"]>.zok-home-official .crest img{width:62px!important;height:62px!important;max-width:62px!important}
+#home-cards[data-visors="2"]>.zok-home-official .crest,#home-cards[data-visors="2"]>.zok-home-official .crest img{width:42px!important;height:42px!important;max-width:42px!important}
+#home-cards[data-visors="1"]>.zok-home-official .score{font-size:clamp(36px,10vw,50px)!important}
+#home-cards[data-visors="1"]>.zok-home-official .side strong{font-size:15px!important}
+#home-cards[data-visors="1"]>.zok-home-official .match-date strong{font-size:21px!important}
+body main.app #home-cards[data-visors="8"]:not(.zok-home-no-favorites){grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:start;gap:6px!important}
+#home-cards[data-visors="8"]>:not(.zok-home-official){grid-column:1/-1}
+body main.app #home-cards[data-visors="8"]>.zok-home-official{aspect-ratio:1;min-height:0!important;display:flex!important;flex-direction:column;justify-content:space-between;overflow:hidden;padding:5px!important;gap:2px!important}
+#home-cards[data-visors="8"]>.zok-home-official .match-top{display:flex!important;flex-wrap:nowrap!important;gap:3px!important;align-items:center}
+#home-cards[data-visors="8"]>.zok-home-official .match-top .pill{min-width:0;max-width:none!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9px!important;padding:3px 4px!important}
+#home-cards[data-visors="8"]>.zok-home-official .match-top .tag,#home-cards[data-visors="8"]>.zok-home-official .match-date .zok-fed-label{display:none!important}
+#home-cards[data-visors="8"]>.zok-home-official .match-date{display:flex!important;align-items:center!important;justify-content:center!important;gap:4px!important;min-width:0}
+#home-cards[data-visors="8"]>.zok-home-official .match-date strong,#home-cards[data-visors="8"]>.zok-home-official .match-date small{font-size:10px!important;overflow:hidden;text-overflow:ellipsis}
+#home-cards[data-visors="8"]>.zok-home-official .teams{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-areas:"score score" "home away";align-items:start!important;gap:2px!important;min-height:0!important;flex:1}
+#home-cards[data-visors="8"]>.zok-home-official .teams>.side:first-child{grid-area:home}
+#home-cards[data-visors="8"]>.zok-home-official .teams>.side:last-child{grid-area:away}
+#home-cards[data-visors="8"]>.zok-home-official .middle{grid-area:score;display:flex!important;align-items:center;justify-content:center!important;flex-wrap:wrap;gap:4px}
+#home-cards[data-visors="8"]>.zok-home-official .score{font-size:clamp(18px,5vw,25px)!important}
+#home-cards[data-visors="8"]>.zok-home-official .score-note{display:none!important}
+#home-cards[data-visors="8"]>.zok-home-official .side{gap:2px!important;min-width:0}
+#home-cards[data-visors="8"]>.zok-home-official .side strong{font-size:9px!important;line-height:1.05!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;min-height:0!important}
+#home-cards[data-visors="8"]>.zok-home-official .crest,#home-cards[data-visors="8"]>.zok-home-official .crest img{width:23px!important;height:23px!important;max-width:23px!important}
+#home-cards[data-visors="8"]>.zok-home-official .venue,#home-cards[data-visors="8"]>.zok-home-official .match-actions{display:none!important}
+.zok-home-detail-btn{display:none!important}
+#home-cards[data-visors="8"]>.zok-home-official .zok-home-detail-btn{display:grid!important;place-items:center;width:100%;height:22px;min-height:22px;padding:0;line-height:1;border:1px solid #ffffff85;border-radius:7px;background:#163d5a;color:#fff;font-size:10px;font-weight:800}
+.zok-home-detail-dialog{width:min(94vw,480px);max-width:94vw;max-height:86dvh;overflow:auto;background:#0e304b;color:#edf6ff;border:1px solid #668da9;border-radius:16px;padding:10px}
+.zok-home-detail-dialog::backdrop{background:#071d30bb}
+.zok-home-detail-close{display:block;margin:0 0 7px auto;color:#fbc252;background:#143d5b;border:1px solid #fbc252;border-radius:8px;padding:5px 12px}
+@media(min-width:700px){#home-cards[data-visors="8"]>.zok-home-official .side strong{font-size:13px!important}#home-cards[data-visors="8"]>.zok-home-official .crest,#home-cards[data-visors="8"]>.zok-home-official .crest img{width:40px!important;height:40px!important;max-width:40px!important}}
+</style>
 </head>
 <body class="zok-home-shell">
 <main class="app">
@@ -637,12 +684,12 @@ body main.app #home-cards > .match .venue {padding-top:4px!important}
   </section>
   <section class="keyline">
     <span id="data-label">Agenda + En directe &#xB7; Safari</span>
-    <span id="data-age">Sense dades carregades</span>
+    <span id="data-age">Sense dades carregades</span><div id="zok-home-visors" role="group" aria-label="Visors de la portada"><button type="button" data-visors="1" aria-pressed="false" title="1 visor" aria-label="1 visor"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="2" y="2" width="16" height="16" rx="1"/></svg></button><button type="button" data-visors="2" aria-pressed="false" title="2 visors" aria-label="2 visors"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="2" y="2" width="16" height="7" rx="1"/><rect x="2" y="10" width="16" height="7" rx="1"/></svg></button><button type="button" data-visors="4" aria-pressed="true" title="4 visors" aria-label="4 visors"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="2" y="2" width="16" height="3" rx="1"/><rect x="2" y="6" width="16" height="3" rx="1"/><rect x="2" y="10" width="16" height="3" rx="1"/><rect x="2" y="14" width="16" height="3" rx="1"/></svg></button><button type="button" data-visors="8" aria-pressed="false" title="8 visors" aria-label="8 visors"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="2" y="2" width="7" height="3" rx="1"/><rect x="11" y="2" width="7" height="3" rx="1"/><rect x="2" y="6.4" width="7" height="3" rx="1"/><rect x="11" y="6.4" width="7" height="3" rx="1"/><rect x="2" y="10.8" width="7" height="3" rx="1"/><rect x="11" y="10.8" width="7" height="3" rx="1"/><rect x="2" y="15.200000000000001" width="7" height="3" rx="1"/><rect x="11" y="15.200000000000001" width="7" height="3" rx="1"/></svg></button></div>
   </section>
 
   <section class="section">
     <p id="zok-friendly-feedback" class="zok-friendly-feedback" role="status"></p>
-    <div id="home-cards" class="cards"></div>
+    <div id="home-cards" class="cards" data-visors="4"></div>
   </section>
   <section class="section hide" id="results-section">
     <div class="section-head">
@@ -2624,6 +2671,45 @@ function zonaokHomeFavorites(state=zonaokFavoriteState()){
 function zonaokHomeFavoriteTitle(teamFavorites,clubFavorites){
  return clubFavorites.map(x=>x.name).join(' · ')||teamFavorites.map(x=>x.team.name||x.team.team).join(' · ')||'Els meus favorits';
 }
+
+const zonaokHomeVisorKey='ZONAOK_HOME_VISORS_V1';
+function zonaokHomeSetVisors(value){
+ const mode=['1','2','4','8'].includes(String(value))?String(value):'4';
+ $('#home-cards').dataset.visors=mode;
+ document.querySelectorAll('#zok-home-visors button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.visors===mode)));
+ try{localStorage.setItem(zonaokHomeVisorKey,mode)}catch(_){}
+}
+function zonaokHomeInitVisors(){
+ let value='4';try{value=localStorage.getItem(zonaokHomeVisorKey)||'4'}catch(_){}
+ zonaokHomeSetVisors(value);
+ $('#zok-home-visors').addEventListener('click',e=>{const b=e.target.closest('button[data-visors]');if(b)zonaokHomeSetVisors(b.dataset.visors)});
+ window.addEventListener('storage',e=>{if(e.key===zonaokHomeVisorKey)zonaokHomeSetVisors(e.newValue)});
+}
+function zonaokHomeDetail(row){
+ const d=mk('dialog','zok-home-detail-dialog'),close=mk('button','zok-home-detail-close','Tanca');close.type='button';close.onclick=()=>d.close();
+ d.setAttribute('aria-label','Detall del partit');d.append(close,createCard(row,'live'));
+ document.body.append(d);d.addEventListener('close',()=>d.remove(),{once:true});d.showModal();
+}
+function zonaokHomeIncident(card,row){
+ const api=window.ZonaOKLiveIncidents;if(!api?.homeState)return;
+ const current=api.homeState(row);
+ if(!current.available)return;
+ let b=card.querySelector('.zok-home-incidence');
+ if(!b){
+  b=mk('button','zok-home-incidence');b.type='button';
+  b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v18H7zM10 7h4M10 11h4M10 15h4"/></svg>';
+  card.querySelector('.match-top').append(b);
+  b.addEventListener('click',e=>{e.stopPropagation();api.openHome(row)});
+ }
+ b.classList.toggle('is-new',current.unseen);
+ b.title=current.unseen?'Incidències noves':'Incidències del partit';b.setAttribute('aria-label',b.title);
+}
+function zonaokHomeUpdateIncidents(){
+ document.querySelectorAll('#home-cards > .zok-home-official').forEach(card=>{const row=zonaokCardLiveRows.get(card);if(row)zonaokHomeIncident(card,row)});
+}
+document.addEventListener('DOMContentLoaded',zonaokHomeInitVisors,{once:true});
+window.addEventListener('zonaok:incidents-seen',zonaokHomeUpdateIncidents);
+
 function renderHome(){
  renderHomeCards();
  window.ZonaOKFriendlies?.renderWeek(chosenWeek(),exportICS);
@@ -2658,7 +2744,7 @@ function renderHomeCards(){
  }
  const rows=[...found.values()].filter(r=>window.ZonaOKFederacions?.allowRow(r)!==false&&(window.ZonaOKFederacions?.federationCode(r)!=='WS'||teamFavorites.some(({team})=>window.ZonaOKFederacions?.teamAllowed(team.id,'ws')===true&&zonaokFavoriteTeamMatches(r,team,state.teamLeagueIds?.[team.id]||'')))).sort((a,b)=>String(a.iso||'').localeCompare(String(b.iso||''))||String(a.time||'99:99').localeCompare(String(b.time||'99:99')));
  for(const row of rows){
-   const card=createCard(row,'live');card.dataset.zokAgendaTime=row.iso+'T'+(row.time||'99:99');box.append(card);
+   const card=createCard(row,'live');card.classList.add('zok-home-official');card.dataset.zokAgendaTime=row.iso+'T'+(row.time||'99:99');zonaokHomeIncident(card,row);const detail=mk('button','zok-home-detail-btn','Detall');detail.type='button';detail.onclick=e=>{e.stopPropagation();zonaokHomeDetail(row)};card.append(detail);box.append(card);
    zonaokPaintResult(box.lastElementChild,row,()=>['home','away'].map(side=>teamFavorites.length?teamFavorites.some(({team})=>zonaokScoreTeamSide(row,team,side)):clubFavorites.some(({name})=>zonaokScoreClubSide(row,name,side))));
  }
  if(!rows.length)box.append(mk('div','empty','Els teus favorits no tenen partits aquesta setmana.'));
@@ -3937,8 +4023,8 @@ window.ZonaOKRefreshMatches=window.ZonaOKRefreshSources=async function(){
 </script>
 <script defer src="zonaok-gestos.js?v=20261214-gest-setmana2"></script>
   <script defer src="zonaok-community.js?v=20261214-stage1"></script>
-  <script defer src="zonaok-live-incidents.js?v=20261211-ws2"></script>
-  <script defer src="zonaok-amistosos.js?v=20261218-amistosos-gris1"></script>
+  <script defer src="zonaok-live-incidents.js?v=20261218-home-visors1"></script>
+  <script defer src="zonaok-amistosos.js?v=20261218-home-visors1"></script>
   <script defer src="zonaok-resultats-7dies.js?v=20261218-ordre-amistosos1"></script>
   <script defer src="zonaok-golejadors.js?v=20261128-incidencies2"></script>
 
