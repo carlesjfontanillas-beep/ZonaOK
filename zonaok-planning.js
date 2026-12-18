@@ -512,6 +512,7 @@ function makePlanningImage(plan,privateAddresses,returnCanvas=false){
     const tryLine=line?line+' '+word:word;if(ctx.measureText(tryLine).width>max&&line){lines.push(line);line=word;}else line=tryLine;
     if(ctx.measureText(line).width>max){let part='';for(const c of line){if(part&&ctx.measureText(part+c).width>max){lines.push(part);part=c;}else part+=c;}line=part;}
    }if(line)lines.push(line);return lines.length?lines:[''];};
+   const fitRoute=(value,max)=>{let label=String(value||'').replace(/\s+/g,' ').trim(),size=36;ctx.font=font(size,true);while(size>32&&ctx.measureText(label).width>max)ctx.font=font(--size,true);if(ctx.measureText(label).width>max){const chars=Array.from(label);while(chars.length&&ctx.measureText(chars.join('').trimEnd()+'…').width>max)chars.pop();label=chars.join('').trimEnd()+'…';}return {label,size};};
    const inner=cardW-64,pinSize=70;
    const blocks=plan.days.map(d=>{
     const personMax=Math.floor(inner*0.34),person=wrap(String(state.people[d.p]||'').toLocaleUpperCase('ca'),personMax-26,22,true);
@@ -520,12 +521,12 @@ function makePlanningImage(plan,privateAddresses,returnCanvas=false){
     const events=d.legs.map((l,i)=>{
      const label=String(l.r.venue||l.to||'').trim();
      const maps=label&&!/^(pavell[oó] pendent|sense pista|pendent|per confirmar|no informat)/i.test(label)?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(label):'';
-     const space=maps?pinSize+14:0,route=wrap(publicRoute(l,i===0),inner-50-space,39,true),title=wrap(l.r.title,inner-space,29,false);
+     const space=maps?pinSize+14:0,route=fitRoute(publicRoute(l,i===0),inner-50-space),title=wrap(l.r.title,inner-space,29,false);
      const travel=wrap(travelLabel(l),inner-202,25,false);
      const origin=privateAddresses&&i===0?wrap('Adreça de sortida: '+(l.from||'Casa'),inner,24,false):[];
-     const lead=Math.max(route.length*48+title.length*36,maps?pinSize:0),last=i===d.legs.length-1;
+     const lead=Math.max(43+title.length*36,maps?pinSize:0),last=i===d.legs.length-1;
      const travelH=26+travel.length*31;
-     const timeH=[l.depart,l.call,l.start,l.end,...(last?[d.returnLeg.arrival]:[])].some(v=>hhmm(v).includes(' '))?99:78;
+     const timeH=[l.depart,l.call,l.start,l.end,...(last?[d.returnLeg.arrival]:[])].some(v=>hhmm(v).includes(' '))?84:66;
      const eventGap=i>0?20:0;
      return {l,route,title,travel,origin,lead,maps,label,last,travelH,timeH,eventGap,h:14+eventGap+lead+origin.length*32+travelH+timeH+19};
     });
@@ -563,8 +564,8 @@ function makePlanningImage(plan,privateAddresses,returnCanvas=false){
    const time=(value,left,top,w,accent)=>{
     const [main,...qualifier]=hhmm(value).split(' ');
     const centered=(v,top,size,color,bold)=>{g.font=font(size,bold);text(v,left+(w-g.measureText(v).width)/2,top,size,color,bold);};
-    centered(main,top,main==='Pendent'?27:39,ink,true);
-    if(qualifier.length)centered(qualifier.join(' '),top+43,17,muted,false);
+    centered(main,top,main==='Pendent'?24:32,ink,true);
+    if(qualifier.length)centered(qualifier.join(' '),top+35,16,muted,false);
    };
    for(const b of blocks){
     const {d,events,notices,retTravel,retAddress,meal}=b,col=colors[d.p%colors.length],chip=chipColors[d.p%chipColors.length];
@@ -584,7 +585,7 @@ function makePlanningImage(plan,privateAddresses,returnCanvas=false){
       links.push({x:pinX,y:at,w:pinSize,h:pinSize,url:e.maps,label:e.label});
      }
      pictogram('route',x,at+8,33,routeInk);
-     for(const line of e.route){text(line,x+48,at,39,ink,true);at+=48;}
+     text(e.route.label,x+48,at,e.route.size,ink,true);at+=43;
      for(const line of e.title){text(line,x,at,29,'#41576b',false);at+=36;}
      at=eventTop+e.lead;
      for(const line of e.origin){text(line,x,at,24,muted);at+=32;}
@@ -598,10 +599,10 @@ function makePlanningImage(plan,privateAddresses,returnCanvas=false){
      cols.forEach(([label,value],i)=>{
       const left=x+i*(w+gap),accent=i===0||i===2||i===4;
       rect(left,at+7,w,e.timeH,12,accent?'#ffe2a1':'#cbd9e5');
-      let size=19;g.font=font(size,true);
+      let size=17;g.font=font(size,true);
       while(size>14&&g.measureText(label).width>w-14)g.font=font(--size,true);
-      text(label,left+(w-g.measureText(label).width)/2,at+15,size,muted,true);
-      time(value,left,at+34,w,accent);
+      text(label,left+(w-g.measureText(label).width)/2,at+13,size,muted,true);
+      time(value,left,at+30,w,accent);
      });
      at+=e.timeH+19;
     }
