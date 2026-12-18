@@ -13,6 +13,32 @@ function canonicalActaURL(url){
 // Confirmed user-reported source discrepancy: do not show a stale roster until
 // a full official acta snapshot is newer than the discrepancy report.
 const reportedActaConflicts=Object.freeze({'4789|152687':'2026-12-12T20:15:00Z'});
+const supplementalIndexes=new WeakMap();
+function hcSupplementalDetails(id,fixture,state){
+ const matches=state?.matches,url=canonicalActaURL(id.url),scores=[fixture?.homeScore,fixture?.awayScore];
+ if(!matches||typeof matches!=='object'||!url||!scores.every(int)||reportedActaConflicts[id.key])return {};
+ const status=str(fixture?.status),iso=str(fixture?.iso);
+ const legacy=!status&&/^\d{4}-\d{2}-\d{2}$/.test(iso)&&iso<new Date().toISOString().slice(0,10);
+ if(!legacy&&!/^(final|finalitzat|acabat)$/i.test(status))return {};
+ let index=supplementalIndexes.get(matches);
+ const key=(url,matchId,h,a)=>JSON.stringify([url,matchId,h,a]);
+ if(!index){
+  index=new Map();
+  for(const [stateKey,entry] of Object.entries(matches)){
+   if(entry?.status!=='verified'||entry.partial===true||entry.details?.source!=='FECAPA')continue;
+   const m=/^\d{3,10}\|(\d{3,10})$/.exec(stateKey);if(!m)continue;
+   let p;try{p=JSON.parse(entry.fingerprint)}catch{continue}
+   if(!Array.isArray(p)||!int(p[0])||!int(p[1])||p[3]!=='available'||(p[2]!==''&&!/^final$/i.test(p[2])))continue;
+   const linked=identity(p[4]),canonical=canonicalActaURL(p[4]);
+   if(!canonical||linked.matchId!==m[1])continue;
+   const sig=key(canonical,m[1],p[0],p[1]),values=index.get(sig)||[];
+   values.push({details:entry.details,legacy:p[2]===''});index.set(sig,values);
+  }
+  supplementalIndexes.set(matches,index);
+ }
+ const values=(index.get(key(url,id.matchId,...scores))||[]).filter(x=>legacy||!x.legacy);
+ return values.length===1?values[0].details:{};
+}
 function hcKeeperVerified(f,entry,id){
  const scores=[f?.homeScore,f?.awayScore],status=str(f?.status),iso=str(f?.iso);
  const legacy=!status&&/^\d{4}-\d{2}-\d{2}$/.test(iso)&&iso<new Date().toISOString().slice(0,10);
@@ -91,7 +117,7 @@ function matchData(id,row,catalog,master,state){
   const person=people[a.playerId];if(!person||!str(person.name))continue;const matchName=str(a.actaName)||str(person.name);if(!matchName)continue;seen.add(String(a.playerId));sides[a.side].push({...a,name:matchName,identityDisputed:!!str(a.actaName)&&normName(a.actaName)!==normName(person.name)});
  }
  for(const side of Object.values(sides))side.sort((a,b)=>(a.shirtNumber??999)-(b.shirtNumber??999)||a.name.localeCompare(b.name,'ca'));
- const entry=state?.matches?.[id.key],details=entry?.details?.source==='FECAPA'?entry.details:{};
+ const entry=state?.matches?.[id.key],details=entry?.details?.source==='FECAPA'?entry.details:entry?{}:hcSupplementalDetails(id,fixture,state);
  const reportedAt=Date.parse(reportedActaConflicts[id.key]||'');
  let integrityPending=false;
  if(Number.isFinite(reportedAt)){
