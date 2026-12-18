@@ -527,7 +527,7 @@ function makePlanningImage(plan,privateAddresses,returnCanvas=false){
      const lead=Math.max(43+title.length*36,maps?pinSize:0),last=i===d.legs.length-1;
      const travelH=26+travel.length*31;
      const timeH=[l.depart,l.call,l.start,l.end,...(last?[d.returnLeg.arrival]:[])].some(v=>hhmm(v).includes(' '))?84:66;
-     const eventGap=i>0?20:0;
+     const eventGap=i>0?40:0;
      return {l,route,title,travel,origin,lead,maps,label,last,travelH,timeH,eventGap,h:14+eventGap+lead+origin.length*32+travelH+timeH+19};
     });
     const notices=[...(d.issues||[]),...(d.unknown?['Trajectes pendents: horari provisional.']:[])].flatMap(t=>wrap(t,inner-36,24,false));
