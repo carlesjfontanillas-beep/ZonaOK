@@ -2,7 +2,7 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const {webcrypto}=require('node:crypto');
 const {DatabaseSync}=require('node:sqlite');
-function quotaDB(){const db=new DatabaseSync(':memory:');return {prepare(sql){const stmt=db.prepare(sql);let params=[];return {bind(...v){params=v;return this;},async run(){return stmt.run(...params);},async first(){return stmt.get(...params)||null;}};}};}
+function quotaDB(){const db=new DatabaseSync(':memory:');return {prepare(sql){const stmt=db.prepare(sql);let params=[];return {bind(...v){params=v;return this;},async run(){return {meta:{changes:Number(stmt.run(...params).changes)}};},async first(){return stmt.get(...params)||null;}};}};}
 const {privateBackupKeys,encryptPrivateBackup,decryptPrivateBackup,privateBackupSync}=require('../zonaok-amistosos.js');
 const secret='a'.repeat(64),other='b'.repeat(64),kind='friendlies',storageKey='local';
 const row={id:'private-example',venue:'PRIVATE VENUE',date:'2026-12-20'};
