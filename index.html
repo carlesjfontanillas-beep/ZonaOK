@@ -3685,6 +3685,22 @@ window.ZonaOKRenderStandingStats=function(content,g,id,isHE,displayName=(name)=>
       .zok-fss-panel{grid-column:span 2;min-width:0;border:1px solid #3986aa;border-radius:12px;background:#123950;overflow:hidden;padding:0 10px 10px}
       .zok-fss-panel:nth-child(-n+2){grid-column:span 3}
       .zok-fav-standing-stats.zok-fss-selected-team>.zok-fss-panel:only-child{grid-column:1/-1}
+      .zok-fss-team-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+      .zok-fss-team-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .zok-fss-team-tile{min-width:0;display:grid;justify-items:center;align-content:center;gap:3px;padding:7px 2px;background:#102e47;border:1px solid #3c617b;border-radius:8px;text-align:center}
+      .zok-fss-team-tile small{font-size:clamp(9px,2.7vw,12px);line-height:1.15;color:#c5ddec;overflow-wrap:anywhere}
+      .zok-fss-team-tile strong{font-size:clamp(19px,5.6vw,27px);line-height:1;color:#fbc252;font-variant-numeric:tabular-nums}
+      .zok-fss-team-tile.win strong,.zok-fss-team-net.win{color:#8ce5b3}
+      .zok-fss-team-tile.loss strong,.zok-fss-team-net.loss{color:#ffa4a9}
+      .zok-fss-team-tile small.zok-fss-team-tile-extra{color:#b4cde1}
+      .zok-fss-team-results{margin-top:9px}
+      .zok-fss-team-label{color:#edf6ff;font-size:12px;font-weight:800;margin-bottom:5px}
+      .zok-fss-team-bar{height:7px;display:flex;gap:2px;overflow:hidden;border-radius:99px;margin-bottom:5px}
+      .zok-fss-team-bar span{min-width:0;background:#fbc252}.zok-fss-team-bar .win{background:#68d99b}.zok-fss-team-bar .loss{background:#f3848d}
+      .zok-fss-team-goals-head{display:flex;align-items:baseline;justify-content:space-between;gap:5px;margin-bottom:5px}
+      .zok-fss-team-goals-head .zok-fss-team-label{margin:0}
+      .zok-fss-team-net{background:#102e47;border:1px solid #3c617b;border-radius:99px;padding:2px 6px;color:#c5ddec;font-size:10px;font-weight:750}
+      .zok-fss-selected-team .zok-fss-scorer>strong{color:#fbc252;background:#102e47;border:1px solid #3c617b;border-radius:8px;padding:3px 6px;font-variant-numeric:tabular-nums}
       .zok-fss-panel h4{display:flex;align-items:center;gap:6px;color:#edf6ff;font-size:12px;margin:0 -10px 7px;padding:10px;border-bottom:1px solid #31556e}
       .zok-fss-icon{color:#fbc252;font-size:19px}
       .zok-fss-line{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 0;border-bottom:1px solid #31556e;color:#b6d2e5;font-size:12px}
@@ -3711,15 +3727,40 @@ window.ZonaOKRenderStandingStats=function(content,g,id,isHE,displayName=(name)=>
     let groupScorers;
     if(teamRow){
       const summary=panel('Resum de l’equip','▥');
+      summary.classList.add('zok-fss-team-summary');
       const played=stat(teamRow,'PJ','played'),goalsFor=stat(teamRow,'GF','gf'),goalsAgainst=stat(teamRow,'GC','ga');
       const perGame=v=>played>0&&v!==null?(v/played).toFixed(2).replace('.',','):null;
-      for(const [label,value] of [
-        ['Posició',num(teamRow.pos)],['Punts',stat(teamRow,'PTS','points')],['Partits jugats',played],
-        ['Victòries',stat(teamRow,'PG','won')],['Empats',stat(teamRow,'PE','drawn')],['Derrotes',stat(teamRow,'PP','lost')],
-        ['Gols a favor',goalsFor],['Gols encaixats',goalsAgainst],
-        ['Diferència de gols',goalsFor!==null&&goalsAgainst!==null?goalsFor-goalsAgainst:null],
-        ['Gols a favor per partit',perGame(goalsFor)],['Gols encaixats per partit',perGame(goalsAgainst)]
-      ])metric(summary,label,value);
+      const tile=(label,value,extra='',kind='')=>{
+        const item=mk('div','zok-fss-team-tile'+(kind?' '+kind:''));
+        item.append(mk('small','',label),mk('strong','',fmt(value)));
+        if(extra)item.append(mk('small','zok-fss-team-tile-extra',extra));
+        return item;
+      };
+      const overview=mk('div','zok-fss-team-grid');
+      overview.append(tile('Posició',num(teamRow.pos)),tile('Punts',stat(teamRow,'PTS','points')),tile('Partits jugats',played));
+      summary.append(overview);
+      const results=mk('div','zok-fss-team-results');
+      const stats=[['Victòries',stat(teamRow,'PG','won'),'win'],['Empats',stat(teamRow,'PE','drawn'),'draw'],['Derrotes',stat(teamRow,'PP','lost'),'loss']];
+      const complete=played>0&&stats.every(([,value])=>Number.isInteger(value)&&value>=0)&&stats.reduce((n,[,value])=>n+value,0)===played;
+      results.append(mk('div','zok-fss-team-label','Resultats'));
+      if(complete){
+        const bar=mk('div','zok-fss-team-bar');bar.setAttribute('aria-hidden','true');
+        for(const [,value,kind] of stats)if(value){const segment=mk('span',kind);segment.style.flex=String(value);bar.append(segment)}
+        results.append(bar);
+      }
+      const legend=mk('div','zok-fss-team-grid');
+      for(const [label,value,kind] of stats)legend.append(tile(label,value,complete?Math.round(value/played*100)+'%':'',kind));
+      results.append(legend);summary.append(results);
+      const goals=mk('div','zok-fss-team-results'),goalsHead=mk('div','zok-fss-team-goals-head');
+      goalsHead.append(mk('div','zok-fss-team-label','Gols'));
+      if(goalsFor!==null&&goalsAgainst!==null){
+        const diff=goalsFor-goalsAgainst;
+        goalsHead.append(mk('span','zok-fss-team-net'+(diff>0?' win':diff<0?' loss':''),'Diferència: '+(diff>0?'+':'')+diff));
+      }
+      goals.append(goalsHead);
+      const goalTiles=mk('div','zok-fss-team-grid two');
+      goalTiles.append(tile('A favor',goalsFor,(perGame(goalsFor)??'—')+' per partit','win'),tile('Encaixats',goalsAgainst,(perGame(goalsAgainst)??'—')+' per partit','loss'));
+      goals.append(goalTiles);summary.append(goals);
       if(g.federation!=='HC')return;
     }else{
     const summary=panel('Resum de la competició','▥'),played=metric(summary,'Jornades jugades','—'),pending=metric(summary,'Jornades pendents','—');metric(summary,'Gols marcats',gf);metric(summary,'Mitjana de gols per partit',avg);
