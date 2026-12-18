@@ -302,7 +302,7 @@ function renderPlan(){
   if(date!==r.date){date=r.date;selection.box.append(el('h3','',dateLabel(date)));}
   const box=el('div','zpl-select-row');const l=el('label','zpl-check');const check=el('input');check.type='checkbox';check.checked=selected(r);
   check.onchange=()=>{foldState.set('selection',true);update(r,{selected:check.checked});sharePreview=false;render();};
-  const label=el('div','zpl-select-label');const title=el('strong','',r.time+' · '+r.title);title.title=title.textContent;label.append(title,el('span','zpl-muted',[r.category,displayVenue(r.venue),r.stale?'Horari desat · comprova l’agenda':''].filter(Boolean).join(' · ')));l.append(check,label);box.append(l);
+  const label=el('div','zpl-select-label');const title=el('strong','',r.time+' · '+r.title);title.title=title.textContent;label.append(title,el('span','zpl-muted',[r.category,r.stale?'Horari desat · comprova l’agenda':''].filter(Boolean).join(' · ')));l.append(check,label);box.append(l);
   if(selected(r)){
    const line=el('div','zpl-assign');const select=el('select');select.setAttribute('aria-label','Persona assignada a '+r.title);select.title='Qui hi va?';
    const options=[['','Qui hi va?'],...state.people.map((p,i)=>[String(i),p]).filter(x=>x[1]),['all','Totes les persones']];
