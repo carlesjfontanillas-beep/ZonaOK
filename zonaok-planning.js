@@ -198,9 +198,25 @@ function ensure(){
  css.textContent+=' .zpl-dialog .zpl-prefs{gap:7px}.zpl-prefs h3{margin-top:8px}.zpl-dialog .zpl-prefs-grid{gap:10px 8px}.zpl-prefs .zpl-field{gap:4px}.zpl-pref-icon{display:inline-block;vertical-align:-3px;margin-right:5px;color:#fbc252;flex:none}.zpl-prefs h3 .zpl-pref-icon{width:17px;height:17px;vertical-align:-3px}.zpl-dialog .zpl-prefs-min-help{align-self:center;color:#bdd1e1;font-size:11px;line-height:1.35;margin:0;padding:2px 0}.zpl-prefs-help summary .zpl-pref-icon{width:13px;height:13px;vertical-align:-2px}';
  css.textContent+=' .zpl-dialog .zpl-add-match{display:block;margin:6px 0 5px auto;min-height:30px;color:#fbc252;border-color:#fbc25299}.zpl-dialog .zpl-remove-extra{flex:0 0 28px;width:28px;min-height:28px;padding:2px;color:#fbc252;font-size:17px}.zpl-picker-filters{display:grid;gap:7px;margin-bottom:8px}.zpl-dialog .zpl-picker-row .zpl-select-label{min-width:0}.zpl-dialog .zpl-picker-add,.zpl-dialog .zpl-picker-added{flex:0 0 34px;width:34px;min-height:34px;padding:3px;font-size:20px}.zpl-dialog .zpl-picker-added{opacity:1;color:#8ad6b6;background:transparent;border-color:transparent}.zpl-picker-added .zpl-pref-icon{color:inherit;margin:0;width:21px;height:21px}.zpl-dialog .zpl-picker-added:disabled{opacity:1}.zpl-picker-existing-toggle{color:#bdd1e1;font-size:12px}.zpl-dialog .zpl-picker-more{width:100%;margin-top:8px}';
  css.textContent+=' .zpl-dialog .zpl-prefs-privacy,.zpl-prefs-role{margin:0;padding:10px;border-color:#719cba66}.zpl-prefs-role{display:grid;gap:8px}.zpl-prefs-privacy summary{padding:0}.zpl-dialog .zpl-prefs-role h3{margin:0;color:#fbc252}.zpl-prefs-role .zpl-prefs-grid{align-items:stretch}.zpl-prefs-role .zpl-field{justify-content:space-between}.zpl-dialog .zpl-prefs-common-help{margin:0;font-size:11px}';
+ css.textContent+=' .zpl-dialog.zpl-day-dialog{height:fit-content;max-height:calc(100dvh - var(--zpl-safe-top) - var(--zpl-safe-bottom));overflow-y:auto}.zpl-day-dialog::backdrop{background:#07192ad4}.zpl-day-dialog .zpl-head{position:sticky;z-index:2}.zpl-dialog .zpl-day-launch{display:block;width:100%;text-align:left;background:transparent;border:0;padding:2px 19px 2px 0;position:relative;font-size:inherit;color:inherit}.zpl-day-launch::after{content:"›";position:absolute;inset-inline-end:1px;top:3px;font-size:20px;color:#fbc252}.zpl-day-dialog-body{margin:0!important;padding:1px!important}.zpl-day .zpl-review-strip{margin-bottom:3px}';
  document.head.append(css);
 }
-const foldState=new Map();let planScroll=0;
+const foldState=new Map();let planScroll=0,routeDialog=null,routeDay=null,restoreRouteScroll=0;
+function openRouteDay(key,review=false){
+ if(!routeDialog){
+  routeDialog=el('dialog','zpl-dialog zpl-day-dialog');routeDialog.setAttribute('aria-labelledby','zpl-day-title');document.body.append(routeDialog);
+  routeDialog.addEventListener('close',()=>{const closed=routeDay;routeDay=null;if(dialog.open){dialog.scrollTop=restoreRouteScroll;[...dialog.querySelectorAll('[data-zpl-day-launch]')].find(x=>x.dataset.zplDayLaunch===closed)?.focus({preventScroll:true});}});
+  dialog.addEventListener('close',()=>{if(routeDialog.open)routeDialog.close();});
+ }
+ if(!routeDialog.open)restoreRouteScroll=dialog.scrollTop;
+ routeDay=key;render();if(!routeDialog.open)routeDialog.showModal();routeDialog.scrollTop=0;
+ if(review)requestAnimationFrame(()=>routeDialog.querySelector('.zpl-gap-review')?.scrollIntoView({block:'nearest'}));
+}
+function mountRouteDay(heading,body){
+ const previousScroll=routeDialog.scrollTop,title=el('h2','',heading);title.id='zpl-day-title';
+ const close=btn('✕',()=>routeDialog.close(),'zpl-close');close.setAttribute('aria-label','Tanca el trajecte');close.autofocus=true;
+ const head=el('div','zpl-head');head.append(title,close);routeDialog.replaceChildren(head,body);routeDialog.scrollTop=previousScroll;
+}
 function openShare(){planScroll=dialog.scrollTop;foldState.delete('share-image');includeHome=false;sharePreview=true;render();dialog.scrollTop=0;}
 function backToPlan(){sharePreview=false;includeHome=false;render();dialog.scrollTop=planScroll;}
 function foldBox(key,label,defaultOpen=false,cls='zpl-box'){const box=el('details',cls);box.open=foldState.has(key)?foldState.get(key):defaultOpen;box.addEventListener('toggle',()=>{if(box.isConnected)foldState.set(key,box.open);});const summary=el('summary','zpl-summary');summary.append(el('strong','',label));box.append(summary);return {box,summary};}
@@ -326,20 +342,23 @@ function renderPlan(){
  const status=paragraph(calcStatus,calcStatus?'zpl-status':'zpl-muted');status.id='zpl-calc-status';dialog.append(status);
  if(geoOptions.size)renderGeoOptions(plan);
  for(const [idx,d] of plan.days.entries()){
-  const ret=d.returnLeg,first=d.legs[0];const day=foldBox('day-'+d.date+'-'+d.p,dateLabel(d.date)+' · '+state.people[d.p],false,'zpl-box zpl-day');
+  const ret=d.returnLeg,first=d.legs[0],key='day-'+d.date+'-'+d.p,dayTitle=dateLabel(d.date)+' · '+state.people[d.p];
+  const card=el('section','zpl-box zpl-day'),launch=btn('',()=>openRouteDay(key),'zpl-day-launch');launch.dataset.zplDayLaunch=key;launch.setAttribute('aria-haspopup','dialog');launch.append(el('strong','',dayTitle));card.append(launch);
   const summary=el('div','zpl-day-summary'),schedule=el('span','',d.legs.length+' '+(d.legs.length===1?'partit':'partits')+' · '+hhmm(first.depart)+'–'+hhmm(ret.arrival));
   if(d.legs.some(l=>l.stop?.kind==='home')){const home=prefIcon(el('span','zpl-day-home'),'home');home.title='Pas per casa';home.setAttribute('role','img');home.setAttribute('aria-label','Pas per casa');schedule.append(home);}
   const compatibility=d.unknown?el('span','zpl-warning','Pendent'):d.issues.length?prefIcon(el('span','zpl-warning','Conflicte'),'warning'):prefIcon(el('span','zpl-compatible'),'check');
   if(!d.unknown&&!d.issues.length){compatibility.title='Compatible';compatibility.setAttribute('role','img');compatibility.setAttribute('aria-label','Compatible');}
-  summary.append(schedule,compatibility);day.summary.append(summary);
-  const box=day.box;
+  summary.append(schedule,compatibility);launch.append(summary);
+  const box=el('div','zpl-day-dialog-body');
   const proposals=d.legs.filter(l=>l.gap?.mode==='auto'&&l.gap.recommended==='home');
   if(proposals.length){
    const review=el('div','zpl-review-strip'),label=proposals.length===1?'Proposta: passar per casa · '+proposals[0].stop.free+' min': proposals.length+' propostes de pas per casa';
-   const openReview=btn('Revisa / confirma',()=>{});openReview.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();box.open=true;foldState.set('day-'+d.date+'-'+d.p,true);requestAnimationFrame(()=>box.querySelector('.zpl-gap-review')?.scrollIntoView({block:'nearest',behavior:'smooth'}));});
+   const openReview=btn('Revisa / confirma',()=>openRouteDay(key,true));
    openReview.setAttribute('aria-label','Revisa, confirma o canvia la proposta de passar per casa');
-   review.append(prefIcon(el('span','',label),'home'),openReview);day.summary.append(review);
-  }else if(d.legs.some(l=>l.gap?.mode==='home'))day.summary.append(prefIcon(el('div','zpl-home-confirmed','Pas per casa seleccionat'),'home'));
+   review.append(prefIcon(el('span','',label),'home'),openReview);card.append(review);
+  }else if(d.legs.some(l=>l.gap?.mode==='home'))card.append(prefIcon(el('div','zpl-home-confirmed','Pas per casa seleccionat'),'home'));
+  dialog.append(card);
+  if(routeDay!==key||!routeDialog)continue;
   for(const [i,leg] of d.legs.entries()){
    if(leg.gap)box.append(renderBetween(leg));
    const event=el('div','zpl-leg');event.append(routeHeading(publicRoute(leg,i===0),leg.from,leg.to,leg.travel),el('div','zpl-match-title',leg.r.title),el('div','zpl-muted',displayVenue(leg.to)));
@@ -351,7 +370,7 @@ function renderPlan(){
   for(const issue of d.issues)box.append(prefIcon(paragraph(issue,'zpl-warning'),'warning'));
   if(d.lunch)box.append(prefIcon(paragraph('Dinar '+hhmm(d.lunch[0])+'–'+hhmm(d.lunch[1]),'zpl-ok'),'meal'));
   else box.append(prefIcon(paragraph(d.unknown?'Dinar pendent':'Sense marge de dinar de '+state.lunch+' min','zpl-warning'),'meal'));
-  dialog.append(box);
+  mountRouteDay(dayTitle,box);
  }
  const small=el('div','zpl-provider');small.append(info.box);
  const attr=el('p','zpl-muted');const a=el('a','','Geoapify');a.href='https://www.geoapify.com/';a.target='_blank';a.rel='noopener';const osm=el('a','','© OpenStreetMap');osm.href='https://www.openstreetmap.org/copyright';osm.target='_blank';osm.rel='noopener';attr.append(a,' · ',osm);small.append(attr);dialog.append(small);

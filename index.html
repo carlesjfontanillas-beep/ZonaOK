@@ -1338,6 +1338,31 @@ body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="1"]>.zok-
 body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="1"]>.zok-home-official[data-zok-duel-state="final"].zok-duel-short .middle .score{font-size:clamp(31px,10vw,50px)!important}
 body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="1"]>.zok-home-official[data-zok-duel-state="final"].zok-duel-short .middle .zok-duel-state{font-size:12px!important;padding:3px 9px!important}
 
+
+/* Two cards: keep enough height for the content on shorter windows. */
+body main.app #home-cards.zok-home-paged[data-visors="2"]>.zok-home-official, body main.app #home-cards.zok-home-paged[data-visors="2"]>.zok-training-home{padding:6px 9px!important;gap:3px!important;}
+body main.app #home-cards.zok-home-paged[data-visors="2"]>.zok-home-official>.match-top, body main.app #home-cards.zok-home-paged[data-visors="2"]>.zok-training-home>.zok-training-top{min-height:20px!important;margin:0!important;}
+body main.app #home-cards.zok-home-paged[data-visors="2"]>.zok-home-official>.match-date, body main.app #home-cards.zok-home-paged[data-visors="2"]>.zok-training-home>.zok-training-when{margin:0!important;padding-block:0!important;flex:none!important;gap:1px 5px!important;}
+body main.app #home-cards.zok-home-paged[data-visors="2"]>.zok-home-official .zok-duel-medium-date, body main.app #home-cards.zok-home-paged[data-visors="2"]>.zok-training-home .zok-duel-medium-date{font-size:clamp(10px,3.2vw,14px)!important;line-height:1!important;}
+body main.app #home-cards.zok-home-paged[data-visors="2"]>.zok-home-official > .match-date > strong, body main.app #home-cards.zok-home-paged[data-visors="2"]>.zok-training-home .zok-training-clock{font-size:clamp(19px,6.1vw,27px)!important;line-height:1!important;}
+body main.app #home-cards.zok-home-paged[data-visors="2"]>.zok-home-official{--zok-duel-two-crest:clamp(23px,calc(var(--zok-visor-crest,42px) * .79),48px)!important;}
+body main.app #home-cards.zok-home-paged[data-visors="2"]>.zok-home-official.zok-visor-tight{--zok-duel-two-crest:clamp(21px,calc(var(--zok-visor-crest,42px) * .69),37px)!important;}
+body main.app #home-cards.zok-home-paged[data-visors="2"]>.zok-home-official>.teams .side strong{font-size:clamp(10px,2.85vw,13px)!important;line-height:1.04!important;}
+body main.app #home-cards.zok-home-paged[data-visors="2"]>.zok-home-official>.teams>.side{gap:3px!important;}
+body main.app #home-cards.zok-home-paged[data-visors="2"]>.zok-home-official>.teams>.middle>.zok-duel-state{font-size:9px!important;padding:2px 6px!important;line-height:1!important;}
+body main.app #home-cards.zok-home-paged[data-visors="2"]>.zok-home-official>.venue, body main.app #home-cards.zok-home-paged[data-visors="2"]>.zok-training-home>.zok-training-venue{margin-block:0!important;padding-block:3px 1px!important;line-height:1.04!important;}
+body main.app #home-cards.zok-home-paged[data-visors="2"]>.zok-home-official>.match-actions, body main.app #home-cards.zok-home-paged[data-visors="2"]>.zok-training-home>.zok-training-actions{margin-top:0!important;flex:none!important;}
+body main.app #home-cards.zok-home-paged[data-visors="2"]>.zok-home-official>.match-actions>*, body main.app #home-cards.zok-home-paged[data-visors="2"]>.zok-training-home>.zok-training-actions>*{min-height:34px!important;height:34px!important;padding:2px 3px!important;gap:1px!important;line-height:1!important;}
+body main.app #home-cards.zok-home-paged[data-visors="2"]>.zok-home-official .zok-duel-button-glyph, body main.app #home-cards.zok-home-paged[data-visors="2"]>.zok-training-home .zok-duel-button-glyph{font-size:1.45em!important;}
+body main.app #home-cards.zok-home-paged[data-visors="2"]>.zok-training-home{--zok-training-two-crest:clamp(25px,8vw,33px)!important;}
+body main.app #home-cards.zok-home-paged[data-visors="2"]>.zok-training-home.zok-visor-tight{--zok-training-two-crest:23px!important;}
+body main.app #home-cards.zok-home-paged[data-visors="2"]>.zok-training-home>.zok-training-top>.zok-training-edit{min-height:21px!important;height:21px!important;padding-block:0!important;}
+body main.app #home-cards.zok-home-paged[data-visors="2"]>.zok-home-official.zok-friendly-card>.match-top>.zok-friendly-edit{min-height:21px!important;height:21px!important;padding-block:0!important;}
+body main.app #home-cards.zok-home-paged[data-visors="2"]>.zok-home-official.zok-visor-tight > .match-actions>*, body main.app #home-cards.zok-home-paged[data-visors="2"]>.zok-training-home.zok-visor-tight > .zok-training-actions>*{min-height:28px!important;height:28px!important;}
+body main.app #home-cards.zok-home-paged[data-visors="2"]>.zok-home-official.zok-visor-tight .zok-duel-button-glyph, body main.app #home-cards.zok-home-paged[data-visors="2"]>.zok-training-home.zok-visor-tight .zok-duel-button-glyph{font-size:1.25em!important;}
+body main.app #home-cards.zok-home-paged[data-visors="8"]>.zok-home-official[data-zok-duel-state="final"] > .teams{grid-template-columns:minmax(0,1fr) clamp(36px,12vw,70px) minmax(0,1fr)!important}
+body main.app #home-cards.zok-home-paged[data-visors="8"]>.zok-home-official[data-zok-duel-state="final"] > .teams .score{font-size:clamp(14px,4.7vw,27px)!important}
+
 .zok-friendly-live .zok-friendly-live-actions-single{grid-template-columns:1fr}
 .zok-friendly-live .zok-friendly-field > input[hidden]{display:none!important}
 
@@ -5100,7 +5125,7 @@ window.ZonaOKRefreshMatches=window.ZonaOKRefreshSources=async function(){
   <script defer src="zonaok-actualitzacions.js?v=20261215-workflows1"></script>
 <script defer src="zonaok-promocions.js?v=20261205-ajuda-icones2"></script>
 <script defer src="zonaok-planning-config.js?v=20261217-shared1"></script>
-<script defer src="zonaok-planning.js?v=20261218-convocats-sense-ubicacio1"></script>
+<script defer src="zonaok-planning.js?v=20261218-finestra-trajecte2"></script>
 <script defer src="zonaok-team-name-fit.js?v=20261218-noms-sencers19"></script>
 </body>
 </html>
