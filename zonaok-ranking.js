@@ -881,7 +881,10 @@ function makeMatchSimulator(result,data){
     metric.append(el('strong','',percent(value)),el('small','',label));cards.append(metric);bar.append(fill);
    }
    const scores=el('div','zok-match-sim-alternatives');
-   for(const x of p.top.slice(1,4))scores.append(el('span','',x.h+' : '+x.a+' · '+percent(x.p)));
+   for(const x of p.top.slice(1,4)){
+    const alternative=el('div','zok-match-sim-alt');
+    alternative.append(el('b','zok-match-sim-alt-score',x.h+' : '+x.a),el('small','zok-match-sim-alt-percent',percent(x.p)));scores.append(alternative);
+   }
    result.append(duel,headline,bar,cards,el('div','zok-match-sim-heading','Altres marcadors possibles'),scores,el('small','',p.nHome+' i '+p.nAway+' partits analitzats · Cobertura '+p.coverage.toLowerCase()+(p.neutral?' · Pista neutral':'')));
    box.classList.add('has-result');
    output.replaceChildren(result,note('Simulació no oficial.'+(p.crossGroup?' Grups diferents: fiabilitat menor.':''),'zok-match-sim-caveat'));
@@ -1041,6 +1044,34 @@ function ensureRankingStyle(){
 .zok-match-sim-alternatives{font-size:11px}
 .zok-match-sim-alternatives span{padding:2px 4px}
 .zok-match-sim-output .zok-match-sim-caveat{font-size:10px;line-height:1.2}
+/* Alternative scores keep their own visual weight, with extra room on taller panels. */
+.zok-match-sim .zok-match-sim-alternatives{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;text-align:center;
+}
+.zok-match-sim-alt{
+ display:grid;justify-items:center;align-content:center;gap:2px;min-inline-size:0;min-block-size:36px;
+ border:1px solid #52738a;border-radius:8px;background:#102e43;padding:3px;color:#eff8ff;
+}
+.zok-match-sim-alt-score{color:#ffd47d;font-size:clamp(14px,4.4vw,20px);line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.zok-match-sim-alt-percent{font-size:10px;line-height:1.15;color:#d9e8f4}
+.zok-ranking-dialog:not(.zok-ranking-embedded).zok-match-sim-active .zok-pref-panel{container:zonaok-simulator / size}
+@container zonaok-simulator (min-height: 570px){
+ .zok-match-sim.has-result{display:flex;flex-direction:column;min-block-size:100%;gap:8px}
+ .zok-match-sim.has-result .zok-match-sim-form{flex:none}
+ .zok-match-sim.has-result .zok-match-sim-output{flex:1 0 auto;display:flex;flex-direction:column}
+ .zok-match-sim.has-result .zok-match-sim-result{
+  flex:1 0 auto;grid-template-rows:minmax(min-content,1fr) repeat(6,auto);gap:clamp(6px,1.15cqh,11px);padding:8px;
+ }
+ .zok-match-sim-duel{
+  --zok-sim-crest:clamp(47px,9cqh,85px);grid-template-rows:auto minmax(min-content,1fr);padding:clamp(8px,2.1cqh,18px);
+ }
+ .zok-match-sim-duel .zok-match-sim-score{align-self:center}
+ .zok-match-sim-prob{padding-block:clamp(6px,1.35cqh,13px)}
+ .zok-match-sim-alt{min-block-size:clamp(44px,9cqh,78px)}
+ .zok-match-sim-alt-score{font-size:clamp(17px,4.9vw,25px)}
+ .zok-match-sim-alt-percent{font-size:clamp(11px,3vw,14px)}
+}
+
 @media(max-height:680px){
  .zok-ranking-dialog.zok-match-sim-active{--zok-rank-safe-top:max(12px,env(safe-area-inset-top,0px));--zok-rank-safe-bottom:max(10px,env(safe-area-inset-bottom,0px))}
  .zok-ranking-dialog.zok-match-sim-active .zok-ranking-foot{display:none}
