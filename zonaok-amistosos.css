@@ -248,3 +248,25 @@ body main.app .zok-home-heading .zok-home-heading-side{
 .zok-friendly-dialog .zok-friendly-stat-name>input,.zok-friendly-dialog .zok-friendly-stat-name>select{box-sizing:border-box;width:100%;min-width:0;min-height:44px;font-size:16px}
 .zok-friendly-dialog .zok-friendly-stat-name>[hidden]{display:none!important}
 .zok-friendly-stat-group>small[hidden]{display:none}
+
+/* Friendly match editing. Creation and training forms are unaffected. */
+.zok-friendly-live{display:grid;gap:8px;min-width:0}
+.zok-friendly-live-board,.zok-friendly-live-select,.zok-friendly-live-fields,.zok-friendly-live-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;min-width:0}
+.zok-friendly-live-board{border:1px solid #476781;background:#102e43;border-radius:12px;padding:8px}
+.zok-friendly-live-side{display:grid;align-content:space-between;align-items:center;justify-items:center;gap:4px;min-width:0;text-align:center;overflow-wrap:anywhere}
+.zok-friendly-live-side img{height:42px;width:42px;object-fit:contain;background:#fff2;border-radius:9px;padding:3px;box-sizing:border-box}
+.zok-friendly-live-side input{width:min(70px,100%);height:44px;text-align:center;color:#ffcf6a;background:#092436;border:1px solid #55788f;border-radius:8px;font-size:23px;font-weight:850;font-variant-numeric:tabular-nums}
+.zok-friendly-live-mode{min-width:0;margin:0;padding:0;border:0}
+.zok-friendly-live-mode legend{font-size:12px;margin-bottom:3px}
+.zok-friendly-live-events{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.zok-friendly-live :is(.zok-friendly-live-select,.zok-friendly-live-events,.zok-friendly-live-actions) button{padding:5px;min-width:0;min-height:44px;font-size:12px;line-height:1.13;text-align:center;white-space:normal}
+.zok-friendly-live-select button[aria-pressed=true],.zok-friendly-live .zok-friendly-live-goal{border-color:#fbc252;background:#fbc252;color:#10283c}
+.zok-friendly-live .zok-friendly-live-fields input{box-sizing:border-box;min-width:0;width:100%;min-height:40px;padding:4px 7px;font-size:16px}
+.zok-friendly-live .zok-friendly-live-counters{margin:0;color:#d9e8f4;font-size:12px}
+.zok-friendly-live-history{min-width:0;padding:5px 7px;border:1px solid #476781;border-radius:8px}
+.zok-friendly-live-history summary{cursor:pointer;min-height:25px;font-size:13px;font-weight:750}
+.zok-friendly-live-history ol{max-height:23dvh;overflow-y:auto;overscroll-behavior:contain;display:grid;gap:4px;list-style:none;padding:0;margin:0}
+.zok-friendly-live-history li{display:flex;align-items:center;justify-content:space-between;gap:5px;min-width:0;overflow-wrap:anywhere;font-size:12px}
+.zok-friendly-live-history li button{flex:none;padding:4px 6px;min-height:32px;font-size:11px}
+.zok-friendly-live .zok-friendly-note{margin:0}
+.zok-friendly-live-actions{position:sticky;bottom:0;background:#0d2b40;padding:4px 0}
