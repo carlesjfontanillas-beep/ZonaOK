@@ -773,16 +773,66 @@ function filterTeamForecast(panel,result){
  panel.insertBefore(note,panel.children[1]||null);
  if(!panel.querySelector('.zok-phase-box'))panel.append(el('div','zok-pref-note','No hi ha cap destinació de fase identificada per a aquest equip amb les dades actuals.'));
 }
+function makeMatchSimulator(result){
+ const box=el('section','zok-match-sim'),form=el('form','zok-match-sim-form'),fields=el('div','zok-match-sim-fields'),output=el('div','zok-match-sim-output');
+ output.setAttribute('aria-live','polite');output.setAttribute('aria-atomic','true');
+ const choices=[...new Map(result.rows.filter(x=>x.team&&x.group).map(r=>[norm(r.team)+'|'+norm(r.group),r])).values()].sort((a,b)=>a.team.localeCompare(b.team,'ca',{numeric:true})||a.group.localeCompare(b.group,'ca',{numeric:true}));
+ const select=(label,items)=>{
+  const wrap=el('label','zok-match-sim-field'),control=el('select');wrap.append(el('span','',label),control);
+  for(const [value,name] of items){const option=el('option','',name);option.value=value;control.append(option);}
+  fields.append(wrap);return control;
+ };
+ const items=[['','Tria un equip'],...choices.map((r,i)=>[String(i),r.team+' · '+r.group])];
+ const home=select('Primer equip',items),away=select('Segon equip',items),venue=select('Pista',[['home','Casa del primer equip'],['neutral','Pista neutral']]);
+ const favorite=choices.findIndex(r=>r.favorite);if(favorite>=0)home.value=String(favorite);
+ const run=el('button','zok-match-sim-run','Calcula el pronòstic');run.type='submit';run.disabled=choices.length<2;
+ const note=v=>el('p','zok-pref-note',v),percent=p=>(p*100).toLocaleString('ca-ES',{maximumFractionDigits:1})+'%';
+ box.append(el('h3','','Pronòstic partit'),note('Tria dos equips del rànquing i la pista. La simulació usa els resultats oficials anteriors a avui i no modifica cap partit.'),form,output);
+ form.append(fields,run);
+ if(choices.length<2)output.append(note('No hi ha dos equips disponibles en aquest rànquing.'));
+ let serial=0;
+ for(const control of [home,away,venue])control.addEventListener('change',()=>{serial++;run.disabled=choices.length<2;output.replaceChildren()});
+ form.addEventListener('submit',async e=>{
+  e.preventDefault();const token=++serial;
+  const h=home.value!==''?choices[Number(home.value)]:null,a=away.value!==''?choices[Number(away.value)]:null;
+  if(!h||!a||norm(h.team)===norm(a.team)){output.replaceChildren(note('Tria dos equips diferents.'));return;}
+  if(typeof window.ZonaOKPrediction?.simulateMatch!=='function'){output.replaceChildren(note('El simulador no està disponible. Recarrega ZonaOK i torna-ho a provar.'));return;}
+  run.disabled=true;output.replaceChildren(note('Carregant l’històric i calculant el pronòstic…'));
+  try{
+   const p=await window.ZonaOKPrediction.simulateMatch({home:h.team,away:a.team,homeGroup:h.group,awayGroup:a.group,venue:venue.value});
+   if(token!==serial)return;
+   if(!p.ok){
+    output.replaceChildren(note(p.reason||'No hi ha prou dades per fer el pronòstic.'));
+    if(Number.isInteger(p.nHome)&&Number.isInteger(p.nAway))output.append(note(h.team+': '+p.nHome+' partits · '+a.team+': '+p.nAway+' partits.'));
+    return;
+   }
+   const result=el('section','zok-match-sim-result'),score=el('div','zok-match-sim-score'),headline=el('div','zok-match-sim-heading','Marcador exacte més probable · '+percent(p.top[0].p));
+   score.append(el('strong','',h.team),el('b','',p.top[0].h+' : '+p.top[0].a),el('strong','',a.team));
+   const cards=el('div','zok-match-sim-probs'),bar=el('div','zok-match-sim-bar');bar.setAttribute('aria-hidden','true');
+   for(const [key,label,value] of [['one','Guanya el primer',p.home],['draw','Empat',p.draw],['two','Guanya el segon',p.away]]){
+    const metric=el('div','zok-match-sim-prob '+key),fill=el('span',key);fill.style.width=value*100+'%';
+    metric.append(el('strong','',percent(value)),el('small','',label));cards.append(metric);bar.append(fill);
+   }
+   const scores=el('div','zok-match-sim-alternatives');
+   for(const x of p.top.slice(1,4))scores.append(el('span','',x.h+' : '+x.a+' · '+percent(x.p)));
+   result.append(headline,score,bar,cards,el('div','zok-match-sim-heading','Altres marcadors possibles'),scores,el('small','',p.nHome+' i '+p.nAway+' partits analitzats · Cobertura '+p.coverage.toLowerCase()+(p.neutral?' · Pista neutral':'')));
+   output.replaceChildren(result,note('Estimació orientativa, no és un resultat oficial.'+(p.crossGroup?' Els equips són de grups diferents i la comparació és menys fiable.':'')));
+  }catch{if(token===serial)output.replaceChildren(note('No s’ha pogut carregar l’històric. Torna-ho a provar.'));}
+  finally{if(token===serial)run.disabled=false;}
+ });
+ return box;
+}
 function mountPreferentTabs(d,scroll,foot,pdfButton,result,fmt,data,initialTab=0){
  const tabs=el('div','zok-pref-tabs'),panel=el('div','zok-ranking-scroll zok-pref-panel'),notice=el('div','zok-pref-warning',result.girRule?'AVÍS: Circular territorial '+result.girRule.territory+' 2026/2027 no localitzada. Ordre provisional; fases següents pendents de normativa.':result.tgnRule?'Circular núm. 1/HP Tarragona 2026/2027 · Pronòstic provisional.':preferentSourceWarning(result.prefRule||result.plataRule||result.femRule||result.seniorRule||result.bcnRule||result.tgnRule||result.girRule));tabs.setAttribute('role','tablist');d.insertBefore(tabs,scroll);d.insertBefore(notice,scroll);d.insertBefore(panel,foot);panel.hidden=true;panel.style.display='none';
- const labels=['Rànquing','Pronòstic nova fase','Normativa'],buttons=[],baseFoot=foot.textContent;
+ tabs.classList.add('zok-match-tabs');
+ const labels=['Rànquing','Pronòstic nova fase','Pronòstic partit','Normativa'],buttons=[],baseFoot=foot.textContent;let simulator=null;
  function select(index){
   buttons.forEach((b,j)=>{b.setAttribute('aria-selected',String(index===j));b.classList.toggle('active',index===j);});
   scroll.hidden=index!==0;scroll.style.display=index===0?'':'none';panel.hidden=index===0;panel.style.display=index===0?'none':'block';pdfButton.hidden=index!==0;pdfButton.style.display=index===0?'':'none';
-  notice.hidden=index===1;notice.style.display=index===1?'none':'';
+  notice.hidden=index===1||index===2;notice.style.display=notice.hidden?'none':'';
   const bands=d.querySelector('.zok-ranking-bands');if(bands)bands.style.display=index===0?'':'none';
-  foot.textContent=index===0?baseFoot:index===1?'Simulació no oficial · temporada '+currentSeason+'.':'Documents FECAPA · temporada de cada document identificada.';
-  try{if(index===1)(result.prefRule?renderPreferent:result.femRule?renderFemForecast:result.seniorRule?renderSeniorForecast:result.bcnRule?renderBcnForecast:result.tgnRule?renderTgnForecast:result.girRule?renderGirForecast:renderPlataForecast)(panel,result,fmt,data);if(index===1){filterTeamForecast(panel,result);styleForecastPanel(panel);}if(index===2){panel.classList.remove('zok-forecast-visual');}if(index===2)(result.prefRule?renderNormativa:result.femRule?renderFemNormativa:result.seniorRule?renderSeniorNormativa:result.bcnRule?renderBcnNormativa:result.tgnRule?renderTgnNormativa:result.girRule?renderGirNormativa:renderPlataNormativa)(panel,result);}catch(error){console.error('ZonaOK: error en pronòstic',error);panel.replaceChildren(el('div','zok-pref-note','No s’ha pogut generar aquesta consulta. Torna a obrir la finestra per reintentar-ho.'));}panel.scrollTop=0;
+  foot.textContent=index===0?baseFoot:index===1?'Simulació no oficial · temporada '+currentSeason+'.':index===2?'Simulació no oficial basada en resultats importats.':'Documents FECAPA · temporada de cada document identificada.';
+  try{if(index===1)(result.prefRule?renderPreferent:result.femRule?renderFemForecast:result.seniorRule?renderSeniorForecast:result.bcnRule?renderBcnForecast:result.tgnRule?renderTgnForecast:result.girRule?renderGirForecast:renderPlataForecast)(panel,result,fmt,data);if(index===1){filterTeamForecast(panel,result);styleForecastPanel(panel);}if(index===2||index===3)panel.classList.remove('zok-forecast-visual');if(index===2){if(!simulator)simulator=makeMatchSimulator(result);panel.replaceChildren(simulator);}if(index===3)(result.prefRule?renderNormativa:result.femRule?renderFemNormativa:result.seniorRule?renderSeniorNormativa:result.bcnRule?renderBcnNormativa:result.tgnRule?renderTgnNormativa:result.girRule?renderGirNormativa:renderPlataNormativa)(panel,result);}catch(error){console.error('ZonaOK: error en pronòstic',error);panel.replaceChildren(el('div','zok-pref-note','No s’ha pogut generar aquesta consulta. Torna a obrir la finestra per reintentar-ho.'));}panel.scrollTop=0;
  }
  labels.forEach((label,index)=>{const b=el('button','',label);b.type='button';b.setAttribute('role','tab');b.addEventListener('click',()=>select(index));buttons.push(b);tabs.append(b);});select(initialTab===1?1:0);
 }
@@ -844,6 +894,33 @@ function ensureRankingStyle(){
 .zok-pref-tabs{display:flex;flex:none;gap:5px;margin:0 10px 8px}
 .zok-pref-tabs button{flex:1;min-width:0;padding:8px 3px;border:1px solid #52738a;border-radius:8px;background:#173950;color:#d9e8f4;font:inherit;font-size:clamp(10px,2.7vw,13px);font-weight:750;cursor:pointer}
 .zok-pref-tabs button.active{background:#fbc252;color:#142c40;border-color:#fbc252}
+.zok-pref-tabs.zok-match-tabs button{min-height:44px;line-height:1.15;overflow-wrap:normal}
+@media(max-width:360px){.zok-pref-tabs.zok-match-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+.zok-match-sim{display:grid;gap:8px;min-width:0}
+.zok-match-sim>h3{margin:0;color:#ffcc6a}
+.zok-match-sim>p,.zok-match-sim-output>p{margin:0}
+.zok-match-sim-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.zok-match-sim-field{display:grid;gap:4px;min-width:0;color:#d9e8f4;font-size:13px;font-weight:750}
+.zok-match-sim-field:last-child{grid-column:1/-1}
+.zok-match-sim-field select,.zok-match-sim-run{box-sizing:border-box;width:100%;min-width:0;min-height:44px;border:1px solid #52738a;border-radius:8px;background:#173950;color:#eff8ff;padding:7px;font:inherit;font-size:16px}
+.zok-match-sim-run{margin-top:7px;color:#10283c;background:#fbc252;border-color:#fbc252;font-weight:850;cursor:pointer}
+.zok-match-sim-run:disabled{opacity:.55;cursor:default}
+.zok-match-sim-output{display:grid;gap:7px}
+.zok-match-sim-result{display:grid;gap:7px;border:1px solid #52738a;border-radius:9px;padding:8px;background:#12384e}
+.zok-match-sim-heading{font-size:13px;font-weight:800;color:#d9e8f4}
+.zok-match-sim-score,.zok-match-sim-probs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,1fr);gap:4px;align-items:center;text-align:center;overflow-wrap:anywhere}
+.zok-match-sim-score b{font-size:clamp(20px,7vw,36px);color:#ffd47d;white-space:nowrap;font-variant-numeric:tabular-nums}
+.zok-match-sim-score strong{font-size:clamp(11px,3vw,16px)}
+.zok-match-sim-probs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.zok-match-sim-prob{display:grid;gap:3px;border:1px solid #42627b;border-radius:7px;padding:5px 2px;background:#102e43}
+.zok-match-sim-prob strong{font-size:clamp(12px,4vw,17px)}
+.zok-match-sim-prob small,.zok-match-sim-result>small{font-size:11px;color:#d9e8f4}
+.zok-match-sim-bar{display:flex;height:6px;overflow:hidden;border-radius:8px}
+.zok-match-sim-bar .one{background:#68d99b}.zok-match-sim-bar .draw{background:#fbc252}.zok-match-sim-bar .two{background:#f3848d}
+.zok-match-sim-prob.one strong{color:#8ce5b3}.zok-match-sim-prob.draw strong{color:#ffd47d}.zok-match-sim-prob.two strong{color:#ffa4a9}
+.zok-match-sim-alternatives{display:flex;flex-wrap:wrap;gap:4px;font-size:12px;color:#eef8ff}
+.zok-match-sim-alternatives span{border:1px solid #42627b;border-radius:6px;padding:4px 5px}
+@media(max-width:350px){.zok-match-sim-fields{grid-template-columns:1fr}}
 .zok-pref-warning{flex:none;margin:0 10px 8px;padding:7px 9px;border:1px solid #94743b;border-radius:8px;background:#3c382e;color:#ffe1a1;font-size:11px;line-height:1.35}.zok-pref-panel{padding:9px;box-sizing:border-box;font-size:12px;line-height:1.4}
 .zok-phase-title{margin:12px 0 8px!important;color:#fbc252}.zok-phase-box{border:1px solid #45627a;border-radius:10px;background:#102d45;margin:8px 0;overflow:hidden}.zok-phase-box>summary{padding:10px 12px;color:#fbc252;font-weight:800;cursor:pointer;background:#173950;overflow-wrap:anywhere}.zok-phase-body{padding:9px}.zok-phase-box[open]>summary{border-bottom:1px solid #45627a}.zok-pref-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 .zok-pref-card{min-width:0;border:1px solid #45627a;border-radius:10px;background:#173950;padding:10px;margin-bottom:8px}

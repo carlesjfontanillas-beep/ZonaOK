@@ -27,13 +27,18 @@ function distribution(lh,la){const a=poisson(lh),b=poisson(la);let home=0,draw=0
  for(let i=0;i<a.length;i++)for(let j=0;j<b.length;j++){const p=a[i]*b[j];if(i>j)home+=p;else if(i===j)draw+=p;else away+=p;top.push({h:i,a:j,p})}
  top.sort((x,y)=>y.p-x.p);return {home,draw,away,top:top.slice(0,5)};
 }
-function predict(row,rows,asOf){
+function predict(row,rows,asOf,scenario=null){
  const cutoff=[String(row.iso||''),asOf||todayTime().slice(0,10)].sort()[0];
- const g=group(row),h=norm(row.home),a=norm(row.away);
- if(!g||!h||!a||h===a||!cutoff)return {ok:false,reason:'No s’ha identificat la competició o els equips.'};
- const all=history(rows,cutoff),league=all.filter(x=>x.g===g),pool=all.filter(x=>baseGroup(x.g)===baseGroup(g));
+ const g=group(row),hg=scenario?norm(scenario.homeGroup):g,ag=scenario?norm(scenario.awayGroup):g,neutral=scenario?.venue==='neutral';
+ const home=norm(row.home),away=norm(row.away),cross=hg!==ag;
+ if(!hg||!ag||!home||!away||home===away||!cutoff)return {ok:false,reason:scenario?'Tria dos equips diferents amb el seu grup identificat.':'No s’ha identificat la competició o els equips.'};
+ if(cross&&baseGroup(hg)!==baseGroup(ag))return {ok:false,reason:'Els equips de grups diferents han de ser de la mateixa categoria i nivell per poder-los comparar.'};
+ // Group-scoped team names keep two unrelated squads with the same label from sharing results or ratings.
+ const scope=(g,t)=>cross?g+'|'+t:t,h=scope(hg,home),a=scope(ag,away);
+ const all=history(rows,cutoff),league=all.filter(x=>x.g===hg||x.g===ag).map(x=>cross?{...x,h:scope(x.g,x.h),a:scope(x.g,x.a)}:x);
+ const pool=all.filter(x=>baseGroup(x.g)===baseGroup(hg));
  const hs=league.filter(x=>x.h===h||x.a===h),as=league.filter(x=>x.h===a||x.a===a);
- if(hs.length<3||as.length<3||league.length<6)return {ok:false,reason:'Calen almenys 3 partits previs de cada equip al mateix grup.',nHome:hs.length,nAway:as.length,cutoff};
+ if(hs.length<3||as.length<3||league.length<6)return {ok:false,reason:cross?'Calen almenys 3 partits previs de cada equip al seu grup.':'Calen almenys 3 partits previs de cada equip al mateix grup.',nHome:hs.length,nAway:as.length,cutoff};
  const prior=pool.length>=12?pool:league,meanH=clamp(average(prior,x=>x.hs),.7,30),meanA=clamp(average(prior,x=>x.as),.7,30),mean=(meanH+meanA)/2;
  const elo=new Map(),rating=t=>elo.get(t)??1500;
  const homeAdv=clamp(400*Math.log10((meanH+.5)/(meanA+.5)),0,75);
@@ -42,7 +47,7 @@ function predict(row,rows,asOf){
  const hv=sides(hs,h),av=sides(as,a);
  function stats(v,t,home){
   let gf=mean*3,ga=mean*3,w=3;
-  for(let i=0;i<v.length;i++){const x=v[i],recent=i>=v.length-5?1.5:1,venue=x.home===home?1.15:1,weight=recent*venue;
+  for(let i=0;i<v.length;i++){const x=v[i],recent=i>=v.length-5?1.5:1,venue=!neutral&&x.home===home?1.15:1,weight=recent*venue;
    const opp=clamp((rating(x.opp)-1500)/400,-.5,.5);
    gf+=weight*x.gf*Math.exp(opp*.35);ga+=weight*x.ga*Math.exp(-opp*.35);w+=weight;
   }return {gf:gf/w,ga:ga/w,form:v.slice(-5).map(x=>x.gf>x.ga?'V':x.gf===x.ga?'E':'D').join(' '),pts:v.reduce((s,x)=>s+(x.gf>x.ga?3:x.gf===x.ga?1:0),0)/v.length};
@@ -52,9 +57,12 @@ function predict(row,rows,asOf){
  const gd=(v,o)=>average(v.filter(x=>x.opp===o),x=>x.gf-x.ga);
  const shared=common.length?average(common,o=>gd(hv,o)-gd(av,o)):0;
  const direct=hv.filter(x=>x.opp===a),headDiff=average(direct,x=>x.gf-x.ga);
- const adj=clamp(.17*diff+.10*(H.pts-A.pts)/3+.12*clamp(shared/(mean+1),-1,1)*common.length/(common.length+3)+.08*clamp(headDiff/(mean+1),-1,1)*direct.length/(direct.length+3),-.4,.4);
- const lh=clamp(Math.sqrt(Math.max(.05,H.gf*A.ga))*meanH/mean*Math.exp(adj),.12,35);
- const la=clamp(Math.sqrt(Math.max(.05,A.gf*H.ga))*meanA/mean*Math.exp(-adj),.12,35);
+ // Ratings from separate groups are not directly calibrated; shrink their
+ // relative adjustment and never invent common opponents or head-to-head evidence.
+ const adj=clamp((cross ? .5 : 1)*(.17*diff+.10*(H.pts-A.pts)/3)+.12*clamp(shared/(mean+1),-1,1)*common.length/(common.length+3)+.08*clamp(headDiff/(mean+1),-1,1)*direct.length/(direct.length+3),-.4,.4);
+ const estH=Math.sqrt(Math.max(.05,H.gf*A.ga)),estA=Math.sqrt(Math.max(.05,A.gf*H.ga));
+ const lh=clamp((neutral?estH:estH*meanH/mean)*Math.exp(adj),.12,35);
+ const la=clamp((neutral?estA:estA*meanA/mean)*Math.exp(-adj),.12,35);
  return {ok:true,cutoff,nHome:hs.length,nAway:as.length,leagueCount:league.length,common:common.length,direct:direct.length,homeRating:Math.round(rating(h)),awayRating:Math.round(rating(a)),homeForm:H.form,awayForm:A.form,homePoints:H.pts,awayPoints:A.pts,lh,la,coverage:Math.min(hs.length,as.length)>=10&&league.length>=35?'Àmplia':Math.min(hs.length,as.length)>=5?'Mitjana':'Baixa',...distribution(lh,la)};
 }
 // Estimate goal shares using prior team matches with reconciled individual goals.
@@ -163,6 +171,12 @@ function fullHcHistory(){
 function data(row){
  if(row?.federation==='HE')return fetch('esp/resultats.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Resultats HE');return r.json()}).then(p=>heResults(row,p));
  return fullHcHistory();
+}
+async function simulateMatch({home,away,homeGroup,awayGroup,venue='home'}){
+ const asOf=todayTime().slice(0,10),row={home,away,competition:homeGroup,iso:asOf};
+ const rows=await data(row);
+ const p=predict(row,rows,asOf,{homeGroup,awayGroup,venue});
+ return {...p,crossGroup:norm(homeGroup)!==norm(awayGroup),neutral:venue==='neutral'};
 }
 function pct(p){return (p*100).toLocaleString('ca-ES',{maximumFractionDigits:1})+'%'}
 function line(parent,label,value){const n=el('div','zok-af-event');n.append(el('span','zok-af-muted',label),el('strong','',value));parent.append(n)}
@@ -283,5 +297,5 @@ function show(row,retro=false){
  }).catch(()=>{if(d.open)content.replaceChildren(el('p','zok-af-muted','No s’han pogut carregar les dades de '+source+'. Torna-ho a provar.'))});
 }
 function button(row){const b=el('button','zok-acta-action zok-prediction-action','▥ Pronòstic');b.type='button';b.setAttribute('aria-label','Pronòstic de '+row.home+' contra '+row.away);if(row.federation!=='HE')b.addEventListener('pointerdown',()=>fullHcHistory().catch(()=>{}),{passive:true});b.onclick=e=>{e.stopPropagation();show(row)};return b}
-root.ZonaOKPrediction={...api,show,button};
+root.ZonaOKPrediction={...api,show,button,simulateMatch};
 })(typeof window!=='undefined'?window:globalThis);
