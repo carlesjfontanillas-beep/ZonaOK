@@ -1,6 +1,6 @@
 {
   "source": "RFEP",
-  "capturedAt": "2026-12-19T18:04:01.172Z",
+  "capturedAt": "2026-12-19T18:17:24.447Z",
   "rows": [
     {
       "leagueId": "3569",
@@ -23861,10 +23861,10 @@
       "leagueId": "3569",
       "matchId": "34675",
       "validated": true,
-      "capturedAt": "2026-12-19T18:04:01.172Z",
+      "capturedAt": "2026-12-19T18:17:24.447Z",
       "homeScore": 0,
       "awayScore": 0,
-      "matchStatus": "EN JOC",
+      "matchStatus": "FINAL",
       "startConfirmed": true,
       "halfTimeConfirmed": true,
       "secondPartStarted": true,
@@ -23874,7 +23874,7 @@
         "home": 12,
         "away": 10
       },
-      "teamFoulsObservedAt": "2026-12-19T18:04:01.172Z",
+      "teamFoulsObservedAt": "2026-12-19T18:17:24.447Z",
       "incidents": [
         {
           "event": "card",
@@ -24511,7 +24511,8 @@
           "observedAt": "2026-12-19T17:47:56.099Z",
           "eventId": "3dadafe85be94ac3bba6d90c16e93774b4318db369d75eead7f0f7238d94f8cc"
         }
-      ]
+      ],
+      "finalDetectedAt": "2026-12-19T18:17:24.447Z"
     }
   ]
 }
