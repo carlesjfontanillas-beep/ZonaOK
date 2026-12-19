@@ -1,6 +1,6 @@
 {
   "source": "RFEP",
-  "capturedAt": "2026-12-19T19:33:33.087Z",
+  "capturedAt": "2026-12-19T20:02:50.440Z",
   "rows": [
     {
       "leagueId": "3569",
@@ -24544,21 +24544,117 @@
       "leagueId": "3568",
       "matchId": "34492",
       "validated": true,
-      "capturedAt": "2026-12-19T19:19:44.484Z",
+      "capturedAt": "2026-12-19T20:02:50.341Z",
       "homeScore": 3,
       "awayScore": 1,
-      "matchStatus": "EN JOC",
+      "matchStatus": "FINAL",
       "startConfirmed": true,
       "halfTimeConfirmed": true,
       "secondPartStarted": true,
       "officialPeriod": 2,
-      "periodObservedAt": "2026-12-19T19:19:44.484Z",
+      "periodObservedAt": "2026-12-19T20:02:50.341Z",
       "teamFouls": {
-        "home": 7,
-        "away": 7
+        "home": 8,
+        "away": 10
       },
-      "teamFoulsObservedAt": "2026-12-19T19:19:44.484Z",
+      "teamFoulsObservedAt": "2026-12-19T20:02:50.341Z",
       "incidents": [
+        {
+          "event": "directFoul",
+          "period": "P2",
+          "matchClock": "00:39",
+          "team": "HOCKEY CLUB LICEO",
+          "player": "XAUS MOLINARI, ARNAU",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA DIRECTA HOCKEY CLUB LICEO",
+          "details": [
+            "FALTA DIRECTA HOCKEY CLUB LICEO",
+            "XAUS MOLINARI, ARNAU"
+          ],
+          "observedAt": "2026-12-19T20:02:50.341Z",
+          "playerId": "4775",
+          "eventId": "0f10e6ef914c4da748225f5bf493a8452a51cc959b9342c17ab89a9896afbbf2"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "00:39",
+          "team": "CH LLORET VILA ESPORTIVA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CH LLORET VILA ESPORTIVA",
+          "details": [
+            "10",
+            "FALTA CH LLORET VILA ESPORTIVA"
+          ],
+          "observedAt": "2026-12-19T20:02:50.341Z",
+          "eventId": "e77c0f4a840f15b8f31f99a2bb8093f3b4ce2ae599e284966c8ed2bc1afcf459"
+        },
+        {
+          "event": "timeout",
+          "period": "P2",
+          "matchClock": "03:40",
+          "team": "HOCKEY CLUB LICEO",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TIEMPO MUERTO HOCKEY CLUB LICEO",
+          "details": [
+            "TIEMPO MUERTO HOCKEY CLUB LICEO"
+          ],
+          "observedAt": "2026-12-19T20:02:50.341Z",
+          "eventId": "1bed4fdb7909971c014f72fce59353e010e19467bd15802c4d0ddd9c6d7f259b"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "05:20",
+          "team": "CH LLORET VILA ESPORTIVA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CH LLORET VILA ESPORTIVA",
+          "details": [
+            "9",
+            "FALTA CH LLORET VILA ESPORTIVA"
+          ],
+          "observedAt": "2026-12-19T20:02:50.341Z",
+          "eventId": "a3170fb82b8ecf27f47ef865ebae576e29332236a0394bf9a7e4764ef72ffbb9"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "07:38",
+          "team": "HOCKEY CLUB LICEO",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA HOCKEY CLUB LICEO",
+          "details": [
+            "8",
+            "FALTA HOCKEY CLUB LICEO"
+          ],
+          "observedAt": "2026-12-19T20:02:50.341Z",
+          "eventId": "0c95e83f4acb91f0eb327b8e87dfad184c9b78a8df27cf138f1778aff74bb759"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "07:51",
+          "team": "CH LLORET VILA ESPORTIVA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CH LLORET VILA ESPORTIVA",
+          "details": [
+            "8",
+            "FALTA CH LLORET VILA ESPORTIVA"
+          ],
+          "observedAt": "2026-12-19T20:02:50.341Z",
+          "eventId": "b5c6e5ccb5676cc4f95f9b9e42a22c409e6ab571c0de69769400bf452f035b47"
+        },
         {
           "event": "foul",
           "period": "P2",
@@ -24924,7 +25020,8 @@
           "eventId": "aca9fba401ebae2b3661625c159dc5d566cf80b6f559ab7d594336576e99ad39"
         }
       ],
-      "livePhase": "second"
+      "livePhase": "second",
+      "finalDetectedAt": "2026-12-19T19:49:29Z"
     },
     {
       "fixture": {
@@ -24956,21 +25053,123 @@
       "leagueId": "3569",
       "matchId": "34673",
       "validated": true,
-      "capturedAt": "2026-12-19T19:19:46.592Z",
-      "homeScore": 3,
-      "awayScore": 2,
-      "matchStatus": "EN JOC",
+      "capturedAt": "2026-12-19T20:02:50.413Z",
+      "homeScore": 5,
+      "awayScore": 3,
+      "matchStatus": "FINAL",
       "startConfirmed": true,
       "halfTimeConfirmed": true,
       "secondPartStarted": true,
       "officialPeriod": 2,
-      "periodObservedAt": "2026-12-19T19:19:46.592Z",
+      "periodObservedAt": "2026-12-19T20:02:50.413Z",
       "teamFouls": {
         "home": 13,
-        "away": 9
+        "away": 10
       },
-      "teamFoulsObservedAt": "2026-12-19T19:19:46.592Z",
+      "teamFoulsObservedAt": "2026-12-19T20:02:50.413Z",
       "incidents": [
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "00:06",
+          "team": "MARTINELIA MANLLEU",
+          "player": "PLANELLA ESTOPÀ, SARA",
+          "score": "5-3",
+          "ordinal": 1,
+          "description": "GOL MARTINELIA MANLLEU",
+          "details": [
+            "5-3",
+            "GOL MARTINELIA MANLLEU",
+            "PLANELLA ESTOPÀ, SARA"
+          ],
+          "observedAt": "2026-12-19T20:02:50.413Z",
+          "playerId": "26149",
+          "eventId": "76a5dec546136588c8f5ea1f12aebcf2259e8ff2367d874453524050b95e2980"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "00:57",
+          "team": "ORKLA BIGUES I RIELLS",
+          "player": "BORRAS ARGEMI, MARTA",
+          "score": "4-3",
+          "ordinal": 1,
+          "description": "GOL ORKLA BIGUES I RIELLS",
+          "details": [
+            "4-3",
+            "GOL ORKLA BIGUES I RIELLS",
+            "BORRAS ARGEMI, MARTA"
+          ],
+          "observedAt": "2026-12-19T20:02:50.413Z",
+          "playerId": "5110",
+          "eventId": "d7aed59ad354bcfb1a612dc9c823d4781d9a8b097fef110e62ffba8ced5db52e"
+        },
+        {
+          "event": "timeout",
+          "period": "P2",
+          "matchClock": "02:09",
+          "team": "ORKLA BIGUES I RIELLS",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TIEMPO MUERTO ORKLA BIGUES I RIELLS",
+          "details": [
+            "TIEMPO MUERTO ORKLA BIGUES I RIELLS"
+          ],
+          "observedAt": "2026-12-19T20:02:50.413Z",
+          "eventId": "671296281307919e6bbde6f4ae489f5fafb50bfb62f4b030a31464c4dfe2286f"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "04:24",
+          "team": "MARTINELIA MANLLEU",
+          "player": "PADROSA CENDRÓS, TÀNIA",
+          "score": "4-2",
+          "ordinal": 1,
+          "description": "GOL MARTINELIA MANLLEU",
+          "details": [
+            "4-2",
+            "GOL MARTINELIA MANLLEU",
+            "PADROSA CENDRÓS, TÀNIA"
+          ],
+          "observedAt": "2026-12-19T20:02:50.413Z",
+          "playerId": "26661",
+          "eventId": "cd34ee1cd5e1ed4d3a208ef8ec86825aedab520d8aac8081d9daacad95588cb7"
+        },
+        {
+          "event": "directFoul",
+          "period": "P2",
+          "matchClock": "04:24",
+          "team": "MARTINELIA MANLLEU",
+          "player": "PADROSA CENDRÓS, TÀNIA",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA DIRECTA MARTINELIA MANLLEU",
+          "details": [
+            "FALTA DIRECTA MARTINELIA MANLLEU",
+            "PADROSA CENDRÓS, TÀNIA"
+          ],
+          "observedAt": "2026-12-19T20:02:50.413Z",
+          "playerId": "26661",
+          "eventId": "e006aa029f18571e03bc914a8e556d99bb657a938f80c3debe7e2298dfdee638"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "04:24",
+          "team": "ORKLA BIGUES I RIELLS",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA ORKLA BIGUES I RIELLS",
+          "details": [
+            "10",
+            "FALTA ORKLA BIGUES I RIELLS"
+          ],
+          "observedAt": "2026-12-19T20:02:50.413Z",
+          "eventId": "b927f5a6b799e35732817fd6fd92fdef7638ef10a1b2903781fd7a72e45f07ce"
+        },
         {
           "event": "foul",
           "period": "P2",
@@ -25612,7 +25811,8 @@
           "eventId": "822e90fad9bc415a1b7c840cb1fac36ffee69d3990d602358db35d878e9134a5"
         }
       ],
-      "livePhase": "second"
+      "livePhase": "second",
+      "finalDetectedAt": "2026-12-19T19:49:29Z"
     },
     {
       "fixture": {
@@ -25644,21 +25844,140 @@
       "leagueId": "3569",
       "matchId": "34676",
       "validated": true,
-      "capturedAt": "2026-12-19T19:19:53.027Z",
-      "homeScore": 8,
+      "capturedAt": "2026-12-19T20:02:50.440Z",
+      "homeScore": 9,
       "awayScore": 1,
-      "matchStatus": "EN JOC",
+      "matchStatus": "FINAL",
       "startConfirmed": true,
       "halfTimeConfirmed": true,
       "secondPartStarted": true,
       "officialPeriod": 2,
-      "periodObservedAt": "2026-12-19T19:19:53.027Z",
+      "periodObservedAt": "2026-12-19T20:02:50.440Z",
       "teamFouls": {
-        "home": 8,
-        "away": 9
+        "home": 9,
+        "away": 10
       },
-      "teamFoulsObservedAt": "2026-12-19T19:19:53.027Z",
+      "teamFoulsObservedAt": "2026-12-19T20:02:50.440Z",
       "incidents": [
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "01:26",
+          "team": "CP VILA-SANA COOP D'IVARS",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CP VILA-SANA COOP D'IVARS",
+          "details": [
+            "9",
+            "FALTA CP VILA-SANA COOP D'IVARS"
+          ],
+          "observedAt": "2026-12-19T20:02:50.440Z",
+          "eventId": "8a802a331028debde9ede9bae091553284ca194a372d3d78f723d06184209081"
+        },
+        {
+          "event": "penalty",
+          "period": "P2",
+          "matchClock": "01:54",
+          "team": "UNIKAL HC RAXOI",
+          "player": "MENDEZ, LURDES",
+          "score": "",
+          "ordinal": 1,
+          "description": "PENALTI A FAVOR DE UNIKAL HC RAXOI",
+          "details": [
+            "PENALTI A FAVOR DE UNIKAL HC RAXOI",
+            "MENDEZ, LURDES"
+          ],
+          "observedAt": "2026-12-19T20:02:50.440Z",
+          "playerId": "30593",
+          "eventId": "cb3ec94738341a220042aa1380741497e386a51543f3d52cbf10774dba383501"
+        },
+        {
+          "event": "directFoul",
+          "period": "P2",
+          "matchClock": "04:25",
+          "team": "CP VILA-SANA COOP D'IVARS",
+          "player": "GOMEZ PUJADO, GIMENA AYLEN",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA DIRECTA CP VILA-SANA COOP D'IVARS",
+          "details": [
+            "FALTA DIRECTA CP VILA-SANA COOP D'IVARS",
+            "GOMEZ PUJADO, GIMENA AYLEN"
+          ],
+          "observedAt": "2026-12-19T20:02:50.440Z",
+          "playerId": "23384",
+          "eventId": "80f0cc24cd8b5deb1f66fbe8850ab3b59e220d26257dacc73801130733f435e1"
+        },
+        {
+          "event": "timeout",
+          "period": "P2",
+          "matchClock": "04:25",
+          "team": "UNIKAL HC RAXOI",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TIEMPO MUERTO UNIKAL HC RAXOI",
+          "details": [
+            "TIEMPO MUERTO UNIKAL HC RAXOI"
+          ],
+          "observedAt": "2026-12-19T20:02:50.440Z",
+          "eventId": "d4fbf526c92bd51467cd2dd130359a59ce311fd2bdcccbc520b03b201a40e39f"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "04:25",
+          "team": "UNIKAL HC RAXOI",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA UNIKAL HC RAXOI",
+          "details": [
+            "10",
+            "FALTA UNIKAL HC RAXOI"
+          ],
+          "observedAt": "2026-12-19T20:02:50.440Z",
+          "eventId": "8f55160e23bd129a60f7631559849acbd0542a67d0e0137d28437948e34ea0e1"
+        },
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "04:48",
+          "team": "CP VILA-SANA COOP D'IVARS",
+          "player": "GONZALEZ SANCHEZ, NOA",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARJETA AZUL CP VILA-SANA COOP D'IVARS",
+          "details": [
+            "TARJETA AZUL CP VILA-SANA COOP D'IVARS",
+            "GONZALEZ SANCHEZ, NOA"
+          ],
+          "observedAt": "2026-12-19T20:02:50.440Z",
+          "cardType": "blue",
+          "playerId": "24658",
+          "eventId": "94b43df4e542d1c0d3d2c1c5de554522efa5498d48375ba81ab06524550684d5"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "05:43",
+          "team": "CP VILA-SANA COOP D'IVARS",
+          "player": "MARTORELL GIMENEZ, JULIA",
+          "score": "9-1",
+          "ordinal": 1,
+          "description": "GOL CP VILA-SANA COOP D'IVARS",
+          "details": [
+            "9-1",
+            "GOL CP VILA-SANA COOP D'IVARS",
+            "MARTORELL GIMENEZ, JULIA",
+            "SALVAÑÀ FERRER,ELSA"
+          ],
+          "observedAt": "2026-12-19T20:02:50.440Z",
+          "playerId": "26564",
+          "assistPlayerId": "22118",
+          "eventId": "c1b92b9266dc446b12d93a15fe900f4d21dadc9e3f569d1e93c85bd676bfb2fb"
+        },
         {
           "event": "goal",
           "period": "P2",
@@ -25678,6 +25997,23 @@
           "playerId": "26564",
           "assistPlayerId": "23384",
           "eventId": "ebb2914861fec424f2203ba5693c7e72065d3c2f63b6c900c96fb551f18c4bfb"
+        },
+        {
+          "event": "penalty",
+          "period": "P2",
+          "matchClock": "08:26",
+          "team": "UNIKAL HC RAXOI",
+          "player": "BULLO TUDELA, ANNA",
+          "score": "",
+          "ordinal": 1,
+          "description": "PENALTI A FAVOR DE UNIKAL HC RAXOI",
+          "details": [
+            "PENALTI A FAVOR DE UNIKAL HC RAXOI",
+            "BULLO TUDELA, ANNA"
+          ],
+          "observedAt": "2026-12-19T20:02:50.440Z",
+          "playerId": "7990",
+          "eventId": "e9a67bb4a7188a56d24b2ece7191973fab2dfe79ee27b31d12004695e0119fc0"
         },
         {
           "event": "foul",
@@ -26263,7 +26599,8 @@
           "eventId": "c3ab48557c3e12b7f66ad6bca66223967a00f51916ef1bc14b4c5cde54d22ee2"
         }
       ],
-      "livePhase": "second"
+      "livePhase": "second",
+      "finalDetectedAt": "2026-12-19T19:49:29Z"
     },
     {
       "fixture": {
