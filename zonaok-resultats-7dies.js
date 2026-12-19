@@ -342,10 +342,10 @@
   }
 
   // Tres estats excloents. Si FECAPA no informa l'estat en viu, només
-  // inferim un partit en joc durant els primers 90 minuts des de l'hora prevista.
+  // inferim un partit en joc durant els primers 120 minuts des de l'hora prevista.
   // Sense resultat ni final confirmat, el partit surt del seguiment als 180 minuts.
   // Aquest canvi és només de visualització: no acredita un final oficial.
-  const LIVE_ESTIMATE_MINUTES = 90;
+  const LIVE_ESTIMATE_MINUTES = 120;
   const PENDING_RESULT_LIMIT_MINUTES = 180;
   const cancelledStatus = /AJORNAT|APLAZADO|CANCEL|SUSPES|SUSPENDIDO|ANUL/;
   const liveStatus = /EN JOC|EN DIRECTE|(?:^| )LIVE(?: |$)|IN PROGRESS|PLAYING|DESCANS|PRIMERA PART|SEGONA PART|EN JUEGO|EN CURSO|DESCANSO|PRIMER TIEMPO|SEGUNDO TIEMPO/;
