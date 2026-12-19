@@ -1,6 +1,6 @@
 {
   "source": "RFEP",
-  "capturedAt": "2026-12-19T20:02:50.440Z",
+  "capturedAt": "2026-12-19T20:17:58.047Z",
   "rows": [
     {
       "leagueId": "3569",
@@ -27106,21 +27106,207 @@
       "leagueId": "3575",
       "matchId": "35599",
       "validated": true,
-      "capturedAt": "2026-12-19T19:20:37.338Z",
-      "homeScore": 1,
-      "awayScore": 2,
-      "matchStatus": "EN JOC",
+      "capturedAt": "2026-12-19T20:17:58.016Z",
+      "homeScore": 3,
+      "awayScore": 3,
+      "matchStatus": "FINAL",
       "startConfirmed": true,
       "halfTimeConfirmed": true,
       "secondPartStarted": true,
       "officialPeriod": 2,
-      "periodObservedAt": "2026-12-19T19:20:37.338Z",
+      "periodObservedAt": "2026-12-19T20:17:58.016Z",
       "teamFouls": {
         "home": 4,
-        "away": 7
+        "away": 8
       },
-      "teamFoulsObservedAt": "2026-12-19T19:20:37.338Z",
+      "teamFoulsObservedAt": "2026-12-19T20:17:58.016Z",
       "incidents": [
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "01:07",
+          "team": "PREVINTEGRAL CH MOLLERUSSA",
+          "player": "BLANCH LLARDEN, ADRIÀ",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARJETA AMARILLA PREVINTEGRAL CH MOLLERUSSA",
+          "details": [
+            "TARJETA AMARILLA PREVINTEGRAL CH MOLLERUSSA",
+            "BLANCH LLARDEN, ADRIÀ"
+          ],
+          "observedAt": "2026-12-19T20:17:58.016Z",
+          "cardType": "yellow",
+          "playerId": "35227",
+          "eventId": "552f6245f08ac6669e18cb72fc97dcdb91b2504b5acfc40e4d0e2af95202b8fb"
+        },
+        {
+          "event": "timeout",
+          "period": "P2",
+          "matchClock": "01:07",
+          "team": "CH MATARÓ",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TIEMPO MUERTO CH MATARÓ",
+          "details": [
+            "TIEMPO MUERTO CH MATARÓ"
+          ],
+          "observedAt": "2026-12-19T20:17:58.016Z",
+          "eventId": "47ac0ef1743011a0d60ca406e0d75dd0ec09dc6b8b958f7d901fdfef95e1f38a"
+        },
+        {
+          "event": "timeout",
+          "period": "P2",
+          "matchClock": "05:04",
+          "team": "PREVINTEGRAL CH MOLLERUSSA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TIEMPO MUERTO PREVINTEGRAL CH MOLLERUSSA",
+          "details": [
+            "TIEMPO MUERTO PREVINTEGRAL CH MOLLERUSSA"
+          ],
+          "observedAt": "2026-12-19T20:17:58.016Z",
+          "eventId": "d62174809a64071a3fefba25ac0b18c0f7ccb7130c27e412ac66302e26bd63aa"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "07:14",
+          "team": "PREVINTEGRAL CH MOLLERUSSA",
+          "player": "GREGORI ALLEU, OT",
+          "score": "3-3",
+          "ordinal": 1,
+          "description": "GOL PREVINTEGRAL CH MOLLERUSSA",
+          "details": [
+            "3-3",
+            "GOL PREVINTEGRAL CH MOLLERUSSA",
+            "GREGORI ALLEU, OT",
+            "PUJOL SEGURA,JOAN MARC"
+          ],
+          "observedAt": "2026-12-19T20:17:58.016Z",
+          "playerId": "35226",
+          "assistPlayerId": "18074",
+          "eventId": "879298115e40f71de723e8d8ee89308d5c1557dcb11e689153b56bdff7051328"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "08:23",
+          "team": "CH MATARÓ",
+          "player": "SALA PALLARES, SANTI",
+          "score": "2-3",
+          "ordinal": 1,
+          "description": "GOL CH MATARÓ",
+          "details": [
+            "2-3",
+            "GOL CH MATARÓ",
+            "SALA PALLARES, SANTI"
+          ],
+          "observedAt": "2026-12-19T20:17:58.016Z",
+          "playerId": "22135",
+          "eventId": "90f5c2ccf3320571abe1f9f6b5c5308db4f7b8aab83bdb23f807d992dcaaadbd"
+        },
+        {
+          "event": "timeout",
+          "period": "P2",
+          "matchClock": "08:36",
+          "team": "CH MATARÓ",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TIEMPO MUERTO CH MATARÓ",
+          "details": [
+            "TIEMPO MUERTO CH MATARÓ"
+          ],
+          "observedAt": "2026-12-19T20:17:58.016Z",
+          "eventId": "6beafbb88083f518859025c77819a8eb600f845e306533e9bd260d23c2b56369"
+        },
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "10:02",
+          "team": "PREVINTEGRAL CH MOLLERUSSA",
+          "player": "CERVELLÓ RIBELLES, JORDI",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARJETA AZUL PREVINTEGRAL CH MOLLERUSSA",
+          "details": [
+            "TARJETA AZUL PREVINTEGRAL CH MOLLERUSSA",
+            "CERVELLÓ RIBELLES, JORDI"
+          ],
+          "observedAt": "2026-12-19T20:17:58.016Z",
+          "cardType": "blue",
+          "playerId": "35225",
+          "eventId": "b479ac020d426f031e505d038e6bb486e2ebe6a660db38b0d4debceac6b077d3"
+        },
+        {
+          "event": "timeout",
+          "period": "P2",
+          "matchClock": "11:06",
+          "team": "PREVINTEGRAL CH MOLLERUSSA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TIEMPO MUERTO PREVINTEGRAL CH MOLLERUSSA",
+          "details": [
+            "TIEMPO MUERTO PREVINTEGRAL CH MOLLERUSSA"
+          ],
+          "observedAt": "2026-12-19T20:17:58.016Z",
+          "eventId": "b416cdfea021b2da807cb43c69d482365a59703ca60baf2d76ab1a929c0a8707"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "19:02",
+          "team": "PREVINTEGRAL CH MOLLERUSSA",
+          "player": "SERRET JOVELLS, MIQUEL",
+          "score": "2-2",
+          "ordinal": 1,
+          "description": "GOL PREVINTEGRAL CH MOLLERUSSA",
+          "details": [
+            "2-2",
+            "GOL PREVINTEGRAL CH MOLLERUSSA",
+            "SERRET JOVELLS, MIQUEL"
+          ],
+          "observedAt": "2026-12-19T20:17:58.016Z",
+          "playerId": "12849",
+          "eventId": "44475993ef758fe4ce8c394a12e2dfb079dd330d37f2f0a2698d719d880a80d0"
+        },
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "24:03",
+          "team": "CH MATARÓ",
+          "player": "SALA PALLARES, SANTI",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARJETA AMARILLA CH MATARÓ",
+          "details": [
+            "TARJETA AMARILLA CH MATARÓ",
+            "SALA PALLARES, SANTI"
+          ],
+          "observedAt": "2026-12-19T20:17:58.016Z",
+          "cardType": "yellow",
+          "playerId": "22135",
+          "eventId": "ad7a20a61995d6bd3d0000cfdc40c5180e120c415cd88b2e0e89e70dab69c3ba"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "24:03",
+          "team": "CH MATARÓ",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CH MATARÓ",
+          "details": [
+            "8",
+            "FALTA CH MATARÓ"
+          ],
+          "observedAt": "2026-12-19T20:17:58.016Z",
+          "eventId": "2b8ddffe65f6f9e0be7e06d42e32d2fd2e22a00176d7369ad0fc374d690a1644"
+        },
         {
           "event": "foul",
           "period": "P2",
@@ -27433,7 +27619,8 @@
           "eventId": "6d830e00aae363116454f229f71446be265933aa2977609dc15e2677912e941b"
         }
       ],
-      "livePhase": "second"
+      "livePhase": "second",
+      "finalDetectedAt": "2026-12-19T20:15:46.508Z"
     },
     {
       "fixture": {
@@ -27465,21 +27652,298 @@
       "leagueId": "3575",
       "matchId": "35603",
       "validated": true,
-      "capturedAt": "2026-12-19T19:20:39.155Z",
-      "homeScore": 2,
-      "awayScore": 2,
-      "matchStatus": "EN JOC",
+      "capturedAt": "2026-12-19T20:17:58.047Z",
+      "homeScore": 4,
+      "awayScore": 4,
+      "matchStatus": "FINAL",
       "startConfirmed": true,
       "halfTimeConfirmed": true,
-      "secondPartStarted": false,
-      "officialPeriod": 1,
-      "periodObservedAt": "2026-12-19T19:20:39.155Z",
+      "secondPartStarted": true,
+      "officialPeriod": 2,
+      "periodObservedAt": "2026-12-19T20:17:58.047Z",
       "teamFouls": {
-        "home": 7,
-        "away": 4
+        "home": 9,
+        "away": 7
       },
-      "teamFoulsObservedAt": "2026-12-19T19:20:39.155Z",
+      "teamFoulsObservedAt": "2026-12-19T20:17:58.047Z",
       "incidents": [
+        {
+          "event": "penalty",
+          "period": "P2",
+          "matchClock": "06:58",
+          "team": "ÁREA JURÍDICA GLOBAL CP VILANO",
+          "player": "TORRES PÉREZ, PABLO RAFAEL",
+          "score": "",
+          "ordinal": 1,
+          "description": "PENALTI A FAVOR DE ÁREA JURÍDICA GLOBAL CP VILANO",
+          "details": [
+            "PENALTI A FAVOR DE ÁREA JURÍDICA GLOBAL CP VILANO",
+            "TORRES PÉREZ, PABLO RAFAEL"
+          ],
+          "observedAt": "2026-12-19T20:17:58.047Z",
+          "playerId": "7867",
+          "eventId": "5e9592f3a69e0b524795223e8b8490814a3ab49ce45837bafea0dbf55892e335"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "07:27",
+          "team": "CLUB D'ESPORTS VENDRELL",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB D'ESPORTS VENDRELL",
+          "details": [
+            "9",
+            "FALTA CLUB D'ESPORTS VENDRELL"
+          ],
+          "observedAt": "2026-12-19T20:17:58.047Z",
+          "eventId": "eaa9f3f629263ab3b7de21184d815c87f7021c4228bdc07270d9f7a24e506b14"
+        },
+        {
+          "event": "timeout",
+          "period": "P2",
+          "matchClock": "09:13",
+          "team": "ÁREA JURÍDICA GLOBAL CP VILANO",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TIEMPO MUERTO ÁREA JURÍDICA GLOBAL CP VILANO",
+          "details": [
+            "TIEMPO MUERTO ÁREA JURÍDICA GLOBAL CP VILANO"
+          ],
+          "observedAt": "2026-12-19T20:17:58.047Z",
+          "eventId": "ef9d8ed6c7c2cd07d39c4210819ae1564d2cafc88bdb0859308647741fd486df"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "10:51",
+          "team": "ÁREA JURÍDICA GLOBAL CP VILANO",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA ÁREA JURÍDICA GLOBAL CP VILANO",
+          "details": [
+            "7",
+            "FALTA ÁREA JURÍDICA GLOBAL CP VILANO"
+          ],
+          "observedAt": "2026-12-19T20:17:58.047Z",
+          "eventId": "1f9ef58b5320c59656ee26e5e1d0d56496e46aaaf1b671bcce4a534805da78b6"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "12:28",
+          "team": "CLUB D'ESPORTS VENDRELL",
+          "player": "BORREGO LLEBARIA, JON",
+          "score": "4-4",
+          "ordinal": 1,
+          "description": "GOL CLUB D'ESPORTS VENDRELL",
+          "details": [
+            "4-4",
+            "GOL CLUB D'ESPORTS VENDRELL",
+            "BORREGO LLEBARIA, JON"
+          ],
+          "observedAt": "2026-12-19T20:17:58.047Z",
+          "playerId": "22760",
+          "eventId": "c07d606dd757a3f13f2bd69d447b56f3aceffeca523349585e935b23622f7e67"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "13:56",
+          "team": "ÁREA JURÍDICA GLOBAL CP VILANO",
+          "player": "LOPEZ DAVILA, JOSE",
+          "score": "3-4",
+          "ordinal": 1,
+          "description": "GOL ÁREA JURÍDICA GLOBAL CP VILANO",
+          "details": [
+            "3-4",
+            "GOL ÁREA JURÍDICA GLOBAL CP VILANO",
+            "LOPEZ DAVILA, JOSE",
+            "NECCHI GARCIA,EMANUEL"
+          ],
+          "observedAt": "2026-12-19T20:17:58.047Z",
+          "playerId": "20618",
+          "assistPlayerId": "7498",
+          "eventId": "c7fb1ec51e08cd3cd2af2e80e7f7ce700b4fc97d7f355f30cb01a2d7f4794d59"
+        },
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "15:08",
+          "team": "CLUB D'ESPORTS VENDRELL",
+          "player": "PALAU MIR, MARC",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARJETA AZUL CLUB D'ESPORTS VENDRELL",
+          "details": [
+            "TARJETA AZUL CLUB D'ESPORTS VENDRELL",
+            "PALAU MIR, MARC"
+          ],
+          "observedAt": "2026-12-19T20:17:58.047Z",
+          "cardType": "blue",
+          "playerId": "4568",
+          "eventId": "78f2ba764001b003852d7fe218681b7f39d524c6ae0a3363ff9852f46cdf64d4"
+        },
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "17:23",
+          "team": "CLUB D'ESPORTS VENDRELL",
+          "player": "FERRER SANTACANA, LLUIS",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARJETA AMARILLA CLUB D'ESPORTS VENDRELL",
+          "details": [
+            "TARJETA AMARILLA CLUB D'ESPORTS VENDRELL",
+            "FERRER SANTACANA, LLUIS"
+          ],
+          "observedAt": "2026-12-19T20:17:58.047Z",
+          "cardType": "yellow",
+          "playerId": "4033",
+          "eventId": "3637ff325d58a928d9f149ec70e05a3eacab3dce1668f65ec7647ded13d30c2a"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "17:23",
+          "team": "CLUB D'ESPORTS VENDRELL",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB D'ESPORTS VENDRELL",
+          "details": [
+            "8",
+            "FALTA CLUB D'ESPORTS VENDRELL"
+          ],
+          "observedAt": "2026-12-19T20:17:58.047Z",
+          "eventId": "1be4d31deff432a0dce17a7abeea24fb17f34a3f0104348ea81e862273d4c824"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "18:30",
+          "team": "ÁREA JURÍDICA GLOBAL CP VILANO",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA ÁREA JURÍDICA GLOBAL CP VILANO",
+          "details": [
+            "6",
+            "FALTA ÁREA JURÍDICA GLOBAL CP VILANO"
+          ],
+          "observedAt": "2026-12-19T20:17:58.047Z",
+          "eventId": "64e89d39d600e134a351e3b44f6bbabc429e7f4e423155fcdb4635c558a80041"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "19:51",
+          "team": "ÁREA JURÍDICA GLOBAL CP VILANO",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA ÁREA JURÍDICA GLOBAL CP VILANO",
+          "details": [
+            "5",
+            "FALTA ÁREA JURÍDICA GLOBAL CP VILANO"
+          ],
+          "observedAt": "2026-12-19T20:17:58.047Z",
+          "eventId": "b057b946da5bbd49fe894205aca603b90f786ae0d66ec68d5fba43b31fc5c4b9"
+        },
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "19:51",
+          "team": "ÁREA JURÍDICA GLOBAL CP VILANO",
+          "player": "GUSSINYER COROMINA, ADAM",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARJETA AMARILLA ÁREA JURÍDICA GLOBAL CP VILANO",
+          "details": [
+            "TARJETA AMARILLA ÁREA JURÍDICA GLOBAL CP VILANO",
+            "GUSSINYER COROMINA, ADAM"
+          ],
+          "observedAt": "2026-12-19T20:17:58.047Z",
+          "cardType": "yellow",
+          "playerId": "22343",
+          "eventId": "46abcb45803b476598b66b78f76eba0ede08576b92bf6b78af222af616071082"
+        },
+        {
+          "event": "penalty",
+          "period": "P2",
+          "matchClock": "20:05",
+          "team": "CLUB D'ESPORTS VENDRELL",
+          "player": "FERRER SANTACANA, LLUIS",
+          "score": "",
+          "ordinal": 1,
+          "description": "PENALTI A FAVOR DE CLUB D'ESPORTS VENDRELL",
+          "details": [
+            "PENALTI A FAVOR DE CLUB D'ESPORTS VENDRELL",
+            "FERRER SANTACANA, LLUIS"
+          ],
+          "observedAt": "2026-12-19T20:17:58.047Z",
+          "playerId": "4033",
+          "eventId": "d3dbe040ba0a83e57f8934cd1c9613eff46c386659f8e89c20436498d1a39526"
+        },
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "20:05",
+          "team": "ÁREA JURÍDICA GLOBAL CP VILANO",
+          "player": "NECCHI GARCIA, EMANUEL",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARJETA AMARILLA ÁREA JURÍDICA GLOBAL CP VILANO",
+          "details": [
+            "TARJETA AMARILLA ÁREA JURÍDICA GLOBAL CP VILANO",
+            "NECCHI GARCIA, EMANUEL"
+          ],
+          "observedAt": "2026-12-19T20:17:58.047Z",
+          "cardType": "yellow",
+          "playerId": "7498",
+          "eventId": "1a35bb8e318b3d703fece8286beee81638efcba27527e5cc2059d607d16da11f"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "21:01",
+          "team": "ÁREA JURÍDICA GLOBAL CP VILANO",
+          "player": "NECCHI GARCIA, EMANUEL",
+          "score": "3-3",
+          "ordinal": 1,
+          "description": "GOL ÁREA JURÍDICA GLOBAL CP VILANO",
+          "details": [
+            "3-3",
+            "GOL ÁREA JURÍDICA GLOBAL CP VILANO",
+            "NECCHI GARCIA, EMANUEL"
+          ],
+          "observedAt": "2026-12-19T20:17:58.047Z",
+          "playerId": "7498",
+          "eventId": "eaf408d3b00cccf687a5f8244e98a71e73cd61e90572e28ccc19d8ca11b06e41"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "24:55",
+          "team": "CLUB D'ESPORTS VENDRELL",
+          "player": "PRATS CASES, MAGÍ",
+          "score": "3-2",
+          "ordinal": 1,
+          "description": "GOL CLUB D'ESPORTS VENDRELL",
+          "details": [
+            "3-2",
+            "GOL CLUB D'ESPORTS VENDRELL",
+            "PRATS CASES, MAGÍ",
+            "FERRER MIRO,JORDI"
+          ],
+          "observedAt": "2026-12-19T20:17:58.047Z",
+          "playerId": "27947",
+          "assistPlayerId": "4113",
+          "eventId": "fb3562f6a340c9bbfd9fa36a8ad06edcdac9472bc4121bae7dbfa948ba1dda6c"
+        },
         {
           "event": "goal",
           "period": "P1",
@@ -27792,7 +28256,8 @@
           "eventId": "37374e952e6f3e95c665fd10c006df78b4308a6ad4ce5d2f57a5777f3acd5278"
         }
       ],
-      "livePhase": "halfTime"
+      "livePhase": "halfTime",
+      "finalDetectedAt": "2026-12-19T20:15:46.508Z"
     },
     {
       "fixture": {
@@ -28247,6 +28712,749 @@
         }
       ],
       "finalDetectedAt": "2026-12-19T19:31:08.230Z"
+    },
+    {
+      "fixture": {
+        "iso": "2026-12-19",
+        "time": "19:45",
+        "home": "VICIO PHC SANT CUGAT",
+        "away": "CP CONGRÉS-LA SAGRERA ES MOU",
+        "homeScore": null,
+        "awayScore": null,
+        "matchId": "35419",
+        "status": "",
+        "homeTeamId": "3733",
+        "awayTeamId": "3715",
+        "venue": "RAMBLA DEL CELLER PAV 2",
+        "round": "11",
+        "officialDate": "2026-12-19",
+        "officialTime": "19:45",
+        "dateProvisional": false,
+        "timeProvisional": false,
+        "scheduleConfirmed": true,
+        "leagueId": "3574",
+        "competition": "OK LIGA PLATA NORTE",
+        "homeLogo": "/rfep/images/logos_clubes/cugat.png",
+        "awayLogo": "/rfep/images/logos_clubes/572.png",
+        "scheduleIssue": null,
+        "videoUrl": "https://www.youtube.com/watch?v=4LlsrheJqUc",
+        "internalId": "rfep:2026/2027:3574:0da41e00542740e38e0c8aff589582889526058c63244654fcd4320f61924855"
+      },
+      "leagueId": "3574",
+      "matchId": "35419",
+      "validated": true,
+      "capturedAt": "2026-12-19T20:17:57.983Z",
+      "homeScore": 3,
+      "awayScore": 4,
+      "matchStatus": "FINAL",
+      "startConfirmed": true,
+      "halfTimeConfirmed": true,
+      "secondPartStarted": true,
+      "officialPeriod": 2,
+      "periodObservedAt": "2026-12-19T20:17:57.983Z",
+      "teamFouls": {
+        "home": 7,
+        "away": 13
+      },
+      "teamFoulsObservedAt": "2026-12-19T20:17:57.983Z",
+      "incidents": [
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "00:02",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "LLORENS MANZANO, ORIOL",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARJETA AZUL VICIO PHC SANT CUGAT",
+          "details": [
+            "TARJETA AZUL VICIO PHC SANT CUGAT",
+            "LLORENS MANZANO, ORIOL"
+          ],
+          "observedAt": "2026-12-19T20:17:57.983Z",
+          "cardType": "blue",
+          "playerId": "15928",
+          "eventId": "e8124c77926ca83d88f2c86d470c6ddaf1a22f35dc051ac91fae0464fc5e5667"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "00:46",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA VICIO PHC SANT CUGAT",
+          "details": [
+            "7",
+            "FALTA VICIO PHC SANT CUGAT"
+          ],
+          "observedAt": "2026-12-19T20:17:57.983Z",
+          "eventId": "39b7a6e35295dd4bf4641f48f007dd99f96ecc4831536ad9fe4a30a7afd0d0fa"
+        },
+        {
+          "event": "timeout",
+          "period": "P2",
+          "matchClock": "01:18",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TIEMPO MUERTO VICIO PHC SANT CUGAT",
+          "details": [
+            "TIEMPO MUERTO VICIO PHC SANT CUGAT"
+          ],
+          "observedAt": "2026-12-19T20:17:57.983Z",
+          "eventId": "b648323ba1815bf7e9b598abe8860fa200897c47206021b1324e3a3c0c3d094b"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "01:18",
+          "team": "CP CONGRÉS-LA SAGRERA ES MOU",
+          "player": "MAINER INSA, ÀLEX",
+          "score": "3-4",
+          "ordinal": 1,
+          "description": "GOL CP CONGRÉS-LA SAGRERA ES MOU",
+          "details": [
+            "3-4",
+            "GOL CP CONGRÉS-LA SAGRERA ES MOU",
+            "MAINER INSA, ÀLEX"
+          ],
+          "observedAt": "2026-12-19T20:17:57.983Z",
+          "playerId": "27613",
+          "eventId": "c858baeb9e1db35db9cac3ca059d33768765731b233928978c9752d3b00c5c9d"
+        },
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "03:34",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "GARCES QUERALT, GERARD",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARJETA AMARILLA VICIO PHC SANT CUGAT",
+          "details": [
+            "TARJETA AMARILLA VICIO PHC SANT CUGAT",
+            "GARCES QUERALT, GERARD"
+          ],
+          "observedAt": "2026-12-19T20:17:57.983Z",
+          "cardType": "yellow",
+          "playerId": "25551",
+          "eventId": "d5cf2c23d1561a0ae3063641f016a2ffd2da2b9ee34593f8bc632de213038329"
+        },
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "03:34",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "GARCES QUERALT, GERARD",
+          "score": "",
+          "ordinal": 2,
+          "description": "TARJETA AMARILLA VICIO PHC SANT CUGAT",
+          "details": [
+            "TARJETA AMARILLA VICIO PHC SANT CUGAT",
+            "GARCES QUERALT, GERARD"
+          ],
+          "observedAt": "2026-12-19T20:17:57.983Z",
+          "cardType": "yellow",
+          "playerId": "25551",
+          "eventId": "cb79d181d082736c1e085bd54483ea84aed3cc8efeb0e734614a8773ff73c602"
+        },
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "03:34",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "RODRÍGUEZ GONZÁLEZ, PABLO",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARJETA AZUL VICIO PHC SANT CUGAT",
+          "details": [
+            "TARJETA AZUL VICIO PHC SANT CUGAT",
+            "RODRÍGUEZ GONZÁLEZ, PABLO"
+          ],
+          "observedAt": "2026-12-19T20:17:57.983Z",
+          "cardType": "blue",
+          "playerId": "27424",
+          "eventId": "caa0245c1efb7597a2d41e489da3e8576815681a186c7c957d1d8c7106a00950"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "04:32",
+          "team": "CP CONGRÉS-LA SAGRERA ES MOU",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CP CONGRÉS-LA SAGRERA ES MOU",
+          "details": [
+            "13",
+            "FALTA CP CONGRÉS-LA SAGRERA ES MOU"
+          ],
+          "observedAt": "2026-12-19T20:17:57.983Z",
+          "eventId": "78cdcc11f2b4a818ae364bbd04266237ef9a3b75a54e7f8bd74ef7c35130bc5d"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "05:19",
+          "team": "CP CONGRÉS-LA SAGRERA ES MOU",
+          "player": "MAINER INSA, ÀLEX",
+          "score": "3-3",
+          "ordinal": 1,
+          "description": "GOL CP CONGRÉS-LA SAGRERA ES MOU",
+          "details": [
+            "3-3",
+            "GOL CP CONGRÉS-LA SAGRERA ES MOU",
+            "MAINER INSA, ÀLEX"
+          ],
+          "observedAt": "2026-12-19T20:17:57.983Z",
+          "playerId": "27613",
+          "eventId": "f21640e2b31d347095327bc3f940de02f217c8300936cdc0c403f5755c4076ca"
+        },
+        {
+          "event": "timeout",
+          "period": "P2",
+          "matchClock": "06:29",
+          "team": "CP CONGRÉS-LA SAGRERA ES MOU",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TIEMPO MUERTO CP CONGRÉS-LA SAGRERA ES MOU",
+          "details": [
+            "TIEMPO MUERTO CP CONGRÉS-LA SAGRERA ES MOU"
+          ],
+          "observedAt": "2026-12-19T20:17:57.983Z",
+          "eventId": "36930b37a651ac9c274f77cab518aa456fe1f7ec5fc5c4fb6a219c9f4a813aa9"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "06:29",
+          "team": "CP CONGRÉS-LA SAGRERA ES MOU",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CP CONGRÉS-LA SAGRERA ES MOU",
+          "details": [
+            "12",
+            "FALTA CP CONGRÉS-LA SAGRERA ES MOU"
+          ],
+          "observedAt": "2026-12-19T20:17:57.983Z",
+          "eventId": "6c9b9fa40dca5caed6d0b2ae8d107f9dddfc0502fd0d40b7ac9d9091c589a57a"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "08:58",
+          "team": "CP CONGRÉS-LA SAGRERA ES MOU",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CP CONGRÉS-LA SAGRERA ES MOU",
+          "details": [
+            "11",
+            "FALTA CP CONGRÉS-LA SAGRERA ES MOU"
+          ],
+          "observedAt": "2026-12-19T20:17:57.983Z",
+          "eventId": "369848ca35bf2a89cb27704d18d4730b931bc69adced1482ae34fd21dc36157a"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "11:21",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "ROQUET PARAREDA, PAU",
+          "score": "3-2",
+          "ordinal": 1,
+          "description": "GOL VICIO PHC SANT CUGAT",
+          "details": [
+            "3-2",
+            "GOL VICIO PHC SANT CUGAT",
+            "ROQUET PARAREDA, PAU"
+          ],
+          "observedAt": "2026-12-19T20:17:57.983Z",
+          "playerId": "24916",
+          "eventId": "42607ab70440162f10ecc3741d80789997aea55f3f85da64c572d7cc0ff08ea7"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "11:33",
+          "team": "CP CONGRÉS-LA SAGRERA ES MOU",
+          "player": "MARTINEZ PIÑERO, DAVID",
+          "score": "2-2",
+          "ordinal": 1,
+          "description": "GOL CP CONGRÉS-LA SAGRERA ES MOU",
+          "details": [
+            "2-2",
+            "GOL CP CONGRÉS-LA SAGRERA ES MOU",
+            "MARTINEZ PIÑERO, DAVID"
+          ],
+          "observedAt": "2026-12-19T20:17:57.983Z",
+          "playerId": "4114",
+          "eventId": "77d7053009955e767729287c87c49c2e62060d3e393969731898ae4bb488d782"
+        },
+        {
+          "event": "penalty",
+          "period": "P2",
+          "matchClock": "11:33",
+          "team": "CP CONGRÉS-LA SAGRERA ES MOU",
+          "player": "MARTINEZ PIÑERO, DAVID",
+          "score": "",
+          "ordinal": 1,
+          "description": "PENALTI A FAVOR DE CP CONGRÉS-LA SAGRERA ES MOU",
+          "details": [
+            "PENALTI A FAVOR DE CP CONGRÉS-LA SAGRERA ES MOU",
+            "MARTINEZ PIÑERO, DAVID"
+          ],
+          "observedAt": "2026-12-19T20:17:57.983Z",
+          "playerId": "4114",
+          "eventId": "579e97bfb4e5677c89173bbdf93bec1a4685002dd146c569aafd503c46fb2448"
+        },
+        {
+          "event": "directFoul",
+          "period": "P2",
+          "matchClock": "12:40",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "ROQUET PARAREDA, PAU",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA DIRECTA VICIO PHC SANT CUGAT",
+          "details": [
+            "FALTA DIRECTA VICIO PHC SANT CUGAT",
+            "ROQUET PARAREDA, PAU"
+          ],
+          "observedAt": "2026-12-19T20:17:57.983Z",
+          "playerId": "24916",
+          "eventId": "81db0254c0a7b3090461a794a1367ae455adb86454096dc1b3ba7fa4e3c086fa"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "12:40",
+          "team": "CP CONGRÉS-LA SAGRERA ES MOU",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CP CONGRÉS-LA SAGRERA ES MOU",
+          "details": [
+            "10",
+            "FALTA CP CONGRÉS-LA SAGRERA ES MOU"
+          ],
+          "observedAt": "2026-12-19T20:17:57.983Z",
+          "eventId": "4c40db2ef540123128181955223230a5a61d1c7a7874e169e0e6997a24467e08"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "13:13",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "GARCES QUERALT, GERARD",
+          "score": "2-1",
+          "ordinal": 1,
+          "description": "GOL VICIO PHC SANT CUGAT",
+          "details": [
+            "2-1",
+            "GOL VICIO PHC SANT CUGAT",
+            "GARCES QUERALT, GERARD"
+          ],
+          "observedAt": "2026-12-19T20:17:57.983Z",
+          "playerId": "25551",
+          "eventId": "35126b288f80bbafec2a97d029a70364884b3ebb56dbb559256452a589283b1b"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "13:36",
+          "team": "CP CONGRÉS-LA SAGRERA ES MOU",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CP CONGRÉS-LA SAGRERA ES MOU",
+          "details": [
+            "9",
+            "FALTA CP CONGRÉS-LA SAGRERA ES MOU"
+          ],
+          "observedAt": "2026-12-19T20:17:57.983Z",
+          "eventId": "1b8658f58106fc78dc6eda11cea9365b083db5fa94099dde5c321c833b3c75fc"
+        },
+        {
+          "event": "timeout",
+          "period": "P2",
+          "matchClock": "14:18",
+          "team": "CP CONGRÉS-LA SAGRERA ES MOU",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TIEMPO MUERTO CP CONGRÉS-LA SAGRERA ES MOU",
+          "details": [
+            "TIEMPO MUERTO CP CONGRÉS-LA SAGRERA ES MOU"
+          ],
+          "observedAt": "2026-12-19T20:17:57.983Z",
+          "eventId": "cef386afc704708f5b9c737a99cee4e2f6fc56ebc2d545c03336b13c8ff12c2f"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "14:18",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "RODRÍGUEZ GONZÁLEZ, PABLO",
+          "score": "1-1",
+          "ordinal": 1,
+          "description": "GOL VICIO PHC SANT CUGAT",
+          "details": [
+            "1-1",
+            "GOL VICIO PHC SANT CUGAT",
+            "RODRÍGUEZ GONZÁLEZ, PABLO"
+          ],
+          "observedAt": "2026-12-19T20:17:57.983Z",
+          "playerId": "27424",
+          "eventId": "8cb66f271da13e8969759be0756aa00589f2718b1627d7dc09431dd0e82667ee"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "17:04",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA VICIO PHC SANT CUGAT",
+          "details": [
+            "6",
+            "FALTA VICIO PHC SANT CUGAT"
+          ],
+          "observedAt": "2026-12-19T20:17:57.983Z",
+          "eventId": "8c53d223575890f03d6cb7f04d6e39f78ade149cab3c92847641bd93c4daf9d6"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "00:15",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA VICIO PHC SANT CUGAT",
+          "details": [
+            "5",
+            "FALTA VICIO PHC SANT CUGAT"
+          ],
+          "observedAt": "2026-12-19T20:17:57.983Z",
+          "eventId": "15fe69b916fcb8cb0c05e2589388fcafd4e54ce8a8d6238b47f4a7e6d0bcafe8"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "02:32",
+          "team": "CP CONGRÉS-LA SAGRERA ES MOU",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TIEMPO MUERTO CP CONGRÉS-LA SAGRERA ES MOU",
+          "details": [
+            "TIEMPO MUERTO CP CONGRÉS-LA SAGRERA ES MOU"
+          ],
+          "observedAt": "2026-12-19T20:17:57.983Z",
+          "eventId": "46734ad0e3f46d32e306b8f17111127f815ac162ac5018c73dd44747f7ef966c"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "02:32",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA VICIO PHC SANT CUGAT",
+          "details": [
+            "4",
+            "FALTA VICIO PHC SANT CUGAT"
+          ],
+          "observedAt": "2026-12-19T20:17:57.983Z",
+          "eventId": "a223eaeaaf146ed59eb9a53042b2593230aa0558934846b8fc4bb892f4544b4e"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "03:04",
+          "team": "CP CONGRÉS-LA SAGRERA ES MOU",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CP CONGRÉS-LA SAGRERA ES MOU",
+          "details": [
+            "8",
+            "FALTA CP CONGRÉS-LA SAGRERA ES MOU"
+          ],
+          "observedAt": "2026-12-19T20:17:57.983Z",
+          "eventId": "8dcf72ab740d79981fefe76f87da18fa9287bf39d07ad89a40e2e900784c64c6"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "05:07",
+          "team": "CP CONGRÉS-LA SAGRERA ES MOU",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CP CONGRÉS-LA SAGRERA ES MOU",
+          "details": [
+            "7",
+            "FALTA CP CONGRÉS-LA SAGRERA ES MOU"
+          ],
+          "observedAt": "2026-12-19T20:17:57.983Z",
+          "eventId": "208f9c0380b63b4c2fafa1eb326c6994dfd2e4305451b64d5d30029add085735"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "06:29",
+          "team": "CP CONGRÉS-LA SAGRERA ES MOU",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TIEMPO MUERTO CP CONGRÉS-LA SAGRERA ES MOU",
+          "details": [
+            "TIEMPO MUERTO CP CONGRÉS-LA SAGRERA ES MOU"
+          ],
+          "observedAt": "2026-12-19T20:17:57.983Z",
+          "eventId": "c9cd7d2294436430185841dd374330188e16e3d6a840fb7127c347303f77a9cb"
+        },
+        {
+          "event": "card",
+          "period": "P1",
+          "matchClock": "06:29",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "RODRÍGUEZ GONZÁLEZ, PABLO",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARJETA AZUL VICIO PHC SANT CUGAT",
+          "details": [
+            "TARJETA AZUL VICIO PHC SANT CUGAT",
+            "RODRÍGUEZ GONZÁLEZ, PABLO"
+          ],
+          "observedAt": "2026-12-19T20:17:57.983Z",
+          "cardType": "blue",
+          "playerId": "27424",
+          "eventId": "dcb02158421b20bf14dc4d716a2f54438a600c237106a8a4593c4f2a1cb43ba6"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "08:12",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TIEMPO MUERTO VICIO PHC SANT CUGAT",
+          "details": [
+            "TIEMPO MUERTO VICIO PHC SANT CUGAT"
+          ],
+          "observedAt": "2026-12-19T20:17:57.983Z",
+          "eventId": "fd8111b4b6bf3dc8ef9c75cb6ee51ab9075f1660a92affd20ff8716ab9f2edd9"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "08:12",
+          "team": "CP CONGRÉS-LA SAGRERA ES MOU",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CP CONGRÉS-LA SAGRERA ES MOU",
+          "details": [
+            "6",
+            "FALTA CP CONGRÉS-LA SAGRERA ES MOU"
+          ],
+          "observedAt": "2026-12-19T20:17:57.983Z",
+          "eventId": "f983165960ad4a0f3434b9cb57f6de457e00095e0f8893e88446d1f09226d891"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "08:35",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA VICIO PHC SANT CUGAT",
+          "details": [
+            "3",
+            "FALTA VICIO PHC SANT CUGAT"
+          ],
+          "observedAt": "2026-12-19T20:17:57.983Z",
+          "eventId": "b06940beaad0129bc1f3a6ccb9dc7ab355332c171248521c74dd21d5de8133c2"
+        },
+        {
+          "event": "card",
+          "period": "P1",
+          "matchClock": "09:18",
+          "team": "CP CONGRÉS-LA SAGRERA ES MOU",
+          "player": "OLIVERAS NADAL, MAX",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARJETA AMARILLA CP CONGRÉS-LA SAGRERA ES MOU",
+          "details": [
+            "TARJETA AMARILLA CP CONGRÉS-LA SAGRERA ES MOU",
+            "OLIVERAS NADAL, MAX"
+          ],
+          "observedAt": "2026-12-19T20:17:57.983Z",
+          "cardType": "yellow",
+          "playerId": "24046",
+          "eventId": "70b54eb0a5ab3fa5c1e214051d736798d721d1767cf2500bf21bb729c785e6db"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "09:18",
+          "team": "CP CONGRÉS-LA SAGRERA ES MOU",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CP CONGRÉS-LA SAGRERA ES MOU",
+          "details": [
+            "5",
+            "FALTA CP CONGRÉS-LA SAGRERA ES MOU"
+          ],
+          "observedAt": "2026-12-19T20:17:57.983Z",
+          "eventId": "38c5fdf4319217b2c00fb55b146f4c67d0731e8eb3a8b5f7f8faa7cbd06b4f19"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "12:11",
+          "team": "CP CONGRÉS-LA SAGRERA ES MOU",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CP CONGRÉS-LA SAGRERA ES MOU",
+          "details": [
+            "4",
+            "FALTA CP CONGRÉS-LA SAGRERA ES MOU"
+          ],
+          "observedAt": "2026-12-19T20:17:57.983Z",
+          "eventId": "e93257b7edbf89da60ac0b7b1f1d6d2bf264e875cc122d6cbce047342e899138"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "12:38",
+          "team": "CP CONGRÉS-LA SAGRERA ES MOU",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CP CONGRÉS-LA SAGRERA ES MOU",
+          "details": [
+            "3",
+            "FALTA CP CONGRÉS-LA SAGRERA ES MOU"
+          ],
+          "observedAt": "2026-12-19T20:17:57.983Z",
+          "eventId": "86795a540f98bd4d3611b23825b2253fff19ac9469caa5b75602502bc9679508"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "13:18",
+          "team": "CP CONGRÉS-LA SAGRERA ES MOU",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CP CONGRÉS-LA SAGRERA ES MOU",
+          "details": [
+            "2",
+            "FALTA CP CONGRÉS-LA SAGRERA ES MOU"
+          ],
+          "observedAt": "2026-12-19T20:17:57.983Z",
+          "eventId": "b806e1f0219dbd75833fd7f14a29cbe96e9b57a8fde516973c8414aad936ff29"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "14:14",
+          "team": "CP CONGRÉS-LA SAGRERA ES MOU",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CP CONGRÉS-LA SAGRERA ES MOU",
+          "details": [
+            "1",
+            "FALTA CP CONGRÉS-LA SAGRERA ES MOU"
+          ],
+          "observedAt": "2026-12-19T20:17:57.983Z",
+          "eventId": "2ef19b9872227760bd9ef8e3f3d3dce02d2c5ee6cbf2ee7c3408f0683efd8f30"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "15:13",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TIEMPO MUERTO VICIO PHC SANT CUGAT",
+          "details": [
+            "TIEMPO MUERTO VICIO PHC SANT CUGAT"
+          ],
+          "observedAt": "2026-12-19T20:17:57.983Z",
+          "eventId": "84b45b5153e2aa9dc024e2e259231e5422940442b78bbf9c1f9ef4a9ab838230"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "15:13",
+          "team": "CP CONGRÉS-LA SAGRERA ES MOU",
+          "player": "PONS BARNOLA, JOFRE",
+          "score": "0-1",
+          "ordinal": 1,
+          "description": "GOL CP CONGRÉS-LA SAGRERA ES MOU",
+          "details": [
+            "0-1",
+            "GOL CP CONGRÉS-LA SAGRERA ES MOU",
+            "PONS BARNOLA, JOFRE",
+            "MUÑOZ ARMENGOU,GUILLEM"
+          ],
+          "observedAt": "2026-12-19T20:17:57.983Z",
+          "playerId": "20219",
+          "assistPlayerId": "25880",
+          "eventId": "9224cd99ad0ee9bdbbcc9de9718575a6c32e6d587245fb2602c7e7abf38492b6"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "17:51",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA VICIO PHC SANT CUGAT",
+          "details": [
+            "2",
+            "FALTA VICIO PHC SANT CUGAT"
+          ],
+          "observedAt": "2026-12-19T20:17:57.983Z",
+          "eventId": "3ac538dc36b549e69dae2f6f2c5917779bec83a8d714231c1c17b4d9e712de62"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "20:21",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA VICIO PHC SANT CUGAT",
+          "details": [
+            "1",
+            "FALTA VICIO PHC SANT CUGAT"
+          ],
+          "observedAt": "2026-12-19T20:17:57.983Z",
+          "eventId": "31cad32d6a27383d4cd15ec150f8aed78a56e9c07f3f80a339a468077694bdcd"
+        }
+      ],
+      "finalDetectedAt": "2026-12-19T20:15:46.508Z"
     }
   ]
 }
