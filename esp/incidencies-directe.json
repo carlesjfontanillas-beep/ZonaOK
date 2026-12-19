@@ -1,6 +1,6 @@
 {
   "source": "RFEP",
-  "capturedAt": "2026-12-19T17:47:56.099Z",
+  "capturedAt": "2026-12-19T18:04:01.172Z",
   "rows": [
     {
       "leagueId": "3569",
@@ -23861,7 +23861,7 @@
       "leagueId": "3569",
       "matchId": "34675",
       "validated": true,
-      "capturedAt": "2026-12-19T17:47:56.099Z",
+      "capturedAt": "2026-12-19T18:04:01.172Z",
       "homeScore": 0,
       "awayScore": 0,
       "matchStatus": "EN JOC",
@@ -23869,13 +23869,79 @@
       "halfTimeConfirmed": true,
       "secondPartStarted": true,
       "officialPeriod": 2,
-      "periodObservedAt": "2026-12-19T17:47:56.099Z",
+      "periodObservedAt": "2026-12-19T18:04:01.172Z",
       "teamFouls": {
-        "home": 11,
+        "home": 12,
         "away": 10
       },
-      "teamFoulsObservedAt": "2026-12-19T17:47:56.099Z",
+      "teamFoulsObservedAt": "2026-12-19T18:04:01.172Z",
       "incidents": [
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "01:24",
+          "team": "CH MATARÓ",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARJETA AMARILLA CH MATARÓ",
+          "details": [
+            "TARJETA AMARILLA CH MATARÓ",
+            "E1 MUÑOZ PADROS, CLIMENT"
+          ],
+          "observedAt": "2026-12-19T18:04:01.172Z",
+          "cardType": "yellow",
+          "eventId": "57cf872c6defabf8fc4def9597549ca1af2d292be90f2a345ad1e30269224a5a"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "03:59",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA VICIO PHC SANT CUGAT",
+          "details": [
+            "12",
+            "FALTA VICIO PHC SANT CUGAT"
+          ],
+          "observedAt": "2026-12-19T18:04:01.172Z",
+          "eventId": "cba363f9b792a0ce8aa68114cafe23eeae1151ee94c2916a57209bb09303aeb3"
+        },
+        {
+          "event": "timeout",
+          "period": "P2",
+          "matchClock": "07:41",
+          "team": "CH MATARÓ",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TIEMPO MUERTO",
+          "details": [
+            "TIEMPO MUERTO",
+            "CH MATARÓ"
+          ],
+          "observedAt": "2026-12-19T18:04:01.172Z",
+          "eventId": "95bbcf6e7b563577ad9e3f1546c314d71d92a7bbe2c0a66d5ee830287b449da3"
+        },
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "07:41",
+          "team": "CH MATARÓ",
+          "player": "#31 PONT ROVIRA, JOANA",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARJETA AMARILLA CH MATARÓ",
+          "details": [
+            "TARJETA AMARILLA CH MATARÓ",
+            "#31 PONT ROVIRA, JOANA"
+          ],
+          "observedAt": "2026-12-19T18:04:01.172Z",
+          "cardType": "yellow",
+          "eventId": "ec6d0175b4e17d27e00b4583c5d71c833af071ba588b1628bbad959f177e916d"
+        },
         {
           "event": "directFoul",
           "period": "P2",
