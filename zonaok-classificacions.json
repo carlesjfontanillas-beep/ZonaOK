@@ -26015,11 +26015,34 @@
       "competition": "BCN BENJAMÍ PLATA",
       "leagueId": "4811",
       "url": "https://www.hoqueipatins.fecapa.cat/?liga=4811&vista=clasificaciones",
-      "capturedAt": "2026-12-13T19:54:07.605336+00:00",
-      "standingsAt": "2026-12-13T19:54:07.605336+00:00",
+      "capturedAt": "2026-12-19T11:01:56.990Z",
+      "standingsAt": "2026-12-19T11:01:56.990Z",
       "standings": [
         {
           "pos": "1",
+          "team": "FENIE ENERGIA CERDANYOLA CCH B",
+          "teamId": "11963",
+          "teamLogo": "/fecapa/images/logos_clubes/244.png",
+          "played": "10",
+          "points": "28",
+          "gf": "75",
+          "ga": "18",
+          "difference": "57",
+          "stats": {
+            "PTS": "28",
+            "PJ": "10",
+            "PG": "9",
+            "PE": "1",
+            "PP": "0",
+            "GF": "75",
+            "GC": "18",
+            "DIF": "57"
+          },
+          "shortTeam": "CCHB",
+          "shortTeamSource": "FECAPA-classificacions-vertical"
+        },
+        {
+          "pos": "2",
           "team": "CP CONGRES C",
           "teamId": "12032",
           "teamLogo": "/fecapa/images/logos_clubes/246_1.png",
@@ -26039,29 +26062,6 @@
             "DIF": "53"
           },
           "shortTeam": "PCCC",
-          "shortTeamSource": "FECAPA-classificacions-vertical"
-        },
-        {
-          "pos": "2",
-          "team": "FENIE ENERGIA CERDANYOLA CCH B",
-          "teamId": "11963",
-          "teamLogo": "/fecapa/images/logos_clubes/244.png",
-          "played": "9",
-          "points": "25",
-          "gf": "63",
-          "ga": "18",
-          "difference": "45",
-          "stats": {
-            "PTS": "25",
-            "PJ": "9",
-            "PG": "8",
-            "PE": "1",
-            "PP": "0",
-            "GF": "63",
-            "GC": "18",
-            "DIF": "45"
-          },
-          "shortTeam": "CCHB",
           "shortTeamSource": "FECAPA-classificacions-vertical"
         },
         {
@@ -26299,20 +26299,20 @@
           "team": "SANT JOSEP DE BADALONA",
           "teamId": "11385",
           "teamLogo": "/fecapa/images/logos_clubes/286_1.png",
-          "played": "10",
+          "played": "11",
           "points": "1",
           "gf": "13",
-          "ga": "76",
-          "difference": "-63",
+          "ga": "88",
+          "difference": "-75",
           "stats": {
             "PTS": "1",
-            "PJ": "10",
+            "PJ": "11",
             "PG": "0",
             "PE": "1",
-            "PP": "9",
+            "PP": "10",
             "GF": "13",
-            "GC": "76",
-            "DIF": "-63"
+            "GC": "88",
+            "DIF": "-75"
           },
           "shortTeam": "SJB",
           "shortTeamSource": "FECAPA-classificacions-vertical"
