@@ -1,6 +1,6 @@
 {
   "source": "RFEP",
-  "capturedAt": "2026-12-19T15:31:46Z",
+  "capturedAt": "2026-12-19T15:45:56Z",
   "rows": [
     {
       "leagueId": "3569",
@@ -23466,8 +23466,58 @@
         "videoUrl": "https://www.okliga.tv/player/2441",
         "internalId": "rfep:2026/2027:3569:dd8256813746433d5b3a6ebb5cb1c3898be2ba83f6ad6d8a3618d4f598e6a428"
       },
-      "capturedAt": "2026-12-19T15:31:46Z",
+      "capturedAt": "2026-12-19T15:45:56Z",
       "incidents": [
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "02:45",
+          "team": "FENIE ENERGIA CERDANYOLA CCH",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TIEMPO MUERTO",
+          "details": [
+            "TIEMPO MUERTO",
+            "FENIE ENERGIA CERDANYOLA CCH"
+          ],
+          "observedAt": "2026-12-19T15:45:56Z",
+          "eventId": "331fa9be38b42d4f89e1fae8405171eed39908ffbc2c4872aafeb7b78be8f112"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "04:42",
+          "team": "MARINEDA HOCKEY",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA MARINEDA HOCKEY",
+          "details": [
+            "5",
+            "FALTA MARINEDA HOCKEY"
+          ],
+          "observedAt": "2026-12-19T15:45:56Z",
+          "eventId": "8cf29298fdc21230294250ccbfac6cebec38aa9ce3de58a5c710e768698b4d57"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "04:54",
+          "team": "FENIE ENERGIA CERDANYOLA CCH",
+          "player": "#3 PASTOR LAPIEZA, LAURA",
+          "score": "0-2",
+          "ordinal": 1,
+          "description": "GOL FENIE ENERGIA CERDANYOLA CCH",
+          "details": [
+            "0 - 2",
+            "GOL FENIE ENERGIA CERDANYOLA CCH",
+            "#3 PASTOR LAPIEZA, LAURA",
+            "Ast: #44 ALMIRALL ROCA,NINA"
+          ],
+          "observedAt": "2026-12-19T15:45:56Z",
+          "eventId": "c78eecc7907b78adc0744a08bde5a4ccc215e18f634f6b5c8437ffe1dd0380b4"
+        },
         {
           "event": "foul",
           "period": "P1",
@@ -23616,17 +23666,18 @@
         }
       ],
       "homeScore": 0,
-      "awayScore": 1,
+      "awayScore": 2,
       "teamFouls": {
-        "home": 4,
+        "home": 5,
         "away": 1
       },
-      "teamFoulsObservedAt": "2026-12-19T15:31:46Z",
+      "teamFoulsObservedAt": "2026-12-19T15:45:56Z",
       "matchStatus": "EN JOC",
       "startConfirmed": true,
       "startDetectedAt": "2026-12-19T15:31:46Z",
       "officialPeriod": 1,
-      "periodObservedAt": "2026-12-19T15:31:46Z"
+      "periodObservedAt": "2026-12-19T15:31:46Z",
+      "halfTimeConfirmed": true
     }
   ]
 }

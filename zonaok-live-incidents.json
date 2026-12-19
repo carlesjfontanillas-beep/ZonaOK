@@ -20022,8 +20022,40 @@
         "matchId": "146665",
         "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4775&vista=calendar&partido=146665"
       },
-      "observedAt": "2026-12-19T15:39:04.383Z",
+      "observedAt": "2026-12-19T15:46:42.765Z",
       "incidents": [
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "00:14",
+          "team": "CLUB PATI TORRELLES",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB PATI TORRELLES",
+          "details": [
+            "4",
+            "FALTA CLUB PATI TORRELLES"
+          ],
+          "eventId": "2a264af6705d33dab04910603be1c39e5db684352c56799ff824834cb48ae0e0",
+          "observedAt": "2026-12-19T15:46:42.765Z"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "01:57",
+          "team": "CH CALDES RECAM LÀSER",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CH CALDES RECAM LÀSER",
+          "details": [
+            "6",
+            "FALTA CH CALDES RECAM LÀSER"
+          ],
+          "eventId": "5ff9647ca594bce941ea40c136d9f52beea818c945b520a62e2913c6417198be",
+          "observedAt": "2026-12-19T15:46:42.765Z"
+        },
         {
           "event": "timeout",
           "period": "P1",
@@ -20271,15 +20303,16 @@
       ],
       "matchStatus": "LIVE",
       "teamFouls": {
-        "home": 5,
-        "away": 3
+        "home": 6,
+        "away": 4
       },
-      "teamFoulsObservedAt": "2026-12-19T15:39:04.383Z",
+      "teamFoulsObservedAt": "2026-12-19T15:46:42.765Z",
       "homeScore": 2,
       "awayScore": 0,
       "officialPeriod": 1,
       "periodObservedAt": "2026-12-19T15:39:04.383Z",
-      "startConfirmed": true
+      "startConfirmed": true,
+      "halfTimeConfirmed": true
     }
   }
 }
