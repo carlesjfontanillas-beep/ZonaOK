@@ -167,7 +167,7 @@ async function activeFixtures(packet, now) {
 }
 var memo = null;
 async function automaticFixtures(env, now = Date.now()) {
-  if (env.COMMUNITY_HC_AUTO !== "yes" || env.REAL_WRITES_ENABLED !== "yes") return [];
+  if (env.COMMUNITY_ELIGIBLE_HC_WRITES !== "yes") return [];
   if (!memo || now - memo.at >= 15e3) {
     const at = now;
     let promise;
