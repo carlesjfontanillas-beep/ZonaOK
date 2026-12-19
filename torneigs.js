@@ -159,21 +159,67 @@ if(typeof document!=='undefined')(()=>{
  }
  function groupTeams(c,key,container){
   const outer=elt('div',null,'zok-t-team-group'),tag=elt('h4','Grup '+key),chips=elt('div',null,'zok-t-team-chips');
-  const l=elt('label','Equip'),input=elt('input');input.type='search';input.maxLength=120;input.placeholder='Cerca o escriu un equip…';
-  const suggestions=elt('datalist');suggestions.id='eq-'+c.id+'-'+key;input.setAttribute('list',suggestions.id);
+  const picker=elt('div',null,'zok-t-team-picker'),l=elt('label','Equip'),input=elt('input'),options=elt('div',null,'zok-t-team-options');
+  input.id='team-'+c.id+'-'+key;l.htmlFor=input.id;
+  options.id=input.id+'-opcions';options.hidden=true;options.setAttribute('role','listbox');options.setAttribute('aria-label','Equips del grup '+key);
+  input.type='search';input.maxLength=120;input.placeholder='Cerca i selecciona un equip…';
+  input.autocomplete='off';input.autocapitalize='none';input.spellcheck=false;input.enterKeyHint='search';
+  input.setAttribute('role','combobox');input.setAttribute('aria-autocomplete','list');
+  input.setAttribute('aria-expanded','false');input.setAttribute('aria-controls',options.id);
   const add=elt('button','Afegeix');add.type='button';
-  input.addEventListener('focus',async()=>{
-   agendaTeams??=pull('zonaok-agenda-setmanes.json').then(x=>x.matches||[]).catch(()=>[]);
-   const rows=await agendaTeams, names=new Set();
-   for(const m of rows)if(includes(m.competition||m.category||'',c.label))for(const t of [m.home,m.away])if(typeof t==='string'&&t.trim())names.add(t);
-   suggestions.replaceChildren();
-   for(const s of [...names].sort((a,b)=>a.localeCompare(b,'ca')).slice(0,350)){const o=elt('option');o.value=s;suggestions.append(o)}
+  let active=-1, suggestions=[], epoch=0;
+  const close=()=>{epoch++;active=-1;options.hidden=true;input.setAttribute('aria-expanded','false');input.removeAttribute('aria-activedescendant')};
+  const duplicate=value=>[...c.groups.A,...c.groups.B].some(x=>same(x,value));
+  function put(value){
+   value=value.trim();
+   if(!value||value.startsWith('@')||duplicate(value)||c.groups[key].length>=16)return;
+   c.groups[key].push(value);input.value='';close();renderChips();preview();
+  }
+  function mark(i){
+   if(!suggestions.length)return;
+   active=(i+suggestions.length)%suggestions.length;
+   [...options.querySelectorAll('[role=option]')].forEach((el,k)=>el.setAttribute('aria-selected',String(k===active)));
+   const n=options.children[active];if(n){input.setAttribute('aria-activedescendant',n.id);n.scrollIntoView({block:'nearest'});}
+  }
+  function renderChoices(values,message=''){
+   suggestions=values;active=-1;input.removeAttribute('aria-activedescendant');options.replaceChildren();
+   for(const [i,t] of values.entries()){
+    const btn=elt('button',t,'zok-t-option');btn.type='button';btn.tabIndex=-1;btn.id=options.id+'-'+i;btn.setAttribute('role','option');btn.setAttribute('aria-selected','false');
+    btn.onmousedown=e=>e.preventDefault();btn.onclick=()=>put(t);options.append(btn)
+   }
+   if(!values.length&&message){const info=elt('div',message,'zok-t-empty');info.setAttribute('role','status');options.append(info);}
+   options.hidden=!options.childElementCount;input.setAttribute('aria-expanded',String(!options.hidden));
+  }
+  async function search(){
+   const q=input.value.trim(),id=++epoch;
+   if(canon(q).length<2){close();return}
+   renderChoices([],'Cercant equips…');
+   agendaTeams??=pull('zonaok-agenda-setmanes.json').then(x=>x.matches?.length?x.matches:Promise.reject()).catch(()=>pull('zonaok-tots-partits.json').then(x=>x.matches||[])).catch(()=>[]);
+   const rows=await agendaTeams;
+   if(id!==epoch||input.value.trim()!==q||document.activeElement!==input)return;
+   const byName=new Map(), term=canon(c.label);
+   for(const m of rows){
+    if(!(' '+canon(m.competition||m.category||'')+' ').includes(' '+term+' '))continue;
+    for(const k of ['home','away']){
+     const t=m[k],club=m[k+'ClubName']||m[k+'Club']||'';
+     if(typeof t==='string'&&t.trim()&&includes(t+' '+(typeof club==='string'?club:''),q)&&!duplicate(t))byName.set(canon(t),t);
+    }
+   }
+   const qn=canon(q), ranks=t=>canon(t)===qn?0:canon(t).startsWith(qn)?1:2;
+   const values=[...byName.values()].sort((a,b)=>ranks(a)-ranks(b)||a.localeCompare(b,'ca',{numeric:true})).slice(0,12);
+   renderChoices(values,'Cap coincidència. Prem Afegeix si és un equip nou.');
+  }
+  input.addEventListener('focus',search);input.addEventListener('input',search);
+  input.addEventListener('keydown',e=>{
+   if(e.key==='Escape'){e.preventDefault();close();return}
+   if((e.key==='ArrowDown'||e.key==='ArrowUp')&&suggestions.length&&!options.hidden){e.preventDefault();mark(active<0?(e.key==='ArrowDown'?0:suggestions.length-1):active+(e.key==='ArrowDown'?1:-1));return}
+   if(e.key==='Enter'||e.key==='Tab'&&active>=0){
+    if(e.key==='Enter')e.preventDefault();
+    const found=active>=0?suggestions[active]:suggestions.find(t=>same(t,input.value));
+    if(found)put(found);
+   }
   });
-  const put=()=>{
-   const value=input.value.trim();
-   if(!value||value.startsWith('@')||[...c.groups.A,...c.groups.B].some(x=>same(x,value))||c.groups[key].length>=16)return;
-   c.groups[key].push(value);input.value='';renderChips();preview();input.focus();
-  };
+  picker.addEventListener('focusout',e=>{if(!picker.contains(e.relatedTarget))setTimeout(()=>{if(!picker.contains(document.activeElement))close()},80)});
   function renderChips(){
    chips.replaceChildren();
    for(const name of c.groups[key]){
@@ -182,8 +228,8 @@ if(typeof document!=='undefined')(()=>{
     chips.append(b);
    }
   }
-  add.onclick=put; input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();put()}};
-  l.append(input);outer.append(tag,chips,l,add,suggestions);container.append(outer);renderChips();
+  add.onclick=()=>put(suggestions.find(t=>same(t,input.value))||input.value);
+  picker.append(l,input,options);outer.append(tag,chips,picker,add);container.append(outer);renderChips();
  }
  async function publicView(){
   if(selected){
@@ -301,4 +347,5 @@ if(typeof document!=='undefined')(()=>{
  if(location.hash==='#nou')$('new').onclick();
  void loadRegistry();void publicView();setInterval(()=>{if(!document.hidden){void loadRegistry();void publicView()}},60000);
 })();
+
 

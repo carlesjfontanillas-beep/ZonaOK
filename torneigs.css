@@ -9,3 +9,10 @@
 @media(max-width:480px){.zok-tournaments .box,.zok-tournaments .category{padding:8px}.zok-tournaments .editrow label{flex-basis:43%}.zok-tournaments .bar>label,.zok-t-venue{flex-basis:100%}.zok-tournaments .zok-t-fixture,.zok-tournaments .zok-t-fixture .detail{gap:4px;flex-basis:100%}.zok-t-choices label{font-size:.75rem}}
 .zok-t-group-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.zok-t-team-group{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:7px;background:#102e47;padding:7px;border-radius:10px;border:1px solid #6c94b57a}.zok-t-team-group h4,.zok-t-team-chips{grid-column:1/-1;margin:0}.zok-t-team-chips{display:flex;flex-wrap:wrap;gap:4px}.zok-tournaments .zok-t-team-chips button{font-size:.72rem!important;min-height:28px!important;padding:4px 6px!important}.zok-t-empty{font-size:.84rem;color:#c0d8ed;padding:7px}
 @media(max-width:540px){.zok-t-group-grid{grid-template-columns:1fr}}
+
+.zok-t-team-picker{position:relative;min-width:0}
+.zok-t-team-options{position:absolute;inset:auto 0 auto;z-index:5;max-height:min(38vh,240px);overflow:auto;overscroll-behavior:contain;margin-top:3px;background:#112c45;border:1px solid #6c94b5;border-radius:10px;box-shadow:0 10px 24px #0007}
+.zok-tournaments .zok-t-team-options .zok-t-option{display:block;width:100%;min-height:40px;padding:8px 10px;border:0;border-bottom:1px solid #49698580;background:transparent;color:#e5f4ff;text-align:left;overflow-wrap:anywhere;line-height:1.2}
+.zok-tournaments .zok-t-team-options .zok-t-option:hover,.zok-tournaments .zok-t-team-options [aria-selected=true]{background:#244f6e;color:#ffe1a0}
+.zok-tournaments input:not([type=checkbox]),.zok-tournaments select{font-size:16px}
+.zok-tournaments .zok-t-team-picker input{min-width:0}
