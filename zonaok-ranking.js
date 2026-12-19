@@ -774,6 +774,7 @@ function filterTeamForecast(panel,result){
  if(!panel.querySelector('.zok-phase-box'))panel.append(el('div','zok-pref-note','No hi ha cap destinació de fase identificada per a aquest equip amb les dades actuals.'));
 }
 let rankingTeamPickerId=0;
+const matchSimulatorSelections=new Map();
 function makeMatchSimulator(result,data){
  const key=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]+/g,' ').trim();
  const box=el('section','zok-match-sim'),form=el('form','zok-match-sim-form'),fields=el('div','zok-match-sim-fields'),output=el('div','zok-match-sim-output');
@@ -785,6 +786,9 @@ function makeMatchSimulator(result,data){
   for(const [value,name] of items){const option=el('option','',name);option.value=value;control.append(option);}
   fields.append(wrap);return control;
  };
+ const choiceId=r=>r?key(r.team)+'|'+key(r.group):'';
+ const scope=key(result.competition)+'|'+choices.map(choiceId).join(';');
+ const saved=matchSimulatorSelections.get(scope);
  let nextTeamPickerId=0;
  const teamPicker=(label,initial=-1)=>{
   const wrap=el('div','zok-match-sim-field'),title=el('label','',label),input=el('input'),list=el('ul','zok-match-picker-list'),hint=el('small','zok-match-picker-empty','Cap equip trobat.');
@@ -793,7 +797,7 @@ function makeMatchSimulator(result,data){
   input.type='text';input.placeholder='Escriu el nom…';input.autocomplete='off';input.spellcheck=false;
   input.setAttribute('role','combobox');input.setAttribute('aria-autocomplete','list');input.setAttribute('aria-expanded','false');input.setAttribute('aria-controls',list.id);list.setAttribute('role','listbox');list.setAttribute('aria-label',label);
   const labelFor=r=>r.team+' · '+r.group;
-  let selected=initial,active=-1,shown=[],buttons=[];
+  let selected=initial,active=-1,shown=[],buttons=[],touch=null;
   if(selected>=0)input.value=labelFor(choices[selected]);
   const close=()=>{list.hidden=true;hint.hidden=true;input.setAttribute('aria-expanded','false');input.removeAttribute('aria-activedescendant');active=-1};
   const move=i=>{
@@ -807,8 +811,20 @@ function makeMatchSimulator(result,data){
    buttons=shown.map(([r,i])=>{
     const row=el('li','zok-match-picker-option');row.id=id+'-option-'+i;row.setAttribute('role','option');row.setAttribute('aria-selected','false');
     row.append(el('span','',r.team),el('small','',r.group));
-    row.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')e.preventDefault();});
-    row.addEventListener('click',()=>accept(i));return row;
+    row.addEventListener('pointerdown',e=>{
+     if(e.button!==0||e.isPrimary===false)return;
+     // Keep the text field focused until the option is committed. A pan
+     // still belongs to the scrollable list and cancels this pointer.
+     e.preventDefault();
+     if(e.pointerType!=='mouse')touch={id:e.pointerId,x:e.clientX,y:e.clientY};
+    });
+    row.addEventListener('pointercancel',()=>{touch=null;});
+    row.addEventListener('pointerup',e=>{
+     const tap=touch;touch=null;
+     if(!tap||tap.id!==e.pointerId||Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>10)return;
+     accept(i);input.blur();
+    });
+    row.addEventListener('click',()=>{if(selected!==i||!list.hidden)accept(i);input.blur();});return row;
    });
    list.replaceChildren(...buttons);list.hidden=!buttons.length;hint.hidden=!!buttons.length;input.setAttribute('aria-expanded',String(!!buttons.length));list.scrollTop=0;
   };
@@ -826,11 +842,13 @@ function makeMatchSimulator(result,data){
    if(e.key==='Enter'&&!list.hidden&&(active>=0||(selected<0&&shown.length===1))){e.preventDefault();accept(shown[active<0?0:active][1]);}
   });
   // Keep the choices interactive on touch: leaving the input for an option must not hide it before its click.
-  wrap.addEventListener('focusout',e=>{if(e.relatedTarget&&!wrap.contains(e.relatedTarget))close();});
-  const control={input,close,get value(){return selected>=0?choices[selected]:null;}};
+  wrap.addEventListener('focusout',e=>{if(!touch&&e.relatedTarget&&!wrap.contains(e.relatedTarget))close();});
+  const control={input,close,get value(){if(selected>=0)return choices[selected];const q=key(input.value);if(!q)return null;const exact=choices.filter(r=>key(r.team)===q||key(labelFor(r))===q);return exact.length===1?exact[0]:null;}};
   wrap.append(title,input,list,hint);fields.append(wrap);return control;
  };
- const favorite=choices.findIndex(r=>r.favorite),home=teamPicker('Primer equip',favorite),away=teamPicker('Segon equip'),venue=select('Pista',[['home','Casa del primer equip'],['neutral','Pista neutral']]);
+ const favorite=choices.findIndex(r=>r.favorite),find=id=>choices.findIndex(r=>choiceId(r)===id),home=teamPicker('Primer equip',saved?find(saved.home):favorite),away=teamPicker('Segon equip',find(saved?.away)),venue=select('Pista',[['home','Casa del primer equip'],['neutral','Pista neutral']]);
+ if(saved?.venue==='neutral')venue.value='neutral';
+ const remember=()=>matchSimulatorSelections.set(scope,{home:choiceId(home.value),away:choiceId(away.value),venue:venue.value});
  form.addEventListener('pointerdown',e=>{if(!e.target.closest('.zok-match-sim-field')){home.close();away.close();}});
  for(const [active,other] of [[home,away],[away,home]])active.input.addEventListener('focus',()=>other.close());
  venue.addEventListener('focus',()=>{home.close();away.close();});
@@ -840,12 +858,13 @@ function makeMatchSimulator(result,data){
  form.append(fields,run);
  if(choices.length<2)output.append(note('No hi ha dos equips disponibles en aquest rànquing.'));
  let serial=0;
- for(const control of [home.input,away.input,venue])control.addEventListener('change',()=>{serial++;run.disabled=choices.length<2;box.classList.remove('has-result');output.replaceChildren()});
+ for(const control of [home.input,away.input,venue])control.addEventListener('change',()=>{remember();serial++;run.disabled=choices.length<2;box.classList.remove('has-result');output.replaceChildren()});
  form.addEventListener('submit',async e=>{
   e.preventDefault();const token=++serial;
   home.close();away.close();box.classList.remove('has-result');
   const h=home.value,a=away.value;
   if(!h||!a||key(h.team)===key(a.team)){output.replaceChildren(note('Tria dos equips diferents.'));return;}
+  remember();
   if(typeof window.ZonaOKPrediction?.simulateMatch!=='function'){output.replaceChildren(note('El simulador no està disponible. Recarrega ZonaOK i torna-ho a provar.'));return;}
   run.disabled=true;output.replaceChildren(note('Carregant l’històric i calculant el pronòstic…'));
   try{
