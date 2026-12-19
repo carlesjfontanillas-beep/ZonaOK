@@ -20527,6 +20527,457 @@
       "halfTimeConfirmed": true,
       "secondPartStarted": true,
       "finalDetectedAt": "2026-12-19T17:16:21.750Z"
+    },
+    "4775|146663": {
+      "fixture": {
+        "iso": "2026-12-19",
+        "time": "17:00",
+        "competition": "NACIONAL CATALANA FEMENINA",
+        "home": "OXFORD HC SALT",
+        "away": "MARTINELIA MANLLEU",
+        "leagueId": "4775",
+        "matchId": "146663",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4775&vista=calendar&partido=146663"
+      },
+      "observedAt": "2026-12-19T17:37:59.902Z",
+      "matchStatus": "FINAL",
+      "teamFouls": {
+        "home": 9,
+        "away": 6
+      },
+      "teamFoulsObservedAt": "2026-12-19T17:37:59.902Z",
+      "homeScore": 2,
+      "awayScore": 2,
+      "officialPeriod": 2,
+      "periodObservedAt": "2026-12-19T17:37:59.902Z",
+      "startConfirmed": true,
+      "halfTimeConfirmed": true,
+      "secondPartStarted": true,
+      "finalDetectedAt": "2026-12-19T17:37:59.902Z",
+      "incidents": [
+        {
+          "event": "timeout",
+          "period": "P2",
+          "matchClock": "06:29",
+          "team": "OXFORD HC SALT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TEMPS MORT",
+          "details": [
+            "TEMPS MORT",
+            "OXFORD HC SALT"
+          ],
+          "eventId": "781022debff3698af70ecbc0b6a514a2303959fc8a252c192c0d93886186c933",
+          "observedAt": "2026-12-19T17:37:59.902Z"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "10:07",
+          "team": "OXFORD HC SALT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA OXFORD HC SALT",
+          "details": [
+            "9",
+            "FALTA OXFORD HC SALT"
+          ],
+          "eventId": "1004a027a89065a64e025e3d4031333b6e2f4b11cda349afd03eebb7619755cc",
+          "observedAt": "2026-12-19T17:37:59.902Z"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "10:31",
+          "team": "OXFORD HC SALT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA OXFORD HC SALT",
+          "details": [
+            "8",
+            "FALTA OXFORD HC SALT"
+          ],
+          "eventId": "7575002d3d76a87d9df58bdcf90e7d8709c1bca64e1d467642bfe839fd0570e1",
+          "observedAt": "2026-12-19T17:37:59.902Z"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "12:09",
+          "team": "MARTINELIA MANLLEU",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA MARTINELIA MANLLEU",
+          "details": [
+            "6",
+            "FALTA MARTINELIA MANLLEU"
+          ],
+          "eventId": "2b679836e9c5a096e97e9659b8c7dcb06db886077301be52960af5cced50fc7e",
+          "observedAt": "2026-12-19T17:37:59.902Z"
+        },
+        {
+          "event": "timeout",
+          "period": "P2",
+          "matchClock": "16:34",
+          "team": "MARTINELIA MANLLEU",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TEMPS MORT",
+          "details": [
+            "TEMPS MORT",
+            "MARTINELIA MANLLEU"
+          ],
+          "eventId": "1c6ad1fe0b48976b89e81da9cfedb8bb8851af27aca0e6e3abae683a951fcfe9",
+          "observedAt": "2026-12-19T17:37:59.902Z"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "16:47",
+          "team": "MARTINELIA MANLLEU",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA MARTINELIA MANLLEU",
+          "details": [
+            "5",
+            "FALTA MARTINELIA MANLLEU"
+          ],
+          "eventId": "420a984f5a34ce93eb9f35d78768c1e6d5732080f7ee594825d63488ccd467a3",
+          "observedAt": "2026-12-19T17:37:59.902Z"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "17:00",
+          "team": "OXFORD HC SALT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA OXFORD HC SALT",
+          "details": [
+            "7",
+            "FALTA OXFORD HC SALT"
+          ],
+          "eventId": "e273f200c919a0d063e3c62c265f0b1a48ee0189578573fe7d60c95866c1563d",
+          "observedAt": "2026-12-19T17:37:59.902Z"
+        },
+        {
+          "event": "timeout",
+          "period": "P2",
+          "matchClock": "19:14",
+          "team": "OXFORD HC SALT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TEMPS MORT",
+          "details": [
+            "TEMPS MORT",
+            "OXFORD HC SALT"
+          ],
+          "eventId": "7326b7a48e016313030822b6b43f0f2cd04883485ca41bedf16fa5cb285152e6",
+          "observedAt": "2026-12-19T17:37:59.902Z"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "19:14",
+          "team": "OXFORD HC SALT",
+          "player": "#22 MARES LEON, MARIA",
+          "score": "2-2",
+          "ordinal": 1,
+          "description": "GOL OXFORD HC SALT",
+          "details": [
+            "2 - 2",
+            "GOL OXFORD HC SALT",
+            "#22 MARES LEON, MARIA"
+          ],
+          "eventId": "bc2577e5af692ad78bd0a4c6c0c5a501c5eaa574b4c63886718ecf151972ffb3",
+          "observedAt": "2026-12-19T17:37:59.902Z"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "19:20",
+          "team": "MARTINELIA MANLLEU",
+          "player": "#71 GRAELLS CAMPS, ONA",
+          "score": "1-2",
+          "ordinal": 1,
+          "description": "GOL MARTINELIA MANLLEU",
+          "details": [
+            "1 - 2",
+            "GOL MARTINELIA MANLLEU",
+            "#71 GRAELLS CAMPS, ONA"
+          ],
+          "eventId": "b9eba2a48aea2d31f7fcddcd128d94ac4b911e0f71b01cdf2aadda70b5fa6b6b",
+          "observedAt": "2026-12-19T17:37:59.902Z"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "21:58",
+          "team": "OXFORD HC SALT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA OXFORD HC SALT",
+          "details": [
+            "6",
+            "FALTA OXFORD HC SALT"
+          ],
+          "eventId": "a2579afaf2052298b46d8d7325705eeb5566ae553ae7b24ae78ebb19d89e6a7f",
+          "observedAt": "2026-12-19T17:37:59.902Z"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "22:32",
+          "team": "MARTINELIA MANLLEU",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA MARTINELIA MANLLEU",
+          "details": [
+            "4",
+            "FALTA MARTINELIA MANLLEU"
+          ],
+          "eventId": "6ae6f1290a15d9192bc730e2d2ec3d390cff19b30103e2d815ba9abc470ca92f",
+          "observedAt": "2026-12-19T17:37:59.902Z"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "23:52",
+          "team": "OXFORD HC SALT",
+          "player": "#36 JIMENEZ GONZALEZ, IVET",
+          "score": "1-1",
+          "ordinal": 1,
+          "description": "GOL OXFORD HC SALT",
+          "details": [
+            "1 - 1",
+            "GOL OXFORD HC SALT",
+            "#36 JIMENEZ GONZALEZ, IVET"
+          ],
+          "eventId": "a08841b0e310f10c7a38bce71baa43f7d35904324dedaeb4d51372382a84f135",
+          "observedAt": "2026-12-19T17:37:59.902Z"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "24:14",
+          "team": "MARTINELIA MANLLEU",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA MARTINELIA MANLLEU",
+          "details": [
+            "3",
+            "FALTA MARTINELIA MANLLEU"
+          ],
+          "eventId": "5ca58cfb08f30dfe8dfc2cb0a0ed0488bc346966a1fa90bf0f39d38049bbe0b5",
+          "observedAt": "2026-12-19T17:37:59.902Z"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "24:51",
+          "team": "OXFORD HC SALT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA OXFORD HC SALT",
+          "details": [
+            "5",
+            "FALTA OXFORD HC SALT"
+          ],
+          "eventId": "30d7a6017a7fd99ae5356d8fa9bf6a82eee8b26f088e3a84fb4db621c71e4791",
+          "observedAt": "2026-12-19T17:37:59.902Z"
+        },
+        {
+          "event": "penalty",
+          "period": "P1",
+          "matchClock": "01:33",
+          "team": "OXFORD HC SALT",
+          "player": "#21 VILA FUGUERAS, AINA",
+          "score": "",
+          "ordinal": 1,
+          "description": "PENAL PER A OXFORD HC SALT",
+          "details": [
+            "PENAL PER A OXFORD HC SALT",
+            "#21 VILA FUGUERAS, AINA",
+            "SENSE GOL"
+          ],
+          "eventId": "a3c74412a251d064924da606ea3b6b8a998f5b877ffea14c91d293b6cc6715f1",
+          "observedAt": "2026-12-19T17:37:59.902Z"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "06:59",
+          "team": "MARTINELIA MANLLEU",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TEMPS MORT",
+          "details": [
+            "TEMPS MORT",
+            "MARTINELIA MANLLEU"
+          ],
+          "eventId": "bab614a513d7aef9aea68947b7eac95f75240a4da2371e12a12ebe5d1e4d1cc2",
+          "observedAt": "2026-12-19T17:37:59.902Z"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "11:15",
+          "team": "MARTINELIA MANLLEU",
+          "player": "#36 BAUCELLS LÓPEZ, MARTINA",
+          "score": "0-1",
+          "ordinal": 1,
+          "description": "GOL MARTINELIA MANLLEU",
+          "details": [
+            "0 - 1",
+            "GOL MARTINELIA MANLLEU",
+            "#36 BAUCELLS LÓPEZ, MARTINA"
+          ],
+          "eventId": "21dc262b728f18887f0ab88f689b7e20da358b6ffe5e836b594bca39b802f81d",
+          "observedAt": "2026-12-19T17:37:59.902Z"
+        },
+        {
+          "event": "penalty",
+          "period": "P1",
+          "matchClock": "12:38",
+          "team": "OXFORD HC SALT",
+          "player": "#10 VILA FUGUERAS, MAR",
+          "score": "",
+          "ordinal": 1,
+          "description": "PENAL PER A OXFORD HC SALT",
+          "details": [
+            "PENAL PER A OXFORD HC SALT",
+            "#10 VILA FUGUERAS, MAR",
+            "SENSE GOL"
+          ],
+          "eventId": "f8bbee299ac074d5341c3631326aa5380c185d80523de7f13f7c717fb322f6a3",
+          "observedAt": "2026-12-19T17:37:59.902Z"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "12:38",
+          "team": "OXFORD HC SALT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA OXFORD HC SALT",
+          "details": [
+            "4",
+            "FALTA OXFORD HC SALT"
+          ],
+          "eventId": "0417c3e30f07af5e13751f4492e92c7b959b92c468f53c2640713dbb62d86846",
+          "observedAt": "2026-12-19T17:37:59.902Z"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "14:19",
+          "team": "OXFORD HC SALT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA OXFORD HC SALT",
+          "details": [
+            "3",
+            "FALTA OXFORD HC SALT"
+          ],
+          "eventId": "de31e6fd83df70f1a08478b4f12b3d689ed5cd295ed9fbf1b70f9e2d86b816f4",
+          "observedAt": "2026-12-19T17:37:59.902Z"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "16:35",
+          "team": "MARTINELIA MANLLEU",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA MARTINELIA MANLLEU",
+          "details": [
+            "2",
+            "FALTA MARTINELIA MANLLEU"
+          ],
+          "eventId": "fd278e81434c6e84bbdd6011d0cc79f64fd22e88a93da831e572fdfe0274cb0e",
+          "observedAt": "2026-12-19T17:37:59.902Z"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "17:31",
+          "team": "OXFORD HC SALT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA OXFORD HC SALT",
+          "details": [
+            "2",
+            "FALTA OXFORD HC SALT"
+          ],
+          "eventId": "a69c47acff6c21bf81004c007f95ad08acbc0150945b8b86d9e7cce8e28f20b3",
+          "observedAt": "2026-12-19T17:37:59.902Z"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "18:12",
+          "team": "MARTINELIA MANLLEU",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TEMPS MORT",
+          "details": [
+            "TEMPS MORT",
+            "MARTINELIA MANLLEU"
+          ],
+          "eventId": "5840b2fcf16cc2a4e7970c572ec727f60783db55266a9d29c7dfc28aa3d7da54",
+          "observedAt": "2026-12-19T17:37:59.902Z"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "19:16",
+          "team": "MARTINELIA MANLLEU",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA MARTINELIA MANLLEU",
+          "details": [
+            "1",
+            "FALTA MARTINELIA MANLLEU"
+          ],
+          "eventId": "d98d01871b564e5fd570e8d456a3b567f3b9bdb93c0baa71b1abff888d648d47",
+          "observedAt": "2026-12-19T17:37:59.902Z"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "22:54",
+          "team": "OXFORD HC SALT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA OXFORD HC SALT",
+          "details": [
+            "1",
+            "FALTA OXFORD HC SALT"
+          ],
+          "eventId": "8665aa526c225bd19b4d12e38e34da3e4ce92eac132f3f9c9bf33ccfa25ec7b4",
+          "observedAt": "2026-12-19T17:37:59.902Z"
+        }
+      ]
     }
   }
 }
