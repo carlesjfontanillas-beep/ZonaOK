@@ -3610,6 +3610,22 @@ function zonaokSetHomeFavoriteTitle(title,teamFavorites,clubFavorites){
 
 /* Flat DOM is intentional: the agenda, friendly integration and planning depend on direct card children. */
 let zokVisorPage=0,zokVisorPages=0,zokVisorHeight=0,zokVisorScope='',zokVisorFrame=0,zokVisorScrollFrame=0;
+let zokVisorInitialFocus=false;
+function zonaokVisorFirstMatch(cards,now=new Date()){
+ const parts=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(now).map(({type,value})=>[type,value]));
+ const clock=parts.year+'-'+parts.month+'-'+parts.day+'T'+parts.hour+':'+parts.minute;
+ let live=-1,next=-1,liveTime='',nextTime='';
+ cards.forEach((card,i)=>{
+  const row=zonaokCardLiveRows.get(card);
+  if(!row)return;
+  const time=card.dataset.zokAgendaTime||'';
+  if(!/^\d{4}-\d{2}-\d{2}T(?:[01]\d|2[0-3]):[0-5]\d$/.test(time))return;
+  const state=card.dataset.zokDuelState;
+  if(state==='live'&&time<=clock&&(!liveTime||time>liveTime)){live=i;liveTime=time;}
+  if(state==='scheduled'&&time>clock&&(!nextTime||time<nextTime)){next=i;nextTime=time;}
+ });
+ return live<0?next:live;
+}
 function zonaokVisorPageControls(){
  const n=document.getElementById('zok-home-page-nav');
  n.hidden=zokVisorPages<=1;
@@ -3673,6 +3689,7 @@ function zonaokVisorLayout(){
   }
  }
  zokVisorPages=pages;zokVisorHeight=h;
+ if(mode===1&&zokVisorInitialFocus){const first=zonaokVisorFirstMatch(cards);if(first>=0){zokVisorPage=first;zokVisorInitialFocus=false;}}
  box.style.setProperty('--zok-visor-height',h+'px');box.style.setProperty('--zok-visor-cols',String(cols));box.style.setProperty('--zok-visor-rows',sizes.join(' '));
  zokVisorPage=Math.max(0,Math.min(pages-1,zokVisorPage));zonaokVisorGoPage(zokVisorPage,false);
 }
@@ -3706,8 +3723,10 @@ function zonaokVisorInitPinch(box){
 function zonaokVisorInitPaging(){
  const box=document.getElementById('home-cards');
  zonaokVisorInitPinch(box);
- document.getElementById('zok-home-page-prev').addEventListener('click',()=>zonaokVisorGoPage(zokVisorPage-1));
- document.getElementById('zok-home-page-next').addEventListener('click',()=>zonaokVisorGoPage(zokVisorPage+1));
+ const keepManualPage=()=>{zokVisorInitialFocus=false;};
+ for(const event of ['pointerdown','touchstart','wheel','keydown'])box.addEventListener(event,keepManualPage,{passive:true});
+ document.getElementById('zok-home-page-prev').addEventListener('click',()=>{keepManualPage();zonaokVisorGoPage(zokVisorPage-1)});
+ document.getElementById('zok-home-page-next').addEventListener('click',()=>{keepManualPage();zonaokVisorGoPage(zokVisorPage+1)});
  box.addEventListener('scroll',()=>{
   if(!box.classList.contains('zok-home-paged')||zokVisorFrame||zokVisorScrollFrame||!zokVisorHeight)return;
   zokVisorScrollFrame=requestAnimationFrame(()=>{zokVisorScrollFrame=0;if(!zokVisorFrame&&zokVisorHeight){
@@ -3729,6 +3748,7 @@ function zonaokVisorInitPaging(){
 const zonaokHomeVisorKey='ZONAOK_HOME_VISORS_V1';
 function zonaokHomeSetVisors(value){
  const mode=['1','2','4','8'].includes(String(value))?String(value):'4';
+ if(mode!=='1')zokVisorInitialFocus=false;
  document.getElementById('home-cards').dataset.visors=mode;
  document.querySelectorAll('#zok-home-visors button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.visors===mode)));
  try{localStorage.setItem(zonaokHomeVisorKey,mode)}catch(_){}
@@ -3736,6 +3756,7 @@ function zonaokHomeSetVisors(value){
 }
 function zonaokHomeInitVisors(){
  let value='4';try{value=localStorage.getItem(zonaokHomeVisorKey)||'4'}catch(_){}
+ zokVisorInitialFocus=value==='1';
  zonaokHomeSetVisors(value);
  document.getElementById('zok-home-visors').addEventListener('click',e=>{const b=e.target.closest('button[data-visors]');if(b)zonaokHomeSetVisors(b.dataset.visors)});
  window.addEventListener('storage',e=>{if(e.key===zonaokHomeVisorKey)zonaokHomeSetVisors(e.newValue)});
