@@ -1,6 +1,6 @@
 {
   "source": "RFEP",
-  "capturedAt": "2026-12-19T21:15:51.244Z",
+  "capturedAt": "2026-12-19T21:21:14.346Z",
   "rows": [
     {
       "leagueId": "3569",
@@ -30653,21 +30653,77 @@
       "leagueId": "3568",
       "matchId": "34497",
       "validated": true,
-      "capturedAt": "2026-12-19T21:15:51.244Z",
-      "homeScore": 4,
+      "capturedAt": "2026-12-19T21:21:14.346Z",
+      "homeScore": 5,
       "awayScore": 1,
       "matchStatus": "EN JOC",
       "startConfirmed": true,
       "halfTimeConfirmed": true,
       "secondPartStarted": true,
       "officialPeriod": 2,
-      "periodObservedAt": "2026-12-19T21:15:51.244Z",
+      "periodObservedAt": "2026-12-19T21:21:14.346Z",
       "teamFouls": {
-        "home": 5,
+        "home": 7,
         "away": 5
       },
-      "teamFoulsObservedAt": "2026-12-19T21:15:51.244Z",
+      "teamFoulsObservedAt": "2026-12-19T21:21:14.346Z",
       "incidents": [
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "05:57",
+          "team": "REUS DEPORTIU BRASILIA",
+          "player": "MILA OTTO, JOEL",
+          "score": "5-1",
+          "ordinal": 1,
+          "description": "GOL REUS DEPORTIU BRASILIA",
+          "details": [
+            "5-1",
+            "GOL REUS DEPORTIU BRASILIA",
+            "MILA OTTO, JOEL",
+            "CASAS VÁZQUEZ,CARLES"
+          ],
+          "observedAt": "2026-12-19T21:21:14.346Z",
+          "playerId": "22158",
+          "assistPlayerId": "18543",
+          "eventId": "8446037d8e2ca2e88ebef55698ff92af49931f915e5c99e6544ce7d7376b342b"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "07:39",
+          "team": "REUS DEPORTIU BRASILIA",
+          "player": "ORUSTE SALVA, MAXIMILIANO",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA REUS DEPORTIU BRASILIA",
+          "details": [
+            "7",
+            "FALTA REUS DEPORTIU BRASILIA",
+            "ORUSTE SALVA, MAXIMILIANO"
+          ],
+          "observedAt": "2026-12-19T21:21:14.346Z",
+          "playerId": "17187",
+          "eventId": "768562882bf9ac57f65e4fdd3a1a984f487a4ab4ebef91bc314163347745fe36"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "08:27",
+          "team": "REUS DEPORTIU BRASILIA",
+          "player": "PUJADAS COLOMER, ROC",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA REUS DEPORTIU BRASILIA",
+          "details": [
+            "6",
+            "FALTA REUS DEPORTIU BRASILIA",
+            "PUJADAS COLOMER, ROC"
+          ],
+          "observedAt": "2026-12-19T21:21:14.346Z",
+          "playerId": "14627",
+          "eventId": "950273c467b4a47a6d4122f6743a0d650ee23f8a7e9646313e1416a3fe3db6c2"
+        },
         {
           "event": "foul",
           "period": "P2",
