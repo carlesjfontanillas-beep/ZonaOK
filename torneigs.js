@@ -132,14 +132,26 @@ if(typeof document!=='undefined')(()=>{
     field(groups,'Ordre oficial '+key+' (opcional, mateix separador)','text',c.ranks?.[key]?.join('; '),v=>{c.ranks??={};c.ranks[key]=teamList(v)});
    }
    if(c.points){const p=elt('div',null,'bar');box.append(p);for(const [key,t] of [['win','Victòria'],['draw','Empat'],['loss','Derrota']])field(p,'Punts · '+t,'number',c.points[key],v=>c.points[key]=v,{required:true});}
-   const hint=elt('small','Per vincular partits: @A1 o @B2 segons el lloc del grup; @guany:sf1 o @perd:sf1 segons el codi del partit. Un desempat no confirmat queda pendent.');box.append(hint);
+   const hint=elt('small','A cada partit pots triar un equip, una posició de grup o el guanyador o perdedor d’un altre partit. Un desempat no confirmat queda pendent.');box.append(hint);
    for(const f of c.fixtures){
     const row=elt('div',null,'editrow');box.append(row);
     const set=k=>v=>{f[k]=v;if(k==='homeScore'||k==='awayScore'||k==='winner')delete f.lockedSides};
     field(row,'Codi de partit','text',f.id,set('id'),{required:true});
     field(row,'Fase','text',f.phase,set('phase'),{placeholder:'Grup A, Grup B, Final…',required:true});
-    for(const [k,t] of [['date','Dia'],['time','Hora'],['venue','Pista'],['home','Local o referència'],['away','Visitant o referència']])
-     field(row,t,k==='date'?'date':k==='time'?'time':'text',f[k],set(k),{required:true,wide:['venue','home','away'].includes(k)});
+    for(const [k,t] of [['date','Dia'],['time','Hora'],['venue','Pista']])
+     field(row,t,k==='date'?'date':k==='time'?'time':'text',f[k],set(k),{required:true,wide:k==='venue'});
+    for(const [k,title] of [['home','Local'],['away','Visitant']]){
+     const pickItems=()=>{
+      const values=new Map([['','Tria equip o creuament']]);
+      for(const t of [...c.groups.A,...c.groups.B])values.set(t,t);
+      for(const g of ['A','B'])for(let n=1;n<=c.groups[g].length;n++){const ref='@'+g+n;values.set(ref,label(ref))}
+      for(const other of c.fixtures)if(other!==f&&other.id)for(const [ref,text] of [['guany','Guanyador'],['perd','Perdedor']])values.set('@'+ref+':'+other.id,text+' · '+(other.phase||other.id)+' ('+other.id+')');
+      if(f[k]&&!values.has(f[k]))values.set(f[k],label(f[k]));
+      return values;
+     };
+     const picker=field(row,title,'text',f[k],set(k),{items:pickItems(),required:true,wide:true});
+     picker.addEventListener('focus',()=>{picker.replaceChildren();for(const [val,txt] of pickItems()){const o=elt('option',txt);o.value=val;picker.append(o)}picker.value=f[k]||'';});
+    }
     field(row,'Gols local','number',f.homeScore,set('homeScore'));
     field(row,'Gols visitant','number',f.awayScore,set('awayScore'));
     field(row,'Guanyador si empat','text',f.winner,set('winner'),{items:[['','Pendent'],['home','Local'],['away','Visitant']]});
