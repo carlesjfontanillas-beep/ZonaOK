@@ -1,6 +1,7 @@
 import {DurableObject} from 'cloudflare:workers';
 import {change,empty,error,parse,ready,view} from './engine.mjs';
 import {fixture,visible} from './fixtures.mjs';
+import {automaticFixtures,automaticPattern} from './automatic-fixtures.mjs';
 import {keeperChange,keeperFixture,keeperIntent,keeperView,legacyState} from './keepers.mjs';
 const origin='https://carlesjfontanillas-beep.github.io';
 const identity = /^[a-f0-9]{64}$/;
@@ -34,7 +35,14 @@ export default {async fetch(req,env) {
   try {
     const url=new URL(req.url);
     if(url.pathname==='/health' && req.method==='GET') return respond({service:'zonaok-community'});
-    if(url.pathname==='/v1/matches' && req.method==='GET') return respond({matches:visible(env,Date.now())});
+    if(url.pathname==='/v1/matches' && req.method==='GET'){
+      const now=Date.now(), manual=visible(env,now);
+      let auto=[];
+      try{auto=await automaticFixtures(env,now);}catch{/* Fall back to the existing manual list only. */}
+      // Keep the existing feed for an explicitly registered fixture.
+      const rows=auto.filter(a=>!manual.some(m=>m.home===a.home&&m.away===a.away&&m.open===a.open));
+      return respond({matches:[...manual,...rows.map(({id,home,away,open,close,competition})=>({id,home,away,open,close,competition}))]});
+    }
     if(url.pathname==='/v1/keepers'&&req.method==='GET'){
       const keys=[...new Set((url.searchParams.get('keys')??'').split(','))];
       if(!keys.length||keys.length>18||keys.some(id=>!(/^(HC|HE|WS)\|[0-9]{1,12}\|[0-9]{1,12}$/.test(id))))
@@ -70,10 +78,11 @@ export default {async fetch(req,env) {
     const match=url.pathname.match(/^\/v1\/matches\/([A-Za-z0-9:_%-]{1,90})$/);
     if(!match) return respond({error:'unknown_match'},404);
     let id; try{id=decodeURIComponent(match[1]);}catch(_){return respond({error:'unknown_match'},404);}
-    const config=fixture(id,env);
+    const config=automaticPattern.test(id)?(await automaticFixtures(env)).find(m=>m.id===id):fixture(id,env);
+    if(!config)throw error(404,'unknown_match');
     if(id!=='demo' && Date.now()<config.open) return respond({error:'unknown_match'},404);
     const stub=env.MATCH_EVENTS.getByName(config.id);
-    if(req.method==='GET') return respond(await stub.read(config.id));
+    if(req.method==='GET') return respond(await stub.read(config.id,automaticPattern.test(id)?config:null));
     if(req.headers.get('Origin')!==origin) return respond({error:'origin_not_allowed'},403);
     if(req.method==='OPTIONS') return new Response(null,{status:204,headers:{
       'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Methods':'GET,POST,OPTIONS',
@@ -88,7 +97,7 @@ export default {async fetch(req,env) {
     const intent=parse(await smallJson(req),config);
     const key=await crypto.subtle.importKey('raw',enc.encode(env.EDITOR_HMAC),{name:'HMAC',hash:'SHA-256'},false,['sign']);
     const [actor,network]=await Promise.all([hmac(key,config.id+':editor:'+raw),hmac(key,config.id+':network:'+ip)]);
-    const result=await stub.write(config.id,intent,actor,network);
+    const result=await stub.write(config.id,intent,actor,network,automaticPattern.test(id)?config:null);
     return result.error?respond({error:result.error},result.status):respond(result);
   } catch(e) {return reject(e);}
 }};
@@ -105,10 +114,10 @@ export class MatchEvents extends DurableObject {
       });
     }catch(e){return {error:e.status?e.message:'unavailable',status:e.status??503};}
   }
-  read(id) {const config=fixture(id,this.env);return view(this.ctx.storage.kv.get('feed')??empty(),config,Date.now());}
-  write(id,intent,actor,network) {
+  read(id,automatic=null) {const config=automatic??fixture(id,this.env);return view(this.ctx.storage.kv.get('feed')??empty(),config,Date.now());}
+  write(id,intent,actor,network,automatic=null) {
     try {
-      const config=fixture(id,this.env),now=Date.now();
+      const config=automatic??fixture(id,this.env),now=Date.now();
       return this.ctx.storage.transactionSync(()=>{
         const state=this.ctx.storage.kv.get('feed')??empty();
         const result=change(state,parse(intent,config),actor,network,config,now);
