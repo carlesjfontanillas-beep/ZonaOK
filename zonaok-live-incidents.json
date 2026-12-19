@@ -20022,8 +20022,122 @@
         "matchId": "146665",
         "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4775&vista=calendar&partido=146665"
       },
-      "observedAt": "2026-12-19T16:16:43.513Z",
+      "observedAt": "2026-12-19T17:16:21.750Z",
       "incidents": [
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "02:53",
+          "team": "CH CALDES RECAM LÀSER",
+          "player": "#7 CABEZA GARCIA, CARMEN",
+          "score": "4-1",
+          "ordinal": 1,
+          "description": "GOL CH CALDES RECAM LÀSER",
+          "details": [
+            "4 - 1",
+            "GOL CH CALDES RECAM LÀSER",
+            "#7 CABEZA GARCIA, CARMEN"
+          ],
+          "eventId": "53ee94e536f5023410feac65450d25e5132d4a9250891667ea68b9a26c076199",
+          "observedAt": "2026-12-19T17:16:21.750Z"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "04:02",
+          "team": "CLUB PATI TORRELLES",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB PATI TORRELLES",
+          "details": [
+            "9",
+            "FALTA CLUB PATI TORRELLES"
+          ],
+          "eventId": "42405e26829eb3721864f641c17f89d6246b513282623415c8e1512fc380d8fa",
+          "observedAt": "2026-12-19T17:16:21.750Z"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "05:09",
+          "team": "CH CALDES RECAM LÀSER",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CH CALDES RECAM LÀSER",
+          "details": [
+            "8",
+            "FALTA CH CALDES RECAM LÀSER"
+          ],
+          "eventId": "14d4a2b56afaee740b1768fc6c306c30e439a117554e783f437193e0c894eacc",
+          "observedAt": "2026-12-19T17:16:21.750Z"
+        },
+        {
+          "event": "timeout",
+          "period": "P2",
+          "matchClock": "05:09",
+          "team": "CLUB PATI TORRELLES",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TEMPS MORT",
+          "details": [
+            "TEMPS MORT",
+            "CLUB PATI TORRELLES"
+          ],
+          "eventId": "a62ce94096efd96fca9401d37a7956b3e2acadf11fd82b0d1b53db90dfac478b",
+          "observedAt": "2026-12-19T17:16:21.750Z"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "05:25",
+          "team": "CLUB PATI TORRELLES",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB PATI TORRELLES",
+          "details": [
+            "8",
+            "FALTA CLUB PATI TORRELLES"
+          ],
+          "eventId": "be48818eabeb2971c9378b9af831cc380a879b35ce9f734b4e13ddb421e32d58",
+          "observedAt": "2026-12-19T17:16:21.750Z"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "06:17",
+          "team": "CH CALDES RECAM LÀSER",
+          "player": "#12 LLEONART ANGLÈS, AINA",
+          "score": "3-1",
+          "ordinal": 1,
+          "description": "GOL CH CALDES RECAM LÀSER",
+          "details": [
+            "3 - 1",
+            "GOL CH CALDES RECAM LÀSER",
+            "#12 LLEONART ANGLÈS, AINA"
+          ],
+          "eventId": "e370e625a0d87b54532aee06fc53d8aa9256cf905eb7e0d2d320ca8a4db3a87d",
+          "observedAt": "2026-12-19T17:16:21.750Z"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "07:26",
+          "team": "CLUB PATI TORRELLES",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB PATI TORRELLES",
+          "details": [
+            "7",
+            "FALTA CLUB PATI TORRELLES"
+          ],
+          "eventId": "894e412ce913f27c4938cf77eaff390b4c01a7e2697918c9a565df8dd35021d2",
+          "observedAt": "2026-12-19T17:16:21.750Z"
+        },
         {
           "event": "goal",
           "period": "P2",
@@ -20399,20 +20513,20 @@
           "observedAt": "2026-12-19T15:39:04.383Z"
         }
       ],
-      "matchStatus": "LIVE",
+      "matchStatus": "FINAL",
       "teamFouls": {
-        "home": 7,
-        "away": 6
+        "home": 8,
+        "away": 9
       },
-      "teamFoulsObservedAt": "2026-12-19T16:16:43.513Z",
-      "homeScore": 2,
+      "teamFoulsObservedAt": "2026-12-19T17:16:21.750Z",
+      "homeScore": 4,
       "awayScore": 1,
       "officialPeriod": 2,
       "periodObservedAt": "2026-12-19T16:16:43.513Z",
       "startConfirmed": true,
       "halfTimeConfirmed": true,
       "secondPartStarted": true,
-      "liveClock": "09:56"
+      "finalDetectedAt": "2026-12-19T17:16:21.750Z"
     }
   }
 }
