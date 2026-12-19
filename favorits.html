@@ -27,7 +27,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-zonaok.png">
   <style id="zok-favorites-compact-search">
     #jugadors-favorits > .zok-jp-search-line{display:grid;grid-template-columns:minmax(0,1fr)}
-    #jugadors-favorits > .zok-jp-search-line > input[type="search"]{display:block;width:100%!important;max-width:100%;min-height:40px}
+    #jugadors-favorits > .zok-jp-search-line > .zok-clear-field{display:block;min-width:0;width:100%}
+    #jugadors-favorits > .zok-jp-search-line :is(input[type="search"],.zok-clear-field > input[type="search"]){display:block;width:100%!important;max-width:100%;min-height:40px}
     #jugadors-favorits > .zok-jp-search-line > #jp-data-status:empty{display:none!important}
     body main.app.zok-favorites-app .zok-page-heading{margin-bottom:6px}
     .zok-favorites-app .zok-favorites-status-line{margin:4px 0;font-size:11px;min-height:0}
