@@ -1,6 +1,6 @@
 {
   "source": "RFEP",
-  "capturedAt": "2026-12-19T21:08:33.550Z",
+  "capturedAt": "2026-12-19T21:15:51.244Z",
   "rows": [
     {
       "leagueId": "3569",
@@ -30653,7 +30653,7 @@
       "leagueId": "3568",
       "matchId": "34497",
       "validated": true,
-      "capturedAt": "2026-12-19T21:08:33.550Z",
+      "capturedAt": "2026-12-19T21:15:51.244Z",
       "homeScore": 4,
       "awayScore": 1,
       "matchStatus": "EN JOC",
@@ -30661,13 +30661,119 @@
       "halfTimeConfirmed": true,
       "secondPartStarted": true,
       "officialPeriod": 2,
-      "periodObservedAt": "2026-12-19T21:08:33.550Z",
+      "periodObservedAt": "2026-12-19T21:15:51.244Z",
       "teamFouls": {
-        "home": 1,
-        "away": 3
+        "home": 5,
+        "away": 5
       },
-      "teamFoulsObservedAt": "2026-12-19T21:08:33.550Z",
+      "teamFoulsObservedAt": "2026-12-19T21:15:51.244Z",
       "incidents": [
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "10:11",
+          "team": "REUS DEPORTIU BRASILIA",
+          "player": "ROJAS RAMIREZ, DIEGO",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA REUS DEPORTIU BRASILIA",
+          "details": [
+            "5",
+            "FALTA REUS DEPORTIU BRASILIA",
+            "ROJAS RAMIREZ, DIEGO"
+          ],
+          "observedAt": "2026-12-19T21:15:51.244Z",
+          "playerId": "19424",
+          "eventId": "2b99e6abd566ce3d27ee404210db985c7c415668f9b418d0886a2f9028c2350e"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "11:42",
+          "team": "CH CALDES RECAM LÀSER",
+          "player": "LOPEZ COMERMA, ADRIÀ",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CH CALDES RECAM LÀSER",
+          "details": [
+            "5",
+            "FALTA CH CALDES RECAM LÀSER",
+            "LOPEZ COMERMA, ADRIÀ"
+          ],
+          "observedAt": "2026-12-19T21:15:51.244Z",
+          "playerId": "18559",
+          "eventId": "f73d5a8426257f2b6fe74ba5eb83ea242f7d4825a65634c347d2d0b6c188410f"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "12:04",
+          "team": "CH CALDES RECAM LÀSER",
+          "player": "JOSEPH DE RUEDA, ALEX",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CH CALDES RECAM LÀSER",
+          "details": [
+            "4",
+            "FALTA CH CALDES RECAM LÀSER",
+            "JOSEPH DE RUEDA, ALEX"
+          ],
+          "observedAt": "2026-12-19T21:15:51.244Z",
+          "playerId": "7623",
+          "eventId": "40b1eaf8771f9f656ff7e772f67375b6200979db7f7ce1571e49fcad5f35bf94"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "12:25",
+          "team": "REUS DEPORTIU BRASILIA",
+          "player": "MILA OTTO, JOEL",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA REUS DEPORTIU BRASILIA",
+          "details": [
+            "4",
+            "FALTA REUS DEPORTIU BRASILIA",
+            "MILA OTTO, JOEL"
+          ],
+          "observedAt": "2026-12-19T21:15:51.244Z",
+          "playerId": "22158",
+          "eventId": "6a4946e39789dbef91b848f04da9d18596f70a7c7e2baaa6cd342ee7d2c7fee7"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "14:40",
+          "team": "REUS DEPORTIU BRASILIA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA REUS DEPORTIU BRASILIA",
+          "details": [
+            "3",
+            "FALTA REUS DEPORTIU BRASILIA"
+          ],
+          "observedAt": "2026-12-19T21:15:51.244Z",
+          "eventId": "76718a9d7cd2985488923225d1578c7c4b07b5dd60a57e24795f1f5b8c658da7"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "14:47",
+          "team": "REUS DEPORTIU BRASILIA",
+          "player": "SALVAT CARBÓ, JOAN",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA REUS DEPORTIU BRASILIA",
+          "details": [
+            "2",
+            "FALTA REUS DEPORTIU BRASILIA",
+            "SALVAT CARBÓ, JOAN"
+          ],
+          "observedAt": "2026-12-19T21:15:51.244Z",
+          "playerId": "3905",
+          "eventId": "4338eed07a31b69af3d125720f1f86d6f3cda654d645cddca42fce244c8552d1"
+        },
         {
           "event": "foul",
           "period": "P2",
