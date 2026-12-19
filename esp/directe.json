@@ -935,7 +935,7 @@
       "time": "13:00",
       "home": "ESNECA FRAGA",
       "away": "TELECABLE HOCKEY CLUB",
-      "homeScore": 2,
+      "homeScore": 4,
       "awayScore": 2,
       "matchId": "34677",
       "status": "EN JOC",
@@ -954,17 +954,17 @@
       "awayLogo": "/rfep/images/logos_clubes/96_2.png",
       "scheduleIssue": null,
       "videoUrl": "https://www.okliga.tv/player/2440",
-      "capturedAt": "2026-12-19T12:44:55.017Z"
+      "capturedAt": "2026-12-19T13:37:42.423Z"
     },
     {
       "iso": "2026-12-19",
       "time": "13:00",
       "home": "LLEIDANET HC ALPICAT",
       "away": "BEMBIBRE HOCKEY CLUB",
-      "homeScore": 0,
-      "awayScore": 3,
+      "homeScore": 2,
+      "awayScore": 5,
       "matchId": "34679",
-      "status": "EN JOC",
+      "status": "FINAL",
       "homeTeamId": "3736",
       "awayTeamId": "3738",
       "venue": "PAVELLO ANTONI ROURE",
@@ -980,17 +980,20 @@
       "awayLogo": "/rfep/images/logos_clubes/573_3.png",
       "scheduleIssue": null,
       "videoUrl": "https://www.okliga.tv/player/2442",
-      "capturedAt": "2026-12-19T12:44:55.017Z"
+      "capturedAt": "2026-12-19T13:37:42.423Z",
+      "finalDetectedAt": "2026-12-19T13:37:42.423Z",
+      "scoreUpdatedAt": "2026-12-19T13:37:42.423Z",
+      "scoreSource": "RFEP"
     },
     {
       "iso": "2026-12-19",
       "time": "13:00",
       "home": "SPORTING HOQUEI ALCOI ERUM",
       "away": "MARTINELIA MANLLEU",
-      "homeScore": 1,
+      "homeScore": 2,
       "awayScore": 0,
       "matchId": "35602",
-      "status": "EN JOC",
+      "status": "FINAL",
       "homeTeamId": "3683",
       "awayTeamId": "3759",
       "venue": "POLIDEPORTIVO FRANCISCO LAPORTA",
@@ -1006,7 +1009,10 @@
       "awayLogo": "/rfep/images/logos_clubes/manlleu.png",
       "scheduleIssue": null,
       "videoUrl": "https://www.youtube.com/watch?v=5UAfQi3MxIQ",
-      "capturedAt": "2026-12-19T12:22:18.142Z"
+      "capturedAt": "2026-12-19T13:37:42.423Z",
+      "finalDetectedAt": "2026-12-19T13:37:42.423Z",
+      "scoreUpdatedAt": "2026-12-19T13:37:42.423Z",
+      "scoreSource": "RFEP"
     },
     {
       "iso": "2026-12-19",
@@ -1014,7 +1020,7 @@
       "home": "GEIEG",
       "away": "ACORDES",
       "homeScore": 0,
-      "awayScore": 0,
+      "awayScore": 1,
       "matchId": "35421",
       "status": "EN JOC",
       "homeTeamId": "3669",
@@ -1031,8 +1037,8 @@
       "homeLogo": "/rfep/images/logos_clubes/82_1.png",
       "awayLogo": "/rfep/images/logos_clubes/87.png",
       "scheduleIssue": null,
-      "capturedAt": "2026-12-19T12:44:55.017Z"
+      "capturedAt": "2026-12-19T13:37:42.423Z"
     }
   ],
-  "capturedAt": "2026-12-19T12:44:55.017Z"
+  "capturedAt": "2026-12-19T13:37:42.423Z"
 }
