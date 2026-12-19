@@ -3423,6 +3423,7 @@ function zonaokDuelState(row,liveLabel,now){
  if(/FINAL|ACABAT|TERMINAT|FINISHED|FINALIZAD/.test(status))return ['final','Final','Final'];
  if(liveLabel==='LIVE'||/EN JOC|EN JUEGO|EN DIRECTE|LIVE|PLAYING|IN PROGRESS|EN CURS|DESCANS|PRIMER TIEMPO|SEGUNDO TIEMPO/.test(status))return ['live','En joc','En joc'];
  if(scorePresent(row))return ['final','Final','Final'];
+ if(liveLabel==='En joc')return ['live','En joc','En joc'];
  if(liveLabel==='Pendent de resultat'||row.iso&&row.iso<now)return ['pending','Pendent de resultat','Pendent'];
  return ['scheduled','Programat','Prog.'];
 }
