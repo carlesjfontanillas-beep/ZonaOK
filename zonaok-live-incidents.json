@@ -20978,6 +20978,507 @@
           "observedAt": "2026-12-19T17:37:59.902Z"
         }
       ]
+    },
+    "4775|146666": {
+      "fixture": {
+        "iso": "2026-12-19",
+        "time": "17:30",
+        "home": "AMETLLER ORIGEN CP VILAFRANCA",
+        "away": "IGUALADA FEMENÍ GRUPO GUZMÁN",
+        "competition": "NACIONAL CATALANA FEMENINA",
+        "leagueId": "4775",
+        "matchId": "146666",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4775&vista=calendar&partido=146666"
+      },
+      "observedAt": "2026-12-19T17:48:03.105Z",
+      "homeScore": 2,
+      "awayScore": 2,
+      "matchStatus": "EN JOC",
+      "startConfirmed": true,
+      "halfTimeConfirmed": true,
+      "secondPartStarted": true,
+      "officialPeriod": 2,
+      "periodObservedAt": "2026-12-19T17:48:03.105Z",
+      "teamFouls": {
+        "home": 7,
+        "away": 9
+      },
+      "teamFoulsObservedAt": "2026-12-19T17:48:03.105Z",
+      "incidents": [
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "14:03",
+          "team": "IGUALADA FEMENÍ GRUPO GUZMÁN",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA IGUALADA FEMENÍ GRUPO GUZMÁN",
+          "details": [
+            "9",
+            "FALTA IGUALADA FEMENÍ GRUPO GUZMÁN"
+          ],
+          "eventId": "acdae41cf007ab8c01bcd758db1827c52f9cdf4dbfd73ca48ecf32ef39b05b72",
+          "observedAt": "2026-12-19T17:48:03.105Z"
+        },
+        {
+          "event": "timeout",
+          "period": "P2",
+          "matchClock": "14:22",
+          "team": "IGUALADA FEMENÍ GRUPO GUZMÁN",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TEMPS MORT",
+          "details": [
+            "TEMPS MORT",
+            "IGUALADA FEMENÍ GRUPO GUZMÁN"
+          ],
+          "eventId": "89fda9f1543617bd6f1520668ccca275d0f31d846e37bc5df49bff6ba8e4d61a",
+          "observedAt": "2026-12-19T17:48:03.105Z"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "18:21",
+          "team": "IGUALADA FEMENÍ GRUPO GUZMÁN",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA IGUALADA FEMENÍ GRUPO GUZMÁN",
+          "details": [
+            "8",
+            "FALTA IGUALADA FEMENÍ GRUPO GUZMÁN"
+          ],
+          "eventId": "566c085bc97eeacf039557027f0fc434ada911833fd2910240b04ea3e6836554",
+          "observedAt": "2026-12-19T17:48:03.105Z"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "19:22",
+          "team": "AMETLLER ORIGEN CP VILAFRANCA",
+          "player": "#5 BATLLE MORELL, ABRIL",
+          "score": "2-2",
+          "ordinal": 1,
+          "description": "GOL AMETLLER ORIGEN CP VILAFRANCA",
+          "details": [
+            "2 - 2",
+            "GOL AMETLLER ORIGEN CP VILAFRANCA",
+            "#5 BATLLE MORELL, ABRIL"
+          ],
+          "eventId": "db2a041bfdd960c26fee2be370de65d148444b6c6e852a4890ed932ddaa2cea4",
+          "observedAt": "2026-12-19T17:48:03.105Z"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "20:11",
+          "team": "IGUALADA FEMENÍ GRUPO GUZMÁN",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA IGUALADA FEMENÍ GRUPO GUZMÁN",
+          "details": [
+            "7",
+            "FALTA IGUALADA FEMENÍ GRUPO GUZMÁN"
+          ],
+          "eventId": "8657aa34819b1cb1519e353e9d0733057543f388d8737f68774c8b7a673ac5e1",
+          "observedAt": "2026-12-19T17:48:03.105Z"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "00:18",
+          "team": "IGUALADA FEMENÍ GRUPO GUZMÁN",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA IGUALADA FEMENÍ GRUPO GUZMÁN",
+          "details": [
+            "6",
+            "FALTA IGUALADA FEMENÍ GRUPO GUZMÁN"
+          ],
+          "eventId": "a28b9a55949c101996d86e62b9e6cd948fb2e210b36a4ad5b6e984ca899856c3",
+          "observedAt": "2026-12-19T17:48:03.105Z"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "00:20",
+          "team": "IGUALADA FEMENÍ GRUPO GUZMÁN",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA IGUALADA FEMENÍ GRUPO GUZMÁN",
+          "details": [
+            "5",
+            "FALTA IGUALADA FEMENÍ GRUPO GUZMÁN"
+          ],
+          "eventId": "8310a025056e0213b7db509991ab2409dd63ff6d199ddc43be3ea63bb0f7e7e7",
+          "observedAt": "2026-12-19T17:48:03.105Z"
+        },
+        {
+          "event": "card",
+          "period": "P1",
+          "matchClock": "00:40",
+          "team": "IGUALADA FEMENÍ GRUPO GUZMÁN",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARGETA GROGA IGUALADA FEMENÍ GRUPO GUZMÁN",
+          "details": [
+            "TARGETA GROGA IGUALADA FEMENÍ GRUPO GUZMÁN",
+            "E1 PIERNAS FELIU, CARLES"
+          ],
+          "cardType": "yellow",
+          "eventId": "1975c8fb6cccbbcf84a034a2c27e6bd84986624ff33804d51b4b10134e98c121",
+          "observedAt": "2026-12-19T17:48:03.105Z"
+        },
+        {
+          "event": "card",
+          "period": "P1",
+          "matchClock": "00:46",
+          "team": "AMETLLER ORIGEN CP VILAFRANCA",
+          "player": "#8 FLIX LAZARO, VINYET",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARGETA GROGA AMETLLER ORIGEN CP VILAFRANCA",
+          "details": [
+            "TARGETA GROGA AMETLLER ORIGEN CP VILAFRANCA",
+            "#8 FLIX LAZARO, VINYET"
+          ],
+          "cardType": "yellow",
+          "eventId": "4d745b36934ee022bec1431b5a9d4ba10c20962f962a59b9d8ffb25494280cf7",
+          "observedAt": "2026-12-19T17:48:03.105Z"
+        },
+        {
+          "event": "card",
+          "period": "P1",
+          "matchClock": "02:35",
+          "team": "AMETLLER ORIGEN CP VILAFRANCA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARGETA GROGA AMETLLER ORIGEN CP VILAFRANCA",
+          "details": [
+            "TARGETA GROGA AMETLLER ORIGEN CP VILAFRANCA",
+            "E1 BATLLE RODRIGUEZ, ALEX"
+          ],
+          "cardType": "yellow",
+          "eventId": "64cca29c698aeffdf897252f8c5ef89a5d70a6fd3054521e718214285f729630",
+          "observedAt": "2026-12-19T17:48:03.105Z"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "02:35",
+          "team": "AMETLLER ORIGEN CP VILAFRANCA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA AMETLLER ORIGEN CP VILAFRANCA",
+          "details": [
+            "7",
+            "FALTA AMETLLER ORIGEN CP VILAFRANCA"
+          ],
+          "eventId": "cbbaaf72dad05e454e5da30a2c5dfb009748b6f75d7ded595a7bd0d2740c331d",
+          "observedAt": "2026-12-19T17:48:03.105Z"
+        },
+        {
+          "event": "directFoul",
+          "period": "P1",
+          "matchClock": "03:40",
+          "team": "IGUALADA FEMENÍ GRUPO GUZMÁN",
+          "player": "#23 VALVERDE BELLO, ANA",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA DIRECTA PER A IGUALADA FEMENÍ GRUPO GUZMÁN",
+          "details": [
+            "FALTA DIRECTA PER A IGUALADA FEMENÍ GRUPO GUZMÁN",
+            "#23 VALVERDE BELLO, ANA",
+            "SENSE GOL"
+          ],
+          "eventId": "b239e5e883e4cfd780d1a9fcf7567366cd014836717ee1c95f0819f8fddfee28",
+          "observedAt": "2026-12-19T17:48:03.105Z"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "03:43",
+          "team": "AMETLLER ORIGEN CP VILAFRANCA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA AMETLLER ORIGEN CP VILAFRANCA",
+          "details": [
+            "6",
+            "FALTA AMETLLER ORIGEN CP VILAFRANCA"
+          ],
+          "eventId": "530f94e73aea2e229f03eef27e06b79a6d8dac7283646f6e9cb6858770e58f63",
+          "observedAt": "2026-12-19T17:48:03.105Z"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "06:49",
+          "team": "AMETLLER ORIGEN CP VILAFRANCA",
+          "player": "#20 GONZALEZ BAEZA, REBECA",
+          "score": "1-2",
+          "ordinal": 1,
+          "description": "GOL AMETLLER ORIGEN CP VILAFRANCA",
+          "details": [
+            "1 - 2",
+            "GOL AMETLLER ORIGEN CP VILAFRANCA",
+            "#20 GONZALEZ BAEZA, REBECA"
+          ],
+          "eventId": "b30d4a27f4a1d83ff66a4495d4aa48ec026a410200b98921ac1e50e6388beeab",
+          "observedAt": "2026-12-19T17:48:03.105Z"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "06:58",
+          "team": "IGUALADA FEMENÍ GRUPO GUZMÁN",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TEMPS MORT",
+          "details": [
+            "TEMPS MORT",
+            "IGUALADA FEMENÍ GRUPO GUZMÁN"
+          ],
+          "eventId": "d2907e67d0050351d52e8c4ab61a43493888960f1edf9763d7934d7908dfa67a",
+          "observedAt": "2026-12-19T17:48:03.105Z"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "11:32",
+          "team": "AMETLLER ORIGEN CP VILAFRANCA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA AMETLLER ORIGEN CP VILAFRANCA",
+          "details": [
+            "5",
+            "FALTA AMETLLER ORIGEN CP VILAFRANCA"
+          ],
+          "eventId": "064b9605bebea6056ac8234ff2de526b1f17480f04ef08ca6d549944c84550aa",
+          "observedAt": "2026-12-19T17:48:03.105Z"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "14:47",
+          "team": "AMETLLER ORIGEN CP VILAFRANCA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TEMPS MORT",
+          "details": [
+            "TEMPS MORT",
+            "AMETLLER ORIGEN CP VILAFRANCA"
+          ],
+          "eventId": "3850be7b4ca0e9d652a93f73018eee4686f9221ed7f4bc07aff371cc71ef8ca5",
+          "observedAt": "2026-12-19T17:48:03.105Z"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "14:47",
+          "team": "IGUALADA FEMENÍ GRUPO GUZMÁN",
+          "player": "#3 SAD SGRO, MARTINA",
+          "score": "0-2",
+          "ordinal": 1,
+          "description": "GOL IGUALADA FEMENÍ GRUPO GUZMÁN",
+          "details": [
+            "0 - 2",
+            "GOL IGUALADA FEMENÍ GRUPO GUZMÁN",
+            "#3 SAD SGRO, MARTINA"
+          ],
+          "eventId": "47a43158d1430006056ca7df56a4cbd0dae8e182517d0906f7553f07f43949d5",
+          "observedAt": "2026-12-19T17:48:03.105Z"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "15:11",
+          "team": "IGUALADA FEMENÍ GRUPO GUZMÁN",
+          "player": "#23 VALVERDE BELLO, ANA",
+          "score": "0-1",
+          "ordinal": 1,
+          "description": "GOL IGUALADA FEMENÍ GRUPO GUZMÁN",
+          "details": [
+            "0 - 1",
+            "GOL IGUALADA FEMENÍ GRUPO GUZMÁN",
+            "#23 VALVERDE BELLO, ANA"
+          ],
+          "eventId": "3604be905cf9f4a3643d2cda93ae01e709852d7a7df0d472f8ef866a8e07d198",
+          "observedAt": "2026-12-19T17:48:03.105Z"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "15:20",
+          "team": "AMETLLER ORIGEN CP VILAFRANCA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA AMETLLER ORIGEN CP VILAFRANCA",
+          "details": [
+            "4",
+            "FALTA AMETLLER ORIGEN CP VILAFRANCA"
+          ],
+          "eventId": "1d293a8f6808e5b06885b69bd941c1b8fb34317ad041dfee4398d570a72ac2e2",
+          "observedAt": "2026-12-19T17:48:03.105Z"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "15:54",
+          "team": "IGUALADA FEMENÍ GRUPO GUZMÁN",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA IGUALADA FEMENÍ GRUPO GUZMÁN",
+          "details": [
+            "4",
+            "FALTA IGUALADA FEMENÍ GRUPO GUZMÁN"
+          ],
+          "eventId": "16a240ef6090de47ff5c8bfd2b38c2ef6541e9be67c358d0a354ac0a94ffff14",
+          "observedAt": "2026-12-19T17:48:03.105Z"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "16:29",
+          "team": "IGUALADA FEMENÍ GRUPO GUZMÁN",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA IGUALADA FEMENÍ GRUPO GUZMÁN",
+          "details": [
+            "3",
+            "FALTA IGUALADA FEMENÍ GRUPO GUZMÁN"
+          ],
+          "eventId": "dff0b83880ba544463df7d26c89eb8b934ad3889e5119adaa48d46536036b0a4",
+          "observedAt": "2026-12-19T17:48:03.105Z"
+        },
+        {
+          "event": "card",
+          "period": "P1",
+          "matchClock": "16:55",
+          "team": "AMETLLER ORIGEN CP VILAFRANCA",
+          "player": "#64 FERRER BERTRAN, CARLA",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARGETA GROGA AMETLLER ORIGEN CP VILAFRANCA",
+          "details": [
+            "TARGETA GROGA AMETLLER ORIGEN CP VILAFRANCA",
+            "#64 FERRER BERTRAN, CARLA"
+          ],
+          "cardType": "yellow",
+          "eventId": "1e3f92bd9bc150e38bd411dd5b1c3790dc3071a02f8ae208f6cbab51c9749521",
+          "observedAt": "2026-12-19T17:48:03.105Z"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "16:55",
+          "team": "IGUALADA FEMENÍ GRUPO GUZMÁN",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA IGUALADA FEMENÍ GRUPO GUZMÁN",
+          "details": [
+            "2",
+            "FALTA IGUALADA FEMENÍ GRUPO GUZMÁN"
+          ],
+          "eventId": "5d546e986f0fe9110493ce58ec7fa1f2a160eaf613d05922366ca750237e21ae",
+          "observedAt": "2026-12-19T17:48:03.105Z"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "18:04",
+          "team": "AMETLLER ORIGEN CP VILAFRANCA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TEMPS MORT",
+          "details": [
+            "TEMPS MORT",
+            "AMETLLER ORIGEN CP VILAFRANCA"
+          ],
+          "eventId": "623fbba4fe12087f09e25847d024defc1eaa82b446219c9ab9d8620f7b60bd8c",
+          "observedAt": "2026-12-19T17:48:03.105Z"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "18:04",
+          "team": "AMETLLER ORIGEN CP VILAFRANCA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA AMETLLER ORIGEN CP VILAFRANCA",
+          "details": [
+            "3",
+            "FALTA AMETLLER ORIGEN CP VILAFRANCA"
+          ],
+          "eventId": "c2f985d8a09d71e8ff6968fed46e2b5f83e95fb1f43e1591a1a717ce7141f0b7",
+          "observedAt": "2026-12-19T17:48:03.105Z"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "22:31",
+          "team": "AMETLLER ORIGEN CP VILAFRANCA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA AMETLLER ORIGEN CP VILAFRANCA",
+          "details": [
+            "2",
+            "FALTA AMETLLER ORIGEN CP VILAFRANCA"
+          ],
+          "eventId": "6316d7ec9c1e39e4df7719aab503824a782ffdc75fedd1c3c95b3ce10e6cf827",
+          "observedAt": "2026-12-19T17:48:03.105Z"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "23:50",
+          "team": "IGUALADA FEMENÍ GRUPO GUZMÁN",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA IGUALADA FEMENÍ GRUPO GUZMÁN",
+          "details": [
+            "1",
+            "FALTA IGUALADA FEMENÍ GRUPO GUZMÁN"
+          ],
+          "eventId": "e3fca52ff6eb3e65b92cd2b1846bfcee9e99c1734b440989d25a0a42dd3a5956",
+          "observedAt": "2026-12-19T17:48:03.105Z"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "23:55",
+          "team": "AMETLLER ORIGEN CP VILAFRANCA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA AMETLLER ORIGEN CP VILAFRANCA",
+          "details": [
+            "1",
+            "FALTA AMETLLER ORIGEN CP VILAFRANCA"
+          ],
+          "eventId": "e76224f917b66e9b706bd8cb9a47b28242233151a78fea881e78e56b57ca464e",
+          "observedAt": "2026-12-19T17:48:03.105Z"
+        }
+      ]
     }
   }
 }
