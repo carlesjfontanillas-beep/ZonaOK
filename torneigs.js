@@ -119,7 +119,7 @@ if(typeof document!=='undefined')(()=>{
    const links=$('public-list');links.replaceChildren();
    const horta=elt('a','VI Torneig de Nadal UE Horta');horta.href='torneigs.html';links.append(horta);
    for(const t of p.rows||[]){const a=elt('a',t.name);a.href=publicUrl(t.id);links.append(a)}
-  }catch{publicReady=false;form.querySelector('button[type=submit]').disabled=true;if(selected)status.textContent='Ara no s’ha pogut llegir el registre públic de torneigs.';else if(!$('setup').hidden)status.textContent='La publicació pública encara no està disponible. El torneig no es desarà.';}
+  }catch{publicReady=false;form.querySelector('button[type=submit]').disabled=true;if(selected)status.textContent='Ara no s’ha pogut llegir el registre públic de torneigs.';else if(!$('setup').hidden)status.textContent='La publicació pública encara no està disponible. Pots desar un esborrany.';}
  }
  const includes=(label,q)=>canon(q).split(' ').filter(Boolean).every(w=>canon(label).includes(w));
  function venueSearch(){
@@ -259,8 +259,49 @@ if(typeof document!=='undefined')(()=>{
    draw($('bracket'),cs,feed);
   }catch{status.textContent='Ara no s’ha pogut carregar el programa públic.';}
  }
- function readDrafts(){const d=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(d))throw Error('No s’ha pogut llegir el registre privat. No s’ha modificat.');return d;}
- function showDrafts(){try{const list=readDrafts();$('drafts').replaceChildren();for(const d of list){const o=elt('option',d.name);o.value=d.id;$('drafts').append(o)} $('open').hidden=$('draft-pick').hidden=!list.length;}catch{status.textContent='Els esborranys no es poden llegir en aquest dispositiu.'}}
+ let loadedDrafts=new Map(),storageOp=Promise.resolve(),database;
+ function draftDb(){
+  if(!('indexedDB' in window))return Promise.reject(Error('No disponible'));
+  return database??=new Promise((resolve,reject)=>{
+    const req=indexedDB.open('zonaok-torneigs-privats',1);
+    req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('drafts'))req.result.createObjectStore('drafts',{keyPath:'id'})};
+    req.onerror=()=>reject(req.error);req.onblocked=()=>reject(Error('Bloquejat'));req.onsuccess=()=>resolve(req.result);
+  }).catch(e=>{database=null;throw e;});
+ }
+ async function dbAction(mode, action){
+   const db=await draftDb();
+   return new Promise((resolve,reject)=>{
+    const tx=db.transaction('drafts',mode),req=action(tx.objectStore('drafts'));
+    tx.oncomplete=()=>resolve(req.result);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);
+   });
+ }
+ function legacyDrafts(){
+  const raw=JSON.parse(localStorage.getItem(KEY)||'[]');
+  if(!Array.isArray(raw))throw Error('Registre d’esborranys no vàlid');
+  return raw.map(d=>d?.draft?d:{id:d?.id,draft:d,savedAt:0,revision:null}).filter(d=>d.id&&Array.isArray(d.draft?.categories));
+ }
+ function mergeDrafts(batch){
+  for(const d of batch||[])if(d?.id&&Array.isArray(d.draft?.categories)&&(!loadedDrafts.has(d.id)||(d.savedAt||0)>loadedDrafts.get(d.id).savedAt))loadedDrafts.set(d.id,d);
+ }
+ async function readDrafts(){
+  try{mergeDrafts(legacyDrafts())}catch{}
+  try{mergeDrafts(await dbAction('readonly',store=>store.getAll()))}catch{}
+ }
+ function showDrafts(){
+  const list=[...loadedDrafts.values()].sort((a,b)=>b.savedAt-a.savedAt);$('drafts').replaceChildren();
+  for(const d of list){const o=elt('option',d.draft.name||'Torneig sense nom');o.value=d.id;$('drafts').append(o)}
+  $('open').hidden=$('draft-pick').hidden=!list.length;
+ }
+ async function putDraft(d){
+  await readDrafts();
+  // One private record, with a second copy where available; never sent to the public registry.
+  const results=await Promise.allSettled([dbAction('readwrite',store=>store.put(d)),Promise.resolve().then(()=>{
+    const latest=legacyDrafts();
+    localStorage.setItem(KEY,JSON.stringify([...latest.filter(x=>x.id!==d.id),d]));
+  })]);
+  if(results.every(x=>x.status==='rejected'))throw Error('Aquest dispositiu no ha pogut desar l’esborrany. El formulari continua obert.');
+  loadedDrafts.set(d.id,d);showDrafts();
+ }
  function category(label){return {id:id(),label,groups:{A:[],B:[]},points:{win:3,draw:1,loss:0},fixtures:[]}}
  const teamList=s=>[...new Set(s.split(';').map(s=>s.trim()).filter(Boolean))];
  function field(container,title,type,value,update,opts={}){
@@ -314,9 +355,21 @@ if(typeof document!=='undefined')(()=>{
   }
   preview();
  }
- function open(d,rev=null){draft=d;form.querySelector('button[type=submit]').disabled=!publicReady;if(!publicReady)status.textContent='La publicació pública encara no està disponible. El torneig no es desarà.';editingRev=rev;$('browse').hidden=true;$('setup').hidden=false;$('name').value=d.name||'';$('venue-edit').value=d.location||'';renderEdit();$('name').focus()}
+ function open(d,rev=null){draft=d;form.querySelector('button[type=submit]').disabled=!publicReady;if(!publicReady)status.textContent='La publicació pública encara no està disponible. Pots desar un esborrany.';editingRev=rev;$('browse').hidden=true;$('setup').hidden=false;$('name').value=d.name||'';$('venue-edit').value=d.location||'';renderEdit();$('name').focus()}
  $('new').onclick=()=>open({id:id(),name:'',location:'',categories:[]});
- showDrafts();$('open').onclick=()=>{try{const d=readDrafts().find(d=>d.id===$('drafts').value);if(d)open(d)}catch{status.textContent='No s’ha pogut obrir l’esborrany.'}};
+ void readDrafts().then(showDrafts);
+ $('open').onclick=()=>{const d=loadedDrafts.get($('drafts').value);if(d)open(structuredClone(d.draft),d.revision)};
+ $('save-draft').onclick=async()=>{
+  if(!draft||$('save-draft').disabled)return;
+  draft.name=$('name').value.trim();draft.location=$('venue-edit').value.trim();
+  const packet={id:draft.id,draft:structuredClone(draft),revision:editingRev,savedAt:Date.now()};
+  $('save-draft').disabled=true;
+  const saving=storageOp.then(()=>putDraft(packet));
+  storageOp=saving.catch(()=>{});
+  try{await saving;status.textContent='Esborrany desat en aquest dispositiu. No s’ha publicat.';}
+  catch(e){status.textContent=e.message;}
+  finally{$('save-draft').disabled=false;}
+ };
  $('close').onclick=()=>{$('browse').hidden=false;$('setup').hidden=true;showDrafts()};
  $('edit-public').onclick=()=>{if(publicRecord)open(structuredClone(publicRecord.tournament),publicRecord.revision)};
  venueSearch();
