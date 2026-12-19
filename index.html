@@ -917,7 +917,11 @@ body main.app #home-cards.zok-home-paged[data-visors="2"]>.zok-friendly-card.zok
 #home-cards>.zok-home-official .zok-duel-provenance{display:none;font-size:.86em;font-weight:650;line-height:1.15;text-align:center}
 #home-cards[data-visors="1"]>.zok-home-official .zok-duel-provenance:not([hidden]),#home-cards[data-visors="2"]>.zok-home-official .zok-duel-provenance:not([hidden]){display:block}
 #home-cards:is([data-visors="1"],[data-visors="2"])>.zok-home-official .middle .zok-duel-state{flex-direction:column;gap:2px}
-#home-cards[data-visors="1"]>.zok-home-official .zok-duel-user-fouls:not([hidden]){display:inline-flex!important;justify-content:center;max-width:100%;margin-top:5px;padding:2px 6px;border-radius:6px;color:#16344b;background:#ffeff3;font-size:clamp(10px,2.7vw,13px);line-height:1.15;font-weight:750;white-space:nowrap}
+body main.app #home-cards.zok-home-paged[data-visors="1"]>.zok-home-official:is([data-zok-duel-state="live"],[data-zok-duel-state="final"]) > .teams{grid-template-columns:minmax(0,1fr) clamp(100px,30vw,132px) minmax(0,1fr)!important}
+#home-cards[data-visors="1"]>.zok-home-official[data-zok-duel-state="live"]:not([data-zok-duel-provisional]) .zok-duel-status-long,
+#home-cards[data-visors="1"]>.zok-home-official[data-zok-duel-state="final"] .zok-duel-status-long,
+#home-cards[data-visors="1"]>.zok-home-official[data-zok-duel-provisional] .zok-duel-state:has(.zok-duel-provenance:not([hidden])) .zok-duel-status-long{max-width:100%;font-size:clamp(15px,4.6vw,20px);line-height:1.04;overflow-wrap:anywhere}
+#home-cards[data-visors="1"]>.zok-home-official .zok-duel-user-fouls:not([hidden]){display:inline-flex!important;justify-content:center;text-align:center;box-sizing:border-box;max-width:100%;margin-top:5px;padding:3px 6px;border-radius:6px;color:#16344b;background:#ffeff3;font-size:clamp(13px,4.1vw,17px);line-height:1.15;font-weight:800;white-space:normal;overflow-wrap:anywhere}
 #home-cards>.zok-home-official .zok-duel-action{display:inline-grid!important;place-items:center;flex:none;width:30px;height:28px;min-height:0!important;padding:0!important;margin:0!important;border:1px solid #234f67!important;border-radius:8px;background:#153d57!important;color:#fff!important}
 #home-cards>.zok-home-official .zok-duel-action svg{width:16px;height:16px}
 #home-cards>.zok-home-official .zok-duel-bell:disabled{opacity:.55;cursor:default}
