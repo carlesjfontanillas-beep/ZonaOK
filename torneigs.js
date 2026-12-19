@@ -73,6 +73,7 @@ if(typeof document!=='undefined')(()=>{
  const $=s=>document.getElementById(s);
  const elt=(tag,text,cls)=>{let n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n};
  const form=$('form'), ed=$('categories'), status=$('notice');
+ let publicReady=false;
  let base=null, feed=new Map(), draft=null, editingRev=null, publicRecord=null;
  const registry='https://zonaok-trainings.carles-j-fontanillas.workers.dev/v1/tournaments';
  const selected=new URL(location.href).searchParams.get('torneig');
@@ -113,10 +114,12 @@ if(typeof document!=='undefined')(()=>{
   try{
    const p=await pull(registry);
    if(p.schema!=='zonaok-torneigs-v1')throw Error('Format inesperat');
+   publicReady=true;form.querySelector('button[type=submit]').disabled=false;
+   if(status.textContent.startsWith('La publicació pública encara'))status.textContent='';
    const links=$('public-list');links.replaceChildren();
    const horta=elt('a','VI Torneig de Nadal UE Horta');horta.href='torneigs.html';links.append(horta);
    for(const t of p.rows||[]){const a=elt('a',t.name);a.href=publicUrl(t.id);links.append(a)}
-  }catch{if(selected)status.textContent='Ara no s’ha pogut llegir el registre públic de torneigs.';}
+  }catch{publicReady=false;form.querySelector('button[type=submit]').disabled=true;if(selected)status.textContent='Ara no s’ha pogut llegir el registre públic de torneigs.';else if(!$('setup').hidden)status.textContent='La publicació pública encara no està disponible. El torneig no es desarà.';}
  }
  const includes=(label,q)=>canon(q).split(' ').filter(Boolean).every(w=>canon(label).includes(w));
  function venueSearch(){
@@ -265,7 +268,7 @@ if(typeof document!=='undefined')(()=>{
   }
   preview();
  }
- function open(d,rev=null){draft=d;editingRev=rev;$('browse').hidden=true;$('setup').hidden=false;$('name').value=d.name||'';$('venue-edit').value=d.location||'';renderEdit();$('name').focus()}
+ function open(d,rev=null){draft=d;form.querySelector('button[type=submit]').disabled=!publicReady;if(!publicReady)status.textContent='La publicació pública encara no està disponible. El torneig no es desarà.';editingRev=rev;$('browse').hidden=true;$('setup').hidden=false;$('name').value=d.name||'';$('venue-edit').value=d.location||'';renderEdit();$('name').focus()}
  $('new').onclick=()=>open({id:id(),name:'',location:'',categories:[]});
  showDrafts();$('open').onclick=()=>{try{const d=readDrafts().find(d=>d.id===$('drafts').value);if(d)open(d)}catch{status.textContent='No s’ha pogut obrir l’esborrany.'}};
  $('close').onclick=()=>{$('browse').hidden=false;$('setup').hidden=true;showDrafts()};
@@ -293,9 +296,9 @@ if(typeof document!=='undefined')(()=>{
    if(check.schema!=='zonaok-torneigs-v1'||check.tournament?.id!==p.id||check.revision!==p.revision)throw Error('Desat al servidor. Encara no he pogut comprovar la vista pública.');
    location.assign(publicUrl(p.id));
   }catch(err){status.textContent=err.message||'No s’ha pogut publicar el torneig.'}
-  finally{button.disabled=false}
+  finally{button.disabled=!publicReady}
  };
  if(location.hash==='#nou')$('new').onclick();
- void loadRegistry();void publicView();setInterval(()=>{if(!document.hidden)void publicView()},60000);
+ void loadRegistry();void publicView();setInterval(()=>{if(!document.hidden){void loadRegistry();void publicView()}},60000);
 })();
 
