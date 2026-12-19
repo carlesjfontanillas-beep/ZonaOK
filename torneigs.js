@@ -68,11 +68,36 @@ function label(s){
  const pred=/^@(guany|perd):(.+)$/.exec(s||'');
  return pred?(pred[1]==='guany'?'Guanyador ':'Perdedor ')+pred[2].split('-').at(-1).toUpperCase():s||'Per confirmar';
 }
-if(typeof module!=='undefined')module.exports={resolve,confirmedRanks};
+function addFixture(c,phase,prefix,venue,home='',away=''){
+ const ids=new Set(c.fixtures.flatMap(f=>[f.id,...[f.home,f.away].map(x=>/^@(guany|perd):(.+)$/.exec(x||'')?.[2])]).filter(Boolean).map(x=>x.toLowerCase()));
+ let n=1;while(ids.has(prefix+n))n++;
+ const f={id:prefix+n,phase,date:c.fixtures.map(f=>f.date).filter(Boolean).sort().at(-1)||'',time:'',venue,home,away};
+ c.fixtures.push(f);return f;
+}
+function hasBracket(c){return c.fixtures.some(f=>/semi.?final|^final(?:$|\s)/i.test(f.phase))}
+function addBracket(c,venue){
+ if(hasBracket(c)||!['A','B'].every(g=>c.groups[g].length>=2))return [];
+ const sf1=addFixture(c,'Semifinal 1','sf',venue,'@A1','@B2');
+ const sf2=addFixture(c,'Semifinal 2','sf',venue,'@B1','@A2');
+ const final=addFixture(c,'Final','final-',venue,'@guany:'+sf1.id,'@guany:'+sf2.id);
+ return [sf1,sf2,final];
+}
+function renameFixture(c,f,next){
+ const old=f.id;
+ if(old===next)return true;
+ if(!/^[a-z0-9][a-z0-9-]{0,59}$/i.test(next)||c.fixtures.some(x=>x!==f&&x.id.toLowerCase()===next.toLowerCase()))return false;
+ for(const x of c.fixtures)for(const k of ['home','away']){
+  const ref=/^@(guany|perd):(.+)$/.exec(x[k]||'');
+  if(ref?.[2]===old)x[k]='@'+ref[1]+':'+next;
+ }
+ f.id=next;return true;
+}
+if(typeof module!=='undefined')module.exports={resolve,confirmedRanks,addFixture,addBracket,renameFixture};
 if(typeof document!=='undefined')(()=>{
  const $=s=>document.getElementById(s);
  const elt=(tag,text,cls)=>{let n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n};
  const form=$('form'), ed=$('categories'), status=$('notice');
+ const unavailable='Ara no es pot publicar. Pots desar l’esborrany en aquest dispositiu i tornar-ho a provar més tard.';
  let publicReady=false;
  let base=null, feed=new Map(), draft=null, editingRev=null, publicRecord=null;
  const registry='https://zonaok-trainings.carles-j-fontanillas.workers.dev/v1/tournaments';
@@ -87,16 +112,37 @@ if(typeof document!=='undefined')(()=>{
  function draw(host,categories,results){
   host.replaceChildren();
   for(const c of categories){
-   const el=elt('section',null,'category');el.append(elt('h3',c.label||'Categoria'));
+   const el=elt('section',null,'category zok-t-program');el.append(elt('h3',c.label||'Categoria'));
+   const blocks=new Map();
    for(const f of resolve(c,results).sort(order)){
-    const row=elt('div',null,'zok-t-fixture'), dt=elt('div',null,'detail'), duel=elt('div',null,'duel');
-    dt.append(elt('span',f.phase,'phase'),elt('small',[dateLabel(f.date),f.time,f.venue].filter(Boolean).join(' · ')));
-    duel.append(elt('strong',f.home||label(f.homeRef)),document.createTextNode(f.result?' '+f.result.homeScore+'–'+f.result.awayScore+' ':' – '),elt('strong',f.away||label(f.awayRef)));
-    if(f.result&&f.winner&&f.result.homeScore===f.result.awayScore)duel.append(elt('small','Desempat: '+f.winner));
-    else if(!f.home||!f.away)duel.append(elt('small','Pendent de la classificació o del desempat'));
-    row.append(dt,duel);el.append(row);
+    const key=groupOf(f);
+    const section=key?'Grup '+key:/semi.?final|final|posici|eliminat|lloc|creuament|quart|vuitè/i.test(f.phase)?'Eliminatòries':'Altres partits';
+    if(!blocks.has(section))blocks.set(section,[]);
+    blocks.get(section).push(f);
    }
-   host.append(el);
+   const grid=elt('div',null,'zok-t-stage-grid');
+   for(const title of ['Grup A','Grup B','Eliminatòries','Altres partits']){
+    const fixtures=blocks.get(title);if(!fixtures)continue;
+    const stage=elt('section',null,'zok-t-stage'+(title==='Eliminatòries'?' zok-t-knockout':''));
+    const heading=elt('div',null,'zok-t-stage-title');
+    heading.append(elt('h4',title),elt('span',fixtures.length+(fixtures.length===1?' partit':' partits')));
+    stage.append(heading);
+    for(const f of fixtures){
+     const row=elt('article',null,'zok-t-fixture'), dt=elt('div',null,'detail'), duel=elt('div',null,'zok-t-public-duel');
+     dt.append(elt('span',f.phase||'Fase per definir','phase'),elt('small',[dateLabel(f.date),f.time,f.venue].filter(Boolean).join(' · ')));
+     const local=elt('div',null,'zok-t-duel-side'), visit=elt('div',null,'zok-t-duel-side');
+     local.append(elt('small','Local'),elt('strong',f.home||label(f.homeRef),f.winner&&same(f.winner,f.home)?'zok-t-winner':null));
+     visit.append(elt('small','Visitant'),elt('strong',f.away||label(f.awayRef),f.winner&&same(f.winner,f.away)?'zok-t-winner':null));
+     duel.append(local,elt('span',f.result?f.result.homeScore+'–'+f.result.awayScore:'vs','zok-t-duel-score'),visit);
+     if(/^final$/i.test(f.phase||''))row.classList.add('zok-t-final');
+     row.append(dt,duel);
+     if(f.result&&f.winner&&f.result.homeScore===f.result.awayScore)row.append(elt('small','Desempat: '+f.winner));
+     else if(!f.home||!f.away)row.append(elt('small','Pendent de la classificació o del desempat'));
+     stage.append(row);
+    }
+    grid.append(stage);
+   }
+   el.append(grid);host.append(el);
   }
  }
  const pull=async u=>{let r=await fetch(u,{cache:'no-store'});if(!r.ok)throw Error('No disponible');return r.json()};
@@ -115,11 +161,12 @@ if(typeof document!=='undefined')(()=>{
    const p=await pull(registry);
    if(p.schema!=='zonaok-torneigs-v1')throw Error('Format inesperat');
    publicReady=true;form.querySelector('button[type=submit]').disabled=false;
-   if(status.textContent.startsWith('La publicació pública encara'))status.textContent='';
+   if(status.textContent===unavailable)status.textContent='';
    const links=$('public-list');links.replaceChildren();
-   const horta=elt('a','VI Torneig de Nadal UE Horta');horta.href='torneigs.html';links.append(horta);
-   for(const t of p.rows||[]){const a=elt('a',t.name);a.href=publicUrl(t.id);links.append(a)}
-  }catch{publicReady=false;form.querySelector('button[type=submit]').disabled=true;if(selected)status.textContent='Ara no s’ha pogut llegir el registre públic de torneigs.';else if(!$('setup').hidden)status.textContent='La publicació pública encara no està disponible. Pots desar un esborrany.';}
+   if(selected){const horta=elt('a','VI Torneig de Nadal UE Horta');horta.href='torneigs.html';links.append(horta);}
+   for(const t of p.rows||[]){if(t.id===selected)continue;const a=elt('a',t.name);a.href=publicUrl(t.id);links.append(a)}
+   links.hidden=!links.childElementCount;
+  }catch{publicReady=false;form.querySelector('button[type=submit]').disabled=true;if(!$('setup').hidden){if(!status.textContent||status.textContent===unavailable)status.textContent=unavailable;}else if(selected&&!publicRecord){status.textContent='Ara no s’ha pogut llegir el registre públic de torneigs.';}}
  }
  const includes=(label,q)=>canon(q).split(' ').filter(Boolean).every(w=>canon(label).includes(w));
  function venueSearch(){
@@ -237,7 +284,7 @@ if(typeof document!=='undefined')(()=>{
     const p=await pull(registry+'?id='+encodeURIComponent(selected));
     if(p.schema!=='zonaok-torneigs-v1'||p.tournament?.id!==selected||!Number.isInteger(p.revision))throw Error('Format inesperat');
     publicRecord=p;
-    $('title').textContent=p.tournament.name;$('venue').textContent=p.tournament.location;$('rules').textContent='';
+    $('title').textContent=p.tournament.name;$('venue').textContent=p.tournament.location;$('rules').textContent='';$('public-rules').hidden=true;
     $('official').hidden=true;draw($('bracket'),p.tournament.categories,new Map());
     if(publisherToken()){
      const mine=await post({action:'mine'}).catch(()=>null);
@@ -254,7 +301,7 @@ if(typeof document!=='undefined')(()=>{
     for(const id of worker.value?.removed||[])feed.delete(id);
    }
    for(const r of resultats.value?.rows||[])if(score(r)&&r.home&&r.away)feed.set(r.id,r);
-   $('title').textContent=base.name;$('venue').textContent=base.location;$('rules').textContent=base.rules;
+   $('title').textContent=base.name;$('venue').textContent=base.location;$('rules').textContent=base.rules;$('public-rules').hidden=!base.rules;
    const cs=base.categories.map(c=>({...c,ranks:resultats.value?.ranks?.[c.id]}));
    draw($('bracket'),cs,feed);
   }catch{status.textContent='Ara no s’ha pogut carregar el programa públic.';}
@@ -326,15 +373,61 @@ if(typeof document!=='undefined')(()=>{
    }
    box.append(advanced);
    if(c.points){const p=elt('div',null,'bar');advanced.append(p);for(const [key,t] of [['win','Victòria'],['draw','Empat'],['loss','Derrota']])field(p,'Punts · '+t,'number',c.points[key],v=>c.points[key]=v,{required:true});}
-   const hint=elt('small','A cada partit pots triar un equip, una posició de grup o el guanyador o perdedor d’un altre partit. Un desempat no confirmat queda pendent.');box.append(hint);
+   const editor=elt('div',null,'zok-t-fixtures-edit');
+   const toolbar=elt('div',null,'bar zok-t-bracket-tools');
+   const how=elt('small','Pots preparar les eliminatòries abans de jugar. En un creuament, tria una posició de grup (p. ex. «1r del grup A») o el guanyador d’un altre partit. Deixa els gols buits.');
+   const add=elt('button','+ Partit');add.type='button';
+   add.onclick=()=>{addFixture(c,'Grup A','p',$('venue-edit').value.trim());renderEdit();scrollToEditor(c.label);};
+   const knockout=elt('button','+ Semifinals i final');knockout.type='button';knockout.className='zok-t-bracket-button';
+   knockout.disabled=hasBracket(c);
+   knockout.onclick=()=>{
+    if(!addBracket(c,$('venue-edit').value.trim()).length){status.textContent='Afegeix almenys dos equips al grup A i dos al B per generar les semifinals.';return;}
+    status.textContent='Semifinals i final afegides. Ara posa el dia, l’hora i la pista de cada partit.';renderEdit();scrollToEditor(c.label,true);
+   };
+   const addSemi=elt('button','+ Semifinal');addSemi.type='button';
+   addSemi.onclick=()=>{
+    const f=addFixture(c,'Semifinal','sf',$('venue-edit').value.trim());
+    f.phase='Semifinal '+f.id.slice(2);
+    status.textContent='Tria els participants de la semifinal: equips o posicions de grup.';
+    renderEdit();scrollToEditor(c.label,f.id);
+   };
+   const addFinal=elt('button','+ Final');addFinal.type='button';
+   addFinal.onclick=()=>{
+    const semis=c.fixtures.filter(f=>/^semi.?final/i.test(f.phase));
+    const f=addFixture(c,'Final','final-',$('venue-edit').value.trim(),...(
+     semis.length===2?semis.map(s=>'@guany:'+s.id):['','']
+    ));
+    status.textContent=semis.length===2?'Final vinculada a les dues semifinals. Pots canviar els creuaments.':'Tria qui hi arribarà: un equip, una posició de grup o el guanyador d’un altre partit.';
+    renderEdit();scrollToEditor(c.label,f.id);
+   };
+   toolbar.append(add,addSemi,addFinal,knockout);box.append(elt('h4','Partits i eliminatòries','zok-t-editor-title'),how,toolbar,editor);
+   if(knockout.disabled)toolbar.append(elt('small','Aquesta categoria ja té eliminatòries.'));
+
    for(const f of c.fixtures){
-    const row=elt('div',null,'editrow');box.append(row);
+    const row=elt('article',null,'editrow');row.dataset.phase=f.phase;row.dataset.fixtureId=f.id;if(/semi.?final|^final/i.test(f.phase))row.classList.add('zok-t-edit-knockout');editor.append(row);
+    const config=elt('div',null,'zok-t-match-config');
+    const slots=elt('div',null,'zok-t-match-slots');
+    const actions=elt('div',null,'zok-t-match-actions');
+    row.append(config,slots,actions);
     const set=k=>v=>{f[k]=v;if(k==='homeScore'||k==='awayScore'||k==='winner')delete f.lockedSides};
-    field(row,'Codi de partit','text',f.id,set('id'),{required:true});
-    field(row,'Fase','text',f.phase,set('phase'),{placeholder:'Grup A, Grup B, Final…',required:true});
+    const code=field(config,'Codi de partit','text',f.id,n=>{
+     const old=f.id,next=n.trim();
+     if(!renameFixture(c,f,next)){code.value=f.id;status.textContent='El codi ha de ser únic i només pot tenir lletres, números i guionets.';return;}
+     code.value=next;row.dataset.fixtureId=next;
+     if(old===next)return;
+     for(const picker of editor.querySelectorAll('.zok-t-match-side select')){
+      const selected=picker.value;
+      for(const o of picker.options){
+       const ref=/^@(guany|perd):(.+)$/.exec(o.value);
+       if(ref?.[2]===old){o.value='@'+ref[1]+':'+next;o.textContent=(ref[1]==='guany'?'Guanyador':'Perdedor')+' · '+(f.phase||next)+' ('+next+')';if(selected==='@'+ref[1]+':'+old)picker.value=o.value;}
+      }
+     }
+    },{required:true});
+    field(config,'Fase','text',f.phase,set('phase'),{placeholder:'Grup A, Grup B, Final…',required:true});
     for(const [k,t] of [['date','Dia'],['time','Hora'],['venue','Pista']])
-     field(row,t,k==='date'?'date':k==='time'?'time':'text',f[k],set(k),{required:true,wide:k==='venue'});
+     field(config,t,k==='date'?'date':k==='time'?'time':'text',f[k],set(k),{required:true,wide:k==='venue'});
     for(const [k,title] of [['home','Local'],['away','Visitant']]){
+     const side=elt('div',null,'zok-t-match-side');slots.append(side);
      const pickItems=()=>{
       const values=new Map([['','Tria equip o creuament']]);
       for(const t of [...c.groups.A,...c.groups.B])values.set(t,t);
@@ -343,19 +436,29 @@ if(typeof document!=='undefined')(()=>{
       if(f[k]&&!values.has(f[k]))values.set(f[k],label(f[k]));
       return values;
      };
-     const picker=field(row,title,'text',f[k],set(k),{items:pickItems(),required:true,wide:true});
+     const picker=field(side,title,'text',f[k],set(k),{items:pickItems(),required:true,wide:true});
      picker.addEventListener('focus',()=>{picker.replaceChildren();for(const [val,txt] of pickItems()){const o=elt('option',txt);o.value=val;picker.append(o)}picker.value=f[k]||'';});
+     const scoreKey=k==='home'?'homeScore':'awayScore';
+     field(side,k==='home'?'Gols local':'Gols visitant','number',f[scoreKey],set(scoreKey));
     }
-    field(row,'Gols local','number',f.homeScore,set('homeScore'));
-    field(row,'Gols visitant','number',f.awayScore,set('awayScore'));
-    field(row,'Guanyador si empat','text',f.winner,set('winner'),{items:[['','Pendent'],['home','Local'],['away','Visitant']]});
-    const del=elt('button','Treu partit');del.type='button';del.onclick=()=>{c.fixtures=c.fixtures.filter(x=>x!==f);renderEdit()};row.append(del);
+    field(actions,'Guanyador si empat','text',f.winner,set('winner'),{items:[['','Pendent'],['home','Local'],['away','Visitant']]});
+    const del=elt('button','Treu partit');del.type='button';del.onclick=()=>{
+     if(c.fixtures.some(x=>x!==f&&[x.home,x.away].some(ref=>ref==='@guany:'+f.id||ref==='@perd:'+f.id))){
+      status.textContent='Aquest partit alimenta un altre creuament. Canvia primer el local o el visitant del partit següent.';return;
+     }
+     c.fixtures=c.fixtures.filter(x=>x!==f);renderEdit()
+    };actions.append(del);
    }
-   const add=elt('button','+ Partit');add.type='button';add.onclick=()=>{c.fixtures.push({id:'p'+(c.fixtures.length+1),phase:'Grup A',date:c.fixtures.at(-1)?.date||'',time:'',venue:draft.location||'',home:'',away:''});renderEdit()};box.append(add);
   }
   preview();
  }
- function open(d,rev=null){draft=d;form.querySelector('button[type=submit]').disabled=!publicReady;if(!publicReady)status.textContent='La publicació pública encara no està disponible. Pots desar un esborrany.';editingRev=rev;$('browse').hidden=true;$('setup').hidden=false;$('name').value=d.name||'';$('venue-edit').value=d.location||'';renderEdit();$('name').focus()}
+ function scrollToEditor(label,fixture=null){
+  const sections=[...ed.children];const box=sections.find(el=>el.querySelector('h3')?.textContent===label);
+  const hits=box?.querySelectorAll('.editrow');
+  const target=fixture===true?box?.querySelector('.zok-t-edit-knockout'):fixture?[...hits||[]].find(el=>el.dataset.fixtureId===fixture):hits?.[hits.length-1];
+  target?.scrollIntoView({block:'start'});
+ }
+ function open(d,rev=null){draft=d;form.querySelector('button[type=submit]').disabled=!publicReady;status.textContent=publicReady?'':unavailable;editingRev=rev;$('browse').hidden=true;$('manage').hidden=true;$('setup').hidden=false;$('name').value=d.name||'';$('venue-edit').value=d.location||'';renderEdit();$('name').focus()}
  $('new').onclick=()=>open({id:id(),name:'',location:'',categories:[]});
  void readDrafts().then(showDrafts);
  $('open').onclick=()=>{const d=loadedDrafts.get($('drafts').value);if(d)open(structuredClone(d.draft),d.revision)};
@@ -370,7 +473,7 @@ if(typeof document!=='undefined')(()=>{
   catch(e){status.textContent=e.message;}
   finally{$('save-draft').disabled=false;}
  };
- $('close').onclick=()=>{$('browse').hidden=false;$('setup').hidden=true;showDrafts()};
+ $('close').onclick=()=>{$('browse').hidden=false;$('manage').hidden=false;$('setup').hidden=true;status.textContent='';showDrafts()};
  $('edit-public').onclick=()=>{if(publicRecord)open(structuredClone(publicRecord.tournament),publicRecord.revision)};
  venueSearch();
  form.onsubmit=async e=>{
@@ -379,6 +482,7 @@ if(typeof document!=='undefined')(()=>{
    if(!draft.name)throw Error('Posa un nom al torneig.');
    for(const c of draft.categories){
     const ids=new Set(c.fixtures.map(f=>f.id));
+    if(c.fixtures.some(f=>[f.home,f.away].some(x=>{const m=/^@([AB])([1-9]\d*)$/.exec(x||'');return m&&+m[2]>c.groups[m[1]].length})))throw Error('Un creuament demana una posició de grup que encara no té prou equips.');
     if(ids.size!==c.fixtures.length)throw Error('Els codis de partit no es poden repetir dins una categoria.');
     if(c.fixtures.some(f=>(f.homeScore!=null||f.awayScore!=null)&&!score(f)))throw Error('Posa els dos gols o deixa els dos camps buits.');
     const deps=new Map(c.fixtures.map(f=>[f.id,[f.home,f.away].map(x=>/^@(guany|perd):(.+)$/.exec(x)?.[2]).filter(Boolean)]));
