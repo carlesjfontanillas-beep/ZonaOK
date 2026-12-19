@@ -1,6 +1,6 @@
 {
   "source": "RFEP",
-  "capturedAt": "2026-12-19T16:02:46.674Z",
+  "capturedAt": "2026-12-19T16:17:59.475Z",
   "rows": [
     {
       "leagueId": "3569",
@@ -23466,8 +23466,127 @@
         "videoUrl": "https://www.okliga.tv/player/2441",
         "internalId": "rfep:2026/2027:3569:dd8256813746433d5b3a6ebb5cb1c3898be2ba83f6ad6d8a3618d4f598e6a428"
       },
-      "capturedAt": "2026-12-19T16:02:46.674Z",
+      "capturedAt": "2026-12-19T16:17:59.475Z",
       "incidents": [
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "10:34",
+          "team": "MARINEDA HOCKEY",
+          "player": "#19 MALDONADO GARCÍA, ANA LUCÍA",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARJETA AZUL MARINEDA HOCKEY",
+          "details": [
+            "TARJETA AZUL MARINEDA HOCKEY",
+            "#19 MALDONADO GARCÍA, ANA LUCÍA"
+          ],
+          "observedAt": "2026-12-19T16:17:59.475Z",
+          "cardType": "blue",
+          "eventId": "0701edbea3a5333dc4f006575cb4f4d354f9b4b3fa007e7d7a4eb41934c718e8"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "10:34",
+          "team": "FENIE ENERGIA CERDANYOLA CCH",
+          "player": "#13 SOLÉ ADELL, GEMMA",
+          "score": "1-4",
+          "ordinal": 1,
+          "description": "GOL FENIE ENERGIA CERDANYOLA CCH",
+          "details": [
+            "1 - 4",
+            "GOL FENIE ENERGIA CERDANYOLA CCH",
+            "#13 SOLÉ ADELL, GEMMA"
+          ],
+          "observedAt": "2026-12-19T16:17:59.475Z",
+          "eventId": "eb286142467ceed5bf75a197f894977c557ad97c68ab23227513ccc049d6719e"
+        },
+        {
+          "event": "directFoul",
+          "period": "P2",
+          "matchClock": "10:34",
+          "team": "FENIE ENERGIA CERDANYOLA CCH",
+          "player": "#13 SOLÉ ADELL, GEMMA",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA DIRECTA PARA FENIE ENERGIA CERDANYOLA CCH",
+          "details": [
+            "FALTA DIRECTA PARA FENIE ENERGIA CERDANYOLA CCH",
+            "Taking the shot...",
+            "#13 SOLÉ ADELL, GEMMA",
+            "GOAL"
+          ],
+          "observedAt": "2026-12-19T16:17:59.475Z",
+          "eventId": "5d6f27fc4e9b6d19418f72e9a39d66a37274cece85f8d55f5401d59bdb6d7d49"
+        },
+        {
+          "event": "timeout",
+          "period": "P2",
+          "matchClock": "10:57",
+          "team": "FENIE ENERGIA CERDANYOLA CCH",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TIEMPO MUERTO",
+          "details": [
+            "TIEMPO MUERTO",
+            "FENIE ENERGIA CERDANYOLA CCH"
+          ],
+          "observedAt": "2026-12-19T16:17:59.475Z",
+          "eventId": "1a6d33354f1f42b55bf602f4e03a058728b7bbeb91a1a3a0bac6a90741b5d721"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "11:16",
+          "team": "MARINEDA HOCKEY",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA MARINEDA HOCKEY",
+          "details": [
+            "7",
+            "FALTA MARINEDA HOCKEY"
+          ],
+          "observedAt": "2026-12-19T16:17:59.475Z",
+          "eventId": "5e2bf7410412a6b5104b90dcd542d22113bc3a34173e2f3d519077afd208babf"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "12:47",
+          "team": "FENIE ENERGIA CERDANYOLA CCH",
+          "player": "#44 ALMIRALL ROCA, NINA",
+          "score": "1-3",
+          "ordinal": 1,
+          "description": "GOL FENIE ENERGIA CERDANYOLA CCH",
+          "details": [
+            "1 - 3",
+            "GOL FENIE ENERGIA CERDANYOLA CCH",
+            "#44 ALMIRALL ROCA, NINA"
+          ],
+          "observedAt": "2026-12-19T16:17:59.475Z",
+          "eventId": "1f80959cfde4d320e9eaef9cad80aeabc8122734128e5dd9fa240614ccee7036"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "16:44",
+          "team": "MARINEDA HOCKEY",
+          "player": "#4 MARTÍN AMIGO, ALEJANDRA",
+          "score": "1-2",
+          "ordinal": 1,
+          "description": "GOL MARINEDA HOCKEY",
+          "details": [
+            "1 - 2",
+            "GOL MARINEDA HOCKEY",
+            "#4 MARTÍN AMIGO, ALEJANDRA",
+            "Ast: #23 MUÑOZ SARMIENTO,FERNANDA ISIDORA"
+          ],
+          "observedAt": "2026-12-19T16:17:59.475Z",
+          "eventId": "d6554c9f2db5960198b0eacde0694037e75c556b4f67dbe157795a4a75e13e12"
+        },
         {
           "event": "foul",
           "period": "P2",
@@ -23697,18 +23816,18 @@
           "eventId": "c9e93e4397377291e48cda76400385d6f1e0630fad44d0321e4d1c1dfcd4e0a5"
         }
       ],
-      "homeScore": 0,
-      "awayScore": 2,
+      "homeScore": 1,
+      "awayScore": 4,
       "teamFouls": {
-        "home": 6,
+        "home": 7,
         "away": 2
       },
-      "teamFoulsObservedAt": "2026-12-19T16:02:46.674Z",
+      "teamFoulsObservedAt": "2026-12-19T16:17:59.475Z",
       "matchStatus": "EN JOC",
       "startConfirmed": true,
       "startDetectedAt": "2026-12-19T15:31:46Z",
       "officialPeriod": 2,
-      "periodObservedAt": "2026-12-19T16:02:46.674Z",
+      "periodObservedAt": "2026-12-19T16:17:59.475Z",
       "halfTimeConfirmed": true,
       "secondPartStarted": true
     }

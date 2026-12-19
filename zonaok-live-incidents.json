@@ -20022,8 +20022,58 @@
         "matchId": "146665",
         "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4775&vista=calendar&partido=146665"
       },
-      "observedAt": "2026-12-19T16:03:32.336Z",
+      "observedAt": "2026-12-19T16:16:43.513Z",
       "incidents": [
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "11:07",
+          "team": "CLUB PATI TORRELLES",
+          "player": "#23 SANCHO SAMITIER, IVET",
+          "score": "2-1",
+          "ordinal": 1,
+          "description": "GOL CLUB PATI TORRELLES",
+          "details": [
+            "2 - 1",
+            "GOL CLUB PATI TORRELLES",
+            "#23 SANCHO SAMITIER, IVET"
+          ],
+          "eventId": "8c69c47a48b7872a451c352f4c76c972d0d90e86d2a0ed3731cece5afdadce7c",
+          "observedAt": "2026-12-19T16:16:43.513Z"
+        },
+        {
+          "event": "penalty",
+          "period": "P2",
+          "matchClock": "12:05",
+          "team": "CLUB PATI TORRELLES",
+          "player": "#5 SANCHO SAMITIER, NURIA",
+          "score": "",
+          "ordinal": 1,
+          "description": "PENAL PER A CLUB PATI TORRELLES",
+          "details": [
+            "PENAL PER A CLUB PATI TORRELLES",
+            "#5 SANCHO SAMITIER, NURIA",
+            "NO GOAL"
+          ],
+          "eventId": "b62a448ba95ee2620ba8db4059dc96ee5e094759abea2a84d4e326b2e94981b5",
+          "observedAt": "2026-12-19T16:16:43.513Z"
+        },
+        {
+          "event": "timeout",
+          "period": "P2",
+          "matchClock": "15:32",
+          "team": "CLUB PATI TORRELLES",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TEMPS MORT",
+          "details": [
+            "TEMPS MORT",
+            "CLUB PATI TORRELLES"
+          ],
+          "eventId": "3a4867d8d2b0c868a47f342ee1014c250e9f6ad63e0d3aa7a2871be0d16c358d",
+          "observedAt": "2026-12-19T16:16:43.513Z"
+        },
         {
           "event": "foul",
           "period": "P2",
@@ -20354,14 +20404,15 @@
         "home": 7,
         "away": 6
       },
-      "teamFoulsObservedAt": "2026-12-19T16:03:32.336Z",
+      "teamFoulsObservedAt": "2026-12-19T16:16:43.513Z",
       "homeScore": 2,
-      "awayScore": 0,
+      "awayScore": 1,
       "officialPeriod": 2,
-      "periodObservedAt": "2026-12-19T16:03:32.336Z",
+      "periodObservedAt": "2026-12-19T16:16:43.513Z",
       "startConfirmed": true,
       "halfTimeConfirmed": true,
-      "secondPartStarted": true
+      "secondPartStarted": true,
+      "liveClock": "09:56"
     }
   }
 }
