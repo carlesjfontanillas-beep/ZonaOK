@@ -3749,7 +3749,8 @@ function renderHome(){
      return favorites.teamFavorites.some(({team:fav})=>
        window.ZonaOKFederacions?.teamAllowed(fav.id,sideMode)!==false&&
        key===zonaokFavoriteTeamKey(fav.team)&&category===fav.category)||
-       favorites.clubFavorites.some(({name})=>zonaokFavoriteClubMatches({home:team.name},name));
+       (!favorites.teamFavorites.length&&sideMode!=='ws'&&
+         favorites.clubFavorites.some(({name})=>zonaokFavoriteClubMatches({home:team.name},name)));
    });
  };
  window.ZonaOKFriendlies?.renderWeek(chosenWeek(),exportICS,matchFilter);
