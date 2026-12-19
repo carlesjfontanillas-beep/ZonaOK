@@ -3738,10 +3738,20 @@ window.addEventListener('zonaok:incidents-seen',zonaokHomeUpdateIncidents);
 function renderHome(){
  const state=zonaokFavoriteState(),favorites=zonaokHomeFavorites(state);
  renderHomeCards(state,favorites);
- const matchFilter=favorites.mode==='esp'?r=>['home','away'].some(side=>{
-   const team=r[side];if(team?.scope!=='HE')return false;
-   return favorites.teamFavorites.some(({team:fav})=>zonaokFavoriteTeamKey(team.name)===zonaokFavoriteTeamKey(fav.team)&&normalize(team.category||r.category)===fav.category);
- }):null;
+ const modes={HC:'cat',HE:'esp',WS:'ws'};
+ const matchFilter=r=>{
+   // Keep private entries where they were visible; only shared fixtures get the new filter.
+   if(r.visibility!=='public'&&favorites.mode!=='esp')return true;
+   return [r.home,r.away].some(team=>{
+     const sideMode=modes[team?.scope];
+     if(!sideMode||(favorites.mode!=='all'&&favorites.mode!==sideMode))return false;
+     const key=zonaokFavoriteTeamKey(team.name),category=normalize(team.category||r.category);
+     return favorites.teamFavorites.some(({team:fav})=>
+       window.ZonaOKFederacions?.teamAllowed(fav.id,sideMode)!==false&&
+       key===zonaokFavoriteTeamKey(fav.team)&&category===fav.category)||
+       favorites.clubFavorites.some(({name})=>zonaokFavoriteClubMatches({home:team.name},name));
+   });
+ };
  window.ZonaOKFriendlies?.renderWeek(chosenWeek(),exportICS,matchFilter);
 }
 function renderHomeCards(state=zonaokFavoriteState(),favorites=zonaokHomeFavorites(state)){
