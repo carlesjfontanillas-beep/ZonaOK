@@ -20990,10 +20990,10 @@
         "matchId": "146666",
         "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4775&vista=calendar&partido=146666"
       },
-      "observedAt": "2026-12-19T18:04:11.616Z",
-      "homeScore": 3,
+      "observedAt": "2026-12-19T18:17:24.451Z",
+      "homeScore": 4,
       "awayScore": 2,
-      "matchStatus": "EN JOC",
+      "matchStatus": "FINAL",
       "startConfirmed": true,
       "halfTimeConfirmed": true,
       "secondPartStarted": true,
@@ -21001,9 +21001,9 @@
       "periodObservedAt": "2026-12-19T18:04:11.616Z",
       "teamFouls": {
         "home": 10,
-        "away": 12
+        "away": 13
       },
-      "teamFoulsObservedAt": "2026-12-19T18:04:11.616Z",
+      "teamFoulsObservedAt": "2026-12-19T18:17:24.451Z",
       "incidents": [
         {
           "event": "directFoul",
@@ -21658,7 +21658,8 @@
           "eventId": "e76224f917b66e9b706bd8cb9a47b28242233151a78fea881e78e56b57ca464e",
           "observedAt": "2026-12-19T17:48:03.105Z"
         }
-      ]
+      ],
+      "finalDetectedAt": "2026-12-19T18:17:24.451Z"
     },
     "4775|146664": {
       "fixture": {
@@ -21671,21 +21672,103 @@
         "matchId": "146664",
         "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4775&vista=calendar&partido=146664"
       },
-      "observedAt": "2026-12-19T18:04:11.618Z",
-      "matchStatus": "EN JOC",
+      "observedAt": "2026-12-19T18:19:01.327Z",
+      "matchStatus": "FINAL",
       "homeScore": 2,
-      "awayScore": 2,
+      "awayScore": 4,
       "teamFouls": {
         "home": 11,
-        "away": 4
+        "away": 6
       },
-      "teamFoulsObservedAt": "2026-12-19T18:04:11.618Z",
+      "teamFoulsObservedAt": "2026-12-19T18:19:01.327Z",
       "officialPeriod": 2,
       "periodObservedAt": "2026-12-19T18:04:11.618Z",
       "startConfirmed": true,
       "halfTimeConfirmed": true,
       "secondPartStarted": true,
       "incidents": [
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "01:04",
+          "team": "ROTOTANK BIGUES I RIELLS",
+          "player": "#2 QUINTERO BUSQUETS, ARIADNA",
+          "score": "2-4",
+          "ordinal": 1,
+          "description": "GOL ROTOTANK BIGUES I RIELLS",
+          "details": [
+            "2 - 4",
+            "GOL ROTOTANK BIGUES I RIELLS",
+            "#2 QUINTERO BUSQUETS, ARIADNA"
+          ],
+          "eventId": "7642a61a1a9cf07afab289c120c6b8d8985f1f039694a9e1df1815cd28cdcdb9",
+          "observedAt": "2026-12-19T18:19:01.327Z"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "01:16",
+          "team": "ROTOTANK BIGUES I RIELLS",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA ROTOTANK BIGUES I RIELLS",
+          "details": [
+            "6",
+            "FALTA ROTOTANK BIGUES I RIELLS"
+          ],
+          "eventId": "e913c1b1b7e41f96a8764d44605e6fbbf76e2cbcb6cd039167f31eca8f63ff95",
+          "observedAt": "2026-12-19T18:19:01.327Z"
+        },
+        {
+          "event": "timeout",
+          "period": "P2",
+          "matchClock": "02:59",
+          "team": "ROTOTANK BIGUES I RIELLS",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TEMPS MORT",
+          "details": [
+            "TEMPS MORT",
+            "ROTOTANK BIGUES I RIELLS"
+          ],
+          "eventId": "823ee3fee9cce146d285a9d471bf273fc22e82046d89e344adffb889b0656f57",
+          "observedAt": "2026-12-19T18:19:01.327Z"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "02:59",
+          "team": "ROTOTANK BIGUES I RIELLS",
+          "player": "#2 QUINTERO BUSQUETS, ARIADNA",
+          "score": "2-3",
+          "ordinal": 1,
+          "description": "GOL ROTOTANK BIGUES I RIELLS",
+          "details": [
+            "2 - 3",
+            "GOL ROTOTANK BIGUES I RIELLS",
+            "#2 QUINTERO BUSQUETS, ARIADNA"
+          ],
+          "eventId": "67df7ec86841d2e3a21d7540e0a67fa259f5c21df5060995f6f1ab4d1a851d5c",
+          "observedAt": "2026-12-19T18:19:01.327Z"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "09:01",
+          "team": "ROTOTANK BIGUES I RIELLS",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA ROTOTANK BIGUES I RIELLS",
+          "details": [
+            "5",
+            "FALTA ROTOTANK BIGUES I RIELLS"
+          ],
+          "eventId": "89900b145a2056c3828e6f94f21cae0c7099d13f58c0db304dfaa2e61bc34736",
+          "observedAt": "2026-12-19T18:19:01.327Z"
+        },
         {
           "event": "timeout",
           "period": "P2",
@@ -22163,7 +22246,8 @@
           "eventId": "97c04c743e0cc28e580b57f0ada2a25725b218c059bcac3dacef637a0bd3eb30",
           "observedAt": "2026-12-19T17:54:50.902Z"
         }
-      ]
+      ],
+      "finalDetectedAt": "2026-12-19T18:19:01.327Z"
     }
   }
 }
