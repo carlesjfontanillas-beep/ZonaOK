@@ -69,10 +69,10 @@ async function authenticate(req,env){
  const challenge=enc.encode('ZonaOK:public-training:v1');
  return await crypto.subtle.verify('HMAC',key,await crypto.subtle.sign('HMAC',await importKey(supplied),challenge),challenge)?{role:'admin',owner:'admin'}:false;
 }
-async function body(req){
+async function body(req,limit=2048){
  const reader=req.body?.getReader();if(!reader)return null;
  const chunks=[];let total=0;
- try{for(;;){const {done,value}=await reader.read();if(done)break;total+=value.length;if(total>2048){await reader.cancel();return null;}chunks.push(value);}
+ try{for(;;){const {done,value}=await reader.read();if(done)break;total+=value.length;if(total>limit){await reader.cancel();return null;}chunks.push(value);}
    const raw=new Uint8Array(total);let at=0;for(const c of chunks){raw.set(c,at);at+=c.length;}
    return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(raw));}catch{return null;}
 }
@@ -155,9 +155,105 @@ async function privateBackup(req,env,origin,kind){
  }catch(e){const msg=String(e?.message||'');const reason=/redirect/i.test(msg)?'redirect':/header/i.test(msg)?'header':/timeout|abort/i.test(msg)?'timeout':/network|fetch|connection/i.test(msg)?'network':/not supported|unsupported/i.test(msg)?'unsupported':/not defined/i.test(msg)?'not_defined':'other';return reply({error:'backup_'+stage+'_unavailable',reason},503,origin);}
 }
 
+const tournamentSchema='zonaok-torneigs-v1';
+const tournamentId=/^[a-z0-9][a-z0-9-]{0,59}$/i;
+const tournamentDDL='CREATE TABLE IF NOT EXISTS public_tournaments (id TEXT PRIMARY KEY NOT NULL, owner TEXT NOT NULL, revision INTEGER NOT NULL, data TEXT NOT NULL, updated TEXT NOT NULL)';
+const tzNow=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid',dateStyle:'short',timeStyle:'short',hourCycle:'h23'}).format(new Date());
+function tournament(x){
+ const object=(q,keys)=>q&&typeof q==='object'&&!Array.isArray(q)&&Object.keys(q).every(k=>keys.includes(k));
+ const text=(s,n,opt=false)=>typeof s==='string'&&s.length<=n&&!/[<>\p{Cc}\p{Cf}]/u.test(s)&&(opt||!!normalize(s));
+ const day=d=>typeof d==='string'&&/^20\d\d-\d\d-\d\d$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(d+'T12:00Z').toISOString().slice(0,10)===d;
+ const goal=n=>Number.isInteger(n)&&n>=0&&n<=99;
+ const ident=q=>typeof q==='string'&&tournamentId.test(q);
+ if(!object(x,['id','name','location','categories'])||!ident(x.id)||!text(x.name,120)||!text(x.location,160,true)||
+    !Array.isArray(x.categories)||x.categories.length<1||x.categories.length>8)return null;
+ let count=0;const cs=new Set();
+ for(const c of x.categories){
+   if(!object(c,['id','label','groups','ranks','points','fixtures'])||!ident(c.id)||cs.has(c.id)||!text(c.label,80)||
+      !object(c.groups,['A','B'])||!Array.isArray(c.fixtures)||(count+=c.fixtures.length)>100)return null;
+   cs.add(c.id);
+   const names=new Set();
+   if(c.ranks!==undefined&&!object(c.ranks,['A','B']))return null;
+   if(c.points!==undefined&&(!object(c.points,['win','draw','loss'])||!['win','draw','loss'].every(k=>goal(c.points[k]))))return null;
+   for(const g of ['A','B']){
+     const team=c.groups[g];if(!Array.isArray(team)||team.length>16)return null;
+     for(const t of team){if(!text(t,120)||t.startsWith('@')||names.has(normalize(t)))return null;names.add(normalize(t));}
+     const rank=c.ranks?.[g];if(rank!==undefined&&(!Array.isArray(rank)||rank.length>team.length||rank.some(t=>!team.includes(t))||new Set(rank).size!==rank.length))return null;
+   }
+   const ids=new Map();
+   for(const f of c.fixtures){
+     if(!object(f,['id','phase','date','time','venue','home','away','homeScore','awayScore','winner','lockedSides'])||
+        !ident(f.id)||ids.has(f.id)||!text(f.phase,80)||!day(f.date)||typeof f.time!=='string'||!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(f.time)||!text(f.venue,160,true)||
+        !text(f.home,130)||!text(f.away,130)||normalize(f.home)===normalize(f.away))return null;
+     if(f.winner!==undefined&&!['','home','away'].includes(f.winner))return null;
+     const scored=f.homeScore!=null||f.awayScore!=null;
+     if(scored&&(!goal(f.homeScore)||!goal(f.awayScore)||f.date+' '+f.time>tzNow()))return null;
+     if(f.lockedSides!==undefined&&(!scored||!object(f.lockedSides,['home','away'])||!text(f.lockedSides.home,120)||!text(f.lockedSides.away,120)))return null;
+     ids.set(f.id,f);
+   }
+   const visited=new Set(),pending=new Set();
+   const visit=id=>{
+     if(visited.has(id))return true;
+     if(!ids.has(id)||pending.has(id))return false;
+     pending.add(id);
+     const f=ids.get(id);
+     for(const t of [f.home,f.away]){
+       if(!t.startsWith('@')){if(!names.has(normalize(t)))return false;continue}
+       const place=/^@([AB])([1-9]\d?)$/.exec(t);
+       if(place){if(+place[2]>c.groups[place[1]].length)return false;continue}
+       const dep=/^@(guany|perd):(.+)$/.exec(t);
+       if(!dep||!visit(dep[2]))return false;
+     }
+     pending.delete(id);visited.add(id);return true;
+   };
+   if([...ids.keys()].some(id=>!visit(id)))return null;
+ }
+ return count?x:null;
+}
+async function tournamentRoute(req,env,origin,url){
+ const err=(error,status)=>reply({error},status,origin),ok=d=>reply(d,200,origin);
+ const db=env.TRAININGS;
+ if(req.method==='OPTIONS')return origins.has(origin)?new Response(null,{status:204,headers:headersFor(origin)}):err('origin',403);
+ if(!['GET','POST'].includes(req.method))return err('method',405);
+ if(!db)return err('storage',503);
+ try{
+  if(req.method==='GET'){
+    const wanted=url.searchParams.get('id');
+    if([...url.searchParams.keys()].some(k=>k!=='id')||url.searchParams.getAll('id').length>1||(wanted!==null&&!tournamentId.test(wanted)))return err('query',400);
+    try{
+      if(wanted!==null){
+        const row=await db.prepare('SELECT data,revision FROM public_tournaments WHERE id=?').bind(wanted).first();
+        return row?ok({schema:tournamentSchema,tournament:JSON.parse(row.data),revision:row.revision}):err('not_found',404);
+      }
+      const {results}=await db.prepare("SELECT id,revision,json_extract(data,'$.name') AS name,json_extract(data,'$.location') AS location FROM public_tournaments ORDER BY updated DESC,id LIMIT 200").all();
+      return ok({schema:tournamentSchema,rows:results});
+    }catch(e){if(!/no such table: public_tournaments\b/i.test(String(e)))throw e;return wanted===null?ok({schema:tournamentSchema,rows:[]}):err('not_found',404)}
+  }
+  if(url.search||!origins.has(origin))return err('origin_or_query',403);
+  const auth=await authenticate(req,env);if(!auth)return err('permission',401);
+  if((req.headers.get('content-type')||'').split(';')[0]!=='application/json')return err('content_type',415);
+  const p=await body(req,32768);if(!p||typeof p!=='object'||Array.isArray(p))return err('payload',400);
+  if(p.action==='mine'&&Object.keys(p).length===1){
+    try{
+     const {results}=await db.prepare('SELECT id FROM public_tournaments WHERE ?=1 OR owner=? ORDER BY updated DESC LIMIT 200').bind(+(auth.role==='admin'),auth.owner).all();
+     return ok({confirmed:true,ids:results.map(r=>r.id)});
+    }catch(e){if(!/no such table: public_tournaments\b/i.test(String(e)))throw e;return ok({confirmed:true,ids:[]})}
+  }
+  if(p.action!=='upsert'||Object.keys(p).length!==3||!Object.hasOwn(p,'revision')||!(p.revision===null||Number.isSafeInteger(p.revision)&&p.revision>=1&&p.revision<1000000000))return err('action',400);
+  const t=tournament(p.tournament);if(!t||t.id==='vi-nadal-horta-2027')return err('invalid_tournament',400);
+  await db.prepare(tournamentDDL).run();
+  const data=JSON.stringify(t),now=new Date().toISOString();
+  const current=p.revision===null?
+   await db.prepare('INSERT INTO public_tournaments(id,owner,revision,data,updated) VALUES(?,?,1,?,?) ON CONFLICT(id) DO NOTHING RETURNING revision').bind(t.id,auth.owner,data,now).first():
+   await db.prepare('UPDATE public_tournaments SET revision=revision+1,data=?,updated=? WHERE id=? AND revision=? AND (?=1 OR owner=?) RETURNING revision').bind(data,now,t.id,p.revision,+(auth.role==='admin'),auth.owner).first();
+  return current?ok({confirmed:true,action:'upsert',id:t.id,revision:current.revision}):err('conflict_or_permission',409);
+ }catch{return err('storage_unavailable',503)}
+}
+
 export default {async fetch(req,env){
  const origin=req.headers.get('origin')||'', url=new URL(req.url);
  const err=(error,status)=>reply({error},status,origin);
+ if(url.pathname==='/v1/tournaments')return tournamentRoute(req,env,origin,url);
  const privateMatch=/^\/v1\/private-backups\/(friendlies|trainings)$/.exec(url.pathname);
  if(privateMatch&&!url.search)return privateBackup(req,env,origin,privateMatch[1]);
  const match=url.pathname==='/v1/friendlies';
@@ -211,4 +307,5 @@ export default {async fetch(req,env){
    return reply({confirmed:true,action:'upsert',id:event.id,[match?'match':'training']:JSON.parse(result.data).record},200,origin);
  }catch(e){if(String(e?.message).includes('UNIQUE constraint failed'))return err('duplicate',409);return err('storage',503);}
 }};
+
 

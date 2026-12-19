@@ -73,7 +73,13 @@ if(typeof document!=='undefined')(()=>{
  const $=s=>document.getElementById(s);
  const elt=(tag,text,cls)=>{let n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n};
  const form=$('form'), ed=$('categories'), status=$('notice');
- let base=null, feed=new Map(), draft=null;
+ let base=null, feed=new Map(), draft=null, editingRev=null, publicRecord=null;
+ const registry='https://zonaok-trainings.carles-j-fontanillas.workers.dev/v1/tournaments';
+ const selected=new URL(location.href).searchParams.get('torneig');
+ const publisherToken=()=>{try{return localStorage.getItem('zonaok.training.publisher.v1')||''}catch{return ''}};
+ const catList=['Iniciació','Prebenjamí','Benjamí','Aleví','Infantil','Juvenil','Júnior','MiniFem','FEM 11','FEM 13','FEM 15','FEM 17','FEM 19','Sènior','Veterans'];
+ let directories=null,agendaTeams=null;
+ const publicUrl=id=>'torneigs.html?torneig='+encodeURIComponent(id);
  const id=()=>crypto.randomUUID().slice(0,12);
  const dateLabel=x=>x?.split('-').reverse().join('/')||'Dia per confirmar';
  const order=(x,y)=>(x.date+' '+x.time).localeCompare(y.date+' '+y.time);
@@ -82,7 +88,7 @@ if(typeof document!=='undefined')(()=>{
   for(const c of categories){
    const el=elt('section',null,'category');el.append(elt('h3',c.label||'Categoria'));
    for(const f of resolve(c,results).sort(order)){
-    const row=elt('div',null,'match'), dt=elt('div',null,'detail'), duel=elt('div',null,'duel');
+    const row=elt('div',null,'zok-t-fixture'), dt=elt('div',null,'detail'), duel=elt('div',null,'duel');
     dt.append(elt('span',f.phase,'phase'),elt('small',[dateLabel(f.date),f.time,f.venue].filter(Boolean).join(' · ')));
     duel.append(elt('strong',f.home||label(f.homeRef)),document.createTextNode(f.result?' '+f.result.homeScore+'–'+f.result.awayScore+' ':' – '),elt('strong',f.away||label(f.awayRef)));
     if(f.result&&f.winner&&f.result.homeScore===f.result.awayScore)duel.append(elt('small','Desempat: '+f.winner));
@@ -93,7 +99,104 @@ if(typeof document!=='undefined')(()=>{
   }
  }
  const pull=async u=>{let r=await fetch(u,{cache:'no-store'});if(!r.ok)throw Error('No disponible');return r.json()};
+ async function post(data){
+  const key=publisherToken();
+  if(!/^(?:[A-Za-z0-9_-]{43}|z1\.[A-Za-z0-9_-]{43}\.\d{10}\.[A-Za-z0-9_-]{43})$/.test(key))throw Error('Activa el mateix permís que fas servir per publicar amistosos.');
+  const r=await fetch(registry,{method:'POST',credentials:'omit',cache:'no-store',redirect:'error',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify(data)});
+  if(r.status===401||r.status===403)throw Error('El permís de publicació no és vàlid en aquest dispositiu.');
+  if(r.status===409)throw Error('Aquest torneig ha canviat o no tens permís per editar-lo. Obre la versió publicada abans de tornar-ho a provar.');
+  if(r.status===400)throw Error('Revisa els equips, els creuaments i les hores. No es pot publicar un resultat d’un partit que encara no ha començat.');
+  if(!r.ok)throw Error('El servei no ha confirmat la publicació. El formulari continua obert.');
+  return await r.json();
+ }
+ async function loadRegistry(){
+  try{
+   const p=await pull(registry);
+   if(p.schema!=='zonaok-torneigs-v1')throw Error('Format inesperat');
+   const links=$('public-list');links.replaceChildren();
+   const horta=elt('a','VI Torneig de Nadal UE Horta');horta.href='torneigs.html';links.append(horta);
+   for(const t of p.rows||[]){const a=elt('a',t.name);a.href=publicUrl(t.id);links.append(a)}
+  }catch{if(selected)status.textContent='Ara no s’ha pogut llegir el registre públic de torneigs.';}
+ }
+ const includes=(label,q)=>canon(q).split(' ').filter(Boolean).every(w=>canon(label).includes(w));
+ function venueSearch(){
+  const input=$('venue-edit'),menu=$('venue-options');
+  const close=()=>{menu.hidden=true;input.setAttribute('aria-expanded','false')};
+  async function paint(){
+   const q=input.value.trim();if(q.length<2){close();return}
+   directories??=Promise.allSettled([pull('torneig-clubs.json'),pull('zonaok-planning-venues.json')]);
+   const [c,p]=await directories;if(input.value.trim()!==q||document.activeElement!==input)return;
+   const clubs=(c.value||[]).filter(s=>includes(s,q)).slice(0,5).map(s=>[s,'Club']);
+   const locations=(p.value?.venues||[]).filter(r=>r?.[0]&&r?.[1]&&includes(r[0]+' '+r[1],q)&&(r[5]==='Pista'||r[5]==='Pavelló'||/hoquei/i.test(r[0])))
+    .slice(0,30).sort((a,b)=>Number(canon(b[0]).startsWith(canon(q)))-Number(canon(a[0]).startsWith(canon(q))))
+    .map(r=>[r[0]+' · '+r[1],r[5]]);
+   const seen=new Set(), hits=[...clubs,...locations].filter(r=>!seen.has(canon(r[0]))&&seen.add(canon(r[0]))).slice(0,10);
+   menu.replaceChildren();
+   for(const [value,type] of hits){const btn=elt('button',value,'zok-t-option');btn.type='button';btn.append(elt('small',type));btn.onclick=()=>{input.value=value;draft.location=value;close();input.focus()};menu.append(btn)}
+   if(!hits.length){menu.append(elt('small','Pots escriure una ubicació manualment.','zok-t-option'))}
+   menu.hidden=false;input.setAttribute('aria-expanded','true');
+  }
+  input.addEventListener('input',paint);input.addEventListener('focus',paint);
+  input.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();close()}if(e.key==='ArrowDown'&&!menu.hidden){e.preventDefault();menu.querySelector('button')?.focus()}});
+  menu.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();close();input.focus()} if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const all=[...menu.querySelectorAll('button')];all[(all.indexOf(document.activeElement)+(e.key==='ArrowDown'?1:-1)+all.length)%all.length]?.focus()}});
+  document.addEventListener('click',e=>{if(!e.target.closest('.zok-t-venue'))close()});
+ }
+ function categoryChoices(){
+  const host=$('category-choices');host.replaceChildren();
+  for(const name of catList){
+   const lb=elt('label'),cb=document.createElement('input');cb.type='checkbox';cb.checked=draft.categories.some(c=>same(c.label,name));
+   cb.onchange=()=>{
+    if(cb.checked){draft.categories.push(category(name));renderEdit();return}
+    const match=draft.categories.find(c=>same(c.label,name));
+    if(match&&(match.fixtures.length||match.groups.A.length||match.groups.B.length)&&!confirm('Vols treure '+name+' amb els equips i partits que hi has afegit?')){cb.checked=true;return}
+    draft.categories=draft.categories.filter(c=>c!==match);renderEdit();
+   };
+   lb.append(cb,document.createTextNode(name));host.append(lb)
+  }
+ }
+ function groupTeams(c,key,container){
+  const outer=elt('div',null,'zok-t-team-group'),tag=elt('h4','Grup '+key),chips=elt('div',null,'zok-t-team-chips');
+  const l=elt('label','Equip'),input=elt('input');input.type='search';input.maxLength=120;input.placeholder='Cerca o escriu un equip…';
+  const suggestions=elt('datalist');suggestions.id='eq-'+c.id+'-'+key;input.setAttribute('list',suggestions.id);
+  const add=elt('button','Afegeix');add.type='button';
+  input.addEventListener('focus',async()=>{
+   agendaTeams??=pull('zonaok-agenda-setmanes.json').then(x=>x.matches||[]).catch(()=>[]);
+   const rows=await agendaTeams, names=new Set();
+   for(const m of rows)if(includes(m.competition||m.category||'',c.label))for(const t of [m.home,m.away])if(typeof t==='string'&&t.trim())names.add(t);
+   suggestions.replaceChildren();
+   for(const s of [...names].sort((a,b)=>a.localeCompare(b,'ca')).slice(0,350)){const o=elt('option');o.value=s;suggestions.append(o)}
+  });
+  const put=()=>{
+   const value=input.value.trim();
+   if(!value||value.startsWith('@')||[...c.groups.A,...c.groups.B].some(x=>same(x,value))||c.groups[key].length>=16)return;
+   c.groups[key].push(value);input.value='';renderChips();preview();input.focus();
+  };
+  function renderChips(){
+   chips.replaceChildren();
+   for(const name of c.groups[key]){
+    const b=elt('button',name+' ×');b.type='button';b.setAttribute('aria-label','Treu '+name+' del grup '+key);
+    b.onclick=()=>{if(c.fixtures.some(f=>same(f.home,name)||same(f.away,name))){status.textContent='Treu l’equip dels partits abans de treure’l del grup.';return}c.groups[key]=c.groups[key].filter(x=>x!==name);if(c.ranks?.[key])c.ranks[key]=c.ranks[key].filter(x=>x!==name);renderChips();preview()};
+    chips.append(b);
+   }
+  }
+  add.onclick=put; input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();put()}};
+  l.append(input);outer.append(tag,chips,l,add,suggestions);container.append(outer);renderChips();
+ }
  async function publicView(){
+  if(selected){
+   try{
+    const p=await pull(registry+'?id='+encodeURIComponent(selected));
+    if(p.schema!=='zonaok-torneigs-v1'||p.tournament?.id!==selected||!Number.isInteger(p.revision))throw Error('Format inesperat');
+    publicRecord=p;
+    $('title').textContent=p.tournament.name;$('venue').textContent=p.tournament.location;$('rules').textContent='';
+    $('official').hidden=true;draw($('bracket'),p.tournament.categories,new Map());
+    if(publisherToken()){
+     const mine=await post({action:'mine'}).catch(()=>null);
+     $('edit-public').hidden=!mine?.ids?.includes(selected);
+    }
+   }catch{if(!publicRecord){$('title').textContent='Torneig no disponible';$('official').hidden=true;status.textContent='No s’ha pogut obrir aquest torneig públic.'}}
+   return;
+  }
   try{
    if(!base)base=await pull('torneig-horta-2027.json');
    const [manifest,worker,resultats]=await Promise.allSettled([pull('zonaok-amistosos-publics.json'),pull('https://zonaok-trainings.carles-j-fontanillas.workers.dev/v1/friendlies'),pull('torneig-horta-2027-resultats.json')]);
@@ -109,7 +212,7 @@ if(typeof document!=='undefined')(()=>{
  }
  function readDrafts(){const d=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(d))throw Error('No s’ha pogut llegir el registre privat. No s’ha modificat.');return d;}
  function showDrafts(){try{const list=readDrafts();$('drafts').replaceChildren();for(const d of list){const o=elt('option',d.name);o.value=d.id;$('drafts').append(o)} $('open').hidden=$('draft-pick').hidden=!list.length;}catch{status.textContent='Els esborranys no es poden llegir en aquest dispositiu.'}}
- function category(){return {id:id(),label:'',groups:{A:[],B:[]},points:{win:3,draw:1,loss:0},fixtures:[]}}
+ function category(label){return {id:id(),label,groups:{A:[],B:[]},points:{win:3,draw:1,loss:0},fixtures:[]}}
  const teamList=s=>[...new Set(s.split(';').map(s=>s.trim()).filter(Boolean))];
  function field(container,title,type,value,update,opts={}){
   const l=elt('label',title,opts.wide?'wide':null),x=document.createElement(opts.items?'select':'input');l.append(x);container.append(l);
@@ -121,17 +224,18 @@ if(typeof document!=='undefined')(()=>{
  }
  function preview(){draw($('preview'),draft.categories,new Map())}
  function renderEdit(){
-  ed.replaceChildren();
+  ed.replaceChildren();categoryChoices();
+  if(!draft.categories.length)ed.append(elt('p','Tria una o més categories per començar.','zok-t-empty'));
   for(const c of draft.categories){
-   const box=elt('section',null,'category'),bar=elt('div',null,'bar');box.append(bar);ed.append(box);
-   field(bar,'Categoria','text',c.label,v=>c.label=v,{required:true});
-   const remove=elt('button','Treu categoria');remove.type='button';remove.onclick=()=>{if(draft.categories.length<=1)return;draft.categories=draft.categories.filter(x=>x!==c);renderEdit()};bar.append(remove);
-   const groups=elt('div',null,'bar');box.append(groups);
+   const box=elt('section',null,'category');box.append(elt('h3',c.label||'Categoria'));ed.append(box);
+   const groups=elt('div',null,'zok-t-group-grid');box.append(groups);
+   const advanced=elt('details',null,'zok-t-group-details'), rankFields=elt('div',null,'bar');advanced.append(elt('summary','Classificació i desempats'),rankFields);
    for(const key of ['A','B']){
-    field(groups,'Equips del grup '+key+' (separa’ls amb ;)','text',c.groups[key].join('; '),v=>{c.groups[key]=teamList(v);queueMicrotask(renderEdit)},{placeholder:'Equip 1; Equip 2'});
-    field(groups,'Ordre oficial '+key+' (opcional, mateix separador)','text',c.ranks?.[key]?.join('; '),v=>{c.ranks??={};c.ranks[key]=teamList(v)});
+    groupTeams(c,key,groups);
+    field(rankFields,'Ordre oficial '+key+' (opcional, separat per ;)','text',c.ranks?.[key]?.join('; '),v=>{c.ranks??={};c.ranks[key]=teamList(v)});
    }
-   if(c.points){const p=elt('div',null,'bar');box.append(p);for(const [key,t] of [['win','Victòria'],['draw','Empat'],['loss','Derrota']])field(p,'Punts · '+t,'number',c.points[key],v=>c.points[key]=v,{required:true});}
+   box.append(advanced);
+   if(c.points){const p=elt('div',null,'bar');advanced.append(p);for(const [key,t] of [['win','Victòria'],['draw','Empat'],['loss','Derrota']])field(p,'Punts · '+t,'number',c.points[key],v=>c.points[key]=v,{required:true});}
    const hint=elt('small','A cada partit pots triar un equip, una posició de grup o el guanyador o perdedor d’un altre partit. Un desempat no confirmat queda pendent.');box.append(hint);
    for(const f of c.fixtures){
     const row=elt('div',null,'editrow');box.append(row);
@@ -161,13 +265,14 @@ if(typeof document!=='undefined')(()=>{
   }
   preview();
  }
- function open(d){draft=d;$('browse').hidden=true;$('setup').hidden=false;$('name').value=d.name||'';$('venue-edit').value=d.location||'';renderEdit();$('name').focus()}
- $('new').onclick=()=>open({id:id(),name:'',location:'',categories:[category()]});
+ function open(d,rev=null){draft=d;editingRev=rev;$('browse').hidden=true;$('setup').hidden=false;$('name').value=d.name||'';$('venue-edit').value=d.location||'';renderEdit();$('name').focus()}
+ $('new').onclick=()=>open({id:id(),name:'',location:'',categories:[]});
  showDrafts();$('open').onclick=()=>{try{const d=readDrafts().find(d=>d.id===$('drafts').value);if(d)open(d)}catch{status.textContent='No s’ha pogut obrir l’esborrany.'}};
  $('close').onclick=()=>{$('browse').hidden=false;$('setup').hidden=true;showDrafts()};
- $('addcat').onclick=()=>{draft.categories.push(category());renderEdit()};
- form.onsubmit=e=>{
-  e.preventDefault();draft.name=$('name').value.trim();draft.location=$('venue-edit').value.trim();
+ $('edit-public').onclick=()=>{if(publicRecord)open(structuredClone(publicRecord.tournament),publicRecord.revision)};
+ venueSearch();
+ form.onsubmit=async e=>{
+  e.preventDefault();const button=form.querySelector('button[type=submit]');if(button.disabled)return;button.disabled=true;draft.name=$('name').value.trim();draft.location=$('venue-edit').value.trim();
   try{
    if(!draft.name)throw Error('Posa un nom al torneig.');
    for(const c of draft.categories){
@@ -179,10 +284,18 @@ if(typeof document!=='undefined')(()=>{
     for(const k of ids)check(k);
     for(const v of resolve(c)){const f=c.fixtures.find(x=>x.id===v.id);if(!score(f)||f.lockedSides)continue;if(!v.home||!v.away||same(v.home,v.away))throw Error('No es pot donar un resultat per final amb equips pendents.');f.lockedSides={home:v.home,away:v.away};}
    }
-   const previous=readDrafts();localStorage.setItem(KEY,JSON.stringify([...previous.filter(d=>d.id!==draft.id),draft]));showDrafts();
-   status.textContent='Esborrany desat en aquest dispositiu. No s’ha publicat.';preview();
-  }catch(err){status.textContent=err.message||'No s’ha pogut desar l’esborrany.'}
+   if(!draft.categories.some(c=>c.fixtures.length))throw Error('Afegeix almenys un partit abans de publicar.');
+   status.textContent='Publicant el torneig…';
+   const p=await post({action:'upsert',revision:editingRev,tournament:draft});
+   if(!p.confirmed||p.action!=='upsert'||p.id!==draft.id||!Number.isInteger(p.revision))throw Error('No s’ha pogut confirmar la publicació.');
+   editingRev=p.revision;
+   const check=await pull(registry+'?id='+encodeURIComponent(p.id));
+   if(check.schema!=='zonaok-torneigs-v1'||check.tournament?.id!==p.id||check.revision!==p.revision)throw Error('Desat al servidor. Encara no he pogut comprovar la vista pública.');
+   location.assign(publicUrl(p.id));
+  }catch(err){status.textContent=err.message||'No s’ha pogut publicar el torneig.'}
+  finally{button.disabled=false}
  };
  if(location.hash==='#nou')$('new').onclick();
- void publicView();setInterval(()=>{if(!document.hidden)void publicView()},60000);
+ void loadRegistry();void publicView();setInterval(()=>{if(!document.hidden)void publicView()},60000);
 })();
+

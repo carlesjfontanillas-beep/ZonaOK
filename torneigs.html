@@ -1,25 +1,28 @@
 <!doctype html>
 <html lang="ca"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Torneigs · ZonaOK</title>
-<link rel="stylesheet" href="torneigs.css?v=1">
-<script defer src="torneigs.js?v=2"></script>
-<header><nav><a href="./">‹ ZonaOK</a><span>HOQUEI PATINS</span></nav></header>
-<main>
-<h1>Torneigs</h1>
+<link rel="stylesheet" href="style.css?v=20261125-favorite-colors1">
+<link rel="stylesheet" href="torneigs.css?v=20261219-zonaok1">
+<script defer src="torneigs.js?v=3"></script>
+<main class="app zok-tournaments">
+<header class="mast"><div><div class="overline">AGENDA · HOQUEI PATINS</div><h1>Torneigs</h1></div><a class="secondary" href="./">Inici ×</a></header>
 <p id="notice" role="status"></p>
 <section class="box" id="browse">
-  <h2 id="title">VI Torneig de Nadal UE Horta</h2><p id="venue"></p>
-  <div class="bar"><button id="new" type="button">+ Afegeix torneig</button><label id="draft-pick" hidden>Esborranys <select id="drafts"></select></label><button id="open" type="button" hidden>Obre l’esborrany</button><a id="official" href="https://torneig-nadal-ueh.vercel.app/" target="_blank" rel="noopener noreferrer">Web oficial ↗</a></div>
+  <div class="bar" id="public-list" aria-label="Torneigs públics"><a href="torneigs.html">VI Torneig de Nadal UE Horta</a></div><h2 id="title">VI Torneig de Nadal UE Horta</h2><p id="venue"></p>
+  <div class="bar"><button id="new" type="button">+ Afegeix torneig</button><label id="draft-pick" hidden>Esborranys <select id="drafts"></select></label><button id="open" type="button" hidden>Recupera un esborrany anterior</button><button id="edit-public" type="button" hidden>Edita aquest torneig</button><a id="official" href="https://torneig-nadal-ueh.vercel.app/" target="_blank" rel="noopener noreferrer">Web oficial ↗</a></div>
   <p id="rules"></p><div id="bracket"></div>
 </section>
 <section class="box" id="setup" hidden>
   <h2>Configura el torneig</h2>
-  <p>Els torneigs que creïs aquí són esborranys privats d’aquest dispositiu. Els resultats han de ser finals.</p>
+  <p>Quan el publiquis, tothom podrà veure el torneig i compartir-ne l’enllaç. Només el creador o l’administrador el poden editar.</p>
   <form id="form">
-    <div class="bar"><label>Nom <input id="name" required maxlength="120"></label><label>Seu <input id="venue-edit" maxlength="160"></label></div>
+    <div class="bar zok-t-basic"><label>Nom del torneig <input id="name" required maxlength="120" placeholder="Nom del torneig"></label>
+    <div class="zok-t-venue"><label for="venue-edit">Seu</label><input id="venue-edit" type="search" autocomplete="off" maxlength="160" placeholder="Cerca un club, pista o municipi…" aria-controls="venue-options" aria-expanded="false"><div id="venue-options" hidden></div></div></div>
+    <fieldset class="zok-t-cat-filter"><legend>Categories</legend><div class="zok-t-choices" id="category-choices"></div></fieldset>
     <div id="categories"></div>
-    <div class="bar"><button id="addcat" type="button">+ Categoria</button><button type="submit">Desa l’esborrany</button><button id="close" type="button">Torna al torneig públic</button></div>
+    <div class="bar"><button type="submit">Publica el torneig</button><button id="close" type="button">Torna al torneig públic</button></div>
   </form>
   <div id="preview"></div>
 </section>
 </main></html>
+
