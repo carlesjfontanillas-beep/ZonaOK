@@ -913,6 +913,8 @@ body main.app #home-cards.zok-home-paged[data-visors="2"]>.zok-friendly-card.zok
 #home-cards>.zok-home-official[data-zok-duel-state="final"] .zok-duel-state{color:#fff;background:#234c64}
 #home-cards>.zok-home-official[data-zok-duel-state="pending"] .zok-duel-state{background:#ffefd0;color:#633f00}
 #home-cards>.zok-home-official .zok-duel-full-date{display:none!important}
+#home-cards>.zok-home-official .zok-duel-user-fouls{display:none!important}
+#home-cards[data-visors="1"]>.zok-home-official .zok-duel-user-fouls:not([hidden]){display:inline-flex!important;justify-content:center;max-width:100%;margin-top:5px;padding:2px 6px;border-radius:6px;color:#16344b;background:#ffeff3;font-size:clamp(10px,2.7vw,13px);line-height:1.15;font-weight:750;white-space:nowrap}
 #home-cards>.zok-home-official .zok-duel-action{display:inline-grid!important;place-items:center;flex:none;width:30px;height:28px;min-height:0!important;padding:0!important;margin:0!important;border:1px solid #234f67!important;border-radius:8px;background:#153d57!important;color:#fff!important}
 #home-cards>.zok-home-official .zok-duel-action svg{width:16px;height:16px}
 #home-cards>.zok-home-official .zok-duel-bell:disabled{opacity:.55;cursor:default}
@@ -3484,7 +3486,8 @@ function zonaokDuelEnhance(card,row){
  date.append(mk('small','zok-duel-state zok-duel-mini-state'));
  const top=card.querySelector('.match-top'),rail=mk('div','zok-duel-rail'),state=mk('small','zok-duel-state');
  const fed=top.querySelector('.zok-fed-label');if(fed)rail.append(fed);top.append(rail);
- state.append(mk('span','zok-duel-status-long'),mk('span','zok-duel-status-short'));card.querySelector('.middle').append(state);
+ state.append(mk('span','zok-duel-status-long'),mk('span','zok-duel-status-short'));
+ const fouls=mk('small','zok-duel-user-fouls');fouls.hidden=true;card.querySelector('.middle').append(state,fouls);
  const bell=zonaokDuelAction('button','bell','Avisos per partit encara no disponibles');
  bell.type='button';bell.disabled=true;bell.hidden=true;rail.append(bell);
  window.ZonaOKMatchPush?.mount(bell,row);
@@ -3504,7 +3507,7 @@ function zonaokDuelEnhance(card,row){
 function zonaokDuelSync(card,row,liveLabel){
  let [state,long,short]=zonaokDuelState(row,liveLabel,localDate());
  const community=!scorePresent(row)?window.ZonaOKCommunity?.communityScore?.(row):null;
- if(community){state='live';long='Usuaris · Provisional';short='Usuaris';}
+ if(community){state='live';long=community.shared?'Usuaris · Provisional':'Notes privades';short=community.shared?'Usuaris':'Privat';}
  card.dataset.zokDuelState=state;
  card.toggleAttribute('data-zok-duel-provisional',!!community);
  card.querySelector('.zok-duel-status-long').textContent=long;
@@ -3515,7 +3518,21 @@ function zonaokDuelSync(card,row,liveLabel){
  if(camera)camera.hidden=state!=='live';
  if(acta)acta.hidden=state!=='final';
  const score=card.querySelector('.score');
- if(score){const val=scorePresent(row)?row.homeScore+' : '+row.awayScore:community?community.home+' : '+community.away:'— : —';if(score.textContent!==val)score.textContent=val;if(community)score.title='Marcador provisional aportat pels usuaris; no és oficial de FECAPA';else if(score.title==='Marcador provisional aportat pels usuaris; no és oficial de FECAPA')score.removeAttribute('title');}
+ if(score){
+  const val=scorePresent(row)?row.homeScore+' : '+row.awayScore:community?community.home+' : '+community.away:'— : —';
+  if(score.textContent!==val)score.textContent=val;
+  if(community){score.dataset.zokUserScore='1';score.title=community.shared?'Marcador provisional aportat pels usuaris; no és oficial de FECAPA':'Marcador provisional de les notes privades d’aquest dispositiu';}
+  else if(score.dataset.zokUserScore){delete score.dataset.zokUserScore;score.removeAttribute('title');}
+ }
+ const fouls=card.querySelector('.zok-duel-user-fouls');
+ if(fouls){
+  fouls.hidden=!community;
+  if(community){
+   const label='Faltes '+community.homeFouls+' · '+community.awayFouls;
+   if(fouls.textContent!==label)fouls.textContent=label;
+   fouls.setAttribute('aria-label','Faltes: local '+community.homeFouls+', visitant '+community.awayFouls+'; '+(community.shared?'anotacions dels usuaris':'notes privades'));
+  }else if(fouls.textContent){fouls.textContent='';fouls.removeAttribute('aria-label');}
+ }
 }
 function zonaokRefreshCardLive(card,row){
  const note=card.querySelector('.zok-shared-match-live');if(!note)return;
@@ -5183,7 +5200,7 @@ window.ZonaOKRefreshMatches=window.ZonaOKRefreshSources=async function(){
 })();
 </script>
 <script defer src="zonaok-gestos.js?v=20261218-lliscar-setmanes2"></script>
-  <script defer src="zonaok-community.js?v=20261219-hc-compartit1"></script>
+  <script defer src="zonaok-community.js?v=20261219-marcador-faltes1"></script>
   <script defer src="zonaok-live-incidents.js?v=20261218-home-visors1"></script>
   <script defer src="zonaok-amistosos.js?v=20261219-categoria-compacta1"></script>
   <script defer src="zonaok-resultats-7dies.js?v=20261219-acta-grup1"></script>

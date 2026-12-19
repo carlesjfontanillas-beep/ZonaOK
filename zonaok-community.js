@@ -96,17 +96,26 @@ function getShared(row){
    kick===madrile.format(new Date(m.open))&&norm(row.competition)===norm(m.competition)&&sameTeams(m));
  return matches.length===1?matches[0]:null;
 }
+function summarizeEvents(events,shared){
+ const totals={home:0,away:0,homeFouls:0,awayFouls:0,hasEvents:false};const seen=new Set();
+ for(const event of events){
+  if(!event)continue;
+  const kind=event.kind,side=shared?event.side:event.team;
+  const phase=phases.includes(kind)||(!shared&&kind==='final');
+  if(!phase&&(!['goal','foul','direct','penalty','blue','red'].includes(kind)||!['home','away'].includes(side)))continue;
+  if(shared){if(!uuid.test(event.id)||seen.has(event.id))continue;seen.add(event.id);}
+  totals.hasEvents=true;
+  if(kind==='goal')totals[side]++;
+  if(kind==='foul')totals[side+'Fouls']++;
+ }
+ return totals;
+}
 function acceptScore(id,feed){
  if(!listings.has(id)||feed?.source!=='community'||feed.matchId!==id||!Array.isArray(feed.events)||!Number.isInteger(feed.revision))return;
  const prev=scores.get(id);if(prev&&feed.revision<prev.revision)return;
- let home=0,away=0;const seen=new Set();
- for(const event of feed.events){
-  if(event?.kind!=='goal'||!uuid.test(event.id)||seen.has(event.id))continue;
-  if(event.side==='home'){home++;seen.add(event.id);}
-  if(event.side==='away'){away++;seen.add(event.id);}
- }
- scores.set(id,{home,away,revision:feed.revision,hasGoals:seen.size>0});
- if((home||away||prev?.hasGoals)&&(home!==prev?.home||away!==prev?.away))
+ const next=summarizeEvents(feed.events,true);
+ scores.set(id,{...next,revision:feed.revision});
+ if((next.hasEvents||prev?.hasEvents)&&['home','away','homeFouls','awayFouls','hasEvents'].some(k=>next[k]!==prev?.[k]))
   window.dispatchEvent(new CustomEvent('zonaok:community-score',{detail:{id}}));
 }
 function pollScore(match){
@@ -117,7 +126,11 @@ function pollScore(match){
 function communityScore(row){
  if(!eligible(row)||!localOpen(row)||officialNumbers(row)[0]!==null)return null;
  const match=getShared(row),score=match&&scores.get(match.id);
- return score?.hasGoals?{home:score.home,away:score.away}:null;
+ if(score?.hasEvents)return {...score,shared:true};
+ try{
+  const local=summarizeEvents(makeOfficialNotes(row).load().events,false);
+  return local.hasEvents?{...local,shared:false}:null;
+ }catch(_){return null;}
 }
 function fixtureIdentity(row){
  const key=eligible(row)?keyFor(row,true):'';
@@ -161,6 +174,7 @@ function makeOfficialNotes(row){
    if(!localOpen(current()))throw Error('El partit ja no està en joc. No s’ha modificat cap dada de FECAPA.');
    if(load().revision!==expected)throw Error('S’han desat altres anotacions. Reobre l’editor abans de desar.');
    if(events.length)localStorage.setItem(storageKey,JSON.stringify({events,updatedAt:Date.now()}));else localStorage.removeItem(storageKey);
+   window.dispatchEvent(new CustomEvent('zonaok:community-score'));
   }};
 }
 function openPersonal(row,shared=null){
@@ -194,7 +208,7 @@ function discover(){
  if(inflight||document.hidden||Date.now()-loadedAt<30000)return inflight;
  inflight=call('').then(data=>{
    listings=new Map((Array.isArray(data.matches)?data.matches:[]).filter(x=>(keyRe.test(x.id)||automaticRe.test(x.id))&&Number.isFinite(x.open)&&Number.isFinite(x.close)).map(x=>[x.id,x]));
-  for(const id of scores.keys())if(!listings.has(id)){const prev=scores.get(id);scores.delete(id);scorePoll.delete(id);if(prev?.hasGoals)window.dispatchEvent(new CustomEvent('zonaok:community-score',{detail:{id}}));}
+  for(const id of scores.keys())if(!listings.has(id)){const prev=scores.get(id);scores.delete(id);scorePoll.delete(id);if(prev?.hasEvents)window.dispatchEvent(new CustomEvent('zonaok:community-score',{detail:{id}}));}
  }).catch(()=>{}).finally(()=>{loadedAt=Date.now();inflight=null;updateButtons();});
  return inflight;
 }
