@@ -909,6 +909,7 @@ body main.app #home-cards.zok-home-paged[data-visors="2"]>.zok-friendly-card.zok
 #home-cards>.zok-home-official .zok-duel-state{display:inline-flex!important;justify-content:center;align-items:center;text-align:center;max-width:100%;border-radius:999px;background:#fff0f4;color:#16344b;padding:3px 7px;font-size:11px;font-weight:800;line-height:1.15}
 #home-cards>.zok-home-official .zok-duel-state[hidden],#home-cards>.zok-home-official .zok-duel-action[hidden],#home-cards>.zok-home-official .zok-shared-match-live,#home-cards>.zok-home-official .score-note,#home-cards>.zok-home-official .match-top .tag{display:none!important}
 #home-cards>.zok-home-official[data-zok-duel-state="live"] .zok-duel-state{color:#fff;background:#a32742}
+#home-cards>.zok-home-official[data-zok-duel-state="live"]:not([data-zok-duel-provisional]) .zok-duel-state{color:#087b3b;background:#e2f5e8}
 #home-cards>.zok-home-official[data-zok-duel-state="final"] .zok-duel-state{color:#fff;background:#234c64}
 #home-cards>.zok-home-official[data-zok-duel-state="pending"] .zok-duel-state{background:#ffefd0;color:#633f00}
 #home-cards>.zok-home-official .zok-duel-full-date{display:none!important}
@@ -3505,6 +3506,7 @@ function zonaokDuelSync(card,row,liveLabel){
  const community=!scorePresent(row)?window.ZonaOKCommunity?.communityScore?.(row):null;
  if(community){state='live';long='Usuaris · Provisional';short='Usuaris';}
  card.dataset.zokDuelState=state;
+ card.toggleAttribute('data-zok-duel-provisional',!!community);
  card.querySelector('.zok-duel-status-long').textContent=long;
  card.querySelector('.zok-duel-status-short').textContent=short;
  card.querySelector('.zok-duel-mini-state').textContent=short;
