@@ -39,7 +39,8 @@ export async function activeFixtures(packet,now){
 }
 let memo=null;
 export async function automaticFixtures(env,now=Date.now()){
- if(env.COMMUNITY_HC_AUTO!=='yes'||env.REAL_WRITES_ENABLED!=='yes')return [];
+ // Separate opt-in: this cannot enable manual, demo, HE, WS or Nacional fixtures.
+ if(env.COMMUNITY_ELIGIBLE_HC_WRITES!=='yes')return [];
  if(!memo||now-memo.at>=15000){
   const at=now;let promise;
   promise=(async()=>{

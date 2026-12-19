@@ -38,7 +38,7 @@ test('uses the right time zone across midnight and summer',async()=>{
  const summer={...base,iso:'2027-05-01',time:'09:00'};
  assert.equal((await activeFixtures({...d([summer]),coverage:{start:'2027-04-25',end:'2027-05-03'}},Date.parse('2027-05-01T07:10:00Z')))[0].open,Date.parse('2027-05-01T07:00:00Z'));
 });
-test('keeps automatic discovery off unless both switches are enabled',async()=>{
+test('keeps automatic discovery off unless the HC-only switch is enabled',async()=>{
  assert.deepEqual(await automaticFixtures({COMMUNITY_HC_AUTO:'no',REAL_WRITES_ENABLED:'yes'},now),[]);
  assert.deepEqual(await automaticFixtures({COMMUNITY_HC_AUTO:'yes',REAL_WRITES_ENABLED:'no'},now),[]);
 });
