@@ -5,6 +5,7 @@
   "workers_dev": true,
   "preview_urls": false,
   "vars": {
+    "COMMUNITY_ELIGIBLE_HC_WRITES": "yes",
     "KEEPER_CATALOG_ENABLED": "yes",
     "WRITES_ENABLED": "yes",
     "DEMO_EXPIRES_AT": "2026-12-14T16:50:00Z"
