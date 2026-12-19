@@ -22248,6 +22248,248 @@
         }
       ],
       "finalDetectedAt": "2026-12-19T18:19:01.327Z"
+    },
+    "4774|146426": {
+      "fixture": {
+        "iso": "2026-12-19",
+        "time": "19:45",
+        "home": "CAPELLADES",
+        "away": "CH JUNEDA",
+        "competition": "NACIONAL CATALANA MASCULINA",
+        "leagueId": "4774",
+        "matchId": "146426",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4774&vista=calendar&partido=146426"
+      },
+      "observedAt": "2026-12-19T19:05:34.307Z",
+      "startConfirmed": true,
+      "halfTimeConfirmed": false,
+      "secondPartStarted": false,
+      "officialPeriod": 1,
+      "periodObservedAt": "2026-12-19T19:05:34.307Z",
+      "matchStatus": "EN JOC",
+      "homeScore": 0,
+      "awayScore": 0,
+      "teamFouls": {
+        "home": 3,
+        "away": 1
+      },
+      "teamFoulsObservedAt": "2026-12-19T19:05:34.307Z",
+      "incidents": [
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "15:20",
+          "team": "CH JUNEDA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TEMPS MORT CH JUNEDA",
+          "details": [
+            "TEMPS MORT CH JUNEDA"
+          ],
+          "observedAt": "2026-12-19T19:05:34.307Z",
+          "eventId": "35551194e939fa1f731fef462feb5ab9fc010372e7c6e4cffe4447bdb1364741"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "16:45",
+          "team": "CH JUNEDA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CH JUNEDA",
+          "details": [
+            "1",
+            "FALTA CH JUNEDA"
+          ],
+          "observedAt": "2026-12-19T19:05:34.307Z",
+          "eventId": "c77bb91ca84ef7c9552cf066d28912dc396b38e27d550f989c623dfe45863053"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "18:44",
+          "team": "CAPELLADES",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CAPELLADES",
+          "details": [
+            "3",
+            "FALTA CAPELLADES"
+          ],
+          "observedAt": "2026-12-19T19:05:34.307Z",
+          "eventId": "5483fb85e33a6c3872b0adab920e79358d858920520a93533c74b0207c79f021"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "19:43",
+          "team": "CAPELLADES",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CAPELLADES",
+          "details": [
+            "2",
+            "FALTA CAPELLADES"
+          ],
+          "observedAt": "2026-12-19T19:05:34.307Z",
+          "eventId": "58b84034bd21459f13f0f4788e693842727c7d203732071a2770fa8506c4348d"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "22:21",
+          "team": "CAPELLADES",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CAPELLADES",
+          "details": [
+            "1",
+            "FALTA CAPELLADES"
+          ],
+          "observedAt": "2026-12-19T19:05:34.307Z",
+          "eventId": "a9352229c667bb4dee3d02f391c6463ff5de4eb9ca1fa57d2aaf1a99261ed3ec"
+        }
+      ]
+    },
+    "4775|146662": {
+      "fixture": {
+        "iso": "2026-12-19",
+        "time": "19:45",
+        "home": "CH OLOT",
+        "away": "FENIE ENERGIA CERDANYOLA CCH",
+        "competition": "NACIONAL CATALANA FEMENINA",
+        "leagueId": "4775",
+        "matchId": "146662",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4775&vista=calendar&partido=146662"
+      },
+      "observedAt": "2026-12-19T19:05:40.708Z",
+      "startConfirmed": true,
+      "halfTimeConfirmed": false,
+      "secondPartStarted": false,
+      "officialPeriod": 1,
+      "periodObservedAt": "2026-12-19T19:05:40.708Z",
+      "matchStatus": "EN JOC",
+      "homeScore": 1,
+      "awayScore": 0,
+      "teamFouls": {
+        "home": 1,
+        "away": 3
+      },
+      "teamFoulsObservedAt": "2026-12-19T19:05:40.708Z",
+      "incidents": [
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "13:38",
+          "team": "FENIE ENERGIA CERDANYOLA CCH",
+          "player": "RAMOS CARCELEN, ALBA",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA FENIE ENERGIA CERDANYOLA CCH",
+          "details": [
+            "3",
+            "FALTA FENIE ENERGIA CERDANYOLA CCH",
+            "RAMOS CARCELEN, ALBA"
+          ],
+          "observedAt": "2026-12-19T19:05:40.708Z",
+          "playerId": "53434",
+          "eventId": "7ea54256e6b459e8e3e67323f8998a77fa160c65622779cb82f87b1e1f5b7d9b"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "14:28",
+          "team": "CH OLOT",
+          "player": "GONZALEZ SARMIENTO, SOFIA",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CH OLOT",
+          "details": [
+            "1",
+            "FALTA CH OLOT",
+            "GONZALEZ SARMIENTO, SOFIA"
+          ],
+          "observedAt": "2026-12-19T19:05:40.708Z",
+          "playerId": "9875",
+          "eventId": "58b549f1cc60f9d0cb3840ad2855c0b888f9051f00731b1828fcf1d65098275a"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "14:28",
+          "team": "FENIE ENERGIA CERDANYOLA CCH",
+          "player": "RAMOS CARCELEN, ALBA",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA FENIE ENERGIA CERDANYOLA CCH",
+          "details": [
+            "2",
+            "FALTA FENIE ENERGIA CERDANYOLA CCH",
+            "RAMOS CARCELEN, ALBA"
+          ],
+          "observedAt": "2026-12-19T19:05:40.708Z",
+          "playerId": "53434",
+          "eventId": "3840f7d45138f1459afb885315507823a3b16ec6aee221c3d8e43b88f41f09c3"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "22:05",
+          "team": "CH OLOT",
+          "player": "SAU GONZALEZ, ABRIL",
+          "score": "1-0",
+          "ordinal": 1,
+          "description": "GOL CH OLOT",
+          "details": [
+            "1-0",
+            "GOL CH OLOT",
+            "SAU GONZALEZ, ABRIL"
+          ],
+          "observedAt": "2026-12-19T19:05:40.708Z",
+          "playerId": "52803",
+          "eventId": "7c3be418e84a5a7ff7e9406c9192edade4e07e0f86888ba1fd75adc0dc383649"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "22:06",
+          "team": "FENIE ENERGIA CERDANYOLA CCH",
+          "player": "CORDERO MOLINA, VICTORIA",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA FENIE ENERGIA CERDANYOLA CCH",
+          "details": [
+            "1",
+            "FALTA FENIE ENERGIA CERDANYOLA CCH",
+            "CORDERO MOLINA, VICTORIA"
+          ],
+          "observedAt": "2026-12-19T19:05:40.708Z",
+          "playerId": "41243",
+          "eventId": "e2a1bb79895b5f5a7c753fe232fb3e857145df598f6aa536d7a071977cbb6a27"
+        },
+        {
+          "event": "directFoul",
+          "period": "P1",
+          "matchClock": "22:58",
+          "team": "FENIE ENERGIA CERDANYOLA CCH",
+          "player": "FERNÀNDEZ CASTELLS, MARIONA",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA DIRECTA FENIE ENERGIA CERDANYOLA CCH",
+          "details": [
+            "FALTA DIRECTA FENIE ENERGIA CERDANYOLA CCH",
+            "FERNÀNDEZ CASTELLS, MARIONA"
+          ],
+          "observedAt": "2026-12-19T19:05:40.708Z",
+          "playerId": "54501",
+          "eventId": "ee45b513bcac9b968c38806d1ee5caec6c05972d12a2190a6aeaa0833ac0ef47"
+        }
+      ]
     }
   }
 }
