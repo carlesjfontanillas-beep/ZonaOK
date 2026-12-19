@@ -1413,6 +1413,17 @@ body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="1"]>.zok-
 .zok-friendly-live-side input[readonly]::-webkit-inner-spin-button,.zok-friendly-live-side input[readonly]::-webkit-outer-spin-button{appearance:none}
 </style>
 
+<style id="zok-home-crest-frame">
+body main.app #home-cards[data-visors] > .zok-home-official > .teams .side .crest{
+ display:grid!important;grid-template: minmax(0,1fr) / minmax(0,1fr);place-items:center!important;
+ box-sizing:border-box!important;aspect-ratio:1;align-self:center;overflow:hidden;
+ padding:2px!important;border:1px solid #fff!important;border-radius:22%!important;background:#fff!important;
+}
+body main.app #home-cards[data-visors] > .zok-home-official > .teams .side .crest > img{
+ display:block!important;max-inline-size:100%!important;max-block-size:100%!important;
+ object-fit:contain!important;object-position:center!important;margin:0!important;
+}
+</style>
 </head>
 <body class="zok-home-shell">
 <main class="app">
