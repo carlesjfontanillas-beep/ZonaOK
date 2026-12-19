@@ -23463,20 +23463,20 @@
         "matchId": "146425",
         "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4774&vista=calendar&partido=146425"
       },
-      "observedAt": "2026-12-19T20:31:28.413Z",
+      "observedAt": "2026-12-19T20:49:22.310Z",
       "startConfirmed": true,
       "halfTimeConfirmed": true,
       "secondPartStarted": true,
       "officialPeriod": 2,
-      "periodObservedAt": "2026-12-19T20:31:28.413Z",
-      "matchStatus": "EN JOC",
+      "periodObservedAt": "2026-12-19T20:49:22.310Z",
+      "matchStatus": "FINAL",
       "homeScore": 6,
       "awayScore": 5,
       "teamFouls": {
         "home": 7,
-        "away": 8
+        "away": 9
       },
-      "teamFoulsObservedAt": "2026-12-19T20:31:28.413Z",
+      "teamFoulsObservedAt": "2026-12-19T20:49:22.310Z",
       "incidents": [
         {
           "event": "goal",
@@ -23756,6 +23756,22 @@
           ],
           "observedAt": "2026-12-19T20:00:21.717Z",
           "eventId": "e4fb3dc827b223d52281062b14a3de5ba7bec0044ee35655106328c9c694e7fd"
+        },
+        {
+          "event": "foul",
+          "period": "P11",
+          "matchClock": "00:00",
+          "team": "GIRONA CLUB HOQUEI",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA GIRONA CLUB HOQUEI",
+          "details": [
+            "9",
+            "FALTA GIRONA CLUB HOQUEI"
+          ],
+          "observedAt": "2026-12-19T20:49:22.310Z",
+          "eventId": "e67386c01ca94352246e434a3571cf93b6749ab351e9f7f8ec371558e9afb270"
         },
         {
           "event": "goal",
@@ -24045,7 +24061,7 @@
           "eventId": "0c407fa19cbff7d77fd7c98577e310d1bce862254837ca302c0c8052ba36f396"
         }
       ],
-      "livePhase": "second"
+      "finalDetectedAt": "2026-12-19T20:47:01.539Z"
     }
   }
 }
