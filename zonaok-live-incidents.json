@@ -22260,21 +22260,125 @@
         "matchId": "146426",
         "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4774&vista=calendar&partido=146426"
       },
-      "observedAt": "2026-12-19T19:05:34.307Z",
+      "observedAt": "2026-12-19T19:20:11.220Z",
       "startConfirmed": true,
       "halfTimeConfirmed": false,
       "secondPartStarted": false,
       "officialPeriod": 1,
-      "periodObservedAt": "2026-12-19T19:05:34.307Z",
+      "periodObservedAt": "2026-12-19T19:20:11.220Z",
       "matchStatus": "EN JOC",
-      "homeScore": 0,
-      "awayScore": 0,
+      "homeScore": 1,
+      "awayScore": 1,
       "teamFouls": {
-        "home": 3,
+        "home": 5,
         "away": 1
       },
-      "teamFoulsObservedAt": "2026-12-19T19:05:34.307Z",
+      "teamFoulsObservedAt": "2026-12-19T19:20:11.220Z",
       "incidents": [
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "06:58",
+          "team": "CH JUNEDA",
+          "player": "MONGRELL MILA, PAU",
+          "score": "1-1",
+          "ordinal": 1,
+          "description": "GOL CH JUNEDA",
+          "details": [
+            "1-1",
+            "GOL CH JUNEDA",
+            "MONGRELL MILA, PAU"
+          ],
+          "observedAt": "2026-12-19T19:20:11.220Z",
+          "playerId": "13547",
+          "eventId": "337a37d451dbe85a2b5e14b4730181081a57cb956097993c627fc914e226a3b8"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "08:27",
+          "team": "CAPELLADES",
+          "player": "MUDARRA BARROS, JOAN LLUIS",
+          "score": "1-0",
+          "ordinal": 1,
+          "description": "GOL CAPELLADES",
+          "details": [
+            "1-0",
+            "GOL CAPELLADES",
+            "MUDARRA BARROS, JOAN LLUIS"
+          ],
+          "observedAt": "2026-12-19T19:20:11.220Z",
+          "playerId": "10296",
+          "eventId": "325d4400fd02eeb4fc10c13070eb1c041291e0e92bd998d9bfe6fa15d10b126d"
+        },
+        {
+          "event": "card",
+          "period": "P1",
+          "matchClock": "11:30",
+          "team": "CAPELLADES",
+          "player": "MARGARIT MULA, PAU",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARGETA GROGA CAPELLADES",
+          "details": [
+            "TARGETA GROGA CAPELLADES",
+            "MARGARIT MULA, PAU"
+          ],
+          "observedAt": "2026-12-19T19:20:11.220Z",
+          "cardType": "yellow",
+          "playerId": "21283",
+          "eventId": "88bca2b6e78bca8995bfea8b73eb773eada38ab0af607c49c12fe315c84bc76c"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "11:30",
+          "team": "CAPELLADES",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CAPELLADES",
+          "details": [
+            "5",
+            "FALTA CAPELLADES"
+          ],
+          "observedAt": "2026-12-19T19:20:11.220Z",
+          "eventId": "ae0d002e50c31658b19e3cac11069d70766a3676563b858922dd42a64ec38e04"
+        },
+        {
+          "event": "card",
+          "period": "P1",
+          "matchClock": "12:08",
+          "team": "CAPELLADES",
+          "player": "SANVICENTE FRANCO, MARTI",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARGETA GROGA CAPELLADES",
+          "details": [
+            "TARGETA GROGA CAPELLADES",
+            "SANVICENTE FRANCO, MARTI"
+          ],
+          "observedAt": "2026-12-19T19:20:11.220Z",
+          "cardType": "yellow",
+          "playerId": "13995",
+          "eventId": "a2687c4acf9edf8de7881a76b99e62ff58ccf6c3caf2c9aadb3b2b3f4e1e66b7"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "14:15",
+          "team": "CAPELLADES",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CAPELLADES",
+          "details": [
+            "4",
+            "FALTA CAPELLADES"
+          ],
+          "observedAt": "2026-12-19T19:20:11.220Z",
+          "eventId": "e83c4b3744643102b7a1bb1a28c1502879fe33474147e9bbac92617bc039776f"
+        },
         {
           "event": "timeout",
           "period": "P1",
@@ -22367,21 +22471,126 @@
         "matchId": "146662",
         "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4775&vista=calendar&partido=146662"
       },
-      "observedAt": "2026-12-19T19:05:40.708Z",
+      "observedAt": "2026-12-19T19:20:14.234Z",
       "startConfirmed": true,
       "halfTimeConfirmed": false,
       "secondPartStarted": false,
       "officialPeriod": 1,
-      "periodObservedAt": "2026-12-19T19:05:40.708Z",
+      "periodObservedAt": "2026-12-19T19:20:14.234Z",
       "matchStatus": "EN JOC",
       "homeScore": 1,
       "awayScore": 0,
       "teamFouls": {
-        "home": 1,
-        "away": 3
+        "home": 3,
+        "away": 6
       },
-      "teamFoulsObservedAt": "2026-12-19T19:05:40.708Z",
+      "teamFoulsObservedAt": "2026-12-19T19:20:14.234Z",
       "incidents": [
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "03:48",
+          "team": "FENIE ENERGIA CERDANYOLA CCH",
+          "player": "PRAT PEREZ, LAIA",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA FENIE ENERGIA CERDANYOLA CCH",
+          "details": [
+            "6",
+            "FALTA FENIE ENERGIA CERDANYOLA CCH",
+            "PRAT PEREZ, LAIA"
+          ],
+          "observedAt": "2026-12-19T19:20:14.234Z",
+          "playerId": "49444",
+          "eventId": "7852de67cd5c3bc980b2346dbe2b6fc42d37f222992adc557f1db402a5c13b07"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "06:06",
+          "team": "FENIE ENERGIA CERDANYOLA CCH",
+          "player": "HERRERA MARIN, NORA",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA FENIE ENERGIA CERDANYOLA CCH",
+          "details": [
+            "5",
+            "FALTA FENIE ENERGIA CERDANYOLA CCH",
+            "HERRERA MARIN, NORA"
+          ],
+          "observedAt": "2026-12-19T19:20:14.234Z",
+          "playerId": "58348",
+          "eventId": "a130ab4e6d3584b4f433024e77255198523118ca71ab86221aaf6666271a61c8"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "08:41",
+          "team": "FENIE ENERGIA CERDANYOLA CCH",
+          "player": "RAMOS CARCELEN, ALBA",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA FENIE ENERGIA CERDANYOLA CCH",
+          "details": [
+            "4",
+            "FALTA FENIE ENERGIA CERDANYOLA CCH",
+            "RAMOS CARCELEN, ALBA"
+          ],
+          "observedAt": "2026-12-19T19:20:14.234Z",
+          "playerId": "53434",
+          "eventId": "95cefd7e18764eba52c5f3834f42116769f98b89e51fc45f014869b85cfd3b9b"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "08:41",
+          "team": "CH OLOT",
+          "player": "CASTANYER COLOM, IONA",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CH OLOT",
+          "details": [
+            "3",
+            "FALTA CH OLOT",
+            "CASTANYER COLOM, IONA"
+          ],
+          "observedAt": "2026-12-19T19:20:14.234Z",
+          "playerId": "66118",
+          "eventId": "4e9db26fda6397ffc9b057a8b2eb78efb3605c965110d35646b177b2641cfc6d"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "11:12",
+          "team": "CH OLOT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TEMPS MORT CH OLOT",
+          "details": [
+            "TEMPS MORT CH OLOT"
+          ],
+          "observedAt": "2026-12-19T19:20:14.234Z",
+          "eventId": "950947f4daf016ae2137c3607d83af2a1a64297fbc24ee198715af98201bf02f"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "12:53",
+          "team": "CH OLOT",
+          "player": "MASÓ OLIVAS, ANAÏS",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CH OLOT",
+          "details": [
+            "2",
+            "FALTA CH OLOT",
+            "MASÓ OLIVAS, ANAÏS"
+          ],
+          "observedAt": "2026-12-19T19:20:14.234Z",
+          "playerId": "66068",
+          "eventId": "b2a66f3026df7e1496ed4e63a6173c7f641d4355de414c0a1933fd203ae57954"
+        },
         {
           "event": "foul",
           "period": "P1",
@@ -22488,6 +22697,202 @@
           "observedAt": "2026-12-19T19:05:40.708Z",
           "playerId": "54501",
           "eventId": "ee45b513bcac9b968c38806d1ee5caec6c05972d12a2190a6aeaa0833ac0ef47"
+        }
+      ]
+    },
+    "4774|146425": {
+      "fixture": {
+        "iso": "2026-12-19",
+        "time": "19:45",
+        "home": "CLUB HOQUEI CADÍ",
+        "away": "GIRONA CLUB HOQUEI",
+        "competition": "NACIONAL CATALANA MASCULINA",
+        "leagueId": "4774",
+        "matchId": "146425",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4774&vista=calendar&partido=146425"
+      },
+      "observedAt": "2026-12-19T19:20:57.350Z",
+      "startConfirmed": true,
+      "halfTimeConfirmed": false,
+      "secondPartStarted": false,
+      "officialPeriod": 1,
+      "periodObservedAt": "2026-12-19T19:20:57.350Z",
+      "matchStatus": "EN JOC",
+      "homeScore": 3,
+      "awayScore": 1,
+      "teamFouls": {
+        "home": 4,
+        "away": 2
+      },
+      "teamFoulsObservedAt": "2026-12-19T19:20:57.350Z",
+      "incidents": [
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "14:28",
+          "team": "GIRONA CLUB HOQUEI",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA GIRONA CLUB HOQUEI",
+          "details": [
+            "2",
+            "FALTA GIRONA CLUB HOQUEI"
+          ],
+          "observedAt": "2026-12-19T19:20:57.350Z",
+          "eventId": "39e84eb4f21b45063140ac7d8a2e48f76f19c381485163bf0512ba8cb570370b"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "15:45",
+          "team": "CLUB HOQUEI CADÍ",
+          "player": "OLIVARES ALONSO, BENJAMÍN",
+          "score": "3-1",
+          "ordinal": 1,
+          "description": "GOL CLUB HOQUEI CADÍ",
+          "details": [
+            "3-1",
+            "GOL CLUB HOQUEI CADÍ",
+            "OLIVARES ALONSO, BENJAMÍN"
+          ],
+          "observedAt": "2026-12-19T19:20:57.350Z",
+          "playerId": "74985",
+          "eventId": "b9ed8b88003971bf1f7565b220bfa8d6c468c6ceab135bdb21792b59c73499f8"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "16:10",
+          "team": "CLUB HOQUEI CADÍ",
+          "player": "TORRES VEDOYA, EITEL FABRIZIO",
+          "score": "2-1",
+          "ordinal": 1,
+          "description": "GOL CLUB HOQUEI CADÍ",
+          "details": [
+            "2-1",
+            "GOL CLUB HOQUEI CADÍ",
+            "TORRES VEDOYA, EITEL FABRIZIO"
+          ],
+          "observedAt": "2026-12-19T19:20:57.350Z",
+          "playerId": "88014",
+          "eventId": "93e3da30ff2809891bae70018aa217fc0320a899a2b75a75488658e938bfc46b"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "17:37",
+          "team": "CLUB HOQUEI CADÍ",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB HOQUEI CADÍ",
+          "details": [
+            "4",
+            "FALTA CLUB HOQUEI CADÍ"
+          ],
+          "observedAt": "2026-12-19T19:20:57.350Z",
+          "eventId": "6c4bd57fae4ba63341caff2b020a83065ba80c019de3781e519f7ee0b0ce07be"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "17:52",
+          "team": "CLUB HOQUEI CADÍ",
+          "player": "LUCAS ESPUGA, JOAN",
+          "score": "1-1",
+          "ordinal": 1,
+          "description": "GOL CLUB HOQUEI CADÍ",
+          "details": [
+            "1-1",
+            "GOL CLUB HOQUEI CADÍ",
+            "LUCAS ESPUGA, JOAN"
+          ],
+          "observedAt": "2026-12-19T19:20:57.350Z",
+          "playerId": "8603",
+          "eventId": "a8b754c292566483b818e19dc458a45dafe5a3977d55119aa212a2fa47c7e0be"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "18:37",
+          "team": "GIRONA CLUB HOQUEI",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA GIRONA CLUB HOQUEI",
+          "details": [
+            "1",
+            "FALTA GIRONA CLUB HOQUEI"
+          ],
+          "observedAt": "2026-12-19T19:20:57.350Z",
+          "eventId": "94adcd9a8ebcd2e500c25195a4e4f5b065c87e5544c4c19e1269e90a0bd8e50c"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "19:17",
+          "team": "CLUB HOQUEI CADÍ",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB HOQUEI CADÍ",
+          "details": [
+            "3",
+            "FALTA CLUB HOQUEI CADÍ"
+          ],
+          "observedAt": "2026-12-19T19:20:57.350Z",
+          "eventId": "6afb86c6d00f8cc9fe3c0ac8184f97396eff26f0c71b3f0fdb08558aa2c754b9"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "19:35",
+          "team": "CLUB HOQUEI CADÍ",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB HOQUEI CADÍ",
+          "details": [
+            "2",
+            "FALTA CLUB HOQUEI CADÍ"
+          ],
+          "observedAt": "2026-12-19T19:20:57.350Z",
+          "eventId": "8d662dd09c99fb2e4f2f84b349726ec512f78f1a74e66fc7ddf9db8be5cce828"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "21:04",
+          "team": "CLUB HOQUEI CADÍ",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB HOQUEI CADÍ",
+          "details": [
+            "1",
+            "FALTA CLUB HOQUEI CADÍ"
+          ],
+          "observedAt": "2026-12-19T19:20:57.350Z",
+          "eventId": "85adf1ec12a958cf71fa51f6be85ba02908fc254494768940aa8782f87f65b6a"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "22:08",
+          "team": "GIRONA CLUB HOQUEI",
+          "player": "ROCH CABALLERO, PAU",
+          "score": "0-1",
+          "ordinal": 1,
+          "description": "GOL GIRONA CLUB HOQUEI",
+          "details": [
+            "0-1",
+            "GOL GIRONA CLUB HOQUEI",
+            "ROCH CABALLERO, PAU"
+          ],
+          "observedAt": "2026-12-19T19:20:57.350Z",
+          "playerId": "30262",
+          "eventId": "0c407fa19cbff7d77fd7c98577e310d1bce862254837ca302c0c8052ba36f396"
         }
       ]
     }
