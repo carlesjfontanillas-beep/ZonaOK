@@ -1,6 +1,6 @@
 {
   "source": "RFEP",
-  "capturedAt": "2026-12-19T21:05:11.414Z",
+  "capturedAt": "2026-12-19T21:08:33.550Z",
   "rows": [
     {
       "leagueId": "3569",
@@ -30653,21 +30653,55 @@
       "leagueId": "3568",
       "matchId": "34497",
       "validated": true,
-      "capturedAt": "2026-12-19T21:05:11.337Z",
+      "capturedAt": "2026-12-19T21:08:33.550Z",
       "homeScore": 4,
-      "awayScore": 0,
+      "awayScore": 1,
       "matchStatus": "EN JOC",
       "startConfirmed": true,
       "halfTimeConfirmed": true,
       "secondPartStarted": true,
       "officialPeriod": 2,
-      "periodObservedAt": "2026-12-19T21:05:11.337Z",
+      "periodObservedAt": "2026-12-19T21:08:33.550Z",
       "teamFouls": {
         "home": 1,
-        "away": 2
+        "away": 3
       },
-      "teamFoulsObservedAt": "2026-12-19T21:05:11.337Z",
+      "teamFoulsObservedAt": "2026-12-19T21:08:33.550Z",
       "incidents": [
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "15:43",
+          "team": "CH CALDES RECAM LÀSER",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CH CALDES RECAM LÀSER",
+          "details": [
+            "3",
+            "FALTA CH CALDES RECAM LÀSER"
+          ],
+          "observedAt": "2026-12-19T21:08:33.550Z",
+          "eventId": "b45bd0ece626ad651088a20a1f1908f461d237f573709e6f776c1ebecb529b8b"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "16:48",
+          "team": "CH CALDES RECAM LÀSER",
+          "player": "SÁNCHEZ SÁLES, CARLES",
+          "score": "4-1",
+          "ordinal": 1,
+          "description": "GOL CH CALDES RECAM LÀSER",
+          "details": [
+            "4-1",
+            "GOL CH CALDES RECAM LÀSER",
+            "SÁNCHEZ SÁLES, CARLES"
+          ],
+          "observedAt": "2026-12-19T21:08:33.550Z",
+          "playerId": "14914",
+          "eventId": "3576f8e4df989b8e90e246b48f05dcdb34d0bb4d6a490adc29733d94ce316a6f"
+        },
         {
           "event": "goal",
           "period": "P2",
