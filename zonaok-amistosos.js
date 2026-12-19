@@ -1125,6 +1125,10 @@ function friendlyEditRecord(record,state){
   ...(local?.matchLog?{matchLog:local.matchLog}:{})};
 }
 function liveFingerprint(row){return JSON.stringify(cleanRow(row));}
+function friendlyCorrectedMinute(anchor,now,max){
+ if(!anchor||!Number.isInteger(anchor.value)||anchor.value<0||anchor.value>max||!Number.isFinite(anchor.at))return null;
+ return Math.min(max,anchor.value+(anchor.paused?0:Math.floor(Math.max(0,now-anchor.at)/60000)));
+}
 async function openFriendlyLive(requested,official=null){
  const token=++openingId,d=ensureDialog('friendly'),status=make('p','zok-friendly-status');status.setAttribute('role','status');
  const dialogTitle=official?'Anota incidències':'Edita partit';
@@ -1149,7 +1153,7 @@ async function openFriendlyLive(requested,official=null){
   let team='',dirty=false,busy=false;
   const validScoreValue=raw=>raw===''?null:/^\d{1,2}$/.test(raw)?Number(raw):NaN;
   const count=(side,kind)=>log.filter(e=>e.team===side&&e.kind===kind).length;
-  const selectTeam=side=>{team=side;for(const k of sides)teamButtons[k]?.setAttribute('aria-pressed',String(k===team));void loadLiveRoster(side);};
+  const selectTeam=side=>{if(team===side)return;team=side;for(const k of sides)teamButtons[k]?.setAttribute('aria-pressed',String(k===team));void loadLiveRoster(side);};
   const legend=make('legend','','1 · Tria l’equip'),choices=make('div','zok-friendly-live-select');
   mode.append(legend,choices);
   for(const side of sides){
@@ -1169,13 +1173,33 @@ async function openFriendlyLive(requested,official=null){
   const detailFields=make('div','zok-friendly-live-fields');
   const minute=make('input'),minuteLabel=make('label','zok-friendly-field','Minut');
   minute.type='number';minute.inputMode='numeric';minute.min='0';minute.max=online?'120':'199';minute.step='1';minute.placeholder='—';minuteLabel.append(minute);
-  let manualMinute=false;
+  const minuteMax=online?120:199;
+  const minuteKey='zonaok.live-minute.v1:'+JSON.stringify([official?'official':'friendly',String(record.id),record.date,record.time]);
+  let manualMinute=false,minuteAnchor=null;
+  try{const saved=JSON.parse(root.localStorage.getItem(minuteKey)||'null');
+   if(saved&&saved.at<=Date.now()&&friendlyCorrectedMinute(saved,Date.now(),minuteMax)!==null)minuteAnchor=saved;
+  }catch(_){}
+  const pausedClock=kind=>kind==='break'||kind==='final';
+  function setMinuteAnchor(value,kind,now=Date.now()){
+   minuteAnchor={value,at:now,paused:pausedClock(kind)};
+   try{root.localStorage.setItem(minuteKey,JSON.stringify(minuteAnchor));}catch(_){}
+  }
+  function applyManualMinute(){
+   if(!manualMinute)return minuteNow();
+   const value=minute.value===''?null:Number(minute.value);
+   manualMinute=false;
+   if(!Number.isInteger(value)||value<0||value>minuteMax){updateClock();return minuteNow();}
+   setMinuteAnchor(value,latestFriendlyPhase(log)?.kind);updateClock();return value;
+  }
   minute.addEventListener('input',()=>{manualMinute=true;});
-  minute.addEventListener('blur',()=>{if(minute.value===''){manualMinute=false;updateClock();}});
+  minute.addEventListener('change',applyManualMinute);
+  minute.addEventListener('blur',applyManualMinute);
   const phaseControls=make('fieldset','zok-friendly-live-phase'),phaseRow=make('div','zok-friendly-live-stage-buttons'),phaseButtons={};
   const phaseState=make('p','zok-friendly-live-phase-status');
   phaseControls.append(make('legend','','Estat del partit'),phaseState,phaseRow);
   function minuteNow(){
+   const corrected=friendlyCorrectedMinute(minuteAnchor,Date.now(),minuteMax);
+   if(corrected!==null)return corrected;
    const last=latestFriendlyPhase(log);
    const minutes=online&&last?.sharedId?(['break','final'].includes(last.kind)?last.displayMinute:friendlyMatchMinute(record,log.filter(e=>!e.sharedId))):friendlyMatchMinute(record,log);
    return online&&minutes!==null?Math.min(minutes,120):minutes;
@@ -1210,34 +1234,46 @@ async function openFriendlyLive(requested,official=null){
     if(localNow()<record.date+'T'+record.time){status.textContent='Encara no ha arribat l’hora del partit.';return;}
     if(log.length>=400){status.textContent='L’historial ja té 400 incidències.';return;}
     const latest=latestFriendlyPhase(log),now=Date.now();
-    const m=manualMinute&&minute.value!==''?Number(minute.value):minuteNow();
-    const value=kind==='start'||(kind==='first'&&!latest)?0:kind==='second'?(latest.sharedId?m:latest.minute):m;
+    const m=applyManualMinute();
+    const value=kind==='start'||(kind==='first'&&!latest&&!minuteAnchor)?0:kind==='second'&&!minuteAnchor&&!latest.sharedId?latest.minute:m;
     if(!Number.isInteger(value)||value<0||value>(online?120:199)){status.textContent='Indica el minut per registrar aquesta fase.';return;}
-    log.push({team:null,kind,minute:value,at:now});manualMinute=false;dirty=true;status.textContent='';paintLog();
+    log.push({team:null,kind,minute:value,at:now});
+    if(minuteAnchor)setMinuteAnchor(value,kind,now);
+    manualMinute=false;dirty=true;status.textContent='';paintLog();
    };
   }
   const player=make('input'),playerLabel=make('label','zok-friendly-field','Jugador/a (opcional)'),picker=make('select'),rosterHint=make('small','zok-friendly-note','Tria primer un equip.');
   player.type='text';player.maxLength=80;player.autocomplete='off';player.placeholder='Escriu el nom';player.hidden=true;
   picker.disabled=true;picker.append(make('option','','Sense jugador/a'));playerLabel.append(picker,player,rosterHint);
   const loadedRosters={};
-  async function loadLiveRoster(side){
-   if(!side)return;
-   player.hidden=true;player.value='';picker.disabled=true;picker.replaceChildren(make('option','','Carregant plantilla…'));rosterHint.textContent='';
-   try{
-    const confirmed=online?official.roster(side):[];
-    const canLookup=!online||record[side].leagueId;
-    if(!confirmed.length&&canLookup)loadedRosters[side]??=typeof root.ZonaOKFriendlyRoster==='function'?Promise.resolve().then(()=>root.ZonaOKFriendlyRoster(record[side],{exactLeague:online})).catch(()=>[]):Promise.resolve([]);
-    const names=confirmed.length?confirmed:(canLookup?await loadedRosters[side]:[]);if(team!==side||token!==openingId||!d.open)return;
+   let rosterRequest=0;
+   async function loadLiveRoster(side){
+    if(!side)return;
+    const request=++rosterRequest;
+    const fallbackHint=online?'Si escrius un nom, es desa només en aquest dispositiu.':'Si no hi trobes el jugador, pots escriure’n el nom.';
     const none=make('option','','Sense jugador/a');none.value='';
     const custom=make('option','','Escriu un altre nom…');custom.value='manual';
-    const list=[...new Set((Array.isArray(names)?names:[]).map(x=>text(x?.name,80)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ca'));
-    picker.replaceChildren(none,...list.map(n=>{const opt=make('option','',n);opt.value=n;return opt;}),...(online?[]:[custom]));picker.value='';picker.disabled=online&&!list.length;
-    if(online&&!confirmed.length&&list.length)rosterHint.textContent='Plantilla de l’equip, no del partit. En aquesta anotació el nom només es desa en aquest dispositiu.';
-    else if(!list.length)rosterHint.textContent=online?'No hi ha cap plantilla disponible per a aquest equip.':'Plantilla no disponible. Pots escriure el nom.';
-   }catch{if(team===side){player.hidden=false;rosterHint.textContent='Pots escriure el nom.';}}
-  }
-  picker.addEventListener('change',()=>{player.value=picker.value==='manual'?'':picker.value;player.hidden=picker.value!=='manual';if(!player.hidden)player.focus();});
-  detailFields.append(minuteLabel);
+    player.hidden=true;player.value='';picker.disabled=false;picker.replaceChildren(none,custom);rosterHint.textContent='Carregant plantilla…';
+    const isCurrent=()=>request===rosterRequest&&team===side&&token===openingId&&d.open;
+    try{
+     const confirmed=online?official.roster(side):[];
+     if(!confirmed.length&&!loadedRosters[side]){
+      const loadRole=typeof root.ZonaOKFriendlyRoster==='function'
+       ?Promise.resolve().then(()=>root.ZonaOKFriendlyRoster(record[side],{exactLeague:online}))
+       :Promise.resolve([]);
+      loadedRosters[side]=loadRole;
+      loadRole.catch(()=>{if(loadedRosters[side]===loadRole)delete loadedRosters[side];});
+     }
+     const names=confirmed.length?confirmed:await loadedRosters[side];if(!isCurrent())return;
+     const list=[...new Set((Array.isArray(names)?names:[]).map(x=>text(x?.name,80)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ca'));
+     for(const name of list){const opt=make('option','',name);opt.value=name;picker.insertBefore(opt,custom);}
+     if(online&&!confirmed.length&&list.length)rosterHint.textContent='Plantilla de l’equip, no del partit. En aquesta anotació el nom només es desa en aquest dispositiu.';
+     else if(!list.length)rosterHint.textContent='Plantilla no disponible. '+fallbackHint;
+     else rosterHint.textContent=online?'Els noms escrits manualment només es desen en aquest dispositiu.':'';
+    }catch{if(isCurrent())rosterHint.textContent='No s’ha pogut carregar la plantilla. '+fallbackHint;}
+   }
+   picker.addEventListener('change',()=>{player.value=picker.value==='manual'?'':picker.value;player.hidden=picker.value!=='manual';if(!player.hidden)player.focus();});
+   detailFields.append(minuteLabel);
   const eventArea=make('fieldset','zok-friendly-live-mode'),eventButtons=make('div','zok-friendly-live-events'),ledger=make('details','zok-friendly-live-history'),summary=make('summary'),entries=make('ol');
   ledger.open=true;ledger.append(summary,entries);
   const counters=make('p','zok-friendly-live-counters');counters.setAttribute('aria-live','polite');
@@ -1251,7 +1287,9 @@ async function openFriendlyLive(requested,official=null){
     const remove=button('Treu');remove.setAttribute('aria-label','Treu '+label.textContent);
     remove.onclick=()=>{if(busy||(online&&!official.open()))return;
      if(!official&&event.kind==='goal'){const input=inputs[event.team],score=validScoreValue(input.value);if(Number.isInteger(score)&&score>0)input.value=String(score-1);}
-     log.splice(index,1);if(phase)manualMinute=false;dirty=true;status.textContent='';paintLog();
+     const corrected=phase&&minuteAnchor?minuteNow():null;
+     log.splice(index,1);if(phase){manualMinute=false;if(corrected!==null)setMinuteAnchor(corrected,latestFriendlyPhase(log)?.kind);}
+     dirty=true;status.textContent='';paintLog();
     };
     item.append(label);if(!online||official.canRemove(event))item.append(remove);return item;
    }).reverse());
@@ -1266,7 +1304,7 @@ async function openFriendlyLive(requested,official=null){
     if(latestFriendlyPhase(log)?.kind==='final'){status.textContent='El partit està marcat com a final. Treu aquesta incidència per continuar anotant.';return;}
     try{
      if(log.length>=400)throw Error('L’historial ja té 400 incidències.');
-     const m=manualMinute&&minute.value!==''?Number(minute.value):minuteNow(),name=player.value.trim();
+     const m=applyManualMinute(),name=player.value.trim();
      if(online&&m!==null&&(!Number.isInteger(m)||m<0||m>120))throw Error('Indica un minut entre 0 i 120.');
      const [event]=cleanFriendlyLog([{team,kind,minute:m,player:name}]);
      if(!official&&kind==='goal'){
@@ -1297,7 +1335,7 @@ async function openFriendlyLive(requested,official=null){
   if(official)form.append(make('strong','zok-friendly-official-source','Marcador oficial · FECAPA'));
   if(online)form.append(make('p','zok-friendly-note','Anotacions dels usuaris · No són dades oficials de FECAPA.'));
   form.append(board);if(provisional)form.append(provisional);
-  form.append(phaseControls,mode,playerLabel,eventArea,detailFields,counters,ledger,
+  form.append(phaseControls,detailFields,mode,playerLabel,eventArea,counters,ledger,
     make('p','zok-friendly-note',online?'Les anotacions són públiques a ZonaOK. No canvien el marcador, l’acta ni les estadístiques oficials.':official?'Les anotacions es desen en aquest dispositiu. No canvien el marcador, l’acta ni les estadístiques oficials.':shared?'El marcador es publica. Les incidències i els noms que anotis queden a la còpia privada.':'El marcador i les incidències es desen a la còpia privada.'),status,footer);
   form.onsubmit=async e=>{
    e.preventDefault();if(busy)return;
