@@ -1,6 +1,6 @@
 {
   "source": "RFEP",
-  "capturedAt": "2026-12-19T19:20:39.155Z",
+  "capturedAt": "2026-12-19T19:33:33.087Z",
   "rows": [
     {
       "leagueId": "3569",
@@ -27456,6 +27456,460 @@
         }
       ],
       "livePhase": "halfTime"
+    },
+    {
+      "fixture": {
+        "iso": "2026-12-19",
+        "time": "18:45",
+        "home": "CLUB DEP SANTA MARÍA DEL PILAR",
+        "away": "CD ALAMEDA DE OSUNA",
+        "homeScore": null,
+        "awayScore": null,
+        "matchId": "35213",
+        "status": "",
+        "homeTeamId": "3724",
+        "awayTeamId": "3764",
+        "venue": "PABELLÓN COLEGIO STA. Mª DEL PILAR",
+        "round": "8",
+        "officialDate": "2026-12-19",
+        "officialTime": "18:45",
+        "dateProvisional": false,
+        "timeProvisional": false,
+        "scheduleConfirmed": true,
+        "leagueId": "3573",
+        "competition": "OK LIGA BRONCE MASCULINA SUR",
+        "homeLogo": "/rfep/images/logos_clubes/108.png",
+        "awayLogo": "/rfep/images/logos_clubes/275.png",
+        "scheduleIssue": null,
+        "internalId": "rfep:2026/2027:3573:3c9d75579d7c516fc7d0989082fd43d16a9ae66e5af24f1f60a7ed1083dab538"
+      },
+      "leagueId": "3573",
+      "matchId": "35213",
+      "validated": true,
+      "capturedAt": "2026-12-19T19:33:33.087Z",
+      "homeScore": 2,
+      "awayScore": 2,
+      "matchStatus": "FINAL",
+      "startConfirmed": true,
+      "halfTimeConfirmed": true,
+      "secondPartStarted": true,
+      "officialPeriod": 2,
+      "periodObservedAt": "2026-12-19T19:33:33.087Z",
+      "teamFouls": {
+        "home": 7,
+        "away": 5
+      },
+      "teamFoulsObservedAt": "2026-12-19T19:33:33.087Z",
+      "incidents": [
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "00:00",
+          "team": "CLUB DEP SANTA MARÍA DEL PILAR",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB DEP SANTA MARÍA DEL PILAR",
+          "details": [
+            "7",
+            "FALTA CLUB DEP SANTA MARÍA DEL PILAR"
+          ],
+          "observedAt": "2026-12-19T19:33:33.087Z",
+          "eventId": "0738588ddaac38fa8777e107184b7834b92aef4b7cd670249541b00d83eb6e6f"
+        },
+        {
+          "event": "timeout",
+          "period": "P2",
+          "matchClock": "00:52",
+          "team": "CD ALAMEDA DE OSUNA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TIEMPO MUERTO CD ALAMEDA DE OSUNA",
+          "details": [
+            "TIEMPO MUERTO CD ALAMEDA DE OSUNA"
+          ],
+          "observedAt": "2026-12-19T19:33:33.087Z",
+          "eventId": "d80148cecd5d21677a8a68adb422858845c3f6c049e3caf43a8071ac13860c21"
+        },
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "01:14",
+          "team": "CLUB DEP SANTA MARÍA DEL PILAR",
+          "player": "LAZARO ALVAREZ, CARLOS",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARJETA ROJA CLUB DEP SANTA MARÍA DEL PILAR",
+          "details": [
+            "TARJETA ROJA CLUB DEP SANTA MARÍA DEL PILAR",
+            "LAZARO ALVAREZ, CARLOS"
+          ],
+          "observedAt": "2026-12-19T19:33:33.087Z",
+          "cardType": "red",
+          "playerId": "7967",
+          "eventId": "f4a9dd3869323ed06b1a38cf69c18406f1bb0d2a8e61bc4b01b6ef17235d145e"
+        },
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "01:14",
+          "team": "CLUB DEP SANTA MARÍA DEL PILAR",
+          "player": "LAZARO ALVAREZ, CARLOS",
+          "score": "",
+          "ordinal": 2,
+          "description": "TARJETA AZUL CLUB DEP SANTA MARÍA DEL PILAR",
+          "details": [
+            "TARJETA AZUL CLUB DEP SANTA MARÍA DEL PILAR",
+            "LAZARO ALVAREZ, CARLOS"
+          ],
+          "observedAt": "2026-12-19T19:33:33.087Z",
+          "cardType": "blue",
+          "playerId": "7967",
+          "eventId": "aa4c11b606ecc878c6157ac464894dac7b47cb13154c127db97b6e725d5f6823"
+        },
+        {
+          "event": "timeout",
+          "period": "P2",
+          "matchClock": "01:27",
+          "team": "CLUB DEP SANTA MARÍA DEL PILAR",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TIEMPO MUERTO CLUB DEP SANTA MARÍA DEL PILAR",
+          "details": [
+            "TIEMPO MUERTO CLUB DEP SANTA MARÍA DEL PILAR"
+          ],
+          "observedAt": "2026-12-19T19:33:33.087Z",
+          "eventId": "04ca985b91b1a23e6760d022094012e9caf1e69f28019a5c3b83a38579e12e7d"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "01:27",
+          "team": "CD ALAMEDA DE OSUNA",
+          "player": "GARCIA POZO, BORJA",
+          "score": "2-2",
+          "ordinal": 1,
+          "description": "GOL CD ALAMEDA DE OSUNA",
+          "details": [
+            "2-2",
+            "GOL CD ALAMEDA DE OSUNA",
+            "GARCIA POZO, BORJA"
+          ],
+          "observedAt": "2026-12-19T19:33:33.087Z",
+          "playerId": "18650",
+          "eventId": "0def802bac393bfec5c8b119bab488e1ef76430c8a4d0240585eb32ff2d3e471"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "04:13",
+          "team": "CD ALAMEDA DE OSUNA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CD ALAMEDA DE OSUNA",
+          "details": [
+            "5",
+            "FALTA CD ALAMEDA DE OSUNA"
+          ],
+          "observedAt": "2026-12-19T19:33:33.087Z",
+          "eventId": "c44ba79b0f7bcbe68ab3f344b85bb81db88e6f696b345a167c269445de481705"
+        },
+        {
+          "event": "penalty",
+          "period": "P2",
+          "matchClock": "05:48",
+          "team": "CLUB DEP SANTA MARÍA DEL PILAR",
+          "player": "CASALS DE LA FUENTE, JAIME",
+          "score": "",
+          "ordinal": 1,
+          "description": "PENALTI A FAVOR DE CLUB DEP SANTA MARÍA DEL PILAR",
+          "details": [
+            "PENALTI A FAVOR DE CLUB DEP SANTA MARÍA DEL PILAR",
+            "CASALS DE LA FUENTE, JAIME"
+          ],
+          "observedAt": "2026-12-19T19:33:33.087Z",
+          "playerId": "7963",
+          "eventId": "f470febee7678faf9f80e7984b5cf7fd346e23b60e25a9ce6f13145eb3d6c3f7"
+        },
+        {
+          "event": "timeout",
+          "period": "P2",
+          "matchClock": "05:48",
+          "team": "CLUB DEP SANTA MARÍA DEL PILAR",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TIEMPO MUERTO CLUB DEP SANTA MARÍA DEL PILAR",
+          "details": [
+            "TIEMPO MUERTO CLUB DEP SANTA MARÍA DEL PILAR"
+          ],
+          "observedAt": "2026-12-19T19:33:33.087Z",
+          "eventId": "c960d7950f46acf283b4bcb9a01b41a22e0fb768c993c56401e0aade019d91de"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "07:15",
+          "team": "CLUB DEP SANTA MARÍA DEL PILAR",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB DEP SANTA MARÍA DEL PILAR",
+          "details": [
+            "6",
+            "FALTA CLUB DEP SANTA MARÍA DEL PILAR"
+          ],
+          "observedAt": "2026-12-19T19:33:33.087Z",
+          "eventId": "31017a90f8eb85cb6078e13c876194840136f9a11b717eace156afbfede52320"
+        },
+        {
+          "event": "timeout",
+          "period": "P2",
+          "matchClock": "08:16",
+          "team": "CD ALAMEDA DE OSUNA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TIEMPO MUERTO CD ALAMEDA DE OSUNA",
+          "details": [
+            "TIEMPO MUERTO CD ALAMEDA DE OSUNA"
+          ],
+          "observedAt": "2026-12-19T19:33:33.087Z",
+          "eventId": "fac71ce71dca4a2803db18f51f754f30c5ca065029776f19d9858e097329b0b7"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "09:18",
+          "team": "CLUB DEP SANTA MARÍA DEL PILAR",
+          "player": "JAUDENES SANCHEZ, EMILIO",
+          "score": "2-1",
+          "ordinal": 1,
+          "description": "GOL CLUB DEP SANTA MARÍA DEL PILAR",
+          "details": [
+            "2-1",
+            "GOL CLUB DEP SANTA MARÍA DEL PILAR",
+            "JAUDENES SANCHEZ, EMILIO"
+          ],
+          "observedAt": "2026-12-19T19:33:33.087Z",
+          "playerId": "7956",
+          "eventId": "89fecaea4c73cb58d3634ff045f7e1c80b0e5eb4e75b34072c6f6f0b4c731ac8"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "09:59",
+          "team": "CD ALAMEDA DE OSUNA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CD ALAMEDA DE OSUNA",
+          "details": [
+            "4",
+            "FALTA CD ALAMEDA DE OSUNA"
+          ],
+          "observedAt": "2026-12-19T19:33:33.087Z",
+          "eventId": "94805cee80010fba90e09c1787743a9c2e472a8efc35b83d89388ee2fc1e36e4"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "15:23",
+          "team": "CLUB DEP SANTA MARÍA DEL PILAR",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB DEP SANTA MARÍA DEL PILAR",
+          "details": [
+            "5",
+            "FALTA CLUB DEP SANTA MARÍA DEL PILAR"
+          ],
+          "observedAt": "2026-12-19T19:33:33.087Z",
+          "eventId": "72df9c6ab1734028c91d36029a7a6eba8b9633220269631867c67dc0bff2957d"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "19:01",
+          "team": "CD ALAMEDA DE OSUNA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CD ALAMEDA DE OSUNA",
+          "details": [
+            "3",
+            "FALTA CD ALAMEDA DE OSUNA"
+          ],
+          "observedAt": "2026-12-19T19:33:33.087Z",
+          "eventId": "8eda15669d61cd0e1a320212d1aaec6799de24dcee1662279adf03240e8e0825"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "20:15",
+          "team": "CLUB DEP SANTA MARÍA DEL PILAR",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB DEP SANTA MARÍA DEL PILAR",
+          "details": [
+            "4",
+            "FALTA CLUB DEP SANTA MARÍA DEL PILAR"
+          ],
+          "observedAt": "2026-12-19T19:33:33.087Z",
+          "eventId": "589a64659069a837f8b569bbc24a115b6d28c453de7c28c89a1d9549b6e6e0d7"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "00:00",
+          "team": "CLUB DEP SANTA MARÍA DEL PILAR",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB DEP SANTA MARÍA DEL PILAR",
+          "details": [
+            "3",
+            "FALTA CLUB DEP SANTA MARÍA DEL PILAR"
+          ],
+          "observedAt": "2026-12-19T19:33:33.087Z",
+          "eventId": "deefa1224428b4fd5aea7dbee3e5c9c6d570f28d0f1815e07d42461305602e8c"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "02:25",
+          "team": "CD ALAMEDA DE OSUNA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CD ALAMEDA DE OSUNA",
+          "details": [
+            "2",
+            "FALTA CD ALAMEDA DE OSUNA"
+          ],
+          "observedAt": "2026-12-19T19:33:33.087Z",
+          "eventId": "a4612ad45a56dc5f9b1ff37b92a6c9947b327914b264b179f032688e36b3502d"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "02:25",
+          "team": "CD ALAMEDA DE OSUNA",
+          "player": "",
+          "score": "",
+          "ordinal": 2,
+          "description": "FALTA CD ALAMEDA DE OSUNA",
+          "details": [
+            "1",
+            "FALTA CD ALAMEDA DE OSUNA"
+          ],
+          "observedAt": "2026-12-19T19:33:33.087Z",
+          "eventId": "478403fbafe209776393e56a3c1b46be6beaf0342df3529ee9b11650bab7a4b4"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "03:31",
+          "team": "CLUB DEP SANTA MARÍA DEL PILAR",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TIEMPO MUERTO CLUB DEP SANTA MARÍA DEL PILAR",
+          "details": [
+            "TIEMPO MUERTO CLUB DEP SANTA MARÍA DEL PILAR"
+          ],
+          "observedAt": "2026-12-19T19:33:33.087Z",
+          "eventId": "e86bac7c12e98d9f71468ee2d27e8f1a7a3020f32bd06b882fad9c21631a4d6c"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "03:31",
+          "team": "CLUB DEP SANTA MARÍA DEL PILAR",
+          "player": "DE MIGUEL ABELLA, MAURO",
+          "score": "1-1",
+          "ordinal": 1,
+          "description": "GOL CLUB DEP SANTA MARÍA DEL PILAR",
+          "details": [
+            "1-1",
+            "GOL CLUB DEP SANTA MARÍA DEL PILAR",
+            "DE MIGUEL ABELLA, MAURO"
+          ],
+          "observedAt": "2026-12-19T19:33:33.087Z",
+          "playerId": "7960",
+          "eventId": "e0c0b161456ee4b643e726fdb468d8d9c55c7016878f6fcc42ae8c6cbe4a8d06"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "09:44",
+          "team": "CLUB DEP SANTA MARÍA DEL PILAR",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TIEMPO MUERTO CLUB DEP SANTA MARÍA DEL PILAR",
+          "details": [
+            "TIEMPO MUERTO CLUB DEP SANTA MARÍA DEL PILAR"
+          ],
+          "observedAt": "2026-12-19T19:33:33.087Z",
+          "eventId": "ee7114c69b58eb429cbf938633d150fa05f514924b3c9bc3223f6f901c5f9c3a"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "12:45",
+          "team": "CD ALAMEDA DE OSUNA",
+          "player": "GARCIA POZO, BORJA",
+          "score": "0-1",
+          "ordinal": 1,
+          "description": "GOL CD ALAMEDA DE OSUNA",
+          "details": [
+            "0-1",
+            "GOL CD ALAMEDA DE OSUNA",
+            "GARCIA POZO, BORJA"
+          ],
+          "observedAt": "2026-12-19T19:33:33.087Z",
+          "playerId": "18650",
+          "eventId": "4984c73b5da2bb8cf4589136da38e3114d8fa7f07e1205c126855ed123f118e7"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "20:13",
+          "team": "CLUB DEP SANTA MARÍA DEL PILAR",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB DEP SANTA MARÍA DEL PILAR",
+          "details": [
+            "2",
+            "FALTA CLUB DEP SANTA MARÍA DEL PILAR"
+          ],
+          "observedAt": "2026-12-19T19:33:33.087Z",
+          "eventId": "63e43255417503ed777ad6527e31efb7eaecfaaa00bb63f5f7eacae35b1028fa"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "21:48",
+          "team": "CLUB DEP SANTA MARÍA DEL PILAR",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB DEP SANTA MARÍA DEL PILAR",
+          "details": [
+            "1",
+            "FALTA CLUB DEP SANTA MARÍA DEL PILAR"
+          ],
+          "observedAt": "2026-12-19T19:33:33.087Z",
+          "eventId": "ae2ca1f2d06994d6874e8fd92754e201522d737eaa979cc8d46d56318ea44b64"
+        }
+      ],
+      "finalDetectedAt": "2026-12-19T19:31:08.230Z"
     }
   ]
 }
