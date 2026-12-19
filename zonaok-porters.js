@@ -3,6 +3,7 @@
 'use strict';
 const KEY='ZONAOK_PORTERS_ACTES_V1',EMPTY='@empty';
 const SIDES=['home','away'];
+const LOCAL='ZONAOK_PORTERS_ACTES_LOCAL_PENDING_V1';
 function playerKey(scope,id){
  const value=String(id??'');const p=value.match(/^(HC|HE|WS):(.*)$/);
  if(p&&p[1]!==scope)return '';
@@ -16,14 +17,47 @@ function recordKey(scope,league,match){
  return /^\d{1,12}$/.test(l)&&/^\d{1,12}$/.test(m)?[scope,l,m].join('|'):'';
 }
 const isScore=n=>Number.isInteger(n)&&n>=0&&n<=99;
-function read(store){const raw=store.getItem(KEY);if(!raw)return {};const doc=JSON.parse(raw);if(!doc||typeof doc!=='object'||Array.isArray(doc))throw Error('No s’han pogut llegir les anotacions.');return doc;}
+function read(store,key=KEY){const raw=store.getItem(key);if(!raw)return {};const doc=JSON.parse(raw);if(!doc||typeof doc!=='object'||Array.isArray(doc))throw Error('No s’han pogut llegir les anotacions.');return doc;}
 let publicNotes={}, sharedNotes={}, loadedAt=0, inflight;
 const sharedURL='https://zonaok-community.carles-j-fontanillas.workers.dev/v1/keepers/';
 const sharedTimes=new Map(), sharedReads=new Map(), sharedFailures=new Set();
+function localNotes(store){try{return read(store,LOCAL);}catch{return {};}}
+function preferLocal(notes,locals){
+ const result={...notes};
+ for(const [key,local] of Object.entries(locals)){
+   if(!Array.isArray(local?.scores)||local.scores.length!==2||!local.scores.every(isScore))continue;
+   const shared=result[key],same=local.scores.every((n,i)=>n===shared?.scores?.[i]);
+   if(shared&&!same)continue;
+   const next={...(same?shared:{}),scores:local.scores};
+   for(const side of SIDES)if(local.localSides?.includes(side)){
+     next[side]=teamNote(local,local.scores,side);
+   }
+   next.localSides=local.localSides;
+   result[key]=next;
+ }
+ return result;
+}
 function stored(){
  const notes={...publicNotes};
  for(const [key,value] of Object.entries(sharedNotes))notes[key]={...publicNotes[key],...value};
- return notes;
+ try{return preferLocal(notes,localNotes(root.localStorage));}catch{return notes;}
+}
+function saveLocal(scope,key,scores,data,roster,store=root.localStorage){
+ publicationPayload(scope,key,scores,data,roster,null);
+ const doc=read(store,LOCAL),previous=doc[key],note=mergeNotes(previous,scores,data,scope,roster);
+ const same=scores.every((x,i)=>x===previous?.scores?.[i]);
+ note.localSides=[...new Set([...(same?(previous.localSides||[]):[]),...Object.keys(data)])];
+ doc[key]=note;
+ store.setItem(LOCAL,JSON.stringify(doc));
+ const checked=read(store,LOCAL)[key];
+ if(JSON.stringify(checked)!==JSON.stringify(note))throw Error('No s’ha pogut desar en aquest dispositiu.');
+}
+function clearLocal(key,sides,scores,store=root.localStorage){
+ const doc=read(store,LOCAL),note=doc[key];
+ if(!note||!scores.every((x,i)=>x===note.scores?.[i]))return;
+ note.localSides=(note.localSides||[]).filter(side=>!sides.includes(side));
+ if(note.localSides.length)doc[key]=note;else delete doc[key];
+ store.setItem(LOCAL,JSON.stringify(doc));
 }
 function sharedStatus(key){
  if(sharedReads.has(key))return 'pending';
@@ -109,6 +143,7 @@ async function saveShared(scope,key,scores,data,roster){
  if(response.status===429)throw Error('Massa canvis seguits. Torna-ho a provar d’aquí a un minut.');
  if(!response.ok)throw Error('No s’ha pogut publicar. No s’ha desat cap canvi.');
  acceptShared(key,await response.json());
+ try{clearLocal(key,Object.keys(data),scores);}catch{}
 }
 
 function legacy(key){try{return read(root.localStorage)[key];}catch{return undefined;}}
@@ -168,7 +203,9 @@ function automatic(scope,scores,sides){
  return result.home||result.away?result:null;
 }
 function attributed(entry,auto,scores,side,id){
- if(teamNote(entry,scores,side))return individual(entry,scores,side,id);
+ if(teamNote(entry,scores,side)||entry?.localSides?.includes(side)&&scores.every((v,i)=>v===entry.scores?.[i])){
+   const n=individual(entry,scores,side,id);return n&&entry?.localSides?.includes(side)?{...n,local:true}:n;
+ }
  const n=individual(auto,scores,side,id);
  return n?{...n,automatic:true}:null;
 }
@@ -176,7 +213,7 @@ let defaults={};
 function useDefaults(scope,index){defaults[scope]=index;}
 function displayGoalkeeper(note){
  if(!note)return {value:'—',label:'Sense atribució individual publicada'};
- return {value:String(note.goals)+(note.unassigned?'*':''),label:note.goals+' gols encaixats'+(note.automatic?' · atribuïts al porter únic de l’acta':note.unassigned?' · atribució parcial':' · atribució publicada')};
+ return {value:String(note.goals)+(note.unassigned?'*':''),label:note.goals+' gols encaixats'+(note.automatic?' · atribuïts al porter únic de l’acta':note.local?' · només en aquest dispositiu':note.unassigned?' · atribució parcial':' · atribució publicada')};
 }
 function matchKey(scope,a){const f=a.fixture||{};return recordKey(scope,a.leagueId||f.leagueId,a.officialMatchId||a.matchId||f.officialMatchId||f.matchId);}
 function matchNote(scope,id,a,db=stored()){
@@ -217,6 +254,6 @@ function publishURL(scope,key,scores,data,roster){
  return url.href;
 }
 const isAdmin=()=>root?.ZonaOKAdminDevice?.allowed?.()===true;
-if(typeof module!=='undefined'&&module.exports){module.exports={playerKey,recordKey,makeRecord,mergeNotes,teamNote,individual,automatic,attributed,useDefaults,matchNote,summary,displayGoalkeeper,publicationPayload};return;}
-root.ZonaOKKeepers={playerKey,recordKey,stored,legacy,teamNote,individual,automatic,attributed,useDefaults,matchNote,summary,displayGoalkeeper,loadPublic,loadForMatches,publishURL,sharedMatch,sharedStatus,saveShared,isAdmin,EMPTY};
+if(typeof module!=='undefined'&&module.exports){module.exports={playerKey,recordKey,makeRecord,mergeNotes,teamNote,individual,automatic,attributed,useDefaults,matchNote,summary,displayGoalkeeper,publicationPayload,preferLocal,saveLocal,clearLocal};return;}
+root.ZonaOKKeepers={playerKey,recordKey,stored,legacy,teamNote,individual,automatic,attributed,useDefaults,matchNote,summary,displayGoalkeeper,loadPublic,loadForMatches,publishURL,sharedMatch,sharedStatus,saveShared,saveLocal,isAdmin,EMPTY};
 })(typeof window==='undefined'?null:window);

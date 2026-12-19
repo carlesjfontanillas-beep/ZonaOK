@@ -1,0 +1,33 @@
+const {test}=require('node:test');
+const A=require('node:assert/strict');
+const K=require('../zonaok-porters');
+const memory=()=>{let doc='';return {getItem:()=>doc,setItem:(key,x)=>{doc=x}}};
+const key='HC|4789|152578',scores=[2,2];
+const roster={home:[{id:'p1'},{id:'p2'}],away:[{id:'p3'},{id:'p4'}]};
+const home={home:{goals:['p1','p2'],played:[]}},away={away:{goals:['p3',''],played:['p4']}};
+const read=s=>JSON.parse(s.getItem())[key];
+test('local per partit i costat, separat; conservar altre costat i no tocar l’original',()=>{
+ const s=memory(), published={[key]:{scores,revision:7,away:{goals:['p4','p4'],played:['p4']}}};
+ K.saveLocal('HC',key,scores,home,roster,s);
+ const view=K.preferLocal(published,{[key]:read(s)});
+ A.deepEqual(view[key].away,published[key].away);
+ A.equal(published[key].home,undefined);
+ A.equal(view[key].revision,7);
+ A.deepEqual(K.attributed(view[key],null,scores,'home','p1'),{goals:1,unassigned:0,local:true});
+ A.match(K.displayGoalkeeper(K.attributed(view[key],null,scores,'home','p1')).label,/només en aquest dispositiu/);
+ K.saveLocal('HC',key,scores,away,roster,s);
+ A.deepEqual(read(s).localSides,['home','away']);
+ K.clearLocal(key,['home'],scores,s);
+ A.deepEqual(read(s).localSides,['away']);
+ K.clearLocal(key,['away'],scores,s);
+ A.equal(read(s),undefined);
+});
+test('refusa porter no verificat i no usa anotacions amb resultat obsolet',()=>{
+ const s=memory();
+ A.throws(()=>K.saveLocal('HC',key,scores,{home:{goals:['p3','p2'],played:[]}},roster,s));
+ K.saveLocal('HC',key,scores,home,roster,s);
+ const canonical={[key]:{scores:[2,3],revision:8}};
+ A.deepEqual(K.preferLocal(canonical,{[key]:read(s)}),canonical);
+ const local=K.preferLocal({}, {[key]:read(s)})[key];
+ A.equal(K.attributed(local,null,[2,3],'home','p1'),null);
+});
