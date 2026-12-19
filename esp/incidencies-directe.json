@@ -1,6 +1,6 @@
 {
   "source": "RFEP",
-  "capturedAt": "2026-12-19T20:17:58.047Z",
+  "capturedAt": "2026-12-19T20:34:31.910Z",
   "rows": [
     {
       "leagueId": "3569",
@@ -29455,6 +29455,1374 @@
         }
       ],
       "finalDetectedAt": "2026-12-19T20:15:46.508Z"
+    },
+    {
+      "fixture": {
+        "iso": "2026-12-19",
+        "time": "19:45",
+        "home": "CLUB HOQUEI VILA-SECA",
+        "away": "B-SENSIBLE CH OLOT",
+        "homeScore": null,
+        "awayScore": null,
+        "matchId": "35420",
+        "status": "",
+        "homeTeamId": "3729",
+        "awayTeamId": "3718",
+        "venue": "PAVELLO MUNICIPAL D ESPORTS DE VILA-SECA",
+        "round": "11",
+        "officialDate": "2026-12-19",
+        "officialTime": "19:45",
+        "dateProvisional": false,
+        "timeProvisional": false,
+        "scheduleConfirmed": true,
+        "leagueId": "3574",
+        "competition": "OK LIGA PLATA NORTE",
+        "homeLogo": "/rfep/images/logos_clubes/93.png",
+        "awayLogo": "/rfep/images/logos_clubes/534_1.png",
+        "scheduleIssue": null,
+        "internalId": "rfep:2026/2027:3574:d273d00510ee8214456485a1a45d1d0968b469cfb6b86256108850acb8c84ceb"
+      },
+      "leagueId": "3574",
+      "matchId": "35420",
+      "validated": true,
+      "capturedAt": "2026-12-19T20:34:31.601Z",
+      "homeScore": 3,
+      "awayScore": 2,
+      "matchStatus": "FINAL",
+      "startConfirmed": true,
+      "halfTimeConfirmed": true,
+      "secondPartStarted": true,
+      "officialPeriod": 2,
+      "periodObservedAt": "2026-12-19T20:34:31.601Z",
+      "teamFouls": {
+        "home": 14,
+        "away": 9
+      },
+      "teamFoulsObservedAt": "2026-12-19T20:34:31.601Z",
+      "incidents": [
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "00:41",
+          "team": "CLUB HOQUEI VILA-SECA",
+          "player": "GUAL PRATS, ERIK",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARJETA AMARILLA CLUB HOQUEI VILA-SECA",
+          "details": [
+            "TARJETA AMARILLA CLUB HOQUEI VILA-SECA",
+            "GUAL PRATS, ERIK"
+          ],
+          "observedAt": "2026-12-19T20:34:31.601Z",
+          "cardType": "yellow",
+          "playerId": "10560",
+          "eventId": "0070e37bdc0407b421c82446e6173e46c432ab6ba68b209980eea461de24d293"
+        },
+        {
+          "event": "timeout",
+          "period": "P2",
+          "matchClock": "00:41",
+          "team": "CLUB HOQUEI VILA-SECA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TIEMPO MUERTO CLUB HOQUEI VILA-SECA",
+          "details": [
+            "TIEMPO MUERTO CLUB HOQUEI VILA-SECA"
+          ],
+          "observedAt": "2026-12-19T20:34:31.601Z",
+          "eventId": "56f85b6207256f3e1d66bee8889dd3c55526eabe08436c192801a1aab0f94c5b"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "00:41",
+          "team": "CLUB HOQUEI VILA-SECA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB HOQUEI VILA-SECA",
+          "details": [
+            "14",
+            "FALTA CLUB HOQUEI VILA-SECA"
+          ],
+          "observedAt": "2026-12-19T20:34:31.601Z",
+          "eventId": "4df8216a7adf541fd23155ebb6191e45e7ec648836ca37890976dcbd548caa86"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "02:57",
+          "team": "B-SENSIBLE CH OLOT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA B-SENSIBLE CH OLOT",
+          "details": [
+            "9",
+            "FALTA B-SENSIBLE CH OLOT"
+          ],
+          "observedAt": "2026-12-19T20:34:31.601Z",
+          "eventId": "58bb2864f3391ad5352292f630aebdb20a2118a43b6d414c5442c23379d4a338"
+        },
+        {
+          "event": "timeout",
+          "period": "P2",
+          "matchClock": "04:00",
+          "team": "CLUB HOQUEI VILA-SECA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TIEMPO MUERTO CLUB HOQUEI VILA-SECA",
+          "details": [
+            "TIEMPO MUERTO CLUB HOQUEI VILA-SECA"
+          ],
+          "observedAt": "2026-12-19T20:34:31.601Z",
+          "eventId": "603ed4983121f579c58d4cac33b967c1e227e2225d4255a793b9c048ec80372a"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "07:02",
+          "team": "B-SENSIBLE CH OLOT",
+          "player": "MARCÉ PUIGDEVALL, TOMÀS",
+          "score": "3-2",
+          "ordinal": 1,
+          "description": "GOL B-SENSIBLE CH OLOT",
+          "details": [
+            "3-2",
+            "GOL B-SENSIBLE CH OLOT",
+            "MARCÉ PUIGDEVALL, TOMÀS",
+            "TREMOLEDA DALMAU,MARCEL"
+          ],
+          "observedAt": "2026-12-19T20:34:31.601Z",
+          "playerId": "22630",
+          "assistPlayerId": "22339",
+          "eventId": "2af5be5c881c81498fba5a768bbfba35e56bf62e05ddb0e1c5c09fe223c80314"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "07:22",
+          "team": "CLUB HOQUEI VILA-SECA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB HOQUEI VILA-SECA",
+          "details": [
+            "13",
+            "FALTA CLUB HOQUEI VILA-SECA"
+          ],
+          "observedAt": "2026-12-19T20:34:31.601Z",
+          "eventId": "63b3a041cfce623317997d9e33720f209d4a3a212d7a4fb8ed6ec7b450fdb55d"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "09:39",
+          "team": "CLUB HOQUEI VILA-SECA",
+          "player": "PUJALS MARINÉ, ESTEVE",
+          "score": "3-1",
+          "ordinal": 1,
+          "description": "GOL CLUB HOQUEI VILA-SECA",
+          "details": [
+            "3-1",
+            "GOL CLUB HOQUEI VILA-SECA",
+            "PUJALS MARINÉ, ESTEVE"
+          ],
+          "observedAt": "2026-12-19T20:34:31.601Z",
+          "playerId": "3854",
+          "eventId": "4cada9f5cbaca5eea59d5bcc420682c8ea7a6c2cce5947ec3f8a6f88d9e09cb6"
+        },
+        {
+          "event": "timeout",
+          "period": "P2",
+          "matchClock": "10:17",
+          "team": "B-SENSIBLE CH OLOT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TIEMPO MUERTO B-SENSIBLE CH OLOT",
+          "details": [
+            "TIEMPO MUERTO B-SENSIBLE CH OLOT"
+          ],
+          "observedAt": "2026-12-19T20:34:31.601Z",
+          "eventId": "f3b6dbfdaea70f50a7a43588de9d3c8bb32a76cdbc241a9f6057062dab798f14"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "10:17",
+          "team": "CLUB HOQUEI VILA-SECA",
+          "player": "VERDU BLANQUER, ALEJANDRO",
+          "score": "2-1",
+          "ordinal": 1,
+          "description": "GOL CLUB HOQUEI VILA-SECA",
+          "details": [
+            "2-1",
+            "GOL CLUB HOQUEI VILA-SECA",
+            "VERDU BLANQUER, ALEJANDRO",
+            "RIBAS BOVÉ,JOAN"
+          ],
+          "observedAt": "2026-12-19T20:34:31.601Z",
+          "playerId": "22662",
+          "assistPlayerId": "18549",
+          "eventId": "cbad270bb0383988564e70ac76154c44b68fe90d7d46d6af94295b8818c5bbb7"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "12:54",
+          "team": "B-SENSIBLE CH OLOT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA B-SENSIBLE CH OLOT",
+          "details": [
+            "8",
+            "FALTA B-SENSIBLE CH OLOT"
+          ],
+          "observedAt": "2026-12-19T20:34:31.601Z",
+          "eventId": "591afbe3a80ebfc93a6cb0417f83205bb69d291ef636fbd1734e6dae7db891e6"
+        },
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "20:17",
+          "team": "CLUB HOQUEI VILA-SECA",
+          "player": "PASCUAL, SEBASTIAN NICOLAS",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARJETA AMARILLA CLUB HOQUEI VILA-SECA",
+          "details": [
+            "TARJETA AMARILLA CLUB HOQUEI VILA-SECA",
+            "PASCUAL, SEBASTIAN NICOLAS"
+          ],
+          "observedAt": "2026-12-19T20:34:31.601Z",
+          "cardType": "yellow",
+          "playerId": "35286",
+          "eventId": "8679abad25d2e67bfff2283b7df48cafba9113e47e81982ffc938de787397976"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "20:17",
+          "team": "B-SENSIBLE CH OLOT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA B-SENSIBLE CH OLOT",
+          "details": [
+            "7",
+            "FALTA B-SENSIBLE CH OLOT"
+          ],
+          "observedAt": "2026-12-19T20:34:31.601Z",
+          "eventId": "772849c175774445070842e454817c5a534e47564a359c5a2a804de5d27d124f"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "21:12",
+          "team": "CLUB HOQUEI VILA-SECA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB HOQUEI VILA-SECA",
+          "details": [
+            "12",
+            "FALTA CLUB HOQUEI VILA-SECA"
+          ],
+          "observedAt": "2026-12-19T20:34:31.601Z",
+          "eventId": "c3db07c2d8ec842d6cf27688e0aae697ecb3a9cbdc46aef32b25eb2420f26f69"
+        },
+        {
+          "event": "penalty",
+          "period": "P2",
+          "matchClock": "22:19",
+          "team": "B-SENSIBLE CH OLOT",
+          "player": "PRAT BLANCH, MARC",
+          "score": "",
+          "ordinal": 1,
+          "description": "PENALTI A FAVOR DE B-SENSIBLE CH OLOT",
+          "details": [
+            "PENALTI A FAVOR DE B-SENSIBLE CH OLOT",
+            "PRAT BLANCH, MARC"
+          ],
+          "observedAt": "2026-12-19T20:34:31.601Z",
+          "playerId": "4584",
+          "eventId": "d6910db6fe43972fb7fdc2ab6efbef44722483e2cdb09c361383031ec9dd6d44"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "24:05",
+          "team": "CLUB HOQUEI VILA-SECA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB HOQUEI VILA-SECA",
+          "details": [
+            "11",
+            "FALTA CLUB HOQUEI VILA-SECA"
+          ],
+          "observedAt": "2026-12-19T20:34:31.601Z",
+          "eventId": "4bc26fcf11186d7b8f73ba1fffd0d61fe3f8bbf2e3834e38f5d41a9cbd4e60bf"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "00:00",
+          "team": "B-SENSIBLE CH OLOT",
+          "player": "PRAT BLANCH, MARC",
+          "score": "1-1",
+          "ordinal": 1,
+          "description": "GOL B-SENSIBLE CH OLOT",
+          "details": [
+            "1-1",
+            "GOL B-SENSIBLE CH OLOT",
+            "PRAT BLANCH, MARC"
+          ],
+          "observedAt": "2026-12-19T20:34:31.601Z",
+          "playerId": "4584",
+          "eventId": "9b3add828070f1e4a1eea29ff92b456c29a94bb0bffb1aa1bd876bbca9bc7a50"
+        },
+        {
+          "event": "directFoul",
+          "period": "P1",
+          "matchClock": "00:04",
+          "team": "B-SENSIBLE CH OLOT",
+          "player": "PRAT BLANCH, MARC",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA DIRECTA B-SENSIBLE CH OLOT",
+          "details": [
+            "FALTA DIRECTA B-SENSIBLE CH OLOT",
+            "PRAT BLANCH, MARC"
+          ],
+          "observedAt": "2026-12-19T20:34:31.601Z",
+          "playerId": "4584",
+          "eventId": "b5dea7766f17d7ddd5fc8fae388c4595302ff2d68df9b338ea2ed964f1decac0"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "00:04",
+          "team": "CLUB HOQUEI VILA-SECA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB HOQUEI VILA-SECA",
+          "details": [
+            "10",
+            "FALTA CLUB HOQUEI VILA-SECA"
+          ],
+          "observedAt": "2026-12-19T20:34:31.601Z",
+          "eventId": "68bad23e490c2d514f8cca58bcb7771b32d600075400a31ec283c74aa25b3744"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "04:54",
+          "team": "CLUB HOQUEI VILA-SECA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TIEMPO MUERTO CLUB HOQUEI VILA-SECA",
+          "details": [
+            "TIEMPO MUERTO CLUB HOQUEI VILA-SECA"
+          ],
+          "observedAt": "2026-12-19T20:34:31.601Z",
+          "eventId": "747390eeee04272a1d7a5890dbf2ccf18b997a6b28127d59bb6133e8b915a1ec"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "05:27",
+          "team": "CLUB HOQUEI VILA-SECA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB HOQUEI VILA-SECA",
+          "details": [
+            "9",
+            "FALTA CLUB HOQUEI VILA-SECA"
+          ],
+          "observedAt": "2026-12-19T20:34:31.601Z",
+          "eventId": "7159a9f9fc60714910bfdd3a2390e96421e4bffecd87f9e8fed2f648da65e8d4"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "06:29",
+          "team": "B-SENSIBLE CH OLOT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA B-SENSIBLE CH OLOT",
+          "details": [
+            "6",
+            "FALTA B-SENSIBLE CH OLOT"
+          ],
+          "observedAt": "2026-12-19T20:34:31.601Z",
+          "eventId": "1310141302449ebde3c9e58b686abfc8c90f27f5e5eb1fe7e328f13c7fe30f6a"
+        },
+        {
+          "event": "penalty",
+          "period": "P1",
+          "matchClock": "06:45",
+          "team": "B-SENSIBLE CH OLOT",
+          "player": "PRAT BLANCH, MARC",
+          "score": "",
+          "ordinal": 1,
+          "description": "PENALTI A FAVOR DE B-SENSIBLE CH OLOT",
+          "details": [
+            "PENALTI A FAVOR DE B-SENSIBLE CH OLOT",
+            "PRAT BLANCH, MARC"
+          ],
+          "observedAt": "2026-12-19T20:34:31.601Z",
+          "playerId": "4584",
+          "eventId": "5ebbc81a348fa72ffc824a817f6eee800a46096d18f8dac8326546c468c08a4d"
+        },
+        {
+          "event": "card",
+          "period": "P1",
+          "matchClock": "08:06",
+          "team": "B-SENSIBLE CH OLOT",
+          "player": "PAGES JIMENEZ, JOEL",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARJETA AMARILLA B-SENSIBLE CH OLOT",
+          "details": [
+            "TARJETA AMARILLA B-SENSIBLE CH OLOT",
+            "PAGES JIMENEZ, JOEL"
+          ],
+          "observedAt": "2026-12-19T20:34:31.601Z",
+          "cardType": "yellow",
+          "playerId": "22345",
+          "eventId": "e85a694b93d00e5d7c9b5ebe85536512f4385c0c690928902505b4e5f4c080c2"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "08:12",
+          "team": "CLUB HOQUEI VILA-SECA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB HOQUEI VILA-SECA",
+          "details": [
+            "8",
+            "FALTA CLUB HOQUEI VILA-SECA"
+          ],
+          "observedAt": "2026-12-19T20:34:31.601Z",
+          "eventId": "e7c6d9bbbba349172a70b1152c43fad8ae982c1ca34402f04f92053ca5d1512b"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "08:58",
+          "team": "CLUB HOQUEI VILA-SECA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB HOQUEI VILA-SECA",
+          "details": [
+            "7",
+            "FALTA CLUB HOQUEI VILA-SECA"
+          ],
+          "observedAt": "2026-12-19T20:34:31.601Z",
+          "eventId": "d904d2d06917987b7a382c1aa13bd0c3bb6ba70cb6369c92616d4e8ce6de0abd"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "09:25",
+          "team": "B-SENSIBLE CH OLOT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA B-SENSIBLE CH OLOT",
+          "details": [
+            "5",
+            "FALTA B-SENSIBLE CH OLOT"
+          ],
+          "observedAt": "2026-12-19T20:34:31.601Z",
+          "eventId": "022a6c84031d9010d2bd89b97286f69c885a27d0a1347f6e3a42715ad9e4ad17"
+        },
+        {
+          "event": "penalty",
+          "period": "P1",
+          "matchClock": "11:23",
+          "team": "CLUB HOQUEI VILA-SECA",
+          "player": "PASCUAL, SEBASTIAN NICOLAS",
+          "score": "",
+          "ordinal": 1,
+          "description": "PENALTI A FAVOR DE CLUB HOQUEI VILA-SECA",
+          "details": [
+            "PENALTI A FAVOR DE CLUB HOQUEI VILA-SECA",
+            "PASCUAL, SEBASTIAN NICOLAS"
+          ],
+          "observedAt": "2026-12-19T20:34:31.601Z",
+          "playerId": "35286",
+          "eventId": "e5e62affda5c38c5e97fc2c2b67a7adb2d871de02fe48ff729199805025901f1"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "11:44",
+          "team": "B-SENSIBLE CH OLOT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA B-SENSIBLE CH OLOT",
+          "details": [
+            "4",
+            "FALTA B-SENSIBLE CH OLOT"
+          ],
+          "observedAt": "2026-12-19T20:34:31.601Z",
+          "eventId": "f4d34cfc88a1a748d1d5787b0a505be79164914aa3b600b91bdf32c985dc1f97"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "13:03",
+          "team": "CLUB HOQUEI VILA-SECA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB HOQUEI VILA-SECA",
+          "details": [
+            "6",
+            "FALTA CLUB HOQUEI VILA-SECA"
+          ],
+          "observedAt": "2026-12-19T20:34:31.601Z",
+          "eventId": "ece1c5fd91797a8e55d68541c77973aac1ee2a3ef5e508d45694a67a68aca6bb"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "13:10",
+          "team": "CLUB HOQUEI VILA-SECA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB HOQUEI VILA-SECA",
+          "details": [
+            "5",
+            "FALTA CLUB HOQUEI VILA-SECA"
+          ],
+          "observedAt": "2026-12-19T20:34:31.601Z",
+          "eventId": "2dcc256bcef1d84e109382a651ee44c428504e5b26f23deb579f9626ef0f5926"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "13:10",
+          "team": "B-SENSIBLE CH OLOT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TIEMPO MUERTO B-SENSIBLE CH OLOT",
+          "details": [
+            "TIEMPO MUERTO B-SENSIBLE CH OLOT"
+          ],
+          "observedAt": "2026-12-19T20:34:31.601Z",
+          "eventId": "619127f5218bae427634c73bb3e7f346bc36e94a4b443379af11836f2929f966"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "18:31",
+          "team": "CLUB HOQUEI VILA-SECA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB HOQUEI VILA-SECA",
+          "details": [
+            "4",
+            "FALTA CLUB HOQUEI VILA-SECA"
+          ],
+          "observedAt": "2026-12-19T20:34:31.601Z",
+          "eventId": "b0c5f639787ed6a9b2e2787b56d9c7ba3459597e52253b4f8c9f2243e564557d"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "18:36",
+          "team": "CLUB HOQUEI VILA-SECA",
+          "player": "JANSA PUJOL, POL",
+          "score": "1-0",
+          "ordinal": 1,
+          "description": "GOL CLUB HOQUEI VILA-SECA",
+          "details": [
+            "1-0",
+            "GOL CLUB HOQUEI VILA-SECA",
+            "JANSA PUJOL, POL",
+            "PASCUAL,SEBASTIAN NICOLAS"
+          ],
+          "observedAt": "2026-12-19T20:34:31.601Z",
+          "playerId": "16518",
+          "assistPlayerId": "35286",
+          "eventId": "573eebe8ab9be1a500727a7cb367fd7f6987aa675a2e75e378a09507e40ee435"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "20:39",
+          "team": "CLUB HOQUEI VILA-SECA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB HOQUEI VILA-SECA",
+          "details": [
+            "3",
+            "FALTA CLUB HOQUEI VILA-SECA"
+          ],
+          "observedAt": "2026-12-19T20:34:31.601Z",
+          "eventId": "675f5ca4835222baa9c04271dc1d3b0ad3fcc26b9c00d90384aac4e6c8582ae5"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "21:12",
+          "team": "B-SENSIBLE CH OLOT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA B-SENSIBLE CH OLOT",
+          "details": [
+            "3",
+            "FALTA B-SENSIBLE CH OLOT"
+          ],
+          "observedAt": "2026-12-19T20:34:31.601Z",
+          "eventId": "d21e96e9d4477114c3b8e4e444b34a702112d24cec1a762b4f1412453a04fb2d"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "22:29",
+          "team": "B-SENSIBLE CH OLOT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA B-SENSIBLE CH OLOT",
+          "details": [
+            "2",
+            "FALTA B-SENSIBLE CH OLOT"
+          ],
+          "observedAt": "2026-12-19T20:34:31.601Z",
+          "eventId": "06dd5cf16bc7992bdb5e434faae7e46a460b901a20b21dcac8125ee1bd5e26a8"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "24:04",
+          "team": "CLUB HOQUEI VILA-SECA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB HOQUEI VILA-SECA",
+          "details": [
+            "2",
+            "FALTA CLUB HOQUEI VILA-SECA"
+          ],
+          "observedAt": "2026-12-19T20:34:31.601Z",
+          "eventId": "cce182709489d3cb0778bbf28428a9914883786f49e6d1e8f76a7f685c4053a8"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "24:24",
+          "team": "CLUB HOQUEI VILA-SECA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB HOQUEI VILA-SECA",
+          "details": [
+            "1",
+            "FALTA CLUB HOQUEI VILA-SECA"
+          ],
+          "observedAt": "2026-12-19T20:34:31.601Z",
+          "eventId": "336dadac6bdf89249f319e6f03dfa6a20a51d5d0af29a7d5af65841fc0673cae"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "24:35",
+          "team": "B-SENSIBLE CH OLOT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA B-SENSIBLE CH OLOT",
+          "details": [
+            "1",
+            "FALTA B-SENSIBLE CH OLOT"
+          ],
+          "observedAt": "2026-12-19T20:34:31.601Z",
+          "eventId": "5841f24a15aa6acdb9ece588527b0befcca3e50e123554d814ed0c8e83dd19bb"
+        }
+      ],
+      "finalDetectedAt": "2026-12-19T20:30:31.760Z"
+    },
+    {
+      "fixture": {
+        "iso": "2026-12-19",
+        "time": "20:00",
+        "home": "CALVO ESCOLA LUBIÁNS",
+        "away": "DOMINICOS ALLIANZ",
+        "homeScore": null,
+        "awayScore": null,
+        "matchId": "35416",
+        "status": "",
+        "homeTeamId": "3682",
+        "awayTeamId": "3698",
+        "venue": "COMPLEJO DEPORTIVO CARBALLO CALERO",
+        "round": "11",
+        "officialDate": "2026-12-19",
+        "officialTime": "20:00",
+        "dateProvisional": false,
+        "timeProvisional": false,
+        "scheduleConfirmed": true,
+        "leagueId": "3574",
+        "competition": "OK LIGA PLATA NORTE",
+        "homeLogo": "/rfep/images/logos_clubes/435.png",
+        "awayLogo": "/rfep/images/logos_clubes/dominicos.png",
+        "scheduleIssue": null,
+        "videoUrl": "https://www.youtube.com/watch?v=3JdfMUteutc",
+        "internalId": "rfep:2026/2027:3574:f948da54d97725462e771a3f34a669373c1b5c5c512f7f63bedeee72d7c67893"
+      },
+      "leagueId": "3574",
+      "matchId": "35416",
+      "validated": true,
+      "capturedAt": "2026-12-19T20:34:31.910Z",
+      "homeScore": 1,
+      "awayScore": 4,
+      "matchStatus": "FINAL",
+      "startConfirmed": true,
+      "halfTimeConfirmed": true,
+      "secondPartStarted": true,
+      "officialPeriod": 2,
+      "periodObservedAt": "2026-12-19T20:34:31.910Z",
+      "teamFouls": {
+        "home": 3,
+        "away": 8
+      },
+      "teamFoulsObservedAt": "2026-12-19T20:34:31.910Z",
+      "incidents": [
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "02:38",
+          "team": "CALVO ESCOLA LUBIÁNS",
+          "player": "TRIGO CALVO, ALVARO",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CALVO ESCOLA LUBIÁNS",
+          "details": [
+            "3",
+            "FALTA CALVO ESCOLA LUBIÁNS",
+            "TRIGO CALVO, ALVARO"
+          ],
+          "observedAt": "2026-12-19T20:34:31.910Z",
+          "playerId": "22305",
+          "eventId": "2a48e1a2c81e713b4bd728d198e66970500150ca0656316b7085598a6cad474f"
+        },
+        {
+          "event": "timeout",
+          "period": "P2",
+          "matchClock": "04:53",
+          "team": "CALVO ESCOLA LUBIÁNS",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TIEMPO MUERTO CALVO ESCOLA LUBIÁNS",
+          "details": [
+            "TIEMPO MUERTO CALVO ESCOLA LUBIÁNS"
+          ],
+          "observedAt": "2026-12-19T20:34:31.910Z",
+          "eventId": "76976fc79ef82c3cf286eb07d820206b52e28ca4d5cacbe5763fc1feb86ef617"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "04:53",
+          "team": "DOMINICOS ALLIANZ",
+          "player": "VARELA VIEITES, GONZALO",
+          "score": "1-4",
+          "ordinal": 1,
+          "description": "GOL DOMINICOS ALLIANZ",
+          "details": [
+            "1-4",
+            "GOL DOMINICOS ALLIANZ",
+            "VARELA VIEITES, GONZALO"
+          ],
+          "observedAt": "2026-12-19T20:34:31.910Z",
+          "playerId": "18581",
+          "eventId": "438d2aef79fee0d7bbb4484e64fe3352f6ad6d3e3641d27b14eef3d78923c463"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "05:50",
+          "team": "DOMINICOS ALLIANZ",
+          "player": "VILLARES GRELA, TOMAS",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA DOMINICOS ALLIANZ",
+          "details": [
+            "8",
+            "FALTA DOMINICOS ALLIANZ",
+            "VILLARES GRELA, TOMAS"
+          ],
+          "observedAt": "2026-12-19T20:34:31.910Z",
+          "playerId": "13775",
+          "eventId": "4b987d11651e1983dd5243d1f3c30bdabf3d77e6c86d6f346cbd3d198cf292e1"
+        },
+        {
+          "event": "timeout",
+          "period": "P2",
+          "matchClock": "10:57",
+          "team": "CALVO ESCOLA LUBIÁNS",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TIEMPO MUERTO CALVO ESCOLA LUBIÁNS",
+          "details": [
+            "TIEMPO MUERTO CALVO ESCOLA LUBIÁNS"
+          ],
+          "observedAt": "2026-12-19T20:34:31.910Z",
+          "eventId": "f0b6aa935311aba0bc0ba2ae933de7930271e3c7d24e4061ebc8a6584572608e"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "13:17",
+          "team": "DOMINICOS ALLIANZ",
+          "player": "ALONSO GARCIA-BAYON, CARLOS",
+          "score": "1-3",
+          "ordinal": 1,
+          "description": "GOL DOMINICOS ALLIANZ",
+          "details": [
+            "1-3",
+            "GOL DOMINICOS ALLIANZ",
+            "ALONSO GARCIA-BAYON, CARLOS"
+          ],
+          "observedAt": "2026-12-19T20:34:31.910Z",
+          "playerId": "11452",
+          "eventId": "d029e2e3cd239befd07a42b51af3468f3dc394b33e28b2e4849310174c130c9b"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "14:57",
+          "team": "CALVO ESCOLA LUBIÁNS",
+          "player": "OLIVEIRA HEVIA, GORKA",
+          "score": "1-2",
+          "ordinal": 1,
+          "description": "GOL CALVO ESCOLA LUBIÁNS",
+          "details": [
+            "1-2",
+            "GOL CALVO ESCOLA LUBIÁNS",
+            "OLIVEIRA HEVIA, GORKA"
+          ],
+          "observedAt": "2026-12-19T20:34:31.910Z",
+          "playerId": "27373",
+          "eventId": "53dbaf467a86e148b76dcf68cb3963987b5cedcbfd03e32111a0902ed26dee75"
+        },
+        {
+          "event": "timeout",
+          "period": "P2",
+          "matchClock": "16:26",
+          "team": "DOMINICOS ALLIANZ",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TIEMPO MUERTO DOMINICOS ALLIANZ",
+          "details": [
+            "TIEMPO MUERTO DOMINICOS ALLIANZ"
+          ],
+          "observedAt": "2026-12-19T20:34:31.910Z",
+          "eventId": "b0120d1d05302f974255312f38f52fc30d3ae3372552eda21795991e4fe03722"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "16:33",
+          "team": "DOMINICOS ALLIANZ",
+          "player": "GARCIA CORRALES, PEDRO",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA DOMINICOS ALLIANZ",
+          "details": [
+            "7",
+            "FALTA DOMINICOS ALLIANZ",
+            "GARCIA CORRALES, PEDRO"
+          ],
+          "observedAt": "2026-12-19T20:34:31.910Z",
+          "playerId": "22187",
+          "eventId": "714ab2bc37773e1f23a5a3fc2b5754be2d60d8b630c7267a616bf1aa9fd8439d"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "18:32",
+          "team": "DOMINICOS ALLIANZ",
+          "player": "LOPEZ GARCIA, MIGUEL",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA DOMINICOS ALLIANZ",
+          "details": [
+            "6",
+            "FALTA DOMINICOS ALLIANZ",
+            "LOPEZ GARCIA, MIGUEL"
+          ],
+          "observedAt": "2026-12-19T20:34:31.910Z",
+          "playerId": "7793",
+          "eventId": "38d0469979d6ef44bf534aa84a5f7ef378b79a24a2380ccb3f2eb3e6fa8eb5d9"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "18:55",
+          "team": "DOMINICOS ALLIANZ",
+          "player": "LOPEZ GARCIA, MIGUEL",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA DOMINICOS ALLIANZ",
+          "details": [
+            "5",
+            "FALTA DOMINICOS ALLIANZ",
+            "LOPEZ GARCIA, MIGUEL"
+          ],
+          "observedAt": "2026-12-19T20:34:31.910Z",
+          "playerId": "7793",
+          "eventId": "f31135b68933448e8754e9562b4b5d800218225af3d6eeb5ae6a07b3e8db11c3"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "22:10",
+          "team": "DOMINICOS ALLIANZ",
+          "player": "VARELA VIEITES, GONZALO",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA DOMINICOS ALLIANZ",
+          "details": [
+            "4",
+            "FALTA DOMINICOS ALLIANZ",
+            "VARELA VIEITES, GONZALO"
+          ],
+          "observedAt": "2026-12-19T20:34:31.910Z",
+          "playerId": "18581",
+          "eventId": "4836d5843d977f8a7e08dd87a7450de158a0de44d8b5df0504c47789629a1f5a"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "23:07",
+          "team": "DOMINICOS ALLIANZ",
+          "player": "GARCIA CORRALES, PEDRO",
+          "score": "0-2",
+          "ordinal": 1,
+          "description": "GOL DOMINICOS ALLIANZ",
+          "details": [
+            "0-2",
+            "GOL DOMINICOS ALLIANZ",
+            "GARCIA CORRALES, PEDRO"
+          ],
+          "observedAt": "2026-12-19T20:34:31.910Z",
+          "playerId": "22187",
+          "eventId": "c909eeee672063e8d7e88bf22ec47be230081449ee1ca23ef5079a60eefea314"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "01:53",
+          "team": "DOMINICOS ALLIANZ",
+          "player": "VILLARES GRELA, TOMAS",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA DOMINICOS ALLIANZ",
+          "details": [
+            "3",
+            "FALTA DOMINICOS ALLIANZ",
+            "VILLARES GRELA, TOMAS"
+          ],
+          "observedAt": "2026-12-19T20:34:31.910Z",
+          "playerId": "13775",
+          "eventId": "b46acb8a904cc9cb139efb2d139d5d313d62ba019705f3e277df5777f66660ba"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "02:27",
+          "team": "DOMINICOS ALLIANZ",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TIEMPO MUERTO DOMINICOS ALLIANZ",
+          "details": [
+            "TIEMPO MUERTO DOMINICOS ALLIANZ"
+          ],
+          "observedAt": "2026-12-19T20:34:31.910Z",
+          "eventId": "c4d317b5e0a423d7fc755e85c0e6a5b7dd497222225c15fa516c86664c13bcce"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "02:27",
+          "team": "CALVO ESCOLA LUBIÁNS",
+          "player": "OLIVEIRA HEVIA, GORKA",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CALVO ESCOLA LUBIÁNS",
+          "details": [
+            "2",
+            "FALTA CALVO ESCOLA LUBIÁNS",
+            "OLIVEIRA HEVIA, GORKA"
+          ],
+          "observedAt": "2026-12-19T20:34:31.910Z",
+          "playerId": "27373",
+          "eventId": "00d60df8d281b992581901a8e10024ae9be91aa497efb6221c803cf990abc96b"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "03:49",
+          "team": "CALVO ESCOLA LUBIÁNS",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TIEMPO MUERTO CALVO ESCOLA LUBIÁNS",
+          "details": [
+            "TIEMPO MUERTO CALVO ESCOLA LUBIÁNS"
+          ],
+          "observedAt": "2026-12-19T20:34:31.910Z",
+          "eventId": "7ebd63e4592d223efcb98e8e10fc2acb3afe301c36aba10d991e6d3d4177ca3d"
+        },
+        {
+          "event": "card",
+          "period": "P1",
+          "matchClock": "04:36",
+          "team": "DOMINICOS ALLIANZ",
+          "player": "VILLARES GRELA, TOMAS",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARJETA AZUL DOMINICOS ALLIANZ",
+          "details": [
+            "TARJETA AZUL DOMINICOS ALLIANZ",
+            "VILLARES GRELA, TOMAS"
+          ],
+          "observedAt": "2026-12-19T20:34:31.910Z",
+          "cardType": "blue",
+          "playerId": "13775",
+          "eventId": "8bd18619e92f80dd38e9ee01e1a768d4df9ec9b4648c837fe191d06ce3412973"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "05:09",
+          "team": "CALVO ESCOLA LUBIÁNS",
+          "player": "TRIGO CALVO, ALVARO",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CALVO ESCOLA LUBIÁNS",
+          "details": [
+            "1",
+            "FALTA CALVO ESCOLA LUBIÁNS",
+            "TRIGO CALVO, ALVARO"
+          ],
+          "observedAt": "2026-12-19T20:34:31.910Z",
+          "playerId": "22305",
+          "eventId": "d7ddc70dba34ddfaf074c7e86eca5d9fe6e86ff729ea54731474508d8f9f96ee"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "12:00",
+          "team": "DOMINICOS ALLIANZ",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TIEMPO MUERTO DOMINICOS ALLIANZ",
+          "details": [
+            "TIEMPO MUERTO DOMINICOS ALLIANZ"
+          ],
+          "observedAt": "2026-12-19T20:34:31.910Z",
+          "eventId": "af93b3103739c56d381489f739e3da9016c14dcf35b3f7da22ee6fa77ad83379"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "12:00",
+          "team": "DOMINICOS ALLIANZ",
+          "player": "ALONSO GARCIA-BAYON, CARLOS",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA DOMINICOS ALLIANZ",
+          "details": [
+            "2",
+            "FALTA DOMINICOS ALLIANZ",
+            "ALONSO GARCIA-BAYON, CARLOS"
+          ],
+          "observedAt": "2026-12-19T20:34:31.910Z",
+          "playerId": "11452",
+          "eventId": "997ca9e005c3e8b194b60bb6481cac6c7d1203c69a69c11a13d9b11858bcafbd"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "13:13",
+          "team": "DOMINICOS ALLIANZ",
+          "player": "CANCELA MOLL, PABLO",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA DOMINICOS ALLIANZ",
+          "details": [
+            "1",
+            "FALTA DOMINICOS ALLIANZ",
+            "CANCELA MOLL, PABLO"
+          ],
+          "observedAt": "2026-12-19T20:34:31.910Z",
+          "playerId": "27366",
+          "eventId": "16a00a848b5962a09a68fb39b6d4c2384145dcce65e300b992dea56ebc5e3a6a"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "19:11",
+          "team": "CALVO ESCOLA LUBIÁNS",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TIEMPO MUERTO CALVO ESCOLA LUBIÁNS",
+          "details": [
+            "TIEMPO MUERTO CALVO ESCOLA LUBIÁNS"
+          ],
+          "observedAt": "2026-12-19T20:34:31.910Z",
+          "eventId": "fa8ad405edca56473d514653b3d71602967d98c60a93b13091d48cb053594cfe"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "23:37",
+          "team": "DOMINICOS ALLIANZ",
+          "player": "VILLARES GRELA, TOMAS",
+          "score": "0-1",
+          "ordinal": 1,
+          "description": "GOL DOMINICOS ALLIANZ",
+          "details": [
+            "0-1",
+            "GOL DOMINICOS ALLIANZ",
+            "VILLARES GRELA, TOMAS"
+          ],
+          "observedAt": "2026-12-19T20:34:31.910Z",
+          "playerId": "13775",
+          "eventId": "30ddfca2502864a2068b19d8db192daa6ff46faa7103661565a2aaad5f3b418a"
+        }
+      ],
+      "finalDetectedAt": "2026-12-19T20:30:31.760Z"
+    },
+    {
+      "fixture": {
+        "iso": "2026-12-19",
+        "time": "21:00",
+        "competition": "OK LIGA MASCULINA",
+        "home": "REUS DEPORTIU BRASILIA",
+        "away": "CH CALDES RECAM LÀSER",
+        "homeScore": null,
+        "awayScore": null,
+        "leagueId": "3568",
+        "matchId": "34497",
+        "status": "",
+        "homeTeamId": "3711",
+        "awayTeamId": "3680",
+        "homeLogo": "/rfep/images/logos_clubes/reusdep.png",
+        "awayLogo": "/rfep/images/logos_clubes/caldes.png",
+        "venue": "PALAU D'ESPORTS DE REUS",
+        "round": "9",
+        "officialDate": "2026-12-19",
+        "officialTime": "21:00",
+        "dateProvisional": false,
+        "timeProvisional": false,
+        "scheduleConfirmed": true,
+        "scheduleIssue": null,
+        "videoUrl": "https://www.okliga.tv/player/2281",
+        "internalId": "rfep:2026/2027:3568:932d0e3044220c677619bcc311aff4ba672473dbf8a07ce816124c227fee881d"
+      },
+      "leagueId": "3568",
+      "matchId": "34497",
+      "validated": true,
+      "capturedAt": "2026-12-19T20:34:25.606Z",
+      "homeScore": 3,
+      "awayScore": 0,
+      "matchStatus": "EN JOC",
+      "startConfirmed": true,
+      "halfTimeConfirmed": false,
+      "secondPartStarted": false,
+      "officialPeriod": 1,
+      "periodObservedAt": "2026-12-19T20:34:25.606Z",
+      "teamFouls": {
+        "home": 1,
+        "away": 2
+      },
+      "teamFoulsObservedAt": "2026-12-19T20:34:25.606Z",
+      "incidents": [
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "05:14",
+          "team": "REUS DEPORTIU BRASILIA",
+          "player": "ROJAS RAMIREZ, DIEGO",
+          "score": "3-0",
+          "ordinal": 1,
+          "description": "GOL REUS DEPORTIU BRASILIA",
+          "details": [
+            "3-0",
+            "GOL REUS DEPORTIU BRASILIA",
+            "ROJAS RAMIREZ, DIEGO",
+            "PUJADAS COLOMER,ROC"
+          ],
+          "observedAt": "2026-12-19T20:34:25.606Z",
+          "playerId": "19424",
+          "assistPlayerId": "14627",
+          "eventId": "62162cd956c813a218dd337db56c88d446ec3ce5d6db8b4682a3647a666c77b1"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "07:14",
+          "team": "REUS DEPORTIU BRASILIA",
+          "player": "MARTÍNEZ VÁZQUEZ, POL",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA REUS DEPORTIU BRASILIA",
+          "details": [
+            "1",
+            "FALTA REUS DEPORTIU BRASILIA",
+            "MARTÍNEZ VÁZQUEZ, POL"
+          ],
+          "observedAt": "2026-12-19T20:34:25.606Z",
+          "playerId": "18548",
+          "eventId": "ae944e3b01f4f28d27d8bdb10879183b6a2580b0080dd234dc89371457d076e3"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "07:28",
+          "team": "REUS DEPORTIU BRASILIA",
+          "player": "MARTÍNEZ VÁZQUEZ, POL",
+          "score": "2-0",
+          "ordinal": 1,
+          "description": "GOL REUS DEPORTIU BRASILIA",
+          "details": [
+            "2-0",
+            "GOL REUS DEPORTIU BRASILIA",
+            "MARTÍNEZ VÁZQUEZ, POL"
+          ],
+          "observedAt": "2026-12-19T20:34:25.606Z",
+          "playerId": "18548",
+          "eventId": "dbcdee376de0805bd192bf7fa3e190ff8ac08a90a7f542b6fd95b7f451cd5419"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "08:35",
+          "team": "REUS DEPORTIU BRASILIA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TIEMPO MUERTO REUS DEPORTIU BRASILIA",
+          "details": [
+            "TIEMPO MUERTO REUS DEPORTIU BRASILIA"
+          ],
+          "observedAt": "2026-12-19T20:34:25.606Z",
+          "eventId": "1d337b025a74c1b46c87b9d70969cc6c185842624405212f227b5b15214d6413"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "08:35",
+          "team": "CH CALDES RECAM LÀSER",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CH CALDES RECAM LÀSER",
+          "details": [
+            "2",
+            "FALTA CH CALDES RECAM LÀSER"
+          ],
+          "observedAt": "2026-12-19T20:34:25.606Z",
+          "eventId": "38874e4fbfa8430a3389875bc3c3ad4846fd839d0e4af9577bf0eb60c176d528"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "13:44",
+          "team": "CH CALDES RECAM LÀSER",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TIEMPO MUERTO CH CALDES RECAM LÀSER",
+          "details": [
+            "TIEMPO MUERTO CH CALDES RECAM LÀSER"
+          ],
+          "observedAt": "2026-12-19T20:34:25.606Z",
+          "eventId": "9b3f61a66ca62b4f4838637a2bbaad58986e1b66a2099f872b3d38244484d4eb"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "15:28",
+          "team": "REUS DEPORTIU BRASILIA",
+          "player": "JULIÀ SOLER, MARC",
+          "score": "1-0",
+          "ordinal": 1,
+          "description": "GOL REUS DEPORTIU BRASILIA",
+          "details": [
+            "1-0",
+            "GOL REUS DEPORTIU BRASILIA",
+            "JULIÀ SOLER, MARC"
+          ],
+          "observedAt": "2026-12-19T20:34:25.606Z",
+          "playerId": "4582",
+          "eventId": "02c053ac05324f3514ee180f690adb51578263d7d46af898bb3ef88c5347f750"
+        },
+        {
+          "event": "card",
+          "period": "P1",
+          "matchClock": "15:51",
+          "team": "CH CALDES RECAM LÀSER",
+          "player": "JOSEPH DE RUEDA, ALEX",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARJETA AZUL CH CALDES RECAM LÀSER",
+          "details": [
+            "TARJETA AZUL CH CALDES RECAM LÀSER",
+            "JOSEPH DE RUEDA, ALEX"
+          ],
+          "observedAt": "2026-12-19T20:34:25.606Z",
+          "cardType": "blue",
+          "playerId": "7623",
+          "eventId": "e6902f38db9824c3849d705b313baad5a0f8efbf56f32a3600c40851b593848f"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "22:33",
+          "team": "CH CALDES RECAM LÀSER",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CH CALDES RECAM LÀSER",
+          "details": [
+            "1",
+            "FALTA CH CALDES RECAM LÀSER"
+          ],
+          "observedAt": "2026-12-19T20:34:25.606Z",
+          "eventId": "c4447d6206a1625aa21ad567870cdc7499cdc61d0b3d080716e46c10120504c5"
+        }
+      ]
     }
   ]
 }
