@@ -191,7 +191,7 @@ function addFacts(parent,heading,items){const known=items.filter(([_,v])=>str(v)
 function addStaff(parent,details,home,away){for(const [side,name] of [['home',home],['away',away]]){addFacts(parent,'Cos tècnic · '+name,(details.staff?.[side]||[]).map(p=>[p.role,p.name]))}}
 function team(name,logo,row,side){const n=el('div','zok-af-team');if(/^https:\/\/sidgad\.cloud\/(?:fecapa|rfep|fep|worldskate)\/images\/logos_clubes\/[a-z0-9][a-z0-9_-]*\.(?:png|gif)$/i.test(str(logo))){const img=el('img');img.src=logo;img.alt='';n.append(img)}n.append(el('strong','',name||'—'));window.ZonaOKTeamLink?.bind(n,row,side,name);return n}
 function playerLink(a){if(a.identityDisputed){const v=el('span','zok-af-player',a.name);v.title='Identitat del partit FECAPA diferent de la fitxa general; enllaç desactivat';return v}const l=el('a','zok-af-player',a.name);l.href='jugadors.html?playerId='+encodeURIComponent(a.playerId);l.onclick=e=>{if(root.ZonaOKOpenActaPlayer){e.preventDefault();const dialog=active;active=null;dialog?.close();if(!root.ZonaOKOpenActaPlayer(a.playerId))location.href=l.href}};return l}
-function keeperEditor(model,id,scope,onSaved){
+function keeperEditor(model,id,scope,sharedState,onSaved){
  const K=root.ZonaOKKeepers, f=model.fixture;
  if(!K||model.integrityPending||/programat|ajornat|susp[eè]|cancel|anul|en joc|en directe|live|pendent/i.test(f.status||''))return null;
  const scores=[f.homeScore,f.awayScore],key=K.recordKey(scope,id.leagueId,id.matchId);
@@ -204,9 +204,14 @@ function keeperEditor(model,id,scope,onSaved){
      seen.add(pid);return true;
    }).map(a=>({id:K.playerKey(scope,a.playerId),name:a.name}));
  }
- const published=K.stored()[key], shared=['home','away'].some(side=>K.sharedMatch?.(key,scores,side));
+ const published=K.stored()[key], shared=sharedState==='ready'&&['home','away'].some(side=>K.sharedMatch?.(key,scores,side));
  const admin=K.isAdmin(), editableSide=side=>roster[side].length>=2&&(shared?
-   !!model.keeperRoster&&K.sharedMatch(key,scores,side):admin);
+   !!model.keeperRoster&&K.sharedMatch(key,scores,side):admin&&sharedState==='unsupported');
+ // A not-yet-answered or failed lookup is not permission to offer GitHub.
+ if(admin&&!shared&&['pending','error'].includes(sharedState)&&['home','away'].some(side=>roster[side].length>=2)){
+   const status=el('p','zok-af-muted',sharedState==='pending'?'Comprovant si es poden desar els gols encaixats…':'No s’ha pogut connectar amb el servei de porters. Tanca i torna a obrir l’acta per reintentar-ho.');
+   status.setAttribute('role','status');return status;
+ }
  if(!['home','away'].some(side=>editableSide(side)||K.teamNote(published,scores,side)))return null;
  const box=el('details','zok-af-keepers'),summary=el('summary','',shared?'Edita els gols encaixats per porter':'Gols encaixats per porter');
  function paintNote(open){
@@ -277,7 +282,7 @@ function open(row,url,initialTab='Resum',options={}){
  let current='Resum',loading=!isWS&&!!id.matchId,model=isWS?wsMatchData(row,root.ZonaOKFederacions?.wsActa(row)):isHE?heMatchData(id,row,null):matchData(id,row,null,null,null),archive=null,archiveState='idle';
  const hasTimeline=isWS||isHE||['4774','4775'].includes(id.leagueId);
  if((hasTimeline||communityReader)&&initialTab==='Incidències')current=initialTab;
- let communityArchive=null,communityState='idle',communityBusy=false;
+ let communityArchive=null,communityState='idle',communityBusy=false,keeperState='pending';
  async function loadCommunity(){
   if(!communityEligible||communityBusy||!community?.readPublic||!d.open)return;
   communityBusy=true;const was=communityState,revision=communityArchive?.revision;
@@ -338,7 +343,7 @@ function open(row,url,initialTab='Resum',options={}){
    }
    if(hasKeepers)content.append(el('p','zok-af-muted','GC: gols encaixats. Amb un sol porter a l’acta verificada, rep els gols de l’equip si no hi ha una assignació publicada. — Sense atribució. * Recompte parcial.'));
    if(!loading){
-    const gcs=keeperEditor(model,id,scope,()=>{
+    const gcs=keeperEditor(model,id,scope,keeperState,()=>{
      if(!d.open||current!=='Jugadors')return;
      render();
      const done=el('p','zok-af-muted','Assignació desada i publicada.');done.setAttribute('role','status');
@@ -365,7 +370,16 @@ function open(row,url,initialTab='Resum',options={}){
  }
  const timer=communityReader?setInterval(()=>{if(current==='Incidències')void loadCommunity();},12000):0;
  d.addEventListener('close',()=>{if(timer)clearInterval(timer);d.remove();if(active===d){active=null;requestAnimationFrame(()=>scrollTo(pos.x,pos.y))}},{once:true});
- render();d.showModal();if(current==='Incidències')void loadCommunity();if(!id.matchId&&!isHE&&!isWS)return;root.ZonaOKKeepers?.loadPublic(root.ZonaOKKeepers.recordKey(isWS?'WS':isHE?'HE':'HC',id.leagueId,id.matchId)).then(()=>{if(d.open&&current==='Jugadors')render()}).catch(()=>{});if(current==='Incidències')loadTimeline();if(isWS)return;if(isHE){heData().then(packet=>{if(!d.open)return;model=heMatchData(id,row,packet);loading=false;render();if(!packet)content.prepend(el('p','zok-af-muted','No s’han pogut carregar les actes HE.'));});return;}data().then(([catalog,master,state])=>{if(!d.open)return;model=matchData(id,row,catalog,master,state);loading=false;render()});
+ render();d.showModal();if(current==='Incidències')void loadCommunity();if(!id.matchId&&!isHE&&!isWS)return;const keepers=root.ZonaOKKeepers, keeperKey=keepers?.recordKey(isWS?'WS':isHE?'HE':'HC',id.leagueId,id.matchId);
+ if(keeperKey)keepers.loadPublic(keeperKey,state=>{
+  if(state==='unsupported')return; // Wait for the historical registry before enabling its fallback.
+  keeperState=state;if(d.open&&current==='Jugadors')render();
+ }).then(()=>{
+  // The slow historical lookup must not discard an editor already in use.
+  if(keeperState!=='pending')return;
+  keeperState=keepers.sharedStatus?.(keeperKey)||'error';if(d.open&&current==='Jugadors')render();
+ }).catch(()=>{});
+ if(current==='Incidències')loadTimeline();if(isWS)return;if(isHE){heData().then(packet=>{if(!d.open)return;model=heMatchData(id,row,packet);loading=false;render();if(!packet)content.prepend(el('p','zok-af-muted','No s’han pogut carregar les actes HE.'));});return;}data().then(([catalog,master,state])=>{if(!d.open)return;model=matchData(id,row,catalog,master,state);loading=false;render()});
 }
 root.ZonaOKActaFitxa={open,loadKeeperDefaults};root.ZonaOKWSActa={open};
 })(typeof window!=='undefined'?window:globalThis);

@@ -19,8 +19,18 @@ const isScore=n=>Number.isInteger(n)&&n>=0&&n<=99;
 function read(store){const raw=store.getItem(KEY);if(!raw)return {};const doc=JSON.parse(raw);if(!doc||typeof doc!=='object'||Array.isArray(doc))throw Error('No s’han pogut llegir les anotacions.');return doc;}
 let publicNotes={}, sharedNotes={}, loadedAt=0, inflight;
 const sharedURL='https://zonaok-community.carles-j-fontanillas.workers.dev/v1/keepers/';
-const sharedTimes=new Map(), sharedReads=new Map();
-function stored(){return {...publicNotes,...sharedNotes};}
+const sharedTimes=new Map(), sharedReads=new Map(), sharedFailures=new Set();
+function stored(){
+ const notes={...publicNotes};
+ for(const [key,value] of Object.entries(sharedNotes))notes[key]={...publicNotes[key],...value};
+ return notes;
+}
+function sharedStatus(key){
+ if(sharedReads.has(key))return 'pending';
+ if(sharedFailures.has(key))return 'error';
+ if(sharedNotes[key])return 'ready';
+ return sharedTimes.has(key)?'unsupported':'pending';
+}
 function sharedMatch(key,scores,side){
  const m=sharedNotes[key];
  return m&&m.scores.every((n,i)=>n===scores[i])&&m.editableSides.includes(side);
@@ -29,7 +39,8 @@ function acceptShared(key,packet){
  if(!packet||!Array.isArray(packet.scores)||packet.scores.length!==2||!packet.scores.every(isScore)||
     !Number.isSafeInteger(packet.revision)||!Array.isArray(packet.sides)||!packet.notes||Array.isArray(packet.notes))
    throw Error('Resposta del servidor no vàlida.');
- sharedNotes[key]={...publicNotes[key],...packet.notes,scores:packet.scores,
+ sharedFailures.delete(key);
+ sharedNotes[key]={...packet.notes,scores:packet.scores,
    revision:packet.revision,editableSides:packet.sides};
  sharedTimes.set(key,Date.now());
 }
@@ -37,11 +48,15 @@ async function loadShared(key){
  if(!key||Date.now()-(sharedTimes.get(key)||0)<15000)return;
  if(sharedReads.has(key))return sharedReads.get(key);
  const pending=(async()=>{
+   const abort=typeof root.AbortController==='function'?new root.AbortController():null;
+   const deadline=abort?root.setTimeout(()=>abort.abort(),12000):null;
    try{
-    const r=await root.fetch(sharedURL+encodeURIComponent(key),{cache:'no-store'});
+    const r=await root.fetch(sharedURL+encodeURIComponent(key),{cache:'no-store',...(abort?{signal:abort.signal}:{})});
     if(r.ok)acceptShared(key,await r.json());
-    else if(r.status===404){delete sharedNotes[key];sharedTimes.set(key,Date.now());}
-   }finally{sharedReads.delete(key);}
+    else if(r.status===404){delete sharedNotes[key];sharedFailures.delete(key);sharedTimes.set(key,Date.now());}
+    else throw Error('HTTP '+r.status);
+   }catch(error){sharedFailures.add(key);throw error;}
+   finally{if(deadline!==null)root.clearTimeout(deadline);sharedReads.delete(key);}
  })();
  sharedReads.set(key,pending);
  return pending;
@@ -97,9 +112,11 @@ async function saveShared(scope,key,scores,data,roster){
 }
 
 function legacy(key){try{return read(root.localStorage)[key];}catch{return undefined;}}
-async function loadPublic(key=''){
- await loadCurated().catch(()=>{});
- await loadShared(key||'HC|4789|152574').catch(()=>{});
+async function loadPublic(key='', onShared){
+ const match=key||'HC|4789|152574';
+ const shared=loadShared(match).catch(()=>{}).then(()=>onShared?.(sharedStatus(match)));
+ const curated=loadCurated().catch(()=>{});
+ await Promise.all([shared,curated]);
  return stored();
 }
 async function loadCurated(){
@@ -201,5 +218,5 @@ function publishURL(scope,key,scores,data,roster){
 }
 const isAdmin=()=>root?.ZonaOKAdminDevice?.allowed?.()===true;
 if(typeof module!=='undefined'&&module.exports){module.exports={playerKey,recordKey,makeRecord,mergeNotes,teamNote,individual,automatic,attributed,useDefaults,matchNote,summary,displayGoalkeeper,publicationPayload};return;}
-root.ZonaOKKeepers={playerKey,recordKey,stored,legacy,teamNote,individual,automatic,attributed,useDefaults,matchNote,summary,displayGoalkeeper,loadPublic,loadForMatches,publishURL,sharedMatch,saveShared,isAdmin,EMPTY};
+root.ZonaOKKeepers={playerKey,recordKey,stored,legacy,teamNote,individual,automatic,attributed,useDefaults,matchNote,summary,displayGoalkeeper,loadPublic,loadForMatches,publishURL,sharedMatch,sharedStatus,saveShared,isAdmin,EMPTY};
 })(typeof window==='undefined'?null:window);
