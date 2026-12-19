@@ -1,6 +1,6 @@
 {
   "source": "RFEP",
-  "capturedAt": "2026-12-19T15:45:56Z",
+  "capturedAt": "2026-12-19T16:02:46.674Z",
   "rows": [
     {
       "leagueId": "3569",
@@ -23466,8 +23466,40 @@
         "videoUrl": "https://www.okliga.tv/player/2441",
         "internalId": "rfep:2026/2027:3569:dd8256813746433d5b3a6ebb5cb1c3898be2ba83f6ad6d8a3618d4f598e6a428"
       },
-      "capturedAt": "2026-12-19T15:45:56Z",
+      "capturedAt": "2026-12-19T16:02:46.674Z",
       "incidents": [
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "22:34",
+          "team": "MARINEDA HOCKEY",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA MARINEDA HOCKEY",
+          "details": [
+            "6",
+            "FALTA MARINEDA HOCKEY"
+          ],
+          "observedAt": "2026-12-19T16:02:46.674Z",
+          "eventId": "15eea97d73ff63bc75e4b6f6e4754016a389ed8237d21e59d4c054091f532e9b"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "24:38",
+          "team": "FENIE ENERGIA CERDANYOLA CCH",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA FENIE ENERGIA CERDANYOLA CCH",
+          "details": [
+            "2",
+            "FALTA FENIE ENERGIA CERDANYOLA CCH"
+          ],
+          "observedAt": "2026-12-19T16:02:46.674Z",
+          "eventId": "49ae59af370e363c510143a1053ee2c0c09ba92f441ba59341cbb4e6c26e3d2e"
+        },
         {
           "event": "timeout",
           "period": "P1",
@@ -23668,16 +23700,17 @@
       "homeScore": 0,
       "awayScore": 2,
       "teamFouls": {
-        "home": 5,
-        "away": 1
+        "home": 6,
+        "away": 2
       },
-      "teamFoulsObservedAt": "2026-12-19T15:45:56Z",
+      "teamFoulsObservedAt": "2026-12-19T16:02:46.674Z",
       "matchStatus": "EN JOC",
       "startConfirmed": true,
       "startDetectedAt": "2026-12-19T15:31:46Z",
-      "officialPeriod": 1,
-      "periodObservedAt": "2026-12-19T15:31:46Z",
-      "halfTimeConfirmed": true
+      "officialPeriod": 2,
+      "periodObservedAt": "2026-12-19T16:02:46.674Z",
+      "halfTimeConfirmed": true,
+      "secondPartStarted": true
     }
   ]
 }

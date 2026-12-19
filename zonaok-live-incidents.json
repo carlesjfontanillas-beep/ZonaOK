@@ -20022,8 +20022,56 @@
         "matchId": "146665",
         "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4775&vista=calendar&partido=146665"
       },
-      "observedAt": "2026-12-19T15:46:42.765Z",
+      "observedAt": "2026-12-19T16:03:32.336Z",
       "incidents": [
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "18:40",
+          "team": "CLUB PATI TORRELLES",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB PATI TORRELLES",
+          "details": [
+            "6",
+            "FALTA CLUB PATI TORRELLES"
+          ],
+          "eventId": "dace8a488e85fe9ac324033a6a733b0d69a28e5ee672648ae7f3ebe659f036bf",
+          "observedAt": "2026-12-19T16:03:32.336Z"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "19:30",
+          "team": "CLUB PATI TORRELLES",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB PATI TORRELLES",
+          "details": [
+            "5",
+            "FALTA CLUB PATI TORRELLES"
+          ],
+          "eventId": "d40396d345448a29f37503117ec094d3104066373314387de43f5ee908299c25",
+          "observedAt": "2026-12-19T16:03:32.336Z"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "22:13",
+          "team": "CH CALDES RECAM LÀSER",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CH CALDES RECAM LÀSER",
+          "details": [
+            "7",
+            "FALTA CH CALDES RECAM LÀSER"
+          ],
+          "eventId": "1ba3aa7d67b89a4956ae94dfbe2214c338d9fe201dc6c039dc4e26e4005a9ff0",
+          "observedAt": "2026-12-19T16:03:32.336Z"
+        },
         {
           "event": "foul",
           "period": "P1",
@@ -20303,16 +20351,17 @@
       ],
       "matchStatus": "LIVE",
       "teamFouls": {
-        "home": 6,
-        "away": 4
+        "home": 7,
+        "away": 6
       },
-      "teamFoulsObservedAt": "2026-12-19T15:46:42.765Z",
+      "teamFoulsObservedAt": "2026-12-19T16:03:32.336Z",
       "homeScore": 2,
       "awayScore": 0,
-      "officialPeriod": 1,
-      "periodObservedAt": "2026-12-19T15:39:04.383Z",
+      "officialPeriod": 2,
+      "periodObservedAt": "2026-12-19T16:03:32.336Z",
       "startConfirmed": true,
-      "halfTimeConfirmed": true
+      "halfTimeConfirmed": true,
+      "secondPartStarted": true
     }
   }
 }
