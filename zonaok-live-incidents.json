@@ -22260,21 +22260,106 @@
         "matchId": "146426",
         "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4774&vista=calendar&partido=146426"
       },
-      "observedAt": "2026-12-19T20:17:26.308Z",
+      "observedAt": "2026-12-19T20:31:28.447Z",
       "startConfirmed": true,
       "halfTimeConfirmed": true,
       "secondPartStarted": true,
       "officialPeriod": 2,
-      "periodObservedAt": "2026-12-19T20:17:26.308Z",
+      "periodObservedAt": "2026-12-19T20:31:28.447Z",
       "matchStatus": "EN JOC",
       "homeScore": 4,
       "awayScore": 3,
       "teamFouls": {
         "home": 10,
-        "away": 8
+        "away": 9
       },
-      "teamFoulsObservedAt": "2026-12-19T20:17:26.308Z",
+      "teamFoulsObservedAt": "2026-12-19T20:31:28.447Z",
       "incidents": [
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "00:04",
+          "team": "CH JUNEDA",
+          "player": "CASTRO VIDELA, ALEJANDRO FELIPE",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARGETA GROGA CH JUNEDA",
+          "details": [
+            "TARGETA GROGA CH JUNEDA",
+            "CASTRO VIDELA, ALEJANDRO FELIPE"
+          ],
+          "observedAt": "2026-12-19T20:31:28.447Z",
+          "playerId": "87016",
+          "cardType": "yellow",
+          "eventId": "1054ffdba1d42300c7df163970e8788d8cd523b33eb997f71d0d670ea7acdfd0"
+        },
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "00:04",
+          "team": "CH JUNEDA",
+          "player": "CASTRO VIDELA, ALEJANDRO FELIPE",
+          "score": "",
+          "ordinal": 2,
+          "description": "TARGETA BLAVA CH JUNEDA",
+          "details": [
+            "TARGETA BLAVA CH JUNEDA",
+            "CASTRO VIDELA, ALEJANDRO FELIPE"
+          ],
+          "observedAt": "2026-12-19T20:31:28.447Z",
+          "playerId": "87016",
+          "cardType": "blue",
+          "eventId": "b5a17a0be0c2bf7c86a2a3bfb34d2094fbd2ac861c1e6f72f2243c84ed15746c"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "00:04",
+          "team": "CH JUNEDA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CH JUNEDA",
+          "details": [
+            "9",
+            "FALTA CH JUNEDA"
+          ],
+          "observedAt": "2026-12-19T20:31:28.447Z",
+          "eventId": "ddf2299e20c805575dcb58a1eb6f1fccbeb319e812695c17b78e62562d5e62d4"
+        },
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "02:06",
+          "team": "CAPELLADES",
+          "player": "GUASCH DEL CAMPO, JAVIER",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARGETA GROGA CAPELLADES",
+          "details": [
+            "TARGETA GROGA CAPELLADES",
+            "GUASCH DEL CAMPO, JAVIER"
+          ],
+          "observedAt": "2026-12-19T20:31:28.447Z",
+          "playerId": "21280",
+          "cardType": "yellow",
+          "eventId": "e6c4809967e593addba02eff4cae225bb3d56c6b9c386ccf7c58c3cab3e32ca4"
+        },
+        {
+          "event": "timeout",
+          "period": "P2",
+          "matchClock": "02:06",
+          "team": "CH JUNEDA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TEMPS MORT CH JUNEDA",
+          "details": [
+            "TEMPS MORT CH JUNEDA"
+          ],
+          "observedAt": "2026-12-19T20:31:28.447Z",
+          "eventId": "d46a3b5419c01367500b66271c8f567d024de4a225cecdaf0a978c7cffb65ce0"
+        },
         {
           "event": "goal",
           "period": "P2",
@@ -23378,21 +23463,170 @@
         "matchId": "146425",
         "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4774&vista=calendar&partido=146425"
       },
-      "observedAt": "2026-12-19T20:17:24.970Z",
+      "observedAt": "2026-12-19T20:31:28.413Z",
       "startConfirmed": true,
       "halfTimeConfirmed": true,
       "secondPartStarted": true,
       "officialPeriod": 2,
-      "periodObservedAt": "2026-12-19T20:17:24.970Z",
+      "periodObservedAt": "2026-12-19T20:31:28.413Z",
       "matchStatus": "EN JOC",
-      "homeScore": 5,
+      "homeScore": 6,
       "awayScore": 5,
       "teamFouls": {
         "home": 7,
-        "away": 5
+        "away": 8
       },
-      "teamFoulsObservedAt": "2026-12-19T20:17:24.970Z",
+      "teamFoulsObservedAt": "2026-12-19T20:31:28.413Z",
       "incidents": [
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "02:14",
+          "team": "CLUB HOQUEI CADÍ",
+          "player": "VALERO OLIVETTI, LUCAS DANIEL",
+          "score": "6-5",
+          "ordinal": 1,
+          "description": "GOL CLUB HOQUEI CADÍ",
+          "details": [
+            "6-5",
+            "GOL CLUB HOQUEI CADÍ",
+            "VALERO OLIVETTI, LUCAS DANIEL"
+          ],
+          "observedAt": "2026-12-19T20:31:28.413Z",
+          "playerId": "84981",
+          "eventId": "01e744392803cd8b05f591105f96eae78bd08aa4f64385a84bdc7c68a56ea3c4"
+        },
+        {
+          "event": "penalty",
+          "period": "P2",
+          "matchClock": "02:14",
+          "team": "CLUB HOQUEI CADÍ",
+          "player": "VALERO OLIVETTI, LUCAS DANIEL",
+          "score": "",
+          "ordinal": 1,
+          "description": "PENAL A FAVOR DE CLUB HOQUEI CADÍ",
+          "details": [
+            "PENAL A FAVOR DE CLUB HOQUEI CADÍ",
+            "VALERO OLIVETTI, LUCAS DANIEL"
+          ],
+          "observedAt": "2026-12-19T20:31:28.413Z",
+          "playerId": "84981",
+          "eventId": "c5a564aefb2b2be480cb941e7abf0675cfb3ef1c27b2d3b481897980924ebfb0"
+        },
+        {
+          "event": "timeout",
+          "period": "P2",
+          "matchClock": "02:14",
+          "team": "GIRONA CLUB HOQUEI",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TEMPS MORT GIRONA CLUB HOQUEI",
+          "details": [
+            "TEMPS MORT GIRONA CLUB HOQUEI"
+          ],
+          "observedAt": "2026-12-19T20:31:28.413Z",
+          "eventId": "26c4f9853820cec1e64be785057d316dcafd6d7243979080a88a47178ac109f3"
+        },
+        {
+          "event": "timeout",
+          "period": "P2",
+          "matchClock": "02:14",
+          "team": "CLUB HOQUEI CADÍ",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TEMPS MORT CLUB HOQUEI CADÍ",
+          "details": [
+            "TEMPS MORT CLUB HOQUEI CADÍ"
+          ],
+          "observedAt": "2026-12-19T20:31:28.413Z",
+          "eventId": "4cf994d8596d19f438b84a0d0b166e9d0817d4e098aa10ac65cefb47dbbd9153"
+        },
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "02:14",
+          "team": "CLUB HOQUEI CADÍ",
+          "player": "TORRES VEDOYA, EITEL FABRIZIO",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARGETA GROGA CLUB HOQUEI CADÍ",
+          "details": [
+            "TARGETA GROGA CLUB HOQUEI CADÍ",
+            "TORRES VEDOYA, EITEL FABRIZIO"
+          ],
+          "observedAt": "2026-12-19T20:31:28.413Z",
+          "playerId": "88014",
+          "cardType": "yellow",
+          "eventId": "33ad63ce357176528518728fb3fa6a6e39778f7b40600b1ba2198ce4a29748e2"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "03:24",
+          "team": "GIRONA CLUB HOQUEI",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA GIRONA CLUB HOQUEI",
+          "details": [
+            "8",
+            "FALTA GIRONA CLUB HOQUEI"
+          ],
+          "observedAt": "2026-12-19T20:31:28.413Z",
+          "eventId": "ae409bac025bb860912ff5fcb8830a34ad3c0fa9c729d1ff70071e0d5c226975"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "04:16",
+          "team": "GIRONA CLUB HOQUEI",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA GIRONA CLUB HOQUEI",
+          "details": [
+            "7",
+            "FALTA GIRONA CLUB HOQUEI"
+          ],
+          "observedAt": "2026-12-19T20:31:28.413Z",
+          "eventId": "4eab41ed301ec199b65dd8f03287d3aa184536ac52ec2574fd0ddbf67cdd1dd6"
+        },
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "06:22",
+          "team": "GIRONA CLUB HOQUEI",
+          "player": "GONZALEZ BAEZA, JAVIER",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARGETA BLAVA GIRONA CLUB HOQUEI",
+          "details": [
+            "TARGETA BLAVA GIRONA CLUB HOQUEI",
+            "GONZALEZ BAEZA, JAVIER"
+          ],
+          "observedAt": "2026-12-19T20:31:28.413Z",
+          "playerId": "12342",
+          "cardType": "blue",
+          "eventId": "75d5606c8d2c32fd45c88ffada7756ada89625978f3434da1cc93739451f1385"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "08:11",
+          "team": "GIRONA CLUB HOQUEI",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA GIRONA CLUB HOQUEI",
+          "details": [
+            "6",
+            "FALTA GIRONA CLUB HOQUEI"
+          ],
+          "observedAt": "2026-12-19T20:31:28.413Z",
+          "eventId": "791bfee5c59824611bd6f02150b19683e66c3e425a53fb1125399971f0413a67"
+        },
         {
           "event": "foul",
           "period": "P2",
