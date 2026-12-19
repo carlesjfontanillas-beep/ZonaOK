@@ -24,6 +24,18 @@ function keyFor(row,allowFinished=false){
  if(scope==='HC'&&String(row.iso).slice(0,10)==='2026-12-18'&&String(row.time).slice(0,5)==='19:00'&&group==='ALEVI PLATA 6'
   &&norm(row.home)==='FARNERS B'&&norm(row.away)==='CH FIGUERES B'
   &&(!/^\d+$/.test(league)||league==='4883')&&(!/^\d+$/.test(match)||match==='149311'))return 'HC:4883:149311';
+ // An explicitly enabled public fixture can provide missing IDs when both teams
+ // and the exact scheduled local kickoff match; never override a known ID.
+ if(scope==='HC'){
+  const kickoff=String(row.iso||'').slice(0,10)+' '+String(row.time||'').slice(0,5);
+  const same=[...listings.values()].filter(item=>{
+   const [fed,l,m]=item.id.split(':');
+   return fed==='HC'&&(!/^\d+$/.test(league)||league===l)&&(!/^\d+$/.test(match)||match===m)&&
+     kickoff===madrile.format(new Date(item.open))&&norm(row.home)===norm(item.home)&&norm(row.away)===norm(item.away);
+  });
+  // Unlabelled double bookings must not resolve to an arbitrary match.
+  if(same.length===1)return same[0].id;
+ }
  return '';
 }
 const madrile = new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid',hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
