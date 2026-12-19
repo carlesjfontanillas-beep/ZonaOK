@@ -1,6 +1,6 @@
 {
   "source": "RFEP",
-  "capturedAt": "2026-12-19T16:17:59.475Z",
+  "capturedAt": "2026-12-19T17:47:56.099Z",
   "rows": [
     {
       "leagueId": "3569",
@@ -23830,6 +23830,622 @@
       "periodObservedAt": "2026-12-19T16:17:59.475Z",
       "halfTimeConfirmed": true,
       "secondPartStarted": true
+    },
+    {
+      "fixture": {
+        "iso": "2026-12-19",
+        "time": "17:30",
+        "home": "VICIO PHC SANT CUGAT",
+        "away": "CH MATARÓ",
+        "homeScore": null,
+        "awayScore": null,
+        "matchId": "34675",
+        "status": "",
+        "homeTeamId": "3732",
+        "awayTeamId": "3726",
+        "venue": "RAMBLA DEL CELLER PAV 2",
+        "round": "9",
+        "officialDate": "2026-12-19",
+        "officialTime": "17:30",
+        "dateProvisional": false,
+        "timeProvisional": false,
+        "scheduleConfirmed": true,
+        "leagueId": "3569",
+        "competition": "OK LIGA IBERDROLA",
+        "homeLogo": "/rfep/images/logos_clubes/cugat.png",
+        "awayLogo": "/rfep/images/logos_clubes/chmataro.png",
+        "scheduleIssue": null,
+        "videoUrl": "https://www.okliga.tv/player/2438",
+        "internalId": "rfep:2026/2027:3569:22c48ce95d91042a1d3a6610f79282945902bc45e6b176a9f3d92f4fa666d6b5"
+      },
+      "leagueId": "3569",
+      "matchId": "34675",
+      "validated": true,
+      "capturedAt": "2026-12-19T17:47:56.099Z",
+      "homeScore": 0,
+      "awayScore": 0,
+      "matchStatus": "EN JOC",
+      "startConfirmed": true,
+      "halfTimeConfirmed": true,
+      "secondPartStarted": true,
+      "officialPeriod": 2,
+      "periodObservedAt": "2026-12-19T17:47:56.099Z",
+      "teamFouls": {
+        "home": 11,
+        "away": 10
+      },
+      "teamFoulsObservedAt": "2026-12-19T17:47:56.099Z",
+      "incidents": [
+        {
+          "event": "directFoul",
+          "period": "P2",
+          "matchClock": "11:09",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "#8 MATAS EXPOSITO, XENIA",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA DIRECTA PARA VICIO PHC SANT CUGAT",
+          "details": [
+            "FALTA DIRECTA PARA VICIO PHC SANT CUGAT",
+            "#8 MATAS EXPOSITO, XENIA",
+            "NO GOL"
+          ],
+          "observedAt": "2026-12-19T17:47:56.099Z",
+          "eventId": "2bb1b343f83842ecc580966b649a958f82e462ae89bd468e8da5804c3deb7ce8"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "11:09",
+          "team": "CH MATARÓ",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CH MATARÓ",
+          "details": [
+            "10",
+            "FALTA CH MATARÓ"
+          ],
+          "observedAt": "2026-12-19T17:47:56.099Z",
+          "eventId": "2cfd1c58907295fd03119d4cbabf1c79fd37bff520b0238554a83e716adf68d5"
+        },
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "13:54",
+          "team": "CH MATARÓ",
+          "player": "#24 PRAT RUBIO, FARNERS",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARJETA AZUL CH MATARÓ",
+          "details": [
+            "TARJETA AZUL CH MATARÓ",
+            "#24 PRAT RUBIO, FARNERS"
+          ],
+          "observedAt": "2026-12-19T17:47:56.099Z",
+          "cardType": "blue",
+          "eventId": "ea29e6915bf375ceaf1793f094155fa03309dfff591314825ca96eded38c47f1"
+        },
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "13:54",
+          "team": "CH MATARÓ",
+          "player": "#24 PRAT RUBIO, FARNERS",
+          "score": "",
+          "ordinal": 2,
+          "description": "TARJETA AMARILLA CH MATARÓ",
+          "details": [
+            "TARJETA AMARILLA CH MATARÓ",
+            "#24 PRAT RUBIO, FARNERS"
+          ],
+          "observedAt": "2026-12-19T17:47:56.099Z",
+          "cardType": "yellow",
+          "eventId": "6ad1427e9a5d5da93026cb8f8d3a383ef4557c995f4bf621e95cd745fc471b0c"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "14:31",
+          "team": "CH MATARÓ",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CH MATARÓ",
+          "details": [
+            "9",
+            "FALTA CH MATARÓ"
+          ],
+          "observedAt": "2026-12-19T17:47:56.099Z",
+          "eventId": "91d49ed5c1e112986d955ff2683360da371b90ed352b99f42dce4987bba981d1"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "16:44",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA VICIO PHC SANT CUGAT",
+          "details": [
+            "11",
+            "FALTA VICIO PHC SANT CUGAT"
+          ],
+          "observedAt": "2026-12-19T17:47:56.099Z",
+          "eventId": "a5afefbca8c493deaf9530fdd305b898aaef6468d15752338bcd1924103b0703"
+        },
+        {
+          "event": "directFoul",
+          "period": "P2",
+          "matchClock": "17:53",
+          "team": "CH MATARÓ",
+          "player": "#3 BUYREU REAL, MARIONA",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA DIRECTA PARA CH MATARÓ",
+          "details": [
+            "FALTA DIRECTA PARA CH MATARÓ",
+            "#3 BUYREU REAL, MARIONA",
+            "NO GOL"
+          ],
+          "observedAt": "2026-12-19T17:47:56.099Z",
+          "eventId": "25d4293209c50cd9345281ea5ab379fd86a30250d9950da1445318021bee9ae3"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "17:53",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA VICIO PHC SANT CUGAT",
+          "details": [
+            "10",
+            "FALTA VICIO PHC SANT CUGAT"
+          ],
+          "observedAt": "2026-12-19T17:47:56.099Z",
+          "eventId": "c02da013dffe079994a83ba8aef99ecbb39bf04b107a648d81eebc47dd9a5a03"
+        },
+        {
+          "event": "timeout",
+          "period": "P2",
+          "matchClock": "18:18",
+          "team": "CH MATARÓ",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TIEMPO MUERTO",
+          "details": [
+            "TIEMPO MUERTO",
+            "CH MATARÓ"
+          ],
+          "observedAt": "2026-12-19T17:47:56.099Z",
+          "eventId": "f9dc3523987cac77408e8e790943edecbea19a2ce2d3ca2974eb589aa02cd202"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "18:18",
+          "team": "CH MATARÓ",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CH MATARÓ",
+          "details": [
+            "8",
+            "FALTA CH MATARÓ"
+          ],
+          "observedAt": "2026-12-19T17:47:56.099Z",
+          "eventId": "78991be9cadb17d4fa40c1e81fd722d47a5f21814f5311ce95d026fc1d26f0d2"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "19:54",
+          "team": "CH MATARÓ",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CH MATARÓ",
+          "details": [
+            "7",
+            "FALTA CH MATARÓ"
+          ],
+          "observedAt": "2026-12-19T17:47:56.099Z",
+          "eventId": "540d5dcadd30d67bed9d39e84346c44b233869c492b5b59cd8993f38f9cfda38"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "01:33",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA VICIO PHC SANT CUGAT",
+          "details": [
+            "9",
+            "FALTA VICIO PHC SANT CUGAT"
+          ],
+          "observedAt": "2026-12-19T17:47:56.099Z",
+          "eventId": "5edf2778555d9402eaa8de260bfc4031f2ea2250cd17b165f965c6a2176e863f"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "02:34",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA VICIO PHC SANT CUGAT",
+          "details": [
+            "8",
+            "FALTA VICIO PHC SANT CUGAT"
+          ],
+          "observedAt": "2026-12-19T17:47:56.099Z",
+          "eventId": "2ec6cf62ee6012396cb04b596f417bd13c63b56d2493da9ef19589d5d974ec67"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "03:19",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TIEMPO MUERTO",
+          "details": [
+            "TIEMPO MUERTO",
+            "VICIO PHC SANT CUGAT"
+          ],
+          "observedAt": "2026-12-19T17:47:56.099Z",
+          "eventId": "c219cb526cf5fac99fca19f5b529b5b6e699ee3ea4d95ca2b4f971280994fa1d"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "03:20",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA VICIO PHC SANT CUGAT",
+          "details": [
+            "7",
+            "FALTA VICIO PHC SANT CUGAT"
+          ],
+          "observedAt": "2026-12-19T17:47:56.099Z",
+          "eventId": "29fcbee734d5c1f5e77ce46a02520d6464e40ed23ba345ed0acf3c8ab09cd584"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "05:01",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA VICIO PHC SANT CUGAT",
+          "details": [
+            "6",
+            "FALTA VICIO PHC SANT CUGAT"
+          ],
+          "observedAt": "2026-12-19T17:47:56.099Z",
+          "eventId": "f638be70edcfcaeef536403f514d691a584a6f6f4111b8906eebe7198b405e5e"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "05:21",
+          "team": "CH MATARÓ",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CH MATARÓ",
+          "details": [
+            "6",
+            "FALTA CH MATARÓ"
+          ],
+          "observedAt": "2026-12-19T17:47:56.099Z",
+          "eventId": "7d6c29ec2ae7bf7c2a0f226d9b3645d5555dfd71f0c22632180d3810af3eb4eb"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "05:36",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA VICIO PHC SANT CUGAT",
+          "details": [
+            "5",
+            "FALTA VICIO PHC SANT CUGAT"
+          ],
+          "observedAt": "2026-12-19T17:47:56.099Z",
+          "eventId": "d0bc9be1d3f2bdeb1b3b8dee3f7f82bf87c77879f241c322a939383efe4d715f"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "05:50",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA VICIO PHC SANT CUGAT",
+          "details": [
+            "4",
+            "FALTA VICIO PHC SANT CUGAT"
+          ],
+          "observedAt": "2026-12-19T17:47:56.099Z",
+          "eventId": "b0623549316d735da0e110d8fd301863d0b6ac0adf544206dd63d9da4a6b1add"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "05:54",
+          "team": "CH MATARÓ",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CH MATARÓ",
+          "details": [
+            "5",
+            "FALTA CH MATARÓ"
+          ],
+          "observedAt": "2026-12-19T17:47:56.099Z",
+          "eventId": "cf422c98d240e6d0d7d2e2eb3e2b09657c717658cc4fc0e3177d99df22aad4f3"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "06:22",
+          "team": "CH MATARÓ",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TIEMPO MUERTO",
+          "details": [
+            "TIEMPO MUERTO",
+            "CH MATARÓ"
+          ],
+          "observedAt": "2026-12-19T17:47:56.099Z",
+          "eventId": "135f9973a882b2e2e018105c1acf7b8cbc832a947c11071de3bb068d881dedb3"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "10:36",
+          "team": "CH MATARÓ",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TIEMPO MUERTO",
+          "details": [
+            "TIEMPO MUERTO",
+            "CH MATARÓ"
+          ],
+          "observedAt": "2026-12-19T17:47:56.099Z",
+          "eventId": "093f86cd15417a8ed6bb07841f59a77015dc16a443f87bdc382d80acc4d7f68c"
+        },
+        {
+          "event": "card",
+          "period": "P1",
+          "matchClock": "10:36",
+          "team": "CH MATARÓ",
+          "player": "#26 RODRÍGUEZ VARGAS, SARA",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARJETA AZUL CH MATARÓ",
+          "details": [
+            "TARJETA AZUL CH MATARÓ",
+            "#26 RODRÍGUEZ VARGAS, SARA"
+          ],
+          "observedAt": "2026-12-19T17:47:56.099Z",
+          "cardType": "blue",
+          "eventId": "3bf2d0af033331efd7b3f57d7ef6098f32db804fb9fe1d36a5392f2079d02341"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "12:34",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TIEMPO MUERTO",
+          "details": [
+            "TIEMPO MUERTO",
+            "VICIO PHC SANT CUGAT"
+          ],
+          "observedAt": "2026-12-19T17:47:56.099Z",
+          "eventId": "940d5e01440507469d87862fabd8780793ba5205090acfac89cdbf3b249e6344"
+        },
+        {
+          "event": "card",
+          "period": "P1",
+          "matchClock": "13:48",
+          "team": "CH MATARÓ",
+          "player": "#24 PRAT RUBIO, FARNERS",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARJETA AMARILLA CH MATARÓ",
+          "details": [
+            "TARJETA AMARILLA CH MATARÓ",
+            "#24 PRAT RUBIO, FARNERS"
+          ],
+          "observedAt": "2026-12-19T17:47:56.099Z",
+          "cardType": "yellow",
+          "eventId": "c60ba85eda997568ec2e96b5c2032591a3310f8f60630c7869e95b1ec61c193c"
+        },
+        {
+          "event": "directFoul",
+          "period": "P1",
+          "matchClock": "14:25",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "#11 MARTINEZ GONZÁLEZ, ARIADNA",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA DIRECTA PARA VICIO PHC SANT CUGAT",
+          "details": [
+            "FALTA DIRECTA PARA VICIO PHC SANT CUGAT",
+            "#11 MARTINEZ GONZÁLEZ, ARIADNA",
+            "NO GOL"
+          ],
+          "observedAt": "2026-12-19T17:47:56.099Z",
+          "eventId": "5e3d3af0e7cdf03694808745341cf0331e4388eb442fc05d41fc54705219d10c"
+        },
+        {
+          "event": "card",
+          "period": "P1",
+          "matchClock": "15:26",
+          "team": "CH MATARÓ",
+          "player": "#26 RODRÍGUEZ VARGAS, SARA",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARJETA AZUL CH MATARÓ",
+          "details": [
+            "TARJETA AZUL CH MATARÓ",
+            "#26 RODRÍGUEZ VARGAS, SARA"
+          ],
+          "observedAt": "2026-12-19T17:47:56.099Z",
+          "cardType": "blue",
+          "eventId": "ecc7a0c4631022cffb4fcca4e3fee2545b2de482f67e7df558461e80927888fc"
+        },
+        {
+          "event": "card",
+          "period": "P1",
+          "matchClock": "15:26",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "#87 DIZ GÓMEZ, CRISTINA",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARJETA AZUL VICIO PHC SANT CUGAT",
+          "details": [
+            "TARJETA AZUL VICIO PHC SANT CUGAT",
+            "#87 DIZ GÓMEZ, CRISTINA"
+          ],
+          "observedAt": "2026-12-19T17:47:56.099Z",
+          "cardType": "blue",
+          "eventId": "582cb5ffeac06dbe0c437c4deed25443cbc050c3e45d17aa3ea1022674970f22"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "16:12",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA VICIO PHC SANT CUGAT",
+          "details": [
+            "3",
+            "FALTA VICIO PHC SANT CUGAT"
+          ],
+          "observedAt": "2026-12-19T17:47:56.099Z",
+          "eventId": "18cc078208dfaf44def8051384ae6c0472262528bf65846e6f30344c4414d42e"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "16:34",
+          "team": "CH MATARÓ",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CH MATARÓ",
+          "details": [
+            "4",
+            "FALTA CH MATARÓ"
+          ],
+          "observedAt": "2026-12-19T17:47:56.099Z",
+          "eventId": "05bd2c4dbbd9186627c2aa7fd0d6a9a03685968a41bd8d9abf6637901095edec"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "17:39",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA VICIO PHC SANT CUGAT",
+          "details": [
+            "2",
+            "FALTA VICIO PHC SANT CUGAT"
+          ],
+          "observedAt": "2026-12-19T17:47:56.099Z",
+          "eventId": "1b45bbc45bb64fe9bc93bff9a5253a039e9b9a1873016ee1ddd17bdd63cd2a0c"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "19:00",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA VICIO PHC SANT CUGAT",
+          "details": [
+            "1",
+            "FALTA VICIO PHC SANT CUGAT"
+          ],
+          "observedAt": "2026-12-19T17:47:56.099Z",
+          "eventId": "00dd6d736685218a791c5b66192d0dedab643ea1a8bb6b762fd629d0b08f0738"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "19:32",
+          "team": "CH MATARÓ",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CH MATARÓ",
+          "details": [
+            "3",
+            "FALTA CH MATARÓ"
+          ],
+          "observedAt": "2026-12-19T17:47:56.099Z",
+          "eventId": "cf980f498f6171ad6540fb0d703ab61ccf9431408d675ff8f0d3e41f9d03b970"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "20:28",
+          "team": "CH MATARÓ",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CH MATARÓ",
+          "details": [
+            "2",
+            "FALTA CH MATARÓ"
+          ],
+          "observedAt": "2026-12-19T17:47:56.099Z",
+          "eventId": "82e9cdfcf245efb0078cd82712b8d577c8e0f5b4408ce2ac9c87c432378f5ec7"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "21:23",
+          "team": "CH MATARÓ",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CH MATARÓ",
+          "details": [
+            "1",
+            "FALTA CH MATARÓ"
+          ],
+          "observedAt": "2026-12-19T17:47:56.099Z",
+          "eventId": "3dadafe85be94ac3bba6d90c16e93774b4318db369d75eead7f0f7238d94f8cc"
+        }
+      ]
     }
   ]
 }
