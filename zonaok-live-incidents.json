@@ -21479,6 +21479,429 @@
           "observedAt": "2026-12-19T17:48:03.105Z"
         }
       ]
+    },
+    "4775|146664": {
+      "fixture": {
+        "iso": "2026-12-19",
+        "time": "17:45",
+        "home": "CP VILANOVA LA DAURADA",
+        "away": "ROTOTANK BIGUES I RIELLS",
+        "competition": "NACIONAL CATALANA FEMENINA",
+        "leagueId": "4775",
+        "matchId": "146664",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4775&vista=calendar&partido=146664"
+      },
+      "observedAt": "2026-12-19T17:54:50.902Z",
+      "matchStatus": "EN JOC",
+      "homeScore": 2,
+      "awayScore": 2,
+      "teamFouls": {
+        "home": 9,
+        "away": 4
+      },
+      "teamFoulsObservedAt": "2026-12-19T17:54:50.902Z",
+      "officialPeriod": 2,
+      "periodObservedAt": "2026-12-19T17:54:50.902Z",
+      "startConfirmed": true,
+      "halfTimeConfirmed": true,
+      "secondPartStarted": true,
+      "incidents": [
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "17:47",
+          "team": "CP VILANOVA LA DAURADA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CP VILANOVA LA DAURADA",
+          "details": [
+            "9",
+            "FALTA CP VILANOVA LA DAURADA"
+          ],
+          "eventId": "fd43a4f6f40bfd619e675b8a925a9f6540706502f4c56d3016b83b7bee6bebb3",
+          "observedAt": "2026-12-19T17:54:50.902Z"
+        },
+        {
+          "event": "timeout",
+          "period": "P2",
+          "matchClock": "17:58",
+          "team": "ROTOTANK BIGUES I RIELLS",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TEMPS MORT",
+          "details": [
+            "TEMPS MORT",
+            "ROTOTANK BIGUES I RIELLS"
+          ],
+          "eventId": "83082202f6bf2307b61bc01aee8887f3fe978f4275ccb28e50787e2305ee6162",
+          "observedAt": "2026-12-19T17:54:50.902Z"
+        },
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "19:17",
+          "team": "CP VILANOVA LA DAURADA",
+          "player": "#3 NOGUERA JUNYENT, ARES",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARGETA BLAVA CP VILANOVA LA DAURADA",
+          "details": [
+            "TARGETA BLAVA CP VILANOVA LA DAURADA",
+            "#3 NOGUERA JUNYENT, ARES"
+          ],
+          "cardType": "blue",
+          "eventId": "ad24fdafc6fa41ab2ea326a176cfacd3be47b2b40098e02a10a8ad251d18bb0f",
+          "observedAt": "2026-12-19T17:54:50.902Z"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "20:10",
+          "team": "CP VILANOVA LA DAURADA",
+          "player": "#3 NOGUERA JUNYENT, ARES",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CP VILANOVA LA DAURADA",
+          "details": [
+            "8",
+            "FALTA CP VILANOVA LA DAURADA",
+            "#3 NOGUERA JUNYENT, ARES"
+          ],
+          "eventId": "1220d79cb69aa315ec22faf64e2ccf4449b142f9c1f9d3269e17d5e5b255d8d2",
+          "observedAt": "2026-12-19T17:54:50.902Z"
+        },
+        {
+          "event": "penalty",
+          "period": "P2",
+          "matchClock": "22:21",
+          "team": "CP VILANOVA LA DAURADA",
+          "player": "#7 CORDOBA JUNCA, MARIA",
+          "score": "",
+          "ordinal": 1,
+          "description": "PENAL PER A CP VILANOVA LA DAURADA",
+          "details": [
+            "PENAL PER A CP VILANOVA LA DAURADA",
+            "#7 CORDOBA JUNCA, MARIA",
+            "SENSE GOL"
+          ],
+          "eventId": "2c4c5baaa0725dba3d29dbda710e6e957f896c94718b697e7c72d6ce6f3f5d2f",
+          "observedAt": "2026-12-19T17:54:50.902Z"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "22:38",
+          "team": "ROTOTANK BIGUES I RIELLS",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA ROTOTANK BIGUES I RIELLS",
+          "details": [
+            "4",
+            "FALTA ROTOTANK BIGUES I RIELLS"
+          ],
+          "eventId": "771099d2882df4be63683f0291ec819e38849d46b89fc31038ccd935524630b7",
+          "observedAt": "2026-12-19T17:54:50.902Z"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "01:22",
+          "team": "CP VILANOVA LA DAURADA",
+          "player": "#77 VALDEZ MURO, YARA ANGELES",
+          "score": "2-2",
+          "ordinal": 1,
+          "description": "GOL CP VILANOVA LA DAURADA",
+          "details": [
+            "2 - 2",
+            "GOL CP VILANOVA LA DAURADA",
+            "#77 VALDEZ MURO, YARA ANGELES"
+          ],
+          "eventId": "bc1c8e6190822027ad45c77264210d92ee8ec69da5a2f31b018a94c88b1a94ef",
+          "observedAt": "2026-12-19T17:54:50.902Z"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "03:40",
+          "team": "ROTOTANK BIGUES I RIELLS",
+          "player": "#99 PEREZ GONZALEZ, THAIS",
+          "score": "1-2",
+          "ordinal": 1,
+          "description": "GOL ROTOTANK BIGUES I RIELLS",
+          "details": [
+            "1 - 2",
+            "GOL ROTOTANK BIGUES I RIELLS",
+            "#99 PEREZ GONZALEZ, THAIS",
+            "Ast: #2 QUINTERO BUSQUETS,ARIADNA"
+          ],
+          "eventId": "47b14d2f78d49a21327c30b220de338602816b67fab311a907ed279086c5281f",
+          "observedAt": "2026-12-19T17:54:50.902Z"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "05:12",
+          "team": "ROTOTANK BIGUES I RIELLS",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA ROTOTANK BIGUES I RIELLS",
+          "details": [
+            "3",
+            "FALTA ROTOTANK BIGUES I RIELLS"
+          ],
+          "eventId": "326d3af6d2272d80c27a1666eb630505e7d9ac829e6d72ef81469272ccc28fe7",
+          "observedAt": "2026-12-19T17:54:50.902Z"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "05:38",
+          "team": "CP VILANOVA LA DAURADA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TEMPS MORT",
+          "details": [
+            "TEMPS MORT",
+            "CP VILANOVA LA DAURADA"
+          ],
+          "eventId": "1b7e8def94f9af15518b0782d4de634dfb5faf60237a3662c398a70ad5891adb",
+          "observedAt": "2026-12-19T17:54:50.902Z"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "05:47",
+          "team": "CP VILANOVA LA DAURADA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CP VILANOVA LA DAURADA",
+          "details": [
+            "7",
+            "FALTA CP VILANOVA LA DAURADA"
+          ],
+          "eventId": "6765b254a7910a23473c37e55c0383764ce9c00295de398acdb4826fcdfe6f5e",
+          "observedAt": "2026-12-19T17:54:50.902Z"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "06:11",
+          "team": "CP VILANOVA LA DAURADA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CP VILANOVA LA DAURADA",
+          "details": [
+            "6",
+            "FALTA CP VILANOVA LA DAURADA"
+          ],
+          "eventId": "ed8badbb0482296bd8ba6e4a4f1dcb06942dac0714b90af622ff8c5f46c95170",
+          "observedAt": "2026-12-19T17:54:50.902Z"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "08:42",
+          "team": "ROTOTANK BIGUES I RIELLS",
+          "player": "#47 PALACIOS PEREZ, ELENA",
+          "score": "1-1",
+          "ordinal": 1,
+          "description": "GOL ROTOTANK BIGUES I RIELLS",
+          "details": [
+            "1 - 1",
+            "GOL ROTOTANK BIGUES I RIELLS",
+            "#47 PALACIOS PEREZ, ELENA",
+            "Ast: #5 NAVARRO JOSE,SILVIA"
+          ],
+          "eventId": "4b82534eee0c75b6ee4e2a6bd706483c1cbeba10fd1a6bd380f4227a7430596e",
+          "observedAt": "2026-12-19T17:54:50.902Z"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "12:17",
+          "team": "ROTOTANK BIGUES I RIELLS",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TEMPS MORT",
+          "details": [
+            "TEMPS MORT",
+            "ROTOTANK BIGUES I RIELLS"
+          ],
+          "eventId": "203fe755985c402e1d3a2e751458a0cf9c92e865a38ce2591d362da9dc43a1a7",
+          "observedAt": "2026-12-19T17:54:50.902Z"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "14:41",
+          "team": "CP VILANOVA LA DAURADA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CP VILANOVA LA DAURADA",
+          "details": [
+            "5",
+            "FALTA CP VILANOVA LA DAURADA"
+          ],
+          "eventId": "c45a58a7a5f27b9f274b3f9a66e057ed99838f2a2e9cf7bd8f2258a4fe6f762e",
+          "observedAt": "2026-12-19T17:54:50.902Z"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "17:09",
+          "team": "ROTOTANK BIGUES I RIELLS",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA ROTOTANK BIGUES I RIELLS",
+          "details": [
+            "2",
+            "FALTA ROTOTANK BIGUES I RIELLS"
+          ],
+          "eventId": "f19ba8d33d9c341ab270d45debee5b283aea83c3d9ef142e0f554786ba924ab2",
+          "observedAt": "2026-12-19T17:54:50.902Z"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "17:59",
+          "team": "CP VILANOVA LA DAURADA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CP VILANOVA LA DAURADA",
+          "details": [
+            "4",
+            "FALTA CP VILANOVA LA DAURADA"
+          ],
+          "eventId": "36e96919cd61ff6ef0cafd7b9413cefe1aa285e51550301729e82a0728b66289",
+          "observedAt": "2026-12-19T17:54:50.902Z"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "20:10",
+          "team": "CP VILANOVA LA DAURADA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CP VILANOVA LA DAURADA",
+          "details": [
+            "3",
+            "FALTA CP VILANOVA LA DAURADA"
+          ],
+          "eventId": "213c1ee4da0445fe6d52d80b0c84dec32b513006b071603e2bdcc08dc444de53",
+          "observedAt": "2026-12-19T17:54:50.902Z"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "21:45",
+          "team": "CP VILANOVA LA DAURADA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TEMPS MORT",
+          "details": [
+            "TEMPS MORT",
+            "CP VILANOVA LA DAURADA"
+          ],
+          "eventId": "af86dae31896d2e6c43a8bfb5d319b0888d25df794472d3eca6bd325b8f88032",
+          "observedAt": "2026-12-19T17:54:50.902Z"
+        },
+        {
+          "event": "card",
+          "period": "P1",
+          "matchClock": "21:45",
+          "team": "ROTOTANK BIGUES I RIELLS",
+          "player": "#99 PEREZ GONZALEZ, THAIS",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARGETA BLAVA ROTOTANK BIGUES I RIELLS",
+          "details": [
+            "TARGETA BLAVA ROTOTANK BIGUES I RIELLS",
+            "#99 PEREZ GONZALEZ, THAIS"
+          ],
+          "cardType": "blue",
+          "eventId": "7fc0ef5358248c2c4cfd0f551c934482f29a063bf838eba1345313ccbcc55dec",
+          "observedAt": "2026-12-19T17:54:50.902Z"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "22:08",
+          "team": "CP VILANOVA LA DAURADA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CP VILANOVA LA DAURADA",
+          "details": [
+            "2",
+            "FALTA CP VILANOVA LA DAURADA"
+          ],
+          "eventId": "5a544e2f2e8fc153834a495c8c54aba9be08ea65e79cd5275b4971433630baa9",
+          "observedAt": "2026-12-19T17:54:50.902Z"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "22:44",
+          "team": "ROTOTANK BIGUES I RIELLS",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA ROTOTANK BIGUES I RIELLS",
+          "details": [
+            "1",
+            "FALTA ROTOTANK BIGUES I RIELLS"
+          ],
+          "eventId": "e53d725db77020e552d3d41fa6c7872a40e4c59c7ff5f33a715b1e31eb79c04c",
+          "observedAt": "2026-12-19T17:54:50.902Z"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "22:47",
+          "team": "CP VILANOVA LA DAURADA",
+          "player": "#56 RIBAS BOVE, CLARA",
+          "score": "1-0",
+          "ordinal": 1,
+          "description": "GOL CP VILANOVA LA DAURADA",
+          "details": [
+            "1 - 0",
+            "GOL CP VILANOVA LA DAURADA",
+            "#56 RIBAS BOVE, CLARA",
+            "Ast: #67 RIBAS BOVÉ,BERTA"
+          ],
+          "eventId": "6d29e4932ca6fbbd8735e3f40d1d326a57529a3565d781f1a36cb535e564da20",
+          "observedAt": "2026-12-19T17:54:50.902Z"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "22:57",
+          "team": "CP VILANOVA LA DAURADA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CP VILANOVA LA DAURADA",
+          "details": [
+            "1",
+            "FALTA CP VILANOVA LA DAURADA"
+          ],
+          "eventId": "97c04c743e0cc28e580b57f0ada2a25725b218c059bcac3dacef637a0bd3eb30",
+          "observedAt": "2026-12-19T17:54:50.902Z"
+        }
+      ]
     }
   }
 }
