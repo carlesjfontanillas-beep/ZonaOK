@@ -4,6 +4,7 @@ const endpoint='https://zonaok-community.carles-j-fontanillas.workers.dev/v1/mat
 const labels={start:'▶ Inici',first:'① Primera part',break:'Ⅱ Descans',second:'② Segona part',end:'■ Final',
  goal:'⚽ Gol',foul:'✋ Falta',direct:'➜ Falta directa',penalty:'◎ Penal',blue:'🟦 Targeta blava',red:'🟥 Targeta vermella'};
 const phases=['start','first','break','second','end'];
+const automaticRe=/^HC:A:\d{8}:[a-f0-9]{32}$/;
 const keyRe=/^(HC|HE|WS):\d{2,9}:\d{3,12}$/;
 const uuid=/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
 const root='zonaok.community.editor.v1';
@@ -30,6 +31,7 @@ function keyFor(row,allowFinished=false){
   const kickoff=String(row.iso||'').slice(0,10)+' '+String(row.time||'').slice(0,5);
   const same=[...listings.values()].filter(item=>{
    const [fed,l,m]=item.id.split(':');
+   if(automaticRe.test(item.id))return false;
    return fed==='HC'&&(!/^\d+$/.test(league)||league===l)&&(!/^\d+$/.test(match)||match===m)&&
      kickoff===madrile.format(new Date(item.open))&&norm(row.home)===norm(item.home)&&norm(row.away)===norm(item.away);
   });
@@ -85,8 +87,14 @@ function rememberOfficial(row){
  if(latestOfficial.size>600)latestOfficial.delete(latestOfficial.keys().next().value);
 }
 function getShared(row){
- const key=keyFor(row),m=listings.get(key);
- return eligible(row)&&m&&Date.now()<m.close&&norm(row.home)===norm(m.home)&&norm(row.away)===norm(m.away)?m:null;
+ if(!eligible(row)||!localOpen(row))return null;
+ const n=Date.now(),sameTeams=m=>norm(row.home)===norm(m.home)&&norm(row.away)===norm(m.away);
+ const direct=listings.get(keyFor(row));
+ if(direct&&n<direct.close&&sameTeams(direct))return direct;
+ const kick=String(row.iso||'').slice(0,10)+' '+String(row.time||'').slice(0,5);
+ const matches=[...listings.values()].filter(m=>automaticRe.test(m.id)&&n>=m.open&&n<m.close&&
+   kick===madrile.format(new Date(m.open))&&norm(row.competition)===norm(m.competition)&&sameTeams(m));
+ return matches.length===1?matches[0]:null;
 }
 function acceptScore(id,feed){
  if(!listings.has(id)||feed?.source!=='community'||feed.matchId!==id||!Array.isArray(feed.events)||!Number.isInteger(feed.revision))return;
@@ -117,7 +125,7 @@ function fixtureIdentity(row){
  const [,leagueId,matchId]=key.split(':');return {key:leagueId+'|'+matchId,leagueId,matchId,url:''};
 }
 async function readPublic(row){
- const id=eligible(row)?keyFor(row,true):'';
+ const id=eligible(row)?getShared(row)?.id||keyFor(row,true):'';
  if(!id)return null;
  let feed;
  try{feed=await call(id);}catch(error){if(error.message==='404')return null;throw error;}
@@ -185,7 +193,7 @@ async function call(id,entry,editor){
 function discover(){
  if(inflight||document.hidden||Date.now()-loadedAt<30000)return inflight;
  inflight=call('').then(data=>{
-   listings=new Map((Array.isArray(data.matches)?data.matches:[]).filter(x=>keyRe.test(x.id)&&Number.isFinite(x.close)).map(x=>[x.id,x]));
+   listings=new Map((Array.isArray(data.matches)?data.matches:[]).filter(x=>(keyRe.test(x.id)||automaticRe.test(x.id))&&Number.isFinite(x.open)&&Number.isFinite(x.close)).map(x=>[x.id,x]));
   for(const id of scores.keys())if(!listings.has(id)){const prev=scores.get(id);scores.delete(id);scorePoll.delete(id);if(prev?.hasGoals)window.dispatchEvent(new CustomEvent('zonaok:community-score',{detail:{id}}));}
  }).catch(()=>{}).finally(()=>{loadedAt=Date.now();inflight=null;updateButtons();});
  return inflight;
