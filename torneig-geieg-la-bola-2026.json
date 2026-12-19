@@ -1,0 +1,730 @@
+{
+  "name": "GEiEG · La Bola 2026",
+  "location": "GEiEG · Pistes Lluís Bachs i Torho",
+  "categories": [
+    {
+      "id": "prebenjami",
+      "label": "Prebenjamí",
+      "groups": {
+        "A": [
+          "GEiEG",
+          "CP Malgrat",
+          "CP Calafell"
+        ],
+        "B": [
+          "CH Olot",
+          "Arenys de Munt",
+          "CH Mataró"
+        ]
+      },
+      "fixtures": [
+        {
+          "id": "a1",
+          "phase": "Grup A",
+          "date": "2026-08-29",
+          "time": "09:00",
+          "venue": "Pista Lluís Bachs",
+          "home": "GEiEG",
+          "away": "CP Malgrat",
+          "homeScore": null,
+          "awayScore": null
+        },
+        {
+          "id": "b1",
+          "phase": "Grup B",
+          "date": "2026-08-29",
+          "time": "09:00",
+          "venue": "Pista Torho",
+          "home": "CH Olot",
+          "away": "Arenys de Munt",
+          "homeScore": null,
+          "awayScore": null
+        },
+        {
+          "id": "a2",
+          "phase": "Grup A",
+          "date": "2026-08-29",
+          "time": "10:55",
+          "venue": "Pista Lluís Bachs",
+          "home": "GEiEG",
+          "away": "CP Calafell",
+          "homeScore": null,
+          "awayScore": null
+        },
+        {
+          "id": "b2",
+          "phase": "Grup B",
+          "date": "2026-08-29",
+          "time": "10:55",
+          "venue": "Pista Torho",
+          "home": "CH Olot",
+          "away": "CH Mataró",
+          "homeScore": null,
+          "awayScore": null
+        },
+        {
+          "id": "a3",
+          "phase": "Grup A",
+          "date": "2026-08-29",
+          "time": "12:50",
+          "venue": "Pista Lluís Bachs",
+          "home": "CP Malgrat",
+          "away": "CP Calafell",
+          "homeScore": null,
+          "awayScore": null
+        },
+        {
+          "id": "b3",
+          "phase": "Grup B",
+          "date": "2026-08-29",
+          "time": "12:50",
+          "venue": "Pista Torho",
+          "home": "Arenys de Munt",
+          "away": "CH Mataró",
+          "homeScore": null,
+          "awayScore": null
+        },
+        {
+          "id": "pos-1",
+          "phase": "3r i 4t lloc",
+          "date": "2026-08-29",
+          "time": "15:30",
+          "venue": "Pista Lluís Bachs",
+          "home": "",
+          "away": "",
+          "homeScore": null,
+          "awayScore": null
+        },
+        {
+          "id": "pos-2",
+          "phase": "5è i 6è lloc",
+          "date": "2026-08-29",
+          "time": "15:30",
+          "venue": "Pista Torho",
+          "home": "",
+          "away": "",
+          "homeScore": null,
+          "awayScore": null
+        },
+        {
+          "id": "pos-3",
+          "phase": "Final",
+          "date": "2026-08-29",
+          "time": "16:45",
+          "venue": "Pista Lluís Bachs",
+          "home": "",
+          "away": "",
+          "homeScore": null,
+          "awayScore": null
+        }
+      ]
+    },
+    {
+      "id": "alevi",
+      "label": "Aleví",
+      "groups": {
+        "A": [
+          "GEiEG A",
+          "CH Olot",
+          "CH Mataró"
+        ],
+        "B": [
+          "GEiEG B",
+          "PHC Sant Cugat",
+          "Barça"
+        ]
+      },
+      "fixtures": [
+        {
+          "id": "a1",
+          "phase": "Grup A",
+          "date": "2026-08-29",
+          "time": "09:35",
+          "venue": "Pista Lluís Bachs",
+          "home": "GEiEG A",
+          "away": "CH Olot",
+          "homeScore": null,
+          "awayScore": null
+        },
+        {
+          "id": "b1",
+          "phase": "Grup B",
+          "date": "2026-08-29",
+          "time": "09:35",
+          "venue": "Pista Torho",
+          "home": "GEiEG B",
+          "away": "PHC Sant Cugat",
+          "homeScore": null,
+          "awayScore": null
+        },
+        {
+          "id": "a2",
+          "phase": "Grup A",
+          "date": "2026-08-29",
+          "time": "11:30",
+          "venue": "Pista Lluís Bachs",
+          "home": "GEiEG A",
+          "away": "CH Mataró",
+          "homeScore": null,
+          "awayScore": null
+        },
+        {
+          "id": "b2",
+          "phase": "Grup B",
+          "date": "2026-08-29",
+          "time": "11:30",
+          "venue": "Pista Torho",
+          "home": "GEiEG B",
+          "away": "Barça",
+          "homeScore": null,
+          "awayScore": null
+        },
+        {
+          "id": "a3",
+          "phase": "Grup A",
+          "date": "2026-08-29",
+          "time": "13:25",
+          "venue": "Pista Lluís Bachs",
+          "home": "CH Olot",
+          "away": "CH Mataró",
+          "homeScore": null,
+          "awayScore": null
+        },
+        {
+          "id": "b3",
+          "phase": "Grup B",
+          "date": "2026-08-29",
+          "time": "13:25",
+          "venue": "Pista Torho",
+          "home": "PHC Sant Cugat",
+          "away": "Barça",
+          "homeScore": null,
+          "awayScore": null
+        },
+        {
+          "id": "pos-1",
+          "phase": "3r i 4t lloc",
+          "date": "2026-08-29",
+          "time": "16:05",
+          "venue": "Pista Lluís Bachs",
+          "home": "",
+          "away": "",
+          "homeScore": null,
+          "awayScore": null
+        },
+        {
+          "id": "pos-2",
+          "phase": "5è i 6è lloc",
+          "date": "2026-08-29",
+          "time": "16:05",
+          "venue": "Pista Torho",
+          "home": "",
+          "away": "",
+          "homeScore": null,
+          "awayScore": null
+        },
+        {
+          "id": "pos-3",
+          "phase": "Final",
+          "date": "2026-08-29",
+          "time": "17:30",
+          "venue": "Pista Lluís Bachs",
+          "home": "",
+          "away": "",
+          "homeScore": null,
+          "awayScore": null
+        }
+      ]
+    },
+    {
+      "id": "juvenil",
+      "label": "Juvenil",
+      "groups": {
+        "A": [
+          "GEiEG A",
+          "CH Mataró",
+          "Reus Deportiu"
+        ],
+        "B": [
+          "GEiEG B",
+          "Barça",
+          "CP Riudebitlles"
+        ]
+      },
+      "fixtures": [
+        {
+          "id": "a1",
+          "phase": "Grup A",
+          "date": "2026-08-29",
+          "time": "10:15",
+          "venue": "Pista Lluís Bachs",
+          "home": "GEiEG A",
+          "away": "CH Mataró",
+          "homeScore": null,
+          "awayScore": null
+        },
+        {
+          "id": "b1",
+          "phase": "Grup B",
+          "date": "2026-08-29",
+          "time": "10:15",
+          "venue": "Pista Torho",
+          "home": "GEiEG B",
+          "away": "Barça",
+          "homeScore": null,
+          "awayScore": null
+        },
+        {
+          "id": "a2",
+          "phase": "Grup A",
+          "date": "2026-08-29",
+          "time": "12:10",
+          "venue": "Pista Lluís Bachs",
+          "home": "GEiEG A",
+          "away": "Reus Deportiu",
+          "homeScore": null,
+          "awayScore": null
+        },
+        {
+          "id": "b2",
+          "phase": "Grup B",
+          "date": "2026-08-29",
+          "time": "12:10",
+          "venue": "Pista Torho",
+          "home": "GEiEG B",
+          "away": "CP Riudebitlles",
+          "homeScore": null,
+          "awayScore": null
+        },
+        {
+          "id": "a3",
+          "phase": "Grup A",
+          "date": "2026-08-29",
+          "time": "14:05",
+          "venue": "Pista Lluís Bachs",
+          "home": "CH Mataró",
+          "away": "Reus Deportiu",
+          "homeScore": null,
+          "awayScore": null
+        },
+        {
+          "id": "b3",
+          "phase": "Grup B",
+          "date": "2026-08-29",
+          "time": "14:05",
+          "venue": "Pista Torho",
+          "home": "Barça",
+          "away": "CP Riudebitlles",
+          "homeScore": null,
+          "awayScore": null
+        },
+        {
+          "id": "pos-2",
+          "phase": "5è i 6è lloc",
+          "date": "2026-08-29",
+          "time": "16:45",
+          "venue": "Pista Torho",
+          "home": "",
+          "away": "",
+          "homeScore": null,
+          "awayScore": null
+        },
+        {
+          "id": "pos-1",
+          "phase": "3r i 4t lloc",
+          "date": "2026-08-29",
+          "time": "17:30",
+          "venue": "Pista Torho",
+          "home": "",
+          "away": "",
+          "homeScore": null,
+          "awayScore": null
+        },
+        {
+          "id": "pos-3",
+          "phase": "Final",
+          "date": "2026-08-29",
+          "time": "18:20",
+          "venue": "Pista Lluís Bachs",
+          "home": "",
+          "away": "",
+          "homeScore": null,
+          "awayScore": null
+        }
+      ]
+    },
+    {
+      "id": "escoleta",
+      "label": "Escoleta",
+      "groups": {
+        "A": [],
+        "B": []
+      },
+      "fixtures": [
+        {
+          "id": "pos-1",
+          "phase": "Grup únic",
+          "date": "2026-08-29",
+          "time": "15:00",
+          "venue": "Pista Lluís Bachs",
+          "home": "",
+          "away": "",
+          "homeScore": null,
+          "awayScore": null
+        }
+      ]
+    },
+    {
+      "id": "benjami",
+      "label": "Benjamí",
+      "groups": {
+        "A": [
+          "GEiEG",
+          "SHUM",
+          "CP Malgrat"
+        ],
+        "B": [
+          "CH Olot",
+          "CH Mataró",
+          "PHC Sant Cugat"
+        ]
+      },
+      "fixtures": [
+        {
+          "id": "a1",
+          "phase": "Grup A",
+          "date": "2026-08-30",
+          "time": "09:00",
+          "venue": "Pista Lluís Bachs",
+          "home": "GEiEG",
+          "away": "SHUM",
+          "homeScore": null,
+          "awayScore": null
+        },
+        {
+          "id": "b1",
+          "phase": "Grup B",
+          "date": "2026-08-30",
+          "time": "09:00",
+          "venue": "Pista Torho",
+          "home": "CH Olot",
+          "away": "CH Mataró",
+          "homeScore": null,
+          "awayScore": null
+        },
+        {
+          "id": "a2",
+          "phase": "Grup A",
+          "date": "2026-08-30",
+          "time": "11:10",
+          "venue": "Pista Lluís Bachs",
+          "home": "GEiEG",
+          "away": "CP Malgrat",
+          "homeScore": null,
+          "awayScore": null
+        },
+        {
+          "id": "b2",
+          "phase": "Grup B",
+          "date": "2026-08-30",
+          "time": "11:10",
+          "venue": "Pista Torho",
+          "home": "CH Olot",
+          "away": "PHC Sant Cugat",
+          "homeScore": null,
+          "awayScore": null
+        },
+        {
+          "id": "a3",
+          "phase": "Grup A",
+          "date": "2026-08-30",
+          "time": "13:20",
+          "venue": "Pista Lluís Bachs",
+          "home": "SHUM",
+          "away": "CP Malgrat",
+          "homeScore": null,
+          "awayScore": null
+        },
+        {
+          "id": "b3",
+          "phase": "Grup B",
+          "date": "2026-08-30",
+          "time": "13:20",
+          "venue": "Pista Torho",
+          "home": "CH Mataró",
+          "away": "PHC Sant Cugat",
+          "homeScore": null,
+          "awayScore": null
+        },
+        {
+          "id": "pos-1",
+          "phase": "3r i 4t lloc",
+          "date": "2026-08-30",
+          "time": "15:30",
+          "venue": "Pista Lluís Bachs",
+          "home": "",
+          "away": "",
+          "homeScore": null,
+          "awayScore": null
+        },
+        {
+          "id": "pos-2",
+          "phase": "5è i 6è lloc",
+          "date": "2026-08-30",
+          "time": "15:30",
+          "venue": "Pista Torho",
+          "home": "",
+          "away": "",
+          "homeScore": null,
+          "awayScore": null
+        },
+        {
+          "id": "pos-3",
+          "phase": "Final",
+          "date": "2026-08-30",
+          "time": "16:50",
+          "venue": "Pista Lluís Bachs",
+          "home": "",
+          "away": "",
+          "homeScore": null,
+          "awayScore": null
+        }
+      ]
+    },
+    {
+      "id": "infantil",
+      "label": "Infantil",
+      "groups": {
+        "A": [
+          "GEiEG",
+          "PHC Sant Cugat",
+          "CP Riudebitlles"
+        ],
+        "B": [
+          "CH Olot",
+          "Barça",
+          "CH Mataró"
+        ]
+      },
+      "fixtures": [
+        {
+          "id": "a1",
+          "phase": "Grup A",
+          "date": "2026-08-30",
+          "time": "09:40",
+          "venue": "Pista Lluís Bachs",
+          "home": "GEiEG",
+          "away": "PHC Sant Cugat",
+          "homeScore": null,
+          "awayScore": null
+        },
+        {
+          "id": "b1",
+          "phase": "Grup B",
+          "date": "2026-08-30",
+          "time": "09:40",
+          "venue": "Pista Torho",
+          "home": "CH Olot",
+          "away": "Barça",
+          "homeScore": null,
+          "awayScore": null
+        },
+        {
+          "id": "a2",
+          "phase": "Grup A",
+          "date": "2026-08-30",
+          "time": "11:50",
+          "venue": "Pista Lluís Bachs",
+          "home": "GEiEG",
+          "away": "CP Riudebitlles",
+          "homeScore": null,
+          "awayScore": null
+        },
+        {
+          "id": "b2",
+          "phase": "Grup B",
+          "date": "2026-08-30",
+          "time": "11:50",
+          "venue": "Pista Torho",
+          "home": "CH Olot",
+          "away": "CH Mataró",
+          "homeScore": null,
+          "awayScore": null
+        },
+        {
+          "id": "a3",
+          "phase": "Grup A",
+          "date": "2026-08-30",
+          "time": "14:00",
+          "venue": "Pista Lluís Bachs",
+          "home": "PHC Sant Cugat",
+          "away": "CP Riudebitlles",
+          "homeScore": null,
+          "awayScore": null
+        },
+        {
+          "id": "b3",
+          "phase": "Grup B",
+          "date": "2026-08-30",
+          "time": "14:00",
+          "venue": "Pista Torho",
+          "home": "Barça",
+          "away": "CH Mataró",
+          "homeScore": null,
+          "awayScore": null
+        },
+        {
+          "id": "pos-1",
+          "phase": "3r i 4t lloc",
+          "date": "2026-08-30",
+          "time": "16:10",
+          "venue": "Pista Lluís Bachs",
+          "home": "",
+          "away": "",
+          "homeScore": null,
+          "awayScore": null
+        },
+        {
+          "id": "pos-2",
+          "phase": "5è i 6è lloc",
+          "date": "2026-08-30",
+          "time": "16:10",
+          "venue": "Pista Torho",
+          "home": "",
+          "away": "",
+          "homeScore": null,
+          "awayScore": null
+        },
+        {
+          "id": "pos-3",
+          "phase": "Final",
+          "date": "2026-08-30",
+          "time": "17:40",
+          "venue": "Pista Lluís Bachs",
+          "home": "",
+          "away": "",
+          "homeScore": null,
+          "awayScore": null
+        }
+      ]
+    },
+    {
+      "id": "junior",
+      "label": "Júnior",
+      "groups": {
+        "A": [
+          "GEiEG",
+          "Patí Vic",
+          "CE Noia Freixenet"
+        ],
+        "B": [
+          "CH Palafrugell",
+          "CH Mataró",
+          "CP Vilanova"
+        ]
+      },
+      "fixtures": [
+        {
+          "id": "a1",
+          "phase": "Grup A",
+          "date": "2026-08-30",
+          "time": "10:20",
+          "venue": "Pista Lluís Bachs",
+          "home": "GEiEG",
+          "away": "Patí Vic",
+          "homeScore": null,
+          "awayScore": null
+        },
+        {
+          "id": "b1",
+          "phase": "Grup B",
+          "date": "2026-08-30",
+          "time": "10:20",
+          "venue": "Pista Torho",
+          "home": "CH Palafrugell",
+          "away": "CH Mataró",
+          "homeScore": null,
+          "awayScore": null
+        },
+        {
+          "id": "a2",
+          "phase": "Grup A",
+          "date": "2026-08-30",
+          "time": "12:30",
+          "venue": "Pista Lluís Bachs",
+          "home": "GEiEG",
+          "away": "CE Noia Freixenet",
+          "homeScore": null,
+          "awayScore": null
+        },
+        {
+          "id": "b2",
+          "phase": "Grup B",
+          "date": "2026-08-30",
+          "time": "12:30",
+          "venue": "Pista Torho",
+          "home": "CH Palafrugell",
+          "away": "CP Vilanova",
+          "homeScore": null,
+          "awayScore": null
+        },
+        {
+          "id": "a3",
+          "phase": "Grup A",
+          "date": "2026-08-30",
+          "time": "14:40",
+          "venue": "Pista Lluís Bachs",
+          "home": "Patí Vic",
+          "away": "CE Noia Freixenet",
+          "homeScore": null,
+          "awayScore": null
+        },
+        {
+          "id": "b3",
+          "phase": "Grup B",
+          "date": "2026-08-30",
+          "time": "14:40",
+          "venue": "Pista Torho",
+          "home": "CH Mataró",
+          "away": "CP Vilanova",
+          "homeScore": null,
+          "awayScore": null
+        },
+        {
+          "id": "pos-2",
+          "phase": "5è i 6è lloc",
+          "date": "2026-08-30",
+          "time": "16:50",
+          "venue": "Pista Torho",
+          "home": "",
+          "away": "",
+          "homeScore": null,
+          "awayScore": null
+        },
+        {
+          "id": "pos-1",
+          "phase": "3r i 4t lloc",
+          "date": "2026-08-30",
+          "time": "17:40",
+          "venue": "Pista Torho",
+          "home": "",
+          "away": "",
+          "homeScore": null,
+          "awayScore": null
+        },
+        {
+          "id": "pos-3",
+          "phase": "Final",
+          "date": "2026-08-30",
+          "time": "18:30",
+          "venue": "Pista Lluís Bachs",
+          "home": "",
+          "away": "",
+          "homeScore": null,
+          "awayScore": null
+        }
+      ]
+    }
+  ],
+  "id": "geieg-la-bola-2026"
+}

@@ -102,6 +102,10 @@ if(typeof document!=='undefined')(()=>{
  let base=null, feed=new Map(), draft=null, editingRev=null, publicRecord=null;
  const registry='https://zonaok-trainings.carles-j-fontanillas.workers.dev/v1/tournaments';
  const selected=new URL(location.href).searchParams.get('torneig');
+ const archiveId='geieg-la-bola-2026',archiveDraftId='copia-'+archiveId;
+ const archiveName='GEiEG · La Bola 2026';
+ let archiveRecord=null;
+
  const publisherToken=()=>{try{return localStorage.getItem('zonaok.training.publisher.v1')||''}catch{return ''}};
  const catList=['Iniciació','Prebenjamí','Benjamí','Aleví','Infantil','Juvenil','Júnior','MiniFem','FEM 11','FEM 13','FEM 15','FEM 17','FEM 19','Sènior','Veterans'];
  let directories=null,agendaTeams=null;
@@ -142,9 +146,12 @@ if(typeof document!=='undefined')(()=>{
      visit.append(elt('small','Visitant'),elt('strong',f.away||label(f.awayRef),f.winner&&same(f.winner,f.away)?'zok-t-winner':null));
      duel.append(local,elt('span',f.result?f.result.homeScore+'–'+f.result.awayScore:'vs','zok-t-duel-score'),visit);
      if(/^final$/i.test(f.phase||''))row.classList.add('zok-t-final');
-     row.append(dt,duel);
+     row.append(dt);if(f.homeRef||f.awayRef||f.home||f.away||f.phase!=='Grup únic')row.append(duel);
      if(f.result&&f.winner&&f.result.homeScore===f.result.awayScore)row.append(elt('small','Desempat: '+f.winner));
-     else if(!f.home||!f.away)row.append(elt('small','Pendent de la classificació o del desempat'));
+     else if(!f.home||!f.away){
+      if(f.homeRef||f.awayRef)row.append(elt('small','Pendent de la classificació o del desempat'));
+      else if(f.phase!=='Grup únic')row.append(elt('small','El programa no indica els equips.'));
+     }
      stage.append(row);
     }
     grid.append(stage);
@@ -163,17 +170,22 @@ if(typeof document!=='undefined')(()=>{
   if(!r.ok)throw Error('El servei no ha confirmat la publicació. El formulari continua obert.');
   return await r.json();
  }
+ function showPublicLinks(rows=[]){
+  const links=$('public-list');links.replaceChildren();
+  if(selected){const horta=elt('a','VI Torneig de Nadal UE Horta');horta.href='torneigs.html';links.append(horta);}
+  if(selected!==archiveId){const a=elt('a',archiveName);a.href=publicUrl(archiveId);links.append(a);}
+  for(const t of rows){if(t.id===selected||t.id===archiveId)continue;const a=elt('a',t.name);a.href=publicUrl(t.id);links.append(a);}
+  links.hidden=!links.childElementCount;
+ }
  async function loadRegistry(){
+  showPublicLinks();
   try{
    const p=await pull(registry);
    if(p.schema!=='zonaok-torneigs-v1')throw Error('Format inesperat');
    publicReady=true;form.querySelector('button[type=submit]').disabled=false;
    if(status.textContent===unavailable)status.textContent='';
-   const links=$('public-list');links.replaceChildren();
-   if(selected){const horta=elt('a','VI Torneig de Nadal UE Horta');horta.href='torneigs.html';links.append(horta);}
-   for(const t of p.rows||[]){if(t.id===selected)continue;const a=elt('a',t.name);a.href=publicUrl(t.id);links.append(a)}
-   links.hidden=!links.childElementCount;
-  }catch{publicReady=false;form.querySelector('button[type=submit]').disabled=true;if(!$('setup').hidden){if(!status.textContent||status.textContent===unavailable)status.textContent=unavailable;}else if(selected&&!publicRecord){status.textContent='Ara no s’ha pogut llegir el registre públic de torneigs.';}}
+   showPublicLinks(p.rows||[]);
+  }catch{publicReady=false;form.querySelector('button[type=submit]').disabled=true;if(!$('setup').hidden){if(!status.textContent||status.textContent===unavailable)status.textContent=unavailable;}else if(selected&&selected!==archiveId&&!publicRecord){status.textContent='Ara no s’ha pogut llegir el registre públic de torneigs.';}}
  }
  const includes=(label,q)=>canon(q).split(' ').filter(Boolean).every(w=>canon(label).includes(w));
  function venueSearch(){
@@ -287,6 +299,16 @@ if(typeof document!=='undefined')(()=>{
   picker.append(l,input,options);outer.append(chips,picker,add);panel.append(outer);container.append(panel);renderChips();
  }
  async function publicView(){
+  if(selected===archiveId){
+   try{
+    archiveRecord??=await pull('torneig-geieg-la-bola-2026.json');
+    if(archiveRecord.id!==archiveId||!Array.isArray(archiveRecord.categories))throw Error('Programa no vàlid');
+    $('title').textContent=archiveRecord.name;$('venue').textContent=archiveRecord.location+' · 29 i 30 d’agost de 2026';
+    $('public-rules').hidden=true;$('official').hidden=true;$('edit-public').hidden=true;$('edit-archive').hidden=false;
+    draw($('bracket'),archiveRecord.categories,new Map());
+   }catch{$('title').textContent=archiveName;$('public-rules').hidden=true;$('official').hidden=true;$('bracket').replaceChildren(elt('p','Ara no s’ha pogut carregar el programa públic.'));}
+   return;
+  }
   if(selected){
    try{
     const p=await pull(registry+'?id='+encodeURIComponent(selected));
@@ -474,7 +496,7 @@ if(typeof document!=='undefined')(()=>{
   const target=fixture===true?box?.querySelector('.zok-t-edit-knockout'):fixture?[...hits||[]].find(el=>el.dataset.fixtureId===fixture):hits?.[hits.length-1];
   target?.scrollIntoView({block:'start'});
  }
- function open(d,rev=null){ed.replaceChildren();$('preview').replaceChildren();draft=d;form.querySelector('button[type=submit]').disabled=!publicReady;status.textContent=publicReady?'':unavailable;editingRev=rev;$('browse').hidden=true;$('manage').hidden=true;$('setup').hidden=false;$('name').value=d.name||'';$('venue-edit').value=d.location||'';renderEdit();$('name').focus()}
+ function open(d,rev=null){form.querySelector('button[type=submit]').hidden=d.id===archiveDraftId;ed.replaceChildren();$('preview').replaceChildren();draft=d;form.querySelector('button[type=submit]').disabled=!publicReady;status.textContent=d.id===archiveDraftId?'Estàs editant una còpia en aquest dispositiu. Els canvis no modifiquen el programa públic.':publicReady?'':unavailable;editingRev=rev;$('browse').hidden=true;$('manage').hidden=true;$('setup').hidden=false;$('name').value=d.name||'';$('venue-edit').value=d.location||'';renderEdit();$('name').focus()}
  $('new').onclick=()=>open({id:id(),name:'',location:'',categories:[]});
  $('import-draft').onclick=()=>$('draft-file').click();
  $('draft-file').onchange=async e=>{
@@ -517,6 +539,20 @@ if(typeof document!=='undefined')(()=>{
  };
  $('close').onclick=()=>{$('browse').hidden=false;$('manage').hidden=false;$('setup').hidden=true;status.textContent='';showDrafts()};
  $('edit-public').onclick=()=>{if(publicRecord)open(structuredClone(publicRecord.tournament),publicRecord.revision)};
+ $('edit-archive').onclick=async()=>{
+  if(!archiveRecord)return;
+  await readDrafts();
+  const copy=loadedDrafts.get(archiveDraftId)?.draft??{...archiveRecord,id:archiveDraftId};
+  open(structuredClone(copy));form.querySelector('button[type=submit]').hidden=true;
+  status.textContent='Estàs editant una còpia en aquest dispositiu. Els canvis no modifiquen el programa públic.';
+ };
+ $('export-draft').onclick=()=>{
+  if(!draft)return;
+  const tournament={...draft,name:$('name').value.trim(),location:$('venue-edit').value.trim()};
+  const a=elt('a'),url=URL.createObjectURL(new Blob([JSON.stringify({schema:'zonaok-torneig-esborrany-v1',tournament},null,2)],{type:'application/json'}));
+  a.href=url;a.download='ZonaOK-torneig-esborrany.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+ };
+
  venueSearch();
  form.onsubmit=async e=>{
   e.preventDefault();const button=form.querySelector('button[type=submit]');if(button.disabled)return;button.disabled=true;draft.name=$('name').value.trim();draft.location=$('venue-edit').value.trim();
