@@ -1,6 +1,6 @@
 {
   "source": "RFEP",
-  "capturedAt": "2026-12-19T20:34:31.910Z",
+  "capturedAt": "2026-12-19T20:39:35.827Z",
   "rows": [
     {
       "leagueId": "3569",
@@ -30823,6 +30823,1016 @@
           "eventId": "c4447d6206a1625aa21ad567870cdc7499cdc61d0b3d080716e46c10120504c5"
         }
       ]
+    },
+    {
+      "fixture": {
+        "iso": "2026-12-19",
+        "time": "20:00",
+        "home": "CLUB PATIN LAS ROZAS",
+        "away": "CLUB PATIN ALCALA HOCKEY",
+        "homeScore": null,
+        "awayScore": null,
+        "matchId": "34885",
+        "status": "",
+        "homeTeamId": "3693",
+        "awayTeamId": "3737",
+        "venue": "COLEGIO VIRGEN DE EUROPA",
+        "round": "13",
+        "officialDate": "2026-12-19",
+        "officialTime": "20:00",
+        "dateProvisional": false,
+        "timeProvisional": false,
+        "scheduleConfirmed": true,
+        "leagueId": "3571",
+        "competition": "OK LIGA PLATA FEMENINA",
+        "homeLogo": "/rfep/images/logos_clubes/rozascp.png",
+        "awayLogo": "/rfep/images/logos_clubes/136.png",
+        "scheduleIssue": null,
+        "internalId": "rfep:2026/2027:3571:419b88264f5cdd46552b655d1504bd38c3753c3e8299b30a84ecc08f6025f6f7"
+      },
+      "leagueId": "3571",
+      "matchId": "34885",
+      "validated": true,
+      "capturedAt": "2026-12-19T20:39:35.598Z",
+      "homeScore": 12,
+      "awayScore": 0,
+      "matchStatus": "FINAL",
+      "startConfirmed": true,
+      "halfTimeConfirmed": true,
+      "secondPartStarted": true,
+      "officialPeriod": 2,
+      "periodObservedAt": "2026-12-19T20:39:35.598Z",
+      "teamFouls": {
+        "home": 4,
+        "away": 10
+      },
+      "teamFoulsObservedAt": "2026-12-19T20:39:35.598Z",
+      "incidents": [
+        {
+          "event": "directFoul",
+          "period": "P2",
+          "matchClock": "01:59",
+          "team": "CLUB PATIN LAS ROZAS",
+          "player": "ESPINOSA BURKE, NOA",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA DIRECTA CLUB PATIN LAS ROZAS",
+          "details": [
+            "FALTA DIRECTA CLUB PATIN LAS ROZAS",
+            "ESPINOSA BURKE, NOA"
+          ],
+          "observedAt": "2026-12-19T20:39:35.598Z",
+          "playerId": "35847",
+          "eventId": "77e2617d534a8ea8e9b14200e3d1030d5352bdc056a106a2cd6ed7d27a7641ec"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "02:39",
+          "team": "CLUB PATIN ALCALA HOCKEY",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB PATIN ALCALA HOCKEY",
+          "details": [
+            "10",
+            "FALTA CLUB PATIN ALCALA HOCKEY"
+          ],
+          "observedAt": "2026-12-19T20:39:35.598Z",
+          "eventId": "d244c0dcce8c063ba9d3415fdd1f6a90e3e9696dc253c54c3ff474fa3eb5f1d2"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "03:45",
+          "team": "CLUB PATIN LAS ROZAS",
+          "player": "ALVAREZ SISTERNA, LUANA MAITE",
+          "score": "12-0",
+          "ordinal": 1,
+          "description": "GOL CLUB PATIN LAS ROZAS",
+          "details": [
+            "12-0",
+            "GOL CLUB PATIN LAS ROZAS",
+            "ALVAREZ SISTERNA, LUANA MAITE"
+          ],
+          "observedAt": "2026-12-19T20:39:35.598Z",
+          "playerId": "30091",
+          "eventId": "20bd7748c8aa5db9cae136e12ab547410fa2225926f9924dc3e0785b7ed45f5d"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "03:45",
+          "team": "CLUB PATIN ALCALA HOCKEY",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB PATIN ALCALA HOCKEY",
+          "details": [
+            "9",
+            "FALTA CLUB PATIN ALCALA HOCKEY"
+          ],
+          "observedAt": "2026-12-19T20:39:35.598Z",
+          "eventId": "e2035b7422dfc5e80cabde744ceb3ff58fe52e7b1bebf319d41438eb7afede0b"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "05:04",
+          "team": "CLUB PATIN LAS ROZAS",
+          "player": "MUNIAIN MEDINA, ALEJANDRA",
+          "score": "11-0",
+          "ordinal": 1,
+          "description": "GOL CLUB PATIN LAS ROZAS",
+          "details": [
+            "11-0",
+            "GOL CLUB PATIN LAS ROZAS",
+            "MUNIAIN MEDINA, ALEJANDRA"
+          ],
+          "observedAt": "2026-12-19T20:39:35.598Z",
+          "playerId": "24124",
+          "eventId": "a91136d48dff7e1e9e26f29683a51407dcce8e755938d74c6f6292f4ad70b0c1"
+        },
+        {
+          "event": "penalty",
+          "period": "P2",
+          "matchClock": "05:29",
+          "team": "CLUB PATIN ALCALA HOCKEY",
+          "player": "PEREZ SIMON, NEREA",
+          "score": "",
+          "ordinal": 1,
+          "description": "PENALTI A FAVOR DE CLUB PATIN ALCALA HOCKEY",
+          "details": [
+            "PENALTI A FAVOR DE CLUB PATIN ALCALA HOCKEY",
+            "PEREZ SIMON, NEREA"
+          ],
+          "observedAt": "2026-12-19T20:39:35.598Z",
+          "playerId": "16302",
+          "eventId": "1d4a0da0334f816ba35e48574544ebce9ba699c2ac09190a522999a083b841be"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "06:11",
+          "team": "CLUB PATIN ALCALA HOCKEY",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB PATIN ALCALA HOCKEY",
+          "details": [
+            "8",
+            "FALTA CLUB PATIN ALCALA HOCKEY"
+          ],
+          "observedAt": "2026-12-19T20:39:35.598Z",
+          "eventId": "af1996af8f6d8300f218454047c8931d4386ddf085685abca9398467a3592073"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "06:35",
+          "team": "CLUB PATIN LAS ROZAS",
+          "player": "HORCHE MORA, ANA",
+          "score": "10-0",
+          "ordinal": 1,
+          "description": "GOL CLUB PATIN LAS ROZAS",
+          "details": [
+            "10-0",
+            "GOL CLUB PATIN LAS ROZAS",
+            "HORCHE MORA, ANA"
+          ],
+          "observedAt": "2026-12-19T20:39:35.598Z",
+          "playerId": "7882",
+          "eventId": "3f2652e53ae9c718215ec433969a356a4ab978edfd49b96adf6ad5379b9367eb"
+        },
+        {
+          "event": "penalty",
+          "period": "P2",
+          "matchClock": "06:35",
+          "team": "CLUB PATIN LAS ROZAS",
+          "player": "HORCHE MORA, ANA",
+          "score": "",
+          "ordinal": 1,
+          "description": "PENALTI A FAVOR DE CLUB PATIN LAS ROZAS",
+          "details": [
+            "PENALTI A FAVOR DE CLUB PATIN LAS ROZAS",
+            "HORCHE MORA, ANA"
+          ],
+          "observedAt": "2026-12-19T20:39:35.598Z",
+          "playerId": "7882",
+          "eventId": "97e5f5458a1bbc51dae14012129f0e9734ac872d75915158d502b1c4259f02a9"
+        },
+        {
+          "event": "timeout",
+          "period": "P2",
+          "matchClock": "09:29",
+          "team": "CLUB PATIN LAS ROZAS",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TIEMPO MUERTO CLUB PATIN LAS ROZAS",
+          "details": [
+            "TIEMPO MUERTO CLUB PATIN LAS ROZAS"
+          ],
+          "observedAt": "2026-12-19T20:39:35.598Z",
+          "eventId": "9516a19637882701b08deacdbda262c8bbe8933ecbbdcd47b212a163e383ce05"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "11:28",
+          "team": "CLUB PATIN LAS ROZAS",
+          "player": "MONEDERO JUZGADO, CAROLINA",
+          "score": "9-0",
+          "ordinal": 1,
+          "description": "GOL CLUB PATIN LAS ROZAS",
+          "details": [
+            "9-0",
+            "GOL CLUB PATIN LAS ROZAS",
+            "MONEDERO JUZGADO, CAROLINA"
+          ],
+          "observedAt": "2026-12-19T20:39:35.598Z",
+          "playerId": "8092",
+          "eventId": "a8b2ec3ca407c8e3b33c961f54baf05d6ab98c82ff789403c23ee60d621ed7ce"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "12:35",
+          "team": "CLUB PATIN ALCALA HOCKEY",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB PATIN ALCALA HOCKEY",
+          "details": [
+            "7",
+            "FALTA CLUB PATIN ALCALA HOCKEY"
+          ],
+          "observedAt": "2026-12-19T20:39:35.598Z",
+          "eventId": "07cf6b0090101fbb01052b01d11876edfcc79391085cf0dde204315595943ba4"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "12:50",
+          "team": "CLUB PATIN ALCALA HOCKEY",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB PATIN ALCALA HOCKEY",
+          "details": [
+            "6",
+            "FALTA CLUB PATIN ALCALA HOCKEY"
+          ],
+          "observedAt": "2026-12-19T20:39:35.598Z",
+          "eventId": "de1f4adb55e643508ba6725455e7665ac7d595d000ee987e247d31e998a907f2"
+        },
+        {
+          "event": "timeout",
+          "period": "P2",
+          "matchClock": "13:47",
+          "team": "CLUB PATIN LAS ROZAS",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TIEMPO MUERTO CLUB PATIN LAS ROZAS",
+          "details": [
+            "TIEMPO MUERTO CLUB PATIN LAS ROZAS"
+          ],
+          "observedAt": "2026-12-19T20:39:35.598Z",
+          "eventId": "8fe0751c06087a345aaa93db3a8f237693f38fe744aec5550b16d266d4a50020"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "19:20",
+          "team": "CLUB PATIN ALCALA HOCKEY",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB PATIN ALCALA HOCKEY",
+          "details": [
+            "5",
+            "FALTA CLUB PATIN ALCALA HOCKEY"
+          ],
+          "observedAt": "2026-12-19T20:39:35.598Z",
+          "eventId": "d883583fba18ffd88b7c6cce9c59a6ed67787144740d469a08f1b30804ff0718"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "19:20",
+          "team": "CLUB PATIN ALCALA HOCKEY",
+          "player": "",
+          "score": "",
+          "ordinal": 2,
+          "description": "FALTA CLUB PATIN ALCALA HOCKEY",
+          "details": [
+            "4",
+            "FALTA CLUB PATIN ALCALA HOCKEY"
+          ],
+          "observedAt": "2026-12-19T20:39:35.598Z",
+          "eventId": "798dc1f77eb6f3e28d74928ea378b1ba068ce8a98c6daa2de3d28b9dbdabc39b"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "24:37",
+          "team": "CLUB PATIN LAS ROZAS",
+          "player": "VILLARO SANCHEZ, MONICA",
+          "score": "8-0",
+          "ordinal": 1,
+          "description": "GOL CLUB PATIN LAS ROZAS",
+          "details": [
+            "8-0",
+            "GOL CLUB PATIN LAS ROZAS",
+            "VILLARO SANCHEZ, MONICA"
+          ],
+          "observedAt": "2026-12-19T20:39:35.598Z",
+          "playerId": "17403",
+          "eventId": "af0fddb307c31149a8ba2ef2c28f12620da0178748dff9521b4b218284cc7c86"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "03:38",
+          "team": "CLUB PATIN ALCALA HOCKEY",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB PATIN ALCALA HOCKEY",
+          "details": [
+            "3",
+            "FALTA CLUB PATIN ALCALA HOCKEY"
+          ],
+          "observedAt": "2026-12-19T20:39:35.598Z",
+          "eventId": "af458109a5db647e2b83901fb81bd3aec3f6ba0dbe85e6a45a5588db544fdf3d"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "06:12",
+          "team": "CLUB PATIN LAS ROZAS",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB PATIN LAS ROZAS",
+          "details": [
+            "4",
+            "FALTA CLUB PATIN LAS ROZAS"
+          ],
+          "observedAt": "2026-12-19T20:39:35.598Z",
+          "eventId": "326bf2146b5bf36cb648624254fd792434d09f1627818178a60b741cb3c4ed25"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "09:46",
+          "team": "CLUB PATIN ALCALA HOCKEY",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TIEMPO MUERTO CLUB PATIN ALCALA HOCKEY",
+          "details": [
+            "TIEMPO MUERTO CLUB PATIN ALCALA HOCKEY"
+          ],
+          "observedAt": "2026-12-19T20:39:35.598Z",
+          "eventId": "beafa9dd3682f7aff0a1b9ecc856fc66b4e2bdb7e6612647c55ea2b9d4f2a789"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "09:46",
+          "team": "CLUB PATIN LAS ROZAS",
+          "player": "MUNIAIN MEDINA, ALEJANDRA",
+          "score": "7-0",
+          "ordinal": 1,
+          "description": "GOL CLUB PATIN LAS ROZAS",
+          "details": [
+            "7-0",
+            "GOL CLUB PATIN LAS ROZAS",
+            "MUNIAIN MEDINA, ALEJANDRA"
+          ],
+          "observedAt": "2026-12-19T20:39:35.598Z",
+          "playerId": "24124",
+          "eventId": "c8108a7eb1bbd396b0abec4759542b1e325cfbbefd6bbd38e4db8ebd39f30d2d"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "11:04",
+          "team": "CLUB PATIN LAS ROZAS",
+          "player": "HORCHE MORA, ANA",
+          "score": "6-0",
+          "ordinal": 1,
+          "description": "GOL CLUB PATIN LAS ROZAS",
+          "details": [
+            "6-0",
+            "GOL CLUB PATIN LAS ROZAS",
+            "HORCHE MORA, ANA"
+          ],
+          "observedAt": "2026-12-19T20:39:35.598Z",
+          "playerId": "7882",
+          "eventId": "e8334dfb833a94eb7a58313d7e7e359d60f4d3e3055741d1c8777876feed1a09"
+        },
+        {
+          "event": "penalty",
+          "period": "P1",
+          "matchClock": "12:12",
+          "team": "CLUB PATIN LAS ROZAS",
+          "player": "MUNIAIN MEDINA, ALEJANDRA",
+          "score": "",
+          "ordinal": 1,
+          "description": "PENALTI A FAVOR DE CLUB PATIN LAS ROZAS",
+          "details": [
+            "PENALTI A FAVOR DE CLUB PATIN LAS ROZAS",
+            "MUNIAIN MEDINA, ALEJANDRA"
+          ],
+          "observedAt": "2026-12-19T20:39:35.598Z",
+          "playerId": "24124",
+          "eventId": "d725a57c11f852db5a42ecea4755613f16274a8ca2e6c51d132eeaea15892384"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "13:13",
+          "team": "CLUB PATIN LAS ROZAS",
+          "player": "BALMORI MIRANDA, NAIARA",
+          "score": "5-0",
+          "ordinal": 1,
+          "description": "GOL CLUB PATIN LAS ROZAS",
+          "details": [
+            "5-0",
+            "GOL CLUB PATIN LAS ROZAS",
+            "BALMORI MIRANDA, NAIARA"
+          ],
+          "observedAt": "2026-12-19T20:39:35.598Z",
+          "playerId": "17853",
+          "eventId": "2826d810a62ab00b80c3ee70a1535cd5490aede7b32dd50e815d921f994f00c2"
+        },
+        {
+          "event": "penalty",
+          "period": "P1",
+          "matchClock": "13:19",
+          "team": "CLUB PATIN LAS ROZAS",
+          "player": "ALVAREZ SISTERNA, LUANA MAITE",
+          "score": "",
+          "ordinal": 1,
+          "description": "PENALTI A FAVOR DE CLUB PATIN LAS ROZAS",
+          "details": [
+            "PENALTI A FAVOR DE CLUB PATIN LAS ROZAS",
+            "ALVAREZ SISTERNA, LUANA MAITE"
+          ],
+          "observedAt": "2026-12-19T20:39:35.598Z",
+          "playerId": "30091",
+          "eventId": "a6da261360a925dce5613354f0cc3661ae3faced834a1d3476db74bc9156c84b"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "14:25",
+          "team": "CLUB PATIN ALCALA HOCKEY",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB PATIN ALCALA HOCKEY",
+          "details": [
+            "2",
+            "FALTA CLUB PATIN ALCALA HOCKEY"
+          ],
+          "observedAt": "2026-12-19T20:39:35.598Z",
+          "eventId": "a079a39b000c3709feee7e0b7fef42fc73e5105d484e38fe1f7c4c8b4d18f7f9"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "14:29",
+          "team": "CLUB PATIN LAS ROZAS",
+          "player": "VILLARO SANCHEZ, MONICA",
+          "score": "4-0",
+          "ordinal": 1,
+          "description": "GOL CLUB PATIN LAS ROZAS",
+          "details": [
+            "4-0",
+            "GOL CLUB PATIN LAS ROZAS",
+            "VILLARO SANCHEZ, MONICA"
+          ],
+          "observedAt": "2026-12-19T20:39:35.598Z",
+          "playerId": "17403",
+          "eventId": "c4b9f435d108f33b97fb71e9d4bf9c25b012ea171b2406180df0fd13e4582263"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "14:42",
+          "team": "CLUB PATIN LAS ROZAS",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB PATIN LAS ROZAS",
+          "details": [
+            "3",
+            "FALTA CLUB PATIN LAS ROZAS"
+          ],
+          "observedAt": "2026-12-19T20:39:35.598Z",
+          "eventId": "d3aebf4abbf89e747193b3696c48ad0d32fb056f022b4c572b31d82ee4d42998"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "15:17",
+          "team": "CLUB PATIN LAS ROZAS",
+          "player": "ALVAREZ SISTERNA, LUANA MAITE",
+          "score": "3-0",
+          "ordinal": 1,
+          "description": "GOL CLUB PATIN LAS ROZAS",
+          "details": [
+            "3-0",
+            "GOL CLUB PATIN LAS ROZAS",
+            "ALVAREZ SISTERNA, LUANA MAITE"
+          ],
+          "observedAt": "2026-12-19T20:39:35.598Z",
+          "playerId": "30091",
+          "eventId": "934fd8b28d832591b9d5ee847e9596d6fcdf717277bbeca30e786fd306a96504"
+        },
+        {
+          "event": "penalty",
+          "period": "P1",
+          "matchClock": "15:17",
+          "team": "CLUB PATIN LAS ROZAS",
+          "player": "ALVAREZ SISTERNA, LUANA MAITE",
+          "score": "",
+          "ordinal": 1,
+          "description": "PENALTI A FAVOR DE CLUB PATIN LAS ROZAS",
+          "details": [
+            "PENALTI A FAVOR DE CLUB PATIN LAS ROZAS",
+            "ALVAREZ SISTERNA, LUANA MAITE"
+          ],
+          "observedAt": "2026-12-19T20:39:35.598Z",
+          "playerId": "30091",
+          "eventId": "e074734501dc0c49703f3ff3476044edbc9a7cb312c0f0723f379647f132865d"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "18:03",
+          "team": "CLUB PATIN LAS ROZAS",
+          "player": "BALMORI MIRANDA, NAIARA",
+          "score": "2-0",
+          "ordinal": 1,
+          "description": "GOL CLUB PATIN LAS ROZAS",
+          "details": [
+            "2-0",
+            "GOL CLUB PATIN LAS ROZAS",
+            "BALMORI MIRANDA, NAIARA"
+          ],
+          "observedAt": "2026-12-19T20:39:35.598Z",
+          "playerId": "17853",
+          "eventId": "863a759d95b287aa7ddf60ae73bc8091493aa6b19e55cc2b22f297365bca0829"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "18:14",
+          "team": "CLUB PATIN LAS ROZAS",
+          "player": "HORCHE MORA, ANA",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB PATIN LAS ROZAS",
+          "details": [
+            "2",
+            "FALTA CLUB PATIN LAS ROZAS",
+            "HORCHE MORA, ANA"
+          ],
+          "observedAt": "2026-12-19T20:39:35.598Z",
+          "playerId": "7882",
+          "eventId": "54ddc093ac465a0455c3f0434d35b9154a83f65093679f5de2c49e695a0e870d"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "18:35",
+          "team": "CLUB PATIN LAS ROZAS",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TIEMPO MUERTO CLUB PATIN LAS ROZAS",
+          "details": [
+            "TIEMPO MUERTO CLUB PATIN LAS ROZAS"
+          ],
+          "observedAt": "2026-12-19T20:39:35.598Z",
+          "eventId": "10d8135bcdc695d1a92873b2c2040cda2481cb48daf4cf3d75815f6a9ff8b418"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "18:35",
+          "team": "CLUB PATIN LAS ROZAS",
+          "player": "ALVAREZ SISTERNA, LUANA MAITE",
+          "score": "1-0",
+          "ordinal": 1,
+          "description": "GOL CLUB PATIN LAS ROZAS",
+          "details": [
+            "1-0",
+            "GOL CLUB PATIN LAS ROZAS",
+            "ALVAREZ SISTERNA, LUANA MAITE"
+          ],
+          "observedAt": "2026-12-19T20:39:35.598Z",
+          "playerId": "30091",
+          "eventId": "0dee4896126b1c643b5a6dd5cea6db4cb94adc01ad4baffea4ebba6823ce5afb"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "22:12",
+          "team": "CLUB PATIN ALCALA HOCKEY",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB PATIN ALCALA HOCKEY",
+          "details": [
+            "1",
+            "FALTA CLUB PATIN ALCALA HOCKEY"
+          ],
+          "observedAt": "2026-12-19T20:39:35.598Z",
+          "eventId": "ace1cfbbc84a9bb38db52ae07da51a2757c77633638162e30fdfbebf780fd32b"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "22:58",
+          "team": "CLUB PATIN LAS ROZAS",
+          "player": "MUNIAIN MEDINA, ALEJANDRA",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB PATIN LAS ROZAS",
+          "details": [
+            "1",
+            "FALTA CLUB PATIN LAS ROZAS",
+            "MUNIAIN MEDINA, ALEJANDRA"
+          ],
+          "observedAt": "2026-12-19T20:39:35.598Z",
+          "playerId": "24124",
+          "eventId": "16edee33787366e7915ebc70b655c92d06f293c61f0709aa05c6729bf25ecf23"
+        }
+      ],
+      "finalDetectedAt": "2026-12-19T20:30:31.760Z"
+    },
+    {
+      "fixture": {
+        "iso": "2026-12-19",
+        "time": "20:00",
+        "home": "TRES CANTOS CASTAÑO ASOCIADOS",
+        "away": "TELETOUR OVIEDO ROLLER HC",
+        "homeScore": null,
+        "awayScore": null,
+        "matchId": "34889",
+        "status": "",
+        "homeTeamId": "3752",
+        "awayTeamId": "3677",
+        "venue": "CENTRO DEPORTIVO LAURA OTER",
+        "round": "13",
+        "officialDate": "2026-12-19",
+        "officialTime": "20:00",
+        "dateProvisional": false,
+        "timeProvisional": false,
+        "scheduleConfirmed": true,
+        "leagueId": "3571",
+        "competition": "OK LIGA PLATA FEMENINA",
+        "homeLogo": "/rfep/images/logos_clubes/746.png",
+        "awayLogo": "/rfep/images/logos_clubes/oviedo_roller.png",
+        "scheduleIssue": null,
+        "internalId": "rfep:2026/2027:3571:a2f17d9163a98ffcae0e49c50c01bb843e4acef37bda4a63b8d3b1559faa07af"
+      },
+      "leagueId": "3571",
+      "matchId": "34889",
+      "validated": true,
+      "capturedAt": "2026-12-19T20:39:35.827Z",
+      "homeScore": 3,
+      "awayScore": 0,
+      "matchStatus": "FINAL",
+      "startConfirmed": true,
+      "halfTimeConfirmed": true,
+      "secondPartStarted": true,
+      "officialPeriod": 2,
+      "periodObservedAt": "2026-12-19T20:39:35.827Z",
+      "teamFouls": {
+        "home": 3,
+        "away": 9
+      },
+      "teamFoulsObservedAt": "2026-12-19T20:39:35.827Z",
+      "incidents": [
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "00:59",
+          "team": "TRES CANTOS CASTAÑO ASOCIADOS",
+          "player": "ESTEVEZ OTEIZA, AINARA",
+          "score": "3-0",
+          "ordinal": 1,
+          "description": "GOL TRES CANTOS CASTAÑO ASOCIADOS",
+          "details": [
+            "3-0",
+            "GOL TRES CANTOS CASTAÑO ASOCIADOS",
+            "ESTEVEZ OTEIZA, AINARA",
+            "ARRANZ PERPINYÁ,MIREIA"
+          ],
+          "observedAt": "2026-12-19T20:39:35.827Z",
+          "playerId": "29457",
+          "assistPlayerId": "35434",
+          "eventId": "032a1225121da769f9f4b586c88a98b9e3868f449c061fba697caef9ba4fb32b"
+        },
+        {
+          "event": "timeout",
+          "period": "P2",
+          "matchClock": "01:38",
+          "team": "TELETOUR OVIEDO ROLLER HC",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TIEMPO MUERTO TELETOUR OVIEDO ROLLER HC",
+          "details": [
+            "TIEMPO MUERTO TELETOUR OVIEDO ROLLER HC"
+          ],
+          "observedAt": "2026-12-19T20:39:35.827Z",
+          "eventId": "f8c24e7f9f9c7b1029e1b7a4f8c38b5bee43750cb6f750f7de614c6a34f23088"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "04:30",
+          "team": "TRES CANTOS CASTAÑO ASOCIADOS",
+          "player": "ARGANDA SOTO, ELENA",
+          "score": "2-0",
+          "ordinal": 1,
+          "description": "GOL TRES CANTOS CASTAÑO ASOCIADOS",
+          "details": [
+            "2-0",
+            "GOL TRES CANTOS CASTAÑO ASOCIADOS",
+            "ARGANDA SOTO, ELENA"
+          ],
+          "observedAt": "2026-12-19T20:39:35.827Z",
+          "playerId": "17850",
+          "eventId": "b719d894297ffc9c62f66001be49d8a9cc3177742fe8be8f2788d4ae7fa8b7a2"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "06:55",
+          "team": "TELETOUR OVIEDO ROLLER HC",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA TELETOUR OVIEDO ROLLER HC",
+          "details": [
+            "9",
+            "FALTA TELETOUR OVIEDO ROLLER HC"
+          ],
+          "observedAt": "2026-12-19T20:39:35.827Z",
+          "eventId": "b7f8e708601075e49bf995a3f275384edb0cab6c2a68222316a16bc76c0b1268"
+        },
+        {
+          "event": "penalty",
+          "period": "P2",
+          "matchClock": "12:33",
+          "team": "TELETOUR OVIEDO ROLLER HC",
+          "player": "GUTIERREZ LOPEZ, ANA MARIA",
+          "score": "",
+          "ordinal": 1,
+          "description": "PENALTI A FAVOR DE TELETOUR OVIEDO ROLLER HC",
+          "details": [
+            "PENALTI A FAVOR DE TELETOUR OVIEDO ROLLER HC",
+            "GUTIERREZ LOPEZ, ANA MARIA"
+          ],
+          "observedAt": "2026-12-19T20:39:35.827Z",
+          "playerId": "26627",
+          "eventId": "aa0605da8a63d45fa39d1160b4c02e62154e8a2e7ab2fbe0e2bb2538707f85fc"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "12:51",
+          "team": "TRES CANTOS CASTAÑO ASOCIADOS",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA TRES CANTOS CASTAÑO ASOCIADOS",
+          "details": [
+            "3",
+            "FALTA TRES CANTOS CASTAÑO ASOCIADOS"
+          ],
+          "observedAt": "2026-12-19T20:39:35.827Z",
+          "eventId": "50d28427dceb04a04ea489009e3dc3d7942aea3e0462d1ebd4440ddb6a01fa0d"
+        },
+        {
+          "event": "timeout",
+          "period": "P2",
+          "matchClock": "14:30",
+          "team": "TELETOUR OVIEDO ROLLER HC",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TIEMPO MUERTO TELETOUR OVIEDO ROLLER HC",
+          "details": [
+            "TIEMPO MUERTO TELETOUR OVIEDO ROLLER HC"
+          ],
+          "observedAt": "2026-12-19T20:39:35.827Z",
+          "eventId": "50fef677a44fdef6abee487ee5a461fe54e95789a40ac4cc40766114a95b9a64"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "18:18",
+          "team": "TELETOUR OVIEDO ROLLER HC",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA TELETOUR OVIEDO ROLLER HC",
+          "details": [
+            "8",
+            "FALTA TELETOUR OVIEDO ROLLER HC"
+          ],
+          "observedAt": "2026-12-19T20:39:35.827Z",
+          "eventId": "53612c2c4bedae4ab7094c68a78cb22243fa5007d32ed20563600e29b85a4a1d"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "22:12",
+          "team": "TRES CANTOS CASTAÑO ASOCIADOS",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA TRES CANTOS CASTAÑO ASOCIADOS",
+          "details": [
+            "2",
+            "FALTA TRES CANTOS CASTAÑO ASOCIADOS"
+          ],
+          "observedAt": "2026-12-19T20:39:35.827Z",
+          "eventId": "47f7de9762d021af5d8240d3310b8ba1103e543883cba467aad5f4f4add0b538"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "23:35",
+          "team": "TELETOUR OVIEDO ROLLER HC",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA TELETOUR OVIEDO ROLLER HC",
+          "details": [
+            "7",
+            "FALTA TELETOUR OVIEDO ROLLER HC"
+          ],
+          "observedAt": "2026-12-19T20:39:35.827Z",
+          "eventId": "5c2378374cc25354472753dd9851896de4bc282c4afa923258df167f2d7fde40"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "24:42",
+          "team": "TELETOUR OVIEDO ROLLER HC",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA TELETOUR OVIEDO ROLLER HC",
+          "details": [
+            "6",
+            "FALTA TELETOUR OVIEDO ROLLER HC"
+          ],
+          "observedAt": "2026-12-19T20:39:35.827Z",
+          "eventId": "74f2c7d0dd1449fc7feb04e0f77279f105bb4e70cfb84473a2cc4acb01fc681c"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "04:04",
+          "team": "TELETOUR OVIEDO ROLLER HC",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA TELETOUR OVIEDO ROLLER HC",
+          "details": [
+            "5",
+            "FALTA TELETOUR OVIEDO ROLLER HC"
+          ],
+          "observedAt": "2026-12-19T20:39:35.827Z",
+          "eventId": "9d04839ff8c4666dc6ba7637936dc29d755c124dde35b7523e8c04a5bb62cde8"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "07:32",
+          "team": "TELETOUR OVIEDO ROLLER HC",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TIEMPO MUERTO TELETOUR OVIEDO ROLLER HC",
+          "details": [
+            "TIEMPO MUERTO TELETOUR OVIEDO ROLLER HC"
+          ],
+          "observedAt": "2026-12-19T20:39:35.827Z",
+          "eventId": "013988ab6eb62269181f20c60c93a4e53f6d0d812b36c068777c36c5d17cd3a8"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "07:35",
+          "team": "TELETOUR OVIEDO ROLLER HC",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA TELETOUR OVIEDO ROLLER HC",
+          "details": [
+            "4",
+            "FALTA TELETOUR OVIEDO ROLLER HC"
+          ],
+          "observedAt": "2026-12-19T20:39:35.827Z",
+          "eventId": "eca2c0ac4dfdb1f38b9b15d8d9eb2ac6efd78bcd088645bf4372592662418611"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "11:59",
+          "team": "TRES CANTOS CASTAÑO ASOCIADOS",
+          "player": "ARGANDA SOTO, ELENA",
+          "score": "1-0",
+          "ordinal": 1,
+          "description": "GOL TRES CANTOS CASTAÑO ASOCIADOS",
+          "details": [
+            "1-0",
+            "GOL TRES CANTOS CASTAÑO ASOCIADOS",
+            "ARGANDA SOTO, ELENA"
+          ],
+          "observedAt": "2026-12-19T20:39:35.827Z",
+          "playerId": "17850",
+          "eventId": "2840d64fd42123dca17450df8e8a69018366bf1b899425ba912fa33205ad86bb"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "14:57",
+          "team": "TRES CANTOS CASTAÑO ASOCIADOS",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA TRES CANTOS CASTAÑO ASOCIADOS",
+          "details": [
+            "1",
+            "FALTA TRES CANTOS CASTAÑO ASOCIADOS"
+          ],
+          "observedAt": "2026-12-19T20:39:35.827Z",
+          "eventId": "1c4d74e97c024e48cbfacde5b1b5ff835471d18952625ba5d3f40dc24a6f7171"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "15:29",
+          "team": "TELETOUR OVIEDO ROLLER HC",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA TELETOUR OVIEDO ROLLER HC",
+          "details": [
+            "3",
+            "FALTA TELETOUR OVIEDO ROLLER HC"
+          ],
+          "observedAt": "2026-12-19T20:39:35.827Z",
+          "eventId": "ee0bbf9d5aec6944ae36e4761e5cf04d901a0b41f7f3144ac7726dba9478f787"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "17:54",
+          "team": "TELETOUR OVIEDO ROLLER HC",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA TELETOUR OVIEDO ROLLER HC",
+          "details": [
+            "2",
+            "FALTA TELETOUR OVIEDO ROLLER HC"
+          ],
+          "observedAt": "2026-12-19T20:39:35.827Z",
+          "eventId": "7c3d1301bba573a7efde624de4a538790ff6b3e16fca098b0fe8d2cb4e57209b"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "22:15",
+          "team": "TELETOUR OVIEDO ROLLER HC",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA TELETOUR OVIEDO ROLLER HC",
+          "details": [
+            "1",
+            "FALTA TELETOUR OVIEDO ROLLER HC"
+          ],
+          "observedAt": "2026-12-19T20:39:35.827Z",
+          "eventId": "cd916507c4086bd02c11580da4cfa2b251e8ec4ae42b33a1d7b68777ea13c945"
+        }
+      ],
+      "finalDetectedAt": "2026-12-19T20:30:31.760Z"
     }
   ]
 }
