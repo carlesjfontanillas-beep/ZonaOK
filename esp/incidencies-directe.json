@@ -1,6 +1,6 @@
 {
   "source": "RFEP",
-  "capturedAt": "2026-12-19T20:39:35.827Z",
+  "capturedAt": "2026-12-19T21:05:11.414Z",
   "rows": [
     {
       "leagueId": "3569",
@@ -30653,21 +30653,39 @@
       "leagueId": "3568",
       "matchId": "34497",
       "validated": true,
-      "capturedAt": "2026-12-19T20:34:25.606Z",
-      "homeScore": 3,
+      "capturedAt": "2026-12-19T21:05:11.337Z",
+      "homeScore": 4,
       "awayScore": 0,
       "matchStatus": "EN JOC",
       "startConfirmed": true,
-      "halfTimeConfirmed": false,
-      "secondPartStarted": false,
-      "officialPeriod": 1,
-      "periodObservedAt": "2026-12-19T20:34:25.606Z",
+      "halfTimeConfirmed": true,
+      "secondPartStarted": true,
+      "officialPeriod": 2,
+      "periodObservedAt": "2026-12-19T21:05:11.337Z",
       "teamFouls": {
         "home": 1,
         "away": 2
       },
-      "teamFoulsObservedAt": "2026-12-19T20:34:25.606Z",
+      "teamFoulsObservedAt": "2026-12-19T21:05:11.337Z",
       "incidents": [
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "18:21",
+          "team": "REUS DEPORTIU BRASILIA",
+          "player": "PUJADAS COLOMER, ROC",
+          "score": "4-0",
+          "ordinal": 1,
+          "description": "GOL REUS DEPORTIU BRASILIA",
+          "details": [
+            "4-0",
+            "GOL REUS DEPORTIU BRASILIA",
+            "PUJADAS COLOMER, ROC"
+          ],
+          "observedAt": "2026-12-19T21:05:11.337Z",
+          "playerId": "14627",
+          "eventId": "aa96278862799ac341dee9399a0d5391ba20d42c59744b48b54c66dd633b6f9f"
+        },
         {
           "event": "goal",
           "period": "P1",
@@ -30822,7 +30840,8 @@
           "observedAt": "2026-12-19T20:34:25.606Z",
           "eventId": "c4447d6206a1625aa21ad567870cdc7499cdc61d0b3d080716e46c10120504c5"
         }
-      ]
+      ],
+      "livePhase": "second"
     },
     {
       "fixture": {
@@ -31833,6 +31852,696 @@
         }
       ],
       "finalDetectedAt": "2026-12-19T20:30:31.760Z"
+    },
+    {
+      "fixture": {
+        "iso": "2026-12-19",
+        "time": "20:00",
+        "home": "GATIKAKO IUSTURI",
+        "away": "SANTUTXU HOCKEY TALDEA",
+        "homeScore": null,
+        "awayScore": null,
+        "matchId": "34890",
+        "status": "",
+        "homeTeamId": "3710",
+        "awayTeamId": "3756",
+        "venue": "POLIDEPORTIVO DE GATIKA",
+        "round": "13",
+        "officialDate": "2026-12-19",
+        "officialTime": "20:00",
+        "dateProvisional": false,
+        "timeProvisional": false,
+        "scheduleConfirmed": true,
+        "leagueId": "3571",
+        "competition": "OK LIGA PLATA FEMENINA",
+        "homeLogo": "/rfep/images/logos_clubes/521.png",
+        "awayLogo": "/rfep/images/logos_clubes/731_1.png",
+        "scheduleIssue": null,
+        "internalId": "rfep:2026/2027:3571:b3c0f1faa9379c79fc2a785ca886327495d21c5d92db521e5e8b31b1f224da22"
+      },
+      "leagueId": "3571",
+      "matchId": "34890",
+      "validated": true,
+      "capturedAt": "2026-12-19T21:05:11.414Z",
+      "homeScore": 3,
+      "awayScore": 3,
+      "matchStatus": "FINAL",
+      "startConfirmed": true,
+      "halfTimeConfirmed": true,
+      "secondPartStarted": true,
+      "officialPeriod": 2,
+      "periodObservedAt": "2026-12-19T21:05:11.414Z",
+      "teamFouls": {
+        "home": 12,
+        "away": 7
+      },
+      "teamFoulsObservedAt": "2026-12-19T21:05:11.414Z",
+      "incidents": [
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "01:02",
+          "team": "SANTUTXU HOCKEY TALDEA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA SANTUTXU HOCKEY TALDEA",
+          "details": [
+            "7",
+            "FALTA SANTUTXU HOCKEY TALDEA"
+          ],
+          "observedAt": "2026-12-19T21:05:11.414Z",
+          "eventId": "49f745644a0af389bd1b8bc8955a231ceb7a584bd4f59819f9ec253bef9e9c6c"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "01:02",
+          "team": "SANTUTXU HOCKEY TALDEA",
+          "player": "AUSIN SUSINOS, JUNE",
+          "score": "3-3",
+          "ordinal": 1,
+          "description": "GOL SANTUTXU HOCKEY TALDEA",
+          "details": [
+            "3-3",
+            "GOL SANTUTXU HOCKEY TALDEA",
+            "AUSIN SUSINOS, JUNE"
+          ],
+          "observedAt": "2026-12-19T21:05:11.414Z",
+          "playerId": "29704",
+          "eventId": "cf314cd1c6f5e4cc1dd9b5899fa16ccd0cb2611f63e04210d581208a1b19c5a7"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "02:07",
+          "team": "SANTUTXU HOCKEY TALDEA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA SANTUTXU HOCKEY TALDEA",
+          "details": [
+            "6",
+            "FALTA SANTUTXU HOCKEY TALDEA"
+          ],
+          "observedAt": "2026-12-19T21:05:11.414Z",
+          "eventId": "1ed6d592c1b69f58688bdf4f97d18ef01939b3573c046393989883c55aa4a609"
+        },
+        {
+          "event": "timeout",
+          "period": "P2",
+          "matchClock": "04:07",
+          "team": "SANTUTXU HOCKEY TALDEA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TIEMPO MUERTO SANTUTXU HOCKEY TALDEA",
+          "details": [
+            "TIEMPO MUERTO SANTUTXU HOCKEY TALDEA"
+          ],
+          "observedAt": "2026-12-19T21:05:11.414Z",
+          "eventId": "254cfc948f2a68c24e5e885d06885a40cb79494b8fe41ba4942f90bb9a43ac09"
+        },
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "04:07",
+          "team": "GATIKAKO IUSTURI",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARJETA AMARILLA GATIKAKO IUSTURI",
+          "details": [
+            "TARJETA AMARILLA GATIKAKO IUSTURI"
+          ],
+          "observedAt": "2026-12-19T21:05:11.414Z",
+          "cardType": "yellow",
+          "eventId": "48547c52209d65760062668145fd06bec164ea5c306d7702b488e35406311f4c"
+        },
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "04:07",
+          "team": "GATIKAKO IUSTURI",
+          "player": "SEVILLANO ISASI, MARIA",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARJETA AZUL GATIKAKO IUSTURI",
+          "details": [
+            "TARJETA AZUL GATIKAKO IUSTURI",
+            "SEVILLANO ISASI, MARIA"
+          ],
+          "observedAt": "2026-12-19T21:05:11.414Z",
+          "cardType": "blue",
+          "playerId": "19096",
+          "eventId": "44259d5e11f9e3e5efb136a210b7819251559c8b76cbf744471e1925dd6013ed"
+        },
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "04:07",
+          "team": "GATIKAKO IUSTURI",
+          "player": "SEVILLANO ISASI, MARIA",
+          "score": "",
+          "ordinal": 2,
+          "description": "TARJETA AMARILLA GATIKAKO IUSTURI",
+          "details": [
+            "TARJETA AMARILLA GATIKAKO IUSTURI",
+            "SEVILLANO ISASI, MARIA"
+          ],
+          "observedAt": "2026-12-19T21:05:11.414Z",
+          "cardType": "yellow",
+          "playerId": "19096",
+          "eventId": "fde5af49a29c27221f0ac92bd4ff19f3ddec9f68cf14137c6347b974627e07aa"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "06:07",
+          "team": "GATIKAKO IUSTURI",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA GATIKAKO IUSTURI",
+          "details": [
+            "12",
+            "FALTA GATIKAKO IUSTURI"
+          ],
+          "observedAt": "2026-12-19T21:05:11.414Z",
+          "eventId": "794a05a68cf776077899f7b4ed28e5381385558a89cf72d747aa5e725676187d"
+        },
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "07:27",
+          "team": "GATIKAKO IUSTURI",
+          "player": "SEVILLANO ISASI, MARIA",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARJETA AMARILLA GATIKAKO IUSTURI",
+          "details": [
+            "TARJETA AMARILLA GATIKAKO IUSTURI",
+            "SEVILLANO ISASI, MARIA"
+          ],
+          "observedAt": "2026-12-19T21:05:11.414Z",
+          "cardType": "yellow",
+          "playerId": "19096",
+          "eventId": "2c1f9a090d6f2587f272c0449d54fbe638415da2080e14bccc3066738ba2fc68"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "07:27",
+          "team": "GATIKAKO IUSTURI",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA GATIKAKO IUSTURI",
+          "details": [
+            "11",
+            "FALTA GATIKAKO IUSTURI"
+          ],
+          "observedAt": "2026-12-19T21:05:11.414Z",
+          "eventId": "b18ce3e2014aa2b0452078479d9d430856b6d9f3e19a84e57d7f05d03b5430f2"
+        },
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "10:33",
+          "team": "SANTUTXU HOCKEY TALDEA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARJETA AZUL SANTUTXU HOCKEY TALDEA",
+          "details": [
+            "TARJETA AZUL SANTUTXU HOCKEY TALDEA"
+          ],
+          "observedAt": "2026-12-19T21:05:11.414Z",
+          "cardType": "blue",
+          "eventId": "390b99264e99ea73b22eb3d57b423d4a1e68e65787d64ecd9a23a390e5b83c18"
+        },
+        {
+          "event": "directFoul",
+          "period": "P2",
+          "matchClock": "10:33",
+          "team": "SANTUTXU HOCKEY TALDEA",
+          "player": "SANJUAS RODRIGUEZ, NAHIA",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA DIRECTA SANTUTXU HOCKEY TALDEA",
+          "details": [
+            "FALTA DIRECTA SANTUTXU HOCKEY TALDEA",
+            "SANJUAS RODRIGUEZ, NAHIA"
+          ],
+          "observedAt": "2026-12-19T21:05:11.414Z",
+          "playerId": "27050",
+          "eventId": "69c03ffaf54ebf12826d274531eb14635a3e9617c7dadb52611ce4595bb9cf1d"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "10:33",
+          "team": "GATIKAKO IUSTURI",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA GATIKAKO IUSTURI",
+          "details": [
+            "10",
+            "FALTA GATIKAKO IUSTURI"
+          ],
+          "observedAt": "2026-12-19T21:05:11.414Z",
+          "eventId": "044784e1ec602689020a9a52f45dfa01fd93970caea94b29988b13ad77eb5699"
+        },
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "11:20",
+          "team": "SANTUTXU HOCKEY TALDEA",
+          "player": "CENARRUZABEITIA ETXAZARRA, IZARO",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARJETA AZUL SANTUTXU HOCKEY TALDEA",
+          "details": [
+            "TARJETA AZUL SANTUTXU HOCKEY TALDEA",
+            "CENARRUZABEITIA ETXAZARRA, IZARO"
+          ],
+          "observedAt": "2026-12-19T21:05:11.414Z",
+          "cardType": "blue",
+          "playerId": "22773",
+          "eventId": "8d14dcdf14583624502eb1f566531799437ac1a3cdf6cac089f7d6e975200c20"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "11:33",
+          "team": "GATIKAKO IUSTURI",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA GATIKAKO IUSTURI",
+          "details": [
+            "9",
+            "FALTA GATIKAKO IUSTURI"
+          ],
+          "observedAt": "2026-12-19T21:05:11.414Z",
+          "eventId": "7c3181915ac4f748e09cda6d1829b4295bdc805034212373749bb1f474f00871"
+        },
+        {
+          "event": "timeout",
+          "period": "P2",
+          "matchClock": "13:26",
+          "team": "GATIKAKO IUSTURI",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TIEMPO MUERTO GATIKAKO IUSTURI",
+          "details": [
+            "TIEMPO MUERTO GATIKAKO IUSTURI"
+          ],
+          "observedAt": "2026-12-19T21:05:11.414Z",
+          "eventId": "17f8ed1de4ed9dfa453e02b6823393e758d91c6d53868cdac48e7cba08e49cd8"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "15:42",
+          "team": "GATIKAKO IUSTURI",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA GATIKAKO IUSTURI",
+          "details": [
+            "8",
+            "FALTA GATIKAKO IUSTURI"
+          ],
+          "observedAt": "2026-12-19T21:05:11.414Z",
+          "eventId": "8241f100f923bc6284e81c82aa5453561484dc8fc9f07b103ded90196eff59dd"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "18:35",
+          "team": "GATIKAKO IUSTURI",
+          "player": "HARO FERNANDEZ DE CORRES, ANAIZ",
+          "score": "3-2",
+          "ordinal": 1,
+          "description": "GOL GATIKAKO IUSTURI",
+          "details": [
+            "3-2",
+            "GOL GATIKAKO IUSTURI",
+            "HARO FERNANDEZ DE CORRES, ANAIZ"
+          ],
+          "observedAt": "2026-12-19T21:05:11.414Z",
+          "playerId": "22774",
+          "eventId": "327c4798d9e08f4c941d5f4055cac55e55e56d419addb0d63d30f0dc9a02404e"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "18:52",
+          "team": "SANTUTXU HOCKEY TALDEA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA SANTUTXU HOCKEY TALDEA",
+          "details": [
+            "5",
+            "FALTA SANTUTXU HOCKEY TALDEA"
+          ],
+          "observedAt": "2026-12-19T21:05:11.414Z",
+          "eventId": "33addc8d49dbcd9518ecfa5547918b7991764be52d0d7235b79ffe03c6fac87b"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "19:01",
+          "team": "GATIKAKO IUSTURI",
+          "player": "SEVILLANO ISASI, MARIA",
+          "score": "2-2",
+          "ordinal": 1,
+          "description": "GOL GATIKAKO IUSTURI",
+          "details": [
+            "2-2",
+            "GOL GATIKAKO IUSTURI",
+            "SEVILLANO ISASI, MARIA"
+          ],
+          "observedAt": "2026-12-19T21:05:11.414Z",
+          "playerId": "19096",
+          "eventId": "a87cf68d38f90344e63795548c234553ba6d0b8dd7512744a9e945ea75166d18"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "24:32",
+          "team": "SANTUTXU HOCKEY TALDEA",
+          "player": "CENARRUZABEITIA ETXAZARRA, IZARO",
+          "score": "1-2",
+          "ordinal": 1,
+          "description": "GOL SANTUTXU HOCKEY TALDEA",
+          "details": [
+            "1-2",
+            "GOL SANTUTXU HOCKEY TALDEA",
+            "CENARRUZABEITIA ETXAZARRA, IZARO"
+          ],
+          "observedAt": "2026-12-19T21:05:11.414Z",
+          "playerId": "22773",
+          "eventId": "f62666403a11d46352171f3fba8854634991003d078b47adfe91cce6f391ba74"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "01:19",
+          "team": "GATIKAKO IUSTURI",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TIEMPO MUERTO GATIKAKO IUSTURI",
+          "details": [
+            "TIEMPO MUERTO GATIKAKO IUSTURI"
+          ],
+          "observedAt": "2026-12-19T21:05:11.414Z",
+          "eventId": "5f513b6e04baa9a5ecede07dd107ad6ad4de77c9716290c9de5059ac7ffcd015"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "01:19",
+          "team": "SANTUTXU HOCKEY TALDEA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA SANTUTXU HOCKEY TALDEA",
+          "details": [
+            "4",
+            "FALTA SANTUTXU HOCKEY TALDEA"
+          ],
+          "observedAt": "2026-12-19T21:05:11.414Z",
+          "eventId": "d68659e844d914d5407b60e1f84beee2840fabb3e78efcb6c0035d6fa75daf23"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "02:21",
+          "team": "GATIKAKO IUSTURI",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA GATIKAKO IUSTURI",
+          "details": [
+            "7",
+            "FALTA GATIKAKO IUSTURI"
+          ],
+          "observedAt": "2026-12-19T21:05:11.414Z",
+          "eventId": "2d2084137d6e1d3ee9e4147a9910951a6b007ee562d72b7ae87f7b187f88a957"
+        },
+        {
+          "event": "penalty",
+          "period": "P1",
+          "matchClock": "03:36",
+          "team": "GATIKAKO IUSTURI",
+          "player": "BILBAO BEDIALAUNETA, GARAZI",
+          "score": "",
+          "ordinal": 1,
+          "description": "PENALTI A FAVOR DE GATIKAKO IUSTURI",
+          "details": [
+            "PENALTI A FAVOR DE GATIKAKO IUSTURI",
+            "BILBAO BEDIALAUNETA, GARAZI"
+          ],
+          "observedAt": "2026-12-19T21:05:11.414Z",
+          "playerId": "21309",
+          "eventId": "e7232c566866961f609eb4966c0d7b73bf9159dd35007f7e1f3582f99204c37c"
+        },
+        {
+          "event": "card",
+          "period": "P1",
+          "matchClock": "03:36",
+          "team": "SANTUTXU HOCKEY TALDEA",
+          "player": "CAÑAS CARTON, ARAI",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARJETA AMARILLA SANTUTXU HOCKEY TALDEA",
+          "details": [
+            "TARJETA AMARILLA SANTUTXU HOCKEY TALDEA",
+            "CAÑAS CARTON, ARAI"
+          ],
+          "observedAt": "2026-12-19T21:05:11.414Z",
+          "cardType": "yellow",
+          "playerId": "29714",
+          "eventId": "affe59b7eefe8b1f49c1ce2465814c715e15c1c1aec306a119e0af36404830bd"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "05:35",
+          "team": "SANTUTXU HOCKEY TALDEA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TIEMPO MUERTO SANTUTXU HOCKEY TALDEA",
+          "details": [
+            "TIEMPO MUERTO SANTUTXU HOCKEY TALDEA"
+          ],
+          "observedAt": "2026-12-19T21:05:11.414Z",
+          "eventId": "9cc19cc8492de0360b29c44a8c9f649148f04a3d0afdbd6b4be28fbf2ac7b33f"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "10:39",
+          "team": "GATIKAKO IUSTURI",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TIEMPO MUERTO GATIKAKO IUSTURI",
+          "details": [
+            "TIEMPO MUERTO GATIKAKO IUSTURI"
+          ],
+          "observedAt": "2026-12-19T21:05:11.414Z",
+          "eventId": "599fd07c5890dbd3d351187c065012d44c225074af953b384b0e861cf45ce422"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "11:28",
+          "team": "GATIKAKO IUSTURI",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA GATIKAKO IUSTURI",
+          "details": [
+            "6",
+            "FALTA GATIKAKO IUSTURI"
+          ],
+          "observedAt": "2026-12-19T21:05:11.414Z",
+          "eventId": "a3bb3f25a56f5a54e19dba93b805ac47c137ef0be94d0cb68e22c2cb8a758fbd"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "11:47",
+          "team": "SANTUTXU HOCKEY TALDEA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA SANTUTXU HOCKEY TALDEA",
+          "details": [
+            "3",
+            "FALTA SANTUTXU HOCKEY TALDEA"
+          ],
+          "observedAt": "2026-12-19T21:05:11.414Z",
+          "eventId": "cb0bdadc9d41e12e0be9dc4ab158910bc8e0e3c2f85b6bf10acd5cbbc9acd9b8"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "15:12",
+          "team": "GATIKAKO IUSTURI",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA GATIKAKO IUSTURI",
+          "details": [
+            "5",
+            "FALTA GATIKAKO IUSTURI"
+          ],
+          "observedAt": "2026-12-19T21:05:11.414Z",
+          "eventId": "eaa945f456f690c1dd738df05a373f05e240a84ab48b4176cedcf72f48bb4096"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "16:32",
+          "team": "GATIKAKO IUSTURI",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA GATIKAKO IUSTURI",
+          "details": [
+            "4",
+            "FALTA GATIKAKO IUSTURI"
+          ],
+          "observedAt": "2026-12-19T21:05:11.414Z",
+          "eventId": "51e1a178cf7c0d0930b0cff9d1ad1e37c735b67940b3a4bcc5b79e2de4a46948"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "18:09",
+          "team": "SANTUTXU HOCKEY TALDEA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA SANTUTXU HOCKEY TALDEA",
+          "details": [
+            "2",
+            "FALTA SANTUTXU HOCKEY TALDEA"
+          ],
+          "observedAt": "2026-12-19T21:05:11.414Z",
+          "eventId": "692659e0375b0e8f82b45cf0438558556860cc837b16285811d90844c007359e"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "18:55",
+          "team": "GATIKAKO IUSTURI",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA GATIKAKO IUSTURI",
+          "details": [
+            "3",
+            "FALTA GATIKAKO IUSTURI"
+          ],
+          "observedAt": "2026-12-19T21:05:11.414Z",
+          "eventId": "fea46980d7c144c914915a644b60ed5d222591f069bb58eca4572b3421180c19"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "21:04",
+          "team": "GATIKAKO IUSTURI",
+          "player": "HARO FERNANDEZ DE CORRES, ANAIZ",
+          "score": "1-1",
+          "ordinal": 1,
+          "description": "GOL GATIKAKO IUSTURI",
+          "details": [
+            "1-1",
+            "GOL GATIKAKO IUSTURI",
+            "HARO FERNANDEZ DE CORRES, ANAIZ"
+          ],
+          "observedAt": "2026-12-19T21:05:11.414Z",
+          "playerId": "22774",
+          "eventId": "a18a76de5ff43984749ce947ee4b9af8d757b5956ec5fcf37c9523eeb1f5dc86"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "21:30",
+          "team": "SANTUTXU HOCKEY TALDEA",
+          "player": "CENARRUZABEITIA ETXAZARRA, IZARO",
+          "score": "0-1",
+          "ordinal": 1,
+          "description": "GOL SANTUTXU HOCKEY TALDEA",
+          "details": [
+            "0-1",
+            "GOL SANTUTXU HOCKEY TALDEA",
+            "CENARRUZABEITIA ETXAZARRA, IZARO"
+          ],
+          "observedAt": "2026-12-19T21:05:11.414Z",
+          "playerId": "22773",
+          "eventId": "9a647d70e7038c32d04f1feabfa8c02fc6f6fe99e803e8630e558cb025bbc070"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "21:38",
+          "team": "GATIKAKO IUSTURI",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA GATIKAKO IUSTURI",
+          "details": [
+            "2",
+            "FALTA GATIKAKO IUSTURI"
+          ],
+          "observedAt": "2026-12-19T21:05:11.414Z",
+          "eventId": "e29f3c9d9e77f555bdb9257d160f8fc151d29859f989f4b7ebd3c2d4a9784c0a"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "22:37",
+          "team": "GATIKAKO IUSTURI",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA GATIKAKO IUSTURI",
+          "details": [
+            "1",
+            "FALTA GATIKAKO IUSTURI"
+          ],
+          "observedAt": "2026-12-19T21:05:11.414Z",
+          "eventId": "f064f060bf772a6827ded9d94d5f23bb8b529517315f46f3737790337a849d8d"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "24:28",
+          "team": "SANTUTXU HOCKEY TALDEA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA SANTUTXU HOCKEY TALDEA",
+          "details": [
+            "1",
+            "FALTA SANTUTXU HOCKEY TALDEA"
+          ],
+          "observedAt": "2026-12-19T21:05:11.414Z",
+          "eventId": "5683e8270612c41ad6303cd603bd9d2a4374f483f23e184424f99578b77037dd"
+        }
+      ],
+      "finalDetectedAt": "2026-12-19T21:01:39.099Z"
     }
   ]
 }
