@@ -6,16 +6,79 @@ const defaults={people:['Pare','Mare'],origin:'',destination:'',call:75,duration
 const limit=(v,min,max,base)=>v!==''&&v!=null&&Number.isFinite(Number(v))?Math.min(max,Math.max(min,Math.round(Number(v)))):base;
 const clean=v=>String(v??'').trim().slice(0,200);
 const object=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};
-let state=read(),storageError=false,dialog,items=[],view='plan',pickerQuery='',pickerDay='',pickerShowExisting=false,pickerLimit=40,pickerLoading=false,pickerNotice='',pickerEpoch=0,sharePreview=false,includeHome=false,calculating=false,calcStatus='',geoOptions=new Map(),imageURL='',savedNotice='';
-function read(){
- try{const x=JSON.parse(localStorage.getItem(KEY)||'{}');
+let state=fresh(),storageError=false,dialog,items=[],view='plan',pickerQuery='',pickerDay='',pickerShowExisting=false,pickerLimit=40,pickerLoading=false,pickerNotice='',pickerEpoch=0,sharePreview=false,includeHome=false,calculating=false,calcStatus='',geoOptions=new Map(),imageURL='',savedNotice='';
+const backupName='zonaok-planning-reserva-v1', backupStore='planning';
+let lastBackup='',storageProblem='',restoreMessage='',openSequence=0,backupPending=Promise.resolve();
+function fresh(){
+ return {...defaults,people:[...defaults.people,'',''],extra:{},stops:{},assign:{},routes:{},routeMeta:{},geo:{},geoOverride:{},saved:{},geoKey:''};
+}
+function normalizeSaved(x){
  return {...defaults,people:[clean(x.people?.[0])||'Pare',clean(x.people?.[1])||'Mare',clean(x.people?.[2]),clean(x.people?.[3])],origin:clean(x.origin),destination:clean(x.destination),
  call:limit(x.call,0,180,75),duration:limit(x.duration,30,240,120),spectatorCall:!x.spectatorDefaultsV2&&Number(x.spectatorCall)===10?30:limit(x.spectatorCall,0,60,30),spectatorDuration:limit(x.spectatorDuration,30,240,90),spectatorMargin:limit(x.spectatorMargin,0,60,limit(x.margin,0,60,15)),spectatorDefaultsV2:true,coachCall:limit(x.coachCall,0,180,45),coachDuration:limit(x.coachDuration,30,240,90),coachMargin:limit(x.coachMargin,0,60,15),margin:limit(x.margin,0,60,defaults.margin),lunch:limit(x.lunch,15,180,60),homeMin:limit(x.homeMin,0,240,45),extra:object(x.extra),stops:object(x.stops),assign:object(x.assign),routes:object(x.routes),routeMeta:object(x.routeMeta),geo:object(x.geo),geoOverride:object(x.geoOverride),saved:object(x.saved),geoKey:clean(x.geoKey)};
- }catch(_){return {...defaults,people:[...defaults.people,'',''],assign:{},stops:{},routes:{},routeMeta:{},geo:{},geoOverride:{},saved:{},geoKey:''};}
+}
+function validSaved(x){
+ return !!x&&typeof x==='object'&&!Array.isArray(x)&&Array.isArray(x.people)&&
+  (Object.hasOwn(x,'origin')||Object.hasOwn(x,'saved'));
+}
+function readPrimary(){
+ try{
+  const raw=localStorage.getItem(KEY);
+  if(raw==null)return {value:null,problem:''};
+  const data=JSON.parse(raw);
+  if(!validSaved(data))return {value:null,problem:'invalid'};
+  return {value:normalizeSaved(data),problem:''};
+ }catch(_){return {value:null,problem:'unavailable'};}
+}
+function localBackup(mode,value){
+ if(!globalThis.indexedDB)return Promise.resolve({ok:false,value:null});
+ return new Promise(resolve=>{
+  let db,done=false;
+  const finish=(ok,result=null)=>{if(done)return;done=true;clearTimeout(timer);db?.close();resolve({ok,value:result});};
+  const timer=setTimeout(()=>finish(false),1200);
+  try{
+   const req=globalThis.indexedDB.open(backupName,1);
+   req.onupgradeneeded=()=>{const q=req.result;if(!q.objectStoreNames.contains(backupStore))q.createObjectStore(backupStore);};
+   req.onerror=req.onblocked=()=>finish(false);
+   req.onsuccess=()=>{
+    db=req.result;if(done){db.close();return;}
+    try{
+     const tx=db.transaction(backupStore,mode),store=tx.objectStore(backupStore);
+     const result=mode==='readonly'?store.get('latest'):store.put(value,'latest');
+     tx.oncomplete=()=>finish(true,mode==='readonly'?result.result:null);
+     tx.onabort=tx.onerror=()=>finish(false);
+    }catch(_){finish(false);}
+   };
+  }catch(_){finish(false);}
+ });
+}
+function keepLocalBackup(value){
+ // No network access and no duplication of the optional personal API key.
+ const {geoKey,...data}=value,serialized=JSON.stringify(data);
+ if(serialized===lastBackup)return;
+ lastBackup=serialized;
+ backupPending=backupPending.then(()=>localBackup('readwrite',data)).then(r=>{if(!r.ok&&lastBackup===serialized)lastBackup='';});
+}
+async function recoverPlanning(){
+ const first=readPrimary();
+ if(first.value)return {value:first.value,problem:'',restore:''};
+ await backupPending;
+ const backup=await localBackup('readonly');
+ const current=readPrimary();
+ if(current.value)return {value:current.value,problem:'',restore:''};
+ if(backup.ok&&validSaved(backup.value)){
+  const value=normalizeSaved(backup.value);
+  try{localStorage.setItem(KEY,JSON.stringify(value));}catch(_){}
+  return {value,problem:'',restore:'Hem recuperat la planificació del mateix dispositiu.'};
+ }
+ return {value:null,problem:current.problem||first.problem||'',restore:''};
 }
 function sharedGeoKey(){return clean(window.ZonaOKPlanningConfig?.geoapifyKey);}
 function effectiveGeoKey(){return sharedGeoKey()||state.geoKey;}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(state));storageError=false;}catch(_){storageError=true;}}
+function save(){
+ if(storageProblem){storageError=true;return;}
+ try{localStorage.setItem(KEY,JSON.stringify(state));storageError=false;}catch(_){storageError=true;}
+ keepLocalBackup(state);
+}
 const norm=v=>clean(v).toLocaleLowerCase('ca').replace(/\s+/g,' ');
 const routeKey=(a,b)=>JSON.stringify([norm(a),norm(b)]);
 function routeMinutes(s,a,b){
@@ -221,11 +284,21 @@ function mountRouteDay(day,person,body){
 function openShare(){planScroll=dialog.scrollTop;foldState.delete('share-image');includeHome=false;sharePreview=true;render();dialog.scrollTop=0;}
 function backToPlan(){sharePreview=false;includeHome=false;render();dialog.scrollTop=planScroll;}
 function foldBox(key,label,defaultOpen=false,cls='zpl-box'){const box=el('details',cls);box.open=foldState.has(key)?foldState.get(key):defaultOpen;box.addEventListener('toggle',()=>{if(box.isConnected)foldState.set(key,box.open);});const summary=el('summary','zpl-summary');summary.append(el('strong','',label));box.append(summary);return {box,summary};}
-function open(mode){ensure();pickerEpoch++;foldState.clear();if(!calculating)state=read();items=collect();view=mode;sharePreview=false;includeHome=false;savedNotice='';render();if(!dialog.open)dialog.showModal();}
+async function open(mode){
+ ensure();const token=++openSequence;pickerEpoch++;foldState.clear();
+ if(!calculating){
+  const found=await recoverPlanning();if(openSequence!==token)return;
+  storageProblem=found.problem;restoreMessage=found.restore;
+  if(found.value){state=found.value;keepLocalBackup(state);}
+ }
+ items=collect();view=mode;sharePreview=false;includeHome=false;savedNotice='';render();if(!dialog.open)dialog.showModal();
+}
 function render(){
  if(imageURL){URL.revokeObjectURL(imageURL);imageURL='';}
  dialog.replaceChildren();const head=el('div','zpl-head');const title=el('h2','',sharePreview?'Compartir planning':view==='prefs'?'Preferències':view==='picker'?'Afegir partits':'Planning familiar');title.id='zpl-title';const titleGroup=el('div','zpl-title-group');if(sharePreview||view==='picker'){const back=btn('←',view==='picker'?closePicker:backToPlan,'zpl-share-back');back.title='Torna al planning';back.setAttribute('aria-label','Torna al planning');titleGroup.append(back,title);}else titleGroup.append(title,el('span','zpl-beta','En proves'));head.append(titleGroup,btn('✕',()=>dialog.close(),'zpl-close'));dialog.append(head);
- if(storageError)dialog.append(paragraph('No s’han pogut desar les dades al dispositiu.','zpl-warning'));
+ if(storageProblem)dialog.append(paragraph('Ara no es poden llegir les dades desades. No es tornaran a desar fins que es puguin llegir. Tanca i torna a obrir el Planning.','zpl-warning'));
+ else if(storageError)dialog.append(paragraph('No s’han pogut desar les dades al dispositiu.','zpl-warning'));
+ if(restoreMessage)dialog.append(paragraph(restoreMessage,'zpl-muted'));
  if(sharePreview){renderShare(calculate(items,state));return;}
  if(view==='prefs'){renderPrefs();return;}
  if(view==='picker'){renderPicker();return;}
