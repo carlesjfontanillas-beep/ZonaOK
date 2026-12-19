@@ -1,0 +1,425 @@
+{
+  "id": "vi-nadal-horta-2027",
+  "name": "VI Torneig de Nadal UE Horta",
+  "location": "CEM Horta · Feliu i Codina, 27 · Barcelona",
+  "official": "https://torneig-nadal-ueh.vercel.app/",
+  "rules": "En cas d’empat als grups, es tenen en compte les faltes rebudes i fetes. Els empats a les eliminatòries es resolen amb faltes directes (tres per equip i, si cal, fins al desempat). El quadre no substitueix la classificació publicada per l’organització.",
+  "categories": [
+    {
+      "id": "i",
+      "label": "Infantil",
+      "groups": {
+        "A": [
+          "UNIÓ ESPORTIVA D’HORTA B",
+          "CP BLANES",
+          "IGUALADA HC",
+          "CH CALDES"
+        ],
+        "B": [
+          "UNIÓ ESPORTIVA D’HORTA A",
+          "BARÇA",
+          "CLUB HOQUEI VILA-SECA",
+          "PATÍ VIC"
+        ]
+      },
+      "fixtures": [
+        {
+          "id": "amistos-horta-20270102-0900-toda",
+          "date": "2027-01-02",
+          "time": "09:00",
+          "venue": "Pista Eduard Toda (terratzo)",
+          "phase": "Grup B",
+          "home": "UNIÓ ESPORTIVA D’HORTA A",
+          "away": "BARÇA"
+        },
+        {
+          "id": "amistos-horta-20270102-0900-feliu",
+          "date": "2027-01-02",
+          "time": "09:00",
+          "venue": "Pista Feliu i Codina (parquet)",
+          "phase": "Grup B",
+          "home": "CLUB HOQUEI VILA-SECA",
+          "away": "PATÍ VIC"
+        },
+        {
+          "id": "amistos-horta-20270102-0940-toda",
+          "date": "2027-01-02",
+          "time": "09:40",
+          "venue": "Pista Eduard Toda (terratzo)",
+          "phase": "Grup A",
+          "home": "UNIÓ ESPORTIVA D’HORTA B",
+          "away": "IGUALADA HC"
+        },
+        {
+          "id": "amistos-horta-20270102-0940-feliu",
+          "date": "2027-01-02",
+          "time": "09:40",
+          "venue": "Pista Feliu i Codina (parquet)",
+          "phase": "Grup A",
+          "home": "CP BLANES",
+          "away": "CH CALDES"
+        },
+        {
+          "id": "amistos-horta-20270102-1100-toda",
+          "date": "2027-01-02",
+          "time": "11:00",
+          "venue": "Pista Eduard Toda (terratzo)",
+          "phase": "Grup B",
+          "home": "UNIÓ ESPORTIVA D’HORTA A",
+          "away": "CLUB HOQUEI VILA-SECA"
+        },
+        {
+          "id": "amistos-horta-20270102-1100-feliu",
+          "date": "2027-01-02",
+          "time": "11:00",
+          "venue": "Pista Feliu i Codina (parquet)",
+          "phase": "Grup B",
+          "home": "BARÇA",
+          "away": "PATÍ VIC"
+        },
+        {
+          "id": "amistos-horta-20270102-1140-toda",
+          "date": "2027-01-02",
+          "time": "11:40",
+          "venue": "Pista Eduard Toda (terratzo)",
+          "phase": "Grup A",
+          "home": "UNIÓ ESPORTIVA D’HORTA B",
+          "away": "CP BLANES"
+        },
+        {
+          "id": "amistos-horta-20270102-1140-feliu",
+          "date": "2027-01-02",
+          "time": "11:40",
+          "venue": "Pista Feliu i Codina (parquet)",
+          "phase": "Grup A",
+          "home": "IGUALADA HC",
+          "away": "CH CALDES"
+        },
+        {
+          "id": "amistos-horta-20270102-1300-toda",
+          "date": "2027-01-02",
+          "time": "13:00",
+          "venue": "Pista Eduard Toda (terratzo)",
+          "phase": "Grup B",
+          "home": "UNIÓ ESPORTIVA D’HORTA A",
+          "away": "PATÍ VIC"
+        },
+        {
+          "id": "amistos-horta-20270102-1300-feliu",
+          "date": "2027-01-02",
+          "time": "13:00",
+          "venue": "Pista Feliu i Codina (parquet)",
+          "phase": "Grup B",
+          "home": "BARÇA",
+          "away": "CLUB HOQUEI VILA-SECA"
+        },
+        {
+          "id": "amistos-horta-20270102-1340-toda",
+          "date": "2027-01-02",
+          "time": "13:40",
+          "venue": "Pista Eduard Toda (terratzo)",
+          "phase": "Grup A",
+          "home": "UNIÓ ESPORTIVA D’HORTA B",
+          "away": "CH CALDES"
+        },
+        {
+          "id": "amistos-horta-20270102-1340-feliu",
+          "date": "2027-01-02",
+          "time": "13:40",
+          "venue": "Pista Feliu i Codina (parquet)",
+          "phase": "Grup A",
+          "home": "CP BLANES",
+          "away": "IGUALADA HC"
+        },
+        {
+          "id": "i-sf1",
+          "phase": "Semifinal 1",
+          "date": "2027-01-02",
+          "time": "15:30",
+          "venue": "Pista Eduard Toda (terratzo)",
+          "home": "@A1",
+          "away": "@B2"
+        },
+        {
+          "id": "i-sf2",
+          "phase": "Semifinal 2",
+          "date": "2027-01-02",
+          "time": "15:30",
+          "venue": "Pista Feliu i Codina (parquet)",
+          "home": "@B1",
+          "away": "@A2"
+        },
+        {
+          "id": "i-78",
+          "phase": "7è i 8è lloc",
+          "date": "2027-01-02",
+          "time": "16:30",
+          "venue": "Pista Eduard Toda (terratzo)",
+          "home": "@A4",
+          "away": "@B4"
+        },
+        {
+          "id": "i-56",
+          "phase": "5è i 6è lloc",
+          "date": "2027-01-02",
+          "time": "16:30",
+          "venue": "Pista Feliu i Codina (parquet)",
+          "home": "@A3",
+          "away": "@B3"
+        },
+        {
+          "id": "i-34",
+          "phase": "3r i 4t lloc",
+          "date": "2027-01-02",
+          "time": "17:30",
+          "venue": "Pista Eduard Toda (terratzo)",
+          "home": "@perd:i-sf1",
+          "away": "@perd:i-sf2"
+        },
+        {
+          "id": "i-final",
+          "phase": "Final",
+          "date": "2027-01-02",
+          "time": "19:00",
+          "venue": "Pista Eduard Toda (terratzo)",
+          "home": "@guany:i-sf1",
+          "away": "@guany:i-sf2"
+        }
+      ]
+    },
+    {
+      "id": "a",
+      "label": "Aleví",
+      "groups": {
+        "A": [
+          "UNIÓ ESPORTIVA D’HORTA B",
+          "BARÇA",
+          "IGUALADA HC"
+        ],
+        "B": [
+          "UNIÓ ESPORTIVA D’HORTA A",
+          "CH CALDES",
+          "CERDANYOLA CH"
+        ]
+      },
+      "fixtures": [
+        {
+          "id": "amistos-horta-20270103-0900-toda",
+          "date": "2027-01-03",
+          "time": "09:00",
+          "venue": "Pista Eduard Toda (terratzo)",
+          "phase": "Grup A",
+          "home": "UNIÓ ESPORTIVA D’HORTA B",
+          "away": "BARÇA"
+        },
+        {
+          "id": "amistos-horta-20270103-0900-feliu",
+          "date": "2027-01-03",
+          "time": "09:00",
+          "venue": "Pista Feliu i Codina (parquet)",
+          "phase": "Grup B",
+          "home": "UNIÓ ESPORTIVA D’HORTA A",
+          "away": "CERDANYOLA CH"
+        },
+        {
+          "id": "amistos-horta-20270103-1030-toda",
+          "date": "2027-01-03",
+          "time": "10:30",
+          "venue": "Pista Eduard Toda (terratzo)",
+          "phase": "Grup B",
+          "home": "CERDANYOLA CH",
+          "away": "CH CALDES"
+        },
+        {
+          "id": "amistos-horta-20270103-1030-feliu",
+          "date": "2027-01-03",
+          "time": "10:30",
+          "venue": "Pista Feliu i Codina (parquet)",
+          "phase": "Grup A",
+          "home": "BARÇA",
+          "away": "IGUALADA HC"
+        },
+        {
+          "id": "amistos-horta-20270103-1200-toda",
+          "date": "2027-01-03",
+          "time": "12:00",
+          "venue": "Pista Eduard Toda (terratzo)",
+          "phase": "Grup B",
+          "home": "UNIÓ ESPORTIVA D’HORTA A",
+          "away": "CH CALDES"
+        },
+        {
+          "id": "amistos-horta-20270103-1200-feliu",
+          "date": "2027-01-03",
+          "time": "12:00",
+          "venue": "Pista Feliu i Codina (parquet)",
+          "phase": "Grup A",
+          "home": "UNIÓ ESPORTIVA D’HORTA B",
+          "away": "IGUALADA HC"
+        },
+        {
+          "id": "a-sf1",
+          "phase": "Semifinal 1",
+          "date": "2027-01-03",
+          "time": "13:30",
+          "venue": "Pista Eduard Toda (terratzo)",
+          "home": "@A1",
+          "away": "@B2"
+        },
+        {
+          "id": "a-sf2",
+          "phase": "Semifinal 2",
+          "date": "2027-01-03",
+          "time": "13:30",
+          "venue": "Pista Feliu i Codina (parquet)",
+          "home": "@B1",
+          "away": "@A2"
+        },
+        {
+          "id": "a-56",
+          "phase": "5è i 6è lloc",
+          "date": "2027-01-03",
+          "time": "15:30",
+          "venue": "Pista Feliu i Codina (parquet)",
+          "home": "@A3",
+          "away": "@B3"
+        },
+        {
+          "id": "a-34",
+          "phase": "3r i 4t lloc",
+          "date": "2027-01-03",
+          "time": "15:30",
+          "venue": "Pista Eduard Toda (terratzo)",
+          "home": "@perd:a-sf1",
+          "away": "@perd:a-sf2"
+        },
+        {
+          "id": "a-final",
+          "phase": "Final",
+          "date": "2027-01-03",
+          "time": "17:30",
+          "venue": "Pista Eduard Toda (terratzo)",
+          "home": "@guany:a-sf1",
+          "away": "@guany:a-sf2"
+        }
+      ]
+    },
+    {
+      "id": "j",
+      "label": "Juvenil",
+      "groups": {
+        "A": [
+          "UNIÓ ESPORTIVA D’HORTA A",
+          "CP CALAFELL",
+          "CE NOIA"
+        ],
+        "B": [
+          "UNIÓ ESPORTIVA D’HORTA B",
+          "CERDANYOLA CH",
+          "CH MATARÓ"
+        ]
+      },
+      "fixtures": [
+        {
+          "id": "amistos-horta-20270103-0940-toda",
+          "date": "2027-01-03",
+          "time": "09:40",
+          "venue": "Pista Eduard Toda (terratzo)",
+          "phase": "Grup B",
+          "home": "UNIÓ ESPORTIVA D’HORTA B",
+          "away": "CH MATARÓ"
+        },
+        {
+          "id": "amistos-horta-20270103-0940-feliu",
+          "date": "2027-01-03",
+          "time": "09:40",
+          "venue": "Pista Feliu i Codina (parquet)",
+          "phase": "Grup A",
+          "home": "UNIÓ ESPORTIVA D’HORTA A",
+          "away": "CE NOIA"
+        },
+        {
+          "id": "amistos-horta-20270103-1110-toda",
+          "date": "2027-01-03",
+          "time": "11:10",
+          "venue": "Pista Eduard Toda (terratzo)",
+          "phase": "Grup A",
+          "home": "CE NOIA",
+          "away": "CP CALAFELL"
+        },
+        {
+          "id": "amistos-horta-20270103-1110-feliu",
+          "date": "2027-01-03",
+          "time": "11:10",
+          "venue": "Pista Feliu i Codina (parquet)",
+          "phase": "Grup B",
+          "home": "CH MATARÓ",
+          "away": "CERDANYOLA CH"
+        },
+        {
+          "id": "amistos-horta-20270103-1240-toda",
+          "date": "2027-01-03",
+          "time": "12:40",
+          "venue": "Pista Eduard Toda (terratzo)",
+          "phase": "Grup A",
+          "home": "UNIÓ ESPORTIVA D’HORTA A",
+          "away": "CP CALAFELL"
+        },
+        {
+          "id": "amistos-horta-20270103-1240-feliu",
+          "date": "2027-01-03",
+          "time": "12:40",
+          "venue": "Pista Feliu i Codina (parquet)",
+          "phase": "Grup B",
+          "home": "UNIÓ ESPORTIVA D’HORTA B",
+          "away": "CERDANYOLA CH"
+        },
+        {
+          "id": "j-sf1",
+          "phase": "Semifinal 1",
+          "date": "2027-01-03",
+          "time": "14:10",
+          "venue": "Pista Eduard Toda (terratzo)",
+          "home": "@A1",
+          "away": "@B2"
+        },
+        {
+          "id": "j-sf2",
+          "phase": "Semifinal 2",
+          "date": "2027-01-03",
+          "time": "14:10",
+          "venue": "Pista Feliu i Codina (parquet)",
+          "home": "@B1",
+          "away": "@A2"
+        },
+        {
+          "id": "j-56",
+          "phase": "5è i 6è lloc",
+          "date": "2027-01-03",
+          "time": "16:30",
+          "venue": "Pista Feliu i Codina (parquet)",
+          "home": "@A3",
+          "away": "@B3"
+        },
+        {
+          "id": "j-34",
+          "phase": "3r i 4t lloc",
+          "date": "2027-01-03",
+          "time": "16:30",
+          "venue": "Pista Eduard Toda (terratzo)",
+          "home": "@perd:j-sf1",
+          "away": "@perd:j-sf2"
+        },
+        {
+          "id": "j-final",
+          "phase": "Final",
+          "date": "2027-01-03",
+          "time": "19:00",
+          "venue": "Pista Eduard Toda (terratzo)",
+          "home": "@guany:j-sf1",
+          "away": "@guany:j-sf2"
+        }
+      ]
+    }
+  ]
+}

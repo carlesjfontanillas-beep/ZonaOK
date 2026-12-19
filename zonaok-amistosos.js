@@ -1512,7 +1512,9 @@ function mount(){
  const actions=make('div','zok-friendly-menu-actions'),add=button('+ Afegir partit amistós'),training=button('+ Afegir entrenament');
  add.onclick=()=>{menu.open=false;void openEditor();};
  training.onclick=()=>{menu.open=false;void openTraining();};
- actions.append(add,training);menu.append(plus,actions);controls.prepend(menu);
+ const tournament=button('+ Afegir torneig');
+ tournament.onclick=()=>{menu.open=false;root.location.assign('torneigs.html#nou');};
+ actions.append(add,training,tournament);menu.append(plus,actions);controls.prepend(menu);
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;plus.focus();}});
  document.addEventListener('click',e=>{if(menu.open&&!menu.contains(e.target))menu.open=false;});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){void refreshPublic();void refreshEditorState();void syncPrivateEvents();}});
