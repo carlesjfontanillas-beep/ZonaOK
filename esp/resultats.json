@@ -1,6 +1,6 @@
 {
   "source": "RFEP",
-  "capturedAt": "2026-12-19T21:01:53.000Z",
+  "capturedAt": "2026-12-19T21:30:33.251Z",
   "rows": [
     {
       "iso": "2026-10-31",
@@ -11228,10 +11228,39 @@
       "scoreUpdatedAt": "2026-12-19T21:01:53.000Z",
       "finalDetectedAt": "2026-12-19T21:01:53.000Z",
       "scoreSource": "RFEP"
+    },
+    {
+      "iso": "2026-12-19",
+      "time": "21:00",
+      "competition": "OK LIGA MASCULINA",
+      "home": "REUS DEPORTIU BRASILIA",
+      "away": "CH CALDES RECAM LÀSER",
+      "homeScore": 6,
+      "awayScore": 2,
+      "leagueId": "3568",
+      "matchId": "34497",
+      "status": "FINAL",
+      "homeTeamId": "3711",
+      "awayTeamId": "3680",
+      "homeLogo": "/rfep/images/logos_clubes/reusdep.png",
+      "awayLogo": "/rfep/images/logos_clubes/caldes.png",
+      "venue": "PALAU D'ESPORTS DE REUS",
+      "round": "9",
+      "officialDate": "2026-12-19",
+      "officialTime": "21:00",
+      "dateProvisional": false,
+      "timeProvisional": false,
+      "scheduleConfirmed": true,
+      "scheduleIssue": null,
+      "videoUrl": "https://www.okliga.tv/player/2281",
+      "capturedAt": "2026-12-19T21:30:33.251Z",
+      "scoreUpdatedAt": "2026-12-19T21:30:33.251Z",
+      "finalDetectedAt": "2026-12-19T21:30:33.251Z",
+      "scoreSource": "RFEP"
     }
   ],
   "leagueCapturedAt": {
-    "3568": "2026-12-19T20:47:01.468Z",
+    "3568": "2026-12-19T21:30:33.251Z",
     "3569": "2026-12-19T20:02:56.802Z",
     "3571": "2026-12-19T21:01:53.000Z",
     "3572": "2026-12-02T22:17:21.745486+00:00",
