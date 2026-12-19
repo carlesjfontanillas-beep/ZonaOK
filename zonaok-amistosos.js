@@ -585,6 +585,7 @@ const order=(a,b)=>(a.date+'T'+a.time).localeCompare(b.date+'T'+b.time);
 const visibleMode=(r,mode)=>!mode||mode==='all'||[r.home,r.away].some(t=>MODE[t.scope]===mode);
 function friendlyFixture(r){return {id:r.id,iso:r.date,time:r.time,competition:r.category,home:r.home.name,away:r.away.name,homeScore:r.homeScore,awayScore:r.awayScore,venue:r.venue,federation:r.home.scope};}
 function friendlyBadge(){return make('span','zok-friendly-label','Amistós');}
+function friendlyCategory(r){const badge=make('span','zok-friendly-category',r.category);badge.title=r.category;return badge;}
 function eventEditor(kind,r,live=false){return kind==='training'?openTraining(r):live?openFriendlyLive(r):openEditor(r);}
 async function eventMenu(kind,r,live=false){
  if(r.visibility!=='public'||canManage(r,kind)){void eventEditor(kind,r,live);return;}
@@ -653,7 +654,7 @@ function drawCard(r,compact=false){
    card.classList.add('zok-friendly-compact');
    // La temporada amaga .match-top; el distintiu ha d'anar a la capçalera visible.
    const head=make('div','match-date zok-friendly-compact-head'),extra=make('div','zok-friendly-header-extra');
-   extra.append(friendlyBadge(),friendlyMore(r,true));if(r.durationMinutes)extra.append(make('small','zok-duration-chip',durationLabel(r.durationMinutes)));
+   extra.append(friendlyCategory(r),friendlyBadge(),friendlyMore(r,true));if(r.durationMinutes)extra.append(make('small','zok-duration-chip',durationLabel(r.durationMinutes)));
    head.append(make('small','zok-recent-day',shortDay.format(new Date(r.date+'T12:00:00Z'))),make('strong','zok-recent-time',r.time),extra);
    card.append(head,teams);return card;
  }
@@ -845,9 +846,9 @@ function paint(){
    const chosen=missing?[]:rows.filter(r=>inPeriod(r,period,now)&&(matches?matches(friendlyFixture(r)):(!clubKey||[r.home,r.away].some(t=>norm(t.name).includes(clubKey)))&&(!catKey||norm('Amistós '+r.category).includes(catKey)))).sort(period==='past'?(a,b)=>order(b,a):order);
    integrate(host,chosen,period==='past',resultsView.counter,period==='season'?(resultsView.seasonWindow||{}):null,resultsView.officialCount,r=>{
      if(!renderCard)return drawCard(r,true);
-     const badge=friendlyBadge();
-     if(r.durationMinutes){const label=make('span','zok-combined-badge');label.append(badge,make('small','zok-duration-chip',durationLabel(r.durationMinutes)));return renderCard(friendlyFixture(r),label,friendlyMore(r,true));}
-     return renderCard(friendlyFixture(r),badge,friendlyMore(r,true));
+     const label=make('span','zok-combined-badge');label.append(friendlyCategory(r),friendlyBadge());
+     if(r.durationMinutes)label.append(make('small','zok-duration-chip',durationLabel(r.durationMinutes)));
+     return renderCard(friendlyFixture(r),label,friendlyMore(r,true));
    });
  }
  for(const [host,v] of attached){

@@ -297,3 +297,6 @@ body main.app .zok-home-heading .zok-home-heading-side{
 }
 button.zok-friendly-more.zok-friendly-more-icon svg{display:block;width:14px;height:14px;pointer-events:none}
 button.zok-friendly-more.zok-friendly-more-icon:focus-visible{outline:2px solid #173a57;outline-offset:2px}
+
+/* Keep the category visible on compact club and results cards. */
+.zok-friendly-category{display:inline-block;max-inline-size:clamp(7.5rem,27vw,13rem);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle;border-radius:6px;padding:4px 6px;background:#282947;color:#fff;font-size:clamp(.65rem,2.4vw,.78rem);font-weight:800;line-height:1;text-transform:uppercase}
