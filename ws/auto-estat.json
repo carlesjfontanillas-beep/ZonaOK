@@ -763,16 +763,17 @@
       "id": "1180:2696",
       "attempts": 1,
       "lastError": "Incomplete or unstable source",
-      "profileReaderRevision": "stats-overlay-v1",
-      "lastAttemptAt": "2026-12-19T07:00:31.529507+00:00"
+      "lastAttemptAt": "2026-12-19T07:00:31.529507+00:00",
+      "profileReaderRevision": "stats-overlay-v1"
     },
     "profile:339:1180:2702": {
       "kind": "profile",
       "league": "339",
       "id": "1180:2702",
-      "attempts": 0,
-      "lastError": "",
-      "profileReaderRevision": "stats-overlay-v1"
+      "attempts": 1,
+      "lastError": "Incomplete or unstable source",
+      "profileReaderRevision": "stats-overlay-v1",
+      "lastAttemptAt": "2026-12-19T07:01:26.629585+00:00"
     },
     "profile:339:1180:2831": {
       "kind": "profile",
@@ -1205,9 +1206,9 @@
       "kind": "profile",
       "league": "351",
       "id": "1208:4424",
-      "attempts": 1,
+      "attempts": 2,
       "lastError": "Incomplete or unstable source",
-      "lastAttemptAt": "2026-12-17T04:04:19.441971+00:00",
+      "lastAttemptAt": "2026-12-19T07:01:09.312114+00:00",
       "profileReaderRevision": "stats-overlay-v1"
     },
     "profile:351:1208:4426": {
@@ -1864,16 +1865,17 @@
       "id": "1221:9851",
       "attempts": 1,
       "lastError": "Incomplete or unstable source",
-      "profileReaderRevision": "stats-overlay-v1",
-      "lastAttemptAt": "2026-12-19T07:00:49.119691+00:00"
+      "lastAttemptAt": "2026-12-19T07:00:49.119691+00:00",
+      "profileReaderRevision": "stats-overlay-v1"
     },
     "profile:352:1221:9852": {
       "kind": "profile",
       "league": "352",
       "id": "1221:9852",
-      "attempts": 0,
-      "lastError": "",
-      "profileReaderRevision": "stats-overlay-v1"
+      "attempts": 1,
+      "lastError": "Incomplete or unstable source",
+      "profileReaderRevision": "stats-overlay-v1",
+      "lastAttemptAt": "2026-12-19T07:01:44.288656+00:00"
     },
     "profile:352:1221:9853": {
       "kind": "profile",
@@ -2565,5 +2567,5 @@
     }
   },
   "initialized": true,
-  "lastBlockAt": "2026-12-19T06:59:17.663663+00:00"
+  "lastBlockAt": "2026-12-19T07:00:51.441236+00:00"
 }
