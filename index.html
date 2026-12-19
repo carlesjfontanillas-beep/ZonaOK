@@ -3814,9 +3814,11 @@ function renderHome(){
      const sideMode=modes[team?.scope];
      if(!sideMode||(favorites.mode!=='all'&&favorites.mode!==sideMode))return false;
      const key=zonaokFavoriteTeamKey(team.name),category=normalize(team.category||r.category);
+     // Published tournament schedules list the age category, not each team's league.
+     const sameCategory=fav=>category===fav.category||(/^(?:amistos-horta-2027010[23]-)/.test(r.id)&&fav.category.startsWith(category+' '));
      return favorites.teamFavorites.some(({team:fav})=>
        window.ZonaOKFederacions?.teamAllowed(fav.id,sideMode)!==false&&
-       key===zonaokFavoriteTeamKey(fav.team)&&category===fav.category)||
+       key===zonaokFavoriteTeamKey(fav.team)&&sameCategory(fav))||
        (!favorites.teamFavorites.length&&sideMode!=='ws'&&
          favorites.clubFavorites.some(({name})=>zonaokFavoriteClubMatches({home:team.name},name)));
    });
@@ -3859,7 +3861,7 @@ function renderHomeCards(state=zonaokFavoriteState(),favorites=zonaokHomeFavorit
    const card=createCard(row,'live');card.classList.add('zok-home-official');card.dataset.zokAgendaTime=row.iso+'T'+(row.time||'99:99');zonaokDuelEnhance(card,zonaokCardLiveRows.get(card)||row);zonaokHomeIncident(card,row);const detail=mk('button','zok-home-detail-btn','Detall');detail.type='button';detail.onclick=e=>{e.stopPropagation();zonaokHomeDetail(row)};card.append(detail);box.append(card);
    zonaokPaintResult(box.lastElementChild,row,()=>['home','away'].map(side=>teamFavorites.length?teamFavorites.some(({team})=>zonaokScoreTeamSide(row,team,side,favoriteLeague(team))):clubFavorites.some(({name})=>zonaokScoreClubSide(row,name,side))));
  }
- if(!rows.length)box.append(mk('div','empty','Els teus favorits no tenen partits aquesta setmana.'));
+ if(!rows.length){const empty=mk('div','empty','Els teus favorits no tenen partits aquesta setmana.');empty.dataset.zokNoOfficialMatches='';box.append(empty);}
  $$('#home-count').textContent=rows.length+' partits';
 }
 function emptyResults(message){const v=mk('div','empty');v.append(mk('div','',message));document.getElementById('results-list').append(v)}
@@ -5239,7 +5241,7 @@ window.ZonaOKRefreshMatches=window.ZonaOKRefreshSources=async function(){
 <script defer src="zonaok-gestos.js?v=20261218-lliscar-setmanes2"></script>
   <script defer src="zonaok-community.js?v=20261219-fases-partit1"></script>
   <script defer src="zonaok-live-incidents.js?v=20261218-home-visors1"></script>
-  <script defer src="zonaok-amistosos.js?v=20261219-minut-al-costat1"></script>
+  <script defer src="zonaok-amistosos.js?v=20261219-agenda-caixes1"></script>
   <script defer src="zonaok-resultats-7dies.js?v=20261219-pendent-2h1"></script>
   <script defer src="zonaok-player-totals.js?v=20261216-actes-fitxes1"></script>
   <script defer src="zonaok-golejadors.js?v=20261128-incidencies2"></script>

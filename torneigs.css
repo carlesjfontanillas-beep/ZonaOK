@@ -59,3 +59,16 @@
 @media(max-width:640px){.zok-t-stage-grid{grid-template-columns:minmax(0,1fr)}}
 .zok-tournaments [hidden]{display:none!important}
 .zok-tournaments .editrow label:has(select){overflow:hidden;padding:3px;margin:-3px}
+
+/* Dos nivells plegables: categoria i grup/quadre. */
+.zok-t-disclosure-head{display:flex;align-items:center;gap:8px;min-height:44px;list-style:none;cursor:pointer;padding:4px;box-sizing:border-box}
+.zok-t-disclosure-head::-webkit-details-marker{display:none}
+.zok-t-disclosure-head::before{content:'›';font-size:1.35rem;line-height:1;color:#ffcf77;flex:none}
+.zok-t-disclosure[open]>.zok-t-disclosure-head::before{transform:rotate(90deg)}
+.zok-t-disclosure .zok-t-disclosure-name{margin:0;min-width:0;overflow-wrap:anywhere}
+.zok-t-stage>.zok-t-disclosure-head>.zok-t-disclosure-name{color:#ffcf77;font-size:.95rem}
+.zok-t-disclosure-count{margin-inline-start:auto;white-space:nowrap;font-size:.74rem;color:#c7e0f5}
+.zok-t-disclosure-count:empty{display:none}
+.zok-t-disclosure[open]>.zok-t-disclosure-head{margin-bottom:5px;border-bottom:1px solid var(--line)}
+.zok-t-stage-grid,.zok-t-group-grid{align-items:start}
+.zok-t-disclosure .zok-t-team-group{background:transparent;padding:4px 0;border:0}

@@ -502,7 +502,8 @@ async function loadPrivateRecord(spec){
  return privateRecords[kind];
 }
 async function refreshPrivateRecords(){
- await Promise.all(Object.values(privateSpecs).map(loadPrivateRecord));paint();
+ const results=await Promise.allSettled(Object.values(privateSpecs).map(async spec=>{await loadPrivateRecord(spec);paint();}));
+ if(results.some(r=>r.status==='rejected'))throw Error('Còpia local parcial.');
 }
 async function savePrivateRecord(spec,raw,expected){
  if(root.indexedDB){
@@ -744,6 +745,9 @@ function drawTraining(r,home=false){
 }
 function integrate(host,rows,descending=false,counter=null,season=null,officialCount=null,render=drawCard){
  if(!host)return;
+ if(host.id==='home-cards'){
+   for(const node of host.querySelectorAll(':scope > [data-zok-no-official-matches]'))node.hidden=rows.length>0;
+ }
  for(const n of host.querySelectorAll(':scope > [data-friendly-id], :scope > [data-friendly-day]'))n.remove();
  const official=[...host.children].filter(x=>x.dataset.zokAgendaTime);
  const headings=new Map([...host.children].filter(n=>n.dataset.zokSeasonDay).map(n=>[n.dataset.zokSeasonDay,n]));
@@ -776,23 +780,31 @@ function integrate(host,rows,descending=false,counter=null,season=null,officialC
 }
 async function refreshPublic(){
  if(publicRead)return publicRead;
- async function fetchRows(path,decodeRows){const response=await root.fetch(path,{cache:'no-cache'});if(!response.ok)throw Error('Catàleg no disponible');return decodeRows(await response.text()).map(r=>({...r,visibility:'public'}));}
- publicRead=(async()=>{try{
-   const revision=trainingRevision,fRevision=friendlyRevision;
-   async function fetchShared(url,decoder){const r=await root.fetch(url,{cache:'no-store'});if(!r.ok)throw Error('Registre públic no disponible');
-     const txt=await r.text(),raw=JSON.parse(txt);return {rows:decoder(txt).map(row=>({...row,visibility:'public'})),removed:Array.isArray(raw.removed)?raw.removed.filter(id=>typeof id==='string'):[]};}
-   const results=await Promise.allSettled([fetchRows(PUBLIC,decode),
-     homeHost?fetchRows(TRAIN_PUBLIC,decodeTraining):Promise.resolve([]),
-     homeHost?fetchShared(trainingWriteUrl,decodeTraining):Promise.resolve({rows:[],removed:[]}),
-     fetchShared(friendlyWriteUrl,decode)]);
-   if(results[0].status==='fulfilled')legacyFriendlies=results[0].value;
-   if(results[3].status==='fulfilled'&&fRevision===friendlyRevision){uploadedFriendlies=results[3].value.rows;for(const id of results[3].value.removed)removedFriendly.add(id);}
+ async function fetchPacket(url,decoder,shared=false){
+   const controller=new AbortController(),timeout=root.setTimeout(()=>controller.abort(),8000);
+   try{
+     const r=await root.fetch(url,{cache:shared?'no-store':'no-cache',signal:controller.signal});
+     if(!r.ok)throw Error('Registre públic no disponible');
+     const txt=await r.text(),raw=shared?JSON.parse(txt):null;
+     return {rows:decoder(txt).map(row=>({...row,visibility:'public'})),removed:Array.isArray(raw?.removed)?raw.removed.filter(id=>typeof id==='string'):[]};
+   }finally{root.clearTimeout(timeout);}
+ }
+ const revision=trainingRevision,fRevision=friendlyRevision;
+ const reads=[
+   fetchPacket(PUBLIC,decode).then(p=>{legacyFriendlies=p.rows;}),
+   fetchPacket(friendlyWriteUrl,decode,true).then(p=>{if(fRevision===friendlyRevision){uploadedFriendlies=p.rows;for(const id of p.removed)removedFriendly.add(id);}})
+ ];
+ if(homeHost)reads.push(
+   fetchPacket(TRAIN_PUBLIC,decodeTraining).then(p=>{legacyTrainings=p.rows;}),
+   fetchPacket(trainingWriteUrl,decodeTraining,true).then(p=>{if(revision===trainingRevision){uploadedTrainings=p.rows;for(const id of p.removed)removedTraining.add(id);}})
+ );
+ function publish(){
    publicRows=withoutDuplicates(uploadedFriendlies,legacyFriendlies,fixtureKey).filter(r=>!removedFriendly.has(r.id));
-   if(results[1].status==='fulfilled')legacyTrainings=results[1].value;
-   if(results[2].status==='fulfilled'&&revision===trainingRevision){uploadedTrainings=results[2].value.rows;for(const id of results[2].value.removed)removedTraining.add(id);}
    publicTrainings=withoutDuplicates(uploadedTrainings,legacyTrainings,trainingKey).filter(r=>!removedTraining.has(r.id));
    paint();
- }finally{publicRead=null;}})();return publicRead;
+ }
+ publicRead=Promise.allSettled(reads.map(read=>read.then(publish))).finally(()=>{publicRead=null;});
+ return publicRead;
 }
 function sameTeamName(a,b){const key=x=>norm(x).replace(/^(?:fc barcelona|barca)$/,'barca').replace(/^(?:cp sant celoni|cpsc)$/,'sant celoni');return !!key(a)&&key(a)===key(b);}
 function matchesPlayerSide(t,members,scope){
@@ -1554,7 +1566,9 @@ function mount(){
  training.onclick=()=>{menu.open=false;void openTraining();};
  const tournament=button('+ Afegir torneig');
  tournament.onclick=()=>{menu.open=false;root.location.assign('torneigs.html#nou');};
- actions.append(add,training,tournament);menu.append(plus,actions);controls.prepend(menu);
+ const browseTournaments=button('Veure torneigs');
+ browseTournaments.onclick=()=>{menu.open=false;root.location.assign('torneigs.html');};
+ actions.append(add,training,tournament,browseTournaments);menu.append(plus,actions);controls.prepend(menu);
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;plus.focus();}});
  document.addEventListener('click',e=>{if(menu.open&&!menu.contains(e.target))menu.open=false;});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){void refreshPublic();void refreshEditorState();void syncPrivateEvents();}});
