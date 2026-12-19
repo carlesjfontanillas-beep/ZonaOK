@@ -43,7 +43,7 @@ export async function automaticFixtures(env,now=Date.now()){
  if(!memo||now-memo.at>=15000){
   const at=now;let promise;
   promise=(async()=>{
-   const r=await fetch(catalogue,{redirect:'error',cache:'no-store',signal:AbortSignal.timeout(6000)});
+   const r=await fetch(catalogue,{redirect:'manual',cache:'no-store',signal:AbortSignal.timeout(6000)});
    if(!r.ok||!r.body)throw Error('catalogue unavailable');
    const rd=r.body.getReader(),dec=new TextDecoder('utf-8',{fatal:true});
    let n=0,s='';
