@@ -1,6 +1,6 @@
 {
   "source": "RFEP",
-  "capturedAt": "2026-12-19T21:21:14.346Z",
+  "capturedAt": "2026-12-19T21:31:00.791Z",
   "rows": [
     {
       "leagueId": "3569",
@@ -30653,21 +30653,92 @@
       "leagueId": "3568",
       "matchId": "34497",
       "validated": true,
-      "capturedAt": "2026-12-19T21:21:14.346Z",
-      "homeScore": 5,
-      "awayScore": 1,
-      "matchStatus": "EN JOC",
+      "capturedAt": "2026-12-19T21:31:00.791Z",
+      "homeScore": 6,
+      "awayScore": 2,
+      "matchStatus": "FINAL",
       "startConfirmed": true,
       "halfTimeConfirmed": true,
       "secondPartStarted": true,
       "officialPeriod": 2,
-      "periodObservedAt": "2026-12-19T21:21:14.346Z",
+      "periodObservedAt": "2026-12-19T21:31:00.791Z",
       "teamFouls": {
         "home": 7,
-        "away": 5
+        "away": 6
       },
-      "teamFoulsObservedAt": "2026-12-19T21:21:14.346Z",
+      "teamFoulsObservedAt": "2026-12-19T21:31:00.791Z",
       "incidents": [
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "00:17",
+          "team": "CH CALDES RECAM LÀSER",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CH CALDES RECAM LÀSER",
+          "details": [
+            "6",
+            "FALTA CH CALDES RECAM LÀSER"
+          ],
+          "observedAt": "2026-12-19T21:31:00.791Z",
+          "eventId": "4c26ba79216929d0e029daa96d3e4108325a585f9e891960856ab478d68eece7"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "00:45",
+          "team": "REUS DEPORTIU BRASILIA",
+          "player": "ROJAS RAMIREZ, DIEGO",
+          "score": "6-2",
+          "ordinal": 1,
+          "description": "GOL REUS DEPORTIU BRASILIA",
+          "details": [
+            "6-2",
+            "GOL REUS DEPORTIU BRASILIA",
+            "ROJAS RAMIREZ, DIEGO",
+            "SALVAT CARBÓ,JOAN"
+          ],
+          "observedAt": "2026-12-19T21:31:00.791Z",
+          "playerId": "19424",
+          "assistPlayerId": "3905",
+          "eventId": "a4b644c9deda20089960d43c3b435410b76cb11509d86d72bddc85588f77142e"
+        },
+        {
+          "event": "timeout",
+          "period": "P2",
+          "matchClock": "02:11",
+          "team": "CH CALDES RECAM LÀSER",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TIEMPO MUERTO CH CALDES RECAM LÀSER",
+          "details": [
+            "TIEMPO MUERTO CH CALDES RECAM LÀSER"
+          ],
+          "observedAt": "2026-12-19T21:31:00.791Z",
+          "eventId": "05f372d2210e2daf1f499a2314cb90d938f3babdc85df3f3db411c42ad8c3468"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "02:11",
+          "team": "CH CALDES RECAM LÀSER",
+          "player": "JOSEPH DE RUEDA, ALEX",
+          "score": "5-2",
+          "ordinal": 1,
+          "description": "GOL CH CALDES RECAM LÀSER",
+          "details": [
+            "5-2",
+            "GOL CH CALDES RECAM LÀSER",
+            "JOSEPH DE RUEDA, ALEX",
+            "ANGLARILL BENAVENT,ERIC"
+          ],
+          "observedAt": "2026-12-19T21:31:00.791Z",
+          "playerId": "7623",
+          "assistPlayerId": "18562",
+          "eventId": "71abd116b447ace45e3402e36baf3e28f700157ed62a90e6c46053ba277ac9aa"
+        },
         {
           "event": "goal",
           "period": "P2",
@@ -31037,7 +31108,8 @@
           "eventId": "c4447d6206a1625aa21ad567870cdc7499cdc61d0b3d080716e46c10120504c5"
         }
       ],
-      "livePhase": "second"
+      "livePhase": "second",
+      "finalDetectedAt": "2026-12-19T21:30:33.251Z"
     },
     {
       "fixture": {
