@@ -3,6 +3,10 @@
 'use strict';
 const int=x=>Number.isInteger(x)&&x>=0,fmt=x=>int(x)?String(x):'',str=x=>typeof x==='string'?x.trim():'';
 const normName=x=>str(x).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,' ').trim().toUpperCase();
+function equivalentActaName(actual,person){
+ const expected=normName(person),parts=str(actual).split(',');
+ return normName(actual)===expected||(parts.length===2&&parts.every(p=>normName(p))&&normName(parts[1]+' '+parts[0])===expected);
+}
 function identity(url){try{const u=new URL(url);if(u.protocol!=='https:'||!['www.hoqueipatins.fecapa.cat','hoqueipatins.fecapa.cat'].includes(u.hostname)||u.username||u.password||u.port)return null;const l=u.searchParams.get('liga'),m=u.searchParams.get('partido');return /^\d{3,10}$/.test(l||'')&&/^\d{3,10}$/.test(m||'')?{leagueId:l,matchId:m,key:l+'|'+m,url:u.href}:null}catch{return null}}
 function canonicalActaURL(url){
  const official=identity(url);if(!official)return '';
@@ -44,7 +48,7 @@ function hcKeeperVerified(f,entry,id){
  const legacy=!status&&/^\d{4}-\d{2}-\d{2}$/.test(iso)&&iso<new Date().toISOString().slice(0,10);
  if(entry?.status!=='verified'||entry.details?.source!=='FECAPA'||!scores.every(int)||(!legacy&&!/^(final|finalitzat|acabat)$/i.test(status)))return false;
  if(reportedActaConflicts[id.key]&&!(Date.parse(entry.checkedAt)>Date.parse(reportedActaConflicts[id.key])))return false;
- try{const a=JSON.parse(entry.fingerprint);return a[0]===scores[0]&&a[1]===scores[1]&&(a[2]==='final'||(legacy&&a[2]===''))&&a[3]==='available';}catch{return false;}
+ try{const a=JSON.parse(entry.fingerprint);return a[0]===scores[0]&&a[1]===scores[1]&&(/^final$/i.test(a[2])||(legacy&&a[2]===''))&&a[3]==='available';}catch{return false;}
 }
 function officialKeeperScores(report){
  if(report?.validated!==true)return null;
@@ -85,7 +89,7 @@ function buildKeeperIndex(K,scope,catalog,master,state){
      if(a.position!=='goalkeeper'||!['home','away'].includes(a.side))continue;
      const key=a.leagueId+'|'+a.matchId,person=master.players?.[a.playerId];
      if(!byMatch.has(key))byMatch.set(key,{home:[],away:[]});
-     const disputed=!str(person?.name)||(!!str(a.actaName)&&normName(a.actaName)!==normName(person.name));
+     const disputed=!str(person?.name)||(!!str(a.actaName)&&!equivalentActaName(a.actaName,person.name));
      const conflict=reportedActaConflicts[key];
      byMatch.get(key)[a.side].push({...a,identityDisputed:disputed||!!(conflict&&!(Date.parse(a.checkedAt)>Date.parse(conflict)&&str(a.actaName)))});
    }
@@ -112,9 +116,9 @@ function matchData(id,row,catalog,master,state){
   else if(officialURL&&canonicalActaURL(a.actaUrl)===officialURL)aliases.push(a);
  }
  for(const a of exact.concat(aliases)){
-  if(String(a.leagueId)===id.leagueId&&a.position==='goalkeeper'){const person=people[a.playerId],name=str(person?.name);keeperRoster[a.side].push({...a,identityDisputed:!name||!!str(a.actaName)&&normName(a.actaName)!==normName(name)});}
+  if(String(a.leagueId)===id.leagueId&&a.position==='goalkeeper'){const person=people[a.playerId],name=str(person?.name);keeperRoster[a.side].push({...a,identityDisputed:!name||!!str(a.actaName)&&!equivalentActaName(a.actaName,name)});}
   if(seen.has(String(a.playerId)))continue;
-  const person=people[a.playerId];if(!person||!str(person.name))continue;const matchName=str(a.actaName)||str(person.name);if(!matchName)continue;seen.add(String(a.playerId));sides[a.side].push({...a,name:matchName,identityDisputed:!!str(a.actaName)&&normName(a.actaName)!==normName(person.name)});
+  const person=people[a.playerId];if(!person||!str(person.name))continue;const matchName=str(a.actaName)||str(person.name);if(!matchName)continue;seen.add(String(a.playerId));sides[a.side].push({...a,name:matchName,identityDisputed:!!str(a.actaName)&&!equivalentActaName(a.actaName,person.name)});
  }
  for(const side of Object.values(sides))side.sort((a,b)=>(a.shirtNumber??999)-(b.shirtNumber??999)||a.name.localeCompare(b.name,'ca'));
  const entry=state?.matches?.[id.key],details=entry?.details?.source==='FECAPA'?entry.details:entry?{}:hcSupplementalDetails(id,fixture,state);

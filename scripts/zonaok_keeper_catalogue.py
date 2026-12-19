@@ -26,6 +26,11 @@ def norm(value):
     s = unicodedata.normalize("NFD", str(value or "")).upper()
     return " ".join(re.sub(r"[^A-Z0-9]+", " ", "".join(c for c in s if not unicodedata.combining(c))).split())
 
+def equivalent_acta_name(actual, person):
+    wanted = norm(person)
+    parts = str(actual or "").split(",")
+    return norm(actual) == wanted or (len(parts) == 2 and all(norm(p) for p in parts) and norm(parts[1] + " " + parts[0]) == wanted)
+
 def num(v, scope=""):
     s = str(v or "").removeprefix(scope + ":")
     return s if NUM.fullmatch(s) else ""
@@ -75,7 +80,7 @@ def hc(root):
         official = norm(row.get("actaName"))
         person = norm(people.get(str(row.get("playerId")), {}).get("name"))
         conflict = REVIEW.get(k)
-        wrong = not person or bool(official and official != person)
+        wrong = not person or bool(official and not equivalent_acta_name(row.get("actaName"), person))
         if conflict and (not official or row.get("checkedAt", "") <= conflict):
             wrong = True
         rosters[k].append({**row, "identityDisputed": wrong})
@@ -101,7 +106,7 @@ def hc(root):
             fingerprint = json.loads(st["fingerprint"])
         except (KeyError, TypeError, ValueError):
             continue
-        if not isinstance(fingerprint, list) or fingerprint[:2] != score or len(fingerprint) < 4 or fingerprint[2] not in (("", "final") if legacy else ("final",)) or fingerprint[3] != "available":
+        if not isinstance(fingerprint, list) or fingerprint[:2] != score or len(fingerprint) < 4 or str(fingerprint[2]).lower() not in (("", "final") if legacy else ("final",)) or fingerprint[3] != "available":
             continue
         allowed = roster("HC", rosters[k])
         if allowed:
