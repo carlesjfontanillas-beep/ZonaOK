@@ -69,7 +69,7 @@ const FRIENDLY_EVENTS={goal:'Gol',foul:'Falta',direct:'Falta directa',penalty:'P
 // Controls and order from the En joc incidence sheet, using the friendly's private record.
 const FRIENDLY_PHASES={start:'Inici del partit',first:'1a part',break:'Mitja part',second:'2a part',final:'Final del partit'};
 const FRIENDLY_PHASE_TILES={start:['▶','Inici'],first:['①','1a part'],break:['Ⅱ','Mitja part'],second:['②','2a part'],final:['■','Final']};
-const FRIENDLY_EVENT_TILES={goal:['⚽','Gol'],foul:['✋','Falta'],direct:['➜','F. directa'],penalty:['◎','Penal'],blue:['▣','Blava'],red:['🟥','Vermella'],timeout:['◷','Temps mort']};
+const FRIENDLY_EVENT_TILES={goal:['⚽','Gol'],foul:['✋','Falta'],direct:['➜','F. directa'],penalty:['◎','Penal'],blue:['🟦','Blava'],red:['🟥','Vermella'],timeout:['◷','Temps mort']};
 const friendlyPhase=kind=>Object.hasOwn(FRIENDLY_PHASES,kind);
 function latestFriendlyPhase(log){return log.slice().reverse().find(e=>friendlyPhase(e.kind));}
 function friendlyMatchMinute(record,log,now=Date.now()){
@@ -1244,7 +1244,8 @@ async function openFriendlyLive(requested,official=null){
   }
   const player=make('input'),playerLabel=make('label','zok-friendly-field','Jugador/a (opcional)'),picker=make('select'),rosterHint=make('small','zok-friendly-note','Tria primer un equip.');
   player.type='text';player.maxLength=80;player.autocomplete='off';player.placeholder='Escriu el nom';player.hidden=true;
-  picker.disabled=true;picker.append(make('option','','Sense jugador/a'));playerLabel.append(picker,player,rosterHint);
+  picker.disabled=true;picker.append(make('option','','Sense jugador/a'));playerLabel.append(picker,player);
+  rosterHint.id='zok-live-roster-guide';picker.setAttribute('aria-describedby',rosterHint.id);player.setAttribute('aria-describedby',rosterHint.id);
   const loadedRosters={};
    let rosterRequest=0;
    async function loadLiveRoster(side){
@@ -1273,7 +1274,7 @@ async function openFriendlyLive(requested,official=null){
     }catch{if(isCurrent())rosterHint.textContent='No s’ha pogut carregar la plantilla. '+fallbackHint;}
    }
    picker.addEventListener('change',()=>{player.value=picker.value==='manual'?'':picker.value;player.hidden=picker.value!=='manual';if(!player.hidden)player.focus();});
-   detailFields.append(minuteLabel);
+   detailFields.append(playerLabel,minuteLabel,rosterHint);
   const eventArea=make('fieldset','zok-friendly-live-mode'),eventButtons=make('div','zok-friendly-live-events'),ledger=make('details','zok-friendly-live-history'),summary=make('summary'),entries=make('ol');
   ledger.open=true;ledger.append(summary,entries);
   const counters=make('p','zok-friendly-live-counters');counters.setAttribute('aria-live','polite');
@@ -1335,7 +1336,7 @@ async function openFriendlyLive(requested,official=null){
   if(official)form.append(make('strong','zok-friendly-official-source','Marcador oficial · FECAPA'));
   if(online)form.append(make('p','zok-friendly-note','Anotacions dels usuaris · No són dades oficials de FECAPA.'));
   form.append(board);if(provisional)form.append(provisional);
-  form.append(phaseControls,detailFields,mode,playerLabel,eventArea,counters,ledger,
+  form.append(phaseControls,mode,detailFields,eventArea,counters,ledger,
     make('p','zok-friendly-note',online?'Les anotacions són públiques a ZonaOK. No canvien el marcador, l’acta ni les estadístiques oficials.':official?'Les anotacions es desen en aquest dispositiu. No canvien el marcador, l’acta ni les estadístiques oficials.':shared?'El marcador es publica. Les incidències i els noms que anotis queden a la còpia privada.':'El marcador i les incidències es desen a la còpia privada.'),status,footer);
   form.onsubmit=async e=>{
    e.preventDefault();if(busy)return;

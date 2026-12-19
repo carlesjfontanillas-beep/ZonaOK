@@ -282,12 +282,12 @@ body main.app .zok-home-heading .zok-home-heading-side{
 .zok-friendly-live-stage-buttons button{padding-inline:1px;font-size:clamp(9px,2.4vw,12px);min-height:44px}
 .zok-friendly-live-glyph{display:block;font-size:16px;line-height:1.04;margin-bottom:3px}
 .zok-friendly-live-stage-buttons button[aria-pressed=true]{opacity:1;border-color:#fbc252;background:#fbc252;color:#10283c}
-.zok-friendly-live > .zok-friendly-field{display:grid;gap:3px}
-.zok-friendly-live > .zok-friendly-field :is(select,input){width:100%;min-height:44px;font-size:16px}
-.zok-friendly-live > .zok-friendly-field .zok-friendly-note:empty{display:none}
-.zok-friendly-live-fields{grid-template-columns:minmax(0,1fr)}
-.zok-friendly-live-fields .zok-friendly-field{display:flex;align-items:center;justify-content:space-between}
-.zok-friendly-live-fields .zok-friendly-field input{width:64px;min-height:36px}
+.zok-friendly-live-fields{grid-template-columns:minmax(0,1fr) clamp(58px,19%,76px);align-items:start;gap:5px 8px}
+.zok-friendly-live-fields>.zok-friendly-field{display:grid;gap:3px;min-width:0}
+.zok-friendly-live .zok-friendly-live-fields :is(select,input){box-sizing:border-box;width:100%;min-width:0;min-height:44px;font-size:16px}
+.zok-friendly-live-fields>label:nth-child(2) input{text-align:center;font-variant-numeric:tabular-nums}
+.zok-friendly-live-fields>.zok-friendly-note{grid-column:1/-1}
+.zok-friendly-live-fields>.zok-friendly-note:empty{display:none}
 
 /* Compact team/favourite rows: a pencil fits beside the friendly badge and duration. */
 .match.zok-friendly-card button.zok-friendly-more-icon,button.zok-friendly-more.zok-friendly-more-icon{
