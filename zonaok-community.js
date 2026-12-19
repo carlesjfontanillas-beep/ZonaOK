@@ -97,7 +97,7 @@ function getShared(row){
  return matches.length===1?matches[0]:null;
 }
 function summarizeEvents(events,shared){
- const totals={home:0,away:0,homeFouls:0,awayFouls:0,hasEvents:false};const seen=new Set();
+ const totals={home:0,away:0,homeFouls:0,awayFouls:0,hasEvents:false,phase:''};const seen=new Set();
  for(const event of events){
   if(!event)continue;
   const kind=event.kind,side=shared?event.side:event.team;
@@ -105,6 +105,7 @@ function summarizeEvents(events,shared){
   if(!phase&&(!['goal','foul','direct','penalty','blue','red'].includes(kind)||!['home','away'].includes(side)))continue;
   if(shared){if(!uuid.test(event.id)||seen.has(event.id))continue;seen.add(event.id);}
   totals.hasEvents=true;
+  if(phase)totals.phase=kind==='final'?'end':kind;
   if(kind==='goal')totals[side]++;
   if(kind==='foul')totals[side+'Fouls']++;
  }
@@ -115,7 +116,7 @@ function acceptScore(id,feed){
  const prev=scores.get(id);if(prev&&feed.revision<prev.revision)return;
  const next=summarizeEvents(feed.events,true);
  scores.set(id,{...next,revision:feed.revision});
- if((next.hasEvents||prev?.hasEvents)&&['home','away','homeFouls','awayFouls','hasEvents'].some(k=>next[k]!==prev?.[k]))
+ if((next.hasEvents||prev?.hasEvents)&&['home','away','homeFouls','awayFouls','hasEvents','phase'].some(k=>next[k]!==prev?.[k]))
   window.dispatchEvent(new CustomEvent('zonaok:community-score',{detail:{id}}));
 }
 function pollScore(match){

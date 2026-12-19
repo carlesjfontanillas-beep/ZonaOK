@@ -914,6 +914,9 @@ body main.app #home-cards.zok-home-paged[data-visors="2"]>.zok-friendly-card.zok
 #home-cards>.zok-home-official[data-zok-duel-state="pending"] .zok-duel-state{background:#ffefd0;color:#633f00}
 #home-cards>.zok-home-official .zok-duel-full-date{display:none!important}
 #home-cards>.zok-home-official .zok-duel-user-fouls{display:none!important}
+#home-cards>.zok-home-official .zok-duel-provenance{display:none;font-size:.86em;font-weight:650;line-height:1.15;text-align:center}
+#home-cards[data-visors="1"]>.zok-home-official .zok-duel-provenance:not([hidden]),#home-cards[data-visors="2"]>.zok-home-official .zok-duel-provenance:not([hidden]){display:block}
+#home-cards:is([data-visors="1"],[data-visors="2"])>.zok-home-official .middle .zok-duel-state{flex-direction:column;gap:2px}
 #home-cards[data-visors="1"]>.zok-home-official .zok-duel-user-fouls:not([hidden]){display:inline-flex!important;justify-content:center;max-width:100%;margin-top:5px;padding:2px 6px;border-radius:6px;color:#16344b;background:#ffeff3;font-size:clamp(10px,2.7vw,13px);line-height:1.15;font-weight:750;white-space:nowrap}
 #home-cards>.zok-home-official .zok-duel-action{display:inline-grid!important;place-items:center;flex:none;width:30px;height:28px;min-height:0!important;padding:0!important;margin:0!important;border:1px solid #234f67!important;border-radius:8px;background:#153d57!important;color:#fff!important}
 #home-cards>.zok-home-official .zok-duel-action svg{width:16px;height:16px}
@@ -3486,7 +3489,8 @@ function zonaokDuelEnhance(card,row){
  date.append(mk('small','zok-duel-state zok-duel-mini-state'));
  const top=card.querySelector('.match-top'),rail=mk('div','zok-duel-rail'),state=mk('small','zok-duel-state');
  const fed=top.querySelector('.zok-fed-label');if(fed)rail.append(fed);top.append(rail);
- state.append(mk('span','zok-duel-status-long'),mk('span','zok-duel-status-short'));
+ const provenance=mk('small','zok-duel-provenance');provenance.hidden=true;
+ state.append(mk('span','zok-duel-status-long'),mk('span','zok-duel-status-short'),provenance);
  const fouls=mk('small','zok-duel-user-fouls');fouls.hidden=true;card.querySelector('.middle').append(state,fouls);
  const bell=zonaokDuelAction('button','bell','Avisos per partit encara no disponibles');
  bell.type='button';bell.disabled=true;bell.hidden=true;rail.append(bell);
@@ -3507,7 +3511,15 @@ function zonaokDuelEnhance(card,row){
 function zonaokDuelSync(card,row,liveLabel){
  let [state,long,short]=zonaokDuelState(row,liveLabel,localDate());
  const community=!scorePresent(row)?window.ZonaOKCommunity?.communityScore?.(row):null;
- if(community){state='live';long=community.shared?'Usuaris · Provisional':'Notes privades';short=community.shared?'Usuaris':'Privat';}
+ const origin=community?(community.shared?'Usuaris · Provisional':'Notes privades'):'';
+ const markedPhase=({start:'Inici',first:'1a part',break:'Mitja part',second:'2a part',end:'Final'})[community?.phase]||'';
+ if(community){state='live';long=markedPhase||origin;short=markedPhase||(community.shared?'Usuaris':'Privat');}
+ const provenance=card.querySelector('.zok-duel-provenance'),badge=card.querySelector('.middle .zok-duel-state'),compact=card.querySelector('.zok-duel-mini-state');
+ if(provenance){provenance.hidden=!markedPhase;provenance.textContent=markedPhase?origin:'';}
+ for(const node of [badge,compact])if(node){
+  if(markedPhase){node.setAttribute('aria-label',markedPhase+' · '+origin);node.title=markedPhase+' · '+origin;}
+  else if(node.hasAttribute('aria-label')){node.removeAttribute('aria-label');node.removeAttribute('title');}
+ }
  card.dataset.zokDuelState=state;
  card.toggleAttribute('data-zok-duel-provisional',!!community);
  card.querySelector('.zok-duel-status-long').textContent=long;
@@ -5221,7 +5233,7 @@ window.ZonaOKRefreshMatches=window.ZonaOKRefreshSources=async function(){
 })();
 </script>
 <script defer src="zonaok-gestos.js?v=20261218-lliscar-setmanes2"></script>
-  <script defer src="zonaok-community.js?v=20261219-marcador-faltes1"></script>
+  <script defer src="zonaok-community.js?v=20261219-fases-partit1"></script>
   <script defer src="zonaok-live-incidents.js?v=20261218-home-visors1"></script>
   <script defer src="zonaok-amistosos.js?v=20261219-minut-al-costat1"></script>
   <script defer src="zonaok-resultats-7dies.js?v=20261219-acta-grup1"></script>
