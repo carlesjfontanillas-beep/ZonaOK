@@ -20990,21 +20990,201 @@
         "matchId": "146666",
         "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4775&vista=calendar&partido=146666"
       },
-      "observedAt": "2026-12-19T17:48:03.105Z",
-      "homeScore": 2,
+      "observedAt": "2026-12-19T18:04:11.616Z",
+      "homeScore": 3,
       "awayScore": 2,
       "matchStatus": "EN JOC",
       "startConfirmed": true,
       "halfTimeConfirmed": true,
       "secondPartStarted": true,
       "officialPeriod": 2,
-      "periodObservedAt": "2026-12-19T17:48:03.105Z",
+      "periodObservedAt": "2026-12-19T18:04:11.616Z",
       "teamFouls": {
-        "home": 7,
-        "away": 9
+        "home": 10,
+        "away": 12
       },
-      "teamFoulsObservedAt": "2026-12-19T17:48:03.105Z",
+      "teamFoulsObservedAt": "2026-12-19T18:04:11.616Z",
       "incidents": [
+        {
+          "event": "directFoul",
+          "period": "P2",
+          "matchClock": "06:31",
+          "team": "IGUALADA FEMENÍ GRUPO GUZMÁN",
+          "player": "#3 SAD SGRO, MARTINA",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA DIRECTA PER A IGUALADA FEMENÍ GRUPO GUZMÁN",
+          "details": [
+            "FALTA DIRECTA PER A IGUALADA FEMENÍ GRUPO GUZMÁN",
+            "#3 SAD SGRO, MARTINA",
+            "SENSE GOL"
+          ],
+          "eventId": "edbbe92cc00827a40afee49adf42b510da2d926a0c578ec28af9eada431ec4fb",
+          "observedAt": "2026-12-19T18:04:11.616Z"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "06:37",
+          "team": "AMETLLER ORIGEN CP VILAFRANCA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA AMETLLER ORIGEN CP VILAFRANCA",
+          "details": [
+            "10",
+            "FALTA AMETLLER ORIGEN CP VILAFRANCA"
+          ],
+          "eventId": "09307bbed06d8adafed109f08bbc4b0fee8194cde0eee5e4ba4ff65aa52a3431",
+          "observedAt": "2026-12-19T18:04:11.616Z"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "06:41",
+          "team": "IGUALADA FEMENÍ GRUPO GUZMÁN",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA IGUALADA FEMENÍ GRUPO GUZMÁN",
+          "details": [
+            "12",
+            "FALTA IGUALADA FEMENÍ GRUPO GUZMÁN"
+          ],
+          "eventId": "38bfe49ddfce57a36829740494dda93905adc6e775b483b65739839ce23dfb49",
+          "observedAt": "2026-12-19T18:04:11.616Z"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "07:07",
+          "team": "AMETLLER ORIGEN CP VILAFRANCA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA AMETLLER ORIGEN CP VILAFRANCA",
+          "details": [
+            "9",
+            "FALTA AMETLLER ORIGEN CP VILAFRANCA"
+          ],
+          "eventId": "410dc8679d91fb066449f48a73d203b3abed3d1a6f04ca04097c2d214d1cdf82",
+          "observedAt": "2026-12-19T18:04:11.616Z"
+        },
+        {
+          "event": "timeout",
+          "period": "P2",
+          "matchClock": "10:43",
+          "team": "AMETLLER ORIGEN CP VILAFRANCA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TEMPS MORT",
+          "details": [
+            "TEMPS MORT",
+            "AMETLLER ORIGEN CP VILAFRANCA"
+          ],
+          "eventId": "d69408c505324f496684417cfb4548a6d956f41cae5056986e1df21d32b62363",
+          "observedAt": "2026-12-19T18:04:11.616Z"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "10:57",
+          "team": "IGUALADA FEMENÍ GRUPO GUZMÁN",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA IGUALADA FEMENÍ GRUPO GUZMÁN",
+          "details": [
+            "11",
+            "FALTA IGUALADA FEMENÍ GRUPO GUZMÁN"
+          ],
+          "eventId": "d41f0c944c7a0843dad0c953fa8561a5e4b48f04f1664931459379a31f22b274",
+          "observedAt": "2026-12-19T18:04:11.616Z"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "10:58",
+          "team": "AMETLLER ORIGEN CP VILAFRANCA",
+          "player": "#34 VAZQUEZ ESCRIBA, LUCIA",
+          "score": "3-2",
+          "ordinal": 1,
+          "description": "GOL AMETLLER ORIGEN CP VILAFRANCA",
+          "details": [
+            "3 - 2",
+            "GOL AMETLLER ORIGEN CP VILAFRANCA",
+            "#34 VAZQUEZ ESCRIBA, LUCIA"
+          ],
+          "eventId": "0d164fcc23cee9f80e38c19544b1b9f2638c998c6c4e95bc1e23df2d8300a1d7",
+          "observedAt": "2026-12-19T18:04:11.616Z"
+        },
+        {
+          "event": "penalty",
+          "period": "P2",
+          "matchClock": "10:58",
+          "team": "AMETLLER ORIGEN CP VILAFRANCA",
+          "player": "#34 VAZQUEZ ESCRIBA, LUCIA",
+          "score": "",
+          "ordinal": 1,
+          "description": "PENAL PER A AMETLLER ORIGEN CP VILAFRANCA",
+          "details": [
+            "PENAL PER A AMETLLER ORIGEN CP VILAFRANCA",
+            "#34 VAZQUEZ ESCRIBA, LUCIA",
+            "Gol de penal"
+          ],
+          "eventId": "61aef040560d6329367be4727f4cefb637e0fb8b59d4199104b770b993e8f3e3",
+          "observedAt": "2026-12-19T18:04:11.616Z"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "13:09",
+          "team": "AMETLLER ORIGEN CP VILAFRANCA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA AMETLLER ORIGEN CP VILAFRANCA",
+          "details": [
+            "8",
+            "FALTA AMETLLER ORIGEN CP VILAFRANCA"
+          ],
+          "eventId": "576799d9c91227d1b9a3d7aa1bf40e1405d4e1101138dabbf0d62c15984e003f",
+          "observedAt": "2026-12-19T18:04:11.616Z"
+        },
+        {
+          "event": "directFoul",
+          "period": "P2",
+          "matchClock": "13:41",
+          "team": "AMETLLER ORIGEN CP VILAFRANCA",
+          "player": "#6 FERRER BERTRAN, AINA",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA DIRECTA PER A AMETLLER ORIGEN CP VILAFRANCA",
+          "details": [
+            "FALTA DIRECTA PER A AMETLLER ORIGEN CP VILAFRANCA",
+            "#6 FERRER BERTRAN, AINA",
+            "SENSE GOL"
+          ],
+          "eventId": "5bd6500bb30bac36c5554e958cfc388a59345110035233e5b62d063803b1ce84",
+          "observedAt": "2026-12-19T18:04:11.616Z"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "13:41",
+          "team": "IGUALADA FEMENÍ GRUPO GUZMÁN",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA IGUALADA FEMENÍ GRUPO GUZMÁN",
+          "details": [
+            "10",
+            "FALTA IGUALADA FEMENÍ GRUPO GUZMÁN"
+          ],
+          "eventId": "cb4bb2d0d2a35577e4b9eb586d4acea1ebc1f65541614e0c07eb3eff540890bb",
+          "observedAt": "2026-12-19T18:04:11.616Z"
+        },
         {
           "event": "foul",
           "period": "P2",
@@ -21491,21 +21671,103 @@
         "matchId": "146664",
         "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4775&vista=calendar&partido=146664"
       },
-      "observedAt": "2026-12-19T17:54:50.902Z",
+      "observedAt": "2026-12-19T18:04:11.618Z",
       "matchStatus": "EN JOC",
       "homeScore": 2,
       "awayScore": 2,
       "teamFouls": {
-        "home": 9,
+        "home": 11,
         "away": 4
       },
-      "teamFoulsObservedAt": "2026-12-19T17:54:50.902Z",
+      "teamFoulsObservedAt": "2026-12-19T18:04:11.618Z",
       "officialPeriod": 2,
-      "periodObservedAt": "2026-12-19T17:54:50.902Z",
+      "periodObservedAt": "2026-12-19T18:04:11.618Z",
       "startConfirmed": true,
       "halfTimeConfirmed": true,
       "secondPartStarted": true,
       "incidents": [
+        {
+          "event": "timeout",
+          "period": "P2",
+          "matchClock": "09:18",
+          "team": "CP VILANOVA LA DAURADA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TEMPS MORT",
+          "details": [
+            "TEMPS MORT",
+            "CP VILANOVA LA DAURADA"
+          ],
+          "eventId": "556df73236d2a30ee3815aafd08c8c696983e43e449140e28d7df47ffaa33db8",
+          "observedAt": "2026-12-19T18:04:11.618Z"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "13:42",
+          "team": "CP VILANOVA LA DAURADA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CP VILANOVA LA DAURADA",
+          "details": [
+            "11",
+            "FALTA CP VILANOVA LA DAURADA"
+          ],
+          "eventId": "789ef1231fdc099dd31e0e69d1f0aefe815635e74fa546ffb8ad1bad99d28692",
+          "observedAt": "2026-12-19T18:04:11.618Z"
+        },
+        {
+          "event": "directFoul",
+          "period": "P2",
+          "matchClock": "14:18",
+          "team": "ROTOTANK BIGUES I RIELLS",
+          "player": "#47 PALACIOS PEREZ, ELENA",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA DIRECTA PER A ROTOTANK BIGUES I RIELLS",
+          "details": [
+            "FALTA DIRECTA PER A ROTOTANK BIGUES I RIELLS",
+            "#47 PALACIOS PEREZ, ELENA",
+            "SENSE GOL"
+          ],
+          "eventId": "6f2e35ad837e745bfad2899c82f6967462c05f11740b832cd5bcae021e8368a9",
+          "observedAt": "2026-12-19T18:04:11.618Z"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "14:18",
+          "team": "CP VILANOVA LA DAURADA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CP VILANOVA LA DAURADA",
+          "details": [
+            "10",
+            "FALTA CP VILANOVA LA DAURADA"
+          ],
+          "eventId": "a2ffe14e752ee415b9cb0dd99c9ffa8133f40a3e6d7af69dfdf2df8a06298bda",
+          "observedAt": "2026-12-19T18:04:11.618Z"
+        },
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "14:18",
+          "team": "CP VILANOVA LA DAURADA",
+          "player": "#7 CORDOBA JUNCA, MARIA",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARGETA GROGA CP VILANOVA LA DAURADA",
+          "details": [
+            "TARGETA GROGA CP VILANOVA LA DAURADA",
+            "#7 CORDOBA JUNCA, MARIA"
+          ],
+          "cardType": "yellow",
+          "eventId": "bcfeb4ca183f1ee3a5a3b4ad832861acb07198d49a664d67e5c7789d51390ad3",
+          "observedAt": "2026-12-19T18:04:11.618Z"
+        },
         {
           "event": "foul",
           "period": "P2",
