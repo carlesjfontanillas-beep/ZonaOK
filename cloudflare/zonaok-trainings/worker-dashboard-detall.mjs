@@ -1,0 +1,264 @@
+const origins=new Set(['https://carlesjfontanillas-beep.github.io','https://zonaok.github.io']);
+const trainingsSchema='zonaok-entrenaments-v1';
+const friendlySchema='zonaok-amistosos-v1';
+const types=new Set(['Club o equip','Selecció catalana','Selecció espanyola','Selecció territorial','Tecnificació','Jornada 3x3','Altres entrenaments']);
+const cats=new Set(['','Prebenjamí','Benjamí','Aleví','Infantil','Juvenil','Júnior','MiniFem','FEM 13','FEM 15','FEM 17','FEM 19','Veterans','Sènior']);
+const cardColors=new Set(['default','blue','green','purple','rose','amber','slate']);
+function options(input){
+ const {cardColor,durationMinutes}=input;
+ if(cardColor!==undefined&&!(typeof cardColor==='string'&&(cardColors.has(cardColor)||/^#[0-9a-f]{6}$/i.test(cardColor))))return null;
+ if(durationMinutes!==undefined&&durationMinutes!==null&&
+    (!Number.isInteger(durationMinutes)||durationMinutes<30||durationMinutes>720||durationMinutes%30!==0))return null;
+ if(input.allDay===true&&durationMinutes!=null)return null;
+ return {...(cardColor!==undefined?{cardColor:cardColor.toLowerCase()}:{}),...(durationMinutes!==undefined?{durationMinutes}:{})};
+}
+const keyRe=/^[A-Za-z0-9_-]{43}$/;
+const idRe=/^[a-zA-Z0-9-]{12,60}$/;
+const normalize=s=>s.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const headersFor=(origin)=>({'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','Vary':'Origin','X-Content-Type-Options':'nosniff',
+ ...(origins.has(origin)?{'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Methods':'GET,POST,OPTIONS','Access-Control-Allow-Headers':'Authorization,Content-Type'}:{})});
+function reply(data,status,origin){return new Response(JSON.stringify(data),{status,headers:headersFor(origin)});}
+function training(input){
+ if(!input||typeof input!=='object'||Array.isArray(input))return null;
+ const {id,type,date,time,category='',venue,allDay}=input;
+ if(Object.keys(input).some(k=>!['id','type','date','time','category','venue','allDay','cardColor','durationMinutes'].includes(k)))return null;
+ const extra=options(input);if(!extra)return null;
+ if(typeof id!=='string'||!idRe.test(id)||!types.has(type)||!cats.has(category))return null;
+ if(typeof date!=='string'||!/^20\d\d-\d\d-\d\d$/.test(date))return null;
+ const d=new Date(date+'T12:00:00Z');
+ if(!Number.isFinite(+d)||d.toISOString().slice(0,10)!==date)return null;
+ if(typeof time!=='string'||(allDay===true?time!=='':!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(time)))return null;
+ if(allDay!==undefined&&typeof allDay!=='boolean')return null;
+ if(typeof venue!=='string'||venue.length>160||/[<>\p{Cc}\p{Cf}]/u.test(venue)||!normalize(venue))return null;
+ return {id,type,date,time,venue:venue.trim(),category,...(allDay===true?{allDay:true}:{}),...extra};
+}
+const tzNow=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid',dateStyle:'short',timeStyle:'short',hourCycle:'h23'}).format(new Date());
+const matchPhases=new Set(['start','first','break','second','final']);
+const matchEventKinds=new Set(['goal','foul','direct','penalty','yellow','blue','red','timeout']);
+const publicStatGroups={homeScorers:['home',false],awayScorers:['away',false],homeKeepers:['home',true],awayKeepers:['away',true]};
+const publicPlayerId=id=>typeof id==='string'&&/^[1-9][0-9]{0,15}$/.test(id);
+const shape=(x,fields)=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).every(k=>fields.includes(k));
+function publicDetail(d,match){
+ if(!shape(d,['revision','events','stats','winner'])||!Number.isSafeInteger(d.revision)||d.revision<1||d.revision>1000000||!Array.isArray(d.events)||d.events.length>400)return null;
+ const events=[];
+ for(const e of d.events){
+   const minute=e?.minute;
+   if(minute!==null&&(!Number.isInteger(minute)||minute<0||minute>199))return null;
+   if(matchPhases.has(e?.kind)){
+     if(!shape(e,['team','kind','minute','at'])||e.team!==null||minute===null||!Number.isSafeInteger(e.at)||e.at<0||e.at>Date.now()+300000)return null;
+     events.push({team:null,kind:e.kind,minute,at:e.at});
+   }else{
+     if(!shape(e,['team','kind','minute','playerId'])||!['home','away'].includes(e.team)||!matchEventKinds.has(e.kind)||(e.playerId!==undefined&&!publicPlayerId(e.playerId)))return null;
+     events.push({team:e.team,kind:e.kind,minute,...(e.playerId!==undefined?{playerId:e.playerId}:{})});
+   }
+ }
+ const stats={};
+ if(d.stats!==undefined){
+   if(!shape(d.stats,Object.keys(publicStatGroups)))return null;
+   for(const [key,items] of Object.entries(d.stats)){
+     if(!Array.isArray(items)||items.length>20)return null;
+     const [side,keeper]=publicStatGroups[key],limit=match[((side==='home')!==keeper?'home':'away')+'Score'],seen=new Set();let sum=0;
+     for(const x of items){
+       if(!shape(x,['playerId','goals'])||!publicPlayerId(x.playerId)||seen.has(x.playerId)||!Number.isInteger(x.goals)||x.goals<(keeper?0:1)||x.goals>99)return null;
+       seen.add(x.playerId);sum+=x.goals;
+     }
+     if(items.length&&(limit===null||sum>limit))return null;
+     if(items.length)stats[key]=items.map(x=>({playerId:x.playerId,goals:x.goals}));
+   }
+ }
+ if(d.winner!==undefined&&(!['home','away'].includes(d.winner)||match.homeScore===null||match.homeScore!==match.awayScore))return null;
+ if((events.length||Object.keys(stats).length||d.winner!==undefined)&&match.date+' '+match.time>tzNow())return null;
+ return {revision:d.revision,events,...(Object.keys(stats).length?{stats}:{}),...(d.winner!==undefined?{winner:d.winner}:{})};
+}
+function friendly(input){
+ if(!input||typeof input!=='object'||Array.isArray(input))return null;
+ const {id,category,home,away,venue,date,time,homeScore,awayScore}=input;
+ if(Object.keys(input).some(k=>!['id','category','home','away','venue','date','time','homeScore','awayScore','cardColor','durationMinutes','detail'].includes(k)))return null;
+ const extra=options(input);if(!extra)return null;
+ const label=(value,length,optional=false)=>typeof value==='string'&&value.length<=length&&!/[<>\p{Cc}\p{Cf}]/u.test(value)&&(optional||!!normalize(value));
+ const side=t=>t&&typeof t==='object'&&!Array.isArray(t)&&Object.keys(t).length===3&&['HC','HE','WS'].includes(t.scope)&&label(t.name,120)&&label(t.category,100);
+ const tkey=t=>[t.scope,normalize(t.category),normalize(t.name)].join('|');
+ if(typeof id!=='string'||!idRe.test(id)||!label(category,100)||!side(home)||!side(away)||tkey(home)===tkey(away)||!label(venue,160,true))return null;
+ if(typeof date!=='string'||!/^20\d\d-\d\d-\d\d$/.test(date)||typeof time!=='string'||!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(time))return null;
+ const d=new Date(date+'T12:00:00Z');
+ if(!Number.isFinite(+d)||d.toISOString().slice(0,10)!==date)return null;
+ if(!(homeScore===null&&awayScore===null)&&![homeScore,awayScore].every(s=>Number.isInteger(s)&&s>=0&&s<=99))return null;
+ if(homeScore!==null&&date+' '+time>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid',dateStyle:'short',timeStyle:'short',hourCycle:'h23'}).format(new Date()))return null;
+ const match={id,category,home:{name:home.name,category:home.category,scope:home.scope},
+   away:{name:away.name,category:away.category,scope:away.scope},venue,date,time,homeScore,awayScore,...extra};
+ if(Object.hasOwn(input,'detail')){const detail=publicDetail(input.detail,match);if(!detail)return null;match.detail=detail;}
+ return match;
+}
+const signedToken=/^z1\.([A-Za-z0-9_-]{43})\.(\d{10})\.([A-Za-z0-9_-]{43})$/;
+const enc=new TextEncoder();
+const encode64=bytes=>btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/g,'');
+const decode64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0));
+async function importKey(secret){return crypto.subtle.importKey('raw',enc.encode(secret),{name:'HMAC',hash:'SHA-256'},false,['sign','verify']);}
+async function authenticate(req,env){
+ const secret=env.TRAINING_PUBLISH_KEY;
+ const auth=req.headers.get('authorization')||'';
+ if(typeof secret!=='string'||!keyRe.test(secret)||!auth.startsWith('Bearer '))return false;
+ const supplied=auth.slice(7);
+ const key=await importKey(secret);
+ const m=signedToken.exec(supplied);
+ if(m){
+   if(Number(m[2])<=Math.floor(Date.now()/1000))return false;
+   return await crypto.subtle.verify('HMAC',key,decode64(m[3]),enc.encode('ZonaOK organizer:v1:'+m[1]+'.'+m[2]))?{role:'creator',owner:m[1]}:false;
+ }
+ if(!keyRe.test(supplied))return false;
+ const challenge=enc.encode('ZonaOK:public-training:v1');
+ return await crypto.subtle.verify('HMAC',key,await crypto.subtle.sign('HMAC',await importKey(supplied),challenge),challenge)?{role:'admin',owner:'admin'}:false;
+}
+async function body(req){
+ const reader=req.body?.getReader();if(!reader)return null;
+ const chunks=[];let total=0;
+ try{for(;;){const {done,value}=await reader.read();if(done)break;total+=value.length;if(total>2048){await reader.cancel();return null;}chunks.push(value);}
+   const raw=new Uint8Array(total);let at=0;for(const c of chunks){raw.set(c,at);at+=c.length;}
+   return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(raw));}catch{return null;}
+}
+
+// Encrypted device snapshots, deliberately separate from public D1 rows.
+// The credential is a Worker secret scoped to Contents read/write of ZonaOK-Dades.
+const backupRepo='carlesjfontanillas-beep/ZonaOK-Dades';
+const backupSchema='zonaok-private-backup-v1';
+const backupLimit=700000;
+const backupHash=async s=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(s))),b=>b.toString(16).padStart(2,'0')).join('');
+const backupPacket=p=>p&&Object.keys(p).length===3&&p.schema===backupSchema&&typeof p.iv==='string'&&/^[A-Za-z0-9+/]{16}$/.test(p.iv)&&typeof p.ciphertext==='string'&&p.ciphertext.length>=24&&p.ciphertext.length<=backupLimit&&p.ciphertext.length%4===0&&/^[A-Za-z0-9+/]+={0,2}$/.test(p.ciphertext);
+
+// Bound the cost of the unauthenticated device-registration surface.
+// The existing D1 binding stores only expiring counters, not event contents.
+async function privateBackupQuota(req,env){
+ const db=env.TRAININGS;
+ if(!db)return false;
+ const now=Date.now(),minute=Math.floor(now/60000),day=Math.floor(now/86400000);
+ const ip=req.headers.get('CF-Connecting-IP')||'unknown';
+ const ipKey=await backupHash('ZonaOK quota v1:'+env.PRIVATE_BACKUP_GITHUB_TOKEN+':'+ip);
+ await db.prepare('CREATE TABLE IF NOT EXISTS private_backup_quota (bucket TEXT PRIMARY KEY, expires INTEGER NOT NULL, hits INTEGER NOT NULL)').run();
+ // The conditional update is atomic, including concurrent invocations.
+ async function use(bucket,expires,limit){
+   const result=await db.prepare('INSERT INTO private_backup_quota (bucket,expires,hits) VALUES (?,?,1) ON CONFLICT(bucket) DO UPDATE SET hits=hits+1 WHERE hits<?').bind(bucket,expires,limit).run();
+   return result.meta?.changes>0;
+ }
+ if(!await use('ip:'+minute+':'+ipKey,(minute+2)*60000,30))return false;
+ if(!await use('global:'+minute,(minute+2)*60000,120))return false;
+ if(!await use('day:'+day,(day+2)*86400000,1500))return false;
+ await db.prepare('DELETE FROM private_backup_quota WHERE expires<?').bind(now).run();
+ return true;
+}
+
+async function privateBackup(req,env,origin,kind){
+ const err=(error,status)=>reply({error},status,origin);
+ if(!origins.has(origin))return err('origin',403);
+ if(req.method==='OPTIONS')return new Response(null,{status:204,headers:headersFor(origin)});
+ if(!['GET','POST'].includes(req.method))return err('method',405);
+ const m=/^Bearer ([a-f0-9]{64})$/.exec(req.headers.get('authorization')||'');
+ if(!m)return err('permission',401);
+ const token=String(env.PRIVATE_BACKUP_GITHUB_TOKEN||'').trim();
+ if(!token)return err('backup_not_configured',503);
+ if(!/^github_pat_[A-Za-z0-9_]+$/.test(token))return err('backup_token_format',503);
+ let stage='quota';
+ try{
+   if(!await privateBackupQuota(req,env))return err('backup_rate_limited',429);
+   stage='device_hash';
+   const device=await backupHash('ZonaOK storage v1:'+m[1]);
+   const path='private-event-backups/v1/'+device+'/'+kind+'.json';
+   const url='https://api.github.com/repos/'+backupRepo+'/contents/'+path;
+   const headers={'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','User-Agent':'ZonaOK-private-backup'};
+   const gh=(method,body)=>fetch(url,{method,headers:{...headers,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined,redirect:'manual',signal:AbortSignal.timeout(10000)});
+   // Read first for both methods. A caller cannot supply a path or write another installation's file.
+   stage='github_fetch';
+   const get=await gh('GET');
+   stage='github_response';
+   if(get.status!==404&&!get.ok)return reply({error:'backup_github_read_failed',upstreamStatus:get.status},503,origin);
+   const current=get.ok?await get.json():null;
+   if(current&&(!/^[a-f0-9]{40}$/.test(current.sha)||current.encoding!=='base64'))return err('backup_github_response',503);
+   if(req.method==='GET'){
+     if(!current)return err('not_found',404);
+     const packet=JSON.parse(atob(current.content.replace(/\s/g,'')));
+     if(!backupPacket(packet))return err('backup_invalid',503);
+     return reply({sha:current.sha,packet},200,origin);
+   }
+   if((req.headers.get('content-type')||'').split(';')[0]!=='application/json')return err('content_type',415);
+   const reader=req.body?.getReader();if(!reader)return err('payload',400);
+   const chunks=[];let total=0;
+   for(;;){const {done,value}=await reader.read();if(done)break;total+=value.length;if(total>backupLimit+1024){await reader.cancel();return err('too_large',413);}chunks.push(value);}
+   const raw=new Uint8Array(total);let at=0;for(const c of chunks){raw.set(c,at);at+=c.length;}
+   let p;try{p=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(raw));}catch{return err('payload',400);}
+   if(!p||Object.keys(p).length!==2||!backupPacket(p.packet)||!(p.sha===null||typeof p.sha==='string'&&/^[a-f0-9]{40}$/.test(p.sha)))return err('payload',400);
+   if(p.sha!==(current?.sha||null))return err('conflict',409);
+   const data=JSON.stringify(p.packet);
+   stage='github_write';
+   const result=await gh('PUT',{message:'Update encrypted ZonaOK device backup',content:btoa(data),...(current?{sha:current.sha}:{})});
+   if(result.status===409||result.status===422)return err('conflict',409);
+   if(!result.ok)return reply({error:'backup_github_write_failed',upstreamStatus:result.status},503,origin);
+   return reply({confirmed:true},200,origin);
+ }catch(e){const msg=String(e?.message||'');const reason=/redirect/i.test(msg)?'redirect':/header/i.test(msg)?'header':/timeout|abort/i.test(msg)?'timeout':/network|fetch|connection/i.test(msg)?'network':/not supported|unsupported/i.test(msg)?'unsupported':/not defined/i.test(msg)?'not_defined':'other';return reply({error:'backup_'+stage+'_unavailable',reason},503,origin);}
+}
+
+export default {async fetch(req,env){
+ const origin=req.headers.get('origin')||'', url=new URL(req.url);
+ const err=(error,status)=>reply({error},status,origin);
+ const privateMatch=/^\/v1\/private-backups\/(friendlies|trainings)$/.exec(url.pathname);
+ if(privateMatch&&!url.search)return privateBackup(req,env,origin,privateMatch[1]);
+ const match=url.pathname==='/v1/friendlies';
+ if((!match&&url.pathname!=='/v1/trainings')||url.search)return err('not_found',404);
+ const schema=match?friendlySchema:trainingsSchema;
+ if(req.method==='OPTIONS')return origins.has(origin)?new Response(null,{status:204,headers:headersFor(origin)}):err('origin',403);
+ if(req.method==='POST'&&!origins.has(origin))return err('origin',403);
+ if(!['GET','POST'].includes(req.method))return err('method',405);
+ const auth=req.method==='POST'?await authenticate(req,env):null;
+ if(req.method==='POST'&&!auth)return err('permission',401);
+ if(!env.TRAININGS)return err('storage',503);
+ try{
+   if(req.method==='GET'){
+     const {results}=await env.TRAININGS.prepare("SELECT id,data FROM public_trainings WHERE (substr(id,1,7)='friend:')=? ORDER BY day,time,id LIMIT 1500").bind(+match).all();
+     const rows=[],removed=[];
+     for(const r of results){const data=JSON.parse(r.data);if(data?.deleted)removed.push(match?r.id.slice(7):r.id);else rows.push(data?.record||data);}
+     return reply({schema,rows,removed,capabilities:{cardDetails:true,...(match?{publicMatchDetail:1}:{training3x3:true,customCardColors:true})}},200,origin);
+   }
+   if((req.headers.get('content-type')||'').split(';')[0]!=='application/json')return err('content_type',415);
+   const payload=await body(req, match?48000:2048);
+   if(!payload||typeof payload!=='object'||Array.isArray(payload))return err('payload',400);
+   if(payload.action==='verify'&&Object.keys(payload).length===1)return reply({confirmed:true,action:'verify',role:auth.role},200,origin);
+   if(payload.action==='invite'&&Object.keys(payload).length===1){
+     if(auth.role!=='admin')return err('permission',403);
+     const owner=encode64(crypto.getRandomValues(new Uint8Array(32))),expires=Math.floor(Date.now()/1000)+180*86400;
+     const proof=await crypto.subtle.sign('HMAC',await importKey(env.TRAINING_PUBLISH_KEY),enc.encode('ZonaOK organizer:v1:'+owner+'.'+expires));
+     return reply({confirmed:true,action:'invite',token:'z1.'+owner+'.'+expires+'.'+encode64(proof)},200,origin);
+   }
+   if(payload.action==='mine'&&Object.keys(payload).length===1){
+     const x=await env.TRAININGS.prepare("SELECT id FROM public_trainings WHERE json_extract(data,'$.owner')=? AND json_extract(data,'$.deleted') IS NULL LIMIT 1000").bind(auth.owner).all();
+     return reply({confirmed:true,action:'mine',role:auth.role,trainingIds:x.results.map(r=>r.id).filter(id=>!id.startsWith('friend:')),friendlyIds:x.results.map(r=>r.id).filter(id=>id.startsWith('friend:')).map(id=>id.slice(7))},200,origin);
+   }
+   if(payload.action==='remove'&&Object.keys(payload).length===2&&typeof payload.id==='string'&&idRe.test(payload.id)){
+     const id=(match?'friend:':'')+payload.id;
+     const result=await env.TRAININGS.prepare("UPDATE public_trainings SET signature='removed:'||id,data=json_object('deleted',1,'owner',json_extract(data,'$.owner')) WHERE id=? AND (?=1 OR json_extract(data,'$.owner')=?) RETURNING id").bind(id,+(auth.role==='admin'),auth.owner).first();
+     if(!result)return err('permission_or_missing',403);
+     return reply({confirmed:true,action:'remove',id:payload.id},200,origin);
+   }
+   if(payload.action!=='upsert'||Object.keys(payload).length!==2)return err('action',400);
+   const event=match?friendly(payload.match):training(payload.training);
+   if(!event)return err(match?'friendly':'training',422);
+   const sideKey=t=>[t.scope,normalize(t.category),normalize(t.name)].join('|');
+   const signature=match?['friend:',sideKey(event.home),sideKey(event.away),event.date,event.time,normalize(event.category)].join('|'):
+     [event.type,event.date,event.time,normalize(event.venue),normalize(event.category)].join('|');
+   const storageId=(match?'friend:':'')+event.id;
+   const detailRev=match?event.detail?.revision??0:0;
+   // Old clients cannot silently replace a record whose shared match detail has a revision.
+   // Writing details to a legacy static fixture requires an admin; an owner may update a registered fixture.
+   if(match&&detailRev){
+     const established=await env.TRAININGS.prepare("SELECT id FROM public_trainings WHERE id=? AND json_extract(data,'$.deleted') IS NULL AND (?=1 OR json_extract(data,'$.owner')=?)").bind(storageId,+(auth.role==='admin'),auth.owner).first();
+     if(!established&&(auth.role!=='admin'||detailRev!==1))return err('permission_or_conflict',403);
+   }
+   const result=await env.TRAININGS.prepare(`INSERT INTO public_trainings (id,signature,day,time,data) SELECT ?,?,?,?,json_object('owner',?,'record',json(?)) WHERE EXISTS(SELECT 1 FROM public_trainings WHERE id=?) OR ((SELECT COUNT(*) FROM public_trainings WHERE (substr(id,1,7)='friend:')=? AND json_extract(data,'$.deleted') IS NULL)<500 AND (SELECT COUNT(*) FROM public_trainings WHERE (substr(id,1,7)='friend:')=?)<1500) ON CONFLICT(id) DO UPDATE SET signature=excluded.signature,day=excluded.day,time=excluded.time,data=json_object('owner',COALESCE(json_extract(public_trainings.data,'$.owner'),'admin'),'record',json_patch(json(?),json_patch(
+   CASE WHEN json_type(excluded.data,'$.record.cardColor') IS NULL AND json_type(public_trainings.data,'$.record.cardColor')='text' THEN json_object('cardColor',json_extract(public_trainings.data,'$.record.cardColor')) ELSE '{}' END,
+   CASE WHEN COALESCE(json_extract(excluded.data,'$.record.allDay'),0)=0 AND json_type(excluded.data,'$.record.durationMinutes') IS NULL AND json_type(public_trainings.data,'$.record.durationMinutes')='integer' THEN json_object('durationMinutes',json_extract(public_trainings.data,'$.record.durationMinutes')) ELSE '{}' END
+ ))) WHERE json_extract(public_trainings.data,'$.deleted') IS NULL AND (?=1 OR json_extract(public_trainings.data,'$.owner')=?) AND
+   ((?=0 AND json_extract(public_trainings.data,'$.record.detail.revision') IS NULL) OR
+    (?=1+COALESCE(json_extract(public_trainings.data,'$.record.detail.revision'),0) AND
+      signature=excluded.signature)) RETURNING data`).bind(storageId,signature,event.date,event.time,auth.owner,JSON.stringify(event),storageId,+match,+match,JSON.stringify(event),+(auth.role==='admin'),auth.owner,detailRev,detailRev).first();
+   if(!result)return err(detailRev?'permission_or_conflict':'permission_or_capacity',detailRev?409:403);
+   return reply({confirmed:true,action:'upsert',id:event.id,[match?'match':'training']:JSON.parse(result.data).record},200,origin);
+ }catch(e){if(String(e?.message).includes('UNIQUE constraint failed'))return err('duplicate',409);return err('storage',503);}
+}};
+
