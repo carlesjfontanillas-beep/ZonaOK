@@ -1067,9 +1067,20 @@ function heSum(a,k){const v=a.map(x=>x.stats?.[k]).filter(x=>Number.isInteger(x)
 function heKeeper(a){const acts=a.filter(x=>x.position==='goalkeeper'),m=acts.filter(x=>['home','away'].includes(x.side)&&Number.isInteger(x.homeScore)&&Number.isInteger(x.awayScore)),gc=m.reduce((s,x)=>s+(x.side==='home'?x.awayScore:x.homeScore),0),gf=m.reduce((s,x)=>s+(x.side==='home'?x.homeScore:x.awayScore),0);return {acts:acts.length,n:m.length,gc:m.length?gc:null,gf:m.length?gf:null,avg:m.length?gc/m.length:null}}
 function appendPlayerUpcoming(host,members,federation){
  const details=el('details','zok-jp-upcoming'),summary=el('summary','zok-jp-btn','↑ Pròxims partits'),list=el('div','');details.style.cssText='margin:10px 0';summary.style.cssText='cursor:pointer;display:block;text-align:center;width:100%;box-sizing:border-box;padding:12px;font-weight:800';details.append(summary,list);host.append(details);
- window.ZonaOKFriendlies?.playerMatches(host,members,federation,details);
- let loaded=false;
- details.addEventListener('toggle',async()=>{if(!details.open||loaded)return;loaded=true;list.replaceChildren(el('p','zok-jp-note','Carregant pròxims partits…'));
+ const note=el('p','zok-jp-note','Partits programats dels equips seleccionats. La convocatòria del jugador no està confirmada.');
+ const status=el('p','zok-jp-note'),cards=el('div','zok-jp-upcoming-cards');
+ status.hidden=true;list.append(note,status,cards);
+ let nonLeague=[],official=[],loading=false,loaded=false,error=false;
+ function paintUpcoming(){
+  if(!details.isConnected)return;
+  const rows=[...official,...nonLeague].sort((a,b)=>a.dataset.zokPlayerTime.localeCompare(b.dataset.zokPlayerTime));
+  summary.textContent='↑ Pròxims partits'+(loaded||rows.length?' ('+rows.length+')':'');
+  status.textContent=loading?'Carregant el calendari oficial…':error?'No s’ha pogut carregar el calendari oficial. Tanca i torna a obrir per reintentar.':loaded&&!rows.length?'No hi ha pròxims partits programats per als equips seleccionats.':'';
+  status.hidden=!status.textContent;
+  cards.replaceChildren(...rows);
+ }
+ window.ZonaOKFriendlies?.playerMatches(host,members,federation,details,rows=>{nonLeague=rows;paintUpcoming()});
+ details.addEventListener('toggle',async()=>{if(!details.open||loaded||loading)return;loading=true;error=false;paintUpcoming();
  try{
  const ws=federation==='WS',he=federation==='HE',path=ws?'ws/agenda.json':he?'esp/agenda.json':'zonaok-tots-partits.json';
  const packet=!ws&&!he&&D.seasonFixtures?.length?{matches:D.seasonFixtures}:await fetch(new URL(path,document.baseURI),{cache:'no-cache'}).then(response=>{if(!response.ok)throw Error('HTTP '+response.status);return response.json()});if((he&&packet.source!=='RFEP')||(ws&&packet.source!=='WSE'))throw Error('Font incorrecta');const data=packet.matches||packet.rows;if(!Array.isArray(data))throw Error('Agenda no disponible');
@@ -1077,10 +1088,11 @@ function appendPlayerUpcoming(host,members,federation){
  const fixtures=data.filter(r=>{if(!r.home||!r.away||!/^\d{4}-\d{2}-\d{2}$/.test(r.iso||'')||String(r.iso)+' '+String(r.time||'23:59')<now||/cancel|anul|final|acab|susp[eè]s/i.test(String(r.status||''))||[r.homeScore,r.awayScore].every(v=>v!==null&&v!==undefined&&v!==''&&Number.isInteger(Number(v)))||window.ZonaOKFederacions?.hiddenCompetition(r))return false;
  if(!members.some(m=>{if(!lid(m.leagueId)||lid(m.leagueId)!==lid(r.leagueId||r.league))return false;const id=String(he||ws?m.teamId:m.teamFilterId||''),name=norm(m.teamName);return ['home','away'].some(side=>{const rid=String(r[side+'TeamId']||r[side+'FilterId']||'');if(id&&rid&&id===rid)return true;if(he&&id&&rid)return false;return !!name&&name===norm(r[side]);});}))return false;
  const k=lid(r.leagueId||r.league)+'|'+String(r.officialMatchId||r.matchId||[r.iso,r.time,r.home,r.away].join('|'));if(seen.has(k))return false;seen.add(k);return true;}).sort((a,b)=>(a.iso+' '+(a.time||'')).localeCompare(b.iso+' '+(b.time||'')));
- if(!details.isConnected)return;summary.textContent='↑ Pròxims partits ('+fixtures.length+')';list.replaceChildren(el('p','zok-jp-note','Partits programats dels equips seleccionats. La convocatòria del jugador no està confirmada.'));
- for(const r of fixtures){const main=el('div','zok-jp-match-content'),side=el('div','zok-jp-match-side'),title=el('strong','',r.iso.split('-').reverse().join('/')+' · '+(r.time||'Hora pendent'));main.append(title,el('p','',''+r.home+' – '+r.away),el('p','zok-jp-note',(r.competition||'')+(r.round?' · J '+r.round:'')+(r.venue?' · '+r.venue:'')));side.append(el('strong','zok-jp-match-score','— : —'));const c=card();c.classList.add('zok-jp-match-card');window.ZonaOKFederacions?.markFederation(c,federation,title);c.append(main,side);list.append(c)}
- if(!fixtures.length)list.append(el('p','zok-jp-note','No hi ha pròxims partits programats per als equips seleccionats.'));
- }catch(e){loaded=false;list.replaceChildren(el('p','zok-jp-note','No s’ha pogut carregar l’agenda. Tanca i torna a obrir per reintentar.'))}
+ if(!details.isConnected)return;
+ official=fixtures.map(r=>{const main=el('div','zok-jp-match-content'),side=el('div','zok-jp-match-side'),title=el('strong','',r.iso.split('-').reverse().join('/')+' · '+(r.time||'Hora pendent'));main.append(title,el('p','',''+r.home+' – '+r.away),el('p','zok-jp-note',(r.competition||'')+(r.round?' · J '+r.round:'')+(r.venue?' · '+r.venue:'')));side.append(el('strong','zok-jp-match-score','— : —'));const c=card();c.classList.add('zok-jp-match-card');c.dataset.zokPlayerTime=r.iso+'T'+(r.time||'23:59');window.ZonaOKFederacions?.markFederation(c,federation,title);c.append(main,side);return c});
+ loaded=true;
+ }catch(e){error=true}
+ finally{loading=false;paintUpcoming()}
  });
 }
 let heToken=0;

@@ -1076,15 +1076,20 @@ function drawPlayerCard(r,ownSide){
 function paintPlayerMatches(host,v,rows,now){
  if(v.before&&!v.before.isConnected)return;
  for(const n of host.querySelectorAll(':scope > [data-friendly-player]'))n.remove();
- const official=[...host.children].filter(x=>x.dataset.zokPlayerTime);
+ const official=[...host.children].filter(x=>x.dataset.zokPlayerTime&&!x.dataset.friendlyPlayer);
  const past=[],next=[];
  for(const r of rows){
    if(!inPeriod(r,'season',now))continue;
    const h=matchesPlayerSide(r.home,v.members,v.scope),a=matchesPlayerSide(r.away,v.members,v.scope);
    if(!h&&!a)continue;
-   (r.date+'T'+r.time>now?next:past).push([r,h===a?null:h?'home':'away']);
+   const date=r.date+'T'+(r.time||'23:59');
+   (date>=now&&r.homeScore==null&&r.awayScore==null?next:past).push([r,h===a?null:h?'home':'away']);
  }
- for(const [r,ownSide] of next.sort((a,b)=>order(a[0],b[0])))host.insertBefore(drawPlayerCard(r,ownSide),v.before||null);
+ const upcoming=next.sort((a,b)=>order(a[0],b[0])).map(([r,ownSide])=>{
+   const card=drawPlayerCard(r,ownSide);card.dataset.zokPlayerTime=r.date+'T'+(r.time||'23:59');return card;
+ });
+ if(v.upcoming)v.upcoming(upcoming);
+ else for(const card of upcoming)host.insertBefore(card,v.before||null);
  for(const [r,ownSide] of past.sort((a,b)=>order(b[0],a[0]))){
    const date=r.date+'T'+r.time,next=official.find(x=>x.dataset.zokPlayerTime<date);
    host.insertBefore(drawPlayerCard(r,ownSide),next||null);
@@ -1101,7 +1106,8 @@ function paint(){
   if(!clubMatchesCache.has(key))clubMatchesCache.set(key,root.zonaokFavoriteClubMatches?.({home:team.name,away:''},club)===true);
   return clubMatchesCache.get(key);
  };
- const rows=allMatchEntries(state.rows).filter(r=>(r.tournament||!removedFriendly.has(r.id))&&visibleMode(r,mode)&&tournamentFollowed(r,selected,clubMatch));
+ const playerRows=allMatchEntries(state.rows).filter(r=>r.tournament||!removedFriendly.has(r.id));
+ const rows=playerRows.filter(r=>visibleMode(r,mode)&&tournamentFollowed(r,selected,clubMatch));
  const trainings=homeHost?readTrainings():{rows:[],error:''};
  const weekTrainings=withoutDuplicates(publicTrainings,trainings.rows,trainingKey).filter(r=>!removedTraining.has(r.id)).map(r=>({...r,kind:'training'}));
  const homeRows=homeMatchFilter?rows.filter(homeMatchFilter):rows;
@@ -1120,7 +1126,7 @@ function paint(){
  for(const [host,v] of attached){
    if(!host.isConnected){attached.delete(host);continue;}
    if(v.kind==='player'){
-     paintPlayerMatches(host,v,rows,now);
+     paintPlayerMatches(host,v,playerRows,now);
    }else{
      const list=rows.filter(r=>r.date>=v.start&&r.date<=v.end&&v.matches(r)).sort(v.descending?(a,b)=>order(b,a):order);
      integrate(host,list,v.descending,null,false,null,r=>drawCard(r,true));
@@ -2098,7 +2104,7 @@ root.ZonaOKFriendlies={
  renderResults(host,options){resultsView={host,...options};paint();},
  clearClub(host){attached.delete(host);host.classList.remove('zok-friendly-present');},
  renderClub(host,options){attached.set(host,{kind:'club',...options});paint();},
- playerMatches(host,members,scope,before){attached.set(host,{kind:'player',members,scope,before});queueMicrotask(paint);}
+ playerMatches(host,members,scope,before,upcoming){attached.set(host,{kind:'player',members,scope,before,upcoming});queueMicrotask(paint);}
 };
 root.addEventListener('focus',()=>{void refreshPublic();void refreshEditorState();void syncPrivateEvents();});
 root.addEventListener('online',()=>void syncPrivateEvents());

@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#061d33">
-  <meta name="zonaok-app-shell" content="20261220-fitxes-integrades1">
+  <meta name="zonaok-app-shell" content="20261220-jugador-proxims1">
   <style>html{background:#061d33}</style>
   <script defer src="zonaok-app-resume.js?v=20261220-represa-planning1"></script>
   
@@ -2955,7 +2955,7 @@ window.ZonaOKStateTeamName=(function makeResolver(table,preferred,fixtures){
     head.append(title,close);d.append(head);
     if(playerId){
       const frame=el('iframe');frame.title='Fitxa de '+playerName;
-      const url=new URL('jugadors.html',document.baseURI);url.searchParams.set('v','20261214-mitjanes-i-zeros1');url.searchParams.set('playerId',playerId);url.searchParams.set('playerFrame','1');frame.src=url.href;d.append(frame);
+      const url=new URL('jugadors.html',document.baseURI);url.searchParams.set('v','20261220-jugador-proxims1');url.searchParams.set('playerId',playerId);url.searchParams.set('playerFrame','1');frame.src=url.href;d.append(frame);
     }else{const note=el('p','helper','Selecciona un jugador per a aquest equip a Favorits.');note.style.padding='12px';d.append(note);}
     document.body.append(d);
     if(!document.getElementById('zok-scorers-style')){const style=el('style');style.id='zok-scorers-style';style.textContent='.zok-scorers-dialog{box-sizing:border-box;width:min(96vw,640px);max-width:96vw;height:min(calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px),780px);max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px);padding:0;margin:auto;overflow:hidden;border:1px solid #52738a;border-radius:16px;background:#102e47;color:#edf5fc}.zok-scorers-dialog[open]{display:flex;flex-direction:column}.zok-scorers-dialog::backdrop{background:#031321bc}.zok-scorers-head{display:flex;align-items:center;justify-content:space-between;padding:6px 10px;border-bottom:1px solid #35516b;color:#fbc252;flex:none}.zok-scorers-head button{width:36px;height:36px;border:1px solid #52738a;border-radius:10px;background:#214762;color:#fff;font-size:23px;padding:0}.zok-scorers-dialog iframe{display:block;width:100%;min-height:0;flex:1;border:0;background:#102e47}';document.head.append(style);}
@@ -5263,7 +5263,7 @@ window.ZonaOKRefreshMatches=window.ZonaOKRefreshSources=async function(){
 <script defer src="zonaok-gestos.js?v=20261218-lliscar-setmanes2"></script>
   <script defer src="zonaok-community.js?v=20261219-fases-partit1"></script>
   <script defer src="zonaok-live-incidents.js?v=20261218-home-visors1"></script>
-  <script defer src="zonaok-amistosos.js?v=20261220-esquema1"></script>
+  <script defer src="zonaok-amistosos.js?v=20261220-jugador-proxims1"></script>
   <script defer src="zonaok-resultats-7dies.js?v=20261220-esquema1"></script>
   <script defer src="zonaok-player-totals.js?v=20261216-actes-fitxes1"></script>
   <script defer src="zonaok-golejadors.js?v=20261220-fitxes-integrades1"></script>
