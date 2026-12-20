@@ -843,10 +843,17 @@ function makeMatchSimulator(result,data){
   });
   // Keep the choices interactive on touch: leaving the input for an option must not hide it before its click.
   wrap.addEventListener('focusout',e=>{if(!touch&&e.relatedTarget&&!wrap.contains(e.relatedTarget))close();});
-  const control={input,close,get value(){if(selected>=0)return choices[selected];const q=key(input.value);if(!q)return null;const exact=choices.filter(r=>key(r.team)===q||key(labelFor(r))===q);return exact.length===1?exact[0]:null;}};
+  const control={wrap,input,close,
+   capture:()=>({selected,query:input.value}),
+   restore:state=>{selected=state.selected;input.value=state.query;touch=null;close();},
+   get value(){if(selected>=0)return choices[selected];const q=key(input.value);if(!q)return null;const exact=choices.filter(r=>key(r.team)===q||key(labelFor(r))===q);return exact.length===1?exact[0]:null;}};
   wrap.append(title,input,list,hint);fields.append(wrap);return control;
  };
  const favorite=choices.findIndex(r=>r.favorite),find=id=>choices.findIndex(r=>choiceId(r)===id),home=teamPicker('Primer equip',saved?find(saved.home):favorite),away=teamPicker('Segon equip',find(saved?.away)),venue=select('Pista',[['home','Casa del primer equip'],['neutral','Pista neutral']]);
+ const swap=el('button','zok-match-sim-swap');
+ swap.type='button';swap.title='Intercanvia el local i el visitant';swap.setAttribute('aria-label',swap.title);
+ swap.innerHTML='<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4"/></svg>';
+ fields.insertBefore(swap,away.wrap);
  if(saved?.venue==='neutral')venue.value='neutral';
  const remember=()=>matchSimulatorSelections.set(scope,{home:choiceId(home.value),away:choiceId(away.value),venue:venue.value});
  form.addEventListener('pointerdown',e=>{if(!e.target.closest('.zok-match-sim-field')){home.close();away.close();}});
@@ -858,7 +865,17 @@ function makeMatchSimulator(result,data){
  form.append(fields,run);
  if(choices.length<2)output.append(note('No hi ha dos equips disponibles en aquest rànquing.'));
  let serial=0;
- for(const control of [home.input,away.input,venue])control.addEventListener('change',()=>{remember();serial++;run.disabled=choices.length<2;box.classList.remove('has-result');output.replaceChildren()});
+ const syncSwap=()=>{swap.disabled=!home.input.value.trim()&&!away.input.value.trim();};
+ const changed=()=>{remember();serial++;run.disabled=choices.length<2;box.classList.remove('has-result');output.replaceChildren();syncSwap();};
+ for(const control of [home.input,away.input,venue])control.addEventListener('change',changed);
+ syncSwap();
+ swap.addEventListener('click',()=>{
+  const shouldRecalculate=box.classList.contains('has-result')||(run.disabled&&choices.length>=2);
+  const formerHome=home.capture(),formerAway=away.capture();
+  home.restore(formerAway);away.restore(formerHome);changed();
+  // Preserve the venue mode: "Casa del primer equip" now gives the new home side the advantage.
+  if(shouldRecalculate&&home.value&&away.value&&key(home.value.team)!==key(away.value.team))form.requestSubmit(run);
+ });
  form.addEventListener('submit',async e=>{
   e.preventDefault();const token=++serial;
   home.close();away.close();box.classList.remove('has-result');
@@ -1064,7 +1081,13 @@ function ensureRankingStyle(){
 .zok-match-sim>h3{display:none}
 .zok-match-sim-intro{font-size:11px;line-height:1.2}
 .zok-match-sim.has-result .zok-match-sim-intro{display:none}
-.zok-match-sim-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 8px}
+.zok-match-sim-fields{grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);gap:5px 6px}
+.zok-match-sim-swap{display:grid;place-items:center;align-self:end;width:44px;height:44px;
+ margin:0;padding:0 0 0 1px;border:1px solid #60839a;border-radius:9px;background:#204969;color:#ffd47d;
+ cursor:pointer;touch-action:manipulation;box-sizing:border-box}
+.zok-match-sim-swap:focus-visible{outline:2px solid #ffd47d;outline-offset:2px}
+.zok-match-sim-swap:disabled{opacity:.55;cursor:default}
+.zok-match-sim-swap>svg{display:block;pointer-events:none}
 .zok-match-sim-field{gap:3px}
 .zok-match-sim .zok-match-sim-field :is(input,select){height:48px;min-height:48px}
 .zok-match-sim-run{min-height:44px;margin-top:5px}
