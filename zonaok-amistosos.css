@@ -316,12 +316,12 @@ button.zok-friendly-more.zok-friendly-more-icon:focus-visible{outline:2px solid 
 .zok-app-tournament-bar>strong{color:#fbc252;font-size:1.04rem}
 .zok-app-tournament-bar>button{margin:0;min-height:35px;padding:4px 10px}
 .zok-app-tournament-panel>iframe{width:100%;flex:1;min-height:0;border:0;background:#0d2b40}
-.zok-friendly-dialog.zok-tournament-editor>.zok-friendly-line:first-child{position:sticky;top:0;z-index:2;background:#102e44;gap:7px;padding-block:4px 7px;border-bottom:1px solid #72a8c94d}
-.zok-friendly-dialog.zok-tournament-editor>.zok-friendly-line:first-child>h2{font-size:clamp(16px,4.4vw,23px);line-height:1.1;margin:0;color:#ffca66}
-.zok-friendly-dialog.zok-tournament-editor>.zok-friendly-line:first-child>button{flex:none;padding:4px 9px;min-height:35px}
-.zok-friendly-dialog.zok-tournament-editor .zok-friendly-clock{column-gap:5px}
-.zok-friendly-dialog.zok-tournament-editor .zok-friendly-clock label{min-width:0}
-.zok-friendly-dialog.zok-tournament-editor .zok-friendly-clock :is(input,select){min-width:0;max-width:100%;font-size:clamp(12px,3.8vw,16px)}
+.zok-friendly-dialog.zok-inline-match-editor>.zok-friendly-line:first-child{position:sticky;top:0;z-index:2;background:#102e44;gap:7px;padding-block:4px 7px;border-bottom:1px solid #72a8c94d}
+.zok-friendly-dialog.zok-inline-match-editor>.zok-friendly-line:first-child>h2{font-size:clamp(16px,4.4vw,23px);line-height:1.1;margin:0;color:#ffca66}
+.zok-friendly-dialog.zok-inline-match-editor>.zok-friendly-line:first-child>button{flex:none;padding:4px 9px;min-height:35px}
+.zok-friendly-dialog.zok-inline-match-editor .zok-friendly-clock{column-gap:5px}
+.zok-friendly-dialog.zok-inline-match-editor .zok-friendly-clock label{min-width:0}
+.zok-friendly-dialog.zok-inline-match-editor .zok-friendly-clock :is(input,select){min-width:0;max-width:100%;font-size:clamp(12px,3.8vw,16px)}
 
 /* Compact tournament cards have dedicated rows; the full tournament name stays in large views. */
 body main.app #home-cards:is([data-visors="4"],[data-visors="8"])>.zok-tournament-card.zok-friendly-card.zok-home-official{

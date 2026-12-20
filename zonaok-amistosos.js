@@ -735,7 +735,7 @@ function friendlyCategory(r){const badge=make('span','zok-friendly-category',r.c
 function eventEditor(kind,r,live=false){return kind==='training'?openTraining(r):live&&!r.tournament?.pending?openFriendlyLive(r):openEditor(r);}
 async function eventMenu(kind,r,live=false){
  if(r.visibility!=='public'||(r.tournament&&!r.tournament.shared)||canManage(r,kind)){void eventEditor(kind,r,live);return;}
- const token=++openingId,d=ensureDialog(), status=make('p','zok-friendly-status','Comprovant els permisos…');
+ const token=++openingId,d=ensureDialog('',kind!=='training'), status=make('p','zok-friendly-status','Comprovant els permisos…');
  status.setAttribute('role','status');
  d.replaceChildren(titleBar(kind==='training'?'Opcions de l’entrenament':r.tournament?'Opcions del partit de torneig':'Opcions de l’amistós'),status);
  showEventDialog(d);
@@ -1150,7 +1150,7 @@ function tournamentChrome(){
 }
 function showEventDialog(d){
  if(d.open)return;
- const chrome=d.classList.contains('zok-tournament-editor')&&tournamentChrome();
+ const chrome=d.classList.contains('zok-inline-match-editor')&&tournamentChrome();
  if(!chrome){d.showModal();return;}
  tournamentAppView?.close(false);
  activateTournamentView(d,chrome);
@@ -1336,14 +1336,15 @@ function simple(label,options,value,required=true){
 function known(items,id,label,extra={}){
  return !id||items.some(x=>x.id===id)?items:[{id,label,...extra},...items];
 }
-function ensureDialog(mode=''){
+function ensureDialog(mode='',inline=mode==='tournament'||mode==='friendly'){
  if(!dialog){dialog=make('dialog','zok-friendly-dialog');document.body.append(dialog);}
- if(dialog.open&&(dialog.classList.contains('zok-tournament-editor')!==(mode==='tournament'))&&tournamentChrome()){
+ if(dialog.open&&(dialog.classList.contains('zok-inline-match-editor')!==inline)&&tournamentChrome()){
   if(tournamentAppView?.view===dialog)tournamentAppView.close(false);
   else dialog.close();
  }
  dialog.classList.toggle('zok-entry-editor',!!mode);
  dialog.classList.toggle('zok-tournament-editor',mode==='tournament');
+ dialog.classList.toggle('zok-inline-match-editor',inline);
  dialog.setAttribute('aria-label',mode==='training'?'Entrenament':mode==='tournament'?'Partit de torneig':'Partit amistós');return dialog;
 }
 function titleBar(title){
@@ -1372,7 +1373,7 @@ function friendlyCorrectedMinute(anchor,now,max){
  return Math.min(max,anchor.value+(anchor.paused?0:Math.floor(Math.max(0,now-anchor.at)/60000)));
 }
 async function openFriendlyLive(requested,official=null){
- const token=++openingId,d=ensureDialog(requested?.tournament?'tournament':'friendly'),status=make('p','zok-friendly-status');status.setAttribute('role','status');
+ const token=++openingId,d=ensureDialog(requested?.tournament?'tournament':'friendly',!official),status=make('p','zok-friendly-status');status.setAttribute('role','status');
  const dialogTitle=official?'Anota incidències':'Edita partit';
  const online=official?.isShared===true;
  if(online)status.textContent='Carregant les incidències compartides…';
