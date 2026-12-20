@@ -211,8 +211,8 @@ function tournamentPublicScoreRow(record,row,canonical){
  return {id,category,home,away,venue,date,time,homeScore:row.homeScore,awayScore:row.awayScore,
   ...(canonical.cardColor?{cardColor:canonical.cardColor}:{}),...(canonical.durationMinutes?{durationMinutes:canonical.durationMinutes}:{})};
 }
-async function confirmTournamentPublicScore(fetcher,expected){
- const response=await fetcher(friendlyWriteUrl,{cache:'no-store',credentials:'omit'});
+async function confirmTournamentPublicScore(fetcher,expected,url=friendlyWriteUrl){
+ const response=await fetcher(url,{cache:'no-store',credentials:'omit'});
  if(!response.ok)throw Error('No s’ha pogut comprovar el registre públic. Torna-ho a provar.');
  const packet=await response.json();
  if(packet.schema!==SCHEMA||!Array.isArray(packet.rows))throw Error('No s’ha pogut comprovar el registre públic. Torna-ho a provar.');
@@ -699,8 +699,7 @@ async function refreshEditorState(force=false){
  const key=rememberedPublisher();if(!key)return 'missing';
  editorStateRun=(async()=>{try{
    // An admin does not need the database inventory of owned entries.
-   const identity=await requestEditorPermission(key,'verify');
-   const result=identity.state==='rejected'||identity.permission?.role==='admin'?identity:await requestEditorPermission(key,'mine');
+   const result=await publicationAuthority(key,true);
    const {permission:p,state}=result;
    if(rememberedPublisher()!==key)return 'missing';
    if(state==='rejected'){editorState.role='';editorState.training.clear();editorState.friendly.clear();editorStateChecked=0;}
@@ -708,23 +707,24 @@ async function refreshEditorState(force=false){
    editorState.role=p.role;editorState.training=new Set(Array.isArray(p.trainingIds)?p.trainingIds:[]);editorState.friendly=new Set(Array.isArray(p.friendlyIds)?p.friendlyIds:[]);editorStateChecked=Date.now();paint();return 'verified';
  }catch{return 'unavailable';}finally{editorStateRun=null;}})();return editorStateRun;
 }
-async function friendlyPublisher(record){
- const key=rememberedPublisher();
- if(!key)throw Error('Activa un cop el permís de publicació de ZonaOK en aquest dispositiu.');
+async function publicationAuthority(key,withOwnership){
  const probes=[friendlyBridge+'trainings',trainingWriteUrl];
  const work=probes.map(async (url,i)=>{
    const identity=await requestEditorPermission(key,'verify',url,11000);
-   const result=!record||identity.state!=='verified'||identity.permission.role==='admin'?identity:await requestEditorPermission(key,'mine',url,11000);
+   const result=!withOwnership||identity.state!=='verified'||identity.permission.role==='admin'?identity:await requestEditorPermission(key,'mine',url,11000);
    return {...result,i};
  });
  // Both routes end at the same permission authority. The first verified
  // connection wins; a network failure must not mask a response from the other.
- let resolved;
- try{resolved=await Promise.any(work.map(a=>a.then(x=>x.state==='verified'?x:Promise.reject(x.state))));}
- catch(error){
-   if(error.errors?.includes('rejected'))throw Error('El permís per publicar no és vàlid en aquest dispositiu.');
-   throw Error('ZonaOK no ha pogut connectar amb el servei de publicació. El partit públic no ha canviat.');
- }
+ try{return await Promise.any(work.map(a=>a.then(x=>x.state==='verified'?x:Promise.reject(x.state))));}
+ catch(error){return {state:error.errors?.includes('rejected')?'rejected':'unavailable'};}
+}
+async function friendlyPublisher(record){
+ const key=rememberedPublisher();
+ if(!key)throw Error('Activa un cop el permís de publicació de ZonaOK en aquest dispositiu.');
+ const resolved=await publicationAuthority(key,!!record);
+ if(resolved.state==='rejected')throw Error('El permís per publicar no és vàlid en aquest dispositiu.');
+ if(resolved.state!=='verified')throw Error('ZonaOK no ha pogut connectar amb el servei de publicació. El partit públic no ha canviat.');
  if(key!==rememberedPublisher())throw Error('El permís del dispositiu ha canviat. Torna a provar-ho.');
  const p=resolved.permission;
  if(record&&p.role!=='admin'&&!(Array.isArray(p.friendlyIds)&&p.friendlyIds.includes(record.id)))
@@ -884,13 +884,13 @@ function friendlyBadge(r){
  return b;
 }
 function friendlyCategory(r){const badge=make('span','zok-friendly-category',r.category);badge.title=r.category;return badge;}
-function eventEditor(kind,r,live=false,prepareOnly=false){return kind==='training'?openTraining(r):live&&!r.tournament?.pending?openFriendlyLive(r,null,prepareOnly):openEditor(r,false,false,prepareOnly);}
+function eventEditor(kind,r,live=false,prepareOnly=false){return kind==='training'?openTraining(r):(live||r.tournament)&&!r.tournament?.pending?openFriendlyLive(r,null,prepareOnly):openEditor(r,false,false,prepareOnly);}
 async function eventMenu(kind,r,live=false,retry=false){
  const mayEdit=()=>canManage(r,kind)||!!r.tournament&&!!editorState.role&&!r.tournament.publicScore&&!r.tournament.shared;
  if(r.visibility!=='public'||mayEdit()){void eventEditor(kind,r,live);return;}
  // A device with a saved key can prepare a public friendly edit immediately.
  // No public mutation is possible until the real server confirms permission.
- if(kind==='friendly'&&!r.tournament&&rememberedPublisher()){
+ if(kind==='friendly'&&!r.tournament?.pending&&rememberedPublisher()){
   void eventEditor(kind,r,live,true);return;
  }
  const token=++openingId,d=ensureDialog('',kind!=='training'), status=make('p','zok-friendly-status','Comprovant els permisos…');
@@ -917,7 +917,7 @@ async function eventMenu(kind,r,live=false,retry=false){
    if(!key){status.textContent='Aquest enllaç d’activació no és vàlid.';return;}
    activate.disabled=true;status.textContent='Activant el permís…';
    try{
-     const {state:activation,permission:p}=await requestEditorPermission(key,'verify');
+     const {state:activation,permission:p}=await publicationAuthority(key,false);
      if(activation==='unavailable'){status.textContent='El servidor no ha respost. Torna-ho a provar.';return;}
      if(activation!=='verified')throw Error('Permís no confirmat.');
      root.localStorage.setItem(trainingWriteKey,key);
@@ -1998,10 +1998,12 @@ async function openFriendlyLive(requested,official=null,prepareOnly=false){
     }
     if(publishTournament){
      status.textContent='Comprovant el marcador públic…';
+     const publisher=await friendlyPublisher(record.tournament.shared?record:null);
+     if(token!==openingId||!d.open)return;
      const controller=new AbortController(),timer=root.setTimeout(()=>controller.abort(),12000);
      const connection=(url,options)=>root.fetch(url,{...options,signal:controller.signal});
      try{
-      const latestResponse=await connection(friendlyWriteUrl,{credentials:'omit',cache:'no-store'});
+      const latestResponse=await connection(publisher.url,{credentials:'omit',cache:'no-store'});
       const packet=latestResponse.ok?await latestResponse.json():null;
       if(packet?.schema!==SCHEMA||!Array.isArray(packet.rows))throw Error('El registre públic no respon. No s’ha publicat ni esborrat res; pots reintentar-ho.');
       const workerRows=decode(JSON.stringify(packet)).map(r=>({...r,visibility:'public'}));
@@ -2012,8 +2014,8 @@ async function openFriendlyLive(requested,official=null,prepareOnly=false){
       if(canonical.tournament.publicScore&&!sameFriendlyScore(canonical,record)&&!sameFriendlyScore(canonical,row))throw Error('El marcador públic ha canviat. Torna a obrir el partit abans de publicar.');
       if(!canonical.tournament.publicScore||!sameFriendlyScore(canonical,payload)){
        status.textContent='Publicant el marcador…';
-       await savePublicFriendly(connection,root.localStorage.getItem(trainingWriteKey),payload);
-       if(!await confirmTournamentPublicScore(connection,payload))throw Error('Enviat, però encara no s’ha pogut confirmar que sigui visible. Pots reintentar-ho.');
+       await savePublicFriendly(connection,publisher.key,payload,publisher.url);
+       if(!await confirmTournamentPublicScore(connection,payload,publisher.url))throw Error('Enviat, però encara no s’ha pogut confirmar que sigui visible. Pots reintentar-ho.');
       }
       friendlyRevision++;
       editorState.friendly.add(row.id);
