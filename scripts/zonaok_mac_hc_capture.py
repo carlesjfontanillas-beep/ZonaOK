@@ -57,7 +57,8 @@ def is_hc(row):
 
 def plan(payload, catalog, now):
     preview = payload.get("schema") == "zonaok-fcp-marker-preview-v1" and payload.get("source") == "https://www.hoqueipatins.fecapa.cat/"
-    if not preview and (payload.get("schema") != "zonaok-mac-hc-v1" or payload.get("source") != "FECAPA:Marcador FCP"):
+    agenda_pdf = payload.get("schema") == "zonaok-mac-hc-agenda-pdf-v1" and payload.get("source") == "FECAPA:Agenda PDF"
+    if not preview and not agenda_pdf and (payload.get("schema") != "zonaok-mac-hc-v1" or payload.get("source") != "FECAPA:Marcador FCP"):
         raise ValueError("Format o font incorrectes")
     if catalog.get("schema") != "zonaok-partits-total-v1" or not isinstance(catalog.get("matches"), list):
         raise ValueError("Catàleg incorrecte")
@@ -109,7 +110,13 @@ def plan(payload, catalog, now):
         ids = by_id[mid] if mid.isdecimal() else []
         exact = list(set(by_key[key(r)] + (by_code[key(r)] if preview else [])))
         # ID optional: exact date, time, competition and both teams, with no guessing.
-        if len(ids) == 1 and (not exact or ids[0] in exact):
+        if agenda_pdf:
+            # PDF contains names and slot, not official IDs. Accept exact unique fixtures only.
+            if mid or len(exact) != 1 or any(str(catalog["matches"][exact[0]].get(f) or "").upper() in ("HE", "WS", "RFEP", "WSE") for f in ("source", "federation", "sport")):
+                rejected["unmatched_or_ambiguous"] += 1
+                continue
+            i = exact[0]
+        elif len(ids) == 1 and (not exact or ids[0] in exact):
             i = ids[0]
             target = catalog["matches"][i]
             if tuple(target.get(f) for f in ("iso", "time")) != (r["iso"], r["time"]):
@@ -138,12 +145,12 @@ def plan(payload, catalog, now):
         if len(set(scores)) != 1:
             rejected["conflicting_results"] += 1
             continue
-        if t.get("homeScore") is not None or t.get("awayScore") is not None or norm(t.get("status")) not in ("", "PREVIA", "PROGRAMAT", "PENDENT"):
+        if (agenda_pdf and t.get("actaState") == "available") or t.get("homeScore") is not None or t.get("awayScore") is not None or norm(t.get("status")) not in ("", "PREVIA", "PROGRAMAT", "PENDENT"):
             rejected["already_scored_or_not_scheduled"] += 1
             continue
         h, a = scores[0]
         changes.append({"index": i, **{f: t.get(f) for f in FIELDS}, "matchId": t.get("matchId"), "homeScore": h, "awayScore": a})
-    return {"received": len(rows), "changes": changes, "rejected": dict(rejected), "published": False}
+    return {"received": len(rows), "changes": changes, "rejected": dict(rejected), "published": False, **({"agendaPDF": True} if agenda_pdf else {})}
 
 
 def stage(report, catalog, mirror, stamp):
@@ -161,7 +168,7 @@ def stage(report, catalog, mirror, stamp):
             continue  # never overwrite or duplicate the mirror
         assert t.get("homeScore") is None and t.get("awayScore") is None
         t.update(homeScore=c["homeScore"], awayScore=c["awayScore"], status="FINAL",
-                 scoreSource="FECAPA:Marcador FCP (Drecera Mac)", scoreUpdatedAt=stamp, finalDetectedAt=stamp)
+                 scoreSource="FECAPA:Agenda PDF (Drecera Mac)" if report.get("agendaPDF") is True else "FECAPA:Marcador FCP (Drecera Mac)", scoreUpdatedAt=stamp, finalDetectedAt=stamp)
         recent["rows"].append(copy.deepcopy(t))
         seen.add(key(t))
         if mid:
@@ -170,6 +177,8 @@ def stage(report, catalog, mirror, stamp):
     if staged:
         main["updatedAt"] = stamp
         recent["publishedAt"] = stamp
+        if report.get("agendaPDF") is True and isinstance(main.get("stats"), dict):
+            main["stats"]["withScores"] = sum(type(r.get("homeScore")) is int and type(r.get("awayScore")) is int for r in main["matches"])
     return main, recent, staged
 
 
@@ -193,6 +202,12 @@ def self_test():
                     capturedAt=now.isoformat(), rows=[{**new, "day": 16, "month": 12, "homeCode": "AC", "awayCode": "BC"}])
     assert not plan(original, c, now)["changes"]
     assert len(plan(original, {**c, "matches": [{**x, "homeCode": "AC", "awayCode": "BC"}]}, now)["changes"]) == 1
+    pdf = {**p, "schema": "zonaok-mac-hc-agenda-pdf-v1", "source": "FECAPA:Agenda PDF", "rows": [new]}
+    pdf_report = plan(pdf, {**c, "matches": [{**x, "matchId": "12345"}]}, now)
+    assert len(pdf_report["changes"]) == 1 and pdf_report["agendaPDF"]
+    assert not plan(pdf, {**c, "matches": [x, x]}, now)["changes"]
+    assert not plan({**pdf, "rows": [{**new, "away": "Unknown"}]}, c, now)["changes"]
+    assert not plan(pdf, {**c, "matches": [{**x, "source": "HE"}]}, now)["changes"]
     assert not plan(p, {**c, "matches": [x, x]}, now)["changes"]
     assert not plan(p, {**c, "matches": [{**x, "homeScore": 2, "awayScore": 1}]}, now)["changes"]
     assert not plan({**p, "rows": [new, {**new, "awayScore": 1}]}, c, now)["changes"]
