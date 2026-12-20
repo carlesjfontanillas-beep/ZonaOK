@@ -351,6 +351,8 @@ const trainingKey=r=>[r.type,r.date,r.time,norm(r.venue),norm(r.category)].join(
 const trainingWriteUrl='https://zonaok-trainings.carles-j-fontanillas.workers.dev/v1/trainings';
 const trainingWriteKey='zonaok.training.publisher.v1';
 const friendlyWriteUrl=trainingWriteUrl.replace(/\/trainings$/,'/friendlies');
+const friendlyBridge='https://zonaok-publicacio.pages.dev/v1/';
+const friendlyReadUrl=friendlyBridge+'friendlies';
 const tournamentRegistry=trainingWriteUrl.replace(/\/trainings$/,'/tournaments');
 const trainingKeyPattern=/^(?:[A-Za-z0-9_-]{43}|z1\.[A-Za-z0-9_-]{43}\.\d{10}\.[A-Za-z0-9_-]{43})$/;
 function publisherKeyFromInput(value,origin){
@@ -362,10 +364,10 @@ function publisherKeyFromInput(value,origin){
  if(url.origin!==origin||url.username||url.password||!url.pathname.endsWith('/activate-training-editor.html')||!trainingKeyPattern.test(key))return '';
  return key;
 }
-async function savePublicFriendly(fetcher,key,row){
+async function savePublicFriendly(fetcher,key,row,url=friendlyWriteUrl){
  if(!trainingKeyPattern.test(key||''))throw Error('Activa un cop el permís de publicació de ZonaOK en aquest dispositiu.');
  const expected=publicationMatch(row,false);
- const res=await fetcher(friendlyWriteUrl,{method:'POST',credentials:'omit',cache:'no-store',redirect:'error',
+ const res=await fetcher(url,{method:'POST',credentials:'omit',cache:'no-store',redirect:'error',
    headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json'},
    body:JSON.stringify({action:'upsert',match:expected})});
  if(res.status===401||res.status===403)throw Error('El permís per publicar no és vàlid en aquest dispositiu.');
@@ -656,12 +658,12 @@ function canManage(row,kind='friendly'){
 }
 // A stalled request (or body) must not leave the editor stuck. The server
 // is still the only authority for permission; errors never grant access.
-async function requestEditorPermission(key,action){
+async function requestEditorPermission(key,action,url=trainingWriteUrl,limit=7000){
  const controller=new AbortController();let timer;
  try{
   return await Promise.race([
    (async()=>{
-    const r=await root.fetch(trainingWriteUrl,{method:'POST',credentials:'omit',cache:'no-store',redirect:'error',signal:controller.signal,
+    const r=await root.fetch(url,{method:'POST',credentials:'omit',cache:'no-store',redirect:'error',signal:controller.signal,
       headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({action})});
     if(r.status===401||r.status===403)return {state:'rejected'};
     if(!r.ok)return {state:'unavailable'};
@@ -669,7 +671,7 @@ async function requestEditorPermission(key,action){
     if(!p?.confirmed||p.action!==action||!['admin','creator'].includes(p.role))return {state:'unavailable'};
     return {state:'verified',permission:p};
    })(),
-   new Promise(resolve=>{timer=setTimeout(()=>{resolve({state:'unavailable'});controller.abort();},7000);})
+   new Promise(resolve=>{timer=setTimeout(()=>{resolve({state:'unavailable'});controller.abort();},limit);})
   ]);
  }catch{return {state:'unavailable'};}finally{clearTimeout(timer);}
 }
@@ -699,13 +701,36 @@ async function requireFriendlyEditor(record){
  if(state==='missing'||state==='rejected')throw Error('Per publicar els canvis, torna a activar el permís en aquest dispositiu. No s’ha modificat el partit.');
  throw Error('Només qui ha creat l’amistós o l’administrador el pot modificar.');
 }
+async function friendlyPublisher(record){
+ const key=rememberedPublisher();
+ if(!key)throw Error('Activa un cop el permís de publicació de ZonaOK en aquest dispositiu.');
+ const probes=[friendlyBridge+'trainings',trainingWriteUrl];
+ const work=probes.map(async (url,i)=>{
+   const identity=await requestEditorPermission(key,'verify',url,11000);
+   const result=identity.state!=='verified'||identity.permission.role==='admin'?identity:await requestEditorPermission(key,'mine',url,11000);
+   return {...result,i};
+ });
+ // Both routes end at the same permission authority. The first verified
+ // connection wins; a network failure must not mask a response from the other.
+ let resolved;
+ try{resolved=await Promise.any(work.map(a=>a.then(x=>x.state==='verified'?x:Promise.reject(x.state))));}
+ catch(error){
+   if(error.errors?.includes('rejected'))throw Error('El permís per publicar no és vàlid en aquest dispositiu.');
+   throw Error('ZonaOK no ha pogut connectar amb el servei de publicació. El marcador públic no ha canviat.');
+ }
+ if(key!==rememberedPublisher())throw Error('El permís del dispositiu ha canviat. Torna a provar-ho.');
+ const p=resolved.permission;
+ if(p.role!=='admin'&&!(Array.isArray(p.friendlyIds)&&p.friendlyIds.includes(record.id)))
+   throw Error('Només qui ha creat l’amistós o l’administrador el pot modificar.');
+ return {key,url:resolved.i===0?friendlyReadUrl:friendlyWriteUrl};
+}
 function boundedFriendlyWork(promise,limit,message){
  let timer;
  return Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error(message)),limit);})]).finally(()=>clearTimeout(timer));
 }
-function publishFriendlyBounded(row){
+function publishFriendlyBounded(row,{key,url}={key:rememberedPublisher(),url:friendlyWriteUrl}){
  const controller=new AbortController();
- return boundedFriendlyWork(savePublicFriendly((url,options)=>root.fetch(url,{...options,signal:controller.signal}),rememberedPublisher(),row),14000,
+ return boundedFriendlyWork(savePublicFriendly((url,options)=>root.fetch(url,{...options,signal:controller.signal}),key,row,url),14000,
   'No s’ha pogut confirmar que s’hagi desat. Revisa el marcador i torna-ho a provar sense tancar l’editor.').finally(()=>controller.abort());
 }
 async function removeSharedTrainingOrMatch(kind,id){
@@ -917,7 +942,8 @@ function drawCard(r,compact=false){
  card.dataset.zokPlanning=JSON.stringify({id:'friendly:'+r.id,date:r.date,time:r.time,title:r.home.name+' – '+r.away.name,category:r.category,venue:r.venue,duration:r.durationMinutes,kind:'friendly'});
  const fixture=friendlyFixture(r);
  root.ZonaOKApplyFavoriteCardColor?.(card,fixture);
- const top=make('div','match-top'),scope=make('small','zok-friendly-scope',r.tournament?.localEdit?'Còpia local':shared?'Públic':'Privat');
+ const device=localFriendlyScore(r);
+ const top=make('div','match-top'),scope=make('small','zok-friendly-scope',device||r.tournament?.localEdit?'Còpia local':shared?'Públic':'Privat');
  top.append(make('span','pill',r.category),friendlyBadge(r),scope);
  const edit=button('⋯','zok-friendly-edit');edit.setAttribute('aria-label','Opcions del partit: '+r.home.name+' – '+r.away.name);edit.title=r.tournament?'Opcions del torneig':'Opcions de l’amistós';
  edit.onclick=()=>void eventMenu('friendly',r);top.append(edit);
@@ -932,13 +958,14 @@ function drawCard(r,compact=false){
   if(t.catalog||!r.tournament)root.ZonaOKTeamLink?.bind(d,{...fixture,[key]:linked.name,...(linked.teamId?{[key+'TeamId']:linked.teamId}:{}),competition:linked.category||r.category,federation:linked.scope},key,shown);
   return d;
  };
- const middle=make('div','middle');middle.append(make('div','score',r.homeScore===null?'– : –':r.homeScore+' : '+r.awayScore),make('small','score-note',r.homeScore===null?'Pendent':'Resultat'));
+ const score=device||r;
+ const middle=make('div','middle');middle.append(make('div','score',score.homeScore===null?'– : –':score.homeScore+' : '+score.awayScore),make('small','score-note',device?'Només en aquest dispositiu':score.homeScore===null?'Pendent':'Resultat'));
  teams.append(side(r.home,'home'),middle,side(r.away,'away'));
  if(compact){
    card.classList.add('zok-friendly-compact');
    // La temporada amaga .match-top; el distintiu ha d'anar a la capçalera visible.
    const head=make('div','match-date zok-friendly-compact-head'),extra=make('div','zok-friendly-header-extra');
-   extra.append(friendlyCategory(r),friendlyBadge(r),friendlyMore(r,true));if(r.durationMinutes)extra.append(make('small','zok-duration-chip',durationLabel(r.durationMinutes)));
+   extra.append(friendlyCategory(r),friendlyBadge(r),friendlyMore(r,true));if(device)extra.append(make('small','zok-duration-chip','Còpia local'));if(r.durationMinutes)extra.append(make('small','zok-duration-chip',durationLabel(r.durationMinutes)));
    head.append(make('small','zok-recent-day',shortDay.format(new Date(r.date+'T12:00:00Z'))),make('strong','zok-recent-time',labelTime(r)),extra);
    card.append(head,teams);return card;
  }
@@ -1093,7 +1120,7 @@ async function refreshPublic(){
      }));
    }),
    fetchPacket(PUBLIC,decode).then(p=>{legacyFriendlies=p.rows;}),
-   fetchPacket(friendlyWriteUrl,decode,true).then(p=>{if(fRevision===friendlyRevision){uploadedFriendlies=p.rows;for(const id of p.removed)removedFriendly.add(id);}})
+   Promise.any([fetchPacket(friendlyReadUrl,decode,true),fetchPacket(friendlyWriteUrl,decode,true)]).then(p=>{if(fRevision===friendlyRevision){uploadedFriendlies=p.rows;for(const id of p.removed)removedFriendly.add(id);}})
  ];
  if(homeHost)reads.push(
    fetchPacket(TRAIN_PUBLIC,decodeTraining).then(p=>{legacyTrainings=p.rows;}),
@@ -1174,7 +1201,9 @@ function paint(){
      if(!renderCard)return drawCard(r,true);
      const label=make('span','zok-combined-badge');label.append(friendlyCategory(r),friendlyBadge(r));
      if(r.durationMinutes)label.append(make('small','zok-duration-chip',durationLabel(r.durationMinutes)));
-     const f=friendlyFixture(r);if(r.tournament&&!r.time)return drawCard(r,true);
+     const device=localFriendlyScore(r);
+     if(device)label.append(make('small','zok-duration-chip','Només en aquest dispositiu'));
+     const f=friendlyFixture(device?{...r,homeScore:device.homeScore,awayScore:device.awayScore}:r);if(r.tournament&&!r.time)return drawCard(r,true);
      return renderCard(f,label,friendlyMore(r,true));
    });
  }
@@ -1567,6 +1596,11 @@ function pendingFriendlyFor(record){
   return {row,conflict};
  }catch{return null;}
 }
+function localFriendlyScore(record){
+ if(record.visibility!=='public'||record.tournament)return null;
+ const x=pendingFriendlyFor(record);
+ return x&&!x.conflict&&x.row.homeScore!==null&&x.row.awayScore!==null&&!sameFriendlyScore(record,x.row)?x.row:null;
+}
 function rememberPendingFriendly(record,row){
  if(!sameFriendlyFixture(record,row))throw Error('No es pot recuperar una anotació d’un altre partit.');
  const list=pendingFriendlyRows().filter(x=>x?.record?.id!==row.id);
@@ -1815,7 +1849,7 @@ async function openFriendlyLive(requested,official=null,prepareOnly=false){
    footer.classList.remove('zok-friendly-live-actions-single');
    keep.onclick=()=>{
     if(busy)return;
-    try{snapshot=rememberPendingFriendly(record,pendingRow());status.textContent='Còpia desada en aquest dispositiu. El marcador públic no ha canviat.';}
+    try{snapshot=rememberPendingFriendly(record,pendingRow());paint();status.textContent='Còpia desada en aquest dispositiu. El marcador públic no ha canviat.';}
     catch(error){status.textContent=error.message||'No s’ha pogut desar la còpia en aquest dispositiu.';}
    };
    footer.append(keep);
@@ -1852,7 +1886,7 @@ async function openFriendlyLive(requested,official=null,prepareOnly=false){
     const latest=friendlyEditRecord(record,state);
     if(liveFingerprint(latest)!==fingerprint)throw Error('El partit ha canviat. Torna a obrir l’editor abans de desar.');
     snapshot='';
-    if(shared){try{snapshot=rememberPendingFriendly(record,row);}catch{/* Continue online; success must be confirmed by the server. */}}
+    if(shared){try{snapshot=rememberPendingFriendly(record,row);if(!record.tournament)paint();}catch{/* Continue online; success must be confirmed by the server. */}}
     if(publishTournament){
      status.textContent='Comprovant el marcador públic…';
      const controller=new AbortController(),timer=root.setTimeout(()=>controller.abort(),12000);
@@ -1886,10 +1920,15 @@ async function openFriendlyLive(requested,official=null,prepareOnly=false){
       return;
      }finally{root.clearTimeout(timer);}
     }
-    if(shared){if(!canManage(record))status.textContent=snapshot?'Còpia desada. Comprovant permís per publicar…':'Comprovant permís per desar…';await requireFriendlyEditor(record);if(token!==openingId||!d.open)return;}
-    if(shared&&!sameFriendlyScore(row,record)){
+    const updatePublic=shared&&!sameFriendlyScore(row,record);
+    let publisher;
+    if(updatePublic){
+     status.textContent='Connectant amb el servei de publicació…';
+     publisher=await friendlyPublisher(record);if(token!==openingId||!d.open)return;
+    }
+    if(updatePublic){
      status.textContent='Publicant el marcador…';
-     const confirmed=await publishFriendlyBounded(row);
+     const confirmed=await publishFriendlyBounded(row,publisher);
      friendlyRevision++;
      uploadedFriendlies=[...uploadedFriendlies.filter(x=>x.id!==confirmed.id),{...confirmed,visibility:'public'}];
      publicRows=withoutDuplicates(uploadedFriendlies,legacyFriendlies,fixtureKey);
