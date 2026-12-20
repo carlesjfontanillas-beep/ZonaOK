@@ -106,7 +106,7 @@ if(typeof document!=='undefined')(()=>{
  const inApp=route.get('app')==='1';
  document.documentElement.classList.toggle('zok-t-embedded',inApp);
  if(selected){
-   const back=$('tournament-home');back.href='torneigs.html?v=20261220-torneigs-paperera1';
+   const back=$('tournament-home');back.href='torneigs.html?v=20261220-torneigs-sense-import1';
    back.setAttribute('aria-label','Torna als torneigs');back.title='Torna als torneigs';
  }
  const hortaId='vi-nadal-horta-2027';
@@ -123,7 +123,7 @@ if(typeof document!=='undefined')(()=>{
  const publisherToken=()=>{try{return localStorage.getItem('zonaok.training.publisher.v1')||''}catch{return ''}};
  const catList=['Iniciació','Prebenjamí','Benjamí','Aleví','Infantil','Juvenil','Júnior','MiniFem','FEM 11','FEM 13','FEM 15','FEM 17','FEM 19','1a Catalana femenina','OK Lliga','Sènior','Veterans'];
  let directories=null,agendaTeams=null;
- const tournamentUrl=id=>'torneigs.html?v=20261220-torneigs-paperera1&torneig='+encodeURIComponent(id)+(inApp?'&app=1':'');
+ const tournamentUrl=id=>'torneigs.html?v=20261220-torneigs-sense-import1&torneig='+encodeURIComponent(id)+(inApp?'&app=1':'');
  const id=()=>crypto.randomUUID().slice(0,12);
  const dateLabel=x=>x?.split('-').reverse().join('/')||'Dia per confirmar';
  const order=(x,y)=>(x.date+' '+x.time).localeCompare(y.date+' '+y.time);
@@ -568,32 +568,6 @@ if(typeof document!=='undefined')(()=>{
  }
  function open(d,rev=null){form.querySelector('button[type=submit]').hidden=archiveDraftIds.has(d.id);ed.replaceChildren();$('preview').replaceChildren();draft=d;form.querySelector('button[type=submit]').disabled=!publicReady;status.textContent=archiveDraftIds.has(d.id)?'Estàs editant una còpia en aquest dispositiu. Els canvis no modifiquen el programa públic.':publicReady?'':unavailable;editingRev=rev;showRemoveDraft();$('browse').hidden=true;$('manage').hidden=true;$('setup').hidden=false;$('name').value=d.name||'';$('venue-edit').value=d.location||'';renderEdit();$('name').focus()}
  $('new').onclick=()=>open({id:id(),name:'',location:'',categories:[]});
- $('import-draft').onclick=()=>$('draft-file').click();
- $('draft-file').onchange=async e=>{
-  const file=e.target.files?.[0];e.target.value='';if(!file)return;
-  try{
-   if(file.size>300000)throw Error();
-   const data=JSON.parse(await file.text()),d=data.tournament;
-   const str=(v,max)=>typeof v==='string'&&v.length<=max;
-   const validId=v=>str(v,60)&&/^[a-z0-9][a-z0-9-]*$/i.test(v);
-   const goals=v=>v==null||(Number.isInteger(v)&&v>=0&&v<=99);
-   const teams=a=>Array.isArray(a)&&a.length<=16&&a.every(v=>str(v,120));
-   if(data.schema!=='zonaok-torneig-esborrany-v1'||!str(d?.name,120)||!d.name.trim()||!str(d.location,160)||!Array.isArray(d.categories)||!d.categories.length||d.categories.length>20)throw Error();
-   const unique=new Set();
-   const categories=d.categories.map(c=>{
-    if(!validId(c?.id)||unique.has(c.id)||!str(c.label,80)||!teams(c.groups?.A)||!teams(c.groups?.B)||!Array.isArray(c.fixtures)||c.fixtures.length>80)throw Error();
-    unique.add(c.id);const ids=new Set();
-    const fixtures=c.fixtures.map(f=>{
-     if(!validId(f?.id)||ids.has(f.id)||!str(f.phase,80)||!str(f.home,160)||!str(f.away,160)||!str(f.venue,160)||!/^\d{4}-\d{2}-\d{2}$/.test(f.date)||!/^([01]\d|2[0-3]):[0-5]\d$/.test(f.time)||!goals(f.homeScore)||!goals(f.awayScore))throw Error();
-     ids.add(f.id);return {id:f.id,phase:f.phase,date:f.date,time:f.time,venue:f.venue,home:f.home,away:f.away,homeScore:f.homeScore??null,awayScore:f.awayScore??null};
-    });
-    return {id:c.id,label:c.label,groups:{A:c.groups.A,B:c.groups.B},fixtures,points:{win:3,draw:1,loss:0}};
-   });
-   open({id:id(),name:d.name,location:d.location,categories});
-   status.textContent='Esborrany importat. Revisa’l i desa’l en aquest dispositiu. No s’ha publicat.';
-  }catch{status.textContent='No s’ha pogut importar aquest esborrany. Comprova que sigui un fitxer JSON de torneig de ZonaOK.';}
- };
-
  void readDrafts().then(showDrafts);
  $('open').onclick=()=>{const d=loadedDrafts.get($('drafts').value);if(d)open(structuredClone(d.draft),d.revision)};
  $('save-draft').onclick=async()=>{
