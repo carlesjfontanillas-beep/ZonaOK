@@ -1515,7 +1515,13 @@ async function openFriendlyLive(requested,official=null){
    }catch(error){status.textContent=error.message||'No s’ha pogut desar el partit.';}
    finally{busy=false;save.disabled=false;}
   };
-  d.replaceChildren(titleBar(dialogTitle),make('p','zok-friendly-note',record.category+' · '+longDate.format(new Date(record.date+'T12:00:00Z'))+' · '+record.time),form);
+  const heading=titleBar(dialogTitle);
+  if(!official&&record.tournament){
+   const options=button('Horari i color');
+   options.onclick=()=>{if(!dirty||root.confirm('Obrir les opcions sense desar el marcador o les incidències?'))void openEditor(record);};
+   heading.insertBefore(options,heading.lastElementChild);
+  }
+  d.replaceChildren(heading,make('p','zok-friendly-note',record.category+' · '+longDate.format(new Date(record.date+'T12:00:00Z'))+' · '+labelTime(record)),form);
   const timer=setInterval(()=>{if(token!==openingId||!d.open){clearInterval(timer);return;}updateClock();},1000);
  }catch(error){status.textContent=error.message||'No s’ha pogut obrir aquest amistós.';}
 }
