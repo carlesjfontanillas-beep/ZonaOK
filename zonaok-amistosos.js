@@ -738,7 +738,7 @@ async function eventMenu(kind,r,live=false){
  const token=++openingId,d=ensureDialog(), status=make('p','zok-friendly-status','Comprovant els permisos…');
  status.setAttribute('role','status');
  d.replaceChildren(titleBar(kind==='training'?'Opcions de l’entrenament':r.tournament?'Opcions del partit de torneig':'Opcions de l’amistós'),status);
- if(!d.open)d.showModal();
+ showEventDialog(d);
  await refreshEditorState();
  if(token!==openingId||!d.open)return;
  if(canManage(r,kind)){void eventEditor(kind,r,live);return;}
@@ -1108,6 +1108,54 @@ function picker(label,items,selected='',rank=()=>0,placeholder='Tria…',optiona
  shell.append(input,clear);box.append(caption,shell,menu);paint();close();
  return {box,by,input,byLabel:()=>by.get(value)?.label||placeholder,resetSearch:()=>{input.value='';draw();},get value(){return value;},set onPick(fn){onPick=fn;},fill:()=>{if(!menu.hidden)draw();}};
 }
+// Keep the real application chrome interactive around tournament subpages.
+let tournamentAppView=null;
+function activateTournamentView(view,chrome){
+ const {mast,nav}=chrome,body=document.body,release=[];
+ for(const node of mast.parentElement.children){
+   if(node!==mast&&!node.inert){node.inert=true;release.push(node);}
+ }
+ const measure=()=>{
+   view.style.setProperty('--zok-tournament-top',Math.ceil(mast.getBoundingClientRect().bottom)+'px');
+   view.style.setProperty('--zok-tournament-bottom',Math.max(0,Math.ceil(root.innerHeight-nav.getBoundingClientRect().top))+'px');
+ };
+ const watcher=new ResizeObserver(measure);watcher.observe(mast);watcher.observe(nav);
+ const navigate=e=>{
+   if(e.target.closest('.zok-brand-home,[data-tab],.zok-nav-favorites button,.zok-nav-scroll button,.zok-nav-scroll a,.zok-nav-fixed button,.zok-nav-fixed a,.zok-header-actions .zok-profile-action'))close(false);
+ };
+ const escape=e=>{if(e.key==='Escape'&&!e.defaultPrevented&&(!view.inert||view.querySelector('.zok-entry-search[open]'))){e.preventDefault();(view.querySelector('.zok-entry-search[open]')||view).close();}};
+ const close=(restore=true)=>{
+   if(tournamentAppView?.view!==view)return;
+   tournamentAppView=null;watcher.disconnect();
+   root.removeEventListener('resize',measure);
+   mast.removeEventListener('click',navigate,true);nav.removeEventListener('click',navigate,true);
+   document.removeEventListener('keydown',escape);
+   body.classList.remove('zok-tournament-in-app');
+   view.classList.remove('zok-tournament-in-app-view');
+   for(const node of release)node.inert=false;
+   for(const picker of view.querySelectorAll('.zok-entry-search[open]'))picker.close();
+   if(view.open)view.close();
+   if(restore&&chrome.focus?.isConnected)chrome.focus.focus({preventScroll:true});
+ };
+ tournamentAppView={view,close};
+ body.classList.add('zok-tournament-in-app');view.classList.add('zok-tournament-in-app-view');measure();
+ root.addEventListener('resize',measure);
+ mast.addEventListener('click',navigate,true);nav.addEventListener('click',navigate,true);
+ document.addEventListener('keydown',escape);
+ view.addEventListener('close',()=>{if(!view.open)close();},{once:true});
+}
+function tournamentChrome(){
+ const mast=document.querySelector('main.app>.mast'),nav=document.querySelector('.zok-bottom-nav');
+ return mast&&nav?{mast,nav,focus:document.activeElement}:null;
+}
+function showEventDialog(d){
+ if(d.open)return;
+ const chrome=d.classList.contains('zok-tournament-editor')&&tournamentChrome();
+ if(!chrome){d.showModal();return;}
+ tournamentAppView?.close(false);
+ activateTournamentView(d,chrome);
+ d.show();
+}
 function syncEntryViewport(){
  const v=root.visualViewport;
  for(const d of document.querySelectorAll('.zok-entry-editor[open],.zok-entry-search[open]')){
@@ -1129,9 +1177,16 @@ function entryPicker(label,items,selected,placeholder,searchHint,optional=false,
    pane.setAttribute('aria-label','Tria: '+label);back.autofocus=true;back.onclick=()=>pane.close();
    head.append(make('h2','',label),back);pane.append(head,control.box);
    control.box.querySelector('label').textContent=searchHint;control.input.dataset.searchHint=searchHint;
-   document.body.append(pane);pane.showModal();syncEntryViewport();control.resetSearch();
+   const embedded=trigger.closest('.zok-tournament-in-app-view');
+   if(embedded){
+    // Put the pick list in the editor's viewport without covering the app bars.
+    embedded.append(pane);
+    for(const node of embedded.children)if(node!==pane)node.inert=true;
+    pane.show();
+   }else{document.body.append(pane);pane.showModal();}
+   syncEntryViewport();control.resetSearch();
    control.onPick=()=>{paint();pane.close();onPick?.();};
-   pane.addEventListener('close',()=>{pane.remove();if(trigger.isConnected)trigger.focus({preventScroll:true});},{once:true});
+   pane.addEventListener('close',()=>{pane.remove();if(embedded)for(const node of embedded.children)node.inert=false;if(trigger.isConnected&&trigger.closest('dialog[open]'))trigger.focus({preventScroll:true});},{once:true});
  };
  return {box,by:control.by,get value(){return control.value;},set onPick(fn){onPick=fn;}};
 }
@@ -1283,6 +1338,10 @@ function known(items,id,label,extra={}){
 }
 function ensureDialog(mode=''){
  if(!dialog){dialog=make('dialog','zok-friendly-dialog');document.body.append(dialog);}
+ if(dialog.open&&(dialog.classList.contains('zok-tournament-editor')!==(mode==='tournament'))&&tournamentChrome()){
+  if(tournamentAppView?.view===dialog)tournamentAppView.close(false);
+  else dialog.close();
+ }
  dialog.classList.toggle('zok-entry-editor',!!mode);
  dialog.classList.toggle('zok-tournament-editor',mode==='tournament');
  dialog.setAttribute('aria-label',mode==='training'?'Entrenament':mode==='tournament'?'Partit de torneig':'Partit amistós');return dialog;
@@ -1318,7 +1377,7 @@ async function openFriendlyLive(requested,official=null){
  const online=official?.isShared===true;
  if(online)status.textContent='Carregant les incidències compartides…';
  d.replaceChildren(titleBar(dialogTitle),status);
- if(!d.open)d.showModal();d.scrollTop=0;syncEntryViewport();
+ showEventDialog(d);d.scrollTop=0;syncEntryViewport();
  try{
   if(!official&&root.indexedDB)await refreshPrivateRecords();
   if(token!==openingId||!d.open)return;
@@ -1576,7 +1635,7 @@ async function openEditor(record=null,draft=false,duplicate=false){
  const title=record?.tournament?'Edita el partit de torneig':duplicate?'Duplica l’amistós':record&&!draft?'Edita l’amistós':'Afegeix un amistós';
  if(duplicate)record={...record,homeScore:null,awayScore:null,playerStats:null,matchLog:null};
  const token=++openingId,d=ensureDialog(record?.tournament?'tournament':'friendly'), status=make('p','zok-friendly-status','Carregant equips, categories i pistes…');status.setAttribute('role','status');
- d.replaceChildren(titleBar(title),status);if(!d.open)d.showModal();d.scrollTop=0;syncEntryViewport();
+ d.replaceChildren(titleBar(title),status);showEventDialog(d);d.scrollTop=0;syncEntryViewport();
  try{
    if(root.indexedDB)await refreshPrivateRecords();
    const c=await choices();if(token!==openingId||!d.open)return;
@@ -1671,7 +1730,7 @@ async function openEditor(record=null,draft=false,duplicate=false){
 async function openTraining(record=null,duplicate=false){
  const title=duplicate?'Duplica l’entrenament':record?'Edita l’entrenament':'Afegeix un entrenament';
  const token=++openingId,d=ensureDialog('training'), status=make('p','zok-friendly-status','Carregant les pistes…');status.setAttribute('role','status');
- d.replaceChildren(titleBar(title),status);if(!d.open)d.showModal();d.scrollTop=0;syncEntryViewport();
+ d.replaceChildren(titleBar(title),status);showEventDialog(d);d.scrollTop=0;syncEntryViewport();
  try{
    if(root.indexedDB)await refreshPrivateRecords();
    const c=await choices();if(token!==openingId||!d.open)return;
@@ -1746,8 +1805,11 @@ function openTournamentPanel(create=false,restore=null){
  frame.src='torneigs.html?app=1'+(create?'#nou':'');
  shell.setAttribute('aria-label','Torneigs de ZonaOK');
  shell.append(header,frame);document.body.append(shell);
- shell.addEventListener('close',()=>{shell.remove();restore?.focus({preventScroll:true});},{once:true});
- shell.showModal();return shell;
+ shell.addEventListener('close',()=>{shell.remove();if(!chrome)restore?.focus({preventScroll:true});},{once:true});
+ const chrome=tournamentChrome();
+ if(chrome){tournamentAppView?.close(false);activateTournamentView(shell,{...chrome,focus:restore});shell.show();}
+ else shell.showModal();
+ return shell;
 }
 function mount(){
  const controls=document.querySelector('#zok-friendly-controls');if(!controls){void refreshPublic();return;}

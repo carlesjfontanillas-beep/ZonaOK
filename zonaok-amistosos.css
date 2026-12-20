@@ -361,3 +361,27 @@ body main.app #home-cards[data-visors="8"]>.zok-tournament-card.zok-friendly-car
  height:auto!important;line-height:1.1!important;padding:2px 6px!important;margin:0!important;
 }
 body main.app #home-cards[data-visors="8"]>.zok-tournament-card.zok-friendly-card.zok-home-official>:is(.match-actions,.venue,.zok-friendly-stats-summary){display:none!important}
+
+
+/* Tournament screens are views between the original mast and bottom navigation. */
+html:has(body.zok-tournament-in-app),body.zok-tournament-in-app{overflow:hidden!important;overscroll-behavior:none}
+body.zok-tournament-in-app main.app>.mast{
+ position:fixed!important;top:0;left:0;right:0;z-index:102;
+ box-sizing:border-box;width:min(100%,760px);margin:0 auto!important;
+ padding:calc(7px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 7px max(12px,env(safe-area-inset-left,0px));
+ background:#0b2438;border-bottom:1px solid #6396b665;
+}
+body.zok-tournament-in-app .zok-bottom-nav{z-index:102!important}
+body.zok-tournament-in-app::before{content:'';position:fixed;inset:0;z-index:99;background:#0d2b40}
+body.zok-tournament-in-app .zok-tournament-in-app-view[open]{
+ position:fixed;z-index:100;box-sizing:border-box;inset:var(--zok-tournament-top,64px) 0 auto;width:min(100%,760px);
+ height:max(0px,calc(min(100dvh - var(--zok-tournament-bottom,54px),var(--zok-visible-height,100dvh) + var(--zok-visible-top,0px)) - var(--zok-tournament-top,64px)));
+ margin:0 auto;max-width:none;max-height:none;min-height:0;border:0;border-radius:0;overscroll-behavior:contain;
+}
+body .zok-friendly-dialog.zok-tournament-in-app-view[open]{padding:4px max(12px,env(safe-area-inset-right,0px)) 12px max(12px,env(safe-area-inset-left,0px))}
+body .zok-tournament-in-app-view .zok-app-tournament-bar{padding-top:6px}
+body .zok-tournament-in-app-view .zok-entry-search[open]{
+ position:fixed;z-index:101;box-sizing:border-box;inset:var(--zok-tournament-top,64px) 0 auto;
+ width:min(100%,760px);height:max(0px,calc(min(100dvh - var(--zok-tournament-bottom,54px),var(--zok-visible-height,100dvh) + var(--zok-visible-top,0px)) - var(--zok-tournament-top,64px)));
+ margin:0 auto;max-width:none;max-height:none;border:0;border-radius:0;padding:8px 12px;
+}
