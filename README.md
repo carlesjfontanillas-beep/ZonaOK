@@ -43,3 +43,8 @@ Vegeu `GUIA_PROVA_SAFARI.md`. És una prova manual, no una consulta directa des 
 - A la pàgina oficial FECAPA `/ag/`, selecciona tots els clubs i el rang complet de la temporada actual. Executa `ZonaOK Agenda` des de Safari per importar tots els partits de Barça i CP Sant Celoni; no es limita a dilluns–diumenge.
 - La importació mostra el recompte de files, els partits de cada club i les pistes detectades. Les dades es comprimeixen abans d'obrir ZonaOK i es desen en la memòria local; publica `zonaok-data.json` per compartir-les entre dispositius.
 - Els botons Barça i CP Sant Celoni mostren la temporada completa després d'aquesta importació; la portada conserva el resum de la setmana.
+
+
+## Protocol obligatori de lectures HC
+
+Les lectures d'actes i incidències segueixen exclusivament el [protocol validat el 20/12/2026](docs/PROTOCOL-LECTURA-HC.md). Vegeu també [AGENTS.md](AGENTS.md).
