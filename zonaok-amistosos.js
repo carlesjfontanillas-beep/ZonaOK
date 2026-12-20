@@ -69,6 +69,12 @@ function tournamentFollowed(row,prefs={},clubMatch){
    });
  });
 }
+// These stable IDs bind public scores to the tournament, never to an unrelated friendly.
+const reservedTournamentMatch=id=>typeof id==='string'&&id.startsWith('torneig-');
+function matchingPublishedTournamentScore(r,f,home,away,category){
+ return legitScore(r)&&r.date===f.date&&r.time===f.time&&norm(r.category)===norm(category)&&
+  r.home?.scope==='HC'&&r.away?.scope==='HC'&&teamAlias(r.home.name)===teamAlias(home)&&teamAlias(r.away.name)===teamAlias(away);
+}
 const bracketScore=f=>legitScore(f)&&(!f.matchLog?.some(e=>friendlyPhase(e.kind))||latestFriendlyPhase(f.matchLog)?.kind==='final');
 const legitScore=f=>Number.isInteger(f?.homeScore)&&Number.isInteger(f?.awayScore)&&f.homeScore>=0&&f.homeScore<=99&&f.awayScore>=0&&f.awayScore<=99;
 function tournamentMatchId(t,c,f){
@@ -104,7 +110,9 @@ function tournamentProjection(programs,published=[],local=[],hortaResults=null,r
     let valid=true;
     for(const f of group){
      const key=tournamentMatchId(p.id,c.id,f.id),publishedGroup=horta&&/^amistos-horta-/.test(key)?byId.get(key):null;
-     const r=(horta?official.get(f.id):null)||(legitScore(publishedGroup)?publishedGroup:device.get(key))||f;
+     const clip=byId.get(key);
+     const verified=matchingPublishedTournamentScore(clip,f,f.home,f.away,c.label)?clip:null;
+     const r=(horta?official.get(f.id):null)||(legitScore(publishedGroup)?publishedGroup:verified||device.get(key))||f;
      const h=teamAlias(f.home),a=teamAlias(f.away),pair=[h,a].sort().join('|');
      const rn=x=>typeof x==='string'?x:x?.name;
      if(!bracketScore(r)||!totals.has(h)||!totals.has(a)||h===a||pairs.has(pair)||r.home&&h!==teamAlias(rn(r.home))||r.away&&a!==teamAlias(rn(r.away))){valid=false;break;}
@@ -140,10 +148,11 @@ function tournamentProjection(programs,published=[],local=[],hortaResults=null,r
     const canResolve=(!refs.home||!f.home?.startsWith('@')&&!!basis?.home)&&(!refs.away||!f.away?.startsWith('@')&&!!basis?.away)&&teamAlias(resolvedHome.name)!==teamAlias(resolvedAway.name);
     const both=(home,away)=>teamAlias(home)===teamAlias(resolvedHome.name)&&teamAlias(away)===teamAlias(resolvedAway.name);
     const off=horta?official.get(f.id):null;
+    const publishedScore=matchingPublishedTournamentScore(byId.get(id),f,resolvedHome.name,resolvedAway.name,c.label)?byId.get(id):null;
     const basisMatches=basis&&both(basis.home?.name,basis.away?.name);
     const result=!canResolve?null:legitScore(off)&&both(off.home,off.away)?off:
-      legitScore(basis)&&basisMatches?basis:
-      legitScore(f)&&(!f.lockedSides||both(f.lockedSides.home,f.lockedSides.away))?f:null;
+      publishedScore|| (legitScore(basis)&&basisMatches?basis:
+      legitScore(f)&&(!f.lockedSides||both(f.lockedSides.home,f.lockedSides.away))?f:null);
     const sameLocal=canResolve&&result&&device.get(id),manualWinner=sameLocal&&both(sameLocal.home?.name,sameLocal.away?.name)&&sameLocal.homeScore===result.homeScore&&sameLocal.awayScore===result.awayScore?sameLocal.tournamentWinner:null;
     const finished=!!result&&bracketScore(result)&&(result!==basis||!sameLocal||!sameLocal.matchLog?.some(e=>friendlyPhase(e.kind))||latestFriendlyPhase(sameLocal.matchLog)?.kind==='final');
     const outcome=finished?(result.homeScore>result.awayScore?'home':result.homeScore<result.awayScore?'away':result.winner||manualWinner):null;
@@ -151,7 +160,7 @@ function tournamentProjection(programs,published=[],local=[],hortaResults=null,r
     const row={...basis,id,category:basis?.category||c.label,home:resolvedHome,away:resolvedAway,
       date:basis?.date||f.date,time:basis?.time||f.time||'',venue:basis?.venue??venue,homeScore:result?.homeScore??null,awayScore:result?.awayScore??null,
       ...(basisMatches?{}:{playerStats:undefined,matchLog:undefined}),tournamentWinner:manualWinner||undefined,
-      visibility:'public',tournament:{id:p.id,name:p.name,phase:text(f.phase,80),categoryId:c.id,fixtureId:f.id,shared:!!existing,localEdit:!!privateCopy,pending:!canResolve||!(basis?.time||f.time),
+      visibility:'public',tournament:{id:p.id,name:p.name,phase:text(f.phase,80),categoryId:c.id,fixtureId:f.id,shared:!!existing,publicScore:!!publishedScore||!!off&&result===off,officialScore:!!off&&result===off,localEdit:!!privateCopy&&!publishedScore,pending:!canResolve||!(basis?.time||f.time),
         homeResolved:!refs.home||!!basis&&!f.home?.startsWith('@'),awayResolved:!refs.away||!!basis&&!f.away?.startsWith('@'),finished},
       winner:outcome==='home'?resolvedHome.name:outcome==='away'?resolvedAway.name:null,
       loser:outcome==='home'?resolvedAway.name:outcome==='away'?resolvedHome.name:null};
@@ -165,7 +174,31 @@ function tournamentProjection(programs,published=[],local=[],hortaResults=null,r
    }
   }
  }
- return [...published.filter(r=>!bound.has(r.id)&&!removed.has(r.id)),...projection];
+ return [...published.filter(r=>!bound.has(r.id)&&!removed.has(r.id)&&!reservedTournamentMatch(r.id)),...projection];
+}
+
+function tournamentScoreSnapshot(rows){
+ return rows.filter(r=>r.tournament).map(r=>({category:r.tournament.categoryId,id:r.tournament.fixtureId,
+   home:r.tournament.homeResolved?r.home.name:null,away:r.tournament.awayResolved?r.away.name:null,
+   date:r.date,time:r.time,venue:r.venue,homeScore:r.homeScore,awayScore:r.awayScore,winner:r.winner,finished:r.tournament.finished}));
+}
+function tournamentPublicScoreRow(record,row,canonical){
+ if(!canonical?.tournament||canonical.tournament.pending||
+    !sameFriendlyFixture(record,canonical)||!sameFriendlyFixture(row,canonical))throw Error('El partit ha de tenir els dos equips i l’horari confirmats al programa públic. Publica primer els marcadors dels grups, si en falten.');
+ if(!bracketScore(row))throw Error('Introdueix els dos gols i, si has registrat l’inici del partit, marca’l com a finalitzat.');
+ // Only send public fixture facts and the numeric score; never notes, names of players or local overrides.
+ if(canonical.tournament.officialScore&&!sameFriendlyScore(canonical,row))throw Error('El marcador oficial del torneig no es pot substituir per un d’anotat.');
+ const {id,category,home,away,venue,date,time}=canonical;
+ return {id,category,home,away,venue,date,time,homeScore:row.homeScore,awayScore:row.awayScore,
+  ...(canonical.cardColor?{cardColor:canonical.cardColor}:{}),...(canonical.durationMinutes?{durationMinutes:canonical.durationMinutes}:{})};
+}
+async function confirmTournamentPublicScore(fetcher,expected){
+ const response=await fetcher(friendlyWriteUrl,{cache:'no-store',credentials:'omit'});
+ if(!response.ok)throw Error('No s’ha pogut comprovar el registre públic. Torna-ho a provar.');
+ const packet=await response.json();
+ if(packet.schema!==SCHEMA||!Array.isArray(packet.rows))throw Error('No s’ha pogut comprovar el registre públic. Torna-ho a provar.');
+ const real=packet.rows.find(x=>x.id===expected.id);
+ return sameFriendlyFixture(real,expected)&&sameFriendlyScore(real,expected);
 }
 
 const entryColor=(row)=>row.cardColor&&row.cardColor!=='default'?row.cardColor:row.kind==='training'?'default':row.tournament?TOURNAMENT_COLOR:FRIENDLY_DEFAULT_COLOR;
@@ -557,8 +590,14 @@ async function syncPrivateSnapshot(client,spec,record,secret,api){
  return {snapshot,error};
 }
 
-if(typeof module!=='undefined'&&module.exports){module.exports={privateDeviceRecord,privateLocalSnapshot,privateEditedSnapshot,samePrivateSnapshot,syncPrivateSnapshot,privateBackupKeys,encryptPrivateBackup,decryptPrivateBackup,privateBackupSync,tournamentProjection,tournamentMatchId,tournamentFollowed,entryColor,cardTones,trainingTypeChoices,friendlyCalendar,entryDetails,cleanRow,decode,encode,mergeRows,inPeriod,catalogFrom,categoryFamily,teamKey,scoresOnDevice,publicationMatch,isDay,localNow,cleanTraining,decodeTraining,encodeTraining,trainingKey,withoutDuplicates,TRAIN_TYPES,trainingCalendar,savePublicTraining,savePublicFriendly,publisherKeyFromInput};return;}
+if(typeof module!=='undefined'&&module.exports){module.exports={privateDeviceRecord,privateLocalSnapshot,privateEditedSnapshot,samePrivateSnapshot,syncPrivateSnapshot,privateBackupKeys,encryptPrivateBackup,decryptPrivateBackup,privateBackupSync,tournamentProjection,tournamentMatchId,tournamentFollowed,tournamentScoreSnapshot,tournamentPublicScoreRow,confirmTournamentPublicScore,entryColor,cardTones,trainingTypeChoices,friendlyCalendar,entryDetails,cleanRow,decode,encode,mergeRows,inPeriod,catalogFrom,categoryFamily,teamKey,scoresOnDevice,publicationMatch,isDay,localNow,cleanTraining,decodeTraining,encodeTraining,trainingKey,withoutDuplicates,TRAIN_TYPES,trainingCalendar,savePublicTraining,savePublicFriendly,publisherKeyFromInput};return;}
 const document=root.document;
+root.ZonaOKProjectPublishedTournament=(program,records,official,removed=[])=>{
+ const valid=[];
+ for(const raw of Array.isArray(records)?records:[]){try{valid.push({...publicationMatch(raw,false),visibility:'public'});}catch{}}
+ return tournamentScoreSnapshot(tournamentProjection([program],valid,[],official,new Set(removed)));
+};
+if(document.documentElement.hasAttribute('data-zok-tournament-page'))return;
 const make=(tag,cls,label)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(label!=null)e.textContent=label;return e;};
 const applyEntryColor=(card,row)=>{
  const c=entryColor(row);
@@ -739,18 +778,27 @@ const range=()=>{const today=localNow().slice(0,10),dow=new Date(today+'T12:00:0
 const order=(a,b)=>(a.date+'T'+a.time).localeCompare(b.date+'T'+b.time);
 const visibleMode=(r,mode)=>!mode||mode==='all'||[r.home,r.away].some(t=>MODE[t.scope]===mode);
 function friendlyFixture(r){return {id:r.id,iso:r.date,time:r.time,competition:r.category,home:r.home.name,away:r.away.name,homeScore:r.homeScore,awayScore:r.awayScore,venue:r.venue,federation:r.home.scope,...(r.tournament?{followedTournament:true}:{})};}
-function friendlyBadge(r){const b=make('span','zok-friendly-label',entryType(r));if(r.tournament)b.title=[r.tournament.name,r.tournament.phase].filter(Boolean).join(' · ');return b;}
+function friendlyBadge(r){
+ if(!r.tournament)return make('span','zok-friendly-label',entryType(r));
+ const b=button(entryType(r),'zok-friendly-label zok-open-tournament');
+ b.title=[r.tournament.name,r.tournament.phase].filter(Boolean).join(' · ');
+ b.setAttribute('aria-label','Torneig: '+r.tournament.name+' · '+r.category);
+ b.setAttribute('aria-haspopup','dialog');
+ b.onclick=e=>{e.preventDefault();e.stopPropagation();openTournamentPanel(false,b,r.tournament);};
+ return b;
+}
 function friendlyCategory(r){const badge=make('span','zok-friendly-category',r.category);badge.title=r.category;return badge;}
 function eventEditor(kind,r,live=false){return kind==='training'?openTraining(r):live&&!r.tournament?.pending?openFriendlyLive(r):openEditor(r);}
 async function eventMenu(kind,r,live=false){
- if(r.visibility!=='public'||(r.tournament&&!r.tournament.shared)||canManage(r,kind)){void eventEditor(kind,r,live);return;}
+ const mayEdit=()=>canManage(r,kind)||!!r.tournament&&!!editorState.role&&!r.tournament.publicScore&&!r.tournament.shared;
+ if(r.visibility!=='public'||mayEdit()){void eventEditor(kind,r,live);return;}
  const token=++openingId,d=ensureDialog('',kind!=='training'), status=make('p','zok-friendly-status','Comprovant els permisos…');
  status.setAttribute('role','status');
  d.replaceChildren(titleBar(kind==='training'?'Opcions de l’entrenament':r.tournament?'Opcions del partit de torneig':'Opcions de l’amistós'),status);
  showEventDialog(d);
  await refreshEditorState();
  if(token!==openingId||!d.open)return;
- if(canManage(r,kind)){void eventEditor(kind,r,live);return;}
+ if(mayEdit()){void eventEditor(kind,r,live);return;}
  if(editorState.role==='creator'){status.textContent='Aquesta entrada és pública. Només qui l’ha creat o l’administrador pot editar-la o eliminar-la.';return;}
  const form=make('form','zok-friendly-form'),label=make('label','zok-friendly-field','Enllaç privat d’activació'),field=make('input');
  field.type='password';field.placeholder='Enganxa-hi l’enllaç';field.autocomplete='off';field.autocapitalize='none';field.spellcheck=false;field.maxLength=400;label.append(field);
@@ -771,7 +819,7 @@ async function eventMenu(kind,r,live=false){
      field.value='';editorState.role=p.role;editorState.training.clear();editorState.friendly.clear();editorStateChecked=0;
      if(p.role==='creator')await refreshEditorState(true);
      paint();if(token!==openingId||!d.open)return;
-     if(canManage(r,kind))void eventEditor(kind,r,live);
+     if(mayEdit())void eventEditor(kind,r,live);
      else{status.textContent='Permís activat. Només pots editar les entrades que has creat.';form.remove();}
    }catch{status.textContent='No s’ha pogut activar el permís. Comprova l’enllaç i torna-ho a provar.';}
    finally{activate.disabled=false;}
@@ -1431,7 +1479,8 @@ async function openFriendlyLive(requested,official=null){
   const initial=official?await official.load():read();if(initial.error)throw Error(initial.error);
   if(token!==openingId||!d.open)return;status.textContent='';
   let record=official?{...requested,matchLog:initial.events}:friendlyEditRecord(requested,initial),fingerprint=official?null:liveFingerprint(record);
-  const shared=!official&&record.visibility==='public'&&(!record.tournament||record.tournament.shared);
+  const publishTournament=!official&&!!record.tournament;
+  const shared=!official&&record.visibility==='public'&&!publishTournament;
   if(shared&&!canManage(record))throw Error('Només el creador o l’administrador pot editar un amistós públic.');
   const form=make('form','zok-friendly-live'),board=make('div','zok-friendly-live-board'),mode=make('fieldset','zok-friendly-live-mode');
   const provisional=official?make('strong','zok-friendly-official-source zok-friendly-live-provisional'):null;
@@ -1609,7 +1658,7 @@ async function openFriendlyLive(requested,official=null){
    eventButtons.append(control);
   }
   paintLog();
-  const footer=make('div','zok-friendly-live-actions zok-friendly-live-actions-single'),save=make('button','zok-friendly-primary',online?'Publica les anotacions':official?'Desa les anotacions':'Desa el partit');save.type='submit';
+  const footer=make('div','zok-friendly-live-actions zok-friendly-live-actions-single'),save=make('button','zok-friendly-primary',online?'Publica les anotacions':official?'Desa les anotacions':publishTournament?'Publica el marcador':'Desa el partit');save.type='submit';
   if(online&&official.privateCount()){
    const share=button('Comparteix notes privades');share.onclick=async()=>{
     if(busy||!official.open())return;
@@ -1638,7 +1687,7 @@ async function openFriendlyLive(requested,official=null){
   }
   if(provisional)form.append(provisional);
   form.append(phaseControls,mode,detailFields,eventArea,counters,ledger,
-    make('p','zok-friendly-note',online?'Les anotacions són públiques a ZonaOK. No canvien el marcador, l’acta ni les estadístiques oficials.':official?'Les anotacions es desen en aquest dispositiu. No canvien el marcador, l’acta ni les estadístiques oficials.':shared?'El marcador es publica. Les incidències i els noms que anotis queden a la còpia privada.':'El marcador i les incidències es desen a la còpia privada.'),status,footer);
+    make('p','zok-friendly-note',online?'Les anotacions són públiques a ZonaOK. No canvien el marcador, l’acta ni les estadístiques oficials.':official?'Les anotacions es desen en aquest dispositiu. No canvien el marcador, l’acta ni les estadístiques oficials.':publishTournament?'El marcador final es publica per a tothom. Les incidències, noms i desempats s’anoten només en aquest dispositiu.':shared?'El marcador es publica. Les incidències i els noms que anotis queden a la còpia privada.':'El marcador i les incidències es desen a la còpia privada.'),status,footer);
   form.onsubmit=async e=>{
    e.preventDefault();if(busy)return;
    busy=true;save.disabled=true;
@@ -1656,6 +1705,39 @@ async function openFriendlyLive(requested,official=null){
     const latest=friendlyEditRecord(record,state);
     if(liveFingerprint(latest)!==fingerprint)throw Error('El partit ha canviat. Torna a obrir l’editor abans de desar.');
     const row=cleanRow({...record,homeScore:h,awayScore:a,matchLog:log,tournamentWinner:tiebreak?.select.value});
+    if(publishTournament){
+     status.textContent='Comprovant el marcador públic…';
+     const controller=new AbortController(),timer=root.setTimeout(()=>controller.abort(),12000);
+     const connection=(url,options)=>root.fetch(url,{...options,signal:controller.signal});
+     try{
+      const latestResponse=await connection(friendlyWriteUrl,{credentials:'omit',cache:'no-store'});
+      const packet=latestResponse.ok?await latestResponse.json():null;
+      if(packet?.schema!==SCHEMA||!Array.isArray(packet.rows))throw Error('El registre públic no respon. No s’ha publicat ni esborrat res; pots reintentar-ho.');
+      const workerRows=decode(JSON.stringify(packet)).map(r=>({...r,visibility:'public'}));
+      const removed=new Set(Array.isArray(packet.removed)?packet.removed:[]);
+      const data=withoutDuplicates(workerRows,legacyFriendlies,fixtureKey);
+      const canonical=tournamentProjection([...tournamentPrograms.values()],data,[],hortaResults,removed).find(r=>r.id===row.id);
+      const payload=tournamentPublicScoreRow(record,row,canonical);
+      if(canonical.tournament.publicScore&&!sameFriendlyScore(canonical,record)&&!sameFriendlyScore(canonical,row))throw Error('El marcador públic ha canviat. Torna a obrir el partit abans de publicar.');
+      if(!canonical.tournament.publicScore||!sameFriendlyScore(canonical,payload)){
+       status.textContent='Publicant el marcador…';
+       await savePublicFriendly(connection,root.localStorage.getItem(trainingWriteKey),payload);
+       if(!await confirmTournamentPublicScore(connection,payload))throw Error('Enviat, però encara no s’ha pogut confirmar que sigui visible. Pots reintentar-ho.');
+      }
+      friendlyRevision++;
+      editorState.friendly.add(row.id);
+      uploadedFriendlies=[...workerRows.filter(x=>x.id!==row.id),{...payload,visibility:'public'}];
+      publicRows=withoutDuplicates(uploadedFriendlies,legacyFriendlies,fixtureKey);
+      try{
+       const current=read();
+       if(current.error)throw Error(current.error);
+       await write([...current.rows.filter(x=>x.id!==row.id),...((row.playerStats||row.matchLog||row.tournamentWinner)?[row]:[])],current.raw);
+      }catch{paint();throw Error('Marcador públic confirmat. No s’ha pogut desar la còpia privada de les anotacions.');}
+      paint();if(homeStatus)homeStatus.textContent='Marcador de torneig publicat a ZonaOK.';
+      if(token===openingId&&d.open)d.close();
+      return;
+     }finally{root.clearTimeout(timer);}
+    }
     if(shared&&!canManage(record))throw Error('No s’ha confirmat el permís per modificar l’amistós públic.');
     if(shared&&!sameFriendlyScore(row,record)){
      status.textContent='Publicant el marcador…';
@@ -1700,7 +1782,7 @@ async function openEditor(record=null,draft=false,duplicate=false){
    const c=await choices();if(token!==openingId||!d.open)return;
    if(!c.teams.length||!c.categories.length)throw Error('Ara no hi ha equips o categories disponibles al catàleg.');
    const localTournament=!!record?.tournament&&!record.tournament.shared;
-   const shared=!duplicate&&record?.visibility==='public'&&!localTournament;
+   const shared=!duplicate&&record?.visibility==='public'&&!record?.tournament;
    if(shared&&!canManage(record))throw Error('Només el creador o l’administrador pot editar un amistós públic.');
    if(record&&!duplicate){
     const local=read().rows.find(row=>sameFriendlyFixture(row,record));
@@ -1732,7 +1814,7 @@ async function openEditor(record=null,draft=false,duplicate=false){
    home.onPick=stats.resetRoster;away.onPick=stats.resetRoster;
    const save=make('button','zok-friendly-primary','Desa');save.type='submit';
    const actions=make('div','zok-friendly-line');actions.append(save);
-   const visibility=visibilityField(record?.visibility==='public'&&!localTournament,()=>{status.textContent='';});
+   const visibility=visibilityField(record?.visibility==='public'&&!record?.tournament,()=>{status.textContent='';});
    let draftId=duplicate?null:record?.id;
    if(record&&!draft&&!duplicate&&!record.tournament){
      actions.append(duplicateAction(()=>openEditor(record,false,true),save));
@@ -1751,10 +1833,11 @@ async function openEditor(record=null,draft=false,duplicate=false){
    const fields=make('div','zok-editor-fields'),dock=make('div','zok-editor-dock');
    fields.append(cat.box,home.box,away.box,venue.box,clockLine,color.wrap);
    if(!record?.tournament)fields.append(visibility.box);
-   else if(localTournament)fields.append(make('p','zok-friendly-note','Els canvis del torneig es desen en aquest dispositiu. El programa públic es manté.'));
+   else fields.append(make('p','zok-friendly-note','Les opcions d’horari i color són locals. Per publicar el marcador, torna a Edita partit.'));
    if(duplicate)fields.append(make('p','zok-friendly-note','La còpia no inclou el marcador ni els gols de l’original.'));
    fields.append(make('p','zok-friendly-note',localTournament?'El marcador és opcional.':'El marcador és opcional. En publicar, el detall individual de gols queda només en aquest dispositiu.'),scoreLine);
    if(tiebreak)fields.append(tiebreak.wrapper);
+   if(record?.tournament){scoreLine.hidden=true;stats.box.hidden=true;if(tiebreak)tiebreak.wrapper.hidden=true;}
    fields.append(stats.box);
    dock.append(status,actions);form.append(fields,dock);
    form.onsubmit=async(event)=>{
@@ -1881,9 +1964,7 @@ function mountTournamentMatchEditor(shell,frame,directory){
        const program=tournamentPrograms.get(tournament);
        if(!program||source.location.href!==url.href||typeof source.ZonaOKRenderTournamentScores!=='function')return;
        const rows=tournamentProjection([program],publicRows,read().rows,hortaResults,removedFriendly).filter(r=>r.tournament?.id===tournament);
-       source.ZonaOKRenderTournamentScores(rows.map(r=>({category:r.tournament.categoryId,id:r.tournament.fixtureId,
-         home:r.tournament.homeResolved?r.home.name:null,away:r.tournament.awayResolved?r.away.name:null,
-         date:r.date,time:r.time,venue:r.venue,homeScore:r.homeScore,awayScore:r.awayScore,winner:r.winner,finished:r.tournament.finished})));
+       source.ZonaOKRenderTournamentScores(tournamentScoreSnapshot(rows));
      };
      send();
      source.ZonaOKOpenTournamentMatch=async(category,fixture)=>{
@@ -1903,15 +1984,17 @@ function mountTournamentMatchEditor(shell,frame,directory){
    }catch{}
  });
 }
-function openTournamentPanel(create=false,restore=null){
+function openTournamentPanel(create=false,restore=null,target=null){
  const shell=make('dialog','zok-app-tournament-panel'), header=make('header','zok-app-tournament-bar');
  const label=make('strong','','Torneigs'),back=button('','zok-app-tournament-back');
  back.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H4m7-7-7 7 7 7"/></svg>';
  back.autofocus=true;header.append(label,back);
  const frame=make('iframe');frame.title='Gestió de torneigs de ZonaOK';
- const directory=new URL('torneigs.html?v=20261220-quadres-automatics1&app=1',document.baseURI);
+ const directory=new URL('torneigs.html?v=20261220-marcadors-publics1&app=1',document.baseURI);
  mountTournamentMatchEditor(shell,frame,directory);
- frame.src=directory.href+(create?'#nou':'');
+ const initial=new URL(directory.href);
+ if(target?.id){initial.searchParams.set('torneig',target.id);if(target.categoryId)initial.searchParams.set('categoria',target.categoryId);}
+ frame.src=initial.href+(create?'#nou':'');
  let observer=null;
  function currentScreen(){
    try{
@@ -1926,13 +2009,13 @@ function openTournamentPanel(create=false,restore=null){
  function labelBack(){
    const {detail,editing}=currentScreen();
    back.hidden=!detail&&!editing;
-   const text=editing?(detail?'Torna al programa':'Torna als torneigs'):detail?'Torna als torneigs':'Torna a l’app';
+   const text=editing?(detail?'Torna al programa':'Torna als torneigs'):detail&&!target?'Torna als torneigs':'Torna a l’app';
    back.setAttribute('aria-label',text);back.title=text;
  }
  back.onclick=()=>{
    const page=currentScreen();
    if(page.editing){page.doc.getElementById('close')?.click();labelBack();return;}
-   if(page.detail){frame.src=directory.href;return;}
+   if(page.detail&&!target){frame.src=directory.href;return;}
    shell.close();
  };
  frame.addEventListener('load',()=>{

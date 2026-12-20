@@ -102,7 +102,41 @@ function tournamentDirectoryOrder(a,b){
    String(a.name||'').localeCompare(String(b.name||''),'ca')||
    String(a.id||'').localeCompare(String(b.id||''));
 }
-if(typeof module!=='undefined')module.exports={resolve,confirmedRanks,addFixture,addBracket,renameFixture,tournamentDirectoryOrder};
+function groupTable(c,key,fixtures){
+ const configured=(c.groups?.[key]||[]).filter(Boolean);
+ const names=configured.length?configured:fixtures.flatMap(f=>[f.home,f.away]).filter(Boolean);
+ const rows=new Map(names.map(name=>[canon(name),{name,played:0,win:0,draw:0,loss:0,points:0}]));
+ const p=c.points;
+ const hasPoints=p&&['win','draw','loss'].every(k=>Number.isSafeInteger(p[k])&&p[k]>=0);
+ for(const f of fixtures){
+  if(f.provisional||!score(f.result))continue;
+  const h=rows.get(canon(f.home)),a=rows.get(canon(f.away));
+  if(!h||!a||h===a)continue;
+  const scored=f.result.homeScore===f.result.awayScore;
+  const hs=scored?'draw':f.result.homeScore>f.result.awayScore?'win':'loss';
+  const as=hs==='draw'?'draw':hs==='win'?'loss':'win';
+  for(const [team,outcome] of [[h,hs],[a,as]]){
+   team.played++;team[outcome]++;if(hasPoints)team.points+=p[outcome];
+  }
+ }
+ const manual=key&&c.ranks?.[key];
+ const exact=Array.isArray(manual)&&manual.length===rows.size&&new Set(manual.map(canon)).size===rows.size&&manual.every(name=>rows.has(canon(name)));
+ const sorted=exact?manual.map(name=>rows.get(canon(name))):[...rows.values()].sort((a,b)=>(hasPoints?b.points-a.points:0)||a.name.localeCompare(b.name,'ca'));
+ const played=sorted.some(r=>r.played),tied=hasPoints&&played&&!exact&&new Set(sorted.map(r=>r.points)).size<sorted.length;
+ return {rows:sorted.map((r,i)=>({...r,place:exact||(played&&hasPoints&&sorted.filter(s=>s.points===r.points).length===1)?i+1:null})),hasPoints,played,tied,exact};
+}
+function stageOf(phase){
+ const text=canon(phase);
+ if(/^grup [ab]$/.test(text))return 'Grup '+text.at(-1).toUpperCase();
+ if(text==='grup unic')return 'Grup únic';
+ if(text==='lligueta')return 'Lligueta';
+ if(/semi ?final/.test(text))return 'Semifinals';
+ if(text==='final'||text==='gran final')return 'Final';
+ if(/final|eliminat|creuament|quart|vuite/.test(text))return 'Altres eliminatòries';
+ if(/posici|lloc/.test(text))return 'Partits de posició';
+ return 'Altres partits';
+}
+if(typeof module!=='undefined')module.exports={resolve,confirmedRanks,addFixture,addBracket,renameFixture,tournamentDirectoryOrder,groupTable,stageOf};
 if(typeof document!=='undefined')(()=>{
  const $=s=>document.getElementById(s);
  const elt=(tag,text,cls)=>{let n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n};
@@ -114,9 +148,11 @@ if(typeof document!=='undefined')(()=>{
  const route=new URL(location.href).searchParams;
  const selected=route.get('torneig');
  const inApp=route.get('app')==='1';
+ const requestedCategory=route.get('categoria');
+ let bracketInitialized=false;
  document.documentElement.classList.toggle('zok-t-embedded',inApp);
  if(selected){
-   const back=$('tournament-home');back.href='torneigs.html?v=20261220-quadres-automatics1';
+   const back=$('tournament-home');back.href='torneigs.html?v=20261220-marcadors-publics1';
    back.setAttribute('aria-label','Torna als torneigs');back.title='Torna als torneigs';
  }
  const hortaId='vi-nadal-horta-2027';
@@ -133,7 +169,7 @@ if(typeof document!=='undefined')(()=>{
  const publisherToken=()=>{try{return localStorage.getItem('zonaok.training.publisher.v1')||''}catch{return ''}};
  const catList=['Iniciació','Prebenjamí','Benjamí','Aleví','Infantil','Juvenil','Júnior','MiniFem','FEM 11','FEM 13','FEM 15','FEM 17','FEM 19','1a Catalana femenina','OK Lliga','Sènior','Veterans'];
  let directories=null,agendaTeams=null;
- const tournamentUrl=id=>'torneigs.html?v=20261220-quadres-automatics1&torneig='+encodeURIComponent(id)+(inApp?'&app=1':'');
+ const tournamentUrl=id=>'torneigs.html?v=20261220-marcadors-publics1&torneig='+encodeURIComponent(id)+(inApp?'&app=1':'');
  const id=()=>crypto.randomUUID().slice(0,12);
  const dateLabel=x=>x?.split('-').reverse().join('/')||'Dia per confirmar';
  const order=(x,y)=>(x.date+' '+x.time).localeCompare(y.date+' '+y.time);
@@ -146,7 +182,7 @@ if(typeof document!=='undefined')(()=>{
   summary.append(elt(heading,title,'zok-t-disclosure-name'),elt('span',count,'zok-t-disclosure-count'));
   box.append(summary);return box;
  }
- let localProjection=new Map(),shownBracket=null;
+ let localProjection=new Map(),publicProjection=new Map(),shownBracket=null;
  if(inApp)window.ZonaOKRenderTournamentScores=snapshot=>{
    const next=JSON.stringify(snapshot);
    if(window.ZonaOKTournamentScoreFingerprint===next)return;
@@ -155,41 +191,77 @@ if(typeof document!=='undefined')(()=>{
    if(shownBracket)draw($('bracket'),shownBracket.categories,shownBracket.results);
  };
  function localMatch(f,c){
-   const r=localProjection.get(JSON.stringify([c.id,f.id]));
+   const k=JSON.stringify([c.id,f.id]),r=localProjection.get(k)||publicProjection.get(k);
    if(!r)return f;
    const result=score(r)?r:null;
    return {...f,home:r.home,away:r.away,date:r.date,time:r.time,venue:r.venue,result,winner:r.winner,
      ...(r.winner?{loser:r.winner===r.home?r.away:r.home}:{}),
      ...(result&&!r.finished?{provisional:true}:{})};
  }
+ const stages=['Grup A','Grup B','Grup únic','Lligueta','Altres eliminatòries','Semifinals','Final','Partits de posició','Altres partits'];
+ function drawStandings(stage,c,title,fixtures){
+  const k=/^Grup ([AB])$/.exec(title)?.[1];
+  if(!k&&!['Grup únic','Lligueta'].includes(title))return;
+  const table=groupTable(c,k,fixtures);
+  if(!table.rows.length)return;
+  if(!table.hasPoints){
+   const list=elt('ul',null,'zok-t-stage-teams');
+   for(const r of table.rows)list.append(elt('li',r.name));
+   stage.append(list,elt('p','El programa no indica la puntuació d’aquesta fase.','zok-t-stage-caption'));
+   return;
+  }
+  const el=elt('table',null,'zok-t-standings'),head=elt('thead'),cols=elt('tr'),body=elt('tbody');
+  el.append(elt('caption','Classificació · '+title),head,body);head.append(cols);
+  for(const [short,long] of [['Pos.','Posició'],['Equip','Equip'],['PJ','Partits jugats'],['V','Victòries'],['E','Empats'],['D','Derrotes'],['Pts','Punts']]){
+   const th=elt('th',short);th.scope='col';th.setAttribute('aria-label',long);cols.append(th);
+  }
+  for(const r of table.rows){
+   const row=elt('tr'),team=elt('th',r.name);team.scope='row';
+   row.append(elt('td',r.place==null?'—':String(r.place)),team,...[r.played,r.win,r.draw,r.loss,r.points].map(n=>elt('td',String(n))));body.append(row);
+  }
+  stage.append(el,elt('p','Victòria: '+c.points.win+' · Empat: '+c.points.draw+' · Derrota: '+c.points.loss,'zok-t-stage-caption'));
+  if(!table.played&&!table.exact)stage.append(elt('p','Encara no hi ha resultats confirmats.','zok-t-stage-caption'));
+  else if(table.tied)stage.append(elt('p','Els empats a punts es mostren sense posició fins que es confirmi el desempat.','zok-t-stage-caption'));
+ }
  function draw(host,categories,results){
   const publicView=host===$('bracket');
   if(publicView)shownBracket={categories,results};
   const opened=boxStates(host);
+  if(publicView&&!bracketInitialized&&categories.length){
+   bracketInitialized=true;
+   const c=requestedCategory&&(categories.find(c=>c.id===requestedCategory)||categories.find(c=>same(c.label,requestedCategory)));
+   if(c){opened.add(c.id); for(const stage of stages)opened.add(c.id+':'+stage);}
+  }
   host.replaceChildren();
   for(const c of categories){
    const el=disclosure(c.id,c.label||'Categoria',boxCount(c.fixtures.length,'partit','partits'),opened,'category zok-t-program','h3');
-   const blocks=new Map();
+   const fixturesByStage=new Map();
    for(const f of resolve(c,results).map(f=>publicView?localMatch(f,c):f).sort(order)){
-    const key=groupOf(f);
-    const section=key?'Grup '+key:/semi.?final|final|posici|eliminat|lloc|creuament|quart|vuitè/i.test(f.phase)?'Eliminatòries':'Altres partits';
-    if(!blocks.has(section))blocks.set(section,[]);
-    blocks.get(section).push(f);
+    const section=stageOf(f.phase);
+    if(!fixturesByStage.has(section))fixturesByStage.set(section,[]);
+    fixturesByStage.get(section).push(f);
    }
-   const grid=elt('div',null,'zok-t-stage-grid');
-   for(const title of ['Grup A','Grup B','Eliminatòries','Altres partits']){
-    const fixtures=blocks.get(title);if(!fixtures)continue;
-    const stage=disclosure(c.id+':'+title,title,boxCount(fixtures.length,'partit','partits'),opened,'zok-t-stage'+(title==='Eliminatòries'?' zok-t-knockout':''),'h4');
+   for(const key of ['A','B'])if(c.groups?.[key]?.length&&!fixturesByStage.has('Grup '+key))fixturesByStage.set('Grup '+key,[]);
+   const grid=elt('div',null,'zok-t-stage-grid zok-t-bracket-grid');
+   for(const title of stages){
+    const fixtures=fixturesByStage.get(title);if(!fixtures)continue;
+    const stage=disclosure(c.id+':'+title,title,boxCount(fixtures.length,'partit','partits'),opened,'zok-t-stage'+(['Semifinals','Final','Altres eliminatòries','Partits de posició'].includes(title)?' zok-t-knockout':''),'h4');
+    if(title==='Final'){
+     stage.classList.add('zok-t-final-stage');
+     const f=fixtures.length===1?fixtures[0]:null;
+     if(f?.winner&&score(f.result)&&!f.provisional)stage.append(elt('p','🏆 Campió: '+f.winner,'zok-t-champion'));
+    }
+    drawStandings(stage,c,title,fixtures);
     for(const f of fixtures){
      const row=elt('article',null,'zok-t-fixture'), dt=elt('div',null,'detail'), duel=elt('div',null,'zok-t-public-duel');
      dt.append(elt('span',f.phase||'Fase per definir','phase'),elt('small',[dateLabel(f.date),f.time||'Hora per confirmar',f.venue].filter(Boolean).join(' · ')));
      const local=elt('div',null,'zok-t-duel-side'), visit=elt('div',null,'zok-t-duel-side');
-     local.append(elt('small','Local'),elt('strong',f.home||label(f.homeRef),f.winner&&same(f.winner,f.home)?'zok-t-winner':null));
-     visit.append(elt('small','Visitant'),elt('strong',f.away||label(f.awayRef),f.winner&&same(f.winner,f.away)?'zok-t-winner':null));
+     local.append(elt('small','Local'),elt('strong',f.home||label(f.homeRef),!f.provisional&&f.winner&&same(f.winner,f.home)?'zok-t-winner':null));
+     visit.append(elt('small','Visitant'),elt('strong',f.away||label(f.awayRef),!f.provisional&&f.winner&&same(f.winner,f.away)?'zok-t-winner':null));
      duel.append(local,elt('span',f.result?f.result.homeScore+'–'+f.result.awayScore:'vs','zok-t-duel-score'),visit);
-     if(/^final$/i.test(f.phase||''))row.classList.add('zok-t-final');
+     if(title==='Final')row.classList.add('zok-t-final');
      row.append(dt);if(f.homeRef||f.awayRef||f.home||f.away||f.phase!=='Grup únic')row.append(duel);
-     if(f.result&&f.winner&&f.result.homeScore===f.result.awayScore)row.append(elt('small','Desempat: '+f.winner));
+     if(!f.provisional&&f.result&&f.winner&&f.result.homeScore===f.result.awayScore)row.append(elt('small','Desempat: '+f.winner));
      else if(f.provisional)row.append(elt('small','Marcador provisional'));
      else if(!f.home||!f.away){
       if(f.homeRef||f.awayRef)row.append(elt('small','Pendent de la classificació o del desempat'));
@@ -401,6 +473,12 @@ if(typeof document!=='undefined')(()=>{
     $('title').textContent=archiveRecord.name;$('venue').textContent=archiveRecord.location+' · '+archive.dates;
     $('rules').textContent=archiveRecord.rules||'';$('public-rules').hidden=!archiveRecord.rules;$('official').hidden=true;$('edit-public').hidden=true;$('edit-archive').hidden=false;
     draw($('bracket'),archiveRecord.categories,new Map());
+    const packet=await pull('https://zonaok-trainings.carles-j-fontanillas.workers.dev/v1/friendlies').catch(()=>null);
+    if(packet?.schema==='zonaok-amistosos-v1'&&Array.isArray(packet.rows)){
+     const snapshot=window.ZonaOKProjectPublishedTournament?.(archiveRecord,packet.rows,null,packet.removed)||[];
+     publicProjection=new Map(snapshot.map(r=>[JSON.stringify([r.category,r.id]),r]));
+     draw($('bracket'),archiveRecord.categories,new Map());
+    }
    }catch{$('title').textContent=archive.name;$('public-rules').hidden=true;$('official').hidden=true;$('bracket').replaceChildren(elt('p','Ara no s’ha pogut carregar el programa públic.'));}
    return;
   }
@@ -431,6 +509,10 @@ if(typeof document!=='undefined')(()=>{
     for(const id of worker.value?.removed||[])feed.delete(id);
    }
    for(const r of resultats.value?.rows||[])if(score(r)&&r.home&&r.away)feed.set(r.id,r);
+   if(worker.value?.schema==='zonaok-amistosos-v1'){
+    const snapshot=window.ZonaOKProjectPublishedTournament?.(base,[...(manifest.value?.rows||[]),...(worker.value?.rows||[])],resultats.value,worker.value?.removed)||[];
+    publicProjection=new Map(snapshot.map(r=>[JSON.stringify([r.category,r.id]),r]));
+   }
    const cs=base.categories.map(c=>({...c,ranks:resultats.value?.ranks?.[c.id]}));
    draw($('bracket'),cs,feed);
   }catch{if(!base){const retry=elt('button','Torna-ho a provar');retry.type='button';retry.onclick=()=>void publicView();$('bracket').replaceChildren(elt('p','Ara no s’ha pogut carregar el programa públic.'),retry);}}

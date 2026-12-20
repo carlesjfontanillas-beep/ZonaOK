@@ -408,3 +408,9 @@ body .zok-friendly-dialog.zok-tournament-in-app-view[open]:has(>.zok-friendly-fo
 body.zok-tournament-in-app .zok-tournament-subview[open]{z-index:101}
 
 .zok-app-tournament-bar>.zok-app-tournament-back[hidden]{display:none!important}
+
+/* Native button badge on every match card; space/enter and touch open the same bracket. */
+button.zok-open-tournament{appearance:none;display:inline-flex;align-items:center;justify-content:center;flex:none;
+ border:0;border-radius:6px;padding:4px 7px;background:#815506!important;color:#fff4ce!important;
+ font:inherit;font-weight:850;font-size:.73rem;line-height:1;text-transform:uppercase;white-space:nowrap;cursor:pointer;touch-action:manipulation}
+button.zok-open-tournament:focus-visible{outline:2px solid #ffd268;outline-offset:2px}

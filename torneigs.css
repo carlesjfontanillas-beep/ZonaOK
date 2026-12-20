@@ -125,3 +125,17 @@ html.zok-t-embedded .zok-tournaments :is(#manage,#tournament-detail,#setup){marg
 
 .zok-tournaments form .zok-t-delete-draft:not([hidden]){display:inline-flex;align-items:center;gap:6px;border-color:#da8f8177;background:#59323d;color:#ffe0dc}
 .zok-t-delete-draft svg{flex:none}
+
+/* Bracket: phase sections, compact standings and a confirmed champion. */
+.zok-t-bracket-grid{align-items:start}
+.zok-t-bracket-grid .zok-t-final-stage{border-color:#ba883b}
+.zok-t-standings{width:100%;border-collapse:collapse;table-layout:auto;font-size:.81rem;font-variant-numeric:tabular-nums;margin:8px 0}
+.zok-t-standings caption,.zok-t-stage-caption{text-align:start;color:#c5dce9;font-size:.78rem}
+.zok-t-standings caption{font-weight:750;margin:0 0 4px}
+.zok-t-standings th,.zok-t-standings td{text-align:center;padding:5px 3px;border-bottom:1px solid #6c94b55e}
+.zok-t-standings thead th{color:#ffda8b;font-weight:800;white-space:nowrap}
+.zok-t-standings th:nth-child(2){width:100%;text-align:start;overflow-wrap:anywhere}
+.zok-t-standings td:last-child{color:#ffda8b;font-weight:850}
+.zok-t-stage-teams{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:6px 0}
+.zok-t-stage-teams li{background:#1e465f;border:1px solid #6c94b55e;border-radius:8px;padding:4px 7px;font-size:.8rem}
+.zok-t-champion{margin:8px 0!important;padding:8px 10px;border:1px solid #b58134;border-radius:9px;color:#ffdd91;background:#4f391d;font-weight:850}
