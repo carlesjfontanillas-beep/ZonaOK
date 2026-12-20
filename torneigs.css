@@ -93,3 +93,30 @@ html.zok-t-embedded .zok-tournaments :is(#manage,#tournament-detail,#setup){marg
 .zok-t-program-actions button:not([hidden]){min-height:40px;padding:5px 10px;border:1px solid var(--line);border-radius:11px;background:#204969;color:var(--ink);font:inherit;font-size:.82rem;font-weight:800;cursor:pointer}
 .zok-t-program-actions button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .zok-t-program-actions:has(>[hidden]+[hidden]),.zok-t-official-link:has(>[hidden]){display:none!important}
+
+.zok-t-fixture:has(>.zok-t-fixture-open){position:relative}
+.zok-t-fixture:has(>.zok-t-fixture-open:focus-visible){outline:2px solid var(--gold);outline-offset:2px}
+.zok-t-fixture-open{position:absolute;inset:0;appearance:none;border:0;border-radius:inherit;background:transparent;cursor:pointer;touch-action:manipulation}
+.zok-t-fixture-open:hover{background:#ffbf480b}
+.zok-t-fixture-notice:empty{display:none!important}
+.zok-t-fixture-notice{color:#ffd27a}
+
+/* WebKit's native day and time controls can otherwise overrun their grid tracks. */
+.zok-t-match-config>label:has(>input:is([type=date],[type=time])){
+ width:100%;min-width:0;max-width:100%;
+}
+.zok-tournaments .zok-t-match-config input:is([type=date],[type=time]){
+ display:block;box-sizing:border-box;appearance:none;-webkit-appearance:none;
+ width:100%;min-width:0!important;max-width:100%!important;
+ min-inline-size:0!important;max-inline-size:100%!important;
+ height:44px;padding-block:0;line-height:normal;font-variant-numeric:tabular-nums;
+}
+.zok-t-match-config input:is([type=date],[type=time])::-webkit-date-and-time-value{
+ box-sizing:border-box;min-width:0;width:100%;margin:0;text-align:left;overflow:hidden;text-overflow:ellipsis;
+}
+.zok-t-match-config input:is([type=date],[type=time])::-webkit-datetime-edit{
+ box-sizing:border-box;min-width:0;margin:0;padding:0;
+}
+@media(max-width:350px){
+ .zok-t-match-config>label:has(>input:is([type=date],[type=time])){grid-column:1/-1}
+}

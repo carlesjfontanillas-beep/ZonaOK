@@ -106,7 +106,7 @@ if(typeof document!=='undefined')(()=>{
  const inApp=route.get('app')==='1';
  document.documentElement.classList.toggle('zok-t-embedded',inApp);
  if(selected){
-   const back=$('tournament-home');back.href='torneigs.html?v=20261220-fletxa2';
+   const back=$('tournament-home');back.href='torneigs.html?v=20261220-torneig-edita-targeta1';
    back.setAttribute('aria-label','Torna als torneigs');back.title='Torna als torneigs';
  }
  const hortaId='vi-nadal-horta-2027';
@@ -123,7 +123,7 @@ if(typeof document!=='undefined')(()=>{
  const publisherToken=()=>{try{return localStorage.getItem('zonaok.training.publisher.v1')||''}catch{return ''}};
  const catList=['Iniciació','Prebenjamí','Benjamí','Aleví','Infantil','Juvenil','Júnior','MiniFem','FEM 11','FEM 13','FEM 15','FEM 17','FEM 19','1a Catalana femenina','OK Lliga','Sènior','Veterans'];
  let directories=null,agendaTeams=null;
- const tournamentUrl=id=>'torneigs.html?v=20261220-fletxa2&torneig='+encodeURIComponent(id)+(inApp?'&app=1':'');
+ const tournamentUrl=id=>'torneigs.html?v=20261220-torneig-edita-targeta1&torneig='+encodeURIComponent(id)+(inApp?'&app=1':'');
  const id=()=>crypto.randomUUID().slice(0,12);
  const dateLabel=x=>x?.split('-').reverse().join('/')||'Dia per confirmar';
  const order=(x,y)=>(x.date+' '+x.time).localeCompare(y.date+' '+y.time);
@@ -165,6 +165,19 @@ if(typeof document!=='undefined')(()=>{
      else if(!f.home||!f.away){
       if(f.homeRef||f.awayRef)row.append(elt('small','Pendent de la classificació o del desempat'));
       else if(f.phase!=='Grup únic')row.append(elt('small','El programa no indica els equips.'));
+     }
+     if(inApp&&selected&&host===$('bracket')&&f.date&&(f.home||f.away||f.homeRef||f.awayRef)){
+      const click=elt('button',null,'zok-t-fixture-open'),hint=elt('small',null,'zok-t-fixture-notice');
+      click.type='button';
+      click.setAttribute('aria-label','Edita partit: '+(f.home||label(f.homeRef))+' – '+(f.away||label(f.awayRef)));
+      hint.setAttribute('role','status');
+      click.onclick=async()=>{
+       if(click.disabled)return;click.disabled=true;hint.textContent='';
+       try{if(!await window.ZonaOKOpenTournamentMatch?.(c.id,f.id))hint.textContent='Ara no s’ha pogut obrir el partit.';}
+       catch{hint.textContent='Ara no s’ha pogut obrir el partit.';}
+       finally{click.disabled=false;}
+      };
+      row.append(click,hint);
      }
      stage.append(row);
     }

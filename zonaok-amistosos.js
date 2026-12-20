@@ -1109,21 +1109,37 @@ function picker(label,items,selected='',rank=()=>0,placeholder='Tria…',optiona
  return {box,by,input,byLabel:()=>by.get(value)?.label||placeholder,resetSearch:()=>{input.value='';draw();},get value(){return value;},set onPick(fn){onPick=fn;},fill:()=>{if(!menu.hidden)draw();}};
 }
 // Keep the real application chrome interactive around tournament subpages.
-let tournamentAppView=null;
+let tournamentAppView=null,tournamentMatchParent=null;
 function activateTournamentView(view,chrome){
  const {mast,nav}=chrome,body=document.body,release=[];
  for(const node of mast.parentElement.children){
    if(node!==mast&&!node.inert){node.inert=true;release.push(node);}
  }
+ let sub=null;
  const measure=()=>{
-   view.style.setProperty('--zok-tournament-top',Math.ceil(mast.getBoundingClientRect().bottom)+'px');
-   view.style.setProperty('--zok-tournament-bottom',Math.max(0,Math.ceil(root.innerHeight-nav.getBoundingClientRect().top))+'px');
+   for(const node of [view,sub].filter(Boolean)){
+     node.style.setProperty('--zok-tournament-top',Math.ceil(mast.getBoundingClientRect().bottom)+'px');
+     node.style.setProperty('--zok-tournament-bottom',Math.max(0,Math.ceil(root.innerHeight-nav.getBoundingClientRect().top))+'px');
+   }
+ };
+ const showSubView=d=>{
+   const focus=view.querySelector('iframe')?.contentDocument?.activeElement;
+   sub=d;view.inert=true;view.classList.add('zok-tournament-covered');
+   d.classList.add('zok-tournament-in-app-view','zok-tournament-subview');
+   measure();d.show();
+   d.addEventListener('close',()=>{
+     d.classList.remove('zok-tournament-in-app-view','zok-tournament-subview');
+     for(const picker of d.querySelectorAll('.zok-entry-search[open]'))picker.close();
+     if(sub===d)sub=null;
+     view.inert=false;view.classList.remove('zok-tournament-covered');
+     if(view.open&&focus?.isConnected)focus.focus({preventScroll:true});
+   },{once:true});
  };
  const watcher=new ResizeObserver(measure);watcher.observe(mast);watcher.observe(nav);
  const navigate=e=>{
    if(e.target.closest('.zok-brand-home,[data-tab],.zok-nav-favorites button,.zok-nav-scroll button,.zok-nav-scroll a,.zok-nav-fixed button,.zok-nav-fixed a,.zok-header-actions .zok-profile-action'))close(false);
  };
- const escape=e=>{if(e.key==='Escape'&&!e.defaultPrevented&&(!view.inert||view.querySelector('.zok-entry-search[open]'))){e.preventDefault();(view.querySelector('.zok-entry-search[open]')||view).close();}};
+ const escape=e=>{const target=sub||view;if(e.key==='Escape'&&!e.defaultPrevented){e.preventDefault();(target.querySelector('.zok-entry-search[open]')||target).close();}};
  const close=(restore=true)=>{
    if(tournamentAppView?.view!==view)return;
    tournamentAppView=null;watcher.disconnect();
@@ -1134,10 +1150,11 @@ function activateTournamentView(view,chrome){
    view.classList.remove('zok-tournament-in-app-view');
    for(const node of release)node.inert=false;
    for(const picker of view.querySelectorAll('.zok-entry-search[open]'))picker.close();
+   if(sub?.open)sub.close();
    if(view.open)view.close();
    if(restore&&chrome.focus?.isConnected)chrome.focus.focus({preventScroll:true});
  };
- tournamentAppView={view,close};
+ tournamentAppView={view,close,showSubView};
  body.classList.add('zok-tournament-in-app');view.classList.add('zok-tournament-in-app-view');measure();
  root.addEventListener('resize',measure);
  mast.addEventListener('click',navigate,true);nav.addEventListener('click',navigate,true);
@@ -1152,6 +1169,7 @@ function showEventDialog(d){
  if(d.open)return;
  const chrome=d.classList.contains('zok-inline-match-editor')&&tournamentChrome();
  if(!chrome){d.showModal();return;}
+ if(tournamentMatchParent&&tournamentAppView?.view===tournamentMatchParent){tournamentAppView.showSubView(d);return;}
  tournamentAppView?.close(false);
  activateTournamentView(d,chrome);
  d.show();
@@ -1800,13 +1818,38 @@ function maybeDraft(){
  try{const fields=JSON.parse(decodeURIComponent(hash.slice(9)));void openEditor(cleanRow({...fields,homeScore:null,awayScore:null}),true);}
  catch{if(homeStatus)homeStatus.textContent='No s’ha pogut llegir l’enllaç de l’amistós.';}
 }
+function mountTournamentMatchEditor(shell,frame,directory){
+ frame.addEventListener('load',()=>{
+   try{
+     const source=frame.contentWindow,url=new URL(source.location.href);
+     if(url.origin!==directory.origin||url.pathname!==directory.pathname)return;
+     const tournament=url.searchParams.get('torneig');
+     if(!tournament)return;
+     source.ZonaOKOpenTournamentMatch=async(category,fixture)=>{
+       if(tournamentAppView?.view!==shell||shell.inert)return false;
+       if(!tournamentPrograms.has(tournament))await refreshPublic();
+       if(tournamentAppView?.view!==shell||shell.inert||source.location.href!==url.href)return false;
+       const program=tournamentPrograms.get(tournament);
+       const match=program?.categories.find(c=>c.id===category)?.fixtures.find(f=>f.id===fixture);
+       if(!match)return false;
+       const key=tournamentMatchId(tournament,category,fixture);
+       const row=tournamentProjection([program],publicRows,read().rows,hortaResults,removedFriendly).find(r=>r.id===key&&r.tournament?.id===tournament);
+       if(!row)return false;
+       tournamentMatchParent=shell;
+       try{void eventMenu('friendly',row,true);return true;}
+       finally{tournamentMatchParent=null;}
+     };
+   }catch{}
+ });
+}
 function openTournamentPanel(create=false,restore=null){
  const shell=make('dialog','zok-app-tournament-panel'), header=make('header','zok-app-tournament-bar');
  const label=make('strong','','Torneigs'),back=button('','zok-app-tournament-back');
  back.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H4m7-7-7 7 7 7"/></svg>';
  back.autofocus=true;header.append(label,back);
  const frame=make('iframe');frame.title='Gestió de torneigs de ZonaOK';
- const directory=new URL('torneigs.html?v=20261220-fletxa2&app=1',document.baseURI);
+ const directory=new URL('torneigs.html?v=20261220-torneig-edita-targeta1&app=1',document.baseURI);
+ mountTournamentMatchEditor(shell,frame,directory);
  frame.src=directory.href+(create?'#nou':'');
  let observer=null;
  function currentScreen(){

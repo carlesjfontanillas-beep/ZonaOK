@@ -403,3 +403,6 @@ body .zok-friendly-dialog.zok-tournament-in-app-view[open]:has(>.zok-friendly-fo
 }
 .zok-tournament-in-app-view .zok-editor-dock .zok-friendly-line{gap:4px;flex-wrap:nowrap}
 .zok-tournament-in-app-view .zok-editor-dock button{min-height:36px;font-size:clamp(13px,3.8vw,16px)}
+
+.zok-app-tournament-panel.zok-tournament-covered{visibility:hidden;pointer-events:none}
+body.zok-tournament-in-app .zok-tournament-subview[open]{z-index:101}
