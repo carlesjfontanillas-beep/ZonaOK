@@ -86,3 +86,10 @@
 html.zok-t-embedded .zok-tournaments>.mast,html.zok-t-embedded #close{display:none!important}
 html.zok-t-embedded .zok-tournaments.app{padding-top:7px;padding-bottom:14px}
 html.zok-t-embedded .zok-tournaments :is(#manage,#tournament-detail,#setup){margin-top:0}
+
+.zok-t-program-top{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0;margin:0 0 7px}
+.zok-t-program-top>.zok-t-eyebrow{margin:0;min-width:0}
+.zok-t-program-actions{display:flex;justify-content:flex-end;align-items:center;min-width:0;margin-inline-start:auto}
+.zok-t-program-actions button:not([hidden]){min-height:40px;padding:5px 10px;border:1px solid var(--line);border-radius:11px;background:#204969;color:var(--ink);font:inherit;font-size:.82rem;font-weight:800;cursor:pointer}
+.zok-t-program-actions button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.zok-t-program-actions:has(>[hidden]+[hidden]),.zok-t-official-link:has(>[hidden]){display:none!important}
