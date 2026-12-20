@@ -1165,6 +1165,24 @@ function tournamentChrome(){
  const mast=document.querySelector('main.app>.mast'),nav=document.querySelector('.zok-bottom-nav');
  return mast&&nav?{mast,nav,focus:document.activeElement}:null;
 }
+// Shared content-area dialogs for other in-app tools, with native fallback.
+root.ZonaOKAppDialogs={
+ open(view,parent=null){
+   if(view.open)return true;
+   const chrome=tournamentChrome();
+   if(!chrome)return false;
+   if(parent){
+     if(tournamentAppView?.view!==parent)return false;
+     tournamentAppView.showSubView(view);
+   }else{
+     tournamentAppView?.close(false);
+     activateTournamentView(view,chrome);
+     view.show();
+   }
+   syncEntryViewport();
+   return true;
+ }
+};
 function showEventDialog(d){
  if(d.open)return;
  const chrome=d.classList.contains('zok-inline-match-editor')&&tournamentChrome();
@@ -1176,7 +1194,7 @@ function showEventDialog(d){
 }
 function syncEntryViewport(){
  const v=root.visualViewport;
- for(const d of document.querySelectorAll('.zok-entry-editor[open],.zok-entry-search[open]')){
+ for(const d of document.querySelectorAll('.zok-entry-editor[open],.zok-entry-search[open],.zok-tournament-in-app-view[open]')){
    d.style.setProperty('--zok-visible-height',(v?.height||root.innerHeight)+'px');
    d.style.setProperty('--zok-visible-top',(v?.offsetTop||0)+'px');
  }
