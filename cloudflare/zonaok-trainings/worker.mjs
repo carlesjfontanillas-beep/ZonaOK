@@ -32,10 +32,47 @@ function training(input){
  if(typeof venue!=='string'||venue.length>160||/[<>\p{Cc}\p{Cf}]/u.test(venue)||!normalize(venue))return null;
  return {id,type,date,time,venue:venue.trim(),category,...(allDay===true?{allDay:true}:{}),...extra};
 }
+const matchPhases=new Set(['start','first','break','second','final']);
+const matchEventKinds=new Set(['goal','foul','direct','penalty','yellow','blue','red','timeout']);
+const publicStatGroups={homeScorers:['home',false],awayScorers:['away',false],homeKeepers:['home',true],awayKeepers:['away',true]};
+const publicPlayerId=id=>typeof id==='string'&&/^[1-9][0-9]{0,15}$/.test(id);
+const shape=(x,fields)=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).every(k=>fields.includes(k));
+function publicDetail(d,match){
+ if(!shape(d,['revision','events','stats','winner'])||!Number.isSafeInteger(d.revision)||d.revision<1||d.revision>1000000||!Array.isArray(d.events)||d.events.length>400)return null;
+ const events=[];
+ for(const e of d.events){
+   const minute=e?.minute;
+   if(minute!==null&&(!Number.isInteger(minute)||minute<0||minute>199))return null;
+   if(matchPhases.has(e?.kind)){
+     if(!shape(e,['team','kind','minute','at'])||e.team!==null||minute===null||!Number.isSafeInteger(e.at)||e.at<0||e.at>Date.now()+300000)return null;
+     events.push({team:null,kind:e.kind,minute,at:e.at});
+   }else{
+     if(!shape(e,['team','kind','minute','playerId'])||!['home','away'].includes(e.team)||!matchEventKinds.has(e.kind)||(e.playerId!==undefined&&!publicPlayerId(e.playerId)))return null;
+     events.push({team:e.team,kind:e.kind,minute,...(e.playerId!==undefined?{playerId:e.playerId}:{})});
+   }
+ }
+ const stats={};
+ if(d.stats!==undefined){
+   if(!shape(d.stats,Object.keys(publicStatGroups)))return null;
+   for(const [key,items] of Object.entries(d.stats)){
+     if(!Array.isArray(items)||items.length>20)return null;
+     const [side,keeper]=publicStatGroups[key],limit=match[((side==='home')!==keeper?'home':'away')+'Score'],seen=new Set();let sum=0;
+     for(const x of items){
+       if(!shape(x,['playerId','goals'])||!publicPlayerId(x.playerId)||seen.has(x.playerId)||!Number.isInteger(x.goals)||x.goals<(keeper?0:1)||x.goals>99)return null;
+       seen.add(x.playerId);sum+=x.goals;
+     }
+     if(items.length&&(limit===null||sum>limit))return null;
+     if(items.length)stats[key]=items.map(x=>({playerId:x.playerId,goals:x.goals}));
+   }
+ }
+ if(d.winner!==undefined&&(!['home','away'].includes(d.winner)||match.homeScore===null||match.homeScore!==match.awayScore))return null;
+ if((events.length||Object.keys(stats).length||d.winner!==undefined)&&match.date+' '+match.time>tzNow())return null;
+ return {revision:d.revision,events,...(Object.keys(stats).length?{stats}:{}),...(d.winner!==undefined?{winner:d.winner}:{})};
+}
 function friendly(input){
  if(!input||typeof input!=='object'||Array.isArray(input))return null;
  const {id,category,home,away,venue,date,time,homeScore,awayScore}=input;
- if(Object.keys(input).some(k=>!['id','category','home','away','venue','date','time','homeScore','awayScore','cardColor','durationMinutes'].includes(k)))return null;
+ if(Object.keys(input).some(k=>!['id','category','home','away','venue','date','time','homeScore','awayScore','cardColor','durationMinutes','detail'].includes(k)))return null;
  const extra=options(input);if(!extra)return null;
  const label=(value,length,optional=false)=>typeof value==='string'&&value.length<=length&&!/[<>\p{Cc}\p{Cf}]/u.test(value)&&(optional||!!normalize(value));
  const side=t=>t&&typeof t==='object'&&!Array.isArray(t)&&Object.keys(t).length===3&&['HC','HE','WS'].includes(t.scope)&&label(t.name,120)&&label(t.category,100);
@@ -46,8 +83,10 @@ function friendly(input){
  if(!Number.isFinite(+d)||d.toISOString().slice(0,10)!==date)return null;
  if(!(homeScore===null&&awayScore===null)&&![homeScore,awayScore].every(s=>Number.isInteger(s)&&s>=0&&s<=99))return null;
  if(homeScore!==null&&date+' '+time>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid',dateStyle:'short',timeStyle:'short',hourCycle:'h23'}).format(new Date()))return null;
- return {id,category,home:{name:home.name,category:home.category,scope:home.scope},
+ const match={id,category,home:{name:home.name,category:home.category,scope:home.scope},
    away:{name:away.name,category:away.category,scope:away.scope},venue,date,time,homeScore,awayScore,...extra};
+ if(Object.hasOwn(input,'detail')){const detail=publicDetail(input.detail,match);if(!detail)return null;match.detail=detail;}
+ return match;
 }
 const signedToken=/^z1\.([A-Za-z0-9_-]{43})\.(\d{10})\.([A-Za-z0-9_-]{43})$/;
 const enc=new TextEncoder();
@@ -270,10 +309,10 @@ export default {async fetch(req,env){
      const {results}=await env.TRAININGS.prepare("SELECT id,data FROM public_trainings WHERE (substr(id,1,7)='friend:')=? ORDER BY day,time,id LIMIT 1500").bind(+match).all();
      const rows=[],removed=[];
      for(const r of results){const data=JSON.parse(r.data);if(data?.deleted)removed.push(match?r.id.slice(7):r.id);else rows.push(data?.record||data);}
-     return reply({schema,rows,removed,capabilities:{cardDetails:true,...(!match?{training3x3:true,customCardColors:true}:{})}},200,origin);
+     return reply({schema,rows,removed,capabilities:{cardDetails:true,...(match?{publicMatchDetail:1}:{training3x3:true,customCardColors:true})}},200,origin);
    }
    if((req.headers.get('content-type')||'').split(';')[0]!=='application/json')return err('content_type',415);
-   const payload=await body(req);
+   const payload=await body(req, match?48000:2048);
    if(!payload||typeof payload!=='object'||Array.isArray(payload))return err('payload',400);
    if(payload.action==='verify'&&Object.keys(payload).length===1)return reply({confirmed:true,action:'verify',role:auth.role},200,origin);
    if(payload.action==='invite'&&Object.keys(payload).length===1){
@@ -299,11 +338,21 @@ export default {async fetch(req,env){
    const signature=match?['friend:',sideKey(event.home),sideKey(event.away),event.date,event.time,normalize(event.category)].join('|'):
      [event.type,event.date,event.time,normalize(event.venue),normalize(event.category)].join('|');
    const storageId=(match?'friend:':'')+event.id;
+   const detailRev=match?event.detail?.revision??0:0;
+   // Old clients cannot silently replace a record whose shared match detail has a revision.
+   // Writing details to a legacy static fixture requires an admin; an owner may update a registered fixture.
+   if(match&&detailRev){
+     const established=await env.TRAININGS.prepare("SELECT id FROM public_trainings WHERE id=? AND json_extract(data,'$.deleted') IS NULL AND (?=1 OR json_extract(data,'$.owner')=?)").bind(storageId,+(auth.role==='admin'),auth.owner).first();
+     if(!established&&(auth.role!=='admin'||detailRev!==1))return err('permission_or_conflict',403);
+   }
    const result=await env.TRAININGS.prepare(`INSERT INTO public_trainings (id,signature,day,time,data) SELECT ?,?,?,?,json_object('owner',?,'record',json(?)) WHERE EXISTS(SELECT 1 FROM public_trainings WHERE id=?) OR ((SELECT COUNT(*) FROM public_trainings WHERE (substr(id,1,7)='friend:')=? AND json_extract(data,'$.deleted') IS NULL)<500 AND (SELECT COUNT(*) FROM public_trainings WHERE (substr(id,1,7)='friend:')=?)<1500) ON CONFLICT(id) DO UPDATE SET signature=excluded.signature,day=excluded.day,time=excluded.time,data=json_object('owner',COALESCE(json_extract(public_trainings.data,'$.owner'),'admin'),'record',json_patch(json(?),json_patch(
    CASE WHEN json_type(excluded.data,'$.record.cardColor') IS NULL AND json_type(public_trainings.data,'$.record.cardColor')='text' THEN json_object('cardColor',json_extract(public_trainings.data,'$.record.cardColor')) ELSE '{}' END,
    CASE WHEN COALESCE(json_extract(excluded.data,'$.record.allDay'),0)=0 AND json_type(excluded.data,'$.record.durationMinutes') IS NULL AND json_type(public_trainings.data,'$.record.durationMinutes')='integer' THEN json_object('durationMinutes',json_extract(public_trainings.data,'$.record.durationMinutes')) ELSE '{}' END
- ))) WHERE json_extract(public_trainings.data,'$.deleted') IS NULL AND (?=1 OR json_extract(public_trainings.data,'$.owner')=?) RETURNING data`).bind(storageId,signature,event.date,event.time,auth.owner,JSON.stringify(event),storageId,+match,+match,JSON.stringify(event),+(auth.role==='admin'),auth.owner).first();
-   if(!result)return err('permission_or_capacity',403);
+ ))) WHERE json_extract(public_trainings.data,'$.deleted') IS NULL AND (?=1 OR json_extract(public_trainings.data,'$.owner')=?) AND
+   ((?=0 AND json_extract(public_trainings.data,'$.record.detail.revision') IS NULL) OR
+    (?=1+COALESCE(json_extract(public_trainings.data,'$.record.detail.revision'),0) AND
+      signature=excluded.signature)) RETURNING data`).bind(storageId,signature,event.date,event.time,auth.owner,JSON.stringify(event),storageId,+match,+match,JSON.stringify(event),+(auth.role==='admin'),auth.owner,detailRev,detailRev).first();
+   if(!result)return err(detailRev?'permission_or_conflict':'permission_or_capacity',detailRev?409:403);
    return reply({confirmed:true,action:'upsert',id:event.id,[match?'match':'training']:JSON.parse(result.data).record},200,origin);
  }catch(e){if(String(e?.message).includes('UNIQUE constraint failed'))return err('duplicate',409);return err('storage',503);}
 }};

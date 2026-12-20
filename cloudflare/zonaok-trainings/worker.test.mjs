@@ -51,7 +51,7 @@ test('friendlies and training are publicly readable and stay in separate lists',
  assert.equal((await post(env,{action:'upsert',training:row})).status,200);
  const res=await postMatch(match);
  assert.equal(res.status,200);assert.deepEqual((await res.json()).match,match);
- assert.deepEqual(await (await readMatches()).json(),{schema:'zonaok-amistosos-v1',rows:[match],removed:[],capabilities:{cardDetails:true}});
+ assert.deepEqual(await (await readMatches()).json(),{schema:'zonaok-amistosos-v1',rows:[match],removed:[],capabilities:{cardDetails:true,publicMatchDetail:1}});
  assert.deepEqual((await (await get(env)).json()).rows,[row]);
  assert.equal((await postMatch(match)).status,200);
  assert.equal((await postMatch({...match,id:'different-match-01'})).status,409);
@@ -125,4 +125,24 @@ test('custom native favorite colors persist for trainings',async()=>{
  assert.equal(data.capabilities.customCardColors,true);
  assert.deepEqual(data.rows,[{...detailed,cardColor:'#1e90ff'}]);
  assert.equal((await post(env,{action:'upsert',training:{...row,cardColor:'#33x055'}})).status,422);
+});
+test('public match detail round-trips anonymously, rejects private fields, and advances atomically', async()=>{
+ const env=setup(), fmUrl='https://test.invalid/v1/friendlies', creator=(await (await post(env,{action:'invite'})).json()).token, stranger=(await (await post(env,{action:'invite'})).json()).token;
+ const record={id:'synthetic-friendly-21',category:'Aleví',home:{name:'Equip sintètic A',category:'Aleví',scope:'HC'},away:{name:'Equip sintètic B',category:'Aleví',scope:'HC'},venue:'Pista sintètica',date:'2020-12-22',time:'18:00',homeScore:1,awayScore:1};
+ const match=(row,key=creator)=>worker.fetch(new Request(fmUrl,{method:'POST',headers:{origin,authorization:'Bearer '+key,'content-type':'application/json'},body:JSON.stringify({action:'upsert',match:row})}),env);
+ const read=async()=>await (await worker.fetch(new Request(fmUrl),env)).json();
+ const events=[{team:'home',kind:'goal',minute:12,playerId:'1234'},{team:'away',kind:'foul',minute:13},{team:null,kind:'final',minute:50,at:1}];
+ const detail={revision:1,events,stats:{homeScorers:[{playerId:'1234',goals:1}],homeKeepers:[{playerId:'4321',goals:1}]},winner:'home'};
+ assert.equal((await match({...record,detail})).status,403, 'a creator cannot claim a legacy public match by publishing details');
+ assert.equal((await match(record)).status,200);
+ assert.equal((await match({...record,detail:{...detail,events:[{team:'home',kind:'goal',minute:12,player:'Un nom privat'}]}})).status,422);
+ assert.equal((await match({...record,detail},stranger)).status,403);
+ assert.equal((await match({...record,detail})).status,200);
+ assert.deepEqual((await read()).rows[0],{...record,detail});
+ assert.equal((await match({...record,detail})).status,409,'old revision must not overwrite');
+ assert.equal((await match({...record,homeScore:7})).status,403,'old client must not remove shared details');
+ assert.equal((await match({...record,venue:'Nova pista',detail:{...detail,revision:2}})).status,200);
+ assert.deepEqual((await read()).rows[0].detail,{...detail,revision:2});
+ assert.equal((await match({...record,detail:{...detail,revision:3,stats:{homeKeepers:[{playerId:'4321',goals:2}]}}})).status,422);
+ assert.equal((await match({...record,time:'21:00',detail:{...detail,revision:3}})).status,409,'do not silently move a recorded fixture');
 });
