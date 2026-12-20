@@ -654,18 +654,36 @@ function canManage(row,kind='friendly'){
  if(!row)return false;
  return editorState.role==='admin'||editorState[kind].has(row.id);
 }
+// A stalled request (or body) must not leave the editor stuck. The server
+// is still the only authority for permission; errors never grant access.
+async function requestEditorPermission(key,action){
+ const controller=new AbortController();let timer;
+ try{
+  return await Promise.race([
+   (async()=>{
+    const r=await root.fetch(trainingWriteUrl,{method:'POST',credentials:'omit',cache:'no-store',redirect:'error',signal:controller.signal,
+      headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({action})});
+    if(r.status===401||r.status===403)return {state:'rejected'};
+    if(!r.ok)return {state:'unavailable'};
+    const p=await r.json();
+    if(!p?.confirmed||p.action!==action||!['admin','creator'].includes(p.role))return {state:'unavailable'};
+    return {state:'verified',permission:p};
+   })(),
+   new Promise(resolve=>{timer=setTimeout(()=>{resolve({state:'unavailable'});controller.abort();},7000);})
+  ]);
+ }catch{return {state:'unavailable'};}finally{clearTimeout(timer);}
+}
 async function refreshEditorState(force=false){
  if(editorStateRun)return editorStateRun;
- if(!force&&Date.now()-editorStateChecked<60000)return;
- let key;try{key=root.localStorage.getItem(trainingWriteKey);}catch{return;}
- if(!trainingKeyPattern.test(key||''))return;
+ if(!force&&Date.now()-editorStateChecked<60000)return 'verified';
+ let key;try{key=root.localStorage.getItem(trainingWriteKey);}catch{return 'missing';}
+ if(!trainingKeyPattern.test(key||''))return 'missing';
  editorStateRun=(async()=>{try{
-   const r=await root.fetch(trainingWriteUrl,{method:'POST',credentials:'omit',cache:'no-store',redirect:'error',
-     headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({action:'mine'})});
-   if(!r.ok){if(r.status===401){editorState.role='';editorState.training.clear();editorState.friendly.clear();}return;}
-   const p=await r.json();if(!p.confirmed||p.action!=='mine'||!['admin','creator'].includes(p.role))return;
-   editorState.role=p.role;editorState.training=new Set(p.trainingIds||[]);editorState.friendly=new Set(p.friendlyIds||[]);editorStateChecked=Date.now();paint();
- }catch{}finally{editorStateRun=null;}})();return editorStateRun;
+   const {permission:p,state}=await requestEditorPermission(key,'mine');
+   if(state==='rejected'){editorState.role='';editorState.training.clear();editorState.friendly.clear();editorStateChecked=0;}
+   if(state!=='verified')return state;
+   editorState.role=p.role;editorState.training=new Set(Array.isArray(p.trainingIds)?p.trainingIds:[]);editorState.friendly=new Set(Array.isArray(p.friendlyIds)?p.friendlyIds:[]);editorStateChecked=Date.now();paint();return 'verified';
+ }catch{return 'unavailable';}finally{editorStateRun=null;}})();return editorStateRun;
 }
 async function removeSharedTrainingOrMatch(kind,id){
  const key=root.localStorage.getItem(trainingWriteKey);
@@ -812,21 +830,26 @@ function friendlyBadge(r){
 }
 function friendlyCategory(r){const badge=make('span','zok-friendly-category',r.category);badge.title=r.category;return badge;}
 function eventEditor(kind,r,live=false){return kind==='training'?openTraining(r):live&&!r.tournament?.pending?openFriendlyLive(r):openEditor(r);}
-async function eventMenu(kind,r,live=false){
+async function eventMenu(kind,r,live=false,retry=false){
  const mayEdit=()=>canManage(r,kind)||!!r.tournament&&!!editorState.role&&!r.tournament.publicScore&&!r.tournament.shared;
  if(r.visibility!=='public'||mayEdit()){void eventEditor(kind,r,live);return;}
  const token=++openingId,d=ensureDialog('',kind!=='training'), status=make('p','zok-friendly-status','Comprovant els permisos…');
  status.setAttribute('role','status');
  d.replaceChildren(titleBar(kind==='training'?'Opcions de l’entrenament':r.tournament?'Opcions del partit de torneig':'Opcions de l’amistós'),status);
  showEventDialog(d);
- await refreshEditorState();
+ const state=await refreshEditorState(retry);
  if(token!==openingId||!d.open)return;
  if(mayEdit()){void eventEditor(kind,r,live);return;}
+ if(state==='unavailable'){
+  status.textContent='Ara no s’han pogut comprovar els permisos. No s’ha modificat el partit.';
+  const again=button('Torna-ho a provar','zok-friendly-primary');
+  again.onclick=()=>void eventMenu(kind,r,live,true);d.append(again);return;
+ }
  if(editorState.role==='creator'){status.textContent='Aquesta entrada és pública. Només qui l’ha creat o l’administrador pot editar-la o eliminar-la.';return;}
  const form=make('form','zok-friendly-form'),label=make('label','zok-friendly-field','Enllaç privat d’activació'),field=make('input');
  field.type='password';field.placeholder='Enganxa-hi l’enllaç';field.autocomplete='off';field.autocapitalize='none';field.spellcheck=false;field.maxLength=400;label.append(field);
  const activate=make('button','zok-friendly-primary','Activa en aquesta app');activate.type='submit';
- status.textContent='Si vas activar el permís a Safari, pot ser que l’app de la pantalla d’inici no el tingui. Copia l’enllaç privat que vas rebre i enganxa’l aquí.';
+ status.textContent=state==='rejected'?'El permís d’aquest dispositiu ja no és vàlid. Activa’l amb l’enllaç privat.':'Aquest dispositiu no té el permís activat. Si l’has activat a Safari, enganxa aquí l’enllaç privat.';
  form.append(label,activate);
  form.onsubmit=async e=>{
    e.preventDefault();if(activate.disabled)return;
@@ -834,14 +857,18 @@ async function eventMenu(kind,r,live=false){
    if(!key){status.textContent='Aquest enllaç d’activació no és vàlid.';return;}
    activate.disabled=true;status.textContent='Activant el permís…';
    try{
-     const response=await root.fetch(trainingWriteUrl,{method:'POST',credentials:'omit',cache:'no-store',redirect:'error',
-       headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({action:'verify'})});
-     const p=response.ok?await response.json():null;
-     if(!p?.confirmed||p.action!=='verify'||!['admin','creator'].includes(p.role))throw Error('Permís no confirmat.');
+     const {state:activation,permission:p}=await requestEditorPermission(key,'verify');
+     if(activation==='unavailable'){status.textContent='El servidor no ha respost. Torna-ho a provar.';return;}
+     if(activation!=='verified')throw Error('Permís no confirmat.');
      root.localStorage.setItem(trainingWriteKey,key);
      field.value='';editorState.role=p.role;editorState.training.clear();editorState.friendly.clear();editorStateChecked=0;
-     if(p.role==='creator')await refreshEditorState(true);
+     const ownership=p.role==='creator'?await refreshEditorState(true):'verified';
      paint();if(token!==openingId||!d.open)return;
+     if(ownership==='unavailable'){
+      status.textContent='El permís s’ha activat, però encara no s’ha pogut comprovar si ets el creador d’aquest partit.';
+      const again=button('Torna-ho a provar','zok-friendly-primary');
+      again.onclick=()=>void eventMenu(kind,r,live,true);form.replaceWith(again);return;
+     }
      if(mayEdit())void eventEditor(kind,r,live);
      else{status.textContent='Permís activat. Només pots editar les entrades que has creat.';form.remove();}
    }catch{status.textContent='No s’ha pogut activar el permís. Comprova l’enllaç i torna-ho a provar.';}
