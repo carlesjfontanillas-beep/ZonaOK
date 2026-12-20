@@ -1,7 +1,7 @@
 import {DurableObject} from 'cloudflare:workers';
 import {change,empty,error,parse,ready,view} from './engine.mjs';
 import {fixture,visible} from './fixtures.mjs';
-import {automaticFixtures,automaticPattern} from './automatic-fixtures.mjs';
+import {automaticArchive,automaticFixtures,automaticPattern} from './automatic-fixtures.mjs';
 import {keeperChange,keeperFixture,keeperIntent,keeperView,legacyState} from './keepers.mjs';
 const origin='https://carlesjfontanillas-beep.github.io';
 const identity = /^[a-f0-9]{64}$/;
@@ -34,7 +34,7 @@ async function smallJson(req) {
 export default {async fetch(req,env) {
   try {
     const url=new URL(req.url);
-    if(url.pathname==='/health' && req.method==='GET') return respond({service:'zonaok-community'});
+    if(url.pathname==='/health' && req.method==='GET') return respond({service:'zonaok-community',publicMatchArchive:1});
     if(url.pathname==='/v1/matches' && req.method==='GET'){
       const now=Date.now(), manual=visible(env,now);
       let auto=[];
@@ -78,7 +78,22 @@ export default {async fetch(req,env) {
     const match=url.pathname.match(/^\/v1\/matches\/([A-Za-z0-9:_%-]{1,90})$/);
     if(!match) return respond({error:'unknown_match'},404);
     let id; try{id=decodeURIComponent(match[1]);}catch(_){return respond({error:'unknown_match'},404);}
-    const config=automaticPattern.test(id)?(await automaticFixtures(env)).find(m=>m.id===id):fixture(id,env);
+    const auto=automaticPattern.test(id);
+    if(auto&&req.method==='GET'){
+      if(env.COMMUNITY_ELIGIBLE_HC_WRITES!=='yes')throw error(404,'unknown_match');
+      const stub=env.MATCH_EVENTS.getByName(id);
+      // Resolve already-shared notes without re-opening write eligibility.
+      const active=(await automaticFixtures(env).catch(()=>[])).find(m=>m.id===id);
+      if(active)return respond(await stub.read(id,active));
+      const saved=await stub.readArchived(id);
+      if(saved)return respond(saved);
+      const config=await automaticArchive(env,id).catch(()=>null);
+      if(!config)throw error(404,'unknown_match');
+      const prior=await stub.readArchived(id,config);
+      if(prior)return respond(prior);
+      throw error(404,'unknown_match');
+    }
+    const config=auto?(await automaticFixtures(env)).find(m=>m.id===id):fixture(id,env);
     if(!config)throw error(404,'unknown_match');
     if(id!=='demo' && Date.now()<config.open) return respond({error:'unknown_match'},404);
     const stub=env.MATCH_EVENTS.getByName(config.id);
@@ -115,13 +130,22 @@ export class MatchEvents extends DurableObject {
     }catch(e){return {error:e.status?e.message:'unavailable',status:e.status??503};}
   }
   read(id,automatic=null) {const config=automatic??fixture(id,this.env);return view(this.ctx.storage.kv.get('feed')??empty(),config,Date.now());}
+  readArchived(id,catalogue=null) {
+    const state=this.ctx.storage.kv.get('feed');
+    const config=this.ctx.storage.kv.get('publicFixture')??catalogue;
+    if(!state||!config||config.id!==id||!automaticPattern.test(id)||Date.now()<config.open)return null;
+    return {...view(state,config,Date.now()),writable:false};
+  }
   write(id,intent,actor,network,automatic=null) {
     try {
       const config=automatic??fixture(id,this.env),now=Date.now();
       return this.ctx.storage.transactionSync(()=>{
         const state=this.ctx.storage.kv.get('feed')??empty();
         const result=change(state,parse(intent,config),actor,network,config,now);
-        if(result.state!==state) this.ctx.storage.kv.put('feed',result.state);
+        if(result.state!==state) {
+          this.ctx.storage.kv.put('feed',result.state);
+          if(automatic&&!this.ctx.storage.kv.get('publicFixture'))this.ctx.storage.kv.put('publicFixture',automatic);
+        }
         return {...view(result.state,config,now),eventId:result.eventId};
       });
     } catch(e) {return {error:e.status?e.message:'unavailable',status:e.status??503};}

@@ -14,19 +14,22 @@ function kickoff(iso,time){
  for(const delta of [1,2]){const u=guess-delta*3600000;if(Number.isFinite(u)&&format.format(new Date(u))===wanted)return u;}
  return NaN;
 }
-export async function activeFixtures(packet,now){
+async function dataFixtures(packet,now,historicalId=null){
  if(packet?.schema!=='zonaok-partits-total-v1'||!Array.isArray(packet.matches)||packet.matches.length>15000)throw Error('catalogue');
- const earliest=format.format(new Date(now-2*3600000)),latest=format.format(new Date(now));
- if(!(packet.coverage?.start<=earliest.slice(0,10)&&packet.coverage?.end>=latest.slice(0,10)))throw Error('coverage');
+ const latest=format.format(new Date(now));
+ const day=historicalId?.split(':')[2]?.replace(/^(\d{4})(\d{2})(\d{2})$/,'$1-$2-$3');
+ const earliest=historicalId?day+' 00:00':format.format(new Date(now-2*3600000));
+ const last=historicalId?day+' 23:59':latest;
+ if(!(packet.coverage?.start<=earliest.slice(0,10)&&packet.coverage?.end>=last.slice(0,10)))throw Error('coverage');
  const enc=new TextEncoder(), candidates=new Map();
  for(const r of packet.matches){
   if(!r||(r.federation||'HC')!=='HC'||r.friendly||r.isFriendly||/NACIONAL CATALANA|AMIST[ÓO]S/.test(normalize(r.competition)))continue;
   const {iso,time,home,away,competition}=r, labels=[home,away,competition], k=iso+' '+time;
-  if(k<earliest||k>latest||!labels.every(str)||normalize(home)===normalize(away))continue;
+  if(k<earliest||k>last||!labels.every(str)||normalize(home)===normalize(away))continue;
   const open=kickoff(iso,time),close=open+2*3600000;
-  if(!Number.isFinite(open)||now<open||now>=close)continue;
+  if(!Number.isFinite(open)||now<open||(!historicalId&&now>=close))continue;
   const status=normalize(r.status);
-  const closed=final.test(status)||(Number.isInteger(r.homeScore)&&Number.isInteger(r.awayScore)&&!live.test(status));
+  const closed=!historicalId&&(final.test(status)||(Number.isInteger(r.homeScore)&&Number.isInteger(r.awayScore)&&!live.test(status)));
   const canonical=JSON.stringify([iso,time,...labels.map(normalize)]);
   if(candidates.has(canonical)){candidates.set(canonical,null);continue;}
   candidates.set(canonical,closed?null:{home,away,competition,open,close,iso,enabled:true,rosters:{home:{},away:{}}});
@@ -35,12 +38,12 @@ export async function activeFixtures(packet,now){
   const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(seed))).slice(0,16), b=>b.toString(16).padStart(2,'0')).join('');
   return {...x,id:'HC:A:'+x.iso.replace(/-/g,'')+':'+hash};
  }));
- return rows;
+ return historicalId?rows.find(row=>row.id===historicalId)??null:rows;
 }
+export const activeFixtures=(packet,now)=>dataFixtures(packet,now);
+export const archiveFixture=(packet,now,id)=>automaticPattern.test(id)?dataFixtures(packet,now,id):null;
 let memo=null;
-export async function automaticFixtures(env,now=Date.now()){
- // Separate opt-in: this cannot enable manual, demo, HE, WS or Nacional fixtures.
- if(env.COMMUNITY_ELIGIBLE_HC_WRITES!=='yes')return [];
+function catalogueMemo(now){
  if(!memo||now-memo.at>=15000){
   const at=now;let promise;
   promise=(async()=>{
@@ -54,7 +57,15 @@ export async function automaticFixtures(env,now=Date.now()){
   })().catch(e=>{if(memo?.promise===promise)memo=null;throw e;});
   memo={at,promise};
  }
- const active=memo, minute=Math.floor(now/60000);
+ return memo;
+}
+export async function automaticArchive(env,id,now=Date.now()){
+ if(env.COMMUNITY_ELIGIBLE_HC_WRITES!=='yes'||!automaticPattern.test(id))return null;
+ return archiveFixture(await catalogueMemo(now).promise,now,id);
+}
+export async function automaticFixtures(env,now=Date.now()){
+ if(env.COMMUNITY_ELIGIBLE_HC_WRITES!=='yes')return [];
+ const active=catalogueMemo(now), minute=Math.floor(now/60000);
  if(active.minute!==minute){active.minute=minute;active.rows=active.promise.then(packet=>activeFixtures(packet,now));}
  return active.rows;
 }
