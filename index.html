@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#061d33">
-  <meta name="zonaok-app-shell" content="20261220-quadres-automatics1">
+  <meta name="zonaok-app-shell" content="20261220-inici-torneigs-equips1">
   <style>html{background:#061d33}</style>
   <script defer src="zonaok-app-resume.js?v=20261220-represa-planning1"></script>
   
@@ -3808,9 +3808,9 @@ function renderHome(){
  renderHomeCards(state,favorites);
  const modes={HC:'cat',HE:'esp',WS:'ws'};
  const matchFilter=r=>{
-   if(r.tournament)return true; // Tournament cards have already passed the shared Favorites filter.
-   // Keep private entries where they were visible; only shared fixtures get the new filter.
-   if(r.visibility!=='public'&&favorites.mode!=='esp')return true;
+   // Inici prioritza l'equip i la categoria triats, no tots els equips del club.
+   // El programa públic i els filtres de la resta de l'app no canvien.
+   if(!r.tournament&&r.visibility!=='public'&&favorites.mode!=='esp')return true;
    return [r.home,r.away].some(team=>{
      const sideMode=modes[team?.scope];
      if(!sideMode||(favorites.mode!=='all'&&favorites.mode!==sideMode))return false;
@@ -3819,8 +3819,8 @@ function renderHome(){
      const sameCategory=fav=>category===fav.category||((r.tournament||/^amistos-horta-2027010[23]-/.test(r.id))&&fav.category.startsWith(category+' '));
      return favorites.teamFavorites.some(({team:fav})=>
        window.ZonaOKFederacions?.teamAllowed(fav.id,sideMode)!==false&&
-       key===zonaokFavoriteTeamKey(fav.team)&&sameCategory(fav))||
-       (!favorites.teamFavorites.length&&sideMode!=='ws'&&
+       (key===zonaokFavoriteTeamKey(fav.team)||(r.tournament&&fav.name&&key===zonaokFavoriteTeamKey(fav.name)))&&sameCategory(fav))||
+       (!r.tournament&&!favorites.teamFavorites.length&&sideMode!=='ws'&&
          favorites.clubFavorites.some(({name})=>zonaokFavoriteClubMatches({home:team.name},name)));
    });
  };
@@ -4356,6 +4356,7 @@ function zonaokConfigureFavoriteNav(){
  window.ZonaOKSharedNav.render(host,s);
 }
 window.addEventListener('zonaok:favorites-updated',zonaokConfigureFavoriteNav);
+window.addEventListener('zonaok:favorites-updated',()=>{if(section==='home')renderHome();});
 window.addEventListener('zonaok:agenda-loaded',zonaokConfigureFavoriteNav);
 window.addEventListener('pageshow',zonaokConfigureFavoriteNav);
 window.addEventListener('storage',e=>{if(e.key==='ZONAOK_FAVORITS_V1'||e.key===null)zonaokConfigureFavoriteNav()});
