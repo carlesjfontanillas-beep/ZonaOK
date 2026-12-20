@@ -673,17 +673,40 @@ async function requestEditorPermission(key,action){
   ]);
  }catch{return {state:'unavailable'};}finally{clearTimeout(timer);}
 }
+function rememberedPublisher(){
+ try{const key=root.localStorage.getItem(trainingWriteKey);return trainingKeyPattern.test(key||'')?key:'';}catch{return '';}
+}
 async function refreshEditorState(force=false){
  if(editorStateRun)return editorStateRun;
  if(!force&&Date.now()-editorStateChecked<60000)return 'verified';
- let key;try{key=root.localStorage.getItem(trainingWriteKey);}catch{return 'missing';}
- if(!trainingKeyPattern.test(key||''))return 'missing';
+ const key=rememberedPublisher();if(!key)return 'missing';
  editorStateRun=(async()=>{try{
-   const {permission:p,state}=await requestEditorPermission(key,'mine');
+   // An admin does not need the database inventory of owned entries.
+   const identity=await requestEditorPermission(key,'verify');
+   const result=identity.state==='rejected'||identity.permission?.role==='admin'?identity:await requestEditorPermission(key,'mine');
+   const {permission:p,state}=result;
+   if(rememberedPublisher()!==key)return 'missing';
    if(state==='rejected'){editorState.role='';editorState.training.clear();editorState.friendly.clear();editorStateChecked=0;}
    if(state!=='verified')return state;
    editorState.role=p.role;editorState.training=new Set(Array.isArray(p.trainingIds)?p.trainingIds:[]);editorState.friendly=new Set(Array.isArray(p.friendlyIds)?p.friendlyIds:[]);editorStateChecked=Date.now();paint();return 'verified';
  }catch{return 'unavailable';}finally{editorStateRun=null;}})();return editorStateRun;
+}
+async function requireFriendlyEditor(record){
+ if(canManage(record))return;
+ const state=await refreshEditorState(true);
+ if(canManage(record))return;
+ if(state==='unavailable')throw Error('No s’ha pogut verificar el permís. Els canvis continuen al formulari; torna a prémer Desa.');
+ if(state==='missing'||state==='rejected')throw Error('Per publicar els canvis, torna a activar el permís en aquest dispositiu. No s’ha modificat el partit.');
+ throw Error('Només qui ha creat l’amistós o l’administrador el pot modificar.');
+}
+function boundedFriendlyWork(promise,limit,message){
+ let timer;
+ return Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error(message)),limit);})]).finally(()=>clearTimeout(timer));
+}
+function publishFriendlyBounded(row){
+ const controller=new AbortController();
+ return boundedFriendlyWork(savePublicFriendly((url,options)=>root.fetch(url,{...options,signal:controller.signal}),rememberedPublisher(),row),14000,
+  'No s’ha pogut confirmar que s’hagi desat. Revisa el marcador i torna-ho a provar sense tancar l’editor.').finally(()=>controller.abort());
 }
 async function removeSharedTrainingOrMatch(kind,id){
  const key=root.localStorage.getItem(trainingWriteKey);
@@ -829,10 +852,15 @@ function friendlyBadge(r){
  return b;
 }
 function friendlyCategory(r){const badge=make('span','zok-friendly-category',r.category);badge.title=r.category;return badge;}
-function eventEditor(kind,r,live=false){return kind==='training'?openTraining(r):live&&!r.tournament?.pending?openFriendlyLive(r):openEditor(r);}
+function eventEditor(kind,r,live=false,prepareOnly=false){return kind==='training'?openTraining(r):live&&!r.tournament?.pending?openFriendlyLive(r,null,prepareOnly):openEditor(r,false,false,prepareOnly);}
 async function eventMenu(kind,r,live=false,retry=false){
  const mayEdit=()=>canManage(r,kind)||!!r.tournament&&!!editorState.role&&!r.tournament.publicScore&&!r.tournament.shared;
  if(r.visibility!=='public'||mayEdit()){void eventEditor(kind,r,live);return;}
+ // A device with a saved key can prepare a public friendly edit immediately.
+ // No public mutation is possible until the real server confirms permission.
+ if(kind==='friendly'&&!r.tournament&&rememberedPublisher()&&editorState.role!=='creator'){
+  void eventEditor(kind,r,live,true);return;
+ }
  const token=++openingId,d=ensureDialog('',kind!=='training'), status=make('p','zok-friendly-status','Comprovant els permisos…');
  status.setAttribute('role','status');
  d.replaceChildren(titleBar(kind==='training'?'Opcions de l’entrenament':r.tournament?'Opcions del partit de torneig':'Opcions de l’amistós'),status);
@@ -1526,7 +1554,7 @@ function friendlyCorrectedMinute(anchor,now,max){
  if(!anchor||!Number.isInteger(anchor.value)||anchor.value<0||anchor.value>max||!Number.isFinite(anchor.at))return null;
  return Math.min(max,anchor.value+(anchor.paused?0:Math.floor(Math.max(0,now-anchor.at)/60000)));
 }
-async function openFriendlyLive(requested,official=null){
+async function openFriendlyLive(requested,official=null,prepareOnly=false){
  const token=++openingId,d=ensureDialog(requested?.tournament?'tournament':'friendly',!official),status=make('p','zok-friendly-status');status.setAttribute('role','status');
  const dialogTitle=official?'Anota incidències':'Edita partit';
  const online=official?.isShared===true;
@@ -1534,14 +1562,18 @@ async function openFriendlyLive(requested,official=null){
  d.replaceChildren(titleBar(dialogTitle),status);
  showEventDialog(d);d.scrollTop=0;syncEntryViewport();
  try{
-  if(!official&&root.indexedDB)await refreshPrivateRecords();
+  if(!official&&root.indexedDB){
+   if(prepareOnly)await boundedFriendlyWork(refreshPrivateRecords(),1700,'No s’ha pogut llegir el detall privat.').catch(()=>undefined);
+   else await refreshPrivateRecords();
+  }
   if(token!==openingId||!d.open)return;
   const initial=official?await official.load():read();if(initial.error)throw Error(initial.error);
   if(token!==openingId||!d.open)return;status.textContent='';
   let record=official?{...requested,matchLog:initial.events}:friendlyEditRecord(requested,initial),fingerprint=official?null:liveFingerprint(record);
   const publishTournament=!official&&!!record.tournament;
   const shared=!official&&record.visibility==='public'&&!publishTournament;
-  if(shared&&!canManage(record))throw Error('Només el creador o l’administrador pot editar un amistós públic.');
+  if(shared&&!prepareOnly&&!canManage(record))throw Error('Només el creador o l’administrador pot editar un amistós públic.');
+  if(shared&&prepareOnly){status.textContent='Els canvis del partit públic només s’aplicaran quan es confirmi el permís en desar.';void refreshEditorState();}
   const form=make('form','zok-friendly-live'),board=make('div','zok-friendly-live-board'),mode=make('fieldset','zok-friendly-live-mode');
   const provisional=official?make('strong','zok-friendly-official-source zok-friendly-live-provisional'):null;
   if(provisional)provisional.setAttribute('aria-live','polite');
@@ -1798,10 +1830,10 @@ async function openFriendlyLive(requested,official=null){
       return;
      }finally{root.clearTimeout(timer);}
     }
-    if(shared&&!canManage(record))throw Error('No s’ha confirmat el permís per modificar l’amistós públic.');
+    if(shared){if(!canManage(record))status.textContent='Comprovant permís per desar…';await requireFriendlyEditor(record);if(token!==openingId||!d.open)return;}
     if(shared&&!sameFriendlyScore(row,record)){
      status.textContent='Publicant el marcador…';
-     const confirmed=await savePublicFriendly(root.fetch.bind(root),root.localStorage.getItem(trainingWriteKey),row);
+     const confirmed=await publishFriendlyBounded(row);
      friendlyRevision++;
      uploadedFriendlies=[...uploadedFriendlies.filter(x=>x.id!==confirmed.id),{...confirmed,visibility:'public'}];
      publicRows=withoutDuplicates(uploadedFriendlies,legacyFriendlies,fixtureKey);
@@ -1832,18 +1864,21 @@ async function openFriendlyLive(requested,official=null){
  }catch(error){status.textContent=error.message||'No s’ha pogut obrir aquest amistós.';}
 }
 root.ZonaOKOfficialIncidentEditor=(record,adapter)=>openFriendlyLive(record,adapter);
-async function openEditor(record=null,draft=false,duplicate=false){
+async function openEditor(record=null,draft=false,duplicate=false,prepareOnly=false){
  const title=record?.tournament?'Edita el partit de torneig':duplicate?'Duplica l’amistós':record&&!draft?'Edita l’amistós':'Afegeix un amistós';
  if(duplicate)record={...record,homeScore:null,awayScore:null,playerStats:null,matchLog:null};
  const token=++openingId,d=ensureDialog(record?.tournament?'tournament':'friendly'), status=make('p','zok-friendly-status','Carregant equips, categories i pistes…');status.setAttribute('role','status');
  d.replaceChildren(titleBar(title),status);showEventDialog(d);d.scrollTop=0;syncEntryViewport();
  try{
-   if(root.indexedDB)await refreshPrivateRecords();
+   if(root.indexedDB){
+    if(prepareOnly)await boundedFriendlyWork(refreshPrivateRecords(),1700,'No s’ha pogut llegir el detall privat.').catch(()=>undefined);
+    else await refreshPrivateRecords();
+   }
    const c=await choices();if(token!==openingId||!d.open)return;
    if(!c.teams.length||!c.categories.length)throw Error('Ara no hi ha equips o categories disponibles al catàleg.');
    const localTournament=!!record?.tournament&&!record.tournament.shared;
    const shared=!duplicate&&record?.visibility==='public'&&!record?.tournament;
-   if(shared&&!canManage(record))throw Error('Només el creador o l’administrador pot editar un amistós públic.');
+   if(shared&&!prepareOnly&&!canManage(record))throw Error('Només el creador o l’administrador pot editar un amistós públic.');
    if(record&&!duplicate){
     const local=read().rows.find(row=>sameFriendlyFixture(row,record));
     if(local)record={...record,...(sameFriendlyScore(local,record)&&local.playerStats?{playerStats:local.playerStats}:{}),...(local.matchLog?{matchLog:local.matchLog}:{})};
@@ -1876,7 +1911,7 @@ async function openEditor(record=null,draft=false,duplicate=false){
    const actions=make('div','zok-friendly-line');actions.append(save);
    const visibility=visibilityField(record?.visibility==='public'&&!record?.tournament,()=>{status.textContent='';});
    let draftId=duplicate?null:record?.id;
-   if(record&&!draft&&!duplicate&&!record.tournament){
+   if(record&&!draft&&!duplicate&&!record.tournament&&!prepareOnly){
      actions.append(duplicateAction(()=>openEditor(record,false,true),save));
      const del=button('Elimina');del.onclick=async()=>{
        if(save.disabled||!root.confirm(shared?'Vols eliminar aquest amistós de l’agenda de tothom?':'Vols eliminar aquest amistós privat?'))return;
@@ -1889,7 +1924,8 @@ async function openEditor(record=null,draft=false,duplicate=false){
        finally{del.disabled=save.disabled=false;}
      };actions.append(del);
    }
-   status.textContent='';
+   status.textContent=prepareOnly?'Els canvis del partit públic només s’aplicaran quan es confirmi el permís en desar.':'';
+   if(prepareOnly)void refreshEditorState();
    const fields=make('div','zok-editor-fields'),dock=make('div','zok-editor-dock');
    fields.append(cat.box,home.box,away.box,venue.box,clockLine,color.wrap);
    if(!record?.tournament)fields.append(visibility.box);
@@ -1913,9 +1949,10 @@ async function openEditor(record=null,draft=false,duplicate=false){
         if(state.rows.some(sameMeeting)||duplicate&&publicRows.some(sameMeeting))throw Error('Aquest amistós ja està desat.');
        if(shared&&!visibility.isPublic)throw Error('Aquest amistós és públic. No s’ha convertit en privat.');
        if(visibility.isPublic){
+         if(shared){if(!canManage(record))status.textContent='Comprovant permís per desar…';await requireFriendlyEditor(record);if(token!==openingId||!d.open)return;}
          if(publicRows.some(r=>r.id!==row.id&&fixtureKey(r)===fixtureKey(row)))throw Error('Aquest amistós ja és públic.');
          status.textContent='Publicant l’amistós a l’agenda compartida…';
-         const saved=await savePublicFriendly(root.fetch.bind(root),root.localStorage.getItem(trainingWriteKey),row);
+         const saved=await publishFriendlyBounded(row);
          friendlyRevision++;editorState.friendly.add(saved.id);
          uploadedFriendlies=[...uploadedFriendlies.filter(r=>r.id!==saved.id),{...saved,visibility:'public'}];
          publicRows=withoutDuplicates(uploadedFriendlies,legacyFriendlies,fixtureKey);
