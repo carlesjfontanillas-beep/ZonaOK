@@ -106,7 +106,7 @@ if(typeof document!=='undefined')(()=>{
  const inApp=route.get('app')==='1';
  document.documentElement.classList.toggle('zok-t-embedded',inApp);
  if(selected){
-   const back=$('tournament-home');back.href='torneigs.html?v=20261220-llapis-torneig1';
+   const back=$('tournament-home');back.href='torneigs.html?v=20261220-torneigs-paperera1';
    back.setAttribute('aria-label','Torna als torneigs');back.title='Torna als torneigs';
  }
  const hortaId='vi-nadal-horta-2027';
@@ -123,7 +123,7 @@ if(typeof document!=='undefined')(()=>{
  const publisherToken=()=>{try{return localStorage.getItem('zonaok.training.publisher.v1')||''}catch{return ''}};
  const catList=['Iniciació','Prebenjamí','Benjamí','Aleví','Infantil','Juvenil','Júnior','MiniFem','FEM 11','FEM 13','FEM 15','FEM 17','FEM 19','1a Catalana femenina','OK Lliga','Sènior','Veterans'];
  let directories=null,agendaTeams=null;
- const tournamentUrl=id=>'torneigs.html?v=20261220-llapis-torneig1&torneig='+encodeURIComponent(id)+(inApp?'&app=1':'');
+ const tournamentUrl=id=>'torneigs.html?v=20261220-torneigs-paperera1&torneig='+encodeURIComponent(id)+(inApp?'&app=1':'');
  const id=()=>crypto.randomUUID().slice(0,12);
  const dateLabel=x=>x?.split('-').reverse().join('/')||'Dia per confirmar';
  const order=(x,y)=>(x.date+' '+x.time).localeCompare(y.date+' '+y.time);
@@ -421,6 +421,21 @@ if(typeof document!=='undefined')(()=>{
   try{mergeDrafts(legacyDrafts())}catch{}
   try{mergeDrafts(await dbAction('readonly',store=>store.getAll()))}catch{}
  }
+ async function deleteDraft(d){
+   // Remove just this ID from both private stores, without altering public fixtures.
+   const old=legacyDrafts();
+   const hadLegacy=old.some(x=>x.id===d.id);
+   try{await dbAction('readwrite',store=>store.delete(d.id));}
+   catch(e){if('indexedDB' in window)throw Error('No s’ha pogut eliminar l’esborrany del dispositiu.');}
+   if(hadLegacy)localStorage.setItem(KEY,JSON.stringify(legacyDrafts().filter(x=>x.id!==d.id)));
+   if(legacyDrafts().some(x=>x.id===d.id))throw Error('No s’ha pogut confirmar l’eliminació.');
+   loadedDrafts.delete(d.id);
+ }
+ function showRemoveDraft(){
+   const remove=$('remove-draft');
+   remove.hidden=!draft||(editingRev!==null&&!loadedDrafts.has(draft.id));
+   remove.querySelector('span').textContent=archiveDraftIds.has(draft?.id)?'Elimina la còpia':'Elimina l’esborrany';
+ }
  function showDrafts(){
   const list=[...loadedDrafts.values()].sort((a,b)=>b.savedAt-a.savedAt);$('drafts').replaceChildren();
   for(const d of list){const o=elt('option',d.draft.name||'Torneig sense nom');o.value=d.id;$('drafts').append(o)}
@@ -551,7 +566,7 @@ if(typeof document!=='undefined')(()=>{
   const target=fixture===true?box?.querySelector('.zok-t-edit-knockout'):fixture?[...hits||[]].find(el=>el.dataset.fixtureId===fixture):hits?.[hits.length-1];
   target?.scrollIntoView({block:'start'});
  }
- function open(d,rev=null){form.querySelector('button[type=submit]').hidden=archiveDraftIds.has(d.id);ed.replaceChildren();$('preview').replaceChildren();draft=d;form.querySelector('button[type=submit]').disabled=!publicReady;status.textContent=archiveDraftIds.has(d.id)?'Estàs editant una còpia en aquest dispositiu. Els canvis no modifiquen el programa públic.':publicReady?'':unavailable;editingRev=rev;$('browse').hidden=true;$('manage').hidden=true;$('setup').hidden=false;$('name').value=d.name||'';$('venue-edit').value=d.location||'';renderEdit();$('name').focus()}
+ function open(d,rev=null){form.querySelector('button[type=submit]').hidden=archiveDraftIds.has(d.id);ed.replaceChildren();$('preview').replaceChildren();draft=d;form.querySelector('button[type=submit]').disabled=!publicReady;status.textContent=archiveDraftIds.has(d.id)?'Estàs editant una còpia en aquest dispositiu. Els canvis no modifiquen el programa públic.':publicReady?'':unavailable;editingRev=rev;showRemoveDraft();$('browse').hidden=true;$('manage').hidden=true;$('setup').hidden=false;$('name').value=d.name||'';$('venue-edit').value=d.location||'';renderEdit();$('name').focus()}
  $('new').onclick=()=>open({id:id(),name:'',location:'',categories:[]});
  $('import-draft').onclick=()=>$('draft-file').click();
  $('draft-file').onchange=async e=>{
@@ -588,9 +603,24 @@ if(typeof document!=='undefined')(()=>{
   $('save-draft').disabled=true;
   const saving=storageOp.then(()=>putDraft(packet));
   storageOp=saving.catch(()=>{});
-  try{await saving;status.textContent='Esborrany desat en aquest dispositiu. No s’ha publicat.';}
+  try{await saving;showRemoveDraft();status.textContent='Esborrany desat en aquest dispositiu. No s’ha publicat.';}
   catch(e){status.textContent=e.message;}
   finally{$('save-draft').disabled=false;}
+ };
+ $('remove-draft').onclick=async()=>{
+  const remove=$('remove-draft'),save=$('save-draft'),current=draft;
+  if(!current||remove.hidden||remove.disabled||save.disabled)return;
+  const name=$('name').value.trim(),copy=archiveDraftIds.has(current.id);
+  if(!window.confirm('Vols eliminar '+(copy?'la còpia':'l’esborrany')+(name?' «'+name+'»':'')+' d’aquest dispositiu? No es modificarà cap torneig públic.'))return;
+  remove.disabled=save.disabled=true;
+  const operation=storageOp.then(()=>deleteDraft(current));
+  storageOp=operation.catch(()=>{});
+  try{
+   await operation;
+   if(draft===current&&!$('setup').hidden){draft=null;editingRev=null;$('close').click();}
+   showDrafts();status.textContent=copy?'Còpia eliminada d’aquest dispositiu.':'Esborrany eliminat d’aquest dispositiu.';
+  }catch{status.textContent='No s’ha pogut eliminar l’esborrany del dispositiu.';}
+  finally{remove.disabled=save.disabled=false;}
  };
  $('close').onclick=()=>{$('browse').hidden=false;$('manage').hidden=!!selected;$('setup').hidden=true;status.textContent='';showDrafts()};
  $('edit-public').onclick=()=>{if(publicRecord)open(structuredClone(publicRecord.tournament),publicRecord.revision)};

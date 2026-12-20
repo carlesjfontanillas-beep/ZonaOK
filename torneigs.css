@@ -122,3 +122,6 @@ html.zok-t-embedded .zok-tournaments :is(#manage,#tournament-detail,#setup){marg
 }
 
 .zok-t-program-actions .zok-t-edit-icon:not([hidden]){display:inline-grid;place-items:center;flex:none;width:44px;height:44px;padding:0;color:#ffca66}
+
+.zok-tournaments form .zok-t-delete-draft:not([hidden]){display:inline-flex;align-items:center;gap:6px;border-color:#da8f8177;background:#59323d;color:#ffe0dc}
+.zok-t-delete-draft svg{flex:none}

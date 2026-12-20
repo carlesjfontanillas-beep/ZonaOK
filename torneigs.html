@@ -2,8 +2,8 @@
 <html lang="ca"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Torneigs · ZonaOK</title>
 <link rel="stylesheet" href="style.css?v=20261125-favorite-colors1">
-<link rel="stylesheet" href="torneigs.css?v=20261220-llapis-torneig1">
-<script defer src="torneigs.js?v=20261220-llapis-torneig1"></script>
+<link rel="stylesheet" href="torneigs.css?v=20261220-torneigs-paperera1">
+<script defer src="torneigs.js?v=20261220-torneigs-paperera1"></script>
 <main class="app zok-tournaments">
 <header class="mast"><div><div class="overline">AGENDA · HOQUEI PATINS</div><h1>Torneigs</h1></div><a class="zok-t-back" id="tournament-home" href="./" aria-label="Torna a l’inici" title="Torna a l’inici"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H4m7-7-7 7 7 7"/></svg></a></header>
 <p id="notice" role="status"></p>
@@ -39,7 +39,7 @@
     <div class="zok-t-venue"><label for="venue-edit">Seu</label><input id="venue-edit" type="search" autocomplete="off" maxlength="160" placeholder="Cerca un club, pista o municipi…" aria-controls="venue-options" aria-expanded="false"><div id="venue-options" hidden></div></div></div>
     <fieldset class="zok-t-cat-filter"><legend>Categories</legend><div class="zok-t-choices" id="category-choices"></div></fieldset>
     <div id="categories"></div>
-    <div class="bar"><button id="save-draft" type="button">Desa l’esborrany</button><button id="export-draft" type="button">Exporta l’esborrany</button><button type="submit" disabled>Publica el torneig</button><button id="close" type="button">Torna enrere</button></div>
+    <div class="bar"><button id="save-draft" type="button">Desa l’esborrany</button><button id="export-draft" type="button">Exporta l’esborrany</button><button id="remove-draft" type="button" class="zok-t-delete-draft" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6h18M9 6V3h6v3m4 0-1 15H6L5 6m5 4v7m4-7v7"/></svg><span>Elimina l’esborrany</span></button><button type="submit" disabled>Publica el torneig</button><button id="close" type="button">Torna enrere</button></div>
   </form>
   <section class="zok-t-preview"><h2>Vista prèvia del programa públic</h2><div id="preview"></div></section>
 </section>
