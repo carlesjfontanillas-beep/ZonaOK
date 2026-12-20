@@ -978,6 +978,14 @@ function ensureRankingStyle(){
  const style=document.createElement('style');style.id='zok-ranking-style';style.textContent=`.zok-ranking-dialog{--zok-rank-safe-top:max(60px,calc(env(safe-area-inset-top,0px) + 14px));--zok-rank-safe-bottom:max(24px,calc(env(safe-area-inset-bottom,0px) + 10px));position:fixed;inset:var(--zok-rank-safe-top) 0 var(--zok-rank-safe-bottom);margin:auto;width:min(96vw,1000px);max-width:96vw;height:min(950px,calc(100vh - var(--zok-rank-safe-top) - var(--zok-rank-safe-bottom)));height:min(950px,calc(100dvh - var(--zok-rank-safe-top) - var(--zok-rank-safe-bottom)));max-height:calc(100vh - var(--zok-rank-safe-top) - var(--zok-rank-safe-bottom));max-height:calc(100dvh - var(--zok-rank-safe-top) - var(--zok-rank-safe-bottom));box-sizing:border-box;padding:0;overflow:hidden;border:1px solid #52738a;border-radius:16px;background:#0c263c;color:#ecf5ff;box-shadow:0 20px 70px #000a;color-scheme:dark;font:inherit}
 .zok-ranking-dialog[open]{display:flex;flex-direction:column}
 .zok-ranking-dialog::backdrop{background:#03172bd9}
+body.zok-tournament-in-app .zok-ranking-dialog.zok-tournament-in-app-view[open]{
+ width:min(100%,1000px);box-shadow:none;background:#0d2b40;overflow:hidden;
+}
+.zok-ranking-dialog.zok-tournament-in-app-view .zok-ranking-head{padding:5px 8px;gap:6px}
+.zok-ranking-head>.zok-ranking-back{flex:0 0 42px;min-width:42px;width:42px;height:40px;color:#ffca66}
+.zok-ranking-head>.zok-ranking-back svg{display:block;pointer-events:none}
+.zok-ranking-dialog.zok-tournament-in-app-view .zok-ranking-scroll{min-height:0;overscroll-behavior:contain}
+
 .zok-ranking-head{display:flex;flex:none;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;background:#12344d;border-bottom:1px solid #52738a}
 .zok-ranking-head strong{color:#fbc252;font-size:clamp(14px,4.2vw,19px);line-height:1.2;min-width:0}
 .zok-ranking-head button{flex:0 0 34px;min-width:34px;height:36px;border:1px solid #7597b0;border-radius:9px;background:#183d5b;color:#fff;font-size:24px;line-height:1;padding:0;display:grid;place-items:center;cursor:pointer}
@@ -1262,11 +1270,25 @@ function ensureRankingStyle(){
 `;document.head.append(style);
  }
 }
+ function rankingBackButton(d){
+  const back=el('button','zok-ranking-back');
+  back.type='button';back.title='Torna enrere';back.setAttribute('aria-label',back.title);
+  back.innerHTML='<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H4m7-7-7 7 7 7"/></svg>';
+  back.addEventListener('click',()=>d.close());return back;
+ }
+ function showRankingView(d,head,host){
+  if(host){host.replaceChildren(d);head.hidden=true;head.style.display='none';return;}
+  document.body.append(d);
+  window.ZonaOKRankingDialog=d;
+  d.addEventListener('close',()=>{d.remove();if(window.ZonaOKRankingDialog===d)window.ZonaOKRankingDialog=null;});
+  // Standalone pages without the application masthead keep the modal fallback.
+  if(!window.ZonaOKAppDialogs?.open(d))d.showModal();
+ }
   function openFavoriteRanking(league,fav,loadedData,initialTab=0,host=null){
  if(!host&&window.ZonaOKRankingDialog?.open)window.ZonaOKRankingDialog.close();
  ensureRankingStyle();
- const d=el(host?'section':'dialog','zok-ranking-dialog'+(host?' zok-ranking-embedded':'')),head=el('div','zok-ranking-head'),title=setRankingLabel(el('strong'),'RÀNQUING',20),close=el('button','','×'),pdfButton=el('button','zok-ranking-pdf','↓ PDF'),meta=el('div','zok-ranking-meta','Carregant classificacions FECAPA…'),scroll=el('div','zok-ranking-scroll'),foot=el('div','zok-ranking-foot','Rànquing ZonaOK (no oficial). Posició al grup, després PTS/PJ · desempat GF/GC. Daurat fosc: primers · blau: segons · granat: 4 millors tercers.');
- d.setAttribute('aria-label','Rànquing de la competició');close.type='button';close.setAttribute('aria-label','Tancar');close.addEventListener('click',()=>d.close());pdfButton.type='button';pdfButton.disabled=true;pdfButton.setAttribute('aria-label','Descarregar el rànquing en PDF');head.append(title,pdfButton,close);d.append(head,meta,scroll,foot);if(host){host.replaceChildren(d);head.hidden=true;head.style.display='none'}else{document.body.append(d);window.ZonaOKRankingDialog=d;d.addEventListener('close',()=>{d.remove();if(window.ZonaOKRankingDialog===d)window.ZonaOKRankingDialog=null});d.showModal()}
+ const d=el(host?'section':'dialog','zok-ranking-dialog'+(host?' zok-ranking-embedded':'')),head=el('div','zok-ranking-head'),title=setRankingLabel(el('strong'),'RÀNQUING',20),close=rankingBackButton(d),pdfButton=el('button','zok-ranking-pdf','↓ PDF'),meta=el('div','zok-ranking-meta','Carregant classificacions FECAPA…'),scroll=el('div','zok-ranking-scroll'),foot=el('div','zok-ranking-foot','Rànquing ZonaOK (no oficial). Posició al grup, després PTS/PJ · desempat GF/GC. Daurat fosc: primers · blau: segons · granat: 4 millors tercers.');
+ d.setAttribute('aria-label','Rànquing de la competició');pdfButton.type='button';pdfButton.disabled=true;pdfButton.setAttribute('aria-label','Descarregar el rànquing en PDF');head.append(title,pdfButton,close);d.append(head,meta,scroll,foot);showRankingView(d,head,host);
  const url=new URL('zonaok-classificacions.json',document.baseURI);url.searchParams.set('v',String(Date.now()));
  (loadedData?Promise.resolve(loadedData):fetch(url,{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('No s’han pogut carregar les classificacions.');return r.json()})).then(data=>{
   if(!d.isConnected)return;
@@ -1313,9 +1335,9 @@ const place=r.position===null?'':' · '+r.position+'è',groupLabel=el('span','zo
  ensureRankingStyle();
  if(!host&&window.ZonaOKRankingDialog?.open)window.ZonaOKRankingDialog.close();
  const d=el(host?'section':'dialog','zok-ranking-dialog'+(host?' zok-ranking-embedded':''));d.style.borderColor='#e5a331';d.dataset.zokFederation='HE';
- const head=el('div','zok-ranking-head'),title=setRankingLabel(el('strong'),'PRONÒSTIC · HE',20),close=el('button','','×');close.type='button';close.onclick=()=>d.close();head.append(title,close);
+ const head=el('div','zok-ranking-head'),title=setRankingLabel(el('strong'),'PRONÒSTIC · HE',20),close=rankingBackButton(d);head.append(title,close);d.setAttribute('aria-label','Pronòstic HE');
  const meta=el('div','zok-ranking-meta','Carregant dades RFEP…'),tabs=el('div','zok-pref-tabs'),body=el('div','zok-ranking-scroll'),foot=el('div','zok-ranking-foot','Temporada 2026/2027 · RFEP · Provisional');d.append(head,meta,tabs,body,foot);
- if(host){host.replaceChildren(d);head.style.display='none'}else{document.body.append(d);window.ZonaOKRankingDialog=d;d.addEventListener('close',()=>{d.remove();if(window.ZonaOKRankingDialog===d)window.ZonaOKRankingDialog=null});d.showModal()}
+ showRankingView(d,head,host);
 
  try{
  const key=v=>String(v||'').replace(/^HE:/,'').split(':')[0],normHE=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]+/g,' ').trim();
