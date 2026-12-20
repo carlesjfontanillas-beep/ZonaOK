@@ -1,0 +1,333 @@
+{
+  "schema": "zonaok-torneig-equips-v1",
+  "tournaments": {
+    "vi-nadal-horta-2027": {
+      "i": {
+        "BARÇA": {
+          "name": "BARÇA",
+          "category": "INFANTIL OR 1",
+          "scope": "HC",
+          "teamId": "11172",
+          "club": "BARÇA"
+        },
+        "UNIÓ ESPORTIVA D’HORTA A": {
+          "name": "UNIÓ ESPORTIVA D'HORTA A",
+          "category": "INFANTIL OR 7",
+          "scope": "HC",
+          "teamId": "11162",
+          "club": "UNIÓ ESPORTIVA D’HORTA"
+        },
+        "UNIÓ ESPORTIVA D’HORTA B": {
+          "name": "UNIÓ ESPORTIVA D'HORTA B",
+          "category": "INFANTIL OR 9",
+          "scope": "HC",
+          "teamId": "11163",
+          "club": "UNIÓ ESPORTIVA D’HORTA"
+        }
+      },
+      "a": {
+        "BARÇA": {
+          "name": "BARÇA",
+          "category": "ALEVÍ OR 3",
+          "scope": "HC",
+          "teamId": "11173",
+          "club": "BARÇA"
+        },
+        "UNIÓ ESPORTIVA D’HORTA A": {
+          "name": "UNIÓ ESPORTIVA D'HORTA A",
+          "category": "ALEVÍ OR 2",
+          "scope": "HC",
+          "teamId": "11164",
+          "club": "UNIÓ ESPORTIVA D’HORTA"
+        },
+        "UNIÓ ESPORTIVA D’HORTA B": {
+          "name": "UNIÓ ESPORTIVA D´HORTA B",
+          "category": "ALEVÍ PLATA 4",
+          "scope": "HC",
+          "teamId": "11165",
+          "club": "UNIÓ ESPORTIVA D’HORTA"
+        }
+      },
+      "j": {
+        "UNIÓ ESPORTIVA D’HORTA A": {
+          "name": "UNIÓ ESPORTIVA D'HORTA A",
+          "category": "JUVENIL OR 4",
+          "scope": "HC",
+          "teamId": "11148",
+          "club": "UNIÓ ESPORTIVA D’HORTA"
+        },
+        "UNIÓ ESPORTIVA D’HORTA B": {
+          "name": "UNIÓ ESPORTIVA D'HORTA B",
+          "category": "JUVENIL OR 7",
+          "scope": "HC",
+          "teamId": "11150",
+          "club": "UNIÓ ESPORTIVA D’HORTA"
+        }
+      }
+    },
+    "geieg-la-bola-2026": {
+      "prebenjami": {
+        "Arenys de Munt": {
+          "name": "CE ARENYS DE MUNT",
+          "category": "BCN PREBENJAMI OR 1",
+          "scope": "HC",
+          "teamId": "11236",
+          "club": "CE ARENYS DE MUNT"
+        },
+        "CP Malgrat": {
+          "name": "CLUB PATÍ MALGRAT GRUP ESCOBAR",
+          "category": "BCN PREBENJAMI PLATA 3",
+          "scope": "HC",
+          "teamId": "11782",
+          "club": "CLUB PATÍ MALGRAT ABADEN"
+        },
+        "GEiEG": {
+          "name": "GEIEG",
+          "category": "PREBENJAMÍ OR GIRONA",
+          "scope": "HC",
+          "teamId": "11455",
+          "club": "GEIEG"
+        }
+      },
+      "alevi": {
+        "Barça": {
+          "name": "BARÇA",
+          "category": "ALEVÍ OR 3",
+          "scope": "HC",
+          "teamId": "11173",
+          "club": "BARÇA"
+        },
+        "GEiEG A": {
+          "name": "GEIEG A",
+          "category": "ALEVÍ OR 1",
+          "scope": "HC",
+          "teamId": "11452",
+          "club": "GEIEG"
+        },
+        "GEiEG B": {
+          "name": "GEIEG B",
+          "category": "ALEVÍ OR 7",
+          "scope": "HC",
+          "teamId": "11453",
+          "club": "GEIEG"
+        }
+      },
+      "juvenil": {
+        "Barça": {
+          "name": "BARÇA",
+          "category": "JUVENIL OR 1",
+          "scope": "HC",
+          "teamId": "11171",
+          "club": "BARÇA"
+        },
+        "CP Riudebitlles": {
+          "name": "CP RIUDEBITLLES",
+          "category": "JUVENIL OR 7",
+          "scope": "HC",
+          "teamId": "11425",
+          "club": "CLUB PATÍ RIUDEBITLLES"
+        },
+        "GEiEG A": {
+          "name": "GEIEG A",
+          "category": "JUVENIL OR 6",
+          "scope": "HC",
+          "teamId": "11448",
+          "club": "GEIEG"
+        },
+        "GEiEG B": {
+          "name": "GEIEG B",
+          "category": "JUVENIL PLATA 4",
+          "scope": "HC",
+          "teamId": "11449",
+          "club": "GEIEG"
+        }
+      },
+      "escoleta": {},
+      "benjami": {
+        "CP Malgrat": {
+          "name": "CLUB PATÍ MALGRAT GRUP ESCOBAR",
+          "category": "BCN BENJAMÍ PLATA 3",
+          "scope": "HC",
+          "teamId": "11783",
+          "club": "CLUB PATÍ MALGRAT ABADEN"
+        },
+        "GEiEG": {
+          "name": "GEIEG",
+          "category": "BENJAMÍ PLATA GIRONA FASE 1 GRUP A",
+          "scope": "HC",
+          "teamId": "11454",
+          "club": "GEIEG"
+        }
+      },
+      "infantil": {
+        "Barça": {
+          "name": "BARÇA",
+          "category": "INFANTIL OR 1",
+          "scope": "HC",
+          "teamId": "11172",
+          "club": "BARÇA"
+        }
+      },
+      "junior": {
+        "CH Mataró": {
+          "name": "CH MATARÓ",
+          "category": "JÚNIOR OR 4",
+          "scope": "HC",
+          "teamId": "11871",
+          "club": "CLUB HOQUEI MATARÓ"
+        },
+        "CH Palafrugell": {
+          "name": "CH PALAFRUGELL",
+          "category": "JÚNIOR OR 7",
+          "scope": "HC",
+          "teamId": "11221",
+          "club": "CLUB HOQUEI PALAFRUGELL"
+        },
+        "GEiEG": {
+          "name": "GEIEG",
+          "category": "JÚNIOR OR 5",
+          "scope": "HC",
+          "teamId": "11447",
+          "club": "GEIEG"
+        }
+      }
+    },
+    "reus-deportiu-2026": {
+      "prebenjami": {
+        "Reus Deportiu A": {
+          "name": "REUS DEPORTIU A A",
+          "category": "TARRAGONA PREBENJAMI OR",
+          "scope": "HC",
+          "teamId": "12355",
+          "club": "REUS DEPORTIU"
+        }
+      },
+      "benjami": {
+        "Reus Deportiu A": {
+          "name": "REUS DEPORTIU A A",
+          "category": "TARRAGONA BENJAMÍ",
+          "scope": "HC",
+          "teamId": "12352",
+          "club": "REUS DEPORTIU"
+        }
+      },
+      "alevi": {
+        "FC Barcelona": {
+          "name": "BARÇA",
+          "category": "ALEVÍ OR 3",
+          "scope": "HC",
+          "teamId": "11173",
+          "club": "BARÇA"
+        },
+        "Reus Deportiu A": {
+          "name": "REUS DEPORTIU A A",
+          "category": "ALEVÍ OR 8",
+          "scope": "HC",
+          "teamId": "12345",
+          "club": "REUS DEPORTIU"
+        },
+        "Reus Deportiu C": {
+          "name": "REUS DEPORTIU C C",
+          "category": "ALEVÍ OR 10",
+          "scope": "HC",
+          "teamId": "12346",
+          "club": "REUS DEPORTIU"
+        }
+      },
+      "infantil": {
+        "FC Barcelona": {
+          "name": "BARÇA",
+          "category": "INFANTIL OR 1",
+          "scope": "HC",
+          "teamId": "11172",
+          "club": "BARÇA"
+        },
+        "Reus Deportiu A": {
+          "name": "REUS DEPORTIU A A",
+          "category": "INFANTIL OR 6",
+          "scope": "HC",
+          "teamId": "12343",
+          "club": "REUS DEPORTIU"
+        },
+        "Reus Deportiu B": {
+          "name": "REUS DEPORTIU B B",
+          "category": "INFANTIL OR 7",
+          "scope": "HC",
+          "teamId": "12344",
+          "club": "REUS DEPORTIU"
+        }
+      },
+      "juvenil": {
+        "FC Barcelona": {
+          "name": "BARÇA",
+          "category": "JUVENIL OR 1",
+          "scope": "HC",
+          "teamId": "11171",
+          "club": "BARÇA"
+        },
+        "Reus Deportiu A": {
+          "name": "REUS DEPORTIU A A",
+          "category": "JUVENIL OR 7",
+          "scope": "HC",
+          "teamId": "12340",
+          "club": "REUS DEPORTIU"
+        },
+        "Reus Deportiu C": {
+          "name": "REUS DEPORTIU C C",
+          "category": "JUVENIL OR 10",
+          "scope": "HC",
+          "teamId": "12341",
+          "club": "REUS DEPORTIU"
+        }
+      },
+      "junior": {
+        "CP Tordera": {
+          "name": "CLUB PATI TORDERA",
+          "category": "JÚNIOR OR 6",
+          "scope": "HC",
+          "teamId": "11373",
+          "club": "CLUB PATI TORDERA"
+        },
+        "Reus Deportiu": {
+          "name": "REUS DEPORTIU A A",
+          "category": "JÚNIOR OR 3",
+          "scope": "HC",
+          "teamId": "12339",
+          "club": "REUS DEPORTIU"
+        }
+      },
+      "fem17": {
+        "Reus Deportiu": {
+          "name": "REUS DEPORTIU",
+          "category": "FEM 17 OR",
+          "scope": "HC",
+          "teamId": "12350",
+          "club": "REUS DEPORTIU"
+        }
+      },
+      "primera-catalana-fem": {
+        "Reus Deportiu": {
+          "name": "REUS DEPORTIU",
+          "category": "1ª CATALANA FEMENINA GRUP A",
+          "scope": "HC",
+          "teamId": "12338",
+          "club": "REUS DEPORTIU"
+        }
+      },
+      "ok-lliga": {
+        "Reus Deportiu": {
+          "name": "REUS DEPORTIU BRASILIA",
+          "category": "OK LIGA MASCULINA",
+          "scope": "HE",
+          "teamId": "3711"
+        },
+        "CH Mataró": {
+          "name": "CH MATARÓ",
+          "category": "OK LIGA PLATA SUR",
+          "scope": "HE",
+          "teamId": "3725"
+        }
+      }
+    }
+  }
+}

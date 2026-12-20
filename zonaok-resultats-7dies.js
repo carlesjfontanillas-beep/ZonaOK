@@ -541,7 +541,8 @@
   function buildTeam(name, importedLogo, row, side) {
     const team = make('div', 'side');
     const crest = make('div', 'crest');
-    const club = clubOf(name);
+    const catalog=row?.[side+'Catalog'];
+    const club = clubOf(catalog?.name||name);
     const logo = club === 'barca' ? '234' : club === 'celoni' ? '281' : '';
     const trusted = /^https:\/\/sidgad\.cloud\/(?:fecapa|rfep|fep)\/images\/logos_clubes\/[a-z0-9][a-z0-9_-]*\.(?:png|gif)$/i.test(String(importedLogo||'')) ? importedLogo : '';
     if (logo || trusted) {
@@ -552,9 +553,11 @@
       image.onerror = () => crest.replaceChildren(make('span', 'crest-fallback', name.charAt(0)));
       crest.append(image);
     } else crest.append(make('span', 'crest-fallback', String(name).charAt(0).toUpperCase()));
-    const label=displayTeamName(name,row,side);
+    const label=catalog?name:displayTeamName(name,row,side);
     team.append(crest,make('strong','',label));
-    window.ZonaOKTeamLink?.bind(team,row,side,label);
+    const exact=catalog?{...row,[side]:catalog.name,competition:catalog.category,federation:catalog.scope,
+      ...(catalog.teamId?{[side+'TeamId']:catalog.teamId}:{})}:row;
+    if(catalog||!row?.followedTournament)window.ZonaOKTeamLink?.bind(team,exact,side,label);
     return team;
   }
 

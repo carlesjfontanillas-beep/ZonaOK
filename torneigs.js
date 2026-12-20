@@ -149,6 +149,24 @@ if(typeof document!=='undefined')(()=>{
  const selected=route.get('torneig');
  const inApp=route.get('app')==='1';
  const requestedCategory=route.get('categoria');
+ let viewMode=route.get('vista')==='esquema'?'esquema':'partits',viewCategory=null;
+ let partitsOpened=null;
+ const esquemaOpened=new Set(),esquemaClosed=new Set();
+ const updateViewControls=categories=>{
+  if(viewCategory===null){
+   const goal=requestedCategory&&categories.find(c=>c.id===requestedCategory||same(c.label,requestedCategory));
+   viewCategory=goal?.id||'';
+  }
+  if(viewCategory&&!categories.some(c=>c.id===viewCategory))viewCategory='';
+  $('mode-partits').setAttribute('aria-pressed',String(viewMode==='partits'));
+  $('mode-esquema').setAttribute('aria-pressed',String(viewMode==='esquema'));
+  $('view-category').hidden=viewMode!=='esquema';
+  const select=$('view-category-select'),opts=[['','Totes les categories'],...categories.map(c=>[c.id,c.label||c.id])];
+  if(JSON.stringify([...select.options].map(o=>[o.value,o.text]))!==JSON.stringify(opts)){
+   select.replaceChildren(...opts.map(([value,label])=>new Option(label,value)));
+  }
+  select.value=viewCategory;
+ };
  let bracketInitialized=false;
  document.documentElement.classList.toggle('zok-t-embedded',inApp);
  if(selected){
@@ -182,7 +200,28 @@ if(typeof document!=='undefined')(()=>{
   summary.append(elt(heading,title,'zok-t-disclosure-name'),elt('span',count,'zok-t-disclosure-count'));
   box.append(summary);return box;
  }
- let localProjection=new Map(),publicProjection=new Map(),shownBracket=null;
+ let localProjection=new Map(),publicProjection=new Map(),shownBracket=null,tablesCatalog=null;
+ function displayTeam(c,raw){
+  const bucket=tablesCatalog?.tournaments?.[selected]?.[c.id];
+  const info=bucket&&Object.hasOwn(bucket,raw)?bucket[raw]:null;
+  if(!info?.name)return raw;
+  return canon(info.name)==='barca'?'Barça'+(c.label?' '+c.label:''):info.name;
+ }
+ function changeView(next){
+  if(viewMode===next||!shownBracket)return;
+  if(viewMode==='partits')partitsOpened=boxStates($('bracket'));
+  viewMode=next;
+  const url=new URL(location.href);
+  if(next==='esquema')url.searchParams.set('vista',next);else url.searchParams.delete('vista');
+  if(!inApp)history.replaceState(null,'',url);
+  draw($('bracket'),shownBracket.categories,shownBracket.results);
+ }
+ $('mode-partits').onclick=()=>changeView('partits');
+ $('mode-esquema').onclick=()=>changeView('esquema');
+ $('view-category-select').onchange=e=>{
+  viewCategory=e.target.value;
+  if(shownBracket)draw($('bracket'),shownBracket.categories,shownBracket.results);
+ };
  if(inApp)window.ZonaOKRenderTournamentScores=snapshot=>{
    const next=JSON.stringify(snapshot);
    if(window.ZonaOKTournamentScoreFingerprint===next)return;
@@ -199,14 +238,14 @@ if(typeof document!=='undefined')(()=>{
      ...(result&&!r.finished?{provisional:true}:{})};
  }
  const stages=['Grup A','Grup B','Grup únic','Lligueta','Altres eliminatòries','Semifinals','Final','Partits de posició','Altres partits'];
- function drawStandings(stage,c,title,fixtures){
+ function drawStandings(stage,c,title,fixtures,qualified=new Set()){
   const k=/^Grup ([AB])$/.exec(title)?.[1];
   if(!k&&!['Grup únic','Lligueta'].includes(title))return;
   const table=groupTable(c,k,fixtures);
   if(!table.rows.length)return;
   if(!table.hasPoints){
    const list=elt('ul',null,'zok-t-stage-teams');
-   for(const r of table.rows)list.append(elt('li',r.name));
+   for(const r of table.rows)list.append(elt('li',displayTeam(c,r.name)));
    stage.append(list,elt('p','El programa no indica la puntuació d’aquesta fase.','zok-t-stage-caption'));
    return;
   }
@@ -216,7 +255,8 @@ if(typeof document!=='undefined')(()=>{
    const th=elt('th',short);th.scope='col';th.setAttribute('aria-label',long);cols.append(th);
   }
   for(const r of table.rows){
-   const row=elt('tr'),team=elt('th',r.name);team.scope='row';
+   const row=elt('tr'),team=elt('th',displayTeam(c,r.name));team.scope='row';
+   if(qualified.has(canon(r.name))){row.classList.add('zok-t-qualified');team.append(elt('span','Classificat','zok-t-qualified-note'));}
    row.append(elt('td',r.place==null?'—':String(r.place)),team,...[r.played,r.win,r.draw,r.loss,r.points].map(n=>elt('td',String(n))));body.append(row);
   }
   stage.append(el,elt('p','Victòria: '+c.points.win+' · Empat: '+c.points.draw+' · Derrota: '+c.points.loss,'zok-t-stage-caption'));
@@ -225,8 +265,11 @@ if(typeof document!=='undefined')(()=>{
  }
  function draw(host,categories,results){
   const publicView=host===$('bracket');
-  if(publicView)shownBracket={categories,results};
-  const opened=boxStates(host);
+  const showFlow=publicView&&viewMode==='esquema';
+  if(publicView){shownBracket={categories,results};updateViewControls(categories);}
+  host.classList.toggle('zok-t-flow',showFlow);
+  const opened=publicView&&!showFlow&&partitsOpened?partitsOpened:boxStates(host);
+  if(publicView&&!showFlow)partitsOpened=null;
   if(publicView&&!bracketInitialized&&categories.length){
    bracketInitialized=true;
    const c=requestedCategory&&(categories.find(c=>c.id===requestedCategory)||categories.find(c=>same(c.label,requestedCategory)));
@@ -234,34 +277,65 @@ if(typeof document!=='undefined')(()=>{
   }
   host.replaceChildren();
   for(const c of categories){
-   const el=disclosure(c.id,c.label||'Categoria',boxCount(c.fixtures.length,'partit','partits'),opened,'category zok-t-program','h3');
+   if(showFlow&&viewCategory&&viewCategory!==c.id)continue;
+   const visibility=showFlow?new Set([c.id,...stages.map(title=>c.id+':'+title)].filter(key=>!esquemaClosed.has(key))):opened;
+   const el=disclosure(c.id,c.label||'Categoria',boxCount(c.fixtures.length,'partit','partits'),visibility,'category zok-t-program','h3');
+   const track=(node,key)=>{
+    if(!showFlow)return;
+    node.ontoggle=()=>{
+     if(!node.isConnected)return;
+     if(node.open){esquemaClosed.delete(key);esquemaOpened.add(key);}
+     else if(esquemaOpened.has(key))esquemaClosed.add(key);
+    };
+   };
+   track(el,c.id);
    const fixturesByStage=new Map();
-   for(const f of resolve(c,results).map(f=>publicView?localMatch(f,c):f).sort(order)){
+   const ordered=resolve(c,results).map(f=>publicView?localMatch(f,c):f).sort(order);
+   const qualified=new Set(showFlow?ordered.flatMap(f=>[
+     /^@[AB][1-9]/.test(f.homeRef||'')&&f.home?canon(f.home):'',
+     /^@[AB][1-9]/.test(f.awayRef||'')&&f.away?canon(f.away):''
+   ]).filter(Boolean):[]);
+   for(const f of ordered){
     const section=stageOf(f.phase);
     if(!fixturesByStage.has(section))fixturesByStage.set(section,[]);
     fixturesByStage.get(section).push(f);
    }
    for(const key of ['A','B'])if(c.groups?.[key]?.length&&!fixturesByStage.has('Grup '+key))fixturesByStage.set('Grup '+key,[]);
-   const grid=elt('div',null,'zok-t-stage-grid zok-t-bracket-grid');
+   const grid=elt('div',null,'zok-t-stage-grid zok-t-bracket-grid'), roadmap=elt('nav',null,'zok-t-roadmap');
+   roadmap.setAttribute('aria-label','Fases de '+(c.label||'la categoria'));
+   if(showFlow){
+    const done=ordered.filter(f=>score(f.result)&&!f.provisional).length;
+    el.append(elt('div',done+' de '+ordered.length+' amb marcador confirmat','zok-t-flow-progress'),roadmap);
+   }
    for(const title of stages){
     const fixtures=fixturesByStage.get(title);if(!fixtures)continue;
-    const stage=disclosure(c.id+':'+title,title,boxCount(fixtures.length,'partit','partits'),opened,'zok-t-stage'+(['Semifinals','Final','Altres eliminatòries','Partits de posició'].includes(title)?' zok-t-knockout':''),'h4');
+    const stage=disclosure(c.id+':'+title,title,boxCount(fixtures.length,'partit','partits'),visibility,'zok-t-stage'+(['Semifinals','Final','Altres eliminatòries','Partits de posició'].includes(title)?' zok-t-knockout':''),'h4');
+    track(stage,c.id+':'+title);
+    if(showFlow){
+     const chip=elt('button',title,'zok-t-roadmap-stop');
+     chip.type='button';
+     if(title==='Final')chip.classList.add('is-final');
+     chip.onclick=()=>{stage.open=true;stage.scrollIntoView({block:'start'});stage.querySelector('summary')?.focus({preventScroll:true});};
+     roadmap.append(chip);
+    }
     if(title==='Final'){
      stage.classList.add('zok-t-final-stage');
      const f=fixtures.length===1?fixtures[0]:null;
-     if(f?.winner&&score(f.result)&&!f.provisional)stage.append(elt('p','🏆 Campió: '+f.winner,'zok-t-champion'));
+     if(f?.winner&&score(f.result)&&!f.provisional)stage.append(elt('p','🏆 Campió: '+displayTeam(c,f.winner),'zok-t-champion'));
     }
-    drawStandings(stage,c,title,fixtures);
+    drawStandings(stage,c,title,fixtures,qualified);
     for(const f of fixtures){
      const row=elt('article',null,'zok-t-fixture'), dt=elt('div',null,'detail'), duel=elt('div',null,'zok-t-public-duel');
+     row.dataset.fixtureId=f.id;
+     if(showFlow&&score(f.result)&&!f.provisional)row.classList.add('zok-t-complete');
      dt.append(elt('span',f.phase||'Fase per definir','phase'),elt('small',[dateLabel(f.date),f.time||'Hora per confirmar',f.venue].filter(Boolean).join(' · ')));
      const local=elt('div',null,'zok-t-duel-side'), visit=elt('div',null,'zok-t-duel-side');
-     local.append(elt('small','Local'),elt('strong',f.home||label(f.homeRef),!f.provisional&&f.winner&&same(f.winner,f.home)?'zok-t-winner':null));
-     visit.append(elt('small','Visitant'),elt('strong',f.away||label(f.awayRef),!f.provisional&&f.winner&&same(f.winner,f.away)?'zok-t-winner':null));
+     local.append(elt('small','Local'),elt('strong',displayTeam(c,f.home)||label(f.homeRef),!f.provisional&&f.winner&&same(f.winner,f.home)?'zok-t-winner':null));
+     visit.append(elt('small','Visitant'),elt('strong',displayTeam(c,f.away)||label(f.awayRef),!f.provisional&&f.winner&&same(f.winner,f.away)?'zok-t-winner':null));
      duel.append(local,elt('span',f.result?f.result.homeScore+'–'+f.result.awayScore:'vs','zok-t-duel-score'),visit);
      if(title==='Final')row.classList.add('zok-t-final');
      row.append(dt);if(f.homeRef||f.awayRef||f.home||f.away||f.phase!=='Grup únic')row.append(duel);
-     if(!f.provisional&&f.result&&f.winner&&f.result.homeScore===f.result.awayScore)row.append(elt('small','Desempat: '+f.winner));
+     if(!f.provisional&&f.result&&f.winner&&f.result.homeScore===f.result.awayScore)row.append(elt('small','Desempat: '+displayTeam(c,f.winner)));
      else if(f.provisional)row.append(elt('small','Marcador provisional'));
      else if(!f.home||!f.away){
       if(f.homeRef||f.awayRef)row.append(elt('small','Pendent de la classificació o del desempat'));
@@ -288,6 +362,10 @@ if(typeof document!=='undefined')(()=>{
   }
  }
  const pull=async u=>{const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),8000);try{const r=await fetch(u,{cache:'no-store',signal:ctrl.signal});if(!r.ok)throw Error('No disponible');return await r.json()}finally{clearTimeout(timer)}};
+ if(selected)void pull('zonaok-torneig-equips.json?v=20261220-esquema1').then(map=>{
+  if(map?.schema!=='zonaok-torneig-equips-v1')return;
+  tablesCatalog=map;if(shownBracket)draw($('bracket'),shownBracket.categories,shownBracket.results);
+ }).catch(()=>{});
  async function post(data){
   const key=publisherToken();
   if(!/^(?:[A-Za-z0-9_-]{43}|z1\.[A-Za-z0-9_-]{43}\.\d{10}\.[A-Za-z0-9_-]{43})$/.test(key))throw Error('Activa el mateix permís que fas servir per publicar amistosos.');

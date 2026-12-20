@@ -139,3 +139,37 @@ html.zok-t-embedded .zok-tournaments :is(#manage,#tournament-detail,#setup){marg
 .zok-t-stage-teams{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:6px 0}
 .zok-t-stage-teams li{background:#1e465f;border:1px solid #6c94b55e;border-radius:8px;padding:4px 7px;font-size:.8rem}
 .zok-t-champion{margin:8px 0!important;padding:8px 10px;border:1px solid #b58134;border-radius:9px;color:#ffdd91;background:#4f391d;font-weight:850}
+
+/* Optional compact path through every scheduled phase. */
+.zok-t-view-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;
+ padding:4px;margin:12px 0 8px;border:1px solid #50738a;border-radius:12px;background:#0a2335}
+.zok-t-view-switch>button{margin:0;min-width:0;min-height:40px;padding:5px 8px;border:0;border-radius:8px;
+ background:transparent;color:#cce1f0;font:inherit;font-weight:800;cursor:pointer}
+.zok-t-view-switch>button[aria-pressed=true]{background:#ffca66;color:#142a3b}
+.zok-t-view-switch>button:focus-visible,.zok-t-roadmap-stop:focus-visible{outline:2px solid #ffca66;outline-offset:2px}
+.zok-t-view-category:not([hidden]){display:flex;align-items:center;gap:8px;margin:10px 0;color:#d9ecf7;min-width:0}
+.zok-t-view-category select{flex:1;min-width:0;min-height:40px;max-width:100%}
+.zok-t-flow .zok-t-program>summary{border-bottom:1px solid #466a80}
+.zok-t-flow .zok-t-flow-progress{margin:6px 0 8px;color:#c5dce9;font-size:.81rem}
+.zok-t-roadmap{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin:0 0 12px}
+.zok-t-roadmap-stop{margin:0;padding:5px 7px;min-height:32px;border:1px solid #577992;border-radius:20px;
+ background:#102f45;color:#e2f1fb;font:inherit;font-size:.75rem;font-weight:750;cursor:pointer}
+.zok-t-roadmap-stop::after{content:"";display:inline-block;width:4px;height:4px;
+ border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg);margin:0 2px 2px 5px}
+.zok-t-roadmap-stop.is-final{border-color:#f0ba56;color:#ffdc91}
+.zok-t-flow .zok-t-stage{border-radius:11px;scroll-margin-top:12px}
+.zok-t-flow .zok-t-stage .zok-t-fixture{padding:8px 9px;margin:5px 0;border-radius:9px}
+.zok-t-flow .zok-t-stage .zok-t-complete .zok-t-duel-score{background:#ffca66;color:#142a3b;font-weight:900}
+.zok-t-flow .zok-t-stage .zok-t-fixture-open:hover{background:#ffe5a315}
+.zok-t-qualified th{color:#ffda8b}
+.zok-t-qualified-note{display:block;color:#ffda8b;font-size:.70rem;font-weight:700}
+.zok-t-flow .zok-t-champion{border-color:#ffca66;color:#ffdf9a}
+@media(min-width:700px){.zok-t-flow .zok-t-stage-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .zok-t-flow .zok-t-final-stage{grid-column:1/-1}}
+
+/* The public program does not need a box around its category boxes. */
+.zok-t-detail{margin:0;padding:2px 0 0;background:none;border:0;box-shadow:none}
+.zok-t-detail>h2{margin-bottom:5px}
+.zok-t-detail>#venue{margin-top:0}
+
+.zok-t-view-switch>button{display:flex;align-items:center;justify-content:center;gap:6px}
