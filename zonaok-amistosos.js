@@ -708,21 +708,13 @@ async function refreshEditorState(force=false){
    editorState.role=p.role;editorState.training=new Set(Array.isArray(p.trainingIds)?p.trainingIds:[]);editorState.friendly=new Set(Array.isArray(p.friendlyIds)?p.friendlyIds:[]);editorStateChecked=Date.now();paint();return 'verified';
  }catch{return 'unavailable';}finally{editorStateRun=null;}})();return editorStateRun;
 }
-async function requireFriendlyEditor(record){
- if(canManage(record))return;
- const state=await refreshEditorState(true);
- if(canManage(record))return;
- if(state==='unavailable')throw Error('No s’ha pogut verificar el permís. Els canvis continuen al formulari; torna a prémer Desa.');
- if(state==='missing'||state==='rejected')throw Error('Per publicar els canvis, torna a activar el permís en aquest dispositiu. No s’ha modificat el partit.');
- throw Error('Només qui ha creat l’amistós o l’administrador el pot modificar.');
-}
 async function friendlyPublisher(record){
  const key=rememberedPublisher();
  if(!key)throw Error('Activa un cop el permís de publicació de ZonaOK en aquest dispositiu.');
  const probes=[friendlyBridge+'trainings',trainingWriteUrl];
  const work=probes.map(async (url,i)=>{
    const identity=await requestEditorPermission(key,'verify',url,11000);
-   const result=identity.state!=='verified'||identity.permission.role==='admin'?identity:await requestEditorPermission(key,'mine',url,11000);
+   const result=!record||identity.state!=='verified'||identity.permission.role==='admin'?identity:await requestEditorPermission(key,'mine',url,11000);
    return {...result,i};
  });
  // Both routes end at the same permission authority. The first verified
@@ -731,11 +723,11 @@ async function friendlyPublisher(record){
  try{resolved=await Promise.any(work.map(a=>a.then(x=>x.state==='verified'?x:Promise.reject(x.state))));}
  catch(error){
    if(error.errors?.includes('rejected'))throw Error('El permís per publicar no és vàlid en aquest dispositiu.');
-   throw Error('ZonaOK no ha pogut connectar amb el servei de publicació. El marcador públic no ha canviat.');
+   throw Error('ZonaOK no ha pogut connectar amb el servei de publicació. El partit públic no ha canviat.');
  }
  if(key!==rememberedPublisher())throw Error('El permís del dispositiu ha canviat. Torna a provar-ho.');
  const p=resolved.permission;
- if(p.role!=='admin'&&!(Array.isArray(p.friendlyIds)&&p.friendlyIds.includes(record.id)))
+ if(record&&p.role!=='admin'&&!(Array.isArray(p.friendlyIds)&&p.friendlyIds.includes(record.id)))
    throw Error('Només qui ha creat l’amistós o l’administrador el pot modificar.');
  return {key,url:resolved.i===0?friendlyReadUrl:friendlyWriteUrl};
 }
@@ -898,7 +890,7 @@ async function eventMenu(kind,r,live=false,retry=false){
  if(r.visibility!=='public'||mayEdit()){void eventEditor(kind,r,live);return;}
  // A device with a saved key can prepare a public friendly edit immediately.
  // No public mutation is possible until the real server confirms permission.
- if(kind==='friendly'&&!r.tournament&&rememberedPublisher()&&editorState.role!=='creator'){
+ if(kind==='friendly'&&!r.tournament&&rememberedPublisher()){
   void eventEditor(kind,r,live,true);return;
  }
  const token=++openingId,d=ensureDialog('',kind!=='training'), status=make('p','zok-friendly-status','Comprovant els permisos…');
@@ -2176,11 +2168,11 @@ async function openEditor(record=null,draft=false,duplicate=false,prepareOnly=fa
          let route;
          if(shared){
            if(!sameFriendlyFixture(record,row)&&previouslyPublic)throw Error('El partit ja té incidències públiques. L’horari i els equips no es poden reassignar en aquesta pantalla.');
-           status.textContent='Comprovant permís per desar…';
-           if(detail)route=await friendlyPublisher(record);else await requireFriendlyEditor(record);
-           if(token!==openingId||!d.open)return;
          }
          if(publicRows.some(r=>r.id!==row.id&&fixtureKey(r)===fixtureKey(row)))throw Error('Aquest amistós ja és públic.');
+         status.textContent='Comprovant permís per desar…';
+         route=await friendlyPublisher(shared?record:null);
+         if(token!==openingId||!d.open)return;
          status.textContent='Publicant l’amistós a l’agenda compartida…';
          const saved=await publishFriendlyBounded(detail?{...row,detail}:row,route);
          friendlyRevision++;editorState.friendly.add(saved.id);
