@@ -101,7 +101,11 @@ if(typeof document!=='undefined')(()=>{
  let publicReady=false;
  let base=null, feed=new Map(), draft=null, editingRev=null, publicRecord=null;
  const registry='https://zonaok-trainings.carles-j-fontanillas.workers.dev/v1/tournaments';
- const selected=new URL(location.href).searchParams.get('torneig');
+ const route=new URL(location.href).searchParams;
+ const selected=route.get('torneig');
+ const inApp=route.get('app')==='1';
+ $('tournament-home').hidden=inApp;
+ if(inApp)$('tournament-back').href='torneigs.html?app=1';
  const hortaId='vi-nadal-horta-2027';
  const localTournaments=[
   {id:hortaId,name:'VI Torneig de Nadal UE Horta',dates:'2 i 3 de gener de 2027',location:'CEM Horta · Barcelona'},
@@ -116,7 +120,7 @@ if(typeof document!=='undefined')(()=>{
  const publisherToken=()=>{try{return localStorage.getItem('zonaok.training.publisher.v1')||''}catch{return ''}};
  const catList=['Iniciació','Prebenjamí','Benjamí','Aleví','Infantil','Juvenil','Júnior','MiniFem','FEM 11','FEM 13','FEM 15','FEM 17','FEM 19','1a Catalana femenina','OK Lliga','Sènior','Veterans'];
  let directories=null,agendaTeams=null;
- const publicUrl=id=>'torneigs.html?torneig='+encodeURIComponent(id);
+ const tournamentUrl=id=>'torneigs.html?torneig='+encodeURIComponent(id)+(inApp?'&app=1':'');
  const id=()=>crypto.randomUUID().slice(0,12);
  const dateLabel=x=>x?.split('-').reverse().join('/')||'Dia per confirmar';
  const order=(x,y)=>(x.date+' '+x.time).localeCompare(y.date+' '+y.time);
@@ -190,7 +194,7 @@ if(typeof document!=='undefined')(()=>{
   const remote=rows.filter(t=>t&&typeof t.name==='string'&&/^[a-z0-9][a-z0-9-]{0,59}$/i.test(t.id)&&!localIds.has(t.id));
   const pending=[];
   for(const t of [...localTournaments,...remote]){
-   const a=elt('a',null,'zok-t-directory-card');a.href=publicUrl(t.id);a.target='_blank';a.rel='noopener'; 
+   const a=elt('a',null,'zok-t-directory-card');a.href=tournamentUrl(t.id);
    const dates=elt('span',t.dates||datesById.get(t.id+'|'+t.revision)||'Data per confirmar','zok-t-directory-date');
    a.append(elt('strong',t.name),dates,elt('span',t.location||'Ubicació per confirmar','zok-t-directory-place'),elt('span','Veure partits ↗','zok-t-directory-open'));
    links.append(a);
@@ -610,7 +614,7 @@ if(typeof document!=='undefined')(()=>{
    editingRev=p.revision;
    const check=await pull(registry+'?id='+encodeURIComponent(p.id));
    if(check.schema!=='zonaok-torneigs-v1'||check.tournament?.id!==p.id||check.revision!==p.revision)throw Error('Desat al servidor. Encara no he pogut comprovar la vista pública.');
-   location.assign(publicUrl(p.id));
+   location.assign(tournamentUrl(p.id));
   }catch(err){status.textContent=err.message||'No s’ha pogut publicar el torneig.'}
   finally{button.disabled=!publicReady}
  };

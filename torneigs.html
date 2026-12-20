@@ -2,10 +2,10 @@
 <html lang="ca"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Torneigs · ZonaOK</title>
 <link rel="stylesheet" href="style.css?v=20261125-favorite-colors1">
-<link rel="stylesheet" href="torneigs.css?v=20261220-portada1">
-<script defer src="torneigs.js?v=20261220-portada1"></script>
+<link rel="stylesheet" href="torneigs.css?v=20261220-portada-app1">
+<script defer src="torneigs.js?v=20261220-portada-app1"></script>
 <main class="app zok-tournaments">
-<header class="mast"><div><div class="overline">AGENDA · HOQUEI PATINS</div><h1>Torneigs</h1></div><a class="secondary" href="./">Inici ×</a></header>
+<header class="mast"><div><div class="overline">AGENDA · HOQUEI PATINS</div><h1>Torneigs</h1></div><a class="secondary" id="tournament-home" href="./">‹ Inici</a></header>
 <p id="notice" role="status"></p>
 <section class="box zok-t-manage" id="manage" aria-labelledby="manage-title">
   <h2 id="manage-title">Els teus torneigs</h2>
@@ -17,11 +17,11 @@
 <section id="browse">
   <section id="directory" aria-labelledby="directory-title">
     <h2 id="directory-title">Torneigs públics</h2>
-    <p class="zok-t-directory-note">Tria un torneig per obrir el seu programa en una pestanya nova.</p>
+    <p class="zok-t-directory-note">Tria un torneig per veure’n el programa per categories.</p>
     <div id="public-list" class="zok-t-directory"></div>
   </section>
   <section id="tournament-detail" class="box" hidden>
-  <a class="secondary zok-t-back" href="torneigs.html">‹ Tots els torneigs</a>
+  <a class="secondary zok-t-back" id="tournament-back" href="torneigs.html">‹ Torna als torneigs</a>
   <p class="zok-t-eyebrow">PROGRAMA PÚBLIC</p>
   <h2 id="title">Torneig</h2><p id="venue"></p>
   <div class="bar"><button id="edit-public" type="button" hidden>Edita aquest torneig</button><button id="edit-archive" class="secondary" type="button" hidden>Edita una còpia</button><a id="official" hidden href="https://torneig-nadal-ueh.vercel.app/" target="_blank" rel="noopener noreferrer">Web oficial ↗</a></div>

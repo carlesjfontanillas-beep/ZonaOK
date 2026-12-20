@@ -81,4 +81,6 @@
 .zok-t-directory-date,.zok-t-directory-open {color:#ffd27a;font-weight:750}
 .zok-t-directory-place {color:#d2e7f6}
 .zok-t-directory-open {justify-self:start;margin-top:3px}
-.zok-t-back {display:inline-flex;margin-bottom:12px}
+.zok-tournaments #tournament-home[hidden] {display:none}
+.zok-t-back {display:inline-flex;align-items:center;min-height:44px;margin-bottom:12px;padding:4px 10px;border:1px solid var(--line);border-radius:10px;color:#ffd27a;text-decoration:none;font-weight:800}
+.zok-t-back:focus-visible {outline:2px solid var(--gold);outline-offset:2px}
