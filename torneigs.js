@@ -102,12 +102,17 @@ if(typeof document!=='undefined')(()=>{
  let base=null, feed=new Map(), draft=null, editingRev=null, publicRecord=null;
  const registry='https://zonaok-trainings.carles-j-fontanillas.workers.dev/v1/tournaments';
  const selected=new URL(location.href).searchParams.get('torneig');
- const archiveId='geieg-la-bola-2026',archiveDraftId='copia-'+archiveId;
- const archiveName='GEiEG · La Bola 2026';
+ const archiveList=[
+  {id:'geieg-la-bola-2026',name:'GEiEG · La Bola 2026',dates:'29 i 30 d’agost de 2026'},
+  {id:'reus-deportiu-2026',name:'25è Torneig Internacional d’Hoquei Base · Reus Deportiu',dates:'Del 3 al 6 de setembre de 2026'}
+ ];
+ const archive=archiveList.find(t=>t.id===selected);
+ const archiveDraftIds=new Set(archiveList.map(t=>'copia-'+t.id));
+ const archiveDraftId=archive?'copia-'+archive.id:null;
  let archiveRecord=null;
 
  const publisherToken=()=>{try{return localStorage.getItem('zonaok.training.publisher.v1')||''}catch{return ''}};
- const catList=['Iniciació','Prebenjamí','Benjamí','Aleví','Infantil','Juvenil','Júnior','MiniFem','FEM 11','FEM 13','FEM 15','FEM 17','FEM 19','Sènior','Veterans'];
+ const catList=['Iniciació','Prebenjamí','Benjamí','Aleví','Infantil','Juvenil','Júnior','MiniFem','FEM 11','FEM 13','FEM 15','FEM 17','FEM 19','1a Catalana femenina','OK Lliga','Sènior','Veterans'];
  let directories=null,agendaTeams=null;
  const publicUrl=id=>'torneigs.html?torneig='+encodeURIComponent(id);
  const id=()=>crypto.randomUUID().slice(0,12);
@@ -140,7 +145,7 @@ if(typeof document!=='undefined')(()=>{
     const stage=disclosure(c.id+':'+title,title,boxCount(fixtures.length,'partit','partits'),opened,'zok-t-stage'+(title==='Eliminatòries'?' zok-t-knockout':''),'h4');
     for(const f of fixtures){
      const row=elt('article',null,'zok-t-fixture'), dt=elt('div',null,'detail'), duel=elt('div',null,'zok-t-public-duel');
-     dt.append(elt('span',f.phase||'Fase per definir','phase'),elt('small',[dateLabel(f.date),f.time,f.venue].filter(Boolean).join(' · ')));
+     dt.append(elt('span',f.phase||'Fase per definir','phase'),elt('small',[dateLabel(f.date),f.time||'Hora per confirmar',f.venue].filter(Boolean).join(' · ')));
      const local=elt('div',null,'zok-t-duel-side'), visit=elt('div',null,'zok-t-duel-side');
      local.append(elt('small','Local'),elt('strong',f.home||label(f.homeRef),f.winner&&same(f.winner,f.home)?'zok-t-winner':null));
      visit.append(elt('small','Visitant'),elt('strong',f.away||label(f.awayRef),f.winner&&same(f.winner,f.away)?'zok-t-winner':null));
@@ -173,8 +178,8 @@ if(typeof document!=='undefined')(()=>{
  function showPublicLinks(rows=[]){
   const links=$('public-list');links.replaceChildren();
   if(selected){const horta=elt('a','VI Torneig de Nadal UE Horta');horta.href='torneigs.html';links.append(horta);}
-  if(selected!==archiveId){const a=elt('a',archiveName);a.href=publicUrl(archiveId);links.append(a);}
-  for(const t of rows){if(t.id===selected||t.id===archiveId)continue;const a=elt('a',t.name);a.href=publicUrl(t.id);links.append(a);}
+  const publicTournaments=[...archiveList,...rows.filter(t=>!archiveList.some(x=>x.id===t.id))];
+  for(const t of publicTournaments){if(t.id===selected)continue;const a=elt('a',t.name);a.href=publicUrl(t.id);links.append(a);}
   links.hidden=!links.childElementCount;
  }
  async function loadRegistry(){
@@ -185,7 +190,7 @@ if(typeof document!=='undefined')(()=>{
    publicReady=true;form.querySelector('button[type=submit]').disabled=false;
    if(status.textContent===unavailable)status.textContent='';
    showPublicLinks(p.rows||[]);
-  }catch{publicReady=false;form.querySelector('button[type=submit]').disabled=true;if(!$('setup').hidden){if(!status.textContent||status.textContent===unavailable)status.textContent=unavailable;}else if(selected&&selected!==archiveId&&!publicRecord){status.textContent='Ara no s’ha pogut llegir el registre públic de torneigs.';}}
+  }catch{publicReady=false;form.querySelector('button[type=submit]').disabled=true;if(!$('setup').hidden){if(!status.textContent||status.textContent===unavailable)status.textContent=unavailable;}else if(selected&&!archive&&!publicRecord){status.textContent='Ara no s’ha pogut llegir el registre públic de torneigs.';}}
  }
  const includes=(label,q)=>canon(q).split(' ').filter(Boolean).every(w=>canon(label).includes(w));
  function venueSearch(){
@@ -299,14 +304,14 @@ if(typeof document!=='undefined')(()=>{
   picker.append(l,input,options);outer.append(chips,picker,add);panel.append(outer);container.append(panel);renderChips();
  }
  async function publicView(){
-  if(selected===archiveId){
+  if(archive){
    try{
-    archiveRecord??=await pull('torneig-geieg-la-bola-2026.json');
-    if(archiveRecord.id!==archiveId||!Array.isArray(archiveRecord.categories))throw Error('Programa no vàlid');
-    $('title').textContent=archiveRecord.name;$('venue').textContent=archiveRecord.location+' · 29 i 30 d’agost de 2026';
-    $('public-rules').hidden=true;$('official').hidden=true;$('edit-public').hidden=true;$('edit-archive').hidden=false;
+    archiveRecord??=await pull('torneig-'+archive.id+'.json');
+    if(archiveRecord.id!==archive.id||!Array.isArray(archiveRecord.categories))throw Error('Programa no vàlid');
+    $('title').textContent=archiveRecord.name;$('venue').textContent=archiveRecord.location+' · '+archive.dates;
+    $('rules').textContent=archiveRecord.rules||'';$('public-rules').hidden=!archiveRecord.rules;$('official').hidden=true;$('edit-public').hidden=true;$('edit-archive').hidden=false;
     draw($('bracket'),archiveRecord.categories,new Map());
-   }catch{$('title').textContent=archiveName;$('public-rules').hidden=true;$('official').hidden=true;$('bracket').replaceChildren(elt('p','Ara no s’ha pogut carregar el programa públic.'));}
+   }catch{$('title').textContent=archive.name;$('public-rules').hidden=true;$('official').hidden=true;$('bracket').replaceChildren(elt('p','Ara no s’ha pogut carregar el programa públic.'));}
    return;
   }
   if(selected){
@@ -469,6 +474,7 @@ if(typeof document!=='undefined')(()=>{
      const pickItems=()=>{
       const values=new Map([['','Tria equip o creuament']]);
       for(const t of [...c.groups.A,...c.groups.B])values.set(t,t);
+      for(const match of c.fixtures)for(const t of [match.home,match.away])if(t&&!t.startsWith("@"))values.set(t,t);
       for(const g of ['A','B'])for(let n=1;n<=c.groups[g].length;n++){const ref='@'+g+n;values.set(ref,label(ref))}
       for(const other of c.fixtures)if(other!==f&&other.id)for(const [ref,text] of [['guany','Guanyador'],['perd','Perdedor']])values.set('@'+ref+':'+other.id,text+' · '+(other.phase||other.id)+' ('+other.id+')');
       if(f[k]&&!values.has(f[k]))values.set(f[k],label(f[k]));
@@ -496,7 +502,7 @@ if(typeof document!=='undefined')(()=>{
   const target=fixture===true?box?.querySelector('.zok-t-edit-knockout'):fixture?[...hits||[]].find(el=>el.dataset.fixtureId===fixture):hits?.[hits.length-1];
   target?.scrollIntoView({block:'start'});
  }
- function open(d,rev=null){form.querySelector('button[type=submit]').hidden=d.id===archiveDraftId;ed.replaceChildren();$('preview').replaceChildren();draft=d;form.querySelector('button[type=submit]').disabled=!publicReady;status.textContent=d.id===archiveDraftId?'Estàs editant una còpia en aquest dispositiu. Els canvis no modifiquen el programa públic.':publicReady?'':unavailable;editingRev=rev;$('browse').hidden=true;$('manage').hidden=true;$('setup').hidden=false;$('name').value=d.name||'';$('venue-edit').value=d.location||'';renderEdit();$('name').focus()}
+ function open(d,rev=null){form.querySelector('button[type=submit]').hidden=archiveDraftIds.has(d.id);ed.replaceChildren();$('preview').replaceChildren();draft=d;form.querySelector('button[type=submit]').disabled=!publicReady;status.textContent=archiveDraftIds.has(d.id)?'Estàs editant una còpia en aquest dispositiu. Els canvis no modifiquen el programa públic.':publicReady?'':unavailable;editingRev=rev;$('browse').hidden=true;$('manage').hidden=true;$('setup').hidden=false;$('name').value=d.name||'';$('venue-edit').value=d.location||'';renderEdit();$('name').focus()}
  $('new').onclick=()=>open({id:id(),name:'',location:'',categories:[]});
  $('import-draft').onclick=()=>$('draft-file').click();
  $('draft-file').onchange=async e=>{
