@@ -2,8 +2,8 @@
 <html lang="ca"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Torneigs · ZonaOK</title>
 <link rel="stylesheet" href="style.css?v=20261125-favorite-colors1">
-<link rel="stylesheet" href="torneigs.css?v=20261219-labola1">
-<script defer src="torneigs.js?v=20261220-reus1"></script>
+<link rel="stylesheet" href="torneigs.css?v=20261220-portada1">
+<script defer src="torneigs.js?v=20261220-portada1"></script>
 <main class="app zok-tournaments">
 <header class="mast"><div><div class="overline">AGENDA · HOQUEI PATINS</div><h1>Torneigs</h1></div><a class="secondary" href="./">Inici ×</a></header>
 <p id="notice" role="status"></p>
@@ -14,12 +14,20 @@
     <label id="draft-pick" hidden>Esborranys d’aquest dispositiu <select id="drafts"></select></label>
     <button id="open" type="button" hidden>Obre l’esborrany</button></div>
 </section>
-<section class="box" id="browse">
+<section id="browse">
+  <section id="directory" aria-labelledby="directory-title">
+    <h2 id="directory-title">Torneigs públics</h2>
+    <p class="zok-t-directory-note">Tria un torneig per obrir el seu programa en una pestanya nova.</p>
+    <div id="public-list" class="zok-t-directory"></div>
+  </section>
+  <section id="tournament-detail" class="box" hidden>
+  <a class="secondary zok-t-back" href="torneigs.html">‹ Tots els torneigs</a>
   <p class="zok-t-eyebrow">PROGRAMA PÚBLIC</p>
-  <nav class="bar" id="public-list" aria-label="Altres torneigs públics" hidden></nav><h2 id="title">VI Torneig de Nadal UE Horta</h2><p id="venue"></p>
-  <div class="bar"><button id="edit-public" type="button" hidden>Edita aquest torneig</button><button id="edit-archive" class="secondary" type="button" hidden>Edita una còpia</button><a id="official" href="https://torneig-nadal-ueh.vercel.app/" target="_blank" rel="noopener noreferrer">Web oficial ↗</a></div>
+  <h2 id="title">Torneig</h2><p id="venue"></p>
+  <div class="bar"><button id="edit-public" type="button" hidden>Edita aquest torneig</button><button id="edit-archive" class="secondary" type="button" hidden>Edita una còpia</button><a id="official" hidden href="https://torneig-nadal-ueh.vercel.app/" target="_blank" rel="noopener noreferrer">Web oficial ↗</a></div>
   <details id="public-rules"><summary>Normes i desempats</summary><p id="rules"></p></details>
   <div id="bracket"></div>
+  </section>
 </section>
 <section class="box" id="setup" hidden>
   <h2>Configura el torneig</h2>
@@ -29,7 +37,7 @@
     <div class="zok-t-venue"><label for="venue-edit">Seu</label><input id="venue-edit" type="search" autocomplete="off" maxlength="160" placeholder="Cerca un club, pista o municipi…" aria-controls="venue-options" aria-expanded="false"><div id="venue-options" hidden></div></div></div>
     <fieldset class="zok-t-cat-filter"><legend>Categories</legend><div class="zok-t-choices" id="category-choices"></div></fieldset>
     <div id="categories"></div>
-    <div class="bar"><button id="save-draft" type="button">Desa l’esborrany</button><button id="export-draft" type="button">Exporta l’esborrany</button><button type="submit" disabled>Publica el torneig</button><button id="close" type="button">Torna al torneig públic</button></div>
+    <div class="bar"><button id="save-draft" type="button">Desa l’esborrany</button><button id="export-draft" type="button">Exporta l’esborrany</button><button type="submit" disabled>Publica el torneig</button><button id="close" type="button">Torna enrere</button></div>
   </form>
   <section class="zok-t-preview"><h2>Vista prèvia del programa públic</h2><div id="preview"></div></section>
 </section>

@@ -102,13 +102,15 @@ if(typeof document!=='undefined')(()=>{
  let base=null, feed=new Map(), draft=null, editingRev=null, publicRecord=null;
  const registry='https://zonaok-trainings.carles-j-fontanillas.workers.dev/v1/tournaments';
  const selected=new URL(location.href).searchParams.get('torneig');
- const archiveList=[
-  {id:'geieg-la-bola-2026',name:'GEiEG · La Bola 2026',dates:'29 i 30 d’agost de 2026'},
-  {id:'reus-deportiu-2026',name:'25è Torneig Internacional d’Hoquei Base · Reus Deportiu',dates:'Del 3 al 6 de setembre de 2026'}
+ const hortaId='vi-nadal-horta-2027';
+ const localTournaments=[
+  {id:hortaId,name:'VI Torneig de Nadal UE Horta',dates:'2 i 3 de gener de 2027',location:'CEM Horta · Barcelona'},
+  {id:'geieg-la-bola-2026',name:'GEiEG · La Bola 2026',dates:'29 i 30 d’agost de 2026',location:'GEiEG · Pistes Lluís Bachs i Torho'},
+  {id:'reus-deportiu-2026',name:'25è Torneig Internacional d’Hoquei Base · Reus Deportiu',dates:'Del 3 al 6 de setembre de 2026',location:'Reus · Palau d’Esports i Pavelló Joan Rebull'}
  ];
- const archive=archiveList.find(t=>t.id===selected);
- const archiveDraftIds=new Set(archiveList.map(t=>'copia-'+t.id));
- const archiveDraftId=archive?'copia-'+archive.id:null;
+ const archive=localTournaments.find(t=>t.id===selected&&t.id!==hortaId);
+ const archiveDraftIds=new Set(localTournaments.map(t=>'copia-'+t.id));
+ const archiveDraftId=localTournaments.some(t=>t.id===selected)?'copia-'+selected:null;
  let archiveRecord=null;
 
  const publisherToken=()=>{try{return localStorage.getItem('zonaok.training.publisher.v1')||''}catch{return ''}};
@@ -175,12 +177,37 @@ if(typeof document!=='undefined')(()=>{
   if(!r.ok)throw Error('El servei no ha confirmat la publicació. El formulari continua obert.');
   return await r.json();
  }
- function showPublicLinks(rows=[]){
+ const datesById=new Map();
+ function tournamentDates(t){
+  const ds=[...new Set((t?.categories||[]).flatMap(c=>(c.fixtures||[]).map(f=>f.date)).filter(d=>/^20\d\d-\d\d-\d\d$/.test(d)))].sort();
+  if(!ds.length)return 'Data per confirmar';
+  return ds.length===1?dateLabel(ds[0]):dateLabel(ds[0])+' – '+dateLabel(ds.at(-1));
+ }
+ async function showPublicLinks(rows=[]){
+  if(selected)return;
   const links=$('public-list');links.replaceChildren();
-  if(selected){const horta=elt('a','VI Torneig de Nadal UE Horta');horta.href='torneigs.html';links.append(horta);}
-  const publicTournaments=[...archiveList,...rows.filter(t=>!archiveList.some(x=>x.id===t.id))];
-  for(const t of publicTournaments){if(t.id===selected)continue;const a=elt('a',t.name);a.href=publicUrl(t.id);links.append(a);}
-  links.hidden=!links.childElementCount;
+  const localIds=new Set(localTournaments.map(t=>t.id));
+  const remote=rows.filter(t=>t&&typeof t.name==='string'&&/^[a-z0-9][a-z0-9-]{0,59}$/i.test(t.id)&&!localIds.has(t.id));
+  const pending=[];
+  for(const t of [...localTournaments,...remote]){
+   const a=elt('a',null,'zok-t-directory-card');a.href=publicUrl(t.id);a.target='_blank';a.rel='noopener'; 
+   const dates=elt('span',t.dates||datesById.get(t.id+'|'+t.revision)||'Data per confirmar','zok-t-directory-date');
+   a.append(elt('strong',t.name),dates,elt('span',t.location||'Ubicació per confirmar','zok-t-directory-place'),elt('span','Veure partits ↗','zok-t-directory-open'));
+   links.append(a);
+   if(!t.dates&&!datesById.has(t.id+'|'+t.revision))pending.push([t,dates]);
+  }
+  async function enrich(){
+   while(pending.length){
+    const [t,node]=pending.shift();
+    try{
+     const p=await pull(registry+'?id='+encodeURIComponent(t.id));
+     if(p.tournament?.id!==t.id)continue;
+     const value=tournamentDates(p.tournament);
+     datesById.set(t.id+'|'+t.revision,value);node.textContent=value;
+    }catch{}
+   }
+  }
+  await Promise.all(Array.from({length:Math.min(4,pending.length)},enrich));
  }
  async function loadRegistry(){
   showPublicLinks();
@@ -190,7 +217,7 @@ if(typeof document!=='undefined')(()=>{
    publicReady=true;form.querySelector('button[type=submit]').disabled=false;
    if(status.textContent===unavailable)status.textContent='';
    showPublicLinks(p.rows||[]);
-  }catch{publicReady=false;form.querySelector('button[type=submit]').disabled=true;if(!$('setup').hidden){if(!status.textContent||status.textContent===unavailable)status.textContent=unavailable;}else if(selected&&!archive&&!publicRecord){status.textContent='Ara no s’ha pogut llegir el registre públic de torneigs.';}}
+  }catch{publicReady=false;form.querySelector('button[type=submit]').disabled=true;if(!$('setup').hidden){if(!status.textContent||status.textContent===unavailable)status.textContent=unavailable;}else if(selected&&selected!==hortaId&&!archive&&!publicRecord){status.textContent='Ara no s’ha pogut llegir el registre públic de torneigs.';}}
  }
  const includes=(label,q)=>canon(q).split(' ').filter(Boolean).every(w=>canon(label).includes(w));
  function venueSearch(){
@@ -304,6 +331,7 @@ if(typeof document!=='undefined')(()=>{
   picker.append(l,input,options);outer.append(chips,picker,add);panel.append(outer);container.append(panel);renderChips();
  }
  async function publicView(){
+  if(!selected)return;
   if(archive){
    try{
     archiveRecord??=await pull('torneig-'+archive.id+'.json');
@@ -314,12 +342,12 @@ if(typeof document!=='undefined')(()=>{
    }catch{$('title').textContent=archive.name;$('public-rules').hidden=true;$('official').hidden=true;$('bracket').replaceChildren(elt('p','Ara no s’ha pogut carregar el programa públic.'));}
    return;
   }
-  if(selected){
+  if(selected!==hortaId){
    try{
     const p=await pull(registry+'?id='+encodeURIComponent(selected));
     if(p.schema!=='zonaok-torneigs-v1'||p.tournament?.id!==selected||!Number.isInteger(p.revision))throw Error('Format inesperat');
     publicRecord=p;
-    $('title').textContent=p.tournament.name;$('venue').textContent=p.tournament.location;$('rules').textContent='';$('public-rules').hidden=true;
+    $('title').textContent=p.tournament.name;$('venue').textContent=p.tournament.location+' · '+tournamentDates(p.tournament);$('rules').textContent='';$('public-rules').hidden=true;
     $('official').hidden=true;draw($('bracket'),p.tournament.categories,new Map());
     if(publisherToken()){
      const mine=await post({action:'mine'}).catch(()=>null);
@@ -331,7 +359,8 @@ if(typeof document!=='undefined')(()=>{
   try{
    if(!base){
     base=await pull('torneig-horta-2027.json');
-    $('title').textContent=base.name;$('venue').textContent=base.location;$('rules').textContent=base.rules;$('public-rules').hidden=!base.rules;
+    archiveRecord=base;$('edit-archive').hidden=false;$('official').hidden=false;
+    $('title').textContent=base.name;$('venue').textContent=base.location+' · 2 i 3 de gener de 2027';$('rules').textContent=base.rules;$('public-rules').hidden=!base.rules;
     draw($('bracket'),base.categories,feed);
    }
    const [manifest,worker,resultats]=await Promise.allSettled([pull('zonaok-amistosos-publics.json'),pull('https://zonaok-trainings.carles-j-fontanillas.workers.dev/v1/friendlies'),pull('torneig-horta-2027-resultats.json')]);
@@ -543,7 +572,7 @@ if(typeof document!=='undefined')(()=>{
   catch(e){status.textContent=e.message;}
   finally{$('save-draft').disabled=false;}
  };
- $('close').onclick=()=>{$('browse').hidden=false;$('manage').hidden=false;$('setup').hidden=true;status.textContent='';showDrafts()};
+ $('close').onclick=()=>{$('browse').hidden=false;$('manage').hidden=!!selected;$('setup').hidden=true;status.textContent='';showDrafts()};
  $('edit-public').onclick=()=>{if(publicRecord)open(structuredClone(publicRecord.tournament),publicRecord.revision)};
  $('edit-archive').onclick=async()=>{
   if(!archiveRecord)return;
@@ -585,6 +614,7 @@ if(typeof document!=='undefined')(()=>{
   }catch(err){status.textContent=err.message||'No s’ha pogut publicar el torneig.'}
   finally{button.disabled=!publicReady}
  };
+ $('manage').hidden=!!selected;$('directory').hidden=!!selected;$('tournament-detail').hidden=!selected;
  if(location.hash==='#nou')$('new').onclick();
  void loadRegistry();void publicView();setInterval(()=>{if(!document.hidden){void loadRegistry();void publicView()}},60000);
 })();
