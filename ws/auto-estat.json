@@ -17,7 +17,7 @@
       "finalObservedAt": "2026-12-11T14:38:02.139843+00:00",
       "attempts": 2,
       "lastError": "Incomplete or unstable source",
-      "lastAttemptAt": "2026-12-20T06:24:10.631386+00:00"
+      "lastAttemptAt": "2026-12-20T11:12:09.093990+00:00"
     },
     "standings:352:": {
       "kind": "standings",
@@ -26,7 +26,7 @@
       "finalObservedAt": "2026-12-11T14:01:47.581002+00:00",
       "attempts": 2,
       "lastError": "Incomplete or unstable source",
-      "lastAttemptAt": "2026-12-20T06:24:27.759946+00:00"
+      "lastAttemptAt": "2026-12-20T11:12:25.899294+00:00"
     },
     "roster:339:1191": {
       "kind": "roster",
@@ -296,9 +296,9 @@
       "kind": "profile",
       "league": "339",
       "id": "1176:3591",
-      "attempts": 1,
+      "attempts": 2,
       "lastError": "Incomplete or unstable source",
-      "lastAttemptAt": "2026-12-16T07:14:04.579105+00:00",
+      "lastAttemptAt": "2026-12-20T11:12:42.950715+00:00",
       "profileReaderRevision": "stats-overlay-v1"
     },
     "profile:339:1176:3594": {
@@ -2105,16 +2105,17 @@
       "id": "1223:8164",
       "attempts": 1,
       "lastError": "Incomplete or unstable source",
-      "profileReaderRevision": "stats-overlay-v1",
-      "lastAttemptAt": "2026-12-20T06:25:39.215433+00:00"
+      "lastAttemptAt": "2026-12-20T06:25:39.215433+00:00",
+      "profileReaderRevision": "stats-overlay-v1"
     },
     "profile:352:1223:9219": {
       "kind": "profile",
       "league": "352",
       "id": "1223:9219",
-      "attempts": 0,
-      "lastError": "",
-      "profileReaderRevision": "stats-overlay-v1"
+      "attempts": 1,
+      "lastError": "Incomplete or unstable source",
+      "profileReaderRevision": "stats-overlay-v1",
+      "lastAttemptAt": "2026-12-20T11:12:59.763734+00:00"
     },
     "profile:352:1223:9475": {
       "kind": "profile",
@@ -2606,5 +2607,5 @@
     }
   },
   "initialized": true,
-  "lastBlockAt": "2026-12-20T06:25:04.363334+00:00"
+  "lastBlockAt": "2026-12-20T11:11:46.781118+00:00"
 }
