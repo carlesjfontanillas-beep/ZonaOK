@@ -1685,11 +1685,13 @@ async function openEditor(record=null,draft=false,duplicate=false){
      };actions.append(del);
    }
    status.textContent='';
-   form.append(cat.box,home.box,away.box,venue.box,clockLine,color.wrap);
-   if(!record?.tournament)form.append(visibility.box);
-   else if(localTournament)form.append(make('p','zok-friendly-note','Els canvis del torneig es desen en aquest dispositiu. El programa públic es manté.'));
-   if(duplicate)form.append(make('p','zok-friendly-note','La còpia no inclou el marcador ni els gols de l’original.'));
-    form.append(make('p','zok-friendly-note',localTournament?'El marcador és opcional.':'El marcador és opcional. En publicar, el detall individual de gols queda només en aquest dispositiu.'),scoreLine,stats.box,status,actions);
+   const fields=make('div','zok-editor-fields'),dock=make('div','zok-editor-dock');
+   fields.append(cat.box,home.box,away.box,venue.box,clockLine,color.wrap);
+   if(!record?.tournament)fields.append(visibility.box);
+   else if(localTournament)fields.append(make('p','zok-friendly-note','Els canvis del torneig es desen en aquest dispositiu. El programa públic es manté.'));
+   if(duplicate)fields.append(make('p','zok-friendly-note','La còpia no inclou el marcador ni els gols de l’original.'));
+   fields.append(make('p','zok-friendly-note',localTournament?'El marcador és opcional.':'El marcador és opcional. En publicar, el detall individual de gols queda només en aquest dispositiu.'),scoreLine,stats.box);
+   dock.append(status,actions);form.append(fields,dock);
    form.onsubmit=async(event)=>{
      event.preventDefault();
      if(save.disabled)return;
