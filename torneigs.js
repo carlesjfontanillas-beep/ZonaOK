@@ -106,7 +106,7 @@ if(typeof document!=='undefined')(()=>{
  const inApp=route.get('app')==='1';
  document.documentElement.classList.toggle('zok-t-embedded',inApp);
  if(selected){
-   const back=$('tournament-home');back.href='torneigs.html?v=20261220-torneig-edita-targeta1';
+   const back=$('tournament-home');back.href='torneigs.html?v=20261220-llapis-torneig1';
    back.setAttribute('aria-label','Torna als torneigs');back.title='Torna als torneigs';
  }
  const hortaId='vi-nadal-horta-2027';
@@ -123,7 +123,7 @@ if(typeof document!=='undefined')(()=>{
  const publisherToken=()=>{try{return localStorage.getItem('zonaok.training.publisher.v1')||''}catch{return ''}};
  const catList=['Iniciació','Prebenjamí','Benjamí','Aleví','Infantil','Juvenil','Júnior','MiniFem','FEM 11','FEM 13','FEM 15','FEM 17','FEM 19','1a Catalana femenina','OK Lliga','Sènior','Veterans'];
  let directories=null,agendaTeams=null;
- const tournamentUrl=id=>'torneigs.html?v=20261220-torneig-edita-targeta1&torneig='+encodeURIComponent(id)+(inApp?'&app=1':'');
+ const tournamentUrl=id=>'torneigs.html?v=20261220-llapis-torneig1&torneig='+encodeURIComponent(id)+(inApp?'&app=1':'');
  const id=()=>crypto.randomUUID().slice(0,12);
  const dateLabel=x=>x?.split('-').reverse().join('/')||'Dia per confirmar';
  const order=(x,y)=>(x.date+' '+x.time).localeCompare(y.date+' '+y.time);

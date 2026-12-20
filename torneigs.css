@@ -120,3 +120,5 @@ html.zok-t-embedded .zok-tournaments :is(#manage,#tournament-detail,#setup){marg
 @media(max-width:350px){
  .zok-t-match-config>label:has(>input:is([type=date],[type=time])){grid-column:1/-1}
 }
+
+.zok-t-program-actions .zok-t-edit-icon:not([hidden]){display:inline-grid;place-items:center;flex:none;width:44px;height:44px;padding:0;color:#ffca66}

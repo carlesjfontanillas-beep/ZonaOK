@@ -1848,7 +1848,7 @@ function openTournamentPanel(create=false,restore=null){
  back.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H4m7-7-7 7 7 7"/></svg>';
  back.autofocus=true;header.append(label,back);
  const frame=make('iframe');frame.title='Gestió de torneigs de ZonaOK';
- const directory=new URL('torneigs.html?v=20261220-torneig-edita-targeta1&app=1',document.baseURI);
+ const directory=new URL('torneigs.html?v=20261220-llapis-torneig1&app=1',document.baseURI);
  mountTournamentMatchEditor(shell,frame,directory);
  frame.src=directory.href+(create?'#nou':'');
  let observer=null;
