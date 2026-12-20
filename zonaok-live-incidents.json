@@ -22266,7 +22266,7 @@
       "secondPartStarted": true,
       "officialPeriod": 2,
       "periodObservedAt": "2026-12-19T20:31:28.447Z",
-      "matchStatus": "EN JOC",
+      "matchStatus": "FINAL",
       "homeScore": 4,
       "awayScore": 3,
       "teamFouls": {
@@ -22910,7 +22910,7 @@
           "eventId": "a9352229c667bb4dee3d02f391c6463ff5de4eb9ca1fa57d2aaf1a99261ed3ec"
         }
       ],
-      "livePhase": "second"
+      "finalDetectedAt": "2026-12-20T21:28:41.262Z"
     },
     "4775|146662": {
       "fixture": {
@@ -24062,6 +24062,4853 @@
         }
       ],
       "finalDetectedAt": "2026-12-19T20:47:01.539Z"
+    },
+    "4774|146421": {
+      "fixture": {
+        "leagueId": "4774",
+        "matchId": "146421",
+        "iso": "2026-12-20",
+        "time": "18:45",
+        "competition": "NACIONAL CATALANA MASCULINA",
+        "home": "CH CALDES RECAM LÀSER",
+        "away": "BARÇA",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4774&partido=146421"
+      },
+      "observedAt": "2026-12-20T21:28:41.262Z",
+      "incidents": [
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "02:24",
+          "team": "BARÇA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA BARÇA",
+          "details": [
+            "17",
+            "FALTA BARÇA"
+          ],
+          "observedAt": "2026-12-20T21:28:41.262Z",
+          "eventId": "a85877ed36e7da308e66324ee8732981319007215aceaf40b4a72d9951ccacd1"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "02:55",
+          "team": "BARÇA",
+          "player": "SALDES MARTÍNEZ, MARIO",
+          "score": "5-1",
+          "ordinal": 1,
+          "description": "GOL BARÇA",
+          "details": [
+            "5-1",
+            "GOL BARÇA",
+            "SALDES MARTÍNEZ, MARIO"
+          ],
+          "observedAt": "2026-12-20T21:28:41.262Z",
+          "eventId": "52d54c3eb3c0eec22e2064fdaa0bc58855c904d4e6cd455fbe057cdddd9927e3"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "02:55",
+          "team": "CH CALDES RECAM LÀSER",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CH CALDES RECAM LÀSER",
+          "details": [
+            "15",
+            "FALTA CH CALDES RECAM LÀSER"
+          ],
+          "observedAt": "2026-12-20T21:28:41.262Z",
+          "eventId": "67547fc52b23fac28513ccc8d3be703a70a73aba8cff66b4ced1d49de40b93e8"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "08:34",
+          "team": "CH CALDES RECAM LÀSER",
+          "player": "OLIANA CASTILLO, NÖEL",
+          "score": "5-0",
+          "ordinal": 1,
+          "description": "GOL CH CALDES RECAM LÀSER",
+          "details": [
+            "5-0",
+            "GOL CH CALDES RECAM LÀSER",
+            "OLIANA CASTILLO, NÖEL"
+          ],
+          "observedAt": "2026-12-20T21:28:41.262Z",
+          "eventId": "ca9246efd040849df9f4d93f36443300f55d3ca8ee697bd346d1c73bf41dbafe"
+        },
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "08:34",
+          "team": "BARÇA",
+          "player": "SAMA GILABERT, NICOLÁS",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARGETA BLAVA BARÇA",
+          "details": [
+            "TARGETA BLAVA BARÇA",
+            "SAMA GILABERT, NICOLÁS"
+          ],
+          "observedAt": "2026-12-20T21:28:41.262Z",
+          "cardType": "blue",
+          "eventId": "00572d7efaaa3094f8a772bbfab259ce69e8fd09e8a864923337b5e7e56108f8"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "10:01",
+          "team": "BARÇA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA BARÇA",
+          "details": [
+            "16",
+            "FALTA BARÇA"
+          ],
+          "observedAt": "2026-12-20T21:28:41.262Z",
+          "eventId": "b6fd0cbff86cca9945b6c742cd8d72340effdc199d428cc89493ba0f14063d37"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "10:39",
+          "team": "CH CALDES RECAM LÀSER",
+          "player": "LOPEZ COMERMA, ADRIA",
+          "score": "4-0",
+          "ordinal": 1,
+          "description": "GOL CH CALDES RECAM LÀSER",
+          "details": [
+            "4-0",
+            "GOL CH CALDES RECAM LÀSER",
+            "LOPEZ COMERMA, ADRIA"
+          ],
+          "observedAt": "2026-12-20T21:28:41.262Z",
+          "eventId": "e7c4be960ec3d38f412e72ae9f2f88265c264c51a7c1bf1203f7497d0a8782c6"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "10:39",
+          "team": "BARÇA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA BARÇA",
+          "details": [
+            "15",
+            "FALTA BARÇA"
+          ],
+          "observedAt": "2026-12-20T21:28:41.262Z",
+          "eventId": "e72d0faacd1cfb675e25e3d7278857000f8f438e92f384039cde1f8790fc8459"
+        },
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "12:53",
+          "team": "CH CALDES RECAM LÀSER",
+          "player": "AGUILAR BUXADE, ALBERT",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARGETA GROGA CH CALDES RECAM LÀSER",
+          "details": [
+            "TARGETA GROGA CH CALDES RECAM LÀSER",
+            "AGUILAR BUXADE, ALBERT"
+          ],
+          "observedAt": "2026-12-20T21:28:41.262Z",
+          "cardType": "yellow",
+          "eventId": "85baba1ad8a3ed4bc309fc3b74b3315187f5d8e335aa26fd7e7cace36840eebb"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "12:53",
+          "team": "BARÇA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA BARÇA",
+          "details": [
+            "14",
+            "FALTA BARÇA"
+          ],
+          "observedAt": "2026-12-20T21:28:41.262Z",
+          "eventId": "8c26909b20cdcc22bd686519fae524136ea6ff0f4dfa5ad56d131d2796996014"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "13:10",
+          "team": "BARÇA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA BARÇA",
+          "details": [
+            "13",
+            "FALTA BARÇA"
+          ],
+          "observedAt": "2026-12-20T21:28:41.262Z",
+          "eventId": "2880f8e27329ab679bef112fe78a6a9feb2ad42e4ddd421709977ac7234895dd"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "13:15",
+          "team": "CH CALDES RECAM LÀSER",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CH CALDES RECAM LÀSER",
+          "details": [
+            "14",
+            "FALTA CH CALDES RECAM LÀSER"
+          ],
+          "observedAt": "2026-12-20T21:28:41.262Z",
+          "eventId": "42632bac73da22d956a9f28bc0947940ff3e9b0ed4d784deba8e001c75990c06"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "13:58",
+          "team": "BARÇA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA BARÇA",
+          "details": [
+            "12",
+            "FALTA BARÇA"
+          ],
+          "observedAt": "2026-12-20T21:28:41.262Z",
+          "eventId": "2b39760fe714bff285cfd588bb962def70231b0c3ff1355c2512cb79383738a6"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "14:08",
+          "team": "BARÇA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA BARÇA",
+          "details": [
+            "11",
+            "FALTA BARÇA"
+          ],
+          "observedAt": "2026-12-20T21:28:41.262Z",
+          "eventId": "4b6208478330a0f353947c7e850bfa024a010241331078a51bee91e9346cfe6c"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "14:41",
+          "team": "CH CALDES RECAM LÀSER",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CH CALDES RECAM LÀSER",
+          "details": [
+            "13",
+            "FALTA CH CALDES RECAM LÀSER"
+          ],
+          "observedAt": "2026-12-20T21:28:41.262Z",
+          "eventId": "020d437cae7aea9c39cb9c61425926c2370a47b71544132f7cdf8cf73fbaa9e3"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "14:41",
+          "team": "CH CALDES RECAM LÀSER",
+          "player": "",
+          "score": "",
+          "ordinal": 2,
+          "description": "FALTA CH CALDES RECAM LÀSER",
+          "details": [
+            "12",
+            "FALTA CH CALDES RECAM LÀSER"
+          ],
+          "observedAt": "2026-12-20T21:28:41.262Z",
+          "eventId": "8548fadd20a4681b046519fc9a20844d45d7189c3a960415a0163f20e7a9ae44"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "15:17",
+          "team": "CH CALDES RECAM LÀSER",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CH CALDES RECAM LÀSER",
+          "details": [
+            "11",
+            "FALTA CH CALDES RECAM LÀSER"
+          ],
+          "observedAt": "2026-12-20T21:28:41.262Z",
+          "eventId": "4bc20056bc20bcbfee0192a8f53bb4ca04c30059f9e96317c2caa01adfd29566"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "15:17",
+          "team": "CH CALDES RECAM LÀSER",
+          "player": "",
+          "score": "",
+          "ordinal": 2,
+          "description": "FALTA CH CALDES RECAM LÀSER",
+          "details": [
+            "10",
+            "FALTA CH CALDES RECAM LÀSER"
+          ],
+          "observedAt": "2026-12-20T21:28:41.262Z",
+          "eventId": "e7ebe1eb617774b7b4760d8c3570c30faba1b97239799ad0c88c29eccce673aa"
+        },
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "15:37",
+          "team": "CH CALDES RECAM LÀSER",
+          "player": "OLIANA CASTILLO, NÖEL",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARGETA GROGA CH CALDES RECAM LÀSER",
+          "details": [
+            "TARGETA GROGA CH CALDES RECAM LÀSER",
+            "OLIANA CASTILLO, NÖEL"
+          ],
+          "observedAt": "2026-12-20T21:28:41.262Z",
+          "cardType": "yellow",
+          "eventId": "dd1908bda97b3c23e837b0d6dde1510bab2c906793e310464ff9afab7acdda6a"
+        },
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "18:32",
+          "team": "BARÇA",
+          "player": "SAMA GILABERT, NICOLÁS",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARGETA BLAVA BARÇA",
+          "details": [
+            "TARGETA BLAVA BARÇA",
+            "SAMA GILABERT, NICOLÁS"
+          ],
+          "observedAt": "2026-12-20T21:28:41.262Z",
+          "cardType": "blue",
+          "eventId": "3f79ed115ca207e3fcc3d61b501740ff10f6b070714ba9c6716e1befb230ee72"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "21:10",
+          "team": "CH CALDES RECAM LÀSER",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CH CALDES RECAM LÀSER",
+          "details": [
+            "9",
+            "FALTA CH CALDES RECAM LÀSER"
+          ],
+          "observedAt": "2026-12-20T21:28:41.262Z",
+          "eventId": "22eb13e9df0389a11e42cacd176038d6be4c1b0a11a97021124ad004268e77f3"
+        },
+        {
+          "event": "timeout",
+          "period": "P2",
+          "matchClock": "21:29",
+          "team": "CH CALDES RECAM LÀSER",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TEMPS MORT CH CALDES RECAM LÀSER",
+          "details": [
+            "TEMPS MORT CH CALDES RECAM LÀSER"
+          ],
+          "observedAt": "2026-12-20T21:28:41.262Z",
+          "eventId": "774f0918646624b89ad9fa23229be9f181b54e537856a235c3123ddaa9b312c7"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "21:29",
+          "team": "CH CALDES RECAM LÀSER",
+          "player": "AGUILAR BUXADE, ALBERT",
+          "score": "3-0",
+          "ordinal": 1,
+          "description": "GOL CH CALDES RECAM LÀSER",
+          "details": [
+            "3-0",
+            "GOL CH CALDES RECAM LÀSER",
+            "AGUILAR BUXADE, ALBERT"
+          ],
+          "observedAt": "2026-12-20T21:28:41.262Z",
+          "eventId": "14d002d7bd417d5c259933779d40f0481642ce6d331bd53ee6ed485e0f1a6bf9"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "21:29",
+          "team": "BARÇA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA BARÇA",
+          "details": [
+            "10",
+            "FALTA BARÇA"
+          ],
+          "observedAt": "2026-12-20T21:28:41.262Z",
+          "eventId": "3b6ce4889b967edcf3e6c389388d202303528855fedf28ae2e8d0cc7e08cf8c3"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "21:58",
+          "team": "CH CALDES RECAM LÀSER",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CH CALDES RECAM LÀSER",
+          "details": [
+            "8",
+            "FALTA CH CALDES RECAM LÀSER"
+          ],
+          "observedAt": "2026-12-20T21:28:41.262Z",
+          "eventId": "7c977e4ff01de152a0aa48a90b603de7c56a1601f51753cbb99e792010d60876"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "22:34",
+          "team": "CH CALDES RECAM LÀSER",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CH CALDES RECAM LÀSER",
+          "details": [
+            "7",
+            "FALTA CH CALDES RECAM LÀSER"
+          ],
+          "observedAt": "2026-12-20T21:28:41.262Z",
+          "eventId": "768af26a8f561ade1113353a7b6643211956816350622b53d232151900b73968"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "23:09",
+          "team": "CH CALDES RECAM LÀSER",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CH CALDES RECAM LÀSER",
+          "details": [
+            "6",
+            "FALTA CH CALDES RECAM LÀSER"
+          ],
+          "observedAt": "2026-12-20T21:28:41.262Z",
+          "eventId": "3edc150744329f972117fc11f2298c7851f156beac3a289db44b34eb91444d0e"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "00:15",
+          "team": "BARÇA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA BARÇA",
+          "details": [
+            "9",
+            "FALTA BARÇA"
+          ],
+          "observedAt": "2026-12-20T21:28:41.262Z",
+          "eventId": "07f6ce0dbe78e2e45bd070f907200a1ac7e90e63f220d174e3ee4264413bf7e8"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "02:30",
+          "team": "BARÇA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TEMPS MORT BARÇA",
+          "details": [
+            "TEMPS MORT BARÇA"
+          ],
+          "observedAt": "2026-12-20T21:28:41.262Z",
+          "eventId": "0a5484b62ddc9ac7a5e795a8ebf7d21707b645a474c9c5bf8161bab14661025c"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "02:30",
+          "team": "CH CALDES RECAM LÀSER",
+          "player": "OLIANA CASTILLO, NÖEL",
+          "score": "2-0",
+          "ordinal": 1,
+          "description": "GOL CH CALDES RECAM LÀSER",
+          "details": [
+            "2-0",
+            "GOL CH CALDES RECAM LÀSER",
+            "OLIANA CASTILLO, NÖEL"
+          ],
+          "observedAt": "2026-12-20T21:28:41.262Z",
+          "eventId": "323171872882a0b28b1038e094dea1b29453b81f5236a6abe3ae5340ba95f06c"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "04:11",
+          "team": "BARÇA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA BARÇA",
+          "details": [
+            "8",
+            "FALTA BARÇA"
+          ],
+          "observedAt": "2026-12-20T21:28:41.262Z",
+          "eventId": "dd6d68ef8d72269e47fe01ff3676a6cc6a9b834cdadf147b8858eb243d568ea4"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "04:11",
+          "team": "BARÇA",
+          "player": "",
+          "score": "",
+          "ordinal": 2,
+          "description": "FALTA BARÇA",
+          "details": [
+            "7",
+            "FALTA BARÇA"
+          ],
+          "observedAt": "2026-12-20T21:28:41.262Z",
+          "eventId": "13cd3b2e3a7b08c35200d4d660d257d8bc1a2d47f585610452c547df337b6280"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "06:45",
+          "team": "CH CALDES RECAM LÀSER",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TEMPS MORT CH CALDES RECAM LÀSER",
+          "details": [
+            "TEMPS MORT CH CALDES RECAM LÀSER"
+          ],
+          "observedAt": "2026-12-20T21:28:41.262Z",
+          "eventId": "fb03edb129e9b6fa65e445dcb0f535e4d8821aad96616fe7ea5bc40bfda4b626"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "06:45",
+          "team": "CH CALDES RECAM LÀSER",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CH CALDES RECAM LÀSER",
+          "details": [
+            "5",
+            "FALTA CH CALDES RECAM LÀSER"
+          ],
+          "observedAt": "2026-12-20T21:28:41.262Z",
+          "eventId": "17cdb3b60c96f755874a49615c648b1d2539d681dfb56d9acf85d03dd89e7cfd"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "10:15",
+          "team": "BARÇA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA BARÇA",
+          "details": [
+            "6",
+            "FALTA BARÇA"
+          ],
+          "observedAt": "2026-12-20T21:28:41.262Z",
+          "eventId": "23df1fa41cf1a25884272f82a3aaace3c08065b8bb2fb8b4bd82a436d79f4ac7"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "11:19",
+          "team": "CH CALDES RECAM LÀSER",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CH CALDES RECAM LÀSER",
+          "details": [
+            "4",
+            "FALTA CH CALDES RECAM LÀSER"
+          ],
+          "observedAt": "2026-12-20T21:28:41.262Z",
+          "eventId": "b59e3c7edb30c5e33dbd192cceff9e44c30845d13bf45a470143bf52ec8f8130"
+        },
+        {
+          "event": "card",
+          "period": "P1",
+          "matchClock": "11:29",
+          "team": "BARÇA",
+          "player": "ORUS CABANILLAS, MARC",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARGETA GROGA BARÇA",
+          "details": [
+            "TARGETA GROGA BARÇA",
+            "ORUS CABANILLAS, MARC"
+          ],
+          "observedAt": "2026-12-20T21:28:41.262Z",
+          "cardType": "yellow",
+          "eventId": "49cd0a08c7ef4459fb21af4a18d4aa45056802b781150dcf32264180a9e07f15"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "11:29",
+          "team": "BARÇA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA BARÇA",
+          "details": [
+            "5",
+            "FALTA BARÇA"
+          ],
+          "observedAt": "2026-12-20T21:28:41.262Z",
+          "eventId": "b77c2a0a35e018188f42e8dcfeeb1366e8ac83c35e24fcc6eb9efdf8f4892c73"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "13:41",
+          "team": "BARÇA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA BARÇA",
+          "details": [
+            "4",
+            "FALTA BARÇA"
+          ],
+          "observedAt": "2026-12-20T21:28:41.262Z",
+          "eventId": "0b619cd99cc349e4e9951b1f47791945233136272ecec42fd9fbfd659f6eb900"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "14:30",
+          "team": "BARÇA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA BARÇA",
+          "details": [
+            "3",
+            "FALTA BARÇA"
+          ],
+          "observedAt": "2026-12-20T21:28:41.262Z",
+          "eventId": "55169c30dec0d987c02fdcc112123619e5ec75f8179d6a81e57f7454f8ba9f7d"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "14:35",
+          "team": "CH CALDES RECAM LÀSER",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CH CALDES RECAM LÀSER",
+          "details": [
+            "3",
+            "FALTA CH CALDES RECAM LÀSER"
+          ],
+          "observedAt": "2026-12-20T21:28:41.262Z",
+          "eventId": "61ef09467c540f818fa8c85f4f7fccf4b76e41587e09d8f1f071e93681976777"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "15:47",
+          "team": "BARÇA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TEMPS MORT BARÇA",
+          "details": [
+            "TEMPS MORT BARÇA"
+          ],
+          "observedAt": "2026-12-20T21:28:41.262Z",
+          "eventId": "ca98904f2e67e8c9148d74858108dca121e2f65f6a77d678081c21874470b517"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "19:26",
+          "team": "BARÇA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA BARÇA",
+          "details": [
+            "2",
+            "FALTA BARÇA"
+          ],
+          "observedAt": "2026-12-20T21:28:41.262Z",
+          "eventId": "1569c18a63f3fb67ce120fb6407ede5b88f3d07d2a7d19da29995acdf4a721a0"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "20:22",
+          "team": "BARÇA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA BARÇA",
+          "details": [
+            "1",
+            "FALTA BARÇA"
+          ],
+          "observedAt": "2026-12-20T21:28:41.262Z",
+          "eventId": "3e69fb4c80106de10171044188a95890fbccca7b7438675d05f3f4e01357035f"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "20:33",
+          "team": "CH CALDES RECAM LÀSER",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CH CALDES RECAM LÀSER",
+          "details": [
+            "2",
+            "FALTA CH CALDES RECAM LÀSER"
+          ],
+          "observedAt": "2026-12-20T21:28:41.262Z",
+          "eventId": "6b19cba667076b2964e6649c9eadbbce7212f00d99a7fd79a0fa68334650c1bc"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "22:16",
+          "team": "CH CALDES RECAM LÀSER",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CH CALDES RECAM LÀSER",
+          "details": [
+            "1",
+            "FALTA CH CALDES RECAM LÀSER"
+          ],
+          "observedAt": "2026-12-20T21:28:41.262Z",
+          "eventId": "9115dabc2a00185f5beddb5844ddb9afe2b9f758f29f858a0bb3debec3788038"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "22:29",
+          "team": "CH CALDES RECAM LÀSER",
+          "player": "ANGLARILL BENAVENT, ERIC",
+          "score": "1-0",
+          "ordinal": 1,
+          "description": "GOL CH CALDES RECAM LÀSER",
+          "details": [
+            "1-0",
+            "GOL CH CALDES RECAM LÀSER",
+            "ANGLARILL BENAVENT, ERIC"
+          ],
+          "observedAt": "2026-12-20T21:28:41.262Z",
+          "eventId": "6229151989f405a7ba8927df9874fcb120fcace61b7bc5cdfcd15305720a29f8"
+        }
+      ],
+      "matchStatus": "FINAL",
+      "homeScore": 5,
+      "awayScore": 1,
+      "teamFouls": {
+        "home": 15,
+        "away": 17
+      },
+      "teamFoulsObservedAt": "2026-12-20T21:28:41.262Z",
+      "officialPeriod": "P2",
+      "periodObservedAt": "2026-12-20T21:28:41.262Z",
+      "startConfirmed": true,
+      "halfTimeConfirmed": true,
+      "secondPartStarted": true,
+      "finalDetectedAt": "2026-12-20T21:28:41.262Z"
+    },
+    "4774|146423": {
+      "fixture": {
+        "leagueId": "4774",
+        "matchId": "146423",
+        "iso": "2026-12-20",
+        "time": "18:30",
+        "competition": "NACIONAL CATALANA MASCULINA",
+        "home": "JOIERIA MONER SANT RAMON",
+        "away": "HOQUEI CLUB RIPOLL",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4774&partido=146423"
+      },
+      "observedAt": "2026-12-20T21:28:32.374Z",
+      "incidents": [
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "00:00",
+          "team": "HOQUEI CLUB RIPOLL",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA HOQUEI CLUB RIPOLL",
+          "details": [
+            "12",
+            "FALTA HOQUEI CLUB RIPOLL"
+          ],
+          "observedAt": "2026-12-20T21:28:32.374Z",
+          "eventId": "a49292d3b9a909292825954077cfe95bf9aa494a86d7d51fa6ff65b6d771b003"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "00:40",
+          "team": "JOIERIA MONER SANT RAMON",
+          "player": "HILL PLANAS, JOAN",
+          "score": "6-4",
+          "ordinal": 1,
+          "description": "GOL JOIERIA MONER SANT RAMON",
+          "details": [
+            "6-4",
+            "GOL JOIERIA MONER SANT RAMON",
+            "HILL PLANAS, JOAN"
+          ],
+          "observedAt": "2026-12-20T21:28:32.374Z",
+          "eventId": "9327c399e617b6cb9a02930fe38db0167435a3400a0c754f6ccfb3cf763f46e2"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "01:17",
+          "team": "JOIERIA MONER SANT RAMON",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA JOIERIA MONER SANT RAMON",
+          "details": [
+            "11",
+            "FALTA JOIERIA MONER SANT RAMON"
+          ],
+          "observedAt": "2026-12-20T21:28:32.374Z",
+          "eventId": "1a2ccd73042811806ac56490abf6b95863b385e588846fd68d087a8a06f0cb82"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "01:24",
+          "team": "HOQUEI CLUB RIPOLL",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA HOQUEI CLUB RIPOLL",
+          "details": [
+            "13",
+            "FALTA HOQUEI CLUB RIPOLL"
+          ],
+          "observedAt": "2026-12-20T21:28:32.374Z",
+          "eventId": "a19e5ec6d66122cab0be647a63221dbf55ab2b14e5dae616c25b6aa86390aefb"
+        },
+        {
+          "event": "timeout",
+          "period": "P2",
+          "matchClock": "01:52",
+          "team": "JOIERIA MONER SANT RAMON",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TEMPS MORT JOIERIA MONER SANT RAMON",
+          "details": [
+            "TEMPS MORT JOIERIA MONER SANT RAMON"
+          ],
+          "observedAt": "2026-12-20T21:28:32.374Z",
+          "eventId": "b68cc390cac5b715ca78cfadefde474c03c83e7f5336a4d30c79c5e2ef251e51"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "02:31",
+          "team": "HOQUEI CLUB RIPOLL",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA HOQUEI CLUB RIPOLL",
+          "details": [
+            "11",
+            "FALTA HOQUEI CLUB RIPOLL"
+          ],
+          "observedAt": "2026-12-20T21:28:32.374Z",
+          "eventId": "410692588ab15283b0ec61abea8fbecfa346c258a5c82e95ea3faf9f162bd35b"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "02:45",
+          "team": "JOIERIA MONER SANT RAMON",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA JOIERIA MONER SANT RAMON",
+          "details": [
+            "10",
+            "FALTA JOIERIA MONER SANT RAMON"
+          ],
+          "observedAt": "2026-12-20T21:28:32.374Z",
+          "eventId": "5a5117cb4ffef7bed4005f73cd0f80097fd1b33bdbb2afce3345fd41ee4fe15b"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "02:45",
+          "team": "HOQUEI CLUB RIPOLL",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA HOQUEI CLUB RIPOLL",
+          "details": [
+            "10",
+            "FALTA HOQUEI CLUB RIPOLL"
+          ],
+          "observedAt": "2026-12-20T21:28:32.374Z",
+          "eventId": "78879bba8620d139b42370d5ba117871e6a10c5df425262a041a4d399b52f26e"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "03:26",
+          "team": "HOQUEI CLUB RIPOLL",
+          "player": "FONT SERRA, ROGER",
+          "score": "5-4",
+          "ordinal": 1,
+          "description": "GOL HOQUEI CLUB RIPOLL",
+          "details": [
+            "5-4",
+            "GOL HOQUEI CLUB RIPOLL",
+            "FONT SERRA, ROGER"
+          ],
+          "observedAt": "2026-12-20T21:28:32.374Z",
+          "eventId": "45f3ab9a495af2f08c1aed50cdef6e7c8dec1d09b41fccae76784e6262203685"
+        },
+        {
+          "event": "directFoul",
+          "period": "P2",
+          "matchClock": "03:26",
+          "team": "HOQUEI CLUB RIPOLL",
+          "player": "FONT SERRA, ROGER",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA DIRECTA HOQUEI CLUB RIPOLL",
+          "details": [
+            "FALTA DIRECTA HOQUEI CLUB RIPOLL",
+            "FONT SERRA, ROGER",
+            "GOL"
+          ],
+          "observedAt": "2026-12-20T21:28:32.374Z",
+          "eventId": "c29dfaf423603e0253cb8f0902924d3f7b15d96c31bf56c0647f3790b6badb66"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "04:07",
+          "team": "JOIERIA MONER SANT RAMON",
+          "player": "HILL PLANAS, JOAN",
+          "score": "5-3",
+          "ordinal": 1,
+          "description": "GOL JOIERIA MONER SANT RAMON",
+          "details": [
+            "5-3",
+            "GOL JOIERIA MONER SANT RAMON",
+            "HILL PLANAS, JOAN"
+          ],
+          "observedAt": "2026-12-20T21:28:32.374Z",
+          "eventId": "a477ddc108e0e3f365701529e6576033f2e08f915d4ae7cc4dcc7d8e6e55045b"
+        },
+        {
+          "event": "directFoul",
+          "period": "P2",
+          "matchClock": "04:07",
+          "team": "JOIERIA MONER SANT RAMON",
+          "player": "HILL PLANAS, JOAN",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA DIRECTA JOIERIA MONER SANT RAMON",
+          "details": [
+            "FALTA DIRECTA JOIERIA MONER SANT RAMON",
+            "HILL PLANAS, JOAN",
+            "GOL"
+          ],
+          "observedAt": "2026-12-20T21:28:32.374Z",
+          "eventId": "c4932739d8d9fa48cf084458f30ade56917f6034fea03f04095182774f4dd62e"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "05:46",
+          "team": "HOQUEI CLUB RIPOLL",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA HOQUEI CLUB RIPOLL",
+          "details": [
+            "9",
+            "FALTA HOQUEI CLUB RIPOLL"
+          ],
+          "observedAt": "2026-12-20T21:28:32.374Z",
+          "eventId": "2d8e447994d0d154b58cd30d137093101ec83c43f00ec6e6f88f80219968934e"
+        },
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "06:34",
+          "team": "JOIERIA MONER SANT RAMON",
+          "player": "TORRES CALLEJA, PAU",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARGETA BLAVA JOIERIA MONER SANT RAMON",
+          "details": [
+            "TARGETA BLAVA JOIERIA MONER SANT RAMON",
+            "TORRES CALLEJA, PAU"
+          ],
+          "observedAt": "2026-12-20T21:28:32.374Z",
+          "cardType": "blue",
+          "eventId": "1618d07023443366df226a61e0ff0b75e7127aac1d12f62ca6c2e33a22163c27"
+        },
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "11:36",
+          "team": "HOQUEI CLUB RIPOLL",
+          "player": "GENERO RIBE, NIL",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARGETA GROGA HOQUEI CLUB RIPOLL",
+          "details": [
+            "TARGETA GROGA HOQUEI CLUB RIPOLL",
+            "GENERO RIBE, NIL"
+          ],
+          "observedAt": "2026-12-20T21:28:32.374Z",
+          "cardType": "yellow",
+          "eventId": "2df9eea1c7660c3ac1539dc8077277c6085a36e50499d13d6d43357edfc514e0"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "11:36",
+          "team": "HOQUEI CLUB RIPOLL",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA HOQUEI CLUB RIPOLL",
+          "details": [
+            "8",
+            "FALTA HOQUEI CLUB RIPOLL"
+          ],
+          "observedAt": "2026-12-20T21:28:32.374Z",
+          "eventId": "d36782fdad4ea2b222bcf3ff86bcfcc979d4e8c47283cdac39df329cbf1b4eec"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "13:42",
+          "team": "JOIERIA MONER SANT RAMON",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA JOIERIA MONER SANT RAMON",
+          "details": [
+            "9",
+            "FALTA JOIERIA MONER SANT RAMON"
+          ],
+          "observedAt": "2026-12-20T21:28:32.374Z",
+          "eventId": "d204b8b3a246bfdff7deccab4fae5570cd1e29d098554d8c2b44bc4cba0f45b4"
+        },
+        {
+          "event": "timeout",
+          "period": "P2",
+          "matchClock": "13:50",
+          "team": "JOIERIA MONER SANT RAMON",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TEMPS MORT JOIERIA MONER SANT RAMON",
+          "details": [
+            "TEMPS MORT JOIERIA MONER SANT RAMON"
+          ],
+          "observedAt": "2026-12-20T21:28:32.374Z",
+          "eventId": "33f22a8f7c80644e0679eb43bbd07d45131f6d719c335abed0d18e79438728be"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "15:16",
+          "team": "JOIERIA MONER SANT RAMON",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA JOIERIA MONER SANT RAMON",
+          "details": [
+            "8",
+            "FALTA JOIERIA MONER SANT RAMON"
+          ],
+          "observedAt": "2026-12-20T21:28:32.374Z",
+          "eventId": "18b75ef5ccbcc5197d6504ed7827b39d015908c0f5d2f98fb474b084ee8e558f"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "16:31",
+          "team": "JOIERIA MONER SANT RAMON",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA JOIERIA MONER SANT RAMON",
+          "details": [
+            "7",
+            "FALTA JOIERIA MONER SANT RAMON"
+          ],
+          "observedAt": "2026-12-20T21:28:32.374Z",
+          "eventId": "793b0716688769b00dced1548e64d893ff57e88448656df465763f8da8ea3f02"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "17:43",
+          "team": "JOIERIA MONER SANT RAMON",
+          "player": "GÜELL SABATE, ARNAU",
+          "score": "4-3",
+          "ordinal": 1,
+          "description": "GOL JOIERIA MONER SANT RAMON",
+          "details": [
+            "4-3",
+            "GOL JOIERIA MONER SANT RAMON",
+            "GÜELL SABATE, ARNAU"
+          ],
+          "observedAt": "2026-12-20T21:28:32.374Z",
+          "eventId": "8530a70808d9d7c43ebcacaf1e9c04ce448fc639a418cd982229ee1b08fb2c52"
+        },
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "17:58",
+          "team": "HOQUEI CLUB RIPOLL",
+          "player": "MONJE POUS, ENRIC",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARGETA BLAVA HOQUEI CLUB RIPOLL",
+          "details": [
+            "TARGETA BLAVA HOQUEI CLUB RIPOLL",
+            "MONJE POUS, ENRIC"
+          ],
+          "observedAt": "2026-12-20T21:28:32.374Z",
+          "cardType": "blue",
+          "eventId": "5073cb65c2fa2456429f90630fed0dfe5763fa9a0eb382f12881eafa85d9039b"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "19:58",
+          "team": "HOQUEI CLUB RIPOLL",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA HOQUEI CLUB RIPOLL",
+          "details": [
+            "7",
+            "FALTA HOQUEI CLUB RIPOLL"
+          ],
+          "observedAt": "2026-12-20T21:28:32.374Z",
+          "eventId": "fbb8e7f56aa08e70b7687bcf20ac96c9f5e1b1186f4bdd1a78f610c519fe2c88"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "20:11",
+          "team": "HOQUEI CLUB RIPOLL",
+          "player": "JUTGLAR LA ROSA, BIEL",
+          "score": "3-3",
+          "ordinal": 1,
+          "description": "GOL HOQUEI CLUB RIPOLL",
+          "details": [
+            "3-3",
+            "GOL HOQUEI CLUB RIPOLL",
+            "JUTGLAR LA ROSA, BIEL"
+          ],
+          "observedAt": "2026-12-20T21:28:32.374Z",
+          "eventId": "f5a659985110cace2f7b66bcfea96c886eadf0acb4460fd04cb25233fcdd2566"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "20:39",
+          "team": "JOIERIA MONER SANT RAMON",
+          "player": "HILL PLANAS, JOAN",
+          "score": "3-2",
+          "ordinal": 1,
+          "description": "GOL JOIERIA MONER SANT RAMON",
+          "details": [
+            "3-2",
+            "GOL JOIERIA MONER SANT RAMON",
+            "HILL PLANAS, JOAN"
+          ],
+          "observedAt": "2026-12-20T21:28:32.374Z",
+          "eventId": "d8c4d15ab21955b15e6a75e404ccd8197894c00a22e5859701ba7dd750d24a35"
+        },
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "22:34",
+          "team": "HOQUEI CLUB RIPOLL",
+          "player": "GENERO RIBE, NIL",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARGETA BLAVA HOQUEI CLUB RIPOLL",
+          "details": [
+            "TARGETA BLAVA HOQUEI CLUB RIPOLL",
+            "GENERO RIBE, NIL"
+          ],
+          "observedAt": "2026-12-20T21:28:32.374Z",
+          "cardType": "blue",
+          "eventId": "56ab8164c6f28a76342a7cb578a09bedef9fefa2c16099fcf470f3c4b01ad0b1"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "00:43",
+          "team": "HOQUEI CLUB RIPOLL",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA HOQUEI CLUB RIPOLL",
+          "details": [
+            "6",
+            "FALTA HOQUEI CLUB RIPOLL"
+          ],
+          "observedAt": "2026-12-20T21:28:32.374Z",
+          "eventId": "6f782968874fda1e22339364146acba17b6342d217aeb6758a971354e3fef972"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "01:00",
+          "team": "JOIERIA MONER SANT RAMON",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA JOIERIA MONER SANT RAMON",
+          "details": [
+            "6",
+            "FALTA JOIERIA MONER SANT RAMON"
+          ],
+          "observedAt": "2026-12-20T21:28:32.374Z",
+          "eventId": "bf18ac468fb122d482bc539856e6eeed270b304a19cb0cfed71b9043c7aae581"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "04:18",
+          "team": "JOIERIA MONER SANT RAMON",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TEMPS MORT JOIERIA MONER SANT RAMON",
+          "details": [
+            "TEMPS MORT JOIERIA MONER SANT RAMON"
+          ],
+          "observedAt": "2026-12-20T21:28:32.374Z",
+          "eventId": "906d10a7a776230a6619e2d25314040dbc72f20590a87454baff795b7f3fbd73"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "05:02",
+          "team": "HOQUEI CLUB RIPOLL",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA HOQUEI CLUB RIPOLL",
+          "details": [
+            "5",
+            "FALTA HOQUEI CLUB RIPOLL"
+          ],
+          "observedAt": "2026-12-20T21:28:32.374Z",
+          "eventId": "373547f1f215bc498da4f3c69424a2dd2c783e00a9835fa1e9474d6828cb57e6"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "05:39",
+          "team": "HOQUEI CLUB RIPOLL",
+          "player": "JUTGLAR LA ROSA, BIEL",
+          "score": "2-2",
+          "ordinal": 1,
+          "description": "GOL HOQUEI CLUB RIPOLL",
+          "details": [
+            "2-2",
+            "GOL HOQUEI CLUB RIPOLL",
+            "JUTGLAR LA ROSA, BIEL"
+          ],
+          "observedAt": "2026-12-20T21:28:32.374Z",
+          "eventId": "9c6a81182ecf6306d8e8e09ada36681e89d516caeb3368d19d300ab2559bee08"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "09:18",
+          "team": "JOIERIA MONER SANT RAMON",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA JOIERIA MONER SANT RAMON",
+          "details": [
+            "5",
+            "FALTA JOIERIA MONER SANT RAMON"
+          ],
+          "observedAt": "2026-12-20T21:28:32.374Z",
+          "eventId": "b1a7bf8a174ff66214143fd71560c091980cc73ace607a55796f1a8ce0ec071f"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "09:53",
+          "team": "HOQUEI CLUB RIPOLL",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA HOQUEI CLUB RIPOLL",
+          "details": [
+            "4",
+            "FALTA HOQUEI CLUB RIPOLL"
+          ],
+          "observedAt": "2026-12-20T21:28:32.374Z",
+          "eventId": "143ee81ae9f46259a6ecb341e1b717d7387730bcc3a1773210596ed0d5a4d520"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "10:52",
+          "team": "HOQUEI CLUB RIPOLL",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA HOQUEI CLUB RIPOLL",
+          "details": [
+            "3",
+            "FALTA HOQUEI CLUB RIPOLL"
+          ],
+          "observedAt": "2026-12-20T21:28:32.374Z",
+          "eventId": "eeb9bd24eb1a2ef35cd48a5e812e4f7974ac6b50a70524c2bf90fc7246baa67a"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "12:36",
+          "team": "JOIERIA MONER SANT RAMON",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA JOIERIA MONER SANT RAMON",
+          "details": [
+            "4",
+            "FALTA JOIERIA MONER SANT RAMON"
+          ],
+          "observedAt": "2026-12-20T21:28:32.374Z",
+          "eventId": "39edc1f477da30a188c04a95ed29294e163339a04c179a65fc5e5a44ca900f36"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "12:49",
+          "team": "HOQUEI CLUB RIPOLL",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TEMPS MORT HOQUEI CLUB RIPOLL",
+          "details": [
+            "TEMPS MORT HOQUEI CLUB RIPOLL"
+          ],
+          "observedAt": "2026-12-20T21:28:32.374Z",
+          "eventId": "16bec400bc9679b58b47e6b5ad1032bcb5165cd8edaeb91c87d76155c11c1538"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "12:49",
+          "team": "JOIERIA MONER SANT RAMON",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TEMPS MORT JOIERIA MONER SANT RAMON",
+          "details": [
+            "TEMPS MORT JOIERIA MONER SANT RAMON"
+          ],
+          "observedAt": "2026-12-20T21:28:32.374Z",
+          "eventId": "a68cafec961af35c258e463111bd3516e3f4cb432c1d12d9d964ef53efe27a1c"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "12:49",
+          "team": "HOQUEI CLUB RIPOLL",
+          "player": "FONT SÁNCHEZ, ARNAU",
+          "score": "2-1",
+          "ordinal": 1,
+          "description": "GOL HOQUEI CLUB RIPOLL",
+          "details": [
+            "2-1",
+            "GOL HOQUEI CLUB RIPOLL",
+            "FONT SÁNCHEZ, ARNAU"
+          ],
+          "observedAt": "2026-12-20T21:28:32.374Z",
+          "eventId": "04a79a875ab4b04a92f9737dd7d2d53f98a861f78c88616d8060750a6306ff72"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "13:54",
+          "team": "HOQUEI CLUB RIPOLL",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA HOQUEI CLUB RIPOLL",
+          "details": [
+            "2",
+            "FALTA HOQUEI CLUB RIPOLL"
+          ],
+          "observedAt": "2026-12-20T21:28:32.374Z",
+          "eventId": "dd1dbcf8b8156173a6f796558eeed4b8a9f2335195fe15ce13fca8a2c5eeef78"
+        },
+        {
+          "event": "card",
+          "period": "P1",
+          "matchClock": "14:46",
+          "team": "HOQUEI CLUB RIPOLL",
+          "player": "E1 CARMONA PIELLA, FRANCESC",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARGETA GROGA HOQUEI CLUB RIPOLL",
+          "details": [
+            "TARGETA GROGA HOQUEI CLUB RIPOLL",
+            "E1 CARMONA PIELLA, FRANCESC"
+          ],
+          "observedAt": "2026-12-20T21:28:32.374Z",
+          "cardType": "yellow",
+          "eventId": "f7d7140f88a094ff568f8a79d0797447b895a642d9fc110bee7277f8a7097a95"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "14:46",
+          "team": "JOIERIA MONER SANT RAMON",
+          "player": "HILL PLANAS, JOAN",
+          "score": "2-0",
+          "ordinal": 1,
+          "description": "GOL JOIERIA MONER SANT RAMON",
+          "details": [
+            "2-0",
+            "GOL JOIERIA MONER SANT RAMON",
+            "HILL PLANAS, JOAN"
+          ],
+          "observedAt": "2026-12-20T21:28:32.374Z",
+          "eventId": "0ed79c58216616283d2987ccad4cdf3f117bf880dc30977c949f2cab93561532"
+        },
+        {
+          "event": "card",
+          "period": "P1",
+          "matchClock": "14:46",
+          "team": "HOQUEI CLUB RIPOLL",
+          "player": "MASOLIVER BERENGUER, ALBERT",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARGETA GROGA HOQUEI CLUB RIPOLL",
+          "details": [
+            "TARGETA GROGA HOQUEI CLUB RIPOLL",
+            "MASOLIVER BERENGUER, ALBERT"
+          ],
+          "observedAt": "2026-12-20T21:28:32.374Z",
+          "cardType": "yellow",
+          "eventId": "04e465297400bcd4faea306b3186e56f39a85bb048f310144d6e6adf1dbf17e5"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "16:38",
+          "team": "JOIERIA MONER SANT RAMON",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA JOIERIA MONER SANT RAMON",
+          "details": [
+            "3",
+            "FALTA JOIERIA MONER SANT RAMON"
+          ],
+          "observedAt": "2026-12-20T21:28:32.374Z",
+          "eventId": "2ddce43c55dc48f6699fe21fee5572325e2a0e3375da2351e72b99eebbfdbfe2"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "17:06",
+          "team": "JOIERIA MONER SANT RAMON",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA JOIERIA MONER SANT RAMON",
+          "details": [
+            "2",
+            "FALTA JOIERIA MONER SANT RAMON"
+          ],
+          "observedAt": "2026-12-20T21:28:32.374Z",
+          "eventId": "29989f128e6c6c0def422198b9abdff413f27fc34014a6e09267ac1636c0f520"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "18:08",
+          "team": "HOQUEI CLUB RIPOLL",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA HOQUEI CLUB RIPOLL",
+          "details": [
+            "1",
+            "FALTA HOQUEI CLUB RIPOLL"
+          ],
+          "observedAt": "2026-12-20T21:28:32.374Z",
+          "eventId": "ba19f762fcf66612288ba7ec5be4f5f50ba72572017a04c2169f35e669f682c2"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "20:23",
+          "team": "JOIERIA MONER SANT RAMON",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA JOIERIA MONER SANT RAMON",
+          "details": [
+            "1",
+            "FALTA JOIERIA MONER SANT RAMON"
+          ],
+          "observedAt": "2026-12-20T21:28:32.374Z",
+          "eventId": "e7be1949af66ede8cf948e676daa1eb36b9b1b24ea4f27caea77c41e68fb8009"
+        },
+        {
+          "event": "card",
+          "period": "P1",
+          "matchClock": "22:40",
+          "team": "HOQUEI CLUB RIPOLL",
+          "player": "GENERO RIBE, NIL",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARGETA BLAVA HOQUEI CLUB RIPOLL",
+          "details": [
+            "TARGETA BLAVA HOQUEI CLUB RIPOLL",
+            "GENERO RIBE, NIL"
+          ],
+          "observedAt": "2026-12-20T21:28:32.374Z",
+          "cardType": "blue",
+          "eventId": "724025ea4378235e96e5bfc8dcd82a93631a13a1acc3873db81d08ee1f385664"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "24:13",
+          "team": "JOIERIA MONER SANT RAMON",
+          "player": "GÜELL SABATE, ARNAU",
+          "score": "1-0",
+          "ordinal": 1,
+          "description": "GOL JOIERIA MONER SANT RAMON",
+          "details": [
+            "1-0",
+            "GOL JOIERIA MONER SANT RAMON",
+            "GÜELL SABATE, ARNAU"
+          ],
+          "observedAt": "2026-12-20T21:28:32.374Z",
+          "eventId": "540ef483dfbf20edabe16140c4613e2dc226e198802522e75017ba75a03233eb"
+        }
+      ],
+      "matchStatus": "FINAL",
+      "homeScore": 6,
+      "awayScore": 4,
+      "teamFouls": {
+        "home": 11,
+        "away": 13
+      },
+      "teamFoulsObservedAt": "2026-12-20T21:28:32.374Z",
+      "officialPeriod": "P2",
+      "periodObservedAt": "2026-12-20T21:28:32.374Z",
+      "startConfirmed": true,
+      "halfTimeConfirmed": true,
+      "secondPartStarted": true,
+      "finalDetectedAt": "2026-12-20T21:28:32.374Z"
+    },
+    "4774|146424": {
+      "fixture": {
+        "leagueId": "4774",
+        "matchId": "146424",
+        "iso": "2026-12-20",
+        "time": "12:45",
+        "competition": "NACIONAL CATALANA MASCULINA",
+        "home": "CLUB PATÍ VOLTREGÀ - MASIES",
+        "away": "UEH BARBERÀ",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4774&partido=146424"
+      },
+      "observedAt": "2026-12-20T21:27:58.625Z",
+      "incidents": [
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "01:45",
+          "team": "CLUB PATÍ VOLTREGÀ - MASIES",
+          "player": "JURADO LIRA, MARC",
+          "score": "4-4",
+          "ordinal": 1,
+          "description": "GOL CLUB PATÍ VOLTREGÀ - MASIES",
+          "details": [
+            "4-4",
+            "GOL CLUB PATÍ VOLTREGÀ - MASIES",
+            "JURADO LIRA, MARC"
+          ],
+          "observedAt": "2026-12-20T21:27:58.625Z",
+          "eventId": "6f3ab070e745481e81bf5feaf2b8007b7307ce56f85c8dd9d1bb088629758683"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "02:08",
+          "team": "UEH BARBERÀ",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA UEH BARBERÀ",
+          "details": [
+            "8",
+            "FALTA UEH BARBERÀ"
+          ],
+          "observedAt": "2026-12-20T21:27:58.625Z",
+          "eventId": "67ed913cb14b42764028b68962d9fb7c57797dbcc379f284b777c519f942ba06"
+        },
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "03:34",
+          "team": "UEH BARBERÀ",
+          "player": "LOPEZ GARCIA, IGNASI",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARGETA BLAVA UEH BARBERÀ",
+          "details": [
+            "TARGETA BLAVA UEH BARBERÀ",
+            "LOPEZ GARCIA, IGNASI"
+          ],
+          "observedAt": "2026-12-20T21:27:58.625Z",
+          "cardType": "blue",
+          "eventId": "f9641fcf17ce544d0f0395941d5fb8e95102dffde6196f19e3465850c737e0be"
+        },
+        {
+          "event": "timeout",
+          "period": "P2",
+          "matchClock": "04:30",
+          "team": "CLUB PATÍ VOLTREGÀ - MASIES",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TEMPS MORT CLUB PATÍ VOLTREGÀ - MASIES",
+          "details": [
+            "TEMPS MORT CLUB PATÍ VOLTREGÀ - MASIES"
+          ],
+          "observedAt": "2026-12-20T21:27:58.625Z",
+          "eventId": "7837e2889acc83092c900124e5e4654286a85089968ba4b33ba56c16b5b29da4"
+        },
+        {
+          "event": "penalty",
+          "period": "P2",
+          "matchClock": "04:30",
+          "team": "CLUB PATÍ VOLTREGÀ - MASIES",
+          "player": "ANGLADA DALMAU, POL",
+          "score": "",
+          "ordinal": 1,
+          "description": "PENAL A FAVOR DE CLUB PATÍ VOLTREGÀ - MASIES",
+          "details": [
+            "PENAL A FAVOR DE CLUB PATÍ VOLTREGÀ - MASIES",
+            "ANGLADA DALMAU, POL",
+            "NO GOL"
+          ],
+          "observedAt": "2026-12-20T21:27:58.625Z",
+          "eventId": "718c8ec5bfbcb975a2de772c00c087615cc2d4304eb15563ac2460268dab20b3"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "05:31",
+          "team": "UEH BARBERÀ",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA UEH BARBERÀ",
+          "details": [
+            "7",
+            "FALTA UEH BARBERÀ"
+          ],
+          "observedAt": "2026-12-20T21:27:58.625Z",
+          "eventId": "00f189d4bf5e02d51bb676fe1926ef86fc9096f3f3728f0021172dc7a912bf2f"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "06:12",
+          "team": "CLUB PATÍ VOLTREGÀ - MASIES",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB PATÍ VOLTREGÀ - MASIES",
+          "details": [
+            "13",
+            "FALTA CLUB PATÍ VOLTREGÀ - MASIES"
+          ],
+          "observedAt": "2026-12-20T21:27:58.625Z",
+          "eventId": "06978eb2ec8e12b4d2f13a0a132dffb6d9d630eb226f008113f66e85eac46401"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "06:24",
+          "team": "CLUB PATÍ VOLTREGÀ - MASIES",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB PATÍ VOLTREGÀ - MASIES",
+          "details": [
+            "12",
+            "FALTA CLUB PATÍ VOLTREGÀ - MASIES"
+          ],
+          "observedAt": "2026-12-20T21:27:58.625Z",
+          "eventId": "f7fc8ee704f912d9a957ca75ebe4548bb4163597d70f4ee45d027914104b8e6e"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "08:29",
+          "team": "CLUB PATÍ VOLTREGÀ - MASIES",
+          "player": "SERRA BARBA, LLUC",
+          "score": "3-4",
+          "ordinal": 1,
+          "description": "GOL CLUB PATÍ VOLTREGÀ - MASIES",
+          "details": [
+            "3-4",
+            "GOL CLUB PATÍ VOLTREGÀ - MASIES",
+            "SERRA BARBA, LLUC"
+          ],
+          "observedAt": "2026-12-20T21:27:58.625Z",
+          "eventId": "2aa5b4a1be19a7c31fac3defc97488c50dee46f3b0fd374a5f7f01174203f0a5"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "08:51",
+          "team": "UEH BARBERÀ",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA UEH BARBERÀ",
+          "details": [
+            "6",
+            "FALTA UEH BARBERÀ"
+          ],
+          "observedAt": "2026-12-20T21:27:58.625Z",
+          "eventId": "a4374de20a051a57848351171b2ee44c61c99338f92d3a3cdd2867f6974e2603"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "08:56",
+          "team": "CLUB PATÍ VOLTREGÀ - MASIES",
+          "player": "JURADO LIRA, MARC",
+          "score": "2-4",
+          "ordinal": 1,
+          "description": "GOL CLUB PATÍ VOLTREGÀ - MASIES",
+          "details": [
+            "2-4",
+            "GOL CLUB PATÍ VOLTREGÀ - MASIES",
+            "JURADO LIRA, MARC"
+          ],
+          "observedAt": "2026-12-20T21:27:58.625Z",
+          "eventId": "861472b32acbb00c694c6629d66f843852955edd911328b8162a80a06698a444"
+        },
+        {
+          "event": "timeout",
+          "period": "P2",
+          "matchClock": "09:33",
+          "team": "UEH BARBERÀ",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TEMPS MORT UEH BARBERÀ",
+          "details": [
+            "TEMPS MORT UEH BARBERÀ"
+          ],
+          "observedAt": "2026-12-20T21:27:58.625Z",
+          "eventId": "99b1aff7750b65f7b2eeb6d3f36774a781b203d1b15aabce74d00ede53e170ce"
+        },
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "09:33",
+          "team": "UEH BARBERÀ",
+          "player": "LORA GRANADOS, GERARD",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARGETA GROGA UEH BARBERÀ",
+          "details": [
+            "TARGETA GROGA UEH BARBERÀ",
+            "LORA GRANADOS, GERARD"
+          ],
+          "observedAt": "2026-12-20T21:27:58.625Z",
+          "cardType": "yellow",
+          "eventId": "c902509412d7eb51075a528fc6a735989b6720800e070fd5595c625aec964c68"
+        },
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "09:33",
+          "team": "UEH BARBERÀ",
+          "player": "GANGONELLS FREIXA, ARNAU",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARGETA GROGA UEH BARBERÀ",
+          "details": [
+            "TARGETA GROGA UEH BARBERÀ",
+            "GANGONELLS FREIXA, ARNAU"
+          ],
+          "observedAt": "2026-12-20T21:27:58.625Z",
+          "cardType": "yellow",
+          "eventId": "87a3ea1d72062d9c80d60cff97b97fafd871266a0518731f9eb6b92baf171687"
+        },
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "10:01",
+          "team": "UEH BARBERÀ",
+          "player": "AMORES CANO, ROGER",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARGETA BLAVA UEH BARBERÀ",
+          "details": [
+            "TARGETA BLAVA UEH BARBERÀ",
+            "AMORES CANO, ROGER"
+          ],
+          "observedAt": "2026-12-20T21:27:58.625Z",
+          "cardType": "blue",
+          "eventId": "d0c05595f2b428f7ca28a17099aef5a09753a69562b7db5b4a7351d75cd20b53"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "10:13",
+          "team": "CLUB PATÍ VOLTREGÀ - MASIES",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB PATÍ VOLTREGÀ - MASIES",
+          "details": [
+            "11",
+            "FALTA CLUB PATÍ VOLTREGÀ - MASIES"
+          ],
+          "observedAt": "2026-12-20T21:27:58.625Z",
+          "eventId": "e81673845473f6ed525f595e47df6c419b2c5a034e739e3e8ec3b9b3b33d224d"
+        },
+        {
+          "event": "directFoul",
+          "period": "P2",
+          "matchClock": "10:13",
+          "team": "UEH BARBERÀ",
+          "player": "AMORES CANO, ROGER",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA DIRECTA UEH BARBERÀ",
+          "details": [
+            "FALTA DIRECTA UEH BARBERÀ",
+            "AMORES CANO, ROGER",
+            "NO GOL"
+          ],
+          "observedAt": "2026-12-20T21:27:58.625Z",
+          "eventId": "1ca219b8c562e3dc5f1f6d278ec969fd7bc65b476c4566887a8e2bd5de15c256"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "10:13",
+          "team": "CLUB PATÍ VOLTREGÀ - MASIES",
+          "player": "",
+          "score": "",
+          "ordinal": 2,
+          "description": "FALTA CLUB PATÍ VOLTREGÀ - MASIES",
+          "details": [
+            "10",
+            "FALTA CLUB PATÍ VOLTREGÀ - MASIES"
+          ],
+          "observedAt": "2026-12-20T21:27:58.625Z",
+          "eventId": "c42fce6ee834a827bccef7e2ca1a94d4a08e458686934f1a878d9692d9ffb091"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "10:43",
+          "team": "CLUB PATÍ VOLTREGÀ - MASIES",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB PATÍ VOLTREGÀ - MASIES",
+          "details": [
+            "9",
+            "FALTA CLUB PATÍ VOLTREGÀ - MASIES"
+          ],
+          "observedAt": "2026-12-20T21:27:58.625Z",
+          "eventId": "bb7331cd4564ca9261f063232d2d9f15ecd7d5751d715bf67f257a8496c3fa63"
+        },
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "11:08",
+          "team": "CLUB PATÍ VOLTREGÀ - MASIES",
+          "player": "E1 RODRIGUEZ DALMAU, DANIEL",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARGETA GROGA CLUB PATÍ VOLTREGÀ - MASIES",
+          "details": [
+            "TARGETA GROGA CLUB PATÍ VOLTREGÀ - MASIES",
+            "E1 RODRIGUEZ DALMAU, DANIEL"
+          ],
+          "observedAt": "2026-12-20T21:27:58.625Z",
+          "cardType": "yellow",
+          "eventId": "4b3925e43cc5996e8727938514c7f700b575ab59ffc757ddac25a29b0181064a"
+        },
+        {
+          "event": "timeout",
+          "period": "P2",
+          "matchClock": "11:08",
+          "team": "CLUB PATÍ VOLTREGÀ - MASIES",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TEMPS MORT CLUB PATÍ VOLTREGÀ - MASIES",
+          "details": [
+            "TEMPS MORT CLUB PATÍ VOLTREGÀ - MASIES"
+          ],
+          "observedAt": "2026-12-20T21:27:58.625Z",
+          "eventId": "2cbb0dcdc99c0d0cacf703ac3ba81769f6f1179f1dbf9672d1abe1cc9e0bd53a"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "11:46",
+          "team": "UEH BARBERÀ",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA UEH BARBERÀ",
+          "details": [
+            "5",
+            "FALTA UEH BARBERÀ"
+          ],
+          "observedAt": "2026-12-20T21:27:58.625Z",
+          "eventId": "9dcf7f2cf253efd2e277fc0c092a9d279042262fd9d8e7311081deae44522b40"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "14:12",
+          "team": "UEH BARBERÀ",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA UEH BARBERÀ",
+          "details": [
+            "4",
+            "FALTA UEH BARBERÀ"
+          ],
+          "observedAt": "2026-12-20T21:27:58.625Z",
+          "eventId": "4dd037ff3a714a3965a65098f4388674dd3d01209dd401538ead0262394ee526"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "14:27",
+          "team": "UEH BARBERÀ",
+          "player": "BIEDMA PLANAS, HUGO",
+          "score": "1-4",
+          "ordinal": 1,
+          "description": "GOL UEH BARBERÀ",
+          "details": [
+            "1-4",
+            "GOL UEH BARBERÀ",
+            "BIEDMA PLANAS, HUGO"
+          ],
+          "observedAt": "2026-12-20T21:27:58.625Z",
+          "eventId": "2cea55e514096c7730e640eff3167d3a9dd4bfe08ceb481e1051b758f61b9e56"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "19:08",
+          "team": "CLUB PATÍ VOLTREGÀ - MASIES",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB PATÍ VOLTREGÀ - MASIES",
+          "details": [
+            "8",
+            "FALTA CLUB PATÍ VOLTREGÀ - MASIES"
+          ],
+          "observedAt": "2026-12-20T21:27:58.625Z",
+          "eventId": "2f6d2c640ca5ee80d20b25f7be92d67e21fbbdee5db302706f2bc697b61f955f"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "19:17",
+          "team": "CLUB PATÍ VOLTREGÀ - MASIES",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB PATÍ VOLTREGÀ - MASIES",
+          "details": [
+            "7",
+            "FALTA CLUB PATÍ VOLTREGÀ - MASIES"
+          ],
+          "observedAt": "2026-12-20T21:27:58.625Z",
+          "eventId": "7e794e6ebb5e004e3b7450c0df14752a810b4ea07b1f1842ae4686612dfc6404"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "19:24",
+          "team": "CLUB PATÍ VOLTREGÀ - MASIES",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB PATÍ VOLTREGÀ - MASIES",
+          "details": [
+            "6",
+            "FALTA CLUB PATÍ VOLTREGÀ - MASIES"
+          ],
+          "observedAt": "2026-12-20T21:27:58.625Z",
+          "eventId": "4733bc2786d7bfde2be29379d2676a05333381abdc8a3da86f7e269c176a9c21"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "19:40",
+          "team": "UEH BARBERÀ",
+          "player": "GANGONELLS FREIXA, ARNAU",
+          "score": "1-3",
+          "ordinal": 1,
+          "description": "GOL UEH BARBERÀ",
+          "details": [
+            "1-3",
+            "GOL UEH BARBERÀ",
+            "GANGONELLS FREIXA, ARNAU"
+          ],
+          "observedAt": "2026-12-20T21:27:58.625Z",
+          "eventId": "20aa72fddb890929194488227694ea79110936777b197fb79a56cceff76e9c1c"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "19:45",
+          "team": "UEH BARBERÀ",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA UEH BARBERÀ",
+          "details": [
+            "3",
+            "FALTA UEH BARBERÀ"
+          ],
+          "observedAt": "2026-12-20T21:27:58.625Z",
+          "eventId": "b1e61b95a48e502ac0f94bd6b0bec2e81e5d3129344cccc1f2c4e491211a16f2"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "01:37",
+          "team": "CLUB PATÍ VOLTREGÀ - MASIES",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TEMPS MORT CLUB PATÍ VOLTREGÀ - MASIES",
+          "details": [
+            "TEMPS MORT CLUB PATÍ VOLTREGÀ - MASIES"
+          ],
+          "observedAt": "2026-12-20T21:27:58.625Z",
+          "eventId": "76ab6e8e7e8d8850c27947d5e89033e11e9fa9e9e9d9adb28c0ff990f5995332"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "01:37",
+          "team": "UEH BARBERÀ",
+          "player": "LOPEZ GARCIA, IGNASI",
+          "score": "1-2",
+          "ordinal": 1,
+          "description": "GOL UEH BARBERÀ",
+          "details": [
+            "1-2",
+            "GOL UEH BARBERÀ",
+            "LOPEZ GARCIA, IGNASI"
+          ],
+          "observedAt": "2026-12-20T21:27:58.625Z",
+          "eventId": "bb7e6d1114cb84499ccfe56d004d67aca9710b73dccb3bf97934b146b0e643f9"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "02:06",
+          "team": "CLUB PATÍ VOLTREGÀ - MASIES",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB PATÍ VOLTREGÀ - MASIES",
+          "details": [
+            "5",
+            "FALTA CLUB PATÍ VOLTREGÀ - MASIES"
+          ],
+          "observedAt": "2026-12-20T21:27:58.625Z",
+          "eventId": "edf7e782c687cd891c5ac1c2adccde964c3a346f63880abde3cd25f24d3e99e7"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "02:16",
+          "team": "CLUB PATÍ VOLTREGÀ - MASIES",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB PATÍ VOLTREGÀ - MASIES",
+          "details": [
+            "4",
+            "FALTA CLUB PATÍ VOLTREGÀ - MASIES"
+          ],
+          "observedAt": "2026-12-20T21:27:58.625Z",
+          "eventId": "a61dc3ebc52522576bea57fbc0c6f633896078d962181226e31f6e5a5726459d"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "07:13",
+          "team": "UEH BARBERÀ",
+          "player": "AMORES CANO, ROGER",
+          "score": "1-1",
+          "ordinal": 1,
+          "description": "GOL UEH BARBERÀ",
+          "details": [
+            "1-1",
+            "GOL UEH BARBERÀ",
+            "AMORES CANO, ROGER"
+          ],
+          "observedAt": "2026-12-20T21:27:58.625Z",
+          "eventId": "7bcfae6e8e364419c89a7a7b897e2085125c417995490fdfb347551eb7df751a"
+        },
+        {
+          "event": "card",
+          "period": "P1",
+          "matchClock": "08:42",
+          "team": "UEH BARBERÀ",
+          "player": "BIEDMA PLANAS, HUGO",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARGETA BLAVA UEH BARBERÀ",
+          "details": [
+            "TARGETA BLAVA UEH BARBERÀ",
+            "BIEDMA PLANAS, HUGO"
+          ],
+          "observedAt": "2026-12-20T21:27:58.625Z",
+          "cardType": "blue",
+          "eventId": "b2ddd0ecfc4628f93ebb940fcd2c4f5e255a4d93371dcde2db656cc988cb4a74"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "14:39",
+          "team": "UEH BARBERÀ",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA UEH BARBERÀ",
+          "details": [
+            "2",
+            "FALTA UEH BARBERÀ"
+          ],
+          "observedAt": "2026-12-20T21:27:58.625Z",
+          "eventId": "0f3dfa2ab43d2ae3b60b81fd4461d8b81558031034f37a805bed5002b0229572"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "15:30",
+          "team": "CLUB PATÍ VOLTREGÀ - MASIES",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TEMPS MORT CLUB PATÍ VOLTREGÀ - MASIES",
+          "details": [
+            "TEMPS MORT CLUB PATÍ VOLTREGÀ - MASIES"
+          ],
+          "observedAt": "2026-12-20T21:27:58.625Z",
+          "eventId": "1f814e72c72c193a2f6cdb9ebff773fd36dcd4b6cece89b100678e5cc51be17e"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "15:30",
+          "team": "UEH BARBERÀ",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA UEH BARBERÀ",
+          "details": [
+            "1",
+            "FALTA UEH BARBERÀ"
+          ],
+          "observedAt": "2026-12-20T21:27:58.625Z",
+          "eventId": "0b26867159e14c4c5b6350c1b8d0fc9c854ecaf0ea0d2ebd0e3f94d35114cae5"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "16:17",
+          "team": "CLUB PATÍ VOLTREGÀ - MASIES",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB PATÍ VOLTREGÀ - MASIES",
+          "details": [
+            "3",
+            "FALTA CLUB PATÍ VOLTREGÀ - MASIES"
+          ],
+          "observedAt": "2026-12-20T21:27:58.625Z",
+          "eventId": "59aa38567a6aeb349ae1a8e847f10567aa97a67ff56f7051f34d6a43f79b66ee"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "18:12",
+          "team": "CLUB PATÍ VOLTREGÀ - MASIES",
+          "player": "RECUERO SOLÀ, ARNAU",
+          "score": "1-0",
+          "ordinal": 1,
+          "description": "GOL CLUB PATÍ VOLTREGÀ - MASIES",
+          "details": [
+            "1-0",
+            "GOL CLUB PATÍ VOLTREGÀ - MASIES",
+            "RECUERO SOLÀ, ARNAU"
+          ],
+          "observedAt": "2026-12-20T21:27:58.625Z",
+          "eventId": "a7ce125361fd38def77486effe41c9e77edbd9e6c1642fab63f29d61b6a1953b"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "19:47",
+          "team": "CLUB PATÍ VOLTREGÀ - MASIES",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB PATÍ VOLTREGÀ - MASIES",
+          "details": [
+            "2",
+            "FALTA CLUB PATÍ VOLTREGÀ - MASIES"
+          ],
+          "observedAt": "2026-12-20T21:27:58.625Z",
+          "eventId": "bacb1b7357f653d0152400de13dd722892ea385f3a629532fe17112ffaf5749e"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "22:01",
+          "team": "CLUB PATÍ VOLTREGÀ - MASIES",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB PATÍ VOLTREGÀ - MASIES",
+          "details": [
+            "1",
+            "FALTA CLUB PATÍ VOLTREGÀ - MASIES"
+          ],
+          "observedAt": "2026-12-20T21:27:58.625Z",
+          "eventId": "eb8e840bf8e7e60a2fc9a4b2004b290a62cf83f09f2d1056db32f5a99c4b7803"
+        }
+      ],
+      "matchStatus": "FINAL",
+      "homeScore": 4,
+      "awayScore": 4,
+      "teamFouls": {
+        "home": 13,
+        "away": 8
+      },
+      "teamFoulsObservedAt": "2026-12-20T21:27:58.625Z",
+      "officialPeriod": "P2",
+      "periodObservedAt": "2026-12-20T21:27:58.625Z",
+      "startConfirmed": true,
+      "halfTimeConfirmed": true,
+      "secondPartStarted": true,
+      "finalDetectedAt": "2026-12-20T21:27:58.625Z"
+    },
+    "4774|146428": {
+      "fixture": {
+        "leagueId": "4774",
+        "matchId": "146428",
+        "iso": "2026-12-20",
+        "time": "18:45",
+        "competition": "NACIONAL CATALANA MASCULINA",
+        "home": "IGUALADA HC",
+        "away": "HOQUEI CLUB CASTELLAR",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4774&partido=146428"
+      },
+      "observedAt": "2026-12-20T21:28:05.189Z",
+      "incidents": [
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "00:28",
+          "team": "IGUALADA HC",
+          "player": "CAROL TOMAS, ORIOL",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA IGUALADA HC",
+          "details": [
+            "13",
+            "FALTA IGUALADA HC",
+            "CAROL TOMAS, ORIOL"
+          ],
+          "observedAt": "2026-12-20T21:28:05.189Z",
+          "eventId": "66bb2705b7c14eb448956f290d003289aeb26ce64a4d30df4a5124beb09da59a"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "00:53",
+          "team": "IGUALADA HC",
+          "player": "FARRÉ ZABALIA, MARC",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA IGUALADA HC",
+          "details": [
+            "12",
+            "FALTA IGUALADA HC",
+            "FARRÉ ZABALIA, MARC"
+          ],
+          "observedAt": "2026-12-20T21:28:05.189Z",
+          "eventId": "a53ef115225183a1a6e34bab581ab8c5b4501e1ff385bcc99b9942eedc6fb4da"
+        },
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "02:51",
+          "team": "IGUALADA HC",
+          "player": "CAROL TOMAS, ORIOL",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARGETA GROGA IGUALADA HC",
+          "details": [
+            "TARGETA GROGA IGUALADA HC",
+            "CAROL TOMAS, ORIOL"
+          ],
+          "observedAt": "2026-12-20T21:28:05.189Z",
+          "cardType": "yellow",
+          "eventId": "240057fd8a0e4e1bf2fe27aa96c883a00ed3ec43af74e62b4522093d5418e985"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "02:51",
+          "team": "IGUALADA HC",
+          "player": "CAROL TOMAS, ORIOL",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA IGUALADA HC",
+          "details": [
+            "11",
+            "FALTA IGUALADA HC",
+            "CAROL TOMAS, ORIOL"
+          ],
+          "observedAt": "2026-12-20T21:28:05.189Z",
+          "eventId": "1505025276b45aad365f74525ffb4089260f6f2592d4d99fbe6d690c24ced2e1"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "03:40",
+          "team": "HOQUEI CLUB CASTELLAR",
+          "player": "CURTIELLAS PEREA, PAU",
+          "score": "1-3",
+          "ordinal": 1,
+          "description": "GOL HOQUEI CLUB CASTELLAR",
+          "details": [
+            "1-3",
+            "GOL HOQUEI CLUB CASTELLAR",
+            "CURTIELLAS PEREA, PAU"
+          ],
+          "observedAt": "2026-12-20T21:28:05.189Z",
+          "eventId": "4879d13b327876d4bf8156eaf06841d8819a8239e25169ae53b6233daf6d4047"
+        },
+        {
+          "event": "timeout",
+          "period": "P2",
+          "matchClock": "03:45",
+          "team": "HOQUEI CLUB CASTELLAR",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TEMPS MORT HOQUEI CLUB CASTELLAR",
+          "details": [
+            "TEMPS MORT HOQUEI CLUB CASTELLAR"
+          ],
+          "observedAt": "2026-12-20T21:28:05.189Z",
+          "eventId": "b5c1c5036c2f0e12b12421035cefc2ef3be3c86798356f89e7a3dfd58c9b8c99"
+        },
+        {
+          "event": "directFoul",
+          "period": "P2",
+          "matchClock": "04:17",
+          "team": "HOQUEI CLUB CASTELLAR",
+          "player": "CURTIELLAS PEREA, PAU",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA DIRECTA HOQUEI CLUB CASTELLAR",
+          "details": [
+            "FALTA DIRECTA HOQUEI CLUB CASTELLAR",
+            "CURTIELLAS PEREA, PAU",
+            "NO GOL"
+          ],
+          "observedAt": "2026-12-20T21:28:05.189Z",
+          "eventId": "ec49e6565a04993b3c4d269f0089f116883d9cd1bc46fe24d971e908989119cb"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "04:17",
+          "team": "IGUALADA HC",
+          "player": "LUQUE VÁZQUEZ, ALEJANDRO",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA IGUALADA HC",
+          "details": [
+            "10",
+            "FALTA IGUALADA HC",
+            "LUQUE VÁZQUEZ, ALEJANDRO"
+          ],
+          "observedAt": "2026-12-20T21:28:05.189Z",
+          "eventId": "9b4fa325ffa8fb5771e14880bd00906a28cf0917b02938bbd6908e72692b4f9a"
+        },
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "06:38",
+          "team": "HOQUEI CLUB CASTELLAR",
+          "player": "GARCIA TORRES, FERRAN",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARGETA BLAVA HOQUEI CLUB CASTELLAR",
+          "details": [
+            "TARGETA BLAVA HOQUEI CLUB CASTELLAR",
+            "GARCIA TORRES, FERRAN"
+          ],
+          "observedAt": "2026-12-20T21:28:05.189Z",
+          "cardType": "blue",
+          "eventId": "5f953a849e286c085f91bbe6b7b35c52456d7b61398610d4fd4ae599e3c7ffce"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "09:42",
+          "team": "IGUALADA HC",
+          "player": "COSTA RIERA, JOEL",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA IGUALADA HC",
+          "details": [
+            "9",
+            "FALTA IGUALADA HC",
+            "COSTA RIERA, JOEL"
+          ],
+          "observedAt": "2026-12-20T21:28:05.189Z",
+          "eventId": "482e070d35111fba9df006754ba2fdbeee0e6d4dd11d389a40a221f7b71340a3"
+        },
+        {
+          "event": "directFoul",
+          "period": "P2",
+          "matchClock": "14:45",
+          "team": "IGUALADA HC",
+          "player": "BAUTISTA GUTIEVA, MIGUEL ANGEL",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA DIRECTA IGUALADA HC",
+          "details": [
+            "FALTA DIRECTA IGUALADA HC",
+            "BAUTISTA GUTIEVA, MIGUEL ANGEL",
+            "NO GOL"
+          ],
+          "observedAt": "2026-12-20T21:28:05.189Z",
+          "eventId": "f8bebb2713168337b22800912cd15c494374671778d62b914450925281f2a4ce"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "14:45",
+          "team": "HOQUEI CLUB CASTELLAR",
+          "player": "HOMET PARCERISA, JAUME",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA HOQUEI CLUB CASTELLAR",
+          "details": [
+            "10",
+            "FALTA HOQUEI CLUB CASTELLAR",
+            "HOMET PARCERISA, JAUME"
+          ],
+          "observedAt": "2026-12-20T21:28:05.189Z",
+          "eventId": "a72881c41fbe804dfc6e880fc74d3145e0f51b8a67f2961ebd5aaf7a41db67af"
+        },
+        {
+          "event": "timeout",
+          "period": "P2",
+          "matchClock": "16:25",
+          "team": "IGUALADA HC",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TEMPS MORT IGUALADA HC",
+          "details": [
+            "TEMPS MORT IGUALADA HC"
+          ],
+          "observedAt": "2026-12-20T21:28:05.189Z",
+          "eventId": "658968e95ff5c921b082dd76e1f243f51062bbcaece27fd223e0f33272c07db9"
+        },
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "17:01",
+          "team": "HOQUEI CLUB CASTELLAR",
+          "player": "GARCIA TORRES, ORIOL",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARGETA BLAVA HOQUEI CLUB CASTELLAR",
+          "details": [
+            "TARGETA BLAVA HOQUEI CLUB CASTELLAR",
+            "GARCIA TORRES, ORIOL"
+          ],
+          "observedAt": "2026-12-20T21:28:05.189Z",
+          "cardType": "blue",
+          "eventId": "c1633c199e57e401be62162b4448efa191fbdf318171db652d53d0d5f74f928e"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "18:16",
+          "team": "HOQUEI CLUB CASTELLAR",
+          "player": "CURTIELLAS PEREA, PAU",
+          "score": "1-2",
+          "ordinal": 1,
+          "description": "GOL HOQUEI CLUB CASTELLAR",
+          "details": [
+            "1-2",
+            "GOL HOQUEI CLUB CASTELLAR",
+            "CURTIELLAS PEREA, PAU"
+          ],
+          "observedAt": "2026-12-20T21:28:05.189Z",
+          "eventId": "3724ca297397b446ba7471a70b3e322f7ac887b171ea15d5b4e87e63f1017d31"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "19:29",
+          "team": "IGUALADA HC",
+          "player": "FARRÉ ZABALIA, MARC",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA IGUALADA HC",
+          "details": [
+            "8",
+            "FALTA IGUALADA HC",
+            "FARRÉ ZABALIA, MARC"
+          ],
+          "observedAt": "2026-12-20T21:28:05.189Z",
+          "eventId": "b2df70ca7d8bde619f7abf475465a2f3f4ec226bf6e72e020743e589ed1c654a"
+        },
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "21:51",
+          "team": "HOQUEI CLUB CASTELLAR",
+          "player": "HOMET PARCERISA, JAUME",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARGETA GROGA HOQUEI CLUB CASTELLAR",
+          "details": [
+            "TARGETA GROGA HOQUEI CLUB CASTELLAR",
+            "HOMET PARCERISA, JAUME"
+          ],
+          "observedAt": "2026-12-20T21:28:05.189Z",
+          "cardType": "yellow",
+          "eventId": "5e91571cfedb648a81c85c8bbcd9f3e8aafebda4ffd46d28e79581cc407fce0d"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "21:51",
+          "team": "HOQUEI CLUB CASTELLAR",
+          "player": "GARCIA TORRES, ORIOL",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA HOQUEI CLUB CASTELLAR",
+          "details": [
+            "9",
+            "FALTA HOQUEI CLUB CASTELLAR",
+            "GARCIA TORRES, ORIOL"
+          ],
+          "observedAt": "2026-12-20T21:28:05.189Z",
+          "eventId": "b60b71789d32c0fb336b5fe99952f849834db7472f42f3c89a454419142f1ccb"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "22:05",
+          "team": "HOQUEI CLUB CASTELLAR",
+          "player": "CURTIELLAS PEREA, PAU",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA HOQUEI CLUB CASTELLAR",
+          "details": [
+            "8",
+            "FALTA HOQUEI CLUB CASTELLAR",
+            "CURTIELLAS PEREA, PAU"
+          ],
+          "observedAt": "2026-12-20T21:28:05.189Z",
+          "eventId": "b1b1673d3af40cb2f9b3f93ef9283d5a15f58217d3281144f43b287ef11266f9"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "23:52",
+          "team": "IGUALADA HC",
+          "player": "FARRÉ ZABALIA, MARC",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA IGUALADA HC",
+          "details": [
+            "7",
+            "FALTA IGUALADA HC",
+            "FARRÉ ZABALIA, MARC"
+          ],
+          "observedAt": "2026-12-20T21:28:05.189Z",
+          "eventId": "c30eb2032f7ec71d68efe6e99e0aa1ef144767d819a21915f32ac9aac93a9dd9"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "00:02",
+          "team": "HOQUEI CLUB CASTELLAR",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA HOQUEI CLUB CASTELLAR",
+          "details": [
+            "7",
+            "FALTA HOQUEI CLUB CASTELLAR"
+          ],
+          "observedAt": "2026-12-20T21:28:05.189Z",
+          "eventId": "b08b4b5a4cc2786379da309ae990b7fd348802492447a3f4c1e52b076228a4d6"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "00:02",
+          "team": "HOQUEI CLUB CASTELLAR",
+          "player": "",
+          "score": "",
+          "ordinal": 2,
+          "description": "FALTA HOQUEI CLUB CASTELLAR",
+          "details": [
+            "6",
+            "FALTA HOQUEI CLUB CASTELLAR"
+          ],
+          "observedAt": "2026-12-20T21:28:05.189Z",
+          "eventId": "2d741c065af0d67aa7352137106817995c5d14bc9c057b9ecb8e905b1cf24266"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "01:06",
+          "team": "IGUALADA HC",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA IGUALADA HC",
+          "details": [
+            "6",
+            "FALTA IGUALADA HC"
+          ],
+          "observedAt": "2026-12-20T21:28:05.189Z",
+          "eventId": "2c76d9fe7043f4f4389f3b0623f5ce74ea7cbb74be3c6b28209a12f1a07e1a05"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "03:24",
+          "team": "HOQUEI CLUB CASTELLAR",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TEMPS MORT HOQUEI CLUB CASTELLAR",
+          "details": [
+            "TEMPS MORT HOQUEI CLUB CASTELLAR"
+          ],
+          "observedAt": "2026-12-20T21:28:05.189Z",
+          "eventId": "be81e78d2210a2bd04664468fabd195a729cf6a497040ccab547c76b11f11281"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "03:24",
+          "team": "IGUALADA HC",
+          "player": "FARRÉ ZABALIA, MARC",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA IGUALADA HC",
+          "details": [
+            "5",
+            "FALTA IGUALADA HC",
+            "FARRÉ ZABALIA, MARC"
+          ],
+          "observedAt": "2026-12-20T21:28:05.189Z",
+          "eventId": "b24c2f9c4e92725ea34c5cb130e4c792d7d2ae26da0f0fe93242ab3a6a47787c"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "05:15",
+          "team": "IGUALADA HC",
+          "player": "FARRÉ ZABALIA, MARC",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA IGUALADA HC",
+          "details": [
+            "4",
+            "FALTA IGUALADA HC",
+            "FARRÉ ZABALIA, MARC"
+          ],
+          "observedAt": "2026-12-20T21:28:05.189Z",
+          "eventId": "fc573309473af1ba13615e1d2a9addb8ac31fea8ba8dbc1bd15206ad4df481bb"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "05:44",
+          "team": "HOQUEI CLUB CASTELLAR",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TEMPS MORT HOQUEI CLUB CASTELLAR",
+          "details": [
+            "TEMPS MORT HOQUEI CLUB CASTELLAR"
+          ],
+          "observedAt": "2026-12-20T21:28:05.189Z",
+          "eventId": "0dddb49a5048c60565889b54a487b3467c57f29f7ddeb4a4a398bfd5a3a4ab8b"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "05:44",
+          "team": "HOQUEI CLUB CASTELLAR",
+          "player": "RAMIREZ CAMPS, MARC",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA HOQUEI CLUB CASTELLAR",
+          "details": [
+            "5",
+            "FALTA HOQUEI CLUB CASTELLAR",
+            "RAMIREZ CAMPS, MARC"
+          ],
+          "observedAt": "2026-12-20T21:28:05.189Z",
+          "eventId": "8cc4a07340f799663c6ec8fd6d530c46e58188b136f4241e322b851b1afefd06"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "06:03",
+          "team": "IGUALADA HC",
+          "player": "CARDIL I JOVE, JOEL",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA IGUALADA HC",
+          "details": [
+            "3",
+            "FALTA IGUALADA HC",
+            "CARDIL I JOVE, JOEL"
+          ],
+          "observedAt": "2026-12-20T21:28:05.189Z",
+          "eventId": "73cb128fe0c1fdf5e5c298bf9c20b1f1348670b9df2aedd8910cf29259e54049"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "08:24",
+          "team": "IGUALADA HC",
+          "player": "BERENT ARMENGOL, JAN",
+          "score": "1-1",
+          "ordinal": 1,
+          "description": "GOL IGUALADA HC",
+          "details": [
+            "1-1",
+            "GOL IGUALADA HC",
+            "BERENT ARMENGOL, JAN"
+          ],
+          "observedAt": "2026-12-20T21:28:05.189Z",
+          "eventId": "df9919cdfd5fb9696a4a58eeae6e6a01e453e0be946ab173f611903ff61ad983"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "08:41",
+          "team": "HOQUEI CLUB CASTELLAR",
+          "player": "GARCIA TORRES, ORIOL",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA HOQUEI CLUB CASTELLAR",
+          "details": [
+            "4",
+            "FALTA HOQUEI CLUB CASTELLAR",
+            "GARCIA TORRES, ORIOL"
+          ],
+          "observedAt": "2026-12-20T21:28:05.189Z",
+          "eventId": "c9fe707df97c6db4fee9ca68eab3fcfdfbcfd7b191f66d30823ac624b519fce5"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "13:46",
+          "team": "HOQUEI CLUB CASTELLAR",
+          "player": "GARCIA TORRES, FERRAN",
+          "score": "0-1",
+          "ordinal": 1,
+          "description": "GOL HOQUEI CLUB CASTELLAR",
+          "details": [
+            "0-1",
+            "GOL HOQUEI CLUB CASTELLAR",
+            "GARCIA TORRES, FERRAN"
+          ],
+          "observedAt": "2026-12-20T21:28:05.189Z",
+          "eventId": "1342c473b1cec5f7fdd419dafc0091f5e7a8b360533c7d0a97eb1708a25feb34"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "14:47",
+          "team": "IGUALADA HC",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TEMPS MORT IGUALADA HC",
+          "details": [
+            "TEMPS MORT IGUALADA HC"
+          ],
+          "observedAt": "2026-12-20T21:28:05.189Z",
+          "eventId": "3f96470b5b02626ef081fb75f578d9b40282f0ccc99de27bad8f9633d116e7b8"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "18:27",
+          "team": "HOQUEI CLUB CASTELLAR",
+          "player": "HOMET PARCERISA, JAUME",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA HOQUEI CLUB CASTELLAR",
+          "details": [
+            "3",
+            "FALTA HOQUEI CLUB CASTELLAR",
+            "HOMET PARCERISA, JAUME"
+          ],
+          "observedAt": "2026-12-20T21:28:05.189Z",
+          "eventId": "e4b8b9b278a184847cd7c7486fb549af69556115703dd7a6c0fc91d042c064a5"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "18:42",
+          "team": "IGUALADA HC",
+          "player": "CAROL TOMAS, ORIOL",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA IGUALADA HC",
+          "details": [
+            "2",
+            "FALTA IGUALADA HC",
+            "CAROL TOMAS, ORIOL"
+          ],
+          "observedAt": "2026-12-20T21:28:05.189Z",
+          "eventId": "0d137e8e56bfde58c59643fa08293846405f17101a1e04bd2945a2fc684d743f"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "19:01",
+          "team": "HOQUEI CLUB CASTELLAR",
+          "player": "GARCIA TORRES, FERRAN",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA HOQUEI CLUB CASTELLAR",
+          "details": [
+            "2",
+            "FALTA HOQUEI CLUB CASTELLAR",
+            "GARCIA TORRES, FERRAN"
+          ],
+          "observedAt": "2026-12-20T21:28:05.189Z",
+          "eventId": "c6334813f446801650629b076d671f69aa5dd5c1df16e59365b1f51ba6f6ec64"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "23:45",
+          "team": "IGUALADA HC",
+          "player": "CAROL TOMAS, ORIOL",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA IGUALADA HC",
+          "details": [
+            "1",
+            "FALTA IGUALADA HC",
+            "CAROL TOMAS, ORIOL"
+          ],
+          "observedAt": "2026-12-20T21:28:05.189Z",
+          "eventId": "9ed127e68f5c0d4fa7b3947f447fd47242c18d55faaa78c638023cbddafe9b67"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "24:02",
+          "team": "HOQUEI CLUB CASTELLAR",
+          "player": "CURTIELLAS PEREA, PAU",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA HOQUEI CLUB CASTELLAR",
+          "details": [
+            "1",
+            "FALTA HOQUEI CLUB CASTELLAR",
+            "CURTIELLAS PEREA, PAU"
+          ],
+          "observedAt": "2026-12-20T21:28:05.189Z",
+          "eventId": "0e24a6547198299ce7c2f69d1e29575f5e1e009834d2c1341bd15c3ae4b325be"
+        }
+      ],
+      "matchStatus": "FINAL",
+      "homeScore": 1,
+      "awayScore": 3,
+      "teamFouls": {
+        "home": 13,
+        "away": 10
+      },
+      "teamFoulsObservedAt": "2026-12-20T21:28:05.189Z",
+      "officialPeriod": "P2",
+      "periodObservedAt": "2026-12-20T21:28:05.189Z",
+      "startConfirmed": true,
+      "halfTimeConfirmed": true,
+      "secondPartStarted": true,
+      "finalDetectedAt": "2026-12-20T21:28:05.189Z"
+    },
+    "4775|146661": {
+      "fixture": {
+        "leagueId": "4775",
+        "matchId": "146661",
+        "iso": "2026-12-20",
+        "time": "13:50",
+        "competition": "NACIONAL CATALANA FEMENINA",
+        "home": "VICIO PHC SANT CUGAT",
+        "away": "CLUB ESPORTIU OLESA PATÍ",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4775&partido=146661"
+      },
+      "observedAt": "2026-12-20T21:28:31.279Z",
+      "incidents": [
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "00:33",
+          "team": "CLUB ESPORTIU OLESA PATÍ",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB ESPORTIU OLESA PATÍ",
+          "details": [
+            "6",
+            "FALTA CLUB ESPORTIU OLESA PATÍ"
+          ],
+          "observedAt": "2026-12-20T21:28:31.279Z",
+          "eventId": "bf954c28a06c60ce2b2422fb9b76c5264f515e6ced0789e6168919ab96deb45d"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "01:42",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA VICIO PHC SANT CUGAT",
+          "details": [
+            "18",
+            "FALTA VICIO PHC SANT CUGAT"
+          ],
+          "observedAt": "2026-12-20T21:28:31.279Z",
+          "eventId": "272c16bef83769c75afd7f553906be6d7c92c6f9de0af70efcee49e2c995c800"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "03:14",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA VICIO PHC SANT CUGAT",
+          "details": [
+            "17",
+            "FALTA VICIO PHC SANT CUGAT"
+          ],
+          "observedAt": "2026-12-20T21:28:31.279Z",
+          "eventId": "a86fab86ae54c605f9211fbcdce7d9b0ad7f865bd78b43147d700291b11a6b05"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "03:42",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "MUMBRU ESCARABAJAL, JULIA",
+          "score": "8-2",
+          "ordinal": 1,
+          "description": "GOL VICIO PHC SANT CUGAT",
+          "details": [
+            "8-2",
+            "GOL VICIO PHC SANT CUGAT",
+            "MUMBRU ESCARABAJAL, JULIA"
+          ],
+          "observedAt": "2026-12-20T21:28:31.279Z",
+          "eventId": "0b6ec6ac26a5b35cf4cf1ec9c371c65af05bc6fbf78782f33524b400274ced03"
+        },
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "05:17",
+          "team": "CLUB ESPORTIU OLESA PATÍ",
+          "player": "SEGURA FARRE, OLIVA",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARGETA BLAVA CLUB ESPORTIU OLESA PATÍ",
+          "details": [
+            "TARGETA BLAVA CLUB ESPORTIU OLESA PATÍ",
+            "SEGURA FARRE, OLIVA"
+          ],
+          "observedAt": "2026-12-20T21:28:31.279Z",
+          "cardType": "blue",
+          "eventId": "a938c5fb50c38607823b67b84a7def8e847ca7b7bd22448f356e921323aaeda3"
+        },
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "05:20",
+          "team": "CLUB ESPORTIU OLESA PATÍ",
+          "player": "SEGURA FARRE, OLIVA",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARGETA GROGA CLUB ESPORTIU OLESA PATÍ",
+          "details": [
+            "TARGETA GROGA CLUB ESPORTIU OLESA PATÍ",
+            "SEGURA FARRE, OLIVA"
+          ],
+          "observedAt": "2026-12-20T21:28:31.279Z",
+          "cardType": "yellow",
+          "eventId": "a2a62cd9d7b8db2a3780315d38bc15c383594380221fdeeaf87bf8770a6b86d6"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "05:20",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "PAREDES OLIVELLA, LAIA",
+          "score": "7-2",
+          "ordinal": 1,
+          "description": "GOL VICIO PHC SANT CUGAT",
+          "details": [
+            "7-2",
+            "GOL VICIO PHC SANT CUGAT",
+            "PAREDES OLIVELLA, LAIA"
+          ],
+          "observedAt": "2026-12-20T21:28:31.279Z",
+          "eventId": "30647c75d2d9825e2fad8c643b5aa4cee61ea93ed462839c46a188d82d7f8e7a"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "05:38",
+          "team": "CLUB ESPORTIU OLESA PATÍ",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB ESPORTIU OLESA PATÍ",
+          "details": [
+            "5",
+            "FALTA CLUB ESPORTIU OLESA PATÍ"
+          ],
+          "observedAt": "2026-12-20T21:28:31.279Z",
+          "eventId": "f5a32cf73f848507e0aa74bd505229bd9c355b0a4dd375e53d418f39e8c6cc1d"
+        },
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "07:03",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "E1 RUE ROMERO, GUILLEM",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARGETA GROGA VICIO PHC SANT CUGAT",
+          "details": [
+            "TARGETA GROGA VICIO PHC SANT CUGAT",
+            "E1 RUE ROMERO, GUILLEM"
+          ],
+          "observedAt": "2026-12-20T21:28:31.279Z",
+          "cardType": "yellow",
+          "eventId": "0e064d5b781273d1e9ddc5ba2b8c2aec9e23c428a2792eacde66d8e66f9d0c32"
+        },
+        {
+          "event": "directFoul",
+          "period": "P2",
+          "matchClock": "08:38",
+          "team": "CLUB ESPORTIU OLESA PATÍ",
+          "player": "GRAMUNT PALMERO, CRISTINA",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA DIRECTA CLUB ESPORTIU OLESA PATÍ",
+          "details": [
+            "FALTA DIRECTA CLUB ESPORTIU OLESA PATÍ",
+            "GRAMUNT PALMERO, CRISTINA",
+            "NO GOL"
+          ],
+          "observedAt": "2026-12-20T21:28:31.279Z",
+          "eventId": "78a2ea74835c5bf8ad34dde35dd0c4834af219be9306be04e47d5a374379327f"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "08:38",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "ABELLAN I COLLET, NOA",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA VICIO PHC SANT CUGAT",
+          "details": [
+            "16",
+            "FALTA VICIO PHC SANT CUGAT",
+            "ABELLAN I COLLET, NOA"
+          ],
+          "observedAt": "2026-12-20T21:28:31.279Z",
+          "eventId": "fcddf0d1f0d74c04fd953cdae7324539866248f8d8bbb44e50dede8714034b61"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "08:38",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA VICIO PHC SANT CUGAT",
+          "details": [
+            "15",
+            "FALTA VICIO PHC SANT CUGAT"
+          ],
+          "observedAt": "2026-12-20T21:28:31.279Z",
+          "eventId": "64b4e94fe62d229be08e329355065a57b99f9cd2b28c928b146bec9ff8ef8311"
+        },
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "09:14",
+          "team": "CLUB ESPORTIU OLESA PATÍ",
+          "player": "SEGURA FARRE, OLIVA",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARGETA GROGA CLUB ESPORTIU OLESA PATÍ",
+          "details": [
+            "TARGETA GROGA CLUB ESPORTIU OLESA PATÍ",
+            "SEGURA FARRE, OLIVA"
+          ],
+          "observedAt": "2026-12-20T21:28:31.279Z",
+          "cardType": "yellow",
+          "eventId": "bb051be342a23d1ae2282ce048c77cd561a699054db2a715c4863800425f0c98"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "09:31",
+          "team": "CLUB ESPORTIU OLESA PATÍ",
+          "player": "SEGURA FARRE, OLIVA",
+          "score": "6-2",
+          "ordinal": 1,
+          "description": "GOL CLUB ESPORTIU OLESA PATÍ",
+          "details": [
+            "6-2",
+            "GOL CLUB ESPORTIU OLESA PATÍ",
+            "SEGURA FARRE, OLIVA"
+          ],
+          "observedAt": "2026-12-20T21:28:31.279Z",
+          "eventId": "a77767eac1c15e45418583c39356dd835a0f141c23d0ee649cf216928f6f3234"
+        },
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "12:55",
+          "team": "CLUB ESPORTIU OLESA PATÍ",
+          "player": "SEGURA FARRE, OLIVA",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARGETA BLAVA CLUB ESPORTIU OLESA PATÍ",
+          "details": [
+            "TARGETA BLAVA CLUB ESPORTIU OLESA PATÍ",
+            "SEGURA FARRE, OLIVA"
+          ],
+          "observedAt": "2026-12-20T21:28:31.279Z",
+          "cardType": "blue",
+          "eventId": "36369ffdc47e597b2dd85264e181b54c119b7559514606814dea6c7a52fcb3e5"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "15:28",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA VICIO PHC SANT CUGAT",
+          "details": [
+            "14",
+            "FALTA VICIO PHC SANT CUGAT"
+          ],
+          "observedAt": "2026-12-20T21:28:31.279Z",
+          "eventId": "188fb2749e86418e51869ee7c082b26e54eee499817378abb38b90e69d877294"
+        },
+        {
+          "event": "timeout",
+          "period": "P2",
+          "matchClock": "15:58",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TEMPS MORT VICIO PHC SANT CUGAT",
+          "details": [
+            "TEMPS MORT VICIO PHC SANT CUGAT"
+          ],
+          "observedAt": "2026-12-20T21:28:31.279Z",
+          "eventId": "e3adb8004a7afd7f887cf82ea7ac9e926be91e0b0c979badef9d572798a3a2aa"
+        },
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "15:58",
+          "team": "CLUB ESPORTIU OLESA PATÍ",
+          "player": "SEGURA FARRE, CLARA",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARGETA BLAVA CLUB ESPORTIU OLESA PATÍ",
+          "details": [
+            "TARGETA BLAVA CLUB ESPORTIU OLESA PATÍ",
+            "SEGURA FARRE, CLARA"
+          ],
+          "observedAt": "2026-12-20T21:28:31.279Z",
+          "cardType": "blue",
+          "eventId": "8affb9f66c450c8d67f9c8cba7875b64952a189b5e129c4020db290b81a8f18c"
+        },
+        {
+          "event": "timeout",
+          "period": "P2",
+          "matchClock": "16:23",
+          "team": "CLUB ESPORTIU OLESA PATÍ",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TEMPS MORT CLUB ESPORTIU OLESA PATÍ",
+          "details": [
+            "TEMPS MORT CLUB ESPORTIU OLESA PATÍ"
+          ],
+          "observedAt": "2026-12-20T21:28:31.279Z",
+          "eventId": "53f7b0c8eff27e2d24927b4e33f9b9740deecf4cd8943f7656a54a29ec625e58"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "16:23",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "PAREDES OLIVELLA, LAIA",
+          "score": "6-1",
+          "ordinal": 1,
+          "description": "GOL VICIO PHC SANT CUGAT",
+          "details": [
+            "6-1",
+            "GOL VICIO PHC SANT CUGAT",
+            "PAREDES OLIVELLA, LAIA"
+          ],
+          "observedAt": "2026-12-20T21:28:31.279Z",
+          "eventId": "d2c28ef0310d3e9b06419c4023605547061ab3c98034358502a7f2f90d019a63"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "17:48",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA VICIO PHC SANT CUGAT",
+          "details": [
+            "13",
+            "FALTA VICIO PHC SANT CUGAT"
+          ],
+          "observedAt": "2026-12-20T21:28:31.279Z",
+          "eventId": "80b44926c74ce01211d8bbc5a7f3c9972a82fed87ff9b40aae8fc6d2f61ef14f"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "18:27",
+          "team": "CLUB ESPORTIU OLESA PATÍ",
+          "player": "ACEITON RAMIRO, LUCIA",
+          "score": "5-1",
+          "ordinal": 1,
+          "description": "GOL CLUB ESPORTIU OLESA PATÍ",
+          "details": [
+            "5-1",
+            "GOL CLUB ESPORTIU OLESA PATÍ",
+            "ACEITON RAMIRO, LUCIA"
+          ],
+          "observedAt": "2026-12-20T21:28:31.279Z",
+          "eventId": "c56bf84a40843e00278b898710d20ac189afd5379dfe58c01a1e6f7d871d4957"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "20:09",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA VICIO PHC SANT CUGAT",
+          "details": [
+            "12",
+            "FALTA VICIO PHC SANT CUGAT"
+          ],
+          "observedAt": "2026-12-20T21:28:31.279Z",
+          "eventId": "ed40ba1c3cf205e7f33ab4e6eaf753881b850e8736a71079f18daf60ffa11c20"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "21:45",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA VICIO PHC SANT CUGAT",
+          "details": [
+            "11",
+            "FALTA VICIO PHC SANT CUGAT"
+          ],
+          "observedAt": "2026-12-20T21:28:31.279Z",
+          "eventId": "ff95d718f73ec732253cb24cc2d2e6be8e82a52fe7e373b057165610f18102ac"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "21:45",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "",
+          "score": "",
+          "ordinal": 2,
+          "description": "FALTA VICIO PHC SANT CUGAT",
+          "details": [
+            "10",
+            "FALTA VICIO PHC SANT CUGAT"
+          ],
+          "observedAt": "2026-12-20T21:28:31.279Z",
+          "eventId": "93e4ff1a8671bdaf12ce548f528db5715419b4d953ea8ef40badff0084c9250e"
+        },
+        {
+          "event": "directFoul",
+          "period": "P2",
+          "matchClock": "23:19",
+          "team": "CLUB ESPORTIU OLESA PATÍ",
+          "player": "GRAMUNT PALMERO, CRISTINA",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA DIRECTA CLUB ESPORTIU OLESA PATÍ",
+          "details": [
+            "FALTA DIRECTA CLUB ESPORTIU OLESA PATÍ",
+            "GRAMUNT PALMERO, CRISTINA",
+            "NO GOL"
+          ],
+          "observedAt": "2026-12-20T21:28:31.279Z",
+          "eventId": "ae51c8ec17a702091b7c80b1b9750c0a74cc0c95b848b266db6d65a4f8c2ce99"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "23:27",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "PAREDES OLIVELLA, LAIA",
+          "score": "5-0",
+          "ordinal": 1,
+          "description": "GOL VICIO PHC SANT CUGAT",
+          "details": [
+            "5-0",
+            "GOL VICIO PHC SANT CUGAT",
+            "PAREDES OLIVELLA, LAIA"
+          ],
+          "observedAt": "2026-12-20T21:28:31.279Z",
+          "eventId": "28dced0dc5825472ac1a11e8c491a58fa7fc547c7b4592aadfc1ec4799d66114"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "24:28",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "MUMBRU ESCARABAJAL, JULIA",
+          "score": "4-0",
+          "ordinal": 1,
+          "description": "GOL VICIO PHC SANT CUGAT",
+          "details": [
+            "4-0",
+            "GOL VICIO PHC SANT CUGAT",
+            "MUMBRU ESCARABAJAL, JULIA"
+          ],
+          "observedAt": "2026-12-20T21:28:31.279Z",
+          "eventId": "086d0e1e07897a9477d30165728e4a931a85635805d2fc41b67c349972ca2b77"
+        },
+        {
+          "event": "penalty",
+          "period": "P2",
+          "matchClock": "24:53",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "PAREDES OLIVELLA, LAIA",
+          "score": "",
+          "ordinal": 1,
+          "description": "PENAL A FAVOR DE VICIO PHC SANT CUGAT",
+          "details": [
+            "PENAL A FAVOR DE VICIO PHC SANT CUGAT",
+            "PAREDES OLIVELLA, LAIA",
+            "NO GOL"
+          ],
+          "observedAt": "2026-12-20T21:28:31.279Z",
+          "eventId": "1489c2dbf47d35debb322f6631e437eef883de8a7fc6f821b303161f44abf9e7"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "01:24",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "ESTEVE MESTRES, INGRID",
+          "score": "3-0",
+          "ordinal": 1,
+          "description": "GOL VICIO PHC SANT CUGAT",
+          "details": [
+            "3-0",
+            "GOL VICIO PHC SANT CUGAT",
+            "ESTEVE MESTRES, INGRID"
+          ],
+          "observedAt": "2026-12-20T21:28:31.279Z",
+          "eventId": "7c898d9d260b0c66ab01154dc1c7de7a4395246c9ab1425c113e3074fbfbfe16"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "02:23",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA VICIO PHC SANT CUGAT",
+          "details": [
+            "9",
+            "FALTA VICIO PHC SANT CUGAT"
+          ],
+          "observedAt": "2026-12-20T21:28:31.279Z",
+          "eventId": "022fb1ff0e93cd74300e8244ec8abd0a9d4281d7ebfb0fc16cc23e825f13c02e"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "03:40",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA VICIO PHC SANT CUGAT",
+          "details": [
+            "8",
+            "FALTA VICIO PHC SANT CUGAT"
+          ],
+          "observedAt": "2026-12-20T21:28:31.279Z",
+          "eventId": "30794d5a66ff34375c392f34dc326cdcbfd83d50b16f6f671395d95a695ad9ce"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "03:40",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "",
+          "score": "",
+          "ordinal": 2,
+          "description": "FALTA VICIO PHC SANT CUGAT",
+          "details": [
+            "7",
+            "FALTA VICIO PHC SANT CUGAT"
+          ],
+          "observedAt": "2026-12-20T21:28:31.279Z",
+          "eventId": "bc1517cddbb94cbf918f38b3641f9b0a3399bd1521847a57ca0dff38b2f48914"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "05:06",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA VICIO PHC SANT CUGAT",
+          "details": [
+            "6",
+            "FALTA VICIO PHC SANT CUGAT"
+          ],
+          "observedAt": "2026-12-20T21:28:31.279Z",
+          "eventId": "1cd1a79699ea66706d6d167f2f43612849f3942320642af37c4879ea3a1cd0d6"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "05:35",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA VICIO PHC SANT CUGAT",
+          "details": [
+            "5",
+            "FALTA VICIO PHC SANT CUGAT"
+          ],
+          "observedAt": "2026-12-20T21:28:31.279Z",
+          "eventId": "fd031bcc8fa855250888ea6552fbef912dbbf217f47e3739cd9ac819ea10b58c"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "05:50",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA VICIO PHC SANT CUGAT",
+          "details": [
+            "4",
+            "FALTA VICIO PHC SANT CUGAT"
+          ],
+          "observedAt": "2026-12-20T21:28:31.279Z",
+          "eventId": "2d0846440580f360627af15fcd2486d0083695a85988921c89a3d8bdbfd4e8a1"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "07:27",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TEMPS MORT VICIO PHC SANT CUGAT",
+          "details": [
+            "TEMPS MORT VICIO PHC SANT CUGAT"
+          ],
+          "observedAt": "2026-12-20T21:28:31.279Z",
+          "eventId": "72231538b5391ecf958df57f39fd8507cc8a0f1b75d3132cdb10e3aff122b732"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "08:57",
+          "team": "CLUB ESPORTIU OLESA PATÍ",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB ESPORTIU OLESA PATÍ",
+          "details": [
+            "4",
+            "FALTA CLUB ESPORTIU OLESA PATÍ"
+          ],
+          "observedAt": "2026-12-20T21:28:31.279Z",
+          "eventId": "45117824ae23ec17a9b288a26a6193dfcfecaab6a128dd69261334d9f9abca62"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "09:09",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA VICIO PHC SANT CUGAT",
+          "details": [
+            "3",
+            "FALTA VICIO PHC SANT CUGAT"
+          ],
+          "observedAt": "2026-12-20T21:28:31.279Z",
+          "eventId": "74fef3fbd3406177938f0f5b4be8b37abd627f99c96adcdd7a2fd338890e53cd"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "09:18",
+          "team": "CLUB ESPORTIU OLESA PATÍ",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB ESPORTIU OLESA PATÍ",
+          "details": [
+            "3",
+            "FALTA CLUB ESPORTIU OLESA PATÍ"
+          ],
+          "observedAt": "2026-12-20T21:28:31.279Z",
+          "eventId": "bdf052c0d944f31b62cf725a019c26237c60c9059cd824faa1b59bf3b297c494"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "13:45",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA VICIO PHC SANT CUGAT",
+          "details": [
+            "2",
+            "FALTA VICIO PHC SANT CUGAT"
+          ],
+          "observedAt": "2026-12-20T21:28:31.279Z",
+          "eventId": "2083261b36e54b4232f196e42ad50331e8a671347e2eaf6232e9f16d455282d1"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "17:45",
+          "team": "CLUB ESPORTIU OLESA PATÍ",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB ESPORTIU OLESA PATÍ",
+          "details": [
+            "2",
+            "FALTA CLUB ESPORTIU OLESA PATÍ"
+          ],
+          "observedAt": "2026-12-20T21:28:31.279Z",
+          "eventId": "02e7b34215601cd0a0b2b138601dda342f2703ab98ab44c439072a6bca816af1"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "19:51",
+          "team": "CLUB ESPORTIU OLESA PATÍ",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB ESPORTIU OLESA PATÍ",
+          "details": [
+            "1",
+            "FALTA CLUB ESPORTIU OLESA PATÍ"
+          ],
+          "observedAt": "2026-12-20T21:28:31.279Z",
+          "eventId": "880ace44e88f2f5f0d95bc4b3c8550d5e902e9502d391cef6673be066bac4bae"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "22:02",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA VICIO PHC SANT CUGAT",
+          "details": [
+            "1",
+            "FALTA VICIO PHC SANT CUGAT"
+          ],
+          "observedAt": "2026-12-20T21:28:31.279Z",
+          "eventId": "fd17717e2817059fe3755811be3f92bf4b935f90bf7529d97ff28158b7297e4a"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "22:02",
+          "team": "CLUB ESPORTIU OLESA PATÍ",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TEMPS MORT CLUB ESPORTIU OLESA PATÍ",
+          "details": [
+            "TEMPS MORT CLUB ESPORTIU OLESA PATÍ"
+          ],
+          "observedAt": "2026-12-20T21:28:31.279Z",
+          "eventId": "effc0d52a13638a729d838e865c41c2d4019b8f4c1a0d62d77e73c77baed93a1"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "22:11",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "PAREDES OLIVELLA, LAIA",
+          "score": "2-0",
+          "ordinal": 1,
+          "description": "GOL VICIO PHC SANT CUGAT",
+          "details": [
+            "2-0",
+            "GOL VICIO PHC SANT CUGAT",
+            "PAREDES OLIVELLA, LAIA"
+          ],
+          "observedAt": "2026-12-20T21:28:31.279Z",
+          "eventId": "68773ed4f0eb3093c795c509219e9013d883f1b6d22e5e5af066d137c3c6eebd"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "24:06",
+          "team": "VICIO PHC SANT CUGAT",
+          "player": "PAREDES OLIVELLA, LAIA",
+          "score": "1-0",
+          "ordinal": 1,
+          "description": "GOL VICIO PHC SANT CUGAT",
+          "details": [
+            "1-0",
+            "GOL VICIO PHC SANT CUGAT",
+            "PAREDES OLIVELLA, LAIA"
+          ],
+          "observedAt": "2026-12-20T21:28:31.279Z",
+          "eventId": "a22098d68eda5ed475b92eec4bda9bf6e40b416191a56a145c9a9d59445946d9"
+        }
+      ],
+      "matchStatus": "FINAL",
+      "homeScore": 8,
+      "awayScore": 2,
+      "teamFouls": {
+        "home": 18,
+        "away": 6
+      },
+      "teamFoulsObservedAt": "2026-12-20T21:28:31.279Z",
+      "officialPeriod": "P2",
+      "periodObservedAt": "2026-12-20T21:28:31.279Z",
+      "startConfirmed": true,
+      "halfTimeConfirmed": true,
+      "secondPartStarted": true,
+      "finalDetectedAt": "2026-12-20T21:28:31.279Z"
+    },
+    "4775|146667": {
+      "fixture": {
+        "leagueId": "4775",
+        "matchId": "146667",
+        "iso": "2026-12-20",
+        "time": "12:00",
+        "competition": "NACIONAL CATALANA FEMENINA",
+        "home": "CLUB PATÍ VILA-SANA",
+        "away": "PATÍ VIC",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4775&partido=146667"
+      },
+      "observedAt": "2026-12-20T21:27:58.896Z",
+      "incidents": [
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "01:09",
+          "team": "CLUB PATÍ VILA-SANA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB PATÍ VILA-SANA",
+          "details": [
+            "12",
+            "FALTA CLUB PATÍ VILA-SANA"
+          ],
+          "observedAt": "2026-12-20T21:27:58.896Z",
+          "eventId": "266babf5db30d89a11fa1d65d76baab611a50bcff5963bc12afd7908e3e40361"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "01:34",
+          "team": "CLUB PATÍ VILA-SANA",
+          "player": "ESCUDERO PEREZ, AITANA",
+          "score": "5-3",
+          "ordinal": 1,
+          "description": "GOL CLUB PATÍ VILA-SANA",
+          "details": [
+            "5-3",
+            "GOL CLUB PATÍ VILA-SANA",
+            "ESCUDERO PEREZ, AITANA"
+          ],
+          "observedAt": "2026-12-20T21:27:58.896Z",
+          "eventId": "d8fe61817c55fa28a95f35bb22316c2debfafba1e849a1441c3647d613ee2087"
+        },
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "02:13",
+          "team": "CLUB PATÍ VILA-SANA",
+          "player": "ORTEGA ESCOBAR, JUDIT",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARGETA GROGA CLUB PATÍ VILA-SANA",
+          "details": [
+            "TARGETA GROGA CLUB PATÍ VILA-SANA",
+            "ORTEGA ESCOBAR, JUDIT"
+          ],
+          "observedAt": "2026-12-20T21:27:58.896Z",
+          "cardType": "yellow",
+          "eventId": "299905bffc74c170df68579b214102f792fe78739c530ab5f613558af3b4157a"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "02:16",
+          "team": "CLUB PATÍ VILA-SANA",
+          "player": "GONZÁLEZ BARJA, ANTIA",
+          "score": "4-3",
+          "ordinal": 1,
+          "description": "GOL CLUB PATÍ VILA-SANA",
+          "details": [
+            "4-3",
+            "GOL CLUB PATÍ VILA-SANA",
+            "GONZÁLEZ BARJA, ANTIA"
+          ],
+          "observedAt": "2026-12-20T21:27:58.896Z",
+          "eventId": "36fcf7cb86a376a1a1510e52b62efe829d4915681a8da87a5cf4b8c25fc44432"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "02:49",
+          "team": "PATÍ VIC",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA PATÍ VIC",
+          "details": [
+            "8",
+            "FALTA PATÍ VIC"
+          ],
+          "observedAt": "2026-12-20T21:27:58.896Z",
+          "eventId": "849e8ad857c513504d091b4e31fb06385d4cbbe30aa02ca221aaaf484d6b9399"
+        },
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "03:12",
+          "team": "PATÍ VIC",
+          "player": "CASALS NOGUER, BRUNA",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARGETA GROGA PATÍ VIC",
+          "details": [
+            "TARGETA GROGA PATÍ VIC",
+            "CASALS NOGUER, BRUNA"
+          ],
+          "observedAt": "2026-12-20T21:27:58.896Z",
+          "cardType": "yellow",
+          "eventId": "987f34212ab09185a02b360a5ead7e88b926aa26d9eecf9ba11e21e25cef3264"
+        },
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "05:05",
+          "team": "CLUB PATÍ VILA-SANA",
+          "player": "GONZÁLEZ BARJA, ANTIA",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARGETA GROGA CLUB PATÍ VILA-SANA",
+          "details": [
+            "TARGETA GROGA CLUB PATÍ VILA-SANA",
+            "GONZÁLEZ BARJA, ANTIA"
+          ],
+          "observedAt": "2026-12-20T21:27:58.896Z",
+          "cardType": "yellow",
+          "eventId": "12946269dd7e8c4ec6d44325dee1f7a968882f8cbe620fddaaf4da4e4ebf3101"
+        },
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "05:05",
+          "team": "PATÍ VIC",
+          "player": "SERRA VILA, ISONA",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARGETA GROGA PATÍ VIC",
+          "details": [
+            "TARGETA GROGA PATÍ VIC",
+            "SERRA VILA, ISONA"
+          ],
+          "observedAt": "2026-12-20T21:27:58.896Z",
+          "cardType": "yellow",
+          "eventId": "3225d224eceaaefb29c07e7a715863912c9688f2fc20c1a881c3b6d6e61cda15"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "05:19",
+          "team": "PATÍ VIC",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA PATÍ VIC",
+          "details": [
+            "7",
+            "FALTA PATÍ VIC"
+          ],
+          "observedAt": "2026-12-20T21:27:58.896Z",
+          "eventId": "0e9a3e26a4428e996f1c854e122271713a9d44e19fdbf0ee627aaa3e64238963"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "10:15",
+          "team": "CLUB PATÍ VILA-SANA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB PATÍ VILA-SANA",
+          "details": [
+            "11",
+            "FALTA CLUB PATÍ VILA-SANA"
+          ],
+          "observedAt": "2026-12-20T21:27:58.896Z",
+          "eventId": "86fbcc4cca103489d661fbba4a32aed71275eca89626794f204978152b6468c1"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "10:23",
+          "team": "PATÍ VIC",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA PATÍ VIC",
+          "details": [
+            "6",
+            "FALTA PATÍ VIC"
+          ],
+          "observedAt": "2026-12-20T21:27:58.896Z",
+          "eventId": "554beda181ce456ffe5f9bc18f53a78ca6c79c83da7e5ef898ef8f90df830f0c"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "11:56",
+          "team": "CLUB PATÍ VILA-SANA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB PATÍ VILA-SANA",
+          "details": [
+            "10",
+            "FALTA CLUB PATÍ VILA-SANA"
+          ],
+          "observedAt": "2026-12-20T21:27:58.896Z",
+          "eventId": "85147deae947fa25f0d779b754751f4ee84274a457039934033818aa59de9587"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "12:12",
+          "team": "PATÍ VIC",
+          "player": "CABRÉ PRATS, JULIA",
+          "score": "3-3",
+          "ordinal": 1,
+          "description": "GOL PATÍ VIC",
+          "details": [
+            "3-3",
+            "GOL PATÍ VIC",
+            "CABRÉ PRATS, JULIA"
+          ],
+          "observedAt": "2026-12-20T21:27:58.896Z",
+          "eventId": "6bf541d365257ef802002e2c24628dc99c568238bed5901ce34b406e128c4c2f"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "13:11",
+          "team": "CLUB PATÍ VILA-SANA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB PATÍ VILA-SANA",
+          "details": [
+            "9",
+            "FALTA CLUB PATÍ VILA-SANA"
+          ],
+          "observedAt": "2026-12-20T21:27:58.896Z",
+          "eventId": "d15da919f7109bab04e9ebc2368b7eb46b57ef014234f4d90f6d906007e2ad90"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "14:25",
+          "team": "CLUB PATÍ VILA-SANA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB PATÍ VILA-SANA",
+          "details": [
+            "8",
+            "FALTA CLUB PATÍ VILA-SANA"
+          ],
+          "observedAt": "2026-12-20T21:27:58.896Z",
+          "eventId": "a087733953a52ce52dc5923e13b205884958a6c98cc52644a662470f34c485e0"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "14:48",
+          "team": "PATÍ VIC",
+          "player": "CABRÉ PRATS, JULIA",
+          "score": "3-2",
+          "ordinal": 1,
+          "description": "GOL PATÍ VIC",
+          "details": [
+            "3-2",
+            "GOL PATÍ VIC",
+            "CABRÉ PRATS, JULIA"
+          ],
+          "observedAt": "2026-12-20T21:27:58.896Z",
+          "eventId": "d9914d2aeeb8367a412191dfdce935bc17e2eba740d76a05adfc6694f68991aa"
+        },
+        {
+          "event": "timeout",
+          "period": "P2",
+          "matchClock": "16:24",
+          "team": "CLUB PATÍ VILA-SANA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TEMPS MORT CLUB PATÍ VILA-SANA",
+          "details": [
+            "TEMPS MORT CLUB PATÍ VILA-SANA"
+          ],
+          "observedAt": "2026-12-20T21:27:58.896Z",
+          "eventId": "99848f5f5bb8214fc0a52cc36978dd46388a595b0a05c972b4fac5d32136a165"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "19:15",
+          "team": "PATÍ VIC",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA PATÍ VIC",
+          "details": [
+            "5",
+            "FALTA PATÍ VIC"
+          ],
+          "observedAt": "2026-12-20T21:27:58.896Z",
+          "eventId": "a62772fecb40c96586815c90f22e6902afd7ce5464a8d0cd54ac1e4ddc378cb3"
+        },
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "20:17",
+          "team": "CLUB PATÍ VILA-SANA",
+          "player": "FELIPE CELIS, JOSEPHA IGNACIA",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARGETA BLAVA CLUB PATÍ VILA-SANA",
+          "details": [
+            "TARGETA BLAVA CLUB PATÍ VILA-SANA",
+            "FELIPE CELIS, JOSEPHA IGNACIA"
+          ],
+          "observedAt": "2026-12-20T21:27:58.896Z",
+          "cardType": "blue",
+          "eventId": "9bc454acb2a21211cceeb813ea6436b71c48bbf9db108864174afef79c6b1341"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "23:40",
+          "team": "PATÍ VIC",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA PATÍ VIC",
+          "details": [
+            "4",
+            "FALTA PATÍ VIC"
+          ],
+          "observedAt": "2026-12-20T21:27:58.896Z",
+          "eventId": "a2f22eeecb2f53ee6d703e0a0c3b79ba828eea19466a5ae8f7a66f31e05e4658"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "00:44",
+          "team": "CLUB PATÍ VILA-SANA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TEMPS MORT CLUB PATÍ VILA-SANA",
+          "details": [
+            "TEMPS MORT CLUB PATÍ VILA-SANA"
+          ],
+          "observedAt": "2026-12-20T21:27:58.896Z",
+          "eventId": "01907b43af301606a4de297b2cb9f315c1999a88bb5e6da6bf79b79943666803"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "00:44",
+          "team": "CLUB PATÍ VILA-SANA",
+          "player": "",
+          "score": "",
+          "ordinal": 2,
+          "description": "TEMPS MORT CLUB PATÍ VILA-SANA",
+          "details": [
+            "TEMPS MORT CLUB PATÍ VILA-SANA"
+          ],
+          "observedAt": "2026-12-20T21:27:58.896Z",
+          "eventId": "2f740333100df1a7b28b99556a1e167b919b4d83e8ec47a85e8295e9d8b21890"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "00:44",
+          "team": "CLUB PATÍ VILA-SANA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB PATÍ VILA-SANA",
+          "details": [
+            "7",
+            "FALTA CLUB PATÍ VILA-SANA"
+          ],
+          "observedAt": "2026-12-20T21:27:58.896Z",
+          "eventId": "da5aed14edb95edbebe49231ac9f5a4ef3e9b955467d2c83496e98271ab0b6ff"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "00:44",
+          "team": "PATÍ VIC",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TEMPS MORT PATÍ VIC",
+          "details": [
+            "TEMPS MORT PATÍ VIC"
+          ],
+          "observedAt": "2026-12-20T21:27:58.896Z",
+          "eventId": "fe4a2a9a7d9679d0fdb5833fb4fc82d02b303e87c347d70c662bba94485c42f9"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "01:12",
+          "team": "CLUB PATÍ VILA-SANA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB PATÍ VILA-SANA",
+          "details": [
+            "6",
+            "FALTA CLUB PATÍ VILA-SANA"
+          ],
+          "observedAt": "2026-12-20T21:27:58.896Z",
+          "eventId": "5e474ecf9f507d00fe1d5965f0ba77b9e8bada979c81f7c203fe940c52cd91df"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "01:12",
+          "team": "CLUB PATÍ VILA-SANA",
+          "player": "HERRAULT, HANAÉ",
+          "score": "3-1",
+          "ordinal": 1,
+          "description": "GOL CLUB PATÍ VILA-SANA",
+          "details": [
+            "3-1",
+            "GOL CLUB PATÍ VILA-SANA",
+            "HERRAULT, HANAÉ"
+          ],
+          "observedAt": "2026-12-20T21:27:58.896Z",
+          "eventId": "4901d062f1a7a2371350f642b41076379ce03d975c97819c78e163f471670735"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "03:53",
+          "team": "CLUB PATÍ VILA-SANA",
+          "player": "HERRAULT, HANAÉ",
+          "score": "2-1",
+          "ordinal": 1,
+          "description": "GOL CLUB PATÍ VILA-SANA",
+          "details": [
+            "2-1",
+            "GOL CLUB PATÍ VILA-SANA",
+            "HERRAULT, HANAÉ"
+          ],
+          "observedAt": "2026-12-20T21:27:58.896Z",
+          "eventId": "26e255b103860d22de5a1c5a60441584c96d3bf1e89fe55e77cf2d26db318dd3"
+        },
+        {
+          "event": "directFoul",
+          "period": "P1",
+          "matchClock": "03:53",
+          "team": "CLUB PATÍ VILA-SANA",
+          "player": "HERRAULT, HANAÉ",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA DIRECTA CLUB PATÍ VILA-SANA",
+          "details": [
+            "FALTA DIRECTA CLUB PATÍ VILA-SANA",
+            "HERRAULT, HANAÉ",
+            "GOL"
+          ],
+          "observedAt": "2026-12-20T21:27:58.896Z",
+          "eventId": "af40e8144f9b3160798ea5bba808278c21d2ea751ecd9325168734404c593c26"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "06:29",
+          "team": "CLUB PATÍ VILA-SANA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB PATÍ VILA-SANA",
+          "details": [
+            "5",
+            "FALTA CLUB PATÍ VILA-SANA"
+          ],
+          "observedAt": "2026-12-20T21:27:58.896Z",
+          "eventId": "0c8c243e8610feb4296666853c2064925554a1dc1bb47c22bf26e58e40b84b1c"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "06:29",
+          "team": "PATÍ VIC",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA PATÍ VIC",
+          "details": [
+            "3",
+            "FALTA PATÍ VIC"
+          ],
+          "observedAt": "2026-12-20T21:27:58.896Z",
+          "eventId": "acad232057b89751711c816621b582b6ba082b218ea35e7df935d1f10509d9dd"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "08:59",
+          "team": "CLUB PATÍ VILA-SANA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB PATÍ VILA-SANA",
+          "details": [
+            "4",
+            "FALTA CLUB PATÍ VILA-SANA"
+          ],
+          "observedAt": "2026-12-20T21:27:58.896Z",
+          "eventId": "a86fd7aaa6e8db9e9275cbf886dce467c93c2a708821f44e2196893794f671a9"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "13:08",
+          "team": "PATÍ VIC",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA PATÍ VIC",
+          "details": [
+            "2",
+            "FALTA PATÍ VIC"
+          ],
+          "observedAt": "2026-12-20T21:27:58.896Z",
+          "eventId": "ddf281124aaeb22c4aa8e2c314afb378af01bebed8f3d4cd7a803344e25e0245"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "14:04",
+          "team": "CLUB PATÍ VILA-SANA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB PATÍ VILA-SANA",
+          "details": [
+            "3",
+            "FALTA CLUB PATÍ VILA-SANA"
+          ],
+          "observedAt": "2026-12-20T21:27:58.896Z",
+          "eventId": "36d126ea4255f03da82981b64eb15a9c2c616ae295b5d9e2883ba904c53f27e0"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "18:45",
+          "team": "CLUB PATÍ VILA-SANA",
+          "player": "ORTEGA ESCOBAR, JUDIT",
+          "score": "1-1",
+          "ordinal": 1,
+          "description": "GOL CLUB PATÍ VILA-SANA",
+          "details": [
+            "1-1",
+            "GOL CLUB PATÍ VILA-SANA",
+            "ORTEGA ESCOBAR, JUDIT"
+          ],
+          "observedAt": "2026-12-20T21:27:58.896Z",
+          "eventId": "a44f2121c18de9d91f07c3e1b22ca1e804fd67535a8464d0c40bd739378a32c8"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "19:50",
+          "team": "CLUB PATÍ VILA-SANA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB PATÍ VILA-SANA",
+          "details": [
+            "2",
+            "FALTA CLUB PATÍ VILA-SANA"
+          ],
+          "observedAt": "2026-12-20T21:27:58.896Z",
+          "eventId": "5cac993b60998781c095f11710ed7c3f5941419913a692aadb3df0d686264670"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "19:53",
+          "team": "CLUB PATÍ VILA-SANA",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB PATÍ VILA-SANA",
+          "details": [
+            "1",
+            "FALTA CLUB PATÍ VILA-SANA"
+          ],
+          "observedAt": "2026-12-20T21:27:58.896Z",
+          "eventId": "20d5ce0e9b784bc5477b81e1a6f8048e29b90a7e0c751de91cbe2bf663b20474"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "22:39",
+          "team": "PATÍ VIC",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA PATÍ VIC",
+          "details": [
+            "1",
+            "FALTA PATÍ VIC"
+          ],
+          "observedAt": "2026-12-20T21:27:58.896Z",
+          "eventId": "5d3e8bb5495570718a98a855de78cf6f841677b6dde2b5005ec45f28acebcaf7"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "24:12",
+          "team": "PATÍ VIC",
+          "player": "SERRA VILA, ISONA",
+          "score": "0-1",
+          "ordinal": 1,
+          "description": "GOL PATÍ VIC",
+          "details": [
+            "0-1",
+            "GOL PATÍ VIC",
+            "SERRA VILA, ISONA"
+          ],
+          "observedAt": "2026-12-20T21:27:58.896Z",
+          "eventId": "8f1418d06d163e722fb77ad79ff428b80bac04ebb5bf9f60d3ec12ae315e51e7"
+        }
+      ],
+      "matchStatus": "FINAL",
+      "homeScore": 5,
+      "awayScore": 3,
+      "teamFouls": {
+        "home": 12,
+        "away": 8
+      },
+      "teamFoulsObservedAt": "2026-12-20T21:27:58.896Z",
+      "officialPeriod": "P2",
+      "periodObservedAt": "2026-12-20T21:27:58.896Z",
+      "startConfirmed": true,
+      "halfTimeConfirmed": true,
+      "secondPartStarted": true,
+      "finalDetectedAt": "2026-12-20T21:27:58.896Z"
+    },
+    "4775|146668": {
+      "fixture": {
+        "leagueId": "4775",
+        "matchId": "146668",
+        "iso": "2026-12-20",
+        "time": "13:00",
+        "competition": "NACIONAL CATALANA FEMENINA",
+        "home": "GENERALI HC PALAU",
+        "away": "CLUB PATÍ VOLTREGÀ",
+        "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4775&partido=146668"
+      },
+      "observedAt": "2026-12-20T21:28:31.727Z",
+      "incidents": [
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "01:05",
+          "team": "GENERALI HC PALAU",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA GENERALI HC PALAU",
+          "details": [
+            "7",
+            "FALTA GENERALI HC PALAU"
+          ],
+          "observedAt": "2026-12-20T21:28:31.727Z",
+          "eventId": "5d3e8b86945229c3d80699a403277f3d6bb4db06cc79bf9546248fb75a7fa1f2"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "04:22",
+          "team": "GENERALI HC PALAU",
+          "player": "SERRA VERT, MARIA",
+          "score": "1-2",
+          "ordinal": 1,
+          "description": "GOL GENERALI HC PALAU",
+          "details": [
+            "1-2",
+            "GOL GENERALI HC PALAU",
+            "SERRA VERT, MARIA"
+          ],
+          "observedAt": "2026-12-20T21:28:31.727Z",
+          "eventId": "2a8430a00d8e28c95b4f1ddc64c47eff321dafb2572a411114614e804df68324"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "05:04",
+          "team": "GENERALI HC PALAU",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA GENERALI HC PALAU",
+          "details": [
+            "6",
+            "FALTA GENERALI HC PALAU"
+          ],
+          "observedAt": "2026-12-20T21:28:31.727Z",
+          "eventId": "d5bef237e76ae99a11fa7cd8e67a07958fe2be96f51c7bee50697f9a744e44da"
+        },
+        {
+          "event": "goal",
+          "period": "P2",
+          "matchClock": "09:22",
+          "team": "CLUB PATÍ VOLTREGÀ",
+          "player": "CANAL CODINA, LIA",
+          "score": "0-2",
+          "ordinal": 1,
+          "description": "GOL CLUB PATÍ VOLTREGÀ",
+          "details": [
+            "0-2",
+            "GOL CLUB PATÍ VOLTREGÀ",
+            "CANAL CODINA, LIA"
+          ],
+          "observedAt": "2026-12-20T21:28:31.727Z",
+          "eventId": "4b534914435f7d1145268b58293b38d046550808e797e1a480605e1dc254cfac"
+        },
+        {
+          "event": "timeout",
+          "period": "P2",
+          "matchClock": "09:22",
+          "team": "CLUB PATÍ VOLTREGÀ",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TEMPS MORT CLUB PATÍ VOLTREGÀ",
+          "details": [
+            "TEMPS MORT CLUB PATÍ VOLTREGÀ"
+          ],
+          "observedAt": "2026-12-20T21:28:31.727Z",
+          "eventId": "c5bdc6c928b5c71f662cc3f36597c33fb8daf87e80a8da8e05dbe61764d09adf"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "10:41",
+          "team": "GENERALI HC PALAU",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA GENERALI HC PALAU",
+          "details": [
+            "5",
+            "FALTA GENERALI HC PALAU"
+          ],
+          "observedAt": "2026-12-20T21:28:31.727Z",
+          "eventId": "b7d666ee47c746abdf843e20714204182606152fc8aed7063b19c7fc0ae38b34"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "11:06",
+          "team": "CLUB PATÍ VOLTREGÀ",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB PATÍ VOLTREGÀ",
+          "details": [
+            "9",
+            "FALTA CLUB PATÍ VOLTREGÀ"
+          ],
+          "observedAt": "2026-12-20T21:28:31.727Z",
+          "eventId": "ff1c72b2850b58d5f0f25ff1355135466daee57fc1c63291a182b67b36fddd68"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "11:14",
+          "team": "GENERALI HC PALAU",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA GENERALI HC PALAU",
+          "details": [
+            "4",
+            "FALTA GENERALI HC PALAU"
+          ],
+          "observedAt": "2026-12-20T21:28:31.727Z",
+          "eventId": "e1fa006b5984730c030ddda4f208c3d54a88244f71f91f7b355c88bc81530c3a"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "11:42",
+          "team": "GENERALI HC PALAU",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA GENERALI HC PALAU",
+          "details": [
+            "3",
+            "FALTA GENERALI HC PALAU"
+          ],
+          "observedAt": "2026-12-20T21:28:31.727Z",
+          "eventId": "55b682a30b6e9378f034b930b607e8ee692ae2564e0b47764585567011280d64"
+        },
+        {
+          "event": "card",
+          "period": "P2",
+          "matchClock": "12:13",
+          "team": "CLUB PATÍ VOLTREGÀ",
+          "player": "BOSCH MAS, ALEXIA",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARGETA GROGA CLUB PATÍ VOLTREGÀ",
+          "details": [
+            "TARGETA GROGA CLUB PATÍ VOLTREGÀ",
+            "BOSCH MAS, ALEXIA"
+          ],
+          "observedAt": "2026-12-20T21:28:31.727Z",
+          "cardType": "yellow",
+          "eventId": "e30a045848ba8e16e265584f316a619d2299ee2a596578d3862b05cf286f9150"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "12:13",
+          "team": "CLUB PATÍ VOLTREGÀ",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB PATÍ VOLTREGÀ",
+          "details": [
+            "8",
+            "FALTA CLUB PATÍ VOLTREGÀ"
+          ],
+          "observedAt": "2026-12-20T21:28:31.727Z",
+          "eventId": "8b4b23c9821e73908245a1a8c6b3d348496eca7e16b217216f3f996836f02078"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "13:12",
+          "team": "CLUB PATÍ VOLTREGÀ",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB PATÍ VOLTREGÀ",
+          "details": [
+            "7",
+            "FALTA CLUB PATÍ VOLTREGÀ"
+          ],
+          "observedAt": "2026-12-20T21:28:31.727Z",
+          "eventId": "0e091c42f1c0e3f0cb77627868863842a2b445a836e5bc7531d82142ecce6893"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "19:49",
+          "team": "CLUB PATÍ VOLTREGÀ",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB PATÍ VOLTREGÀ",
+          "details": [
+            "6",
+            "FALTA CLUB PATÍ VOLTREGÀ"
+          ],
+          "observedAt": "2026-12-20T21:28:31.727Z",
+          "eventId": "cef5ccc2d44410fc99aec8c73f38a597cf0ab5d5b1c240d1a67344f27583cd2a"
+        },
+        {
+          "event": "foul",
+          "period": "P2",
+          "matchClock": "22:41",
+          "team": "CLUB PATÍ VOLTREGÀ",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB PATÍ VOLTREGÀ",
+          "details": [
+            "5",
+            "FALTA CLUB PATÍ VOLTREGÀ"
+          ],
+          "observedAt": "2026-12-20T21:28:31.727Z",
+          "eventId": "a4daedee75b18fd3b7600ac69f6fad18338fab55058da0d44d72a4d19665b01b"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "00:49",
+          "team": "CLUB PATÍ VOLTREGÀ",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB PATÍ VOLTREGÀ",
+          "details": [
+            "4",
+            "FALTA CLUB PATÍ VOLTREGÀ"
+          ],
+          "observedAt": "2026-12-20T21:28:31.727Z",
+          "eventId": "66a5966419a351a78226980b85dcdb6f8c74666a7f7a457856002bb3cb6636f7"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "01:58",
+          "team": "GENERALI HC PALAU",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA GENERALI HC PALAU",
+          "details": [
+            "2",
+            "FALTA GENERALI HC PALAU"
+          ],
+          "observedAt": "2026-12-20T21:28:31.727Z",
+          "eventId": "89c16601b44302c638955973e284f3ea7f203c621b5f5f06fdf2fb0749fdc39d"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "07:19",
+          "team": "GENERALI HC PALAU",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TEMPS MORT GENERALI HC PALAU",
+          "details": [
+            "TEMPS MORT GENERALI HC PALAU"
+          ],
+          "observedAt": "2026-12-20T21:28:31.727Z",
+          "eventId": "ed1244519e2219adb947a5392fb2fa924d8a66b0165a87a16987ed7d809d0d19"
+        },
+        {
+          "event": "card",
+          "period": "P1",
+          "matchClock": "07:19",
+          "team": "CLUB PATÍ VOLTREGÀ",
+          "player": "FABREGÓ CONTRERAS, CARLOTA",
+          "score": "",
+          "ordinal": 1,
+          "description": "TARGETA BLAVA CLUB PATÍ VOLTREGÀ",
+          "details": [
+            "TARGETA BLAVA CLUB PATÍ VOLTREGÀ",
+            "FABREGÓ CONTRERAS, CARLOTA"
+          ],
+          "observedAt": "2026-12-20T21:28:31.727Z",
+          "cardType": "blue",
+          "eventId": "a57e41fc0f9d64b1e7e38229dfd4a455201d1cf63d1b110d42cc8cc5ea13b3ed"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "08:59",
+          "team": "CLUB PATÍ VOLTREGÀ",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB PATÍ VOLTREGÀ",
+          "details": [
+            "3",
+            "FALTA CLUB PATÍ VOLTREGÀ"
+          ],
+          "observedAt": "2026-12-20T21:28:31.727Z",
+          "eventId": "77bc047f8eaf38b08ed8c03cc29fc5c39653a4b2e814c3b6df56ab4d8600c8ed"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "08:59",
+          "team": "CLUB PATÍ VOLTREGÀ",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TEMPS MORT CLUB PATÍ VOLTREGÀ",
+          "details": [
+            "TEMPS MORT CLUB PATÍ VOLTREGÀ"
+          ],
+          "observedAt": "2026-12-20T21:28:31.727Z",
+          "eventId": "85516f633ba16834758ecb98e7d270183cd154aca2b419e9b246a38e65aeba9a"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "13:07",
+          "team": "GENERALI HC PALAU",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA GENERALI HC PALAU",
+          "details": [
+            "1",
+            "FALTA GENERALI HC PALAU"
+          ],
+          "observedAt": "2026-12-20T21:28:31.727Z",
+          "eventId": "7766a6dfbbc2e6623ce01ceea36e7909ec05075905f1c36d922a3123ad32f078"
+        },
+        {
+          "event": "timeout",
+          "period": "P1",
+          "matchClock": "14:12",
+          "team": "CLUB PATÍ VOLTREGÀ",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "TEMPS MORT CLUB PATÍ VOLTREGÀ",
+          "details": [
+            "TEMPS MORT CLUB PATÍ VOLTREGÀ"
+          ],
+          "observedAt": "2026-12-20T21:28:31.727Z",
+          "eventId": "3a8bbc87e5abfbe9a3d665a48d9d65c9f29d63bbd0bfa3f65c828f2583843240"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "17:29",
+          "team": "CLUB PATÍ VOLTREGÀ",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB PATÍ VOLTREGÀ",
+          "details": [
+            "2",
+            "FALTA CLUB PATÍ VOLTREGÀ"
+          ],
+          "observedAt": "2026-12-20T21:28:31.727Z",
+          "eventId": "825a2072efe8cbefc5b09934ef79ddd6e3053c03a0936d2062107f43470ad10a"
+        },
+        {
+          "event": "foul",
+          "period": "P1",
+          "matchClock": "22:41",
+          "team": "CLUB PATÍ VOLTREGÀ",
+          "player": "",
+          "score": "",
+          "ordinal": 1,
+          "description": "FALTA CLUB PATÍ VOLTREGÀ",
+          "details": [
+            "1",
+            "FALTA CLUB PATÍ VOLTREGÀ"
+          ],
+          "observedAt": "2026-12-20T21:28:31.727Z",
+          "eventId": "a3648e18c307bb89b2cd55ab8a6afa9dc0fe2028ff4fbf564f958b8cbc97b321"
+        },
+        {
+          "event": "goal",
+          "period": "P1",
+          "matchClock": "23:19",
+          "team": "CLUB PATÍ VOLTREGÀ",
+          "player": "OLLER FITE, CARLOTA",
+          "score": "0-1",
+          "ordinal": 1,
+          "description": "GOL CLUB PATÍ VOLTREGÀ",
+          "details": [
+            "0-1",
+            "GOL CLUB PATÍ VOLTREGÀ",
+            "OLLER FITE, CARLOTA"
+          ],
+          "observedAt": "2026-12-20T21:28:31.727Z",
+          "eventId": "18760b35ede1fa1fad542e9234b1f0f5ea46d80c13bb1b967b96bf066628a585"
+        }
+      ],
+      "matchStatus": "FINAL",
+      "homeScore": 1,
+      "awayScore": 2,
+      "teamFouls": {
+        "home": 7,
+        "away": 9
+      },
+      "teamFoulsObservedAt": "2026-12-20T21:28:31.727Z",
+      "officialPeriod": "P2",
+      "periodObservedAt": "2026-12-20T21:28:31.727Z",
+      "startConfirmed": true,
+      "halfTimeConfirmed": true,
+      "secondPartStarted": true,
+      "finalDetectedAt": "2026-12-20T21:28:31.727Z"
     }
   }
 }
