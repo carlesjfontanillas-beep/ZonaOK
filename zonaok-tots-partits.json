@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-19T02:03:30.517Z",
+  "updatedAt": "2026-12-20T06:35:06.865Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-14T04:04:51Z",
@@ -190727,16 +190727,16 @@
       "venue": "PAVELLO MOLLET",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
-      "status": "",
-      "round": "",
-      "homeScore": null,
-      "awayScore": null,
+      "matchId": "154979",
+      "leagueId": "4780",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4780&partido=154979",
+      "status": "FINAL",
+      "round": "JORNADA 11",
+      "homeScore": 8,
+      "awayScore": 0,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "",
-      "scoreSource": "",
+      "scoreUpdatedAt": "2026-12-20T06:35:06.865Z",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "",
       "lastAgendaAt": "2026-12-02T06:29:29Z",
       "agendaScheduleChange": {
@@ -190744,7 +190744,10 @@
         "previousTime": "12:30",
         "capturedAt": "2026-12-02T06:29:29Z",
         "proof": "unique-season-pair"
-      }
+      },
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-20T06:35:06.865Z",
+      "finalDetectedAt": "2026-12-20T06:35:06.865Z"
     },
     {
       "iso": "2026-12-20",
@@ -294395,8 +294398,8 @@
   "stats": {
     "total": 12257,
     "withScores": 7366,
-    "withActaLinks": 7256,
-    "verifiedActes": 7161
+    "withActaLinks": 7289,
+    "verifiedActes": 7194
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
