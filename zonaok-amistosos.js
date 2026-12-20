@@ -2023,7 +2023,7 @@ function openTournamentPanel(create=false,restore=null,target=null){
  back.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H4m7-7-7 7 7 7"/></svg>';
  back.autofocus=true;header.append(label,back);
  const frame=make('iframe');frame.title='Gestió de torneigs de ZonaOK';
- const directory=new URL('torneigs.html?v=20261220-esquema1&app=1',document.baseURI);
+ const directory=new URL('torneigs.html?v=20261220-quadre-vertical1&app=1',document.baseURI);
  mountTournamentMatchEditor(shell,frame,directory);
  const initial=new URL(directory.href);
  if(target?.id){initial.searchParams.set('torneig',target.id);if(target.categoryId)initial.searchParams.set('categoria',target.categoryId);}
