@@ -81,6 +81,8 @@
 .zok-t-directory-date,.zok-t-directory-open {color:#ffd27a;font-weight:750}
 .zok-t-directory-place {color:#d2e7f6}
 .zok-t-directory-open {justify-self:start;margin-top:3px}
-.zok-tournaments #tournament-home[hidden] {display:none}
-.zok-t-back {display:inline-flex;align-items:center;min-height:44px;margin-bottom:12px;padding:4px 10px;border:1px solid var(--line);border-radius:10px;color:#ffd27a;text-decoration:none;font-weight:800}
-.zok-t-back:focus-visible {outline:2px solid var(--gold);outline-offset:2px}
+.zok-t-back{display:inline-grid;place-items:center;flex:none;width:44px;height:44px;border:1px solid var(--line);border-radius:11px;background:#204969;color:#ffd27a;text-decoration:none}
+.zok-t-back:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+html.zok-t-embedded .zok-tournaments>.mast,html.zok-t-embedded #close{display:none!important}
+html.zok-t-embedded .zok-tournaments.app{padding-top:7px;padding-bottom:14px}
+html.zok-t-embedded .zok-tournaments :is(#manage,#tournament-detail,#setup){margin-top:0}

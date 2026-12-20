@@ -1802,13 +1802,42 @@ function maybeDraft(){
 }
 function openTournamentPanel(create=false,restore=null){
  const shell=make('dialog','zok-app-tournament-panel'), header=make('header','zok-app-tournament-bar');
- const label=make('strong','','Torneigs'),close=button('Torna a l’app','secondary');
- close.autofocus=true;close.onclick=()=>shell.close();header.append(label,close);
+ const label=make('strong','','Torneigs'),back=button('','zok-app-tournament-back');
+ back.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H4m7-7-7 7 7 7"/></svg>';
+ back.autofocus=true;header.append(label,back);
  const frame=make('iframe');frame.title='Gestió de torneigs de ZonaOK';
- frame.src='torneigs.html?app=1'+(create?'#nou':'');
- shell.setAttribute('aria-label','Torneigs de ZonaOK');
+ const directory=new URL('torneigs.html?v=20261220-fletxa1&app=1',document.baseURI);
+ frame.src=directory.href+(create?'#nou':'');
+ let observer=null;
+ function currentScreen(){
+   try{
+     const url=new URL(frame.contentWindow.location.href);
+     if(url.origin===directory.origin&&url.pathname===directory.pathname){
+       const doc=frame.contentDocument,setup=doc.getElementById('setup');
+       return {detail:url.searchParams.has('torneig'),editing:!!setup&&!setup.hidden,doc};
+     }
+   }catch{}
+   return {};
+ }
+ function labelBack(){
+   const {detail,editing}=currentScreen();
+   const text=editing?(detail?'Torna al programa':'Torna als torneigs'):detail?'Torna als torneigs':'Torna a l’app';
+   back.setAttribute('aria-label',text);back.title=text;
+ }
+ back.onclick=()=>{
+   const page=currentScreen();
+   if(page.editing){page.doc.getElementById('close')?.click();labelBack();return;}
+   if(page.detail){frame.src=directory.href;return;}
+   shell.close();
+ };
+ frame.addEventListener('load',()=>{
+   observer?.disconnect();const setup=currentScreen().doc?.getElementById('setup');
+   if(setup){observer=new MutationObserver(labelBack);observer.observe(setup,{attributes:true,attributeFilter:['hidden']});}
+   labelBack();
+ });
+ labelBack();shell.setAttribute('aria-label','Torneigs de ZonaOK');
  shell.append(header,frame);document.body.append(shell);
- shell.addEventListener('close',()=>{shell.remove();if(!chrome)restore?.focus({preventScroll:true});},{once:true});
+ shell.addEventListener('close',()=>{observer?.disconnect();shell.remove();if(!chrome)restore?.focus({preventScroll:true});},{once:true});
  const chrome=tournamentChrome();
  if(chrome){tournamentAppView?.close(false);activateTournamentView(shell,{...chrome,focus:restore});shell.show();}
  else shell.showModal();
