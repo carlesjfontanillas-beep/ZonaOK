@@ -1,7 +1,7 @@
 {
   "schema": "zonaok-partits-total-v1",
   "season": "2026/2027",
-  "updatedAt": "2026-12-20T10:59:38.490Z",
+  "updatedAt": "2026-12-20T11:02:46.962Z",
   "sources": {
     "agenda": {
       "capturedAt": "2026-12-14T04:04:51Z",
@@ -192078,19 +192078,21 @@
       "venue": "PAVELLÓ MUNICIPAL CAPELLADES",
       "homeLogo": "",
       "awayLogo": "",
-      "matchId": "",
-      "leagueId": "",
-      "actaUrl": "",
+      "matchId": "151625",
+      "leagueId": "4784",
+      "actaUrl": "https://www.hoqueipatins.fecapa.cat/?liga=4784&vista=calendar&partido=151625",
       "status": "FINAL",
-      "round": "",
+      "round": "JORNADA 13",
       "homeScore": 7,
       "awayScore": 1,
       "agendaUpdatedAt": "2026-11-23T16:33:40.914Z",
-      "scoreUpdatedAt": "2026-12-20T10:59:38.490Z",
-      "scoreSource": "Agenda FECAPA (resultat facilitat per l’usuari)",
+      "scoreUpdatedAt": "2026-12-20T11:02:46.962Z",
+      "scoreSource": "FECAPA:acta_oficial",
       "directeUpdatedAt": "",
       "lastAgendaAt": "2026-11-27T06:12:13Z",
-      "finalDetectedAt": "2026-12-20T10:59:38.490Z"
+      "finalDetectedAt": "2026-12-20T10:59:38.490Z",
+      "actaState": "available",
+      "actaCheckedAt": "2026-12-20T11:02:46.962Z"
     },
     {
       "iso": "2026-12-20",
@@ -294453,8 +294455,8 @@
   "stats": {
     "total": 12257,
     "withScores": 7754,
-    "withActaLinks": 7289,
-    "verifiedActes": 7194
+    "withActaLinks": 7290,
+    "verifiedActes": 7195
   },
   "clubLogos": {
     "CE ARENYS DE MUNT SOLARTRADEX": "https://sidgad.cloud/fecapa/images/logos_clubes/232_1.png",
