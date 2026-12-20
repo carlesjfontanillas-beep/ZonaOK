@@ -2,7 +2,8 @@
 ((root, doc) => {
   'use strict';
   const marker = /<meta name="zonaok-app-shell" content="([a-z0-9-]{1,48})">/;
-  const interval = 600000;
+  const interval = 30000;
+  const standalone = () => root.navigator.standalone || root.matchMedia?.('(display-mode: standalone)').matches;
   const current = doc.querySelector('meta[name="zonaok-app-shell"]')?.content;
   if (!current) return;
   let hiddenAt = 0, lastCheck = -Infinity, checking = false, navigating = false;
@@ -31,11 +32,11 @@
     } catch { /* Offline o servidor temporalment indisponible: conserva la vista. */ }
     finally { root.clearTimeout(timer); checking = false; }
   }
-  root.addEventListener('pageshow', event => { if (event.persisted) void check(); });
+  root.addEventListener('pageshow', event => { if (event.persisted || standalone()) void check(); });
   doc.addEventListener('visibilitychange', () => {
     if (doc.hidden) { hiddenAt = Date.now(); return; }
     const elapsed = hiddenAt ? Date.now() - hiddenAt : 0;
     hiddenAt = 0;
-    if (elapsed >= interval && (root.navigator.standalone || root.matchMedia?.('(display-mode: standalone)').matches)) void check();
+    if (elapsed >= interval && standalone()) void check();
   });
 })(window, document);
