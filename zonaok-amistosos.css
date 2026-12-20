@@ -414,3 +414,9 @@ button.zok-open-tournament{appearance:none;display:inline-flex;align-items:cente
  border:0;border-radius:6px;padding:4px 7px;background:#815506!important;color:#fff4ce!important;
  font:inherit;font-weight:850;font-size:.73rem;line-height:1;text-transform:uppercase;white-space:nowrap;cursor:pointer;touch-action:manipulation}
 button.zok-open-tournament:focus-visible{outline:2px solid #ffd268;outline-offset:2px}
+
+/* Visual affordance on the existing accessible tournament button. */
+button.zok-open-tournament{gap:4px}
+button.zok-open-tournament::after{content:"";display:block;flex:none;width:.36em;height:.36em;
+ border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;
+ transform:rotate(45deg);margin-right:1px;pointer-events:none}
