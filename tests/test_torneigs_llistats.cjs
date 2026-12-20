@@ -43,3 +43,26 @@ test('removing a former friendly entry leaves the public tournament schedule int
  const r=q.find(x=>x.id===id);assert.equal(r.tournament.id,'vi-nadal-horta-2027');
  assert.equal(r.tournament.shared,false);assert.equal(r.homeScore,null);
 });
+test('a tournament match requires a matching followed team, club, or competition',()=>{
+ const {tournamentFollowed}=require('../zonaok-amistosos.js');
+ const rows=tournamentProjection(programs,publicFeed);
+ const h=rows.find(x=>x.id==='amistos-horta-20270102-0900-toda');
+ const f=rows.find(x=>!x.tournament);
+ assert.equal(tournamentFollowed(f,{}),true);
+ assert.equal(tournamentFollowed(h,{}),false);
+ assert.equal(tournamentFollowed(h,{teams:['TEAM|FC BARCELONA|INFANTIL OR 1']}),true);
+ assert.equal(tournamentFollowed(h,{teams:['TEAM|BARÇA|ALEVÍ OR 3']}),false);
+ assert.equal(tournamentFollowed(h,{teams:['TEAM|BARÇA|INFANTIL OR 10']}),false);
+ assert.equal(tournamentFollowed(h,{clubs:['UE HORTA'],teams:['TEAM|BARÇA|ALEVÍ OR 3']}),true);
+ assert.equal(tournamentFollowed(h,{clubs:['CP CALAFELL']}),false);
+ assert.equal(tournamentFollowed(h,{categories:['INFANTIL OR 1']}),true);
+ assert.equal(tournamentFollowed(h,{competitions:['INFANTIL OR']}),true);
+ assert.equal(tournamentFollowed(h,{competitions:['ALEVÍ OR']}),false);
+ assert.equal(tournamentFollowed(h,{competitions:[h.tournament.name]}),true);
+ const s=rows.find(r=>r.tournament?.id==='reus-deportiu-2026'&&r.category==='Juvenil'&&r.away.name==='FC Barcelona');
+ assert.ok(s);assert.equal(tournamentFollowed(s,{teams:['TEAM|BARÇA|JUVENIL OR 3']}),true);
+ assert.equal(tournamentFollowed(s,{teams:['HE|BARÇA|JUVENIL OR 3']}),false);
+ const placeholder=rows.find(r=>r.tournament?.id==='vi-nadal-horta-2027'&&r.tournament.pending);
+ assert.equal(tournamentFollowed(placeholder,{clubs:['UE HORTA']}),false);
+ assert.equal(tournamentFollowed(placeholder,{competitions:[placeholder.tournament.name]}),true);
+});

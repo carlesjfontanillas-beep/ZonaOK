@@ -3808,6 +3808,7 @@ function renderHome(){
  renderHomeCards(state,favorites);
  const modes={HC:'cat',HE:'esp',WS:'ws'};
  const matchFilter=r=>{
+   if(r.tournament)return true; // Tournament cards have already passed the shared Favorites filter.
    // Keep private entries where they were visible; only shared fixtures get the new filter.
    if(r.visibility!=='public'&&favorites.mode!=='esp')return true;
    return [r.home,r.away].some(team=>{
@@ -5241,8 +5242,8 @@ window.ZonaOKRefreshMatches=window.ZonaOKRefreshSources=async function(){
 <script defer src="zonaok-gestos.js?v=20261218-lliscar-setmanes2"></script>
   <script defer src="zonaok-community.js?v=20261219-fases-partit1"></script>
   <script defer src="zonaok-live-incidents.js?v=20261218-home-visors1"></script>
-  <script defer src="zonaok-amistosos.js?v=20261220-torneigs2"></script>
-  <script defer src="zonaok-resultats-7dies.js?v=20261219-pendent-2h1"></script>
+  <script defer src="zonaok-amistosos.js?v=20261220-torneigs-favorits1"></script>
+  <script defer src="zonaok-resultats-7dies.js?v=20261220-torneigs-favorits1"></script>
   <script defer src="zonaok-player-totals.js?v=20261216-actes-fitxes1"></script>
   <script defer src="zonaok-golejadors.js?v=20261128-incidencies2"></script>
 

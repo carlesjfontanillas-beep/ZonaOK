@@ -665,6 +665,7 @@
   const isFavoriteChoice=value=>norm(value)===norm(FAVORITES_CHOICE);
   const isAllChoice=(value,label)=>!String(value||'').trim()||norm(value)===norm(label);
   function favoriteMatch(row){
+    if(row.followedTournament===true)return true;
     let state;try{state=JSON.parse(localStorage.getItem('ZONAOK_FAVORITS_V1')||'{}')}catch(_){return false}
     const sides=['home','away'];
     const names=side=>[row[side],displayTeamName(row[side],row,side)];
