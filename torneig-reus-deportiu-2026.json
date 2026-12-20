@@ -3,19 +3,24 @@
   "name": "25è Torneig Internacional d’Hoquei Base · Reus Deportiu",
   "location": "Reus · Palau d’Esports i Pavelló Joan Rebull",
   "datesLabel": "Del 3 al 6 de setembre de 2026",
-  "rules": "Programa del PDF d’horaris, sense marcadors. Si el dossier de participants i la graella difereixen, es conserva el que consta a la graella. El Tordera–Riudoms de Júnior no hi té hora i el partit de FEM 17 de diumenge no identifica el local. Els equips de les eliminatòries no hi consten.",
+  "rules": "Programa del PDF d’horaris, sense marcadors. Si el dossier de participants i la graella difereixen, es conserva el que consta a la graella. El Tordera–Riudoms de Júnior no hi té hora i el partit de FEM 17 de diumenge no identifica el local. Els equips de les eliminatòries no hi consten. ZonaOK proposa els creuaments estàndard 1r A–2n B i 1r B–2n A a les semifinals. Quan el programa només preveu una final, es vincula als primers de grup (o als dos primers de la lligueta). Aquesta configuració no és una classificació oficial; els empats de punts queden pendents de confirmar.",
   "categories": [
     {
       "id": "prebenjami",
       "label": "Prebenjamí",
       "groups": {
-        "A": [],
+        "A": [
+          "Reus Deportiu A",
+          "Reus Deportiu B",
+          "CP Riudoms",
+          "CP Tordera"
+        ],
         "B": []
       },
       "fixtures": [
         {
           "id": "p01",
-          "phase": "Lligueta",
+          "phase": "Grup A",
           "date": "2026-09-03",
           "time": "15:30",
           "venue": "Palau d’Esports del Reus Deportiu",
@@ -26,7 +31,7 @@
         },
         {
           "id": "p02",
-          "phase": "Lligueta",
+          "phase": "Grup A",
           "date": "2026-09-03",
           "time": "17:00",
           "venue": "Palau d’Esports del Reus Deportiu",
@@ -37,7 +42,7 @@
         },
         {
           "id": "p03",
-          "phase": "Lligueta",
+          "phase": "Grup A",
           "date": "2026-09-04",
           "time": "15:10",
           "venue": "Palau d’Esports del Reus Deportiu",
@@ -48,7 +53,7 @@
         },
         {
           "id": "p04",
-          "phase": "Lligueta",
+          "phase": "Grup A",
           "date": "2026-09-04",
           "time": "17:00",
           "venue": "Palau d’Esports del Reus Deportiu",
@@ -59,7 +64,7 @@
         },
         {
           "id": "p05",
-          "phase": "Lligueta",
+          "phase": "Grup A",
           "date": "2026-09-04",
           "time": "18:40",
           "venue": "Palau d’Esports del Reus Deportiu",
@@ -70,7 +75,7 @@
         },
         {
           "id": "p06",
-          "phase": "Lligueta",
+          "phase": "Grup A",
           "date": "2026-09-06",
           "time": "09:30",
           "venue": "Palau d’Esports del Reus Deportiu",
@@ -85,24 +90,37 @@
           "date": "2026-09-06",
           "time": "11:30",
           "venue": "Pavelló Joan Rebull",
-          "home": "",
-          "away": "",
+          "home": "@A1",
+          "away": "@A2",
           "homeScore": null,
           "awayScore": null
         }
-      ]
+      ],
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      }
     },
     {
       "id": "benjami",
       "label": "Benjamí",
       "groups": {
-        "A": [],
-        "B": []
+        "A": [
+          "Reus Deportiu A",
+          "Reus Deportiu B",
+          "Telecable HC"
+        ],
+        "B": [
+          "PHC Sant Cugat",
+          "CP Voltregà",
+          "CP Riudoms"
+        ]
       },
       "fixtures": [
         {
           "id": "p01",
-          "phase": "Fase de grups",
+          "phase": "Grup A",
           "date": "2026-09-04",
           "time": "17:50",
           "venue": "Palau d’Esports del Reus Deportiu",
@@ -113,7 +131,7 @@
         },
         {
           "id": "p02",
-          "phase": "Fase de grups",
+          "phase": "Grup A",
           "date": "2026-09-05",
           "time": "08:30",
           "venue": "Palau d’Esports del Reus Deportiu",
@@ -124,7 +142,7 @@
         },
         {
           "id": "p03",
-          "phase": "Fase de grups",
+          "phase": "Grup B",
           "date": "2026-09-05",
           "time": "09:30",
           "venue": "Pavelló Joan Rebull",
@@ -135,7 +153,7 @@
         },
         {
           "id": "p04",
-          "phase": "Fase de grups",
+          "phase": "Grup B",
           "date": "2026-09-05",
           "time": "13:30",
           "venue": "Pavelló Joan Rebull",
@@ -146,7 +164,7 @@
         },
         {
           "id": "p05",
-          "phase": "Fase de grups",
+          "phase": "Grup A",
           "date": "2026-09-05",
           "time": "14:30",
           "venue": "Pavelló Joan Rebull",
@@ -157,7 +175,7 @@
         },
         {
           "id": "p06",
-          "phase": "Fase de grups",
+          "phase": "Grup B",
           "date": "2026-09-05",
           "time": "16:30",
           "venue": "Pavelló Joan Rebull",
@@ -172,8 +190,8 @@
           "date": "2026-09-06",
           "time": "08:30",
           "venue": "Palau d’Esports del Reus Deportiu",
-          "home": "",
-          "away": "",
+          "home": "@A1",
+          "away": "@B2",
           "homeScore": null,
           "awayScore": null
         },
@@ -183,8 +201,8 @@
           "date": "2026-09-06",
           "time": "09:30",
           "venue": "Pavelló Joan Rebull",
-          "home": "",
-          "away": "",
+          "home": "@B1",
+          "away": "@A2",
           "homeScore": null,
           "awayScore": null
         },
@@ -199,19 +217,34 @@
           "homeScore": null,
           "awayScore": null
         }
-      ]
+      ],
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      }
     },
     {
       "id": "alevi",
       "label": "Aleví",
       "groups": {
-        "A": [],
-        "B": []
+        "A": [
+          "Reus Deportiu A",
+          "CP Riudoms",
+          "FC Barcelona",
+          "CP Tordera"
+        ],
+        "B": [
+          "Reus Deportiu B",
+          "Reus Deportiu C",
+          "CP Voltregà",
+          "Telecable HC"
+        ]
       },
       "fixtures": [
         {
           "id": "p01",
-          "phase": "Fase de grups",
+          "phase": "Grup B",
           "date": "2026-09-03",
           "time": "16:10",
           "venue": "Palau d’Esports del Reus Deportiu",
@@ -222,7 +255,7 @@
         },
         {
           "id": "p02",
-          "phase": "Fase de grups",
+          "phase": "Grup A",
           "date": "2026-09-03",
           "time": "17:40",
           "venue": "Palau d’Esports del Reus Deportiu",
@@ -233,7 +266,7 @@
         },
         {
           "id": "p03",
-          "phase": "Fase de grups",
+          "phase": "Grup B",
           "date": "2026-09-05",
           "time": "09:30",
           "venue": "Palau d’Esports del Reus Deportiu",
@@ -244,7 +277,7 @@
         },
         {
           "id": "p04",
-          "phase": "Fase de grups",
+          "phase": "Grup B",
           "date": "2026-09-05",
           "time": "10:30",
           "venue": "Palau d’Esports del Reus Deportiu",
@@ -255,7 +288,7 @@
         },
         {
           "id": "p05",
-          "phase": "Fase de grups",
+          "phase": "Grup A",
           "date": "2026-09-05",
           "time": "10:30",
           "venue": "Pavelló Joan Rebull",
@@ -266,7 +299,7 @@
         },
         {
           "id": "p06",
-          "phase": "Fase de grups",
+          "phase": "Grup A",
           "date": "2026-09-05",
           "time": "12:30",
           "venue": "Palau d’Esports del Reus Deportiu",
@@ -277,7 +310,7 @@
         },
         {
           "id": "p07",
-          "phase": "Fase de grups",
+          "phase": "Grup A",
           "date": "2026-09-05",
           "time": "15:30",
           "venue": "Pavelló Joan Rebull",
@@ -288,7 +321,7 @@
         },
         {
           "id": "p08",
-          "phase": "Fase de grups",
+          "phase": "Grup B",
           "date": "2026-09-05",
           "time": "16:30",
           "venue": "Palau d’Esports del Reus Deportiu",
@@ -299,7 +332,7 @@
         },
         {
           "id": "p09",
-          "phase": "Fase de grups",
+          "phase": "Grup B",
           "date": "2026-09-05",
           "time": "17:30",
           "venue": "Pavelló Joan Rebull",
@@ -310,7 +343,7 @@
         },
         {
           "id": "p10",
-          "phase": "Fase de grups",
+          "phase": "Grup A",
           "date": "2026-09-05",
           "time": "18:30",
           "venue": "Pavelló Joan Rebull",
@@ -321,7 +354,7 @@
         },
         {
           "id": "p11",
-          "phase": "Fase de grups",
+          "phase": "Grup A",
           "date": "2026-09-05",
           "time": "19:30",
           "venue": "Pavelló Joan Rebull",
@@ -332,7 +365,7 @@
         },
         {
           "id": "p12",
-          "phase": "Fase de grups",
+          "phase": "Grup B",
           "date": "2026-09-06",
           "time": "10:30",
           "venue": "Pavelló Joan Rebull",
@@ -347,24 +380,37 @@
           "date": "2026-09-06",
           "time": "14:30",
           "venue": "Palau d’Esports del Reus Deportiu",
-          "home": "",
-          "away": "",
+          "home": "@A1",
+          "away": "@B1",
           "homeScore": null,
           "awayScore": null
         }
-      ]
+      ],
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      }
     },
     {
       "id": "infantil",
       "label": "Infantil",
       "groups": {
-        "A": [],
-        "B": []
+        "A": [
+          "Reus Deportiu A",
+          "Reus Deportiu B",
+          "CP Voltregà"
+        ],
+        "B": [
+          "FC Barcelona",
+          "CP Tordera",
+          "AACD Alcobacense"
+        ]
       },
       "fixtures": [
         {
           "id": "p01",
-          "phase": "Fase de grups",
+          "phase": "Grup A",
           "date": "2026-09-03",
           "time": "18:30",
           "venue": "Palau d’Esports del Reus Deportiu",
@@ -375,7 +421,7 @@
         },
         {
           "id": "p02",
-          "phase": "Fase de grups",
+          "phase": "Grup A",
           "date": "2026-09-05",
           "time": "11:30",
           "venue": "Palau d’Esports del Reus Deportiu",
@@ -386,7 +432,7 @@
         },
         {
           "id": "p03",
-          "phase": "Fase de grups",
+          "phase": "Grup B",
           "date": "2026-09-05",
           "time": "11:30",
           "venue": "Pavelló Joan Rebull",
@@ -397,7 +443,7 @@
         },
         {
           "id": "p04",
-          "phase": "Fase de grups",
+          "phase": "Grup B",
           "date": "2026-09-05",
           "time": "13:30",
           "venue": "Palau d’Esports del Reus Deportiu",
@@ -408,7 +454,7 @@
         },
         {
           "id": "p05",
-          "phase": "Fase de grups",
+          "phase": "Grup A",
           "date": "2026-09-05",
           "time": "18:30",
           "venue": "Palau d’Esports del Reus Deportiu",
@@ -419,7 +465,7 @@
         },
         {
           "id": "p06",
-          "phase": "Fase de grups",
+          "phase": "Grup B",
           "date": "2026-09-05",
           "time": "19:30",
           "venue": "Palau d’Esports del Reus Deportiu",
@@ -434,8 +480,8 @@
           "date": "2026-09-06",
           "time": "10:30",
           "venue": "Palau d’Esports del Reus Deportiu",
-          "home": "",
-          "away": "",
+          "home": "@A1",
+          "away": "@B2",
           "homeScore": null,
           "awayScore": null
         },
@@ -445,8 +491,8 @@
           "date": "2026-09-06",
           "time": "11:30",
           "venue": "Palau d’Esports del Reus Deportiu",
-          "home": "",
-          "away": "",
+          "home": "@B1",
+          "away": "@A2",
           "homeScore": null,
           "awayScore": null
         },
@@ -461,19 +507,32 @@
           "homeScore": null,
           "awayScore": null
         }
-      ]
+      ],
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      }
     },
     {
       "id": "juvenil",
       "label": "Juvenil",
       "groups": {
-        "A": [],
-        "B": []
+        "A": [
+          "Reus Deportiu A",
+          "Reus Deportiu B",
+          "FC Barcelona"
+        ],
+        "B": [
+          "Reus Deportiu C",
+          "CP Riudoms",
+          "CP Tordera"
+        ]
       },
       "fixtures": [
         {
           "id": "p01",
-          "phase": "Fase de grups",
+          "phase": "Grup A",
           "date": "2026-09-03",
           "time": "19:20",
           "venue": "Palau d’Esports del Reus Deportiu",
@@ -484,7 +543,7 @@
         },
         {
           "id": "p02",
-          "phase": "Fase de grups",
+          "phase": "Grup B",
           "date": "2026-09-03",
           "time": "20:10",
           "venue": "Palau d’Esports del Reus Deportiu",
@@ -495,7 +554,7 @@
         },
         {
           "id": "p03",
-          "phase": "Fase de grups",
+          "phase": "Grup A",
           "date": "2026-09-05",
           "time": "12:30",
           "venue": "Pavelló Joan Rebull",
@@ -506,7 +565,7 @@
         },
         {
           "id": "p04",
-          "phase": "Fase de grups",
+          "phase": "Grup B",
           "date": "2026-09-05",
           "time": "14:30",
           "venue": "Palau d’Esports del Reus Deportiu",
@@ -517,7 +576,7 @@
         },
         {
           "id": "p05",
-          "phase": "Fase de grups",
+          "phase": "Grup A",
           "date": "2026-09-05",
           "time": "15:30",
           "venue": "Palau d’Esports del Reus Deportiu",
@@ -528,7 +587,7 @@
         },
         {
           "id": "p06",
-          "phase": "Fase de grups",
+          "phase": "Grup B",
           "date": "2026-09-05",
           "time": "20:30",
           "venue": "Pavelló Joan Rebull",
@@ -543,8 +602,8 @@
           "date": "2026-09-06",
           "time": "12:30",
           "venue": "Palau d’Esports del Reus Deportiu",
-          "home": "",
-          "away": "",
+          "home": "@A1",
+          "away": "@B2",
           "homeScore": null,
           "awayScore": null
         },
@@ -554,8 +613,8 @@
           "date": "2026-09-06",
           "time": "13:30",
           "venue": "Palau d’Esports del Reus Deportiu",
-          "home": "",
-          "away": "",
+          "home": "@B1",
+          "away": "@A2",
           "homeScore": null,
           "awayScore": null
         },
@@ -570,7 +629,12 @@
           "homeScore": null,
           "awayScore": null
         }
-      ]
+      ],
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      }
     },
     {
       "id": "junior",

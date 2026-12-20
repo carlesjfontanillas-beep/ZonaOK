@@ -406,3 +406,5 @@ body .zok-friendly-dialog.zok-tournament-in-app-view[open]:has(>.zok-friendly-fo
 
 .zok-tournament-in-app-view.zok-tournament-covered{visibility:hidden;pointer-events:none}
 body.zok-tournament-in-app .zok-tournament-subview[open]{z-index:101}
+
+.zok-app-tournament-bar>.zok-app-tournament-back[hidden]{display:none!important}

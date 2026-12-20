@@ -185,7 +185,12 @@
           "home": "@guany:i-sf1",
           "away": "@guany:i-sf2"
         }
-      ]
+      ],
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      }
     },
     {
       "id": "a",
@@ -302,7 +307,12 @@
           "home": "@guany:a-sf1",
           "away": "@guany:a-sf2"
         }
-      ]
+      ],
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      }
     },
     {
       "id": "j",
@@ -419,7 +429,12 @@
           "home": "@guany:j-sf1",
           "away": "@guany:j-sf2"
         }
-      ]
+      ],
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      }
     }
   ]
 }
