@@ -138,11 +138,24 @@ function fixtureIdentity(row){
  if(!key)return null;
  const [,leagueId,matchId]=key.split(':');return {key:leagueId+'|'+matchId,leagueId,matchId,url:''};
 }
+async function automaticArchiveId(row){
+ if(!eligible(row))return '';
+ const iso=String(row.iso||'').slice(0,10),time=String(row.time||'').slice(0,5),labels=[row.home,row.away,row.competition].map(norm);
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(iso)||!/^\d{2}:\d{2}$/.test(time)||labels.some(l=>!l)||labels[0]===labels[1])return '';
+ const bytes=new TextEncoder().encode(JSON.stringify([iso,time,...labels]));
+ const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)).slice(0,16), b=>b.toString(16).padStart(2,'0')).join('');
+ return 'HC:A:'+iso.replace(/-/g,'')+':'+hash;
+}
 async function readPublic(row){
- const id=eligible(row)?getShared(row)?.id||keyFor(row,true):'';
- if(!id)return null;
- let feed;
- try{feed=await call(id);}catch(error){if(error.message==='404')return null;throw error;}
+ if(!eligible(row))return null;
+ const primary=getShared(row)?.id||keyFor(row,true);
+ let id=primary,feed;
+ try{if(id)feed=await call(id);}catch(error){if(error.message!=='404')throw error;}
+ if(!feed){
+  id=await automaticArchiveId(row);
+  if(!id||id===primary)return null;
+  try{feed=await call(id);}catch(error){if(error.message==='404')return null;throw error;}
+ }
  if(feed?.source!=='community'||feed.matchId!==id||!Number.isInteger(feed.revision)||!Array.isArray(feed.events))throw Error('invalid community feed');
  const seen=new Set(),events=[];
  for(const x of feed.events.slice(0,400)){
