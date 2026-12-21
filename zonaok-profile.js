@@ -57,6 +57,8 @@
  const fed=document.querySelector('#zok-cir-fed'), area=document.querySelector('#zok-cir-area'), search=document.querySelector('#zok-cir-search'), category=document.querySelector('#zok-cir-category');
  const all=new Map();const loading=new Set(Object.keys(files));const failed=new Set();
  const modeToPicker={all:'all',cat:'fecapa',esp:'rfep',ws:'ws'};
+ let pdfCategories={},indexLoading=true;
+ load('zonaok-circulars-categories.json').then(d=>{if(d.schema==='zonaok-circulars-categories-v1'&&d.items&&typeof d.items==='object'&&!Array.isArray(d.items))pdfCategories=Object.fromEntries(Object.entries(d.items).map(([url,value])=>[docLink(url),value]).filter(([url])=>url))}).catch(()=>{}).finally(()=>{indexLoading=false;render()});
  const params=new URL(location.href).searchParams, param=params.get('federacio');
  const requestedCategory=params.get('categoria');
  if([...category.options].some(o=>o.value===requestedCategory))category.value=requestedCategory;
@@ -68,6 +70,16 @@
  window.addEventListener('storage',e=>{if(!e.key||e.key==='ZONAOK_FAVORITS_V1')prefs()});
  nav?.addEventListener('click',e=>{if(e.defaultPrevented)return;const b=e.target.closest('button[data-tab],button[data-destination]');if(!b)return;const dest=b.dataset.destination||b.dataset.tab;if(dest)location.href='index.html?tab='+encodeURIComponent(dest)});
  window.addEventListener('zonaok:federacio-canvi',e=>{fed.value=modeToPicker[e.detail]||'all';fed.dispatchEvent(new Event('change'))});
+ let arcExtra=new Map();
+ load('zonaok-arc-sessions.json').then(data=>{
+  if(!Array.isArray(data))return;
+  for(const z of data){
+   const url=docLink(z?.url);if(!url)continue;
+   if(!arcExtra.has(url))arcExtra.set(url,{cats:new Set(),areas:new Set()});
+   const x=arcExtra.get(url);if(z.category)x.cats.add(z.category);if(z.area)x.areas.add(z.area);
+  }
+  render();
+ }).catch(()=>{});
  const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
  const tag=(n,t)=>{const e=document.createElement(n);if(t)e.textContent=t;return e};
  const detail=document.querySelector('#zok-cir-detail');
@@ -90,7 +102,7 @@
   if(d.schema!=='zonaok-circulars-resums-v1'||!Array.isArray(d.items))return;
   for(const z of d.items){const url=docLink(z?.url);if(url&&(z.intro||z.facts?.length||z.points?.length))summaries.set(url,z)}
   if(detail?.open)renderSummary();
-  if(category.value!=='all')render();
+  if(category.value!=='all'||search.value.trim())render();
  }).catch(()=>{});
  function showDetail(z,meta){
   if(!detail?.showModal){location.href=z.url;return}
@@ -106,39 +118,82 @@
   ['junior',/\bjunior(?:s|es)?\b/],['minifem',/\bmini[\s-]*fem(?:eni|enino)?\b/],
   ['senior',/\bsenior(?:s|es)?\b/],['veterans',/\bveteran(?:s|os|as|es)?\b/]
  ];
- for(const age of [11,13,15,17])categoryPatterns.push(['fem'+age,new RegExp('\\b(?:fem(?:eni|enina)?\\s*[-–]?\\s*(?:u|sub\\s*[-–]?)?\\s*'+age+'|'+age+'\\s*fem(?:eni|enina)?)\\b')]);
+ for(const age of [11,13,15,17])categoryPatterns.push(['fem'+age,new RegExp('\\b(?:fem(?:eni|enina)?\\s*\\.?\\s*[-–]?\\s*(?:u|sub\\s*[-–]?)?\\s*'+age+'|'+age+'\\s*fem(?:eni|enina)?)\\b')]);
  for(const age of [11,13,15,17,19,20,23])categoryPatterns.push(['u'+age,new RegExp('\\b(?:under|sub|u|s)\\s*[-–]?\\s*'+age+'\\b')]);
- function tagsFor(z){
+ const selectedCategoryNames=Object.fromEntries([...category.options].map(o=>[o.value,o.textContent]));
+ const cleanCategoryText=s=>norm(s).replace(/[_\s]+/g,' ').replace(/\u00ad/g,'').trim();
+ function textCategories(text){
+  const evidence=cleanCategoryText(text);
+  const hits=new Set(categoryPatterns.filter(([,pattern])=>pattern.test(evidence)).map(([k])=>k));
+  // A spaced or hyphenated Prebenjamí is not a Benjamí mention.
+  if(hits.has('prebenjami')&&!categoryPatterns[2][1].test(evidence.replace(/\bpre[\s-]*benjami(?:n|ns|nes|s)?\b/g,'')))hits.delete('benjami');
+  return hits;
+ }
+ function metadata(z,includeHeading=true){
   const summary=summaries.get(z.url);
-  const own=(Array.isArray(z.categories)?z.categories:[z.category]).filter(Boolean).join(' ');
-  const explicit=norm(own);
-  const text=norm([z.title,z.label,z.description,summary?.title,summary?.intro,...(Array.isArray(summary?.points)?summary.points:[]),...(Array.isArray(summary?.facts)?summary.facts.map(f=>f?.value):[])].filter(Boolean).join(' '));
-  const evidence=z.f==='arc'&&explicit?explicit:explicit+' '+text;
-  if(z.appliesToAllCategories===true||/\b(?:totes les categories|todas las categorias|all age categories|all categories)\b/.test(evidence))return new Set(['all']);
-  const matched=new Set(categoryPatterns.filter(([,pattern])=>pattern.test(evidence)).map(([k])=>k));
-  // A prebenjamí spelling with a space/hyphen must not also count as Benjamí.
-  if(matched.has('prebenjami')&&!categoryPatterns[2][1].test(evidence.replace(/\bpre[\s-]*benjami(?:n|ns|nes|s)?\b/g,'')))matched.delete('benjami');
-  return matched;
+  const own=Array.isArray(z.categories)?z.categories:[z.category];
+  return [...own,includeHeading?z.title:'',z.label,z.description,summary?.title,summary?.intro,
+   ...(Array.isArray(summary?.points)?summary.points:[]),
+   ...(Array.isArray(summary?.facts)?summary.facts.map(f=>f?.value):[])].filter(Boolean).join(' ');
+ }
+ function tagsFor(z,text){
+  const specific=z.f==='arc'?metadata(z,false):text;
+  const tags=textCategories(specific);
+  const indexed=pdfCategories[z.url]?.categories;
+  if(Array.isArray(indexed))for(const code of indexed)if(Object.hasOwn(selectedCategoryNames,code))tags.add(code);
+  if(z.f==='arc'&&!tags.size)for(const tag of textCategories(text))tags.add(tag);
+  if(z.appliesToAllCategories===true||/\b(?:totes les categories|todas las categorias|all age categories|all categories)\b/.test(cleanCategoryText(specific)))tags.add('all');
+  return tags;
+ }
+ function categoryQuery(query){
+  const candidate=query.replace(/^(?:categoria|categories|categorias)(?:\s+de)?\s+/,'');
+  for(const [code,pattern] of categoryPatterns){
+   const match=candidate.match(pattern);
+   if(match?.[0]===candidate)return code;
+  }
+  return '';
  }
  const sourceShort={fecapa:'HC · FECAPA',rfep:'HE · RFEP',ws:'WS · World Skate',arc:'ARC'};
  function render(){
-  const family=fed.value, scope=area.value, query=norm(search.value).trim();
-  area.parentElement.hidden=family!=='fecapa';
+  const family=fed.value, query=cleanCategoryText(search.value), queryCategory=categoryQuery(query);
+  area.disabled=family!=='fecapa'&&family!=='all';
+  if(area.disabled)area.value='all';
+  const scope=area.value;
+  const specificArea=scope!=='all';
   fed.closest('.zok-cir-tools').dataset.selectedFed=family;
   root.replaceChildren();
   let rows=[];
   for(const [f,d] of all){
-   if(family==='arc'&&f==='fecapa'||family==='all'&&f==='fecapa'){
-    const arcDocs=Array.isArray(d.sections?.calendari?.docs)?d.sections.calendari.docs:[]; const arcUrls=new Set(); for(const z of arcDocs){const url=docLink(z.url);if(!url)continue;arcUrls.add(url);rows.push({...z,f:'arc',url,s:z.category||'Convocatòries'})}
-    for(const z of Array.isArray(d.sessions)?d.sessions:[]){const url=docLink(z.url);if(url&&!arcUrls.has(url))rows.push({f:'arc',url,title:[z.title,z.category].filter(Boolean).join(' · '),date:z.date,s:z.area||'Catalunya',label:[z.start,z.end,z.place].filter(Boolean).join(' · ')})}
+   if(!specificArea&&f==='fecapa'&&(family==='arc'||family==='all')){
+    const arcDocs=Array.isArray(d.sections?.calendari?.docs)?d.sections.calendari.docs:[],arcUrls=new Set();
+    for(const z of arcDocs){
+     const url=docLink(z.url);if(!url)continue;arcUrls.add(url);
+     rows.push({...z,f:'arc',url,categories:[...(Array.isArray(z.categories)?z.categories:[z.category]),...(arcExtra.get(url)?.cats||[])],s:z.territorial?'Territorials':'Convocatòries'});
+    }
+    for(const [url,{cats,areas}] of arcExtra)if(!arcUrls.has(url)){
+     arcUrls.add(url);
+     rows.push({f:'arc',url,title:'Tecnificació ARC · '+[...areas].join(' i '),s:[...areas].join(' · '),categories:[...cats],label:[...cats].join(' · ')});
+    }
+    for(const z of Array.isArray(d.sessions)?d.sessions:[]){const url=docLink(z.url);if(url&&!arcUrls.has(url)){arcUrls.add(url);rows.push({f:'arc',url,title:[z.title,z.category].filter(Boolean).join(' · '),category:z.category,date:z.date,s:z.area||'Catalunya',label:[z.start,z.end,z.place].filter(Boolean).join(' · ')})}}
+
    }
-   if(family!=='all'&&family!==f)continue;
+   if(family!=='all'&&family!==f||specificArea&&f!=='fecapa')continue;
    for(const [id,sec] of Object.entries(d.sections||{})){
-    if(f==='fecapa'&&(id==='calendari'||family===f&&scope!=='all'&&scope!==id))continue;
+    if(f==='fecapa'&&(id==='calendari'||specificArea&&scope!==id))continue;
     for(const z of Array.isArray(sec.docs)?sec.docs:[]){const url=docLink(z.url);if(url)rows.push({...z,f,url,s:sec.title||''})}
    }
   }
-  rows=rows.filter(z=>{if(category.value!=='all'){const codes=tagsFor(z);if(!codes.has(category.value)&&!codes.has('all'))return false}return !query||norm([z.title,z.label,z.s,names[z.f]].join(' ')).includes(query)}).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''),'ca')||String(a.title).localeCompare(String(b.title),'ca'));
+  const hasCategoryFilter=category.value!=='all'||!!queryCategory;
+  const limited=hasCategoryFilter?new Set(rows.filter(z=>!['text','ocr'].includes(pdfCategories[z.url]?.coverage)).map(z=>z.url)).size:0;
+  if(hasCategoryFilter||query)rows=rows.filter(z=>{
+   const text=metadata(z),codes=tagsFor(z,text);
+   const matches=code=>codes.has(code)||codes.has('all');
+   if(category.value!=='all'&&!matches(category.value))return false;
+   if(queryCategory)return matches(queryCategory);
+   const searchable=cleanCategoryText([text,z.s,names[z.f],...[...codes].map(k=>selectedCategoryNames[k])].join(' '));
+   return !query||query.split(/\s+/).every(word=>searchable.includes(word));
+  });
+  rows.sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''),'ca')||String(a.title).localeCompare(String(b.title),'ca'));
   const unique=new Set();
   for(const z of rows){
    const sig=z.f+'|'+z.url+'|'+(z.f==='arc'?z.date+'|'+z.label:'');if(unique.has(sig))continue;unique.add(sig);
@@ -159,9 +214,10 @@
    if(z.label&&z.label!==z.title)item.append(tag('small',z.label));
    actions.append(summary,link);item.append(actions);root.append(item)
   }
-  const sources=family==='all'?Object.keys(files):[family==='arc'?'fecapa':family];
+  const sources=specificArea?['fecapa']:family==='all'?Object.keys(files):[family==='arc'?'fecapa':family];
   const errors=sources.filter(f=>failed.has(f)).map(f=>names[f]);
-  status.textContent=[sources.some(f=>loading.has(f))?'Carregant les circulars…':'',errors.length?'Ara mateix no es poden carregar: '+errors.join(', ')+'.':'',!unique.size&&!sources.some(f=>loading.has(f))&&!errors.length?'No hi ha documents amb aquest filtre.':''].filter(Boolean).join(' ');
+  const pending=sources.some(f=>loading.has(f))||hasCategoryFilter&&indexLoading;
+  status.textContent=[pending?'Carregant les circulars…':'',errors.length?'Ara mateix no es poden carregar: '+errors.join(', ')+'.':'',!unique.size&&!pending&&!errors.length?'No hi ha documents amb aquest filtre.':'',hasCategoryFilter&&!pending&&limited?'Alguns PDF només es poden cercar pel títol o el resum.':''].filter(Boolean).join(' ');
   watch();
  }
  for(const field of [fed,area,category,search])field.addEventListener(field===search?'input':'change',()=>{if(field===fed||field===category){const u=new URL(location.href);if(fed.value==='all')u.searchParams.delete('federacio');else u.searchParams.set('federacio',fed.value);if(category.value==='all')u.searchParams.delete('categoria');else u.searchParams.set('categoria',category.value);history.replaceState(null,'',u)}render()});

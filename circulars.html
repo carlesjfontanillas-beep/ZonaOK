@@ -13,7 +13,7 @@
 <script src="zonaok-admin-device.js?v=20261126-admin-device1" defer></script>
 <script src="zonaok-nav-shared.js?v=20261214-agenda-setmanes1" defer></script>
 <script src="jugadors-nav.js?v=20261209-icones-directes4" defer></script>
-<script src="zonaok-profile.js?v=20261221-circulars5" defer></script>
+<script src="zonaok-profile.js?v=20261221-circulars-categories1" defer></script>
 
 <script src="zonaok-federacions.js?v=20261212-ws-acta-inapp4" defer></script><style id="zok-circulars-layout">
 .zok-cir-tools.zok-info-controls{margin:0 0 16px;gap:8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
@@ -26,7 +26,9 @@ body main.app .zok-cir-tools .zok-info-inside-field input[type="search"]{padding
 .zok-info-page .zok-fed-switch button[aria-pressed=true]{border-color:#e8bc71;color:#ffcf80;background:#254765}
 @media(max-width:365px){.zok-info-page .zok-fed-switch button{padding:0 .24rem;font-size:.67rem}.zok-info-page .zok-header-actions{gap:4px}}
 
-.zok-cir-tools .zok-cir-search-field{grid-column:1/-1}
+body main.app .zok-cir-tools .zok-info-inside-field{grid-column:auto;min-width:0}
+body main.app .zok-cir-tools select:disabled{opacity:.62;cursor:default}
+.zok-cir-tools .zok-info-inside-label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .zok-cir-list article[data-circular-summary]{cursor:pointer}
 .zok-cir-list .zok-cir-summary-button{font:650 .83rem system-ui;min-height:44px;padding:4px 11px;background:#1a4461;color:#e8f5ff;border:1px solid #6caccf;border-radius:9px;cursor:pointer}
 .zok-cir-list .zok-cir-card-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
@@ -47,7 +49,6 @@ body main.app .zok-cir-tools .zok-info-inside-field input[type="search"]{padding
 #zok-cir-detail :focus-visible{outline:2px solid #ffd47c;outline-offset:2px}
 
 body main.app .zok-cir-tools.zok-info-controls:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}
-.zok-cir-tools .zok-cir-area-field{grid-column:1/-1}
 .zok-cir-list [data-doc-fed=fecapa],.zok-cir-tools[data-selected-fed=fecapa]{--zok-cir-source:#29a9df}
 .zok-cir-list [data-doc-fed=rfep],.zok-cir-tools[data-selected-fed=rfep]{--zok-cir-source:#e59b36}
 .zok-cir-list [data-doc-fed=ws],.zok-cir-tools[data-selected-fed=ws]{--zok-cir-source:#42c9a5}
@@ -85,9 +86,9 @@ body main.app .zok-cir-tools[data-selected-fed] #zok-cir-fed{border-color:var(--
 <p>Circulars, comunicats, normativa i convocatòries oficials d’hoquei patins.</p>
 <div class="zok-info-controls zok-cir-tools">
 <label class="zok-info-inside-field"><span class="zok-info-inside-label">Federació o programa</span><select id="zok-cir-fed"><option value="all">Totes</option><option value="fecapa">FECAPA</option><option value="rfep">RFEP</option><option value="ws">World Skate</option><option value="arc">ARC</option></select></label>
-<label class="zok-info-inside-field"><span class="zok-info-inside-label">Categoria</span><select id="zok-cir-category"><option value="all">Totes les categories</option><option value="escoleta">Escoleta</option><option value="prebenjami">Prebenjamí</option><option value="benjami">Benjamí</option><option value="alevi">Aleví</option><option value="infantil">Infantil</option><option value="juvenil">Juvenil</option><option value="junior">Júnior</option><option value="minifem">Minifem</option><option value="fem11">Fem11</option><option value="fem13">Fem13</option><option value="fem15">Fem15</option><option value="fem17">Fem17</option><option value="senior">Sènior</option><option value="veterans">Veterans</option><option value="u11">Sub-11 / U11</option><option value="u13">Sub-13 / U13</option><option value="u15">Sub-15 / U15</option><option value="u17">Sub-17 / U17</option><option value="u19">Sub-19 / U19</option><option value="u20">Sub-20 / U20</option><option value="u23">Sub-23 / U23</option></select></label>
-<label class="zok-info-inside-field zok-cir-area-field" hidden><span class="zok-info-inside-label">Àmbit</span><select id="zok-cir-area"><option value="all">Tots els àmbits</option><option value="cat">Catalunya</option><option value="bcn">Barcelona</option><option value="girona">Girona</option><option value="lleida">Lleida</option><option value="tgn">Tarragona</option><option value="rules">Reglaments</option></select></label>
-<label class="zok-info-inside-field zok-cir-search-field"><input type="search" id="zok-cir-search" aria-label="Cerca" placeholder="Què busques?"></label>
+<label class="zok-info-inside-field"><span class="zok-info-inside-label">Categoria</span><select id="zok-cir-category"><option value="all">Totes</option><option value="escoleta">Escoleta</option><option value="prebenjami">Prebenjamí</option><option value="benjami">Benjamí</option><option value="alevi">Aleví</option><option value="infantil">Infantil</option><option value="juvenil">Juvenil</option><option value="junior">Júnior</option><option value="minifem">Minifem</option><option value="fem11">Fem11</option><option value="fem13">Fem13</option><option value="fem15">Fem15</option><option value="fem17">Fem17</option><option value="senior">Sènior</option><option value="veterans">Veterans</option><option value="u11">Sub-11 / U11</option><option value="u13">Sub-13 / U13</option><option value="u15">Sub-15 / U15</option><option value="u17">Sub-17 / U17</option><option value="u19">Sub-19 / U19</option><option value="u20">Sub-20 / U20</option><option value="u23">Sub-23 / U23</option></select></label>
+<label class="zok-info-inside-field zok-cir-area-field"><span class="zok-info-inside-label">Àmbit</span><select id="zok-cir-area"><option value="all">Tots els àmbits</option><option value="cat">Catalunya</option><option value="bcn">Barcelona</option><option value="girona">Girona</option><option value="lleida">Lleida</option><option value="tgn">Tarragona</option><option value="rules">Reglaments</option></select></label>
+<label class="zok-info-inside-field zok-cir-search-field"><span class="zok-info-inside-label">Cerca</span><input type="search" id="zok-cir-search" aria-label="Cerca" placeholder="Què busques?"></label>
 </div><p id="zok-cir-status" role="status">Carregant les circulars…</p>
 <div class="zok-cir-list" id="zok-cir-results"></div>
 <noscript><a href="circulars-fecapa.html">FECAPA</a> · <a href="circulars-rfep.html">RFEP</a> · <a href="https://europe.worldskate.org/rink-hockey/documentation/">World Skate</a> · <a href="circulars-arc.html">ARC</a></noscript>
