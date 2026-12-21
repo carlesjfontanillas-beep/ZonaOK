@@ -507,3 +507,11 @@ body main.app #home-cards[data-visors="8"]>.zok-bracket-pending>.teams{display:n
 
 /* Vista d’un partit: el dubte és una superposició gran, no un fons. */
 #home-cards[data-visors="1"]>.zok-bracket-pending>.zok-bracket-watermark{z-index:20;font-size:clamp(160px,54vw,340px);opacity:.24;pointer-events:none}
+
+.zok-friendly-live-keepers{min-width:0;margin:0;padding:7px 9px;border:1px solid #477594;border-radius:10px}
+.zok-friendly-live-keepers legend{font-weight:750;color:#ffdc95;padding:0 4px}
+.zok-friendly-live-keeper-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.zok-friendly-live-keepers .zok-friendly-field{min-width:0}
+.zok-friendly-live-history li{flex-wrap:wrap}
+.zok-friendly-live-history li>.zok-friendly-field{flex:1 1 100%;min-width:0}
+.zok-friendly-live :is(.zok-friendly-live-keepers,.zok-friendly-live-history) [hidden]{display:none!important}

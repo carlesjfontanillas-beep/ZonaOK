@@ -1012,7 +1012,7 @@ if(typeof document!=='undefined')(()=>{
  function category(label){return {id:id(),label,groups:{A:[],B:[]},points:kindOf(draft)==='ok4x4'?{win:null,draw:null,loss:null}:{win:3,draw:1,loss:0},fixtures:[]}}
  const teamList=s=>[...new Set(s.split(';').map(s=>s.trim()).filter(Boolean))];
  function field(container,title,type,value,update,opts={}){
-  const l=elt('label',title,opts.wide?'wide':null),x=document.createElement(opts.items?'select':'input');l.append(x);container.append(l);
+  const l=elt('label',title,opts.wide?'wide':null),x=document.createElement(opts.items?'select':'input');l.append(x);container.append(l);x.setAttribute('aria-label',title);
   if(opts.items)for(const [v,t] of opts.items){let o=elt('option',t);o.value=v;x.append(o)}
   else{x.type=type;if(type==='number'){x.min='0';x.max='99'}if(opts.placeholder)x.placeholder=opts.placeholder;if(type==='text')x.maxLength=160}
   x.value=value??'';x.required=!!opts.required;
@@ -1023,6 +1023,38 @@ if(typeof document!=='undefined')(()=>{
  form.addEventListener('invalid',e=>{
   for(let n=e.target.parentElement;n&&n!==form;n=n.parentElement)if(n.tagName==='DETAILS')n.open=true;
  },true);
+ function fixtureHasAnnotations(f){
+  return score(f)||!!f.winner||!!f.matchLog?.length||!!f.activeKeepers||!!f.playerStats;
+ }
+ async function editDraftMatch(c,f){
+  const r=resolve(c).find(x=>x.id===f.id);
+  if(!r?.home||!r.away||same(r.home,r.away)||!isTournamentDate(f.date)||!/^([01]\d|2[0-3]):[0-5]\d$/.test(f.time||'')){
+   status.textContent='Confirma els dos equips, la data i l’hora abans d’obrir Edita partit.';return;
+  }
+  if(f.lockedSides&&(!same(f.lockedSides.home,r.home)||!same(f.lockedSides.away,r.away))){
+   status.textContent='Els equips ja no coincideixen amb els de les anotacions desades.';return;
+  }
+  const owner=draft,categoryName=c.label||'Torneig',kind=kindOf(draft);
+  const makeSide=name=>({name,scope:'HC',category:categoryName,roster:(c.rosters?.[name]||[]).map(p=>({...p,playerId:p.id||p.playerId}))});
+  const data={id:('draft-'+owner.id+'-'+c.id+'-'+f.id).slice(0,60),category:categoryName,home:makeSide(r.home),away:makeSide(r.away),date:f.date,time:f.time,venue:f.venue||'',homeScore:f.homeScore,awayScore:f.awayScore,playerStats:f.playerStats,matchLog:f.matchLog,activeKeepers:f.activeKeepers,tournamentWinner:f.winner,tournament:{kind,phase:f.phase}};
+  const save=async row=>{
+   const live=resolve(c).find(x=>x.id===f.id);
+   if(draft!==owner||!live||!same(live.home,r.home)||!same(live.away,r.away)||f.date!==data.date||f.time!==data.time)throw Error('La fitxa del partit ha canviat. Torna a obrir l’editor.');
+   const old={...f};
+   f.homeScore=row.homeScore;f.awayScore=row.awayScore;
+   for(const [to,from] of [['winner','tournamentWinner'],['matchLog','matchLog'],['activeKeepers','activeKeepers'],['playerStats','playerStats']]){
+    if(row[from])f[to]=row[from];else delete f[to];
+   }
+   if(fixtureHasAnnotations(f))f.lockedSides={home:r.home,away:r.away};else delete f.lockedSides;
+   owner.name=$('name').value.trim();owner.location=$('venue-edit').value.trim();
+   try{await putDraft({id:owner.id,draft:structuredClone(owner),revision:editingRev,savedAt:Date.now()});}
+   catch(e){for(const k of Object.keys(f))delete f[k];Object.assign(f,old);throw e;}
+   showRemoveDraft();status.textContent='Partit desat a l’esborrany d’aquest dispositiu.';preview();
+  };
+  if(inApp){if(!await window.ZonaOKOpenTournamentDraftMatch?.(data,save))status.textContent='Ara no s’ha pogut obrir Edita partit.';}
+  else if(window.ZonaOKFriendlies?.openDraftMatch)void window.ZonaOKFriendlies.openDraftMatch(data,save);
+  else status.textContent='Ara no s’ha pogut obrir Edita partit.';
+ }
  function renderEdit(){
   const opened=boxStates(ed);
   ed.replaceChildren();categoryChoices();
@@ -1106,12 +1138,14 @@ if(typeof document!=='undefined')(()=>{
       if(f[k]&&!values.has(f[k]))values.set(f[k],label(f[k]));
       return values;
      };
-     const picker=field(side,title,'text',f[k],set(k),{items:pickItems(),required:true,wide:true});
+     const picker=field(side,title,'text',f[k],value=>{
+      if(fixtureHasAnnotations(f)&&value!==f[k]){picker.value=f[k];status.textContent='El partit ja té marcador o anotacions. No es poden canviar els equips.';return;}
+      set(k)(value);
+     },{items:pickItems(),required:true,wide:true});
      picker.addEventListener('focus',()=>{picker.replaceChildren();for(const [val,txt] of pickItems()){const o=elt('option',txt);o.value=val;picker.append(o)}picker.value=f[k]||'';});
-     const scoreKey=k==='home'?'homeScore':'awayScore';
-     field(side,k==='home'?'Gols local':'Gols visitant','number',f[scoreKey],set(scoreKey));
     }
-    field(actions,'Guanyador si empat','text',f.winner,set('winner'),{items:[['','Pendent'],['home','Local'],['away','Visitant']]});
+    const liveEditor=elt('button','Edita partit');liveEditor.type='button';liveEditor.onclick=()=>void editDraftMatch(c,f);
+    actions.append(liveEditor);
     const del=elt('button','Treu partit');del.type='button';del.onclick=()=>{
      if(c.fixtures.some(x=>x!==f&&[x.home,x.away].some(ref=>ref==='@guany:'+f.id||ref==='@perd:'+f.id))){
       status.textContent='Aquest partit alimenta un altre creuament. Canvia primer el local o el visitant del partit següent.';return;
@@ -1225,7 +1259,12 @@ if(typeof document!=='undefined')(()=>{
    }
    if(kindOf(draft)==='hockey'&&!draft.categories.some(c=>c.fixtures.length))throw Error('Afegeix almenys un partit abans de publicar.');
    status.textContent='Publicant el torneig…';
-   const p=await post({action:'upsert',revision:editingRev,tournament:draft});
+   const publishable=structuredClone(draft);
+   for(const c of publishable.categories)for(const f of c.fixtures){
+    delete f.matchLog;delete f.activeKeepers;delete f.playerStats;
+    if(!score(f))delete f.lockedSides;
+   }
+   const p=await post({action:'upsert',revision:editingRev,tournament:publishable});
    if(!p.confirmed||p.action!=='upsert'||p.id!==draft.id||!Number.isInteger(p.revision))throw Error('No s’ha pogut confirmar la publicació.');
    editingRev=p.revision;
    const check=await pull(registry+'?id='+encodeURIComponent(p.id));
