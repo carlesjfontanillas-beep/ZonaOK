@@ -1252,13 +1252,6 @@ if(typeof document!=='undefined')(()=>{
   open(updated);form.querySelector('button[type=submit]').hidden=true;
   status.textContent='Estàs editant una còpia en aquest dispositiu. Els canvis no modifiquen el programa públic.';
  };
- $('export-draft').onclick=()=>{
-  if(!draft)return;
-  const tournament={...draft,name:$('name').value.trim(),location:$('venue-edit').value.trim()};
-  const a=elt('a'),url=URL.createObjectURL(new Blob([JSON.stringify({schema:'zonaok-torneig-esborrany-v1',tournament},null,2)],{type:'application/json'}));
-  a.href=url;a.download='ZonaOK-torneig-esborrany.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
- };
-
  venueSearch();
  form.onsubmit=async e=>{
   e.preventDefault();const button=form.querySelector('button[type=submit]');if(button.disabled||!draft||archiveDraftIds.has(draft.id)||!canPublish(draft))return;button.disabled=true;draft.name=$('name').value.trim();draft.location=$('venue-edit').value.trim();
