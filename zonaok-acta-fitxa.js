@@ -170,7 +170,7 @@ let active=null,cache=null,heCache=null;
 async function json(path,gz=false){const r=await fetch(path,{cache:'no-cache',credentials:'same-origin'});if(!r.ok)throw Error('HTTP '+r.status);if(gz){if(typeof DecompressionStream==='undefined')throw Error('gzip');return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).json()}return r.json()}
 function loadedPlayers(){const d=root.ZonaOKJugadors;if(!d?.loaded||d.preview)return null;return {trusted:true,players:Object.fromEntries(d.players.map(p=>[p.playerId,p])),matchAppearances:d.appearances}}
 function data(){if(!cache){cache=Promise.allSettled([json('zonaok-tots-partits.json'),loadedPlayers()||json('imports/jugadors-master.json.gz',true),json('imports/jugadors-maintenance-state.json')]).then(xs=>xs.map(x=>x.status==='fulfilled'?x.value:null));setTimeout(()=>{cache=null},60000)}return cache}
-function heData(){if(!heCache){heCache=json('esp/actes.json').catch(()=>null);setTimeout(()=>{heCache=null},60000)}return heCache}
+function heData(){if(root.ZonaOKFederacions?.loadActes)return root.ZonaOKFederacions.loadActes();if(!heCache){heCache=json('esp/actes.json').catch(()=>null);setTimeout(()=>{heCache=null},60000)}return heCache}
 const keeperIndexes=new Map();
 function loadKeeperDefaults(scope){
  const K=root.ZonaOKKeepers;if(!K)return Promise.resolve();

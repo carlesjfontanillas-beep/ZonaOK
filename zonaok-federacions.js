@@ -20,7 +20,7 @@ const isWSName=v=>/^WSE (?:CHAMPIONS LEAGUE|CUP)\b/i.test(String(v||'').trim());
 function teamAllowed(id,mode=current){const cat=String(id).split('|').slice(2).join(' '),europe=isWSName(cat)||/^WS[:|]/i.test(String(id));return mode==='all'||(mode==='ws'?europe:europe?false:mode==='esp'?isState(cat):!isState(cat));}
 function clubAllowed(name,mode=current,raw=[]){if(mode==='all')return true;const n=norm(name);const match=t=>{const k=norm(t);return k&&(k===n||k.startsWith(n+' ')||n.startsWith(k+' ')||(/^(?:BARCA|FC BARCELONA)$/.test(n)&&/^(?:BAR|BARCA|FC BARCELONA)(?: |$)/.test(k))||(/^(?:CP )?SANT CELONI$/.test(n)&&/^CPSC(?:[AB]| [AB])?$/.test(k)))};if(mode==='ws')return wsRows().some(r=>match(r.home)||match(r.away));if(mode==='esp'){const p=cache.get('classificacions');return Object.values(p?.competitions||{}).some(g=>g.standings.some(r=>match(r.team)))||(cache.get('agenda')?.rows||[]).some(r=>match(r.home)||match(r.away));}return !raw.length||raw.some(r=>isCat(r)&&(match(r.home)||match(r.away)));}
 const cache=new Map(),pending=new Map(),failures=new Set();
-const kinds=['agenda','classificacions','jugadors-parcial','actes-parcials','clubs','resultats','directe'];
+const kinds=['agenda','classificacions','jugadors-parcial','actes-parcials','actes','clubs','resultats','directe'];
 const stamp=p=>p?.capturedAt||p?.reconciledAt||'';
 function fixtureRows(p){
  const seen=new Set(),out=[];
@@ -59,17 +59,19 @@ function standingsPacket(p){
 // Live HE JSON is already public on GitHub. Read it directly to avoid waiting
 // for the next Pages build; use the existing Pages copy if unavailable.
 const liveKind=k=>k==='directe'||k==='resultats';
+const actaKind=k=>k==='actes-parcials'||k==='actes';
 const sourceStamp=p=>Math.max(0,...[p?.capturedAt,p?.reconciledAt,p?.finalsSenseIdCapturedAt].map(v=>Date.parse(v)).filter(Number.isFinite));
 async function fetchHE(kind){
  const local=new URL('esp/'+kind+'.json',document.baseURI);
- if(liveKind(kind)){
+ if(liveKind(kind)||actaKind(kind)){
   const raw='https://raw.githubusercontent.com/carlesjfontanillas-beep/ZonaOK/main/esp/'+kind+'.json?v='+Math.floor(Date.now()/30000);
   try{
    const r=await fetch(raw,{cache:'no-store',signal:AbortSignal.timeout(4500)});
    if(r.ok){const p=await r.json();if(p?.source==='RFEP'&&Array.isArray(p.rows))return p;}
   }catch{}
  }
- const r=await fetch(local,{cache:'no-cache'});
+ if(actaKind(kind))local.searchParams.set('v',String(Math.floor(Date.now()/30000)));
+ const r=await fetch(local,{cache:actaKind(kind)?'no-store':'no-cache'});
  if(!r.ok)throw Error('HTTP '+r.status);
  return r.json();
 }
@@ -81,7 +83,7 @@ function load(kind,force=false){
   const p=filterPacket(raw);
   if(p?.source!=='RFEP'||(kind==='classificacions'?!p.competitions||typeof p.competitions!=='object':!Array.isArray(p.rows)))throw Error('Format HE incorrecte');
   const data=kind==='agenda'?{...p,rows:fixtureRows(p),pendingRows:pendingFixtureRows(p)}:kind==='classificacions'?standingsPacket(p):p;
-  if(liveKind(kind)&&cache.has(kind)&&sourceStamp(data)<sourceStamp(cache.get(kind)))return cache.get(kind);
+  if((liveKind(kind)||actaKind(kind))&&cache.has(kind)&&sourceStamp(data)<sourceStamp(cache.get(kind)))return cache.get(kind);
   cache.set(kind,data);failures.delete(kind);return data;
  }).catch(e=>{failures.add(kind);if(cache.has(kind))return cache.get(kind);return null}).finally(()=>pending.delete(kind));
  pending.set(kind,job);return job;
@@ -122,7 +124,7 @@ const validScore=r=>[r.homeScore,r.awayScore].every(v=>v!==null&&v!==undefined&&
       const observed=r.scoreUpdatedAt||r.capturedAt||packet.capturedAt||'';
       const previous=a.scoreCapturedAt||a.scoreUpdatedAt||'';
       if(Number.isFinite(Date.parse(observed))&&Number.isFinite(Date.parse(previous))&&Date.parse(observed)<Date.parse(previous))return a;
-      return {...a,status:r.status,...(r.videoUrl?{videoUrl:r.videoUrl}:{}),...(validScore(r)?{homeScore:Number(r.homeScore),awayScore:Number(r.awayScore),scoreSource:'HE directe',scoreCapturedAt:observed}:{})};
+      return {...a,...(!mid(a)&&id(r)?{officialMatchId:mid(r),matchId:'HE:'+mid(r),id:'HE:'+mid(r)}:{}),status:r.status,...(r.videoUrl?{videoUrl:r.videoUrl}:{}),...(validScore(r)?{homeScore:Number(r.homeScore),awayScore:Number(r.awayScore),scoreSource:'HE directe',scoreCapturedAt:observed}:{})};
     });
   }
   function mergeHEPublished(rows,results,live){
@@ -241,7 +243,26 @@ function wsOpenActa(r){
  return true;
 }
 window.ZonaOKWSActa={open:wsOpenActa};
-function hasActa(r){if(ws(r))return !!wsActa(r)||!!wsPartial(r);if(!he(r))return false;const p=cache.get('actes-parcials');if(p!==actaPacket){actaPacket=p;actaKeys=new Set((p?.rows||[]).filter(a=>a.summaryRowCount>0||a.officialValidated===true).map(heActaKey).filter(Boolean));}const k=heActaKey(r);return !!k&&actaKeys.has(k);}
+let fullActaPacket=null,lastFullActaCheck=0;
+function hasActa(r){
+ if(ws(r))return !!wsActa(r)||!!wsPartial(r);
+ if(!he(r))return false;
+ const p=cache.get('actes-parcials'),full=cache.get('actes');
+ if(p!==actaPacket||full!==fullActaPacket){
+  actaPacket=p;fullActaPacket=full;
+  actaKeys=new Set([...(p?.rows||[]),...(full?.rows||[])].filter(a=>a.summaryRowCount>0||a.officialValidated===true||a.summary?.rows?.length>0||a.official?.rows?.length>0).map(heActaKey).filter(Boolean));
+ }
+ const k=heActaKey(r);return !!k&&actaKeys.has(k);
+}
+function loadActes(){const index=cache.get('actes-parcials'),full=cache.get('actes');return load('actes',!full||sourceStamp(index)>sourceStamp(full));}
+async function ensureActes(rows,refreshIndex=true){
+ const index=refreshIndex?await load('actes-parcials',true):cache.get('actes-parcials');
+ if((rows||[]).some(r=>he(r)&&heActaKey(r)&&!hasActa(r))){
+  const full=cache.get('actes'),outdated=!full||sourceStamp(index)>sourceStamp(full);
+  if(outdated||Date.now()-lastFullActaCheck>=300000){lastFullActaCheck=Date.now();await load('actes',true);}
+ }
+ return index;
+}
 function ready(force=false){return Promise.all([...(current==='all'||current==='esp'?[load('agenda',force),load('classificacions',force),load('actes-parcials',force),load('resultats',force),load('directe',force)]:[]),...(current==='all'||current==='ws'?wsKinds.map(loadWS):[])])}
 function announce(){
  if(!notice)return;
@@ -294,7 +315,7 @@ function markMatch(node,row,top,date){
  if(date)markFederation(node,row,date);
 }
 
-const api={isWSName,loadWS,ws,wsRows,wsStandings,wsActa,wsPartial,wsEvents,hiddenCompetition,filterPacket,federationCode,markFederation,markMatch,hasActa,get mode(){return current},load,ready,refresh,agendaRows,heRows,mergeHEPublished,standings,isState,isCat,he,allowRow,fixtureRows,standingsPacket,teamAllowed,clubAllowed,get(kind){return cache.get(kind)},failed:k=>failures.has(k)};
+const api={isWSName,loadWS,ws,wsRows,wsStandings,wsActa,wsPartial,wsEvents,hiddenCompetition,filterPacket,federationCode,markFederation,markMatch,hasActa,ensureActes,loadActes,get mode(){return current},load,ready,refresh,agendaRows,heRows,mergeHEPublished,standings,isState,isCat,he,allowRow,fixtureRows,standingsPacket,teamAllowed,clubAllowed,get(kind){return cache.get(kind)},failed:k=>failures.has(k)};
 window.ZonaOKFederacions=api;
 if(typeof module!=='undefined'&&module.exports){module.exports=api;return}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
