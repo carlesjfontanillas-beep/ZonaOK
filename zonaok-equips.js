@@ -265,50 +265,80 @@ function openTeam(t,ui=teamScreen('FITXA DE L’EQUIP')){const {d,body}=ui;const
  body.append(el('small','zok-eq-muted','Dades oficials importades · cobertura segons les dades disponibles.'));};render()}
 let listBody=null;
 function bindPreferredOrder(bar){
+ const filled=()=>[...bar.querySelectorAll('button[data-preferred-id]')];
+ const empty=()=>bar.querySelector('.empty');
+ const restore=original=>original.forEach(b=>bar.insertBefore(b,empty()));
+ const persist=original=>{
+   const order=filled();
+   if(order.every((b,i)=>b===original[i]))return true;
+   const saved=read(),byId=new Map(saved.map(f=>[f.type+'|'+f.key,f]));
+   const next=order.map(b=>byId.get(b.dataset.preferredId));
+   if(next.length===saved.length&&new Set(next).size===next.length&&next.every(Boolean)){
+     try{savePrefs(next);return true}catch{}
+   }
+   restore(original);alert('No s’ha pogut desar l’ordre.');return false;
+ };
  let drag=null,timer=0,suppressUntil=0;
- const filled=()=>Array.from(bar.children).filter(b=>b.dataset.preferredId);
- const finish=(save)=>{clearTimeout(timer);if(!drag)return;const d=drag;drag=null;if(!d.active)return;d.b.classList.remove('zok-eq-moving');if(save){const saved=read(),byId=new Map(saved.map(f=>[f.type+'|'+f.key,f])),ordered=filled().map(b=>byId.get(b.dataset.preferredId)).filter(Boolean);if(ordered.length===saved.length)try{savePrefs(ordered);bar.dispatchEvent(new Event('zonaok:preferred-order'))}catch{d.original.forEach(b=>bar.insertBefore(b,bar.querySelector('.empty')));alert('No s’ha pogut desar l’ordre.')}}else d.original.forEach(b=>bar.insertBefore(b,bar.querySelector('.empty')));suppressUntil=Date.now()+850};
- bar.addEventListener('pointerdown',e=>{const b=e.target.closest('button[data-preferred-id]');if(!b||!e.isPrimary||e.button!==0)return;finish(false);suppressUntil=0;drag={b,id:e.pointerId,x:e.clientX,y:e.clientY,active:false,original:filled()};timer=setTimeout(()=>{if(!drag||!b.isConnected)return;drag.active=true;b.classList.add('zok-eq-moving');try{bar.setPointerCapture(drag.id)}catch{}},500)});
- bar.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;if(!drag.active){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>9)finish(false);return}e.preventDefault();const target=filled().filter(b=>b!==drag.b).find(b=>e.clientX<b.getBoundingClientRect().left+b.getBoundingClientRect().width/2);bar.insertBefore(drag.b,target||bar.querySelector('.empty'))});
- bar.addEventListener('pointerup',e=>{if(drag?.id===e.pointerId)finish(true)});bar.addEventListener('pointercancel',()=>finish(false));bar.addEventListener('lostpointercapture',()=>finish(false));bar.addEventListener('pointerleave',()=>{if(drag&&!drag.active)finish(false)});bar.addEventListener('contextmenu',e=>{if(e.target.closest('[data-preferred-id]'))e.preventDefault()});bar.addEventListener('click',e=>{if(e.target.closest('[data-preferred-id]')&&(drag?.active||Date.now()<suppressUntil)){e.preventDefault();e.stopImmediatePropagation()}},true);
-}
-function addPreferredOrder(bar,meta,container){
- const toggle=button('↕ Ordena',()=>{panel.hidden=!panel.hidden;toggle.setAttribute('aria-expanded',String(!panel.hidden));if(!panel.hidden)draw()},'zok-eq-order-toggle');
- const panel=el('div','zok-eq-order-panel');
- panel.id='zok-eq-preferred-order';panel.hidden=true;
- toggle.setAttribute('aria-controls',panel.id);toggle.setAttribute('aria-expanded','false');
- toggle.setAttribute('aria-label','Ordena els preferits');
- const status=el('span','zok-eq-order-status');
- status.setAttribute('role','status');
- function draw(focusId,direction){
-   const keys=[...bar.querySelectorAll('[data-preferred-id]')];
-   const list=el('ol','zok-eq-order-list');
-   let focus=null;
-   keys.forEach((q,i)=>{
-     const row=el('li'),label=el('span','zok-eq-order-name');
-     label.append(q.querySelector('.zok-eq-crest').cloneNode(true),el('span','',q.title));
-     const controls=el('div','zok-eq-order-controls');
-     const move=(step)=>{
-       const saved=read(),id=x=>x.type+'|'+x.key,j=saved.findIndex(x=>id(x)===q.dataset.preferredId);
-       if(j<0||j+step<0||j+step>=saved.length)return;
-       const [item]=saved.splice(j,1);saved.splice(j+step,0,item);
-       try{savePrefs(saved)}catch{status.textContent='No s’ha pogut desar l’ordre.';return}
-       for(const entry of saved){const control=keys.find(k=>k.dataset.preferredId===id(entry));if(control)bar.insertBefore(control,bar.querySelector('.empty'))}
-       draw(q.dataset.preferredId,step);
-       status.textContent=q.title+' · posició '+(j+step+1)+' de '+saved.length;
-     };
-     const up=button('↑',()=>move(-1)),down=button('↓',()=>move(1));
-     up.disabled=i===0;down.disabled=i===keys.length-1;
-     up.setAttribute('aria-label','Puja '+q.title);down.setAttribute('aria-label','Baixa '+q.title);
-     if(q.dataset.preferredId===focusId){const preferred=direction<0?up:down;focus=preferred.disabled?(direction<0?down:up):preferred}
-     controls.append(up,down);row.append(label,controls);list.append(row);
-   });
-   panel.replaceChildren(list,status);
-   focus?.focus({preventScroll:true});
- }
- bar.addEventListener('zonaok:preferred-order',()=>{if(!panel.hidden)draw()});
- panel.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();toggle.click();toggle.focus()}});
- meta.append(toggle);container.append(panel);
+ const escape=e=>{if(e.key==='Escape'){e.preventDefault();finish(false)}};
+ const finish=(save)=>{
+   clearTimeout(timer);
+   if(!drag)return;
+   const d=drag;drag=null;
+   if(!d.active)return;
+   document.removeEventListener('keydown',escape,true);
+   d.b.classList.remove('zok-eq-moving');d.b.style.removeProperty('--zok-drag-x');
+   bar.classList.remove('zok-eq-dragging');suppressUntil=Date.now()+650;
+   if(save)persist(d.original);else restore(d.original);
+ };
+ const start=(b,id,x,y,touch)=>{
+   if(!b||filled().length<2)return;
+   finish(false);suppressUntil=0;
+   drag={b,id,x,y,touch,active:false,original:filled()};
+   timer=setTimeout(()=>{
+     if(!drag||!b.isConnected)return;
+     drag.active=true;drag.offset=x-b.getBoundingClientRect().left;
+     b.classList.add('zok-eq-moving');bar.classList.add('zok-eq-dragging');
+     document.addEventListener('keydown',escape,true);
+     if(!touch)try{bar.setPointerCapture(id)}catch{}
+   },430);
+ };
+ const move=(x,y,event)=>{
+   const d=drag;if(!d)return;
+   if(!d.active){if(Math.hypot(x-d.x,y-d.y)>9)finish(false);return}
+   if(event.cancelable)event.preventDefault();
+   const center=x-d.offset+d.b.offsetWidth/2, clip=bar.getBoundingClientRect();
+   const target=filled().filter(b=>b!==d.b).find(b=>{const box=b.getBoundingClientRect();return center<box.left+box.width/2});
+   const before=target||empty();
+   if(d.b.nextElementSibling!==before)bar.insertBefore(d.b,before);
+   d.b.style.setProperty('--zok-drag-x','0px');
+   const left=d.b.getBoundingClientRect().left;
+   const next=Math.max(clip.left,Math.min(x-d.offset,clip.right-d.b.offsetWidth));
+   d.b.style.setProperty('--zok-drag-x',(next-left)+'px');
+ };
+ const key=e=>e.target.closest('button[data-preferred-id]');
+ const touchFor=(e,id)=>Array.from(e.changedTouches).find(t=>t.identifier===id);
+ // Keep scrolling available before the hold. After it, only the dragged crest moves.
+ bar.addEventListener('touchstart',e=>{
+   if(e.touches.length!==1){finish(false);return}
+   const t=e.changedTouches[0];if(t)start(key(e),t.identifier,t.clientX,t.clientY,true);
+ },{passive:true});
+ bar.addEventListener('touchmove',e=>{if(drag?.touch){const t=touchFor(e,drag.id);if(t)move(t.clientX,t.clientY,e)}},{passive:false});
+ bar.addEventListener('touchend',e=>{if(drag?.touch&&touchFor(e,drag.id)){if(drag.active&&e.cancelable)e.preventDefault();finish(true)}},{passive:false});
+ bar.addEventListener('touchcancel',()=>{if(drag?.touch)finish(false)});
+ bar.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch'&&e.isPrimary&&e.button===0)start(key(e),e.pointerId,e.clientX,e.clientY,false)});
+ bar.addEventListener('pointermove',e=>{if(drag&&!drag.touch&&drag.id===e.pointerId)move(e.clientX,e.clientY,e)});
+ bar.addEventListener('pointerup',e=>{if(drag&&!drag.touch&&drag.id===e.pointerId)finish(true)});
+ for(const type of ['pointercancel','lostpointercapture'])bar.addEventListener(type,()=>{if(drag&&!drag.touch)finish(false)});
+ bar.addEventListener('pointerleave',()=>{if(drag&&!drag.touch&&!drag.active)finish(false)});
+ bar.addEventListener('contextmenu',e=>{if(key(e))e.preventDefault()});
+ bar.addEventListener('click',e=>{if(key(e)&&(drag?.active||Date.now()<suppressUntil)){e.preventDefault();e.stopImmediatePropagation()}},true);
+ bar.addEventListener('keydown',e=>{
+   if(!e.altKey||!['ArrowLeft','ArrowRight'].includes(e.key))return;
+   const b=key(e),order=filled(),i=order.indexOf(b),step=e.key==='ArrowLeft'?-1:1;
+   if(i<0||!order[i+step])return;
+   e.preventDefault();bar.insertBefore(b,step<0?order[i-1]:order[i+1].nextElementSibling);
+   persist(order);b.focus({preventScroll:true});
+ });
 }
 function selectableTeam(t){return [...t.competitions].some(competition=>allowed({federation:t.federation,competition}));}
 function availableClubOptions(){
@@ -344,9 +374,9 @@ function renderList(){if(!listBody)return;const b=listBody;b.replaceChildren();c
  const categories=[...new Set([...teams.values()].filter(selectableTeam).flatMap(t=>[t.category,...t.competitions]))].sort((a,b)=>a.localeCompare(b,'ca',{numeric:true}));
  function field(title,placeholder,options,selected,onPick){const wrap=el('div','zok-eq-field'),label=el('label','',title),shell=el('div','zok-eq-input-shell'),input=el('input'),menu=el('div','zok-eq-options');input.type='search';input.autocomplete='off';input.placeholder=options.find(o=>o.key===selected)?.label||placeholder;input.setAttribute('aria-label',title);menu.hidden=true;const clear=button('×',()=>{input.value='';onPick('')},'zok-eq-clear');clear.setAttribute('aria-label','Esborrar filtre '+title);shell.append(input,clear);wrap.append(shell,menu);const draw=()=>{menu.replaceChildren();const q=norm(input.value);const clubsOnly=title==='Club',filtered=options.filter(o=>clubsOnly?matchesClubOption(o,q):!q||norm(o.label).includes(q));for(const opt of [{key:'',label:clubsOnly?'Tots els clubs ('+options.length+')':placeholder},...filtered]){const b=button('',()=>{input.value='';onPick(opt.key)});b.append(el('span','zok-eq-option-name',opt.label));if(opt.scopes)b.append(el('small','zok-eq-option-scopes',opt.scopes));menu.append(b)}if(!filtered.length)menu.append(el('p','zok-eq-options-empty',clubsOnly?'No s’ha trobat cap club':'No s’ha trobat cap categoria'));menu.scrollTop=0;menu.hidden=false};input.addEventListener('focus',draw);input.addEventListener('input',draw);input.addEventListener('blur',()=>setTimeout(()=>{menu.hidden=true},180));menu.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')e.preventDefault()});return wrap}
  filt.append(field('Club','Filtre per club…',options,clubFilter,v=>{clubFilter=v;renderList()}),field('Competició / Categoria','Filtre per categoria…',categories.map(x=>({key:x,label:x})),catFilter,v=>{catFilter=v;renderList()}));b.append(filt);
- const bar=el('div','zok-eq-quick');for(const f of read()){const item=(f.type==='club'?clubs:teams).get(f.key)||f;const q=button('',()=>{if(f.type==='club'){clubFilter=f.key;favFilter=false;renderList()}else if(teams.has(f.key))openTeam(teams.get(f.key));else alert('Equip no disponible en les dades actuals.');},f.type==='club'?'club':'team');q.title=item.name+(f.type==='team'?' · '+(item.category||''):'');q.setAttribute('aria-label',q.title);q.dataset.preferredId=f.type+'|'+f.key;q.append(crest(item));if(f.type==='team'){const name=String(item.displayName||item.name||'').trim(),letter=name.match(/(?:^|[\s-])([A-Z])$/i)?.[1]?.toUpperCase()||'';const tag=preferredCategory(item);if(tag)q.append(el('span','zok-eq-category-tag',tag));if(letter)q.append(el('span','zok-eq-letter',letter))}bar.append(q)}for(let i=read().length;i<8;i++){const empty=button('+',()=>{favFilter=false;clubFilter='';catFilter='';renderList();listBody.querySelector('input')?.focus()},'empty');empty.title='Espai '+(i+1)+' de preferits · selecciona un club o equip';empty.setAttribute('aria-label',empty.title);bar.append(empty)}bindPreferredOrder(bar);b.append(bar);
+ const bar=el('div','zok-eq-quick');for(const f of read()){const item=(f.type==='club'?clubs:teams).get(f.key)||f;const q=button('',()=>{if(f.type==='club'){clubFilter=f.key;favFilter=false;renderList()}else if(teams.has(f.key))openTeam(teams.get(f.key));else alert('Equip no disponible en les dades actuals.');},f.type==='club'?'club':'team');q.title=item.name+(f.type==='team'?' · '+(item.category||''):'');q.setAttribute('aria-label',q.title);q.dataset.preferredId=f.type+'|'+f.key;q.setAttribute('aria-keyshortcuts','Alt+ArrowLeft Alt+ArrowRight');q.append(crest(item));if(f.type==='team'){const name=String(item.displayName||item.name||'').trim(),letter=name.match(/(?:^|[\s-])([A-Z])$/i)?.[1]?.toUpperCase()||'';const tag=preferredCategory(item);if(tag)q.append(el('span','zok-eq-category-tag',tag));if(letter)q.append(el('span','zok-eq-letter',letter))}bar.append(q)}for(let i=read().length;i<8;i++){const empty=button('+',()=>{favFilter=false;clubFilter='';catFilter='';renderList();listBody.querySelector('input')?.focus()},'empty');empty.title='Espai '+(i+1)+' de preferits · selecciona un club o equip';empty.setAttribute('aria-label',empty.title);bar.append(empty)}bindPreferredOrder(bar);b.append(bar);
  if(clubFilter&&clubs.has(clubFilter)){const c=clubs.get(clubFilter),line=el('div','zok-eq-teamhead');line.append(crest(c),el('strong','',c.name),star('club',c,renderList));b.append(line)}
- const fs=read();let globalPrefs={};try{globalPrefs=JSON.parse(localStorage.getItem('ZONAOK_FAVORITS_V1')||'{}')}catch{}const globalClubs=Array.isArray(globalPrefs.clubs)?globalPrefs.clubs:[];const globalMatch=t=>globalClubs.some(name=>{const n=clubLabelKey(name),actual=clubLabelKey(t.name),u=globalPrefs.clubLogoUrls?.[name];if(/\bNOIA\b/.test(n))return t.club==='HC|noia|'+(/\bVETERANS?\b/.test(n)?'veterans':'general');return (u&&clubKey(name,u,t.federation)===t.club)||clubLabelKey(clubs.get(t.club)?.name)===n||actual===n||actual.startsWith(n+' ')||(/^(BARCA|FC BARCELONA)$/.test(n)&&/^(BARCA|FC BARCELONA|FCBETERANS|FCBETRANS)( |$)/.test(actual))||(/^(CP )?SANT CELONI$/.test(n)&&/^(CP SANT CELONI|SANT CELONI|CPSC)( |$)/.test(actual))});const visible=[...teams.values()].filter(t=>selectableTeam(t)&&(!clubFilter||clubEquivalent(t.club,clubFilter))&&(!catFilter||t.category===catFilter||t.competitions.has(catFilter))&&(!favFilter||globalMatch(t)));const meta=el('div','zok-eq-preferred-meta');meta.append(el('small','zok-eq-muted',visible.length+' equips · '+season+' · Preferits '+fs.length+'/8'));b.append(meta);if(fs.length>1)addPreferredOrder(bar,meta,b);
+ const fs=read();let globalPrefs={};try{globalPrefs=JSON.parse(localStorage.getItem('ZONAOK_FAVORITS_V1')||'{}')}catch{}const globalClubs=Array.isArray(globalPrefs.clubs)?globalPrefs.clubs:[];const globalMatch=t=>globalClubs.some(name=>{const n=clubLabelKey(name),actual=clubLabelKey(t.name),u=globalPrefs.clubLogoUrls?.[name];if(/\bNOIA\b/.test(n))return t.club==='HC|noia|'+(/\bVETERANS?\b/.test(n)?'veterans':'general');return (u&&clubKey(name,u,t.federation)===t.club)||clubLabelKey(clubs.get(t.club)?.name)===n||actual===n||actual.startsWith(n+' ')||(/^(BARCA|FC BARCELONA)$/.test(n)&&/^(BARCA|FC BARCELONA|FCBETERANS|FCBETRANS)( |$)/.test(actual))||(/^(CP )?SANT CELONI$/.test(n)&&/^(CP SANT CELONI|SANT CELONI|CPSC)( |$)/.test(actual))});const visible=[...teams.values()].filter(t=>selectableTeam(t)&&(!clubFilter||clubEquivalent(t.club,clubFilter))&&(!catFilter||t.category===catFilter||t.competitions.has(catFilter))&&(!favFilter||globalMatch(t)));b.append(el('small','zok-eq-muted',visible.length+' equips · '+season+' · Preferits '+fs.length+'/8'));
  const cats=new Map(),order=['PREBENJAMI','BENJAMI','ALEVI','INFANTIL','JUVENIL','JUNIOR','FEM','NACIONAL CATALANA','SENIOR','VETERANS'];for(const t of visible){if(!cats.has(t.category))cats.set(t.category,new Map());const m=cats.get(t.category),s=[...t.subcategories][0]||t.category;if(!m.has(s))m.set(s,[]);m.get(s).push(t)}
  for(const [cat,subs] of [...cats].sort((a,b)=>(order.indexOf(a[0])<0?99:order.indexOf(a[0]))-(order.indexOf(b[0])<0?99:order.indexOf(b[0]))||a[0].localeCompare(b[0],'ca'))){const box=el('section','zok-eq-category-list');box.append(el('h3','zok-eq-category-heading',({PREBENJAMI:'PREBENJAMÍ',BENJAMI:'BENJAMÍ',ALEVI:'ALEVÍ',JUNIOR:'JÚNIOR',SENIOR:'SÈNIOR'})[cat]||cat));for(const [s,ts] of subs){const subbox=el('div','zok-eq-subcategory-list');subbox.append(el('h4','zok-eq-subcategory-heading',s+' · '+ts.length+(ts.length===1?' equip':' equips')));for(const t of ts.sort((a,b)=>a.name.localeCompare(b.name,'ca'))){const line=el('div','zok-eq-teamline'),go=button('',()=>openTeam(t),'zok-eq-open');go.append(crest(t),el('span','',(t.displayName||t.name)+' · '+t.federation));line.append(go,star('team',t,renderList));subbox.append(line)}box.append(subbox)}b.append(box)}
  if(!visible.length)b.append(el('p','','No hi ha equips amb aquests filtres.'));if(failures.length)b.append(el('p','zok-eq-muted','Cobertura parcial: '+failures.join(', ')));
@@ -383,8 +413,7 @@ body.zok-eq-mode #zok-equips-page{display:block!important}
 .zok-eq-tabs.zok-eq-four-tabs{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.zok-eq-four-tabs button{min-width:0;font-size:clamp(10px,2.9vw,14px);padding:10px 3px;white-space:nowrap;font-weight:700}
 .zok-eq-quick .zok-eq-category-tag{position:absolute;top:1px;left:2px;min-width:15px;height:12px;line-height:12px;padding:0 2px;border-radius:3px;background:#fbc252;color:#10283c;font-size:8px;font-weight:900;text-align:center;z-index:1}.zok-eq-quick .team:has(.zok-eq-category-tag) .zok-eq-crest{transform:none;width:23px;height:23px}.zok-eq-quick .zok-eq-letter{z-index:1}
 .zok-eq-dialog .zok-eq-tabs.zok-eq-team-tabs{display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-template-columns:none!important;gap:3px}.zok-eq-dialog .zok-eq-team-tabs button{min-width:0;padding:10px 2px!important;font-size:clamp(9px,2.7vw,12px)!important;font-weight:750;white-space:nowrap;line-height:1.2}.zok-eq-match-date{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-bottom:4px}.zok-eq-match-date a{font-size:11px;text-decoration:none;padding:2px 6px;border:1px solid #5b8299;border-radius:5px}.zok-eq-statgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.zok-eq-statcard{background:#173950;border:1px solid #456b83;border-radius:9px;padding:10px;display:grid;gap:3px}.zok-eq-statcard strong{color:#fbc252;font-size:23px}.zok-eq-statcard small{color:#b6d2e5}.zok-eq-performance{display:flex;height:10px;border-radius:8px;overflow:hidden;margin:12px 0 4px}
-.zok-eq-preferred-meta{display:flex;justify-content:space-between;align-items:center;gap:8px}.zok-eq-page .zok-eq-order-toggle{font-size:12px;color:#fbc252;white-space:nowrap;min-height:44px;padding:4px 10px}.zok-eq-order-panel:not([hidden]){margin-top:5px;padding:4px 8px;border:1px solid #456b83;border-radius:10px;background:#102b40}.zok-eq-order-list{margin:0;padding:0;list-style:none}.zok-eq-order-list li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0}.zok-eq-order-list li+li{border-top:1px solid #365970}.zok-eq-order-name{display:flex;align-items:center;gap:8px;min-width:0;font-size:13px;overflow-wrap:anywhere}.zok-eq-order-controls{display:flex;gap:4px;flex:none}.zok-eq-page .zok-eq-order-controls button{width:44px;height:44px;padding:0;color:#fbc252;font-weight:800}.zok-eq-page .zok-eq-order-controls button:disabled{opacity:.35;cursor:default}.zok-eq-order-status{display:block;color:#a8c6da;font-size:11px}.zok-eq-order-status:not(:empty){padding:4px 0}
-.zok-eq-quick [data-preferred-id]{touch-action:pan-y;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;cursor:grab}.zok-eq-quick [data-preferred-id] img{pointer-events:none;-webkit-user-drag:none}.zok-eq-quick .zok-eq-moving{outline:2px solid #fbc252!important;outline-offset:-3px;opacity:.65;cursor:grabbing;transform:scale(.94)}
+.zok-eq-quick [data-preferred-id]{position:relative;touch-action:pan-y;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;cursor:grab}.zok-eq-quick [data-preferred-id] img{pointer-events:none;-webkit-user-drag:none}.zok-eq-quick .zok-eq-moving{z-index:3;outline:2px solid #fbc252!important;outline-offset:-3px;box-shadow:0 2px 6px #000b;cursor:grabbing;transform:translateX(var(--zok-drag-x,0px))}.zok-eq-quick.zok-eq-dragging [data-preferred-id]:not(.zok-eq-moving){opacity:.7}
 .zok-eq-dialog button.zok-eq-standing-link,.zok-eq-dialog button.zok-fss-player-link{background:none;border:0;border-radius:0;color:inherit;padding:0;text-align:left;text-decoration:underline;text-underline-offset:2px;font:inherit;cursor:pointer}
  .zok-eq-dialog button.zok-eq-roster-sort{display:inline-flex;align-items:center;justify-content:center;gap:2px;width:100%;padding:4px 0;border:0;border-radius:3px;background:none;color:inherit;font:inherit;font-weight:700;white-space:nowrap}.zok-eq-sort-arrow{font-size:8px;opacity:.65}.zok-eq-roster-table th[aria-sort]:not([aria-sort="none"]) .zok-eq-sort-arrow{color:#fbc252;opacity:1}.zok-eq-roster-sort:focus-visible{outline:2px solid #fbc252;outline-offset:1px}
  .zok-eq-roster-title{display:block;color:#fbc252;margin:4px 0 10px}.zok-eq-roster-table{width:100%;border-collapse:collapse;font-size:12px;table-layout:auto;font-variant-numeric:tabular-nums}.zok-eq-roster-table th{background:#21485f;color:#b9dbec;font-size:10px;padding:7px 3px;text-align:center}.zok-eq-roster-table td{padding:9px 3px;border-bottom:1px solid #456b83;text-align:center}.zok-eq-roster-table tbody tr:nth-child(even){background:#173950}.zok-eq-roster-table .zok-eq-roster-name{text-align:left;min-width:100px}.zok-eq-roster-name a{color:#edf6ff;text-decoration:underline;text-underline-offset:2px;font-weight:700;overflow-wrap:anywhere}.zok-eq-roster-name small{display:block;color:#fbc252;font-size:10px}.zok-eq-card-icon{display:inline-block;width:8px;height:12px;border-radius:2px}.zok-eq-roster-table td:nth-child(3),.zok-eq-roster-table td:nth-child(4){font-weight:800;color:#fbc252}
