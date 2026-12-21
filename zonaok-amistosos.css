@@ -482,17 +482,21 @@ button.zok-open-tournament.zok-ok3x3-badge:focus-visible{outline-color:#a94819}
 .zok-friendly-match-actions:not(.zok-has-acta){grid-template-columns:repeat(2,minmax(0,1fr))}
 .match.zok-friendly-compact.zok-acta-available:focus-visible,.match.zok-friendly-results-card.zok-acta-available:focus-visible,.zok-jp-match.zok-acta-available:focus-visible{outline:2px solid #efbc64;outline-offset:2px}
 
-/* Franges possibles del quadre: sense marcador, edició ni alta de calendari. */
-.zok-bracket-slot{display:grid;align-content:center;justify-items:center;gap:2px;min-width:0;margin:3px 4px;padding:4px 5px;text-align:center;border:1px dashed #b18b3b;border-radius:8px;background:#102e44;color:#eef6fa;line-height:1.15;overflow-wrap:anywhere}
-.zok-bracket-slot>strong{color:#ffdc91;font-size:clamp(11px,3vw,15px)}
-.zok-bracket-slot[data-bracket-status="opponent"]>strong{color:#bae6fb}
-.zok-bracket-slot>small{font-size:clamp(10px,2.7vw,13px)}
-.zok-bracket-location{color:#d8eaf4}
-.zok-bracket-condition{color:#fee6ab}
+/* Franges del quadre: només fase i pista, amb una marca visual de dubte. */
+.zok-bracket-pending{position:relative;isolation:isolate}
+.zok-bracket-watermark{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-52%);z-index:-1;pointer-events:none;user-select:none;line-height:1;font-family:inherit;font-weight:900;font-size:clamp(54px,18vw,135px);color:var(--zok-bracket-mark,#44300c);opacity:.2}
+.zok-bracket-slot{display:grid;align-content:center;justify-items:center;gap:1px;min-width:0;margin:1px 3px;padding:1px 0;text-align:center;line-height:1.12;overflow-wrap:anywhere}
+.zok-bracket-location{font-size:clamp(10px,2.9vw,14px);color:inherit}
+.zok-bracket-opponent{font-size:clamp(9px,2.6vw,12px);color:inherit;font-weight:600}
+.zok-bracket-refs{display:none}
+.zok-friendly-player-card.zok-bracket-pending{--zok-bracket-mark:#f6cb80}
+.zok-friendly-player-card .zok-bracket-slot{justify-items:start;text-align:start;margin-inline:0}
 body main.app #home-cards:is([data-visors="1"],[data-visors="4"])>.zok-bracket-pending>.zok-bracket-slot{grid-row:4}
-#home-cards[data-visors="4"]>.zok-bracket-pending>.zok-bracket-slot{margin:0;padding:2px 3px;gap:1px}
-#home-cards[data-visors="4"]>.zok-bracket-pending>.zok-bracket-slot>*{font-size:clamp(8px,2.5vw,11px)}
-body main.app #home-cards[data-visors="8"]>.zok-bracket-pending>.zok-bracket-slot{grid-row:3;padding:1px 2px;margin:0;gap:1px;border-radius:4px}
+#home-cards[data-visors="4"]>.zok-bracket-pending>.zok-bracket-watermark{font-size:clamp(48px,15vw,80px)}
+#home-cards[data-visors="4"]>.zok-bracket-pending>.zok-bracket-slot{margin:0;padding:1px 2px}
+#home-cards[data-visors="4"]>.zok-bracket-pending>.zok-bracket-slot>*{font-size:clamp(9px,2.7vw,12px)}
+body main.app #home-cards[data-visors="8"]>.zok-bracket-pending>.zok-bracket-slot{grid-row:3;padding:1px 2px;margin:0}
 body main.app #home-cards[data-visors="8"]>.zok-bracket-pending>.teams{display:none!important}
-#home-cards[data-visors="8"]>.zok-bracket-pending>.zok-bracket-slot>*{font-size:clamp(7px,2.3vw,10px)}
-#home-cards[data-visors="8"]>.zok-bracket-pending .zok-bracket-condition{display:none}
+#home-cards[data-visors="8"]>.zok-bracket-pending>.zok-bracket-watermark{font-size:clamp(26px,9vw,54px)}
+#home-cards[data-visors="8"]>.zok-bracket-pending>.zok-bracket-slot>*{font-size:clamp(7px,2.4vw,10px)}
+#home-cards[data-visors="8"]>.zok-bracket-pending .zok-bracket-refs{display:block}

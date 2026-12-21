@@ -1094,12 +1094,25 @@ function friendlyMore(r,iconOnly=false){
 }
 function bracketSlot(r){
  const n=make('div','zok-bracket-slot');
- const title=make('strong','',bracketLabel(r));n.append(title);n.dataset.bracketStatus=r.bracketDisplay?.status||'waiting';
- const path=(r.bracketDisplay?.reasons||[]).join(' o ');
- if(path)n.title=[bracketLabel(r),path,r.venue].filter(Boolean).join(' · ');
- if(path)n.append(make('small','zok-bracket-condition',path));
- if(r.tournament.phase||r.venue)n.append(make('small','zok-bracket-location',[r.tournament.phase,r.venue].filter(Boolean).join(' · ')));
+ const status=r.bracketDisplay?.status||'waiting',knownOpponent=status==='opponent';
+ const phase=r.tournament.phase,venue=r.venue;
+ const court=String(venue||'').replace(/^CEM Horta\s*·\s*/i,'').replace(/^Pista\s+/i,'').replace(/\s*\((?:terratzo|parquet)\)\s*$/i,'');
+ const label=[phase,court].filter(Boolean).join(' · ');
+ const teams=r.home.name+' – '+r.away.name;
+ const reason=(r.bracketDisplay?.reasons||[]).join(' o ');
+ const details=[bracketLabel(r),phase,venue,teams,reason].filter(Boolean).join(' · ');
+ n.dataset.bracketStatus=status;n.setAttribute('role','group');n.setAttribute('aria-label',details);n.title=details;
+ if(label)n.append(make('strong','zok-bracket-location',label));
+ if(knownOpponent)n.append(make('small','zok-bracket-opponent','Rival pendent'));
+ const refs=make('small','zok-bracket-refs',teams);refs.setAttribute('aria-hidden','true');n.append(refs);
  return n;
+}
+function markProvisionalBracket(card,r){
+ const status=r.bracketDisplay?.status||'waiting';
+ card.classList.add('zok-bracket-pending');card.dataset.zokBracketStatus=status;
+ if(status==='opponent')return;
+ const mark=make('span','zok-bracket-watermark','?');mark.setAttribute('aria-hidden','true');
+ card.append(mark);
 }
 function drawCard(r,compact=false){
  const provisional=provisionalBracket(r);
@@ -1125,9 +1138,9 @@ function drawCard(r,compact=false){
   return d;
  };
  const score=device||r;
- const middle=make('div','middle');middle.append(make('div','score',score.homeScore===null?'– : –':score.homeScore+' : '+score.awayScore),make('small','score-note',device?'Només en aquest dispositiu':score.homeScore===null?'Pendent':'Resultat'));
+ const middle=make('div','middle');if(!provisional)middle.append(make('div','score',score.homeScore===null?'– : –':score.homeScore+' : '+score.awayScore),make('small','score-note',device?'Només en aquest dispositiu':score.homeScore===null?'Pendent':'Resultat'));
  teams.append(side(r.home,'home'),middle,side(r.away,'away'));
- if(provisional){card.classList.add('zok-bracket-pending');card.dataset.zokBracketStatus=r.bracketDisplay?.status||'waiting';}
+ if(provisional)markProvisionalBracket(card,r);
  if(compact){
    card.classList.add('zok-friendly-compact');
    // La temporada amaga .match-top; el distintiu ha d'anar a la capçalera visible.
@@ -1435,13 +1448,13 @@ function drawPlayerCard(r,ownSide){
  const main=make('div','zok-jp-match-content'),side=make('div','zok-jp-match-side');
  const title=make('strong','',r.date+' · '+(ownSide==='home'?r.away.name:ownSide==='away'?r.home.name:r.home.name+' – '+r.away.name));
  const head=make('div','zok-friendly-player-heading');head.append(title,friendlyBadge(r));
- const footer=make('p','zok-jp-note',r.category+' · '+labelTime(r)+durationSuffix(r)+' · Participació no confirmada');
- main.append(head,footer);if(provisional)main.append(bracketSlot(r));
+ const footer=make('p','zok-jp-note',r.category+' · '+labelTime(r)+durationSuffix(r)+(provisional?'':' · Participació no confirmada'));
+ main.append(head,footer);if(provisional){markProvisionalBracket(c,r);main.append(bracketSlot(r));}
  let kind='unknown';
  if(r.homeScore!==null&&ownSide){const own=r[ownSide+'Score'],opp=r[(ownSide==='home'?'away':'home')+'Score'];kind=own>opp?'win':own<opp?'loss':'draw';}
  const score=make('strong','zok-jp-match-score '+kind,r.homeScore===null?'— : —':r.homeScore+' : '+r.awayScore);
  if(r.homeScore===null)score.setAttribute('aria-label','Sense resultat');
- side.append(score);if(!provisional)side.append(friendlyMore(r));c.append(main,side);applyEntryColor(c,r);return provisional?c:bindFriendlyDetailCard(c,r);
+ if(!provisional){side.append(score,friendlyMore(r));c.append(main,side);}else c.append(main);applyEntryColor(c,r);return provisional?c:bindFriendlyDetailCard(c,r);
 }
 function paintPlayerMatches(host,v,rows,now){
  if(v.before&&!v.before.isConnected)return;
