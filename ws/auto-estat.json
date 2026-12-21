@@ -17,7 +17,7 @@
       "finalObservedAt": "2026-12-11T14:38:02.139843+00:00",
       "attempts": 2,
       "lastError": "Incomplete or unstable source",
-      "lastAttemptAt": "2026-12-21T19:01:39.104256+00:00"
+      "lastAttemptAt": "2026-12-21T23:17:20.511440+00:00"
     },
     "standings:352:": {
       "kind": "standings",
@@ -26,7 +26,7 @@
       "finalObservedAt": "2026-12-11T14:01:47.581002+00:00",
       "attempts": 2,
       "lastError": "Incomplete or unstable source",
-      "lastAttemptAt": "2026-12-21T19:01:56.080280+00:00"
+      "lastAttemptAt": "2026-12-21T23:17:37.276253+00:00"
     },
     "roster:339:1191": {
       "kind": "roster",
@@ -531,15 +531,16 @@
       "attempts": 2,
       "lastError": "Incomplete or unstable source",
       "lastAttemptAt": "2026-12-21T19:02:50.659459+00:00",
-      "profileReaderRevision": "stats-overlay-v1"
+      "profileReaderRevision": "stats-overlay-v1",
+      "status": "awaiting-participation"
     },
     "profile:339:1178:223": {
       "kind": "profile",
       "league": "339",
       "id": "1178:223",
-      "attempts": 1,
+      "attempts": 2,
       "lastError": "Incomplete or unstable source",
-      "lastAttemptAt": "2026-12-18T00:47:40.192341+00:00",
+      "lastAttemptAt": "2026-12-21T23:17:54.242268+00:00",
       "profileReaderRevision": "stats-overlay-v1"
     },
     "profile:339:1178:2330": {
@@ -2346,16 +2347,17 @@
       "id": "1225:6872",
       "attempts": 1,
       "lastError": "Incomplete or unstable source",
-      "profileReaderRevision": "stats-overlay-v1",
-      "lastAttemptAt": "2026-12-21T19:03:07.614949+00:00"
+      "lastAttemptAt": "2026-12-21T19:03:07.614949+00:00",
+      "profileReaderRevision": "stats-overlay-v1"
     },
     "profile:352:1225:7724": {
       "kind": "profile",
       "league": "352",
       "id": "1225:7724",
-      "attempts": 0,
-      "lastError": "",
-      "profileReaderRevision": "stats-overlay-v1"
+      "attempts": 1,
+      "lastError": "Incomplete or unstable source",
+      "profileReaderRevision": "stats-overlay-v1",
+      "lastAttemptAt": "2026-12-21T23:18:11.046919+00:00"
     },
     "profile:352:1225:9840": {
       "kind": "profile",
@@ -2639,5 +2641,5 @@
     }
   },
   "initialized": true,
-  "lastBlockAt": "2026-12-21T19:02:32.974092+00:00"
+  "lastBlockAt": "2026-12-21T23:17:00.085731+00:00"
 }
