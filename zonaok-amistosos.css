@@ -449,3 +449,35 @@ button.zok-open-tournament.zok-ok3x3-badge:focus-visible{outline-color:#a94819}
 #home-cards:is([data-visors="1"],[data-visors="2"],[data-visors="4"])>.zok-training-home .zok-training-personal-note{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-size:clamp(11px,3.4vw,14px)}
 #home-cards[data-visors="1"]>.zok-training-home .zok-training-personal-note{font-size:clamp(13px,3.9vw,17px);-webkit-line-clamp:5}
 #home-cards[data-visors="4"]>.zok-training-home .zok-training-personal-note{font-size:clamp(9px,2.5vw,11px);-webkit-line-clamp:2}
+
+/* Detall llegible sense desplegar cap bloc dins la targeta. */
+.zok-friendly-read{display:inline-flex!important;justify-content:center;align-items:center;min-height:28px;padding:4px 8px;border:1px solid #639ebe;border-radius:8px;background:#1a4662;color:#edf8ff;font:750 .8rem/1.1 system-ui;cursor:pointer;white-space:nowrap;max-width:100%}
+.zok-friendly-reader-actions{display:inline-flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:4px}
+.zok-friendly-dialog.zok-friendly-match-detail{box-sizing:border-box;max-width:min(100%,680px);background:#102e44;color:#eaf6ff;overflow:auto;scrollbar-width:thin}
+body.zok-tournament-in-app .zok-friendly-match-detail.zok-tournament-in-app-view[open]{margin-inline:auto!important;max-inline-size:680px!important;padding:0 12px 12px!important}
+.zok-friendly-detail-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;background:#102e44;border-bottom:1px solid #72a8c94d}
+.zok-friendly-detail-top h2{color:#ffd27b;font-size:clamp(17px,5vw,25px);margin:0}
+.zok-friendly-detail-top button{min-height:40px;padding:6px 12px}
+.zok-friendly-detail-body,.zok-friendly-detail-content,.zok-friendly-timeline{display:grid;gap:9px;min-width:0}
+.zok-friendly-detail-body{padding-top:10px}
+.zok-friendly-detail-board{border:1px solid #69a6c8;border-radius:13px;background:#173f5e;color:#eef8ff;padding:9px;text-align:center}
+.zok-friendly-detail-meta,.zok-friendly-detail-notice{margin:0;color:#bfd6e8;font-size:.81rem;line-height:1.35;overflow-wrap:anywhere}
+.zok-friendly-detail-scoreline{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:7px;margin-top:8px}
+.zok-friendly-detail-team{font-size:clamp(12px,3.8vw,16px);line-height:1.18;overflow-wrap:anywhere}
+.zok-friendly-detail-score{border-radius:8px;background:#0d2b42;color:#d4efff;padding:5px 8px;font-size:clamp(20px,7vw,34px);line-height:1.15;white-space:nowrap}
+.zok-friendly-detail-section h3{margin:3px 0 6px;font-size:1rem;color:#ffd27b}
+.zok-friendly-timeline,.zok-friendly-detail-group ul{list-style:none;padding:0;margin:0}
+.zok-friendly-timeline-event{display:grid;grid-template-columns:42px minmax(0,1fr);align-items:center;gap:7px;border-radius:8px;background:#173a54;border-inline-start:3px solid #6691ae;padding:6px 8px;color:#eaf6ff;--zok-event-ink:#bed9ef}
+.zok-friendly-timeline-event[data-event="goal"]{border-inline-start-color:#58c99a;--zok-event-ink:#9cecc9}
+.zok-friendly-timeline-event:is([data-event="yellow"],[data-event="foul"],[data-event="direct"],[data-event="penalty"]){border-inline-start-color:#e4ad55;--zok-event-ink:#ffda8f}
+.zok-friendly-timeline-event[data-event="blue"]{border-inline-start-color:#5bb7eb;--zok-event-ink:#b8e4ff}
+.zok-friendly-timeline-event[data-event="red"]{border-inline-start-color:#e88991;--zok-event-ink:#ffc1c8}
+.zok-friendly-event-minute{font-variant-numeric:tabular-nums;font-weight:800;text-align:center;color:var(--zok-event-ink)}
+.zok-friendly-event-text{display:grid;gap:2px;overflow-wrap:anywhere}
+.zok-friendly-event-text small{color:#b9d1e4;font-size:.79rem}
+.zok-friendly-detail-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr));gap:7px}
+.zok-friendly-detail-group{border:1px solid #477594;border-radius:9px;padding:8px;background:#173a54;min-width:0}
+.zok-friendly-detail-group h4{margin:0 0 4px;color:#c5e0f2;font-size:.85rem}
+.zok-friendly-detail-group li{display:flex;align-items:center;justify-content:space-between;gap:7px;line-height:1.2;padding:4px 0;border-top:1px solid #7fa8c533;overflow-wrap:anywhere}
+.zok-friendly-detail-group li strong{font-variant-numeric:tabular-nums;color:#ffdc91;flex:none}
+#home-cards:is([data-visors="4"],[data-visors="8"])>.zok-friendly-card>.zok-friendly-read{min-height:24px;padding:3px 5px;font-size:clamp(9px,2.4vw,12px)}
