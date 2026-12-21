@@ -58,6 +58,17 @@ const labelTime=r=>r.time||(r.tournament?'Hora pendent':'');
 const teamAlias=s=>norm(s).replace(/^(?:fc barcelona|bar|fcb)$/,'barca')
  .replace(/^(?:club pati |cp )?sant celoni(?= |$)|^cpsc(?= |$)/,'sant celoni');
 const FAVORITES_KEY='ZONAOK_FAVORITS_V1';
+const GLOBAL_FEDERATION_KEY='ZONAOK_FEDERACIO_V1';
+function showOrganizedEvents(client){
+ // Only the global selector controls event visibility. A player's or
+ // participant's federation identifies their team, not the event source.
+ const global=client?.ZonaOKFederacions?.mode;
+ if(global)return global==='all';
+ try{
+  const saved=client?.localStorage?.getItem(GLOBAL_FEDERATION_KEY)||client?.localStorage?.getItem('ZONAOK_FEDERACIO_ADMIN_V1');
+  return !['cat','esp','ws'].includes(saved);
+ }catch{return true;}
+}
 const selectionList=x=>Array.isArray(x)?x.filter(v=>typeof v==='string'&&v.trim()):[];
 const matchCategoryKey=v=>norm(v).replace(/\bfase\s*(\d+)/g,'fase $1');
 function isProgramFavorite(row,prefs){
@@ -774,7 +785,7 @@ async function syncPrivateSnapshot(client,spec,record,secret,api){
  return {snapshot,error};
 }
 
-if(typeof module!=='undefined'&&module.exports){module.exports={isProgramFavorite,tournamentFollowed,selectionCanFollowCandidate,bracketForAudience,reachableGroupRanks,createOK3X3Overlay,readTrainingNote,writeTrainingNote,privateDeviceRecord,privateLocalSnapshot,privateEditedSnapshot,samePrivateSnapshot,syncPrivateSnapshot,privateBackupKeys,encryptPrivateBackup,decryptPrivateBackup,privateBackupSync,tournamentProjection,tournamentMatchId,tournamentFollowed,tournamentTeamRef,tournamentDisplayName,tournamentScoreSnapshot,tournamentPublicScoreRow,confirmTournamentPublicScore,entryColor,cardTones,trainingTypeChoices,friendlyCalendar,entryDetails,cleanRow,decode,encode,mergeRows,inPeriod,catalogFrom,categoryFamily,teamKey,scoresOnDevice,publicationMatch,isDay,localNow,cleanTraining,decodeTraining,encodeTraining,trainingKey,withoutDuplicates,TRAIN_TYPES,trainingCalendar,savePublicTraining,savePublicFriendly,publisherKeyFromInput,cleanSharedMatchDetail};return;}
+if(typeof module!=='undefined'&&module.exports){module.exports={showOrganizedEvents,isProgramFavorite,tournamentFollowed,selectionCanFollowCandidate,bracketForAudience,reachableGroupRanks,createOK3X3Overlay,readTrainingNote,writeTrainingNote,privateDeviceRecord,privateLocalSnapshot,privateEditedSnapshot,samePrivateSnapshot,syncPrivateSnapshot,privateBackupKeys,encryptPrivateBackup,decryptPrivateBackup,privateBackupSync,tournamentProjection,tournamentMatchId,tournamentFollowed,tournamentTeamRef,tournamentDisplayName,tournamentScoreSnapshot,tournamentPublicScoreRow,confirmTournamentPublicScore,entryColor,cardTones,trainingTypeChoices,friendlyCalendar,entryDetails,cleanRow,decode,encode,mergeRows,inPeriod,catalogFrom,categoryFamily,teamKey,scoresOnDevice,publicationMatch,isDay,localNow,cleanTraining,decodeTraining,encodeTraining,trainingKey,withoutDuplicates,TRAIN_TYPES,trainingCalendar,savePublicTraining,savePublicFriendly,publisherKeyFromInput,cleanSharedMatchDetail};return;}
 const document=root.document;
 root.ZonaOKProjectPublishedTournament=(program,records,official,removed=[])=>{
  const valid=[];
@@ -1018,7 +1029,6 @@ async function writeTrainings(rows,expected=readTrainings().raw){
 }
 const range=()=>{const today=localNow().slice(0,10),dow=new Date(today+'T12:00:00Z').getUTCDay();const start=dayShift(today,-(dow+6)%7);return {start,end:dayShift(start,6)};};
 const order=(a,b)=>(a.date+'T'+a.time).localeCompare(b.date+'T'+b.time);
-const visibleMode=(r,mode)=>!mode||mode==='all'||[r.home,r.away].some(t=>MODE[(t.catalog||t).scope]===mode);
 function friendlyFixture(r){return {id:r.id,iso:r.date,time:r.time,competition:r.category,
   home:tournamentDisplayName(r.home.name,r.home.catalog,r.category),away:tournamentDisplayName(r.away.name,r.away.catalog,r.category),
   homeScore:r.homeScore,awayScore:r.awayScore,venue:r.venue,federation:(r.home.catalog||r.home).scope,...(r.tournament?{followedTournament:true}:{}),...(isOK3X3(r)?{organizerRosterOnly:true}:{}),
@@ -1490,7 +1500,7 @@ function paintPlayerMatches(host,v,rows,now){
 let homeMatchFilter=null;
 function paint(){
  const state=read(),now=localNow(),w=week||range();
- const mode=root.ZonaOKFederacions?.mode||'all';
+ const showOrganizer=showOrganizedEvents(root);
  let selected={};try{selected=JSON.parse(root.localStorage.getItem(FAVORITES_KEY)||'{}')||{};}catch{}
  const clubMatchesCache=new Map();
  const clubMatch=(team,club)=>{
@@ -1499,12 +1509,11 @@ function paint(){
   return clubMatchesCache.get(key);
  };
  selected.rosterFavorites=playerFavoritesOK3x3(selected,k=>root.localStorage.getItem(k));
- const playerRows=allMatchEntries(state.rows).filter(r=>r.tournament||!removedFriendly.has(r.id));
- const modeRows=playerRows.filter(r=>visibleMode(r,mode));
+ const playerRows=showOrganizer?allMatchEntries(state.rows).filter(r=>r.tournament||!removedFriendly.has(r.id)):[];
  const audienceInfo=r=>bracketForAudience(r,now,t=>selectionCanFollowCandidate(r,t,selected));
- const generalRows=modeRows.map(r=>bracketCard(r,audienceInfo(r))).filter(r=>r.bracketDisplay||tournamentFollowed(r,selected,clubMatch));
- const trainings=homeHost?readTrainings():{rows:[],error:''};
- const weekTrainings=withoutDuplicates(publicTrainings,trainings.rows,trainingKey).filter(r=>!removedTraining.has(r.id)).map(r=>({...r,kind:'training'}));
+ const generalRows=playerRows.map(r=>bracketCard(r,audienceInfo(r))).filter(r=>r.bracketDisplay||tournamentFollowed(r,selected,clubMatch));
+ const trainings=showOrganizer&&homeHost?readTrainings():{rows:[],error:''};
+ const weekTrainings=showOrganizer?withoutDuplicates(publicTrainings,trainings.rows,trainingKey).filter(r=>!removedTraining.has(r.id)).map(r=>({...r,kind:'training'})):[];
  const homeRows=homeMatchFilter?generalRows.filter(r=>r.bracketDisplay||isProgramFavorite(r,selected)||isOK3X3(r)||homeMatchFilter(r)):generalRows;
  integrate(homeHost,[...homeRows,...weekTrainings].filter(r=>r.date>=w.start&&r.date<=w.end).sort(order),false,homeCount);
  if(resultsView){
@@ -1532,7 +1541,7 @@ function paint(){
    if(v.kind==='player'){
      paintPlayerMatches(host,v,playerRows,now);
    }else{
-     const list=modeRows.filter(r=>r.date>=v.start&&r.date<=v.end&&!isOK3X3(r)).flatMap(r=>{
+     const list=playerRows.filter(r=>r.date>=v.start&&r.date<=v.end&&!isOK3X3(r)).flatMap(r=>{
        const info=bracketForAudience(r,now,(t,key)=>!!t.catalog&&v.matches(withoutOpponent(r,t,key)));
        if(info)return [bracketCard(r,info)];
        return tournamentFollowed(r,selected,clubMatch)&&v.matches(r)?[r]:[];
@@ -2702,7 +2711,7 @@ root.addEventListener('online',()=>void syncPrivateEvents());
 void refreshEditorState();
 root.setInterval(()=>{if(!document.hidden){void refreshPublic();void syncPrivateEvents();}},90000);
 root.addEventListener('zonaok:jugadors-preferences',paint);
-root.addEventListener('storage',e=>{if(e.key?.startsWith(TRAINING_NOTE_PREFIX)||e.key===FAVORITES_KEY||/^ZONAOK_(HE|WS)_JUGADORS_FAVORITS_V1$|^zonaok\.jugadors\.preferences\.v1$/.test(e.key||''))paint();else if(e.key===KEY||e.key===TRAIN_KEY||e.key===null){paint();void syncPrivateEvents();}});
+root.addEventListener('storage',e=>{if((e.key===GLOBAL_FEDERATION_KEY&&!root.ZonaOKFederacions)||e.key?.startsWith(TRAINING_NOTE_PREFIX)||e.key===FAVORITES_KEY||/^ZONAOK_(HE|WS)_JUGADORS_FAVORITS_V1$|^zonaok\.jugadors\.preferences\.v1$/.test(e.key||''))paint();else if(e.key===KEY||e.key===TRAIN_KEY||e.key===null){paint();void syncPrivateEvents();}});
 root.addEventListener('zonaok:favorites-updated',paint);
 root.addEventListener('pageshow',paint);
 root.addEventListener('zonaok:federacio-canvi',paint);
