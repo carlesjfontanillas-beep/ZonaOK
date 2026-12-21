@@ -54,10 +54,12 @@
  if(menu||isPage)updates();
  if(!isPage)return;
  const root=document.querySelector('#zok-cir-results'), status=document.querySelector('#zok-cir-status');
- const fed=document.querySelector('#zok-cir-fed'), area=document.querySelector('#zok-cir-area'), search=document.querySelector('#zok-cir-search');
+ const fed=document.querySelector('#zok-cir-fed'), area=document.querySelector('#zok-cir-area'), search=document.querySelector('#zok-cir-search'), category=document.querySelector('#zok-cir-category');
  const all=new Map();const loading=new Set(Object.keys(files));const failed=new Set();
  const modeToPicker={all:'all',cat:'fecapa',esp:'rfep',ws:'ws'};
- const param=new URL(location.href).searchParams.get('federacio');
+ const params=new URL(location.href).searchParams, param=params.get('federacio');
+ const requestedCategory=params.get('categoria');
+ if([...category.options].some(o=>o.value===requestedCategory))category.value=requestedCategory;
  fed.value=Object.hasOwn(names,param)?param:modeToPicker[window.ZonaOKFederacions?.mode]||'all';
  const footer=document.querySelector('#zok-nav-favorites'), nav=document.querySelector('.zok-bottom-nav');
  const prefs=()=>{if(footer)window.ZonaOKSharedNav?.render(footer)};
@@ -88,15 +90,41 @@
   if(d.schema!=='zonaok-circulars-resums-v1'||!Array.isArray(d.items))return;
   for(const z of d.items){const url=docLink(z?.url);if(url&&(z.intro||z.facts?.length||z.points?.length))summaries.set(url,z)}
   if(detail?.open)renderSummary();
+  if(category.value!=='all')render();
  }).catch(()=>{});
  function showDetail(z,meta){
   if(!detail?.showModal){location.href=z.url;return}
   activeDoc=z;detailTitle.textContent=z.title||z.label||'Document oficial';detailMeta.textContent=meta;detailSource.href=z.url;
   renderSummary();if(!detail.open)detail.showModal();
  }
+ const categoryPatterns=[
+  ['escoleta',/\b(?:escoletes?|escuelitas?|iniciacio(?:n)?)\b/],
+  ['prebenjami',/\bpre[\s-]*benjami(?:n|ns|nes|s)?\b/],
+  ['benjami',/\bbenjamin(?:es|s)?\b|\bbenjami(?:ns|s)?\b/],
+  ['alevi',/\balevi(?:n|ns|nes|s)?\b/],
+  ['infantil',/\binfantil(?:s|es)?\b/],['juvenil',/\bjuvenil(?:s|es)?\b/],
+  ['junior',/\bjunior(?:s|es)?\b/],['minifem',/\bmini[\s-]*fem(?:eni|enino)?\b/],
+  ['senior',/\bsenior(?:s|es)?\b/],['veterans',/\bveteran(?:s|os|as|es)?\b/]
+ ];
+ for(const age of [11,13,15,17])categoryPatterns.push(['fem'+age,new RegExp('\\b(?:fem(?:eni|enina)?\\s*[-–]?\\s*(?:u|sub\\s*[-–]?)?\\s*'+age+'|'+age+'\\s*fem(?:eni|enina)?)\\b')]);
+ for(const age of [11,13,15,17,19,20,23])categoryPatterns.push(['u'+age,new RegExp('\\b(?:under|sub|u|s)\\s*[-–]?\\s*'+age+'\\b')]);
+ function tagsFor(z){
+  const summary=summaries.get(z.url);
+  const own=(Array.isArray(z.categories)?z.categories:[z.category]).filter(Boolean).join(' ');
+  const explicit=norm(own);
+  const text=norm([z.title,z.label,z.description,summary?.title,summary?.intro,...(Array.isArray(summary?.points)?summary.points:[]),...(Array.isArray(summary?.facts)?summary.facts.map(f=>f?.value):[])].filter(Boolean).join(' '));
+  const evidence=z.f==='arc'&&explicit?explicit:explicit+' '+text;
+  if(z.appliesToAllCategories===true||/\b(?:totes les categories|todas las categorias|all age categories|all categories)\b/.test(evidence))return new Set(['all']);
+  const matched=new Set(categoryPatterns.filter(([,pattern])=>pattern.test(evidence)).map(([k])=>k));
+  // A prebenjamí spelling with a space/hyphen must not also count as Benjamí.
+  if(matched.has('prebenjami')&&!categoryPatterns[2][1].test(evidence.replace(/\bpre[\s-]*benjami(?:n|ns|nes|s)?\b/g,'')))matched.delete('benjami');
+  return matched;
+ }
+ const sourceShort={fecapa:'HC · FECAPA',rfep:'HE · RFEP',ws:'WS · World Skate',arc:'ARC'};
  function render(){
   const family=fed.value, scope=area.value, query=norm(search.value).trim();
   area.parentElement.hidden=family!=='fecapa';
+  fed.closest('.zok-cir-tools').dataset.selectedFed=family;
   root.replaceChildren();
   let rows=[];
   for(const [f,d] of all){
@@ -110,7 +138,7 @@
     for(const z of Array.isArray(sec.docs)?sec.docs:[]){const url=docLink(z.url);if(url)rows.push({...z,f,url,s:sec.title||''})}
    }
   }
-  rows=rows.filter(z=>!query||norm([z.title,z.label,z.s,names[z.f]].join(' ')).includes(query)).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''),'ca')||String(a.title).localeCompare(String(b.title),'ca'));
+  rows=rows.filter(z=>{if(category.value!=='all'){const codes=tagsFor(z);if(!codes.has(category.value)&&!codes.has('all'))return false}return !query||norm([z.title,z.label,z.s,names[z.f]].join(' ')).includes(query)}).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''),'ca')||String(a.title).localeCompare(String(b.title),'ca'));
   const unique=new Set();
   for(const z of rows){
    const sig=z.f+'|'+z.url+'|'+(z.f==='arc'?z.date+'|'+z.label:'');if(unique.has(sig))continue;unique.add(sig);
@@ -125,7 +153,9 @@
    summary.addEventListener('click',()=>showDetail(z,meta));
    item.dataset.circularSummary='';
    item.addEventListener('click',e=>{if(!e.target.closest('a,button'))showDetail(z,meta)});
-   item.append(tag('small',meta),tag('h2',z.title||z.label||'Document oficial'));
+   const metaRow=tag('div');metaRow.className='zok-cir-meta';const pill=tag('span',sourceShort[z.f]||names[z.f]);pill.className='zok-cir-source';
+   metaRow.append(pill,tag('small',[z.s,date].filter(Boolean).join(' · ')));
+   item.append(metaRow,tag('h2',z.title||z.label||'Document oficial'));
    if(z.label&&z.label!==z.title)item.append(tag('small',z.label));
    actions.append(summary,link);item.append(actions);root.append(item)
   }
@@ -134,7 +164,7 @@
   status.textContent=[sources.some(f=>loading.has(f))?'Carregant les circulars…':'',errors.length?'Ara mateix no es poden carregar: '+errors.join(', ')+'.':'',!unique.size&&!sources.some(f=>loading.has(f))&&!errors.length?'No hi ha documents amb aquest filtre.':''].filter(Boolean).join(' ');
   watch();
  }
- for(const field of [fed,area,search])field.addEventListener(field===search?'input':'change',()=>{if(field===fed){const u=new URL(location.href);if(fed.value==='all')u.searchParams.delete('federacio');else u.searchParams.set('federacio',fed.value);history.replaceState(null,'',u)}render()});
+ for(const field of [fed,area,category,search])field.addEventListener(field===search?'input':'change',()=>{if(field===fed||field===category){const u=new URL(location.href);if(fed.value==='all')u.searchParams.delete('federacio');else u.searchParams.set('federacio',fed.value);if(category.value==='all')u.searchParams.delete('categoria');else u.searchParams.set('categoria',category.value);history.replaceState(null,'',u)}render()});
  for(const [f,file] of Object.entries(files))load(file).then(d=>all.set(f,d)).catch(()=>failed.add(f)).finally(()=>{loading.delete(f);render()});
  render();
 })();
