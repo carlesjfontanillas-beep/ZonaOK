@@ -74,6 +74,10 @@
 .zok-t-disclosure .zok-t-team-group{background:transparent;padding:4px 0;border:0}
 
 .zok-t-directory {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+#public-list {display:grid;gap:20px}
+.zok-t-directory-section h3 {margin:0 0 8px;font-size:1.04rem;color:#d9eefc}
+.zok-t-directory-card.is-past {position:relative;padding-inline-end:62px}
+.zok-t-directory-check {position:absolute;inset-block-start:12px;inset-inline-end:16px;color:#8ef7ac;font-size:2.55rem;font-weight:800;line-height:1}
 .zok-t-directory-note {margin:0 0 12px;color:#bfdaed}
 .zok-t-directory-card {display:grid;align-content:start;gap:8px;min-height:145px;padding:17px 18px;border:1px solid #47708a;border-left:4px solid #ffbc45;border-radius:16px;background:#13354d;color:#eef8ff;text-decoration:none}
 .zok-t-directory-card:hover,.zok-t-directory-card:focus-visible {border-color:#ffbc45;background:#1a435e}

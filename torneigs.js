@@ -118,8 +118,19 @@ function tournamentCategoryAge(value){
 function sortTournamentCategories(categories){
  return categories.slice().sort((a,b)=>tournamentCategoryAge(a)-tournamentCategoryAge(b));
 }
-function tournamentDirectoryOrder(a,b){
- return String(b.startDate||'').localeCompare(String(a.startDate||''))||
+function madridCalendarDate(now=new Date()){
+ const parts=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now).map(({type,value})=>[type,value]));
+ return parts.year+'-'+parts.month+'-'+parts.day;
+}
+const isTournamentDate=d=>typeof d==='string'&&/^20\d\d-\d\d-\d\d$/.test(d);
+function tournamentIsPast(t,today=madridCalendarDate()){
+ return isTournamentDate(t.endDate)&&t.endDate<today;
+}
+function tournamentDirectoryOrder(a,b,today=madridCalendarDate()){
+ const pastA=tournamentIsPast(a,today),pastB=tournamentIsPast(b,today);
+ if(pastA!==pastB)return Number(pastA)-Number(pastB);
+ const date=t=>pastA?(t.endDate||''):(t.startDate||t.endDate||'9999-12-31');
+ return (pastA?date(b).localeCompare(date(a)):date(a).localeCompare(date(b)))||
    String(a.name||'').localeCompare(String(b.name||''),'ca')||
    String(a.id||'').localeCompare(String(b.id||''));
 }
@@ -157,7 +168,7 @@ function stageOf(phase){
  if(/posici|lloc/.test(text))return 'Partits de posició';
  return 'Altres partits';
 }
-if(typeof module!=='undefined')module.exports={resolve,confirmedRanks,addFixture,addBracket,renameFixture,tournamentDirectoryOrder,sortTournamentCategories,groupTable,stageOf};
+if(typeof module!=='undefined')module.exports={resolve,confirmedRanks,addFixture,addBracket,renameFixture,tournamentDirectoryOrder,tournamentIsPast,madridCalendarDate,sortTournamentCategories,groupTable,stageOf};
 if(typeof document!=='undefined')(()=>{
  const $=s=>document.getElementById(s);
  const elt=(tag,text,cls)=>{let n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n};
@@ -209,10 +220,10 @@ if(typeof document!=='undefined')(()=>{
    back.setAttribute('aria-label','Torna als torneigs');back.title='Torna als torneigs';
  }
  const hortaId='vi-nadal-horta-2027';
- const localTournaments=ok3?[{id:exampleId,name:'Copa OK 3x3 2027',location:'Navarcles',dates:'6 i 7 de febrer de 2027',startDate:'2027-02-06',kind:'ok3x3',example:true}]:[
-  {id:hortaId,name:'VI Torneig de Nadal UE Horta',dates:'2 i 3 de gener de 2027',startDate:'2027-01-02',location:'CEM Horta · Barcelona'},
-  {id:'geieg-la-bola-2026',name:'GEiEG · La Bola 2026',dates:'29 i 30 d’agost de 2026',startDate:'2026-08-29',location:'GEiEG · Pistes Lluís Bachs i Torho'},
-  {id:'reus-deportiu-2026',name:'25è Torneig Internacional d’Hoquei Base · Reus Deportiu',dates:'Del 3 al 6 de setembre de 2026',startDate:'2026-09-03',location:'Reus · Palau d’Esports i Pavelló Joan Rebull'}
+ const localTournaments=ok3?[{id:exampleId,name:'Copa OK 3x3 2027',location:'Navarcles',dates:'6 i 7 de febrer de 2027',startDate:'2027-02-06',endDate:'2027-02-07',kind:'ok3x3',example:true}]:[
+  {id:hortaId,name:'VI Torneig de Nadal UE Horta',dates:'2 i 3 de gener de 2027',startDate:'2027-01-02',endDate:'2027-01-03',location:'CEM Horta · Barcelona'},
+  {id:'geieg-la-bola-2026',name:'GEiEG · La Bola 2026',dates:'29 i 30 d’agost de 2026',startDate:'2026-08-29',endDate:'2026-08-30',location:'GEiEG · Pistes Lluís Bachs i Torho'},
+  {id:'reus-deportiu-2026',name:'25è Torneig Internacional d’Hoquei Base · Reus Deportiu',dates:'Del 3 al 6 de setembre de 2026',startDate:'2026-09-03',endDate:'2026-09-06',location:'Reus · Palau d’Esports i Pavelló Joan Rebull'}
  ];
  const archive=localTournaments.find(t=>t.id===selected&&t.id!==hortaId&&!t.example);
  const archiveDraftIds=new Set(localTournaments.map(t=>'copia-'+t.id));
@@ -568,7 +579,7 @@ if(typeof document!=='undefined')(()=>{
  }
  const datesById=new Map();let directoryVersion=0;
  function tournamentDateRange(t){
-  return [...new Set((t?.categories||[]).flatMap(c=>(c.fixtures||[]).map(f=>f.date)).filter(d=>/^20\d\d-\d\d-\d\d$/.test(d)))].sort();
+  return [...new Set([t?.startDate,t?.endDate,...(t?.categories||[]).flatMap(c=>[c.date,...(c.fixtures||[]).map(f=>f.date)])].filter(isTournamentDate))].sort();
  }
  function tournamentDates(t){
   const ds=tournamentDateRange(t);
@@ -584,19 +595,34 @@ if(typeof document!=='undefined')(()=>{
   const pending=[],cards=[];
   for(const entry of [...localTournaments.map(t=>official&&t.id===exampleId?{...t,...official,example:false}:t),...remote]){
    const cached=datesById.get(entry.id+'|'+entry.revision);
-   const t={...entry,startDate:entry.startDate||cached?.startDate||''};
+   const t={...entry,startDate:entry.startDate||cached?.startDate||'',endDate:entry.endDate||cached?.endDate||''};
    const a=elt('a',null,'zok-t-directory-card');a.href=tournamentUrl(t.id);
    const dates=elt('span',t.dates||cached?.label||'Data per confirmar','zok-t-directory-date');
    a.append(elt('strong',t.name),dates,elt('span',t.location||'Ubicació per confirmar','zok-t-directory-place'),elt('span',t.example?'Mostra · equips pendents':ok3?'Veure OK 3x3':'Veure partits ↗','zok-t-directory-open'));
-   cards.push({t,a});
-   if(!t.dates&&!cached)pending.push([t,dates]);
+   const check=elt('span',null,'zok-t-directory-check');
+   check.setAttribute('role','img');check.setAttribute('aria-label','Torneig passat');
+   const tick=elt('span','✓');tick.setAttribute('aria-hidden','true');check.append(tick);
+   cards.push({t,a,check});
+   if(!t.endDate&&!cached)pending.push([t,dates]);
   }
   const renderOrder=()=>{
    if(directoryVersion!==version)return;
-   const ordered=cards.slice().sort((a,b)=>tournamentDirectoryOrder(a.t,b.t)).map(m=>m.a);
-   if(ordered.every((node,i)=>links.children[i]===node)&&ordered.length===links.childElementCount)return;
    const focused=links.contains(document.activeElement)?document.activeElement:null;
-   links.replaceChildren(...ordered);focused?.focus({preventScroll:true});
+   const today=madridCalendarDate();
+   const ordered=cards.slice().sort((a,b)=>tournamentDirectoryOrder(a.t,b.t,today));
+   const sections=[['Propers',false],['Passats',true]].flatMap(([heading,passed])=>{
+    const group=ordered.filter(({t})=>tournamentIsPast(t,today)===passed);
+    if(!group.length)return [];
+    const section=elt('section',null,'zok-t-directory-section'),grid=elt('div',null,'zok-t-directory');
+    section.append(elt('h3',heading),grid);
+    for(const {a,check} of group){
+     a.classList.toggle('is-past',passed);
+     if(passed)a.append(check);else check.remove();
+     grid.append(a);
+    }
+    return [section];
+   });
+   links.replaceChildren(...sections);focused?.focus({preventScroll:true});
   };
   renderOrder();
   async function enrich(){
@@ -605,12 +631,13 @@ if(typeof document!=='undefined')(()=>{
     try{
      const p=t.example?{tournament:await pull(exampleFile)}:await pull(registry+'?id='+encodeURIComponent(t.id));
      if(p.tournament?.id!==t.id)continue;
-     const data={label:tournamentDates(p.tournament),startDate:tournamentDateRange(p.tournament)[0]||''};
-     datesById.set(t.id+'|'+t.revision,data);t.startDate=data.startDate;node.textContent=data.label;
+     const dates=tournamentDateRange(p.tournament);
+     const data={label:tournamentDates(p.tournament),startDate:dates[0]||'',endDate:dates.at(-1)||''};
+     datesById.set(t.id+'|'+t.revision,data);t.startDate=data.startDate;t.endDate=data.endDate;node.textContent=data.label;
     }catch{}
    }
   }
-  await Promise.all(Array.from({length:Math.min(4,pending.length)},enrich));renderOrder();
+  if(pending.length){await Promise.all(Array.from({length:Math.min(4,pending.length)},enrich));renderOrder();}
  }
  async function loadRegistry(){
   showPublicLinks();
@@ -823,7 +850,7 @@ if(typeof document!=='undefined')(()=>{
   }
   if(archive){
    try{
-    archiveRecord??=await pull('torneig-'+archive.id+'.json?v=20261220-quadres-automatics1');
+    archiveRecord??=await pull('torneig-'+archive.id+'.json?v=20261222-torneigs-passats1');
     if(archiveRecord.id!==archive.id||!Array.isArray(archiveRecord.categories))throw Error('Programa no vàlid');
     $('title').textContent=archiveRecord.name;$('venue').textContent=archiveRecord.location+' · '+archive.dates;
     $('rules').textContent=archiveRecord.rules||'';$('public-rules').hidden=!archiveRecord.rules;$('official').hidden=true;$('edit-public').hidden=true;$('edit-archive').hidden=false;
