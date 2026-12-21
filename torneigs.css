@@ -289,3 +289,7 @@ html.zok-t-3x3{--gold:#ffac59}
 
 .zok-t-program-top>#title{min-width:0;overflow-wrap:anywhere;font-size:clamp(1.05rem,4.4vw,1.52rem);line-height:1.13;margin:0}
 .zok-t-program-actions{flex:0 0 auto}
+
+.zok-tournaments form .zok-t-draft-action:not([hidden]){display:inline-grid;place-items:center;box-sizing:border-box;width:44px;height:44px;padding:0;flex:0 0 44px}
+.zok-tournaments form .zok-t-draft-action[hidden]{display:none!important}
+.zok-tournaments form .zok-t-draft-action:focus-visible{outline:2px solid #ffca66;outline-offset:2px}
