@@ -1312,7 +1312,7 @@ if(typeof document!=='undefined')(()=>{
   applyKind(kindOf(d));
   status.textContent=archiveDraftIds.has(d.id)?'Esborrany local. No modifica el torneig públic.':kindOf(d)==='ok4x4'?'Pots preparar i desar el 4x4 en aquest dispositiu. La publicació del 4x4 no està disponible.':canPublish(d)?'':unavailable;
   showRemoveDraft();$('browse').hidden=true;$('manage').hidden=true;$('setup').hidden=false;
-  $('name').value=d.name||'';$('venue-edit').value=d.location||'';renderEdit();$('name').focus();
+  $('name').value=d.name||'';$('venue-edit').value=d.location||'';renderEdit();$('setup').querySelector('.zok-t-config-header h2')?.focus({preventScroll:true});
  }
  $('new').onclick=()=>chooseFormat($('format-choices').hidden);
  for(const button of $('format-choices').querySelectorAll('button[data-kind]'))button.onclick=()=>{

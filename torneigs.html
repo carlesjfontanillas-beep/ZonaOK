@@ -4,16 +4,17 @@
 <link rel="stylesheet" href="style.css?v=20261125-favorite-colors1">
 <link rel="stylesheet" href="torneigs.css?v=20261222-edicio-cataleg1">
 <script defer src="zonaok-amistosos.js?v=20261222-edicio-cataleg1"></script>
-<script defer src="torneigs.js?v=20261222-configura-torneig1"></script>
+<script defer src="torneigs.js?v=20261221-capcalera-editor2"></script>
 <style id="zok-t-editor-actions-layout">
 .zok-tournaments #form .zok-t-editor-actions{align-items:center}
 .zok-tournaments #form .zok-t-editor-icons{display:flex;align-items:center;gap:7px;margin-inline-start:auto;flex:none}
 .zok-tournaments .zok-t-preview[hidden]{display:none!important}
 
 .zok-tournaments:has(> :is(#setup,#canonical-editor):not([hidden])) > .mast{display:none!important}
-.zok-tournaments .zok-t-config-header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-block:0 6px}
-.zok-tournaments .zok-t-config-header h2{margin:0;font-size:1.15rem}
-.zok-tournaments .zok-t-editor-back{display:grid;place-items:center;flex:none;width:38px;height:38px;padding:0;color:inherit;background:#204969;border:1px solid #6c94b57a;border-radius:10px;cursor:pointer}
+.zok-tournaments > :is(#setup,#canonical-editor){min-inline-size:0;padding:0 2px;background:none;border:0;border-radius:0;margin:6px 0 0}
+html.zok-t-embedded .zok-tournaments .zok-t-config-header #close.zok-t-editor-back{display:grid!important}
+.zok-tournaments .zok-t-config-header h2{min-width:0;overflow-wrap:anywhere;font-size:clamp(1.05rem,4.4vw,1.52rem);line-height:1.13;margin:0}
+.zok-tournaments .zok-t-config-header .zok-t-editor-back:not([hidden]){min-height:44px;width:44px;height:44px}
 .zok-tournaments #zok-t-notice-save #notice{margin:.4em 0;font-size:.83rem}
 .zok-tournaments #zok-t-notice-save #notice:empty{display:none}
 </style>
@@ -53,8 +54,8 @@
   </section>
   </section>
 </section>
-<section class="box" id="setup" hidden>
-  <div class="zok-t-config-header"><h2 tabindex="-1">Configurar torneig</h2><button id="close" class="zok-t-editor-back" type="button" aria-label="Torna enrere" title="Torna enrere"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button></div>
+<section id="setup" aria-label="Configurar torneig" hidden>
+  <header class="zok-t-config-header zok-t-program-top"><h2 tabindex="-1">Configurar torneig</h2><div class="zok-t-program-actions"><button id="close" class="zok-t-editor-back zok-t-detail-back" type="button" aria-label="Torna enrere" title="Torna enrere"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button></div></header>
   <form id="form">
     <div class="bar zok-t-basic"><label>Nom del torneig <input id="name" required maxlength="120" placeholder="Nom del torneig"></label>
     <div class="zok-t-venue"><label for="venue-edit">Seu</label><input id="venue-edit" type="search" autocomplete="off" maxlength="160" placeholder="Cerca un club, pista o municipi…" aria-controls="venue-options" aria-expanded="false"><div id="venue-options" hidden></div></div></div>
@@ -65,8 +66,8 @@
   </form>
   <section class="zok-t-preview" hidden><div id="preview"></div></section>
 </section>
-<section class="box" id="canonical-editor" hidden>
- <div class="zok-t-config-header"><h2 tabindex="-1">Configurar torneig</h2><button id="canonical-close" class="zok-t-editor-back" type="button" aria-label="Torna enrere" title="Torna enrere"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button></div>
+<section id="canonical-editor" aria-label="Configurar torneig" hidden>
+ <header class="zok-t-config-header zok-t-program-top"><h2 tabindex="-1">Configurar torneig</h2><div class="zok-t-program-actions"><button id="canonical-close" class="zok-t-editor-back zok-t-detail-back" type="button" aria-label="Torna enrere" title="Torna enrere"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button></div></header>
  <form id="canonical-form"><div id="canonical-fields"></div>
  <p id="canonical-status" role="status"></p>
  <div class="bar"><button id="canonical-save" type="submit">Desa el torneig públic</button></div></form>
