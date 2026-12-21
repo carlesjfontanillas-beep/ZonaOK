@@ -1024,7 +1024,7 @@ if(typeof document!=='undefined')(()=>{
   for(let n=e.target.parentElement;n&&n!==form;n=n.parentElement)if(n.tagName==='DETAILS')n.open=true;
  },true);
  function fixtureHasAnnotations(f){
-  return score(f)||!!f.winner||!!f.matchLog?.length||!!f.activeKeepers||!!f.playerStats;
+  return score(f)||!!f.winner||!!f.matchLog?.length||!!f.activeKeepers||!!f.playerStats||!!f.lineups;
  }
  async function editDraftMatch(c,f){
   const r=resolve(c).find(x=>x.id===f.id);
@@ -1036,13 +1036,13 @@ if(typeof document!=='undefined')(()=>{
   }
   const owner=draft,categoryName=c.label||'Torneig',kind=kindOf(draft);
   const makeSide=name=>({name,scope:'HC',category:categoryName,roster:(c.rosters?.[name]||[]).map(p=>({...p,playerId:p.id||p.playerId}))});
-  const data={id:('draft-'+owner.id+'-'+c.id+'-'+f.id).slice(0,60),category:categoryName,home:makeSide(r.home),away:makeSide(r.away),date:f.date,time:f.time,venue:f.venue||'',homeScore:f.homeScore,awayScore:f.awayScore,playerStats:f.playerStats,matchLog:f.matchLog,activeKeepers:f.activeKeepers,tournamentWinner:f.winner,tournament:{kind,phase:f.phase}};
+  const data={id:('draft-'+owner.id+'-'+c.id+'-'+f.id).slice(0,60),category:categoryName,home:makeSide(r.home),away:makeSide(r.away),date:f.date,time:f.time,venue:f.venue||'',homeScore:f.homeScore,awayScore:f.awayScore,playerStats:f.playerStats,matchLog:f.matchLog,activeKeepers:f.activeKeepers,lineups:f.lineups,tournamentWinner:f.winner,tournament:{kind,phase:f.phase}};
   const save=async row=>{
    const live=resolve(c).find(x=>x.id===f.id);
    if(draft!==owner||!live||!same(live.home,r.home)||!same(live.away,r.away)||f.date!==data.date||f.time!==data.time)throw Error('La fitxa del partit ha canviat. Torna a obrir l’editor.');
    const old={...f};
    f.homeScore=row.homeScore;f.awayScore=row.awayScore;
-   for(const [to,from] of [['winner','tournamentWinner'],['matchLog','matchLog'],['activeKeepers','activeKeepers'],['playerStats','playerStats']]){
+   for(const [to,from] of [['winner','tournamentWinner'],['matchLog','matchLog'],['activeKeepers','activeKeepers'],['playerStats','playerStats'],['lineups','lineups']]){
     if(row[from])f[to]=row[from];else delete f[to];
    }
    if(fixtureHasAnnotations(f))f.lockedSides={home:r.home,away:r.away};else delete f.lockedSides;
@@ -1261,7 +1261,7 @@ if(typeof document!=='undefined')(()=>{
    status.textContent='Publicant el torneig…';
    const publishable=structuredClone(draft);
    for(const c of publishable.categories)for(const f of c.fixtures){
-    delete f.matchLog;delete f.activeKeepers;delete f.playerStats;
+    delete f.matchLog;delete f.activeKeepers;delete f.playerStats;delete f.lineups;
     if(!score(f))delete f.lockedSides;
    }
    const p=await post({action:'upsert',revision:editingRev,tournament:publishable});

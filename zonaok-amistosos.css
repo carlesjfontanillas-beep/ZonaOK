@@ -515,3 +515,17 @@ body main.app #home-cards[data-visors="8"]>.zok-bracket-pending>.teams{display:n
 .zok-friendly-live-history li{flex-wrap:wrap}
 .zok-friendly-live-history li>.zok-friendly-field{flex:1 1 100%;min-width:0}
 .zok-friendly-live :is(.zok-friendly-live-keepers,.zok-friendly-live-history) [hidden]{display:none!important}
+
+.zok-friendly-lineups,.zok-friendly-lineup-side{min-width:0;border:1px solid #477594;border-radius:10px;padding:8px 10px}
+.zok-friendly-lineups>summary,.zok-friendly-lineup-side>summary{cursor:pointer;color:#ffdc95;font-weight:750}
+.zok-friendly-lineup-side{margin-top:7px;background:#13344e}
+.zok-friendly-lineup-list{list-style:none;padding:0;margin:6px 0}
+.zok-friendly-lineup-list li,.zok-friendly-lineup-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+.zok-friendly-lineup-list li+li{border-top:1px solid #52738a75}
+.zok-friendly-lineup-list li{padding-block:4px}
+.zok-friendly-lineup-list li>span{flex:1 1 105px;overflow-wrap:anywhere}
+.zok-friendly-lineup-list li>label{display:flex;align-items:center;gap:4px;font-size:.81rem}
+.zok-friendly-lineup-list input[inputmode=numeric]{width:46px;min-width:0}
+.zok-friendly-lineup-controls .zok-friendly-field{flex:1 1 135px}
+.zok-friendly-lineup-controls select{flex:1 1 130px;min-width:0}
+.zok-friendly-lineup-list input[type=checkbox]{appearance:auto!important;display:inline-block!important;position:static!important;opacity:1!important;flex:0 0 17px;width:17px!important;height:17px!important;min-height:17px!important;margin:0;accent-color:#fbc252}
