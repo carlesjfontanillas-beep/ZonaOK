@@ -326,7 +326,9 @@ function preferentRule(name,league){const key=String(name||'').normalize('NFD').
 function preferentSourceWarning(rule){
  return rule.confirmed?'Especificacions FECAPA '+currentSeason+' · setembre 2026. Pronòstic provisional; preval qualsevol circular posterior aplicable.':'AVÍS: No s’han localitzat les especificacions o circulars '+currentSeason+' aplicables a aquesta categoria. Pronòstic provisional basat en la temporada anterior ('+rule.reference+'). Darrera consulta: '+rule.checkedOn+'.';
 }
-function simulatePreferent(rows,rule){
+// Only the slot counts from the previous season are reused; every team is calculated from today's ranking.
+const aleviHistoricalSlots=new Map([[1,[2,3,2,3]],[2,[3,2,2,3]],[3,[1,1,2,0]]]);
+function simulatePreferent(rows,rule,pattern=null){
  if(!rule||rule.places!==rule.groupCount*rule.groupSize)return null;
  const {places,groupCount,groupSize}=rule;
  const selected=rows.filter(r=>Number.isInteger(r.rank)&&Number.isInteger(r.position)&&Number.isFinite(r.coef)).slice(0,places);
@@ -334,13 +336,18 @@ function simulatePreferent(rows,rule){
  const origins=new Set(selected.map(r=>r.groupId||r.group));
  if(origins.size<groupSize)return null;
  const tiers=new Map();for(const r of selected){if(!tiers.has(r.position))tiers.set(r.position,[]);tiers.get(r.position).push(r);}
+ if(pattern&&(tiers.size!==pattern.size||[...pattern].some(([p,slots])=>slots.reduce((a,b)=>a+b,0)!==(tiers.get(p)?.length||0))))return null;
  let seed=21737;const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
  const shuffle=a=>{a=a.slice();for(let j=a.length-1;j>0;j--){const k=Math.floor(random()*(j+1));[a[j],a[k]]=[a[k],a[j]];}return a;};
  const average=g=>g.reduce((s,r)=>s+r.coef,0)/g.length,target=average(selected);
  let best=null,bestScore=Infinity;
  for(let attempt=0;attempt<350;attempt++){
   const groups=Array.from({length:groupCount},()=>[]),used=Array.from({length:groupCount},()=>new Set()),limits=new Map(),sequence=[];let offset=0;
-  for(const [p,tier] of tiers){const slots=Array(groupCount).fill(0);for(let j=0;j<tier.length;j++)slots[(offset+j)%groupCount]++;offset=(offset+tier.length)%groupCount;limits.set(p,slots);sequence.push(...shuffle(tier));}
+  for(const [p,tier] of tiers){
+   const slots=pattern?pattern.get(p).slice():Array(groupCount).fill(0);
+   if(!pattern){for(let j=0;j<tier.length;j++)slots[(offset+j)%groupCount]++;offset=(offset+tier.length)%groupCount;}
+   limits.set(p,slots);sequence.push(...shuffle(tier));
+  }
   let nodes=0;
   function place(i){if(i===sequence.length)return true;if(++nodes>16000)return false;
    const r=sequence[i],origin=r.groupId||r.group,slots=limits.get(r.position);
@@ -721,21 +728,45 @@ function renderFinals(panel,rule,sim,fmt){
  const bottom=phaseBox(panel,'Rànquing · posicions 21–24','Sisens de Preferent.');
  p.bottom.forEach(x=>forecastTeam(bottom,x.r,fmt,'Preferent '+x.g+' · 6a posició simulada'));
 }
-function renderPreferent(panel,result,fmt){
- const sim=simulatePreferent(result.rows,result.prefRule);
+function renderPreferent(panel,result,fmt,historical=false){
+ const alevi=result.prefRule.league==='4789';
+ const comparison=alevi&&historical;
+ const sim=simulatePreferent(result.rows,result.prefRule,comparison?aleviHistoricalSlots:null);
  panel.replaceChildren();
  panel.append(el('h3','','PRONÒSTIC NOVA FASE · '+currentSeason),el('div','zok-pref-note','PRONÒSTIC PROVISIONAL · Es recalcula amb els resultats importats. Els grups només seran definitius quan es verifiqui el tancament de la fase i la distribució oficial FECAPA.'));
  panel.append(el('h3','zok-phase-title','FASE 2 · NOVES COMPETICIONS'));
  if(result.boundaryTie)panel.append(el('div','zok-pref-note','Empat exacte al tall de Preferent. L’ordre alfabètic és només visual; la darrera plaça no es pot confirmar.'));
- if(!sim){panel.append(el('p','zok-pref-note','No hi ha prou dades vàlides o no s’ha trobat una distribució sense coincidències de grup d’origen.'));return;}
+ if(alevi){
+  const toolbar=el('div','zok-pref-tabs');toolbar.setAttribute('role','group');toolbar.setAttribute('aria-label','Repartiment simulat d’Aleví Or');
+  for(const [enabled,label] of [[false,'Equilibrat'],[true,'Format 2025/26']]){
+   const b=el('button',enabled===comparison?'active':'',label);b.type='button';b.setAttribute('aria-pressed',String(enabled===comparison));b.onclick=()=>{
+    if(enabled===comparison)return;
+    const scroller=panel.closest('.zok-ranking-scroll'),offset=scroller?.scrollTop;
+    renderPreferent(panel,result,fmt,enabled);filterTeamForecast(panel,result);styleForecastPanel(panel);
+    if(scroller&&offset!=null)scroller.scrollTop=offset;
+    panel.querySelector('button[aria-pressed="true"]')?.focus({preventScroll:true});
+   };toolbar.append(b);
+  }
+  panel.append(toolbar);
+  if(comparison)panel.append(el('p','zok-pref-note','Exemple amb les proporcions de 1rs/2ns/3rs del 2025/26: 2–3–1, 3–2–1, 2–2–2 i 3–3–0. Els equips són de la temporada actual i el sorteig continua pendent.'));
+ }
+ if(!sim){panel.append(el('p','zok-pref-note',comparison?'El format de l’any passat no encaixa amb les dades actuals sense repetir grups d’origen. Prova el repartiment equilibrat.':'No hi ha prou dades vàlides o no s’ha trobat una distribució sense coincidències de grup d’origen.'));return;}
  const counts=new Map();for(const g of sim.groups)for(const r of g.rows)counts.set(r.position,(counts.get(r.position)||0)+1);
  const prefBox=phaseBox(panel,'Preferent · '+result.prefRule.places+' equips','Pronòstic provisional. 24 primers del rànquing, quatre grups de sis. Sorteig condicionat (3.1.1.2 i 3.1.1.5).',true);
  prefBox.append(el('div','zok-pref-note',result.prefRule.places+' equips · '+result.prefRule.groupCount+' grups de '+result.prefRule.groupSize+' · '+[...counts].sort((a,b)=>a[0]-b[0]).map(([p,n])=>n+' de '+p+'a posició').join(' · ')));
+ if(alevi)prefBox.parentElement.open=true;
+ if(alevi)prefBox.append(el('div','zok-pref-note','SIMULACIÓ · L’accés es projeta per posició del grup, PTS/PJ i GF/GC. Es procura equilibrar les posicions d’origen i no repetir cap grup d’origen. Els números només identifiquen grups d’exemple: no anticipen el sorteig oficial.'));
  const grid=el('div','zok-pref-grid');
  const order=sim.groups.slice().sort((a,b)=>b.mean-a.mean||a.number-b.number);
  for(const g of sim.groups){
-  const card=el('section','zok-pref-card'),heading=el('h3','','PREFERENT '+g.number),difficulty=el('div','zok-pref-difficulty','Dificultat: '+fmt(g.mean,3)+' / 3 · '+(order.indexOf(g)+1)+' de 4 (1 = més alta)');
-  const bar=el('div','zok-pref-bar'),fill=el('div');fill.style.width=Math.max(0,Math.min(100,g.mean/3*100))+'%';bar.append(fill);card.append(heading,difficulty,bar);
+  const card=el('section','zok-pref-card'),heading=el('h3','',(alevi?'GRUP SIMULAT ':'PREFERENT ')+g.number),difficulty=el('div','zok-pref-difficulty','Dificultat: '+fmt(g.mean,3)+' / 3 · '+(order.indexOf(g)+1)+' de 4 (1 = més alta)');
+  const bar=el('div','zok-pref-bar'),fill=el('div');fill.style.width=Math.max(0,Math.min(100,g.mean/3*100))+'%';bar.append(fill);card.append(heading);
+  if(alevi){
+   const positions=[1,2,3].map(p=>g.rows.filter(r=>r.position===p).length);
+   const origins=new Set(g.rows.map(r=>r.groupId||r.group));
+   card.append(el('small','zok-pref-note',positions[0]+' de 1a posició · '+positions[1]+' de 2a · '+positions[2]+' de 3a · '+origins.size+' grups d’origen'));
+  }
+  card.append(difficulty,bar);
   for(const r of g.rows){
    const line=el('div','zok-pref-team'+(r.favorite?' zok-pref-favorite':'')),info=el('div'),team=el('strong','',r.team),origin=el('small','',r.group+' · '+r.position+'a posició · #'+r.rank);
    info.append(team,origin);line.append(info,el('span','zok-pref-coef',fmt(r.coef,3)));card.append(markForecastParticipants(line,[r]));
@@ -756,7 +787,7 @@ function renderNormativa(panel,result){
  const items=[['Criteri de classificació · Bases generals 1.2.5','Primer, posició oficial del grup; després, punts per partit; finalment, gols a favor dividits pels gols en contra.'],['Primera fase OR · 3.1.1.2','24 equips accedeixen a Preferent; el 50% millor classificat dels restants, a Copa Catalana OR; la resta, a Grups Rànquing. El tall i l’arrodoniment de Copa Catalana no es donen per confirmats.'],['Segona fase Preferent','Quatre grups de sis. Sorteig procurant equilibrar les posicions d’origen i separar els equips que ja coincidien. Deu partits per equip.'],['Copa Catalana OR · 3.1.1.6','Grups de 8. Primers dels grups i millors segons (i tercers si escau) per a les eliminatòries.'],['Fases finals','3.1.1.5: primers directes, segons contra tercers del grup següent a doble partit; guanyadors al Campionat i perdedors a Copa Elit. Quarts contra cinquens a doble partit; sisens a rànquing.']];
  for(const [title,body] of items){const section=el('section','zok-pref-card');section.append(el('h3','',title),el('p','',body));panel.append(section);}
  const discrepancy=el('section','zok-pref-card');discrepancy.append(el('h3','','Nota de discrepància normativa'),el('p','','Especificacions 2026/2027, pàgines 17–19: l’apartat 3.1.1.5 estableix que els primers de Preferent accedeixen directament al Campionat de Catalunya i els segons i tercers disputen una eliminatòria a doble partit. L’apartat 3.1.3.1 conserva un redactat diferent: primers i segons directes al Campionat i tercers a Copa Elit. ZonaOK adopta el criteri específic del punt 3.1.1.5 per als seus pronòstics, pendent d’un eventual aclariment o circular federativa posterior.'));panel.append(discrepancy);
- for(const [title,href] of [['Especificacions FECAPA 2026/2027 (consultar web oficial) · apartats 3.1.1.2, 3.1.1.5 i 3.1.1.6','https://www.fcpatinatge.cat/'],['Bases generals FECAPA 2026/2027 (consultar web oficial) · apartat 1.2.5, pàg. 7','https://www.fcpatinatge.cat/'],['Web oficial FECAPA','https://www.fcpatinatge.cat/']]){const a=el('a','zok-pref-doc',title+' ↗');a.href=href;a.target='_blank';a.rel='noopener noreferrer';panel.append(a);}
+ for(const [title,href] of [['Especificacions FECAPA 2026/2027 (consultar web oficial) · apartats 3.1.1.2, 3.1.1.5 i 3.1.1.6','https://www.fcpatinatge.cat/wp-content/uploads/2026/09/ESPECIFICACIONS-BASES-26-27-2.pdf#page=17'],['Bases generals FECAPA 2026/2027 (consultar web oficial) · apartat 1.2.5, pàg. 7','https://www.fcpatinatge.cat/wp-content/uploads/2026/07/Bases-de-competicio-2026-2027_.pdf#page=7'],['Web oficial FECAPA','https://www.fcpatinatge.cat/']]){const a=el('a','zok-pref-doc',title+' ↗');a.href=href;a.target='_blank';a.rel='noopener noreferrer';panel.append(a);}
 }
 function filterTeamForecast(panel,result){
  const favorite=result.rows.find(r=>r.favorite);
