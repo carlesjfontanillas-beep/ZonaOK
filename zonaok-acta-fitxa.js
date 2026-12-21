@@ -272,7 +272,7 @@ function keeperEditor(model,id,scope,sharedState,onSaved){
  paintNote(false);return box;
 }
 const friendlyMode=Symbol('zonaok-friendly-acta');
-function openFriendly(row,details){return open(row,'',details.initialTab,{[friendlyMode]:details});}
+function openFriendly(row,details){return open(row,'',details.initialTab,{[friendlyMode]:details,source:details.source});}
 function open(row,url,initialTab='Resum',options={}){
  const friendly=options[friendlyMode];
  if(!friendly&&root.ZonaOKFederacions?.hiddenCompetition(row))return;
@@ -282,10 +282,13 @@ function open(row,url,initialTab='Resum',options={}){
  const id=friendly?null:isWS?{leagueId:String(row.leagueId||'').replace(/^WS:/,''),matchId:String(row.officialMatchId||row.matchId||'').replace(/^WS:/,'')}:isHE?heIdentity(row):hcIdentity||(communityReader?(community.fixtureIdentity(row)||{leagueId:'',matchId:'',key:'',url:''}):null);
  if(!friendly&&(!id||(!isWS&&!isHE&&!communityReader&&root.ZonaOKActaLinks?.savedUrl({actaUrl:url,leagueId:id.leagueId,matchId:id.matchId})==='')))return;
  if(active?.open)active.close();
+ const source=options.source||document.activeElement;
+ const enclosing=options.appParent||source?.closest?.('dialog[open]');
+ const parent=enclosing?.classList.contains('zok-tournament-in-app-view')?enclosing:null;
  const pos={x:scrollX,y:scrollY},d=el('dialog','zok-af-dialog');d.setAttribute('aria-label',friendly?'Detall del partit':'Acta del partit');if(friendly)d.classList.add('zok-af-friendly');active=d;
  const head=el('header','zok-af-header'),label=el('div','');label.append(el('small','',friendly?'ZONAOK · '+friendly.type.toUpperCase():isWS?'ZONAOK · WS':isHE?'ZONAOK · HE':'ZONAOK · FECAPA'),el('strong','',friendly?'DETALL DEL PARTIT':'ACTA DEL PARTIT'));if(!friendly)root.ZonaOKFederacions?.markFederation(d,row,label.querySelector('small'));
  const official=el('a','zok-af-official','Acta FECAPA ↗');if(id?.url)official.href=id.url;official.target='_blank';official.rel='noopener noreferrer';
- const close=button('×',()=>d.close(),'zok-af-close');close.setAttribute('aria-label',friendly?'Tancar detall del partit':'Tancar acta');head.append(label);if(!isWS&&!isHE&&id?.url)head.append(official);head.append(close);
+ const close=button('←',()=>d.close(),'zok-af-close');close.setAttribute('aria-label','Torna enrere');head.append(label);if(!isWS&&!isHE&&id?.url)head.append(official);head.append(close);
  const body=el('div','zok-af-body'),top=el('div','zok-af-top'),tabs=el('div','zok-af-tabs'),content=el('div','zok-af-content');body.append(top,tabs,content);d.append(head,body);document.body.append(d);
  let current='Resum',loading=!isWS&&!!id?.matchId,model=friendly?{fixture:row,sides:{home:[],away:[]},details:{}}:isWS?wsMatchData(row,root.ZonaOKFederacions?.wsActa(row)):isHE?heMatchData(id,row,null):matchData(id,row,null,null,null),archive=null,archiveState='idle';
  const hasTimeline=!friendly&&(isWS||isHE||['4774','4775'].includes(id.leagueId));
@@ -379,7 +382,10 @@ function open(row,url,initialTab='Resum',options={}){
  }
  const timer=communityReader?setInterval(()=>{if(current==='Incidències')void loadCommunity();},12000):0;
  d.addEventListener('close',()=>{if(timer)clearInterval(timer);d.remove();if(active===d){active=null;requestAnimationFrame(()=>scrollTo(pos.x,pos.y))}},{once:true});
- render();if(friendly){if(!root.ZonaOKAppDialogs?.open(d))d.showModal();return {refresh(){if(d.open)render();}};}d.showModal();if(current==='Incidències')void loadCommunity();if(!id.matchId&&!isHE&&!isWS)return;const keepers=root.ZonaOKKeepers, keeperKey=keepers?.recordKey(isWS?'WS':isHE?'HE':'HC',id.leagueId,id.matchId);
+ render();
+ if((enclosing&&!parent)||!root.ZonaOKAppDialogs?.open(d,parent,source))d.showModal();
+ if(friendly)return {refresh(){if(d.open)render();}};
+ if(current==='Incidències')void loadCommunity();if(!id.matchId&&!isHE&&!isWS)return;const keepers=root.ZonaOKKeepers, keeperKey=keepers?.recordKey(isWS?'WS':isHE?'HE':'HC',id.leagueId,id.matchId);
  if(keeperKey)keepers.loadPublic(keeperKey,state=>{
   if(state==='unsupported')return; // Wait for the historical registry before enabling its fallback.
   keeperState=state;if(d.open&&current==='Jugadors')render();
@@ -388,7 +394,7 @@ function open(row,url,initialTab='Resum',options={}){
   if(keeperState!=='pending')return;
   keeperState=keepers.sharedStatus?.(keeperKey)||'error';if(d.open&&current==='Jugadors')render();
  }).catch(()=>{});
- if(current==='Incidències')loadTimeline();if(isWS)return;if(isHE){heData().then(packet=>{if(!d.open)return;model=heMatchData(id,row,packet);loading=false;render();if(!packet)content.prepend(el('p','zok-af-muted','No s’han pogut carregar les actes HE.'));});return;}data().then(([catalog,master,state])=>{if(!d.open)return;model=matchData(id,row,catalog,master,state);loading=false;render()});
+ if(current==='Incidències')loadTimeline();if(isWS)return true;if(isHE){heData().then(packet=>{if(!d.open)return;model=heMatchData(id,row,packet);loading=false;render();if(!packet)content.prepend(el('p','zok-af-muted','No s’han pogut carregar les actes HE.'));});return;}data().then(([catalog,master,state])=>{if(!d.open)return;model=matchData(id,row,catalog,master,state);loading=false;render()});
 }
 root.ZonaOKActaFitxa={open,openFriendly,loadKeeperDefaults};root.ZonaOKWSActa={open};
 })(typeof window!=='undefined'?window:globalThis);

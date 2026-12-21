@@ -75,3 +75,8 @@
 /* El recompte no queda fora de la pantalla en actes estretes. */
 .zok-af-table .zok-af-player-cell-keeper,
 .zok-af-table .zok-af-player-cell-keeper .zok-af-player{color:#fbc252;white-space:normal;overflow-wrap:anywhere}
+
+/* El contingut de l’acta no se superposa a cap de les dues barres de ZonaOK. */
+body.zok-tournament-in-app .zok-af-dialog.zok-tournament-in-app-view[open] {width:min(100%,700px);max-width:100%;margin-inline:auto;}
+.zok-af-dialog.zok-tournament-in-app-view > .zok-af-body {min-height:0;min-width:0;overscroll-behavior:contain}
+.zok-af-dialog.zok-tournament-in-app-view .zok-af-close {min-width:44px;min-height:44px}

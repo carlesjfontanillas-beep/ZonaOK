@@ -1038,7 +1038,7 @@ function friendlyActions(r,onlyIfRecorded=false){
  const maps=make('a','light','↗ Google Maps');maps.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(r.venue||r.home.name+' '+r.away.name);maps.target='_blank';maps.rel='noopener noreferrer';
  const detail=button('Detall del partit','zok-home-acta zok-friendly-read');detail.setAttribute('aria-haspopup','dialog');
  const icon=make('span','zok-duel-button-glyph','⌕'),label=make('span','zok-duel-button-text','Detall del partit');icon.setAttribute('aria-hidden','true');detail.classList.add('zok-duel-button-layout');detail.replaceChildren(icon,document.createTextNode(' '),label);
- detail.onclick=e=>{e.stopPropagation();showPublicFriendlyDetails(r);};
+ detail.onclick=e=>{e.stopPropagation();showPublicFriendlyDetails(r,detail);};
  const cal=button('▦ Calendari','zok-calendar-btn');cal.onclick=()=>downloadEntryCalendar(r,'friendly');
  actions.append(maps);
  if(!onlyIfRecorded||hasFriendlyMatchDetails(r)){actions.append(detail);actions.classList.add('zok-has-acta');}
@@ -1080,15 +1080,15 @@ function bindFriendlyDetailCard(card,r){
   if(e.defaultPrevented)return;
   const control=e.target.closest?.('button,a,input,select,textarea,summary,[contenteditable="true"],[role="button"],[role="link"]');
   if(control&&control!==card)return;
-  showPublicFriendlyDetails(r);
+  showPublicFriendlyDetails(r,card);
  });
  card.addEventListener('keydown',e=>{
   if(e.defaultPrevented||e.target!==card||(e.key!=='Enter'&&e.key!==' '))return;
-  e.preventDefault();showPublicFriendlyDetails(r);
+  e.preventDefault();showPublicFriendlyDetails(r,card);
  });
  return card;
 }
-function showPublicFriendlyDetails(r){
+function showPublicFriendlyDetails(r,source){
  const af=root.ZonaOKActaFitxa;if(!af?.openFriendly)return;
  const data=friendlyDetailData(r),f=friendlyFixture(data.score),names={home:new Map(),away:new Map()};
  if(!legitScore(data.score)){f.homeScore=null;f.awayScore=null;}
@@ -1128,7 +1128,7 @@ function showPublicFriendlyDetails(r){
   if(current==='Resum'&&data.winner&&r[data.winner])content.append(make('p','zok-friendly-detail-notice','Guanyador del desempat: '+r[data.winner].name));
  }
  const authorized=r.visibility!=='public'||canManage(r,'friendly')||!!r.tournament&&!!editorState.role&&!r.tournament.publicScore&&!r.tournament.shared;
- const handle=af.openFriendly(f,{render:show,type:entryType(r),initialTab:data.events.length?'Incidències':'Resum',edit:authorized?()=>void eventMenu('friendly',r,true):null});
+ const handle=af.openFriendly(f,{source,render:show,type:entryType(r),initialTab:data.events.length?'Incidències':'Resum',edit:authorized?()=>void eventMenu('friendly',r,true):null});
  const needsNames=data.events.some(e=>e.playerId&&!e.player)||Object.values(data.stats).some(rows=>rows.some(x=>x.playerId&&!x.name));
  if(needsNames)void Promise.allSettled(['home','away'].map(async side=>{
   const roster=isOK3X3(r)?r[side].roster||[]:await root.ZonaOKFriendlyRoster?.(r[side].catalog||r[side],{exactLeague:true})||[];
@@ -1452,34 +1452,39 @@ function activateTournamentView(view,chrome){
  for(const node of mast.parentElement.children){
    if(node!==mast&&!node.inert){node.inert=true;release.push(node);}
  }
- let sub=null;
+ const subViews=[];let closed=false;
+ const topView=()=>subViews.at(-1)||view;
  const measure=()=>{
-   for(const node of [view,sub].filter(Boolean)){
+   for(const node of [view,...subViews]){
      node.style.setProperty('--zok-tournament-top',Math.ceil(mast.getBoundingClientRect().bottom)+'px');
      node.style.setProperty('--zok-tournament-bottom',Math.max(0,Math.ceil(root.innerHeight-nav.getBoundingClientRect().top))+'px');
    }
  };
- const showSubView=d=>{
-   const focus=view.querySelector('iframe')?.contentDocument?.activeElement;
-   sub=d;view.inert=true;view.classList.add('zok-tournament-covered');
+ const showSubView=(d,source=document.activeElement)=>{
+   const parent=topView(),active=parent.querySelector('iframe')?.contentDocument?.activeElement;
+   const focus=active||(parent.contains(source)?source:null);
+   subViews.push(d);parent.inert=true;parent.classList.add('zok-tournament-covered');
    d.classList.add('zok-tournament-in-app-view','zok-tournament-subview');
    measure();d.show();
    d.addEventListener('close',()=>{
      d.classList.remove('zok-tournament-in-app-view','zok-tournament-subview');
      for(const picker of d.querySelectorAll('.zok-entry-search[open]'))picker.close();
-     if(sub===d)sub=null;
-     view.inert=false;view.classList.remove('zok-tournament-covered');
-     if(view.open&&focus?.isConnected)focus.focus({preventScroll:true});
+     const index=subViews.indexOf(d);
+     if(index>=0)for(const child of subViews.splice(index+1).reverse())if(child.open)child.close();
+     if(index>=0)subViews.splice(index,1);
+     if(closed||topView()!==parent)return;
+     parent.inert=false;parent.classList.remove('zok-tournament-covered');
+     if(parent.open&&focus?.isConnected)focus.focus({preventScroll:true});
    },{once:true});
  };
  const watcher=new ResizeObserver(measure);watcher.observe(mast);watcher.observe(nav);
  const navigate=e=>{
    if(e.target.closest('.zok-brand-home,[data-tab],.zok-nav-favorites button,.zok-nav-scroll button,.zok-nav-scroll a,.zok-nav-fixed button,.zok-nav-fixed a,.zok-header-actions .zok-profile-action'))close(false);
  };
- const escape=e=>{const target=sub||view;if(e.key==='Escape'&&!e.defaultPrevented){e.preventDefault();(target.querySelector('.zok-entry-search[open]')||target).close();}};
+ const escape=e=>{const target=topView();if(e.key==='Escape'&&!e.defaultPrevented){e.preventDefault();(target.querySelector('.zok-entry-search[open]')||target).close();}};
  const close=(restore=true)=>{
    if(tournamentAppView?.view!==view)return;
-   tournamentAppView=null;watcher.disconnect();
+   closed=true;tournamentAppView=null;watcher.disconnect();
    root.removeEventListener('resize',measure);
    mast.removeEventListener('click',navigate,true);nav.removeEventListener('click',navigate,true);
    document.removeEventListener('keydown',escape);
@@ -1487,11 +1492,11 @@ function activateTournamentView(view,chrome){
    view.classList.remove('zok-tournament-in-app-view');
    for(const node of release)node.inert=false;
    for(const picker of view.querySelectorAll('.zok-entry-search[open]'))picker.close();
-   if(sub?.open)sub.close();
+   for(const child of subViews.splice(0).reverse())if(child.open)child.close();
    if(view.open)view.close();
    if(restore&&chrome.focus?.isConnected)chrome.focus.focus({preventScroll:true});
  };
- tournamentAppView={view,close,showSubView};
+ tournamentAppView={view,close,showSubView,topView};
  body.classList.add('zok-tournament-in-app');view.classList.add('zok-tournament-in-app-view');measure();
  root.addEventListener('resize',measure);
  mast.addEventListener('click',navigate,true);nav.addEventListener('click',navigate,true);
@@ -1504,15 +1509,16 @@ function tournamentChrome(){
 }
 // Shared content-area dialogs for other in-app tools, with native fallback.
 root.ZonaOKAppDialogs={
- open(view,parent=null){
+ open(view,parent=null,source=null){
    if(view.open)return true;
    const chrome=tournamentChrome();
    if(!chrome)return false;
    if(parent){
-     if(tournamentAppView?.view!==parent)return false;
-     tournamentAppView.showSubView(view);
+     if(tournamentAppView?.topView()!==parent)return false;
+     tournamentAppView.showSubView(view,source||document.activeElement);
    }else{
      tournamentAppView?.close(false);
+     if(source?.isConnected)chrome.focus=source;
      activateTournamentView(view,chrome);
      view.show();
    }
