@@ -279,3 +279,15 @@ html.zok-t-3x3{--gold:#ffac59}
 .zok-t-regulation-card ul{margin:4px 0 0;padding-inline-start:21px}
 .zok-t-regulation-card li+li{margin-top:3px}
 .zok-t-regulation-summary{white-space:pre-line}
+
+.zok-t-format-choices:not([hidden]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:9px 0}
+.zok-t-format-choices button{min-width:0;min-height:44px;border:1px solid #6c94b57a;border-radius:10px;background:#204969;color:#ffdc95;font:inherit;font-weight:800;cursor:pointer}
+.zok-t-format-choices [data-kind=ok3x3]{color:#ffb875;border-color:#f29442}
+.zok-t-format-choices [data-kind=ok4x4]{color:#b7e5df;border-color:#72c7bd}
+.zok-t-directory-card[data-kind=ok3x3]{border-left-color:#f29442}
+.zok-t-directory-card[data-kind=ok3x3] .zok-t-format-tag{color:#ffb875}
+.zok-t-directory-card[data-kind=ok4x4]{border-left-color:#72c7bd}
+.zok-t-directory-card[data-kind=ok4x4] .zok-t-format-tag{color:#b7e5df}
+.zok-t-format-tag{justify-self:start;margin:0;color:#ffdc95;font-size:.74rem;line-height:1;font-weight:800}
+.zok-t-4x4 .zok-t-format-tag,.zok-t-4x4 #setup>h2{color:#b7e5df}
+.zok-t-bracket-tools select{flex:1 1 152px;width:auto;max-width:100%}

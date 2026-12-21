@@ -29,7 +29,7 @@ const FRIENDLY_DEFAULT_COLOR='#444444';
 const TOURNAMENT_COLOR='#e5b34d',OK3X3_COLOR='#f39142';
 const TOURNAMENT_HORTA='vi-nadal-horta-2027';
 const OK3X3_PROGRAM_ID='copa-ok-3x3-2027';
-const TOURNAMENT_PROGRAMS=[['torneig-horta-2027.json?v=20261220-quadres-automatics1',TOURNAMENT_HORTA],['torneig-geieg-la-bola-2026.json?v=20261220-quadres-automatics1','geieg-la-bola-2026'],['torneig-reus-deportiu-2026.json?v=20261220-quadres-automatics1','reus-deportiu-2026'],['torneig-copa-ok-3x3-2027.json?v=20261221-ok3x3-1',OK3X3_PROGRAM_ID]];
+const TOURNAMENT_PROGRAMS=[['torneig-patins-de-gel-4x4-caldes-2026.json?v=20261221-torneigs-unificats1','patins-de-gel-4x4-caldes-2026'],['torneig-horta-2027.json?v=20261220-quadres-automatics1',TOURNAMENT_HORTA],['torneig-geieg-la-bola-2026.json?v=20261220-quadres-automatics1','geieg-la-bola-2026'],['torneig-reus-deportiu-2026.json?v=20261220-quadres-automatics1','reus-deportiu-2026'],['torneig-copa-ok-3x3-2027.json?v=20261221-ok3x3-1',OK3X3_PROGRAM_ID]];
 const isOK3X3=r=>r?.tournament?.kind==='ok3x3';
 const entryType=r=>isOK3X3(r)?'3x3':r.tournament?'Torneig':'Amistós';
 function rosterPlayerKey(value,scope){
@@ -2647,15 +2647,14 @@ function mountTournamentMatchEditor(shell,frame,directory){
    }catch{}
  });
 }
-function openTournamentPanel(create=false,restore=null,target=null,kind=target?.kind){
+function openTournamentPanel(create=false,restore=null,target=null){
  const shell=make('dialog','zok-app-tournament-panel'), header=make('header','zok-app-tournament-bar');
- const title=kind==='ok3x3'?'OK 3x3':'Torneigs';
+ const title='Torneigs';
  const label=make('strong','',title),back=button('','zok-app-tournament-back');
  back.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H4m7-7-7 7 7 7"/></svg>';
  back.autofocus=true;header.append(label,back);
  const frame=make('iframe');frame.title=title+' de ZonaOK';
- const directory=new URL('torneigs.html?v=20261221-ok3x3-edit1&app=1',document.baseURI);
- if(kind==='ok3x3')directory.searchParams.set('mode','ok3x3');
+ const directory=new URL('torneigs.html?v=20261221-torneigs-unificats1&app=1',document.baseURI);
  mountTournamentMatchEditor(shell,frame,directory);
  const initial=new URL(directory.href);
  if(target?.id){initial.searchParams.set('torneig',target.id);if(target.categoryId)initial.searchParams.set('categoria',target.categoryId);}
@@ -2714,11 +2713,9 @@ function mount(){
  training.setAttribute('aria-label','Afegir entrenament');
  add.onclick=()=>{menu.open=false;void openEditor();};
  training.onclick=()=>{menu.open=false;void openTraining();};
- const tournament=directoryButton('Torneig Hoquei','<path d="M8 3h8v8a4 4 0 0 1-8 0V3ZM8 5H4v3a3 3 0 0 0 4 3m8-6h4v3a3 3 0 0 1-4 3m-4 4v5m-4 1h8"/>','#fbc252');
+ const tournament=directoryButton('Torneigs','<path d="M8 3h8v8a4 4 0 0 1-8 0V3ZM8 5H4v3a3 3 0 0 0 4 3m8-6h4v3a3 3 0 0 1-4 3m-4 4v5m-4 1h8"/>','#fbc252');
  tournament.onclick=()=>{menu.open=false;openTournamentPanel(false,plus);};
- const browse3x3=directoryButton('OK 3x3','<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M12 5v4m0 6v4M3 9h3v6H3m18-6h-3v6h3"/><circle cx="12" cy="12" r="3"/>','#f39142');
- browse3x3.onclick=()=>{menu.open=false;openTournamentPanel(false,plus,null,'ok3x3');};
- actions.append(add,training,tournament,browse3x3);menu.append(plus,actions);controls.prepend(menu);
+ actions.append(add,training,tournament);menu.append(plus,actions);controls.prepend(menu);
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;plus.focus();}});
  document.addEventListener('click',e=>{if(menu.open&&!menu.contains(e.target))menu.open=false;});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){void refreshPublic();void refreshEditorState();void syncPrivateEvents();}});
