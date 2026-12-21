@@ -1775,6 +1775,7 @@ function activateTournamentView(view,chrome){
    if(tournamentAppView?.view!==view)return;
    closed=true;tournamentAppView=null;watcher.disconnect();
    root.removeEventListener('resize',measure);
+   view.removeEventListener('close',nativeClose);
    mast.removeEventListener('click',navigate,true);nav.removeEventListener('click',navigate,true);
    document.removeEventListener('keydown',escape);
    body.classList.remove('zok-tournament-in-app');
@@ -1790,7 +1791,8 @@ function activateTournamentView(view,chrome){
  root.addEventListener('resize',measure);
  mast.addEventListener('click',navigate,true);nav.addEventListener('click',navigate,true);
  document.addEventListener('keydown',escape);
- view.addEventListener('close',()=>{if(!view.open)close();},{once:true});
+ const nativeClose=()=>{if(!view.open)close();};
+ view.addEventListener('close',nativeClose);
 }
 function tournamentChrome(){
  const mast=document.querySelector('main.app>.mast'),nav=document.querySelector('.zok-bottom-nav');
@@ -2770,8 +2772,18 @@ async function openEditor(record=null,draft=false,duplicate=false,prepareOnly=fa
 }
 async function openTraining(record=null,duplicate=false){
  const title=duplicate?'Duplica l’entrenament':record?'Edita l’entrenament':'Afegeix un entrenament';
- const token=++openingId,d=ensureDialog('training'), status=make('p','zok-friendly-status','Carregant les pistes…');status.setAttribute('role','status');
- d.replaceChildren(titleBar(title),status);showEventDialog(d);d.scrollTop=0;syncEntryViewport();
+ const token=++openingId,d=ensureDialog('training',true), status=make('p','zok-friendly-status','Carregant les pistes…');status.setAttribute('role','status');
+ const trainingTitle=()=> {
+   if(!tournamentChrome())return titleBar(title);
+   const header=make('header','zok-app-tournament-bar');
+   const back=button('','zok-app-tournament-back');
+   back.setAttribute('aria-label','Torna enrere');
+   back.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H4m7-7-7 7 7 7"/></svg>';
+   back.onclick=()=>d.close();
+   header.append(make('h2','',title),back);
+   return header;
+ };
+ d.replaceChildren(trainingTitle(),status);showEventDialog(d);d.scrollTop=0;syncEntryViewport();
  try{
    if(root.indexedDB)await refreshPrivateRecords();
    const c=await choices();if(token!==openingId||!d.open)return;
@@ -2810,8 +2822,9 @@ async function openTraining(record=null,duplicate=false){
      };actions.append(del);
    }
    status.textContent='';
-   form.append(type.box,noteField,clockLine,venue.box,category.box,color.wrap,visibility.box);
-   form.append(status,actions);
+   const fields=make('div','zok-editor-fields'),dock=make('div','zok-editor-dock');
+   fields.append(type.box,noteField,clockLine,venue.box,category.box,color.wrap,visibility.box);
+   dock.append(status,actions);form.append(fields,dock);
    form.onsubmit=async(event)=>{
      event.preventDefault();
      if(save.disabled)return;
@@ -2842,7 +2855,7 @@ async function openTraining(record=null,duplicate=false){
      }catch(error){status.textContent=error.message||'No s’ha pogut desar l’entrenament.';}
      finally{save.disabled=false;}
    };
-   d.replaceChildren(titleBar(title),form);
+   d.replaceChildren(trainingTitle(),form);
  }catch(error){if(token===openingId)status.textContent=error.message||'No s’han pogut obrir les pistes.';}
 }
 function maybeDraft(){
