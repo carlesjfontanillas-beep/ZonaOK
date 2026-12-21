@@ -130,6 +130,25 @@ function makeUI({win,clean,make,button,pane,paint,durationLabel,trainingLabel}){
   const actions=foot(d),editing=button(kind==='training'?'Edita l’entrenament':'Edita partit','zok-friendly-primary');
   editing.onclick=()=>{d.close();void edit();};
   const sharing=button('Comparteix');sharing.onclick=()=>share(kind,row);actions.append(editing,sharing);
+  if(kind==='training'){
+   const header=d.firstElementChild,heading=header?.querySelector('h2'),close=header?.querySelector('button');
+   if(!heading||!close)return;
+   header.classList.add('zok-training-options-head');
+   actions.className='zok-training-options-actions';
+   const glyph=(key)=>{
+    const svg=win.document.createElementNS('http://www.w3.org/2000/svg','svg');
+    const path=win.document.createElementNS(svg.namespaceURI,'path');
+    svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');
+    path.setAttribute('d',{close:'M6 6l12 12M18 6L6 18',edit:'M13.5 6.5l4 4M5 19l4.6-.9L19 8.7a2.8 2.8 0 0 0-4-4L5.7 14.1 5 19z',share:'M12 15V3m-4 4 4-4 4 4M7 11H5v10h14V11h-2'}[key]);
+    svg.append(path);return svg;
+   };
+   close.setAttribute('aria-label','Tanca');close.title='Tanca';
+   close.replaceChildren(glyph('close'));
+   editing.setAttribute('aria-label','Edita l’entrenament');
+   editing.replaceChildren(glyph('edit'),make('span','','Edita'));
+   sharing.prepend(glyph('share'));
+   heading.tabIndex=-1;heading.focus({preventScroll:true});
+  }
  }
  return {menu,paste,handoff};
 }

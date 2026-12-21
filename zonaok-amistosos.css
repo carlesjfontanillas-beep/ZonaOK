@@ -538,3 +538,35 @@ body main.app #home-cards[data-visors="8"]>.zok-bracket-pending>.teams{display:n
 body main.app :is(#home-cards.zok-home-paged,#home-cards):is([data-visors="4"],[data-visors="8"])>.zok-training-home .zok-training-drill.zok-training-has-photo{
  display:block!important;box-sizing:border-box;inline-size:23px;block-size:23px;flex:none;border-radius:6px;
 }
+
+/* Private training actions: separate the dismissal from the two main actions. */
+.zok-friendly-dialog:has(> .zok-training-options-head) {
+  width:min(calc(100vw - 32px),390px);padding:14px 16px 16px;border-radius:16px;
+  border-color:#547994;box-shadow:0 12px 36px #03132170;
+}
+.zok-friendly-dialog .zok-training-options-head {
+  display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;
+  margin-bottom:12px;padding-bottom:8px;border-block-end:1px solid #7998ad50;
+}
+.zok-friendly-dialog .zok-training-options-head h2{
+  color:#ecf5ff;font-size:clamp(15px,4.6vw,18px);line-height:1.2;font-weight:800;
+  outline:none;
+}
+.zok-friendly-dialog .zok-training-options-head button{
+  display:grid;place-items:center;width:44px;min-height:44px;padding:0;
+  background:transparent;border-color:transparent;border-radius:9px;
+}
+.zok-friendly-dialog .zok-training-options-actions{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
+}
+.zok-friendly-dialog .zok-training-options-actions button {
+  display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;
+  min-height:46px;padding:6px 5px;font-size:14px;line-height:1.2;
+}
+.zok-friendly-dialog :is(.zok-training-options-head,.zok-training-options-actions) svg {
+  display:block;width:17px;height:17px;flex:none;fill:none;stroke:currentColor;
+  stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;
+}
+@media (hover:hover) {
+  .zok-friendly-dialog .zok-training-options-head button:hover{background:#214969}
+}
