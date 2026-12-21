@@ -390,6 +390,21 @@ const encodeTraining=rows=>JSON.stringify({schema:TRAIN_SCHEMA,rows:rows.map(cle
 const trainingKey=r=>[r.type,r.date,r.time,norm(r.venue),norm(r.category)].join('|');
 const trainingWriteUrl='https://zonaok-trainings.carles-j-fontanillas.workers.dev/v1/trainings';
 const trainingWriteKey='zonaok.training.publisher.v1';
+const TRAINING_NOTE_PREFIX='zonaok.training.personal-note.v1:';
+const TRAINING_NOTE_MAX=240;
+function trainingNoteKey(id){return typeof id==='string'&&/^[a-zA-Z0-9-]{12,60}$/.test(id)?TRAINING_NOTE_PREFIX+id:'';}
+function readTrainingNote(storage,id){
+ const key=trainingNoteKey(id);if(!key)return '';
+ try{return (storage.getItem(key)||'').slice(0,TRAINING_NOTE_MAX);}catch{return '';}
+}
+function writeTrainingNote(storage,id,value){
+ const key=trainingNoteKey(id);if(!key)throw Error('No s’ha pogut identificar l’entrenament.');
+ const note=typeof value==='string'?value.trim().slice(0,TRAINING_NOTE_MAX):'';
+ if(note)storage.setItem(key,note);else storage.removeItem(key);
+ return note;
+}
+function deviceTrainingNote(id){try{return readTrainingNote(root.localStorage,id);}catch{return '';}}
+
 const friendlyWriteUrl=trainingWriteUrl.replace(/\/trainings$/,'/friendlies');
 const friendlyBridge='https://zonaok-publicacio.pages.dev/v1/';
 const friendlyReadUrl=friendlyBridge+'friendlies';
@@ -651,7 +666,7 @@ async function syncPrivateSnapshot(client,spec,record,secret,api){
  return {snapshot,error};
 }
 
-if(typeof module!=='undefined'&&module.exports){module.exports={privateDeviceRecord,privateLocalSnapshot,privateEditedSnapshot,samePrivateSnapshot,syncPrivateSnapshot,privateBackupKeys,encryptPrivateBackup,decryptPrivateBackup,privateBackupSync,tournamentProjection,tournamentMatchId,tournamentFollowed,tournamentTeamRef,tournamentDisplayName,tournamentScoreSnapshot,tournamentPublicScoreRow,confirmTournamentPublicScore,entryColor,cardTones,trainingTypeChoices,friendlyCalendar,entryDetails,cleanRow,decode,encode,mergeRows,inPeriod,catalogFrom,categoryFamily,teamKey,scoresOnDevice,publicationMatch,isDay,localNow,cleanTraining,decodeTraining,encodeTraining,trainingKey,withoutDuplicates,TRAIN_TYPES,trainingCalendar,savePublicTraining,savePublicFriendly,publisherKeyFromInput,cleanSharedMatchDetail};return;}
+if(typeof module!=='undefined'&&module.exports){module.exports={readTrainingNote,writeTrainingNote,privateDeviceRecord,privateLocalSnapshot,privateEditedSnapshot,samePrivateSnapshot,syncPrivateSnapshot,privateBackupKeys,encryptPrivateBackup,decryptPrivateBackup,privateBackupSync,tournamentProjection,tournamentMatchId,tournamentFollowed,tournamentTeamRef,tournamentDisplayName,tournamentScoreSnapshot,tournamentPublicScoreRow,confirmTournamentPublicScore,entryColor,cardTones,trainingTypeChoices,friendlyCalendar,entryDetails,cleanRow,decode,encode,mergeRows,inPeriod,catalogFrom,categoryFamily,teamKey,scoresOnDevice,publicationMatch,isDay,localNow,cleanTraining,decodeTraining,encodeTraining,trainingKey,withoutDuplicates,TRAIN_TYPES,trainingCalendar,savePublicTraining,savePublicFriendly,publisherKeyFromInput,cleanSharedMatchDetail};return;}
 const document=root.document;
 root.ZonaOKProjectPublishedTournament=(program,records,official,removed=[])=>{
  const valid=[];
@@ -1132,7 +1147,9 @@ function drawTraining(r,home=false){
  maps.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(r.venue);maps.target='_blank';maps.rel='noopener';
  maps.setAttribute('aria-label','Google Maps: '+r.venue);calendar.setAttribute('aria-label','Afegir al calendari: '+trainingLabel(r.type));
  calendar.onclick=()=>downloadEntryCalendar(r,'training');actions.append(maps,calendar);
- card.append(top);if(home)card.append(time);card.append(row,venue,actions);return card;
+ card.append(top);if(home)card.append(time);card.append(row,venue);
+ if(home){const note=deviceTrainingNote(r.id);if(note){const block=make('p','zok-training-personal-note');block.append(make('strong','','Nota personal'),make('span','',note));card.append(block);}}
+ card.append(actions);return card;
 }
 function integrate(host,rows,descending=false,counter=null,season=null,officialCount=null,render=drawCard){
  if(!host)return;
@@ -2240,6 +2257,14 @@ async function openTraining(record=null,duplicate=false){
    if(!c.venues.length&&!record?.venue)throw Error('Ara no hi ha pistes disponibles al catàleg.');
    const form=make('form','zok-friendly-form');
    const type=entryPicker('Tipus d’entrenament',trainingTypeChoices(),record?.type,'Tria el tipus…','Cerca un tipus…');
+   const noteField=make('label','zok-friendly-field zok-training-personal-field','Nota personal (opcional)');
+   const noteInput=make('textarea');noteInput.rows=2;noteInput.maxLength=TRAINING_NOTE_MAX;
+   noteInput.placeholder='Escriu una nota sobre aquest entrenament…';
+   noteInput.value=!duplicate&&record?deviceTrainingNote(record.id):'';
+   const noteHelp=make('small','','Només en aquest dispositiu, encara que l’entrenament sigui públic.');
+   noteHelp.id='zok-training-note-help';noteInput.setAttribute('aria-describedby',noteHelp.id);
+   noteField.append(noteInput,noteHelp);
+   const persistNote=(id,value)=>{try{writeTrainingNote(root.localStorage,id,value);return true;}catch{return false;}};
    const venueKey=norm(record?.venue),venue=entryPicker('Pista',venueChoices(c.venues,venueKey,record?.venue),venueKey,'Tria el club o la pista…','Cerca per club o pista…');
    const category=entryPicker('Categoria (opcional)',c.families,norm(categoryFamily(record?.category)),'Sense categoria','Cerca una categoria…',true);
    const {line:clockLine,date,time,duration}=dateTimeFields(record,'training'),color=colorField(record,'training');
@@ -2255,13 +2280,14 @@ async function openTraining(record=null,duplicate=false){
        try{
          if(shared)await removeSharedTrainingOrMatch('training',record.id);
          const state=readTrainings();if(!state.error)await writeTrainings(state.rows.filter(r=>r.id!==record.id),state.raw);else if(!shared)throw Error(state.error);
-         if(homeStatus)homeStatus.textContent='Entrenament eliminat.';if(token===openingId&&d.open)d.close();
+         const removedNote=persistNote(record.id,'');paint();
+         if(homeStatus)homeStatus.textContent=removedNote?'Entrenament eliminat.':'Entrenament eliminat. No s’ha pogut netejar la nota del dispositiu.';if(token===openingId&&d.open)d.close();
        }catch(error){status.textContent=error.message||'No s’ha pogut eliminar.';}
        finally{del.disabled=save.disabled=false;}
      };actions.append(del);
    }
    status.textContent='';
-   form.append(type.box,clockLine,venue.box,category.box,color.wrap,visibility.box);
+   form.append(type.box,noteField,clockLine,venue.box,category.box,color.wrap,visibility.box);
    form.append(status,actions);
    form.onsubmit=async(event)=>{
      event.preventDefault();
@@ -2280,10 +2306,13 @@ async function openTraining(record=null,duplicate=false){
          uploadedTrainings=[...uploadedTrainings.filter(r=>r.id!==saved.id),{...saved,visibility:'public'}];
          publicTrainings=withoutDuplicates(uploadedTrainings,legacyTrainings,trainingKey);
          try{const current=readTrainings();if(!current.error)await writeTrainings(current.rows.filter(r=>r.id!==row.id),current.raw);}catch{}
+         if(!persistNote(saved.id,noteInput.value)){paint();status.textContent='Entrenament publicat. La nota personal no s’ha pogut desar en aquest dispositiu.';return;}
          paint();
          if(homeStatus)homeStatus.textContent='Entrenament publicat a l’agenda compartida.';
        }else{
          await writeTrainings([...state.rows.filter(r=>r.id!==row.id),row],state.raw);
+         if(!persistNote(row.id,noteInput.value)){paint();status.textContent='Entrenament privat desat. La nota personal no s’ha pogut desar en aquest dispositiu.';return;}
+         paint();
          if(homeStatus)homeStatus.textContent='Entrenament privat desat en aquest dispositiu.';
        }
        if(token===openingId&&d.open)d.close();
@@ -2431,7 +2460,7 @@ root.addEventListener('online',()=>void syncPrivateEvents());
 void refreshEditorState();
 root.setInterval(()=>{if(!document.hidden){void refreshPublic();void syncPrivateEvents();}},90000);
 root.addEventListener('zonaok:jugadors-preferences',paint);
-root.addEventListener('storage',e=>{if(e.key===FAVORITES_KEY||/^ZONAOK_(HE|WS)_JUGADORS_FAVORITS_V1$|^zonaok\.jugadors\.preferences\.v1$/.test(e.key||''))paint();else if(e.key===KEY||e.key===TRAIN_KEY||e.key===null){paint();void syncPrivateEvents();}});
+root.addEventListener('storage',e=>{if(e.key?.startsWith(TRAINING_NOTE_PREFIX)||e.key===FAVORITES_KEY||/^ZONAOK_(HE|WS)_JUGADORS_FAVORITS_V1$|^zonaok\.jugadors\.preferences\.v1$/.test(e.key||''))paint();else if(e.key===KEY||e.key===TRAIN_KEY||e.key===null){paint();void syncPrivateEvents();}});
 root.addEventListener('zonaok:favorites-updated',paint);
 root.addEventListener('pageshow',paint);
 root.addEventListener('zonaok:federacio-canvi',paint);
