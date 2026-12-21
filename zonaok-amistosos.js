@@ -2462,8 +2462,10 @@ function mount(){
    b.prepend(icon);return b;
  };
  const addIcon='<path d="M12 5v14M5 12h14"/>';
- const add=directoryButton('Afegir partit amistós',addIcon,'#fbc252');
- const training=directoryButton('Afegir entrenament',addIcon,'#fbc252');
+ const add=directoryButton('Partit amistós',addIcon,'#fbc252');
+ const training=directoryButton('Entrenament',addIcon,'#fbc252');
+ add.setAttribute('aria-label','Afegir partit amistós');
+ training.setAttribute('aria-label','Afegir entrenament');
  add.onclick=()=>{menu.open=false;void openEditor();};
  training.onclick=()=>{menu.open=false;void openTraining();};
  const tournament=directoryButton('Torneig Hoquei','<path d="M8 3h8v8a4 4 0 0 1-8 0V3ZM8 5H4v3a3 3 0 0 0 4 3m8-6h4v3a3 3 0 0 1-4 3m-4 4v5m-4 1h8"/>','#fbc252');

@@ -53,7 +53,7 @@
  display:grid;gap:4px;border:1px solid #719cba;border-radius:10px;background:#102e48;box-shadow:0 7px 20px #0007
 }
 .zok-friendly-menu:not([open]) .zok-friendly-menu-actions{display:none}
-.zok-friendly-menu-actions button{text-align:left}
+.zok-friendly-menu-actions button{text-align:left;white-space:nowrap}
 .zok-friendly-present > .empty{display:none}
 .match.zok-friendly-card{border-left:5px solid #8653bd!important}
 .zok-friendly-card .zok-friendly-label{
