@@ -47,7 +47,7 @@
    for(const a of document.querySelectorAll('[data-doc-url]'))observer.observe(a);
  }
  let lastFetch=0;
- async function updates(){if(Date.now()-lastFetch<30000)return;lastFetch=Date.now();try{const d=await load('zonaok-circulars-noves.json');if(d.schema!=='zonaok-circulars-noves-v1'||!Array.isArray(d.items))return;notes=[...new Map(d.items.filter(x=>x&&typeof x.id==='string'&&x.id&&files[x.federation]).map(x=>[x.id,x])).values()];paint();watch()}catch{}}
+ async function updates(){if(Date.now()-lastFetch<30000)return;lastFetch=Date.now();try{const d=await load('zonaok-circulars-noves.json');if(d.schema!=='zonaok-circulars-noves-v1'||!Array.isArray(d.items))return;notes=[...new Map(d.items.filter(x=>x&&typeof x.id==='string'&&x.id&&Object.hasOwn(names,x.federation)).map(x=>[x.id,x])).values()];paint();watch()}catch{}}
  window.addEventListener('pageshow',updates);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){updates();watch()}});
  window.addEventListener('storage',e=>{if(e.key!==key)return;try{for(const id of JSON.parse(e.newValue||'[]'))seen.add(id);paint()}catch{}});
  profile?.addEventListener('toggle',()=>{if(profile.open)updates()});
@@ -67,11 +67,12 @@
   let rows=[];
   for(const [f,d] of all){
    if(family==='arc'&&f==='fecapa'||family==='all'&&f==='fecapa'){
-    for(const z of Array.isArray(d.sessions)?d.sessions:[]){const url=docLink(z.url);if(url)rows.push({f:'arc',url,title:[z.title,z.category].filter(Boolean).join(' · '),date:z.date,s:z.area||'Catalunya',label:[z.start,z.end,z.place].filter(Boolean).join(' · ')})}
+    const arcDocs=Array.isArray(d.sections?.calendari?.docs)?d.sections.calendari.docs:[]; const arcUrls=new Set(); for(const z of arcDocs){const url=docLink(z.url);if(!url)continue;arcUrls.add(url);rows.push({...z,f:'arc',url,s:z.category||'Convocatòries'})}
+    for(const z of Array.isArray(d.sessions)?d.sessions:[]){const url=docLink(z.url);if(url&&!arcUrls.has(url))rows.push({f:'arc',url,title:[z.title,z.category].filter(Boolean).join(' · '),date:z.date,s:z.area||'Catalunya',label:[z.start,z.end,z.place].filter(Boolean).join(' · ')})}
    }
    if(family!=='all'&&family!==f)continue;
    for(const [id,sec] of Object.entries(d.sections||{})){
-    if(f==='fecapa'&&family===f&&scope!=='all'&&scope!==id)continue;
+    if(f==='fecapa'&&(id==='calendari'||family===f&&scope!=='all'&&scope!==id))continue;
     for(const z of Array.isArray(sec.docs)?sec.docs:[]){const url=docLink(z.url);if(url)rows.push({...z,f,url,s:sec.title||''})}
    }
   }
