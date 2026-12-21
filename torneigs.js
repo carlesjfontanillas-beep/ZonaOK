@@ -97,6 +97,27 @@ function renameFixture(c,f,next){
  }
  f.id=next;return true;
 }
+// Equivalent sporting age bands; no tie-break within the same age or among unknown labels.
+function tournamentCategoryAge(value){
+ const label=canon(typeof value==='string'?value:value?.label||value?.name||value?.id);
+ if(/\b(veterans?|masters?|lcv)\b/.test(label))return 40;
+ const age=label.match(/\b(?:u|sub|fem(?:eni|enina)?)[ ]*(\d{1,2})\b/);
+ if(age&&+age[1]>=4&&+age[1]<=28)return +age[1];
+ if(/\b(?:escoleta|escola)\b/.test(label))return 5;
+ if(/\biniciacio\b/.test(label))return 6;
+ if(/\bpre ?benjami\b/.test(label))return 8;
+ if(/\bminifem\b/.test(label))return 8;
+ if(/\bbenjami\b/.test(label))return 10;
+ if(/\balevi\b/.test(label))return 12;
+ if(/\binfantil\b/.test(label))return 14;
+ if(/\bjuvenil\b/.test(label))return 16;
+ if(/\bjunior\b/.test(label))return 18;
+ if(/\b(?:senior|ok (?:lliga|liga)|nacional catalana|[123]a catalana)\b/.test(label))return 30;
+ return 99;
+}
+function sortTournamentCategories(categories){
+ return categories.slice().sort((a,b)=>tournamentCategoryAge(a)-tournamentCategoryAge(b));
+}
 function tournamentDirectoryOrder(a,b){
  return String(b.startDate||'').localeCompare(String(a.startDate||''))||
    String(a.name||'').localeCompare(String(b.name||''),'ca')||
@@ -136,7 +157,7 @@ function stageOf(phase){
  if(/posici|lloc/.test(text))return 'Partits de posició';
  return 'Altres partits';
 }
-if(typeof module!=='undefined')module.exports={resolve,confirmedRanks,addFixture,addBracket,renameFixture,tournamentDirectoryOrder,groupTable,stageOf};
+if(typeof module!=='undefined')module.exports={resolve,confirmedRanks,addFixture,addBracket,renameFixture,tournamentDirectoryOrder,sortTournamentCategories,groupTable,stageOf};
 if(typeof document!=='undefined')(()=>{
  const $=s=>document.getElementById(s);
  const elt=(tag,text,cls)=>{let n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n};
@@ -199,7 +220,7 @@ if(typeof document!=='undefined')(()=>{
  let archiveRecord=null;
 
  const publisherToken=()=>{try{return localStorage.getItem('zonaok.training.publisher.v1')||''}catch{return ''}};
- const catList=['Iniciació','Prebenjamí','Benjamí','Aleví','Infantil','Juvenil','Júnior','MiniFem','FEM 11','FEM 13','FEM 15','FEM 17','FEM 19','1a Catalana femenina','OK Lliga','Sènior','Veterans'];
+ const catList=sortTournamentCategories(['Iniciació','Prebenjamí','Benjamí','Aleví','Infantil','Juvenil','Júnior','MiniFem','FEM 11','FEM 13','FEM 15','FEM 17','FEM 19','1a Catalana femenina','OK Lliga','Sènior','Veterans']);
  let directories=null,agendaTeams=null;
  const tournamentUrl=id=>'torneigs.html?v=20261221-ok3x3-edit1&torneig='+encodeURIComponent(id)+modeQuery+(inApp?'&app=1':'');
  const id=()=>crypto.randomUUID().slice(0,12);
@@ -435,6 +456,7 @@ if(typeof document!=='undefined')(()=>{
   return graph;
  }
  function draw(host,categories,results){
+  categories=sortTournamentCategories(categories);
   const publicView=host===$('bracket');
   const showFlow=publicView&&viewMode==='esquema';
   if(publicView){shownBracket={categories,results};updateViewControls(categories);}
@@ -922,7 +944,7 @@ if(typeof document!=='undefined')(()=>{
   const opened=boxStates(ed);
   ed.replaceChildren();categoryChoices();
   if(!draft.categories.length)ed.append(elt('p','Tria una o més categories per començar.','zok-t-empty'));
-  for(const c of draft.categories){
+  for(const c of sortTournamentCategories(draft.categories)){
    const box=disclosure(c.id,c.label||'Categoria','',opened,'category','h3');ed.append(box);
    const groups=elt('div',null,'zok-t-group-grid');box.append(groups);
    const advanced=elt('details',null,'zok-t-group-details'), rankFields=elt('div',null,'bar');advanced.append(elt('summary','Classificació i desempats'),rankFields);
