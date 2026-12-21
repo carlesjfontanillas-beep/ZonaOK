@@ -1419,10 +1419,12 @@ async function getJSON(url){
  }
 
 let programsRead=null;
+const publicProgramMetadata=new Map();
 function refreshTournamentPrograms(){
  if(programsRead)return programsRead;
  const reads=[
    ...TOURNAMENT_PROGRAMS.map(([url,id])=>getJSON(url).then(p=>{
+     if(p?.id===id)publicProgramMetadata.set(id,{startDate:p.startDate,endDate:p.endDate,location:p.location});
      if(id===OK3X3_PROGRAM_ID){ok3x3Overlay.fallback(p);return;}
      if(p?.id===id&&Array.isArray(p.categories))tournamentPrograms.set(id,p);
    })),
@@ -1448,10 +1450,18 @@ function tournamentCategoryTeams(c){
  return [...new Map(values.filter(n=>typeof n==='string'&&n.trim()&&!n.startsWith('@')).map(n=>[teamAlias(n),n.trim()])).values()]
   .sort((a,b)=>a.localeCompare(b,'ca',{sensitivity:'base'}));
 }
+function tournamentPublicMeta(program){
+ const official=publicProgramMetadata.get(program.id)||{};
+ const explicit=[program.startDate,program.endDate].filter(isDay);
+ const officialDates=[official.startDate,official.endDate].filter(isDay);
+ const fixtures=program.categories.flatMap(c=>[c?.date,...(Array.isArray(c?.fixtures)?c.fixtures.map(f=>f?.date):[])]).filter(isDay);
+ const days=(explicit.length?explicit:officialDates.length?officialDates:fixtures).sort();
+ return {startDate:days[0]||'',endDate:days.at(-1)||'',location:text(program.location,180)||text(official.location,180)};
+}
 async function publicPrograms(){
  await refreshTournamentPrograms();
  return [...tournamentPrograms.values()].filter(p=>p&&typeof p.name==='string'&&Array.isArray(p.categories)).map(p=>({
-  id:p.id,name:p.name,kind:p.kind==='ok3x3'?'ok3x3':'hockey',
+  id:p.id,name:p.name,kind:p.kind==='ok3x3'?'ok3x3':'hockey',...tournamentPublicMeta(p),
   categories:p.categories.filter(c=>typeof c?.id==='string'&&typeof c.label==='string').map(c=>({id:c.id,label:c.label,teams:tournamentCategoryTeams(c)}))
  }));
 }
