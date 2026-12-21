@@ -323,6 +323,48 @@ const preferentRules=Object.freeze({
  'JUNIOR OR':{league:'4782',places:24,groupCount:4,groupSize:6,reference:'2026/2027',confirmed:true,checkedOn:'07/12/2026'}
 });
 function preferentRule(name,league){const key=String(name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase(),rule=preferentRules[key];return rule&&rule.league===String(league)?rule:null;}
+const preferentStandingsCache=new WeakMap();
+const preferentPhaseGroups={'4789':10,'4786':10,'4784':10,'4782':7};
+const preferentName=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();
+window.ZonaOKPreferentStandings=function(competitions){
+ if(!competitions||typeof competitions!=='object')return new Map();
+ if(preferentStandingsCache.has(competitions))return preferentStandingsCache.get(competitions);
+ const marks=new Map();preferentStandingsCache.set(competitions,marks);
+ for(const [family,rule] of Object.entries(preferentRules)){
+  const qualifying=Object.entries(competitions).filter(([id,g])=>{
+   const tail=preferentName(g?.name).slice(family.length+1);
+   return (!g?.federation||g.federation==='HC')&&String(g?.leagueId)===rule.league&&id.startsWith(rule.league+':')&&preferentName(g?.competition)===family&&preferentName(g?.name).startsWith(family+' ')&&/^\d+$/.test(tail)&&g.standings?.length>=2;
+  });
+  const expected=preferentPhaseGroups[rule.league],nums=new Set(qualifying.map(([,g])=>Number(preferentName(g.name).slice(family.length+1))));
+  if(qualifying.length!==expected||nums.size!==expected||[...nums].some(n=>n<1||n>expected))continue;
+  const [id,g]=qualifying[0],result=buildFavoriteRanking({competitions:Object.fromEntries(qualifying)},rule.league,{groupId:id,category:g.name,team:''});
+  const cutoff=result.rows.find(r=>r.rank===rule.places);
+  if(!cutoff)continue;
+  for(const r of result.rows){
+   const tied=result.boundaryTie&&r.position===cutoff.position&&r.coef===cutoff.coef&&r.goalCoef===cutoff.goalCoef;
+   const band=tied?'tie':r.tier;if(!band)continue;
+   if(!marks.has(r.groupId))marks.set(r.groupId,new Map());
+   marks.get(r.groupId).set(r.team,band);
+  }
+ }
+ return marks;
+};
+const preferentStandingLabels={first:'Primer de grup · en zona Preferent',second:'Segon de grup · en zona Preferent',third:'En zona Preferent pel rànquing',tie:'Plaça Preferent pendent de desempat'};
+window.ZonaOKMarkPreferentStanding=function(cell,band){
+ if(!cell||!preferentStandingLabels[band])return;
+ const label=preferentStandingLabels[band],pill=el('span','zok-standing-pref-badge zok-standing-pref-'+band,cell.textContent);
+ pill.title=label;pill.setAttribute('role','img');pill.setAttribute('aria-label',cell.textContent+' · '+label);cell.replaceChildren(pill);
+};
+window.ZonaOKPreferentStandingLegend=function(bands){
+ const legend=el('div','zok-standing-pref-legend');
+ legend.append(el('strong','','Preferent · provisional'));
+ for(const [band,label] of [['first','Primers'],['second','Segons'],['third','Altres places'],['tie','Pendent de desempat']]){
+  if(band==='tie'&&!bands?.has('tie'))continue;
+  const item=el('span','zok-standing-pref-key'),mark=el('i','zok-standing-pref-badge zok-standing-pref-'+band);
+  mark.setAttribute('aria-hidden','true');item.append(mark,document.createTextNode(label));legend.append(item);
+ }
+ return legend;
+};
 function preferentSourceWarning(rule){
  return rule.confirmed?'Especificacions FECAPA '+currentSeason+' · setembre 2026. Pronòstic provisional; preval qualsevol circular posterior aplicable.':'AVÍS: No s’han localitzat les especificacions o circulars '+currentSeason+' aplicables a aquesta categoria. Pronòstic provisional basat en la temporada anterior ('+rule.reference+'). Darrera consulta: '+rule.checkedOn+'.';
 }

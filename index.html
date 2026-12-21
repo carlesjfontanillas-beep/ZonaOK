@@ -494,11 +494,20 @@ body.zok-ui-home main.app > .keyline > #data-label{display:none}
 <script src="zonaok-acta-links.js?v=20261125-acta1"></script>
 <script src="zonaok-nav-shared.js?v=20261214-agenda-setmanes1"></script>
 <script src="zonaok-standing-scope.js?v=20261126-favorits2"></script>
-<script src="zonaok-ranking.js?v=20261221-infantil-juvenil-sorteig1"></script>
+<script src="zonaok-ranking.js?v=20261221-preferent-classificacio1"></script>
+<style>
+.zok-standing-pref-badge{box-sizing:border-box;display:inline-grid;place-items:center;min-width:16px;min-height:16px;line-height:1;border:1px solid currentColor;border-radius:5px;font-weight:800;font-variant-numeric:tabular-nums}
+.zok-standing-pref-first{background:#40341e;color:#ffe084}
+.zok-standing-pref-second{background:#13364c;color:#9beaff}
+.zok-standing-pref-third{background:#492d2d;color:#ffd2b8}
+.zok-standing-pref-tie{background:#334653;color:#f2f7fb;border-style:dashed}
+.zok-standing-pref-legend{display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px;padding:5px 8px;margin:0 0 6px;border:1px solid #446c85;border-radius:7px;background:#173950;color:#eff8ff;font-size:10px;line-height:1.3}
+.zok-standing-pref-key{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}.zok-standing-pref-key .zok-standing-pref-badge{min-width:8px;min-height:8px;border-radius:2px}
+</style>
 <link rel="stylesheet" href="zonaok-push-header.css?v=20261125-push6-page">
 <link rel="stylesheet" href="zonaok-disseny.css?v=20261214-agenda-hc1">
 <link rel="stylesheet" href="zonaok-amistosos.css?v=20261221-fotos-zonaok1">
-<script defer src="zonaok-disseny.js?v=20261214-botonera-estable1"></script><script defer src="zonaok-equips.js?v=20261221-arrossega-preferits1"></script><script src="zonaok-federacions.js?v=20261221-he-actes-index2"></script><style>.zok-fed-edge[data-zok-federation="WS"]{border-left-color:#42c9a5!important}.zok-fed-label[data-zok-federation="WS"]{background:#42c9a5!important;color:#10283c!important}#results-list h3.zok-standing-ranking-heading[data-zok-federation="WS"]{background:#42c9a5!important;color:#10283c!important}.zok-fed-switch button[data-federation="ws"][aria-pressed="true"]{background:#42c9a5!important;color:#10283c!important}</style>
+<script defer src="zonaok-disseny.js?v=20261214-botonera-estable1"></script><script defer src="zonaok-equips.js?v=20261221-preferent-classificacio1"></script><script src="zonaok-federacions.js?v=20261221-he-actes-index2"></script><style>.zok-fed-edge[data-zok-federation="WS"]{border-left-color:#42c9a5!important}.zok-fed-label[data-zok-federation="WS"]{background:#42c9a5!important;color:#10283c!important}#results-list h3.zok-standing-ranking-heading[data-zok-federation="WS"]{background:#42c9a5!important;color:#10283c!important}.zok-fed-switch button[data-federation="ws"][aria-pressed="true"]{background:#42c9a5!important;color:#10283c!important}</style>
 <link rel="stylesheet" href="zonaok-acta-fitxa.css?v=20261222-acta-integrada1"><script defer src="zonaok-porters.js?v=20261219-porters-local4"></script><script defer src="zonaok-acta-fitxa.js?v=20261222-acta-integrada1"></script>
 
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -4365,7 +4374,8 @@ function renderClassificationSection(box){
   }
   zonaokStandingSuggestions(club,[...clubOptions.values()]);
   zonaokStandingSuggestions(category,zokCategoryChoices(entries.filter(e=>hasClub(e,selectedClub)).map(e=>e.name)));
-  let any=false;
+  let any=false,legendBand=false;
+  const preferent=window.ZonaOKPreferentStandings?.(store.classifications);
   for(const entry of entries){
     if(!hasCategory(entry,selectedCategory)||!hasClub(entry,selectedClub))continue;
     const heading=mk('h3','zok-standing-ranking-heading',entry.name);
@@ -4390,6 +4400,8 @@ function renderClassificationSection(box){
       rankButton.addEventListener('click',()=>window.ZonaOKOpenCompetitionRanking?.(entry,undefined,rankButton));
       heading.append(rankButton);
     }
+    const bands=preferent?.get(entry.id);
+    if(bands&&!legendBand){box.append(window.ZonaOKPreferentStandingLegend(new Set([...preferent.values()].flatMap(m=>[...m.values()]))));legendBand=true;}
     box.append(heading);
     if(entry.standingsAt)box.append(mk('small','helper zok-standing-reading','Lectura: '+formatTimestamp(entry.standingsAt)));
     const rows=entry.rows;
@@ -4400,7 +4412,7 @@ function renderClassificationSection(box){
     const columns=[['pos','Pos.'],['team','Equip'],...statKeys.map(key=>['stats.'+key,statLabels[key]||key]),...(statKeys.length?[]:[['played','PJ'],['gf','GF'],['ga','GC'],['difference','DIF'],['points','Pts']])];
     for(const [key] of [...columns])if(key.startsWith('stats.')){const raw=key.slice(6);if(rows.every(row=>row.stats?.[raw]===null||row.stats?.[raw]===undefined||row.stats?.[raw]===''))columns.splice(columns.findIndex(col=>col[0]===key),1)}
     const table=mk('table','standings'),head=mk('tr');for(const [,label] of columns)head.append(mk('th','',label));table.append(head);
-    for(const row of rows){const team=zonaokStandingDisplayName(entry.id,row.team),highlight=normalize(selectedClub)?matchClub(entry,row,selectedClub):zonaokStandingIsFavorite(entry.id,row.team);const tr=mk('tr',highlight?'highlight':'');const rowTint=window.ZonaOKFavoriteColorForRow?.({home:team,away:'',competition:entry.name,category:entry.category})||'';if(rowTint){tr.style.backgroundColor=rowTint;}window.ZonaOKFederacions?.markFederation(tr,entry,null,false);for(const [key] of columns){const value=key==='team'?team:(key.startsWith('stats.')?row.stats?.[key.slice(6)]:row[key]);const td=mk('td','',value??'—');if(key==='stats.PTS'||key==='points')td.classList.add('zok-standing-points');if(key==='team'){td.classList.add('zok-standing-team-name');if(String(value)!==String(row.team||''))td.title='Codi FECAPA: '+row.team;zonaokStandingTeamButton(td,entry,row,team);}tr.append(td)}table.append(tr)}
+    for(const row of rows){const team=zonaokStandingDisplayName(entry.id,row.team),highlight=normalize(selectedClub)?matchClub(entry,row,selectedClub):zonaokStandingIsFavorite(entry.id,row.team);const tr=mk('tr',highlight?'highlight':'');const rowTint=window.ZonaOKFavoriteColorForRow?.({home:team,away:'',competition:entry.name,category:entry.category})||'';if(rowTint){tr.style.backgroundColor=rowTint;}window.ZonaOKFederacions?.markFederation(tr,entry,null,false);for(const [key] of columns){const value=key==='team'?team:(key.startsWith('stats.')?row.stats?.[key.slice(6)]:row[key]);const td=mk('td','',value??'—');if(key==='pos')window.ZonaOKMarkPreferentStanding?.(td,bands?.get(row.team));if(key==='stats.PTS'||key==='points')td.classList.add('zok-standing-points');if(key==='team'){td.classList.add('zok-standing-team-name');if(String(value)!==String(row.team||''))td.title='Codi FECAPA: '+row.team;zonaokStandingTeamButton(td,entry,row,team);}tr.append(td)}table.append(tr)}
     const wrap=mk('div','standings-wrap');wrap.append(table);box.append(wrap);
   }
   if(!any)box.append(mk('div','empty',!allEntries.some(e=>e.rows.length)?
@@ -4674,6 +4686,8 @@ window.ZonaOKOpenFavoriteStanding=async(fav,league='')=>{
     content.replaceChildren();
     if(!found||!found[1].standings?.length){content.append(mk('p','helper','No hi ha una classificació importada identificada per a aquest equip i grup.'));return;}
     const [id,g]=found,rows=g.standings,entry={...g,id,name:g.name,rows};
+    const bands=isHE?null:window.ZonaOKPreferentStandings?.(store.classifications)?.get(id);
+    if(bands)content.append(window.ZonaOKPreferentStandingLegend(new Set(bands.values())));
     const heading=mk('h3','',g.name);fed?.markFederation(heading,g,heading);
     content.append(heading);
     const at=g.standingsAt||g.capturedAt;if(at)content.append(mk('small','zok-standing-reading','Lectura: '+formatTimestamp(at)));
@@ -4688,7 +4702,7 @@ window.ZonaOKOpenFavoriteStanding=async(fav,league='')=>{
       const team=zonaokStandingDisplayName(id,row.team),tr=mk('tr',row===own?'highlight':'');
       fed?.markFederation(tr,g,null,false);
       if(row===own){const tint=window.ZonaOKFavoriteColorForRow?.({home:team,away:'',competition:g.name,category:g.category});if(tint)tr.style.backgroundColor=tint;}
-      for(const [key] of cols){const value=key==='team'?team:key.startsWith('stats.')?row.stats?.[key.slice(6)]:row[key];const td=mk('td','',value??'—');if(key==='team'){td.classList.add('zok-standing-team-name');zonaokStandingTeamButton(td,entry,row,team);}if(key==='points'||key==='stats.PTS')td.classList.add('zok-standing-points');tr.append(td);}
+      for(const [key] of cols){const value=key==='team'?team:key.startsWith('stats.')?row.stats?.[key.slice(6)]:row[key];const td=mk('td','',value??'—');if(key==='pos')window.ZonaOKMarkPreferentStanding?.(td,bands?.get(row.team));if(key==='team'){td.classList.add('zok-standing-team-name');zonaokStandingTeamButton(td,entry,row,team);}if(key==='points'||key==='stats.PTS')td.classList.add('zok-standing-points');tr.append(td);}
       table.append(tr);
     }
     const wrap=mk('div','standings-wrap');wrap.append(table);content.append(wrap);
