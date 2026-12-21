@@ -183,7 +183,7 @@ if(typeof document!=='undefined')(()=>{
  const modeQuery=ok3?'&mode=ok3x3':'';
  const sameMode=x=>(x?.kind==='ok3x3')===ok3;
  const exampleId='copa-ok-3x3-2027';
- const exampleFile='torneig-copa-ok-3x3-2027.json';
+ const exampleFile='torneig-copa-ok-3x3-2027.json?v=20261221-torneig-normativa1';
  if(ok3){
   document.documentElement.classList.add('zok-t-3x3');
   document.title='OK 3x3 · ZonaOK';
@@ -195,18 +195,23 @@ if(typeof document!=='undefined')(()=>{
  }
  const inApp=route.get('app')==='1';
  const requestedCategory=route.get('categoria');
- let viewMode=route.get('vista')==='esquema'?'esquema':'partits',viewCategory=null;
+ const requestedView=route.get('vista');
+ let viewMode=['esquema','normativa'].includes(requestedView)?requestedView:'partits',viewCategory=null;
  let partitsOpened=null;
+ const updateViewVisibility=()=>{
+  for(const mode of ['partits','esquema','normativa'])$('mode-'+mode).setAttribute('aria-pressed',String(viewMode===mode));
+  $('view-category').hidden=viewMode!=='esquema';
+  $('tournament-detail').classList.toggle('zok-t-diagram-mode',viewMode==='esquema');
+  $('bracket').hidden=viewMode==='normativa';
+  $('regulation').hidden=viewMode!=='normativa';
+ };
  const updateViewControls=categories=>{
   if(viewCategory===null){
    const goal=requestedCategory&&categories.find(c=>c.id===requestedCategory||same(c.label,requestedCategory));
    viewCategory=goal?.id||categories[0]?.id||'';
   }
   if(!categories.some(c=>c.id===viewCategory))viewCategory=categories[0]?.id||'';
-  $('mode-partits').setAttribute('aria-pressed',String(viewMode==='partits'));
-  $('mode-esquema').setAttribute('aria-pressed',String(viewMode==='esquema'));
-  $('view-category').hidden=viewMode!=='esquema';
-  $('tournament-detail').classList.toggle('zok-t-diagram-mode',viewMode==='esquema');
+  updateViewVisibility();
   const select=$('view-category-select'),opts=categories.map(c=>[c.id,c.label||c.id]);
   if(JSON.stringify([...select.options].map(o=>[o.value,o.text]))!==JSON.stringify(opts)){
    select.replaceChildren(...opts.map(([value,label])=>new Option(label,value)));
@@ -254,16 +259,17 @@ if(typeof document!=='undefined')(()=>{
   return canon(info.name)==='barca'?'Barça'+(c.label?' '+c.label:''):info.name;
  }
  function changeView(next){
-  if(viewMode===next||!shownBracket)return;
+  if(viewMode===next)return;
   if(viewMode==='partits')partitsOpened=boxStates($('bracket'));
-  viewMode=next;
+  viewMode=next;updateViewVisibility();
   const url=new URL(location.href);
-  if(next==='esquema')url.searchParams.set('vista',next);else url.searchParams.delete('vista');
+  if(next!=='partits')url.searchParams.set('vista',next);else url.searchParams.delete('vista');
   if(!inApp)history.replaceState(null,'',url);
-  draw($('bracket'),shownBracket.categories,shownBracket.results);
+  if(next==='normativa')diagramResize?.disconnect();
+  else if(shownBracket)draw($('bracket'),shownBracket.categories,shownBracket.results);
  }
- $('mode-partits').onclick=()=>changeView('partits');
- $('mode-esquema').onclick=()=>changeView('esquema');
+ for(const mode of ['partits','esquema','normativa'])$('mode-'+mode).onclick=()=>changeView(mode);
+ updateViewVisibility();
  $('view-category-select').onchange=e=>{
   viewCategory=e.target.value;
   if(!inApp&&viewCategory){const url=new URL(location.href);url.searchParams.set('categoria',viewCategory);history.replaceState(null,'',url);}
@@ -482,7 +488,7 @@ if(typeof document!=='undefined')(()=>{
   categories=sortTournamentCategories(categories);
   const publicView=host===$('bracket');
   const showFlow=publicView&&viewMode==='esquema';
-  if(publicView){shownBracket={categories,results};updateViewControls(categories);}
+  if(publicView){shownBracket={categories,results};updateViewControls(categories);if(viewMode==='normativa')return;}
   host.classList.toggle('zok-t-flow',showFlow);
   const opened=publicView&&!showFlow&&partitsOpened?partitsOpened:boxStates(host);
   if(publicView&&!showFlow){partitsOpened=null;diagramResize?.disconnect();}
@@ -820,6 +826,35 @@ if(typeof document!=='undefined')(()=>{
   add.onclick=()=>put(suggestions.find(t=>same(t,input.value))||input.value);
   picker.append(l,input,options);outer.append(chips,picker,add);panel.append(outer);container.append(panel);renderChips();
  }
+ function tournamentRegulation(t){
+  const host=$('regulation-body'),data=t?.regulation;
+  const lines=arr=>Array.isArray(arr)?arr.filter(x=>typeof x==='string'&&x.trim()):[];
+  const sections=Array.isArray(data?.sections)?data.sections.filter(x=>x&&typeof x.title==='string'&&x.title.trim()&&(lines(x.paragraphs).length||lines(x.items).length)):[];
+  const summary=typeof t?.rules==='string'?t.rules.trim():'';
+  const complete=data?.status==='complete'&&sections.length>0;
+  const intro=elt('div',null,'zok-t-regulation-intro');
+  intro.append(elt('strong',complete?'Bases completes de l’edició':sections.length?'Normativa parcial':summary?'Resum disponible':'Normativa no disponible'));
+  if(!complete)intro.append(elt('p',sections.length||summary?'El text disponible no recull tota la normativa del torneig.':'Encara no tenim cap document de normativa per a aquest torneig.'));
+  if(data?.source?.title){
+   const caption=elt('p','Font: ','zok-t-regulation-source');
+   let url;
+   try{const source=new URL(data.source.url);if(source.protocol==='https:')url=source.href;}catch{}
+   if(url){const a=elt('a',data.source.title);a.href=url;a.target='_blank';a.rel='noopener noreferrer';caption.append(a);}
+   else caption.append(document.createTextNode(data.source.title));
+   intro.append(caption);
+  }
+  const cards=sections.map((entry,i)=>{
+   const card=elt('section',null,'zok-t-regulation-card'),heading=elt('h4');
+   const number=elt('span',String(i+1),'zok-t-regulation-number');number.setAttribute('aria-hidden','true');
+   heading.append(number,elt('span',entry.title));card.append(heading);
+   for(const paragraph of lines(entry.paragraphs))card.append(elt('p',paragraph));
+   const items=lines(entry.items);
+   if(items.length){const list=elt('ul');for(const item of items)list.append(elt('li',item));card.append(list);}
+   return card;
+  });
+  const fallback=!cards.length&&summary?elt('div',summary,'zok-t-regulation-card zok-t-regulation-summary'):null;
+  host.replaceChildren(intro,...cards,...(fallback?[fallback]:[]));
+ }
  async function publicView(){
   if(!selected)return;
   if(ok3&&selected===exampleId){
@@ -839,7 +874,7 @@ if(typeof document!=='undefined')(()=>{
     const viewing=$('setup').hidden;
     if(viewing){
      $('title').textContent=t.name;$('venue').textContent=[t.location,original.dateLabel||original.datesLabel].filter(Boolean).join(' · ');
-     $('rules').textContent=original.rules||'';$('public-rules').hidden=!original.rules;$('official').hidden=true;
+     tournamentRegulation(original);$('official').hidden=true;
      status.textContent=valid?'Programa editat a ZonaOK. Les dates i places de classificació són el context oficial.':isNew?'Mostra del format oficial. Equips, emparellaments i hores pendents.':'Mostra del format oficial. Ara no s’ha pogut comprovar si ja hi ha canvis publicats.';
      draw($('bracket'),categories,new Map());
     }
@@ -858,10 +893,10 @@ if(typeof document!=='undefined')(()=>{
   }
   if(archive){
    try{
-    archiveRecord??=await pull('torneig-'+archive.id+'.json?v=20261222-torneigs-passats1');
+    archiveRecord??=await pull('torneig-'+archive.id+'.json?v=20261221-torneig-normativa1');
     if(archiveRecord.id!==archive.id||!Array.isArray(archiveRecord.categories))throw Error('Programa no vàlid');
     $('title').textContent=archiveRecord.name;$('venue').textContent=archiveRecord.location+' · '+archive.dates;
-    $('rules').textContent=archiveRecord.rules||'';$('public-rules').hidden=!archiveRecord.rules;$('official').hidden=true;$('edit-public').hidden=true;$('edit-archive').hidden=false;
+    tournamentRegulation(archiveRecord);$('official').hidden=true;$('edit-public').hidden=true;$('edit-archive').hidden=false;
     draw($('bracket'),archiveRecord.categories,new Map());
     const packet=await pull('https://zonaok-trainings.carles-j-fontanillas.workers.dev/v1/friendlies').catch(()=>null);
     if(packet?.schema==='zonaok-amistosos-v1'&&Array.isArray(packet.rows)){
@@ -869,7 +904,7 @@ if(typeof document!=='undefined')(()=>{
      publicProjection=new Map(snapshot.map(r=>[JSON.stringify([r.category,r.id]),r]));
      draw($('bracket'),archiveRecord.categories,new Map());
     }
-   }catch{$('title').textContent=archive.name;$('public-rules').hidden=true;$('official').hidden=true;$('bracket').replaceChildren(elt('p','Ara no s’ha pogut carregar el programa públic.'));}
+   }catch{$('title').textContent=archive.name;$('official').hidden=true;$('bracket').replaceChildren(elt('p','Ara no s’ha pogut carregar el programa públic.'));}
    return;
   }
   if(selected!==hortaId){
@@ -877,7 +912,7 @@ if(typeof document!=='undefined')(()=>{
     const p=await pull(registry+'?id='+encodeURIComponent(selected));
     if(p.schema!=='zonaok-torneigs-v1'||p.tournament?.id!==selected||!sameMode(p.tournament)||!Number.isInteger(p.revision))throw Error('Format inesperat');
     publicRecord=p;
-    $('title').textContent=p.tournament.name;$('venue').textContent=p.tournament.location+' · '+tournamentDates(p.tournament);$('rules').textContent='';$('public-rules').hidden=true;
+    $('title').textContent=p.tournament.name;$('venue').textContent=p.tournament.location+' · '+tournamentDates(p.tournament);tournamentRegulation(p.tournament);
     $('official').hidden=true;draw($('bracket'),p.tournament.categories,new Map());
     if(publisherToken()){
      const mine=await post({action:'mine'}).catch(()=>null);
@@ -888,9 +923,9 @@ if(typeof document!=='undefined')(()=>{
   }
   try{
    if(!base){
-    base=await pull('torneig-horta-2027.json?v=20261220-quadres-automatics1');
+    base=await pull('torneig-horta-2027.json?v=20261221-torneig-normativa1');
     archiveRecord=base;$('edit-archive').hidden=false;$('official').hidden=false;
-    $('title').textContent=base.name;$('venue').textContent=base.location+' · 2 i 3 de gener de 2027';$('rules').textContent=base.rules;$('public-rules').hidden=!base.rules;
+    $('title').textContent=base.name;$('venue').textContent=base.location+' · 2 i 3 de gener de 2027';tournamentRegulation(base);
     draw($('bracket'),base.categories,feed);
    }
    const [manifest,worker,resultats]=await Promise.allSettled([pull('zonaok-amistosos-publics.json'),pull('https://zonaok-trainings.carles-j-fontanillas.workers.dev/v1/friendlies'),pull('torneig-horta-2027-resultats.json')]);

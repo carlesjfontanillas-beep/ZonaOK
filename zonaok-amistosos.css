@@ -315,6 +315,10 @@ button.zok-friendly-more.zok-friendly-more-icon:focus-visible{outline:2px solid 
 .zok-app-tournament-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none;padding:calc(6px + env(safe-area-inset-top,0px)) 12px 6px;background:#0a2335;border-bottom:1px solid #6396b665}
 .zok-app-tournament-bar>strong{color:#fbc252;font-size:1.04rem}
 .zok-app-tournament-bar>.zok-app-tournament-back{appearance:none;display:grid;place-items:center;flex:none;width:44px;height:44px;margin:0;padding:0;border:1px solid #6c94b57a;border-radius:11px;background:#204969;color:#ffca66;cursor:pointer;touch-action:manipulation}
+/* Reduce the visible arrow box without reducing its 44×44 hit area. */
+.zok-app-tournament-bar>.zok-app-tournament-back{position:relative;isolation:isolate;border:0;background:transparent}
+.zok-app-tournament-bar>.zok-app-tournament-back::before{content:'';position:absolute;inset:5px;border:1px solid #6c94b57a;border-radius:8px;background:#204969;z-index:-1}
+.zok-app-tournament-back svg{width:17px;height:17px}
 .zok-app-tournament-back:focus-visible{outline:2px solid #ffca66;outline-offset:2px}
 .zok-app-tournament-panel>iframe{width:100%;flex:1;min-height:0;border:0;background:#0d2b40}
 .zok-friendly-dialog.zok-inline-match-editor>.zok-friendly-line:first-child{position:sticky;top:0;z-index:2;background:#102e44;gap:7px;padding-block:4px 7px;border-bottom:1px solid #72a8c94d}

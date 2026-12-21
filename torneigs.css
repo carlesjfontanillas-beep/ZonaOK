@@ -43,7 +43,6 @@
  .zok-tournaments .editrow input,.zok-tournaments .editrow select{padding-inline:6px}
 }
 .zok-tournaments .zok-t-manage{border-left:3px solid var(--gold)}.zok-t-eyebrow{font-size:.76rem;letter-spacing:.085em;font-weight:850;color:#ffcf77}
-#public-rules{margin:8px 0 12px;color:#c5def3}#public-rules summary{cursor:pointer;font-weight:750;color:#ffcf77}#public-rules p{padding:7px 0 0}
 .zok-t-stage-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 .zok-t-stage{border:1px solid var(--line);border-radius:11px;background:#102e47;padding:8px;min-width:0}
 .zok-t-stage-title{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 2px 6px}
@@ -145,7 +144,7 @@ html.zok-t-embedded .zok-tournaments :is(#manage,#tournament-detail,#setup){marg
 .zok-t-champion{margin:8px 0!important;padding:8px 10px;border:1px solid #b58134;border-radius:9px;color:#ffdd91;background:#4f391d;font-weight:850}
 
 /* Optional compact path through every scheduled phase. */
-.zok-t-view-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;
+.zok-t-view-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;
  padding:4px;margin:12px 0 8px;border:1px solid #50738a;border-radius:12px;background:#0a2335}
 .zok-t-view-switch>button{margin:0;min-width:0;min-height:40px;padding:5px 8px;border:0;border-radius:8px;
  background:transparent;color:#cce1f0;font:inherit;font-weight:800;cursor:pointer}
@@ -185,7 +184,6 @@ html.zok-t-embedded .zok-tournaments :is(#manage,#tournament-detail,#setup){marg
 .zok-t-diagram-mode .zok-t-program-top>.zok-t-eyebrow{font-size:.64rem;letter-spacing:.11em}
 .zok-t-diagram-mode #title{font-size:clamp(1rem,4.35vw,1.52rem);line-height:1.13;margin:0 0 3px}
 .zok-t-diagram-mode #venue{font-size:.72rem;line-height:1.25;margin:2px 0}
-.zok-t-diagram-mode #public-rules{font-size:.71rem;margin:4px 0}
 .zok-t-diagram-mode .zok-t-official-link{margin:0;font-size:.7rem;line-height:1}
 .zok-t-diagram-mode .zok-t-official-link a{padding:3px 4px;min-height:0}
 .zok-t-diagram-mode .zok-t-view-switch{margin:5px 0}
@@ -258,3 +256,26 @@ html.zok-t-3x3{--gold:#ffac59}
 .zok-t-roster button{overflow-wrap:anywhere;white-space:normal;text-align:start}
 
 .zok-t-3x3 .zok-t-roster button>.zok-t-roster-player{font-weight:400}
+
+/* Compact visual back button with the original 44 px tap area. */
+.zok-t-back{position:relative;isolation:isolate;border:0;background:transparent}
+.zok-t-back::before{content:'';position:absolute;inset:5px;border:1px solid var(--line);border-radius:8px;background:#204969;z-index:-1}
+.zok-t-back svg{width:17px;height:17px}
+
+/* Tournament regulations are a separate view, not a foldout on the programme. */
+#bracket[hidden],#regulation[hidden]{display:none!important}
+.zok-t-regulation{margin-top:13px;color:#e5f2fb;overflow-wrap:anywhere}
+.zok-t-regulation>h3{margin:0 0 9px;font-size:clamp(1.05rem,3.8vw,1.28rem)}
+#regulation-body{display:grid;gap:10px}
+.zok-t-regulation-intro,.zok-t-regulation-card{border:1px solid #50738c;border-radius:12px;padding:12px;background:#112f46}
+.zok-t-regulation-intro{border-inline-start:3px solid #ffca66}
+.zok-t-regulation-intro>strong{color:#ffd685}
+.zok-t-regulation-intro p{margin:4px 0 0;color:#ccdeeb;font-size:.86rem}
+.zok-t-regulation-source a{color:#ffdc95;text-decoration:underline;text-underline-offset:2px}
+.zok-t-regulation-card h4{display:flex;align-items:center;gap:8px;margin:0 0 7px;color:#ffdc95;font-size:1rem}
+.zok-t-regulation-number{display:grid;place-items:center;flex:0 0 25px;height:25px;border:1px solid #816943;border-radius:7px;background:#463b28;color:#ffdc95;font-size:.78rem}
+.zok-t-regulation-card p,.zok-t-regulation-card li,.zok-t-regulation-summary{font-size:.93rem;line-height:1.55}
+.zok-t-regulation-card p:last-child{margin-bottom:0}
+.zok-t-regulation-card ul{margin:4px 0 0;padding-inline-start:21px}
+.zok-t-regulation-card li+li{margin-top:3px}
+.zok-t-regulation-summary{white-space:pre-line}

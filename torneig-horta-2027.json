@@ -4,6 +4,43 @@
   "location": "CEM Horta · Feliu i Codina, 27 · Barcelona",
   "official": "https://torneig-nadal-ueh.vercel.app/",
   "rules": "En cas d’empat als grups, es tenen en compte les faltes rebudes i fetes. Els empats a les eliminatòries es resolen amb faltes directes (tres per equip i, si cal, fins al desempat). El quadre no substitueix la classificació publicada per l’organització.",
+  "regulation": {
+    "status": "complete",
+    "source": {
+      "title": "Dossier del VI Torneig de Nadal UE Horta 2027, pàg. 3–4"
+    },
+    "sections": [
+      {
+        "title": "Temps de joc",
+        "items": [
+          "Infantil i Aleví: dues parts de 16 minuts. Juvenil: dues parts de 18 minuts.",
+          "Temps corregut, amb 3 minuts de descans i sense temps morts."
+        ]
+      },
+      {
+        "title": "Fase de grups",
+        "items": [
+          "Lligueta de tots contra tots. Infantil: dos grups de quatre, amb tres partits per equip. Aleví i Juvenil: dos grups de tres, amb dos partits per equip.",
+          "En cas d’empat es tenen en compte les faltes rebudes i fetes. El dossier no concreta l’ordre ni el càlcul d’aquest criteri."
+        ]
+      },
+      {
+        "title": "Semifinals, final i llocs",
+        "items": [
+          "Les semifinals creuen el primer del grup A amb el segon del B, i el primer del B amb el segon de l’A.",
+          "Els guanyadors disputen la final; els perdedors, el 3r i 4t lloc. Els tercers de grup es juguen el 5è i 6è lloc. Només a Infantil els quarts es juguen el 7è i 8è lloc.",
+          "En cas d’empat a semifinals o finals, es tiren tres faltes directes per equip i, si cal, es continua fins a desfer l’empat. El dossier no concreta el procediment per a la resta de partits de posició."
+        ]
+      },
+      {
+        "title": "Escalfament i canvis de programa",
+        "items": [
+          "L’escalfament sense pilota es fa als espais lliures del pavelló, fora de la pista. S’aprofiten els 3 minuts de descans del partit anterior per escalfar a pista.",
+          "Davant d’un imprevist, l’organització pot modificar la durada o el programa."
+        ]
+      }
+    ]
+  },
   "categories": [
     {
       "id": "i",
