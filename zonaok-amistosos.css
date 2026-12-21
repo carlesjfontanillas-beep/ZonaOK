@@ -478,3 +478,6 @@ button.zok-open-tournament.zok-ok3x3-badge:focus-visible{outline-color:#a94819}
 .zok-friendly-match-actions>*{min-width:0;justify-content:center;text-align:center}
 .zok-friendly-match-actions .zok-duel-button-text{overflow-wrap:normal;white-space:normal!important}
 #home-cards[data-visors="4"] .zok-friendly-match-actions .zok-duel-button-glyph{display:none}
+
+.zok-friendly-match-actions:not(.zok-has-acta){grid-template-columns:repeat(2,minmax(0,1fr))}
+.match.zok-friendly-compact.zok-acta-available:focus-visible,.match.zok-friendly-results-card.zok-acta-available:focus-visible,.zok-jp-match.zok-acta-available:focus-visible{outline:2px solid #efbc64;outline-offset:2px}

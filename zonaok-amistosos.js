@@ -215,7 +215,7 @@ function tournamentProjection(programs,published=[],local=[],hortaResults=null,r
     };
     const row={...basis,id,category:basis?.category||c.label,home:catalogTeam(resolvedHome,f.home),away:catalogTeam(resolvedAway,f.away),
       date:basis?.date||f.date,time:basis?.time||f.time||'',venue:basis?.venue??venue,homeScore:result?.homeScore??null,awayScore:result?.awayScore??null,
-      ...(basisMatches?{}:{playerStats:undefined,matchLog:undefined}),tournamentWinner:manualWinner||undefined,
+      ...(basisMatches?{}:{playerStats:undefined,matchLog:undefined,detail:undefined}),tournamentWinner:manualWinner||undefined,
       visibility:'public',tournament:{id:p.id,name:p.name,...(p.kind==='ok3x3'?{kind:'ok3x3'}:{}),phase:text(f.phase,80),categoryId:c.id,fixtureId:f.id,shared:!!existing,publicScore:!!publishedScore||!!off&&result===off,officialScore:!!off&&result===off,localEdit:!!privateCopy&&!publishedScore,pending:!canResolve||!(basis?.time||f.time),
         homeResolved:!refs.home||!!basis&&!f.home?.startsWith('@'),awayResolved:!refs.away||!!basis&&!f.away?.startsWith('@'),finished},
       winner:outcome==='home'?resolvedHome.name:outcome==='away'?resolvedAway.name:null,
@@ -1026,21 +1026,23 @@ function drawCard(r,compact=false){
    const head=make('div','match-date zok-friendly-compact-head'),extra=make('div','zok-friendly-header-extra');
    extra.append(friendlyCategory(r),friendlyBadge(r),friendlyMore(r,true));if(device)extra.append(make('small','zok-duration-chip','Còpia local'));if(r.durationMinutes)extra.append(make('small','zok-duration-chip',durationLabel(r.durationMinutes)));
    head.append(make('small','zok-recent-day',shortDay.format(new Date(r.date+'T12:00:00Z'))),make('strong','zok-recent-time',labelTime(r)),extra);
-   card.append(head,teams,friendlyActions(r));return card;
+   card.append(head,teams,friendlyActions(r,true));return bindFriendlyDetailCard(card,r);
  }
  card.append(top,date,teams);
  if(r.tournament)card.append(make('div','zok-tournament-event-name',[r.tournament.name,r.tournament.phase].filter(Boolean).join(' · ')));
  if(r.venue){const venue=make('div','venue');venue.append(make('strong','','📍 '+(root.ZonaOKVenueLabel?.(r.venue)??r.venue)));card.append(venue);}
  card.append(friendlyActions(r));card.classList.add('zok-home-official');return card;
 }
-function friendlyActions(r){
- const actions=make('div','match-actions zok-has-acta zok-friendly-match-actions');
+function friendlyActions(r,onlyIfRecorded=false){
+ const actions=make('div','match-actions zok-friendly-match-actions');
  const maps=make('a','light','↗ Google Maps');maps.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(r.venue||r.home.name+' '+r.away.name);maps.target='_blank';maps.rel='noopener noreferrer';
  const detail=button('Detall del partit','zok-home-acta zok-friendly-read');detail.setAttribute('aria-haspopup','dialog');
  const icon=make('span','zok-duel-button-glyph','⌕'),label=make('span','zok-duel-button-text','Detall del partit');icon.setAttribute('aria-hidden','true');detail.classList.add('zok-duel-button-layout');detail.replaceChildren(icon,document.createTextNode(' '),label);
  detail.onclick=e=>{e.stopPropagation();showPublicFriendlyDetails(r);};
  const cal=button('▦ Calendari','zok-calendar-btn');cal.onclick=()=>downloadEntryCalendar(r,'friendly');
- actions.append(maps,detail,cal);return actions;
+ actions.append(maps);
+ if(!onlyIfRecorded||hasFriendlyMatchDetails(r)){actions.append(detail);actions.classList.add('zok-has-acta');}
+ actions.append(cal);return actions;
 }
 function friendlyDetailData(r){
  let pending=null;
@@ -1062,6 +1064,29 @@ function friendlyDetailData(r){
  const winner=publicDetail?.winner;
  return {events,stats,winner,score:pending&&legitScore(pending)?pending:r,
   local:localRecord||localStats||events===localEvents&&localEvents.length>0};
+}
+function hasFriendlyMatchDetails(r){
+ const {events,stats,winner}=friendlyDetailData(r);
+ return events.length>0||Object.keys(stats).length>0||winner==='home'||winner==='away';
+}
+function bindFriendlyDetailCard(card,r){
+ if(!hasFriendlyMatchDetails(r))return card;
+ card.classList.add('zok-acta-available');
+ card.tabIndex=0;
+ card.setAttribute('role','button');
+ card.setAttribute('aria-haspopup','dialog');
+ card.setAttribute('aria-label','Obrir detall del partit '+r.home.name+' – '+r.away.name);
+ card.addEventListener('click',e=>{
+  if(e.defaultPrevented)return;
+  const control=e.target.closest?.('button,a,input,select,textarea,summary,[contenteditable="true"],[role="button"],[role="link"]');
+  if(control&&control!==card)return;
+  showPublicFriendlyDetails(r);
+ });
+ card.addEventListener('keydown',e=>{
+  if(e.defaultPrevented||e.target!==card||(e.key!=='Enter'&&e.key!==' '))return;
+  e.preventDefault();showPublicFriendlyDetails(r);
+ });
+ return card;
 }
 function showPublicFriendlyDetails(r){
  const af=root.ZonaOKActaFitxa;if(!af?.openFriendly)return;
@@ -1288,7 +1313,7 @@ function drawPlayerCard(r,ownSide){
  if(r.homeScore!==null&&ownSide){const own=r[ownSide+'Score'],opp=r[(ownSide==='home'?'away':'home')+'Score'];kind=own>opp?'win':own<opp?'loss':'draw';}
  const score=make('strong','zok-jp-match-score '+kind,r.homeScore===null?'— : —':r.homeScore+' : '+r.awayScore);
  if(r.homeScore===null)score.setAttribute('aria-label','Sense resultat');
- side.append(score);const read=makeFriendlyDetailButton(r);if(read)side.append(read);side.append(friendlyMore(r));c.append(main,side);return applyEntryColor(c,r);
+ side.append(score);side.append(friendlyMore(r));c.append(main,side);return bindFriendlyDetailCard(applyEntryColor(c,r),r);
 }
 function paintPlayerMatches(host,v,rows,now){
  if(v.before&&!v.before.isConnected)return;
@@ -1341,7 +1366,7 @@ function paint(){
      const device=localFriendlyScore(r);
      if(device)label.append(make('small','zok-duration-chip','Només en aquest dispositiu'));
      const f=friendlyFixture(device?{...r,homeScore:device.homeScore,awayScore:device.awayScore}:r);if(r.tournament&&!r.time)return drawCard(r,true);
-     return renderCard(f,label,friendlyMore(r,true),friendlyActions(r));
+     return bindFriendlyDetailCard(renderCard(f,label,friendlyMore(r,true),friendlyActions(r,true)),r);
    });
  }
  for(const [host,v] of attached){
