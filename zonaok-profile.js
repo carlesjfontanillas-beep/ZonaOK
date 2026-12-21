@@ -68,6 +68,32 @@
  window.addEventListener('zonaok:federacio-canvi',e=>{fed.value=modeToPicker[e.detail]||'all';fed.dispatchEvent(new Event('change'))});
  const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
  const tag=(n,t)=>{const e=document.createElement(n);if(t)e.textContent=t;return e};
+ const detail=document.querySelector('#zok-cir-detail');
+ const detailMeta=document.querySelector('#zok-cir-detail-meta'), detailTitle=document.querySelector('#zok-cir-detail-title');
+ const detailSummary=document.querySelector('#zok-cir-detail-summary'), detailSource=document.querySelector('#zok-cir-detail-source');
+ let activeDoc;
+ const summaries=new Map();
+ function renderSummary(){
+  if(!activeDoc)return;
+  const summary=summaries.get(activeDoc.url);
+  detailSummary.replaceChildren();
+  if(!summary){detailSummary.append(tag('p','Encara no hi ha cap resum verificat. Pots consultar el document oficial.'));return;}
+  if(typeof summary.intro==='string'&&summary.intro)detailSummary.append(tag('p',summary.intro));
+  const facts=(Array.isArray(summary.facts)?summary.facts:[]).filter(f=>typeof f?.label==='string'&&typeof f?.value==='string'&&f.label&&f.value);
+  if(facts.length){const dl=tag('dl');dl.className='zok-cir-facts';for(const f of facts){const cell=tag('div');cell.append(tag('dt',f.label),tag('dd',f.value));dl.append(cell)}detailSummary.append(dl)}
+  const points=(Array.isArray(summary.points)?summary.points:[]).filter(p=>typeof p==='string'&&p);
+  if(points.length){const box=tag('section');box.className='zok-cir-points';const ul=tag('ul');for(const point of points)ul.append(tag('li',point));box.append(tag('h3','Punts clau'),ul);detailSummary.append(box)}
+ }
+ load('zonaok-circulars-resums.json').then(d=>{
+  if(d.schema!=='zonaok-circulars-resums-v1'||!Array.isArray(d.items))return;
+  for(const z of d.items){const url=docLink(z?.url);if(url&&(z.intro||z.facts?.length||z.points?.length))summaries.set(url,z)}
+  if(detail?.open)renderSummary();
+ }).catch(()=>{});
+ function showDetail(z,meta){
+  if(!detail?.showModal){location.href=z.url;return}
+  activeDoc=z;detailTitle.textContent=z.title||z.label||'Document oficial';detailMeta.textContent=meta;detailSource.href=z.url;
+  renderSummary();if(!detail.open)detail.showModal();
+ }
  function render(){
   const family=fed.value, scope=area.value, query=norm(search.value).trim();
   area.parentElement.hidden=family!=='fecapa';
@@ -91,8 +117,17 @@
    const item=tag('article');item.dataset.docFed=z.f;item.dataset.docUrl=z.url;
    const link=tag('a','Obrir ↗');link.href=z.url;link.target='_blank';link.rel='noopener noreferrer';
    const date=z.date&&/^\d{4}-\d{2}-\d{2}$/.test(z.date)?new Date(z.date+'T12:00:00Z').toLocaleDateString('ca-ES',{dateStyle:'long',timeZone:'UTC'}):'';
-   item.append(link,tag('small',[names[z.f],z.s,date].filter(Boolean).join(' · ')),tag('h2',z.title||z.label||'Document oficial'));
-   if(z.label&&z.label!==z.title)item.append(tag('small',z.label));root.append(item)
+   const meta=[names[z.f],z.s,date].filter(Boolean).join(' · ');
+   const actions=tag('div');actions.className='zok-cir-card-actions';
+   const summary=tag('button','Resum');summary.type='button';summary.className='zok-cir-summary-button';
+   summary.setAttribute('aria-label','Resum: '+(z.title||z.label||'Document oficial'));
+   summary.setAttribute('aria-haspopup','dialog');
+   summary.addEventListener('click',()=>showDetail(z,meta));
+   item.dataset.circularSummary='';
+   item.addEventListener('click',e=>{if(!e.target.closest('a,button'))showDetail(z,meta)});
+   item.append(tag('small',meta),tag('h2',z.title||z.label||'Document oficial'));
+   if(z.label&&z.label!==z.title)item.append(tag('small',z.label));
+   actions.append(summary,link);item.append(actions);root.append(item)
   }
   const sources=family==='all'?Object.keys(files):[family==='arc'?'fecapa':family];
   const errors=sources.filter(f=>failed.has(f)).map(f=>names[f]);

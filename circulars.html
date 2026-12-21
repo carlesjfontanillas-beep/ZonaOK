@@ -13,7 +13,7 @@
 <script src="zonaok-admin-device.js?v=20261126-admin-device1" defer></script>
 <script src="zonaok-nav-shared.js?v=20261214-agenda-setmanes1" defer></script>
 <script src="jugadors-nav.js?v=20261209-icones-directes4" defer></script>
-<script src="zonaok-profile.js?v=20261221-circulars3" defer></script>
+<script src="zonaok-profile.js?v=20261221-circulars4" defer></script>
 
 <script src="zonaok-federacions.js?v=20261212-ws-acta-inapp4" defer></script><style id="zok-circulars-layout">
 .zok-cir-tools.zok-info-controls{margin:0 0 16px;gap:8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
@@ -25,6 +25,26 @@ body main.app .zok-cir-tools .zok-info-inside-field input[type="search"]{padding
 .zok-info-page .zok-fed-switch button{min-height:38px;padding:0 .34rem;border:1px solid #7396ac88;border-radius:8px;background:#14344e;color:#b9d3e6;font:700 .72rem system-ui;cursor:pointer}
 .zok-info-page .zok-fed-switch button[aria-pressed=true]{border-color:#e8bc71;color:#ffcf80;background:#254765}
 @media(max-width:365px){.zok-info-page .zok-fed-switch button{padding:0 .24rem;font-size:.67rem}.zok-info-page .zok-header-actions{gap:4px}}
+
+.zok-cir-tools .zok-cir-search-field{grid-column:1/-1}
+.zok-cir-list article[data-circular-summary]{cursor:pointer}
+.zok-cir-list .zok-cir-summary-button{font:650 .83rem system-ui;min-height:44px;padding:4px 11px;background:#1a4461;color:#e8f5ff;border:1px solid #6caccf;border-radius:9px;cursor:pointer}
+.zok-cir-list .zok-cir-card-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.zok-cir-list .zok-cir-card-actions a{float:none;margin:0;padding:8px 11px;min-height:44px;display:inline-flex;align-items:center;border:1px solid #6caccf;border-radius:9px;text-decoration:none;box-sizing:border-box}
+#zok-cir-detail{position:fixed;inset:calc(env(safe-area-inset-top) + 60px) 0 calc(env(safe-area-inset-bottom) + 64px);margin:auto;width:min(560px,calc(100% - 24px));height:max-content;max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 138px);padding:0;border:1px solid #6288a6;border-radius:17px;background:#0d2b42;color:#eef8ff;box-shadow:0 12px 45px #051423b3;overflow:auto}
+#zok-cir-detail::backdrop{background:#041421a1}
+#zok-cir-detail header{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 14px;border-bottom:1px solid #4f7490;background:#0d2b42;color:#ffce73;font-weight:800}
+#zok-cir-detail :is(button,a){display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:4px 11px;border:1px solid #6caccf;border-radius:9px;background:#163d59;color:#cef0ff;font:700 .88rem system-ui;text-decoration:none}
+#zok-cir-detail .zok-cir-body{padding:14px;display:grid;gap:12px}
+#zok-cir-detail :is(h2,h3,p,dl,dd){margin:0;overflow-wrap:anywhere}
+#zok-cir-detail h2{color:#ffd47c;font-size:clamp(1.05rem,4.7vw,1.35rem)}
+#zok-cir-detail small,#zok-cir-detail dt{color:#c3dfef}
+#zok-cir-detail-summary{display:grid;gap:10px}
+#zok-cir-detail .zok-cir-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr));gap:7px}
+#zok-cir-detail .zok-cir-facts div,#zok-cir-detail .zok-cir-points{padding:10px;border:1px solid #507797;border-radius:10px;background:#153851}
+#zok-cir-detail dt{font-size:.77rem}#zok-cir-detail dd{margin-top:4px;font-weight:700}
+#zok-cir-detail .zok-cir-points ul{display:grid;gap:6px;margin:.45rem 0 0;padding-inline-start:1.2rem}
+#zok-cir-detail :focus-visible{outline:2px solid #ffd47c;outline-offset:2px}
 </style></head><body class="zok-info-page">
 <main class="app zok-info-app">
 <header class="mast">
@@ -55,11 +75,15 @@ body main.app .zok-cir-tools .zok-info-inside-field input[type="search"]{padding
 <div class="zok-info-controls zok-cir-tools">
 <label class="zok-info-inside-field"><span class="zok-info-inside-label">Federació o programa</span><select id="zok-cir-fed"><option value="all">Totes</option><option value="fecapa">FECAPA</option><option value="rfep">RFEP</option><option value="ws">World Skate</option><option value="arc">ARC</option></select></label>
 <label class="zok-info-inside-field" hidden><span class="zok-info-inside-label">Àmbit</span><select id="zok-cir-area"><option value="all">Tots els àmbits</option><option value="cat">Catalunya</option><option value="bcn">Barcelona</option><option value="girona">Girona</option><option value="lleida">Lleida</option><option value="tgn">Tarragona</option><option value="rules">Reglaments</option></select></label>
-<label class="zok-info-inside-field"><input type="search" id="zok-cir-search" aria-label="Cerca" placeholder="Què busques?"></label>
+<label class="zok-info-inside-field zok-cir-search-field"><input type="search" id="zok-cir-search" aria-label="Cerca" placeholder="Què busques?"></label>
 </div><p id="zok-cir-status" role="status">Carregant les circulars…</p>
 <div class="zok-cir-list" id="zok-cir-results"></div>
 <noscript><a href="circulars-fecapa.html">FECAPA</a> · <a href="circulars-rfep.html">RFEP</a> · <a href="https://europe.worldskate.org/rink-hockey/documentation/">World Skate</a> · <a href="circulars-arc.html">ARC</a></noscript>
 </section>
+<dialog id="zok-cir-detail" aria-labelledby="zok-cir-detail-title">
+<header><span>Resum de la circular</span><form method="dialog"><button type="submit" aria-label="Tanca el resum" autofocus>✕</button></form></header>
+<div class="zok-cir-body"><small id="zok-cir-detail-meta"></small><h2 id="zok-cir-detail-title"></h2><div id="zok-cir-detail-summary"></div><a id="zok-cir-detail-source" target="_blank" rel="noopener noreferrer">Obre el document oficial ↗</a></div>
+</dialog>
 </main>
 <nav class="bottom zok-bottom-nav" aria-label="Consultes ràpides">
   <div class="bottom-title">CONSULTES RÀPIDES</div><div class="zok-nav-scroll" aria-label="Clubs i equips favorits"><div class="navgrid" id="zok-nav-favorites"></div></div>
