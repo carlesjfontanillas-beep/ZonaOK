@@ -2419,12 +2419,17 @@ function mount(){
  const actions=make('div','zok-friendly-menu-actions'),add=button('+ Afegir partit amistós'),training=button('+ Afegir entrenament');
  add.onclick=()=>{menu.open=false;void openEditor();};
  training.onclick=()=>{menu.open=false;void openTraining();};
- const tournament=button('+ Torneig Hoquei');
+ const directoryButton=(label,path,accent)=>{
+   const b=button(label),icon=make('span');
+   icon.style.cssText='display:inline-flex;vertical-align:-3px;margin-inline-end:7px;color:'+accent;
+   icon.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+path+'</svg>';
+   b.prepend(icon);return b;
+ };
+ const tournament=directoryButton('Torneig Hoquei','<path d="M8 3h8v8a4 4 0 0 1-8 0V3ZM8 5H4v3a3 3 0 0 0 4 3m8-6h4v3a3 3 0 0 1-4 3m-4 4v5m-4 1h8"/>','#fbc252');
  tournament.onclick=()=>{menu.open=false;openTournamentPanel(false,plus);};
- const add3x3=button('+ Afegir OK 3x3'),browse3x3=button('Veure OK 3x3');
- add3x3.onclick=()=>{menu.open=false;openTournamentPanel(true,plus,null,'ok3x3');};
+ const browse3x3=directoryButton('OK 3x3','<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M12 5v4m0 6v4M3 9h3v6H3m18-6h-3v6h3"/><circle cx="12" cy="12" r="3"/>','#f39142');
  browse3x3.onclick=()=>{menu.open=false;openTournamentPanel(false,plus,null,'ok3x3');};
- actions.append(add,training,tournament,add3x3,browse3x3);menu.append(plus,actions);controls.prepend(menu);
+ actions.append(add,training,tournament,browse3x3);menu.append(plus,actions);controls.prepend(menu);
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;plus.focus();}});
  document.addEventListener('click',e=>{if(menu.open&&!menu.contains(e.target))menu.open=false;});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){void refreshPublic();void refreshEditorState();void syncPrivateEvents();}});
