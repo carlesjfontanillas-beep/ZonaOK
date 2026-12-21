@@ -13,7 +13,20 @@
   const clean = value => String(value ?? '').trim().replace(/\s+/g, ' ');
   const sorted = values => [...new Set(values.map(clean).filter(Boolean))]
     .sort((a, b) => a.localeCompare(b, 'ca', {sensitivity: 'base'}));
-  const emptySelection = () => ({...Object.fromEntries(GROUPS.map(([key]) => [key, []])), teamNames: {}, clubLogoUrls: {}, teamLogoUrls: {}, clubColors: {}, teamColors: {}, teamLeagueIds: {}, playerIds: {}});
+  const programIdValid=v=>typeof v==='string'&&/^[a-z0-9][a-z0-9-]{0,59}$/i.test(v);
+  const categoryIdValid=v=>typeof v==='string'&&/^[a-z0-9][a-z0-9_-]{0,79}$/i.test(v);
+  function programSelection(values){
+    const byProgram=new Map();
+    for(const entry of Array.isArray(values)?values:[]){
+      if(!programIdValid(entry?.programId)||entry.categoryId!==null&&!categoryIdValid(entry.categoryId))continue;
+      if(entry.categoryId===null){byProgram.set(entry.programId,new Set([null]));continue;}
+      const ids=byProgram.get(entry.programId)||new Set();
+      if(!ids.has(null))ids.add(entry.categoryId);
+      byProgram.set(entry.programId,ids);
+    }
+    return [...byProgram].flatMap(([programId,ids])=>[...ids].map(categoryId=>({programId,categoryId})));
+  }
+  const emptySelection = () => ({...Object.fromEntries(GROUPS.map(([key]) => [key, []])), teamNames: {}, clubLogoUrls: {}, teamLogoUrls: {}, clubColors: {}, teamColors: {}, teamLeagueIds: {}, playerIds: {}, programs:[]});
   const nodes = {
     status: document.getElementById('favorites-status'),
     count: document.getElementById('favorites-count'),
@@ -45,7 +58,8 @@
         clubColors: value.clubColors && typeof value.clubColors === 'object' ? value.clubColors : {},
         teamColors: value.teamColors && typeof value.teamColors === 'object' ? value.teamColors : {},
         teamLeagueIds: value.teamLeagueIds && typeof value.teamLeagueIds === 'object' ? value.teamLeagueIds : {},
-        playerIds: value.playerIds && typeof value.playerIds === 'object' ? value.playerIds : {}};
+        playerIds: value.playerIds && typeof value.playerIds === 'object' ? value.playerIds : {},
+        programs:programSelection(value.programs)};
     } catch (_) {
       return emptySelection();
     }
@@ -62,6 +76,7 @@
       nodes.status.textContent = 'No s’han pogut desar les seleccions en aquest navegador.';
     }
     renderCount();
+    window.dispatchEvent(new CustomEvent('zonaok:favorites-updated'));
   }
   function competitionName(value) {
     // Preserva els nivells i grups que formen part del nom FECAPA.
@@ -387,8 +402,76 @@
   }
   function renderCount() {
     const mode=federationMode(),F=window.ZonaOKFederacions,inMode=v=>!F.hiddenCompetition(v)&&(mode==='all'||(mode==='ws'?F.isWSName(v):mode==='esp'?F.isState(v):!F.isState(v)&&!F.isWSName(v)));
-    const count = (mode==='all'?selected.clubs.length:selected.clubs.filter(c=>catalog.clubs.includes(c)).length)+(mode==='all'?selected.teams.length:selected.teams.filter(id=>inMode(id.split('|').slice(2).join(' '))).length)+new Set([...selected.categories,...selected.competitions].filter(inMode).map(categoryKey)).size;
+    const count = (mode==='all'?selected.clubs.length:selected.clubs.filter(c=>catalog.clubs.includes(c)).length)+(mode==='all'?selected.teams.length:selected.teams.filter(id=>inMode(id.split('|').slice(2).join(' '))).length)+new Set([...selected.categories,...selected.competitions].filter(inMode).map(categoryKey)).size+selected.programs.length;
     nodes.count.textContent = `${count} ${count === 1 ? 'seleccionat' : 'seleccionats'}`;
+  }
+  const programSections=new Map();
+  let programCatalog=null,programCatalogFailed=false,programRequest=null;
+  function showPrograms(kind){
+    let state=programSections.get(kind);
+    const ok3=kind==='ok3x3';
+    if(!state){
+      const section=document.createElement('section'),heading=document.createElement('h2'),count=document.createElement('small'),list=document.createElement('div');
+      heading.textContent=ok3?'OK 3x3':'Torneigs';
+      heading.append(count);section.className='zok-favorite-group zok-favorite-program-group';
+      section.classList.toggle('zok-favorite-ok3x3',ok3);
+      list.className='zok-favorite-program-list';
+      section.append(heading,list);
+      state={section,count,list};programSections.set(kind,state);
+    }
+    const {section,count,list}=state;
+    const available=(programCatalog||[]).filter(p=>(p.kind==='ok3x3')===ok3);
+    const marked=new Map();
+    for(const {programId,categoryId} of selected.programs){
+      const ids=marked.get(programId)||new Set();ids.add(categoryId);marked.set(programId,ids);
+    }
+    count.textContent=`${available.filter(p=>marked.has(p.id)).length} / ${available.length}`;
+    const open=new Set([...list.querySelectorAll('details[open]')].map(d=>d.dataset.programId));
+    list.replaceChildren();
+    if(!available.length){
+      const empty=document.createElement('p');empty.className='zok-favorite-empty';
+      empty.textContent=programCatalog===null&&!programCatalogFailed?'Carregant programes públics…':programCatalogFailed?'Ara no es poden consultar els programes públics. Les seleccions desades es conserven.':'No hi ha programes públics disponibles.';
+      list.append(empty);return section;
+    }
+    const info=document.createElement('p');info.className='zok-favorite-empty';
+    info.textContent='Segueix tot el torneig o només les categories que t’interessen. Els clubs marcats no limiten aquestes opcions.';
+    list.append(info);
+    for(const p of available){
+      const ids=marked.get(p.id)||new Set(),whole=ids.has(null);
+      const details=document.createElement('details'),label=document.createElement('summary'),name=document.createElement('span'),badge=document.createElement('small');
+      details.className='zok-favorite-program';details.dataset.programId=p.id;details.open=open.has(p.id);
+      name.textContent=p.name;badge.textContent=whole?'Tot':ids.size?`${ids.size} ${ids.size===1?'categoria':'categories'}`:'';
+      label.append(name,badge);details.append(label);
+      const body=document.createElement('div');body.className='zok-favorite-program-options';
+      function checkbox(categoryId,title){
+        const row=document.createElement('label'),input=document.createElement('input'),text=document.createElement('span');
+        input.type='checkbox';input.checked=ids.has(categoryId);input.disabled=categoryId!==null&&whole;
+        input.dataset.categoryId=categoryId??'';input.setAttribute('aria-label',title+' · '+p.name);
+        input.addEventListener('change',()=>{
+          const other=selected.programs.filter(x=>x.programId!==p.id);
+          const retained=categoryId===null?[]:selected.programs.filter(x=>x.programId===p.id&&x.categoryId!==categoryId&&x.categoryId!==null);
+          selected.programs=programSelection([...other,...retained,...(input.checked?[{programId:p.id,categoryId}]:[])]);
+          save();showPrograms(kind);
+          [...list.querySelectorAll('details[data-program-id]')].find(e=>e.dataset.programId===p.id)?.querySelectorAll('input').forEach(e=>{if(e.dataset.categoryId===(categoryId??''))e.focus({preventScroll:true});});
+        });
+        text.textContent=title;row.append(input,text);return row;
+      }
+      body.append(checkbox(null,'Tot el torneig'));
+      for(const c of p.categories)body.append(checkbox(c.id,c.label));
+      details.append(body);list.append(details);
+    }
+    return section;
+  }
+  function loadPrograms(){
+    if(programRequest)return programRequest;
+    const catalog=window.ZonaOKFriendlies?.publicPrograms;
+    if(!catalog){programCatalogFailed=true;showPrograms('hockey');showPrograms('ok3x3');return;}
+    programRequest=Promise.resolve().then(()=>catalog()).then(rows=>{
+      if(!Array.isArray(rows))throw Error('Catàleg no disponible');
+      programCatalog=rows.filter(p=>programIdValid(p?.id)&&typeof p.name==='string').map(p=>({...p,categories:(Array.isArray(p.categories)?p.categories:[]).filter(c=>categoryIdValid(c?.id)&&typeof c.label==='string')}));
+      programCatalogFailed=false;
+    }).catch(()=>{programCatalogFailed=true;}).finally(()=>{programRequest=null;showPrograms('hockey');showPrograms('ok3x3');});
+    return programRequest;
   }
   function render() {
     catalog=fullCatalog?projectCatalog(fullCatalog,federationMode()):progressiveCatalog();
@@ -509,6 +592,7 @@
     }
     // Keep the mounted player section alive until the new catalog is ready.
     if(playerSection){playerSection.hidden=false;const teams=nextGroups.children[1];if(teams)teams.after(playerSection);else nextGroups.append(playerSection);}
+    nextGroups.append(showPrograms('hockey'),showPrograms('ok3x3'));
     nodes.groups.replaceChildren(nextGroups);
     renderCount();
     window.dispatchEvent(new CustomEvent('zonaok:team-pickers-rendered'));
@@ -610,11 +694,12 @@
     render();
   });
   window.addEventListener('zonaok:federacio-canvi',()=>{clearSearchAfterSelection();render();if(!fullCatalog)void primeClubs(federationMode());if(playersActivated)activatePlayers();});
-  nodes.groups.addEventListener('zonaok:favorite-fold-open',e=>{if(['Jugadors','Equips'].includes(e.detail))activatePlayers();});
+  nodes.groups.addEventListener('zonaok:favorite-fold-open',e=>{if(['Jugadors','Equips'].includes(e.detail))activatePlayers();if(['Torneigs','OK 3x3'].includes(e.detail)&&programCatalog===null)void loadPrograms();});
   window.addEventListener('zonaok:jugadors-loaded',render);
   window.addEventListener('zonaok:jugador-equip',e=>{const {teamId,playerId,name}=e.detail||{};if(!selected.teams.includes(teamId))return;if(playerId){selected.playerIds[teamId]=playerId;selected.teamNames[teamId]=String(name).slice(0,80)}else{delete selected.playerIds[teamId];delete selected.teamNames[teamId]}save();render()});
   render();
   afterPaint(()=>{
+    void loadPrograms();
     const early=primeClubs(federationMode());
     // The full agenda must not block first paint or wait forever for a small preview.
     Promise.race([early,new Promise(resolve=>setTimeout(resolve,900))]).then(()=>afterPaint(load));

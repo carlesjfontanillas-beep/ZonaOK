@@ -60,9 +60,15 @@ const teamAlias=s=>norm(s).replace(/^(?:fc barcelona|bar|fcb)$/,'barca')
 const FAVORITES_KEY='ZONAOK_FAVORITS_V1';
 const selectionList=x=>Array.isArray(x)?x.filter(v=>typeof v==='string'&&v.trim()):[];
 const matchCategoryKey=v=>norm(v).replace(/\bfase\s*(\d+)/g,'fase $1');
+function isProgramFavorite(row,prefs){
+ const t=row?.tournament;
+ return !!t&&row.visibility==='public'&&Array.isArray(prefs?.programs)&&prefs.programs.some(p=>
+   p?.programId===t.id&&(p.categoryId===null||p.categoryId===t.categoryId));
+}
 function tournamentFollowed(row,prefs={},clubMatch){
  if(!row?.tournament)return true;
  const state=prefs||{};
+ if(isProgramFavorite(row,state))return true;
  const sides=[row.home,row.away].filter(t=>t?.name&&
   !/^(?:local per confirmar|visitant per confirmar|\d+[a-z]* del grup|guanyador |perdedor )/.test(norm(t.name)));
  const linked=t=>t.catalog||t;
@@ -678,7 +684,7 @@ async function syncPrivateSnapshot(client,spec,record,secret,api){
  return {snapshot,error};
 }
 
-if(typeof module!=='undefined'&&module.exports){module.exports={createOK3X3Overlay,readTrainingNote,writeTrainingNote,privateDeviceRecord,privateLocalSnapshot,privateEditedSnapshot,samePrivateSnapshot,syncPrivateSnapshot,privateBackupKeys,encryptPrivateBackup,decryptPrivateBackup,privateBackupSync,tournamentProjection,tournamentMatchId,tournamentFollowed,tournamentTeamRef,tournamentDisplayName,tournamentScoreSnapshot,tournamentPublicScoreRow,confirmTournamentPublicScore,entryColor,cardTones,trainingTypeChoices,friendlyCalendar,entryDetails,cleanRow,decode,encode,mergeRows,inPeriod,catalogFrom,categoryFamily,teamKey,scoresOnDevice,publicationMatch,isDay,localNow,cleanTraining,decodeTraining,encodeTraining,trainingKey,withoutDuplicates,TRAIN_TYPES,trainingCalendar,savePublicTraining,savePublicFriendly,publisherKeyFromInput,cleanSharedMatchDetail};return;}
+if(typeof module!=='undefined'&&module.exports){module.exports={isProgramFavorite,tournamentFollowed,createOK3X3Overlay,readTrainingNote,writeTrainingNote,privateDeviceRecord,privateLocalSnapshot,privateEditedSnapshot,samePrivateSnapshot,syncPrivateSnapshot,privateBackupKeys,encryptPrivateBackup,decryptPrivateBackup,privateBackupSync,tournamentProjection,tournamentMatchId,tournamentFollowed,tournamentTeamRef,tournamentDisplayName,tournamentScoreSnapshot,tournamentPublicScoreRow,confirmTournamentPublicScore,entryColor,cardTones,trainingTypeChoices,friendlyCalendar,entryDetails,cleanRow,decode,encode,mergeRows,inPeriod,catalogFrom,categoryFamily,teamKey,scoresOnDevice,publicationMatch,isDay,localNow,cleanTraining,decodeTraining,encodeTraining,trainingKey,withoutDuplicates,TRAIN_TYPES,trainingCalendar,savePublicTraining,savePublicFriendly,publisherKeyFromInput,cleanSharedMatchDetail};return;}
 const document=root.document;
 root.ZonaOKProjectPublishedTournament=(program,records,official,removed=[])=>{
  const valid=[];
@@ -686,6 +692,7 @@ root.ZonaOKProjectPublishedTournament=(program,records,official,removed=[])=>{
  return tournamentScoreSnapshot(tournamentProjection([program],valid,[],official,new Set(removed)));
 };
 if(document.documentElement.hasAttribute('data-zok-tournament-page'))return;
+const catalogOnly=document.currentScript?.hasAttribute('data-zok-catalog-only')===true;
 const make=(tag,cls,label)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(label!=null)e.textContent=label;return e;};
 const applyEntryColor=(card,row)=>{
  const c=entryColor(row);
@@ -924,7 +931,7 @@ const order=(a,b)=>(a.date+'T'+a.time).localeCompare(b.date+'T'+b.time);
 const visibleMode=(r,mode)=>!mode||mode==='all'||[r.home,r.away].some(t=>MODE[(t.catalog||t).scope]===mode);
 function friendlyFixture(r){return {id:r.id,iso:r.date,time:r.time,competition:r.category,
   home:tournamentDisplayName(r.home.name,r.home.catalog,r.category),away:tournamentDisplayName(r.away.name,r.away.catalog,r.category),
-  homeScore:r.homeScore,awayScore:r.awayScore,venue:r.venue,federation:(r.home.catalog||r.home).scope,...(r.tournament?{followedTournament:true}:{}),
+  homeScore:r.homeScore,awayScore:r.awayScore,venue:r.venue,federation:(r.home.catalog||r.home).scope,...(r.tournament?{followedTournament:true}:{}),...(isOK3X3(r)?{organizerRosterOnly:true}:{}),
   ...(r.home.catalog?{homeCatalog:r.home.catalog}:{}),...(r.away.catalog?{awayCatalog:r.away.catalog}:{})};}
 function friendlyBadge(r){
  if(!r.tournament)return make('span','zok-friendly-label',entryType(r));
@@ -1243,30 +1250,20 @@ function integrate(host,rows,descending=false,counter=null,season=null,officialC
  host.classList.toggle('zok-friendly-present',rows.length>0);
  if(counter){const total=(officialCount??official.length)+rows.filter(r=>r.kind!=='training').length;counter.textContent=total+(total===1?' partit':' partits');}
 }
-async function refreshPublic(){
- if(publicRead)return publicRead;
- async function fetchPacket(url,decoder,shared=false){
-   const controller=new AbortController(),timeout=root.setTimeout(()=>controller.abort(),8000);
-   try{
-     const r=await root.fetch(url,{cache:shared?'no-store':'no-cache',signal:controller.signal});
-     if(!r.ok)throw Error('Registre públic no disponible');
-     const txt=await r.text(),raw=shared?JSON.parse(txt):null;
-     return {rows:decoder(txt).map(row=>({...row,visibility:'public'})),publicDetail:raw?.capabilities?.publicMatchDetail===1,removed:Array.isArray(raw?.removed)?raw.removed.filter(id=>typeof id==='string'):[]};
-   }finally{root.clearTimeout(timeout);}
- }
- async function getJSON(url){
+async function getJSON(url){
    const controller=new AbortController(),timeout=root.setTimeout(()=>controller.abort(),6000);
    try{const r=await root.fetch(url,{cache:'no-cache',signal:controller.signal});return r.ok?await r.json():null;}
    finally{root.clearTimeout(timeout);}
  }
- const revision=trainingRevision,fRevision=friendlyRevision;
+
+let programsRead=null;
+function refreshTournamentPrograms(){
+ if(programsRead)return programsRead;
  const reads=[
    ...TOURNAMENT_PROGRAMS.map(([url,id])=>getJSON(url).then(p=>{
      if(id===OK3X3_PROGRAM_ID){ok3x3Overlay.fallback(p);return;}
      if(p?.id===id&&Array.isArray(p.categories))tournamentPrograms.set(id,p);
    })),
-   getJSON('zonaok-torneig-equips.json?v=20261220-esquema1').then(p=>{if(p?.schema==='zonaok-torneig-equips-v1')tournamentTeamLinks=p;}),
-   getJSON('torneig-horta-2027-resultats.json').then(p=>{if(p?.schema==='zonaok-torneig-resultats-v1')hortaResults=p;}),
    getJSON(tournamentRegistry).then(async index=>{
      if(index?.schema!=='zonaok-torneigs-v1'||!Array.isArray(index.rows))return;
      const ids=[...new Set(index.rows.map(t=>t?.id))].filter(id=>typeof id==='string'&&/^[a-z0-9][a-z0-9-]{0,59}$/.test(id)&&(id===OK3X3_PROGRAM_ID||!TOURNAMENT_PROGRAMS.some(x=>x[1]===id)));
@@ -1279,6 +1276,34 @@ async function refreshPublic(){
        else tournamentPrograms.set(id,p.tournament);
      }));
    }),
+ ];
+ programsRead=Promise.allSettled(reads).finally(()=>{programsRead=null;});
+ return programsRead;
+}
+async function publicPrograms(){
+ await refreshTournamentPrograms();
+ return [...tournamentPrograms.values()].filter(p=>p&&typeof p.name==='string'&&Array.isArray(p.categories)).map(p=>({
+  id:p.id,name:p.name,kind:p.kind==='ok3x3'?'ok3x3':'hockey',
+  categories:p.categories.filter(c=>typeof c?.id==='string'&&typeof c.label==='string').map(c=>({id:c.id,label:c.label}))
+ }));
+}
+if(catalogOnly){root.ZonaOKFriendlies={publicPrograms};return;}
+async function refreshPublic(){
+ if(publicRead)return publicRead;
+ async function fetchPacket(url,decoder,shared=false){
+   const controller=new AbortController(),timeout=root.setTimeout(()=>controller.abort(),8000);
+   try{
+     const r=await root.fetch(url,{cache:shared?'no-store':'no-cache',signal:controller.signal});
+     if(!r.ok)throw Error('Registre públic no disponible');
+     const txt=await r.text(),raw=shared?JSON.parse(txt):null;
+     return {rows:decoder(txt).map(row=>({...row,visibility:'public'})),publicDetail:raw?.capabilities?.publicMatchDetail===1,removed:Array.isArray(raw?.removed)?raw.removed.filter(id=>typeof id==='string'):[]};
+   }finally{root.clearTimeout(timeout);}
+ }
+ const revision=trainingRevision,fRevision=friendlyRevision;
+ const reads=[
+   refreshTournamentPrograms(),
+   getJSON('zonaok-torneig-equips.json?v=20261220-esquema1').then(p=>{if(p?.schema==='zonaok-torneig-equips-v1')tournamentTeamLinks=p;}),
+   getJSON('torneig-horta-2027-resultats.json').then(p=>{if(p?.schema==='zonaok-torneig-resultats-v1')hortaResults=p;}),
    fetchPacket(PUBLIC,decode).then(p=>{legacyFriendlies=p.rows;}),
    Promise.any([fetchPacket(friendlyReadUrl,decode,true),fetchPacket(friendlyWriteUrl,decode,true)]).then(p=>{if(fRevision===friendlyRevision){uploadedFriendlies=p.rows;publicFriendlyDetail=p.publicDetail;for(const id of p.removed)removedFriendly.add(id);}})
  ];
@@ -1354,7 +1379,7 @@ function paint(){
  const rows=playerRows.filter(r=>visibleMode(r,mode)&&tournamentFollowed(r,selected,clubMatch));
  const trainings=homeHost?readTrainings():{rows:[],error:''};
  const weekTrainings=withoutDuplicates(publicTrainings,trainings.rows,trainingKey).filter(r=>!removedTraining.has(r.id)).map(r=>({...r,kind:'training'}));
- const homeRows=homeMatchFilter?rows.filter(r=>isOK3X3(r)||homeMatchFilter(r)):rows;
+ const homeRows=homeMatchFilter?rows.filter(r=>isProgramFavorite(r,selected)||isOK3X3(r)||homeMatchFilter(r)):rows;
  integrate(homeHost,[...homeRows,...weekTrainings].filter(r=>r.date>=w.start&&r.date<=w.end).sort(order),false,homeCount);
  if(resultsView){
    const {host,period,missing,club,category,renderCard,matches}=resultsView,clubKey=norm(club),catKey=norm(category);
@@ -2527,6 +2552,7 @@ function friendlyKeeperLog(rows,members,scope,id,name,now){
  return entries;
 }
 root.ZonaOKFriendlies={
+ publicPrograms,
  async keeperLog(members,scope,id,name){await refreshPublic();return friendlyKeeperLog(allMatchEntries(read().rows).filter(r=>r.tournament||!removedFriendly.has(r.id)),members,scope,id,name,localNow());},
  renderWeek(w,calendar,matchFilter=null){week=w;saveICS=calendar;homeMatchFilter=typeof matchFilter==='function'?matchFilter:null;paint();},
  renderResults(host,options){resultsView={host,...options};paint();},

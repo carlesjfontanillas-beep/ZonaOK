@@ -696,6 +696,7 @@
   function clubMatches(row,query){
     if(isAllChoice(query,'Tots els clubs'))return true;
     if(isFavoriteChoice(query))return favoriteMatch(row);
+    if(row.organizerRosterOnly===true)return false;
     return ['home','away'].some(side=>queryMatches(teamLabel(row[side],teamKey(row[side],row[side+'Logo'],row,side),row,side),query));
   }
   function mountSuggestions(input) {
