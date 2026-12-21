@@ -326,8 +326,19 @@ function preferentRule(name,league){const key=String(name||'').normalize('NFD').
 function preferentSourceWarning(rule){
  return rule.confirmed?'Especificacions FECAPA '+currentSeason+' · setembre 2026. Pronòstic provisional; preval qualsevol circular posterior aplicable.':'AVÍS: No s’han localitzat les especificacions o circulars '+currentSeason+' aplicables a aquesta categoria. Pronòstic provisional basat en la temporada anterior ('+rule.reference+'). Darrera consulta: '+rule.checkedOn+'.';
 }
-// Only the slot counts from the previous season are reused; every team is calculated from today's ranking.
-const aleviHistoricalSlots=new Map([[1,[2,3,2,3]],[2,[3,2,2,3]],[3,[1,1,2,0]]]);
+// Observed 2025/26 group mixes, not seeding rules. This season supplies every team.
+const historicalPreferent={
+ '4789':{label:'Aleví Or',groups:[[2,3,1],[3,2,1],[2,2,2],[3,3,0]]},
+ '4786':{label:'Infantil Or',groups:[[4,1,1],[2,3,1],[2,3,1],[2,3,1]],source:'https://hoqueihub.cat/competition/63-infantil-or'},
+ '4784':{label:'Juvenil Or',groups:[[2,2,2],[2,3,1],[3,1,2],[2,3,1]],adapted:[[3,2,1],[2,3,1],[3,2,1],[2,3,1]],source:'https://hoqueihub.cat/competition/61-juvenil-or'}
+};
+const preferentSlots=groups=>new Map([1,2,3].map(p=>[p,groups.map(g=>g[p-1])]));
+const describePreferentMix=groups=>groups.map(g=>g.join('–')).join(', ');
+function matchesPreferentSlots(rows,rule,groups){
+ const expected=preferentSlots(groups);
+ const selected=rows.filter(validForecast).slice(0,rule.places);
+ return selected.length===rule.places&&[...expected].every(([p,byGroup])=>selected.filter(r=>r.position===p).length===byGroup.reduce((a,b)=>a+b,0));
+}
 function simulatePreferent(rows,rule,pattern=null){
  if(!rule||rule.places!==rule.groupCount*rule.groupSize)return null;
  const {places,groupCount,groupSize}=rule;
@@ -729,15 +740,20 @@ function renderFinals(panel,rule,sim,fmt){
  p.bottom.forEach(x=>forecastTeam(bottom,x.r,fmt,'Preferent '+x.g+' · 6a posició simulada'));
 }
 function renderPreferent(panel,result,fmt,historical=false){
- const alevi=result.prefRule.league==='4789';
- const comparison=alevi&&historical;
- const sim=simulatePreferent(result.rows,result.prefRule,comparison?aleviHistoricalSlots:null);
+ const observed=historicalPreferent[result.prefRule.league];
+ const comparison=!!observed&&historical;
+ const exact=comparison&&matchesPreferentSlots(result.rows,result.prefRule,observed.groups);
+ const adapted=comparison&&!exact&&observed.adapted&&matchesPreferentSlots(result.rows,result.prefRule,observed.adapted);
+ const groups=comparison?(exact?observed.groups:adapted?observed.adapted:null):null;
+ const sim=!comparison||groups?simulatePreferent(result.rows,result.prefRule,groups?preferentSlots(groups):null):null;
  panel.replaceChildren();
- panel.append(el('h3','','PRONÒSTIC NOVA FASE · '+currentSeason),el('div','zok-pref-note','PRONÒSTIC PROVISIONAL · Es recalcula amb els resultats importats. Els grups només seran definitius quan es verifiqui el tancament de la fase i la distribució oficial FECAPA.'));
+ const provisional='Es recalcula amb els resultats importats. Els grups només seran definitius quan es verifiqui el tancament de la fase i la distribució oficial FECAPA.';
+ panel.append(el('h3','','PRONÒSTIC NOVA FASE · '+currentSeason));
+ if(!observed)panel.append(el('div','zok-pref-note','PRONÒSTIC PROVISIONAL · '+provisional));
  panel.append(el('h3','zok-phase-title','FASE 2 · NOVES COMPETICIONS'));
  if(result.boundaryTie)panel.append(el('div','zok-pref-note','Empat exacte al tall de Preferent. L’ordre alfabètic és només visual; la darrera plaça no es pot confirmar.'));
- if(alevi){
-  const toolbar=el('div','zok-pref-tabs');toolbar.setAttribute('role','group');toolbar.setAttribute('aria-label','Repartiment simulat d’Aleví Or');
+ if(observed){
+  const toolbar=el('div','zok-pref-tabs');toolbar.setAttribute('role','group');toolbar.setAttribute('aria-label','Repartiment simulat · '+observed.label+'');
   for(const [enabled,label] of [[false,'Equilibrat'],[true,'Format 2025/26']]){
    const b=el('button',enabled===comparison?'active':'',label);b.type='button';b.setAttribute('aria-pressed',String(enabled===comparison));b.onclick=()=>{
     if(enabled===comparison)return;
@@ -748,20 +764,31 @@ function renderPreferent(panel,result,fmt,historical=false){
    };toolbar.append(b);
   }
   panel.append(toolbar);
-  if(comparison)panel.append(el('p','zok-pref-note','Exemple amb les proporcions de 1rs/2ns/3rs del 2025/26: 2–3–1, 3–2–1, 2–2–2 i 3–3–0. Els equips són de la temporada actual i el sorteig continua pendent.'));
+
  }
  if(!sim){panel.append(el('p','zok-pref-note',comparison?'El format de l’any passat no encaixa amb les dades actuals sense repetir grups d’origen. Prova el repartiment equilibrat.':'No hi ha prou dades vàlides o no s’ha trobat una distribució sense coincidències de grup d’origen.'));return;}
  const counts=new Map();for(const g of sim.groups)for(const r of g.rows)counts.set(r.position,(counts.get(r.position)||0)+1);
  const prefBox=phaseBox(panel,'Preferent · '+result.prefRule.places+' equips','Pronòstic provisional. 24 primers del rànquing, quatre grups de sis. Sorteig condicionat (3.1.1.2 i 3.1.1.5).',true);
- prefBox.append(el('div','zok-pref-note',result.prefRule.places+' equips · '+result.prefRule.groupCount+' grups de '+result.prefRule.groupSize+' · '+[...counts].sort((a,b)=>a[0]-b[0]).map(([p,n])=>n+' de '+p+'a posició').join(' · ')));
- if(alevi)prefBox.parentElement.open=true;
- if(alevi)prefBox.append(el('div','zok-pref-note','SIMULACIÓ · L’accés es projeta per posició del grup, PTS/PJ i GF/GC. Es procura equilibrar les posicions d’origen i no repetir cap grup d’origen. Els números només identifiquen grups d’exemple: no anticipen el sorteig oficial.'));
+ const details=observed?prefBox.querySelector('.zok-rank-note-full'):prefBox;
+ details.append(el('div','zok-pref-note',result.prefRule.places+' equips · '+result.prefRule.groupCount+' grups de '+result.prefRule.groupSize+' · '+[...counts].sort((a,b)=>a[0]-b[0]).map(([p,n])=>n+' de '+p+'a posició').join(' · ')));
+ if(observed){
+  prefBox.parentElement.open=true;
+  details.append(el('p','zok-pref-note','SIMULACIÓ · L’accés es projecta per posició del grup, PTS/PJ i GF/GC. Es procura equilibrar les posicions d’origen i no repetir cap grup d’origen. Els números només identifiquen grups d’exemple: no anticipen el sorteig oficial. '+provisional));
+  if(comparison){
+   const note=el('p','zok-pref-note','Proporcions observades de 1rs/2ns/3rs del 2025/26: '+describePreferentMix(observed.groups)+'. Els equips són de la temporada actual i el sorteig continua pendent.');
+   if(observed.source){
+    const link=el('a','',' Consulta l’arxiu 2025/26 ↗');link.href=observed.source;link.target='_blank';link.rel='noopener noreferrer';note.append(link);
+   }
+   details.append(note);
+   if(adapted)details.append(el('p','zok-pref-note','Adaptació al repartiment actual: '+describePreferentMix(groups)+'. Ara hi ha 10 primers, 10 segons i 4 tercers; el 2025/26 n’hi havia 9, 9 i 6.'));
+  }
+ }
  const grid=el('div','zok-pref-grid');
  const order=sim.groups.slice().sort((a,b)=>b.mean-a.mean||a.number-b.number);
  for(const g of sim.groups){
-  const card=el('section','zok-pref-card'),heading=el('h3','',(alevi?'GRUP SIMULAT ':'PREFERENT ')+g.number),difficulty=el('div','zok-pref-difficulty','Dificultat: '+fmt(g.mean,3)+' / 3 · '+(order.indexOf(g)+1)+' de 4 (1 = més alta)');
+  const card=el('section','zok-pref-card'),heading=el('h3','',(observed?'GRUP SIMULAT ':'PREFERENT ')+g.number),difficulty=el('div','zok-pref-difficulty','Dificultat: '+fmt(g.mean,3)+' / 3 · '+(order.indexOf(g)+1)+' de 4 (1 = més alta)');
   const bar=el('div','zok-pref-bar'),fill=el('div');fill.style.width=Math.max(0,Math.min(100,g.mean/3*100))+'%';bar.append(fill);card.append(heading);
-  if(alevi){
+  if(observed){
    const positions=[1,2,3].map(p=>g.rows.filter(r=>r.position===p).length);
    const origins=new Set(g.rows.map(r=>r.groupId||r.group));
    card.append(el('small','zok-pref-note',positions[0]+' de 1a posició · '+positions[1]+' de 2a · '+positions[2]+' de 3a · '+origins.size+' grups d’origen'));
