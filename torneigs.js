@@ -217,12 +217,20 @@ if(typeof document!=='undefined')(()=>{
  };
  let bracketInitialized=false;
  document.documentElement.classList.toggle('zok-t-embedded',inApp);
+ const setupPanel=$('setup'),canonicalPanel=$('canonical-editor'),notice=$('notice');
+ const pullEditorNotice=()=>{
+  const slot=$(setupPanel.hidden?'zok-t-notice-home':'zok-t-notice-save');
+  if(slot&&notice.parentElement!==slot)slot.append(notice);
+ };
+ const editorVisibility=new MutationObserver(pullEditorNotice);
+ editorVisibility.observe(setupPanel,{attributes:true,attributeFilter:['hidden']});
+ pullEditorNotice();
  if(inApp){
   try{
    const bar=window.frameElement?.closest('.zok-app-tournament-panel')?.querySelector(':scope > .zok-app-tournament-bar');
    if(bar){
     const button=bar.querySelector('.zok-app-tournament-back');
-    const setup=$('setup'),canonical=$('canonical-editor'),update=()=>{bar.style.display=setup.hidden&&canonical.hidden?'none':'';};
+    const setup=$('setup'),canonical=$('canonical-editor'),update=()=>{bar.style.display='none';};
     if(selected&&button){
      $('detail-back').hidden=false;
      $('detail-back').onclick=()=>button.click();
@@ -1301,8 +1309,8 @@ if(typeof document!=='undefined')(()=>{
  }
  function open(d,rev=null){
   chooseFormat(false);ed.replaceChildren();$('preview').replaceChildren();draft=d;editingRev=rev;syncPublishButton();
-  applyKind(kindOf(d));$('setup').querySelector('h2').textContent='Configura · '+formats[kindOf(d)];
-  status.textContent=archiveDraftIds.has(d.id)?'Estàs editant una còpia en aquest dispositiu. Els canvis no modifiquen el programa públic.':kindOf(d)==='ok4x4'?'Pots preparar i desar el 4x4 en aquest dispositiu. La publicació del 4x4 no està disponible.':canPublish(d)?'':unavailable;
+  applyKind(kindOf(d));
+  status.textContent=archiveDraftIds.has(d.id)?'Esborrany local. No modifica el torneig públic.':kindOf(d)==='ok4x4'?'Pots preparar i desar el 4x4 en aquest dispositiu. La publicació del 4x4 no està disponible.':canPublish(d)?'':unavailable;
   showRemoveDraft();$('browse').hidden=true;$('manage').hidden=true;$('setup').hidden=false;
   $('name').value=d.name||'';$('venue-edit').value=d.location||'';renderEdit();$('name').focus();
  }
@@ -1358,7 +1366,7 @@ if(typeof document!=='undefined')(()=>{
    }
   }
   open(updated);form.querySelector('button[type=submit]').hidden=true;
-  status.textContent='Estàs editant una còpia en aquest dispositiu. Els canvis no modifiquen el programa públic.';
+  status.textContent='Esborrany local. No modifica el torneig públic.';
  };
  venueSearch();
  form.onsubmit=async e=>{

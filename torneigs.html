@@ -4,15 +4,22 @@
 <link rel="stylesheet" href="style.css?v=20261125-favorite-colors1">
 <link rel="stylesheet" href="torneigs.css?v=20261222-edicio-cataleg1">
 <script defer src="zonaok-amistosos.js?v=20261222-edicio-cataleg1"></script>
-<script defer src="torneigs.js?v=20261222-edicio-cataleg1"></script>
+<script defer src="torneigs.js?v=20261222-configura-torneig1"></script>
 <style id="zok-t-editor-actions-layout">
 .zok-tournaments #form .zok-t-editor-actions{align-items:center}
 .zok-tournaments #form .zok-t-editor-icons{display:flex;align-items:center;gap:7px;margin-inline-start:auto;flex:none}
 .zok-tournaments .zok-t-preview[hidden]{display:none!important}
+
+.zok-tournaments:has(> :is(#setup,#canonical-editor):not([hidden])) > .mast{display:none!important}
+.zok-tournaments .zok-t-config-header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-block:0 6px}
+.zok-tournaments .zok-t-config-header h2{margin:0;font-size:1.15rem}
+.zok-tournaments .zok-t-editor-back{display:grid;place-items:center;flex:none;width:38px;height:38px;padding:0;color:inherit;background:#204969;border:1px solid #6c94b57a;border-radius:10px;cursor:pointer}
+.zok-tournaments #zok-t-notice-save #notice{margin:.4em 0;font-size:.83rem}
+.zok-tournaments #zok-t-notice-save #notice:empty{display:none}
 </style>
 <main class="app zok-tournaments">
 <header class="mast"><div><div class="overline">AGENDA · HOQUEI PATINS</div><h1>Torneigs</h1></div><a class="zok-t-back" id="tournament-home" href="./" aria-label="Torna a l’inici" title="Torna a l’inici"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H4m7-7-7 7 7 7"/></svg></a></header>
-<p id="notice" role="status"></p>
+<div id="zok-t-notice-home"><p id="notice" role="status"></p></div>
 <section class="box zok-t-manage" id="manage" aria-labelledby="manage-title">
   <h2 id="manage-title">Els teus torneigs</h2>
   <div class="bar"><button id="new" type="button" aria-expanded="false" aria-controls="format-choices">+ Afegeix torneig</button>
@@ -47,23 +54,22 @@
   </section>
 </section>
 <section class="box" id="setup" hidden>
-  <h2>Configura el torneig</h2>
-  <p>Quan el publiquis, tothom podrà veure el torneig i compartir-ne l’enllaç. Només el creador o l’administrador el poden editar.</p>
+  <div class="zok-t-config-header"><h2 tabindex="-1">Configurar torneig</h2><button id="close" class="zok-t-editor-back" type="button" aria-label="Torna enrere" title="Torna enrere"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button></div>
   <form id="form">
     <div class="bar zok-t-basic"><label>Nom del torneig <input id="name" required maxlength="120" placeholder="Nom del torneig"></label>
     <div class="zok-t-venue"><label for="venue-edit">Seu</label><input id="venue-edit" type="search" autocomplete="off" maxlength="160" placeholder="Cerca un club, pista o municipi…" aria-controls="venue-options" aria-expanded="false"><div id="venue-options" hidden></div></div></div>
     <fieldset class="zok-t-cat-filter"><legend>Categories</legend><div class="zok-t-choices" id="category-choices"></div></fieldset>
     <div id="categories"></div>
-    <div class="bar zok-t-editor-actions"><button type="submit" disabled>Desa el torneig</button><button id="close" type="button">Torna enrere</button><div class="zok-t-editor-icons"><button id="save-draft" class="zok-t-draft-action" type="button" aria-label="Desa l’esborrany" title="Desa l’esborrany"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12l4 4v12a2 2 0 0 1-2 2ZM7 3v6h10V3M7 21v-8h10v8"/></svg></button><button id="remove-draft" type="button" class="zok-t-delete-draft zok-t-draft-action" aria-label="Elimina l’esborrany" title="Elimina l’esborrany" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6h18M9 6V3h6v3m4 0-1 15H6L5 6m5 4v7m4-7v7"/></svg></button></div></div>
+    <div id="zok-t-notice-save"></div>
+    <div class="bar zok-t-editor-actions"><button type="submit" disabled>Desa el torneig</button><div class="zok-t-editor-icons"><button id="save-draft" class="zok-t-draft-action" type="button" aria-label="Desa l’esborrany" title="Desa l’esborrany"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12l4 4v12a2 2 0 0 1-2 2ZM7 3v6h10V3M7 21v-8h10v8"/></svg></button><button id="remove-draft" type="button" class="zok-t-delete-draft zok-t-draft-action" aria-label="Elimina l’esborrany" title="Elimina l’esborrany" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6h18M9 6V3h6v3m4 0-1 15H6L5 6m5 4v7m4-7v7"/></svg></button></div></div>
   </form>
   <section class="zok-t-preview" hidden><div id="preview"></div></section>
 </section>
 <section class="box" id="canonical-editor" hidden>
- <h2 tabindex="-1">Edita el programa públic</h2>
- <p>Pots modificar el nom, la seu i els horaris dels partits existents. No es canvien equips, plantilles ni marcadors. Les còpies locals es mantenen.</p>
+ <div class="zok-t-config-header"><h2 tabindex="-1">Configurar torneig</h2><button id="canonical-close" class="zok-t-editor-back" type="button" aria-label="Torna enrere" title="Torna enrere"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button></div>
  <form id="canonical-form"><div id="canonical-fields"></div>
  <p id="canonical-status" role="status"></p>
- <div class="bar"><button id="canonical-save" type="submit">Desa el torneig públic</button><button id="canonical-close" type="button">Torna enrere</button></div></form>
+ <div class="bar"><button id="canonical-save" type="submit">Desa el torneig públic</button></div></form>
 </section>
 </main></html>
 
