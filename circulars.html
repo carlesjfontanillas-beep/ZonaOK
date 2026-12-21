@@ -61,6 +61,9 @@ body main.app .zok-cir-tools.zok-info-controls:not([hidden]){grid-template-colum
 .zok-cir-list .zok-cir-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .zok-cir-list .zok-cir-source{display:inline-flex;font:800 .7rem system-ui;line-height:1.15;padding:3px 6px;border-radius:4px;background:var(--zok-cir-source,#91d6f1);color:#102b40}
 body main.app .zok-cir-tools[data-selected-fed] #zok-cir-fed{border-color:var(--zok-cir-source,#7597b0)}
+
+/* Al menú de Circulars, el control d’admin és una fila, no un botó de capçalera. */
+html.zok-admin-device body.zok-info-page main.app > .mast .zok-profile-panel #refresh-home.zok-profile-action:not([hidden]){display:flex!important;align-items:center;justify-content:flex-start;gap:8px;width:100%;min-width:0;height:auto;min-height:40px;padding:7px 9px!important;flex:none;color:#f3f8ff;font-family:inherit;font-size:14px;font-weight:700;line-height:1.25;text-align:start;white-space:nowrap;box-sizing:border-box}
 </style></head><body class="zok-info-page">
 <main class="app zok-info-app">
 <header class="mast">
@@ -80,7 +83,7 @@ body main.app .zok-cir-tools[data-selected-fed] #zok-cir-fed{border-color:var(--
           <a class="zok-profile-action" href="circulars-rfep.html" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h6"/></svg>Circulars RFEP</a>
           <a class="zok-profile-action" href="que-es-zonaok.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.01"/></svg>Què és ZonaOK?</a>
           <a class="zok-profile-action" href="ajuda.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.4-3 4m.1 3h.01"/></svg>Guia ràpida</a>
-          <a id="refresh-home" hidden class="zok-profile-action" href="index.html?tab=import"><span aria-hidden="true">↻</span>Actualitzar</a>
+          <a id="refresh-home" hidden class="zok-profile-action" href="index.html?tab=import"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6m2-11v5h-5"/></svg>Actualitzar</a>
         </div>
       </details>
     </div>
