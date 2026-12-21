@@ -284,10 +284,6 @@ body.zok-ui-detail[data-zok-ui-tab="barca"] .mast,
 body.zok-ui-detail[data-zok-ui-tab="classificacions"] .mast {
   padding: 0 5px 4px;
 }
-/* Keep the real mast in the viewport when a scrolled classification opens an app panel. */
-body.zok-tournament-in-app[data-zok-ui-tab="classificacions"] main.app>.mast{
-  position:fixed!important;inset:0 12px auto!important;margin-inline:auto;max-width:1156px;
-}
 body.zok-ui-detail[data-zok-ui-tab="celoni"] .brand,
 body.zok-ui-detail[data-zok-ui-tab="barca"] .brand,
 body.zok-ui-detail[data-zok-ui-tab="classificacions"] .brand {
@@ -647,6 +643,23 @@ body main.app #home-cards[data-visors="8"]>.zok-home-official .teams>.side{displ
 @media(min-width:700px){#home-cards[data-visors="8"]>.zok-home-official .side strong{font-size:13px!important}#home-cards[data-visors="8"]>.zok-home-official .crest,#home-cards[data-visors="8"]>.zok-home-official .crest img{width:40px!important;height:40px!important;max-width:40px!important}}
 </style>
 
+<style id="zok-responsive-app-shell">
+/* One iPad Pro portrait width for the original mast, page, dock and app views.
+   Keep the phone's full width and the existing content/safe-area padding. */
+:root{--zok-shell-max:1024px;--zok-shell-width:min(100%,var(--zok-shell-max))}
+body>main.app,
+body>main.app>.mast,
+body>.bottom.zok-bottom-nav,
+body.zok-tournament-in-app .zok-tournament-in-app-view[open]{
+ width:var(--zok-shell-width)!important;box-sizing:border-box;
+}
+body>main.app>.mast{
+ inset-inline:0!important;transform:none!important;margin-inline:auto;
+}
+body.zok-tournament-in-app .zok-tournament-in-app-view[open]{
+ max-inline-size:var(--zok-shell-max)!important;
+}
+</style>
 <style id="zok-home-viewport-pages">
 /* All visor layouts use an independent, vertically snapped viewport. */
 html:has(body.zok-home-paging-active.zok-ui-home:not(.zok-eq-mode):not(.zok-recent-mode)),body.zok-home-paging-active.zok-ui-home:not(.zok-eq-mode):not(.zok-recent-mode){overflow:hidden!important;overscroll-behavior-y:none}
@@ -654,7 +667,7 @@ html:has(body.zok-eq-mode),body.zok-eq-mode{overscroll-behavior-y:none}
 body.zok-home-shell.zok-home-paging-active:not(.zok-recent-mode) main.app{padding-bottom:0!important}
 body.zok-home-shell .bottom.zok-bottom-nav{
  position:fixed!important;inset:auto 0 0!important;transform:none!important;
- width:min(100%,480px)!important;box-sizing:border-box;margin:0 auto!important;
+ width:var(--zok-shell-width)!important;box-sizing:border-box;margin:0 auto!important;
  padding:2px max(6px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(6px,env(safe-area-inset-left,0px))!important;
 }
 body.zok-home-shell .bottom.zok-bottom-nav .navbtn{margin-bottom:0!important}
