@@ -28,7 +28,7 @@
     return el;
   };
   function periodIcon(name){
-    const paths={season:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M7 2v4m10-4v4M3 9h18M7 13h2m3 0h2m3 0h1M7 17h2m3 0h2m3 0h1"/>',history:'<path d="M3 12a9 9 0 1 1 3 6.7M3 4v8h8M12 7v5l3 2"/>',live:'<circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M8 8a6 6 0 0 0 0 8m8-8a6 6 0 0 1 0 8M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M12 13v4l3 1"/>',shield:'<path d="M12 22S4 18 4 10V5l8-3 8 3v5c0 8-8 12-8 12Z"/>',trophy:'<path d="M8 3h8v8a4 4 0 0 1-8 0V3ZM8 5H4v3a5 5 0 0 0 5 5m7-8h4v3a5 5 0 0 1-5 5m-3 2v5m-5 0h10"/>',file:'<path d="M13 3H5v18h9M13 3v5h5v3M13 3l5 5"/><circle cx="17" cy="16" r="4"/><path d="m20 19 3 3"/>'};
+    const paths={season:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M7 2v4m10-4v4M3 9h18M7 13h2m3 0h2m3 0h1M7 17h2m3 0h2m3 0h1"/>',history:'<path d="M3 12a9 9 0 1 1 3 6.7M3 4v8h8M12 7v5l3 2"/>',live:'<circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M8 8a6 6 0 0 0 0 8m8-8a6 6 0 0 1 0 8M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M12 13v4l3 1"/>',shield:'<path d="M12 22S4 18 4 10V5l8-3 8 3v5c0 8-8 12-8 12Z"/>',trophy:'<path d="M8 3h8v8a4 4 0 0 1-8 0V3ZM8 5H4v3a5 5 0 0 0 5 5m7-8h4v3a5 5 0 0 1-5 5m-3 2v5m-5 0h10"/>',result:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 12h3m4 0h3"/>',file:'<path d="M13 3H5v18h9M13 3v5h5v3M13 3l5 5"/><circle cx="17" cy="16" r="4"/><path d="m20 19 3 3"/>'};
     const span=make('span','zok-period-icon');span.dataset.icon=name;span.setAttribute('aria-hidden','true');span.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+paths[name]+'</svg>';return span;
   }
   const hasScore = s => s !== '' && s !== null && s !== undefined &&
@@ -231,9 +231,9 @@
 
   let matches = [], loadedRows = [], activePeriod = 'past', periodLoaded = false;
   let publishedAt = '', pendingLoad = null, periodTitle, periodNote, pastButton, liveButton, upcomingButton, seasonButton; let seasonJump=false, seasonLimit=100, seasonStart=0;
-  let panel, navButton, clubFilter, categoryFilter, content, counter, status, missingActaButton;
+  let panel, navButton, clubFilter, categoryFilter, content, counter, status, missingActaButton, missingResultButton;
   let availableCategories=[], selectedCategory=null;
-  let onlyMissingActa = false;
+  let onlyMissingActa = false, onlyMissingResult = false;
   const adminAllowed = () => window.ZonaOKAdminDevice?.allowed() === true;
   let heActaKeys=new Set(), heCompleteActaKeys=new Set();
   let hcActaVerification=null,hcActaVerificationAt=0,hcActaVerificationPromise=null;
@@ -303,8 +303,9 @@
   }
   function syncMissingActa(){
     const enabled = adminAllowed() && activePeriod === 'past';
-    if (!enabled) onlyMissingActa = false;
+    if (!enabled) onlyMissingActa = onlyMissingResult = false;
     if(missingActaButton){missingActaButton.hidden = !enabled;missingActaButton.setAttribute('aria-pressed',String(onlyMissingActa));}
+    if(missingResultButton){missingResultButton.hidden = !enabled;missingResultButton.setAttribute('aria-pressed',String(onlyMissingResult));}
   }
 
   function combinedAgenda(data) {
@@ -398,6 +399,10 @@
       norm(a.competition).localeCompare(norm(b.competition),'ca'));
   }
 
+  function missingResult(row, now=new Date()){
+    if(!row||validResult(row)||liveStatus.test(norm(row.status))||cancelledStatus.test(norm(row.status))||/POSTPONED|ABANDONED|SUSPENDED|DEFERRED|NO DISPUTAD/.test(norm(row.status)))return false;
+    return rowsInPeriod([row],'past',now).length>0;
+  }
   function sharedMatchLiveLabel(row, now=new Date()){
     if(!rowsInPeriod([row],'live',now).length)return '';
     const confirmed=liveStatus.test(norm(row.status))||(isNacional(row)&&validResult(row));
@@ -731,18 +736,20 @@
   }
 
   function renderFriendlies(officialCount=null){
-    if(content)window.ZonaOKFriendlies?.renderResults(content,{counter,officialCount,period:activePeriod,seasonWindow:activePeriod==='season'?{hasPrevious:seasonStart>0,hasNext:seasonStart+seasonLimit<officialCount}:null,missing:onlyMissingActa,renderCard:buildCard,matches:r=>clubMatches(r,clubFilter.value)&&categoryMatches(r,categoryFilter.value,availableCategories,selectedCategory)});
+    if(content)window.ZonaOKFriendlies?.renderResults(content,{counter,officialCount,period:activePeriod,seasonWindow:activePeriod==='season'?{hasPrevious:seasonStart>0,hasNext:seasonStart+seasonLimit<officialCount}:null,missing:onlyMissingActa||onlyMissingResult,renderCard:buildCard,matches:r=>clubMatches(r,clubFilter.value)&&categoryMatches(r,categoryFilter.value,availableCategories,selectedCategory)});
   }
   function renderCards(focusRow) {
     const club = clubFilter.value, category = categoryFilter.value;
     syncMissingActa();
+    const now=new Date();
     const selected = matches.filter(r =>
       (!onlyMissingActa || missingActa(r)) &&
+      (!onlyMissingResult || missingResult(r,now)) &&
       clubMatches(r,club) &&
       categoryMatches(r,category,availableCategories,selectedCategory));
     const sameFixture = row => focusRow && (row.federation === 'HE') === (focusRow.federation === 'HE') &&
       key(row) === key(focusRow) && matchNumber(row) === matchNumber(focusRow);
-    const visibleMatch = focusRow && (selected.find(sameFixture) || focusRow);
+    const visibleMatch = focusRow && (selected.find(sameFixture) || (!onlyMissingResult&&focusRow));
     if (visibleMatch && !selected.includes(visibleMatch)) selected.unshift(visibleMatch);
     let focusCard;
     counter.textContent = `${selected.length} ${selected.length === 1 ? 'partit' : 'partits'}`;
@@ -778,7 +785,7 @@
       const period = activePeriod==='season'?'la temporada':activePeriod === 'upcoming' ? 'els pròxims 7 dies' : 'els darrers 7 dies';
       content.append(make('div', 'empty', activePeriod === 'live' ?
         (window.ZonaOKFederacions?.mode==='esp'?'Encara no tenim informació HE en temps real.':matches.length ? 'No hi ha partits en joc amb aquests filtres.' : 'No hi ha partits HC en joc ara mateix.') :
-        (matches.length ? 'No hi ha partits amb aquests filtres durant '+period+'.' :
+        (onlyMissingResult?'No hi ha partits sense resultat amb aquests filtres.':matches.length ? 'No hi ha partits amb aquests filtres durant '+period+'.' :
         'No hi ha partits '+(activePeriod === 'past' ? 'finalitzats' : 'programats')+' durant '+period+'.')));
       }
     } else {
@@ -1074,9 +1081,16 @@
     missingActaButton.type='button';missingActaButton.hidden=true;
     missingActaButton.setAttribute('aria-label','Mostra només els partits sense acta');
     missingActaButton.setAttribute('aria-pressed','false');
-    missingActaButton.onclick=()=>{if(!adminAllowed()||activePeriod!=='past')return;onlyMissingActa=!onlyMissingActa;renderCards();};
-    filterRow.append(clubLabel, categoryLabel, missingActaButton);
-    new MutationObserver(()=>{const was=onlyMissingActa;syncMissingActa();if(was!==onlyMissingActa&&periodLoaded)renderCards();}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+    missingActaButton.onclick=()=>{if(!adminAllowed()||activePeriod!=='past')return;onlyMissingActa=!onlyMissingActa;if(onlyMissingActa)onlyMissingResult=false;renderCards();};
+    missingResultButton=make('button','zok-recent-admin-filter','Sense resultat');
+    missingResultButton.id='zok-recent-missing-result';
+    missingResultButton.prepend(periodIcon('result'));
+    missingResultButton.type='button';missingResultButton.hidden=true;
+    missingResultButton.setAttribute('aria-label','Mostra només els partits sense resultat');
+    missingResultButton.setAttribute('aria-pressed','false');
+    missingResultButton.onclick=()=>{if(!adminAllowed()||activePeriod!=='past')return;onlyMissingResult=!onlyMissingResult;if(onlyMissingResult)onlyMissingActa=false;renderCards();};
+    filterRow.append(clubLabel, categoryLabel, missingActaButton, missingResultButton);
+    new MutationObserver(()=>{const was=onlyMissingActa||onlyMissingResult;syncMissingActa();if(was&&!(onlyMissingActa||onlyMissingResult)&&periodLoaded)renderCards();}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
     content = make('div', 'cards');
     const statusRow=make('div','zok-recent-status-row');
     status = make('p', 'zok-recent-stamp', '');
@@ -1139,7 +1153,7 @@
     if (route) void followNotification(route);
   }
 
-  if(typeof module!=='undefined'&&module.exports){module.exports={completeActa,sharedMatchLiveLabel,missingActa,rowsInPeriod,mergeHELive,mergeHEPublished,mergeLiveIds,categoryChoices,categoryMatches,notificationRoute,notificationMatch,notificationPeriod};return}
+  if(typeof module!=='undefined'&&module.exports){module.exports={completeActa,sharedMatchLiveLabel,missingActa,missingResult,rowsInPeriod,mergeHELive,mergeHEPublished,mergeLiveIds,categoryChoices,categoryMatches,notificationRoute,notificationMatch,notificationPeriod};return}
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', install, {once: true});
   else install();
 })();
