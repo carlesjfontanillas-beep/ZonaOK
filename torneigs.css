@@ -90,7 +90,6 @@ html.zok-t-embedded .zok-tournaments.app{padding-top:7px;padding-bottom:14px}
 html.zok-t-embedded .zok-tournaments :is(#manage,#tournament-detail,#setup){margin-top:0}
 
 .zok-t-program-top{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0;margin:0 0 7px}
-.zok-t-program-top>.zok-t-eyebrow{margin:0;min-width:0}
 .zok-t-program-actions{display:flex;justify-content:flex-end;align-items:center;min-width:0;margin-inline-start:auto}
 .zok-t-program-actions button:not([hidden]){min-height:40px;padding:5px 10px;border:1px solid var(--line);border-radius:11px;background:#204969;color:var(--ink);font:inherit;font-size:.82rem;font-weight:800;cursor:pointer}
 .zok-t-program-actions button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
@@ -179,17 +178,11 @@ html.zok-t-embedded .zok-tournaments :is(#manage,#tournament-detail,#setup){marg
 /* Vertical tournament diagram. SVG connectors stay behind native HTML buttons,
    so text can resize and the same controls work with keyboard and touch. */
 .zok-t-diagram-mode{min-width:0}
-.zok-t-diagram-mode .zok-t-program-top{margin:0;min-height:0}
-.zok-t-diagram-mode .zok-t-program-top>.zok-t-eyebrow{font-size:.64rem;letter-spacing:.11em}
-.zok-t-diagram-mode #title{font-size:clamp(1rem,4.35vw,1.52rem);line-height:1.13;margin:0 0 3px}
 .zok-t-diagram-mode #venue{font-size:.72rem;line-height:1.25;margin:2px 0}
 .zok-t-diagram-mode .zok-t-official-link{margin:0;font-size:.7rem;line-height:1}
 .zok-t-diagram-mode .zok-t-official-link a{padding:3px 4px;min-height:0}
-.zok-t-diagram-mode .zok-t-view-switch{margin:5px 0}
-.zok-t-diagram-mode .zok-t-view-switch button{min-height:34px;padding:4px 5px}
 .zok-t-diagram-mode .zok-t-view-category{margin:3px 0 5px}
 .zok-t-diagram-mode .zok-t-view-category select{min-height:31px;padding-block:2px}
-.zok-t-diagram-mode .zok-t-program-actions button:not([hidden]){min-height:30px;padding:3px 7px}
 .zok-t-graph{position:relative;margin:0 auto;width:100%;max-width:840px;box-sizing:border-box;padding:0 11px;display:flex;flex-direction:column;min-height:var(--zok-graph-space,0px);color:#e9f4fb}
 .zok-t-graph-label{margin:3px 0 5px;color:#b6d2e6;font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;font-weight:800}
 .zok-t-graph-lines{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:visible}
@@ -232,7 +225,6 @@ html.zok-t-embedded .zok-tournaments :is(#manage,#tournament-detail,#setup){marg
 .zok-t-graph-details>details>summary{display:none}
 .zok-t-graph-details .zok-t-fixture{position:relative}
 @media(max-height:700px) and (max-width:540px){
- .zok-t-diagram-mode .zok-t-program-top>.zok-t-eyebrow{display:none}
  .zok-t-diagram-mode #venue{font-size:.68rem}
  .zok-t-graph-row.has-links{margin-top:21px}
  .zok-t-graph-row.has-wide-links{margin-top:26px}
@@ -241,8 +233,6 @@ html.zok-t-embedded .zok-tournaments :is(#manage,#tournament-detail,#setup){marg
 }
 @media(max-height:700px) and (max-width:540px){
  .zok-t-diagram-mode{position:relative}
- .zok-t-diagram-mode .zok-t-program-top{position:absolute;inset:0 0 auto auto;z-index:2}
- .zok-t-diagram-mode #title{padding-inline-end:39px}
 }
 html.zok-t-3x3{--gold:#ffac59}
 .zok-t-3x3 #new,.zok-t-3x3 form button[type=submit]{background:#ffac59;border-color:#ffac59;color:#182a36}
@@ -296,5 +286,6 @@ html.zok-t-3x3{--gold:#ffac59}
 .zok-t-detail-back:focus-visible,.zok-t-detail-official:focus-visible{outline:2px solid #ffd27a;outline-offset:2px}
 .zok-t-program-actions{gap:5px}
 .zok-t-program-actions .zok-t-detail-back:not([hidden]){display:inline-grid;place-items:center;min-height:36px;width:36px;height:36px;padding:0;border-radius:8px;color:#ffd27a}
-.zok-t-diagram-mode .zok-t-program-top{position:static;margin-bottom:5px}
-.zok-t-diagram-mode .zok-t-program-top>.zok-t-eyebrow{display:block}
+
+.zok-t-program-top>#title{min-width:0;overflow-wrap:anywhere;font-size:clamp(1.05rem,4.4vw,1.52rem);line-height:1.13;margin:0}
+.zok-t-program-actions{flex:0 0 auto}
