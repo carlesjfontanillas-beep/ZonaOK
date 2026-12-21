@@ -293,3 +293,12 @@ html.zok-t-3x3{--gold:#ffac59}
 .zok-tournaments form .zok-t-draft-action:not([hidden]){display:inline-grid;place-items:center;box-sizing:border-box;width:44px;height:44px;padding:0;flex:0 0 44px}
 .zok-tournaments form .zok-t-draft-action[hidden]{display:none!important}
 .zok-tournaments form .zok-t-draft-action:focus-visible{outline:2px solid #ffca66;outline-offset:2px}
+
+#canonical-editor{margin:8px 0;}
+#canonical-editor p{line-height:1.45}
+.zok-t-canonical-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;padding:8px}
+.zok-t-canonical-fields label{min-width:0;display:grid;gap:4px;font-size:.95rem;}
+.zok-t-canonical-fields input{width:100%;min-width:0;box-sizing:border-box;font-size:16px;}
+.zok-t-canonical-group{margin:8px 0;}
+.zok-t-canonical-group summary{cursor:pointer;padding:9px;}
+.zok-t-canonical-group fieldset{margin:5px 0;min-width:0;}

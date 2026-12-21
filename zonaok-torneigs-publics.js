@@ -22,12 +22,21 @@ async function catalogueFetch(src,timeout,remote){
  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),timeout);
  try{
   const res=await fetch(src,{cache:'no-store',credentials:'omit',signal:ctrl.signal});
-  if(!res.ok)throw Error('No s’ha pogut llegir el catàleg públic de torneigs.');
-  const packet=parsePublicTournaments(await res.json());
+  if(!res.ok)throw Object.assign(Error('No s’ha pogut llegir el catàleg públic de torneigs.'),{legacy:remote&&[400,404].includes(res.status)});
+  const raw=await res.json();
+  if(remote&&raw?.schema==='zonaok-torneigs-v1')throw Object.assign(Error('El servei encara no ofereix el catàleg canònic.'),{legacy:true});
+  const packet=parsePublicTournaments(raw);
   if(remote&&(!Number.isSafeInteger(packet.revision)||packet.revision<0))throw Error('Revisió del catàleg no vàlida.');
   return packet;
  }finally{clearTimeout(timer);}
 }
+export async function readTournamentService(){
+ const packet=await catalogueFetch(service,8000,true);
+ if(serviceLast&&packet.revision<serviceLast.revision)throw Error('No es pot verificar l’última revisió del programa públic.');
+ serviceLast=packet;last=packet;checkedAt=Date.now();
+ return packet;
+}
+export function invalidateTournamentCatalogue(){checkedAt=0;}
 export const ZonaOKLoadPublicTournaments=()=>{
  if(inFlight)return inFlight;
  if(last&&Date.now()-checkedAt<25000)return Promise.resolve(last);
