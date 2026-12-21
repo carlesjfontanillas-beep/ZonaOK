@@ -188,7 +188,7 @@ if(typeof document!=='undefined')(()=>{
   document.documentElement.classList.toggle('zok-t-4x4',kind==='ok4x4');
  }
  const exampleId='copa-ok-3x3-2027';
- const exampleFile='torneig-copa-ok-3x3-2027.json?v=20261221-torneig-normativa1';
+ const loadTournaments=()=>import('./zonaok-torneigs-publics.js?v=20261222-cataleg-torneigs1').then(m=>m.ZonaOKLoadPublicTournaments());
  const inApp=route.get('app')==='1';
  const requestedCategory=route.get('categoria');
  const requestedView=route.get('vista');
@@ -233,26 +233,30 @@ if(typeof document!=='undefined')(()=>{
  }
 
  if(selected){
-   const back=$('tournament-home');back.href='torneigs.html?v=20261222-accions-torneig1';
+   const back=$('tournament-home');back.href='torneigs.html?v=20261222-cataleg-torneigs1';
    back.setAttribute('aria-label','Torna als torneigs');back.title='Torna als torneigs';
  }
  const hortaId='vi-nadal-horta-2027';
- const localTournaments=[
-  {id:'patins-de-gel-4x4-caldes-2026',name:'Torneig Patins de Gel 4x4',kind:'ok4x4',pending:true,location:'Torre Roja · Caldes de Montbui',dates:'27 de desembre de 2026 · 09.00–20.00 h',startDate:'2026-12-27',endDate:'2026-12-27'},
-  {id:exampleId,name:'Copa OK 3x3 2027',location:'Navarcles',dates:'6 i 7 de febrer de 2027',startDate:'2027-02-06',endDate:'2027-02-07',kind:'ok3x3',example:true},
-  {id:hortaId,name:'VI Torneig de Nadal UE Horta',dates:'2 i 3 de gener de 2027',startDate:'2027-01-02',endDate:'2027-01-03',location:'CEM Horta · Barcelona'},
-  {id:'geieg-la-bola-2026',name:'GEiEG · La Bola 2026',dates:'29 i 30 d’agost de 2026',startDate:'2026-08-29',endDate:'2026-08-30',location:'GEiEG · Pistes Lluís Bachs i Torho'},
-  {id:'reus-deportiu-2026',name:'25è Torneig Internacional d’Hoquei Base · Reus Deportiu',dates:'Del 3 al 6 de setembre de 2026',startDate:'2026-09-03',endDate:'2026-09-06',location:'Reus · Palau d’Esports i Pavelló Joan Rebull'}
- ];
- const archive=localTournaments.find(t=>t.id===selected&&t.id!==hortaId&&t.id!==exampleId);
- const archiveDraftIds=new Set(localTournaments.map(t=>'copia-'+t.id));
- const archiveDraftId=localTournaments.some(t=>t.id===selected)?'copia-'+selected:null;
+ let localTournaments=[],archive=null,archiveDraftId=null;
+ const archiveDraftIds=new Set(['vi-nadal-horta-2027','geieg-la-bola-2026','reus-deportiu-2026','patins-de-gel-4x4-caldes-2026','copa-ok-3x3-2027'].map(id=>'copia-'+id));
+ async function loadCanonical(){
+  const data=await loadTournaments();
+  localTournaments=data.tournaments.map(t=>{
+   const {dates,startDate,endDate,pending,example,location}=t.directory;
+   return {...t,dates,startDate,endDate,pending,example,location:location||t.location};
+  });
+  const known=localTournaments.find(t=>t.id===selected);
+  archiveDraftId=known?'copia-'+known.id:null;
+  if(archiveDraftId)archiveDraftIds.add(archiveDraftId);
+  archive=known&&known.id!==hortaId&&known.id!==exampleId?known:null;
+  return data.tournaments.find(t=>t.id===selected);
+ }
  let archiveRecord=null;
 
  const publisherToken=()=>{try{return localStorage.getItem('zonaok.training.publisher.v1')||''}catch{return ''}};
  const catList=sortTournamentCategories(['Iniciació','Prebenjamí','Benjamí','Aleví','Infantil','Juvenil','Júnior','MiniFem','FEM 11','FEM 13','FEM 15','FEM 17','FEM 19','1a Catalana femenina','OK Lliga','Sènior','Veterans']);
  let directories=null,agendaTeams=null;
- const tournamentUrl=id=>'torneigs.html?v=20261222-accions-torneig1&torneig='+encodeURIComponent(id)+(inApp?'&app=1':'');
+ const tournamentUrl=id=>'torneigs.html?v=20261222-cataleg-torneigs1&torneig='+encodeURIComponent(id)+(inApp?'&app=1':'');
  const id=()=>crypto.randomUUID().slice(0,12);
  const dateLabel=x=>x?.split('-').reverse().join('/')||'Dia per confirmar';
  const order=(x,y)=>(x.date+' '+x.time).localeCompare(y.date+' '+y.time);
@@ -658,7 +662,8 @@ if(typeof document!=='undefined')(()=>{
    while(pending.length&&directoryVersion===version){
     const [t,node]=pending.shift();
     try{
-     const p=t.example?{tournament:await pull(exampleFile)}:await pull(registry+'?id='+encodeURIComponent(t.id));
+     const fromCatalog=localTournaments.find(p=>p.id===t.id);
+     const p=fromCatalog?{tournament:fromCatalog}:await pull(registry+'?id='+encodeURIComponent(t.id));
      if(p.tournament?.id!==t.id)continue;
      const dates=tournamentDateRange(p.tournament);
      const data={label:tournamentDates(p.tournament),startDate:dates[0]||'',endDate:dates.at(-1)||''};
@@ -669,6 +674,7 @@ if(typeof document!=='undefined')(()=>{
   if(pending.length){await Promise.all(Array.from({length:Math.min(4,pending.length)},enrich));renderOrder();}
  }
  async function loadRegistry(){
+  try{await loadCanonical();}catch{}
   showPublicLinks();
   try{
    const p=await pull(registry);
@@ -877,11 +883,12 @@ if(typeof document!=='undefined')(()=>{
  }
  async function publicView(){
   if(!selected)return;
+  const canonical=await loadCanonical().catch(()=>null);
   if(selected===exampleId){
    publicKind='ok3x3';if($('setup').hidden)applyKind(publicKind);
    try{
     const request=pull(registry+'?id='+encodeURIComponent(selected)).then(record=>({record})).catch(error=>({error}));
-    const original=await pull(exampleFile);
+    const original=canonical;
     if(original.id!==selected||kindOf(original)!=='ok3x3')throw Error('Programa no vàlid');
     const {record,error}=await request;
     const valid=record?.schema==='zonaok-torneigs-v1'&&record.tournament?.id===selected&&kindOf(record.tournament)==='ok3x3'&&Number.isInteger(record.revision)&&Array.isArray(record.tournament.categories);
@@ -914,7 +921,7 @@ if(typeof document!=='undefined')(()=>{
   }
   if(archive){
    try{
-    archiveRecord??=await pull('torneig-'+archive.id+'.json?v=20261221-torneigs-unificats1');
+    archiveRecord=canonical;
     if(archiveRecord.id!==archive.id||!Array.isArray(archiveRecord.categories))throw Error('Programa no vàlid');
     publicKind=kindOf(archiveRecord);if($('setup').hidden)applyKind(publicKind);
     $('title').textContent=archiveRecord.name;$('venue').textContent=[archiveRecord.location,archiveRecord.datesLabel||archive.dates,archiveRecord.organizer].filter(Boolean).join(' · ');
@@ -947,23 +954,25 @@ if(typeof document!=='undefined')(()=>{
    return;
   }
   try{
-   if(!base){
-    base=await pull('torneig-horta-2027.json?v=20261221-torneig-normativa1');
+   if(canonical){
+    base=canonical;
     archiveRecord=base;$('edit-archive').hidden=false;$('official').hidden=false;
     $('title').textContent=base.name;$('venue').textContent=base.location+' · 2 i 3 de gener de 2027';tournamentRegulation(base);
     draw($('bracket'),base.categories,feed);
    }
-   const [manifest,worker,resultats]=await Promise.allSettled([pull('zonaok-amistosos-publics.json'),pull('https://zonaok-trainings.carles-j-fontanillas.workers.dev/v1/friendlies'),pull('torneig-horta-2027-resultats.json')]);
+   if(!base)throw Error('Programa de l’Horta no disponible.');
+   const resultats=base.officialResults;
+   const [manifest,worker]=await Promise.allSettled([pull('zonaok-amistosos-publics.json'),pull('https://zonaok-trainings.carles-j-fontanillas.workers.dev/v1/friendlies')]);
    if(manifest.status==='fulfilled'||worker.status==='fulfilled'){
     feed=new Map([...(manifest.value?.rows||[]),...(worker.value?.rows||[])].map(r=>[r.id,r]));
     for(const id of worker.value?.removed||[])feed.delete(id);
    }
-   for(const r of resultats.value?.rows||[])if(score(r)&&r.home&&r.away)feed.set(r.id,r);
+   for(const r of resultats?.rows||[])if(score(r)&&r.home&&r.away)feed.set(r.id,r);
    if(worker.value?.schema==='zonaok-amistosos-v1'){
-    const snapshot=window.ZonaOKProjectPublishedTournament?.(base,[...(manifest.value?.rows||[]),...(worker.value?.rows||[])],resultats.value,worker.value?.removed)||[];
+    const snapshot=window.ZonaOKProjectPublishedTournament?.(base,[...(manifest.value?.rows||[]),...(worker.value?.rows||[])],resultats,worker.value?.removed)||[];
     publicProjection=new Map(snapshot.map(r=>[JSON.stringify([r.category,r.id]),r]));
    }
-   const cs=base.categories.map(c=>({...c,ranks:resultats.value?.ranks?.[c.id]}));
+   const cs=base.categories.map(c=>({...c,ranks:resultats?.ranks?.[c.id]||c.ranks}));
    draw($('bracket'),cs,feed);
   }catch{if(!base){const retry=elt('button','Torna-ho a provar');retry.type='button';retry.onclick=()=>void publicView();$('bracket').replaceChildren(elt('p','Ara no s’ha pogut carregar el programa públic.'),retry);}}
  }

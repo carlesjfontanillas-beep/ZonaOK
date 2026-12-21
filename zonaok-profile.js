@@ -198,21 +198,18 @@
   for(const z of rows){
    const sig=z.f+'|'+z.url+'|'+(z.f==='arc'?z.date+'|'+z.label:'');if(unique.has(sig))continue;unique.add(sig);
    const item=tag('article');item.dataset.docFed=z.f;item.dataset.docUrl=z.url;
-   const link=tag('a','Obrir ↗');link.href=z.url;link.target='_blank';link.rel='noopener noreferrer';
    const date=z.date&&/^\d{4}-\d{2}-\d{2}$/.test(z.date)?new Date(z.date+'T12:00:00Z').toLocaleDateString('ca-ES',{dateStyle:'long',timeZone:'UTC'}):'';
    const meta=[names[z.f],z.s,date].filter(Boolean).join(' · ');
-   const actions=tag('div');actions.className='zok-cir-card-actions';
-   const summary=tag('button','Resum');summary.type='button';summary.className='zok-cir-summary-button';
-   summary.setAttribute('aria-label','Resum: '+(z.title||z.label||'Document oficial'));
-   summary.setAttribute('aria-haspopup','dialog');
-   summary.addEventListener('click',()=>showDetail(z,meta));
+   const title=tag('h2'),summary=tag('button',z.title||z.label||'Document oficial');
+   summary.type='button';summary.className='zok-cir-open';summary.setAttribute('aria-haspopup','dialog');
+   summary.addEventListener('click',()=>showDetail(z,meta));title.append(summary);
    item.dataset.circularSummary='';
-   item.addEventListener('click',e=>{if(!e.target.closest('a,button'))showDetail(z,meta)});
+   item.addEventListener('click',e=>{if(!e.target.closest('button'))showDetail(z,meta)});
    const metaRow=tag('div');metaRow.className='zok-cir-meta';const pill=tag('span',sourceShort[z.f]||names[z.f]);pill.className='zok-cir-source';
    metaRow.append(pill,tag('small',[z.s,date].filter(Boolean).join(' · ')));
-   item.append(metaRow,tag('h2',z.title||z.label||'Document oficial'));
+   item.append(metaRow,title);
    if(z.label&&z.label!==z.title)item.append(tag('small',z.label));
-   actions.append(summary,link);item.append(actions);root.append(item)
+   root.append(item)
   }
   const sources=specificArea?['fecapa']:family==='all'?Object.keys(files):[family==='arc'?'fecapa':family];
   const errors=sources.filter(f=>failed.has(f)).map(f=>names[f]);
