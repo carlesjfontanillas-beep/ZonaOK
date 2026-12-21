@@ -220,7 +220,12 @@ if(typeof document!=='undefined')(()=>{
   try{
    const bar=window.frameElement?.closest('.zok-app-tournament-panel')?.querySelector(':scope > .zok-app-tournament-bar');
    if(bar){
-    const setup=$('setup'),update=()=>{bar.style.display=!selected&&setup.hidden?'none':'';};
+    const button=bar.querySelector('.zok-app-tournament-back');
+    const setup=$('setup'),update=()=>{bar.style.display=setup.hidden?'none':'';};
+    if(selected&&button){
+     $('detail-back').hidden=false;
+     $('detail-back').onclick=()=>button.click();
+    }
     update();
     new MutationObserver(update).observe(setup,{attributes:true,attributeFilter:['hidden']});
    }
@@ -228,7 +233,7 @@ if(typeof document!=='undefined')(()=>{
  }
 
  if(selected){
-   const back=$('tournament-home');back.href='torneigs.html?v=20261222-llista-compacta1';
+   const back=$('tournament-home');back.href='torneigs.html?v=20261222-detall-compacte1';
    back.setAttribute('aria-label','Torna als torneigs');back.title='Torna als torneigs';
  }
  const hortaId='vi-nadal-horta-2027';
@@ -247,7 +252,7 @@ if(typeof document!=='undefined')(()=>{
  const publisherToken=()=>{try{return localStorage.getItem('zonaok.training.publisher.v1')||''}catch{return ''}};
  const catList=sortTournamentCategories(['Iniciació','Prebenjamí','Benjamí','Aleví','Infantil','Juvenil','Júnior','MiniFem','FEM 11','FEM 13','FEM 15','FEM 17','FEM 19','1a Catalana femenina','OK Lliga','Sènior','Veterans']);
  let directories=null,agendaTeams=null;
- const tournamentUrl=id=>'torneigs.html?v=20261222-llista-compacta1&torneig='+encodeURIComponent(id)+(inApp?'&app=1':'');
+ const tournamentUrl=id=>'torneigs.html?v=20261222-detall-compacte1&torneig='+encodeURIComponent(id)+(inApp?'&app=1':'');
  const id=()=>crypto.randomUUID().slice(0,12);
  const dateLabel=x=>x?.split('-').reverse().join('/')||'Dia per confirmar';
  const order=(x,y)=>(x.date+' '+x.time).localeCompare(y.date+' '+y.time);

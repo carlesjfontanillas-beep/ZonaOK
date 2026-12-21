@@ -94,7 +94,7 @@ html.zok-t-embedded .zok-tournaments :is(#manage,#tournament-detail,#setup){marg
 .zok-t-program-actions{display:flex;justify-content:flex-end;align-items:center;min-width:0;margin-inline-start:auto}
 .zok-t-program-actions button:not([hidden]){min-height:40px;padding:5px 10px;border:1px solid var(--line);border-radius:11px;background:#204969;color:var(--ink);font:inherit;font-size:.82rem;font-weight:800;cursor:pointer}
 .zok-t-program-actions button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.zok-t-program-actions:has(>[hidden]+[hidden]),.zok-t-official-link:has(>[hidden]){display:none!important}
+.zok-t-program-actions:not(:has(>:not([hidden]))){display:none!important}
 
 .zok-t-fixture:has(>.zok-t-fixture-open){position:relative}
 .zok-t-fixture:has(>.zok-t-fixture-open:focus-visible){outline:2px solid var(--gold);outline-offset:2px}
@@ -290,3 +290,11 @@ html.zok-t-3x3{--gold:#ffac59}
 .zok-t-format-tag{justify-self:start;margin:0;color:#ffdc95;font-size:.74rem;line-height:1;font-weight:800}
 .zok-t-4x4 .zok-t-format-tag,.zok-t-4x4 #setup>h2{color:#b7e5df}
 .zok-t-bracket-tools select{flex:1 1 152px;width:auto;max-width:100%}
+
+#venue[hidden],.zok-t-program-actions>[hidden]{display:none!important}
+.zok-t-detail-back,.zok-t-detail-official{display:inline-grid;place-items:center;box-sizing:border-box;width:36px;height:36px;padding:0;border:1px solid #6c94b57a;border-radius:8px;background:#204969;color:#ffd27a;text-decoration:none;cursor:pointer}
+.zok-t-detail-back:focus-visible,.zok-t-detail-official:focus-visible{outline:2px solid #ffd27a;outline-offset:2px}
+.zok-t-program-actions{gap:5px}
+.zok-t-program-actions .zok-t-detail-back:not([hidden]){display:inline-grid;place-items:center;min-height:36px;width:36px;height:36px;padding:0;border-radius:8px;color:#ffd27a}
+.zok-t-diagram-mode .zok-t-program-top{position:static;margin-bottom:5px}
+.zok-t-diagram-mode .zok-t-program-top>.zok-t-eyebrow{display:block}
