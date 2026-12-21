@@ -76,6 +76,13 @@ function isProgramFavorite(row,prefs){
  return !!t&&row.visibility==='public'&&Array.isArray(prefs?.programs)&&prefs.programs.some(p=>
    p?.programId===t.id&&!p.teamName&&(p.categoryId===null||p.categoryId===t.categoryId));
 }
+// Explicit tournament picks are more specific than general club/team filters.
+function programCategoryAllowed(row,prefs){
+ const t=row?.tournament;
+ if(!t||!Array.isArray(prefs?.programs))return true;
+ const selections=prefs.programs.filter(p=>p?.programId===t.id&&(p.categoryId===null||typeof p.categoryId==='string'&&p.categoryId.trim()));
+ return !selections.length||selections.some(p=>p.categoryId===null||p.categoryId===t.categoryId);
+}
 function programTeamSelections(row,prefs){
  const t=row?.tournament;
  return t&&Array.isArray(prefs?.programs)?prefs.programs.filter(p=>p?.programId===t.id&&p.categoryId===t.categoryId&&typeof p.teamName==='string'&&p.teamName.trim()):[];
@@ -85,6 +92,7 @@ function programTeamMatches(row,team,prefs){
  return !!name&&programTeamSelections(row,prefs).some(p=>teamAlias(p.teamName)===name);
 }
 function selectionCanFollowCandidate(row,t,state={},clubMatch){
+ if(!programCategoryAllowed(row,state))return false;
  if(programTeamSelections(row,state).length)return programTeamMatches(row,t,state);
  // Apply the same club aliases, TEAM legacy IDs and category checks to
  // hypothetical entrants as to confirmed entrants. Whole-program favorites
@@ -117,6 +125,7 @@ function personalTournamentRows(rows,now,selected,clubMatch){
  }
  return rows.flatMap(r=>{
   if(!r.tournament)return [r];
+  if(!programCategoryAllowed(r,selected))return [];
   const matches=match(r),info=bracketForAudience(r,now,matches);
   // An explicit choice of the whole tournament/category means all fixtures.
   if(isProgramFavorite(r,selected))return [bracketCard(r,info)];
@@ -137,6 +146,7 @@ const provisionalBracket=r=>!!r.tournament?.bracket&&!r.tournament.finished&&(!r
 function tournamentFollowed(row,prefs={},clubMatch){
  if(!row?.tournament)return true;
  const state=prefs||{};
+ if(!programCategoryAllowed(row,state))return false;
  if(isProgramFavorite(row,state))return true;
  if(programTeamSelections(row,state).length)return ['home','away'].some(side=>(!row.tournament.bracket||row.tournament[side+'Resolved'])&&programTeamMatches(row,row[side],state));
  const sides=[row.home,row.away].filter(t=>t?.name&&
@@ -1656,9 +1666,9 @@ function paint(){
  for(const [host,v] of attached){
    if(!host.isConnected){attached.delete(host);continue;}
    if(v.kind==='player'){
-     paintPlayerMatches(host,v,playerRows,now);
+     paintPlayerMatches(host,v,playerRows.filter(r=>programCategoryAllowed(r,selected)),now);
    }else{
-     const list=playerRows.filter(r=>r.date>=v.start&&r.date<=v.end&&!isOK3X3(r)).flatMap(r=>{
+     const list=playerRows.filter(r=>r.date>=v.start&&r.date<=v.end&&!isOK3X3(r)&&programCategoryAllowed(r,selected)).flatMap(r=>{
        const info=bracketForAudience(r,now,(t,key)=>
          (!programTeamSelections(r,selected).length||programTeamMatches(r,t,selected))&&v.matches(withoutOpponent(r,t,key)));
        if(info)return [bracketCard(r,info)];
