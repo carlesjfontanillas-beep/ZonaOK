@@ -341,7 +341,7 @@ if(typeof document!=='undefined')(()=>{
    if(!nodes.length)return;
    for(let i=0;i<nodes.length;i+=2){
     const row=elt('div',null,'zok-t-graph-row '+cls);
-    row.classList.toggle('is-single',nodes.length===1);row.append(...nodes.slice(i,i+2));graph.append(row);
+    const pair=nodes.slice(i,i+2);row.classList.toggle('is-single',pair.length===1);row.append(...pair);graph.append(row);
    }
   };
   const button=(label,kind,click)=>{
@@ -407,23 +407,20 @@ if(typeof document!=='undefined')(()=>{
    makeRow(layer.map(fixture),'has-links');for(const f of layer)remaining.delete(f.id);
   }
   if(semifinals.length)makeRow(semifinals.map(fixture),'has-links');
-  if(finals.length||podium.length)makeRow([...finals,...podium].map(fixture),semifinals.length?'has-wide-links':'has-links');
+  const placeNumber=f=>Number(canon(f.phase).match(/^\d+/)?.[0]||999);
+  const places=placement.slice().sort((a,b)=>placeNumber(a)-placeNumber(b)||order(a,b));
+  if(places.length)makeRow(places.map(fixture),'has-links has-positions');
+  for(const f of finals)makeRow([fixture(f)],'has-links has-final');
   if(finals.length===1){
    const f=finals[0],champ=f.winner&&!f.provisional&&score(f.result)?displayTeam(c,f.winner):'pendent';
    const trophy=elt('div','🏆 Campió: '+champ,'zok-t-graph-node is-champ');
    makeRow([trophy],'has-champ');edges.push({from:fixtureAt.get(f.id),to:trophy,kind:'win'});
   }
-  const placeNumber=f=>Number(canon(f.phase).match(/^\d+/)?.[0]||999);
-  const places=placement.filter(f=>!podium.includes(f)).sort((a,b)=>placeNumber(a)-placeNumber(b)||order(a,b));
-  if(places.length)makeRow(places.map(fixture),'has-positions');
   for(const [id,refs] of targets){
    const to=fixtureAt.get(id);
-   // Direct placing games have explicit seed labels. Avoid an unreadable long
-   // link across the whole diagram for those standalone consolation games.
    for(const ref of refs){
     const group=/^@([AB])[1-9]\d*$/.exec(ref||'');
     const prev=/^@(guany|perd):(.+)$/.exec(ref||'');
-    if(group&&to.classList.contains('is-position'))continue;
     const from=group?titleAt.get('Grup '+group[1])||titleAt.get('Grup únic')||titleAt.get('Lligueta'):prev?fixtureAt.get(prev[2]):null;
     const kind=prev?.[1]==='guany'?'win':prev?.[1]==='perd'?'lose':'seed';
     if(from&&to&&from!==to&&!edges.some(e=>e.from===from&&e.to===to&&e.kind===kind))edges.push({from,to,kind});
@@ -439,11 +436,18 @@ if(typeof document!=='undefined')(()=>{
     const y1=p.bottom-box.top,y2=q.top-box.top;if(y2<=y1+2)continue;
     const offset=kind==='win'?-0.13:kind==='lose'?0.15:0;
     const x1=p.left-box.left+p.width*(0.5+offset),x2=q.left-box.left+q.width*0.5;
-    let mid=y1+(y2-y1)*(kind==='win'?0.32:kind==='lose'?0.72:0.5);
+    const fromRow=from.parentElement,toRow=to.parentElement;
+    const departure=Math.max(y1,fromRow.getBoundingClientRect().bottom-box.top);
+    const mid=departure+(y2-departure)*(kind==='win'?0.32:kind==='lose'?0.72:0.5);
     let route='M '+x1+' '+y1+' V '+mid+' H '+x2+' V '+(y2-2);
-    // For a direct qualifier in a later round, route along the quiet outer
-    // gutter instead of crossing the card of an intervening round.
-    if(kind==='seed'&&y2-y1>80){const rail=x1<box.width/2?3:box.width-3;route='M '+x1+' '+y1+' v 7 H '+rail+' V '+(y2-7)+' H '+x2+' V '+(y2-2);}
+    // Keep skips (semifinal winners past the placement row, and group seeds)
+    // on distinct side rails; horizontal runs stay between rows, never on a card.
+    if(fromRow.nextElementSibling!==toRow&&y2-departure>22){
+     const railOffset=kind==='win'?2:kind==='lose'?5:8;
+     const rail=p.left+p.width/2<box.left+box.width/2?railOffset:box.width-railOffset;
+     const start=departure+(kind==='seed'?5:10),end=y2-(kind==='seed'?9:5);
+     route='M '+x1+' '+y1+' V '+start+' H '+rail+' V '+end+' H '+x2+' V '+(y2-2);
+    }
     if(seen.has(route))continue;seen.add(route);
     const path=document.createElementNS(NS,'path');path.setAttribute('d',route);path.setAttribute('class','is-'+kind);frag.append(path);
     const tip=document.createElementNS(NS,'path');tip.setAttribute('d','M '+(x2-3)+' '+(y2-6)+' l 3 4 l 3 -4');tip.setAttribute('class','is-'+kind+' is-tip');frag.append(tip);

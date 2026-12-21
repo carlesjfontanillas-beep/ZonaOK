@@ -189,7 +189,7 @@ html.zok-t-embedded .zok-tournaments :is(#manage,#tournament-detail,#setup){marg
 .zok-t-diagram-mode .zok-t-view-category{margin:3px 0 5px}
 .zok-t-diagram-mode .zok-t-view-category select{min-height:31px;padding-block:2px}
 .zok-t-diagram-mode .zok-t-program-actions button:not([hidden]){min-height:30px;padding:3px 7px}
-.zok-t-graph{position:relative;margin:0 auto;width:100%;max-width:660px;padding:0 4px;color:#e9f4fb}
+.zok-t-graph{position:relative;margin:0 auto;width:100%;max-width:660px;box-sizing:border-box;padding:0 11px;color:#e9f4fb}
 .zok-t-graph-label{margin:3px 0 5px;color:#b6d2e6;font-size:.65rem;letter-spacing:.11em;text-transform:uppercase;font-weight:800}
 .zok-t-graph-lines{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:visible}
 .zok-t-graph-lines path{fill:none;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
@@ -201,7 +201,10 @@ html.zok-t-embedded .zok-tournaments :is(#manage,#tournament-detail,#setup){marg
 .zok-t-graph-row.has-links{margin-top:22px}
 .zok-t-graph-row.has-wide-links{margin-top:34px}
 .zok-t-graph-row.has-champ{margin-top:17px}
-.zok-t-graph-row.has-positions{margin-top:8px}
+.zok-t-graph-row.has-positions{margin-top:clamp(16px,5vw,25px)}
+.zok-t-graph-row.is-single:is(.has-final,.has-positions,.has-champ){grid-template-columns:minmax(0,1fr);justify-items:center}
+.zok-tournaments .zok-t-graph-row.is-single:is(.has-final,.has-positions)>.zok-t-graph-node{width:min(88%,350px)}
+.zok-tournaments .zok-t-graph-row.has-champ>.is-champ{width:min(78%,310px)}
 .zok-tournaments .zok-t-graph-node{z-index:1;display:grid;align-content:center;gap:3px;min-width:0;min-height:44px;width:100%;padding:6px 8px;text-align:left;background:#14344c;border:1px solid #456b86;border-radius:10px;color:#edf6fb;font:inherit;line-height:1.13;white-space:normal}
 .zok-tournaments button.zok-t-graph-node{cursor:pointer;touch-action:manipulation}
 .zok-tournaments button.zok-t-graph-node:focus-visible{outline:2px solid #ffcf77;outline-offset:2px}
