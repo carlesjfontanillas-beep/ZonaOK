@@ -11,11 +11,21 @@
 <link rel="stylesheet" href="zonaok-profile.css?v=20261215-ajuda1">
 <link rel="stylesheet" href="zonaok-informacio.css?v=17">
 <script src="zonaok-admin-device.js?v=20261126-admin-device1" defer></script>
-<script src="zonaok-nav-shared.js?v=20261210-inicials-alineades1" defer></script>
+<script src="zonaok-nav-shared.js?v=20261214-agenda-setmanes1" defer></script>
 <script src="jugadors-nav.js?v=20261209-icones-directes4" defer></script>
-<script src="zonaok-profile.js?v=20261221-circulars2" defer></script>
+<script src="zonaok-profile.js?v=20261221-circulars3" defer></script>
 
-</head><body class="zok-info-page">
+<script src="zonaok-federacions.js?v=20261212-ws-acta-inapp4" defer></script><style id="zok-circulars-layout">
+.zok-cir-tools.zok-info-controls{margin:0 0 16px;gap:8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
+.zok-cir-tools .zok-info-inside-field[hidden]{display:none}
+body main.app .zok-cir-tools .zok-info-inside-field :is(select,input[type="search"]){height:48px;min-height:48px}
+body main.app .zok-cir-tools .zok-info-inside-field input[type="search"]{padding-block:0}
+.zok-info-page .zok-fed-preview-note{display:none!important}
+.zok-info-page .zok-fed-switch{display:inline-flex;align-items:center;gap:2px;white-space:nowrap}
+.zok-info-page .zok-fed-switch button{min-height:38px;padding:0 .34rem;border:1px solid #7396ac88;border-radius:8px;background:#14344e;color:#b9d3e6;font:700 .72rem system-ui;cursor:pointer}
+.zok-info-page .zok-fed-switch button[aria-pressed=true]{border-color:#e8bc71;color:#ffcf80;background:#254765}
+@media(max-width:365px){.zok-info-page .zok-fed-switch button{padding:0 .24rem;font-size:.67rem}.zok-info-page .zok-header-actions{gap:4px}}
+</style></head><body class="zok-info-page">
 <main class="app zok-info-app">
 <header class="mast">
     <div>
@@ -39,10 +49,10 @@
       </details>
     </div>
   </header>
-<section class="section zok-info" aria-labelledby="info-title">
+<section class="section zok-info" data-info="fecapa" aria-labelledby="info-title">
 <div class="section-head zok-info-heading"><div><span class="overline">DOCUMENTACIÓ OFICIAL · 2026/27</span><h1 id="info-title">Circulars</h1></div></div>
 <p>Circulars, comunicats, normativa i convocatòries oficials d’hoquei patins.</p>
-<div class="zok-cir-tools">
+<div class="zok-info-controls zok-cir-tools">
 <label class="zok-info-inside-field"><span class="zok-info-inside-label">Federació o programa</span><select id="zok-cir-fed"><option value="all">Totes</option><option value="fecapa">FECAPA</option><option value="rfep">RFEP</option><option value="ws">World Skate</option><option value="arc">ARC</option></select></label>
 <label class="zok-info-inside-field" hidden><span class="zok-info-inside-label">Àmbit</span><select id="zok-cir-area"><option value="all">Tots els àmbits</option><option value="cat">Catalunya</option><option value="bcn">Barcelona</option><option value="girona">Girona</option><option value="lleida">Lleida</option><option value="tgn">Tarragona</option><option value="rules">Reglaments</option></select></label>
 <label class="zok-info-inside-field"><input type="search" id="zok-cir-search" aria-label="Cerca" placeholder="Què busques?"></label>

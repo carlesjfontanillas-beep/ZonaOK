@@ -56,14 +56,22 @@
  const root=document.querySelector('#zok-cir-results'), status=document.querySelector('#zok-cir-status');
  const fed=document.querySelector('#zok-cir-fed'), area=document.querySelector('#zok-cir-area'), search=document.querySelector('#zok-cir-search');
  const all=new Map();const loading=new Set(Object.keys(files));const failed=new Set();
- const param=new URL(location.href).searchParams.get('federacio');if(names[param])fed.value=param;
+ const modeToPicker={all:'all',cat:'fecapa',esp:'rfep',ws:'ws'};
+ const param=new URL(location.href).searchParams.get('federacio');
+ fed.value=Object.hasOwn(names,param)?param:modeToPicker[window.ZonaOKFederacions?.mode]||'all';
+ const footer=document.querySelector('#zok-nav-favorites'), nav=document.querySelector('.zok-bottom-nav');
+ const prefs=()=>{if(footer)window.ZonaOKSharedNav?.render(footer)};
+ prefs();window.ZonaOKSharedNav?.loadLogos(true)?.then(prefs,()=>{});
+ for(const event of ['pageshow','zonaok:favorites-updated','zonaok:federacio-dades'])window.addEventListener(event,prefs);
+ window.addEventListener('storage',e=>{if(!e.key||e.key==='ZONAOK_FAVORITS_V1')prefs()});
+ nav?.addEventListener('click',e=>{if(e.defaultPrevented)return;const b=e.target.closest('button[data-tab],button[data-destination]');if(!b)return;const dest=b.dataset.destination||b.dataset.tab;if(dest)location.href='index.html?tab='+encodeURIComponent(dest)});
+ window.addEventListener('zonaok:federacio-canvi',e=>{fed.value=modeToPicker[e.detail]||'all';fed.dispatchEvent(new Event('change'))});
  const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
  const tag=(n,t)=>{const e=document.createElement(n);if(t)e.textContent=t;return e};
  function render(){
   const family=fed.value, scope=area.value, query=norm(search.value).trim();
   area.parentElement.hidden=family!=='fecapa';
   root.replaceChildren();
-  if(family==='arc'||family==='all'){const box=tag('p');const arc=tag('a','Obre el calendari i les convocatòries ARC ↗');arc.href='circulars-arc.html';box.append(arc);root.append(box)}
   let rows=[];
   for(const [f,d] of all){
    if(family==='arc'&&f==='fecapa'||family==='all'&&f==='fecapa'){
