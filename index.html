@@ -1453,7 +1453,29 @@ body main.app #home-cards[data-visors] > .zok-home-official > .teams .side .cres
  object-fit:contain!important;object-position:center!important;margin:0!important;
 }
 </style>
-<style>#home-cards>.zok-friendly-card>.zok-public-detail-btn{display:grid!important;place-items:center}</style></head>
+<style>#home-cards>.zok-friendly-card>.zok-public-detail-btn{display:grid!important;place-items:center}
+/* The non-clickable friendly label follows the same scale as its category. */
+body main.app :is(#home-cards.zok-home-paged,#home-cards)>.zok-friendly-card
+:is(.match-top,.zok-friendly-center-badge)>span.zok-friendly-label{
+ min-height:0!important;border:0;border-radius:999px;
+ font-family:inherit;font-weight:850;font-size:10px!important;
+ line-height:1!important;letter-spacing:inherit;padding:4px 7px!important;
+}
+body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="1"]>.zok-friendly-card
+.zok-friendly-center-badge>span.zok-friendly-label{
+ justify-self:center;font-size:clamp(13px,3.8vw,17px)!important;
+ line-height:1.12!important;padding:7px 10px!important;
+}
+body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="4"]>.zok-friendly-card
+.match-top>span.zok-friendly-label{font-size:clamp(8px,2.4vw,10px)!important;padding:3px 6px!important}
+body main.app #home-cards.zok-home-paged[data-visors="4"]>.zok-friendly-card.zok-visor-tight
+.match-top>span.zok-friendly-label{font-size:9px!important;padding:3px 5px!important}
+body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="8"]>.zok-friendly-card
+.match-top>span.zok-friendly-label{
+ font-size:clamp(7.5px,2.05vw,9px)!important;line-height:1.05!important;
+ letter-spacing:0!important;padding:2px 4px!important;
+}
+</style></head>
 <body class="zok-home-shell">
 <main class="app">
   <header class="mast">
