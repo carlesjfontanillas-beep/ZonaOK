@@ -2390,14 +2390,12 @@ function mount(){
  const actions=make('div','zok-friendly-menu-actions'),add=button('+ Afegir partit amistós'),training=button('+ Afegir entrenament');
  add.onclick=()=>{menu.open=false;void openEditor();};
  training.onclick=()=>{menu.open=false;void openTraining();};
- const tournament=button('+ Afegir torneig');
- tournament.onclick=()=>{menu.open=false;openTournamentPanel(true,plus);};
- const browseTournaments=button('Veure torneigs');
- browseTournaments.onclick=()=>{menu.open=false;openTournamentPanel(false,plus);};
+ const tournament=button('+ Torneig Hoquei');
+ tournament.onclick=()=>{menu.open=false;openTournamentPanel(false,plus);};
  const add3x3=button('+ Afegir OK 3x3'),browse3x3=button('Veure OK 3x3');
  add3x3.onclick=()=>{menu.open=false;openTournamentPanel(true,plus,null,'ok3x3');};
  browse3x3.onclick=()=>{menu.open=false;openTournamentPanel(false,plus,null,'ok3x3');};
- actions.append(add,training,tournament,browseTournaments,add3x3,browse3x3);menu.append(plus,actions);controls.prepend(menu);
+ actions.append(add,training,tournament,add3x3,browse3x3);menu.append(plus,actions);controls.prepend(menu);
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;plus.focus();}});
  document.addEventListener('click',e=>{if(menu.open&&!menu.contains(e.target))menu.open=false;});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){void refreshPublic();void refreshEditorState();void syncPrivateEvents();}});
