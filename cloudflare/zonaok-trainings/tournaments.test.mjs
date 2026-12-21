@@ -38,3 +38,27 @@ assert.equal((await (await req()).json()).rows[0].name,'Nom definitiu');
 assert.equal((await req('/v1/friendlies','POST',{action:'verify'},alice)).status,200);
 assert.equal((await req('/v1/trainings','POST',{action:'verify'},alice)).status,200);
 console.log('20 proves: lectura pública, creació, actualització, permisos i revisió, validació de quadres i compatibilitat.');
+const three=structuredClone(data);three.id='prova-ok-3x3';three.kind='ok3x3';
+three.categories[0].rosters={'Equip Blau':[{id:'10101',name:'Participant A',club:'Club A',scope:'HC'},{id:'10102',name:'Participant B',club:'Club B',scope:'HC'}]};
+assert.equal((await pub(three,null,alice)).status,403);
+assert.equal((await pub(three,null,admin)).status,200);
+const read3=await (await req('/v1/tournaments?id=prova-ok-3x3')).json();
+assert.deepEqual(read3.tournament,three);
+const page=await (await req()).json();
+assert.equal(page.capabilities.ok3x3,true);
+assert.equal(page.rows.find(x=>x.id===three.id).kind,'ok3x3');
+assert.equal(page.rows.find(x=>x.id===data.id).kind,undefined);
+const ordinary=structuredClone(three);delete ordinary.kind;delete ordinary.categories[0].rosters;
+assert.equal((await pub(ordinary,1,admin)).status,409);
+for(const mutate of [
+ t=>t.categories[0].rosters['Equip Fals']=[],
+ t=>t.categories[0].rosters['Equip Verd']=[t.categories[0].rosters['Equip Blau'][0]],
+ t=>t.categories[0].rosters['Equip Blau'][0].name='<b>Nom</b>',
+ t=>t.categories[0].rosters['Equip Blau'][0].id='XXX',
+ t=>t.categories[0].rosters['Equip Blau'][0].email='private@example.com',
+ t=>t.id='copa-ok-3x3-2027',
+]){const bad=structuredClone(three);mutate(bad);assert.equal((await pub(bad,1,admin)).status,400)}
+three.categories[0].rosters['Equip Verd']=[{id:'10222',name:'Participant C',club:'Club C',scope:'HC'}];
+assert.equal((await pub(three,1,admin)).status,200);
+assert.deepEqual((await (await req('/v1/tournaments?id=prova-ok-3x3')).json()).tournament,three);
+console.log('OK 3x3: autenticació d’administrador, equips mixtos, esquema, persistència de plantilla i separació de torneigs.');

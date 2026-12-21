@@ -1065,7 +1065,7 @@ function heMatches(rows){
 }
 function heSum(a,k){const v=a.map(x=>x.stats?.[k]).filter(x=>Number.isInteger(x)&&x>=0);return v.length?v.reduce((s,n)=>s+n,0):null}
 function heKeeper(a){const acts=a.filter(x=>x.position==='goalkeeper'),m=acts.filter(x=>['home','away'].includes(x.side)&&Number.isInteger(x.homeScore)&&Number.isInteger(x.awayScore)),gc=m.reduce((s,x)=>s+(x.side==='home'?x.awayScore:x.homeScore),0),gf=m.reduce((s,x)=>s+(x.side==='home'?x.homeScore:x.awayScore),0);return {acts:acts.length,n:m.length,gc:m.length?gc:null,gf:m.length?gf:null,avg:m.length?gc/m.length:null}}
-function appendPlayerUpcoming(host,members,federation){
+function appendPlayerUpcoming(host,members,federation,playerId){
  const details=el('details','zok-jp-upcoming'),summary=el('summary','zok-jp-btn','↑ Pròxims partits'),list=el('div','');details.style.cssText='margin:10px 0';summary.style.cssText='cursor:pointer;display:block;text-align:center;width:100%;box-sizing:border-box;padding:12px;font-weight:800';details.append(summary,list);host.append(details);
  const note=el('p','zok-jp-note','Partits programats dels equips seleccionats. La convocatòria del jugador no està confirmada.');
  const status=el('p','zok-jp-note'),cards=el('div','zok-jp-upcoming-cards');
@@ -1079,7 +1079,7 @@ function appendPlayerUpcoming(host,members,federation){
   status.hidden=!status.textContent;
   cards.replaceChildren(...rows);
  }
- window.ZonaOKFriendlies?.playerMatches(host,members,federation,details,rows=>{nonLeague=rows;paintUpcoming()});
+ window.ZonaOKFriendlies?.playerMatches(host,members,federation,details,rows=>{nonLeague=rows;paintUpcoming()},playerId);
  details.addEventListener('toggle',async()=>{if(!details.open||loaded||loading)return;loading=true;error=false;paintUpcoming();
  try{
  const ws=federation==='WS',he=federation==='HE',path=ws?'ws/agenda.json':he?'esp/agenda.json':'zonaok-tots-partits.json';
@@ -1140,7 +1140,7 @@ async function renderHEProfile(context=null){
    fieldSummary(body,fields,[['Grogues',calc('yellowCards')],['Blaves',calc('blueCards')],['Vermelles',calc('redCards')]],keeperTeamSeason('HE',selected,window.ZonaOKFederacions?.heRows()));
   }
  }else if(tab==='Partits'){
-  appendPlayerUpcoming(body,selected,'HE');
+  appendPlayerUpcoming(body,selected,'HE',id);
   for(const a of matches){const c=card(),main=el('div','zok-jp-match-content'),side=el('div','zok-jp-match-side'),valid=Number.isInteger(a.homeScore)&&Number.isInteger(a.awayScore),own=a.side==='home'?a.homeScore:a.awayScore,opp=a.side==='home'?a.awayScore:a.homeScore,kind=valid?(own>opp?'win':own<opp?'loss':'draw'):'unknown';
    main.append(el('strong','',[a.date,a.opponent||(a.side==='home'?a.away:a.home)].filter(Boolean).join(' · ')||'Partit '+a.matchId));
    const statsLine=el('div','zok-jp-match-stats');
@@ -1278,7 +1278,7 @@ async function renderWSProfile(){
    fieldSummary(body,fields,[['Grogues',calc('yellowCards')],['Blaves',calc('blueCards')],['Vermelles',calc('redCards')]],keeperTeamSeason('WS',selected,fixtures));
   }
  }else if(tab==='Partits'){
-  appendPlayerUpcoming(body,selected,'WS');
+  appendPlayerUpcoming(body,selected,'WS',id);
   for(const a of matches){const c=card(),main=el('div','zok-jp-match-content'),side=el('div','zok-jp-match-side'),valid=Number.isInteger(a.homeScore)&&Number.isInteger(a.awayScore),own=a.side==='home'?a.homeScore:a.awayScore,opp=a.side==='home'?a.awayScore:a.homeScore,kind=valid?(own>opp?'win':own<opp?'loss':'draw'):'unknown';
    main.append(el('strong','',[a.date,a.opponent||(a.side==='home'?a.away:a.home)].filter(Boolean).join(' · ')||'Partit '+a.matchId));
    const statsLine=el('div','zok-jp-match-stats');
@@ -1355,7 +1355,7 @@ else if(tab==='Resum'){
  }
 }
 if(tab==='Partits'){
- appendPlayerUpcoming(dataHost,selected,'HC');
+ appendPlayerUpcoming(dataHost,selected,'HC',id);
  if(!match.length)dataHost.append(el('p','zok-jp-note','No hi ha partits disponibles per a aquesta vinculació.'));
  for(const a of match){
   const matchCard=card();const content=el('div','zok-jp-match-content'),side=el('div','zok-jp-match-side');content.append(el('strong','',a.fixture.date+' · '+a.fixture.rival));const outcome=matchOutcome(a),score=el('strong','zok-jp-match-score '+outcome,a.fixture.result||'— : —');score.setAttribute('aria-label',({win:'Victòria',loss:'Derrota',draw:'Empat',unknown:'Resultat no verificat'})[outcome]+': '+(a.fixture.result||'— : —'));side.append(score);
@@ -1423,3 +1423,4 @@ window.addEventListener('zonaok:federacio-canvi',()=>refreshUnified(true));
 window.addEventListener('pageshow',e=>{if(e.persisted){if(embeddedCategory){active?renderProfile():renderEmbeddedScorers();return}refreshUnified();if(active)renderProfile()}});
 if(!embeddedCategory){refreshUnified();document.addEventListener('DOMContentLoaded',()=>{if(!active&&!pendingFavorite)renderList();},{once:true});}
 })();
+

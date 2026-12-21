@@ -420,3 +420,9 @@ button.zok-open-tournament{gap:4px}
 button.zok-open-tournament::after{content:"";display:block;flex:none;width:.36em;height:.36em;
  border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;
  transform:rotate(45deg);margin-right:1px;pointer-events:none}
+
+/* OK 3x3: identitat pròpia sense canviar els torneigs normals. */
+.zok-tournament-card.zok-ok3x3-card {--zok-tournament-accent:#a94819}
+button.zok-open-tournament.zok-ok3x3-badge{background:#ffbc83!important;border-color:#c36628!important;color:#542200!important}
+button.zok-open-tournament.zok-ok3x3-badge:focus-visible{outline-color:#a94819}
+

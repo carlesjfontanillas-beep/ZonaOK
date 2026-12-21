@@ -239,3 +239,12 @@ html.zok-t-embedded .zok-tournaments :is(#manage,#tournament-detail,#setup){marg
  .zok-t-diagram-mode .zok-t-program-top{position:absolute;inset:0 0 auto auto;z-index:2}
  .zok-t-diagram-mode #title{padding-inline-end:39px}
 }
+html.zok-t-3x3{--gold:#ffac59}
+.zok-t-3x3 #new,.zok-t-3x3 form button[type=submit]{background:#ffac59;border-color:#ffac59;color:#182a36}
+.zok-t-3x3 .zok-t-directory-card,.zok-t-3x3 .zok-t-fixture,.zok-t-3x3 .zok-t-final-stage{border-left-color:#f29442}
+.zok-t-3x3 .zok-t-directory-date,.zok-t-3x3 .zok-t-directory-open{color:#ffb875}
+.zok-t-roster{border:1px solid #6c94b57a;border-radius:8px;padding:7px;min-width:0;max-width:100%;margin:5px 0}
+.zok-t-team-chips>.zok-t-roster{width:100%}
+.zok-t-roster>summary{cursor:pointer;overflow-wrap:anywhere}
+.zok-t-roster-list,.zok-t-roster>div{display:flex;flex-wrap:wrap;gap:4px;padding-block:4px}
+.zok-t-roster button{overflow-wrap:anywhere;white-space:normal;text-align:start}

@@ -204,11 +204,14 @@ function tournament(x){
  const day=d=>typeof d==='string'&&/^20\d\d-\d\d-\d\d$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(d+'T12:00Z').toISOString().slice(0,10)===d;
  const goal=n=>Number.isInteger(n)&&n>=0&&n<=99;
  const ident=q=>typeof q==='string'&&tournamentId.test(q);
- if(!object(x,['id','name','location','categories'])||!ident(x.id)||!text(x.name,120)||!text(x.location,160,true)||
+ const is3=x?.kind==='ok3x3';
+ if(!object(x,['id','name','location','categories',...(is3?['kind']:[])])||!ident(x.id)||!text(x.name,120)||!text(x.location,160,true)||
     !Array.isArray(x.categories)||x.categories.length<1||x.categories.length>8)return null;
+ // The FCP example is a static reference, not a mutable/public user tournament.
+ if(is3&&x.id==='copa-ok-3x3-2027')return null;
  let count=0;const cs=new Set();
  for(const c of x.categories){
-   if(!object(c,['id','label','groups','ranks','points','fixtures'])||!ident(c.id)||cs.has(c.id)||!text(c.label,80)||
+   if(!object(c,['id','label','groups','ranks','points','fixtures',...(is3?['rosters']:[])])||!ident(c.id)||cs.has(c.id)||!text(c.label,80)||
       !object(c.groups,['A','B'])||!Array.isArray(c.fixtures)||(count+=c.fixtures.length)>100)return null;
    cs.add(c.id);
    const names=new Set();
@@ -218,6 +221,21 @@ function tournament(x){
      const team=c.groups[g];if(!Array.isArray(team)||team.length>16)return null;
      for(const t of team){if(!text(t,120)||t.startsWith('@')||names.has(normalize(t)))return null;names.add(normalize(t));}
      const rank=c.ranks?.[g];if(rank!==undefined&&(!Array.isArray(rank)||rank.length>team.length||rank.some(t=>!team.includes(t))||new Set(rank).size!==rank.length))return null;
+   }
+   if(is3&&c.rosters!==undefined){
+     const teams=[...c.groups.A,...c.groups.B],used=new Set();
+     if(!object(c.rosters,teams)||Object.keys(c.rosters).length>32)return null;
+     for(const [team,players] of Object.entries(c.rosters)){
+       if(!teams.includes(team)||['__proto__','constructor','prototype'].includes(team)||
+          !Array.isArray(players)||players.length>32)return null;
+       for(const player of players){
+         if(!object(player,['id','name','club','scope'])||typeof player.id!=='string'||
+            !/^[0-9]{1,14}$/.test(player.id)||!text(player.name,120)||!text(player.club,150,true)||
+            !['HC','HE','WS'].includes(player.scope))return null;
+         const k=player.scope+'|'+player.id;
+         if(used.has(k))return null;used.add(k);
+       }
+     }
    }
    const ids=new Map();
    for(const f of c.fixtures){
@@ -264,9 +282,9 @@ async function tournamentRoute(req,env,origin,url){
         const row=await db.prepare('SELECT data,revision FROM public_tournaments WHERE id=?').bind(wanted).first();
         return row?ok({schema:tournamentSchema,tournament:JSON.parse(row.data),revision:row.revision}):err('not_found',404);
       }
-      const {results}=await db.prepare("SELECT id,revision,json_extract(data,'$.name') AS name,json_extract(data,'$.location') AS location FROM public_tournaments ORDER BY updated DESC,id LIMIT 200").all();
-      return ok({schema:tournamentSchema,rows:results});
-    }catch(e){if(!/no such table: public_tournaments\b/i.test(String(e)))throw e;return wanted===null?ok({schema:tournamentSchema,rows:[]}):err('not_found',404)}
+      const {results}=await db.prepare("SELECT id,revision,json_extract(data,'$.name') AS name,json_extract(data,'$.location') AS location,json_extract(data,'$.kind') AS kind FROM public_tournaments ORDER BY updated DESC,id LIMIT 200").all();
+      return ok({schema:tournamentSchema,capabilities:{ok3x3:true},rows:results.map(({kind,...row})=>kind==='ok3x3'?{...row,kind}:row)});
+    }catch(e){if(!/no such table: public_tournaments\b/i.test(String(e)))throw e;return wanted===null?ok({schema:tournamentSchema,capabilities:{ok3x3:true},rows:[]}):err('not_found',404)}
   }
   if(url.search||!origins.has(origin))return err('origin_or_query',403);
   const auth=await authenticate(req,env);if(!auth)return err('permission',401);
@@ -279,12 +297,13 @@ async function tournamentRoute(req,env,origin,url){
     }catch(e){if(!/no such table: public_tournaments\b/i.test(String(e)))throw e;return ok({confirmed:true,ids:[]})}
   }
   if(p.action!=='upsert'||Object.keys(p).length!==3||!Object.hasOwn(p,'revision')||!(p.revision===null||Number.isSafeInteger(p.revision)&&p.revision>=1&&p.revision<1000000000))return err('action',400);
-  const t=tournament(p.tournament);if(!t||t.id==='vi-nadal-horta-2027')return err('invalid_tournament',400);
+  const t=tournament(p.tournament);if(!t||['vi-nadal-horta-2027','copa-ok-3x3-2027'].includes(t.id))return err('invalid_tournament',400);
+  if(t.kind==='ok3x3'&&auth.role!=='admin')return err('permission',403);
   await db.prepare(tournamentDDL).run();
   const data=JSON.stringify(t),now=new Date().toISOString();
   const current=p.revision===null?
    await db.prepare('INSERT INTO public_tournaments(id,owner,revision,data,updated) VALUES(?,?,1,?,?) ON CONFLICT(id) DO NOTHING RETURNING revision').bind(t.id,auth.owner,data,now).first():
-   await db.prepare('UPDATE public_tournaments SET revision=revision+1,data=?,updated=? WHERE id=? AND revision=? AND (?=1 OR owner=?) RETURNING revision').bind(data,now,t.id,p.revision,+(auth.role==='admin'),auth.owner).first();
+   await db.prepare("UPDATE public_tournaments SET revision=revision+1,data=?,updated=? WHERE id=? AND revision=? AND (?=1 OR owner=?) AND COALESCE(json_extract(data,'$.kind'),'')=? RETURNING revision").bind(data,now,t.id,p.revision,+(auth.role==='admin'),auth.owner,t.kind||'').first();
   return current?ok({confirmed:true,action:'upsert',id:t.id,revision:current.revision}):err('conflict_or_permission',409);
  }catch{return err('storage_unavailable',503)}
 }

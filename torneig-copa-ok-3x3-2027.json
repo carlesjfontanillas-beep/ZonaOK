@@ -1,0 +1,703 @@
+{
+  "id": "copa-ok-3x3-2027",
+  "name": "Copa OK 3x3 2027",
+  "kind": "ok3x3",
+  "isExample": true,
+  "location": "Navarcles",
+  "dateLabel": "6 i 7 de febrer de 2027",
+  "season": "2026/2027",
+  "edition": 2,
+  "startDate": "2027-02-06",
+  "endDate": "2027-02-07",
+  "withdrawalDeadline": "2027-01-16",
+  "organizer": "Federació Catalana de Patinatge",
+  "sourceUrl": "https://www.fcpatinatge.cat/disciplines/hoquei-patins/catalunya/ok-3x3/",
+  "officialNotes": "Mostra de ZonaOK basada en la documentació de la FCP; no és el calendari oficial. Equips, hores, fases concretes, creuaments i resultats: per determinar.",
+  "rules": "Mitja pista i canvis il·limitats. Prebenjamí: tres jugadors de pista i un porter; altres categories: dos i un porter. A la Copa oficial poden jugar els inscrits del mateix equip que han participat a la primera volta, sense incorporar jugadors nous. Uns cinc partits i uns 60 minuts totals per equip; durada individual per confirmar. 3 punts per victòria, 1 per empat i 0 per derrota, sense bonus. Desempats: normativa FCP. Accés: primer del grup a primera fase o al tancament de primera volta si la fase no ha acabat. En cas de renúncia, passa al següent; si renuncia també, plaça vacant. Inscripció automàtica amb confirmació del club; només es repercuteix l’arbitratge.",
+  "scheduleStatus": "Per determinar",
+  "pairingsStatus": "Per determinar",
+  "rosterLimit": null,
+  "matchDurationMinutes": null,
+  "plannedTotalMinutesPerTeamApprox": 60,
+  "plannedMatchesPerTeamApprox": 5,
+  "points": {
+    "win": 3,
+    "draw": 1,
+    "loss": 0,
+    "bonus": false
+  },
+  "categories": [
+    {
+      "id": "alevi-or",
+      "label": "Aleví Or",
+      "date": "2027-02-06",
+      "category": "Aleví",
+      "level": "Or",
+      "groups": {
+        "A": [],
+        "B": []
+      },
+      "fixtures": [],
+      "qualifierSlots": [
+        {
+          "territory": "Catalunya",
+          "group": "G1",
+          "position": 1,
+          "label": "Catalunya · 1r del grup G1",
+          "team": null,
+          "status": "Per determinar"
+        },
+        {
+          "territory": "Catalunya",
+          "group": "G2",
+          "position": 1,
+          "label": "Catalunya · 1r del grup G2",
+          "team": null,
+          "status": "Per determinar"
+        },
+        {
+          "territory": "Catalunya",
+          "group": "G3",
+          "position": 1,
+          "label": "Catalunya · 1r del grup G3",
+          "team": null,
+          "status": "Per determinar"
+        },
+        {
+          "territory": "Catalunya",
+          "group": "G4",
+          "position": 1,
+          "label": "Catalunya · 1r del grup G4",
+          "team": null,
+          "status": "Per determinar"
+        },
+        {
+          "territory": "Catalunya",
+          "group": "G5",
+          "position": 1,
+          "label": "Catalunya · 1r del grup G5",
+          "team": null,
+          "status": "Per determinar"
+        },
+        {
+          "territory": "Catalunya",
+          "group": "G6",
+          "position": 1,
+          "label": "Catalunya · 1r del grup G6",
+          "team": null,
+          "status": "Per determinar"
+        },
+        {
+          "territory": "Catalunya",
+          "group": "G7",
+          "position": 1,
+          "label": "Catalunya · 1r del grup G7",
+          "team": null,
+          "status": "Per determinar"
+        },
+        {
+          "territory": "Catalunya",
+          "group": "G8",
+          "position": 1,
+          "label": "Catalunya · 1r del grup G8",
+          "team": null,
+          "status": "Per determinar"
+        },
+        {
+          "territory": "Catalunya",
+          "group": "G9",
+          "position": 1,
+          "label": "Catalunya · 1r del grup G9",
+          "team": null,
+          "status": "Per determinar"
+        },
+        {
+          "territory": "Catalunya",
+          "group": "G10",
+          "position": 1,
+          "label": "Catalunya · 1r del grup G10",
+          "team": null,
+          "status": "Per determinar"
+        }
+      ],
+      "onCourt": {
+        "skaters": 2,
+        "keepers": 1
+      },
+      "scheduleStatus": "Per determinar"
+    },
+    {
+      "id": "alevi-plata",
+      "label": "Aleví Plata",
+      "date": "2027-02-06",
+      "category": "Aleví",
+      "level": "Plata",
+      "groups": {
+        "A": [],
+        "B": []
+      },
+      "fixtures": [],
+      "qualifierSlots": [
+        {
+          "territory": "Catalunya",
+          "group": "G1",
+          "position": 1,
+          "label": "Catalunya · 1r del grup G1",
+          "team": null,
+          "status": "Per determinar"
+        },
+        {
+          "territory": "Catalunya",
+          "group": "G2",
+          "position": 1,
+          "label": "Catalunya · 1r del grup G2",
+          "team": null,
+          "status": "Per determinar"
+        },
+        {
+          "territory": "Catalunya",
+          "group": "G3",
+          "position": 1,
+          "label": "Catalunya · 1r del grup G3",
+          "team": null,
+          "status": "Per determinar"
+        },
+        {
+          "territory": "Catalunya",
+          "group": "G4",
+          "position": 1,
+          "label": "Catalunya · 1r del grup G4",
+          "team": null,
+          "status": "Per determinar"
+        },
+        {
+          "territory": "Catalunya",
+          "group": "G5",
+          "position": 1,
+          "label": "Catalunya · 1r del grup G5",
+          "team": null,
+          "status": "Per determinar"
+        },
+        {
+          "territory": "Catalunya",
+          "group": "G6",
+          "position": 1,
+          "label": "Catalunya · 1r del grup G6",
+          "team": null,
+          "status": "Per determinar"
+        },
+        {
+          "territory": "Catalunya",
+          "group": "G7",
+          "position": 1,
+          "label": "Catalunya · 1r del grup G7",
+          "team": null,
+          "status": "Per determinar"
+        },
+        {
+          "territory": "Catalunya",
+          "group": "G8",
+          "position": 1,
+          "label": "Catalunya · 1r del grup G8",
+          "team": null,
+          "status": "Per determinar"
+        }
+      ],
+      "onCourt": {
+        "skaters": 2,
+        "keepers": 1
+      },
+      "scheduleStatus": "Per determinar"
+    },
+    {
+      "id": "prebenjami-or",
+      "label": "Prebenjamí Or",
+      "date": "2027-02-06",
+      "category": "Prebenjamí",
+      "level": "Or",
+      "groups": {
+        "A": [],
+        "B": []
+      },
+      "fixtures": [],
+      "qualifierSlots": [
+        {
+          "territory": "Barcelona",
+          "group": "G1",
+          "position": 1,
+          "label": "Barcelona · 1r del grup G1",
+          "team": null,
+          "status": "Per determinar"
+        },
+        {
+          "territory": "Barcelona",
+          "group": "G2",
+          "position": 1,
+          "label": "Barcelona · 1r del grup G2",
+          "team": null,
+          "status": "Per determinar"
+        },
+        {
+          "territory": "Barcelona",
+          "group": "G3",
+          "position": 1,
+          "label": "Barcelona · 1r del grup G3",
+          "team": null,
+          "status": "Per determinar"
+        },
+        {
+          "territory": "Girona",
+          "group": null,
+          "position": 1,
+          "label": "Girona · 1r classificat",
+          "team": null,
+          "status": "Per determinar"
+        },
+        {
+          "territory": "Tarragona",
+          "group": null,
+          "position": 1,
+          "label": "Tarragona · 1r classificat",
+          "team": null,
+          "status": "Per determinar"
+        },
+        {
+          "territory": "Lleida",
+          "group": null,
+          "position": 1,
+          "label": "Lleida · 1r classificat",
+          "team": null,
+          "status": "Per determinar"
+        }
+      ],
+      "onCourt": {
+        "skaters": 3,
+        "keepers": 1
+      },
+      "scheduleStatus": "Per determinar"
+    },
+    {
+      "id": "prebenjami-plata",
+      "label": "Prebenjamí Plata",
+      "date": "2027-02-06",
+      "category": "Prebenjamí",
+      "level": "Plata",
+      "groups": {
+        "A": [],
+        "B": []
+      },
+      "fixtures": [],
+      "qualifierSlots": [
+        {
+          "territory": "Barcelona",
+          "group": "G1",
+          "position": 1,
+          "label": "Barcelona · 1r del grup G1",
+          "team": null,
+          "status": "Per determinar"
+        },
+        {
+          "territory": "Barcelona",
+          "group": "G2",
+          "position": 1,
+          "label": "Barcelona · 1r del grup G2",
+          "team": null,
+          "status": "Per determinar"
+        },
+        {
+          "territory": "Barcelona",
+          "group": "G3",
+          "position": 1,
+          "label": "Barcelona · 1r del grup G3",
+          "team": null,
+          "status": "Per determinar"
+        },
+        {
+          "territory": "Barcelona",
+          "group": "G4",
+          "position": 1,
+          "label": "Barcelona · 1r del grup G4",
+          "team": null,
+          "status": "Per determinar"
+        },
+        {
+          "territory": "Girona",
+          "group": null,
+          "position": 1,
+          "label": "Girona · 1r classificat",
+          "team": null,
+          "status": "Per determinar"
+        },
+        {
+          "territory": "Tarragona",
+          "group": null,
+          "position": 1,
+          "label": "Tarragona · 1r classificat",
+          "team": null,
+          "status": "Per determinar"
+        },
+        {
+          "territory": "Lleida",
+          "group": null,
+          "position": 1,
+          "label": "Lleida · 1r classificat",
+          "team": null,
+          "status": "Per determinar"
+        }
+      ],
+      "onCourt": {
+        "skaters": 3,
+        "keepers": 1
+      },
+      "scheduleStatus": "Per determinar"
+    },
+    {
+      "id": "infantil-or",
+      "label": "Infantil Or",
+      "date": "2027-02-07",
+      "category": "Infantil",
+      "level": "Or",
+      "groups": {
+        "A": [],
+        "B": []
+      },
+      "fixtures": [],
+      "qualifierSlots": [
+        {
+          "territory": "Catalunya",
+          "group": "G1",
+          "position": 1,
+          "label": "Catalunya · 1r del grup G1",
+          "team": null,
+          "status": "Per determinar"
+        },
+        {
+          "territory": "Catalunya",
+          "group": "G2",
+          "position": 1,
+          "label": "Catalunya · 1r del grup G2",
+          "team": null,
+          "status": "Per determinar"
+        },
+        {
+          "territory": "Catalunya",
+          "group": "G3",
+          "position": 1,
+          "label": "Catalunya · 1r del grup G3",
+          "team": null,
+          "status": "Per determinar"
+        },
+        {
+          "territory": "Catalunya",
+          "group": "G4",
+          "position": 1,
+          "label": "Catalunya · 1r del grup G4",
+          "team": null,
+          "status": "Per determinar"
+        },
+        {
+          "territory": "Catalunya",
+          "group": "G5",
+          "position": 1,
+          "label": "Catalunya · 1r del grup G5",
+          "team": null,
+          "status": "Per determinar"
+        },
+        {
+          "territory": "Catalunya",
+          "group": "G6",
+          "position": 1,
+          "label": "Catalunya · 1r del grup G6",
+          "team": null,
+          "status": "Per determinar"
+        },
+        {
+          "territory": "Catalunya",
+          "group": "G7",
+          "position": 1,
+          "label": "Catalunya · 1r del grup G7",
+          "team": null,
+          "status": "Per determinar"
+        },
+        {
+          "territory": "Catalunya",
+          "group": "G8",
+          "position": 1,
+          "label": "Catalunya · 1r del grup G8",
+          "team": null,
+          "status": "Per determinar"
+        },
+        {
+          "territory": "Catalunya",
+          "group": "G9",
+          "position": 1,
+          "label": "Catalunya · 1r del grup G9",
+          "team": null,
+          "status": "Per determinar"
+        },
+        {
+          "territory": "Catalunya",
+          "group": "G10",
+          "position": 1,
+          "label": "Catalunya · 1r del grup G10",
+          "team": null,
+          "status": "Per determinar"
+        }
+      ],
+      "onCourt": {
+        "skaters": 2,
+        "keepers": 1
+      },
+      "scheduleStatus": "Per determinar"
+    },
+    {
+      "id": "infantil-plata",
+      "label": "Infantil Plata",
+      "date": "2027-02-07",
+      "category": "Infantil",
+      "level": "Plata",
+      "groups": {
+        "A": [],
+        "B": []
+      },
+      "fixtures": [],
+      "qualifierSlots": [
+        {
+          "territory": "Catalunya",
+          "group": "G1",
+          "position": 1,
+          "label": "Catalunya · 1r del grup G1",
+          "team": null,
+          "status": "Per determinar"
+        },
+        {
+          "territory": "Catalunya",
+          "group": "G2",
+          "position": 1,
+          "label": "Catalunya · 1r del grup G2",
+          "team": null,
+          "status": "Per determinar"
+        },
+        {
+          "territory": "Catalunya",
+          "group": "G3",
+          "position": 1,
+          "label": "Catalunya · 1r del grup G3",
+          "team": null,
+          "status": "Per determinar"
+        },
+        {
+          "territory": "Catalunya",
+          "group": "G4",
+          "position": 1,
+          "label": "Catalunya · 1r del grup G4",
+          "team": null,
+          "status": "Per determinar"
+        },
+        {
+          "territory": "Catalunya",
+          "group": "G5",
+          "position": 1,
+          "label": "Catalunya · 1r del grup G5",
+          "team": null,
+          "status": "Per determinar"
+        },
+        {
+          "territory": "Catalunya",
+          "group": "G6",
+          "position": 1,
+          "label": "Catalunya · 1r del grup G6",
+          "team": null,
+          "status": "Per determinar"
+        },
+        {
+          "territory": "Catalunya",
+          "group": "G7",
+          "position": 1,
+          "label": "Catalunya · 1r del grup G7",
+          "team": null,
+          "status": "Per determinar"
+        }
+      ],
+      "onCourt": {
+        "skaters": 2,
+        "keepers": 1
+      },
+      "scheduleStatus": "Per determinar"
+    },
+    {
+      "id": "benjami-or",
+      "label": "Benjamí Or",
+      "date": "2027-02-07",
+      "category": "Benjamí",
+      "level": "Or",
+      "groups": {
+        "A": [],
+        "B": []
+      },
+      "fixtures": [],
+      "qualifierSlots": [
+        {
+          "territory": "Barcelona",
+          "group": "G1",
+          "position": 1,
+          "label": "Barcelona · 1r del grup G1",
+          "team": null,
+          "status": "Per determinar"
+        },
+        {
+          "territory": "Barcelona",
+          "group": "G2",
+          "position": 1,
+          "label": "Barcelona · 1r del grup G2",
+          "team": null,
+          "status": "Per determinar"
+        },
+        {
+          "territory": "Barcelona",
+          "group": "G3",
+          "position": 1,
+          "label": "Barcelona · 1r del grup G3",
+          "team": null,
+          "status": "Per determinar"
+        },
+        {
+          "territory": "Barcelona",
+          "group": "G4",
+          "position": 1,
+          "label": "Barcelona · 1r del grup G4",
+          "team": null,
+          "status": "Per determinar"
+        },
+        {
+          "territory": "Barcelona",
+          "group": "G5",
+          "position": 1,
+          "label": "Barcelona · 1r del grup G5",
+          "team": null,
+          "status": "Per determinar"
+        },
+        {
+          "territory": "Barcelona",
+          "group": "G6",
+          "position": 1,
+          "label": "Barcelona · 1r del grup G6",
+          "team": null,
+          "status": "Per determinar"
+        },
+        {
+          "territory": "Girona",
+          "group": null,
+          "position": 1,
+          "label": "Girona · 1r classificat",
+          "team": null,
+          "status": "Per determinar"
+        },
+        {
+          "territory": "Tarragona",
+          "group": null,
+          "position": 1,
+          "label": "Tarragona · 1r classificat",
+          "team": null,
+          "status": "Per determinar"
+        },
+        {
+          "territory": "Lleida",
+          "group": null,
+          "position": 1,
+          "label": "Lleida · 1r classificat",
+          "team": null,
+          "status": "Per determinar"
+        }
+      ],
+      "onCourt": {
+        "skaters": 2,
+        "keepers": 1
+      },
+      "scheduleStatus": "Per determinar"
+    },
+    {
+      "id": "benjami-plata",
+      "label": "Benjamí Plata",
+      "date": "2027-02-07",
+      "category": "Benjamí",
+      "level": "Plata",
+      "groups": {
+        "A": [],
+        "B": []
+      },
+      "fixtures": [],
+      "qualifierSlots": [
+        {
+          "territory": "Barcelona",
+          "group": "G1",
+          "position": 1,
+          "label": "Barcelona · 1r del grup G1",
+          "team": null,
+          "status": "Per determinar"
+        },
+        {
+          "territory": "Barcelona",
+          "group": "G2",
+          "position": 1,
+          "label": "Barcelona · 1r del grup G2",
+          "team": null,
+          "status": "Per determinar"
+        },
+        {
+          "territory": "Barcelona",
+          "group": "G3",
+          "position": 1,
+          "label": "Barcelona · 1r del grup G3",
+          "team": null,
+          "status": "Per determinar"
+        },
+        {
+          "territory": "Barcelona",
+          "group": "G4",
+          "position": 1,
+          "label": "Barcelona · 1r del grup G4",
+          "team": null,
+          "status": "Per determinar"
+        },
+        {
+          "territory": "Barcelona",
+          "group": "G5",
+          "position": 1,
+          "label": "Barcelona · 1r del grup G5",
+          "team": null,
+          "status": "Per determinar"
+        },
+        {
+          "territory": "Girona",
+          "group": "A",
+          "position": 1,
+          "label": "Girona · 1r del grup A",
+          "team": null,
+          "status": "Per determinar"
+        },
+        {
+          "territory": "Girona",
+          "group": "B",
+          "position": 1,
+          "label": "Girona · 1r del grup B",
+          "team": null,
+          "status": "Per determinar"
+        },
+        {
+          "territory": "Girona",
+          "group": "C",
+          "position": 1,
+          "label": "Girona · 1r del grup C",
+          "team": null,
+          "status": "Per determinar"
+        }
+      ],
+      "onCourt": {
+        "skaters": 2,
+        "keepers": 1
+      },
+      "scheduleStatus": "Per determinar"
+    }
+  ]
+}
