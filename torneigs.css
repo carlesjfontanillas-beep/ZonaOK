@@ -248,3 +248,5 @@ html.zok-t-3x3{--gold:#ffac59}
 .zok-t-roster>summary{cursor:pointer;overflow-wrap:anywhere}
 .zok-t-roster-list,.zok-t-roster>div{display:flex;flex-wrap:wrap;gap:4px;padding-block:4px}
 .zok-t-roster button{overflow-wrap:anywhere;white-space:normal;text-align:start}
+
+.zok-t-3x3 .zok-t-roster button>.zok-t-roster-player{font-weight:400}

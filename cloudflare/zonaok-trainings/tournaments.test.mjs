@@ -56,9 +56,20 @@ for(const mutate of [
  t=>t.categories[0].rosters['Equip Blau'][0].name='<b>Nom</b>',
  t=>t.categories[0].rosters['Equip Blau'][0].id='XXX',
  t=>t.categories[0].rosters['Equip Blau'][0].email='private@example.com',
- t=>t.id='copa-ok-3x3-2027',
+ t=>t.categories[0].rosters['Equip Blau'][0].scope='ANY',
 ]){const bad=structuredClone(three);mutate(bad);assert.equal((await pub(bad,1,admin)).status,400)}
 three.categories[0].rosters['Equip Verd']=[{id:'10222',name:'Participant C',club:'Club C',scope:'HC'}];
 assert.equal((await pub(three,1,admin)).status,200);
 assert.deepEqual((await (await req('/v1/tournaments?id=prova-ok-3x3')).json()).tournament,three);
 console.log('OK 3x3: autenticació d’administrador, equips mixtos, esquema, persistència de plantilla i separació de torneigs.');
+
+const seeded=structuredClone(three);seeded.id='copa-ok-3x3-2027';seeded.categories[0].fixtures=[];
+assert.equal((await pub(seeded,null,alice)).status,403);
+assert.equal((await pub({...data,id:seeded.id},null,admin)).status,400);
+assert.equal((await pub(seeded,null,admin)).status,200);
+assert.deepEqual((await (await req('/v1/tournaments?id='+seeded.id)).json()).tournament,seeded);
+assert.equal((await (await req('/v1/tournaments','POST',{action:'mine'},admin)).json()).capabilities.ok3x3,true);
+assert.equal((await (await req('/v1/tournaments','POST',{action:'mine'},alice)).json()).capabilities.ok3x3,false);
+seeded.name='Copa editada';assert.equal((await pub(seeded,1,admin)).status,200);
+assert.equal((await (await req('/v1/tournaments?id='+seeded.id)).json()).revision,2);
+console.log('Registre de la mateixa Copa, autorització i actualització sense partits.');

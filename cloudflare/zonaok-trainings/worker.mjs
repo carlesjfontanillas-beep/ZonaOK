@@ -207,8 +207,6 @@ function tournament(x){
  const is3=x?.kind==='ok3x3';
  if(!object(x,['id','name','location','categories',...(is3?['kind']:[])])||!ident(x.id)||!text(x.name,120)||!text(x.location,160,true)||
     !Array.isArray(x.categories)||x.categories.length<1||x.categories.length>8)return null;
- // The FCP example is a static reference, not a mutable/public user tournament.
- if(is3&&x.id==='copa-ok-3x3-2027')return null;
  let count=0;const cs=new Set();
  for(const c of x.categories){
    if(!object(c,['id','label','groups','ranks','points','fixtures',...(is3?['rosters']:[])])||!ident(c.id)||cs.has(c.id)||!text(c.label,80)||
@@ -265,7 +263,7 @@ function tournament(x){
    };
    if([...ids.keys()].some(id=>!visit(id)))return null;
  }
- return count?x:null;
+ return count||is3?x:null;
 }
 async function tournamentRoute(req,env,origin,url){
  const err=(error,status)=>reply({error},status,origin),ok=d=>reply(d,200,origin);
@@ -293,11 +291,11 @@ async function tournamentRoute(req,env,origin,url){
   if(p.action==='mine'&&Object.keys(p).length===1){
     try{
      const {results}=await db.prepare('SELECT id FROM public_tournaments WHERE ?=1 OR owner=? ORDER BY updated DESC LIMIT 200').bind(+(auth.role==='admin'),auth.owner).all();
-     return ok({confirmed:true,ids:results.map(r=>r.id)});
-    }catch(e){if(!/no such table: public_tournaments\b/i.test(String(e)))throw e;return ok({confirmed:true,ids:[]})}
+     return ok({confirmed:true,ids:results.map(r=>r.id),capabilities:{ok3x3:auth.role==='admin'}});
+    }catch(e){if(!/no such table: public_tournaments\b/i.test(String(e)))throw e;return ok({confirmed:true,ids:[],capabilities:{ok3x3:auth.role==='admin'}})}
   }
   if(p.action!=='upsert'||Object.keys(p).length!==3||!Object.hasOwn(p,'revision')||!(p.revision===null||Number.isSafeInteger(p.revision)&&p.revision>=1&&p.revision<1000000000))return err('action',400);
-  const t=tournament(p.tournament);if(!t||['vi-nadal-horta-2027','copa-ok-3x3-2027'].includes(t.id))return err('invalid_tournament',400);
+  const t=tournament(p.tournament);if(!t||(t.id==='vi-nadal-horta-2027'||t.id==='copa-ok-3x3-2027'&&t.kind!=='ok3x3'))return err('invalid_tournament',400);
   if(t.kind==='ok3x3'&&auth.role!=='admin')return err('permission',403);
   await db.prepare(tournamentDDL).run();
   const data=JSON.stringify(t),now=new Date().toISOString();

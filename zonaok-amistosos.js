@@ -28,7 +28,8 @@ const ENTRY_COLORS={default:'Per defecte',blue:'Blau cel',green:'Verd',purple:'L
 const FRIENDLY_DEFAULT_COLOR='#444444';
 const TOURNAMENT_COLOR='#e5b34d',OK3X3_COLOR='#f39142';
 const TOURNAMENT_HORTA='vi-nadal-horta-2027';
-const TOURNAMENT_PROGRAMS=[['torneig-horta-2027.json?v=20261220-quadres-automatics1',TOURNAMENT_HORTA],['torneig-geieg-la-bola-2026.json?v=20261220-quadres-automatics1','geieg-la-bola-2026'],['torneig-reus-deportiu-2026.json?v=20261220-quadres-automatics1','reus-deportiu-2026'],['torneig-copa-ok-3x3-2027.json?v=20261221-ok3x3-1','copa-ok-3x3-2027']];
+const OK3X3_PROGRAM_ID='copa-ok-3x3-2027';
+const TOURNAMENT_PROGRAMS=[['torneig-horta-2027.json?v=20261220-quadres-automatics1',TOURNAMENT_HORTA],['torneig-geieg-la-bola-2026.json?v=20261220-quadres-automatics1','geieg-la-bola-2026'],['torneig-reus-deportiu-2026.json?v=20261220-quadres-automatics1','reus-deportiu-2026'],['torneig-copa-ok-3x3-2027.json?v=20261221-ok3x3-1',OK3X3_PROGRAM_ID]];
 const isOK3X3=r=>r?.tournament?.kind==='ok3x3';
 const entryType=r=>isOK3X3(r)?'3x3':r.tournament?'Torneig':'Amistós';
 function rosterPlayerKey(value,scope){
@@ -127,6 +128,17 @@ function tournamentTeamRef(links,id,category,raw){
 function tournamentDisplayName(name,ref,division){
  if(!ref)return name;
  return /^barca$/.test(norm(ref.name))?'Barça'+(division?' '+division:''):ref.name;
+}
+// A verified publication replaces the official static starter under the
+// same id. Static fetch completion order cannot overwrite public edits.
+function createOK3X3Overlay(programs){
+ let fallback=null,active=false;
+ const valid=p=>p?.id===OK3X3_PROGRAM_ID&&p.kind==='ok3x3'&&Array.isArray(p.categories)&&p.categories.every(c=>c&&Array.isArray(c.fixtures));
+ return {
+   fallback(p){if(!valid(p))return false;fallback=p;if(!active)programs.set(OK3X3_PROGRAM_ID,p);return true;},
+   publication(p){if(!valid(p))return false;active=true;programs.set(OK3X3_PROGRAM_ID,p);return true;},
+   missingFromRegistry(){if(!active)return;active=false;if(fallback)programs.set(OK3X3_PROGRAM_ID,fallback);else programs.delete(OK3X3_PROGRAM_ID);}
+ };
 }
 function tournamentProjection(programs,published=[],local=[],hortaResults=null,removed=new Set(),teamLinks=null) {
  const byId=new Map(published.filter(r=>!removed.has(r.id)).map(r=>[r.id,r]));
@@ -666,7 +678,7 @@ async function syncPrivateSnapshot(client,spec,record,secret,api){
  return {snapshot,error};
 }
 
-if(typeof module!=='undefined'&&module.exports){module.exports={readTrainingNote,writeTrainingNote,privateDeviceRecord,privateLocalSnapshot,privateEditedSnapshot,samePrivateSnapshot,syncPrivateSnapshot,privateBackupKeys,encryptPrivateBackup,decryptPrivateBackup,privateBackupSync,tournamentProjection,tournamentMatchId,tournamentFollowed,tournamentTeamRef,tournamentDisplayName,tournamentScoreSnapshot,tournamentPublicScoreRow,confirmTournamentPublicScore,entryColor,cardTones,trainingTypeChoices,friendlyCalendar,entryDetails,cleanRow,decode,encode,mergeRows,inPeriod,catalogFrom,categoryFamily,teamKey,scoresOnDevice,publicationMatch,isDay,localNow,cleanTraining,decodeTraining,encodeTraining,trainingKey,withoutDuplicates,TRAIN_TYPES,trainingCalendar,savePublicTraining,savePublicFriendly,publisherKeyFromInput,cleanSharedMatchDetail};return;}
+if(typeof module!=='undefined'&&module.exports){module.exports={createOK3X3Overlay,readTrainingNote,writeTrainingNote,privateDeviceRecord,privateLocalSnapshot,privateEditedSnapshot,samePrivateSnapshot,syncPrivateSnapshot,privateBackupKeys,encryptPrivateBackup,decryptPrivateBackup,privateBackupSync,tournamentProjection,tournamentMatchId,tournamentFollowed,tournamentTeamRef,tournamentDisplayName,tournamentScoreSnapshot,tournamentPublicScoreRow,confirmTournamentPublicScore,entryColor,cardTones,trainingTypeChoices,friendlyCalendar,entryDetails,cleanRow,decode,encode,mergeRows,inPeriod,catalogFrom,categoryFamily,teamKey,scoresOnDevice,publicationMatch,isDay,localNow,cleanTraining,decodeTraining,encodeTraining,trainingKey,withoutDuplicates,TRAIN_TYPES,trainingCalendar,savePublicTraining,savePublicFriendly,publisherKeyFromInput,cleanSharedMatchDetail};return;}
 const document=root.document;
 root.ZonaOKProjectPublishedTournament=(program,records,official,removed=[])=>{
  const valid=[];
@@ -696,7 +708,7 @@ let week,resultsView,homeHost,homeStatus,dialog,openingId=0,catalog,catalogLoad,
 let trainingRevision=0, uploadedTrainings=[], legacyTrainings=[];
 let friendlyRevision=0, uploadedFriendlies=[], legacyFriendlies=[], publicFriendlyDetail=false;
 const PUBLIC='zonaok-amistosos-publics.json';
-const tournamentPrograms=new Map();
+const tournamentPrograms=new Map(),ok3x3Overlay=createOK3X3Overlay(tournamentPrograms);
 let hortaResults=null;
 let tournamentTeamLinks=null;
 const publicWithTournaments=(local=[])=>tournamentProjection([...tournamentPrograms.values()],publicRows,local,hortaResults,removedFriendly,tournamentTeamLinks);
@@ -1204,16 +1216,22 @@ async function refreshPublic(){
  }
  const revision=trainingRevision,fRevision=friendlyRevision;
  const reads=[
-   ...TOURNAMENT_PROGRAMS.map(([url,id])=>getJSON(url).then(p=>{if(p?.id===id&&Array.isArray(p.categories))tournamentPrograms.set(id,p);})),
+   ...TOURNAMENT_PROGRAMS.map(([url,id])=>getJSON(url).then(p=>{
+     if(id===OK3X3_PROGRAM_ID){ok3x3Overlay.fallback(p);return;}
+     if(p?.id===id&&Array.isArray(p.categories))tournamentPrograms.set(id,p);
+   })),
    getJSON('zonaok-torneig-equips.json?v=20261220-esquema1').then(p=>{if(p?.schema==='zonaok-torneig-equips-v1')tournamentTeamLinks=p;}),
    getJSON('torneig-horta-2027-resultats.json').then(p=>{if(p?.schema==='zonaok-torneig-resultats-v1')hortaResults=p;}),
    getJSON(tournamentRegistry).then(async index=>{
      if(index?.schema!=='zonaok-torneigs-v1'||!Array.isArray(index.rows))return;
-     const ids=[...new Set(index.rows.map(t=>t.id))].filter(id=>typeof id==='string'&&/^[a-z0-9][a-z0-9-]{0,59}$/.test(id)&&!TOURNAMENT_PROGRAMS.some(x=>x[1]===id));
+     const ids=[...new Set(index.rows.map(t=>t?.id))].filter(id=>typeof id==='string'&&/^[a-z0-9][a-z0-9-]{0,59}$/.test(id)&&(id===OK3X3_PROGRAM_ID||!TOURNAMENT_PROGRAMS.some(x=>x[1]===id)));
+     if(!ids.includes(OK3X3_PROGRAM_ID))ok3x3Overlay.missingFromRegistry();
      for(const id of tournamentPrograms.keys())if(!ids.includes(id)&&!TOURNAMENT_PROGRAMS.some(x=>x[1]===id))tournamentPrograms.delete(id);
      for(let i=0;i<ids.length;i+=6)await Promise.allSettled(ids.slice(i,i+6).map(async id=>{
        const p=await getJSON(tournamentRegistry+'?id='+encodeURIComponent(id));
-       if(p?.schema==='zonaok-torneigs-v1'&&p.tournament?.id===id)tournamentPrograms.set(id,p.tournament);
+       if(p?.schema!=='zonaok-torneigs-v1'||p.tournament?.id!==id)return;
+       if(id===OK3X3_PROGRAM_ID)ok3x3Overlay.publication(p.tournament);
+       else tournamentPrograms.set(id,p.tournament);
      }));
    }),
    fetchPacket(PUBLIC,decode).then(p=>{legacyFriendlies=p.rows;}),
@@ -2370,7 +2388,7 @@ function openTournamentPanel(create=false,restore=null,target=null,kind=target?.
  back.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H4m7-7-7 7 7 7"/></svg>';
  back.autofocus=true;header.append(label,back);
  const frame=make('iframe');frame.title=title+' de ZonaOK';
- const directory=new URL('torneigs.html?v=20261220-quadre-vertical1&app=1',document.baseURI);
+ const directory=new URL('torneigs.html?v=20261221-ok3x3-edit1&app=1',document.baseURI);
  if(kind==='ok3x3')directory.searchParams.set('mode','ok3x3');
  mountTournamentMatchEditor(shell,frame,directory);
  const initial=new URL(directory.href);
@@ -2472,6 +2490,7 @@ root.addEventListener('zonaok:federacio-canvi',paint);
 root.addEventListener('hashchange',maybeDraft);
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
 })(typeof window==='undefined'?null:window);
+
 
 
 
