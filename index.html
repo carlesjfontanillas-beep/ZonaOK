@@ -284,6 +284,10 @@ body.zok-ui-detail[data-zok-ui-tab="barca"] .mast,
 body.zok-ui-detail[data-zok-ui-tab="classificacions"] .mast {
   padding: 0 5px 4px;
 }
+/* Keep the real mast in the viewport when a scrolled classification opens an app panel. */
+body.zok-tournament-in-app[data-zok-ui-tab="classificacions"] main.app>.mast{
+  position:fixed!important;inset:0 12px auto!important;margin-inline:auto;max-width:1156px;
+}
 body.zok-ui-detail[data-zok-ui-tab="celoni"] .brand,
 body.zok-ui-detail[data-zok-ui-tab="barca"] .brand,
 body.zok-ui-detail[data-zok-ui-tab="classificacions"] .brand {
@@ -494,11 +498,11 @@ body.zok-ui-home main.app > .keyline > #data-label{display:none}
 <script src="zonaok-acta-links.js?v=20261125-acta1"></script>
 <script src="zonaok-nav-shared.js?v=20261214-agenda-setmanes1"></script>
 <script src="zonaok-standing-scope.js?v=20261126-favorits2"></script>
-<script src="zonaok-ranking.js?v=20261220-pronostic-integrat1"></script>
+<script src="zonaok-ranking.js?v=20261221-classificacio-integrada1"></script>
 <link rel="stylesheet" href="zonaok-push-header.css?v=20261125-push6-page">
 <link rel="stylesheet" href="zonaok-disseny.css?v=20261214-agenda-hc1">
 <link rel="stylesheet" href="zonaok-amistosos.css?v=20261221-targetes-acta1">
-<script defer src="zonaok-disseny.js?v=20261214-botonera-estable1"></script><script defer src="zonaok-equips.js?v=20261222-acta-integrada1"></script><script src="zonaok-federacions.js?v=20261221-he-actes-index2"></script><style>.zok-fed-edge[data-zok-federation="WS"]{border-left-color:#42c9a5!important}.zok-fed-label[data-zok-federation="WS"]{background:#42c9a5!important;color:#10283c!important}#results-list h3.zok-standing-ranking-heading[data-zok-federation="WS"]{background:#42c9a5!important;color:#10283c!important}.zok-fed-switch button[data-federation="ws"][aria-pressed="true"]{background:#42c9a5!important;color:#10283c!important}</style>
+<script defer src="zonaok-disseny.js?v=20261214-botonera-estable1"></script><script defer src="zonaok-equips.js?v=20261221-classificacio-integrada1"></script><script src="zonaok-federacions.js?v=20261221-he-actes-index2"></script><style>.zok-fed-edge[data-zok-federation="WS"]{border-left-color:#42c9a5!important}.zok-fed-label[data-zok-federation="WS"]{background:#42c9a5!important;color:#10283c!important}#results-list h3.zok-standing-ranking-heading[data-zok-federation="WS"]{background:#42c9a5!important;color:#10283c!important}.zok-fed-switch button[data-federation="ws"][aria-pressed="true"]{background:#42c9a5!important;color:#10283c!important}</style>
 <link rel="stylesheet" href="zonaok-acta-fitxa.css?v=20261222-acta-integrada1"><script defer src="zonaok-porters.js?v=20261219-porters-local4"></script><script defer src="zonaok-acta-fitxa.js?v=20261222-acta-integrada1"></script>
 
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -4125,7 +4129,7 @@ function zonaokStandingTeamButton(td,entry,row,display){
   const button=mk('button','zok-standing-team-link',display);button.type='button';
   button.style.cssText='appearance:none;background:none;border:0;padding:0;margin:0;color:inherit;font:inherit;font-weight:inherit;text-align:left;text-decoration:underline;text-underline-offset:2px;white-space:normal;cursor:pointer;width:100%';
   button.setAttribute('aria-label','Veure els partits de '+display+' · '+entry.name);
-  const fallback=()=>zonaokOpenStandingTeamMatches(entry,row,display);
+  const fallback=()=>zonaokOpenStandingTeamMatches(entry,row,display,button);
   if(window.ZonaOKTeamLink)window.ZonaOKTeamLink.bind(button,{home:row.team||display,homeTeamId:row.teamId,
     competition:entry.name,leagueId:entry.leagueId||entry.id,federation:entry.federation||window.ZonaOKFederacions?.federationCode(entry)},'home',display,fallback);
   else button.onclick=fallback;
@@ -4150,7 +4154,7 @@ function zonaokStandingMatchRows(source,entry,selected,display){
   }
   return [...found.values()].sort((a,b)=>(b.iso+' '+b.time).localeCompare(a.iso+' '+a.time));
 }
-async function zonaokOpenStandingTeamMatches(entry,row,display){
+async function zonaokOpenStandingTeamMatches(entry,row,display,sourceButton=document.activeElement){
   if(!document.getElementById('zok-standing-history-style')){
     const style=mk('style');style.id='zok-standing-history-style';
     style.textContent=`
@@ -4251,8 +4255,12 @@ async function zonaokOpenStandingTeamMatches(entry,row,display){
     .zok-standing-history .score.win{color:#087b3e!important}.zok-standing-history .score.loss{color:#c32632!important}.zok-standing-history .score.draw{color:#b28a00!important}
     `;document.head.append(style);
   }
-  const d=mk('dialog','zok-standing-history'),header=mk('header'),title=mk('div','zok-standing-history-title'),actions=mk('div','zok-standing-history-actions'),standings=mk('button','zok-standing-history-standings','🏆'),close=mk('button','','×'),body=mk('div','zok-standing-history-body');
-  title.append(mk('strong','',display),mk('small','',entry.name+' · Temporada '+temporadaActual().nom));close.type='button';close.setAttribute('aria-label','Tancar els partits');close.onclick=()=>d.close();standings.type='button';standings.title='Classificació · '+entry.name;standings.setAttribute('aria-label','Veure la classificació de '+entry.name);standings.onclick=()=>{d.close();if(window.ZonaOKRankingDialog?.open)window.ZonaOKRankingDialog.close();const nav=document.querySelector('.zok-bottom-nav [data-tab="classificacions"]');if(nav)nav.click();else selectSection('classificacions');setStandingScope('all',true);standingDirectGroupId=String(entry.id||'');document.getElementById('standing-category-filter').value=entry.name;renderSection('classificacions');};actions.append(standings,close);header.append(title,actions);d.append(header,body);d.setAttribute('aria-label','Partits de '+display);body.append(mk('p','zok-standing-history-summary','Carregant partits…'));document.body.append(d);d.addEventListener('close',()=>d.remove(),{once:true});d.showModal();
+  const d=mk('dialog','zok-standing-history'),header=mk('header'),title=mk('div','zok-standing-history-title'),actions=mk('div','zok-standing-history-actions'),standings=mk('button','zok-standing-history-standings','🏆'),close=mk('button','zok-standing-history-back',''),body=mk('div','zok-standing-history-body');
+  close.innerHTML='<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H4m7-7-7 7 7 7"/></svg>';close.title='Torna enrere';
+  title.append(mk('strong','',display),mk('small','',entry.name+' · Temporada '+temporadaActual().nom));close.type='button';close.setAttribute('aria-label','Torna enrere');close.onclick=()=>d.close();standings.type='button';standings.title='Classificació · '+entry.name;standings.setAttribute('aria-label','Veure la classificació de '+entry.name);standings.onclick=()=>{d.close();if(window.ZonaOKRankingDialog?.open)window.ZonaOKRankingDialog.close();const nav=document.querySelector('.zok-bottom-nav [data-tab="classificacions"]');if(nav)nav.click();else selectSection('classificacions');setStandingScope('all',true);standingDirectGroupId=String(entry.id||'');document.getElementById('standing-category-filter').value=entry.name;renderSection('classificacions');};actions.append(standings,close);header.append(title,actions);d.append(header,body);d.setAttribute('aria-label','Partits de '+display);body.append(mk('p','zok-standing-history-summary','Carregant partits…'));document.body.append(d);d.addEventListener('close',()=>d.remove(),{once:true});
+  const parent=sourceButton?.closest('dialog.zok-tournament-in-app-view[open]');
+  if(!window.ZonaOKAppDialogs?.open(d,parent,sourceButton))d.showModal();
+  close.focus({preventScroll:true});
   try{
     let source=agendaRows();
     if(!agendaCoverage?.full||!source.length){const data=await window.ZonaOKReadAgendaPacket();if(!Array.isArray(data.rows))throw Error('Agenda no disponible.');source=window.ZonaOKFederacions?.agendaRows(data.rows)||data.rows;}
@@ -4272,7 +4280,7 @@ async function zonaokOpenStandingTeamMatches(entry,row,display){
   }catch(error){if(d.open)body.replaceChildren(mk('p','helper',error.message||'No s’han pogut carregar els partits.'));}
 }
 
-window.ZonaOKOpenRankingTeamHistory=(entry,row)=>zonaokOpenStandingTeamMatches(entry,row,zonaokStandingDisplayName(entry.id,row.team));
+window.ZonaOKOpenRankingTeamHistory=(entry,row,source)=>zonaokOpenStandingTeamMatches(entry,row,zonaokStandingDisplayName(entry.id,row.team),source);
 
 function renderClassificationSection(box){
   const root=$$('#standings-filters'),club=$$('#standing-club-filter'),category=$$('#standing-category-filter');
@@ -4329,13 +4337,13 @@ function renderClassificationSection(box){
       official.style.cssText=isHE?'border-color:#e5a331;color:#fbc252':'border-color:#29b6e4;color:#9ce1ff';
       links.append(official);heading.append(links);
     }
-    {
+    if(entry.federation!=='WS'&&!String(entry.id).startsWith('WS:')){
       const rankButton=mk('button','zok-standing-ranking-button');
       rankButton.type='button';
       rankButton.title='Pronòstic · '+entry.name;
       rankButton.setAttribute('aria-label','Obrir el pronòstic de la competició de '+entry.name);
       window.ZonaOKSetRankingLabel(rankButton,'',21);
-      rankButton.addEventListener('click',()=>window.ZonaOKOpenCompetitionRanking?.(entry));
+      rankButton.addEventListener('click',()=>window.ZonaOKOpenCompetitionRanking?.(entry,undefined,rankButton));
       heading.append(rankButton);
     }
     box.append(heading);

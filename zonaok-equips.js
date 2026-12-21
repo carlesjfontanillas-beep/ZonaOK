@@ -116,7 +116,7 @@ function teamScreen(title,source=document.activeElement){
    if(source?.isConnected&&document.activeElement===document.body)source.focus({preventScroll:true});
  },{once:true});
  const parent=enclosing?.classList.contains('zok-tournament-in-app-view')?enclosing:null;
- if((enclosing&&!parent)||!window.ZonaOKAppDialogs?.open(d,parent))d.showModal();
+ if((enclosing&&!parent)||!window.ZonaOKAppDialogs?.open(d,parent,source))d.showModal();
  return push(source);
 }
 function phase(r){const c=String(r.competition||r.name||''),n=norm(c),m=n.match(/\bFASE\s*(\d+)\b/);return m?'FASE '+m[1]:/CAMPIONAT|CAMPEONATO|COPA ELIT|PLAY OFF|PLAYOFF|FINAL/.test(n)?'COMPETICIONS FINALS':/PREFERENT|COPA CATALANA|GRUPS RANQUING/.test(n)?'NOVA FASE':'LLIGA / FASE REGULAR'}
