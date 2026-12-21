@@ -1147,7 +1147,13 @@ function drawTraining(r,home=false){
   const icon=make('span','zok-training-drill');icon.setAttribute('aria-hidden','true');
   icon.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 3-10h2l3 10m-9 0h10l2 4H3l2-4zm1-3h7m5 7h3m-2-2v4"/></svg>';info.append(icon);
  }
- info.append(make('strong','',trainingLabel(r.type)));if(r.category)info.append(make('span','zok-training-category-text',r.category));
+ const typeLabel=make('strong','',trainingLabel(r.type));
+ const personalNote=home?deviceTrainingNote(r.id):'';
+ if(personalNote){
+  const copy=make('div','zok-training-type-note');
+  copy.append(typeLabel,make('p','zok-training-personal-note',personalNote));info.append(copy);
+ }else info.append(typeLabel);
+ if(r.category)info.append(make('span','zok-training-category-text',r.category));
  row.append(info);
  if(r.durationMinutes&&!home){
   const duration=durationLabel(r.durationMinutes).replace(' h','h');
@@ -1160,7 +1166,6 @@ function drawTraining(r,home=false){
  maps.setAttribute('aria-label','Google Maps: '+r.venue);calendar.setAttribute('aria-label','Afegir al calendari: '+trainingLabel(r.type));
  calendar.onclick=()=>downloadEntryCalendar(r,'training');actions.append(maps,calendar);
  card.append(top);if(home)card.append(time);card.append(row,venue);
- if(home){const note=deviceTrainingNote(r.id);if(note){const block=make('p','zok-training-personal-note');block.append(make('strong','','Nota personal'),make('span','',note));card.append(block);}}
  card.append(actions);return card;
 }
 function integrate(host,rows,descending=false,counter=null,season=null,officialCount=null,render=drawCard){

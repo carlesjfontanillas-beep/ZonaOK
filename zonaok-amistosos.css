@@ -427,11 +427,25 @@ button.zok-open-tournament.zok-ok3x3-badge{background:#ffbc83!important;border-c
 button.zok-open-tournament.zok-ok3x3-badge:focus-visible{outline-color:#a94819}
 
 
-/* La nota es desa en clau local separada i només surt als visors grans d’Inici. */
+/* La nota es desa en clau local separada i es mostra a les vistes 1, 2 i 4. */
 .zok-training-personal-field{grid-column:1/-1;min-width:0}
 .zok-training-personal-field textarea{box-sizing:border-box;width:100%;min-height:54px;resize:vertical;border:1px solid #7597b0;border-radius:10px;padding:8px 10px;background:#183d5b;color:#edf6ff;font:inherit;font-size:16px}
 .zok-training-personal-field textarea::placeholder,.zok-training-personal-field small{color:#c3dbea}
 .zok-training-personal-field textarea:focus-visible{outline:2px solid #ffd268;outline-offset:2px}
-.zok-training-personal-note{display:none;margin:0;padding:5px 8px;grid-column:1/-1;gap:4px;overflow-wrap:anywhere;white-space:pre-wrap;border-inline-start:3px solid #36809b;border-radius:4px;background:#eef6fa;color:#17374e;font-size:clamp(11px,3vw,13px);line-height:1.26}
-#home-cards:is([data-visors="1"],[data-visors="2"])>.zok-training-home .zok-training-personal-note{display:grid}
-.zok-training-personal-note strong{font-size:.77em;text-transform:uppercase;letter-spacing:.04em}
+
+
+
+
+#home-cards>.zok-training-home .zok-training-type-note{display:flex;flex-direction:column;justify-content:center;align-items:inherit;gap:2px;min-inline-size:0;max-inline-size:100%}
+#home-cards>.zok-training-home .zok-training-type-note>strong{display:block;min-inline-size:0;overflow-wrap:anywhere}
+#home-cards>.zok-training-home .zok-training-personal-note{display:none;margin:0;padding:0;min-inline-size:0;max-inline-size:100%;border:0;background:none;color:inherit;font-weight:650;line-height:1.18;white-space:pre-line;overflow-wrap:anywhere}
+#home-cards[data-visors="1"]>.zok-training-home .zok-training-type-note{align-items:center;text-align:center;gap:4px}
+#home-cards[data-visors="1"]>.zok-training-home .zok-training-type-note>strong{font-size:clamp(17px,5.25vw,24px);line-height:1.1}
+#home-cards[data-visors="2"]>.zok-training-home .zok-training-type-note>strong{font-size:clamp(12px,3.8vw,17px);line-height:1.12}
+#home-cards[data-visors="4"]>.zok-training-home .zok-training-type-note{text-align:center;gap:1px}
+#home-cards[data-visors="4"]>.zok-training-home .zok-training-type-note>strong,
+#home-cards[data-visors="8"]>.zok-training-home .zok-training-type-note>strong{font-size:clamp(10px,2.9vw,13px);line-height:1.04;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#home-cards[data-visors="8"]>.zok-training-home .zok-training-type-note>strong{font-size:10px}
+#home-cards:is([data-visors="1"],[data-visors="2"],[data-visors="4"])>.zok-training-home .zok-training-personal-note{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-size:clamp(11px,3.4vw,14px)}
+#home-cards[data-visors="1"]>.zok-training-home .zok-training-personal-note{font-size:clamp(13px,3.9vw,17px);-webkit-line-clamp:5}
+#home-cards[data-visors="4"]>.zok-training-home .zok-training-personal-note{font-size:clamp(9px,2.5vw,11px);-webkit-line-clamp:2}
