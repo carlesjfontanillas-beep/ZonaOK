@@ -1,7 +1,8 @@
 (()=>{
 'use strict';
-const D=window.ZonaOKJugadors,host=document.getElementById('jugadors-favorits');if(!D||!host)return;
-host.querySelector('[data-zok-player-placeholder]')?.remove();
+const D=window.ZonaOKJugadors,host=document.getElementById('jugadors-favorits');if(!host)return;
+host.hidden=false;
+if(!D){const n=document.createElement('p');n.className='zok-jp-note';n.textContent='Catàleg de jugadors temporalment no disponible.';host.append(n);return;}
 const el=(t,c,s)=>{const n=document.createElement(t);if(c)n.className=c;if(s!==undefined)n.textContent=s;return n};
 const btn=(s,f)=>{const b=el('button','zok-jp-btn',s);b.type='button';b.onclick=f;return b};
 const byName=(a,b)=>a.name.localeCompare(b.name,'ca',{sensitivity:'base'});
@@ -41,10 +42,13 @@ function assignTeam(id,p,state){
 }
 const matches=(p,q)=>{const words=q.split(/\s+/),name=D.norm(p.name);return words.length===1?name.includes(q):words.every(w=>name.split(/\s+/).some(n=>n.startsWith(w)))};
 function playerText(p,teamId,leagueId){const txt=el('span','zok-jp-choice-text'),name=el('strong','',p.name);const ms=listFor(p.playerId).filter(m=>!teamId||(isWS(p.playerId)?wsTeamMatches(m,teamId,leagueId):isHE(p.playerId)?heTeamMatches(m,teamId,leagueId):D.teamMatches(m,teamId)));if(isWS(p.playerId)||isHE(p.playerId))F()?.markFederation(name,isWS(p.playerId)?'WS':'HE',name);if(ms.some(m=>m.position==='goalkeeper'))name.append(el('span','zok-jp-keeper','🥅 Porter'));txt.append(name,el('small','',[...new Set(ms.map(m=>m.clubName+' · '+m.groupName))].join(' / ')));return txt}
-const heading=el('h2','','Jugadors'),amount=el('small','','0 / —'),note=el('p','zok-jp-note','Escriu el nom del jugador per afegir-lo a Favorits.'),input=el('input');
+const heading=host.querySelector(':scope > h2')||el('h2','','Jugadors'),amount=el('small','','0 / —'),note=el('p','zok-jp-note','Escriu el nom del jugador per afegir-lo a Favorits.'),input=el('input');
 input.type='search';input.placeholder='Escriu nom o cognoms…';input.setAttribute('aria-label','Cerca jugadors favorits');input.autocomplete='off';
 const results=el('div','zok-jp-fav-results'),searchLine=el('div','zok-jp-search-line'),importHost=document.getElementById('jp-data-status');
-heading.append(amount);searchLine.append(input);if(importHost)searchLine.append(importHost);host.append(heading,note,searchLine,results);
+heading.removeAttribute('data-zok-player-placeholder');
+const foldButton=heading.querySelector('.zok-fold-toggle');if(foldButton)foldButton.insertBefore(amount,foldButton.querySelector('.zok-fold-arrow'));else heading.append(amount);
+if(!heading.parentElement)host.prepend(heading);
+searchLine.append(input);if(importHost)searchLine.append(importHost);host.append(note,searchLine,results);
 let limit=40,lastQuery='';
 function render(){
  const selected=visibleSelected(),pool=visiblePlayers(),ready=mode()==='ws'?WS()?.loaded:mode()==='esp'?HE()?.loaded:mode()==='cat'?D.loaded:D.loaded&&HE()?.loaded&&WS()?.loaded;

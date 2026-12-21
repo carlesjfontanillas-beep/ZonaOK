@@ -19,12 +19,20 @@
     const byProgram=new Map();
     for(const entry of Array.isArray(values)?values:[]){
       if(!programIdValid(entry?.programId)||entry.categoryId!==null&&!categoryIdValid(entry.categoryId))continue;
-      if(entry.categoryId===null){byProgram.set(entry.programId,new Set([null]));continue;}
-      const ids=byProgram.get(entry.programId)||new Set();
-      if(!ids.has(null))ids.add(entry.categoryId);
-      byProgram.set(entry.programId,ids);
+      const teamName=typeof entry.teamName==='string'?clean(entry.teamName).slice(0,120):'';
+      const {programId,categoryId}=entry;
+      if(!byProgram.has(programId))byProgram.set(programId,{whole:false,categories:new Map()});
+      const p=byProgram.get(programId);
+      if(categoryId===null){p.whole=true;p.categories.clear();continue;}
+      if(p.whole)continue;
+      if(!p.categories.has(categoryId))p.categories.set(categoryId,{whole:false,teams:new Map()});
+      const c=p.categories.get(categoryId);
+      if(!teamName){c.whole=true;c.teams.clear();}
+      else if(!c.whole)c.teams.set(norm(teamName),teamName);
     }
-    return [...byProgram].flatMap(([programId,ids])=>[...ids].map(categoryId=>({programId,categoryId})));
+    return [...byProgram].flatMap(([programId,p])=>p.whole?[{programId,categoryId:null}]:
+      [...p.categories].flatMap(([categoryId,c])=>c.whole?[{programId,categoryId}]:
+        [...c.teams.values()].map(teamName=>({programId,categoryId,teamName}))));
   }
   const emptySelection = () => ({...Object.fromEntries(GROUPS.map(([key]) => [key, []])), teamNames: {}, clubLogoUrls: {}, teamLogoUrls: {}, clubColors: {}, teamColors: {}, teamLeagueIds: {}, playerIds: {}, programs:[]});
   const nodes = {
@@ -40,7 +48,7 @@
   let catalog = {clubs: [], teams: [], categories: [], competitions: [], teamRecords: [], agendaRows: [], clubLogos: {}, clubNameLookup: new Map()};
   let fullCatalog=null;
   const emptyCatalog=catalog;
-  const clubsEarly=new Map(),clubsRequest=new Map();
+  const catalogsEarly=new Map(),clubsRequest=new Map();
   let standingsRequest=null,catalogFailed=false,playersActivated=false,hcStarted=false;
   const persistentPlayerSection=document.getElementById('jugadors-favorits');
   const federationMode=()=>window.ZonaOKFederacions?.mode||'all';
@@ -109,8 +117,8 @@
         const records=Object.values(groups||{}).flatMap(g=>(Array.isArray(g.standings)?g.standings:[]).filter(r=>r?.team&&!isVenue(r.team)).map(r=>({team:r.team,category:g.name||g.category,competition:g.competition||g.name,leagueId:g.leagueId})));
         if(!records.length)return;
         const logos=which==='cat'?Object.fromEntries(Object.values(groups||{}).flatMap(g=>(Array.isArray(g.standings)?g.standings:[]).filter(r=>r?.team&&/\/fecapa\/images\/logos_clubes\//i.test(String(r.teamLogo||''))).map(r=>[r.team,r.teamLogo]))):{};
-        const resolve=makeClubResolver(records,logos),clubs=sorted(records.map(resolve));
-        clubsEarly.set(which,clubs);
+        // Standings independently provide clubs, teams and competitions.
+        catalogsEarly.set(which,assembleCatalog([],{competitions:groups},logos,makeClubResolver));
         if(federationMode()===which||federationMode()==='all'){
           render();
           if(!catalogFailed&&nodes.status)nodes.status.textContent='Carregant la resta d’opcions…';
@@ -121,8 +129,14 @@
   }
   function progressiveCatalog(){
     const mode=federationMode();
-    const available=mode==='all'?[...selected.clubs,...[...clubsEarly.values()].flat()]:clubsEarly.get(mode)||[];
-    const clubs=sorted(available);return {...emptyCatalog,clubs,clubNameLookup:new Map(clubs.map(c=>[norm(c),c]))};
+    const sources=mode==='all'?[...catalogsEarly.values()]:[catalogsEarly.get(mode)].filter(Boolean);
+    const records=[...new Map(sources.flatMap(c=>c.teamRecords).map(r=>[r.key,r])).values()];
+    const clubs=sorted([...sources.flatMap(c=>c.clubs),...(mode==='all'?selected.clubs:[])]);
+    const clubNameLookup=new Map([...clubs.map(c=>[norm(c),c]),...sources.flatMap(c=>[...c.clubNameLookup])]);
+    return {...emptyCatalog,clubs,clubNameLookup,teamRecords:records,
+      teams:[...new Map(sources.flatMap(c=>c.teams).map(t=>[t.id,t])).values()],
+      categories:sorted(sources.flatMap(c=>c.categories)),competitions:sorted(sources.flatMap(c=>c.competitions)),
+      clubLogos:Object.assign({},...sources.map(c=>c.clubLogos))};
   }
   function activatePlayers(){
     playersActivated=true;
@@ -134,7 +148,7 @@
     window.dispatchEvent(new Event('zonaok:favorites-load-player-catalog'));
   }
   const afterPaint=handler=>requestAnimationFrame(()=>requestAnimationFrame(handler));
-  function buildCatalog(agenda, classifications, clubLogos = {}, makeClubResolver) {
+  function assembleCatalog(agenda, classifications, clubLogos = {}, makeClubResolver) {
     const teamRecords = new Map();
     const categories = [];
     const competitions = [];
@@ -193,7 +207,7 @@
     const records = [...teamRecords.values()];
     const resolveClub = makeClubResolver(records, clubLogos);
     const enrichedRecords = records.map(record => ({...record, club: resolveClub(record)}));
-    catalog = {
+    const result = {
       clubs: sorted(enrichedRecords.map(record => record.club)),
       teams: enrichedRecords.sort((a, b) => a.team.localeCompare(b.team, 'ca', {sensitivity: 'base'}) ||
         a.category.localeCompare(b.category, 'ca', {sensitivity: 'base'})).map(record => ({
@@ -207,21 +221,21 @@
       agendaRows: agenda,
       clubLogos: clubLogos && typeof clubLogos === 'object' ? clubLogos : {}
     };
-    if (catalogOnly) {
-      fullCatalog=catalog;
-      window.dispatchEvent(new CustomEvent('zonaok:push-catalog-ready'));
-      return;
+    const clubsByName = new Map(result.clubs.map(club => [norm(club), club]));
+    result.clubNameLookup=new Map(clubsByName);
+    for(const record of enrichedRecords)if(record.club&&!result.clubNameLookup.has(norm(record.team)))result.clubNameLookup.set(norm(record.team),record.club);
+    for(const name of Object.keys(clubLogos||{})){
+      const canonical=clubsByName.get(norm(resolveClub({team:name})));
+      if(canonical&&!result.clubNameLookup.has(norm(name)))result.clubNameLookup.set(norm(name),canonical);
     }
-    const clubsByName = new Map(catalog.clubs.map(club => [norm(club), club]));
-    // Use the same verified club grouping for saved favorites and crests.
-    catalog.clubNameLookup = new Map(clubsByName);
-    for (const record of enrichedRecords) {
-      if (record.club && !catalog.clubNameLookup.has(norm(record.team))) catalog.clubNameLookup.set(norm(record.team), record.club);
-    }
-    for (const name of Object.keys(clubLogos || {})) {
-      const canonical = clubsByName.get(norm(resolveClub({team: name})));
-      if (canonical && !catalog.clubNameLookup.has(norm(name))) catalog.clubNameLookup.set(norm(name), canonical);
-    }
+    return result;
+  }
+  function buildCatalog(agenda,classifications,clubLogos={},makeClubResolver){
+    catalog=assembleCatalog(agenda,classifications,clubLogos,makeClubResolver);
+    if(!catalog.teamRecords.length)throw Error('Cap equip disponible en el catàleg');
+    if(catalogOnly){fullCatalog=catalog;window.dispatchEvent(new CustomEvent('zonaok:push-catalog-ready'));return;}
+    const clubsByName=new Map(catalog.clubs.map(club=>[norm(club),club]));
+    const resolveClub=makeClubResolver(catalog.teamRecords,clubLogos);
     const clubAliases = new Map(), migratedClubs = [];
     for (const oldClub of selected.clubs || []) {
       const canonical = catalog.clubNameLookup.get(norm(oldClub)) || clubsByName.get(norm(resolveClub({team: oldClub})));
@@ -244,10 +258,10 @@
     }
     const favoriteClubSet = new Set(migratedClubs);
     const favoriteClubLogos = Object.fromEntries(Object.entries(migratedLogoMap).filter(([club]) => favoriteClubSet.has(club)));
-    selected = {...Object.fromEntries(GROUPS.map(([key]) => {
+    selected = {...selected,...Object.fromEntries(GROUPS.map(([key]) => {
       const values = key === 'clubs' ? [...new Set(migratedClubs)] : selected[key];
       return [key, values];
-    })), teamNames: selected.teamNames || {}, clubLogoUrls: favoriteClubLogos, teamLogoUrls: {}, clubColors: migrateClubMap(selected.clubColors), teamColors: selected.teamColors || {}, teamLeagueIds: {...(selected.teamLeagueIds||{}), ...Object.fromEntries(selected.teams.map(id=>{const record=catalog.teamRecords.find(item=>item.key===id);return [id,record?.leagueId||selected.teamLeagueIds?.[id]||'']}))}, playerIds: selected.playerIds || {}};
+    })), teamNames: selected.teamNames || {}, clubLogoUrls: favoriteClubLogos, teamLogoUrls: selected.teamLogoUrls||{}, clubColors: migrateClubMap(selected.clubColors), teamColors: selected.teamColors || {}, teamLeagueIds: {...(selected.teamLeagueIds||{}), ...Object.fromEntries(selected.teams.map(id=>{const record=catalog.teamRecords.find(item=>item.key===id);return [id,record?.leagueId||selected.teamLeagueIds?.[id]||'']}))}, playerIds: selected.playerIds || {},programs:programSelection(selected.programs)};
     fullCatalog=catalog;
     save();
     render();
@@ -402,8 +416,24 @@
   }
   function renderCount() {
     const mode=federationMode(),F=window.ZonaOKFederacions,inMode=v=>!F.hiddenCompetition(v)&&(mode==='all'||(mode==='ws'?F.isWSName(v):mode==='esp'?F.isState(v):!F.isState(v)&&!F.isWSName(v)));
-    const count = (mode==='all'?selected.clubs.length:selected.clubs.filter(c=>catalog.clubs.includes(c)).length)+(mode==='all'?selected.teams.length:selected.teams.filter(id=>inMode(id.split('|').slice(2).join(' '))).length)+new Set([...selected.categories,...selected.competitions].filter(inMode).map(categoryKey)).size+selected.programs.length;
+    const count = (mode==='all'?selected.clubs.length:selected.clubs.filter(c=>catalog.clubs.includes(c)).length)+(mode==='all'?selected.teams.length:selected.teams.filter(id=>inMode(id.split('|').slice(2).join(' '))).length)+new Set([...selected.categories,...selected.competitions].filter(inMode).map(categoryKey)).size+programSelection(selected.programs).length;
     nodes.count.textContent = `${count} ${count === 1 ? 'seleccionat' : 'seleccionats'}`;
+  }
+  function programCategoryAge(c){
+    const label=norm(c.label).toLowerCase();
+    if(/\b(veterans?|masters?|lcv)\b/.test(label))return 40;
+    const age=label.match(/\b(?:u|sub|fem(?:eni|enina)?)[ ]*(\d{1,2})\b/);
+    if(age&&+age[1]>=4&&+age[1]<=28)return +age[1];
+    if(/\b(escoleta|escola)\b/.test(label))return 5;
+    if(/\biniciacio\b/.test(label))return 6;
+    if(/\b(pre ?benjami|minifem)\b/.test(label))return 8;
+    if(/\bbenjami\b/.test(label))return 10;
+    if(/\balevi\b/.test(label))return 12;
+    if(/\binfantil\b/.test(label))return 14;
+    if(/\bjuvenil\b/.test(label))return 16;
+    if(/\bjunior\b/.test(label))return 18;
+    if(/\b(senior|ok (lliga|liga)|nacional catalana|[123]a catalana)\b/.test(label))return 30;
+    return 99;
   }
   const programSections=new Map();
   let programCatalog=null,programCatalogFailed=false,programRequest=null;
@@ -421,12 +451,9 @@
     }
     const {section,count,list}=state;
     const available=(programCatalog||[]).filter(p=>(p.kind==='ok3x3')===ok3);
-    const marked=new Map();
-    for(const {programId,categoryId} of selected.programs){
-      const ids=marked.get(programId)||new Set();ids.add(categoryId);marked.set(programId,ids);
-    }
-    count.textContent=`${available.filter(p=>marked.has(p.id)).length} / ${available.length}`;
-    const open=new Set([...list.querySelectorAll('details[open]')].map(d=>d.dataset.programId));
+    const marked=programSelection(selected.programs);
+    count.textContent=`${available.filter(p=>marked.some(x=>x.programId===p.id)).length} / ${available.length}`;
+    const open=new Set([...list.querySelectorAll('details[open]')].map(d=>d.dataset.openKey));
     list.replaceChildren();
     if(!available.length){
       const empty=document.createElement('p');empty.className='zok-favorite-empty';
@@ -434,30 +461,54 @@
       list.append(empty);return section;
     }
     const info=document.createElement('p');info.className='zok-favorite-empty';
-    info.textContent='Segueix tot el torneig o només les categories que t’interessen. Els clubs marcats no limiten aquestes opcions.';
+    info.textContent='Tria tot el torneig, una categoria o només els equips que vols seguir.';
     list.append(info);
     for(const p of available){
-      const ids=marked.get(p.id)||new Set(),whole=ids.has(null);
+      const picks=marked.filter(x=>x.programId===p.id),whole=picks.some(x=>x.categoryId===null);
       const details=document.createElement('details'),label=document.createElement('summary'),name=document.createElement('span'),badge=document.createElement('small');
-      details.className='zok-favorite-program';details.dataset.programId=p.id;details.open=open.has(p.id);
-      name.textContent=p.name;badge.textContent=whole?'Tot':ids.size?`${ids.size} ${ids.size===1?'categoria':'categories'}`:'';
+      details.className='zok-favorite-program';details.dataset.programId=p.id;details.dataset.openKey=p.id;details.open=open.has(p.id);
+      name.textContent=p.name;badge.textContent=whole?'Tot':picks.length?`${picks.length} seleccionat${picks.length===1?'':'s'}`:'';
       label.append(name,badge);details.append(label);
       const body=document.createElement('div');body.className='zok-favorite-program-options';
-      function checkbox(categoryId,title){
+      function checkbox(categoryId,title,teamName=''){
         const row=document.createElement('label'),input=document.createElement('input'),text=document.createElement('span');
-        input.type='checkbox';input.checked=ids.has(categoryId);input.disabled=categoryId!==null&&whole;
-        input.dataset.categoryId=categoryId??'';input.setAttribute('aria-label',title+' · '+p.name);
+        const teamKey=norm(teamName);
+        input.type='checkbox';
+        input.checked=picks.some(x=>x.categoryId===categoryId&&norm(x.teamName)===teamKey);
+        input.disabled=categoryId!==null&&whole;
+        input.dataset.categoryId=categoryId??'';input.dataset.teamName=teamName;
+        input.setAttribute('aria-label',title+' · '+p.name+(teamName?' · '+p.categories.find(c=>c.id===categoryId)?.label:''));
         input.addEventListener('change',()=>{
-          const other=selected.programs.filter(x=>x.programId!==p.id);
-          const retained=categoryId===null?[]:selected.programs.filter(x=>x.programId===p.id&&x.categoryId!==categoryId&&x.categoryId!==null);
-          selected.programs=programSelection([...other,...retained,...(input.checked?[{programId:p.id,categoryId}]:[])]);
+          const retained=selected.programs.filter(x=>{
+            if(x.programId!==p.id)return true;
+            if(categoryId===null||x.categoryId===null)return false;
+            if(x.categoryId!==categoryId)return true;
+            if(!teamName||!x.teamName)return false;
+            return norm(x.teamName)!==teamKey;
+          });
+          const next={programId:p.id,categoryId,...(teamName?{teamName}:{})};
+          selected.programs=programSelection([...retained,...(input.checked?[next]:[])]);
           save();showPrograms(kind);
-          [...list.querySelectorAll('details[data-program-id]')].find(e=>e.dataset.programId===p.id)?.querySelectorAll('input').forEach(e=>{if(e.dataset.categoryId===(categoryId??''))e.focus({preventScroll:true});});
+          [...list.querySelectorAll('details[data-program-id]')].find(e=>e.dataset.programId===p.id)?.querySelectorAll('input').forEach(e=>{
+            if(e.dataset.categoryId===(categoryId??'')&&e.dataset.teamName===teamName)e.focus({preventScroll:true});
+          });
         });
         text.textContent=title;row.append(input,text);return row;
       }
       body.append(checkbox(null,'Tot el torneig'));
-      for(const c of p.categories)body.append(checkbox(c.id,c.label));
+      for(const c of p.categories.slice().sort((a,b)=>programCategoryAge(a)-programCategoryAge(b))){
+        const scope=picks.filter(x=>x.categoryId===c.id),all=scope.some(x=>!x.teamName);
+        const category=document.createElement('details'),summary=document.createElement('summary'),title=document.createElement('span'),status=document.createElement('small');
+        category.className='zok-favorite-program-category';category.dataset.openKey=p.id+'|'+c.id;category.open=open.has(category.dataset.openKey);
+        title.textContent=c.label;status.textContent=whole||all?'Tota':scope.length?`${scope.length} equip${scope.length===1?'':'s'}`:'';
+        summary.append(title,status);category.append(summary);
+        const teams=document.createElement('div');teams.className='zok-favorite-program-teams';
+        teams.append(checkbox(c.id,'Tota la categoria'));
+        const options=sorted([...c.teams,...scope.map(x=>x.teamName).filter(Boolean)]);
+        for(const t of options)teams.append(checkbox(c.id,t,t));
+        if(!options.length){const pending=document.createElement('small');pending.className='zok-favorite-empty';pending.textContent='Equips pendents de publicar.';teams.append(pending);}
+        category.append(teams);body.append(category);
+      }
       details.append(body);list.append(details);
     }
     return section;
@@ -468,7 +519,7 @@
     if(!catalog){programCatalogFailed=true;showPrograms('hockey');showPrograms('ok3x3');return;}
     programRequest=Promise.resolve().then(()=>catalog()).then(rows=>{
       if(!Array.isArray(rows))throw Error('Catàleg no disponible');
-      programCatalog=rows.filter(p=>programIdValid(p?.id)&&typeof p.name==='string').map(p=>({...p,categories:(Array.isArray(p.categories)?p.categories:[]).filter(c=>categoryIdValid(c?.id)&&typeof c.label==='string')}));
+      programCatalog=rows.filter(p=>programIdValid(p?.id)&&typeof p.name==='string').map(p=>({...p,categories:(Array.isArray(p.categories)?p.categories:[]).filter(c=>categoryIdValid(c?.id)&&typeof c.label==='string').map(c=>({...c,teams:sorted((Array.isArray(c.teams)?c.teams:[]).filter(t=>typeof t==='string'&&t.trim()&&!t.startsWith('@')).map(t=>t.slice(0,120))) }))}));
       programCatalogFailed=false;
     }).catch(()=>{programCatalogFailed=true;}).finally(()=>{programRequest=null;showPrograms('hockey');showPrograms('ok3x3');});
     return programRequest;
@@ -589,9 +640,10 @@
       if(key==='clubs')paintOptions();
       else section.addEventListener('zonaok:favorite-fold-open',paintOptions,{once:true});
       nextGroups.append(section);
+      // Move the existing player section with its event listeners intact.
+      if(key==='teams'&&playerSection){playerSection.hidden=false;nextGroups.append(playerSection);}
     }
-    // Keep the mounted player section alive until the new catalog is ready.
-    if(playerSection){playerSection.hidden=false;const teams=nextGroups.children[1];if(teams)teams.after(playerSection);else nextGroups.append(playerSection);}
+    if(playerSection&&!nextGroups.contains(playerSection)){playerSection.hidden=false;nextGroups.append(playerSection);}
     nextGroups.append(showPrograms('hockey'),showPrograms('ok3x3'));
     nodes.groups.replaceChildren(nextGroups);
     renderCount();
@@ -635,21 +687,32 @@
   }
   async function load() {
     try {
-      const [agendaResponse, standings, {makeClubResolver}] = await Promise.all([
-        fetch('zonaok-tots-partits.json', {cache: 'no-cache'}),hcStandings(),clubCatalog()
-      ]);
-      if (!agendaResponse.ok) throw new Error(`Agenda total: ${agendaResponse.status}`);
-      const raw = await agendaResponse.json();
-      if(raw?.schema !== 'zonaok-partits-total-v1' || !Array.isArray(raw.matches)) throw new Error('Catàleg principal HC invàlid');
-      const packet = {...raw,schema:'zonaok-all-v1',kind:'agenda',rows:raw.matches,capturedAt:raw.updatedAt,publishedAt:raw.updatedAt};
-      if (packet?.schema !== 'zonaok-all-v1' || packet?.kind !== 'agenda' || !Array.isArray(packet.rows) || !packet.rows.length)
-        throw new Error('L’agenda total està buida o té un format incorrecte.');
-      // Catàleg compartit HC/HE; la vista filtra sense eliminar preferències.
-      if(window.ZonaOKFederacions){const F=window.ZonaOKFederacions;await Promise.all([F.load('agenda'),F.load('classificacions'),...['agenda','resultats','classificacions','clubs'].map(k=>F.loadWS(k))]);const rows=F.agendaRows(packet.rows,'all');const groups=F.standings(standings.competitions||standings.leagues||{},'all');buildCatalog(rows,{...standings,competitions:groups},packet.clubLogos||{},makeClubResolver);}else buildCatalog(packet.rows,standings,packet.clubLogos||{},makeClubResolver);
+      const F=window.ZonaOKFederacions;
+      const agenda=fetch('zonaok-tots-partits.json',{cache:'no-cache'}).then(async response=>{
+        if(!response.ok)throw Error('Agenda total: '+response.status);
+        const raw=await response.json();
+        if(raw?.schema!=='zonaok-partits-total-v1'||!Array.isArray(raw.matches)||!raw.matches.length)throw Error('Catàleg principal HC invàlid');
+        return raw;
+      });
+      const federationRead=F?Promise.allSettled([F.load('agenda'),F.load('classificacions'),...['agenda','resultats','classificacions','clubs'].map(k=>F.loadWS(k))]):Promise.resolve();
+      const [agendaResult,standingsResult,clubResult]=await Promise.allSettled([agenda,hcStandings(),clubCatalog(),federationRead]);
+      if(clubResult.status!=='fulfilled')throw clubResult.reason;
+      const raw=agendaResult.status==='fulfilled'?agendaResult.value:null;
+      const standings=standingsResult.status==='fulfilled'?standingsResult.value||{}:{};
+      const {makeClubResolver}=clubResult.value;
+      const groups=standings.competitions||standings.leagues||{};
+      // A failure in the total agenda must not erase the standings catalog.
+      let rows=raw?.matches||[],combined=groups;
+      if(F){
+        try{rows=F.agendaRows(rows,'all');}catch(error){console.warn('Favorits: agenda federativa parcial',error);}
+        try{combined=F.standings(groups,'all');}catch(error){console.warn('Favorits: classificacions federatives parcials',error);}
+      }
+      buildCatalog(rows,{...standings,competitions:combined},raw?.clubLogos||{},makeClubResolver);
+      catalogFailed=false;
       if (catalogOnly) return;
       nodes.status.textContent = location.protocol === 'file:'
         ? 'Previsualització local: Safari pot separar les seleccions de Favorits i Inici.'
-        : '';
+        : raw?'':'Catàleg carregat des de les classificacions disponibles.';
       discoverClubLogos();
     } catch (error) {
       console.error('Favorits: error carregant catàleg', error);
@@ -658,7 +721,7 @@
         return;
       }
       catalogFailed=true;
-      nodes.status.textContent = 'No s’ha pogut completar el catàleg. Es mantenen els clubs disponibles i les seleccions desades.';
+      nodes.status.textContent = 'Catàleg parcial. Es mantenen les opcions disponibles i les seleccions desades.';
       render();
     } finally {
       if(!catalogOnly)afterPaint(()=>window.requestIdleCallback?window.requestIdleCallback(activatePlayers,{timeout:1200}):setTimeout(activatePlayers,150));

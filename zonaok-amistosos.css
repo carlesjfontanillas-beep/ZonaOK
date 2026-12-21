@@ -500,3 +500,6 @@ body main.app #home-cards[data-visors="8"]>.zok-bracket-pending>.teams{display:n
 #home-cards[data-visors="8"]>.zok-bracket-pending>.zok-bracket-watermark{font-size:clamp(26px,9vw,54px)}
 #home-cards[data-visors="8"]>.zok-bracket-pending>.zok-bracket-slot>*{font-size:clamp(7px,2.4vw,10px)}
 #home-cards[data-visors="8"]>.zok-bracket-pending .zok-bracket-refs{display:block}
+
+/* Vista d’un partit: el dubte és una superposició gran, no un fons. */
+#home-cards[data-visors="1"]>.zok-bracket-pending>.zok-bracket-watermark{z-index:20;font-size:clamp(160px,54vw,340px);opacity:.24;pointer-events:none}
