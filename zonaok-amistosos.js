@@ -239,9 +239,9 @@ function tournamentTeamRef(links,id,category,raw){
   ...(norm(item.club)?{club:text(item.club,120)}:{}),
   ...(/^\d{1,12}$/.test(String(item.teamId||''))?{teamId:String(item.teamId)}:{})};
 }
-function tournamentDisplayName(name,ref,division){
- if(!ref)return name;
- return /^barca$/.test(norm(ref.name))?'Barça'+(division?' '+division:''):ref.name;
+function tournamentDisplayName(name,ref){
+ // Categories have their own badge; use the verified catalogue name as-is.
+ return ref?.name||name;
 }
 // A verified publication replaces the official static starter under the
 // same id. Static fetch completion order cannot overwrite public edits.
@@ -1109,7 +1109,7 @@ async function writeTrainings(rows,expected=readTrainings().raw){
 const range=()=>{const today=localNow().slice(0,10),dow=new Date(today+'T12:00:00Z').getUTCDay();const start=dayShift(today,-(dow+6)%7);return {start,end:dayShift(start,6)};};
 const order=(a,b)=>(a.date+'T'+a.time).localeCompare(b.date+'T'+b.time);
 function friendlyFixture(r){return {id:r.id,iso:r.date,time:r.time,competition:r.category,
-  home:tournamentDisplayName(r.home.name,r.home.catalog,r.category),away:tournamentDisplayName(r.away.name,r.away.catalog,r.category),
+  home:tournamentDisplayName(r.home.name,r.home.catalog),away:tournamentDisplayName(r.away.name,r.away.catalog),
   homeScore:r.homeScore,awayScore:r.awayScore,venue:r.venue,federation:(r.home.catalog||r.home).scope,...(r.tournament?{followedTournament:true}:{}),...(isOK3X3(r)?{organizerRosterOnly:true}:{}),
   ...(r.home.catalog?{homeCatalog:r.home.catalog}:{}),...(r.away.catalog?{awayCatalog:r.away.catalog}:{})};}
 function friendlyBadge(r){
@@ -1230,7 +1230,7 @@ function drawCard(r,compact=false){
  const date=make('div','match-date');date.append(make('strong','',labelTime(r)+durationSuffix(r)),make('small','',longDate.format(new Date(r.date+'T12:00:00Z'))));
  const teams=make('div','teams'),side=(t,key)=>{
   const d=make('div','side'),crest=make('div','crest');
-  const linked=t.catalog||t,shown=tournamentDisplayName(t.name,t.catalog,r.category);
+  const linked=t.catalog||t,shown=tournamentDisplayName(t.name,t.catalog);
   const src=isOK3X3(r)?'':root.ZonaOKFavoriteLogoFor?.(linked.name);
   if(typeof src==='string'&&/^https?:\/\//i.test(src)){const img=make('img');img.src=src;img.alt='';img.loading='lazy';img.onerror=()=>{crest.replaceChildren(make('span','crest-fallback',t.name[0]));};crest.append(img);}
   else crest.append(make('span','crest-fallback',t.name[0]));
@@ -1582,7 +1582,8 @@ function drawPlayerCard(r,ownSide){
  const provisional=provisionalBracket(r);
  const c=make('article','zok-jp-card zok-jp-match-card zok-friendly-player-card');c.dataset.friendlyPlayer=r.id;
  const main=make('div','zok-jp-match-content'),side=make('div','zok-jp-match-side');
- const title=make('strong','',r.date+' · '+(ownSide==='home'?r.away.name:ownSide==='away'?r.home.name:r.home.name+' – '+r.away.name));
+ const homeName=tournamentDisplayName(r.home.name,r.home.catalog),awayName=tournamentDisplayName(r.away.name,r.away.catalog);
+ const title=make('strong','',r.date+' · '+(ownSide==='home'?awayName:ownSide==='away'?homeName:homeName+' – '+awayName));
  const head=make('div','zok-friendly-player-heading');head.append(title,friendlyBadge(r));
  const footer=make('p','zok-jp-note',r.category+' · '+labelTime(r)+durationSuffix(r)+(provisional?'':' · Participació no confirmada'));
  main.append(head,footer);if(provisional){markProvisionalBracket(c,r);main.append(bracketSlot(r));}
