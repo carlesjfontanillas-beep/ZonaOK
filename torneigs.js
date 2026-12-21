@@ -439,6 +439,14 @@ if(typeof document!=='undefined')(()=>{
   }
   function paths(){
    if(!graph.isConnected)return;
+   // The viewport is the app's scroll frame in embedded mode. Fill spare
+   // height only for an actual multi-round diagram; tall diagrams keep scrolling.
+   if(graph.querySelectorAll('.zok-t-graph-row').length>=3){
+    const viewport=document.documentElement.clientHeight;
+    const top=graph.getBoundingClientRect().top+window.scrollY;
+    const room=Math.max(0,Math.min(690,Math.floor(viewport-top-24)))+'px';
+    if(graph.style.getPropertyValue('--zok-graph-space')!==room)graph.style.setProperty('--zok-graph-space',room);
+   }
    const box=graph.getBoundingClientRect();if(!box.width||!box.height)return;
    svg.setAttribute('viewBox','0 0 '+box.width+' '+box.height);
    const seen=new Set(),frag=document.createDocumentFragment();
@@ -466,7 +474,7 @@ if(typeof document!=='undefined')(()=>{
    svg.replaceChildren(frag);
   }
   diagramResize?.disconnect();
-  if(typeof ResizeObserver==='function'){diagramResize=new ResizeObserver(paths);diagramResize.observe(graph);}
+  if(typeof ResizeObserver==='function'){diagramResize=new ResizeObserver(paths);diagramResize.observe(graph);diagramResize.observe(document.documentElement);}
   requestAnimationFrame(paths);
   return graph;
  }
