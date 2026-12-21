@@ -1008,7 +1008,7 @@ if(typeof document!=='undefined')(()=>{
     if(valid)for(const c of original.categories)if(!categories.some(x=>x.id===c.id))categories.push(c);
     const viewing=$('setup').hidden;
     if(viewing){
-     $('title').textContent=t.name;$('venue').textContent=[t.location,original.dateLabel||original.datesLabel].filter(Boolean).join(' · ');
+     $('title').textContent=t.name;$('venue').textContent=[t.location,original.directory?.dates||original.dateLabel||original.datesLabel].filter(Boolean).join(' · ');
      tournamentRegulation(original);$('official').hidden=true;
      status.textContent=valid?'Programa editat a ZonaOK. Les dates i places de classificació són el context oficial.':isNew?'Mostra del format oficial. Equips, emparellaments i hores pendents.':'Mostra del format oficial. Ara no s’ha pogut comprovar si ja hi ha canvis publicats.';
      draw($('bracket'),categories,new Map());
@@ -1031,7 +1031,7 @@ if(typeof document!=='undefined')(()=>{
     archiveRecord=canonical;syncCanonicalEditor();
     if(archiveRecord.id!==archive.id||!Array.isArray(archiveRecord.categories))throw Error('Programa no vàlid');
     publicKind=kindOf(archiveRecord);if($('setup').hidden)applyKind(publicKind);
-    $('title').textContent=archiveRecord.name;$('venue').textContent=[archiveRecord.location,archiveRecord.datesLabel||archive.dates,archiveRecord.organizer].filter(Boolean).join(' · ');
+    $('title').textContent=archiveRecord.name;$('venue').textContent=[archiveRecord.location,archiveRecord.directory?.dates||archiveRecord.datesLabel||archive.dates,archiveRecord.organizer].filter(Boolean).join(' · ');
     tournamentRegulation(archiveRecord);
     $('official').hidden=true;
     try{const source=new URL(archiveRecord.official);if(source.protocol==='https:'){$('official').href=source.href;$('official').hidden=false;}}catch{}
