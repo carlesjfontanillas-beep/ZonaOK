@@ -34,7 +34,9 @@
       [...p.categories].flatMap(([categoryId,c])=>c.whole?[{programId,categoryId}]:
         [...c.teams.values()].map(teamName=>({programId,categoryId,teamName}))));
   }
-  const emptySelection = () => ({...Object.fromEntries(GROUPS.map(([key]) => [key, []])), teamNames: {}, clubLogoUrls: {}, teamLogoUrls: {}, clubColors: {}, teamColors: {}, teamLeagueIds: {}, playerIds: {}, programs:[]});
+  const trainingTypes=()=>window.ZonaOKFriendlies?.trainingTypeChoices?.()||[];
+  const trainingSelection=value=>window.ZonaOKFriendlies?.trainingFavoriteTypes?.(value)??(Array.isArray(value?.trainingTypes)?value.trainingTypes.filter(x=>typeof x==='string'):[]);
+  const emptySelection = () => ({...Object.fromEntries(GROUPS.map(([key]) => [key, []])), teamNames: {}, clubLogoUrls: {}, teamLogoUrls: {}, clubColors: {}, teamColors: {}, teamLeagueIds: {}, playerIds: {}, programs:[], trainingTypes:[]});
   const nodes = {
     status: document.getElementById('favorites-status'),
     count: document.getElementById('favorites-count'),
@@ -86,7 +88,7 @@
         teamColors: value.teamColors && typeof value.teamColors === 'object' ? value.teamColors : {},
         teamLeagueIds: value.teamLeagueIds && typeof value.teamLeagueIds === 'object' ? value.teamLeagueIds : {},
         playerIds: value.playerIds && typeof value.playerIds === 'object' ? value.playerIds : {},
-        programs:programSelection(value.programs)};
+        programs:programSelection(value.programs), trainingTypes:trainingSelection(value)};
     } catch (_) {
       return emptySelection();
     }
@@ -456,7 +458,7 @@
   }
   function renderCount() {
     const mode=federationMode(),inMode=value=>categoryInMode(value,mode);
-    const count = (mode==='all'?selected.clubs.length:selected.clubs.filter(c=>catalog.clubs.includes(c)).length)+(mode==='all'?selected.teams.length:selected.teams.filter(id=>teamInMode(id,mode)).length)+new Set([...selected.categories,...selected.competitions].filter(inMode).map(categoryKey)).size+programSelection(selected.programs).length;
+    const count = (mode==='all'?selected.clubs.length:selected.clubs.filter(c=>catalog.clubs.includes(c)).length)+(mode==='all'?selected.teams.length:selected.teams.filter(id=>teamInMode(id,mode)).length)+new Set([...selected.categories,...selected.competitions].filter(inMode).map(categoryKey)).size+programSelection(selected.programs).length+(mode==='all'?trainingSelection(selected).length:0);
     nodes.count.textContent = `${count} ${count === 1 ? 'seleccionat' : 'seleccionats'}`;
   }
   function programCategoryAge(c){
@@ -575,6 +577,29 @@
       programCatalogFailed=false;
     }).catch(()=>{programCatalogFailed=true;}).finally(()=>{programRequest=null;showPrograms();});
     return programRequest;
+  }
+  function showTrainingTypes(){
+    const section=document.createElement('section'), heading=document.createElement('h2'), count=document.createElement('small'),list=document.createElement('div');
+    section.className='zok-favorite-group';section.id='zok-training-favorites';
+    heading.textContent='Entrenaments';heading.append(count);
+    list.className='zok-favorite-list';
+    const choices=trainingTypes(), marked=new Set(trainingSelection(selected));
+    const sync=()=>{count.textContent=marked.size+' / '+choices.length;};
+    sync();
+    const info=document.createElement('p');info.className='zok-favorite-empty';
+    info.textContent='Escull els tipus d’entrenament públics que vols veure a Inici. Els teus entrenaments privats i compartits amb tu es mantenen.';
+    list.append(info);
+    for(const choice of choices){
+      const row=document.createElement('label'),input=document.createElement('input'),label=document.createElement('span');
+      row.className='zok-favorite-option';input.type='checkbox';input.checked=marked.has(choice.id);
+      label.className='zok-favorite-option-label';label.textContent=choice.label;
+      input.addEventListener('change',()=>{
+        if(input.checked)marked.add(choice.id);else marked.delete(choice.id);
+        selected.trainingTypes=choices.filter(t=>marked.has(t.id)).map(t=>t.id);sync();save();
+      });
+      row.append(input,label);list.append(row);
+    }
+    section.append(heading,list);return section;
   }
   function render() {
     catalog=fullCatalog?projectCatalog(fullCatalog,federationMode()):progressiveCatalog();
@@ -700,6 +725,7 @@
     }
     if(playerSection&&!nextGroups.contains(playerSection)){playerSection.hidden=false;nextGroups.append(playerSection);}
     nextGroups.append(showPrograms());
+    if(federationMode()==='all')nextGroups.append(showTrainingTypes());
     nodes.groups.replaceChildren(nextGroups);
     renderCount();
     window.dispatchEvent(new CustomEvent('zonaok:team-pickers-rendered'));

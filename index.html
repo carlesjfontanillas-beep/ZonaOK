@@ -380,7 +380,7 @@ body.zok-ui-detail[data-zok-ui-tab="classificacions"] #results-title,#zok-result
   .zok-favorite-empty-card a{justify-self:start;display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 13px;border-radius:11px;background:#ffbd78;color:#102c43;font-weight:800;text-decoration:none}
 </style>
 <script id="zok-favorites-first-visit">
-(()=>{try{const s=JSON.parse(localStorage.getItem('ZONAOK_FAVORITS_V1')||'{}');const any=(Array.isArray(s.clubs)&&s.clubs.some(Boolean))||(Array.isArray(s.teams)&&s.teams.some(Boolean))||(Array.isArray(s.programs)&&s.programs.some(x=>x?.programId));const key='ZONAOK_FAVORITS_ONBOARDING_V1';if(!any&&!localStorage.getItem(key)){localStorage.setItem(key,'1');location.replace('favorits.html?v=20261204-cerca-boxes2');}}catch(_){}})();
+(()=>{try{const s=JSON.parse(localStorage.getItem('ZONAOK_FAVORITS_V1')||'{}');const any=(Array.isArray(s.clubs)&&s.clubs.some(Boolean))||(Array.isArray(s.teams)&&s.teams.some(Boolean))||(Array.isArray(s.programs)&&s.programs.some(x=>x?.programId))||(Array.isArray(s.trainingTypes)&&s.trainingTypes.some(Boolean));const key='ZONAOK_FAVORITS_ONBOARDING_V1';if(!any&&!localStorage.getItem(key)){localStorage.setItem(key,'1');location.replace('favorits.html?v=20261204-cerca-boxes2');}}catch(_){}})();
 </script>
 
 <style id="zonaok-quick-imports">
@@ -3911,7 +3911,7 @@ function renderHomeCards(state=zonaokFavoriteState(),favorites=zonaokHomeFavorit
  const favoriteLeague=team=>mode==='esp'?state.teamLeagueIds?.[team.id]||'':'';
  zonaokSetHomeFavoriteTitle(document.getElementById('home-favorites-title'),teamFavorites,clubFavorites);
  const hasClubs=clubFavorites.length>0,hasTeams=teamFavorites.length>0;
- if(!hasClubs&&!hasTeams){
+ if(!hasClubs&&!hasTeams&&!(mode==='all'&&(window.ZonaOKFriendlies?.trainingFavoriteTypes?.(state)?.length||0))){
    box.classList.add('zok-home-no-favorites');
    if(window.ZonaOKFederacions?.mode==='ws'){box.append(favoriteHelpCard('Cap equip WS favorit','Selecciona un equip de World Skate Europe a Favorits per veure els seus partits aquí.'));$$('#home-count').textContent='0 partits';return;}
    if(mode==='esp'){box.append(favoriteHelpCard('Cap equip HE favorit','Selecciona els equips d’Hoquei Estatal que vols seguir des de Favorits. Els clubs no s’hi afegeixen automàticament.'));$$('#home-count').textContent='0 partits';return;}
@@ -5333,7 +5333,7 @@ window.ZonaOKRefreshMatches=window.ZonaOKRefreshSources=async function(){
   <script defer src="zonaok-live-incidents.js?v=20261222-acta-integrada1"></script>
   <script defer src="zonaok-compartir-privat.js?v=20261221-opcions-entrenament"></script>
   <script defer src="zonaok-photo-editor.js?v=20261221-fotos-zonaok1"></script>
-  <script defer src="zonaok-amistosos.js?v=20261222-edicio-cataleg1"></script>
+  <script defer src="zonaok-amistosos.js?v=20261222-entrenaments-favorits1"></script>
   <script defer src="zonaok-resultats-7dies.js?v=20261222-favorits-torneigs1"></script>
   <script defer src="zonaok-player-totals.js?v=20261216-actes-fitxes1"></script>
   <script defer src="zonaok-golejadors.js?v=20261220-fitxes-integrades1"></script>

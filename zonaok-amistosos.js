@@ -8,6 +8,13 @@ const TRAIN_TYPES=['Club o equip','Selecció catalana','Selecció espanyola','Se
 const TRAIN_LABELS={'Selecció catalana':'FECAPA - Selecció Catalana','Selecció espanyola':'RFEP - Selecció Espanyola','Selecció territorial':'FECAPA - Selecció territorial'};
 const trainingLabel=type=>Object.hasOwn(TRAIN_LABELS,type)?TRAIN_LABELS[type]:type;
 const trainingTypeChoices=()=>TRAIN_TYPES.map(id=>({id,label:trainingLabel(id)}));
+const trainingFavoriteTypes=state=>TRAIN_TYPES.filter(type=>Array.isArray(state?.trainingTypes)&&state.trainingTypes.includes(type));
+// Favorites are a display preference, not a permission grant. The public catalogue
+// stays intact and private/invited records never depend on these preferences.
+function followedTrainingRows(publicRows,ownRows,invited,selected,removed=new Set()){
+ const types=new Set(trainingFavoriteTypes(selected));
+ return withoutDuplicates(publicRows.filter(r=>types.has(r.type)),[...ownRows,...invited],trainingKey).filter(r=>!removed.has(r.id));
+}
 const text=(s,n)=>typeof s==='string'?s.trim().slice(0,n):'';
 const norm=s=>text(s,240).normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const pad=n=>String(n).padStart(2,'0');
@@ -888,7 +895,7 @@ async function syncPrivateSnapshot(client,spec,record,secret,api){
  return {snapshot,error};
 }
 
-if(typeof module!=='undefined'&&module.exports){module.exports={showOrganizedEvents,isProgramFavorite,programTeamMatches,tournamentCategoryTeams,tournamentFollowed,selectionCanFollowCandidate,bracketForAudience,personalTournamentRows,reachableGroupRanks,createOK3X3Overlay,readTrainingNote,writeTrainingNote,privateDeviceRecord,privateLocalSnapshot,privateEditedSnapshot,samePrivateSnapshot,syncPrivateSnapshot,privateBackupKeys,encryptPrivateBackup,decryptPrivateBackup,privateBackupSync,tournamentProjection,tournamentMatchId,tournamentFollowed,tournamentTeamRef,tournamentDisplayName,tournamentScoreSnapshot,tournamentPublicScoreRow,confirmTournamentPublicScore,entryColor,cardTones,trainingTypeChoices,friendlyCalendar,entryDetails,cleanRow,decode,encode,mergeRows,inPeriod,catalogFrom,categoryFamily,teamKey,scoresOnDevice,publicationMatch,isDay,localNow,cleanTraining,decodeTraining,encodeTraining,trainingKey,withoutDuplicates,TRAIN_TYPES,trainingCalendar,savePublicTraining,savePublicFriendly,publisherKeyFromInput,cleanSharedMatchDetail};return;}
+if(typeof module!=='undefined'&&module.exports){module.exports={trainingFavoriteTypes,followedTrainingRows,showOrganizedEvents,isProgramFavorite,programTeamMatches,tournamentCategoryTeams,tournamentFollowed,selectionCanFollowCandidate,bracketForAudience,personalTournamentRows,reachableGroupRanks,createOK3X3Overlay,readTrainingNote,writeTrainingNote,privateDeviceRecord,privateLocalSnapshot,privateEditedSnapshot,samePrivateSnapshot,syncPrivateSnapshot,privateBackupKeys,encryptPrivateBackup,decryptPrivateBackup,privateBackupSync,tournamentProjection,tournamentMatchId,tournamentFollowed,tournamentTeamRef,tournamentDisplayName,tournamentScoreSnapshot,tournamentPublicScoreRow,confirmTournamentPublicScore,entryColor,cardTones,trainingTypeChoices,friendlyCalendar,entryDetails,cleanRow,decode,encode,mergeRows,inPeriod,catalogFrom,categoryFamily,teamKey,scoresOnDevice,publicationMatch,isDay,localNow,cleanTraining,decodeTraining,encodeTraining,trainingKey,withoutDuplicates,TRAIN_TYPES,trainingCalendar,savePublicTraining,savePublicFriendly,publisherKeyFromInput,cleanSharedMatchDetail};return;}
 const document=root.document;
 root.ZonaOKProjectPublishedTournament=(program,records,official,removed=[])=>{
  const valid=[];
@@ -1571,7 +1578,7 @@ async function publicPrograms(){
   categories:p.categories.filter(c=>typeof c?.id==='string'&&typeof c.label==='string').map(c=>({id:c.id,label:c.label,teams:tournamentCategoryTeams(c)}))
  }));
 }
-if(catalogOnly){root.ZonaOKFriendlies={publicPrograms};return;}
+if(catalogOnly){root.ZonaOKFriendlies={publicPrograms,trainingTypeChoices,trainingFavoriteTypes};return;}
 async function refreshPublic(){
  if(publicRead)return publicRead;
  async function fetchPacket(url,decoder,shared=false){
@@ -1672,7 +1679,7 @@ function paint(){
  if(showOrganizer)playerRows.push(...invitedRows('friendly'));
  const generalRows=personalTournamentRows(playerRows,now,selected,clubMatch);
  const trainings=showOrganizer&&homeHost?readTrainings():{rows:[],error:''};
- const weekTrainings=showOrganizer?withoutDuplicates(publicTrainings,[...trainings.rows,...invitedRows('training')],trainingKey).filter(r=>!removedTraining.has(r.id)).map(r=>({...r,kind:'training'})):[];
+ const weekTrainings=showOrganizer?followedTrainingRows(publicTrainings,trainings.rows,invitedRows('training'),selected,removedTraining).map(r=>({...r,kind:'training'})):[];
  const homeRows=homeMatchFilter?generalRows.filter(r=>r.invitation||r.bracketDisplay||isProgramFavorite(r,selected)||programTeamSelections(r,selected).length||isOK3X3(r)||homeMatchFilter(r)||
    (r.tournament?.bracket&&personalTournamentSide(r,t=>selectionCanFollowCandidate(r,t,selected,clubMatch)))):generalRows;
  integrate(homeHost,[...homeRows,...weekTrainings].filter(r=>r.date>=w.start&&r.date<=w.end).sort(order),false,homeCount);
@@ -2915,7 +2922,7 @@ async function openTraining(record=null,duplicate=false){
          const localErrors=await persistDevices(saved.id,photoValue,photoState);
          if(localErrors.length){paint();status.textContent='Entrenament publicat. No s’ha pogut desar '+localErrors.join(' ni ')+' en aquest dispositiu.';return;}
          paint();
-         if(homeStatus)homeStatus.textContent='Entrenament publicat a l’agenda compartida.';
+         if(homeStatus){let following=false;try{following=trainingFavoriteTypes(JSON.parse(root.localStorage.getItem(FAVORITES_KEY)||'{}')).includes(saved.type);}catch{} homeStatus.textContent=following?'Entrenament publicat a l’agenda compartida.':'Entrenament publicat. Selecciona el seu tipus a Favorits per veure’l a Inici.';}
        }else{
          await writeTrainings([...state.rows.filter(r=>r.id!==row.id),row],state.raw);
          const localErrors=await persistDevices(row.id,photoValue,photoState);
@@ -3079,7 +3086,7 @@ function friendlyKeeperLog(rows,members,scope,id,name,now){
  return entries;
 }
 root.ZonaOKFriendlies={
- publicPrograms,
+ publicPrograms,trainingTypeChoices,trainingFavoriteTypes,
  openDraftMatch:(record,save)=>openFriendlyLive(record,null,false,save),
  async keeperLog(members,scope,id,name){await refreshPublic();return friendlyKeeperLog(allMatchEntries(read().rows).filter(r=>r.tournament||!removedFriendly.has(r.id)),members,scope,id,name,localNow());},
  renderWeek(w,calendar,matchFilter=null){week=w;saveICS=calendar;homeMatchFilter=typeof matchFilter==='function'?matchFilter:null;paint();},
