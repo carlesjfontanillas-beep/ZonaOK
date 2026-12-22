@@ -287,6 +287,8 @@ function open(row,url,initialTab='Resum',options={}){
  const parent=enclosing?.classList.contains('zok-tournament-in-app-view')?enclosing:null;
  const pos={x:scrollX,y:scrollY},d=el('dialog','zok-af-dialog');d.setAttribute('aria-label',friendly?'Detall del partit':'Acta del partit');if(friendly)d.classList.add('zok-af-friendly');active=d;
  const head=el('header','zok-af-header zok-af-match-header'),label=el('div',''),title=el('strong','',friendly?'DETALL DEL PARTIT':'ACTA DEL PARTIT');
+ // Start at the reading heading, not at the first actionable link/button of the dialog.
+ title.tabIndex=-1;title.setAttribute('autofocus','');title.setAttribute('role','heading');title.setAttribute('aria-level','2');title.style.outline='none';
  label.append(title);if(!friendly)root.ZonaOKFederacions?.markFederation(d,row,label);
  const official=el('a','zok-af-official','');official.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5H5v14h14v-8M14 4h6v6m0-6-9 9"/></svg><span>Acta FECAPA</span>';if(id?.url)official.href=id.url;official.target='_blank';official.rel='noopener noreferrer';official.title='Obre l’acta oficial de FECAPA';
  const close=button('',()=>d.close(),'zok-af-close');close.setAttribute('aria-label','Torna enrere');close.title='Torna enrere';close.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H4m7-7-7 7 7 7"/></svg>';head.append(label);if(!isWS&&!isHE&&id?.url)head.append(official);head.append(close);
@@ -382,9 +384,15 @@ function open(row,url,initialTab='Resum',options={}){
   if(!loading)content.append(el('p','zok-af-muted',(isWS?'Font: WSE':isHE?'Font: RFEP':'Font: FECAPA')+' · Dades publicades a ZonaOK. Les dades poden ser parcials.'));
  }
  const timer=communityReader?setInterval(()=>{if(current==='Incidències')void loadCommunity();},12000):0;
- d.addEventListener('close',()=>{if(timer)clearInterval(timer);d.remove();if(active===d){active=null;requestAnimationFrame(()=>scrollTo(pos.x,pos.y))}},{once:true});
+ let nativeFallback=false;
+ d.addEventListener('close',()=>{if(timer)clearInterval(timer);d.remove();if(active===d){active=null;
+   // The app-dialog stack restores its own opener. Restore explicitly only for the native fallback.
+   if(nativeFallback&&source?.isConnected&&source!==document.body)source.focus?.({preventScroll:true});
+   requestAnimationFrame(()=>scrollTo(pos.x,pos.y));}},{once:true});
  render();
- if((enclosing&&!parent)||!root.ZonaOKAppDialogs?.open(d,parent,source))d.showModal();
+ if((enclosing&&!parent)||!root.ZonaOKAppDialogs?.open(d,parent,source)){nativeFallback=true;d.showModal();}
+ // Safari may ignore autofocus on a non-interactive element in a dynamically created dialog.
+ title.focus({preventScroll:true});
  if(friendly)return {refresh(){if(d.open)render();}};
  if(current==='Incidències')void loadCommunity();if(!id.matchId&&!isHE&&!isWS)return;const keepers=root.ZonaOKKeepers, keeperKey=keepers?.recordKey(isWS?'WS':isHE?'HE':'HC',id.leagueId,id.matchId);
  if(keeperKey)keepers.loadPublic(keeperKey,state=>{

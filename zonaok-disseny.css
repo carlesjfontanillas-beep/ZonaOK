@@ -195,3 +195,72 @@ body main.app > .mast #refresh-home[hidden]{display:none!important}
 .zok-ranking-embedded .zok-pref-tabs{margin-inline:0!important}
 .zok-ranking-embedded .zok-pref-panel{padding-inline:0!important}
 #results-list h3.zok-taula-titol{border-left:0!important}
+
+/* Accessos E · C · P · J: mateixa barra de secció que el detall d'acta.
+   Els títols i contextos es mantenen; només es comparteix la presentació. */
+html body.zok-eq-mode main.app > #zok-equips-page,
+html body.zok-recent-mode main.app > #zok-resultats-7dies:not([hidden]),
+html body[data-zok-ui-tab="classificacions"] main.app > #results-section:not(.hide){
+  margin-top:0!important;
+}
+html body.zok-eq-mode main.app > #zok-equips-page{padding-top:0!important}
+html body.zok-home-shell:is(.zok-recent-mode,[data-zok-ui-tab="classificacions"]){padding-top:0!important}
+html:not(.zok-scorers-frame) body:has(>main.app.zok-jp-app){padding-top:0!important}
+html:not(.zok-scorers-frame) body > main.app.zok-jp-app,
+html:not(.zok-scorers-frame) body > main.app.zok-jp-app > .mast,
+html:not(.zok-scorers-frame) body > .bottom.zok-jp-bottom{
+  width:min(100%,1024px)!important;max-width:1024px!important;box-sizing:border-box;
+}
+html:not(.zok-scorers-frame) body > main.app.zok-jp-app > .mast{
+  inset-inline:0!important;transform:none!important;margin-inline:auto;
+}
+html:not(.zok-scorers-frame) body main.app.zok-jp-app > #jp-search-panel{margin-top:0!important}
+/* L'avís federatiu, si cal mostrar-lo, conserva el seu espai i visibilitat. */
+html body[data-zok-ui-tab="classificacions"] main.app > .zok-fed-preview-note:not([hidden]){margin-bottom:7px!important}
+html body main.app :is(#zok-equips-page>.zok-eq-pageheading,#zok-resultats-7dies>.section-head,#jp-search-panel>.section-head),
+html body[data-zok-ui-tab="classificacions"] main.app #results-section>.section-head{
+  box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:space-between;
+  height:var(--zok-secondary-bar-height,40px)!important;
+  min-height:var(--zok-secondary-bar-height,40px)!important;
+  max-height:var(--zok-secondary-bar-height,40px)!important;
+  flex-shrink:0!important;width:100%;margin:0 0 7px!important;padding:4px 11px!important;gap:7px!important;
+  background:#0a2335;border-bottom:1px solid #6396b665;
+}
+html body main.app :is(#zok-resultats-7dies,#jp-search-panel)>.section-head>div,
+html body[data-zok-ui-tab="classificacions"] main.app #results-section>.section-head>div{
+  display:flex!important;flex:1;align-items:center;gap:6px;min-width:0;
+}
+html body main.app :is(#zok-equips-page>.zok-eq-pageheading,#zok-resultats-7dies>.section-head,#jp-search-panel>.section-head) h2,
+html body[data-zok-ui-tab="classificacions"] main.app #results-section>.section-head h2{
+  order:-1;font-size:clamp(14px,4vw,17px)!important;font-weight:750!important;line-height:1.05!important;
+  letter-spacing:0!important;text-transform:uppercase!important;color:var(--zok-ui-gold,#fbc252)!important;
+  margin:0!important;min-width:0;flex-shrink:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+html body main.app #zok-equips-page>.zok-eq-pageheading{justify-content:flex-start}
+html body main.app :is(#zok-equips-page>.zok-eq-pageheading>small,#zok-resultats-7dies>.section-head .overline,#jp-search-panel>.section-head .overline),
+html body[data-zok-ui-tab="classificacions"] main.app #results-section>.section-head .overline{
+  min-width:0;max-width:100%;display:block!important;font-size:9px!important;font-weight:700!important;
+  line-height:1.1!important;letter-spacing:0!important;text-transform:uppercase!important;color:#b9cddd!important;
+  margin:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+html body main.app #zok-resultats-7dies>.section-head>.section-tag,
+html body[data-zok-ui-tab="classificacions"] main.app #results-section>.section-head>:is(button,.section-tag):not([hidden]){
+  font-size:11px!important;min-height:var(--zok-secondary-button-size,30px)!important;height:var(--zok-secondary-button-size,30px)!important;
+  display:inline-flex;align-items:center;flex:none;margin:0!important;padding:0 6px!important;line-height:1!important;white-space:nowrap;
+}
+/* Els dos panells de l'index ja distribueixen els fills amb gap:7px.
+   El títol no suma un segon marge al gap. */
+html body.zok-recent-mode main.app #zok-resultats-7dies:not([hidden]),
+html body[data-zok-ui-tab="classificacions"] main.app #results-section:not(.hide){display:flex!important;flex-direction:column;gap:7px!important}
+/* Dos identificadors per superar l'especificitat dels selectors :is()
+   de ritme compartit de més amunt (que contenen també dos identificadors). */
+html body.zok-recent-mode main.app #zok-resultats-7dies#zok-resultats-7dies:not([hidden])> *,
+html body[data-zok-ui-tab="classificacions"] main.app #results-section#results-section:not(.hide)> *{
+  margin-block:0!important;margin-top:0!important;margin-bottom:0!important;
+}
+@media(max-width:350px){
+  html body main.app :is(#zok-equips-page>.zok-eq-pageheading,#zok-resultats-7dies>.section-head,#jp-search-panel>.section-head),
+  html body[data-zok-ui-tab="classificacions"] main.app #results-section>.section-head{padding-inline:7px!important;gap:5px!important}
+  html body main.app :is(#zok-resultats-7dies,#jp-search-panel)>.section-head>div,
+  html body[data-zok-ui-tab="classificacions"] main.app #results-section>.section-head>div{gap:4px}
+}

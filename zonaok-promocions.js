@@ -145,7 +145,7 @@
     }else if(c.kind==='support' && c.opening===50){
       const heart=element('div');heart.className='zp-heart';heart.append(icon('heart'));dialog.append(heart);
     }
-    const title=element('h2',text(c.title));title.id='zok-promo-title';
+    const title=element('h2',text(c.title));title.id='zok-promo-title';title.tabIndex=-1;title.setAttribute('autofocus','');title.style.outline='none';
     const underline=element('div');underline.className='zp-underline';dialog.append(title,underline);
     const message=element('p',text(c.message));message.id='zok-promo-message';
     if(c.kind==='help'&&c.opening===20){
@@ -225,7 +225,7 @@
         catch{dialog.close();return false;}
       }else if(!save({...state,shown:[...state.shown,c.id]})){dialog.close();return false;}
     }
-    close.focus({preventScroll:true});return true;
+    title.focus({preventScroll:true});return true;
   }
   async function opening(autoCampaigns = true) {
     if (busy || document.visibilityState !== 'visible') return;

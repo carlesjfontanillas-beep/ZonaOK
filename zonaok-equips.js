@@ -88,24 +88,25 @@ function teamScreen(title,source=document.activeElement){
  const previous=source?.closest('.zok-eq-dialog[open]'),current=teamScreens.get(previous);
  if(current)return current.push(source);
  const enclosing=source?.closest('dialog[open]');
- const d=el('dialog','zok-eq-dialog'),head=el('header','zok-eq-head'),stack=[];
+ const d=el('dialog','zok-eq-dialog'),head=el('header','zok-eq-head'),heading=el('strong','',title),stack=[];
  d.setAttribute('aria-label',title);
+ heading.tabIndex=-1;heading.setAttribute('autofocus','');heading.setAttribute('role','heading');heading.setAttribute('aria-level','2');heading.style.outline='none';
  const back=button('',()=>{
    if(stack.length===1){d.close();return;}
    const leaving=stack.pop();leaving.body.remove();
    leaving.body.dispatchEvent(new Event('zok-eq-dismiss'));
    d.append(stack.at(-1).body);stack.at(-1).body.scrollTop=leaving.scroll;
-   if(leaving.source?.isConnected)leaving.source.focus({preventScroll:true});else back.focus({preventScroll:true});
+   if(leaving.source?.isConnected)leaving.source.focus({preventScroll:true});else heading.focus({preventScroll:true});
  },'zok-eq-close');
  back.setAttribute('aria-label','Torna enrere');back.title='Torna enrere';
  back.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H4m7-7-7 7 7 7"/></svg>';
- head.append(el('strong','',title),back);d.append(head);document.body.append(d);
+ head.append(heading,back);d.append(head);document.body.append(d);
  const push=source=>{
    const prior=stack.at(-1),scroll=prior?.body.scrollTop||0;
    prior?.body.remove();
    const body=el('div','zok-eq-body');d.append(body);
    stack.push({body,source,scroll});
-   back.focus({preventScroll:true});
+   heading.focus({preventScroll:true});
    const isActive=()=>d.open&&stack.at(-1)?.body===body;
    return {d,body,isActive,back:()=>{if(isActive())back.click()}};
  };
