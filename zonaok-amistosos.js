@@ -3008,7 +3008,7 @@ async function openTraining(record=null,duplicate=false){
    const actions=make('div','zok-friendly-line');actions.append(save);
    const photoPublishWrap=make('label','zok-training-photo-publish');
    const photoPublish=make('input');photoPublish.type='checkbox';photoPublish.checked=false;
-   photoPublishWrap.style.cssText='grid-column:1/-1;display:flex;align-items:center;gap:7px;min-width:0;font-size:13px';
+   photoPublishWrap.style.cssText='display:flex;align-items:center;gap:6px;min-width:0;font-size:13px;overflow-wrap:anywhere';
    photoPublish.style.cssText='flex:none;width:19px;height:19px;min-height:19px;margin:0';
    photoPublishWrap.append(photoPublish,make('span','','Publica la foto'));
    const syncPhotoVisibility=isPublic=>{
@@ -3052,8 +3052,11 @@ async function openTraining(record=null,duplicate=false){
      field.style.setProperty('width','100%','important');field.style.setProperty('min-width','0','important');field.style.setProperty('max-width','100%','important');
    }
    const photoHelp=photoField.querySelector('.zok-training-photo-privacy');
-   photoClock.append(photoField,clockLine,photoPublishWrap);
-   if(photoHelp){photoHelp.style.cssText='grid-column:1/-1;color:#c3d9eb;font-size:12px;line-height:1.3';photoClock.append(photoHelp);}
+   const photoClockDetails=make('div','zok-training-photo-clock-details');
+   photoClockDetails.style.cssText='display:grid;grid-template-columns:minmax(0,1fr);gap:7px;align-content:start;min-width:0;overflow-wrap:anywhere';
+   photoClockDetails.append(clockLine,photoPublishWrap);
+   if(photoHelp){photoHelp.style.cssText='color:#c3d9eb;font-size:12px;line-height:1.3';photoClockDetails.append(photoHelp);}
+   photoClock.append(photoField,photoClockDetails);
    fields.append(type.box,noteField,photoClock,venue.box,category.box,color.wrap,visibility.box);
    dock.append(status,actions);form.append(fields,dock);
    form.onsubmit=async(event)=>{
@@ -3104,7 +3107,7 @@ async function openTraining(record=null,duplicate=false){
          }
          if(localErrors.length){paint();status.textContent='Entrenament publicat'+(wantsPhoto?' i foto pública verificada':'')+'. No s’ha pogut desar '+localErrors.join(' ni ')+' en aquest dispositiu.';return;}
          paint();
-         if(homeStatus){let following=false;try{following=trainingFavoriteTypes(JSON.parse(root.localStorage.getItem(FAVORITES_KEY)||'{}')).includes(saved.type);}catch{} homeStatus.textContent=(following?'Entrenament publicat a l’agenda compartida.':'Entrenament publicat. Selecciona el seu tipus a Favorits per veure’l a Inici.')+(wantsPhoto?' Foto pública verificada.':'');}
+         if(homeStatus){let following=false;try{following=trainingFavoriteTypes(JSON.parse(root.localStorage.getItem(FAVORITES_KEY)||'{}')).includes(saved.type);}catch{} homeStatus.textContent=following?'':'Selecciona el tipus d’entrenament a Favorits per veure’l a Inici.';}
        }else{
          await writeTrainings([...state.rows.filter(r=>r.id!==row.id),row],state.raw);
          const localErrors=await persistDevices(row.id,photoValue,photoState);
