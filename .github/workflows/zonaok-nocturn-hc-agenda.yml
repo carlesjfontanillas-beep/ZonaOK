@@ -38,7 +38,36 @@ jobs:
         id: gate
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/zonaok_nocturn.py gate --sport hc --minutes 41 --agenda
+        run: |
+          # El repàs de les 05:00 queda només com a recuperació si el torn de les 02:00 no ha acabat bé.
+          if python3 - <<'PY'
+          import json, subprocess
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+          madrid=ZoneInfo("Europe/Madrid")
+          today=datetime.now(madrid).date()
+          try:
+              runs=json.loads(subprocess.check_output(["gh","run","list","--workflow","browse-ai-import-preview.yml","--event","schedule","--limit","10","--json","databaseId,createdAt"],text=True))
+              for run in runs:
+                  created=datetime.fromisoformat(run["createdAt"].replace("Z","+00:00")).astimezone(madrid)
+                  if created.date()!=today:continue
+                  jobs=json.loads(subprocess.check_output(["gh","run","view",str(run["databaseId"]),"--json","jobs"],text=True))["jobs"]
+                  for job in jobs:
+                      steps={s["name"]:s["conclusion"] for s in job.get("steps",[])}
+                      if (job["conclusion"]=="success" and
+                          steps.get("Capturar agenda a FECAPA amb navegador real")=="success" and
+                          steps.get("Publicar només si l'usuari ho activa")=="success"):
+                          print("Agenda ja revisada a les 02:00")
+                          raise SystemExit(0)
+          except (OSError,ValueError,KeyError,subprocess.CalledProcessError):
+              print("No es pot confirmar el torn de les 02:00; conservar recuperació.")
+          raise SystemExit(1)
+          PY
+          then
+            echo 'run=false' >> "$GITHUB_OUTPUT"
+          else
+            python3 scripts/zonaok_nocturn.py gate --sport hc --minutes 41 --agenda
+          fi
   importar:
     name: "ZonaOK Nocturn - HC Agenda"
     needs: guard
