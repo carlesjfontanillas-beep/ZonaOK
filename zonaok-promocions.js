@@ -79,15 +79,19 @@
     s.setAttribute('stroke-linecap','round'); s.setAttribute('stroke-linejoin','round');
     s.setAttribute('aria-hidden','true'); s.innerHTML = icons[name] || icons.star; return s;
   }
-  function show(c, state, preview = false, firstMode = '') {
-    if (document.visibilityState !== 'visible' || document.querySelector('#zok-promo-dialog')) return false;
-    const dialog = element('dialog');
+  function show(c, state, preview = false, firstMode = '', gallery = null) {
+    const current=document.querySelector('#zok-promo-dialog');
+    const continuing=!!(gallery?.dialog?.open&&current===gallery.dialog);
+    if(document.visibilityState!=='visible'||(current&&!continuing))return false;
+    const dialog=continuing?gallery.dialog:element('dialog');
     if (typeof dialog.showModal !== 'function') return false;
+    if(continuing)dialog.replaceChildren();
     dialog.id = 'zok-promo-dialog';
-    if(c.kind==='welcome')dialog.classList.add('zp-welcome');
+    dialog.classList.toggle('zp-welcome',c.kind==='welcome');
+    dialog.classList.toggle('zp-gallery',!!gallery);
     dialog.setAttribute('aria-labelledby','zok-promo-title');
     dialog.setAttribute('aria-describedby','zok-promo-message');
-    const style = element('style', `
+    const style = gallery?.style||element('style', `
       #zok-promo-dialog{box-sizing:border-box;width:min(92vw,400px);max-height:88vh;max-height:88dvh;overflow:auto;overscroll-behavior:contain;border:2px solid #7295b0;border-radius:22px;padding:14px 20px 20px;background:linear-gradient(155deg,#082a45,#061d33 80%);color:#f2f7fb;text-align:center;box-shadow:0 12px 50px #0009;font:inherit;margin:auto}
       #zok-promo-dialog::backdrop{background:rgba(0,12,25,.76)}
       #zok-promo-dialog *{box-sizing:border-box} #zok-promo-dialog button{font:inherit;cursor:pointer}
@@ -129,6 +133,20 @@
       #zok-promo-dialog.zp-welcome .zp-step p{font-size:12.5px}
       #zok-promo-dialog.zp-welcome .zp-link{margin:8px 0}
       #zok-promo-dialog.zp-welcome .zp-dismiss{min-height:42px;margin-top:8px}
+      #zok-promo-dialog.zp-gallery{touch-action:pan-y pinch-zoom}
+      #zok-promo-dialog .zp-gallery-toolbar{display:grid;grid-template-columns:38px minmax(0,1fr) 38px;align-items:center;gap:4px;padding:4px 0 8px;margin:0 0 8px;border-block-end:1px solid #7295b055}
+      #zok-promo-dialog .zp-gallery-arrow{display:grid;place-items:center;box-sizing:border-box;width:38px;height:34px;padding:0;min-width:0;background:#143d5b;color:#ffd54a;border:1px solid #c5a35b;border-radius:10px}
+      #zok-promo-dialog .zp-gallery-arrow svg{width:20px;height:20px;color:inherit}
+      #zok-promo-dialog .zp-gallery-arrow:disabled{opacity:.35;cursor:default}
+      #zok-promo-dialog .zp-gallery-count{font-size:13px;font-weight:800;color:#ffd54a;line-height:1.2}
+      #zok-promo-dialog .zp-gallery-dots{grid-column:1/-1;display:grid;grid-template-columns:repeat(var(--zp-gallery-count,1),minmax(0,1fr));gap:2px;max-width:290px;width:100%;margin:auto}
+      #zok-promo-dialog .zp-gallery-dot{display:grid;place-items:center;width:100%;height:24px;padding:0;border:0;border-radius:5px;background:none;color:#b4d2e8;min-width:0}
+      #zok-promo-dialog .zp-gallery-dot::before{content:'';display:block;width:7px;height:7px;background:#95adc1;border-radius:50%}
+      #zok-promo-dialog .zp-gallery-dot[aria-current="true"]::before{width:10px;height:10px;background:#ffd54a}
+      #zok-promo-dialog .zp-gallery-hint{grid-column:1/-1;font-size:11px;color:#b4d2e8;line-height:1.15}
+      #zok-promo-dialog .zp-gallery-slide{min-width:0;overflow-wrap:anywhere}
+      #zok-promo-dialog .zp-gallery-slide>img{display:block;margin:6px auto;max-width:100%;height:auto;object-fit:contain}
+      @media(max-width:350px){#zok-promo-dialog.zp-gallery{padding-inline:12px}#zok-promo-dialog .zp-gallery-toolbar{margin-bottom:5px;gap:3px}}
     `);
     const button = (label, cls, handler) => {
       const b=element('button',label); b.type='button'; b.className=cls;
@@ -139,14 +157,19 @@
     const brand=element('div','Zona'); brand.className='zp-brand'; brand.append(element('span','OK'));
     const strap=element('div','El teu hoquei'); strap.className='zp-strap';
     dialog.append(close,brand,strap);
-    if(preview){const mark=element('div','PREVISUALITZACIÓ · '+c.opening+'a obertura');mark.className='zp-preview';dialog.append(mark);}
+    const content=gallery?element('div'):dialog;
+    if(gallery){
+      content.className='zp-gallery-slide';content.setAttribute('role','group');content.setAttribute('aria-label','Ajuda '+(gallery.index+1)+' de '+gallery.campaigns.length);
+      dialog.append(galleryToolbar(gallery,button),content);
+    }
+    if(preview){const mark=element('div','PREVISUALITZACIÓ · '+c.opening+'a obertura');mark.className='zp-preview';content.append(mark);}
     if(c.kind==='support' && c.opening===100){
-      const milestone=element('div','100');milestone.className='zp-milestone';milestone.append(element('small','obertures'));dialog.append(milestone);
+      const milestone=element('div','100');milestone.className='zp-milestone';milestone.append(element('small','obertures'));content.append(milestone);
     }else if(c.kind==='support' && c.opening===50){
-      const heart=element('div');heart.className='zp-heart';heart.append(icon('heart'));dialog.append(heart);
+      const heart=element('div');heart.className='zp-heart';heart.append(icon('heart'));content.append(heart);
     }
     const title=element('h2',text(c.title));title.id='zok-promo-title';title.tabIndex=-1;title.setAttribute('autofocus','');title.style.outline='none';
-    const underline=element('div');underline.className='zp-underline';dialog.append(title,underline);
+    const underline=element('div');underline.className='zp-underline';content.append(title,underline);
     const message=element('p',text(c.message));message.id='zok-promo-message';
     if(c.kind==='help'&&c.opening===20){
       const phrase='el logo de ZonaOK o la icona de la casa';
@@ -168,9 +191,9 @@
         }
       }
     }
-    dialog.append(message);
+    content.append(message);
     const imgUrl=safeUrl(c.image,true);
-    if(imgUrl){const img=element('img');img.src=imgUrl;img.alt=text(c.imageAlt);img.style.cssText='max-width:100%;max-height:180px;object-fit:contain';img.addEventListener('error',()=>img.remove(),{once:true});dialog.append(img);}
+    if(imgUrl){const img=element('img');img.src=imgUrl;img.alt=text(c.imageAlt);img.style.cssText='max-width:100%;max-height:180px;object-fit:contain';img.addEventListener('error',()=>img.remove(),{once:true});content.append(img);}
     if(c.kind==='welcome'){
       const steps=element('div');
       for(const step of Array.isArray(c.steps)?c.steps:[]){
@@ -183,7 +206,7 @@
         copy.append(element('strong',text(step.title)),detail);
         row.append(icon(step.icon),copy);steps.append(row);
       }
-      dialog.append(steps);
+      content.append(steps);
     }
     if(c.kind==='support'){
       const status=element('p');status.className='zp-status';status.setAttribute('role','status');
@@ -201,32 +224,125 @@
       share.append(icon('network'),element('span','Comparteix-la a les xarxes'));
       const support=button('','zp-action',()=>{if(phone)void copyValue(phone,'Número de Bizum copiat!');});
       support.append(icon('phone'),element('span','Col·labora amb un Bizum'));
-      actions.append(share,support);dialog.append(actions);
+      actions.append(share,support);content.append(actions);
       if(phone){
         const number=button('','zp-number',()=>void copyValue(phone,'Número de Bizum copiat!'));
         number.append(element('span',phone.replace(/(\d{3})(?=\d)/g,'$1 ')),icon('copy'));
-        number.setAttribute('aria-label','Copia el número de Bizum '+phone);dialog.append(number);
+        number.setAttribute('aria-label','Copia el número de Bizum '+phone);content.append(number);
       }
-      dialog.append(status);
+      content.append(status);
     }
     if(c.kind==='help'){const tip=element('div');tip.className='zp-heart';tip.append(icon(c.icon||'star'));title.before(tip);}
     const url=safeUrl(c.buttonUrl);
-    if(url&&text(c.buttonText)){const link=element('a',text(c.buttonText));link.className='zp-link';link.href=url;link.target=firstMode?'_self':'_blank';link.rel='noopener noreferrer';
+    if(url&&text(c.buttonText)){const link=element('a',text(c.buttonText));link.className='zp-link';link.href=url;const internal=new URL(url).origin===base.origin&&new URL(url).pathname.startsWith(base.pathname);
+      link.target=firstMode||(gallery&&internal)?'_self':'_blank';link.rel='noopener noreferrer';
       if(firstMode&&new URL(url).pathname===location.pathname)link.addEventListener('click',e=>{e.preventDefault();dialog.close();});
-      dialog.append(link);}
-    dialog.append(button(text(c.dismissText)||'Tancar','zp-dismiss',()=>dialog.close()));
-    if(c.kind==='help'){const skip=button('No vull veure més consells d’ajuda','zp-no-help',()=>{if(!preview){const current=read();if(!save({...current,hideHelp:true}))return;}dialog.close();});dialog.append(skip);}
-    const previous=document.activeElement;
-    dialog.addEventListener('close',()=>{dialog.remove();style.remove();if(previous&&previous.isConnected)previous.focus({preventScroll:true});},{once:true});
+      if(gallery&&internal)link.addEventListener('click',e=>{if(new URL(url).href===location.href)e.preventDefault();dialog.close();});
+      content.append(link);}
+    content.append(button(text(c.dismissText)||'Tancar','zp-dismiss',()=>dialog.close()));
+    if(c.kind==='help'&&!gallery){const skip=button('No vull veure més consells d’ajuda','zp-no-help',()=>{if(!preview){const current=read();if(!save({...current,hideHelp:true}))return;}dialog.close();});content.append(skip);}
+    if(continuing){
+      dialog.scrollTop=0;title.focus({preventScroll:true});
+      if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&typeof content.animate==='function')
+        content.animate([{opacity:.55,transform:'translateX('+(gallery.direction>0?'10px':'-10px')+')'},{opacity:1,transform:'translateX(0)'}],{duration:160,easing:'ease-out'});
+      return true;
+    }
+    const previous=gallery?.opener||document.activeElement;
+    dialog.addEventListener('close',()=>{
+      dialog.remove();style.remove();
+      if(gallery){gallery.dialog=null;gallery.style=null;gallery.opener.setAttribute('aria-expanded','false');}
+      if(previous&&previous.isConnected)previous.focus({preventScroll:true});
+    },{once:true});
     document.head.append(style);document.body.append(dialog);
     try{dialog.showModal();}catch{dialog.remove();style.remove();return false;}
-    if(!preview){
+    if(gallery){gallery.dialog=dialog;gallery.style=style;gallery.opener.setAttribute('aria-expanded','true');attachGalleryGestures(gallery);}
+    if(!preview&&!gallery){
       if(firstMode){
         try{localStorage.setItem(WELCOME_KEY+firstMode,'1');if(localStorage.getItem(WELCOME_KEY+firstMode)!=='1')throw Error('storage');}
         catch{dialog.close();return false;}
       }else if(!save({...state,shown:[...state.shown,c.id]})){dialog.close();return false;}
     }
     title.focus({preventScroll:true});return true;
+  }
+  function galleryToolbar(gallery,button){
+    const toolbar=element('nav');toolbar.className='zp-gallery-toolbar';toolbar.setAttribute('aria-label','Navegació de les ajudes');
+    const arrow=(direction,label)=>{
+      const b=button('','zp-gallery-arrow',()=>gallery.go(gallery.index+direction));
+      b.setAttribute('aria-label',label);b.title=label;
+      const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+      svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','2.1');svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');svg.setAttribute('aria-hidden','true');
+      svg.innerHTML=direction<0?'<path d="m15 6-6 6 6 6"/>':'<path d="m9 6 6 6-6 6"/>';b.append(svg);return b;
+    };
+    const previous=arrow(-1,'Ajuda anterior'),next=arrow(1,'Ajuda següent');
+    previous.disabled=gallery.index===0;next.disabled=gallery.index===gallery.campaigns.length-1;
+    const count=element('span','Ajuda '+(gallery.index+1)+' / '+gallery.campaigns.length);count.className='zp-gallery-count';count.setAttribute('aria-live','polite');count.setAttribute('aria-atomic','true');
+    toolbar.append(previous,count,next);
+    const dots=element('div');dots.className='zp-gallery-dots';dots.setAttribute('role','group');dots.setAttribute('aria-label','Tria una ajuda');dots.style.setProperty('--zp-gallery-count',String(gallery.campaigns.length));
+    for(let i=0;i<gallery.campaigns.length;i++){
+      const dot=button('','zp-gallery-dot',()=>gallery.go(i));
+      dot.setAttribute('aria-label','Ajuda '+(i+1)+': '+text(gallery.campaigns[i].title));dot.title=text(gallery.campaigns[i].title);
+      if(i===gallery.index)dot.setAttribute('aria-current','true');
+      dots.append(dot);
+    }
+    toolbar.append(dots);
+    const hint=element('span','Llisca cap als costats per veure més ajudes');hint.className='zp-gallery-hint';toolbar.append(hint);
+    return toolbar;
+  }
+  function attachGalleryGestures(gallery){
+    const d=gallery.dialog;let touch=null;
+    d.addEventListener('touchstart',event=>{
+      if(event.touches.length!==1){touch=null;return;}
+      const t=event.touches[0];touch={x:t.clientX,y:t.clientY,id:t.identifier,axis:null};
+    },{passive:true});
+    d.addEventListener('touchmove',event=>{
+      if(!touch||event.touches.length!==1){touch=null;return;}
+      const t=event.touches[0];if(t.identifier!==touch.id){touch=null;return;}
+      const dx=t.clientX-touch.x,dy=t.clientY-touch.y;
+      if(!touch.axis&&Math.max(Math.abs(dx),Math.abs(dy))>=12){
+        if(Math.abs(dx)>Math.abs(dy)*1.25)touch.axis='x';
+        else if(Math.abs(dy)>Math.abs(dx)*1.1)touch.axis='y';
+      }
+      if(touch.axis==='x'&&event.cancelable)event.preventDefault();
+    },{passive:false});
+    d.addEventListener('touchend',event=>{
+      const start=touch;touch=null;if(!start||event.touches.length||start.axis==='y')return;
+      const t=Array.from(event.changedTouches).find(x=>x.identifier===start.id);if(!t)return;
+      const dx=t.clientX-start.x,dy=t.clientY-start.y;
+      if(Math.abs(dx)>=42&&Math.abs(dx)>Math.abs(dy)*1.35){
+        if(event.cancelable)event.preventDefault();
+        gallery.go(gallery.index+(dx<0?1:-1));
+      }
+    },{passive:false});
+    d.addEventListener('touchcancel',()=>{touch=null;},{passive:true});
+    d.addEventListener('keydown',event=>{
+      if(event.defaultPrevented||event.altKey||event.ctrlKey||event.metaKey||!['ArrowLeft','ArrowRight'].includes(event.key))return;
+      if(event.target?.closest?.('input,textarea,select,[contenteditable="true"]'))return;
+      event.preventDefault();gallery.go(gallery.index+(event.key==='ArrowRight'?1:-1));
+    });
+  }
+  let galleryPending=false;
+  async function manualHelp(opener){
+    if(galleryPending||document.querySelector('#zok-promo-dialog'))return;
+    galleryPending=true;opener.setAttribute('aria-busy','true');
+    try{
+      const response=await fetch(new URL('promocions.json',base),{cache:'no-store',credentials:'same-origin'});
+      if(!response.ok)throw Error('Ajuda no disponible');
+      const cfg=await response.json();
+      const campaigns=cfg?.schema===1&&Array.isArray(cfg.campaigns)?cfg.campaigns.filter(c=>c&&text(c.id)&&text(c.title)&&text(c.message)):[];
+      if(!campaigns.length)throw Error('Ajuda no disponible');
+      const gallery={campaigns,index:0,direction:1,opener,dialog:null,style:null,go(index){
+        if(!this.dialog?.open||!Number.isInteger(index)||index<0||index>=this.campaigns.length||index===this.index)return;
+        const old=this.index;this.direction=index>old?1:-1;this.index=index;
+        if(!show(this.campaigns[index],null,false,'',this))this.index=old;
+      }};
+      show(campaigns[0],null,false,'',gallery);
+    }catch{
+      const message='Ara no s’ha pogut obrir l’ajuda. Torna-ho a provar.';
+      if(typeof window.toast==='function')window.toast(message);else window.alert(message);
+    }finally{galleryPending=false;opener.removeAttribute('aria-busy');}
+  }
+  function bindManualHelp(){
+    const opener=document.getElementById('zok-help-gallery-open');if(opener)opener.addEventListener('click',()=>void manualHelp(opener));
   }
   async function opening(autoCampaigns = true) {
     if (busy || document.visibilityState !== 'visible') return;
@@ -284,6 +400,7 @@
   });
   window.addEventListener('pagehide', () => { hiddenAt = null; });
   window.addEventListener('pageshow', event => { if (event.persisted) hiddenAt = null; });
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bindManualHelp,{once:true});else bindManualHelp();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initial, {once:true});
   else initial();
 })();
