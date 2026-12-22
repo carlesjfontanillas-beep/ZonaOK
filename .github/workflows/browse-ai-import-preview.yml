@@ -20,13 +20,43 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Recuperar i validar extraccions existents
+      - name: Detectar identificadors de noves extraccions
+        id: taskids
         shell: bash
         env:
           BROWSE_AI_API_KEY: ${{ secrets.BROWSE_AI_API_KEY }}
         run: |
           python3 - <<'PY'
+          import json, os, re
+          from urllib.request import Request, urlopen
+          for name, robot in (("matches","01a29d73-e57c-7b64-bca5-4f5e220fb692"),("standings","01a29d88-6145-7ce9-a1e7-a45cfbdad242")):
+              url="https://api.browse.ai/v2/robots/"+robot+"/tasks?status=successful&sort=-createdAt"
+              req=Request(url,headers={"Authorization":"Bearer "+os.environ["BROWSE_AI_API_KEY"].strip(),"Accept":"application/json","User-Agent":"ZonaOK-ConnectionTest/1.1"})
+              with urlopen(req,timeout=30) as resp:
+                  data=json.load(resp)
+              rows=data.get("result",{}).get("robotTasks",{}).get("items",[])
+              if not rows or not re.fullmatch(r"[a-f0-9-]{36}",str(rows[0].get("id",""))):
+                  raise ValueError("Identificador de tasca invàlid: "+name)
+              with open(os.environ["GITHUB_OUTPUT"],"a") as out:
+                  print(name+"="+rows[0]["id"],file=out)
+          PY
+      - name: Reutilitzar extraccions ja llegides
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/browse-ai-cache
+          key: browse-ai-snapshot-v1-${{ steps.taskids.outputs.matches }}-${{ steps.taskids.outputs.standings }}
+          restore-keys: |
+            browse-ai-snapshot-v1-
+      - name: Recuperar i validar extraccions existents
+        shell: bash
+        env:
+          BROWSE_AI_API_KEY: ${{ secrets.BROWSE_AI_API_KEY }}
+          BROWSE_MATCH_TASK: ${{ steps.taskids.outputs.matches }}
+          BROWSE_STANDINGS_TASK: ${{ steps.taskids.outputs.standings }}
+        run: |
+          python3 - <<'PY'
           import json, os, re, unicodedata
+          from pathlib import Path
           from collections import defaultdict, Counter
           from datetime import datetime, timezone
           from urllib.request import Request, urlopen
@@ -55,10 +85,22 @@ jobs:
               return value
           
           def latest(robot, list_name):
-              items=get("/robots/"+robot+"/tasks?status=successful&sort=-createdAt").get("result",{}).get("robotTasks",{}).get("items",[])
-              if not items:
-                  raise ValueError("Cap tasca completada: "+list_name)
-              task=get("/robots/"+robot+"/tasks/"+items[0]["id"]).get("result",{})
+              ident=os.environ["BROWSE_MATCH_TASK" if list_name=="matches" else "BROWSE_STANDINGS_TASK"]
+              cache_dir=Path(os.environ["RUNNER_TEMP"])/"browse-ai-cache"
+              cache_dir.mkdir(exist_ok=True)
+              cache_path=cache_dir/(list_name+"-"+ident+".json")
+              if cache_path.exists():
+                  task=json.loads(cache_path.read_text(encoding="utf-8"))
+                  print("Reutilització local:",list_name,ident,flush=True)
+              else:
+                  source=get("/robots/"+robot+"/tasks/"+ident).get("result",{})
+                  task={k:source.get(k) for k in ("id","status","finishedAt","usedCredits")}
+                  task["capturedLists"]={list_name:source.get("capturedLists",{}).get(list_name,[])}
+                  if task.get("status")=="successful" and task.get("id")==ident:
+                      cache_path.write_text(json.dumps(task,ensure_ascii=False),encoding="utf-8")
+                  print("Nova descàrrega:",list_name,ident,flush=True)
+              if task.get("id")!=ident:
+                  raise ValueError("Tasca de memòria cau no coincideix")
               if task.get("status")!="successful":
                   raise ValueError("Tasca incompleta: "+list_name)
               rows=task.get("capturedLists",{}).get(list_name,[])
