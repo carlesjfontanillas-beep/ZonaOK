@@ -2002,9 +2002,9 @@ function entryPicker(label,items,selected,placeholder,searchHint,optional=false,
  chevron.setAttribute('aria-hidden','true');trigger.setAttribute('aria-haspopup','dialog');trigger.append(chosen,chevron);box.append(labelText,trigger);
  const paint=()=>{chosen.textContent=control.byLabel();trigger.setAttribute('aria-label',label+': '+chosen.textContent);};paint();
  trigger.onclick=()=>{
-   const pane=make('dialog','zok-friendly-dialog zok-entry-search'),head=make('div','zok-friendly-line'),back=button('‹ Enrere');
-   pane.setAttribute('aria-label','Tria: '+label);back.autofocus=true;back.onclick=()=>pane.close();
-   head.append(make('h2','',label),back);pane.append(head,control.box);
+   const pane=make('dialog','zok-friendly-dialog zok-entry-search'),head=titleBar(label,()=>pane.close());
+   pane.setAttribute('aria-label','Tria: '+label);head.lastElementChild.autofocus=true;
+   pane.append(head,control.box);
    control.box.querySelector('label').textContent=searchHint;control.input.dataset.searchHint=searchHint;
    const embedded=trigger.closest('.zok-tournament-in-app-view');
    if(embedded){
@@ -2181,9 +2181,13 @@ function ensureDialog(mode='',inline=mode==='tournament'||mode==='friendly'){
  dialog.classList.toggle('zok-inline-match-editor',inline);
  dialog.setAttribute('aria-label',mode==='training'?'Entrenament':mode==='tournament'?'Partit de torneig':'Partit amistós');return dialog;
 }
-function titleBar(title){
- const header=make('div','zok-friendly-line');const x=button('Tanca');x.onclick=()=>dialog.close();
- header.append(make('h2','',title),x);return header;
+function titleBar(title,onBack=()=>dialog.close()){
+ const header=make('header','zok-app-tournament-bar zok-friendly-title-bar');
+ const back=button('','zok-app-tournament-back');
+ back.setAttribute('aria-label','Torna enrere');back.title='Torna enrere';
+ back.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H4m7-7-7 7 7 7"/></svg>';
+ back.onclick=onBack;
+ header.append(make('h2','',title),back);return header;
 }
 function duplicateAction(open,save){
  const copy=button('Duplica');copy.onclick=()=>{if(!save.disabled)void open();};return copy;
@@ -2932,16 +2936,7 @@ async function openEditor(record=null,draft=false,duplicate=false,prepareOnly=fa
 async function openTraining(record=null,duplicate=false){
  const title=duplicate?'Duplica l’entrenament':record?'Edita l’entrenament':'Afegeix un entrenament';
  const token=++openingId,d=ensureDialog('training',true), status=make('p','zok-friendly-status','Carregant les pistes…');status.setAttribute('role','status');
- const trainingTitle=()=> {
-   if(!tournamentChrome())return titleBar(title);
-   const header=make('header','zok-app-tournament-bar');
-   const back=button('','zok-app-tournament-back');
-   back.setAttribute('aria-label','Torna enrere');
-   back.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H4m7-7-7 7 7 7"/></svg>';
-   back.onclick=()=>d.close();
-   header.append(make('h2','',title),back);
-   return header;
- };
+ const trainingTitle=()=>titleBar(title);
  d.replaceChildren(trainingTitle(),status);showEventDialog(d);d.scrollTop=0;syncEntryViewport();
  try{
    if(root.indexedDB)await refreshPrivateRecords();
