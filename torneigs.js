@@ -1008,10 +1008,34 @@ if(typeof document!=='undefined')(()=>{
   }finally{session.editor.element.inert=false;session.updatePublishButton?.();}
  }
  let draftPhoto=null;
- function setupTournamentPhoto(host,tournamentId){
+ function mountTournamentPhotoColumns(host,details){
+  if(!document.getElementById('zok-t-photo-columns-style')){
+   const style=elt('style');style.id='zok-t-photo-columns-style';
+   style.textContent=`
+     .zok-tournaments form .zok-t-photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 10px;align-items:start;min-width:0;margin:7px 0 12px}
+     .zok-tournaments form .zok-t-photo-grid>.zok-t-tournament-photo-field{display:contents}
+     .zok-tournaments form .zok-t-photo-grid .zok-t-photo-left{grid-column:1;grid-row:1;min-width:0;align-self:start}
+     .zok-tournaments form .zok-t-photo-grid .zok-t-photo-left>strong{display:block;color:#edf6ff;font-size:.95rem;overflow-wrap:anywhere}
+     .zok-tournaments form .zok-t-photo-grid>.zok-t-photo-details{grid-column:2;grid-row:1;display:grid;grid-template-columns:minmax(0,1fr);align-items:start;min-width:0;gap:7px;margin:0;padding:0}
+     .zok-tournaments form .zok-t-photo-grid>.zok-t-photo-details>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
+     .zok-tournaments form .zok-t-photo-grid>.zok-t-photo-details input{width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+     .zok-tournaments form .zok-t-photo-grid .zok-t-photo-privacy,.zok-tournaments form .zok-t-photo-grid .zok-t-public-photo-tools{grid-column:1/-1;min-width:0;overflow-wrap:anywhere}
+     .zok-tournaments form .zok-t-photo-grid .zok-t-photo-privacy{font-size:.78rem;color:#c3d9eb;line-height:1.3}
+     .zok-tournaments form .zok-t-photo-grid .zok-t-public-photo-tools button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+     .zok-tournaments form .zok-t-photo-grid .zok-t-photo-editor,.zok-tournaments form .zok-t-photo-grid .zok-t-photo-editor>div{min-width:0;max-width:100%}
+   `;
+   document.head.append(style);
+  }
+  if(!details||host.parentElement?.classList.contains('zok-t-photo-grid'))return;
+  const grid=elt('div',null,'zok-t-photo-grid');
+  details.before(grid);details.classList.add('zok-t-photo-details');grid.append(host,details);
+ }
+ function setupTournamentPhoto(host,tournamentId,details){
+  mountTournamentPhotoColumns(host,details);
   const session={id:tournamentId,editor:null,old:null,initial:null,ready:null,publicPacket:null,blocked:false};
-  const control=elt('div',null,'zok-t-photo-editor'),privacy=elt('small','La foto es desa en aquest dispositiu. No es publicarà sense que ho triïs.');
-  host.replaceChildren(elt('strong','Foto (opcional)'),control,privacy);
+  const control=elt('div',null,'zok-t-photo-editor'),privacy=elt('small','La foto es desa en aquest dispositiu. No es publicarà sense que ho triïs.','zok-t-photo-privacy');
+  const left=elt('div',null,'zok-t-photo-left');left.append(elt('strong','Foto (opcional)'),control);
+  host.replaceChildren(left,privacy);
   session.ready=(async()=>{
    try{
     if(!window.ZonaOKPhotoEditor)throw Error('No disponible');
@@ -1025,6 +1049,12 @@ if(typeof document!=='undefined')(()=>{
     // Prefer a public image when one exists. A private image can be published only from an explicit click.
     session.initial=fromPublishedPhoto(shared?.photo)||session.old;
     session.editor=window.ZonaOKPhotoEditor.create({value:session.initial?.value||'',state:session.initial?.state,compact:true,onChange:()=>session.updatePublishButton?.()});
+    // Same compact left-hand crop as the training editor: pinch instead of +/-.
+    for(const button of session.editor.element.querySelectorAll('button'))if(['+ Apropa','− Allunya'].includes(button.getAttribute('aria-label')))button.remove();
+    session.editor.element.style.justifyItems='start';
+    const preview=session.editor.element.querySelector('canvas'),upload=[...session.editor.element.querySelectorAll('button')].find(x=>x.textContent==='Puja o ajusta la foto');
+    if(preview){preview.style.width='min(190px,100%)';preview.setAttribute('aria-label','Vista prèvia del retall. Pessiga amb dos dits per ajustar la foto.');}
+    if(upload){upload.style.setProperty('max-width','100%','important');upload.style.setProperty('font-size','12px','important');upload.style.setProperty('padding','6px 8px','important');upload.style.setProperty('white-space','normal','important');}
     control.append(session.editor.element);
     if(shared&&await verifiedPhotoAdmin()&&control.isConnected){
      const tools=elt('div',null,'zok-t-public-photo-tools'),button=elt('button','Publica la foto'),message=elt('small',shared.photo?'Hi ha una foto pública. Els altres usuaris la poden veure.':'Publica-la si vols que tots els usuaris la vegin.');
@@ -1121,7 +1151,7 @@ if(typeof document!=='undefined')(()=>{
   field(top,'Dates que es mostren a la llista','dates',record.directory.dates,directory,'text',240);
   fields.append(top);
   const photoHost=elt('div',null,'zok-t-tournament-photo-field');fields.append(photoHost);
-  const canonicalPhoto=setupTournamentPhoto(photoHost,record.id);
+  const canonicalPhoto=setupTournamentPhoto(photoHost,record.id,top);
   const patches=[];
   for(const category of sortTournamentCategories(record.categories)){
    if(!category.fixtures.length)continue;
@@ -1506,7 +1536,7 @@ if(typeof document!=='undefined')(()=>{
   applyKind(kindOf(d));
   status.textContent=archiveDraftIds.has(d.id)?'Esborrany local. No modifica el torneig públic.':kindOf(d)==='ok4x4'?'Pots preparar i desar el 4x4 en aquest dispositiu. La publicació del 4x4 no està disponible.':canPublish(d)?'':unavailable;
   showRemoveDraft();$('browse').hidden=true;$('manage').hidden=true;$('setup').hidden=false;
-  $('name').value=d.name||'';$('venue-edit').value=d.location||'';draftPhoto=setupTournamentPhoto($('draft-photo-field'),d.id);renderEdit();$('setup').querySelector('.zok-t-config-header h2')?.focus({preventScroll:true});
+  $('name').value=d.name||'';$('venue-edit').value=d.location||'';draftPhoto=setupTournamentPhoto($('draft-photo-field'),d.id,form.querySelector('.zok-t-basic'));renderEdit();$('setup').querySelector('.zok-t-config-header h2')?.focus({preventScroll:true});
  }
  $('new').onclick=()=>chooseFormat($('format-choices').hidden);
  for(const button of $('format-choices').querySelectorAll('button[data-kind]'))button.onclick=()=>{
