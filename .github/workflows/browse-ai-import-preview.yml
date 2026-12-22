@@ -150,6 +150,8 @@ jobs:
           ident=task.get("id")
           if not re.fullmatch(r"[a-f0-9-]{36}",str(ident)):
               raise ValueError("Identificador de la prova no vàlid; no reintentar POST")
+          with open(os.path.join(os.environ["RUNNER_TEMP"],"browse-ai-new-task.txt"),"w") as marker:
+              marker.write(ident)
           print("Prova nova amb màxim 50 files:",ident,flush=True)
           for _ in range(35):
               status=api(base+"/"+ident)
@@ -383,13 +385,15 @@ jobs:
               group_report.append(entry)
               print("Grup:",json.dumps(entry,ensure_ascii=False),flush=True)
           
-          report={"schema":"zonaok-browse-ai-preview-v1","mode":"read-only","targetDate":os.environ["TARGET_DAY"],"targetSlot":os.environ["TARGET_SLOT"],"scheduledMatchCount":int(os.environ["TARGET_COUNT"]),"freshExtraction":False,"capturedAt":datetime.now(timezone.utc).isoformat(),"matchesSource":match_meta,"standingsSource":standing_meta,"matches":match_report,"groups":group_report,"changedLeagues":sorted(changed_leagues),"actasToReview":pending_actas}
+          pilot_marker=Path(os.environ["RUNNER_TEMP"])/"browse-ai-new-task.txt"
+          pilot_id=pilot_marker.read_text().strip() if pilot_marker.exists() else None
+          report={"schema":"zonaok-browse-ai-preview-v1","mode":"read-only","targetDate":os.environ["TARGET_DAY"],"targetSlot":os.environ["TARGET_SLOT"],"scheduledMatchCount":int(os.environ["TARGET_COUNT"]),"freshExtraction":bool(pilot_id and pilot_id==match_meta["taskId"]),"newPilotTaskId":pilot_id,"capturedAt":datetime.now(timezone.utc).isoformat(),"matchesSource":match_meta,"standingsSource":standing_meta,"matches":match_report,"groups":group_report,"changedLeagues":sorted(changed_leagues),"actasToReview":pending_actas}
           with open(os.path.join(os.environ["RUNNER_TEMP"],"browse-ai-preview.json"),"w",encoding="utf-8") as f:
               json.dump(report,f,ensure_ascii=False,indent=2)
           print("Resum partits:",dict(Counter(r["state"] for r in match_report)),flush=True)
           print("Resum grups:",dict(Counter(r["state"] for r in group_report)),flush=True)
           print("Cua de revisió: actes",len(pending_actas),"lligues amb discrepàncies",sorted(changed_leagues),flush=True)
-          print("Mode prova: no s'han executat robots ni alterat les dades de producció.",flush=True)
+          print("Mode prova: tasca nova limitada:",pilot_id or "cap","; no s\'han alterat les dades de producció.",flush=True)
           PY
       - name: Informe de contrast
         uses: actions/upload-artifact@v4
