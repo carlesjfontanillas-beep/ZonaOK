@@ -176,8 +176,9 @@
       for(const step of Array.isArray(c.steps)?c.steps:[]){
         const row=element('div');row.className='zp-step';
         const copy=element('div'),detail=element('p',text(step.message));
-        if(step.title==='Què és ZonaOK?'&&text(step.message).startsWith('ZonaOK ')){
-          const name=element('b','ZonaOK');detail.replaceChildren(name,document.createTextNode(text(step.message).slice(6)));
+        const emphasis=text(step.emphasisPrefix);
+        if(emphasis&&text(step.message).startsWith(emphasis)){
+          const prefix=element('b',emphasis);detail.replaceChildren(prefix,document.createTextNode(text(step.message).slice(emphasis.length)));
         }
         copy.append(element('strong',text(step.title)),detail);
         row.append(icon(step.icon),copy);steps.append(row);
