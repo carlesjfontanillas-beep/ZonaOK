@@ -96,11 +96,70 @@ jobs:
     needs: gate
     if: needs.gate.outputs.run == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Validació limitada del robot de resultats en una nova data
+        if: github.event_name == 'schedule'
+        shell: bash
+        env:
+          BROWSE_AI_API_KEY: ${{ secrets.BROWSE_AI_API_KEY }}
+          TARGET_DAY: ${{ needs.gate.outputs.day }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, time
+          from datetime import datetime, timedelta
+          from zoneinfo import ZoneInfo
+          from urllib.request import Request, urlopen
+          now=datetime.now(ZoneInfo("Europe/Madrid"))
+          day=os.environ["TARGET_DAY"]
+          pending=0
+          for row in json.load(open("zonaok-tots-partits.json"))["matches"]:
+              if row.get("iso")!=day or any(str(row.get(k,"")).upper() in {"HE","WS","RFEP","WSE","ESP"} for k in ("source","federation")):
+                  continue
+              if re.search(r"AJORN|APLAZ|SUSP|CANCEL|ANUL|RETIR|HORARI PENDENT",str(row.get("status","")),re.I):
+                  continue
+              if all(isinstance(row.get(k),int) and not isinstance(row.get(k),bool) for k in ("homeScore","awayScore")) and re.search(r"FINAL|ACABAT|FINISHED",str(row.get("status","")),re.I):
+                  continue
+              try:
+                  start=datetime.strptime(day+" "+row["time"],"%Y-%m-%d %H:%M").replace(tzinfo=now.tzinfo)
+              except (ValueError,TypeError,KeyError):
+                  continue
+              if start+timedelta(minutes=90)<=now:
+                  pending+=1
+          if not pending:
+              print("Sense resultats potencialment pendents: cap crèdit.")
+              raise SystemExit(0)
+          base="https://api.browse.ai/v2/robots/01a29d73-e57c-7b64-bca5-4f5e220fb692/tasks"
+          def api(url,payload=None):
+              req=Request(url,data=None if payload is None else json.dumps(payload).encode(),headers={"Authorization":"Bearer "+os.environ["BROWSE_AI_API_KEY"].strip(),"Content-Type":"application/json","Accept":"application/json"})
+              with urlopen(req,timeout=30) as resp:
+                  data=json.load(resp)
+              if data.get("statusCode",200) not in (200,201,202):
+                  raise ValueError("Resposta Browse AI invàlida")
+              return data.get("result",{})
+          tasks=api(base+"?sort=-createdAt&pageSize=10").get("robotTasks",{}).get("items",[])
+          # A single pilot with a 50-row cap. Any subsequent task (including failures)
+          # stops further paid attempts until the new-date extraction has been reviewed.
+          if not tasks or tasks[0].get("id")!="01a29dc5-62e4-7066-a583-ef03238f9f2e":
+              print("Nova validació ja iniciada o historial inesperat: no es crea cap tasca de pagament.")
+              raise SystemExit(0)
+          task=api(base,{"inputParameters":{"originUrl":"https://www.hoqueipatins.fecapa.cat/ag/?periodo=jugados","matches_limit":50}})
+          ident=task.get("id")
+          if not re.fullmatch(r"[a-f0-9-]{36}",str(ident)):
+              raise ValueError("Identificador de la prova no vàlid; no reintentar POST")
+          print("Prova nova amb màxim 50 files:",ident,flush=True)
+          for _ in range(35):
+              status=api(base+"/"+ident)
+              if status.get("status") in ("successful","failed","cancelled","canceled"):
+                  print("Prova",status.get("status"),"crèdits",status.get("usedCredits"),flush=True)
+                  break
+              time.sleep(5)
+          else:
+              print("Tasca de prova pendent; no es torna a executar.",flush=True)
+          PY
       - name: Detectar identificadors de noves extraccions
         id: taskids
         shell: bash
