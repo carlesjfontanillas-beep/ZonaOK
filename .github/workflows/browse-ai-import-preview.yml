@@ -83,6 +83,10 @@ jobs:
               if not any(str(row.get(k,"")).upper() in {"HE","WS","RFEP","WSE"} for k in ("source","federation")):
                   indexed[str(row.get("matchId") or "")].append(row)
           
+          try:
+              maintenance=json.load(open("imports/jugadors-maintenance-state.json",encoding="utf-8")).get("matches",{})
+          except (OSError,ValueError):
+              maintenance={}
           match_report=[]
           pending_actas=[]
           changed_leagues=set()
@@ -122,7 +126,17 @@ jobs:
                   cur=candidates[0]
                   date_raw=str(field(row,"Date"))
                   m=re.search(r"(\d{1,2})/(\d{1,2})/(\d{4})",date_raw)
-                  observed_date=f"{m[3]}-{int(m[2]):02d}-{int(m[1]):02d}" if m else date_raw
+                  observed_date=f"{m[3]}-{int(m[2]):02d}-{int(m[1]):02d}" if m else ""
+                  if not observed_date:
+                      cleaned=date_raw.split(",")[-1].strip()
+                      for fmt in ("%d %B %Y","%Y-%m-%d"):
+                          try:
+                              observed_date=datetime.strptime(cleaned.title(),fmt).date().isoformat()
+                              break
+                          except ValueError:
+                              pass
+                  if not observed_date:
+                      entry["dateUnparsed"]=True
                   observed_time=str(field(row,"Time")).strip()
                   observed_venue=str(field(row,"Venue")).strip()
                   changes={}
@@ -131,9 +145,16 @@ jobs:
                           changes[k]={"previous":cur.get(k),"observed":v}
                   if changes:
                       entry["agendaChangesToVerify"]=changes
+                  saved=maintenance.get(lid+"|"+mid,{})
+                  details=saved.get("details",{})
+                  header=details.get("header",{})
+                  staff=details.get("staff",{})
+                  acta_verified=(cur.get("actaState")=="available" and saved.get("status")=="verified" and details.get("source")=="FECAPA" and isinstance(header,dict) and all(k in header for k in ("referee1","referee2","timekeeper","rinkDelegate","federationDelegate","reportDelegate")) and isinstance(staff,dict) and all(k in staff for k in ("home","away")) and bool(details.get("periods")))
                   if state=="discrepancia_revisar_acta":
                       changed_leagues.add(lid)
-                      pending_actas.append({"matchId":mid,"leagueId":lid,"reason":"marcador diferent"})
+                  if state=="discrepancia_revisar_acta" or not acta_verified:
+                      pending_actas.append({"matchId":mid,"leagueId":lid,"reason":"marcador diferent" if state=="discrepancia_revisar_acta" else "detall oficial no verificable al catàleg"})
+                  entry["actaPreviouslyVerified"]=acta_verified
               match_report.append(entry)
               print("Partit:",json.dumps(entry,ensure_ascii=False),flush=True)
           
