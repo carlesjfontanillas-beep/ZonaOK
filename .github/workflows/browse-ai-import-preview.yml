@@ -69,7 +69,8 @@ jobs:
               finished=task.get("finishedAt")
               print(list_name, "files",len(rows),"task",task["id"],"finishedAt",finished,flush=True)
               print("Camps:",", ".join(sorted(set().union(*(r.keys() for r in rows)))),flush=True)
-              return rows,{"taskId":task["id"],"finishedAt":finished,"rowCount":len(rows)}
+              print("Cost real",list_name,task.get("usedCredits"),flush=True)
+              return rows,{"taskId":task["id"],"finishedAt":finished,"rowCount":len(rows),"usedCredits":task.get("usedCredits")}
           
           matches,match_meta=latest("01a29d73-e57c-7b64-bca5-4f5e220fb692","matches")
           standings,standing_meta=latest("01a29d88-6145-7ce9-a1e7-a45cfbdad242","standings")
@@ -83,6 +84,8 @@ jobs:
                   indexed[str(row.get("matchId") or "")].append(row)
           
           match_report=[]
+          pending_actas=[]
+          changed_leagues=set()
           for row in matches:
               link=str(field(row,"Match URL","Match Link","Official Match URL","URL","Link","Acta URL","Match Details URL"))
               u=urlparse(link)
@@ -115,6 +118,22 @@ jobs:
                   else:
                       state="discrepancia_revisar_acta"
               entry["state"]=state
+              if state in ("coincident","discrepancia_revisar_acta") and len(candidates)==1:
+                  cur=candidates[0]
+                  date_raw=str(field(row,"Date"))
+                  m=re.search(r"(\d{1,2})/(\d{1,2})/(\d{4})",date_raw)
+                  observed_date=f"{m[3]}-{int(m[2]):02d}-{int(m[1]):02d}" if m else date_raw
+                  observed_time=str(field(row,"Time")).strip()
+                  observed_venue=str(field(row,"Venue")).strip()
+                  changes={}
+                  for k,v in (("iso",observed_date),("time",observed_time),("venue",observed_venue)):
+                      if v and norm(v)!=norm(cur.get(k)):
+                          changes[k]={"previous":cur.get(k),"observed":v}
+                  if changes:
+                      entry["agendaChangesToVerify"]=changes
+                  if state=="discrepancia_revisar_acta":
+                      changed_leagues.add(lid)
+                      pending_actas.append({"matchId":mid,"leagueId":lid,"reason":"marcador diferent"})
               match_report.append(entry)
               print("Partit:",json.dumps(entry,ensure_ascii=False),flush=True)
           
@@ -158,11 +177,12 @@ jobs:
               group_report.append(entry)
               print("Grup:",json.dumps(entry,ensure_ascii=False),flush=True)
           
-          report={"schema":"zonaok-browse-ai-preview-v1","mode":"read-only","capturedAt":datetime.now(timezone.utc).isoformat(),"matchesSource":match_meta,"standingsSource":standing_meta,"matches":match_report,"groups":group_report}
+          report={"schema":"zonaok-browse-ai-preview-v1","mode":"read-only","capturedAt":datetime.now(timezone.utc).isoformat(),"matchesSource":match_meta,"standingsSource":standing_meta,"matches":match_report,"groups":group_report,"changedLeagues":sorted(changed_leagues),"actasToReview":pending_actas}
           with open(os.path.join(os.environ["RUNNER_TEMP"],"browse-ai-preview.json"),"w",encoding="utf-8") as f:
               json.dump(report,f,ensure_ascii=False,indent=2)
           print("Resum partits:",dict(Counter(r["state"] for r in match_report)),flush=True)
           print("Resum grups:",dict(Counter(r["state"] for r in group_report)),flush=True)
+          print("Cua de revisió: actes",len(pending_actas),"lligues amb discrepàncies",sorted(changed_leagues),flush=True)
           print("Mode prova: no s'han executat robots ni alterat les dades de producció.",flush=True)
           PY
       - name: Informe de contrast
