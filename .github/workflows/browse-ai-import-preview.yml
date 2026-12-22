@@ -6,14 +6,95 @@ on:
     paths:
       - '.github/workflows/browse-ai-import-preview.yml'
   schedule:
-    - cron: '0 */6 * * *'
+    - cron: '0 14 * * *'
+      timezone: Europe/Madrid
+    - cron: '59 23 * * *'
+      timezone: Europe/Madrid
+    - cron: '0 2 * * *'
+      timezone: Europe/Madrid
 permissions:
-  contents: read
+  contents: write
+  actions: write
 concurrency:
   group: browse-ai-import-preview
   cancel-in-progress: false
 jobs:
+  gate:
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.plan.outputs.run }}
+      agenda: ${{ steps.plan.outputs.agenda }}
+      day: ${{ steps.plan.outputs.day }}
+      slot: ${{ steps.plan.outputs.slot }}
+      match_count: ${{ steps.plan.outputs.match_count }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: zonaok-tots-partits.json
+          sparse-checkout-cone-mode: false
+      - name: Comptar partits HC de la data del torn
+        id: plan
+        env:
+          EVENT: ${{ github.event_name }}
+          CRON: ${{ github.event.schedule }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, unicodedata
+          from datetime import datetime, timedelta
+          from zoneinfo import ZoneInfo
+          def norm(s):
+              return " ".join("".join(c for c in unicodedata.normalize("NFKD", str(s or "").upper()) if not unicodedata.combining(c)).split())
+          def count(rows, day):
+              keys=set()
+              for r in rows:
+                  if r.get("iso")!=day or any(norm(r.get(k)) in {"HE","WS","RFEP","WSE","ESP"} for k in ("source","federation")):
+                      continue
+                  if re.search(r"AJORN|APLAZ|SUSP|CANCEL|ANUL|RETIR|HORARI PENDENT",norm(r.get("status"))):
+                      continue
+                  # Deduplicate the same pairing on the same day even if IDP is absent from one copy.
+                  if not r.get("home") or not r.get("away") or not r.get("competition"):
+                      continue
+                  keys.add(tuple(norm(r.get(k)) for k in ("competition","home","away","time")))
+              return len(keys)
+          def allowed(n, slot):
+              return n>20 if slot=="14:00" else n>0 if slot=="23:59" else False
+          # Boundary and deduplication tests on every run, without any API requests.
+          for n, expected in [(0,(False,False)),(1,(False,True)),(19,(False,True)),(20,(False,True)),(21,(True,True)),(700,(True,True))]:
+              assert (allowed(n,"14:00"),allowed(n,"23:59"))==expected
+          sample={"iso":"2026-12-22","competition":"HC","home":"A","away":"B","time":"14:00"}
+          assert count([sample,{**sample,"matchId":"123"},{**sample,"home":"C","source":"HE"},{**sample,"home":"D","status":"AJORNAT"}],"2026-12-22")==1
+          now=datetime.now(ZoneInfo("Europe/Madrid"))
+          event=os.environ["EVENT"]
+          cron=os.environ["CRON"]
+          slot={"0 14 * * *":"14:00","59 23 * * *":"23:59","0 2 * * *":"02:00"}.get(cron)
+          if event=="schedule" and not slot:
+              raise ValueError("Torn desconegut")
+          day=now.date()
+          if slot:
+              hour,minute=map(int,slot.split(":"))
+              scheduled=now.replace(hour=hour,minute=minute,second=0,microsecond=0)
+              if scheduled>now: scheduled-=timedelta(days=1)
+              if now-scheduled>timedelta(hours=3):
+                  raise ValueError("Torn amb retard superior a 3 hores")
+              day=scheduled.date()
+          data=json.load(open("zonaok-tots-partits.json"))
+          if not isinstance(data.get("matches"),list) or not data["matches"]:
+              raise ValueError("Catàleg absent; no es pot decidir")
+          n=count(data["matches"],day.isoformat())
+          agenda=event=="schedule" and slot=="02:00"
+          run=event!="schedule" or allowed(n,slot)
+          print(f"Data {day}: {n} partits HC; torn {slot}; contrast={run}; agenda={agenda}")
+          with open(os.environ["GITHUB_OUTPUT"],"a") as out:
+              print(f"run={str(run).lower()}\nagenda={str(agenda).lower()}\nday={day}\nslot={slot or 'manual'}\nmatch_count={n}",file=out)
+          PY
   preview:
+    permissions:
+      contents: read
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -51,6 +132,9 @@ jobs:
         shell: bash
         env:
           BROWSE_AI_API_KEY: ${{ secrets.BROWSE_AI_API_KEY }}
+          TARGET_DAY: ${{ needs.gate.outputs.day }}
+          TARGET_SLOT: ${{ needs.gate.outputs.slot }}
+          TARGET_COUNT: ${{ needs.gate.outputs.match_count }}
           BROWSE_MATCH_TASK: ${{ steps.taskids.outputs.matches }}
           BROWSE_STANDINGS_TASK: ${{ steps.taskids.outputs.standings }}
         run: |
@@ -240,7 +324,7 @@ jobs:
               group_report.append(entry)
               print("Grup:",json.dumps(entry,ensure_ascii=False),flush=True)
           
-          report={"schema":"zonaok-browse-ai-preview-v1","mode":"read-only","capturedAt":datetime.now(timezone.utc).isoformat(),"matchesSource":match_meta,"standingsSource":standing_meta,"matches":match_report,"groups":group_report,"changedLeagues":sorted(changed_leagues),"actasToReview":pending_actas}
+          report={"schema":"zonaok-browse-ai-preview-v1","mode":"read-only","targetDate":os.environ["TARGET_DAY"],"targetSlot":os.environ["TARGET_SLOT"],"scheduledMatchCount":int(os.environ["TARGET_COUNT"]),"freshExtraction":False,"capturedAt":datetime.now(timezone.utc).isoformat(),"matchesSource":match_meta,"standingsSource":standing_meta,"matches":match_report,"groups":group_report,"changedLeagues":sorted(changed_leagues),"actasToReview":pending_actas}
           with open(os.path.join(os.environ["RUNNER_TEMP"],"browse-ai-preview.json"),"w",encoding="utf-8") as f:
               json.dump(report,f,ensure_ascii=False,indent=2)
           print("Resum partits:",dict(Counter(r["state"] for r in match_report)),flush=True)
@@ -254,3 +338,12 @@ jobs:
           name: browse-ai-preview
           path: ${{ runner.temp }}/browse-ai-preview.json
           retention-days: 7
+  agenda:
+    needs: gate
+    if: needs.gate.outputs.agenda == 'true'
+    uses: ./.github/workflows/zonaok-auto-agenda.yml
+    with:
+      scope: daily
+      publish: true
+      adaptive_agenda: true
+      verified_webkit_profile: true
