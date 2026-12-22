@@ -47,6 +47,10 @@ on:
       recovery:
         type: boolean
         default: false
+      adaptive_agenda:
+        description: 'Torn únic de les 02:00 gestionat pel coordinador Browse AI.'
+        type: boolean
+        default: false
       verified_webkit_profile:
         description: 'Perfil WebKit validat amb les noves fitxes FECAPA.'
         type: boolean
@@ -82,6 +86,14 @@ jobs:
         env:
           GITHUB_EVENT_SCHEDULE: ${{ github.event.schedule || '0 5 * * *' }}
         run: |
+          if [[ "${{ inputs.adaptive_agenda || false }}" == true ]]; then
+            if [[ "$GITHUB_EVENT_NAME" != schedule || "$GITHUB_EVENT_SCHEDULE" != '0 2 * * *' ]]; then
+              echo 'run=false' >> "$GITHUB_OUTPUT"
+            else
+              echo 'run=true' >> "$GITHUB_OUTPUT"
+            fi
+            exit 0
+          fi
           if [[ "${{ inputs.nightly || false }}" == true ]] && ! python scripts/zonaok_nocturn.py check --minutes 38 --agenda; then
             echo 'run=false' >> "$GITHUB_OUTPUT"
             exit 0
@@ -118,7 +130,7 @@ jobs:
           LIMIT: ${{ inputs.limit || '20' }}
           SCOPE: ${{ inputs.scope || 'daily' }}
           OFFSET: ${{ inputs.offset || 'auto' }}
-          NIGHTLY_CALENDAR: ${{ inputs.nightly || false }}
+          NIGHTLY_CALENDAR: ${{ inputs.nightly || inputs.adaptive_agenda || false }}
         run: |
           set -euo pipefail
           if [ "$SCOPE" = daily ]; then
@@ -184,7 +196,7 @@ jobs:
             if git diff --cached --quiet; then echo 'Sense canvis nous'; exit 0; fi
             git commit -m 'ZonaOK AUTO: agenda actualitzar JSON unificat'
             if git push origin HEAD:main; then
-              if [[ "${{ inputs.nightly || false }}" == true ]]; then
+              if [[ "${{ inputs.nightly || inputs.adaptive_agenda || false }}" == true ]]; then
                 if python scripts/zonaok_push_agenda_changes.py --federation HC --before "$(git rev-parse HEAD^)" --after "$(git rev-parse HEAD)" --output "$RUNNER_TEMP/agenda-push.json" --has-events; then
                   gh workflow run zonaok-push-events.yml --repo "$GITHUB_REPOSITORY" --ref main -f test_scenario=agenda_changes -f federation=HC -f event_source=agenda -f before_sha="$(git rev-parse HEAD^)" -f after_sha="$(git rev-parse HEAD)" || { echo "::error::Push canvis d'agenda pendent: $(git rev-parse HEAD)"; exit 1; }
                 else
