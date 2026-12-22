@@ -80,3 +80,8 @@
 body.zok-tournament-in-app .zok-af-dialog.zok-tournament-in-app-view[open] {width:min(100%,700px);max-width:100%;margin-inline:auto;}
 .zok-af-dialog.zok-tournament-in-app-view > .zok-af-body {min-height:0;min-width:0;overscroll-behavior:contain}
 .zok-af-dialog.zok-tournament-in-app-view .zok-af-close {min-width:44px;min-height:44px}
+
+/* Només el detall de partits no federatius: capçalera compacta, sense subtítol redundant. */
+body .zok-af-dialog.zok-af-friendly .zok-af-header{padding:4px 11px;gap:7px;min-height:0;box-sizing:border-box}
+.zok-af-dialog.zok-af-friendly .zok-af-header>div>small{display:none!important}
+body .zok-af-dialog.zok-af-friendly .zok-af-header>.zok-af-close{box-sizing:border-box;width:44px;height:44px;min-width:44px;min-height:44px;flex:none;color:#fbc252;font-size:23px}
