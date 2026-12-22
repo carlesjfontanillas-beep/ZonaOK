@@ -1,0 +1,69 @@
+name: "ZonaOK · Browse AI · Prova de connexió"
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Comprovar accés i dades existents (només lectura)
+        shell: bash
+        env:
+          BROWSE_AI_API_KEY: ${{ secrets.BROWSE_AI_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os, sys
+          from urllib.request import Request, urlopen
+          from urllib.error import HTTPError, URLError
+
+          key = os.environ.get("BROWSE_AI_API_KEY", "")
+          if not key:
+              sys.exit("Falta el secret BROWSE_AI_API_KEY a GitHub Actions.")
+          base = "https://api.browse.ai/v2"
+          def get(path):
+              req = Request(base + path, headers={"Authorization": "Bearer " + key, "Accept": "application/json"})
+              try:
+                  with urlopen(req, timeout=30) as resp:
+                      data = json.load(resp)
+              except HTTPError as exc:
+                  sys.exit(f"Browse AI: HTTP {exc.code}; no s'ha modificat res.")
+              except (URLError, ValueError, TimeoutError):
+                  sys.exit("Browse AI: resposta no vàlida o connexió fallida.")
+              if not isinstance(data, dict) or data.get("statusCode", 200) != 200:
+                  sys.exit("Browse AI: resposta d'error.")
+              return data
+          def counts(task):
+              lists = task.get("capturedLists", {})
+              if not isinstance(lists, dict):
+                  sys.exit("Format de capturedLists no esperat.")
+              result = {}
+              for name, value in lists.items():
+                  if isinstance(value, dict):
+                      value = value.get("items")
+                  if isinstance(value, list):
+                      result[name] = len(value)
+              return result
+          get("/status")
+          print("API Browse AI: connexió correcta.")
+          standings = "01a29d88-6145-7ce9-a1e7-a45cfbdad242"
+          matches = "01a29d73-e57c-7b64-bca5-4f5e220fb692"
+          task_id = "01a29d89-765c-776d-b970-bee4ef1eac7d"
+          for label, robot_id in [("Classificacions", standings), ("Agenda/resultats", matches)]:
+              get(f"/robots/{robot_id}")
+              if robot_id == standings:
+                  task = get(f"/robots/{robot_id}/tasks/{task_id}").get("result", {})
+              else:
+                  collection = get(f"/robots/{robot_id}/tasks?status=successful&sort=-createdAt")
+                  items = collection.get("result", {}).get("robotTasks", {}).get("items", [])
+                  if not items:
+                      sys.exit("Agenda/resultats: encara no hi ha cap tasca completada.")
+                  task = get(f"/robots/{robot_id}/tasks/{items[0]['id']}").get("result", {})
+              if task.get("status") != "successful":
+                  sys.exit(label + ": la tasca no ha finalitzat correctament.")
+              summary = counts(task)
+              if not summary or not any(summary.values()):
+                  sys.exit(label + ": no hi ha files recuperables.")
+              print(label + ": " + json.dumps(summary, ensure_ascii=False))
+          print("Prova completada; no s'han creat tasques ni modificat fitxers de ZonaOK.")
+          PY
