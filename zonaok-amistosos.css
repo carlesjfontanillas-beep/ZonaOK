@@ -321,9 +321,13 @@ button.zok-friendly-more.zok-friendly-more-icon:focus-visible{outline:2px solid 
 .zok-app-tournament-back svg{width:17px;height:17px}
 .zok-app-tournament-back:focus-visible{outline:2px solid #ffca66;outline-offset:2px}
 .zok-app-tournament-panel>iframe{width:100%;flex:1;min-height:0;border:0;background:#0d2b40}
-.zok-friendly-dialog.zok-inline-match-editor>.zok-friendly-line:first-child{position:sticky;top:0;z-index:2;background:#102e44;gap:7px;padding-block:4px 7px;border-bottom:1px solid #72a8c94d}
-.zok-friendly-dialog.zok-inline-match-editor>.zok-friendly-line:first-child>h2{font-size:clamp(16px,4.4vw,23px);line-height:1.1;margin:0;color:#ffca66}
-.zok-friendly-dialog.zok-inline-match-editor>.zok-friendly-line:first-child>button{flex:none;padding:4px 9px;min-height:35px}
+/* Mateixa capçalera secundària i control de retorn als editors i selectors. */
+.zok-friendly-dialog>.zok-friendly-title-bar{position:sticky;top:0;z-index:2;box-sizing:border-box;height:var(--zok-secondary-bar-height,40px);min-height:var(--zok-secondary-bar-height,40px);max-height:var(--zok-secondary-bar-height,40px);padding:4px 0;gap:7px;flex-wrap:nowrap;border-bottom:1px solid #6396b665}
+.zok-friendly-dialog>.zok-friendly-title-bar>h2{flex:1;min-width:0;margin:0;color:#fbc252;font-size:clamp(14px,4vw,17px);line-height:1.05;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zok-friendly-dialog>.zok-friendly-title-bar>.zok-app-tournament-back{box-sizing:border-box;width:var(--zok-secondary-button-size,30px);height:var(--zok-secondary-button-size,30px);min-width:var(--zok-secondary-button-size,30px);min-height:var(--zok-secondary-button-size,30px);padding:0}
+.zok-friendly-dialog>.zok-friendly-title-bar>.zok-app-tournament-back::before{inset:0}
+.zok-friendly-dialog>.zok-friendly-title-bar>.zok-app-tournament-back svg{width:var(--zok-secondary-icon-size,18px);height:var(--zok-secondary-icon-size,18px)}
+.zok-friendly-dialog>.zok-friendly-title-bar>button:not(.zok-app-tournament-back){flex:none;padding:0 6px;min-height:30px;font-size:12px}
 .zok-friendly-dialog.zok-inline-match-editor .zok-friendly-clock{column-gap:5px}
 .zok-friendly-dialog.zok-inline-match-editor .zok-friendly-clock label{min-width:0}
 .zok-friendly-dialog.zok-inline-match-editor .zok-friendly-clock :is(input,select){min-width:0;max-width:100%;font-size:clamp(12px,3.8vw,16px)}
