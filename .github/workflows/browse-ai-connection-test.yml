@@ -1,6 +1,10 @@
 name: "ZonaOK · Browse AI · Prova de connexió"
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/browse-ai-connection-test.yml'
 permissions: {}
 jobs:
   check:
@@ -13,21 +17,35 @@ jobs:
           BROWSE_AI_API_KEY: ${{ secrets.BROWSE_AI_API_KEY }}
         run: |
           python3 - <<'PY'
-          import json, os, sys
+          import json, os, sys, re
           from urllib.request import Request, urlopen
           from urllib.error import HTTPError, URLError
 
-          key = os.environ.get("BROWSE_AI_API_KEY", "")
+          key = os.environ.get("BROWSE_AI_API_KEY", "").strip()
           if not key:
               sys.exit("Falta el secret BROWSE_AI_API_KEY a GitHub Actions.")
           base = "https://api.browse.ai/v2"
-          def get(path):
-              req = Request(base + path, headers={"Authorization": "Bearer " + key, "Accept": "application/json"})
+          def get(path, optional=False):
+              req = Request(base + path, headers={"Authorization": "Bearer " + key, "Accept": "application/json", "User-Agent": "ZonaOK-ConnectionTest/1.1"})
               try:
                   with urlopen(req, timeout=30) as resp:
                       data = json.load(resp)
               except HTTPError as exc:
-                  sys.exit(f"Browse AI: HTTP {exc.code}; no s'ha modificat res.")
+                  body = exc.read(8192)
+                  content_type = exc.headers.get("Content-Type", "").split(";")[0]
+                  code = ""
+                  try:
+                      parsed = json.loads(body)
+                      candidate = parsed.get("messageCode", "") if isinstance(parsed, dict) else ""
+                      if isinstance(candidate, str) and re.fullmatch(r"[a-zA-Z_ -]{1,60}", candidate):
+                          code = candidate
+                  except (ValueError, TypeError):
+                      pass
+                  edge = "Cloudflare" if b"cloudflare" in body.lower() or exc.headers.get("cf-ray") else "sense indicador Cloudflare"
+                  print(f"Browse AI {path}: HTTP {exc.code}; tipus {content_type}; {edge}; codi {code or 'no disponible'}", flush=True)
+                  if optional:
+                      return None
+                  sys.exit("Accés rebutjat. No s'ha modificat res.")
               except (URLError, ValueError, TimeoutError):
                   sys.exit("Browse AI: resposta no vàlida o connexió fallida.")
               if not isinstance(data, dict) or data.get("statusCode", 200) != 200:
@@ -44,8 +62,9 @@ jobs:
                   if isinstance(value, list):
                       result[name] = len(value)
               return result
-          get("/status")
-          print("API Browse AI: connexió correcta.")
+          status = get("/status", optional=True)
+          get("/robots")
+          print("API Browse AI: accés a robots correcte.", flush=True)
           standings = "01a29d88-6145-7ce9-a1e7-a45cfbdad242"
           matches = "01a29d73-e57c-7b64-bca5-4f5e220fb692"
           task_id = "01a29d89-765c-776d-b970-bee4ef1eac7d"
