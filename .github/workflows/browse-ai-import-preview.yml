@@ -131,7 +131,7 @@ jobs:
               for r in rows:
                   t=str(field(r,"Team Name","Team")).strip()
                   values={k:integer(field(r,*aliases)) for k,aliases in {
-                      "pos":("Position","Pos"),"played":("Played","Matches Played"),"won":("Won","Wins"),"drawn":("Drawn","Draws"),"lost":("Lost","Losses"),
+                      "pos":("Rank","Position","Pos"),"played":("Played","Matches Played"),"won":("Won","Wins"),"drawn":("Drawn","Draws"),"lost":("Lost","Losses"),
                       "gf":("Goals For","GF"),"ga":("Goals Against","GA","GC"),"difference":("Goal Difference","Difference","GD","DIF"),"points":("Points","PTS"),"penalties":("Penalties","SAN")
                   }.items()}
                   converted.append({"team":t,**values})
