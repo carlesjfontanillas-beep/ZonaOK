@@ -1,0 +1,95 @@
+name: "ZonaOK · Browse AI · Prova de crèdits"
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/browse-ai-credit-pilot.yml'
+permissions: {}
+jobs:
+  pilot:
+    if: github.run_number == 1 && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Cost de tasques existents i una lectura limitada
+        env:
+          BROWSE_AI_API_KEY: ${{ secrets.BROWSE_AI_API_KEY }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, os, re, time
+          from urllib.request import Request, urlopen
+          from urllib.parse import urlparse
+          from collections import Counter
+          KEY=os.environ["BROWSE_AI_API_KEY"].strip()
+          BASE="https://api.browse.ai/v2"
+          def api(path,payload=None):
+              req=Request(BASE+path,data=None if payload is None else json.dumps(payload).encode(),headers={"Authorization":"Bearer "+KEY,"Content-Type":"application/json","Accept":"application/json","User-Agent":"ZonaOK-ConnectionTest/1.1"})
+              with urlopen(req,timeout=30) as resp:
+                  obj=json.load(resp)
+              if obj.get("statusCode",200) not in (200,201,202):
+                  raise ValueError("Resposta API no vàlida")
+              return obj
+          def most_recent(robot):
+              base="/robots/"+robot+"/tasks"
+              items=api(base+"?status=successful&sort=-createdAt").get("result",{}).get("robotTasks",{}).get("items",[])
+              return api(base+"/"+items[0]["id"]).get("result",{}) if items else {}
+          def info(label,t):
+              lists=t.get("capturedLists",{})
+              counts={k:len(v if isinstance(v,list) else v.get("items",[])) for k,v in lists.items() if isinstance(v,(list,dict))}
+              print("COST",label,json.dumps({"status":t.get("status"),"credits":t.get("usedCredits"),"lists":counts,"textFields":len(t.get("capturedTexts",{})),"id":t.get("id")},ensure_ascii=False),flush=True)
+              return counts
+          a="01a29d73-e57c-7b64-bca5-4f5e220fb692"
+          s="01a29d88-6145-7ce9-a1e7-a45cfbdad242"
+          old=most_recent(a)
+          info("agenda anterior",old)
+          info("classificacions anterior",most_recent(s))
+          listing=api("/robots")
+          robots=listing.get("robots",listing.get("result",{}).get("robots",{})).get("items",[])
+          candidates=[r for r in robots if re.search(r"match details|acta|match report",r.get("name",""),re.I)]
+          print("Robots acta identificats:",len(candidates),flush=True)
+          for r in candidates[:3]:
+              prev=most_recent(r["id"])
+              if prev:
+                  info("acta existent",prev)
+                  print("Camps acta (només noms):",sorted(prev.get("capturedTexts",{})),flush=True)
+              else:
+                  print("Robot acta sense tasca completada.",flush=True)
+          # One bounded fresh match-list task, solely if the robot exposes a row limit.
+          # Never blindly replay any prior task or send extra inputs.
+          detail=api("/robots/"+a)
+          robot=detail.get("result",detail.get("robot",{}))
+          param_defs=robot.get("inputParameters",[])
+          if not param_defs:
+              robot=next((x for x in robots if x.get("id")==a),{})
+              param_defs=robot.get("inputParameters",[])
+          old_params=old.get("inputParameters",{})
+          if not isinstance(old_params,dict):
+              old_params={}
+          names=[p.get("name") for p in param_defs if isinstance(p,dict) and isinstance(p.get("name"),str)] if isinstance(param_defs,list) else list(param_defs) if isinstance(param_defs,dict) else []
+          print("Paràmetres agenda:",names,flush=True)
+          limit_keys=[k for k in names if "limit" in k.lower()]
+          if len(limit_keys)!=1 or "originUrl" not in names:
+              print("PROVA NOVA OMESA: no hi ha límit de files verificat.",flush=True)
+          else:
+              lim=limit_keys[0]
+              params={"originUrl":"https://www.hoqueipatins.fecapa.cat/ag/?periodo=jugados",lim:50}
+              others=[k for k in names if k not in params]
+              if others:
+                  print("PROVA NOVA OMESA: hi ha altres paràmetres no verificats.",flush=True)
+              else:
+                  task=api("/robots/"+a+"/tasks",{"inputParameters":params}).get("result",{})
+                  ident=task.get("id")
+                  if not ident:
+                      raise ValueError("No s'ha rebut identificador")
+                  print("Tasca de prova creada:",ident,flush=True)
+                  for _ in range(45):
+                      t=api("/robots/"+a+"/tasks/"+ident).get("result",{})
+                      if t.get("status") in ("successful","failed","cancelled","canceled"):
+                          info("agenda nova, límit 50",t)
+                          break
+                      time.sleep(5)
+                  else:
+                      print("Tasca encara pendent:",ident,flush=True)
+          print("Fi de prova: no s'han modificat dades de producció.",flush=True)
+          PY
