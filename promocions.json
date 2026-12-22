@@ -8,7 +8,7 @@
       "startsAt": null,
       "endsAt": null,
       "id": "benvinguda-1",
-      "opening": 3,
+      "opening": 1,
       "kind": "welcome",
       "title": "Com funciona?",
       "message": "Personalitza ZonaOK en tres passos.",
@@ -22,6 +22,11 @@
           "icon": "star",
           "title": "Tria els teus favorits",
           "message": "Escull clubs, equips o jugadors i, si vols, activa les notificacions."
+        },
+        {
+          "icon": "heart",
+          "title": "Què és ZonaOK?",
+          "message": "ZonaOK és una app creada per un pare de dos nens que juguen a hoquei patins, per organitzar els seus partits i seguir l’hoquei català i espanyol."
         },
         {
           "icon": "layers",
@@ -139,5 +144,6 @@
       "bizumPhone": "619793035",
       "dismissText": "Gràcies!"
     }
-  ]
+  ],
+  "welcomeFirstOpen": true
 }

@@ -583,23 +583,37 @@
     section.className='zok-favorite-group';section.id='zok-training-favorites';
     heading.textContent='Entrenaments';heading.append(count);
     list.className='zok-favorite-list';
-    const choices=trainingTypes(), marked=new Set(trainingSelection(selected));
-    const sync=()=>{count.textContent=marked.size+' / '+choices.length;};
-    sync();
+    const choices=trainingTypes(), marked=new Set(trainingSelection(selected).filter(id=>choices.some(c=>c.id===id))), checks=new Map();
+    const allRow=document.createElement('label'), all=document.createElement('input'), allLabel=document.createElement('span');
+    allRow.className='zok-favorite-option';all.type='checkbox';all.id='zok-training-favorites-all';
+    allLabel.className='zok-favorite-option-label';allLabel.textContent='Tots els entrenaments';allLabel.style.fontWeight='700';
+    allRow.append(all,allLabel);
+    const sync=()=>{
+      count.textContent=marked.size+' / '+choices.length;
+      all.checked=choices.length>0&&marked.size===choices.length;
+      all.indeterminate=marked.size>0&&marked.size<choices.length;
+      all.disabled=!choices.length;
+      for(const [id,input] of checks)input.checked=marked.has(id);
+    };
+    const commit=()=>{selected.trainingTypes=choices.filter(t=>marked.has(t.id)).map(t=>t.id);sync();save();};
+    all.addEventListener('change',()=>{
+      const checked=all.checked;marked.clear();if(checked)for(const choice of choices)marked.add(choice.id);
+      commit();
+    });
     const info=document.createElement('p');info.className='zok-favorite-empty';
     info.textContent='Escull els tipus d’entrenament públics que vols veure a Inici. Els teus entrenaments privats i compartits amb tu es mantenen.';
-    list.append(info);
+    list.append(info,allRow);
     for(const choice of choices){
       const row=document.createElement('label'),input=document.createElement('input'),label=document.createElement('span');
-      row.className='zok-favorite-option';input.type='checkbox';input.checked=marked.has(choice.id);
+      row.className='zok-favorite-option';input.type='checkbox';checks.set(choice.id,input);
       label.className='zok-favorite-option-label';label.textContent=choice.label;
       input.addEventListener('change',()=>{
         if(input.checked)marked.add(choice.id);else marked.delete(choice.id);
-        selected.trainingTypes=choices.filter(t=>marked.has(t.id)).map(t=>t.id);sync();save();
+        commit();
       });
       row.append(input,label);list.append(row);
     }
-    section.append(heading,list);return section;
+    sync();section.append(heading,list);return section;
   }
   function render() {
     catalog=fullCatalog?projectCatalog(fullCatalog,federationMode()):progressiveCatalog();

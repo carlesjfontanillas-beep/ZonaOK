@@ -5,6 +5,29 @@
   window.ZonaOKPromocions = true;
   const KEY = 'ZONAOK_PROMOCIONS_V1';
   const base = new URL('./', document.currentScript.src);
+  const WELCOME_KEY = 'ZONAOK_WELCOME_MODE_V1:';
+  // Browser and installed app may share storage or have separate storage.
+  // Keep the welcome flag per presentation mode; do not touch prior campaigns.
+  function welcomeMode(){
+    try{return navigator.standalone===true||window.matchMedia('(display-mode: standalone)').matches?'pwa':'browser';}
+    catch{return 'browser';}
+  }
+  function noFavorites(){
+    try{
+      const data=JSON.parse(localStorage.getItem('ZONAOK_FAVORITS_V1')||'{}');
+      if(!data||typeof data!=='object'||Array.isArray(data))return false;
+      if(['clubs','teams','categories','competitions','programs','trainingTypes','players','favorites'].some(k=>Array.isArray(data[k])&&data[k].some(Boolean)))return false;
+      for(const key of ['zonaok.jugadors.preferences.v1','ZONAOK_HC_JUGADORS_FAVORITS_V1','ZONAOK_HE_JUGADORS_FAVORITS_V1','ZONAOK_WS_JUGADORS_FAVORITS_V1']){
+        const raw=JSON.parse(localStorage.getItem(key)||'null'),fav=Array.isArray(raw)?raw:raw?.favorites;
+        if(Array.isArray(fav)&&fav.some(Boolean))return false;
+      }
+      return true;
+    }catch{return false;}
+  }
+  function pendingWelcome(){
+    try{const mode=welcomeMode();return noFavorites()&&!localStorage.getItem(WELCOME_KEY+mode)?mode:'';}
+    catch{return '';}
+  }
   const previewOpening = new URL(window.location.href).searchParams.get('promo');
   let busy = false, hiddenAt = null, returnAfter = 60000, initialPending = true;
   const text = v => typeof v === 'string' ? v.trim() : '';
@@ -56,11 +79,12 @@
     s.setAttribute('stroke-linecap','round'); s.setAttribute('stroke-linejoin','round');
     s.setAttribute('aria-hidden','true'); s.innerHTML = icons[name] || icons.star; return s;
   }
-  function show(c, state, preview = false) {
+  function show(c, state, preview = false, firstMode = '') {
     if (document.visibilityState !== 'visible' || document.querySelector('#zok-promo-dialog')) return false;
     const dialog = element('dialog');
     if (typeof dialog.showModal !== 'function') return false;
     dialog.id = 'zok-promo-dialog';
+    if(c.kind==='welcome')dialog.classList.add('zp-welcome');
     dialog.setAttribute('aria-labelledby','zok-promo-title');
     dialog.setAttribute('aria-describedby','zok-promo-message');
     const style = element('style', `
@@ -94,6 +118,17 @@
       #zok-promo-dialog .zp-milestone small{display:block;color:#fff;font-size:17px}
       #zok-promo-dialog .zp-preview{color:#b4d2e8;font-size:11px;margin-top:5px}
       #zok-promo-dialog a.zp-link{display:block;color:#ffd54a;font-weight:750;margin:12px 0}
+      /* Make the extra introductory row fit comfortably on smaller screens. */
+      #zok-promo-dialog.zp-welcome{padding:10px 15px 15px}
+      #zok-promo-dialog.zp-welcome .zp-strap{margin-bottom:8px}
+      #zok-promo-dialog.zp-welcome h2{font-size:clamp(21px,5.7vw,27px);margin:8px 0}
+      #zok-promo-dialog.zp-welcome .zp-underline{margin-bottom:9px}
+      #zok-promo-dialog.zp-welcome .zp-step{gap:9px;padding:8px 0}
+      #zok-promo-dialog.zp-welcome .zp-step svg{width:26px;height:26px}
+      #zok-promo-dialog.zp-welcome .zp-step strong{font-size:14px}
+      #zok-promo-dialog.zp-welcome .zp-step p{font-size:12.5px}
+      #zok-promo-dialog.zp-welcome .zp-link{margin:8px 0}
+      #zok-promo-dialog.zp-welcome .zp-dismiss{min-height:42px;margin-top:8px}
     `);
     const button = (label, cls, handler) => {
       const b=element('button',label); b.type='button'; b.className=cls;
@@ -140,7 +175,11 @@
       const steps=element('div');
       for(const step of Array.isArray(c.steps)?c.steps:[]){
         const row=element('div');row.className='zp-step';
-        const copy=element('div');copy.append(element('strong',text(step.title)),element('p',text(step.message)));
+        const copy=element('div'),detail=element('p',text(step.message));
+        if(step.title==='Què és ZonaOK?'&&text(step.message).startsWith('ZonaOK ')){
+          const name=element('b','ZonaOK');detail.replaceChildren(name,document.createTextNode(text(step.message).slice(6)));
+        }
+        copy.append(element('strong',text(step.title)),detail);
         row.append(icon(step.icon),copy);steps.append(row);
       }
       dialog.append(steps);
@@ -171,17 +210,24 @@
     }
     if(c.kind==='help'){const tip=element('div');tip.className='zp-heart';tip.append(icon(c.icon||'star'));title.before(tip);}
     const url=safeUrl(c.buttonUrl);
-    if(url&&text(c.buttonText)){const link=element('a',text(c.buttonText));link.className='zp-link';link.href=url;link.target='_blank';link.rel='noopener noreferrer';dialog.append(link);}
+    if(url&&text(c.buttonText)){const link=element('a',text(c.buttonText));link.className='zp-link';link.href=url;link.target=firstMode?'_self':'_blank';link.rel='noopener noreferrer';
+      if(firstMode&&new URL(url).pathname===location.pathname)link.addEventListener('click',e=>{e.preventDefault();dialog.close();});
+      dialog.append(link);}
     dialog.append(button(text(c.dismissText)||'Tancar','zp-dismiss',()=>dialog.close()));
     if(c.kind==='help'){const skip=button('No vull veure més consells d’ajuda','zp-no-help',()=>{if(!preview){const current=read();if(!save({...current,hideHelp:true}))return;}dialog.close();});dialog.append(skip);}
     const previous=document.activeElement;
     dialog.addEventListener('close',()=>{dialog.remove();style.remove();if(previous&&previous.isConnected)previous.focus({preventScroll:true});},{once:true});
     document.head.append(style);document.body.append(dialog);
     try{dialog.showModal();}catch{dialog.remove();style.remove();return false;}
-    if(!preview&&!save({...state,shown:[...state.shown,c.id]})){dialog.close();return false;}
+    if(!preview){
+      if(firstMode){
+        try{localStorage.setItem(WELCOME_KEY+firstMode,'1');if(localStorage.getItem(WELCOME_KEY+firstMode)!=='1')throw Error('storage');}
+        catch{dialog.close();return false;}
+      }else if(!save({...state,shown:[...state.shown,c.id]})){dialog.close();return false;}
+    }
     close.focus({preventScroll:true});return true;
   }
-  async function opening() {
+  async function opening(autoCampaigns = true) {
     if (busy || document.visibilityState !== 'visible') return;
     busy = true;
     try {
@@ -190,17 +236,24 @@
       const cfg = await response.json();
       if (cfg?.schema !== 1 || !Array.isArray(cfg.campaigns)) return;
       if (previewOpening !== null) {
-        const c = cfg.campaigns.find(c => String(c.opening) === previewOpening);
+        const c = cfg.campaigns.find(c => String(c.opening) === previewOpening) ||
+          (previewOpening==='3'&&cfg.welcomeFirstOpen===true?cfg.campaigns.find(c=>c.id==='benvinguda-1'):null);
         if(c) show(c,null,true);
         return;
       }
       if (Number.isFinite(cfg.returnAfterSeconds) && cfg.returnAfterSeconds >= 10)
         returnAfter = cfg.returnAfterSeconds * 1000;
-      if (cfg.enabled !== true || !cfg.campaigns.some(c => c?.enabled === true) ||
+      // This separately controlled welcome is safe even if an old cached
+      // script still reads cfg.enabled=false. The eight other pop-ups stay paused.
+      if(cfg.welcomeFirstOpen===true){
+        const mode=pendingWelcome(),welcome=mode&&cfg.campaigns.find(c=>c?.id==='benvinguda-1'&&c.kind==='welcome'&&c.enabled===true);
+        if(welcome&&document.visibilityState==='visible'&&eligible(welcome,{opens:1,shown:[],hideHelp:false},Date.now())){show(welcome,null,false,mode);return;}
+      }
+      if (!autoCampaigns || cfg.enabled !== true || !cfg.campaigns.some(c => c?.enabled === true) ||
           document.visibilityState !== 'visible') return;
       const state = read(); state.opens += 1;
       if (!save(state)) return;
-      const campaign = cfg.campaigns.find(c => eligible(c, state, Date.now()));
+      const campaign = cfg.campaigns.find(c => !(cfg.welcomeFirstOpen===true&&c.id==='benvinguda-1')&&eligible(c, state, Date.now()));
       if (campaign) show(campaign, state);
     } catch { /* L'app continua sense promocions si no hi ha connexió o dades vàlides. */ }
     finally { busy = false; }
@@ -215,7 +268,10 @@
   function initial() {
     if (!initialPending || document.visibilityState !== 'visible') return;
     initialPending = false;
-    if (previewOpening !== null || externalEntry()) void opening();
+    const auto=externalEntry();
+    // Inici can redirect first-timers to Favorits on the same origin; the
+    // welcome must be eligible there as well, but not the old campaigns.
+    if (previewOpening !== null || auto || pendingWelcome()) void opening(auto);
   }
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') { hiddenAt = Date.now(); return; }

@@ -35,3 +35,12 @@ html.zok-admin-device body main.app > .mast .zok-profile-panel #refresh-home.zok
  width:100%;min-width:0;height:auto;min-height:40px;padding:7px 9px!important;
  flex:none;font-family:inherit;font-weight:700;font-size:14px;line-height:1.25;color:#f3f8ff;text-align:start
 }
+
+/* Favorits és l’accés principal del perfil: ressaltat sense canviar el fons del menú. */
+main.app > .mast .zok-profile-panel :is(.zok-profile-action,#refresh-home):is([href^="favorits.html"],[href^="./favorits.html"],[aria-label="Obrir Favorits"]):not([hidden]){
+ color:#ffd17a;font-size:15px;font-weight:800;
+ box-shadow:inset 0 0 0 1px #ffbf4855
+}
+main.app > .mast .zok-profile-panel .zok-profile-action:is([href^="favorits.html"],[href^="./favorits.html"],[aria-label="Obrir Favorits"]) :is(span,svg){
+ color:#ffd17a
+}
