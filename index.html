@@ -1484,6 +1484,45 @@ body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="8"]>.zok-
  font-size:clamp(7.5px,2.05vw,9px)!important;line-height:1.05!important;
  letter-spacing:0!important;padding:2px 4px!important;
 }
+</style><style id="zok-training-photo-size">
+/* Photos are larger than the pictogram, without resizing the normal training icon. */
+body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="1"]>.zok-training-home .zok-training-drill.zok-training-has-photo{
+  --zok-training-photo-size:clamp(74px,min(29vw,15dvh),124px);
+  display:grid!important;place-items:center;
+  inline-size:var(--zok-training-photo-size)!important;block-size:var(--zok-training-photo-size)!important;
+  width:var(--zok-training-photo-size)!important;height:var(--zok-training-photo-size)!important;
+  border-radius:14px;overflow:hidden;padding:0!important;
+}
+body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="1"]>.zok-training-home.zok-duel-short .zok-training-drill.zok-training-has-photo{
+  --zok-training-photo-size:clamp(46px,min(18vw,10dvh),78px);
+}
+body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="2"]>.zok-training-home .zok-training-info:has(.zok-training-has-photo){
+  --zok-training-photo-size:clamp(42px,min(17vw,9dvh),74px);
+  grid-template-columns:var(--zok-training-photo-size) minmax(0,max-content)!important;
+  column-gap:9px!important;
+}
+body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="2"]>.zok-training-home.zok-visor-tight .zok-training-info:has(.zok-training-has-photo){
+  --zok-training-photo-size:clamp(31px,min(11vw,6dvh),48px);
+}
+body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="2"]>.zok-training-home .zok-training-drill.zok-training-has-photo{
+  display:grid!important;width:var(--zok-training-photo-size)!important;height:var(--zok-training-photo-size)!important;
+  inline-size:var(--zok-training-photo-size)!important;block-size:var(--zok-training-photo-size)!important;
+  padding:0!important;overflow:hidden;border-radius:10px;
+}
+body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="2"]>.zok-training-home .zok-training-info:has(.zok-training-has-photo) .zok-training-type-note{
+  display:block!important;min-inline-size:0;text-align:center;
+}
+body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="2"]>.zok-training-home .zok-training-info:has(.zok-training-has-photo) .zok-training-personal-note{
+  inline-size:auto;min-inline-size:0;max-inline-size:100%;margin-top:3px;overflow-wrap:anywhere;
+}
+body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="4"]>.zok-training-home .zok-training-drill.zok-training-has-photo{
+  --zok-training-photo-size:clamp(29px,min(9vw,4.7dvh),38px);
+  display:block!important;width:var(--zok-training-photo-size)!important;height:var(--zok-training-photo-size)!important;
+  inline-size:var(--zok-training-photo-size)!important;block-size:var(--zok-training-photo-size)!important;flex:none;
+  padding:0!important;overflow:hidden;border-radius:7px;
+}
+body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="4"]>.zok-training-home.zok-visor-tight .zok-training-drill.zok-training-has-photo{--zok-training-photo-size:32px;}
+body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="4"]>.zok-training-home.zok-visor-ultra .zok-training-drill.zok-training-has-photo{--zok-training-photo-size:24px;}
 </style></head>
 <body class="zok-home-shell">
 <main class="app">
