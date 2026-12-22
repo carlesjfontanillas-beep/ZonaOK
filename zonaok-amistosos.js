@@ -1433,6 +1433,36 @@ function styleHomeFriendly(card,r){
  const duration=homeDuration(r.durationMinutes);if(duration)date.append(duration);
  root.ZonaOKHomeEntryButtons?.(card);
 }
+// Display the whole locally saved source rather than enlarging the square crop.
+function openTrainingPicture(picture,source){
+ if(document.querySelector('dialog.zok-training-photo-viewer[open]'))return;
+ const d=make('dialog','zok-training-photo-viewer'), head=make('header','zok-training-photo-viewer-head');
+ const title=make('strong','','Foto de l’entrenament'), close=button('×','zok-training-photo-viewer-close');
+ const image=make('img','zok-training-photo-full');
+ d.setAttribute('aria-label','Foto de l’entrenament ampliada');
+ close.setAttribute('aria-label','Tanca la foto');close.autofocus=true;
+ image.alt='Foto completa de l’entrenament';image.src=validTrainingPicture(picture.state?.source,3000000)?picture.state.source:picture.value;
+ image.addEventListener('error',()=>{if(image.getAttribute('src')!==picture.value)image.src=picture.value;},{once:true});
+ head.append(title,close);d.append(head,image);
+ close.onclick=()=>d.close();
+ d.addEventListener('close',()=>{d.remove();if(source.isConnected)source.focus({preventScroll:true});},{once:true});
+ document.body.append(d);d.showModal();
+}
+function trainingPhotoViewerStyle(){
+ if(document.getElementById('zok-training-photo-viewer-css'))return;
+ const style=make('style');style.id='zok-training-photo-viewer-css';
+ style.textContent=`
+ .zok-training-has-photo>.zok-training-photo-open{display:block!important;box-sizing:border-box;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;border-radius:inherit!important;background:none!important;cursor:zoom-in;overflow:hidden}
+ .zok-training-photo-open:focus-visible{outline:2px solid #ffc254;outline-offset:-3px}
+ dialog.zok-training-photo-viewer:not([open]){display:none!important}
+ dialog.zok-training-photo-viewer[open]{display:flex!important;flex-direction:column;position:fixed;inset:0;box-sizing:border-box;width:100%;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);border:0;border-radius:0;background:#061d33;color:#edf6ff;overflow:hidden}
+ dialog.zok-training-photo-viewer::backdrop{background:#061d33}
+ .zok-training-photo-viewer-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;flex:none;color:#ffc254}
+ .zok-training-photo-viewer-head>.zok-training-photo-viewer-close{display:grid;place-items:center;flex:none;width:44px;height:44px;min-width:44px;min-height:44px;margin:0;padding:0;border:1px solid #668da9;border-radius:12px;background:#163b55;color:#ffc254;font-size:30px;line-height:1;cursor:pointer}
+ .zok-training-photo-full{display:block;flex:1 1 0;min-height:0;width:100%;max-width:100%;object-fit:contain;object-position:center}
+ `;
+ document.head.append(style);
+}
 function drawTraining(r,home=false){
  const shared=r.visibility==='public', card=make('article','zok-training-card');
  card.dataset.friendlyId=r.id;card.dataset.zokAgendaTime=r.date+'T'+r.time;
@@ -1462,7 +1492,10 @@ function drawTraining(r,home=false){
   loadTrainingPicture(r.id).then(picture=>{
     if(!picture||!card.isConnected)return;
     const img=make('img','zok-training-picture');img.alt='Foto de l’entrenament';img.decoding='async';img.src=picture.value;
-    icon.removeAttribute('aria-hidden');icon.classList.add('zok-training-has-photo');icon.replaceChildren(img);
+    trainingPhotoViewerStyle();
+    const open=button('','zok-training-photo-open');open.setAttribute('aria-label','Amplia la foto de l’entrenament');open.title='Amplia la foto';open.append(img);
+    open.addEventListener('click',event=>{event.stopPropagation();openTrainingPicture(picture,open);});
+    icon.removeAttribute('aria-hidden');icon.classList.add('zok-training-has-photo');icon.replaceChildren(open);
   }).catch(()=>{});
 
  }
@@ -2858,7 +2891,7 @@ async function openTraining(record=null,duplicate=false){
      try{
        oldPicture=!duplicate&&record?await loadTrainingPicture(record.id):null;
        if(token!==openingId||!d.open)return;
-       photoEditor=root.ZonaOKPhotoEditor.create({value:oldPicture?.value||'',state:oldPicture?.state});
+       photoEditor=root.ZonaOKPhotoEditor.create({value:oldPicture?.value||'',state:oldPicture?.state,compact:true});
        photoField.append(photoEditor.element,make('small','','La foto només es desa en aquest dispositiu, encara que l’entrenament sigui públic.'));
      }catch{photoField.append(make('small','','No s’ha pogut obrir el magatzem de fotos d’aquest dispositiu.'));}
    }else photoField.append(make('small','','El selector de fotos no està disponible.'));
