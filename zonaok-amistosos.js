@@ -634,6 +634,81 @@ async function storeTrainingPicture(id,picture){
 }
 
 
+// A public photo is a separate, explicitly published annex. Local notes, private
+// photos and invitations are never part of this public packet.
+const trainingPhotoUrl=trainingWriteUrl.replace(/\/trainings$/,'/photos');
+const trainingPhotoSchema='zonaok-public-photo-v1',publicTrainingPhotos=new Map();
+const publicPhotoEqual=(a,b)=>a===b||!!a&&!!b&&a.value===b.value&&a.source===b.source&&a.zoom===b.zoom;
+function cleanPublicTrainingPhoto(p,id){
+ if(p?.schema!==trainingPhotoSchema||p.kind!=='training'||p.id!==id||!Number.isSafeInteger(p.revision)||p.revision<0||!Object.hasOwn(p,'photo'))throw Error('El servidor no ha confirmat la foto pública.');
+ const photo=p.photo;
+ if(photo!==null&&(!validTrainingPicture(photo?.value)||!validTrainingPicture(photo?.source,600000)||!Number.isFinite(photo.zoom)||photo.zoom<.6||photo.zoom>3||p.revision===0))throw Error('El servidor no ha confirmat la foto pública.');
+ return {schema:trainingPhotoSchema,kind:'training',id,revision:p.revision,photo:photo===null?null:{value:photo.value,source:photo.source,zoom:photo.zoom}};
+}
+async function trainingPhotoFetch(url,options={}){
+ const controller=new AbortController(),timer=root.setTimeout(()=>controller.abort(),9000);
+ try{
+  const response=await root.fetch(url,{credentials:'omit',cache:'no-store',redirect:'error',...options,signal:controller.signal});
+  if(response.status===409)throw Error('La foto pública ha canviat. Torna a obrir l’editor.');
+  if(response.status===401||response.status===403)throw Error('Aquest dispositiu no té permís per publicar la foto.');
+  if(!response.ok)throw Error('El servei de fotos públiques no està disponible.');
+  return await response.json();
+ }finally{root.clearTimeout(timer);}
+}
+async function readPublicTrainingPhoto(id){
+ if(!trainingNoteKey(id))throw Error('No s’ha pogut identificar l’entrenament.');
+ const url=new URL(trainingPhotoUrl);url.searchParams.set('kind','training');url.searchParams.set('id',id);
+ return cleanPublicTrainingPhoto(await trainingPhotoFetch(url),id);
+}
+function sharedTrainingPicture(row){
+ // Only followed public records already rendered in the agenda are queried.
+ if(row.visibility!=='public'||row.invitation)return Promise.resolve(null);
+ const previous=publicTrainingPhotos.get(row.id),now=Date.now();
+ if(previous&&previous.until>now)return previous.promise;
+ const current={until:now+30000,promise:readPublicTrainingPhoto(row.id).catch(()=>null)};
+ publicTrainingPhotos.set(row.id,current);
+ if(publicTrainingPhotos.size>500)publicTrainingPhotos.delete(publicTrainingPhotos.keys().next().value);
+ return current.promise;
+}
+function rememberPublicTrainingPhoto(packet){
+ publicTrainingPhotos.set(packet.id,{until:Date.now()+30000,promise:Promise.resolve(packet)});
+}
+function localFormPicture(photo){return photo?{value:photo.value,state:{source:photo.source,zoom:photo.zoom}}:null;}
+async function normalizeSharedTrainingPhoto(value,state){
+ if(!value)return null;
+ if(!validTrainingPicture(value))throw Error('La foto és massa gran.');
+ const source=state?.source||value,zoom=state?.zoom??1;
+ if(!validTrainingPicture(source,3000000)||!Number.isFinite(zoom)||zoom<.6||zoom>3)throw Error('La foto no és vàlida.');
+ if(validTrainingPicture(source,600000))return {value,source,zoom};
+ const img=new Image();img.src=source;await img.decode();
+ if(!img.naturalWidth||!img.naturalHeight||img.naturalWidth*img.naturalHeight>50000000)throw Error('La foto és massa gran.');
+ const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{alpha:false});
+ for(const max of [1280,1024,800,640,480,384]){
+  const scale=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));
+  canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));
+  ctx.fillStyle='#061d33';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);
+  const bounded=canvas.toDataURL('image/jpeg',.78);
+  if(validTrainingPicture(bounded,600000))return {value,source:bounded,zoom};
+ }
+ throw Error('La foto és massa gran per publicar-la.');
+}
+async function publishTrainingPhoto(id,revision,photo,key){
+ if(!trainingKeyPattern.test(key||''))throw Error('Aquest dispositiu no té permís per publicar la foto.');
+ // Use compare-and-swap; on a failed verification never report success, and
+ // clear the cached public picture to allow a fresh read on reopening.
+ publicTrainingPhotos.delete(id);
+ const payload={action:'save',kind:'training',id,revision,photo};
+ const response=await trainingPhotoFetch(trainingPhotoUrl,{method:'POST',
+  headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify(payload)});
+ if(response?.confirmed!==true||response.kind!=='training'||response.id!==id||
+    response.revision!==revision+1||!publicPhotoEqual(response.photo,photo))throw Error('El servidor no ha confirmat la foto pública.');
+ const observed=await readPublicTrainingPhoto(id);
+ if(observed.revision!==response.revision||!publicPhotoEqual(observed.photo,photo))throw Error('No s’ha pogut verificar que la foto sigui pública.');
+ rememberPublicTrainingPhoto(observed);return observed;
+}
+const sameFormPicture=(value,state,old)=>(!value&&!old?.value)||!!value&&!!old?.value&&(state?.source||old?.state?.source?state?.source===old?.state?.source&&state?.zoom===old?.state?.zoom:value===old.value);
+
+
 const friendlyWriteUrl=trainingWriteUrl.replace(/\/trainings$/,'/friendlies');
 const friendlyBridge='https://zonaok-publicacio.pages.dev/v1/';
 const friendlyReadUrl=friendlyBridge+'friendlies';
@@ -1019,7 +1094,7 @@ async function removeSharedTrainingOrMatch(kind,id){
  const p=await r.json();
  if(!p.confirmed||p.action!=='remove'||p.id!==id)throw Error('El servidor no ha confirmat l’eliminació.');
  if(kind==='friendly'){friendlyRevision++;removedFriendly.add(id);uploadedFriendlies=uploadedFriendlies.filter(o=>o.id!==id);publicRows=publicRows.filter(o=>o.id!==id);}
- else{trainingRevision++;removedTraining.add(id);uploadedTrainings=uploadedTrainings.filter(o=>o.id!==id);publicTrainings=publicTrainings.filter(o=>o.id!==id);}
+ else{trainingRevision++;removedTraining.add(id);publicTrainingPhotos.delete(id);uploadedTrainings=uploadedTrainings.filter(o=>o.id!==id);publicTrainings=publicTrainings.filter(o=>o.id!==id);}
  editorState[kind].delete(id);paint();
 }
 
@@ -1489,7 +1564,8 @@ function drawTraining(r,home=false){
  if(home){
   const icon=make('span','zok-training-drill');icon.setAttribute('aria-hidden','true');
   icon.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 3-10h2l3 10m-9 0h10l2 4H3l2-4zm1-3h7m5 7h3m-2-2v4"/></svg>';info.append(icon);
-  loadTrainingPicture(r.id).then(picture=>{
+  Promise.all([sharedTrainingPicture(r),loadTrainingPicture(r.id).catch(()=>null)]).then(([packet,local])=>{
+    const picture=localFormPicture(packet?.photo)||local;
     if(!picture||!card.isConnected)return;
     const img=make('img','zok-training-picture');img.alt='Foto de l’entrenament';img.decoding='async';img.src=picture.value;
     trainingPhotoViewerStyle();
@@ -2883,22 +2959,47 @@ async function openTraining(record=null,duplicate=false){
    noteHelp.id='zok-training-note-help';noteInput.setAttribute('aria-describedby',noteHelp.id);
    noteField.append(noteInput,noteHelp);
    const persistNote=(id,value)=>{try{writeTrainingNote(root.localStorage,id,value);return true;}catch{return false;}};
-   let oldPicture=null,photoEditor=null;
+   let oldPicture=null,initialPicture=null,photoEditor=null,photoPacket=null,photoUnavailable=false,publishedDuringSave=false,currentPhotoVisibility=false,fileSelection=null;
    const photoField=make('div','zok-training-photo-field');
    const photoHeading=make('strong','','Foto (opcional)');
    photoField.append(photoHeading);
    if(root.ZonaOKPhotoEditor&&root.indexedDB){
      try{
        oldPicture=!duplicate&&record?await loadTrainingPicture(record.id):null;
+       if(shared){
+         try{photoPacket=await readPublicTrainingPhoto(record.id);rememberPublicTrainingPhoto(photoPacket);}
+         catch{photoUnavailable=uploadedTrainings.some(r=>r.id===record.id);}
+       }
        if(token!==openingId||!d.open)return;
-       photoEditor=root.ZonaOKPhotoEditor.create({value:oldPicture?.value||'',state:oldPicture?.state,compact:true});
-       photoField.append(photoEditor.element,make('small','','La foto només es desa en aquest dispositiu, encara que l’entrenament sigui públic.'));
+       initialPicture=localFormPicture(photoPacket?.photo)||oldPicture;
+       photoEditor=root.ZonaOKPhotoEditor.create({value:initialPicture?.value||'',state:initialPicture?.state,compact:true,onChange:()=>{
+         if(!photoEditor||photoEditor.pending||!fileSelection)return;
+         const chosen=fileSelection;fileSelection=null;
+         // A new successfully decoded file chosen while the entry is PUBLIC
+         // is an explicit new photo; choose the public option by default.
+         // Old local photos and private→public toggles still require opt-in.
+         if(chosen.shared&&currentPhotoVisibility&&!photoUnavailable&&photoEditor.value&&photoEditor.state?.source&&photoEditor.state.source!==chosen.oldSource){
+           photoPublish.checked=true;syncPhotoVisibility(true);
+         }
+       }});
+       photoEditor.element.querySelector('input[type=file]')?.addEventListener('change',event=>{
+         fileSelection=event.target.files?.length?{shared:currentPhotoVisibility,oldSource:photoEditor.state?.source}:null;
+       },true);
+       // Keep only reset/delete; the crop itself handles the two-finger gesture.
+       for(const control of photoEditor.element.querySelectorAll('button'))if(['+ Apropa','− Allunya'].includes(control.getAttribute('aria-label')))control.remove();
+       photoEditor.element.style.justifyItems='start';
+       const preview=photoEditor.element.querySelector('canvas'),upload=[...photoEditor.element.querySelectorAll('button')].find(x=>x.textContent==='Puja o ajusta la foto');
+       if(preview){preview.style.width='min(190px,100%)';preview.setAttribute('aria-label','Vista prèvia del retall. Pessiga amb dos dits per ajustar la foto.');}
+       if(upload){upload.style.setProperty('max-width','100%','important');upload.style.setProperty('font-size','12px','important');upload.style.setProperty('padding','6px 8px','important');upload.style.setProperty('white-space','normal','important');}
+       photoField.append(photoEditor.element);
+       const help=make('small','zok-training-photo-privacy','La foto només es desa en aquest dispositiu.');
+       photoField.append(help);
      }catch{photoField.append(make('small','','No s’ha pogut obrir el magatzem de fotos d’aquest dispositiu.'));}
    }else photoField.append(make('small','','El selector de fotos no està disponible.'));
    const persistDevices=async(id,photoValue,photoState)=>{
      const errors=[];
      if(!persistNote(id,noteInput.value))errors.push('la nota personal');
-     if(photoEditor&&(photoValue!==(oldPicture?.value||'')||photoState?.zoom!==oldPicture?.state?.zoom||photoState?.source!==oldPicture?.state?.source)){
+     if(photoEditor&&!sameFormPicture(photoValue,photoState,initialPicture)){
        try{await storeTrainingPicture(id,photoValue?{value:photoValue,state:photoState??null}:null);}
        catch{errors.push('la foto');}
      }
@@ -2910,16 +3011,33 @@ async function openTraining(record=null,duplicate=false){
    const {line:clockLine,date,time,duration}=dateTimeFields(record,'training'),color=colorField(record,'training');
    const save=make('button','zok-friendly-primary','Desa');save.type='submit';
    const actions=make('div','zok-friendly-line');actions.append(save);
-   const visibility=visibilityField(record?.visibility==='public',()=>{status.textContent='';});
+   const photoPublishWrap=make('label','zok-training-photo-publish');
+   const photoPublish=make('input');photoPublish.type='checkbox';photoPublish.checked=false;
+   photoPublishWrap.style.cssText='grid-column:1/-1;display:flex;align-items:center;gap:7px;min-width:0;font-size:13px';
+   photoPublish.style.cssText='flex:none;width:19px;height:19px;min-height:19px;margin:0';
+   photoPublishWrap.append(photoPublish,make('span','','Publica la foto'));
+   const syncPhotoVisibility=isPublic=>{
+     currentPhotoVisibility=isPublic;
+     const help=photoField.querySelector('.zok-training-photo-privacy')||form.querySelector('.zok-training-photo-privacy');
+     photoPublishWrap.hidden=!isPublic||!photoEditor;photoPublishWrap.style.display=photoPublishWrap.hidden?'none':'flex';
+     photoPublish.disabled=photoUnavailable;
+     if(!isPublic||photoUnavailable)photoPublish.checked=false;
+     if(help)help.textContent=!isPublic?'La foto només es desa en aquest dispositiu.':photoUnavailable?'No es pot comprovar ara la foto pública. Torna a obrir l’editor per publicar-la.':
+       photoPublish.checked?'La foto serà pública i visible per a tothom. Si la treus i marques aquesta opció, també s’eliminarà del web.':
+       photoPacket?.photo?'La foto pública es manté. Marca «Publica la foto» per canviar-la o eliminar-la.':'La foto es desa només aquí, tret que marquis «Publica la foto».';
+   };
+   const visibility=visibilityField(record?.visibility==='public',isPublic=>{status.textContent='';syncPhotoVisibility(isPublic);});
+   photoPublish.addEventListener('change',()=>syncPhotoVisibility(visibility.isPublic));
    let draftId=duplicate?null:record?.id;
    if(record&&!duplicate){
      actions.append(duplicateAction(()=>openTraining(record,true),save));
      const del=button('Elimina');del.onclick=async()=>{
-       if(save.disabled||!root.confirm(shared?'Vols eliminar aquest entrenament de l’agenda de tothom?':'Vols eliminar aquest entrenament privat?'))return;
+       const publicNow=shared||publishedDuringSave;
+       if(save.disabled||!root.confirm(publicNow?'Vols eliminar aquest entrenament de l’agenda de tothom?':'Vols eliminar aquest entrenament privat?'))return;
        del.disabled=save.disabled=true;
        try{
-         if(shared)await removeSharedTrainingOrMatch('training',record.id);
-         const state=readTrainings();if(!state.error)await writeTrainings(state.rows.filter(r=>r.id!==record.id),state.raw);else if(!shared)throw Error(state.error);
+         if(publicNow)await removeSharedTrainingOrMatch('training',record.id);
+         const state=readTrainings();if(!state.error)await writeTrainings(state.rows.filter(r=>r.id!==record.id),state.raw);else if(!publicNow)throw Error(state.error);
          const removedNote=persistNote(record.id,'');
          let removedPhoto=true;
          if(root.indexedDB)try{await storeTrainingPicture(record.id,null);}catch{removedPhoto=false;}
@@ -2931,7 +3049,17 @@ async function openTraining(record=null,duplicate=false){
    }
    status.textContent='';
    const fields=make('div','zok-editor-fields'),dock=make('div','zok-editor-dock');
-   fields.append(type.box,noteField,photoField,clockLine,venue.box,category.box,color.wrap,visibility.box);
+   const photoClock=make('div','zok-training-photo-clock');
+   photoClock.style.cssText='display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 10px;align-items:start;min-width:0';
+   clockLine.style.setProperty('grid-template-columns','minmax(0,1fr)','important');
+   clockLine.style.setProperty('align-items','start','important');
+   for(const field of clockLine.querySelectorAll('input,select')){
+     field.style.setProperty('width','100%','important');field.style.setProperty('min-width','0','important');field.style.setProperty('max-width','100%','important');
+   }
+   const photoHelp=photoField.querySelector('.zok-training-photo-privacy');
+   photoClock.append(photoField,clockLine,photoPublishWrap);
+   if(photoHelp){photoHelp.style.cssText='grid-column:1/-1;color:#c3d9eb;font-size:12px;line-height:1.3';photoClock.append(photoHelp);}
+   fields.append(type.box,noteField,photoClock,venue.box,category.box,color.wrap,visibility.box);
    dock.append(status,actions);form.append(fields,dock);
    form.onsubmit=async(event)=>{
      event.preventDefault();
@@ -2944,18 +3072,44 @@ async function openTraining(record=null,duplicate=false){
        const row=cleanTraining({id:draftId||(draftId=root.crypto.randomUUID()),type:type.value,date:date.value,time:duration.value==='legacy'?'':time.value,allDay:duration.value==='legacy',cardColor:color.value,durationMinutes:duration.value&&duration.value!=='legacy'?Number(duration.value):null,venue:venue.by.get(venue.value)?.venue,category:eventCategory(category,record,duplicate)||''});
        if(duplicate&&trainingKey(row)===trainingKey(record))throw Error('Canvia la data, l’hora, la pista, el tipus o la categoria perquè no coincideixi amb l’original.');
         if([...state.rows,...publicTrainings].some(r=>r.id!==row.id&&trainingKey(r)===trainingKey(row)))throw Error('Aquest entrenament ja consta a l’agenda.');
-       if(shared&&!visibility.isPublic)throw Error('No s’ha modificat l’entrenament públic. No es pot convertir en privat des d’aquí.');
+       if((shared||publishedDuringSave)&&!visibility.isPublic)throw Error('No s’ha modificat l’entrenament públic. No es pot convertir en privat des d’aquí.');
        if(visibility.isPublic){
          status.textContent='Publicant a l’agenda compartida…';
-         const saved=await savePublicTraining(root.fetch.bind(root),root.localStorage.getItem(trainingWriteKey),row);
+         const publicationKey=root.localStorage.getItem(trainingWriteKey);
+         // Compress the public copy before publishing the entry; the full local
+         // copy remains on the device. Nothing is uploaded without opting in.
+         const wantsPhoto=photoEditor&&photoPublish.checked&&!photoPublish.disabled;
+         const publicPhoto=wantsPhoto?await normalizeSharedTrainingPhoto(photoValue,photoState):null;
+         const saved=await savePublicTraining(root.fetch.bind(root),publicationKey,row);
+         publishedDuringSave=true;
          trainingRevision++;editorState.training.add(saved.id);
          uploadedTrainings=[...uploadedTrainings.filter(r=>r.id!==saved.id),{...saved,visibility:'public'}];
          publicTrainings=withoutDuplicates(uploadedTrainings,legacyTrainings,trainingKey);
          try{const current=readTrainings();if(!current.error)await writeTrainings(current.rows.filter(r=>r.id!==row.id),current.raw);}catch{}
          const localErrors=await persistDevices(saved.id,photoValue,photoState);
-         if(localErrors.length){paint();status.textContent='Entrenament publicat. No s’ha pogut desar '+localErrors.join(' ni ')+' en aquest dispositiu.';return;}
+         if(wantsPhoto){
+           try{
+             // For a new or previously static record the public photo endpoint
+             // is readable only after the event is confirmed. Never overwrite
+             // a photo discovered unexpectedly, nor perform an implicit retry.
+             if(!photoPacket){photoPacket=await readPublicTrainingPhoto(saved.id);if(photoPacket.revision!==0)throw Error('La foto pública ha canviat. Torna a obrir l’editor.');}
+             const sameSource=!!publicPhoto&&!!photoPacket.photo&&publicPhoto.source===photoPacket.photo.source&&publicPhoto.zoom===photoPacket.photo.zoom;
+             if(!sameSource&&!publicPhotoEqual(publicPhoto,photoPacket.photo))photoPacket=await publishTrainingPhoto(saved.id,photoPacket.revision,publicPhoto,publicationKey);
+             else{
+               const observed=await readPublicTrainingPhoto(saved.id);
+               if(observed.revision!==photoPacket.revision||!publicPhotoEqual(observed.photo,photoPacket.photo))throw Error('La foto pública ha canviat. Torna a obrir l’editor.');
+               photoPacket=observed;rememberPublicTrainingPhoto(observed);
+             }
+             photoPublish.checked=false;syncPhotoVisibility(true);
+           }catch(error){
+             photoUnavailable=true;syncPhotoVisibility(true);paint();
+             status.textContent='Entrenament publicat, però la foto no s’ha pogut confirmar. '+(error.message||'Torna a obrir l’editor.');
+             return;
+           }
+         }
+         if(localErrors.length){paint();status.textContent='Entrenament publicat'+(wantsPhoto?' i foto pública verificada':'')+'. No s’ha pogut desar '+localErrors.join(' ni ')+' en aquest dispositiu.';return;}
          paint();
-         if(homeStatus){let following=false;try{following=trainingFavoriteTypes(JSON.parse(root.localStorage.getItem(FAVORITES_KEY)||'{}')).includes(saved.type);}catch{} homeStatus.textContent=following?'Entrenament publicat a l’agenda compartida.':'Entrenament publicat. Selecciona el seu tipus a Favorits per veure’l a Inici.';}
+         if(homeStatus){let following=false;try{following=trainingFavoriteTypes(JSON.parse(root.localStorage.getItem(FAVORITES_KEY)||'{}')).includes(saved.type);}catch{} homeStatus.textContent=(following?'Entrenament publicat a l’agenda compartida.':'Entrenament publicat. Selecciona el seu tipus a Favorits per veure’l a Inici.')+(wantsPhoto?' Foto pública verificada.':'');}
        }else{
          await writeTrainings([...state.rows.filter(r=>r.id!==row.id),row],state.raw);
          const localErrors=await persistDevices(row.id,photoValue,photoState);

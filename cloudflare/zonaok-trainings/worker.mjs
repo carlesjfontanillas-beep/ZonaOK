@@ -436,9 +436,162 @@ async function tournamentRoute(req,env,origin,url){
  }catch{return err('storage_unavailable',503)}
 }
 
+// Additive ZonaOK public media route. It needs only the existing D1 TRAININGS binding,
+// authenticate(), origins, headersFor(), reply(), training(), idRe and loadCanonical().
+// It never reads device backups or private photos. Public existence is verified per request.
+const publicPhotoSchema='zonaok-public-photo-v1';
+const publicPhotoDDL='CREATE TABLE IF NOT EXISTS public_event_photos (kind TEXT NOT NULL CHECK(kind IN (\'training\',\'tournament\')), id TEXT NOT NULL, revision INTEGER NOT NULL CHECK(revision>=1), data TEXT, PRIMARY KEY(kind,id))';
+const publicPhotoMissing=(e,table)=>String(e?.message||e).includes('no such table: '+table);
+const publicPhotoRevision=n=>Number.isSafeInteger(n)&&n>=0&&n<1000000000;
+const publicPhotoObject=(v,keys)=>v!==null&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===keys.length&&keys.every(k=>Object.hasOwn(v,k));
+const publicPhotoId=(kind,id)=>typeof id==='string'&&(kind==='training'?idRe.test(id):kind==='tournament'&&/^[a-z0-9][a-z0-9-]{0,59}$/i.test(id));
+const publicPhotoSize=(w,h)=>w>0&&h>0&&w<=8192&&h<=8192&&w*h<=50000000;
+function publicPhotoRaster(v,limit){
+ if(typeof v!=='string'||v.length>limit)return false;
+ const m=/^data:image\/(jpeg|png|webp);base64,([A-Za-z0-9+/]+={0,2})$/.exec(v);
+ if(!m||m[2].length%4!==0)return false;
+ let b;try{b=atob(m[2]);if(btoa(b)!==m[2])return false;}catch{return false;}
+ const n=b.length,a=(i)=>b.charCodeAt(i),u16=(i)=>a(i)*256+a(i+1),u32=(i)=>a(i)*16777216+a(i+1)*65536+a(i+2)*256+a(i+3),le=(i)=>a(i)+a(i+1)*256+a(i+2)*65536+a(i+3)*16777216;
+ if(m[1]==='png')return n>=45&&b.slice(0,8)==='\x89PNG\r\n\x1a\n'&&u32(8)===13&&b.slice(12,16)==='IHDR'&&publicPhotoSize(u32(16),u32(20))&&u32(n-12)===0&&b.slice(n-8,n-4)==='IEND';
+ if(m[1]==='webp'){
+  if(n<26||b.slice(0,4)!=='RIFF'||le(4)!==n-8||b.slice(8,12)!=='WEBP')return false;
+  const tag=b.slice(12,16),len=le(16);if(len<5||len+(len%2)+20>n)return false;
+  if(tag==='VP8X')return len===10&&n>=30&&publicPhotoSize(1+a(24)+a(25)*256+a(26)*65536,1+a(27)+a(28)*256+a(29)*65536);
+  if(tag==='VP8 ')return len>=10&&n>=30&&b.slice(23,26)==='\x9d\x01\x2a'&&publicPhotoSize((a(26)+a(27)*256)&16383,(a(28)+a(29)*256)&16383);
+  if(tag==='VP8L'){
+   if(a(20)!==47||n<25)return false;
+   const bits=le(21);return publicPhotoSize(1+(bits&16383),1+((bits>>>14)&16383));
+  }
+  return false;
+ }
+ if(n<30||a(0)!==255||a(1)!==216||a(n-2)!==255||a(n-1)!==217)return false;
+ // JPEG SOF must specify a bounded raster. Refuse a fake MIME prefix.
+ let i=2;
+ while(i+4<n){
+  if(a(i++)!==255)return false;
+  while(i<n&&a(i)===255)i++;
+  const marker=a(i++),len=u16(i);
+  if(marker===218||marker===217||len<2||i+len>n)return false;
+  if([192,193,194,195,197,198,199,201,202,203,205,206,207].includes(marker))return len>=8&&publicPhotoSize(u16(i+5),u16(i+3));
+  i+=len;
+ }
+ return false;
+}
+function publicPhotoValue(v){
+ return publicPhotoObject(v,['value','source','zoom'])&&publicPhotoRaster(v.value,350000)&&publicPhotoRaster(v.source,600000)&&typeof v.zoom==='number'&&Number.isFinite(v.zoom)&&v.zoom>=0.6&&v.zoom<=3?{value:v.value,source:v.source,zoom:v.zoom}:null;
+}
+async function publicPhotoBody(req){
+ const limit=960000,declared=req.headers.get('content-length');
+ if(declared!==null&&(!/^\d+$/.test(declared)||Number(declared)>limit))return null;
+ const reader=req.body?.getReader();if(!reader)return null;
+ const decoder=new TextDecoder('utf-8',{fatal:true});let raw='',size=0;
+ try{for(;;){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>limit)return null;raw+=decoder.decode(value,{stream:true});}raw+=decoder.decode();return JSON.parse(raw);}catch{return null;}finally{void reader.cancel().catch(()=>{});}
+}
+async function publicPhotoTraining(db,id){
+ try{
+  const row=await db.prepare("SELECT data FROM public_trainings WHERE id=? AND substr(id,1,7)<>'friend:' AND json_extract(data,'$.deleted') IS NULL").bind(id).first();
+  if(!row)return null;
+  const data=JSON.parse(row.data),record=training(data?.record||data);
+  return record&&record.id===id?{owner:typeof data.owner==='string'?data.owner:'admin'}:null;
+ }catch(e){if(publicPhotoMissing(e,'public_trainings'))return null;throw e;}
+}
+async function publicPhotoCanonicalRowExists(db){
+ try{return !!await db.prepare('SELECT revision FROM canonical_tournaments WHERE id=1').first();}
+ catch(e){if(publicPhotoMissing(e,'canonical_tournaments'))return false;throw e;}
+}
+async function publicPhotoCanonical(db){
+ try{return await loadCanonical(db);}catch(e){
+  // Never substitute seed data for an existing (possibly corrupt) authoritative row.
+  if(await publicPhotoCanonicalRowExists(db))throw e;
+  // Same public canonical JSON, exact repository/main URL, never caller supplied.
+  const source='https://raw.githubusercontent.com/carlesjfontanillas-beep/ZonaOK/main/zonaok-torneigs-publics.json';
+  const response=await fetch(source,{redirect:'error',signal:AbortSignal.timeout(6000)});
+  const limit=550000;
+  if(!response.ok||Number(response.headers.get('content-length'))>limit||!response.body)throw Error('canonical seed unavailable');
+  const reader=response.body.getReader(),decoder=new TextDecoder('utf-8',{fatal:true});let raw='',size=0;
+  try{for(;;){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>limit)throw Error('canonical seed too large');raw+=decoder.decode(value,{stream:true});}raw+=decoder.decode();}
+  finally{void reader.cancel().catch(()=>{});}
+  // If D1 was initialized during the fetch, its content takes precedence.
+  if(await publicPhotoCanonicalRowExists(db))return loadCanonical(db);
+  const packet=canonicalPacket(JSON.parse(raw),true);if(!packet)throw Error('canonical seed invalid');
+  return packet;
+ }
+}
+async function publicPhotoTournament(db,id){
+ // Registered public records coexist with the canonical public catalogue.
+ // Do not inspect device backups, drafts, or an arbitrary caller-supplied seed.
+ try{
+  const row=await db.prepare('SELECT data,revision FROM public_tournaments WHERE id=?').bind(id).first();
+  if(row){
+   const data=JSON.parse(row.data);
+   if(!data||data.id!==id||data.deleted||!publicPhotoRevision(row.revision)||row.revision<1)throw Error('invalid public tournament');
+   return {owner:'admin'};
+  }
+ }catch(e){if(!publicPhotoMissing(e,'public_tournaments'))throw e;}
+ // Existing loadCanonical verifies the D1 authoritative row/schema/revision; if absent
+ // it verifies the official ZonaOK publication seed. Cannot read? Fail closed (503).
+ const catalogue=await publicPhotoCanonical(db);
+ return catalogue.tournaments.some(t=>t.id===id)?{owner:'admin'}:null;
+}
+const publicPhotoEvent=(db,kind,id)=>kind==='training'?publicPhotoTraining(db,id):publicPhotoTournament(db,id);
+async function publicPhotoRead(db,kind,id){
+ try{
+  const row=await db.prepare('SELECT revision,data FROM public_event_photos WHERE kind=? AND id=?').bind(kind,id).first();
+  if(!row)return {revision:0,photo:null};
+  if(!publicPhotoRevision(row.revision)||row.revision<1)throw Error('invalid photo revision');
+  if(row.data===null)return {revision:row.revision,photo:null};
+  if(typeof row.data!=='string'||row.data.length>951000)throw Error('invalid photo');
+  const photo=publicPhotoValue(JSON.parse(row.data));if(!photo)throw Error('invalid photo');
+  return {revision:row.revision,photo};
+ }catch(e){if(publicPhotoMissing(e,'public_event_photos'))return {revision:0,photo:null};throw e;}
+}
+async function publicPhotoRoute(req,env,origin,url){
+ const err=(error,status)=>reply({error},status,origin),ok=d=>reply(d,200,origin);
+ const db=env.TRAININGS;
+ if(req.method==='OPTIONS')return origins.has(origin)?new Response(null,{status:204,headers:headersFor(origin)}):err('origin',403);
+ if(!['GET','POST'].includes(req.method))return err('method',405);
+ if(req.method==='POST'&&!origins.has(origin))return err('origin',403);
+ if(!db)return err('storage',503);
+ try{
+  if(req.method==='GET'){
+   const keys=[...url.searchParams.keys()],kind=url.searchParams.get('kind'),id=url.searchParams.get('id');
+   if(keys.length!==2||url.searchParams.getAll('kind').length!==1||url.searchParams.getAll('id').length!==1||!publicPhotoId(kind,id))return err('not_found',404);
+   if(!await publicPhotoEvent(db,kind,id))return err('not_found',404);
+   const saved=await publicPhotoRead(db,kind,id);
+   // Recheck public existence after reading media. If an authoritative catalogue
+   // row changed or the event was removed concurrently, never expose old bytes.
+   if((kind==='training'||saved.photo!==null)&&!await publicPhotoEvent(db,kind,id))return err('not_found',404);
+   return ok({schema:publicPhotoSchema,kind,id,...saved});
+  }
+  if(url.search)return err('query',400);
+  const auth=await authenticate(req,env);if(!auth)return err('permission',401);
+  if((req.headers.get('content-type')||'').split(';')[0]!=='application/json')return err('content_type',415);
+  const p=await publicPhotoBody(req);
+  if(!publicPhotoObject(p,['action','kind','id','revision','photo'])||p.action!=='save'||!publicPhotoRevision(p.revision)||p.revision>=999999999)return err('payload',400);
+  const {kind,id,revision}=p;
+  if(!publicPhotoId(kind,id))return err('not_found',404);
+  if(kind==='tournament'&&auth.role!=='admin')return err('permission',403);
+  const event=await publicPhotoEvent(db,kind,id);if(!event)return err('not_found',404);
+  if(kind==='training'&&auth.role!=='admin'&&!(auth.role==='creator'&&auth.owner===event.owner))return err('permission',403);
+  const photo=p.photo===null?null:publicPhotoValue(p.photo);if(p.photo!==null&&!photo)return err('photo',422);
+  const data=photo===null?null:JSON.stringify(photo);
+  await db.prepare(publicPhotoDDL).run();
+  // Compare-and-swap keeps a deletion as a tombstone; revisions cannot be reset.
+  // Training ownership/public existence is rechecked in the same SQL statement to
+  // prevent writes to a deleted row even if removal races this request.
+  const trainingGuard=kind==='training'?" AND EXISTS (SELECT 1 FROM public_trainings WHERE id=? AND json_extract(data,'$.deleted') IS NULL AND (?=1 OR json_extract(data,'$.owner')=?))":'';
+  const sql='INSERT INTO public_event_photos(kind,id,revision,data) SELECT ?,?,1,? WHERE (?=0 OR EXISTS (SELECT 1 FROM public_event_photos WHERE kind=? AND id=? AND revision=?))'+trainingGuard+' ON CONFLICT(kind,id) DO UPDATE SET revision=public_event_photos.revision+1,data=excluded.data WHERE public_event_photos.revision=? RETURNING revision';
+  const args=[kind,id,data,revision,kind,id,revision,...(kind==='training'?[id,+(auth.role==='admin'),auth.owner]:[]),revision];
+  const saved=await db.prepare(sql).bind(...args).first();
+  if(!saved)return err('conflict',409);
+  return ok({schema:publicPhotoSchema,confirmed:true,action:'save',kind,id,revision:saved.revision,photo});
+ }catch{return err('storage_unavailable',503);}
+}
+
 export default {async fetch(req,env){
  const origin=req.headers.get('origin')||'', url=new URL(req.url);
  const err=(error,status)=>reply({error},status,origin);
+ if(url.pathname==='/v1/photos')return publicPhotoRoute(req,env,origin,url);
  if(url.pathname==='/v1/tournaments')return tournamentRoute(req,env,origin,url);
  const privateMatch=/^\/v1\/private-backups\/(friendlies|trainings)$/.exec(url.pathname);
  if(privateMatch&&!url.search)return privateBackup(req,env,origin,privateMatch[1]);

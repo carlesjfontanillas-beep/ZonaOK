@@ -912,19 +912,135 @@ if(typeof document!=='undefined')(()=>{
    tx.oncomplete=()=>resolve(req.result);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);
   });
  }
+ const photoService=registry.replace(/tournaments$/,'photos');
+ const photoKind='tournament',photoSchema='zonaok-public-photo-v1';
+ const photoToken=()=>/^(?:[A-Za-z0-9_-]{43}|z1\.[A-Za-z0-9_-]{43}\.\d{10}\.[A-Za-z0-9_-]{43})$/.test(publisherToken());
+ const photoId=id=>typeof id==='string'&&/^[a-z0-9][a-z0-9-]{0,59}$/i.test(id);
+ async function verifiedPhotoAdmin(){
+  if(!photoToken())return false;
+  const token=publisherToken(),ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),8000);
+  try{
+   const r=await fetch(registry,{method:'POST',credentials:'omit',cache:'no-store',redirect:'error',signal:ctrl.signal,headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action:'mine'})});
+   if(!r.ok||token!==publisherToken())return false;
+   const mine=await r.json();return mine?.confirmed===true&&(mine.capabilities?.ok3x3===true||mine.capabilities?.publicPhotos===true);
+  }catch{return false;}finally{clearTimeout(timer);}
+ }
+
+ function validPublishedPhoto(p){
+  return p===null||p&&photoRaster(p.value,350000)&&photoRaster(p.source,600000)&&typeof p.zoom==='number'&&Number.isFinite(p.zoom)&&p.zoom>=.6&&p.zoom<=3;
+ }
+ function validatePhotoPacket(p,id){
+  if(p?.schema!==photoSchema||p.kind!==photoKind||p.id!==id||!Number.isSafeInteger(p.revision)||p.revision<0||!validPublishedPhoto(p.photo))throw Error('Resposta de la foto no vàlida.');
+  return p;
+ }
+ async function publicPhoto(id){
+  if(!photoId(id))throw Error('Torneig no vàlid.');
+  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),30000);
+  try{
+   const r=await fetch(photoService+'?kind='+photoKind+'&id='+encodeURIComponent(id),{credentials:'omit',cache:'no-store',signal:ctrl.signal,redirect:'error'});
+   if(!r.ok)throw Error('No s’ha pogut llegir la foto pública.');
+   return validatePhotoPacket(await r.json(),id);
+  }finally{clearTimeout(timer);}
+ }
+ function fromPublishedPhoto(photo){
+  return photo?{value:photo.value,state:{source:photo.source,zoom:photo.zoom}}:null;
+ }
+ function samePhoto(a,b){
+  return (a?.value||'')===(b?.value||'')&&(a?.state?.source||'')===(b?.state?.source||'')&&(a?.state?.zoom??1)===(b?.state?.zoom??1);
+ }
+ function editorPhoto(editor){
+  if(!editor)return null;
+  if(editor.pending)throw Error('Espera que s’acabi de preparar la foto.');
+  const value=editor.value||'',state=editor.state;
+  if(!value)return null;
+  if(!photoRaster(value,350000))throw Error('La foto no és vàlida.');
+  if(state?.source&&!photoRaster(state.source,3000000))throw Error('La foto és massa gran.');
+  return {value,state:state?.source?{source:state.source,zoom:state.zoom}:null};
+ }
+ async function compactPublicSource(source,value){
+  let raw=source||value;
+  if(photoRaster(raw,600000))return raw;
+  if(!photoRaster(raw,3000000))throw Error('No s’ha pogut preparar la foto pública.');
+  const img=new Image();img.src=raw;await img.decode();
+  if(!img.naturalWidth||!img.naturalHeight||img.naturalWidth*img.naturalHeight>50000000)throw Error('La foto és massa gran.');
+  const c=elt('canvas');
+  for(const size of [1024,840,640,480,320]){
+   const scale=Math.min(1,size/Math.max(img.naturalWidth,img.naturalHeight));
+   c.width=Math.max(1,Math.round(img.naturalWidth*scale));c.height=Math.max(1,Math.round(img.naturalHeight*scale));
+   const ctx=c.getContext('2d',{alpha:false});ctx.fillStyle='#061d33';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);
+   const compact=c.toDataURL('image/jpeg',.78);
+   if(photoRaster(compact,600000))return compact;
+  }
+  throw Error('La foto pública és massa gran. Tria una imatge més petita.');
+ }
+ function publishedPhotoEquals(a,b){return a===null&&b===null||!!a&&!!b&&a.value===b.value&&a.source===b.source&&a.zoom===b.zoom;}
+ async function publishTournamentPhoto(session,button,message){
+  if(!session.publicPacket||session.blocked||!photoToken()||button.disabled)return;
+  // Explicit independent write: never occurs from a draft or the ordinary catalogue save.
+  button.disabled=true;session.editor.element.inert=true;
+  const prior=session.publicPacket;
+  let sent=false;
+  try{
+   const next=editorPhoto(session.editor);
+   if(!next&&!prior.photo)throw Error('Tria una foto abans de publicar.');
+   const prepared=next?{value:next.value,source:await compactPublicSource(next.state?.source,next.value),zoom:next.state?.zoom??1}:null;
+   if(publishedPhotoEquals(prepared,prior.photo)){message.textContent='Aquesta foto ja està publicada i verificada.';return;}
+   message.textContent='Publicant i verificant la foto…';
+   const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),30000);
+   let r;
+   try{
+    sent=true;
+    r=await fetch(photoService,{method:'POST',credentials:'omit',cache:'no-store',redirect:'error',signal:ctrl.signal,headers:{Authorization:'Bearer '+publisherToken(),'Content-Type':'application/json'},body:JSON.stringify({action:'save',kind:photoKind,id:prior.id,revision:prior.revision,photo:prepared})});
+   }finally{clearTimeout(timer);}
+   if(r.status===401||r.status===403){sent=false;session.blocked=true;throw Error('El permís de publicació de fotos no és vàlid en aquest dispositiu.');}
+   if(r.status===409){sent=false;session.blocked=true;throw Error('La foto pública ha canviat. Torna a obrir l’editor abans de publicar.');}
+   if(!r.ok){if(r.status<500)sent=false;throw Error('El servei no ha confirmat la publicació de la foto.');}
+   const result=await r.json();
+   if(result?.confirmed!==true||result.kind!==photoKind||result.id!==prior.id||result.revision!==prior.revision+1||!publishedPhotoEquals(result.photo,prepared))throw Error('No s’ha pogut confirmar la publicació.');
+   const checked=await publicPhoto(prior.id);
+   if(checked.revision!==result.revision||!publishedPhotoEquals(checked.photo,prepared))throw Error('No s’ha pogut verificar la foto pública.');
+   sent=false;session.publicPacket=checked;
+   message.textContent=prepared?'Foto publicada i verificada. La veuran tots els usuaris.':'Eliminació de la foto pública verificada. La còpia privada, si n’hi ha, no s’ha modificat.';
+   if(prior.id===selected)void showTournamentPhoto();
+  }catch(error){
+   if(sent){session.blocked=true;message.textContent='No s’ha pogut verificar la publicació de la foto. Torna a obrir l’editor per comprovar-ho.';}
+   else message.textContent=error.message||'No s’ha pogut publicar la foto.';
+  }finally{session.editor.element.inert=false;session.updatePublishButton?.();}
+ }
  let draftPhoto=null;
  function setupTournamentPhoto(host,tournamentId){
-  const session={id:tournamentId,editor:null,old:null,ready:null};
-  const control=elt('div',null,'zok-t-photo-editor');
-  host.replaceChildren(elt('strong','Foto (opcional)'),control,elt('small','La foto només es desa en aquest dispositiu, encara que el torneig sigui públic.'));
+  const session={id:tournamentId,editor:null,old:null,initial:null,ready:null,publicPacket:null,blocked:false};
+  const control=elt('div',null,'zok-t-photo-editor'),privacy=elt('small','La foto es desa en aquest dispositiu. No es publicarà sense que ho triïs.');
+  host.replaceChildren(elt('strong','Foto (opcional)'),control,privacy);
   session.ready=(async()=>{
    try{
     if(!window.ZonaOKPhotoEditor)throw Error('No disponible');
-    const old=await photoAction(tournamentId);
+    const key=tournamentPhotoKey(tournamentId);
+    // Opening a new draft (including a draft on the directory screen) cannot request a public write.
+    const potentiallyPublic=selected===key&&photoId(key);
+    const [old,shared]=await Promise.all([photoAction(tournamentId).catch(()=>null),potentiallyPublic?publicPhoto(key).catch(()=>null):null]);
     if(!control.isConnected)return;
     session.old=photoRaster(old?.value,350000)?old:null;
-    session.editor=window.ZonaOKPhotoEditor.create({value:session.old?.value||'',state:session.old?.state,compact:true});
+    session.publicPacket=shared;
+    // Prefer a public image when one exists. A private image can be published only from an explicit click.
+    session.initial=fromPublishedPhoto(shared?.photo)||session.old;
+    session.editor=window.ZonaOKPhotoEditor.create({value:session.initial?.value||'',state:session.initial?.state,compact:true,onChange:()=>session.updatePublishButton?.()});
     control.append(session.editor.element);
+    if(shared&&await verifiedPhotoAdmin()&&control.isConnected){
+     const tools=elt('div',null,'zok-t-public-photo-tools'),button=elt('button','Publica la foto'),message=elt('small',shared.photo?'Hi ha una foto pública. Els altres usuaris la poden veure.':'Publica-la si vols que tots els usuaris la vegin.');
+     button.type='button';message.setAttribute('role','status');
+     tools.append(button,message);host.append(tools);
+     privacy.textContent='Desa la foto localment o publica-la per a tots els usuaris. El programa del torneig no canviarà.';
+     session.updatePublishButton=()=>{
+      const empty=!session.editor.value;
+      button.textContent=empty&&session.publicPacket.photo?'Elimina la foto pública':'Publica la foto';
+      button.disabled=session.blocked||session.editor.pending||session.editor.element.inert||empty&&!session.publicPacket.photo;
+     };
+     button.onclick=()=>void publishTournamentPhoto(session,button,message);
+     session.updatePublishButton();
+    }else if(potentiallyPublic){
+     privacy.textContent=shared?'La foto que afegeixis només es desa en aquest dispositiu; la publicació requereix permís.':'La foto que afegeixis només es desa en aquest dispositiu. La publicació no està disponible.';
+    }
    }catch{control.replaceChildren(elt('small','El selector de fotos no està disponible en aquest dispositiu.'));}
   })();
   return session;
@@ -932,16 +1048,11 @@ if(typeof document!=='undefined')(()=>{
  async function saveTournamentPhoto(session){
   if(!session)return false;
   await session.ready;
-  const editor=session.editor;
-  if(!editor)return false;
-  if(editor.pending)throw Error('Espera que s’acabi de preparar la foto.');
-  const value=editor.value||'',state=editor.state;
-  if(value===(session.old?.value||'')&&state?.source===session.old?.state?.source&&state?.zoom===session.old?.state?.zoom)return false;
-  if(value&&!photoRaster(value,350000))throw Error('La foto no és vàlida.');
-  if(state?.source&&!photoRaster(state.source,3000000))throw Error('La foto és massa gran.');
-  const next=value?{value,state:state?.source?{source:state.source,zoom:state.zoom}:null}:null;
+  if(!session.editor)return false;
+  const next=editorPhoto(session.editor);
+  if(samePhoto(next,session.initial))return false;
   try{await photoAction(session.id,'readwrite',next)}catch{throw Error('No s’ha pogut desar la foto en aquest dispositiu.');}
-  session.old=next;
+  session.old=next;session.initial=next;
   if(tournamentPhotoKey(session.id)===selected)void showTournamentPhoto();
   return true;
  }
@@ -955,15 +1066,18 @@ if(typeof document!=='undefined')(()=>{
   d.addEventListener('close',()=>{d.remove();if(thumb.isConnected)thumb.focus({preventScroll:true});},{once:true});
   document.body.append(d);d.showModal();
  }
+ let photoViewVersion=0;
  async function showTournamentPhoto(){
   if(!selected)return;
-  const thumb=$('tournament-photo-thumb');
+  const thumb=$('tournament-photo-thumb'),generation=++photoViewVersion;
   try{
-   const photo=await photoAction(selected);
+   const [shared,local]=await Promise.all([publicPhoto(selected).catch(()=>null),photoAction(selected).catch(()=>null)]);
+   if(generation!==photoViewVersion)return;
+   const photo=fromPublishedPhoto(shared?.photo)||local;
    if(!photoRaster(photo?.value,350000)){thumb.hidden=true;thumb.replaceChildren();return;}
    const img=elt('img');img.alt='Foto del torneig';img.src=photo.value;thumb.replaceChildren(img);
    thumb.onclick=()=>viewTournamentPhoto(photo,thumb);thumb.hidden=false;
-  }catch{thumb.hidden=true;}
+  }catch{if(generation===photoViewVersion)thumb.hidden=true;}
  }
  void showTournamentPhoto();
  const canonicalButton=$('edit-canonical'),canonicalEditor=$('canonical-editor');
@@ -1504,7 +1618,7 @@ if(typeof document!=='undefined')(()=>{
  $('manage').hidden=!!selected;$('directory').hidden=!!selected;$('tournament-detail').hidden=!selected;
  if(location.hash==='#nou')$('new').onclick();
  window.addEventListener('hashchange',()=>{if(location.hash==='#nou'&&$('setup').hidden)$('new').onclick()});
- void loadRegistry();void publicView();setInterval(()=>{if(!document.hidden){void loadRegistry();void publicView()}},60000);
+ void loadRegistry();void publicView();setInterval(()=>{if(!document.hidden){void loadRegistry();void publicView();void showTournamentPhoto()}},60000);
 })();
 
 
