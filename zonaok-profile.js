@@ -35,8 +35,27 @@
  if(menu){const svg=menu.querySelector('svg');menu.replaceChildren(...(svg?[svg]:[]),document.createTextNode('Circulars'));menu.href='circulars.html';menu.title='Circulars';menu.removeAttribute('aria-current');menu.classList.add('zok-circular-menu');for(const a of old.slice(1))a.remove();if(path==='circulars.html')menu.setAttribute('aria-current','page')}
  const badge=owner=>{if(!owner)return null;const el=document.createElement('span');el.className='zok-circular-count';el.hidden=true;el.setAttribute('aria-hidden','true');owner.append(el);return el};
  summary?.classList.add('zok-circular-trigger');
- const badges=[[summary,badge(summary),'Perfil d’usuari'],[menu,badge(menu),'Circulars']];
- function paint(){const n=notes.filter(x=>!seen.has(x.id)).length;for(const [el,b,label] of badges){if(!b)continue;b.hidden=!n;b.textContent=n>99?'99+':String(n);el.setAttribute('aria-label',n?label+' · '+n+' circulars noves':label)}}
+ const fav=profile?.querySelector('a.zok-profile-action[href^="favorits.html"]');
+ const newsKey='zok.favorites.new.tournaments-training.v1';
+ let favNew=true;try{favNew=localStorage.getItem(newsKey)!=='seen'}catch{}
+ const favPage=path==='favorits.html';
+ if(favPage&&favNew){
+   const groups=document.querySelector('.zok-favorite-group')?.parentElement;
+   if(groups){const tip=document.createElement('p');tip.className='zok-fav-news-tip';const strong=document.createElement('strong');strong.textContent='Novetat · ';tip.append(strong,document.createTextNode('Ara també pots seguir torneigs i entrenaments.'));groups.before(tip);favNew=false;try{localStorage.setItem(newsKey,'seen')}catch{}}
+ }
+ const summaryBadge=badge(summary),circularBadge=badge(menu),favBadge=badge(fav);
+ favBadge?.classList.add('zok-fav-news-badge');
+ style.textContent += '.zok-profile-panel .zok-profile-action>.zok-circular-count{color:#10273b!important;font:800 12px/1 system-ui!important;width:auto!important;flex:0 0 auto!important;margin-inline-start:auto;min-width:20px;height:20px}.zok-fav-news-tip{font-size:13px;line-height:1.35;color:#edf6ff;margin:0 0 7px;padding:7px 10px;border:1px solid #fbc25277;border-radius:8px;background:#102e47}.zok-fav-news-tip strong{color:#fbc252}';
+ function showBadge(el,b,n,label,detail){if(!b||!el)return;b.hidden=!n;b.textContent=n>99?'99+':String(n);el.setAttribute('aria-label',n?label+' · '+detail:label)}
+ function paint(){
+   const n=notes.filter(x=>!seen.has(x.id)).length,f=favNew?2:0;
+   showBadge(summary,summaryBadge,n+f,'Perfil d’usuari',[n?n+' circulars noves':'',f?f+' novetats a Favorits':''].filter(Boolean).join(' · '));
+   showBadge(menu,circularBadge,n,'Circulars',n+' circulars noves');
+   showBadge(fav,favBadge,f,'Favorits','2 novetats: Torneigs i Entrenaments');
+ }
+ paint();
+ window.addEventListener('storage',e=>{if(e.key===newsKey){favNew=e.newValue!=='seen';paint()}});
+ window.addEventListener('pageshow',()=>{try{favNew=localStorage.getItem(newsKey)!=='seen'}catch{}paint()});
  function mark(ids){let changed=false;for(const id of ids)if(!seen.has(id)){seen.add(id);changed=true}if(!changed)return;try{localStorage.setItem(key,JSON.stringify([...seen]))}catch{}paint()}
  const isPage=path==='circulars.html';
  let observer;
