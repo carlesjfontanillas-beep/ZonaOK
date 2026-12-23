@@ -465,6 +465,16 @@ body.zok-eq-mode #zok-equips-page{display:block!important}
 .zok-eq-dialog>.zok-eq-body{min-width:0;overscroll-behavior:contain}
 body .zok-eq-dialog.zok-tournament-in-app-view[open]{background:#0d2b40}
 body .zok-eq-dialog.zok-tournament-in-app-view>.zok-eq-body{padding:9px max(10px,env(safe-area-inset-right,0px)) 12px max(10px,env(safe-area-inset-left,0px))}
+
+/* Llistat d'Equips: jerarquia llegible de 14 a 18 px a totes les amplades. */
+#zok-equips-page .zok-eq-body{font-size:14px;line-height:1.35}
+#zok-equips-page .zok-eq-body>.zok-eq-muted{font-size:14px;line-height:1.3}
+#zok-equips-page .zok-eq-category-heading{font-size:18px;line-height:1.22}
+#zok-equips-page .zok-eq-subcategory-heading{font-size:15px;line-height:1.25}
+#zok-equips-page .zok-eq-open,#zok-equips-page .zok-eq-open>span:not(.zok-eq-crest){font-size:16px!important;line-height:1.25;white-space:normal;overflow-wrap:anywhere;min-width:0}
+#zok-equips-page .zok-eq-teamhead strong{font-size:18px;line-height:1.25;min-width:0;overflow-wrap:anywhere}
+#zok-equips-page .zok-eq-tabs button,#zok-equips-page .zok-eq-options button,#zok-equips-page .zok-eq-options .zok-eq-option-scopes,#zok-equips-page .zok-eq-filters label{font-size:14px!important}
+#zok-equips-page .zok-eq-options .zok-eq-option-name{font-size:15px}
 `;document.head.append(style);nav();new MutationObserver(nav).observe(document.body,{childList:true,subtree:true});window.addEventListener('zonaok:federacio-canvi',()=>{if(isOpen()&&cache)renderList()});document.addEventListener('click',e=>{if(!isOpen())return;const b=e.target.closest('.navbtn,.zok-home-top,.zok-brand-home,#refresh-home,.zok-header-actions [data-tab="home"]');if(b&&!b.closest('.zok-eq-nav')){if(b.id==='refresh-home'&&!window.ZonaOKAdminDevice?.allowed()){e.preventDefault();e.stopImmediatePropagation();cache=null;open();return}leave()}},true);if(new URLSearchParams(location.search).get('tab')==='equips')open()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
 })();
