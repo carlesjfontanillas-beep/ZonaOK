@@ -23,6 +23,8 @@
  const names={fecapa:'FECAPA',rfep:'RFEP',ws:'World Skate',arc:'ARC'};
  const files={fecapa:'zonaok-circulars.json',rfep:'zonaok-circulars-rfep.json',ws:'zonaok-circulars-ws.json'};
  const key='zok.circulars.seen.v1';
+ const docId=(fed,url)=>'doc:'+fed+'|'+url;
+
  const path=location.pathname.split('/').pop();
  const docLink=s=>{try{const u=new URL(s);return u.protocol==='https:'?u.href:''}catch{return ''}};
  const load=async file=>{const r=await fetch(file,{cache:'no-store'});if(!r.ok)throw Error(r.status);return r.json()};
@@ -48,7 +50,7 @@
  style.textContent += '.zok-profile-panel .zok-profile-action>.zok-circular-count{color:#10273b!important;font:800 12px/1 system-ui!important;width:auto!important;flex:0 0 auto!important;margin-inline-start:auto;min-width:20px;height:20px}.zok-fav-news-tip{font-size:13px;line-height:1.35;color:#edf6ff;margin:0 0 7px;padding:7px 10px;border:1px solid #fbc25277;border-radius:8px;background:#102e47}.zok-fav-news-tip strong{color:#fbc252}';
  function showBadge(el,b,n,label,detail){if(!b||!el)return;b.hidden=!n;b.textContent=n>99?'99+':String(n);el.setAttribute('aria-label',n?label+' · '+detail:label)}
  function paint(){
-   const n=notes.filter(x=>!seen.has(x.id)).length,f=favNew?2:0;
+   const n=notes.filter(x=>!seen.has(x.id)&&!seen.has(docId(x.federation,docLink(x.url)))).length,f=favNew?2:0;
    showBadge(summary,summaryBadge,n+f,'Perfil d’usuari',[n?n+' circulars noves':'',f?f+' novetats a Favorits':''].filter(Boolean).join(' · '));
    showBadge(menu,circularBadge,n,'Circulars',n+' circulars noves');
    showBadge(fav,favBadge,f,'Favorits','2 novetats: Torneigs i Entrenaments');
@@ -56,24 +58,37 @@
  paint();
  window.addEventListener('storage',e=>{if(e.key===newsKey){favNew=e.newValue!=='seen';paint()}});
  window.addEventListener('pageshow',()=>{try{favNew=localStorage.getItem(newsKey)!=='seen'}catch{}paint()});
- function mark(ids){let changed=false;for(const id of ids)if(!seen.has(id)){seen.add(id);changed=true}if(!changed)return;try{localStorage.setItem(key,JSON.stringify([...seen]))}catch{}paint()}
  const isPage=path==='circulars.html';
- let observer;
- function watch(){
-   observer?.disconnect();
-   if(!isPage||!('IntersectionObserver' in window))return;
-   observer=new IntersectionObserver(entries=>{if(document.visibilityState!=='visible')return;for(const e of entries){if(e.isIntersecting&&e.intersectionRatio>=.4){const ids=notes.filter(n=>docLink(n.url)===e.target.dataset.docUrl&&n.federation===e.target.dataset.docFed).map(n=>n.id);mark(ids);observer.unobserve(e.target)}}},{threshold:.4});
-   for(const a of document.querySelectorAll('[data-doc-url]'))observer.observe(a);
+ const isRead=(fed,url)=>seen.has(docId(fed,url));
+ function setDocRead(z,read){
+  const ids=[docId(z.f,z.url),...notes.filter(n=>docLink(n.url)===z.url&&n.federation===z.f).map(n=>n.id)];
+  try{for(const id of JSON.parse(localStorage.getItem(key)||'[]'))seen.add(id)}catch{}
+  for(const id of ids)read?seen.add(id):seen.delete(id);
+  try{localStorage.setItem(key,JSON.stringify([...seen]))}catch{}
+  paint();paintReadStates();
+ }
+ function paintReadStates(){
+  if(!isPage)return;
+  for(const item of document.querySelectorAll('[data-doc-url][data-doc-fed]')){
+   const unread=!isRead(item.dataset.docFed,item.dataset.docUrl);
+   item.toggleAttribute('data-unread',unread);
+   const state=item.querySelector('.zok-cir-state');if(state)state.textContent=unread?'No llegida':'Llegida';
+  }
  }
  let lastFetch=0;
- async function updates(){if(Date.now()-lastFetch<30000)return;lastFetch=Date.now();try{const d=await load('zonaok-circulars-noves.json');if(d.schema!=='zonaok-circulars-noves-v1'||!Array.isArray(d.items))return;notes=[...new Map(d.items.filter(x=>x&&typeof x.id==='string'&&x.id&&Object.hasOwn(names,x.federation)).map(x=>[x.id,x])).values()];paint();watch()}catch{}}
- window.addEventListener('pageshow',updates);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){updates();watch()}});
- window.addEventListener('storage',e=>{if(e.key!==key)return;try{for(const id of JSON.parse(e.newValue||'[]'))seen.add(id);paint()}catch{}});
+ async function updates(){if(Date.now()-lastFetch<30000)return;lastFetch=Date.now();try{const d=await load('zonaok-circulars-noves.json');if(d.schema!=='zonaok-circulars-noves-v1'||!Array.isArray(d.items))return;notes=[...new Map(d.items.filter(x=>x&&typeof x.id==='string'&&x.id&&Object.hasOwn(names,x.federation)).map(x=>[x.id,x])).values()];paint();paintReadStates()}catch{}}
+ window.addEventListener('pageshow',updates);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){updates()}});
+ window.addEventListener('storage',e=>{if(e.key!==key)return;try{seen.clear();for(const id of JSON.parse(e.newValue||'[]'))seen.add(id);paint();paintReadStates()}catch{}});
  profile?.addEventListener('toggle',()=>{if(profile.open)updates()});
  if(menu||isPage)updates();
  if(!isPage)return;
  const root=document.querySelector('#zok-cir-results'), status=document.querySelector('#zok-cir-status');
  const fed=document.querySelector('#zok-cir-fed'), area=document.querySelector('#zok-cir-area'), search=document.querySelector('#zok-cir-search'), category=document.querySelector('#zok-cir-category');
+ const filterToggle=document.querySelector('#zok-cir-filter-toggle'), filterPanel=document.querySelector('#zok-cir-tools');
+ if(filterToggle&&filterPanel){
+  filterToggle.hidden=false;
+  filterToggle.addEventListener('click',()=>{filterPanel.hidden=!filterPanel.hidden;filterToggle.setAttribute('aria-expanded',String(!filterPanel.hidden));});
+ }
  const all=new Map();const loading=new Set(Object.keys(files));const failed=new Set();
  const modeToPicker={all:'all',cat:'fecapa',esp:'rfep',ws:'ws'};
  let pdfCategories={},indexLoading=true;
@@ -95,7 +110,7 @@
   for(const z of data){
    const url=docLink(z?.url);if(!url)continue;
    if(!arcExtra.has(url))arcExtra.set(url,{cats:new Set(),areas:new Set()});
-   const x=arcExtra.get(url);if(z.category)x.cats.add(z.category);if(z.area)x.areas.add(z.area);
+   const x=arcExtra.get(url);if(z.category)x.cats.add(z.category);if(z.area)x.areas.add(z.area);if(/^\d{4}-\d{2}-\d{2}$/.test(z.date||'')&&z.date>(x.lastDate||''))x.lastDate=z.date;
   }
   render();
  }).catch(()=>{});
@@ -105,6 +120,13 @@
  const detailMeta=document.querySelector('#zok-cir-detail-meta'), detailTitle=document.querySelector('#zok-cir-detail-title');
  const detailSummary=document.querySelector('#zok-cir-detail-summary'), detailSource=document.querySelector('#zok-cir-detail-source');
  let activeDoc;
+ document.querySelector('#zok-cir-unread')?.addEventListener('click',()=>{if(activeDoc){setDocRead(activeDoc,false);detail.close();}});
+ const older=(date,arc)=>{
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date||''))return false;
+  if(arc)return date<new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  const stamp=Date.parse(date+'T12:00:00Z');return Number.isFinite(stamp)&&Date.now()-stamp>30*86400000;
+ };
+
  const summaries=new Map();
  function renderSummary(){
   if(!activeDoc)return;
@@ -126,7 +148,7 @@
  function showDetail(z,meta){
   if(!detail?.showModal){location.href=z.url;return}
   activeDoc=z;detailTitle.textContent=z.title||z.label||'Document oficial';detailMeta.textContent=meta;detailSource.href=z.url;
-  renderSummary();if(!detail.open)detail.showModal();
+  renderSummary();if(!detail.open)detail.showModal();setDocRead(z,true);
  }
  const categoryPatterns=[
   ['escoleta',/\b(?:escoletes?|escuelitas?|iniciacio(?:n)?)\b/],
@@ -176,8 +198,7 @@
  function render(){
   const family=fed.value, query=cleanCategoryText(search.value), queryCategory=categoryQuery(query);
   area.disabled=family!=='fecapa'&&family!=='all';
-  if(area.disabled)area.value='all';
-  const scope=area.value;
+  const scope=area.disabled?'all':area.value;
   const specificArea=scope!=='all';
   fed.closest('.zok-cir-tools').dataset.selectedFed=family;
   root.replaceChildren();
@@ -187,11 +208,11 @@
     const arcDocs=Array.isArray(d.sections?.calendari?.docs)?d.sections.calendari.docs:[],arcUrls=new Set();
     for(const z of arcDocs){
      const url=docLink(z.url);if(!url)continue;arcUrls.add(url);
-     rows.push({...z,f:'arc',url,categories:[...(Array.isArray(z.categories)?z.categories:[z.category]),...(arcExtra.get(url)?.cats||[])],s:z.territorial?'Territorials':'Convocatòries'});
+     rows.push({...z,f:'arc',url,ageDate:arcExtra.get(url)?.lastDate||z.date,categories:[...(Array.isArray(z.categories)?z.categories:[z.category]),...(arcExtra.get(url)?.cats||[])],s:z.territorial?'Territorials':'Convocatòries'});
     }
-    for(const [url,{cats,areas}] of arcExtra)if(!arcUrls.has(url)){
+    for(const [url,{cats,areas,lastDate}] of arcExtra)if(!arcUrls.has(url)){
      arcUrls.add(url);
-     rows.push({f:'arc',url,title:'Tecnificació ARC · '+[...areas].join(' i '),s:[...areas].join(' · '),categories:[...cats],label:[...cats].join(' · ')});
+     rows.push({f:'arc',url,title:'Tecnificació ARC · '+[...areas].join(' i '),s:[...areas].join(' · '),categories:[...cats],ageDate:lastDate,label:[...cats].join(' · ')});
     }
     for(const z of Array.isArray(d.sessions)?d.sessions:[]){const url=docLink(z.url);if(url&&!arcUrls.has(url)){arcUrls.add(url);rows.push({f:'arc',url,title:[z.title,z.category].filter(Boolean).join(' · '),category:z.category,date:z.date,s:z.area||'Catalunya',label:[z.start,z.end,z.place].filter(Boolean).join(' · ')})}}
 
@@ -216,7 +237,7 @@
   const unique=new Set();
   for(const z of rows){
    const sig=z.f+'|'+z.url+'|'+(z.f==='arc'?z.date+'|'+z.label:'');if(unique.has(sig))continue;unique.add(sig);
-   const item=tag('article');item.dataset.docFed=z.f;item.dataset.docUrl=z.url;
+   const item=tag('article');item.toggleAttribute('data-old',older(z.ageDate||z.date,z.f==='arc'));item.dataset.docFed=z.f;item.dataset.docUrl=z.url;
    const date=z.date&&/^\d{4}-\d{2}-\d{2}$/.test(z.date)?new Date(z.date+'T12:00:00Z').toLocaleDateString('ca-ES',{dateStyle:'long',timeZone:'UTC'}):'';
    const meta=[names[z.f],z.s,date].filter(Boolean).join(' · ');
    const title=tag('h2'),summary=tag('button',z.title||z.label||'Document oficial');
@@ -225,7 +246,7 @@
    item.dataset.circularSummary='';
    item.addEventListener('click',e=>{if(!e.target.closest('button'))showDetail(z,meta)});
    const metaRow=tag('div');metaRow.className='zok-cir-meta';const pill=tag('span',sourceShort[z.f]||names[z.f]);pill.className='zok-cir-source';
-   metaRow.append(pill,tag('small',[z.s,date].filter(Boolean).join(' · ')));
+   const state=tag('span');state.className='zok-cir-state';metaRow.append(pill,tag('small',[z.s,date].filter(Boolean).join(' · ')),state);
    item.append(metaRow,title);
    if(z.label&&z.label!==z.title)item.append(tag('small',z.label));
    root.append(item)
@@ -234,7 +255,7 @@
   const errors=sources.filter(f=>failed.has(f)).map(f=>names[f]);
   const pending=sources.some(f=>loading.has(f))||hasCategoryFilter&&indexLoading;
   status.textContent=[pending?'Carregant les circulars…':'',errors.length?'Ara mateix no es poden carregar: '+errors.join(', ')+'.':'',!unique.size&&!pending&&!errors.length?'No hi ha documents amb aquest filtre.':'',hasCategoryFilter&&!pending&&limited?'Alguns PDF només es poden cercar pel títol o el resum.':''].filter(Boolean).join(' ');
-  watch();
+  paintReadStates();
  }
  for(const field of [fed,area,category,search])field.addEventListener(field===search?'input':'change',()=>{if(field===fed||field===category){const u=new URL(location.href);if(fed.value==='all')u.searchParams.delete('federacio');else u.searchParams.set('federacio',fed.value);if(category.value==='all')u.searchParams.delete('categoria');else u.searchParams.set('categoria',category.value);history.replaceState(null,'',u)}render()});
  for(const [f,file] of Object.entries(files))load(file).then(d=>all.set(f,d)).catch(()=>failed.add(f)).finally(()=>{loading.delete(f);render()});

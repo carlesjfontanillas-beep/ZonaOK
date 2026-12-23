@@ -13,7 +13,7 @@
 <script src="zonaok-admin-device.js?v=20261126-admin-device1" defer></script>
 <script src="zonaok-nav-shared.js?v=20261214-agenda-setmanes1" defer></script>
 <script src="jugadors-nav.js?v=20261209-icones-directes4" defer></script>
-<script src="zonaok-profile.js?v=20261223-favorits-novetats1" defer></script>
+<script src="zonaok-profile.js?v=20261223-circulars-llegides1" defer></script>
 
 <script src="zonaok-federacions.js?v=20261212-ws-acta-inapp4" defer></script><style id="zok-circulars-layout">
 .zok-cir-tools.zok-info-controls{margin:0 0 16px;gap:8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
@@ -64,6 +64,17 @@ body main.app .zok-cir-tools[data-selected-fed] #zok-cir-fed{border-color:var(--
 
 /* Al menú de Circulars, el control d’admin és una fila, no un botó de capçalera. */
 html.zok-admin-device body.zok-info-page main.app > .mast .zok-profile-panel #refresh-home.zok-profile-action:not([hidden]){display:flex!important;align-items:center;justify-content:flex-start;gap:8px;width:100%;min-width:0;height:auto;min-height:40px;padding:7px 9px!important;flex:none;color:#f3f8ff;font-family:inherit;font-size:14px;font-weight:700;line-height:1.25;text-align:start;white-space:nowrap;box-sizing:border-box}
+
+.zok-cir-filter-toggle{display:grid;place-items:center;flex:none;width:30px;height:30px;margin-inline-start:auto;border:1px solid #426078;border-radius:7px;background:#102e47;cursor:pointer}
+.zok-cir-filter-toggle span{width:9px;height:9px;border-right:2px solid #fbc252;border-bottom:2px solid #fbc252;transform:rotate(-45deg)}
+.zok-cir-filter-toggle[aria-expanded="true"] span{transform:rotate(45deg);margin-top:-4px}
+.zok-cir-filter-toggle[hidden],.zok-cir-tools[hidden]{display:none!important}
+.zok-cir-state{margin-inline-start:auto;white-space:nowrap;font-size:12px;font-weight:700;color:#c1d6e5}
+[data-unread] .zok-cir-state{color:#ffd47c}
+[data-unread] .zok-cir-state::before{content:'●';font-size:.58rem;margin-inline-end:.28em}
+.zok-info .zok-cir-list [data-old]{background:#102e47;border-block-color:#38536c;border-inline-end-color:#38536c}
+.zok-info .zok-cir-list [data-old] .zok-cir-open{color:#c5d6e3}
+#zok-cir-unread{justify-self:start;margin:5px 0;color:#d0e4f2;background:transparent;border:1px solid #486880;border-radius:6px;padding:5px 8px;cursor:pointer}
 </style><link rel="stylesheet" href="zonaok-capcalera.css?v=20261223-una-barra2">
 </head><body class="zok-info-page">
 <main class="app zok-info-app">
@@ -90,8 +101,8 @@ html.zok-admin-device body.zok-info-page main.app > .mast .zok-profile-panel #re
     </div>
   </header>
 <section class="section zok-info" data-info="fecapa" aria-labelledby="info-title">
-<div class="section-head zok-info-heading zok-secondary-heading"><div><span class="overline">DOCUMENTACIÓ OFICIAL · 2026/27</span><h1 id="info-title">Circulars</h1></div></div>
-<div class="zok-info-controls zok-cir-tools">
+<div class="section-head zok-info-heading zok-secondary-heading"><div><span class="overline">DOCUMENTACIÓ OFICIAL · 2026/27</span><h1 id="info-title">Circulars</h1></div><button hidden class="zok-cir-filter-toggle" id="zok-cir-filter-toggle" type="button" aria-label="Filtres" aria-controls="zok-cir-tools" aria-expanded="true"><span aria-hidden="true"></span></button></div>
+<div class="zok-info-controls zok-cir-tools" id="zok-cir-tools">
 <label class="zok-info-inside-field"><span class="zok-info-inside-label">Federació o programa</span><select id="zok-cir-fed"><option value="all">Totes</option><option value="arc">ARC</option><option value="fecapa">FECAPA</option><option value="rfep">RFEP</option><option value="ws">World Skate</option></select></label>
 <label class="zok-info-inside-field"><span class="zok-info-inside-label">Categoria</span><select id="zok-cir-category"><option value="all">Totes</option><option value="escoleta">Escoleta</option><option value="prebenjami">Prebenjamí</option><option value="benjami">Benjamí</option><option value="alevi">Aleví</option><option value="infantil">Infantil</option><option value="juvenil">Juvenil</option><option value="junior">Júnior</option><option value="minifem">Minifem</option><option value="fem11">Fem11</option><option value="fem13">Fem13</option><option value="fem15">Fem15</option><option value="fem17">Fem17</option><option value="senior">Sènior</option><option value="veterans">Veterans</option><option value="u11">Sub-11 / U11</option><option value="u13">Sub-13 / U13</option><option value="u15">Sub-15 / U15</option><option value="u17">Sub-17 / U17</option><option value="u19">Sub-19 / U19</option><option value="u20">Sub-20 / U20</option><option value="u23">Sub-23 / U23</option></select></label>
 <label class="zok-info-inside-field zok-cir-area-field"><span class="zok-info-inside-label">Àmbit</span><select id="zok-cir-area"><option value="all">Tots els àmbits</option><option value="cat">Catalunya</option><option value="bcn">Barcelona</option><option value="girona">Girona</option><option value="lleida">Lleida</option><option value="tgn">Tarragona</option><option value="rules">Reglaments</option></select></label>
@@ -102,7 +113,7 @@ html.zok-admin-device body.zok-info-page main.app > .mast .zok-profile-panel #re
 </section>
 <dialog id="zok-cir-detail" aria-labelledby="zok-cir-detail-title">
 <header><span>Resum de la circular</span><form method="dialog"><button type="submit" aria-label="Tanca el resum" autofocus>✕</button></form></header>
-<div class="zok-cir-body"><small id="zok-cir-detail-meta"></small><h2 id="zok-cir-detail-title"></h2><div id="zok-cir-detail-summary"></div><a id="zok-cir-detail-source" target="_blank" rel="noopener noreferrer">Obre el document oficial ↗</a></div>
+<div class="zok-cir-body"><small id="zok-cir-detail-meta"></small><h2 id="zok-cir-detail-title"></h2><div id="zok-cir-detail-summary"></div><button type="button" id="zok-cir-unread">Marca com a no llegida</button><a id="zok-cir-detail-source" target="_blank" rel="noopener noreferrer">Obre el document oficial ↗</a></div>
 </dialog>
 </main>
 <nav class="bottom zok-bottom-nav" aria-label="Consultes ràpides">
