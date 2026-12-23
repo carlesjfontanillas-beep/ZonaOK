@@ -1152,6 +1152,33 @@ function favoriteRankingIcon(kind){
 function iconifyFavoriteRankingButton(button,label,kind){
  button.title=label;button.setAttribute('aria-label',label);button.replaceChildren(favoriteRankingIcon(kind));
 }
+// En mòbil, només un gest horitzontal intencionat sobre les dades mou les
+// columnes numèriques. El desplaçament vertical continua sent natiu.
+function lockFavoriteRankingScroll(scroll){
+ if(!scroll||scroll.dataset.zokAxisLock)return;
+ scroll.dataset.zokAxisLock='1';
+ let gesture=null;
+ scroll.addEventListener('touchstart',event=>{
+  if(event.touches.length!==1){gesture=null;return;}
+  const t=event.touches[0],cell=event.target.closest('td,th');
+  gesture={x:t.clientX,y:t.clientY,left:Math.max(0,scroll.scrollLeft),numeric:!!cell&&cell.cellIndex>=2,axis:null};
+ },{passive:true});
+ scroll.addEventListener('touchmove',event=>{
+  if(!gesture||event.touches.length!==1){gesture=null;return;}
+  const t=event.touches[0],dx=t.clientX-gesture.x,dy=t.clientY-gesture.y;
+  if(!gesture.axis){
+   if(Math.max(Math.abs(dx),Math.abs(dy))<8)return;
+   gesture.axis=Math.abs(dx)>Math.abs(dy)*1.3?'x':'y';
+  }
+  if(gesture.axis==='x'){
+   if(event.cancelable)event.preventDefault();
+   if(gesture.numeric)scroll.scrollLeft=Math.max(0,Math.min(scroll.scrollWidth-scroll.clientWidth,gesture.left-dx));
+  }
+ },{passive:false});
+ const end=()=>{gesture=null;};
+ scroll.addEventListener('touchend',end,{passive:true});
+ scroll.addEventListener('touchcancel',end,{passive:true});
+}
 function mountFavoriteRankingToolbar(d,tabs,pdfButton,labels,kinds,position=null,team="",projected=false){
  if(!d.classList.contains('zok-ranking-quick'))return;
  const toolbar=el('div','zok-ranking-quick-toolbar');toolbar.setAttribute('role','group');toolbar.setAttribute('aria-label','Controls del rànquing');
@@ -1159,11 +1186,14 @@ function mountFavoriteRankingToolbar(d,tabs,pdfButton,labels,kinds,position=null
  [...tabs.querySelectorAll('button')].forEach((b,i)=>iconifyFavoriteRankingButton(b,labels[i],kinds[i]));
  if(pdfButton){iconifyFavoriteRankingButton(pdfButton,'Descarregar el rànquing en PDF','pdf');toolbar.append(pdfButton)}
  if(Number.isInteger(position)&&position>0){
-  const badge=el('span','zok-ranking-toolbar-position',String(position));
+  const ordinal=String(position)+({1:'r',2:'n',3:'r',4:'t'}[position]||'è');
+  const badge=el('span','zok-ranking-toolbar-position',ordinal);
+  if(ordinal.length>3)badge.classList.add('zok-ranking-position-long');
   badge.title=(team?team+' · ':'')+position+'a posició'+(projected?' prevista':'');
   badge.setAttribute('aria-label',badge.title);badge.setAttribute('role','img');
   toolbar.append(badge);toolbar.classList.add('zok-ranking-toolbar-has-position');
  }
+ lockFavoriteRankingScroll(d.querySelector('.zok-ranking-scroll:not(.zok-pref-panel)'));
  d.classList.add('zok-ranking-quick-ready');
 }
 function mountPreferentTabs(d,scroll,foot,pdfButton,result,fmt,data,initialTab=0){
@@ -1560,10 +1590,11 @@ body.zok-tournament-in-app .zok-ranking-dialog.zok-tournament-in-app-view[open]{
 .zok-ranking-dialog.zok-ranking-quick-ready>.zok-ranking-quick-toolbar .zok-ranking-icon-tabs>button.active{background:#fbc252;color:#142c40;border-color:#fbc252}
 .zok-ranking-dialog.zok-ranking-quick-ready>.zok-ranking-quick-toolbar .zok-ranking-pdf:disabled{opacity:.45;cursor:default}
 /* Rànquing del favorit: sense requadre exterior ni duplicació del nom/posició. */
-.zok-ranking-dialog.zok-ranking-quick-ready>.zok-ranking-scroll:not(.zok-pref-panel){border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.zok-ranking-dialog.zok-ranking-quick-ready>.zok-ranking-scroll:not(.zok-pref-panel){border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;touch-action:pan-y pinch-zoom;overscroll-behavior:none;overflow-anchor:none;scrollbar-width:none}
 .zok-ranking-dialog.zok-ranking-quick-ready>.zok-ranking-toolbar-has-position{justify-content:flex-start;--zok-quick-size:clamp(34px,calc((100vw - 64px)/6),42px)}
 .zok-ranking-dialog.zok-ranking-quick-ready>.zok-ranking-toolbar-has-position :is(.zok-ranking-icon-tabs>button,.zok-ranking-pdf){flex-basis:var(--zok-quick-size);min-width:var(--zok-quick-size);width:var(--zok-quick-size);height:var(--zok-quick-size);min-height:var(--zok-quick-size)}
 .zok-ranking-toolbar-position{box-sizing:border-box;display:grid;place-items:center;flex:0 0 var(--zok-quick-size);width:var(--zok-quick-size);height:var(--zok-quick-size);margin-inline-start:auto;border:1px solid #fbc252;border-radius:9px;background:#102e47;color:#fbc252;font-size:18px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
+.zok-ranking-toolbar-position.zok-ranking-position-long{font-size:14px}
 .zok-ranking-quick-icon{display:block;width:24px;height:24px;pointer-events:none}
 .zok-ranking-quick-icon svg{display:block;width:100%;height:100%}
 .zok-ranking-quick-toolbar .zok-ranking-icon-tabs>button.active svg [stroke="#b6d2e5"]{stroke:currentColor}
