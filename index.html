@@ -4926,9 +4926,9 @@ window.ZonaOKRenderStandingStats=function(content,g,id,isHE,displayName=(name)=>
       .zok-fss-team-goals-head .zok-fss-team-label{margin:0}
       .zok-fss-team-net{background:#102e47;border:1px solid #3c617b;border-radius:99px;padding:2px 6px;color:#c5ddec;font-size:14px;font-weight:750}
       .zok-fss-selected-team .zok-fss-scorer>strong{color:#fbc252;background:#102e47;border:1px solid #3c617b;border-radius:8px;padding:3px 6px;font-variant-numeric:tabular-nums}
-      .zok-fss-panel h4{display:flex;align-items:center;gap:6px;color:#edf6ff;font-size:16px;margin:0 -10px 7px;padding:10px;border-bottom:1px solid #31556e}
+      .zok-fss-panel h4{display:flex;align-items:center;gap:6px;color:#edf6ff;font-size:18px;line-height:1.2;text-transform:uppercase;margin:0 -10px 7px;padding:10px;border-bottom:1px solid #31556e}.zok-fss-panel h4>span:last-child{min-width:0;overflow-wrap:anywhere}
       .zok-fss-icon{color:#fbc252;font-size:20px;flex:none}
-      .zok-fss-line{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 0;border-bottom:1px solid #31556e;color:#b6d2e5;font-size:15px}
+      .zok-fss-line{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 0;border-bottom:1px solid #31556e;color:#b6d2e5;font-size:17px;line-height:1.25}.zok-fss-line>span{min-width:0;overflow-wrap:anywhere}
       .zok-fss-line strong{color:#fbc252;white-space:nowrap}
       .zok-fss-team{text-align:center;font-size:16px;font-weight:800;margin:12px 0 5px;overflow-wrap:anywhere}
       .zok-fss-big{text-align:center;color:#fbc252;font-weight:850;font-size:27px}
@@ -4993,7 +4993,7 @@ window.ZonaOKRenderStandingStats=function(content,g,id,isHE,displayName=(name)=>
     const teamPanel=(label,k,alt,reverse)=>{const p=panel(label,'◇'),valid=rows.map(row=>({row,value:stat(row,k,alt)})).filter(x=>x.value!==null);if(valid.length!==rows.length||!valid.length){p.append(mk('p','','Dades no disponibles'));return}const best=(reverse?Math.min:Math.max)(...valid.map(x=>x.value));const winners=valid.filter(x=>x.value===best);p.append(mk('div','zok-fss-team',winners.map(x=>displayName(x.row.team)).join(' / ')),mk('div','zok-fss-big',best+' gols'));};
     teamPanel('Millor atac','GF','gf',false);teamPanel('Millor defensa','GC','ga',true);
     const competitive=panel('Competitivitat','↕');metric(competitive,'Equips participants',rows.length);const points=rows.map(row=>stat(row,'PTS','points'));metric(competitive,'Distància entre 1r i 2n',points.length>1&&points[0]!==null&&points[1]!==null?Math.abs(points[0]-points[1])+' pts':'—');
-    dashboard.append(mk('small','zok-fss-note','Estadístiques del grup · Segons la cobertura de les dades oficials importades.'));
+    dashboard.title='Estadístiques del grup · Segons la cobertura de les dades oficials importades.';
     const frequencies=new Map();for(const row of rows){const n=stat(row,'PJ','played');if(Number.isInteger(n)&&n>=0)frequencies.set(n,(frequencies.get(n)||0)+1)}
     const typical=[...frequencies].sort((a,b)=>b[1]-a[1]||b[0]-a[0])[0]?.[0];
     const totalRounds=Math.max(0,rows.length*2-2);
