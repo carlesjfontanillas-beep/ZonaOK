@@ -274,7 +274,7 @@ function renderScorers(host,row,p,d,rows,scenario=null,isCurrent=()=>Boolean(d?.
    if(other>0)section.append(el('p','zok-pred-other-goals','Altres golejadors · '+label(other)));
    host.append(section)
   }
-  if(lists.home.length||lists.away.length)host.append(el('p','zok-af-muted','Gols previstos · % de marcar almenys un gol. Alineacions no confirmades.'));
+  if(!scenario&&(lists.home.length||lists.away.length))host.append(el('p','zok-af-muted','Gols previstos · % de marcar almenys un gol. Alineacions no confirmades.'));
   fit();
  }).catch(()=>{if(active()){host.replaceChildren(el('p','zok-af-muted','No s’han pogut carregar les estadístiques individuals.'));fit()}});
 }

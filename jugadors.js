@@ -686,7 +686,31 @@ async function renderEmbeddedHEScorers(){
  wrap.append(table);root.append(wrap,el('p','zok-jp-note','Font: RFEP · Estadístiques oficials importades. — = dada no disponible.'));const link=el('a','zok-jp-note','Consultar estadístiques RFEP');link.href='https://www.hockeypatines.fep.es/?liga='+encodeURIComponent(group.leagueId)+'&vista=estadisticas';link.target='_blank';link.rel='noopener';root.append(link);
  }catch(e){if(token===heScorerRequest&&!active)root.replaceChildren(el('h2','zok-jp-gold',embeddedCategory),el('p','zok-jp-note','No s’han pogut carregar les estadístiques RFEP.'))}
 }
+let inlineScorerObserver;
+function fitInlineScorerNames(table){
+ if(!table)return;
+ const header=table.tHead?.rows[0]?.cells[4];if(header?.textContent==='Gols/PJ'){header.textContent='G/PJ';header.title='Gols per partit';header.setAttribute('aria-label','Gols per partit');}
+ const nodes=[...table.querySelectorAll('.zok-jp-rank-player,.zok-jp-rank-player-name')];
+ if(!nodes.length)return;
+ for(const n of nodes)n.title=n.textContent;
+ for(const n of table.querySelectorAll('.zok-jp-rank-club'))n.title=n.textContent;
+ const ctx=document.createElement('canvas').getContext('2d');if(!ctx)return;
+ let lastWidth=0;
+ const fit=()=>{
+  if(!table.isConnected){inlineScorerObserver?.disconnect();return}
+  const width=nodes[0].clientWidth;if(width<1||width===lastWidth)return;
+  lastWidth=width;const style=getComputedStyle(nodes[0]),weight=style.fontWeight,family=style.fontFamily;
+  ctx.font=weight+' 17px '+family;
+  // Scale only the names that require it, never below 14px. The full
+  // name remains in the link and title if the available width is too small.
+  const sizes=nodes.map(n=>Math.max(14,Math.min(17,Math.floor(10*17*(width-1)/Math.max(1,ctx.measureText(n.textContent).width))/10)));
+  nodes.forEach((n,i)=>n.style.setProperty('--zok-scorer-name-size',sizes[i]+'px'));
+ };
+ requestAnimationFrame(fit);
+ if(typeof ResizeObserver==='function'){inlineScorerObserver?.disconnect();inlineScorerObserver=new ResizeObserver(fit);inlineScorerObserver.observe(table);}
+}
 function renderEmbeddedScorers(){
+ inlineScorerObserver?.disconnect();
  active=null;rankHistory=[];search.hidden=true;profile.hidden=false;root.replaceChildren();root.classList.add('zok-jp-embedded-scorers');
  if(/^WSE /i.test(embeddedCategory)){renderWSScorers(root,embeddedCategory);return}
  if(window.ZonaOKFederacions?.isState(embeddedCategory)||/^OK LIGA/i.test(embeddedCategory)){renderEmbeddedHEScorers();return}
@@ -713,7 +737,7 @@ function renderEmbeddedScorers(){
    }else root.append(jump);
   }
   rankTable(['Pos.','Jugador','Club','Gols','PJ','Gols/PJ'],records,selected);
-  if(headingRow)root.querySelector('.zok-jp-rank-table')?.classList.add('zok-jp-inline-scorer-table');
+  if(headingRow){const table=root.querySelector('.zok-jp-rank-table');table?.classList.add('zok-jp-inline-scorer-table');fitInlineScorerNames(table);}
  }
  else root.append(el('p','zok-jp-note','No hi ha golejadors disponibles per a aquesta categoria.'));
  root.append(el('p','zok-jp-note','* PJ o mitjana provisionals quan les dades de gols o partits són parcials.'));

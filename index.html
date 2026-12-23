@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="ca">
-<head><link rel="stylesheet" href="zonaok-pronostic.css?v=20261129-finestres-iguals2"><script src="zonaok-pronostic.js?v=20261223-simulador-golejadors1"></script><script src="zonaok-admin-device.js?v=20261128-refresh-single1"></script>
+<head><link rel="stylesheet" href="zonaok-pronostic.css?v=20261129-finestres-iguals2"><script src="zonaok-pronostic.js?v=20261223-simulador-info1"></script><script src="zonaok-admin-device.js?v=20261128-refresh-single1"></script>
 <script src="zonaok-analytics-daily-unique.js?v=20261204-dailyunique3" defer></script>
   <meta charset="utf-8">
   <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#061d33">
-  <meta name="zonaok-app-shell" content="20261223-favorit-negreta1">
+  <meta name="zonaok-app-shell" content="20261223-gest-setmanes2">
   <style>html{background:#061d33}</style>
   <script defer src="zonaok-app-resume.js?v=20261223-represa2"></script>
   
@@ -575,7 +575,7 @@ body.zok-ui-home main.app > .keyline > #data-label{display:none}
 <script src="zonaok-acta-links.js?v=20261125-acta1"></script>
 <script src="zonaok-nav-shared.js?v=20261214-agenda-setmanes1"></script>
 <script src="zonaok-standing-scope.js?v=20261126-favorits2"></script>
-<script src="zonaok-ranking.js?v=20261223-ranquing-coef2"></script>
+<script src="zonaok-ranking.js?v=20261223-pronostic-info1"></script>
 <style>
 .zok-standing-pref-badge{box-sizing:border-box;display:inline-grid;place-items:center;min-width:16px;min-height:16px;line-height:1;border:1px solid currentColor;border-radius:5px;font-weight:800;font-variant-numeric:tabular-nums}
 .zok-standing-pref-first{background:#40341e;color:#ffe084}
@@ -3262,7 +3262,7 @@ window.ZonaOKStateTeamName=(function makeResolver(table,preferred,fixtures){
     head.append(title,close);d.append(head);
     if(playerId){
       const frame=el('iframe');frame.title='Fitxa de '+playerName;
-      const url=new URL('jugadors.html',document.baseURI);url.searchParams.set('v','20261220-jugador-proxims1');url.searchParams.set('playerId',playerId);url.searchParams.set('playerFrame','1');if(host){url.searchParams.set('inlineFavorite','1');url.searchParams.set('v','20261223-favorit-golejadors4');}frame.src=url.href;d.append(frame);
+      const url=new URL('jugadors.html',document.baseURI);url.searchParams.set('v','20261220-jugador-proxims1');url.searchParams.set('playerId',playerId);url.searchParams.set('playerFrame','1');if(host){url.searchParams.set('inlineFavorite','1');url.searchParams.set('v','20261223-favorit-golejadors5');}frame.src=url.href;d.append(frame);
     }else{const note=el('p','helper','Selecciona un jugador per a aquest equip a Favorits.');note.style.padding='12px';d.append(note);}
     if(!host)document.body.append(d);
     if(!document.getElementById('zok-scorers-style')){const style=el('style');style.id='zok-scorers-style';style.textContent='.zok-scorers-dialog{box-sizing:border-box;width:min(96vw,640px);max-width:96vw;height:min(calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px),780px);max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px);padding:0;margin:auto;overflow:hidden;border:1px solid #52738a;border-radius:16px;background:#102e47;color:#edf5fc}.zok-scorers-dialog[open]{display:flex;flex-direction:column}.zok-scorers-dialog::backdrop{background:#031321bc}.zok-scorers-head{display:flex;align-items:center;justify-content:space-between;padding:6px 10px;border-bottom:1px solid #35516b;color:#fbc252;flex:none}.zok-scorers-head button{width:36px;height:36px;border:1px solid #52738a;border-radius:10px;background:#214762;color:#fff;font-size:23px;padding:0}.zok-scorers-dialog iframe{display:block;width:100%;min-height:0;flex:1;border:0;background:#102e47}';document.head.append(style);}
@@ -3273,7 +3273,7 @@ window.ZonaOKStateTeamName=(function makeResolver(table,preferred,fixtures){
     const previous=document.querySelector('dialog.zok-scorers-dialog');if(previous?.open)previous.close();
     const d=el(host?'section':'dialog','zok-scorers-dialog'),head=el('header','zok-scorers-head'),title=el('strong','','⚽ GOLEJADORS'),close=el('button','','×'),frame=el('iframe');
     d.setAttribute('aria-label','Golejadors de '+category);close.type='button';close.setAttribute('aria-label','Tancar golejadors');close.onclick=()=>d.close();
-    head.append(title,close);frame.title='Golejadors de '+category;const url=new URL('jugadors.html',document.baseURI);url.searchParams.set('v','20261223-golejadors-fitxa1');url.searchParams.set('golejadors',category);url.searchParams.set('fastScorers','1');if(playerId)url.searchParams.set('selectedPlayer',playerId);if(playerName)url.searchParams.set('selectedName',playerName);if(teamId)url.searchParams.set('favoriteTeam',teamId);if(host){url.searchParams.set('inlineFavorite','1');url.searchParams.set('v','20261223-favorit-golejadors4');}frame.src=url.href;
+    head.append(title,close);frame.title='Golejadors de '+category;const url=new URL('jugadors.html',document.baseURI);url.searchParams.set('v','20261223-golejadors-fitxa1');url.searchParams.set('golejadors',category);url.searchParams.set('fastScorers','1');if(playerId)url.searchParams.set('selectedPlayer',playerId);if(playerName)url.searchParams.set('selectedName',playerName);if(teamId)url.searchParams.set('favoriteTeam',teamId);if(host){url.searchParams.set('inlineFavorite','1');url.searchParams.set('v','20261223-favorit-golejadors5');}frame.src=url.href;
     d.append(head,frame);if(!host)document.body.append(d);
     if(!document.getElementById('zok-scorers-style')){const style=el('style');style.id='zok-scorers-style';style.textContent='.zok-scorers-dialog{box-sizing:border-box;width:min(96vw,640px);max-width:96vw;height:min(calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px),780px);max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px);padding:0;margin:auto;overflow:hidden;border:1px solid #52738a;border-radius:16px;background:#102e47;color:#edf5fc}.zok-scorers-dialog[open]{display:flex;flex-direction:column}.zok-scorers-dialog::backdrop{background:#031321bc}.zok-scorers-head{display:flex;align-items:center;justify-content:space-between;padding:6px 10px;border-bottom:1px solid #35516b;color:#fbc252;flex:none}.zok-scorers-head button{width:36px;height:36px;border:1px solid #52738a;border-radius:10px;background:#214762;color:#fff;font-size:23px;padding:0}.zok-scorers-dialog iframe{display:block;width:100%;min-height:0;flex:1;border:0;background:#102e47}';document.head.append(style);}
     d.addEventListener('close',()=>d.remove(),{once:true});window.ZonaOKOpenQuickActionPanel(d,close,host);
@@ -5882,7 +5882,7 @@ window.ZonaOKRefreshMatches=window.ZonaOKRefreshSources=async function(){
   },{once:true});
 })();
 </script>
-<script defer src="zonaok-swipe-back.js?v=20261223-gest-enrere1"></script><script defer src="zonaok-gestos.js?v=20261218-lliscar-setmanes2"></script>
+<script defer src="zonaok-swipe-back.js?v=20261223-gest-setmanes2"></script><script defer src="zonaok-gestos.js?v=20261218-lliscar-setmanes2"></script>
   <script defer src="zonaok-community.js?v=20261220-arxiu-public1"></script>
   <script defer src="zonaok-live-incidents.js?v=20261222-acta-integrada1"></script>
   <script defer src="zonaok-compartir-privat.js?v=20261221-opcions-entrenament"></script>

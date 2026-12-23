@@ -1,4 +1,4 @@
-/* ZonaOK: swipe horizontal to return to the preceding consultation, not a forward action.
+/* ZonaOK: swipe horizontal changes weeks in match lists, or returns from consultations.
    Keep intentional horizontal table/toolbar scrolling, pinch and unsaved editors intact. */
 (()=>{
 'use strict';
@@ -16,6 +16,35 @@ document.addEventListener('click',e=>{
  const d=b.closest('.zok-ranking-dialog'),prev=q('[role="tab"][aria-selected="true"]',d);if(!prev||prev===b)return;
  const stack=tabs.get(d)||[];stack.push(prev);tabs.set(d,stack);
 },true);
+// Season favorites deliberately keep the entire list. Navigate to the nearest
+// week WITH a match in the requested direction without hiding any fixtures.
+let seasonAnchor=null;
+function weekForCard(card){
+ let iso=String(card.dataset.zokAgendaTime||'').slice(0,10);
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(iso)){
+  try{iso=String(JSON.parse(card.dataset.zokPlanning||'{}').date||'')}catch(_){return ''}
+ }
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(iso))return '';
+ const day=new Date(iso+'T12:00:00Z');if(!Number.isFinite(+day))return '';
+ day.setUTCDate(day.getUTCDate()-((day.getUTCDay()+6)%7));return day.toISOString().slice(0,10);
+}
+function seasonWeek(step){
+ const list=q('#results-list');if(!list||!visible(list))return;
+ const rows=all(':scope > .match,:scope > [data-zok-agenda-time]',list).filter(visible).map(card=>({card,week:weekForCard(card)})).filter(r=>r.week);
+ if(!rows.length)return;
+ const mast=q('main.app>.mast'),header=Math.max(0,mast?.getBoundingClientRect().bottom||0)+7;
+ const bottom=q('.zok-bottom-nav')?.getBoundingClientRect().top||innerHeight;
+ const first=rows.find(r=>r.card.getBoundingClientRect().bottom>header&&r.card.getBoundingClientRect().top<bottom)||rows[0];
+ const last=seasonAnchor,position=window.scrollY;
+ const base=last&&last.list===list&&last.tab===topView()&&last.card.isConnected&&Math.abs(position-last.y)<3?last.week:first.week;
+ const weeks=[...new Set(rows.map(r=>r.week))].sort(),index=weeks.indexOf(base),next=weeks[index+step];
+ if(!next)return;
+ const target=rows.find(r=>r.week===next).card;
+ const original=target.style.scrollMarginTop;target.style.scrollMarginTop=header+'px';
+ target.scrollIntoView({block:'start',inline:'nearest',behavior:'instant'});
+ target.style.scrollMarginTop=original;
+ seasonAnchor={list,tab:topView(),card:target,week:next,y:window.scrollY};
+}
 function backFor(target){
  const dialogs=all('dialog[open]').filter(visible),d=dialogs.at(-1);
  if(d){
@@ -34,6 +63,10 @@ function backFor(target){
  const profile=q('#jp-profile .zok-jp-profile-back');
  if(visible(profile)){const b=all('button',profile).filter(visible).at(-1);if(b)return ()=>b.click();}
  sync();
+ // The ordinary calendar takes priority over navigation history. The
+ // favorites' whole-season list jumps between match weeks, not tabs.
+ if(!d&&!pane&&window.ZonaOKWeekGesture?.enabled()&&!['equips','partits'].includes(current))return direction=>window.ZonaOKWeekGesture.change(direction);
+ if(!d&&!pane&&(/^(?:favteam\d+|grupalevi|grupinfantil)$/.test(current))&&visible(q('#results-list')))return direction=>seasonWeek(direction);
  if(history.length&&current!=='home')return ()=>{while(history.length){const prior=history.pop(),b=navFor(prior);if(prior===current||!b)continue;returning=true;b.click();sync();returning=false;break;}};
  return null;
 }
@@ -64,7 +97,7 @@ document.addEventListener('touchend',e=>{
  const t=Array.from(e.changedTouches).find(x=>x.identifier===g.id);if(!t)return;
  const dx=Math.abs(t.clientX-g.x),dy=Math.abs(t.clientY-g.y);
  if(g.mode!=='back')return;
- if(e.cancelable)e.preventDefault();e.stopImmediatePropagation();if(dx<65||dx<dy*1.6)return;blockedUntil=performance.now()+400;point={x:t.clientX,y:t.clientY};g.back();
+ if(e.cancelable)e.preventDefault();e.stopImmediatePropagation();if(dx<65||dx<dy*1.6)return;blockedUntil=performance.now()+400;point={x:t.clientX,y:t.clientY};g.back(t.clientX<g.x?1:-1);
 },{capture:true,passive:false});
 document.addEventListener('touchcancel',()=>{gesture=null},{capture:true,passive:true});
 document.addEventListener('click',e=>{if(e.detail&&point&&performance.now()<blockedUntil&&Math.hypot(e.clientX-point.x,e.clientY-point.y)<35){e.preventDefault();e.stopImmediatePropagation();}},true);

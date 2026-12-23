@@ -1172,8 +1172,12 @@ function makeMatchSimulator(result,data){
    result.append(duel,headline,bar,cards,el('div','zok-match-sim-heading','Altres marcadors possibles'),scores,el('small','',p.nHome+' i '+p.nAway+' partits analitzats · Cobertura '+p.coverage.toLowerCase()+(p.neutral?' · Pista neutral':'')));
    box.classList.add('has-result');
    const scorerSection=el('section','zok-match-sim-result'),scorerHost=el('div','zok-pred-scorers');
-   scorerSection.append(el('div','zok-match-sim-heading','Golejadors més probables'),scorerHost);
-   output.replaceChildren(result,scorerSection,note('Simulació no oficial.'+(p.crossGroup?' Grups diferents: fiabilitat menor.':''),'zok-match-sim-caveat'));
+   const scorerHeading=el('div','zok-match-sim-heading zok-match-sim-scorer-head'),info=el('button','zok-sim-info','ⓘ'),detail=note('Gols previstos · % de marcar almenys un gol. Alineacions no confirmades. Simulació no oficial.'+(p.crossGroup?' Grups diferents: fiabilitat menor.':''),'zok-match-sim-caveat');
+   info.type='button';info.title='Informació del pronòstic';info.setAttribute('aria-label',info.title);info.setAttribute('aria-expanded','false');
+   detail.hidden=true;info.onclick=()=>{detail.hidden=!detail.hidden;info.setAttribute('aria-expanded',String(!detail.hidden));};
+   scorerHeading.append(el('span','','Golejadors més probables'),info);
+   scorerSection.append(scorerHeading,scorerHost,detail);
+   output.replaceChildren(result,scorerSection);
    const scorerContext={home:h.team,away:a.team,homeGroup:h.group,awayGroup:a.group,homeLeagueId:data?.competitions?.[h.groupId]?.leagueId,awayLeagueId:data?.competitions?.[a.groupId]?.leagueId};
    if(typeof window.ZonaOKPrediction.renderSimulationScorers==='function')void window.ZonaOKPrediction.renderSimulationScorers(scorerHost,scorerContext,p,()=>token===serial);
    else scorerHost.append(note('No s’han pogut carregar les estadístiques individuals.'));
@@ -1323,7 +1327,7 @@ function mountPreferentTabs(d,scroll,foot,pdfButton,result,fmt,data,initialTab=0
  const finish=()=>{txt(result.girRule?result.girRule.territory+': ordre provisional, normativa pendent.':result.tgnRule?'Pronòstic territorial Tarragona provisional.':result.bcnRule?'Pronòstic territorial Barcelona provisional.':result.seniorRule?'Pronòstic sènior provisional; elegibilitat pendent.':result.femRule?result.femRule.section+': ordre de posició del grup; previsió de fases finals no oficial.':result.prefRule?'Preferent provisional: daurat (primers), blau (segons), granat (resta fins al tall).':'Daurat fosc: primers  |  Blau: segons  |  Granat: 4 millors tercers  |  Ordre: posició, PTS/PJ i GF/GC',margin,568,8);txt('Pàgina '+(pages.length+1),W-90,568,8);pages.push(cmds.join('\n')+'\n');};
  start();
  result.rows.forEach((r,i)=>{const team=wrap(r.team,34),group=wrap(r.group+(r.position==null?'':' · '+r.position+'è'),43),h=Math.max(24,team.length*10+group.length*9+5);if(y+h>550){finish();start();}
- const color=r.tier==='first'?'0.235 0.220 0.180':r.tier==='second'?'0.125 0.224 0.294':r.tier==='third'?'0.220 0.188 0.263':i%2?'0.93 0.96 0.98':'1 1 1',ink=r.tier==='first'?'0.953 0.898 0.776':r.tier==='second'?'0.890 0.929 0.961':r.tier==='third'?'0.933 0.890 0.929':'0.08 0.15 0.22';rect(margin,y,total,h,color);if(r.favorite)rect(margin,y,3,h,'0.80 0.55 0.10');
+ const color=r.tier==='first'?'0.985 0.968 0.928':r.tier==='second'?'0.936 0.963 0.982':r.tier==='third'?'0.984 0.936 0.950':i%2?'0.972 0.979 0.987':'1 1 1',ink='0.08 0.15 0.22';rect(margin,y,total,h,color);if(r.favorite)rect(margin,y,3,h,'0.80 0.55 0.10');
  const vals=[r.rank==null?'-':String(r.rank),'',fmt(r.coef,3),fmt(r.goalCoef,3),fmt(r.pj),fmt(r.pg),fmt(r.pe),fmt(r.pp),fmt(r.pts),fmt(r.gf),fmt(r.gc),fmt(r.dg)];let x=margin;vals.forEach((v,j)=>{if(j===1){team.forEach((line,k)=>txt(line,x+4,y+10+k*10,8.5,!!r.tier||r.favorite,ink));group.forEach((line,k)=>txt(line,x+4,y+10+team.length*10+k*9,7,false,ink));}else txt(v,x+4,y+12,8,!!r.tier||r.favorite,ink);x+=widths[j]});y+=h;});
  finish();
  const objs=['','<< /Type /Catalog /Pages 2 0 R >>','', '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'];
@@ -1637,6 +1641,11 @@ body.zok-tournament-in-app .zok-ranking-dialog.zok-tournament-in-app-view[open]{
 .zok-ranking-dialog .zok-pref-grid{gap:7px}
 .zok-ranking-dialog .zok-phase-box{margin-block:7px}
 .zok-ranking-dialog .zok-match-sim-fields,.zok-ranking-dialog .zok-match-sim-output,.zok-ranking-dialog .zok-match-sim-result{gap:7px}
+.zok-ranking-dialog .zok-match-sim-scorer-head{display:flex;align-items:center;justify-content:space-between;gap:7px}
+.zok-ranking-dialog .zok-sim-info{flex:0 0 30px;width:30px;height:30px;padding:0;border:1px solid #52738a;border-radius:7px;color:#fbc252;background:#173a57;font-size:18px;line-height:1;cursor:pointer}
+.zok-ranking-dialog .zok-match-sim-caveat[hidden]{display:none!important}
+.zok-ranking-dialog .zok-match-sim-caveat{font-size:14px}
+
 .zok-ranking-dialog .zok-match-sim-duel .zok-match-sim-score{grid-template-columns:minmax(0,1fr) minmax(80px,.95fr) minmax(0,1fr)}
 .zok-ranking-dialog .zok-match-sim-duel-status{padding-inline:3px;white-space:nowrap}
 .zok-ranking-dialog .zok-match-sim .zok-match-sim-field :is(input,select){font-size:16px}
