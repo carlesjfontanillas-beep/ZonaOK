@@ -1216,10 +1216,12 @@ function fitQuickRankingNames(scroll){
    }
    return max;
   });
-  const available=Math.floor(scroll.clientWidth-rank-widths[0]-widths[1]-3);
+  const available=Math.floor(scroll.clientWidth-rank-widths[0]-widths[1]-8);
   table.style.setProperty('--zok-ranking-team-width',Math.max(70,Math.min(275,available))+'px');
   table.style.setProperty('--zok-ranking-coef-width',widths[0]+'px');
   table.style.setProperty('--zok-ranking-gfcoef-width',widths[1]+'px');
+  // Some WebKit table layouts allocate more than the nominal cell width. Verify the actual edge.
+  for(let n=0;n<3;n++){const cell=table.tHead?.rows[0]?.cells[3];if(!cell)break;const excess=Math.ceil(cell.getBoundingClientRect().right-scroll.getBoundingClientRect().right+scroll.scrollLeft);if(excess<=0)break;const w=parseFloat(table.style.getPropertyValue('--zok-ranking-team-width'));table.style.setProperty('--zok-ranking-team-width',Math.max(54,w-excess-2)+'px');}
   for(const item of items){
    const text=item.firstElementChild;if(!text)continue;
    item.style.removeProperty('font-size');text.style.transform='none';text.style.removeProperty('width');text.style.removeProperty('text-overflow');text.style.removeProperty('overflow');
@@ -1230,7 +1232,8 @@ function fitQuickRankingNames(scroll){
    }
   }
  };
- fit();
+ fit();requestAnimationFrame(fit);
+ scroll.zokFitRanking=fit;
  if(typeof ResizeObserver==='function'){
   const ob=new ResizeObserver(()=>{if(!scroll.isConnected)ob.disconnect();else fit();});
   ob.observe(scroll);
@@ -1302,7 +1305,7 @@ function mountPreferentTabs(d,scroll,foot,pdfButton,result,fmt,data,initialTab=0
   panel.classList.toggle('zok-normativa-active',index===3);
   d.classList.toggle('zok-ranking-list-active',index===0);
   buttons.forEach((b,j)=>{b.setAttribute('aria-selected',String(index===j));b.classList.toggle('active',index===j);});
-  scroll.hidden=index!==0;scroll.style.display=index===0?'':'none';panel.hidden=index===0;panel.style.display=index===0?'none':'block';
+  scroll.hidden=index!==0;scroll.style.display=index===0?'':'none';if(index===0){scroll.scrollLeft=0;requestAnimationFrame(()=>scroll.zokFitRanking?.());}panel.hidden=index===0;panel.style.display=index===0?'none':'block';
   try{if(index===1){if(result.prefRule)renderPreferent(panel,result,fmt,panel.dataset.zokForecastFormat?panel.dataset.zokForecastFormat==='historical':Boolean(data));else (result.femRule?renderFemForecast:result.seniorRule?renderSeniorForecast:result.bcnRule?renderBcnForecast:result.tgnRule?renderTgnForecast:result.girRule?renderGirForecast:renderPlataForecast)(panel,result,fmt,data);}if(index===1){filterTeamForecast(panel,result);styleForecastPanel(panel);}if(index===2||index===3)panel.classList.remove('zok-forecast-visual');if(index===2){if(!simulator)simulator=makeMatchSimulator(result,data);panel.replaceChildren(simulator);}if(index===3)(result.prefRule?renderNormativa:result.femRule?renderFemNormativa:result.seniorRule?renderSeniorNormativa:result.bcnRule?renderBcnNormativa:result.tgnRule?renderTgnNormativa:result.girRule?renderGirNormativa:renderPlataNormativa)(panel,result);/* Normativa ja mostra la seva font i advertiments específics: no repetir l’avís de pronòstic. */}catch(error){console.error('ZonaOK: error en pronòstic',error);panel.replaceChildren(el('div','zok-pref-note','No s’ha pogut generar aquesta consulta. Torna a obrir la finestra per reintentar-ho.'));}panel.scrollTop=0;
  }
  labels.forEach((label,index)=>{const b=el('button','',label);b.type='button';b.setAttribute('role','tab');b.addEventListener('click',()=>select(index));buttons.push(b);tabs.append(b);});mountFavoriteRankingToolbar(d,tabs,pdfButton,labels,['rank','phase','match','rules'],favorite?.rank,favorite?.team);select(initialTab===1?1:0);
