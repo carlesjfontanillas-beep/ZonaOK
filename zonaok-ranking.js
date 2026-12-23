@@ -736,7 +736,7 @@ function rankingCompactNote(text,short,cls=''){
 const forecastDrilldowns=new WeakMap();
 function closeForecastDetail(panel,restore=true){
  const state=forecastDrilldowns.get(panel);if(!state)return;
- forecastDrilldowns.delete(panel);state.observer?.disconnect();if(state.onScroll)panel.removeEventListener('scroll',state.onScroll);clearTimeout(state.snapTimer);state.body.querySelectorAll('.zok-phase-snap-end').forEach(n=>n.remove());state.body.classList.remove('zok-phase-drill-body');state.box.append(state.body);
+ forecastDrilldowns.delete(panel);state.observer?.disconnect();if(state.onScroll)panel.removeEventListener('scroll',state.onScroll);if(state.touchStart)panel.removeEventListener('touchstart',state.touchStart);if(state.touchEnd){panel.removeEventListener('touchend',state.touchEnd);panel.removeEventListener('touchcancel',state.touchEnd);}clearTimeout(state.snapTimer);state.body.querySelectorAll('.zok-phase-snap-end').forEach(n=>n.remove());state.body.classList.remove('zok-phase-drill-body');state.body.style.removeProperty('--zok-phase-tail-pad');state.box.append(state.body);
  panel.classList.remove('zok-phase-drilling','zok-phase-snap');panel.style.removeProperty('--zok-phase-sticky-space');panel.style.removeProperty('--zok-phase-page-height');state.body.querySelectorAll('.zok-phase-page-group').forEach(n=>n.classList.remove('zok-phase-page-group'));
  if(!restore)return;
  panel.replaceChildren(...state.overview);panel.classList.add('zok-phase-overview');
@@ -807,29 +807,38 @@ function mountForecastOverview(panel){
        previous.forEach(n=>n.remove());
        for(const y of ends){const marker=el('span','zok-phase-snap-end');marker.setAttribute('aria-hidden','true');marker.dataset.y=String(y);marker.style.top=Math.max(0,y-1)+'px';card.append(marker);}
       }
+      // Leave enough ending space for even the last short elimination to align.
+      const last=[...body.querySelectorAll('.zok-pref-card')].at(-1);
+      if(last){const old=parseFloat(getComputedStyle(body).paddingBottom)||0,after=Math.max(0,body.getBoundingClientRect().bottom-last.getBoundingClientRect().bottom-old);
+       body.style.setProperty('--zok-phase-tail-pad',Math.max(0,Math.ceil(available+7-last.getBoundingClientRect().height-after))+'px');}
      };
     updateStickySpace();panel.classList.add('zok-phase-snap');
     if(typeof ResizeObserver==='function'){state.observer=new ResizeObserver(updateStickySpace);state.observer.observe(header);state.observer.observe(panel);body.querySelectorAll('.zok-pref-card').forEach(card=>state.observer.observe(card));}
-    // WebKit permits any resting point inside oversized snap areas. Correct
-    // only small offsets near a group boundary after momentum has stopped;
-    // scrolling further into a long group stays completely free.
-    state.onScroll=()=>{
-      clearTimeout(state.snapTimer);
-      state.snapTimer=setTimeout(()=>{
-       if(!panel.isConnected||forecastDrilldowns.get(panel)!==state)return;
-       const top=panel.scrollTop,max=panel.scrollHeight-panel.clientHeight;
-       if(top<=2||max-top<=2)return;
-       const bounds=panel.getBoundingClientRect(),origin=bounds.top,padding=Math.ceil(header.getBoundingClientRect().height+7);
-       // Do not pull back from an explicit end-of-card stop.
-       if([...body.querySelectorAll('.zok-phase-snap-end')].some(marker=>Math.abs(marker.getBoundingClientRect().bottom-(bounds.bottom-7))<=3))return;
-       let nearest=null;
-       for(const card of body.querySelectorAll('.zok-pref-card')){
-        const target=Math.max(0,Math.min(max,Math.round(card.getBoundingClientRect().top-origin+top-padding)));
-        if(nearest==null||Math.abs(target-top)<Math.abs(nearest-top))nearest=target;
-       }
-       if(nearest!=null&&Math.abs(nearest-top)>2&&Math.abs(nearest-top)<=28)panel.scrollTo({top:nearest,behavior:'instant'});
-      },140);
+    // Snap to a card edge after the user's gesture and momentum finish.
+    // Preserve internal stops for tall/expanded cards and the explanatory notes.
+    const settle=()=>{
+      if(!panel.isConnected||forecastDrilldowns.get(panel)!==state||state.touching)return;
+      state.pendingSnap=false;
+      const top=panel.scrollTop,max=Math.max(0,panel.scrollHeight-panel.clientHeight);
+      if(top<=2||max-top<=2)return;
+      const bounds=panel.getBoundingClientRect(),origin=bounds.top,padding=Math.ceil(header.getBoundingClientRect().height+7);
+      const clamp=n=>Math.max(0,Math.min(max,Math.round(n)));
+      const targets=[0,max];
+      for(const card of body.querySelectorAll('.zok-pref-card'))targets.push(clamp(card.getBoundingClientRect().top-origin+top-padding));
+      for(const mark of body.querySelectorAll('.zok-phase-snap-end'))targets.push(clamp(mark.getBoundingClientRect().bottom+top-bounds.bottom+7));
+      for(const note of body.querySelectorAll(':scope>.zok-rank-note,:scope>.zok-pref-note'))targets.push(clamp(note.getBoundingClientRect().top-origin+top-padding));
+      const nearest=targets.reduce((a,b)=>Math.abs(a-top)<=Math.abs(b-top)?a:b);
+      if(Math.abs(nearest-top)>2)panel.scrollTo({top:nearest,behavior:'instant'});
     };
+    state.onScroll=()=>{
+      state.pendingSnap=true;clearTimeout(state.snapTimer);
+      if(!state.touching)state.snapTimer=setTimeout(settle,180);
+    };
+    state.touchStart=()=>{state.touching=true;clearTimeout(state.snapTimer);};
+    state.touchEnd=()=>{state.touching=false;if(state.pendingSnap)state.onScroll();};
+    panel.addEventListener('touchstart',state.touchStart,{passive:true});
+    panel.addEventListener('touchend',state.touchEnd,{passive:true});
+    panel.addEventListener('touchcancel',state.touchEnd,{passive:true});
     panel.addEventListener('scroll',state.onScroll,{passive:true});
    }
    if(scroller===panel)panel.scrollTop=0;else{const y=panel.getBoundingClientRect().top-scroller.getBoundingClientRect().top;scroller.scrollTop+=y;}
@@ -893,8 +902,17 @@ function renderFinals(panel,rule,sim,fmt){
  champ.append(direct);
  for(const x of p.championshipPlayoffs){const card=el('section','zok-pref-card');card.append(el('h3','','Eliminatòria provisional · Campionat / Elit'));forecastTeam(card,x.a,fmt,'Preferent '+x.ga+' · 2a posició simulada');forecastTeam(card,x.b,fmt,'Preferent '+x.gb+' · 3a posició simulada');champ.append(card);}
  const elite=phaseBox(panel,'Copa Elit · 8 places condicionades','Escenari: 4 perdedors de les eliminatòries entre segons i tercers; 4 guanyadors de les eliminatòries entre quarts i cinquens. No es pronostiquen guanyadors.');
- for(const x of p.championshipPlayoffs)elite.append(markForecastParticipants(el('div','zok-pref-team','Perdedor: '+x.a.team+' / '+x.b.team),[x.a,x.b]));
- for(const x of p.playoffs){const card=el('section','zok-pref-card');card.append(el('h3','','Eliminatòria provisional · Copa Elit'));forecastTeam(card,x.a,fmt,'Preferent '+x.ga+' · 4a posició simulada');forecastTeam(card,x.b,fmt,'Preferent '+x.gb+' · 5a posició simulada');elite.append(card);}
+ const losers=el('section','zok-pref-card zok-pref-elite-losers');
+ const losersHeading=el('h3');losersHeading.append(el('span','','4 perdedors del Campionat'));losers.append(losersHeading);
+ p.championshipPlayoffs.forEach((x,i)=>{
+  const pair=el('div','zok-pref-elite-pair'),names=el('div','zok-pref-elite-pair-names');
+  pair.append(el('span','zok-pref-elite-number',String(i+1)));
+  const first=el('strong',x.a.favorite?'zok-pref-elite-favorite-name':'',x.a.team),second=el('strong',x.b.favorite?'zok-pref-elite-favorite-name':'',x.b.team);
+  names.append(first,el('span','zok-pref-elite-or','o'),second);pair.append(names);if(x.a.favorite||x.b.favorite)pair.classList.add('zok-pref-elite-favorite-pair');
+  losers.append(markForecastParticipants(pair,[x.a,x.b]));
+ });
+ elite.append(losers);
+ p.playoffs.forEach((x,i)=>{const card=el('section','zok-pref-card zok-pref-elite-playoff');card.append(el('h3','','Eliminatòria '+(i+1)+' · Copa Elit'));forecastTeam(card,x.a,fmt,'Preferent '+x.ga+' · 4a posició simulada');forecastTeam(card,x.b,fmt,'Preferent '+x.gb+' · 5a posició simulada');elite.append(card);});
  const ranking=phaseBox(panel,'Rànquing · posicions 17–20','Perdedors dels encreuaments entre quarts i cinquens.');
  for(const x of p.playoffs)ranking.append(markForecastParticipants(el('div','zok-pref-team',x.a.team+' / '+x.b.team),[x.a,x.b]));
  const bottom=phaseBox(panel,'Rànquing · posicions 21–24','Sisens de Preferent.');
@@ -970,7 +988,9 @@ function renderPreferent(panel,result,fmt,historical=false){
  const competitionInfo=prefBox.querySelector(':scope>.zok-rank-note');
  prefBox.append(grid);
  if(competitionInfo)prefBox.append(competitionInfo);
- prefBox.append(el('div','zok-pref-note','Dificultat = mitjana del coeficient PTS/PJ dels sis equips. Es compara el rendiment de la primera fase, no la probabilitat de victòria.'));
+ const difficultyExplanation=el('div','zok-pref-note','Dificultat = mitjana del coeficient PTS/PJ dels sis equips. Es compara el rendiment de la primera fase, no la probabilitat de victòria.');
+ if(competitionInfo)competitionInfo.querySelector('.zok-rank-note-full')?.append(difficultyExplanation);
+ else for(const info of grid.querySelectorAll('.zok-pref-group-information'))info.append(difficultyExplanation.cloneNode(true));
  const cupSim=renderRestOr(panel,result,fmt);
  renderFinals(panel,result.prefRule,sim,fmt);renderCupFinals(panel,cupSim,fmt);
 }
@@ -1185,12 +1205,29 @@ function fitQuickRankingNames(scroll){
  const items=[...table.querySelectorAll('.zok-ranking-team-oneline')];
  if(!items.length)return;
  const fit=()=>{
-  if(!scroll.isConnected)return;
+  if(!scroll.isConnected||scroll.clientWidth<1)return;
+  // Budget the rank and both coefficient cells before assigning the team width.
+  const rank=Math.ceil(parseFloat(getComputedStyle(table).getPropertyValue('--rank-width'))||39);
+  const widths=[3,4].map((column,i)=>{
+   let max=i===0?66:76;
+   for(const node of table.querySelectorAll('tbody td:nth-child('+column+') .zok-ranking-points')){
+    const cell=node.parentElement,css=getComputedStyle(cell);
+    max=Math.max(max,Math.ceil(node.getBoundingClientRect().width+parseFloat(css.paddingLeft)+parseFloat(css.paddingRight)+2));
+   }
+   return max;
+  });
+  const available=Math.floor(scroll.clientWidth-rank-widths[0]-widths[1]-3);
+  table.style.setProperty('--zok-ranking-team-width',Math.max(70,Math.min(275,available))+'px');
+  table.style.setProperty('--zok-ranking-coef-width',widths[0]+'px');
+  table.style.setProperty('--zok-ranking-gfcoef-width',widths[1]+'px');
   for(const item of items){
    const text=item.firstElementChild;if(!text)continue;
-   item.style.removeProperty('font-size');text.style.transform='none';
-   const width=text.scrollWidth;
-   if(width>item.clientWidth&&item.clientWidth>0)text.style.transform='scaleX('+Math.min(1,item.clientWidth/width)+')';
+   item.style.removeProperty('font-size');text.style.transform='none';text.style.removeProperty('width');text.style.removeProperty('text-overflow');text.style.removeProperty('overflow');
+   if(text.scrollWidth>item.clientWidth&&item.clientWidth>0){
+    const ratio=item.clientWidth/text.scrollWidth;
+    if(ratio>=.87)text.style.transform='scaleX('+ratio+')';
+    else{text.style.width='100%';text.style.overflow='hidden';text.style.textOverflow='ellipsis';}
+   }
   }
  };
  fit();
@@ -1622,7 +1659,7 @@ body.zok-tournament-in-app .zok-ranking-dialog.zok-tournament-in-app-view[open]{
 .zok-ranking-dialog .zok-phase-drill-title .zok-phase-labels small{font-size:14px}
 .zok-ranking-dialog .zok-phase-drill-back{display:grid;place-items:center;box-sizing:border-box;flex:0 0 34px;width:34px;height:34px;padding:0;border:1px solid #52738a;border-radius:8px;background:#183d5b;color:#fbc252;cursor:pointer}
 .zok-ranking-dialog .zok-phase-drill-back:focus-visible{outline:2px solid #fbc252;outline-offset:2px}
-.zok-ranking-dialog .zok-phase-drill-body{min-width:0;width:100%;padding:0!important;box-sizing:border-box}
+.zok-ranking-dialog .zok-phase-drill-body{min-width:0;width:100%;padding:0!important;box-sizing:border-box;padding-bottom:var(--zok-phase-tail-pad,0px)!important}
 .zok-ranking-dialog .zok-phase-drill-body>.zok-pref-grid{margin:0;gap:7px}
 .zok-ranking-dialog .zok-phase-drill-body>:first-child{margin-block-start:0}
 .zok-ranking-dialog .zok-phase-drill-body>:last-child{margin-block-end:0}
@@ -1641,7 +1678,9 @@ body.zok-tournament-in-app .zok-ranking-dialog.zok-tournament-in-app-view[open]{
 .zok-ranking-dialog.zok-ranking-quick-ready>.zok-ranking-toolbar-has-position :is(.zok-ranking-icon-tabs>button,.zok-ranking-pdf){flex-basis:var(--zok-quick-size);min-width:var(--zok-quick-size);width:var(--zok-quick-size);height:var(--zok-quick-size);min-height:var(--zok-quick-size)}
 .zok-ranking-toolbar-position{box-sizing:border-box;display:grid;place-items:center;flex:0 0 var(--zok-quick-size);width:var(--zok-quick-size);height:var(--zok-quick-size);margin-inline-start:auto;border:1px solid #fbc252;border-radius:9px;background:#102e47;color:#fbc252;font-size:18px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
 /* Una línia per nom; columnes de dades més separades i lliscants. */
-.zok-ranking-dialog.zok-ranking-quick-ready .zok-ranking-table-hc{--zok-ranking-team-width:clamp(190px,60vw,275px)}
+ .zok-ranking-dialog.zok-ranking-quick-ready .zok-ranking-table-hc{--zok-ranking-team-width:clamp(80px,calc(100vw - 200px),275px);--zok-ranking-coef-width:66px;--zok-ranking-gfcoef-width:76px}
+.zok-ranking-dialog.zok-ranking-quick-ready .zok-ranking-table-hc :is(th,td):nth-child(3){width:var(--zok-ranking-coef-width);min-width:var(--zok-ranking-coef-width);max-width:var(--zok-ranking-coef-width)}
+.zok-ranking-dialog.zok-ranking-quick-ready .zok-ranking-table-hc :is(th,td):nth-child(4){width:var(--zok-ranking-gfcoef-width);min-width:var(--zok-ranking-gfcoef-width);max-width:var(--zok-ranking-gfcoef-width)}
 .zok-ranking-dialog.zok-ranking-quick-ready .zok-ranking-table-hc :is(th,td):nth-child(2){width:var(--zok-ranking-team-width);min-width:var(--zok-ranking-team-width);max-width:var(--zok-ranking-team-width)}
 .zok-ranking-dialog.zok-ranking-quick-ready .zok-ranking-table-hc :is(th,td):nth-child(n+3){padding-inline:9px}
 .zok-ranking-dialog.zok-ranking-quick-ready .zok-ranking-table-hc th{background:#28516b!important}
@@ -1681,13 +1720,23 @@ button.zok-ranking-team-oneline{cursor:pointer}button.zok-ranking-team-oneline:f
 .zok-pref-group-information>.zok-pref-note{margin:0!important;padding:0!important;font-size:14px;line-height:1.2}
 .zok-pref-group-information>.zok-pref-difficulty{font-size:14px!important;line-height:1.2;margin:0!important}
 .zok-pref-group-information>.zok-pref-bar{height:5px;margin:0!important}
-.zok-ranking-dialog .zok-forecast-visual .zok-pref-direct-champions{background:#fbc252;color:#10283c;border-color:#fbc252;box-shadow:none}
+.zok-ranking-dialog .zok-forecast-visual .zok-pref-direct-champions{background:#cfb783;color:#10283c;border-color:#c3a76a;box-shadow:none}
 .zok-ranking-dialog .zok-forecast-visual .zok-pref-direct-champions h3{color:#10283c}
 .zok-ranking-dialog .zok-forecast-visual .zok-pref-direct-champions .zok-rank-icon{color:#10283c}
-.zok-ranking-dialog .zok-forecast-visual .zok-pref-direct-champions .zok-pref-team{background:#ffffff26;color:#10283c;border-color:#9c732e}
+.zok-ranking-dialog .zok-forecast-visual .zok-pref-direct-champions .zok-pref-team{background:#ffffff20;color:#10283c;border-color:#a48b56}
 .zok-ranking-dialog .zok-forecast-visual .zok-pref-direct-champions .zok-pref-team small{color:#294354}
-.zok-ranking-dialog .zok-forecast-visual .zok-pref-direct-champions .zok-pref-favorite{background:#ffe5a7;border:2px solid #10283c}
+.zok-ranking-dialog .zok-forecast-visual .zok-pref-direct-champions .zok-pref-favorite{background:#ecdfbf;border:2px solid #10283c}
 .zok-ranking-dialog .zok-forecast-visual .zok-pref-direct-champions .zok-rank-group-label{background:#10283c;color:#fbc252}
+.zok-ranking-dialog .zok-forecast-visual .zok-pref-elite-losers{background:#39364e;border-color:#82779e;color:#edf1ff}
+.zok-ranking-dialog .zok-forecast-visual .zok-pref-elite-losers h3{color:#f1e8ff;font-size:16px;line-height:1.2}
+.zok-pref-elite-pair{display:flex;align-items:center;gap:7px;padding:5px 6px;margin:4px 0;border:1px solid #6b6387;border-radius:7px;background:#272b43}
+.zok-pref-elite-number{flex:none;display:grid;place-items:center;width:24px;height:24px;border:1px solid #c5b4ea;border-radius:6px;color:#e3d6fd;font-size:14px;font-weight:800}
+.zok-pref-elite-pair-names{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:3px 6px}
+.zok-pref-elite-pair-names strong{font-size:14px;line-height:1.2;overflow-wrap:anywhere}
+.zok-pref-elite-or{color:#c5b4ea;font-size:14px;font-weight:600}
+.zok-pref-elite-favorite-pair{border-color:#fbc252}.zok-pref-elite-favorite-name{color:#fbc252}
+.zok-ranking-dialog .zok-forecast-visual .zok-pref-elite-playoff{background:#183c4c;border-color:#4f899c}
+
 
 
 
