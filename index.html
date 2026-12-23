@@ -280,7 +280,14 @@ html body.zok-standing-paging-active.zok-ui-detail[data-zok-ui-tab="classificaci
 #results-list.zok-standing-paged .zok-standing-card{max-height:100%;overflow:hidden;flex:none}
 #results-list.zok-standing-paged .zok-standing-card>:is(.zok-standing-ranking-heading,.zok-standing-meta){flex:none}
 #results-list.zok-standing-paged .zok-standing-card .standings-wrap{flex:0 1 auto;min-height:0;overflow:auto;overscroll-behavior-y:contain;touch-action:auto}
-#results-list.zok-standing-paged .zok-standing-card table.standings td{height:clamp(34px,calc((var(--zok-standing-viewport) - 108px)/var(--zok-standing-rows,8)),60px);padding-block:5px}
+/* Ajust real a les files de cada grup: el mínim de 12px evita lletres
+   il·legibles. Els noms es mostren en dues línies si hi caben, o en
+   una línia amb el nom complet disponible com a títol i aria-label. */
+#results-list.zok-standing-paged .zok-standing-card table.standings td{height:var(--zok-standing-row-height,clamp(24px,calc((var(--zok-standing-viewport) - 108px)/var(--zok-standing-rows,8)),60px));padding-block:var(--zok-standing-cell-pad,2px);font-size:var(--zok-standing-cell-font,clamp(12px,3.7vw,16px));line-height:var(--zok-standing-cell-line,1.1)}
+#results-list.zok-standing-paged .zok-standing-card.zok-standing-dense table.standings th{height:30px;padding-block:4px;font-size:12px;line-height:1.1}
+#results-list.zok-standing-paged .zok-standing-card table.standings .zok-standing-team-link{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;white-space:normal!important;max-height:var(--zok-standing-name-height,36px);line-height:var(--zok-standing-cell-line,1.1);text-overflow:ellipsis}
+#results-list.zok-standing-paged .zok-standing-card.zok-standing-single-line table.standings .zok-standing-team-link{display:block!important;white-space:nowrap!important;text-overflow:ellipsis;overflow:hidden}
+
 #results-list.zok-standing-paged .zok-standing-card table.standings th{position:sticky;top:0;z-index:4}
 #results-list.zok-standing-paged .zok-standing-card table.standings th:nth-child(-n+2){z-index:5}
 #results-list .zok-standing-card>.zok-standing-ranking-heading{border-radius:11px 11px 0 0!important}
@@ -603,7 +610,7 @@ body.zok-recent-mode main.app #zok-resultats-7dies .zok-recent-filters{row-gap:7
 .match .zok-shared-match-live.is-live{background:#e2f5e8;border-radius:4px;padding:2px 3px}
 </style>
 <link rel="stylesheet" href="zonaok-profile.css?v=20261222-capcaleres-benvinguda-focus">
-<script src="zonaok-profile.js?v=20261223-circulars-llegides1" defer></script>
+<script src="zonaok-profile.js?v=20261223-avis-guies1" defer></script>
 <style id="zonaok-home-compact-300">
 /* Targetes d'inici: reducció vertical aproximada del 15%, sense retallar contingut. */
 body main.app #home-cards > .match{padding-block:5px!important;gap:0!important;min-height:0!important;height:auto!important}
@@ -4352,7 +4359,7 @@ function setStandingScope(scope,clear=false){
 function zonaokStandingTeamButton(td,entry,row,display){
   const button=mk('button','zok-standing-team-link',display);button.type='button';
   button.style.cssText='appearance:none;background:none;border:0;padding:0;margin:0;color:inherit;font:inherit;font-weight:inherit;text-align:left;text-decoration:underline;text-underline-offset:2px;white-space:normal;cursor:pointer;width:100%';
-  button.setAttribute('aria-label','Veure els partits de '+display+' · '+entry.name);
+  button.title=display;button.setAttribute('aria-label','Veure els partits de '+display+' · '+entry.name);
   const fallback=()=>zonaokOpenStandingTeamMatches(entry,row,display,button);
   if(window.ZonaOKTeamLink)window.ZonaOKTeamLink.bind(button,{home:row.team||display,homeTeamId:row.teamId,
     competition:entry.name,leagueId:entry.leagueId||entry.id,federation:entry.federation||window.ZonaOKFederacions?.federationCode(entry)},'home',display,fallback);
@@ -4684,7 +4691,7 @@ function renderClassificationSection(box){
     card.append(meta);
     const rows=entry.rows;
     if(!rows.length){card.append(mk('div','empty','Classificació pendent d’importar des de Safari.'));continue;}
-    any=true;card.style.setProperty('--zok-standing-rows',String(rows.length));
+    any=true;card.style.setProperty('--zok-standing-rows',String(rows.length));card.classList.toggle('zok-standing-dense',rows.length>=12);
     const statLabels={PTS:'Pts',PJ:'PJ',PG:'PG',PE:'PE',PP:'PP',GF:'GF',GC:'GC',DIF:'DIF',SAN:'SAN'};
     const statKeys=[...new Set(rows.flatMap(row=>Object.keys(row.stats||{})))];
     const columns=[['pos','Pos.'],['team','Equip'],...statKeys.map(key=>['stats.'+key,statLabels[key]||key]),...(statKeys.length?[]:[['played','PJ'],['gf','GF'],['ga','GC'],['difference','DIF'],['points','Pts']])];
@@ -4715,12 +4722,43 @@ function renderClassificationSection(box){
       table.style.width=width+'px';
       const extraCount=Math.max(1,columns.length-2);
       [...colgroup.children].forEach((col,i)=>col.style.width=(fixed[i]+(i>=2?(width-total)/extraCount:0))+'px');
-      const moreX=width>available+1,moreY=wrap.scrollHeight>wrap.clientHeight+1;
+      const moreX=width>available+1;
+      // Measure the actual available page, not a guessed viewport allowance.
+      // Keep every row when physically feasible; only a very small screen
+      // or exceptionally long group needs the existing inner scroll.
+      if(box.classList.contains('zok-standing-paged')&&page.clientHeight){
+        hint.hidden=!moreX&&!entry.standingsAt;
+        const budget=page.clientHeight-heading.getBoundingClientRect().height-meta.getBoundingClientRect().height-head.getBoundingClientRect().height-10;
+        let rowHeight=Math.max(20,Math.min(60,Math.floor(budget/rows.length)));
+        const base=Math.max(12,Math.min(16,innerWidth*.037));
+        const apply=height=>{
+          const twoFont=Math.max(12,Math.min(base,Math.floor((height-3)/2.2*10)/10));
+          const twoLines=height>=twoFont*2.2+3;
+          const font=twoLines?twoFont:Math.max(12,Math.min(base,Math.floor((height-3)/1.1*10)/10));
+          const line=font*1.1,lines=twoLines?2:1;
+          const padding=Math.max(1,Math.min(5,Math.floor((height-line*lines-1)/2)));
+          card.style.setProperty('--zok-standing-row-height',height+'px');
+          card.style.setProperty('--zok-standing-cell-font',font+'px');
+          card.style.setProperty('--zok-standing-cell-line',line+'px');
+          card.style.setProperty('--zok-standing-cell-pad',padding+'px');
+          card.style.setProperty('--zok-standing-name-height',line*lines+'px');
+          card.classList.toggle('zok-standing-single-line',!twoLines);
+        };
+        // WebKit can round row heights or expand a wrapped heading. Measure
+        // the resulting physical table and tighten once more if necessary.
+        for(let attempt=0;attempt<3;attempt++){
+          apply(rowHeight);
+          const excess=table.getBoundingClientRect().height+heading.getBoundingClientRect().height+meta.getBoundingClientRect().height+2-page.clientHeight;
+          if(excess<=0||rowHeight===20)break;
+          rowHeight=Math.max(20,rowHeight-Math.max(1,Math.ceil(excess/rows.length)));
+        }
+      }
+      const moreY=wrap.scrollHeight>wrap.clientHeight+1;
       hint.textContent=moreX&&moreY?'Més dades ↔ · Més equips ↕':moreY?'Més equips ↕':'Llisca per veure més dades ↔';
       hint.hidden=!moreX&&!moreY;wrap.tabIndex=hint.hidden?-1:0;
     };
     resize();
-    if(typeof ResizeObserver==='function'){const observer=new ResizeObserver(()=>{if(!wrap.isConnected)observer.disconnect();else resize();});observer.observe(wrap);wrap._zokStandingResize=observer;}
+    if(typeof ResizeObserver==='function'){const observer=new ResizeObserver(()=>{if(!wrap.isConnected)observer.disconnect();else resize();});observer.observe(wrap);observer.observe(page);wrap._zokStandingResize=observer;}
 
   }
   if(!any)box.append(mk('div','empty',!allEntries.some(e=>e.rows.length)?
