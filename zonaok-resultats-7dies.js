@@ -560,9 +560,11 @@
       crest.append(image);
     } else crest.append(make('span', 'crest-fallback', String(name).charAt(0).toUpperCase()));
     const label=catalog?name:displayTeamName(name,row,side);
-    team.append(crest,make('strong','',label));
+    const nameNode=make('strong','',label);
+    team.append(crest,nameNode);
     const exact=catalog?{...row,[side]:catalog.name,competition:catalog.category,federation:catalog.scope,
       ...(catalog.teamId?{[side+'TeamId']:catalog.teamId}:{})}:row;
+    if (window.ZonaOKCompactFavoriteSide?.(exact,side) || row?.[side+'Followed']===true) nameNode.classList.add('zok-followed-team-name');
     if(catalog||!row?.followedTournament)window.ZonaOKTeamLink?.bind(team,exact,side,label);
     return team;
   }

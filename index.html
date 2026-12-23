@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#061d33">
-  <meta name="zonaok-app-shell" content="20261223-gest-setmanes2">
+  <meta name="zonaok-app-shell" content="20261223-noms-compactes1">
   <style>html{background:#061d33}</style>
   <script defer src="zonaok-app-resume.js?v=20261223-represa2"></script>
   
@@ -3958,6 +3958,16 @@ function zonaokScoreClubSide(row,club,side){
 function zonaokScoreTeamSide(row,fav,side,leagueId=''){
   return !!fav&&zonaokFavoriteTeamMatches(row,fav,leagueId)&&zonaokFavoriteTeamKey(row[side])===zonaokFavoriteTeamKey(fav.team);
 }
+window.ZonaOKCompactFavoriteSide=(row,side)=>{
+  const state=zonaokFavoriteState(),fed=window.ZonaOKFederacions?.federationCode(row)||row.federation||'HC';
+  if ((state.clubs||[]).some(club=>zonaokScoreClubSide(row,club,side))) return true;
+  return (state.teams||[]).some(id=>{
+    const fav=zonaokFavoriteTeamFromId(id,state);if(!fav)return false;
+    const wanted=String(id.split('|')[0]).toUpperCase();
+    if(['HC','HE','WS'].includes(wanted)&&wanted!==fed)return false;
+    return zonaokScoreTeamSide(row,fav,side,state.teamLeagueIds?.[id]||'');
+  });
+};
 function zonaokHomeFavorites(state=zonaokFavoriteState()){
  const F=window.ZonaOKFederacions,mode=F?.mode||'all';
  const teamFavorites=(Array.isArray(state.teams)?state.teams:[]).map((id,index)=>({team:zonaokFavoriteTeamFromId(id,state),index})).filter(x=>x.team&&F?.teamAllowed(x.team.id,mode)!==false);
@@ -5882,13 +5892,13 @@ window.ZonaOKRefreshMatches=window.ZonaOKRefreshSources=async function(){
   },{once:true});
 })();
 </script>
-<script defer src="zonaok-swipe-back.js?v=20261223-gest-setmanes2"></script><script defer src="zonaok-gestos.js?v=20261218-lliscar-setmanes2"></script>
+<script defer src="zonaok-swipe-back.js?v=20261223-noms-compactes1"></script><script defer src="zonaok-gestos.js?v=20261218-lliscar-setmanes2"></script>
   <script defer src="zonaok-community.js?v=20261220-arxiu-public1"></script>
   <script defer src="zonaok-live-incidents.js?v=20261222-acta-integrada1"></script>
   <script defer src="zonaok-compartir-privat.js?v=20261221-opcions-entrenament"></script>
   <script defer src="zonaok-photo-editor.js?v=20261222-foto-pessic1"></script>
-  <script defer src="zonaok-amistosos.js?v=20261223-public-colors1"></script>
-  <script defer src="zonaok-resultats-7dies.js?v=20261223-represa2"></script>
+  <script defer src="zonaok-amistosos.js?v=20261223-noms-compactes1"></script>
+  <script defer src="zonaok-resultats-7dies.js?v=20261223-noms-compactes1"></script>
   <script defer src="zonaok-player-totals.js?v=20261216-actes-fitxes1"></script>
   <script defer src="zonaok-golejadors.js?v=20261220-fitxes-integrades1"></script>
 
@@ -5898,7 +5908,7 @@ window.ZonaOKRefreshMatches=window.ZonaOKRefreshSources=async function(){
 <script defer src="zonaok-promocions.js?v=20261222-galeria-ajuda1"></script>
 <script defer src="zonaok-planning-config.js?v=20261217-shared1"></script>
 <script defer src="zonaok-planning.js?v=20261220-planning-pantalla2"></script>
-<script defer src="zonaok-team-name-fit.js?v=20261223-lectura12"></script>
+<script defer src="zonaok-team-name-fit.js?v=20261223-noms-compactes1"></script>
 <script defer src="zonaok-page-filters.js?v=20261223-standing-pager1"></script>
 <script defer src="zonaok-filter-keyboard.js?v=20261223-focus1"></script>
 <script defer src="zonaok-view-resume.js?v=20261223-favorit-inline1"></script>

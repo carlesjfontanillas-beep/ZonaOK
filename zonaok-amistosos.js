@@ -1369,7 +1369,14 @@ function drawCard(r,compact=false){
   const src=isOK3X3(r)?'':root.ZonaOKFavoriteLogoFor?.(linked.name);
   if(typeof src==='string'&&/^https?:\/\//i.test(src)){const img=make('img');img.src=src;img.alt='';img.loading='lazy';img.onerror=()=>{crest.replaceChildren(make('span','crest-fallback',t.name[0]));};crest.append(img);}
   else crest.append(make('span','crest-fallback',t.name[0]));
-  d.append(crest,make('strong','',shown));
+  const nameNode=make('strong','',shown);d.append(crest,nameNode);
+  const resolved=!r.tournament?.bracket||r.tournament[key+'Resolved'];
+  if(resolved){
+    let selected={};try{selected=JSON.parse(root.localStorage.getItem(FAVORITES_KEY)||'{}')}catch{}
+    const exact={...fixture,[key]:linked.name,competition:linked.category||r.category,federation:linked.scope};
+    const followed=r.tournament?selectionCanFollowCandidate(r,t,selected):root.ZonaOKCompactFavoriteSide?.(exact,key);
+    if(followed)nameNode.classList.add('zok-followed-team-name');
+  }
   if(!r.invitation&&(t.catalog||!r.tournament))root.ZonaOKTeamLink?.bind(d,{...fixture,[key]:linked.name,...(linked.teamId?{[key+'TeamId']:linked.teamId}:{}),competition:linked.category||r.category,federation:linked.scope},key,shown);
   return d;
  };
@@ -1838,6 +1845,7 @@ function paint(){
      const device=localFriendlyScore(r);
      if(device)label.append(make('small','zok-duration-chip','Només en aquest dispositiu'));
      const f=friendlyFixture(device?{...r,homeScore:device.homeScore,awayScore:device.awayScore}:r);if(r.tournament&&!r.time)return drawCard(r,true);
+     if(r.tournament)for(const side of ['home','away'])if(!r.tournament.bracket||r.tournament[side+'Resolved'])f[side+'Followed']=selectionCanFollowCandidate(r,r[side],selected,clubMatch);
      return bindFriendlyDetailCard(renderCard(f,label,friendlyMore(r,true),friendlyActions(r,true)),r);
    });
  }

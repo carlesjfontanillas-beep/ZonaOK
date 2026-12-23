@@ -2,7 +2,16 @@
 (() => {
   "use strict";
   if (document.getElementById("zok-team-name-fit")) return;
-  const selector = [
+  const compactSelector = [
+    '#results-list .match.zok-compact .teams .side strong',
+    '#results-list .match.zok-friendly-compact .teams .side strong',
+    '#zok-resultats-7dies .zok-recent-card .teams .side strong',
+    '#zok-resultats-7dies .zok-next-teams .side strong',
+    '#home-cards[data-visors="4"] .match .teams .side strong',
+    '#home-cards[data-visors="2"] .match .teams .side strong',
+    '#home-cards[data-visors="1"] .match .teams .side strong'
+  ].join(',');
+  const selector = [compactSelector,
     "#home-cards .teams .side strong", ".match .teams .side strong",
     ".zok-standing-team-link", ".zok-standing-team-name",
     ".zok-eq-teamhead > strong",
@@ -20,7 +29,35 @@
     }
     :is(#zok-team-fit-a#zok-team-fit-b,body) :is(${selector}).zok-team-fit-short {
       display:block!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
-    }`;
+    }
+    :is(#zok-team-fit-a#zok-team-fit-b,body) :is(${compactSelector}) {
+      font-size:13px!important;line-height:1.08!important;letter-spacing:normal!important;
+      max-width:100%;min-width:0;word-break:normal!important;overflow-wrap:normal!important;hyphens:none!important;
+      max-height:2.16em!important;overflow:hidden!important;display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;
+    }
+    :is(#zok-team-fit-a#zok-team-fit-b,body) :is(${compactSelector}).zok-followed-team-name {
+      font-size:14px!important;font-weight:900!important;
+    }
+    :is(#zok-team-fit-a#zok-team-fit-b,body) #home-cards[data-visors="2"] .match .teams .side strong {font-size:16px!important;margin-top:4px!important;}
+    :is(#zok-team-fit-a#zok-team-fit-b,body) #home-cards[data-visors="2"] .match .teams .side strong.zok-followed-team-name {font-size:18px!important;font-weight:900!important;}
+    :is(#zok-team-fit-a#zok-team-fit-b,body) #home-cards[data-visors="1"] .match .teams .side strong {font-size:20px!important;}
+    :is(#zok-team-fit-a#zok-team-fit-b,body) #home-cards[data-visors="1"] .match .teams .side strong.zok-followed-team-name {font-size:22px!important;font-weight:900!important;}
+    :is(#zok-team-fit-a#zok-team-fit-b,body) #home-cards:is([data-visors="1"],[data-visors="2"]) .match .teams .side strong {width:var(--zok-name-wide,100%)!important;max-width:none!important;align-self:flex-start!important;}
+    :is(#zok-team-fit-a#zok-team-fit-b,body) #home-cards:is([data-visors="1"],[data-visors="2"]) .match .teams .side:last-child strong {align-self:flex-end!important;}
+    :is(#zok-team-fit-a#zok-team-fit-b,body) #home-cards:is([data-visors="1"],[data-visors="2"]) .match .teams .middle {align-self:start!important;margin-top:var(--zok-score-top,0px)!important;}
+    :is(#zok-team-fit-a#zok-team-fit-b,body) #home-cards[data-visors="4"] .match .teams[data-zok-name-grid] {grid-template-columns:minmax(0,var(--zok-name-left)) var(--zok-name-score) minmax(0,var(--zok-name-right))!important;}
+    :is(#zok-team-fit-a#zok-team-fit-b,body) :is(${compactSelector})[data-zok-compact-lines] {
+      display:block!important;white-space:pre!important;overflow:hidden!important;
+      max-height:2.16em!important;position:relative;text-overflow:clip!important;
+    }
+    :is(${compactSelector})[data-zok-compact-lines]::before {content:attr(data-zok-compact-lines);display:block;white-space:pre;}
+    :is(${compactSelector}) .zok-full-team-name {position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap!important;}
+    /* On very narrow lists, a long unbreakable club name may use the whole side.
+       Home keeps the crests inline to preserve the four-card pager height. */
+    :is(#results-list,#zok-resultats-7dies) .side.zok-compact-name-room {flex-direction:column!important;gap:2px!important;}
+    :is(#results-list,#zok-resultats-7dies) .side.zok-compact-name-room > strong {width:100%!important;flex:0 0 auto!important;text-align:center!important;}
+    :is(#results-list,#zok-resultats-7dies) .side.zok-compact-name-room > .crest {flex:0 0 auto!important;}
+    `;
   document.head.append(style);
   const context = document.createElement("canvas").getContext("2d");
   if (!context) return;
@@ -38,6 +75,102 @@
     else el.style.removeProperty("font-size");
     original.delete(el);
   }
+  function textMeasure(el) {
+    const css=getComputedStyle(el), px=parseFloat(css.fontSize);
+    context.font=`${css.fontStyle} ${css.fontWeight} ${px}px ${css.fontFamily}`;
+    return v=>context.measureText(css.textTransform==='uppercase'?v.toLocaleUpperCase():css.textTransform==='lowercase'?v.toLocaleLowerCase():v).width;
+  }
+  function homeNameLayout(el) {
+    const teams=el.closest('.teams'), home=el.closest('#home-cards');if(!teams||!home)return;
+    const sides=[...teams.querySelectorAll(':scope > .side')],names=sides.map(s=>s.querySelector(':scope > strong'));
+    if(names.length!==2||names.some(n=>!n))return;
+    const mode=home.dataset.visors, middle=teams.querySelector(':scope > .middle');
+    const gap=parseFloat(getComputedStyle(teams).columnGap)||0, w=teams.clientWidth;if(!w||!middle)return;
+    const widest=names.map(n=>{const m=textMeasure(n);return Math.max(0,...n.textContent.trim().split(/\s+/).map(m));});
+    if(mode==='1'||mode==='2'){
+      const max=w-6, base=max/2;
+      // Loan any available name-row space from the short side to the long one.
+      let left=base,right=base;
+      if(widest[0]+4>base&&widest[1]+4<base){left=Math.min(max-widest[1]-4,widest[0]+4);right=max-left;}
+      else if(widest[1]+4>base&&widest[0]+4<base){right=Math.min(max-widest[0]-4,widest[1]+4);left=max-right;}
+      [left,right].forEach((v,i)=>{const val=Math.floor(v)+'px';if(names[i].style.getPropertyValue('--zok-name-wide')!==val)names[i].style.setProperty('--zok-name-wide',val);});
+      const crestH=Math.min(...sides.map(n=>n.querySelector('.crest')?.getBoundingClientRect().height||0));
+      const top=Math.floor((crestH-middle.getBoundingClientRect().height)/2)+'px';
+      if(teams.style.getPropertyValue('--zok-score-top')!==top)teams.style.setProperty('--zok-score-top',top);
+      delete teams.dataset.zokNameGrid;
+    }else if(mode==='4'){
+      const currentMid=middle.getBoundingClientRect().width;
+      const score=middle.querySelector('.score'), state=middle.querySelector('.zok-duel-state');
+      const scoreWidth=score?textMeasure(score)(score.textContent.trim())+8:54;
+      const chipWidth=state?textMeasure(state)(state.textContent.trim())+14:0;
+      const mid=Math.min(currentMid,Math.max(54,Math.ceil(scoreWidth),Math.ceil(chipWidth)));
+      const available=w-mid-2*gap, base=available/2;
+      if(base<=0)return;
+      const need=widest.map((v,i)=>v+(sides[i].querySelector('.crest')?.getBoundingClientRect().width||0)+(parseFloat(getComputedStyle(sides[i]).columnGap)||0)+4);
+      let left=base,right=base;
+      if(need[0]>base && need[1]<base){left=Math.min(available-need[1],need[0]);right=available-left;}
+      else if(need[1]>base && need[0]<base){right=Math.min(available-need[0],need[1]);left=available-right;}
+      if(Math.abs(left-base)>1||currentMid-mid>1){
+        for(const [prop,val] of [['--zok-name-left',left],['--zok-name-right',right],['--zok-name-score',mid]]){
+          const px=Math.floor(val)+'px';if(teams.style.getPropertyValue(prop)!==px)teams.style.setProperty(prop,px);
+        }
+        teams.dataset.zokNameGrid='1';
+      }else delete teams.dataset.zokNameGrid;
+    }
+  }
+  function compactLabel(el) {
+    const parent=el.parentElement, label=(el.textContent||'').trim(), words=label.split(/\s+/).filter(Boolean);
+    if (!parent || !words.length) return;
+    homeNameLayout(el);
+    const measure=textMeasure(el);
+    const crest=parent.querySelector(':scope > .crest'), pc=getComputedStyle(parent);
+    const gap=parseFloat(pc.columnGap)||0, sideWidth=parent.clientWidth;
+    const normalWidth=sideWidth-(crest?.getBoundingClientRect().width||0)-gap-4;
+    const biggest=Math.max(...words.map(measure));
+    if (!el.closest('#home-cards') && !el.closest('.zok-next-teams')) {
+      parent.classList.toggle('zok-compact-name-room',biggest>normalWidth && biggest<=sideWidth-2);
+    }
+    const width=el.clientWidth-2;
+    if (width<3) return;
+    function pack(tokens){
+      const lines=[''];for(const word of tokens){const i=lines.length-1, candidate=lines[i]?lines[i]+' '+word:word;
+        if(measure(candidate)<=width){lines[i]=candidate;continue;}
+        if(lines.length===1&&lines[0]&&measure(word)<=width){lines.push(word);continue;}
+        return null;
+      }return lines.filter(Boolean);
+    }
+    // First keep the complete official name; then abbreviate only generic club
+    // prefixes. If necessary use the distinguishing suffix, not just sponsor
+    // or registration letters. No individual word is sliced.
+    let lines=pack(words);
+    if(!lines){
+      const abbreviated=label.replace(/^CLUB PAT[IÍ]\s+/i,'CP ').replace(/^CLUB HOQUEI\s+/i,'CH ').replace(/^HOQUEI CLUB\s+/i,'HC ');
+      if(abbreviated!==label)lines=pack(abbreviated.split(/\s+/));
+      for(let i=1;!lines&&i<words.length;i++){
+        const tail=words.slice(i);if(tail.length===1&&tail[0].length===1)break;
+        lines=pack(tail);
+      }
+      if(!lines){
+        const informative=[...words].filter(w=>w.length>2&&measure(w)<=width).sort((a,b)=>b.length-a.length);
+        lines=informative.length?pack([informative[0],'…']):['…'];
+      }
+    }
+    if(!el.querySelector(':scope > .zok-full-team-name')){
+      const full=document.createElement('span');full.className='zok-full-team-name';full.textContent=label;el.replaceChildren(full);
+    }
+    const display=lines.filter(Boolean).join('\n');
+    if(el.dataset.zokCompactLines!==display)el.dataset.zokCompactLines=display;
+    el.dataset.zokCompactMode=el.closest('#home-cards')?.dataset.visors||'list';
+    if(!el.hasAttribute('title'))el.title=label;
+    el.setAttribute('aria-label',label);
+  }
+  function clearCompact(el){
+    if(!el.hasAttribute('data-zok-compact-lines'))return;
+    const full=el.querySelector(':scope > .zok-full-team-name');
+    if(full)el.textContent=full.textContent;
+    delete el.dataset.zokCompactLines;delete el.dataset.zokCompactMode;
+    el.parentElement?.classList.remove('zok-compact-name-room');
+  }
   function flush() {
     frame = 0;
     const batch = [...pending];
@@ -48,7 +181,10 @@
     }
     const updates = [];
     for (const el of batch) {
-      if (!el.isConnected || !el.getClientRects().length) continue;
+      if (!el.isConnected) continue;
+      if(!el.matches(compactSelector))clearCompact(el);
+      if(!el.getClientRects().length)continue;
+      if(el.matches(compactSelector)){compactLabel(el);continue;}
       // For a table cell with a team button, measure the button rather than its parent too.
       if (el.firstElementChild && el.querySelector(selector)) continue;
       const css = getComputedStyle(el), parent = el.parentElement;
