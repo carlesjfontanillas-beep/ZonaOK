@@ -32,6 +32,7 @@
   if(tab==='partits')return root.ZonaOKRecentViewState?.read()||null;
   if(tab==='jugadors')return root.ZonaOKPlayersViewState?.read()||null;
   if(tab==='classificacions')return {scope:q('#standing-all')?.getAttribute('aria-pressed')==='true'?'all':'favorites',club:text(q('#standing-club-filter')?.value),category:text(q('#standing-category-filter')?.value)};
+  if(/^favteam\d+$/.test(tab)){const pane=root.ZonaOKFavoriteQuickRead?.();return ['standings','goals','player','forecast'].includes(pane)?{pane}:null;}
   if(tab==='home'||tab==='barca'||tab==='celoni'||/^favclub\d+$/.test(tab))return {week:text(root.ZonaOKCurrentWeek?.())};
   return null;
  }
@@ -82,6 +83,8 @@
      const scope=saved.filters.scope==='all'?'#standing-all':'#standing-favorites';
      q(scope)?.click();
      inputValue('#standing-club-filter',saved.filters.club);inputValue('#standing-category-filter',saved.filters.category);
+    }else if(/^favteam\d+$/.test(tab)&&['standings','goals','player','forecast'].includes(saved.filters?.pane)){
+     await until(()=>valid()&&root.ZonaOKFavoriteQuickRestore?.(saved.filters.pane),2500);
     }else if(saved.filters?.week&&/^20\d\d-\d\d-\d\d$/.test(saved.filters.week)){
      const current=root.ZonaOKCurrentWeek?.(),weeks=(Date.parse(saved.filters.week)-Date.parse(current))/(7*86400000);
      if(Number.isInteger(weeks)&&Math.abs(weeks)<=52&&weeks!==0&&root.ZonaOKWeekGesture?.enabled())root.ZonaOKWeekGesture.change(weeks);

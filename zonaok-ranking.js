@@ -1407,7 +1407,7 @@ body.zok-tournament-in-app .zok-ranking-dialog.zok-tournament-in-app-view[open]{
   back.addEventListener('click',()=>d.close());return back;
  }
  function showRankingView(d,head,host,source){
-  if(host){host.replaceChildren(d);head.hidden=true;head.style.display='none';return;}
+  if(host){host.replaceChildren(d);if(host.dataset.zokFavoriteInline){d.close=()=>host.zokClose?.();}else{head.hidden=true;head.style.display='none';}return;}
   document.body.append(d);
   window.ZonaOKRankingDialog=d;
   d.addEventListener('close',()=>{d.remove();if(window.ZonaOKRankingDialog===d)window.ZonaOKRankingDialog=null;});

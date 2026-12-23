@@ -575,7 +575,7 @@ body.zok-ui-home main.app > .keyline > #data-label{display:none}
 <script src="zonaok-acta-links.js?v=20261125-acta1"></script>
 <script src="zonaok-nav-shared.js?v=20261214-agenda-setmanes1"></script>
 <script src="zonaok-standing-scope.js?v=20261126-favorits2"></script>
-<script src="zonaok-ranking.js?v=20261223-ranking-llegible1"></script>
+<script src="zonaok-ranking.js?v=20261223-favorit-inline1"></script>
 <style>
 .zok-standing-pref-badge{box-sizing:border-box;display:inline-grid;place-items:center;min-width:16px;min-height:16px;line-height:1;border:1px solid currentColor;border-radius:5px;font-weight:800;font-variant-numeric:tabular-nums}
 .zok-standing-pref-first{background:#40341e;color:#ffe084}
@@ -1646,6 +1646,20 @@ html body.zok-ui-detail:is([data-zok-ui-tab^="favteam"],[data-zok-ui-tab="grupal
 html body.zok-ui-detail main.app #results-section.zok-favorite-season:not(.hide){gap:7px!important}
 html body.zok-ui-detail main.app #results-section.zok-favorite-season #results-list{row-gap:7px!important}
 html body.zok-ui-detail main.app #results-section.zok-favorite-season #results-list>.zok-team-quick-actions{margin:0!important}
+/* Accions ràpides a la mateixa temporada: només canvia el contingut inferior. */
+#results-list.zok-favorite-quick-active>:not(.zok-team-quick-actions,.zok-favorite-inline-host){display:none!important}
+#results-list.zok-favorite-quick-active{display:flex!important;flex-direction:column;gap:7px!important;min-width:0}
+#results-list.zok-favorite-quick-active>.zok-team-quick-actions{gap:7px!important;flex:none;margin:0!important}
+.zok-team-quick-actions button[aria-pressed="true"]{border-color:#fbc252!important;box-shadow:inset 0 0 0 1px #fbc252;background:#244660!important}
+.zok-favorite-inline-host{box-sizing:border-box;min-width:0;width:100%;height:calc(100dvh - 265px);min-height:180px;overflow:hidden;display:flex;flex-direction:column;gap:7px;margin:0!important}
+.zok-favorite-inline-host>section:is(.zok-scorers-dialog,.zok-fav-standing-popup,.zok-ranking-embedded){position:relative!important;inset:auto!important;margin:0!important;box-sizing:border-box;width:100%!important;max-width:100%!important;height:100%!important;max-height:100%!important;min-height:0;min-width:0;display:flex!important;flex-direction:column;overflow:hidden;border:1px solid #45627a;border-radius:10px;background:#102e47;box-shadow:none}
+.zok-favorite-inline-host>section>.zok-fav-standing-content{padding:7px;min-height:0;overflow:auto}
+.zok-favorite-inline-host>section>iframe{width:100%;min-height:0;flex:1}
+.zok-favorite-inline-host>section.zok-ranking-embedded>.zok-ranking-scroll{min-height:0;flex:1;overflow:auto!important;margin:0 7px 7px}
+.zok-favorite-inline-host>section.zok-ranking-embedded>.zok-ranking-head{display:flex!important;flex:none}
+.zok-favorite-inline-host>section.zok-ranking-embedded>.zok-pref-tabs{margin:7px}
+.zok-favorite-inline-host>section.zok-ranking-embedded>.zok-ranking-meta{margin:7px}
+
 /* Nom a tota l'amplada i enllaços federatius alineats amb la categoria. */
 html body main.app #results-section.zok-favorite-heading > .section-head > div:first-child > #results-title,
 html body main.app #results-section.zok-favorite-heading > .section-head > #results-title{display:contents!important}
@@ -3140,7 +3154,40 @@ window.ZonaOKStateTeamName=(function makeResolver(table,preferred,fixtures){
     const url=kind==='standings'?'https://www.hoqueipatins.fecapa.cat/?liga='+encodeURIComponent(league)+'&vista=clasificaciones':source.stats;
     x.head.textContent=displayTitle.toLocaleUpperCase('ca')+' · FECAPA';x.sub.textContent=displayTitle+' · '+name;x.link.href=url;x.hint.textContent=source.pending||'Si FECAPA no mostra la taula, pots obrir-la directament.';x.frame.hidden=!!source.pending;x.frame.style.display=source.pending?'none':'';if(source.pending)x.frame.removeAttribute('src');else x.frame.src=url;x.d.showModal();
   }
-  function openFavoriteRanking(league,fav){return window.ZonaOKOpenTeamRanking(league,fav);}
+  let favoriteQuick=null;
+  function clearFavoriteQuick(refresh=false){
+    const active=favoriteQuick;if(!active)return;favoriteQuick=null;
+    active.ob?.disconnect();active.routeOb?.disconnect();window.removeEventListener('resize',active.resize);window.visualViewport?.removeEventListener('resize',active.resize);
+    // Fire the same lifecycle event the dialog renderer uses for observers.
+    active.host.querySelector(':scope > section')?.dispatchEvent(new Event('close'));
+    active.host.remove();active.box.classList.remove('zok-favorite-quick-active');
+    active.actions.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));
+    if(refresh&&active.pending&&active.box.isConnected)window.ZonaOKRefreshFavoriteInlineMatches?.(active.key);
+    if(refresh&&active.button.isConnected)active.button.focus({preventScroll:true});
+    if(refresh)window.ZonaOKViewResume?.save();
+  }
+  window.ZonaOKFavoriteQuickClear=clearFavoriteQuick;
+  window.ZonaOKFavoriteQuickRead=()=>favoriteQuick?.host.dataset.zokFavoriteInline||null;
+  window.ZonaOKFavoriteQuickRestore=pane=>{const b=document.querySelector('.zok-team-quick-actions button[data-zok-quick-kind="'+pane+'"]');if(!b)return false;if(b.getAttribute('aria-pressed')!=='true')b.click();return true};
+  window.ZonaOKFavoriteQuickKeep=key=>{if(!favoriteQuick)return false;if(favoriteQuick.key===key&&favoriteQuick.host.isConnected){favoriteQuick.pending=true;return true}clearFavoriteQuick();return false};
+  function showFavoriteQuick(key,box,actions,button,kind,run){
+    if(favoriteQuick?.button===button){clearFavoriteQuick(true);return}
+    const pending=!!favoriteQuick?.pending;clearFavoriteQuick();
+    const host=el('section','zok-favorite-inline-host');host.dataset.zokFavoriteInline=kind;
+    host.setAttribute('aria-label',button.textContent.trim());box.append(host);box.classList.add('zok-favorite-quick-active');
+    actions.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    const active={key,box,actions,button,host,pending};
+    favoriteQuick=active;
+    host.zokClose=()=>{if(favoriteQuick===active)clearFavoriteQuick(true)};
+    const resize=()=>{if(favoriteQuick!==active||!host.isConnected)return;const nav=document.querySelector('.zok-bottom-nav'),rect=nav?.getBoundingClientRect(),bottom=Math.min(window.visualViewport?.height||innerHeight,rect?.top>0?rect.top:innerHeight);const top=host.getBoundingClientRect().top;const height=Math.max(180,Math.floor(bottom-top-7));if(host.style.height!==height+'px')host.style.height=height+'px'};
+    active.resize=resize;
+    if(typeof ResizeObserver==='function'){active.ob=new ResizeObserver(resize);active.ob.observe(actions);const nav=document.querySelector('.zok-bottom-nav');if(nav)active.ob.observe(nav);const title=document.querySelector('#results-section .section-head');if(title)active.ob.observe(title)}
+    if(typeof MutationObserver==='function'){active.routeOb=new MutationObserver(()=>{const route=document.body.dataset.zokUiTab;if(!host.isConnected||(route&&route!==key)||box.closest('#results-section')?.classList.contains('hide'))clearFavoriteQuick()});active.routeOb.observe(document.body,{attributes:true,attributeFilter:['data-zok-ui-tab']});active.routeOb.observe(box,{childList:true});const section=box.closest('#results-section');if(section)active.routeOb.observe(section,{attributes:true,attributeFilter:['class']})}
+    window.addEventListener('resize',resize);window.visualViewport?.addEventListener('resize',resize);
+    // The title and quick actions keep their normal place; only the content below scrolls.
+    resize();requestAnimationFrame(resize);run(host);window.ZonaOKViewResume?.save();
+  }
+  function openFavoriteRanking(league,fav,host){return window.ZonaOKOpenTeamRanking(league,fav,undefined,0,host);}
   function appendFavoriteTeamActions(key,box){
     const state=(()=>{try{return JSON.parse(localStorage.getItem('ZONAOK_FAVORITS_V1')||'{}')}catch(_){return {}}})();
     const index=Number(key.replace('favteam',''))-1,id=String(state.teams?.[index]||''),parts=id.split('|');
@@ -3151,11 +3198,11 @@ window.ZonaOKStateTeamName=(function makeResolver(table,preferred,fixtures){
     if(!document.getElementById('zok-team-quick-style')){const style=document.createElement('style');style.id='zok-team-quick-style';style.textContent='.zok-team-quick-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0 0 10px}.zok-team-quick-actions button{display:flex;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:42px;padding:8px 5px;border:1px solid #315875;border-radius:12px;background:#173a57;color:#f2f8ff;font:inherit;font-size:clamp(10px,2.8vw,12px);overflow-wrap:anywhere;font-weight:800;line-height:1.15}.zok-team-quick-actions button{flex-direction:column;gap:4px;min-height:62px;padding:7px 2px}.zok-team-quick-icon{display:block;width:24px;height:24px;flex:none}.zok-team-quick-icon svg{display:block;width:100%;height:100%}.zok-team-quick-label{text-align:center;font-size:clamp(9px,2.6vw,12px);line-height:1.15;overflow-wrap:normal}.zok-team-quick-actions button:focus-visible{outline:2px solid #ffb66f;outline-offset:2px}';document.head.append(style)}
     const actions=el('div','zok-team-quick-actions');
     const quickIcons={standings:'<g fill="#fbc252" stroke="none" font-size="7" font-weight="800" font-family="system-ui"><text x="2" y="7">1</text><text x="2" y="15">2</text><text x="2" y="23">3</text></g><path d="M10 5h12M10 13h12M10 21h12" stroke="#b6d2e5"/>',goals:'<circle cx="12" cy="12" r="9" stroke="#fbc252"/><circle cx="12" cy="12" r="5" stroke="#b6d2e5"/><circle cx="12" cy="12" r="1.5" fill="#fbc252" stroke="none"/>',player:'<circle cx="12" cy="6" r="4" stroke="#fbc252"/><path d="M4 22v-3a8 8 0 0 1 16 0v3" stroke="#b6d2e5"/>',forecast:'<path d="M3 3v18h19" stroke="#b6d2e5"/><path d="M7 16l5-6 4 3 6-9m-5 0h5v5" stroke="#fbc252"/>'};
-    const add=(label,icon,run)=>{const b=el('button',''),graphic=el('span','zok-team-quick-icon');graphic.setAttribute('aria-hidden','true');graphic.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+quickIcons[icon]+'</svg>';b.append(graphic,el('span','zok-team-quick-label',label));b.type='button';b.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();run()});actions.append(b)};
-    add('Classificació','standings',()=>window.ZonaOKOpenFavoriteStanding?.(fav,league));
-    add('Golejadors','goals',()=>window.ZonaOKOpenScorers?.(fav.category,playerId,fav.name,fav.id));
-    add(playerName.split(/\s+/)[0],'player',()=>window.ZonaOKOpenFavoritePlayer?.(playerId,playerName));
-    add('Pronòstic','forecast',()=>openFavoriteRanking(league,fav));
+    const add=(label,icon,run)=>{const b=el('button',''),graphic=el('span','zok-team-quick-icon');graphic.setAttribute('aria-hidden','true');graphic.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+quickIcons[icon]+'</svg>';b.append(graphic,el('span','zok-team-quick-label',label));b.type='button';b.dataset.zokQuickKind=icon;b.setAttribute('aria-pressed','false');b.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();showFavoriteQuick(key,box,actions,b,icon,run)});actions.append(b)};
+    add('Classificació','standings',host=>window.ZonaOKOpenFavoriteStanding?.(fav,league,host));
+    add('Golejadors','goals',host=>window.ZonaOKOpenScorers?.(fav.category,playerId,fav.name,fav.id,host));
+    add(playerName.split(/\s+/)[0],'player',host=>window.ZonaOKOpenFavoritePlayer?.(playerId,playerName,host));
+    add('Pronòstic','forecast',host=>openFavoriteRanking(league,fav,host));
     box.append(actions);
     window.ZonaOKWarmScorers?.();
   }
@@ -3177,7 +3224,7 @@ window.ZonaOKStateTeamName=(function makeResolver(table,preferred,fixtures){
     const warm=()=>{scorerWarmScheduled=false;window.ZonaOKGetScorersMaster().catch(()=>{});};
     if(window.requestIdleCallback)window.requestIdleCallback(warm,{timeout:1500});else setTimeout(warm,500);
   };
-  window.ZonaOKOpenQuickActionPanel=(view,back)=>{
+  window.ZonaOKOpenQuickActionPanel=(view,back,host=null)=>{
     view.classList.add('zok-app-quick-panel');
     back.type='button';back.title='Torna enrere';back.setAttribute('aria-label',back.title);
     back.classList.add('zok-app-quick-back');
@@ -3194,30 +3241,31 @@ window.ZonaOKStateTeamName=(function makeResolver(table,preferred,fixtures){
         .zok-app-quick-panel .zok-special-footer{flex:none}`;
       document.head.append(style);
     }
+    if(host){view.close=()=>host.zokClose?.();host.replaceChildren(view);return;}
     if(!window.ZonaOKAppDialogs?.open(view))view.showModal();
   };
-  window.ZonaOKOpenFavoritePlayer=(playerId,playerName='Jugador')=>{
+  window.ZonaOKOpenFavoritePlayer=(playerId,playerName='Jugador',host=null)=>{
     const previous=document.querySelector('dialog.zok-player-popup');if(previous?.open)previous.close();
-    const d=el('dialog','zok-scorers-dialog zok-player-popup'),head=el('header','zok-scorers-head'),title=el('strong','','👤 FITXA DEL JUGADOR'),close=el('button','','×');
+    const d=el(host?'section':'dialog','zok-scorers-dialog zok-player-popup'),head=el('header','zok-scorers-head'),title=el('strong','','👤 FITXA DEL JUGADOR'),close=el('button','','×');
     d.setAttribute('aria-label','Fitxa de '+playerName);close.type='button';close.setAttribute('aria-label','Tancar fitxa');close.onclick=()=>d.close();
     head.append(title,close);d.append(head);
     if(playerId){
       const frame=el('iframe');frame.title='Fitxa de '+playerName;
       const url=new URL('jugadors.html',document.baseURI);url.searchParams.set('v','20261220-jugador-proxims1');url.searchParams.set('playerId',playerId);url.searchParams.set('playerFrame','1');frame.src=url.href;d.append(frame);
     }else{const note=el('p','helper','Selecciona un jugador per a aquest equip a Favorits.');note.style.padding='12px';d.append(note);}
-    document.body.append(d);
+    if(!host)document.body.append(d);
     if(!document.getElementById('zok-scorers-style')){const style=el('style');style.id='zok-scorers-style';style.textContent='.zok-scorers-dialog{box-sizing:border-box;width:min(96vw,640px);max-width:96vw;height:min(calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px),780px);max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px);padding:0;margin:auto;overflow:hidden;border:1px solid #52738a;border-radius:16px;background:#102e47;color:#edf5fc}.zok-scorers-dialog[open]{display:flex;flex-direction:column}.zok-scorers-dialog::backdrop{background:#031321bc}.zok-scorers-head{display:flex;align-items:center;justify-content:space-between;padding:6px 10px;border-bottom:1px solid #35516b;color:#fbc252;flex:none}.zok-scorers-head button{width:36px;height:36px;border:1px solid #52738a;border-radius:10px;background:#214762;color:#fff;font-size:23px;padding:0}.zok-scorers-dialog iframe{display:block;width:100%;min-height:0;flex:1;border:0;background:#102e47}';document.head.append(style);}
-    d.addEventListener('close',()=>d.remove(),{once:true});window.ZonaOKOpenQuickActionPanel(d,close);
+    d.addEventListener('close',()=>d.remove(),{once:true});window.ZonaOKOpenQuickActionPanel(d,close,host);
   };
-  window.ZonaOKOpenScorers=(category,playerId='',playerName='',teamId='')=>{
+  window.ZonaOKOpenScorers=(category,playerId='',playerName='',teamId='',host=null)=>{
     if(!category)return;
     const previous=document.querySelector('dialog.zok-scorers-dialog');if(previous?.open)previous.close();
-    const d=el('dialog','zok-scorers-dialog'),head=el('header','zok-scorers-head'),title=el('strong','','⚽ GOLEJADORS'),close=el('button','','×'),frame=el('iframe');
+    const d=el(host?'section':'dialog','zok-scorers-dialog'),head=el('header','zok-scorers-head'),title=el('strong','','⚽ GOLEJADORS'),close=el('button','','×'),frame=el('iframe');
     d.setAttribute('aria-label','Golejadors de '+category);close.type='button';close.setAttribute('aria-label','Tancar golejadors');close.onclick=()=>d.close();
     head.append(title,close);frame.title='Golejadors de '+category;const url=new URL('jugadors.html',document.baseURI);url.searchParams.set('v','20261223-golejadors-fitxa1');url.searchParams.set('golejadors',category);url.searchParams.set('fastScorers','1');if(playerId)url.searchParams.set('selectedPlayer',playerId);if(playerName)url.searchParams.set('selectedName',playerName);if(teamId)url.searchParams.set('favoriteTeam',teamId);frame.src=url.href;
-    d.append(head,frame);document.body.append(d);
+    d.append(head,frame);if(!host)document.body.append(d);
     if(!document.getElementById('zok-scorers-style')){const style=el('style');style.id='zok-scorers-style';style.textContent='.zok-scorers-dialog{box-sizing:border-box;width:min(96vw,640px);max-width:96vw;height:min(calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px),780px);max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px);padding:0;margin:auto;overflow:hidden;border:1px solid #52738a;border-radius:16px;background:#102e47;color:#edf5fc}.zok-scorers-dialog[open]{display:flex;flex-direction:column}.zok-scorers-dialog::backdrop{background:#031321bc}.zok-scorers-head{display:flex;align-items:center;justify-content:space-between;padding:6px 10px;border-bottom:1px solid #35516b;color:#fbc252;flex:none}.zok-scorers-head button{width:36px;height:36px;border:1px solid #52738a;border-radius:10px;background:#214762;color:#fff;font-size:23px;padding:0}.zok-scorers-dialog iframe{display:block;width:100%;min-height:0;flex:1;border:0;background:#102e47}';document.head.append(style);}
-    d.addEventListener('close',()=>d.remove(),{once:true});window.ZonaOKOpenQuickActionPanel(d,close);
+    d.addEventListener('close',()=>d.remove(),{once:true});window.ZonaOKOpenQuickActionPanel(d,close,host);
   };
 
   function teamSide(name,row,sideKey){
@@ -4870,7 +4918,8 @@ function setFavoriteTitle(name,suffix='',highlight=true,viewKey=section){
   if(suffix)title.append(mk('span','zok-title-subtitle',suffix));
 }
 window.ZonaOKSetFavoriteTitle=setFavoriteTitle;
-function renderSection(key){const section=SECTIONS[key]||({name:/^favclub\d+$/.test(key)?((zonaokFavoriteClub(Number(key.replace('favclub',''))-1)||'Club favorit')+' · Setmana'):/^favteam\d+$/.test(key)?(()=>{const f=zonaokFavoriteTeam(Number(key.replace('favteam',''))-1);return f?(f.name||f.team)+' · '+f.category:'Equip favorit'})():key,msg:'Partits del favorit',source:BASE,ids:[]});if(!section)return;const standingsFilters=$$('#standings-filters');if(standingsFilters)standingsFilters.hidden=key!=='classificacions';const classStatus=$$('#zonaok-classificacions-status');if(classStatus)classStatus.hidden=key!=='classificacions';weekText(key);const seasonToggle=$$('#season-toggle');if(seasonToggle){seasonToggle.hidden=['classificacions','barca','celoni','grupalevi','grupinfantil'].includes(key)||/^favclub\d+$/.test(key)||/^favteam\d+$/.test(key);seasonToggle.textContent=showSeason?'Veure setmana':'Tota la temporada';}$$('#results-title').textContent=section.name;$$('#results-eyebrow').textContent='CONSULTA · '+(window.ZonaOKFederacions?.mode==='ws'?'WS':window.ZonaOKFederacions?.mode==='esp'?'HE':window.ZonaOKFederacions?.mode==='cat'?'HC':'HC · HE · WS');$$('#results-note').textContent=section.msg;const box=$$('#results-list');if(key!=='classificacions'){box.classList.remove('zok-standing-paged');document.body.classList.remove('zok-standing-paging-active');zokStandingPagerHeight=0;}window.ZonaOKFriendlies?.clearClub(box);box.replaceChildren();const {start,end}=chosenWeek();if(key==='classificacions'){renderClassificationSection(box);return;}
+window.ZonaOKRefreshFavoriteInlineMatches=key=>{if(section===key)renderSection(key)};
+function renderSection(key){if(window.ZonaOKFavoriteQuickKeep?.(key))return;const section=SECTIONS[key]||({name:/^favclub\d+$/.test(key)?((zonaokFavoriteClub(Number(key.replace('favclub',''))-1)||'Club favorit')+' · Setmana'):/^favteam\d+$/.test(key)?(()=>{const f=zonaokFavoriteTeam(Number(key.replace('favteam',''))-1);return f?(f.name||f.team)+' · '+f.category:'Equip favorit'})():key,msg:'Partits del favorit',source:BASE,ids:[]});if(!section)return;const standingsFilters=$$('#standings-filters');if(standingsFilters)standingsFilters.hidden=key!=='classificacions';const classStatus=$$('#zonaok-classificacions-status');if(classStatus)classStatus.hidden=key!=='classificacions';weekText(key);const seasonToggle=$$('#season-toggle');if(seasonToggle){seasonToggle.hidden=['classificacions','barca','celoni','grupalevi','grupinfantil'].includes(key)||/^favclub\d+$/.test(key)||/^favteam\d+$/.test(key);seasonToggle.textContent=showSeason?'Veure setmana':'Tota la temporada';}$$('#results-title').textContent=section.name;$$('#results-eyebrow').textContent='CONSULTA · '+(window.ZonaOKFederacions?.mode==='ws'?'WS':window.ZonaOKFederacions?.mode==='esp'?'HE':window.ZonaOKFederacions?.mode==='cat'?'HC':'HC · HE · WS');$$('#results-note').textContent=section.msg;const box=$$('#results-list');if(key!=='classificacions'){box.classList.remove('zok-standing-paged');document.body.classList.remove('zok-standing-paging-active');zokStandingPagerHeight=0;}window.ZonaOKFriendlies?.clearClub(box);box.replaceChildren();const {start,end}=chosenWeek();if(key==='classificacions'){renderClassificationSection(box);return;}
 if(holdAgendaView(key,box))return;
 if(/^favteam\d+$/.test(key)){
  const i=Number(key.replace('favteam',''))-1,fav=zonaokFavoriteTeam(i);
@@ -5064,12 +5113,12 @@ window.ZonaOKRenderStandingStats=function(content,g,id,isHE,displayName=(name)=>
       }).catch(()=>{scorerBody.textContent='Dades no disponibles'});
     }else scorerBody.textContent=teamRow?'Dades de golejadors de l’equip no disponibles':'Dades de golejadors del grup no disponibles';
 };
-window.ZonaOKOpenFavoriteStanding=async(fav,league='')=>{
+window.ZonaOKOpenFavoriteStanding=async(fav,league='',host=null)=>{
   if(!fav?.category)return;
   const previous=document.querySelector('dialog.zok-fav-standing-popup');if(previous?.open)previous.close();
-  const d=mk('dialog','zok-fav-standing-popup'),header=mk('header'),title=mk('strong','','🏆 CLASSIFICACIÓ'),close=mk('button','','×'),content=mk('div','zok-fav-standing-content');
+  const d=mk(host?'section':'dialog','zok-fav-standing-popup'),header=mk('header'),title=mk('strong','','🏆 CLASSIFICACIÓ'),close=mk('button','','×'),content=mk('div','zok-fav-standing-content');
   d.setAttribute('aria-label','Classificació de '+fav.category);close.type='button';close.setAttribute('aria-label','Tancar classificació');close.onclick=()=>d.close();
-  header.append(title,close);d.append(header,content);content.append(mk('p','helper','Carregant classificació…'));document.body.append(d);
+  header.append(title,close);d.append(header,content);content.append(mk('p','helper','Carregant classificació…'));if(!host)document.body.append(d);
   if(!document.getElementById('zok-fav-standing-popup-style')){
     const style=mk('style');style.id='zok-fav-standing-popup-style';style.textContent=`
     .zok-fav-standing-popup{box-sizing:border-box;width:min(96vw,640px);max-width:96vw;height:min(calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px),780px);max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px);padding:0;margin:auto;overflow:hidden;border:1px solid #52738a;border-radius:16px;background:#102e47;color:#edf5fc}
@@ -5114,7 +5163,7 @@ window.ZonaOKOpenFavoriteStanding=async(fav,league='')=>{
     .zok-fav-standing-content .zok-fav-standing-stats{gap:7px;margin-top:7px;font-size:15px}
     `;document.head.append(style);
   }
-  d.addEventListener('close',()=>d.remove(),{once:true});window.ZonaOKOpenQuickActionPanel(d,close);
+  d.addEventListener('close',()=>d.remove(),{once:true});window.ZonaOKOpenQuickActionPanel(d,close,host);
   const fed=window.ZonaOKFederacions,isHE=String(league).startsWith('HE:')||!!fed?.isState(fav.category),lid=v=>String(v||'').replace(/^HE:/,'').split(':')[0];
   const findGroup=()=>{
     const source=fed?.standings(store.classifications||{},isHE?'esp':'cat')||store.classifications||{};
@@ -5126,7 +5175,7 @@ window.ZonaOKOpenFavoriteStanding=async(fav,league='')=>{
   try{
     let found=findGroup();
     if(!found||!found[1].standings?.length){await (isHE?fed?.load('classificacions'):window.ZonaOKReloadClassificacions?.());found=findGroup();}
-    if(!d.open)return;
+    if(host?!d.isConnected:!d.open)return;
     content.replaceChildren();
     if(!found||!found[1].standings?.length){content.append(mk('p','helper','No hi ha una classificació importada identificada per a aquest equip i grup.'));return;}
     const [id,g]=found,rows=g.standings,entry={...g,id,name:g.name,rows};
@@ -5189,7 +5238,7 @@ window.ZonaOKOpenFavoriteStanding=async(fav,league='')=>{
     if(typeof ResizeObserver==='function'){const ob=new ResizeObserver(()=>{if(!wrap.isConnected)ob.disconnect();else resize()});ob.observe(wrap);ob.observe(content);d.addEventListener('close',()=>ob.disconnect(),{once:true});}
 
     window.ZonaOKRenderStandingStats(content,g,id,isHE,name=>zonaokStandingDisplayName(id,name));
-  }catch(error){if(d.open)content.replaceChildren(mk('p','helper','No s’ha pogut carregar la classificació. Torna-ho a provar.'));}
+  }catch(error){if(host?d.isConnected:d.open)content.replaceChildren(mk('p','helper','No s’ha pogut carregar la classificació. Torna-ho a provar.'));}
 };
 let quickStandingDialog=null;
 window.ZonaOKShowStanding= function(id){
@@ -5220,7 +5269,7 @@ window.ZonaOKShowStanding= function(id){
   }
   window.ZonaOKOpenQuickActionPanel(quickStandingDialog,quickStandingDialog.querySelector('header button'));
 };
-function selectSection(key){zonaokConfigureFavoriteNav();if(key==='classificacions')setStandingScope(window.ZonaOKFederacions?.mode==='esp'?'all':'favorites',true);showSeason=isSeasonMenu(key);if(key==='home'){section='home';$$('#results-section').classList.add('hide');$$('#home-cards').scrollIntoView({behavior:'smooth',block:'start'});}else{section=key;$$('#results-section').classList.remove('hide');renderSection(key);$$('#results-section').scrollIntoView({behavior:'smooth',block:'start'});}document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.tab===key));}
+function selectSection(key){window.ZonaOKFavoriteQuickClear?.();zonaokConfigureFavoriteNav();if(key==='classificacions')setStandingScope(window.ZonaOKFederacions?.mode==='esp'?'all':'favorites',true);showSeason=isSeasonMenu(key);if(key==='home'){section='home';$$('#results-section').classList.add('hide');$$('#home-cards').scrollIntoView({behavior:'smooth',block:'start'});}else{section=key;$$('#results-section').classList.remove('hide');renderSection(key);$$('#results-section').scrollIntoView({behavior:'smooth',block:'start'});}document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.tab===key));}
 window.ZonaOKSelectSection=selectSection;
 /* Drecera d'equip favorit: obrir les classificacions internes amb el grup filtrat. */
 window.ZonaOKOpenFilteredStandings=(category,league='')=>{
@@ -5830,7 +5879,7 @@ window.ZonaOKRefreshMatches=window.ZonaOKRefreshSources=async function(){
 <script defer src="zonaok-team-name-fit.js?v=20261223-lectura12"></script>
 <script defer src="zonaok-page-filters.js?v=20261223-standing-pager1"></script>
 <script defer src="zonaok-filter-keyboard.js?v=20261223-focus1"></script>
-<script defer src="zonaok-view-resume.js?v=20261223-represa2"></script>
+<script defer src="zonaok-view-resume.js?v=20261223-favorit-inline1"></script>
 </body>
 </html>
 
