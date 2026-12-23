@@ -1631,6 +1631,19 @@ html body main.app #results-section.zok-favorite-heading #results-title{
  min-width:0;margin:0!important;overflow-wrap:anywhere;
 }
 html body.zok-ui-detail main.app #results-section.zok-favorite-heading:not(.hide)>:is(.section-head,#zok-week-hero){margin:0!important}
+/* Una temporada completa no depèn de la setmana. Els clubs i Inici conserven el selector. */
+html body.zok-ui-detail main.app #results-section.zok-favorite-season:not(.hide)>#zok-week-hero{display:none!important}
+html body.zok-ui-detail main.app #results-section.zok-favorite-season:not(.hide){gap:7px!important}
+html body.zok-ui-detail main.app #results-section.zok-favorite-season #results-list{row-gap:7px!important}
+html body.zok-ui-detail main.app #results-section.zok-favorite-season #results-list>.zok-team-quick-actions{margin:0!important}
+/* Nom a tota l'amplada i enllaços federatius alineats amb la categoria. */
+html body main.app #results-section.zok-favorite-heading > .section-head > div:first-child > #results-title,
+html body main.app #results-section.zok-favorite-heading > .section-head > #results-title{display:contents!important}
+html body main.app #results-section.zok-favorite-heading #results-title>.zok-favorite-title-row{grid-column:1/-1;grid-row:2}
+html body main.app #results-section.zok-favorite-heading #results-title>.zok-title-subtitle{display:flex!important;align-items:center;min-height:30px;grid-column:1;grid-row:3;margin:0!important;min-width:0}
+html body main.app #results-section.zok-favorite-heading > .section-head > #results-week:not([hidden]){grid-column:2;grid-row:3!important;align-self:center}
+
+
 html body main.app #results-section.zok-favorite-heading > .section-head > :is(#close-results,.zok-filter-toggle){display:none!important}
 html body main.app #results-section.zok-favorite-heading > .section-head > #results-week:not([hidden]){
  display:flex!important;flex-direction:column;align-items:flex-end!important;
@@ -3632,6 +3645,7 @@ function weekText(){
     const panel=$$('#results-section'),heading=panel.querySelector(':scope > .section-head');
     const favoriteHeading=section!=='home'&&(isWeekMenu(section)||isSeasonMenu(section));
     panel.classList.toggle('zok-favorite-heading',favoriteHeading);
+    panel.classList.toggle('zok-favorite-season',isSeasonMenu(section));
     // Keep the existing links and count (including live updates) in a single
     // right-hand column beside the club title; restore their original location
     // for the other query pages.
