@@ -117,7 +117,9 @@ function bracketForAudience(row,now,match){
  return {status:'possible',reasons:[...new Set(hits.map(x=>x.reason))],sides:sides.filter(key=>(t.candidates?.[key]||[]).some(x=>match(x.team,key)))};
 }
 const withoutOpponent=(r,t,key)=>({...r,home:key==='home'?t:{name:'',category:'',scope:''},away:key==='away'?t:{name:'',category:'',scope:''}});
-function bracketCard(r,info){return info?{...r,bracketDisplay:info}:r;}
+function bracketCard(r,info,selected){
+ return info?{...r,bracketDisplay:info,...(selected?{colorCandidateTeams:['home','away'].flatMap(side=>(r.tournament?.candidates?.[side]||[]).filter(x=>programTeamMatches(r,x.team,selected)).map(x=>x.team.tournamentName||x.team.name))}:{})}:r;
+}
 const tournamentAudienceKey=r=>r.tournament?.id+'|'+r.tournament?.categoryId;
 function personalTournamentSide(r,match){
  return ['home','away'].some(side=>(!r.tournament?.bracket||r.tournament[side+'Resolved'])&&match(r[side],side));
@@ -136,17 +138,17 @@ function personalTournamentRows(rows,now,selected,clubMatch){
   if(!programCategoryAllowed(r,selected))return [];
   const matches=match(r),info=bracketForAudience(r,now,matches);
   // An explicit choice of the whole tournament/category means all fixtures.
-  if(isProgramFavorite(r,selected))return [bracketCard(r,info)];
+  if(isProgramFavorite(r,selected))return [bracketCard(r,info,selected)];
   // Selecting individual entrants narrows every fixture of that category,
   // even when a wider club preference is also saved.
-  if(programTeamSelections(r,selected).length)return info||personalTournamentSide(r,matches)?[bracketCard(r,info)]:[];
+  if(programTeamSelections(r,selected).length)return info||personalTournamentSide(r,matches)?[bracketCard(r,info,selected)]:[];
   if(r.tournament.bracket&&participants.has(tournamentAudienceKey(r))){
    // In a personal list the program favorite must not reintroduce a match
    // which none of the followed entrants can reach.
    if(!info&&!personalTournamentSide(r,matches))return [];
-   return [bracketCard(r,info)];
+   return [bracketCard(r,info,selected)];
   }
-  return info||tournamentFollowed(r,selected,clubMatch)?[bracketCard(r,info)]:[];
+  return info||tournamentFollowed(r,selected,clubMatch)?[bracketCard(r,info,selected)]:[];
  });
 }
 const bracketLabel=r=>r.bracketDisplay?.status==='opponent'?'Rival pendent':r.bracketDisplay?.status==='possible'?'Possible · pendent de resultats':'Equips pendents';
@@ -421,6 +423,43 @@ async function confirmTournamentPublicScore(fetcher,expected,url=friendlyWriteUr
 
 const entryColor=(row)=>row.cardColor&&row.cardColor!=='default'?row.cardColor:row.kind==='training'?'default':isOK3X3(row)?OK3X3_COLOR:row.tournament?TOURNAMENT_COLOR:FRIENDLY_DEFAULT_COLOR;
 const ENTRY_COLOR_HEX=/^#[0-9a-f]{6}$/i;
+// Personal card colours are presentation only: never send them to the tournament registry.
+const TOURNAMENT_COLORS_KEY='ZONAOK_TORNEIG_COLORS_V1';
+const tournamentColorKey=(id,categoryId='',fixtureId='',team='')=>JSON.stringify([id,categoryId,fixtureId,team?teamAlias(team):'']);
+function readTournamentColors(storage){
+ try{const x=JSON.parse(storage.getItem(TOURNAMENT_COLORS_KEY)||'{}');
+  return x&&typeof x==='object'&&!Array.isArray(x)?Object.fromEntries(Object.entries(x).filter(([k,v])=>ENTRY_COLOR_HEX.test(v))):{};
+ }catch{return {};}
+}
+function setTournamentColor(storage,key,color){
+ if(color!==''&&!ENTRY_COLOR_HEX.test(color))throw Error('Color no vàlid.');
+ const values=readTournamentColors(storage);
+ if(color)values[key]=color.toLowerCase();else delete values[key];
+ storage.setItem(TOURNAMENT_COLORS_KEY,JSON.stringify(values));
+}
+function personalTournamentColor(row,colors={}){
+ const t=row?.tournament;if(!t?.id)return '';
+ const get=(category='',fixture='',team='')=>colors[tournamentColorKey(t.id,category,fixture,team)]||'';
+ const specific=get(t.categoryId,t.fixtureId);if(specific)return specific;
+ // When both sides have colours, the home team wins. A specific match overrides both.
+ for(const side of ['home','away']){
+  if(t[side+'Resolved']===false)continue;
+  const team=row[side]?.tournamentName||row[side]?.name||row[side];
+  if(team&&!String(team).startsWith('@')){const color=get(t.categoryId,'',team);if(color)return color;}
+ }
+ // A possible fixture may inherit the followed team's colour only if that team
+ // is explicitly selected; never colour an unresolved rival as a confirmed entrant.
+ if(row.bracketDisplay?.status==='possible'){
+  for(const name of row.colorCandidateTeams||[]){const color=get(t.categoryId,'',name);if(color)return color;}
+ }
+ return get();
+}
+function tournamentColorTones(hex){
+ const n=parseInt(hex.slice(1),16),rgb=[n>>16,n>>8&255,n&255];
+ const mix=(base,weight)=>'#'+rgb.map((v,i)=>Math.round(v*weight+base[i]*(1-weight)).toString(16).padStart(2,'0')).join('');
+ return {light:mix([255,255,255],.32),dark:mix([18,37,56],.3),accent:mix([36,56,75],.52)};
+}
+
 const ENTRY_PRESETS={blue:'#dbefff',green:'#d6f1dc',purple:'#ede1fc',rose:'#f9e1eb',amber:'#fff0cc',slate:'#e4ebf1'};
 function cardTones(hex){
  const n=parseInt(hex.slice(1),16),rgb=[n>>16,n>>8&255,n&255];
@@ -970,8 +1009,17 @@ async function syncPrivateSnapshot(client,spec,record,secret,api){
  return {snapshot,error};
 }
 
-if(typeof module!=='undefined'&&module.exports){module.exports={trainingFavoriteTypes,followedTrainingRows,showOrganizedEvents,isProgramFavorite,programTeamMatches,tournamentCategoryTeams,tournamentFollowed,selectionCanFollowCandidate,bracketForAudience,personalTournamentRows,reachableGroupRanks,createOK3X3Overlay,readTrainingNote,writeTrainingNote,privateDeviceRecord,privateLocalSnapshot,privateEditedSnapshot,samePrivateSnapshot,syncPrivateSnapshot,privateBackupKeys,encryptPrivateBackup,decryptPrivateBackup,privateBackupSync,tournamentProjection,tournamentMatchId,tournamentFollowed,tournamentTeamRef,tournamentDisplayName,tournamentScoreSnapshot,tournamentPublicScoreRow,confirmTournamentPublicScore,entryColor,cardTones,trainingTypeChoices,friendlyCalendar,entryDetails,cleanRow,decode,encode,mergeRows,inPeriod,catalogFrom,categoryFamily,teamKey,scoresOnDevice,publicationMatch,isDay,localNow,cleanTraining,decodeTraining,encodeTraining,trainingKey,withoutDuplicates,TRAIN_TYPES,trainingCalendar,savePublicTraining,savePublicFriendly,publisherKeyFromInput,cleanSharedMatchDetail};return;}
+if(typeof module!=='undefined'&&module.exports){module.exports={trainingFavoriteTypes,followedTrainingRows,showOrganizedEvents,isProgramFavorite,programTeamMatches,tournamentCategoryTeams,tournamentFollowed,selectionCanFollowCandidate,bracketForAudience,personalTournamentRows,reachableGroupRanks,createOK3X3Overlay,readTrainingNote,writeTrainingNote,privateDeviceRecord,privateLocalSnapshot,privateEditedSnapshot,samePrivateSnapshot,syncPrivateSnapshot,privateBackupKeys,encryptPrivateBackup,decryptPrivateBackup,privateBackupSync,tournamentProjection,tournamentMatchId,personalTournamentColor,tournamentColorKey,readTournamentColors,setTournamentColor,tournamentColorTones,tournamentFollowed,tournamentTeamRef,tournamentDisplayName,tournamentScoreSnapshot,tournamentPublicScoreRow,confirmTournamentPublicScore,entryColor,cardTones,trainingTypeChoices,friendlyCalendar,entryDetails,cleanRow,decode,encode,mergeRows,inPeriod,catalogFrom,categoryFamily,teamKey,scoresOnDevice,publicationMatch,isDay,localNow,cleanTraining,decodeTraining,encodeTraining,trainingKey,withoutDuplicates,TRAIN_TYPES,trainingCalendar,savePublicTraining,savePublicFriendly,publisherKeyFromInput,cleanSharedMatchDetail};return;}
 const document=root.document;
+root.ZonaOKTournamentColors={
+ key:tournamentColorKey,
+ read:()=>readTournamentColors(root.localStorage),
+ set:(key,value)=>{setTournamentColor(root.localStorage,key,value);root.dispatchEvent(new Event('zonaok:tournament-colors'));try{if(root.parent!==root)root.parent.dispatchEvent(new Event('zonaok:tournament-colors'));}catch{}},
+ resolve:row=>personalTournamentColor(row,readTournamentColors(root.localStorage)),
+ tones:tournamentColorTones,
+ defaultColor:kind=>kind==='ok3x3'?OK3X3_COLOR:TOURNAMENT_COLOR
+};
+
 root.ZonaOKProjectPublishedTournament=(program,records,official,removed=[])=>{
  const valid=[];
  for(const raw of Array.isArray(records)?records:[]){try{valid.push({...publicationMatch(raw,false),visibility:'public'});}catch{}}
@@ -981,14 +1029,14 @@ if(document.documentElement.hasAttribute('data-zok-tournament-page'))return;
 const catalogOnly=document.currentScript?.hasAttribute('data-zok-catalog-only')===true;
 const make=(tag,cls,label)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(label!=null)e.textContent=label;return e;};
 const applyEntryColor=(card,row)=>{
- const c=entryColor(row);
+ const personal=personalTournamentColor(row,readTournamentColors(root.localStorage)),c=personal||entryColor(row);
  if(c==='default')return card;
  card.dataset.zokEntryColor=c;
  if(row.tournament){card.classList.add('zok-tournament-card');if(isOK3X3(row))card.classList.add('zok-ok3x3-card');card.dataset.tournamentId=row.tournament.id;
    card.style.setProperty('--accent',ENTRY_COLOR_HEX.test(c)&&c!==TOURNAMENT_COLOR?c:'#bd891b','important');
    card.setAttribute('aria-label',entryType(row)+' · '+row.tournament.name+' · '+row.home.name+' – '+row.away.name);}
  if(ENTRY_COLOR_HEX.test(c)){
-   const {light,dark}=cardTones(c),bg=card.classList.contains('zok-friendly-player-card')?dark:light;
+   const {light,dark}=personal?tournamentColorTones(c):cardTones(c),bg=card.classList.contains('zok-friendly-player-card')?dark:light;
    card.style.setProperty('--zok-entry-light',light);
    card.style.setProperty('--zok-entry-dark',dark);
    card.style.setProperty('--tint',bg,'important');
@@ -3176,7 +3224,7 @@ function openTournamentPanel(create=false,restore=null,target=null){
  back.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H4m7-7-7 7 7 7"/></svg>';
  back.autofocus=true;header.append(label,back);
  const frame=make('iframe');frame.title=title+' de ZonaOK';
- const directory=new URL('torneigs.html?v=20261222-edicio-cataleg1&app=1',document.baseURI);
+ const directory=new URL('torneigs.html?v=20261223-colors1&app=1',document.baseURI);
  mountTournamentMatchEditor(shell,frame,directory);
  const initial=new URL(directory.href);
  if(target?.id){initial.searchParams.set('torneig',target.id);if(target.categoryId)initial.searchParams.set('categoria',target.categoryId);}
@@ -3292,6 +3340,8 @@ root.setInterval(()=>{if(!document.hidden){void refreshPublic();void syncPrivate
 root.addEventListener('zonaok:jugadors-preferences',paint);
 root.addEventListener('storage',e=>{if((e.key===GLOBAL_FEDERATION_KEY&&!root.ZonaOKFederacions)||e.key?.startsWith(TRAINING_NOTE_PREFIX)||e.key===FAVORITES_KEY||/^ZONAOK_(HE|WS)_JUGADORS_FAVORITS_V1$|^zonaok\.jugadors\.preferences\.v1$/.test(e.key||''))paint();else if(e.key===KEY||e.key===TRAIN_KEY||e.key===null){paint();void syncPrivateEvents();}});
 root.addEventListener('zonaok:favorites-updated',paint);
+root.addEventListener('zonaok:tournament-colors',paint);
+root.addEventListener('storage',e=>{if(e.key===TOURNAMENT_COLORS_KEY)paint();});
 root.addEventListener('pageshow',paint);
 root.addEventListener('zonaok:federacio-canvi',paint);
 root.addEventListener('hashchange',()=>{if(!inviteUI?.handoff())maybeDraft();});

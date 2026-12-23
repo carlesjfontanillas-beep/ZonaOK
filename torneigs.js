@@ -242,7 +242,7 @@ if(typeof document!=='undefined')(()=>{
  }
 
  if(selected){
-   const back=$('tournament-home');back.href='torneigs.html?v=20261222-edicio-cataleg1';
+   const back=$('tournament-home');back.href='torneigs.html?v=20261223-colors1';
    back.setAttribute('aria-label','Torna als torneigs');back.title='Torna als torneigs';
  }
  const hortaId='vi-nadal-horta-2027';
@@ -262,10 +262,78 @@ if(typeof document!=='undefined')(()=>{
  }
  let archiveRecord=null;
 
+
+ // Same native input[type=color] as Favorits. Personal styling saves immediately,
+ // independent of draft publication, and remains scoped to the canonical tournament.
+ const colors=window.ZonaOKTournamentColors;
+ const colorId=id=>archiveDraftIds.has(id)?id.slice(6):id;
+ function colorRow(t,c,f){
+  return {tournament:{id:colorId(t),categoryId:c.id,fixtureId:f.id,homeResolved:!!f.home&&!String(f.home).startsWith('@'),awayResolved:!!f.away&&!String(f.away).startsWith('@')},home:f.home,away:f.away};
+ }
+ function tintCard(node,t,c,f){
+  if(!colors)return;
+  node._zokColorFixture=colorRow(t,c,f);
+  const x=colors.resolve(node._zokColorFixture);
+  if(x){const palette=colors.tones(x);node.style.setProperty('background-color',palette.dark,'important');node.style.setProperty('--zok-color-accent',palette.accent);node.dataset.zokPersonalColor=x;}
+  else{node.style.removeProperty('background-color');node.style.removeProperty('--zok-color-accent');delete node.dataset.zokPersonalColor;}
+ }
+ function refreshTournamentColors(){
+  for(const node of document.querySelectorAll('[data-zok-color-fixture]')){
+   const row=node._zokColorFixture;if(!row)continue;
+   const x=colors.resolve(row);
+   if(x){node.style.setProperty('background-color',colors.tones(x).dark,'important');node.dataset.zokPersonalColor=x;}
+   else{node.style.removeProperty('background-color');delete node.dataset.zokPersonalColor;}
+  }
+ }
+ function renderColors(host,t,categories,kind){
+  if(!host||!colors||!t)return;
+  const previous=host.querySelector('select[data-color-category]')?.value;
+  host.replaceChildren();
+  const id=colorId(t),catList=sortTournamentCategories(categories||[]),syncers=[];
+  const note=elt('small','Colors personals, com a Favorits. Prioritat: partit > equip > torneig. Si tots dos equips tenen color, preval el local.','zok-t-colors-note');
+  const feedback=elt('small',null,'zok-t-color-feedback');feedback.setAttribute('role','status');
+  function picker(caption,key,inherited){
+   const line=elt('div',null,'zok-t-color-line'),title=elt('label',caption),input=elt('input',null,'zok-favorite-color'),reset=elt('button','Per defecte','zok-t-color-reset');
+   input.type='color';input.setAttribute('aria-label',caption);title.append(input);reset.type='button';reset.setAttribute('aria-label','Restableix '+caption.toLowerCase());
+   const sync=()=>{const own=colors.read()[key];input.value=own||inherited();reset.disabled=!own;};
+   const save=value=>{try{colors.set(key,value);for(const refresh of syncers)refresh();refreshTournamentColors();feedback.textContent='Color desat';}catch{sync();feedback.textContent='No s’ha pogut desar el color.';}};
+   input.addEventListener('input',()=>save(input.value));input.addEventListener('change',()=>save(input.value));reset.onclick=()=>save('');syncers.push(()=>{if(input.isConnected)sync();});sync();
+   line.append(title,reset);return line;
+  }
+  const whole=colors.key(id),base=()=>colors.defaultColor(kind),parent=()=>colors.read()[whole]||base();
+  host.append(picker('Color de fons del torneig',whole,base));
+  if(catList.length){
+   const category=elt('select');category.dataset.colorCategory='1';category.setAttribute('aria-label','Categoria del color');
+   category.append(...catList.map(c=>new Option(c.label||c.id,c.id)));if(catList.some(c=>c.id===previous))category.value=previous;
+   const advanced=elt('details',null,'zok-t-color-advanced');advanced.append(elt('summary','Colors per equip i partit'));host.append(advanced);
+   const wrap=elt('label','Categoria');wrap.append(category);advanced.append(wrap);
+   const fields=elt('div',null,'zok-t-color-specific');advanced.append(fields);
+   function refreshCategory(){
+    const c=catList.find(c=>c.id===category.value);fields.replaceChildren();if(!c)return;
+    const teams=[...new Set([...(c.groups?.A||[]),...(c.groups?.B||[]),...c.fixtures.flatMap(f=>[f.home,f.away]).filter(x=>x&&!x.startsWith('@'))])];
+    const select=elt('select');select.setAttribute('aria-label','Equip del color');select.append(new Option('Tria un equip',''),...teams.map(v=>new Option(v,v)));
+    const teamLabel=elt('label','Equip');teamLabel.append(select);const teamPicker=elt('div');fields.append(teamLabel,teamPicker);
+    select.onchange=()=>{teamPicker.replaceChildren();if(select.value)teamPicker.append(picker('Color de '+select.value,colors.key(id,c.id,'',select.value),parent));};
+    const matches=elt('select');matches.setAttribute('aria-label','Partit del color');matches.append(new Option('Tria un partit',''),...c.fixtures.map(f=>new Option([f.time, f.phase, (label(f.home)+' – '+label(f.away))].filter(Boolean).join(' · '),f.id)));
+    const matchLabel=elt('label','Partit');matchLabel.append(matches);const matchPicker=elt('div');fields.append(matchLabel,matchPicker);
+    matches.onchange=()=>{matchPicker.replaceChildren();const f=c.fixtures.find(x=>x.id===matches.value);if(f){const row=colorRow(id,c,f);row.tournament.fixtureId='';matchPicker.append(picker('Color del partit',colors.key(id,c.id,f.id),()=>colors.resolve(row)||parent()));}};
+   }
+   category.onchange=refreshCategory;refreshCategory();
+  }
+  host.append(note,feedback);
+ }
+ let publicColorFingerprint='';
+ function publicColors(categories){
+  const host=$('public-colors-fields');if(!host||!selected)return;
+  $('public-colors').hidden=false;
+  const signature=JSON.stringify(categories.map(c=>[c.id,c.label,c.groups,c.fixtures.map(f=>[f.id,f.phase,f.time,f.home,f.away])]));
+  if(signature!==publicColorFingerprint||!host.children.length){publicColorFingerprint=signature;renderColors(host,selected,categories,publicKind);}
+ }
+ window.addEventListener('storage',e=>{if(e.key==='ZONAOK_TORNEIG_COLORS_V1')refreshTournamentColors()});
  const publisherToken=()=>{try{return localStorage.getItem('zonaok.training.publisher.v1')||''}catch{return ''}};
  const catList=sortTournamentCategories(['Iniciació','Prebenjamí','Benjamí','Aleví','Infantil','Juvenil','Júnior','MiniFem','FEM 11','FEM 13','FEM 15','FEM 17','FEM 19','1a Catalana femenina','OK Lliga','Sènior','Veterans']);
  let directories=null,agendaTeams=null;
- const tournamentUrl=id=>'torneigs.html?v=20261222-edicio-cataleg1&torneig='+encodeURIComponent(id)+(inApp?'&app=1':'');
+ const tournamentUrl=id=>'torneigs.html?v=20261223-colors1&torneig='+encodeURIComponent(id)+(inApp?'&app=1':'');
  const id=()=>crypto.randomUUID().slice(0,12);
  const dateLabel=x=>x?.split('-').reverse().join('/')||'Dia per confirmar';
  const order=(x,y)=>(x.date+' '+x.time).localeCompare(y.date+' '+y.time);
@@ -439,7 +507,7 @@ if(typeof document!=='undefined')(()=>{
     }
     if(f.provisional)b.append(elt('small','Provisional','zok-t-graph-more'));
    }else b.append(elt('small','Mostra el detall ›','zok-t-graph-more'));
-   fixtureAt.set(f.id,b);targets.set(f.id,[f.homeRef,f.awayRef]);return b;
+   b.dataset.zokColorFixture='1';tintCard(b,selected,c,f);fixtureAt.set(f.id,b);targets.set(f.id,[f.homeRef,f.awayRef]);return b;
   }
   // Existing published rounds are ordered before their descendants. No empty
   // rounds are invented for a category that proceeds directly to the final.
@@ -515,7 +583,7 @@ if(typeof document!=='undefined')(()=>{
   categories=sortTournamentCategories(categories);
   const publicView=host===$('bracket');
   const showFlow=publicView&&viewMode==='esquema';
-  if(publicView){shownBracket={categories,results};updateViewControls(categories);if(viewMode==='normativa')return;}
+  if(publicView){publicColors(categories);shownBracket={categories,results};updateViewControls(categories);if(viewMode==='normativa')return;}
   host.classList.toggle('zok-t-flow',showFlow);
   const opened=publicView&&!showFlow&&partitsOpened?partitsOpened:boxStates(host);
   if(publicView&&!showFlow){partitsOpened=null;diagramResize?.disconnect();}
@@ -568,6 +636,7 @@ if(typeof document!=='undefined')(()=>{
     for(const f of fixtures){
      const row=elt('article',null,'zok-t-fixture'), dt=elt('div',null,'detail'), duel=elt('div',null,'zok-t-public-duel');
      row.dataset.fixtureId=f.id;
+     if(publicView||draft?.id){row.dataset.zokColorFixture='1';tintCard(row,publicView?selected:draft.id,c,f);}
      if(showFlow&&score(f.result)&&!f.provisional)row.classList.add('zok-t-complete');
      dt.append(elt('span',f.phase||'Fase per definir','phase'),elt('small',[dateLabel(f.date),f.time||'Hora per confirmar',f.venue].filter(Boolean).join(' · ')));
      const local=elt('div',null,'zok-t-duel-side'), visit=elt('div',null,'zok-t-duel-side');
@@ -1150,6 +1219,7 @@ if(typeof document!=='undefined')(()=>{
   field(top,'Data de fi','endDate',record.directory.endDate,directory,'date');
   field(top,'Dates que es mostren a la llista','dates',record.directory.dates,directory,'text',240);
   fields.append(top);
+  const colorHost=elt('div',null,'zok-t-colors-panel');fields.append(colorHost);renderColors(colorHost,record.id,record.categories,kindOf(record));
   const photoHost=elt('div',null,'zok-t-tournament-photo-field');fields.append(photoHost);
   const canonicalPhoto=setupTournamentPhoto(photoHost,record.id,top);
   const patches=[];
@@ -1415,6 +1485,8 @@ if(typeof document!=='undefined')(()=>{
  function renderEdit(){
   const opened=boxStates(ed);
   ed.replaceChildren();categoryChoices();
+  const colorCategories=archiveDraftIds.has(draft.id)&&archiveRecord?.id===colorId(draft.id)?archiveRecord.categories:draft.categories;
+  renderColors($('draft-colors'),draft.id,colorCategories,kindOf(draft));
   if(!draft.categories.length)ed.append(elt('p','Tria una o més categories per començar.','zok-t-empty'));
   for(const c of sortTournamentCategories(draft.categories)){
    const box=disclosure(c.id,c.label||'Categoria','',opened,'category','h3');ed.append(box);
