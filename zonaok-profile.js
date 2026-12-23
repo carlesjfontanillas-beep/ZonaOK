@@ -25,6 +25,11 @@
  const key='zok.circulars.seen.v1';
  const preferredKey='zok.circulars.preferred.v1';
  const preferred=new Set();
+ const archiveKey='zok.circulars.archived.v1', archived=new Set();
+ function reloadArchive(raw){try{const data=JSON.parse(raw||'[]');if(!Array.isArray(data))return;archived.clear();for(const id of data)if(typeof id==='string'&&id.startsWith('doc:'))archived.add(id)}catch{}}
+ try{reloadArchive(localStorage.getItem(archiveKey))}catch{}
+ // The archive is a local organization preference, not a document deletion.
+ const isArchived=(fed,url)=>archived.has(docId(fed,url));
  function reloadPreferred(raw){try{const data=JSON.parse(raw||'[]');if(!Array.isArray(data))return;preferred.clear();for(const id of data)if(typeof id==='string'&&id.startsWith('doc:'))preferred.add(id)}catch{}}
  try{reloadPreferred(localStorage.getItem(preferredKey))}catch{}
  const docId=(fed,url)=>'doc:'+fed+'|'+url;
@@ -45,24 +50,24 @@
 #zok-cir-results .zok-cir-meta{flex-wrap:nowrap}
 #zok-cir-results .zok-cir-meta>small{min-width:0;flex:1;overflow-wrap:anywhere}
 #zok-cir-results .zok-cir-meta>.zok-cir-source{flex:none}
-#zok-cir-results > article[data-doc-url]:not([data-unread]){filter:grayscale(.96);opacity:.64;transition:opacity .15s,filter .15s}
-#zok-cir-results > article[data-doc-url]:not([data-unread]):active{filter:none;opacity:1}
-#zok-cir-results > article[data-doc-url][data-unread]{filter:none;opacity:1;background:#173651;border-block-color:#40647d;border-inline-end-color:#40647d}
-#zok-cir-results > article[data-doc-url][data-unread] .zok-cir-open{color:#ffd47c}
-#zok-cir-results > article[data-doc-url][data-unread] small{color:#b6d2e5}
-@media (prefers-reduced-motion:reduce){#zok-cir-results > article[data-doc-url]{transition:none!important}}
+#zok-cir-results article[data-doc-url]:not([data-unread]){filter:grayscale(.96);opacity:.64;transition:opacity .15s,filter .15s}
+#zok-cir-results article[data-doc-url]:not([data-unread]):active{filter:none;opacity:1}
+#zok-cir-results article[data-doc-url][data-unread]{filter:none;opacity:1;background:#173651;border-block-color:#40647d;border-inline-end-color:#40647d}
+#zok-cir-results article[data-doc-url][data-unread] .zok-cir-open{color:#ffd47c}
+#zok-cir-results article[data-doc-url][data-unread] small{color:#b6d2e5}
+@media (prefers-reduced-motion:reduce){#zok-cir-results article[data-doc-url]{transition:none!important}}
 #zok-cir-results article h2,#zok-cir-results article h2>.zok-cir-open,#zok-cir-detail h2{font-size:16px!important;text-transform:uppercase!important;line-height:1.28!important}
 #zok-cir-results article :is(small,.zok-cir-source),#zok-cir-detail :is(header,small,h3,p,dt,dd,li,button,a){font-size:14px!important;text-transform:none!important;line-height:1.25!important}
 #zok-cir-results article h2{min-width:0;margin:3px 0 0!important}
 #zok-cir-results article h2>.zok-cir-open{white-space:normal!important;overflow-wrap:normal;word-break:normal}
 #zok-cir-results .zok-cir-title-row{display:flex;align-items:flex-start;gap:6px;min-width:0}
 #zok-cir-results .zok-cir-title-row>h2{flex:1;min-width:0}
-#zok-cir-results :is(.zok-cir-state,.zok-cir-star){position:relative;z-index:2;display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;min-width:30px;padding:0;border:1px solid transparent;border-radius:7px;background:transparent;color:#75e4a6;cursor:pointer;line-height:1!important;appearance:none}
+#zok-cir-results :is(.zok-cir-state,.zok-cir-star,.zok-cir-archive){position:relative;z-index:2;display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;min-width:30px;padding:0;border:1px solid transparent;border-radius:7px;background:transparent;color:#75e4a6;cursor:pointer;line-height:1!important;appearance:none}
 #zok-cir-results .zok-cir-state{margin-inline-start:auto}
 #zok-cir-results [data-unread] .zok-cir-state{color:#fbc252}
 #zok-cir-results .zok-cir-star{color:#b6d2e5;font:400 23px/1 system-ui!important}
 #zok-cir-results .zok-cir-star[aria-pressed=true]{color:#ffcb6b;border-color:#d6a65270;background:#6c4a1722}
-#zok-cir-results :is(.zok-cir-state,.zok-cir-star):focus-visible,#zok-cir-preferred:focus-visible{outline:2px solid #ffcf73;outline-offset:1px}
+#zok-cir-results :is(.zok-cir-state,.zok-cir-star,.zok-cir-archive):focus-visible,#zok-cir-preferred:focus-visible{outline:2px solid #ffcf73;outline-offset:1px}
 #zok-cir-results article[data-preferred]{border-block-color:#b9914d;border-inline-end-color:#b9914d}
 #zok-cir-results article[data-preferred]:not([data-unread]){filter:none;opacity:1;background:#273b4a}
 #zok-cir-results article[data-preferred]:not([data-unread]) :is(h2,.zok-cir-meta>small,.zok-cir-meta>.zok-cir-source),#zok-cir-results article[data-preferred]:not([data-unread])>small{filter:grayscale(.96);opacity:.64}
@@ -71,6 +76,19 @@
 #zok-cir-preferred[aria-pressed=true]{border-color:#e8bc71;color:#ffcf80;background:#254765}
 #zok-cir-detail .zok-cir-detail-actions{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
 #zok-cir-detail #zok-cir-detail-preferred[aria-pressed=true]{color:#ffcf73;border-color:#e8bc71;background:#254765}
+#zok-cir-results .zok-cir-archive{color:#b6d2e5}
+#zok-cir-results article[data-archived] .zok-cir-archive{color:#ffcf73}
+#zok-cir-results .zok-cir-archive svg,#zok-cir-detail-archive svg{width:19px;height:19px;flex:none;pointer-events:none}
+#zok-cir-detail-archive{gap:6px}
+#zok-cir-archive-box{border:1px solid #527797;border-radius:9px;background:#102e47;min-width:0;margin:0 0 7px}
+#zok-cir-archive-box>summary{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:36px;padding:5px 9px;color:#c4d6e5;font:700 14px/1.2 system-ui;cursor:pointer;list-style:none;border-radius:9px}
+#zok-cir-archive-box>summary::-webkit-details-marker{display:none}
+#zok-cir-archive-box>summary::after{content:'';width:8px;height:8px;border-right:2px solid #fbc252;border-bottom:2px solid #fbc252;transform:rotate(-45deg);margin-right:3px;flex:none}
+#zok-cir-archive-box[open]>summary::after{transform:rotate(45deg);margin-top:-3px}
+#zok-cir-archive-box>summary:focus-visible{outline:2px solid #ffcf73;outline-offset:1px}
+#zok-cir-archive-box>div{display:grid;min-width:0;gap:7px;padding:0 5px 5px}
+#zok-cir-archive-box>div>p{font-size:14px;color:#b6d2e5;padding:6px}
+
 `;
  document.head.append(style);
  const profile=document.querySelector('.zok-profile');
@@ -111,6 +129,7 @@
    const unreadIds=new Set(newestBaseline.map(x=>'doc:'+x).filter(id=>!readId(id)));
    for(const n of notes){const url=docLink(n.url),id=url?docId(n.federation,url):n.id;if(!readId(id)&&(!seen.has(n.id)||seen.has(override(id))))unreadIds.add(id);}
    for(const id of seen)if(id.startsWith('unread:doc:'))unreadIds.add(id.slice(7));
+   for(const id of archived)unreadIds.delete(id);
    const n=unreadIds.size,f=favNew?2:0;
    const first=introductions.filter(item=>item.link&&!readIntro(item));
    for(const item of introductions)showBadge(item.link,item.badge,+first.includes(item),item.label,'1 pendent de llegir');
@@ -120,7 +139,8 @@
  }
  paint();
  window.addEventListener('storage',e=>{if(e.key===newsKey){favNew=e.newValue!=='seen';paint()}});
- window.addEventListener('pageshow',()=>{try{favNew=localStorage.getItem(newsKey)!=='seen'}catch{}paint()});
+ window.addEventListener('pageshow',()=>{try{favNew=localStorage.getItem(newsKey)!=='seen';reloadArchive(localStorage.getItem(archiveKey))}catch{}paint()});
+ window.addEventListener('storage',e=>{if(e.key===archiveKey||e.key===null){reloadArchive(e.key===null?null:e.newValue);paint()}});
  const isPage=path==='circulars.html';
  const isRead=(fed,url)=>readId(docId(fed,url));
  function setDocRead(z,read){
@@ -153,13 +173,31 @@
  const filterToggle=document.querySelector('#zok-cir-filter-toggle'), filterPanel=document.querySelector('#zok-cir-tools');
  const preferredToggle=document.querySelector('#zok-cir-preferred')||document.createElement('button');
  if(!preferredToggle.id){preferredToggle.id='zok-cir-preferred';preferredToggle.type='button';status.before(preferredToggle);}
- let onlyPreferred=false;preferredToggle.setAttribute('aria-pressed','false');
+ let onlyPreferred=false,archiveOpen=false;preferredToggle.setAttribute('aria-pressed','false');
+ const archiveIcon=restore=>'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10M2 5h20v5H2z"/><path d="'+(restore?'M12 17v-6m-3 3 3-3 3 3':'M12 11v6m-3-3 3 3 3-3')+'"/></svg>';
+ function paintArchiveButton(button,z,withText=false){
+  const restore=isArchived(z.f,z.url), label=restore?'Recupera la circular':'Arxiva la circular';
+  button.innerHTML=archiveIcon(restore);if(withText)button.append(document.createTextNode(label));button.title=label;button.setAttribute('aria-label',label);
+ }
+ function toggleArchive(z){
+  try{const saved=localStorage.getItem(archiveKey);if(saved!==null)reloadArchive(saved)}catch{}
+  const id=docId(z.f,z.url),restore=archived.has(id);if(restore)archived.delete(id);else archived.add(id);
+  try{localStorage.setItem(archiveKey,JSON.stringify([...archived]))}catch{}
+  if(detail?.open)detail.close();
+  paint();paintPreferred();render();
+  // Avoid moving the viewport to the bottom when archiving from the active list.
+  // On restoration, keep the folder open for processing other archived documents.
+  if(restore)document.querySelector('#zok-cir-archive-box>summary')?.focus({preventScroll:true});
+ }
+ window.addEventListener('storage',e=>{if(e.key===archiveKey||e.key===null){paintPreferred();render()}});
+ window.addEventListener('pageshow',()=>{paintPreferred();render()});
  function paintPreferred(){
-  preferredToggle.textContent=(onlyPreferred?'★':'☆')+' Preferents'+(preferred.size?' · '+preferred.size:'');
+  const activePreferred=[...preferred].filter(id=>!archived.has(id)).length;
+  preferredToggle.textContent=(onlyPreferred?'★':'☆')+' Preferents'+(activePreferred?' · '+activePreferred:'');
   preferredToggle.setAttribute('aria-pressed',String(onlyPreferred));
   preferredToggle.title=onlyPreferred?'Veure totes les circulars':'Mostra només les circulars preferents';
   paintReadStates();
-  if(activeDoc&&detailPreferred){const selected=preferred.has(docId(activeDoc.f,activeDoc.url));detailPreferred.setAttribute('aria-pressed',String(selected));detailPreferred.textContent=selected?'★ Preferent':'☆ Marca com a preferent';}
+  if(activeDoc&&detailPreferred){const selected=preferred.has(docId(activeDoc.f,activeDoc.url));detailPreferred.setAttribute('aria-pressed',String(selected));detailPreferred.textContent=selected?'★ Preferent':'☆ Marca com a preferent';paintArchiveButton(detailArchive,activeDoc,true);}
  }
  preferredToggle.addEventListener('click',()=>{onlyPreferred=!onlyPreferred;paintPreferred();render()});
  function togglePreferred(z){
@@ -216,6 +254,9 @@
  const detailPreferred=document.querySelector('#zok-cir-detail-preferred')||document.createElement('button');
  if(!detailPreferred.id){detailPreferred.id='zok-cir-detail-preferred';detailPreferred.type='button';document.querySelector('#zok-cir-unread')?.after(detailPreferred)}
  detailPreferred.addEventListener('click',()=>{if(activeDoc)togglePreferred(activeDoc)});
+ const detailArchive=document.querySelector('#zok-cir-detail-archive')||document.createElement('button');
+ if(!detailArchive.id){detailArchive.id='zok-cir-detail-archive';detailArchive.type='button';detailPreferred.after(detailArchive)}
+ detailArchive.addEventListener('click',()=>{if(activeDoc)toggleArchive(activeDoc)});
  paintPreferred();
  document.querySelector('#zok-cir-unread')?.addEventListener('click',()=>{if(activeDoc){setDocRead(activeDoc,false);detail.close();}});
  const older=(date,arc)=>{
@@ -324,6 +365,7 @@
   const scope=area.disabled?'all':area.value;
   const specificArea=scope!=='all';
   fed.closest('.zok-cir-tools').dataset.selectedFed=family;
+  const previousArchive=root.querySelector('#zok-cir-archive-box');if(previousArchive)archiveOpen=previousArchive.open;
   root.replaceChildren();
   let rows=[];
   for(const [f,d] of all){
@@ -359,6 +401,9 @@
   if(onlyPreferred)rows=rows.filter(z=>preferred.has(docId(z.f,z.url)));
   rows.sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''),'ca')||String(a.title).localeCompare(String(b.title),'ca'));
   const unique=new Set(),top=loading.size?new Set(newestBaseline):topDates();
+  const folder=tag('details');folder.id='zok-cir-archive-box';folder.open=archiveOpen;
+  const folderSummary=tag('summary'),folderList=tag('div');folder.append(folderSummary,folderList);
+  let activeCount=0,archivedCount=0;
   for(const z of rows){
    const sig=z.f+'|'+z.url+'|'+(z.f==='arc'?z.date+'|'+z.label:'');if(unique.has(sig))continue;unique.add(sig);
    const item=tag('article');const identity=z.f+'|'+z.url;item.toggleAttribute('data-old',historical.has(identity)||newestBaseline.includes(identity)&&!top.has(identity));item.dataset.docFed=z.f;item.dataset.docUrl=z.url;
@@ -373,14 +418,19 @@
    const state=tag('button');state.type='button';state.className='zok-cir-state';state.addEventListener('click',e=>{e.stopPropagation();setDocRead(z,!isRead(z.f,z.url))});metaRow.append(pill,tag('small',sentenceText([z.s,date].filter(Boolean).join(' · '))),state);
    const titleRow=tag('div');titleRow.className='zok-cir-title-row';
    const star=tag('button');star.type='button';star.className='zok-cir-star';star.addEventListener('click',e=>{e.stopPropagation();togglePreferred(z)});
-   titleRow.append(title,star);item.append(metaRow,titleRow);
+   const archiveButton=tag('button');archiveButton.type='button';archiveButton.className='zok-cir-archive';paintArchiveButton(archiveButton,z);archiveButton.addEventListener('click',e=>{e.stopPropagation();toggleArchive(z)});
+   titleRow.append(title,star,archiveButton);item.append(metaRow,titleRow);
    if(copy.sub)item.append(tag('small',sentenceText(copy.sub)));
-   root.append(item)
+   if(isArchived(z.f,z.url)){item.dataset.archived='';folderList.append(item);archivedCount++;}
+   else{root.append(item);activeCount++;}
   }
+  folderSummary.textContent='Arxivats · '+archivedCount;
+  if(!archivedCount)folderList.append(tag('p','No hi ha circulars arxivades amb aquests filtres.'));
+  root.append(folder);
   const sources=specificArea?['fecapa']:family==='all'?Object.keys(files):[family==='arc'?'fecapa':family];
   const errors=sources.filter(f=>failed.has(f)).map(f=>names[f]);
   const pending=sources.some(f=>loading.has(f))||hasCategoryFilter&&indexLoading;
-  status.textContent=[pending?'Carregant les circulars…':'',errors.length?'Ara mateix no es poden carregar: '+errors.join(', ')+'.':'',!unique.size&&!pending&&!errors.length?(onlyPreferred?'No hi ha circulars preferents amb aquests filtres.':'No hi ha documents amb aquest filtre.'):'',hasCategoryFilter&&!pending&&limited?'Alguns PDF només es poden cercar pel títol o el resum.':''].filter(Boolean).join(' ');
+  status.textContent=[pending?'Carregant les circulars…':'',errors.length?'Ara mateix no es poden carregar: '+errors.join(', ')+'.':'',!activeCount&&!pending&&!errors.length?(onlyPreferred?'No hi ha circulars preferents actives amb aquests filtres.':'No hi ha circulars actives amb aquests filtres.'):'',hasCategoryFilter&&!pending&&limited?'Alguns PDF només es poden cercar pel títol o el resum.':''].filter(Boolean).join(' ');
   paintReadStates();
  }
  for(const field of [fed,area,category,search])field.addEventListener(field===search?'input':'change',()=>{if(field===fed||field===category){const u=new URL(location.href);if(fed.value==='all')u.searchParams.delete('federacio');else u.searchParams.set('federacio',fed.value);if(category.value==='all')u.searchParams.delete('categoria');else u.searchParams.set('categoria',category.value);history.replaceState(null,'',u)}render()});
