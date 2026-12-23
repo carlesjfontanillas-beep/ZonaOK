@@ -111,8 +111,8 @@ function drawSavedFavorites(favs,modeKey,list,count,status){
   row.append(placeholder,b,star(p.playerId,renderList));list.append(row);
   avatar(p.playerId).then(a=>{if(placeholder.isConnected)placeholder.replaceWith(a)});
  }
- count.textContent=rows.length+' '+(rows.length===1?'jugador favorit':'jugadors favorits');
- if(!pendingFavorite&&status)status.textContent=unknown.length?'Carregant els favorits que encara no són al dispositiu…':'Favorits desats en aquest dispositiu';
+ count.textContent='';
+ if(!pendingFavorite&&status)status.textContent=unknown.length?'Carregant els favorits que encara no són al dispositiu…':'';
  if(!rows.length)list.append(el('p','zok-jp-note',favs.size?'No tens jugadors favorits d’aquesta federació.':'Encara no tens jugadors favorits. Cerca un nom i marca una estrella.'));
  if(unknown.length){
   const missing=[...new Set(unknown.map(p=>fed(p.playerId)))];
@@ -541,7 +541,7 @@ async function renderList(){
   list.hidden=true;count.textContent=rows.length+' coincidències';renderSuggestions(rows);return;
  }
  const rows=sortListPlayers(pool.filter(p=>(scope==='all'||favs.has(p.playerId))&&filteredMemberships(p.playerId).length));
- count.textContent=rows.length+' jugadors'+(rows.length>listLimit?' · mostrant '+listLimit+' de '+rows.length:'')+(scope==='favorites'?' favorits':D.preview?' de mostra':'');
+ count.textContent=scope==='favorites'?'':rows.length+' jugadors'+(rows.length>listLimit?' · mostrant '+listLimit+' de '+rows.length:'')+(D.preview?' de mostra':'');
  if(!rows.length){list.append(el('p','zok-jp-note',scope==='favorites'&&!favs.size?'Encara no tens jugadors favorits. Cerca un nom i marca una estrella.':'Cap jugador coincideix amb els filtres.'));return}
  for(const p of rows.slice(0,listLimit)){const row=el('article','zok-jp-row'),ms=filteredMemberships(p.playerId),b=btn('',()=>open(p.playerId),'zok-jp-row-main');appendListPlayerInfo(row,b,p,ms);const placeholder=el('div','zok-jp-avatar','♙');placeholder.setAttribute('aria-hidden','true');if(token!==renderToken)return;row.append(placeholder,b,star(p.playerId,renderList));list.append(row);avatar(p.playerId).then(a=>{if(token===renderToken&&placeholder.isConnected)placeholder.replaceWith(a)})}
  if(rows.length>listLimit){const more=btn('Mostra '+Math.min(100,rows.length-listLimit)+' jugadors més',()=>{listLimit+=100;renderList()});more.style.cssText='display:block;width:100%;margin:12px 0';list.append(more)}

@@ -9,7 +9,7 @@
   {id:'zok-equips-page',key:'equips',header:'.zok-eq-pageheading',targets:'.zok-eq-filters,.zok-eq-body > .zok-eq-tabs'},
   {id:'results-section',key:'classificacions',header:'.section-head',targets:'#standings-filters > :not(.zok-standing-scope)'},
   {id:'zok-resultats-7dies',key:'partits',header:'.section-head',targets:'.zok-recent-filters'},
-  {id:'jp-search-panel',key:'jugadors',header:'.section-head',targets:'.zok-jp-search-line,.zok-jp-filters,#jp-suggestions'}
+  {id:'jp-search-panel',key:'jugadors',header:'.section-head',targets:'.zok-jp-segment,.zok-jp-search-line,.zok-jp-filters,#jp-suggestions'}
  ];
  const style=document.createElement('style');style.id='zok-query-filters-style';style.textContent=`
  /* A secondary Inici/close button is redundant in Classificacions: the global
@@ -34,7 +34,7 @@
  html body main.app #zok-equips-page.zok-filters-collapsed :is(.zok-eq-filters,.zok-eq-body > .zok-eq-tabs),
  html body[data-zok-ui-tab="classificacions"] main.app #results-section.zok-filters-collapsed #standings-filters > :not(.zok-standing-scope),
  html body main.app #zok-resultats-7dies.zok-filters-collapsed .zok-recent-filters,
- html body main.app #jp-search-panel.zok-filters-collapsed :is(.zok-jp-search-line,.zok-jp-filters,#jp-suggestions){display:none!important}
+ html body main.app #jp-search-panel.zok-filters-collapsed :is(.zok-jp-segment,.zok-jp-search-line,.zok-jp-filters,#jp-suggestions){display:none!important}
  html body[data-zok-ui-tab="classificacions"] main.app #results-section.zok-filters-collapsed #standings-filters{row-gap:0!important}
  @media(max-width:350px){
   html body main.app :is(#zok-equips-page>.zok-eq-pageheading,#zok-resultats-7dies>.section-head,#jp-search-panel>.section-head,#results-section>.section-head)>.zok-filter-toggle{flex:0 0 30px!important}
