@@ -203,3 +203,10 @@
 
 /* HE: geometria HC, amb el daurat identificatiu a les accions. */
 .zok-jp-match-side .zok-jp-he-acta{border-color:#e5a331!important;color:#fbc252!important;background:#173a57!important}
+
+/* Mateixes marques de zona Preferent que a la classificació general. */
+.zok-jp-standing-table .zok-standing-pref-badge{box-sizing:border-box;display:inline-grid;place-items:center;min-width:16px;min-height:16px;line-height:1;border:1px solid currentColor;border-radius:5px;font-weight:800;font-variant-numeric:tabular-nums}
+.zok-jp-standing-table .zok-standing-pref-first{background:#40341e;color:#ffe084}
+.zok-jp-standing-table .zok-standing-pref-second{background:#13364c;color:#9beaff}
+.zok-jp-standing-table .zok-standing-pref-third{background:#492d2d;color:#ffd2b8}
+.zok-jp-standing-table .zok-standing-pref-tie{background:#334653;color:#f2f7fb;border-style:dashed}

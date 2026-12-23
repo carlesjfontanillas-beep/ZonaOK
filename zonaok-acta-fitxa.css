@@ -92,7 +92,8 @@ body .zok-af-dialog.zok-af-friendly .zok-af-header>.zok-af-close{box-sizing:bord
 
 /* Actes i detall de partit: estàndard de barra secundària dels editors ZonaOK. */
 body .zok-af-dialog:not(.zok-prediction-dialog)>.zok-af-match-header{
-  box-sizing:border-box;flex:0 0 var(--zok-secondary-bar-height,40px);width:100%;
+  box-sizing:border-box;flex:0 0 var(--zok-secondary-bar-height,40px);width:auto;
+  margin:7px max(15px,env(safe-area-inset-right,0px)) 7px max(15px,env(safe-area-inset-left,0px));
   height:var(--zok-secondary-bar-height,40px);min-height:var(--zok-secondary-bar-height,40px);max-height:var(--zok-secondary-bar-height,40px);
   padding:4px 11px;gap:7px;align-items:center;flex-wrap:nowrap;
   background:#0a2335;border-bottom:1px solid #6396b665;
@@ -100,20 +101,22 @@ body .zok-af-dialog:not(.zok-prediction-dialog)>.zok-af-match-header{
 .zok-af-match-header>div{display:flex;align-items:center;gap:6px;flex:1;min-width:0}
 .zok-af-match-header>div>strong{font-size:clamp(14px,4vw,17px);font-weight:750;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .zok-af-match-header>div>.zok-fed-label{margin-left:0;flex:none}
-body .zok-af-dialog>.zok-af-match-header>.zok-af-close,
-body .zok-af-dialog>.zok-af-match-header>.zok-af-official{
+body .zok-af-dialog:not(.zok-prediction-dialog)>.zok-af-match-header>.zok-af-close,
+body .zok-af-dialog:not(.zok-prediction-dialog)>.zok-af-match-header>.zok-af-official{
   appearance:none;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;flex:none;
   height:var(--zok-secondary-button-size,30px);min-height:var(--zok-secondary-button-size,30px);max-height:var(--zok-secondary-button-size,30px);
-  border:1px solid #6c94b57a;border-radius:8px;background:#204969;color:#ffca66!important;margin:0;
+  border:1px solid #fbc25288;border-radius:8px;background:transparent;color:#fbc252!important;margin:0;
   line-height:1;cursor:pointer;touch-action:manipulation;
 }
-body .zok-af-dialog>.zok-af-match-header>.zok-af-close{
+body .zok-af-dialog:not(.zok-prediction-dialog)>.zok-af-match-header>.zok-af-close{
   width:var(--zok-secondary-button-size,30px);min-width:var(--zok-secondary-button-size,30px);max-width:var(--zok-secondary-button-size,30px);padding:0;
 }
-body .zok-af-dialog>.zok-af-match-header>.zok-af-official{padding:0 6px;gap:4px;font-size:11px;font-weight:750;white-space:nowrap;text-decoration:none}
+body .zok-af-dialog:not(.zok-prediction-dialog)>.zok-af-match-header>.zok-af-official{padding:0 6px;gap:4px;font-size:11px;font-weight:750;white-space:nowrap;text-decoration:none}
+@media(hover:hover){.zok-af-match-header :is(.zok-af-close,.zok-af-official):hover{background:#fbc25214!important}}
+.zok-af-match-header :is(.zok-af-close,.zok-af-official):focus-visible{outline:2px solid #fbc252;outline-offset:2px}
 .zok-af-match-header :is(.zok-af-close,.zok-af-official) svg{width:var(--zok-secondary-icon-size,18px);height:var(--zok-secondary-icon-size,18px);flex:none}
 @media(max-width:350px){
-  body .zok-af-dialog:not(.zok-prediction-dialog)>.zok-af-match-header{padding-inline:7px;gap:5px}
+  body .zok-af-dialog:not(.zok-prediction-dialog)>.zok-af-match-header{margin-inline-start:max(10px,env(safe-area-inset-left,0px));margin-inline-end:max(10px,env(safe-area-inset-right,0px));padding-inline:7px;gap:5px}
   .zok-af-match-header>div{gap:4px}
-  body .zok-af-dialog>.zok-af-match-header>.zok-af-official{padding-inline:4px;font-size:10px}
+  body .zok-af-dialog:not(.zok-prediction-dialog)>.zok-af-match-header>.zok-af-official{padding-inline:4px;font-size:10px}
 }
