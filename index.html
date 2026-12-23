@@ -3204,7 +3204,7 @@ window.ZonaOKStateTeamName=(function makeResolver(table,preferred,fixtures){
     const previous=document.querySelector('dialog.zok-scorers-dialog');if(previous?.open)previous.close();
     const d=el('dialog','zok-scorers-dialog'),head=el('header','zok-scorers-head'),title=el('strong','','⚽ GOLEJADORS'),close=el('button','','×'),frame=el('iframe');
     d.setAttribute('aria-label','Golejadors de '+category);close.type='button';close.setAttribute('aria-label','Tancar golejadors');close.onclick=()=>d.close();
-    head.append(title,close);frame.title='Golejadors de '+category;const url=new URL('jugadors.html',document.baseURI);url.searchParams.set('v','20261130-golejadors-rapid1');url.searchParams.set('golejadors',category);url.searchParams.set('fastScorers','1');if(playerId)url.searchParams.set('selectedPlayer',playerId);if(playerName)url.searchParams.set('selectedName',playerName);if(teamId)url.searchParams.set('favoriteTeam',teamId);frame.src=url.href;
+    head.append(title,close);frame.title='Golejadors de '+category;const url=new URL('jugadors.html',document.baseURI);url.searchParams.set('v','20261223-golejadors-fitxa1');url.searchParams.set('golejadors',category);url.searchParams.set('fastScorers','1');if(playerId)url.searchParams.set('selectedPlayer',playerId);if(playerName)url.searchParams.set('selectedName',playerName);if(teamId)url.searchParams.set('favoriteTeam',teamId);frame.src=url.href;
     d.append(head,frame);document.body.append(d);
     if(!document.getElementById('zok-scorers-style')){const style=el('style');style.id='zok-scorers-style';style.textContent='.zok-scorers-dialog{box-sizing:border-box;width:min(96vw,640px);max-width:96vw;height:min(calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px),780px);max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px);padding:0;margin:auto;overflow:hidden;border:1px solid #52738a;border-radius:16px;background:#102e47;color:#edf5fc}.zok-scorers-dialog[open]{display:flex;flex-direction:column}.zok-scorers-dialog::backdrop{background:#031321bc}.zok-scorers-head{display:flex;align-items:center;justify-content:space-between;padding:6px 10px;border-bottom:1px solid #35516b;color:#fbc252;flex:none}.zok-scorers-head button{width:36px;height:36px;border:1px solid #52738a;border-radius:10px;background:#214762;color:#fff;font-size:23px;padding:0}.zok-scorers-dialog iframe{display:block;width:100%;min-height:0;flex:1;border:0;background:#102e47}';document.head.append(style);}
     d.addEventListener('close',()=>d.remove(),{once:true});window.ZonaOKOpenQuickActionPanel(d,close);
@@ -4627,6 +4627,60 @@ function zonaokStandingPagerInit(box){
  }
  window.addEventListener('resize',zonaokStandingPagerSchedule);window.visualViewport?.addEventListener('resize',zonaokStandingPagerSchedule);
 }
+/* Una sola capçalera per a la classificació general i la drecera de Favorits. */
+function zonaokStandingBuildHeading(entry,allEntries,onGroups){
+    const fed=window.ZonaOKFederacions;
+    const heading=mk('h3','zok-standing-ranking-heading');
+    const title=mk('span','zok-standing-title',entry.name);heading.append(title);
+    const actions=mk('span','zok-standing-actions');
+    const code=fed?.markFederation(heading,entry,actions)||entry.federation||'HC';
+    heading.append(actions);
+    const isHE=code==='HE',isWS=code==='WS';
+    const leagueId=String(entry.id).replace(/^HE:/,'').split(':')[0];
+    if(!isWS&&/^\d+$/.test(leagueId)){
+      const official=mk('a','zok-standing-action zok-standing-official',isHE?'RFEP':'');
+      official.href=(isHE?'https://www.hockeypatines.fep.es/':'https://www.hoqueipatins.fecapa.cat/')+'?liga='+encodeURIComponent(leagueId)+'&vista=clasificaciones';
+      official.target='_blank';official.rel='noopener noreferrer';
+      official.title='Classificació oficial · '+entry.name;
+      official.setAttribute('aria-label',(isHE?'RFEP':'FECAPA')+' · '+official.title);
+      if(!isHE){
+        // Símbol oficial FCP de fcpatinatge.cat, incorporat al projecte per evitar una petició externa.
+        official.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M5 5.5h14M3 8.5h15.4M2.4 11.5h9.2M3 14.5h8.6M5 17.5h6.6a5.9 5.9 0 0 0 5.9-5.9c0-1.1-.3-2.1-.8-3.1"/></svg>';
+      }
+      actions.append(official);
+    }
+    if(!isWS){
+      const rankButton=mk('button','zok-standing-ranking-button zok-standing-action');
+      rankButton.type='button';
+      rankButton.title='Pronòstic · '+entry.name;
+      rankButton.setAttribute('aria-label','Obrir el pronòstic de la competició de '+entry.name);
+      window.ZonaOKSetRankingLabel(rankButton,'',21);
+      rankButton.addEventListener('click',()=>window.ZonaOKOpenCompetitionRanking?.(entry,undefined,rankButton));
+      actions.append(rankButton);
+    }
+    const family=zokCategoryFamily(entry.name),familyKey=zokCategoryKey(family);
+    const siblingGroups=allEntries.filter(e=>zokCategoryKey(zokCategoryFamily(e.name))===familyKey&&(fed?.federationCode(e)||e.federation||'HC')===code);
+    if(siblingGroups.length>1){
+      const groups=mk('button','zok-standing-action zok-standing-all-groups');
+      groups.type='button';groups.title='Tots els grups · '+family;groups.setAttribute('aria-label',groups.title);
+      groups.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 4v16"/></svg>';
+      groups.onclick=()=>onGroups(family,code);
+      actions.append(groups);
+    }
+    return heading;
+}
+function zonaokStandingShowFamily(family,code,navigate=false){
+  if(navigate){
+    const wanted=code==='HE'?'esp':code==='WS'?'ws':'cat',mode=window.ZonaOKFederacions?.mode;
+    if(mode&&mode!=='all'&&mode!==wanted)document.querySelector('.zok-fed-switch [data-federation="'+wanted+'"]')?.click();
+    const nav=document.querySelector('.zok-bottom-nav [data-tab="classificacions"]');
+    if(nav)nav.click();else selectSection('classificacions');
+  }
+  setStandingScope('all',true);standingSiblingFederation=code;
+  document.getElementById('standing-category-filter').value=family;
+  renderSection('classificacions');
+  requestAnimationFrame(()=>{zonaokStandingPagerLayout();zonaokStandingPagerGoPage(document.getElementById('results-list'),0,false)});
+}
 function renderClassificationSection(box){
   zonaokStandingPagerInit(box);box.scrollTop=0;
   const root=$$('#standings-filters'),club=$$('#standing-club-filter'),category=$$('#standing-category-filter');
@@ -4670,43 +4724,8 @@ function renderClassificationSection(box){
   for(const entry of entries){
     if(!hasCategory(entry,selectedCategory)||!hasClub(entry,selectedClub))continue;
     const card=mk('article','zok-standing-card');card.dataset.groupId=entry.id;
-    const heading=mk('h3','zok-standing-ranking-heading');
-    const title=mk('span','zok-standing-title',entry.name);heading.append(title);
-    const actions=mk('span','zok-standing-actions');
-    const code=fed?.markFederation(heading,entry,actions)||entry.federation||'HC';
-    heading.append(actions);card.append(heading);const page=mk('div','zok-standing-page');page.append(card);box.append(page);
-    const isHE=code==='HE',isWS=code==='WS';
-    const leagueId=String(entry.id).replace(/^HE:/,'').split(':')[0];
-    if(!isWS&&/^\d+$/.test(leagueId)){
-      const official=mk('a','zok-standing-action zok-standing-official',isHE?'RFEP':'');
-      official.href=(isHE?'https://www.hockeypatines.fep.es/':'https://www.hoqueipatins.fecapa.cat/')+'?liga='+encodeURIComponent(leagueId)+'&vista=clasificaciones';
-      official.target='_blank';official.rel='noopener noreferrer';
-      official.title='Classificació oficial · '+entry.name;
-      official.setAttribute('aria-label',(isHE?'RFEP':'FECAPA')+' · '+official.title);
-      if(!isHE){
-        // Símbol oficial FCP de fcpatinatge.cat, incorporat al projecte per evitar una petició externa.
-        official.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M5 5.5h14M3 8.5h15.4M2.4 11.5h9.2M3 14.5h8.6M5 17.5h6.6a5.9 5.9 0 0 0 5.9-5.9c0-1.1-.3-2.1-.8-3.1"/></svg>';
-      }
-      actions.append(official);
-    }
-    if(!isWS){
-      const rankButton=mk('button','zok-standing-ranking-button zok-standing-action');
-      rankButton.type='button';
-      rankButton.title='Pronòstic · '+entry.name;
-      rankButton.setAttribute('aria-label','Obrir el pronòstic de la competició de '+entry.name);
-      window.ZonaOKSetRankingLabel(rankButton,'',21);
-      rankButton.addEventListener('click',()=>window.ZonaOKOpenCompetitionRanking?.(entry,undefined,rankButton));
-      actions.append(rankButton);
-    }
-    const family=zokCategoryFamily(entry.name),familyKey=zokCategoryKey(family);
-    const siblingGroups=allEntries.filter(e=>zokCategoryKey(zokCategoryFamily(e.name))===familyKey&&(fed?.federationCode(e)||e.federation||'HC')===code);
-    if(siblingGroups.length>1){
-      const groups=mk('button','zok-standing-action zok-standing-all-groups');
-      groups.type='button';groups.title='Tots els grups · '+family;groups.setAttribute('aria-label',groups.title);
-      groups.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 4v16"/></svg>';
-      groups.onclick=()=>{setStandingScope('all',true);standingSiblingFederation=code;category.value=family;renderSection('classificacions');requestAnimationFrame(()=>{zonaokStandingPagerLayout();zonaokStandingPagerGoPage(box,0,false)});};
-      actions.append(groups);
-    }
+    const heading=zonaokStandingBuildHeading(entry,allEntries,(family,code)=>zonaokStandingShowFamily(family,code));
+    card.append(heading);const page=mk('div','zok-standing-page');page.append(card);box.append(page);
     const bands=preferent?.get(entry.id);
     const meta=mk('div','zok-standing-meta');
     if(entry.standingsAt)meta.append(mk('small','helper zok-standing-reading','Lectura: '+formatTimestamp(entry.standingsAt)));
@@ -5045,7 +5064,12 @@ window.ZonaOKOpenFavoriteStanding=async(fav,league='')=>{
     .zok-fav-standing-content .zok-fav-standing-card h3{margin:0;padding:6px 7px;min-height:48px;border-radius:11px 11px 0 0;background:#102e47;color:#edf5fc;font-size:clamp(13px,3.8vw,16px);display:flex;align-items:center;justify-content:space-between;gap:6px}
     .zok-fav-standing-content .zok-fav-standing-card h3[data-zok-federation="HE"]{background:#e5a331;color:#10283c}
     .zok-fav-standing-content .zok-fav-standing-card h3[data-zok-federation="WS"]{background:#42c9a5;color:#10283c}
-    .zok-fav-standing-card h3>.zok-fed-label{position:static!important;display:grid;place-items:center;box-sizing:border-box;flex:0 0 38px;width:38px;height:34px;min-width:38px;min-height:34px;padding:0!important;margin:0!important;border:1px solid currentColor;border-radius:8px;line-height:1;font-size:11px;text-align:center;box-shadow:none}
+    .zok-fav-standing-card .zok-standing-title{flex:1 1 auto;min-width:0;line-height:1.15;overflow-wrap:anywhere;font-size:clamp(13px,3.8vw,16px)}
+    .zok-fav-standing-card .zok-standing-actions{display:flex;align-items:center;justify-content:flex-end;gap:4px;flex:none}
+    .zok-fav-standing-card .zok-standing-actions>:is(.zok-fed-label,.zok-standing-action){position:static!important;display:grid;place-items:center;box-sizing:border-box;flex:0 0 38px;width:38px;height:34px;min-width:38px;min-height:34px;padding:0!important;margin:0!important;border:1px solid currentColor;border-radius:8px;line-height:1;font-size:11px;text-align:center;box-shadow:none}
+    .zok-fav-standing-card .zok-standing-action{border:1px solid currentColor;background:#173a57;color:#fbc252;cursor:pointer;text-decoration:none}
+    .zok-fav-standing-card .zok-standing-action:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+    .zok-fav-standing-card .zok-standing-official svg{display:block;width:24px;height:24px;flex:none}
     .zok-fav-standing-card .zok-standing-meta{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:5px 8px;background:#193e57;min-width:0}
     .zok-fav-standing-card .zok-standing-meta:not(:has(> :not([hidden]))){display:none}
     .zok-fav-standing-card .zok-standing-reading{display:block;flex:none;margin:0;padding:0;color:#c5ddeb;background:transparent;font-size:clamp(9px,2.7vw,12px);line-height:1.25;white-space:nowrap}
@@ -5090,7 +5114,13 @@ window.ZonaOKOpenFavoriteStanding=async(fav,league='')=>{
     const [id,g]=found,rows=g.standings,entry={...g,id,name:g.name,rows};
     const bands=isHE?null:window.ZonaOKPreferentStandings?.(store.classifications)?.get(id);
     const card=mk('article','zok-fav-standing-card');content.append(card);
-    const heading=mk('h3','',g.name);fed?.markFederation(heading,g,heading);card.append(heading);
+    const allGroups=Object.entries(fed?.standings(store.classifications||{},isHE?'esp':'cat')||store.classifications||{}).map(([id,item])=>({...item,id,name:String(item.name||id)}));
+    const heading=zonaokStandingBuildHeading(entry,allGroups,(family,code)=>{
+      // Let the shared app-dialog controller restore the underlying page first.
+      d.addEventListener('close',()=>requestAnimationFrame(()=>zonaokStandingShowFamily(family,code,true)),{once:true});
+      d.close();
+    });
+    card.append(heading);
     const meta=mk('div','zok-standing-meta'),at=g.standingsAt||g.capturedAt;
     if(at)meta.append(mk('small','zok-standing-reading','Lectura: '+formatTimestamp(at)));
     const hint=mk('span','zok-standing-scrollhint','Llisca per veure més dades ↔');hint.hidden=true;meta.append(hint);card.append(meta);

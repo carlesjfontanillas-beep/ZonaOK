@@ -270,7 +270,10 @@ function compactProfileHeader(host,head,hero,controls,message,label,nav){
  // Keep the membership selector and all event listeners intact; no second copy.
  label.className='zok-jp-profile-membership';for(const n of [...label.childNodes])if(n.nodeType===3)n.remove();
  label.querySelector('select')?.setAttribute('aria-label','Equip i competició');
- details.append(hero,controls,label);message.remove();host.insertBefore(details,nav);
+ const info=hero.children[1];
+ if(info){info.classList.add('zok-jp-profile-info');const official=controls.querySelector(':scope > .zok-jp-fecapa,:scope > .zok-jp-fecapa-picker');if(official)controls.prepend(official);controls.classList.add('zok-jp-profile-side-controls');info.append(controls);details.append(hero,label);}
+ else details.append(hero,controls,label);
+ message.remove();host.insertBefore(details,nav);
  const disclosure=btn('',()=>{profileDetailsCollapsed=!profileDetailsCollapsed;apply();try{sessionStorage.setItem('zonaok.profile.details.collapsed',profileDetailsCollapsed?'1':'0')}catch{}},'zok-jp-profile-disclosure');
  disclosure.innerHTML=profileChevron;disclosure.setAttribute('aria-controls',details.id);
  function apply(){details.hidden=profileDetailsCollapsed;disclosure.setAttribute('aria-expanded',String(!profileDetailsCollapsed));disclosure.title=profileDetailsCollapsed?'Mostra les dades i els filtres':'Amaga les dades i els filtres';disclosure.setAttribute('aria-label',disclosure.title);}
@@ -684,7 +687,7 @@ async function renderEmbeddedHEScorers(){
  }catch(e){if(token===heScorerRequest&&!active)root.replaceChildren(el('h2','zok-jp-gold',embeddedCategory),el('p','zok-jp-note','No s’han pogut carregar les estadístiques RFEP.'))}
 }
 function renderEmbeddedScorers(){
- active=null;rankHistory=[];search.hidden=true;profile.hidden=false;root.replaceChildren();
+ active=null;rankHistory=[];search.hidden=true;profile.hidden=false;root.replaceChildren();root.classList.add('zok-jp-embedded-scorers');
  if(/^WSE /i.test(embeddedCategory)){renderWSScorers(root,embeddedCategory);return}
  if(window.ZonaOKFederacions?.isState(embeddedCategory)||/^OK LIGA/i.test(embeddedCategory)){renderEmbeddedHEScorers();return}
  const wanted=category({groupName:embeddedCategory}).key.split('|')[1];
@@ -692,7 +695,7 @@ function renderEmbeddedScorers(){
  const season=candidates.map(m=>String(m.seasonId||'')).sort((a,b)=>b.localeCompare(a,'ca',{numeric:true}))[0];
  const peers=candidates.filter(m=>String(m.seasonId||'')===season);
  const label=peers.length?category(peers[0]).label:category({groupName:embeddedCategory}).label;
- root.append(el('h2','zok-jp-gold',label),el('p','zok-jp-note','Tots els grups de la categoria'));
+ root.append(el('h2','zok-jp-gold',label));
  if(!D.loaded){root.append(el('p','zok-jp-note','Carregant golejadors…'));return;}
  const records=goalRecords(peers);
  const selected=embeddedSelectedPlayer(peers);
@@ -1394,6 +1397,7 @@ async function renderWSProfile(){
  if(tab!=='Resum')body.title='Font: WSE · Dades oficials disponibles. — = dada no disponible.';
 }
 function renderProfile(){
+ root.classList.remove('zok-jp-embedded-scorers');
  if(isWS(active))return renderWSProfile();
  if(!combinedIdentity(active))return isHE(active)?renderHEProfile():renderHCProfile();
  if(!unifiedAll&&isHE(active))return renderHEProfile();
