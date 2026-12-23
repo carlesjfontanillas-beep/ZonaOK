@@ -1567,28 +1567,33 @@ body main.app #home-cards.zok-home-paged[data-visors="2"]>.zok-home-official.zok
 body main.app #home-cards.zok-home-paged[data-visors="2"]>.zok-home-official.zok-friendly-card.zok-visor-tight>.match-actions>.zok-friendly-read>.zok-duel-button-glyph{font-size:12px!important;}
 </style>
 <style id="zok-favorite-heading">
-/* Club i equip favorit: títol a l'esquerra, fonts i recompte a la dreta. */
+/* Club i equip favorit: comptador al costat del nom i fonts a la dreta. */
 html body main.app #results-section.zok-favorite-heading > .section-head{
  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,auto);
- align-items:stretch!important;gap:3px 7px!important;margin:0!important;
+ align-items:start!important;gap:3px 7px!important;margin:0!important;
 }
 html body main.app #results-section.zok-favorite-heading > .section-head > div:first-child{display:contents!important}
 html body main.app #results-section.zok-favorite-heading #results-eyebrow{grid-column:1/-1;grid-row:1;margin:0!important}
 html body main.app #results-section.zok-favorite-heading #results-title{
- grid-column:1;grid-row:2;display:flex!important;flex-direction:column;justify-content:space-between;
+ grid-column:1;grid-row:2;display:flex!important;flex-direction:column;justify-content:flex-start;
  min-width:0;margin:0!important;overflow-wrap:anywhere;
 }
 html body.zok-ui-detail main.app #results-section.zok-favorite-heading:not(.hide)>:is(.section-head,#zok-week-hero){margin:0!important}
 html body main.app #results-section.zok-favorite-heading > .section-head > :is(#close-results,.zok-filter-toggle){display:none!important}
 html body main.app #results-section.zok-favorite-heading > .section-head > #results-week:not([hidden]){
- display:flex!important;flex-direction:column-reverse;align-items:flex-end!important;
- grid-column:2;grid-row:2;justify-content:space-between!important;gap:4px!important;min-width:0;width:clamp(124px,43vw,252px);margin:0!important;
+ display:flex!important;flex-direction:column;align-items:flex-end!important;
+ grid-column:2;grid-row:2;justify-content:flex-start!important;gap:0!important;min-width:0;width:auto;margin:0!important;
 }
-html body main.app #results-section.zok-favorite-heading #results-week #results-note{
- text-align:right!important;font-size:clamp(10px,2.9vw,13px)!important;
- font-weight:400!important;line-height:1.2!important;flex:none!important;margin:0!important;
- white-space:normal!important;overflow-wrap:normal!important;
+html body main.app #results-section.zok-favorite-heading #results-week #results-note{display:none!important}
+html body main.app #results-section.zok-favorite-heading .zok-favorite-title-row{display:flex;align-items:center;gap:7px;min-width:0}
+html body main.app #results-section.zok-favorite-heading .zok-favorite-title-row>.zok-favorite-title-text{min-width:0;overflow-wrap:anywhere}
+html body main.app #results-section.zok-favorite-heading .zok-favorite-count{
+ display:grid;place-items:center;box-sizing:border-box;flex:none;width:34px;height:34px;
+ border:1px solid #fbc252;border-radius:50%;background:transparent;color:#fbc252;
+ font-size:15px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;
 }
+html body main.app #results-section.zok-favorite-heading .zok-favorite-count[data-digits="3"]{font-size:12px}
+html body main.app #results-section.zok-favorite-heading .zok-favorite-count[data-digits="4"]{font-size:10px}
 html body main.app #results-section.zok-favorite-heading #results-week .zok-week-federation-links{
  width:100%;justify-content:flex-end;min-width:0;
 }
@@ -4618,9 +4623,25 @@ window.addEventListener('zonaok:agenda-loaded',zonaokConfigureFavoriteNav);
 window.addEventListener('pageshow',zonaokConfigureFavoriteNav);
 window.addEventListener('storage',e=>{if(e.key==='ZONAOK_FAVORITS_V1'||e.key===null)zonaokConfigureFavoriteNav()});
 zonaokConfigureFavoriteNav();
+function syncFavoriteMatchCount(){
+  const badge=document.querySelector('#results-title .zok-favorite-count');
+  if(!badge)return;
+  const note=document.getElementById('results-note')?.textContent||'';
+  const count=note.match(/^\s*(\d+)\s+partits?\b/i)?.[1];
+  badge.textContent=count??'—';
+  badge.dataset.digits=String(count?.length||1);
+  badge.setAttribute('aria-label',count===undefined?'Recompte pendent':count+' '+(count==='1'?'partit':'partits'));
+  badge.title=badge.getAttribute('aria-label');
+}
+new MutationObserver(syncFavoriteMatchCount).observe(document.getElementById('results-note'),{childList:true,characterData:true,subtree:true});
 function setFavoriteTitle(name,suffix='',highlight=true){
   const title=document.getElementById('results-title');if(!title)return;
-  title.replaceChildren(mk('span',highlight?'zok-title-name':'',name));
+  const nameNode=mk('span',(highlight?'zok-title-name ':'')+'zok-favorite-title-text',name);
+  if(title.closest('.zok-favorite-heading')){
+    const row=mk('span','zok-favorite-title-row');
+    const badge=mk('span','zok-favorite-count','—');badge.setAttribute('role','img');
+    row.append(badge,nameNode);title.replaceChildren(row);syncFavoriteMatchCount();
+  }else title.replaceChildren(nameNode);
   if(suffix)title.append(mk('span','zok-title-subtitle',suffix));
 }
 window.ZonaOKSetFavoriteTitle=setFavoriteTitle;
