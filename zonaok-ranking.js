@@ -206,7 +206,7 @@ function renderBcnForecast(panel,result,fmt,data){
 }
 function renderBcnNormativa(panel,result){
  const id=result.bcnRule.league;
- panel.replaceChildren(el('h3','','NORMATIVA · '+result.bcnRule.section+' · '+currentSeason),el('div','zok-pref-note','Circular/TBCN/01/2026-2027. Preval qualsevol circular posterior aplicable.'));
+ panel.replaceChildren(el('h3','','NORMATIVA · '+result.bcnRule.section+' · '+currentSeason));
  const rules={
  '4810':[['Fase 1 i 2 (2.1–2.3)','46 equips; quatre primers de cadascun dels sis grups a Preferent (24, quatre grups de sis); 22 restants a Copa BCN OR (tres grups de 7/8).'],['Campionat i rànquing (2.2 i 2.4)','Primers i segons de Preferent al Campionat de Barcelona; tercers, quarts, cinquens i sisens juguen lliguetes per posicions 9–12, 13–16, 17–20 i 21–24.'],['Copa BCN (3.2)','Primers, segons i dos millors tercers dels tres grups OR a eliminatòries a doble partit; quatre guanyadors a Copa Barcelona.']],
  '4811':[['Fase 1 (3.1)','66 equips; cinc primers de cada grup a Copa BCN Plata; 6è–11è més 12è del grup 1 a Copa FCP; dos darrers de cada grup a Rànquing amb Bronze.'],['Copa BCN i FCP (3.2–3.3)','25 equips en quatre grups de Copa BCN Plata: primers i segons a eliminatòries, quatre guanyadors a Copa Barcelona. Copa FCP: 31 equips en quatre grups, primers i segons a Copa Federació.'],['Rànquing (3.4)','31 equips en quatre grups de 7/8.']],
@@ -219,7 +219,7 @@ function renderBcnNormativa(panel,result){
  for(const [t,n] of rules[id])phaseBox(panel,t,n);
  if(+id>=4813)phaseBox(panel,'Objectiu formatiu','No es celebra Campionat ni Copes.');
  if(+id<=4812)phaseBox(panel,'Nota de calendari','El punt 3.2 indica una data d’eliminatòries de juny de 2026 dins la temporada 2026/27. Data concreta pendent de confirmació.');
- const a=el('a','zok-pref-doc','Consultar circular territorial Barcelona al web oficial FECAPA ↗');a.href='https://www.fcpatinatge.cat/';a.target='_blank';a.rel='noopener noreferrer';panel.append(a);
+ const a=el('a','zok-pref-doc','Circular TBCN 01/2026-27 · FECAPA ↗');a.title='Circular territorial de Barcelona. Preval qualsevol circular posterior aplicable.';a.href='https://www.fcpatinatge.cat/';a.target='_blank';a.rel='noopener noreferrer';panel.append(a);
 }
 function tgnRule(league,groups,rows){
  const id=String(league),cfg={'4817':['Benjamí Or',8],'4818':['Benjamí',17],'4819':['Prebenjamí Or',6],'4820':['Prebenjamí Plata',8],'4821':['Prebenjamí Bronze',12]},c=cfg[id];
@@ -752,7 +752,7 @@ function phaseBox(parent,title,description,open=false){
  const details=el('details','zok-phase-box'),summary=el('summary'),body=el('div','zok-phase-body'),parts=String(title).split(' · '),labels=el('span','zok-phase-labels');details.open=false;
  const icon=/campionat/i.test(parts[0])?'crown':/preferent|copa|elit/i.test(parts[0])?'cup':/rànquing|ranking/i.test(parts[0])?'rank':'group';
  labels.append(el('strong','',parts[0]));if(parts.length>1)labels.append(el('small','',parts.slice(1).join(' · ')));
- summary.append(rankingVisualIcon(icon),labels,rankingVisualIcon('chevron'));if(description)body.append(rankingCompactNote(description,'Detalls de la competició'));details.append(summary,body);parent.append(details);return body;
+ summary.append(rankingVisualIcon(icon),labels,rankingVisualIcon('chevron'));if(description)body.append(parent.closest('.zok-normativa-active')?el('p','zok-normativa-description',description):rankingCompactNote(description,'Detalls de la competició'));details.append(summary,body);parent.append(details);return body;
 }
 function forecastOrder(a,b){return b.coef-a.coef||(a.goalCoef===b.goalCoef?0:(b.goalCoef??-Infinity)-(a.goalCoef??-Infinity))||a.rank-b.rank;}
 function markForecastParticipants(node,rows){node.dataset.forecastParticipants=JSON.stringify(rows.filter(Boolean).map(r=>[String(r.groupId||''),String(r.group||''),String(r.team||'')]));return node;}
@@ -961,7 +961,7 @@ function makeMatchSimulator(result,data){
  venue.addEventListener('focus',()=>{home.close();away.close();});
  const run=el('button','zok-match-sim-run','Calcula el pronòstic');run.type='submit';run.disabled=choices.length<2;
  const note=(v,extra='')=>el('p','zok-pref-note'+(extra?' '+extra:''),v),percent=p=>(p*100).toLocaleString('ca-ES',{maximumFractionDigits:1})+'%';
- box.append(el('h3','','Pronòstic partit'),note('Escriu el nom dels equips i tria la pista.','zok-match-sim-intro'),form,output);
+ box.append(el('h3','','Pronòstic partit'),form,output);
  form.append(fields,run);
  if(choices.length<2)output.append(note('No hi ha dos equips disponibles en aquest rànquing.'));
  let serial=0;
@@ -1023,7 +1023,12 @@ function makeMatchSimulator(result,data){
    }
    result.append(duel,headline,bar,cards,el('div','zok-match-sim-heading','Altres marcadors possibles'),scores,el('small','',p.nHome+' i '+p.nAway+' partits analitzats · Cobertura '+p.coverage.toLowerCase()+(p.neutral?' · Pista neutral':'')));
    box.classList.add('has-result');
-   output.replaceChildren(result,note('Simulació no oficial.'+(p.crossGroup?' Grups diferents: fiabilitat menor.':''),'zok-match-sim-caveat'));
+   const scorerSection=el('section','zok-match-sim-result'),scorerHost=el('div','zok-pred-scorers');
+   scorerSection.append(el('div','zok-match-sim-heading','Golejadors més probables'),scorerHost);
+   output.replaceChildren(result,scorerSection,note('Simulació no oficial.'+(p.crossGroup?' Grups diferents: fiabilitat menor.':''),'zok-match-sim-caveat'));
+   const scorerContext={home:h.team,away:a.team,homeGroup:h.group,awayGroup:a.group,homeLeagueId:data?.competitions?.[h.groupId]?.leagueId,awayLeagueId:data?.competitions?.[a.groupId]?.leagueId};
+   if(typeof window.ZonaOKPrediction.renderSimulationScorers==='function')void window.ZonaOKPrediction.renderSimulationScorers(scorerHost,scorerContext,p,()=>token===serial);
+   else scorerHost.append(note('No s’han pogut carregar les estadístiques individuals.'));
    box.closest('.zok-pref-panel')?.scrollTo(0,0);
   }catch{if(token===serial)output.replaceChildren(note('No s’ha pogut carregar l’històric. Torna-ho a provar.'));}
   finally{if(token===serial)run.disabled=false;}
@@ -1046,10 +1051,11 @@ function mountPreferentTabs(d,scroll,foot,pdfButton,result,fmt,data,initialTab=0
  const labels=['Rànquing','Pronòstic nova fase','Pronòstic partit','Normativa'],buttons=[];let simulator=null;
  function select(index){
   d.classList.toggle('zok-match-sim-active',index===2);
+  panel.classList.toggle('zok-normativa-active',index===3);
   d.classList.toggle('zok-ranking-list-active',index===0);
   buttons.forEach((b,j)=>{b.setAttribute('aria-selected',String(index===j));b.classList.toggle('active',index===j);});
   scroll.hidden=index!==0;scroll.style.display=index===0?'':'none';panel.hidden=index===0;panel.style.display=index===0?'none':'block';
-  try{if(index===1)(result.prefRule?renderPreferent:result.femRule?renderFemForecast:result.seniorRule?renderSeniorForecast:result.bcnRule?renderBcnForecast:result.tgnRule?renderTgnForecast:result.girRule?renderGirForecast:renderPlataForecast)(panel,result,fmt,data);if(index===1){filterTeamForecast(panel,result);styleForecastPanel(panel);}if(index===2||index===3)panel.classList.remove('zok-forecast-visual');if(index===2){if(!simulator)simulator=makeMatchSimulator(result,data);panel.replaceChildren(simulator);}if(index===3)(result.prefRule?renderNormativa:result.femRule?renderFemNormativa:result.seniorRule?renderSeniorNormativa:result.bcnRule?renderBcnNormativa:result.tgnRule?renderTgnNormativa:result.girRule?renderGirNormativa:renderPlataNormativa)(panel,result);if(index===3&&notice.textContent)panel.prepend(notice);}catch(error){console.error('ZonaOK: error en pronòstic',error);panel.replaceChildren(el('div','zok-pref-note','No s’ha pogut generar aquesta consulta. Torna a obrir la finestra per reintentar-ho.'));}panel.scrollTop=0;
+  try{if(index===1)(result.prefRule?renderPreferent:result.femRule?renderFemForecast:result.seniorRule?renderSeniorForecast:result.bcnRule?renderBcnForecast:result.tgnRule?renderTgnForecast:result.girRule?renderGirForecast:renderPlataForecast)(panel,result,fmt,data);if(index===1){filterTeamForecast(panel,result);styleForecastPanel(panel);}if(index===2||index===3)panel.classList.remove('zok-forecast-visual');if(index===2){if(!simulator)simulator=makeMatchSimulator(result,data);panel.replaceChildren(simulator);}if(index===3)(result.prefRule?renderNormativa:result.femRule?renderFemNormativa:result.seniorRule?renderSeniorNormativa:result.bcnRule?renderBcnNormativa:result.tgnRule?renderTgnNormativa:result.girRule?renderGirNormativa:renderPlataNormativa)(panel,result);/* Normativa ja mostra la seva font i advertiments específics: no repetir l’avís de pronòstic. */}catch(error){console.error('ZonaOK: error en pronòstic',error);panel.replaceChildren(el('div','zok-pref-note','No s’ha pogut generar aquesta consulta. Torna a obrir la finestra per reintentar-ho.'));}panel.scrollTop=0;
  }
  labels.forEach((label,index)=>{const b=el('button','',label);b.type='button';b.setAttribute('role','tab');b.addEventListener('click',()=>select(index));buttons.push(b);tabs.append(b);});select(initialTab===1?1:0);
 }

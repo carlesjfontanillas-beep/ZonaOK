@@ -5,7 +5,7 @@
   const selector = [
     "#home-cards .teams .side strong", ".match .teams .side strong",
     ".zok-standing-team-link", ".zok-standing-team-name",
-    ".zok-eq-head > strong", ".zok-eq-teamhead > strong",
+    ".zok-eq-teamhead > strong",
     ".zok-eq-teamline .zok-eq-open > span",
     ".zok-ranking-team-link", ".zok-match-sim-team-name", ".zok-jp-rank-club", "label.zok-favorite-option-label",
     ".zok-friendly-live-side > strong", ".zok-li-team-name"
@@ -76,7 +76,8 @@
       }
       if (longest <= width) continue;
       const wanted = Math.floor(px * Math.max(0, width - .5) / longest * 10) / 10;
-      const floor = Math.min(px, Math.max(8, px * .7));
+      const min = el.closest(".zok-eq-dialog,.zok-ranking-dialog,.zok-standing-card,.zok-jp-standing-table") ? 12 : 8;
+      const floor = Math.min(px, Math.max(min, px * .7));
       updates.push([el, wanted >= floor ? wanted : floor, wanted < floor, label]);
     }
     for (const [el, px, shortened, label] of updates) {

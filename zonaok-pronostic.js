@@ -77,27 +77,30 @@ function allocateGoals(players,total){
  for(let i=0;i<remaining;i++)order[i%order.length].goals++;
  return {players:players.map((x,i)=>({...x,predictedGoals:parts[i].goals})),otherGoals:parts[players.length].goals};
 }
-function scorers(row,p,master,catalog){
+function scorers(row,p,master,catalog,scenario=null){
  const empty=()=>({home:[],away:[],homeOther:0,awayOther:0});
- if(master?.schema!=='zonaok-jugadors-v1'||master.source!=='FECAPA'||!master.players||!master.memberships||!Array.isArray(catalog?.matches))return empty();
+ if(!p?.top?.length||master?.schema!=='zonaok-jugadors-v1'||master.source!=='FECAPA'||!master.players||!master.memberships||!Array.isArray(catalog?.matches))return empty();
  const leagueId=r=>String(r?.leagueId||r?.league||r?.liga||'');
  const g=group(row),h=norm(row.home),a=norm(row.away);
  const target=catalog.matches.filter(f=>f.iso===row.iso&&norm(f.home)===h&&norm(f.away)===a&&(group(f)===g||!group(f))&&(!row.time||!f.time||row.time===f.time));
  const explicit=leagueId(row),inferred=target.length===1?leagueId(target[0]):'';
- if(explicit&&inferred&&explicit!==inferred)return empty();
+ if(!scenario&&explicit&&inferred&&explicit!==inferred)return empty();
  const memberships=Object.values(master.memberships);
  const groupRoster=team=>memberships.filter(x=>x.seasonId===master.seasonId&&norm(x.teamName)===team&&norm(x.groupName||x.leagueName||'')===g);
  let league=explicit||inferred;
- if(!league){
+ if(!scenario&&!league){
   const leagues=new Set([h,a].flatMap(team=>groupRoster(team).map(leagueId)).filter(Boolean));
   if(leagues.size!==1)return empty();
   league=[...leagues][0];
  }
- function side(team,expected,modal){
+ function side(team,expected,modal,selectedLeague=league,selectedGroup=g){
+  if(!selectedLeague||!selectedGroup)return {players:[],otherGoals:0};
   const roster=new Map();
   for(const x of memberships){
-   if(x.seasonId!==master.seasonId||leagueId(x)!==league||norm(x.teamName)!==team)continue;
-   if(g&&x.groupName&&norm(x.groupName)!==g)continue;
+   if(x.seasonId!==master.seasonId||leagueId(x)!==selectedLeague||norm(x.teamName)!==team)continue;
+   // El simulador necessita la pertinença exacta del grup escollit, fins i tot si hi ha equips amb el mateix nom.
+   const membershipGroup=norm(x.groupName||x.leagueName||'');
+   if(scenario?membershipGroup!==selectedGroup:x.groupName&&membershipGroup!==selectedGroup)continue;
    const id=String(x.playerId||''),player=master.players[id],sports=x.sports||{};
    const goals=sports.goals,played=sports.played;
    if(!id||!player||!Number.isInteger(goals)||goals<0||!Number.isInteger(played)||played<1||typeof player.name!=='string'||!player.name.trim())continue;
@@ -119,7 +122,8 @@ function scorers(row,p,master,catalog){
   const players=allocated.players.sort((x,y)=>y.predictedGoals-x.predictedGoals||y.prob-x.prob||x.name.localeCompare(y.name,'ca')).slice(0,8);
   return {players,otherGoals:Math.max(0,modal-players.reduce((sum,x)=>sum+x.predictedGoals,0))};
  }
- const H=side(h,p.lh,p.top[0].h),A=side(a,p.la,p.top[0].a);
+ const H=scenario?side(h,p.lh,p.top[0].h,String(scenario.homeLeagueId||''),norm(scenario.homeGroup)):side(h,p.lh,p.top[0].h);
+ const A=scenario?side(a,p.la,p.top[0].a,String(scenario.awayLeagueId||''),norm(scenario.awayGroup)):side(a,p.la,p.top[0].a);
  return {home:H.players,away:A.players,homeOther:H.otherGoals,awayOther:A.otherGoals};
 }
 const heLeague=r=>String(r?.leagueId||r?.league||'').replace(/^HE:/,'');
@@ -238,11 +242,13 @@ function fitPrediction(d){
  }
  body.scrollTop=0;
 }
-function renderScorers(host,row,p,d,rows){
+function renderScorers(host,row,p,d,rows,scenario=null,isCurrent=()=>Boolean(d?.open)){
+ const active=()=>isCurrent()&&(scenario||host.isConnected);
+ const fit=()=>{if(d?.open)requestAnimationFrame(()=>fitPrediction(d));};
  host.append(el('p','zok-af-muted','Carregant golejadors…'));
- const task=row.federation==='HE'?fetch('esp/fitxes-calculades.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Fitxes HE');return r.json()}).then(packet=>heScorers(row,p,packet)):scorerData(rows).then(([master,catalog])=>scorers(row,p,master,catalog));
- task.then(lists=>{
-  if(!d.open)return;host.replaceChildren();
+ const task=row.federation==='HE'?fetch('esp/fitxes-calculades.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Fitxes HE');return r.json()}).then(packet=>heScorers(row,p,packet)):Promise.resolve(rows).then(scorerData).then(([master,catalog])=>scorers(row,p,master,catalog,scenario));
+ return task.then(lists=>{
+  if(!active())return;host.replaceChildren();
   const max=Math.max(1,...lists.home.map(x=>x.predictedGoals),...lists.away.map(x=>x.predictedGoals),lists.homeOther,lists.awayOther);
   const label=n=>n===1?'1 gol':n+' gols';
   function bar(chart,name,goals,prob,first,compact){
@@ -269,8 +275,14 @@ function renderScorers(host,row,p,d,rows){
    host.append(section)
   }
   if(lists.home.length||lists.away.length)host.append(el('p','zok-af-muted','Gols previstos · % de marcar almenys un gol. Alineacions no confirmades.'));
-  requestAnimationFrame(()=>fitPrediction(d));
- }).catch(()=>{if(d.open){host.replaceChildren(el('p','zok-af-muted','No s’han pogut carregar les estadístiques individuals.'));requestAnimationFrame(()=>fitPrediction(d))}});
+  fit();
+ }).catch(()=>{if(active()){host.replaceChildren(el('p','zok-af-muted','No s’han pogut carregar les estadístiques individuals.'));fit()}});
+}
+function renderSimulationScorers(host,scenario,p,isCurrent){
+ const row={home:scenario.home,away:scenario.away,competition:scenario.homeGroup,iso:p.cutoff};
+ // Reutilitzem les mateixes gràfiques i estadístiques individuals de Pronòstic.
+ // No fem servir l'altre grup ni altres equips si falta cobertura del seleccionat.
+ return renderScorers(host,row,p,null,fullHcHistory(),scenario,isCurrent);
 }
 function favoritePhaseFooter(row){
  if(row.federation==='HE'||typeof root.ZonaOKOpenTeamRanking!=='function')return null;
@@ -308,5 +320,5 @@ function show(row,retro=false){
  }).catch(()=>{if(d.open)content.replaceChildren(el('p','zok-af-muted','No s’han pogut carregar les dades de '+source+'. Torna-ho a provar.'))});
 }
 function button(row){const b=el('button','zok-acta-action zok-prediction-action','▥ Pronòstic');b.type='button';b.setAttribute('aria-label','Pronòstic de '+row.home+' contra '+row.away);if(row.federation!=='HE')b.addEventListener('pointerdown',()=>fullHcHistory().catch(()=>{}),{passive:true});b.onclick=e=>{e.stopPropagation();show(row)};return b}
-root.ZonaOKPrediction={...api,show,button,simulateMatch};
+root.ZonaOKPrediction={...api,show,button,simulateMatch,renderSimulationScorers};
 })(typeof window!=='undefined'?window:globalThis);
