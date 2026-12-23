@@ -1490,6 +1490,17 @@ else if(tab==='Rànquings'){
   else wait.textContent='No s’ha pogut carregar el rànquing. Torna a obrir la pestanya per reintentar.';
  });
 }}
+// Restore the public catalogue filters, not player names typed in the search
+// field, player profiles, photos or any private editor state.
+window.ZonaOKPlayersViewState={
+ read:()=>({scope,order:listOrder,filters:[...filterUI.values()].filter(s=>s.selected!==null).map(s=>({id:s.id,selected:s.selected,label:s.input.value}))}),
+ restore(value){
+  if(!value||filterUI.size!==FILTERS.length)return false;
+  scope=value.scope==='all'?'all':'favorites';listOrder=value.order==='stats'?'stats':'az';
+  for(const s of filterUI.values()){clearFilter(s);const v=Array.isArray(value.filters)?value.filters.find(v=>v?.id===s.id):null;if(v&&typeof v.selected==='string'&&v.selected.length<=120&&typeof v.label==='string'&&v.label.length<=120){s.selected=v.selected;s.input.value=v.label;}}
+  filterOptions();renderList();return true;
+ }
+};
 $('jp-favs').onclick=()=>{scope='favorites';searchInput.value='';renderList()};$('jp-all').onclick=()=>{scope='all';searchInput.value='';renderList()};searchInput.oninput=()=>{if(searchInput.value.trim())warmCatalog(catalogForMode());scheduleListInput(true)};searchInput.addEventListener('keydown',e=>{if(e.key==='Escape'){searchInput.value='';renderList()}else if(e.key==='Enter'){if(listInputTimer!==null){cancelListInput();filterOptions();renderList()}if(!searchInput.value.trim())return;const first=$('jp-list').querySelector('button.zok-jp-row-main');if(first){e.preventDefault();first.click()}}});if(!embeddedCategory){mountFilters();filterOptions();renderList();for(const state of filterUI.values())state.input.addEventListener('focus',()=>warmCatalog(catalogForMode()));}
 function openRequestedPlayer(){const id=new URLSearchParams(location.search).get('playerId');if(id&&byId(id)&&!active&&(embeddedPlayer||embeddedCategory||mode()==='all'||(isWS(id)?mode()==='ws':isHE(id)?mode()==='esp':mode()==='cat'))){if(canOpenPlayer(id)){open(id);return true}}return false}
 window.ZonaOKOpenActaPlayer=id=>{if(!byId(id))return false;open(id);return true};

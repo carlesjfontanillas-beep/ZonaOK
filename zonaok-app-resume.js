@@ -7,7 +7,14 @@
   const current = doc.querySelector('meta[name="zonaok-app-shell"]')?.content;
   if (!current) return;
   let hiddenAt = 0, lastCheck = -Infinity, checking = false, navigating = false;
-  const editing = () => doc.hidden || root.location.hash ||
+  const idleHome = () => {
+    const b=doc.body;
+    if(!b?.classList.contains('zok-ui-home')||b.classList.contains('zok-eq-mode')||b.classList.contains('zok-recent-mode')||b.classList.contains('zok-tournament-in-app')||root.ZonaOKViewResume?.restoring) return false;
+    if(root.scrollY>10||(doc.getElementById('home-cards')?.scrollTop||0)>10)return false;
+    const params=new URLSearchParams(root.location.search);
+    return !params.has('tab')&&!params.has('match')&&!params.has('playerId')&&!params.has('promo');
+  };
+  const editing = () => !idleHome() || doc.hidden || root.location.hash ||
     doc.querySelector('dialog[open], [aria-modal="true"], input:focus, select:focus, textarea:focus, [contenteditable]:focus');
   async function check() {
     if (checking || navigating || editing() || root.navigator.onLine === false ||
@@ -27,6 +34,7 @@
       const target = new URL(root.location.href);
       target.searchParams.set('zok-app', next);
       if (target.href === root.location.href) return;
+      root.ZonaOKViewResume?.save();
       navigating = true;
       root.location.replace(target.href);
     } catch { /* Offline o servidor temporalment indisponible: conserva la vista. */ }

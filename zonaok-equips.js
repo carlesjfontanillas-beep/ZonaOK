@@ -115,6 +115,7 @@ function teamScreen(title,source=document.activeElement){
  teamScreens.set(d,{push});
  d.addEventListener('close',()=>{
    d.remove();teamScreens.delete(d);
+   if(!document.querySelector('dialog.zok-eq-dialog[open]'))clearRosterCache();
    for(const layer of stack.splice(0))layer.body.dispatchEvent(new Event('zok-eq-dismiss'));
    if(source?.isConnected&&document.activeElement===document.body)source.focus({preventScroll:true});
  },{once:true});
@@ -123,9 +124,10 @@ function teamScreen(title,source=document.activeElement){
  return push(source);
 }
 function phase(r){const c=String(r.competition||r.name||''),n=norm(c),m=n.match(/\bFASE\s*(\d+)\b/);return m?'FASE '+m[1]:/CAMPIONAT|CAMPEONATO|COPA ELIT|PLAY OFF|PLAYOFF|FINAL/.test(n)?'COMPETICIONS FINALS':/PREFERENT|COPA CATALANA|GRUPS RANQUING/.test(n)?'NOVA FASE':'LLIGA / FASE REGULAR'}
-const rosterCache=new Map();
+const rosterCache=new Map(),rosterExpiry=new Map();
+function clearRosterCache(){for(const timer of rosterExpiry.values())clearTimeout(timer);rosterExpiry.clear();rosterCache.clear();}
 async function rosterFor(t, onlyLeague=''){
- const f=t.federation;let p=rosterCache.get(f);if(!p){p=(async()=>{const r=await fetch(f==='WS'?'ws/jugadors-parcial.json':f==='HE'?'esp/plantilles.json':'imports/jugadors-master.json.gz',{cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status);if(f==='HE'||f==='WS')return r.json();if(!window.DecompressionStream)throw Error('Descompressió no disponible');return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).json()})();rosterCache.set(f,p);p.catch(()=>rosterCache.delete(f))}
+ const f=t.federation;let p=rosterCache.get(f);if(!p){p=(async()=>{const r=await fetch(f==='WS'?'ws/jugadors-parcial.json':f==='HE'?'esp/plantilles.json':'imports/jugadors-master.json.gz',{cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status);if(f==='HE'||f==='WS')return r.json();if(!window.DecompressionStream)throw Error('Descompressió no disponible');return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).json()})();rosterCache.set(f,p);p.catch(()=>{if(rosterCache.get(f)===p)rosterCache.delete(f)})}
  const data=await p,leagues=new Map();for(const {group,row} of t.groups){const id=String(group.leagueId||group.id).replace(/^WS:/,'').split(':')[0];if(onlyLeague&&id!==onlyLeague)continue;if(!leagues.has(id))leagues.set(id,new Set());if(row.teamId)leagues.get(id).add(String(row.teamId))}
  const exact=(lid,tid,name)=>leagues.has(String(lid))&&(leagues.get(String(lid)).size?leagues.get(String(lid)).has(String(tid)):norm(name)===norm(t.name));
  const players=new Map(),fields=['played','goals','yellowCards','blueCards','redCards'];const add=(id,name,position,stats,group)=>{if(!id||!name)return;id=String(id);if(!players.has(id))players.set(id,{id,name,position,groups:new Map(),acts:new Map(),numbers:new Set()});const p=players.get(id);if(position&&!p.position)p.position=position;if(group&&!p.groups.has(group))p.groups.set(group,stats||{})};
@@ -144,6 +146,9 @@ async function rosterFor(t, onlyLeague=''){
  else{if(data.schema!=='zonaok-jugadors-v1'||data.source!=='FECAPA')throw Error('Dades no vàlides');for(const m of Object.values(data.memberships||{}))if(m.seasonId===data.seasonId&&exact(m.leagueId,m.teamFilterId,m.teamName))add(m.playerId,data.players?.[m.playerId]?.name,m.position,{...m.sports,...m.profileStats},String(m.leagueId)+'|'+m.teamFilterId)}
  if(f==='HC')for(const a of Object.values(data.matchAppearances||{})){const p=players.get(String(a.playerId));if(!p||a.seasonId!==data.seasonId||!exact(a.leagueId,a.teamFilterId,a.teamName)||!a.matchId)continue;const k=a.leagueId+'|'+a.matchId;if(!p.acts.has(k))p.acts.set(k,a);if(Number.isInteger(a.shirtNumber))p.numbers.add(a.shirtNumber);if(!p.position&&a.position==='goalkeeper')p.position=a.position}
  for(const p of players.values()){p.stats={};p.partial=f==='WS'&&p.groups.size===0;const gs=[...p.groups.values()],acts=[...p.acts.values()];for(const k of fields){const vals=gs.map(s=>s[k]);if(gs.length&&vals.every(Number.isInteger)){p.stats[k]=vals.reduce((a,b)=>a+b,0);continue}if(k==='played'){const played=acts.filter(a=>a.participation==='played');if(played.length){p.stats[k]=played.length;p.partial=true}}else{const known=acts.map(a=>a.stats?.[k]).filter(Number.isInteger);if(known.length){p.stats[k]=known.reduce((a,b)=>a+b,0);p.partial=true}}}p.dorsal=p.numbers.size===1?[...p.numbers][0]:'—'}
+ // The inflated HC master is about 95 MB of JSON before JS-object overhead.
+ // Reuse briefly during transitions; never retain it for the life of the tab.
+ if(rosterCache.get(f)===p){clearTimeout(rosterExpiry.get(f));rosterExpiry.set(f,setTimeout(()=>{if(rosterCache.get(f)===p)rosterCache.delete(f);rosterExpiry.delete(f)},15000));}
  return [...players.values()].sort((a,b)=>(a.position==='goalkeeper'?0:1)-(b.position==='goalkeeper'?0:1)||a.name.localeCompare(b.name,'ca'));
 }
 window.ZonaOKFriendlyRoster=async (t,{exactLeague=false}={})=>{
@@ -385,7 +390,7 @@ function renderList(){if(!listBody)return;const b=listBody;b.replaceChildren();c
  if(!visible.length)b.append(el('p','','No hi ha equips amb aquests filtres.'));if(failures.length)b.append(el('p','zok-eq-muted','Cobertura parcial: '+failures.join(', ')));
 }
 function isOpen(){return document.body.classList.contains('zok-eq-mode')}
-function leave(){document.body.classList.remove('zok-eq-mode');if(dialog)dialog.hidden=true;document.querySelectorAll('.zok-eq-nav').forEach(b=>{b.classList.remove('active');b.removeAttribute('aria-current')})}
+function leave(){document.body.classList.remove('zok-eq-mode');if(dialog)dialog.hidden=true;listBody?.replaceChildren();clearRosterCache();document.querySelectorAll('.zok-eq-nav').forEach(b=>{b.classList.remove('active');b.removeAttribute('aria-current')})}
 async function open(){
  if(!isOpen()){favFilter=true;clubFilter='';catFilter='';}
  const main=document.querySelector('main.app');if(!main||!document.getElementById('home-cards')){const u=new URL('index.html',location.href);u.searchParams.set('tab','equips');u.searchParams.set('v','20261209-equips-pagina2');location.href=u.href;return}
@@ -394,6 +399,19 @@ async function open(){
  document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.classList.contains('zok-eq-nav')));document.querySelectorAll('.zok-eq-nav').forEach(b=>b.setAttribute('aria-current','page'));
  window.scrollTo(0,0);if(cache){renderList();return}listBody.textContent='Carregant dades oficials…';try{await load();if(isOpen())renderList()}catch(e){listBody.textContent='No s’han pogut carregar les dades. Torna a obrir Equips.'}
 }
+// Public filter context only; no favorite contents, roster or dialog restoration.
+window.ZonaOKEquipsViewState={
+ read:()=>({favorites:favFilter,club:clubFilter,category:catFilter}),
+ async restore(value,valid=()=>true){
+  if(!value||!isOpen())return false;
+  if(loading)await loading.catch(()=>{});
+  if(!valid()||!isOpen()||!cache)return false;
+  favFilter=value.favorites!==false;
+  clubFilter=typeof value.club==='string'&&clubs.has(value.club)?value.club:'';
+  catFilter=typeof value.category==='string'&&[...teams.values()].some(t=>t.category===value.category||t.competitions.has(value.category))?value.category:'';
+  renderList();return true;
+ }
+};
 function nav(){for(const fixed of document.querySelectorAll('.zok-nav-fixed')){if(fixed.querySelector('.zok-eq-nav'))continue;const b=button('',e=>{e.preventDefault();e.stopPropagation();open()},'navbtn zok-eq-nav');b.title='Equips';b.setAttribute('aria-label','Equips');const s=el('span');s.innerHTML='<svg viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="#fbc252" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7H41V24Q39 37 24 44Q9 37 7 24Z"/><path d="M15 14L29 32H35L37 28H31L19 12M33 14L19 32H13L11 28H17L29 12" stroke="#b6d2e5" stroke-width="2.3"/><circle cx="24" cy="36" r="2" fill="#fbc252" stroke="none"/></svg>';b.append(s);fixed.prepend(b);}}
 function mount(){const style=el('style');style.textContent=`
 .zok-team-link{cursor:pointer}.zok-team-link:focus-visible{outline:2px solid #fbc252;outline-offset:3px;border-radius:4px}

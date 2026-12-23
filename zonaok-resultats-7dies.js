@@ -869,7 +869,7 @@
         const now=new Date();
         setTeamAliases([...rowsInPeriod(combined,'past',now),...rowsInPeriod(combined,'live',now),...rowsInPeriod(combined,'upcoming',now),...rowsInPeriod(combined,'season',now)], data.agendaRows || []);
         periodLoaded=true;
-        selectPeriod(activePeriod);
+        if(!panel.hidden)selectPeriod(activePeriod);
         return true;
       } catch (error) {
         if(!periodLoaded){matches=[];content.replaceChildren(make('div','empty',error.message||'No s’han pogut carregar els partits.'));counter.textContent='0 partits'}
@@ -1124,6 +1124,21 @@
 
     // El botó nou no té data-tab: no interfereix amb el selectSection d'app.js.
     window.ZonaOKRefreshRecent=()=>openResults(true);
+    window.ZonaOKRecentViewState={
+      read:()=>({period:activePeriod,club:clubFilter.value,category:categoryFilter.value}),
+      async restore(value,valid=()=>true){
+        if(!value||panel.hidden)return false;
+        if(pendingLoad)await pendingLoad;
+        if(!valid()||panel.hidden)return false;
+        clubFilter.value=typeof value.club==='string'?value.club.slice(0,120):'';
+        categoryFilter.value=typeof value.category==='string'?value.category.slice(0,120):'';
+        selectPeriod(value.period);return true;
+      }
+    };
+    // Hidden cards are recreated from the retained data on return; don't retain
+    // thousands of DOM nodes during other views.
+    new MutationObserver(()=>{if(panel.hidden)content.replaceChildren()}).observe(panel,{attributes:true,attributeFilter:['hidden']});
+
     window.addEventListener('zonaok:incident-scores',()=>{if(!panel.hidden&&periodLoaded)selectPeriod(activePeriod)});
     let communityFrame=0;
     window.addEventListener('zonaok:community-score',()=>{if(!panel.hidden&&periodLoaded&&activePeriod==='live'&&!communityFrame)communityFrame=requestAnimationFrame(()=>{communityFrame=0;if(!panel.hidden&&activePeriod==='live')renderCards();});});
