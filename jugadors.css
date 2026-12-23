@@ -210,3 +210,8 @@
 .zok-jp-standing-table .zok-standing-pref-second{background:#13364c;color:#9beaff}
 .zok-jp-standing-table .zok-standing-pref-third{background:#492d2d;color:#ffd2b8}
 .zok-jp-standing-table .zok-standing-pref-tie{background:#334653;color:#f2f7fb;border-style:dashed}
+
+/* Icona de pujada de foto coherent amb els controls de ZonaOK. */
+.zok-jp-app .zok-jp-photo-controls > .zok-jp-photo-upload{display:inline-flex;align-items:center;justify-content:center;flex:0 0 34px;width:34px;height:34px;padding:0;color:#fbc252;align-self:center;border-radius:8px}
+.zok-jp-photo-upload svg{width:20px;height:20px;display:block;flex:none}
+.zok-jp-photo-upload:focus-visible{outline:2px solid #fbc252;outline-offset:2px}

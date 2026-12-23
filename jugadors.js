@@ -278,7 +278,9 @@ function compactProfileHeader(host,head,hero,controls,message,label,nav){
 }
 function profilePhotoControls(id){
  const controls=el('div','zok-jp-photo-controls'),message=el('p','zok-jp-note','Foto privada en aquest dispositiu. No s’envia al servidor.');
- const photoButton=btn('Puja o ajusta la foto',()=>editProfilePhoto(id),'zok-jp-btn');photoButton.title='Foto privada en aquest dispositiu. No s’envia al servidor.';controls.append(photoButton);
+ const photoButton=btn('',()=>editProfilePhoto(id),'zok-jp-btn zok-jp-photo-upload');
+ photoButton.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m3 17 5-5 5 5 3-3 5 5M18 10V2m-4 4 4-4 4 4"/></svg>';
+ photoButton.setAttribute('aria-label','Puja o ajusta la foto');photoButton.title='Puja o ajusta la foto · Foto privada en aquest dispositiu';controls.append(photoButton);
  return {controls,message};
 }
 function btn(label,fn,cls='zok-jp-btn'){const n=el('button',cls,label);n.type='button';n.onclick=fn;return n}
