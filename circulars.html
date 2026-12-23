@@ -13,7 +13,7 @@
 <script src="zonaok-admin-device.js?v=20261126-admin-device1" defer></script>
 <script src="zonaok-nav-shared.js?v=20261214-agenda-setmanes1" defer></script>
 <script src="jugadors-nav.js?v=20261209-icones-directes4" defer></script>
-<script src="zonaok-profile.js?v=20261223-circulars-gris1" defer></script>
+<script src="zonaok-profile.js?v=20261223-circulars-preferents1" defer></script>
 
 <script src="zonaok-federacions.js?v=20261212-ws-acta-inapp4" defer></script><style id="zok-circulars-layout">
 .zok-cir-tools.zok-info-controls{margin:0 0 16px;gap:8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
@@ -117,13 +117,13 @@ html.zok-admin-device body.zok-info-page main.app > .mast .zok-profile-panel #re
 <label class="zok-info-inside-field"><span class="zok-info-inside-label">Categoria</span><select id="zok-cir-category"><option value="all">Totes</option><option value="escoleta">Escoleta</option><option value="prebenjami">Prebenjamí</option><option value="benjami">Benjamí</option><option value="alevi">Aleví</option><option value="infantil">Infantil</option><option value="juvenil">Juvenil</option><option value="junior">Júnior</option><option value="minifem">Minifem</option><option value="fem11">Fem11</option><option value="fem13">Fem13</option><option value="fem15">Fem15</option><option value="fem17">Fem17</option><option value="senior">Sènior</option><option value="veterans">Veterans</option><option value="u11">Sub-11 / U11</option><option value="u13">Sub-13 / U13</option><option value="u15">Sub-15 / U15</option><option value="u17">Sub-17 / U17</option><option value="u19">Sub-19 / U19</option><option value="u20">Sub-20 / U20</option><option value="u23">Sub-23 / U23</option></select></label>
 <label class="zok-info-inside-field zok-cir-area-field"><span class="zok-info-inside-label">Àmbit</span><select id="zok-cir-area"><option value="all">Tots els àmbits</option><option value="cat">Catalunya</option><option value="bcn">Barcelona</option><option value="girona">Girona</option><option value="lleida">Lleida</option><option value="tgn">Tarragona</option><option value="rules">Reglaments</option></select></label>
 <label class="zok-info-inside-field zok-cir-search-field"><span class="zok-info-inside-label">Cerca</span><input type="search" id="zok-cir-search" aria-label="Cerca" placeholder="Què busques?"></label>
-</div><p id="zok-cir-status" role="status">Carregant les circulars…</p>
+</div><button id="zok-cir-preferred" type="button" aria-pressed="false">☆ Preferents</button><p id="zok-cir-status" role="status">Carregant les circulars…</p>
 <div class="zok-cir-list" id="zok-cir-results"></div>
 <noscript><a href="circulars-fecapa.html">FECAPA</a> · <a href="circulars-rfep.html">RFEP</a> · <a href="https://europe.worldskate.org/rink-hockey/documentation/">World Skate</a> · <a href="circulars-arc.html">ARC</a></noscript>
 </section>
 <dialog id="zok-cir-detail" aria-labelledby="zok-cir-detail-title">
 <header><span>Resum de la circular</span><form method="dialog"><button type="submit" aria-label="Tanca el resum" autofocus>✕</button></form></header>
-<div class="zok-cir-body"><small id="zok-cir-detail-meta"></small><h2 id="zok-cir-detail-title"></h2><div id="zok-cir-detail-summary"></div><button type="button" id="zok-cir-unread">Marca com a no llegida</button><a id="zok-cir-detail-source" target="_blank" rel="noopener noreferrer">Obre el document oficial ↗</a></div>
+<div class="zok-cir-body"><small id="zok-cir-detail-meta"></small><h2 id="zok-cir-detail-title"></h2><div id="zok-cir-detail-summary"></div><div class="zok-cir-detail-actions"><button type="button" id="zok-cir-unread">Marca com a no llegida</button><button type="button" id="zok-cir-detail-preferred" aria-pressed="false">☆ Marca com a preferent</button></div><a id="zok-cir-detail-source" target="_blank" rel="noopener noreferrer">Obre el document oficial ↗</a></div>
 </dialog>
 </main>
 <nav class="bottom zok-bottom-nav" aria-label="Consultes ràpides">
