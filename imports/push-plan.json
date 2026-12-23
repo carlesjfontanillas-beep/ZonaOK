@@ -1,52 +1,11 @@
 {
   "schema": "zonaok-push-plan-v1",
   "season": "2026/2027",
-  "from": "2026-12-22T08:00:00+01:00",
-  "until": "2026-12-23T08:00:00+01:00",
+  "from": "2026-12-23T08:00:00+01:00",
+  "until": "2026-12-24T08:00:00+01:00",
   "agendaCapturedAt": "2026-12-14T04:04:51Z",
-  "eventCount": 2,
-  "scheduledCount": 2,
+  "eventCount": 0,
+  "scheduledCount": 0,
   "liveConfirmationCount": 0,
-  "events": [
-    {
-      "eventId": "54d5113242619077b9f27b96f06b94e0c861bb9b5e72bcbc4be14a856c5a9fd2",
-      "event": "start",
-      "mode": "scheduled",
-      "scheduledAt": "2026-12-22T21:30:00+01:00",
-      "fixture": {
-        "iso": "2026-12-22",
-        "time": "21:30",
-        "competition": "LCV MÀSTER 50",
-        "home": "UEH VETERANS 50",
-        "away": "GEIEG",
-        "leagueId": "",
-        "matchId": "",
-        "homeLogo": "",
-        "awayLogo": "",
-        "round": "",
-        "category": "LCV MÀSTER 50",
-        "group": ""
-      }
-    },
-    {
-      "eventId": "f3c55fe9fe85624f8143c8102b58276de4950e7c713d3bda1aa2fd6b56c24180",
-      "event": "start",
-      "mode": "scheduled",
-      "scheduledAt": "2026-12-22T21:55:00+01:00",
-      "fixture": {
-        "iso": "2026-12-22",
-        "time": "21:55",
-        "competition": "JÚNIOR PLATA 1",
-        "home": "CLUB PATI VILAFRANCA AKO",
-        "away": "HC VALLS FM LOGISTIC",
-        "leagueId": "",
-        "matchId": "",
-        "homeLogo": "",
-        "awayLogo": "",
-        "round": "",
-        "category": "JÚNIOR PLATA 1",
-        "group": ""
-      }
-    }
-  ]
+  "events": []
 }
