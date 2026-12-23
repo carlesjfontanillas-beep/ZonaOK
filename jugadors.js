@@ -104,7 +104,7 @@ function drawSavedFavorites(favs,modeKey,list,count,status){
   if(ms.length&&canOpenPlayer(p.playerId))appendListPlayerInfo(row,b,p,ms);
   else{
    b.classList.add('zok-jp-list-info');
-   const name=el('strong','zok-jp-list-name',profileDisplayName(p.playerId,p.name));markProfileIdentity(row,p.playerId,name);
+   const name=listName(row,p);
    b.append(name);const subtitle=combinedIdentity(p.playerId)?combinedSubtitle(p.playerId):p.subtitle;if(subtitle)b.append(el('small','zok-jp-list-subtitle',subtitle));
   }
   const placeholder=el('div','zok-jp-avatar','♙');placeholder.setAttribute('aria-hidden','true');
@@ -129,6 +129,35 @@ function uniqueIdentityRows(rows){
  if(mode()!=='all')return rows;
  const found=new Map(rows.map(p=>[p.playerId,p]));
  return rows.filter(p=>!(isHE(p.playerId)&&found.get(identityPairs.get(p.playerId))?.name))
+}
+// The compact index is regenerated from the official acts on every Pages
+// publication. No full player profiles or unrelated team requests needed.
+let shirtIndex=null;
+function typicalShirt(id){
+ const tally=new Map();
+ for(const pid of combinedIdentity(id)?pairedIds(id):[id])for(const entry of shirtIndex?.[pid]||[]){
+  if(!Array.isArray(entry))continue;
+  const [number,count,date]=entry;if(!Number.isInteger(number)||number<0||number>999||!Number.isInteger(count)||count<=0)continue;
+  const old=tally.get(number)||[number,0,''];old[1]+=count;if(typeof date==='string'&&date>old[2])old[2]=date;tally.set(number,old);
+ }
+ return [...tally.values()].sort((a,b)=>b[1]-a[1]||b[2].localeCompare(a[2])||a[0]-b[0])[0];
+}
+function paintListShirt(host,id){
+ const old=host.querySelector(':scope > .zok-jp-shirt-number');
+ const item=typicalShirt(id);
+ if(!item){old?.remove();return;}
+ const [number,count]=item,badge=old||el('span','zok-jp-shirt-number');
+ badge.textContent=String(number);badge.title='Dorsal habitual · '+count+' '+(count===1?'acta':'actes');badge.setAttribute('aria-label','Dorsal '+number);if(!old)host.prepend(badge);
+}
+function listName(row,p){
+ const name=el('strong','zok-jp-list-name',profileDisplayName(p.playerId,p.name));name.dataset.shirtPlayer=p.playerId;markProfileIdentity(row,p.playerId,name);paintListShirt(name,p.playerId);return name;
+}
+function loadShirtIndex(){
+ return Promise.resolve(D.readBlock?.('dorsals.json')).then(packet=>{
+  if(packet?.schema!=='zonaok-dorsals-v1'||!packet.players||typeof packet.players!=='object'||Array.isArray(packet.players))return;
+  shirtIndex=packet.players;
+  for(const node of search.querySelectorAll('.zok-jp-list-name[data-shirt-player]'))paintListShirt(node,node.dataset.shirtPlayer);
+ }).catch(()=>{});
 }
 function markProfileIdentity(node,id,host){
  window.ZonaOKFederacions?.markFederation(node,combinedIdentity(id)?'HC':fed(id),host);
@@ -490,7 +519,7 @@ function appendListPlayerInfo(row,b,p,ms){
  const keeper=!mixed&&displayMembers.some(x=>x.position==='goalkeeper');
  if(keeper)row.classList.add('zok-jp-row-keeper');
  b.classList.add('zok-jp-list-info');
- const name=el('strong','zok-jp-list-name',profileDisplayName(p.playerId,p.name));markProfileIdentity(row,p.playerId,name);
+ const name=listName(row,p);
  const subtitle=el('small','zok-jp-list-subtitle',combinedIdentity(p.playerId)?combinedSubtitle(p.playerId):(isHE(p.playerId)||isWS(p.playerId))?[...new Set(ms.map(m=>[m.clubName,m.groupName].filter(Boolean).join(' · ')))].join(' / '):playerSubtitle(p.playerId,ms));
  const line=el('span','zok-jp-list-statline');
  const position=el('span','zok-jp-list-position',mixed?'Posició a revisar':keeper?'🥅 Porter':displayMembers.some(x=>x.position==='field')?'Pista':'Posició no verificada');
@@ -1457,6 +1486,6 @@ window.addEventListener('storage',e=>{if(!active&&(!e.key||['zonaok.jugadors.pre
 window.addEventListener('zonaok:ws-jugadors-loaded',()=>{if(embeddedCategory&&!active)renderEmbeddedScorers();else refreshUnified()});
 window.addEventListener('zonaok:federacio-canvi',()=>refreshUnified(true));
 window.addEventListener('pageshow',e=>{if(e.persisted){if(embeddedCategory){active?renderProfile():renderEmbeddedScorers();return}refreshUnified();if(active)renderProfile()}});
-if(!embeddedCategory){refreshUnified();document.addEventListener('DOMContentLoaded',()=>{if(!active&&!pendingFavorite)renderList();},{once:true});}
+if(!embeddedCategory){refreshUnified();void loadShirtIndex();document.addEventListener('DOMContentLoaded',()=>{if(!active&&!pendingFavorite)renderList();},{once:true});}
 })();
 

@@ -21,6 +21,32 @@ if(!D.players.length||!D.memberships.length)throw Error('Empty player index');
 const revision=crypto.createHash('sha256').update(masterRaw).update(fixturesRaw).update(yearsRaw).update(source('jugadors-data.js')).digest('hex').slice(0,20);
 const out=path.join(root,'jugadors-blocs');fs.mkdirSync(out,{recursive:true});
 const buckets=new Map(),fixtureGroups=new Map(),teams=[],teamMap=new Map();
+// One official acta appearance per player/match. Conflicts for the same
+// fixture are omitted, not counted twice. Store frequency and latest date
+// so a combined HC/HE identity uses the mode over both sets of acts.
+const shirtAppearances=new Map();
+function addShirt(id,league,match,number,date){
+ if(!/^(?:(?:HE|WS):)?[1-9]\d*$/.test(id)||!league||!match||!Number.isInteger(number)||number<0||number>999)return;
+ const key=String(league)+'|'+String(match);
+ if(!shirtAppearances.has(id))shirtAppearances.set(id,new Map());
+ const games=shirtAppearances.get(id),old=games.get(key);
+ if(old===null)return;
+ const day=/^\d{4}-\d{2}-\d{2}$/.test(date||'')?date:'';
+ if(old&&old[0]!==number){games.set(key,null);return;}
+ games.set(key,[number,old&&old[1]>day?old[1]:day]);
+}
+function shirtCounts(){
+ const result={};
+ for(const [id,games] of shirtAppearances){
+  const tally=new Map();
+  for(const a of games.values()){
+   if(!a)continue;const [number,date]=a,old=tally.get(number)||[number,0,''];
+   old[1]++;if(date>old[2])old[2]=date;tally.set(number,old);
+  }
+  if(tally.size)result[id]=[...tally.values()].sort((a,b)=>a[0]-b[0]);
+ }
+ return result;
+}
 const index=D.players.map(p=>{
  const memberships=D.list(p.playerId);
  const refs=memberships.map(m=>{
@@ -31,7 +57,9 @@ const index=D.players.map(p=>{
  });
  const block=String(Number(p.playerId)%256).padStart(3,'0');
  if(!buckets.has(block))buckets.set(block,{});
- buckets.get(block)[p.playerId]=[p,memberships,D.matchesFor(p.playerId)];
+ const appearances=D.matchesFor(p.playerId);
+ for(const a of appearances)if(a.actaUrl&&['listed','played'].includes(a.participation))addShirt(p.playerId,a.leagueId,a.matchId,a.shirtNumber,a.fixture?.date);
+ buckets.get(block)[p.playerId]=[p,memberships,appearances];
  return [p.playerId,p.name,p.birthYear??null,refs];
 });
 const keys=['iso','time','competition','groupName','leagueId','league','home','away','homeTeamId','awayTeamId','homeFilterId','awayFilterId','homeScore','awayScore','officialMatchId','matchId','status','friendly','isFriendly','actaState','scoreSource','scoreUpdatedAt','venue','round'];
@@ -68,7 +96,9 @@ async function extra(){
   vm.runInContext(String(source('zonaok-rfep-preview.js')),ctx);
   const a=JSON.parse(source('esp/jugadors-parcial.json')),league=JSON.parse(source('esp/classificacions.json'));
   const detail=readRows('esp/fitxes-calculades.json'),byId=new Map();
-  for(const row of detail){const id='HE:'+row.playerId;if(!byId.has(id))byId.set(id,[]);byId.get(id).push(row);}
+  for(const row of detail){const id='HE:'+row.playerId;if(!byId.has(id))byId.set(id,[]);byId.get(id).push(row);
+   for(const a of row.matches||[])if(a.listedOnActa===true&&a.source==='RFEP-acta')addShirt(id,row.leagueId,a.matchId,a.shirtNumber,a.iso);
+  }
   const raw=ctx.module.exports.normalizePlayers(a,league,null);
   const players=raw.map(p=>({playerId:p.id,id:p.id,name:p.name,federation:'HE',memberships:p.memberships.map(m=>{
    const {matches,keeperMatches,...info}=m;
@@ -87,6 +117,7 @@ async function extra(){
   for(const row of fixtures){
    for(const p of F.wsActa(row)?.report?.rows||[]){
     const id='WS:'+p.playerId;if(!apps.has(id))apps.set(id,[]);
+    addShirt(id,row.leagueId,row.officialMatchId||row.matchId,p.shirtNumber,row.iso);
     apps.get(id).push({...p,...row,date:row.iso,opponent:p.side==='home'?row.away:row.home,matchId:row.officialMatchId,leagueId:row.leagueId});
    }
   }
@@ -98,4 +129,4 @@ async function extra(){
   }),rev.digest('hex').slice(0,20));
  }catch(e){console.warn('WS blocks unavailable:',e.message);}
 }
-extra().catch(e=>{console.error(e);process.exitCode=1;});
+extra().then(()=>{const players=shirtCounts();write('dorsals.json',{schema:'zonaok-dorsals-v1',players});console.log('Dorsals:',Object.keys(players).length);}).catch(e=>{console.error(e);process.exitCode=1;});
