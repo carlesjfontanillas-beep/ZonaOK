@@ -7,7 +7,7 @@
  const state=new Map(),buttons=new Map();
  const pages=[
   {id:'zok-equips-page',key:'equips',header:'.zok-eq-pageheading',targets:'.zok-eq-filters,.zok-eq-body > .zok-eq-tabs'},
-  {id:'results-section',key:'classificacions',header:'.section-head',targets:'#standings-filters > :not(.zok-standing-scope)'},
+  {id:'results-section',key:'classificacions',header:'.section-head',targets:'#standings-filters'},
   {id:'zok-resultats-7dies',key:'partits',header:'.section-head',targets:'.zok-recent-filters'},
   {id:'jp-search-panel',key:'jugadors',header:'.section-head',targets:'.zok-jp-segment,.zok-jp-search-line,.zok-jp-filters,#jp-suggestions'}
  ];
@@ -32,7 +32,7 @@
  html body main.app #zok-resultats-7dies>.section-head>.section-tag{margin-left:auto!important}
  html body main.app #zok-resultats-7dies>.section-head>.zok-filter-toggle{margin-left:0!important}
  html body main.app #zok-equips-page.zok-filters-collapsed :is(.zok-eq-filters,.zok-eq-body > .zok-eq-tabs),
- html body[data-zok-ui-tab="classificacions"] main.app #results-section.zok-filters-collapsed #standings-filters > :not(.zok-standing-scope),
+ html body[data-zok-ui-tab="classificacions"] main.app #results-section.zok-filters-collapsed #standings-filters,
  html body main.app #zok-resultats-7dies.zok-filters-collapsed .zok-recent-filters,
  html body main.app #jp-search-panel.zok-filters-collapsed :is(.zok-jp-segment,.zok-jp-search-line,.zok-jp-filters,#jp-suggestions){display:none!important}
  html body[data-zok-ui-tab="classificacions"] main.app #results-section.zok-filters-collapsed #standings-filters{row-gap:0!important}

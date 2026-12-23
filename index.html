@@ -263,13 +263,26 @@ body[data-zok-ui-tab="classificacions"] #results-list.cards{gap:0!important;grid
 </style>
 <style id="zonaok-classificacions-card-layout">
 /* Classificacions: una targeta llegible per grup, amb scroll horitzontal propi. */
-/* El scroll és el del document: la capçalera i la botonera romanen fixes.
-   Els grups més alts no tenen punt de snap: Safari deixa llegir totes les files. */
-html:has(body.zok-ui-detail[data-zok-ui-tab="classificacions"]:not(.zok-eq-mode):not(.zok-recent-mode)){scroll-snap-type:y proximity}
-body.zok-ui-detail[data-zok-ui-tab="classificacions"] #results-section>.section-head{scroll-snap-align:start}
+/* Visor paginat de classificacions, com el d'Inici. Cada pàgina ocupa
+   exactament l'espai disponible entre els controls i la botonera fixa. */
+html:has(body.zok-standing-paging-active.zok-ui-detail[data-zok-ui-tab="classificacions"]:not(.zok-eq-mode):not(.zok-recent-mode)),
+body.zok-standing-paging-active.zok-ui-detail[data-zok-ui-tab="classificacions"]:not(.zok-eq-mode):not(.zok-recent-mode){overflow:hidden!important;overscroll-behavior-y:none}
 html body.zok-ui-detail[data-zok-ui-tab="classificacions"] main.app #results-list.cards{gap:7px!important;row-gap:7px!important}
-#results-list .zok-standing-card{display:flex;flex-direction:column;min-width:0;width:100%;margin:0;min-height:0;border:1px solid #45627a;border-radius:12px;scroll-snap-align:center;scroll-snap-stop:normal}
-#results-list .zok-standing-card.zok-standing-tall{scroll-snap-align:none}
+#results-list .zok-standing-page{min-width:0;width:100%;margin:0}
+#results-list .zok-standing-card{display:flex;flex-direction:column;min-width:0;width:100%;margin:0;min-height:0;border:1px solid #45627a;border-radius:12px}
+html body.zok-standing-paging-active.zok-ui-detail[data-zok-ui-tab="classificacions"]:not(.zok-eq-mode):not(.zok-recent-mode) main.app #results-list.zok-standing-paged{
+ height:var(--zok-standing-viewport)!important;max-height:var(--zok-standing-viewport)!important;min-height:0!important;flex:none!important;
+ display:flex!important;flex-direction:column;gap:7px!important;overflow-y:auto!important;overflow-x:hidden!important;
+ overscroll-behavior-y:contain;scroll-snap-type:y mandatory;scrollbar-width:none;overflow-anchor:none;box-sizing:border-box;touch-action:auto;
+}
+#results-list.zok-standing-paged::-webkit-scrollbar{display:none}
+#results-list.zok-standing-paged>.zok-standing-page{display:flex;align-items:center;justify-content:center;flex:0 0 var(--zok-standing-viewport);height:var(--zok-standing-viewport);max-height:var(--zok-standing-viewport);min-height:0;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always}
+#results-list.zok-standing-paged .zok-standing-card{max-height:100%;overflow:hidden;flex:none}
+#results-list.zok-standing-paged .zok-standing-card>:is(.zok-standing-ranking-heading,.zok-standing-meta){flex:none}
+#results-list.zok-standing-paged .zok-standing-card .standings-wrap{flex:0 1 auto;min-height:0;overflow:auto;overscroll-behavior-y:contain;touch-action:auto}
+#results-list.zok-standing-paged .zok-standing-card table.standings td{height:clamp(34px,calc((var(--zok-standing-viewport) - 108px)/var(--zok-standing-rows,8)),60px);padding-block:5px}
+#results-list.zok-standing-paged .zok-standing-card table.standings th{position:sticky;top:0;z-index:4}
+#results-list.zok-standing-paged .zok-standing-card table.standings th:nth-child(-n+2){z-index:5}
 #results-list .zok-standing-card>.zok-standing-ranking-heading{border-radius:11px 11px 0 0!important}
 
 #results-list .zok-standing-card>.zok-standing-ranking-heading{margin:0!important;gap:6px;min-height:48px;padding:6px 7px!important}
@@ -4496,7 +4509,97 @@ async function zonaokOpenStandingTeamMatches(entry,row,display,sourceButton=docu
 
 window.ZonaOKOpenRankingTeamHistory=(entry,row,source)=>zonaokOpenStandingTeamMatches(entry,row,zonaokStandingDisplayName(entry.id,row.team),source);
 
+/* El mateix visor independent d'Inici, amb scroll intern només si
+   una classificació conté més files de les que caben. */
+let zokStandingPagerFrame=0,zokStandingPagerHeight=0,zokStandingPagerReady=false;
+function zonaokStandingPagerActive(){
+ const b=document.body;return b.classList.contains('zok-ui-detail')&&b.dataset.zokUiTab==='classificacions'&&!b.classList.contains('zok-eq-mode')&&!b.classList.contains('zok-recent-mode');
+}
+function zonaokStandingPagerSchedule(){
+ if(zokStandingPagerFrame)return;zokStandingPagerFrame=requestAnimationFrame(()=>{zokStandingPagerFrame=0;zonaokStandingPagerLayout()});
+}
+function zonaokStandingPagerLayout(){
+ const box=document.getElementById('results-list'),nav=document.querySelector('.zok-bottom-nav'),body=document.body;
+ const pages=[...box.children].filter(e=>e.classList.contains('zok-standing-page'));
+ const active=zonaokStandingPagerActive()&&pages.length&&pages.length===box.children.length&&!!nav;
+ const was=box.classList.contains('zok-standing-paged');
+ const old=zokStandingPagerHeight,selected=old?Math.round(box.scrollTop/(old+7)):0;
+ if(active&&!was)window.scrollTo({top:0,behavior:'instant'});
+ const viewport=window.visualViewport?window.visualViewport.height+window.visualViewport.offsetTop:innerHeight;
+ const top=box.getBoundingClientRect().top,bottom=Math.min(viewport,nav?.getBoundingClientRect().top||viewport);
+ const height=Math.floor(bottom-top-4);
+ // En paisatge molt baix o amb el teclat obert no bloquegem el document.
+ if(!active||height<205){
+  if(body.classList.contains('zok-standing-paging-active'))body.classList.remove('zok-standing-paging-active');
+  if(box.classList.contains('zok-standing-paged'))box.classList.remove('zok-standing-paged');
+  zokStandingPagerHeight=0;return;
+ }
+ if(!body.classList.contains('zok-standing-paging-active'))body.classList.add('zok-standing-paging-active');
+ if(!box.classList.contains('zok-standing-paged'))box.classList.add('zok-standing-paged');
+ if(old!==height||!was){
+  zokStandingPagerHeight=height;box.style.setProperty('--zok-standing-viewport',height+'px');
+  box.scrollTo({top:Math.max(0,Math.min(pages.length-1,selected))*(height+7),behavior:'instant'});
+ }
+}
+function zonaokStandingPagerGoPage(box,n,smooth=true){
+ if(!box.classList.contains('zok-standing-paged')||!zokStandingPagerHeight)return;
+ const page=Math.max(0,Math.min(box.querySelectorAll(':scope>.zok-standing-page').length-1,n));
+ box.scrollTo({top:page*(zokStandingPagerHeight+7),behavior:smooth&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'instant'});
+}
+function zonaokStandingPagerInit(box){
+ if(zokStandingPagerReady)return;zokStandingPagerReady=true;
+ const now=()=>Math.round(box.scrollTop/Math.max(1,zokStandingPagerHeight+7));
+ const enabled=()=>box.classList.contains('zok-standing-paged')&&zonaokStandingPagerActive();
+ const inner=(target,dir)=>{const w=target?.closest?.('.standings-wrap');return !!w&&w.scrollHeight>w.clientHeight+1&&(dir>0?w.scrollTop<w.scrollHeight-w.clientHeight-1:w.scrollTop>1);};
+ // Una ràfega de roda/trackpad és un sol salt; si comença dins d'una
+ // taula llarga, deixa llegir les files fins al límit en aquella ràfega.
+ let wheelMode='',wheelTimer=0;
+ box.addEventListener('wheel',e=>{
+  if(!enabled()||e.ctrlKey||Math.abs(e.deltaY)<=Math.max(2,Math.abs(e.deltaX)*1.2))return;
+  const dir=Math.sign(e.deltaY);
+  if(!wheelMode){wheelMode=inner(e.target,dir)?'inner':'page';if(wheelMode==='page')zonaokStandingPagerGoPage(box,now()+dir);}
+  clearTimeout(wheelTimer);wheelTimer=setTimeout(()=>{wheelMode=''},180);
+  if(wheelMode==='page'&&e.cancelable)e.preventDefault();
+ },{passive:false});
+ // Un gest de dit vertical canvia un grup; la mateixa taula conserva el
+ // gest horitzontal i els gestos verticals interns si encara té files.
+ let gesture=null;
+ box.addEventListener('touchstart',e=>{
+  if(!enabled()||e.touches.length!==1){gesture=null;return;}
+  const t=e.touches[0];gesture={x:t.clientX,y:t.clientY,lastY:t.clientY,target:e.target,page:now(),mode:'',dir:0};
+ },{passive:true});
+ box.addEventListener('touchmove',e=>{
+  if(!gesture||e.touches.length!==1){gesture=null;return;}
+  const t=e.touches[0],dx=t.clientX-gesture.x,dy=t.clientY-gesture.y;gesture.lastY=t.clientY;
+  if(!gesture.mode&&Math.max(Math.abs(dx),Math.abs(dy))>=6){
+   gesture.dir=dy<0?1:-1;gesture.mode=Math.abs(dy)>Math.abs(dx)*1.2?(inner(gesture.target,gesture.dir)?'inner':'page'):'horizontal';
+  }
+  if(gesture.mode==='page'&&e.cancelable)e.preventDefault();
+ },{passive:false});
+ box.addEventListener('touchend',e=>{
+  if(!gesture)return;const g=gesture;gesture=null;
+  if(g.mode==='page'&&Math.abs(g.lastY-g.y)>=35){if(e.cancelable)e.preventDefault();zonaokStandingPagerGoPage(box,g.page+g.dir);}
+ },{passive:false});
+ box.addEventListener('touchcancel',()=>{gesture=null},{passive:true});
+ box.addEventListener('keydown',e=>{
+  if(!enabled()||!['PageDown','PageUp'].includes(e.key))return;
+  const dir=e.key==='PageDown'?1:-1;if(inner(e.target,dir))return;
+  e.preventDefault();zonaokStandingPagerGoPage(box,now()+dir);
+ });
+ const section=document.getElementById('results-section');
+ new MutationObserver(()=>{
+  if(!zonaokStandingPagerActive()){if(document.body.classList.contains('zok-standing-paging-active'))document.body.classList.remove('zok-standing-paging-active');if(box.classList.contains('zok-standing-paged'))box.classList.remove('zok-standing-paged');zokStandingPagerHeight=0;}
+  else zonaokStandingPagerSchedule();
+ }).observe(document.body,{attributes:true,attributeFilter:['class','data-zok-ui-tab']});
+ new MutationObserver(zonaokStandingPagerSchedule).observe(section,{attributes:true,attributeFilter:['class','hidden']});
+ if(typeof ResizeObserver==='function'){
+  const ob=new ResizeObserver(zonaokStandingPagerSchedule);
+  for(const node of document.querySelectorAll('main.app,main.app>.mast,#results-section>.section-head,#standings-filters,#zonaok-classificacions-status,.zok-bottom-nav'))ob.observe(node);
+ }
+ window.addEventListener('resize',zonaokStandingPagerSchedule);window.visualViewport?.addEventListener('resize',zonaokStandingPagerSchedule);
+}
 function renderClassificationSection(box){
+  zonaokStandingPagerInit(box);box.scrollTop=0;
   const root=$$('#standings-filters'),club=$$('#standing-club-filter'),category=$$('#standing-category-filter');
   root.hidden=false;
   const fed=window.ZonaOKFederacions;const mergedClass=fed?.standings(store.classifications||{})||store.classifications||{};
@@ -4542,7 +4645,7 @@ function renderClassificationSection(box){
     const title=mk('span','zok-standing-title',entry.name);heading.append(title);
     const actions=mk('span','zok-standing-actions');
     const code=fed?.markFederation(heading,entry,actions)||entry.federation||'HC';
-    heading.append(actions);card.append(heading);box.append(card);
+    heading.append(actions);card.append(heading);const page=mk('div','zok-standing-page');page.append(card);box.append(page);
     const isHE=code==='HE',isWS=code==='WS';
     const leagueId=String(entry.id).replace(/^HE:/,'').split(':')[0];
     if(!isWS&&/^\d+$/.test(leagueId)){
@@ -4572,7 +4675,7 @@ function renderClassificationSection(box){
       const groups=mk('button','zok-standing-action zok-standing-all-groups');
       groups.type='button';groups.title='Tots els grups · '+family;groups.setAttribute('aria-label',groups.title);
       groups.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 4v16"/></svg>';
-      groups.onclick=()=>{setStandingScope('all',true);standingSiblingFederation=code;category.value=family;renderSection('classificacions');requestAnimationFrame(()=>{const first=box.querySelector('.zok-standing-card');first?.scrollIntoView({block:first.classList.contains('zok-standing-tall')?'start':'center'});});};
+      groups.onclick=()=>{setStandingScope('all',true);standingSiblingFederation=code;category.value=family;renderSection('classificacions');requestAnimationFrame(()=>{zonaokStandingPagerLayout();zonaokStandingPagerGoPage(box,0,false)});};
       actions.append(groups);
     }
     const bands=preferent?.get(entry.id);
@@ -4581,7 +4684,7 @@ function renderClassificationSection(box){
     card.append(meta);
     const rows=entry.rows;
     if(!rows.length){card.append(mk('div','empty','Classificació pendent d’importar des de Safari.'));continue;}
-    any=true;
+    any=true;card.style.setProperty('--zok-standing-rows',String(rows.length));
     const statLabels={PTS:'Pts',PJ:'PJ',PG:'PG',PE:'PE',PP:'PP',GF:'GF',GC:'GC',DIF:'DIF',SAN:'SAN'};
     const statKeys=[...new Set(rows.flatMap(row=>Object.keys(row.stats||{})))];
     const columns=[['pos','Pos.'],['team','Equip'],...statKeys.map(key=>['stats.'+key,statLabels[key]||key]),...(statKeys.length?[]:[['played','PJ'],['gf','GF'],['ga','GC'],['difference','DIF'],['points','Pts']])];
@@ -4612,11 +4715,9 @@ function renderClassificationSection(box){
       table.style.width=width+'px';
       const extraCount=Math.max(1,columns.length-2);
       [...colgroup.children].forEach((col,i)=>col.style.width=(fixed[i]+(i>=2?(width-total)/extraCount:0))+'px');
-      hint.hidden=width<=available+1;wrap.tabIndex=hint.hidden?-1:0;
-      const viewport=window.visualViewport?.height||innerHeight;
-      const mastHeight=document.querySelector('main.app>.mast')?.getBoundingClientRect().height||64;
-      const bottomHeight=document.querySelector('.zok-bottom-nav')?.getBoundingClientRect().height||66;
-      card.classList.toggle('zok-standing-tall',card.getBoundingClientRect().height>viewport-mastHeight-bottomHeight-16);
+      const moreX=width>available+1,moreY=wrap.scrollHeight>wrap.clientHeight+1;
+      hint.textContent=moreX&&moreY?'Més dades ↔ · Més equips ↕':moreY?'Més equips ↕':'Llisca per veure més dades ↔';
+      hint.hidden=!moreX&&!moreY;wrap.tabIndex=hint.hidden?-1:0;
     };
     resize();
     if(typeof ResizeObserver==='function'){const observer=new ResizeObserver(()=>{if(!wrap.isConnected)observer.disconnect();else resize();});observer.observe(wrap);wrap._zokStandingResize=observer;}
@@ -4627,6 +4728,7 @@ function renderClassificationSection(box){
     standingScope==='favorites'&&!favTeams.length?'Selecciona equips a Favorits o prem Totes per veure les classificacions.':
     standingScope==='favorites'&&!entries.length?'No hi ha classificacions disponibles dels equips favorits. Prem Totes per consultar les altres.':
     'No hi ha classificacions que coincideixin amb aquests filtres.'));
+  zonaokStandingPagerSchedule();
 }
 function zonaokFavoriteState(){try{return JSON.parse(localStorage.getItem('ZONAOK_FAVORITS_V1')||'{}')}catch(_){return {}}}
 function zonaokFavoriteClub(i){return zonaokFavoriteState().clubs?.[i]||''}
@@ -4676,7 +4778,7 @@ function setFavoriteTitle(name,suffix='',highlight=true){
   if(suffix)title.append(mk('span','zok-title-subtitle',suffix));
 }
 window.ZonaOKSetFavoriteTitle=setFavoriteTitle;
-function renderSection(key){const section=SECTIONS[key]||({name:/^favclub\d+$/.test(key)?((zonaokFavoriteClub(Number(key.replace('favclub',''))-1)||'Club favorit')+' · Setmana'):/^favteam\d+$/.test(key)?(()=>{const f=zonaokFavoriteTeam(Number(key.replace('favteam',''))-1);return f?(f.name||f.team)+' · '+f.category:'Equip favorit'})():key,msg:'Partits del favorit',source:BASE,ids:[]});if(!section)return;const standingsFilters=$$('#standings-filters');if(standingsFilters)standingsFilters.hidden=key!=='classificacions';const classStatus=$$('#zonaok-classificacions-status');if(classStatus)classStatus.hidden=key!=='classificacions';weekText();const seasonToggle=$$('#season-toggle');if(seasonToggle){seasonToggle.hidden=['classificacions','barca','celoni','grupalevi','grupinfantil'].includes(key)||/^favclub\d+$/.test(key)||/^favteam\d+$/.test(key);seasonToggle.textContent=showSeason?'Veure setmana':'Tota la temporada';}$$('#results-title').textContent=section.name;$$('#results-eyebrow').textContent='CONSULTA · '+(window.ZonaOKFederacions?.mode==='ws'?'WS':window.ZonaOKFederacions?.mode==='esp'?'HE':window.ZonaOKFederacions?.mode==='cat'?'HC':'HC · HE · WS');$$('#results-note').textContent=section.msg;const box=$$('#results-list');window.ZonaOKFriendlies?.clearClub(box);box.replaceChildren();const {start,end}=chosenWeek();if(key==='classificacions'){renderClassificationSection(box);return;}
+function renderSection(key){const section=SECTIONS[key]||({name:/^favclub\d+$/.test(key)?((zonaokFavoriteClub(Number(key.replace('favclub',''))-1)||'Club favorit')+' · Setmana'):/^favteam\d+$/.test(key)?(()=>{const f=zonaokFavoriteTeam(Number(key.replace('favteam',''))-1);return f?(f.name||f.team)+' · '+f.category:'Equip favorit'})():key,msg:'Partits del favorit',source:BASE,ids:[]});if(!section)return;const standingsFilters=$$('#standings-filters');if(standingsFilters)standingsFilters.hidden=key!=='classificacions';const classStatus=$$('#zonaok-classificacions-status');if(classStatus)classStatus.hidden=key!=='classificacions';weekText();const seasonToggle=$$('#season-toggle');if(seasonToggle){seasonToggle.hidden=['classificacions','barca','celoni','grupalevi','grupinfantil'].includes(key)||/^favclub\d+$/.test(key)||/^favteam\d+$/.test(key);seasonToggle.textContent=showSeason?'Veure setmana':'Tota la temporada';}$$('#results-title').textContent=section.name;$$('#results-eyebrow').textContent='CONSULTA · '+(window.ZonaOKFederacions?.mode==='ws'?'WS':window.ZonaOKFederacions?.mode==='esp'?'HE':window.ZonaOKFederacions?.mode==='cat'?'HC':'HC · HE · WS');$$('#results-note').textContent=section.msg;const box=$$('#results-list');if(key!=='classificacions'){box.classList.remove('zok-standing-paged');document.body.classList.remove('zok-standing-paging-active');zokStandingPagerHeight=0;}window.ZonaOKFriendlies?.clearClub(box);box.replaceChildren();const {start,end}=chosenWeek();if(key==='classificacions'){renderClassificationSection(box);return;}
 if(holdAgendaView(key,box))return;
 if(/^favteam\d+$/.test(key)){
  const i=Number(key.replace('favteam',''))-1,fav=zonaokFavoriteTeam(i);
@@ -5568,7 +5670,7 @@ window.ZonaOKRefreshMatches=window.ZonaOKRefreshSources=async function(){
 <script defer src="zonaok-planning-config.js?v=20261217-shared1"></script>
 <script defer src="zonaok-planning.js?v=20261220-planning-pantalla2"></script>
 <script defer src="zonaok-team-name-fit.js?v=20261223-lectura12"></script>
-<script defer src="zonaok-page-filters.js?v=20261223-filtres3"></script>
+<script defer src="zonaok-page-filters.js?v=20261223-standing-pager1"></script>
 <script defer src="zonaok-filter-keyboard.js?v=20261223-focus1"></script>
 </body>
 </html>
