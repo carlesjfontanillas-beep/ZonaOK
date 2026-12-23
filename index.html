@@ -273,7 +273,10 @@ body[data-zok-ui-tab="classificacions"] #results-list.cards{gap:0!important;grid
 #results-list .zok-standing-card .zok-standing-action{border:1px solid currentColor;background:#173a57;color:#fbc252;cursor:pointer;text-decoration:none}
 #results-list .zok-standing-card .zok-standing-action:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 #results-list .zok-standing-card .zok-standing-official img{width:24px;height:24px;object-fit:contain;display:block;border-radius:4px}
-#results-list .zok-standing-card .zok-standing-scrollhint{display:block;color:#a6c8dd;background:#193e57;font-size:11px;padding:4px 8px;text-align:right;font-weight:650}
+#results-list .zok-standing-card .zok-standing-meta{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:5px 8px;background:#193e57;min-width:0}
+#results-list .zok-standing-card .zok-standing-meta:not(:has(> :not([hidden]))){display:none}
+#results-list .zok-standing-card .zok-standing-meta>.zok-standing-reading{display:block;flex:none;margin:0!important;padding:0!important;color:#c5ddeb;background:transparent;font-size:clamp(9px,2.7vw,12px)!important;line-height:1.25;white-space:nowrap}
+#results-list .zok-standing-card .zok-standing-scrollhint{display:block;color:#a6c8dd;background:transparent;font-size:clamp(9px,2.7vw,12px);padding:0;text-align:right;font-weight:650;margin-left:auto;white-space:nowrap;line-height:1.25}
 #results-list .zok-standing-card .zok-standing-scrollhint[hidden]{display:none}
 #results-list .zok-standing-card .standings-wrap{flex:1 1 auto;margin:0!important}
 #results-list .zok-standing-card table.standings{table-layout:fixed;width:100%;height:auto;font-size:clamp(13px,3.7vw,16px)}
@@ -4543,7 +4546,9 @@ function renderClassificationSection(box){
       actions.append(groups);
     }
     const bands=preferent?.get(entry.id);
-    if(entry.standingsAt)card.append(mk('small','helper zok-standing-reading','Lectura: '+formatTimestamp(entry.standingsAt)));
+    const meta=mk('div','zok-standing-meta');
+    if(entry.standingsAt)meta.append(mk('small','helper zok-standing-reading','Lectura: '+formatTimestamp(entry.standingsAt)));
+    card.append(meta);
     const rows=entry.rows;
     if(!rows.length){card.append(mk('div','empty','Classificació pendent d’importar des de Safari.'));continue;}
     any=true;
@@ -4564,7 +4569,7 @@ function renderClassificationSection(box){
     wrap.setAttribute('aria-label','Classificació de '+entry.name);
     const hint=mk('span','zok-standing-scrollhint','Llisca per veure més dades ↔');hint.hidden=true;
     const colgroup=mk('colgroup');for(const column of columns){const col=mk('col');colgroup.append(col);}
-    table.prepend(colgroup);wrap.append(table);card.append(hint,wrap);
+    table.prepend(colgroup);wrap.append(table);meta.append(hint);card.append(wrap);
     const resize=()=>{
       if(!wrap.isConnected)return;
       const available=wrap.clientWidth;if(!available)return;
@@ -5511,7 +5516,7 @@ window.ZonaOKRefreshMatches=window.ZonaOKRefreshSources=async function(){
 <script defer src="zonaok-planning-config.js?v=20261217-shared1"></script>
 <script defer src="zonaok-planning.js?v=20261220-planning-pantalla2"></script>
 <script defer src="zonaok-team-name-fit.js?v=20261218-noms-sencers19"></script>
-<script defer src="zonaok-page-filters.js?v=20261223-filtres1"></script>
+<script defer src="zonaok-page-filters.js?v=20261223-filtres2"></script>
 </body>
 </html>
 
