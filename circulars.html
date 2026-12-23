@@ -13,7 +13,7 @@
 <script src="zonaok-admin-device.js?v=20261126-admin-device1" defer></script>
 <script src="zonaok-nav-shared.js?v=20261214-agenda-setmanes1" defer></script>
 <script src="jugadors-nav.js?v=20261209-icones-directes4" defer></script>
-<script src="zonaok-profile.js?v=20261223-avis-guies1" defer></script>
+<script src="zonaok-profile.js?v=20261223-circulars-dues1" defer></script>
 
 <script src="zonaok-federacions.js?v=20261212-ws-acta-inapp4" defer></script><style id="zok-circulars-layout">
 .zok-cir-tools.zok-info-controls{margin:0 0 16px;gap:8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
@@ -69,9 +69,10 @@ html.zok-admin-device body.zok-info-page main.app > .mast .zok-profile-panel #re
 .zok-cir-filter-toggle span{width:9px;height:9px;border-right:2px solid #fbc252;border-bottom:2px solid #fbc252;transform:rotate(-45deg)}
 .zok-cir-filter-toggle[aria-expanded="true"] span{transform:rotate(45deg);margin-top:-4px}
 .zok-cir-filter-toggle[hidden],.zok-cir-tools[hidden]{display:none!important}
-.zok-cir-state{margin-inline-start:auto;white-space:nowrap;font-size:12px;font-weight:700;color:#c1d6e5}
-[data-unread] .zok-cir-state{color:#ffd47c}
-[data-unread] .zok-cir-state::before{content:'●';font-size:.58rem;margin-inline-end:.28em}
+.zok-cir-state{display:grid;place-items:center;flex:none;width:30px;height:30px;margin-inline-start:auto;color:#75e4a6}
+.zok-cir-state::before{content:'✓';font:800 21px/1 system-ui}
+[data-unread] .zok-cir-state{color:#fbc252}
+[data-unread] .zok-cir-state::before{content:'○';font-size:24px}
 .zok-info .zok-cir-list [data-old]{background:#102e47;border-block-color:#38536c;border-inline-end-color:#38536c}
 .zok-info .zok-cir-list [data-old] .zok-cir-open{color:#c5d6e3}
 #zok-cir-unread{justify-self:start;margin:5px 0;color:#d0e4f2;background:transparent;border:1px solid #486880;border-radius:6px;padding:5px 8px;cursor:pointer}
