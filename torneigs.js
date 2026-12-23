@@ -242,7 +242,7 @@ if(typeof document!=='undefined')(()=>{
  }
 
  if(selected){
-   const back=$('tournament-home');back.href='torneigs.html?v=20261223-colors1';
+   const back=$('tournament-home');back.href='torneigs.html?v=20261223-public-colors1';
    back.setAttribute('aria-label','Torna als torneigs');back.title='Torna als torneigs';
  }
  const hortaId='vi-nadal-horta-2027';
@@ -263,44 +263,37 @@ if(typeof document!=='undefined')(()=>{
  let archiveRecord=null;
 
 
- // Same native input[type=color] as Favorits. Personal styling saves immediately,
- // independent of draft publication, and remains scoped to the canonical tournament.
+ // Same color picker as Favorits, but shared colours belong to the tournament.
+ // Only the authorized editor can publish; drafts do not update the public view.
  const colors=window.ZonaOKTournamentColors;
  const colorId=id=>archiveDraftIds.has(id)?id.slice(6):id;
+ let viewCardColors={};
  function colorRow(t,c,f){
   return {tournament:{id:colorId(t),categoryId:c.id,fixtureId:f.id,homeResolved:!!f.home&&!String(f.home).startsWith('@'),awayResolved:!!f.away&&!String(f.away).startsWith('@')},home:f.home,away:f.away};
  }
  function tintCard(node,t,c,f){
   if(!colors)return;
   node._zokColorFixture=colorRow(t,c,f);
-  const x=colors.resolve(node._zokColorFixture);
+  const x=colors.resolve(node._zokColorFixture,t===selected?viewCardColors:(draft?.cardColors||{}));
   if(x){const palette=colors.tones(x);node.style.setProperty('background-color',palette.dark,'important');node.style.setProperty('--zok-color-accent',palette.accent);node.dataset.zokPersonalColor=x;}
   else{node.style.removeProperty('background-color');node.style.removeProperty('--zok-color-accent');delete node.dataset.zokPersonalColor;}
  }
- function refreshTournamentColors(){
-  for(const node of document.querySelectorAll('[data-zok-color-fixture]')){
-   const row=node._zokColorFixture;if(!row)continue;
-   const x=colors.resolve(row);
-   if(x){node.style.setProperty('background-color',colors.tones(x).dark,'important');node.dataset.zokPersonalColor=x;}
-   else{node.style.removeProperty('background-color');delete node.dataset.zokPersonalColor;}
-  }
- }
- function renderColors(host,t,categories,kind){
-  if(!host||!colors||!t)return;
+ function renderColors(host,t,categories,kind,values){
+  if(!host||!colors||!t||!values)return;
   const previous=host.querySelector('select[data-color-category]')?.value;
   host.replaceChildren();
   const id=colorId(t),catList=sortTournamentCategories(categories||[]),syncers=[];
-  const note=elt('small','Colors personals, com a Favorits. Prioritat: partit > equip > torneig. Si tots dos equips tenen color, preval el local.','zok-t-colors-note');
+  const note=elt('small','Colors públics en desar el torneig. Prioritat: partit > equip > torneig. Si tots dos equips tenen color, preval el local.','zok-t-colors-note');
   const feedback=elt('small',null,'zok-t-color-feedback');feedback.setAttribute('role','status');
   function picker(caption,key,inherited){
    const line=elt('div',null,'zok-t-color-line'),title=elt('label',caption),input=elt('input',null,'zok-favorite-color'),reset=elt('button','Per defecte','zok-t-color-reset');
    input.type='color';input.setAttribute('aria-label',caption);title.append(input);reset.type='button';reset.setAttribute('aria-label','Restableix '+caption.toLowerCase());
-   const sync=()=>{const own=colors.read()[key];input.value=own||inherited();reset.disabled=!own;};
-   const save=value=>{try{colors.set(key,value);for(const refresh of syncers)refresh();refreshTournamentColors();feedback.textContent='Color desat';}catch{sync();feedback.textContent='No s’ha pogut desar el color.';}};
+   const sync=()=>{const own=values[key];input.value=own||inherited();reset.disabled=!own;};
+   const save=value=>{if(value)values[key]=value;else delete values[key];for(const refresh of syncers)refresh();feedback.textContent='Pendent de desar';};
    input.addEventListener('input',()=>save(input.value));input.addEventListener('change',()=>save(input.value));reset.onclick=()=>save('');syncers.push(()=>{if(input.isConnected)sync();});sync();
    line.append(title,reset);return line;
   }
-  const whole=colors.key(id),base=()=>colors.defaultColor(kind),parent=()=>colors.read()[whole]||base();
+  const whole=colors.key(id),base=()=>colors.defaultColor(kind),parent=()=>values[whole]||base();
   host.append(picker('Color de fons del torneig',whole,base));
   if(catList.length){
    const category=elt('select');category.dataset.colorCategory='1';category.setAttribute('aria-label','Categoria del color');
@@ -316,24 +309,16 @@ if(typeof document!=='undefined')(()=>{
     select.onchange=()=>{teamPicker.replaceChildren();if(select.value)teamPicker.append(picker('Color de '+select.value,colors.key(id,c.id,'',select.value),parent));};
     const matches=elt('select');matches.setAttribute('aria-label','Partit del color');matches.append(new Option('Tria un partit',''),...c.fixtures.map(f=>new Option([f.time, f.phase, (label(f.home)+' – '+label(f.away))].filter(Boolean).join(' · '),f.id)));
     const matchLabel=elt('label','Partit');matchLabel.append(matches);const matchPicker=elt('div');fields.append(matchLabel,matchPicker);
-    matches.onchange=()=>{matchPicker.replaceChildren();const f=c.fixtures.find(x=>x.id===matches.value);if(f){const row=colorRow(id,c,f);row.tournament.fixtureId='';matchPicker.append(picker('Color del partit',colors.key(id,c.id,f.id),()=>colors.resolve(row)||parent()));}};
+    matches.onchange=()=>{matchPicker.replaceChildren();const f=c.fixtures.find(x=>x.id===matches.value);if(f){const row=colorRow(id,c,f);row.tournament.fixtureId='';matchPicker.append(picker('Color del partit',colors.key(id,c.id,f.id),()=>colors.resolve(row,values)||parent()));}};
    }
    category.onchange=refreshCategory;refreshCategory();
   }
   host.append(note,feedback);
  }
- let publicColorFingerprint='';
- function publicColors(categories){
-  const host=$('public-colors-fields');if(!host||!selected)return;
-  $('public-colors').hidden=false;
-  const signature=JSON.stringify(categories.map(c=>[c.id,c.label,c.groups,c.fixtures.map(f=>[f.id,f.phase,f.time,f.home,f.away])]));
-  if(signature!==publicColorFingerprint||!host.children.length){publicColorFingerprint=signature;renderColors(host,selected,categories,publicKind);}
- }
- window.addEventListener('storage',e=>{if(e.key==='ZONAOK_TORNEIG_COLORS_V1')refreshTournamentColors()});
  const publisherToken=()=>{try{return localStorage.getItem('zonaok.training.publisher.v1')||''}catch{return ''}};
  const catList=sortTournamentCategories(['Iniciació','Prebenjamí','Benjamí','Aleví','Infantil','Juvenil','Júnior','MiniFem','FEM 11','FEM 13','FEM 15','FEM 17','FEM 19','1a Catalana femenina','OK Lliga','Sènior','Veterans']);
  let directories=null,agendaTeams=null;
- const tournamentUrl=id=>'torneigs.html?v=20261223-colors1&torneig='+encodeURIComponent(id)+(inApp?'&app=1':'');
+ const tournamentUrl=id=>'torneigs.html?v=20261223-public-colors1&torneig='+encodeURIComponent(id)+(inApp?'&app=1':'');
  const id=()=>crypto.randomUUID().slice(0,12);
  const dateLabel=x=>x?.split('-').reverse().join('/')||'Dia per confirmar';
  const order=(x,y)=>(x.date+' '+x.time).localeCompare(y.date+' '+y.time);
@@ -583,7 +568,7 @@ if(typeof document!=='undefined')(()=>{
   categories=sortTournamentCategories(categories);
   const publicView=host===$('bracket');
   const showFlow=publicView&&viewMode==='esquema';
-  if(publicView){publicColors(categories);shownBracket={categories,results};updateViewControls(categories);if(viewMode==='normativa')return;}
+  if(publicView){shownBracket={categories,results};updateViewControls(categories);if(viewMode==='normativa')return;}
   host.classList.toggle('zok-t-flow',showFlow);
   const opened=publicView&&!showFlow&&partitsOpened?partitsOpened:boxStates(host);
   if(publicView&&!showFlow){partitsOpened=null;diagramResize?.disconnect();}
@@ -1182,15 +1167,15 @@ if(typeof document!=='undefined')(()=>{
  const canonicalButton=$('edit-canonical'),canonicalEditor=$('canonical-editor');
  let canonicalSaving=false,canonicalCheck=null;
  async function checkCanonicalEditor(){
-  if(!publisherToken()||!selected||selected===exampleId)return null;
+  if(!publisherToken()||!selected)return null;
   if(canonicalCheck)return canonicalCheck;
   canonicalCheck=Promise.all([post({action:'mine'}),tournamentReader().then(m=>m.readTournamentService())])
-   .then(([mine,packet])=>mine?.confirmed===true&&mine.capabilities?.canonicalTournaments===true?packet.tournaments.find(t=>t.id===selected)||null:null)
+   .then(([mine,packet])=>{if(mine?.confirmed!==true||mine.capabilities?.canonicalColors!==true&&mine.capabilities?.canonicalTournaments!==true)return null;const record=packet.tournaments.find(t=>t.id===selected);return record?{record,full:mine.capabilities?.canonicalTournaments===true&&selected!==exampleId}:null;})
    .catch(()=>null).finally(()=>{canonicalCheck=null;});
   return canonicalCheck;
  }
  function syncCanonicalEditor(){
-  if(!archiveRecord||canonicalEditor.hidden===false||!publisherToken())return;
+  if(canonicalEditor.hidden===false||!publisherToken())return;
   void checkCanonicalEditor().then(record=>{canonicalButton.hidden=!record;});
  }
  function closeCanonicalEditor(){
@@ -1202,8 +1187,9 @@ if(typeof document!=='undefined')(()=>{
  $('canonical-close').onclick=closeCanonicalEditor;
  canonicalButton.onclick=async()=>{
   canonicalButton.disabled=true;
-  const record=await checkCanonicalEditor();
+  const access=await checkCanonicalEditor();
   canonicalButton.disabled=false;
+  const record=access?.record,full=access?.full===true;
   if(!record){canonicalButton.hidden=true;status.textContent='Ara no s’ha pogut verificar l’edició pública. No s’ha modificat res.';return;}
   const fields=$('canonical-fields'),changes=[];
   function field(host,label,key,initial,out,type='text',limit=180){
@@ -1213,17 +1199,21 @@ if(typeof document!=='undefined')(()=>{
   }
   fields.replaceChildren();
   const top=elt('div',null,'zok-t-canonical-fields'),t={id:record.id},directory={};
+  if(full){
   field(top,'Nom del torneig','name',record.name,t);
   field(top,'Seu del torneig','location',record.location,t);
   field(top,'Data d’inici','startDate',record.directory.startDate,directory,'date');
   field(top,'Data de fi','endDate',record.directory.endDate,directory,'date');
   field(top,'Dates que es mostren a la llista','dates',record.directory.dates,directory,'text',240);
   fields.append(top);
-  const colorHost=elt('div',null,'zok-t-colors-panel');fields.append(colorHost);renderColors(colorHost,record.id,record.categories,kindOf(record));
+  }
+  const selectedColors={...(record.cardColors||{})},originalColors=JSON.stringify(selectedColors);
+  const colorHost=elt('div',null,'zok-t-colors-panel');fields.append(colorHost);renderColors(colorHost,record.id,record.categories,kindOf(record),selectedColors);
   const photoHost=elt('div',null,'zok-t-tournament-photo-field');fields.append(photoHost);
-  const canonicalPhoto=setupTournamentPhoto(photoHost,record.id,top);
+  const canonicalPhoto=full?setupTournamentPhoto(photoHost,record.id,top):null;
+  if(!full)photoHost.hidden=true;
   const patches=[];
-  for(const category of sortTournamentCategories(record.categories)){
+  for(const category of full?sortTournamentCategories(record.categories):[]){
    if(!category.fixtures.length)continue;
    const box=elt('details',null,'zok-t-canonical-group'),cat={id:category.id,fixtures:[]};
    box.append(elt('summary',category.label||category.id));
@@ -1238,12 +1228,22 @@ if(typeof document!=='undefined')(()=>{
    fields.append(box);patches.push(cat);
   }
   $('browse').hidden=true;canonicalEditor.hidden=false;canonicalEditor.querySelector('h2').focus();
-  let accepted=null;
+  let accepted=null,acceptedColors=null;
   $('canonical-form').onsubmit=async e=>{
    e.preventDefault();if(canonicalSaving)return;
    const feedback=$('canonical-status'),save=$('canonical-save'),close=$('canonical-close');
    canonicalSaving=true;save.disabled=true;close.disabled=true;
    try{
+    if(!acceptedColors&&JSON.stringify(selectedColors)!==originalColors){
+     feedback.textContent='Desant els colors públics…';
+     const result=await post({action:'save-canonical-colors',id:record.id,revision:record.revision,colors:selectedColors});
+     if(result.confirmed!==true||result.action!=='save-canonical-colors'||result.id!==record.id||result.revision!==record.revision+1)throw Error('No s’ha pogut confirmar el desament dels colors.');
+     acceptedColors=result.revision;
+    }
+    if(acceptedColors){
+      const reader=await tournamentReader(),packet=await reader.readTournamentService(),saved=packet.tournaments.find(x=>x.id===record.id);
+      if(saved?.revision!==acceptedColors&&saved?.revision!==accepted?.revision||JSON.stringify(saved?.cardColors||{})!==JSON.stringify(selectedColors))throw Error('No s’ha pogut verificar el color públic.');
+    }
     if(!accepted){
      for(const field of changes)field();
      const patch={...t},categories=patches.map(c=>({...c,fixtures:c.fixtures.filter(f=>Object.keys(f).length>1)})).filter(c=>c.fixtures.length);
@@ -1254,14 +1254,16 @@ if(typeof document!=='undefined')(()=>{
       patch.directory=directory;
      }
      if(categories.length)patch.categories=categories;
-     const photoChanged=await saveTournamentPhoto(canonicalPhoto);
+     const photoChanged=canonicalPhoto?await saveTournamentPhoto(canonicalPhoto):false;
      if(Object.keys(patch).length===1){
-      if(!photoChanged)throw Error('No hi ha cap canvi per desar.');
+      if(!photoChanged&&!acceptedColors)throw Error('No hi ha cap canvi per desar.');
+      if(acceptedColors){try{if(window.parent!==window)window.parent.dispatchEvent(new Event('zonaok:cataleg-torneigs-actualitzat'));}catch{};canonicalSaving=false;closeCanonicalEditor();await publicView();status.textContent='Colors desats i verificats a la versió pública.';return;}
       canonicalSaving=false;closeCanonicalEditor();status.textContent='Foto desada en aquest dispositiu. No s’ha modificat el torneig públic.';return;
      }
      feedback.textContent='Desant i verificant el programa públic…';
-     const result=await post({action:'save-canonical',id:record.id,revision:record.revision,tournament:patch});
-     if(result.confirmed!==true||result.action!=='save-canonical'||result.id!==record.id||result.revision!==record.revision+1)throw Error('No s’ha pogut confirmar el desament. Comprova la versió pública abans de tornar a enviar els canvis.');
+     const baseRevision=acceptedColors||record.revision;
+     const result=await post({action:'save-canonical',id:record.id,revision:baseRevision,tournament:patch});
+     if(result.confirmed!==true||result.action!=='save-canonical'||result.id!==record.id||result.revision!==baseRevision+1)throw Error('No s’ha pogut confirmar el desament. Comprova la versió pública abans de tornar a enviar els canvis.');
      accepted={revision:result.revision,patch:structuredClone(patch)};
     }
     const reader=await tournamentReader();
@@ -1277,14 +1279,16 @@ if(typeof document!=='undefined')(()=>{
     status.textContent='Torneig desat i verificat a la versió pública.';
    }catch(error){
     feedback.textContent=String(error?.message||'No s’ha pogut confirmar el desament.');
-    if(accepted){save.textContent='Verifica la publicació';for(const input of fields.querySelectorAll('input'))input.disabled=true;}
+    if(accepted||acceptedColors){save.textContent='Verifica la publicació';for(const input of colorHost.querySelectorAll('input,button,select'))input.disabled=true;}
    }finally{canonicalSaving=false;save.disabled=false;close.disabled=false;}
   };
-  $('canonical-save').textContent='Desa el torneig públic';
+  $('canonical-save').textContent=full?'Desa el torneig públic':'Desa els colors públics';
  };
  async function publicView(){
   if(!selected||!canonicalEditor.hidden)return;
   const canonical=await loadCanonical().catch(()=>null);
+  viewCardColors=canonical?.cardColors||{};
+  if(canonical)syncCanonicalEditor();
   if(selected===exampleId){
    publicKind='ok3x3';if($('setup').hidden)applyKind(publicKind);
    try{
@@ -1295,6 +1299,7 @@ if(typeof document!=='undefined')(()=>{
     const valid=record?.schema==='zonaok-torneigs-v1'&&record.tournament?.id===selected&&kindOf(record.tournament)==='ok3x3'&&Number.isInteger(record.revision)&&Array.isArray(record.tournament.categories);
     const isNew=error?.status===404;
     const t=valid?record.tournament:original;
+    viewCardColors={...(original.cardColors||{}),...(t.cardColors||{})};
     const categories=t.categories.map(c=>{
      const initial=original.categories.find(x=>x.id===c.id);
      return initial?{...c,date:initial.date,qualifierSlots:initial.qualifierSlots}:c;
@@ -1344,7 +1349,7 @@ if(typeof document!=='undefined')(()=>{
    try{
     const p=await pull(registry+'?id='+encodeURIComponent(selected));
     if(p.schema!=='zonaok-torneigs-v1'||p.tournament?.id!==selected||!Number.isInteger(p.revision))throw Error('Format inesperat');
-    publicRecord=p;publicKind=kindOf(p.tournament);if($('setup').hidden)applyKind(publicKind);
+    publicRecord=p;viewCardColors=p.tournament.cardColors||{};publicKind=kindOf(p.tournament);if($('setup').hidden)applyKind(publicKind);
     $('title').textContent=p.tournament.name;$('venue').textContent=p.tournament.location+' · '+tournamentDates(p.tournament);tournamentRegulation(p.tournament);
     $('official').hidden=true;draw($('bracket'),p.tournament.categories,new Map());
     if(publisherToken()){
@@ -1485,8 +1490,8 @@ if(typeof document!=='undefined')(()=>{
  function renderEdit(){
   const opened=boxStates(ed);
   ed.replaceChildren();categoryChoices();
-  const colorCategories=archiveDraftIds.has(draft.id)&&archiveRecord?.id===colorId(draft.id)?archiveRecord.categories:draft.categories;
-  renderColors($('draft-colors'),draft.id,colorCategories,kindOf(draft));
+  const copy=archiveDraftIds.has(draft.id);$('draft-colors').hidden=copy;
+  if(!copy){draft.cardColors??={};renderColors($('draft-colors'),draft.id,draft.categories,kindOf(draft),draft.cardColors);}
   if(!draft.categories.length)ed.append(elt('p','Tria una o més categories per començar.','zok-t-empty'));
   for(const c of sortTournamentCategories(draft.categories)){
    const box=disclosure(c.id,c.label||'Categoria','',opened,'category','h3');ed.append(box);
@@ -1684,6 +1689,9 @@ if(typeof document!=='undefined')(()=>{
    await saveTournamentPhoto(draftPhoto);
    status.textContent='Publicant el torneig…';
    const publishable=structuredClone(draft);
+   const allowedColors=new Set([colors.key(draft.id)]);
+   for(const c of draft.categories){for(const name of [...Object.values(c.groups||{}).flat(),...c.fixtures.flatMap(f=>[f.home,f.away])])if(name&&!name.startsWith('@'))allowedColors.add(colors.key(draft.id,c.id,'',name));for(const f of c.fixtures)allowedColors.add(colors.key(draft.id,c.id,f.id));}
+   publishable.cardColors=Object.fromEntries(Object.entries(draft.cardColors||{}).filter(([k,v])=>allowedColors.has(k)));
    for(const c of publishable.categories)for(const f of c.fixtures){
     delete f.matchLog;delete f.activeKeepers;delete f.playerStats;delete f.lineups;
     if(!score(f))delete f.lockedSides;
@@ -1698,7 +1706,7 @@ if(typeof document!=='undefined')(()=>{
      const p=await post({action:'create-canonical',tournament:publishable});
      if(p.confirmed!==true||p.action!=='create-canonical'||p.id!==draft.id||p.revision!==1)throw Error('No s’ha pogut confirmar la publicació.');
      const check=await reader.readTournamentService(),saved=check.tournaments.find(t=>t.id===p.id&&t.revision===p.revision);
-     if(!saved||saved.name!==publishable.name||kindOf(saved)!==kindOf(publishable)||publishable.categories.some(c=>{
+     if(!saved||saved.name!==publishable.name||JSON.stringify(saved.cardColors||{})!==JSON.stringify(publishable.cardColors||{})||kindOf(saved)!==kindOf(publishable)||publishable.categories.some(c=>{
       const stored=saved.categories.find(x=>x.id===c.id);
       return !stored||JSON.stringify(c.rosters||{})!==JSON.stringify(stored.rosters||{})||c.fixtures.length!==stored.fixtures.length||c.fixtures.some(f=>!stored.fixtures.some(row=>row.id===f.id&&row.date===f.date&&row.time===f.time));
      }))throw Error('Desat al servidor. Encara no he pogut comprovar la vista pública.');
@@ -1711,7 +1719,7 @@ if(typeof document!=='undefined')(()=>{
    if(!p.confirmed||p.action!=='upsert'||p.id!==draft.id||!Number.isInteger(p.revision))throw Error('No s’ha pogut confirmar la publicació.');
    editingRev=p.revision;
    const check=await pull(registry+'?id='+encodeURIComponent(p.id));
-   if(check.schema!=='zonaok-torneigs-v1'||check.tournament?.id!==p.id||check.revision!==p.revision||
+   if(check.schema!=='zonaok-torneigs-v1'||check.tournament?.id!==p.id||check.revision!==p.revision||JSON.stringify(check.tournament.cardColors||{})!==JSON.stringify(publishable.cardColors||{})||
       kindOf(draft)==='ok3x3'&&(kindOf(check.tournament)!=='ok3x3'||draft.categories.some(c=>JSON.stringify(c.rosters||{})!==JSON.stringify(check.tournament.categories.find(x=>x.id===c.id)?.rosters||{}))))throw Error('Desat al servidor. Encara no he pogut comprovar la vista pública.');
    location.assign(tournamentUrl(p.id));
   }catch(err){status.textContent=err.message||'No s’ha pogut publicar el torneig.'}

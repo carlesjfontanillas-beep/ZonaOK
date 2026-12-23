@@ -260,7 +260,7 @@ function createOK3X3Overlay(programs){
  const valid=p=>p?.id===OK3X3_PROGRAM_ID&&p.kind==='ok3x3'&&Array.isArray(p.categories)&&p.categories.every(c=>c&&Array.isArray(c.fixtures));
  return {
    fallback(p){if(!valid(p))return false;fallback=p;if(!active)programs.set(OK3X3_PROGRAM_ID,p);return true;},
-   publication(p){if(!valid(p))return false;active=true;programs.set(OK3X3_PROGRAM_ID,p);return true;},
+   publication(p){if(!valid(p))return false;active=true;programs.set(OK3X3_PROGRAM_ID,{...p,cardColors:{...(fallback?.cardColors||{}),...(p.cardColors||{})}});return true;},
    missingFromRegistry(){if(!active)return;active=false;if(fallback)programs.set(OK3X3_PROGRAM_ID,fallback);else programs.delete(OK3X3_PROGRAM_ID);}
  };
 }
@@ -380,7 +380,7 @@ function tournamentProjection(programs,published=[],local=[],hortaResults=null,r
     const row={...basis,id,category:basis?.category||c.label,home:catalogTeam(resolvedHome,f.home),away:catalogTeam(resolvedAway,f.away),
       date:f.canonicalSchedule?.date?f.date:basis?.date||f.date,time:(f.canonicalSchedule?.time?f.time:basis?.time||f.time)||'',venue:f.canonicalSchedule?.venue?venue:basis?.venue??venue,homeScore:result?.homeScore??null,awayScore:result?.awayScore??null,
       ...(basisMatches?{}:{playerStats:undefined,matchLog:undefined,detail:undefined}),tournamentWinner:manualWinner||undefined,
-      visibility:'public',tournament:{id:p.id,name:p.name,...(p.kind==='ok3x3'?{kind:'ok3x3'}:{}),phase:text(f.phase,80),categoryId:c.id,fixtureId:f.id,shared:!!existing,publicScore:!!publishedScore||!!off&&result===off,officialScore:!!off&&result===off,localEdit:!!privateCopy&&!publishedScore,pending:!canResolve||!(f.canonicalSchedule?.time?f.time:basis?.time||f.time),
+      visibility:'public',tournament:{id:p.id,name:p.name,...(p.kind==='ok3x3'?{kind:'ok3x3'}:{}),phase:text(f.phase,80),categoryId:c.id,fixtureId:f.id,cardColors:p.cardColors||{},shared:!!existing,publicScore:!!publishedScore||!!off&&result===off,officialScore:!!off&&result===off,localEdit:!!privateCopy&&!publishedScore,pending:!canResolve||!(f.canonicalSchedule?.time?f.time:basis?.time||f.time),
         homeResolved:!refs.home||!!basis&&!f.home?.startsWith('@'),awayResolved:!refs.away||!!basis&&!f.away?.startsWith('@'),finished,...(bracket?{bracket:true,candidates:candidateSides}:{})},
       winner:outcome==='home'?resolvedHome.name:outcome==='away'?resolvedAway.name:null,
       loser:outcome==='home'?resolvedAway.name:outcome==='away'?resolvedHome.name:null};
@@ -423,21 +423,9 @@ async function confirmTournamentPublicScore(fetcher,expected,url=friendlyWriteUr
 
 const entryColor=(row)=>row.cardColor&&row.cardColor!=='default'?row.cardColor:row.kind==='training'?'default':isOK3X3(row)?OK3X3_COLOR:row.tournament?TOURNAMENT_COLOR:FRIENDLY_DEFAULT_COLOR;
 const ENTRY_COLOR_HEX=/^#[0-9a-f]{6}$/i;
-// Personal card colours are presentation only: never send them to the tournament registry.
-const TOURNAMENT_COLORS_KEY='ZONAOK_TORNEIG_COLORS_V1';
+// Public card colours come from the tournament record, with no device override.
 const tournamentColorKey=(id,categoryId='',fixtureId='',team='')=>JSON.stringify([id,categoryId,fixtureId,team?teamAlias(team):'']);
-function readTournamentColors(storage){
- try{const x=JSON.parse(storage.getItem(TOURNAMENT_COLORS_KEY)||'{}');
-  return x&&typeof x==='object'&&!Array.isArray(x)?Object.fromEntries(Object.entries(x).filter(([k,v])=>ENTRY_COLOR_HEX.test(v))):{};
- }catch{return {};}
-}
-function setTournamentColor(storage,key,color){
- if(color!==''&&!ENTRY_COLOR_HEX.test(color))throw Error('Color no vàlid.');
- const values=readTournamentColors(storage);
- if(color)values[key]=color.toLowerCase();else delete values[key];
- storage.setItem(TOURNAMENT_COLORS_KEY,JSON.stringify(values));
-}
-function personalTournamentColor(row,colors={}){
+function publicTournamentColor(row,colors=row?.tournament?.cardColors||{}){
  const t=row?.tournament;if(!t?.id)return '';
  const get=(category='',fixture='',team='')=>colors[tournamentColorKey(t.id,category,fixture,team)]||'';
  const specific=get(t.categoryId,t.fixtureId);if(specific)return specific;
@@ -446,11 +434,6 @@ function personalTournamentColor(row,colors={}){
   if(t[side+'Resolved']===false)continue;
   const team=row[side]?.tournamentName||row[side]?.name||row[side];
   if(team&&!String(team).startsWith('@')){const color=get(t.categoryId,'',team);if(color)return color;}
- }
- // A possible fixture may inherit the followed team's colour only if that team
- // is explicitly selected; never colour an unresolved rival as a confirmed entrant.
- if(row.bracketDisplay?.status==='possible'){
-  for(const name of row.colorCandidateTeams||[]){const color=get(t.categoryId,'',name);if(color)return color;}
  }
  return get();
 }
@@ -1009,13 +992,11 @@ async function syncPrivateSnapshot(client,spec,record,secret,api){
  return {snapshot,error};
 }
 
-if(typeof module!=='undefined'&&module.exports){module.exports={trainingFavoriteTypes,followedTrainingRows,showOrganizedEvents,isProgramFavorite,programTeamMatches,tournamentCategoryTeams,tournamentFollowed,selectionCanFollowCandidate,bracketForAudience,personalTournamentRows,reachableGroupRanks,createOK3X3Overlay,readTrainingNote,writeTrainingNote,privateDeviceRecord,privateLocalSnapshot,privateEditedSnapshot,samePrivateSnapshot,syncPrivateSnapshot,privateBackupKeys,encryptPrivateBackup,decryptPrivateBackup,privateBackupSync,tournamentProjection,tournamentMatchId,personalTournamentColor,tournamentColorKey,readTournamentColors,setTournamentColor,tournamentColorTones,tournamentFollowed,tournamentTeamRef,tournamentDisplayName,tournamentScoreSnapshot,tournamentPublicScoreRow,confirmTournamentPublicScore,entryColor,cardTones,trainingTypeChoices,friendlyCalendar,entryDetails,cleanRow,decode,encode,mergeRows,inPeriod,catalogFrom,categoryFamily,teamKey,scoresOnDevice,publicationMatch,isDay,localNow,cleanTraining,decodeTraining,encodeTraining,trainingKey,withoutDuplicates,TRAIN_TYPES,trainingCalendar,savePublicTraining,savePublicFriendly,publisherKeyFromInput,cleanSharedMatchDetail};return;}
+if(typeof module!=='undefined'&&module.exports){module.exports={trainingFavoriteTypes,followedTrainingRows,showOrganizedEvents,isProgramFavorite,programTeamMatches,tournamentCategoryTeams,tournamentFollowed,selectionCanFollowCandidate,bracketForAudience,personalTournamentRows,reachableGroupRanks,createOK3X3Overlay,readTrainingNote,writeTrainingNote,privateDeviceRecord,privateLocalSnapshot,privateEditedSnapshot,samePrivateSnapshot,syncPrivateSnapshot,privateBackupKeys,encryptPrivateBackup,decryptPrivateBackup,privateBackupSync,tournamentProjection,tournamentMatchId,publicTournamentColor,tournamentColorKey,tournamentColorTones,tournamentFollowed,tournamentTeamRef,tournamentDisplayName,tournamentScoreSnapshot,tournamentPublicScoreRow,confirmTournamentPublicScore,entryColor,cardTones,trainingTypeChoices,friendlyCalendar,entryDetails,cleanRow,decode,encode,mergeRows,inPeriod,catalogFrom,categoryFamily,teamKey,scoresOnDevice,publicationMatch,isDay,localNow,cleanTraining,decodeTraining,encodeTraining,trainingKey,withoutDuplicates,TRAIN_TYPES,trainingCalendar,savePublicTraining,savePublicFriendly,publisherKeyFromInput,cleanSharedMatchDetail};return;}
 const document=root.document;
 root.ZonaOKTournamentColors={
  key:tournamentColorKey,
- read:()=>readTournamentColors(root.localStorage),
- set:(key,value)=>{setTournamentColor(root.localStorage,key,value);root.dispatchEvent(new Event('zonaok:tournament-colors'));try{if(root.parent!==root)root.parent.dispatchEvent(new Event('zonaok:tournament-colors'));}catch{}},
- resolve:row=>personalTournamentColor(row,readTournamentColors(root.localStorage)),
+ resolve:publicTournamentColor,
  tones:tournamentColorTones,
  defaultColor:kind=>kind==='ok3x3'?OK3X3_COLOR:TOURNAMENT_COLOR
 };
@@ -1029,14 +1010,14 @@ if(document.documentElement.hasAttribute('data-zok-tournament-page'))return;
 const catalogOnly=document.currentScript?.hasAttribute('data-zok-catalog-only')===true;
 const make=(tag,cls,label)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(label!=null)e.textContent=label;return e;};
 const applyEntryColor=(card,row)=>{
- const personal=personalTournamentColor(row,readTournamentColors(root.localStorage)),c=personal||entryColor(row);
+ const shared=publicTournamentColor(row),c=shared||entryColor(row);
  if(c==='default')return card;
  card.dataset.zokEntryColor=c;
  if(row.tournament){card.classList.add('zok-tournament-card');if(isOK3X3(row))card.classList.add('zok-ok3x3-card');card.dataset.tournamentId=row.tournament.id;
    card.style.setProperty('--accent',ENTRY_COLOR_HEX.test(c)&&c!==TOURNAMENT_COLOR?c:'#bd891b','important');
    card.setAttribute('aria-label',entryType(row)+' · '+row.tournament.name+' · '+row.home.name+' – '+row.away.name);}
  if(ENTRY_COLOR_HEX.test(c)){
-   const {light,dark}=personal?tournamentColorTones(c):cardTones(c),bg=card.classList.contains('zok-friendly-player-card')?dark:light;
+   const {light,dark}=shared?tournamentColorTones(c):cardTones(c),bg=card.classList.contains('zok-friendly-player-card')?dark:light;
    card.style.setProperty('--zok-entry-light',light);
    card.style.setProperty('--zok-entry-dark',dark);
    card.style.setProperty('--tint',bg,'important');
@@ -3340,8 +3321,7 @@ root.setInterval(()=>{if(!document.hidden){void refreshPublic();void syncPrivate
 root.addEventListener('zonaok:jugadors-preferences',paint);
 root.addEventListener('storage',e=>{if((e.key===GLOBAL_FEDERATION_KEY&&!root.ZonaOKFederacions)||e.key?.startsWith(TRAINING_NOTE_PREFIX)||e.key===FAVORITES_KEY||/^ZONAOK_(HE|WS)_JUGADORS_FAVORITS_V1$|^zonaok\.jugadors\.preferences\.v1$/.test(e.key||''))paint();else if(e.key===KEY||e.key===TRAIN_KEY||e.key===null){paint();void syncPrivateEvents();}});
 root.addEventListener('zonaok:favorites-updated',paint);
-root.addEventListener('zonaok:tournament-colors',paint);
-root.addEventListener('storage',e=>{if(e.key===TOURNAMENT_COLORS_KEY)paint();});
+
 root.addEventListener('pageshow',paint);
 root.addEventListener('zonaok:federacio-canvi',paint);
 root.addEventListener('hashchange',()=>{if(!inviteUI?.handoff())maybeDraft();});

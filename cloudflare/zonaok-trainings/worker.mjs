@@ -196,6 +196,20 @@ async function privateBackup(req,env,origin,kind){
 
 const tournamentSchema='zonaok-torneigs-v1';
 const tournamentId=/^[a-z0-9][a-z0-9-]{0,59}$/i;
+const colorAlias=s=>String(s??'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().replace(/^(?:fc barcelona|bar|fcb)$/,'barca').replace(/^(?:club pati |cp )?sant celoni(?= |$)|^cpsc(?= |$)/,'sant celoni');
+function tournamentColors(t,values){
+ if(!values||typeof values!=='object'||Array.isArray(values)||Object.keys(values).length>600)return null;
+ const keys=new Set([JSON.stringify([t.id,'','',''])]);
+ for(const c of t.categories||[]){
+  for(const name of [...Object.values(c.groups||{}).flatMap(g=>Array.isArray(g)?g:[]),...(c.fixtures||[]).flatMap(f=>[f.home,f.away])]){
+   if(typeof name==='string'&&name.trim()&&!name.startsWith('@'))keys.add(JSON.stringify([t.id,c.id,'',colorAlias(name)]));
+  }
+  for(const f of c.fixtures||[])keys.add(JSON.stringify([t.id,c.id,f.id,'']));
+ }
+ const entries=Object.entries(values);
+ if(entries.some(([key,val])=>!keys.has(key)||typeof val!=='string'||!/^#[0-9a-f]{6}$/i.test(val)))return null;
+ return Object.fromEntries(entries.map(([k,v])=>[k,v.toLowerCase()]));
+}
 const tournamentDDL='CREATE TABLE IF NOT EXISTS public_tournaments (id TEXT PRIMARY KEY NOT NULL, owner TEXT NOT NULL, revision INTEGER NOT NULL, data TEXT NOT NULL, updated TEXT NOT NULL)';
 const tzNow=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid',dateStyle:'short',timeStyle:'short',hourCycle:'h23'}).format(new Date());
 function tournament(x){
@@ -205,7 +219,7 @@ function tournament(x){
  const goal=n=>Number.isInteger(n)&&n>=0&&n<=99;
  const ident=q=>typeof q==='string'&&tournamentId.test(q);
  const is3=x?.kind==='ok3x3';
- if(!object(x,['id','name','location','categories',...(is3?['kind']:[])])||!ident(x.id)||!text(x.name,120)||!text(x.location,160,true)||
+ if(!object(x,['id','name','location','categories','cardColors',...(is3?['kind']:[])])||!ident(x.id)||!text(x.name,120)||!text(x.location,160,true)||
     !Array.isArray(x.categories)||x.categories.length<1||x.categories.length>8)return null;
  let count=0;const cs=new Set();
  for(const c of x.categories){
@@ -263,6 +277,7 @@ function tournament(x){
    };
    if([...ids.keys()].some(id=>!visit(id)))return null;
  }
+ if(x.cardColors!==undefined&&!tournamentColors(x,x.cardColors))return null;
  return count||is3?x:null;
 }
 const canonicalSchema='zonaok-torneigs-publics-v1';
@@ -282,6 +297,7 @@ function canonicalPacket(p,seed=false){
  for(const t of p.tournaments){
   if(!cnRevision(t.revision)||(seed?t.revision!==0:t.revision>p.revision)||!cnText(t.name,180)||!cnObject(t.directory)||!cnText(t.directory.location,240)||!cnDate(t.directory.startDate)||!cnDate(t.directory.endDate)||t.directory.startDate>t.directory.endDate||!cnText(t.directory.dates,240)||!cnUnique(t.categories,40))return null;
   if(t.categories.some(c=>!cnUnique(c.fixtures,300)))return null;
+  if(t.cardColors!==undefined&&!tournamentColors(t,t.cardColors))return null;
  }
  return {schema:canonicalSchema,revision:p.revision??0,tournaments:p.tournaments};
 }
@@ -355,6 +371,14 @@ async function saveCanonical(db,p,initial){
  const changed={...initial,revision:initial.revision+1,tournaments:initial.tournaments.map(t=>t.id===updated.id?updated:t)};
  return persistCanonical(db,initial,changed,updated,'save-canonical');
 }
+async function saveCanonicalColors(db,p,initial){
+ const base=initial.tournaments.find(t=>t.id===p.id);if(!base)return {error:'not_found',status:404};
+ if(base.revision!==p.revision)return {error:'conflict',status:409};
+ const cardColors=tournamentColors(base,p.colors);if(!cardColors)return {error:'invalid_colors',status:400};
+ const updated={...base,cardColors,revision:base.revision+1};
+ const changed={...initial,revision:initial.revision+1,tournaments:initial.tournaments.map(t=>t.id===updated.id?updated:t)};
+ return persistCanonical(db,initial,changed,updated,'save-canonical-colors');
+}
 async function createCanonical(db,p,initial){
  const t=tournament(p.tournament);if(!t)return {error:'invalid_tournament',status:400};
  if(initial.tournaments.some(x=>x.id.toLowerCase()===t.id.toLowerCase()))return {error:'conflict',status:409};
@@ -415,8 +439,15 @@ async function tournamentRoute(req,env,origin,url){
     if(!shape(p,['action','id','revision','tournament'])||!cnId(p.id)||!cnRevision(p.revision)||!cnObject(p.tournament))return err('payload',400);
     const result=await saveCanonical(db,p,await loadCanonical(db));return result.error?err(result.error,result.status):ok(result);
   }
+  if(p.action==='save-canonical-colors'){
+    // Canonical records have no creator ownership; only the verified admin.
+    // This narrowly scoped action cannot change schedules, teams, results or permissions.
+    if(auth.role!=='admin')return err('permission',403);
+    if(!shape(p,['action','id','revision','colors'])||!cnId(p.id)||!cnRevision(p.revision)||!cnObject(p.colors))return err('payload',400);
+    const result=await saveCanonicalColors(db,p,await loadCanonical(db));return result.error?err(result.error,result.status):ok(result);
+  }
   if(p.action==='mine'&&Object.keys(p).length===1){
-    const capabilities={ok3x3:auth.role==='admin'};
+    const capabilities={ok3x3:auth.role==='admin',canonicalColors:auth.role==='admin'};
     if(auth.role==='admin'&&canonicalEnabled(env)){try{if(await loadCanonical(db))capabilities.canonicalTournaments=true;}catch{}}
 
     try{
@@ -428,6 +459,10 @@ async function tournamentRoute(req,env,origin,url){
   const t=tournament(p.tournament);if(!t||(t.id==='vi-nadal-horta-2027'||t.id==='copa-ok-3x3-2027'&&t.kind!=='ok3x3'))return err('invalid_tournament',400);
   if(t.kind==='ok3x3'&&auth.role!=='admin')return err('permission',403);
   await db.prepare(tournamentDDL).run();
+  if(p.revision!==null&&t.cardColors===undefined){
+   const old=await db.prepare('SELECT data FROM public_tournaments WHERE id=? AND revision=? AND (?=1 OR owner=?)').bind(t.id,p.revision,+(auth.role==='admin'),auth.owner).first();
+   if(old){const colors=JSON.parse(old.data).cardColors;if(colors!==undefined){const filtered=Object.fromEntries(Object.entries(colors).filter(([k,v])=>tournamentColors(t,{[k]:v})));t.cardColors=filtered;}}
+  }
   const data=JSON.stringify(t),now=new Date().toISOString();
   const current=p.revision===null?
    await db.prepare('INSERT INTO public_tournaments(id,owner,revision,data,updated) VALUES(?,?,1,?,?) ON CONFLICT(id) DO NOTHING RETURNING revision').bind(t.id,auth.owner,data,now).first():
