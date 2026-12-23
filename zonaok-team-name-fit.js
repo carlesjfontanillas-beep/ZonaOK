@@ -89,12 +89,12 @@
     const gap=parseFloat(getComputedStyle(teams).columnGap)||0, w=teams.clientWidth;if(!w||!middle)return;
     const widest=names.map(n=>{const m=textMeasure(n);return Math.max(0,...n.textContent.trim().split(/\s+/).map(m));});
     if(mode==='1'||mode==='2'){
-      const max=w-6, base=max/2;
-      // Loan any available name-row space from the short side to the long one.
-      let left=base,right=base;
-      if(widest[0]+4>base&&widest[1]+4<base){left=Math.min(max-widest[1]-4,widest[0]+4);right=max-left;}
-      else if(widest[1]+4>base&&widest[0]+4<base){right=Math.min(max-widest[0]-4,widest[1]+4);left=max-right;}
-      [left,right].forEach((v,i)=>{const val=Math.floor(v)+'px';if(names[i].style.getPropertyValue('--zok-name-wide')!==val)names[i].style.setProperty('--zok-name-wide',val);});
+      // Each club name stays entirely within its own column. The centre
+      // column remains clear underneath the score, including on narrow phones.
+      sides.forEach((side,i)=>{
+        const val=Math.floor(side.clientWidth)+'px';
+        if(names[i].style.getPropertyValue('--zok-name-wide')!==val)names[i].style.setProperty('--zok-name-wide',val);
+      });
       sides.forEach((side,i)=>{
         const crest=side.querySelector(':scope > .crest');if(!crest)return;
         const nr=names[i].getBoundingClientRect(), sr=side.getBoundingClientRect();
@@ -130,7 +130,7 @@
     const parent=el.parentElement, label=(el.textContent||'').trim(), words=label.split(/\s+/).filter(Boolean);
     if (!parent || !words.length) return;
     homeNameLayout(el);
-    const measure=textMeasure(el);
+    let measure=textMeasure(el);
     const crest=parent.querySelector(':scope > .crest'), pc=getComputedStyle(parent);
     const gap=parseFloat(pc.columnGap)||0, sideWidth=parent.clientWidth;
     const normalWidth=sideWidth-(crest?.getBoundingClientRect().width||0)-gap-4;
@@ -140,6 +140,17 @@
     }
     const width=el.clientWidth-2;
     if (width<3) return;
+    if(el.closest('#home-cards:is([data-visors="1"],[data-visors="2"])')){
+      const px=parseFloat(getComputedStyle(el).fontSize);
+      // Preserve whole words on small screens; reduce only when an individual
+      // word cannot fit the allocated column at the preferred size.
+      const wanted=Math.floor(px*(width-.5)/biggest*10)/10;
+      if(wanted<px&&wanted>=10){
+        original.set(el,[el.style.getPropertyValue('font-size'),el.style.getPropertyPriority('font-size')]);
+        el.style.setProperty('font-size',wanted+'px','important');
+        measure=textMeasure(el);
+      }
+    }
     function pack(tokens){
       const lines=[''];for(const word of tokens){const i=lines.length-1, candidate=lines[i]?lines[i]+' '+word:word;
         if(measure(candidate)<=width){lines[i]=candidate;continue;}
