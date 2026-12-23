@@ -4913,30 +4913,30 @@ window.ZonaOKRenderStandingStats=function(content,g,id,isHE,displayName=(name)=>
       .zok-fss-team-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
       .zok-fss-team-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
       .zok-fss-team-tile{min-width:0;display:grid;justify-items:center;align-content:center;gap:3px;padding:7px 2px;background:#102e47;border:1px solid #3c617b;border-radius:8px;text-align:center}
-      .zok-fss-team-tile small{font-size:clamp(9px,2.7vw,12px);line-height:1.15;color:#c5ddec;overflow-wrap:anywhere}
-      .zok-fss-team-tile strong{font-size:clamp(19px,5.6vw,27px);line-height:1;color:#fbc252;font-variant-numeric:tabular-nums}
+      .zok-fss-team-tile small{font-size:14px;line-height:1.15;color:#c5ddec;overflow-wrap:anywhere}
+      .zok-fss-team-tile strong{font-size:clamp(22px,6vw,29px);line-height:1;color:#fbc252;font-variant-numeric:tabular-nums}
       .zok-fss-team-tile.win strong,.zok-fss-team-net.win{color:#8ce5b3}
       .zok-fss-team-tile.loss strong,.zok-fss-team-net.loss{color:#ffa4a9}
       .zok-fss-team-tile small.zok-fss-team-tile-extra{color:#b4cde1}
       .zok-fss-team-results{margin-top:9px}
-      .zok-fss-team-label{color:#edf6ff;font-size:12px;font-weight:800;margin-bottom:5px}
+      .zok-fss-team-label{color:#edf6ff;font-size:15px;font-weight:800;margin-bottom:5px}
       .zok-fss-team-bar{height:7px;display:flex;gap:2px;overflow:hidden;border-radius:99px;margin-bottom:5px}
       .zok-fss-team-bar span{min-width:0;background:#fbc252}.zok-fss-team-bar .win{background:#68d99b}.zok-fss-team-bar .loss{background:#f3848d}
       .zok-fss-team-goals-head{display:flex;align-items:baseline;justify-content:space-between;gap:5px;margin-bottom:5px}
       .zok-fss-team-goals-head .zok-fss-team-label{margin:0}
-      .zok-fss-team-net{background:#102e47;border:1px solid #3c617b;border-radius:99px;padding:2px 6px;color:#c5ddec;font-size:10px;font-weight:750}
+      .zok-fss-team-net{background:#102e47;border:1px solid #3c617b;border-radius:99px;padding:2px 6px;color:#c5ddec;font-size:14px;font-weight:750}
       .zok-fss-selected-team .zok-fss-scorer>strong{color:#fbc252;background:#102e47;border:1px solid #3c617b;border-radius:8px;padding:3px 6px;font-variant-numeric:tabular-nums}
-      .zok-fss-panel h4{display:flex;align-items:center;gap:6px;color:#edf6ff;font-size:12px;margin:0 -10px 7px;padding:10px;border-bottom:1px solid #31556e}
-      .zok-fss-icon{color:#fbc252;font-size:19px}
-      .zok-fss-line{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 0;border-bottom:1px solid #31556e;color:#b6d2e5;font-size:12px}
+      .zok-fss-panel h4{display:flex;align-items:center;gap:6px;color:#edf6ff;font-size:16px;margin:0 -10px 7px;padding:10px;border-bottom:1px solid #31556e}
+      .zok-fss-icon{color:#fbc252;font-size:20px;flex:none}
+      .zok-fss-line{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 0;border-bottom:1px solid #31556e;color:#b6d2e5;font-size:15px}
       .zok-fss-line strong{color:#fbc252;white-space:nowrap}
-      .zok-fss-team{text-align:center;font-size:13px;font-weight:800;margin:12px 0 5px;overflow-wrap:anywhere}
-      .zok-fss-big{text-align:center;color:#fbc252;font-weight:850;font-size:23px}
-      .zok-fss-note{grid-column:1/-1;color:#b6d2e5;font-size:10px}
-      .zok-fss-scorer{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:6px;padding:7px 0;border-bottom:1px solid #31556e;font-size:11px;overflow-wrap:anywhere}
-      .zok-fss-scorer small{display:block;color:#b6d2e5;font-size:10px}
+      .zok-fss-team{text-align:center;font-size:16px;font-weight:800;margin:12px 0 5px;overflow-wrap:anywhere}
+      .zok-fss-big{text-align:center;color:#fbc252;font-weight:850;font-size:27px}
+      .zok-fss-note{grid-column:1/-1;color:#b6d2e5;font-size:14px}
+      .zok-fss-scorer{display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;gap:6px;padding:7px 0;border-bottom:1px solid #31556e;font-size:15px;overflow-wrap:anywhere}
+      .zok-fss-scorer small{display:block;color:#b6d2e5;font-size:15px}
       .zok-fss-rank{background:#fbc252;color:#10283c;border-radius:7px;text-align:center;padding:4px;font-weight:800}
-      .zok-fss-scorers{font-size:12px;color:#b6d2e5}
+      .zok-fss-scorers{font-size:15px;color:#b6d2e5}
       @media(max-width:500px){.zok-fss-panel,.zok-fss-panel:nth-child(-n+2){grid-column:span 6}
       .zok-fss-panel:nth-child(3),.zok-fss-panel:nth-child(4){grid-column:span 3}}
       `;document.head.append(style);
@@ -5069,8 +5069,7 @@ window.ZonaOKOpenFavoriteStanding=async(fav,league='')=>{
     .zok-fav-standing-content table.standings tr.zok-standing-favorite-color td{box-shadow:inset 0 1px #526f89,inset 0 -1px #526f89}
     .zok-fav-standing-content table.standings .zok-standing-team-link{text-decoration:none!important;display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;white-space:normal!important;max-height:var(--zok-standing-name-height,36px);line-height:var(--zok-standing-cell-line,1.1);text-overflow:ellipsis}
     .zok-fav-standing-content .zok-standing-single-line table.standings .zok-standing-team-link{display:block!important;white-space:nowrap!important;text-overflow:ellipsis;overflow:hidden}
-    .zok-fav-standing-content .zok-fav-standing-stats{gap:7px;margin-top:7px;font-size:12px}
-    .zok-fav-standing-content .zok-fav-standing-stats :is(.zok-fss-team-tile small,.zok-fss-team-net,.zok-fss-note,.zok-fss-scorer,.zok-fss-scorer small){font-size:12px}
+    .zok-fav-standing-content .zok-fav-standing-stats{gap:7px;margin-top:7px;font-size:15px}
     `;document.head.append(style);
   }
   d.addEventListener('close',()=>d.remove(),{once:true});window.ZonaOKOpenQuickActionPanel(d,close);
