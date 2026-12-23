@@ -44,6 +44,7 @@
     :is(#zok-team-fit-a#zok-team-fit-b,body) #home-cards[data-visors="1"] .match .teams .side strong.zok-followed-team-name {font-size:22px!important;font-weight:900!important;}
     :is(#zok-team-fit-a#zok-team-fit-b,body) #home-cards:is([data-visors="1"],[data-visors="2"]) .match .teams .side strong {width:var(--zok-name-wide,100%)!important;max-width:none!important;align-self:flex-start!important;}
     :is(#zok-team-fit-a#zok-team-fit-b,body) #home-cards:is([data-visors="1"],[data-visors="2"]) .match .teams .side:last-child strong {align-self:flex-end!important;}
+    :is(#zok-team-fit-a#zok-team-fit-b,body) #home-cards:is([data-visors="1"],[data-visors="2"]) .match .teams .side > .crest {transform:translateX(var(--zok-crest-shift,0px))!important;}
     :is(#zok-team-fit-a#zok-team-fit-b,body) #home-cards:is([data-visors="1"],[data-visors="2"]) .match .teams .middle {align-self:start!important;margin-top:var(--zok-score-top,0px)!important;}
     :is(#zok-team-fit-a#zok-team-fit-b,body) #home-cards[data-visors="4"] .match .teams[data-zok-name-grid] {grid-template-columns:minmax(0,var(--zok-name-left)) var(--zok-name-score) minmax(0,var(--zok-name-right))!important;}
     :is(#zok-team-fit-a#zok-team-fit-b,body) :is(${compactSelector})[data-zok-compact-lines] {
@@ -94,6 +95,13 @@
       if(widest[0]+4>base&&widest[1]+4<base){left=Math.min(max-widest[1]-4,widest[0]+4);right=max-left;}
       else if(widest[1]+4>base&&widest[0]+4<base){right=Math.min(max-widest[0]-4,widest[1]+4);left=max-right;}
       [left,right].forEach((v,i)=>{const val=Math.floor(v)+'px';if(names[i].style.getPropertyValue('--zok-name-wide')!==val)names[i].style.setProperty('--zok-name-wide',val);});
+      sides.forEach((side,i)=>{
+        const crest=side.querySelector(':scope > .crest');if(!crest)return;
+        const nr=names[i].getBoundingClientRect(), sr=side.getBoundingClientRect();
+        const shift=(nr.left+nr.width/2)-(sr.left+sr.width/2);
+        const value=(Math.round(shift*10)/10)+'px';
+        if(crest.style.getPropertyValue('--zok-crest-shift')!==value)crest.style.setProperty('--zok-crest-shift',value);
+      });
       const crestH=Math.min(...sides.map(n=>n.querySelector('.crest')?.getBoundingClientRect().height||0));
       const top=Math.floor((crestH-middle.getBoundingClientRect().height)/2)+'px';
       if(teams.style.getPropertyValue('--zok-score-top')!==top)teams.style.setProperty('--zok-score-top',top);

@@ -2,9 +2,10 @@
    The four consultation pages are the reference, not a standalone modal. */
 :root{
  --zok-bar-bg:#0a2335;--zok-bar-line:#6396b665;--zok-bar-gold:#fbc252;
- --zok-bar-height:40px;--zok-bar-control:30px;--zok-bar-icon:18px;
+ --zok-bar-height:50px;--zok-bar-control:40px;--zok-bar-icon:18px;
+ --zok-secondary-bar-height:50px;--zok-secondary-button-size:40px;
  --zok-bar-padding:11px;--zok-bar-gap:7px;--zok-bar-inset:15px;
- --zok-bar-title-size:clamp(14px,4vw,17px);
+ --zok-bar-title-size:18px;
  --zok-bar-bg-app:repeating-linear-gradient(115deg,transparent 0 40px,rgba(181,222,242,.11) 41px,transparent 43px),radial-gradient(ellipse at 80% -10%,#28729875,transparent 53%),radial-gradient(ellipse at 0 56%,#253f6c70,transparent 60%),linear-gradient(160deg,#06172c 1%,#082842 64%,#061c32);
 }
 @media(max-width:350px){:root{--zok-bar-padding:7px;--zok-bar-inset:10px;--zok-bar-gap:5px}}
@@ -22,16 +23,16 @@ html body :is(#zok-equips-page>.zok-eq-pageheading,#zok-resultats-7dies>.section
 html body[data-zok-ui-tab="classificacions"] #results-section>.section-head h2,
 html body .zok-af-dialog>.zok-af-header>div>strong,html body #zok-cir-detail>header>span{
  color:var(--zok-bar-gold)!important;font-size:var(--zok-bar-title-size)!important;
- font-weight:750!important;line-height:1.05!important;letter-spacing:0!important;text-transform:uppercase!important;
+ font-weight:800!important;line-height:1.05!important;letter-spacing:0!important;text-transform:uppercase!important;
  font-family:inherit!important;margin:0!important;min-width:0;
 }
 html body :is(.zok-secondary-heading,.zok-eq-pageheading,.zok-af-header,.zok-app-tournament-bar,.zok-t-config-header,dialog.zok-ranking-dialog>.zok-ranking-head)>strong{
- color:var(--zok-bar-gold)!important;font-size:var(--zok-bar-title-size)!important;font-weight:750!important;font-family:inherit!important;
+ color:var(--zok-bar-gold)!important;font-size:var(--zok-bar-title-size)!important;font-weight:800!important;font-family:inherit!important;
  line-height:1.05!important;text-transform:uppercase!important;letter-spacing:0!important;margin:0!important;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 html body :is(.zok-secondary-heading,.zok-eq-pageheading,#zok-resultats-7dies>.section-head,#jp-search-panel>.section-head) :is(.overline,small),
 html body[data-zok-ui-tab="classificacions"] #results-section>.section-head .overline{
- color:#b9cddd!important;font-size:9px!important;font-weight:700!important;line-height:1.1!important;
+ color:#b9cddd!important;font-size:14px!important;font-weight:700!important;line-height:1.1!important;
  letter-spacing:0!important;text-transform:uppercase!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 html body .zok-secondary-heading{margin:0 0 7px!important;width:100%;justify-content:flex-start!important;}
@@ -50,7 +51,7 @@ html body #zok-cir-detail>header button:not([hidden]){
 html body .zok-app-tournament-bar>.zok-app-tournament-back::before{content:none!important}
 html body :is(.zok-eq-head,.zok-af-header,.zok-app-tournament-bar,.zok-t-config-header,.zok-t-graph-dialog>header,dialog.zok-ranking-dialog>.zok-ranking-head) button svg{width:var(--zok-bar-icon)!important;height:var(--zok-bar-icon)!important;flex:none}
 html body :is(.zok-eq-head,.zok-af-header,.zok-app-tournament-bar,.zok-t-config-header,.zok-t-graph-dialog>header,dialog.zok-ranking-dialog>.zok-ranking-head) :is(button,a):focus-visible{outline:2px solid #fbc252;outline-offset:2px}
-html body .zok-af-header>.zok-af-official:not([hidden]){height:30px!important;min-height:30px!important;max-height:30px!important;padding:0 6px!important;background:transparent!important;border:1px solid #fbc25288!important;border-radius:8px!important;color:#fbc252!important;font-family:inherit!important;font-size:11px!important;font-weight:750!important;line-height:1!important;}
+html body .zok-af-header>.zok-af-official:not([hidden]){height:40px!important;min-height:40px!important;max-height:40px!important;padding:0 6px!important;background:transparent!important;border:1px solid #fbc25288!important;border-radius:8px!important;color:#fbc252!important;font-family:inherit!important;font-size:11px!important;font-weight:800!important;line-height:1!important;}
 /* Use exactly the same application background surrounding the bar; the overlay
    is opaque to hide the previous view, not a differently colored modal. */
 html body.zok-tournament-in-app::before{background:var(--zok-bar-bg-app)!important;opacity:1!important;}
@@ -69,18 +70,18 @@ html body .zok-eq-dialog:not(.zok-tournament-in-app-view)>.zok-eq-head,html body
 html body main.app > .zok-page-heading{margin-top:0!important;padding-top:0!important}
 html body main.app > .zok-info{margin-top:0!important;padding-top:0!important}
 html:not(.zok-t-embedded) body .zok-tournaments>.mast{
- box-sizing:border-box;height:40px!important;min-height:40px!important;max-height:40px!important;padding:4px var(--zok-bar-padding)!important;gap:7px!important;
+ box-sizing:border-box;height:50px!important;min-height:50px!important;max-height:50px!important;padding:4px var(--zok-bar-padding)!important;gap:7px!important;
  background:var(--zok-bar-bg)!important;border-bottom:1px solid var(--zok-bar-line)!important;border-radius:0!important;box-shadow:none!important;
 }
 html:not(.zok-t-embedded) body .zok-tournaments>.mast>div{display:flex;align-items:center;gap:6px;min-width:0}
-html:not(.zok-t-embedded) body .zok-tournaments>.mast h1{order:-1;color:var(--zok-bar-gold);font-size:var(--zok-bar-title-size)!important;font-weight:750!important;line-height:1.05!important;text-transform:uppercase;margin:0!important}
-html:not(.zok-t-embedded) body .zok-tournaments>.mast .overline{color:#b9cddd;font-size:9px!important;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-html:not(.zok-t-embedded) body .zok-tournaments>.mast .zok-t-back{display:grid;place-items:center;flex:none;width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;margin:0!important;padding:0!important;border:1px solid #fbc25288!important;border-radius:8px!important;background:transparent!important;color:#fbc252!important}
+html:not(.zok-t-embedded) body .zok-tournaments>.mast h1{order:-1;color:var(--zok-bar-gold);font-size:var(--zok-bar-title-size)!important;font-weight:800!important;line-height:1.05!important;text-transform:uppercase;margin:0!important}
+html:not(.zok-t-embedded) body .zok-tournaments>.mast .overline{color:#b9cddd;font-size:14px!important;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html:not(.zok-t-embedded) body .zok-tournaments>.mast .zok-t-back{display:grid;place-items:center;flex:none;width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;margin:0!important;padding:0!important;border:1px solid #fbc25288!important;border-radius:8px!important;background:transparent!important;color:#fbc252!important}
 html:not(.zok-t-embedded) body .zok-tournaments>.mast .zok-t-back svg{width:18px;height:18px}
 /* Minimum readable size in team/player classifications and forecast content.
    The iconography is intentionally sized separately from the visible text. */
 html body :is(.zok-eq-pageheading,.zok-secondary-heading,#jp-search-panel>.section-head,#zok-resultats-7dies>.section-head) :is(.overline,small),
-html body[data-zok-ui-tab="classificacions"] #results-section>.section-head .overline{font-size:12px!important}
+html body[data-zok-ui-tab="classificacions"] #results-section>.section-head .overline{font-size:14px!important}
 html body :is(.zok-eq-body,.zok-ranking-dialog) :is(.zok-eq-muted,.zok-rank-team-focus small,.zok-phase-title small,.zok-pref-team small,.zok-rank-group-label,.zok-pref-doc){font-size:12px!important}
 html body .zok-pref-panel:not(.zok-forecast-visual) .zok-pref-note,html body .zok-normativa-description{font-size:12px!important;line-height:1.4;margin:0!important;color:#c4d9e8}
 html body :is(.zok-eq-standing-table,.zok-jp-standing-table) :is(th,td){font-size:12px!important}
@@ -110,7 +111,7 @@ html:not(.zok-t-embedded):not(.zok-scorers-frame) body>.zok-bottom-nav{
 html body .zok-af-header>.zok-af-official:not([hidden]){font-size:12px!important}
 /* Team detail heading has a plain strong child, not an h2. */
 html body .zok-eq-dialog>.zok-eq-head>strong{
- color:var(--zok-bar-gold)!important;font-size:var(--zok-bar-title-size)!important;font-weight:750!important;line-height:1.05!important;
+ color:var(--zok-bar-gold)!important;font-size:var(--zok-bar-title-size)!important;font-weight:800!important;line-height:1.05!important;
  letter-spacing:0!important;text-transform:uppercase!important;font-family:inherit!important;min-width:0;margin:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 html:not(.zok-t-embedded) body main.app.zok-tournaments{width:min(100%,1024px)!important;max-width:1024px!important;padding-inline:var(--zok-bar-inset)!important}
@@ -133,8 +134,21 @@ html body :is(.zok-eq-standing-table,.zok-jp-standing-table){font-size:12px!impo
 
 /* Move team category to the shared title and keep the team box + tabs compact. */
 html body .zok-eq-dialog>.zok-eq-head>strong:has(.zok-eq-head-category:not([hidden])){
- display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;row-gap:2px;max-width:calc(100% - 37px);white-space:normal;
+ display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;row-gap:2px;max-width:calc(100% - 47px);white-space:normal;
 }
-html body .zok-eq-dialog .zok-eq-head-category:not([hidden]){font-size:12px!important;font-weight:650;color:#edf6ff!important;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+html body .zok-eq-dialog .zok-eq-head-category:not([hidden]){font-size:14px!important;font-weight:650;color:#edf6ff!important;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 html body .zok-eq-dialog .zok-eq-team-body>.zok-eq-teamhead{margin:0!important}
 html body .zok-eq-dialog .zok-eq-team-body>.zok-eq-team-tabs{margin:7px 0!important}
+
+/* Secondary headings: use the same accessible dimensions even over legacy inline/dynamic styles. */
+html body main.app :is(#zok-equips-page>.zok-eq-pageheading,#zok-resultats-7dies>.section-head,#jp-search-panel>.section-head,#results-section>.section-head)>.zok-filter-toggle:not([hidden]),html body .zok-secondary-heading>.zok-cir-filter-toggle:not([hidden]),html body main.app #jp-profile .zok-jp-profile-head-actions button:not([hidden]){flex:0 0 40px!important;width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;max-width:40px!important;max-height:40px!important;box-sizing:border-box!important}
+html body main.app :is(#zok-equips-page>.zok-eq-pageheading,#zok-resultats-7dies>.section-head,#jp-search-panel>.section-head) h2,html body[data-zok-ui-tab="classificacions"] main.app #results-section>.section-head h2,html body main.app #jp-profile .zok-jp-compact-profile-name{font-size:18px!important;font-weight:800!important}
+html body main.app :is(#zok-equips-page>.zok-eq-pageheading>small,#zok-resultats-7dies>.section-head .overline,#jp-search-panel>.section-head .overline),html body[data-zok-ui-tab="classificacions"] main.app #results-section>.section-head .overline{font-size:14px!important}
+html body main.app #jp-profile>.zok-jp-compact-profile-head{height:50px!important;min-height:50px!important;max-height:50px!important}
+html body .zok-secondary-heading>div{flex:1;min-width:0}
+html body .zok-secondary-heading>.zok-cir-filter-toggle{margin-inline-start:auto!important}
+/* The Home controls are not part of the secondary heading itself. */
+html body .zok-home-heading{--zok-secondary-button-size:30px;--zok-secondary-bar-height:40px}
+/* Older secondary dialog titles share the same typography. */
+html body :is(.zpl-head,.zok-t-program-top,.zok-training-photo-viewer-head,.zok-training-options-head,.zok-special-header,.zok-scorers-head,.zok-fav-stats-head,.zok-jp-profile-title) :is(h1,h2,:scope>strong),html body .zok-friendly-dialog>.zok-friendly-line:first-child>h2{font-size:18px!important;font-weight:800!important;line-height:1.05!important}
+html body :is(.zpl-head,.zok-t-program-top,.zok-training-photo-viewer-head,.zok-training-options-head,.zok-special-header,.zok-scorers-head,.zok-fav-stats-head) .overline{font-size:14px!important}
