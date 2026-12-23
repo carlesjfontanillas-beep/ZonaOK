@@ -695,14 +695,25 @@ function renderEmbeddedScorers(){
  const season=candidates.map(m=>String(m.seasonId||'')).sort((a,b)=>b.localeCompare(a,'ca',{numeric:true}))[0];
  const peers=candidates.filter(m=>String(m.seasonId||'')===season);
  const label=peers.length?category(peers[0]).label:category({groupName:embeddedCategory}).label;
- root.append(el('h2','zok-jp-gold',label));
+ const heading=el('h2','zok-jp-gold',label),inline=embeddedParams.get('inlineFavorite')==='1';
+ const headingRow=inline?el('div','zok-jp-scorer-inline-heading'):null;
+ if(headingRow){headingRow.append(heading);root.append(headingRow);}else root.append(heading);
  if(!D.loaded){root.append(el('p','zok-jp-note','Carregant golejadors…'));return;}
  const records=goalRecords(peers);
  const selected=embeddedSelectedPlayer(peers);
  if(records.length){
   const record=records.find(r=>r.playerId===selected);
-  if(record){const jump=btn('★ '+record.cells[1]+' · '+record.cells[0]+'è',()=>root.querySelector('.zok-jp-rank-current')?.scrollIntoView({block:'center',behavior:'smooth'}),'zok-jp-scorer-jump');root.append(jump)}
+  if(record){
+   const jump=btn('★ '+record.cells[1]+' · '+record.cells[0]+'è',()=>root.querySelector('.zok-jp-rank-current')?.scrollIntoView({block:'center',behavior:'smooth'}),'zok-jp-scorer-jump');
+   if(headingRow){
+    const place=Number.isInteger(record.cells[0])?record.cells[0]+'è':String(record.cells[0]??'—'),star=el('span','zok-jp-scorer-star','★');
+    star.setAttribute('aria-hidden','true');
+    jump.replaceChildren(star,el('span','zok-jp-scorer-name',record.cells[1]),el('span','zok-jp-scorer-place',place));
+    jump.title='Ves a '+record.cells[1]+' · '+place;jump.setAttribute('aria-label',jump.title);headingRow.append(jump);
+   }else root.append(jump);
+  }
   rankTable(['Pos.','Jugador','Club','Gols','PJ','Gols/PJ'],records,selected);
+  if(headingRow)root.querySelector('.zok-jp-rank-table')?.classList.add('zok-jp-inline-scorer-table');
  }
  else root.append(el('p','zok-jp-note','No hi ha golejadors disponibles per a aquesta categoria.'));
  root.append(el('p','zok-jp-note','* PJ o mitjana provisionals quan les dades de gols o partits són parcials.'));

@@ -736,8 +736,8 @@ function rankingCompactNote(text,short,cls=''){
 const forecastDrilldowns=new WeakMap();
 function closeForecastDetail(panel,restore=true){
  const state=forecastDrilldowns.get(panel);if(!state)return;
- forecastDrilldowns.delete(panel);state.body.classList.remove('zok-phase-drill-body');state.box.append(state.body);
- panel.classList.remove('zok-phase-drilling');
+ forecastDrilldowns.delete(panel);state.observer?.disconnect();if(state.onScroll)panel.removeEventListener('scroll',state.onScroll);clearTimeout(state.snapTimer);state.body.querySelectorAll('.zok-phase-snap-end').forEach(n=>n.remove());state.body.classList.remove('zok-phase-drill-body');state.box.append(state.body);
+ panel.classList.remove('zok-phase-drilling','zok-phase-snap');panel.style.removeProperty('--zok-phase-sticky-space');
  if(!restore)return;
  panel.replaceChildren(...state.overview);panel.classList.add('zok-phase-overview');
  state.scroller.scrollTop=state.offset;state.summary.focus({preventScroll:true});
@@ -772,6 +772,53 @@ function mountForecastOverview(panel){
    back.onclick=()=>closeForecastDetail(panel);header.append(title,back);
    panel.classList.remove('zok-phase-overview');panel.classList.add('zok-phase-drilling');
    body.classList.add('zok-phase-drill-body');panel.replaceChildren(header,body);
+   // Each actual group/elimination card is a snap destination. Keep the
+   // scrolling container local to the phase (never the main application).
+   if(body.querySelector('.zok-pref-card,.zok-pref-grid')){
+    const updateStickySpace=()=>{
+      if(!header.isConnected){state.observer?.disconnect();return;}
+      const space=Math.ceil(header.getBoundingClientRect().height+7);panel.style.setProperty('--zok-phase-sticky-space',space+'px');
+      // Some WebKit sizes treat a partially oversized target as a single
+      // stop. Add end-of-page positions inside tall cards so every last row
+      // can be reached without crossing into the next group.
+      const available=panel.clientHeight-space-7;
+      if(available<80)return;
+      for(const card of body.querySelectorAll('.zok-pref-card')){
+       const height=Math.ceil(card.getBoundingClientRect().height),ends=[];
+       if(height>available+4){
+        for(let y=available*2-24;y<height-4;y+=available-24)ends.push(y);
+        ends.push(height);
+       }
+       const previous=[...card.querySelectorAll(':scope>.zok-phase-snap-end')];
+       if(previous.length===ends.length&&previous.every((n,i)=>n.dataset.y===String(ends[i])))continue;
+       previous.forEach(n=>n.remove());
+       for(const y of ends){const marker=el('span','zok-phase-snap-end');marker.setAttribute('aria-hidden','true');marker.dataset.y=String(y);marker.style.top=Math.max(0,y-1)+'px';card.append(marker);}
+      }
+     };
+    updateStickySpace();panel.classList.add('zok-phase-snap');
+    if(typeof ResizeObserver==='function'){state.observer=new ResizeObserver(updateStickySpace);state.observer.observe(header);state.observer.observe(panel);body.querySelectorAll('.zok-pref-card').forEach(card=>state.observer.observe(card));}
+    // WebKit permits any resting point inside oversized snap areas. Correct
+    // only small offsets near a group boundary after momentum has stopped;
+    // scrolling further into a long group stays completely free.
+    state.onScroll=()=>{
+      clearTimeout(state.snapTimer);
+      state.snapTimer=setTimeout(()=>{
+       if(!panel.isConnected||forecastDrilldowns.get(panel)!==state)return;
+       const top=panel.scrollTop,max=panel.scrollHeight-panel.clientHeight;
+       if(top<=2||max-top<=2)return;
+       const bounds=panel.getBoundingClientRect(),origin=bounds.top,padding=Math.ceil(header.getBoundingClientRect().height+7);
+       // Do not pull back from an explicit end-of-card stop.
+       if([...body.querySelectorAll('.zok-phase-snap-end')].some(marker=>Math.abs(marker.getBoundingClientRect().bottom-(bounds.bottom-7))<=3))return;
+       let nearest=null;
+       for(const card of body.querySelectorAll('.zok-pref-card')){
+        const target=Math.max(0,Math.min(max,Math.round(card.getBoundingClientRect().top-origin+top-padding)));
+        if(nearest==null||Math.abs(target-top)<Math.abs(nearest-top))nearest=target;
+       }
+       if(nearest!=null&&Math.abs(nearest-top)>2&&Math.abs(nearest-top)<=28)panel.scrollTo({top:nearest,behavior:'instant'});
+      },140);
+    };
+    panel.addEventListener('scroll',state.onScroll,{passive:true});
+   }
    if(scroller===panel)panel.scrollTop=0;else{const y=panel.getBoundingClientRect().top-scroller.getBoundingClientRect().top;scroller.scrollTop+=y;}
    back.focus({preventScroll:true});
   });
@@ -1116,6 +1163,7 @@ function mountFavoriteRankingToolbar(d,tabs,pdfButton,labels,kinds){
 function mountPreferentTabs(d,scroll,foot,pdfButton,result,fmt,data,initialTab=0){
  const tabs=el('div','zok-pref-tabs'),panel=el('div','zok-ranking-scroll zok-pref-panel'),notice=el('div','zok-pref-warning',result.girRule?'AVÍS: Circular territorial '+result.girRule.territory+' 2026/2027 no localitzada. Ordre provisional; fases següents pendents de normativa.':result.tgnRule?'Circular núm. 1/HP Tarragona 2026/2027 · Pronòstic provisional.':preferentSourceWarning(result.prefRule||result.plataRule||result.femRule||result.seniorRule||result.bcnRule||result.tgnRule||result.girRule));tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','Vistes de la competició');
  d.classList.add('zok-ranking-tabs-fixed');d.insertBefore(tabs,scroll);d.insertBefore(panel,foot);
+ d.addEventListener('close',()=>closeForecastDetail(panel,false),{once:true});
  // Move ranking-only context below the tabs into its own scrolling content.
  const meta=d.querySelector('.zok-ranking-meta'),bands=d.querySelector('.zok-ranking-bands');
  if(bands)scroll.prepend(bands);
@@ -1482,7 +1530,7 @@ body.zok-tournament-in-app .zok-ranking-dialog.zok-tournament-in-app-view[open]{
 .zok-ranking-dialog .zok-phase-overview>:is(.zok-pref-tabs,.zok-phase-box){margin:0!important}
 .zok-ranking-dialog .zok-phase-overview>:is(.zok-pref-tabs,.zok-phase-box)+:is(.zok-pref-tabs,.zok-phase-box){margin-block-start:7px!important}
 .zok-ranking-dialog .zok-phase-overview>.zok-phase-box>summary{min-height:44px;padding:7px;gap:7px}
-.zok-ranking-dialog .zok-phase-drill-head{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:7px;padding:7px;background:#102e47;border-bottom:1px solid #4487a3;margin:0 0 7px;min-width:0}
+.zok-ranking-dialog .zok-phase-drill-head{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:7px;padding:7px;background:#28516b;border-bottom:1px solid #5685a0;margin:0 0 7px;min-width:0}
 .zok-ranking-dialog .zok-phase-drill-title{display:flex;align-items:center;gap:7px;min-width:0;flex:1}
 .zok-ranking-dialog .zok-phase-drill-title>.zok-phase-number{flex:none}
 .zok-ranking-dialog .zok-phase-drill-title .zok-phase-labels{min-width:0;overflow-wrap:anywhere}
@@ -1506,6 +1554,16 @@ body.zok-tournament-in-app .zok-ranking-dialog.zok-tournament-in-app-view[open]{
 .zok-ranking-quick-icon{display:block;width:24px;height:24px;pointer-events:none}
 .zok-ranking-quick-icon svg{display:block;width:100%;height:100%}
 .zok-ranking-quick-toolbar .zok-ranking-icon-tabs>button.active svg [stroke="#b6d2e5"]{stroke:currentColor}
+
+/* Parades verticals només dins el detall de fase. La mida gran de les zones de snap deixa llegir
+   els grups alts i les notes fins al final; la capçalera no tapa el grup. */
+.zok-ranking-dialog .zok-phase-drilling.zok-phase-snap{scroll-snap-type:y mandatory;scroll-padding-block-start:var(--zok-phase-sticky-space,56px);scroll-padding-block-end:7px}
+.zok-ranking-dialog .zok-phase-drilling.zok-phase-snap .zok-pref-grid{grid-template-columns:minmax(0,1fr);gap:7px}
+.zok-ranking-dialog .zok-phase-drilling.zok-phase-snap .zok-pref-card{position:relative;scroll-snap-align:start;scroll-snap-stop:always;scroll-margin-block-start:0;margin-block-end:0}
+.zok-ranking-dialog .zok-phase-drilling.zok-phase-snap .zok-phase-snap-end{display:block;position:absolute;left:0;width:1px;height:1px;pointer-events:none;scroll-snap-align:end;scroll-snap-stop:normal}
+.zok-ranking-dialog .zok-phase-drilling.zok-phase-snap .zok-phase-drill-body>.zok-pref-card+.zok-pref-card{margin-block-start:7px}
+.zok-ranking-dialog .zok-phase-drilling.zok-phase-snap .zok-phase-drill-body>:first-child:not(.zok-pref-card,.zok-pref-grid){scroll-snap-align:start;scroll-snap-stop:normal}
+.zok-ranking-dialog .zok-phase-drilling.zok-phase-snap .zok-phase-drill-body>:last-child:not(.zok-pref-card,.zok-pref-grid){scroll-snap-align:end;scroll-snap-stop:normal}
 `;document.head.append(style);
  }
 }
