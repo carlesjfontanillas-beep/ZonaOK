@@ -130,3 +130,11 @@ html body .zok-eq-dialog .zok-eq-roster-name a{font-size:14px!important;line-hei
 html body .zok-eq-dialog .zok-eq-roster-name small{font-size:12px!important}
 html body .zok-eq-dialog .zok-eq-roster .zok-eq-tablewrap{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
 html body :is(.zok-eq-standing-table,.zok-jp-standing-table){font-size:12px!important}
+
+/* Move team category to the shared title and keep the team box + tabs compact. */
+html body .zok-eq-dialog>.zok-eq-head>strong:has(.zok-eq-head-category:not([hidden])){
+ display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;row-gap:2px;max-width:calc(100% - 37px);white-space:normal;
+}
+html body .zok-eq-dialog .zok-eq-head-category:not([hidden]){font-size:12px!important;font-weight:650;color:#edf6ff!important;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+html body .zok-eq-dialog .zok-eq-team-body>.zok-eq-teamhead{margin:0!important}
+html body .zok-eq-dialog .zok-eq-team-body>.zok-eq-team-tabs{margin:7px 0!important}
