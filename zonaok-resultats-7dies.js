@@ -847,7 +847,10 @@
     if(!preserve)selectPeriod('past'); // Sempre obrir els darrers set dies en entrar al menú.
     document.querySelectorAll('.bottom .navbtn').forEach(button =>
       button.classList.toggle('active', button === navButton));
-    if(!preserve)panel.scrollIntoView({block: 'start', behavior: 'auto'});
+    if(!preserve){
+      window.scrollTo({top:0,behavior:'instant'});
+      requestAnimationFrame(()=>{if(document.body.classList.contains('zok-recent-mode')&&!panel.hidden)window.scrollTo({top:0,behavior:'instant'})});
+    }
     if(pendingLoad)return pendingLoad;
     status.textContent = 'Carregant dades de GitHub…';
     pendingLoad=(async()=>{

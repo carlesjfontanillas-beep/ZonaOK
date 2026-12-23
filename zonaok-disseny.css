@@ -248,6 +248,9 @@ html body[data-zok-ui-tab="classificacions"] main.app #results-section>.section-
   font-size:11px!important;min-height:var(--zok-secondary-button-size,30px)!important;height:var(--zok-secondary-button-size,30px)!important;
   display:inline-flex;align-items:center;flex:none;margin:0!important;padding:0 6px!important;line-height:1!important;white-space:nowrap;
 }
+/* La vista activa és excloent. En entrar a Equips/Partits es conserva
+   l'última pestanya del nucli, però no s'ha de mostrar el seu panell. */
+html body:is(.zok-eq-mode,.zok-recent-mode) main.app > #results-section#results-section{display:none!important}
 /* Els dos panells de l'index ja distribueixen els fills amb gap:7px.
    El títol no suma un segon marge al gap. */
 html body.zok-recent-mode main.app #zok-resultats-7dies:not([hidden]),

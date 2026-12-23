@@ -254,6 +254,17 @@
     if (!root) return;
     let current = '';
     for (const el of root.children) {
+      if (el.matches('.zok-standing-card')) {
+        // El nou bloc és una targeta completa; mantenim els colors originals
+        // de la capçalera per categoria i no alterem les files dels favorits.
+        const title=el.querySelector(':scope > h3.zok-standing-ranking-heading');
+        if(title){
+          const category=categoryFromTitle(title.querySelector('.zok-standing-title')?.textContent||title.textContent);
+          title.classList.remove('zok-taula-titol', ...standingsClasses);
+          if(category)title.classList.add('zok-taula-titol', category);
+        }
+        continue;
+      }
       if (el.matches('h3')) {
         current = categoryFromTitle(el.textContent);
         el.classList.remove('zok-taula-titol', ...standingsClasses);
