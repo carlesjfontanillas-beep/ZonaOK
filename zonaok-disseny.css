@@ -54,12 +54,16 @@ body .zok-bottom-nav .navbtn>span{font-size:23px;line-height:1;display:grid;plac
 body .zok-bottom-nav .navbtn>.club-icon{width:31px;height:31px}
 body .zok-bottom-nav .navbtn>.club-icon img{width:27px;height:27px;object-fit:contain}
 body .zok-bottom-nav .navbtn>.nav-person b{display:block!important}
-body .zok-nav-scroll{flex:1 1 auto!important;min-width:0!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x}
+body .zok-nav-scroll{flex:1 1 auto!important;min-width:0!important;max-width:228px!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x;scroll-snap-type:x mandatory}
 body .zok-nav-scroll::-webkit-scrollbar{display:none}
-body .zok-nav-scroll .navgrid{display:flex!important;grid-template-columns:none!important;width:100%!important;min-width:0!important;gap:4px!important}
-body .zok-nav-fixed{display:flex!important;flex:0 0 auto!important;gap:4px!important}
+body .zok-nav-scroll .navgrid{display:flex!important;grid-template-columns:none!important;width:100%!important;min-width:0!important;gap:4px!important;align-items:center!important}
+body .zok-nav-fixed{display:flex!important;flex:0 0 auto!important;gap:4px!important;margin-inline-start:auto!important}
 body .zok-bottom-nav .zok-nav-fixed .navbtn{flex:0 0 var(--zok-nav-fixed-size)!important;width:var(--zok-nav-fixed-size)!important;min-width:var(--zok-nav-fixed-size)!important}
-body .zok-bottom-nav .zok-nav-scroll .navbtn{--zok-fav-size:clamp(30px,calc((100% - 18px) / 5),54px);flex:0 0 var(--zok-fav-size)!important;width:var(--zok-fav-size)!important;min-width:var(--zok-fav-size)!important}
+/* Four visible, square favorite tiles. The fifth and later stay in the scrollable rail.
+   Keep the four fixed quick links at their existing size and on the right. */
+body .bottom.zok-bottom-nav .zok-nav-scroll .navbtn{--zok-fav-size:calc((100% - 12px) / 4);flex:0 0 var(--zok-fav-size)!important;width:var(--zok-fav-size)!important;min-width:var(--zok-fav-size)!important;max-width:var(--zok-fav-size)!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:1 / 1;align-self:center!important;box-sizing:border-box;padding:0!important;margin-inline:0!important;overflow:hidden!important;scroll-snap-align:start}
+body .zok-nav-scroll:has(.zok-nav-reordering){scroll-snap-type:none!important}
+
 body .zok-nav-divider{width:1px!important;flex:0 0 1px!important;align-self:stretch;background:#9dbbd044;margin:0!important}
 @media(max-width:400px){body main.app > .mast,body main.app > .mast.zok-notifications-mast{padding-inline:10px!important;gap:3px!important}body main.app > .mast > .zok-header-actions{gap:3px!important}body main.app > .mast .zok-favorites-top{padding-inline:6px!important;font-size:12px}body main.app > .mast .zok-favorites-top strong{font-size:12px}body main.app > .mast :is(.zok-push-top,.zok-home-top){width:34px;min-width:34px;flex-basis:34px}body main.app > .mast #refresh-home{width:25px;min-width:25px;flex-basis:25px}}
 
