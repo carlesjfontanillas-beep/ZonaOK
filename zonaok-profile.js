@@ -37,6 +37,16 @@
  const load=async file=>{const r=await fetch(file,{cache:'no-store'});if(!r.ok)throw Error(r.status);return r.json()};
  const seen=new Set();try{const a=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(a))for(const id of a)seen.add(id)}catch{}
  const style=document.createElement('style');style.textContent='.zok-circular-count{display:inline-grid;place-items:center;min-width:1.28rem;height:1.28rem;padding:0 .25rem;border-radius:999px;background:#ffc75a;color:#10273b;font:800 .73rem system-ui;box-sizing:border-box;box-shadow:0 0 0 2px #10273b;pointer-events:none}.zok-circular-count[hidden]{display:none}.zok-profile>summary.zok-circular-trigger{position:relative;overflow:visible}.zok-circular-trigger>.zok-circular-count{position:absolute;top:-.26rem;right:-.26rem;z-index:1}.zok-circular-menu .zok-circular-count{margin-inline-start:auto}.zok-cir-list{display:grid;gap:12px}.zok-cir-list article{background:#173651;border:1px solid #40647d;border-inline-start:4px solid #91d6f1;border-radius:12px;padding:12px;color:#b6d2e5;overflow-wrap:anywhere}.zok-cir-list h2{color:#ffd47c;font-size:1.05rem;margin:.5rem 0}.zok-cir-list a{color:#a7e4ff;float:right;margin-left:.5rem}.zok-cir-tools{display:grid;gap:.45rem;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));margin-bottom:1rem}.zok-cir-tools label{min-width:0}.zok-cir-tools label[hidden]{display:none}.zok-cir-tools select,.zok-cir-tools input{width:100%;min-width:0;box-sizing:border-box}';
+ style.textContent+=`#zok-cir-results{gap:7px}
+#zok-cir-results .zok-cir-meta{flex-wrap:nowrap}
+#zok-cir-results .zok-cir-meta>small{min-width:0;flex:1;overflow-wrap:anywhere}
+#zok-cir-results .zok-cir-meta>.zok-cir-source{flex:none}
+#zok-cir-results > article[data-doc-url]:not([data-unread]){filter:grayscale(.96);opacity:.64;transition:opacity .15s,filter .15s}
+#zok-cir-results > article[data-doc-url]:not([data-unread]):active{filter:none;opacity:1}
+#zok-cir-results > article[data-doc-url][data-unread]{filter:none;opacity:1;background:#173651;border-block-color:#40647d;border-inline-end-color:#40647d}
+#zok-cir-results > article[data-doc-url][data-unread] .zok-cir-open{color:#ffd47c}
+#zok-cir-results > article[data-doc-url][data-unread] small{color:#b6d2e5}
+@media (prefers-reduced-motion:reduce){#zok-cir-results > article[data-doc-url]{transition:none!important}}`;
  document.head.append(style);
  const profile=document.querySelector('.zok-profile');
  const old=profile?[...profile.querySelectorAll('a.zok-profile-action')].filter(a=>/circulars-(?:fecapa|rfep|arc|ws)\.html/.test(a.getAttribute('href')||'')):[];
@@ -103,7 +113,6 @@
    item.toggleAttribute('data-unread',unread);
    const state=item.querySelector('.zok-cir-state');if(state){const label=unread?'No llegida':'Llegida';state.setAttribute('aria-label',label);state.title=label;}
   }
-  groupReadCards();
  }
  let lastFetch=0;
  async function updates(){if(Date.now()-lastFetch<30000)return;lastFetch=Date.now();try{const d=await load('zonaok-circulars-noves.json');if(d.schema!=='zonaok-circulars-noves-v1'||!Array.isArray(d.items))return;notes=[...new Map(d.items.filter(x=>x&&typeof x.id==='string'&&x.id&&Object.hasOwn(names,x.federation)).map(x=>[x.id,x])).values()];paint();paintReadStates()}catch{}}
@@ -113,20 +122,6 @@
  if(menu||isPage)updates();
  if(!isPage)return;
  const root=document.querySelector('#zok-cir-results'), status=document.querySelector('#zok-cir-status');
- let folderWasOpen=false, folder=null, folderCards=null, unreadCards=null, activeFilter=false;
- function groupReadCards(){
-  if(!folder||!folderCards||!unreadCards)return;
-  const cards=[...root.querySelectorAll('article[data-doc-url]')].sort((a,b)=>+a.dataset.position-+b.dataset.position);
-  let count=0;
-  for(const item of cards){
-   const read=!item.hasAttribute('data-unread'), target=read?folderCards:unreadCards;
-   if(read)count++;
-   target.append(item);
-  }
-  folder.hidden=count===0;unreadCards.hidden=!unreadCards.children.length;
-  folder.querySelector('.zok-cir-folder-count').textContent=String(count);
- }
-
  const fed=document.querySelector('#zok-cir-fed'), area=document.querySelector('#zok-cir-area'), search=document.querySelector('#zok-cir-search'), category=document.querySelector('#zok-cir-category');
  const filterToggle=document.querySelector('#zok-cir-filter-toggle'), filterPanel=document.querySelector('#zok-cir-tools');
  if(filterToggle&&filterPanel){
@@ -164,13 +159,6 @@
  const detailMeta=document.querySelector('#zok-cir-detail-meta'), detailTitle=document.querySelector('#zok-cir-detail-title');
  const detailSummary=document.querySelector('#zok-cir-detail-summary'), detailSource=document.querySelector('#zok-cir-detail-source');
  let activeDoc;
- detail?.addEventListener('close',()=>{
-  if(!activeDoc)return;
-  const item=[...root.querySelectorAll('article[data-doc-url]')].find(x=>x.dataset.docUrl===activeDoc.url&&x.dataset.docFed===activeDoc.f);
-  if(item?.closest('.zok-cir-read-folder:not([open])'))folder?.querySelector('summary')?.focus({preventScroll:true});
-  else item?.querySelector('button')?.focus({preventScroll:true});
- });
-
  document.querySelector('#zok-cir-unread')?.addEventListener('click',()=>{if(activeDoc){setDocRead(activeDoc,false);detail.close();}});
  const older=(date,arc)=>{
   if(!/^\d{4}-\d{2}-\d{2}$/.test(date||''))return false;
@@ -278,15 +266,7 @@
   const scope=area.disabled?'all':area.value;
   const specificArea=scope!=='all';
   fed.closest('.zok-cir-tools').dataset.selectedFed=family;
-  activeFilter=family!=='all'||specificArea||category.value!=='all'||!!query;
   root.replaceChildren();
-  unreadCards=tag('div');unreadCards.className='zok-cir-unread-cards';
-  folder=tag('details');folder.className='zok-cir-read-folder';folder.open=activeFilter||folderWasOpen;
-  const fold=tag('summary'),folderLabel=tag('span','Llegides'),folderCount=tag('span','0'),chevron=tag('span');
-  folderCount.className='zok-cir-folder-count';chevron.className='zok-cir-folder-chevron';chevron.setAttribute('aria-hidden','true');
-  fold.append(folderLabel,folderCount,chevron);folderCards=tag('div');folderCards.className='zok-cir-folder-cards';folder.append(fold,folderCards);
-  folder.addEventListener('toggle',e=>{if(e.currentTarget===folder&&!activeFilter)folderWasOpen=folder.open;});
-  folder.hidden=true;root.append(unreadCards,folder);
   let rows=[];
   for(const [f,d] of all){
    if(!specificArea&&f==='fecapa'&&(family==='arc'||family==='all')){
@@ -322,7 +302,7 @@
   const unique=new Set(),top=loading.size?new Set(newestBaseline):topDates();
   for(const z of rows){
    const sig=z.f+'|'+z.url+'|'+(z.f==='arc'?z.date+'|'+z.label:'');if(unique.has(sig))continue;unique.add(sig);
-   const item=tag('article');item.dataset.position=String(unique.size);const identity=z.f+'|'+z.url;item.toggleAttribute('data-old',historical.has(identity)||newestBaseline.includes(identity)&&!top.has(identity));item.dataset.docFed=z.f;item.dataset.docUrl=z.url;
+   const item=tag('article');const identity=z.f+'|'+z.url;item.toggleAttribute('data-old',historical.has(identity)||newestBaseline.includes(identity)&&!top.has(identity));item.dataset.docFed=z.f;item.dataset.docUrl=z.url;
    const date=z.date&&/^\d{4}-\d{2}-\d{2}$/.test(z.date)?new Date(z.date+'T12:00:00Z').toLocaleDateString('ca-ES',{dateStyle:'long',timeZone:'UTC'}):'';
    const meta=[names[z.f],z.s,date].filter(Boolean).join(' · ');
    const copy=cardCopy(z,date);const title=tag('h2'),summary=tag('button',copy.title);
@@ -334,7 +314,7 @@
    const state=tag('span');state.className='zok-cir-state';state.setAttribute('role','img');metaRow.append(pill,tag('small',[z.s,date].filter(Boolean).join(' · ')),state);
    item.append(metaRow,title);
    if(copy.sub)item.append(tag('small',copy.sub));
-   unreadCards.append(item)
+   root.append(item)
   }
   const sources=specificArea?['fecapa']:family==='all'?Object.keys(files):[family==='arc'?'fecapa':family];
   const errors=sources.filter(f=>failed.has(f)).map(f=>names[f]);

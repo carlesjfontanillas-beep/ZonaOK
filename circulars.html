@@ -13,7 +13,7 @@
 <script src="zonaok-admin-device.js?v=20261126-admin-device1" defer></script>
 <script src="zonaok-nav-shared.js?v=20261214-agenda-setmanes1" defer></script>
 <script src="jugadors-nav.js?v=20261209-icones-directes4" defer></script>
-<script src="zonaok-profile.js?v=20261223-circulars-carpetes1" defer></script>
+<script src="zonaok-profile.js?v=20261223-circulars-gris1" defer></script>
 
 <script src="zonaok-federacions.js?v=20261212-ws-acta-inapp4" defer></script><style id="zok-circulars-layout">
 .zok-cir-tools.zok-info-controls{margin:0 0 16px;gap:8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
@@ -73,22 +73,18 @@ html.zok-admin-device body.zok-info-page main.app > .mast .zok-profile-panel #re
 .zok-cir-state::before{content:'✓';font:800 21px/1 system-ui}
 [data-unread] .zok-cir-state{color:#fbc252}
 [data-unread] .zok-cir-state::before{content:'○';font-size:24px}
-.zok-info .zok-cir-list [data-old]{background:#102e47;border-block-color:#38536c;border-inline-end-color:#38536c}
-.zok-info .zok-cir-list [data-old] .zok-cir-open{color:#c5d6e3}
 #zok-cir-unread{justify-self:start;margin:5px 0;color:#d0e4f2;background:transparent;border:1px solid #486880;border-radius:6px;padding:5px 8px;cursor:pointer}
  
-.zok-cir-unread-cards,.zok-cir-folder-cards{display:grid;gap:8px;min-width:0}
-.zok-cir-unread-cards[hidden],.zok-cir-read-folder[hidden]{display:none!important}
-.zok-cir-read-folder>summary{display:flex;align-items:center;gap:8px;padding:8px 10px;min-height:36px;border:1px solid #426078;border-radius:8px;background:#102e47;color:#e3edf6;font-size:14px;font-weight:800;list-style:none;cursor:pointer}
-.zok-cir-read-folder>summary::-webkit-details-marker{display:none}
-.zok-cir-folder-count{background:#284663;color:#e3edf6;min-width:22px;border-radius:20px;text-align:center;padding:2px 6px;font-size:12px}
-.zok-cir-folder-chevron{margin-inline-start:auto;width:9px;height:9px;transform:rotate(-45deg);border-right:2px solid #fbc252;border-bottom:2px solid #fbc252}
-.zok-cir-read-folder[open]>summary .zok-cir-folder-chevron{transform:rotate(45deg);margin-top:-4px}
-.zok-cir-folder-cards{padding-top:8px}
-.zok-info .zok-cir-list [data-old]{background:#10263b;border-block-color:#2e455b;border-inline-end-color:#2e455b}
-.zok-info .zok-cir-list [data-old] .zok-cir-open{color:#b4c6d6}
-.zok-info .zok-cir-list [data-old] small{color:#aec1d0}
-.zok-info .zok-cir-list [data-old]:focus-within{background:#173651}
+#zok-cir-results{gap:7px}
+#zok-cir-results .zok-cir-meta{flex-wrap:nowrap}
+#zok-cir-results .zok-cir-meta>small{min-width:0;flex:1;overflow-wrap:anywhere}
+#zok-cir-results .zok-cir-meta>.zok-cir-source{flex:none}
+#zok-cir-results > article[data-doc-url]:not([data-unread]){filter:grayscale(.96);opacity:.64;transition:opacity .15s,filter .15s}
+#zok-cir-results > article[data-doc-url]:not([data-unread]):active{filter:none;opacity:1}
+#zok-cir-results > article[data-doc-url][data-unread]{filter:none;opacity:1;background:#173651;border-block-color:#40647d;border-inline-end-color:#40647d}
+#zok-cir-results > article[data-doc-url][data-unread] .zok-cir-open{color:#ffd47c}
+#zok-cir-results > article[data-doc-url][data-unread] small{color:#b6d2e5}
+@media (prefers-reduced-motion:reduce){#zok-cir-results > article[data-doc-url]{transition:none!important}}
 </style><link rel="stylesheet" href="zonaok-capcalera.css?v=20261223-una-barra2">
 </head><body class="zok-info-page">
 <main class="app zok-info-app">
