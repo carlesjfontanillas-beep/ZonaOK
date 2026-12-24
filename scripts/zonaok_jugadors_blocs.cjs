@@ -77,6 +77,9 @@ function write(file,data){const bytes=JSON.stringify({revision,...data});fs.writ
 for(const [k,players] of buckets)write('p-'+k+'.json',{players});
 for(const [k,matches] of fixtureGroups)write('l-'+k+'.json',{matches});
 write('index.json',{schema:'zonaok-jugadors-blocs-v1',seasonId:master.seasonId,teams,players:index,leagues:[...fixtureGroups.keys()]});
+// Independent, compact raw acta-card projection; rebuilt with every Pages snapshot.
+try{const cards=require('./zonaok_alerts_cards.cjs').build(master,catalog);write('cards-hc.json',cards);console.log('Targetes HC:',cards.matches.length,'partits');}catch(e){console.warn('Alertes HC no disponibles:',e.message);for(const n of ['cards-hc.json','cards-hc.json.gz'])fs.rmSync(path.join(out,n),{force:true});}
+try{const cards=require('./zonaok_alerts_cards.cjs').buildHE(JSON.parse(source('esp/actes.json')),JSON.parse(source('esp/agenda.json')),JSON.parse(source('esp/resultats.json')),String(catalog.season));write('cards-he.json',cards);console.log('Targetes HE:',cards.matches.length,'partits');}catch(e){console.warn('Alertes HE no disponibles:',e.message);for(const n of ['cards-he.json','cards-he.json.gz'])fs.rmSync(path.join(out,n),{force:true});}
 console.log('Jugadors:',index.length,'· blocs:',buckets.size,'· lligues:',fixtureGroups.size);
 
 function readRows(file){const p=JSON.parse(source(file));if(!Array.isArray(p.rows))throw Error('Invalid '+file);return p.rows;}
