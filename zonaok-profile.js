@@ -46,7 +46,7 @@
   const launch=()=>{let remaining=30;const attempt=()=>{const source=target(pending);if(source&&!source.disabled){const u=new URL(location.href);u.searchParams.delete('zokProfileShortcut');history.replaceState(history.state,'',u.href);activate(pending)}else if(--remaining>0)setTimeout(attempt,100)};setTimeout(attempt,0)};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',launch,{once:true});else launch();
  }
- let built=false,active=false,restored=[],observer=null,navObserver=null,navFrame=0,favoritesGrid,consultGrid,heading;
+ let built=false,active=false,restored=[],observer=null,navObserver=null,navFrame=0,clubGrid,teamGrid,consultGrid,heading;
  panel.classList.add('zok-profile-dashboard');panel.setAttribute('role','region');panel.id=panel.id||'zok-profile-dashboard';panel.setAttribute('aria-labelledby','zok-profile-title');
  summary.setAttribute('aria-controls',panel.id);
  const labels=['Favorits','Notificacions','Circulars','Què és ZonaOK?','Guia ràpida','Preferències de planificació','Actualitzar'];
@@ -82,7 +82,7 @@
  }
  function group(title,cls=''){
   const section=make('section','zok-profile-group '+cls),h=make('h2','zok-profile-group-title',title),grid=make('div','zok-profile-grid');
-  section.append(h,grid);return {section,grid};
+  grid.dataset.zokMenuGroup=cls||title;section.append(h,grid);return {section,grid};
  }
  function favoriteSources(){const nav=document.querySelector('.zok-bottom-nav,.zok-jp-bottom');return nav?[...nav.querySelectorAll('.zok-nav-scroll .navbtn')]:[]}
  function rebuildNav(){
@@ -93,7 +93,7 @@
   });
   leagues.dataset.zokShortcut='lligues';
   consultGrid.replaceChildren(shortcut('equips','Equips'),shortcut('classificacions','Classificacions'),leagues,shortcut('partits','Partits'),shortcut('jugadors','Jugadors'),shortcut('torneigs','Torneig'));
-  favoritesGrid.replaceChildren();
+  clubGrid.replaceChildren();teamGrid.replaceChildren();
   for(const source of favoriteSources()){
    const label=source.querySelector('strong')?.textContent?.trim()||source.title||source.getAttribute('aria-label');
    if(!label)continue;
@@ -107,8 +107,18 @@
     const current=favoriteSources().find(x=>orderId?x.dataset.navOrderId===orderId:x.dataset.tab===tab);
     if(current)current.click();
    },source);
-   b.title=label;b.setAttribute('aria-label',label);b.dataset.zokProfileFavorite='1';favoritesGrid.append(b);
+   b.title=label;b.setAttribute('aria-label',label);b.dataset.zokProfileFavorite='1';b.dataset.zokNavOrderId=orderId||tab;const kind=String(orderId||tab).startsWith('club:')||String(tab).startsWith('favclub')?'clubs':'teams';b.dataset.zokFavoriteKind=kind;(kind==='clubs'?clubGrid:teamGrid).append(b);
   }
+  for(const [grid,kind,label] of [[clubGrid,'clubs','Afegir club'],[teamGrid,'teams','Afegir equip']]){
+   const add=tile(label,icons.amistos(),()=>quickPick(kind));add.dataset.zokAddFavorite=kind;
+   add.classList.add('zok-profile-add-favorite');grid.append(add);
+  }
+  applyAllOrders();
+  window.ZonaOKMenuNews?.render?.(panel);
+ }
+ function quickPick(kind){
+  try{const target=new URL(location.href);target.searchParams.delete('zokOpenMenu');target.searchParams.delete('zokQuickPick');sessionStorage.setItem('zok.profile.quickpick.return.v1',target.href)}catch{}
+  const u=new URL('favorits.html',location.href);u.searchParams.set('zokQuickPick',kind);location.href=u.href;
  }
  function build(){
   if(built)return;
@@ -128,7 +138,9 @@
   for(const b of [favLink,shortcut('inici','Inici'),original(notifications,labels[1]),shortcut('itinerari','Itinerari')])if(b)main.grid.append(b);
   content.append(main.section);
   const consult=group('Consultes','zok-profile-consults');consultGrid=consult.grid;content.append(consult.section);
-  const fav=group('Clubs i equips favorits','zok-profile-favorites-row');favoritesGrid=fav.grid;content.append(fav.section);
+  const fav=group('Clubs i equips favorits','zok-profile-favorites-row');
+  clubGrid=fav.grid;clubGrid.dataset.zokMenuGroup='clubs';clubGrid.setAttribute('aria-label','Clubs favorits');
+  teamGrid=make('div','zok-profile-grid zok-profile-team-grid');teamGrid.dataset.zokMenuGroup='teams';teamGrid.setAttribute('aria-label','Equips favorits');fav.section.append(teamGrid);content.append(fav.section);
   const agenda=group('Circulars i agenda','zok-profile-agenda');
   const friendly=shortcut('amistos','Partit amistós');
   for(const b of [original(circ,labels[2]),friendly,shortcut('entrenament','Entrenament')])if(b)agenda.grid.append(b);
@@ -142,6 +154,110 @@
   if(extra.length){const other=group('Altres');for(const b of extra)other.grid.append(original(b,b.title||b.textContent.trim()));content.append(other.section)}
   panel.replaceChildren(content);built=true;rebuildNav();
  }
+ const MENU_ORDER='ZONAOK_PROFILE_ORDER_V1',NAV_ORDER='ZONAOK_NAV_ORDER_V1';
+ let drag=null,dragTimer=0,dragFrame=0,suppressUntil=0,dirtyNav=false;
+ const readJSON=(key,otherwise)=>{try{return JSON.parse(localStorage.getItem(key)||'null')??otherwise}catch{return otherwise}};
+ const orderedButtons=grid=>[...grid.children].filter(b=>b.dataset.zokMenuOrder&&!b.dataset.zokAddFavorite);
+ const visibleButtons=grid=>orderedButtons(grid).filter(b=>b.getClientRects().length&&!b.disabled);
+ function orderKey(b){
+  if(b.dataset.zokNavOrderId)return 'favorite:'+b.dataset.zokNavOrderId;
+  if(b.dataset.zokShortcut)return 'shortcut:'+b.dataset.zokShortcut;
+  if(b.id)return 'id:'+b.id;
+  return 'link:'+(b.getAttribute('href')||b.getAttribute('aria-label')||b.title||'').split('?')[0];
+ }
+ function applyAllOrders(){
+  const prefs=readJSON(MENU_ORDER,{}),nav=readJSON(NAV_ORDER,[]);
+  for(const grid of panel.querySelectorAll('.zok-profile-grid')){
+   for(const b of grid.querySelectorAll(':scope > .zok-profile-tile:not([data-zok-add-favorite])')){
+    b.dataset.zokMenuOrder=orderKey(b);b.setAttribute('aria-keyshortcuts','Alt+ArrowLeft Alt+ArrowRight Alt+ArrowUp Alt+ArrowDown');
+   }
+   const rows=orderedButtons(grid),group=grid.dataset.zokMenuGroup,actual=group==='clubs'||group==='teams';
+   const rank=new Map((actual?(Array.isArray(nav)?nav:[]):Array.isArray(prefs[group])?prefs[group]:[]).map((id,i)=>[id,i]));
+   const sorted=rows.slice().sort((x,y)=>(rank.get(actual?x.dataset.zokNavOrderId:x.dataset.zokMenuOrder)??Infinity)-(rank.get(actual?y.dataset.zokNavOrderId:y.dataset.zokMenuOrder)??Infinity));
+   if(sorted.some((b,i)=>b!==rows[i])){const add=grid.querySelector('[data-zok-add-favorite]');for(const b of sorted)grid.insertBefore(b,add||null)}
+  }
+ }
+ function replaceVisible(old,next){
+  if(!Array.isArray(old))old=[];const keys=new Set(next);let i=0;
+  const merged=old.map(id=>keys.has(id)?next[i++]:id).filter(Boolean);merged.push(...next.slice(i));return [...new Set(merged)];
+ }
+ function persistGrid(grid){
+  const actual=['clubs','teams'].includes(grid.dataset.zokMenuGroup),rows=orderedButtons(grid);
+  const next=rows.map(b=>actual?b.dataset.zokNavOrderId:b.dataset.zokMenuOrder).filter(Boolean);
+  try{
+   if(actual){
+    localStorage.setItem(NAV_ORDER,JSON.stringify(replaceVisible(readJSON(NAV_ORDER,[]),next)));
+    const host=document.getElementById('zok-nav-favorites')||document.querySelector('.zok-bottom-nav .zok-nav-scroll,.zok-jp-bottom .zok-nav-scroll');
+    if(host&&window.ZonaOKSharedNav?.render)window.ZonaOKSharedNav.render(host);
+   }else{
+    const prefs=readJSON(MENU_ORDER,{});prefs[grid.dataset.zokMenuGroup]=replaceVisible(prefs[grid.dataset.zokMenuGroup],next);
+    localStorage.setItem(MENU_ORDER,JSON.stringify(prefs));
+   }
+  }catch{}
+ }
+ const status=make('span','zok-profile-order-status');status.setAttribute('role','status');status.setAttribute('aria-live','polite');profile.append(status);
+ const targetTile=e=>e.target.closest?.('.zok-profile-tile[data-zok-menu-order]');
+ function startDrag(b,x,y,kind,id){
+  endDrag(false);suppressUntil=0;
+  if(!active||!b||b.disabled)return;
+  const grid=b.parentElement;if(!grid?.classList.contains('zok-profile-grid')||visibleButtons(grid).length<2)return;
+  drag={b,grid,x,y,sx:x,sy:y,kind,id,on:false,original:[...grid.children],ghost:null};
+  dragTimer=setTimeout(()=>{
+   if(!drag||drag.b!==b||!b.isConnected)return;
+   drag.on=true;panel.classList.add('zok-profile-reordering');b.classList.add('zok-profile-drag-origin');
+   const r=b.getBoundingClientRect(),ghost=b.cloneNode(true);ghost.removeAttribute('id');ghost.removeAttribute('data-zok-menu-order');ghost.removeAttribute('href');ghost.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));
+   ghost.classList.add('zok-profile-drag-ghost');ghost.inert=true;ghost.setAttribute('aria-hidden','true');ghost.tabIndex=-1;
+   ghost.style.setProperty('width',r.width+'px','important');ghost.style.setProperty('height',r.height+'px','important');drag.ghost=ghost;drag.offsetX=x-r.left;drag.offsetY=y-r.top;
+   panel.append(ghost);placeDrag(x,y);status.textContent='Arrossega '+b.title+' per canviar-ne la posició';dragFrame=requestAnimationFrame(dragEdge);
+  },500);
+ }
+ function placeDrag(x,y){
+  if(!drag?.on)return;
+  const d=drag,rect=panel.getBoundingClientRect();
+  if(d.ghost){d.ghost.style.left=(x-rect.left+panel.scrollLeft-d.offsetX)+'px';d.ghost.style.top=(y-rect.top+panel.scrollTop-d.offsetY)+'px'}
+  const other=document.elementFromPoint(x,y)?.closest('.zok-profile-tile');
+  if(!other||other===d.b||other.parentElement!==d.grid)return;
+  const rows=visibleButtons(d.grid),i=rows.indexOf(d.b),j=rows.indexOf(other);
+  if(other.dataset.zokAddFavorite)d.grid.insertBefore(d.b,other);
+  else if(j>=0){if(j<i)d.grid.insertBefore(d.b,other);else d.grid.insertBefore(d.b,other.nextElementSibling)}
+ }
+ function dragEdge(){
+  if(!drag?.on)return;const r=panel.getBoundingClientRect(),y=drag.y;
+  if(y>=r.top&&y<r.top+28)panel.scrollTop-=5;
+  else if(y<=r.bottom&&y>r.bottom-28)panel.scrollTop+=5;
+  placeDrag(drag.x,drag.y);dragFrame=requestAnimationFrame(dragEdge);
+ }
+ function moveDrag(x,y,e){
+  if(!drag)return;
+  if(!drag.on){if(Math.hypot(x-drag.sx,y-drag.sy)>10)endDrag(false);return}
+  if(e.cancelable)e.preventDefault();drag.x=x;drag.y=y;placeDrag(x,y);
+ }
+ function endDrag(commit){
+  clearTimeout(dragTimer);cancelAnimationFrame(dragFrame);if(!drag)return;
+  const d=drag;drag=null;if(!d.on)return;
+  d.ghost?.remove();d.b.classList.remove('zok-profile-drag-origin');panel.classList.remove('zok-profile-reordering');
+  if(commit){persistGrid(d.grid);status.textContent=d.b.title+', posició '+(visibleButtons(d.grid).indexOf(d.b)+1)}
+  else if(d.original.every(b=>b.parentElement===d.grid))d.original.forEach(b=>d.grid.append(b));
+  suppressUntil=Date.now()+850;
+  if(dirtyNav&&active){dirtyNav=false;requestAnimationFrame(()=>{if(active&&!drag){rebuildNav();measure()}})}
+ }
+ panel.addEventListener('touchstart',e=>{if(e.touches.length!==1){endDrag(false);return}const t=e.changedTouches[0];startDrag(targetTile(e),t.clientX,t.clientY,'touch',t.identifier)},{passive:true});
+ panel.addEventListener('touchmove',e=>{if(drag?.kind!=='touch')return;const t=[...e.touches].find(t=>t.identifier===drag.id);if(t)moveDrag(t.clientX,t.clientY,e)},{passive:false});
+ panel.addEventListener('touchend',e=>{if(drag?.kind!=='touch'||![...e.changedTouches].some(t=>t.identifier===drag.id))return;if(drag.on&&e.cancelable)e.preventDefault();endDrag(true)},{passive:false});
+ panel.addEventListener('touchcancel',()=>endDrag(false));
+ panel.addEventListener('mousedown',e=>{if(e.button===0&&!e.sourceCapabilities?.firesTouchEvents)startDrag(targetTile(e),e.clientX,e.clientY,'mouse',0)});
+ window.addEventListener('mousemove',e=>{if(drag?.kind==='mouse')moveDrag(e.clientX,e.clientY,e)});
+ window.addEventListener('mouseup',()=>{if(drag?.kind==='mouse')endDrag(true)});
+ window.addEventListener('blur',()=>endDrag(false));
+ panel.addEventListener('contextmenu',e=>{if(targetTile(e))e.preventDefault()});
+ panel.addEventListener('dragstart',e=>{if(targetTile(e))e.preventDefault()});
+ panel.addEventListener('keydown',e=>{
+  const b=targetTile(e);if(!b||!e.altKey||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;
+  e.preventDefault();e.stopPropagation();const grid=b.parentElement,list=visibleButtons(grid),i=list.indexOf(b);
+  const step={ArrowLeft:-1,ArrowRight:1,ArrowUp:-5,ArrowDown:5}[e.key],j=Math.max(0,Math.min(list.length-1,i+step)),other=list[j];
+  if(j===i||!other)return;
+  grid.insertBefore(b,j<i?other:other.nextElementSibling);persistGrid(grid);b.focus({preventScroll:true});status.textContent=b.title+', posició '+(j+1);
+ });
  function fitLabels(){
   const short={'Classificacions':'Classif.','Partit amistós':'Amistós','Notificacions':'Notific.','Entrenament':'Entren.','Preferències':'Prefer.','Què és ZonaOK?':'Què és Z.','Guia ràpida':'Guia ràp.','Sant celoni':'Sant cel.'};
   for(const label of panel.querySelectorAll('.zok-profile-tile>.zok-profile-label')){
@@ -166,7 +282,7 @@
   }
  }
  function measure(){
-  if(!active)return;
+  if(!active||drag?.on)return;
   const vh=Math.min(innerHeight,window.visualViewport?.height||innerHeight);
   const top=Math.max(0,Math.ceil(mast.getBoundingClientRect().bottom));
   panel.style.setProperty('--zok-profile-top',top+'px');
@@ -187,7 +303,7 @@
   if(typeof ResizeObserver==='function'){observer=new ResizeObserver(measure);observer.observe(mast);const nav=document.querySelector('.zok-bottom-nav,.zok-jp-bottom');if(nav)observer.observe(nav)}
   const nav=document.querySelector('.zok-bottom-nav,.zok-jp-bottom');
   if(nav&&typeof MutationObserver==='function'){
-   navObserver=new MutationObserver(()=>{if(!active||navFrame)return;navFrame=requestAnimationFrame(()=>{navFrame=0;if(active){rebuildNav();measure()}})});
+   navObserver=new MutationObserver(()=>{if(!active||navFrame)return;if(drag){dirtyNav=true;return;}navFrame=requestAnimationFrame(()=>{navFrame=0;if(active&&!drag){rebuildNav();measure()}else if(drag)dirtyNav=true})});
    navObserver.observe(nav,{childList:true,subtree:true});
   }
   window.addEventListener('resize',measure);window.visualViewport?.addEventListener('resize',measure);
@@ -196,7 +312,7 @@
  function close(restore=false){
   if(profile.open)profile.open=false;
   if(!active)return;
-  active=false;body.classList.remove('zok-profile-hub-open');summary.setAttribute('aria-expanded','false');
+  active=false;endDrag(false);dirtyNav=false;body.classList.remove('zok-profile-hub-open');summary.setAttribute('aria-expanded','false');
   for(const n of restored)n.inert=false;restored=[];
   observer?.disconnect();navObserver?.disconnect();observer=null;navObserver=null;
   if(navFrame)cancelAnimationFrame(navFrame);navFrame=0;
@@ -207,10 +323,17 @@
  profile.addEventListener('toggle',()=>profile.open?open():close(false));
  // Release the dashboard before opening existing tools so their own focus,
  // dialogs, navigation, and inert state remain authoritative.
- panel.addEventListener('click',event=>{if(active&&event.target.closest('.zok-profile-action'))close(true)},true);
+ panel.addEventListener('click',event=>{
+  if(drag?.on||Date.now()<suppressUntil){event.preventDefault();event.stopImmediatePropagation();return}
+  if(active&&event.target.closest('.zok-profile-action'))close(true)
+ },true);
  document.addEventListener('click',event=>{if(active&&!profile.contains(event.target))close(false)},true);
  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&profile.open){event.preventDefault();close(true)}});
- window.addEventListener('pageshow',()=>close(false));
+ window.addEventListener('pageshow',()=>{
+  const u=new URL(location.href);
+  if(u.searchParams.get('zokOpenMenu')==='1'){u.searchParams.delete('zokOpenMenu');history.replaceState(history.state,'',u.href);setTimeout(()=>{profile.open=true},0)}
+  else close(false)
+ });
 })();
 
 
@@ -325,11 +448,14 @@
    const n=unreadIds.size,f=favNew?2:0;
    const first=introductions.filter(item=>item.link&&!readIntro(item));
    for(const item of introductions)showBadge(item.link,item.badge,+first.includes(item),item.label,'1 pendent de llegir');
-   showBadge(summary,summaryBadge,n+f+first.length,'Menú',[n?n+' circulars noves':'',f?f+' novetats a Favorits':'',...first.map(item=>item.label+' pendent de llegir')].filter(Boolean).join(' · '));
+   const personal=window.ZonaOKMenuNews?.summaryCount?.()||0,base=n+f+first.length;
+   showBadge(summary,summaryBadge,base+personal,'Menú',[n?n+' circulars noves':'',f?f+' novetats a Favorits':'',personal?personal+' novetats dels teus accessos':'',...first.map(item=>item.label+' pendent de llegir')].filter(Boolean).join(' · '));
+   window.ZonaOKMenuNews?.setBaseCount?.(base);
    showBadge(menu,circularBadge,n,'Circulars',n+' circulars noves');
    showBadge(fav,favBadge,f,'Favorits','2 novetats: Torneigs i Entrenaments');
  }
  paint();
+ window.addEventListener('zonaok:menu-news-updated',paint);
  window.addEventListener('storage',e=>{if(e.key===newsKey){favNew=e.newValue!=='seen';paint()}});
  window.addEventListener('pageshow',()=>{try{favNew=localStorage.getItem(newsKey)!=='seen';reloadArchive(localStorage.getItem(archiveKey))}catch{}paint()});
  window.addEventListener('storage',e=>{if(e.key===archiveKey||e.key===null){reloadArchive(e.key===null?null:e.newValue);paint()}});

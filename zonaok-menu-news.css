@@ -1,0 +1,9 @@
+/* Independent numeric badge; existing Circulars and introductions remain intact. */
+html body .zok-profile-panel .zok-profile-tile>.zok-menu-news-badge{
+ position:absolute!important;top:0!important;right:2px!important;z-index:5!important;
+ display:grid!important;place-items:center!important;box-sizing:border-box!important;
+ min-width:20px!important;height:20px!important;padding:0 4px!important;
+ border-radius:999px!important;background:#fbc252!important;color:#10273b!important;
+ font:800 12px/1 system-ui,sans-serif!important;white-space:nowrap!important;
+ box-shadow:0 0 0 2px #14334b!important;pointer-events:none!important;
+}

@@ -74,7 +74,7 @@
   }
   const fallbackClubResolver=()=>record=>clean(record?.club||'');
   let selected = readSelection();
-  let showAllOptions = false;
+  let showAllOptions = new URLSearchParams(location.search).get('zokQuickPick')==='teams';
 
   function readSelection() {
     try {
