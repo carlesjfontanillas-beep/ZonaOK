@@ -1,4 +1,4 @@
-import {alertCategory,alertCategoryOptions} from './zonaok-alerts-categories.js?v=20261224-alerts-cards2';
+import {alertCategory,alertCategoryOptions,mountAlertCategoryPicker} from './zonaok-alerts-categories.js?v=20261224-catpicker1';
 /* ZonaOK · Alertes: official public acta evidence only; calculation stays on the device. */
 const norm=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]+/g,' ').trim();
 const str=v=>String(v||'');
@@ -294,7 +294,7 @@ function switchTab(v){
  if(tab==='sanctions')void showSanctions();
  else{
   const gen=generation;body.textContent='Carregant calendaris…';
-  import('./zonaok-alerts-informatives.js?v=20261224-cardtype1').then(m=>{if(gen!==generation||!dialog.open)return;body.replaceChildren();info=m.mountInformativeAlerts(body,{initialFederation:currentFederation()})}).catch(()=>{if(gen===generation)body.textContent='No s’han pogut carregar els calendaris. Torna-ho a provar.'});
+  import('./zonaok-alerts-informatives.js?v=20261224-catpicker1').then(m=>{if(gen!==generation||!dialog.open)return;body.replaceChildren();info=m.mountInformativeAlerts(body,{initialFederation:currentFederation()})}).catch(()=>{if(gen===generation)body.textContent='No s’han pogut carregar els calendaris. Torna-ho a provar.'});
  }
 }
 function select(label,values,selected,onchange){
@@ -397,7 +397,7 @@ async function showSanctions(force=false){
  clubResults.id='za-club-results';clubResults.setAttribute('role','listbox');clubResults.setAttribute('aria-label','Clubs');clubResults.hidden=true;clubInput.setAttribute('aria-controls',clubResults.id);
  let clubOptions=[],visibleClubs=[],clubActive=-1;
  const clearClub=button('×',()=>chooseClub(''),'za-club-clear');clearClub.setAttribute('aria-label','Esborra el club');clearClub.hidden=true;
- clubRow.append(clubInput,clearClub);controls.append(cat,clubRow,clubResults);
+ clubRow.append(clubInput,clearClub);controls.append(cat,clubRow,clubResults);const categoryPicker=mountAlertCategoryPicker(cat);
  function closeClub(){clubResults.hidden=true;clubInput.setAttribute('aria-expanded','false');clubInput.removeAttribute('aria-activedescendant');clubActive=-1}
  function syncClub(){clubInput.value=clubOptions.find(x=>x.id===state.club)?.label||'';clearClub.hidden=!state.club;closeClub()}
  function chooseClub(id){state.club=id;syncClub();clubInput.blur();paint()}
@@ -433,7 +433,7 @@ async function showSanctions(force=false){
  function updateCoverage(){rules.setCoverage(state.fed);failure.replaceChildren();const failed=d.failed.filter(f=>state.fed==='all'||state.fed===f);if(failed.length)failure.append(make('p','Sense dades actuals de '+failed.join(' i ')+'. No es poden descartar sancions.','za-note za-error'),button('Torna-ho a provar',()=>showSanctions(true)));}
  function updateCategories(){
   const categories=alertCategoryOptions(d.items.filter(a=>state.fed==='all'||a.fed===state.fed).flatMap(a=>a.categories));
-  cat.replaceChildren();if(!categories.includes(state.category))state.category='';for(const v of ['',...categories]){const o=make('option',v||'Categoria: totes');o.value=v;cat.append(o)}cat.value=state.category;
+  cat.replaceChildren();if(!categories.includes(state.category))state.category='';for(const v of ['',...categories]){const o=make('option',v||'Categoria: totes');o.value=v;cat.append(o)}cat.value=state.category;categoryPicker.sync();
  }
  function updateClubs(){
   const opts=d.items.filter(x=>state.fed==='all'||x.fed===state.fed).flatMap(x=>x.clubs.map(([id,n])=>({id,n,fed:x.fed})));

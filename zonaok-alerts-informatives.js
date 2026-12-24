@@ -1,4 +1,4 @@
-import {alertCategory,alertCategoryOptions} from './zonaok-alerts-categories.js?v=20261224-alerts-cards2';
+import {alertCategory,alertCategoryOptions,mountAlertCategoryPicker} from './zonaok-alerts-categories.js?v=20261224-catpicker1';
 /* ZonaOK · Alertes informatives. Consults only the published federation calendars.
  * An absent fixture is not a confirmation of availability or an official bye.
  * No contact, roster, result or preference data is written by this module.
@@ -289,7 +289,7 @@ export function mountInformativeAlerts(host,{initialFederation,date,load=loadCal
  const step=n=>{selected=addDays(selected,n*7);picker.value=selected;render()};
  const prev=button('‹',()=>step(-1)),next=button('›',()=>step(1));prev.setAttribute('aria-label','Setmana anterior');next.setAttribute('aria-label','Setmana següent');datebar.append(prev,dateLabel,next);
  picker.onchange=()=>{if(validIso(picker.value)){selected=weekendFor(picker.value).start;picker.value=selected;render()}};
- const filters=make('div','zok-ia-filterrow'),catLabel=make('label'),cat=make('select'),searchLabel=make('label'),search=make('input');search.type='search';search.placeholder='Cerca un equip';cat.setAttribute('aria-label','Categoria');search.setAttribute('aria-label','Cerca un equip');catLabel.append(cat);searchLabel.append(search);filters.append(catLabel,searchLabel);
+ const filters=make('div','zok-ia-filterrow'),catLabel=make('div'),cat=make('select'),searchLabel=make('label'),search=make('input');search.type='search';search.placeholder='Cerca un equip';cat.setAttribute('aria-label','Categoria');search.setAttribute('aria-label','Cerca un equip');catLabel.append(cat);searchLabel.append(search);filters.append(catLabel,searchLabel);const categoryPicker=mountAlertCategoryPicker(cat);
  cat.onchange=render;search.oninput=render;
  const notice=make('div','zok-ia-notice','Sense partit oficial registrat no vol dir disponibilitat confirmada. Consulta el club i el calendari federatiu abans de concertar un amistós.');
  const summary=make('div','zok-ia-summary','Carregant calendaris…');summary.setAttribute('aria-live','polite');
@@ -300,7 +300,7 @@ export function mountInformativeAlerts(host,{initialFederation,date,load=loadCal
   const old=cat.value||'all';cat.replaceChildren(new Option('Categoria: totes','all'));
   const opts=index?alertCategoryOptions(index.groups.filter(g=>mode==='all'||mode===g.fed).map(g=>alertCategory(g.fed,g.category,g.comp))):[];
   for(const c of opts)cat.append(new Option(c,c));
-  cat.value=opts.includes(old)?old:'all';
+  cat.value=opts.includes(old)?old:'all';categoryPicker.sync();
  }
  function render(){
   const w=weekendFor(selected);dateText.textContent=conciseWeek(w);picker.title=humanDate(w.start)+' – '+humanDate(w.end);picker.setAttribute('aria-label','Tria la setmana: '+picker.title);
