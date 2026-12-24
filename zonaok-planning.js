@@ -297,7 +297,7 @@ async function open(mode){
 }
 function render(){
  if(imageURL){URL.revokeObjectURL(imageURL);imageURL='';}
- dialog.replaceChildren();const head=el('div','zpl-head');const title=el('h2','',sharePreview?'Compartir planning':view==='prefs'?'Preferències':view==='picker'?'Afegir partits':'Planning familiar');title.id='zpl-title';const titleGroup=el('div','zpl-title-group');if(sharePreview||view==='picker'){const back=btn('←',view==='picker'?closePicker:backToPlan,'zpl-share-back');back.title='Torna al planning';back.setAttribute('aria-label','Torna al planning');titleGroup.append(back,title);}else titleGroup.append(title,el('span','zpl-beta','En proves'));head.append(titleGroup,btn('✕',()=>dialog.close(),'zpl-close'));dialog.append(head);
+ dialog.replaceChildren();const head=el('div','zpl-head');const title=el('h2','',sharePreview?'Compartir planning':view==='prefs'?'Preferències':view==='picker'?'Afegir partits':'Planning familiar');title.id='zpl-title';const titleGroup=el('div','zpl-title-group');if(sharePreview||view==='picker'){const back=btn('←',view==='picker'?closePicker:backToPlan,'zpl-share-back');back.title='Torna al planning';back.setAttribute('aria-label','Torna al planning');titleGroup.append(back,title);}else {titleGroup.append(title);if(view!=='prefs')titleGroup.append(el('span','zpl-beta','En proves'));}head.append(titleGroup,btn('✕',()=>dialog.close(),'zpl-close'));dialog.append(head);
  if(storageProblem)dialog.append(paragraph('Ara no es poden llegir les dades desades. No es tornaran a desar fins que es puguin llegir. Tanca i torna a obrir el Planning.','zpl-warning'));
  else if(storageError)dialog.append(paragraph('No s’han pogut desar les dades al dispositiu.','zpl-warning'));
  if(restoreMessage)dialog.append(paragraph(restoreMessage,'zpl-muted'));
@@ -305,8 +305,13 @@ function render(){
  if(view==='prefs'){
  window.dispatchEvent(new Event('zonaok:preferences-opened'));
  const tabs=el('div','zps-tabs');tabs.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:7px 0';tabs.setAttribute('role','tablist');
- for(const [tab,label] of [['itinerary','Itinerari'],['profile','Perfil i dispositius']]){
-  const b=btn(label,async()=>{if(tab==='itinerary'&&prefsTab==='profile'){const current=await recoverPlanning();if(current.value){state=current.value;keepLocalBackup(state);}}prefsTab=tab;render();});b.type='button';b.style.cssText='min-height:44px;font-size:14px;'+(prefsTab===tab?'border-color:#ffc76f;color:#ffc76f;font-weight:800':'');b.setAttribute('role','tab');b.setAttribute('aria-selected',String(prefsTab===tab));tabs.append(b);
+ for(const [tab,label] of [['itinerary','Itinerari'],['profile','Connectar dispositius']]){
+  const b=btn(label,async()=>{if(tab==='itinerary'&&prefsTab==='profile'){const current=await recoverPlanning();if(current.value){state=current.value;keepLocalBackup(state);}}prefsTab=tab;render();});b.type='button';b.classList.add('zps-tab');b.replaceChildren();
+  const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  for(const [k,v] of Object.entries({viewBox:'0 0 24 24',width:'26',height:'26',fill:'none',stroke:'#fbc252','stroke-width':'1.8','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true',focusable:'false'}))icon.setAttribute(k,v);
+  icon.innerHTML=tab==='itinerary'?'<path d="M8 19 3 21V5l6-3 6 3 6-3v11M9 2v12M15 5v4"/><circle cx="10" cy="17" r="2"/><circle cx="20" cy="19" r="2"/><path d="M12 17h3a2 2 0 0 1 2 2h1"/>':'<rect x="2" y="3" width="13" height="12" rx="1.5"/><path d="M6 19h5M8.5 15v4"/><rect x="16" y="8" width="6" height="13" rx="1.6"/><path d="M18.5 18.5h1"/>';
+  b.append(icon,el('span','',label));
+  b.style.cssText='display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:66px;padding:7px 4px;min-width:0;font-size:14px;line-height:1.15;text-align:center;'+(prefsTab===tab?'border-color:#ffc76f;color:#ffc76f;font-weight:800':'');b.setAttribute('role','tab');b.setAttribute('aria-selected',String(prefsTab===tab));tabs.append(b);
  }
  dialog.append(tabs);
  if(prefsTab==='profile'){const box=el('div','zps-panel');dialog.append(box);if(window.ZonaOKProfileSync?.mount)window.ZonaOKProfileSync.mount(box);else box.append(paragraph('Perfil privat no disponible. Les dades es mantenen al dispositiu.'));}else renderPrefs();
