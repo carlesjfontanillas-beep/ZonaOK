@@ -9,7 +9,8 @@
     '#zok-resultats-7dies .zok-next-teams .side strong',
     '#home-cards[data-visors="4"] .match .teams .side strong',
     '#home-cards[data-visors="2"] .match .teams .side strong',
-    '#home-cards[data-visors="1"] .match .teams .side strong'
+    '#home-cards[data-visors="1"] .match .teams .side strong',
+    '#home-cards[data-visors="8"] .match .teams .side strong'
   ].join(',');
   const selector = [compactSelector,
     "#home-cards .teams .side strong", ".match .teams .side strong",
@@ -38,6 +39,8 @@
     :is(#zok-team-fit-a#zok-team-fit-b,body) :is(${compactSelector}).zok-followed-team-name {
       font-size:14px!important;font-weight:900!important;
     }
+    :is(#zok-team-fit-a#zok-team-fit-b,body) #home-cards[data-visors="8"] .match .teams .side strong {font-size:clamp(10px,2.8vw,12px)!important;max-width:100%!important;width:100%!important;text-align:center!important;}
+    :is(#zok-team-fit-a#zok-team-fit-b,body) #home-cards[data-visors="8"] .match .teams .side strong.zok-followed-team-name {font-size:clamp(11px,3vw,13px)!important;font-weight:900!important;}
     :is(#zok-team-fit-a#zok-team-fit-b,body) #home-cards[data-visors="2"] .match .teams .side strong {font-size:16px!important;margin-top:4px!important;}
     :is(#zok-team-fit-a#zok-team-fit-b,body) #home-cards[data-visors="2"] .match .teams .side strong.zok-followed-team-name {font-size:18px!important;font-weight:900!important;}
     :is(#zok-team-fit-a#zok-team-fit-b,body) #home-cards[data-visors="1"] .match .teams .side strong {font-size:20px!important;}

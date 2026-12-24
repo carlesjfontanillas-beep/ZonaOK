@@ -1369,19 +1369,24 @@ function drawCard(r,compact=false){
   const src=isOK3X3(r)?'':root.ZonaOKFavoriteLogoFor?.(linked.name);
   if(typeof src==='string'&&/^https?:\/\//i.test(src)){const img=make('img');img.src=src;img.alt='';img.loading='lazy';img.onerror=()=>{crest.replaceChildren(make('span','crest-fallback',t.name[0]));};crest.append(img);}
   else crest.append(make('span','crest-fallback',t.name[0]));
-  const nameNode=make('strong','',shown);d.append(crest,nameNode);
+  const nameNode=make('strong','',shown.toLocaleUpperCase('ca'));nameNode.style.setProperty('font-weight','600','important');d.append(crest,nameNode);
   const resolved=!r.tournament?.bracket||r.tournament[key+'Resolved'];
   if(resolved){
     let selected={};try{selected=JSON.parse(root.localStorage.getItem(FAVORITES_KEY)||'{}')}catch{}
     const exact={...fixture,[key]:linked.name,competition:linked.category||r.category,federation:linked.scope};
     const followed=r.tournament?selectionCanFollowCandidate(r,t,selected):root.ZonaOKCompactFavoriteSide?.(exact,key);
-    if(followed)nameNode.classList.add('zok-followed-team-name');
+    if(followed){nameNode.classList.add('zok-followed-team-name');nameNode.style.setProperty('font-weight','900','important');}
   }
   if(!r.invitation&&(t.catalog||!r.tournament))root.ZonaOKTeamLink?.bind(d,{...fixture,[key]:linked.name,...(linked.teamId?{[key+'TeamId']:linked.teamId}:{}),competition:linked.category||r.category,federation:linked.scope},key,shown);
   return d;
  };
  const score=device||r;
- const middle=make('div','middle');if(!provisional)middle.append(make('div','score',score.homeScore===null?'– : –':score.homeScore+' : '+score.awayScore),make('small','score-note',device?'Només en aquest dispositiu':score.homeScore===null?'Pendent':'Resultat'));
+ const recorded=score.homeScore!==null&&score.awayScore!==null;
+ const phase=latestFriendlyPhase(Array.isArray(score.matchLog)&&score.matchLog.length?score.matchLog:Array.isArray(score.detail?.events)?score.detail.events:[]);
+ const elapsed=Date.parse(localNow()+'Z')-Date.parse(r.date+'T'+r.time+'Z');
+ const finished=r.tournament?.finished===true||phase?.kind==='final'||(!phase&&recorded&&elapsed>=(r.durationMinutes||120)*60000);
+ if(recorded)card.dataset.zokFriendlyResult='1';
+ const middle=make('div','middle');if(!provisional)middle.append(make('div','score',score.homeScore===null?'– : –':score.homeScore+' : '+score.awayScore),make('small','score-note',device?'Només en aquest dispositiu':score.homeScore===null?'Pendent':finished?'Final':'Resultat'));
  teams.append(side(r.home,'home'),middle,side(r.away,'away'));
  if(provisional)markProvisionalBracket(card,r);
  if(compact){
@@ -1767,7 +1772,7 @@ function drawPlayerCard(r,ownSide){
  const c=make('article','zok-jp-card zok-jp-match-card zok-friendly-player-card');c.dataset.friendlyPlayer=r.id;
  const main=make('div','zok-jp-match-content'),side=make('div','zok-jp-match-side');
  const homeName=tournamentDisplayName(r.home.name,r.home.catalog),awayName=tournamentDisplayName(r.away.name,r.away.catalog);
- const title=make('strong','',r.date+' · '+(ownSide==='home'?awayName:ownSide==='away'?homeName:homeName+' – '+awayName));
+ const title=make('strong','',r.date+' · '+(ownSide==='home'?awayName:ownSide==='away'?homeName:homeName+' – '+awayName).toLocaleUpperCase('ca'));
  const head=make('div','zok-friendly-player-heading');head.append(title,friendlyBadge(r));
  const footer=make('p','zok-jp-note',r.category+' · '+labelTime(r)+durationSuffix(r)+(provisional?'':' · Participació no confirmada'));
  main.append(head,footer);if(provisional){markProvisionalBracket(c,r);main.append(bracketSlot(r));}
