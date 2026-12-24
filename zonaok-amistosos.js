@@ -1712,7 +1712,7 @@ function drawTraining(r,home=false){
  card.append(top);if(home)card.append(time);card.append(row,venue);
  card.append(actions);return card;
 }
-function integrate(host,rows,descending=false,counter=null,season=null,officialCount=null,render=drawCard){
+function integrate(host,rows,descending=false,counter=null,season=null,officialCount=null,render=drawCard,pageWindow=null){
  if(!host)return;
  if(host.id==='home-cards'){
    for(const node of host.querySelectorAll(':scope > [data-zok-no-official-matches]'))node.hidden=rows.length>0;
@@ -1720,8 +1720,15 @@ function integrate(host,rows,descending=false,counter=null,season=null,officialC
  for(const n of host.querySelectorAll(':scope > [data-friendly-id], :scope > [data-friendly-day]'))n.remove();
  const official=[...host.children].filter(x=>x.dataset.zokAgendaTime);
  const headings=new Map([...host.children].filter(n=>n.dataset.zokSeasonDay).map(n=>[n.dataset.zokSeasonDay,n]));
- const tail=season?host.querySelector(':scope > [data-zok-season-next]'):null;
- if(season){
+ const tail=(season||pageWindow)?host.querySelector(':scope > [data-zok-season-next]'):null;
+ const fullFriendlyCount=rows.filter(r=>r.kind!=='training').length;
+ if(pageWindow){
+   // Time boundaries are exclusive at the previous page, inclusive at the
+   // current tail, so equal-kickoff friendlies occur exactly once.
+   rows=rows.filter(r=>{const key=r.date+'T'+r.time;return pageWindow.descending?
+     (!pageWindow.after||key<pageWindow.after)&&(!pageWindow.through||key>=pageWindow.through):
+     (!pageWindow.after||key>pageWindow.after)&&(!pageWindow.through||key<=pageWindow.through)});
+ }else if(season){
    const start=season.hasPrevious?official[0]?.dataset.zokAgendaTime.slice(0,10):null;
    const end=season.hasNext?official.at(-1)?.dataset.zokAgendaTime.slice(0,10):null;
    rows=rows.filter(r=>(!start||r.date>=start)&&(!end||r.date<=end));
@@ -1745,7 +1752,7 @@ function integrate(host,rows,descending=false,counter=null,season=null,officialC
    host.insertBefore(card,next||tail||null);
  }
  host.classList.toggle('zok-friendly-present',rows.length>0);
- if(counter){const total=(officialCount??official.length)+rows.filter(r=>r.kind!=='training').length;counter.textContent=total+(total===1?' partit':' partits');}
+ if(counter){const total=(officialCount??official.length)+(pageWindow?fullFriendlyCount:rows.filter(r=>r.kind!=='training').length);counter.textContent=total+(total===1?' partit':' partits');}
 }
 async function getJSON(url){
    const controller=new AbortController(),timeout=root.setTimeout(()=>controller.abort(),6000);
@@ -1911,7 +1918,7 @@ function paint(){
  const visibleHome=(trainingView?weekTrainings.filter(r=>trainingView==='all'||r.type===trainingView):[...homeRows,...weekTrainings]).filter(r=>r.date>=w.start&&r.date<=w.end).sort(order);
  integrate(homeHost,visibleHome,false,homeCount);
  if(trainingView&&homeCount)homeCount.textContent=visibleHome.length+(visibleHome.length===1?' entrenament':' entrenaments');
- if(resultsView){
+ if(resultsView?.host?.isConnected&&!resultsView.host.closest('[hidden]')){
    const {host,period,missing,club,category,renderCard,matches}=resultsView,clubKey=norm(club),catKey=norm(category);
    const filtersPass=r=>matches?matches(friendlyFixture(r)):(!clubKey||[r.home,r.away].some(t=>norm(t.name).includes(clubKey)))&&(!catKey||norm(entryType(r)+' '+r.category).includes(catKey));
    const chosen=missing?[]:generalRows.filter(r=>inPeriod(r,period,now)&&(filtersPass(r)||
@@ -1930,7 +1937,7 @@ function paint(){
      const f=friendlyFixture(device?{...r,homeScore:device.homeScore,awayScore:device.awayScore}:r);if(r.tournament&&!r.time)return drawCard(r,true);
      if(r.tournament)for(const side of ['home','away'])if(!r.tournament.bracket||r.tournament[side+'Resolved'])f[side+'Followed']=selectionCanFollowCandidate(r,r[side],selected,clubMatch);
      return bindFriendlyDetailCard(renderCard(f,label,friendlyMore(r,true),friendlyActions(r,true)),r);
-   });
+   },resultsView.pageWindow||null);
  }
  for(const [host,v] of attached){
    if(!host.isConnected){attached.delete(host);continue;}

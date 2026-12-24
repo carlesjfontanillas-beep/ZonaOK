@@ -69,12 +69,12 @@
   };
   const setTeamAliases = (rows, references = []) => {
     const candidates = new Map();
-    const sources = [...rows, ...references], bySlot = new Map();
+    const sources = [...new Set([...rows, ...references])], bySlot = new Map();
     const slot = r => r.iso+'|'+String(r.time||'').padStart(5,'0');
     for(const r of sources){if(!r?.iso||!r?.time)continue;const k=slot(r);if(!bySlot.has(k))bySlot.set(k,[]);bySlot.get(k).push(r)}
     rowTeamAliases = new WeakMap();
     for (const row of rows) {
-      if (!row?.iso || !row?.time) continue;
+      if (!row?.iso || !row?.time || [row.home,row.away].every(n=>norm(n).replace(/ /g,'').length>6)) continue;
       const perRow = {};
       for (const other of (bySlot.get(slot(row))||[])) {
         if (other === row || other.iso !== row.iso || String(other.time || '').padStart(5, '0') !== String(row.time || '').padStart(5, '0') ||
@@ -230,7 +230,7 @@
   const newest = (a, b) => String(b.capturedAt || b.scoreCapturedAt || '').localeCompare(String(a.capturedAt || a.scoreCapturedAt || ''));
 
   let matches = [], loadedRows = [], activePeriod = 'past', periodLoaded = false;
-  let publishedAt = '', pendingLoad = null, periodTitle, periodNote, pastButton, liveButton, upcomingButton, seasonButton; let seasonJump=false, seasonLimit=100, seasonStart=0;
+  let publishedAt = '', pendingLoad = null, periodTitle, periodNote, pastButton, liveButton, upcomingButton, seasonButton; let seasonJump=false, pageStart=0; const PAGE_SIZE=60;
   let panel, navButton, clubFilter, categoryFilter, content, counter, status, missingActaButton, missingResultButton;
   let availableCategories=[], selectedCategory=null;
   let onlyMissingActa = false, onlyMissingResult = false;
@@ -378,7 +378,13 @@
       return d.toISOString().slice(0,16);
     };
     const recentEdge = localShift(-7), futureEdge = localShift(7);
-    return rows.map(r=>r&&typeof window!=='undefined'?(window.ZonaOKLiveIncidents?.overlayScore(r)||r):r).filter(r => {
+    // Reject out-of-range dates before consulting the incident archive. Overlay
+    // scores/status can change period membership, but never fixture date/time.
+    return rows.filter(r=>{
+      if(!r||!/^20\d\d-\d\d-\d\d$/.test(String(r.iso))||!/^\d{2}:\d{2}$/.test(String(r.time))||!r.home||!r.away)return false;
+      const dt=rowDateKey(r);
+      return period==='past'?dt>=recentEdge&&dt<=current:period==='upcoming'?dt>current&&dt<=futureEdge:period==='live'?dt<=current:true;
+    }).map(r=>typeof window!=='undefined'?(window.ZonaOKLiveIncidents?.overlayScore(r)||r):r).filter(r => {
       if (!r || !/^20\d\d-\d\d-\d\d$/.test(String(r.iso)) ||
           !/^\d{2}:\d{2}$/.test(String(r.time)) || !r.home || !r.away) return false;
       const dt = rowDateKey(r);
@@ -413,7 +419,7 @@
   if(typeof window!=='undefined')window.ZonaOKMatchLiveLabel=sharedMatchLiveLabel;
 
   function selectPeriod(period, focusRow) {
-    const previous=activePeriod;activePeriod = ['past','live','upcoming','season'].includes(period) ? period : 'past';if(activePeriod==='season'&&previous!=='season'){seasonJump=true;seasonLimit=100;seasonStart=0;}
+    const previous=activePeriod;activePeriod = ['past','live','upcoming','season'].includes(period) ? period : 'past';if(previous!==activePeriod){pageStart=0;seasonJump=activePeriod==='season';}
     const future = activePeriod === 'upcoming', live = activePeriod === 'live';
     pastButton.setAttribute('aria-pressed',String(activePeriod === 'past'));
     liveButton.setAttribute('aria-pressed',String(live));
@@ -722,14 +728,14 @@
         const button=make('button',option.kind==='group'?'zok-category-group':'zok-category-family',option.label);
         button.type='button';button.setAttribute('role','option');button.setAttribute('aria-selected',String(selectedCategory?.key===option.key));
         button.addEventListener('mousedown',e=>e.preventDefault());
-        button.addEventListener('click',()=>{selectedCategory=option.kind==='special'?null:option;input.value=option.key?option.label:'';suppress=true;menu.classList.remove('open');if(activePeriod==='season')seasonJump=true;renderCards();});
+        button.addEventListener('click',()=>{selectedCategory=option.kind==='special'?null:option;input.value=option.key?option.label:'';suppress=true;menu.classList.remove('open');pageStart=0;if(activePeriod==='season')seasonJump=true;renderCards();});
         return button;
       }));
       menu.classList.toggle('open',!suppress&&document.activeElement===input&&options.length>0);
     };
     input.addEventListener('focus',()=>{suppress=false;draw()});
     input.addEventListener('click',()=>{suppress=false;draw()});
-    input.addEventListener('input',()=>{suppress=false;selectedCategory=null;draw();if(activePeriod==='season')seasonJump=true;renderCards()});
+    input.addEventListener('input',()=>{suppress=false;selectedCategory=null;draw();pageStart=0;if(activePeriod==='season')seasonJump=true;renderCards()});
     input.addEventListener('keydown',e=>{if(e.key==='Escape'){suppress=true;menu.classList.remove('open')}});
     input.addEventListener('blur',()=>setTimeout(()=>menu.classList.remove('open'),130));input._zokDraw=draw;
   }
@@ -739,8 +745,20 @@
     categoryFilter._zokDraw?.();
   }
 
-  function renderFriendlies(officialCount=null){
-    if(content)window.ZonaOKFriendlies?.renderResults(content,{counter,officialCount,period:activePeriod,seasonWindow:activePeriod==='season'?{hasPrevious:seasonStart>0,hasNext:seasonStart+seasonLimit<officialCount}:null,missing:onlyMissingActa||onlyMissingResult,renderCard:buildCard,matches:r=>clubMatches(r,clubFilter.value)&&categoryMatches(r,categoryFilter.value,availableCategories,selectedCategory)});
+  function renderFriendlies(officialCount=null,pageWindow=null){
+    if(content)window.ZonaOKFriendlies?.renderResults(content,{counter,officialCount,period:activePeriod,seasonWindow:activePeriod==='season'?{hasPrevious:pageStart>0,hasNext:pageStart+PAGE_SIZE<officialCount}:null,pageWindow,missing:onlyMissingActa||onlyMissingResult,renderCard:buildCard,matches:r=>clubMatches(r,clubFilter.value)&&categoryMatches(r,categoryFilter.value,availableCategories,selectedCategory)});
+  }
+  function navigateResultsPage(start){
+    pageStart=Math.max(0,start);
+    renderCards();
+    // Return to the top of the list, retaining the filters and chosen period.
+    panel.scrollIntoView({block:'start',behavior:'instant'});
+  }
+  function pageControl(text,start,next=false){
+    const button=make('button','zok-season-more',text);button.type='button';
+    if(next)button.dataset.zokSeasonNext='1';
+    button.onclick=()=>navigateResultsPage(start);
+    return button;
   }
   function renderCards(focusRow) {
     const club = clubFilter.value, category = categoryFilter.value;
@@ -755,7 +773,7 @@
       key(row) === key(focusRow) && matchNumber(row) === matchNumber(focusRow);
     const visibleMatch = focusRow && (selected.find(sameFixture) || (!onlyMissingResult&&focusRow));
     if (visibleMatch && !selected.includes(visibleMatch)) selected.unshift(visibleMatch);
-    let focusCard;
+    let focusCard,pageWindow=null;
     counter.textContent = `${selected.length} ${selected.length === 1 ? 'partit' : 'partits'}`;
     content.replaceChildren();
     if (!selected.length) {
@@ -793,8 +811,19 @@
         'No hi ha partits '+(activePeriod === 'past' ? 'finalitzats' : 'programats')+' durant '+period+'.')));
       }
     } else {
-    if(activePeriod==='season'){const now=madridTimeKey(new Date()),today=now.slice(0,10);if(seasonJump){const i=selected.findIndex(r=>r.iso>=today);const pivot=i<0?selected.length-1:i;seasonStart=Math.max(0,pivot-1);seasonLimit=100;seasonJump=false}seasonStart=Math.min(seasonStart,Math.max(0,selected.length-1));if(seasonStart>0){const prev=make('button','zok-season-more','↑ Partits anteriors ('+seasonStart+')');prev.type='button';prev.onclick=()=>{const n=Math.min(100,seasonStart);seasonStart-=n;seasonLimit+=n;renderCards()};content.append(prev)}}
-    const shown=activePeriod==='season'?selected.slice(seasonStart,seasonStart+seasonLimit):selected;let lastDay='';for (const row of shown) {
+    // Avoid creating hundreds (or thousands) of cards at once on iOS.
+    // The full count and filters still operate on every match, and each
+    // notification can jump directly to the page containing its own match.
+    if(activePeriod==='season'&&seasonJump){
+      const today=madridTimeKey(new Date()).slice(0,10),i=selected.findIndex(r=>r.iso>=today),pivot=i<0?selected.length-1:i;
+      pageStart=Math.floor(Math.max(0,pivot-1)/PAGE_SIZE)*PAGE_SIZE;seasonJump=false;
+    }
+    if(visibleMatch){const i=selected.indexOf(visibleMatch);if(i>=0&&(i<pageStart||i>=pageStart+PAGE_SIZE))pageStart=Math.floor(i/PAGE_SIZE)*PAGE_SIZE;}
+    if(pageStart>=selected.length)pageStart=Math.floor((selected.length-1)/PAGE_SIZE)*PAGE_SIZE;
+    const end=Math.min(pageStart+PAGE_SIZE,selected.length),shown=selected.slice(pageStart,end);
+    pageWindow={after:pageStart>0?rowDateKey(selected[pageStart-1]):null,through:end<selected.length?rowDateKey(selected[end-1]):null,descending:activePeriod==='past'};
+    if(pageStart>0)content.append(pageControl('↑ Partits anteriors',Math.max(0,pageStart-PAGE_SIZE)));
+    let lastDay='';for(const row of shown){
       if(activePeriod==='season'&&row.iso!==lastDay){lastDay=row.iso;const heading=make('h3','zok-season-day',prettyDate(row.iso)+(row.iso===madridTimeKey(new Date()).slice(0,10)?' · Avui':''));heading.dataset.zokSeasonDay=row.iso;content.append(heading)}
       const card = buildCard(row);
       card.dataset.zokAgendaTime=rowDateKey(row);
@@ -805,9 +834,9 @@
         return ['home','away'].map(side=>norm(teamLabel(row[side],teamKey(row[side],row[side+'Logo'],row,side),row,side))===norm(club));
       });
     }
-    if(activePeriod==='season'&&seasonStart+seasonLimit<selected.length){const more=make('button','zok-season-more','Més partits ↓');more.type='button';more.dataset.zokSeasonNext='1';more.onclick=()=>{seasonLimit+=100;renderCards()};content.append(more)}
+    if(end<selected.length)content.append(pageControl('Més partits ↓ ('+(selected.length-end)+')',end,true));
     }
-    renderFriendlies(selected.length);
+    renderFriendlies(selected.length,pageWindow);
     if (publishedAt) {
       try {
         const stamp = new Intl.DateTimeFormat('ca-ES', {
@@ -846,7 +875,7 @@
   async function openResults(preserve=false) {
     document.body.classList.add('zok-recent-mode');
     panel.hidden = false;
-    if(!preserve)selectPeriod('past'); // Sempre obrir els darrers set dies en entrar al menú.
+    if(!preserve){pageStart=0;selectPeriod('past');} // Sempre obrir els darrers set dies en entrar al menú.
     document.querySelectorAll('.bottom .navbtn').forEach(button =>
       button.classList.toggle('active', button === navButton));
     if(!preserve){
@@ -868,8 +897,7 @@
           heCompleteActaKeys=new Set([...(heIndex?.rows||[]),...(F?.get('actes')?.rows||[])].filter(a=>a.officialValidated===true).map(heActaKey));
         }
         loadedRows=combined;
-        const now=new Date();
-        setTeamAliases([...rowsInPeriod(combined,'past',now),...rowsInPeriod(combined,'live',now),...rowsInPeriod(combined,'upcoming',now),...rowsInPeriod(combined,'season',now)], data.agendaRows || []);
+        setTeamAliases(combined.filter(r=>!cancelledStatus.test(norm(r.status))),data.agendaRows||[]);
         periodLoaded=true;
         if(!panel.hidden)selectPeriod(activePeriod);
         return true;
@@ -1089,16 +1117,16 @@
     missingActaButton.type='button';missingActaButton.hidden=true;
     missingActaButton.setAttribute('aria-label','Mostra només els partits sense acta');
     missingActaButton.setAttribute('aria-pressed','false');
-    missingActaButton.onclick=()=>{if(!adminAllowed()||activePeriod!=='past')return;onlyMissingActa=!onlyMissingActa;if(onlyMissingActa)onlyMissingResult=false;renderCards();};
+    missingActaButton.onclick=()=>{if(!adminAllowed()||activePeriod!=='past')return;onlyMissingActa=!onlyMissingActa;if(onlyMissingActa)onlyMissingResult=false;pageStart=0;renderCards();};
     missingResultButton=make('button','zok-recent-admin-filter','Sense resultat');
     missingResultButton.id='zok-recent-missing-result';
     missingResultButton.prepend(periodIcon('result'));
     missingResultButton.type='button';missingResultButton.hidden=true;
     missingResultButton.setAttribute('aria-label','Mostra només els partits sense resultat');
     missingResultButton.setAttribute('aria-pressed','false');
-    missingResultButton.onclick=()=>{if(!adminAllowed()||activePeriod!=='past')return;onlyMissingResult=!onlyMissingResult;if(onlyMissingResult)onlyMissingActa=false;renderCards();};
+    missingResultButton.onclick=()=>{if(!adminAllowed()||activePeriod!=='past')return;onlyMissingResult=!onlyMissingResult;if(onlyMissingResult)onlyMissingActa=false;pageStart=0;renderCards();};
     filterRow.append(clubLabel, categoryLabel, missingActaButton, missingResultButton);
-    new MutationObserver(()=>{const was=onlyMissingActa||onlyMissingResult;syncMissingActa();if(was&&!(onlyMissingActa||onlyMissingResult)&&periodLoaded)renderCards();}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+    new MutationObserver(()=>{const was=onlyMissingActa||onlyMissingResult;syncMissingActa();if(was&&!(onlyMissingActa||onlyMissingResult)&&periodLoaded&&!panel.hidden){pageStart=0;renderCards();}}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
     content = make('div', 'cards');
     const statusRow=make('div','zok-recent-status-row');
     status = make('p', 'zok-recent-stamp', '');
@@ -1127,14 +1155,14 @@
     // El botó nou no té data-tab: no interfereix amb el selectSection d'app.js.
     window.ZonaOKRefreshRecent=()=>openResults(true);
     window.ZonaOKRecentViewState={
-      read:()=>({period:activePeriod,club:clubFilter.value,category:categoryFilter.value}),
+      read:()=>({period:activePeriod,club:clubFilter.value,category:categoryFilter.value,pageStart}),
       async restore(value,valid=()=>true){
         if(!value||panel.hidden)return false;
         if(pendingLoad)await pendingLoad;
         if(!valid()||panel.hidden)return false;
         clubFilter.value=typeof value.club==='string'?value.club.slice(0,120):'';
         categoryFilter.value=typeof value.category==='string'?value.category.slice(0,120):'';
-        selectPeriod(value.period);return true;
+        if(['past','live','upcoming','season'].includes(value.period)){activePeriod=value.period;pageStart=Number.isSafeInteger(value.pageStart)&&value.pageStart>=0?value.pageStart:0;seasonJump=false;}selectPeriod(value.period);return true;
       }
     };
     // Hidden cards are recreated from the retained data on return; don't retain
@@ -1144,13 +1172,13 @@
     window.addEventListener('zonaok:incident-scores',()=>{if(!panel.hidden&&periodLoaded)selectPeriod(activePeriod)});
     let communityFrame=0;
     window.addEventListener('zonaok:community-score',()=>{if(!panel.hidden&&periodLoaded&&activePeriod==='live'&&!communityFrame)communityFrame=requestAnimationFrame(()=>{communityFrame=0;if(!panel.hidden&&activePeriod==='live')renderCards();});});
-    window.addEventListener('zonaok:federacio-canvi',async()=>{if(!document.body.classList.contains('zok-recent-mode')||panel.hidden)return;clubFilter.value='';categoryFilter.value='';onlyMissingActa=false;matches=[];loadedRows=[];periodLoaded=false;content.replaceChildren();if(pendingLoad)await pendingLoad;if(document.body.classList.contains('zok-recent-mode')&&!panel.hidden)await openResults(true)});
+    window.addEventListener('zonaok:federacio-canvi',async()=>{if(!document.body.classList.contains('zok-recent-mode')||panel.hidden)return;clubFilter.value='';categoryFilter.value='';onlyMissingActa=onlyMissingResult=false;pageStart=0;matches=[];loadedRows=[];periodLoaded=false;content.replaceChildren();if(pendingLoad)await pendingLoad;if(document.body.classList.contains('zok-recent-mode')&&!panel.hidden)await openResults(true)});
     // Reclassificació local mentre el menú és visible, sense activar importacions.
     let lastMinute = '', lastRead = Date.now();
     setInterval(()=>{
       if(document.hidden || !document.body.classList.contains('zok-recent-mode') || panel.hidden)return;
       const minute=madridTimeKey(new Date());
-      if(periodLoaded && minute!==lastMinute){
+      if(periodLoaded && minute!==lastMinute && activePeriod!=='season'){
         lastMinute=minute;
         const next=rowsInPeriod(loadedRows.filter(r=>allowResult(r)),activePeriod);
         if(next.length!==matches.length || next.some((row,i)=>row!==matches[i]))selectPeriod(activePeriod);
@@ -1172,7 +1200,7 @@
         panel.hidden = true;
       }
     }, true);
-    clubFilter.addEventListener('input', () => { if(activePeriod==='season')seasonJump=true;updateCategoryOptions(); renderCards(); });
+    clubFilter.addEventListener('input', () => { pageStart=0;if(activePeriod==='season')seasonJump=true;updateCategoryOptions(); renderCards(); });
     if (route) void followNotification(route);
   }
 
