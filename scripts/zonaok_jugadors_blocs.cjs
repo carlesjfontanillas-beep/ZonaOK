@@ -77,9 +77,24 @@ function write(file,data){const bytes=JSON.stringify({revision,...data});fs.writ
 for(const [k,players] of buckets)write('p-'+k+'.json',{players});
 for(const [k,matches] of fixtureGroups)write('l-'+k+'.json',{matches});
 write('index.json',{schema:'zonaok-jugadors-blocs-v1',seasonId:master.seasonId,teams,players:index,leagues:[...fixtureGroups.keys()]});
-// Independent, compact raw acta-card projection; rebuilt with every Pages snapshot.
-try{const cards=require('./zonaok_alerts_cards.cjs').build(master,catalog);write('cards-hc.json',cards);console.log('Targetes HC:',cards.matches.length,'partits');}catch(e){console.warn('Alertes HC no disponibles:',e.message);for(const n of ['cards-hc.json','cards-hc.json.gz'])fs.rmSync(path.join(out,n),{force:true});}
-try{const cards=require('./zonaok_alerts_cards.cjs').buildHE(JSON.parse(source('esp/actes.json')),JSON.parse(source('esp/agenda.json')),JSON.parse(source('esp/resultats.json')),String(catalog.season));write('cards-he.json',cards);console.log('Targetes HE:',cards.matches.length,'partits');}catch(e){console.warn('Alertes HE no disponibles:',e.message);for(const n of ['cards-he.json','cards-he.json.gz'])fs.rmSync(path.join(out,n),{force:true});}
+// Independent compact raw acta-card projection. Lookup is optional: if its
+// additive transform fails, preserve the original sanctions projection.
+for(const fed of ['hc','he']){
+ const module=require('./zonaok_alerts_cards.cjs'),lookup={};
+ try{
+  let builder;
+  if(fed==='hc')builder=sink=>module.build(master,catalog,sink);
+  else{
+   const a=JSON.parse(source('esp/actes.json')),g=JSON.parse(source('esp/agenda.json')),r=JSON.parse(source('esp/resultats.json'));
+   try{lookup.roster=JSON.parse(source('esp/jugadors-parcial.json'));}catch{}
+   builder=sink=>module.buildHE(a,g,r,String(catalog.season),sink);
+  }
+  let cards;
+  try{cards=builder(lookup);if(lookup.packet)write('cards-lookup-'+fed+'.json',lookup.packet);else throw Error('Lookup unavailable');}
+  catch(e){console.warn('Selector '+fed+' no disponible:',e.message);for(const n of ['cards-lookup-'+fed+'.json','cards-lookup-'+fed+'.json.gz'])fs.rmSync(path.join(out,n),{force:true});if(!cards)cards=builder();}
+  write('cards-'+fed+'.json',cards);console.log('Targetes '+fed.toUpperCase()+':',cards.matches.length,'partits');
+ }catch(e){console.warn('Alertes '+fed+' no disponibles:',e.message);for(const n of ['cards-'+fed+'.json','cards-'+fed+'.json.gz','cards-lookup-'+fed+'.json','cards-lookup-'+fed+'.json.gz'])fs.rmSync(path.join(out,n),{force:true});}
+}
 console.log('Jugadors:',index.length,'· blocs:',buckets.size,'· lligues:',fixtureGroups.size);
 
 function readRows(file){const p=JSON.parse(source(file));if(!Array.isArray(p.rows))throw Error('Invalid '+file);return p.rows;}

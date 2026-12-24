@@ -25,7 +25,7 @@ function currentDate(){
 }
 export function weekendFor(date=currentDate()){
  const iso=validIso(date)||currentDate(),dow=(new Date(iso+'T12:00:00Z').getUTCDay()+6)%7;
- const start=addDays(iso,4-dow);return {start,end:addDays(start,2)};
+ const start=addDays(iso,-dow);return {start,end:addDays(start,6)};
 }
 export function categoryOf(competition){
  const n=norm(competition),f=n.match(/\bFEM\s*(11|13|15|17|19)\b/),u=n.match(/\b(?:U|SUB)\s*(11|13|15|17|19|23)\b/);
@@ -107,7 +107,7 @@ export function makeInformativeIndex(packets){
    if(r[side+'Bye'])continue;
    const n=norm(r[side]),ids=g.aliases.get(n),id=r[side+'Id']||(ids?.size===1?[...ids][0]:'');
    const key=id?'id:'+id:'name:'+n;let t=g.teams.get(key);
-   if(!t){t={key,group:g.key,fed:g.fed,category:g.category,order:g.order,competition:g.comp,name:r[side],names:new Set(),dates:new Set(),byes:new Set(),unknown:false,url:g.url};g.teams.set(key,t)}
+   if(!t){t={key,group:g.key,fed:g.fed,category:g.category,order:g.order,competition:g.comp,name:r[side],names:new Set(),dates:new Set(),byes:new Set(),unknown:false,url:g.url,league:g.league,teamId:id||''};g.teams.set(key,t)}
    t.names.add(n);
    if(ids?.size>1)t.unknown=true; // ambiguous even when one occurrence has ID
    if(r.date){
@@ -142,7 +142,7 @@ export function queryInformativeIndex(index,options={}){
   // fixture must NOT be presented as free.
   const before=dates.some(d=>d<window.start),after=dates.some(d=>d>window.end);
   const unclear=t.unknown||[...t.names].some(n=>unknownNames.has(identity(t,n)))||t.key.startsWith('id:')&&unknownIds.has(idKey(t));
-  const result={fed:t.fed,category:t.category,order:t.order,competition:t.competition,name:t.name,url:t.url,previous:dates.filter(d=>d<window.start).at(-1)||'',next:dates.find(d=>d>window.end)||'',reason:''};
+  const result={fed:t.fed,category:t.category,order:t.order,competition:t.competition,name:t.name,url:t.url,league:t.league,teamId:t.teamId,previous:dates.filter(d=>d<window.start).at(-1)||'',next:dates.find(d=>d>window.end)||'',reason:''};
   if(unclear){result.reason='Data de partit pendent o ajornada';pending.push(result)}
   else if(bye){result.reason='Descans indicat al calendari';confirmed.push(result)}
   else if(before&&after){result.reason='Sense partit registrat';available.push(result)}
@@ -163,6 +163,12 @@ const css=`
 .zok-informative .zok-ia-datebar label{flex:1;min-width:0;text-align:center;display:grid;gap:3px;justify-items:stretch}
 .zok-informative .zok-ia-datebar input{width:100%;min-width:0;color-scheme:dark;font-size:16px;text-align:center}
 .zok-informative .zok-ia-datebar strong{font-size:16px;color:#ffc95f}
+.zok-informative .zok-ia-datebar .zok-ia-week-picker{position:relative;display:grid;place-items:center;min-height:44px;background:#183c55;border:1px solid #587b96;border-radius:10px;padding:4px;overflow:hidden;cursor:pointer}
+html body .zok-alerts-dialog .zok-informative .zok-ia-week-picker input[type=date]{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:44px!important;opacity:0!important;cursor:pointer;padding:0!important}
+.zok-informative .zok-ia-week-picker strong{white-space:nowrap;font-size:clamp(13px,3.8vw,16px)}
+.zok-informative .zok-ia-datebar .zok-ia-info{width:36px;min-width:36px;font:800 16px system-ui;color:#ffc95f}
+html body .zok-alerts-dialog .zok-informative .zok-ia-filterrow :is(select,input){width:100%!important;max-width:none!important;background:#183c55!important;color:#edf6fb!important;font:400 16px system-ui!important;color-scheme:dark}
+html body .zok-alerts-dialog .zok-informative .zok-ia-filterrow select{appearance:none!important;-webkit-appearance:none!important;background-image:linear-gradient(45deg,transparent 50%,#fbc252 50%),linear-gradient(135deg,#fbc252 50%,transparent 50%)!important;background-position:calc(100% - 13px) 50%,calc(100% - 8px) 50%!important;background-size:5px 5px!important;background-repeat:no-repeat!important;padding-right:24px!important}
 .zok-informative .zok-ia-toolbar button{flex:1;padding:7px 4px;min-width:52px}
 .zok-informative .zok-ia-filterrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .zok-informative .zok-ia-filterrow label{min-width:0;display:grid;gap:3px;color:#c7dce7;font-weight:600}
@@ -208,6 +214,7 @@ async function loadCalendars(force=false){
  return requested;
 }
 function humanDate(iso){return iso?new Date(iso+'T12:00:00Z').toLocaleDateString('ca-ES',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}):'—'}
+function conciseWeek(w){const a=new Date(w.start+'T12:00:00Z'),b=new Date(w.end+'T12:00:00Z'),month=d=>new Intl.DateTimeFormat('ca-ES',{month:'short',timeZone:'UTC'}).format(d);return a.getUTCMonth()===b.getUTCMonth()?'Del '+a.getUTCDate()+'–'+b.getUTCDate()+' '+month(b):'Del '+a.getUTCDate()+' '+month(a)+' – '+b.getUTCDate()+' '+month(b)}
 function humanStamp(stamp){const d=new Date(stamp);return Number.isFinite(+d)?d.toLocaleDateString('ca-ES',{day:'2-digit',month:'2-digit',year:'numeric',timeZone:'Europe/Madrid'}):'data desconeguda'}
 function teamCard(t,kind){
  const card=make('div','zok-ia-team'+(kind==='confirmed'?' zok-ia-confirmed':'')),body=make('div','zok-ia-itembody'),name=make('strong','zok-ia-name',t.name),meta=make('span','zok-ia-competition',t.fed+' · '+t.competition);
@@ -215,7 +222,15 @@ function teamCard(t,kind){
  if(kind!=='available')body.append(make('span','zok-ia-reason',t.reason));
  else if(t.next)body.append(make('span','zok-ia-reason','Següent registrat: '+humanDate(t.next)));
  card.append(body);
- if(t.url){const a=make('a','zok-ia-link','↗');a.href=t.url;a.target='_blank';a.rel='noopener noreferrer';a.title='Consulta el calendari oficial';a.setAttribute('aria-label','Calendari oficial · '+t.competition);card.append(a)}
+ const a=make('button','zok-ia-link','↗');a.type='button';a.title='Partits de l’equip';a.setAttribute('aria-label','Obrir partits de '+t.name+' · '+t.competition);card.append(a);
+ const row={home:t.name,homeTeamId:t.teamId||'',competition:t.competition,leagueId:t.league||'',federation:t.fed};
+ const bind=()=>{if(!window.ZonaOKTeamLink?.bind)return false;window.ZonaOKTeamLink.bind(a,row,'home',t.name);a.setAttribute('aria-label','Obrir partits de '+t.name+' · '+t.competition);return true;};
+ if(!bind()){
+  const lazy=async e=>{e.preventDefault();e.stopPropagation();if(a.disabled)return;a.disabled=true;
+   try{await import('./zonaok-equips.js?v=20261224-quick6');if(!bind())throw Error('Fitxa no disponible');a.removeEventListener('click',lazy);a.disabled=false;a.click();}
+   catch{a.disabled=false;const msg=card.querySelector('.zok-ia-link-failed')||make('p','zok-ia-reason zok-ia-link-failed');msg.textContent='Fitxa de l’equip no disponible';if(!msg.isConnected)body.append(msg);}
+  };a.addEventListener('click',lazy);
+ }
  return card;
 }
 function fillList(host,items,kind){
@@ -242,35 +257,30 @@ export function mountInformativeAlerts(host,{initialFederation,date,load=loadCal
  const root=make('section','zok-informative');host.replaceChildren(root);
  let index=null,selected=weekendFor(date).start,mode=initialFederation||({all:'all',cat:'HC',esp:'HE',ws:'WS'})[window.ZonaOKFederacions?.mode]||'all',revision=0;
  if(!['all','HC','HE','WS'].includes(mode))mode='all';
- const datebar=make('div','zok-ia-datebar'),dateLabel=make('label'),dateText=make('strong'),picker=make('input');picker.type='date';picker.value=selected;picker.setAttribute('aria-label','Tria el cap de setmana');dateLabel.append(dateText,picker);
+ const datebar=make('div','zok-ia-datebar'),dateLabel=make('label','zok-ia-week-picker'),dateText=make('strong'),picker=make('input');picker.type='date';picker.value=selected;picker.setAttribute('aria-label','Tria la setmana');dateText.setAttribute('aria-hidden','true');dateLabel.append(dateText,picker);
  const step=n=>{selected=addDays(selected,n*7);picker.value=selected;render()};
- const prev=button('‹',()=>step(-1)),next=button('›',()=>step(1));prev.setAttribute('aria-label','Cap de setmana anterior');next.setAttribute('aria-label','Cap de setmana següent');datebar.append(prev,dateLabel,next);
+ const prev=button('‹',()=>step(-1)),next=button('›',()=>step(1));prev.setAttribute('aria-label','Setmana anterior');next.setAttribute('aria-label','Setmana següent');datebar.append(prev,dateLabel,next);
  picker.onchange=()=>{if(validIso(picker.value)){selected=weekendFor(picker.value).start;picker.value=selected;render()}};
- const toolbar=make('div','zok-ia-toolbar'),modes=new Map();
- for(const [k,label] of [['all','Totes'],['HC','HC'],['HE','HE'],['WS','WS']]){
-  const b=button(label,()=>{mode=k;categories();render()});b.setAttribute('aria-pressed',String(mode===k));modes.set(k,b);toolbar.append(b)
- }
- const filters=make('div','zok-ia-filterrow'),catLabel=make('label',null,'Categoria'),cat=make('select'),searchLabel=make('label',null,'Equip'),search=make('input');search.type='search';search.placeholder='Cerca un equip';cat.setAttribute('aria-label','Categoria');search.setAttribute('aria-label','Cerca un equip');catLabel.append(cat);searchLabel.append(search);filters.append(catLabel,searchLabel);
+ const filters=make('div','zok-ia-filterrow'),catLabel=make('label'),cat=make('select'),searchLabel=make('label'),search=make('input');search.type='search';search.placeholder='Cerca un equip';cat.setAttribute('aria-label','Categoria');search.setAttribute('aria-label','Cerca un equip');catLabel.append(cat);searchLabel.append(search);filters.append(catLabel,searchLabel);
  cat.onchange=render;search.oninput=render;
  const notice=make('div','zok-ia-notice','Sense partit oficial registrat no vol dir disponibilitat confirmada. Consulta el club i el calendari federatiu abans de concertar un amistós.');
  const summary=make('div','zok-ia-summary','Carregant calendaris…');summary.setAttribute('aria-live','polite');
- const list=make('div','zok-ia-list'),pendingDetails=make('details','zok-ia-details'),pendingTitle=make('summary'),pendingInfo=make('p','zok-ia-source','No són equips disponibles confirmats. Hi ha partits pendents de data o no hi ha prou calendari per al cap de setmana.'),pendingList=make('div','zok-ia-list');
+ const list=make('div','zok-ia-list'),pendingDetails=make('details','zok-ia-details'),pendingTitle=make('summary'),pendingInfo=make('p','zok-ia-source','No són equips disponibles confirmats. Hi ha partits pendents de data o no hi ha prou calendari per a la setmana.'),pendingList=make('div','zok-ia-list');
  pendingDetails.append(pendingTitle,pendingInfo,pendingList);pendingDetails.hidden=true;
  const sources=make('p','zok-ia-source'),reload=button('Actualitza els calendaris',()=>refresh(true),'zok-ia-reload');
- root.append(datebar,toolbar,filters,notice,sources,summary,list,pendingDetails,reload);
+ const criteria=make('div','zok-ia-details');criteria.hidden=true;criteria.append(notice,sources);const infoButton=button('i',()=>{criteria.hidden=!criteria.hidden;infoButton.setAttribute('aria-expanded',String(!criteria.hidden))},'zok-ia-info');infoButton.setAttribute('aria-label','Informació del calendari');infoButton.setAttribute('aria-expanded','false');datebar.append(infoButton);root.append(datebar,filters,criteria,summary,list,pendingDetails,reload);
  function categories(){
-  const old=cat.value||'all';cat.replaceChildren(new Option('Totes les categories','all'));
+  const old=cat.value||'all';cat.replaceChildren(new Option('Categoria: totes','all'));
   const opts=index?index.categories.filter(c=>index.groups.some(g=>g.category===c&&(mode==='all'||mode===g.fed))):[];
   for(const c of opts)cat.append(new Option(c,c));
   cat.value=opts.includes(old)?old:'all';
  }
  function render(){
-  const w=weekendFor(selected);dateText.textContent=humanDate(w.start)+' – '+humanDate(w.end);
-  for(const [k,b] of modes)b.setAttribute('aria-pressed',String(mode===k));
+  const w=weekendFor(selected);dateText.textContent=conciseWeek(w);picker.title=humanDate(w.start)+' – '+humanDate(w.end);picker.setAttribute('aria-label','Tria la setmana: '+picker.title);
   if(!index)return;
   const r=queryInformativeIndex(index,{date:selected,federation:mode,category:cat.value,search:search.value});
   const total=r.available.length+r.confirmed.length;
-  summary.textContent=total?total+' '+(total===1?'equip':'equips')+' sense partit registrat'+(r.confirmed.length?' · '+r.confirmed.length+' descans indicat':''):'Cap equip amb calendari suficient sense partit registrat';
+  summary.hidden=total>0;summary.textContent=total?'':'Cap equip amb calendari suficient sense partit registrat';
   list.replaceChildren();
   if(r.confirmed.length){list.append(make('h3','zok-ia-group','DESCANS INDICAT'));const x=make('div','zok-ia-list');list.append(x);fillList(x,r.confirmed,'confirmed')}
   if(r.available.length){list.append(make('h3','zok-ia-group','SENSE PARTIT REGISTRAT'));const x=make('div','zok-ia-list');list.append(x);fillList(x,r.available,'available')}
@@ -281,14 +291,15 @@ export function mountInformativeAlerts(host,{initialFederation,date,load=loadCal
   pendingDetails.ontoggle=()=>{if(pendingDetails.open&&!pendingList.childElementCount)fillList(pendingList,r.pending,'pending')};
   const stamps=Object.entries(index.stamps).filter(([f])=>mode==='all'||mode===f).map(([f,d])=>f+': '+humanStamp(d)+(index.coverage?.[f]?' ('+index.coverage[f]+')':''));
   const unavailable=r.unavailable.filter(f=>mode==='all'||mode===f);
-  sources.textContent=(stamps.length?'Calendaris publicats: '+stamps.join(' · ')+'. ':'')+(unavailable.length?'Fonts no disponibles: '+unavailable.join(', ')+'. ':'')+'Divendres a diumenge. No inclou amistosos ni entrenaments.';
+  if(unavailable.length){summary.hidden=false;summary.textContent+=(summary.textContent?' · ':'')+'Font pendent: '+unavailable.join(', ')}
+  sources.textContent=(stamps.length?'Calendaris publicats: '+stamps.join(' · ')+'. ':'')+(unavailable.length?'Fonts no disponibles: '+unavailable.join(', ')+'. ':'')+'Dilluns a diumenge. No inclou amistosos ni entrenaments.';
  }
  async function refresh(force=false){
-  const token=++revision;reload.disabled=true;summary.textContent='Carregant calendaris…';list.replaceChildren();pendingDetails.hidden=true;
+  const token=++revision;reload.disabled=true;summary.hidden=false;summary.textContent='Carregant calendaris…';list.replaceChildren();pendingDetails.hidden=true;
   try{const data=await load(force);if(token!==revision||!root.isConnected)return;index=data;categories();render()}
   catch{if(token===revision&&root.isConnected){index=null;categories();summary.textContent='No s’han pogut consultar els calendaris. Torna-ho a provar.';sources.textContent='No es pot confirmar quins equips tenen partit.'}}
   finally{if(token===revision)reload.disabled=false}
  }
  categories();render();void refresh();
- return {element:root,refresh:()=>refresh(true),destroy(){revision++;root.remove()}};
+ return {element:root,setFederation(v){if(['all','HC','HE','WS'].includes(v)&&v!==mode){mode=v;categories();render()}},refresh:()=>refresh(true),destroy(){revision++;root.remove()}};
 }

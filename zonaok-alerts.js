@@ -6,7 +6,9 @@ const club=(m,s)=>m.clubs?.[s]||team(m,s);
 const teamKey=(m,s)=>m.teams?.[s]||m.category+'|'+norm(m.competition)+'|'+norm(team(m,s));
 const dateKey=m=>m.date+' '+(m.time||'00:00');
 const today=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Madrid'});
+function currentFederation(){let v=window.ZonaOKFederacions?.mode||document.documentElement.dataset.zokFederacio;try{v=v||localStorage.getItem('ZONAOK_FEDERACIO_V1')}catch{}return ({all:'all',cat:'HC',esp:'HE',ws:'WS',HC:'HC',HE:'HE',WS:'WS'})[v]||'all';}
 const key=(...x)=>x.join('|');
+function categoryAge(c){const n=norm(c);const order=['INICIACIO','PREBENJAMI','MINIFEM','BENJAMI','FEM 11','ALEVI','FEM 13','INFANTIL','FEM 15','JUVENIL','FEM 17','JUNIOR','FEM 19','NACIONAL','1 CATALANA','2 CATALANA','3 CATALANA','VETERANS','MASTER'];const i=order.findIndex(k=>n.includes(k));return i===-1?99:i;}
 const CARD_RULES={
  HC:{first:4,next:3,source:'https://www.fcpatinatge.cat/wp-content/uploads/2026/07/Bases-de-competicio-2026-2027_.pdf',section:'FCP 2026/27 · 1.11–1.12'},
  HE:{first:5,next:4,source:'https://fep.es/administracio/upload/gestio_arxius/BASES-temporada-26-27-ok-1.pdf',section:'RFEP 2026/27 · art. 23'}
@@ -93,7 +95,7 @@ const label=a=>a.kind==='cycle'?a.count+' blaves · cicle '+a.cycle:a.kind==='ne
 const subtitle=a=>a.kind==='near'?'Control d’acumulació':a.kind==='general'?'Possible jornada completa de sanció':a.kind==='red_review'?'Revisa si és directa o per acumulació':a.kind==='red'?'Possible suspensió cautelar':'Possible partit de sanció';
 const make=(tag,label,cls)=>{const n=document.createElement(tag);if(label!=null)n.textContent=label;if(cls)n.className=cls;return n};
 const button=(label,fn,cls)=>{const b=make('button',label,cls);b.type='button';b.onclick=fn;return b};
-let data=null,pending=null,checked=0,count=0,dialog=null,body=null,tab='sanctions',info=null,generation=0;
+let data=null,pending=null,checked=0,count=0,dialog=null,body=null,tab='sanctions',info=null,playerLookup=null,sanctionFedChange=null,inlineCleanup=null,generation=0;
 function setCount(n){if(count===n)return;count=n;window.dispatchEvent(new Event('zonaok:alerts-count'))}
 async function packet(fed){
  const url='jugadors-blocs/cards-'+fed.toLowerCase()+'.json';
@@ -128,6 +130,8 @@ function css(){
  if(document.getElementById('zok-alerts-css'))return;
  const s=make('style');s.id='zok-alerts-css';s.textContent=`
 body dialog.zok-alerts-dialog{box-sizing:border-box;position:fixed;inset:60px 0 45px;margin:auto;width:min(100%,1024px);max-width:100%;height:auto;max-height:calc(100dvh - 105px);border:1px solid #6b92ad;border-radius:12px;padding:7px;background:#102e48;color:#edf6ff;font:400 14px/1.35 system-ui,sans-serif;overflow:auto;overscroll-behavior:contain}
+body dialog.zok-alerts-dialog.za-inline{inset:var(--za-top) 0 var(--za-bottom);margin:0 auto;width:min(100%,1024px);height:auto;max-height:none;z-index:1000;border:0;border-radius:0}
+body.za-inline-open{overflow:hidden!important}
 body dialog.zok-alerts-dialog:not([open]){display:none!important}.zok-alerts-dialog::backdrop{background:rgba(1,9,18,.84)}
 .zok-alerts-dialog .za-head{display:flex;align-items:center;justify-content:space-between;gap:7px;min-height:50px;border-bottom:1px solid #fbc25277;margin-bottom:7px}.za-head h2{color:#fbc252;font-size:18px;font-weight:800;margin:0;text-transform:uppercase}
 .zok-alerts-dialog button{font:700 14px/1.2 system-ui,sans-serif;padding:7px 10px;min-height:40px;border-radius:9px;border:1px solid #7098b5;background:#214969;color:#edf6ff;cursor:pointer}.zok-alerts-dialog .za-back{width:40px;height:40px;font-size:22px;color:#fbc252;flex:none}
@@ -150,21 +154,23 @@ function header(){
  }dialog.append(tabs);body=make('div',null,'za-content');dialog.append(body);
 }
 function switchTab(v){
- tab=v;generation++;info?.destroy?.();info=null;header();
+ tab=v;generation++;info?.destroy?.();info=null;playerLookup?.destroy?.();playerLookup=null;sanctionFedChange=null;header();
  if(tab==='sanctions')void showSanctions();
  else{
   const gen=generation;body.textContent='Carregant calendaris…';
-  import('./zonaok-alerts-informatives.js?v=20261224-alerts1').then(m=>{if(gen!==generation||!dialog.open)return;body.replaceChildren();info=m.mountInformativeAlerts(body)}).catch(()=>{if(gen===generation)body.textContent='No s’han pogut carregar els calendaris. Torna-ho a provar.'});
+  import('./zonaok-alerts-informatives.js?v=20261224-alerts-compact1').then(m=>{if(gen!==generation||!dialog.open)return;body.replaceChildren();info=m.mountInformativeAlerts(body,{initialFederation:currentFederation()})}).catch(()=>{if(gen===generation)body.textContent='No s’han pogut carregar els calendaris. Torna-ho a provar.'});
  }
 }
 function select(label,values,selected,onchange){
  const wrap=make('label',label),sel=make('select');for(const [v,l] of values){const o=make('option',l);o.value=v;sel.append(o)}sel.value=selected;sel.onchange=onchange;wrap.append(sel);return [wrap,sel];
 }
-function regulation(){
- const d=make('details',null,'za-rules');d.append(make('summary','Normativa i criteris'));
+function regulation(datasets){
+ const d=make('details',null,'za-rules');d.append(make('summary','Normativa i criteris'));d.append(make('p','Alertes orientatives de les actes disponibles. No són resolucions oficials de sanció.'));
+ const coverage=make('div',null,'za-rules-coverage');d.append(coverage);
+ d.setCoverage=fed=>{coverage.replaceChildren();for(const x of datasets.items.filter(x=>fed==='all'||x.fed===fed))coverage.append(make('p',x.fed+' · '+x.complete+'/'+x.final+' actes amb cobertura de targetes · '+(x.asOf?'dades '+fmt(x.asOf.slice(0,10)):'data no verificada'),'za-coverage'));};
  d.append(make('p','HC: 4 blaves del mateix equip, després 3 per cicle. Tres blaves en un mateix partit comporten una suspensió i no sumen al cicle de l’equip. El cicle de 10 en diverses categories és addicional. La vermella directa és cautelar i queda subjecta al CCDE.'));
  d.append(make('p','HE: 5 blaves, després 4. Les tres blaves del mateix partit sumen al cicle; la vermella per acumulació no comporta una altra sanció per si sola. En acabar la lliga regular, el saldo es reinicia, mantenint el cicle.'));
- d.append(make('p','El càlcul es basa en actes importades i només abasta jugadors. No certifica el compliment de la sanció, ni les resolucions disciplinàries o possibles canvis de calendari. Fases finals HC amb format curt identificat: cicle separat de 3 i prescripció en acabar la fase; eliminatòries d’ascens/descens segueixen dins la mateixa competició. HE reinicia el saldo de blaves en passar de lliga regular a eliminatòries però manté el número de cicle. WS i fases amb format no identificat no es calculen.'));
+ d.append(make('p','El càlcul es basa en actes importades i només abasta jugadors. No certifica el compliment de la sanció, ni les resolucions disciplinàries o possibles canvis de calendari. — = sense dada verificada. Fases finals HC amb format curt identificat: cicle separat de 3 i prescripció en acabar la fase; eliminatòries d’ascens/descens segueixen dins la mateixa competició. HE reinicia el saldo de blaves en passar de lliga regular a eliminatòries però manté el número de cicle. WS i fases amb format no identificat no es calculen.'));
  for(const f of ['HC','HE']){const a=make('a',CARD_RULES[f].section);a.href=CARD_RULES[f].source;a.target='_blank';a.rel='noopener noreferrer';const p=make('p');p.append(a);d.append(p)}
  return d;
 }
@@ -190,29 +196,24 @@ function card(a){
  c.append(d);return c;
 }
 async function showSanctions(force=false){
- const gen=++generation;body.replaceChildren(make('p','Carregant actes i targetes…','za-note'));
+ playerLookup?.destroy?.();playerLookup=null;sanctionFedChange=null;const gen=++generation;body.replaceChildren(make('p','Carregant actes i targetes…','za-note'));
  const d=await refresh(force);if(gen!==generation||tab!=='sanctions'||!dialog.open)return;
  body.replaceChildren();const fav=favoriteScope(),controls=make('div',null,'za-filters'),all=d.items.flatMap(x=>x.rows);
- const initial=({cat:'HC',esp:'HE',ws:'WS',all:'all'})[window.ZonaOKFederacions?.mode]||'all';
- const state={fed:initial,scope:fav.has?'favorites':'all',category:'',mode:'active',q:''};let limit=50;
+ const state={fed:currentFederation(),category:'',mode:'active',selected:null};let limit=50;
  const filters=()=>{
-  const results=all.filter(a=>(state.fed==='all'||a.fed===state.fed)&&(!state.category||a.category===state.category)&&(state.scope==='all'||fav.match(a))&&(!state.q||norm(a.name+' '+a.team+' '+a.club+' '+a.competition).includes(norm(state.q))));
-  return results;
+  const results=all.filter(a=>(state.fed==='all'||a.fed===state.fed)&&(!state.category||a.category===state.category)&&(state.selected===null||a.pid===state.selected.pid&&a.fed===state.selected.fed));
+  return results.sort((a,b)=>Number(fav.match(b))-Number(fav.match(a)));
  };
- const [fedWrap,fed]=select('Federació',[['all','Totes'],['HC','HC · FECAPA'],['HE','HE · RFEP'],['WS','WS · pendent de validar']],state.fed,()=>{state.fed=fed.value;state.category='';updateCategories();paint()});
- const [scopeWrap,scope]=select('Seguiment',[['favorites','Favorits'],['all','Tots els equips']],state.scope,()=>{state.scope=scope.value;paint()});
- const [catWrap,cat]=select('Categoria',[['','Totes']],'',()=>{state.category=cat.value;paint()});
- const [modeWrap,mode]=select('Mostra',[['active','Possibles sancions'],['near','A una blava'],['history','Històric'],['all','Tots els avisos']],'active',()=>{state.mode=mode.value;paint()});
- const search=make('input');search.type='search';search.placeholder='Cerca jugador o equip…';search.setAttribute('aria-label','Cerca jugador o equip');search.oninput=()=>{state.q=search.value;paint()};
- const searchWrap=make('div',null,'za-full');searchWrap.append(search);controls.append(fedWrap,scopeWrap,catWrap,modeWrap,searchWrap);
+ const [catWrap,cat]=select('Categoria',[['','Categoria: totes']],'',()=>{state.category=cat.value;paint()});
+ const [modeWrap,mode]=select('Mostra',[['active','Mostra: sancions'],['near','A una blava'],['history','Històric'],['all','Tots els avisos']],'active',()=>{state.mode=mode.value;paint()});
+ cat.setAttribute('aria-label','Categoria');mode.setAttribute('aria-label','Mostra');controls.append(cat,mode);
+ const searchWrap=make('div',null,'za-full');controls.append(searchWrap);
  const status=make('p',null,'za-note'),list=make('div',null,'za-list'),more=button('Més avisos',()=>{limit+=50;render()},'za-more');more.hidden=true;
- body.append(make('p','Alertes orientatives de les actes disponibles. No són resolucions oficials de sanció.','za-note'),regulation(),controls);
- for(const x of d.items)body.append(make('p',x.fed+' · '+x.complete+'/'+x.final+' actes amb cobertura de targetes · '+(x.asOf?'dades '+fmt(x.asOf.slice(0,10)):'data no verificada'),'za-coverage'));
- if(d.failed.length)body.append(make('p','Sense dades actuals de '+d.failed.join(' i ')+'. No es poden descartar sancions.', 'za-note za-error'),button('Torna-ho a provar',()=>showSanctions(true)));
- body.append(status,list,more);
+ const rules=regulation(d),failure=make('div',null,'za-failure');body.append(rules,controls,failure,status,list,more);
+ function updateCoverage(){rules.setCoverage(state.fed);failure.replaceChildren();const failed=d.failed.filter(f=>state.fed==='all'||state.fed===f);if(failed.length)failure.append(make('p','Sense dades actuals de '+failed.join(' i ')+'. No es poden descartar sancions.','za-note za-error'),button('Torna-ho a provar',()=>showSanctions(true)));}
  function updateCategories(){
-  const categories=[...new Set(all.filter(a=>state.fed==='all'||a.fed===state.fed).map(a=>a.category))].sort((a,b)=>a.localeCompare(b,'ca'));
-  cat.replaceChildren();for(const v of ['',...categories]){const o=make('option',v||'Totes');o.value=v;cat.append(o)}cat.value=state.category;
+  const categories=[...new Set(all.filter(a=>state.fed==='all'||a.fed===state.fed).map(a=>a.category))].sort((a,b)=>categoryAge(a)-categoryAge(b)||a.localeCompare(b,'ca'));
+  cat.replaceChildren();if(!categories.includes(state.category))state.category='';for(const v of ['',...categories]){const o=make('option',v||'Categoria: totes');o.value=v;cat.append(o)}cat.value=state.category;
  }
  function render(){
   const rows=filters().filter(a=>state.mode==='all'||state.mode==='near'&&a.kind==='near'||state.mode==='history'&&a.old||state.mode==='active'&&!a.old&&a.kind!=='near');
@@ -222,17 +223,32 @@ async function showSanctions(force=false){
   for(const a of rows.slice(0,limit))list.append(card(a));more.hidden=rows.length<=limit;
  }
  function paint(){limit=50;render()}
- updateCategories();render();
+ sanctionFedChange=()=>{if(gen!==generation)return;state.fed=currentFederation();if(state.selected&&state.fed!=='all'&&state.selected.fed!==state.fed)state.selected=null;playerLookup?.setFederation?.(state.fed);updateCategories();updateCoverage();paint()};
+ updateCategories();updateCoverage();render();
+ import('./zonaok-alerts-player.js?v=20261224-alerts-compact1').then(m=>{if(gen!==generation||!dialog.open||tab!=='sanctions')return;playerLookup=m.mountAlertPlayerLookup(searchWrap,{federation:state.fed,alerts:all,onSelectionChange:selected=>{state.selected=selected;if(selected){state.category='';updateCategories();}paint();}});}).catch(()=>{if(gen===generation)searchWrap.textContent='Selector de jugadors no disponible.'});
 }
 function ensure(){
- if(dialog)return;css();dialog=make('dialog',null,'zok-alerts-dialog');dialog.setAttribute('aria-labelledby','zok-alerts-title');dialog.addEventListener('close',()=>{generation++;info?.destroy?.();info=null;dialog.replaceChildren()});document.body.append(dialog);
+ if(dialog)return;css();dialog=make('dialog',null,'zok-alerts-dialog');dialog.setAttribute('aria-labelledby','zok-alerts-title');dialog.addEventListener('close',()=>{generation++;info?.destroy?.();info=null;playerLookup?.destroy?.();playerLookup=null;sanctionFedChange=null;inlineCleanup?.();inlineCleanup=null;dialog.replaceChildren()});document.body.append(dialog);
+}
+function showInlineFallback(){
+ const mast=document.querySelector('main.app>.mast'),nav=document.querySelector('.zok-bottom-nav,.zok-jp-bottom');
+ if(!mast||!nav){dialog.showModal();return;}
+ const release=[];for(const node of mast.parentElement.children){if(node!==mast&&node!==nav&&!node.contains(nav)&&!node.inert){node.inert=true;release.push(node);}}
+ const measure=()=>{dialog.style.setProperty('--za-top',Math.ceil(mast.getBoundingClientRect().bottom)+'px');dialog.style.setProperty('--za-bottom',Math.max(0,Math.ceil(window.innerHeight-nav.getBoundingClientRect().top))+'px')};
+ const closeNav=e=>{if(e.target.closest('.zok-fed-switch'))return;if(dialog.open)dialog.close()};
+ dialog.classList.add('za-inline');document.body.classList.add('za-inline-open');measure();
+ const observer=typeof ResizeObserver==='function'?new ResizeObserver(measure):null;observer?.observe(mast);observer?.observe(nav);
+ window.addEventListener('resize',measure);mast.addEventListener('click',closeNav,true);nav.addEventListener('click',closeNav,true);
+ inlineCleanup=()=>{observer?.disconnect();window.removeEventListener('resize',measure);mast.removeEventListener('click',closeNav,true);nav.removeEventListener('click',closeNav,true);for(const n of release)n.inert=false;dialog.classList.remove('za-inline');document.body.classList.remove('za-inline-open')};
+ dialog.show();
 }
 function open(){
- ensure();tab='sanctions';header();if(!dialog.open&&!window.ZonaOKAppDialogs?.open(dialog))dialog.showModal();void showSanctions();
+ ensure();tab='sanctions';header();if(!dialog.open&&!window.ZonaOKAppDialogs?.open(dialog))showInlineFallback();void showSanctions();
 }
 // Lazy module: no heavy player master, no background push or server writes.
 if(typeof window!=='undefined'){
  window.ZonaOKAlerts={open,refresh,count:()=>count};
  window.addEventListener('zonaok:jugadors-preferences',updateCount);
+ window.addEventListener('zonaok:federacio-canvi',()=>{if(!dialog?.open)return;if(tab==='sanctions')sanctionFedChange?.();else info?.setFederation?.(currentFederation())});
  window.addEventListener('storage',e=>{if(!e.key||e.key==='ZONAOK_FAVORITS_V1'||e.key==='zonaok.jugadors.preferences.v1')updateCount()});
 }

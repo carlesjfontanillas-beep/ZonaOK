@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import projector from '../scripts/zonaok_alerts_lookup.cjs';
+import {makeInformativeIndex,queryInformativeIndex,weekendFor} from '../zonaok-alerts-informatives.js';
+const {createLookup}=projector;
+const f={teams:['HC:ALEVI:1','HC:ALEVI:2'],home:'Test A',away:'Test B',competition:'ALEVÍ OR 3',category:'ALEVI'};
+const l=createLookup('HC','2026/2027','FECAPA','2026-12-24');
+l.member('1','Nom igual',f,0);l.appearance('2','Nom igual',f,1,null,0,1);l.appearance('2','Nom igual',f,1,1,4,0);l.appearance('2','Nom igual',f,0,0,0,0);
+const p=l.finish();assert.equal(p.players.length,2);
+assert.equal(p.players[0][2][0][7],0);assert.deepEqual(p.players[1][2][0].slice(1),[1,4,1,1,2,2,2]);assert.equal(p.players[1][2].length,2);
+const mk=(home,away,iso)=>({home,away,iso,competition:'ALEVÍ OR 3',leagueId:'4789'});
+const HC={schema:'zonaok-partits-total-v1',season:'2026/2027',updatedAt:'2026-12-24',matches:[mk('Test A','Test B','2026-12-19'),mk('Test A','Test B','2027-01-09'),mk('Test C','Test D','2026-12-19'),mk('Test C','Test D','2027-01-09'),mk('Test C','Test D','2026-12-21')]};
+assert.deepEqual(weekendFor('2026-12-24'),{start:'2026-12-21',end:'2026-12-27'});
+const r=queryInformativeIndex(makeInformativeIndex({HC}),{date:'2026-12-24',federation:'HC',category:'Aleví'});
+assert.deepEqual(r.available.map(x=>x.name).sort(),['Test A','Test B']);assert.equal(r.busy,2);
+assert.ok(r.available.every(x=>x.league==='4789'));
+console.log('PASS lookup exact player IDs, unknown vs zero cards, multiple teams, Monday–Sunday availability and team route IDs');
