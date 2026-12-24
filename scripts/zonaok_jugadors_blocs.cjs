@@ -83,7 +83,10 @@ for(const fed of ['hc','he']){
  const module=require('./zonaok_alerts_cards.cjs'),lookup={};
  try{
   let builder;
-  if(fed==='hc')builder=sink=>module.build(master,catalog,sink);
+  if(fed==='hc'){
+   let verifiedMaintenance=null;try{verifiedMaintenance=JSON.parse(source('imports/jugadors-maintenance-state.json'));}catch(e){console.warn('Actes HC: verificació de presència no disponible',e.message);}
+   builder=sink=>module.build(master,catalog,sink,verifiedMaintenance);
+  }
   else{
    const a=JSON.parse(source('esp/actes.json')),g=JSON.parse(source('esp/agenda.json')),r=JSON.parse(source('esp/resultats.json'));
    try{lookup.roster=JSON.parse(source('esp/jugadors-parcial.json'));}catch{}

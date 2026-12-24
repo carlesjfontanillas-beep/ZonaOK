@@ -78,6 +78,17 @@ export function computeAlerts(packet,fed,day=today()){
  }
  return alerts.sort((a,b)=>Number(a.old)-Number(b.old)||Number(a.kind==='near')-Number(b.kind==='near')||dateKey(b.match).localeCompare(dateKey(a.match))||a.name.localeCompare(b.name,'ca'));
 }
+// Check the exact next match and side, using the verified full-roster
+// projection. The absence of a disciplinary card alone is NOT evidence.
+export function nextActaPresence(a,day=today()){
+ const n=a.next;if(a.kind==='near'||a.expired)return null;
+ if(!n||!n.final||n.date>day||n.state==='administrative')return {state:'pending',label:n?.state==='administrative'?'Resultat administratiu · acta no verificable':n&&n.date<day?'Acta o resultat pendent':'Partit pendent'};
+ const roster=n.presence,identity=teamKey(a.match,a.side),sides=[0,1].filter(i=>teamKey(n,i)===identity);
+ if(n.state!=='available'||!n.id||sides.length!==1||!Array.isArray(roster)||roster.length!==2||!roster.every(x=>Array.isArray(x)&&x.every(pid=>typeof pid==='string'&&/^(?:HE:)?[1-9]\d*$/.test(pid))))return {state:'pending',label:'Acta pendent de verificar'};
+ const side=sides[0],pid=String(a.pid);
+ if(roster[1-side].includes(pid))return {state:'pending',label:'Equip a l’acta pendent de verificar'};
+ return roster[side].includes(pid)?{state:'present',label:'Consta a l’acta'}:{state:'absent',label:'No consta a l’acta'};
+}
 function readLocal(k,fallback){try{return JSON.parse(localStorage.getItem(k)||'null')??fallback}catch{return fallback}}
 function favoriteScope(){
  const p=readLocal('ZONAOK_FAVORITS_V1',{}),j=readLocal('zonaok.jugadors.preferences.v1',{});
@@ -159,7 +170,15 @@ html body .zok-alerts-dialog .za-filters .za-full input[type=search]{display:blo
 .za-rules summary,.za-card summary{list-style:none}.za-rules summary::-webkit-details-marker,.za-card summary::-webkit-details-marker{display:none}.za-rules summary::before,.za-card summary::before{content:'›';display:inline-block;margin-inline-end:7px;color:#fbc252}.za-rules[open] summary::before,.za-card details[open] summary::before{transform:rotate(90deg)}
 .za-note,.za-coverage{margin:7px 0;font-size:14px;color:#c5dbe8;line-height:1.35}.za-rules{margin:7px 0;border:1px solid #60829d;border-radius:9px;padding:7px}.za-rules summary{cursor:pointer;color:#fbc252;font-weight:700;font-size:14px}.za-rules p{margin:7px 0}.za-rules a,.za-card a{color:#fbc252;font-weight:700;text-decoration:none}
 .za-list{display:grid;gap:7px}.za-card{background:#173d59;border:1px solid #527b9b;border-left:4px solid #e6ad58;border-radius:9px;padding:10px;min-width:0;overflow-wrap:anywhere}.za-card[data-kind=near]{border-left-color:#439cf2}.za-card[data-kind=red],.za-card[data-kind=triple],.za-card[data-kind=red_review]{border-left-color:#f27979}.za-card[data-old=true]{background:#122c41;opacity:.85}
-.za-card header{display:flex;align-items:flex-start;justify-content:space-between;gap:7px}.za-card strong{font-size:16px;color:#edf6ff}.za-card .za-pill{display:inline-flex;align-items:center;gap:4px;font-size:14px;font-weight:700;white-space:nowrap;color:#fbc252}.za-card .za-icon{display:inline-block;width:15px;height:20px;border-radius:3px;background:#438cf5;box-shadow:0 0 0 1px #ffffff42;flex:none}.za-card[data-kind=red] .za-icon,.za-card[data-kind=triple] .za-icon,.za-card[data-kind=red_review] .za-icon{background:#f26464}.za-card p{margin:5px 0;font-size:14px}.za-title{font-size:15px;font-weight:800;color:#fbc252}.za-card details{margin-top:7px}.za-card summary{color:#b6d2e5;font-size:14px;cursor:pointer}.za-more{margin-top:7px;width:100%}.za-error{color:#ffc7a6}.za-next{color:#ebf3fa;font-weight:700}.za-match{font-weight:600}.za-category{color:#c5dbe8}
+.za-card header{display:flex;align-items:flex-start;justify-content:space-between;gap:7px}.za-card strong{font-size:16px;color:#edf6ff}.za-card .za-pill{display:inline-flex;align-items:center;gap:4px;font-size:14px;font-weight:700;white-space:nowrap;color:#fbc252}.za-card .za-icon{display:inline-block;width:15px;height:20px;border-radius:3px;background:#438cf5;box-shadow:0 0 0 1px #ffffff42;flex:none}.za-card[data-kind=red] .za-icon,.za-card[data-kind=triple] .za-icon,.za-card[data-kind=red_review] .za-icon{background:#f26464}.za-card p{margin:5px 0;font-size:14px}.za-title{font-size:15px;font-weight:800;color:#fbc252}.za-card details{margin-top:7px}.za-card summary{color:#b6d2e5;font-size:14px;cursor:pointer}.za-more{margin-top:7px;width:100%}.za-error{color:#ffc7a6}.za-next{color:#ebf3fa;font-weight:700}
+.za-presence{display:flex;align-items:center;gap:7px;min-width:0;margin:7px 0;color:#dcebf7;font-size:14px;font-weight:700}
+.za-presence-icon{box-sizing:border-box;display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border-radius:8px;color:#fbc252;background:#3c3928;border:1px solid currentColor}
+.za-presence[data-state=absent] .za-presence-icon{color:#77da9c;background:#173e35}
+.za-presence[data-state=present] .za-presence-icon{color:#ff8585;background:#46252e}
+.za-presence-icon svg{width:28px;height:28px;display:block;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.za-card[data-old=true] .za-presence{opacity:1}
+.za-presence-link{margin-inline-start:auto;white-space:nowrap;color:#fbc252}
+.za-match{font-weight:600}.za-category{color:#c5dbe8}
 `;document.head.append(s);
 }
 function renderFilterVisibility(){
@@ -187,7 +206,7 @@ function select(label,values,selected,onchange){
  const wrap=make('label',label),sel=make('select');for(const [v,l] of values){const o=make('option',l);o.value=v;sel.append(o)}sel.value=selected;sel.onchange=onchange;wrap.append(sel);return [wrap,sel];
 }
 function regulation(datasets){
- const d=make('details',null,'za-rules');d.append(make('summary','Normativa i criteris'));d.append(make('p','Alertes orientatives de les actes disponibles. No són resolucions oficials de sanció.'));
+ const d=make('details',null,'za-rules');d.append(make('summary','Normativa i criteris'));d.append(make('p','Alertes orientatives de les actes disponibles. No són resolucions oficials de sanció. Verd: no consta a l’acta verificada del partit següent; vermell: hi consta (no implica que hagi jugat ni que hi hagi una infracció); groc: partit o acta pendent de verificar.'));
  const coverage=make('div',null,'za-rules-coverage');d.append(coverage);
  d.setCoverage=fed=>{coverage.replaceChildren();for(const x of datasets.items.filter(x=>fed==='all'||x.fed===fed))coverage.append(make('p',x.fed+' · '+x.complete+'/'+x.final+' actes amb cobertura de targetes · '+(x.asOf?'dades '+fmt(x.asOf.slice(0,10)):'data no verificada'),'za-coverage'));};
  d.append(make('p','HC: 4 blaves del mateix equip, després 3 per cicle. Tres blaves en un mateix partit comporten una suspensió i no sumen al cicle de l’equip. El cicle de 10 en diverses categories és addicional. La vermella directa és cautelar i queda subjecta al CCDE.'));
@@ -200,6 +219,15 @@ function actLink(m,fed){
  if(!/^\d+$/.test(m.league)||!/^\d+$/.test(m.match))return '';
  return fed==='HC'?'https://www.hoqueipatins.fecapa.cat/?liga='+m.league+'&partido='+m.match:'https://www.hockeypatines.fep.es/?liga='+m.league+'&partido='+m.match;
 }
+function presenceRow(a){
+ const check=nextActaPresence(a);if(!check)return null;
+ const row=make('div',null,'za-presence');row.dataset.state=check.state;const icon=make('span',null,'za-presence-icon');icon.setAttribute('aria-hidden','true');
+ const paths={absent:'<path d="m5 12 4 4L19 6"/>',present:'<path d="M6 6l12 12M18 6 6 18"/>',pending:'<path d="M12 3 22 21H2L12 3Z"/><path d="M12 9v5m0 3v.1"/>'};
+ icon.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+paths[check.state]+'</svg>';
+ row.append(icon,make('span',check.label));
+ const href=a.next?.final?actLink(a.next,a.fed):'';if(href){const l=make('a','Acta','za-presence-link');l.href=href;l.title='Acta del partit següent';l.setAttribute('aria-label','Acta del partit següent');l.target='_blank';l.rel='noopener noreferrer';row.append(l)}
+ return row;
+}
 function card(a){
  const c=make('article',null,'za-card');c.dataset.kind=a.kind;c.dataset.old=String(a.old);const h=make('header'),left=make('strong',a.name),right=make('span',null,'za-pill');right.append(make('span',null,'za-icon'),document.createTextNode(a.kind==='near'?String(a.count):a.kind.startsWith('red')?'×':String(a.count)));h.append(left,right);
  const reason=a.kind==='near'?'A 1 blava de sanció':a.kind==='cycle'||a.kind==='general'||a.kind==='triple'?'Possible sanció · '+a.count+' blaves':a.kind==='red_review'?'Vermella · pendent de confirmar':'Possible sanció · vermella';
@@ -208,8 +236,7 @@ function card(a){
  else{
   const n=a.next;
   if(a.expired)c.append(make('p','Fase final tancada · no es trasllada a la lliga'));
-  else if(a.old)c.append(make('p','Partit ja disputat · compliment no verificat'));
-  else if(n&&n.date<today())c.append(make('p','Data passada · resultat no confirmat'));
+  else{const check=presenceRow(a);if(check)c.append(check);}
   if(n&&!a.expired)c.append(make('p',fmt(n.date)+(n.time?' · '+n.time:''),'za-next'),make('p',n.home+' – '+n.away,'za-match'),make('p',n.competition+' · '+a.fed,'za-category'));
   else c.append(make('p',a.expired?a.team:'Partit pendent de concretar · '+a.team),make('p',a.competition+' · '+a.fed,'za-category'));
   if(a.kind==='general')c.append(make('p','Revisa tota la jornada i categories.'));

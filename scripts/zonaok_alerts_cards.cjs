@@ -28,7 +28,18 @@ function rawCount(s,k){
  const v=String(s[k]??'').trim();if(v==='')return 0;
  return /^\d$/.test(v)&&Number(v)<=3?Number(v):null;
 }
-function build(master,catalog,lookupSink){
+// The master is a season candidate, not an assurance of a complete acta.
+// A FCP roster may be used for absence ONLY when the maintenance importer
+// verified all summary/official rows for this exact fixture revision.
+function verifiedRosterRevision(f,entry){
+ if(entry?.status!=='verified'||entry.partial===true||entry.incompleteReason||!entry.checkedAt||f.actaState!=='available')return false;
+ try{const x=JSON.parse(entry.fingerprint);return Array.isArray(x)&&x.length===5&&x[0]===f.homeScore&&x[1]===f.awayScore&&norm(x[2])===norm(f.status)&&x[3]===f.actaState&&x[4]===f.actaUrl;}catch{return false;}
+}
+function projectPresence(rec,roster,names){
+ if(!roster)return;
+ rec.presence=[0,1].map(side=>roster.filter(x=>x[1]===side&&Object.hasOwn(names,x[0])).map(x=>x[0]).sort());
+}
+function build(master,catalog,lookupSink,maintenance){
  if(master.schema!=='zonaok-jugadors-v1'||master.source!=='FECAPA'||!master.players||!master.matchAppearances)throw Error('Invalid public player master');
  const season=String(catalog.season||'');if(!/^20\d\d\/20\d\d$/.test(season))throw Error('Unknown season');
  const lookup=lookupSink&&createLookup('HC',season,'FECAPA',master.updatedAt||'');
@@ -48,15 +59,17 @@ function build(master,catalog,lookupSink){
   const phase=short?'short':'regular',phaseKey=short?n.replace(/^FASES? FINALS? |^FASE DE GRUPS /,''):'regular';
   const rec={teams:short?[f.home,f.away].map(name=>'HC:short:'+phaseKey+':'+norm(name)):teams,phase,phaseKey,id:id(l)&&id(m)?key(l,m):'',league:String(l),match:String(m),date:f.iso,time:/^\d\d:\d\d$/.test(f.time||'')?f.time:'',category:c,competition:f.competition,home:f.home,away:f.away,clubs,final:finalState(f),state:f.actaState||'',cards:[],covered:false};
   if(rec.id){
-   if(rows.has(rec.id)){ambiguous.add(rec.id);continue;}rows.set(rec.id,{rec,f,sideRows:[0,0],sideIncomplete:[false,false],seen:new Map(),lookupSeen:new Map()});
+   if(rows.has(rec.id)){ambiguous.add(rec.id);continue;}rows.set(rec.id,{rec,f,sideRows:[0,0],sideIncomplete:[false,false],seen:new Map(),lookupSeen:new Map(),rosterBad:false});
   }else if(!rec.final)futureNoId.push(rec);
  }
  const names={};
  for(const a of Object.values(master.matchAppearances)){
-  if(a.seasonId!==master.seasonId||!id(a.playerId)||!['home','away'].includes(a.side)||!['listed','played'].includes(a.participation)||!['FECAPA:acta_oficial','FECAPA:acta_resum'].includes(a.source))continue;
+  if(a.seasonId!==master.seasonId)continue;
   const k=key(a.leagueId,a.matchId),entry=rows.get(k);if(!entry||ambiguous.has(k))continue;
+  if(!id(a.playerId)||!['home','away'].includes(a.side)||!['listed','played'].includes(a.participation)||!['FECAPA:acta_oficial','FECAPA:acta_resum'].includes(a.source)){entry.rosterBad=true;continue;}
   const {rec,f}=entry,side=a.side==='home'?0:1;
-  if(!rec.final||f.actaState!=='available'||!officialUrl(a.actaUrl,a.leagueId,a.matchId)||!officialUrl(f.actaUrl,a.leagueId,a.matchId)||norm(a.teamName)!==norm(side?f.away:f.home))continue;
+  if(!rec.final||f.actaState!=='available'||!officialUrl(a.actaUrl,a.leagueId,a.matchId)||!officialUrl(f.actaUrl,a.leagueId,a.matchId)||norm(a.teamName)!==norm(side?f.away:f.home)){entry.rosterBad=true;continue;}
+  if(!Object.keys(a.fecapaFields?.summary||{}).length||!Object.keys(a.fecapaFields?.official||{}).length)entry.rosterBad=true;
   const p=master.players[a.playerId],s=a.fecapaFields?.summary||{};
   if(!p||!p.name||p.playerId!==a.playerId){entry.sideIncomplete[side]=true;continue;}
   const b=rawCount(s,'TB'),r=rawCount(s,'TR'),y=rawCount(s,'TA');
@@ -78,6 +91,7 @@ function build(master,catalog,lookupSink){
   if(ambiguous.has(k))continue;
   e.rec.covered=e.rec.final&&e.sideRows.every(n=>n>0)&&!e.sideIncomplete.some(Boolean);
   e.rec.cards=[...e.seen.values()].filter(a=>a&&(a[2]||a[3]));
+  if(e.rec.covered&&!e.rosterBad&&verifiedRosterRevision(e.f,maintenance?.matches?.[k]))projectPresence(e.rec,[...e.seen.values()].filter(Boolean),names);
   if(lookup)for(const v of e.lookupSeen.values())if(v)lookup.appearance(v[0],master.players[v[0]].name,e.rec,v[1],v[2],v[3],v[4]);
   matches.push(e.rec);
  }
@@ -125,18 +139,19 @@ function buildHE(acts,agenda,results,season,lookupSink){
   const rec={phase:playoff||old?.rec.phase==='playoff'?'playoff':'regular',phaseKey:playoff||old?.rec.phase==='playoff'?'playoff':'regular',id:id(f.matchId)?k:'',league:String(f.leagueId),match:id(f.matchId)?String(f.matchId):'',date:f.iso,time:/^\d\d:\d\d$/.test(f.time||'')?f.time:'',category:f.competition,competition:f.competition,home:f.home,away:f.away,clubs:[f.home,f.away],teams:[f.homeTeamId,f.awayTeamId].map((v,i)=>id(v)?'HE:'+f.leagueId+':'+v:'HE:'+f.leagueId+':'+norm(i?f.away:f.home)),final,covered:false,cards:[],state:''};
   rows.set(k,{f,rec});
  }
- const visited=new Set();
+ const visited=new Set(),verifiedRosters=new Map();
+ const actCounts=new Map();for(const a of acts.rows){const k=key(a.leagueId,a.matchId);actCounts.set(k,(actCounts.get(k)||0)+1);}
  for(const a of acts.rows){
   const k=key(a.leagueId,a.matchId),x=rows.get(k);
   if(!x||!x.rec.final||conflicts.has(k)||a.officialValidated!==true||a.official?.validated!==true||!Array.isArray(a.official.rows)||!Array.isArray(a.summary?.rows)||visited.has(k))continue;
   visited.add(k);const {rec,f}=x,official=a.official;
   if(official.teams?.home?.score!==f.homeScore||official.teams?.away?.score!==f.awayScore)continue;
-  const sides=[0,0],seen=new Set(),lookupSeen=new Map();let valid=true;
+  const sides=[0,0],seen=new Set(),lookupSeen=new Map(),roster=[];let valid=true;
   const summary=new Map(a.summary.rows.map(row=>[String(row.playerId)+'|'+row.side,row]));
   for(const p of official.rows){
    const pid=String(p.playerId||''),side=p.side==='home'?0:p.side==='away'?1:-1,m=summary.get(pid+'|'+p.side);
    if(!id(pid)||!p.name||side<0||!p.stats||!m?.stats||norm(p.teamName)!==norm(side?f.away:f.home)||seen.has(pid)){if(seen.has(pid))lookupSeen.set(pid,null);valid=false;continue;}
-   seen.add(pid);sides[side]++;
+   seen.add(pid);sides[side]++;roster.push(['HE:'+pid,side]);
    const b=p.stats.blueCards??0,r=p.stats.redCards??0,y=p.stats.yellowCards??0;
    if(lookup)lookupSeen.set(pid,[p.name,side,...[['yellowCards',y],['blueCards',b],['redCards',r]].map(([k,v])=>number(v)&&v<=3&&v===(m.stats[k]??0)?v:null)]);
    if(![b,r,y].every(v=>number(v)&&v<=3)||b!==(m.stats.blueCards??0)||r!==(m.stats.redCards??0)){valid=false;continue;}
@@ -144,7 +159,9 @@ function buildHE(acts,agenda,results,season,lookupSink){
   }
   if(lookup)for(const [pid,p] of lookupSeen)if(p)lookup.appearance('HE:'+pid,p[0],rec,...p.slice(1));
   rec.covered=valid&&sides.every(t=>t>0);rec.state='available';
+  if(actCounts.get(k)===1&&rec.covered&&summary.size===a.summary.rows.length&&summary.size===official.rows.length&&a.summaryRowCount===summary.size)verifiedRosters.set(k,roster);
  }
+ for(const [k,x] of rows)if(!conflicts.has(k))projectPresence(x.rec,verifiedRosters.get(k),names);
  const matches=[...rows].filter(([k])=>!conflicts.has(k)).map(([,x])=>x.rec).sort((a,b)=>(a.date+' '+a.time).localeCompare(b.date+' '+b.time));
  if(lookup){
   const byLeagueTeam=new Map();for(const f of matches)for(const side of [0,1]){const k=key(f.league,norm(side?f.away:f.home));if(!byLeagueTeam.has(k))byLeagueTeam.set(k,[f,side]);}
