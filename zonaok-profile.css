@@ -194,3 +194,26 @@ html body main.app>.mast .zok-profile-dashboard .zok-profile-tile>.zok-circular-
 .zok-profile-dashboard.zok-profile-condensed{--zok-profile-tile-height:64px;--zok-profile-icon:30px}
 .zok-profile-dashboard.zok-profile-dense{--zok-profile-tile-height:58px;--zok-profile-icon:27px}
 @media(min-width:700px){.zok-profile-dashboard{--zok-profile-tile-height:76px!important;--zok-profile-icon:38px!important}}
+
+/* User-defined row order. Six consultation shortcuts fit in one row;
+   personal favorites wrap when there are more than six. */
+.zok-profile-dashboard .zok-profile-group-title{
+ position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;
+ overflow:hidden!important;clip-path:inset(50%);white-space:nowrap!important;border:0!important;
+}
+.zok-profile-dashboard .zok-profile-group{margin:0 0 7px!important;padding:0 0 7px!important}
+.zok-profile-dashboard .zok-profile-group:last-child{padding-bottom:0!important;margin-bottom:0!important;border:0!important}
+.zok-profile-dashboard .zok-profile-group:is(.zok-profile-consults,.zok-profile-favorites-row) .zok-profile-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+.zok-profile-dashboard .zok-profile-favorites-row:not(:has(.zok-profile-tile)){display:none!important}
+html body main.app>.mast .zok-profile-dashboard .zok-profile-tile.zok-profile-favorites-main{
+ background:#fbc252!important;color:#10273b!important;border-color:#ffc75a!important;
+}
+html body main.app>.mast .zok-profile-dashboard .zok-profile-tile.zok-profile-favorites-main :is(.zok-profile-glyph,.zok-profile-label){
+ color:#10273b!important;
+}
+html body main.app>.mast .zok-profile-dashboard .zok-profile-tile.zok-profile-favorites-main>.zok-circular-count{
+ background:#10273b!important;color:#ffc75a!important;box-shadow:0 0 0 2px #ffc75a!important;
+}
+html body main.app>.mast .zok-profile-dashboard .zok-profile-tile[data-zok-pending]{
+ opacity:.52!important;cursor:default!important;pointer-events:none!important;
+}

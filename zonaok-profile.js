@@ -7,6 +7,8 @@
  const make=(tag,cls,label)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(label!=null)el.textContent=label;return el};
  const svg=(path,viewBox='0 0 24 24')=>{const el=document.createElementNS('http://www.w3.org/2000/svg','svg');el.setAttribute('viewBox',viewBox);el.setAttribute('fill','none');el.setAttribute('stroke','currentColor');el.setAttribute('stroke-width','1.8');el.setAttribute('stroke-linecap','round');el.setAttribute('stroke-linejoin','round');el.setAttribute('aria-hidden','true');el.setAttribute('focusable','false');el.innerHTML=path;return el};
  const icons={
+  inici:()=>svg('<path d="m3 10 9-7 9 7M5 10v11h14V10M10 21v-7h4v7"/>'),
+  lligues:()=>svg('<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 8h16M8 12h8M8 16h8"/>'),
   equips:()=>svg('<path d="M7 7H41V24Q39 37 24 44Q9 37 7 24Z"/><path d="M15 14L29 32H35L37 28H31L19 12M33 14L19 32H13L11 28H17L29 12" stroke="#b6d2e5"/><circle cx="24" cy="36" r="2" fill="#fbc252" stroke="none"/>','0 0 48 48'),
   classificacions:()=>svg('<g fill="#fbc252" stroke="none" font-size="12" font-weight="bold" font-family="system-ui,sans-serif"><text x="8" y="13">1</text><text x="8" y="27">2</text><text x="8" y="41">3</text></g><path d="M20 9h20M20 23h20M20 37h20" stroke="#b6d2e5" stroke-width="4"/>','0 0 48 48'),
   partits:()=>svg('<rect x="8" y="6" width="48" height="52" rx="6" stroke="#fbc252" stroke-width="3"/><path d="M15 19l4 4 7-8M33 19h15" stroke="#9ab6cf" stroke-width="3"/><circle cx="20" cy="33" r="5" fill="#52cf85" stroke="none"/><path d="M33 33h15" stroke="#52cf85" stroke-width="3"/><circle cx="20" cy="47" r="5" stroke="#fbc252" stroke-width="2"/><path d="M20 43v4l3 2M33 47h15" stroke="#fbc252" stroke-width="2.5"/>','0 0 64 64'),
@@ -22,6 +24,7 @@
  // Resolve and activate the actual existing controls; no second editor or
  // parallel navigation implementation. From another page, enter Home first.
  const select={
+  inici:'.zok-home-top',
   equips:'.zok-nav-fixed .zok-eq-nav',
   classificacions:'.zok-nav-fixed [data-tab="classificacions"]',
   partits:'.zok-nav-fixed #zok-nav-resultats-7dies,.zok-nav-fixed [data-tab="resultats"]',
@@ -43,7 +46,7 @@
   const launch=()=>{let remaining=30;const attempt=()=>{const source=target(pending);if(source&&!source.disabled){const u=new URL(location.href);u.searchParams.delete('zokProfileShortcut');history.replaceState(history.state,'',u.href);activate(pending)}else if(--remaining>0)setTimeout(attempt,100)};setTimeout(attempt,0)};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',launch,{once:true});else launch();
  }
- let built=false,active=false,restored=[],observer=null,navObserver=null,navFrame=0,favoritesGrid,consultGrid,preferredLink,heading;
+ let built=false,active=false,restored=[],observer=null,navObserver=null,navFrame=0,favoritesGrid,consultGrid,heading;
  panel.classList.add('zok-profile-dashboard');panel.setAttribute('role','region');panel.id=panel.id||'zok-profile-dashboard';panel.setAttribute('aria-labelledby','zok-profile-title');
  summary.setAttribute('aria-controls',panel.id);
  const labels=['Favorits','Notificacions','Circulars','Què és ZonaOK?','Guia ràpida','Preferències de planificació','Actualitzar'];
@@ -74,7 +77,7 @@
   b.onclick=onClick;return b;
  }
  function shortcut(key,label){
-  const source=target(key),b=tile(label,cloneIcon(source,icons[key]),()=>{if(!activate(key))location.href=route(key)},source);
+  const source=target(key),b=tile(label,cloneIcon(source,icons[key]),()=>{if(!activate(key))location.href=key==='inici'?new URL('index.html',location.href).href:route(key)},source);
   b.dataset.zokShortcut=key;return b;
  }
  function group(title,cls=''){
@@ -84,9 +87,10 @@
  function favoriteSources(){const nav=document.querySelector('.zok-bottom-nav,.zok-jp-bottom');return nav?[...nav.querySelectorAll('.zok-nav-scroll .navbtn')]:[]}
  function rebuildNav(){
   if(!built)return;
-  consultGrid.replaceChildren(...[['equips','Equips'],['classificacions','Classificacions'],['partits','Partits'],['jugadors','Jugadors']].map(([key,label])=>shortcut(key,label)));
+  const leagues=tile('Lligues',icons.lligues(),()=>{});
+  leagues.disabled=true;leagues.title='Lligues · Properament';leagues.setAttribute('aria-label','Lligues, properament');leagues.dataset.zokPending='1';
+  consultGrid.replaceChildren(shortcut('equips','Equips'),shortcut('classificacions','Classificacions'),leagues,shortcut('partits','Partits'),shortcut('jugadors','Jugadors'),shortcut('torneigs','Torneig'));
   favoritesGrid.replaceChildren();
-  if(preferredLink)favoritesGrid.append(preferredLink);
   for(const source of favoriteSources()){
    const label=source.querySelector('strong')?.textContent?.trim()||source.title||source.getAttribute('aria-label');
    if(!label)continue;
@@ -113,28 +117,31 @@
   const content=make('div','zok-profile-content');
   heading=make('h1','zok-profile-heading','El meu perfil');heading.id='zok-profile-title';heading.tabIndex=-1;
   content.append(heading);
-  const consult=group('Consultes');consultGrid=consult.grid;content.append(consult.section);
-  const fav=group('Els meus favorits');favoritesGrid=fav.grid;preferredLink=original(favorite,labels[0]);content.append(fav.section);
-  const agenda=group('Agenda i planificació');
-  agenda.grid.append(shortcut('amistos','Amistós'),shortcut('entrenament','Entrenament'),shortcut('torneigs','Torneigs'),shortcut('itinerari','Itinerari'),shortcut('invitacio','Invitació'),pref?original(pref,labels[5]):shortcut('preferencies',labels[5]));
-  for(const [key,caption] of [['amistos','Partit amistós'],['invitacio','Importa una invitació']]){
-   const b=agenda.grid.querySelector('[data-zok-shortcut="'+key+'"]');if(b){b.title=caption;b.setAttribute('aria-label',caption)}
-  }
-  const prefTile=agenda.grid.querySelector('#zok-planning-prefs,[data-zok-shortcut="preferencies"]');
-  if(prefTile){prefTile.title=labels[5];prefTile.setAttribute('aria-label',labels[5]);prefTile.querySelector('.zok-profile-label').textContent='Preferències';}
+  const main=group('Accessos principals','zok-profile-primary');
+  const favLink=original(favorite,labels[0]);
+  if(favLink)favLink.classList.add('zok-profile-favorites-main');
+  const prefTile=pref?original(pref,labels[5]):shortcut('preferencies',labels[5]);
+  prefTile.title=labels[5];prefTile.setAttribute('aria-label',labels[5]);prefTile.querySelector('.zok-profile-label').textContent='Preferències';
+  for(const b of [shortcut('inici','Inici'),favLink,original(notifications,labels[1]),prefTile,shortcut('itinerari','Itinerari')])if(b)main.grid.append(b);
+  content.append(main.section);
+  const consult=group('Consultes','zok-profile-consults');consultGrid=consult.grid;content.append(consult.section);
+  const fav=group('Clubs i equips favorits','zok-profile-favorites-row');favoritesGrid=fav.grid;content.append(fav.section);
+  const agenda=group('Circulars i agenda','zok-profile-agenda');
+  const friendly=shortcut('amistos','Partit amistós');
+  for(const b of [original(circ,labels[2]),friendly,shortcut('entrenament','Entrenament')])if(b)agenda.grid.append(b);
   content.append(agenda.section);
-  const info=group('Informació i ajuda');
-  for(const b of [original(notifications,labels[1]),original(circ,labels[2]),original(about,labels[3]),original(guide,labels[4]),shortcut('ajuda','Ajuda')])if(b)info.grid.append(b);
+  const info=group('Informació i ajuda','zok-profile-info');
+  for(const b of [original(about,labels[3]),original(guide,labels[4]),shortcut('ajuda','Ajuda')])if(b)info.grid.append(b);
   content.append(info.section);
   // Do not lose future menu actions. Preserve their current visibility rules.
   const used=new Set([favorite,notifications,circ,about,guide,pref,refresh]);
-  const extra=all.filter(b=>!used.has(b));
+  const extra=all.filter(b=>!used.has(b)&&!/invitaci[oó]/i.test(b.textContent+' '+b.title+' '+b.getAttribute('aria-label')));
   if(extra.length){const other=group('Altres');for(const b of extra)other.grid.append(original(b,b.title||b.textContent.trim()));content.append(other.section)}
   if(refresh){const admin=group('Administració','zok-profile-admin');admin.grid.append(original(refresh,labels[6]));content.append(admin.section)}
   panel.replaceChildren(content);built=true;rebuildNav();
  }
  function fitLabels(){
-  const short={'Classificacions':'Classif.','Notificacions':'Notific.','Entrenament':'Entren.','Preferències':'Prefer.','Què és ZonaOK?':'Què és Z.','Guia ràpida':'Guia ràp.','Sant celoni':'Sant cel.'};
+  const short={'Classificacions':'Classif.','Partit amistós':'Amistós','Notificacions':'Notific.','Entrenament':'Entren.','Preferències':'Prefer.','Què és ZonaOK?':'Què és Z.','Guia ràpida':'Guia ràp.','Sant celoni':'Sant cel.'};
   for(const label of panel.querySelectorAll('.zok-profile-tile>.zok-profile-label')){
    if(!label.getClientRects().length)continue;
    const tile=label.parentElement;
