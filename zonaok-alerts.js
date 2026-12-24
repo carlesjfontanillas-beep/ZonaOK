@@ -226,6 +226,7 @@ html body .zok-alerts-dialog .za-card button.za-player-name{padding:0;border:0;b
 .za-compact-teams{display:flex;align-items:center;justify-content:flex-start;gap:4px;flex:1;min-width:0;white-space:nowrap;text-align:left;overflow:hidden}
 .za-compact-teams>span:not(.za-team-divider){flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;text-align:left}
 .za-compact-teams>.za-team-divider{flex:none}
+html body .zok-alerts-dialog .za-card .za-player-team{color:#fbc252!important}
 .za-compact-pending{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .za-compact-category{flex:1;min-width:0;font-size:14px;line-height:1.25;color:#c5dbe8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .za-compact-actions{display:flex;align-items:center;gap:6px;flex:none}
@@ -275,7 +276,7 @@ function header(){closePlayerPanel(false);
  dialog.replaceChildren();const h=make('header',null,'za-head'),title=make('h2','Alertes');title.id='zok-alerts-title';const back=button('←',()=>dialog.close(),'za-back');back.setAttribute('aria-label','Torna enrere');
  const actions=make('div',null,'za-head-actions');filterToggle=button('',()=>{filtersCollapsed=!filtersCollapsed;renderFilterVisibility();if(filtersCollapsed){const focused=document.activeElement;if(focused&&focused.closest('.za-rules,.za-filters,.zok-ia-filterrow,div.zok-ia-details'))filterToggle.focus();}},'za-filter-toggle');
  const arrow=make('span');arrow.setAttribute('aria-hidden','true');filterToggle.append(arrow);actions.append(filterToggle,back);h.append(title,actions);dialog.append(h);renderFilterVisibility();
- const tabs=make('div',null,'za-tabs');for(const [v,l] of [['sanctions','Sancions'],['info','Informatives']]){
+ const tabs=make('div',null,'za-tabs');for(const [v,l] of [['sanctions','Sancions'],['info','Buscar amistós']]){
  const b=button(l,()=>switchTab(v));b.dataset.zaTab=v;b.setAttribute('aria-pressed',String(tab===v));tabs.append(b);
  }dialog.append(tabs);body=make('div',null,'za-content');dialog.append(body);
 }
@@ -311,6 +312,16 @@ function presenceBadge(a){
  const paths={absent:'<path d="m5 12 4 4L19 6"/>',present:'<path d="M6 6l12 12M18 6 6 18"/>',pending:'<path d="M12 3 22 21H2L12 3Z"/><path d="M12 9v5m0 3v.1"/>'};
  icon.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+paths[check.state]+'</svg>';badge.append(icon);return badge;
 }
+// Highlight the team attached to the sanction, not the home side or club guess.
+export function alertTeamSide(a,shown){
+ if(!shown||![0,1].includes(a.side))return null;
+ if(shown===a.match)return a.side;
+ const candidates=[0,1].filter(s=>teamKey(shown,s)===teamKey(a.match,a.side));
+ if(candidates.length===1)return candidates[0];
+ if(candidates.length||shown.id||norm(shown.competition)!==norm(a.match.competition)||(shown.phase||'regular')!==(a.match.phase||'regular'))return null;
+ const names=[0,1].filter(s=>norm(team(shown,s))===norm(team(a.match,a.side)));
+ return names.length===1?names[0]:null;
+}
 function compactTeamName(value){
  const full=String(value||'').trim();
  // Only abbreviate generic club prefixes, never use fuzzy team identities.
@@ -331,8 +342,8 @@ function card(a){
  if(shown){
   const date=make('span',fmt(shown.date).slice(0,5),'za-compact-date');date.title=fmt(shown.date);
   const teams=make('span',null,'za-compact-teams'),home=make('span',compactTeamName(shown.home)),away=make('span',compactTeamName(shown.away));
-  home.title=shown.home;away.title=shown.away;teams.title=shown.home+' – '+shown.away;teams.append(home,make('span','–','za-team-divider'),away);match.append(date,teams);
- }else match.append(make('span','Pendent','za-compact-date'),make('span',compactTeamName(a.team),'za-compact-pending'));
+  home.title=shown.home;away.title=shown.away;teams.title=shown.home+' – '+shown.away;const side=alertTeamSide(a,shown);if(side!==null){const own=[home,away][side];own.classList.add('za-player-team');own.title='Equip del jugador: '+team(shown,side);own.setAttribute('aria-label',own.title);}teams.append(home,make('span','–','za-team-divider'),away);match.append(date,teams);
+ }else match.append(make('span','Pendent','za-compact-date'),make('span',compactTeamName(a.team),'za-compact-pending za-player-team'));
  const foot=make('div',null,'za-compact-foot'),category=make('span',(shown?.competition||a.competition)+' · '+a.fed,'za-compact-category');category.title=category.textContent;
  const actions=make('div',null,'za-compact-actions'),badge=presenceBadge(a);
  const detail=make('div',null,'za-card-detail');detail.id='za-card-detail-'+(++detailSerial);detail.hidden=true;
