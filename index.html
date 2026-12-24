@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#061d33">
-  <meta name="zonaok-app-shell" content="20261224-vista1">
+  <meta name="zonaok-app-shell" content="20261224-noms-sencers">
   <style>html{background:#061d33}</style>
   <script defer src="zonaok-app-resume.js?v=20261223-represa2"></script>
   
@@ -1604,6 +1604,22 @@ body main.app #home-cards.zok-home-paged[data-visors="1"]>.zok-home-official.zok
 body main.app #home-cards.zok-home-paged[data-visors="1"]>.zok-home-official.zok-friendly-card:not(.zok-tournament-card)>.teams .middle .score-note{display:inline-flex!important;justify-content:center;align-items:center;text-align:center;max-width:100%;border-radius:999px;background:#234c64;color:#fff;font-size:clamp(12px,3.8vw,17px)!important;font-weight:800;padding:4px 11px!important;line-height:1.08!important;overflow-wrap:anywhere;}
 body main.app #home-cards.zok-home-paged[data-visors="1"]>.zok-home-official.zok-friendly-card.zok-duel-short:not(.zok-tournament-card)>.teams .middle .score-note{font-size:12px!important;padding:3px 9px!important;}
 body main.app #home-cards.zok-home-paged[data-visors="1"]>.zok-training-home .zok-training-info strong{text-transform:uppercase!important;}
+</style><style id="zok-tournament-one-flow">
+/* Preserve a natural height for the duel. The flexible spare space belongs
+   below its caption, not above the date or on top of the team names. */
+body main.app #home-cards.zok-home-paged[data-visors="1"]>.zok-tournament-card.zok-friendly-card.zok-home-official{
+ grid-template-rows:auto auto max-content minmax(max-content,1fr) auto auto!important;
+}
+body main.app #home-cards.zok-home-paged[data-visors="1"]>.zok-tournament-card.zok-friendly-card.zok-home-official>.match-date{
+ align-content:start!important;align-self:start!important;margin:0!important;
+}
+body main.app #home-cards.zok-home-paged[data-visors="1"]>.zok-tournament-card.zok-friendly-card.zok-home-official>.teams{
+ grid-row:3;min-height:max-content!important;align-self:start!important;
+}
+body main.app #home-cards.zok-home-paged[data-visors="1"]>.zok-tournament-card.zok-friendly-card.zok-home-official>:is(.zok-tournament-event-name,.zok-bracket-slot){
+ grid-row:4!important;align-self:start!important;min-height:max-content!important;
+ margin:7px 0 0!important;padding:2px 0!important;line-height:1.2!important;white-space:normal!important;overflow-wrap:anywhere!important;
+}
 </style><style id="zok-training-photo-size">
 /* Photos are larger than the pictogram, without resizing the normal training icon. */
 body main.app :is(#home-cards.zok-home-paged,#home-cards)[data-visors="1"]>.zok-training-home .zok-training-drill.zok-training-has-photo{
@@ -5943,7 +5959,7 @@ window.ZonaOKRefreshMatches=window.ZonaOKRefreshSources=async function(){
 <script defer src="zonaok-promocions.js?v=20261222-galeria-ajuda1"></script>
 <script defer src="zonaok-planning-config.js?v=20261217-shared1"></script>
 <script defer src="zonaok-planning.js?v=20261220-planning-pantalla2"></script>
-<script defer src="zonaok-team-name-fit.js?v=20261224-vista12"></script>
+<script defer src="zonaok-team-name-fit.js?v=20261224-noms-sencers"></script>
 <script defer src="zonaok-page-filters.js?v=20261223-standing-pager1"></script>
 <script defer src="zonaok-filter-keyboard.js?v=20261223-focus1"></script>
 <script defer src="zonaok-view-resume.js?v=20261223-favorit-inline1"></script>

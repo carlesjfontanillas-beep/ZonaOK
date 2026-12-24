@@ -145,7 +145,7 @@
     const parent=el.parentElement, label=(el.textContent||'').trim(), words=label.split(/\s+/).filter(Boolean);
     if (!parent || !words.length) return;
     homeNameLayout(el);
-    let measure=textMeasure(el);
+    const measure=textMeasure(el);
     const crest=parent.querySelector(':scope > .crest'), pc=getComputedStyle(parent);
     const gap=parseFloat(pc.columnGap)||0, sideWidth=parent.clientWidth;
     const normalWidth=sideWidth-(crest?.getBoundingClientRect().width||0)-gap-4;
@@ -154,40 +154,58 @@
       parent.classList.toggle('zok-compact-name-room',biggest>normalWidth && biggest<=sideWidth-2);
     }
     const width=el.clientWidth-2;
-    if (width<3) return;
-    if(el.closest('#home-cards:is([data-visors="1"],[data-visors="2"])')){
-      const px=parseFloat(getComputedStyle(el).fontSize);
-      // Preserve whole words on small screens; reduce only when an individual
-      // word cannot fit the allocated column at the preferred size.
-      const wanted=Math.floor(px*(width-.5)/biggest*10)/10;
-      if(wanted<px&&wanted>=10){
-        original.set(el,[el.style.getPropertyValue('font-size'),el.style.getPropertyPriority('font-size')]);
-        el.style.setProperty('font-size',wanted+'px','important');
-        measure=textMeasure(el);
-      }
+    if (width<3) {
+      // The card may briefly have zero width during a pager transition. Never
+      // retain an old ellipsis-only label while waiting for ResizeObserver.
+      if(el.hasAttribute('data-zok-compact-lines'))el.dataset.zokCompactLines=label;
+      return;
     }
-    function pack(tokens){
+    const basePx=parseFloat(getComputedStyle(el).fontSize)||14;
+    const homeLarge=!!el.closest('#home-cards:is([data-visors="1"],[data-visors="2"])');
+    // Keep a small safety margin for WebKit font rounding and inherited
+    // letter-spacing. Measure consistently at the base size, then scale.
+    const spacing=Math.max(0,parseFloat(getComputedStyle(el).letterSpacing)||0);
+    const widthFor=(v,px)=>(measure(v)+spacing*v.length)*px/basePx;
+    function pack(tokens,px=basePx){
       const lines=[''];for(const word of tokens){const i=lines.length-1, candidate=lines[i]?lines[i]+' '+word:word;
-        if(measure(candidate)<=width){lines[i]=candidate;continue;}
-        if(lines.length===1&&lines[0]&&measure(word)<=width){lines.push(word);continue;}
+        if(widthFor(candidate,px)<=width-.5){lines[i]=candidate;continue;}
+        if(lines.length===1&&lines[0]&&widthFor(word,px)<=width-.5){lines.push(word);continue;}
         return null;
       }return lines.filter(Boolean);
     }
-    // First keep the complete official name; then abbreviate only generic club
-    // prefixes. If necessary use the distinguishing suffix, not just sponsor
-    // or registration letters. No individual word is sliced.
+    let chosenPx=basePx;
+    function fit(tokens,minPx){
+      let hi=Math.floor(basePx*10),lo=Math.max(1,Math.ceil(minPx*10)),best=null,bestPx=basePx;
+      // Find the largest font that fits the complete label in at most two lines.
+      while(lo<=hi){
+        const m=Math.floor((lo+hi)/2),px=m/10,lines=pack(tokens,px);
+        if(lines){best=lines;bestPx=px;lo=m+1;}else hi=m-1;
+      }
+      if(best)chosenPx=bestPx;
+      return best;
+    }
     let lines=pack(words);
-    if(!lines){
-      const abbreviated=label.replace(/^CLUB PAT[IÍ]\s+/i,'CP ').replace(/^CLUB HOQUEI\s+/i,'CH ').replace(/^HOQUEI CLUB\s+/i,'HC ');
-      if(abbreviated!==label)lines=pack(abbreviated.split(/\s+/));
+    // On the large home cards retain even long complete names before trying
+    // club-prefix abbreviations. A single word must be shown as a whole.
+    if(!lines&&homeLarge)lines=fit(words,Math.min(basePx,10));
+    const abbreviated=label.replace(/^CLUB PAT[IÍ]\s+/i,'CP ').replace(/^CLUB HOQUEI\s+/i,'CH ').replace(/^HOQUEI CLUB\s+/i,'HC ');
+    if(!lines&&abbreviated!==label)lines=pack(abbreviated.split(/\s+/))||fit(abbreviated.split(/\s+/),Math.min(basePx,10));
+    if(!lines&&words.length>1){
       for(let i=1;!lines&&i<words.length;i++){
         const tail=words.slice(i);if(tail.length===1&&tail[0].length===1)break;
-        lines=pack(tail);
+        lines=pack(tail)||fit(tail,Math.min(basePx,10));
       }
-      if(!lines){
-        const informative=[...words].filter(w=>w.length>2&&measure(w)<=width).sort((a,b)=>b.length-a.length);
-        lines=informative.length?pack([informative[0],'…']):['…'];
-      }
+    }
+    if(!lines){
+      // Never replace a club with "…". Fit the most informative whole word,
+      // including single-word clubs such as CAPELLADES or RIUDEBITLLES.
+      const informative=[...words].sort((a,b)=>b.length-a.length)[0]||label;
+      lines=fit([informative],Math.min(basePx,5))||[informative];
+      if(widthFor(informative,chosenPx)>width-.5)chosenPx=Math.max(.1,Math.floor(basePx*(width-.5)/Math.max(1,widthFor(informative,basePx))*10)/10);
+    }
+    if(chosenPx<basePx){
+      original.set(el,[el.style.getPropertyValue('font-size'),el.style.getPropertyPriority('font-size')]);
+      el.style.setProperty('font-size',chosenPx+'px','important');
     }
     if(!el.querySelector(':scope > .zok-full-team-name')){
       const full=document.createElement('span');full.className='zok-full-team-name';full.textContent=label;el.replaceChildren(full);
