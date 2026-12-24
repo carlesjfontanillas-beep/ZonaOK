@@ -380,7 +380,7 @@
    if(picked&&!favoriteCount)continue;
    const block=make('section',picked?'zok-lligues-favorites':'zok-lligues-regular');
    block.dataset.leagueSection=picked?'favorites':'regular';
-   if(picked)block.append(make('h3','zok-lligues-favorites-title','FAVORITES'));
+   if(picked)block.setAttribute('aria-label','Lligues favorites');
    for(const fed of ['HC','HE','WS']){
     const families=allFamilies.filter(f=>f.fed===fed).map(f=>[f,f.groups.filter(g=>favorite(f,g)===picked)]).filter(([,items])=>items.length);
     if(!families.length)continue;

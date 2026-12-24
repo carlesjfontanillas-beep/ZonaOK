@@ -95,3 +95,15 @@ html body #zok-lligues-page .zok-lligues-tier>.zok-lligues-visual-toggle{font-si
 .zok-lligues-visual-content>.zok-lligues-family,.zok-lligues-visual-content>.zok-lligues-visual-fold{margin-bottom:5px}
 .zok-lligues-favorite-exact>.zok-lligues-group{background:#173b55!important}
 .zok-lligues-favorite-exact .zok-lligues-league-name{font-weight:850!important;padding-left:0!important}
+
+/* Favorits: caixa daurada molt suau, sense franja de títol addicional. */
+html body #zok-lligues-page .zok-lligues-favorites .zok-lligues-family{
+ background:linear-gradient(112deg,rgba(251,194,82,.17) 0%,rgba(251,194,82,.065) 60%,rgba(251,194,82,.025) 100%),#13344b70!important;
+ border-color:#fbc25263!important;
+}
+html body #zok-lligues-page .zok-lligues-favorites .zok-lligues-family>.zok-lligues-category,
+html body #zok-lligues-page .zok-lligues-favorites .zok-lligues-favorite-exact>.zok-lligues-group{
+ background:linear-gradient(112deg,rgba(251,194,82,.04),transparent 80%)!important;
+ border-bottom-color:#fbc25224!important;
+}
+html body #zok-lligues-page .zok-lligues-favorites .zok-lligues-family>.zok-lligues-subcategory:not(:last-child){border-bottom-color:#fbc25224!important}
