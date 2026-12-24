@@ -101,7 +101,7 @@
   if(!built)return;
   const leagues=tile('Lligues',icons.lligues(),()=>openLeague());
   leagues.dataset.zokShortcut='lligues';
-  consultGrid.replaceChildren(shortcut('equips','Equips'),shortcut('classificacions','Classificacions'),leagues,shortcut('partits','Partits'),shortcut('jugadors','Jugadors'),shortcut('torneigs','Torneig'));
+  consultGrid.replaceChildren(shortcut('equips','Equips'),shortcut('classificacions','Classificacions'),leagues,shortcut('partits','Partits'),shortcut('jugadors','Jugadors'));
   clubGrid.replaceChildren();teamGrid.replaceChildren();leagueGrid.replaceChildren();
   for(const source of favoriteSources()){
    const label=source.querySelector('strong')?.textContent?.trim()||source.title||source.getAttribute('aria-label');
@@ -150,7 +150,7 @@
   if(favLink)favLink.classList.add('zok-profile-favorites-main');
   const prefTile=pref?original(pref,labels[5]):shortcut('preferencies',labels[5]);
   prefTile.title=labels[5];prefTile.setAttribute('aria-label',labels[5]);prefTile.querySelector('.zok-profile-label').textContent='Preferències';
-  for(const b of [favLink,shortcut('inici','Inici'),original(notifications,labels[1]),shortcut('itinerari','Itinerari')])if(b)main.grid.append(b);
+  for(const b of [favLink,shortcut('inici','Inici'),original(notifications,labels[1]),shortcut('itinerari','Itinerari'),shortcut('torneigs','Torneigs')])if(b)main.grid.append(b);
   content.append(main.section);
   const consult=group('Consultes','zok-profile-consults');consultGrid=consult.grid;content.append(consult.section);
   const fav=group('Clubs, equips i lligues favorites','zok-profile-favorites-row');
@@ -190,6 +190,11 @@
    const rows=orderedButtons(grid),group=grid.dataset.zokMenuGroup,actual=group==='clubs'||group==='teams';
    const rank=new Map((actual?(Array.isArray(nav)?nav:[]):Array.isArray(prefs[group])?prefs[group]:[]).map((id,i)=>[id,i]));
    const sorted=rows.slice().sort((x,y)=>(rank.get(actual?x.dataset.zokNavOrderId:x.dataset.zokMenuOrder)??Infinity)-(rank.get(actual?y.dataset.zokNavOrderId:y.dataset.zokMenuOrder)??Infinity));
+   // Migration from the former consultation row: next to Itinerari unless the user has since reordered this row.
+   if(group==='zok-profile-primary'&&!rank.has('shortcut:torneigs')){
+    const tournament=sorted.find(b=>b.dataset.zokShortcut==='torneigs'),itinerary=sorted.find(b=>b.dataset.zokShortcut==='itinerari');
+    if(tournament&&itinerary){sorted.splice(sorted.indexOf(tournament),1);sorted.splice(sorted.indexOf(itinerary)+1,0,tournament)}
+   }
    if(sorted.some((b,i)=>b!==rows[i])){const add=grid.querySelector('[data-zok-add-favorite]');for(const b of sorted)grid.insertBefore(b,add||null)}
   }
  }
@@ -317,8 +322,9 @@
    }
    const full=label.dataset.fullLabel;
    const overflow=()=>label.scrollWidth>label.clientWidth+1||label.scrollHeight>label.clientHeight+1;
-   label.textContent=full;label.style.setProperty('--zok-profile-label-size','13px');
-   if(overflow())label.style.setProperty('--zok-profile-label-size','12px');
+   const preferred=Number(panel.dataset.zokLabelSize)||13;
+   label.textContent=full;label.style.setProperty('--zok-profile-label-size',preferred+'px');
+   for(let size=preferred-1;size>=12&&overflow();size--)label.style.setProperty('--zok-profile-label-size',size+'px');
    if(overflow()&&short[full])label.textContent=short[full];
    if(overflow()){
     let chars=Array.from(full);do{chars.pop();label.textContent=chars.join('').trimEnd()+'.'}while(chars.length>1&&overflow());
@@ -331,11 +337,27 @@
   const top=Math.max(0,Math.ceil(mast.getBoundingClientRect().bottom));
   panel.style.setProperty('--zok-profile-top',top+'px');
   panel.style.setProperty('--zok-profile-height',Math.max(0,Math.floor(vh-top))+'px');
-  // Fit the menu in one screen whenever its shortcut count permits.
-  // Very large favorite collections remain scrollable instead of hiding entries.
+  // Fit all five-column rows to the available display, using the full app width.
+  // If the user has many favorites, keep a readable minimum and allow scrolling.
   panel.classList.remove('zok-profile-condensed','zok-profile-dense');
-  if(panel.scrollHeight>panel.clientHeight+1)panel.classList.add('zok-profile-condensed');
-  if(panel.scrollHeight>panel.clientHeight+1)panel.classList.add('zok-profile-dense');
+  const content=panel.querySelector('.zok-profile-content'),grids=[...panel.querySelectorAll('.zok-profile-grid')].filter(g=>g.getClientRects().length);
+  const rows=grids.reduce((sum,g)=>sum+Math.ceil([...g.children].filter(b=>b.getClientRects().length).length/5),0);
+  if(!content||!rows){fitLabels();return}
+  const min=64,baseline=76,width=grids[0]?.getBoundingClientRect().width||content.clientWidth,tileWidth=(width-16)/5;
+  const setSize=h=>{
+   const icon=Math.round(Math.max(24,Math.min(76,h*.48,tileWidth*.62)));
+   panel.style.setProperty('--zok-profile-tile-height',h+'px','important');
+   panel.style.setProperty('--zok-profile-icon',icon+'px','important');
+   panel.dataset.zokLabelSize=String(Math.max(13,Math.min(18,Math.round(tileWidth*.17),Math.floor(h*.24))));
+  };
+  setSize(baseline);
+  const css=getComputedStyle(panel),avail=panel.clientHeight-(parseFloat(css.paddingTop)||0)-(parseFloat(css.paddingBottom)||0);
+  const fixed=content.getBoundingClientRect().height-rows*baseline;
+  let height=Math.max(min,Math.floor((avail-fixed)/rows));
+  setSize(height);
+  // Margins and browser pixel rounding can add a couple of pixels.
+  const excess=panel.scrollHeight-panel.clientHeight-1;
+  if(excess>0&&height>min){height=Math.max(min,height-Math.ceil(excess/rows));setSize(height)}
   fitLabels();
  }
  function open(){

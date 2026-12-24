@@ -268,3 +268,12 @@ html body main.app>.mast .zok-profile-dashboard .zok-profile-tile>.zok-profile-l
 
 .zok-profile-dashboard.zok-profile-reordering{user-select:none;-webkit-user-select:none;cursor:grabbing}
 html body main.app>.mast .zok-profile-dashboard .zok-profile-drag-ghost{will-change:left,top}
+
+/* Full available menu width, still within the common 1024px app shell. */
+.zok-profile-dashboard .zok-profile-content{max-width:none!important;width:100%!important}
+html body main.app>.mast .zok-profile-dashboard .zok-profile-tile.zok-profile-add-favorite{
+ background:rgba(20,52,78,.28)!important;border-color:rgba(145,183,209,.23)!important;color:#c5a36b!important;box-shadow:none!important;
+}
+html body main.app>.mast .zok-profile-dashboard .zok-profile-tile.zok-profile-add-favorite:is(:hover,:focus-visible){
+ color:#fbc252!important;border-color:#fbc25280!important;background:#14344e!important;
+}
