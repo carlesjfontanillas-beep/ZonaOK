@@ -324,3 +324,15 @@ html body main.app > .mast.zok-main-header > .zok-header-actions > .zok-profile 
  html body main.app > .mast.zok-main-header > .zok-header-actions > :is(.zok-favorites-top,.zok-home-top),
  html body main.app > .mast.zok-main-header > .zok-header-actions > .zok-profile > summary{border-radius:8px!important}
 }
+
+/* Filtres federatius més compactes; els tres accessos principals no canvien. */
+html body main.app > .mast.zok-main-header{
+ --zok-fed-control:clamp(24px,calc(var(--zok-main-control) * .80),32px);
+}
+html body main.app > .mast.zok-main-header > .zok-fed-switch > button{
+ width:var(--zok-fed-control)!important;height:var(--zok-fed-control)!important;
+ min-width:var(--zok-fed-control)!important;min-height:var(--zok-fed-control)!important;
+ max-width:var(--zok-fed-control)!important;max-height:var(--zok-fed-control)!important;
+ flex-basis:var(--zok-fed-control)!important;border-radius:8px!important;
+ font-size:clamp(9px,calc(var(--zok-fed-control) * .34),11px)!important;
+}

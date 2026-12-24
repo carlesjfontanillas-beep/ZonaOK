@@ -111,7 +111,8 @@ function mount(){
   function show(){
    const selected=D.read().teamPlayers[id],p=api.players.find(p=>p.playerId===selected);
    picked.replaceChildren();
-   if(p){picked.append(el('span','','Seleccionat: '+p.name),btn('×',()=>{assignTeam(id,null,state);q.value='';show();render()}));picked.lastChild.setAttribute('aria-label','Treure selecció');picked.lastChild.title='Treure selecció'}
+   q.hidden=!!p;picked.classList.toggle('zok-jp-picked-infield',!!p);
+   if(p){picked.append(el('span','zok-jp-picked-name',p.name),btn('×',()=>{assignTeam(id,null,state);q.value='';show();render()}));picked.lastChild.setAttribute('aria-label','Treure selecció');picked.lastChild.title='Treure selecció'}
    else if(existing)picked.append(el('span','zok-jp-note','Nom actual: '+existing+' · es conserva'));
    picked.hidden=!picked.childNodes.length;
    opts.replaceChildren();const query=D.norm(q.value);opts.hidden=!query;if(!query)return;

@@ -701,7 +701,10 @@
           picker.setAttribute('aria-label','Color de '+label);
           picker.title='Color de '+label;
           picker.addEventListener('input',()=>{colors[id]=picker.value;save();window.dispatchEvent(new CustomEvent('zonaok:favorites-updated'))});
-          row.append(picker);
+          const colorWrap=document.createElement('span');colorWrap.className='zok-favorite-color-wrap';
+          const hint=document.createElement('span');hint.className='zok-favorite-color-hint';hint.textContent='* Tria color!';
+          hint.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();picker.click()});
+          colorWrap.append(hint,picker);row.append(colorWrap);
         }
         if (key === 'teams' && checkbox.checked&&!option?.unavailable) {
           if(!window.ZonaOKJugadors?.loaded){
