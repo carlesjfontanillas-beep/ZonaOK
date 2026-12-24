@@ -194,10 +194,31 @@ async function refresh(force=false){
  }).finally(()=>{pending=null});
  return pending;
 }
-function updateCount(){const fav=favoriteScope();if(!data||!fav.has){setCount(0);return}
- const ids=new Set();
- for(const x of data.items)for(const a of x.rows)if(!a.old&&a.kind!=='near'&&fav.match(a))ids.add(key(a.fed,a.pid,a.match.id,a.side));
- setCount(ids.size);
+// A badge is an unread notification, not the number of active sanctions.
+// The underlying cards remain available in Sancions and Històric.
+const ALERT_SEEN_KEY='ZONAOK_ALERTS_SEEN_V1',seenInMemory=new Set(),MAX_SEEN=6000;
+function seenAlertIds(){
+ const stored=readLocal(ALERT_SEEN_KEY,[]);
+ if(Array.isArray(stored))for(const id of stored)if(typeof id==='string'&&id.length<=200)seenInMemory.add(id);
+ return seenInMemory;
+}
+export function activeAlertNotificationIds(snapshot,fav){
+ const ids=new Set();if(!snapshot||!fav.has)return ids;
+ for(const x of snapshot.items)for(const a of x.rows)if(!a.old&&a.kind!=='near'&&fav.match(a))ids.add(key(x.season||'2026/2027',a.fed,a.pid,a.match.id,a.side));
+ return ids;
+}
+function markAlertsSeen(snapshot=data){
+ const seen=seenAlertIds();let changed=false;
+ for(const id of activeAlertNotificationIds(snapshot,favoriteScope()))if(!seen.has(id)){seen.add(id);changed=true}
+ if(changed){
+  while(seen.size>MAX_SEEN)seen.delete(seen.values().next().value);
+  try{localStorage.setItem(ALERT_SEEN_KEY,JSON.stringify([...seen]))}catch{}
+ }
+ updateCount();
+}
+function updateCount(){
+ const seen=seenAlertIds(),ids=activeAlertNotificationIds(data,favoriteScope());
+ setCount([...ids].filter(id=>!seen.has(id)).length);
 }
 function css(){
  if(document.getElementById('zok-alerts-css'))return;
@@ -490,7 +511,7 @@ async function showSanctions(force=false){
  }
  function paint(){limit=50;render()}
  sanctionFedChange=()=>{if(gen!==generation)return;state.fed=currentFederation();if(state.selected&&state.fed!=='all'&&state.selected.fed!==state.fed)state.selected=null;playerLookup?.setFederation?.(state.fed);updateCategories();updateClubs();updateCoverage();paint()};
- updateCategories();updateClubs();updateCoverage();render();
+ updateCategories();updateClubs();updateCoverage();render();markAlertsSeen(d);
  void shirts.then(()=>{if(gen===generation&&dialog.open&&tab==='sanctions')for(const el of list.querySelectorAll('.za-dorsal'))paintShirt(el);});
  import('./zonaok-alerts-player.js?v=20261224-alerts-cards2').then(m=>{if(gen!==generation||!dialog.open||tab!=='sanctions')return;playerLookup=m.mountAlertPlayerLookup(searchWrap,{federation:state.fed,alerts:all,onSelectionChange:selected=>{state.selected=selected;if(selected){state.category='';state.club='';updateCategories();updateClubs();}paint();}});}).catch(()=>{if(gen===generation)searchWrap.textContent='Selector de jugadors no disponible.'});
 }
@@ -510,12 +531,12 @@ function showInlineFallback(){
  dialog.show();
 }
 function open(){
- ensure();tab='sanctions';filtersCollapsed=false;header();if(!dialog.open&&!window.ZonaOKAppDialogs?.open(dialog))showInlineFallback();void showSanctions();
+ ensure();tab='sanctions';filtersCollapsed=false;header();if(!dialog.open&&!window.ZonaOKAppDialogs?.open(dialog))showInlineFallback();markAlertsSeen();void showSanctions();
 }
 // Lazy module: no heavy player master, no background push or server writes.
 if(typeof window!=='undefined'){
  window.ZonaOKAlerts={open,refresh,count:()=>count};
  window.addEventListener('zonaok:jugadors-preferences',updateCount);
  window.addEventListener('zonaok:federacio-canvi',()=>{if(!dialog?.open)return;if(tab==='sanctions')sanctionFedChange?.();else info?.setFederation?.(currentFederation())});
- window.addEventListener('storage',e=>{if(!e.key||e.key==='ZONAOK_FAVORITS_V1'||e.key==='zonaok.jugadors.preferences.v1')updateCount()});
+ window.addEventListener('storage',e=>{if(!e.key||e.key==='ZONAOK_FAVORITS_V1'||e.key==='zonaok.jugadors.preferences.v1'||e.key===ALERT_SEEN_KEY)updateCount()});
 }
