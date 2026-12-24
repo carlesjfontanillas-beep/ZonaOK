@@ -131,13 +131,12 @@
   for(const b of [original(circ,labels[2]),friendly,shortcut('entrenament','Entrenament')])if(b)agenda.grid.append(b);
   content.append(agenda.section);
   const info=group('Informació i ajuda','zok-profile-info');
-  for(const b of [original(about,labels[3]),original(guide,labels[4]),prefTile,shortcut('ajuda','Ajuda')])if(b)info.grid.append(b);
+  for(const b of [original(about,labels[3]),original(guide,labels[4]),prefTile,shortcut('ajuda','Ajuda'),original(refresh,labels[6])])if(b)info.grid.append(b);
   content.append(info.section);
   // Do not lose future menu actions. Preserve their current visibility rules.
   const used=new Set([favorite,notifications,circ,about,guide,pref,refresh]);
   const extra=all.filter(b=>!used.has(b)&&!/invitaci[oó]/i.test(b.textContent+' '+b.title+' '+b.getAttribute('aria-label')));
   if(extra.length){const other=group('Altres');for(const b of extra)other.grid.append(original(b,b.title||b.textContent.trim()));content.append(other.section)}
-  if(refresh){const admin=group('Administració','zok-profile-admin');admin.grid.append(original(refresh,labels[6]));content.append(admin.section)}
   panel.replaceChildren(content);built=true;rebuildNav();
  }
  function fitLabels(){

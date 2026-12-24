@@ -239,3 +239,8 @@ html body main.app>.mast .zok-profile-dashboard .zok-profile-tile>.zok-profile-l
 }
 .zok-profile-dashboard.zok-profile-condensed{--zok-profile-tile-height:70px!important;--zok-profile-icon:30px!important}
 .zok-profile-dashboard.zok-profile-dense{--zok-profile-tile-height:64px!important;--zok-profile-icon:26px!important}
+
+/* Gold dividers between all shortcut groups. The competitions-to-favorites
+   separation is the same 20px as the other main group boundaries. */
+.zok-profile-dashboard .zok-profile-group{border-bottom-color:#fbc25299!important}
+.zok-profile-dashboard .zok-profile-group.zok-profile-consults{padding-bottom:9px!important;margin-bottom:10px!important}
