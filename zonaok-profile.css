@@ -261,3 +261,7 @@ html body main.app>.mast .zok-profile-dashboard .zok-profile-tile.zok-profile-dr
 body.zok-profile-hub-open #zok-lligues-page,body.zok-profile-hub-open #zok-lligues-page *{visibility:hidden!important;pointer-events:none!important}
 
 .zok-profile-dashboard .zok-profile-league-grid{margin-top:7px}
+/* Centra tant la línia única com el bloc de dues línies a l'espai reservat. */
+html body main.app>.mast .zok-profile-dashboard .zok-profile-tile>.zok-profile-label{
+ display:flex!important;flex-direction:column;align-items:stretch;justify-content:center;justify-content:safe center;
+}

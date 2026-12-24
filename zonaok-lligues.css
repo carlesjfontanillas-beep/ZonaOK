@@ -83,3 +83,15 @@ html body #zok-lligues-page .zok-lligues-match-link{display:grid!important;place
 .zok-lligues-match-with-acta:focus-visible{outline:2px solid #fbc252;outline-offset:-2px}
 @media(min-width:660px){.zok-lligues-match-row:has(.zok-lligues-match-actions){grid-template-columns:58px minmax(0,1fr) max-content 40px}}
 @media(max-width:350px){.zok-lligues-match-row:has(.zok-lligues-match-actions){grid-template-columns:37px minmax(0,1fr) max-content 33px}}
+
+.zok-lligues-list{overflow-anchor:none}
+.zok-lligues-snap-space{flex:none;pointer-events:none}
+.zok-lligues-visual-fold{min-width:0;margin:7px 0 10px;border:1px solid #456b8355;border-radius:9px;overflow:hidden;background:#13344b70}
+html body #zok-lligues-page .zok-lligues-visual-toggle{display:flex!important;align-items:center;justify-content:space-between;width:100%;min-height:44px!important;padding:7px 12px!important;margin:0!important;gap:7px;color:#edf6ff!important;background:#173b55!important;border:0!important;border-radius:0!important;cursor:pointer;text-align:left;font-size:16px!important;font-weight:850}
+html body #zok-lligues-page .zok-lligues-tier>.zok-lligues-visual-toggle{font-size:14px!important;background:#173750!important}
+.zok-lligues-visual-toggle:focus-visible{outline:2px solid #fbc252;outline-offset:-2px}
+.zok-lligues-visual-content{min-width:0;padding:0 6px 6px}
+.zok-lligues-visual-content[hidden]{display:none!important}
+.zok-lligues-visual-content>.zok-lligues-family,.zok-lligues-visual-content>.zok-lligues-visual-fold{margin-bottom:5px}
+.zok-lligues-favorite-exact>.zok-lligues-group{background:#173b55!important}
+.zok-lligues-favorite-exact .zok-lligues-league-name{font-weight:850!important;padding-left:0!important}

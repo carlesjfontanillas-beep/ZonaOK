@@ -59,6 +59,77 @@
   }
   return [...families.values()].sort((a,b)=>age(a.label)-age(b.label)||a.label.localeCompare(b.label,'ca',{numeric:true,sensitivity:'base'}));
  }
+ // Visual age and level groups do not create or alter any league IDs or favorite keys.
+ function ageBucket(value){
+  const n=norm(value),f=n.match(/\bFEM\s*(11|13|15|17|19)\b/),u=n.match(/\b(?:U|SUB)\s*(11|13|15|17|19|23)\b/);
+  if(/\b(?:ESCOLETA|INICIACIO|PB INICIACIO)\b/.test(n))return ['Iniciació',0];
+  if(/\bPREBENJAMI\b/.test(n))return ['Prebenjamí',1];
+  if(/\bMINIFEM\b/.test(n))return ['Minifem',2];
+  if(/\bBENJAMI\b/.test(n))return ['Benjamí',3];
+  if(/\bALEVI\b/.test(n))return ['Aleví',4];
+  if(f)return ['Fem '+f[1],4+(Number(f[1])-11)+1];
+  if(/\bINFANTIL\b/.test(n))return ['Infantil',6];
+  if(/\bJUVENIL\b/.test(n))return ['Juvenil',8];
+  if(/\bJUNIOR\b/.test(n))return ['Júnior',12];
+  if(u)return ['Sub '+u[1],4+(Number(u[1])-11)+2];
+  if(/\b(VETERANS?|LCV|MASTERS?|MASTER)\b/.test(n))return ['Veterans',22];
+  if(/\b(?:YOUTH|GOLDEN CAT|FASE DE GRUPS|FASES FINALS|COPA|SUPERCOPA)\b/.test(n))return ['Altres competicions',21];
+  return ['Sènior',20];
+ }
+ function tierBucket(label,value){
+  if(['Sènior','Veterans','Altres competicions','Iniciació','Minifem'].includes(label))return null;
+  const n=norm(value);
+  let tier='',order=0;
+  if(/\bPLATA BRONZE\b|\bPLATA BRONCE\b/.test(n)){tier='Plata-bronze';order=2}
+  else if(/\bOR\b/.test(n)){tier='Or';order=0}
+  else if(/\bPLATA\b/.test(n)){tier='Plata';order=1}
+  else if(/\b(?:BRONZE|BRONCE)\b/.test(n)){tier='Bronze';order=3}
+  return tier?[label+' '+tier,order]:null;
+ }
+ function snapCategory(section){
+  if(!section?.isConnected||!list||!active()||state!=='list')return;
+  list.querySelector('.zok-lligues-snap-space')?.remove();
+  const top=Math.max(0,Math.round(list.scrollTop+section.getBoundingClientRect().top-list.getBoundingClientRect().top));
+  const missing=top-(list.scrollHeight-list.clientHeight);
+  if(missing>0){const spacer=make('div','zok-lligues-snap-space');spacer.style.height=Math.ceil(missing+1)+'px';spacer.setAttribute('aria-hidden','true');list.append(spacer)}
+  list.scrollTo({top,behavior:'instant'});
+ }
+ function visualFold(label,id,kind,children){
+  const section=make('section','zok-lligues-visual-fold zok-lligues-'+kind);section.dataset.visualKind=kind;section.dataset.visualKey=norm(label);
+  const title=make('span','zok-lligues-visual-label',label.toLocaleUpperCase('ca')),arrow=make('span','zok-lligues-fold-arrow','⌄');
+  arrow.setAttribute('aria-hidden','true');
+  const toggle=btn('',()=>{},'zok-lligues-visual-toggle');toggle.append(title,arrow);
+  const content=make('div','zok-lligues-visual-content');content.append(...children);section.append(toggle,content);
+  const paint=()=>{const opened=expandedFamilies.has(id);content.hidden=!opened;toggle.setAttribute('aria-expanded',String(opened));toggle.setAttribute('aria-label',(opened?'Tanca ':'Obre ')+label);arrow.textContent=opened?'⌃':'⌄';section.classList.toggle('zok-lligues-visual-expanded',opened)};
+  toggle.onclick=()=>{const opening=!expandedFamilies.has(id);if(opening)expandedFamilies.add(id);else expandedFamilies.delete(id);paint();if(opening)snapCategory(section);else{list.querySelector('.zok-lligues-snap-space')?.remove()}};
+  paint();return section;
+ }
+ function groupedAge(families,keys,fed){
+  const buckets=new Map();
+  for(const [family,items] of families){const [label,rank]=ageBucket(family.label);if(!buckets.has(label))buckets.set(label,{label,rank,families:[]});buckets.get(label).families.push([family,items])}
+  const out=[];
+  for(const box of [...buckets.values()].sort((a,b)=>a.rank-b.rank||a.label.localeCompare(b.label,'ca'))){
+   const parts=new Map(),plain=[];
+   for(const [family,items] of box.families){const tier=tierBucket(box.label,family.label);if(!tier){plain.push(familySection(family,items,keys,false));continue}
+    const [label,rank]=tier;if(!parts.has(label))parts.set(label,{label,rank,entries:[]});parts.get(label).entries.push([family,items]);
+   }
+   const children=[];
+   for(const tier of [...parts.values()].sort((a,b)=>a.rank-b.rank)){
+    const nodes=tier.entries.map(([family,items])=>familySection(family,items,keys,false));
+    if(nodes.length===1&&norm(tier.entries[0][0].label)===norm(tier.label))children.push(nodes[0]);
+    else children.push(visualFold(tier.label,'tier|'+fed+'|'+norm(tier.label),'tier',nodes));
+   }
+   children.push(...plain);
+   out.push(visualFold(box.label,'age|'+fed+'|'+norm(box.label),'age',children));
+  }
+  return out;
+ }
+ function exactFavoriteRows(family,items,keys){
+  if(keys.has(family.key))return [familySection(family,items,keys,true)];
+  return items.map(g=>{
+   const section=make('section','zok-lligues-family zok-lligues-favorite-exact');section.dataset.familyKey=family.key;section.dataset.fed=family.fed;section.append(leagueRow(family,g,keys,false));return section;
+  });
+ }
  function toggleFavorite(family,g=null){
   const p=selectedPrefs();if(!p){list.prepend(make('p','zok-lligues-notice','No s’han pogut llegir els Favorits.'));return}
   const keys=markedKeys(p),key=g?norm(g.name):family.key,whole=keys.has(family.key);
@@ -86,6 +157,8 @@
    requestAnimationFrame(()=>{
     const target=[...list.querySelectorAll('.zok-lligues-star')].find(x=>x.dataset.favoriteKey===key&&x.dataset.favoriteFed===family.fed);
     if(target){
+     const ancestors=[];for(let el=target.parentElement;el&&el!==list;el=el.parentElement)if(el.classList.contains('zok-lligues-visual-fold'))ancestors.unshift(el);
+     for(const el of ancestors)el.querySelector(':scope > .zok-lligues-visual-toggle[aria-expanded=false]')?.click();
      if(g)target.closest('.zok-lligues-family')?.querySelector('.zok-lligues-fold[aria-expanded=false]')?.click();
      target.focus({preventScroll:true});
      // When a new family moves to the top, show its FAVORITS header rather
@@ -157,7 +230,7 @@
     for(const child of children)child.hidden=!opened;
     section.classList.toggle('zok-lligues-expanded',opened);
    };
-   toggle.onclick=()=>{if(expandedFamilies.has(id))expandedFamilies.delete(id);else expandedFamilies.add(id);paint()};
+   toggle.onclick=()=>{const opening=!expandedFamilies.has(id);if(opening)expandedFamilies.add(id);else expandedFamilies.delete(id);paint();if(opening)snapCategory(section);else list.querySelector('.zok-lligues-snap-space')?.remove()};
    section.append(...children);paint();
   }
   return section;
@@ -313,7 +386,9 @@
     if(!families.length)continue;
     const group=make('div','zok-lligues-federation');group.setAttribute('aria-label',labels[fed]);
     if(!picked)group.append(make('h3','zok-lligues-federation-title',labels[fed]));
-    for(const [family,items] of families)group.append(familySection(family,items,keys,picked));
+    if(picked){for(const [family,items] of families)group.append(...exactFavoriteRows(family,items,keys))}
+    else if(focusFavorite){for(const [family,items] of families)group.append(familySection(family,items,keys,false))}
+    else group.append(...groupedAge(families,keys,fed));
     block.append(group);
    }
    list.append(block);
