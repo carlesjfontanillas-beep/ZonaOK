@@ -48,8 +48,9 @@
     :is(#zok-team-fit-a#zok-team-fit-b,body) #home-cards:is([data-visors="1"],[data-visors="2"]) .match .teams .middle {align-self:start!important;margin-top:var(--zok-score-top,0px)!important;}
     :is(#zok-team-fit-a#zok-team-fit-b,body) #home-cards[data-visors="2"] .match.zok-home-official {--zok-two-score-size:clamp(33.35px,9.2575vw,50.6px);}
     :is(#zok-team-fit-a#zok-team-fit-b,body) #home-cards[data-visors="2"] .match.zok-home-official.zok-visor-tight {--zok-two-score-size:clamp(28.75px,8.05vw,43.7px);}
-    :is(#zok-team-fit-a#zok-team-fit-b,body) #home-cards[data-visors="2"] .match.zok-home-official .teams .middle {margin-top:calc(var(--zok-duel-two-crest) + 3.5px - var(--zok-two-score-size)/2)!important;}
-    :is(#zok-team-fit-a#zok-team-fit-b,body) #home-cards[data-visors="2"] .match.zok-home-official.zok-friendly-card .teams .middle {margin-top:calc(min(var(--zok-duel-two-crest),40px) + 3.5px - var(--zok-two-score-size)/2)!important;}
+    /* The score and its status are one block centred against both complete
+       crest/name columns, rather than centring the score alone. */
+    :is(#zok-team-fit-a#zok-team-fit-b,body) #home-cards[data-visors="2"] .match.zok-home-official .teams .middle {align-self:center!important;margin-top:0!important;}
     :is(#zok-team-fit-a#zok-team-fit-b,body) #home-cards[data-visors="2"] .match .teams {grid-template-columns:minmax(0,1fr) var(--zok-two-score-width,68px) minmax(0,1fr)!important;}
     :is(#zok-team-fit-a#zok-team-fit-b,body) #home-cards[data-visors="4"] .match .teams[data-zok-name-grid] {grid-template-columns:minmax(0,var(--zok-name-left)) var(--zok-name-score) minmax(0,var(--zok-name-right))!important;}
     :is(#zok-team-fit-a#zok-team-fit-b,body) :is(${compactSelector})[data-zok-compact-lines] {
@@ -117,17 +118,6 @@
       });
       const crestH=Math.min(...sides.map(n=>n.querySelector('.crest')?.getBoundingClientRect().height||0));
       let offset=(crestH-middle.getBoundingClientRect().height)/2;
-      if(mode==='2'&&teams.parentElement?.classList.contains('zok-home-official')){
-        const score=middle.querySelector(':scope > .score');
-        const anchors=sides.map((side,i)=>{
-          const crest=side.querySelector(':scope > .crest')?.getBoundingClientRect();
-          const name=names[i].getBoundingClientRect();
-          return crest?(crest.bottom+name.top)/2-side.getBoundingClientRect().top:NaN;
-        }).filter(Number.isFinite);
-        if(score&&anchors.length){
-          offset=Math.max(0,anchors.reduce((a,b)=>a+b,0)/anchors.length-score.getBoundingClientRect().height/2);
-        }
-      }
       const top=Math.round(offset*10)/10+'px';
       if(teams.style.getPropertyValue('--zok-score-top')!==top)teams.style.setProperty('--zok-score-top',top);
       delete teams.dataset.zokNameGrid;
