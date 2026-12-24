@@ -90,11 +90,12 @@ export function nextActaPresence(a,day=today()){
  return roster[side].includes(pid)?{state:'present',label:'Consta a l’acta'}:{state:'absent',label:'No consta a l’acta'};
 }
 function readLocal(k,fallback){try{return JSON.parse(localStorage.getItem(k)||'null')??fallback}catch{return fallback}}
+function clubKey(fed,name){return key(fed,norm(name))}
 function favoriteScope(){
  const p=readLocal('ZONAOK_FAVORITS_V1',{}),j=readLocal('zonaok.jugadors.preferences.v1',{});
  const clubs=new Set((p.clubs||[]).map(norm)),teams=(p.teams||[]).filter(x=>typeof x==='string').map(x=>x.split('|')),leagues=(p.categories||[]).concat(p.competitions||[]).map(norm);
  const players=new Set([...(j.favorites||[]),...(p.players||[])].map(str));
- return {has:clubs.size>0||teams.length>0||leagues.length>0||players.size>0,match(a){
+ return {clubs,has:clubs.size>0||teams.length>0||leagues.length>0||players.size>0,match(a){
   if(players.has(a.pid)||clubs.has(norm(a.club))||clubs.has(norm(a.team)))return true;
   if(teams.some(([f,n,...c])=>f===a.fed&&norm(n)===norm(a.team)&&norm(c.join('|'))===norm(a.competition)))return true;
   const l=norm(a.competition);
@@ -105,7 +106,7 @@ const fmt=d=>{if(!d)return '';const [y,m,a]=d.split('-');return a+'/'+m+'/'+y};
 const make=(tag,label,cls)=>{const n=document.createElement(tag);if(label!=null)n.textContent=label;if(cls)n.className=cls;return n};
 const button=(label,fn,cls)=>{const b=make('button',label,cls);b.type='button';b.onclick=fn;return b};
 let data=null,pending=null,checked=0,count=0,dialog=null,body=null,tab='sanctions',info=null,playerLookup=null,sanctionFedChange=null,inlineCleanup=null,generation=0;
-let filtersCollapsed=false,filterToggle=null;
+let filtersCollapsed=false,filterToggle=null,playerPanel=null;
 let shirtIndex=null,shirtPending=null,shirtChecked=0,detailSerial=0;
 export function typicalAlertShirt(rows){
  if(!Array.isArray(rows))return null;
@@ -148,7 +149,7 @@ async function refresh(force=false){
  }
  pending=Promise.allSettled(['HC','HE'].map(async fed=>{
   const p=await packet(fed),rows=computeAlerts(p,fed);
-  return {fed,rows,categories:[...new Map(p.matches.map(m=>{const c=alertCategory(fed,m.category,m.competition);return [c.label,c]})).values()],season:p.season,asOf:p.asOf,agendaAsOf:p.agendaAsOf,final:p.matches.filter(m=>m.final).length,complete:p.matches.filter(m=>m.covered).length};
+  return {fed,rows,categories:[...new Map(p.matches.map(m=>{const c=alertCategory(fed,m.category,m.competition);return [c.label,c]})).values()],clubs:[...new Map(p.matches.flatMap(m=>[0,1].map(s=>[clubKey(fed,club(m,s)),club(m,s)]))).entries()].filter(([k,n])=>n&&norm(n)),season:p.season,asOf:p.asOf,agendaAsOf:p.agendaAsOf,final:p.matches.filter(m=>m.final).length,complete:p.matches.filter(m=>m.covered).length};
  })).then(rs=>{
   const items=rs.filter(r=>r.status==='fulfilled').map(r=>r.value);
   data={items,failed:['HC','HE'].filter(f=>!items.some(x=>x.fed===f))};checked=Date.now();updateCount();return data;
@@ -181,7 +182,7 @@ html body .zok-alerts-dialog.za-filters-collapsed :is(.za-rules,.za-filters,.zok
 html body .zok-alerts-dialog .za-mode-tabs button{min-width:0;width:100%;height:auto;min-height:40px;padding:5px 2px;font-size:14px;white-space:nowrap}
 html body .zok-alerts-dialog .za-filters>.za-player-slot{display:contents!important}
 html body .zok-alerts-dialog .za-filters>.za-player-slot>.zok-player-lookup{display:contents!important}
-html body .zok-alerts-dialog .za-filters .zok-player-inputrow{grid-column:2;min-width:0;gap:4px}
+html body .zok-alerts-dialog .za-filters .zok-player-inputrow{grid-column:1/-1;min-width:0;gap:4px}
 html body .zok-alerts-dialog .za-filters :is(.zok-player-options,.zok-player-result,.zok-player-inputrow + .zok-player-note){grid-column:1/-1;min-width:0}
 html body .zok-alerts-dialog .za-filters .zok-player-inputrow + .zok-player-note:empty{display:none!important}
 html body .zok-alerts-dialog .za-filters .zok-player-clear{flex:0 0 30px;width:30px;min-width:30px;height:40px;padding:0}
@@ -207,6 +208,14 @@ html body .zok-alerts-dialog .za-filters .za-full input[type=search]{display:blo
 html body .zok-alerts-dialog .za-card{padding:7px;display:grid;gap:4px;box-sizing:border-box}
 .za-card .za-compact-head,.za-card .za-compact-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}
 .za-card .za-player-name{display:flex;align-items:center;gap:5px;flex:1;min-width:0;line-height:1.2}
+body dialog.zok-alerts-dialog.za-player-open{display:flex;flex-direction:column;overflow:hidden;height:calc(100dvh - 105px)}
+body dialog.zok-alerts-dialog.za-inline.za-player-open{height:auto}
+.zok-alerts-dialog.za-player-open>:not(.za-player-panel){display:none!important}
+.za-player-panel{display:flex;flex:1;flex-direction:column;min-height:0;min-width:0}
+.za-player-panel>.za-head{flex:none}
+.za-player-frame{display:block;width:100%;border:0;flex:1;min-height:0;background:#102e48}
+html body .zok-alerts-dialog .za-card button.za-player-name{padding:0;border:0;border-radius:4px;background:none;color:inherit;min-height:24px;text-align:left;justify-content:flex-start;cursor:pointer}
+.za-card .za-player-name:focus-visible{outline:2px solid #fbc252;outline-offset:2px}
 .za-card .za-player-name-text{font-size:16px;font-weight:800;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .za-dorsal{box-sizing:border-box;display:grid;place-items:center;min-width:24px;width:auto;height:24px;padding:0 3px;border:1px solid #7998ac;border-radius:99px;color:#edf6ff;background:#102e48;font-weight:800;font-size:14px;flex:none}
 .za-card .za-pill{flex:none;gap:4px;font-size:14px}.za-card .za-card-count{display:inline-flex;align-items:center;gap:3px}
@@ -234,7 +243,6 @@ html body .zok-alerts-dialog .za-card :is(.za-compact-match,.za-compact-match sp
 html body .zok-alerts-dialog .za-card-detail :is(p,span,a,h4,div){font-size:14px!important;line-height:1.35}
 .za-card[data-expanded=true] .za-compact-teams>span:not(.za-team-divider),.za-card[data-expanded=true] .za-compact-category,.za-card[data-expanded=true] .za-compact-pending{white-space:normal;overflow-wrap:anywhere;overflow:visible}
 .za-card .za-detail-presence{display:flex;flex-wrap:wrap;gap:4px 7px;align-items:center;margin:3px 0}
-.za-card .za-detail-presence .za-detail-time{flex:0 0 auto;white-space:nowrap;color:#c5dbe8}
 .za-history-row{display:flex;align-items:baseline;gap:7px;min-width:0;margin:3px 0}
 .za-history-row span{min-width:0;flex:1;overflow-wrap:anywhere}
 .za-history-row a{flex:none}
@@ -250,7 +258,20 @@ function renderFilterVisibility(){
  const label=filtersCollapsed?'Mostra filtres i normativa':'Amaga filtres i normativa';
  filterToggle.setAttribute('aria-expanded',String(!filtersCollapsed));filterToggle.setAttribute('aria-label',label);filterToggle.title=label;
 }
-function header(){
+function closePlayerPanel(restore=true){
+ if(!playerPanel)return;const {panel,opener,scroll}=playerPanel;playerPanel=null;panel.remove();dialog.classList.remove('za-player-open');dialog.setAttribute('aria-labelledby','zok-alerts-title');
+ if(restore&&dialog.open){dialog.scrollTop=scroll;if(opener.isConnected)opener.focus({preventScroll:true});}
+}
+function openPlayerPanel(a,opener){
+ const pid=String(a.pid);
+ if(!(/^[1-9]\d*$/.test(pid)&&a.fed==='HC'||/^HE:[1-9]\d*$/.test(pid)&&a.fed==='HE'))return;
+ closePlayerPanel(false);
+ const panel=make('section',null,'za-player-panel'),head=make('header',null,'za-head'),title=make('h2','Fitxa del jugador');title.id='za-player-title';
+ const back=button('←',()=>closePlayerPanel(),'za-back');back.setAttribute('aria-label','Torna a Alertes');head.append(title,back);
+ const frame=make('iframe',null,'za-player-frame');frame.title='Fitxa de '+a.name;const url=new URL('jugadors.html',document.baseURI);url.searchParams.set('v','20261224-alert-player1');url.searchParams.set('playerId',pid);url.searchParams.set('playerFrame','1');frame.src=url.href;
+ panel.append(head,frame);playerPanel={panel,opener,scroll:dialog.scrollTop};dialog.append(panel);dialog.classList.add('za-player-open');dialog.setAttribute('aria-labelledby',title.id);dialog.scrollTop=0;back.focus();
+}
+function header(){closePlayerPanel(false);
  dialog.replaceChildren();const h=make('header',null,'za-head'),title=make('h2','Alertes');title.id='zok-alerts-title';const back=button('←',()=>dialog.close(),'za-back');back.setAttribute('aria-label','Torna enrere');
  const actions=make('div',null,'za-head-actions');filterToggle=button('',()=>{filtersCollapsed=!filtersCollapsed;renderFilterVisibility();if(filtersCollapsed){const focused=document.activeElement;if(focused&&focused.closest('.za-rules,.za-filters,.zok-ia-filterrow,div.zok-ia-details'))filterToggle.focus();}},'za-filter-toggle');
  const arrow=make('span');arrow.setAttribute('aria-hidden','true');filterToggle.append(arrow);actions.append(filterToggle,back);h.append(title,actions);dialog.append(h);renderFilterVisibility();
@@ -301,14 +322,14 @@ function countBadge(color,count){
 }
 function card(a){
  const c=make('article',null,'za-card');c.dataset.kind=a.kind;c.dataset.old=String(a.old);c.dataset.expanded='false';
- const h=make('header',null,'za-compact-head'),left=make('div',null,'za-player-name'),dorsal=make('span',null,'za-dorsal'),name=make('strong',a.name,'za-player-name-text'),right=make('span',null,'za-pill');
- dorsal.dataset.pid=String(a.pid);paintShirt(dorsal);name.title=a.name;left.append(dorsal,name);const reason=reasonText(a);right.title=reason;right.setAttribute('aria-label',reason);
+ const h=make('header',null,'za-compact-head'),left=button('',()=>openPlayerPanel(a,left),'za-player-name'),dorsal=make('span',null,'za-dorsal'),name=make('strong',a.name,'za-player-name-text'),right=make('span',null,'za-pill');
+ dorsal.dataset.pid=String(a.pid);paintShirt(dorsal);name.title=a.name;left.setAttribute('aria-label','Fitxa de '+a.name);left.append(dorsal,name);const reason=reasonText(a);right.title=reason;right.setAttribute('aria-label',reason);
  if(a.kind.startsWith('red'))right.append(countBadge('red',a.count));
  else{right.append(countBadge('blue',a.count));if(a.kind==='triple'){const red=a.history.at(-1)?.r;if(red>0)right.append(countBadge('red',red));}}
  h.append(left,right);
  const n=!a.expired?a.next:null,shown=n||(a.kind==='near'||a.expired?a.match:null),match=make('div',null,'za-compact-match');
  if(shown){
-  const date=make('span',fmt(shown.date).slice(0,5),'za-compact-date');date.title=fmt(shown.date)+(shown.time?' · '+shown.time:'');
+  const date=make('span',fmt(shown.date).slice(0,5),'za-compact-date');date.title=fmt(shown.date);
   const teams=make('span',null,'za-compact-teams'),home=make('span',compactTeamName(shown.home)),away=make('span',compactTeamName(shown.away));
   home.title=shown.home;away.title=shown.away;teams.title=shown.home+' – '+shown.away;teams.append(home,make('span','–','za-team-divider'),away);match.append(date,teams);
  }else match.append(make('span','Pendent','za-compact-date'),make('span',compactTeamName(a.team),'za-compact-pending'));
@@ -321,9 +342,8 @@ function card(a){
  detail.append(make('p',extraReason,'za-title'));
  if(a.expired)detail.append(make('p','Fase final tancada · no es trasllada a la lliga'));
  const check=nextActaPresence(a),href=n?.final?actLink(n,a.fed):'';
- if(check||shown?.time||href){const line=make('div',null,'za-detail-presence');
+ if(check||href){const line=make('div',null,'za-detail-presence');
   if(check)line.append(make('span',check.label));
-  if(shown?.time)line.append(make('span',shown.time,'za-detail-time'));
   if(href){const l=make('a','Acta');l.href=href;l.title='Acta del partit següent';l.setAttribute('aria-label','Acta del partit següent');l.target='_blank';l.rel='noopener noreferrer';line.append(l)}detail.append(line);}
  if(a.kind==='general')detail.append(make('p','Revisa tota la jornada i categories.'));
  if(a.fed==='HC'&&a.kind==='red')detail.append(make('p','Jornada actual i següent · CCDE.'));
@@ -342,16 +362,17 @@ async function showSanctions(force=false){
  const shirts=loadShirts();
  const d=await refresh(force);if(gen!==generation||tab!=='sanctions'||!dialog.open)return;
  body.replaceChildren();const fav=favoriteScope(),controls=make('div',null,'za-filters'),all=d.items.flatMap(x=>x.rows);
- const state={fed:currentFederation(),category:'',mode:'active',selected:null};let limit=50;
+ const state={fed:currentFederation(),category:'',club:'',mode:'active',selected:null};let limit=50;
  const filters=()=>{
-  const results=all.filter(a=>(state.fed==='all'||a.fed===state.fed)&&(!state.category||alertCategory(a.fed,a.category,a.competition).label===state.category)&&(state.selected===null||a.pid===state.selected.pid&&a.fed===state.selected.fed));
+  const results=all.filter(a=>(state.fed==='all'||a.fed===state.fed)&&(!state.category||alertCategory(a.fed,a.category,a.competition).label===state.category)&&(!state.club||clubKey(a.fed,a.club)===state.club)&&(state.selected===null||a.pid===state.selected.pid&&a.fed===state.selected.fed));
   return results.sort((a,b)=>Number(fav.match(b))-Number(fav.match(a)));
  };
  const [catWrap,cat]=select('Categoria',[['','Categoria: totes']],'',()=>{state.category=cat.value;paint()});
  const modes=make('div',null,'za-mode-tabs');modes.setAttribute('role','group');modes.setAttribute('aria-label','Mostra avisos');
  const modeValues=[['active','Sancions','Mostra sancions'],['near','A 1 blava','A una blava'],['history','Històric','Històric'],['all','Tots','Tots els avisos']];
  for(const [v,l,aria] of modeValues){const b=button(l,()=>{state.mode=v;for(const x of modes.children)x.setAttribute('aria-pressed',String(x.dataset.mode===v));paint()});b.dataset.mode=v;b.setAttribute('aria-label',aria);b.setAttribute('aria-pressed',String(v===state.mode));modes.append(b);}
- cat.setAttribute('aria-label','Categoria');controls.append(cat);
+ cat.setAttribute('aria-label','Categoria');const [,clubs]=select('Club',[['','Club: tots']],'',()=>{state.club=clubs.value;paint()});
+ clubs.setAttribute('aria-label','Club');controls.append(cat,clubs);
  const searchWrap=make('div',null,'za-player-slot');controls.append(searchWrap);
  const status=make('p',null,'za-note'),list=make('div',null,'za-list'),more=button('Més avisos',()=>{limit+=50;render()},'za-more');more.hidden=true;
  const rules=regulation(d),failure=make('div',null,'za-failure');body.append(rules,modes,controls,failure,status,list,more);
@@ -359,6 +380,16 @@ async function showSanctions(force=false){
  function updateCategories(){
   const categories=alertCategoryOptions(d.items.filter(a=>state.fed==='all'||a.fed===state.fed).flatMap(a=>a.categories));
   cat.replaceChildren();if(!categories.includes(state.category))state.category='';for(const v of ['',...categories]){const o=make('option',v||'Categoria: totes');o.value=v;cat.append(o)}cat.value=state.category;
+ }
+ function updateClubs(){
+  const opts=d.items.filter(x=>state.fed==='all'||x.fed===state.fed).flatMap(x=>x.clubs.map(([id,n])=>({id,n,fed:x.fed})));
+  opts.sort((a,b)=>Number(fav.clubs.has(norm(b.n)))-Number(fav.clubs.has(norm(a.n)))||a.n.localeCompare(b.n,'ca')||a.fed.localeCompare(b.fed));
+  const names=new Map();for(const x of opts)names.set(norm(x.n),(names.get(norm(x.n))||0)+1);
+  clubs.replaceChildren();if(!opts.some(x=>x.id===state.club))state.club='';
+  const any=make('option','Club: tots');any.value='';clubs.append(any);
+  const preferred=make('optgroup');preferred.label='Clubs favorits';const rest=make('optgroup');rest.label='Altres clubs';
+  for(const x of opts){const o=make('option',x.n+(names.get(norm(x.n))>1?' · '+x.fed:''));o.value=x.id;(fav.clubs.has(norm(x.n))?preferred:rest).append(o);}
+  if(preferred.children.length)clubs.append(preferred);if(rest.children.length)clubs.append(rest);clubs.value=state.club;
  }
  function render(){
   const rows=filters().filter(a=>state.mode==='all'||state.mode==='near'&&a.kind==='near'||state.mode==='history'&&a.old||state.mode==='active'&&!a.old&&a.kind!=='near');
@@ -368,13 +399,13 @@ async function showSanctions(force=false){
   for(const a of rows.slice(0,limit))list.append(card(a));more.hidden=rows.length<=limit;
  }
  function paint(){limit=50;render()}
- sanctionFedChange=()=>{if(gen!==generation)return;state.fed=currentFederation();if(state.selected&&state.fed!=='all'&&state.selected.fed!==state.fed)state.selected=null;playerLookup?.setFederation?.(state.fed);updateCategories();updateCoverage();paint()};
- updateCategories();updateCoverage();render();
+ sanctionFedChange=()=>{if(gen!==generation)return;state.fed=currentFederation();if(state.selected&&state.fed!=='all'&&state.selected.fed!==state.fed)state.selected=null;playerLookup?.setFederation?.(state.fed);updateCategories();updateClubs();updateCoverage();paint()};
+ updateCategories();updateClubs();updateCoverage();render();
  void shirts.then(()=>{if(gen===generation&&dialog.open&&tab==='sanctions')for(const el of list.querySelectorAll('.za-dorsal'))paintShirt(el);});
- import('./zonaok-alerts-player.js?v=20261224-alerts-cards2').then(m=>{if(gen!==generation||!dialog.open||tab!=='sanctions')return;playerLookup=m.mountAlertPlayerLookup(searchWrap,{federation:state.fed,alerts:all,onSelectionChange:selected=>{state.selected=selected;if(selected){state.category='';updateCategories();}paint();}});}).catch(()=>{if(gen===generation)searchWrap.textContent='Selector de jugadors no disponible.'});
+ import('./zonaok-alerts-player.js?v=20261224-alerts-cards2').then(m=>{if(gen!==generation||!dialog.open||tab!=='sanctions')return;playerLookup=m.mountAlertPlayerLookup(searchWrap,{federation:state.fed,alerts:all,onSelectionChange:selected=>{state.selected=selected;if(selected){state.category='';state.club='';updateCategories();updateClubs();}paint();}});}).catch(()=>{if(gen===generation)searchWrap.textContent='Selector de jugadors no disponible.'});
 }
 function ensure(){
- if(dialog)return;css();dialog=make('dialog',null,'zok-alerts-dialog');dialog.setAttribute('aria-labelledby','zok-alerts-title');dialog.addEventListener('close',()=>{generation++;info?.destroy?.();info=null;playerLookup?.destroy?.();playerLookup=null;sanctionFedChange=null;inlineCleanup?.();inlineCleanup=null;dialog.replaceChildren()});document.body.append(dialog);
+ if(dialog)return;css();dialog=make('dialog',null,'zok-alerts-dialog');dialog.setAttribute('aria-labelledby','zok-alerts-title');dialog.addEventListener('cancel',e=>{if(playerPanel){e.preventDefault();closePlayerPanel()}});dialog.addEventListener('close',()=>{closePlayerPanel(false);generation++;info?.destroy?.();info=null;playerLookup?.destroy?.();playerLookup=null;sanctionFedChange=null;inlineCleanup?.();inlineCleanup=null;dialog.replaceChildren()});document.body.append(dialog);
 }
 function showInlineFallback(){
  const mast=document.querySelector('main.app>.mast'),nav=document.querySelector('.zok-bottom-nav,.zok-jp-bottom');
