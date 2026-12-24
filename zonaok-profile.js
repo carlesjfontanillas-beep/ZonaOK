@@ -1,22 +1,171 @@
 (() => {
  'use strict';
- const profile=document.querySelector('.zok-profile');
- if(!profile)return;
- const summary=profile.querySelector('summary');
- document.addEventListener('click',event=>{
-  if(profile.open&&(!profile.contains(event.target)||event.target.closest('.zok-profile-action'))){
-   profile.open=false;
+ const profile=document.querySelector('.zok-profile'),mast=profile?.closest('.mast'),panel=profile?.querySelector('.zok-profile-panel'),summary=profile?.querySelector('summary');
+ if(!profile||!mast||!panel||!summary)return;
+ const root=document.documentElement,body=document.body;
+ const isHome=()=>!!document.getElementById('home-cards');
+ const make=(tag,cls,label)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(label!=null)el.textContent=label;return el};
+ const svg=(path,viewBox='0 0 24 24')=>{const el=document.createElementNS('http://www.w3.org/2000/svg','svg');el.setAttribute('viewBox',viewBox);el.setAttribute('fill','none');el.setAttribute('stroke','currentColor');el.setAttribute('stroke-width','1.8');el.setAttribute('stroke-linecap','round');el.setAttribute('stroke-linejoin','round');el.setAttribute('aria-hidden','true');el.setAttribute('focusable','false');el.innerHTML=path;return el};
+ const icons={
+  equips:()=>svg('<path d="M7 7H41V24Q39 37 24 44Q9 37 7 24Z"/><path d="M15 14L29 32H35L37 28H31L19 12M33 14L19 32H13L11 28H17L29 12" stroke="#b6d2e5"/><circle cx="24" cy="36" r="2" fill="#fbc252" stroke="none"/>','0 0 48 48'),
+  classificacions:()=>svg('<g fill="#fbc252" stroke="none" font-size="12" font-weight="bold" font-family="system-ui,sans-serif"><text x="8" y="13">1</text><text x="8" y="27">2</text><text x="8" y="41">3</text></g><path d="M20 9h20M20 23h20M20 37h20" stroke="#b6d2e5" stroke-width="4"/>','0 0 48 48'),
+  partits:()=>svg('<rect x="8" y="6" width="48" height="52" rx="6" stroke="#fbc252" stroke-width="3"/><path d="M15 19l4 4 7-8M33 19h15" stroke="#9ab6cf" stroke-width="3"/><circle cx="20" cy="33" r="5" fill="#52cf85" stroke="none"/><path d="M33 33h15" stroke="#52cf85" stroke-width="3"/><circle cx="20" cy="47" r="5" stroke="#fbc252" stroke-width="2"/><path d="M20 43v4l3 2M33 47h15" stroke="#fbc252" stroke-width="2.5"/>','0 0 64 64'),
+  jugadors:()=>svg('<circle cx="15" cy="12" r="7" stroke="#fbc252" stroke-width="2.5"/><path d="M3 36v-5q0-10 12-10t12 10v5" stroke="#fbc252" stroke-width="2.5"/><rect x="29" y="28" width="4" height="13" rx="1" fill="#9ab6cf" stroke="none"/><rect x="35" y="20" width="4" height="21" rx="1" fill="#9ab6cf" stroke="none"/><rect x="41" y="12" width="4" height="29" rx="1" fill="#fbc252" stroke="none"/>','0 0 48 48'),
+  amistos:()=>svg('<path d="M12 5v14M5 12h14"/>'),
+  entrenament:()=>svg('<path d="M12 5v14M5 12h14"/>'),
+  torneigs:()=>svg('<path d="M8 3h8v8a4 4 0 0 1-8 0V3ZM8 5H4v3a3 3 0 0 0 4 3m8-6h4v3a3 3 0 0 1-4 3m-4 4v5m-4 1h8"/>'),
+  invitacio:()=>svg('<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>'),
+  itinerari:()=>svg('<path d="M8 19 3 21V5l6-3 6 3 6-3v11M9 2v12M15 5v4"/><circle cx="10" cy="17" r="2"/><circle cx="20" cy="19" r="2"/><path d="M12 17h3a2 2 0 0 1 2 2h1"/>'),
+  preferencies:()=>svg('<circle cx="12" cy="12" r="3.1"/><path d="M9.6 3.5h4.8l.6 2.5 1.5.9 2.4-.7 2.4 4.1-1.8 1.8v1.8l1.8 1.8-2.4 4.1-2.4-.7-1.5.9-.6 2.5H9.6L9 20l-1.5-.9-2.4.7-2.4-4.1 1.8-1.8v-1.8l-1.8-1.8 2.4-4.1 2.4.7L9 6z" transform="translate(0 -1) scale(1 .96)"/>'),
+  ajuda:()=>svg('<path d="M8.8 8a3.3 3.3 0 0 1 6.4 1c0 2.5-3.2 2.5-3.2 5M12 17.5h.01"/>')
+ };
+ // Resolve and activate the actual existing controls; no second editor or
+ // parallel navigation implementation. From another page, enter Home first.
+ const select={
+  equips:'.zok-nav-fixed .zok-eq-nav',
+  classificacions:'.zok-nav-fixed [data-tab="classificacions"]',
+  partits:'.zok-nav-fixed #zok-nav-resultats-7dies,.zok-nav-fixed [data-tab="resultats"]',
+  jugadors:'.zok-nav-fixed #zok-nav-jugadors,.zok-nav-fixed [data-tab="players"]',
+  amistos:'.zok-friendly-menu-actions [aria-label="Afegir partit amistós"]',
+  entrenament:'.zok-friendly-menu-actions [aria-label="Afegir entrenament"]',
+  itinerari:'#zok-planning-open',
+  preferencies:'#zok-planning-prefs',
+  ajuda:'#zok-help-gallery-open'
+ };
+ const target=key=>{
+  if(key==='torneigs'||key==='invitacio')return [...document.querySelectorAll('.zok-friendly-menu-actions button')].find(x=>key==='torneigs'?x.textContent.trim()==='Torneigs':x.textContent.trim()==='Importa una invitació');
+  return select[key]?document.querySelector(select[key]):null;
+ };
+ const route=key=>{const u=new URL('index.html',location.href);u.searchParams.set('tab','home');u.searchParams.set('zokProfileShortcut',key);return u.href};
+ const activate=key=>{const source=target(key);if(source&&!source.disabled){source.click();return true}return false};
+ const pending=new URL(location.href).searchParams.get('zokProfileShortcut');
+ if(isHome()&&Object.hasOwn(icons,pending||'')){
+  const launch=()=>{let remaining=30;const attempt=()=>{const source=target(pending);if(source&&!source.disabled){const u=new URL(location.href);u.searchParams.delete('zokProfileShortcut');history.replaceState(history.state,'',u.href);activate(pending)}else if(--remaining>0)setTimeout(attempt,100)};setTimeout(attempt,0)};
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',launch,{once:true});else launch();
+ }
+ let built=false,active=false,restored=[],observer=null,navObserver=null,navFrame=0,favoritesGrid,consultGrid,preferredLink,heading;
+ panel.classList.add('zok-profile-dashboard');panel.setAttribute('role','region');panel.id=panel.id||'zok-profile-dashboard';panel.setAttribute('aria-labelledby','zok-profile-title');
+ summary.setAttribute('aria-controls',panel.id);
+ const labels=['Favorits','Notificacions','Circulars','Què és ZonaOK?','Guia ràpida','Preferències de planificació','Actualitzar'];
+ function glyph(button,node){
+  const g=make('span','zok-profile-glyph');g.setAttribute('aria-hidden','true');if(node)g.append(node);button.prepend(g);return g;
+ }
+ function original(button,label){
+  if(!button)return null;
+  const icon=Array.from(button.children).find(n=>!n.classList.contains('zok-circular-count'));
+  const badges=Array.from(button.children).filter(n=>n.classList.contains('zok-circular-count'));
+  const g=glyph(button,icon),l=make('span','zok-profile-label',label);
+  if(label==='Notificacions')l.classList.add('zok-profile-long-label');
+  button.replaceChildren(g,l,...badges);button.classList.add('zok-profile-tile');return button;
+ }
+ function cloneIcon(source,fallback){
+  if(!source)return fallback?.();
+  const leaf=source.querySelector('svg,img');
+  if(leaf){const copy=leaf.cloneNode(true);copy.removeAttribute('id');copy.removeAttribute('style');copy.removeAttribute('width');copy.removeAttribute('height');if(copy.tagName.toLowerCase()==='img')copy.alt='';return copy}
+  const text=source.querySelector('.nav-name,.nav-person,.club-icon')?.textContent?.trim()||'';
+  return text?make('span','zok-profile-symbol',text):fallback?.();
+ }
+ function tile(label,icon,onClick,source){
+  const b=make('button','zok-profile-action zok-profile-tile');b.type='button';b.title=label;b.setAttribute('aria-label',label);
+  const g=glyph(b,icon||make('span','zok-profile-symbol','☆'));
+  const initial=source?.querySelector('.nav-player-initial');
+  if(initial)g.append(make('b','zok-profile-initial',initial.textContent));
+  b.append(make('span','zok-profile-label'+(label==='Classificacions'?' zok-profile-long-label':''),label));
+  b.onclick=onClick;return b;
+ }
+ function shortcut(key,label){
+  const source=target(key),b=tile(label,cloneIcon(source,icons[key]),()=>{if(!activate(key))location.href=route(key)},source);
+  b.dataset.zokShortcut=key;return b;
+ }
+ function group(title,cls=''){
+  const section=make('section','zok-profile-group '+cls),h=make('h2','zok-profile-group-title',title),grid=make('div','zok-profile-grid');
+  section.append(h,grid);return {section,grid};
+ }
+ function favoriteSources(){const nav=document.querySelector('.zok-bottom-nav,.zok-jp-bottom');return nav?[...nav.querySelectorAll('.zok-nav-scroll .navbtn')]:[]}
+ function rebuildNav(){
+  if(!built)return;
+  consultGrid.replaceChildren(...[['equips','Equips'],['classificacions','Classificacions'],['partits','Partits'],['jugadors','Jugadors']].map(([key,label])=>shortcut(key,label)));
+  favoritesGrid.replaceChildren();
+  if(preferredLink)favoritesGrid.append(preferredLink);
+  for(const source of favoriteSources()){
+   const label=source.querySelector('strong')?.textContent?.trim()||source.title||source.getAttribute('aria-label');
+   if(!label)continue;
+   const orderId=source.dataset.navOrderId,tab=source.dataset.tab;
+   const b=tile(label,cloneIcon(source,()=>make('span','zok-profile-symbol','☆')),()=>{
+    const current=favoriteSources().find(x=>orderId?x.dataset.navOrderId===orderId:x.dataset.tab===tab);
+    if(current)current.click();
+   },source);
+   b.dataset.zokProfileFavorite='1';favoritesGrid.append(b);
   }
- });
- document.addEventListener('keydown',event=>{
-  if(event.key==='Escape'&&profile.open){
-   event.preventDefault();
-   profile.open=false;
-   summary.focus();
+ }
+ function build(){
+  if(built)return;
+  // Circulars consolidation and badges were installed by the existing script.
+  // Move the existing link/button nodes, retaining their event listeners and IDs.
+  const all=[...panel.querySelectorAll('.zok-profile-action')],byHref=p=>all.find(b=>(b.getAttribute('href')||'').split('?')[0]===p);
+  const favorite=byHref('favorits.html'),notifications=byHref('notificacions.html'),circ=byHref('circulars.html')||byHref('circulars-fecapa.html'),about=byHref('que-es-zonaok.html'),guide=byHref('ajuda.html');
+  const pref=all.find(b=>b.id==='zok-planning-prefs'),refresh=all.find(b=>b.id==='refresh-home');
+  const content=make('div','zok-profile-content'),bar=make('div','zok-profile-heading'),back=make('button','zok-profile-back');
+  heading=make('h1','','El meu perfil');heading.id='zok-profile-title';heading.tabIndex=-1;
+  back.type='button';back.title='Torna enrere';back.setAttribute('aria-label','Torna enrere');back.append(svg('<path d="m14 6-6 6 6 6M8 12h12"/>'));back.onclick=()=>close(true);
+  bar.append(heading,back);content.append(bar);
+  const consult=group('Consultes');consultGrid=consult.grid;content.append(consult.section);
+  const fav=group('Els meus favorits');favoritesGrid=fav.grid;preferredLink=original(favorite,labels[0]);content.append(fav.section);
+  const agenda=group('Agenda i planificació');
+  agenda.grid.append(shortcut('amistos','Partit amistós'),shortcut('entrenament','Entrenament'),shortcut('torneigs','Torneigs'),shortcut('itinerari','Itinerari'),shortcut('invitacio','Importa invitació'),pref?original(pref,labels[5]):shortcut('preferencies',labels[5]));
+  content.append(agenda.section);
+  const info=group('Informació i ajuda');
+  for(const b of [original(notifications,labels[1]),original(circ,labels[2]),original(about,labels[3]),original(guide,labels[4]),shortcut('ajuda','Ajuda')])if(b)info.grid.append(b);
+  content.append(info.section);
+  // Do not lose future menu actions. Preserve their current visibility rules.
+  const used=new Set([favorite,notifications,circ,about,guide,pref,refresh]);
+  const extra=all.filter(b=>!used.has(b));
+  if(extra.length){const other=group('Altres');for(const b of extra)other.grid.append(original(b,b.title||b.textContent.trim()));content.append(other.section)}
+  if(refresh){const admin=group('Administració','zok-profile-admin');admin.grid.append(original(refresh,labels[6]));content.append(admin.section)}
+  panel.replaceChildren(content);built=true;rebuildNav();
+ }
+ function measure(){
+  if(!active)return;
+  const nav=document.querySelector('.zok-bottom-nav,.zok-jp-bottom'),r=nav?.getBoundingClientRect(),top=mast.getBoundingClientRect().bottom;
+  const vh=Math.min(innerHeight,window.visualViewport?.height||innerHeight);
+  const bottom=r&&r.width>0&&r.height>0&&r.top>top?Math.min(vh,r.top):vh;
+  panel.style.setProperty('--zok-profile-height',Math.max(0,Math.floor(bottom-top))+'px');
+ }
+ function open(){
+  if(active)return;build();rebuildNav();active=true;
+  body.classList.add('zok-profile-hub-open');summary.setAttribute('aria-expanded','true');
+  panel.scrollTop=0;measure();
+  const dock=document.querySelector('.zok-bottom-nav,.zok-jp-bottom');
+  for(const n of mast.parentElement.children)if(n!==mast&&n!==dock&&!(dock&&n.contains(dock))&&!n.inert){n.inert=true;restored.push(n)}
+  if(typeof ResizeObserver==='function'){observer=new ResizeObserver(measure);observer.observe(mast);const nav=document.querySelector('.zok-bottom-nav,.zok-jp-bottom');if(nav)observer.observe(nav)}
+  const nav=document.querySelector('.zok-bottom-nav,.zok-jp-bottom');
+  if(nav&&typeof MutationObserver==='function'){
+   navObserver=new MutationObserver(()=>{if(!active||navFrame)return;navFrame=requestAnimationFrame(()=>{navFrame=0;if(active)rebuildNav()})});
+   navObserver.observe(nav,{childList:true,subtree:true});
   }
- });
- window.addEventListener('pageshow',()=>{profile.open=false});
+  window.addEventListener('resize',measure);window.visualViewport?.addEventListener('resize',measure);
+  heading?.focus({preventScroll:true});
+ }
+ function close(restore=false){
+  if(profile.open)profile.open=false;
+  if(!active)return;
+  active=false;body.classList.remove('zok-profile-hub-open');summary.setAttribute('aria-expanded','false');
+  for(const n of restored)n.inert=false;restored=[];
+  observer?.disconnect();navObserver?.disconnect();observer=null;navObserver=null;
+  if(navFrame)cancelAnimationFrame(navFrame);navFrame=0;
+  window.removeEventListener('resize',measure);window.visualViewport?.removeEventListener('resize',measure);
+  if(restore)summary.focus({preventScroll:true});
+ }
+ summary.setAttribute('aria-expanded','false');
+ profile.addEventListener('toggle',()=>profile.open?open():close(false));
+ // Release the dashboard before opening existing tools so their own focus,
+ // dialogs, navigation, and inert state remain authoritative.
+ panel.addEventListener('click',event=>{if(active&&event.target.closest('.zok-profile-action'))close(true)},true);
+ document.addEventListener('click',event=>{if(active&&!profile.contains(event.target))close(false)},true);
+ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&profile.open){event.preventDefault();close(true)}});
+ window.addEventListener('pageshow',()=>close(false));
 })();
+
 
 (() => {
  'use strict';
