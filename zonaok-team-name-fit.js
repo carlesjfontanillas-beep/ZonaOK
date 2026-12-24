@@ -46,6 +46,11 @@
     :is(#zok-team-fit-a#zok-team-fit-b,body) #home-cards:is([data-visors="1"],[data-visors="2"]) .match .teams .side:last-child strong {align-self:flex-end!important;}
     :is(#zok-team-fit-a#zok-team-fit-b,body) #home-cards:is([data-visors="1"],[data-visors="2"]) .match .teams .side > .crest {transform:translateX(var(--zok-crest-shift,0px))!important;}
     :is(#zok-team-fit-a#zok-team-fit-b,body) #home-cards:is([data-visors="1"],[data-visors="2"]) .match .teams .middle {align-self:start!important;margin-top:var(--zok-score-top,0px)!important;}
+    :is(#zok-team-fit-a#zok-team-fit-b,body) #home-cards[data-visors="2"] .match.zok-home-official {--zok-two-score-size:clamp(33.35px,9.2575vw,50.6px);}
+    :is(#zok-team-fit-a#zok-team-fit-b,body) #home-cards[data-visors="2"] .match.zok-home-official.zok-visor-tight {--zok-two-score-size:clamp(28.75px,8.05vw,43.7px);}
+    :is(#zok-team-fit-a#zok-team-fit-b,body) #home-cards[data-visors="2"] .match.zok-home-official .teams .middle {margin-top:calc(var(--zok-duel-two-crest) + 3.5px - var(--zok-two-score-size)/2)!important;}
+    :is(#zok-team-fit-a#zok-team-fit-b,body) #home-cards[data-visors="2"] .match.zok-home-official.zok-friendly-card .teams .middle {margin-top:calc(min(var(--zok-duel-two-crest),40px) + 3.5px - var(--zok-two-score-size)/2)!important;}
+    :is(#zok-team-fit-a#zok-team-fit-b,body) #home-cards[data-visors="2"] .match .teams {grid-template-columns:minmax(0,1fr) var(--zok-two-score-width,68px) minmax(0,1fr)!important;}
     :is(#zok-team-fit-a#zok-team-fit-b,body) #home-cards[data-visors="4"] .match .teams[data-zok-name-grid] {grid-template-columns:minmax(0,var(--zok-name-left)) var(--zok-name-score) minmax(0,var(--zok-name-right))!important;}
     :is(#zok-team-fit-a#zok-team-fit-b,body) :is(${compactSelector})[data-zok-compact-lines] {
       display:block!important;white-space:pre!important;overflow:hidden!important;
@@ -89,6 +94,14 @@
     const gap=parseFloat(getComputedStyle(teams).columnGap)||0, w=teams.clientWidth;if(!w||!middle)return;
     const widest=names.map(n=>{const m=textMeasure(n);return Math.max(0,...n.textContent.trim().split(/\s+/).map(m));});
     if(mode==='1'||mode==='2'){
+      if(mode==='2'){
+        const score=middle.querySelector(':scope > .score');
+        const mid=Math.min(w-2*gap-116,Math.max(68,w*.245,score?Math.ceil(textMeasure(score)(score.textContent.trim())+8):68));
+        if(mid>0){
+          const val=Math.ceil(mid)+'px';
+          if(teams.style.getPropertyValue('--zok-two-score-width')!==val)teams.style.setProperty('--zok-two-score-width',val);
+        }
+      }
       // Each club name stays entirely within its own column. The centre
       // column remains clear underneath the score, including on narrow phones.
       sides.forEach((side,i)=>{
@@ -103,7 +116,19 @@
         if(crest.style.getPropertyValue('--zok-crest-shift')!==value)crest.style.setProperty('--zok-crest-shift',value);
       });
       const crestH=Math.min(...sides.map(n=>n.querySelector('.crest')?.getBoundingClientRect().height||0));
-      const top=Math.floor((crestH-middle.getBoundingClientRect().height)/2)+'px';
+      let offset=(crestH-middle.getBoundingClientRect().height)/2;
+      if(mode==='2'&&teams.parentElement?.classList.contains('zok-home-official')){
+        const score=middle.querySelector(':scope > .score');
+        const anchors=sides.map((side,i)=>{
+          const crest=side.querySelector(':scope > .crest')?.getBoundingClientRect();
+          const name=names[i].getBoundingClientRect();
+          return crest?(crest.bottom+name.top)/2-side.getBoundingClientRect().top:NaN;
+        }).filter(Number.isFinite);
+        if(score&&anchors.length){
+          offset=Math.max(0,anchors.reduce((a,b)=>a+b,0)/anchors.length-score.getBoundingClientRect().height/2);
+        }
+      }
+      const top=Math.round(offset*10)/10+'px';
       if(teams.style.getPropertyValue('--zok-score-top')!==top)teams.style.setProperty('--zok-score-top',top);
       delete teams.dataset.zokNameGrid;
     }else if(mode==='4'){
@@ -111,14 +136,14 @@
       const score=middle.querySelector('.score'), state=middle.querySelector('.zok-duel-state');
       const scoreWidth=score?textMeasure(score)(score.textContent.trim())+8:54;
       const chipWidth=state?textMeasure(state)(state.textContent.trim())+14:0;
-      const mid=Math.min(currentMid,Math.max(54,Math.ceil(scoreWidth),Math.ceil(chipWidth)));
+      const mid=Math.min(w-2*gap-120,Math.max(54,Math.ceil(scoreWidth),Math.ceil(chipWidth)));
       const available=w-mid-2*gap, base=available/2;
       if(base<=0)return;
       const need=widest.map((v,i)=>v+(sides[i].querySelector('.crest')?.getBoundingClientRect().width||0)+(parseFloat(getComputedStyle(sides[i]).columnGap)||0)+4);
       let left=base,right=base;
       if(need[0]>base && need[1]<base){left=Math.min(available-need[1],need[0]);right=available-left;}
       else if(need[1]>base && need[0]<base){right=Math.min(available-need[0],need[1]);left=available-right;}
-      if(Math.abs(left-base)>1||currentMid-mid>1){
+      if(Math.abs(left-base)>1||Math.abs(currentMid-mid)>1){
         for(const [prop,val] of [['--zok-name-left',left],['--zok-name-right',right],['--zok-name-score',mid]]){
           const px=Math.floor(val)+'px';if(teams.style.getPropertyValue(prop)!==px)teams.style.setProperty(prop,px);
         }
