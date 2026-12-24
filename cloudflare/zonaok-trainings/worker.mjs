@@ -623,9 +623,106 @@ async function publicPhotoRoute(req,env,origin,url){
  }catch{return err('storage_unavailable',503);}
 }
 
+// Separate encrypted profile registry. No publisher/admin/backup credentials accepted.
+// D1 stores opaque authenticated ciphertext, key wraps, credential hashes and technical metadata only.
+const psId=/^[a-f0-9]{32}$/,psSecret=/^[a-f0-9]{64}$/,psHex=/^[a-f0-9]{64}$/;
+const psB64=(s,min,max)=>typeof s==='string'&&s.length>=min&&s.length<=max&&s.length%4===0&&/^[A-Za-z0-9+/]+={0,2}$/.test(s);
+const psPacket=(p,max=1200000)=>p&&Object.keys(p).length===2&&psB64(p.iv,16,16)&&psB64(p.ciphertext,24,max);
+const psPub=p=>psB64(p,300,800);
+const psWrap=p=>psB64(p,344,344); // RSA-OAEP 2048-bit encrypted 32-byte key
+const psHash=(profile,kind,id,secret)=>backupHash('ZonaOK profile v1:'+profile+':'+kind+':'+id+':'+secret);
+const psDevice=(d)=>d&&psId.test(d.id)&&psHex.test(d.hash)&&psPub(d.pub)&&psWrap(d.wrap);
+const psDDL='CREATE TABLE IF NOT EXISTS private_profiles_v1 (id TEXT PRIMARY KEY, rev INTEGER NOT NULL, state TEXT NOT NULL)';
+async function profileSyncRoute(req,env,origin,url){
+ const err=(error,status)=>reply({error},status,origin),ok=x=>reply({schema:'zonaok-profile-sync-v1',...x},200,origin);
+ if(!origins.has(origin)||url.search)return err('origin',403);
+ if(req.method==='OPTIONS')return new Response(null,{status:204,headers:headersFor(origin)});
+ if(req.method!=='POST'||(req.headers.get('content-type')||'').split(';')[0]!=='application/json')return err('method',405);
+ if(env.PROFILE_SYNC_ENABLED!=='yes'||!env.TRAININGS)return err('not_enabled',503);
+ const db=env.TRAININGS;
+ try{
+  const p=await body(req,1350000);
+  if(!p||!psId.test(p.profile)||typeof p.action!=='string')return err('payload',400);
+  const a=p.action,id=p.profile,now=Date.now();
+  if(a==='availability')return ok({enabled:true});
+  // Creation and unauthenticated probes are rate limited using independent quota table.
+  if(['create','invite-read','join','recover-read','recover'].includes(a)){
+   const ip=await backupHash('ZonaOK profile quota:'+String(env.TRAINING_PUBLISH_KEY||'')+':'+(req.headers.get('CF-Connecting-IP')||'unknown'));
+   await db.prepare('CREATE TABLE IF NOT EXISTS private_profile_quota_v1 (bucket TEXT PRIMARY KEY, expires INTEGER NOT NULL, hits INTEGER NOT NULL)').run();
+   const min=Math.floor(now/60000);
+   const quota=await db.prepare('INSERT INTO private_profile_quota_v1 (bucket,expires,hits) VALUES (?,?,1) ON CONFLICT(bucket) DO UPDATE SET hits=hits+1 WHERE hits<20').bind(ip+':'+min,(min+2)*60000).run();
+   if(!quota.meta?.changes)return err('rate',429);
+   if(a==='create'){
+    const day=Math.floor(now/86400000);
+    for(const [bucket,limit] of [['create:'+ip+':'+day,20],['create:global:'+day,1000]]){
+     const result=await db.prepare('INSERT INTO private_profile_quota_v1 (bucket,expires,hits) VALUES (?,?,1) ON CONFLICT(bucket) DO UPDATE SET hits=hits+1 WHERE hits<?').bind(bucket,(day+2)*86400000,limit).run();
+     if(!result.meta?.changes)return err('rate',429);
+    }
+   }
+   await db.prepare('DELETE FROM private_profile_quota_v1 WHERE expires<?').bind(now).run();
+  }
+  await db.prepare(psDDL).run();
+  if(a==='create'){
+   const d=p.device,r=p.recovery;
+   if(!psDevice(d)||!r||!psHex.test(r.hash)||!psPub(r.pub)||!psWrap(r.wrap)||!psPacket(r.sealed,12000)||!psPacket(p.packet))return err('payload',422);
+   const state={epoch:1,packet:p.packet,devices:{[d.id]:{hash:d.hash,pub:d.pub,wrap:d.wrap,added:now}},recovery:{hash:r.hash,pub:r.pub,wrap:r.wrap,sealed:r.sealed},invite:null};
+   const row=await db.prepare('INSERT INTO private_profiles_v1(id,rev,state) VALUES (?,1,?) ON CONFLICT(id) DO NOTHING RETURNING rev').bind(id,JSON.stringify(state)).first();
+   return row?ok({rev:1,epoch:1}):err('conflict',409);
+  }
+  const row=await db.prepare('SELECT rev,state FROM private_profiles_v1 WHERE id=?').bind(id).first();
+  if(!row)return err('permission',401);
+  const s=JSON.parse(row.state), rev=row.rev;
+  const auth=/^Bearer ([a-f0-9]{32})\.([a-f0-9]{64})$/.exec(req.headers.get('authorization')||'');
+  const hash=auth&&await psHash(id,'device',auth[1],auth[2]);
+  const d=auth&&s.devices[auth[1]];
+  const authorized=!!d&&d.hash===hash;
+  const own=auth?.[1];
+  const info=dev=>({rev,epoch:s.epoch,packet:s.packet,wrap:s.devices[dev].wrap,devices:Object.entries(s.devices).map(([id,v])=>({id,pub:v.pub,added:v.added})),recoveryPub:s.recovery.pub});
+  const save=async next=>{
+   const hit=await db.prepare('UPDATE private_profiles_v1 SET rev=rev+1,state=? WHERE id=? AND rev=? RETURNING rev').bind(JSON.stringify(next),id,rev).first();
+   return hit?ok({rev:hit.rev,epoch:next.epoch}):err('conflict',409);
+  };
+  if(a==='invite-read'||a==='join'){
+   const i=s.invite;
+   if(!i||i.expires<=now||!psId.test(p.invite)||p.invite!==i.id||!psSecret.test(p.secret)||await psHash(id,'invite',i.id,p.secret)!==i.hash)return err('permission',401);
+   if(a==='invite-read')return ok({rev,epoch:s.epoch,sealed:i.sealed});
+   if(p.rev!==rev||p.epoch!==s.epoch)return err('conflict',409);
+   if(!psDevice(p.device)||s.devices[p.device.id]||Object.keys(s.devices).length>=12)return err('device',422);
+   const n=p.device;return save({...s,invite:null,devices:{...s.devices,[n.id]:{hash:n.hash,pub:n.pub,wrap:n.wrap,added:now}}});
+  }
+  if(a==='recover-read'||a==='recover'){
+   if(!psSecret.test(p.secret)||await psHash(id,'recovery','',p.secret)!==s.recovery.hash)return err('permission',401);
+   if(a==='recover-read')return ok({rev,epoch:s.epoch,sealed:s.recovery.sealed,wrap:s.recovery.wrap,pub:s.recovery.pub});
+   if(p.rev!==rev||p.epoch!==s.epoch)return err('conflict',409);
+   if(!psDevice(p.device)||s.devices[p.device.id]||Object.keys(s.devices).length>=12)return err('device',422);
+   const n=p.device;return save({...s,invite:null,devices:{...s.devices,[n.id]:{hash:n.hash,pub:n.pub,wrap:n.wrap,added:now}}});
+  }
+  if(!authorized)return err('permission',401);
+  if(a==='read')return ok(info(own));
+  if(p.rev!==rev||p.epoch!==s.epoch)return err('conflict',409);
+  if(a==='write'&&psPacket(p.packet))return save({...s,packet:p.packet});
+  if(a==='invite'&&psId.test(p.invite)&&psHex.test(p.hash)&&psPacket(p.sealed,3000))return save({...s,invite:{id:p.invite,hash:p.hash,sealed:p.sealed,expires:now+5*60000}});
+  // Revocation and key rotation use one atomic revision, invalidating any pending invitation.
+  if(a==='revoke'&&psId.test(p.target)&&s.devices[p.target]&&psPacket(p.packet)&&psWrap(p.recoveryWrap)){
+   const remaining=Object.keys(s.devices).filter(id=>id!==p.target);
+   if(!p.wraps||Object.keys(p.wraps).length!==remaining.length||!remaining.every(id=>psWrap(p.wraps[id])))return err('wraps',422);
+   const devices=Object.fromEntries(remaining.map(id=>[id,{...s.devices[id],wrap:p.wraps[id]}]));
+   return save({...s,epoch:s.epoch+1,devices,invite:null,packet:p.packet,recovery:{...s.recovery,wrap:p.recoveryWrap}});
+  }
+  if(a==='rotate-recovery'&&psPacket(p.packet)&&p.recovery&&psHex.test(p.recovery.hash)&&psPub(p.recovery.pub)&&psWrap(p.recovery.wrap)&&psPacket(p.recovery.sealed,12000)){
+   const ids=Object.keys(s.devices);
+   if(!p.wraps||Object.keys(p.wraps).length!==ids.length||!ids.every(id=>psWrap(p.wraps[id])))return err('wraps',422);
+   const devices=Object.fromEntries(ids.map(id=>[id,{...s.devices[id],wrap:p.wraps[id]}]));
+   return save({...s,epoch:s.epoch+1,devices,invite:null,packet:p.packet,recovery:{hash:p.recovery.hash,pub:p.recovery.pub,wrap:p.recovery.wrap,sealed:p.recovery.sealed}});
+  }
+  return err('action',400);
+ }catch{return err('storage_unavailable',503);}
+}
+
 export default {async fetch(req,env){
  const origin=req.headers.get('origin')||'', url=new URL(req.url);
  const err=(error,status)=>reply({error},status,origin);
+ if(url.pathname==='/v1/profile-sync')return profileSyncRoute(req,env,origin,url);
  if(url.pathname==='/v1/photos')return publicPhotoRoute(req,env,origin,url);
  if(url.pathname==='/v1/tournaments')return tournamentRoute(req,env,origin,url);
  const privateMatch=/^\/v1\/private-backups\/(friendlies|trainings)$/.exec(url.pathname);

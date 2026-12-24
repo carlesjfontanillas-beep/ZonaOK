@@ -1223,6 +1223,81 @@ function syncPrivateEvents(){
  return backupRun;
 }
 
+// Private profile adapter: authoritative per-installation records only.
+root.ZonaOKProfileEvents={
+ async snapshot(){
+  const result={};
+  for(const [kind,spec] of Object.entries(privateSpecs)){
+   const r=await loadPrivateRecord(spec);
+   const rows=r.raw===null?[]:spec.decodeRows(r.raw);
+   result[kind]={raw:r.raw,rows,...(kind==='trainings'?{notes:Object.fromEntries(rows.map(row=>[row.id,deviceTrainingNote(row.id)]))}:{})};
+  }
+  const inviteKey=root.ZonaOKPrivateInvites?.storeKey;
+  if(inviteKey){
+   const raw=root.localStorage.getItem(inviteKey),list=raw===null?[]:JSON.parse(raw);
+   if(!Array.isArray(list)||list.length>500)throw Error('Registre d’invitacions no vàlid.');
+   const rows=[];
+   for(const entry of list){
+    if(!/^invite-[0-9a-f]{48}$/.test(entry?.id||''))throw Error('Invitació no vàlida.');
+    const packet=root.ZonaOKPrivateInvites.verify(entry.packet,(kind,row)=>kind==='training'?cleanTraining(row):cleanRow(row));
+    const hash=backupHex(await root.crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(packet))));
+    if(entry.id!=='invite-'+hash.slice(0,48))throw Error('Identitat d’invitació no vàlida.');
+    rows.push({id:entry.id,packet});
+   }
+   result.invites={raw,rows};
+  }else result.invites={raw:null,rows:[]};
+  return result;
+ },
+ async apply(expected,rows,notes={},invites=[]){
+  // Validate both packets before writing either one. Existing backup keys and
+  // public records remain untouched; normal private write records deletions.
+  const packets={};
+  for(const [kind,spec] of Object.entries(privateSpecs))packets[kind]=spec.encodeRows(rows[kind]);
+  const inviteKey=root.ZonaOKPrivateInvites?.storeKey;
+  if(invites.length>500||(!inviteKey&&invites.length))throw Error('Registre d’invitacions no disponible.');
+  if(inviteKey&&root.localStorage.getItem(inviteKey)!==expected.invites?.raw)throw Error('Les invitacions han canviat. Torna a sincronitzar.');
+  for(const entry of invites){
+   const packet=root.ZonaOKPrivateInvites.verify(entry.packet,(kind,row)=>kind==='training'?cleanTraining(row):cleanRow(row));
+   const hash=backupHex(await root.crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(packet))));
+   if(entry.id!=='invite-'+hash.slice(0,48))throw Error('Identitat d’invitació no vàlida.');
+  }
+  for(const [kind,spec] of Object.entries(privateSpecs)){
+   const r=await loadPrivateRecord(spec);
+   if(r.raw!==expected[kind].raw)throw Error('El registre privat ha canviat. Torna a sincronitzar.');
+   if(kind==='trainings'&&Object.entries(expected[kind].notes||{}).some(([id,note])=>deviceTrainingNote(id)!==note))throw Error('Una nota privada ha canviat. Torna a sincronitzar.');
+  }
+  if(!root.indexedDB)throw Error('Magatzem privat no disponible.');
+  // Read/check/update both event records in one IndexedDB transaction. If any
+  // native editor or old backup raced the sync, abort without changing either.
+  const next=await new Promise((resolve,reject)=>{
+   const open=root.indexedDB.open('zonaok-private-backup-v1',1),result={};let failed=null;
+   open.onerror=open.onblocked=()=>reject(Error('Magatzem privat no disponible.'));
+   open.onsuccess=()=>{
+    const db=open.result,tx=db.transaction('device','readwrite'),st=tx.objectStore('device');
+    for(const [kind,spec] of Object.entries(privateSpecs)){
+     const req=st.get(privateRecordField(kind));
+     req.onsuccess=()=>{try{
+      const current=req.result;
+      if(!current||current.raw!==expected[kind].raw)throw Error('El registre privat ha canviat. Torna a sincronitzar.');
+      if((current.raw===null&&rows[kind].length===0)||packets[kind]===current.raw){result[kind]=current;return;}
+      const record=privateEditedSnapshot(current,current.raw,packets[kind],spec.decodeRows);
+      st.put(record,privateRecordField(kind));result[kind]=record;
+     }catch(e){failed=e;tx.abort();}};
+    }
+    tx.oncomplete=()=>{db.close();resolve(result);};
+    tx.onabort=tx.onerror=()=>{db.close();reject(failed||Error('No s’ha pogut desar el registre privat.'));};
+   };
+  });
+  for(const [kind,spec] of Object.entries(privateSpecs)){privateRecords[kind]=next[kind];mirrorPrivate(spec,next[kind]);}
+  void syncPrivateEvents();
+  for(const row of rows.trainings){const current=deviceTrainingNote(row.id),next=notes[row.id]||'';if(current!==next){if(current!==(expected.trainings.notes?.[row.id]||''))throw Error('Una nota privada ha canviat. Torna a sincronitzar.');writeTrainingNote(root.localStorage,row.id,next);}}
+  if(inviteKey&&(invites.length||expected.invites?.raw!==null)){
+   if(root.localStorage.getItem(inviteKey)!==expected.invites?.raw)throw Error('Les invitacions han canviat. Torna a sincronitzar.');
+   root.localStorage.setItem(inviteKey,JSON.stringify(invites));
+  }
+  paint();
+ }
+};
 const attached=new Map();
 function readPrivate(spec,label){
  try{const raw=privateRecords[spec.kind]?privateRecords[spec.kind].raw:legacyItem(spec.storageKey);
@@ -2181,15 +2256,28 @@ function statsEditor(record,getTeam){
 function dateTimeFields(record,kind){
  const date=make('input');date.type='date';date.required=true;date.min='2000-01-01';date.max='2099-12-31';
  const today=localNow().slice(0,10),w=week||range();date.value=record?.date||(today>=w.start&&today<=w.end?today:w.start);
- const time=make('input');time.type='time';time.required=true;time.step='60';time.value=record?.time||'';
+ const [savedHour='',savedMinute='']=(record?.time||'').split(':');
+ const hour=make('select','zok-clock-hour'),minute=make('select','zok-clock-minute'),pair=make('div','zok-clock-pair');
+ const buildTime=(select,n,placeholder,label,value)=>{
+   select.setAttribute('aria-label',label);select.required=true;
+   select.append(new Option(placeholder,''));for(let i=0;i<n;i++){const v=pad(i);select.append(new Option(v,v));}
+   select.value=value;
+   select.style.cssText=`appearance:none;-webkit-appearance:none;box-sizing:border-box;width:100%;min-width:0;height:34px;min-height:34px;border:1px solid #7597b0;border-radius:8px;background:#183d5b;color:#edf6ff;text-align:center;padding:0 12px 0 3px;font-size:14px;font-variant-numeric:tabular-nums;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='m2 3 3 3 3-3' fill='none' stroke='%23edf6ff' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:9px;background-position:right 3px center;`;
+ };
+ // Native select menus are deliberately used: Safari/iOS gives a familiar
+ // picker without opening the keyboard, and every exact minute is available.
+ buildTime(hour,24,'HH','Hora (hores)',savedHour);buildTime(minute,60,'MM','Hora (minuts)',savedMinute);
+ pair.style.cssText='display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;align-items:center;min-width:0';
+ pair.append(hour,minute);
+ const time={get value(){return hour.value!==''&&minute.value!==''?hour.value+':'+minute.value:'';}};
  const d=make('label','','Data'),t=make('label','','Hora'),length=make('label','','Durada'),duration=make('select','zok-duration-select');
  const options=['',...DURATION_STEPS.map(String)];
  if(kind==='training'&&record?.allDay===true)options.unshift('legacy');
  for(const value of options)duration.append(new Option(value==='legacy'?'Tot el dia':value?durationLabel(Number(value)):'Sense',value));
  duration.value=record?.allDay?'legacy':String(record?.durationMinutes??(kind==='friendly'?120:''));
- d.append(date);t.append(time);length.append(duration);
+ d.append(date);t.append(pair);length.append(duration);
  const line=make('div','zok-friendly-clock zok-friendly-clock-duration');line.append(d,t,length);
- const sync=()=>{time.disabled=duration.value==='legacy';time.required=!time.disabled;};
+ const sync=()=>{for(const select of [hour,minute]){select.disabled=duration.value==='legacy';select.required=!select.disabled;select.style.opacity=select.disabled?'.42':'1';}};
  duration.addEventListener('change',sync);sync();
  return {line,date,time,duration};
 }

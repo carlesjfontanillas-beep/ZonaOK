@@ -6,6 +6,7 @@ const defaults={people:['Pare','Mare'],origin:'',destination:'',call:75,duration
 const limit=(v,min,max,base)=>v!==''&&v!=null&&Number.isFinite(Number(v))?Math.min(max,Math.max(min,Math.round(Number(v)))):base;
 const clean=v=>String(v??'').trim().slice(0,200);
 const object=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};
+let prefsTab='itinerary';
 let state=fresh(),storageError=false,dialog,items=[],view='plan',pickerQuery='',pickerDay='',pickerShowExisting=false,pickerLimit=40,pickerLoading=false,pickerNotice='',pickerEpoch=0,sharePreview=false,includeHome=false,calculating=false,calcStatus='',geoOptions=new Map(),imageURL='',savedNotice='';
 const backupName='zonaok-planning-reserva-v1', backupStore='planning';
 let lastBackup='',storageProblem='',restoreMessage='',openSequence=0,backupPending=Promise.resolve();
@@ -292,7 +293,7 @@ async function open(mode){
   storageProblem=found.problem;restoreMessage=found.restore;
   if(found.value){state=found.value;keepLocalBackup(state);}
  }
- items=collect();view=mode;sharePreview=false;includeHome=false;savedNotice='';render();if(!dialog.open&&!window.ZonaOKAppDialogs?.open(dialog))dialog.showModal();
+ items=collect();view=mode;if(mode==='prefs')prefsTab='itinerary';sharePreview=false;includeHome=false;savedNotice='';render();if(!dialog.open&&!window.ZonaOKAppDialogs?.open(dialog))dialog.showModal();
 }
 function render(){
  if(imageURL){URL.revokeObjectURL(imageURL);imageURL='';}
@@ -301,7 +302,15 @@ function render(){
  else if(storageError)dialog.append(paragraph('No s’han pogut desar les dades al dispositiu.','zpl-warning'));
  if(restoreMessage)dialog.append(paragraph(restoreMessage,'zpl-muted'));
  if(sharePreview){renderShare(calculate(items,state));return;}
- if(view==='prefs'){renderPrefs();return;}
+ if(view==='prefs'){
+ const tabs=el('div','zps-tabs');tabs.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:7px 0';tabs.setAttribute('role','tablist');
+ for(const [tab,label] of [['itinerary','Itinerari'],['profile','Perfil i dispositius']]){
+  const b=btn(label,async()=>{if(tab==='itinerary'&&prefsTab==='profile'){const current=await recoverPlanning();if(current.value){state=current.value;keepLocalBackup(state);}}prefsTab=tab;render();});b.type='button';b.style.cssText='min-height:44px;font-size:14px;'+(prefsTab===tab?'border-color:#ffc76f;color:#ffc76f;font-weight:800':'');b.setAttribute('role','tab');b.setAttribute('aria-selected',String(prefsTab===tab));tabs.append(b);
+ }
+ dialog.append(tabs);
+ if(prefsTab==='profile'){const box=el('div','zps-panel');dialog.append(box);if(window.ZonaOKProfileSync?.mount)window.ZonaOKProfileSync.mount(box);else box.append(paragraph('Perfil privat no disponible. Les dades es mantenen al dispositiu.'));}else renderPrefs();
+ return;
+}
  if(view==='picker'){renderPicker();return;}
  renderPlan();
 }
@@ -313,7 +322,7 @@ function prefIcon(node,kind){
 }
 function renderPrefs(){
  const panel=el('div','zpl-prefs');dialog.append(panel);
- const privacy=el('details','zpl-box zpl-prefs-help zpl-prefs-privacy');privacy.append(prefIcon(el('summary','','Privadesa'),'lock'),paragraph('No es publiquen ni es sincronitzen les preferències. En prémer Calcular, les ubicacions necessàries s’envien a Geoapify; els noms de les persones i convocatòries no.'));panel.append(privacy);
+ const privacy=el('details','zpl-box zpl-prefs-help zpl-prefs-privacy');privacy.append(prefIcon(el('summary','','Privadesa'),'lock'),paragraph('Les preferències no es publiquen. Si actives el perfil privat, se sincronitzen xifrades entre els dispositius vinculats. En prémer Calcular, les ubicacions necessàries s’envien a Geoapify; els noms de les persones i convocatòries no.'));panel.append(privacy);
  const peopleBox=el('section','zpl-box zpl-prefs-role');
  peopleBox.append(prefIcon(el('h3','','Persones'),'person'));
  const people=el('div','zpl-grid zpl-prefs-grid');
@@ -413,7 +422,7 @@ function renderPlan(){
  const calc=btn(calculating?'Calculant…':'Calcular trajectes',()=>void calculateRoutes(),'zpl-primary');calc.disabled=calculating;heading.append(calc);dialog.append(heading);
  if(plan.unassigned.length)dialog.append(paragraph(plan.unassigned.length+' activitat(s) sense persona assignada.','zpl-warning'));
  if(!state.origin)dialog.append(paragraph('Indica el punt de sortida a Preferències.','zpl-warning'));
- const info=foldBox('route-info','Ubicacions a Geoapify · Privadesa',false,'zpl-info');info.box.append(paragraph('Temps estimats per carretera, sense trànsit en directe. En calcular, només s’envien les ubicacions a Geoapify; les preferències i el planning es desen al dispositiu.'));
+ const info=foldBox('route-info','Ubicacions a Geoapify · Privadesa',false,'zpl-info');info.box.append(paragraph('Temps estimats per carretera, sense trànsit en directe. En calcular, només s’envien les ubicacions a Geoapify; les preferències i el planning es desen al dispositiu i, si has activat el perfil privat, també xifrats al núvol.'));
  const status=paragraph(calcStatus,calcStatus?'zpl-status':'zpl-muted');status.id='zpl-calc-status';dialog.append(status);
  if(geoOptions.size)renderGeoOptions(plan);
  for(const [idx,d] of plan.days.entries()){
