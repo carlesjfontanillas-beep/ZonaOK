@@ -10,7 +10,7 @@ async function load(fed){
   }catch{}
   if(!p){const r=await fetch(url,{cache:'no-cache'});if(!r.ok)throw Error('No disponible');p=await r.json();}
   if(p.schema!=='zonaok-cards-lookup-v1'||p.federacio!==fed||!Array.isArray(p.players)||!Array.isArray(p.teams))throw Error('Dades no vàlides');
-  return p.players.map(([pid,name,rows])=>({pid,name,fed,rows,teams:p.teams,search:norm(name+' '+rows.map(r=>p.teams[r[0]]?.[1]||'').join(' '))}));
+  return p.players.map(([pid,name,rows])=>({pid,name,fed,rows,teams:p.teams,search:norm(name)}));
  })();
  assets.set(fed,{at:Date.now(),promise:pending});try{return await pending;}catch(e){if(assets.get(fed)?.promise===pending)assets.delete(fed);throw e;}
 }
@@ -29,6 +29,10 @@ function style(){
 .zok-player-options{display:grid;gap:3px;max-height:min(38vh,320px);overflow-y:auto;overscroll-behavior:contain}
 .zok-player-options[hidden],.zok-player-clear[hidden],.zok-player-result[hidden]{display:none}
 .zok-player-option{padding:9px 10px;text-align:left;border:1px solid #527b9b;border-radius:7px;background:#173d59;min-width:0;display:grid;gap:3px;font-size:14px}
+html body .zok-alerts-dialog .zok-player-lookup .zok-player-options{grid-auto-rows:max-content;align-content:start}
+html body .zok-alerts-dialog .zok-player-lookup .zok-player-option{display:flex!important;flex-direction:column;justify-content:center;align-items:flex-start;box-sizing:border-box;width:100%!important;height:auto!important;min-height:48px!important;max-height:none!important;min-width:0;flex:none;white-space:normal!important;text-align:left!important;overflow-wrap:anywhere;line-height:1.3!important;padding:9px 10px!important;gap:3px}
+html body .zok-alerts-dialog .zok-player-lookup .zok-player-option :is(strong,small){display:block;max-width:100%;width:100%;white-space:normal!important;overflow-wrap:anywhere;line-height:1.3!important}
+
 .zok-player-option[aria-selected=true],.zok-player-option:focus-visible{outline:2px solid #e8c369;outline-offset:-2px}
 .zok-player-option small,.zok-player-note{font-size:14px;opacity:.85}
 .zok-player-result{display:grid;gap:7px;min-width:0}
@@ -47,7 +51,7 @@ export function mountAlertPlayerLookup(host,{federation='all',alerts=[],onSelect
  style();let fed=canonical(federation),rows=[],chosen=null,active=-1,options=[],generation=0,dead=false,loading=false,failed=[],loaded=false;
  const outer=el('div','zok-player-lookup'),line=el('div','zok-player-inputrow'),search=el('input'),clear=el('button','zok-player-clear','×'),status=el('div','zok-player-note'),list=el('div','zok-player-options'),result=el('div','zok-player-result');
  const token='zok-alert-players-'+Math.random().toString(36).slice(2);
- search.type='search';search.placeholder='Selecciona un jugador';search.autocomplete='off';search.setAttribute('aria-label','Selecciona un jugador');search.setAttribute('role','combobox');search.setAttribute('aria-autocomplete','list');search.setAttribute('aria-controls',token);search.setAttribute('aria-expanded','false');
+ search.type='text';search.inputMode='search';search.placeholder='Cerca jugador';search.autocomplete='off';search.setAttribute('aria-label','Selecciona un jugador');search.setAttribute('role','combobox');search.setAttribute('aria-autocomplete','list');search.setAttribute('aria-controls',token);search.setAttribute('aria-expanded','false');
  list.id=token;list.setAttribute('role','listbox');list.hidden=true;status.setAttribute('aria-live','polite');clear.type='button';clear.setAttribute('aria-label','Esborra la selecció');clear.hidden=true;result.hidden=true;
  line.append(search,clear);outer.append(line,status,list,result);host.replaceChildren(outer);
  function popup(show){list.hidden=!show;search.setAttribute('aria-expanded',String(show));if(!show){active=-1;search.removeAttribute('aria-activedescendant');}}
@@ -82,7 +86,7 @@ export function mountAlertPlayerLookup(host,{federation='all',alerts=[],onSelect
   const suffix=failed.map(f=>f+': dades no disponibles').join(' · ');
   status.textContent=suffix;
   if(q.length<2){popup(false);return;}
-  options=rows.filter(p=>parts.every(word=>p.search.includes(word))).sort((a,b)=>Number(norm(b.name).startsWith(q))-Number(norm(a.name).startsWith(q))||a.name.localeCompare(b.name,'ca')).slice(0,30);
+  options=rows.filter(p=>parts.every(word=>p.search.includes(word))).sort((a,b)=>Number(b.search.startsWith(q))-Number(a.search.startsWith(q))||a.name.localeCompare(b.name,'ca')).slice(0,30);
   list.replaceChildren();active=-1;
   for(const [i,p] of options.entries()){
    const b=el('button','zok-player-option');b.type='button';b.id=token+'-'+i;b.setAttribute('role','option');b.setAttribute('aria-selected','false');b.append(el('strong','',p.name),el('small','',p.fed+' · '+describe(p)));b.addEventListener('click',()=>select(p));list.append(b);
@@ -94,10 +98,13 @@ export function mountAlertPlayerLookup(host,{federation='all',alerts=[],onSelect
   loading=true;const g=++generation;draw();const feds=allowed(fed),all=await Promise.allSettled(feds.map(load));
   if(dead||g!==generation)return;rows=all.flatMap(x=>x.status==='fulfilled'?x.value:[]);failed=feds.filter((_,i)=>all[i].status==='rejected');loading=false;loaded=true;draw();
  }
- search.addEventListener('focus',ensure);
+ const viewport=window.visualViewport;
+ function revealSearch(){if(dead||document.activeElement!==search)return;const rect=search.getBoundingClientRect(),top=viewport?.offsetTop||0,bottom=top+(viewport?.height||window.innerHeight);if(rect.top<top+8||rect.bottom>bottom-95)search.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});}
+ search.addEventListener('focus',()=>{ensure();requestAnimationFrame(revealSearch);});
+ viewport?.addEventListener('resize',revealSearch);
  search.addEventListener('input',()=>{if(chosen){chosen=null;drawResult();onSelectionChange(null);}draw();ensure();});
  search.addEventListener('keydown',e=>{if(e.key==='ArrowDown'&&!list.hidden){e.preventDefault();highlight(active+1);}else if(e.key==='ArrowUp'&&!list.hidden){e.preventDefault();highlight(active<0?options.length-1:active-1);}else if(e.key==='Enter'&&!list.hidden&&active>=0){e.preventDefault();select(options[active]);}else if(e.key==='Escape'){popup(false);}});
  clear.addEventListener('click',()=>{reset();draw();search.focus();});
  draw();
- return {setFederation(v){const next=canonical(v);if(next===fed)return;fed=next;generation++;loaded=false;loading=false;rows=[];failed=[];popup(false);if(chosen&&!allowed(fed).includes(chosen.fed))reset();if(chosen){drawResult();status.textContent='';}else if(search.value)ensure();else draw();},setAlerts(v){alerts=v;drawResult();},destroy(){dead=true;generation++;host.replaceChildren();}};
+ return {setFederation(v){const next=canonical(v);if(next===fed)return;fed=next;generation++;loaded=false;loading=false;rows=[];failed=[];popup(false);if(chosen&&!allowed(fed).includes(chosen.fed))reset();if(chosen){drawResult();status.textContent='';}else if(search.value)ensure();else draw();},setAlerts(v){alerts=v;drawResult();},destroy(){dead=true;generation++;viewport?.removeEventListener('resize',revealSearch);host.replaceChildren();}};
 }

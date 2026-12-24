@@ -1,3 +1,4 @@
+import {alertCategory,alertCategoryOptions} from './zonaok-alerts-categories.js?v=20261224-alerts-cards2';
 /* ZonaOK · Alertes informatives. Consults only the published federation calendars.
  * An absent fixture is not a confirmation of availability or an official bye.
  * No contact, roster, result or preference data is written by this module.
@@ -132,7 +133,7 @@ export function queryInformativeIndex(index,options={}){
  }
  const available=[],pending=[],confirmed=[],excluded=[];
  for(const t of source){
-  if(fed!=='all'&&t.fed!==fed||cat!=='all'&&t.category!==cat||needle&&!norm(t.name+' '+t.competition).includes(needle))continue;
+  if(fed!=='all'&&t.fed!==fed||cat!=='all'&&t.category!==cat||options.categoryFilter&&options.categoryFilter!=='all'&&alertCategory(t.fed,t.category,t.competition).label!==options.categoryFilter||needle&&!norm(t.name+' '+t.competition).includes(needle))continue;
   const dates=[...t.dates].sort(),bye=[...t.byes].some(d=>inRange(d,window));
   // A dated appearance anywhere under the same identifiable age/team
   // disqualifies a suggestion, including another federation with exact name.
@@ -219,7 +220,7 @@ function humanStamp(stamp){const d=new Date(stamp);return Number.isFinite(+d)?d.
 function teamCard(t,kind){
  const card=make('div','zok-ia-team'+(kind==='confirmed'?' zok-ia-confirmed':'')),body=make('div','zok-ia-itembody'),name=make('strong','zok-ia-name',t.name),meta=make('span','zok-ia-competition',t.fed+' · '+t.competition);
  body.append(name,meta);
- if(kind!=='available')body.append(make('span','zok-ia-reason',t.reason));
+ if(kind!=='available'&&!(kind==='published-gap'&&t.reason==='Sense partit registrat'))body.append(make('span','zok-ia-reason',t.reason));
  else if(t.next)body.append(make('span','zok-ia-reason','Següent registrat: '+humanDate(t.next)));
  card.append(body);
  const a=make('button','zok-ia-link','↗');a.type='button';a.title='Partits de l’equip';a.setAttribute('aria-label','Obrir partits de '+t.name+' · '+t.competition);card.append(a);
@@ -265,37 +266,36 @@ export function mountInformativeAlerts(host,{initialFederation,date,load=loadCal
  cat.onchange=render;search.oninput=render;
  const notice=make('div','zok-ia-notice','Sense partit oficial registrat no vol dir disponibilitat confirmada. Consulta el club i el calendari federatiu abans de concertar un amistós.');
  const summary=make('div','zok-ia-summary','Carregant calendaris…');summary.setAttribute('aria-live','polite');
- const list=make('div','zok-ia-list'),pendingDetails=make('details','zok-ia-details'),pendingTitle=make('summary'),pendingInfo=make('p','zok-ia-source','No són equips disponibles confirmats. Hi ha partits pendents de data o no hi ha prou calendari per a la setmana.'),pendingList=make('div','zok-ia-list');
- pendingDetails.append(pendingTitle,pendingInfo,pendingList);pendingDetails.hidden=true;
+ const list=make('div','zok-ia-list');
  const sources=make('p','zok-ia-source'),reload=button('Actualitza els calendaris',()=>refresh(true),'zok-ia-reload');
- const criteria=make('div','zok-ia-details');criteria.hidden=true;criteria.append(notice,sources);const infoButton=button('i',()=>{criteria.hidden=!criteria.hidden;infoButton.setAttribute('aria-expanded',String(!criteria.hidden))},'zok-ia-info');infoButton.setAttribute('aria-label','Informació del calendari');infoButton.setAttribute('aria-expanded','false');datebar.append(infoButton);root.append(datebar,filters,criteria,summary,list,pendingDetails,reload);
+ const criteria=make('div','zok-ia-details');criteria.hidden=true;criteria.append(notice,sources);const infoButton=button('i',()=>{criteria.hidden=!criteria.hidden;infoButton.setAttribute('aria-expanded',String(!criteria.hidden))},'zok-ia-info');infoButton.setAttribute('aria-label','Informació del calendari');infoButton.setAttribute('aria-expanded','false');datebar.append(infoButton);root.append(datebar,filters,criteria,summary,list,reload);
  function categories(){
   const old=cat.value||'all';cat.replaceChildren(new Option('Categoria: totes','all'));
-  const opts=index?index.categories.filter(c=>index.groups.some(g=>g.category===c&&(mode==='all'||mode===g.fed))):[];
+  const opts=index?alertCategoryOptions(index.groups.filter(g=>mode==='all'||mode===g.fed).map(g=>alertCategory(g.fed,g.category,g.comp))):[];
   for(const c of opts)cat.append(new Option(c,c));
   cat.value=opts.includes(old)?old:'all';
  }
  function render(){
   const w=weekendFor(selected);dateText.textContent=conciseWeek(w);picker.title=humanDate(w.start)+' – '+humanDate(w.end);picker.setAttribute('aria-label','Tria la setmana: '+picker.title);
   if(!index)return;
-  const r=queryInformativeIndex(index,{date:selected,federation:mode,category:cat.value,search:search.value});
-  const total=r.available.length+r.confirmed.length;
-  summary.hidden=total>0;summary.textContent=total?'':'Cap equip amb calendari suficient sense partit registrat';
+  const r=queryInformativeIndex(index,{date:selected,federation:mode,categoryFilter:cat.value,search:search.value});
+  // No dated fixture in the selected week is the shared convention. Distinguish
+  // a published bye from no published match, and flag unresolved match dates.
+  const unpublished=r.pending.filter(t=>t.reason==='Calendari sense cobertura abans o després').map(t=>({...t,reason:t.previous&&!t.next?'Calendari futur pendent de publicar':'Calendari incomplet'}));
+  const undated=r.pending.filter(t=>t.reason!=='Calendari sense cobertura abans o després');
+  const total=r.available.length+r.confirmed.length+unpublished.length+undated.length;
+  summary.hidden=total>0;summary.textContent=total?'':'Cap equip sense partit publicat aquesta setmana';
   list.replaceChildren();
   if(r.confirmed.length){list.append(make('h3','zok-ia-group','DESCANS INDICAT'));const x=make('div','zok-ia-list');list.append(x);fillList(x,r.confirmed,'confirmed')}
-  if(r.available.length){list.append(make('h3','zok-ia-group','SENSE PARTIT REGISTRAT'));const x=make('div','zok-ia-list');list.append(x);fillList(x,r.available,'available')}
-  pendingDetails.hidden=!r.pending.length;pendingTitle.textContent='Calendari pendent ('+r.pending.length+')';
-  // Large archives are rendered only if the user expands them.
-  pendingList.replaceChildren();
-  if(pendingDetails.open)fillList(pendingList,r.pending,'pending');
-  pendingDetails.ontoggle=()=>{if(pendingDetails.open&&!pendingList.childElementCount)fillList(pendingList,r.pending,'pending')};
+  if(r.available.length||unpublished.length){list.append(make('h3','zok-ia-group','SENSE PARTIT PUBLICAT'));const x=make('div','zok-ia-list');list.append(x);fillList(x,[...r.available,...unpublished].sort(sortTeam),'published-gap')}
+  if(undated.length){list.append(make('h3','zok-ia-group','DATA PENDENT DE CONFIRMAR'));const x=make('div','zok-ia-list');list.append(x);fillList(x,undated,'pending')}
   const stamps=Object.entries(index.stamps).filter(([f])=>mode==='all'||mode===f).map(([f,d])=>f+': '+humanStamp(d)+(index.coverage?.[f]?' ('+index.coverage[f]+')':''));
   const unavailable=r.unavailable.filter(f=>mode==='all'||mode===f);
   if(unavailable.length){summary.hidden=false;summary.textContent+=(summary.textContent?' · ':'')+'Font pendent: '+unavailable.join(', ')}
   sources.textContent=(stamps.length?'Calendaris publicats: '+stamps.join(' · ')+'. ':'')+(unavailable.length?'Fonts no disponibles: '+unavailable.join(', ')+'. ':'')+'Dilluns a diumenge. No inclou amistosos ni entrenaments.';
  }
  async function refresh(force=false){
-  const token=++revision;reload.disabled=true;summary.hidden=false;summary.textContent='Carregant calendaris…';list.replaceChildren();pendingDetails.hidden=true;
+  const token=++revision;reload.disabled=true;summary.hidden=false;summary.textContent='Carregant calendaris…';list.replaceChildren();
   try{const data=await load(force);if(token!==revision||!root.isConnected)return;index=data;categories();render()}
   catch{if(token===revision&&root.isConnected){index=null;categories();summary.textContent='No s’han pogut consultar els calendaris. Torna-ho a provar.';sources.textContent='No es pot confirmar quins equips tenen partit.'}}
   finally{if(token===revision)reload.disabled=false}
