@@ -218,50 +218,78 @@
   if(!active||!b||b.disabled)return;
   const grid=b.parentElement;if(!grid?.classList.contains('zok-profile-grid')||visibleButtons(grid).length<2)return;
   drag={b,grid,x,y,sx:x,sy:y,kind,id,on:false,original:[...grid.children],ghost:null};
-  dragTimer=setTimeout(()=>{
-   if(!drag||drag.b!==b||!b.isConnected)return;
-   drag.on=true;panel.classList.add('zok-profile-reordering');b.classList.add('zok-profile-drag-origin');
-   const r=b.getBoundingClientRect(),ghost=b.cloneNode(true);ghost.removeAttribute('id');ghost.removeAttribute('data-zok-menu-order');ghost.removeAttribute('href');ghost.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));
-   ghost.classList.add('zok-profile-drag-ghost');ghost.inert=true;ghost.setAttribute('aria-hidden','true');ghost.tabIndex=-1;
-   ghost.style.setProperty('width',r.width+'px','important');ghost.style.setProperty('height',r.height+'px','important');drag.ghost=ghost;drag.offsetX=x-r.left;drag.offsetY=y-r.top;
-   panel.append(ghost);placeDrag(x,y);status.textContent='Arrossega '+b.title+' per canviar-ne la posició';dragFrame=requestAnimationFrame(dragEdge);
-  },500);
+  // Touch waits for a deliberate press; a desktop mouse can start moving immediately.
+  dragTimer=setTimeout(()=>beginDrag(),kind==='touch'?420:500);
+ }
+ function beginDrag(){
+  const d=drag;if(!d||d.on||!d.b.isConnected)return;
+  clearTimeout(dragTimer);
+  const {b,grid}=d,r=b.getBoundingClientRect(),gr=grid.getBoundingClientRect();
+  d.visible=visibleButtons(grid);d.order=d.visible.slice();
+  d.slots=d.visible.map(n=>{const q=n.getBoundingClientRect();return {x:q.left-gr.left+q.width/2,y:q.top-gr.top+q.height/2}});
+  d.oldOrders=new Map(d.original.map(n=>[n,{value:n.style.getPropertyValue('order'),priority:n.style.getPropertyPriority('order')}]));
+  d.offsetX=d.sx-r.left;d.offsetY=d.sy-r.top;d.on=true;
+  const ghost=b.cloneNode(true);ghost.removeAttribute('id');ghost.removeAttribute('data-zok-menu-order');ghost.removeAttribute('href');ghost.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));
+  ghost.classList.add('zok-profile-drag-ghost');ghost.inert=true;ghost.setAttribute('aria-hidden','true');ghost.tabIndex=-1;
+  ghost.style.setProperty('width',r.width+'px','important');ghost.style.setProperty('height',r.height+'px','important');d.ghost=ghost;
+  panel.classList.add('zok-profile-reordering');b.classList.add('zok-profile-drag-origin');
+  panel.append(ghost);placeDrag(d.x,d.y);status.textContent='Arrossega '+b.title+' per canviar-ne la posició';dragFrame=requestAnimationFrame(dragEdge);
+ }
+ function arrangedNodes(d){
+  const visible=new Set(d.visible);let i=0;
+  return d.original.map(n=>visible.has(n)?d.order[i++]:n);
  }
  function placeDrag(x,y){
   if(!drag?.on)return;
   const d=drag,rect=panel.getBoundingClientRect();
   if(d.ghost){d.ghost.style.left=(x-rect.left+panel.scrollLeft-d.offsetX)+'px';d.ghost.style.top=(y-rect.top+panel.scrollTop-d.offsetY)+'px'}
-  const other=document.elementFromPoint(x,y)?.closest('.zok-profile-tile');
-  if(!other||other===d.b||other.parentElement!==d.grid)return;
-  const rows=visibleButtons(d.grid),i=rows.indexOf(d.b),j=rows.indexOf(other);
-  if(other.dataset.zokAddFavorite)d.grid.insertBefore(d.b,other);
-  else if(j>=0){if(j<i)d.grid.insertBefore(d.b,other);else d.grid.insertBefore(d.b,other.nextElementSibling)}
+  const gr=d.grid.getBoundingClientRect();
+  // Use stable grid slots, not the element currently underneath the wiggling icon.
+  // The actual dragged DOM node stays connected to the same parent until release,
+  // so touch events keep reaching their original target.
+  if(x<gr.left-12||x>gr.right+12||y<gr.top-12||y>gr.bottom+12)return;
+  const px=x-gr.left,py=y-gr.top;let best=-1,dist=Infinity;
+  for(let i=0;i<d.slots.length;i++){const slot=d.slots[i],v=(px-slot.x)**2+(py-slot.y)**2;if(v<dist){dist=v;best=i}}
+  const j=d.order.indexOf(d.b);if(best<0||j===best)return;
+  d.order.splice(j,1);d.order.splice(best,0,d.b);
+  arrangedNodes(d).forEach((node,i)=>node.style.setProperty('order',String(i),'important'));
  }
  function dragEdge(){
   if(!drag?.on)return;const r=panel.getBoundingClientRect(),y=drag.y;
-  if(y>=r.top&&y<r.top+28)panel.scrollTop-=5;
-  else if(y<=r.bottom&&y>r.bottom-28)panel.scrollTop+=5;
+  if(y>=r.top&&y<r.top+38)panel.scrollTop-=Math.max(3,Math.round((r.top+38-y)/3));
+  else if(y<=r.bottom&&y>r.bottom-38)panel.scrollTop+=Math.max(3,Math.round((y-r.bottom+38)/3));
   placeDrag(drag.x,drag.y);dragFrame=requestAnimationFrame(dragEdge);
  }
  function moveDrag(x,y,e){
   if(!drag)return;
-  if(!drag.on){if(Math.hypot(x-drag.sx,y-drag.sy)>10)endDrag(false);return}
-  if(e.cancelable)e.preventDefault();drag.x=x;drag.y=y;placeDrag(x,y);
+  const d=drag;d.x=x;d.y=y;
+  if(!d.on){
+   const distance=Math.hypot(x-d.sx,y-d.sy);
+   if(d.kind==='mouse'&&distance>5)beginDrag();
+   else if(d.kind==='touch'&&distance>12){endDrag(false);return}
+  }
+  if(!drag?.on)return;
+  if(e.cancelable)e.preventDefault();placeDrag(x,y);
  }
  function endDrag(commit){
   clearTimeout(dragTimer);cancelAnimationFrame(dragFrame);if(!drag)return;
   const d=drag;drag=null;if(!d.on)return;
   d.ghost?.remove();d.b.classList.remove('zok-profile-drag-origin');panel.classList.remove('zok-profile-reordering');
+  // Restore normal style and commit DOM order only once at the end.
+  if(commit&&d.original.every(n=>n.parentElement===d.grid)){
+   for(const node of arrangedNodes(d))d.grid.append(node);
+  }
+  for(const [node,old] of d.oldOrders){if(old.value)node.style.setProperty('order',old.value,old.priority);else node.style.removeProperty('order')}
   if(commit){persistGrid(d.grid);status.textContent=d.b.title+', posició '+(visibleButtons(d.grid).indexOf(d.b)+1)}
-  else if(d.original.every(b=>b.parentElement===d.grid))d.original.forEach(b=>d.grid.append(b));
   suppressUntil=Date.now()+850;
   if(dirtyNav&&active){dirtyNav=false;requestAnimationFrame(()=>{if(active&&!drag){rebuildNav();measure()}})}
  }
  panel.addEventListener('touchstart',e=>{if(e.touches.length!==1){endDrag(false);return}const t=e.changedTouches[0];startDrag(targetTile(e),t.clientX,t.clientY,'touch',t.identifier)},{passive:true});
- panel.addEventListener('touchmove',e=>{if(drag?.kind!=='touch')return;const t=[...e.touches].find(t=>t.identifier===drag.id);if(t)moveDrag(t.clientX,t.clientY,e)},{passive:false});
- panel.addEventListener('touchend',e=>{if(drag?.kind!=='touch'||![...e.changedTouches].some(t=>t.identifier===drag.id))return;if(drag.on&&e.cancelable)e.preventDefault();endDrag(true)},{passive:false});
- panel.addEventListener('touchcancel',()=>endDrag(false));
- panel.addEventListener('mousedown',e=>{if(e.button===0&&!e.sourceCapabilities?.firesTouchEvents)startDrag(targetTile(e),e.clientX,e.clientY,'mouse',0)});
+ // Capture on the stable document so events are not lost when the target moves.
+ document.addEventListener('touchmove',e=>{if(drag?.kind!=='touch')return;const t=[...e.touches].find(t=>t.identifier===drag.id);if(t)moveDrag(t.clientX,t.clientY,e)},{passive:false,capture:true});
+ document.addEventListener('touchend',e=>{if(drag?.kind!=='touch'||![...e.changedTouches].some(t=>t.identifier===drag.id))return;if(drag.on&&e.cancelable)e.preventDefault();endDrag(true)},{passive:false,capture:true});
+ document.addEventListener('touchcancel',()=>{if(drag?.kind==='touch')endDrag(false)},{capture:true});
+ panel.addEventListener('mousedown',e=>{if(e.button===0&&!e.sourceCapabilities?.firesTouchEvents&&drag?.kind!=='touch')startDrag(targetTile(e),e.clientX,e.clientY,'mouse',0)});
  window.addEventListener('mousemove',e=>{if(drag?.kind==='mouse')moveDrag(e.clientX,e.clientY,e)});
  window.addEventListener('mouseup',()=>{if(drag?.kind==='mouse')endDrag(true)});
  window.addEventListener('blur',()=>endDrag(false));

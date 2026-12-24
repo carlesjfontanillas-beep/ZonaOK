@@ -265,3 +265,6 @@ body.zok-profile-hub-open #zok-lligues-page,body.zok-profile-hub-open #zok-lligu
 html body main.app>.mast .zok-profile-dashboard .zok-profile-tile>.zok-profile-label{
  display:flex!important;flex-direction:column;align-items:stretch;justify-content:center;justify-content:safe center;
 }
+
+.zok-profile-dashboard.zok-profile-reordering{user-select:none;-webkit-user-select:none;cursor:grabbing}
+html body main.app>.mast .zok-profile-dashboard .zok-profile-drag-ghost{will-change:left,top}
