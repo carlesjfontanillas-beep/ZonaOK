@@ -115,7 +115,7 @@
   const favorite=byHref('favorits.html'),notifications=byHref('notificacions.html'),circ=byHref('circulars.html')||byHref('circulars-fecapa.html'),about=byHref('que-es-zonaok.html'),guide=byHref('ajuda.html');
   const pref=all.find(b=>b.id==='zok-planning-prefs'),refresh=all.find(b=>b.id==='refresh-home');
   const content=make('div','zok-profile-content');
-  heading=make('h1','zok-profile-heading','El meu perfil');heading.id='zok-profile-title';heading.tabIndex=-1;
+  heading=make('h1','zok-profile-heading','Menú d’accessos directes');heading.id='zok-profile-title';heading.tabIndex=-1;
   content.append(heading);
   const main=group('Accessos principals','zok-profile-primary');
   const favLink=original(favorite,labels[0]);
@@ -322,7 +322,7 @@
    const n=unreadIds.size,f=favNew?2:0;
    const first=introductions.filter(item=>item.link&&!readIntro(item));
    for(const item of introductions)showBadge(item.link,item.badge,+first.includes(item),item.label,'1 pendent de llegir');
-   showBadge(summary,summaryBadge,n+f+first.length,'Perfil d’usuari',[n?n+' circulars noves':'',f?f+' novetats a Favorits':'',...first.map(item=>item.label+' pendent de llegir')].filter(Boolean).join(' · '));
+   showBadge(summary,summaryBadge,n+f+first.length,'Menú',[n?n+' circulars noves':'',f?f+' novetats a Favorits':'',...first.map(item=>item.label+' pendent de llegir')].filter(Boolean).join(' · '));
    showBadge(menu,circularBadge,n,'Circulars',n+' circulars noves');
    showBadge(fav,favBadge,f,'Favorits','2 novetats: Torneigs i Entrenaments');
  }
