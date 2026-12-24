@@ -96,6 +96,7 @@ const subtitle=a=>a.kind==='near'?'Control d’acumulació':a.kind==='general'?'
 const make=(tag,label,cls)=>{const n=document.createElement(tag);if(label!=null)n.textContent=label;if(cls)n.className=cls;return n};
 const button=(label,fn,cls)=>{const b=make('button',label,cls);b.type='button';b.onclick=fn;return b};
 let data=null,pending=null,checked=0,count=0,dialog=null,body=null,tab='sanctions',info=null,playerLookup=null,sanctionFedChange=null,inlineCleanup=null,generation=0;
+let filtersCollapsed=false,filterToggle=null;
 function setCount(n){if(count===n)return;count=n;window.dispatchEvent(new Event('zonaok:alerts-count'))}
 async function packet(fed){
  const url='jugadors-blocs/cards-'+fed.toLowerCase()+'.json';
@@ -136,6 +137,12 @@ body dialog.zok-alerts-dialog:not([open]){display:none!important}.zok-alerts-dia
 .zok-alerts-dialog .za-head{display:flex;align-items:center;justify-content:space-between;gap:7px;min-height:50px;border-bottom:1px solid #fbc25277;margin-bottom:7px}.za-head h2{color:#fbc252;font-size:18px;font-weight:800;margin:0;text-transform:uppercase}
 .zok-alerts-dialog button{font:700 14px/1.2 system-ui,sans-serif;padding:7px 10px;min-height:40px;border-radius:9px;border:1px solid #7098b5;background:#214969;color:#edf6ff;cursor:pointer}.zok-alerts-dialog .za-back{width:40px;height:40px;font-size:22px;color:#fbc252;flex:none}
 .za-tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:7px 0}.za-tabs button[aria-pressed=true]{background:#fbc252;color:#10273b;border-color:#ffc75a}
+.zok-alerts-dialog .za-head-actions{display:flex;align-items:center;gap:7px;flex:none;margin-inline-start:auto}
+.zok-alerts-dialog .za-filter-toggle{display:grid;place-items:center;flex:none;width:40px;height:40px;min-height:40px;padding:0;border:1px solid #7098b5;border-radius:9px;background:#214969;color:#fbc252}
+.zok-alerts-dialog .za-filter-toggle span{width:12px;height:12px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin-right:4px}
+.zok-alerts-dialog .za-filter-toggle[aria-expanded=true] span{transform:rotate(45deg);margin-top:-5px;margin-right:0}
+html body .zok-alerts-dialog.za-filters-collapsed :is(.za-rules,.za-filters,.zok-ia-filterrow,.zok-ia-info,div.zok-ia-details){display:none!important}
+
 .za-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:7px 0}.za-filters select,.za-filters input{min-width:0;box-sizing:border-box;width:100%;height:44px;background:#173d59;border:1px solid #7194ad;border-radius:9px;padding:7px;color:#edf6ff;font:400 16px system-ui}.za-filters input{grid-column:1/-1}.za-filters label{display:grid;gap:3px;font-size:14px;color:#fbc252}.za-full{grid-column:1/-1}
 html body .zok-alerts-dialog .za-filters :is(select,input){display:block!important;box-sizing:border-box!important;width:100%!important;max-width:none!important;min-width:0!important;background-color:#173d59!important;color:#edf6ff!important;border:1px solid #7194ad!important;border-radius:9px!important;font-size:16px!important;color-scheme:dark}
 html body .zok-alerts-dialog .za-filters select{-webkit-appearance:none!important;appearance:none!important;padding:7px 26px 7px 9px!important;background-image:linear-gradient(45deg,transparent 50%,#fbc252 50%),linear-gradient(135deg,#fbc252 50%,transparent 50%);background-position:calc(100% - 13px) 50%,calc(100% - 8px) 50%;background-size:5px 5px;background-repeat:no-repeat}
@@ -147,8 +154,15 @@ html body .zok-alerts-dialog .za-filters .za-full input[type=search]{display:blo
 .za-card header{display:flex;align-items:flex-start;justify-content:space-between;gap:7px}.za-card strong{font-size:16px;color:#edf6ff}.za-card .za-pill{display:inline-flex;align-items:center;gap:4px;font-size:14px;font-weight:700;white-space:nowrap;color:#fbc252}.za-card .za-icon{display:inline-block;width:15px;height:20px;border-radius:3px;background:#438cf5;box-shadow:0 0 0 1px #ffffff42;flex:none}.za-card[data-kind=red] .za-icon,.za-card[data-kind=triple] .za-icon,.za-card[data-kind=red_review] .za-icon{background:#f26464}.za-card p{margin:5px 0;font-size:14px}.za-title{font-size:15px;font-weight:800;color:#fbc252}.za-card details{margin-top:7px}.za-card summary{color:#b6d2e5;font-size:14px;cursor:pointer}.za-more{margin-top:7px;width:100%}.za-error{color:#ffc7a6}.za-next{color:#ebf3fa}
 `;document.head.append(s);
 }
+function renderFilterVisibility(){
+ dialog.classList.toggle('za-filters-collapsed',filtersCollapsed);
+ const label=filtersCollapsed?'Mostra filtres i normativa':'Amaga filtres i normativa';
+ filterToggle.setAttribute('aria-expanded',String(!filtersCollapsed));filterToggle.setAttribute('aria-label',label);filterToggle.title=label;
+}
 function header(){
- dialog.replaceChildren();const h=make('header',null,'za-head'),title=make('h2','Alertes');title.id='zok-alerts-title';const back=button('←',()=>dialog.close(),'za-back');back.setAttribute('aria-label','Torna enrere');h.append(title,back);dialog.append(h);
+ dialog.replaceChildren();const h=make('header',null,'za-head'),title=make('h2','Alertes');title.id='zok-alerts-title';const back=button('←',()=>dialog.close(),'za-back');back.setAttribute('aria-label','Torna enrere');
+ const actions=make('div',null,'za-head-actions');filterToggle=button('',()=>{filtersCollapsed=!filtersCollapsed;renderFilterVisibility();if(filtersCollapsed){const focused=document.activeElement;if(focused&&focused.closest('.za-rules,.za-filters,.zok-ia-filterrow,div.zok-ia-details'))filterToggle.focus();}},'za-filter-toggle');
+ const arrow=make('span');arrow.setAttribute('aria-hidden','true');filterToggle.append(arrow);actions.append(filterToggle,back);h.append(title,actions);dialog.append(h);renderFilterVisibility();
  const tabs=make('div',null,'za-tabs');for(const [v,l] of [['sanctions','Sancions'],['info','Informatives']]){
  const b=button(l,()=>switchTab(v));b.dataset.zaTab=v;b.setAttribute('aria-pressed',String(tab===v));tabs.append(b);
  }dialog.append(tabs);body=make('div',null,'za-content');dialog.append(body);
@@ -243,7 +257,7 @@ function showInlineFallback(){
  dialog.show();
 }
 function open(){
- ensure();tab='sanctions';header();if(!dialog.open&&!window.ZonaOKAppDialogs?.open(dialog))showInlineFallback();void showSanctions();
+ ensure();tab='sanctions';filtersCollapsed=false;header();if(!dialog.open&&!window.ZonaOKAppDialogs?.open(dialog))showInlineFallback();void showSanctions();
 }
 // Lazy module: no heavy player master, no background push or server writes.
 if(typeof window!=='undefined'){
