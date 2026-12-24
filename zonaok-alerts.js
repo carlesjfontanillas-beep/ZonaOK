@@ -187,6 +187,15 @@ html body .zok-alerts-dialog .za-filters :is(.zok-player-options,.zok-player-res
 html body .zok-alerts-dialog .za-filters .zok-player-inputrow + .zok-player-note:empty{display:none!important}
 html body .zok-alerts-dialog .za-filters .zok-player-clear{flex:0 0 30px;width:30px;min-width:30px;height:40px;padding:0}
 html body .zok-alerts-dialog .za-filters .zok-player-inputrow input{padding:7px;font-size:16px}
+/* Club search stays in the two-column row; choices use full width below it. */
+html body .zok-alerts-dialog .za-club-row{display:flex;align-items:center;min-width:0;gap:4px}
+html body .zok-alerts-dialog .za-club-row input{flex:1;min-width:0;padding:7px!important}
+html body .zok-alerts-dialog .za-club-clear{flex:0 0 30px;width:30px;min-width:30px;height:44px;padding:0;color:#fbc252;font-size:20px}
+html body .zok-alerts-dialog .za-club-results{grid-column:1/-1;min-width:0;display:grid;gap:3px;max-height:min(230px,35dvh);overflow-y:auto;overscroll-behavior:contain;background:#102e48;border:1px solid #7194ad;border-radius:9px;padding:4px}
+html body .zok-alerts-dialog .za-club-results[hidden],html body .zok-alerts-dialog .za-club-clear[hidden]{display:none!important}
+html body .zok-alerts-dialog .za-club-results button{width:100%;height:auto!important;min-height:40px;padding:7px;text-align:left;white-space:normal;overflow-wrap:anywhere;font-size:14px}
+html body .zok-alerts-dialog .za-club-results button[aria-selected=true]{border-color:#fbc252;color:#fbc252;background:#293f4c}
+.za-club-results .za-club-favorite{color:#fbc252}
 .za-filters select,.za-filters input{min-width:0;box-sizing:border-box;width:100%;height:44px;background:#173d59;border:1px solid #7194ad;border-radius:9px;padding:7px;color:#edf6ff;font:400 16px system-ui}.za-filters input{grid-column:1/-1}.za-filters label{display:grid;gap:3px;font-size:14px;color:#fbc252}.za-full{grid-column:1/-1}
 html body .zok-alerts-dialog .za-filters :is(select,input){display:block!important;box-sizing:border-box!important;width:100%!important;max-width:none!important;min-width:0!important;background-color:#173d59!important;color:#edf6ff!important;border:1px solid #7194ad!important;border-radius:9px!important;font-size:16px!important;color-scheme:dark}
 html body .zok-alerts-dialog .za-filters select{-webkit-appearance:none!important;appearance:none!important;padding:7px 26px 7px 9px!important;background-image:linear-gradient(45deg,transparent 50%,#fbc252 50%),linear-gradient(135deg,#fbc252 50%,transparent 50%);background-position:calc(100% - 13px) 50%,calc(100% - 8px) 50%;background-size:5px 5px;background-repeat:no-repeat}
@@ -382,8 +391,42 @@ async function showSanctions(force=false){
  const modes=make('div',null,'za-mode-tabs');modes.setAttribute('role','group');modes.setAttribute('aria-label','Mostra avisos');
  const modeValues=[['active','Sancions','Mostra sancions'],['near','A 1 blava','A una blava'],['history','Històric','Històric'],['all','Tots','Tots els avisos']];
  for(const [v,l,aria] of modeValues){const b=button(l,()=>{state.mode=v;for(const x of modes.children)x.setAttribute('aria-pressed',String(x.dataset.mode===v));paint()});b.dataset.mode=v;b.setAttribute('aria-label',aria);b.setAttribute('aria-pressed',String(v===state.mode));modes.append(b);}
- cat.setAttribute('aria-label','Categoria');const [,clubs]=select('Club',[['','Club: tots']],'',()=>{state.club=clubs.value;paint()});
- clubs.setAttribute('aria-label','Club');controls.append(cat,clubs);
+ cat.setAttribute('aria-label','Categoria');
+ const clubRow=make('div',null,'za-club-row'),clubInput=make('input'),clubResults=make('div',null,'za-club-results');
+ clubInput.type='text';clubInput.inputMode='search';clubInput.autocomplete='off';clubInput.placeholder='Cerca club';clubInput.setAttribute('aria-label','Club');clubInput.setAttribute('role','combobox');clubInput.setAttribute('aria-autocomplete','list');clubInput.setAttribute('aria-expanded','false');
+ clubResults.id='za-club-results';clubResults.setAttribute('role','listbox');clubResults.setAttribute('aria-label','Clubs');clubResults.hidden=true;clubInput.setAttribute('aria-controls',clubResults.id);
+ let clubOptions=[],visibleClubs=[],clubActive=-1;
+ const clearClub=button('×',()=>chooseClub(''),'za-club-clear');clearClub.setAttribute('aria-label','Esborra el club');clearClub.hidden=true;
+ clubRow.append(clubInput,clearClub);controls.append(cat,clubRow,clubResults);
+ function closeClub(){clubResults.hidden=true;clubInput.setAttribute('aria-expanded','false');clubInput.removeAttribute('aria-activedescendant');clubActive=-1}
+ function syncClub(){clubInput.value=clubOptions.find(x=>x.id===state.club)?.label||'';clearClub.hidden=!state.club;closeClub()}
+ function chooseClub(id){state.club=id;syncClub();clubInput.blur();paint()}
+ function showClubOptions(){
+  const q=norm(clubInput.value),selectedLabel=clubOptions.find(x=>x.id===state.club)?.label;
+  const words=clubInput.value===selectedLabel?[]:q.split(' ').filter(Boolean);
+  visibleClubs=[{id:'',label:'Tots els clubs'},...clubOptions.filter(x=>words.every(w=>norm(x.label).includes(w)))];
+  clubResults.replaceChildren();clubActive=-1;clubInput.removeAttribute('aria-activedescendant');
+  for(const [i,x] of visibleClubs.entries()){
+   const opt=button((x.favorite?'★ ':'')+x.label,()=>chooseClub(x.id),x.favorite?'za-club-favorite':'');
+   opt.id='za-club-option-'+i;opt.setAttribute('role','option');opt.setAttribute('aria-selected','false');opt.tabIndex=-1;
+   opt.addEventListener('pointerdown',e=>e.preventDefault());clubResults.append(opt);
+  }
+  if(visibleClubs.length===1&&words.length)clubResults.append(make('p','Cap club trobat','za-note'));
+  clubResults.hidden=false;clubInput.setAttribute('aria-expanded','true');
+ }
+ clubInput.addEventListener('focus',()=>{clubInput.select();showClubOptions()});
+ clubInput.addEventListener('input',showClubOptions);
+ clubInput.addEventListener('blur',()=>syncClub());
+ clubInput.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();syncClub();clubInput.blur();return}
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+   e.preventDefault();if(clubResults.hidden)showClubOptions();
+   const n=visibleClubs.length;clubActive=clubActive<0?(e.key==='ArrowDown'?0:n-1):(clubActive+(e.key==='ArrowDown'?1:-1)+n)%n;
+   for(const [i,opt] of Array.from(clubResults.querySelectorAll('[role=option]')).entries())opt.setAttribute('aria-selected',String(i===clubActive));
+   const opt=clubResults.querySelector('#za-club-option-'+clubActive);if(opt){clubInput.setAttribute('aria-activedescendant',opt.id);opt.scrollIntoView({block:'nearest',inline:'nearest'})}return
+  }
+  if(e.key==='Enter'&&!clubResults.hidden){e.preventDefault();const choice=visibleClubs[clubActive]||(visibleClubs.length===2?visibleClubs[1]:null);if(choice)chooseClub(choice.id)}
+ });
  const searchWrap=make('div',null,'za-player-slot');controls.append(searchWrap);
  const status=make('p',null,'za-note'),list=make('div',null,'za-list'),more=button('Més avisos',()=>{limit+=50;render()},'za-more');more.hidden=true;
  const rules=regulation(d),failure=make('div',null,'za-failure');body.append(rules,modes,controls,failure,status,list,more);
@@ -396,11 +439,9 @@ async function showSanctions(force=false){
   const opts=d.items.filter(x=>state.fed==='all'||x.fed===state.fed).flatMap(x=>x.clubs.map(([id,n])=>({id,n,fed:x.fed})));
   opts.sort((a,b)=>Number(fav.clubs.has(norm(b.n)))-Number(fav.clubs.has(norm(a.n)))||a.n.localeCompare(b.n,'ca')||a.fed.localeCompare(b.fed));
   const names=new Map();for(const x of opts)names.set(norm(x.n),(names.get(norm(x.n))||0)+1);
-  clubs.replaceChildren();if(!opts.some(x=>x.id===state.club))state.club='';
-  const any=make('option','Club: tots');any.value='';clubs.append(any);
-  const preferred=make('optgroup');preferred.label='Clubs favorits';const rest=make('optgroup');rest.label='Altres clubs';
-  for(const x of opts){const o=make('option',x.n+(names.get(norm(x.n))>1?' · '+x.fed:''));o.value=x.id;(fav.clubs.has(norm(x.n))?preferred:rest).append(o);}
-  if(preferred.children.length)clubs.append(preferred);if(rest.children.length)clubs.append(rest);clubs.value=state.club;
+  if(!opts.some(x=>x.id===state.club))state.club='';
+  clubOptions=opts.map(x=>({...x,label:x.n+(names.get(norm(x.n))>1?' · '+x.fed:''),favorite:fav.clubs.has(norm(x.n))}));
+  syncClub();
  }
  function render(){
   const rows=filters().filter(a=>state.mode==='all'||state.mode==='near'&&a.kind==='near'||state.mode==='history'&&a.old||state.mode==='active'&&!a.old&&a.kind!=='near');
