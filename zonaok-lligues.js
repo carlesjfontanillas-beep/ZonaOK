@@ -243,10 +243,10 @@
   if(!active()||!page)return;
   const mast=doc.querySelector('main.app>.mast'),nav=doc.querySelector('.zok-bottom-nav'),main=doc.querySelector('main.app');
   const r=mast?.getBoundingClientRect(),dock=nav?.getBoundingClientRect(),style=getComputedStyle(main);
-  const height=Math.min(innerHeight,window.visualViewport?.height||innerHeight);
+  const height=innerHeight;
   const width=Math.max(0,Math.floor(main.clientWidth-parseFloat(style.paddingLeft||0)-parseFloat(style.paddingRight||0)));
   page.style.setProperty('--zok-lligues-top',Math.max(0,r?.bottom||64)+'px');
-  page.style.setProperty('--zok-lligues-bottom',Math.max(0,dock?.height?height-dock.top:0)+'px');
+  page.style.setProperty('--zok-lligues-bottom',Math.max(0,dock?.height?dock.height+(parseFloat(getComputedStyle(nav).bottom)||0):0)+'px');
   page.style.setProperty('--zok-lligues-width',width+'px');
  }
  function ensurePage(){
@@ -434,7 +434,7 @@
  window.addEventListener('zonaok:favorites-updated',syncFavorites);
  window.addEventListener('storage',e=>{if(e.key===FAVORITES||e.key===null)syncFavorites()});
  window.addEventListener('pageshow',syncFavorites);
- window.addEventListener('resize',measure);window.visualViewport?.addEventListener('resize',measure);
+ window.addEventListener('zonaok:dock-layout',measure);window.addEventListener('resize',measure);window.visualViewport?.addEventListener('resize',measure);
  window.ZonaOKLeagues={open,close:leave};
  if(new URLSearchParams(location.search).get('tab')==='lligues'){
   const launch=()=>{const u=new URL(location.href);const favorite=u.searchParams.get('zokLeagueFavorite')||'';u.searchParams.delete('zokLeagueFavorite');u.searchParams.delete('tab');history.replaceState(history.state,'',u.href);open(favorite?{favorite,mode:'all'}:{})};

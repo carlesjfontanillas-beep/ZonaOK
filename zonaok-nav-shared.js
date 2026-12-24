@@ -149,7 +149,17 @@ function ensureGroupStyle(){
 .zok-nav-grouped[data-compact=true] .zok-nav-favorite-group>span{font-size:clamp(7px,calc(var(--zok-favorite-group-size)*.22),10px)}
 .zok-nav-grouped .zok-nav-favorite-group>span{overflow:hidden;text-overflow:clip}
 /* Same square footprint on both sides, with the favorite side gently tinted. */
-html body nav.zok-bottom-nav.zok-dock-uniform{align-items:center!important}
+/* One compact dock anchored to the viewport, never to the page content.
+   Apply the system home-indicator inset once, inside the bar. */
+html body nav.bottom.zok-bottom-nav.zok-dock-uniform{
+ position:fixed!important;inset:auto 0 var(--zok-dock-bottom,0px)!important;
+ width:min(100%,1024px)!important;max-width:1024px!important;
+ height:auto!important;min-height:0!important;max-height:none!important;
+ margin:0 auto!important;transform:none!important;align-items:center!important;
+ padding:3px max(6px,env(safe-area-inset-right,0px)) max(4px,env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px))!important;
+ box-sizing:border-box!important;
+}
+html body nav.zok-bottom-nav.zok-dock-uniform .zok-nav-scroll .navgrid{height:auto!important;min-height:0!important}
 html body nav.zok-bottom-nav.zok-dock-uniform .zok-nav-fixed{align-items:center!important}
 html body nav.zok-bottom-nav.zok-dock-uniform :is(.zok-nav-fixed,.zok-nav-scroll) button.navbtn{
  flex:0 0 var(--zok-dock-square)!important;width:var(--zok-dock-square)!important;
@@ -257,6 +267,36 @@ function openPicker(host,kind,trigger){
  const list=el('div','zok-fav-picker-list');header.append(heading,close);panel.append(header,list);document.body.append(panel);
  picker={host,kind,trigger,panel,list,heading,backdrop};trigger.setAttribute('aria-expanded','true');paintPicker({restoreFocus:true});
 }
+let dockFrame=0,dockProbe=null,dockObserved=null,dockObserver=null,lastDockGeometry='';
+function dockLayout(){
+ dockFrame=0;
+ const nav=document.querySelector('nav.zok-bottom-nav.zok-dock-uniform');
+ if(!nav||!document.body)return;
+ if(!dockProbe){dockProbe=el('span');dockProbe.setAttribute('aria-hidden','true');dockProbe.style.cssText='position:fixed;bottom:0;left:0;width:0;height:0;pointer-events:none;visibility:hidden';document.body.append(dockProbe)}
+ const vv=window.visualViewport;
+ const editing=document.activeElement?.matches?.('input,textarea,[contenteditable=true]');
+ // The visual viewport may change when Safari's chrome collapses.
+ // Do not chase the on-screen keyboard or a pinch-zoomed viewport.
+ if(!editing&&(!vv||Math.abs(vv.scale-1)<.01)){
+  const anchor=dockProbe.getBoundingClientRect().bottom;
+  const edge=vv?vv.offsetTop+vv.height:innerHeight;
+  const diff=Math.round(anchor-edge);
+  const inset=Math.abs(diff)<=120?diff:0;
+  if(nav.style.getPropertyValue('--zok-dock-bottom')!==inset+'px')nav.style.setProperty('--zok-dock-bottom',inset+'px');
+ }
+ if(dockObserved!==nav&&typeof ResizeObserver==='function'){
+  dockObserver?.disconnect();dockObserver=new ResizeObserver(scheduleDock);dockObserver.observe(nav);dockObserved=nav;
+ }
+ const r=nav.getBoundingClientRect();
+ const geometry=[Math.round(r.top),Math.round(r.bottom),Math.round(r.height)].join(':');
+ if(geometry!==lastDockGeometry){lastDockGeometry=geometry;window.dispatchEvent(new Event('zonaok:dock-layout'))}
+ pickerPosition();
+}
+function scheduleDock(){if(!dockFrame)dockFrame=requestAnimationFrame(dockLayout)}
+for(const ev of ['resize','orientationchange','pageshow','scroll'])window.addEventListener(ev,scheduleDock,{passive:true});
+window.visualViewport?.addEventListener('resize',scheduleDock);
+window.visualViewport?.addEventListener('scroll',scheduleDock);
+document.addEventListener('focusout',scheduleDock);
 function resizeGroupHost(host){
  const nav=host?.closest('nav.zok-bottom-nav'),fixed=nav?.querySelector('.zok-nav-fixed'),scroll=host?.parentElement;
  if(!nav||!fixed||!scroll)return;
@@ -267,7 +307,7 @@ function resizeGroupHost(host){
   3*spacing(getComputedStyle(host).columnGap)+(n-1)*spacing(getComputedStyle(fixed).columnGap)+2;
  const size=Math.max(28,Math.min(54,Math.floor((w-remainder)/(4+n)),innerHeight<=450?42:54));
  nav.classList.add('zok-dock-uniform');nav.style.setProperty('--zok-dock-square',size+'px');nav.dataset.zokDockSmall=String(size<42);
- host.style.setProperty('--zok-nav-group-size',size+'px');host.dataset.compact=String(size<45);
+ host.style.setProperty('--zok-nav-group-size',size+'px');host.dataset.compact=String(size<45);scheduleDock();
 }
 function resizeGroupHosts(){for(const h of document.querySelectorAll('#zok-nav-favorites'))resizeGroupHost(h)}
 function mountGroups(host,s){

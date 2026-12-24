@@ -167,7 +167,7 @@
   const used=new Set([favorite,notifications,circ,about,guide,pref,refresh]);
   const extra=all.filter(b=>!used.has(b)&&!/invitaci[oó]/i.test(b.textContent+' '+b.title+' '+b.getAttribute('aria-label')));
   if(extra.length){const other=group('Altres');for(const b of extra)other.grid.append(original(b,b.title||b.textContent.trim()));content.append(other.section)}
-  panel.replaceChildren(content);built=true;rebuildNav();
+  panel.replaceChildren(content);built=true;rebuildNav();window.dispatchEvent(new Event('zonaok:profile-menu-built'));
  }
  const MENU_ORDER='ZONAOK_PROFILE_ORDER_V1',NAV_ORDER='ZONAOK_NAV_ORDER_V1';
  let drag=null,dragTimer=0,dragFrame=0,suppressUntil=0,dirtyNav=false;
@@ -507,6 +507,19 @@
  window.addEventListener('storage',e=>{if(e.key?.startsWith('zok.intro.visited.v1.')){if(e.newValue!=='seen')introSeen.delete(e.key);paint()}});
  window.addEventListener('pageshow',()=>{visitIntro();paint()});
  const summaryBadge=badge(summary),circularBadge=badge(menu),favBadge=badge(fav);
+ const prefsNewsKey='zok.preferences.new.private-profile.v1';
+ let prefsSeen=false;try{prefsSeen=localStorage.getItem(prefsNewsKey)==='seen'}catch{}
+ function preferenceBadge(){
+  const tile=profile?.querySelector('#zok-planning-prefs,[data-zok-shortcut="preferencies"]');
+  if(!tile)return;
+  let b=tile.querySelector(':scope>.zok-prefs-news-badge');
+  if(!b){b=badge(tile);b.classList.add('zok-prefs-news-badge')}
+  showBadge(tile,b,+!prefsSeen,'Preferències','1 novetat: Perfil i dispositius');
+ }
+ window.addEventListener('zonaok:profile-menu-built',()=>{preferenceBadge()});
+ window.addEventListener('zonaok:preferences-opened',()=>{if(prefsSeen)return;prefsSeen=true;try{localStorage.setItem(prefsNewsKey,'seen')}catch{}paint()});
+ window.addEventListener('storage',e=>{if(e.key===prefsNewsKey){prefsSeen=e.newValue==='seen';paint()}});
+ window.addEventListener('pageshow',()=>{try{prefsSeen=localStorage.getItem(prefsNewsKey)==='seen'}catch{}paint()});
  favBadge?.classList.add('zok-fav-news-badge');
  style.textContent += '.zok-profile-panel .zok-profile-action>.zok-circular-count{color:#10273b!important;font:800 12px/1 system-ui!important;width:auto!important;flex:0 0 auto!important;margin-inline-start:auto;min-width:20px;height:20px}.zok-fav-news-tip{font-size:13px;line-height:1.35;color:#edf6ff;margin:0 0 7px;padding:7px 10px;border:1px solid #fbc25277;border-radius:8px;background:#102e47}.zok-fav-news-tip strong{color:#fbc252}';
  function showBadge(el,b,n,label,detail){if(!b||!el)return;b.hidden=!n;b.textContent=n>99?'99+':String(n);el.setAttribute('aria-label',n?label+' · '+detail:label)}
@@ -518,8 +531,8 @@
    const n=unreadIds.size,f=favNew?2:0;
    const first=introductions.filter(item=>item.link&&!readIntro(item));
    for(const item of introductions)showBadge(item.link,item.badge,+first.includes(item),item.label,'1 pendent de llegir');
-   const personal=window.ZonaOKMenuNews?.summaryCount?.()||0,base=n+f+first.length;
-   showBadge(summary,summaryBadge,base+personal,'Menú',[n?n+' circulars noves':'',f?f+' novetats a Favorits':'',personal?personal+' novetats dels teus accessos':'',...first.map(item=>item.label+' pendent de llegir')].filter(Boolean).join(' · '));
+   preferenceBadge();const personal=window.ZonaOKMenuNews?.summaryCount?.()||0,base=n+f+first.length+Number(!prefsSeen);
+   showBadge(summary,summaryBadge,base+personal,'Menú',[n?n+' circulars noves':'',f?f+' novetats a Favorits':'',personal?personal+' novetats dels teus accessos':'',!prefsSeen?'1 novetat a Preferències':'',...first.map(item=>item.label+' pendent de llegir')].filter(Boolean).join(' · '));
    window.ZonaOKMenuNews?.setBaseCount?.(base);
    showBadge(menu,circularBadge,n,'Circulars',n+' circulars noves');
    showBadge(fav,favBadge,f,'Favorits','2 novetats: Torneigs i Entrenaments');

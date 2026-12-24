@@ -303,6 +303,7 @@ function render(){
  if(restoreMessage)dialog.append(paragraph(restoreMessage,'zpl-muted'));
  if(sharePreview){renderShare(calculate(items,state));return;}
  if(view==='prefs'){
+ window.dispatchEvent(new Event('zonaok:preferences-opened'));
  const tabs=el('div','zps-tabs');tabs.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:7px 0';tabs.setAttribute('role','tablist');
  for(const [tab,label] of [['itinerary','Itinerari'],['profile','Perfil i dispositius']]){
   const b=btn(label,async()=>{if(tab==='itinerary'&&prefsTab==='profile'){const current=await recoverPlanning();if(current.value){state=current.value;keepLocalBackup(state);}}prefsTab=tab;render();});b.type='button';b.style.cssText='min-height:44px;font-size:14px;'+(prefsTab===tab?'border-color:#ffc76f;color:#ffc76f;font-weight:800':'');b.setAttribute('role','tab');b.setAttribute('aria-selected',String(prefsTab===tab));tabs.append(b);
