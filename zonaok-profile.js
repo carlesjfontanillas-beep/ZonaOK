@@ -513,6 +513,28 @@
  const profile=document.querySelector('.zok-profile');
  const old=profile?[...profile.querySelectorAll('a.zok-profile-action')].filter(a=>/circulars-(?:fecapa|rfep|arc|ws)\.html/.test(a.getAttribute('href')||'')):[];
  let menu=old[0], summary=profile?.querySelector('summary'), notes=[];
+ // The importer publishes new entries in its own ledger. Acknowledging an
+ // import notification is independent of reading, starring or archiving a PDF.
+ const importKey='zok.circulars.imports.seen.v1';
+ // Ledger snapshot at rollout: these two imports are already historical.
+ const importBaseline=new Set([
+  'doc:fecapa|https://www.fcpatinatge.cat/wp-content/uploads/2026/12/Circular08_XVII_Copa-Generalitat-1.pdf',
+  'doc:fecapa|https://www.fcpatinatge.cat/wp-content/uploads/2026/12/Bases_Competicio_Copa_OK_3x3.pdf'
+ ]);
+ const importSeen=new Set();
+ function readImportSeen(raw){try{const ids=JSON.parse(raw||'[]');if(Array.isArray(ids))for(const id of ids)if(typeof id==='string'&&id.startsWith('doc:'))importSeen.add(id)}catch{}}
+ try{readImportSeen(localStorage.getItem(importKey))}catch{}
+ function currentImportIds(){return new Set(notes.map(n=>{const url=docLink(n.url);return url?docId(n.federation,url):''}).filter(Boolean))}
+ function newImportCount(){return [...currentImportIds()].filter(id=>!importBaseline.has(id)&&!importSeen.has(id)).length}
+ function acknowledgeImports(){
+  if(path!=='circulars.html'||document.visibilityState==='hidden')return;
+  try{readImportSeen(localStorage.getItem(importKey))}catch{}
+  let changed=false;
+  for(const id of currentImportIds())if(!importBaseline.has(id)&&!importSeen.has(id)){importSeen.add(id);changed=true}
+  if(changed)try{localStorage.setItem(importKey,JSON.stringify([...importSeen]))}catch{}
+ }
+ window.addEventListener('storage',e=>{if(e.key===importKey){readImportSeen(e.newValue);paint()}});
+
  if(menu){const svg=menu.querySelector('svg');menu.replaceChildren(...(svg?[svg]:[]),document.createTextNode('Circulars'));menu.href='circulars.html';menu.title='Circulars';menu.removeAttribute('aria-current');menu.classList.add('zok-circular-menu');for(const a of old.slice(1))a.remove();if(path==='circulars.html')menu.setAttribute('aria-current','page')}
  const badge=owner=>{if(!owner)return null;const el=document.createElement('span');el.className='zok-circular-count';el.hidden=true;el.setAttribute('aria-hidden','true');owner.append(el);return el};
  summary?.classList.add('zok-circular-trigger');
@@ -560,11 +582,7 @@
  style.textContent += '.zok-profile-panel .zok-profile-action>.zok-circular-count{color:#10273b!important;font:800 12px/1 system-ui!important;width:auto!important;flex:0 0 auto!important;margin-inline-start:auto;min-width:20px;height:20px}.zok-fav-news-tip{font-size:13px;line-height:1.35;color:#edf6ff;margin:0 0 7px;padding:7px 10px;border:1px solid #fbc25277;border-radius:8px;background:#102e47}.zok-fav-news-tip strong{color:#fbc252}';
  function showBadge(el,b,n,label,detail){if(!b||!el)return;b.hidden=!n;b.textContent=n>99?'99+':String(n);el.setAttribute('aria-label',n?label+' · '+detail:label)}
  function paint(){
-   const unreadIds=new Set(newestBaseline.map(x=>'doc:'+x).filter(id=>!readId(id)));
-   for(const n of notes){const url=docLink(n.url),id=url?docId(n.federation,url):n.id;if(!readId(id)&&(!seen.has(n.id)||seen.has(override(id))))unreadIds.add(id);}
-   for(const id of seen)if(id.startsWith('unread:doc:'))unreadIds.add(id.slice(7));
-   for(const id of archived)unreadIds.delete(id);
-   const n=unreadIds.size,f=favNew?2:0;
+   const n=newImportCount(),f=favNew?2:0;
    const first=introductions.filter(item=>item.link&&!readIntro(item));
    for(const item of introductions)showBadge(item.link,item.badge,+first.includes(item),item.label,'1 pendent de llegir');
    preferenceBadge();const contactCount=window.ZonaOKContact?.count?.()||0,contact=profile?.querySelector('[data-zok-shortcut="contacte"]');
@@ -603,8 +621,8 @@
   }
  }
  let lastFetch=0;
- async function updates(){if(Date.now()-lastFetch<30000)return;lastFetch=Date.now();try{const d=await load('zonaok-circulars-noves.json');if(d.schema!=='zonaok-circulars-noves-v1'||!Array.isArray(d.items))return;notes=[...new Map(d.items.filter(x=>x&&typeof x.id==='string'&&x.id&&Object.hasOwn(names,x.federation)).map(x=>[x.id,x])).values()];paint();paintReadStates()}catch{}}
- window.addEventListener('pageshow',updates);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){updates()}});
+ async function updates(){if(Date.now()-lastFetch<30000)return;lastFetch=Date.now();try{const d=await load('zonaok-circulars-noves.json');if(d.schema!=='zonaok-circulars-noves-v1'||!Array.isArray(d.items))return;notes=[...new Map(d.items.filter(x=>x&&typeof x.id==='string'&&x.id&&Object.hasOwn(names,x.federation)).map(x=>[x.id,x])).values()];acknowledgeImports();paint();paintReadStates()}catch{}}
+ window.addEventListener('pageshow',()=>{acknowledgeImports();paint();updates()});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){acknowledgeImports();paint();updates()}});
  window.addEventListener('storage',e=>{if(e.key!==key)return;try{seen.clear();for(const id of JSON.parse(e.newValue||'[]'))seen.add(id);paint();paintReadStates()}catch{}});
  profile?.addEventListener('toggle',()=>{if(profile.open)updates()});
  if(menu||isPage)updates();
