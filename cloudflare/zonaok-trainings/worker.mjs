@@ -720,17 +720,47 @@ async function profileSyncRoute(req,env,origin,url){
 }
 
 // Private feedback inbox. No public read, no GitHub projection or notification payload.
+// A new contact has a device-held capability; only its SHA-256 hash is stored.
+// The legacy inbox is retained. Receipt and message insertion are one D1 batch.
 const contactSchema='zonaok-contact-v1';
 const contactId=/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i;
+const contactHex=/^[a-f0-9]{64}$/;
 const contactDDL='CREATE TABLE IF NOT EXISTS private_contact_v1 (id TEXT PRIMARY KEY, created INTEGER NOT NULL, read INTEGER NOT NULL DEFAULT 0, name TEXT NOT NULL, phone TEXT NOT NULL, message TEXT NOT NULL)';
 const contactQuotaDDL='CREATE TABLE IF NOT EXISTS private_contact_quota_v1 (bucket TEXT PRIMARY KEY, expires INTEGER NOT NULL, hits INTEGER NOT NULL)';
+const contactReceiptDDL='CREATE TABLE IF NOT EXISTS private_contact_receipts_v1 (id TEXT PRIMARY KEY REFERENCES private_contact_v1(id) ON DELETE CASCADE, receipt_hash TEXT NOT NULL, reply_id TEXT, reply_message TEXT, replied_at INTEGER, reply_read INTEGER NOT NULL DEFAULT 0)';
+const contactMessage=value=>{
+ if(typeof value!=='string')return null;
+ const v=value.trim();
+ return v.length>=3&&v.length<=2000&&!/[\p{Cc}\p{Cf}]/u.test(v.replace(/[\r\n\t]/g,''))?v:null;
+};
+async function contactHash(id,secret){
+ const a=await crypto.subtle.digest('SHA-256',enc.encode('ZonaOK contact receipt v1:'+id+':'+secret));
+ return [...new Uint8Array(a)].map(x=>x.toString(16).padStart(2,'0')).join('');
+}
+// Independent read/mark-read quotas: 120 requests per minute per HMAC'd IP
+// and 2,000 globally. No raw IP or receipt credential enters the quota table.
+// A device polls no faster than 90 s, except when opening/marking a reply.
+async function contactReceiptQuota(db,req,env){
+ await db.prepare(contactQuotaDDL).run();
+ const now=Date.now(),minute=Math.floor(now/60000),expires=(minute+2)*60000;
+ const mac=encode64(await crypto.subtle.sign('HMAC',await importKey(env.TRAINING_PUBLISH_KEY),enc.encode('ZonaOK contact receipt quota v1:'+String(req.headers.get('CF-Connecting-IP')||'unknown'))));
+ for(const [bucket,limit] of [['receipt-ip:'+mac+':'+minute,120],['receipt-global:'+minute,2000]]){
+  const hit=await db.prepare('INSERT INTO private_contact_quota_v1 (bucket,expires,hits) VALUES (?,?,1) ON CONFLICT(bucket) DO UPDATE SET hits=hits+1 WHERE hits<?').bind(bucket,expires,limit).run();
+  if(!hit.meta?.changes)return false;
+ }
+ await db.prepare('DELETE FROM private_contact_quota_v1 WHERE expires<?').bind(now).run();
+ return true;
+}
+function contactCredential(c){
+ return shape(c,['id','secret'])&&typeof c.id==='string'&&contactId.test(c.id)&&typeof c.secret==='string'&&contactHex.test(c.secret);
+}
 function contactPayload(p){
- if(!shape(p,['action','id','name','phone','message','website'])||p.action!=='send'||!contactId.test(p.id||'')||p.website!=='')return null;
+ if(!shape(p,['action','id','name','phone','message','website','receiptHash'])||p.action!=='send'||typeof p.id!=='string'||!contactId.test(p.id)||p.website!==''||
+ (p.receiptHash!==undefined&&(typeof p.receiptHash!=='string'||!contactHex.test(p.receiptHash))))return null;
  if(!['name','phone','message'].every(k=>typeof p[k]==='string'))return null;
- const name=p.name.trim(),phone=p.phone.trim(),message=p.message.trim();
- if(name.length<2||name.length>100||/[\p{Cc}\p{Cf}]/u.test(name)||phone.length>32||!/^\+?[0-9 ()-]+$/.test(phone)||phone.replace(/\D/g,'').length<7||phone.replace(/\D/g,'').length>15||
-  message.length<3||message.length>2000||/[\p{Cc}\p{Cf}]/u.test(message.replace(/[\r\n\t]/g,'')))return null;
- return {id:p.id.toLowerCase(),name,phone,message};
+ const name=p.name.trim(),phone=p.phone.trim(),message=contactMessage(p.message);
+ if(name.length<2||name.length>100||/[\p{Cc}\p{Cf}]/u.test(name)||phone.length>32||!/^\+?[0-9 ()-]+$/.test(phone)||phone.replace(/\D/g,'').length<7||phone.replace(/\D/g,'').length>15||!message)return null;
+ return {id:p.id.toLowerCase(),name,phone,message,receiptHash:p.receiptHash??null};
 }
 async function contactRoute(req,env,origin,url){
  const err=(error,status)=>reply({schema:contactSchema,error},status,origin),ok=x=>reply({schema:contactSchema,...x},200,origin);
@@ -746,10 +776,14 @@ async function contactRoute(req,env,origin,url){
  try{
   if(p.action==='send'){
    const v=contactPayload(p);if(!v)return err('invalid_fields',422);
-   await db.prepare(contactDDL).run();
-   // An exact retry is acknowledged without creating another entry.
-   const prior=await db.prepare('SELECT name,phone,message FROM private_contact_v1 WHERE id=?').bind(v.id).first();
-   if(prior)return prior.name===v.name&&prior.phone===v.phone&&prior.message===v.message?ok({confirmed:true,id:v.id}):err('conflict',409);
+   await db.prepare(contactDDL).run();await db.prepare(contactReceiptDDL).run();
+   // An exact retry is acknowledged without creating another entry. A legacy
+   // ID can never be claimed by retroactively supplying a receipt hash.
+   const priorQuery='SELECT c.name,c.phone,c.message,r.receipt_hash FROM private_contact_v1 c LEFT JOIN private_contact_receipts_v1 r ON c.id=r.id WHERE c.id=?';
+   const same=x=>x&&x.name===v.name&&x.phone===v.phone&&x.message===v.message&&(x.receipt_hash??null)===v.receiptHash;
+   const confirmed=()=>ok({confirmed:true,id:v.id,...(v.receiptHash?{receipt:true}:{})});
+   const prior=await db.prepare(priorQuery).bind(v.id).first();
+   if(prior)return same(prior)?confirmed():err('conflict',409);
    await db.prepare(contactQuotaDDL).run();
    const now=Date.now(),day=Math.floor(now/86400000),window=Math.floor(now/600000);
    const mac=encode64(await crypto.subtle.sign('HMAC',await importKey(env.TRAINING_PUBLISH_KEY),enc.encode('ZonaOK contact quota v1:'+String(req.headers.get('CF-Connecting-IP')||'unknown'))));
@@ -758,24 +792,60 @@ async function contactRoute(req,env,origin,url){
     if(!hit.meta?.changes)return err('rate_limited',429);
    }
    await db.prepare('DELETE FROM private_contact_quota_v1 WHERE expires<?').bind(now).run();
-   const hit=await db.prepare('INSERT INTO private_contact_v1 (id,created,name,phone,message) VALUES (?,?,?,?,?) ON CONFLICT(id) DO NOTHING').bind(v.id,now,v.name,v.phone,v.message).run();
-   if(!hit.meta?.changes){
-    const other=await db.prepare('SELECT name,phone,message FROM private_contact_v1 WHERE id=?').bind(v.id).first();
-    if(!other||other.name!==v.name||other.phone!==v.phone||other.message!==v.message)return err('conflict',409);
-   }
-   return ok({confirmed:true,id:v.id});
+   const insert=db.prepare('INSERT INTO private_contact_v1 (id,created,name,phone,message) VALUES (?,?,?,?,?) ON CONFLICT(id) DO NOTHING').bind(v.id,now,v.name,v.phone,v.message);
+   if(v.receiptHash){
+    // D1 batch is transactional; changes() refers to the previous insertion.
+    // If a racing legacy/new request inserted the ID first, the secret is
+    // deliberately NOT attached, even if the message contents are identical.
+    await db.batch([insert,db.prepare('INSERT INTO private_contact_receipts_v1 (id,receipt_hash) SELECT ?,? WHERE changes()=1').bind(v.id,v.receiptHash)]);
+   }else await insert.run();
+   return same(await db.prepare(priorQuery).bind(v.id).first())?confirmed():err('conflict',409);
+  }
+  // Capability-based sender access is independent of admin or phone identity.
+  // Wrong, absent and deleted pairs are uniformly omitted. Only reply data is
+  // returned; neither contact details nor receipt hashes can be fetched.
+  if(p.action==='my-replies'){
+   if(!shape(p,['action','receipts'])||!Array.isArray(p.receipts)||p.receipts.length<1||p.receipts.length>40||
+      !p.receipts.every(contactCredential)||new Set(p.receipts.map(c=>c.id.toLowerCase())).size!==p.receipts.length)return err('invalid_fields',422);
+   if(!await contactReceiptQuota(db,req,env))return err('rate_limited',429);
+   await db.prepare(contactDDL).run();await db.prepare(contactReceiptDDL).run();
+   const args=(await Promise.all(p.receipts.map(async c=>[c.id.toLowerCase(),await contactHash(c.id.toLowerCase(),c.secret)]))).flat();
+   const where=p.receipts.map(()=>'(r.id=? AND r.receipt_hash=?)').join(' OR ');
+   const {results}=await db.prepare('SELECT r.id,r.reply_id AS replyId,r.reply_message AS message,r.replied_at AS repliedAt,r.reply_read AS read FROM private_contact_receipts_v1 r INNER JOIN private_contact_v1 c ON c.id=r.id WHERE '+where).bind(...args).all();
+   return ok({rows:results});
+  }
+  if(p.action==='reply-read'){
+   if(!shape(p,['action','id','secret','replyId'])||!contactCredential({id:p.id,secret:p.secret})||typeof p.replyId!=='string'||!contactId.test(p.replyId))return err('invalid_fields',422);
+   if(!await contactReceiptQuota(db,req,env))return err('rate_limited',429);
+   await db.prepare(contactDDL).run();await db.prepare(contactReceiptDDL).run();
+   const id=p.id.toLowerCase(),hash=await contactHash(id,p.secret);
+   const hit=await db.prepare('UPDATE private_contact_receipts_v1 SET reply_read=1 WHERE id=? AND receipt_hash=? AND reply_id=? AND EXISTS(SELECT 1 FROM private_contact_v1 c WHERE c.id=private_contact_receipts_v1.id)').bind(id,hash,p.replyId.toLowerCase()).run();
+   return hit.meta?.changes?ok({confirmed:true}):err('permission',403);
   }
   // Existing signed creator permissions are deliberately insufficient.
   const auth=await authenticate(req,env);if(!auth||auth.role!=='admin')return err('permission',403);
-  await db.prepare(contactDDL).run();
+  await db.prepare(contactDDL).run();await db.prepare(contactReceiptDDL).run();
   const counts=async()=>await db.prepare('SELECT COUNT(*) AS total,COALESCE(SUM(CASE WHEN read=0 THEN 1 ELSE 0 END),0) AS unread FROM private_contact_v1').first();
   if(p.action==='count'&&shape(p,['action']))return ok(await counts());
   if(p.action==='list'&&shape(p,['action','offset'])&&Number.isInteger(p.offset)&&p.offset>=0&&p.offset<=100000){
-   const {results}=await db.prepare('SELECT id,created,read,name,phone,message FROM private_contact_v1 ORDER BY created DESC,id DESC LIMIT 50 OFFSET ?').bind(p.offset).all();
+   const {results}=await db.prepare('SELECT c.id,c.created,c.read,c.name,c.phone,c.message,CASE WHEN r.id IS NULL THEN 0 ELSE 1 END AS canReply,r.reply_id AS replyId,r.reply_message AS reply,r.replied_at AS repliedAt FROM private_contact_v1 c LEFT JOIN private_contact_receipts_v1 r ON c.id=r.id ORDER BY c.created DESC,c.id DESC LIMIT 50 OFFSET ?').bind(p.offset).all();
    return ok({rows:results,...await counts()});
   }
-  if(['read','delete'].includes(p.action)&&shape(p,['action','id'])&&contactId.test(p.id||'')){
+  if(p.action==='reply'){
+   const message=contactMessage(p.message);
+   if(!shape(p,['action','id','replyId','message'])||typeof p.id!=='string'||!contactId.test(p.id)||typeof p.replyId!=='string'||!contactId.test(p.replyId)||!message)return err('invalid_fields',422);
+   const id=p.id.toLowerCase(),replyId=p.replyId.toLowerCase();
+   // One immutable admin reply per receipt. Compare-and-set prevents duplicate
+   // or overwritten replies, including a network retry after commit.
+   await db.prepare('UPDATE private_contact_receipts_v1 SET reply_id=?,reply_message=?,replied_at=?,reply_read=0 WHERE id=? AND reply_id IS NULL AND EXISTS(SELECT 1 FROM private_contact_v1 c WHERE c.id=private_contact_receipts_v1.id)').bind(replyId,message,Date.now(),id).run();
+   const row=await db.prepare('SELECT r.reply_id,r.reply_message,r.replied_at FROM private_contact_receipts_v1 r JOIN private_contact_v1 c ON c.id=r.id WHERE r.id=?').bind(id).first();
+   if(!row)return err('no_receipt',404);
+   if(row.reply_id!==replyId||row.reply_message!==message)return err('conflict',409);
+   return ok({confirmed:true,id,replyId,repliedAt:row.replied_at});
+  }
+  if(['read','delete'].includes(p.action)&&shape(p,['action','id'])&&typeof p.id==='string'&&contactId.test(p.id)){
    const sql=p.action==='read'?'UPDATE private_contact_v1 SET read=1 WHERE id=?':'DELETE FROM private_contact_v1 WHERE id=?';
+   // D1 foreign keys are enforced, so deleting the message also deletes its receipt/reply.
    const hit=await db.prepare(sql).bind(p.id.toLowerCase()).run();
    if(!hit.meta?.changes)return err('not_found',404);
    return ok({confirmed:true,...await counts()});

@@ -335,3 +335,9 @@ body dialog.zok-contact-dialog:not([open]){display:none!important}
 .zok-contact-item-head time{font-size:14px;}
 .zok-contact-phone,.zok-contact-message{margin:7px 0;white-space:pre-wrap;}
 .zok-contact-item .zok-contact-actions{justify-content:flex-end;margin-bottom:0;}
+/* Private Contacte replies: same controls and spacing as the existing inbox. */
+.zok-contact-dialog .zok-contact-reply-btn{background:#fbc252;color:#10273b;border-color:#ffc75a;}
+.zok-contact-dialog .zok-contact-sms{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:40px;padding:7px 10px;border-radius:9px;border:1px solid #ffc75a;color:#10273b;background:#fbc252;text-decoration:none;font:700 14px/1.2 system-ui,sans-serif}
+.zok-contact-dialog .zok-contact-reply,.zok-contact-dialog .zok-contact-reply-form{padding:10px;border:1px solid #60839e;border-radius:9px;background:#102e48;margin:7px 0;}
+.zok-contact-dialog .zok-contact-reply strong{color:#fbc252;font-size:14px;}
+.zok-contact-dialog .zok-contact-reply .zok-contact-message{margin-bottom:0;}
