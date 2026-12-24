@@ -12,6 +12,18 @@
  const roundNumber=r=>{const x=roundText(r).match(/^(?:(?:JORNADA|ROUND|FASE)\s*)?(\d+)$/i);return x?Number(x[1]):Infinity};
  const roundKey=r=>roundNumber(r)!==Infinity?'n:'+roundNumber(r):roundText(r)?'s:'+norm(roundText(r)):'unknown';
  const roundLabel=r=>roundNumber(r)!==Infinity?'JORNADA '+roundNumber(r):roundText(r)?roundText(r).toLocaleUpperCase('ca'):'JORNADA NO INFORMADA';
+ const weekendStart=iso=>{
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(String(iso||'')))return '';
+  const d=new Date(iso+'T12:00:00Z');if(!Number.isFinite(d.getTime())||d.toISOString().slice(0,10)!==iso)return '';
+  const day=(d.getUTCDay()+6)%7;d.setUTCDate(d.getUTCDate()+5-day);return d.toISOString().slice(0,10);
+ };
+ const weekendTitle=key=>{
+  if(!key)return 'DATA PENDENT';
+  const sat=new Date(key+'T12:00:00Z'),sun=new Date(sat);sun.setUTCDate(sun.getUTCDate()+1);
+  const fmt=d=>d.toLocaleDateString('ca-ES',{day:'numeric',month:'short',timeZone:'UTC'});
+  const dates=sat.getUTCMonth()===sun.getUTCMonth()?sat.getUTCDate()+'–'+fmt(sun):fmt(sat)+' – '+fmt(sun);
+  return 'JORNADA · '+dates.toLocaleUpperCase('ca');
+ };
  const age=s=>{const n=norm(s);
   if(/\b(ESCOLETA|INICIACIO|PB INICIACIO|PREBENJAMI|MINIFEM)\b/.test(n))return 0;
   if(/\bBENJAMI\b/.test(n))return 1;
@@ -311,15 +323,15 @@
  }
  function openMatches(g){
   if(!active())return;listScroll=list.scrollTop;state='matches';selected=g;heading.textContent=g.name;filters.hidden=true;list.replaceChildren();
-  const rows=[...(rowsById.get(g.id)||[])].sort((a,b)=>roundNumber(a)-roundNumber(b)|| (roundKey(a)===roundKey(b)?0:roundText(a)&&roundText(b)?roundText(a).localeCompare(roundText(b),'ca',{numeric:true}):roundText(a)?-1:roundText(b)?1:0)||dateOrder(a).localeCompare(dateOrder(b)));
-  // Unknown rounds are not inferred from match IDs or dates.
-  let previous='',previousDay='',container=null;
+  const rows=[...(rowsById.get(g.id)||[])].sort((a,b)=>dateOrder(a).localeCompare(dateOrder(b))||String(a.home||'').localeCompare(String(b.home||''),'ca'));
+  // Monday–Sunday week: display the Saturday and Sunday dates, never an inferred round number.
+  let previous=null,previousDay='',container=null;
   for(const row of rows){
-   const key=roundKey(row);
-   if(key!==previous){container=make('section','zok-lligues-round');container.append(make('h3','zok-lligues-round-title',roundLabel(row)));list.append(container);previous=key;previousDay=''}
-   const day=String(row.iso||'')||'pending';
-   if(day!==previousDay){const text=/^\d{4}-\d{2}-\d{2}$/.test(day)?new Date(day+'T12:00:00').toLocaleDateString('ca-ES',{weekday:'long',day:'numeric',month:'short'}):'Data pendent';container.append(make('h4','zok-lligues-day',text));previousDay=day}
-   const card=window.ZonaOKCreateLeagueMatchCard?.(row);if(card){card.dataset.leagueMatchId=String(row.officialMatchId||row.matchId||row.id||'');if(row.scheduleConfirmed===false)card.dataset.schedulePending='1';container.append(card)}
+   const key=weekendStart(row.iso);
+   if(key!==previous){container=make('section','zok-lligues-round');container.dataset.weekend=key||'pending';container.append(make('h3','zok-lligues-round-title',weekendTitle(key)));list.append(container);previous=key;previousDay=''}
+   const day=key?String(row.iso):'pending';
+   if(day!==previousDay){if(key){const text=new Date(day+'T12:00:00Z').toLocaleDateString('ca-ES',{weekday:'long',day:'numeric',month:'short',timeZone:'UTC'});container.append(make('h4','zok-lligues-day',text))}previousDay=day}
+   const card=window.ZonaOKCreateLeagueMatchCard?.(row);if(card){card.dataset.leagueMatchId=String(row.officialMatchId||row.matchId||row.id||'');card.dataset.matchDate=key?row.iso:'';if(row.scheduleConfirmed===false)card.dataset.schedulePending='1';container.append(card)}
   }
   if(!rows.length)list.append(make('p','zok-lligues-notice','No hi ha partits importats per a aquest grup.'));
   top();heading.focus({preventScroll:true});
