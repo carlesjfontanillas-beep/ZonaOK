@@ -271,3 +271,56 @@ html body[data-zok-ui-tab="classificacions"] main.app #results-section#results-s
   html body main.app :is(#zok-resultats-7dies,#jp-search-panel)>.section-head>div,
   html body[data-zok-ui-tab="classificacions"] main.app #results-section>.section-head>div{gap:4px}
 }
+
+/* Capçalera principal: tres blocs al mateix nivell. Conservem l'alçada de 64px,
+   els colors federatius, la navegació existent i els avisos del menú. */
+html body main.app > .mast.zok-main-header{
+ --zok-main-control:clamp(28px,calc((100vw - 128px) / 7),40px);
+ align-items:center!important;justify-content:space-between!important;gap:0!important;
+}
+html body main.app > .mast.zok-main-header > .zok-fed-switch,
+html body main.app > .mast.zok-main-header > .zok-header-actions{
+ display:flex!important;align-items:center!important;gap:3px!important;
+ flex:0 0 auto!important;min-width:0!important;margin:0!important;padding:0!important;
+}
+html body main.app > .mast.zok-main-header > .zok-fed-switch > button,
+html body main.app > .mast.zok-main-header > .zok-header-actions > :is(.zok-favorites-top,.zok-home-top),
+html body main.app > .mast.zok-main-header > .zok-header-actions > .zok-profile > summary{
+ display:grid!important;place-items:center!important;align-content:center!important;justify-content:center!important;
+ box-sizing:border-box!important;width:var(--zok-main-control)!important;height:var(--zok-main-control)!important;
+ min-width:var(--zok-main-control)!important;min-height:var(--zok-main-control)!important;
+ max-width:var(--zok-main-control)!important;max-height:var(--zok-main-control)!important;
+ flex:0 0 var(--zok-main-control)!important;aspect-ratio:1/1;margin:0!important;padding:0!important;
+ border-radius:11px!important;white-space:nowrap!important;line-height:1!important;letter-spacing:0!important;
+}
+html body main.app > .mast.zok-main-header > .zok-fed-switch > button{
+ font-size:clamp(9px,calc((100vw - 260px) / 12 + 8px),12px)!important;
+ font-weight:850!important;
+}
+html body main.app > .mast.zok-main-header > .zok-header-actions > .zok-favorites-top{
+ color:#10283c!important;background:#fbc252!important;border:1px solid #fbc252!important;
+ text-decoration:none!important;box-shadow:none!important;
+}
+html body main.app > .mast.zok-main-header > .zok-header-actions > .zok-favorites-top:is(:hover,:focus-visible){
+ background:#ffd88a!important;border-color:#ffd88a!important;
+}
+html body main.app > .mast.zok-main-header > .zok-header-actions > .zok-favorites-top svg,
+html body main.app > .mast.zok-main-header > .zok-header-actions > .zok-home-top svg,
+html body main.app > .mast.zok-main-header > .zok-header-actions > .zok-profile > summary > svg{
+ width:clamp(16px,calc(var(--zok-main-control) * .55),22px)!important;
+ height:clamp(16px,calc(var(--zok-main-control) * .55),22px)!important;
+ flex:none;display:block;
+}
+@media(max-width:430px){
+ html body main.app > .mast.zok-main-header,
+ html.zok-admin-device body.zok-home-shell main.app > .mast.zok-fed-preview.zok-main-header{padding-inline:7px!important}
+}
+@media(max-width:350px){
+ html body main.app > .mast.zok-main-header > div:first-child .brand{font-size:17px!important}
+ html body main.app > .mast.zok-main-header > .zok-fed-switch > button{font-size:10px!important}
+ html body main.app > .mast.zok-main-header > .zok-fed-switch,
+ html body main.app > .mast.zok-main-header > .zok-header-actions{gap:2px!important}
+ html body main.app > .mast.zok-main-header > .zok-fed-switch > button,
+ html body main.app > .mast.zok-main-header > .zok-header-actions > :is(.zok-favorites-top,.zok-home-top),
+ html body main.app > .mast.zok-main-header > .zok-header-actions > .zok-profile > summary{border-radius:8px!important}
+}

@@ -281,10 +281,25 @@ function update(){
 }
 function mount(){
  if(document.documentElement.classList.contains('zok-scorers-frame'))return;
- const main=document.querySelector('main.app'),mast=main?.querySelector(':scope > .mast'),actions=mast?.querySelector('.zok-header-actions');if(!actions)return;
+ const main=document.querySelector('main.app'),mast=main?.querySelector(':scope > .mast'),actions=mast?.querySelector(':scope > .zok-header-actions');if(!actions)return;
+ // Keep the native menu and Home control, and add the same Favorite route
+ // as the menu. The federation group has its own central flex position.
+ const home=actions.querySelector(':scope > .zok-home-top'),profile=actions.querySelector(':scope > .zok-profile');
+ if(home&&profile){
+  let favorite=actions.querySelector(':scope > .zok-favorites-top');
+  if(!favorite){
+   favorite=document.createElement('a');favorite.className='zok-favorites-top';
+   favorite.href=profile.querySelector('a.zok-profile-action[href^="favorits.html"]')?.getAttribute('href')||'favorits.html';
+   favorite.title='Favorits';favorite.setAttribute('aria-label','Obrir Favorits');
+   favorite.innerHTML='<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z"/></svg>';
+  }
+  if(location.pathname.endsWith('/favorits.html'))favorite.setAttribute('aria-current','page');
+  actions.insertBefore(favorite,home);
+  mast.classList.add('zok-main-header');
+ }
  if(!bar){bar=document.createElement('div');bar.className='zok-fed-switch';bar.setAttribute('role','group');bar.setAttribute('aria-label','Àmbit de competicions');
   for(const [v,label,title] of choices){const b=document.createElement('button');b.type='button';b.dataset.federation=v;b.textContent=label;b.title=title;b.setAttribute('aria-label',title);b.addEventListener('click',()=>select(v));bar.append(b)}
-  actions.prepend(bar);mast.classList.add('zok-fed-preview');
+  if(mast.classList.contains('zok-main-header'))mast.insertBefore(bar,actions);else actions.prepend(bar);mast.classList.add('zok-fed-preview');
   notice=document.createElement('p');notice.className='zok-fed-preview-note';notice.setAttribute('role','status');mast.after(notice);
  }
  update();refresh();
