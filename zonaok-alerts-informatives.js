@@ -198,6 +198,12 @@ html body .zok-alerts-dialog .zok-informative .zok-ia-link{box-sizing:border-box
 .zok-informative .zok-ia-more{width:100%}
 .zok-informative .zok-ia-reload{font-size:14px}
 .zok-informative .zok-ia-source{font-size:14px;color:#c7dce7;overflow-wrap:anywhere}
+/* Same exact type scale as the rest of ZonaOK, without iOS auto-enlargement. */
+html body .zok-alerts-dialog .zok-informative{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html body .zok-alerts-dialog .zok-informative :is(.zok-ia-group,.zok-ia-summary){font-size:18px!important;line-height:1.25}
+html body .zok-alerts-dialog .zok-informative .zok-ia-name{font-size:16px!important;line-height:1.25}
+html body .zok-alerts-dialog .zok-informative :is(.zok-ia-competition,.zok-ia-reason,.zok-ia-source){font-size:14px!important;line-height:1.35}
+
 @media(min-width:700px){.zok-informative .zok-ia-filterrow{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}}
 `;
 const make=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n};
@@ -235,8 +241,8 @@ function teamCard(t,kind){
  if(aUrl){
   const a=make('a','zok-ia-link');a.href=aUrl;a.target='_blank';a.rel='noopener noreferrer';
   const label=t.fed==='HC'?'FECAPA':'RFEP';a.title='Calendari '+label;a.setAttribute('aria-label','Obrir calendari '+label+' · '+t.competition);
-  const mark=t.fed==='HC'?'<path d="M4 20V4h7M4 11h6M14 4v16m6-16-6 8 6 8"/>':'<path d="M3 20V4h5a4 4 0 0 1 0 8H3m5 0 4 8M15 20V4h7m-7 8h6"/>';
-  a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+mark+'</svg>';
+  // Same golden FCP symbol already used by the standings.
+  a.innerHTML=t.fed==='HC'?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M5 5.5h14M3 8.5h15.4M2.4 11.5h9.2M3 14.5h8.6M5 17.5h6.6a5.9 5.9 0 0 0 5.9-5.9c0-1.1-.3-2.1-.8-3.1"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 20V4h5a4 4 0 0 1 0 8H3m5 0 4 8M15 20V4h7m-7 8h6"/></svg>';
   a.addEventListener('click',e=>e.stopPropagation());card.append(a);
  }else card.style.gridTemplateColumns='minmax(0,1fr)';
  const row={home:t.name,homeTeamId:t.teamId||'',competition:t.competition,leagueId:t.league||'',federation:t.fed};
